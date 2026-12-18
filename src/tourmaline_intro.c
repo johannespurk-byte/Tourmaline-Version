@@ -1,67 +1,115 @@
 #include "global.h"
+#include "bg.h"
 #include "decompress.h"
 #include "gpu_regs.h"
 #include "intro.h"
 #include "m4a.h"
 #include "main.h"
 #include "palette.h"
+#include "pokemon.h"
 #include "random.h"
 #include "scanline_effect.h"
 #include "sound.h"
 #include "sprite.h"
+#include "international_string_util.h"
+#include "string_util.h"
 #include "task.h"
+#include "text.h"
 #include "title_screen.h"
 #include "trig.h"
+#include "window.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/species.h"
 
 /*
-    Tourmaline intro, replaces the Flygon / bike / Groudon-Kyogre-Rayquaza intro.
+    Tourmaline intro: the legend of the Darkest Day.
 
-    Everything is timed to the intro theme (MUS_INTRO, 120 BPM: one bar = 120 frames).
-      bars 1-2   night sky, twinkling stars, bells toll
-      bars 3-4   a tourmaline falls across the sky (glockenspiel run)
-      bars 5-6   the sky turns red and storm clouds roll in (Darkest Day)
-      bars 6-9   Eternatus rises, the screen shakes
-      bar 10     Eternatus roars, its markings glow
-      bar 11     three flashes on the orchestra hits
-      bar 12     fade to white, then the title screen
-    Any button skips to the title screen (handled by MainCB2_Intro).
+    Everything is timed to the intro theme (MUS_INTRO, 120 BPM: one bar = 120 frames, one beat = 30 frames);
+    the bar numbers below are the same as in dev_scripts/tourmaline/make_music.py.
+      bars 1-4    night sky, a star falls
+      bars 5-8    it becomes the TOURMALINE (crystal theme)
+      bars 9-18   a shadow wakes: the sky turns red, Eternatus rises, the Darkest Day
+      bars 19-20  Zacian and Zamazenta arrive
+      bars 21-29  the battle
+      bars 30-34  the heroes falter, the crystal answers, they take their Crowned forms
+      bars 35-36  the final strike
+      bars 37-46  epilogue: Eternatus sleeps, the crystal breaks, ages pass, the shadow stirs
+    Any button skips to the title screen (handled by MainCB2_Intro in intro.c).
 */
 
-#define T_GEM           240
-#define T_SKY_START     480
-#define T_SKY_END       720
-#define T_RISE_START    600
-#define T_RISE_END      1020
-#define T_SHAKE_START   840
-#define T_SHAKE_END     1110
-#define T_CRY           1080
-#define T_FLASH_1       1200
-#define T_FLASH_2       1230
-#define T_FLASH_3       1260
-#define T_FADE          1350
+#define BAR(b)          (((b) - 1) * 120)
+#define BEAT(b, beat)   (BAR(b) + (beat) * 30)
 
-#define FLASH_STRENGTH  12
+// scene timeline
+#define T_STAR_FALLS    BAR(3)
+#define T_GEM_APPEARS   BAR(5)
+#define T_GEM_FADES     BAR(9)
+#define T_SKY_RED       BAR(10)
+#define T_SKY_RED_END   BAR(12)
+#define T_RISE_START    BAR(11)
+#define T_RISE_END      BAR(14)
+#define T_ROAR          BEAT(14, 2)
+#define T_HITS          BAR(15)
+#define T_ZACIAN        BAR(19)
+#define T_ZAMAZENTA     BAR(20)
+#define T_BEAM_1        BEAT(21, 1)
+#define T_SHIELD        BEAT(21, 2)
+#define T_SHIELD_END    BEAT(22, 3)
+#define T_BEAM_2        BEAT(25, 1)
+#define T_COUNTER       BAR(29)
+#define T_CRYSTAL       BAR(31)
+#define T_SHATTER       BEAT(33, 2)
+#define T_CROWNED_CRY   BAR(34)
+#define T_FINAL_STRIKE  BEAT(35, 1)
+#define T_DAWN          BAR(37)
+#define T_NIGHT         BAR(41)
+#define T_NIGHT_END     BAR(42)
+#define T_EYES          BAR(43)
+#define T_FADE          BEAT(45, 2)
 
 // BG1 (Eternatus) uses a 256x512 map: the picture is at the top, the rest is empty.
-// Scrolling from RISE_Y_START to RISE_Y_END lets it rise from below the screen.
 #define RISE_Y_START    342
 #define RISE_Y_END      518
+#define CORE_X          88  // Eternatus' core on screen once it has risen
+#define CORE_Y          96
 
-#define BG_PAL_SKY      0
-#define BG_PAL_CLOUDS   1
+#define BG_PAL_SKY       0
+#define BG_PAL_CLOUDS    1
 #define BG_PAL_ETERNATUS 14
+#define BG_PAL_TEXT      15
 
-#define TAG_GEM         0x7A00
-#define TAG_SPARKLE     0x7A01
+#define TAG_GEM          0x7A00
+#define TAG_SPARKLE      0x7A01
 #define TAG_INTRO_SPRITES 0x7A02
+#define TAG_ORB          0x7A03
+#define TAG_SHIELD       0x7A04
+#define TAG_IMPACT       0x7A05
+#define TAG_GEM_HALVES   0x7A06
+#define TAG_HERO         0x7A10 // + enum Hero
+
+enum Hero
+{
+    HERO_ZACIAN,
+    HERO_ZAMAZENTA,
+    HERO_ZACIAN_CROWNED,
+    HERO_ZAMAZENTA_CROWNED,
+    HERO_COUNT,
+};
+
+static const u16 sHeroSpecies[HERO_COUNT] =
+{
+    [HERO_ZACIAN] = SPECIES_ZACIAN,
+    [HERO_ZAMAZENTA] = SPECIES_ZAMAZENTA,
+    [HERO_ZACIAN_CROWNED] = SPECIES_ZACIAN_CROWNED,
+    [HERO_ZAMAZENTA_CROWNED] = SPECIES_ZAMAZENTA_CROWNED,
+};
 
 static const u32 sSky_Gfx[] = INCGFX_U32("graphics/tourmaline_intro/sky.png", ".4bpp.smol");
 static const u32 sSky_Tilemap[] = INCGFX_U32("graphics/tourmaline_intro/sky.bin", ".smolTM");
 static const u16 sSkyNight_Pal[] = INCBIN_U16("graphics/tourmaline_intro/sky_night.gbapal");
 static const u16 sSkyRed_Pal[] = INCBIN_U16("graphics/tourmaline_intro/sky_red.gbapal");
+static const u16 sSkyDawn_Pal[] = INCBIN_U16("graphics/tourmaline_intro/sky_dawn.gbapal");
 static const u32 sClouds_Gfx[] = INCGFX_U32("graphics/tourmaline_intro/clouds.png", ".4bpp.smol");
 static const u32 sClouds_Tilemap[] = INCGFX_U32("graphics/tourmaline_intro/clouds.bin", ".smolTM");
 static const u16 sClouds_Pal[] = INCBIN_U16("graphics/tourmaline_intro/clouds.gbapal");
@@ -70,36 +118,187 @@ static const u32 sEternatus_Tilemap[] = INCGFX_U32("graphics/tourmaline_intro/et
 static const u16 sEternatus_Pal[] = INCBIN_U16("graphics/tourmaline_intro/eternatus.gbapal");
 static const u32 sGem_Gfx[] = INCGFX_U32("graphics/tourmaline_intro/gem.png", ".4bpp");
 static const u32 sSparkle_Gfx[] = INCGFX_U32("graphics/tourmaline_intro/sparkle.png", ".4bpp");
+static const u32 sOrb_Gfx[] = INCGFX_U32("graphics/tourmaline_intro/orb.png", ".4bpp");
+static const u32 sShield_Gfx[] = INCGFX_U32("graphics/tourmaline_intro/shield.png", ".4bpp");
+static const u32 sImpact_Gfx[] = INCGFX_U32("graphics/tourmaline_intro/impact.png", ".4bpp");
+static const u32 sGemHalves_Gfx[] = INCGFX_U32("graphics/tourmaline_intro/gem_halves.png", ".4bpp");
 static const u16 sSprites_Pal[] = INCBIN_U16("graphics/tourmaline_intro/sprites.gbapal");
 
 static const struct SpriteSheet sSpriteSheets[] =
 {
     {sGem_Gfx, 32 * 32 / 2, TAG_GEM},
     {sSparkle_Gfx, 8 * 32 / 2, TAG_SPARKLE},
+    {sOrb_Gfx, 16 * 32 / 2, TAG_ORB},
+    {sShield_Gfx, 64 * 64 / 2, TAG_SHIELD},
+    {sImpact_Gfx, 32 * 64 / 2, TAG_IMPACT},
+    {sGemHalves_Gfx, 32 * 64 / 2, TAG_GEM_HALVES},
     {},
 };
 
 static const struct SpritePalette sSpritePalette = {sSprites_Pal, TAG_INTRO_SPRITES};
 
-static const struct OamData sOam_Gem =
+// ---------------------------------------------------------------- story text
+
+enum { WIN_TOP, WIN_BOTTOM, WIN_COUNT };
+
+static const struct BgTemplate sBgTemplates[] =
 {
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(32x32),
-    .size = SPRITE_SIZE(32x32),
-    .priority = 0,
+    {.bg = 0, .charBaseIndex = 3, .mapBaseIndex = 31, .screenSize = 0, .paletteMode = 0, .priority = 0, .baseTile = 0},
+    {.bg = 1, .charBaseIndex = 2, .mapBaseIndex = 4, .screenSize = 2, .paletteMode = 0, .priority = 1, .baseTile = 0},
+    {.bg = 2, .charBaseIndex = 1, .mapBaseIndex = 29, .screenSize = 0, .paletteMode = 0, .priority = 2, .baseTile = 0},
+    {.bg = 3, .charBaseIndex = 0, .mapBaseIndex = 30, .screenSize = 0, .paletteMode = 0, .priority = 3, .baseTile = 0},
 };
 
-static const struct OamData sOam_Sparkle =
+static const struct WindowTemplate sWindowTemplates[] =
 {
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(8x8),
-    .size = SPRITE_SIZE(8x8),
-    .priority = 0,
+    [WIN_TOP]    = {.bg = 0, .tilemapLeft = 1, .tilemapTop = 1, .width = 28, .height = 4, .paletteNum = BG_PAL_TEXT, .baseBlock = 1},
+    [WIN_BOTTOM] = {.bg = 0, .tilemapLeft = 1, .tilemapTop = 15, .width = 28, .height = 4, .paletteNum = BG_PAL_TEXT, .baseBlock = 1 + 28 * 4},
+    DUMMY_WIN_TEMPLATE,
 };
+
+struct StoryText
+{
+    u16 start;
+    u16 end;
+    u8 window;
+    const u8 *line1;
+    const u8 *line2;
+};
+
+static const struct StoryText sStory[] =
+{
+    {BEAT(2, 1),  BEAT(4, 3),  WIN_BOTTOM, COMPOUND_STRING("Long ago, on a silent night,"), COMPOUND_STRING("a star fell from the heavens.")},
+    {BEAT(5, 1),  BEAT(7, 0),  WIN_BOTTOM, COMPOUND_STRING("Its light became a crystal"), COMPOUND_STRING("of two colors…")},
+    {BEAT(7, 1),  BEAT(9, 0),  WIN_BOTTOM, COMPOUND_STRING("…the TOURMALINE,"), COMPOUND_STRING("the beating heart of our land.")},
+    {BEAT(9, 1),  BEAT(11, 0), WIN_BOTTOM, COMPOUND_STRING("But deep beneath the earth,"), COMPOUND_STRING("a shadow awoke.")},
+    {BEAT(12, 2), BEAT(14, 1), WIN_TOP,    COMPOUND_STRING("ETERNATUS."), COMPOUND_STRING("It hungered for the crystal's power.")},
+    {BEAT(16, 0), BEAT(17, 2), WIN_TOP,    COMPOUND_STRING("The sky burned red."), COMPOUND_STRING("The Darkest Day had begun.")},
+    {BEAT(17, 3), BEAT(18, 3), WIN_TOP,    COMPOUND_STRING("Then two heroes"), COMPOUND_STRING("rose against the darkness.")},
+    {BEAT(19, 1), BEAT(20, 0), WIN_TOP,    COMPOUND_STRING("ZACIAN,"), COMPOUND_STRING("the hero of the sword…")},
+    {BEAT(20, 1), BEAT(21, 0), WIN_TOP,    COMPOUND_STRING("…and ZAMAZENTA,"), COMPOUND_STRING("the hero of the shield!")},
+    {BEAT(30, 0), BEAT(31, 1), WIN_TOP,    COMPOUND_STRING("But the darkness was too strong."), COMPOUND_STRING("The heroes began to falter…")},
+    {BEAT(31, 2), BEAT(33, 1), WIN_TOP,    COMPOUND_STRING("…until the TOURMALINE"), COMPOUND_STRING("answered their courage!")},
+    {BEAT(37, 2), BEAT(39, 1), WIN_TOP,    COMPOUND_STRING("ETERNATUS fell into"), COMPOUND_STRING("a deep, deep sleep.")},
+    {BEAT(39, 2), BEAT(41, 0), WIN_TOP,    COMPOUND_STRING("But the TOURMALINE broke in two,"), COMPOUND_STRING("and its halves were lost.")},
+    {BEAT(41, 1), BEAT(43, 0), WIN_TOP,    COMPOUND_STRING("Ages have passed since then."), COMPOUND_STRING("Now the shadow stirs again…")},
+    {BEAT(43, 2), BEAT(45, 2), WIN_BOTTOM, COMPOUND_STRING("…and a new legend"), COMPOUND_STRING("is about to begin.")},
+};
+
+#define TEXT_FADE_FRAMES 16
+
+// ---------------------------------------------------------------- hero movement: keyframes
+
+struct Key
+{
+    u16 t;
+    s16 x;
+    s16 y;
+};
+
+#define KEY_END {0xFFFF, 0, 0}
+
+#define ZACIAN_X     52
+#define ZAMAZENTA_X  188
+#define HERO_Y       116
+
+static const struct Key sZacianKeys[] =
+{
+    {0, -48, HERO_Y},
+    {T_ZACIAN, -48, HERO_Y},
+    {T_ZACIAN + 24, ZACIAN_X, HERO_Y},
+    // two slashes in bar 23
+    {BAR(23) - 12, ZACIAN_X, HERO_Y},
+    {BAR(23), CORE_X + 8, CORE_Y - 10},
+    {BAR(23) + 26, ZACIAN_X, HERO_Y},
+    {BEAT(23, 2) - 12, ZACIAN_X, HERO_Y},
+    {BEAT(23, 2), CORE_X + 20, CORE_Y - 20},
+    {BEAT(23, 2) + 26, ZACIAN_X, HERO_Y},
+    // dodges the second beam
+    {BEAT(25, 2), ZACIAN_X, HERO_Y},
+    {BEAT(25, 2) + 14, ZACIAN_X - 6, HERO_Y - 44},
+    {BEAT(25, 2) + 30, ZACIAN_X, HERO_Y},
+    // joins Zamazenta's attack
+    {BAR(28) - 12, ZACIAN_X, HERO_Y},
+    {BAR(28), CORE_X + 6, CORE_Y - 6},
+    {BAR(28) + 26, ZACIAN_X, HERO_Y},
+    // thrown back by the counter
+    {T_COUNTER + 6, ZACIAN_X, HERO_Y},
+    {T_COUNTER + 22, 22, HERO_Y + 8},
+    {T_SHATTER, 22, HERO_Y + 8},
+    {BAR(34), ZACIAN_X, HERO_Y},
+    // the final strike
+    {T_FINAL_STRIKE - 14, ZACIAN_X, HERO_Y},
+    {T_FINAL_STRIKE, CORE_X - 4, CORE_Y},
+    KEY_END,
+};
+
+static const struct Key sZamazentaKeys[] =
+{
+    {0, 290, HERO_Y},
+    {T_ZAMAZENTA, 290, HERO_Y},
+    {T_ZAMAZENTA + 24, ZAMAZENTA_X, HERO_Y},
+    // charges in bar 27
+    {BAR(27) - 14, ZAMAZENTA_X, HERO_Y},
+    {BAR(27), CORE_X + 30, CORE_Y},
+    {BAR(27) + 30, ZAMAZENTA_X, HERO_Y},
+    {T_COUNTER + 6, ZAMAZENTA_X, HERO_Y},
+    {T_COUNTER + 22, 220, HERO_Y + 8},
+    {T_SHATTER, 220, HERO_Y + 8},
+    {BAR(34), ZAMAZENTA_X, HERO_Y},
+    {T_FINAL_STRIKE - 14, ZAMAZENTA_X, HERO_Y},
+    {T_FINAL_STRIKE, CORE_X + 12, CORE_Y + 4},
+    KEY_END,
+};
+
+// the two halves of the broken crystal drift apart in the epilogue
+static const struct Key sPinkHalfKeys[] =
+{
+    {T_DAWN, 116, 70},
+    {BAR(38), 100, 76},
+    {BAR(41), -24, 150},
+    KEY_END,
+};
+
+static const struct Key sGreenHalfKeys[] =
+{
+    {T_DAWN, 124, 70},
+    {BAR(38), 140, 76},
+    {BAR(41), 264, 150},
+    KEY_END,
+};
+
+static s32 Ease(s32 p) // 0..256, smoothstep
+{
+    return p * p * (768 - 2 * p) / 65536;
+}
+
+static void GetKeyPos(const struct Key *keys, u32 t, s16 *x, s16 *y)
+{
+    u32 i;
+
+    for (i = 0; keys[i + 1].t != 0xFFFF && keys[i + 1].t <= t; i++)
+        ;
+    if (keys[i + 1].t == 0xFFFF || t <= keys[i].t)
+    {
+        *x = keys[i].x;
+        *y = keys[i].y;
+    }
+    else
+    {
+        s32 p = Ease((t - keys[i].t) * 256 / (keys[i + 1].t - keys[i].t));
+        *x = keys[i].x + (keys[i + 1].x - keys[i].x) * p / 256;
+        *y = keys[i].y + (keys[i + 1].y - keys[i].y) * p / 256;
+    }
+}
+
+// ---------------------------------------------------------------- sprites
+
+static const struct OamData sOam_32x32 = {.shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 0};
+static const struct OamData sOam_32x32_Affine = {.affineMode = ST_OAM_AFFINE_DOUBLE, .shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 0};
+static const struct OamData sOam_8x8 = {.shape = SPRITE_SHAPE(8x8), .size = SPRITE_SIZE(8x8), .priority = 0};
+static const struct OamData sOam_16x16 = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 0};
+static const struct OamData sOam_64x64 = {.shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 1};
+static const struct OamData sOam_Shield = {.objMode = ST_OAM_OBJ_BLEND, .shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 0};
 
 static const union AnimCmd sAnim_Sparkle[] =
 {
@@ -109,45 +308,48 @@ static const union AnimCmd sAnim_Sparkle[] =
     ANIMCMD_FRAME(3, 6),
     ANIMCMD_END,
 };
+static const union AnimCmd *const sAnims_Sparkle[] = {sAnim_Sparkle};
 
-static const union AnimCmd *const sAnims_Sparkle[] =
-{
-    sAnim_Sparkle,
-};
+static const union AnimCmd sAnim_Orb[] = {ANIMCMD_FRAME(0, 3), ANIMCMD_FRAME(4, 3), ANIMCMD_JUMP(0)};
+static const union AnimCmd *const sAnims_Orb[] = {sAnim_Orb};
 
-static void SpriteCB_Gem(struct Sprite *sprite);
+static const union AnimCmd sAnim_Impact[] = {ANIMCMD_FRAME(0, 5), ANIMCMD_FRAME(16, 6), ANIMCMD_END};
+static const union AnimCmd *const sAnims_Impact[] = {sAnim_Impact};
+
+static const union AnimCmd sAnim_HalfPink[] = {ANIMCMD_FRAME(0, 1), ANIMCMD_END};
+static const union AnimCmd sAnim_HalfGreen[] = {ANIMCMD_FRAME(16, 1), ANIMCMD_END};
+static const union AnimCmd *const sAnims_Halves[] = {sAnim_HalfPink, sAnim_HalfGreen};
+
+static void SpriteCB_FallingStar(struct Sprite *sprite);
 static void SpriteCB_Sparkle(struct Sprite *sprite);
+static void SpriteCB_Orb(struct Sprite *sprite);
+static void SpriteCB_DestroyAtEnd(struct Sprite *sprite);
 
-static const struct SpriteTemplate sSpriteTemplate_Gem =
-{
-    .tileTag = TAG_GEM,
-    .paletteTag = TAG_INTRO_SPRITES,
-    .oam = &sOam_Gem,
-    .anims = gDummySpriteAnimTable,
-    .images = NULL,
-    .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCB_Gem,
-};
+#define TEMPLATE(tag, oam_, anims_, cb) {.tileTag = tag, .paletteTag = TAG_INTRO_SPRITES, .oam = oam_, .anims = anims_, \
+                                         .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = cb}
 
-static const struct SpriteTemplate sSpriteTemplate_Sparkle =
-{
-    .tileTag = TAG_SPARKLE,
-    .paletteTag = TAG_INTRO_SPRITES,
-    .oam = &sOam_Sparkle,
-    .anims = sAnims_Sparkle,
-    .images = NULL,
-    .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCB_Sparkle,
-};
+static const struct SpriteTemplate sSpriteTemplate_FallingStar = TEMPLATE(TAG_GEM, &sOam_32x32, gDummySpriteAnimTable, SpriteCB_FallingStar);
+static const struct SpriteTemplate sSpriteTemplate_Crystal = TEMPLATE(TAG_GEM, &sOam_32x32_Affine, gDummySpriteAnimTable, SpriteCallbackDummy);
+static const struct SpriteTemplate sSpriteTemplate_Sparkle = TEMPLATE(TAG_SPARKLE, &sOam_8x8, sAnims_Sparkle, SpriteCB_Sparkle);
+static const struct SpriteTemplate sSpriteTemplate_Orb = TEMPLATE(TAG_ORB, &sOam_16x16, sAnims_Orb, SpriteCB_Orb);
+static const struct SpriteTemplate sSpriteTemplate_Shield = TEMPLATE(TAG_SHIELD, &sOam_Shield, gDummySpriteAnimTable, SpriteCallbackDummy);
+static const struct SpriteTemplate sSpriteTemplate_Impact = TEMPLATE(TAG_IMPACT, &sOam_32x32, sAnims_Impact, SpriteCB_DestroyAtEnd);
+static const struct SpriteTemplate sSpriteTemplate_Half = TEMPLATE(TAG_GEM_HALVES, &sOam_32x32, sAnims_Halves, SpriteCallbackDummy);
 
 static EWRAM_DATA struct
 {
     u16 timer;
     u16 cloudX;
     u8 flash;
+    u8 shake;
+    u16 flashColor;
+    u8 heroSprite[HERO_COUNT];
+    u8 crystalSprite;
+    u8 shieldSprite;
+    u8 halfSprite[2];
+    u8 textShown;  // index + 1 of the story text on screen, 0 = none
+    bool8 windowsReady;
 } sIntro = {0};
-
-// ---------------------------------------------------------------- sprites
 
 #define sTimer  data[0]
 #define sDriftY data[1]
@@ -167,7 +369,13 @@ static void SpriteCB_Sparkle(struct Sprite *sprite)
         DestroySprite(sprite);
 }
 
-static void SpriteCB_Gem(struct Sprite *sprite)
+static void SpriteCB_DestroyAtEnd(struct Sprite *sprite)
+{
+    if (sprite->animEnded)
+        DestroySprite(sprite);
+}
+
+static void SpriteCB_FallingStar(struct Sprite *sprite)
 {
     sprite->x -= 3;
     sprite->y += 2;
@@ -177,8 +385,126 @@ static void SpriteCB_Gem(struct Sprite *sprite)
         DestroySprite(sprite);
 }
 
-#undef sTimer
 #undef sDriftY
+
+// energy balls: fly in a straight line from (x2, y2) to their target in sDuration frames, then burst
+#define sStartX   data[1]
+#define sStartY   data[2]
+#define sTargetX  data[3]
+#define sTargetY  data[4]
+#define sDuration data[5]
+
+static void CreateImpact(s16 x, s16 y)
+{
+    CreateSprite(&sSpriteTemplate_Impact, x, y, 0);
+}
+
+static void SpriteCB_Orb(struct Sprite *sprite)
+{
+    sprite->sTimer++;
+    sprite->x = sprite->sStartX + (sprite->sTargetX - sprite->sStartX) * sprite->sTimer / sprite->sDuration;
+    sprite->y = sprite->sStartY + (sprite->sTargetY - sprite->sStartY) * sprite->sTimer / sprite->sDuration;
+    if (sprite->sTimer >= sprite->sDuration)
+    {
+        if (Random() % 2)
+            CreateImpact(sprite->x, sprite->y);
+        DestroySprite(sprite);
+    }
+}
+
+static void FireOrb(s16 targetX, s16 targetY)
+{
+    u8 spriteId = CreateSprite(&sSpriteTemplate_Orb, CORE_X, CORE_Y, 1);
+    if (spriteId != MAX_SPRITES)
+    {
+        struct Sprite *sprite = &gSprites[spriteId];
+        sprite->sStartX = CORE_X;
+        sprite->sStartY = CORE_Y;
+        sprite->sTargetX = targetX + (Random() % 9) - 4;
+        sprite->sTargetY = targetY + (Random() % 9) - 4;
+        sprite->sDuration = 20;
+    }
+}
+
+#undef sTimer
+#undef sStartX
+#undef sStartY
+#undef sTargetX
+#undef sTargetY
+#undef sDuration
+
+static void LoadHeroes(void)
+{
+    u32 i;
+
+    for (i = 0; i < HERO_COUNT; i++)
+    {
+        struct CompressedSpriteSheet sheet = {gSpeciesInfo[sHeroSpecies[i]].frontPic, 64 * 64 / 2, TAG_HERO + i};
+        struct SpriteTemplate template = {.tileTag = TAG_HERO + i, .paletteTag = TAG_HERO + i, .oam = &sOam_64x64,
+                                          .anims = gDummySpriteAnimTable, .images = NULL,
+                                          .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy};
+        LoadCompressedSpriteSheet(&sheet);
+        LoadSpritePaletteWithTag(gSpeciesInfo[sHeroSpecies[i]].palette, TAG_HERO + i);
+        sIntro.heroSprite[i] = CreateSprite(&template, -64, HERO_Y, 2);
+        gSprites[sIntro.heroSprite[i]].invisible = TRUE;
+        // Zacian stands on the left and looks to the right
+        gSprites[sIntro.heroSprite[i]].hFlip = (i == HERO_ZACIAN || i == HERO_ZACIAN_CROWNED);
+    }
+}
+
+static void UpdateHeroes(u32 t)
+{
+    bool32 crowned = (t >= T_SHATTER);
+    bool32 shown = (t >= T_ZACIAN && t < T_DAWN);
+    s16 x, y;
+    u32 i;
+
+    for (i = 0; i < HERO_COUNT; i++)
+    {
+        struct Sprite *sprite = &gSprites[sIntro.heroSprite[i]];
+        bool32 isCrowned = (i >= HERO_ZACIAN_CROWNED);
+        GetKeyPos((i == HERO_ZACIAN || i == HERO_ZACIAN_CROWNED) ? sZacianKeys : sZamazentaKeys, t, &x, &y);
+        sprite->x = x;
+        sprite->y = y;
+        sprite->invisible = !shown || (isCrowned != crowned);
+    }
+}
+
+static void UpdateCrystal(u32 t)
+{
+    // the crystal in the story (bars 5-9) and the one that answers the heroes (bars 31-33)
+    bool32 story = (t >= T_GEM_APPEARS && t < T_GEM_FADES + 30);
+    bool32 answer = (t >= T_CRYSTAL && t < T_SHATTER);
+    struct Sprite *sprite = &gSprites[sIntro.crystalSprite];
+    s32 scale = 0;
+
+    if (story)
+    {
+        if (t < T_GEM_APPEARS + 40)
+            scale = (t - T_GEM_APPEARS) * 512 / 40;
+        else if (t >= T_GEM_FADES)
+            scale = 512 - (t - T_GEM_FADES) * 512 / 30;
+        else
+            scale = 512 + Sin((t * 4) & 0xFF, 40);
+        sprite->x = 120;
+        sprite->y = 64;
+    }
+    else if (answer)
+    {
+        scale = (t < T_CRYSTAL + 60) ? (t - T_CRYSTAL) * 448 / 60 : 448 + Sin((t * 8) & 0xFF, 64);
+        sprite->x = 120;
+        sprite->y = 104;
+    }
+    sprite->invisible = (scale <= 8);
+    if (!sprite->invisible)
+    {
+        // 0x100 = original size; the matrix holds the inverse
+        s32 inv = 0x10000 / scale;
+        SetOamMatrix(sprite->oam.matrixNum, inv, 0, 0, inv);
+        if ((t % 5) == 0)
+            CreateSparkle(sprite->x - 16 + (Random() % 33), sprite->y - 16 + (Random() % 33));
+    }
+}
 
 // ---------------------------------------------------------------- palettes
 
@@ -209,58 +535,113 @@ static void SetBgColor(u32 palNum, u32 index, u16 color)
     gPlttBufferUnfaded[BG_PLTT_ID(palNum) + index] = color;
 }
 
-static void UpdatePalettes(u32 timer)
+static u16 SkyColor(u32 timer, u32 i)
+{
+    if (timer >= T_DAWN)
+        return LerpColor(sSkyDawn_Pal[i], sSkyNight_Pal[i], Progress(timer, T_NIGHT, T_NIGHT_END));
+    return LerpColor(sSkyNight_Pal[i], sSkyRed_Pal[i], Progress(timer, T_SKY_RED, T_SKY_RED_END));
+}
+
+static bool32 IsCharging(u32 t)
+{
+    return (t >= BEAT(21, 0) && t < BEAT(22, 2)) || (t >= BEAT(25, 0) && t < BEAT(26, 0)) || (t >= T_COUNTER - 30 && t < T_COUNTER + 30);
+}
+
+static void UpdatePalettes(u32 t)
 {
     u32 i;
-    s32 sky = Progress(timer, T_SKY_START, T_SKY_END);
 
-    // sky gradient (colors 1-8)
     for (i = 1; i <= 8; i++)
-        SetBgColor(BG_PAL_SKY, i, LerpColor(sSkyNight_Pal[i], sSkyRed_Pal[i], sky));
-
-    // twinkling stars (colors 9-12), they fade out when the sky turns red
+        SetBgColor(BG_PAL_SKY, i, SkyColor(t, i));
+    // twinkling stars, gone while the sky is red
     for (i = 9; i <= 12; i++)
     {
-        s32 bright = 176 + Sin((timer * 3 + i * 64) & 0xFF, 80);
-        SetBgColor(BG_PAL_SKY, i, LerpColor(ScaleColor(sSkyNight_Pal[i], bright), sSkyRed_Pal[i], sky));
+        s32 bright = 176 + Sin((t * 3 + i * 64) & 0xFF, 80);
+        SetBgColor(BG_PAL_SKY, i, ScaleColor(SkyColor(t, i), bright));
     }
 
-    // Eternatus' markings glow like on the title screen
-    if (timer >= T_RISE_START)
+    if (t < T_DAWN)
     {
-        s32 intensity = Cos(timer & 0xFF, Q_8_8(0.5)) + Q_8_8(0.5);
-        u32 r = 31 - Q_8_8_TO_INT(intensity * 14);
-        u32 g = 14 - Q_8_8_TO_INT(intensity * 12);
-        u32 b = 18 - Q_8_8_TO_INT(intensity * 10);
-        SetBgColor(BG_PAL_ETERNATUS, 15, RGB(r, g, b));
+        // Eternatus' markings glow, brightly while it charges an attack
+        s32 intensity = IsCharging(t) ? Q_8_8(0.1) : Cos(t & 0xFF, Q_8_8(0.5)) + Q_8_8(0.5);
+        SetBgColor(BG_PAL_ETERNATUS, 15, RGB(31 - Q_8_8_TO_INT(intensity * 14), 14 - Q_8_8_TO_INT(intensity * 12), 18 - Q_8_8_TO_INT(intensity * 10)));
     }
+    else
+    {
+        // ages later: only the glowing markings show in the dark
+        s32 in = Progress(t, T_EYES, T_EYES + 90);
+        s32 pulse = Sin((t * 2) & 0xFF, 64) + 192;
+        for (i = 1; i < 16; i++)
+            SetBgColor(BG_PAL_ETERNATUS, i, RGB(1, 0, 3));
+        SetBgColor(BG_PAL_ETERNATUS, 15, LerpColor(RGB(1, 0, 3), RGB(31, 6, 12), in * pulse / 256));
+        SetBgColor(BG_PAL_ETERNATUS, 14, LerpColor(RGB(1, 0, 3), RGB(20, 2, 8), in * pulse / 512));
+    }
+
+    // story text fades in and out
+    if (sIntro.textShown)
+    {
+        const struct StoryText *text = &sStory[sIntro.textShown - 1];
+        s32 a = min(Progress(t, text->start, text->start + TEXT_FADE_FRAMES), 256 - Progress(t, text->end - TEXT_FADE_FRAMES, text->end));
+        SetBgColor(BG_PAL_TEXT, 1, LerpColor(RGB(1, 0, 3), RGB(31, 31, 30), a));
+        SetBgColor(BG_PAL_TEXT, 2, LerpColor(RGB(1, 0, 3), RGB(4, 2, 8), a));
+    }
+    // the text palette takes no part in the flashes: copy it straight to the screen
+    if (!gPaletteFade.active)
+        CpuCopy16(&gPlttBufferUnfaded[BG_PLTT_ID(BG_PAL_TEXT)], &gPlttBufferFaded[BG_PLTT_ID(BG_PAL_TEXT)], PLTT_SIZE_4BPP);
 
     if (!gPaletteFade.active)
     {
-        u32 mask = (1 << BG_PAL_SKY) | (1 << BG_PAL_CLOUDS) | (1 << BG_PAL_ETERNATUS)
-                 | (1 << (16 + IndexOfSpritePaletteTag(TAG_INTRO_SPRITES)));
-        BlendPalettes(mask, sIntro.flash, RGB_WHITE);
+        u32 mask = (1 << BG_PAL_SKY) | (1 << BG_PAL_CLOUDS) | (1 << BG_PAL_ETERNATUS) | (0xFFFF << 16);
+        BlendPalettes(mask, sIntro.flash, sIntro.flashColor);
+        // the heroes weaken after Eternatus' counter
+        if (t >= T_COUNTER + 10 && t < T_SHATTER)
+        {
+            BlendPalettes(1 << (16 + IndexOfSpritePaletteTag(TAG_HERO + HERO_ZACIAN)), 7, RGB(4, 0, 6));
+            BlendPalettes(1 << (16 + IndexOfSpritePaletteTag(TAG_HERO + HERO_ZAMAZENTA)), 7, RGB(4, 0, 6));
+        }
+    }
+}
+
+// ---------------------------------------------------------------- text
+
+static void ShowStoryText(u32 index)
+{
+    static const u8 sColors[3] = {0, 1, 2};
+    const struct StoryText *text = &sStory[index];
+    u32 width = sWindowTemplates[text->window].width * 8;
+    u32 w;
+
+    for (w = 0; w < WIN_COUNT; w++)
+        FillWindowPixelBuffer(w, PIXEL_FILL(0));
+    AddTextPrinterParameterized3(text->window, FONT_NORMAL, GetStringCenterAlignXOffset(FONT_NORMAL, text->line1, width), 1, sColors, TEXT_SKIP_DRAW, text->line1);
+    AddTextPrinterParameterized3(text->window, FONT_NORMAL, GetStringCenterAlignXOffset(FONT_NORMAL, text->line2, width), 16, sColors, TEXT_SKIP_DRAW, text->line2);
+    for (w = 0; w < WIN_COUNT; w++)
+        CopyWindowToVram(w, COPYWIN_GFX);
+    sIntro.textShown = index + 1;
+}
+
+static void UpdateStoryText(u32 t)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sStory); i++)
+    {
+        if (t == sStory[i].start)
+            ShowStoryText(i);
+    }
+    if (sIntro.textShown && t == sStory[sIntro.textShown - 1].end)
+    {
+        u32 w;
+        for (w = 0; w < WIN_COUNT; w++)
+        {
+            FillWindowPixelBuffer(w, PIXEL_FILL(0));
+            CopyWindowToVram(w, COPYWIN_GFX);
+        }
+        sIntro.textShown = 0;
     }
 }
 
 // ---------------------------------------------------------------- scene
-
-static void LoadIntroGraphics(void)
-{
-    DecompressDataWithHeaderVram(sSky_Gfx, (void *)BG_CHAR_ADDR(0));
-    DecompressDataWithHeaderVram(sSky_Tilemap, (void *)BG_SCREEN_ADDR(30));
-    DecompressDataWithHeaderVram(sClouds_Gfx, (void *)BG_CHAR_ADDR(1));
-    DecompressDataWithHeaderVram(sClouds_Tilemap, (void *)BG_SCREEN_ADDR(29));
-    DecompressDataWithHeaderVram(sEternatus_Gfx, (void *)BG_CHAR_ADDR(2));
-    DecompressDataWithHeaderVram(sEternatus_Tilemap, (void *)BG_SCREEN_ADDR(26));
-
-    LoadPalette(sSkyNight_Pal, BG_PLTT_ID(BG_PAL_SKY), PLTT_SIZE_4BPP);
-    LoadPalette(sClouds_Pal, BG_PLTT_ID(BG_PAL_CLOUDS), PLTT_SIZE_4BPP);
-    LoadPalette(sEternatus_Pal, BG_PLTT_ID(BG_PAL_ETERNATUS), PLTT_SIZE_4BPP);
-
-    LoadSpriteSheets(sSpriteSheets);
-    LoadSpritePalette(&sSpritePalette);
-}
 
 static void VBlankCB_TourmalineIntro(void)
 {
@@ -271,6 +652,8 @@ static void VBlankCB_TourmalineIntro(void)
 
 static void SetUpScene(void)
 {
+    u32 w;
+
     SetVBlankCallback(NULL);
     SetGpuReg(REG_OFFSET_DISPCNT, 0);
     SetGpuReg(REG_OFFSET_BLDCNT, 0);
@@ -285,79 +668,241 @@ static void SetUpScene(void)
     FreeAllSpritePalettes();
     gReservedSpritePaletteCount = 0;
 
-    LoadIntroGraphics();
+    ResetBgsAndClearDma3BusyFlags(0);
+    InitBgsFromTemplates(0, sBgTemplates, ARRAY_COUNT(sBgTemplates));
+    InitWindows(sWindowTemplates);
+    DeactivateAllTextPrinters();
+    sIntro.windowsReady = TRUE;
+    for (w = 0; w < WIN_COUNT; w++)
+    {
+        FillWindowPixelBuffer(w, PIXEL_FILL(0));
+        PutWindowTilemap(w);
+        CopyWindowToVram(w, COPYWIN_FULL);
+    }
 
-    SetGpuReg(REG_OFFSET_BG3CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(30) | BGCNT_16COLOR | BGCNT_TXT256x256);
+    DecompressDataWithHeaderVram(sSky_Gfx, (void *)BG_CHAR_ADDR(0));
+    DecompressDataWithHeaderVram(sSky_Tilemap, (void *)BG_SCREEN_ADDR(30));
+    DecompressDataWithHeaderVram(sClouds_Gfx, (void *)BG_CHAR_ADDR(1));
+    DecompressDataWithHeaderVram(sClouds_Tilemap, (void *)BG_SCREEN_ADDR(29));
+    DecompressDataWithHeaderVram(sEternatus_Gfx, (void *)BG_CHAR_ADDR(2));
+    DecompressDataWithHeaderVram(sEternatus_Tilemap, (void *)BG_SCREEN_ADDR(4)); // screen blocks 4-5: the text tiles fill char base 3
+    LoadPalette(sSkyNight_Pal, BG_PLTT_ID(BG_PAL_SKY), PLTT_SIZE_4BPP);
+    LoadPalette(sClouds_Pal, BG_PLTT_ID(BG_PAL_CLOUDS), PLTT_SIZE_4BPP);
+    LoadPalette(sEternatus_Pal, BG_PLTT_ID(BG_PAL_ETERNATUS), PLTT_SIZE_4BPP);
+
+    LoadSpriteSheets(sSpriteSheets);
+    LoadSpritePalette(&sSpritePalette);
+    LoadHeroes();
+    sIntro.crystalSprite = CreateSprite(&sSpriteTemplate_Crystal, 120, 64, 0);
+    gSprites[sIntro.crystalSprite].invisible = TRUE;
+    sIntro.shieldSprite = CreateSprite(&sSpriteTemplate_Shield, ZAMAZENTA_X - 26, HERO_Y - 6, 0);
+    gSprites[sIntro.shieldSprite].invisible = TRUE;
+    sIntro.halfSprite[0] = MAX_SPRITES;
+    sIntro.halfSprite[1] = MAX_SPRITES;
+
+    // the bg library only writes the control registers in ShowBg, and the layers are switched on by hand here
+    SetGpuReg(REG_OFFSET_BG0CNT, BGCNT_PRIORITY(0) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(31) | BGCNT_16COLOR | BGCNT_TXT256x256);
+    SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(4) | BGCNT_16COLOR | BGCNT_TXT256x512);
     SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(29) | BGCNT_16COLOR | BGCNT_TXT256x256);
-    SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(26) | BGCNT_16COLOR | BGCNT_TXT256x512);
+    SetGpuReg(REG_OFFSET_BG3CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(30) | BGCNT_16COLOR | BGCNT_TXT256x256);
     SetGpuReg(REG_OFFSET_BG3HOFS, 0);
     SetGpuReg(REG_OFFSET_BG3VOFS, 0);
     SetGpuReg(REG_OFFSET_BG2HOFS, 0);
     SetGpuReg(REG_OFFSET_BG2VOFS, 0);
     SetGpuReg(REG_OFFSET_BG1HOFS, 0);
     SetGpuReg(REG_OFFSET_BG1VOFS, RISE_Y_START);
-    // storm clouds are drawn see-through over the sky
-    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG2 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG3);
-    SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(0, 16));
+    SetGpuReg(REG_OFFSET_BG0HOFS, 0);
+    SetGpuReg(REG_OFFSET_BG0VOFS, 0);
+    // storm clouds are drawn see-through over the sky; the shield blends with the same strength
+    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG2 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG1 | BLDCNT_TGT2_BG3 | BLDCNT_TGT2_OBJ);
+    SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(10, 10));
 
     sIntro.timer = 0;
     sIntro.cloudX = 0;
     sIntro.flash = 0;
+    sIntro.shake = 0;
+    sIntro.flashColor = RGB_WHITE;
+    sIntro.textShown = 0;
 
     UpdatePalettes(0);
     BeginNormalPaletteFade(PALETTES_ALL, 2, 16, 0, RGB_BLACK);
     SetVBlankCallback(VBlankCB_TourmalineIntro);
-    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
     m4aSongNumStart(MUS_INTRO);
+}
+
+static void Flash(u8 strength, u16 color, u8 shake)
+{
+    sIntro.flash = strength;
+    sIntro.flashColor = color;
+    if (shake > sIntro.shake)
+        sIntro.shake = shake;
+}
+
+static void ShowHalves(void)
+{
+    u32 i;
+
+    for (i = 0; i < 2; i++)
+    {
+        sIntro.halfSprite[i] = CreateSprite(&sSpriteTemplate_Half, 120, 70, 0);
+        if (sIntro.halfSprite[i] != MAX_SPRITES)
+            StartSpriteAnim(&gSprites[sIntro.halfSprite[i]], i);
+    }
+}
+
+static void UpdateHalves(u32 t)
+{
+    u32 i;
+    s16 x, y;
+
+    for (i = 0; i < 2; i++)
+    {
+        if (sIntro.halfSprite[i] == MAX_SPRITES)
+            continue;
+        GetKeyPos(i == 0 ? sPinkHalfKeys : sGreenHalfKeys, t, &x, &y);
+        gSprites[sIntro.halfSprite[i]].x = x;
+        gSprites[sIntro.halfSprite[i]].y = y;
+        if (t % 6 == i * 3)
+            CreateSparkle(x - 4 + (Random() % 9), y - 4 + (Random() % 9));
+    }
 }
 
 static void UpdateScene(void)
 {
     u32 t = sIntro.timer;
-    s32 shake = 0;
+    s32 shakeX = 0, shakeY = 0;
+    u32 dispcnt = GetGpuReg(REG_OFFSET_DISPCNT);
 
-    if (t == T_GEM)
-        CreateSprite(&sSpriteTemplate_Gem, DISPLAY_WIDTH + 24, -16, 0);
-
-    // storm clouds roll in with the red sky
-    if (t == T_SKY_START)
-        SetGpuReg(REG_OFFSET_DISPCNT, GetGpuReg(REG_OFFSET_DISPCNT) | DISPCNT_BG2_ON);
-    if (t >= T_SKY_START)
+    // --- prologue: the falling star and the crystal
+    if (t == T_STAR_FALLS)
+        CreateSprite(&sSpriteTemplate_FallingStar, DISPLAY_WIDTH + 24, -16, 0);
+    if (t == T_GEM_APPEARS)
     {
-        s32 alpha = Progress(t, T_SKY_START, T_SKY_END) * 14 / 256;
+        u32 i;
+        for (i = 0; i < 12; i++)
+            CreateSparkle(120 - 24 + (Random() % 49), 64 - 24 + (Random() % 49));
+    }
+    UpdateCrystal(t);
+
+    // --- the Darkest Day: red sky, storm clouds, Eternatus rises
+    if (t == T_SKY_RED)
+        dispcnt |= DISPCNT_BG2_ON;
+    if (t >= T_SKY_RED && t < T_DAWN)
+    {
+        s32 alpha = Progress(t, T_SKY_RED, T_SKY_RED_END) * 12 / 256;
         SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(alpha, 16 - alpha / 2));
         sIntro.cloudX += (t >= T_RISE_START) ? 2 : 1;
     }
-
-    // Eternatus rises from below
     if (t == T_RISE_START)
-        SetGpuReg(REG_OFFSET_DISPCNT, GetGpuReg(REG_OFFSET_DISPCNT) | DISPCNT_BG1_ON);
-    if (t >= T_RISE_START)
+        dispcnt |= DISPCNT_BG1_ON;
+    if (t >= T_RISE_START && t < T_DAWN)
     {
         s32 p = Progress(t, T_RISE_START, T_RISE_END);
         s32 eased = 256 - (256 - p) * (256 - p) / 256;
         SetGpuReg(REG_OFFSET_BG1VOFS, (RISE_Y_START + (RISE_Y_END - RISE_Y_START) * eased / 256) & 0x1FF);
     }
+    if (t >= BAR(12) && t < T_RISE_END + 60 && (t % 8) == 0)
+        sIntro.shake = max(sIntro.shake, 8);
+    if (t == T_ROAR)
+        PlayCry_NormalNoDucking(SPECIES_ETERNATUS, 0, CRY_VOLUME, CRY_PRIORITY_NORMAL);
+    if (t == T_HITS || t == T_HITS + 30 || t == T_HITS + 60)
+        Flash(12, RGB_WHITE, 16);
 
-    if ((t >= T_SHAKE_START && t < T_SHAKE_END) || (t >= T_FLASH_1 && t < T_FLASH_3 + 20))
-        shake = (s32)(Random() % 3) - 1;
-    SetGpuReg(REG_OFFSET_BG1HOFS, shake);
-    SetGpuReg(REG_OFFSET_BG2HOFS, sIntro.cloudX / 2 + shake);
-    SetGpuReg(REG_OFFSET_BG3HOFS, 0);
+    // --- the heroes
+    if (t == T_ZACIAN + 20)
+        PlayCry_NormalNoDucking(SPECIES_ZACIAN, 0, CRY_VOLUME, CRY_PRIORITY_NORMAL);
+    if (t == T_ZAMAZENTA + 20)
+        PlayCry_NormalNoDucking(SPECIES_ZAMAZENTA, 0, CRY_VOLUME, CRY_PRIORITY_NORMAL);
+    UpdateHeroes(t);
 
-    if (t == T_CRY)
-        PlayCry_Normal(SPECIES_ETERNATUS, 0);
+    // --- the battle
+    if (t >= T_BEAM_1 && t < BEAT(22, 2) && (t % 5) == 0)
+        FireOrb(ZAMAZENTA_X - 30, HERO_Y - 6);
+    gSprites[sIntro.shieldSprite].invisible = !(t >= T_SHIELD && t < T_SHIELD_END && (t < T_SHIELD_END - 20 || (t & 2)));
+    if (t >= T_SHIELD && t < T_SHIELD_END && (t % 7) == 0)
+        CreateSparkle(ZAMAZENTA_X - 44 + (Random() % 33), HERO_Y - 30 + (Random() % 49));
+    if (t >= T_BEAM_2 && t < BEAT(25, 3) && (t % 5) == 0)
+        FireOrb(ZACIAN_X + (Random() % 24), HERO_Y + 12);
+    if (t == BAR(23) || t == BEAT(23, 2) || t == BAR(27) || t == BAR(28))
+    {
+        CreateImpact(CORE_X + 10 + (Random() % 16), CORE_Y - 10 + (Random() % 16));
+        CreateImpact(CORE_X - 10 + (Random() % 16), CORE_Y + (Random() % 16));
+        Flash(10, RGB_WHITE, 18);
+    }
+    if (t == T_COUNTER)
+    {
+        Flash(14, RGB(31, 4, 8), 40);
+        PlayCry_NormalNoDucking(SPECIES_ETERNATUS, 0, CRY_VOLUME, CRY_PRIORITY_NORMAL);
+    }
 
-    // flashes on the three orchestra hits
-    if (t == T_FLASH_1 || t == T_FLASH_2 || t == T_FLASH_3)
-        sIntro.flash = FLASH_STRENGTH;
-    else if (sIntro.flash != 0)
+    // --- the crystal answers: Crowned forms
+    if (t == T_SHATTER)
+    {
+        u32 i;
+        for (i = 0; i < 20; i++)
+            CreateSparkle(120 - 40 + (Random() % 81), 104 - 40 + (Random() % 81));
+        Flash(16, RGB_WHITE, 0);
+    }
+    if (t == T_CROWNED_CRY)
+        PlayCry_NormalNoDucking(SPECIES_ZACIAN_CROWNED, 0, CRY_VOLUME, CRY_PRIORITY_NORMAL);
+    if (t == T_CROWNED_CRY + 30)
+        PlayCry_NormalNoDucking(SPECIES_ZAMAZENTA_CROWNED, 0, CRY_VOLUME, CRY_PRIORITY_NORMAL);
+
+    // --- the final strike: everything turns white
+    if (t == T_FINAL_STRIKE)
+    {
+        CreateImpact(CORE_X, CORE_Y);
+        PlayCry_NormalNoDucking(SPECIES_ETERNATUS, 0, CRY_VOLUME, CRY_PRIORITY_NORMAL);
+        sIntro.shake = 60;
+        sIntro.flashColor = RGB_WHITE;
+    }
+    if (t >= T_FINAL_STRIKE && t < T_DAWN)
+        sIntro.flash = min(16, (t - T_FINAL_STRIKE) / 3 + 6);
+
+    // --- epilogue
+    if (t == T_DAWN)
+    {
+        dispcnt &= ~(DISPCNT_BG1_ON | DISPCNT_BG2_ON);
+        SetGpuReg(REG_OFFSET_BG1VOFS, RISE_Y_END & 0x1FF);
+        ShowHalves();
+    }
+    if (t >= T_DAWN && t < T_DAWN + 64)
+        sIntro.flash = 16 - (t - T_DAWN) / 4;
+    UpdateHalves(t);
+    if (t == T_EYES)
+        dispcnt |= DISPCNT_BG1_ON;
+
+    // flashes fade, the screen shakes after hits
+    if (!(t >= T_FINAL_STRIKE && t < T_DAWN + 64) && sIntro.flash != 0 && (t % 2) == 0)
         sIntro.flash--;
+    if (sIntro.shake)
+    {
+        s32 amp = sIntro.shake >= 20 ? 3 : 2;
+        shakeX = (s32)(Random() % (amp * 2 + 1)) - amp;
+        shakeY = (s32)(Random() % 3) - 1;
+        sIntro.shake--;
+    }
+    SetGpuReg(REG_OFFSET_BG1HOFS, shakeX);
+    if (t >= T_RISE_END)
+        SetGpuReg(REG_OFFSET_BG1VOFS, (RISE_Y_END + shakeY) & 0x1FF);
+    SetGpuReg(REG_OFFSET_BG2HOFS, sIntro.cloudX / 2 + shakeX);
+    SetGpuReg(REG_OFFSET_DISPCNT, dispcnt);
 
+    UpdateStoryText(t);
     UpdatePalettes(t);
 
     if (t == T_FADE)
         BeginNormalPaletteFade(PALETTES_ALL, 4, 0, 16, RGB_WHITEALPHA);
+}
+
+void TourmalineIntro_Free(void)
+{
+    if (sIntro.windowsReady)
+    {
+        FreeAllWindowBuffers();
+        sIntro.windowsReady = FALSE;
+    }
 }
 
 void Task_TourmalineIntro(u8 taskId)
@@ -373,6 +918,7 @@ void Task_TourmalineIntro(u8 taskId)
     if (sIntro.timer > T_FADE && !gPaletteFade.active)
     {
         DestroyTask(taskId);
+        TourmalineIntro_Free();
         SetMainCallback2(CB2_InitTitleScreen);
         return;
     }

@@ -1034,7 +1034,10 @@ void MainCB2_Intro(void)
 static void MainCB2_EndIntro(void)
 {
     if (!UpdatePaletteFade())
+    {
+        TourmalineIntro_Free(); // skipped: free the story text windows
         SetMainCallback2(CB2_InitTitleScreen);
+    }
 }
 
 static void SerialCB_CopyrightScreen(void)
