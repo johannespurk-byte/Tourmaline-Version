@@ -1,4 +1,5 @@
 #include "global.h"
+#include "player_custom.h"
 #include "malloc.h"
 #include "battle_anim.h"
 #include "battle_pyramid.h"
@@ -504,6 +505,32 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Npc2Reflection,        OBJ_EVENT_PAL_TAG_NPC_2_REFLECTION},
     {gObjectEventPal_Npc3Reflection,        OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION},
     {gObjectEventPal_Npc4Reflection,        OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION},
+    {gObjectEventPal_Ethan,                   OBJ_EVENT_PAL_TAG_ETHAN},
+    {gObjectEventPal_Lyra,                    OBJ_EVENT_PAL_TAG_LYRA},
+    {gObjectEventPal_Lucas,                   OBJ_EVENT_PAL_TAG_LUCAS},
+    {gObjectEventPal_Dawn,                    OBJ_EVENT_PAL_TAG_DAWN},
+    {gObjectEventPal_Hilbert,                 OBJ_EVENT_PAL_TAG_HILBERT},
+    {gObjectEventPal_Hilda,                   OBJ_EVENT_PAL_TAG_HILDA},
+    {gObjectEventPal_Nate,                    OBJ_EVENT_PAL_TAG_NATE},
+    {gObjectEventPal_Rosa,                    OBJ_EVENT_PAL_TAG_ROSA},
+    {gObjectEventPal_Calem,                   OBJ_EVENT_PAL_TAG_CALEM},
+    {gObjectEventPal_Serena,                  OBJ_EVENT_PAL_TAG_SERENA},
+    {gObjectEventPal_Elio,                    OBJ_EVENT_PAL_TAG_ELIO},
+    {gObjectEventPal_Selene,                  OBJ_EVENT_PAL_TAG_SELENE},
+    {gObjectEventPal_Victor,                  OBJ_EVENT_PAL_TAG_VICTOR},
+    {gObjectEventPal_Gloria,                  OBJ_EVENT_PAL_TAG_GLORIA},
+    {gObjectEventPal_Cyrus,                   OBJ_EVENT_PAL_TAG_CYRUS},
+    {gObjectEventPal_SkullGrunt,              OBJ_EVENT_PAL_TAG_SKULL_GRUNT},
+    {gObjectEventPal_GalacticGrunt2, OBJ_EVENT_PAL_TAG_GALACTIC_GRUNT_2},
+    {gObjectEventPal_YellGruntF, OBJ_EVENT_PAL_TAG_YELL_GRUNT_F},
+    {gObjectEventPal_Archer, OBJ_EVENT_PAL_TAG_ARCHER},
+    {gObjectEventPal_Lysandre, OBJ_EVENT_PAL_TAG_LYSANDRE},
+    {gObjectEventPal_Guzma, OBJ_EVENT_PAL_TAG_GUZMA},
+    {gObjectEventPal_YellGrunt, OBJ_EVENT_PAL_TAG_YELL_GRUNT},
+    {gObjectEventPal_Piers, OBJ_EVENT_PAL_TAG_PIERS},
+    {gObjectEventPal_MagmaGruntOras,          OBJ_EVENT_PAL_TAG_MAGMA_GRUNT_ORAS},
+    {gPlayerCustomPalette,                  OBJ_EVENT_PAL_TAG_PLAYER_CUSTOM},
+    {gObjectEventPal_Silver,                OBJ_EVENT_PAL_TAG_SILVER},
     {gObjectEventPal_Brendan,               OBJ_EVENT_PAL_TAG_BRENDAN},
     {gObjectEventPal_BrendanReflection,     OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION},
     {gObjectEventPal_BridgeReflection,      OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION},
@@ -3223,6 +3250,9 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
 
     if (graphicsId >= NUM_OBJ_EVENT_GFX)
         graphicsId = OBJ_EVENT_GFX_NINJA_BOY;
+
+    if (PlayerCustom_IsCustomGraphicsId(graphicsId))
+        PlayerCustom_EnsureComposed(); // the builder's graphics info is assembled in EWRAM
 
     return gObjectEventGraphicsInfoPointers[graphicsId];
 }
