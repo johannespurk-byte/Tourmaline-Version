@@ -1920,6 +1920,11 @@ static void LoadPalettes(void)
     LoadPalette(gNamingScreenMenu_Pal, BG_PLTT_ID(0), sizeof(gNamingScreenMenu_Pal));
     LoadPalette(sKeyboard_Pal, BG_PLTT_ID(10), sizeof(sKeyboard_Pal));
     LoadPalette(GetTextWindowPalette(2), BG_PLTT_ID(11), PLTT_SIZE_4BPP);
+    // Tourmaline: violet banner instead of the blue one
+    {
+        static const u16 sBannerColor = RGB(19, 13, 22);
+        LoadPalette(&sBannerColor, BG_PLTT_ID(11) + 15, PLTT_SIZEOF(1));
+    }
 }
 
 static void DrawBgTilemap(u8 bg, const void *src)

@@ -44,6 +44,18 @@ if 'PlayerCustom_GetGraphicsId' not in s:
     open(PATH, 'w', encoding='utf-8').write(s)
     print('patched', PATH)
 
+if 'Tourmaline: violet banner' not in s:
+    rep('''    LoadPalette(GetTextWindowPalette(2), BG_PLTT_ID(11), PLTT_SIZE_4BPP);
+}''', '''    LoadPalette(GetTextWindowPalette(2), BG_PLTT_ID(11), PLTT_SIZE_4BPP);
+    // Tourmaline: violet banner instead of the blue one
+    {
+        static const u16 sBannerColor = RGB(19, 13, 22);
+        LoadPalette(&sBannerColor, BG_PLTT_ID(11) + 15, PLTT_SIZEOF(1));
+    }
+}''')
+    open(PATH, 'w', encoding='utf-8').write(s)
+    print('banner patched')
+
 # ------------------------------------------------------------------ colours
 ORIG = 'dev_scripts/tourmaline/naming_screen_orig/'
 PALS = ['menu', 'page_swap_upper', 'page_swap_lower', 'page_swap_others', 'buttons', 'cursor']
