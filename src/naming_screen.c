@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_lang.h"
 #include "naming_screen.h"
 #include "player_custom.h"
 #include "malloc.h"
@@ -1741,10 +1742,20 @@ static void HandleDpadMovement(struct Task *task)
 #undef tKeyboardEvent
 #undef tButtonId
 
+// Tourmaline: the player's naming screen follows the chosen story language
+static const u8 sText_PlayerNameTitle_DE[] = _("Und wie heißt du?");
+
+static const u8 *NamingScreen_GetTitle(void)
+{
+    if (sNamingScreen->templateNum == NAMING_SCREEN_PLAYER && Tourmaline_IsGerman())
+        return sText_PlayerNameTitle_DE;
+    return sNamingScreen->template->title;
+}
+
 static void DrawNormalTextEntryBox(void)
 {
     FillWindowPixelBuffer(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], PIXEL_FILL(1));
-    AddTextPrinterParameterized(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], FONT_NORMAL, sNamingScreen->template->title, 8, 1, 0, 0);
+    AddTextPrinterParameterized(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], FONT_NORMAL, NamingScreen_GetTitle(), 8, 1, 0, 0);
     PutWindowTilemap(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX]);
 }
 
@@ -1754,7 +1765,7 @@ static void DrawMonTextEntryBox(void)
 
     u8 *end = StringCopy(buffer, GetSpeciesName(sNamingScreen->monSpecies));
     WrapFontIdToFit(buffer, end, FONT_NORMAL, 128 - 64);
-    StringAppendN(end, sNamingScreen->template->title, 15);
+    StringAppendN(end, NamingScreen_GetTitle(), 15);
     FillWindowPixelBuffer(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], PIXEL_FILL(1));
     AddTextPrinterParameterized(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], FONT_NORMAL, buffer, 8, 1, 0, 0);
     PutWindowTilemap(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX]);

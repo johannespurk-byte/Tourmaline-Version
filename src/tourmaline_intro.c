@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_lang.h"
 #include "bg.h"
 #include "decompress.h"
 #include "gpu_regs.h"
@@ -163,25 +164,42 @@ struct StoryText
     u8 window;
     const u8 *line1;
     const u8 *line2;
+    const u8 *line1De; // German
+    const u8 *line2De;
 };
 
 static const struct StoryText sStory[] =
 {
-    {BEAT(2, 1),  BEAT(4, 3),  WIN_BOTTOM, COMPOUND_STRING("Long ago, on a silent night,"), COMPOUND_STRING("a star fell from the heavens.")},
-    {BEAT(5, 1),  BEAT(7, 0),  WIN_BOTTOM, COMPOUND_STRING("Its light became a crystal"), COMPOUND_STRING("of two colors…")},
-    {BEAT(7, 1),  BEAT(9, 0),  WIN_BOTTOM, COMPOUND_STRING("…the TOURMALINE,"), COMPOUND_STRING("the beating heart of our land.")},
-    {BEAT(9, 1),  BEAT(11, 0), WIN_BOTTOM, COMPOUND_STRING("But deep beneath the earth,"), COMPOUND_STRING("a shadow awoke.")},
-    {BEAT(12, 2), BEAT(14, 1), WIN_TOP,    COMPOUND_STRING("ETERNATUS."), COMPOUND_STRING("It hungered for the crystal's power.")},
-    {BEAT(16, 0), BEAT(17, 2), WIN_TOP,    COMPOUND_STRING("The sky burned red."), COMPOUND_STRING("The Darkest Day had begun.")},
-    {BEAT(17, 3), BEAT(18, 3), WIN_TOP,    COMPOUND_STRING("Then two heroes"), COMPOUND_STRING("rose against the darkness.")},
-    {BEAT(19, 1), BEAT(20, 0), WIN_TOP,    COMPOUND_STRING("ZACIAN,"), COMPOUND_STRING("the hero of the sword…")},
-    {BEAT(20, 1), BEAT(21, 0), WIN_TOP,    COMPOUND_STRING("…and ZAMAZENTA,"), COMPOUND_STRING("the hero of the shield!")},
-    {BEAT(30, 0), BEAT(31, 1), WIN_TOP,    COMPOUND_STRING("But the darkness was too strong."), COMPOUND_STRING("The heroes began to falter…")},
-    {BEAT(31, 2), BEAT(33, 1), WIN_TOP,    COMPOUND_STRING("…until the TOURMALINE"), COMPOUND_STRING("answered their courage!")},
-    {BEAT(37, 2), BEAT(39, 1), WIN_TOP,    COMPOUND_STRING("ETERNATUS fell into"), COMPOUND_STRING("a deep, deep sleep.")},
-    {BEAT(39, 2), BEAT(41, 0), WIN_TOP,    COMPOUND_STRING("But the TOURMALINE broke in two,"), COMPOUND_STRING("and its halves were lost.")},
-    {BEAT(41, 1), BEAT(43, 0), WIN_TOP,    COMPOUND_STRING("Ages have passed since then."), COMPOUND_STRING("Now the shadow stirs again…")},
-    {BEAT(43, 2), BEAT(45, 2), WIN_BOTTOM, COMPOUND_STRING("…and a new legend"), COMPOUND_STRING("is about to begin.")},
+    {BEAT(2, 1),  BEAT(4, 3),  WIN_BOTTOM, COMPOUND_STRING("Long ago, on a silent night,"), COMPOUND_STRING("a star fell from the heavens."),
+     COMPOUND_STRING("Vor langer Zeit, in stiller Nacht,"), COMPOUND_STRING("fiel ein Stern vom Himmel.")},
+    {BEAT(5, 1),  BEAT(7, 0),  WIN_BOTTOM, COMPOUND_STRING("Its light became a crystal"), COMPOUND_STRING("of two colors…"),
+     COMPOUND_STRING("Sein Licht wurde zu einem Kristall"), COMPOUND_STRING("in zwei Farben…")},
+    {BEAT(7, 1),  BEAT(9, 0),  WIN_BOTTOM, COMPOUND_STRING("…the TOURMALINE,"), COMPOUND_STRING("the beating heart of our land."),
+     COMPOUND_STRING("…dem TURMALIN,"), COMPOUND_STRING("dem Herzen unseres Landes.")},
+    {BEAT(9, 1),  BEAT(11, 0), WIN_BOTTOM, COMPOUND_STRING("But deep beneath the earth,"), COMPOUND_STRING("a shadow awoke."),
+     COMPOUND_STRING("Doch tief unter der Erde"), COMPOUND_STRING("erwachte ein Schatten.")},
+    {BEAT(12, 2), BEAT(14, 1), WIN_TOP,    COMPOUND_STRING("ETERNATUS."), COMPOUND_STRING("It hungered for the crystal's power."),
+     COMPOUND_STRING("ENDYNALOS."), COMPOUND_STRING("Er gierte nach der Macht des Kristalls.")},
+    {BEAT(16, 0), BEAT(17, 2), WIN_TOP,    COMPOUND_STRING("The sky burned red."), COMPOUND_STRING("The Darkest Day had begun."),
+     COMPOUND_STRING("Der Himmel brannte rot."), COMPOUND_STRING("Der Dunkelste Tag begann.")},
+    {BEAT(17, 3), BEAT(18, 3), WIN_TOP,    COMPOUND_STRING("Then two heroes"), COMPOUND_STRING("rose against the darkness."),
+     COMPOUND_STRING("Da erhoben sich zwei Helden"), COMPOUND_STRING("gegen die Finsternis.")},
+    {BEAT(19, 1), BEAT(20, 0), WIN_TOP,    COMPOUND_STRING("ZACIAN,"), COMPOUND_STRING("the hero of the sword…"),
+     COMPOUND_STRING("ZACIAN,"), COMPOUND_STRING("der Held des Schwertes…")},
+    {BEAT(20, 1), BEAT(21, 0), WIN_TOP,    COMPOUND_STRING("…and ZAMAZENTA,"), COMPOUND_STRING("the hero of the shield!"),
+     COMPOUND_STRING("…und ZAMAZENTA,"), COMPOUND_STRING("der Held des Schildes!")},
+    {BEAT(30, 0), BEAT(31, 1), WIN_TOP,    COMPOUND_STRING("But the darkness was too strong."), COMPOUND_STRING("The heroes began to falter…"),
+     COMPOUND_STRING("Doch die Finsternis war zu stark."), COMPOUND_STRING("Die Helden begannen zu wanken…")},
+    {BEAT(31, 2), BEAT(33, 1), WIN_TOP,    COMPOUND_STRING("…until the TOURMALINE"), COMPOUND_STRING("answered their courage!"),
+     COMPOUND_STRING("…bis der TURMALIN"), COMPOUND_STRING("ihrem Mut antwortete!")},
+    {BEAT(37, 2), BEAT(39, 1), WIN_TOP,    COMPOUND_STRING("ETERNATUS fell into"), COMPOUND_STRING("a deep, deep sleep."),
+     COMPOUND_STRING("ENDYNALOS fiel in einen"), COMPOUND_STRING("tiefen, tiefen Schlaf.")},
+    {BEAT(39, 2), BEAT(41, 0), WIN_TOP,    COMPOUND_STRING("But the TOURMALINE broke in two,"), COMPOUND_STRING("and its halves were lost."),
+     COMPOUND_STRING("Doch der TURMALIN zerbrach,"), COMPOUND_STRING("seine Hälften gingen verloren.")},
+    {BEAT(41, 1), BEAT(43, 0), WIN_TOP,    COMPOUND_STRING("Ages have passed since then."), COMPOUND_STRING("Now the shadow stirs again…"),
+     COMPOUND_STRING("Seither sind Zeitalter vergangen."), COMPOUND_STRING("Nun regt sich der Schatten erneut…")},
+    {BEAT(43, 2), BEAT(45, 2), WIN_BOTTOM, COMPOUND_STRING("…and a new legend"), COMPOUND_STRING("is about to begin."),
+     COMPOUND_STRING("…und eine neue Legende"), COMPOUND_STRING("nimmt ihren Anfang.")},
 };
 
 #define TEXT_FADE_FRAMES 16
@@ -609,12 +627,14 @@ static void ShowStoryText(u32 index)
     static const u8 sColors[3] = {0, 1, 2};
     const struct StoryText *text = &sStory[index];
     u32 width = sWindowTemplates[text->window].width * 8;
+    const u8 *line1 = TM_TEXT(text->line1, text->line1De);
+    const u8 *line2 = TM_TEXT(text->line2, text->line2De);
     u32 w;
 
     for (w = 0; w < WIN_COUNT; w++)
         FillWindowPixelBuffer(w, PIXEL_FILL(0));
-    AddTextPrinterParameterized3(text->window, FONT_NORMAL, GetStringCenterAlignXOffset(FONT_NORMAL, text->line1, width), 1, sColors, TEXT_SKIP_DRAW, text->line1);
-    AddTextPrinterParameterized3(text->window, FONT_NORMAL, GetStringCenterAlignXOffset(FONT_NORMAL, text->line2, width), 16, sColors, TEXT_SKIP_DRAW, text->line2);
+    AddTextPrinterParameterized3(text->window, FONT_NORMAL, GetStringCenterAlignXOffset(FONT_NORMAL, line1, width), 1, sColors, TEXT_SKIP_DRAW, line1);
+    AddTextPrinterParameterized3(text->window, FONT_NORMAL, GetStringCenterAlignXOffset(FONT_NORMAL, line2, width), 16, sColors, TEXT_SKIP_DRAW, line2);
     for (w = 0; w < WIN_COUNT; w++)
         CopyWindowToVram(w, COPYWIN_GFX);
     sIntro.textShown = index + 1;

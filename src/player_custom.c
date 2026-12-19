@@ -1,4 +1,6 @@
 #include "global.h"
+#include "tourmaline_lang.h"
+#include "string_util.h"
 #include "event_object_movement.h"
 #include "field_weather.h"
 #include "palette.h"
@@ -484,9 +486,45 @@ u32 PlayerCustom_GetColorPresetCount(enum PlayerCustomColorRole role)
     return sColorRoles[role].count;
 }
 
+// Tourmaline: German names of the colour presets
+static const u8 *const sColorNames_DE[][2] =
+{
+    {COMPOUND_STRING("BLACK"),    COMPOUND_STRING("SCHWARZ")},
+    {COMPOUND_STRING("BROWN"),    COMPOUND_STRING("BRAUN")},
+    {COMPOUND_STRING("CHESTNUT"), COMPOUND_STRING("KASTANIE")},
+    {COMPOUND_STRING("BLONDE"),   COMPOUND_STRING("BLOND")},
+    {COMPOUND_STRING("RED"),      COMPOUND_STRING("ROT")},
+    {COMPOUND_STRING("GINGER"),   COMPOUND_STRING("KUPFER")},
+    {COMPOUND_STRING("SILVER"),   COMPOUND_STRING("SILBER")},
+    {COMPOUND_STRING("BLUE"),     COMPOUND_STRING("BLAU")},
+    {COMPOUND_STRING("GREEN"),    COMPOUND_STRING("GRÜN")},
+    {COMPOUND_STRING("PURPLE"),   COMPOUND_STRING("LILA")},
+    {COMPOUND_STRING("LIGHT"),    COMPOUND_STRING("HELL")},
+    {COMPOUND_STRING("MEDIUM"),   COMPOUND_STRING("MITTEL")},
+    {COMPOUND_STRING("TAN"),      COMPOUND_STRING("BRONZE")},
+    {COMPOUND_STRING("DARK"),     COMPOUND_STRING("DUNKEL")},
+    {COMPOUND_STRING("WHITE"),    COMPOUND_STRING("WEISS")},
+    {COMPOUND_STRING("GRAY"),     COMPOUND_STRING("GRAU")},
+    {COMPOUND_STRING("YELLOW"),   COMPOUND_STRING("GELB")},
+    {COMPOUND_STRING("TEAL"),     COMPOUND_STRING("PETROL")},
+    {COMPOUND_STRING("NAVY"),     COMPOUND_STRING("MARINE")},
+};
+
 const u8 *PlayerCustom_GetColorPresetName(enum PlayerCustomColorRole role, u8 preset)
 {
+    const u8 *name;
+    u32 i;
+
     if (preset >= sColorRoles[role].count)
         preset = 0;
-    return sColorRoles[role].presets[preset].name;
+    name = sColorRoles[role].presets[preset].name;
+    if (Tourmaline_IsGerman())
+    {
+        for (i = 0; i < ARRAY_COUNT(sColorNames_DE); i++)
+        {
+            if (StringCompare(name, sColorNames_DE[i][0]) == 0)
+                return sColorNames_DE[i][1];
+        }
+    }
+    return name;
 }

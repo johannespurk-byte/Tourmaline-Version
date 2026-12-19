@@ -209,6 +209,14 @@ extern const u8 gText_Birch_BoyOrGirl[];
 extern const u8 gText_Birch_WhatsYourName[];
 extern const u8 gText_Birch_SoItsPlayer[];
 extern const u8 gText_Birch_YourePlayer[];
+extern const u8 gText_Birch_Welcome_DE[];
+extern const u8 gText_Birch_MainSpeech_DE[];
+extern const u8 gText_Birch_AndYouAre_DE[];
+extern const u8 gText_Birch_BoyOrGirl_DE[];
+extern const u8 gText_Birch_WhatsYourName_DE[];
+extern const u8 gText_Birch_SoItsPlayer_DE[];
+extern const u8 gText_Birch_YourePlayer_DE[];
+extern const u8 gText_Birch_AreYouReady_DE[];
 extern const u8 gText_Birch_AreYouReady[];
 
 extern const u8 gText_BirchInTrouble[];

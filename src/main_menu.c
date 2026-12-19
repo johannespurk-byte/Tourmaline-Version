@@ -15,6 +15,7 @@
 #include "main.h"
 #include "main_menu.h"
 #include "malloc.h"
+#include "tourmaline_lang.h"
 #include "player_custom.h"
 #include "trainer.h"
 #include "menu.h"
@@ -276,6 +277,12 @@ static const u8 gText_ContinueMenuPlayer[] = _("PLAYER");
 static const u8 gText_ContinueMenuTime[] = _("TIME");
 static const u8 gText_ContinueMenuPokedex[] = _("POKéDEX");
 static const u8 gText_ContinueMenuBadges[] = _("BADGES");
+
+// Tourmaline: language choice at the start of a new game, and the German texts of the scene
+static const u8 sText_ChooseLanguage[] = _("Bitte wähle eine Sprache.\nPlease choose a language.");
+static const u8 sText_LanguageItems[] = _("DEUTSCH\nENGLISH");
+static const u8 sText_ThisIsAPokemon_DE[] = _("Das nennen wir ein “POKéMON”.{PAUSE 96}\p");
+static const u8 sText_YesNo_DE[] = _("JA\nNEIN");
 
 #define MENU_LEFT 2
 #define MENU_TOP_WIN0 1
@@ -1385,6 +1392,70 @@ static void Tourmaline_ShowBirchScene(void)
     SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_BG2_ON);
 }
 
+// ---------------------------------------------------------------- Tourmaline: language menu
+
+static EWRAM_DATA u8 sLanguageWindowId = 0;
+
+static const struct WindowTemplate sLanguageWindowTemplate =
+{
+    .bg = 0,
+    .tilemapLeft = 11,
+    .tilemapTop = 6,
+    .width = 8,
+    .height = 4,
+    .paletteNum = 15,
+    .baseBlock = 0x120, // the builder window uses the same tiles later
+};
+
+static void Task_Tourmaline_LanguageMenu(u8 taskId);
+static void Task_Tourmaline_LanguageMenuDone(u8 taskId);
+
+static void Task_Tourmaline_WaitToShowLanguageMenu(u8 taskId)
+{
+    if (gPaletteFade.active)
+        return;
+
+    InitWindows(sNewGameBirchSpeechTextWindows);
+    LoadMainMenuWindowFrameTiles(0, 0xF3);
+    LoadMessageBoxGfx(0, BIRCH_DLG_BASE_TILE_NUM, BG_PLTT_ID(15));
+    DrawDialogFrameWithCustomTile(0, TRUE, BIRCH_DLG_BASE_TILE_NUM);
+    PutWindowTilemap(0);
+    NewGameBirchSpeech_ClearWindow(0);
+    AddTextPrinterParameterized(0, FONT_NORMAL, sText_ChooseLanguage, 0, 1, 0, NULL);
+    CopyWindowToVram(0, COPYWIN_FULL);
+
+    sLanguageWindowId = AddWindow(&sLanguageWindowTemplate);
+    DrawMainMenuWindowBorder(&sLanguageWindowTemplate, 0xF3);
+    FillWindowPixelBuffer(sLanguageWindowId, PIXEL_FILL(1));
+    PutWindowTilemap(sLanguageWindowId);
+    AddTextPrinterParameterized(sLanguageWindowId, FONT_NORMAL, sText_LanguageItems, 8, 1, 0, NULL);
+    InitMenuInUpperLeftCornerNormal(sLanguageWindowId, 2, gSaveBlock2Ptr->optionsLanguage);
+    CopyWindowToVram(sLanguageWindowId, COPYWIN_FULL);
+    gTasks[taskId].func = Task_Tourmaline_LanguageMenu;
+}
+
+static void Task_Tourmaline_LanguageMenu(u8 taskId)
+{
+    s8 choice = Menu_ProcessInputNoWrap();
+
+    if (choice != 0 && choice != 1)
+        return;
+
+    gSaveBlock2Ptr->optionsLanguage = (choice == 0) ? TOURMALINE_LANG_DE : TOURMALINE_LANG_EN;
+    NewGameBirchSpeech_ClearGenderWindow(sLanguageWindowId, TRUE);
+    RemoveWindow(sLanguageWindowId);
+    FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, 32, 32);
+    CopyBgTilemapBufferToVram(0);
+    gTasks[taskId].func = Task_Tourmaline_LanguageMenuDone;
+}
+
+// Birch's scene keeps the windows set up here and redraws its dialogue frame
+static void Task_Tourmaline_LanguageMenuDone(u8 taskId)
+{
+    gTasks[taskId].tTimer = 0x30;
+    gTasks[taskId].func = Task_NewGameBirchSpeech_WaitToShowBirch;
+}
+
 static void Task_NewGameBirchSpeech_Init(u8 taskId)
 {
     SetGpuReg(REG_OFFSET_DISPCNT, 0);
@@ -1406,7 +1477,7 @@ static void Task_NewGameBirchSpeech_Init(u8 taskId)
     AddBirchSpeechObjects(taskId);
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     gTasks[taskId].tBG1HOFS = 0;
-    gTasks[taskId].func = Task_NewGameBirchSpeech_WaitToShowBirch;
+    gTasks[taskId].func = Task_Tourmaline_WaitToShowLanguageMenu;
     gTasks[taskId].tPlayerSpriteId = SPRITE_NONE;
     gTasks[taskId].data[3] = 0xFF;
     gTasks[taskId].tTimer = 0xD8;
@@ -1447,14 +1518,14 @@ static void Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome(u8 taskId)
         }
         else
         {
-            InitWindows(sNewGameBirchSpeechTextWindows);
+            // the windows were set up by the language menu
             LoadMainMenuWindowFrameTiles(0, 0xF3);
             LoadMessageBoxGfx(0, BIRCH_DLG_BASE_TILE_NUM, BG_PLTT_ID(15));
             DrawDialogFrameWithCustomTile(0, TRUE, BIRCH_DLG_BASE_TILE_NUM);
             PutWindowTilemap(0);
             CopyWindowToVram(0, COPYWIN_GFX);
             NewGameBirchSpeech_ClearWindow(0);
-            StringExpandPlaceholders(gStringVar4, gText_Birch_Welcome);
+            StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_Birch_Welcome, gText_Birch_Welcome_DE));
             AddTextPrinterForMessage(TRUE);
             gTasks[taskId].func = Task_NewGameBirchSpeech_ThisIsAPokemon;
         }
@@ -1466,7 +1537,7 @@ static void Task_NewGameBirchSpeech_ThisIsAPokemon(u8 taskId)
     if (!gPaletteFade.active && !RunTextPrintersAndIsPrinter0Active())
     {
         gTasks[taskId].func = Task_NewGameBirchSpeech_MainSpeech;
-        StringExpandPlaceholders(gStringVar4, gText_ThisIsAPokemon);
+        StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_ThisIsAPokemon, sText_ThisIsAPokemon_DE));
         AddTextPrinterWithCallbackForMessage(TRUE, NewGameBirchSpeech_WaitForThisIsPokemonText);
         sBirchSpeechMainTaskId = taskId;
     }
@@ -1476,7 +1547,7 @@ static void Task_NewGameBirchSpeech_MainSpeech(u8 taskId)
 {
     if (!RunTextPrintersAndIsPrinter0Active())
     {
-        StringExpandPlaceholders(gStringVar4, gText_Birch_MainSpeech);
+        StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_Birch_MainSpeech, gText_Birch_MainSpeech_DE));
         AddTextPrinterForMessage(TRUE);
         gTasks[taskId].func = Task_NewGameBirchSpeech_AndYouAre;
     }
@@ -1531,7 +1602,7 @@ static void Task_NewGameBirchSpeech_AndYouAre(u8 taskId)
     if (!RunTextPrintersAndIsPrinter0Active())
     {
         sStartedPokeBallTask = FALSE;
-        StringExpandPlaceholders(gStringVar4, gText_Birch_AndYouAre);
+        StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_Birch_AndYouAre, gText_Birch_AndYouAre_DE));
         AddTextPrinterForMessage(TRUE);
         gTasks[taskId].func = Task_NewGameBirchSpeech_StartBirchLotadPlatformFade;
     }
@@ -1663,6 +1734,18 @@ static const u8 *const sBuilderRowLabels[BUILDER_ROW_COUNT] =
     [BUILDER_ROW_DONE]   = COMPOUND_STRING("DONE"),
 };
 
+static const u8 *const sBuilderRowLabels_DE[BUILDER_ROW_COUNT] =
+{
+    [BUILDER_ROW_HEAD]   = COMPOUND_STRING("KOPF"),
+    [BUILDER_ROW_OUTFIT] = COMPOUND_STRING("OUTFIT"),
+    [BUILDER_ROW_HAIR]   = COMPOUND_STRING("HAARE"),
+    [BUILDER_ROW_SKIN]   = COMPOUND_STRING("HAUT"),
+    [BUILDER_ROW_HAT]    = COMPOUND_STRING("MÜTZE"),
+    [BUILDER_ROW_TOP]    = COMPOUND_STRING("SHIRT"),
+    [BUILDER_ROW_BOTTOM] = COMPOUND_STRING("HOSE"),
+    [BUILDER_ROW_DONE]   = COMPOUND_STRING("FERTIG"),
+};
+
 static const struct OamData sOam_BuilderPreview =
 {
     .affineMode = ST_OAM_AFFINE_DOUBLE,
@@ -1720,7 +1803,7 @@ static void Builder_DrawRows(void)
         u32 y = 1 + row * BUILDER_ROW_HEIGHT;
         if (row == sBuilder->cursor)
             AddTextPrinterParameterized3(sBuilder->windowId, FONT_SMALL, 0, y, sColors, TEXT_SKIP_DRAW, COMPOUND_STRING("{RIGHT_ARROW}"));
-        AddTextPrinterParameterized3(sBuilder->windowId, FONT_SMALL, 8, y, sColors, TEXT_SKIP_DRAW, sBuilderRowLabels[row]);
+        AddTextPrinterParameterized3(sBuilder->windowId, FONT_SMALL, 8, y, sColors, TEXT_SKIP_DRAW, TM_TEXT(sBuilderRowLabels[row], sBuilderRowLabels_DE[row]));
         if (row != BUILDER_ROW_DONE)
         {
             str = StringCopy(gStringVar4, COMPOUND_STRING("{LEFT_ARROW}"));
@@ -1861,7 +1944,7 @@ static void Task_NewGameBirchSpeech_Builder(u8 taskId)
 static void Task_NewGameBirchSpeech_BoyOrGirl(u8 taskId)
 {
     NewGameBirchSpeech_ClearWindow(0);
-    StringExpandPlaceholders(gStringVar4, gText_Birch_BoyOrGirl);
+    StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_Birch_BoyOrGirl, gText_Birch_BoyOrGirl_DE));
     AddTextPrinterForMessage(TRUE);
     gTasks[taskId].func = Task_NewGameBirchSpeech_WaitToShowGenderMenu;
 }
@@ -1881,7 +1964,7 @@ static void Task_NewGameBirchSpeech_WaitToShowGenderMenu(u8 taskId)
 static void Task_NewGameBirchSpeech_WhatsYourName(u8 taskId)
 {
     NewGameBirchSpeech_ClearWindow(0);
-    StringExpandPlaceholders(gStringVar4, gText_Birch_WhatsYourName);
+    StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_Birch_WhatsYourName, gText_Birch_WhatsYourName_DE));
     AddTextPrinterForMessage(TRUE);
     gTasks[taskId].func = Task_NewGameBirchSpeech_WaitForWhatsYourNameToPrint;
 }
@@ -1916,7 +1999,7 @@ static void Task_NewGameBirchSpeech_StartNamingScreen(u8 taskId)
 static void Task_NewGameBirchSpeech_SoItsPlayerName(u8 taskId)
 {
     NewGameBirchSpeech_ClearWindow(0);
-    StringExpandPlaceholders(gStringVar4, gText_Birch_SoItsPlayer);
+    StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_Birch_SoItsPlayer, gText_Birch_SoItsPlayer_DE));
     AddTextPrinterForMessage(TRUE);
     gTasks[taskId].func = Task_NewGameBirchSpeech_CreateNameYesNo;
 }
@@ -1925,7 +2008,10 @@ static void Task_NewGameBirchSpeech_CreateNameYesNo(u8 taskId)
 {
     if (!RunTextPrintersAndIsPrinter0Active())
     {
-        CreateYesNoMenuParameterized(2, 1, 0xF3, 0xDF, 2, 15);
+        {
+            struct WindowTemplate template = CreateWindowTemplate(0, 3, 2, 5, 4, 15, 0xDF);
+            CreateYesNoMenuWithText(&template, 0xF3, 2, 0, TM_TEXT(gText_YesNo, sText_YesNo_DE));
+        }
         gTasks[taskId].func = Task_NewGameBirchSpeech_ProcessNameYesNoMenu;
     }
 }
@@ -1983,7 +2069,7 @@ static void Task_NewGameBirchSpeech_ReshowBirchLotad(u8 taskId)
         NewGameBirchSpeech_StartFadePlatformOut(taskId, 1);
         Tourmaline_StartSceneMood(MOOD_DUSK);
         NewGameBirchSpeech_ClearWindow(0);
-        StringExpandPlaceholders(gStringVar4, gText_Birch_YourePlayer);
+        StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_Birch_YourePlayer, gText_Birch_YourePlayer_DE));
         AddTextPrinterForMessage(TRUE);
         gTasks[taskId].func = Task_NewGameBirchSpeech_WaitForSpriteFadeInAndTextPrinter;
     }
@@ -2031,7 +2117,7 @@ static void Task_NewGameBirchSpeech_AreYouReady(u8 taskId)
         gTasks[taskId].tPlayerSpriteId = spriteId;
         NewGameBirchSpeech_StartFadeInTarget1OutTarget2(taskId, 2);
         NewGameBirchSpeech_StartFadePlatformOut(taskId, 1);
-        StringExpandPlaceholders(gStringVar4, gText_Birch_AreYouReady);
+        StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_Birch_AreYouReady, gText_Birch_AreYouReady_DE));
         AddTextPrinterForMessage(TRUE);
         gTasks[taskId].func = Task_NewGameBirchSpeech_ShrinkPlayer;
     }
