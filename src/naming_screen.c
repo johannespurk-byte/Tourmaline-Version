@@ -1,5 +1,6 @@
 #include "global.h"
 #include "naming_screen.h"
+#include "player_custom.h"
 #include "malloc.h"
 #include "palette.h"
 #include "task.h"
@@ -1372,7 +1373,11 @@ static void NamingScreen_CreatePlayerIcon(void)
     u16 rivalGfxId;
     u8 spriteId;
 
-    rivalGfxId = GetRivalAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_NORMAL, (enum Gender)sNamingScreen->monSpecies);
+    // Tourmaline: show the character the player just built
+    if (PlayerCustom_IsEnabled())
+        rivalGfxId = PlayerCustom_GetGraphicsId(PLAYER_AVATAR_STATE_NORMAL);
+    else
+        rivalGfxId = GetRivalAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_NORMAL, (enum Gender)sNamingScreen->monSpecies);
     spriteId = CreateObjectGraphicsSprite(rivalGfxId, SpriteCallbackDummy, 56, 37, 0);
     gSprites[spriteId].oam.priority = 3;
     StartSpriteAnim(&gSprites[spriteId], ANIM_STD_GO_SOUTH);
@@ -1888,6 +1893,9 @@ static void BufferCharacter(u8 ch)
 
 static void SaveInputText(void)
 {
+    // Tourmaline: an empty player name keeps the professor's suggestion
+    if (sNamingScreen->templateNum == NAMING_SCREEN_PLAYER && sNamingScreen->textBuffer[0] == EOS)
+        return;
     StringCopyN(sNamingScreen->destBuffer, sNamingScreen->textBuffer, sNamingScreen->template->maxChars + 1);
 }
 
@@ -2086,7 +2094,7 @@ static const struct NamingScreenTemplate sPlayerNamingScreenTemplate =
     .iconFunction = 1,
     .addGenderIcon = FALSE,
     .initialPage = KBPAGE_LETTERS_UPPER,
-    .title = COMPOUND_STRING("YOUR NAME?"),
+    .title = COMPOUND_STRING("And your name is…?"),
 };
 
 static const struct NamingScreenTemplate sPCBoxNamingTemplate =
