@@ -1,5 +1,9 @@
 # Manual colour roles per template (palette indices). Head colours not listed -> hair, body colours not listed -> top.
 SPEC = {
+    # Tourmaline: Brendan's white hat (14, 9) with its green band, navy hair, red details on the black shirt
+    "brendan": dict(accent=[12, 13], outline=[15, 4], white=[], skin=[1, 2, 3], hair=[5, 6, 7], hat=[14, 9, 10, 11], bottom=[10, 11]),
+    # May's green bandana (white and grey knot), brown hair, red shirt; the green belt and dark shorts are the bottom
+    "may":     dict(accent=[5], outline=[15], white=[14, 9], skin=[1, 2, 3], hair=[7, 4, 8], hat=[10, 11], bottom=[10, 11, 6]),
     "red":     dict(accent=[13, 14], outline=[15], white=[9], skin=[2, 3], hat=[8, 10, 11, 12], bottom=[6, 7]),
     "leaf":    dict(accent=[13, 14], outline=[15, 6], white=[9], skin=[2, 3], hat=[10, 11, 12], bottom=[5, 7, 8]),
     "lucas":   dict(outline=[15, 11], white=[12, 4, 10], skin=[6, 7], hat=[1, 2, 8], bottom=[9, 13]),

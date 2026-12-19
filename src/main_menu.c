@@ -2185,7 +2185,7 @@ static u8 Tourmaline_CreatePlayerPic(s16 x, s16 y)
 
     if (!PlayerCustom_IsEnabled())
     {
-        struct PlayerLook look = {.head = PLAYER_PART_CALEM, .outfit = PLAYER_PART_CALEM};
+        struct PlayerLook look = {.head = PLAYER_PART_BRENDAN, .outfit = PLAYER_PART_BRENDAN};
         PlayerCustom_SetLook(&look);
     }
     PlayerCustom_EnsureComposed();

@@ -28,6 +28,9 @@ SLOTS = {"outline": [1], "skin": [2, 3], "hair": [4, 5, 6], "hat": [7, 8], "acce
 
 # id, display name, walking sheet, female?, template whose bike/surf/fish/field-move sprites are used
 TEMPLATES = [
+    # Tourmaline: the Hoenn heroes (walking + running sheets joined into one 18-frame sheet)
+    ("brendan", "BRENDAN", "people/brendan_full.png", False, "brendan"),
+    ("may", "MAY", "people/may_full.png", True, "may"),
     ("red", "RED", "people/red/red_normal.png", False, "hilbert"),
     ("leaf", "LEAF", "people/leaf/green_normal.png", True, "hilda"),
     ("lucas", "LUCAS", "people/lucas.png", False, "lucas"),
@@ -67,6 +70,7 @@ TEMPLATES = [
 WIDE_SHEETS = {"piers", "yell_m", "guzma", "skull", "lysandre", "galactic_b"}
 # trainer pics: (front pic id, front palette symbol, back pic id, back palette symbol); villains borrow a hero back pic
 PICS_FOR = {
+    "brendan": ("BRENDAN", "Brendan", "BRENDAN", "Brendan"), "may": ("MAY", "May", "MAY", "May"),
     "red": ("RED", "Red", "RED", "Red"), "leaf": ("LEAF", "Leaf", "LEAF", "Leaf"),
     "lucas": ("LUCAS", "Lucas", "LUCAS", "Lucas"), "dawn": ("DAWN", "Dawn", "DAWN", "Dawn"),
     "hilbert": ("HILBERT", "Hilbert", "HILBERT", "Hilbert"), "hilda": ("HILDA", "Hilda", "HILDA", "Hilda"),
@@ -100,7 +104,7 @@ PICS_FOR = {
 PIC_ROLES = {"skin": 1, "hair": 2, "hat": 3, "top": 4, "bottom": 5}
 SLOT_ROLE = {s: r for r, slots in SLOTS.items() for s in slots}
 
-STATE_HEADS = ["lucas", "dawn", "hilbert", "hilda", "nate", "rosa", "calem", "serena", "elio", "selene", "victor", "gloria"]
+STATE_HEADS = ["brendan", "may", "lucas", "dawn", "hilbert", "hilda", "nate", "rosa", "calem", "serena", "elio", "selene", "victor", "gloria"]
 STATES = [("bike", "mach_bike", 9), ("surf", "surfing", 6), ("fish", "fishing", 12), ("fieldmove", "field_move", 5)]
 
 
