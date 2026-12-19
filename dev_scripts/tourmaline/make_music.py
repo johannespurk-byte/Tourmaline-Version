@@ -6,6 +6,7 @@ Writes:
   sound/voicegroups/tourmaline.inc      instruments used by both songs
   sound/songs/midi/mus_title.mid        title theme: playful waltz in F major
   sound/songs/midi/mus_intro.mid        intro theme: the story of Eternatus, Zacian and Zamazenta
+  sound/songs/midi/mus_tourmaline_prof.mid  the professor's theme in the Birch speech
 
 Limits of the GBA sound engine this is written for: at most 10 tracks per song
 and 5 sampled voices at once (plus 2 square, 1 wave and 1 noise channel).
@@ -642,8 +643,89 @@ def compose_intro():
     write_midi('sound/songs/midi/mus_intro.mid', tracks, tempo)
 
 
+# ================================================================== PROFESSOR
+# The professor's theme in the Birch speech: an elegant, warm piece in G major
+# (piano arpeggios, flute melody, strings in the B part). Loops after a 2-bar intro.
+CHORDS.update({'Em': ['E', 'G', 'B'], 'C': ['C', 'E', 'G'], 'D7': ['D', 'F#', 'A', 'C'],
+               'Cmaj7': ['C', 'E', 'G', 'B'], 'Am7': ['A', 'C', 'E', 'G']})
+
+
+def compose_prof():
+    BAR, E = 96, 12
+    intro = ['G', 'D7']
+    A = ['G', 'Bm', 'C', 'D', 'G', 'Em', 'Am', 'D7']
+    A2 = ['G', 'Bm', 'C', 'D', 'G', 'Em', 'D7', 'G']
+    B = ['Cmaj7', 'D', 'Bm', 'Em', 'Am7', 'D', 'G', 'D7']
+    chords = intro + A + A2 + B
+    melA = ['D5:2 G5:2 B5:3 A5:1', 'F#5:2 D5:2 B4:4', 'E5:2 G5:2 C6:3 B5:1', 'A5:6 r:2',
+            'B5:2 A5:1 G5:1 D5:2 G5:2', 'B5:3 C6:1 B5:2 G5:2', 'A5:2 C6:2 E5:2 F#5:2', 'G5:2 A5:2 F#5:4']
+    melA2 = melA[:6] + ['A5:2 C6:2 B5:2 A5:2', 'G5:6 r:2']
+    melB = ['E5:3 D5:1 C5:2 G4:2', 'F#4:2 A4:2 D5:4', 'D5:3 C#5:1 B4:2 F#4:2', 'G4:2 B4:2 E5:4',
+            'C5:3 B4:1 A4:2 E5:2', 'D5:2 F#5:2 A5:4', 'G5:3 F#5:1 E5:2 D5:2', 'C5:2 B4:2 A4:2 F#4:2']
+
+    mel = Track(0, 'flute', 100, 64, 'melody')
+    pno = Track(1, 'piano', 84, 56, 'piano')
+    bas = Track(2, 'pizz', 108, 64, 'bass')
+    pad = Track(3, 'strings', 58, 40, 'pad')
+    stm = Track(4, 'strings', 92, 80, 'string melody')
+    hrp = Track(5, 'harp', 70, 90, 'harp')
+    sq1 = Track(6, 'sq1', 34, 36, 'echo')
+    wav = Track(7, 'wave', 40, 64, 'bass doubling')
+    tracks = [mel, pno, bas, pad, stm, hrp, sq1, wav]
+
+    def bt(b):
+        return (b - 1) * BAR
+
+    # melody: flute in A and A2, strings in B (the flute answers softly an octave up)
+    for i, m in enumerate(melA):
+        mel.line(bt(3 + i), m, E, 96, gate=0.92)
+    for i, m in enumerate(melA2):
+        mel.line(bt(11 + i), m, E, 100, gate=0.92)
+        sq1.line(bt(11 + i) + E, m, E, 60, gate=0.5)  # little echo, one eighth late
+    for i, m in enumerate(melB):
+        stm.line(bt(19 + i), m, E, 100, gate=0.98)
+    for i in (1, 3, 5, 7):
+        mel.line(bt(19 + i) + 4 * E, ['', 'A5:1 B5:1 C6:2', '', 'F#5:1 G5:1 B5:2', '', 'E6:1 F#6:1 A6:2', '', 'D6:2 C6:2'][i], E, 64)
+
+    for b, chord in enumerate(chords, start=1):
+        t = bt(b)
+        root = tone(CHORDS[chord][0], midi_note('B2'))
+        ct = chord_tones(chord, midi_note('G3'), 3)
+        # piano: flowing broken chords
+        seq = [root + 12, ct[0], ct[1], ct[0], ct[2], ct[0], ct[1], ct[0]]
+        for k, n in enumerate(seq):
+            pno.note(t + k * E, n, E - 1, 80 if k % 2 == 0 else 66)
+        # bass: half notes in A, walking quarters in B
+        fifth = tone(CHORDS[chord][2], root + 11)
+        if b <= 18:
+            bas.note(t, root, 2 * TPQ - 4, 100)
+            bas.note(t + 2 * TPQ, fifth if fifth > root else fifth + 12, 2 * TPQ - 4, 90)
+        else:
+            third = tone(CHORDS[chord][1], root + 11)
+            for k, n in enumerate([root, third if third > root else third + 12, fifth if fifth > root else fifth + 12, root + 12]):
+                bas.note(t + k * TPQ, n, TPQ - 3, 96 - k * 4)
+        wav.note(t, root - 12 if root - 12 >= 36 else root, BAR - 6, 70)
+        # strings pad from bar 3
+        if b >= 3:
+            p = chord_tones(chord, midi_note('B3'), 2)
+            pad.note(t, p[0], BAR - 2, 70)
+            pad.note(t, p[1], BAR - 2, 64)
+        # harp sweeps at the start of each phrase
+        if b in (3, 11, 19, 23):
+            for k, n in enumerate(chord_tones(chord, midi_note('G4'), 6)):
+                hrp.note(t + k * 4, n, 3 * TPQ, 70 - k * 4)
+    pad.ramp(bt(3), bt(4), 30, 58, steps=4)
+    pad.ramp(bt(18), bt(19), 58, 72, steps=4)
+    pad.ramp(bt(26), bt(27), 72, 58, steps=4)
+
+    tempo = [tempo_ev(0, 112), timesig_ev(0, 4, 2),
+             (bt(3), b'\xff\x06\x01['), (bt(27), b'\xff\x06\x01]')]
+    write_midi('sound/songs/midi/mus_tourmaline_prof.mid', tracks, tempo)
+
+
 if __name__ == '__main__':
     write_voicegroup()
     compose_title()
     compose_intro()
+    compose_prof()
     print('music written')
