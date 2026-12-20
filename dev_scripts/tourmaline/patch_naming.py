@@ -6,6 +6,7 @@ Run from the repository root: python3 dev_scripts/tourmaline/patch_naming.py
 - confirming an empty name keeps the name the professor suggested instead of an empty one
 - the screen's colours follow the Tourmaline theme: violet instead of blue, pink instead of yellow,
   mint instead of green (the original palettes are kept in dev_scripts/tourmaline/naming_screen_orig)
+- dark mode: light surfaces become dark, dark text becomes light, the accents stay bright
 """
 import colorsys
 import os
@@ -44,7 +45,39 @@ if 'PlayerCustom_GetGraphicsId' not in s:
     open(PATH, 'w', encoding='utf-8').write(s)
     print('patched', PATH)
 
-if 'Tourmaline: violet banner' not in s:
+if 'sDarkBoxColors' not in s:
+    # dark mode: the title and the name are drawn light on a dark box (keyboard palette colour 12)
+    rep('''static void DrawNormalTextEntryBox(void)
+{''', '''// Tourmaline dark mode: light text on a dark box
+static const u8 sDarkBoxColors[3] = {12, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY};
+
+static void DrawNormalTextEntryBox(void)
+{''')
+    rep('''    FillWindowPixelBuffer(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], PIXEL_FILL(1));
+    AddTextPrinterParameterized(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], FONT_NORMAL, NamingScreen_GetTitle(), 8, 1, 0, 0);''',
+        '''    FillWindowPixelBuffer(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], PIXEL_FILL(12));
+    AddTextPrinterParameterized3(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], FONT_NORMAL, 8, 1, sDarkBoxColors, 0, NamingScreen_GetTitle());''')
+    rep('''    FillWindowPixelBuffer(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], PIXEL_FILL(1));
+    AddTextPrinterParameterized(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], FONT_NORMAL, buffer, 8, 1, 0, 0);''',
+        '''    FillWindowPixelBuffer(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], PIXEL_FILL(12));
+    AddTextPrinterParameterized3(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], FONT_NORMAL, 8, 1, sDarkBoxColors, 0, buffer);''')
+    rep('''    FillWindowPixelBuffer(sNamingScreen->windows[WIN_TEXT_ENTRY], PIXEL_FILL(1));''',
+        '''    FillWindowPixelBuffer(sNamingScreen->windows[WIN_TEXT_ENTRY], PIXEL_FILL(12));''')
+    rep('''        AddTextPrinterParameterized(sNamingScreen->windows[WIN_TEXT_ENTRY], FONT_NORMAL, temp, i * 8 + x + extraWidth, 1, TEXT_SKIP_DRAW, NULL);''',
+        '''        AddTextPrinterParameterized3(sNamingScreen->windows[WIN_TEXT_ENTRY], FONT_NORMAL, i * 8 + x + extraWidth, 1, sDarkBoxColors, TEXT_SKIP_DRAW, temp);''')
+    open(PATH, 'w', encoding='utf-8').write(s)
+    print('dark text box patched')
+
+if 'Tourmaline: dark banner' not in s and 'Tourmaline: violet banner' in s:
+    rep('''    // Tourmaline: violet banner instead of the blue one
+    {
+        static const u16 sBannerColor = RGB(19, 13, 22);''', '''    // Tourmaline: dark banner instead of the blue one
+    {
+        static const u16 sBannerColor = RGB(9, 5, 13);''')
+    open(PATH, 'w', encoding='utf-8').write(s)
+    print('dark banner patched')
+
+if 'Tourmaline: violet banner' not in s and 'Tourmaline: dark banner' not in s:
     rep('''    LoadPalette(GetTextWindowPalette(2), BG_PLTT_ID(11), PLTT_SIZE_4BPP);
 }''', '''    LoadPalette(GetTextWindowPalette(2), BG_PLTT_ID(11), PLTT_SIZE_4BPP);
     // Tourmaline: violet banner instead of the blue one
@@ -83,6 +116,34 @@ def recolor(c):
     return tuple(int(round(x * 255)) >> 3 << 3 for x in (r, g, b))
 
 
+def dark(c, base=False):
+    """Dark mode: flip the lightness of whites and greys, dim the coloured accents a little."""
+    r, g, b = (v / 255 for v in c)
+    h, l, sat = colorsys.rgb_to_hls(r, g, b)
+    if base:
+        l, sat = l * 0.30, min(1, sat * 0.9)          # the screen's background
+    elif sat < 0.3 or l > 0.82:
+        l = 0.10 + (1 - l) * 0.80                     # white -> near black, dark grey -> light grey
+        h, sat = 0.78, 0.18                           # with a hint of violet
+    else:
+        l = l * 0.80
+    r, g, b = colorsys.hls_to_rgb(h, l, sat)
+    return tuple(int(round(x * 255)) >> 3 << 3 for x in (r, g, b))
+
+
+def keyboard_dark(i, c):
+    if i in (13, 14, 15):   # page colours: deep, so the white letters stand out
+        r, g, b = (v / 255 for v in c)
+        h, l, sat = colorsys.rgb_to_hls(r, g, b)
+        r, g, b = colorsys.hls_to_rgb(h, l * 0.55, min(1, sat * 1.1))
+        return tuple(int(round(x * 255)) >> 3 << 3 for x in (r, g, b))
+    if i == 2:              # letter shadow
+        return (24, 16, 32)
+    if i == 12:             # the dark box behind the title and the name
+        return (40, 28, 56)
+    return c
+
+
 for name in PALS + ['keyboard']:
     src = 'graphics/naming_screen/%s.pal' % name
     if not os.path.exists(ORIG + name + '.pal'):
@@ -91,8 +152,11 @@ for name in PALS + ['keyboard']:
     if name == 'keyboard':
         # only the three page colours (upper, lower, others); the letters keep their colours
         out = [recolor(c) if i in (13, 14, 15) else c for i, c in enumerate(cols)]
+        out = [keyboard_dark(i, c) for i, c in enumerate(out)]
     else:
         out = [cols[0] if i == 0 and name != 'menu' else recolor(c) for i, c in enumerate(cols)]
+        if name != 'cursor':
+            out = [c if i == 0 and name != 'menu' else dark(c, base=(name == 'menu' and i == 0)) for i, c in enumerate(out)]
     with open(src, 'w', newline='\r\n') as f:
         f.write('JASC-PAL\n0100\n%d\n' % len(out))
         for c in out:

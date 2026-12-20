@@ -6,10 +6,10 @@ Writes:
   sound/voicegroups/tourmaline.inc      instruments used by both songs
   sound/songs/midi/mus_title.mid        title theme: playful waltz in F major
   sound/songs/midi/mus_intro.mid        intro theme: the story of Eternatus, Zacian and Zamazenta
-  sound/songs/midi/mus_tourmaline_prof.mid  the professor's theme in the Birch speech
+  sound/songs/midi/mus_tourmaline_prof.mid  the professor's theme in the Birch speech: a bright march
 
 Limits of the GBA sound engine this is written for: at most 10 tracks per song
-and 5 sampled voices at once (plus 2 square, 1 wave and 1 noise channel).
+and 8 sampled voices at once (src/m4a.c) (plus 2 square, 1 wave and 1 noise channel).
 All melodies and harmonies are original.
 """
 import re
@@ -29,6 +29,8 @@ VOICES = {
     45: ('intro', 45),   # pizzicato strings
     46: ('intro', 46),   # harp
     47: ('intro', 47),   # timpani
+    52: ('b_pyramid_top', 53),  # choir
+    68: ('rg_credits', 68),  # oboe
     48: ('intro', 48),   # strings
     56: ('intro', 56),   # trumpet
     58: ('intro', 58),   # tuba
@@ -42,7 +44,7 @@ VOICES = {
 
 PROGRAM = dict(piano=1, glock=9, xylo=13, bell=14, fretless=35, pizz=45, harp=46, timp=47,
                strings=48, trumpet=56, tuba=58, horn=60, flute=73, sq2=80, sq1=81, wave=82,
-               noise=127)
+               noise=127, drums=0, choir=52, oboe=68)
 
 
 def voicegroup_lines(name):
@@ -321,21 +323,30 @@ def compose_title():
 
 
 # ================================================================== INTRO
-# The intro tells a story in 46 bars of 4/4 at 120 BPM (one bar = 2 seconds = 120 frames).
+# The intro tells a story in 56 bars of 4/4 at 120 BPM (one bar = 2 seconds = 120 frames).
 # src/tourmaline_intro.c uses the same bar numbers:
 #   1-4   night, a star falls (glockenspiel run in bar 3)
 #   5-8   the crystal theme (flute): the TOURMALINE
-#   9-10  a shadow wakes
-#   11-14 Eternatus rises (low horn motif)
-#   15    three hits, 16-18 the Darkest Day
-#   19-20 fanfare: Zacian, then Zamazenta
-#   21-29 battle (hits on 23.1, 23.3, 27.1, 28.1, counter 29.1)
-#   30-32 the heroes falter, the crystal theme returns
-#   33-34 transformation into the Crowned forms
-#   35-36 the final strike
-#   37-40 epilogue in D major, 41-44 ages pass, the shadow stirs, 45-46 ending
+#   9-12  the golden age: its light brings life to the land (F major, harp and flute)
+#   13-14 a shadow wakes
+#   15-18 Eternatus rises (low horn motif)
+#   19    three hits, 20-22 the Darkest Day (choir)
+#   23-24 Eternatus' wrath falls upon the land (drums, choir, horn)
+#   25-26 fanfare: Zacian, then Zamazenta
+#   27-35 battle (hits on 29.1, 29.3, 33.1, 34.1, counter 35.1)
+#   36-38 the heroes falter, the crystal theme returns
+#   39-40 transformation into the Crowned forms
+#   41-42 the final strike
+#   43-46 epilogue in D major: Eternatus sleeps, the crystal breaks
+#   47-50 the heroes leave (horn hymn on the fanfare)
+#   51-54 ages pass, the shadow stirs, 55-56 ending
 CHORDS.update({'Bm': ['B', 'D', 'F#'], 'G': ['G', 'B', 'D'], 'Eb': ['Eb', 'G', 'Bb'],
-               'Bb/D': ['Bb', 'D', 'F'], 'A/C#': ['A', 'C#', 'E'], 'Asus': ['A', 'D', 'E']})
+               'Bb/D': ['Bb', 'D', 'F'], 'A/C#': ['A', 'C#', 'E'], 'Asus': ['A', 'D', 'E'],
+               'Em': ['E', 'G', 'B']})
+
+# drum kit notes (voicegroup rs_drumset)
+KICK, SNARE, CLAP, ORCH_SNARE, HIHAT, OPEN_HIHAT, TAMB, CRASH = 36, 38, 39, 40, 42, 46, 54, 57
+TOMS = [50, 48, 47, 45, 43, 41]  # high to low
 
 
 def compose_intro():
@@ -344,13 +355,13 @@ def compose_intro():
     strh = Track(1, 'strings', 80, 80, 'strings high')
     mel = Track(2, 'flute', 108, 64, 'melody')
     tim = Track(3, 'timp', 110, 64, 'timpani')
-    bel = Track(4, 'bell', 92, 70, 'bells / harp')
+    bel = Track(4, 'bell', 92, 70, 'bells / harp / choir')
     sq1 = Track(5, 'sq1', 40, 50, 'ostinato')
     sq2 = Track(6, 'sq2', 32, 78, 'sparkles')
     wav = Track(7, 'wave', 72, 64, 'bass')
-    noi = Track(8, 'noise', 40, 64, 'noise')
+    drm = Track(8, 'drums', 84, 64, 'drums')
     hrn = Track(9, 'horn', 96, 56, 'horn')
-    tracks = [strl, strh, mel, tim, bel, sq1, sq2, wav, noi, hrn]
+    tracks = [strl, strh, mel, tim, bel, sq1, sq2, wav, drm, hrn]
 
     def bt(b, beat=0.0):
         return int((b - 1) * BAR + beat * TPQ)
@@ -361,164 +372,202 @@ def compose_intro():
         H[b] = (c1, c2 or c1)
     for b in (1, 2, 3, 4):
         ch(b, 'Dm')
-    ch(5, 'F'); ch(6, 'Dm'); ch(7, 'Bb'); ch(8, 'C', 'A7')
-    ch(9, 'Dm'); ch(10, 'Bb', 'A')
-    ch(11, 'Dm'); ch(12, 'Bb', 'A'); ch(13, 'Dm'); ch(14, 'Bbm', 'A7'); ch(15, 'Dm')
-    ch(16, 'Dm'); ch(17, 'Bb', 'Gm'); ch(18, 'A')
-    ch(19, 'D'); ch(20, 'G', 'C')
-    ch(21, 'Dm'); ch(22, 'Bb', 'C'); ch(23, 'Dm'); ch(24, 'Gm', 'A'); ch(25, 'Dm'); ch(26, 'Bb', 'C')
-    ch(27, 'Gm', 'A'); ch(28, 'Bb', 'A'); ch(29, 'Dm')
-    ch(30, 'Dm'); ch(31, 'F'); ch(32, 'Bb', 'C')
-    ch(33, 'A'); ch(34, 'D', 'G')
-    ch(35, 'D'); ch(36, 'D')
-    ch(37, 'D'); ch(38, 'Bm'); ch(39, 'G'); ch(40, 'A')
-    ch(41, 'Dm'); ch(42, 'Bb', 'A'); ch(43, 'Dm'); ch(44, 'Bb', 'A'); ch(45, 'Dm'); ch(46, 'Dm')
+    ch(5, 'F'); ch(6, 'Dm'); ch(7, 'Bb'); ch(8, 'C', 'C7')
+    ch(9, 'F'); ch(10, 'Bb', 'C'); ch(11, 'Dm', 'Bb'); ch(12, 'Gm', 'A7')
+    ch(13, 'Dm'); ch(14, 'Bb', 'A')
+    ch(15, 'Dm'); ch(16, 'Bb', 'A'); ch(17, 'Dm'); ch(18, 'Bbm', 'A7'); ch(19, 'Dm')
+    ch(20, 'Dm'); ch(21, 'Bb', 'Gm'); ch(22, 'A')
+    ch(23, 'Dm', 'Bb'); ch(24, 'Gm', 'A')
+    ch(25, 'D'); ch(26, 'G', 'C')
+    ch(27, 'Dm'); ch(28, 'Bb', 'C'); ch(29, 'Dm'); ch(30, 'Gm', 'A'); ch(31, 'Dm'); ch(32, 'Bb', 'C')
+    ch(33, 'Gm', 'A'); ch(34, 'Bb', 'A'); ch(35, 'Dm')
+    ch(36, 'Dm'); ch(37, 'F'); ch(38, 'Bb', 'C')
+    ch(39, 'A'); ch(40, 'D', 'G')
+    ch(41, 'D'); ch(42, 'D')
+    ch(43, 'D'); ch(44, 'Bm'); ch(45, 'G'); ch(46, 'A')
+    ch(47, 'D', 'G'); ch(48, 'D', 'A'); ch(49, 'Bm', 'G'); ch(50, 'Em', 'A')
+    ch(51, 'Dm'); ch(52, 'Bb', 'A'); ch(53, 'Dm'); ch(54, 'Bb', 'A'); ch(55, 'Dm'); ch(56, 'Dm')
 
     def root(c, near):
         return tone(CHORDS[c][0], near)
 
-    # ---------------------------------------------------------------- strings: pads everywhere
+    def halves(b):
+        """(start beat, length in beats, chord) of each chord in bar b."""
+        if H[b][0] == H[b][1]:
+            return [(0, 4, H[b][0])]
+        return [(0, 2, H[b][0]), (2, 2, H[b][1])]
+
+    # ---------------------------------------------------------------- strings: pads
     def pad(b, vel_l=84, vel_h=80, low='D3', high='F4'):
-        for h in range(2):
-            c = H[b][h]
-            if h == 1 and H[b][1] == H[b][0]:
-                continue
-            dur = (2 if H[b][1] != H[b][0] else 4) * TPQ - 2
-            strl.note(bt(b, h * 2), root(c, midi_note(low) + 5), dur, vel_l)
-            strh.note(bt(b, h * 2), chord_tones(c, midi_note(high) - 4, 1)[0], dur, vel_h)
-    for b in list(range(1, 15)) + [16, 17, 18] + list(range(30, 33)) + list(range(37, 45)):
-        pad(b)
+        for beat, beats, c in halves(b):
+            dur = beats * TPQ - 2
+            strl.note(bt(b, beat), root(c, midi_note(low) + 5), dur, vel_l)
+            strh.note(bt(b, beat), chord_tones(c, midi_note(high) - 4, 1)[0], dur, vel_h)
+    for b in list(range(1, 19)) + [20, 21, 22] + [36, 37, 38] + list(range(43, 55)):
+        pad(b, 70 if 47 <= b <= 50 else 84, 66 if 47 <= b <= 50 else 80)
     strl.ramp(0, bt(3), 24, 80, steps=12)
     strh.ramp(0, bt(3), 16, 72, steps=12)
-    # tremolo for the Darkest Day
-    for b in (16, 17, 18):
+    # the golden age glows a little brighter
+    strh.ramp(bt(9), bt(10), 72, 88, steps=6)
+    strh.ramp(bt(12), bt(13), 88, 72, steps=6)
+    # tremolo for the Darkest Day and Eternatus' wrath
+    for b in (20, 21, 22, 23, 24):
         for k in range(16):
-            strl.note(bt(b) + k * S, root(H[b][k // 8], midi_note('A2') + 1), S - 1, 70 + (b - 16) * 10 + (k % 4 == 0) * 10)
+            c = H[b][k // 8]
+            base = 70 + (b - 20) * 9
+            strl.note(bt(b) + k * S, root(c, midi_note('A2') + 1), S - 1, base + (k % 4 == 0) * 10)
+            if b >= 23:
+                strh.note(bt(b) + k * S, chord_tones(c, midi_note('D4'), 1)[0], S - 1, base - 6 + (k % 4 == 0) * 10)
     for k in range(3):  # the three hits (screen flashes)
-        strl.note(bt(15, k), midi_note('D3'), E, 124)
-        strh.note(bt(15, k), midi_note('A4'), E, 120)
-    strl.note(bt(15, 3), midi_note('D3'), TPQ, 90)
+        strl.note(bt(19, k), midi_note('D3'), E, 124)
+        strh.note(bt(19, k), midi_note('A4'), E, 120)
+    strl.note(bt(19, 3), midi_note('D3'), TPQ, 90)
     # battle: rhythmic stabs
-    for b in range(19, 30):
+    for b in range(25, 36):
         for h in range(2):
             c = H[b][h]
-            for k, (beat, vel) in enumerate(((0, 110), (0.75, 92), (1.5, 100))):
+            for beat, vel in ((0, 110), (0.75, 92), (1.5, 100)):
                 strl.note(bt(b, h * 2 + beat), root(c, midi_note('A3')), E - 2, vel)
                 strh.note(bt(b, h * 2 + beat), chord_tones(c, midi_note('E4'), 1)[0], E - 2, vel - 6)
-    strl.note(bt(29), midi_note('D2') + 12, BAR - 4, 124)
-    strh.note(bt(29), midi_note('Eb4'), BAR - 4, 120)   # Eternatus' counter: a clash
-    strl.ramp(bt(30), bt(33), 60, 100, steps=12)
-    strh.ramp(bt(30), bt(33), 50, 96, steps=12)
+    strl.note(bt(35), midi_note('D2') + 12, BAR - 4, 124)
+    strh.note(bt(35), midi_note('Eb4'), BAR - 4, 120)   # Eternatus' counter: a clash
+    strl.ramp(bt(36), bt(39), 60, 100, steps=12)
+    strh.ramp(bt(36), bt(39), 50, 96, steps=12)
     # transformation: rising line, then the full chord
     rise = ['A3', 'B3', 'C#4', 'D4', 'E4', 'F#4', 'G4', 'G#4']
     for k, n in enumerate(rise):
-        strh.note(bt(33) + k * E, midi_note(n), E, 90 + k * 4)
-        strl.note(bt(33) + k * E, midi_note(n) - 12, E, 90 + k * 4)
-    for h, c in enumerate(H[34]):
-        strl.note(bt(34, h * 2), root(c, midi_note('D3') + 5), 2 * TPQ - 2, 112)
-        strh.note(bt(34, h * 2), chord_tones(c, midi_note('F#4') - 4, 1)[0], 2 * TPQ - 2, 112)
-    strl.note(bt(35, 1), midi_note('D3'), 7 * TPQ, 124)
-    strh.note(bt(35, 1), midi_note('F#4'), 7 * TPQ, 120)
-    strl.ramp(bt(35, 2), bt(37), 110, 40, steps=12)
-    strh.ramp(bt(35, 2), bt(37), 104, 36, steps=12)
-    strl.cc(bt(37), 7, 70); strh.cc(bt(37), 7, 64)
-    strl.ramp(bt(41), bt(43), 70, 90); strh.ramp(bt(41), bt(43), 64, 84)
-    strl.note(bt(45), midi_note('D3'), BAR + 3 * TPQ, 100)
-    strh.note(bt(45), midi_note('A4'), BAR + 3 * TPQ, 96)
-    strl.ramp(bt(45, 2), bt(47), 90, 10); strh.ramp(bt(45, 2), bt(47), 84, 10)
+        strh.note(bt(39) + k * E, midi_note(n), E, 90 + k * 4)
+        strl.note(bt(39) + k * E, midi_note(n) - 12, E, 90 + k * 4)
+    for h, c in enumerate(H[40]):
+        strl.note(bt(40, h * 2), root(c, midi_note('D3') + 5), 2 * TPQ - 2, 112)
+        strh.note(bt(40, h * 2), chord_tones(c, midi_note('F#4') - 4, 1)[0], 2 * TPQ - 2, 112)
+    strl.note(bt(41, 1), midi_note('D3'), 7 * TPQ, 124)
+    strh.note(bt(41, 1), midi_note('F#4'), 7 * TPQ, 120)
+    strl.ramp(bt(41, 2), bt(43), 110, 40, steps=12)
+    strh.ramp(bt(41, 2), bt(43), 104, 36, steps=12)
+    strl.cc(bt(43), 7, 70); strh.cc(bt(43), 7, 64)
+    strl.ramp(bt(51), bt(53), 70, 90); strh.ramp(bt(51), bt(53), 64, 84)
+    strl.note(bt(55), midi_note('D3'), BAR + 3 * TPQ, 100)
+    strh.note(bt(55), midi_note('A4'), BAR + 3 * TPQ, 96)
+    strl.ramp(bt(55, 2), bt(57), 90, 10); strh.ramp(bt(55, 2), bt(57), 84, 10)
 
-    # ---------------------------------------------------------------- melody track: flute / trumpet
-    crystal = ['A5:3 G5:1 F5:2 C5:2', 'D5:3 E5:1 F5:2 A5:2', 'Bb5:3 A5:1 G5:2 F5:2', 'E5:4 G5:2 C#5:2']
+    # ---------------------------------------------------------------- melody: flute / trumpet
+    crystal = ['A5:3 G5:1 F5:2 C5:2', 'D5:3 E5:1 F5:2 A5:2', 'Bb5:3 A5:1 G5:2 F5:2', 'E5:4 G5:2 Bb5:2']
     for i, m in enumerate(crystal):
         mel.line(bt(5 + i), m, E, 92 + i * 4, gate=0.95)
-    mel.line(bt(9), 'D5:8', E, 84, gate=0.9)
-    mel.ramp(bt(9), bt(10), 100, 40)
-    mel.cc(bt(18), 7, 110)
-    mel.program(bt(18), 'trumpet')
-    mel.line(bt(19), 'A4:1 D5:1 F#5:3 E5:1 D5:2', E, 112, gate=0.92)
-    mel.line(bt(20), 'B4:1 D5:1 G5:3 F#5:1 E5:1 C5:1', E, 112, gate=0.92)
+    golden = ['C5:2 F5:2 A5:3 G5:1', 'F5:2 D5:2 E5:2 G5:2', 'A5:3 G5:1 F5:2 D5:2', 'G5:2 Bb5:2 A5:2 C#5:2']
+    for i, m in enumerate(golden):
+        mel.line(bt(9 + i), m, E, 100, gate=0.95)
+    mel.line(bt(13), 'D5:8', E, 84, gate=0.9)
+    mel.ramp(bt(13), bt(14), 100, 40)
+    mel.cc(bt(22), 7, 110)
+    mel.program(bt(22), 'trumpet')
+    mel.line(bt(25), 'A4:1 D5:1 F#5:3 E5:1 D5:2', E, 112, gate=0.92)
+    mel.line(bt(26), 'B4:1 D5:1 G5:3 F#5:1 E5:1 C5:1', E, 112, gate=0.92)
     battle = ['D5:2 r:1 D5:1 F5:2 A5:2', 'Bb5:3 A5:1 G5:2 E5:2', 'F5:1 r:1 F5:1 r:1 A5:2 D6:2',
               'C6:2 Bb5:2 A5:2 C#5:2', 'D5:2 r:1 D5:1 F5:2 A5:2', 'Bb5:3 C6:1 D6:2 E6:2',
               'F6:3 E6:1 D6:2 C#6:2', 'D6:2 C6:2 Bb5:2 A5:2', 'D5:1 r:7']
     for i, m in enumerate(battle):
-        mel.line(bt(21 + i), m, E, 112 + (i >= 4) * 6, gate=0.9)
-    mel.program(bt(30), 'flute')
-    mel.cc(bt(30), 7, 100)
-    mel.line(bt(30), 'F5:4 E5:2 D5:2', E, 76, gate=0.95)
-    mel.line(bt(31), crystal[0], E, 92, gate=0.95)
-    mel.line(bt(32), 'D5:3 E5:1 F5:2 G5:2', E, 104, gate=0.95)
-    mel.program(bt(33), 'trumpet')
-    mel.cc(bt(33), 7, 118)
-    mel.line(bt(33, 2), 'A4:1 C#5:1 E5:1 G5:1', E, 108)
-    mel.line(bt(34), 'D5:2 F#5:2 A5:3 G5:1', E, 124, gate=0.94)
-    mel.line(bt(35), 'A5:1 B5:1 D6:6', E, 127, gate=0.96)
-    mel.ramp(bt(35, 2), bt(37), 118, 40, steps=10)
-    mel.program(bt(37), 'flute')
-    mel.cc(bt(37), 7, 96)
+        mel.line(bt(27 + i), m, E, 112 + (i >= 4) * 6, gate=0.9)
+    mel.program(bt(36), 'flute')
+    mel.cc(bt(36), 7, 100)
+    mel.line(bt(36), 'F5:4 E5:2 D5:2', E, 76, gate=0.95)
+    mel.line(bt(37), crystal[0], E, 92, gate=0.95)
+    mel.line(bt(38), 'D5:3 E5:1 F5:2 G5:2', E, 104, gate=0.95)
+    mel.program(bt(39), 'trumpet')
+    mel.cc(bt(39), 7, 118)
+    mel.line(bt(39, 2), 'A4:1 C#5:1 E5:1 G5:1', E, 108)
+    mel.line(bt(40), 'D5:2 F#5:2 A5:3 G5:1', E, 124, gate=0.94)
+    mel.line(bt(41), 'A5:1 B5:1 D6:6', E, 127, gate=0.96)
+    mel.ramp(bt(41, 2), bt(43), 118, 40, steps=10)
+    mel.program(bt(43), 'flute')
+    mel.cc(bt(43), 7, 96)
     epilogue = ['F#5:3 E5:1 D5:2 A4:2', 'B4:3 C#5:1 D5:2 F#5:2', 'G5:3 F#5:1 E5:2 D5:2', 'C#5:4 E5:2 A4:2']
     for i, m in enumerate(epilogue):
-        mel.line(bt(37 + i), m, E, 88, gate=0.95)
-    mel.line(bt(41), 'D5:8', E, 70, gate=0.9)
-    mel.ramp(bt(41), bt(42), 96, 40)
+        mel.line(bt(43 + i), m, E, 88, gate=0.95)
+    # the heroes leave: the flute joins the horn's hymn an octave up
+    mel.line(bt(49), 'F#5:2 B5:2 D6:3 B5:1', E, 70, gate=0.95)
+    mel.line(bt(50), 'G5:2 E5:2 C#6:4', E, 70, gate=0.95)
+    mel.line(bt(51), 'D6:8', E, 70, gate=0.9)
+    mel.ramp(bt(51), bt(52), 96, 40)
 
-    # ---------------------------------------------------------------- horn: Eternatus motif, fanfare, battle counterline
+    # ---------------------------------------------------------------- horn
     ominous = ['D4:4 F4:2 E4:2', 'Bb3:6 A3:2', 'D4:4 F4:2 G4:2', 'Ab4:4 G4:2 C#4:2']
     for i, m in enumerate(ominous):
-        hrn.line(bt(11 + i), m, E, 96 + i * 6, -12 if i < 2 else 0, gate=0.96)
-    hrn.line(bt(15), 'D3:1 r:1 D3:1 r:1 D3:1 r:3', E, 124)
-    hrn.line(bt(19), 'F#4:1 A4:1 D5:3 C#5:1 A4:2', E, 104, gate=0.92)
-    hrn.line(bt(20), 'G4:1 B4:1 D5:3 D5:1 C5:1 A4:1', E, 104, gate=0.92)
+        hrn.line(bt(15 + i), m, E, 96 + i * 6, -12 if i < 2 else 0, gate=0.96)
+    hrn.line(bt(19), 'D3:1 r:1 D3:1 r:1 D3:1 r:3', E, 124)
+    # Eternatus' wrath: the motif returns, loud and an octave up
+    hrn.line(bt(23), 'D4:2 F4:2 A4:3 F4:1', E, 118, gate=0.96)
+    hrn.line(bt(24), 'G4:2 Bb4:2 A4:2 C#4:2', E, 122, gate=0.96)
+    hrn.line(bt(25), 'F#4:1 A4:1 D5:3 C#5:1 A4:2', E, 104, gate=0.92)
+    hrn.line(bt(26), 'G4:1 B4:1 D5:3 D5:1 C5:1 A4:1', E, 104, gate=0.92)
     counter = ['A3:8', 'Bb3:4 C4:4', 'A3:8', 'Bb3:4 A3:4', 'D4:8', 'F4:4 G4:4', 'Bb4:4 A4:4', 'F4:4 E4:4', 'D4:1 r:7']
     for i, m in enumerate(counter):
-        hrn.line(bt(21 + i), m, E, 100, gate=0.97)
-    hrn.line(bt(34), 'A4:2 D5:2 F#5:3 E5:1', E, 112, -12, gate=0.94)
-    hrn.line(bt(35), 'F#4:2 A4:6', E, 118)
-    hrn.ramp(bt(35, 2), bt(37), 112, 30, steps=10)
-    hrn.cc(bt(43), 7, 80)
-    hrn.line(bt(43), 'D4:4 F4:2 E4:2', E, 84, -12, gate=0.96)
-    hrn.line(bt(44), 'Bb3:6 A3:2', E, 80, -12, gate=0.96)
+        hrn.line(bt(27 + i), m, E, 100, gate=0.97)
+    hrn.line(bt(40), 'A4:2 D5:2 F#5:3 E5:1', E, 112, -12, gate=0.94)
+    hrn.line(bt(41), 'F#4:2 A4:6', E, 118)
+    hrn.ramp(bt(41, 2), bt(43), 112, 30, steps=10)
+    # the heroes leave: a slow hymn on the fanfare
+    hrn.cc(bt(47), 7, 92)
+    hymn = ['A4:2 D5:2 D5:3 B4:1', 'A4:2 F#4:2 E4:4', 'F#4:2 B4:2 D5:3 B4:1', 'G4:2 E4:2 C#5:4']
+    for i, m in enumerate(hymn):
+        hrn.line(bt(47 + i), m, E, 92, -12, gate=0.97)
+    hrn.cc(bt(53), 7, 80)
+    hrn.line(bt(53), 'D4:4 F4:2 E4:2', E, 84, -12, gate=0.96)
+    hrn.line(bt(54), 'Bb3:6 A3:2', E, 80, -12, gate=0.96)
 
     # ---------------------------------------------------------------- timpani
     for k in range(16):
         tim.note(bt(2) + k * S, midi_note('D2'), S, 34 + k * 3)
-    for b in (9, 10):
+    tim.note(bt(9), midi_note('F2'), TPQ, 64)
+    tim.note(bt(11), midi_note('D2'), TPQ, 60)
+    for b in (13, 14):
         for k in range(16):
-            tim.note(bt(b) + k * S, midi_note('D2'), S, 40 + (b - 9) * 20 + k * 2)
-    tim.note(bt(11), midi_note('D2'), TPQ, 100)
-    tim.note(bt(13), midi_note('D2'), TPQ, 104)
-    for b, n in ((12, 'A2'), (14, 'A2')):
-        tim.note(bt(b, 2), midi_note(n), TPQ, 96)
+            tim.note(bt(b) + k * S, midi_note('D2'), S, 40 + (b - 13) * 20 + k * 2)
+    tim.note(bt(15), midi_note('D2'), TPQ, 100)
+    tim.note(bt(17), midi_note('D2'), TPQ, 104)
+    for b in (16, 18):
+        tim.note(bt(b, 2), midi_note('A2'), TPQ, 96)
         for k in range(4):
-            tim.note(bt(b, 3) + k * S, midi_note(n), S, 70 + k * 10)
+            tim.note(bt(b, 3) + k * S, midi_note('A2'), S, 70 + k * 10)
     for k in range(3):
-        tim.note(bt(15, k), midi_note('D2'), E, 124)
-    for k in range(32):  # roll into the heroes
-        tim.note(bt(17) + k * S * 2 + (k >= 16) * 0, midi_note('A2'), S, 40 + k * 2)
+        tim.note(bt(19, k), midi_note('D2'), E, 124)
+    for k in range(32):  # roll through the Darkest Day
+        tim.note(bt(21) + k * S * 2, midi_note('A2'), S, 40 + k * 2)
     for k in range(16):
-        tim.note(bt(18) + k * S, midi_note('A2'), S, 80 + k * 2)
-    for b in (19, 20):
+        tim.note(bt(22) + k * S, midi_note('A2'), S, 80 + k * 2)
+    for b in (23, 24):
+        for beat in (0, 1.5, 2, 3.5):
+            tim.note(bt(b, beat), root(H[b][int(beat // 2)], midi_note('D2') + 6), E, 116 if beat % 2 == 0 else 96)
+    for k in range(8):
+        tim.note(bt(24, 2) + k * S, midi_note('A2'), S, 90 + k * 4)
+    for b in (25, 26):
         tim.note(bt(b), midi_note('D2'), TPQ, 112)
         tim.note(bt(b, 2.5), midi_note('A2'), E, 100)
-    for b in range(21, 29):
+    for b in range(27, 35):
         tim.note(bt(b), root(H[b][0], midi_note('D2') + 6), E, 96)
         tim.note(bt(b, 2), root(H[b][1], midi_note('D2') + 6), E, 90)
-    for b, beat in ((23, 0), (23, 2), (27, 0), (28, 0)):  # hits
+    for b, beat in ((29, 0), (29, 2), (33, 0), (34, 0)):  # hits
         tim.note(bt(b, beat), midi_note('D2'), TPQ, 127)
-    tim.note(bt(29), midi_note('D2'), 2 * TPQ, 127)
+    tim.note(bt(35), midi_note('D2'), 2 * TPQ, 127)
     for k in range(16):
-        tim.note(bt(32) + k * S * 2, midi_note('A2'), S, 50 + k * 4)
-    tim.note(bt(33, 2), midi_note('A2'), TPQ, 124)
-    tim.note(bt(34), midi_note('D2'), TPQ, 124)
-    tim.note(bt(34, 2), midi_note('G2'), TPQ, 112)
+        tim.note(bt(38) + k * S * 2, midi_note('A2'), S, 50 + k * 4)
+    tim.note(bt(39, 2), midi_note('A2'), TPQ, 124)
+    tim.note(bt(40), midi_note('D2'), TPQ, 124)
+    tim.note(bt(40, 2), midi_note('G2'), TPQ, 112)
     for k in range(4):
-        tim.note(bt(35) + k * S, midi_note('A2'), S, 100 + k * 6)
-    tim.note(bt(35, 1), midi_note('D2'), 3 * TPQ, 127)
-    for b in (43, 44):  # heartbeat
+        tim.note(bt(41) + k * S, midi_note('A2'), S, 100 + k * 6)
+    tim.note(bt(41, 1), midi_note('D2'), 3 * TPQ, 127)
+    tim.note(bt(47), midi_note('D2'), TPQ, 70)
+    tim.note(bt(49), midi_note('B2') - 12, TPQ, 66)
+    for k in range(8):
+        tim.note(bt(50, 2) + k * S * 2, midi_note('A2'), S, 50 + k * 5)
+    for b in (53, 54):  # heartbeat
         for beat in (0, 0.5, 2, 2.5):
             tim.note(bt(b, beat), midi_note('D2'), E, 70 if beat % 2 == 0 else 54)
-    tim.note(bt(45), midi_note('D2'), 2 * TPQ, 100)
+    tim.note(bt(55), midi_note('D2'), 2 * TPQ, 100)
 
-    # ---------------------------------------------------------------- bells, glockenspiel and harp
+    # ---------------------------------------------------------------- bells, glockenspiel, harp and choir
     bel.note(bt(1), midi_note('D5'), 2 * TPQ, 100)
     bel.note(bt(2), midi_note('A4'), 2 * TPQ, 96)
     bel.program(bt(3), 'glock')
@@ -534,29 +583,38 @@ def compose_intro():
             ns = [r] + chord_tones(c, r, 3)
             for k in range(4):
                 bel.note(bt(b, h * 2) + k * E, ns[k], E + 6, vel - k * 4)
-    for b in range(5, 9):
-        harp(b)
-    bel.program(bt(9), 'bell')
-    bel.note(bt(9), midi_note('D4'), 4 * TPQ, 90)
-    bel.note(bt(13), midi_note('D4'), 4 * TPQ, 96)
-    bel.program(bt(30), 'harp')
-    for b in (31, 32):
+    for b in range(5, 13):
+        harp(b, 76 if b < 9 else 84)
+    bel.program(bt(13), 'bell')
+    bel.note(bt(13), midi_note('D4'), 4 * TPQ, 90)
+    bel.note(bt(17), midi_note('D4'), 4 * TPQ, 96)
+    # the choir sings through the Darkest Day and Eternatus' wrath
+    bel.program(bt(20), 'choir')
+    bel.cc(bt(20), 7, 100)
+    choir = [(20, 'D4', 4), (21, 'D4', 2), (21.5, 'D4', 2), (22, 'C#4', 4), (23, 'D4', 2), (23.5, 'F4', 2),
+             (24, 'D4', 2), (24.5, 'E4', 2)]
+    for pos, n, beats in choir:
+        b = int(pos)
+        bel.note(bt(b, (pos - b) * 4), midi_note(n), beats * TPQ - 2, 96 + (b - 20) * 7)
+    bel.program(bt(36), 'harp')
+    bel.cc(bt(36), 7, 92)
+    for b in (37, 38):
         harp(b, 80)
-    bel.program(bt(33), 'glock')
+    bel.program(bt(39), 'glock')
     for k in range(16):  # glissando up: the crystal answers
         n = [midi_note(x) for x in ('A5', 'C#6', 'E6', 'A6')][k % 4] + (k // 4) * 12 - 12
-        bel.note(bt(33) + k * 3, n, 4, 80 + k * 2)
-    bel.note(bt(33, 2), midi_note('A6'), TPQ, 110)
-    bel.program(bt(35), 'bell')
-    bel.note(bt(35, 1), midi_note('D5'), 6 * TPQ, 120)
-    bel.program(bt(37), 'harp')
-    for b in range(37, 41):
-        harp(b, 74)
+        bel.note(bt(39) + k * 3, n, 4, 80 + k * 2)
+    bel.note(bt(39, 2), midi_note('A6'), TPQ, 110)
     bel.program(bt(41), 'bell')
-    bel.note(bt(41), midi_note('D4'), 4 * TPQ, 84)
-    bel.note(bt(43), midi_note('D4'), 4 * TPQ, 80)
-    bel.note(bt(45), midi_note('D5'), 6 * TPQ, 112)
-    bel.note(bt(45), midi_note('A4'), 6 * TPQ, 92)
+    bel.note(bt(41, 1), midi_note('D5'), 6 * TPQ, 120)
+    bel.program(bt(43), 'harp')
+    for b in range(43, 51):
+        harp(b, 74 if b < 47 else 66)
+    bel.program(bt(51), 'bell')
+    bel.note(bt(51), midi_note('D4'), 4 * TPQ, 84)
+    bel.note(bt(53), midi_note('D4'), 4 * TPQ, 80)
+    bel.note(bt(55), midi_note('D5'), 6 * TPQ, 112)
+    bel.note(bt(55), midi_note('A4'), 6 * TPQ, 92)
 
     # ---------------------------------------------------------------- squares: ostinato and sparkles
     def ostinato(b, vel=76, sixteenths=False):
@@ -571,154 +629,232 @@ def compose_intro():
             else:
                 for k, n in enumerate([r, r, fifth, r]):
                     sq1.note(bt(b, h * 2) + k * E, n, E - 3, vel if k == 0 else vel - 12)
-    for b in range(11, 15):
+    for b in range(15, 19):
         ostinato(b, 70)
-    sq1.ramp(bt(11), bt(13), 24, 48)
-    for b in range(21, 29):
+    sq1.ramp(bt(15), bt(17), 24, 48)
+    for b in (23, 24):
+        ostinato(b, 86, sixteenths=True)
+    for b in range(27, 35):
         ostinato(b, 82, sixteenths=True)
-    sq1.cc(bt(21), 7, 50)
-    for b in (43, 44):
+    sq1.cc(bt(23), 7, 50)
+    for b in (53, 54):
         ostinato(b, 60)
-    sq1.cc(bt(43), 7, 30)
+    sq1.cc(bt(53), 7, 30)
     sparkle = ((1, 2, 'A6'), (1, 3.5, 'E6'), (2, 1, 'D7'), (2, 2.5, 'A6'), (2, 3.5, 'F6'), (4, 1, 'D7'), (4, 3, 'G6'),
-               (6, 3, 'A6'), (8, 1, 'C#7'), (37, 3, 'A6'), (38, 3, 'F#6'), (39, 3, 'B6'), (40, 3, 'C#7'))
+               (6, 3, 'A6'), (8, 1, 'C7'), (43, 3, 'A6'), (44, 3, 'F#6'), (45, 3, 'B6'), (46, 3, 'C#7'))
     for b, beat, n in sparkle:
         sq2.note(bt(b, beat), midi_note(n), E, 70)
-    for b in (31, 32):
+
+    def arp(b, vel):
         for h in range(2):
             c = H[b][h]
             r = root(c, midi_note('D5'))
             ns = [r] + chord_tones(c, r, 2)
             for k in range(8):
-                sq2.note(bt(b, h * 2) + k * S, ns[k % 3] + (12 if k >= 4 else 0), S - 1, 64 + (b - 31) * 10)
+                sq2.note(bt(b, h * 2) + k * S, ns[k % 3] + (12 if k >= 4 else 0), S - 1, vel)
+    for b in range(9, 13):  # the golden age shimmers
+        arp(b, 54)
+    for b in (37, 38):
+        arp(b, 64 + (b - 37) * 10)
 
     # ---------------------------------------------------------------- wave bass
-    for b in range(1, 11):
-        for h in range(2):
-            if h == 1 and H[b][1] == H[b][0]:
-                continue
-            wav.note(bt(b, h * 2), root(H[b][h], midi_note('D2') + 5),
-                     (2 if H[b][1] != H[b][0] else 4) * TPQ - 4, 84)
-    for b in list(range(11, 15)) + [16, 17, 18, 41, 42, 43, 44]:
+    def long_bass(b, vel=84):
+        for beat, beats, c in halves(b):
+            wav.note(bt(b, beat), root(c, midi_note('D2') + 5), beats * TPQ - 4, vel)
+    for b in list(range(1, 15)) + [47, 48, 49, 50]:
+        long_bass(b, 76 if b >= 47 else 84)
+    for b in list(range(15, 19)) + [20, 21, 22, 51, 52, 53, 54]:
         for h in range(2):
             n = root(H[b][h], midi_note('D3'))
             wav.note(bt(b, h * 2), n, TPQ - 4, 96)
             wav.note(bt(b, h * 2 + 1), n, TPQ - 4, 80)
     for k in range(3):
-        wav.note(bt(15, k), midi_note('D2'), E, 110)
-    for b in range(19, 29):
+        wav.note(bt(19, k), midi_note('D2'), E, 110)
+    for b in list(range(23, 35)):
         for h in range(2):
             n = root(H[b][h], midi_note('D3'))
             for k in range(4):
                 wav.note(bt(b, h * 2) + k * E, n - (12 if k % 2 == 0 else 0), E - 2, 100)
-    wav.note(bt(29), midi_note('D2'), BAR - 4, 110)
-    for b in range(30, 33):
+    wav.note(bt(35), midi_note('D2'), BAR - 4, 110)
+    for b in range(36, 39):
         for h in range(2):
             wav.note(bt(b, h * 2), root(H[b][h], midi_note('D3')), 2 * TPQ - 4, 88)
-    wav.note(bt(33), midi_note('A2'), 4 * TPQ - 4, 100)
-    for h, c in enumerate(H[34]):
-        wav.note(bt(34, h * 2), root(c, midi_note('D3')), 2 * TPQ - 4, 104)
-    wav.note(bt(35, 1), midi_note('D2'), 7 * TPQ, 110)
-    for b in range(37, 41):
+    wav.note(bt(39), midi_note('A2'), 4 * TPQ - 4, 100)
+    for h, c in enumerate(H[40]):
+        wav.note(bt(40, h * 2), root(c, midi_note('D3')), 2 * TPQ - 4, 104)
+    wav.note(bt(41, 1), midi_note('D2'), 7 * TPQ, 110)
+    for b in range(43, 47):
         wav.note(bt(b), root(H[b][0], midi_note('D3')), 4 * TPQ - 4, 84)
-    wav.note(bt(45), midi_note('D2'), 6 * TPQ, 96)
+    wav.note(bt(55), midi_note('D2'), 6 * TPQ, 96)
 
-    # ---------------------------------------------------------------- noise: rolls and crashes
-    for k in range(4):
-        noi.note(bt(14, 3) + k * S, 76, S - 1, 60 + k * 10)
+    # ---------------------------------------------------------------- drums
+    def roll(t0, count, step, note, v0, v1):
+        for k in range(count):
+            drm.note(t0 + k * step, note, step, v0 + (v1 - v0) * k // max(1, count - 1))
+
+    def crash(t, vel=120):
+        drm.note(t, CRASH, 2 * TPQ, vel)
+        drm.note(t, KICK, E, vel)
+
+    roll(bt(18, 3), 4, S, ORCH_SNARE, 70, 110)
     for k in range(3):
-        noi.note(bt(15, k), 70, E, 110)
-    for k in range(16):
-        noi.note(bt(18, 2) + k * 3, 76, 2, 40 + k * 4)
-    noi.note(bt(19), 60, BAR, 100)
-    for b in range(21, 29):
-        for k in range(8):
-            noi.note(bt(b) + k * E, 84 if k % 2 else 76, 3, 56 if k % 2 else 40)
-    for b, beat in ((23, 0), (23, 2), (27, 0), (28, 0), (29, 0)):
-        noi.note(bt(b, beat), 60, TPQ * 2, 116)
-    noi.note(bt(33, 2), 60, BAR, 116)
-    noi.note(bt(35, 1), 60, 2 * BAR, 124)
+        crash(bt(19, k), 118)
+    roll(bt(22, 2), 16, 3, ORCH_SNARE, 50, 116)
+    # Eternatus' wrath: a march of doom, toms tumbling into the fanfare
+    crash(bt(23), 124)
+    for b in (23, 24):
+        for beat in range(4):
+            if b == 24 and beat >= 2:
+                break
+            drm.note(bt(b, beat), KICK, E, 110 if beat % 2 == 0 else 90)
+            roll(bt(b, beat) + E, 2, S, ORCH_SNARE, 80, 96)
+    for k, n in enumerate(TOMS + TOMS[3:]):
+        drm.note(bt(24, 2) + k * 48 // 9, n, S, 96 + k * 3)
+    crash(bt(25), 124)
+    crash(bt(26), 110)
+    # the battle
+    for b in range(27, 35):
+        for beat in range(4):
+            drm.note(bt(b, beat), KICK if beat % 2 == 0 else SNARE, E, 112 if beat % 2 == 0 else 100)
+            drm.note(bt(b, beat + 0.5), HIHAT, S, 64)
+        drm.note(bt(b, 2.5), KICK, S, 88)
+        if b in (30, 34):
+            roll(bt(b, 3), 4, S, SNARE, 80, 112)
+    for b, beat in ((27, 0), (29, 0), (29, 2), (31, 0), (33, 0), (34, 0)):
+        crash(bt(b, beat), 118)
+    crash(bt(35), 127)
+    roll(bt(38, 2), 16, 3, ORCH_SNARE, 40, 110)
+    crash(bt(39, 2), 118)
+    for k, n in enumerate(TOMS):
+        drm.note(bt(40, 3) + k * 4, n, 4, 100 + k * 4)
+    crash(bt(41, 1), 127)
+    roll(bt(54, 2), 16, 3, ORCH_SNARE, 30, 70)
+    drm.note(bt(55), CRASH, 4 * TPQ, 96)
 
     tempo = [tempo_ev(0, 120), timesig_ev(0, 4, 2)]
     write_midi('sound/songs/midi/mus_intro.mid', tracks, tempo)
 
 
 # ================================================================== PROFESSOR
-# The professor's theme in the Birch speech: an elegant, warm piece in G major
-# (piano arpeggios, flute melody, strings in the B part). Loops after a 2-bar intro.
+# The professor's theme in the Birch speech: a bright, marching "your journey begins" piece in G major.
+# 2 bars of fanfare, then A, A' and B (8 bars each) that loop. Trumpet melody over driving strings,
+# a march beat on the drum kit, the strings take the melody in B.
 CHORDS.update({'Em': ['E', 'G', 'B'], 'C': ['C', 'E', 'G'], 'D7': ['D', 'F#', 'A', 'C'],
-               'Cmaj7': ['C', 'E', 'G', 'B'], 'Am7': ['A', 'C', 'E', 'G']})
+               'Cmaj7': ['C', 'E', 'G', 'B'], 'Am7': ['A', 'C', 'E', 'G'], 'Am': ['A', 'C', 'E']})
 
 
 def compose_prof():
-    BAR, E = 96, 12
-    intro = ['G', 'D7']
-    A = ['G', 'Bm', 'C', 'D', 'G', 'Em', 'Am', 'D7']
-    A2 = ['G', 'Bm', 'C', 'D', 'G', 'Em', 'D7', 'G']
-    B = ['Cmaj7', 'D', 'Bm', 'Em', 'Am7', 'D', 'G', 'D7']
+    BAR, E, S = 96, 12, 6
+    intro = ['G', 'D']
+    A = ['G', 'D', 'Em', 'C', 'G', 'D', 'C', 'D']
+    A2 = ['G', 'D', 'Em', 'C', 'G', 'D', 'C|D', 'G']
+    B = ['Em', 'C', 'G', 'D', 'Em', 'C', 'Am', 'D7']
     chords = intro + A + A2 + B
-    melA = ['D5:2 G5:2 B5:3 A5:1', 'F#5:2 D5:2 B4:4', 'E5:2 G5:2 C6:3 B5:1', 'A5:6 r:2',
-            'B5:2 A5:1 G5:1 D5:2 G5:2', 'B5:3 C6:1 B5:2 G5:2', 'A5:2 C6:2 E5:2 F#5:2', 'G5:2 A5:2 F#5:4']
-    melA2 = melA[:6] + ['A5:2 C6:2 B5:2 A5:2', 'G5:6 r:2']
-    melB = ['E5:3 D5:1 C5:2 G4:2', 'F#4:2 A4:2 D5:4', 'D5:3 C#5:1 B4:2 F#4:2', 'G4:2 B4:2 E5:4',
-            'C5:3 B4:1 A4:2 E5:2', 'D5:2 F#5:2 A5:4', 'G5:3 F#5:1 E5:2 D5:2', 'C5:2 B4:2 A4:2 F#4:2']
+    melA = ['D5:3 G5:1 G5:2 A5:2', 'B5:3 A5:1 F#5:4', 'G5:3 F#5:1 E5:2 B4:2', 'E5:6 r:2',
+            'D5:3 G5:1 G5:2 A5:2', 'B5:3 C6:1 D6:4', 'E6:2 D6:2 C6:2 B5:2', 'A5:6 r:2']
+    melA2 = melA[:6] + ['C6:2 E6:2 D6:2 C6:1 A5:1', 'B5:1 A5:1 G5:6']
+    melB = ['B5:3 A5:1 G5:2 E5:2', 'G5:3 F#5:1 E5:2 C5:2', 'D5:3 E5:1 G5:2 B5:2', 'A5:6 r:2',
+            'B5:3 A5:1 G5:2 E5:2', 'C6:3 B5:1 A5:2 G5:2', 'A5:2 C6:2 B5:2 A5:2', 'F#5:2 G5:2 A5:4']
 
-    mel = Track(0, 'flute', 100, 64, 'melody')
-    pno = Track(1, 'piano', 84, 56, 'piano')
-    bas = Track(2, 'pizz', 108, 64, 'bass')
-    pad = Track(3, 'strings', 58, 40, 'pad')
-    stm = Track(4, 'strings', 92, 80, 'string melody')
-    hrp = Track(5, 'harp', 70, 90, 'harp')
-    sq1 = Track(6, 'sq1', 34, 36, 'echo')
-    wav = Track(7, 'wave', 40, 64, 'bass doubling')
-    tracks = [mel, pno, bas, pad, stm, hrp, sq1, wav]
+    mel = Track(0, 'trumpet', 92, 64, 'melody')
+    stm = Track(1, 'strings', 84, 84, 'strings high')
+    stl = Track(2, 'strings', 66, 44, 'strings pump')
+    hrn = Track(3, 'horn', 70, 52, 'horn')
+    drm = Track(4, 'drums', 78, 64, 'drums')
+    tim = Track(5, 'timp', 92, 64, 'timpani')
+    wav = Track(6, 'wave', 68, 64, 'bass')
+    sq1 = Track(7, 'sq1', 26, 30, 'arpeggio')
+    sq2 = Track(8, 'sq2', 30, 96, 'echo')
+    bel = Track(9, 'glock', 66, 76, 'glockenspiel')
+    tracks = [mel, stm, stl, hrn, drm, tim, wav, sq1, sq2, bel]
 
-    def bt(b):
-        return (b - 1) * BAR
+    def bt(b, beat=0.0):
+        return int((b - 1) * BAR + beat * TPQ)
 
-    # melody: flute in A and A2, strings in B (the flute answers softly an octave up)
+    def parts(chord):
+        if '|' in chord:
+            a, b = chord.split('|')
+            return [(0, 2, a), (2, 2, b)]
+        return [(0, 4, chord)]
+
+    # --- fanfare (bars 1-2): trumpet and horn in octaves, timpani and a snare roll
+    mel.line(bt(1), 'G4:1 r:1 G4:1 G4:1 B4:2 D5:2', E, 112, gate=0.85)
+    mel.line(bt(2), 'A4:2 r:1 A4:1 D5:1 E5:1 F#5:2', E, 112, gate=0.85)
+    hrn.line(bt(1), 'G3:1 r:1 G3:1 G3:1 B3:2 D4:2', E, 104, gate=0.85)
+    hrn.line(bt(2), 'F#3:2 r:1 F#3:1 A3:1 C4:1 D4:2', E, 104, gate=0.85)
+    tim.note(bt(1), midi_note('G2'), TPQ, 116)
+    tim.note(bt(1, 3), midi_note('D2'), TPQ, 100)
+    tim.note(bt(2), midi_note('D2'), TPQ, 110)
+    for k in range(8):
+        drm.note(bt(2, 2) + k * S, SNARE, S, 70 + k * 6)
+    drm.note(bt(1), CRASH, 2 * TPQ, 110)
+    drm.note(bt(1), KICK, E, 110)
+
+    # --- melody: trumpet in A and A', strings in B
     for i, m in enumerate(melA):
-        mel.line(bt(3 + i), m, E, 96, gate=0.92)
+        mel.line(bt(3 + i), m, E, 100, gate=0.9)
     for i, m in enumerate(melA2):
-        mel.line(bt(11 + i), m, E, 100, gate=0.92)
-        sq1.line(bt(11 + i) + E, m, E, 60, gate=0.5)  # little echo, one eighth late
+        mel.line(bt(11 + i), m, E, 104, gate=0.9)
+        sq2.line(bt(11 + i) + E, m, E, 56, gate=0.5)  # little echo, one eighth late
     for i, m in enumerate(melB):
         stm.line(bt(19 + i), m, E, 100, gate=0.98)
-    for i in (1, 3, 5, 7):
-        mel.line(bt(19 + i) + 4 * E, ['', 'A5:1 B5:1 C6:2', '', 'F#5:1 G5:1 B5:2', '', 'E6:1 F#6:1 A6:2', '', 'D6:2 C6:2'][i], E, 64)
+    # trumpet answers in B: long notes first, then in unison for the climb back
+    for i, n in enumerate(['G5:8', 'E5:8', 'D5:8', 'F#5:8']):
+        mel.line(bt(19 + i), n, E, 76, gate=0.97)
+    for i, m in enumerate(melB[4:]):
+        mel.line(bt(23 + i), m, E, 104, gate=0.9)
 
     for b, chord in enumerate(chords, start=1):
-        t = bt(b)
-        root = tone(CHORDS[chord][0], midi_note('B2'))
-        ct = chord_tones(chord, midi_note('G3'), 3)
-        # piano: flowing broken chords
-        seq = [root + 12, ct[0], ct[1], ct[0], ct[2], ct[0], ct[1], ct[0]]
-        for k, n in enumerate(seq):
-            pno.note(t + k * E, n, E - 1, 80 if k % 2 == 0 else 66)
-        # bass: half notes in A, walking quarters in B
-        fifth = tone(CHORDS[chord][2], root + 11)
-        if b <= 18:
-            bas.note(t, root, 2 * TPQ - 4, 100)
-            bas.note(t + 2 * TPQ, fifth if fifth > root else fifth + 12, 2 * TPQ - 4, 90)
-        else:
-            third = tone(CHORDS[chord][1], root + 11)
-            for k, n in enumerate([root, third if third > root else third + 12, fifth if fifth > root else fifth + 12, root + 12]):
-                bas.note(t + k * TPQ, n, TPQ - 3, 96 - k * 4)
-        wav.note(t, root - 12 if root - 12 >= 36 else root, BAR - 6, 70)
-        # strings pad from bar 3
+        for beat, beats, c in parts(chord):
+            t = bt(b, beat)
+            r = tone(CHORDS[c][0], midi_note('B2'))
+            ct = chord_tones(c, midi_note('G3'), 3)
+            if b >= 3:
+                # strings pump on the off-beats, horn holds the chord, strings high hold a counter-tone in A
+                for k in range(beats):
+                    stl.note(t + k * TPQ + E, ct[0], E - 2, 84)
+                    stl.note(t + k * TPQ + E, ct[1], E - 2, 76)
+                hrn.note(t, chord_tones(c, midi_note('D4'), 1)[0], beats * TPQ - 4, 72)
+                if b < 19:
+                    stm.note(t, chord_tones(c, midi_note('B4'), 1)[0], beats * TPQ - 4, 70)
+                # bass: eighths, root with octave jumps and the fifth
+                fifth = tone(CHORDS[c][2], r + 11)
+                fifth = fifth if fifth > r else fifth + 12
+                pat = [r, r, r + 12, r, fifth, r, r + 12, r]
+                for k in range(beats * 2):
+                    wav.note(t + k * E, pat[k % 8], E - 2, 84 if k % 2 == 0 else 70)
+                # sixteenth arpeggio on the square wave
+                ns = [r + 12] + ct
+                for k in range(beats * 4):
+                    sq1.note(t + k * S, ns[k % 4] + 12, S - 1, 64 if k % 4 == 0 else 50)
         if b >= 3:
-            p = chord_tones(chord, midi_note('B3'), 2)
-            pad.note(t, p[0], BAR - 2, 70)
-            pad.note(t, p[1], BAR - 2, 64)
-        # harp sweeps at the start of each phrase
-        if b in (3, 11, 19, 23):
-            for k, n in enumerate(chord_tones(chord, midi_note('G4'), 6)):
-                hrp.note(t + k * 4, n, 3 * TPQ, 70 - k * 4)
-    pad.ramp(bt(3), bt(4), 30, 58, steps=4)
-    pad.ramp(bt(18), bt(19), 58, 72, steps=4)
-    pad.ramp(bt(26), bt(27), 72, 58, steps=4)
+            t = bt(b)
+            # march beat: kick on 1 and 3, snare on 2 and 4, hihat on the eighths; lighter in the first half of B
+            light = 19 <= b <= 22
+            for beat in range(4):
+                if beat % 2 == 0:
+                    drm.note(t + beat * TPQ, KICK, E, 104 if not light else 84)
+                elif not light or beat == 3:
+                    drm.note(t + beat * TPQ, SNARE, E, 92)
+                drm.note(t + beat * TPQ + E, HIHAT, S, 58)
+                drm.note(t + beat * TPQ, HIHAT, S, 44)
+            if not light:
+                drm.note(t + 2 * TPQ + E, KICK, S, 80)
+            if b in (10, 18, 26):  # fills into the next phrase
+                for k, n in enumerate([SNARE, SNARE] + TOMS[:6]):
+                    drm.note(bt(b, 2) + k * E // 2 + E // 2, n, S, 90 + k * 3)
+            if b in (3, 11, 19, 23):
+                drm.note(t, CRASH, 2 * TPQ, 104)
+                tim.note(t, tone(CHORDS[parts(chord)[0][2]][0], midi_note('B2')), TPQ, 100)
+                # glockenspiel sparkle at the start of each phrase
+                for k, n in enumerate(chord_tones(parts(chord)[0][2], midi_note('G5'), 4)):
+                    bel.note(t + k * 4, n, TPQ, 76 - k * 6)
+            if b in (6, 14, 24):  # bell on the high notes
+                bel.note(t + E * 4, midi_note('D7') if b != 24 else midi_note('C7'), TPQ, 64)
+    hrn.ramp(bt(18), bt(19), 72, 84, steps=4)
+    hrn.ramp(bt(26), bt(27), 84, 72, steps=4)
 
-    tempo = [tempo_ev(0, 112), timesig_ev(0, 4, 2),
+    tempo = [tempo_ev(0, 128), timesig_ev(0, 4, 2),
              (bt(3), b'\xff\x06\x01['), (bt(27), b'\xff\x06\x01]')]
     write_midi('sound/songs/midi/mus_tourmaline_prof.mid', tracks, tempo)
 

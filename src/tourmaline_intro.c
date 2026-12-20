@@ -30,12 +30,16 @@
     the bar numbers below are the same as in dev_scripts/tourmaline/make_music.py.
       bars 1-4    night sky, a star falls
       bars 5-8    it becomes the TOURMALINE (crystal theme)
-      bars 9-18   a shadow wakes: the sky turns red, Eternatus rises, the Darkest Day
-      bars 19-20  Zacian and Zamazenta arrive
-      bars 21-29  the battle
-      bars 30-34  the heroes falter, the crystal answers, they take their Crowned forms
-      bars 35-36  the final strike
-      bars 37-46  epilogue: Eternatus sleeps, the crystal breaks, ages pass, the shadow stirs
+      bars 9-12   the golden age: the sky glows, motes of light rise from the land
+      bars 13-22  a shadow wakes: the sky turns red, Eternatus rises, the Darkest Day
+      bars 23-24  Eternatus' wrath rains down on the land
+      bars 25-26  Zacian and Zamazenta arrive
+      bars 27-35  the battle
+      bars 36-40  the heroes falter, the crystal answers, they take their Crowned forms
+      bars 41-42  the final strike
+      bars 43-46  epilogue: Eternatus sleeps, the crystal breaks
+      bars 47-50  the heroes leave at dawn
+      bars 51-56  ages pass, the shadow stirs
     Any button skips to the title screen (handled by MainCB2_Intro in intro.c).
 */
 
@@ -45,29 +49,36 @@
 // scene timeline
 #define T_STAR_FALLS    BAR(3)
 #define T_GEM_APPEARS   BAR(5)
-#define T_GEM_FADES     BAR(9)
-#define T_SKY_RED       BAR(10)
-#define T_SKY_RED_END   BAR(12)
-#define T_RISE_START    BAR(11)
-#define T_RISE_END      BAR(14)
-#define T_ROAR          BEAT(14, 2)
-#define T_HITS          BAR(15)
-#define T_ZACIAN        BAR(19)
-#define T_ZAMAZENTA     BAR(20)
-#define T_BEAM_1        BEAT(21, 1)
-#define T_SHIELD        BEAT(21, 2)
-#define T_SHIELD_END    BEAT(22, 3)
-#define T_BEAM_2        BEAT(25, 1)
-#define T_COUNTER       BAR(29)
-#define T_CRYSTAL       BAR(31)
-#define T_SHATTER       BEAT(33, 2)
-#define T_CROWNED_CRY   BAR(34)
-#define T_FINAL_STRIKE  BEAT(35, 1)
-#define T_DAWN          BAR(37)
-#define T_NIGHT         BAR(41)
-#define T_NIGHT_END     BAR(42)
-#define T_EYES          BAR(43)
-#define T_FADE          BEAT(45, 2)
+#define T_GOLDEN        BAR(9)
+#define T_GOLDEN_END    BAR(13)
+#define T_GEM_FADES     BAR(13)
+#define T_SKY_RED       BAR(14)
+#define T_SKY_RED_END   BAR(16)
+#define T_RISE_START    BAR(15)
+#define T_RISE_END      BAR(18)
+#define T_ROAR          BEAT(18, 2)
+#define T_HITS          BAR(19)
+#define T_WRATH         BAR(23)
+#define T_WRATH_END     BAR(25)
+#define T_ZACIAN        BAR(25)
+#define T_ZAMAZENTA     BAR(26)
+#define T_BEAM_1        BEAT(27, 1)
+#define T_SHIELD        BEAT(27, 2)
+#define T_SHIELD_END    BEAT(28, 3)
+#define T_BEAM_2        BEAT(31, 1)
+#define T_COUNTER       BAR(35)
+#define T_CRYSTAL       BAR(37)
+#define T_SHATTER       BEAT(39, 2)
+#define T_CROWNED_CRY   BAR(40)
+#define T_FINAL_STRIKE  BEAT(41, 1)
+#define T_DAWN          BAR(43)
+#define T_LEAVE         BAR(47)
+#define T_LEAVE_WALK    BAR(49)
+#define T_LEAVE_END     BAR(51)
+#define T_NIGHT         BAR(51)
+#define T_NIGHT_END     BAR(52)
+#define T_EYES          BAR(53)
+#define T_FADE          BEAT(55, 2)
 
 // BG1 (Eternatus) uses a 256x512 map: the picture is at the top, the rest is empty.
 #define RISE_Y_START    342
@@ -170,36 +181,48 @@ struct StoryText
 
 static const struct StoryText sStory[] =
 {
-    {BEAT(2, 1),  BEAT(4, 3),  WIN_BOTTOM, COMPOUND_STRING("Long ago, on a silent night,"), COMPOUND_STRING("a star fell from the heavens."),
+    {BEAT(2, 1), BEAT(4, 3), WIN_BOTTOM, COMPOUND_STRING("Long ago, on a silent night,"), COMPOUND_STRING("a star fell from the heavens."),
      COMPOUND_STRING("Vor langer Zeit, in stiller Nacht,"), COMPOUND_STRING("fiel ein Stern vom Himmel.")},
-    {BEAT(5, 1),  BEAT(7, 0),  WIN_BOTTOM, COMPOUND_STRING("Its light became a crystal"), COMPOUND_STRING("of two colors…"),
-     COMPOUND_STRING("Sein Licht wurde zu einem Kristall"), COMPOUND_STRING("in zwei Farben…")},
-    {BEAT(7, 1),  BEAT(9, 0),  WIN_BOTTOM, COMPOUND_STRING("…the TOURMALINE,"), COMPOUND_STRING("the beating heart of our land."),
-     COMPOUND_STRING("…dem TURMALIN,"), COMPOUND_STRING("dem Herzen unseres Landes.")},
-    {BEAT(9, 1),  BEAT(11, 0), WIN_BOTTOM, COMPOUND_STRING("But deep beneath the earth,"), COMPOUND_STRING("a shadow awoke."),
-     COMPOUND_STRING("Doch tief unter der Erde"), COMPOUND_STRING("erwachte ein Schatten.")},
-    {BEAT(12, 2), BEAT(14, 1), WIN_TOP,    COMPOUND_STRING("ETERNATUS."), COMPOUND_STRING("It hungered for the crystal's power."),
-     COMPOUND_STRING("ENDYNALOS."), COMPOUND_STRING("Er gierte nach der Macht des Kristalls.")},
-    {BEAT(16, 0), BEAT(17, 2), WIN_TOP,    COMPOUND_STRING("The sky burned red."), COMPOUND_STRING("The Darkest Day had begun."),
+    {BEAT(5, 1), BEAT(7, 0), WIN_BOTTOM, COMPOUND_STRING("It came to rest as a crystal"), COMPOUND_STRING("that shone in two colors…"),
+     COMPOUND_STRING("Er wurde zu einem Kristall,"), COMPOUND_STRING("der in zwei Farben strahlte…")},
+    {BEAT(7, 1), BEAT(9, 0), WIN_BOTTOM, COMPOUND_STRING("…the TOURMALINE,"), COMPOUND_STRING("the beating heart of our land."),
+     COMPOUND_STRING("…dem TURMALIN,"), COMPOUND_STRING("dem schlagenden Herzen des Landes.")},
+    {BEAT(9, 1), BEAT(11, 0), WIN_TOP, COMPOUND_STRING("Its light gave life to the land."), COMPOUND_STRING("Forests grew and rivers sang."),
+     COMPOUND_STRING("Sein Licht schenkte dem Land Leben."), COMPOUND_STRING("Wälder wuchsen, Flüsse sangen.")},
+    {BEAT(11, 1), BEAT(13, 0), WIN_TOP, COMPOUND_STRING("People and POKéMON lived"), COMPOUND_STRING("side by side in peace."),
+     COMPOUND_STRING("Menschen und POKéMON lebten"), COMPOUND_STRING("Seite an Seite in Frieden.")},
+    {BEAT(13, 1), BEAT(15, 0), WIN_BOTTOM, COMPOUND_STRING("But deep beneath the earth,"), COMPOUND_STRING("a shadow had awoken."),
+     COMPOUND_STRING("Doch tief unter der Erde"), COMPOUND_STRING("war ein Schatten erwacht.")},
+    {BEAT(16, 2), BEAT(18, 1), WIN_TOP, COMPOUND_STRING("ETERNATUS, born of darkness,"), COMPOUND_STRING("hungered for the crystal's light."),
+     COMPOUND_STRING("ENDYNALOS, Kind der Finsternis,"), COMPOUND_STRING("gierte nach dem Licht des Kristalls.")},
+    {BEAT(20, 0), BEAT(21, 3), WIN_TOP, COMPOUND_STRING("The sky burned red."), COMPOUND_STRING("The Darkest Day had begun."),
      COMPOUND_STRING("Der Himmel brannte rot."), COMPOUND_STRING("Der Dunkelste Tag begann.")},
-    {BEAT(17, 3), BEAT(18, 3), WIN_TOP,    COMPOUND_STRING("Then two heroes"), COMPOUND_STRING("rose against the darkness."),
-     COMPOUND_STRING("Da erhoben sich zwei Helden"), COMPOUND_STRING("gegen die Finsternis.")},
-    {BEAT(19, 1), BEAT(20, 0), WIN_TOP,    COMPOUND_STRING("ZACIAN,"), COMPOUND_STRING("the hero of the sword…"),
+    {BEAT(22, 1), BEAT(24, 0), WIN_TOP, COMPOUND_STRING("Its wrath fell upon the land,"), COMPOUND_STRING("and all hope seemed lost…"),
+     COMPOUND_STRING("Sein Zorn traf das ganze Land,"), COMPOUND_STRING("und alle Hoffnung schien verloren…")},
+    {BEAT(24, 1), BEAT(25, 0), WIN_TOP, COMPOUND_STRING("Then two heroes rose"), COMPOUND_STRING("against the darkness!"),
+     COMPOUND_STRING("Da erhoben sich zwei Helden"), COMPOUND_STRING("gegen die Finsternis!")},
+    {BEAT(25, 1), BEAT(26, 0), WIN_TOP, COMPOUND_STRING("ZACIAN,"), COMPOUND_STRING("the hero of the sword…"),
      COMPOUND_STRING("ZACIAN,"), COMPOUND_STRING("der Held des Schwertes…")},
-    {BEAT(20, 1), BEAT(21, 0), WIN_TOP,    COMPOUND_STRING("…and ZAMAZENTA,"), COMPOUND_STRING("the hero of the shield!"),
+    {BEAT(26, 1), BEAT(27, 0), WIN_TOP, COMPOUND_STRING("…and ZAMAZENTA,"), COMPOUND_STRING("the hero of the shield!"),
      COMPOUND_STRING("…und ZAMAZENTA,"), COMPOUND_STRING("der Held des Schildes!")},
-    {BEAT(30, 0), BEAT(31, 1), WIN_TOP,    COMPOUND_STRING("But the darkness was too strong."), COMPOUND_STRING("The heroes began to falter…"),
-     COMPOUND_STRING("Doch die Finsternis war zu stark."), COMPOUND_STRING("Die Helden begannen zu wanken…")},
-    {BEAT(31, 2), BEAT(33, 1), WIN_TOP,    COMPOUND_STRING("…until the TOURMALINE"), COMPOUND_STRING("answered their courage!"),
+    {BEAT(30, 2), BEAT(32, 1), WIN_TOP, COMPOUND_STRING("Sword and shield struck as one,"), COMPOUND_STRING("but the darkness would not yield."),
+     COMPOUND_STRING("Schwert und Schild schlugen zu,"), COMPOUND_STRING("doch die Finsternis wich nicht.")},
+    {BEAT(36, 0), BEAT(37, 1), WIN_TOP, COMPOUND_STRING("ETERNATUS struck back."), COMPOUND_STRING("The heroes began to falter…"),
+     COMPOUND_STRING("ENDYNALOS schlug zurück."), COMPOUND_STRING("Die Helden begannen zu wanken…")},
+    {BEAT(37, 2), BEAT(39, 1), WIN_TOP, COMPOUND_STRING("…until the TOURMALINE"), COMPOUND_STRING("answered their courage!"),
      COMPOUND_STRING("…bis der TURMALIN"), COMPOUND_STRING("ihrem Mut antwortete!")},
-    {BEAT(37, 2), BEAT(39, 1), WIN_TOP,    COMPOUND_STRING("ETERNATUS fell into"), COMPOUND_STRING("a deep, deep sleep."),
+    {BEAT(43, 2), BEAT(45, 1), WIN_TOP, COMPOUND_STRING("ETERNATUS fell into"), COMPOUND_STRING("a deep, deep sleep."),
      COMPOUND_STRING("ENDYNALOS fiel in einen"), COMPOUND_STRING("tiefen, tiefen Schlaf.")},
-    {BEAT(39, 2), BEAT(41, 0), WIN_TOP,    COMPOUND_STRING("But the TOURMALINE broke in two,"), COMPOUND_STRING("and its halves were lost."),
+    {BEAT(45, 2), BEAT(47, 0), WIN_TOP, COMPOUND_STRING("But the TOURMALINE broke in two,"), COMPOUND_STRING("and its halves were lost."),
      COMPOUND_STRING("Doch der TURMALIN zerbrach,"), COMPOUND_STRING("seine Hälften gingen verloren.")},
-    {BEAT(41, 1), BEAT(43, 0), WIN_TOP,    COMPOUND_STRING("Ages have passed since then."), COMPOUND_STRING("Now the shadow stirs again…"),
+    {BEAT(47, 1), BEAT(49, 0), WIN_TOP, COMPOUND_STRING("The heroes left without a word"), COMPOUND_STRING("to watch over the land from afar."),
+     COMPOUND_STRING("Die Helden zogen still davon,"), COMPOUND_STRING("um von fern über das Land zu wachen.")},
+    {BEAT(49, 1), BEAT(51, 0), WIN_TOP, COMPOUND_STRING("Where the halves had fallen,"), COMPOUND_STRING("people built a new home."),
+     COMPOUND_STRING("Wo die Hälften gefallen waren,"), COMPOUND_STRING("bauten Menschen eine neue Heimat.")},
+    {BEAT(51, 1), BEAT(53, 0), WIN_TOP, COMPOUND_STRING("Ages have passed since then."), COMPOUND_STRING("Now the shadow stirs again…"),
      COMPOUND_STRING("Seither sind Zeitalter vergangen."), COMPOUND_STRING("Nun regt sich der Schatten erneut…")},
-    {BEAT(43, 2), BEAT(45, 2), WIN_BOTTOM, COMPOUND_STRING("…and a new legend"), COMPOUND_STRING("is about to begin."),
-     COMPOUND_STRING("…und eine neue Legende"), COMPOUND_STRING("nimmt ihren Anfang.")},
+    {BEAT(53, 2), BEAT(55, 2), WIN_BOTTOM, COMPOUND_STRING("…and a new legend is waiting"), COMPOUND_STRING("for its hero: you."),
+     COMPOUND_STRING("…und eine neue Legende"), COMPOUND_STRING("wartet auf ihren Helden: dich.")},
 };
 
 #define TEXT_FADE_FRAMES 16
@@ -225,25 +248,25 @@ static const struct Key sZacianKeys[] =
     {T_ZACIAN, -48, HERO_Y},
     {T_ZACIAN + 24, ZACIAN_X, HERO_Y},
     // two slashes in bar 23
-    {BAR(23) - 12, ZACIAN_X, HERO_Y},
-    {BAR(23), CORE_X + 8, CORE_Y - 10},
-    {BAR(23) + 26, ZACIAN_X, HERO_Y},
-    {BEAT(23, 2) - 12, ZACIAN_X, HERO_Y},
-    {BEAT(23, 2), CORE_X + 20, CORE_Y - 20},
-    {BEAT(23, 2) + 26, ZACIAN_X, HERO_Y},
+    {BAR(29) - 12, ZACIAN_X, HERO_Y},
+    {BAR(29), CORE_X + 8, CORE_Y - 10},
+    {BAR(29) + 26, ZACIAN_X, HERO_Y},
+    {BEAT(29, 2) - 12, ZACIAN_X, HERO_Y},
+    {BEAT(29, 2), CORE_X + 20, CORE_Y - 20},
+    {BEAT(29, 2) + 26, ZACIAN_X, HERO_Y},
     // dodges the second beam
-    {BEAT(25, 2), ZACIAN_X, HERO_Y},
-    {BEAT(25, 2) + 14, ZACIAN_X - 6, HERO_Y - 44},
-    {BEAT(25, 2) + 30, ZACIAN_X, HERO_Y},
+    {BEAT(31, 2), ZACIAN_X, HERO_Y},
+    {BEAT(31, 2) + 14, ZACIAN_X - 6, HERO_Y - 44},
+    {BEAT(31, 2) + 30, ZACIAN_X, HERO_Y},
     // joins Zamazenta's attack
-    {BAR(28) - 12, ZACIAN_X, HERO_Y},
-    {BAR(28), CORE_X + 6, CORE_Y - 6},
-    {BAR(28) + 26, ZACIAN_X, HERO_Y},
+    {BAR(34) - 12, ZACIAN_X, HERO_Y},
+    {BAR(34), CORE_X + 6, CORE_Y - 6},
+    {BAR(34) + 26, ZACIAN_X, HERO_Y},
     // thrown back by the counter
     {T_COUNTER + 6, ZACIAN_X, HERO_Y},
     {T_COUNTER + 22, 22, HERO_Y + 8},
     {T_SHATTER, 22, HERO_Y + 8},
-    {BAR(34), ZACIAN_X, HERO_Y},
+    {BAR(40), ZACIAN_X, HERO_Y},
     // the final strike
     {T_FINAL_STRIKE - 14, ZACIAN_X, HERO_Y},
     {T_FINAL_STRIKE, CORE_X - 4, CORE_Y},
@@ -256,15 +279,32 @@ static const struct Key sZamazentaKeys[] =
     {T_ZAMAZENTA, 290, HERO_Y},
     {T_ZAMAZENTA + 24, ZAMAZENTA_X, HERO_Y},
     // charges in bar 27
-    {BAR(27) - 14, ZAMAZENTA_X, HERO_Y},
-    {BAR(27), CORE_X + 30, CORE_Y},
-    {BAR(27) + 30, ZAMAZENTA_X, HERO_Y},
+    {BAR(33) - 14, ZAMAZENTA_X, HERO_Y},
+    {BAR(33), CORE_X + 30, CORE_Y},
+    {BAR(33) + 30, ZAMAZENTA_X, HERO_Y},
     {T_COUNTER + 6, ZAMAZENTA_X, HERO_Y},
     {T_COUNTER + 22, 220, HERO_Y + 8},
     {T_SHATTER, 220, HERO_Y + 8},
-    {BAR(34), ZAMAZENTA_X, HERO_Y},
+    {BAR(40), ZAMAZENTA_X, HERO_Y},
     {T_FINAL_STRIKE - 14, ZAMAZENTA_X, HERO_Y},
     {T_FINAL_STRIKE, CORE_X + 12, CORE_Y + 4},
+    KEY_END,
+};
+
+// at dawn the heroes look out over the land, then turn and walk away
+static const struct Key sZacianLeaveKeys[] =
+{
+    {T_LEAVE, ZACIAN_X + 24, HERO_Y},
+    {T_LEAVE_WALK, ZACIAN_X + 24, HERO_Y},
+    {T_LEAVE_END, -64, HERO_Y + 6},
+    KEY_END,
+};
+
+static const struct Key sZamazentaLeaveKeys[] =
+{
+    {T_LEAVE, ZAMAZENTA_X - 24, HERO_Y},
+    {T_LEAVE_WALK, ZAMAZENTA_X - 24, HERO_Y},
+    {T_LEAVE_END, 304, HERO_Y + 6},
     KEY_END,
 };
 
@@ -272,16 +312,16 @@ static const struct Key sZamazentaKeys[] =
 static const struct Key sPinkHalfKeys[] =
 {
     {T_DAWN, 116, 70},
-    {BAR(38), 100, 76},
-    {BAR(41), -24, 150},
+    {BAR(44), 100, 76},
+    {T_LEAVE, -24, 150},
     KEY_END,
 };
 
 static const struct Key sGreenHalfKeys[] =
 {
     {T_DAWN, 124, 70},
-    {BAR(38), 140, 76},
-    {BAR(41), 264, 150},
+    {BAR(44), 140, 76},
+    {T_LEAVE, 264, 150},
     KEY_END,
 };
 
@@ -379,6 +419,13 @@ static void CreateSparkle(s16 x, s16 y)
         gSprites[spriteId].sDriftY = (Random() % 2);
 }
 
+static void CreateRisingMote(void)
+{
+    u8 spriteId = CreateSprite(&sSpriteTemplate_Sparkle, Random() % DISPLAY_WIDTH, 96 + (Random() % 64), 1);
+    if (spriteId != MAX_SPRITES)
+        gSprites[spriteId].sDriftY = -2;
+}
+
 static void SpriteCB_Sparkle(struct Sprite *sprite)
 {
     if (++sprite->sTimer % 3 == 0)
@@ -430,6 +477,20 @@ static void SpriteCB_Orb(struct Sprite *sprite)
     }
 }
 
+static void FireOrbAt(s16 targetX, s16 targetY, u8 duration)
+{
+    u8 spriteId = CreateSprite(&sSpriteTemplate_Orb, CORE_X, CORE_Y, 1);
+    if (spriteId != MAX_SPRITES)
+    {
+        struct Sprite *sprite = &gSprites[spriteId];
+        sprite->sStartX = CORE_X;
+        sprite->sStartY = CORE_Y;
+        sprite->sTargetX = targetX;
+        sprite->sTargetY = targetY;
+        sprite->sDuration = duration;
+    }
+}
+
 static void FireOrb(s16 targetX, s16 targetY)
 {
     u8 spriteId = CreateSprite(&sSpriteTemplate_Orb, CORE_X, CORE_Y, 1);
@@ -472,8 +533,9 @@ static void LoadHeroes(void)
 
 static void UpdateHeroes(u32 t)
 {
-    bool32 crowned = (t >= T_SHATTER);
-    bool32 shown = (t >= T_ZACIAN && t < T_DAWN);
+    bool32 leaving = (t >= T_LEAVE);
+    bool32 crowned = (t >= T_SHATTER && !leaving);
+    bool32 shown = (t >= T_ZACIAN && t < T_DAWN) || (leaving && t < T_LEAVE_END);
     s16 x, y;
     u32 i;
 
@@ -481,10 +543,21 @@ static void UpdateHeroes(u32 t)
     {
         struct Sprite *sprite = &gSprites[sIntro.heroSprite[i]];
         bool32 isCrowned = (i >= HERO_ZACIAN_CROWNED);
-        GetKeyPos((i == HERO_ZACIAN || i == HERO_ZACIAN_CROWNED) ? sZacianKeys : sZamazentaKeys, t, &x, &y);
+        bool32 isZacian = (i == HERO_ZACIAN || i == HERO_ZACIAN_CROWNED);
+        if (leaving)
+            GetKeyPos(isZacian ? sZacianLeaveKeys : sZamazentaLeaveKeys, t, &x, &y);
+        else
+            GetKeyPos(isZacian ? sZacianKeys : sZamazentaKeys, t, &x, &y);
         sprite->x = x;
         sprite->y = y;
         sprite->invisible = !shown || (isCrowned != crowned);
+        // they face each other in battle and turn away from each other when they leave
+        sprite->hFlip = isZacian != (leaving && t >= T_LEAVE_WALK);
+        // a gentle bob while they walk
+        if (leaving && t >= T_LEAVE_WALK)
+            sprite->y2 = -(s16)((t / 8) % 2);
+        else
+            sprite->y2 = 0;
     }
 }
 
@@ -557,12 +630,18 @@ static u16 SkyColor(u32 timer, u32 i)
 {
     if (timer >= T_DAWN)
         return LerpColor(sSkyDawn_Pal[i], sSkyNight_Pal[i], Progress(timer, T_NIGHT, T_NIGHT_END));
+    if (timer < T_SKY_RED)
+    {
+        // the golden age: the night sky warms up to dawn and darkens again when the shadow wakes
+        s32 warm = min(Progress(timer, T_GOLDEN, T_GOLDEN + 90), 256 - Progress(timer, T_GOLDEN_END - 60, T_GOLDEN_END));
+        return LerpColor(sSkyNight_Pal[i], sSkyDawn_Pal[i], warm);
+    }
     return LerpColor(sSkyNight_Pal[i], sSkyRed_Pal[i], Progress(timer, T_SKY_RED, T_SKY_RED_END));
 }
 
 static bool32 IsCharging(u32 t)
 {
-    return (t >= BEAT(21, 0) && t < BEAT(22, 2)) || (t >= BEAT(25, 0) && t < BEAT(26, 0)) || (t >= T_COUNTER - 30 && t < T_COUNTER + 30);
+    return (t >= T_WRATH && t < T_WRATH_END) || (t >= BEAT(27, 0) && t < BEAT(28, 2)) || (t >= BEAT(31, 0) && t < BEAT(32, 0)) || (t >= T_COUNTER - 30 && t < T_COUNTER + 30);
 }
 
 static void UpdatePalettes(u32 t)
@@ -805,6 +884,10 @@ static void UpdateScene(void)
     }
     UpdateCrystal(t);
 
+    // --- the golden age: motes of light rise from the land
+    if (t >= T_GOLDEN && t < T_GOLDEN_END - 30 && (t % 3) == 0)
+        CreateRisingMote();
+
     // --- the Darkest Day: red sky, storm clouds, Eternatus rises
     if (t == T_SKY_RED)
         dispcnt |= DISPCNT_BG2_ON;
@@ -822,12 +905,22 @@ static void UpdateScene(void)
         s32 eased = 256 - (256 - p) * (256 - p) / 256;
         SetGpuReg(REG_OFFSET_BG1VOFS, (RISE_Y_START + (RISE_Y_END - RISE_Y_START) * eased / 256) & 0x1FF);
     }
-    if (t >= BAR(12) && t < T_RISE_END + 60 && (t % 8) == 0)
+    if (t >= BAR(16) && t < T_RISE_END + 60 && (t % 8) == 0)
         sIntro.shake = max(sIntro.shake, 8);
     if (t == T_ROAR)
         PlayCry_NormalNoDucking(SPECIES_ETERNATUS, 0, CRY_VOLUME, CRY_PRIORITY_NORMAL);
     if (t == T_HITS || t == T_HITS + 30 || t == T_HITS + 60)
         Flash(12, RGB_WHITE, 16);
+
+    // --- Eternatus' wrath: energy rains down on the land
+    if (t == T_WRATH)
+        PlayCry_NormalNoDucking(SPECIES_ETERNATUS, 0, CRY_VOLUME, CRY_PRIORITY_NORMAL);
+    if (t >= T_WRATH && t < T_WRATH_END - 24 && (t % 4) == 0)
+        FireOrbAt(Random() % DISPLAY_WIDTH, 128 + (Random() % 28), 16 + (Random() % 10));
+    if (t >= T_WRATH && t < T_WRATH_END && (t % 30) == 0)
+        Flash(9, RGB(31, 6, 10), 16);
+    if (t >= T_WRATH && t < T_WRATH_END && (t % 7) == 0)
+        CreateImpact(Random() % DISPLAY_WIDTH, 132 + (Random() % 24));
 
     // --- the heroes
     if (t == T_ZACIAN + 20)
@@ -837,14 +930,14 @@ static void UpdateScene(void)
     UpdateHeroes(t);
 
     // --- the battle
-    if (t >= T_BEAM_1 && t < BEAT(22, 2) && (t % 5) == 0)
+    if (t >= T_BEAM_1 && t < BEAT(28, 2) && (t % 5) == 0)
         FireOrb(ZAMAZENTA_X - 30, HERO_Y - 6);
     gSprites[sIntro.shieldSprite].invisible = !(t >= T_SHIELD && t < T_SHIELD_END && (t < T_SHIELD_END - 20 || (t & 2)));
     if (t >= T_SHIELD && t < T_SHIELD_END && (t % 7) == 0)
         CreateSparkle(ZAMAZENTA_X - 44 + (Random() % 33), HERO_Y - 30 + (Random() % 49));
-    if (t >= T_BEAM_2 && t < BEAT(25, 3) && (t % 5) == 0)
+    if (t >= T_BEAM_2 && t < BEAT(31, 3) && (t % 5) == 0)
         FireOrb(ZACIAN_X + (Random() % 24), HERO_Y + 12);
-    if (t == BAR(23) || t == BEAT(23, 2) || t == BAR(27) || t == BAR(28))
+    if (t == BAR(29) || t == BEAT(29, 2) || t == BAR(33) || t == BAR(34))
     {
         CreateImpact(CORE_X + 10 + (Random() % 16), CORE_Y - 10 + (Random() % 16));
         CreateImpact(CORE_X - 10 + (Random() % 16), CORE_Y + (Random() % 16));
@@ -890,6 +983,14 @@ static void UpdateScene(void)
     if (t >= T_DAWN && t < T_DAWN + 64)
         sIntro.flash = 16 - (t - T_DAWN) / 4;
     UpdateHalves(t);
+    if (t == T_LEAVE)
+    {
+        u32 i;
+        for (i = 0; i < 16; i++)
+            CreateSparkle(ZACIAN_X + 24 - 24 + (Random() % 49), HERO_Y - 24 + (Random() % 49));
+        for (i = 0; i < 16; i++)
+            CreateSparkle(ZAMAZENTA_X - 24 - 24 + (Random() % 49), HERO_Y - 24 + (Random() % 49));
+    }
     if (t == T_EYES)
         dispcnt |= DISPCNT_BG1_ON;
 

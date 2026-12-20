@@ -31,6 +31,7 @@
 #include "pokedex.h"
 #include "pokemon.h"
 #include "random.h"
+#include "trig.h"
 #include "rtc.h"
 #include "save.h"
 #include "scanline_effect.h"
@@ -1370,6 +1371,62 @@ static void Tourmaline_StartSceneMood(u32 mood)
     gTasks[taskId].data[1] = 0;
 }
 
+// The scene lives: the crystal breathes (and flickers now and then, more often at night),
+// the stars twinkle. Runs on top of the dusk/night mood, for the colours of the crystal and the stars.
+#define SCENE_CRYSTAL_PINK  9
+#define SCENE_CRYSTAL_GREEN 10
+#define SCENE_STAR_DIM      11
+#define SCENE_STAR          15
+#define SCENE_SKY           2
+
+static u16 Tourmaline_SceneBaseColor(u32 index)
+{
+    return LerpColor16(sTourmalineSceneDusk_Pal[index], sTourmalineSceneNight_Pal[index], sSceneMood, MOOD_NIGHT);
+}
+
+static void Tourmaline_SetSceneColor(u32 index, u16 color)
+{
+    gPlttBufferUnfaded[BG_PLTT_ID(SCENE_PAL) + index] = color;
+    if (!gPaletteFade.active)
+        gPlttBufferFaded[BG_PLTT_ID(SCENE_PAL) + index] = color;
+}
+
+#define tLifeTimer   data[0]
+#define tFlicker     data[1]
+
+static void Task_Tourmaline_SceneLife(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u32 t = (u16)(++tLifeTimer);
+    u16 sky = Tourmaline_SceneBaseColor(SCENE_SKY);
+    s32 glow;
+    bool32 dark;
+
+    if (gMain.callback2 != CB2_MainMenu)
+    {
+        DestroyTask(taskId);
+        return;
+    }
+
+    glow = 6 + Sin((t * 2) & 0xFF, 6); // 0..12 of 32 towards white
+    if (tFlicker > 0)
+        tFlicker--;
+    else if (Random() % (sSceneMood >= MOOD_NIGHT / 2 ? 100 : 300) == 0)
+        tFlicker = 12;
+    dark = (tFlicker & 2) != 0;
+
+    Tourmaline_SetSceneColor(SCENE_CRYSTAL_PINK, dark ? LerpColor16(Tourmaline_SceneBaseColor(SCENE_CRYSTAL_PINK), sky, 2, 3)
+                                                      : LerpColor16(Tourmaline_SceneBaseColor(SCENE_CRYSTAL_PINK), RGB_WHITE, glow, 32));
+    Tourmaline_SetSceneColor(SCENE_CRYSTAL_GREEN, dark ? LerpColor16(Tourmaline_SceneBaseColor(SCENE_CRYSTAL_GREEN), sky, 2, 3)
+                                                        : LerpColor16(Tourmaline_SceneBaseColor(SCENE_CRYSTAL_GREEN), RGB_WHITE, glow, 32));
+    // the two star colours twinkle out of step
+    Tourmaline_SetSceneColor(SCENE_STAR, LerpColor16(sky, Tourmaline_SceneBaseColor(SCENE_STAR), 22 + Sin((t * 3) & 0xFF, 10), 32));
+    Tourmaline_SetSceneColor(SCENE_STAR_DIM, LerpColor16(sky, Tourmaline_SceneBaseColor(SCENE_STAR_DIM), 22 + Sin((t * 5 + 128) & 0xFF, 10), 32));
+}
+
+#undef tLifeTimer
+#undef tFlicker
+
 // BG1: the platform (scrolls), BG2: the scene
 static void Tourmaline_LoadBirchScene(u32 mood, u32 platformHidden)
 {
@@ -1390,6 +1447,8 @@ static void Tourmaline_ShowBirchScene(void)
     ShowBg(0);
     ShowBg(1);
     SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_BG2_ON);
+    if (FindTaskIdByFunc(Task_Tourmaline_SceneLife) == TASK_NONE)
+        CreateTask(Task_Tourmaline_SceneLife, 3);
 }
 
 // ---------------------------------------------------------------- Tourmaline: language menu

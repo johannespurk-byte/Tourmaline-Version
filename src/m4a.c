@@ -75,7 +75,7 @@ void m4aSoundInit(void)
     m4aSoundMode(SOUND_MODE_DA_BIT_8
                | SOUND_MODE_FREQ_13379
                | (12 << SOUND_MODE_MASVOL_SHIFT)
-               | (5 << SOUND_MODE_MAXCHN_SHIFT));
+               | (8 << SOUND_MODE_MAXCHN_SHIFT)); // Tourmaline: 8 sampled voices instead of 5, so chords and drums do not cut each other off
 
     for (i = 0; i < NUM_MUSIC_PLAYERS; i++)
     {
