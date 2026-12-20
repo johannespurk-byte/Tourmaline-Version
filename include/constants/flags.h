@@ -51,38 +51,39 @@
 
 #else
 
-#define FLAG_UNUSED_0x020    0x20 // Unused Flag
-#define FLAG_UNUSED_0x021    0x21 // Unused Flag
-#define FLAG_UNUSED_0x022    0x22 // Unused Flag
-#define FLAG_UNUSED_0x023    0x23 // Unused Flag
-#define FLAG_UNUSED_0x024    0x24 // Unused Flag
-#define FLAG_UNUSED_0x025    0x25 // Unused Flag
-#define FLAG_UNUSED_0x026    0x26 // Unused Flag
-#define FLAG_UNUSED_0x027    0x27 // Unused Flag
-#define FLAG_UNUSED_0x028    0x28 // Unused Flag
-#define FLAG_UNUSED_0x029    0x29 // Unused Flag
-#define FLAG_UNUSED_0x02A    0x2A // Unused Flag
-#define FLAG_UNUSED_0x02B    0x2B // Unused Flag
-#define FLAG_UNUSED_0x02C    0x2C // Unused Flag
-#define FLAG_UNUSED_0x02D    0x2D // Unused Flag
-#define FLAG_UNUSED_0x02E    0x2E // Unused Flag
-#define FLAG_UNUSED_0x02F    0x2F // Unused Flag
-#define FLAG_UNUSED_0x030    0x30 // Unused Flag
-#define FLAG_UNUSED_0x031    0x31 // Unused Flag
-#define FLAG_UNUSED_0x032    0x32 // Unused Flag
-#define FLAG_UNUSED_0x033    0x33 // Unused Flag
-#define FLAG_UNUSED_0x034    0x34 // Unused Flag
-#define FLAG_UNUSED_0x035    0x35 // Unused Flag
-#define FLAG_UNUSED_0x036    0x36 // Unused Flag
-#define FLAG_UNUSED_0x037    0x37 // Unused Flag
-#define FLAG_UNUSED_0x038    0x38 // Unused Flag
-#define FLAG_UNUSED_0x039    0x39 // Unused Flag
-#define FLAG_UNUSED_0x03A    0x3A // Unused Flag
-#define FLAG_UNUSED_0x03B    0x3B // Unused Flag
-#define FLAG_UNUSED_0x03C    0x3C // Unused Flag
-#define FLAG_UNUSED_0x03D    0x3D // Unused Flag
-#define FLAG_UNUSED_0x03E    0x3E // Unused Flag
-#define FLAG_UNUSED_0x03F    0x3F // Unused Flag
+#define FLAG_SECRET_CODE_00   0x20 // Tourmaline: secret code 0 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_01   0x21 // Tourmaline: secret code 1 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_02   0x22 // Tourmaline: secret code 2 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_03   0x23 // Tourmaline: secret code 3 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_04   0x24 // Tourmaline: secret code 4 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_05   0x25 // Tourmaline: secret code 5 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_06   0x26 // Tourmaline: secret code 6 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_07   0x27 // Tourmaline: secret code 7 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_08   0x28 // Tourmaline: secret code 8 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_09   0x29 // Tourmaline: secret code 9 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_10   0x2A // Tourmaline: secret code 10 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_11   0x2B // Tourmaline: secret code 11 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_12   0x2C // Tourmaline: secret code 12 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_13   0x2D // Tourmaline: secret code 13 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_14   0x2E // Tourmaline: secret code 14 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_15   0x2F // Tourmaline: secret code 15 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_16   0x30 // Tourmaline: secret code 16 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_17   0x31 // Tourmaline: secret code 17 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_18   0x32 // Tourmaline: secret code 18 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_19   0x33 // Tourmaline: secret code 19 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_20   0x34 // Tourmaline: secret code 20 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_21   0x35 // Tourmaline: secret code 21 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_22   0x36 // Tourmaline: secret code 22 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_23   0x37 // Tourmaline: secret code 23 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_24   0x38 // Tourmaline: secret code 24 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_25   0x39 // Tourmaline: secret code 25 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_26   0x3A // Tourmaline: secret code 26 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_27   0x3B // Tourmaline: secret code 27 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_28   0x3C // Tourmaline: secret code 28 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_29   0x3D // Tourmaline: secret code 29 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_30   0x3E // Tourmaline: secret code 30 redeemed (src/data/tourmaline_secret_codes.h)
+#define FLAG_SECRET_CODE_31   0x3F // Tourmaline: secret code 31 redeemed (src/data/tourmaline_secret_codes.h)
+#define SECRET_CODES_MAX       32
 #define FLAG_UNUSED_0x040    0x40 // Unused Flag
 #define FLAG_UNUSED_0x041    0x41 // Unused Flag
 #define FLAG_UNUSED_0x042    0x42 // Unused Flag

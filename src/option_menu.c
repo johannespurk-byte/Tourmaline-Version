@@ -20,7 +20,7 @@
 #define tMenuSelection data[0]
 #define tTextSpeed data[1]
 #define tBattleSceneOff data[2]
-#define tBattleStyle data[3]
+#define tFollowersOff data[3]
 #define tSound data[4]
 #define tButtonMode data[5]
 #define tWindowFrameType data[6]
@@ -30,10 +30,10 @@ enum
 {
     MENUITEM_TEXTSPEED,
     MENUITEM_BATTLESCENE,
-    MENUITEM_BATTLESTYLE,
     MENUITEM_SOUND,
     MENUITEM_BUTTONMODE,
     MENUITEM_FRAMETYPE,
+    MENUITEM_FOLLOWERS,
     MENUITEM_LANGUAGE,
     MENUITEM_CANCEL,
     MENUITEM_COUNT,
@@ -49,10 +49,10 @@ enum
 #define ROW_HEIGHT 14
 #define YPOS_TEXTSPEED    (MENUITEM_TEXTSPEED * ROW_HEIGHT)
 #define YPOS_BATTLESCENE  (MENUITEM_BATTLESCENE * ROW_HEIGHT)
-#define YPOS_BATTLESTYLE  (MENUITEM_BATTLESTYLE * ROW_HEIGHT)
 #define YPOS_SOUND        (MENUITEM_SOUND * ROW_HEIGHT)
 #define YPOS_BUTTONMODE   (MENUITEM_BUTTONMODE * ROW_HEIGHT)
 #define YPOS_FRAMETYPE    (MENUITEM_FRAMETYPE * ROW_HEIGHT)
+#define YPOS_FOLLOWERS    (MENUITEM_FOLLOWERS * ROW_HEIGHT)
 #define YPOS_LANGUAGE     (MENUITEM_LANGUAGE * ROW_HEIGHT)
 
 // The German labels are shorter, so the choices start further left there.
@@ -68,8 +68,7 @@ static u8 TextSpeed_ProcessInput(u8 selection);
 static void TextSpeed_DrawChoices(u8 selection);
 static u8 BattleScene_ProcessInput(u8 selection);
 static void BattleScene_DrawChoices(u8 selection);
-static u8 BattleStyle_ProcessInput(u8 selection);
-static void BattleStyle_DrawChoices(u8 selection);
+static void Followers_DrawChoices(u8 selection);
 static u8 Sound_ProcessInput(u8 selection);
 static void Sound_DrawChoices(u8 selection);
 static u8 FrameType_ProcessInput(u8 selection);
@@ -103,12 +102,11 @@ static const u8 sText_BattleSceneOn_DE[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}A
 static const u8 sText_BattleSceneOff_EN[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
 static const u8 sText_BattleSceneOff_DE[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}AUS");
 #define gText_BattleSceneOff TM_TEXT(sText_BattleSceneOff_EN, sText_BattleSceneOff_DE)
-static const u8 sText_BattleStyleShift_EN[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SHIFT");
-static const u8 sText_BattleStyleShift_DE[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}WECHSEL");
-#define gText_BattleStyleShift TM_TEXT(sText_BattleStyleShift_EN, sText_BattleStyleShift_DE)
-static const u8 sText_BattleStyleSet_EN[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SET");
-static const u8 sText_BattleStyleSet_DE[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}FOLGE");
-#define gText_BattleStyleSet TM_TEXT(sText_BattleStyleSet_EN, sText_BattleStyleSet_DE)
+static const u8 sText_TextSpeedInstant_EN[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}INSTANT");
+static const u8 sText_TextSpeedInstant_DE[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SOFORT");
+#define gText_TextSpeedInstant TM_TEXT(sText_TextSpeedInstant_EN, sText_TextSpeedInstant_DE)
+static const u8 sText_ArrowLeft[]  = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}{LEFT_ARROW}");
+static const u8 sText_ArrowRight[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}{RIGHT_ARROW}");
 static const u8 sText_SoundMono_EN[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}MONO");
 static const u8 sText_SoundMono_DE[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}MONO");
 #define gText_SoundMono TM_TEXT(sText_SoundMono_EN, sText_SoundMono_DE)
@@ -133,10 +131,10 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
 {
     [MENUITEM_TEXTSPEED]   = COMPOUND_STRING("TEXT SPEED"),
     [MENUITEM_BATTLESCENE] = COMPOUND_STRING("BATTLE SCENE"),
-    [MENUITEM_BATTLESTYLE] = COMPOUND_STRING("BATTLE STYLE"),
     [MENUITEM_SOUND]       = COMPOUND_STRING("SOUND"),
     [MENUITEM_BUTTONMODE]  = COMPOUND_STRING("BUTTON MODE"),
     [MENUITEM_FRAMETYPE]   = COMPOUND_STRING("FRAME"),
+    [MENUITEM_FOLLOWERS]   = COMPOUND_STRING("FOLLOWERS"),
     [MENUITEM_LANGUAGE]    = COMPOUND_STRING("LANGUAGE"),
     [MENUITEM_CANCEL]      = COMPOUND_STRING("CANCEL"),
 };
@@ -145,10 +143,10 @@ static const u8 *const sOptionMenuItemsNames_DE[MENUITEM_COUNT] =
 {
     [MENUITEM_TEXTSPEED]   = COMPOUND_STRING("TEXTTEMPO"),
     [MENUITEM_BATTLESCENE] = COMPOUND_STRING("ANIMATION"),
-    [MENUITEM_BATTLESTYLE] = COMPOUND_STRING("KAMPFSTIL"),
     [MENUITEM_SOUND]       = COMPOUND_STRING("TON"),
     [MENUITEM_BUTTONMODE]  = COMPOUND_STRING("TASTEN"),
     [MENUITEM_FRAMETYPE]   = COMPOUND_STRING("RAHMEN"),
+    [MENUITEM_FOLLOWERS]   = COMPOUND_STRING("BEGLEITER"),
     [MENUITEM_LANGUAGE]    = COMPOUND_STRING("SPRACHE"),
     [MENUITEM_CANCEL]      = COMPOUND_STRING("ZURÜCK"),
 };
@@ -198,7 +196,7 @@ static const struct BgTemplate sOptionMenuBgTemplates[] =
     }
 };
 
-static const u16 sOptionMenuBg_Pal[] = {RGB(17, 18, 31)};
+static const u16 sOptionMenuBg_Pal[] = {RGB(5, 3, 10)}; // Tourmaline: dark
 
 static void MainCB2(void)
 {
@@ -297,7 +295,7 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tMenuSelection = 0;
         gTasks[taskId].tTextSpeed = gSaveBlock2Ptr->optionsTextSpeed;
         gTasks[taskId].tBattleSceneOff = gSaveBlock2Ptr->optionsBattleSceneOff;
-        gTasks[taskId].tBattleStyle = gSaveBlock2Ptr->optionsBattleStyle;
+        gTasks[taskId].tFollowersOff = gSaveBlock2Ptr->optionsFollowersOff;
         gTasks[taskId].tSound = gSaveBlock2Ptr->optionsSound;
         gTasks[taskId].tButtonMode = gSaveBlock2Ptr->optionsButtonMode;
         gTasks[taskId].tWindowFrameType = gSaveBlock2Ptr->optionsWindowFrameType;
@@ -371,13 +369,6 @@ static void Task_OptionMenuProcessInput(u8 taskId)
             if (previousOption != gTasks[taskId].tBattleSceneOff)
                 BattleScene_DrawChoices(gTasks[taskId].tBattleSceneOff);
             break;
-        case MENUITEM_BATTLESTYLE:
-            previousOption = gTasks[taskId].tBattleStyle;
-            gTasks[taskId].tBattleStyle = BattleStyle_ProcessInput(gTasks[taskId].tBattleStyle);
-
-            if (previousOption != gTasks[taskId].tBattleStyle)
-                BattleStyle_DrawChoices(gTasks[taskId].tBattleStyle);
-            break;
         case MENUITEM_SOUND:
             previousOption = gTasks[taskId].tSound;
             gTasks[taskId].tSound = Sound_ProcessInput(gTasks[taskId].tSound);
@@ -398,6 +389,13 @@ static void Task_OptionMenuProcessInput(u8 taskId)
 
             if (previousOption != gTasks[taskId].tWindowFrameType)
                 FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
+            break;
+        case MENUITEM_FOLLOWERS:
+            previousOption = gTasks[taskId].tFollowersOff;
+            gTasks[taskId].tFollowersOff = BattleScene_ProcessInput(gTasks[taskId].tFollowersOff);
+
+            if (previousOption != gTasks[taskId].tFollowersOff)
+                Followers_DrawChoices(gTasks[taskId].tFollowersOff);
             break;
         case MENUITEM_LANGUAGE:
             previousOption = gTasks[taskId].tLanguage;
@@ -428,7 +426,8 @@ static void Task_OptionMenuSave(u8 taskId)
 {
     gSaveBlock2Ptr->optionsTextSpeed = gTasks[taskId].tTextSpeed;
     gSaveBlock2Ptr->optionsBattleSceneOff = gTasks[taskId].tBattleSceneOff;
-    gSaveBlock2Ptr->optionsBattleStyle = gTasks[taskId].tBattleStyle;
+    gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SET;
+    gSaveBlock2Ptr->optionsFollowersOff = gTasks[taskId].tFollowersOff;
     gSaveBlock2Ptr->optionsSound = gTasks[taskId].tSound;
     gSaveBlock2Ptr->optionsButtonMode = gTasks[taskId].tButtonMode;
     gSaveBlock2Ptr->optionsWindowFrameType = gTasks[taskId].tWindowFrameType;
@@ -476,19 +475,19 @@ static u8 TextSpeed_ProcessInput(u8 selection)
 {
     if (JOY_NEW(DPAD_RIGHT))
     {
-        if (selection <= 1)
+        if (selection < OPTIONS_TEXT_SPEED_INSTANT)
             selection++;
         else
-            selection = 0;
+            selection = OPTIONS_TEXT_SPEED_SLOW;
 
         sArrowPressed = TRUE;
     }
     if (JOY_NEW(DPAD_LEFT))
     {
-        if (selection != 0)
+        if (selection != OPTIONS_TEXT_SPEED_SLOW)
             selection--;
         else
-            selection = 2;
+            selection = OPTIONS_TEXT_SPEED_INSTANT;
 
         sArrowPressed = TRUE;
     }
@@ -497,25 +496,31 @@ static u8 TextSpeed_ProcessInput(u8 selection)
 
 static void TextSpeed_DrawChoices(u8 selection)
 {
-    u8 styles[3];
-    s32 widthSlow, widthMid, widthFast, xMid;
+    const u8 *text;
+    s32 width;
 
-    styles[0] = 0;
-    styles[1] = 0;
-    styles[2] = 0;
-    styles[selection] = 1;
+    switch (selection)
+    {
+    case OPTIONS_TEXT_SPEED_SLOW:
+        text = gText_TextSpeedSlow;
+        break;
+    case OPTIONS_TEXT_SPEED_MID:
+        text = gText_TextSpeedMid;
+        break;
+    case OPTIONS_TEXT_SPEED_FAST:
+        text = gText_TextSpeedFast;
+        break;
+    default:
+        text = gText_TextSpeedInstant;
+        break;
+    }
 
-    DrawOptionMenuChoice(gText_TextSpeedSlow, CHOICES_LEFT, YPOS_TEXTSPEED, styles[0]);
-
-    widthSlow = GetStringWidth(FONT_NORMAL, gText_TextSpeedSlow, 0);
-    widthMid = GetStringWidth(FONT_NORMAL, gText_TextSpeedMid, 0);
-    widthFast = GetStringWidth(FONT_NORMAL, gText_TextSpeedFast, 0);
-
-    // centre the middle choice in the gap between the outer two
-    xMid = (CHOICES_LEFT + widthSlow + CHOICES_RIGHT - widthFast - widthMid) / 2;
-    DrawOptionMenuChoice(gText_TextSpeedMid, xMid, YPOS_TEXTSPEED, styles[1]);
-
-    DrawOptionMenuChoice(gText_TextSpeedFast, GetStringRightAlignXOffset(FONT_NORMAL, gText_TextSpeedFast, CHOICES_RIGHT), YPOS_TEXTSPEED, styles[2]);
+    // Tourmaline: one speed at a time, between two arrows
+    FillWindowPixelRect(WIN_OPTIONS, PIXEL_FILL(1), CHOICES_LEFT, YPOS_TEXTSPEED, CHOICES_RIGHT + 8 - CHOICES_LEFT, ROW_HEIGHT);
+    width = GetStringWidth(FONT_NORMAL, text, 0);
+    DrawOptionMenuChoice(sText_ArrowLeft, CHOICES_LEFT, YPOS_TEXTSPEED, 0);
+    DrawOptionMenuChoice(text, (CHOICES_LEFT + CHOICES_RIGHT - width) / 2, YPOS_TEXTSPEED, 1);
+    DrawOptionMenuChoice(sText_ArrowRight, GetStringRightAlignXOffset(FONT_NORMAL, sText_ArrowRight, CHOICES_RIGHT), YPOS_TEXTSPEED, 0);
 }
 
 static u8 BattleScene_ProcessInput(u8 selection)
@@ -541,18 +546,7 @@ static void BattleScene_DrawChoices(u8 selection)
     DrawOptionMenuChoice(gText_BattleSceneOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_BattleSceneOff, CHOICES_RIGHT), YPOS_BATTLESCENE, styles[1]);
 }
 
-static u8 BattleStyle_ProcessInput(u8 selection)
-{
-    if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
-    {
-        selection ^= 1;
-        sArrowPressed = TRUE;
-    }
-
-    return selection;
-}
-
-static void BattleStyle_DrawChoices(u8 selection)
+static void Followers_DrawChoices(u8 selection)
 {
     u8 styles[2];
 
@@ -560,8 +554,8 @@ static void BattleStyle_DrawChoices(u8 selection)
     styles[1] = 0;
     styles[selection] = 1;
 
-    DrawOptionMenuChoice(gText_BattleStyleShift, CHOICES_LEFT, YPOS_BATTLESTYLE, styles[0]);
-    DrawOptionMenuChoice(gText_BattleStyleSet, GetStringRightAlignXOffset(FONT_NORMAL, gText_BattleStyleSet, CHOICES_RIGHT), YPOS_BATTLESTYLE, styles[1]);
+    DrawOptionMenuChoice(gText_BattleSceneOn, CHOICES_LEFT, YPOS_FOLLOWERS, styles[0]);
+    DrawOptionMenuChoice(gText_BattleSceneOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_BattleSceneOff, CHOICES_RIGHT), YPOS_FOLLOWERS, styles[1]);
 }
 
 static u8 Sound_ProcessInput(u8 selection)
@@ -718,10 +712,10 @@ static void DrawAllChoices(u8 taskId)
 {
     TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
     BattleScene_DrawChoices(gTasks[taskId].tBattleSceneOff);
-    BattleStyle_DrawChoices(gTasks[taskId].tBattleStyle);
     Sound_DrawChoices(gTasks[taskId].tSound);
     ButtonMode_DrawChoices(gTasks[taskId].tButtonMode);
     FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
+    Followers_DrawChoices(gTasks[taskId].tFollowersOff);
     Language_DrawChoices(gTasks[taskId].tLanguage);
 }
 

@@ -1744,11 +1744,14 @@ static void HandleDpadMovement(struct Task *task)
 
 // Tourmaline: the player's naming screen follows the chosen story language
 static const u8 sText_PlayerNameTitle_DE[] = _("Und wie heißt du?");
+static const u8 sText_CodeTitle_DE[] = _("Code eingeben:");
 
 static const u8 *NamingScreen_GetTitle(void)
 {
     if (sNamingScreen->templateNum == NAMING_SCREEN_PLAYER && Tourmaline_IsGerman())
         return sText_PlayerNameTitle_DE;
+    if (sNamingScreen->templateNum == NAMING_SCREEN_CODE && Tourmaline_IsGerman())
+        return sText_CodeTitle_DE;
     return sNamingScreen->template->title;
 }
 
