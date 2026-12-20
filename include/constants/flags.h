@@ -84,22 +84,23 @@
 #define FLAG_SECRET_CODE_30   0x3E // Tourmaline: secret code 30 redeemed (src/data/tourmaline_secret_codes.h)
 #define FLAG_SECRET_CODE_31   0x3F // Tourmaline: secret code 31 redeemed (src/data/tourmaline_secret_codes.h)
 #define SECRET_CODES_MAX       32
-#define FLAG_UNUSED_0x040    0x40 // Unused Flag
-#define FLAG_UNUSED_0x041    0x41 // Unused Flag
-#define FLAG_UNUSED_0x042    0x42 // Unused Flag
-#define FLAG_UNUSED_0x043    0x43 // Unused Flag
-#define FLAG_UNUSED_0x044    0x44 // Unused Flag
-#define FLAG_UNUSED_0x045    0x45 // Unused Flag
-#define FLAG_UNUSED_0x046    0x46 // Unused Flag
-#define FLAG_UNUSED_0x047    0x47 // Unused Flag
-#define FLAG_UNUSED_0x048    0x48 // Unused Flag
-#define FLAG_UNUSED_0x049    0x49 // Unused Flag
-#define FLAG_UNUSED_0x04A    0x4A // Unused Flag
-#define FLAG_UNUSED_0x04B    0x4B // Unused Flag
-#define FLAG_UNUSED_0x04C    0x4C // Unused Flag
-#define FLAG_UNUSED_0x04D    0x4D // Unused Flag
-#define FLAG_UNUSED_0x04E    0x4E // Unused Flag
-#define FLAG_UNUSED_0x04F    0x4F // Unused Flag
+#define FLAG_RAID_CLEARED_00   0x40 // Tourmaline: raid won
+#define FLAG_RAID_CLEARED_01   0x41 // Tourmaline: raid won
+#define FLAG_RAID_CLEARED_02   0x42 // Tourmaline: raid won
+#define FLAG_RAID_CLEARED_03   0x43 // Tourmaline: raid won
+#define FLAG_RAID_CLEARED_04   0x44 // Tourmaline: raid won
+#define FLAG_RAID_CLEARED_05   0x45 // Tourmaline: raid won
+#define FLAG_RAID_CLEARED_06   0x46 // Tourmaline: raid won
+#define FLAG_RAID_CLEARED_07   0x47 // Tourmaline: raid won
+#define FLAG_RAID_CLEARED_08   0x48 // Tourmaline: raid won
+#define FLAG_RAID_CLEARED_09   0x49 // Tourmaline: raid won
+#define FLAG_RAID_CLEARED_10   0x4A // Tourmaline: raid won
+#define FLAG_RAID_CLEARED_11   0x4B // Tourmaline: raid won
+#define FLAG_RAID_CLEARED_12   0x4C // Tourmaline: raid won
+#define FLAG_RAID_CLEARED_13   0x4D // Tourmaline: raid won
+#define FLAG_RAID_CLEARED_14   0x4E // Tourmaline: raid won
+#define FLAG_RAID_CLEARED_15   0x4F // Tourmaline: raid won
+#define RAID_CLEARED_FLAGS_MAX 16
 
 // Scripts
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50

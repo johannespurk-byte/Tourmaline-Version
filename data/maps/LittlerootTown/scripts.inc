@@ -1014,3 +1014,42 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 	.string "I have something to show you.\n"
 	.string "Let's go to my LAB.$"
 
+
+@ Tourmaline: the raid guide offers the Mega Audino training raid
+LittlerootTown_EventScript_RaidGuide::
+	lock
+	faceplayer
+	setvar VAR_0x8004, RAID_TRAINING_AUDINO
+	specialvar VAR_RESULT, Tourmaline_IsRaidCleared
+	goto_if_eq VAR_RESULT, TRUE, LittlerootTown_EventScript_RaidGuideCleared
+	setvar VAR_0x8005, RAID_TEXT_OFFER
+	special Tourmaline_BufferRaidText
+	msgbox gStringVar4, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_EventScript_RaidGuideDecline
+	setvar VAR_0x8005, RAID_TEXT_GO
+	special Tourmaline_BufferRaidText
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_0x8004, RAID_TRAINING_AUDINO
+	special Tourmaline_StartRaidBattle
+	waitstate
+	specialvar VAR_RESULT, Tourmaline_FinishRaid
+	goto_if_eq VAR_RESULT, FALSE, LittlerootTown_EventScript_RaidGuideEnd
+	msgbox gStringVar4, MSGBOX_DEFAULT
+LittlerootTown_EventScript_RaidGuideEnd:
+	release
+	end
+
+LittlerootTown_EventScript_RaidGuideDecline:
+	setvar VAR_0x8005, RAID_TEXT_DECLINE
+	special Tourmaline_BufferRaidText
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	release
+	end
+
+LittlerootTown_EventScript_RaidGuideCleared:
+	setvar VAR_0x8005, RAID_TEXT_CLEARED
+	special Tourmaline_BufferRaidText
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	release
+	end

@@ -5008,3 +5008,43 @@ BattleScript_BelchFails::
 	printstring STRINGID_BELCHCANTSELECT
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
+
+@ Tourmaline: a raid boss enters its next phase (src/tourmaline_raid.c)
+BattleScript_TourmalineRaidPhase::
+	flushtextbox
+	callnative BS_TourmalineRaidBegin
+	printstring STRINGID_TOURMALINE_RAID
+	waitmessage B_WAIT_TIME_LONG
+	playanimation BS_SCRIPTING, B_ANIM_TOTEM_FLARE
+	waitanimation
+	callnative BS_TourmalineRaidHeal
+	.4byte BattleScript_TourmalineRaidMega
+	playanimation BS_SCRIPTING, B_ANIM_SIMPLE_HEAL
+	healthbarupdate BS_SCRIPTING
+	datahpupdate BS_SCRIPTING, ASSURANCE_IGNORE
+BattleScript_TourmalineRaidMega:
+	callnative BS_TourmalineRaidTryMega
+	.4byte BattleScript_TourmalineRaidBoosts
+	printstring STRINGID_TOURMALINE_RAID
+	waitmessage B_WAIT_TIME_LONG
+	handleformchange BS_SCRIPTING, 0
+	playanimation BS_SCRIPTING, B_ANIM_MEGA_EVOLUTION
+	waitanimation
+	handleformchange BS_SCRIPTING, 1
+	callnative BS_TourmalineRaidMegaDone
+	printstring STRINGID_TOURMALINE_RAID
+	waitmessage B_WAIT_TIME_LONG
+	switchinabilities BS_SCRIPTING
+BattleScript_TourmalineRaidBoosts:
+	callnative BS_TourmalineRaidBoosts
+	.4byte BattleScript_TourmalineRaidMoves
+	printstring STRINGID_TOURMALINE_RAID
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_TourmalineRaidMoves:
+	callnative BS_TourmalineRaidMoves
+	.4byte BattleScript_TourmalineRaidEnd
+	printstring STRINGID_TOURMALINE_RAID
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_TourmalineRaidEnd:
+	callnative BS_TourmalineRaidEnd
+	return

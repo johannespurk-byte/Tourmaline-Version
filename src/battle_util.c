@@ -11,6 +11,7 @@
 #include "battle_controllers.h"
 #include "battle_interface.h"
 #include "battle_setup.h"
+#include "tourmaline_raid.h"
 #include "battle_z_move.h"
 #include "battle_gimmick.h"
 #include "battle_script_commands.h"
@@ -8630,6 +8631,10 @@ bool32 CanMegaEvolve(enum BattlerId battler)
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
     enum BattlerPosition position = GetBattlerPosition(battler);
 
+    // Tourmaline: a raid boss Mega Evolves only when its phase says so
+    if (Tourmaline_IsRaidActive() && !IsOnPlayerSide(battler))
+        return FALSE;
+
     // Check if Player has a Mega Ring.
     if (!TESTING
         && (position == B_POSITION_PLAYER_LEFT || (!HasAnyBattleFlags(BATTLE_TYPE_MULTI) && position == B_POSITION_PLAYER_RIGHT))
@@ -11052,6 +11057,8 @@ bool32 IsAllowedToUseBag(void)
 {
     // Tourmaline: no items in trainer battles
     if (IsTrainerBattle())
+        return FALSE;
+    if (Tourmaline_IsRaidActive() && !Tourmaline_RaidAllowsBag())
         return FALSE;
 
     switch (VarGet(B_VAR_NO_BAG_USE))

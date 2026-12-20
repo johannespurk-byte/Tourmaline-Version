@@ -39,6 +39,7 @@
 #include "pokedex.h"
 #include "pokeblock.h"
 #include "pokemon.h"
+#include "tourmaline_raid.h"
 #include "pokemon_animation.h"
 #include "pokemon_icon.h"
 #include "pokemon_summary_screen.h"
@@ -5092,6 +5093,8 @@ bool32 IsSpeciesInHoennDex(enum Species species)
 
 u16 GetBattleBGM(void)
 {
+    if (Tourmaline_IsRaidActive())
+        return MUS_TM_VS_RAID;
     if (HasAnyBattleFlags(BATTLE_TYPE_LEGENDARY))
     {
         switch (GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES))
@@ -5138,9 +5141,9 @@ u16 GetBattleBGM(void)
         case TRAINER_CLASS_MAGMA_ADMIN:
             return MUS_VS_AQUA_MAGMA;
         case TRAINER_CLASS_LEADER:
-            return MUS_VS_GYM_LEADER;
+            return MUS_TM_VS_GYM_LEADER;
         case TRAINER_CLASS_CHAMPION:
-            return MUS_VS_CHAMPION;
+            return MUS_TM_VS_CHAMPION;
         case TRAINER_CLASS_RIVAL:
             if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER))
                 return MUS_VS_RIVAL;
@@ -5148,12 +5151,18 @@ u16 GetBattleBGM(void)
                 return MUS_VS_TRAINER;
             return MUS_VS_RIVAL;
         case TRAINER_CLASS_ELITE_FOUR:
-            return MUS_VS_ELITE_FOUR;
+            return MUS_TM_VS_ELITE_FOUR;
         case TRAINER_CLASS_CHAMPION_FRLG:
-            return MUS_RG_VS_CHAMPION;
+            return MUS_TM_VS_CHAMPION;
         case TRAINER_CLASS_LEADER_FRLG:
+            return MUS_TM_VS_GYM_LEADER;
         case TRAINER_CLASS_ELITE_FOUR_FRLG:
-            return MUS_RG_VS_GYM_LEADER;
+            return MUS_TM_VS_ELITE_FOUR;
+        case TRAINER_CLASS_COOLTRAINER:
+        case TRAINER_CLASS_COOLTRAINER_2:
+        case TRAINER_CLASS_COOLTRAINER_FRLG:
+        case TRAINER_CLASS_EXPERT:
+            return MUS_TM_VS_ACE;
         case TRAINER_CLASS_SALON_MAIDEN:
         case TRAINER_CLASS_DOME_ACE:
         case TRAINER_CLASS_PALACE_MAVEN:
@@ -5163,18 +5172,12 @@ u16 GetBattleBGM(void)
         case TRAINER_CLASS_PYRAMID_KING:
             return MUS_VS_FRONTIER_BRAIN;
         default:
-            if (GetCurrentRegion() == REGION_KANTO)
-                return MUS_RG_VS_TRAINER;
-            else
-                return MUS_VS_TRAINER;
+            return MUS_TM_VS_TRAINER;
         }
     }
     else
     {
-        if (GetCurrentRegion() == REGION_KANTO)
-            return MUS_RG_VS_WILD;
-        else
-            return MUS_VS_WILD;
+        return MUS_TM_VS_WILD;
     }
 }
 

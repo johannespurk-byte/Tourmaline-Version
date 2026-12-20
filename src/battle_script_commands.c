@@ -7,6 +7,7 @@
 #include "battle_ai_record.h"
 #include "battle_ai_util.h"
 #include "battle_scripts.h"
+#include "tourmaline_raid.h"
 #include "battle_switch_in.h"
 #include "battle_environment.h"
 #include "battle_gimmick.h"
@@ -1077,6 +1078,8 @@ static void Cmd_healthbarupdate(void)
     if (gBattleControllerExecFlags)
         return;
 
+    if (gBattleStruct->passiveHpUpdate[battler] > 0) // Tourmaline: raid boss phases
+        gBattleStruct->passiveHpUpdate[battler] = Tourmaline_RaidAdjustDamage(battler, gBattleStruct->passiveHpUpdate[battler]);
     BtlController_EmitHealthBarUpdate(battler, B_COMM_TO_CONTROLLER, min(gBattleStruct->passiveHpUpdate[battler], 10000));
     MarkBattlerForControllerExec(battler);
     gBattlescriptCurrInstr = cmd->nextInstr;
@@ -1099,6 +1102,7 @@ static void Cmd_datahpupdate(void)
     }
     else
     {
+        gBattleStruct->passiveHpUpdate[battler] = Tourmaline_RaidAdjustDamage(battler, gBattleStruct->passiveHpUpdate[battler]);
         if (gBattleMons[battler].hp > gBattleStruct->passiveHpUpdate[battler])
             gBattleMons[battler].hp -= gBattleStruct->passiveHpUpdate[battler];
         else
@@ -9293,5 +9297,63 @@ void BS_TryDoMoveEffectsBeforeMoves(void)
         }
     }
 
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+// Tourmaline: the steps of BattleScript_TourmalineRaidPhase
+void BS_TourmalineRaidBegin(void)
+{
+    NATIVE_ARGS();
+    Tourmaline_RaidBegin();
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_TourmalineRaidHeal(void)
+{
+    NATIVE_ARGS(const u8 *skipInstr);
+    if (Tourmaline_RaidHeal())
+        gBattlescriptCurrInstr = cmd->nextInstr;
+    else
+        gBattlescriptCurrInstr = cmd->skipInstr;
+}
+
+void BS_TourmalineRaidTryMega(void)
+{
+    NATIVE_ARGS(const u8 *skipInstr);
+    if (Tourmaline_RaidTryMega())
+        gBattlescriptCurrInstr = cmd->nextInstr;
+    else
+        gBattlescriptCurrInstr = cmd->skipInstr;
+}
+
+void BS_TourmalineRaidMegaDone(void)
+{
+    NATIVE_ARGS();
+    Tourmaline_RaidMegaDone();
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_TourmalineRaidBoosts(void)
+{
+    NATIVE_ARGS(const u8 *skipInstr);
+    if (Tourmaline_RaidBoosts())
+        gBattlescriptCurrInstr = cmd->nextInstr;
+    else
+        gBattlescriptCurrInstr = cmd->skipInstr;
+}
+
+void BS_TourmalineRaidMoves(void)
+{
+    NATIVE_ARGS(const u8 *skipInstr);
+    if (Tourmaline_RaidMoves())
+        gBattlescriptCurrInstr = cmd->nextInstr;
+    else
+        gBattlescriptCurrInstr = cmd->skipInstr;
+}
+
+void BS_TourmalineRaidEnd(void)
+{
+    NATIVE_ARGS();
+    Tourmaline_RaidEnd();
     gBattlescriptCurrInstr = cmd->nextInstr;
 }

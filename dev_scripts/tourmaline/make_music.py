@@ -7,6 +7,8 @@ Writes:
   sound/songs/midi/mus_title.mid        title theme: playful waltz in F major
   sound/songs/midi/mus_intro.mid        intro theme: the story of Eternatus, Zacian and Zamazenta
   sound/songs/midi/mus_tourmaline_prof.mid  the professor's theme in the Birch speech: a bright march
+  sound/songs/midi/mus_tm_vs_*.mid      the seven battle themes (trainer, ace, wild, raid,
+                                        gym leader, Elite Four, Champion)
 
 Limits of the GBA sound engine this is written for: at most 10 tracks per song
 and 8 sampled voices at once (src/m4a.c) (plus 2 square, 1 wave and 1 noise channel).
@@ -859,9 +861,272 @@ def compose_prof():
     write_midi('sound/songs/midi/mus_tourmaline_prof.mid', tracks, tempo)
 
 
+# ================================================================== BATTLE THEMES
+# Seven battle themes, all original. Each one is a short intro followed by a 16-bar loop.
+# A theme is described by a dict (see BATTLE_THEMES below) and played by compose_battle().
+CHORDS.update({
+    'Em': ['E', 'G', 'B'], 'G': ['G', 'B', 'D'], 'E': ['E', 'G#', 'B'], 'E7': ['E', 'G#', 'B', 'D'],
+    'B': ['B', 'D#', 'F#'], 'B7': ['B', 'D#', 'F#', 'A'], 'Bm': ['B', 'D', 'F#'], 'Bb': ['Bb', 'D', 'F'],
+    'Cm': ['C', 'Eb', 'G'], 'Ab': ['Ab', 'C', 'Eb'], 'Eb': ['Eb', 'G', 'Bb'], 'Fm': ['F', 'Ab', 'C'],
+    'Db': ['Db', 'F', 'Ab'], 'A7': ['A', 'C#', 'E', 'G'], 'D7': ['D', 'F#', 'A', 'C'],
+})
+
+
+def compose_battle(path, spec):
+    BAR, E, S = 96, 12, 6
+    intro, loop = spec['intro'], spec['chords']
+    ni = len(intro)
+    chords = intro + loop
+    nbars = len(chords)
+    lt = spec.get('lead_transpose', 0)
+    style = spec['drums']
+
+    lead = Track(0, spec['lead'], spec.get('lead_vol', 96), 64, 'lead')
+    cnt = Track(1, spec.get('counter_prog', 'horn'), 74, 44, 'counter')
+    pad = Track(2, 'strings', 64, 84, 'strings')
+    stab = Track(3, spec.get('stab', 'horn'), 70, 52, 'stabs')
+    drm = Track(4, 'drums', 84, 64, 'drums')
+    tim = Track(5, 'timp', 96, 64, 'timpani')
+    bass = Track(6, 'wave', 74, 64, 'bass')
+    arp = Track(7, spec.get('arp', 'sq1'), 30 if spec.get('arp', 'sq1') == 'sq1' else 72, 30, 'arpeggio')
+    dbl = Track(8, spec.get('double', 'sq2'), 34 if spec.get('double', 'sq2') == 'sq2' else 64, 96, 'double')
+    ext = Track(9, spec.get('extra', 'choir'), 60, 70, 'extra')
+    tracks = [lead, cnt, pad, stab, drm, tim, bass, arp, dbl, ext]
+
+    def bt(b, beat=0.0):
+        return int((b - 1) * BAR + beat * TPQ)
+
+    def parts(chord):
+        if '|' in chord:
+            a, b = chord.split('|')
+            return [(0, 2, a), (2, 2, b)]
+        return [(0, 4, chord)]
+
+    # --- melody: the intro line, then the loop; 'double' plays it an octave up (or in unison)
+    dbl_tr = spec.get('double_transpose', 12)
+    for i, m in enumerate(spec['intro_mel']):
+        lead.line(bt(1 + i), m, E, 112, transpose=lt, gate=0.85)
+        dbl.line(bt(1 + i), m, E, 72, transpose=lt + dbl_tr, gate=0.6)
+    for i, m in enumerate(spec['mel']):
+        lead.line(bt(ni + 1 + i), m, E, 100, transpose=lt, gate=0.9)
+        if (i // 4) in spec.get('double_phrases', (1, 3)):
+            dbl.line(bt(ni + 1 + i), m, E, 64, transpose=lt + dbl_tr, gate=0.6)
+
+    for b, chord in enumerate(chords, start=1):
+        in_loop = b > ni
+        phrase = (b - ni - 1) // 4 if in_loop else -1
+        for beat, beats, c in parts(chord):
+            t = bt(b, beat)
+            r = tone(CHORDS[c][0], midi_note(spec.get('bass_top', 'B2')))
+            ct = chord_tones(c, midi_note(spec.get('pad_low', 'G3')), 3)
+            # strings hold two chord tones
+            pad.note(t, ct[0], beats * TPQ - 2, 70)
+            pad.note(t, ct[1], beats * TPQ - 2, 62)
+            # counter voice: the third chord tone, held; climbs an octave in the 2nd half of the loop
+            if in_loop and spec.get('counter', True):
+                cnt.note(t, ct[2] + (12 if phrase >= 2 else 0), beats * TPQ - 4, 70)
+            # brass stabs
+            if spec.get('stabs') == 'offbeat':
+                for k in range(beats):
+                    stab.note(t + k * TPQ + E, ct[0], E - 3, 82)
+                    stab.note(t + k * TPQ + E, ct[1], E - 3, 74)
+            elif spec.get('stabs') == 'push':
+                for off in (0, 3 * E):
+                    if off < beats * TPQ:
+                        stab.note(t + off, ct[0], E, 88)
+                        stab.note(t + off, ct[1], E, 80)
+            # bass
+            fifth = tone(CHORDS[c][2], r + 11)
+            fifth = fifth if fifth > r else fifth + 12
+            if spec['bass'] == 'eighth':
+                pat = [r, r, r + 12, r, fifth, r, r + 12, r]
+                for k in range(beats * 2):
+                    bass.note(t + k * E, pat[k % 8], E - 2, 88 if k % 2 == 0 else 72)
+            elif spec['bass'] == 'gallop':
+                for k in range(beats):
+                    for off, d, n in ((0, E, r), (E, S, r), (E + S, S, r + 12)):
+                        bass.note(t + k * TPQ + off, n, d - 1, 90 if off == 0 else 70)
+            else:  # 'sixteenth'
+                pat = [r, r, r + 12, r, r, fifth, r, r + 12]
+                for k in range(beats * 4):
+                    bass.note(t + k * S, pat[k % 8], S - 1, 86 if k % 4 == 0 else 68)
+            # arpeggio in sixteenths
+            ns = [r + 24] + [n + 12 for n in ct]
+            for k in range(beats * 4):
+                arp.note(t + k * S, ns[k % 4], S - 1, 66 if k % 4 == 0 else 52)
+            # choir (or bells) holds the chord in the phrases named in the spec
+            if in_loop and phrase in spec.get('extra_phrases', ()):
+                ext.note(t, chord_tones(c, midi_note('B3'), 1)[0], beats * TPQ - 2, 72)
+                ext.note(t, chord_tones(c, midi_note('E4'), 1)[0], beats * TPQ - 2, 66)
+
+        t = bt(b)
+        root = tone(CHORDS[parts(chord)[0][2]][0], midi_note('B2'))
+        # timpani: every bar in the intro; in the loop on phrase starts (epic: every bar, beats 1 and 3)
+        if not in_loop or style == 'epic' or (b - ni - 1) % 4 == 0:
+            tim.note(t, root, TPQ, 108)
+            if style == 'epic' or not in_loop:
+                tim.note(t + 2 * TPQ, root, TPQ, 92)
+
+        if not in_loop:
+            if b == ni:  # snare roll into the loop
+                for k in range(16):
+                    drm.note(t + k * S, SNARE, S, 60 + k * 3)
+            else:
+                drm.note(t, CRASH if b == 1 else KICK, 2 * TPQ, 104)
+            continue
+
+        # drums
+        for beat in range(4):
+            bt0 = t + beat * TPQ
+            if style == 'rock':
+                if beat % 2 == 0:
+                    drm.note(bt0, KICK, E, 106)
+                else:
+                    drm.note(bt0, SNARE, E, 96)
+                drm.note(bt0, HIHAT, S, 46)
+                drm.note(bt0 + E, HIHAT, S, 58)
+                if beat == 2:
+                    drm.note(bt0 + E, KICK, S, 84)
+            elif style == 'drive':
+                drm.note(bt0, KICK, E, 108 if beat % 2 == 0 else 92)
+                if beat % 2 == 1:
+                    drm.note(bt0, SNARE, E, 100)
+                for k in range(4):
+                    drm.note(bt0 + k * S, HIHAT, S - 1, 56 if k % 2 == 0 else 40)
+            else:  # 'epic': half-time, big snare on 3, toms on 4
+                if beat == 0:
+                    drm.note(bt0, KICK, E, 112)
+                    drm.note(bt0 + E + S, KICK, S, 90)
+                if beat == 1:
+                    drm.note(bt0 + E, KICK, S, 96)
+                if beat == 2:
+                    drm.note(bt0, SNARE, E, 110)
+                    drm.note(bt0, CLAP, E, 80)
+                if beat == 3:
+                    for k, n in enumerate(TOMS[2:6]):
+                        drm.note(bt0 + k * S, n, S, 78 + k * 6)
+                drm.note(bt0 + E, HIHAT, S, 48)
+        pos = (b - ni - 1) % 8
+        if pos == 0:
+            drm.note(t, CRASH, 2 * TPQ, 108)
+        if pos == 7:  # fill into the next phrase
+            for k, n in enumerate([SNARE, SNARE, TOMS[0], TOMS[1], TOMS[2], TOMS[3], TOMS[4], TOMS[5]]):
+                drm.note(bt(b, 2) + k * S, n, S, 84 + k * 4)
+        if spec.get('bells') and pos in (0, 4):
+            for k, n in enumerate(chord_tones(parts(chord)[0][2], midi_note('G5'), 3)):
+                ext.note(t + k * 4, n, TPQ, 70 - k * 6)
+
+    tempo = [tempo_ev(0, spec['bpm']), timesig_ev(0, 4, 2),
+             (bt(ni + 1), b'\xff\x06\x01['), (bt(nbars + 1), b'\xff\x06\x01]')]
+    write_midi(path, tracks, tempo)
+
+
+BATTLE_THEMES = {
+    # normal trainers: driving D minor, trumpet lead
+    'mus_tm_vs_trainer': dict(
+        bpm=152, lead='trumpet', drums='rock', bass='eighth', stabs='offbeat',
+        intro=['A', 'A7'],
+        intro_mel=['A5:1 G#5:1 G5:1 F#5:1 F5:1 E5:1 Eb5:1 D5:1', 'C#5:4 E5:2 A5:2'],
+        chords=['Dm', 'Dm', 'Bb', 'C', 'Dm', 'Dm', 'Gm', 'A',
+                'F', 'C', 'Bb', 'F', 'Gm', 'Bb', 'A', 'A7'],
+        mel=['D5:2 A4:1 D5:1 F5:2 E5:1 D5:1', 'E5:3 F5:1 G5:2 A5:2', 'Bb5:2 A5:1 G5:1 F5:2 D5:2', 'E5:3 D5:1 C5:2 E5:2',
+             'D5:2 A4:1 D5:1 F5:2 A5:2', 'D6:3 C6:1 A5:2 F5:2', 'G5:2 Bb5:2 D6:2 C6:1 Bb5:1', 'A5:6 r:2',
+             'C6:3 A5:1 F5:2 A5:2', 'G5:3 E5:1 C5:2 E5:2', 'F5:2 D5:1 F5:1 Bb5:2 A5:1 G5:1', 'A5:6 r:2',
+             'Bb5:2 A5:1 G5:1 D5:2 G5:2', 'F5:2 Bb5:2 D6:2 C6:1 Bb5:1', 'A5:2 C#6:2 E6:2 C#6:2', 'A5:2 G5:2 E5:2 C#5:2'],
+        lead_transpose=-12, double_phrases=(1, 3), extra='glock', bells=True),
+    # ace trainers and veterans: harder E minor, strings lead, galloping bass
+    'mus_tm_vs_ace': dict(
+        bpm=162, lead='strings', lead_vol=104, counter_prog='trumpet', drums='drive', bass='gallop', stabs='push',
+        intro=['B', 'B7'],
+        intro_mel=['B4:1 B4:1 B4:1 r:1 B4:1 B4:1 C5:1 D5:1', 'D#5:4 F#5:2 B5:2'],
+        chords=['Em', 'Em', 'C', 'D', 'Em', 'Em', 'C', 'B',
+                'Am', 'Am', 'Em', 'Em', 'C', 'D', 'B', 'B7'],
+        mel=['E5:1 B4:1 E5:1 G5:1 F#5:2 E5:1 D5:1', 'E5:2 B5:2 A5:1 G5:1 F#5:2', 'G5:2 E5:1 G5:1 C6:2 B5:1 A5:1', 'A5:3 G5:1 F#5:2 D5:2',
+             'E5:1 B4:1 E5:1 G5:1 B5:2 A5:1 G5:1', 'B5:2 E6:2 D6:1 B5:1 G5:2', 'C6:2 B5:1 A5:1 G5:2 E5:2', 'D#5:4 F#5:2 B5:2',
+             'A5:2 C6:1 A5:1 E5:2 A5:2', 'G5:1 A5:1 B5:2 C6:2 E6:2', 'B5:3 A5:1 G5:2 E5:2', 'G5:2 F#5:2 E5:4',
+             'C6:2 B5:1 C6:1 E6:2 C6:2', 'D6:2 C6:1 D6:1 F#6:2 D6:2', 'D#6:4 B5:4', 'F#5:2 A5:2 B5:2 D#6:2'],
+        lead_transpose=-12, double_phrases=(0, 1, 2, 3), extra='choir', extra_phrases=(2, 3)),
+    # wild Pokémon: quick A minor, square lead with xylophone
+    'mus_tm_vs_wild': dict(
+        bpm=158, lead='sq1', lead_vol=56, drums='rock', bass='eighth', stabs='offbeat', stab='pizz',
+        arp='sq2', double='xylo', double_transpose=0, counter=False,
+        intro=['E', 'E7'],
+        intro_mel=['E5:1 E5:1 E5:1 r:1 E5:1 E5:1 r:1 E5:1', 'G#5:2 B5:2 E6:4'],
+        chords=['Am', 'F', 'G', 'Am', 'Am', 'F', 'G', 'E',
+                'F', 'G', 'Am', 'Am', 'Dm', 'G', 'E', 'E7'],
+        mel=['A5:2 E5:1 A5:1 C6:2 B5:1 A5:1', 'A5:3 G5:1 F5:2 C5:2', 'D5:2 G5:1 B5:1 D6:2 C6:1 B5:1', 'C6:2 A5:2 E5:4',
+             'A5:2 E5:1 A5:1 C6:2 E6:2', 'F6:3 E6:1 C6:2 A5:2', 'B5:2 D6:2 G5:2 B5:2', 'G#5:6 r:2',
+             'A5:2 C6:2 F6:2 E6:1 C6:1', 'D6:2 B5:2 G5:2 B5:2', 'C6:3 B5:1 A5:2 E5:2', 'A5:6 r:2',
+             'F5:2 A5:1 D6:1 F6:2 E6:1 D6:1', 'D6:2 B5:2 G5:2 F5:2', 'E5:2 G#5:2 B5:2 E6:2', 'D6:2 B5:2 G#5:2 E5:2'],
+        lead_transpose=-12, double_phrases=(0, 1, 2, 3), extra='glock', bells=True),
+    # raid bosses: dark C minor, choir, timpani and toms
+    'mus_tm_vs_raid': dict(
+        bpm=138, lead='trumpet', counter_prog='horn', drums='epic', bass='sixteenth', stabs='push', stab='tuba',
+        intro=['Cm', 'Cm', 'Ab', 'G'],
+        intro_mel=['C4:4 Eb4:2 G4:2', 'Ab4:4 G4:4', 'Ab4:2 C5:2 Eb5:4', 'D5:4 B4:4'],
+        chords=['Cm', 'Cm', 'Ab', 'Ab', 'Fm', 'Fm', 'G', 'G',
+                'Cm', 'Eb', 'Ab', 'Bb', 'Fm', 'G', 'Cm', 'G'],
+        mel=['C5:3 G4:1 C5:2 Eb5:2', 'D5:3 C5:1 B4:2 G4:2', 'C5:3 Eb5:1 Ab5:2 G5:2', 'F5:4 Eb5:2 C5:2',
+             'F5:3 Ab5:1 C6:2 Bb5:1 Ab5:1', 'G5:2 F5:2 Eb5:2 F5:2', 'D5:3 F5:1 B5:2 D6:2', 'C6:2 B5:2 G5:4',
+             'G5:3 Eb5:1 C5:2 G5:2', 'Bb5:3 G5:1 Eb5:2 G5:2', 'C6:3 Ab5:1 Eb5:2 C6:2', 'D6:4 Bb5:2 F5:2',
+             'Ab5:2 C6:2 F6:2 Eb6:1 C6:1', 'D6:2 B5:2 G5:2 D6:2', 'Eb6:4 D6:2 C6:2', 'B5:4 D6:2 G6:2'],
+        lead_transpose=-12, double='choir', double_transpose=0, double_phrases=(2, 3),
+        extra='bell', bells=True),
+    # gym leaders: brass fanfare in G minor
+    'mus_tm_vs_gym_leader': dict(
+        bpm=164, lead='trumpet', counter_prog='horn', drums='drive', bass='gallop', stabs='offbeat',
+        intro=['D', 'D7'],
+        intro_mel=['D5:1 r:1 D5:1 D5:1 F#5:2 A5:2', 'D6:2 C6:1 Bb5:1 A5:4'],
+        chords=['Gm', 'Gm', 'Eb', 'F', 'Gm', 'Gm', 'Cm', 'D',
+                'Bb', 'F', 'Gm', 'Eb', 'Cm', 'F', 'D', 'D7'],
+        mel=['G5:2 D5:1 G5:1 Bb5:2 A5:1 G5:1', 'A5:2 F5:2 D5:4', 'Eb5:2 G5:1 Bb5:1 Eb6:2 D6:1 C6:1', 'D6:3 C6:1 A5:2 F5:2',
+             'G5:2 D5:1 G5:1 Bb5:2 D6:2', 'G6:3 F6:1 D6:2 Bb5:2', 'C6:2 Eb6:2 G6:2 F6:1 Eb6:1', 'D6:4 F#5:2 A5:2',
+             'D6:3 Bb5:1 F5:2 Bb5:2', 'C6:3 A5:1 F5:2 A5:2', 'Bb5:2 G5:2 D6:2 Bb5:2', 'Eb6:4 D6:2 C6:2',
+             'C6:2 Eb6:2 G6:2 Eb6:2', 'F6:2 C6:2 A5:2 F5:2', 'F#5:2 A5:2 D6:2 F#6:2', 'A6:2 F#6:2 D6:2 A5:2'],
+        lead_transpose=-12, double_phrases=(1, 2, 3), extra='glock', bells=True),
+    # the Elite Four: tense F minor, strings lead, piano ostinato, choir
+    'mus_tm_vs_elite_four': dict(
+        bpm=150, lead='strings', lead_vol=104, counter_prog='horn', drums='drive', bass='sixteenth', stabs='push',
+        arp='piano', double='choir', double_transpose=0, double_phrases=(2, 3),
+        intro=['C', 'C7'],
+        intro_mel=['C5:1 Db5:1 C5:1 B4:1 C5:1 G5:1 F5:1 E5:1', 'C5:4 r:4'],
+        chords=['Fm', 'Fm', 'Db', 'Db', 'Bbm', 'Bbm', 'C', 'C',
+                'Fm', 'Ab', 'Db', 'Eb', 'Bbm', 'C', 'Fm', 'C7'],
+        mel=['F5:3 C5:1 F5:2 Ab5:2', 'G5:3 F5:1 E5:2 C5:2', 'Db5:2 F5:1 Ab5:1 Db6:2 C6:1 Bb5:1', 'Ab5:6 r:2',
+             'Bb5:3 Db6:1 F6:2 Eb6:1 Db6:1', 'C6:2 Bb5:2 Ab5:2 Bb5:2', 'C6:3 E6:1 G6:2 E6:2', 'C6:6 r:2',
+             'F6:2 Eb6:1 C6:1 Ab5:2 C6:2', 'Eb6:3 C6:1 Ab5:2 Eb5:2', 'F5:2 Ab5:2 Db6:2 F6:2', 'Eb6:2 G5:2 Bb5:2 Eb6:2',
+             'Db6:2 Bb5:2 F5:2 Db6:2', 'C6:2 E5:2 G5:2 C6:2', 'Ab5:2 G5:2 F5:4', 'G5:2 Bb5:2 C6:2 E6:2'],
+        lead_transpose=-12, extra='bell', bells=True),
+    # the Champion: heroic D major with trumpets and choir
+    'mus_tm_vs_champion': dict(
+        bpm=172, lead='trumpet', lead_vol=100, counter_prog='strings', drums='drive', bass='gallop', stabs='offbeat',
+        double='choir', double_transpose=0, double_phrases=(1, 2, 3),
+        intro=['Bm', 'G', 'A', 'A'],
+        intro_mel=['B4:1 D5:1 F#5:1 B5:1 A5:2 F#5:2', 'G5:1 B5:1 D6:1 G6:1 F#6:2 D6:2',
+                   'E6:2 C#6:2 A5:2 E5:2', 'A5:1 A5:1 A5:1 A5:1 C#6:2 E6:2'],
+        chords=['D', 'A', 'Bm', 'G', 'D', 'A', 'G', 'A',
+                'Bm', 'G', 'D', 'A', 'G', 'A', 'D', 'A7'],
+        mel=['F#5:2 A5:1 D6:1 F#6:2 E6:1 D6:1', 'E6:3 C#6:1 A5:2 E5:2', 'F#5:2 B5:1 D6:1 F#6:2 E6:1 D6:1', 'D6:2 B5:2 G5:4',
+             'A5:2 D6:1 F#6:1 A6:2 G6:1 F#6:1', 'E6:3 F#6:1 E6:2 C#6:2', 'D6:2 B5:2 G5:2 B5:2', 'A5:4 C#6:2 E6:2',
+             'F#6:3 D6:1 B5:2 D6:2', 'G6:3 D6:1 B5:2 G5:2', 'A5:2 D6:2 F#6:2 A6:2', 'G6:2 E6:2 C#6:2 A5:2',
+             'B5:2 D6:2 G6:2 B6:2', 'A6:2 E6:2 C#6:2 A5:2', 'D6:3 E6:1 F#6:2 A6:2', 'A6:2 G6:2 E6:2 C#6:2'],
+        lead_transpose=-12, extra='glock', bells=True),
+}
+
+
+def compose_battles():
+    for name, spec in BATTLE_THEMES.items():
+        for bar in spec['mel'] + spec['intro_mel']:
+            total = sum(float(tok.split(':')[1]) for tok in bar.split())
+            if total != 8:
+                raise SystemExit('%s: bar "%s" has %s eighths' % (name, bar, total))
+        compose_battle('sound/songs/midi/%s.mid' % name, spec)
+
+
 if __name__ == '__main__':
     write_voicegroup()
     compose_title()
     compose_intro()
     compose_prof()
+    compose_battles()
     print('music written')

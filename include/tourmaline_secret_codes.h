@@ -43,4 +43,8 @@ void CB2_Tourmaline_StartSecretCodeEntry(void);
 const u8 *Tourmaline_GetSecretCodeMessage(void);
 void Tourmaline_ClearSecretCodeMessage(void);
 
+// also used by the raids
+bool32 Tourmaline_HasRoomForRewards(const struct SecretCodeReward *rewards);
+bool32 Tourmaline_GiveRewards(const struct SecretCodeReward *rewards, u8 *msg);
+
 #endif // GUARD_TOURMALINE_SECRET_CODES_H

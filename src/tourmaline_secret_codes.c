@@ -85,13 +85,13 @@ static s32 FindCode(const u8 *input)
     return -1;
 }
 
-static bool32 HasRoomForItems(const struct SecretCode *code)
+bool32 Tourmaline_HasRoomForRewards(const struct SecretCodeReward *rewards)
 {
     u32 i;
 
     for (i = 0; i < MAX_SECRET_CODE_REWARDS; i++)
     {
-        const struct SecretCodeReward *reward = &code->rewards[i];
+        const struct SecretCodeReward *reward = &rewards[i];
         if (reward->type == CODE_REWARD_ITEM && !CheckBagHasSpace(reward->id, reward->amount))
             return FALSE;
     }
@@ -127,17 +127,16 @@ static void AppendNumber(u8 *dest, u32 number)
     StringAppend(dest, num);
 }
 
-// Hands out every reward and writes what was given into sCodeMessage.
-// FALSE if a Pokémon found no room; then nothing at all was given.
-static bool32 GiveRewards(const struct SecretCode *code)
+// Hands out every reward of the list and appends what was given to msg.
+// FALSE if a Pokémon found no room; then nothing else was given.
+bool32 Tourmaline_GiveRewards(const struct SecretCodeReward *rewards, u8 *msg)
 {
-    u8 *msg = sCodeMessage;
     u32 i;
 
     // the Pokémon first: if there is no room for them, the code stays unused
     for (i = 0; i < MAX_SECRET_CODE_REWARDS; i++)
     {
-        const struct SecretCodeReward *reward = &code->rewards[i];
+        const struct SecretCodeReward *reward = &rewards[i];
         u32 result;
 
         if (reward->type != CODE_REWARD_MON)
@@ -158,7 +157,7 @@ static bool32 GiveRewards(const struct SecretCode *code)
 
     for (i = 0; i < MAX_SECRET_CODE_REWARDS; i++)
     {
-        const struct SecretCodeReward *reward = &code->rewards[i];
+        const struct SecretCodeReward *reward = &rewards[i];
 
         switch (reward->type)
         {
@@ -182,6 +181,15 @@ static bool32 GiveRewards(const struct SecretCode *code)
             break;
         }
     }
+    return TRUE;
+}
+
+static bool32 GiveRewards(const struct SecretCode *code)
+{
+    u8 *msg = sCodeMessage;
+
+    if (!Tourmaline_GiveRewards(code->rewards, msg))
+        return FALSE;
 
     if (code->messageDE != NULL && Tourmaline_IsGerman())
     {
@@ -216,7 +224,7 @@ static void RedeemCode(void)
     // the party and the objects of the map live outside the save blocks until the game is
     // continued; bring them in, so the save below keeps them
     CopyPartyAndObjectsFromSave();
-    if (!HasRoomForItems(code))
+    if (!Tourmaline_HasRoomForRewards(code->rewards))
     {
         StringCopy(sCodeMessage, TM_TEXT(sText_CodeNoRoom_EN, sText_CodeNoRoom_DE));
         return;

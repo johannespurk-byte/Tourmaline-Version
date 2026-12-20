@@ -566,6 +566,13 @@ gSongTable::
 	song mus_rg_slow_pallet, MUSIC_PLAYER_BGM, 0
 	song mus_rg_teachy_tv_menu, MUSIC_PLAYER_BGM, 0
 	song mus_tourmaline_prof, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_trainer, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_ace, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_wild, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_raid, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_gym_leader, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_elite_four, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_champion, MUSIC_PLAYER_BGM, 0
 	song ph_trap_blend, MUSIC_PLAYER_SE2, 2
 	song ph_trap_held, MUSIC_PLAYER_SE2, 2
 	song ph_trap_solo, MUSIC_PLAYER_SE2, 2

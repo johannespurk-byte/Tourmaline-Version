@@ -18,6 +18,10 @@
 gSpecials::
 .endif
 	def_special HealPlayerParty
+	def_special Tourmaline_StartRaidBattle, waitstate=1
+	def_special Tourmaline_FinishRaid
+	def_special Tourmaline_IsRaidCleared
+	def_special Tourmaline_BufferRaidText
 	def_special SetCableClubWarp
 	def_special DoCableClubWarp, waitstate=1
 	def_special ReturnFromLinkRoom, waitstate=1

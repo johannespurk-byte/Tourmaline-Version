@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_raid.h"
 #include "battle.h"
 #include "battle_arena.h"
 #include "battle_environment.h"
@@ -3110,6 +3111,8 @@ static enum CancelerResult CancelerHealthBarUpdate(struct BattleCalcValues *cv)
          || DoesIceFaceBlockMove(battlerDef, cv->move))
             continue;
 
+        // Tourmaline: raid boss phases
+        gBattleStruct->moveDamage[battlerDef] = Tourmaline_RaidAdjustDamage(battlerDef, gBattleStruct->moveDamage[battlerDef]);
         s32 dmgUpdate = min(gBattleStruct->moveDamage[battlerDef], 10000);
         BtlController_EmitHealthBarUpdate(battlerDef, B_COMM_TO_CONTROLLER, dmgUpdate);
         MarkBattlerForControllerExec(battlerDef);
@@ -3172,6 +3175,7 @@ static bool32 TryMoveDamageUpdate(struct BattleCalcValues *cv)
             gBideTarget[cv->battlerDef] = cv->battlerAtk;
 
             // Deal damage to the battler
+            gBattleStruct->moveDamage[cv->battlerDef] = Tourmaline_RaidAdjustDamage(cv->battlerDef, gBattleStruct->moveDamage[cv->battlerDef]);
             hpBefore = gBattleMons[cv->battlerDef].hp;
             if (gBattleMons[cv->battlerDef].hp > gBattleStruct->moveDamage[cv->battlerDef])
             {
@@ -5470,6 +5474,13 @@ static enum MoveEndResult MoveEndCardButton(struct BattleCalcValues *cv)
 static enum MoveEndResult MoveEndFormChange(struct BattleCalcValues *cv)
 {
     enum MoveEndResult result = MOVEEND_RESULT_CONTINUE;
+
+    // Tourmaline: the raid boss enters its next phase (this step runs again afterwards)
+    if (Tourmaline_RaidPhasePending())
+    {
+        BattleScriptCall(BattleScript_TourmalineRaidPhase);
+        return MOVEEND_RESULT_RUN_SCRIPT;
+    }
 
     if (IsSheerForceAffected(cv->move, cv->abilities[cv->battlerAtk]))
     {

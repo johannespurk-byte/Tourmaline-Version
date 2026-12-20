@@ -14,6 +14,7 @@
 #include "battle_safari.h"
 #include "battle_scripts.h"
 #include "battle_setup.h"
+#include "tourmaline_raid.h"
 #include "battle_info.h"
 #include "battle_tower.h"
 #include "battle_z_move.h"
@@ -3691,7 +3692,7 @@ u8 IsRunningFromBattleImpossible(enum BattlerId battler)
     enum HoldEffect holdEffect;
     u32 i;
 
-    if (FlagGet(WE_FLAG_NO_RUNNING))
+    if (FlagGet(WE_FLAG_NO_RUNNING) || Tourmaline_IsRaidActive())
     {
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CANT_ESCAPE;
         return BATTLE_RUN_FORBIDDEN;
@@ -5819,6 +5820,8 @@ void ScriptSetTotemBoost(struct ScriptContext *ctx)
 
 bool32 IsWildMonSmart(void)
 {
+    if (Tourmaline_IsRaidActive())
+        return TRUE;
 #if WE_SMART_WILD_AI_FLAG != 0
     return (FlagGet(WE_SMART_WILD_AI_FLAG));
 #else

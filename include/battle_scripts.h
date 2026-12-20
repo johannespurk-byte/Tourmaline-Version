@@ -409,6 +409,7 @@ extern const u8 BattleScript_WanderingSpiritActivates[];
 extern const u8 BattleScript_MirrorArmorReflect[];
 extern const u8 BattleScript_PastelVeilActivates[];
 extern const u8 BattleScript_AttackerFormChangeMoveEffect[];
+extern const u8 BattleScript_TourmalineRaidPhase[];
 extern const u8 BattleScript_BothCanNoLongerEscape[];
 extern const u8 BattleScript_EndTurnStatChange[];
 extern const u8 BattleScript_NeutralizingGasExits[];
