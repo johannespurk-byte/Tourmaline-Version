@@ -100,6 +100,6 @@ Route124_EventScript_Isabella::
 	end
 
 Route124_Text_HuntersHouse:
-	tm_de 3631
+	tm_de 3857
 	.string "HUNTER'S HOUSE$"
 

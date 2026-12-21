@@ -59,7 +59,7 @@ SurfPichu_Slot5:
 	return
 
 sText_MysteryGiftEgg:
-	tm_de 5022
+	tm_de 5524
 	.string "Thank you for using the MYSTERY\n"
 	.string "GIFT System.\p"
 	.string "From the POKéMON CENTER we\n"
@@ -68,7 +68,7 @@ sText_MysteryGiftEgg:
 	.string "kindness.$"
 
 sText_FullParty:
-	tm_de 5017
+	tm_de 5519
 	.string "Oh, your party appears to be full.\p"
 	.string "Please come see me after storing\n"
 	.string "a POKéMON on a PC.$"

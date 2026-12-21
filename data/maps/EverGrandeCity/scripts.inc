@@ -24,16 +24,16 @@ EverGrandeCity_EventScript_SetVisitedEverGrande::
 	end
 
 EverGrandeCity_Text_EnteringVictoryRoad:
-	tm_de 421
+	tm_de 458
 	.string "ENTERING VICTORY ROAD$"
 
 EverGrandeCity_Text_EnteringPokemonLeague:
-	tm_de 420
+	tm_de 457
 	.string "ENTERING POKéMON LEAGUE\n"
 	.string "CENTER GATE$"
 
 EverGrandeCity_Text_CitySign:
-	tm_de 419
+	tm_de 456
 	.string "EVER GRANDE CITY\p"
 	.string "“The paradise of flowers, the sea,\n"
 	.string "and POKéMON.”$"

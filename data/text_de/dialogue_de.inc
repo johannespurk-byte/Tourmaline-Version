@@ -2,7 +2,7 @@
 
 	.align 2
 gTourmalineDialogueDeCount::
-	.4byte 5034
+	.4byte 5536
 gTourmalineDialogueDe::
 	.4byte AbandonedShip_CaptainsOffice_Text_NoSuccessFindingScanner_DE
 	.4byte AbandonedShip_CaptainsOffice_Text_OhCanYouDeliverScanner_DE
@@ -282,6 +282,43 @@ gTourmalineDialogueDe::
 	.4byte ContestHall_Text_VotingUnderWay_DE
 	.4byte ContestHall_Text_WeWillNowDeclareWinner_DE
 	.4byte ContestHall_Text_WeveSeenContestants_DE
+	.4byte ContestLadyShow_Text_Intro_DE
+	.4byte ContestLadyShow_Text_Lost_DE
+	.4byte ContestLadyShow_Text_LostBadly_DE
+	.4byte ContestLadyShow_Text_Won_DE
+	.4byte ContestLiveUpdates_Text_BetterRound1_DE
+	.4byte ContestLiveUpdates_Text_BetterRound2_DE
+	.4byte ContestLiveUpdates_Text_EqualRounds_DE
+	.4byte ContestLiveUpdates_Text_ExcitingAppeal_DE
+	.4byte ContestLiveUpdates_Text_FailedToAppeal_DE
+	.4byte ContestLiveUpdates_Text_GotNervous_DE
+	.4byte ContestLiveUpdates_Text_GotStartled_DE
+	.4byte ContestLiveUpdates_Text_Intro_DE
+	.4byte ContestLiveUpdates_Text_LastInBothRounds_DE
+	.4byte ContestLiveUpdates_Text_LostAfterWinningRound1_DE
+	.4byte ContestLiveUpdates_Text_LostBySmallMargin_DE
+	.4byte ContestLiveUpdates_Text_MoveWonderful_DE
+	.4byte ContestLiveUpdates_Text_NeverExciting_DE
+	.4byte ContestLiveUpdates_Text_NotExcitingEnough_DE
+	.4byte ContestLiveUpdates_Text_Outro_DE
+	.4byte ContestLiveUpdates_Text_RepeatedAppeals_DE
+	.4byte ContestLiveUpdates_Text_StartledFoes_DE
+	.4byte ContestLiveUpdates_Text_TalkAboutAnotherMon_DE
+	.4byte ContestLiveUpdates_Text_TookBreak_DE
+	.4byte ContestLiveUpdates_Text_UsedCombo_DE
+	.4byte ContestLiveUpdates_Text_ValiantEffortButLost_DE
+	.4byte ContestLiveUpdates_Text_VeryBeautiful_DE
+	.4byte ContestLiveUpdates_Text_VeryCool_DE
+	.4byte ContestLiveUpdates_Text_VeryCute_DE
+	.4byte ContestLiveUpdates_Text_VeryExcitingAppeal_DE
+	.4byte ContestLiveUpdates_Text_VerySmart_DE
+	.4byte ContestLiveUpdates_Text_VeryTough_DE
+	.4byte ContestLiveUpdates_Text_WasBeautiful_DE
+	.4byte ContestLiveUpdates_Text_WasCool_DE
+	.4byte ContestLiveUpdates_Text_WasCute_DE
+	.4byte ContestLiveUpdates_Text_WasSmart_DE
+	.4byte ContestLiveUpdates_Text_WasTough_DE
+	.4byte ContestLiveUpdates_Text_WonBothRounds_DE
 	.4byte DesertUnderpass_Text_FoundClawFossil_DE
 	.4byte DesertUnderpass_Text_FoundRootFossil_DE
 	.4byte DewfordTown_Gym_Text_BrawlyDefeat_DE
@@ -545,6 +582,37 @@ gTourmalineDialogueDe::
 	.4byte FortreeCity_Text_TreesGrowByDrinkingRainwater_DE
 	.4byte FortreeCity_Text_UnseeableUseDevonScope_DE
 	.4byte FortreeCity_Text_UsedDevonScopePokemonFled_DE
+	.4byte GabbyAndTy_Text_CleverItemSkillsInterviewAgain_DE
+	.4byte GabbyAndTy_Text_DescribeYourFeelings_DE
+	.4byte GabbyAndTy_Text_DontGiveUpKeepingEyeOut_DE
+	.4byte GabbyAndTy_Text_GabbyDefeat_DE
+	.4byte GabbyAndTy_Text_GabbyDefeatFirstTime_DE
+	.4byte GabbyAndTy_Text_GabbyIntro_DE
+	.4byte GabbyAndTy_Text_GabbyNotEnoughMons_DE
+	.4byte GabbyAndTy_Text_GabbyPreFirstBattle_DE
+	.4byte GabbyAndTy_Text_GiveUsAnInterviewThisTime_DE
+	.4byte GabbyAndTy_Text_InterviewAgain_DE
+	.4byte GabbyAndTy_Text_KeepingAnEyeOutForYou_DE
+	.4byte GabbyAndTy_Text_PerfectWellBeSeeingYou_DE
+	.4byte GabbyAndTy_Text_QuoteFromLastInterview_DE
+	.4byte GabbyAndTy_Text_TyDefeat_DE
+	.4byte GabbyAndTy_Text_TyDefeatFirstTime_DE
+	.4byte GabbyAndTy_Text_TyIntro_DE
+	.4byte GabbyAndTy_Text_TyNotEnoughMons_DE
+	.4byte GabbyAndTy_Text_TyPostBattle_DE
+	.4byte GabbyAndTy_Text_TyPreFirstBattle_DE
+	.4byte GabbyAndTy_Text_WeLookedRespectableInterviewAgain_DE
+	.4byte GabbyAndTy_Text_WhoAreYouInterview_DE
+	.4byte GabbyAndTy_Text_YouStompedUsInterviewAgain_DE
+	.4byte GabbyAndTy_Text_YouThrewABallAtUsInterviewAgain_DE
+	.4byte GiddyText_IBoughtCrayonsWith120Colors_DE
+	.4byte GiddyText_ISoWantToGoOnAVacation_DE
+	.4byte GiddyText_LyingBackInTheGreenGrass_DE
+	.4byte GiddyText_SecretBasesAreSoWonderful_DE
+	.4byte GiddyText_WhatsTheBottomOfTheSeaLike_DE
+	.4byte GiddyText_WhenYouSeeTheSettingSunDoesIt_DE
+	.4byte GiddyText_WhenYouWriteOnASandyBeach_DE
+	.4byte GiddyText_WouldntItBeNiceIfWeCouldFloat_DE
 	.4byte GraniteCave_1F_Text_ExplainFlash_DE
 	.4byte GraniteCave_1F_Text_GetsDarkAheadHereYouGo_DE
 	.4byte GraniteCave_StevensRoom_Text_CouldBecomeChampionLetsRegister_DE
@@ -695,6 +763,7 @@ gTourmalineDialogueDe::
 	.4byte LilycoveCity_ContestLobby_Text_ContestFeastForEyes_DE
 	.4byte LilycoveCity_ContestLobby_Text_ContestReception_DE
 	.4byte LilycoveCity_ContestLobby_Text_CounterOnlyFor4PlayerContests_DE
+	.4byte LilycoveCity_ContestLobby_Text_DescribeContest_DE
 	.4byte LilycoveCity_ContestLobby_Text_EggCannotTakePart_DE
 	.4byte LilycoveCity_ContestLobby_Text_EnterContest1_DE
 	.4byte LilycoveCity_ContestLobby_Text_EnterContest2_DE
@@ -710,9 +779,11 @@ gTourmalineDialogueDe::
 	.4byte LilycoveCity_ContestLobby_Text_ExplainLinkContest_DE
 	.4byte LilycoveCity_ContestLobby_Text_FineThatsTheWayItIs_DE
 	.4byte LilycoveCity_ContestLobby_Text_IllTakePaintingToMuseum_DE
+	.4byte LilycoveCity_ContestLobby_Text_InterviewRequest_DE
 	.4byte LilycoveCity_ContestLobby_Text_LadyGaveMePokeblockCase_DE
 	.4byte LilycoveCity_ContestLobby_Text_LavishedCareOnMon_DE
 	.4byte LilycoveCity_ContestLobby_Text_LinkContestReception_DE
+	.4byte LilycoveCity_ContestLobby_Text_LookingForwardToNextContest_DE
 	.4byte LilycoveCity_ContestLobby_Text_MadePokeblocksWithFamily_DE
 	.4byte LilycoveCity_ContestLobby_Text_MakePokeblocksDifferentBerries_DE
 	.4byte LilycoveCity_ContestLobby_Text_MasterRankHereICome_DE
@@ -726,6 +797,7 @@ gTourmalineDialogueDe::
 	.4byte LilycoveCity_ContestLobby_Text_PlayersChoseDifferentContest_DE
 	.4byte LilycoveCity_ContestLobby_Text_PlayersMadeDifferentChoice_DE
 	.4byte LilycoveCity_ContestLobby_Text_PleaseDecideLinkLeader_DE
+	.4byte LilycoveCity_ContestLobby_Text_PleaseDoShareStoryWithMe_DE
 	.4byte LilycoveCity_ContestLobby_Text_PleaseWaitBButtonCancel_DE
 	.4byte LilycoveCity_ContestLobby_Text_PokemonWonWeHavePrize_DE
 	.4byte LilycoveCity_ContestLobby_Text_ProgressWillBeSaved_DE
@@ -735,10 +807,12 @@ gTourmalineDialogueDe::
 	.4byte LilycoveCity_ContestLobby_Text_ShouldITakePaintingToMuseum_DE
 	.4byte LilycoveCity_ContestLobby_Text_TakeHomeButIdLikeToTakeToMuseum_DE
 	.4byte LilycoveCity_ContestLobby_Text_TakeMementoOfPainting_DE
+	.4byte LilycoveCity_ContestLobby_Text_ThatsAllForInterview_DE
 	.4byte LilycoveCity_ContestLobby_Text_ToughContestIsExtreme_DE
 	.4byte LilycoveCity_ContestLobby_Text_TransmissionError_DE
 	.4byte LilycoveCity_ContestLobby_Text_TransmissionErrorTryAgain_DE
 	.4byte LilycoveCity_ContestLobby_Text_Transmitting_DE
+	.4byte LilycoveCity_ContestLobby_Text_WhatImageWhenYouHearX_DE
 	.4byte LilycoveCity_ContestLobby_Text_WhichContestMode_DE
 	.4byte LilycoveCity_ContestLobby_Text_WhichTopic1_DE
 	.4byte LilycoveCity_ContestLobby_Text_WholeVarietyOfPokemonHere_DE
@@ -931,12 +1005,15 @@ gTourmalineDialogueDe::
 	.4byte LilycoveCity_PokemonCenter_1F_Text_YouGotItRightYouveWonPersonsPrize_DE
 	.4byte LilycoveCity_PokemonCenter_1F_Text_YourBagIsFilledUp_DE
 	.4byte LilycoveCity_PokemonCenter_1F_Text_YoureGoingToQuit_DE
+	.4byte LilycoveCity_PokemonTrainerFanClub_HopeYouCatchTVSpecial_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_AlwaysCheerForYou_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_BrawlyNoImYourFan_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_EveryoneThinksTrainerIsCool_DE
+	.4byte LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_HaventRealizedPotential_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_HeardAboutYouImYourFan_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_HearingAboutToughNewTrainer_DE
+	.4byte LilycoveCity_PokemonTrainerFanClub_Text_HowStrongRateTrainer_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_ICantHelpLikingBrawly_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_ImInYourCorner_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_ImPullingForYou_DE
@@ -950,6 +1027,8 @@ gTourmalineDialogueDe::
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_OnlyIRecognizeYourTrueWorth_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_OnlyOneWhoCheersForYou_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_OthersDontKnowYoureTheBest_DE
+	.4byte LilycoveCity_PokemonTrainerFanClub_Text_ThankYouIllShareThisInfo_DE
+	.4byte LilycoveCity_PokemonTrainerFanClub_Text_ThatsWhatYouThink_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_ThinkTrainerIsNumberOne_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_TrainerIsBestNoOneWantsToListen_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_TrainerIsReallyCoolItsJustMe_DE
@@ -958,11 +1037,14 @@ gTourmalineDialogueDe::
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_TrainersPowerIsOutOfTheOrdinary_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_WantToBeStrongLikeYou_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_WeDiscussStrongestTrainers_DE
+	.4byte LilycoveCity_PokemonTrainerFanClub_Text_WhatsYourOpinionOfTrainer_DE
+	.4byte LilycoveCity_PokemonTrainerFanClub_Text_WhatsYourOpinionOfTrainer2_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_WishThereWasTrainerLikeThat_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_YouAndNormanAreDifferent_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_YouBattleAttractivelyInToughSituation_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_YouChangedMyMind_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_YouImpressive_DE
+	.4byte LilycoveCity_PokemonTrainerFanClub_Text_YouShouldMeetTrainer_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_YourFatherNeverGaveUpSoKeepOnBattling_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_YoureAmazingAfterAll_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_YoureMaybeStrongerThanTrainer_DE
@@ -1492,9 +1574,153 @@ gTourmalineDialogueDe::
 	.4byte MauvilleCity_House2_Text_UseCoinCaseAtGameCorner_DE
 	.4byte MauvilleCity_Mart_Text_DecisionsDetermineBattle_DE
 	.4byte MauvilleCity_Mart_Text_ItemsToTemporarilyElevateStats_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_AlsoIWasThinking_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_BikeTradesAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_BikeTradesStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_BikeTradesTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_CantTradeThatOne_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_CheckedClockAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_CheckedClockStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_CheckedClockTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_CouldThereBeOtherLegends_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_EggsHatchedAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_EggsHatchedStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_EggsHatchedTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_EnteredContestsAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_EnteredContestsStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_EnteredContestsTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_HaveYouAnyLegendaryTales_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_HaveYouHeardOfWord_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_HearAnotherLegendaryTale_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_HearMyStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_HotSpringsAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_HotSpringsStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_HotSpringsTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_IAlreadyTaughtYou_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_IKnowNoTales_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_IWishMorePeopleWereInterested_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_IllSingThisSongForAWhile_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_InterviewsAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_InterviewsStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_InterviewsTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_IveGotNothingNewToTeach_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_LetMeSingItForYou_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksTitle_DE
 	.4byte MauvilleCity_PokemonCenter_1F_Text_ManOverThereSaysWeirdThings_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_MovedBasesAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_MovedBasesStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_MovedBasesTitle_DE
 	.4byte MauvilleCity_PokemonCenter_1F_Text_MyDataUpdatedFromRecordCorner_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_NotWorthyOfLegend_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_OnceBelongedToPlayerDoYouWantIt_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_PickADecorItem_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_PickTheDecorToTrade_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsTitle_DE
 	.4byte MauvilleCity_PokemonCenter_1F_Text_RecordCornerSoundsFun_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_RodeCableCarAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_RodeCableCarStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_RodeCableCarTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_RouletteWinsAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_RouletteWinsStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_RouletteWinsTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_SafariGamesAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_SafariGamesStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_SafariGamesTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_SavedGameAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_SavedGameStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_SavedGameTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_SendDecorToYourPC_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_SoWellTradeTheseDecor_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_TVWatchedAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_TVWatchedStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_TVWatchedTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_TeachWhatsHipAndHappening_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_ThatDecorIsInUse_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_ThatHowYouWantedSongToGo_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_TimesRainedAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_TimesRainedStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_TimesRainedTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_TimesShoppedAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_TimesShoppedStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_TimesShoppedTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_TraderFeelingTheBlues_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_TrendsStartedAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_TrendsStartedStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_TrendsStartedTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_UsedCutAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_UsedCutStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_UsedCutTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_UsedDaycareAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_UsedDaycareStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_UsedDaycareTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_UsedSplashAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_UsedSplashStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_UsedSplashTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_UsedStruggleAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_UsedStruggleStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_UsedStruggleTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_WantToTradeDecor_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_WeShouldChatAgain_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_WeveAlreadyTraded_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_WhichTaleToTell_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_WillYouHearMyTale_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_WishICouldPlaySongForOthers_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_WonContestsAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_WonContestsStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_WonContestsTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_WonLotteryAction_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_WonLotteryStory_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_WonLotteryTitle_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToHearMySong_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToWriteSomeLyrics_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_YouDidStatXTimes_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_YouDontHaveAnyDecor_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_YouDontWantAnything_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_YouDontWantToTrade_DE
+	.4byte MauvilleCity_PokemonCenter_1F_Text_YouveNoRoomForThis_DE
 	.4byte MauvilleCity_PokemonCenter_2F_Text_Youngster_DE
 	.4byte MauvilleCity_Text_AllSortsOfPeopleComeThrough_DE
 	.4byte MauvilleCity_Text_BeenCheckingOutTV_DE
@@ -4376,13 +4602,17 @@ gTourmalineDialogueDe::
 	.4byte SlateportCity_NameRatersHouse_Text_WhatShallNewNameBe_DE
 	.4byte SlateportCity_OceanicMuseum_1F_Text_AquaExistForGoodOfAll_DE
 	.4byte SlateportCity_OceanicMuseum_1F_Text_BeachSandDisplay_DE
+	.4byte SlateportCity_OceanicMuseum_1F_Text_BetterWriteUpStory_DE
 	.4byte SlateportCity_OceanicMuseum_1F_Text_CanLearnForNefariousDeeds_DE
 	.4byte SlateportCity_OceanicMuseum_1F_Text_CatchUpWithYourGroup_DE
 	.4byte SlateportCity_OceanicMuseum_1F_Text_DepthMeasuringMachine_DE
 	.4byte SlateportCity_OceanicMuseum_1F_Text_DidntHaveMoney_DE
 	.4byte SlateportCity_OceanicMuseum_1F_Text_FossilDisplay_DE
 	.4byte SlateportCity_OceanicMuseum_1F_Text_HopeINeverSeeYouAgain_DE
+	.4byte SlateportCity_OceanicMuseum_1F_Text_InterviewRequest_DE
+	.4byte SlateportCity_OceanicMuseum_1F_Text_InterviewRequestShort_DE
 	.4byte SlateportCity_OceanicMuseum_1F_Text_LearnAboutSeaForBattling_DE
+	.4byte SlateportCity_OceanicMuseum_1F_Text_LetMeKnowIfYouHaveStory_DE
 	.4byte SlateportCity_OceanicMuseum_1F_Text_MustBePokemonWeDontKnow_DE
 	.4byte SlateportCity_OceanicMuseum_1F_Text_NotEnoughMoney_DE
 	.4byte SlateportCity_OceanicMuseum_1F_Text_OceanSoilDisplay_DE
@@ -4394,6 +4624,8 @@ gTourmalineDialogueDe::
 	.4byte SlateportCity_OceanicMuseum_1F_Text_RememberMeTakeThis_DE
 	.4byte SlateportCity_OceanicMuseum_1F_Text_RustboroBungled_DE
 	.4byte SlateportCity_OceanicMuseum_1F_Text_SternIsRoleModel_DE
+	.4byte SlateportCity_OceanicMuseum_1F_Text_TellMeExperienceInvolvingPokemon_DE
+	.4byte SlateportCity_OceanicMuseum_1F_Text_ThatsAllForInterview_DE
 	.4byte SlateportCity_OceanicMuseum_1F_Text_WantSeaPokemon_DE
 	.4byte SlateportCity_OceanicMuseum_1F_Text_WaterfallExperiment_DE
 	.4byte SlateportCity_OceanicMuseum_1F_Text_WhirlpoolExperiment_DE
@@ -4430,15 +4662,22 @@ gTourmalineDialogueDe::
 	.4byte SlateportCity_PokemonCenter_1F_Text_TradedMonWithFriend_DE
 	.4byte SlateportCity_PokemonFanClub_Text_AllowMeToExamineYourPokemon_DE
 	.4byte SlateportCity_PokemonFanClub_Text_Azumarill_DE
+	.4byte SlateportCity_PokemonFanClub_Text_DescribeFeelingsFirstMetMon_DE
+	.4byte SlateportCity_PokemonFanClub_Text_EnjoyDoingInterviews_DE
 	.4byte SlateportCity_PokemonFanClub_Text_ExplainBlueScarf_DE
 	.4byte SlateportCity_PokemonFanClub_Text_ExplainGreenScarf_DE
 	.4byte SlateportCity_PokemonFanClub_Text_ExplainPinkScarf_DE
 	.4byte SlateportCity_PokemonFanClub_Text_ExplainRedScarf_DE
 	.4byte SlateportCity_PokemonFanClub_Text_ExplainYellowScarf_DE
 	.4byte SlateportCity_PokemonFanClub_Text_GiveMonMorePokeblocks_DE
+	.4byte SlateportCity_PokemonFanClub_Text_HereGoesQuickAnswers_DE
+	.4byte SlateportCity_PokemonFanClub_Text_HereIfYouGetUrgeToTellMe_DE
 	.4byte SlateportCity_PokemonFanClub_Text_HmHmISee_DE
 	.4byte SlateportCity_PokemonFanClub_Text_HowIsYourPokemonGrowing_DE
+	.4byte SlateportCity_PokemonFanClub_Text_InterviewRequest_DE
+	.4byte SlateportCity_PokemonFanClub_Text_InterviewRequestHasName_DE
 	.4byte SlateportCity_PokemonFanClub_Text_LikeToSeeEnteredContestPokemon_DE
+	.4byte SlateportCity_PokemonFanClub_Text_LikenMonToSomethingYouLike_DE
 	.4byte SlateportCity_PokemonFanClub_Text_MeetChairman_DE
 	.4byte SlateportCity_PokemonFanClub_Text_MonEnjoyedProtein_DE
 	.4byte SlateportCity_PokemonFanClub_Text_MonMostImpressiveGiveItThis_DE
@@ -4448,7 +4687,12 @@ gTourmalineDialogueDe::
 	.4byte SlateportCity_PokemonFanClub_Text_PokemonDontLikeFainting_DE
 	.4byte SlateportCity_PokemonFanClub_Text_ShowMePokemonThatLoveYou_DE
 	.4byte SlateportCity_PokemonFanClub_Text_Skitty_DE
+	.4byte SlateportCity_PokemonFanClub_Text_TellMeAnythingAboutYourMon_DE
+	.4byte SlateportCity_PokemonFanClub_Text_ThatsAllForInterview_DE
+	.4byte SlateportCity_PokemonFanClub_Text_ThatsAllForInterview2_DE
 	.4byte SlateportCity_PokemonFanClub_Text_TreatPokemonWithLove_DE
+	.4byte SlateportCity_PokemonFanClub_Text_WhatAttractedYouAboutMon_DE
+	.4byte SlateportCity_PokemonFanClub_Text_WhatDoPokemonMeanToYou_DE
 	.4byte SlateportCity_PokemonFanClub_Text_Zigzagoon_DE
 	.4byte SlateportCity_SternsShipyard_1F_Text_BrineyJoinedUs_DE
 	.4byte SlateportCity_SternsShipyard_1F_Text_CantMakeHeadsOrTails_DE
@@ -4539,6 +4783,19 @@ gTourmalineDialogueDe::
 	.4byte SlateportCity_Text_WhyAreWeLiningUp_DE
 	.4byte SlateportCity_Text_WonderIfLighthouseStartlesPokemon_DE
 	.4byte SlateportCity_Text_YouDroveTeamAquaAway_DE
+	.4byte SmartShopper_Text_ClerkMax_DE
+	.4byte SmartShopper_Text_ClerkNormal_DE
+	.4byte SmartShopper_Text_DuringSale_DE
+	.4byte SmartShopper_Text_Intro_DE
+	.4byte SmartShopper_Text_IsVIP_DE
+	.4byte SmartShopper_Text_OutroMax_DE
+	.4byte SmartShopper_Text_OutroNormal_DE
+	.4byte SmartShopper_Text_RandomComment1_DE
+	.4byte SmartShopper_Text_RandomComment2_DE
+	.4byte SmartShopper_Text_RandomComment3_DE
+	.4byte SmartShopper_Text_RandomComment4_DE
+	.4byte SmartShopper_Text_SecondItem_DE
+	.4byte SmartShopper_Text_ThirdItem_DE
 	.4byte SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis_DE
 	.4byte SootopolisCity_Gym_1F_Text_ExplainWaterPulse_DE
 	.4byte SootopolisCity_Gym_1F_Text_GoGetFortreeBadge_DE
@@ -4697,6 +4954,65 @@ gTourmalineDialogueDe::
 	.4byte SootopolisCity_Text_YouBroughtFlyingMon_DE
 	.4byte SouthernIsland_Exterior_Text_Sign_DE
 	.4byte SouthernIsland_Interior_Text_Sign_DE
+	.4byte TVSecretBaseSecrets_Text_BaseFailedToInterestPlayer_DE
+	.4byte TVSecretBaseSecrets_Text_BattledDraw_DE
+	.4byte TVSecretBaseSecrets_Text_BattledLost_DE
+	.4byte TVSecretBaseSecrets_Text_BattledWon_DE
+	.4byte TVSecretBaseSecrets_Text_BrokeDoor_DE
+	.4byte TVSecretBaseSecrets_Text_DeclinedBattle_DE
+	.4byte TVSecretBaseSecrets_Text_HitCushion_DE
+	.4byte TVSecretBaseSecrets_Text_HuggedCushion_DE
+	.4byte TVSecretBaseSecrets_Text_Intro_DE
+	.4byte TVSecretBaseSecrets_Text_Outro_DE
+	.4byte TVSecretBaseSecrets_Text_PlayerEnjoyedBase_DE
+	.4byte TVSecretBaseSecrets_Text_PlayerHugeFanOfBase_DE
+	.4byte TVSecretBaseSecrets_Text_StoppedMoving1_DE
+	.4byte TVSecretBaseSecrets_Text_StoppedMoving2_DE
+	.4byte TVSecretBaseSecrets_Text_TookXStepsBeforeLeaving_DE
+	.4byte TVSecretBaseSecrets_Text_UsedBag_DE
+	.4byte TVSecretBaseSecrets_Text_UsedBalloon_DE
+	.4byte TVSecretBaseSecrets_Text_UsedBrick_DE
+	.4byte TVSecretBaseSecrets_Text_UsedChair_DE
+	.4byte TVSecretBaseSecrets_Text_UsedCushion_DE
+	.4byte TVSecretBaseSecrets_Text_UsedDesk_DE
+	.4byte TVSecretBaseSecrets_Text_UsedDoll_DE
+	.4byte TVSecretBaseSecrets_Text_UsedFence_DE
+	.4byte TVSecretBaseSecrets_Text_UsedGlassOrnament_DE
+	.4byte TVSecretBaseSecrets_Text_UsedGlitterMat_DE
+	.4byte TVSecretBaseSecrets_Text_UsedGoldShield_DE
+	.4byte TVSecretBaseSecrets_Text_UsedJumpMat_DE
+	.4byte TVSecretBaseSecrets_Text_UsedMudBall_DE
+	.4byte TVSecretBaseSecrets_Text_UsedNoteMat_DE
+	.4byte TVSecretBaseSecrets_Text_UsedPlant_DE
+	.4byte TVSecretBaseSecrets_Text_UsedPoster_DE
+	.4byte TVSecretBaseSecrets_Text_UsedSandOrnament_DE
+	.4byte TVSecretBaseSecrets_Text_UsedSilverShield_DE
+	.4byte TVSecretBaseSecrets_Text_UsedSlide_DE
+	.4byte TVSecretBaseSecrets_Text_UsedSlideButDidntGoDown_DE
+	.4byte TVSecretBaseSecrets_Text_UsedSolidBoard_DE
+	.4byte TVSecretBaseSecrets_Text_UsedSpinMat_DE
+	.4byte TVSecretBaseSecrets_Text_UsedStand_DE
+	.4byte TVSecretBaseSecrets_Text_UsedTV_DE
+	.4byte TVSecretBaseSecrets_Text_UsedTent_DE
+	.4byte TVSecretBaseSecrets_Text_UsedTire_DE
+	.4byte TVSecretBaseSecrets_Text_WhatWillPlayerDoNext1_DE
+	.4byte TVSecretBaseSecrets_Text_WhatWillPlayerDoNext2_DE
+	.4byte TVSpotTheCuties_Text_Intro_DE
+	.4byte TVSpotTheCuties_Text_Outro_DE
+	.4byte TVSpotTheCuties_Text_RibbonArtist_DE
+	.4byte TVSpotTheCuties_Text_RibbonBeauty_DE
+	.4byte TVSpotTheCuties_Text_RibbonChampion_DE
+	.4byte TVSpotTheCuties_Text_RibbonCool_DE
+	.4byte TVSpotTheCuties_Text_RibbonCute_DE
+	.4byte TVSpotTheCuties_Text_RibbonEffort_DE
+	.4byte TVSpotTheCuties_Text_RibbonIntro_DE
+	.4byte TVSpotTheCuties_Text_RibbonSmart_DE
+	.4byte TVSpotTheCuties_Text_RibbonTough_DE
+	.4byte TVSpotTheCuties_Text_RibbonVictory_DE
+	.4byte TVSpotTheCuties_Text_RibbonWinning_DE
+	.4byte TVSpotTheCuties_Text_RibbonsHigh_DE
+	.4byte TVSpotTheCuties_Text_RibbonsLow_DE
+	.4byte TVSpotTheCuties_Text_RibbonsMid_DE
 	.4byte Text_ATownMap_DE
 	.4byte Text_AdvertisingPoster_DE
 	.4byte Text_BeautifulSkyWindow_DE
@@ -4785,6 +5101,11 @@ gTourmalineDialogueDe::
 	.4byte Text_WhatsYourProfile_DE
 	.4byte Text_WouldYouLikeToMixRecords_DE
 	.4byte TradeCenter_Text_TakeSeatStartTrade_DE
+	.4byte TrendWatcher_Text_Intro_DE
+	.4byte TrendWatcher_Text_MaleTaughtMePhrase_DE
+	.4byte TrendWatcher_Text_MaleTellMeBigger_DE
+	.4byte TrendWatcher_Text_Outro_DE
+	.4byte TrendWatcher_Text_PhraseWasHopeless_DE
 	.4byte Underwater_SeafloorCavern_Text_SubExplorer1_DE
 	.4byte VSSeeker_Text_BatteryNotChargedNeedXSteps_DE
 	.4byte VSSeeker_Text_NoTrainersWithinRange_DE
@@ -4968,6 +5289,187 @@ gTourmalineDialogueDe::
 	.4byte gPokeNewsTextSlateport_Ending_DE
 	.4byte gPokeNewsTextSlateport_Ongoing_DE
 	.4byte gPokeNewsTextSlateport_Upcoming_DE
+	.4byte gTV3CheersForPokeblocksText00_DE
+	.4byte gTV3CheersForPokeblocksText01_DE
+	.4byte gTV3CheersForPokeblocksText02_DE
+	.4byte gTV3CheersForPokeblocksText03_DE
+	.4byte gTV3CheersForPokeblocksText04_DE
+	.4byte gTV3CheersForPokeblocksText05_DE
+	.4byte gTVBravoTrainerText00_DE
+	.4byte gTVBravoTrainerText01_DE
+	.4byte gTVBravoTrainerText02_DE
+	.4byte gTVBravoTrainerText03_DE
+	.4byte gTVBravoTrainerText04_DE
+	.4byte gTVBravoTrainerText05_DE
+	.4byte gTVBravoTrainerText06_DE
+	.4byte gTVBravoTrainerText07_DE
+	.4byte gTVBravoTrainerText08_DE
+	.4byte gTVBreakingNewsText00_DE
+	.4byte gTVBreakingNewsText01_DE
+	.4byte gTVBreakingNewsText02_DE
+	.4byte gTVBreakingNewsText03_DE
+	.4byte gTVBreakingNewsText04_DE
+	.4byte gTVBreakingNewsText05_DE
+	.4byte gTVBreakingNewsText07_DE
+	.4byte gTVBreakingNewsText08_DE
+	.4byte gTVBreakingNewsText09_DE
+	.4byte gTVBreakingNewsText10_DE
+	.4byte gTVBreakingNewsText11_DE
+	.4byte gTVBreakingNewsText12_DE
+	.4byte gTVFanClubOpinionsText00_DE
+	.4byte gTVFanClubOpinionsText01_DE
+	.4byte gTVFanClubOpinionsText02_DE
+	.4byte gTVFanClubOpinionsText03_DE
+	.4byte gTVFanClubOpinionsText04_DE
+	.4byte gTVFanClubText00_DE
+	.4byte gTVFanClubText01_DE
+	.4byte gTVFanClubText02_DE
+	.4byte gTVFanClubText03_DE
+	.4byte gTVFanClubText04_DE
+	.4byte gTVFanClubText05_DE
+	.4byte gTVFanClubText06_DE
+	.4byte gTVFanClubText07_DE
+	.4byte gTVFindThatGamerText00_DE
+	.4byte gTVFindThatGamerText01_DE
+	.4byte gTVFindThatGamerText02_DE
+	.4byte gTVFindThatGamerText03_DE
+	.4byte gTVHoennTreasureInvestigatorsText00_DE
+	.4byte gTVHoennTreasureInvestigatorsText01_DE
+	.4byte gTVHoennTreasureInvestigatorsText02_DE
+	.4byte gTVInSearchOfTrainersText00_DE
+	.4byte gTVInSearchOfTrainersText01_DE
+	.4byte gTVInSearchOfTrainersText02_DE
+	.4byte gTVInSearchOfTrainersText03_DE
+	.4byte gTVInSearchOfTrainersText04_DE
+	.4byte gTVInSearchOfTrainersText05_DE
+	.4byte gTVInSearchOfTrainersText06_DE
+	.4byte gTVInSearchOfTrainersText07_DE
+	.4byte gTVInSearchOfTrainersText08_DE
+	.4byte gTVMassOutbreakText00_DE
+	.4byte gTVNameRaterText00_DE
+	.4byte gTVNameRaterText01_DE
+	.4byte gTVNameRaterText02_DE
+	.4byte gTVNameRaterText03_DE
+	.4byte gTVNameRaterText04_DE
+	.4byte gTVNameRaterText05_DE
+	.4byte gTVNameRaterText06_DE
+	.4byte gTVNameRaterText07_DE
+	.4byte gTVNameRaterText08_DE
+	.4byte gTVNameRaterText09_DE
+	.4byte gTVNameRaterText10_DE
+	.4byte gTVNameRaterText11_DE
+	.4byte gTVNameRaterText12_DE
+	.4byte gTVNameRaterText13_DE
+	.4byte gTVNameRaterText14_DE
+	.4byte gTVNameRaterText15_DE
+	.4byte gTVNameRaterText16_DE
+	.4byte gTVNameRaterText17_DE
+	.4byte gTVNameRaterText18_DE
+	.4byte gTVPokemonAnglerText00_DE
+	.4byte gTVPokemonAnglerText01_DE
+	.4byte gTVPokemonBattleUpdateText00_DE
+	.4byte gTVPokemonBattleUpdateText01_DE
+	.4byte gTVPokemonBattleUpdateText02_DE
+	.4byte gTVPokemonBattleUpdateText03_DE
+	.4byte gTVPokemonBattleUpdateText04_DE
+	.4byte gTVPokemonBattleUpdateText05_DE
+	.4byte gTVPokemonBattleUpdateText06_DE
+	.4byte gTVPokemonBattleUpdateText07_DE
+	.4byte gTVPokemonLotteryWinnerFlashReportText00_DE
+	.4byte gTVPokemonTodayFailedText00_DE
+	.4byte gTVPokemonTodayFailedText01_DE
+	.4byte gTVPokemonTodayFailedText02_DE
+	.4byte gTVPokemonTodayFailedText03_DE
+	.4byte gTVPokemonTodayFailedText04_DE
+	.4byte gTVPokemonTodayFailedText05_DE
+	.4byte gTVPokemonTodayFailedText06_DE
+	.4byte gTVPokemonTodaySuccessfulText01_DE
+	.4byte gTVPokemonTodaySuccessfulText02_DE
+	.4byte gTVPokemonTodaySuccessfulText03_DE
+	.4byte gTVPokemonTodaySuccessfulText04_DE
+	.4byte gTVPokemonTodaySuccessfulText05_DE
+	.4byte gTVPokemonTodaySuccessfulText06_DE
+	.4byte gTVPokemonTodaySuccessfulText07_DE
+	.4byte gTVPokemonTodaySuccessfulText08_DE
+	.4byte gTVPokemonTodaySuccessfulText09_DE
+	.4byte gTVPokemonTodaySuccessfulText10_DE
+	.4byte gTVPokemonTodaySuccessfulText11_DE
+	.4byte gTVRecentHappeningsText00_DE
+	.4byte gTVRecentHappeningsText01_DE
+	.4byte gTVRecentHappeningsText02_DE
+	.4byte gTVRecentHappeningsText03_DE
+	.4byte gTVRecentHappeningsText04_DE
+	.4byte gTVRecentHappeningsText05_DE
+	.4byte gTVSafariFanClubText00_DE
+	.4byte gTVSafariFanClubText01_DE
+	.4byte gTVSafariFanClubText02_DE
+	.4byte gTVSafariFanClubText03_DE
+	.4byte gTVSafariFanClubText04_DE
+	.4byte gTVSafariFanClubText05_DE
+	.4byte gTVSafariFanClubText06_DE
+	.4byte gTVSafariFanClubText07_DE
+	.4byte gTVSafariFanClubText08_DE
+	.4byte gTVSafariFanClubText09_DE
+	.4byte gTVSafariFanClubText10_DE
+	.4byte gTVSecretBaseVisitText00_DE
+	.4byte gTVSecretBaseVisitText01_DE
+	.4byte gTVSecretBaseVisitText02_DE
+	.4byte gTVSecretBaseVisitText03_DE
+	.4byte gTVSecretBaseVisitText04_DE
+	.4byte gTVSecretBaseVisitText05_DE
+	.4byte gTVSecretBaseVisitText06_DE
+	.4byte gTVSecretBaseVisitText07_DE
+	.4byte gTVSecretBaseVisitText08_DE
+	.4byte gTVSecretBaseVisitText09_DE
+	.4byte gTVSecretBaseVisitText10_DE
+	.4byte gTVSecretBaseVisitText11_DE
+	.4byte gTVSecretBaseVisitText12_DE
+	.4byte gTVSecretBaseVisitText13_DE
+	.4byte gTVThePokemonBattleSeminarText00_DE
+	.4byte gTVThePokemonBattleSeminarText01_DE
+	.4byte gTVThePokemonBattleSeminarText02_DE
+	.4byte gTVThePokemonBattleSeminarText03_DE
+	.4byte gTVThePokemonBattleSeminarText04_DE
+	.4byte gTVThePokemonBattleSeminarText05_DE
+	.4byte gTVThePokemonBattleSeminarText06_DE
+	.4byte gTVTodaysRivalTrainerText00_DE
+	.4byte gTVTodaysRivalTrainerText01_DE
+	.4byte gTVTodaysRivalTrainerText02_DE
+	.4byte gTVTodaysRivalTrainerText06_DE
+	.4byte gTVTodaysRivalTrainerText07_DE
+	.4byte gTVTodaysRivalTrainerText08_DE
+	.4byte gTVTodaysRivalTrainerText09_DE
+	.4byte gTVTodaysRivalTrainerText10_DE
+	.4byte gTVTrainerFanClubSpecialText00_DE
+	.4byte gTVTrainerFanClubSpecialText01_DE
+	.4byte gTVTrainerFanClubSpecialText02_DE
+	.4byte gTVTrainerFanClubSpecialText03_DE
+	.4byte gTVTrainerFanClubSpecialText04_DE
+	.4byte gTVTrainerFanClubSpecialText05_DE
+	.4byte gTVTrainerFanClubText00_DE
+	.4byte gTVTrainerFanClubText01_DE
+	.4byte gTVTrainerFanClubText02_DE
+	.4byte gTVTrainerFanClubText03_DE
+	.4byte gTVTrainerFanClubText04_DE
+	.4byte gTVTrainerFanClubText05_DE
+	.4byte gTVTrainerFanClubText06_DE
+	.4byte gTVTrainerFanClubText07_DE
+	.4byte gTVTrainerFanClubText08_DE
+	.4byte gTVTrainerFanClubText09_DE
+	.4byte gTVTrainerFanClubText10_DE
+	.4byte gTVTrainerFanClubText11_DE
+	.4byte gTVWhatsNo1InHoennTodayText00_DE
+	.4byte gTVWhatsNo1InHoennTodayText01_DE
+	.4byte gTVWhatsNo1InHoennTodayText02_DE
+	.4byte gTVWhatsNo1InHoennTodayText03_DE
+	.4byte gTVWhatsNo1InHoennTodayText04_DE
+	.4byte gTVWhatsNo1InHoennTodayText05_DE
+	.4byte gTVWhatsNo1InHoennTodayText06_DE
+	.4byte gTVWhatsNo1InHoennTodayText07_DE
+	.4byte gTVWhatsNo1InHoennTodayText08_DE
+	.4byte gTVWorldOfMastersText00_DE
+	.4byte gTVWorldOfMastersText01_DE
+	.4byte gTVWorldOfMastersText02_DE
 	.4byte gText_AbnormalWeatherEnded_Rain_DE
 	.4byte gText_AbnormalWeatherEnded_Sun_DE
 	.4byte gText_AccessedBillsPC_DE
@@ -6432,6 +6934,291 @@ ContestHall_Text_WeveSeenContestants_DE:
 	.string "MODERATOR: Wir haben die vier\n"
 	.string "POKéMON-Teilnehmer gesehen.\p"
 	.string "Jetzt ist Zeit für die Vorrunde!$"
+
+ContestLadyShow_Text_Intro_DE:
+	.string "“POKéMON-WETTBEWERB LIVE!”\p"
+	.string "MODERATOR: Entschuldigt die\n"
+	.string "Programmunterbrechung, und danke fürs\l"
+	.string "Einschalten!\p"
+	.string "Wir sind live vom Schauplatz eines\n"
+	.string "gerade beendeten {STR_VAR_1}!\p"
+	.string "Zuschauer: ?!!!!\p"
+	.string "MODERATOR: Oh! Anscheinend kommen die\n"
+	.string "WETTBEWERBS-Teilnehmer hierher!\p"
+	.string "Ich versuche, ein spontanes Interview\n"
+	.string "für euch zu Hause zu bekommen!\p"
+	.string "Zuschauer: ?!!!! ?!!!!$"
+
+ContestLadyShow_Text_Lost_DE:
+	.string "MODERATOR: Entschuldigung! Danke, dass\n"
+	.string "du live bei uns bist!\p"
+	.string "Du bist sicher enttäuscht von diesem\n"
+	.string "Ausgang. Möchtest du etwas sagen?\p"
+	.string "SCHÖNHEIT: Es ist herzzerreißend… Mein\n"
+	.string "{STR_VAR_2} und ich haben unser Bestes\l"
+	.string "gegeben…\p"
+	.string "Aber ich habe das Gefühl, alle\n"
+	.string "enttäuscht zu haben, die uns\l"
+	.string "unterstützt haben.\p"
+	.string "MODERATOR: Ich sage es nur ungern, aber\n"
+	.string "die Färbung des POKéMON lässt etwas zu\l"
+	.string "wünschen übrig.\p"
+	.string "SCHÖNHEIT: {STR_VAR_3}, es tut mir so\n"
+	.string "leid… Nächstes Mal mache ich es besser,\l"
+	.string "versprochen… …Schnief… Uäääääh!\p"
+	.string "Zuschauer: Seht ihr das? Das arme\n"
+	.string "Mädchen!\p"
+	.string "MODERATOR: Äh… Oh-oh…\p"
+	.string "Äh… Das war unsere Zeit für heute!\n"
+	.string "Danke fürs Einschalten!$"
+
+ContestLadyShow_Text_LostBadly_DE:
+	.string "MODERATOR: Entschuldigung! Danke, dass\n"
+	.string "du live bei uns bist!\p"
+	.string "Wie lief dein WETTBEWERBS-Auftritt?\p"
+	.string "SCHÖNHEIT: Nichts hat geklappt…\n"
+	.string "Irgendwie konnte mein {STR_VAR_2} gar\l"
+	.string "keine Beliebtheit gewinnen.\p"
+	.string "MODERATOR: Ich sage es nur ungern, aber\n"
+	.string "die Färbung des POKéMON lässt etwas zu\l"
+	.string "wünschen übrig.\p"
+	.string "SCHÖNHEIT: … … … … … … …Schnief…\n"
+	.string "Uäääääh!\p"
+	.string "Zuschauer: Seht ihr das? Das arme\n"
+	.string "Mädchen!\p"
+	.string "MODERATOR: Äh… Oh-oh…\p"
+	.string "Äh… Das war unsere Zeit für heute!\n"
+	.string "Danke fürs Einschalten!$"
+
+ContestLadyShow_Text_Won_DE:
+	.string "MODERATOR: Entschuldigung! Danke, dass\n"
+	.string "du live bei uns bist!\p"
+	.string "Darf ich zum Sieg gratulieren?\p"
+	.string "Was war der Schlüssel zum heutigen\n"
+	.string "atemberaubenden Sieg?\p"
+	.string "SCHÖNHEIT: Mein {STR_VAR_2} und ich\n"
+	.string "haben heute unser Bestes gegeben!\p"
+	.string "Aber ohne all die Hilfe vor dem\n"
+	.string "WETTBEWERB hätten wir es sicher nicht\l"
+	.string "geschafft!\p"
+	.string "MODERATOR: Gibt es jemand Besonderen,\n"
+	.string "mit dem du deine Freude teilen\l"
+	.string "möchtest? Live, bitte!\p"
+	.string "SCHÖNHEIT: Hey, du da draußen!\p"
+	.string "{STR_VAR_3}! Schaust du zu? Wir haben\n"
+	.string "es geschafft! Danke!$"
+
+ContestLiveUpdates_Text_BetterRound1_DE:
+	.string "Zuschauer: Was {STR_VAR_1} angeht, war\n"
+	.string "dieses {STR_VAR_2} herausragend.\p"
+	.string "Hoffentlich zeigt es nächstes Mal\n"
+	.string "bessere Darbietungen.$"
+
+ContestLiveUpdates_Text_BetterRound2_DE:
+	.string "Zuschauer: {STR_VAR_2} war in der\n"
+	.string "Vorrunde nicht gut, hat aber in der\l"
+	.string "Hauptrunde abgeräumt!\p"
+	.string "Was für ein wundersames Comeback von\n"
+	.string "{STR_VAR_2}. Juhu!$"
+
+ContestLiveUpdates_Text_EqualRounds_DE:
+	.string "Zuschauer: {STR_VAR_2} war in Vor- und\n"
+	.string "Hauptrunde gleichbleibend gut.\p"
+	.string "{STR_VAR_3} und {STR_VAR_2} sind kein\n"
+	.string "gewöhnliches Duo!$"
+
+ContestLiveUpdates_Text_ExcitingAppeal_DE:
+	.string "Zuschauer: Die Darbietung des\n"
+	.string "siegreichen {STR_VAR_2} hat mein Herz\l"
+	.string "zum Rasen gebracht!$"
+
+ContestLiveUpdates_Text_FailedToAppeal_DE:
+	.string "Es hat vor lauter Nervosität in der\n"
+	.string "Hauptrunde keine einzige Darbietung\l"
+	.string "zeigen können.\p"
+	.string "Nächstes Mal möchte ich von diesem\n"
+	.string "{STR_VAR_1} wenigstens eine Darbietung\l"
+	.string "sehen.$"
+
+ContestLiveUpdates_Text_GotNervous_DE:
+	.string "Zuschauer: Als {STR_VAR_2} nervös\n"
+	.string "wurde, musste ich einfach anfeuern.\p"
+	.string "Ich möchte {STR_VAR_2} sagen:\n"
+	.string "“Herzlichen Glückwunsch!”$"
+
+ContestLiveUpdates_Text_GotStartled_DE:
+	.string "Zuschauer: Als {STR_VAR_2} von der\n"
+	.string "Darbietung eines anderen POKéMON\l"
+	.string "erschreckt wurde, war ich den Tränen\l"
+	.string "nahe.\p"
+	.string "{STR_VAR_2}, du warst unerschütterlich!\n"
+	.string "Super!$"
+
+ContestLiveUpdates_Text_Intro_DE:
+	.string "“POKéMON-WETTBEWERB LIVE!”\p"
+	.string "MODERATOR: Danke fürs Einschalten!\p"
+	.string "Wir sind live vom gerade beendeten\n"
+	.string "{STR_VAR_1}.\p"
+	.string "Die Halle ist noch voller Publikum, das\n"
+	.string "nicht gehen will.\p"
+	.string "Zuschauer: {STR_VAR_2}!\p"
+	.string "Zuschauer: {STR_VAR_3}!\p"
+	.string "MODERATOR: Wie ihr gerade hört, hat\n"
+	.string "{STR_VAR_2} von {STR_VAR_3} den\l"
+	.string "WETTBEWERB gewonnen.\p"
+	.string "Zuschauer: {STR_VAR_2}! Du bist der\n"
+	.string "Beste!\p"
+	.string "Zuschauer: {STR_VAR_3}! Super gemacht!\p"
+	.string "MODERATOR: Hören wir, was die Fans über\n"
+	.string "diesen WETTBEWERB sagen.$"
+
+ContestLiveUpdates_Text_LastInBothRounds_DE:
+	.string "Es wurde in Vor- und Hauptrunde jeweils\n"
+	.string "Letzter.\p"
+	.string "Hoffentlich trainiert {STR_VAR_1}\n"
+	.string "dieses {STR_VAR_2} neu und tilgt die\l"
+	.string "Schmach dieses eindeutigen letzten\l"
+	.string "Platzes.$"
+
+ContestLiveUpdates_Text_LostAfterWinningRound1_DE:
+	.string "Nach dem ersten Platz in der Vorrunde\n"
+	.string "haben seine Darbietungen in der\l"
+	.string "Hauptrunde nicht gezündet.\p"
+	.string "Es erlitt eine demütigende Niederlage\n"
+	.string "nach Führung.\p"
+	.string "Bestimmt überlegt {STR_VAR_1} jetzt,\n"
+	.string "wie man wirkungsvollere Darbietungen\l"
+	.string "zeigt.$"
+
+ContestLiveUpdates_Text_LostBySmallMargin_DE:
+	.string "Es verlor nur knapp gegen {STR_VAR_2}\n"
+	.string "von {STR_VAR_1}.\p"
+	.string "So knapp vor dem Sieg zu scheitern,\n"
+	.string "muss herzzerreißend sein.\p"
+	.string "Es würde mich nicht wundern, wenn\n"
+	.string "{STR_VAR_3} darüber weinen würde.$"
+
+ContestLiveUpdates_Text_MoveWonderful_DE:
+	.string "Zuschauer: Oh… {STR_VAR_3} von\n"
+	.string "{STR_VAR_2}! {STR_VAR_3} von\l"
+	.string "{STR_VAR_2}! {STR_VAR_3} von\l"
+	.string "{STR_VAR_2}! Wie kann das nur so\l"
+	.string "wundervoll sein?$"
+
+ContestLiveUpdates_Text_NeverExciting_DE:
+	.string "Das Publikum wurde von seinen\n"
+	.string "Darbietungen in der Hauptrunde nie\l"
+	.string "begeistert.\p"
+	.string "Hoffentlich macht es sich weniger\n"
+	.string "Sorgen um andere POKéMON und richtet\l"
+	.string "seine Darbietungen mehr aufs Publikum\l"
+	.string "aus.$"
+
+ContestLiveUpdates_Text_NotExcitingEnough_DE:
+	.string "Es hat die Begeisterung des Publikums\n"
+	.string "nicht für eine passende Darbietung\l"
+	.string "genutzt.\p"
+	.string "Hoffentlich lernt {STR_VAR_1}, das\n"
+	.string "Publikum zu spüren und es nächstes Mal\l"
+	.string "zum Kochen zu bringen.$"
+
+ContestLiveUpdates_Text_Outro_DE:
+	.string "Ich möchte diese Sendung mit unserem\n"
+	.string "üblichen Gruß an die Sieger beenden.\p"
+	.string "Diesmal sind es {STR_VAR_1} und\n"
+	.string "{STR_VAR_2}!\p"
+	.string "MODERATOR: Sind alle bereit? Alle\n"
+	.string "zusammen!\p"
+	.string "Publikum: {STR_VAR_1}! {STR_VAR_2}!\n"
+	.string "Herzlichen Glückwunsch! Ihr habt den\l"
+	.string "WETTBEWERB gewonnen!$"
+
+ContestLiveUpdates_Text_RepeatedAppeals_DE:
+	.string "Es enttäuschte die JURY, indem es\n"
+	.string "dieselben Darbietungen wiederholte.\p"
+	.string "Das ist in jedem WETTBEWERB ein\n"
+	.string "unverzeihlicher Fehler, und das POKéMON\l"
+	.string "hat dafür bezahlt.\p"
+	.string "{STR_VAR_1} sollte sich für diese\n"
+	.string "traurige Vorstellung schämen.$"
+
+ContestLiveUpdates_Text_StartledFoes_DE:
+	.string "Zuschauer: Die Darbietung von\n"
+	.string "{STR_VAR_2} hat sogar mich erschreckt!\p"
+	.string "{STR_VAR_2}, du warst klasse!$"
+
+ContestLiveUpdates_Text_TalkAboutAnotherMon_DE:
+	.string "MODERATOR: Da habt ihr’s. Hier wimmelt\n"
+	.string "es von Fans von {STR_VAR_1}!\p"
+	.string "Ich sollte noch erwähnen, dass mir ein\n"
+	.string "anderes POKéMON aufgefallen ist:\l"
+	.string "{STR_VAR_3} von {STR_VAR_2}.\p"
+	.string "{STR_VAR_3} von {STR_VAR_2}…$"
+
+ContestLiveUpdates_Text_TookBreak_DE:
+	.string "Zuschauer: Selbst als {STR_VAR_2} bei\n"
+	.string "den Darbietungen eine Pause machte,\l"
+	.string "konnte ich die Augen nicht abwenden.\p"
+	.string "Ich bin von {STR_VAR_2} gefesselt.$"
+
+ContestLiveUpdates_Text_UsedCombo_DE:
+	.string "Zuschauer: Die Kombo-Darbietung von\n"
+	.string "{STR_VAR_2} war atemberaubend!\p"
+	.string "Sie hat mich bis ins Mark erschüttert!$"
+
+ContestLiveUpdates_Text_ValiantEffortButLost_DE:
+	.string "{STR_VAR_1} hat sich tapfer geschlagen,\n"
+	.string "aber…\p"
+	.string "Es war alles umsonst, am Ende stand der\n"
+	.string "letzte Platz.\p"
+	.string "{STR_VAR_1} sollte aus dieser\n"
+	.string "Niederlage lernen und das Wissen gut\l"
+	.string "nutzen.$"
+
+ContestLiveUpdates_Text_VeryBeautiful_DE:
+	.string "{STR_VAR_2}! Du bist das Schönste!$"
+
+ContestLiveUpdates_Text_VeryCool_DE:
+	.string "{STR_VAR_2}! Du bist der Inbegriff von\n"
+	.string "cool!$"
+
+ContestLiveUpdates_Text_VeryCute_DE:
+	.string "{STR_VAR_2}! Du bist einfach das\n"
+	.string "Süßeste!$"
+
+ContestLiveUpdates_Text_VeryExcitingAppeal_DE:
+	.string "Zuschauer: Die Darbietung des\n"
+	.string "siegreichen {STR_VAR_2} lässt mein Herz\l"
+	.string "immer noch rasen!$"
+
+ContestLiveUpdates_Text_VerySmart_DE:
+	.string "{STR_VAR_2}! Du bist das Klügste unter\n"
+	.string "den Klugen!$"
+
+ContestLiveUpdates_Text_VeryTough_DE:
+	.string "{STR_VAR_2}! Du bist das Stärkste unter\n"
+	.string "den Starken!$"
+
+ContestLiveUpdates_Text_WasBeautiful_DE:
+	.string "{STR_VAR_2}! Du warst wunderschön!$"
+
+ContestLiveUpdates_Text_WasCool_DE:
+	.string "{STR_VAR_2}! Du warst cool!$"
+
+ContestLiveUpdates_Text_WasCute_DE:
+	.string "{STR_VAR_2}! Du warst süß!$"
+
+ContestLiveUpdates_Text_WasSmart_DE:
+	.string "{STR_VAR_2}! Du warst klug!$"
+
+ContestLiveUpdates_Text_WasTough_DE:
+	.string "{STR_VAR_2}! Du warst stark!$"
+
+ContestLiveUpdates_Text_WonBothRounds_DE:
+	.string "Zuschauer: {STR_VAR_2} war in der Vor-\n"
+	.string "und in der Hauptrunde top!\p"
+	.string "Dieses {STR_VAR_2} wird weiter\n"
+	.string "gewinnen!$"
 
 DesertUnderpass_Text_FoundClawFossil_DE:
 	.string "{PLAYER} findet das KLAUENFOSSIL.$"
@@ -8037,6 +8824,177 @@ FortreeCity_Text_UsedDevonScopePokemonFled_DE:
 	.string "vollständig sichtbar!\p"
 	.string "Das erschrockene POKéMON flieht!$"
 
+GabbyAndTy_Text_CleverItemSkillsInterviewAgain_DE:
+	.string "Beim letzten Kampf hast du uns mit\n"
+	.string "deinem geschickten Item-Einsatz\l"
+	.string "erledigt.\p"
+	.string "Jedenfalls, was meinst du? Willst du\n"
+	.string "noch mal interviewt werden?$"
+
+GabbyAndTy_Text_DescribeYourFeelings_DE:
+	.string "Wirklich? Danke!\p"
+	.string "Okay, beschreib mir deine Gefühle zu\n"
+	.string "unserem Kampf, aber kurz und knackig.\l"
+	.string "Los!$"
+
+GabbyAndTy_Text_DontGiveUpKeepingEyeOut_DE:
+	.string "GABBY: Oh…\p"
+	.string "Okay, aber gib nicht auf! Wir halten\n"
+	.string "nach dir Ausschau!$"
+
+GabbyAndTy_Text_GabbyDefeat_DE:
+	.string "GABBY: Das war ein intensiver Kampf!\n"
+	.string "Hast du alles auf Kamera?$"
+
+GabbyAndTy_Text_GabbyDefeatFirstTime_DE:
+	.string "GABBY: Meine Augen haben nicht gelogen!\n"
+	.string "Ich habe einen erstaunlichen TRAINER\l"
+	.string "entdeckt!$"
+
+GabbyAndTy_Text_GabbyIntro_DE:
+	.string "GABBY: Oh! Du bist {PLAYER}! Hi!\n"
+	.string "Erinnerst du dich an uns vom letzten\l"
+	.string "Mal?\p"
+	.string "Zeigst du uns, wie viel stärker du\n"
+	.string "geworden bist? Okay, Interview läuft!$"
+
+GabbyAndTy_Text_GabbyNotEnoughMons_DE:
+	.string "GABBY: Gibt es irgendwo einen starken\n"
+	.string "TRAINER mit vielen POKéMON?$"
+
+GabbyAndTy_Text_GabbyPreFirstBattle_DE:
+	.string "GABBY: Oh! Ausgerechnet hier haben wir\n"
+	.string "einen stark aussehenden TRAINER\l"
+	.string "entdeckt!\p"
+	.string "Okay, Kamera läuft! Holen wir uns dieses\n"
+	.string "Interview.$"
+
+GabbyAndTy_Text_GiveUsAnInterviewThisTime_DE:
+	.string "GABBY: Wow, du bist ja was!\p"
+	.string "Du bist viel stärker geworden, wirklich\n"
+	.string "viel, seit unserem letzten Kampf.\p"
+	.string "Wir lagen richtig, als wir dich als heißen\n"
+	.string "TRAINER entdeckt haben.\p"
+	.string "Jedenfalls, was meinst du? Gibst du uns\n"
+	.string "diesmal ein Interview?$"
+
+GabbyAndTy_Text_InterviewAgain_DE:
+	.string "Jedenfalls, was meinst du? Willst du\n"
+	.string "noch mal interviewt werden?$"
+
+GabbyAndTy_Text_KeepingAnEyeOutForYou_DE:
+	.string "GABBY: Wir halten nach dir Ausschau!$"
+
+GabbyAndTy_Text_PerfectWellBeSeeingYou_DE:
+	.string "GABBY: Mmm, ja! Das ist das perfekte\n"
+	.string "Schlusswort!\p"
+	.string "Ich habe das Gefühl, daraus wird eine\n"
+	.string "tolle Sendung.\p"
+	.string "Vielleicht kommt das im Fernsehen, also\n"
+	.string "halt nach uns Ausschau!\p"
+	.string "Okay! Wir sehen uns!$"
+
+GabbyAndTy_Text_QuoteFromLastInterview_DE:
+	.string "GABBY: “{STR_VAR_1}!”\p"
+	.string "Weißt du noch? Das war dein Schlusswort\n"
+	.string "zum Kampf beim letzten Mal.\p"
+	.string "So etwas vergesse ich nie, niemals!$"
+
+GabbyAndTy_Text_TyDefeat_DE:
+	.string "TY: Jep, ich hab alles. Der ganze Kampf\n"
+	.string "ist auf Kamera.$"
+
+GabbyAndTy_Text_TyDefeatFirstTime_DE:
+	.string "TY: Jep, wir haben echt einen heißen\n"
+	.string "TRAINER entdeckt. Das ist ein\l"
+	.string "Riesenknüller für uns!$"
+
+GabbyAndTy_Text_TyIntro_DE:
+	.string "TY: Hey, guck mal! Dich kenne ich doch!\p"
+	.string "Diesen Kampf halte ich komplett mit\n"
+	.string "meiner Kamera fest!$"
+
+GabbyAndTy_Text_TyNotEnoughMons_DE:
+	.string "TY: Hast du nur dieses eine POKéMON und\n"
+	.string "sonst nichts?\p"
+	.string "Mit mehr POKéMON gäbe es bessere\n"
+	.string "Aufnahmen, aber…$"
+
+GabbyAndTy_Text_TyPostBattle_DE:
+	.string "TY: Du bist ein Naturtalent! Da habe ich\n"
+	.string "erstklassiges Material!$"
+
+GabbyAndTy_Text_TyPreFirstBattle_DE:
+	.string "TY: Hey, guck mal! Ausgerechnet hier ein\n"
+	.string "stark aussehender TRAINER! Kamera\l"
+	.string "läuft!$"
+
+GabbyAndTy_Text_WeLookedRespectableInterviewAgain_DE:
+	.string "Beim letzten Kampf haben wir uns ganz\n"
+	.string "achtbar geschlagen.\p"
+	.string "Jedenfalls, was meinst du? Willst du\n"
+	.string "noch mal interviewt werden?$"
+
+GabbyAndTy_Text_WhoAreYouInterview_DE:
+	.string "GABBY: Wahnsinn! Wahnsinn! Wer bist\n"
+	.string "du?!\p"
+	.string "Ich wusste, dass wir etwas Wildem auf\n"
+	.string "der Spur sind, als wir dich entdeckt\l"
+	.string "haben!\p"
+	.string "Oh, lass mich erklären. Wir reisen\n"
+	.string "überall herum und interviewen alle\l"
+	.string "möglichen TRAINER.\p"
+	.string "Hast du also ein bisschen Zeit für ein\n"
+	.string "Interview?$"
+
+GabbyAndTy_Text_YouStompedUsInterviewAgain_DE:
+	.string "Beim letzten Kampf hast du uns\n"
+	.string "plattgemacht, bevor wir uns wappnen\l"
+	.string "konnten…\p"
+	.string "Jedenfalls, was meinst du? Willst du\n"
+	.string "noch mal interviewt werden?$"
+
+GabbyAndTy_Text_YouThrewABallAtUsInterviewAgain_DE:
+	.string "Beim letzten Kampf hast du doch einen\n"
+	.string "POKéBALL nach uns geworfen, oder?\p"
+	.string "Wir waren geschockt! Also haben wir es\n"
+	.string "allen, wirklich allen erzählt!\p"
+	.string "Jedenfalls, was meinst du? Willst du\n"
+	.string "noch mal interviewt werden?$"
+
+GiddyText_IBoughtCrayonsWith120Colors_DE:
+	.string "Ich habe Buntstifte mit 120 Farben\n"
+	.string "gekauft! Ist das nicht toll?$"
+
+GiddyText_ISoWantToGoOnAVacation_DE:
+	.string "Ich will so gern in den Urlaub. Kennst du\n"
+	.string "zufällig einen schönen Ort?$"
+
+GiddyText_LyingBackInTheGreenGrass_DE:
+	.string "Im grünen Gras liegen… Oh, das ist so, so\n"
+	.string "schön!$"
+
+GiddyText_SecretBasesAreSoWonderful_DE:
+	.string "GEHEIMBASEN sind so wunderbar! Spürst\n"
+	.string "du nicht auch die Aufregung?$"
+
+GiddyText_WhatsTheBottomOfTheSeaLike_DE:
+	.string "Wie es wohl am Meeresgrund aussieht? Da\n"
+	.string "würde ich so gern einmal hin!$"
+
+GiddyText_WhenYouSeeTheSettingSunDoesIt_DE:
+	.string "Wenn du die untergehende Sonne siehst,\n"
+	.string "willst du dann auch nach Hause?$"
+
+GiddyText_WhenYouWriteOnASandyBeach_DE:
+	.string "Wenn man etwas in den Sand am Strand\n"
+	.string "schreibt, wird es weggespült. Das macht\l"
+	.string "mich traurig.$"
+
+GiddyText_WouldntItBeNiceIfWeCouldFloat_DE:
+	.string "Wäre es nicht schön, auf einer Wolke aus\n"
+	.string "Seifenblasen davonzuschweben?$"
+
 GraniteCave_1F_Text_ExplainFlash_DE:
 	.string "Bring einem POKéMON die VM BLITZ bei\n"
 	.string "und setze sie ein.\p"
@@ -8878,6 +9836,12 @@ LilycoveCity_ContestLobby_Text_CounterOnlyFor4PlayerContests_DE:
 	.string "Diese Anmeldung ist nur für\n"
 	.string "POKéMON-WETTBEWERBE mit 4 Spielern.$"
 
+LilycoveCity_ContestLobby_Text_DescribeContest_DE:
+	.string "Oh, wirklich? Danke.\p"
+	.string "Wie würdest du den WETTBEWERB, an dem\n"
+	.string "du gerade teilgenommen hast, kurz\l"
+	.string "beschreiben?$"
+
 LilycoveCity_ContestLobby_Text_EggCannotTakePart_DE:
 	.string "Tut mir leid, aber ein EI kann nicht an\n"
 	.string "einem POKéMON-WETTBEWERB teilnehmen.$"
@@ -9024,6 +9988,15 @@ LilycoveCity_ContestLobby_Text_IllTakePaintingToMuseum_DE:
 	.string "Sieh bitte nach, ob sie es angenommen\n"
 	.string "haben. Danke!$"
 
+LilycoveCity_ContestLobby_Text_InterviewRequest_DE:
+	.string "Oh, hallo! Du hast an einem\n"
+	.string "POKéMON-WETTBEWERB teilgenommen,\l"
+	.string "oder? Das sieht man deinem POKéMON an.\p"
+	.string "Ich bin Reporterin. Ich arbeite an einem\n"
+	.string "Bericht über POKéMON-WETTBEWERBE.\p"
+	.string "Wärst du bereit, ein paar Fragen zu\n"
+	.string "beantworten?$"
+
 LilycoveCity_ContestLobby_Text_LadyGaveMePokeblockCase_DE:
 	.string "Juhuu!\p"
 	.string "Die Dame am Empfang hat mir eine Dose\n"
@@ -9041,6 +10014,10 @@ LilycoveCity_ContestLobby_Text_LinkContestReception_DE:
 	.string "Du kannst zusammen mit einem oder\n"
 	.string "mehreren Freunden an WETTBEWERBEN\l"
 	.string "teilnehmen.$"
+
+LilycoveCity_ContestLobby_Text_LookingForwardToNextContest_DE:
+	.string "Ich freue mich schon auf deinen\n"
+	.string "nächsten POKéMON-WETTBEWERB.$"
 
 LilycoveCity_ContestLobby_Text_MadePokeblocksWithFamily_DE:
 	.string "Ich habe mit Mama, Papa und meiner\n"
@@ -9116,6 +10093,11 @@ LilycoveCity_ContestLobby_Text_PleaseDecideLinkLeader_DE:
 	.string "Die anderen Spieler wählen dann\n"
 	.string "“GRUPPE BEITRETEN”.$"
 
+LilycoveCity_ContestLobby_Text_PleaseDoShareStoryWithMe_DE:
+	.string "Oh, schade…\p"
+	.string "Na ja, wenn du eine gute Geschichte\n"
+	.string "erlebst, erzähl sie mir bitte.$"
+
 LilycoveCity_ContestLobby_Text_PleaseWaitBButtonCancel_DE:
 	.string "Bitte warten. … … B-Knopf: Abbrechen$"
 
@@ -9165,6 +10147,18 @@ LilycoveCity_ContestLobby_Text_TakeMementoOfPainting_DE:
 	.string "POKéMON gemalt habe, nimm bitte das\l"
 	.string "hier.$"
 
+LilycoveCity_ContestLobby_Text_ThatsAllForInterview_DE:
+	.string "Verstehe!\p"
+	.string "So stellst du dir also “{STR_VAR_2}”\n"
+	.string "vor.\p"
+	.string "Danke! Du hast mir gute Ideen gegeben.\p"
+	.string "Jetzt kann ich bestimmt einen guten\n"
+	.string "Bericht über POKéMON-WETTBEWERBE\l"
+	.string "schreiben.\p"
+	.string "Vielleicht, ganz vielleicht, kommt\n"
+	.string "dieser Bericht sogar ins Fernsehen.\l"
+	.string "Freu dich darauf!$"
+
 LilycoveCity_ContestLobby_Text_ToughContestIsExtreme_DE:
 	.string "Der STÄRKE-WETTBEWERB ist voll extrem,\n"
 	.string "Mann!\p"
@@ -9181,6 +10175,15 @@ LilycoveCity_ContestLobby_Text_TransmissionErrorTryAgain_DE:
 
 LilycoveCity_ContestLobby_Text_Transmitting_DE:
 	.string "Übertragung läuft…$"
+
+LilycoveCity_ContestLobby_Text_WhatImageWhenYouHearX_DE:
+	.string "Ah, verstehe. Ein sehr\n"
+	.string "aufschlussreicher Kommentar.\p"
+	.string "Da bekommt man ein gutes Gefühl dafür,\n"
+	.string "wie der WETTBEWERB war.\p"
+	.string "Ich habe noch eine letzte Frage.\p"
+	.string "Was stellst du dir vor, wenn du das Wort\n"
+	.string "“{STR_VAR_2}” hörst?$"
 
 LilycoveCity_ContestLobby_Text_WhichContestMode_DE:
 	.string "In welchem WETTBEWERBS-MODUS\n"
@@ -10227,6 +11230,11 @@ LilycoveCity_PokemonCenter_1F_Text_YourBagIsFilledUp_DE:
 LilycoveCity_PokemonCenter_1F_Text_YoureGoingToQuit_DE:
 	.string "Ooch! Du willst aufhören?$"
 
+LilycoveCity_PokemonTrainerFanClub_HopeYouCatchTVSpecial_DE:
+	.string "Bald kommt eine TV-Sondersendung über\n"
+	.string "{STR_VAR_1}.\p"
+	.string "Hoffentlich siehst du sie!$"
+
 LilycoveCity_PokemonTrainerFanClub_Text_AlwaysCheerForYou_DE:
 	.string "Ich feuere dich immer an, {PLAYER}!\n"
 	.string "Immer, immer!\p"
@@ -10245,6 +11253,10 @@ LilycoveCity_PokemonTrainerFanClub_Text_BrawlyNoImYourFan_DE:
 LilycoveCity_PokemonTrainerFanClub_Text_EveryoneThinksTrainerIsCool_DE:
 	.string "{STR_VAR_1} ist echt cool…\p"
 	.string "Das finden doch alle, oder, oder?$"
+
+LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer_DE:
+	.string "Hast du {STR_VAR_1} etwa völlig\n"
+	.string "vergessen?$"
 
 LilycoveCity_PokemonTrainerFanClub_Text_HaventRealizedPotential_DE:
 	.string "Ja, ich sehe Stärke in deinen Augen.\p"
@@ -10274,6 +11286,10 @@ LilycoveCity_PokemonTrainerFanClub_Text_HearingAboutToughNewTrainer_DE:
 	.string "besiegen.\p"
 	.string "Weißt du etwas über diesen neuen\n"
 	.string "TRAINER?$"
+
+LilycoveCity_PokemonTrainerFanClub_Text_HowStrongRateTrainer_DE:
+	.string "Wie stark würdest du {STR_VAR_1} auf\n"
+	.string "einer Skala bis hundert einschätzen?$"
 
 LilycoveCity_PokemonTrainerFanClub_Text_ICantHelpLikingBrawly_DE:
 	.string "Ich kann nicht anders, ich mag einfach\n"
@@ -10351,6 +11367,16 @@ LilycoveCity_PokemonTrainerFanClub_Text_OthersDontKnowYoureTheBest_DE:
 	.string "Stimmt doch, {PLAYER}? Zeig ihnen, was in\n"
 	.string "dir steckt!$"
 
+LilycoveCity_PokemonTrainerFanClub_Text_ThankYouIllShareThisInfo_DE:
+	.string "Verstehe, verstehe.\p"
+	.string "Danke! Das ist sehr nützlich zu wissen.\p"
+	.string "Ich teile diese Information mit anderen\n"
+	.string "Fans von {STR_VAR_1} und bespreche sie.$"
+
+LilycoveCity_PokemonTrainerFanClub_Text_ThatsWhatYouThink_DE:
+	.string "Verstehe, verstehe. Das denkst du also\n"
+	.string "über diesen TRAINER.$"
+
 LilycoveCity_PokemonTrainerFanClub_Text_ThinkTrainerIsNumberOne_DE:
 	.string "Du bist ein ziemlich guter TRAINER,\n"
 	.string "finde ich.\p"
@@ -10403,6 +11429,15 @@ LilycoveCity_PokemonTrainerFanClub_Text_WeDiscussStrongestTrainers_DE:
 	.string "Wenn du berühmt wirst, werden wir\n"
 	.string "vielleicht sogar deine Fans!$"
 
+LilycoveCity_PokemonTrainerFanClub_Text_WhatsYourOpinionOfTrainer_DE:
+	.string "Hallo!\p"
+	.string "Ich bin ein großer Fan von {STR_VAR_1}.\n"
+	.string "Was hältst du von {STR_VAR_1}?$"
+
+LilycoveCity_PokemonTrainerFanClub_Text_WhatsYourOpinionOfTrainer2_DE:
+	.string "Ich bin ein großer Fan von {STR_VAR_1}.\n"
+	.string "Was hältst du von {STR_VAR_1}?$"
+
 LilycoveCity_PokemonTrainerFanClub_Text_WishThereWasTrainerLikeThat_DE:
 	.string "Mein Lieblings-TRAINER ist…\p"
 	.string "Cool…\p"
@@ -10434,6 +11469,11 @@ LilycoveCity_PokemonTrainerFanClub_Text_YouChangedMyMind_DE:
 LilycoveCity_PokemonTrainerFanClub_Text_YouImpressive_DE:
 	.string "Du…\p"
 	.string "Beeindruckend!$"
+
+LilycoveCity_PokemonTrainerFanClub_Text_YouShouldMeetTrainer_DE:
+	.string "Oh, verstehe! Du solltest {STR_VAR_1}\n"
+	.string "mal treffen. Dann wirst du bestimmt\l"
+	.string "auch ein Fan!$"
 
 LilycoveCity_PokemonTrainerFanClub_Text_YourFatherNeverGaveUpSoKeepOnBattling_DE:
 	.string "Auch wenn es düster aussah, hat dein\n"
@@ -14273,11 +15313,259 @@ MauvilleCity_Mart_Text_ItemsToTemporarilyElevateStats_DE:
 	.string "X-VERTEIDIGUNG…\p"
 	.string "Ich glaube, es gibt noch weitere davon.$"
 
+MauvilleCity_PokemonCenter_1F_Text_AlsoIWasThinking_DE:
+	.string "Außerdem habe ich mir gedacht…$"
+
+MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesAction_DE:
+	.string "DUELLTURM herausgefordert$"
+
+MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal den\n"
+	.string "DUELLTURM herausgefordert!\p"
+	.string "{STR_VAR_3} strebt im DUELLTURM nach\n"
+	.string "Höchstleistungen!$"
+
+MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesTitle_DE:
+	.string "Der DUELLTURM-Herausforderer$"
+
+MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedAction_DE:
+	.string "BEEREN gepflanzt$"
+
+MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal\n"
+	.string "BEEREN gepflanzt!\p"
+	.string "{STR_VAR_3} ist ein legendärer\n"
+	.string "BEEREN-Liebhaber!$"
+
+MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedTitle_DE:
+	.string "Der BEEREN-Gärtner$"
+
+MauvilleCity_PokemonCenter_1F_Text_BikeTradesAction_DE:
+	.string "RÄDER getauscht$"
+
+MauvilleCity_PokemonCenter_1F_Text_BikeTradesStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal das\n"
+	.string "RAD getauscht!\p"
+	.string "{STR_VAR_3} muss RÄDER innig und\n"
+	.string "leidenschaftlich lieben!$"
+
+MauvilleCity_PokemonCenter_1F_Text_BikeTradesTitle_DE:
+	.string "Der RAD-Liebhaber$"
+
+MauvilleCity_PokemonCenter_1F_Text_CantTradeThatOne_DE:
+	.string "Hoppla! Sorry! Das ist ein echt seltener\n"
+	.string "Deko-Artikel. Den kann ich nicht\l"
+	.string "hergeben!\p"
+	.string "Darf es vielleicht etwas anderes sein?$"
+
+MauvilleCity_PokemonCenter_1F_Text_CheckedClockAction_DE:
+	.string "Auf die Uhr geschaut$"
+
+MauvilleCity_PokemonCenter_1F_Text_CheckedClockStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal auf\n"
+	.string "die Uhr geschaut!\p"
+	.string "{STR_VAR_3} ist wohl ein pünktlicher\n"
+	.string "TRAINER mit Zeitgefühl.$"
+
+MauvilleCity_PokemonCenter_1F_Text_CheckedClockTitle_DE:
+	.string "Der Pünktliche$"
+
+MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexAction_DE:
+	.string "POKéDEX angesehen$"
+
+MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal in\n"
+	.string "den POKéDEX geschaut!\p"
+	.string "{STR_VAR_3} studiert wohl gern POKéMON\n"
+	.string "im POKéDEX!$"
+
+MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexTitle_DE:
+	.string "Der POKéDEX-Leser$"
+
+MauvilleCity_PokemonCenter_1F_Text_CouldThereBeOtherLegends_DE:
+	.string "Da frage ich mich, ob es noch andere\n"
+	.string "TRAINER mit noch beeindruckenderen\l"
+	.string "Legenden gibt, die entdeckt werden\l"
+	.string "wollen?$"
+
+MauvilleCity_PokemonCenter_1F_Text_EggsHatchedAction_DE:
+	.string "EIER ausgebrütet$"
+
+MauvilleCity_PokemonCenter_1F_Text_EggsHatchedStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Aus den EIERN dieses TRAINERS sind\n"
+	.string "{STR_VAR_1} POKéMON geschlüpft!\p"
+	.string "{STR_VAR_3} ist ein legendärer\n"
+	.string "EI-Wärmer!$"
+
+MauvilleCity_PokemonCenter_1F_Text_EggsHatchedTitle_DE:
+	.string "Der EI-Wärmer$"
+
+MauvilleCity_PokemonCenter_1F_Text_EnteredContestsAction_DE:
+	.string "An WETTBEWERBEN teilgenommen$"
+
+MauvilleCity_PokemonCenter_1F_Text_EnteredContestsStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal an\n"
+	.string "WETTBEWERBEN teilgenommen!\p"
+	.string "{STR_VAR_3} führt anderen wohl für sein\n"
+	.string "Leben gern POKéMON vor!$"
+
+MauvilleCity_PokemonCenter_1F_Text_EnteredContestsTitle_DE:
+	.string "Der WETTBEWERBS-Fan$"
+
+MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtAction_DE:
+	.string "POKéMON mit der ANGEL gefangen$"
+
+MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat beim Angeln\n"
+	.string "{STR_VAR_1} POKéMON gefangen!\p"
+	.string "{STR_VAR_3} ist ein legendärer\n"
+	.string "Angelexperte!$"
+
+MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtTitle_DE:
+	.string "Der Angler$"
+
+MauvilleCity_PokemonCenter_1F_Text_HaveYouAnyLegendaryTales_DE:
+	.string "Bist du ein TRAINER?\p"
+	.string "Dann sag mir, hast du Geschichten, die\n"
+	.string "auch nur annähernd legendär sind?$"
+
+MauvilleCity_PokemonCenter_1F_Text_HaveYouHeardOfWord_DE:
+	.string "Hey, hast du schon von “{STR_VAR_1}”\n"
+	.string "gehört?\p"
+	.string "Was das heißt? Na ja… Frag deinen Papa\n"
+	.string "oder deine Mama, okay?$"
+
+MauvilleCity_PokemonCenter_1F_Text_HearAnotherLegendaryTale_DE:
+	.string "Übrigens… Möchtest du noch eine\n"
+	.string "legendäre Geschichte hören?$"
+
+MauvilleCity_PokemonCenter_1F_Text_HearMyStory_DE:
+	.string "Ich bin GIDDY! Ich habe eine funkelnde\n"
+	.string "Geschichte für dich!\p"
+	.string "Möchtest du meine Geschichte hören?$"
+
+MauvilleCity_PokemonCenter_1F_Text_HotSpringsAction_DE:
+	.string "In heißen Quellen gebadet$"
+
+MauvilleCity_PokemonCenter_1F_Text_HotSpringsStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal in\n"
+	.string "heißen Quellen gebadet!\p"
+	.string "{STR_VAR_3} hat bestimmt babyzarte\n"
+	.string "Haut!$"
+
+MauvilleCity_PokemonCenter_1F_Text_HotSpringsTitle_DE:
+	.string "Der Thermalbad-Fan$"
+
+MauvilleCity_PokemonCenter_1F_Text_IAlreadyTaughtYou_DE:
+	.string "Aber hey, ich habe dir schon gezeigt,\n"
+	.string "was angesagt ist.\p"
+	.string "Ich will die frohe Kunde auch anderen\n"
+	.string "Leuten bringen.$"
+
+MauvilleCity_PokemonCenter_1F_Text_IKnowNoTales_DE:
+	.string "Aber ich kenne keine legendären\n"
+	.string "TRAINER. Deshalb kenne ich auch keine\l"
+	.string "Geschichten.\p"
+	.string "Wo findet man bloß einen TRAINER, der\n"
+	.string "einer legendären Geschichte würdig\l"
+	.string "ist?$"
+
+MauvilleCity_PokemonCenter_1F_Text_IWishMorePeopleWereInterested_DE:
+	.string "Ich wünschte, mehr Leute würden meinen\n"
+	.string "epischen Geschichten über legendäre\l"
+	.string "TRAINER lauschen.$"
+
+MauvilleCity_PokemonCenter_1F_Text_IllSingThisSongForAWhile_DE:
+	.string "Okay! Dann bleibt es so. Ich singe\n"
+	.string "dieses Lied eine Weile.$"
+
+MauvilleCity_PokemonCenter_1F_Text_InterviewsAction_DE:
+	.string "Interviews gegeben$"
+
+MauvilleCity_PokemonCenter_1F_Text_InterviewsStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER wurde {STR_VAR_1}-mal\n"
+	.string "interviewt!\p"
+	.string "{STR_VAR_3} muss ein TRAINER sein, der\n"
+	.string "viel Aufmerksamkeit erregt!$"
+
+MauvilleCity_PokemonCenter_1F_Text_InterviewsTitle_DE:
+	.string "Der Interviewte$"
+
+MauvilleCity_PokemonCenter_1F_Text_IveGotNothingNewToTeach_DE:
+	.string "Aber hey, du weißt schon viel darüber,\n"
+	.string "was gerade angesagt ist.\p"
+	.string "Ich habe dir nichts Neues beizubringen!$"
+
+MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedAction_DE:
+	.string "Von Kanten gesprungen$"
+
+MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER ist {STR_VAR_1}-mal von\n"
+	.string "Kanten gesprungen!\p"
+	.string "Wenn es eine Kante zum Springen gibt,\n"
+	.string "kann {STR_VAR_3} nicht widerstehen!$"
+
+MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedTitle_DE:
+	.string "Der Kantenspringer$"
+
+MauvilleCity_PokemonCenter_1F_Text_LetMeSingItForYou_DE:
+	.string "Vielen Dank! Ich singe es dir vor.$"
+
+MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksAction_DE:
+	.string "{POKEBLOCK} hergestellt$"
+
+MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal {POKEBLOCK}\n"
+	.string "hergestellt!\p"
+	.string "Niemand bedient einen BEERENMIXER\n"
+	.string "besser als {STR_VAR_3}!$"
+
+MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksTitle_DE:
+	.string "Der Mix-Liebhaber$"
+
 MauvilleCity_PokemonCenter_1F_Text_ManOverThereSaysWeirdThings_DE:
 	.string "Der Mann dort drüben sagt komische\n"
 	.string "Sachen!\p"
 	.string "Er ist auf seltsame Art witzig. Den\n"
 	.string "vergesse ich bestimmt nicht!$"
+
+MauvilleCity_PokemonCenter_1F_Text_MovedBasesAction_DE:
+	.string "GEHEIMBASIS verlegt$"
+
+MauvilleCity_PokemonCenter_1F_Text_MovedBasesStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal die\n"
+	.string "GEHEIMBASIS verlegt!\p"
+	.string "{STR_VAR_3} zieht wohl für sein Leben\n"
+	.string "gern um!$"
+
+MauvilleCity_PokemonCenter_1F_Text_MovedBasesTitle_DE:
+	.string "Der Umzugsfreund$"
 
 MauvilleCity_PokemonCenter_1F_Text_MyDataUpdatedFromRecordCorner_DE:
 	.string "Als ich die REKORDECKE benutzt habe,\n"
@@ -14286,11 +15574,437 @@ MauvilleCity_PokemonCenter_1F_Text_MyDataUpdatedFromRecordCorner_DE:
 	.string "Jetzt sind meine Daten genau wie die\n"
 	.string "meines Freundes!$"
 
+MauvilleCity_PokemonCenter_1F_Text_NotWorthyOfLegend_DE:
+	.string "Hmm… Das stellt mich nicht zufrieden…\p"
+	.string "Bring mir doch bitte Neuigkeiten, die es\n"
+	.string "wert sind, Legende genannt zu werden.$"
+
+MauvilleCity_PokemonCenter_1F_Text_OnceBelongedToPlayerDoYouWantIt_DE:
+	.string "Dieser Deko-Artikel gehörte einmal\n"
+	.string "{STR_VAR_1}.\p"
+	.string "Willst du ihn haben?$"
+
+MauvilleCity_PokemonCenter_1F_Text_PickADecorItem_DE:
+	.string "Wenn du einen meiner Deko-Artikel\n"
+	.string "haben willst, sag Bescheid.$"
+
+MauvilleCity_PokemonCenter_1F_Text_PickTheDecorToTrade_DE:
+	.string "Okay, such dir den Deko-Artikel aus, den\n"
+	.string "du mir gibst.$"
+
+MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtAction_DE:
+	.string "POKéMON gefangen$"
+
+MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1} POKéMON\n"
+	.string "gefangen!\p"
+	.string "{STR_VAR_3} ist ein legendärer Fänger\n"
+	.string "wilder POKéMON!$"
+
+MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtTitle_DE:
+	.string "Der POKéMON-Fänger$"
+
+MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedAction_DE:
+	.string "POKéMON entwickelt$"
+
+MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1} POKéMON\n"
+	.string "entwickelt!\p"
+	.string "{STR_VAR_3} ist der ultimative\n"
+	.string "POKéMON-Entwickler!$"
+
+MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedTitle_DE:
+	.string "Der Entwickler$"
+
+MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsAction_DE:
+	.string "BÄNDER erhalten$"
+
+MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal\n"
+	.string "BÄNDER erhalten!\p"
+	.string "{STR_VAR_3} sammelt wohl\n"
+	.string "leidenschaftlich gern BÄNDER!$"
+
+MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsTitle_DE:
+	.string "Der BAND-Sammler$"
+
 MauvilleCity_PokemonCenter_1F_Text_RecordCornerSoundsFun_DE:
 	.string "Oben im POKéMON-CENTER hat eine\n"
 	.string "REKORDECKE eröffnet.\p"
 	.string "Ich weiß nicht genau, was das ist, aber\n"
 	.string "es klingt lustig. Ich sehe es mir mal an!$"
+
+MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeAction_DE:
+	.string "POKéMON zu Hause ausgeruht$"
+
+MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal\n"
+	.string "POKéMON zu Hause geheilt!\p"
+	.string "Einen größeren Stubenhocker als\n"
+	.string "{STR_VAR_3} gibt es nicht!$"
+
+MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeTitle_DE:
+	.string "Der Stubenhocker$"
+
+MauvilleCity_PokemonCenter_1F_Text_RodeCableCarAction_DE:
+	.string "SEILBAHN gefahren$"
+
+MauvilleCity_PokemonCenter_1F_Text_RodeCableCarStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER ist {STR_VAR_1}-mal\n"
+	.string "SEILBAHN gefahren!\p"
+	.string "{STR_VAR_3} ist wohl ein viel\n"
+	.string "beschäftigter TRAINER, der ständig\l"
+	.string "rauf und runter muss!$"
+
+MauvilleCity_PokemonCenter_1F_Text_RodeCableCarTitle_DE:
+	.string "Der SEILBAHN-Fan$"
+
+MauvilleCity_PokemonCenter_1F_Text_RouletteWinsAction_DE:
+	.string "ROULETTE-Siege in Folge$"
+
+MauvilleCity_PokemonCenter_1F_Text_RouletteWinsStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal in\n"
+	.string "Folge beim ROULETTE gewonnen.\p"
+	.string "{STR_VAR_3} hatte Glück, wenn die Kugel\n"
+	.string "beim ROULETTE sprang!$"
+
+MauvilleCity_PokemonCenter_1F_Text_RouletteWinsTitle_DE:
+	.string "Der ROULETTE-Champ$"
+
+MauvilleCity_PokemonCenter_1F_Text_SafariGamesAction_DE:
+	.string "SAFARI-ZONE besucht$"
+
+MauvilleCity_PokemonCenter_1F_Text_SafariGamesStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER war {STR_VAR_1}-mal in\n"
+	.string "der SAFARI-ZONE!\p"
+	.string "In der SAFARI-ZONE kommt bei\n"
+	.string "{STR_VAR_3} wohl die wilde Seite zum\l"
+	.string "Vorschein!$"
+
+MauvilleCity_PokemonCenter_1F_Text_SafariGamesTitle_DE:
+	.string "Der SAFARI-Fan$"
+
+MauvilleCity_PokemonCenter_1F_Text_SavedGameAction_DE:
+	.string "Spiel gespeichert$"
+
+MauvilleCity_PokemonCenter_1F_Text_SavedGameStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal das\n"
+	.string "Spiel gespeichert!\p"
+	.string "Einen vorsichtigeren TRAINER als\n"
+	.string "{STR_VAR_3} findet man nirgends!$"
+
+MauvilleCity_PokemonCenter_1F_Text_SavedGameTitle_DE:
+	.string "Der Speicherfreund$"
+
+MauvilleCity_PokemonCenter_1F_Text_SendDecorToYourPC_DE:
+	.string "Dann tauschen wir! Ich schicke meinen\n"
+	.string "Deko-Artikel an deinen PC.$"
+
+MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsAction_DE:
+	.string "Jackpot an den AUTOMATEN$"
+
+MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal den\n"
+	.string "Jackpot an den AUTOMATEN geknackt.\p"
+	.string "{STR_VAR_3} hatte an den AUTOMATEN\n"
+	.string "Glück!$"
+
+MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsTitle_DE:
+	.string "Der AUTOMATEN-Champ$"
+
+MauvilleCity_PokemonCenter_1F_Text_SoWellTradeTheseDecor_DE:
+	.string "Okay, wir tauschen also mein\n"
+	.string "{STR_VAR_3} gegen dein {STR_VAR_2}?$"
+
+MauvilleCity_PokemonCenter_1F_Text_TVWatchedAction_DE:
+	.string "Ferngesehen$"
+
+MauvilleCity_PokemonCenter_1F_Text_TVWatchedStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal\n"
+	.string "ferngesehen!\p"
+	.string "{STR_VAR_3} sieht wohl für sein Leben\n"
+	.string "gern fern!$"
+
+MauvilleCity_PokemonCenter_1F_Text_TVWatchedTitle_DE:
+	.string "Der TV-Fan$"
+
+MauvilleCity_PokemonCenter_1F_Text_TeachWhatsHipAndHappening_DE:
+	.string "Hey, yo! Man nennt mich den HIPSTER.\n"
+	.string "Ich zeige dir, was gerade angesagt ist.$"
+
+MauvilleCity_PokemonCenter_1F_Text_ThatDecorIsInUse_DE:
+	.string "Dieser Deko-Artikel wird gerade\n"
+	.string "benutzt. Den kannst du nicht tauschen.$"
+
+MauvilleCity_PokemonCenter_1F_Text_ThatHowYouWantedSongToGo_DE:
+	.string "Hast du dir dein Lied so vorgestellt?$"
+
+MauvilleCity_PokemonCenter_1F_Text_TimesRainedAction_DE:
+	.string "Nass geregnet$"
+
+MauvilleCity_PokemonCenter_1F_Text_TimesRainedStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER wurde {STR_VAR_1}-mal\n"
+	.string "vom Regen durchnässt!\p"
+	.string "Das Charisma von {STR_VAR_3} zieht wohl\n"
+	.string "sogar den Regen an!$"
+
+MauvilleCity_PokemonCenter_1F_Text_TimesRainedTitle_DE:
+	.string "Der Regenmagnet$"
+
+MauvilleCity_PokemonCenter_1F_Text_TimesShoppedAction_DE:
+	.string "Eingekauft$"
+
+MauvilleCity_PokemonCenter_1F_Text_TimesShoppedStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal in\n"
+	.string "Läden eingekauft!\p"
+	.string "{STR_VAR_3} ist wohl zum Einkaufen\n"
+	.string "geboren.$"
+
+MauvilleCity_PokemonCenter_1F_Text_TimesShoppedTitle_DE:
+	.string "Der Shopping-Fan$"
+
+MauvilleCity_PokemonCenter_1F_Text_TraderFeelingTheBlues_DE:
+	.string "Oh… Jetzt bin ich ganz betrübt…$"
+
+MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesAction_DE:
+	.string "Gekämpft$"
+
+MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal\n"
+	.string "gekämpft!\p"
+	.string "{STR_VAR_3} kann einfach keine\n"
+	.string "Gelegenheit zum Kampf ausschlagen!$"
+
+MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesTitle_DE:
+	.string "Der Kampflustige$"
+
+MauvilleCity_PokemonCenter_1F_Text_TrendsStartedAction_DE:
+	.string "Trends gestartet$"
+
+MauvilleCity_PokemonCenter_1F_Text_TrendsStartedStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal\n"
+	.string "einen neuen Trend gestartet!\p"
+	.string "{STR_VAR_3} setzt Trends für ganz\n"
+	.string "HOENN!$"
+
+MauvilleCity_PokemonCenter_1F_Text_TrendsStartedTitle_DE:
+	.string "Der Trendsetter$"
+
+MauvilleCity_PokemonCenter_1F_Text_UsedCutAction_DE:
+	.string "ZERSCHNEIDER eingesetzt$"
+
+MauvilleCity_PokemonCenter_1F_Text_UsedCutStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal\n"
+	.string "ZERSCHNEIDER eingesetzt!\p"
+	.string "{STR_VAR_3} muss das Zerschneiden\n"
+	.string "einfach lieben!$"
+
+MauvilleCity_PokemonCenter_1F_Text_UsedCutTitle_DE:
+	.string "Der ZERSCHNEIDER-Fan$"
+
+MauvilleCity_PokemonCenter_1F_Text_UsedDaycareAction_DE:
+	.string "POKéMON in der PENSION gelassen$"
+
+MauvilleCity_PokemonCenter_1F_Text_UsedDaycareStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal\n"
+	.string "POKéMON in der PENSION abgegeben!\p"
+	.string "{STR_VAR_3} zieht POKéMON wohl mit\n"
+	.string "vollem Einsatz auf!$"
+
+MauvilleCity_PokemonCenter_1F_Text_UsedDaycareTitle_DE:
+	.string "Der PENSIONS-Kunde$"
+
+MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderAction_DE:
+	.string "DETEKTOR benutzt$"
+
+MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal\n"
+	.string "einen DETEKTOR benutzt!\p"
+	.string "{STR_VAR_3} durchkämmt wohl gern den\n"
+	.string "Boden nach versteckten Items!$"
+
+MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderTitle_DE:
+	.string "Der Item-Sucher$"
+
+MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterAction_DE:
+	.string "POKéMON-CENTER besucht$"
+
+MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal\n"
+	.string "POKéMON in POKéMON-CENTERN heilen\l"
+	.string "lassen!\p"
+	.string "Niemand liebt POKéMON-CENTER mehr als\n"
+	.string "{STR_VAR_3}!$"
+
+MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterTitle_DE:
+	.string "Der CENTER-Stammgast$"
+
+MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashAction_DE:
+	.string "Felsen zertrümmert$"
+
+MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal\n"
+	.string "ZERTRÜMMERER eingesetzt!\p"
+	.string "{STR_VAR_3} kann einfach keinen Stein\n"
+	.string "heil lassen!$"
+
+MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashTitle_DE:
+	.string "Der Felszertrümmerer$"
+
+MauvilleCity_PokemonCenter_1F_Text_UsedSplashAction_DE:
+	.string "PLATSCHER eingesetzt$"
+
+MauvilleCity_PokemonCenter_1F_Text_UsedSplashStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal\n"
+	.string "PLATSCHER eingesetzt!\p"
+	.string "{STR_VAR_3} muss das Herumplatschen\n"
+	.string "lieben!$"
+
+MauvilleCity_PokemonCenter_1F_Text_UsedSplashTitle_DE:
+	.string "Der PLATSCHER-Fan$"
+
+MauvilleCity_PokemonCenter_1F_Text_UsedStruggleAction_DE:
+	.string "Auf VERZWEIFLER zurückgegriffen$"
+
+MauvilleCity_PokemonCenter_1F_Text_UsedStruggleStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER musste sich\n"
+	.string "{STR_VAR_1}-mal auf VERZWEIFLER\l"
+	.string "verlassen!\p"
+	.string "{STR_VAR_3} ist ein zäher TRAINER, der\n"
+	.string "nie vor Widrigkeiten kapituliert!$"
+
+MauvilleCity_PokemonCenter_1F_Text_UsedStruggleTitle_DE:
+	.string "Der Unermüdliche$"
+
+MauvilleCity_PokemonCenter_1F_Text_WantToTradeDecor_DE:
+	.string "Hi, ich bin der HÄNDLER. Willst du mit mir\n"
+	.string "Deko-Artikel tauschen?$"
+
+MauvilleCity_PokemonCenter_1F_Text_WeShouldChatAgain_DE:
+	.string "Das war’s, glaube ich…\p"
+	.string "Wir sollten wieder plaudern! Tschüss!$"
+
+MauvilleCity_PokemonCenter_1F_Text_WeveAlreadyTraded_DE:
+	.string "Aber wir beide haben doch schon\n"
+	.string "Deko-Artikel getauscht.$"
+
+MauvilleCity_PokemonCenter_1F_Text_WhichTaleToTell_DE:
+	.string "Diese Legenden kenne ich. Welche\n"
+	.string "Geschichte soll ich erzählen?$"
+
+MauvilleCity_PokemonCenter_1F_Text_WillYouHearMyTale_DE:
+	.string "Ich bin der ERZÄHLER. Ich erzähle\n"
+	.string "Geschichten von legendären TRAINERN.\p"
+	.string "Möchtest du meine Geschichte hören?$"
+
+MauvilleCity_PokemonCenter_1F_Text_WishICouldPlaySongForOthers_DE:
+	.string "Oh, was für ein bewegendes Lied… Ich\n"
+	.string "wünschte, ich könnte es anderen\l"
+	.string "vorspielen…$"
+
+MauvilleCity_PokemonCenter_1F_Text_WonContestsAction_DE:
+	.string "WETTBEWERBE gewonnen$"
+
+MauvilleCity_PokemonCenter_1F_Text_WonContestsStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal\n"
+	.string "WETTBEWERBE gewonnen!\p"
+	.string "{STR_VAR_3} muss ein unglaublicher\n"
+	.string "WETTBEWERBS-Meister sein!$"
+
+MauvilleCity_PokemonCenter_1F_Text_WonContestsTitle_DE:
+	.string "Der WETTBEWERBS-Meister$"
+
+MauvilleCity_PokemonCenter_1F_Text_WonLotteryAction_DE:
+	.string "POKéMON-LOTTERIE gewonnen$"
+
+MauvilleCity_PokemonCenter_1F_Text_WonLotteryStory_DE:
+	.string "Dies ist die Geschichte eines TRAINERS\n"
+	.string "namens {STR_VAR_3}.\p"
+	.string "Dieser TRAINER hat {STR_VAR_1}-mal in\n"
+	.string "der POKéMON-LOTTERIE gewonnen!\p"
+	.string "{STR_VAR_3} hat bestimmt viele Freunde\n"
+	.string "zum POKéMON-Tauschen!$"
+
+MauvilleCity_PokemonCenter_1F_Text_WonLotteryTitle_DE:
+	.string "Der LOTTERIE-Zauberer$"
+
+MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToHearMySong_DE:
+	.string "Hi, ich bin der BARDE. Möchtest du mein\n"
+	.string "Lied hören?$"
+
+MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToWriteSomeLyrics_DE:
+	.string "Und? Wie gefällt dir mein Lied?\p"
+	.string "Mit dem Text bin ich aber gar nicht\n"
+	.string "zufrieden.\p"
+	.string "Möchtest du mir einen neuen Text\n"
+	.string "schreiben?$"
+
+MauvilleCity_PokemonCenter_1F_Text_YouDidStatXTimes_DE:
+	.string "Was?! Du… Du…\p"
+	.string "{STR_VAR_2}: {STR_VAR_1}-mal?!\p"
+	.string "Das ist wahrhaft großartig! Eine neue\n"
+	.string "Legende ist geboren!$"
+
+MauvilleCity_PokemonCenter_1F_Text_YouDontHaveAnyDecor_DE:
+	.string "Äh… Moment mal. Du hast ja keinen\n"
+	.string "einzigen Deko-Artikel!$"
+
+MauvilleCity_PokemonCenter_1F_Text_YouDontWantAnything_DE:
+	.string "Du willst nichts? Ich fühle mich\n"
+	.string "ungeliebt…$"
+
+MauvilleCity_PokemonCenter_1F_Text_YouDontWantToTrade_DE:
+	.string "Du willst nicht mit mir tauschen? Ich\n"
+	.string "fühle mich ungeliebt…$"
+
+MauvilleCity_PokemonCenter_1F_Text_YouveNoRoomForThis_DE:
+	.string "Du hast schon so viele {STR_VAR_2}, wie\n"
+	.string "du lagern kannst. Dafür ist kein Platz\l"
+	.string "mehr.$"
 
 MauvilleCity_PokemonCenter_2F_Text_Youngster_DE:
 	.string "Wusstest du, dass man hier im KOLOSSEUM\n"
@@ -29020,6 +30734,11 @@ SlateportCity_OceanicMuseum_1F_Text_BeachSandDisplay_DE:
 	.string "“Sie werden zu Körnern und landen\n"
 	.string "schließlich als Sand am Strand.”$"
 
+SlateportCity_OceanicMuseum_1F_Text_BetterWriteUpStory_DE:
+	.string "Hmmm… Ich habe eine gute Geschichte\n"
+	.string "für eine Sendung.\p"
+	.string "Die muss ich schnell aufschreiben!$"
+
 SlateportCity_OceanicMuseum_1F_Text_CanLearnForNefariousDeeds_DE:
 	.string "Was ich hier lerne, kann ich für finstere\n"
 	.string "Taten nutzen…$"
@@ -29055,9 +30774,31 @@ SlateportCity_OceanicMuseum_1F_Text_HopeINeverSeeYouAgain_DE:
 	.string "Ich hoffe, ich sehe dich nie wieder!\n"
 	.string "Wahahaha!$"
 
+SlateportCity_OceanicMuseum_1F_Text_InterviewRequest_DE:
+	.string "Oh? Magst du vielleicht POKéMON?\p"
+	.string "Ich bin im Auftrag des Fernsehsenders\n"
+	.string "unterwegs.\p"
+	.string "Ich sammle Geschichten über POKéMON\n"
+	.string "und TRAINER, die sich kürzlich ereignet\l"
+	.string "haben.\p"
+	.string "Wenn es dir nichts ausmacht, erzählst\n"
+	.string "du mir etwas von dir?$"
+
+SlateportCity_OceanicMuseum_1F_Text_InterviewRequestShort_DE:
+	.string "Ich sammle Geschichten über POKéMON\n"
+	.string "und TRAINER, die sich kürzlich ereignet\l"
+	.string "haben.\p"
+	.string "Wenn es dir nichts ausmacht, erzählst\n"
+	.string "du mir etwas von dir?$"
+
 SlateportCity_OceanicMuseum_1F_Text_LearnAboutSeaForBattling_DE:
 	.string "Ich will alles übers Meer lernen und das\n"
 	.string "Wissen im Kampf nutzen.$"
+
+SlateportCity_OceanicMuseum_1F_Text_LetMeKnowIfYouHaveStory_DE:
+	.string "Oh, verstehe…\p"
+	.string "Na ja, wenn du eine interessante\n"
+	.string "Geschichte hast, sag mir Bescheid.$"
 
 SlateportCity_OceanicMuseum_1F_Text_MustBePokemonWeDontKnow_DE:
 	.string "Das Meer ist endlos weit und unendlich\n"
@@ -29130,6 +30871,19 @@ SlateportCity_OceanicMuseum_1F_Text_SternIsRoleModel_DE:
 	.string "hibbelig!\p"
 	.string "Für mich ist KAPT. BRIGG das größte\n"
 	.string "Vorbild!$"
+
+SlateportCity_OceanicMuseum_1F_Text_TellMeExperienceInvolvingPokemon_DE:
+	.string "Oh, wirklich? Danke!\p"
+	.string "Dann erzähl mir bitte etwas\n"
+	.string "Interessantes, das du kürzlich mit\l"
+	.string "POKéMON erlebt hast.$"
+
+SlateportCity_OceanicMuseum_1F_Text_ThatsAllForInterview_DE:
+	.string "Oh, was für eine erbauliche Geschichte!\p"
+	.string "Ich sorge dafür, dass sie im Fernsehen\n"
+	.string "erzählt wird.\p"
+	.string "Sie sollte irgendwann gesendet werden,\n"
+	.string "also freu dich darauf.$"
 
 SlateportCity_OceanicMuseum_1F_Text_WantSeaPokemon_DE:
 	.string "Ich will ein Meeres-POKéMON.\p"
@@ -29363,6 +31117,16 @@ SlateportCity_PokemonFanClub_Text_AllowMeToExamineYourPokemon_DE:
 SlateportCity_PokemonFanClub_Text_Azumarill_DE:
 	.string "AZUMARILL: Marimari?$"
 
+SlateportCity_PokemonFanClub_Text_DescribeFeelingsFirstMetMon_DE:
+	.string "Was hast du gefühlt, als du {STR_VAR_1}\n"
+	.string "zum ersten Mal getroffen hast?\p"
+	.string "Wie würdest du deine Gefühle damals\n"
+	.string "beschreiben?$"
+
+SlateportCity_PokemonFanClub_Text_EnjoyDoingInterviews_DE:
+	.string "Ich mag diesen Job. Durch Interviews\n"
+	.string "lernt man viel über POKéMON.$"
+
 SlateportCity_PokemonFanClub_Text_ExplainBlueScarf_DE:
 	.string "Lass ein POKéMON diesen BLAUEN SCHAL\n"
 	.string "tragen.\p"
@@ -29400,6 +31164,16 @@ SlateportCity_PokemonFanClub_Text_GiveMonMorePokeblocks_DE:
 	.string "Darf ich vorschlagen, ihm mehr {POKEBLOCK}S zu\n"
 	.string "geben?$"
 
+SlateportCity_PokemonFanClub_Text_HereGoesQuickAnswers_DE:
+	.string "Super! Danke!\p"
+	.string "Okay, los geht’s. Ich brauche nur kurze\n"
+	.string "Antworten, okay?$"
+
+SlateportCity_PokemonFanClub_Text_HereIfYouGetUrgeToTellMe_DE:
+	.string "Oh, okay…\p"
+	.string "Na ja, wenn du mir etwas über POKéMON\n"
+	.string "erzählen willst, ich bin hier!$"
+
 SlateportCity_PokemonFanClub_Text_HmHmISee_DE:
 	.string "Hm, hm… Verstehe…$"
 
@@ -29407,11 +31181,37 @@ SlateportCity_PokemonFanClub_Text_HowIsYourPokemonGrowing_DE:
 	.string "Wie entwickelt sich dein POKéMON? Lass\n"
 	.string "es mich prüfen.$"
 
+SlateportCity_PokemonFanClub_Text_InterviewRequest_DE:
+	.string "Hi, du scheinst deinem {STR_VAR_1} sehr\n"
+	.string "nahezustehen.\p"
+	.string "Weißt du was? Ich bin TV-Reporterin.\p"
+	.string "Ich reise herum und befrage Leute über\n"
+	.string "POKéMON.\p"
+	.string "Würdest du mir ein bisschen über dein\n"
+	.string "{STR_VAR_1} erzählen?$"
+
+SlateportCity_PokemonFanClub_Text_InterviewRequestHasName_DE:
+	.string "Wow!\p"
+	.string "Man sieht sofort, dass du dein\n"
+	.string "{STR_VAR_1} mit Liebe überschüttest.\p"
+	.string "Okay, es heißt also {STR_VAR_2}.\p"
+	.string "Darf ich dich um einen Gefallen bitten?\p"
+	.string "Ich bin TV-Reporterin und mache eine\n"
+	.string "Umfrage über POKéMON.\p"
+	.string "Wärst du bereit, mir ein paar einfache\n"
+	.string "Fragen zu beantworten?$"
+
 SlateportCity_PokemonFanClub_Text_LikeToSeeEnteredContestPokemon_DE:
 	.string "Die POKéMON eines TRAINERS, der an\n"
 	.string "einem POKéMON-WETTBEWERB\l"
 	.string "teilgenommen hat… Die würde ich gern\l"
 	.string "sehen.$"
+
+SlateportCity_PokemonFanClub_Text_LikenMonToSomethingYouLike_DE:
+	.string "Um dein {STR_VAR_1} wird sich liebevoll\n"
+	.string "gekümmert.\p"
+	.string "Wenn du es mit etwas vergleichen\n"
+	.string "müsstest, das du magst, was wäre das?$"
 
 SlateportCity_PokemonFanClub_Text_MeetChairman_DE:
 	.string "Ähem! Ich bin der VORSITZENDE des\n"
@@ -29484,11 +31284,50 @@ SlateportCity_PokemonFanClub_Text_ShowMePokemonThatLoveYou_DE:
 SlateportCity_PokemonFanClub_Text_Skitty_DE:
 	.string "ENECO: Fffnyaaaah…$"
 
+SlateportCity_PokemonFanClub_Text_TellMeAnythingAboutYourMon_DE:
+	.string "Wow, danke!\p"
+	.string "Okay, dann erzähl mir bitte alles, was du\n"
+	.string "über dein {STR_VAR_1} erzählen\l"
+	.string "möchtest.$"
+
+SlateportCity_PokemonFanClub_Text_ThatsAllForInterview_DE:
+	.string "Verstehe!\p"
+	.string "Hmhm…\p"
+	.string "Okay! Danke für deine Hilfe.\p"
+	.string "Es war lustig und aufschlussreich, mit\n"
+	.string "dir zu plaudern.\p"
+	.string "Vielleicht kommt unser Interview ins\n"
+	.string "Fernsehen. Schalt ein und sieh nach!\p"
+	.string "Okay, das war’s. Tschüss!$"
+
+SlateportCity_PokemonFanClub_Text_ThatsAllForInterview2_DE:
+	.string "Wow… Das ist ja interessant.\p"
+	.string "Du und {STR_VAR_1}, ihr seid echt dicke\n"
+	.string "Freunde, oder?\p"
+	.string "Ich habe das Gefühl, aus deiner\n"
+	.string "Erzählung wird ein toller TV-Beitrag.\p"
+	.string "Ich verspreche, daraus eine\n"
+	.string "unterhaltsame Sendung zu machen. Halt\l"
+	.string "die Augen offen.\p"
+	.string "Okay, das war’s. Tschüss!$"
+
 SlateportCity_PokemonFanClub_Text_TreatPokemonWithLove_DE:
 	.string "POKéMON spüren die Gefühle ihrer\n"
 	.string "TRAINER sehr genau.\p"
 	.string "Wenn du sie liebevoll behandelst, lieben\n"
 	.string "sie dich auch.$"
+
+SlateportCity_PokemonFanClub_Text_WhatAttractedYouAboutMon_DE:
+	.string "Auch diese Frage betrifft dein\n"
+	.string "geliebtes {STR_VAR_1}.\p"
+	.string "Was hat dich an {STR_VAR_1} angezogen?$"
+
+SlateportCity_PokemonFanClub_Text_WhatDoPokemonMeanToYou_DE:
+	.string "Okay, das ergibt Sinn.\p"
+	.string "Die nächste Frage ist vielleicht etwas\n"
+	.string "schwieriger.\p"
+	.string "Also…\p"
+	.string "Was bedeuten dir POKéMON?$"
 
 SlateportCity_PokemonFanClub_Text_Zigzagoon_DE:
 	.string "ZIGZACHS: Kyuuu…$"
@@ -30006,6 +31845,124 @@ SlateportCity_Text_YouDroveTeamAquaAway_DE:
 	.string "wie gestochen von hier geflohen ist.\p"
 	.string "Lass mich raten: Du hast sie\n"
 	.string "vertrieben?$"
+
+SmartShopper_Text_ClerkMax_DE:
+	.string "Fragen wir den Verkäufer, was los ist.\p"
+	.string "Hallo, wie laufen die Geschäfte?\p"
+	.string "VERKÄUFER: Oh, unglaublich gut. Es ist\n"
+	.string "fast überwältigend.\p"
+	.string "Vor Kurzem hat ein TRAINER namens\n"
+	.string "{STR_VAR_1} {STR_VAR_2} in großen\l"
+	.string "Mengen gekauft.\p"
+	.string "Der TRAINER hat unseren gesamten\n"
+	.string "Vorrat an {STR_VAR_2} fast leer\l"
+	.string "gekauft.\p"
+	.string "Ich hätte nie gedacht, dass ein Kunde\n"
+	.string "so viel {STR_VAR_2} braucht. Unerhört!\p"
+	.string "REPORTERIN: Also etwa 100 oder 200\n"
+	.string "Stück?\p"
+	.string "VERKÄUFER: Oh nein, viel mehr!\p"
+	.string "REPORTERIN: Meine Güte! {STR_VAR_1}\n"
+	.string "muss ein ganz besonderer Kunde sein!\p"
+	.string "VERKÄUFER: {STR_VAR_1} ist ein\n"
+	.string "VIP-Kunde, ganz ohne Zweifel.$"
+
+SmartShopper_Text_ClerkNormal_DE:
+	.string "Fragen wir den Verkäufer, was los ist.\p"
+	.string "Hallo, wie laufen die Geschäfte?\p"
+	.string "VERKÄUFER: Oh, ausgezeichnet.\p"
+	.string "In letzter Zeit verkauft sich\n"
+	.string "{STR_VAR_2} besonders gut.\p"
+	.string "Erst neulich hat ein TRAINER namens\n"
+	.string "{STR_VAR_1} {STR_VAR_3} Stück gekauft.$"
+
+SmartShopper_Text_DuringSale_DE:
+	.string "VERKÄUFER: Und das auch noch während\n"
+	.string "eines großen Ausverkaufs. Das ist\l"
+	.string "cleveres Einkaufen.$"
+
+SmartShopper_Text_Intro_DE:
+	.string "Hallo!\p"
+	.string "Zeit für DER CLEVERE EINKÄUFER.\p"
+	.string "REPORTERIN: Wie geht es euch, liebe\n"
+	.string "Zuschauer?\p"
+	.string "Heute besuchen wir einen Laden in\n"
+	.string "{STR_VAR_2}.\p"
+	.string "Sehen wir nach, was sich in letzter Zeit\n"
+	.string "gut verkauft.$"
+
+SmartShopper_Text_IsVIP_DE:
+	.string "VERKÄUFER: {STR_VAR_1} ist ein\n"
+	.string "VIP-Kunde, ganz ohne Zweifel.$"
+
+SmartShopper_Text_OutroMax_DE:
+	.string "REPORTERIN: Hmm… Das ist erstaunlich.\p"
+	.string "Aber warum braucht der TRAINER so\n"
+	.string "viele?\p"
+	.string "… …\p"
+	.string "Das Rätsel wird immer größer, aber\n"
+	.string "unsere Zeit ist für heute um. Bis zur\l"
+	.string "nächsten Sendung!\p"
+	.string "Trotzdem, {STR_VAR_1} ist wirklich ein\n"
+	.string "Rätsel…$"
+
+SmartShopper_Text_OutroNormal_DE:
+	.string "REPORTERIN: Hmm… {STR_VAR_1} scheint\n"
+	.string "ein ganz gewiefter Schnäppchenjäger\l"
+	.string "zu sein!\p"
+	.string "Insgesamt beliefen sich die Einkäufe\n"
+	.string "von {STR_VAR_1} auf…\p"
+	.string "¥{STR_VAR_2}?! Was für eine Summe!\p"
+	.string "Hoppla! Die Zeit ist um! Bis zur\n"
+	.string "nächsten Sendung!$"
+
+SmartShopper_Text_RandomComment1_DE:
+	.string "REPORTERIN: Der TRAINER hat\n"
+	.string "{STR_VAR_3} Stück {STR_VAR_2} gekauft?\l"
+	.string "Das ist eine Ladung!\p"
+	.string "Wenn ich das sagen darf, {STR_VAR_1}\n"
+	.string "hat sich wohl für eine lange Reise in die\l"
+	.string "Ferne eingedeckt.\p"
+	.string "Auf Reisen ist {STR_VAR_2} ja so\n"
+	.string "wichtig!$"
+
+SmartShopper_Text_RandomComment2_DE:
+	.string "REPORTERIN: Apropos {STR_VAR_2}, davon\n"
+	.string "habe ich mir neulich auch {STR_VAR_3}\l"
+	.string "Stück gekauft.\p"
+	.string "{STR_VAR_2} ist schließlich ein tolles\n"
+	.string "Item!$"
+
+SmartShopper_Text_RandomComment3_DE:
+	.string "REPORTERIN: {STR_VAR_2}?! Aber gleich\n"
+	.string "{STR_VAR_3} Stück?!\p"
+	.string "Ich hätte nicht gedacht, dass jemand\n"
+	.string "so viele kauft.\p"
+	.string "Meine Güte, ich kann mir immer nur ein\n"
+	.string "oder zwei leisten…$"
+
+SmartShopper_Text_RandomComment4_DE:
+	.string "REPORTERIN: Einmal habe ich eine ganze\n"
+	.string "Menge {STR_VAR_2} gekauft.\p"
+	.string "Aber es waren zu viele. Am Ende habe ich\n"
+	.string "es bereut…\p"
+	.string "Seitdem kaufe ich nur noch, was ich\n"
+	.string "wirklich brauche…\p"
+	.string "Hoppla!\p"
+	.string "Über mich zu reden, bringt ja nichts!$"
+
+SmartShopper_Text_SecondItem_DE:
+	.string "VERKÄUFER: {STR_VAR_1} hat auch\n"
+	.string "{STR_VAR_2} in großen Mengen gekauft,\l"
+	.string "und zwar {STR_VAR_3} Stück.\p"
+	.string "REPORTERIN: Oh, das ist clever.\n"
+	.string "{STR_VAR_2} ist auch ein sehr gutes\l"
+	.string "Item.$"
+
+SmartShopper_Text_ThirdItem_DE:
+	.string "VERKÄUFER: Und der TRAINER hat\n"
+	.string "außerdem {STR_VAR_3} Stück {STR_VAR_2}\l"
+	.string "gekauft.$"
 
 SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis_DE:
 	.string "Mit dem SCHAUERORDEN gehorchen dir\n"
@@ -30932,6 +32889,433 @@ SouthernIsland_Interior_Text_Sign_DE:
 	.string "“Alle Träume sind nur eine andere\n"
 	.string "Wirklichkeit. Vergiss das nie…”$"
 
+TVSecretBaseSecrets_Text_BaseFailedToInterestPlayer_DE:
+	.string "Hmm…\p"
+	.string "Anscheinend konnte die GEHEIMBASIS\n"
+	.string "von {STR_VAR_1} {STR_VAR_2} nicht\l"
+	.string "begeistern…$"
+
+TVSecretBaseSecrets_Text_BattledDraw_DE:
+	.string "Der Besucher plaudert mit {STR_VAR_1}!\p"
+	.string "Sieht aus, als würde es einen Kampf\n"
+	.string "geben!\p"
+	.string "Und…\p"
+	.string "Unentschieden! Nichts ist entschieden!\p"
+	.string "Beide TRAINER scheinen sehr\n"
+	.string "enttäuscht zu sein!$"
+
+TVSecretBaseSecrets_Text_BattledLost_DE:
+	.string "Der Besucher plaudert mit {STR_VAR_1}!\p"
+	.string "Sieht aus, als würde es einen Kampf\n"
+	.string "geben!\p"
+	.string "Und…\p"
+	.string "{STR_VAR_1} gewinnt! Der Besucher hat\n"
+	.string "verloren!\p"
+	.string "Der Besucher sieht niedergeschlagen\n"
+	.string "aus!$"
+
+TVSecretBaseSecrets_Text_BattledWon_DE:
+	.string "Der Besucher plaudert mit {STR_VAR_1}!\p"
+	.string "Sieht aus, als würde es einen Kampf\n"
+	.string "geben!\p"
+	.string "Und…\p"
+	.string "Der Besucher hat gewonnen! Ein\n"
+	.string "Auswärtssieg!\p"
+	.string "Der Besucher macht einen Siegestanz!$"
+
+TVSecretBaseSecrets_Text_BrokeDoor_DE:
+	.string "Der Besucher ist kopfüber in eine\n"
+	.string "ZERBRECHLICHE TÜR gestürmt!\p"
+	.string "Der Besucher lacht schallend!$"
+
+TVSecretBaseSecrets_Text_DeclinedBattle_DE:
+	.string "Der Besucher plaudert mit {STR_VAR_1}!\p"
+	.string "Sieht aus, als würde es einen Kampf\n"
+	.string "geben!\p"
+	.string "Und…\p"
+	.string "Nein, der Besucher hat abgelehnt!\p"
+	.string "Es gibt doch keinen Kampf!\p"
+	.string "Fand der Besucher {STR_VAR_1} nicht\n"
+	.string "ansprechend?$"
+
+TVSecretBaseSecrets_Text_HitCushion_DE:
+	.string "…fängt an, darauf einzuschlagen!\p"
+	.string "Steht der Besucher unter großem\n"
+	.string "Stress?$"
+
+TVSecretBaseSecrets_Text_HuggedCushion_DE:
+	.string "…drückt es ganz fest!\p"
+	.string "Freut sich der Besucher etwa über\n"
+	.string "etwas?$"
+
+TVSecretBaseSecrets_Text_Intro_DE:
+	.string "GEHEIMNISSE DER GEHEIMBASEN!\p"
+	.string "Was machen TRAINER im Verborgenen\n"
+	.string "ihrer GEHEIMBASEN?\p"
+	.string "Heute untersuchen wir die GEHEIMBASIS\n"
+	.string "von {STR_VAR_1}.\p"
+	.string "Oh? Anscheinend ist {STR_VAR_2} zu\n"
+	.string "Besuch gekommen.\p"
+	.string "Werfen wir einen Blick hinein!\p"
+	.string "Was wird {STR_VAR_2} tun?$"
+
+TVSecretBaseSecrets_Text_Outro_DE:
+	.string "Liebe Zuschauer, schaut euch die\n"
+	.string "GEHEIMBASIS von {STR_VAR_1} doch auch\l"
+	.string "mal an.\p"
+	.string "Schaltet nächstes Mal ein, wenn wir eine\n"
+	.string "andere GEHEIMBASIS besuchen! Danke\l"
+	.string "fürs Zuschauen!$"
+
+TVSecretBaseSecrets_Text_PlayerEnjoyedBase_DE:
+	.string "{STR_VAR_2} scheint die GEHEIMBASIS\n"
+	.string "von {STR_VAR_1} sehr genossen zu\l"
+	.string "haben.$"
+
+TVSecretBaseSecrets_Text_PlayerHugeFanOfBase_DE:
+	.string "{STR_VAR_2} scheint ein großer Fan der\n"
+	.string "GEHEIMBASIS von {STR_VAR_1} geworden\l"
+	.string "zu sein.$"
+
+TVSecretBaseSecrets_Text_StoppedMoving1_DE:
+	.string "Der Besucher ist stehen geblieben!\p"
+	.string "Der Besucher bewegt sich gar nicht\n"
+	.string "mehr!\p"
+	.string "War die GEHEIMBASIS von {STR_VAR_1} so\n"
+	.string "wenig beeindruckend?$"
+
+TVSecretBaseSecrets_Text_StoppedMoving2_DE:
+	.string "Der Besucher ist stehen geblieben!\p"
+	.string "Der Besucher bewegt sich gar nicht\n"
+	.string "mehr!\p"
+	.string "Ist es Erschöpfung? Ist der Besucher\n"
+	.string "müde geworden?$"
+
+TVSecretBaseSecrets_Text_TookXStepsBeforeLeaving_DE:
+	.string "Am Ende ging {STR_VAR_2} {STR_VAR_3}\n"
+	.string "Schritte durch die GEHEIMBASIS von\l"
+	.string "{STR_VAR_1}, bevor er sie verließ.$"
+
+TVSecretBaseSecrets_Text_UsedBag_DE:
+	.string "…Oh?\p"
+	.string "Der Besucher greift in den eigenen\n"
+	.string "BEUTEL und kramt darin herum!\p"
+	.string "Der Besucher holt {STR_VAR_2} heraus!\p"
+	.string "Seht nur, wie der Besucher lächelnd\n"
+	.string "{STR_VAR_2} hochhält!\p"
+	.string "Wie in einem Werbespot!$"
+
+TVSecretBaseSecrets_Text_UsedBalloon_DE:
+	.string "Der Besucher ist auf einen Ballon\n"
+	.string "losgestürmt!\p"
+	.string "Er ist geplatzt! Meine Güte, er ist\n"
+	.string "geplatzt!\p"
+	.string "Der Besucher scheint vom plötzlichen\n"
+	.string "Knall erschrocken zu sein!$"
+
+TVSecretBaseSecrets_Text_UsedBrick_DE:
+	.string "Der Besucher starrt auf einen ZIEGEL!\p"
+	.string "Vielleicht denkt der Besucher über den\n"
+	.string "Gegenstand auf dem ZIEGEL nach.$"
+
+TVSecretBaseSecrets_Text_UsedChair_DE:
+	.string "Der Besucher hat sich auf einen Stuhl\n"
+	.string "gesetzt! Der Besucher sitzt!\p"
+	.string "Seht euch diesen entzückten Blick an!\p"
+	.string "Der Stuhl muss sehr bequem sein!$"
+
+TVSecretBaseSecrets_Text_UsedCushion_DE:
+	.string "Der Besucher schnappt sich ein Kissen\n"
+	.string "und…$"
+
+TVSecretBaseSecrets_Text_UsedDesk_DE:
+	.string "Der Besucher fährt mit dem Finger über\n"
+	.string "eine Tischplatte!\p"
+	.string "Anscheinend mag der Besucher keinen\n"
+	.string "Staub!\p"
+	.string "Der Besucher legt überraschend viel\n"
+	.string "Wert auf Ordnung!$"
+
+TVSecretBaseSecrets_Text_UsedDoll_DE:
+	.string "Der Besucher redet mit einer PUPPE!\p"
+	.string "…Das ist ein bisschen gruselig…$"
+
+TVSecretBaseSecrets_Text_UsedFence_DE:
+	.string "Der Besucher betrachtet gebannt einen\n"
+	.string "ZAUN!\p"
+	.string "Ist dem Besucher eine neue Idee für\n"
+	.string "eine Falle gekommen?$"
+
+TVSecretBaseSecrets_Text_UsedGlassOrnament_DE:
+	.string "Der Besucher betrachtet einen\n"
+	.string "GLASSCHMUCK!\p"
+	.string "Oh nein!\p"
+	.string "Der Besucher fasst ihn an!\p"
+	.string "Jetzt ist er voller Fingerabdrücke…$"
+
+TVSecretBaseSecrets_Text_UsedGlitterMat_DE:
+	.string "Der Besucher ist auf eine GLITZERMATTE\n"
+	.string "getreten!\p"
+	.string "Der Besucher nimmt allerlei Posen ein!\p"
+	.string "Der Besucher scheint davon zu träumen,\n"
+	.string "ein Idol zu sein!$"
+
+TVSecretBaseSecrets_Text_UsedGoldShield_DE:
+	.string "Der Besucher betrachtet ein\n"
+	.string "GOLDSCHILD!\p"
+	.string "Die Augen des Besuchers leuchten vor\n"
+	.string "Staunen!$"
+
+TVSecretBaseSecrets_Text_UsedJumpMat_DE:
+	.string "Der Besucher ist auf eine SPRUNGMATTE\n"
+	.string "getreten!\p"
+	.string "Der Besucher springt einmal!\p"
+	.string "Zweimal!\p"
+	.string "Und eine gelungene Landung!\p"
+	.string "Der Besucher klatscht! Was für eine\n"
+	.string "Soloshow!$"
+
+TVSecretBaseSecrets_Text_UsedMudBall_DE:
+	.string "Der Besucher ist auf einen MATSCHBALL\n"
+	.string "getreten!\p"
+	.string "Der Besucher sieht begeistert aus!$"
+
+TVSecretBaseSecrets_Text_UsedNoteMat_DE:
+	.string "Der Besucher ist auf eine NOTENMATTE\n"
+	.string "getreten!\p"
+	.string "…Hmm… Der Besucher hat eine lustige\n"
+	.string "Melodie komponiert!$"
+
+TVSecretBaseSecrets_Text_UsedPlant_DE:
+	.string "Der Besucher betrachtet eine\n"
+	.string "Topfpflanze!\p"
+	.string "Der Besucher hat einen überraschend\n"
+	.string "reifen Geschmack!$"
+
+TVSecretBaseSecrets_Text_UsedPoster_DE:
+	.string "Der Besucher starrt gebannt auf ein\n"
+	.string "Poster!\p"
+	.string "Gefällt dem Besucher das Poster?\p"
+	.string "…Aber… Irgendetwas an diesen Blicken\n"
+	.string "ist beunruhigend.$"
+
+TVSecretBaseSecrets_Text_UsedSandOrnament_DE:
+	.string "Der Besucher greift nach einem\n"
+	.string "SANDSCHMUCK!\p"
+	.string "Oh!\p"
+	.string "Er ist zerbröselt! Er ist zerfallen!\p"
+	.string "Der Besucher sieht verlegen und\n"
+	.string "schuldbewusst aus!$"
+
+TVSecretBaseSecrets_Text_UsedSilverShield_DE:
+	.string "Der Besucher betrachtet ein\n"
+	.string "SILBERSCHILD!\p"
+	.string "Der Besucher macht große Augen!$"
+
+TVSecretBaseSecrets_Text_UsedSlide_DE:
+	.string "Der Besucher klettert die Leiter einer\n"
+	.string "RUTSCHE hinauf!\p"
+	.string "Und…\p"
+	.string "Der Besucher ist hinuntergerutscht!\p"
+	.string "Der Besucher scheint einen Riesenspaß\n"
+	.string "zu haben!$"
+
+TVSecretBaseSecrets_Text_UsedSlideButDidntGoDown_DE:
+	.string "Der Besucher klettert die Leiter einer\n"
+	.string "RUTSCHE hinauf!\p"
+	.string "Und…\p"
+	.string "Der Besucher ist die Leiter wieder\n"
+	.string "hinuntergestiegen!\p"
+	.string "Hat den Besucher plötzlich der Mut\n"
+	.string "verlassen?$"
+
+TVSecretBaseSecrets_Text_UsedSolidBoard_DE:
+	.string "Der Besucher geht über das FESTE\n"
+	.string "BRETT.\p"
+	.string "Der Besucher schaut ständig nach\n"
+	.string "unten.\p"
+	.string "Der Besucher scheint überraschend\n"
+	.string "ängstlich und vorsichtig zu sein!$"
+
+TVSecretBaseSecrets_Text_UsedSpinMat_DE:
+	.string "Der Besucher ist auf eine DREHMATTE\n"
+	.string "getreten!\p"
+	.string "Dem Besucher scheint schwindelig zu\n"
+	.string "sein!\p"
+	.string "Der Besucher torkelt herum! Vorsicht!$"
+
+TVSecretBaseSecrets_Text_UsedStand_DE:
+	.string "Der Besucher ist auf eine TRIBÜNE\n"
+	.string "geklettert!\p"
+	.string "Der Besucher blickt von oben über die\n"
+	.string "BASIS von {STR_VAR_1}!\p"
+	.string "Und…\p"
+	.string "stößt einen Schrei aus! Der Besucher\n"
+	.string "brüllt!$"
+
+TVSecretBaseSecrets_Text_UsedTV_DE:
+	.string "Der Besucher sieht fern!\p"
+	.string "Anscheinend ein großer Fernsehfan!$"
+
+TVSecretBaseSecrets_Text_UsedTent_DE:
+	.string "Der Besucher ist in ein ZELT gegangen!\p"
+	.string "Der Besucher rennt herum!\p"
+	.string "Oh, der Besucher tollt herum!\p"
+	.string "Der Besucher scheint von der Größe des\n"
+	.string "ZELTS überrascht zu sein!$"
+
+TVSecretBaseSecrets_Text_UsedTire_DE:
+	.string "Der Besucher starrt gebannt auf einen\n"
+	.string "REIFEN!\p"
+	.string "Denkt der Besucher etwa darüber nach,\n"
+	.string "zu welchem Auto er gehört?$"
+
+TVSecretBaseSecrets_Text_WhatWillPlayerDoNext1_DE:
+	.string "Was wird {STR_VAR_2} als Nächstes tun?$"
+
+TVSecretBaseSecrets_Text_WhatWillPlayerDoNext2_DE:
+	.string "Und jetzt, was wird {STR_VAR_2} tun?$"
+
+TVSpotTheCuties_Text_Intro_DE:
+	.string "FINDE DIE SÜSSEN! POKéMON MIT\n"
+	.string "BÄNDERN!\p"
+	.string "Hallo, meine lieben Zuschauer!\p"
+	.string "Ihr stimmt mir sicher zu: Ein POKéMON\n"
+	.string "mit BÄNDERN ist einfach göttlich!\p"
+	.string "Heute zeige ich euch ein reizendes\n"
+	.string "POKéMON, das ich bei einem Stadtbummel\l"
+	.string "entdeckt habe.\p"
+	.string "Das hübsche POKéMON des Tages ist\n"
+	.string "{STR_VAR_2} von {STR_VAR_1}.$"
+
+TVSpotTheCuties_Text_Outro_DE:
+	.string "…Seufz…\p"
+	.string "BÄNDER und POKéMON… Sie passen so\n"
+	.string "wunderbar zusammen!\p"
+	.string "Bevor ich in Ohnmacht falle,\n"
+	.string "verabschiede ich mich!$"
+
+TVSpotTheCuties_Text_RibbonArtist_DE:
+	.string "Das KÜNSTLER-BAND ist besonders\n"
+	.string "hinreißend.\p"
+	.string "{STR_VAR_2} hat es erhalten, weil es\n"
+	.string "einem Künstler Modell stand.\p"
+	.string "Es bringt den Popstar-Charme von\n"
+	.string "{STR_VAR_2} wahrhaft zur Geltung.\p"
+	.string "{STR_VAR_2} und das KÜNSTLER-BAND!\n"
+	.string "Diese Kombination ist sehr effektiv!$"
+
+TVSpotTheCuties_Text_RibbonBeauty_DE:
+	.string "Das SCHÖNHEITS-BAND ist besonders\n"
+	.string "hinreißend.\p"
+	.string "{STR_VAR_2} hat es für den Sieg bei\n"
+	.string "einem SCHÖNHEITS-WETTBEWERB erhalten.\p"
+	.string "Es bringt die Schönheit von {STR_VAR_2}\n"
+	.string "wahrhaft zur Geltung.\p"
+	.string "{STR_VAR_2} und das SCHÖNHEITS-BAND!\n"
+	.string "Diese Kombination ist sehr effektiv!$"
+
+TVSpotTheCuties_Text_RibbonChampion_DE:
+	.string "Das CHAMP-BAND ist besonders\n"
+	.string "hinreißend.\p"
+	.string "{STR_VAR_2} hat es beim Eintritt in die\n"
+	.string "RUHMESHALLE erhalten.\p"
+	.string "Es bringt den Mut von {STR_VAR_2}\n"
+	.string "wahrhaft zur Geltung.\p"
+	.string "{STR_VAR_2} und das CHAMP-BAND! Diese\n"
+	.string "Kombination ist sehr effektiv!$"
+
+TVSpotTheCuties_Text_RibbonCool_DE:
+	.string "Das COOL-BAND ist besonders\n"
+	.string "hinreißend.\p"
+	.string "{STR_VAR_2} hat es für den Sieg bei\n"
+	.string "einem COOL-WETTBEWERB erhalten.\p"
+	.string "Es bringt die Coolness von {STR_VAR_2}\n"
+	.string "wahrhaft zur Geltung.\p"
+	.string "{STR_VAR_2} und das COOL-BAND! Diese\n"
+	.string "Kombination ist sehr effektiv!$"
+
+TVSpotTheCuties_Text_RibbonCute_DE:
+	.string "Das ANMUT-BAND ist besonders\n"
+	.string "hinreißend.\p"
+	.string "{STR_VAR_2} hat es für den Sieg bei\n"
+	.string "einem ANMUT-WETTBEWERB erhalten.\p"
+	.string "Es bringt die Niedlichkeit von\n"
+	.string "{STR_VAR_2} wahrhaft zur Geltung.\p"
+	.string "{STR_VAR_2} und das ANMUT-BAND! Diese\n"
+	.string "Kombination ist sehr effektiv!$"
+
+TVSpotTheCuties_Text_RibbonEffort_DE:
+	.string "Das FLEISS-BAND ist besonders\n"
+	.string "hinreißend.\p"
+	.string "{STR_VAR_2} hat es für besonders\n"
+	.string "großen Fleiß erhalten.\p"
+	.string "Es bringt die Entschlossenheit von\n"
+	.string "{STR_VAR_2} wahrhaft zur Geltung.\p"
+	.string "{STR_VAR_2} und das FLEISS-BAND! Diese\n"
+	.string "Kombination ist sehr effektiv!$"
+
+TVSpotTheCuties_Text_RibbonIntro_DE:
+	.string "Sehen wir uns die vielen BÄNDER von\n"
+	.string "{STR_VAR_2} genauer an.$"
+
+TVSpotTheCuties_Text_RibbonSmart_DE:
+	.string "Das KLUGHEITS-BAND ist besonders\n"
+	.string "hinreißend.\p"
+	.string "{STR_VAR_2} hat es für den Sieg bei\n"
+	.string "einem KLUGHEITS-WETTBEWERB erhalten.\p"
+	.string "Es bringt die Klugheit von {STR_VAR_2}\n"
+	.string "wahrhaft zur Geltung.\p"
+	.string "{STR_VAR_2} und das KLUGHEITS-BAND!\n"
+	.string "Diese Kombination ist sehr effektiv!$"
+
+TVSpotTheCuties_Text_RibbonTough_DE:
+	.string "Das STÄRKE-BAND ist besonders\n"
+	.string "hinreißend.\p"
+	.string "{STR_VAR_2} hat es für den Sieg bei\n"
+	.string "einem STÄRKE-WETTBEWERB erhalten.\p"
+	.string "Es bringt die Stärke von {STR_VAR_2}\n"
+	.string "wahrhaft zur Geltung.\p"
+	.string "{STR_VAR_2} und das STÄRKE-BAND! Diese\n"
+	.string "Kombination ist sehr effektiv!$"
+
+TVSpotTheCuties_Text_RibbonVictory_DE:
+	.string "Das TRIUMPH-BAND ist besonders\n"
+	.string "hinreißend.\p"
+	.string "{STR_VAR_2} hat es für seine Leistungen\n"
+	.string "im DUELLTURM erhalten.\p"
+	.string "Es bringt die unglaubliche Macht von\n"
+	.string "{STR_VAR_2} wahrhaft zur Geltung.\p"
+	.string "{STR_VAR_2} und das TRIUMPH-BAND!\n"
+	.string "Diese Kombination ist sehr effektiv!$"
+
+TVSpotTheCuties_Text_RibbonWinning_DE:
+	.string "Das SIEGER-BAND ist besonders\n"
+	.string "hinreißend.\p"
+	.string "{STR_VAR_2} hat es für seine Leistungen\n"
+	.string "im DUELLTURM erhalten.\p"
+	.string "Es bringt die Macht von {STR_VAR_2}\n"
+	.string "wahrhaft zur Geltung.\p"
+	.string "{STR_VAR_2} und das SIEGER-BAND! Diese\n"
+	.string "Kombination ist sehr effektiv!$"
+
+TVSpotTheCuties_Text_RibbonsHigh_DE:
+	.string "{STR_VAR_2} trägt unglaubliche\n"
+	.string "{STR_VAR_3} BÄNDER!\p"
+	.string "Das zeigt die völlige\n"
+	.string "Sammelleidenschaft von {STR_VAR_1}!$"
+
+TVSpotTheCuties_Text_RibbonsLow_DE:
+	.string "{STR_VAR_2} trägt {STR_VAR_3} BÄNDER.\p"
+	.string "Das sagt viel darüber aus, wie sehr\n"
+	.string "{STR_VAR_1} dieses POKéMON liebt.$"
+
+TVSpotTheCuties_Text_RibbonsMid_DE:
+	.string "{STR_VAR_2} trägt erstaunliche\n"
+	.string "{STR_VAR_3} BÄNDER!\p"
+	.string "Das spricht Bände über die Hingabe von\n"
+	.string "{STR_VAR_1} zu diesem POKéMON!$"
+
 Text_ATownMap_DE:
 	.string "Eine STADTKARTE.$"
 
@@ -31291,6 +33675,57 @@ Text_WouldYouLikeToMixRecords_DE:
 
 TradeCenter_Text_TakeSeatStartTrade_DE:
 	.string "Bitte setz dich und beginne den Tausch.$"
+
+TrendWatcher_Text_Intro_DE:
+	.string "FAUSTAUHAVENER TREND-NETZWERK!\p"
+	.string "MODERATOR: Was geht? Wir bringen euch\n"
+	.string "das Neueste darüber, was in\l"
+	.string "FAUSTAUHAVEN gerade angesagt ist.\p"
+	.string "Unser Gast heute ist dieser alte Kauz,\n"
+	.string "der als Autorität in allen Dingen\l"
+	.string "FAUSTAUHAVENS bekannt ist.\p"
+	.string "Alter Mann: Schön, hier zu sein.\p"
+	.string "MODERATOR: Kommen wir gleich zur Sache.\p"
+	.string "Was bewegt die guten Leute von\n"
+	.string "FAUSTAUHAVEN gerade?\p"
+	.string "Alter Mann: {STR_VAR_1} {STR_VAR_2}.\p"
+	.string "MODERATOR: {STR_VAR_1} {STR_VAR_2},\n"
+	.string "sagst du?\p"
+	.string "Alter Mann: Nein.\p"
+	.string "{STR_VAR_1} {STR_VAR_2} ist nie beliebt\n"
+	.string "geworden.\p"
+	.string "Möchtest du davon hören?\p"
+	.string "MODERATOR: Äh, nein. Wir wollen wissen,\n"
+	.string "was gerade angesagt ist…$"
+
+TrendWatcher_Text_MaleTaughtMePhrase_DE:
+	.string "Alter Mann: {STR_VAR_1} {STR_VAR_2} hat\n"
+	.string "mir {STR_VAR_3} aus WURZELHEIM als\l"
+	.string "Trend beigebracht…$"
+
+TrendWatcher_Text_MaleTellMeBigger_DE:
+	.string "Alter Mann: {STR_VAR_3}! Bitte erzähl\n"
+	.string "mir etwas Größeres als {STR_VAR_1}\l"
+	.string "{STR_VAR_2}!$"
+
+TrendWatcher_Text_Outro_DE:
+	.string "MODERATOR: …Äh… Das war’s, all ihr\n"
+	.string "trendigen, hippen Leute da draußen!\p"
+	.string "{STR_VAR_1} {STR_VAR_2}… äh… ist in\n"
+	.string "FAUSTAUHAVEN nicht angesagt geworden!\p"
+	.string "Meine Zeit ist um. Bis bald!\p"
+	.string "Alter Mann: {STR_VAR_1} {STR_VAR_2}!$"
+
+TrendWatcher_Text_PhraseWasHopeless_DE:
+	.string "Aber es war völlig hoffnungslos.\p"
+	.string "{STR_VAR_1}-{STR_VAR_2}-Festival!\p"
+	.string "{STR_VAR_1}-{STR_VAR_2}-Wettbewerb!\p"
+	.string "Ich habe versucht, es allen so gut wie\n"
+	.string "möglich beizubringen, aber…\p"
+	.string "Vielleicht war das {STR_VAR_1} einfach\n"
+	.string "nicht richtig…\p"
+	.string "MODERATOR: Äh, entschuldige, Kumpel, ich\n"
+	.string "will hören, was gerade angesagt ist…$"
 
 Underwater_SeafloorCavern_Text_SubExplorer1_DE:
 	.string "“TAUCHBOOT-FORSCHER 1” steht auf dem\n"
@@ -32266,6 +34701,1488 @@ gPokeNewsTextSlateport_Upcoming_DE:
 	.string "Ein Ausflug nach GRAPHITPORT CITY\n"
 	.string "dürfte sich an diesem Tag lohnen.\p"
 	.string "Das waren die POKéMON-NEWS.$"
+
+gTV3CheersForPokeblocksText00_DE:
+	.string "MODERATOR: Hoffentlich seid ihr gut\n"
+	.string "gelaunt, denn “3 HOCHS AUF {POKEBLOCK}” ist da!\p"
+	.string "Heute prüfen wir den {POKEBLOCK}, den {STR_VAR_1}\n"
+	.string "und Freunde gemixt haben.\p"
+	.string "Ohne Umschweife füttere ich ihn meinem\n"
+	.string "Feinschmecker-POKéMON SCHLUPPUCK.\p"
+	.string "… … … … … … … … … … … …$"
+
+gTV3CheersForPokeblocksText01_DE:
+	.string "SCHLUPPUCK: Gubi! Gubii!\p"
+	.string "MODERATOR: Und das Urteil lautet: sehr\n"
+	.string "{STR_VAR_1}! SCHLUPPUCK sagt, er\l"
+	.string "schmeckt “{STR_VAR_2}”!\p"
+	.string "Vielen Dank, {STR_VAR_3}!$"
+
+gTV3CheersForPokeblocksText02_DE:
+	.string "Die Mixleistung von {STR_VAR_1} ließ zu\n"
+	.string "wünschen übrig.\p"
+	.string "Wenn dieser TRAINER besser mixen\n"
+	.string "könnte, wäre der {POKEBLOCK} viel leckerer.$"
+
+gTV3CheersForPokeblocksText03_DE:
+	.string "SCHLUPPUCK: Gubi! Gubii!\p"
+	.string "MODERATOR: Hmm… Zu {STR_VAR_1}.\n"
+	.string "SCHLUPPUCK sagt, er schmeckt\l"
+	.string "“{STR_VAR_2}”!\p"
+	.string "Anscheinend haben die Fehler von\n"
+	.string "{STR_VAR_3} der Mixqualität geschadet…$"
+
+gTV3CheersForPokeblocksText04_DE:
+	.string "Schade, dass die Spitzenleistung von\n"
+	.string "{STR_VAR_1} verschwendet wurde.\p"
+	.string "Hoffen wir, dass {STR_VAR_2} nächstes\n"
+	.string "Mal besser abschneidet!$"
+
+gTV3CheersForPokeblocksText05_DE:
+	.string "Schalt nächstes Mal wieder ein! Unser\n"
+	.string "Motto: “3 HOCHS AUF {POKEBLOCK}!”$"
+
+gTVBravoTrainerText00_DE:
+	.string "Yeah! Zeit für BRAVO, TRAINER!\p"
+	.string "Heute stellen wir ein POKéMON von\n"
+	.string "{STR_VAR_1} vor.\p"
+	.string "Dieses POKéMON kann sich der Klasse\n"
+	.string "{STR_VAR_3} in der Kategorie\l"
+	.string "{STR_VAR_2} rühmen.$"
+
+gTVBravoTrainerText01_DE:
+	.string "Wir präsentieren: {STR_VAR_2}, das\n"
+	.string "{STR_VAR_1}!\p"
+	.string "Der Spitzname {STR_VAR_2}…\p"
+	.string "Schon der Spitzname verströmt ein\n"
+	.string "Flair, das “{STR_VAR_3}” verkündet!$"
+
+gTVBravoTrainerText02_DE:
+	.string "Als TRAINER {STR_VAR_1} das POKéMON\n"
+	.string "bei einem WETTBEWERB angemeldet hat,\l"
+	.string "konnten wir ein paar leidenschaftliche\l"
+	.string "Worte über den treuen Partner\l"
+	.string "einfangen.$"
+
+gTVBravoTrainerText03_DE:
+	.string "Nach dem WETTBEWERB gefragt,\n"
+	.string "antwortete {STR_VAR_1} mit einem\l"
+	.string "breiten Grinsen: “{STR_VAR_2}!”\p"
+	.string "Kein Wunder, das POKéMON von\n"
+	.string "{STR_VAR_1} kam beim WETTBEWERB auf\l"
+	.string "Platz {STR_VAR_3}.\p"
+	.string "Dieser Satz passt gerade perfekt zu\n"
+	.string "{STR_VAR_1}, würde ich sagen!$"
+
+gTVBravoTrainerText04_DE:
+	.string "Nach dem WETTBEWERB gefragt,\n"
+	.string "antwortete {STR_VAR_1} mit einem Hauch\l"
+	.string "von Bitterkeit: “{STR_VAR_2}.”\p"
+	.string "Kein Wunder, das POKéMON von\n"
+	.string "{STR_VAR_1} kam beim WETTBEWERB auf\l"
+	.string "Platz {STR_VAR_3}.\p"
+	.string "Die Enttäuschung von {STR_VAR_1} ist\n"
+	.string "deutlich zu spüren, würde ich sagen!$"
+
+gTVBravoTrainerText05_DE:
+	.string "Möchtest du nicht auch wissen, was sich\n"
+	.string "{STR_VAR_1} unter {STR_VAR_2}\l"
+	.string "vorstellt?\p"
+	.string "Wir auf jeden Fall! Also haben wir\n"
+	.string "natürlich gefragt!\p"
+	.string "Die Antwort, perfekt auf den Punkt\n"
+	.string "gebracht: “{STR_VAR_3}!”\p"
+	.string "Das bedeutet {STR_VAR_2} für\n"
+	.string "{STR_VAR_1}!$"
+
+gTVBravoTrainerText06_DE:
+	.string "Die letzte Attacke {STR_VAR_2} von\n"
+	.string "{STR_VAR_1} dreht sich ganz um\l"
+	.string "“{STR_VAR_3}”!$"
+
+gTVBravoTrainerText07_DE:
+	.string "Bravo, {STR_VAR_1}! Bravo, {STR_VAR_2}!\p"
+	.string "Hoffentlich sehen wir {STR_VAR_1} bald\n"
+	.string "noch größere Höhen erklimmen!\p"
+	.string "Das war’s für heute! Bis zum nächsten\n"
+	.string "Mal!$"
+
+gTVBravoTrainerText08_DE:
+	.string "Wir präsentieren {STR_VAR_1} des\n"
+	.string "TRAINERS!$"
+
+gTVBreakingNewsText00_DE:
+	.string "EILMELDUNG!$"
+
+gTVBreakingNewsText01_DE:
+	.string "Seltenes {STR_VAR_2} von {STR_VAR_1}\n"
+	.string "gefangen!\p"
+	.string "Wir sind live in der Nähe von\n"
+	.string "{STR_VAR_3}!\p"
+	.string "{STR_VAR_1} hat hier vorhin erfolgreich\n"
+	.string "ein seltenes {STR_VAR_2} gefangen!$"
+
+gTVBreakingNewsText02_DE:
+	.string "Als {STR_VAR_1} dem seltenen\n"
+	.string "{STR_VAR_2} begegnete, schickte der\l"
+	.string "TRAINER das POKéMON {STR_VAR_3} in den\l"
+	.string "Kampf.$"
+
+gTVBreakingNewsText03_DE:
+	.string "Im Kampf hat der TRAINER {STR_VAR_1}\n"
+	.string "POKéBÄLLE geworfen.\p"
+	.string "Schließlich wurde das seltene POKéMON\n"
+	.string "mit dem zuletzt geworfenen {STR_VAR_2}\l"
+	.string "gefangen.$"
+
+gTVBreakingNewsText04_DE:
+	.string "In diesem Augenblick hallte das\n"
+	.string "triumphierende Freudengebrüll von\l"
+	.string "{STR_VAR_1} über {STR_VAR_2}.\p"
+	.string "Ich muss sagen, ich beneide {STR_VAR_1}\n"
+	.string "ein bisschen. Ich würde auch gern\l"
+	.string "brüllen.\p"
+	.string "…Damit endet die Liveschaltung vom Ort\n"
+	.string "der Freude!$"
+
+gTVBreakingNewsText05_DE:
+	.string "{STR_VAR_1} scheitert beim Fang eines\n"
+	.string "seltenen {STR_VAR_2}!\p"
+	.string "Wir sind live in der Nähe von\n"
+	.string "{STR_VAR_3}!\p"
+	.string "Genau hier ist {STR_VAR_1} beim Fang\n"
+	.string "eines seltenen {STR_VAR_2}\l"
+	.string "gescheitert!$"
+
+gTVBreakingNewsText07_DE:
+	.string "Der TRAINER ließ {STR_VAR_2} die\n"
+	.string "Attacke {STR_VAR_1} einsetzen.\p"
+	.string "Unbeabsichtigt hat der TRAINER das\n"
+	.string "seltene POKéMON besiegt…$"
+
+gTVBreakingNewsText08_DE:
+	.string "In diesem Augenblick hallten die\n"
+	.string "frustrierten Schreie von {STR_VAR_1}\l"
+	.string "über {STR_VAR_2}…$"
+
+gTVBreakingNewsText09_DE:
+	.string "Doch {STR_VAR_1} gingen anscheinend\n"
+	.string "die POKéBÄLLE aus.\p"
+	.string "Der TRAINER musste den Kampf gegen\n"
+	.string "das seltene {STR_VAR_2} abbrechen.\p"
+	.string "In diesem Augenblick hallten die\n"
+	.string "frustrierten Schreie von {STR_VAR_1}\l"
+	.string "über {STR_VAR_3}…$"
+
+gTVBreakingNewsText10_DE:
+	.string "Doch das {STR_VAR_2} floh ohne\n"
+	.string "Vorwarnung.\p"
+	.string "In diesem Augenblick hallten die\n"
+	.string "frustrierten Schreie von {STR_VAR_1}\l"
+	.string "über {STR_VAR_3}…$"
+
+gTVBreakingNewsText11_DE:
+	.string "Ich muss sagen, ich fühle mit\n"
+	.string "{STR_VAR_1}. Da möchte ich auch gleich\l"
+	.string "schreien.\p"
+	.string "…Damit endet die Liveschaltung vom Ort\n"
+	.string "der Trauer!$"
+
+gTVBreakingNewsText12_DE:
+	.string "Doch {STR_VAR_1} geriet beim Anblick\n"
+	.string "des seltenen {STR_VAR_2} in Panik.\p"
+	.string "In der Verwirrung befahl der TRAINER\n"
+	.string "{STR_VAR_3} anzugreifen.\p"
+	.string "Unbeabsichtigt hat der TRAINER das\n"
+	.string "seltene POKéMON besiegt.$"
+
+gTVFanClubOpinionsText00_DE:
+	.string "WIR SIND DER POKéMON-FANKLUB!\p"
+	.string "Wir sind auf Sendung!\p"
+	.string "In diesem Programm holen wir eure\n"
+	.string "Meinungen ein, und ich brülle sie für\l"
+	.string "euch heraus! Ist das nicht ein\l"
+	.string "fantastisches Konzept?\p"
+	.string "Heute bringen wir euch einen Bericht\n"
+	.string "unserer Reporterin, die wir zum\l"
+	.string "POKéMON-FANKLUB geschickt haben.\p"
+	.string "Und wer ist der POKéMON-Fan des Tages?\p"
+	.string "… … … … … … … …\p"
+	.string "{STR_VAR_1}!\p"
+	.string "Hören wir also, was {STR_VAR_1} über\n"
+	.string "{STR_VAR_3}, das {STR_VAR_2}, zu sagen\l"
+	.string "hat.\p"
+	.string "Und ich brülle diese Worte der Liebe\n"
+	.string "laut im Fernsehen heraus!\p"
+	.string "Huu-haa!\p"
+	.string "Los geht’s!$"
+
+gTVFanClubOpinionsText01_DE:
+	.string "Wir haben {STR_VAR_1} gefragt: “Was war\n"
+	.string "dein erster Gedanke, als du dein\l"
+	.string "{STR_VAR_2} zum ersten Mal gesehen\l"
+	.string "hast?”\p"
+	.string "“{STR_VAR_3}!”\p"
+	.string "Yeahah! Das ist mal ein feiner Schrei!\p"
+	.string "Weckt das nicht Erinnerungen an längst\n"
+	.string "vergangene Tage?$"
+
+gTVFanClubOpinionsText02_DE:
+	.string "Wir haben {STR_VAR_1} gefragt: “Wenn du\n"
+	.string "dein {STR_VAR_2} mit etwas vergleichen\l"
+	.string "müsstest, wäre das…”\p"
+	.string "… … … … … … … …\p"
+	.string "“{STR_VAR_3}!”\p"
+	.string "Woah-oh, das ist mal eine originelle\n"
+	.string "Idee!\p"
+	.string "Man spürt richtig, wie stark die Gefühle\n"
+	.string "des TRAINERS für {STR_VAR_2} sind.$"
+
+gTVFanClubOpinionsText03_DE:
+	.string "Und mal sehen… Was hat {STR_VAR_1} an\n"
+	.string "diesem {STR_VAR_2} so angezogen?\p"
+	.string "… … … … … … … …\p"
+	.string "“{STR_VAR_3}!”\p"
+	.string "Woah! Was für eine spektakuläre\n"
+	.string "Erklärung!\p"
+	.string "Die Liebe des TRAINERS zu {STR_VAR_2}\n"
+	.string "ist deutlich zu spüren!$"
+
+gTVFanClubOpinionsText04_DE:
+	.string "Hm? Oh, da kommt noch mehr. Sehen wir\n"
+	.string "nach!\p"
+	.string "Mal sehen…\p"
+	.string "Wir haben {STR_VAR_1} gefragt: “Was\n"
+	.string "bedeuten dir POKéMON?”\p"
+	.string "… … … … … …\p"
+	.string "“{STR_VAR_3}!”\p"
+	.string "Bravo!\p"
+	.string "Das ist der beste Schrei, den ich heute\n"
+	.string "hatte!\p"
+	.string "“{STR_VAR_3}!”\p"
+	.string "Da will man es immer und immer wieder\n"
+	.string "laut herausbrüllen!\p"
+	.string "Nach diesem tollen Schrei heißt es\n"
+	.string "Abschied nehmen bis zum nächsten Mal!\p"
+	.string "Also, ein letzter Schrei! Alle zusammen…\p"
+	.string "“{STR_VAR_3}!”$"
+
+gTVFanClubText00_DE:
+	.string "WIR SIND DER POKéMON-FANKLUB!\p"
+	.string "Wir sind auf Sendung!\p"
+	.string "Heute legen wir los mit der\n"
+	.string "POKéMON-UMFRAGEECKE.\p"
+	.string "Welches überraschende neue Drama aus\n"
+	.string "den Geschichten von POKéMON und\l"
+	.string "TRAINERN fesselt uns heute?\p"
+	.string "Mal sehen…\p"
+	.string "Dieses hier!\p"
+	.string "Wir beginnen mit diesem Brief!\p"
+	.string "Ein Brief von {STR_VAR_1} über ein\n"
+	.string "geliebtes {STR_VAR_2}.\p"
+	.string "Mal sehen, wie leidenschaftlich unser\n"
+	.string "Verfasser seine Liebe zu {STR_VAR_2}\l"
+	.string "ausdrückt! Hmhm…$"
+
+gTVFanClubText01_DE:
+	.string "Woah! Was für ein toller Brief!$"
+
+gTVFanClubText02_DE:
+	.string "Er gefällt mir so, hier ist er noch\n"
+	.string "einmal!$"
+
+gTVFanClubText03_DE:
+	.string "Einen tollen Brief kann man immer wieder\n"
+	.string "lesen!$"
+
+gTVFanClubText04_DE:
+	.string "Die Stelle “{STR_VAR_3}” verstärkt die\n"
+	.string "Wirkung so richtig!\p"
+	.string "Ein toller Brief mit echter, herzlicher\n"
+	.string "Tiefe!$"
+
+gTVFanClubText05_DE:
+	.string "Vor allem die Stelle “{STR_VAR_3}”!\p"
+	.string "Ich liebe, wie “{STR_VAR_3}” eingesetzt\n"
+	.string "wird!$"
+
+gTVFanClubText06_DE:
+	.string "Übrigens, nicht so wichtig, aber\n"
+	.string "“{STR_VAR_3}” ist ein toller Spruch.\p"
+	.string "Ich benutze “{STR_VAR_3}” in letzter\n"
+	.string "Zeit ständig.$"
+
+gTVFanClubText07_DE:
+	.string "Wenn ich diesem Brief eine Note geben\n"
+	.string "müsste, gäbe ich ihm {STR_VAR_3}\l"
+	.string "Punkte.\p"
+	.string "Nächstes Mal erwarte ich einen noch\n"
+	.string "besseren Brief, {STR_VAR_1}!\p"
+	.string "Hoppla, schon so spät? Zeit für den\n"
+	.string "Abschied bis zum nächsten Mal!$"
+
+gTVFindThatGamerText00_DE:
+	.string "FINDE DEN SPIELER!\p"
+	.string "Hey, all ihr Zocker! Wie dreht sich euer\n"
+	.string "{STR_VAR_2}?\p"
+	.string "Wie immer richten wir den Scheinwerfer\n"
+	.string "auf einen seltenen TRAINER, der die\l"
+	.string "SPIELHALLE besucht hat!\p"
+	.string "Heute ist unser Spieler Nr. 1…\n"
+	.string "{STR_VAR_1}!$"
+
+gTVFindThatGamerText01_DE:
+	.string "{STR_VAR_1} hat {STR_VAR_2} gespielt\n"
+	.string "und seltene {STR_VAR_3} JETONS\l"
+	.string "gewonnen.\p"
+	.string "“Wenn {STR_VAR_1} kommt, müssen wir\n"
+	.string "genug JETONS bereithalten.”\p"
+	.string "Das murmeln die Angestellten der\n"
+	.string "SPIELHALLE, wenn unser Spieler loslegt!\p"
+	.string "Liebe Zuschauer, achtet wie {STR_VAR_1}\n"
+	.string "gut auf eure JETONS, wenn ihr in der\l"
+	.string "SPIELHALLE {STR_VAR_2} spielt.\p"
+	.string "Live aus der SPIELHALLE, wo man die\n"
+	.string "Spannung spürt!\p"
+	.string "Das war’s für heute!$"
+
+gTVFindThatGamerText02_DE:
+	.string "{STR_VAR_1} hat {STR_VAR_2} gespielt\n"
+	.string "und {STR_VAR_3} JETONS verloren.\p"
+	.string "“Wenn {STR_VAR_1} kommt, steigen\n"
+	.string "unsere JETON-Verkäufe.”\p"
+	.string "Das sagen die Angestellten der\n"
+	.string "SPIELHALLE, wenn unser Spieler loslegt!$"
+
+gTVFindThatGamerText03_DE:
+	.string "Liebe Zuschauer, achtet wie {STR_VAR_1}\n"
+	.string "gut auf eure JETONS, wenn ihr in der\l"
+	.string "SPIELHALLE {STR_VAR_2} spielt.\p"
+	.string "Live aus der SPIELHALLE, wo man die\n"
+	.string "Spannung spürt!\p"
+	.string "Das war’s für heute!$"
+
+gTVHoennTreasureInvestigatorsText00_DE:
+	.string "HOENNS SCHATZSUCHER!\p"
+	.string "Hallo, Leute! In letzter Zeit geheime\n"
+	.string "Items gefunden?\p"
+	.string "Wie immer prüfen wir\n"
+	.string "Augenzeugenberichte von Geheimnissen\l"
+	.string "aus aller Welt!\p"
+	.string "Beginnen wir mit einem Brief. Darin\n"
+	.string "steht: “{STR_VAR_1} entdeckt!”$"
+
+gTVHoennTreasureInvestigatorsText01_DE:
+	.string "Wow, diesen Brief müssen wir uns\n"
+	.string "ansehen! Ich lese ihn euch vor.\p"
+	.string "…Liebe SCHATZSUCHER, ich hoffe, es\n"
+	.string "geht euch gut.\p"
+	.string "Ich habe vor Kurzem {STR_VAR_2} in der\n"
+	.string "Nähe von {STR_VAR_3} gesehen.\p"
+	.string "Der TRAINER hat {STR_VAR_1} gefunden.\n"
+	.string "Ich war ganz neidisch.\p"
+	.string "…Gut gemacht, {STR_VAR_2}!\p"
+	.string "Liebe Zuschauer, lasst euch motivieren,\n"
+	.string "eure DETEKTOREN einzuschalten und zu\l"
+	.string "suchen!\p"
+	.string "Ich warte auf spannende Neuigkeiten\n"
+	.string "von euch allen!$"
+
+gTVHoennTreasureInvestigatorsText02_DE:
+	.string "Wow, diesen Brief müssen wir uns\n"
+	.string "ansehen! Ich lese ihn euch vor.\p"
+	.string "…Liebe SCHATZSUCHER, ich hoffe, es\n"
+	.string "geht euch gut.\p"
+	.string "Ich habe vor Kurzem {STR_VAR_2} auf\n"
+	.string "einer Fähre gesehen.\p"
+	.string "Der TRAINER hat {STR_VAR_1} gefunden.\n"
+	.string "Ich war ganz neidisch.\p"
+	.string "…Gut gemacht, {STR_VAR_2}!\p"
+	.string "Liebe Zuschauer, lasst euch motivieren,\n"
+	.string "eure DETEKTOREN einzuschalten und zu\l"
+	.string "suchen!\p"
+	.string "Ich warte auf spannende Neuigkeiten\n"
+	.string "von euch allen!$"
+
+gTVInSearchOfTrainersText00_DE:
+	.string "AUF DER SUCHE NACH TRAINERN…\p"
+	.string "GABBY: Hi! Heute bin ich in der Nähe von\n"
+	.string "{STR_VAR_1}.\p"
+	.string "Wir suchen vielversprechende neue\n"
+	.string "Talente.\p"
+	.string "Heute richten wir unsere Linse auf den\n"
+	.string "TRAINER {PLAYER}.\p"
+	.string "Irgendetwas an diesem TRAINER hat\n"
+	.string "unser Interesse geweckt.$"
+
+gTVInSearchOfTrainersText01_DE:
+	.string "Wir haben schon einmal gegen {PLAYER}\n"
+	.string "gekämpft, aber der TRAINER hat sich\l"
+	.string "eindeutig verbessert.\p"
+	.string "Ich wusste, dass wir jemand Besonderem\n"
+	.string "auf der Spur sind, als wir diesen\l"
+	.string "TRAINER entdeckt haben!$"
+
+gTVInSearchOfTrainersText02_DE:
+	.string "Wie man am besten herausfindet, wie\n"
+	.string "stark ein TRAINER ist…\p"
+	.string "Na ja, am schnellsten durch einen Kampf.\n"
+	.string "Also begannen wir unsere Untersuchung!\p"
+	.string "… …\p"
+	.string "So kam es zum Kampf gegen {PLAYER}.\p"
+	.string "In einer überlegenen Vorstellung\n"
+	.string "wurden wir plattgewalzt, aufgerollt und\l"
+	.string "beiseitegeworfen!\p"
+	.string "{PLAYER} ist gnadenlos stark…\p"
+	.string "Hier unsere Eindrücke nach dem Kampf\n"
+	.string "gegen unseren TRAINER der Sendung.$"
+
+gTVInSearchOfTrainersText03_DE:
+	.string "Die Kombination von {STR_VAR_1} und\n"
+	.string "{STR_VAR_3} war göttlich!\p"
+	.string "Wie {STR_VAR_1} und {STR_VAR_3} sich\n"
+	.string "mitten im Kampf selbstlos unterstützt\l"
+	.string "haben…\p"
+	.string "Das war ein herrlicher Anblick!\p"
+	.string "{STR_VAR_2} war die letzte Attacke des\n"
+	.string "TRAINERS in unserem Kampf.\p"
+	.string "Die Attacke {STR_VAR_2} ist das Zeichen\n"
+	.string "der Freundschaft von {STR_VAR_1} und\l"
+	.string "{STR_VAR_3}!$"
+
+gTVInSearchOfTrainersText04_DE:
+	.string "…Durch diese Begegnung habe ich das\n"
+	.string "Selbstvertrauen verloren.\p"
+	.string "Wir wurden besiegt, bevor wir einen\n"
+	.string "einzigen Angriff starten konnten.\l"
+	.string "Ohhh… Schnief…\p"
+	.string "Trotzdem sind die Kämpfe von {PLAYER}\n"
+	.string "sehenswert.\p"
+	.string "Ich empfehle selbstbewussten\n"
+	.string "TRAINERN, {PLAYER} herauszufordern.$"
+
+gTVInSearchOfTrainersText05_DE:
+	.string "Dazu gibt es nur eins zu sagen: Wirf\n"
+	.string "bloß keinen POKéBALL in einem\l"
+	.string "TRAINER-Kampf!\p"
+	.string "{PLAYER} ist zwar stark, hat aber keine\n"
+	.string "Ahnung von den Grundregeln.\p"
+	.string "An unsere Zuschauer habe ich eine\n"
+	.string "Bitte.\p"
+	.string "Wenn ihr {PLAYER} seht, ermahnt diesen\n"
+	.string "TRAINER bitte!$"
+
+gTVInSearchOfTrainersText06_DE:
+	.string "{PLAYER} kann die Aktionen des Gegners\n"
+	.string "gut vorhersehen.\p"
+	.string "Das Timing beim Item-Einsatz war\n"
+	.string "bemerkenswert effektiv!$"
+
+gTVInSearchOfTrainersText07_DE:
+	.string "Ehrlich gesagt dachte ich, ich wäre\n"
+	.string "vielleicht sogar ziemlich gut.\p"
+	.string "Wir haben zwar verloren, aber es war ein\n"
+	.string "heiß umkämpfter Kampf.\p"
+	.string "Aber wenn du gegen mich Mühe hast, hast\n"
+	.string "du noch einen weiten Weg vor dir,\l"
+	.string "{PLAYER}!$"
+
+gTVInSearchOfTrainersText08_DE:
+	.string "Nach unserem Kampf baten wir {PLAYER}\n"
+	.string "um eine knappe Zusammenfassung.\p"
+	.string "Der TRAINER antwortete: “{STR_VAR_1}.”\p"
+	.string "{STR_VAR_2} und {STR_VAR_3} von\n"
+	.string "{PLAYER}… Und “{STR_VAR_1}”…\p"
+	.string "Mmm! Das ist tiefgründig! Hinter diesem\n"
+	.string "Zitat steckt eine tiefe Bedeutung!\p"
+	.string "Kein Wunder, ein guter TRAINER hat\n"
+	.string "Gutes zu sagen.\p"
+	.string "Das war’s für heute! Bis zur nächsten\n"
+	.string "Sendung!$"
+
+gTVMassOutbreakText00_DE:
+	.string "Hallo! Zeit für die POKéMON-NEWS.\p"
+	.string "Uns erreicht gerade die Meldung über\n"
+	.string "ein sehr seltenes Ereignis.\p"
+	.string "Es gibt Berichte über ein\n"
+	.string "Massenauftreten von {STR_VAR_2} in der\l"
+	.string "Nähe von {STR_VAR_1}.\p"
+	.string "{STR_VAR_2} ist, wie ihr wahrscheinlich\n"
+	.string "wisst, ein seltenes und schwer zu\l"
+	.string "findendes POKéMON.\p"
+	.string "Das klingt nach einer seltenen\n"
+	.string "Gelegenheit, das rätselhafte\l"
+	.string "Massenauftreten von {STR_VAR_2} in\l"
+	.string "freier Wildbahn zu erleben.\p"
+	.string "Das waren die POKéMON-NEWS.$"
+
+gTVNameRaterText00_DE:
+	.string "Und jetzt ist es Zeit für… DIE\n"
+	.string "NAMENSBEWERTER-SHOW.\p"
+	.string "Ich sage die Zukunft deines POKéMON\n"
+	.string "anhand des Spitznamens voraus, den du\l"
+	.string "ihm gegeben hast.\p"
+	.string "Ich gebe Ratschläge, und zwar\n"
+	.string "hilfreiche.\p"
+	.string "Heute deute ich den Spitznamen\n"
+	.string "{STR_VAR_3} von {STR_VAR_2}, dem\l"
+	.string "POKéMON von {STR_VAR_1}.\p"
+	.string "Hmhm…\p"
+	.string "Hmm… Dieser Spitzname ist…$"
+
+gTVNameRaterText01_DE:
+	.string "Ein Spitzname, der auf vielfältiges\n"
+	.string "Talent hindeutet.\p"
+	.string "Ich rate diesem TRAINER, Mut zu fassen\n"
+	.string "und sich vielen Herausforderungen zu\l"
+	.string "stellen.$"
+
+gTVNameRaterText02_DE:
+	.string "Ein Spitzname, der perfekt zu\n"
+	.string "{STR_VAR_1}, dem Namen des TRAINERS,\l"
+	.string "passt.\p"
+	.string "Er deutet auf eine feine Partnerschaft\n"
+	.string "mit präzisem Timing hin.$"
+
+gTVNameRaterText03_DE:
+	.string "Ein Spitzname für ein einzigartiges\n"
+	.string "POKéMON!\p"
+	.string "Richtig aufgezogen, wird die\n"
+	.string "Einzigartigkeit dieses POKéMON\l"
+	.string "überreich erblühen!$"
+
+gTVNameRaterText04_DE:
+	.string "Ein Spitzname, der die fürsorgliche und\n"
+	.string "mitfühlende Seite von POKéMON fördert.\p"
+	.string "Richtig aufgezogen, wird dieses\n"
+	.string "POKéMON echte Wärme zeigen!$"
+
+gTVNameRaterText05_DE:
+	.string "Ein sehr feiner Spitzname, der auf\n"
+	.string "künftige Größe hindeutet.\p"
+	.string "Ich bin gespannt, was die Zukunft für\n"
+	.string "dieses POKéMON bereithält.$"
+
+gTVNameRaterText06_DE:
+	.string "Ein guter Spitzname, der das POKéMON\n"
+	.string "gesund und munter halten sollte!\p"
+	.string "Dieses POKéMON sollte lange, lange fit\n"
+	.string "und robust bleiben.$"
+
+gTVNameRaterText07_DE:
+	.string "Ein guter Spitzname, der das POKéMON\n"
+	.string "sehr aktiv machen sollte!\p"
+	.string "Ich denke, dieses POKéMON wird im Kampf\n"
+	.string "eine starke Leistung zeigen.$"
+
+gTVNameRaterText08_DE:
+	.string "Ein ansprechender Spitzname, der das\n"
+	.string "POKéMON sehr charmant machen sollte!\p"
+	.string "Ich zweifle nicht, dass dieses POKéMON\n"
+	.string "bei POKéMON-WETTBEWERBEN alle\l"
+	.string "bezaubern wird.$"
+
+gTVNameRaterText09_DE:
+	.string "Der Spitzname {STR_VAR_1} wurzelt im\n"
+	.string "Buchstaben “{STR_VAR_3}”.\p"
+	.string "Dieser wird vom Anfangsbuchstaben\n"
+	.string "“{STR_VAR_2}” gestützt, was dem\l"
+	.string "Spitznamen eine solide Präsenz\l"
+	.string "verleiht.$"
+
+gTVNameRaterText10_DE:
+	.string "Der Spitzname {STR_VAR_1} ist auf\n"
+	.string "angenehme Weise sehr wohlgeformt.\p"
+	.string "Die Buchstaben “{STR_VAR_2}” und\n"
+	.string "“{STR_VAR_3}”, das ist bemerkenswert\l"
+	.string "gut!$"
+
+gTVNameRaterText11_DE:
+	.string "Der Spitzname {STR_VAR_1} hat etwas\n"
+	.string "Erhabenes, Fließendes.\p"
+	.string "Der Übergang vom Anfangsbuchstaben\n"
+	.string "“{STR_VAR_2}” zu “{STR_VAR_3}” ist\l"
+	.string "besonders wunderbar.$"
+
+gTVNameRaterText12_DE:
+	.string "Sehen wir uns noch andere Beispiele für\n"
+	.string "schöne Spitznamen an, ja?$"
+
+gTVNameRaterText13_DE:
+	.string "Nehmen wir dieses Beispiel. Man nimmt\n"
+	.string "einen Teil des TRAINER-Namens\l"
+	.string "{STR_VAR_1} und erhält den schönen\l"
+	.string "Spitznamen {STR_VAR_2}{STR_VAR_3}.$"
+
+gTVNameRaterText14_DE:
+	.string "Der Spitzname {STR_VAR_2}{STR_VAR_3}\n"
+	.string "würde auch recht gut passen.$"
+
+gTVNameRaterText15_DE:
+	.string "Der Artname {STR_VAR_2} des POKéMON\n"
+	.string "könnte als Grundlage für den\l"
+	.string "Spitznamen {STR_VAR_1}{STR_VAR_3}\l"
+	.string "dienen.$"
+
+gTVNameRaterText16_DE:
+	.string "{STR_VAR_1}{STR_VAR_3} wäre ebenfalls\n"
+	.string "ein wirkungsvoller Spitzname.$"
+
+gTVNameRaterText17_DE:
+	.string "Unbedingt vermeiden sollte man den\n"
+	.string "Artnamen eines anderen POKéMON.\p"
+	.string "Zum Beispiel aus dem Namen {STR_VAR_2}\n"
+	.string "den Spitznamen {STR_VAR_1}{STR_VAR_3}\l"
+	.string "zu machen. Das ist inakzeptabel.$"
+
+gTVNameRaterText18_DE:
+	.string "Ich muss sagen, {STR_VAR_1} ist ein\n"
+	.string "recht guter Spitzname.\p"
+	.string "Ich hoffe, der TRAINER behandelt\n"
+	.string "{STR_VAR_1} weiterhin mit Liebe.\p"
+	.string "Das war die heutige Sendung. Mögen wir\n"
+	.string "uns wiedersehen.$"
+
+gTVPokemonAnglerText00_DE:
+	.string "{STR_VAR_2}-ANGLER\p"
+	.string "SPRECHER: Hallo! Heute gibt es Tipps\n"
+	.string "zum Angeln von {STR_VAR_2}.\p"
+	.string "GURU, welchen Rat hast du zum Fangen\n"
+	.string "von {STR_VAR_2}?\p"
+	.string "GURU: Hm? {STR_VAR_2} fangen? Ich sag\n"
+	.string "dir was: Geduld haben und warten.\l"
+	.string "Darauf kommt es an.\p"
+	.string "Siehst du {STR_VAR_1} da drüben? Dieser\n"
+	.string "TRAINER ist ein gutes Beispiel.\p"
+	.string "Ihm sind schon {STR_VAR_3} POKéMON\n"
+	.string "entwischt.\p"
+	.string "Aber {STR_VAR_1} wartet weiter. Kein\n"
+	.string "Aufgeben. Das ist das Gesetz beim\l"
+	.string "Fangen von {STR_VAR_2}.\p"
+	.string "SPRECHER: Verstehe…\p"
+	.string "Oh! {STR_VAR_1} hat endlich ein schwer\n"
+	.string "fassbares {STR_VAR_2} an Land gezogen!\p"
+	.string "Der TRAINER scheint vor lauter Freude\n"
+	.string "den Tränen nahe!\p"
+	.string "Bei diesem glücklichen Gesicht bekomme\n"
+	.string "ich auch Lust aufs Angeln!\p"
+	.string "Liebe Zuschauer, wie wär’s, wenn ihr es\n"
+	.string "auch mal mit {STR_VAR_2}-Angeln\l"
+	.string "versucht?\p"
+	.string "Bis zur nächsten Sendung: Lebt wohl und\n"
+	.string "Petri Heil!$"
+
+gTVPokemonAnglerText01_DE:
+	.string "{STR_VAR_2}-ANGLER\p"
+	.string "SPRECHER: Hallo! Heute gibt es Tipps\n"
+	.string "zum Angeln von {STR_VAR_2}.\p"
+	.string "GURU, welchen Rat hast du zum Fangen\n"
+	.string "von {STR_VAR_2}?\p"
+	.string "GURU: Hm? {STR_VAR_2} fangen? Ich sag\n"
+	.string "dir was: Schwing deine ANGEL mit Kraft!\p"
+	.string "Siehst du {STR_VAR_1} da drüben? Siehst\n"
+	.string "du, wie die ANGEL geführt wird?\p"
+	.string "Dieser TRAINER hat schon {STR_VAR_3}\n"
+	.string "hintereinander gefangen.\p"
+	.string "SPRECHER: Unglaublich! Das ist ja wie\n"
+	.string "ein Sturm…\p"
+	.string "Bei so einer Technik bekomme ich auch\n"
+	.string "Lust aufs Angeln.\p"
+	.string "Liebe Zuschauer, wie wär’s, wenn ihr es\n"
+	.string "auch mal mit {STR_VAR_2}-Angeln\l"
+	.string "versucht?\p"
+	.string "Bis zur nächsten Sendung: Lebt wohl und\n"
+	.string "Petri Heil!$"
+
+gTVPokemonBattleUpdateText00_DE:
+	.string "“POKéMON-KAMPF-UPDATE!”\p"
+	.string "Wir bringen euch die Ergebnisse von\n"
+	.string "POKéMON-Kämpfen, sobald sie\l"
+	.string "eintreffen!$"
+
+gTVPokemonBattleUpdateText01_DE:
+	.string "Die TRAINER {STR_VAR_1} und {STR_VAR_2}\n"
+	.string "traten in einem {STR_VAR_3}\l"
+	.string "gegeneinander an.\p"
+	.string "Das Match endete mit einem Sieg für\n"
+	.string "{STR_VAR_1}!$"
+
+gTVPokemonBattleUpdateText02_DE:
+	.string "Im Kampf war {STR_VAR_2} von\n"
+	.string "{STR_VAR_1} mit {STR_VAR_3} eine\l"
+	.string "gewaltige Macht!$"
+
+gTVPokemonBattleUpdateText03_DE:
+	.string "{STR_VAR_2} von {STR_VAR_1} zeigte eine\n"
+	.string "schwache Leistung, die richtig wehtat.$"
+
+gTVPokemonBattleUpdateText04_DE:
+	.string "Herzlichen Glückwunsch zum Sieg,\n"
+	.string "{STR_VAR_1}!\p"
+	.string "Und dem unterlegenen {STR_VAR_2}\n"
+	.string "wünschen wir nächstes Mal mehr Erfolg!\p"
+	.string "Das war diese Folge von\n"
+	.string "“POKéMON-KAMPF-UPDATE!”$"
+
+gTVPokemonBattleUpdateText05_DE:
+	.string "Die Teams der TRAINER {STR_VAR_1} und\n"
+	.string "{STR_VAR_2} trafen in einem MULTIKAMPF\l"
+	.string "aufeinander.\p"
+	.string "Das Match endete mit einem Sieg für das\n"
+	.string "Team von {STR_VAR_1}.$"
+
+gTVPokemonBattleUpdateText06_DE:
+	.string "Im Kampf war {STR_VAR_2} aus dem Team\n"
+	.string "von {STR_VAR_1} mit {STR_VAR_3} eine\l"
+	.string "gewaltige Macht.$"
+
+gTVPokemonBattleUpdateText07_DE:
+	.string "Die schwache Leistung von {STR_VAR_3}\n"
+	.string "aus dem Team von {STR_VAR_2} tat\l"
+	.string "richtig weh.\p"
+	.string "Herzlichen Glückwunsch zum Sieg deines\n"
+	.string "Teams, {STR_VAR_1}!\p"
+	.string "Und dem unterlegenen Team von\n"
+	.string "{STR_VAR_2} wünschen wir nächstes Mal\l"
+	.string "mehr Erfolg!\p"
+	.string "Das war diese Folge von\n"
+	.string "“POKéMON-KAMPF-UPDATE!”$"
+
+gTVPokemonLotteryWinnerFlashReportText00_DE:
+	.string "Aufregend! Dramatisch!\p"
+	.string "Der BLITZBERICHT ZUM\n"
+	.string "POKéMON-LOTTERIEGEWINNER!\p"
+	.string "Hallo! Wir sind live an der\n"
+	.string "POKéMON-LOTTERIE im Erdgeschoss des\l"
+	.string "KAUFHAUSES von SEEGRASULB CITY!\p"
+	.string "Wie immer ist heute wieder ein\n"
+	.string "glücklicher TRAINER aufgetaucht!\p"
+	.string "Sein Name… {STR_VAR_1}!\p"
+	.string "{STR_VAR_1} hat den {STR_VAR_2} Preis\n"
+	.string "gewonnen und {STR_VAR_3} mit nach\l"
+	.string "Hause genommen!\p"
+	.string "{STR_VAR_1}! Herzlichen Glückwunsch!\p"
+	.string "Liebe Zuschauer, schaut nicht nur zu,\n"
+	.string "macht mit!\p"
+	.string "Wir alle im KAUFHAUS von SEEGRASULB\n"
+	.string "CITY freuen uns auf euren nächsten\l"
+	.string "Besuch!\p"
+	.string "Das war eine Liveübertragung aus dem\n"
+	.string "KAUFHAUS von SEEGRASULB CITY, mit der\l"
+	.string "größten Auswahl in ganz HOENN!$"
+
+gTVPokemonTodayFailedText00_DE:
+	.string "Hallo!\p"
+	.string "Zeit für POKéMON HEUTE!\p"
+	.string "SCHWESTER: Hi! Sind heute alle gut drauf\n"
+	.string "und munter?\p"
+	.string "Heute sehen wir uns {STR_VAR_2} an, das\n"
+	.string "POKéMON von {STR_VAR_1}!\p"
+	.string "BRUDER: Yeah! Genau das machen wir!$"
+
+gTVPokemonTodayFailedText01_DE:
+	.string "Oh! Apropos {STR_VAR_1}…\p"
+	.string "SCHWESTER, ich habe den TRAINER mit\n"
+	.string "eigenen Augen gesehen!\p"
+	.string "SCHWESTER: Oh, was hast du gesehen?\p"
+	.string "BRUDER: Na ja, ich musste nach\n"
+	.string "{STR_VAR_2} reisen.\p"
+	.string "Da bin ich zufällig {STR_VAR_1}\n"
+	.string "begegnet, der gerade das POKéMON\l"
+	.string "{STR_VAR_3} fangen wollte, aber…$"
+
+gTVPokemonTodayFailedText02_DE:
+	.string "Das POKéMON ist entkommen!\p"
+	.string "Dabei wurden so viele POKéBÄLLE\n"
+	.string "verschwendet: {STR_VAR_2}!\p"
+	.string "Du hättest den frustrierten\n"
+	.string "Gesichtsausdruck von {STR_VAR_1}\l"
+	.string "sehen sollen, als das POKéMON\l"
+	.string "abgehauen ist!$"
+
+gTVPokemonTodayFailedText03_DE:
+	.string "Aber {STR_VAR_1} hat Mist gebaut und\n"
+	.string "das POKéMON besiegt!\p"
+	.string "Dabei wurden so viele POKéBÄLLE\n"
+	.string "verschwendet: {STR_VAR_2}!\p"
+	.string "Du hättest das fassungslose Gesicht\n"
+	.string "von {STR_VAR_1} sehen sollen, als das\l"
+	.string "POKéMON kampfunfähig wurde!$"
+
+gTVPokemonTodayFailedText04_DE:
+	.string "SCHWESTER: Hey! Das ist nicht nett!\p"
+	.string "Man lacht nicht über das Pech anderer\n"
+	.string "Leute!\p"
+	.string "Oh, armer {STR_VAR_1}. Wie schade!\p"
+	.string "BRUDER: Stimmt! Tut mir leid, dass ich\n"
+	.string "gelacht habe.$"
+
+gTVPokemonTodayFailedText05_DE:
+	.string "SCHWESTER: Bufufu…\p"
+	.string "BRUDER: Hey! Du hast doch auch gelacht!\p"
+	.string "SCHWESTER: Hä?!\p"
+	.string "Ich habe nicht gelacht! Ehrlich nicht!\p"
+	.string "Oh, armer {STR_VAR_1}. Wie schade!\p"
+	.string "BRUDER: …$"
+
+gTVPokemonTodayFailedText06_DE:
+	.string "SCHWESTER: Genug Unsinn! Sehen wir uns\n"
+	.string "das POKéMON des Tages an…\p"
+	.string "Hä? Die Zeit ist schon um?\p"
+	.string "Ooch! Heute konnten wir kein POKéMON\n"
+	.string "vorstellen!\p"
+	.string "BRUDER: Bis zum nächsten Mal!\p"
+	.string "SCHWESTER: Hey, beende die Sendung\n"
+	.string "nicht ohne mich!$"
+
+gTVPokemonTodaySuccessfulText01_DE:
+	.string "SCHWESTER: {STR_VAR_1} hat dem\n"
+	.string "{STR_VAR_2} den Spitznamen {STR_VAR_3}\l"
+	.string "gegeben!\p"
+	.string "Klingt, als würde {STR_VAR_3} gut und\n"
+	.string "liebevoll umsorgt!$"
+
+gTVPokemonTodaySuccessfulText02_DE:
+	.string "BRUDER: Der TRAINER musste so viele\n"
+	.string "POKéBÄLLE werfen, um es zu fangen:\l"
+	.string "{STR_VAR_3}!\p"
+	.string "Am Ende reichte ein einziger\n"
+	.string "{STR_VAR_2}, um es zu fangen!$"
+
+gTVPokemonTodaySuccessfulText03_DE:
+	.string "SCHWESTER: Wenn es so leicht zu fangen\n"
+	.string "war, muss das Schicksal {STR_VAR_1} und\l"
+	.string "das {STR_VAR_2} zusammengeführt\l"
+	.string "haben!$"
+
+gTVPokemonTodaySuccessfulText04_DE:
+	.string "SCHWESTER: Wow! Wie toll!\p"
+	.string "Aber man sagt ja, ein POKéMON, das viel\n"
+	.string "Mühe beim Fangen kostet, gewinnt die\l"
+	.string "Liebe seines TRAINERS!$"
+
+gTVPokemonTodaySuccessfulText05_DE:
+	.string "SCHWESTER: Das {STR_VAR_2} von\n"
+	.string "{STR_VAR_1} ist ein besonderes POKéMON,\l"
+	.string "denn es wurde mit einem unbezahlbaren\l"
+	.string "MEISTERBALL gefangen!\p"
+	.string "BRUDER: Wow! Das ist mega-genial!\p"
+	.string "SCHWESTER: {STR_VAR_1} wollte dieses\n"
+	.string "{STR_VAR_2} bestimmt unbedingt haben!$"
+
+gTVPokemonTodaySuccessfulText06_DE:
+	.string "BRUDER: Und dann diesem {STR_VAR_2} den\n"
+	.string "Spitznamen {STR_VAR_3} zu geben…\p"
+	.string "Da bekommt man einen guten Eindruck\n"
+	.string "vom TRAINER-Gespür von {STR_VAR_1}.\p"
+	.string "SCHWESTER: Da stimme ich zu!$"
+
+gTVPokemonTodaySuccessfulText07_DE:
+	.string "Ich würde diesen Spitznamen einem\n"
+	.string "{STR_VAR_3} geben!\p"
+	.string "BRUDER: Woah! Das könnte der Anfang\n"
+	.string "von etwas Neuem sein!$"
+
+gTVPokemonTodaySuccessfulText08_DE:
+	.string "{STR_VAR_2}, das {STR_VAR_1}? Klingt\n"
+	.string "das nicht perfekt?\p"
+	.string "Die Buchstaben und alles, sie passen\n"
+	.string "genau zum POKéMON {STR_VAR_1}!\p"
+	.string "BRUDER: Ja, stimmt genau!$"
+
+gTVPokemonTodaySuccessfulText09_DE:
+	.string "Soweit ich weiß, hat noch nie ein\n"
+	.string "TRAINER seinem {STR_VAR_1} den\l"
+	.string "Spitznamen {STR_VAR_2} gegeben!\p"
+	.string "BRUDER: Das zeigt nur, was für einen\n"
+	.string "tollen Geschmack der TRAINER bei\l"
+	.string "Spitznamen hat!$"
+
+gTVPokemonTodaySuccessfulText10_DE:
+	.string "Wenn ich das nächste Mal ein POKéMON\n"
+	.string "fange, nenne ich es {STR_VAR_2}.\p"
+	.string "BRUDER: Hä? Ich auch! Ich nehme auch\n"
+	.string "den Spitznamen {STR_VAR_2}!$"
+
+gTVPokemonTodaySuccessfulText11_DE:
+	.string "SCHWESTER: Oh nein! Schau mal, wie spät\n"
+	.string "es ist!\p"
+	.string "Na, Leute, das war’s für heute. Bis zum\n"
+	.string "nächsten Mal!\p"
+	.string "BRUDER: Denkt daran, nächstes Mal\n"
+	.string "könnte euer POKéMON im Rampenlicht\l"
+	.string "stehen!$"
+
+gTVRecentHappeningsText00_DE:
+	.string "Hallo, Zeit für AKTUELLE EREIGNISSE.\p"
+	.string "Für POKéMON-TRAINER ist jeder Tag eine\n"
+	.string "Geschichte wie aus dem Bilderbuch.\p"
+	.string "Wir möchten euch einige dieser\n"
+	.string "POKéMON-Geschichten vorstellen.\p"
+	.string "Heute erzählen wir die Geschichte von\n"
+	.string "TRAINER {STR_VAR_1}.\p"
+	.string "Was hat {STR_VAR_1} kürzlich erlebt?\n"
+	.string "Finden wir es heraus.\p"
+	.string "Mal sehen…$"
+
+gTVRecentHappeningsText01_DE:
+	.string "War das nicht aufschlussreich?\p"
+	.string "Die Geschichte zeigt klar, was\n"
+	.string "{STR_VAR_1} kürzlich erlebt hat. Als\l"
+	.string "wären wir als Zeugen dabei gewesen!$"
+
+gTVRecentHappeningsText02_DE:
+	.string "“{STR_VAR_3}.” Das betont die\n"
+	.string "Geschichte und gibt ihr Tiefe.$"
+
+gTVRecentHappeningsText03_DE:
+	.string "“{STR_VAR_3}.” Das gibt der Geschichte\n"
+	.string "ein Gefühl für den Ort. Man kann sich\l"
+	.string "den Schauplatz richtig vorstellen.$"
+
+gTVRecentHappeningsText04_DE:
+	.string "Der Teil “{STR_VAR_3}” der Geschichte\n"
+	.string "ist sehr ausdrucksstark.$"
+
+gTVRecentHappeningsText05_DE:
+	.string "{STR_VAR_1} hat eine wunderbare\n"
+	.string "Geschichte mit POKéMON erzählt.\p"
+	.string "Und jetzt hat sich die Geschichte von\n"
+	.string "{STR_VAR_1} auch in deine Seele\l"
+	.string "eingebrannt.\p"
+	.string "Das war’s für heute. Schalt nächstes\n"
+	.string "Mal wieder ein.$"
+
+gTVSafariFanClubText00_DE:
+	.string "SAFARI-FANKLUB!\p"
+	.string "REPORTER: Na, Freunde! Werft ihr fleißig\n"
+	.string "SAFARIBÄLLE?\p"
+	.string "Ich bin hier in der SAFARI-ZONE,\n"
+	.string "randvoll mit tollen POKéMON!\p"
+	.string "Plaudern wir gleich mal mit diesem\n"
+	.string "netten SAFARI-FÜHRER!\p"
+	.string "Na, Kumpel, wie schlagen sich die\n"
+	.string "TRAINER?$"
+
+gTVSafariFanClubText01_DE:
+	.string "FÜHRER: Alle scheinen sich richtig ins\n"
+	.string "Zeug zu legen.\p"
+	.string "{STR_VAR_1} macht sich besonders gut.\p"
+	.string "Neulich hat {STR_VAR_1} {STR_VAR_2}\n"
+	.string "POKéMON gefangen.$"
+
+gTVSafariFanClubText02_DE:
+	.string "Der TRAINER geht geschickt mit {POKEBLOCK} um. Hat\n"
+	.string "damals {STR_VAR_2} benutzt, glaube ich.$"
+
+gTVSafariFanClubText03_DE:
+	.string "Der TRAINER hat keinen einzigen {POKEBLOCK}\n"
+	.string "benutzt! Keinen einzigen!\p"
+	.string "Da sieht man den Profi.$"
+
+gTVSafariFanClubText04_DE:
+	.string "REPORTER: Ach, wirklich?\p"
+	.string "Klingt, als wäre unser Freund\n"
+	.string "{STR_VAR_1} ein echter SAFARI-Meister!\p"
+	.string "FÜHRER: Hoffentlich kommt der TRAINER\n"
+	.string "wieder und zeigt uns seine tolle\l"
+	.string "Technik.$"
+
+gTVSafariFanClubText05_DE:
+	.string "FÜHRER: Niemand scheint sich besonders\n"
+	.string "gut zu schlagen.\p"
+	.string "{STR_VAR_1} hatte besonders Pech.\p"
+	.string "Neulich hat der TRAINER nur {STR_VAR_2}\n"
+	.string "POKéMON gefangen.$"
+
+gTVSafariFanClubText06_DE:
+	.string "FÜHRER: Niemand scheint sich besonders\n"
+	.string "gut zu schlagen.\p"
+	.string "{STR_VAR_1} hatte besonders Pech.\p"
+	.string "Neulich hat der TRAINER kein einziges\n"
+	.string "POKéMON gefangen. Kein einziges!$"
+
+gTVSafariFanClubText07_DE:
+	.string "Der TRAINER benutzt zwar {POKEBLOCK}. Hat damals\n"
+	.string "{STR_VAR_2} benutzt, glaube ich.\p"
+	.string "Aber Mann, ich wünschte, der TRAINER\n"
+	.string "würde etwas besser werden.$"
+
+gTVSafariFanClubText08_DE:
+	.string "Ich glaube, der TRAINER hätte mehr\n"
+	.string "Glück mit {POKEBLOCK}, die damals gar nicht benutzt\l"
+	.string "wurden.$"
+
+gTVSafariFanClubText09_DE:
+	.string "REPORTER: Ach, wirklich?\p"
+	.string "Klingt, als bräuchte unser Freund\n"
+	.string "{STR_VAR_1} mehr SAFARI-Erfahrung.\p"
+	.string "FÜHRER: Hoffentlich kommt der TRAINER\n"
+	.string "immer wieder, um den Dreh rauszukriegen.$"
+
+gTVSafariFanClubText10_DE:
+	.string "REPORTER: Ganz richtig! Sich\n"
+	.string "Herausforderungen zu stellen ist\l"
+	.string "wichtig!\p"
+	.string "Liebe Zuschauer, kommt in die\n"
+	.string "SAFARI-ZONE und stellt euch selbst der\l"
+	.string "Herausforderung!\p"
+	.string "Bis zum nächsten Mal, tschüssikowski!$"
+
+gTVSecretBaseVisitText00_DE:
+	.string "Hallo, Leute! Es ist wieder Zeit für\n"
+	.string "GEHEIMBASIS-BESUCH.\p"
+	.string "Heute besuchen wir die GEHEIMBASIS von\n"
+	.string "{STR_VAR_1}.\p"
+	.string "Wie hat {STR_VAR_1} die GEHEIMBASIS\n"
+	.string "gestaltet?\p"
+	.string "Finden wir es heraus! … … … … … …$"
+
+gTVSecretBaseVisitText01_DE:
+	.string "Oh! Wie wunderbar!\p"
+	.string "Dieses {STR_VAR_2}… Das hätte man hier\n"
+	.string "nicht erwartet!$"
+
+gTVSecretBaseVisitText02_DE:
+	.string "Oh! Wie bemerkenswert!\p"
+	.string "Hier gibt es kein einziges Möbelstück\n"
+	.string "und keine Einrichtung!\p"
+	.string "Normalsterbliche könnten diese kühne\n"
+	.string "Aussage niemals nachahmen!\p"
+	.string "Es ist schlicht, aber es strotzt, ja,\n"
+	.string "strotzt vor Wildheit!\p"
+	.string "Hut ab, {STR_VAR_1}. Das konntest nur\n"
+	.string "du sein!$"
+
+gTVSecretBaseVisitText03_DE:
+	.string "Oh! Ich verstehe! Glasklar verstehe ich\n"
+	.string "es!\p"
+	.string "Dass dieses {STR_VAR_2} hier steht… Das\n"
+	.string "ist eine wirkungsvolle Botschaft!$"
+
+gTVSecretBaseVisitText04_DE:
+	.string "Oh! Ich verstehe! Glasklar verstehe ich\n"
+	.string "es!\p"
+	.string "Dieser Raum wird absichtlich frei von\n"
+	.string "Einrichtung gehalten!\p"
+	.string "Das ist eine wirkungsvolle Botschaft!$"
+
+gTVSecretBaseVisitText05_DE:
+	.string "Wuuuh!\p"
+	.string "Die Kombination von {STR_VAR_2} mit\n"
+	.string "{STR_VAR_3}!\p"
+	.string "Wenn das keine Traumkombination ist!$"
+
+gTVSecretBaseVisitText06_DE:
+	.string "Wuuuh!\p"
+	.string "Dieses {STR_VAR_2} genau hier zu\n"
+	.string "platzieren…\p"
+	.string "Es erfüllt die ganze GEHEIMBASIS mit\n"
+	.string "seiner Präsenz!$"
+
+gTVSecretBaseVisitText07_DE:
+	.string "Wuuuh!\p"
+	.string "Hier steht gar nichts.\p"
+	.string "Dieser leere Raum wirkt sich auf die\n"
+	.string "ganze GEHEIMBASIS aus.$"
+
+gTVSecretBaseVisitText08_DE:
+	.string "Oh! Da kommt {STR_VAR_1}! Fordern wir\n"
+	.string "den TRAINER heraus!\p"
+	.string "… … … … … … … … … … … …$"
+
+gTVSecretBaseVisitText09_DE:
+	.string "Seufz… Das muss man {STR_VAR_1} lassen.\p"
+	.string "Die POKéMON des TRAINERS waren des\n"
+	.string "CHAMP-Titels wirklich würdig.\p"
+	.string "Sie bewiesen eindrucksvoll, wie stark\n"
+	.string "{STR_VAR_1} als TRAINER ist.\p"
+	.string "Dass das {STR_VAR_2} die Attacke\n"
+	.string "{STR_VAR_3} beherrschte…\p"
+	.string "Das zeigt, was für ein TRAINER\n"
+	.string "{STR_VAR_1} ist.\p"
+	.string "Das war wirklich eine Lektion!$"
+
+gTVSecretBaseVisitText10_DE:
+	.string "Aiyeeh! Das muss man {STR_VAR_1}\n"
+	.string "lassen.\p"
+	.string "Die POKéMON des TRAINERS waren\n"
+	.string "ungeheuer stark!\p"
+	.string "Sie bewiesen eindrucksvoll die\n"
+	.string "Zähigkeit von {STR_VAR_1} als TRAINER.\p"
+	.string "Dass das {STR_VAR_2} die Attacke\n"
+	.string "{STR_VAR_3} beherrschte…\p"
+	.string "Das zeigt, was für ein TRAINER\n"
+	.string "{STR_VAR_1} ist.\p"
+	.string "Das war wirklich eine Lektion!$"
+
+gTVSecretBaseVisitText11_DE:
+	.string "Wuuuh! Das muss man {STR_VAR_1} lassen.\p"
+	.string "Die POKéMON des TRAINERS wurden\n"
+	.string "eindeutig ausgewogen aufgezogen.\p"
+	.string "Sie bewiesen eindrucksvoll die Umsicht\n"
+	.string "von {STR_VAR_1} als TRAINER.\p"
+	.string "Dass das {STR_VAR_2} die Attacke\n"
+	.string "{STR_VAR_3} beherrschte…\p"
+	.string "Das zeigt, was für ein TRAINER\n"
+	.string "{STR_VAR_1} ist.\p"
+	.string "Das war wirklich eine Lektion!$"
+
+gTVSecretBaseVisitText12_DE:
+	.string "Na, na! Das muss man {STR_VAR_1} lassen.\p"
+	.string "Die POKéMON des TRAINERS zeigten\n"
+	.string "großes Potenzial für die Zukunft.\p"
+	.string "Sie verkörperten die Hoffnungen und\n"
+	.string "Träume von {STR_VAR_1}.\p"
+	.string "Dass das {STR_VAR_2} die Attacke\n"
+	.string "{STR_VAR_3} beherrschte…\p"
+	.string "Das zeigt, was für ein TRAINER\n"
+	.string "{STR_VAR_1} ist.\p"
+	.string "Das war wirklich eine Lektion!$"
+
+gTVSecretBaseVisitText13_DE:
+	.string "Ich muss sagen, was für eine großartige\n"
+	.string "GEHEIMBASIS!\p"
+	.string "Liebe Zuschauer, wenn ihr die\n"
+	.string "Gelegenheit habt, besucht die\l"
+	.string "GEHEIMBASIS von {STR_VAR_1}.\p"
+	.string "Bis zum nächsten Mal, adieu!$"
+
+gTVThePokemonBattleSeminarText00_DE:
+	.string "DAS POKéMON-KAMPFSEMINAR!\p"
+	.string "Wir untersuchen Kämpfe, um von anderen\n"
+	.string "zu lernen.\p"
+	.string "Die heutige Fallstudie ist der Kampf\n"
+	.string "von {STR_VAR_1}.\p"
+	.string "{STR_VAR_1}s {STR_VAR_2} kämpfte gegen\n"
+	.string "ein {STR_VAR_3}…$"
+
+gTVThePokemonBattleSeminarText01_DE:
+	.string "Und es setzte die Attacke {STR_VAR_3}\n"
+	.string "gegen {STR_VAR_2} ein…\p"
+	.string "Hmm… {STR_VAR_1}! Das ist falsch!$"
+
+gTVThePokemonBattleSeminarText02_DE:
+	.string "Neben dieser unglückseligen Attacke\n"
+	.string "beherrschte {STR_VAR_1} des TRAINERS\l"
+	.string "außerdem$"
+
+gTVThePokemonBattleSeminarText03_DE:
+	.string "die Attacken {STR_VAR_1}, {STR_VAR_2}\n"
+	.string "und {STR_VAR_3}.$"
+
+gTVThePokemonBattleSeminarText04_DE:
+	.string "die Attacken {STR_VAR_1} und\n"
+	.string "{STR_VAR_2}.$"
+
+gTVThePokemonBattleSeminarText05_DE:
+	.string "die Attacke {STR_VAR_2}.$"
+
+gTVThePokemonBattleSeminarText06_DE:
+	.string "Was hätte der TRAINER in dieser Lage\n"
+	.string "also einsetzen sollen?\p"
+	.string "… … … … … … Die Attacke {STR_VAR_1}!\p"
+	.string "Die Attacke {STR_VAR_1} wäre eindeutig\n"
+	.string "besser gewesen als {STR_VAR_2}.\p"
+	.string "Liebe Zuschauer, lernt aus diesem Fall\n"
+	.string "und kämpft mit Köpfchen!\p"
+	.string "Bis zum nächsten Mal, lebt wohl!$"
+
+gTVTodaysRivalTrainerText00_DE:
+	.string "DER RIVALE DES TAGES!\p"
+	.string "Hallo, liebe POKéMON-TRAINER! Wie geht\n"
+	.string "es uns allen heute?\p"
+	.string "Heute nehmen wir, wie jeden Tag, einen\n"
+	.string "unserer Rivalen unter die Lupe!$"
+
+gTVTodaysRivalTrainerText01_DE:
+	.string "Und wie viele ORDEN hat unser Rivale? Es\n"
+	.string "sind {STR_VAR_1}!$"
+
+gTVTodaysRivalTrainerText02_DE:
+	.string "Aber unser Rivale hat noch keinen\n"
+	.string "einzigen ORDEN!$"
+
+gTVTodaysRivalTrainerText06_DE:
+	.string "Und, wie schneidest du im Vergleich zu\n"
+	.string "{STR_VAR_1} ab?\p"
+	.string "Das Abenteuer geht weiter!\p"
+	.string "Liebe TRAINER!\p"
+	.string "Lasst uns alle weiter vorangehen und\n"
+	.string "unseren Rivalen voraus sein!$"
+
+gTVTodaysRivalTrainerText07_DE:
+	.string "Der Rivale des Tages ist {STR_VAR_1},\n"
+	.string "gerade in der Nähe von {STR_VAR_3}.\p"
+	.string "{STR_VAR_1} hat bisher {STR_VAR_2}\n"
+	.string "POKéMON im POKéDEX registriert.$"
+
+gTVTodaysRivalTrainerText08_DE:
+	.string "Der Rivale des Tages ist {STR_VAR_1},\n"
+	.string "gerade in einer GEHEIMBASIS.\p"
+	.string "{STR_VAR_1} hat bisher {STR_VAR_2}\n"
+	.string "POKéMON im POKéDEX registriert.$"
+
+gTVTodaysRivalTrainerText09_DE:
+	.string "Der Rivale des Tages ist {STR_VAR_1}.\p"
+	.string "Bisher hat {STR_VAR_1} {STR_VAR_2}\n"
+	.string "POKéMON im POKéDEX registriert.$"
+
+gTVTodaysRivalTrainerText10_DE:
+	.string "Der Rivale des Tages ist {STR_VAR_1},\n"
+	.string "gerade auf einer Fähre.\p"
+	.string "{STR_VAR_1} hat bisher {STR_VAR_2}\n"
+	.string "POKéMON im POKéDEX registriert.$"
+
+gTVTrainerFanClubSpecialText00_DE:
+	.string "TRAINER-FANKLUB: {STR_VAR_1}-SPEZIAL!\p"
+	.string "Eine Sondersendung für die Fans von\n"
+	.string "{STR_VAR_1} in ganz HOENN!\p"
+	.string "Heute fragen wir: “Was halten die Leute\n"
+	.string "von {STR_VAR_1}?”\p"
+	.string "Wir haben die Frage {STR_VAR_2} als\n"
+	.string "Vertreter der TRAINER gestellt.\p"
+	.string "Wir fragten: “Wie würdest du\n"
+	.string "{STR_VAR_1} mit einem Wort\l"
+	.string "beschreiben?”\p"
+	.string "Die Antwort: “{STR_VAR_3}.”\p"
+	.string "Respekt, {STR_VAR_2}! Was für eine\n"
+	.string "scharfsinnige Meinung!\p"
+	.string "“{STR_VAR_3} {STR_VAR_1}.” Das klingt\n"
+	.string "so schön!\p"
+	.string "{STR_VAR_2} hat auch die Stärke von\n"
+	.string "{STR_VAR_1} von 0 bis 100 bewertet.$"
+
+gTVTrainerFanClubSpecialText01_DE:
+	.string "Das Ergebnis: {STR_VAR_3} Punkte! Eine\n"
+	.string "wirklich sehr hohe Wertung!\p"
+	.string "{STR_VAR_2} hält offensichtlich sehr\n"
+	.string "viel von {STR_VAR_1}.$"
+
+gTVTrainerFanClubSpecialText02_DE:
+	.string "Das Ergebnis: {STR_VAR_3} Punkte! Eine\n"
+	.string "ziemlich gute Wertung.\p"
+	.string "{STR_VAR_2} sieht {STR_VAR_1} wohl als\n"
+	.string "Rivalen.$"
+
+gTVTrainerFanClubSpecialText03_DE:
+	.string "Das Ergebnis: {STR_VAR_3} Punkte! Eine\n"
+	.string "eher schwache Wertung.\p"
+	.string "{STR_VAR_2} sieht {STR_VAR_1} wohl nur\n"
+	.string "als Handlanger.$"
+
+gTVTrainerFanClubSpecialText04_DE:
+	.string "Das Ergebnis: {STR_VAR_3} Punkt(e)! Eine\n"
+	.string "furchtbare Wertung.\p"
+	.string "{STR_VAR_2} sieht {STR_VAR_1} wohl als\n"
+	.string "Untergebenen.$"
+
+gTVTrainerFanClubSpecialText05_DE:
+	.string "Das war’s, Leute!\p"
+	.string "Ich glaube, wir haben alle etwas Neues\n"
+	.string "über {STR_VAR_1} gelernt.\p"
+	.string "Zum Schluss verabschiede ich mich mit\n"
+	.string "den Worten von {STR_VAR_2}.\p"
+	.string "{STR_VAR_3} {STR_VAR_1}!$"
+
+gTVTrainerFanClubText00_DE:
+	.string "Alle zusammen! TRAINER-FANKLUB!\p"
+	.string "MODERATOR: Wie geht’s euch allen? Heute\n"
+	.string "haben wir die Fans des superbeliebten\l"
+	.string "TRAINERS {STR_VAR_1} versammelt!\p"
+	.string "FANS: Wuuuuuaaaaah!\p"
+	.string "FANS: {STR_VAR_1}!\p"
+	.string "MODERATOR: Leute! Wie findet ihr\n"
+	.string "{STR_VAR_1}?!\p"
+	.string "FANS: Wir lieben {STR_VAR_1}!\p"
+	.string "MODERATOR: Was liebt ihr an\n"
+	.string "{STR_VAR_1}?!$"
+
+gTVTrainerFanClubText01_DE:
+	.string "FANS: Wie cool die POKéBÄLLE geworfen\n"
+	.string "werden!$"
+
+gTVTrainerFanClubText02_DE:
+	.string "FANS: Wie niedlich gerannt wird!$"
+
+gTVTrainerFanClubText03_DE:
+	.string "FANS: Wie hart der TRAINER wird, wenn es\n"
+	.string "hart auf hart kommt!$"
+
+gTVTrainerFanClubText04_DE:
+	.string "FANS: Das POKéMON-Wissen des\n"
+	.string "TRAINERS!$"
+
+gTVTrainerFanClubText05_DE:
+	.string "FANS: Die Freundlichkeit des TRAINERS\n"
+	.string "zu allen POKéMON!$"
+
+gTVTrainerFanClubText06_DE:
+	.string "FANS: Die tollen Radfahrkünste des\n"
+	.string "TRAINERS!$"
+
+gTVTrainerFanClubText07_DE:
+	.string "FANS: Der beeindruckende Einkaufsstil\n"
+	.string "des TRAINERS!$"
+
+gTVTrainerFanClubText08_DE:
+	.string "FANS: Wie charmant der TRAINER POKéMON\n"
+	.string "Spitznamen gibt!$"
+
+gTVTrainerFanClubText09_DE:
+	.string "FANS: Wie schick der TRAINER eine\n"
+	.string "GEHEIMBASIS einrichtet!$"
+
+gTVTrainerFanClubText10_DE:
+	.string "FANS: Wie kühn der TRAINER TMs\n"
+	.string "einsetzt!$"
+
+gTVTrainerFanClubText11_DE:
+	.string "MODERATOR: Wie ihr seht, ist {STR_VAR_1}\n"
+	.string "heiß! So heiß, dass man sich verbrennt,\l"
+	.string "autsch!\p"
+	.string "Die FANS von {STR_VAR_1} haben einen\n"
+	.string "besonderen Schlachtruf!\p"
+	.string "MODERATOR: Wenn ich {STR_VAR_1} sage,\n"
+	.string "sagt ihr…\p"
+	.string "FANS: {STR_VAR_2}!\p"
+	.string "FANS: {STR_VAR_3}!\p"
+	.string "FANS: {STR_VAR_2}!\p"
+	.string "FANS: {STR_VAR_3}!\p"
+	.string "MODERATOR: Genau, wenn jemand\n"
+	.string "“{STR_VAR_1}” sagt…\p"
+	.string "antwortet ihr: “{STR_VAR_2}\n"
+	.string "{STR_VAR_3}!”\p"
+	.string "Das klingt so einzigartig! Kein Wunder,\n"
+	.string "dass die Leute FANS von {STR_VAR_1}\l"
+	.string "werden!\p"
+	.string "Okay, du vor dem Fernseher, mach mit!\n"
+	.string "Alle zusammen!\p"
+	.string "MODERATOR: Wenn ich {STR_VAR_1} sage,\n"
+	.string "sagt ihr…\p"
+	.string "FANS: {STR_VAR_2}!\p"
+	.string "FANS: {STR_VAR_3}!\p"
+	.string "FANS: {STR_VAR_2}!\p"
+	.string "FANS: {STR_VAR_3}!\p"
+	.string "MODERATOR: Danke an all die wilden FANS\n"
+	.string "von {STR_VAR_1}! Das war die Show! Bis\l"
+	.string "bald!\p"
+	.string "MODERATOR: Wenn ich {STR_VAR_1} sage,\n"
+	.string "sagt ihr…\p"
+	.string "FANS: {STR_VAR_2}!\p"
+	.string "FANS: {STR_VAR_3}!$"
+
+gTVWhatsNo1InHoennTodayText00_DE:
+	.string "WER IST HEUTE DIE NR. 1 IN HOENN? Ja, es\n"
+	.string "ist wieder so weit!\p"
+	.string "Hallo, liebe Zuschauer! Gebt ihr bei\n"
+	.string "allem, was ihr tut, euer Bestes?\p"
+	.string "Sehen wir uns den TRAINER an, der heute\n"
+	.string "am allerbesten war!\p"
+	.string "Die Nr. 1 des Tages ist niemand anderes\n"
+	.string "als {STR_VAR_1}!$"
+
+gTVWhatsNo1InHoennTodayText01_DE:
+	.string "An einem Tag hat {STR_VAR_1}\n"
+	.string "{STR_VAR_2}-mal an den AUTOMATEN der\l"
+	.string "SPIELHALLE gedreht.\p"
+	.string "Dabei hörte man {STR_VAR_1} murmeln:\n"
+	.string "“Für mich bewegen sich die Walzen gar\l"
+	.string "nicht…” Interessant, oder?$"
+
+gTVWhatsNo1InHoennTodayText02_DE:
+	.string "An einem Tag hat {STR_VAR_1}\n"
+	.string "{STR_VAR_2}-mal ROULETTE in der\l"
+	.string "SPIELHALLE gespielt.\p"
+	.string "Dabei rief {STR_VAR_1}: “Lasst die\n"
+	.string "Kugeln entscheiden!”\p"
+	.string "Der Blick des TRAINERS war fokussiert,\n"
+	.string "das Gesicht voller Konzentration.$"
+
+gTVWhatsNo1InHoennTodayText03_DE:
+	.string "An einem Tag hat {STR_VAR_1}\n"
+	.string "{STR_VAR_2}-mal gegen wilde POKéMON\l"
+	.string "gekämpft!\p"
+	.string "Anscheinend sind die POKéMON von\n"
+	.string "{STR_VAR_1} unvergleichlich stärker\l"
+	.string "geworden.\p"
+	.string "Sie scheinen bereit zu sein, überall,\n"
+	.string "jederzeit und irgendwie zu kämpfen!$"
+
+gTVWhatsNo1InHoennTodayText04_DE:
+	.string "An nur einem Tag hat {STR_VAR_1}\n"
+	.string "{STR_VAR_2}-mal den BEERENMIXER\l"
+	.string "gedreht!\p"
+	.string "Gegen Ende schien selbst {STR_VAR_1}\n"
+	.string "schwindelig zu werden.\p"
+	.string "Der TRAINER torkelte herum wie ein\n"
+	.string "PANDIR!$"
+
+gTVWhatsNo1InHoennTodayText05_DE:
+	.string "An nur einem Tag hat {STR_VAR_1}\n"
+	.string "{STR_VAR_2} BEEREN gepflanzt!\p"
+	.string "Dadurch wurde die Kleidung von\n"
+	.string "{STR_VAR_1} ganz dreckig.\p"
+	.string "Wo der TRAINER gepflanzt hat, sind\n"
+	.string "unzählige Blumen erblüht.\p"
+	.string "Die Blumen sollen die Gemüter der\n"
+	.string "Menschen beruhigen.$"
+
+gTVWhatsNo1InHoennTodayText06_DE:
+	.string "An nur einem Tag hat {STR_VAR_1}\n"
+	.string "{STR_VAR_2} BEEREN gepflückt!\p"
+	.string "Der BEUTEL von {STR_VAR_1} war so\n"
+	.string "voller BEEREN, dass der TRAINER danach\l"
+	.string "kaum laufen konnte!$"
+
+gTVWhatsNo1InHoennTodayText07_DE:
+	.string "An nur einem Tag hat {STR_VAR_1}\n"
+	.string "{STR_VAR_2} Kampfpunkte erhalten!\p"
+	.string "Später sah man {STR_VAR_1} mit der Wahl\n"
+	.string "ringen, die Kampfpunkte gegen ein\l"
+	.string "cooles Item oder eine schicke\l"
+	.string "Einrichtung zu tauschen.\p"
+	.string "Der TRAINER soll beim Grübeln gegrinst\n"
+	.string "haben.$"
+
+gTVWhatsNo1InHoennTodayText08_DE:
+	.string "Na, wenn das nichts ist!\p"
+	.string "{STR_VAR_1}! Du bist die Nr. 1 des Tages!\p"
+	.string "Liebe Zuschauer, nehmt euch ein\n"
+	.string "Beispiel an {STR_VAR_1}! Auch ihr könnt\l"
+	.string "jeden Tag die Nr. 1 sein!$"
+
+gTVWorldOfMastersText00_DE:
+	.string "DIE WELT DER MEISTER\p"
+	.string "Hallo, liebe Zuschauer.\p"
+	.string "Vielleicht kennt ihr einen TRAINER\n"
+	.string "namens {STR_VAR_1}.\p"
+	.string "{STR_VAR_1} ist berühmt als Meister im\n"
+	.string "Fangen von POKéMON.\p"
+	.string "Bei der Suche nach POKéMON setzt\n"
+	.string "{STR_VAR_1} ganz auf sorgfältiges\l"
+	.string "Suchen zu Fuß.\p"
+	.string "An einem denkwürdigen Tag ist der\n"
+	.string "TRAINER rund {STR_VAR_2} Schritte\l"
+	.string "gegangen.\p"
+	.string "Die Zahl der an diesem Tag gefangenen\n"
+	.string "POKéMON erreichte beeindruckende\l"
+	.string "{STR_VAR_3}!$"
+
+gTVWorldOfMastersText01_DE:
+	.string "Diese bemerkenswerte Leistung war wohl\n"
+	.string "nur durch das Vertrauen zwischen dem\l"
+	.string "TRAINER und {STR_VAR_1} möglich.$"
+
+gTVWorldOfMastersText02_DE:
+	.string "Der Meister fing das letzte {STR_VAR_3}\n"
+	.string "des Tages in der Nähe von {STR_VAR_2}.\p"
+	.string "Dieses POKéMON genießt offenbar einen\n"
+	.string "besonderen Status als Rekordhalter.\p"
+	.string "Fähige TRAINER sollten diesen feinen\n"
+	.string "Rekord herausfordern.\p"
+	.string "Das war’s für heute. Schaltet nächstes\n"
+	.string "Mal wieder ein.$"
 
 gText_AbnormalWeatherEnded_Rain_DE:
 	.string "Der gewaltige Wolkenbruch scheint\n"

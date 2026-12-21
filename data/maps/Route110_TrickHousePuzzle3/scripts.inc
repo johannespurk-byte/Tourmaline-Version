@@ -302,7 +302,7 @@ Route110_TrickHousePuzzle3_EventScript_Alan::
 	end
 
 Route110_TrickHousePuzzle3_Text_WroteSecretCodeLockOpened:
-	tm_de 2717
+	tm_de 2943
 	.string "{PLAYER} wrote down the secret code\n"
 	.string "on the door.\p"
 	.string "“TRICK MASTER is coveted.”\n"
@@ -310,45 +310,45 @@ Route110_TrickHousePuzzle3_Text_WroteSecretCodeLockOpened:
 	.string "The lock clicked open!$"
 
 Route110_TrickHousePuzzle3_Text_JustinIntro:
-	tm_de 2712
+	tm_de 2938
 	.string "I keep coming back to this same place!$"
 
 Route110_TrickHousePuzzle3_Text_JustinDefeat:
-	tm_de 2711
+	tm_de 2937
 	.string "I'm already having trouble, and then\n"
 	.string "you have to beat me? It's not fair!$"
 
 Route110_TrickHousePuzzle3_Text_JustinPostBattle:
-	tm_de 2713
+	tm_de 2939
 	.string "It's full of doors here!\n"
 	.string "It's too small and dark in here! Help!$"
 
 Route110_TrickHousePuzzle3_Text_MarthaIntro:
-	tm_de 2715
+	tm_de 2941
 	.string "I don't know what's going on here.\n"
 	.string "I'm starting to feel sad…$"
 
 Route110_TrickHousePuzzle3_Text_MarthaDefeat:
-	tm_de 2714
+	tm_de 2940
 	.string "You… You're awful!$"
 
 Route110_TrickHousePuzzle3_Text_MarthaPostBattle:
-	tm_de 2716
+	tm_de 2942
 	.string "I know I'm weak!\n"
 	.string "And, I have no sense of direction!$"
 
 Route110_TrickHousePuzzle3_Text_AlanIntro:
-	tm_de 2709
+	tm_de 2935
 	.string "I don't get it. What would anyone want\n"
 	.string "with a house this bizarre?$"
 
 Route110_TrickHousePuzzle3_Text_AlanDefeat:
-	tm_de 2708
+	tm_de 2934
 	.string "I don't get it.\n"
 	.string "How did I lose?$"
 
 Route110_TrickHousePuzzle3_Text_AlanPostBattle:
-	tm_de 2710
+	tm_de 2936
 	.string "I don't get it.\n"
 	.string "How many traps are in this house?\p"
 	.string "You may be the one to solve that.$"

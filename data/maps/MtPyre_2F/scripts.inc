@@ -43,34 +43,34 @@ MtPyre_2F_EventScript_Zander::
 	end
 
 MtPyre_2F_Text_MemoriesOfSkitty:
-	tm_de 1870
+	tm_de 2096
 	.string "Memories of my darling SKITTY…\n"
 	.string "My eyes overflow thinking about it.$"
 
 MtPyre_2F_Text_TumbledFromFloorAbove:
-	tm_de 1871
+	tm_de 2097
 	.string "Ooch, ouch… There are holes in the\n"
 	.string "ground here and there.\p"
 	.string "I didn't notice and took a tumble from\n"
 	.string "the floor above.$"
 
 MtPyre_2F_Text_MarkIntro:
-	tm_de 1868
+	tm_de 2094
 	.string "Hey! Are you searching for POKéMON?\n"
 	.string "You came along after me! You're rude!$"
 
 MtPyre_2F_Text_MarkDefeat:
-	tm_de 1867
+	tm_de 2093
 	.string "Ayieeeeh!\n"
 	.string "I'm sorry, forgive me, please!$"
 
 MtPyre_2F_Text_MarkPostBattle:
-	tm_de 1869
+	tm_de 2095
 	.string "People don't come here often, so\n"
 	.string "I thought there'd be rare POKéMON.$"
 
 MtPyre_2F_Text_LukeIntro:
-	tm_de 1864
+	tm_de 2090
 	.string "LUKE: We're here on a dare.\p"
 	.string "Heheh, if I show her how cool I am,\n"
 	.string "she'll fall for me. I know it!\p"
@@ -78,24 +78,24 @@ MtPyre_2F_Text_LukeIntro:
 	.string "how cool I am!$"
 
 MtPyre_2F_Text_LukeDefeat:
-	tm_de 1863
+	tm_de 2089
 	.string "LUKE: Whoopsie!$"
 
 MtPyre_2F_Text_LukePostBattle:
-	tm_de 1866
+	tm_de 2092
 	.string "LUKE: Well, we lost but that's okay!\n"
 	.string "I'm right here by your side.\l"
 	.string "We'll make it through this dare!$"
 
 MtPyre_2F_Text_LukeNotEnoughMons:
-	tm_de 1865
+	tm_de 2091
 	.string "LUKE: If you want to take me on,\n"
 	.string "bring some more POKéMON.\p"
 	.string "If you don't, I won't be able to show\n"
 	.string "off to my girl how cool I am!$"
 
 MtPyre_2F_Text_DezIntro:
-	tm_de 1857
+	tm_de 2083
 	.string "DEZ: I came here on a dare with my\n"
 	.string "boyfriend.\p"
 	.string "It's really scary, but I'm with my\n"
@@ -104,50 +104,50 @@ MtPyre_2F_Text_DezIntro:
 	.string "cool by beating you!$"
 
 MtPyre_2F_Text_DezDefeat:
-	tm_de 1856
+	tm_de 2082
 	.string "DEZ: Waaaah! I'm scared!$"
 
 MtPyre_2F_Text_DezPostBattle:
-	tm_de 1859
+	tm_de 2085
 	.string "DEZ: We're lovey-dovey, so we don't\n"
 	.string "care if we lose!$"
 
 MtPyre_2F_Text_DezNotEnoughMons:
-	tm_de 1858
+	tm_de 2084
 	.string "DEZ: If you want to challenge us, you\n"
 	.string "should bring at least two POKéMON.\p"
 	.string "My boyfriend's strong.\n"
 	.string "Just one POKéMON won't do at all.$"
 
 MtPyre_2F_Text_LeahIntro:
-	tm_de 1861
+	tm_de 2087
 	.string "You are an unfamiliar sight…\n"
 	.string "Depart before anything befalls you!$"
 
 MtPyre_2F_Text_LeahDefeat:
-	tm_de 1860
+	tm_de 2086
 	.string "Hmm…\n"
 	.string "You're durable.$"
 
 MtPyre_2F_Text_LeahPostBattle:
-	tm_de 1862
+	tm_de 2088
 	.string "Our family has been TRAINERS here\n"
 	.string "since my great-grandmother's time…\p"
 	.string "It is my duty to protect this\n"
 	.string "mountain…$"
 
 MtPyre_2F_Text_ZanderIntro:
-	tm_de 1873
+	tm_de 2099
 	.string "Kiyaaaaah!\n"
 	.string "I'm terrified!$"
 
 MtPyre_2F_Text_ZanderDefeat:
-	tm_de 1872
+	tm_de 2098
 	.string "Nooooooo!\n"
 	.string "I lost my wits!$"
 
 MtPyre_2F_Text_ZanderPostBattle:
-	tm_de 1874
+	tm_de 2100
 	.string "I get freaked out every time I see\n"
 	.string "anything move…\p"
 	.string "I shouldn't have come here to train…$"

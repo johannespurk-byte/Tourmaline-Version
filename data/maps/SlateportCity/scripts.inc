@@ -918,50 +918,50 @@ SlateportCity_EventScript_BerryCrushRankingsSign::
 	end
 
 SlateportCity_Text_EnergyGuruSellWhatYouNeed:
-	tm_de 4477
+	tm_de 4721
 	.string "I'm the ENERGY GURU! I'll go for it and\n"
 	.string "sell you what you need!$"
 
 SlateportCity_Text_OhYourPokemon:
-	tm_de 4503
+	tm_de 4747
 	.string "Oh?\n"
 	.string "Your {STR_VAR_1}…$"
 
 SlateportCity_Text_PleaseGiveItThisEffortRibbon:
-	tm_de 4505
+	tm_de 4749
 	.string "Went for it stupendously!\p"
 	.string "As its reward, please give it this\n"
 	.string "EFFORT RIBBON.$"
 
 SlateportCity_Text_ReceivedEffortRibbon:
-	tm_de 4509
+	tm_de 4753
 	.string "{PLAYER} received the EFFORT RIBBON.$"
 
 SlateportCity_Text_PutEffortRibbonOnMon:
-	tm_de 4507
+	tm_de 4751
 	.string "{PLAYER} put the EFFORT RIBBON\n"
 	.string "on {STR_VAR_1}.$"
 
 SlateportCity_Text_GoForItLittleHarder:
-	tm_de 4487
+	tm_de 4731
 	.string "You have to go for it a little harder.\p"
 	.string "If you do, I'll give your POKéMON\n"
 	.string "something nice.$"
 
 SlateportCity_Text_EffortRibbonLooksGoodOnIt:
-	tm_de 4476
+	tm_de 4720
 	.string "Oh! Your {STR_VAR_1}, that EFFORT\n"
 	.string "RIBBON looks good on it!$"
 
 SlateportCity_Text_WonderIfLighthouseStartlesPokemon:
-	tm_de 4533
+	tm_de 4777
 	.string "The light of the lighthouse reaches\n"
 	.string "dozens of miles away.\p"
 	.string "I wonder if it doesn't startle POKéMON\n"
 	.string "in the sea.$"
 
 SlateportCity_Text_SeaweedFullOfLife:
-	tm_de 4514
+	tm_de 4758
 	.string "Ooh, look at this!\p"
 	.string "The seaweed you can get around these\n"
 	.string "parts is fresh and full of life.\p"
@@ -969,7 +969,7 @@ SlateportCity_Text_SeaweedFullOfLife:
 	.string "and attack!$"
 
 SlateportCity_Text_HowTownIsBornAndGrows:
-	tm_de 4492
+	tm_de 4736
 	.string "Where the water is clean, the fruits\n"
 	.string "of bountiful harvest gather.\p"
 	.string "And where people gather, a market\n"
@@ -977,13 +977,13 @@ SlateportCity_Text_HowTownIsBornAndGrows:
 	.string "That is how a town is born and grows.$"
 
 SlateportCity_Text_SlateportWonderfulPlace:
-	tm_de 4518
+	tm_de 4762
 	.string "Shopping where you can breathe the\n"
 	.string "scent of the ocean…\p"
 	.string "SLATEPORT is such a wonderful place!$"
 
 SlateportCity_Text_BuyBricksSoDecorWontGetDirty:
-	tm_de 4466
+	tm_de 4710
 	.string "If you put DOLLS or CUSHIONS on\n"
 	.string "the floor, they'll get dirty.\p"
 	.string "I'm going to buy some BRICKS so my\n"
@@ -991,14 +991,14 @@ SlateportCity_Text_BuyBricksSoDecorWontGetDirty:
 	.string "when I leave them out.$"
 
 SlateportCity_Text_GoingToCompeteInBattleTent:
-	tm_de 4488
+	tm_de 4732
 	.string "Wroooar! I'm going to compete in\n"
 	.string "the BATTLE TENT, too!\p"
 	.string "But before that, I need to catch\n"
 	.string "some POKéMON!$"
 
 SlateportCity_Text_BushedHikingFromMauville:
-	tm_de 4465
+	tm_de 4709
 	.string "Whew… I'm just bushed…\p"
 	.string "I hiked over from MAUVILLE CITY.\n"
 	.string "But, boy, this city's huge.\p"
@@ -1006,80 +1006,80 @@ SlateportCity_Text_BushedHikingFromMauville:
 	.string "my BIKE here.$"
 
 SlateportCity_Text_EveryoneCallsHimCaptStern:
-	tm_de 4478
+	tm_de 4722
 	.string "STERN, the fellow who built the\n"
 	.string "MUSEUM, also happens to be the leader\l"
 	.string "of an undersea exploration team.\p"
 	.string "So, everyone calls him CAPT. STERN.$"
 
 SlateportCity_Text_WhatsLongLineOverThere:
-	tm_de 4529
+	tm_de 4773
 	.string "What is that over there?\n"
 	.string "That long line…$"
 
 SlateportCity_Text_VisitedMuseumOften:
-	tm_de 4527
+	tm_de 4771
 	.string "When I was a child, I visited\n"
 	.string "the MUSEUM often.\p"
 	.string "I used to dream about the mysteries of\n"
 	.string "the sea after seeing the exhibits.$"
 
 SlateportCity_Text_QuitPushing:
-	tm_de 4508
+	tm_de 4752
 	.string "Hey, there! Quit pushing!\n"
 	.string "This is the line, can't you see?$"
 
 SlateportCity_Text_AquaHasPolicy:
-	tm_de 4458
+	tm_de 4702
 	.string "TEAM AQUA has a policy of\n"
 	.string "assembling and dispersing at\l"
 	.string "the operation site.$"
 
 SlateportCity_Text_BossIsBrilliant:
-	tm_de 4463
+	tm_de 4707
 	.string "Our BOSS is brilliant.\p"
 	.string "What would he want to do with\n"
 	.string "a MUSEUM now?$"
 
 SlateportCity_Text_WhatsNewSchemeIWonder:
-	tm_de 4530
+	tm_de 4774
 	.string "What's the new scheme, I wonder?\p"
 	.string "Our BOSS is scary when he's mad, so\n"
 	.string "I'd better not screw things up…$"
 
 SlateportCity_Text_ShouldTakeItAll:
-	tm_de 4515
+	tm_de 4759
 	.string "If there's something we need in\n"
 	.string "the MUSEUM, we should take it all!$"
 
 SlateportCity_Text_DontButtIn:
-	tm_de 4474
+	tm_de 4718
 	.string "Hey, you there!\n"
 	.string "Don't butt in!$"
 
 SlateportCity_Text_RemindsMeOfLongLineForGames:
-	tm_de 4511
+	tm_de 4755
 	.string "A long line, huh?\p"
 	.string "It reminds me of the times I lined up to\n"
 	.string "buy smash-hit games…$"
 
 SlateportCity_Text_WhyAreWeLiningUp:
-	tm_de 4532
+	tm_de 4776
 	.string "Why are we even lining up and paying?\n"
 	.string "We should just march in!$"
 
 SlateportCity_Text_WhatDoYouWant:
-	tm_de 4528
+	tm_de 4772
 	.string "What?\n"
 	.string "What do you want?$"
 
 SlateportCity_Text_IllReadSignForYou:
-	tm_de 4493
+	tm_de 4737
 	.string "You want to read this sign?\n"
 	.string "I'll read it for you!$"
 
 SlateportCity_Text_SaysSomethingLikeSeaIsEndless:
-	tm_de 4512
+	tm_de 4756
 	.string "Let's see…\p"
 	.string "Um… I think it says something like\n"
 	.string "“the life in the sea is endless.”\p"
@@ -1087,52 +1087,52 @@ SlateportCity_Text_SaysSomethingLikeSeaIsEndless:
 	.string "it says.$"
 
 SlateportCity_Text_ShouldveBroughtMyGameBoy:
-	tm_de 4516
+	tm_de 4760
 	.string "Grumble…\p"
 	.string "I should've brought my Game Boy\n"
 	.string "Advance so I wouldn't get bored in line…\p"
 	.string "Grumble…$"
 
 SlateportCity_Text_HotSpringsAfterOperation:
-	tm_de 4491
+	tm_de 4735
 	.string "When this operation's over, I'll take\n"
 	.string "you to a hot spring spa!\p"
 	.string "That's what our leader said.\n"
 	.string "I can't wait!$"
 
 SlateportCity_Text_SeaIsSoWet:
-	tm_de 4513
+	tm_de 4757
 	.string "The sea is just so vast…\p"
 	.string "Could the sea have been made by\n"
 	.string "the tears shed by POKéMON?$"
 
 SlateportCity_Text_SinkOldBoats:
-	tm_de 4517
+	tm_de 4761
 	.string "Do you know what they do with old\n"
 	.string "ships that become too creaky to sail?\p"
 	.string "They sink them in the sea so they\n"
 	.string "become habitats for POKéMON.$"
 
 SlateportCity_Text_BuyTooMuch:
-	tm_de 4467
+	tm_de 4711
 	.string "Whenever I visit here, I get carried\n"
 	.string "away and buy too much.$"
 
 SlateportCity_Text_GetNameRaterToHelpYou:
-	tm_de 4486
+	tm_de 4730
 	.string "If you want to change your POKéMON's\n"
 	.string "nickname, you'll have to get the NAME\l"
 	.string "RATER to help you.$"
 
 SlateportCity_Text_CantChangeTradeMonName:
-	tm_de 4468
+	tm_de 4712
 	.string "Any POKéMON you get in a trade,\n"
 	.string "you can't change its nickname.\p"
 	.string "The original TRAINER's love for that\n"
 	.string "POKéMON is in the nickname.$"
 
 SlateportCity_Text_BattleTentBuiltRecently:
-	tm_de 4460
+	tm_de 4704
 	.string "Recently, a BATTLE TENT was built\n"
 	.string "in SLATEPORT.\p"
 	.string "GYMS are fun, but the BATTLE TENT's\n"
@@ -1141,59 +1141,59 @@ SlateportCity_Text_BattleTentBuiltRecently:
 	.string "for the BATTLE TENT!$"
 
 SlateportCity_Text_CaptSternBeingInterviewed:
-	tm_de 4469
+	tm_de 4713
 	.string "I was hoping that it was a famous star\n"
 	.string "so I could get an autograph.\p"
 	.string "But who's that being interviewed?\n"
 	.string "Isn't that CAPT. STERN?$"
 
 SlateportCity_Text_InterviewerSoCool:
-	tm_de 4494
+	tm_de 4738
 	.string "That lady interviewer is so cool\n"
 	.string "and pretty.\p"
 	.string "When I grow up, I'm going to be\n"
 	.string "an international journalist!$"
 
 SlateportCity_Text_SternSaysDiscoveredSomething:
-	tm_de 4520
+	tm_de 4764
 	.string "CAPT. STERN says they discovered\n"
 	.string "something at the bottom of the sea.\p"
 	.string "I wonder what it is?\n"
 	.string "What could it be?$"
 
 SlateportCity_Text_CaptainComeBackWithBigFish:
-	tm_de 4470
+	tm_de 4714
 	.string "What's going on here?\p"
 	.string "Did the good CAPTAIN come back with\n"
 	.string "a big fish from the ocean floor?$"
 
 SlateportCity_Text_AmIOnTV:
-	tm_de 4457
+	tm_de 4701
 	.string "Hey! Are you watching?\n"
 	.string "Am I on TV?$"
 
 SlateportCity_Text_CaptainsACelebrity:
-	tm_de 4471
+	tm_de 4715
 	.string "A TV interview! Here!\n"
 	.string "The CAPTAIN's a celebrity!$"
 
 SlateportCity_Text_BigSmileForCamera:
-	tm_de 4462
+	tm_de 4706
 	.string "TY: Okay, CAPT. STERN, a big smile\n"
 	.string "for the camera!$"
 
 SlateportCity_Text_MostInvaluableExperience:
-	tm_de 4499
+	tm_de 4743
 	.string "GABBY: I see, I see. You've had a most\n"
 	.string "invaluable experience…$"
 
 SlateportCity_Text_SternMoveAheadWithExploration:
-	tm_de 4519
+	tm_de 4763
 	.string "CAPT. STERN: Yes, indeed. We intend to\n"
 	.string "move ahead with our exploration.$"
 
 SlateportCity_Text_GabbyWonderfulThanksForInterview:
-	tm_de 4485
+	tm_de 4729
 	.string "GABBY: That's wonderful, CAPT. STERN!\n"
 	.string "Thank you for taking the time from\l"
 	.string "your busy schedule to talk to us.\p"
@@ -1201,13 +1201,13 @@ SlateportCity_Text_GabbyWonderfulThanksForInterview:
 	.string "with news of more discoveries!$"
 
 SlateportCity_Text_SternWhewFirstInterview:
-	tm_de 4522
+	tm_de 4766
 	.string "CAPT. STERN: Whew…\p"
 	.string "That was my first time to be filmed for\n"
 	.string "TV. That was nerve-wracking.$"
 
 SlateportCity_Text_OhPlayerWeMadeDiscovery:
-	tm_de 4502
+	tm_de 4746
 	.string "Oh! {PLAYER}{KUN}!\n"
 	.string "You're looking great!\p"
 	.string "We made a huge discovery on our last\n"
@@ -1218,7 +1218,7 @@ SlateportCity_Text_OhPlayerWeMadeDiscovery:
 	.string "that's said to have been long extinct.$"
 
 SlateportCity_Text_AquaWillAssumeControlOfSubmarine:
-	tm_de 4459
+	tm_de 4703
 	.string "Fufufu…\n"
 	.string "CAPT. STERN, I presume.\p"
 	.string "We of TEAM AQUA will assume\n"
@@ -1230,72 +1230,72 @@ SlateportCity_Text_AquaWillAssumeControlOfSubmarine:
 	.string "AQUA has planned!$"
 
 SlateportCity_Text_SternWhatWasAllThat:
-	tm_de 4521
+	tm_de 4765
 	.string "CAPT. STERN: What was that all about?\p"
 	.string "It sounded like someone using\n"
 	.string "a megaphone…\p"
 	.string "Where did it come from?$"
 
 SlateportCity_Text_FromHarborTryingToTakeSub:
-	tm_de 4484
+	tm_de 4728
 	.string "It's from the HARBOR!\p"
 	.string "The submarine!\n"
 	.string "They're trying to take it!$"
 
 SlateportCity_Text_PleaseComeWithMe:
-	tm_de 4504
+	tm_de 4748
 	.string "{PLAYER}{KUN}!\n"
 	.string "Please, come with me!$"
 
 SlateportCity_Text_BattleTentSign:
-	tm_de 4461
+	tm_de 4705
 	.string "BATTLE TENT SLATEPORT SITE\n"
 	.string "“Find it! The ultimate POKéMON!”$"
 
 SlateportCity_Text_SternsShipyardWantedSign:
-	tm_de 4525
+	tm_de 4769
 	.string "STERN'S SHIPYARD\p"
 	.string "“Wanted: A sailor capable of sailing\n"
 	.string "in all currents.”$"
 
 SlateportCity_Text_SternsShipyardNearsCompletion:
-	tm_de 4524
+	tm_de 4768
 	.string "STERN'S SHIPYARD\p"
 	.string "“The ferry S.S. TIDAL nears\n"
 	.string "completion for serving the ports of\l"
 	.string "SLATEPORT and LILYCOVE.”$"
 
 SlateportCity_Text_SternsShipyardFerryComplete:
-	tm_de 4523
+	tm_de 4767
 	.string "STERN'S SHIPYARD\p"
 	.string "“Boarding of the SLATEPORT-LILYCOVE\n"
 	.string "ferry S.S. TIDAL is handled at the\l"
 	.string "HARBOR.”$"
 
 SlateportCity_Text_PokemonFanClubSign:
-	tm_de 4506
+	tm_de 4750
 	.string "POKéMON FAN CLUB\n"
 	.string "“Calling all fans of POKéMON!”$"
 
 SlateportCity_Text_OceanicMuseumSign:
-	tm_de 4501
+	tm_de 4745
 	.string "“The endless sea sustains\n"
 	.string "all life.”\p"
 	.string "OCEANIC MUSEUM$"
 
 SlateportCity_Text_CitySign:
-	tm_de 4472
+	tm_de 4716
 	.string "SLATEPORT CITY\p"
 	.string "“The port where people and POKéMON\n"
 	.string "cross paths.”$"
 
 SlateportCity_Text_MarketSign:
-	tm_de 4497
+	tm_de 4741
 	.string "SLATEPORT MARKET\n"
 	.string "“Unique items found nowhere else!”$"
 
 SlateportCity_Text_HarborFerryUnderConstruction:
-	tm_de 4489
+	tm_de 4733
 	.string "SLATEPORT HARBOR\p"
 	.string "“The ferry S.S. TIDAL is under\n"
 	.string "construction in the SHIPYARD.\p"
@@ -1303,18 +1303,18 @@ SlateportCity_Text_HarborFerryUnderConstruction:
 	.string "shortly.”$"
 
 SlateportCity_Text_HarborSign:
-	tm_de 4490
+	tm_de 4734
 	.string "SLATEPORT HARBOR\p"
 	.string "“Enjoy a delightful cruise on\n"
 	.string "the ferry S.S. TIDAL.”$"
 
 SlateportCity_Text_NameRatersHouseSign:
-	tm_de 4500
+	tm_de 4744
 	.string "NAME RATER'S HOUSE\n"
 	.string "“POKéMON nicknames rated.”$"
 
 SlateportCity_Text_ExplainBerries:
-	tm_de 4481
+	tm_de 4725
 	.string "If a wild POKéMON gets hurt, it heals\n"
 	.string "itself by chewing on BERRIES.\p"
 	.string "Did you know that?\p"
@@ -1330,7 +1330,7 @@ SlateportCity_Text_ExplainBerries:
 	.string "like you.$"
 
 SlateportCity_Text_ExplainBerryPowder:
-	tm_de 4482
+	tm_de 4726
 	.string "I recently had machines installed at\n"
 	.string "POKéMON CENTERS for crushing BERRIES.\p"
 	.string "The BERRY CRUSH machines are at\n"
@@ -1342,46 +1342,46 @@ SlateportCity_Text_ExplainBerryPowder:
 	.string "if you bring me lots of BERRY POWDER.$"
 
 SlateportCity_Text_BroughtMeSomeBerryPowder:
-	tm_de 4464
+	tm_de 4708
 	.string "Have you brought me some\n"
 	.string "BERRY POWDER?$"
 
 SlateportCity_Text_ExchangeWhatWithIt:
-	tm_de 4480
+	tm_de 4724
 	.string "What would you like to exchange\n"
 	.string "it with?$"
 
 SlateportCity_Text_ExchangeBerryPowderForItem:
-	tm_de 4479
+	tm_de 4723
 	.string "Okay, you want to exchange your\n"
 	.string "BERRY POWDER for one {STR_VAR_1}?$"
 
 SlateportCity_Text_DontHaveEnoughBerryPowder:
-	tm_de 4475
+	tm_de 4719
 	.string "Oh, dear. You don't have enough\n"
 	.string "BERRY POWDER.$"
 
 SlateportCity_Text_FineBerryPowderTradeSomethingElse:
-	tm_de 4483
+	tm_de 4727
 	.string "This is fine BERRY POWDER.\n"
 	.string "It will make excellent medicine.\p"
 	.string "Would you like to trade more of your\n"
 	.string "BERRY POWDER for something else?$"
 
 SlateportCity_Text_WhenYouGetMoreBringItToMe:
-	tm_de 4531
+	tm_de 4775
 	.string "Okay! When you get some more\n"
 	.string "BERRY POWDER, bring it to me, please!$"
 
 SlateportCity_Text_ComeBackToTradeBerryPowder:
-	tm_de 4473
+	tm_de 4717
 	.string "Come back if you'd like to trade your\n"
 	.string "BERRY POWDER for some medicine.\p"
 	.string "I'm always running a bazaar here.\p"
 	.string "Did you know?$"
 
 SlateportCity_Text_YouDroveTeamAquaAway:
-	tm_de 4534
+	tm_de 4778
 	.string "SCOTT: Huh?\n"
 	.string "I'm sure I met you somewhere before.\p"
 	.string "Have I introduced myself to you?\n"
@@ -1391,12 +1391,12 @@ SlateportCity_Text_YouDroveTeamAquaAway:
 	.string "Let me guess--you drove them away?$"
 
 SlateportCity_Text_MaybeThisTrainer:
-	tm_de 4498
+	tm_de 4742
 	.string "SCOTT: Hmm…\n"
 	.string "Maybe, just maybe, this TRAINER…$"
 
 SlateportCity_Text_LetsRegisterEachOther:
-	tm_de 4496
+	tm_de 4740
 	.string "SCOTT: All right! I think you're going\n"
 	.string "to become a good friend.\p"
 	.string "So, let's register each other in our\n"
@@ -1404,12 +1404,12 @@ SlateportCity_Text_LetsRegisterEachOther:
 	.string "… … … … … …$"
 
 SlateportCity_Text_RegisteredScott:
-	tm_de 4510
+	tm_de 4754
 	.string "Registered this SCOTT person\n"
 	.string "in the POKéNAV.$"
 
 SlateportCity_Text_KeepEyeOnTrainersBeSeeingYou:
-	tm_de 4495
+	tm_de 4739
 	.string "SCOTT: What I'd like to do is tag along\n"
 	.string "with you, but I do want to keep an eye\l"
 	.string "on the talents of other people, too.\p"
@@ -1418,7 +1418,7 @@ SlateportCity_Text_KeepEyeOnTrainersBeSeeingYou:
 	.string "Be seeing you, {PLAYER}{KUN}!$"
 
 SlateportCity_Text_TakingBattleTentChallenge:
-	tm_de 4526
+	tm_de 4770
 	.string "SCOTT: Oh, hey!\n"
 	.string "If it isn't {PLAYER}{KUN}!\p"
 	.string "{PLAYER}{KUN}, let me guess--you're going\n"
