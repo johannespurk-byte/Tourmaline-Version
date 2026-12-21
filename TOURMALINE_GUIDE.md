@@ -1,0 +1,531 @@
+# Pokémon Tourmaline – Spieler- und Entwickler-Guide
+
+Dieser Guide erklärt die eigenen Funktionen von Pokémon Tourmaline:
+
+- Geheimcodes und Infinity-Vitamine
+- Raid-Bosskämpfe
+- „Scale to Cap“ im Team-Menü
+- die dunklen Menüs
+- Mugshots
+- die Kampfmusik
+- Team Licht und Team Eternity
+- die Kampfhintergründe
+- die überarbeiteten Attacken
+
+Die meisten Teile haben einen Abschnitt für Spieler und einen für Entwickler, die selbst etwas anlegen wollen. Nach jeder Änderung am Code wird das Spiel mit `make` neu gebaut.
+
+## 1. Geheimcodes – für Spieler
+
+### Wo gebe ich einen Code ein?
+
+1. Starte das Spiel. Im Hauptmenü steht der Eintrag **GEHEIMCODES** (englisch: SECRET CODES). Er erscheint, sobald ein Spielstand existiert.
+2. Wähle GEHEIMCODES. Es öffnet sich die Tastatur mit der Überschrift „Code eingeben:“.
+3. Tippe den Code ein. Groß- und Kleinschreibung spielen keine Rolle: `tourmaline`, `TOURMALINE` und `Tourmaline` sind derselbe Code.
+4. Drücke **START**, um zu **OK** zu springen, und bestätige mit **A**.
+
+### Was passiert dann?
+
+- **Code angenommen!** Die Belohnungen kommen sofort an: Items in den Beutel, Geld aufs Konto, Pokémon ins Team (oder in den PC, wenn das Team voll ist). Danach wird das Spiel **automatisch gespeichert**.
+- **Dieser Code ist leider ungültig.** Den Code gibt es nicht. Prüfe die Schreibweise.
+- **Diesen Code hast du schon eingelöst.** Die meisten Codes gelten nur einmal pro Spielstand.
+- **Für die Belohnungen ist kein Platz.** Der Beutel oder der PC ist voll. Mach Platz und versuch es noch einmal. Der Code bleibt so lange gültig.
+
+### Die Codes im Spiel
+
+| Code | Belohnung |
+|---|---|
+| `TOURMALINE` | 5 Sonderbonbons und 1 Meisterball |
+| `WILLKOMMEN` | 10 Pokébälle, 5 Tränke und 3000 ¥ |
+| `DARTIRI` | ein schillerndes Dartiri (Fletchling) auf Level 5 |
+| `INFINITYUP` | die sechs Infinity-Vitamine (siehe unten) |
+
+### Die Infinity-Vitamine
+
+Der Code `INFINITYUP` gibt sechs besondere Vitamine: **Infinity HP Up, Infinity Protein, Infinity Iron, Infinity Carbos, Infinity Calcium und Infinity Zinc**. Sie liegen in der Items-Tasche des Beutels und haben diese Eigenschaften:
+
+- Sie werden **nie verbraucht**. Man kann sie beliebig oft benutzen.
+- Ein Einsatz setzt die EVs des passenden Werts **sofort auf das Maximum**: 252, solange die Summe aller EVs (510) noch Platz lässt.
+- Ist der Wert schon voll, oder ist die Summe 510 erreicht, kommt „Das hätte keine Wirkung.“
+
+Zum Benutzen: Beutel öffnen → Vitamin wählen → BENUTZEN → Pokémon antippen. Die Meldung lautet z. B. „Die Angriff-EVs von Dartiri sind jetzt am Maximum!“.
+
+## 2. Geheimcodes – einen neuen Code anlegen
+
+Alle Codes stehen in **`src/data/tourmaline_secret_codes.h`**. Ein neuer Code ist ein neuer Eintrag **am Ende** der Liste `sSecretCodes`.
+
+### Ein Beispiel
+
+```c
+{
+    .code = COMPOUND_STRING("SOMMER"),
+    .rewards =
+    {
+        GIFT_ITEM(ITEM_SUPER_POTION, 5),
+        GIFT_MONEY(2000),
+        GIFT_MON(SPECIES_PIKACHU, 10),
+    },
+    .messageDE = COMPOUND_STRING("Einen schönen Sommer!"),
+    .message = COMPOUND_STRING("Have a nice summer!"),
+},
+```
+
+### Die Felder
+
+| Feld | Bedeutung |
+|---|---|
+| `.code` | Was der Spieler eintippt, höchstens 11 Zeichen. Am besten nur Buchstaben A–Z. |
+| `.rewards` | Bis zu **8** Belohnungen (siehe unten). |
+| `.messageDE` / `.message` | Freiwilliger Text nach den Belohnungen, deutsch und englisch. `\n` bricht die Zeile um. |
+| `.reusable` | `TRUE`: der Code lässt sich beliebig oft einlösen. Ohne Angabe: nur einmal. |
+
+### Die Belohnungen
+
+| Kurzform | Bedeutung |
+|---|---|
+| `GIFT_ITEM(item, anzahl)` | Items, z. B. `GIFT_ITEM(ITEM_RARE_CANDY, 5)` |
+| `GIFT_MONEY(betrag)` | Geld |
+| `GIFT_MON(pokémon, level)` | Ein Pokémon, z. B. `GIFT_MON(SPECIES_EEVEE, 5)` |
+| `GIFT_SHINY_MON(pokémon, level)` | Ein schillerndes Pokémon |
+| `GIFT_FLAG(flag)` | Setzt ein Flag. Damit lassen sich Ereignisse im Spiel freischalten, z. B. eine Person, die erst nach dem Code erscheint. |
+
+### Grenzen
+
+- Platz ist für **1024 Codes**. Mehr gehen, wenn man `TOURMALINE_MAX_SECRET_CODES` in `include/global.h` erhöht (das kostet Platz im Spielstand).
+- Ob ein Code eingelöst ist, merkt sich der Spielstand unter der **Nummer des Codes in der Liste**. Deshalb gilt:
+  - neue Codes immer **hinten** anhängen,
+  - keine alten Codes löschen oder umsortieren.
+
+  Sonst gelten bei alten Spielständen die falschen Codes als eingelöst. Um einen Code abzuschalten, setzt man `.code` auf etwas, das niemand eintippt.
+
+## 3. Raids – für Spieler
+
+Ein Raid ist ein Kampf gegen einen einzelnen, besonders starken **Raid-Boss**, ähnlich den Mega-Kämpfen aus Pokémon-Legenden: Z-A.
+
+### So läuft ein Raid ab
+
+- Eine **Raid-Führerin** bietet den Raid an. Die erste steht in **Wurzelheim**, rechts unten bei den Bäumen. Sie bietet den **Mega-Audino-Trainingsraid** an.
+- Der Kampf findet in der **Raid-Höhle** statt, einem eigenen Hintergrund mit rosa Lichtsäulen, mit eigener Raid-Musik.
+- Du kannst **nicht fliehen**, und während des Kampfs lassen sich keine Pokébälle werfen (Ausnahme: fangbare Bosse nach der letzten Phase, siehe unten). Der Boss kämpft mit der klugen Kampf-KI und kann **mehr KP** haben als ein normales Pokémon.
+- Manche Bosse beginnen den Kampf mit einem **Auftakt**: Sie errichten z. B. sofort eine Barriere oder rufen Nebel herbei.
+- Wird der Boss besiegt oder sinkt er unter eine bestimmte KP-Grenze, fällt er nicht. Er **wechselt die Phase**. Dabei kann er:
+  - KP zurückbekommen,
+  - sich **mega-entwickeln**,
+  - Zustände abschütteln und gesenkte Werte zurücksetzen,
+  - seine Statuswerte steigern und **neue Attacken** lernen,
+  - eine **neue Fähigkeit** bekommen,
+  - eine **Barriere** errichten, die Schaden verringert, oder eine Barriere fallen lassen,
+  - **Wetter** (Regen, Sonne, Sandsturm, Hagel, Schnee, Nebel) oder ein **Feld** (Gras, Nebel, Elektro, Psycho) herbeirufen,
+  - dein Pokémon **vergiften, verbrennen, lähmen, einschläfern oder einfrieren**,
+  - die Werte deines Pokémon senken oder seine Steigerungen löschen.
+- Jeder Phasenwechsel hat eine eigene Animation: Der Bildschirm wird dunkel, der Boden bebt, eine rosa Aura und Funken sammeln sich um den Boss, dann folgen ein Lichtblitz und Lichtsäulen. Eine neue Barriere leuchtet auf, eine zerbrechende Barriere zersplittert, und wenn die Aura dein Pokémon trifft, flackert es rosa. Bekommt der Boss eine neue Fähigkeit, erscheint ihr Name in einem Fenster.
+- Ein Boss kann bis zu **8 Phasenwechsel** haben. Erst in der letzten Phase kann er wirklich besiegt werden.
+- **Fangbare Bosse:** Bei manchen Raids fällt der Boss nach der letzten Phase nicht einfach um. Stattdessen fragt das Spiel „Fangen / Nicht fangen“, und du darfst **einen** Ball werfen. Je nach Raid fängt der Ball sicher oder mit der normalen Fangchance. Das gefangene Pokémon hat wieder seine normalen Werte, ohne die Raid-KP. Die Belohnungen bekommst du trotzdem.
+- Manche Raids erlauben Items aus dem Beutel, andere nicht. Pokébälle gehen nur bei fangbaren Bossen, und erst nach der letzten Phase.
+- Für den **ersten Sieg** gibt es Belohnungen. Manche Raids lassen sich danach wiederholen, dann aber ohne Belohnung.
+- Verlierst du, wirst du wie nach jeder Niederlage ins Pokémon-Center bzw. nach Hause gebracht.
+
+### Der Mega-Audino-Trainingsraid
+
+| | |
+|---|---|
+| Boss | Audino, Level 2, trägt den Mega-Stein Audinite |
+| Phasen | 2 Lebensbalken. Beim Phasenwechsel: Mega-Entwicklung, 50 % KP zurück, Sp.-Angriff +1, lernt Säuselstimme |
+| Items | erlaubt |
+| Belohnung | 2 Sonderbonbons, 3 Supertränke, 1000 ¥ |
+| Wiederholbar | ja |
+
+## 4. Raids – einen neuen Raid anlegen
+
+Ein Raid besteht aus drei Teilen: einer Nummer, dem Eintrag mit Boss und Phasen und einer Person auf einer Karte, die ihn anbietet.
+
+### Schritt 1: Nummer vergeben
+
+In **`include/constants/tourmaline_raids.h`** eine neue Nummer anlegen und `RAID_COUNT` um eins erhöhen:
+
+```c
+#define RAID_TRAINING_AUDINO  0
+#define RAID_MEGA_ABSOL       1
+#define RAID_MEGA_GARDEVOIR   2   // neu
+#define RAID_COUNT            3   // war 2
+```
+
+### Schritt 2: Boss und Phasen eintragen
+
+In **`src/data/tourmaline_raids.h`** einen Eintrag anhängen. Dort steht bereits `RAID_MEGA_ABSOL` als vollständige Vorlage mit Auftakt und vier Phasenwechseln, die fast alle Einstellungen benutzt.
+
+```c
+[RAID_MEGA_GARDEVOIR] =
+{
+    .name = COMPOUND_STRING("Mega Gardevoir Raid"),
+    .nameDE = COMPOUND_STRING("Mega-Guardevoir-Raid"),
+    .species = SPECIES_GARDEVOIR,
+    .level = 35,
+    .nature = NATURE_MODEST,
+    .heldItem = ITEM_GARDEVOIRITE,
+    .ivs = { 31, 31, 31, 31, 31, 31 },
+    .evs = { 252, 0, 0, 252, 252, 0 },
+    .moves = { MOVE_MOONBLAST, MOVE_PSYCHIC, MOVE_CALM_MIND, MOVE_THUNDERBOLT },
+    .hpPercent = 250,                  // 2,5-fache KP
+    .hasOpening = TRUE,
+    .opening =
+    {
+        .terrain = RAID_TERRAIN_MISTY,
+        .shield = 30,                  // 30 % weniger Schaden
+    },
+    .numPhases = 2,
+    .phases =
+    {
+        {   // bei 50 % KP
+            .hpThreshold = 50,
+            .shield = RAID_SHIELD_OFF, // Barriere fällt
+            .boosts = { [STAT_SPATK] = 1 },
+            .playerStats = { [STAT_SPDEF] = -1 },
+        },
+        {   // wenn sie besiegt wäre
+            .healPercent = 100,
+            .megaEvolve = TRUE,
+            .cureStatus = TRUE,
+            .ability = ABILITY_PIXILATE,
+            .weather = RAID_WEATHER_SUN,
+            .playerStatus = RAID_STATUS_BURN,
+            .moves = { MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_HYPER_VOICE },
+        },
+    },
+    .rewards = { GIFT_ITEM(ITEM_GARDEVOIRITE, 1), GIFT_MONEY(8000) },
+},
+```
+
+#### Die Felder des Bosses
+
+| Feld | Bedeutung |
+|---|---|
+| `.name` / `.nameDE` | Name des Raids, englisch und deutsch. Die Raid-Führerin nennt ihn im Angebot. |
+| `.species`, `.level` | Pokémon und Level |
+| `.nature` | Wesen, z. B. `NATURE_ADAMANT`. Ohne Angabe: Robust (`NATURE_HARDY`). |
+| `.heldItem` | Getragenes Item. **Soll der Boss mega-entwickeln, muss es sein Mega-Stein sein.** |
+| `.abilityNum` | Fähigkeit 0, 1 oder 2 (2 = versteckte Fähigkeit) |
+| `.shiny` | `TRUE` = schillernd |
+| `.ivs`, `.evs` | Reihenfolge: KP, Angriff, Verteidigung, Initiative, Sp.-Angriff, Sp.-Verteidigung. IVs bis 31, EVs bis 252 je Wert, **ohne Obergrenze für die Summe**. |
+| `.moves` | Vier Attacken. Ohne Angabe lernt der Boss die Attacken seines Levels. |
+| `.hpPercent` | KP in Prozent des Normalwerts, z. B. `300` = dreifache KP. Ohne Angabe: normal. |
+| `.music` | Eigenes Kampflied, z. B. `MUS_TM_VS_LEGENDARY`. Ohne Angabe: die Raid-Musik. |
+| `.allowBag` | `TRUE`: der Spieler darf Items benutzen. Ohne Angabe: kein Beutel. |
+| `.hasOpening`, `.opening` | Mit `.hasOpening = TRUE` passiert `.opening` gleich zu Kampfbeginn. `.opening` hat dieselben Felder wie eine Phase. Nur `.hpThreshold` und `.healPercent` gelten dort nicht. |
+| `.numPhases` | Wie viele Phasenwechsel (0 bis 8). Der Boss hat `numPhases + 1` Lebensbalken. |
+| `.rewards` | Bis zu 8 Belohnungen für den ersten Sieg, genau wie bei den Geheimcodes. |
+| `.repeatable` | `TRUE`: der Raid kann nach dem ersten Sieg erneut gekämpft werden (ohne Belohnung). |
+| `.catchMode` | Darf der Boss nach der letzten Phase gefangen werden? `RAID_CATCH_NONE` (oder ohne Angabe): nein, er fällt. `RAID_CATCH_GUARANTEED`: ein Ball fängt ihn sicher. `RAID_CATCH_RANDOM`: ein Ball mit normaler Fangchance. Der Mega-Absol-Raid ist als Beispiel auf `RAID_CATCH_GUARANTEED` gestellt. |
+
+#### Die Felder einer Phase
+
+| Feld | Bedeutung |
+|---|---|
+| `.hpThreshold` | Bei wie viel Prozent KP die Phase beginnt. `0` = erst, wenn der Boss besiegt wäre. Mehrere Phasen der Reihe nach mit **sinkenden** Werten angeben. |
+| `.healPercent` | Wie viel Prozent seiner KP der Boss zurückbekommt (100 = alle). |
+| `.megaEvolve` | `TRUE`: der Boss mega-entwickelt sich. Im Raid gibt es Mega-Entwicklung **nur** über diese Einstellung. |
+| `.cureStatus` | `TRUE`: Zustandsprobleme des Bosses verschwinden. |
+| `.clearDrops` | `TRUE`: gesenkte Werte des Bosses gehen auf normal zurück. |
+| `.boosts` | Statuswerte des Bosses, die steigen (oder mit negativen Zahlen sinken): `STAT_ATK`, `STAT_DEF`, `STAT_SPEED`, `STAT_SPATK`, `STAT_SPDEF`, `STAT_ACC`, `STAT_EVASION`. |
+| `.moves` | Neue Attacken für die vier Plätze. `MOVE_NONE` behält die Attacke auf diesem Platz. |
+| `.ability` | Neue Fähigkeit, z. B. `ABILITY_INTIMIDATE`. Ohne Angabe bleibt die alte. |
+| `.shield` | Barriere: so viel Prozent weniger Schaden nimmt der Boss ab jetzt (höchstens 90). `RAID_SHIELD_OFF` nimmt die Barriere weg. Ohne Angabe: keine Änderung. |
+| `.weather` | `RAID_WEATHER_RAIN`, `_SUN`, `_SANDSTORM`, `_HAIL`, `_SNOW` oder `_FOG`. Hält, bis etwas anderes es ändert. |
+| `.terrain` | `RAID_TERRAIN_GRASSY`, `_MISTY`, `_ELECTRIC` oder `_PSYCHIC`. |
+| `.playerStatus` | Zustand für das Pokémon des Spielers: `RAID_STATUS_POISON`, `_TOXIC` (schwer vergiftet), `_BURN`, `_PARALYSIS`, `_SLEEP`, `_FREEZE`, `_FROSTBITE`. |
+| `.playerStats` | Werte des Spieler-Pokémon, die sich ändern, z. B. `{ [STAT_ATK] = -1 }`. |
+| `.clearPlayerBoosts` | `TRUE`: die Steigerungen des Spieler-Pokémon werden gelöscht. |
+| `.messageDE` / `.message` | Eigener Text beim Phasenwechsel. `{B_OPPONENT_MON1_NAME}` steht für den Namen des Bosses. Ohne Angabe gibt es einen Standardtext. |
+
+### Schritt 3: Eine Person bietet den Raid an
+
+Im Skript einer Karte (z. B. `data/maps/…/scripts.inc`) eine Person anlegen. Vorlage ist die Raid-Führerin in **`data/maps/LittlerootTown/scripts.inc`** (`LittlerootTown_EventScript_RaidGuide`):
+
+```
+LittlerootTown_EventScript_RaidGuide::
+	setvar VAR_0x8004, RAID_TRAINING_AUDINO
+	goto Common_EventScript_RaidGuide
+```
+
+Für einen neuen Raid kopiert man diese beiden Zeilen und setzt die neue Nummer ein. Das gemeinsame Skript `Common_EventScript_RaidGuide` erledigt den Rest:
+
+- Angebot und Absage,
+- Kampfstart,
+- Belohnung beim ersten Sieg,
+- die Meldung, dass der Raid schon gemeistert ist.
+
+Alle Texte kommen automatisch auf Deutsch oder Englisch.
+
+### Grenzen
+
+- Platz ist für **512 Raids** (`TOURMALINE_MAX_RAIDS` in `include/global.h`). Ob ein Raid gewonnen ist, steht im Spielstand unter seiner Nummer. Nummern bestehender Raids deshalb nie ändern.
+- Raids sind Einzelkämpfe gegen einen Boss.
+
+## 5. Scale to Cap
+
+Im Team-Menü gibt es bei jedem Pokémon den neuen Punkt **SCALE TO CAP**. Er bringt das Pokémon **sofort auf das aktuelle Level-Limit**. Dabei passiert alles, was auch bei einem Sonderbonbon passiert:
+
+- Die neuen Werte werden angezeigt.
+- Das Pokémon lernt neue Attacken (mit der üblichen Frage, wenn schon vier da sind).
+- Entwicklungen starten wie gewohnt.
+
+Danach steht z. B. „Dartiri wurde auf Lv. 15 gebracht!“. Ist das Pokémon schon auf oder über dem Limit, passiert nichts. Für Eier gibt es den Punkt nicht.
+
+Das Limit richtet sich nach den Orden:
+
+| Orden | Limit |
+|---|---|
+| keiner | 15 |
+| 1 | 19 |
+| 2 | 24 |
+| 3 | 29 |
+| 4 | 31 |
+| 5 | 33 |
+| 6 | 42 |
+| 7 | 46 |
+| 8 | 58 |
+| Champion | 100 |
+
+**Für Entwickler:** Die Tabelle steht in `sLevelCapFlagMap` in `src/caps.c`. Wird in `include/config/caps.h` ein echtes Level-Limit eingeschaltet (`B_LEVEL_CAP_TYPE`), nimmt Scale to Cap stattdessen dieses Limit.
+
+## 6. Dunkle Menüs
+
+Beutel, Team-Menü und alle Seiten des Pokémon-Berichts haben jetzt ein **dunkles Design**:
+
+- dunkle Flächen mit hellem Text,
+- gedämpfte Farben bei den Team-Feldern,
+- violette Kanten im Bericht.
+
+Die Farben werden aus den Original-Grafiken erzeugt. Das Skript dafür ist `dev_scripts/tourmaline/patch_dark_menus.py`.
+
+## 7. Mugshots
+
+Vor wichtigen Kämpfen schiebt sich ein **Mugshot-Banner** ins Bild, mit dem Gegner auf der einen und dem Spieler auf der anderen Seite. Das neue Banner hat:
+
+- Diagonalstreifen und Glanz,
+- Speed-Lines,
+- eine Zickzack-Kante zwischen den beiden Hälften.
+
+### Die Farben
+
+Zu den bisherigen Farben Lila, Grün, Pink, Blau und Gelb kommen elf neue: **Braun, Gold, Silber, Rot, Orange, Weiß, Schwarz, Hellblau, Dunkelgrün, Bronze und Platin**.
+
+### Wer hat einen Mugshot?
+
+| Trainer | Farbe |
+|---|---|
+| Felizia (Arena 1) | Braun |
+| Kamillo (Arena 2) | Orange |
+| Walter (Arena 3) | Gelb |
+| Flavia (Arena 4) | Rot |
+| Norman (Arena 5) | Bronze |
+| Wibke (Arena 6) | Weiß |
+| Ben & Svenja (Arena 7) | Pink |
+| Juan (Arena 8) | Blau |
+| Ulrich (Top 4) | Schwarz |
+| Antonia (Top 4) | Lila |
+| Frosina (Top 4) | Hellblau |
+| Dragan (Top 4) | Dunkelgrün |
+| Wassili (Champion) | Platin |
+| Rivalen Brix und Maike | Gold |
+| Heiko | Grün |
+| Marc (Team Magma) | Rot |
+| Adrian (Team Aqua) | Silber |
+| Admins und Bosse von Team Licht und Team Eternity | eigene Farben (siehe Abschnitt 9) |
+
+**Für Entwickler:** Einen Mugshot bekommt ein Trainer in `src/data/trainers.party` mit einer Zeile wie `Mugshot: Gold`. Erlaubt sind die Farben oben auf Englisch (`Purple`, `Green`, `Pink`, `Blue`, `Yellow`, `Brown`, `Gold`, `Silver`, `Red`, `Orange`, `White`, `Black`, `Light Blue`, `Dark Green`, `Bronze`, `Platinum`). Das Banner erzeugt `dev_scripts/tourmaline/make_mugshot_gfx.py`.
+
+## 8. Die Kampfmusik
+
+Tourmaline hat **16 eigene Kampfthemen**:
+
+| Kampf | Lied | Stil |
+|---|---|---|
+| Normale Trainer | `MUS_TM_VS_TRAINER` | d-Moll, 152 BPM, Trompete, treibend |
+| Ass-Trainer und Veteranen, Heiko | `MUS_TM_VS_ACE` | e-Moll, 162 BPM, Streicher, galoppierender Bass |
+| Wilde Pokémon | `MUS_TM_VS_WILD` | a-Moll, 158 BPM, Rechteckwelle und Xylophon |
+| Raid-Bosse | `MUS_TM_VS_RAID` | c-Moll, 138 BPM, Chor, Pauken, Röhrenglocken |
+| Arenaleiter | `MUS_TM_VS_GYM_LEADER` | g-Moll, 164 BPM, Blechbläser-Fanfare |
+| Top 4 | `MUS_TM_VS_ELITE_FOUR` | f-Moll, 150 BPM, Streicher, Klavier, Chor |
+| Champion | `MUS_TM_VS_CHAMPION` | D-Dur, 172 BPM, Trompeten und Chor |
+| Rivale | `MUS_TM_VS_RIVAL` | h-Moll, 170 BPM, Trompete, galoppierender Bass |
+| Legendäre Pokémon | `MUS_TM_VS_LEGENDARY` | 140 BPM, Streicher und Horn, Pauken |
+| Mysteriöse Pokémon | `MUS_TM_VS_MYTHICAL` | 152 BPM, Flöte und Pizzicato |
+| Endynalos | `MUS_TM_VS_ETERNATUS` | 146 BPM, Horn und Streicher, episch |
+| Zacian und Zamazenta | `MUS_TM_VS_HEROES` | 158 BPM, Trompete und Horn |
+| Team-Licht-Rüpel | `MUS_TM_VS_LICHT` | 160 BPM, Rechteckwelle, Rock-Schlagzeug |
+| Team-Licht-Admins und -Boss | `MUS_TM_VS_LICHT_BOSS` | 144 BPM, Trompete, Horn und Tuba |
+| Team-Eternity-Rüpel | `MUS_TM_VS_ETERNITY` | fis-Moll, 166 BPM, Trompete und Streicher |
+| Team-Eternity-Admins und -Boss | `MUS_TM_VS_ETERNITY_BOSS` | cis-Moll, 150 BPM, Streicher und Trompete |
+
+Welcher Kampf welches Lied spielt, steht in `GetBattleBGM` in `src/pokemon.c`. Für wilde Pokémon wählt `Tourmaline_GetLegendMusic` das Lied:
+
+- Endynalos bekommt sein eigenes Thema.
+- Zacian und Zamazenta bekommen das Helden-Thema.
+- Mysteriöse Pokémon bekommen das Mysteriös-Thema.
+- Alle anderen Legendären bekommen das Legenden-Thema.
+
+Die Lieder entstehen aus dem Skript `dev_scripts/tourmaline/make_music.py` (Abschnitt `BATTLE_THEMES`). Wer eine Melodie ändern will, ändert dort die Noten und führt das Skript erneut aus:
+
+```
+python3 dev_scripts/tourmaline/make_music.py
+make
+```
+
+## 9. Team Licht und Team Eternity
+
+Tourmaline hat zwei eigene Schurken-Teams:
+
+| | Team Licht | Team Eternity |
+|---|---|---|
+| Farben | Weiß und Gold | Schwarz und Violett |
+| Logo im Kampfübergang | eine Sonne | ein Unendlich-Zeichen |
+| Trainerklassen | TEAM LICHT, LICHT ADMIN, LICHT BOSS | ETERNITY, ETERN. ADMIN, ETERN. BOSS |
+| Rüpel | `TRAINER_LICHT_GRUNT_1`, `_2` | `TRAINER_ETERNITY_GRUNT_1`, `_2` |
+| Admins | Solara (Mugshot Orange), Helio (Gelb) | Nyx (Lila) |
+| Boss | Lumen (Gold) | Aeon (Schwarz) |
+| Kampfhintergrund | goldene Bühne | violette Bühne |
+
+Jedes Team hat außerdem:
+
+- Trainerbilder für Rüpel (männlich und weiblich), Admins und Boss,
+- Overworld-Figuren (Rüpel männlich und weiblich, Boss) mit eigener Palette: `OBJ_EVENT_GFX_LICHT_GRUNT_M`, `_F`, `OBJ_EVENT_GFX_LICHT_LEADER` und die Gegenstücke mit `ETERNITY`,
+- eigene Rüpel- und Boss-Musik (siehe Abschnitt 8).
+
+Die Trainer sind fertig angelegt, stehen aber **noch auf keiner Karte**. Für einen Kampf setzt man im Skript einer Karte z. B. `trainerbattle_single TRAINER_LICHT_GRUNT_1, Text_Intro, Text_Niederlage` ein.
+
+Die Grafiken erzeugt `dev_scripts/tourmaline/make_teams_gfx.py`. Die Trainerbilder und Figuren sind umgefärbte Team-Aqua- und Team-Magma-Figuren. Die Overworld-Figur des Licht-Bosses basiert auf Troy.
+
+## 10. Kampfhintergründe
+
+Statt der wenigen Original-Hintergründe gibt es jetzt **31 neue**, die sich nach Ort, Boden, Wetter und Gegner richten.
+
+### Die Hintergründe
+
+- **Natur:**
+  - Wald
+  - Strand (Meer und Palmen)
+  - Wüste (Dünen)
+  - Asche
+  - Schnee
+  - Vulkan
+  - Regen mit Pfützen
+  - Marsch
+  - Sumpf
+- **Besondere Orte:**
+  - Stadt (Skyline)
+  - Friedhof (Grabsteine, Mond)
+  - Über den Wolken
+  - Eishöhle
+  - Himmelssäule
+  - Zerrwelt
+  - Weltraum
+  - Ultra-Raum
+  - Raid-Höhle
+- **Arenen:**
+  - eine für jeden Typ: Normal, Gestein, Kampf, Elektro, Feuer, Flug, Psycho, Wasser, Pflanze, Gift und Boden
+  - je eine Bühne für Team Licht und Team Eternity
+
+### Wann kommt welcher Hintergrund?
+
+| Wo / gegen wen | Hintergrund |
+|---|---|
+| Blütenburgwald, Route 119 | Wald |
+| Route 113, Aschefelder, Aschewetter | Asche |
+| Pyroberg (innen, außen, Gipfel) | Friedhof |
+| Schlotberg, Feuriger Pfad, Steilpfad, Magma-Versteck | Vulkan |
+| Eisraum der Küstenhöhle, Eisfelder | Eishöhle |
+| Himmelssäule innen | Himmelssäule |
+| Himmelssäule außen und Spitze, Baumhausen | Über den Wolken |
+| Raumfahrtzentrum Moosbach City | Weltraum |
+| Jede Arena in Hoenn und Kanto | Arena des passenden Typs |
+| Sand auf Route 111 oder im Sandsturm | Wüste |
+| Anderer Sand | Strand |
+| Pfützen, und Regen auf Routen und in Städten | Regen mit Pfützen |
+| Seichtes, fließendes Wasser | Marsch |
+| Nebel auf Routen und in Städten | Sumpf |
+| Schneewetter | Schnee |
+| Normaler Boden in Großstädten | Stadt |
+| Raids | Raid-Höhle |
+| Team Licht / Team Eternity | ihre Bühne |
+| Endynalos | Eternity-Bühne |
+| Giratina | Zerrwelt |
+| Deoxys, Jirachi, Dialga, Palkia, Arceus | Weltraum |
+| Necrozma, Solgaleo, Lunala und alle Ultrabestien | Ultra-Raum |
+| Ho-Oh, Lugia, Latias, Latios, Zapdos und die Kräfte-Legenden (Boreos, Voltolos, Demeteros, Cupidos) | Über den Wolken |
+| Arktos, Regice, Kyurem, Polaross | Schnee |
+| Lavados, Entei, Heatran, Volcanion | Vulkan |
+| Mew, Celebi, Shaymin, Viridium, Zarude | Wald |
+| Marshadow, Phantoross | Friedhof |
+
+Groudon, Kyogre und Rayquaza behalten in ihren Story-Kämpfen ihre Original-Hintergründe. Wo nichts davon zutrifft, bleiben die bekannten Hintergründe (Gras, Höhle, Wasser, Gebäude usw.). Die Hintergründe beeinflussen auch Naturkraft, Geheimpower und Tarnung.
+
+### Für Entwickler
+
+- Die Bilder zeichnet `dev_scripts/tourmaline/make_battle_bgs.py`. Jeder Hintergrund ist dort ein Eintrag in `THEMES` bzw. `ARENAS` mit seinen Farben und Ebenen (Himmel-Deko, ferne und nahe Silhouette, Boden, Plattform). Nach einer Änderung:
+
+  ```
+  python3 dev_scripts/tourmaline/make_battle_bgs.py .
+  make
+  ```
+
+- Die Dateien landen in `graphics/battle_environment/tm/<name>/`.
+- Welcher **Ort** welchen Hintergrund bekommt, steht in der Liste `sTourmalinePlaceEnvironments` in `src/battle_setup.c`. Eine neue Zeile wie `{MAP_ROUTE120, BATTLE_ENVIRONMENT_FOREST, FALSE}` genügt. `TRUE` am Ende heißt: auch beim Surfen.
+- Die Regeln für **Gegner** (Raids, Teams, Arenen, Legendäre) stehen in `Tourmaline_GetOpponentEnvironment` und `Tourmaline_GetLegendEnvironment` in `src/battle_bg.c`.
+
+## 11. Die überarbeiteten Attacken
+
+In Tourmaline soll jede Attacke einen Sinn haben. Deshalb wurden zwei Gruppen von Attacken geändert. Die Namen im Spiel bleiben englisch, ebenso die Beschreibungen.
+
+### Schwache Werte-Attacken machen jetzt Schaden
+
+Attacken, die nur einen Wert um eine Stufe ändern, waren fast nutzlos. Jetzt machen sie schwachen Schaden, und ihr Effekt tritt **immer** ein.
+
+| Attacke | Typ | Stärke | Art | Ziel | Effekt (100 %) |
+|---|---|---|---|---|---|
+| Heuler (Growl) | Fee | 20 | Spezial | beide Gegner | Angriff −1 |
+| Rutenschlag (Tail Whip) | Normal | 20 | Physisch | beide Gegner | Verteidigung −1 |
+| Silberblick (Leer) | Unlicht | 20 | Spezial | beide Gegner | Verteidigung −1 |
+| Fadenschuss (String Shot) | Käfer | 20 | Spezial | beide Gegner | Initiative −1 |
+| Sandwirbel (Sand Attack) | Boden | 25 | Physisch | ein Gegner | Initiative −1 |
+| Kameradschaft (Play Nice) | Normal | 40 | Spezial | ein Gegner | Angriff −1 |
+| Vertrauenssache (Confide) | Normal | 40 | Spezial | ein Gegner | Sp.-Angriff −1 |
+| Kulleraugen (Baby-Doll Eyes) | Fee | 30 | Spezial, Priorität +1 | ein Gegner | Angriff −1 |
+| Schärfer (Sharpen) | Normal | 40 | Physisch, Kontakt | ein Gegner | eigener Angriff +1 |
+| Härtner (Harden) | Normal | 40 | Physisch, Kontakt | ein Gegner | eigene Verteidigung +1 |
+
+### Status-Attacken mit neuem Effekt
+
+| Attacke | Neuer Effekt |
+|---|---|
+| Meditation (Meditate) | Angriff und Sp.-Verteidigung +1 |
+| Panzerschutz (Withdraw) | Verteidigung und Sp.-Verteidigung +1 |
+| Einigler (Defense Curl) | Verteidigung und Sp.-Verteidigung +1, verstärkt weiter Walzer |
+| Jauler (Howl) | Angriff und Verteidigung +1 für sich und den Partner |
+| Duftwolke (Aromatic Mist) | Sp.-Angriff und Sp.-Verteidigung +1 für sich und den Partner |
+| Rauchwolke (Smokescreen) | beide Gegner: Sp.-Angriff und Initiative −1 |
+| Blitz (Flash) | Gegner: Angriff und Sp.-Angriff −1 |
+| Psykraft (Kinesis) | Gegner: Angriff und Verteidigung −1 |
+| Lockduft (Sweet Scent) | beide Gegner: Verteidigung und Sp.-Verteidigung −1 |
+| Doppelteam (Double Team) | Verteidigung und Initiative +1 |
+| Komprimator (Minimize) | Initiative +2. Stampfer und ähnliche Attacken treffen weiter doppelt. |
+
+### Keine Genauigkeits- oder Ausweich-Effekte mehr
+
+Attacken, die die Genauigkeit des Gegners senkten oder den eigenen Ausweichwert erhöhten, haben jetzt andere Nebeneffekte:
+
+| Attacke | Neuer Nebeneffekt |
+|---|---|
+| Lehmschelle (Mud-Slap) | Initiative −1 (100 %) |
+| Octazooka | Initiative −1 (50 %) |
+| Lehmbrühe (Muddy Water) | Initiative −1 (30 %) |
+| Schlammbombe (Mud Bomb) | Initiative −1 (30 %) |
+| Spiegelsalve (Mirror Shot) | Sp.-Verteidigung −1 (30 %) |
+| Grasmixer (Leaf Tornado) | Verteidigung −1 (50 %) |
+| Nachtflut (Night Daze) | Sp.-Verteidigung −1 (40 %) |
+| Zackenblitz (Zippy Zap) | eigene Initiative +1 statt Ausweichwert |
+
+Starke Werte-Attacken wie Schwerttanz, Agilität, Ränkeschmied, Drachentanz, Gedankengut oder Charme bleiben, wie sie sind. Sie ändern Werte um zwei Stufen oder mehrere Werte auf einmal und sind schon sinnvoll.
+
+### Für Entwickler
+
+Alle Änderungen macht `dev_scripts/tourmaline/patch_move_rework.py` in `src/data/moves_info.h`. Mit `attack(...)` wird eine Status-Attacke zu einer schwachen Attacke mit sicherem Effekt, mit `status(...)` bekommt eine Status-Attacke andere Werte, und mit `secondary(...)` ändert sich der Nebeneffekt einer Angriffsattacke.
