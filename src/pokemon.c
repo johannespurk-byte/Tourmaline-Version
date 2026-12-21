@@ -5091,29 +5091,36 @@ bool32 IsSpeciesInHoennDex(enum Species species)
         return TRUE;
 }
 
+// Tourmaline: the theme of a legendary or mythical Pokémon, or 'fallback' for any other
+static u16 Tourmaline_GetLegendMusic(u16 species, u16 fallback)
+{
+    switch (species)
+    {
+    case SPECIES_ETERNATUS:
+    case SPECIES_ETERNATUS_ETERNAMAX:
+        return MUS_TM_VS_ETERNATUS;
+    case SPECIES_ZACIAN:
+    case SPECIES_ZACIAN_CROWNED:
+    case SPECIES_ZAMAZENTA:
+    case SPECIES_ZAMAZENTA_CROWNED:
+        return MUS_TM_VS_HEROES;
+    default:
+        break;
+    }
+    if (gSpeciesInfo[species].isMythical)
+        return MUS_TM_VS_MYTHICAL;
+    if (gSpeciesInfo[species].isRestrictedLegendary || gSpeciesInfo[species].isSubLegendary)
+        return MUS_TM_VS_LEGENDARY;
+    return fallback;
+}
+
 u16 GetBattleBGM(void)
 {
     if (Tourmaline_IsRaidActive())
         return Tourmaline_GetRaidMusic();
     if (HasAnyBattleFlags(BATTLE_TYPE_LEGENDARY))
     {
-        switch (GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES))
-        {
-        case SPECIES_RAYQUAZA:
-            return MUS_VS_RAYQUAZA;
-        case SPECIES_KYOGRE:
-        case SPECIES_GROUDON:
-            return MUS_VS_KYOGRE_GROUDON;
-        case SPECIES_REGIROCK:
-        case SPECIES_REGICE:
-        case SPECIES_REGISTEEL:
-        case SPECIES_REGIGIGAS:
-        case SPECIES_REGIELEKI:
-        case SPECIES_REGIDRAGO:
-            return MUS_VS_REGI;
-        default:
-            return MUS_RG_VS_LEGEND;
-        }
+        return Tourmaline_GetLegendMusic(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES), MUS_TM_VS_LEGENDARY);
     }
     else if (HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
     {
@@ -5148,8 +5155,8 @@ u16 GetBattleBGM(void)
             if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER))
                 return MUS_VS_RIVAL;
             if (!StringCompare(GetTrainerNameFromId(TRAINER_BATTLE_PARAM.opponentA), gText_BattleWallyName))
-                return MUS_VS_TRAINER;
-            return MUS_VS_RIVAL;
+                return MUS_TM_VS_ACE;
+            return MUS_TM_VS_RIVAL;
         case TRAINER_CLASS_ELITE_FOUR:
             return MUS_TM_VS_ELITE_FOUR;
         case TRAINER_CLASS_CHAMPION_FRLG:
@@ -5177,7 +5184,7 @@ u16 GetBattleBGM(void)
     }
     else
     {
-        return MUS_TM_VS_WILD;
+        return Tourmaline_GetLegendMusic(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES), MUS_TM_VS_WILD);
     }
 }
 

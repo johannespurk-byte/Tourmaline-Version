@@ -573,6 +573,15 @@ gSongTable::
 	song mus_tm_vs_gym_leader, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_elite_four, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_champion, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_rival, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_legendary, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_mythical, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_eternatus, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_heroes, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_licht, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_licht_boss, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_eternity, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_eternity_boss, MUSIC_PLAYER_BGM, 0
 	song ph_trap_blend, MUSIC_PLAYER_SE2, 2
 	song ph_trap_held, MUSIC_PLAYER_SE2, 2
 	song ph_trap_solo, MUSIC_PLAYER_SE2, 2

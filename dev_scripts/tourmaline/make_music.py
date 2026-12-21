@@ -7,8 +7,9 @@ Writes:
   sound/songs/midi/mus_title.mid        title theme: playful waltz in F major
   sound/songs/midi/mus_intro.mid        intro theme: the story of Eternatus, Zacian and Zamazenta
   sound/songs/midi/mus_tourmaline_prof.mid  the professor's theme in the Birch speech: a bright march
-  sound/songs/midi/mus_tm_vs_*.mid      the seven battle themes (trainer, ace, wild, raid,
-                                        gym leader, Elite Four, Champion)
+  sound/songs/midi/mus_tm_vs_*.mid      the battle themes (trainer, ace, wild, raid, gym leader,
+                                        Elite Four, Champion, rival, legendary, mythical, Eternatus,
+                                        Zacian and Zamazenta, Team Licht, Team Eternity)
 
 Limits of the GBA sound engine this is written for: at most 10 tracks per song
 and 8 sampled voices at once (src/m4a.c) (plus 2 square, 1 wave and 1 noise channel).
@@ -1112,6 +1113,137 @@ BATTLE_THEMES = {
              'B5:2 D6:2 G6:2 B6:2', 'A6:2 E6:2 C#6:2 A5:2', 'D6:3 E6:1 F#6:2 A6:2', 'A6:2 G6:2 E6:2 C#6:2'],
         lead_transpose=-12, extra='glock', bells=True),
 }
+
+
+# ------------------------------------------------------------------ more battle themes
+CHORDS.update({
+    'F#7': ['F#', 'A#', 'C#', 'E'], 'F#m': ['F#', 'A', 'C#'], 'Gb': ['Gb', 'Bb', 'Db'],
+    'Ebm': ['Eb', 'Gb', 'Bb'], 'F7': ['F', 'A', 'C', 'Eb'], 'C#7': ['C#', 'F', 'G#', 'B'],
+    'C#m': ['C#', 'E', 'G#'], 'G#7': ['G#', 'C', 'D#', 'F#'],
+})
+for _name, _tones in {'F#': ['F#', 'A#', 'C#'], 'B': ['B', 'D#', 'F#'], 'B7': ['B', 'D#', 'F#', 'A'],
+                      'E': ['E', 'G#', 'B'], 'E7': ['E', 'G#', 'B', 'D'], 'G#': ['G#', 'C', 'D#'],
+                      'C#': ['C#', 'F', 'G#'], 'Db': ['Db', 'F', 'Ab'], 'Ab': ['Ab', 'C', 'Eb'],
+                      'Fm': ['F', 'Ab', 'C'], 'Eb': ['Eb', 'G', 'Bb'], 'Cm': ['C', 'Eb', 'G']}.items():
+    CHORDS.setdefault(_name, _tones)
+
+BATTLE_THEMES.update({
+    # the rival: bold B minor, trumpets and galloping bass
+    'mus_tm_vs_rival': dict(
+        bpm=170, lead='trumpet', counter_prog='strings', drums='drive', bass='gallop', stabs='offbeat',
+        intro=['F#', 'F#7'],
+        intro_mel=['F#5:1 F#5:1 r:1 F#5:1 A5:1 F#5:1 E5:1 C#5:1', 'A#4:4 C#5:2 F#5:2'],
+        chords=['Bm', 'Bm', 'G', 'A', 'Bm', 'Bm', 'Em', 'F#',
+                'G', 'A', 'F#m', 'Bm', 'Em', 'G', 'F#', 'F#7'],
+        mel=['B4:2 F#5:1 B5:1 A5:2 F#5:2', 'D5:3 E5:1 F#5:2 B4:2', 'G5:2 F#5:1 E5:1 D5:2 B4:2', 'C#5:3 D5:1 E5:2 A5:2',
+             'B5:2 F#5:1 B5:1 D6:2 C#6:1 B5:1', 'C#6:3 B5:1 A5:2 F#5:2', 'G5:2 B5:2 E6:2 D6:1 B5:1', 'A#5:6 r:2',
+             'B5:3 G5:1 D5:2 G5:2', 'C#6:3 A5:1 E5:2 A5:2', 'A5:2 F#5:1 A5:1 C#6:2 B5:1 A5:1', 'B5:6 r:2',
+             'E5:2 G5:2 B5:2 E6:2', 'D6:2 B5:2 G5:2 B5:2', 'A#5:2 C#6:2 F#6:2 C#6:2', 'E6:2 C#6:2 A#5:2 F#5:2'],
+        lead_transpose=-12, double_phrases=(1, 3), extra='glock', bells=True),
+    # legendary Pokémon: epic D minor, strings and choir, timpani
+    'mus_tm_vs_legendary': dict(
+        bpm=140, lead='strings', lead_vol=104, counter_prog='horn', drums='epic', bass='sixteenth', stabs='push',
+        stab='tuba', double='choir', double_transpose=0, double_phrases=(1, 2, 3),
+        intro=['Dm', 'Dm', 'Bb', 'A'],
+        intro_mel=['D4:4 F4:2 A4:2', 'Bb4:4 A4:4', 'Bb4:2 D5:2 F5:4', 'E5:4 C#5:4'],
+        chords=['Dm', 'Bb', 'Gm', 'A', 'Dm', 'Bb', 'C', 'A',
+                'F', 'C', 'Dm', 'Bb', 'Gm', 'A', 'Dm', 'A7'],
+        mel=['D5:3 A4:1 D5:2 F5:2', 'F5:3 D5:1 Bb4:2 D5:2', 'G5:2 Bb5:2 D6:2 C6:1 Bb5:1', 'A5:6 E5:2',
+             'F5:3 E5:1 D5:2 A5:2', 'Bb5:3 A5:1 F5:2 D5:2', 'E5:2 G5:2 C6:2 Bb5:1 G5:1', 'A5:4 C#6:2 E6:2',
+             'F6:3 E6:1 C6:2 A5:2', 'G5:3 A5:1 C6:2 E6:2', 'D6:2 A5:2 F5:2 A5:2', 'Bb5:3 C6:1 D6:4',
+             'G6:2 F6:1 D6:1 Bb5:2 G5:2', 'A5:2 C#6:2 E6:2 G6:2', 'F6:4 E6:2 D6:2', 'C#6:4 E6:2 A6:2'],
+        lead_transpose=-12, extra='bell', bells=True),
+    # mythical Pokémon: mysterious, playful E minor, flute and xylophone
+    'mus_tm_vs_mythical': dict(
+        bpm=152, lead='flute', lead_vol=100, drums='rock', bass='eighth', stabs='offbeat', stab='pizz',
+        arp='sq2', double='xylo', double_transpose=0, double_phrases=(0, 1, 2, 3), counter_prog='strings',
+        intro=['B', 'B7'],
+        intro_mel=['B5:1 F#5:1 D#5:1 B4:1 D#5:1 F#5:1 B5:1 D#6:1', 'F#6:4 r:4'],
+        chords=['Em', 'C', 'Am', 'B', 'Em', 'C', 'D', 'B',
+                'C', 'D', 'Bm', 'Em', 'Am', 'C', 'B', 'B7'],
+        mel=['E5:1 G5:1 B5:2 A5:1 G5:1 F#5:1 G5:1', 'E5:2 C5:2 G5:4', 'A5:1 C6:1 E6:2 D6:1 C6:1 B5:1 A5:1', 'F#5:4 D#5:2 B4:2',
+             'E5:1 G5:1 B5:2 E6:2 D6:1 B5:1', 'C6:2 G5:2 E5:2 G5:2', 'F#5:1 A5:1 D6:2 C6:1 A5:1 F#5:2', 'D#6:6 r:2',
+             'E6:2 C6:1 G5:1 E5:2 G5:2', 'F#6:2 D6:1 A5:1 F#5:2 A5:2', 'B5:1 D6:1 F#6:2 D6:2 B5:2', 'G5:2 E5:2 B4:4',
+             'A5:2 C6:1 E6:1 A6:2 G6:1 E6:1', 'G6:2 E6:2 C6:2 E6:2', 'D#6:2 F#6:2 B6:2 F#6:2', 'A6:2 F#6:2 D#6:2 B5:2'],
+        lead_transpose=-12, extra='glock', bells=True),
+    # Eternatus: menacing B-flat minor, low horns, choir and tolling bells
+    'mus_tm_vs_eternatus': dict(
+        bpm=146, lead='horn', lead_vol=110, counter_prog='strings', drums='epic', bass='sixteenth', stabs='push',
+        stab='tuba', double='choir', double_transpose=12, double_phrases=(0, 1, 2, 3),
+        intro=['Bbm', 'Gb', 'Bbm', 'F'],
+        intro_mel=['Bb4:2 Bb4:1 Bb4:1 Db5:2 Bb4:2', 'Gb5:4 F5:4', 'Bb4:1 Db5:1 F5:1 Bb5:1 Db6:2 C6:2', 'A5:8'],
+        chords=['Bbm', 'Bbm', 'Gb', 'Gb', 'Ebm', 'Ebm', 'F', 'F',
+                'Bbm', 'Db', 'Gb', 'Ab', 'Ebm', 'F', 'Bbm', 'F7'],
+        mel=['Bb5:3 F5:1 Bb5:2 Db6:2', 'C6:3 Bb5:1 A5:2 F5:2', 'Bb5:3 Db6:1 Gb6:2 F6:2', 'Eb6:4 Db6:2 Bb5:2',
+             'Eb6:3 Gb6:1 Bb6:2 Ab6:1 Gb6:1', 'F6:2 Eb6:2 Db6:2 Eb6:2', 'C6:3 Eb6:1 A6:2 C7:2', 'A6:2 F6:2 C6:4',
+             'F6:3 Db6:1 Bb5:2 F6:2', 'Ab6:3 F6:1 Db6:2 F6:2', 'Bb6:3 Gb6:1 Db6:2 Bb6:2', 'C7:4 Ab6:2 Eb6:2',
+             'Gb6:2 Bb6:2 Eb7:2 Db7:1 Bb6:1', 'C7:2 A6:2 F6:2 C7:2', 'Db7:4 C7:2 Bb6:2', 'A6:4 C7:2 F7:2'],
+        lead_transpose=-24, extra='bell', bells=True),
+    # Zacian and Zamazenta: noble C minor, trumpet and choir
+    'mus_tm_vs_heroes': dict(
+        bpm=158, lead='trumpet', counter_prog='horn', drums='drive', bass='gallop', stabs='offbeat',
+        double='choir', double_transpose=0, double_phrases=(1, 2, 3),
+        intro=['G', 'G7'],
+        intro_mel=['G4:1 G4:1 G4:1 r:1 B4:2 D5:2', 'G5:2 F5:1 D5:1 B4:4'],
+        chords=['Cm', 'Ab', 'Eb', 'Bb', 'Cm', 'Ab', 'Fm', 'G',
+                'Ab', 'Bb', 'Eb', 'Cm', 'Fm', 'Bb', 'G', 'G7'],
+        mel=['C5:2 G5:2 Eb5:1 G5:1 C6:2', 'C6:3 Bb5:1 Ab5:2 Eb5:2', 'G5:2 Bb5:1 Eb6:1 G6:2 F6:1 Eb6:1', 'F6:4 D6:2 Bb5:2',
+             'C6:3 D6:1 Eb6:2 G6:2', 'Ab6:3 G6:1 Eb6:2 C6:2', 'F6:2 Eb6:1 C6:1 Ab5:2 F5:2', 'G5:4 B5:2 D6:2',
+             'Eb6:3 C6:1 Ab5:2 C6:2', 'D6:3 Bb5:1 F5:2 Bb5:2', 'G6:2 Eb6:2 Bb5:2 Eb6:2', 'C6:6 r:2',
+             'Ab5:2 C6:2 F6:2 Ab6:2', 'G6:2 F6:2 D6:2 Bb5:2', 'B5:2 D6:2 G6:2 D6:2', 'F6:2 D6:2 B5:2 G5:2'],
+        lead_transpose=-12, extra='glock', bells=True),
+    # Team Licht grunts: shining A major with a dark F, square lead and xylophone
+    'mus_tm_vs_licht': dict(
+        bpm=160, lead='sq1', lead_vol=56, drums='rock', bass='eighth', stabs='offbeat', stab='pizz',
+        arp='sq2', double='xylo', double_transpose=0, double_phrases=(0, 1, 2, 3), counter=False,
+        intro=['E', 'E7'],
+        intro_mel=['E5:1 F5:1 E5:1 D#5:1 E5:1 B5:1 A5:1 G#5:1', 'E5:4 B4:4'],
+        chords=['A', 'F', 'D', 'E', 'A', 'F', 'D', 'E',
+                'Dm', 'A', 'F', 'E', 'Dm', 'F', 'E', 'E7'],
+        mel=['A5:2 C#6:1 E6:1 A6:2 G#6:1 E6:1', 'F6:2 C6:2 A5:2 C6:2', 'D6:1 F#6:1 A6:2 F#6:2 D6:2', 'E6:2 B5:2 G#5:4',
+             'C#6:2 E6:1 A6:1 C#7:2 B6:1 A6:1', 'A6:2 F6:2 C6:2 F6:2', 'F#6:2 A6:2 D7:2 C#7:1 A6:1', 'B6:6 r:2',
+             'D6:2 F6:2 A6:2 F6:2', 'E6:2 C#6:2 A5:2 C#6:2', 'C6:2 F6:2 A6:2 G6:1 F6:1', 'G#6:6 r:2',
+             'A6:2 F6:2 D6:2 F6:2', 'C7:2 A6:2 F6:2 A6:2', 'G#6:2 B6:2 E7:2 B6:2', 'D7:2 B6:2 G#6:2 E6:2'],
+        lead_transpose=-12, extra='glock', bells=True),
+    # Team Licht's leader and admins: G minor with choir and timpani
+    'mus_tm_vs_licht_boss': dict(
+        bpm=144, lead='trumpet', counter_prog='horn', drums='epic', bass='sixteenth', stabs='push', stab='tuba',
+        double='choir', double_transpose=0, double_phrases=(2, 3),
+        intro=['Gm', 'Eb', 'Cm', 'D'],
+        intro_mel=['G4:4 Bb4:2 D5:2', 'Eb5:4 D5:4', 'C5:2 Eb5:2 G5:4', 'F#5:4 D5:4'],
+        chords=['Gm', 'Gm', 'Eb', 'Eb', 'Cm', 'Cm', 'D', 'D',
+                'Gm', 'Bb', 'Eb', 'F', 'Cm', 'D', 'Gm', 'D7'],
+        mel=['G5:3 D5:1 G5:2 Bb5:2', 'A5:3 G5:1 F#5:2 D5:2', 'Eb5:2 G5:1 Bb5:1 Eb6:2 D6:1 C6:1', 'Bb5:6 r:2',
+             'C6:3 Eb6:1 G6:2 F6:1 Eb6:1', 'D6:2 C6:2 Bb5:2 C6:2', 'D6:3 F#6:1 A6:2 F#6:2', 'D6:6 r:2',
+             'G6:2 F6:1 D6:1 Bb5:2 D6:2', 'F6:3 D6:1 Bb5:2 F5:2', 'G5:2 Bb5:2 Eb6:2 G6:2', 'F6:2 Eb6:2 C6:2 A5:2',
+             'Eb6:2 G6:2 C7:2 G6:2', 'F#6:2 A6:2 D7:2 A6:2', 'Bb6:4 A6:2 G6:2', 'F#6:4 A6:2 C7:2'],
+        lead_transpose=-12, extra='bell', bells=True),
+    # Team Eternity grunts: restless F-sharp minor, trumpet over sixteenth bass
+    'mus_tm_vs_eternity': dict(
+        bpm=166, lead='trumpet', counter_prog='strings', drums='drive', bass='sixteenth', stabs='push',
+        intro=['C#', 'C#7'],
+        intro_mel=['C#5:1 C#5:1 r:1 C#5:1 F5:1 G#5:1 C#6:1 B5:1', 'G#5:4 F5:2 C#5:2'],
+        chords=['F#m', 'F#m', 'D', 'E', 'F#m', 'F#m', 'Bm', 'C#',
+                'D', 'E', 'A', 'F#m', 'Bm', 'D', 'C#', 'C#7'],
+        mel=['F#5:1 F#5:1 C#6:1 F#5:1 A5:2 G#5:1 F#5:1', 'E5:2 F#5:2 A5:2 C#6:2', 'D6:3 C#6:1 A5:2 F#5:2', 'G#5:3 A5:1 B5:2 E5:2',
+             'F#5:1 F#5:1 C#6:1 F#5:1 A5:2 C#6:2', 'F#6:3 E6:1 C#6:2 A5:2', 'B5:2 D6:1 F#6:1 B6:2 A6:1 F#6:1', 'F6:6 r:2',
+             'F#6:3 D6:1 A5:2 D6:2', 'E6:3 B5:1 G#5:2 B5:2', 'C#6:2 E6:2 A6:2 E6:2', 'F#6:6 r:2',
+             'D6:2 F#6:2 B6:2 F#6:2', 'A6:2 F#6:2 D6:2 A5:2', 'G#5:2 C#6:2 F6:2 G#6:2', 'B6:2 G#6:2 F6:2 C#6:2'],
+        lead_transpose=-12, double_phrases=(1, 3), extra='glock', bells=True),
+    # Team Eternity's leader and admins: dark C-sharp minor, strings, choir and toms
+    'mus_tm_vs_eternity_boss': dict(
+        bpm=150, lead='strings', lead_vol=104, counter_prog='trumpet', drums='epic', bass='sixteenth', stabs='push',
+        stab='tuba', double='choir', double_transpose=0, double_phrases=(1, 2, 3),
+        intro=['C#m', 'A', 'F#m', 'G#'],
+        intro_mel=['C#4:4 E4:2 G#4:2', 'A4:4 G#4:4', 'A4:2 C#5:2 F#5:4', 'D#5:4 C5:4'],
+        chords=['C#m', 'C#m', 'A', 'A', 'F#m', 'F#m', 'G#', 'G#',
+                'C#m', 'E', 'A', 'B', 'F#m', 'G#', 'C#m', 'G#7'],
+        mel=['C#5:3 G#4:1 C#5:2 E5:2', 'D#5:3 C#5:1 C5:2 G#4:2', 'C#5:3 E5:1 A5:2 G#5:2', 'F#5:4 E5:2 C#5:2',
+             'F#5:3 A5:1 C#6:2 B5:1 A5:1', 'G#5:2 F#5:2 E5:2 F#5:2', 'D#5:3 F#5:1 C6:2 D#6:2', 'C6:2 G#5:2 D#5:4',
+             'G#5:3 E5:1 C#5:2 G#5:2', 'B5:3 G#5:1 E5:2 G#5:2', 'C#6:3 A5:1 E5:2 C#6:2', 'D#6:4 B5:2 F#5:2',
+             'A5:2 C#6:2 F#6:2 E6:1 C#6:1', 'D#6:2 C6:2 G#5:2 D#6:2', 'E6:4 D#6:2 C#6:2', 'C6:4 D#6:2 G#6:2'],
+        lead_transpose=-12, extra='bell', bells=True),
+})
 
 
 def compose_battles():

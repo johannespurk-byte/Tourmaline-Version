@@ -498,62 +498,71 @@
 #define MUS_TM_VS_GYM_LEADER        564 // Tourmaline: gym leaders
 #define MUS_TM_VS_ELITE_FOUR        565 // Tourmaline: the Elite Four
 #define MUS_TM_VS_CHAMPION          566 // Tourmaline: the Champion
+#define MUS_TM_VS_RIVAL             567 // Tourmaline: the rival
+#define MUS_TM_VS_LEGENDARY         568 // Tourmaline: legendary Pokémon
+#define MUS_TM_VS_MYTHICAL          569 // Tourmaline: mythical Pokémon
+#define MUS_TM_VS_ETERNATUS         570 // Tourmaline: Eternatus
+#define MUS_TM_VS_HEROES            571 // Tourmaline: Zacian and Zamazenta
+#define MUS_TM_VS_LICHT             572 // Tourmaline: Team Licht grunts
+#define MUS_TM_VS_LICHT_BOSS        573 // Tourmaline: Team Licht leader and admins
+#define MUS_TM_VS_ETERNITY          574 // Tourmaline: Team Eternity grunts
+#define MUS_TM_VS_ETERNITY_BOSS     575 // Tourmaline: Team Eternity leader and admins
 
-#define END_MUS                     566
+#define END_MUS                     575
 
 // These PH_* constants are phoneme sounds used by the "bard" NPC (see src/bard_music.c and src/mauville_old_man.c).
 // Each comes in a triplet of PH_*_BLEND, PH_*_HELD, and PH_*_SOLO, and the name of each triplet incorporates the English phonetic sound it represents.
-#define PH_TRAP_BLEND               567
-#define PH_TRAP_HELD                568
-#define PH_TRAP_SOLO                569
-#define PH_FACE_BLEND               570
-#define PH_FACE_HELD                571
-#define PH_FACE_SOLO                572
-#define PH_CLOTH_BLEND              573
-#define PH_CLOTH_HELD               574
-#define PH_CLOTH_SOLO               575
-#define PH_DRESS_BLEND              576
-#define PH_DRESS_HELD               577
-#define PH_DRESS_SOLO               578
-#define PH_FLEECE_BLEND             579
-#define PH_FLEECE_HELD              580
-#define PH_FLEECE_SOLO              581
-#define PH_KIT_BLEND                582
-#define PH_KIT_HELD                 583
-#define PH_KIT_SOLO                 584
-#define PH_PRICE_BLEND              585
-#define PH_PRICE_HELD               586
-#define PH_PRICE_SOLO               587
-#define PH_LOT_BLEND                588
-#define PH_LOT_HELD                 589
-#define PH_LOT_SOLO                 590
-#define PH_GOAT_BLEND               591
-#define PH_GOAT_HELD                592
-#define PH_GOAT_SOLO                593
-#define PH_THOUGHT_BLEND            594
-#define PH_THOUGHT_HELD             595
-#define PH_THOUGHT_SOLO             596
-#define PH_CHOICE_BLEND             597
-#define PH_CHOICE_HELD              598
-#define PH_CHOICE_SOLO              599
-#define PH_MOUTH_BLEND              600
-#define PH_MOUTH_HELD               601
-#define PH_MOUTH_SOLO               602
-#define PH_FOOT_BLEND               603
-#define PH_FOOT_HELD                604
-#define PH_FOOT_SOLO                605
-#define PH_GOOSE_BLEND              606
-#define PH_GOOSE_HELD               607
-#define PH_GOOSE_SOLO               608
-#define PH_STRUT_BLEND              609
-#define PH_STRUT_HELD               610
-#define PH_STRUT_SOLO               611
-#define PH_CURE_BLEND               612
-#define PH_CURE_HELD                613
-#define PH_CURE_SOLO                614
-#define PH_NURSE_BLEND              615
-#define PH_NURSE_HELD               616
-#define PH_NURSE_SOLO               617
+#define PH_TRAP_BLEND               576
+#define PH_TRAP_HELD                577
+#define PH_TRAP_SOLO                578
+#define PH_FACE_BLEND               579
+#define PH_FACE_HELD                580
+#define PH_FACE_SOLO                581
+#define PH_CLOTH_BLEND              582
+#define PH_CLOTH_HELD               583
+#define PH_CLOTH_SOLO               584
+#define PH_DRESS_BLEND              585
+#define PH_DRESS_HELD               586
+#define PH_DRESS_SOLO               587
+#define PH_FLEECE_BLEND             588
+#define PH_FLEECE_HELD              589
+#define PH_FLEECE_SOLO              590
+#define PH_KIT_BLEND                591
+#define PH_KIT_HELD                 592
+#define PH_KIT_SOLO                 593
+#define PH_PRICE_BLEND              594
+#define PH_PRICE_HELD               595
+#define PH_PRICE_SOLO               596
+#define PH_LOT_BLEND                597
+#define PH_LOT_HELD                 598
+#define PH_LOT_SOLO                 599
+#define PH_GOAT_BLEND               600
+#define PH_GOAT_HELD                601
+#define PH_GOAT_SOLO                602
+#define PH_THOUGHT_BLEND            603
+#define PH_THOUGHT_HELD             604
+#define PH_THOUGHT_SOLO             605
+#define PH_CHOICE_BLEND             606
+#define PH_CHOICE_HELD              607
+#define PH_CHOICE_SOLO              608
+#define PH_MOUTH_BLEND              609
+#define PH_MOUTH_HELD               610
+#define PH_MOUTH_SOLO               611
+#define PH_FOOT_BLEND               612
+#define PH_FOOT_HELD                613
+#define PH_FOOT_SOLO                614
+#define PH_GOOSE_BLEND              615
+#define PH_GOOSE_HELD               616
+#define PH_GOOSE_SOLO               617
+#define PH_STRUT_BLEND              618
+#define PH_STRUT_HELD               619
+#define PH_STRUT_SOLO               620
+#define PH_CURE_BLEND               621
+#define PH_CURE_HELD                622
+#define PH_CURE_SOLO                623
+#define PH_NURSE_BLEND              624
+#define PH_NURSE_HELD               625
+#define PH_NURSE_SOLO               626
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 
