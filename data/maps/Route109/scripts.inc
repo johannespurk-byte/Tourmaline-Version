@@ -484,20 +484,20 @@ DewfordTown_Text_BrineyLandedInSlateportDeliverGoods:
 	.string "STERN and deliver the DEVON GOODS?$"
 
 Route109_Text_BrineySailToDewfordQuestion:
-	tm_de 592
+	tm_de 908
 	.string "MR. BRINEY: I thought you're supposed\n"
 	.string "to deliver the DEVON GOODS.\p"
 	.string "Would you like to sail back to\n"
 	.string "DEWFORD, then?$"
 
 Route109_Text_BrineyDewfordItIs:
-	tm_de 591
+	tm_de 907
 	.string "MR. BRINEY: DEWFORD it is, then!\p"
 	.string "Anchors aweigh!\n"
 	.string "PEEKO, we're setting sail, my darling!$"
 
 Route109_Text_BrineyDeliverDevonGoods:
-	tm_de 590
+	tm_de 906
 	.string "MR. BRINEY: Then you go on and deliver\n"
 	.string "the DEVON GOODS. I'll be waiting.$"
 
@@ -518,14 +518,14 @@ Route109_Text_BrineyTellMeWhenYouNeedToSail:
 	.string "you need to set sail again!$"
 
 Route109_Text_ChillAtMyPapasSpot:
-	tm_de 593
+	tm_de 909
 	.string "Yo, TRAINERS!\n"
 	.string "Whether you're hot to trot,\l"
 	.string "or cool cat not,\l"
 	.string "chill at my papa's spot!$"
 
 Route109_Text_LittleKidsDartAround:
-	tm_de 594
+	tm_de 910
 	.string "Little kids can dart around so quickly…\p"
 	.string "You don't dare take your eyes off them\n"
 	.string "for an instant. It's very taxing.\p"
@@ -533,16 +533,16 @@ Route109_Text_LittleKidsDartAround:
 	.string "should be okay, but…$"
 
 Route109_Text_SandCastleTakingLongTime:
-	tm_de 595
+	tm_de 911
 	.string "Our sand castle's taking a long time\n"
 	.string "to make.$"
 
 Route109_Text_YouCanHaveThis:
-	tm_de 599
+	tm_de 915
 	.string "You can have this!$"
 
 Route109_Text_WereGoingToMakeBigCastle:
-	tm_de 598
+	tm_de 914
 	.string "We're going to get all the sand from\n"
 	.string "the beach and make a big castle!\p"
 	.string "And then we're going to be a king and\n"
@@ -550,7 +550,7 @@ Route109_Text_WereGoingToMakeBigCastle:
 	.string "We'll let you be a servant.$"
 
 Route109_Text_ZigzagoonPicksUpLitter:
-	tm_de 601
+	tm_de 917
 	.string "The water around these parts is clean.\p"
 	.string "But, I get my ZIGZAGOON to pick up\n"
 	.string "litter from the shoreline at times.\p"
@@ -560,17 +560,17 @@ Route109_Text_ZigzagoonPicksUpLitter:
 	.string "back to haunt us eventually.$"
 
 Route109_Text_ZigzagoonCry:
-	tm_de 600
+	tm_de 916
 	.string "ZIGZAGOON: Guguu?$"
 
 Route109_Text_SeashoreHouseSign:
-	tm_de 596
+	tm_de 912
 	.string "SEASHORE HOUSE\p"
 	.string "“May hot battles rage on hot sands!\n"
 	.string "The place for hot TRAINERS!”$"
 
 Route109_Text_TrainerTipsSign:
-	tm_de 597
+	tm_de 913
 	.string "TRAINER TIPS\p"
 	.string "POKéMON at the same level may not\n"
 	.string "always have identical stats.\p"

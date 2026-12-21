@@ -10,6 +10,7 @@ FortreeCity_House3_EventScript_SchoolKidM::
 	end
 
 FortreeCity_House3_Text_MetStevenHadAmazingPokemon:
+	tm_de 184
 	.string "While speaking about POKéDEXES,\n"
 	.string "I remembered something.\p"
 	.string "I met this TRAINER, STEVEN, when\n"
@@ -22,6 +23,7 @@ FortreeCity_House3_Text_MetStevenHadAmazingPokemon:
 	.string "GYM LEADER in this town…$"
 
 FortreeCity_House3_Text_OhYouHavePokedex:
+	tm_de 185
 	.string "What's that thing you have there?\p"
 	.string "… … … … … …\p"
 	.string "Oh, it's called a POKéDEX?\n"

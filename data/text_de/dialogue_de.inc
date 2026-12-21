@@ -2,7 +2,7 @@
 
 	.align 2
 gTourmalineDialogueDeCount::
-	.4byte 1284
+	.4byte 1769
 gTourmalineDialogueDe::
 	.4byte Common_Text_LookCloserAtMap_DE
 	.4byte DewfordTown_Gym_Text_BrawlyDefeat_DE
@@ -100,6 +100,122 @@ gTourmalineDialogueDe::
 	.4byte DewfordTown_Text_XHuhIThinkYIsCool_DE
 	.4byte DewfordTown_Text_XIsTheBiggestHappeningThingRight_DE
 	.4byte DewfordTown_Text_YeahDefinitionOfInRightNow_DE
+	.4byte FallarborTown_BattleTentLobby_Text_CameToCampOut_DE
+	.4byte FallarborTown_BattleTentLobby_Text_FallarborTentMyFavorite_DE
+	.4byte FallarborTown_BattleTentLobby_Text_MakeThinkImJustKid_DE
+	.4byte FallarborTown_BattleTentLobby_Text_ScottLookingForSomeone_DE
+	.4byte FallarborTown_BattleTentLobby_Text_ScottMakeChallenge_DE
+	.4byte FallarborTown_ContestHall_Text_CantWinEverywhere_DE
+	.4byte FallarborTown_ContestHall_Text_DoAllRightInPreliminary_DE
+	.4byte FallarborTown_ContestHall_Text_MonAllTheseRibbons_DE
+	.4byte FallarborTown_ContestHall_Text_SuperRankStage_DE
+	.4byte FallarborTown_CozmosHouse_Text_CozmoIsSoHappy_DE
+	.4byte FallarborTown_CozmosHouse_Text_CozmoWentToMeteorFalls_DE
+	.4byte FallarborTown_CozmosHouse_Text_CrushedWithDisappointment_DE
+	.4byte FallarborTown_CozmosHouse_Text_FeelSorryForCozmo_DE
+	.4byte FallarborTown_CozmosHouse_Text_IsThatMeteoriteMayIHaveIt_DE
+	.4byte FallarborTown_CozmosHouse_Text_MayIHaveMeteorite_DE
+	.4byte FallarborTown_CozmosHouse_Text_MeteoriteWillNeverBeMineNow_DE
+	.4byte FallarborTown_CozmosHouse_Text_PleaseUseThisTM_DE
+	.4byte FallarborTown_CozmosHouse_Text_ReallyGoingToHelpMyResearch_DE
+	.4byte FallarborTown_Mart_Text_DecidingSkittyEvolve_DE
+	.4byte FallarborTown_Mart_Text_SellNuggetIFound_DE
+	.4byte FallarborTown_Mart_Text_Skitty_DE
+	.4byte FallarborTown_MoveRelearnersHouse_Text_CantTeachEgg_DE
+	.4byte FallarborTown_MoveRelearnersHouse_Text_ComeBackWithHeartScale_DE
+	.4byte FallarborTown_MoveRelearnersHouse_Text_DontHaveMoveToTeachPokemon_DE
+	.4byte FallarborTown_MoveRelearnersHouse_Text_HandedOverHeartScale_DE
+	.4byte FallarborTown_MoveRelearnersHouse_Text_ImTheMoveTutor_DE
+	.4byte FallarborTown_MoveRelearnersHouse_Text_TeachWhichMove_DE
+	.4byte FallarborTown_MoveRelearnersHouse_Text_ThatsAHeartScaleWantMeToTeachMove_DE
+	.4byte FallarborTown_MoveRelearnersHouse_Text_TutorWhichMon_DE
+	.4byte FallarborTown_PokemonCenter_1F_Text_FossilManiacEdgeOfTown_DE
+	.4byte FallarborTown_PokemonCenter_1F_Text_LanetteGreeting_DE
+	.4byte FallarborTown_PokemonCenter_1F_Text_PlantHardyTrees_DE
+	.4byte FallarborTown_Text_Azurill_DE
+	.4byte FallarborTown_Text_BattleTentSign_DE
+	.4byte FallarborTown_Text_HaveYouChallengedFlannery_DE
+	.4byte FallarborTown_Text_MoveTutorSign_DE
+	.4byte FallarborTown_Text_MyPreciousAzurill_DE
+	.4byte FallarborTown_Text_RegionKnownForMeteors_DE
+	.4byte FallarborTown_Text_ShadyCharactersCozmosHome_DE
+	.4byte FallarborTown_Text_TownSign_DE
+	.4byte FortreeCity_DecorationShop_Text_BuyingDeskForDolls_DE
+	.4byte FortreeCity_DecorationShop_Text_MerchandiseSentToPC_DE
+	.4byte FortreeCity_Gym_Text_AshleyDefeat_DE
+	.4byte FortreeCity_Gym_Text_AshleyIntro_DE
+	.4byte FortreeCity_Gym_Text_AshleyPostBattle_DE
+	.4byte FortreeCity_Gym_Text_DariusDefeat_DE
+	.4byte FortreeCity_Gym_Text_DariusIntro_DE
+	.4byte FortreeCity_Gym_Text_DariusPostBattle_DE
+	.4byte FortreeCity_Gym_Text_EdwardoDefeat_DE
+	.4byte FortreeCity_Gym_Text_EdwardoIntro_DE
+	.4byte FortreeCity_Gym_Text_EdwardoPostBattle_DE
+	.4byte FortreeCity_Gym_Text_ExplainAerialAce_DE
+	.4byte FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis_DE
+	.4byte FortreeCity_Gym_Text_FlintDefeat_DE
+	.4byte FortreeCity_Gym_Text_FlintIntro_DE
+	.4byte FortreeCity_Gym_Text_FlintPostBattle_DE
+	.4byte FortreeCity_Gym_Text_GymGuideAdvice_DE
+	.4byte FortreeCity_Gym_Text_GymGuidePostVictory_DE
+	.4byte FortreeCity_Gym_Text_GymStatue_DE
+	.4byte FortreeCity_Gym_Text_GymStatueCertified_DE
+	.4byte FortreeCity_Gym_Text_HumbertoDefeat_DE
+	.4byte FortreeCity_Gym_Text_HumbertoIntro_DE
+	.4byte FortreeCity_Gym_Text_HumbertoPostBattle_DE
+	.4byte FortreeCity_Gym_Text_JaredDefeat_DE
+	.4byte FortreeCity_Gym_Text_JaredIntro_DE
+	.4byte FortreeCity_Gym_Text_JaredPostBattle_DE
+	.4byte FortreeCity_Gym_Text_ReceivedFeatherBadge_DE
+	.4byte FortreeCity_Gym_Text_RegisteredWinona_DE
+	.4byte FortreeCity_Gym_Text_WinonaDefeat_DE
+	.4byte FortreeCity_Gym_Text_WinonaIntro_DE
+	.4byte FortreeCity_Gym_Text_WinonaPostBattle_DE
+	.4byte FortreeCity_Gym_Text_WinonaPostRematch_DE
+	.4byte FortreeCity_Gym_Text_WinonaPreRematch_DE
+	.4byte FortreeCity_Gym_Text_WinonaRematchDefeat_DE
+	.4byte FortreeCity_Gym_Text_WinonaRematchNeedTwoMons_DE
+	.4byte FortreeCity_House1_Text_GoingToMakeVolbeatStrong_DE
+	.4byte FortreeCity_House1_Text_MonYouTakeCare_DE
+	.4byte FortreeCity_House1_Text_ThisIsntAMon_DE
+	.4byte FortreeCity_House1_Text_TradingMemoriesWithOthers_DE
+	.4byte FortreeCity_House1_Text_YouWillTradeWontYou_DE
+	.4byte FortreeCity_House1_Text_YouWontTradeMe_DE
+	.4byte FortreeCity_House1_Text_Zigzagoon_DE
+	.4byte FortreeCity_House2_Text_CoinInWhichHand_DE
+	.4byte FortreeCity_House2_Text_CorrectTryAgainWhichHand_DE
+	.4byte FortreeCity_House2_Text_ExplainHiddenPower_DE
+	.4byte FortreeCity_House2_Text_HiddenPowersArousedByNature_DE
+	.4byte FortreeCity_House2_Text_YouGuessedWrong_DE
+	.4byte FortreeCity_House2_Text_YourHiddenPowerHasAwoken_DE
+	.4byte FortreeCity_House3_Text_MetStevenHadAmazingPokemon_DE
+	.4byte FortreeCity_House3_Text_OhYouHavePokedex_DE
+	.4byte FortreeCity_House4_Text_AskedWingullToRunErrand_DE
+	.4byte FortreeCity_House4_Text_BringsWorldCloserTogether_DE
+	.4byte FortreeCity_House4_Text_FriendsFarAwayThanksToWingull_DE
+	.4byte FortreeCity_House4_Text_GoBirdPokemon_DE
+	.4byte FortreeCity_House4_Text_WelcomeWingullTakeMentalHerb_DE
+	.4byte FortreeCity_House5_Text_AdaptedToNature_DE
+	.4byte FortreeCity_House5_Text_TreeHousesAreGreat_DE
+	.4byte FortreeCity_House5_Text_Zigzagoon_DE
+	.4byte FortreeCity_Mart_Text_RareCandyMakesMonGrow_DE
+	.4byte FortreeCity_Mart_Text_StockUpOnItems_DE
+	.4byte FortreeCity_Mart_Text_SuperRepelBetter_DE
+	.4byte FortreeCity_PokemonCenter_1F_Text_DoYouKnowAboutPokenav_DE
+	.4byte FortreeCity_PokemonCenter_1F_Text_GoToSafariZone_DE
+	.4byte FortreeCity_PokemonCenter_1F_Text_RecordCornerIsNeat_DE
+	.4byte FortreeCity_Text_BugPokemonComeThroughWindow_DE
+	.4byte FortreeCity_Text_CitySign_DE
+	.4byte FortreeCity_Text_EveryoneHealthyAndLively_DE
+	.4byte FortreeCity_Text_GymSign_DE
+	.4byte FortreeCity_Text_PokemonThatEvolveWhenTraded_DE
+	.4byte FortreeCity_Text_SawGiganticPokemonInSky_DE
+	.4byte FortreeCity_Text_SomethingBlockingGym_DE
+	.4byte FortreeCity_Text_SomethingUnseeable_DE
+	.4byte FortreeCity_Text_ThisTimeIllBeatWinona_DE
+	.4byte FortreeCity_Text_TreesGrowByDrinkingRainwater_DE
+	.4byte FortreeCity_Text_UnseeableUseDevonScope_DE
+	.4byte FortreeCity_Text_UsedDevonScopePokemonFled_DE
 	.4byte GraniteCave_1F_Text_ExplainFlash_DE
 	.4byte GraniteCave_1F_Text_GetsDarkAheadHereYouGo_DE
 	.4byte GraniteCave_StevensRoom_Text_CouldBecomeChampionLetsRegister_DE
@@ -108,6 +224,103 @@ gTourmalineDialogueDe::
 	.4byte GraniteCave_StevensRoom_Text_OhBagIsFull_DE
 	.4byte GraniteCave_StevensRoom_Text_RegisteredSteven_DE
 	.4byte GraniteCave_StevensRoom_Text_ThankYouTakeThis_DE
+	.4byte JaggedPass_Text_AutumnDefeat_DE
+	.4byte JaggedPass_Text_AutumnIntro_DE
+	.4byte JaggedPass_Text_AutumnPostBattle_DE
+	.4byte JaggedPass_Text_BoulderShakingInResponseToEmblem_DE
+	.4byte JaggedPass_Text_DianaDefeat_DE
+	.4byte JaggedPass_Text_DianaIntro_DE
+	.4byte JaggedPass_Text_DianaPostBattle_DE
+	.4byte JaggedPass_Text_DianaPostRematch_DE
+	.4byte JaggedPass_Text_DianaRegister_DE
+	.4byte JaggedPass_Text_DianaRematchDefeat_DE
+	.4byte JaggedPass_Text_DianaRematchIntro_DE
+	.4byte JaggedPass_Text_EricDefeat_DE
+	.4byte JaggedPass_Text_EricIntro_DE
+	.4byte JaggedPass_Text_EricPostBattle_DE
+	.4byte JaggedPass_Text_EthanDefeat_DE
+	.4byte JaggedPass_Text_EthanIntro_DE
+	.4byte JaggedPass_Text_EthanPostBattle_DE
+	.4byte JaggedPass_Text_EthanPostRematch_DE
+	.4byte JaggedPass_Text_EthanRegister_DE
+	.4byte JaggedPass_Text_EthanRematchDefeat_DE
+	.4byte JaggedPass_Text_EthanRematchIntro_DE
+	.4byte JaggedPass_Text_GoWhereverYouWant_DE
+	.4byte JaggedPass_Text_GruntDefeat_DE
+	.4byte JaggedPass_Text_GruntIntro_DE
+	.4byte JaggedPass_Text_JulioDefeat_DE
+	.4byte JaggedPass_Text_JulioIntro_DE
+	.4byte JaggedPass_Text_JulioPostBattle_DE
+	.4byte Kecleon_Text_UseDevonScopeMonAttacked_DE
+	.4byte LavaridgeTown_Gym_1F_Text_AxleDefeat_DE
+	.4byte LavaridgeTown_Gym_1F_Text_AxleIntro_DE
+	.4byte LavaridgeTown_Gym_1F_Text_AxlePostBattle_DE
+	.4byte LavaridgeTown_Gym_1F_Text_ColeDefeat_DE
+	.4byte LavaridgeTown_Gym_1F_Text_ColeIntro_DE
+	.4byte LavaridgeTown_Gym_1F_Text_ColePostBattle_DE
+	.4byte LavaridgeTown_Gym_1F_Text_DanielleDefeat_DE
+	.4byte LavaridgeTown_Gym_1F_Text_DanielleIntro_DE
+	.4byte LavaridgeTown_Gym_1F_Text_DaniellePostBattle_DE
+	.4byte LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis_DE
+	.4byte LavaridgeTown_Gym_1F_Text_ExplainOverheat_DE
+	.4byte LavaridgeTown_Gym_1F_Text_FlanneryDefeat_DE
+	.4byte LavaridgeTown_Gym_1F_Text_FlanneryIntro_DE
+	.4byte LavaridgeTown_Gym_1F_Text_FlanneryPostBattle_DE
+	.4byte LavaridgeTown_Gym_1F_Text_FlanneryPostRematch_DE
+	.4byte LavaridgeTown_Gym_1F_Text_FlanneryPreRematch_DE
+	.4byte LavaridgeTown_Gym_1F_Text_FlanneryRematchDefeat_DE
+	.4byte LavaridgeTown_Gym_1F_Text_FlanneryRematchNeedTwoMons_DE
+	.4byte LavaridgeTown_Gym_1F_Text_GeraldDefeat_DE
+	.4byte LavaridgeTown_Gym_1F_Text_GeraldIntro_DE
+	.4byte LavaridgeTown_Gym_1F_Text_GeraldPostBattle_DE
+	.4byte LavaridgeTown_Gym_1F_Text_GymGuideAdvice_DE
+	.4byte LavaridgeTown_Gym_1F_Text_GymGuidePostVictory_DE
+	.4byte LavaridgeTown_Gym_1F_Text_GymStatue_DE
+	.4byte LavaridgeTown_Gym_1F_Text_GymStatueCertified_DE
+	.4byte LavaridgeTown_Gym_1F_Text_ReceivedHeatBadge_DE
+	.4byte LavaridgeTown_Gym_1F_Text_RegisteredFlannery_DE
+	.4byte LavaridgeTown_Gym_B1F_Text_EliDefeat_DE
+	.4byte LavaridgeTown_Gym_B1F_Text_EliIntro_DE
+	.4byte LavaridgeTown_Gym_B1F_Text_EliPostBattle_DE
+	.4byte LavaridgeTown_Gym_B1F_Text_JaceDefeat_DE
+	.4byte LavaridgeTown_Gym_B1F_Text_JaceIntro_DE
+	.4byte LavaridgeTown_Gym_B1F_Text_JacePostBattle_DE
+	.4byte LavaridgeTown_Gym_B1F_Text_JeffDefeat_DE
+	.4byte LavaridgeTown_Gym_B1F_Text_JeffIntro_DE
+	.4byte LavaridgeTown_Gym_B1F_Text_JeffPostBattle_DE
+	.4byte LavaridgeTown_Gym_B1F_Text_KeeganDefeat_DE
+	.4byte LavaridgeTown_Gym_B1F_Text_KeeganIntro_DE
+	.4byte LavaridgeTown_Gym_B1F_Text_KeeganPostBattle_DE
+	.4byte LavaridgeTown_HerbShop_Text_ExplainCharcoal_DE
+	.4byte LavaridgeTown_HerbShop_Text_HerbalMedicineWorksButMonWillDislike_DE
+	.4byte LavaridgeTown_HerbShop_Text_WelcomeToHerbShop_DE
+	.4byte LavaridgeTown_HerbShop_Text_YouveComeToLookAtHerbalMedicine_DE
+	.4byte LavaridgeTown_House_Text_WifeWarmingEggInHotSprings_DE
+	.4byte LavaridgeTown_House_Text_Zigzagoon_DE
+	.4byte LavaridgeTown_Mart_Text_LocalSpecialtyOnMtChimney_DE
+	.4byte LavaridgeTown_Mart_Text_XSpeedFirstStrike_DE
+	.4byte LavaridgeTown_PokemonCenter_1F_Text_HotSpringCanInvigorate_DE
+	.4byte LavaridgeTown_PokemonCenter_1F_Text_TrainersPokemonSpendTimeTogether_DE
+	.4byte LavaridgeTown_PokemonCenter_1F_Text_TrainersShouldRestToo_DE
+	.4byte LavaridgeTown_Text_AsYouWishThen_DE
+	.4byte LavaridgeTown_Text_BatheInHotSpringsEveryDay_DE
+	.4byte LavaridgeTown_Text_BrendanExplainGoGogglesChallengeDad_DE
+	.4byte LavaridgeTown_Text_BrendanNiceBadgesTakeThis_DE
+	.4byte LavaridgeTown_Text_EverySoOftenEggFoundAtDayCare_DE
+	.4byte LavaridgeTown_Text_GymSign_DE
+	.4byte LavaridgeTown_Text_HaveEggWillYouTakeIt_DE
+	.4byte LavaridgeTown_Text_HerbShopSign_DE
+	.4byte LavaridgeTown_Text_HopeYoullWalkPlentyWithEgg_DE
+	.4byte LavaridgeTown_Text_HotSpringsClaims_DE
+	.4byte LavaridgeTown_Text_HotSpringsNeverRunDry_DE
+	.4byte LavaridgeTown_Text_IfPokemonInHotSprings_DE
+	.4byte LavaridgeTown_Text_MayExplainGoGogglesChallengeDad_DE
+	.4byte LavaridgeTown_Text_MayNiceBadgesTakeThis_DE
+	.4byte LavaridgeTown_Text_NoRoomForThisEgg_DE
+	.4byte LavaridgeTown_Text_OhYouLikeHotSprings_DE
+	.4byte LavaridgeTown_Text_PokemonNippedBackside_DE
+	.4byte LavaridgeTown_Text_ReceivedTheEgg_DE
+	.4byte LavaridgeTown_Text_TownSign_DE
 	.4byte LittlerootTown_ProfessorBirchsLab_Text_BetterLeaveOthersAlone_DE
 	.4byte LittlerootTown_ProfessorBirchsLab_Text_BirchAwayOnFieldwork_DE
 	.4byte LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo_DE
@@ -306,6 +519,109 @@ gTourmalineDialogueDe::
 	.4byte MauvilleCity_Text_WattsonThanksTakeTM_DE
 	.4byte MauvilleCity_Text_WattsonWontBeChallenge_DE
 	.4byte MauvilleCity_Text_WattsonYoungTakeCharge_DE
+	.4byte MeteorFalls_1F_1R_Text_ArchieFarewell_DE
+	.4byte MeteorFalls_1F_1R_Text_ArchieSeenYouBefore_DE
+	.4byte MeteorFalls_1F_1R_Text_ArchieYesNoTellingWhatMagmaWillDo_DE
+	.4byte MeteorFalls_1F_1R_Text_BeSeeingYouTeamAqua_DE
+	.4byte MeteorFalls_1F_1R_Text_BossWeShouldChaseMagma_DE
+	.4byte MeteorFalls_1F_1R_Text_DontExpectMercyFromMagma_DE
+	.4byte MeteorFalls_1F_1R_Text_HoldItRightThereMagma_DE
+	.4byte MeteorFalls_1F_1R_Text_MeetProfCozmo_DE
+	.4byte MeteorFalls_1F_1R_Text_WhatsTeamMagmaDoingAtMtChimney_DE
+	.4byte MeteorFalls_1F_1R_Text_WithThisMeteorite_DE
+	.4byte MeteorFalls_1F_2R_Text_JayDefeat_DE
+	.4byte MeteorFalls_1F_2R_Text_JayIntro_DE
+	.4byte MeteorFalls_1F_2R_Text_JayNotEnoughMons_DE
+	.4byte MeteorFalls_1F_2R_Text_JayPostBattle_DE
+	.4byte MeteorFalls_1F_2R_Text_JayPostRematch_DE
+	.4byte MeteorFalls_1F_2R_Text_JayRematchIntro_DE
+	.4byte MeteorFalls_1F_2R_Text_JohnDefeat_DE
+	.4byte MeteorFalls_1F_2R_Text_JohnIntro_DE
+	.4byte MeteorFalls_1F_2R_Text_JohnNotEnoughMons_DE
+	.4byte MeteorFalls_1F_2R_Text_JohnPostBattle_DE
+	.4byte MeteorFalls_1F_2R_Text_JohnPostRematch_DE
+	.4byte MeteorFalls_1F_2R_Text_JohnRegister_DE
+	.4byte MeteorFalls_1F_2R_Text_NicolasDefeat_DE
+	.4byte MeteorFalls_1F_2R_Text_NicolasIntro_DE
+	.4byte MeteorFalls_1F_2R_Text_NicolasPostBattle_DE
+	.4byte MeteorFalls_1F_2R_Text_NicolasPostRematch_DE
+	.4byte MeteorFalls_1F_2R_Text_NicolasRegister_DE
+	.4byte MeteorFalls_1F_2R_Text_NicolasRematchIntro_DE
+	.4byte MeteorFalls_StevensCave_Text_MyPredictionCameTrue_DE
+	.4byte MeteorFalls_StevensCave_Text_ShouldKnowHowGoodIAmExpectWorst_DE
+	.4byte MeteorFalls_StevensCave_Text_StevenDefeat_DE
+	.4byte MirageTower_4F_Text_LeaveClawFossilAlone_DE
+	.4byte MirageTower_4F_Text_LeftRootFossilAlone_DE
+	.4byte MirageTower_4F_Text_TakeClawFossil_DE
+	.4byte MirageTower_4F_Text_TakeRootFossil_DE
+	.4byte MtChimney_CableCarStation_Text_CableCarReadyGetOn_DE
+	.4byte MtChimney_CableCarStation_Text_RideAnotherTime_DE
+	.4byte MtChimney_CableCarStation_Text_StepThisWay_DE
+	.4byte MtChimney_Text_AquasNameSimilar_DE
+	.4byte MtChimney_Text_ArchieGoStopTeamMagma_DE
+	.4byte MtChimney_Text_ArchieIHaveMyHandsFull_DE
+	.4byte MtChimney_Text_ArchieThankYou_DE
+	.4byte MtChimney_Text_Bufoh_DE
+	.4byte MtChimney_Text_Bushaa_DE
+	.4byte MtChimney_Text_DouseThemInFire_DE
+	.4byte MtChimney_Text_Grunt1Defeat_DE
+	.4byte MtChimney_Text_Grunt1Intro_DE
+	.4byte MtChimney_Text_Grunt1PostBattle_DE
+	.4byte MtChimney_Text_Grunt2Defeat_DE
+	.4byte MtChimney_Text_Grunt2Intro_DE
+	.4byte MtChimney_Text_Grunt2PostBattle_DE
+	.4byte MtChimney_Text_KeepMakingMoreLand_DE
+	.4byte MtChimney_Text_LavaCookiesJust200_DE
+	.4byte MtChimney_Text_LessHabitatForWaterPokemon_DE
+	.4byte MtChimney_Text_MachineMakesNoResponse_DE
+	.4byte MtChimney_Text_MagmaOutnumbersUs_DE
+	.4byte MtChimney_Text_MagmasNameSimilar_DE
+	.4byte MtChimney_Text_MaxieDefeat_DE
+	.4byte MtChimney_Text_MaxieIntro_DE
+	.4byte MtChimney_Text_MaxieYouHaventSeenLastOfMagma_DE
+	.4byte MtChimney_Text_MelissaDefeat_DE
+	.4byte MtChimney_Text_MelissaIntro_DE
+	.4byte MtChimney_Text_MelissaPostBattle_DE
+	.4byte MtChimney_Text_MeteoriteFittedOnMachine_DE
+	.4byte MtChimney_Text_MeteoriteWillActivateVolcano_DE
+	.4byte MtChimney_Text_MeteoritesPackAmazingPower_DE
+	.4byte MtChimney_Text_OhFineThen_DE
+	.4byte MtChimney_Text_PlayerLeftMeteorite_DE
+	.4byte MtChimney_Text_PlayerRemovedMeteorite_DE
+	.4byte MtChimney_Text_RemoveTheMeteorite_DE
+	.4byte MtChimney_Text_RouteSign_DE
+	.4byte MtChimney_Text_SawyerDefeat_DE
+	.4byte MtChimney_Text_SawyerIntro_DE
+	.4byte MtChimney_Text_SawyerPostBattle_DE
+	.4byte MtChimney_Text_SawyerPostRematch_DE
+	.4byte MtChimney_Text_SawyerRegister_DE
+	.4byte MtChimney_Text_SawyerRematchDefeat_DE
+	.4byte MtChimney_Text_SawyerRematchIntro_DE
+	.4byte MtChimney_Text_SheilaDefeat_DE
+	.4byte MtChimney_Text_SheilaIntro_DE
+	.4byte MtChimney_Text_SheilaPostBattle_DE
+	.4byte MtChimney_Text_ShelbyDefeat_DE
+	.4byte MtChimney_Text_ShelbyIntro_DE
+	.4byte MtChimney_Text_ShelbyPostBattle_DE
+	.4byte MtChimney_Text_ShelbyPostRematch_DE
+	.4byte MtChimney_Text_ShelbyRegister_DE
+	.4byte MtChimney_Text_ShelbyRematchIntro_DE
+	.4byte MtChimney_Text_ShirleyDefeat_DE
+	.4byte MtChimney_Text_ShirleyIntro_DE
+	.4byte MtChimney_Text_ShirleyPostBattle_DE
+	.4byte MtChimney_Text_TabithaDefeat_DE
+	.4byte MtChimney_Text_TabithaIntro_DE
+	.4byte MtChimney_Text_TabithaPostBattle_DE
+	.4byte MtChimney_Text_TeamAquaAlwaysMessingWithPlans_DE
+	.4byte MtChimney_Text_ThankYouDear_DE
+	.4byte MtChimney_Text_YouBetterNotMessWithUs_DE
+	.4byte MtChimney_Text_YouveNotGotTheMoney_DE
+	.4byte NewMauville_Entrance_Text_DoorIsLocked_DE
+	.4byte NewMauville_Entrance_Text_UseBasementKey_DE
+	.4byte NewMauville_Entrance_Text_UsedBasementKey_DE
+	.4byte NewMauville_Inside_Text_GeneratorQuietedDown_DE
+	.4byte NewMauville_Inside_Text_GeneratorRadiatingHeat_DE
+	.4byte NewMauville_Inside_Text_SteppedOnSwitchGeneratorStopped_DE
 	.4byte OldaleTown_House1_Text_LeftPokemonGoesOutFirst_DE
 	.4byte OldaleTown_House2_Text_PokemonLevelUp_DE
 	.4byte OldaleTown_House2_Text_YoullGoFurtherWithStrongPokemon_DE
@@ -797,6 +1113,99 @@ gTourmalineDialogueDe::
 	.4byte Route110_TrickHousePuzzle_Text_FoundAScroll_DE
 	.4byte Route110_TrickHousePuzzle_Text_MemorizedSecretCode_DE
 	.4byte Route110_TrickHousePuzzle_Text_SecretCodeWrittenOnIt_DE
+	.4byte Route111_OldLadysRestStop_Text_DontNeedToBeShy_DE
+	.4byte Route111_OldLadysRestStop_Text_RestUpHere_DE
+	.4byte Route111_OldLadysRestStop_Text_StillTiredTakeAnotherRest_DE
+	.4byte Route111_OldLadysRestStop_Text_TakeYourTimeRestUp_DE
+	.4byte Route111_Text_BattleOurFamily_DE
+	.4byte Route111_Text_ClawFossilDisappeared_DE
+	.4byte Route111_Text_IsThatSo_DE
+	.4byte Route111_Text_MauvilleUncleToldMeToTakeRockSmash_DE
+	.4byte Route111_Text_MirageTowerClearlyVisible_DE
+	.4byte Route111_Text_MirageTowerHasntBeenSeenSince_DE
+	.4byte Route111_Text_OldLadysRestStopSign_DE
+	.4byte Route111_Text_RootFossilDisappeared_DE
+	.4byte Route111_Text_RouteSign112_DE
+	.4byte Route111_Text_RouteSign113_DE
+	.4byte Route111_Text_RouteSignMauville_DE
+	.4byte Route111_Text_ShouldBeMirageTowerAroundHere_DE
+	.4byte Route111_Text_ThatWasShockingSandRainedDown_DE
+	.4byte Route111_Text_ToughToKeepWinningUpTheRanks_DE
+	.4byte Route111_Text_TrainerHillSign_DE
+	.4byte Route111_Text_TrainerTipsSpAtkSpDef_DE
+	.4byte Route111_Text_VickyDefeat_DE
+	.4byte Route111_Text_VickyIntro_DE
+	.4byte Route111_Text_VickyPostBattle_DE
+	.4byte Route111_Text_VictorDefeat_DE
+	.4byte Route111_Text_VictorIntro_DE
+	.4byte Route111_Text_VictorPostBattle_DE
+	.4byte Route111_Text_VictoriaDefeat_DE
+	.4byte Route111_Text_VictoriaIntro_DE
+	.4byte Route111_Text_VictoriaPostBattle_DE
+	.4byte Route111_Text_ViviDefeat_DE
+	.4byte Route111_Text_ViviIntro_DE
+	.4byte Route111_Text_ViviPostBattle_DE
+	.4byte Route111_Text_WinstrateFamilyDestroyedMe_DE
+	.4byte Route111_Text_WinstrateHouseSign_DE
+	.4byte Route111_WinstrateFamilysHouse_Text_GrandsonStrong_DE
+	.4byte Route111_WinstrateFamilysHouse_Text_GrandsonStrongShort_DE
+	.4byte Route111_WinstrateFamilysHouse_Text_LikeYouToHaveMachoBrace_DE
+	.4byte Route111_WinstrateFamilysHouse_Text_MySonIsStrongerThanYou_DE
+	.4byte Route111_WinstrateFamilysHouse_Text_PassionateAboutBattles_DE
+	.4byte Route111_WinstrateFamilysHouse_Text_StrongerFamilyMembers_DE
+	.4byte Route112_CableCarStation_Text_CableCarReadyGetOn_DE
+	.4byte Route112_CableCarStation_Text_RideAnotherTime_DE
+	.4byte Route112_CableCarStation_Text_StepThisWay_DE
+	.4byte Route112_Text_CantLetAnyonePassUntilTheyreBack_DE
+	.4byte Route112_Text_LeaderGoingToAwakenThing_DE
+	.4byte Route112_Text_MtChimneyCableCarSign_DE
+	.4byte Route112_Text_MtChimneySign_DE
+	.4byte Route112_Text_NotEasyToGetBackToLavaridge_DE
+	.4byte Route112_Text_OhThatsWhyCrewWentToFallarbor_DE
+	.4byte Route112_Text_RouteSignLavaridge_DE
+	.4byte Route112_Text_YeahWeNeedMeteorite_DE
+	.4byte Route113_GlassWorkshop_Text_AllThatAshButDontWantAnything_DE
+	.4byte Route113_GlassWorkshop_Text_ExplainSootSack_DE
+	.4byte Route113_GlassWorkshop_Text_FunToBlowGlassFlute_DE
+	.4byte Route113_GlassWorkshop_Text_GoCollectAshWithThis_DE
+	.4byte Route113_GlassWorkshop_Text_HaventGotYourSootSack_DE
+	.4byte Route113_GlassWorkshop_Text_IllMakeItemForYou_DE
+	.4byte Route113_GlassWorkshop_Text_IsThatTheItemForYou_DE
+	.4byte Route113_GlassWorkshop_Text_IveFinishedGlassItem_DE
+	.4byte Route113_GlassWorkshop_Text_LetsSeeCollectedAshes_DE
+	.4byte Route113_GlassWorkshop_Text_NoRoomInBag_DE
+	.4byte Route113_GlassWorkshop_Text_NoRoomInPC_DE
+	.4byte Route113_GlassWorkshop_Text_NotEnoughAshNeedX_DE
+	.4byte Route113_GlassWorkshop_Text_NotEnoughAshToMakeItem_DE
+	.4byte Route113_GlassWorkshop_Text_WhichGlassItemWoudYouLike_DE
+	.4byte Route113_GlassWorkshop_Text_WhichWouldYouLike_DE
+	.4byte Route113_Text_AshCanBeFashionedIntoGlass_DE
+	.4byte Route113_Text_FunWalkingThroughAsh_DE
+	.4byte Route113_Text_GlassWorkshopSign_DE
+	.4byte Route113_Text_RouteSign111_DE
+	.4byte Route113_Text_RouteSignFallarbor_DE
+	.4byte Route113_Text_TrainerTipsRegisterKeyItems_DE
+	.4byte Route114_FossilManiacsHouse_Text_CrammedWithBooks_DE
+	.4byte Route114_FossilManiacsHouse_Text_DigReturnsYouToEntrance_DE
+	.4byte Route114_FossilManiacsHouse_Text_HaveThisToDigLikeMyBrother_DE
+	.4byte Route114_FossilManiacsHouse_Text_RocksFillDisplayCase_DE
+	.4byte Route114_FossilManiacsTunnel_Text_DevonCorpRevivingFossils_DE
+	.4byte Route114_FossilManiacsTunnel_Text_FossilsAreWonderful_DE
+	.4byte Route114_FossilManiacsTunnel_Text_LookInDesertForFossils_DE
+	.4byte Route114_FossilManiacsTunnel_Text_NotSafeThatWay_DE
+	.4byte Route114_LanettesHouse_Text_ClosedTheNotebook_DE
+	.4byte Route114_LanettesHouse_Text_EmailFromBill_DE
+	.4byte Route114_LanettesHouse_Text_EverythingClutteredKeepThis_DE
+	.4byte Route114_LanettesHouse_Text_OrganizeYourBoxes_DE
+	.4byte Route114_LanettesHouse_Text_ResearchNotesPage1_DE
+	.4byte Route114_LanettesHouse_Text_ResearchNotesPage2_DE
+	.4byte Route114_LanettesHouse_Text_ResearchNotesPage3_DE
+	.4byte Route114_Text_AllMyMonDoesIsRoarTakeThis_DE
+	.4byte Route114_Text_ExplainRoar_DE
+	.4byte Route114_Text_FossilManiacsHouseSign_DE
+	.4byte Route114_Text_LanettesHouse_DE
+	.4byte Route114_Text_MeteorFallsSign_DE
+	.4byte Route114_Text_Poochyena_DE
 	.4byte Route116_Text_BagIsJamPacked_DE
 	.4byte Route116_Text_CanYouHelpMeFindGlasses_DE
 	.4byte Route116_Text_CantFindGlassesNotHere_DE
@@ -825,6 +1234,82 @@ gTourmalineDialogueDe::
 	.4byte Route117_Text_DayCareSign_DE
 	.4byte Route117_Text_RouteSignMauville_DE
 	.4byte Route117_Text_RouteSignVerdanturf_DE
+	.4byte Route118_Text_CanCrossRiversWithSurf_DE
+	.4byte Route118_Text_DontYouLikeToFish_DE
+	.4byte Route118_Text_IdenticalMindsTakeThis_DE
+	.4byte Route118_Text_RouteSign119_DE
+	.4byte Route118_Text_RouteSignMauville_DE
+	.4byte Route118_Text_StevenQuestions_DE
+	.4byte Route118_Text_TryCatchingMonWithGoodRod_DE
+	.4byte Route118_Text_TryYourLuckFishing_DE
+	.4byte Route118_Text_YouAgreeGoodRodIsGood_DE
+	.4byte Route119_House_Text_RumorAboutCaveOfOrigin_DE
+	.4byte Route119_House_Text_Wingull_DE
+	.4byte Route119_Text_BrendanDefeat_DE
+	.4byte Route119_Text_BrendanExplainFly_DE
+	.4byte Route119_Text_BrendanIllGiveYouThis_DE
+	.4byte Route119_Text_BrendanIntro_DE
+	.4byte Route119_Text_CanYourMonMakeSecretBase_DE
+	.4byte Route119_Text_DontGoNearWeatherInstitute_DE
+	.4byte Route119_Text_MayDefeat_DE
+	.4byte Route119_Text_MayExplainFly_DE
+	.4byte Route119_Text_MayIntro_DE
+	.4byte Route119_Text_MayPresentForYou_DE
+	.4byte Route119_Text_RouteSignFortree_DE
+	.4byte Route119_Text_ScottWayToGoBeSeeingYou_DE
+	.4byte Route119_Text_ScottYouWonAtFortreeGym_DE
+	.4byte Route119_Text_StayAwayFromWeatherInstitute_DE
+	.4byte Route119_Text_TallGrassSnaresBikeTires_DE
+	.4byte Route119_Text_ThoughtFlyByCatchingBirdMons_DE
+	.4byte Route119_Text_TrainerTipsDecoration_DE
+	.4byte Route119_Text_WeatherInstitute_DE
+	.4byte Route119_WeatherInstitute_1F_Text_EveryoneWentUpstairs_DE
+	.4byte Route119_WeatherInstitute_1F_Text_Grunt1Defeat_DE
+	.4byte Route119_WeatherInstitute_1F_Text_Grunt1Intro_DE
+	.4byte Route119_WeatherInstitute_1F_Text_Grunt1PostBattle_DE
+	.4byte Route119_WeatherInstitute_1F_Text_Grunt4Defeat_DE
+	.4byte Route119_WeatherInstitute_1F_Text_Grunt4Intro_DE
+	.4byte Route119_WeatherInstitute_1F_Text_Grunt4PostBattle_DE
+	.4byte Route119_WeatherInstitute_1F_Text_NoticingAbnormalWeather_DE
+	.4byte Route119_WeatherInstitute_1F_Text_ProfStudyingRain_DE
+	.4byte Route119_WeatherInstitute_1F_Text_TakeRestInBed_DE
+	.4byte Route119_WeatherInstitute_1F_Text_WhatWereAquasUpTo_DE
+	.4byte Route119_WeatherInstitute_1F_Text_WowYoureStrong_DE
+	.4byte Route119_WeatherInstitute_2F_Text_ChangingWeatherRidiculous_DE
+	.4byte Route119_WeatherInstitute_2F_Text_GroudonWeather_DE
+	.4byte Route119_WeatherInstitute_2F_Text_Grunt2Defeat_DE
+	.4byte Route119_WeatherInstitute_2F_Text_Grunt2Intro_DE
+	.4byte Route119_WeatherInstitute_2F_Text_Grunt2PostBattle_DE
+	.4byte Route119_WeatherInstitute_2F_Text_Grunt3Defeat_DE
+	.4byte Route119_WeatherInstitute_2F_Text_Grunt3Intro_DE
+	.4byte Route119_WeatherInstitute_2F_Text_Grunt3PostBattle_DE
+	.4byte Route119_WeatherInstitute_2F_Text_Grunt5Defeat_DE
+	.4byte Route119_WeatherInstitute_2F_Text_Grunt5Intro_DE
+	.4byte Route119_WeatherInstitute_2F_Text_Grunt5PostBattle_DE
+	.4byte Route119_WeatherInstitute_2F_Text_KyogreWeather_DE
+	.4byte Route119_WeatherInstitute_2F_Text_NoAbnormalWeather_DE
+	.4byte Route119_WeatherInstitute_2F_Text_NoRoomForPokemon_DE
+	.4byte Route119_WeatherInstitute_2F_Text_PlayerReceivedCastform_DE
+	.4byte Route119_WeatherInstitute_2F_Text_PokemonChangesWithWeather_DE
+	.4byte Route119_WeatherInstitute_2F_Text_ShellyDefeat_DE
+	.4byte Route119_WeatherInstitute_2F_Text_ShellyIntro_DE
+	.4byte Route119_WeatherInstitute_2F_Text_ShellyPostBattle_DE
+	.4byte Route119_WeatherInstitute_2F_Text_TeamMagmaJustPassedBy_DE
+	.4byte Route119_WeatherInstitute_2F_Text_ThanksPleaseTakePokemon_DE
+	.4byte Route119_WeatherInstitute_2F_Text_WeHaveToHurryToMtPyre_DE
+	.4byte Route120_Text_RouteSign121_DE
+	.4byte Route120_Text_RouteSignFortree_DE
+	.4byte Route120_Text_StevenGiveDevonScope_DE
+	.4byte Route120_Text_StevenGoodbye_DE
+	.4byte Route120_Text_StevenGreeting_DE
+	.4byte Route120_Text_StevenIllWaitHere_DE
+	.4byte Route120_Text_StevenReadyForBattle_DE
+	.4byte Route120_Text_StevenShowMeYourPower_DE
+	.4byte Route120_Text_StevenUsedDevonScope_DE
+	.4byte Route121_Text_AheadLoomsMtPyre_DE
+	.4byte Route121_Text_MtPyrePierSign_DE
+	.4byte Route121_Text_OkayMoveOutToMtPyre_DE
+	.4byte Route121_Text_SafariZoneSign_DE
 	.4byte RustboroCity_CuttersHouse_Text_DadHelpedClearLandOfTrees_DE
 	.4byte RustboroCity_CuttersHouse_Text_ExplainCut_DE
 	.4byte RustboroCity_CuttersHouse_Text_YouCanPutThisHMToGoodUse_DE
@@ -1829,6 +2314,690 @@ DewfordTown_Text_YeahDefinitionOfInRightNow_DE:
 	.string "“{STR_VAR_1}” ist gerade der Inbegriff\n"
 	.string "von “in”.$"
 
+FallarborTown_BattleTentLobby_Text_CameToCampOut_DE:
+	.string "Ich habe was von einem Zelt gehört und\n"
+	.string "bin zum Campen gekommen.\p"
+	.string "Ich wusste nicht, dass Zelte\n"
+	.string "heutzutage so luxuriös sind!\p"
+	.string "Wo ich schon mal hier bin, kann ich auch\n"
+	.string "kämpfen!$"
+
+FallarborTown_BattleTentLobby_Text_FallarborTentMyFavorite_DE:
+	.string "Weißt du, dass die KAMPFZELTE in jeder\n"
+	.string "Stadt andere Events bieten?\p"
+	.string "Mein Liebling ist eindeutig das\n"
+	.string "KAMPFZELT in LAUBWECHSELFELD.\p"
+	.string "Ich finde es toll, wie TRAINER dort\n"
+	.string "voller Vertrauen in ihre POKéMON um den\l"
+	.string "Sieg kämpfen.$"
+
+FallarborTown_BattleTentLobby_Text_MakeThinkImJustKid_DE:
+	.string "Fufufufufu.\p"
+	.string "Alle sollen denken, ich sei nur ein Kind,\n"
+	.string "und mich unterschätzen.\p"
+	.string "Dann schocke ich sie und hole mir den\n"
+	.string "Titel!$"
+
+FallarborTown_BattleTentLobby_Text_ScottLookingForSomeone_DE:
+	.string "SCOTT: Hallo, {PLAYER}! Du bist also zu\n"
+	.string "diesem KAMPFZELT gekommen!\p"
+	.string "Die Leute hier sind eher locker und\n"
+	.string "gemütlich.\p"
+	.string "Aber weißt du, ich suche Leute mit…\p"
+	.string "Wie soll ich sagen?\p"
+	.string "Jemanden, der vor Siegeswillen und\n"
+	.string "Ehrgeiz nur so platzt.\p"
+	.string "Wenn es so einen TRAINER gäbe, würde\n"
+	.string "ich sofort…\p"
+	.string "Hoppla! Vergiss es! Mach weiter so!$"
+
+FallarborTown_BattleTentLobby_Text_ScottMakeChallenge_DE:
+	.string "SCOTT: Statt deine Zeit mit jemandem\n"
+	.string "wie mir zu verschwenden, nimm doch die\l"
+	.string "Herausforderung an!$"
+
+FallarborTown_ContestHall_Text_CantWinEverywhere_DE:
+	.string "Ich kann keine ARENALEITER besiegen…\p"
+	.string "Ich gewinne keine WETTBEWERBE…\p"
+	.string "Ich war hier, dort und überall, und alles\n"
+	.string "umsonst…$"
+
+FallarborTown_ContestHall_Text_DoAllRightInPreliminary_DE:
+	.string "In der Vorrunde schlagen wir uns gut,\n"
+	.string "aber bei den Vorführungen gewinnen wir\l"
+	.string "nie…\p"
+	.string "Vielleicht muss ich darauf achten, was\n"
+	.string "die anderen Teilnehmer machen…$"
+
+FallarborTown_ContestHall_Text_MonAllTheseRibbons_DE:
+	.string "Schau! Mein POKéMON hat all diese\n"
+	.string "BÄNDER gewonnen!\p"
+	.string "Haben deine POKéMON auch BÄNDER? Du\n"
+	.string "kannst sie im POKéNAV ansehen.$"
+
+FallarborTown_ContestHall_Text_SuperRankStage_DE:
+	.string "POKéMON-WETTBEWERBE\n"
+	.string "BÜHNE DER SUPERKLASSE!$"
+
+FallarborTown_CozmosHouse_Text_CozmoIsSoHappy_DE:
+	.string "Sieh dir PROF. KOSMO an… Er ist so\n"
+	.string "glücklich! Ich finde das süß.$"
+
+FallarborTown_CozmosHouse_Text_CozmoWentToMeteorFalls_DE:
+	.string "PROF. KOSMO ist mit ein paar Leuten von\n"
+	.string "TEAM MAGMA zu den METEORFÄLLEN auf\l"
+	.string "ROUTE 114 gegangen.$"
+
+FallarborTown_CozmosHouse_Text_CrushedWithDisappointment_DE:
+	.string "PROF. KOSMO: Oh, aber… Ich bin am Boden\n"
+	.string "zerstört…$"
+
+FallarborTown_CozmosHouse_Text_FeelSorryForCozmo_DE:
+	.string "Armer PROF. KOSMO… Er ist so\n"
+	.string "niedergeschlagen… Er tut mir leid.$"
+
+FallarborTown_CozmosHouse_Text_IsThatMeteoriteMayIHaveIt_DE:
+	.string "Oh! Hä?\p"
+	.string "Dieses Item…\p"
+	.string "Kann es sein?\p"
+	.string "Ist das der METEORIT, den TEAM MAGMA\n"
+	.string "aus den METEORFÄLLEN gestohlen hat?\p"
+	.string "Bitte, darf ich ihn haben?\p"
+	.string "Ich will ihn nicht umsonst. Wie wäre es\n"
+	.string "im Tausch gegen diese TM?$"
+
+FallarborTown_CozmosHouse_Text_MayIHaveMeteorite_DE:
+	.string "PROF. KOSMO: Bitte, darf ich den\n"
+	.string "METEORITEN haben?\p"
+	.string "Ich will ihn nicht umsonst. Wie wäre es\n"
+	.string "im Tausch gegen diese TM?$"
+
+FallarborTown_CozmosHouse_Text_MeteoriteWillNeverBeMineNow_DE:
+	.string "PROF. KOSMO: Oh… Ich hätte mich nie\n"
+	.string "dazu überreden lassen dürfen, TEAM\l"
+	.string "MAGMA zu sagen, wo man METEORITEN\l"
+	.string "findet…\p"
+	.string "Der METEORIT aus den METEORFÄLLEN…\n"
+	.string "Jetzt wird er nie mehr mir gehören…$"
+
+FallarborTown_CozmosHouse_Text_PleaseUseThisTM_DE:
+	.string "PROF. KOSMO: Diese TM ist ein Zeichen\n"
+	.string "meiner Dankbarkeit. Bitte benutze sie!$"
+
+FallarborTown_CozmosHouse_Text_ReallyGoingToHelpMyResearch_DE:
+	.string "PROF. KOSMO: Oh, ich kann es nicht\n"
+	.string "glauben. Das ist wirklich, wirklich\l"
+	.string "großartig!\p"
+	.string "Das hilft meiner Forschung enorm!$"
+
+FallarborTown_Mart_Text_DecidingSkittyEvolve_DE:
+	.string "Ich kann mich nicht entscheiden, ob ich\n"
+	.string "mein ENECO entwickeln soll oder nicht.\p"
+	.string "Ich müsste nur diesen MONDSTEIN\n"
+	.string "benutzen, aber die Entscheidung ist so\l"
+	.string "schwer…\p"
+	.string "Entwickelt es sich, wird es viel stärker.\p"
+	.string "Aber es sieht dann auch ganz anders\n"
+	.string "aus.$"
+
+FallarborTown_Mart_Text_SellNuggetIFound_DE:
+	.string "Diesen NUGGET habe ich hier gefunden…\n"
+	.string "Ich muss ihn wohl verkaufen, wofür\l"
+	.string "sonst sollte er gut sein.$"
+
+FallarborTown_Mart_Text_Skitty_DE:
+	.string "ENECO: Miyao?$"
+
+FallarborTown_MoveRelearnersHouse_Text_CantTeachEgg_DE:
+	.string "Hä? Einem EI kann ich keine einzige\n"
+	.string "Attacke beibringen.$"
+
+FallarborTown_MoveRelearnersHouse_Text_ComeBackWithHeartScale_DE:
+	.string "Wenn deine POKéMON eine Attacke lernen\n"
+	.string "sollen, komm mit einer HERZSCHUPPE\l"
+	.string "wieder.$"
+
+FallarborTown_MoveRelearnersHouse_Text_DontHaveMoveToTeachPokemon_DE:
+	.string "Tut mir leid…\p"
+	.string "Anscheinend kann ich diesem POKéMON\n"
+	.string "keine Attacke beibringen.$"
+
+FallarborTown_MoveRelearnersHouse_Text_HandedOverHeartScale_DE:
+	.string "{PLAYER} gibt im Tausch eine\n"
+	.string "HERZSCHUPPE ab.$"
+
+FallarborTown_MoveRelearnersHouse_Text_ImTheMoveTutor_DE:
+	.string "Ich bin der ATTACKEN-LEHRER.\p"
+	.string "Ich kenne alle Attacken, die POKéMON\n"
+	.string "lernen, jede einzelne, und ich kann sie\l"
+	.string "ihnen beibringen.\p"
+	.string "Wenn du möchtest, bringe ich einem\n"
+	.string "deiner POKéMON eine Attacke bei.\p"
+	.string "Ich mache es für eine HERZSCHUPPE. Die\n"
+	.string "sammle ich gerade.$"
+
+FallarborTown_MoveRelearnersHouse_Text_TeachWhichMove_DE:
+	.string "Welche Attacke soll ich beibringen?$"
+
+FallarborTown_MoveRelearnersHouse_Text_ThatsAHeartScaleWantMeToTeachMove_DE:
+	.string "Oh! Das ist sie! Eine echte\n"
+	.string "HERZSCHUPPE!\p"
+	.string "Lass mich raten, ich soll eine Attacke\n"
+	.string "beibringen?$"
+
+FallarborTown_MoveRelearnersHouse_Text_TutorWhichMon_DE:
+	.string "Welches POKéMON braucht Unterricht?$"
+
+FallarborTown_PokemonCenter_1F_Text_FossilManiacEdgeOfTown_DE:
+	.string "Wie POKéMON wohl vor langer, langer Zeit\n"
+	.string "aussahen?\p"
+	.string "Vielleicht weiß es der FOSSILIENFAN am\n"
+	.string "Stadtrand.$"
+
+FallarborTown_PokemonCenter_1F_Text_LanetteGreeting_DE:
+	.string "Oh, hallo. Wer bist du?\p"
+	.string "Okay, du heißt {PLAYER}. Ich sehe, du\n"
+	.string "bist ein TRAINER.\p"
+	.string "Das heißt, du benutzt das\n"
+	.string "POKéMON-Lagerungssystem, das ich\l"
+	.string "entwickelt habe.\p"
+	.string "Wie ich darauf komme, ist eine einfache\n"
+	.string "Schlussfolgerung.\p"
+	.string "Du hast mich angesprochen, weil du an\n"
+	.string "diesen PC wolltest.\p"
+	.string "Oh, Entschuldigung. Ich bin LANETTE.\p"
+	.string "Ehrlich, es freut mich, dich\n"
+	.string "kennenzulernen. Toll, dass du das\l"
+	.string "Lagerungssystem benutzt.\p"
+	.string "Besuch mich doch mal zu Hause. Mein\n"
+	.string "Haus steht auf ROUTE 114.$"
+
+FallarborTown_PokemonCenter_1F_Text_PlantHardyTrees_DE:
+	.string "Auf den Feldern von LAUBWECHSELFELD\n"
+	.string "pflanzen wir Setzlinge robuster Bäume,\l"
+	.string "die sogar in Vulkanasche gedeihen.$"
+
+FallarborTown_Text_Azurill_DE:
+	.string "AZURILL: Ruriluuu.$"
+
+FallarborTown_Text_BattleTentSign_DE:
+	.string "KAMPFZELT LAUBWECHSELFELD\n"
+	.string "“Hier treffen sich die besten Teams!”$"
+
+FallarborTown_Text_HaveYouChallengedFlannery_DE:
+	.string "Hast du schon FLAVIA herausgefordert,\n"
+	.string "die LEITERIN der ARENA von BAD\l"
+	.string "LAVASTADT?\p"
+	.string "Ihr Großvater war berühmt. Er gehörte\n"
+	.string "einmal zu den TOP VIER der\l"
+	.string "POKéMON-LIGA.\p"
+	.string "Es würde mich nicht wundern, wenn\n"
+	.string "FLAVIA selbst eine großartige\l"
+	.string "TRAINERIN wird.$"
+
+FallarborTown_Text_MoveTutorSign_DE:
+	.string "HAUS DES ATTACKEN-LEHRERS\n"
+	.string "“Wir bringen POKéMON neue Attacken\l"
+	.string "bei.”$"
+
+FallarborTown_Text_MyPreciousAzurill_DE:
+	.string "Schau! Sieh nur! Das ist mein kostbares\n"
+	.string "AZURILL!\p"
+	.string "Es ist glatt und weich und so knuddelig!$"
+
+FallarborTown_Text_RegionKnownForMeteors_DE:
+	.string "Diese Gegend ist seit alters her für\n"
+	.string "Meteore bekannt.\p"
+	.string "Angeblich hat ein Meteorit vor langer\n"
+	.string "Zeit die METEORFÄLLE ausgehöhlt.$"
+
+FallarborTown_Text_ShadyCharactersCozmosHome_DE:
+	.string "Hier geht etwas vor, und das gefällt mir\n"
+	.string "nicht!\p"
+	.string "Ich habe zwielichtige Gestalten bei\n"
+	.string "PROF. KOSMO ein- und ausgehen sehen…$"
+
+FallarborTown_Text_TownSign_DE:
+	.string "LAUBWECHSELFELD\n"
+	.string "“Ein Bauerndorf mit kleinen Gärten.”$"
+
+FortreeCity_DecorationShop_Text_BuyingDeskForDolls_DE:
+	.string "Ich kaufe einen hübschen Tisch und\n"
+	.string "stelle meine süßen PUPPEN darauf.\p"
+	.string "Sonst werden meine PUPPEN beim\n"
+	.string "Einrichten der GEHEIMBASIS schmutzig\l"
+	.string "oder bekommen Splitter ab.$"
+
+FortreeCity_DecorationShop_Text_MerchandiseSentToPC_DE:
+	.string "Was du hier kaufst, wird an deinen\n"
+	.string "eigenen PC geschickt.\p"
+	.string "Fantastisch! Ich wünschte, sie könnten\n"
+	.string "mich auch so nach Hause liefern.$"
+
+FortreeCity_Gym_Text_AshleyDefeat_DE:
+	.string "Ich wurde besiegt…$"
+
+FortreeCity_Gym_Text_AshleyIntro_DE:
+	.string "WIBKE hat mich persönlich\n"
+	.string "unterrichtet! So leicht besiegst du\l"
+	.string "mich nicht!$"
+
+FortreeCity_Gym_Text_AshleyPostBattle_DE:
+	.string "Dank WIBKE können die Menschen in\n"
+	.string "BAUMHAUSEN CITY ohne Angst leben.$"
+
+FortreeCity_Gym_Text_DariusDefeat_DE:
+	.string "Du scheinst dich auszukennen!$"
+
+FortreeCity_Gym_Text_DariusIntro_DE:
+	.string "Du solltest wissen, dass es alle\n"
+	.string "möglichen FLUG-POKéMON gibt.\p"
+	.string "Das weißt du doch, oder?$"
+
+FortreeCity_Gym_Text_DariusPostBattle_DE:
+	.string "Klar, du hast mich besiegt. Aber pass\n"
+	.string "auf! Die POKéMON unserer LEITERIN\l"
+	.string "WIBKE meinen es ernst.$"
+
+FortreeCity_Gym_Text_EdwardoDefeat_DE:
+	.string "Das war eine zu schwere Last für mich…$"
+
+FortreeCity_Gym_Text_EdwardoIntro_DE:
+	.string "Wer VOGEL-POKéMON liebt, will in diese\n"
+	.string "ARENA.\p"
+	.string "Als Mitglied der ARENA von BAUMHAUSEN\n"
+	.string "CITY darf ich nicht verlieren!$"
+
+FortreeCity_Gym_Text_EdwardoPostBattle_DE:
+	.string "Die Welt ist riesig, und es gibt\n"
+	.string "unzählige starke TRAINER.\p"
+	.string "Ich trainiere weiter und werde noch\n"
+	.string "stärker.$"
+
+FortreeCity_Gym_Text_ExplainAerialAce_DE:
+	.string "Die TM40 enthält AERO-ASS.\p"
+	.string "Ihr Tempo… Kein POKéMON kann ihr\n"
+	.string "ausweichen.\p"
+	.string "… … … … … …$"
+
+FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis_DE:
+	.string "Mit dem FEDERORDEN gehorchen dir alle\n"
+	.string "POKéMON bis Level 70 aufs Wort, auch\l"
+	.string "getauschte.\p"
+	.string "Außerdem kannst du die VM-Attacke\n"
+	.string "FLIEGEN außerhalb von Kämpfen\l"
+	.string "einsetzen.\p"
+	.string "Und das hier… Das ist ein Geschenk von\n"
+	.string "mir.$"
+
+FortreeCity_Gym_Text_FlintDefeat_DE:
+	.string "WIBKE, ich… ich habe verloren!$"
+
+FortreeCity_Gym_Text_FlintIntro_DE:
+	.string "Unsere ARENALEITERIN WIBKE muss sich\n"
+	.string "nicht mit dir abgeben!\p"
+	.string "Ich bin mehr als gut genug für dich!$"
+
+FortreeCity_Gym_Text_FlintPostBattle_DE:
+	.string "WIBKE ist süß und stark. Sie ist die\n"
+	.string "ultimative LEITERIN!\p"
+	.string "Erröt…$"
+
+FortreeCity_Gym_Text_GymGuideAdvice_DE:
+	.string "Yo, wie läuft’s, angehender CHAMP\n"
+	.string "{PLAYER}?\p"
+	.string "WIBKE, die ARENALEITERIN von\n"
+	.string "BAUMHAUSEN CITY, ist eine Meisterin der\l"
+	.string "FLUG-POKéMON.\p"
+	.string "Sie wartet ganz hinten in dieser ARENA,\n"
+	.string "hinter den Drehtüren.\p"
+	.string "Sie wartet auf neue Herausforderer, die\n"
+	.string "abheben wollen!\p"
+	.string "Okay, los geht’s!$"
+
+FortreeCity_Gym_Text_GymGuidePostVictory_DE:
+	.string "Du hast es geschafft! Du bist\n"
+	.string "abgehoben!$"
+
+FortreeCity_Gym_Text_GymStatue_DE:
+	.string "POKéMON-ARENA BAUMHAUSEN CITY$"
+
+FortreeCity_Gym_Text_GymStatueCertified_DE:
+	.string "POKéMON-ARENA BAUMHAUSEN CITY\p"
+	.string "WIBKES ANERKANNTE TRAINER:\n"
+	.string "{PLAYER}$"
+
+FortreeCity_Gym_Text_HumbertoDefeat_DE:
+	.string "Urk! Ich konnte dich nicht aufhalten.$"
+
+FortreeCity_Gym_Text_HumbertoIntro_DE:
+	.string "Wenn WIBKE kämpft, strahlt ihr Gesicht\n"
+	.string "vor wunderschöner Entschlossenheit…\p"
+	.string "Diesen herrlichen Anblick gönne ich dir\n"
+	.string "nicht!$"
+
+FortreeCity_Gym_Text_HumbertoPostBattle_DE:
+	.string "Pass bloß auf! Lass dich nicht vom\n"
+	.string "Anblick von WIBKE ablenken, sonst\l"
+	.string "stürzt du ab!$"
+
+FortreeCity_Gym_Text_JaredDefeat_DE:
+	.string "Du… Du bist stark…$"
+
+FortreeCity_Gym_Text_JaredIntro_DE:
+	.string "Seht den eleganten Kampfstil der\n"
+	.string "VOGEL-POKéMON!$"
+
+FortreeCity_Gym_Text_JaredPostBattle_DE:
+	.string "Ein TRAINER muss klug sein, um mit\n"
+	.string "unerwarteten Wendungen Schritt zu\l"
+	.string "halten.\p"
+	.string "Bist du klug genug, um zu unserer\n"
+	.string "LEITERIN zu gelangen?$"
+
+FortreeCity_Gym_Text_ReceivedFeatherBadge_DE:
+	.string "{PLAYER} erhält den FEDERORDEN von\n"
+	.string "WIBKE.$"
+
+FortreeCity_Gym_Text_RegisteredWinona_DE:
+	.string "ARENALEITERIN WIBKE wurde im POKéNAV\n"
+	.string "gespeichert.$"
+
+FortreeCity_Gym_Text_WinonaDefeat_DE:
+	.string "Noch nie habe ich einen TRAINER\n"
+	.string "gesehen, der POKéMON anmutiger\l"
+	.string "befehligt als ich…\p"
+	.string "Als Anerkennung deines Könnens\n"
+	.string "überreiche ich dir diesen ORDEN.$"
+
+FortreeCity_Gym_Text_WinonaIntro_DE:
+	.string "Ich bin WIBKE. Ich bin die LEITERIN der\n"
+	.string "POKéMON-ARENA von BAUMHAUSEN CITY.\p"
+	.string "Ich bin mit VOGEL-POKéMON eins\n"
+	.string "geworden und durch die Lüfte\l"
+	.string "geschwebt…\p"
+	.string "Wie zermürbend der Kampf auch war, wir\n"
+	.string "haben mit Anmut triumphiert…\p"
+	.string "Sieh die elegante Choreografie von mir\n"
+	.string "und meinen VOGEL-POKéMON!$"
+
+FortreeCity_Gym_Text_WinonaPostBattle_DE:
+	.string "Auch wenn ich dir unterlegen bin, bleibe\n"
+	.string "ich den VOGEL-POKéMON treu.$"
+
+FortreeCity_Gym_Text_WinonaPostRematch_DE:
+	.string "WIBKE: Auch wenn ich verloren habe, sind\n"
+	.string "die Flügel meines Herzens nicht\l"
+	.string "gebrochen.\p"
+	.string "Ich kann mich wieder und wieder\n"
+	.string "erheben.\p"
+	.string "Davon bin ich überzeugt!$"
+
+FortreeCity_Gym_Text_WinonaPreRematch_DE:
+	.string "WIBKE: Wir Menschen können der\n"
+	.string "Schwerkraft am Boden nie entkommen.\p"
+	.string "Aber wenn wir nach Höherem streben,\n"
+	.string "haben wir die Kraft, uns in die Lüfte zu\l"
+	.string "erheben!\p"
+	.string "Du hast als amtierender CHAMP den\n"
+	.string "Gipfel erklommen.\p"
+	.string "Bitte lass mich deine Kraft im vollen\n"
+	.string "Flug sehen!$"
+
+FortreeCity_Gym_Text_WinonaRematchDefeat_DE:
+	.string "Wieder habe ich deine Höhe nicht\n"
+	.string "erreicht…$"
+
+FortreeCity_Gym_Text_WinonaRematchNeedTwoMons_DE:
+	.string "WIBKE: Wir Menschen können der\n"
+	.string "Schwerkraft am Boden nie entkommen.\p"
+	.string "Aber wenn wir nach Höherem streben,\n"
+	.string "haben wir die Kraft, uns in die Lüfte zu\l"
+	.string "erheben!\p"
+	.string "Du hast als amtierender CHAMP den\n"
+	.string "Gipfel erklommen.\p"
+	.string "Bitte lass mich deine Kraft im vollen\n"
+	.string "Flug sehen!\p"
+	.string "Oh nein… Hast du nur ein POKéMON dabei?\p"
+	.string "Bitte komm mit mindestens zwei POKéMON\n"
+	.string "wieder.$"
+
+FortreeCity_House1_Text_GoingToMakeVolbeatStrong_DE:
+	.string "Ab jetzt mache ich VOLBEAT superstark!\p"
+	.string "Ich hoffe, du machst dasselbe mit\n"
+	.string "PLUSLE!$"
+
+FortreeCity_House1_Text_MonYouTakeCare_DE:
+	.string "Oh ja, super!\p"
+	.string "{STR_VAR_1}, willkommen! {STR_VAR_2},\n"
+	.string "mach’s gut!$"
+
+FortreeCity_House1_Text_ThisIsntAMon_DE:
+	.string "Äh, nein, ich glaube nicht. Das ist kein\n"
+	.string "{STR_VAR_1}.$"
+
+FortreeCity_House1_Text_TradingMemoriesWithOthers_DE:
+	.string "POKéMON mit anderen tauschen…\p"
+	.string "Das ist, als würde man seine eigenen\n"
+	.string "Erinnerungen mit anderen tauschen.$"
+
+FortreeCity_House1_Text_YouWillTradeWontYou_DE:
+	.string "Wroooaaar! Ich brauche es! Ich muss ein\n"
+	.string "{STR_VAR_1} haben! Dafür tue ich alles!\p"
+	.string "…Äh… Hast du das gehört? Meinen Schrei\n"
+	.string "aus tiefstem Herzen?\p"
+	.string "Jetzt, wo du das gehört hast, tauschst\n"
+	.string "du dein {STR_VAR_1} gegen mein\l"
+	.string "{STR_VAR_2}, oder?$"
+
+FortreeCity_House1_Text_YouWontTradeMe_DE:
+	.string "Nein? Du tauschst nicht mit mir? Obwohl\n"
+	.string "ich dir mein Herz geöffnet habe?$"
+
+FortreeCity_House1_Text_Zigzagoon_DE:
+	.string "ZIGZACHS: Gumomoh?$"
+
+FortreeCity_House2_Text_CoinInWhichHand_DE:
+	.string "Lass diese alte Frau sehen, ob deine\n"
+	.string "verborgene Kraft erwacht ist…\p"
+	.string "Ich halte eine Münze in der Hand.\p"
+	.string "Nun sag mir: Steckt sie in der rechten\n"
+	.string "Hand? Oder in der linken?$"
+
+FortreeCity_House2_Text_CorrectTryAgainWhichHand_DE:
+	.string "Oh! Ja, richtig!\p"
+	.string "Versuchen wir es noch einmal.\p"
+	.string "In welcher Hand steckt die Münze?\n"
+	.string "Rechts oder links?$"
+
+FortreeCity_House2_Text_ExplainHiddenPower_DE:
+	.string "KRAFTRESERVE ist eine Attacke, die sich\n"
+	.string "je nach POKéMON verändert.$"
+
+FortreeCity_House2_Text_HiddenPowersArousedByNature_DE:
+	.string "Menschen… POKéMON…\p"
+	.string "Ihre verborgenen Kräfte erwachen, wenn\n"
+	.string "sie in der Natur leben…$"
+
+FortreeCity_House2_Text_YouGuessedWrong_DE:
+	.string "Nein, schade. Falsch geraten.$"
+
+FortreeCity_House2_Text_YourHiddenPowerHasAwoken_DE:
+	.string "Oh! Prächtig! Deine verborgene Kraft\n"
+	.string "ist erwacht!\p"
+	.string "Hier, nimm das und erwecke die\n"
+	.string "verborgene Kraft deiner POKéMON.$"
+
+FortreeCity_House3_Text_MetStevenHadAmazingPokemon_DE:
+	.string "Als wir über POKéDEXE sprachen, fiel mir\n"
+	.string "etwas ein.\p"
+	.string "Ich traf diesen TRAINER, TROY, als ich\n"
+	.string "nach seltenen Steinen suchte.\p"
+	.string "Mann, der hatte erstaunliche POKéMON\n"
+	.string "dabei.\p"
+	.string "Sie waren nicht nur selten, sondern bis\n"
+	.string "zum Äußersten trainiert!\p"
+	.string "Vielleicht ist er sogar stärker als die\n"
+	.string "ARENALEITERIN dieser Stadt…$"
+
+FortreeCity_House3_Text_OhYouHavePokedex_DE:
+	.string "Was hast du denn da?\p"
+	.string "… … … … … …\p"
+	.string "Oh, das heißt POKéDEX? Der ist ja echt\n"
+	.string "toll!$"
+
+FortreeCity_House4_Text_AskedWingullToRunErrand_DE:
+	.string "Hehe, ich habe mein WINGULL auf einen\n"
+	.string "Botengang geschickt.$"
+
+FortreeCity_House4_Text_BringsWorldCloserTogether_DE:
+	.string "Wenn man mit POKéMON zusammen ist,\n"
+	.string "findet man immer mehr Freunde.\p"
+	.string "Und das bringt die Welt näher zusammen.\n"
+	.string "Ich finde das wunderbar!$"
+
+FortreeCity_House4_Text_FriendsFarAwayThanksToWingull_DE:
+	.string "Dank meinem WINGULL habe ich Freunde,\n"
+	.string "die weit weg wohnen.$"
+
+FortreeCity_House4_Text_GoBirdPokemon_DE:
+	.string "Da! Los, VOGEL-POKéMON!$"
+
+FortreeCity_House4_Text_WelcomeWingullTakeMentalHerb_DE:
+	.string "Gut! Willkommen zurück, WINGULL!\p"
+	.string "Hä? Was ist das? Was trägt es da?\p"
+	.string "Ein MENTALKRAUT? Das muss es irgendwo\n"
+	.string "aufgelesen haben.\p"
+	.string "Aber ich bin kein TRAINER, also kannst\n"
+	.string "du es haben.$"
+
+FortreeCity_House5_Text_AdaptedToNature_DE:
+	.string "POKéMON und Menschen haben sich der\n"
+	.string "Natur angepasst, um zu überleben.\p"
+	.string "Wir müssen die Natur nicht an unsere\n"
+	.string "Lebensweise anpassen.$"
+
+FortreeCity_House5_Text_TreeHousesAreGreat_DE:
+	.string "Die Baumhäuser von BAUMHAUSEN CITY\n"
+	.string "sind toll!\p"
+	.string "Ich glaube, das ist die beste Stadt, um\n"
+	.string "mit POKéMON zusammenzuleben.$"
+
+FortreeCity_House5_Text_Zigzagoon_DE:
+	.string "ZIGZACHS: Bufuu!$"
+
+FortreeCity_Mart_Text_RareCandyMakesMonGrow_DE:
+	.string "Ein SONDERBONBON lässt ein POKéMON\n"
+	.string "sofort um ein Level wachsen.$"
+
+FortreeCity_Mart_Text_StockUpOnItems_DE:
+	.string "Ich kaufe immer mehr Items, als ich\n"
+	.string "sicher brauche.\p"
+	.string "Man weiß nie, was passiert. Vorsicht ist\n"
+	.string "besser als Nachsicht!$"
+
+FortreeCity_Mart_Text_SuperRepelBetter_DE:
+	.string "SUPERSCHUTZ wirkt lange und erfüllt\n"
+	.string "seinen Zweck.\p"
+	.string "Er ist viel besser als ein normaler\n"
+	.string "SCHUTZ.$"
+
+FortreeCity_PokemonCenter_1F_Text_DoYouKnowAboutPokenav_DE:
+	.string "Oh, wow, du hast einen POKéNAV! Genau\n"
+	.string "wie meiner!\p"
+	.string "Kennst du den TRAINER-RUF des\n"
+	.string "POKéNAV?\p"
+	.string "Damit kannst du jederzeit mit\n"
+	.string "gespeicherten TRAINERN plaudern.\p"
+	.string "Er zeigt dir auch, welche TRAINER einen\n"
+	.string "Rückkampf wollen.\p"
+	.string "Echt praktisch! Die Leute von DEVON\n"
+	.string "wissen, was sie tun!$"
+
+FortreeCity_PokemonCenter_1F_Text_GoToSafariZone_DE:
+	.string "Hör mal, Kleiner, arbeitest du an einem\n"
+	.string "POKéDEX?\p"
+	.string "Hmm… Geh in die SAFARI-ZONE. Das ist\n"
+	.string "mein Vorschlag.$"
+
+FortreeCity_PokemonCenter_1F_Text_RecordCornerIsNeat_DE:
+	.string "Hast du schon etwas in der REKORDECKE\n"
+	.string "gemacht?\p"
+	.string "Die ist echt toll. Sie mischt die Daten\n"
+	.string "von TRAINERN.\p"
+	.string "Ich weiß nicht genau, wie das\n"
+	.string "funktioniert, aber es ist cool. Sogar\l"
+	.string "spannend!$"
+
+FortreeCity_Text_BugPokemonComeThroughWindow_DE:
+	.string "Auf Bäumen zu wohnen, ist schon in\n"
+	.string "Ordnung.\p"
+	.string "Aber manchmal kommen KÄFER-POKéMON\n"
+	.string "durchs Fenster herein. Da kann man sich\l"
+	.string "richtig erschrecken.$"
+
+FortreeCity_Text_CitySign_DE:
+	.string "BAUMHAUSEN CITY\n"
+	.string "“Die Stadt in den Baumkronen, im\l"
+	.string "Einklang mit der Natur.”$"
+
+FortreeCity_Text_EveryoneHealthyAndLively_DE:
+	.string "Die STADT besteht aus Häusern, die auf\n"
+	.string "Bäumen gebaut sind.\p"
+	.string "Vielleicht sind deshalb alle gesund und\n"
+	.string "munter.\p"
+	.string "Sogar ich fühle mich, als wäre ich\n"
+	.string "dreißig Jahre jünger geworden.$"
+
+FortreeCity_Text_GymSign_DE:
+	.string "POKéMON-ARENA BAUMHAUSEN CITY\n"
+	.string "LEITERIN: WIBKE\p"
+	.string "“Die Vogel-Trainerin, die in die Welt\n"
+	.string "hinausfliegt.”$"
+
+FortreeCity_Text_PokemonThatEvolveWhenTraded_DE:
+	.string "Es gibt POKéMON, die sich beim Tauschen\n"
+	.string "entwickeln! Das habe ich gehört.$"
+
+FortreeCity_Text_SawGiganticPokemonInSky_DE:
+	.string "Niemand glaubt mir, aber ich habe ein\n"
+	.string "riesiges POKéMON am Himmel gesehen.\p"
+	.string "Es schien sich zu winden, als es\n"
+	.string "Richtung ROUTE 131 flog.\p"
+	.string "Übrigens… Schnüffel… Ähm… Du, äh…\n"
+	.string "riechst angesengt.\p"
+	.string "Warst du an einem Vulkan oder so?$"
+
+FortreeCity_Text_SomethingBlockingGym_DE:
+	.string "Ich will zur POKéMON-ARENA, aber\n"
+	.string "irgendwas versperrt den Weg.\p"
+	.string "Und das nach all dem Training auf ROUTE\n"
+	.string "120…$"
+
+FortreeCity_Text_SomethingUnseeable_DE:
+	.string "Etwas Unsichtbares versperrt den Weg.$"
+
+FortreeCity_Text_ThisTimeIllBeatWinona_DE:
+	.string "Ich habe meine ganzen Stolz-POKéMON\n"
+	.string "dabei. Diesmal besiege ich WIBKE.$"
+
+FortreeCity_Text_TreesGrowByDrinkingRainwater_DE:
+	.string "Der Boden nimmt das Regenwasser auf,\n"
+	.string "und die Bäume wachsen, indem sie es\l"
+	.string "trinken…\p"
+	.string "Unser BAUMHAUSEN CITY gibt es, weil es\n"
+	.string "hier Wasser und Erde gibt.$"
+
+FortreeCity_Text_UnseeableUseDevonScope_DE:
+	.string "Etwas Unsichtbares versperrt den Weg.\p"
+	.string "Das DEVON-SCOPE benutzen?$"
+
+FortreeCity_Text_UsedDevonScopePokemonFled_DE:
+	.string "{PLAYER} benutzt das DEVON-SCOPE.\p"
+	.string "Ein unsichtbares POKéMON wird\n"
+	.string "vollständig sichtbar!\p"
+	.string "Das erschrockene POKéMON flieht!$"
+
 GraniteCave_1F_Text_ExplainFlash_DE:
 	.string "Bring einem POKéMON die VM BLITZ bei\n"
 	.string "und setze sie ein.\p"
@@ -1883,6 +3052,539 @@ GraniteCave_StevensRoom_Text_ThankYouTakeThis_DE:
 	.string "Mal sehen… Ich gebe dir diese TM.\p"
 	.string "Sie enthält meine Lieblingsattacke,\n"
 	.string "STAHLFLÜGEL.$"
+
+JaggedPass_Text_AutumnDefeat_DE:
+	.string "Hmm… Was ist schiefgelaufen?$"
+
+JaggedPass_Text_AutumnIntro_DE:
+	.string "Ich steige jeden Tag diesen Hügel\n"
+	.string "hinauf. Ich vertraue auf meine Kraft!$"
+
+JaggedPass_Text_AutumnPostBattle_DE:
+	.string "Was ist das für ein seltsamer\n"
+	.string "Felsvorsprung etwas weiter oben am\l"
+	.string "Hügel?$"
+
+JaggedPass_Text_BoulderShakingInResponseToEmblem_DE:
+	.string "Oh! Dieser Felsen bebt, als Reaktion auf\n"
+	.string "das MAGMAEMBLEM!$"
+
+JaggedPass_Text_DianaDefeat_DE:
+	.string "Ohhh, nein! Der Boden ist zu holprig…$"
+
+JaggedPass_Text_DianaIntro_DE:
+	.string "Das hier ist keine gemütliche\n"
+	.string "Wanderung. Für ein Picknick ist es nicht\l"
+	.string "geeignet.$"
+
+JaggedPass_Text_DianaPostBattle_DE:
+	.string "Wusstest du das?\p"
+	.string "Manche Leute fahren geschickt mit dem\n"
+	.string "Rad diesen furchtbar holprigen Pass\l"
+	.string "hinauf.$"
+
+JaggedPass_Text_DianaPostRematch_DE:
+	.string "Ich vergesse die Niederlage und\n"
+	.string "genieße einfach diese holprige\l"
+	.string "Wanderung.$"
+
+JaggedPass_Text_DianaRegister_DE:
+	.string "Kommst du wieder in diese Gegend? Dann\n"
+	.string "möchte ich einen Rückkampf.$"
+
+JaggedPass_Text_DianaRematchDefeat_DE:
+	.string "Ich habe nur verloren, weil der Boden so\n"
+	.string "holprig ist!$"
+
+JaggedPass_Text_DianaRematchIntro_DE:
+	.string "Picknicks machen überall Spaß. Genau\n"
+	.string "wie POKéMON!$"
+
+JaggedPass_Text_EricDefeat_DE:
+	.string "Die Niederlage schmeckt bitter!$"
+
+JaggedPass_Text_EricIntro_DE:
+	.string "Der STEILPASS am SCHLOTBERG…\p"
+	.string "Genau so einen Berg habe ich mir immer\n"
+	.string "gewünscht.\p"
+	.string "Diese zerklüfteten Buckel… Die rocken\n"
+	.string "meine Seele!$"
+
+JaggedPass_Text_EricPostBattle_DE:
+	.string "Ja, im POKéMON-Kampf habe ich verloren…\p"
+	.string "Aber bei der Liebe zu den Bergen\n"
+	.string "schlage ich dich!$"
+
+JaggedPass_Text_EthanDefeat_DE:
+	.string "Es war vorbei, bevor wir überhaupt\n"
+	.string "sicheren Halt gefunden hatten…$"
+
+JaggedPass_Text_EthanIntro_DE:
+	.string "Auf dem STEILPASS läuft es sich schwer.\n"
+	.string "Ein guter Ort zum Trainieren.$"
+
+JaggedPass_Text_EthanPostBattle_DE:
+	.string "Hätte ich ein KUNSTRAD, könnte ich über\n"
+	.string "Vorsprünge springen.$"
+
+JaggedPass_Text_EthanPostRematch_DE:
+	.string "Ich sollte mir bei RYDEL in MALVENFROH\n"
+	.string "CITY ein KUNSTRAD holen…$"
+
+JaggedPass_Text_EthanRegister_DE:
+	.string "Wenn ich mich an das Holpern gewöhnt\n"
+	.string "habe, gewinne ich bestimmt!\p"
+	.string "Speicherst du mich in deinem POKéNAV?$"
+
+JaggedPass_Text_EthanRematchDefeat_DE:
+	.string "Auf diesem holprigen Boden zu kämpfen,\n"
+	.string "ist immer noch nicht leicht…$"
+
+JaggedPass_Text_EthanRematchIntro_DE:
+	.string "Ich habe mich an das Holpern gewöhnt.\n"
+	.string "Jetzt singe ich beim Klettern.$"
+
+JaggedPass_Text_GoWhereverYouWant_DE:
+	.string "Okay, okaaay! Ich gebe es zu, du bist\n"
+	.string "stark!\p"
+	.string "Kümmer dich nicht um mich. Geh, wohin du\n"
+	.string "willst!$"
+
+JaggedPass_Text_GruntDefeat_DE:
+	.string "Urrrgh…\p"
+	.string "Ich hätte mich sofort in unser\n"
+	.string "VERSTECK verdrücken sollen…$"
+
+JaggedPass_Text_GruntIntro_DE:
+	.string "Wah! Was machst du denn hier?\p"
+	.string "Was ich an so einem Ort mache?\p"
+	.string "Was geht dich das an?$"
+
+JaggedPass_Text_JulioDefeat_DE:
+	.string "Ich fühle mich, als würde ich\n"
+	.string "auseinanderfallen…$"
+
+JaggedPass_Text_JulioIntro_DE:
+	.string "Aiiieeh! Es ist furchtbar unheimlich, in\n"
+	.string "einem Rutsch den Berg hinunterzurasen!$"
+
+JaggedPass_Text_JulioPostBattle_DE:
+	.string "Mein Rad hat so gehüpft, dass mir der\n"
+	.string "Hintern wehtut…$"
+
+Kecleon_Text_UseDevonScopeMonAttacked_DE:
+	.string "{PLAYER} benutzt das DEVON-SCOPE.\p"
+	.string "Ein unsichtbares POKéMON wird\n"
+	.string "vollständig sichtbar!\p"
+	.string "Das erschrockene POKéMON greift an!$"
+
+LavaridgeTown_Gym_1F_Text_AxleDefeat_DE:
+	.string "Ich hoffe, FLAVIA heizt dir ordentlich\n"
+	.string "ein!$"
+
+LavaridgeTown_Gym_1F_Text_AxleIntro_DE:
+	.string "Ich will meinen Stress abbauen. Komm mir\n"
+	.string "nicht in die Quere und stress mich!$"
+
+LavaridgeTown_Gym_1F_Text_AxlePostBattle_DE:
+	.string "Haaah… Puh…\p"
+	.string "Wenn man zu lange im heißen Sand liegt,\n"
+	.string "macht einen das ganz fertig…$"
+
+LavaridgeTown_Gym_1F_Text_ColeDefeat_DE:
+	.string "Der Schweiß in meinen Augen macht mich\n"
+	.string "blind…$"
+
+LavaridgeTown_Gym_1F_Text_ColeIntro_DE:
+	.string "Auauauauau! Huch, ist das heiß!$"
+
+LavaridgeTown_Gym_1F_Text_ColePostBattle_DE:
+	.string "Im heißen Sand vergraben zu sein,\n"
+	.string "fördert die Durchblutung.\p"
+	.string "Das hilft gegen Gelenkschmerzen.$"
+
+LavaridgeTown_Gym_1F_Text_DanielleDefeat_DE:
+	.string "Oh, aber du bist zu stark.$"
+
+LavaridgeTown_Gym_1F_Text_DanielleIntro_DE:
+	.string "Ähm… Okay, ich kämpfe gegen dich.$"
+
+LavaridgeTown_Gym_1F_Text_DaniellePostBattle_DE:
+	.string "Ich werde eine hübsche und starke\n"
+	.string "TRAINERIN, genau wie FLAVIA.$"
+
+LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis_DE:
+	.string "Mit dem HITZEORDEN gehorchen dir alle\n"
+	.string "POKéMON bis Level 50 vollständig, auch\l"
+	.string "getauschte.\p"
+	.string "Außerdem können POKéMON die\n"
+	.string "VM-Attacke STÄRKE außerhalb von\l"
+	.string "Kämpfen einsetzen.\p"
+	.string "Das hier ist ein Zeichen meiner\n"
+	.string "Wertschätzung. Nimm es ruhig!$"
+
+LavaridgeTown_Gym_1F_Text_ExplainOverheat_DE:
+	.string "Die TM50 enthält HITZEKOLLER.\p"
+	.string "Diese Attacke fügt dem Gegner\n"
+	.string "schweren Schaden zu.\p"
+	.string "Aber sie senkt auch den SP.-ANG. des\n"
+	.string "Anwenders stark. Für lange Kämpfe ist\l"
+	.string "sie vielleicht ungeeignet.$"
+
+LavaridgeTown_Gym_1F_Text_FlanneryDefeat_DE:
+	.string "Oh… Ich habe mich wohl zu sehr\n"
+	.string "angestrengt…\p"
+	.string "Ich… Ich bin erst seit Kurzem\n"
+	.string "ARENALEITERIN.\p"
+	.string "Ich wollte jemand sein, der ich nicht\n"
+	.string "bin.\p"
+	.string "Ich muss die Dinge auf meine eigene Art\n"
+	.string "tun. Sonst sind meine POKéMON verwirrt.\p"
+	.string "Danke, dass du mir das gezeigt hast.\n"
+	.string "Dafür hast du das hier verdient.$"
+
+LavaridgeTown_Gym_1F_Text_FlanneryIntro_DE:
+	.string "Willkommen… Nein, warte.\p"
+	.string "Kleiner TRAINER, schön, dass du es bis\n"
+	.string "hierher geschafft hast!\p"
+	.string "Mir wurde die… Nein, warte.\p"
+	.string "Ich bin FLAVIA, die ARENALEITERIN hier!\p"
+	.string "Äh… Unterschätz mich nicht, auch wenn\n"
+	.string "ich erst seit Kurzem LEITERIN bin!\p"
+	.string "Mit dem Können, das ich von meinem\n"
+	.string "Großvater geerbt habe, werde ich, äh…\l"
+	.string "dir die heißen Attacken zeigen, die wir\l"
+	.string "in diesem Land verfeinert haben!$"
+
+LavaridgeTown_Gym_1F_Text_FlanneryPostBattle_DE:
+	.string "Deine Stärke erinnert mich an\n"
+	.string "jemanden…\p"
+	.string "Oh! Ich weiß! Du kämpfst wie NORMAN, der\n"
+	.string "ARENALEITER von BLÜTENBURG CITY.$"
+
+LavaridgeTown_Gym_1F_Text_FlanneryPostRematch_DE:
+	.string "FLAVIA: Ich habe verloren, aber ich bin\n"
+	.string "völlig zufrieden.\p"
+	.string "So einen hitzigen Kampf erlebe ich\n"
+	.string "nicht oft.\p"
+	.string "Lass uns irgendwann wieder so einen\n"
+	.string "Kampf haben!$"
+
+LavaridgeTown_Gym_1F_Text_FlanneryPreRematch_DE:
+	.string "FLAVIA: Eine Niederlage bringt mich\n"
+	.string "nicht aus der Fassung.\p"
+	.string "Ich liebe POKéMON. Ich liebe Kämpfe.\n"
+	.string "Und… ich liebe diese ARENA!\p"
+	.string "Lass uns in einem weiteren Kampf\n"
+	.string "superheiße Attacken austauschen!$"
+
+LavaridgeTown_Gym_1F_Text_FlanneryRematchDefeat_DE:
+	.string "Puh! Kurz vor dem Ausbruch!$"
+
+LavaridgeTown_Gym_1F_Text_FlanneryRematchNeedTwoMons_DE:
+	.string "FLAVIA: Eine Niederlage bringt mich\n"
+	.string "nicht aus der Fassung.\p"
+	.string "Ich liebe POKéMON. Ich liebe Kämpfe.\n"
+	.string "Und… ich liebe diese ARENA!\p"
+	.string "Lass uns in einem weiteren Kampf\n"
+	.string "superheiße Attacken austauschen!\p"
+	.string "Oh, Moment. Hast du nur ein\n"
+	.string "kampffähiges POKéMON?\p"
+	.string "Ich sage es nur ungern, aber bring\n"
+	.string "mindestens zwei POKéMON mit, wenn du zu\l"
+	.string "mir kommst.$"
+
+LavaridgeTown_Gym_1F_Text_GeraldDefeat_DE:
+	.string "Es hat nicht heiß genug gebrannt…$"
+
+LavaridgeTown_Gym_1F_Text_GeraldIntro_DE:
+	.string "Halten deine POKéMON 200 Grad aus?$"
+
+LavaridgeTown_Gym_1F_Text_GeraldPostBattle_DE:
+	.string "Magma ist 200 Grad heiß.\p"
+	.string "Deine POKéMON haben mich besiegt, also\n"
+	.string "überleben sie bestimmt leicht im Magma.$"
+
+LavaridgeTown_Gym_1F_Text_GymGuideAdvice_DE:
+	.string "Hey, wie läuft’s, angehender CHAMP\n"
+	.string "{PLAYER}?\p"
+	.string "FLAVIA, die ARENALEITERIN von BAD\n"
+	.string "LAVASTADT, setzt FEUER-POKéMON ein.\p"
+	.string "Ihre Leidenschaft für POKéMON brennt\n"
+	.string "stärker und heißer als ein Vulkan.\p"
+	.string "Komm ihr nicht zu nahe, sonst\n"
+	.string "verbrennst du dich! Lösch sie mit\l"
+	.string "Wasser und dann los!$"
+
+LavaridgeTown_Gym_1F_Text_GymGuidePostVictory_DE:
+	.string "Wow! Das war ein glühend heißer Kampf!$"
+
+LavaridgeTown_Gym_1F_Text_GymStatue_DE:
+	.string "POKéMON-ARENA BAD LAVASTADT$"
+
+LavaridgeTown_Gym_1F_Text_GymStatueCertified_DE:
+	.string "POKéMON-ARENA BAD LAVASTADT\p"
+	.string "FLAVIAS ANERKANNTE TRAINER:\n"
+	.string "{PLAYER}$"
+
+LavaridgeTown_Gym_1F_Text_ReceivedHeatBadge_DE:
+	.string "{PLAYER} erhält den HITZEORDEN von\n"
+	.string "FLAVIA.$"
+
+LavaridgeTown_Gym_1F_Text_RegisteredFlannery_DE:
+	.string "ARENALEITERIN FLAVIA wurde im POKéNAV\n"
+	.string "gespeichert.$"
+
+LavaridgeTown_Gym_B1F_Text_EliDefeat_DE:
+	.string "Tja, mir scheint, ich habe verloren, ohne\n"
+	.string "je die Kontrolle gehabt zu haben.$"
+
+LavaridgeTown_Gym_B1F_Text_EliIntro_DE:
+	.string "Ich liebe Berge, aber Vulkane liebe ich\n"
+	.string "ganz besonders.$"
+
+LavaridgeTown_Gym_B1F_Text_EliPostBattle_DE:
+	.string "Ich bin hier, weil ich ein Fan von\n"
+	.string "FLAVIAS Stärke geworden bin.\p"
+	.string "Hehehehe.$"
+
+LavaridgeTown_Gym_B1F_Text_JaceDefeat_DE:
+	.string "Es ist so heiß, und doch umklammert Eis\n"
+	.string "mein Herz…$"
+
+LavaridgeTown_Gym_B1F_Text_JaceIntro_DE:
+	.string "Los, komm schon! Lass uns anfangen,\n"
+	.string "bevor meine Gefühle abkühlen!$"
+
+LavaridgeTown_Gym_B1F_Text_JacePostBattle_DE:
+	.string "So wie der Kampfgeist in dir brennt,\n"
+	.string "hast du vielleicht eine Chance gegen\l"
+	.string "unsere LEITERIN.$"
+
+LavaridgeTown_Gym_B1F_Text_JeffDefeat_DE:
+	.string "Irgendwas ist schiefgelaufen.$"
+
+LavaridgeTown_Gym_B1F_Text_JeffIntro_DE:
+	.string "Siehst du, wie die Flammen wild lodern?\n"
+	.string "Sie flackern in Erwartung meines\l"
+	.string "Sieges!$"
+
+LavaridgeTown_Gym_B1F_Text_JeffPostBattle_DE:
+	.string "Na und? Ich sage: na und? Ich kann\n"
+	.string "barfuß über glühende Kohlen laufen!\p"
+	.string "…Wehe, du versuchst das!$"
+
+LavaridgeTown_Gym_B1F_Text_KeeganDefeat_DE:
+	.string "Wer mit dem Feuer spielt, verbrennt\n"
+	.string "sich…$"
+
+LavaridgeTown_Gym_B1F_Text_KeeganIntro_DE:
+	.string "Du bist bestimmt schon müde. Du würdest\n"
+	.string "dich gern im heißen Sand ausruhen,\l"
+	.string "oder?\p"
+	.string "Aber Willenskraft zu bewahren, ist eine\n"
+	.string "wichtige Fähigkeit für jeden TRAINER.$"
+
+LavaridgeTown_Gym_B1F_Text_KeeganPostBattle_DE:
+	.string "Dein Können ist echt… Aber unsere\n"
+	.string "LEITERIN FLAVIA ist stark.\p"
+	.string "Wenn du nicht aufpasst, verbrennst du\n"
+	.string "dich ernsthaft.$"
+
+LavaridgeTown_HerbShop_Text_ExplainCharcoal_DE:
+	.string "Die HOLZKOHLE, die ich dir gegeben habe,\n"
+	.string "wird für Kräutermedizin verwendet.\p"
+	.string "Trägt ein POKéMON sie, wirkt sie Wunder.\p"
+	.string "Sie verstärkt FEUER-Attacken.$"
+
+LavaridgeTown_HerbShop_Text_HerbalMedicineWorksButMonWillDislike_DE:
+	.string "Kräutermedizin wirkt beeindruckend\n"
+	.string "gut. Aber deine POKéMON werden dich\l"
+	.string "dafür weniger mögen. Sie muss furchtbar\l"
+	.string "bitter sein!$"
+
+LavaridgeTown_HerbShop_Text_WelcomeToHerbShop_DE:
+	.string "Willkommen im KRÄUTERLADEN, der Heimat\n"
+	.string "wirksamer und günstiger Medizin!$"
+
+LavaridgeTown_HerbShop_Text_YouveComeToLookAtHerbalMedicine_DE:
+	.string "Du willst dir in BAD LAVASTADT\n"
+	.string "Kräutermedizin ansehen?\p"
+	.string "Das ist recht lobenswert.\p"
+	.string "Du gefällst mir! Nimm das!$"
+
+LavaridgeTown_House_Text_WifeWarmingEggInHotSprings_DE:
+	.string "Meine Frau wärmt im Thermalbad ein EI.\n"
+	.string "Das hat sie mir erzählt.\p"
+	.string "Sie hat zwei POKéMON in der PENSION\n"
+	.string "abgegeben. Und dort wurde dieses EI\l"
+	.string "gefunden!$"
+
+LavaridgeTown_House_Text_Zigzagoon_DE:
+	.string "ZIGZACHS: Pschuu!$"
+
+LavaridgeTown_Mart_Text_LocalSpecialtyOnMtChimney_DE:
+	.string "Auf dem Gipfel des SCHLOTBERGS gibt es\n"
+	.string "eine Spezialität, die man nur dort\l"
+	.string "kaufen kann.\p"
+	.string "Gib sie einem POKéMON, es wird sich\n"
+	.string "riesig freuen.$"
+
+LavaridgeTown_Mart_Text_XSpeedFirstStrike_DE:
+	.string "Mit X-INITIATIVE steigt die\n"
+	.string "INITIATIVE eines POKéMON im Kampf.\p"
+	.string "Dann schlägt es eher zuerst zu. Ein\n"
+	.string "klarer Vorteil!$"
+
+LavaridgeTown_PokemonCenter_1F_Text_HotSpringCanInvigorate_DE:
+	.string "Es ist irgendwie magisch, wie belebend\n"
+	.string "es ist, einfach im Thermalbecken zu\l"
+	.string "sitzen.\p"
+	.string "Ich wünschte, meine POKéMON könnten\n"
+	.string "auch baden.$"
+
+LavaridgeTown_PokemonCenter_1F_Text_TrainersPokemonSpendTimeTogether_DE:
+	.string "Ich glaube, POKéMON kommen ihren\n"
+	.string "TRAINERN näher, wenn sie Zeit\l"
+	.string "miteinander verbringen.\p"
+	.string "Je länger, desto besser. Das denke ich.$"
+
+LavaridgeTown_PokemonCenter_1F_Text_TrainersShouldRestToo_DE:
+	.string "Hohoho! Hey, Kleiner, von hier aus\n"
+	.string "kommst du zum Thermalbad.\p"
+	.string "Wenn sich POKéMON ausruhen, sollten\n"
+	.string "ihre TRAINER es auch.$"
+
+LavaridgeTown_Text_AsYouWishThen_DE:
+	.string "Wie du willst…\p"
+	.string "Wenn du es dir anders überlegst und das\n"
+	.string "EI ausbrüten willst, ich bin hier.$"
+
+LavaridgeTown_Text_BatheInHotSpringsEveryDay_DE:
+	.string "Ich bade jeden Tag im Thermalbad.\p"
+	.string "Ich will eine schöne und starke\n"
+	.string "ARENALEITERIN werden wie FLAVIA.$"
+
+LavaridgeTown_Text_BrendanExplainGoGogglesChallengeDad_DE:
+	.string "BRIX: Behalte sie bei dir, wenn du in die\n"
+	.string "Wüste bei ROUTE 111 willst.\p"
+	.string "Dort soll es POKéMON geben, die nur in\n"
+	.string "der Wüste leben. Halt nach ihnen\l"
+	.string "Ausschau.\p"
+	.string "Und ich… Ich überlege, NORMAN\n"
+	.string "herauszufordern, den ARENALEITER von\l"
+	.string "BLÜTENBURG CITY.\p"
+	.string "Anders als du, {PLAYER}, scheint dein\n"
+	.string "Vater wirklich stark zu sein.\p"
+	.string "Bis dann!$"
+
+LavaridgeTown_Text_BrendanNiceBadgesTakeThis_DE:
+	.string "BRIX: {PLAYER}, hey, lange nicht\n"
+	.string "gesehen. Wie läuft’s?\p"
+	.string "Hmm… Eine ordentliche ORDEN-Sammlung.\p"
+	.string "Na gut. Dann kannst du das hier auch\n"
+	.string "haben.$"
+
+LavaridgeTown_Text_EverySoOftenEggFoundAtDayCare_DE:
+	.string "Ab und zu findet man in der\n"
+	.string "POKéMON-PENSION ein EI.\p"
+	.string "Zumindest sagt man das.$"
+
+LavaridgeTown_Text_GymSign_DE:
+	.string "POKéMON-ARENA BAD LAVASTADT\n"
+	.string "LEITERIN: FLAVIA\p"
+	.string "“Sie brennt vor feuriger\n"
+	.string "Leidenschaft!”$"
+
+LavaridgeTown_Text_HaveEggWillYouTakeIt_DE:
+	.string "Ich habe hier ein EI.\p"
+	.string "Ich wollte es im heißen Sand am\n"
+	.string "Thermalbad ausbrüten. Aber das scheint\l"
+	.string "nicht zu reichen…\p"
+	.string "Am besten soll es sein, wenn man es\n"
+	.string "zusammen mit POKéMON herumträgt.\p"
+	.string "Du bist doch TRAINER, oder? Und deine\n"
+	.string "POKéMON strotzen vor Lebenskraft.\p"
+	.string "Na, was meinst du? Nimmst du dieses EI\n"
+	.string "zum Ausbrüten?$"
+
+LavaridgeTown_Text_HerbShopSign_DE:
+	.string "POKéMON-KRÄUTERLADEN\n"
+	.string "“Bitterer Geschmack, bessere Heilung!”$"
+
+LavaridgeTown_Text_HopeYoullWalkPlentyWithEgg_DE:
+	.string "Gut! Ich hoffe, du läufst mit diesem EI\n"
+	.string "viel herum!$"
+
+LavaridgeTown_Text_HotSpringsClaims_DE:
+	.string "Angeblich helfen diese heißen Quellen\n"
+	.string "gegen Nervosität, Muskelschmerzen und\l"
+	.string "Liebeskummer und ziehen Geld an…$"
+
+LavaridgeTown_Text_HotSpringsNeverRunDry_DE:
+	.string "Wir entnehmen so viel heißes Wasser, wie\n"
+	.string "wir brauchen, und trotzdem versiegen\l"
+	.string "die Quellen nie.\p"
+	.string "Ist das nicht magisch?\p"
+	.string "Thermalquellen gibt es nahe aktiven\n"
+	.string "Vulkanen. Unterirdische Wasseradern\l"
+	.string "werden vom Magma erhitzt und sprudeln\l"
+	.string "als heiße Quellen hervor.$"
+
+LavaridgeTown_Text_IfPokemonInHotSprings_DE:
+	.string "Wenn man POKéMON ins Thermalbad\n"
+	.string "steckt, wird es vielleicht richtig\l"
+	.string "seltsam.\p"
+	.string "Dann gibt es ein Elektrobad, ein\n"
+	.string "Schaumbad oder sogar ein Lavabad…$"
+
+LavaridgeTown_Text_MayExplainGoGogglesChallengeDad_DE:
+	.string "MAIKE: Mit dieser WÜSTENBRILLE kommst\n"
+	.string "du problemlos durch die Wüste bei ROUTE\l"
+	.string "111.\p"
+	.string "Aber wow, {PLAYER}… Du forderst ARENEN\n"
+	.string "heraus…\p"
+	.string "Du strengst dich bestimmt so an, weil du\n"
+	.string "nicht gegen mich verlieren willst!\p"
+	.string "{PLAYER}, ich glaube, ich fordere deinen\n"
+	.string "Vater in der ARENA von BLÜTENBURG CITY\l"
+	.string "heraus.\p"
+	.string "Bis bald!$"
+
+LavaridgeTown_Text_MayNiceBadgesTakeThis_DE:
+	.string "MAIKE: {PLAYER}! Lange nicht gesehen!\p"
+	.string "Oh? Während ich im Thermalbad war, hast\n"
+	.string "du den ORDEN der ARENA von BAD\l"
+	.string "LAVASTADT geholt.\p"
+	.string "Du musst gute POKéMON gesammelt\n"
+	.string "haben… Nein, du hast sie bestimmt\l"
+	.string "aufgezogen.\p"
+	.string "Dann darfst du das hier wohl haben.$"
+
+LavaridgeTown_Text_NoRoomForThisEgg_DE:
+	.string "Oh? Du hast zu viele POKéMON. Für\n"
+	.string "dieses EI ist kein Platz…$"
+
+LavaridgeTown_Text_OhYouLikeHotSprings_DE:
+	.string "Oh, du magst Thermalbäder, ja?\p"
+	.string "Das überrascht mich bei jemandem, der\n"
+	.string "so jung ist.$"
+
+LavaridgeTown_Text_PokemonNippedBackside_DE:
+	.string "Im heißen Sand vergraben zu sein, ist…\n"
+	.string "Seufz…\p"
+	.string "So warm und himmlisch…\p"
+	.string "Hä? Gyaah! Autsch!\p"
+	.string "Ein POKéMON hat mich in den Hintern\n"
+	.string "gezwickt!$"
+
+LavaridgeTown_Text_ReceivedTheEgg_DE:
+	.string "{PLAYER} erhält das EI.$"
+
+LavaridgeTown_Text_TownSign_DE:
+	.string "BAD LAVASTADT\p"
+	.string "“THERMALBAD am POKéMON-CENTER\n"
+	.string "Ein herrlicher Ort zum Entspannen!”$"
 
 LittlerootTown_ProfessorBirchsLab_Text_BetterLeaveOthersAlone_DE:
 	.string "Du hast das versprochene POKéMON\n"
@@ -2833,7 +4535,7 @@ MauvilleCity_Mart_Text_ItemsToTemporarilyElevateStats_DE:
 	.string "Es gibt Items, die die Werte von\n"
 	.string "POKéMON vorübergehend erhöhen.\p"
 	.string "Die ich kenne, sind X-ANGRIFF und\n"
-	.string "X-ABWEHR…\p"
+	.string "X-VERTEIDIGUNG…\p"
 	.string "Ich glaube, es gibt noch weitere davon.$"
 
 MauvilleCity_PokemonCenter_1F_Text_ManOverThereSaysWeirdThings_DE:
@@ -3063,6 +4765,572 @@ MauvilleCity_Text_WattsonYoungTakeCharge_DE:
 	.string "WALTER: Wahahahaha!\p"
 	.string "Es freut mich ungemein, wenn die Jugend\n"
 	.string "anpackt und Verantwortung übernimmt!$"
+
+MeteorFalls_1F_1R_Text_ArchieFarewell_DE:
+	.string "ADRIAN: {PLAYER}, nimm dich auch vor\n"
+	.string "TEAM MAGMA in Acht.\p"
+	.string "Leb wohl!$"
+
+MeteorFalls_1F_1R_Text_ArchieSeenYouBefore_DE:
+	.string "ADRIAN: Habe ich dich nicht schon\n"
+	.string "einmal gesehen? Im MUSEUM von\l"
+	.string "GRAPHITPORT CITY?\p"
+	.string "Ah, du heißt also {PLAYER}.\p"
+	.string "Damals dachte ich, du wärst einer von\n"
+	.string "TEAM MAGMAS Schlägern.\p"
+	.string "Hmpf… Du bist ein seltsames Kind.\p"
+	.string "TEAM MAGMA ist eine gefährliche Bande\n"
+	.string "völliger Fanatiker.\p"
+	.string "Sie richten Zerstörung an und\n"
+	.string "behaupten, die Landmasse zu\l"
+	.string "vergrößern.\p"
+	.string "Sie sind die Rivalen von uns, dem\n"
+	.string "meeresliebenden TEAM AQUA!$"
+
+MeteorFalls_1F_1R_Text_ArchieYesNoTellingWhatMagmaWillDo_DE:
+	.string "ADRIAN: Ja, ja, das müssen wir! Wir\n"
+	.string "müssen uns beeilen.\p"
+	.string "Wer weiß, was TEAM MAGMA am SCHLOTBERG\n"
+	.string "anstellt!$"
+
+MeteorFalls_1F_1R_Text_BeSeeingYouTeamAqua_DE:
+	.string "Hehehe! Sogar TEAM AQUA ist dabei!\p"
+	.string "Aber euch alle zu erledigen, ist zu\n"
+	.string "mühsam…\p"
+	.string "Heh, egal!\p"
+	.string "Wir haben den METEORITEN, also auf zum\n"
+	.string "SCHLOTBERG!\p"
+	.string "Hehehe! Bis bald, ihr\n"
+	.string "TEAM-AQUA-Trottel!$"
+
+MeteorFalls_1F_1R_Text_BossWeShouldChaseMagma_DE:
+	.string "BOSS, wir sollten TEAM MAGMA verfolgen…$"
+
+MeteorFalls_1F_1R_Text_DontExpectMercyFromMagma_DE:
+	.string "Hä?\p"
+	.string "Ich weiß nicht, wer du bist, aber wenn du\n"
+	.string "TEAM MAGMA in die Quere kommst, erwarte\l"
+	.string "keine Gnade!$"
+
+MeteorFalls_1F_1R_Text_HoldItRightThereMagma_DE:
+	.string "Halt, TEAM MAGMA!\p"
+	.string "Ihr irrt euch gewaltig, wenn ihr glaubt,\n"
+	.string "ihr könntet mit der Welt machen, was ihr\l"
+	.string "wollt!$"
+
+MeteorFalls_1F_1R_Text_MeetProfCozmo_DE:
+	.string "Ich… Ich bin KOSMO… Ich bin PROFESSOR…\p"
+	.string "TEAM MAGMA hat mich gebeten, sie zu den\n"
+	.string "METEORFÄLLEN zu führen…\p"
+	.string "Aber sie haben mich hereingelegt. Sie\n"
+	.string "haben mir sogar meinen METEORITEN\l"
+	.string "abgenommen…\p"
+	.string "Und dann tauchte eine ähnliche Bande\n"
+	.string "auf, TEAM AQUA.\p"
+	.string "Danach… verstehe ich gar nichts mehr.\p"
+	.string "Aber dieses TEAM MAGMA…\p"
+	.string "Was wollen sie mit dem METEORITEN am\n"
+	.string "SCHLOTBERG?$"
+
+MeteorFalls_1F_1R_Text_WhatsTeamMagmaDoingAtMtChimney_DE:
+	.string "PROF. KOSMO: Aber dieses TEAM MAGMA…\p"
+	.string "Was wollen sie mit dem METEORITEN am\n"
+	.string "SCHLOTBERG?$"
+
+MeteorFalls_1F_1R_Text_WithThisMeteorite_DE:
+	.string "Hehehe!\p"
+	.string "Mit diesem METEORITEN wird das Ding im\n"
+	.string "SCHLOTBERG…$"
+
+MeteorFalls_1F_2R_Text_JayDefeat_DE:
+	.string "JULIA: Oh je. Wir haben verloren, lieber\n"
+	.string "Mann.$"
+
+MeteorFalls_1F_2R_Text_JayIntro_DE:
+	.string "JULIA: Wir sind seit fünfzig Jahren\n"
+	.string "verheiratet.\p"
+	.string "Das Band zwischen uns kann nichts\n"
+	.string "zerreißen.$"
+
+MeteorFalls_1F_2R_Text_JayNotEnoughMons_DE:
+	.string "JULIA: Na so was, bist du nicht ein\n"
+	.string "junger TRAINER?\p"
+	.string "Wenn du gegen uns kämpfen möchtest,\n"
+	.string "musst du mit mehr POKéMON\l"
+	.string "wiederkommen.$"
+
+MeteorFalls_1F_2R_Text_JayPostBattle_DE:
+	.string "JULIA: Fünfzig Jahre Ehe…\p"
+	.string "Wenn wir uns stritten, haben wir es\n"
+	.string "immer mit einem POKéMON-Kampf geklärt…$"
+
+MeteorFalls_1F_2R_Text_JayPostRematch_DE:
+	.string "JULIA: Fünfzig Jahre Ehe… Vieles ist\n"
+	.string "passiert.\p"
+	.string "Ich hoffe, wir sammeln weiter glückliche\n"
+	.string "Erinnerungen.$"
+
+MeteorFalls_1F_2R_Text_JayRematchIntro_DE:
+	.string "JULIA: Wir sind seit fünfzig Jahren\n"
+	.string "verheiratet.\p"
+	.string "Wir haben uns all die Zeit unterstützt.\n"
+	.string "So sind wir stark geworden.$"
+
+MeteorFalls_1F_2R_Text_JohnDefeat_DE:
+	.string "JOHANN: Oh je. Wir haben verloren, liebe\n"
+	.string "Frau.$"
+
+MeteorFalls_1F_2R_Text_JohnIntro_DE:
+	.string "JOHANN: Wir haben immer zu zweit\n"
+	.string "gekämpft. Wir vertrauen auf uns.$"
+
+MeteorFalls_1F_2R_Text_JohnNotEnoughMons_DE:
+	.string "JOHANN: Na so was, ein junger TRAINER!\p"
+	.string "Kämpfst du gegen uns? Dann musst du\n"
+	.string "mit mehr POKéMON wiederkommen.$"
+
+MeteorFalls_1F_2R_Text_JohnPostBattle_DE:
+	.string "JOHANN: Wir sind seit fünfzig Jahren\n"
+	.string "verheiratet.\p"
+	.string "Wenn ich es mir recht überlege, habe ich\n"
+	.string "meine liebe Frau noch nie im Kampf\l"
+	.string "besiegt.$"
+
+MeteorFalls_1F_2R_Text_JohnPostRematch_DE:
+	.string "JOHANN: Fünfzig Jahre verheiratet…\p"
+	.string "Wenn ich zurückdenke, haben meine liebe\n"
+	.string "Frau und ich tagein, tagaus gekämpft…$"
+
+MeteorFalls_1F_2R_Text_JohnRegister_DE:
+	.string "JOHANN: Junger TRAINER, kämpfst du\n"
+	.string "wieder gegen uns, wenn sich die\l"
+	.string "Gelegenheit ergibt?$"
+
+MeteorFalls_1F_2R_Text_NicolasDefeat_DE:
+	.string "Urgh! Ich hätte nicht gedacht, dass du\n"
+	.string "so stark bist!$"
+
+MeteorFalls_1F_2R_Text_NicolasIntro_DE:
+	.string "Hier trainieren wir DRACHEN-Trainer.\p"
+	.string "Sogar der CHAMP kommt her. Siehst du\n"
+	.string "jetzt, wie besonders dieser Ort ist?$"
+
+MeteorFalls_1F_2R_Text_NicolasPostBattle_DE:
+	.string "Der Weg vor uns ist noch lang und hart.\p"
+	.string "Wann werden meine POKéMON und ich die\n"
+	.string "Besten sein?$"
+
+MeteorFalls_1F_2R_Text_NicolasPostRematch_DE:
+	.string "Du hast dein POKéMON-Training\n"
+	.string "eindeutig fortgesetzt.\p"
+	.string "Solange du stark bleibst, kann auch ich\n"
+	.string "stärker werden!$"
+
+MeteorFalls_1F_2R_Text_NicolasRegister_DE:
+	.string "Ich will mehr über deine Stärke\n"
+	.string "erfahren. Lass mich dich in meinem\l"
+	.string "POKéNAV speichern.$"
+
+MeteorFalls_1F_2R_Text_NicolasRematchIntro_DE:
+	.string "Seit wir uns kennen, haben wir hart\n"
+	.string "trainiert, mit Platz eins vor Augen.\p"
+	.string "Zeig uns, wie viel stärker wir geworden\n"
+	.string "sind!$"
+
+MeteorFalls_StevensCave_Text_MyPredictionCameTrue_DE:
+	.string "TROY: Wenn ich darüber nachdenke: Seit\n"
+	.string "wir uns in der GRANITHÖHLE bei\l"
+	.string "FAUSTAUHAVEN zum ersten Mal begegnet\l"
+	.string "sind, hatte ich dieses Gefühl.\p"
+	.string "Ich dachte, dass du irgendwann CHAMP\n"
+	.string "wirst.\p"
+	.string "Meine Vorhersagen treffen meistens\n"
+	.string "ein.\p"
+	.string "Und wohin gehst du jetzt?\p"
+	.string "… … … … … … … … … … … …\p"
+	.string "Fufufu, nicht einmal ich kann dir das\n"
+	.string "sagen.$"
+
+MeteorFalls_StevensCave_Text_ShouldKnowHowGoodIAmExpectWorst_DE:
+	.string "TROY: Oh, wow, {PLAYER}. Erstaunlich,\n"
+	.string "dass du mich gefunden hast.\p"
+	.string "Hältst du mich etwa… nur für einen\n"
+	.string "Steinsammler?\p"
+	.string "Nein, das kann nicht sein.\p"
+	.string "Wir haben im RAUMFAHRTZENTRUM von\n"
+	.string "MOOSBACH CITY Seite an Seite gekämpft.\p"
+	.string "Du solltest also genau wissen, wie gut\n"
+	.string "ich bin.\p"
+	.string "Okay, {PLAYER}, wenn du mich ernsthaft\n"
+	.string "herausforderst, rechne mit dem\l"
+	.string "Schlimmsten!$"
+
+MeteorFalls_StevensCave_Text_StevenDefeat_DE:
+	.string "Du… Ich hatte keine Ahnung, dass du so\n"
+	.string "stark geworden bist…$"
+
+MirageTower_4F_Text_LeaveClawFossilAlone_DE:
+	.string "{PLAYER} lässt das KLAUENFOSSIL liegen.$"
+
+MirageTower_4F_Text_LeftRootFossilAlone_DE:
+	.string "{PLAYER} lässt das WURZELFOSSIL liegen.$"
+
+MirageTower_4F_Text_TakeClawFossil_DE:
+	.string "Du hast das KLAUENFOSSIL gefunden.\p"
+	.string "Nimmst du das FOSSIL, bricht der Boden\n"
+	.string "darum herum wohl zusammen…\p"
+	.string "Das KLAUENFOSSIL trotzdem nehmen?$"
+
+MirageTower_4F_Text_TakeRootFossil_DE:
+	.string "Du hast das WURZELFOSSIL gefunden.\p"
+	.string "Nimmst du das FOSSIL, bricht der Boden\n"
+	.string "darum herum wohl zusammen…\p"
+	.string "Das WURZELFOSSIL trotzdem nehmen?$"
+
+MtChimney_CableCarStation_Text_CableCarReadyGetOn_DE:
+	.string "Die SEILBAHN ist bereit zur Talfahrt.\n"
+	.string "Möchtest du einsteigen?$"
+
+MtChimney_CableCarStation_Text_RideAnotherTime_DE:
+	.string "Fahr bitte ein andermal mit uns.$"
+
+MtChimney_CableCarStation_Text_StepThisWay_DE:
+	.string "Hier entlang, bitte.$"
+
+MtChimney_Text_AquasNameSimilar_DE:
+	.string "Wir sind TEAM MAGMA!\p"
+	.string "Die sind TEAM AQUA!\p"
+	.string "Es nervt mich total, dass sie so einen\n"
+	.string "ähnlichen Namen wie wir haben!$"
+
+MtChimney_Text_ArchieGoStopTeamMagma_DE:
+	.string "ADRIAN: Grr, {PLAYER}! Ich hätte mir\n"
+	.string "denken können, dass du auftauchst!\p"
+	.string "Sieh selbst, was die Fanatiker von TEAM\n"
+	.string "MAGMA vorhaben!\p"
+	.string "Sie wollen die Kraft des gestohlenen\n"
+	.string "METEORITEN in den Vulkan leiten!\p"
+	.string "So etwas löst einen Vulkanausbruch\n"
+	.string "aus!$"
+
+MtChimney_Text_ArchieIHaveMyHandsFull_DE:
+	.string "ADRIAN: Grrr…\p"
+	.string "Ich will MARC aufhalten, aber ich kann\n"
+	.string "nicht!\p"
+	.string "Nicht, solange ich gegen drei Gegner\n"
+	.string "gleichzeitig kämpfen muss!$"
+
+MtChimney_Text_ArchieThankYou_DE:
+	.string "ADRIAN: {PLAYER}! Danke!\p"
+	.string "Mit deiner Hilfe haben wir den\n"
+	.string "zerstörerischen Plan von TEAM MAGMA\l"
+	.string "vereitelt!\p"
+	.string "Aber… du… Auf wessen Seite stehst du\n"
+	.string "eigentlich?\p"
+	.string "Ach, egal.\p"
+	.string "Wir bleiben wachsam und verfolgen TEAM\n"
+	.string "MAGMA weiter.\p"
+	.string "{PLAYER}, wir sehen uns wieder!$"
+
+MtChimney_Text_Bufoh_DE:
+	.string "Bufoh!$"
+
+MtChimney_Text_Bushaa_DE:
+	.string "Buschaa!$"
+
+MtChimney_Text_DouseThemInFire_DE:
+	.string "Jawohl! Brennt sie nieder!$"
+
+MtChimney_Text_Grunt1Defeat_DE:
+	.string "Mein Traum vom großen Haus…$"
+
+MtChimney_Text_Grunt1Intro_DE:
+	.string "Gäbe es mehr Land, könnte ich mir ein\n"
+	.string "großes eigenes Haus leisten!\p"
+	.string "Ich baue es auf erstarrter Lava!$"
+
+MtChimney_Text_Grunt1PostBattle_DE:
+	.string "Ein Kind wie du sollte lieber in den\n"
+	.string "Wellen planschen!$"
+
+MtChimney_Text_Grunt2Defeat_DE:
+	.string "Hä? Was soll das heißen, ich habe\n"
+	.string "verloren?$"
+
+MtChimney_Text_Grunt2Intro_DE:
+	.string "Wir von TEAM MAGMA arbeiten hart für\n"
+	.string "alle.\p"
+	.string "Wenn die Kraft dieses Dings mehr Land\n"
+	.string "schafft, gibt es mehr Platz zum Leben.\p"
+	.string "Dann wären alle glücklich!$"
+
+MtChimney_Text_Grunt2PostBattle_DE:
+	.string "Unser BOSS sagt: “Das macht alle\n"
+	.string "glücklich.”\p"
+	.string "Aber warum stellen sich uns dann alle in\n"
+	.string "den Weg?$"
+
+MtChimney_Text_KeepMakingMoreLand_DE:
+	.string "Wir schaffen immer mehr Land!$"
+
+MtChimney_Text_LavaCookiesJust200_DE:
+	.string "LAVAKEKSE sind die Spezialität vom\n"
+	.string "SCHLOTBERG.\p"
+	.string "Probier einen. Nur ¥200.$"
+
+MtChimney_Text_LessHabitatForWaterPokemon_DE:
+	.string "Wenn sie das Land ausdehnen, gibt es\n"
+	.string "weniger Lebensraum für\l"
+	.string "WASSER-POKéMON!$"
+
+MtChimney_Text_MachineMakesNoResponse_DE:
+	.string "Diese rätselhafte Maschine… Sie\n"
+	.string "reagiert überhaupt nicht.$"
+
+MtChimney_Text_MagmaOutnumbersUs_DE:
+	.string "Mist… TEAM MAGMA ist uns zahlenmäßig\n"
+	.string "überlegen! Wir kommen nicht gegen sie\l"
+	.string "an!$"
+
+MtChimney_Text_MagmasNameSimilar_DE:
+	.string "Wir sind TEAM AQUA!\p"
+	.string "Die sind TEAM MAGMA!\p"
+	.string "Es macht mich rasend, dass sie so einen\n"
+	.string "verwirrenden Namen haben!$"
+
+MtChimney_Text_MaxieDefeat_DE:
+	.string "Was?!\p"
+	.string "Ich, MARC, wurde überrumpelt?!$"
+
+MtChimney_Text_MaxieIntro_DE:
+	.string "MARC: Hm? Wer bist du?\p"
+	.string "… … … … … … … … … … … …\p"
+	.string "ADRIAN hat über ein Kind gejammert, das\n"
+	.string "sich in die Angelegenheiten von TEAM\l"
+	.string "AQUA einmischt.\p"
+	.string "Damit musst du gemeint sein.\p"
+	.string "Hmpf! Du willst dich also auch bei uns,\n"
+	.string "TEAM MAGMA, einmischen?\p"
+	.string "Hör zu. Vor langer Zeit nutzten\n"
+	.string "Lebewesen das Land, um zu leben und zu\l"
+	.string "wachsen.\p"
+	.string "Deshalb ist das Land so wichtig! Es ist\n"
+	.string "die Wiege von allem!\p"
+	.string "Darum hat sich TEAM MAGMA der\n"
+	.string "Ausdehnung der Landmasse\l"
+	.string "verschrieben.\p"
+	.string "Zum weiteren Fortschritt von Menschen\n"
+	.string "und POKéMON!\p"
+	.string "Und dafür brauchen wir die Kraft\n"
+	.string "dessen, was in diesem Berg schläft…\p"
+	.string "Oh! Das hättest du gar nicht erfahren\n"
+	.string "müssen.\p"
+	.string "Aber egal! Ich zeige dir, was passiert,\n"
+	.string "wenn man sich in unseren großen Plan\l"
+	.string "einmischt!$"
+
+MtChimney_Text_MaxieYouHaventSeenLastOfMagma_DE:
+	.string "MARC: Aber genug. Diesmal ziehe ich mich\n"
+	.string "zurück.\p"
+	.string "Doch glaub nicht, dass du TEAM MAGMA\n"
+	.string "zum letzten Mal gesehen hast.\p"
+	.string "Fufufu…\p"
+	.string "Auch ohne METEORITEN… wenn wir diese\n"
+	.string "KUGEL bekommen… Fufufu…$"
+
+MtChimney_Text_MelissaDefeat_DE:
+	.string "Ooh, das war ein glühend heißer Kampf!$"
+
+MtChimney_Text_MelissaIntro_DE:
+	.string "In mir brennt das Feuer, Baby. Ich halte\n"
+	.string "es nicht aus! Ich muss kämpfen!$"
+
+MtChimney_Text_MelissaPostBattle_DE:
+	.string "Die Hitze des SCHLOTBERGS wärmt mich\n"
+	.string "auf, Baby!$"
+
+MtChimney_Text_MeteoriteFittedOnMachine_DE:
+	.string "In einer rätselhaften Maschine steckt\n"
+	.string "ein METEORIT…\p"
+	.string "Die Maschine scheint Energie im\n"
+	.string "METEORITEN zu speichern.$"
+
+MtChimney_Text_MeteoriteWillActivateVolcano_DE:
+	.string "Die Kraft im METEORITEN…\p"
+	.string "Wenn diese Maschine sie verstärkt,\n"
+	.string "steigt die vulkanische Aktivität des\l"
+	.string "SCHLOTBERGS sofort an…\p"
+	.string "Seine Energie wächst tief im Krater\n"
+	.string "und… Fufufu…$"
+
+MtChimney_Text_MeteoritesPackAmazingPower_DE:
+	.string "METEORITEN stecken voller\n"
+	.string "unglaublicher Kraft!$"
+
+MtChimney_Text_OhFineThen_DE:
+	.string "Na gut, dann eben nicht.$"
+
+MtChimney_Text_PlayerLeftMeteorite_DE:
+	.string "{PLAYER} lässt den METEORITEN, wo er\n"
+	.string "ist.$"
+
+MtChimney_Text_PlayerRemovedMeteorite_DE:
+	.string "{PLAYER} nimmt den METEORITEN aus der\n"
+	.string "rätselhaften Maschine.$"
+
+MtChimney_Text_RemoveTheMeteorite_DE:
+	.string "In einer rätselhaften Maschine steckt\n"
+	.string "ein METEORIT…\p"
+	.string "Möchtest du den METEORITEN\n"
+	.string "herausnehmen?$"
+
+MtChimney_Text_RouteSign_DE:
+	.string "{DOWN_ARROW} STEILPASS\n"
+	.string "WEITER NACH BAD LAVASTADT$"
+
+MtChimney_Text_SawyerDefeat_DE:
+	.string "Oh, du bist ja auch ein echter\n"
+	.string "Feuerkopf!$"
+
+MtChimney_Text_SawyerIntro_DE:
+	.string "Was für ein schöner Berg! Lauter\n"
+	.string "heißblütige Leute zur Gesellschaft!$"
+
+MtChimney_Text_SawyerPostBattle_DE:
+	.string "Ich glaube, ich brauche ein Bad im\n"
+	.string "THERMALBAD von BAD LAVASTADT mit den\l"
+	.string "Einheimischen!$"
+
+MtChimney_Text_SawyerPostRematch_DE:
+	.string "Eigentlich ist es hier wirklich heiß. Ich\n"
+	.string "bin für diese Gegend zu warm angezogen.$"
+
+MtChimney_Text_SawyerRegister_DE:
+	.string "Ich mag kleine Feuerbälle wie dich. Lass\n"
+	.string "mich dich in meinem POKéNAV speichern.$"
+
+MtChimney_Text_SawyerRematchDefeat_DE:
+	.string "Meine Güte, du bist immer noch der\n"
+	.string "gleiche Feuerkopf wie früher!$"
+
+MtChimney_Text_SawyerRematchIntro_DE:
+	.string "Hier bin ich glücklich umgeben von\n"
+	.string "heißblütigen Leuten. Ich verliere\l"
+	.string "nicht!$"
+
+MtChimney_Text_SheilaDefeat_DE:
+	.string "Wie du kämpfst… Wie ein Ausbruch des\n"
+	.string "SCHLOTBERGS!$"
+
+MtChimney_Text_SheilaIntro_DE:
+	.string "Endlich bin ich am SCHLOTBERG. Jetzt\n"
+	.string "sollen meine POKéMON kämpfen!$"
+
+MtChimney_Text_SheilaPostBattle_DE:
+	.string "Wie gesagt, endlich bin ich am\n"
+	.string "SCHLOTBERG. Schade, wenn ich nur ein\l"
+	.string "bisschen Sightseeing mache…\p"
+	.string "Ich will kämpfen und KEKSE als\n"
+	.string "Souvenirs kaufen.$"
+
+MtChimney_Text_ShelbyDefeat_DE:
+	.string "Oh, meine Güte. Du bist ja wer!$"
+
+MtChimney_Text_ShelbyIntro_DE:
+	.string "Ich war im Thermalbad und habe meine\n"
+	.string "müden Knochen erfrischt. Jetzt fühle\l"
+	.string "ich mich stark!$"
+
+MtChimney_Text_ShelbyPostBattle_DE:
+	.string "Na so was, ich habe verloren. Jetzt kann\n"
+	.string "ich mich wohl nicht mehr EXPERTIN\l"
+	.string "nennen, oder?$"
+
+MtChimney_Text_ShelbyPostRematch_DE:
+	.string "Vielleicht ist dein Herz mit den Herzen\n"
+	.string "deiner POKéMON eins geworden.$"
+
+MtChimney_Text_ShelbyRegister_DE:
+	.string "Danke, Kind. Es hat Spaß gemacht, als\n"
+	.string "würde ich gegen mein eigenes Enkelkind\l"
+	.string "kämpfen.\p"
+	.string "Bitte komm wieder zu einem Rückkampf.$"
+
+MtChimney_Text_ShelbyRematchIntro_DE:
+	.string "Wenn du dein Herz mit dem deiner\n"
+	.string "POKéMON verbindest, kannst du Großes\l"
+	.string "erreichen.$"
+
+MtChimney_Text_ShirleyDefeat_DE:
+	.string "Autsch! Mir wird kalt, seit ich aus dem\n"
+	.string "Wasser bin.$"
+
+MtChimney_Text_ShirleyIntro_DE:
+	.string "Seit ich im Thermalbad war, fühle ich\n"
+	.string "mich großartig! Ich gewinne bestimmt!$"
+
+MtChimney_Text_ShirleyPostBattle_DE:
+	.string "Ich muss noch mal ins Thermalbad.\n"
+	.string "Kommst du mit?\p"
+	.string "Kleiner Scherz!$"
+
+MtChimney_Text_TabithaDefeat_DE:
+	.string "Hehehe…\p"
+	.string "Auch wenn ich verloren habe, wenn unser\n"
+	.string "Anführer dieses Ding erweckt…$"
+
+MtChimney_Text_TabithaIntro_DE:
+	.string "Hehehe!\p"
+	.string "Du bist also den ganzen Weg\n"
+	.string "hierhergekommen!\p"
+	.string "Aber du bist zu spät! Ich habe dem BOSS\n"
+	.string "den METEORITEN aus den METEORFÄLLEN\l"
+	.string "schon gebracht!$"
+
+MtChimney_Text_TabithaPostBattle_DE:
+	.string "BOSS, schnell! Gib ihm die Energie des\n"
+	.string "METEORITEN!\p"
+	.string "Hehehe…$"
+
+MtChimney_Text_TeamAquaAlwaysMessingWithPlans_DE:
+	.string "Dieses nervige TEAM AQUA… Immer\n"
+	.string "durchkreuzen sie unsere Pläne!$"
+
+MtChimney_Text_ThankYouDear_DE:
+	.string "Danke, mein Schatz!$"
+
+MtChimney_Text_YouBetterNotMessWithUs_DE:
+	.string "Leg dich lieber nicht mit uns an!\p"
+	.string "Wir wollen dieses Ding zum Wohl aller\n"
+	.string "erwecken!$"
+
+MtChimney_Text_YouveNotGotTheMoney_DE:
+	.string "Oje. Ohne Geld kannst du nichts kaufen.$"
+
+NewMauville_Entrance_Text_DoorIsLocked_DE:
+	.string "Die Tür ist verschlossen.$"
+
+NewMauville_Entrance_Text_UseBasementKey_DE:
+	.string "Den KELLERÖFFNER benutzen?$"
+
+NewMauville_Entrance_Text_UsedBasementKey_DE:
+	.string "{PLAYER} benutzt den KELLERÖFFNER.\p"
+	.string "Die Tür geht auf!$"
+
+NewMauville_Inside_Text_GeneratorQuietedDown_DE:
+	.string "Der Generator ist ruhig geworden.$"
+
+NewMauville_Inside_Text_GeneratorRadiatingHeat_DE:
+	.string "Der Generator strahlt eine Hitze aus,\n"
+	.string "die man sogar aus der Ferne spürt.\p"
+	.string "Er sollte so schnell wie möglich\n"
+	.string "abgeschaltet werden.$"
+
+NewMauville_Inside_Text_SteppedOnSwitchGeneratorStopped_DE:
+	.string "{PLAYER} tritt auf den Schalter.\p"
+	.string "Klick…\p"
+	.string "… … … … … … … … … … … … … … … …\p"
+	.string "Der Generator scheint stillzustehen…$"
 
 OldaleTown_House1_Text_LeftPokemonGoesOutFirst_DE:
 	.string "Wenn ein POKéMON-Kampf beginnt, kommt\n"
@@ -4931,7 +7199,7 @@ Route110_Text_BrendanDefeated_DE:
 	.string "Hmm… Du bist ziemlich gut.$"
 
 Route110_Text_BrendanExplainItemfinder_DE:
-	.string "BRIX: Das ist ein DETEKTOR.\p"
+	.string "BRIX: Das ist ein ITEMRADAR.\p"
 	.string "Damit kannst du nach unsichtbaren\n"
 	.string "Items suchen.\p"
 	.string "Wenn er etwas spürt, gibt er einen Ton\n"
@@ -5027,7 +7295,7 @@ Route110_Text_MayDefeated_DE:
 	.string "Huch! Du bist besser als gedacht!$"
 
 Route110_Text_MayExplainItemfinder_DE:
-	.string "MAIKE: Das ist ein DETEKTOR.\p"
+	.string "MAIKE: Das ist ein ITEMRADAR.\p"
 	.string "Probier ihn aus. Liegt irgendwo ein\n"
 	.string "unsichtbares Item, gibt er einen Ton\l"
 	.string "von sich.\p"
@@ -5846,6 +8114,530 @@ Route110_TrickHousePuzzle_Text_MemorizedSecretCode_DE:
 Route110_TrickHousePuzzle_Text_SecretCodeWrittenOnIt_DE:
 	.string "Darauf steht ein Geheimcode.$"
 
+Route111_OldLadysRestStop_Text_DontNeedToBeShy_DE:
+	.string "Ach so? Du musst nicht schüchtern sein.$"
+
+Route111_OldLadysRestStop_Text_RestUpHere_DE:
+	.string "Oje, oje. Sind deine POKéMON nicht\n"
+	.string "erschöpft?\p"
+	.string "Wenn du möchtest, ruh dich hier aus. Das\n"
+	.string "ist eine gute Idee! Das solltest du tun.$"
+
+Route111_OldLadysRestStop_Text_StillTiredTakeAnotherRest_DE:
+	.string "Oje, oje. Sind deine POKéMON immer noch\n"
+	.string "müde?\p"
+	.string "Ruh dich hier noch einmal aus. Das ist\n"
+	.string "eine gute Idee. Das solltest du tun.$"
+
+Route111_OldLadysRestStop_Text_TakeYourTimeRestUp_DE:
+	.string "Genau. Lass dir Zeit und ruh dich aus!$"
+
+Route111_Text_BattleOurFamily_DE:
+	.string "Hallo! Du bist wohl auf Reisen.\p"
+	.string "Wie wär’s? Trittst du in einer Reihe von\n"
+	.string "POKéMON-Kämpfen gegen unsere\l"
+	.string "vierköpfige Familie an?$"
+
+Route111_Text_ClawFossilDisappeared_DE:
+	.string "Das KLAUENFOSSIL verschwindet im\n"
+	.string "Sand…$"
+
+Route111_Text_IsThatSo_DE:
+	.string "Ach so? Komm vorbei, wenn du es dir\n"
+	.string "anders überlegst!$"
+
+Route111_Text_MauvilleUncleToldMeToTakeRockSmash_DE:
+	.string "Oh nein!\p"
+	.string "Mein Onkel in MALVENFROH CITY hat\n"
+	.string "gesagt, ich soll ZERTRÜMMERER\l"
+	.string "mitnehmen, wenn ich zur ROUTE 111 gehe!\p"
+	.string "Mein Onkel? Er wohnt gegenüber vom\n"
+	.string "Radladen in MALVENFROH CITY.$"
+
+Route111_Text_MirageTowerClearlyVisible_DE:
+	.string "Ich sehe ihn! Den Turm aus Sand!\p"
+	.string "Der Sandturm, den sie eine Fata Morgana\n"
+	.string "nannten, ist deutlich zu sehen!\p"
+	.string "Aber er sieht so zerbrechlich aus… Er\n"
+	.string "könnte jederzeit zerfallen…\p"
+	.string "Ich will hinein, aber mir fehlt der Mut\n"
+	.string "dazu…$"
+
+Route111_Text_MirageTowerHasntBeenSeenSince_DE:
+	.string "Seit ich mit dir gesprochen habe, hat\n"
+	.string "niemand den Sandturm mehr gesehen.\p"
+	.string "Vielleicht war es wirklich der TRUGTURM…$"
+
+Route111_Text_OldLadysRestStopSign_DE:
+	.string "RASTSTÄTTE DER ALTEN DAME\n"
+	.string "“Komm herein und ruh deine müden\l"
+	.string "Knochen aus.”$"
+
+Route111_Text_RootFossilDisappeared_DE:
+	.string "Das WURZELFOSSIL verschwindet im\n"
+	.string "Sand…$"
+
+Route111_Text_RouteSign112_DE:
+	.string "ROUTE 111\n"
+	.string "{LEFT_ARROW} ROUTE 112$"
+
+Route111_Text_RouteSign113_DE:
+	.string "ROUTE 111\n"
+	.string "{LEFT_ARROW} ROUTE 113$"
+
+Route111_Text_RouteSignMauville_DE:
+	.string "ROUTE 111\n"
+	.string "{DOWN_ARROW} MALVENFROH CITY$"
+
+Route111_Text_ShouldBeMirageTowerAroundHere_DE:
+	.string "Irgendwo hier soll es einen Turm aus\n"
+	.string "Sand geben.\p"
+	.string "Aber aus irgendeinem Grund sieht man\n"
+	.string "ihn manchmal und manchmal nicht.\p"
+	.string "Deshalb nenne ich ihn den TRUGTURM.$"
+
+Route111_Text_ThatWasShockingSandRainedDown_DE:
+	.string "Wow… Das war ein Schock.\p"
+	.string "Plötzlich ist der Sand in Brocken\n"
+	.string "heruntergeregnet.\p"
+	.string "Wie war es drinnen? Gab es Sandgeister\n"
+	.string "und so?$"
+
+Route111_Text_ToughToKeepWinningUpTheRanks_DE:
+	.string "Wenn du deine POKéMON nicht weiter\n"
+	.string "trainierst, wird es schwer, immer weiter\l"
+	.string "aufzusteigen.\p"
+	.string "Ich habe gehört, die TOP VIER der\n"
+	.string "POKéMON-LIGA sind viel stärker als\l"
+	.string "jeder ARENALEITER.$"
+
+Route111_Text_TrainerHillSign_DE:
+	.string "{RIGHT_ARROW} EINGANG ZUM TRAINERHÜGEL\p"
+	.string "“Erklimmt die Höhen, ihr heißblütigen\n"
+	.string "TRAINER!”$"
+
+Route111_Text_TrainerTipsSpAtkSpDef_DE:
+	.string "TIPPS FÜR TRAINER\p"
+	.string "Ein Maß für die Stärke eines POKéMON\n"
+	.string "ist SP.-ANG. Das steht für\l"
+	.string "“SPEZIAL-ANGRIFF”.\p"
+	.string "Ebenso steht SP.-VERT. für\n"
+	.string "“SPEZIAL-VERTEIDIGUNG”.$"
+
+Route111_Text_VickyDefeat_DE:
+	.string "Kwah! Du bist stark… Meine Enkelin\n"
+	.string "hatte recht…$"
+
+Route111_Text_VickyIntro_DE:
+	.string "Wie kannst du es wagen, meine Enkelin\n"
+	.string "zum Weinen zu bringen!\p"
+	.string "Dafür versohle ich dir den Hosenboden!\n"
+	.string "Mach dich aufs Verlieren gefasst!$"
+
+Route111_Text_VickyPostBattle_DE:
+	.string "Wenn du es nicht eilig hast, bleib doch\n"
+	.string "noch ein bisschen bei uns.$"
+
+Route111_Text_VictorDefeat_DE:
+	.string "Aiyah! Du bist viel stärker als gedacht!$"
+
+Route111_Text_VictorIntro_DE:
+	.string "So gefällt mir das! Du gefällst mir!$"
+
+Route111_Text_VictorPostBattle_DE:
+	.string "Hey, alle zusammen! Ich habe einen\n"
+	.string "ziemlich starken TRAINER gefunden!$"
+
+Route111_Text_VictoriaDefeat_DE:
+	.string "Oh je! Ich kann gar nicht fassen, wie\n"
+	.string "stark du bist!$"
+
+Route111_Text_VictoriaIntro_DE:
+	.string "Oh, meine Güte! Bist du jung!\p"
+	.string "Aber du musst ein toller TRAINER sein,\n"
+	.string "wenn du meinen Mann besiegt hast.\p"
+	.string "Jetzt bin ich dran!$"
+
+Route111_Text_VictoriaPostBattle_DE:
+	.string "Hier ist ein starker TRAINER! Wirklich\n"
+	.string "richtig stark!$"
+
+Route111_Text_ViviDefeat_DE:
+	.string "Hä? Habe ich gerade verloren?$"
+
+Route111_Text_ViviIntro_DE:
+	.string "Du bist stärker als Mama? Wow!\p"
+	.string "Aber ich bin auch stark! Echt! Ehrlich!$"
+
+Route111_Text_ViviPostBattle_DE:
+	.string "Das ist doof…\p"
+	.string "…Schnief… Oma!$"
+
+Route111_Text_WinstrateFamilyDestroyedMe_DE:
+	.string "Ich habe die FAMILIE SIEGREICH\n"
+	.string "herausgefordert, aber vier Kämpfe\l"
+	.string "nacheinander sind hart… Sie haben mich\l"
+	.string "fertiggemacht.$"
+
+Route111_Text_WinstrateHouseSign_DE:
+	.string "“Die Herzen unserer Familie schlagen im\n"
+	.string "Gleichtakt!”\l"
+	.string "HAUS DER FAMILIE SIEGREICH$"
+
+Route111_WinstrateFamilysHouse_Text_GrandsonStrong_DE:
+	.string "Kein Zweifel, du bist stark.\p"
+	.string "Aber gegen meinen Enkel würdest du vor\n"
+	.string "Frust weinen.\p"
+	.string "Er ist viel stärker als jeder TRAINER,\n"
+	.string "den unsere Familie kennt.\p"
+	.string "Er fordert jetzt bestimmt den CHAMP\n"
+	.string "der POKéMON-LIGA heraus.\p"
+	.string "So wie ich meinen Enkel kenne, ist er\n"
+	.string "vielleicht schon CHAMP!$"
+
+Route111_WinstrateFamilysHouse_Text_GrandsonStrongShort_DE:
+	.string "Mein Enkel fordert jetzt bestimmt den\n"
+	.string "CHAMP der POKéMON-LIGA heraus.\p"
+	.string "So wie ich meinen Enkel kenne, ist er\n"
+	.string "vielleicht schon CHAMP!$"
+
+Route111_WinstrateFamilysHouse_Text_LikeYouToHaveMachoBrace_DE:
+	.string "Mit dieser MACHOSCHIENE trainieren wir\n"
+	.string "unsere POKéMON wirkungsvoller.\p"
+	.string "Da du uns alle besiegt hast, brauchst\n"
+	.string "du sie vielleicht nicht, aber wir\l"
+	.string "möchten dir unsere MACHOSCHIENE\l"
+	.string "schenken.$"
+
+Route111_WinstrateFamilysHouse_Text_MySonIsStrongerThanYou_DE:
+	.string "Du bist der erste TRAINER, den ich\n"
+	.string "POKéMON so meisterhaft einsetzen sehe.\p"
+	.string "Aber ich sage dir: Mein Sohn ist stärker\n"
+	.string "als du.\p"
+	.string "Er hat sogar die POKéMON-LIGA\n"
+	.string "herausgefordert, damit du es weißt.$"
+
+Route111_WinstrateFamilysHouse_Text_PassionateAboutBattles_DE:
+	.string "Bei POKéMON-Kämpfen sind wir ziemlich\n"
+	.string "leidenschaftlich.$"
+
+Route111_WinstrateFamilysHouse_Text_StrongerFamilyMembers_DE:
+	.string "Mama ist stärker als Papa.\p"
+	.string "Ich bin stärker als Mama.\p"
+	.string "Und Oma ist stärker als ich!\p"
+	.string "Aber mein großer Bruder ist sogar noch\n"
+	.string "stärker als Oma.$"
+
+Route112_CableCarStation_Text_CableCarReadyGetOn_DE:
+	.string "Die SEILBAHN ist bereit zur Bergfahrt.\n"
+	.string "Möchtest du einsteigen?$"
+
+Route112_CableCarStation_Text_RideAnotherTime_DE:
+	.string "Fahr bitte ein andermal mit uns.$"
+
+Route112_CableCarStation_Text_StepThisWay_DE:
+	.string "Hier entlang, bitte.$"
+
+Route112_Text_CantLetAnyonePassUntilTheyreBack_DE:
+	.string "Genau. Und bis sie zurück sind, lassen\n"
+	.string "wir niemanden durch, klar.$"
+
+Route112_Text_LeaderGoingToAwakenThing_DE:
+	.string "Hey, Mann, will unser Anführer dieses\n"
+	.string "Ding wirklich erwecken?$"
+
+Route112_Text_MtChimneyCableCarSign_DE:
+	.string "SEILBAHN ZUM SCHLOTBERG\n"
+	.string "“Nur ein kurzer Weg {UP_ARROW}!”$"
+
+Route112_Text_MtChimneySign_DE:
+	.string "SCHLOTBERG\p"
+	.string "“Nach BAD LAVASTADT oder zum Gipfel\n"
+	.string "bitte mit der SEILBAHN.”$"
+
+Route112_Text_NotEasyToGetBackToLavaridge_DE:
+	.string "Hm, ich würde gern nach MALVENFROH\n"
+	.string "CITY, aber wenn ich diese Vorsprünge\l"
+	.string "hinunterspringe, komme ich nicht so\l"
+	.string "leicht nach BAD LAVASTADT zurück.$"
+
+Route112_Text_OhThatsWhyCrewWentToFallarbor_DE:
+	.string "Ach, jetzt verstehe ich. Deshalb ist der\n"
+	.string "Rest der Truppe nach LAUBWECHSELFELD\l"
+	.string "gegangen.$"
+
+Route112_Text_RouteSignLavaridge_DE:
+	.string "ROUTE 112\n"
+	.string "{LEFT_ARROW} BAD LAVASTADT$"
+
+Route112_Text_YeahWeNeedMeteorite_DE:
+	.string "Sieht so aus. Aber ich habe gehört,\n"
+	.string "dafür brauchen wir einen METEORITEN.$"
+
+Route113_GlassWorkshop_Text_AllThatAshButDontWantAnything_DE:
+	.string "Du hast so viel Asche gesammelt und\n"
+	.string "willst gar nichts, schnauf-schnauf?$"
+
+Route113_GlassWorkshop_Text_ExplainSootSack_DE:
+	.string "Nimm einfach die ASCHETASCHE und lauf\n"
+	.string "durch Aschehaufen, schnauf-schnauf.\p"
+	.string "Dann füllt sie sich mit Vulkanasche,\n"
+	.string "schnauf-schnauf.\p"
+	.string "Wenn du glaubst, genug gesammelt zu\n"
+	.string "haben, komm zu mir, schnauf-schnauf.$"
+
+Route113_GlassWorkshop_Text_FunToBlowGlassFlute_DE:
+	.string "Es macht Spaß, auf einer Glasflöte zu\n"
+	.string "blasen, während mein Chef redet.\p"
+	.string "Schnauf-schnauf! Puff-puff!$"
+
+Route113_GlassWorkshop_Text_GoCollectAshWithThis_DE:
+	.string "Diese Gegend ist mit Vulkanasche\n"
+	.string "bedeckt, schnauf-schnauf!\p"
+	.string "Ich bin besonders begabt,\n"
+	.string "schnauf-schnauf.\p"
+	.string "Ich mache aus Vulkanasche Glas und\n"
+	.string "daraus Items, schnauf-schnauf.\p"
+	.string "Sammle damit Asche, schnauf-schnauf.$"
+
+Route113_GlassWorkshop_Text_HaventGotYourSootSack_DE:
+	.string "Hä? Du hast deine ASCHETASCHE nicht\n"
+	.string "dabei, schnauf-schnauf.\p"
+	.string "Du musst sie dabeihaben, um\n"
+	.string "Vulkanasche zu sammeln,\l"
+	.string "schnauf-schnauf.$"
+
+Route113_GlassWorkshop_Text_IllMakeItemForYou_DE:
+	.string "Also {STR_VAR_1}, schnauf-schnauf!\p"
+	.string "Okay! Ich mache es dir,\n"
+	.string "schnauf-schnauf. Warte einen Moment,\l"
+	.string "schnauf-schnauf.$"
+
+Route113_GlassWorkshop_Text_IsThatTheItemForYou_DE:
+	.string "{STR_VAR_1}, schnauf-schnauf? Soll es\n"
+	.string "das sein, schnauf-schnauf?$"
+
+Route113_GlassWorkshop_Text_IveFinishedGlassItem_DE:
+	.string "Ah, {STR_VAR_1} ist fertig. Nimm es,\n"
+	.string "schnauf-schnauf.$"
+
+Route113_GlassWorkshop_Text_LetsSeeCollectedAshes_DE:
+	.string "Hast du Asche gesammelt,\n"
+	.string "schnauf-schnauf? Zeig mal,\l"
+	.string "schnauf-schnauf.$"
+
+Route113_GlassWorkshop_Text_NoRoomInBag_DE:
+	.string "Oh? In deinem BEUTEL ist kein Platz,\n"
+	.string "schnauf-schnauf.\p"
+	.string "Ich bewahre es auf, komm später wieder,\n"
+	.string "schnauf-schnauf.$"
+
+Route113_GlassWorkshop_Text_NoRoomInPC_DE:
+	.string "Oh? In deinem PC ist kein Platz,\n"
+	.string "schnauf-schnauf?\p"
+	.string "Ich bewahre es auf, komm später wieder,\n"
+	.string "schnauf-schnauf.$"
+
+Route113_GlassWorkshop_Text_NotEnoughAshNeedX_DE:
+	.string "Hmmm… Das ist nicht genug Asche,\n"
+	.string "schnauf-schnauf. Daraus kann ich kein\l"
+	.string "Glas machen, schnauf-schnauf.\p"
+	.string "Mal sehen… Du musst noch {STR_VAR_1}\n"
+	.string "Schritte laufen, damit ich dir eine\l"
+	.string "BLAUE FLÖTE machen kann,\l"
+	.string "schnauf-schnauf.$"
+
+Route113_GlassWorkshop_Text_NotEnoughAshToMakeItem_DE:
+	.string "{STR_VAR_1}, schnauf-schnauf?\p"
+	.string "Dafür ist hier aber nicht genug Asche,\n"
+	.string "schnauf-schnauf.\p"
+	.string "Mal sehen… Du musst noch {STR_VAR_2}\n"
+	.string "Schritte durch Vulkanasche laufen,\l"
+	.string "damit ich dir das Item machen kann,\l"
+	.string "schnauf-schnauf.\p"
+	.string "Was soll ich dir stattdessen machen,\n"
+	.string "schnauf-schnauf?$"
+
+Route113_GlassWorkshop_Text_WhichGlassItemWoudYouLike_DE:
+	.string "Oh! Du hast viel Asche,\n"
+	.string "schnauf-schnauf!\p"
+	.string "Ich mache dir ein Glas-Item,\n"
+	.string "schnauf-schnauf! Welches möchtest du,\l"
+	.string "schnauf-schnauf?$"
+
+Route113_GlassWorkshop_Text_WhichWouldYouLike_DE:
+	.string "Welches möchtest du, schnauf-schnauf?$"
+
+Route113_Text_AshCanBeFashionedIntoGlass_DE:
+	.string "Wahahaha! Die heutige Technik ist\n"
+	.string "etwas Wunderbares!\p"
+	.string "Nimm diese Vulkanasche hier. Daraus\n"
+	.string "kann man Glas machen.$"
+
+Route113_Text_FunWalkingThroughAsh_DE:
+	.string "Es macht Spaß, durch die Vulkanasche\n"
+	.string "auf Boden und Gras zu laufen.\p"
+	.string "Man sieht, wo man gegangen ist. Echt\n"
+	.string "toll!$"
+
+Route113_Text_GlassWorkshopSign_DE:
+	.string "GLASWERKSTATT\n"
+	.string "“Aus Vulkanasche werden Glas-Items”$"
+
+Route113_Text_RouteSign111_DE:
+	.string "ROUTE 113\n"
+	.string "{RIGHT_ARROW} ROUTE 111$"
+
+Route113_Text_RouteSignFallarbor_DE:
+	.string "ROUTE 113\n"
+	.string "{LEFT_ARROW} LAUBWECHSELFELD$"
+
+Route113_Text_TrainerTipsRegisterKeyItems_DE:
+	.string "TIPPS FÜR TRAINER\p"
+	.string "Du kannst eines der BASIS-ITEMS in\n"
+	.string "deinem BEUTEL auf SELECT legen.\p"
+	.string "Drücke einfach SELECT, um das Item\n"
+	.string "bequem zu benutzen.$"
+
+Route114_FossilManiacsHouse_Text_CrammedWithBooks_DE:
+	.string "DER AUFBAU VON GESTEINSSCHICHTEN…\n"
+	.string "WIE REGEN DAS LAND FORMT… STEINE, ERDE\l"
+	.string "UND FELS…\p"
+	.string "Das Regal ist vollgestopft mit Büchern.$"
+
+Route114_FossilManiacsHouse_Text_DigReturnsYouToEntrance_DE:
+	.string "Setzt ein POKéMON in einer Höhle\n"
+	.string "SCHAUFLER ein, kehrst du zum Eingang\l"
+	.string "zurück…$"
+
+Route114_FossilManiacsHouse_Text_HaveThisToDigLikeMyBrother_DE:
+	.string "Mein großer Bruder ist der\n"
+	.string "FOSSILIENFAN… Er ist ein netter Kerl,\l"
+	.string "der FOSSILIEN liebt…\p"
+	.string "Er gräbt auch gern Löcher… Dieses Loch\n"
+	.string "hat er ganz allein gegraben…\p"
+	.string "Du kannst das hier haben, dann kannst\n"
+	.string "du mit SCHAUFLER Löcher graben wie mein\l"
+	.string "großer Bruder…$"
+
+Route114_FossilManiacsHouse_Text_RocksFillDisplayCase_DE:
+	.string "In der Vitrine liegen seltsam geformte\n"
+	.string "Steine…$"
+
+Route114_FossilManiacsTunnel_Text_DevonCorpRevivingFossils_DE:
+	.string "Du hast ein FOSSIL gefunden, oder? Wie\n"
+	.string "schön… Wie traumhaft…\p"
+	.string "Was machst du mit dem FOSSIL?\p"
+	.string "Ich habe gehört, DEVON forscht daran,\n"
+	.string "POKéMON aus FOSSILIEN\l"
+	.string "wiederzubeleben…\p"
+	.string "Ich liebe meine FOSSILIEN, so etwas\n"
+	.string "würde ich nie tun…$"
+
+Route114_FossilManiacsTunnel_Text_FossilsAreWonderful_DE:
+	.string "FOSSILIEN sind so… wundervoll… So\n"
+	.string "traumhaft…$"
+
+Route114_FossilManiacsTunnel_Text_LookInDesertForFossils_DE:
+	.string "Ich bin der FOSSILIENFAN… Ein netter\n"
+	.string "Kerl, der FOSSILIEN liebt…\p"
+	.string "Willst du ein FOSSIL?\p"
+	.string "Aber die FOSSILIEN hier in der Gegend\n"
+	.string "gehören alle mir… Keins für dich…\p"
+	.string "Wenn du ohne FOSSIL nicht leben\n"
+	.string "kannst, such in einer Wüste, wo Felsen\l"
+	.string "und Sand FOSSILIEN verbergen könnten…$"
+
+Route114_FossilManiacsTunnel_Text_NotSafeThatWay_DE:
+	.string "Oh… Da entlang ist es nicht sicher…\p"
+	.string "Ich habe gegraben, weißt du… Und dann\n"
+	.string "ist die ganze Wand eingestürzt…\p"
+	.string "Ich glaube, darunter ist jetzt eine\n"
+	.string "riesige Höhle…\p"
+	.string "Aber ich habe sie in Ruhe gelassen, weil\n"
+	.string "es dort wohl keine FOSSILIEN gibt…$"
+
+Route114_LanettesHouse_Text_ClosedTheNotebook_DE:
+	.string "{PLAYER} klappt das Notizbuch zu.$"
+
+Route114_LanettesHouse_Text_EmailFromBill_DE:
+	.string "Auf dem PC ist eine E-Mail.\p"
+	.string "“… … … … … … …\p"
+	.string "“Dein Lagerungssystem ist praktischer\n"
+	.string "als meins.\p"
+	.string "“Es hat viele benutzerfreundliche\n"
+	.string "Funktionen, die es unterhaltsam und\l"
+	.string "nützlich machen.\p"
+	.string "“Ich bin stolz, dass ich an seiner\n"
+	.string "Entwicklung beteiligt war.\p"
+	.string "“Ich hoffe, du forschst weiter an\n"
+	.string "Lagerungssystemen.\p"
+	.string "“Von BILL … … … … … … … …”$"
+
+Route114_LanettesHouse_Text_EverythingClutteredKeepThis_DE:
+	.string "LANETTE: Oh! {PLAYER}!\p"
+	.string "Entschuldige die Unordnung… Wenn ich in\n"
+	.string "meine Forschung vertieft bin, sieht es\l"
+	.string "hier so aus…\p"
+	.string "Wie peinlich… Bitte behalte das für\n"
+	.string "dich, im Tausch hierfür.$"
+
+Route114_LanettesHouse_Text_OrganizeYourBoxes_DE:
+	.string "Darf ich dir einen Rat zu meinem\n"
+	.string "POKéMON-Lagerungssystem geben?\p"
+	.string "Ordne deine BOXEN so, dass du erkennst,\n"
+	.string "welche POKéMON darin sind.$"
+
+Route114_LanettesHouse_Text_ResearchNotesPage1_DE:
+	.string "LANETTES Forschungsnotizen. Hier geht\n"
+	.string "es um BOXEN.\p"
+	.string "BOXEN für je 30 POKéMON entwerfen.\p"
+	.string "Jeder TRAINER soll 420 POKéMON im\n"
+	.string "PC-System lagern können.\p"
+	.string "Weiterlesen?$"
+
+Route114_LanettesHouse_Text_ResearchNotesPage2_DE:
+	.string "Ein Markierungssystem soll das Ordnen\n"
+	.string "der POKéMON erleichtern.\p"
+	.string "Name und Hintergrund jeder BOX sollen\n"
+	.string "änderbar sein, damit sich die\l"
+	.string "gelagerten POKéMON wohlfühlen.\p"
+	.string "Weiterlesen?$"
+
+Route114_LanettesHouse_Text_ResearchNotesPage3_DE:
+	.string "Ein gelagertes POKéMON soll in die\n"
+	.string "zuletzt angesehene BOX geschickt\l"
+	.string "werden.\p"
+	.string "Ist diese BOX voll, kommt das POKéMON in\n"
+	.string "die nächste BOX.\p"
+	.string "Anders gesagt: Eine angesehene BOX\n"
+	.string "wird automatisch zur BOX, in die\l"
+	.string "POKéMON geschickt werden.$"
+
+Route114_Text_AllMyMonDoesIsRoarTakeThis_DE:
+	.string "Mein POKéMON macht nichts als BRÜLLER…\n"
+	.string "Niemand traut sich in meine Nähe…\p"
+	.string "Seufz… Nimm mir bitte diese TM ab…$"
+
+Route114_Text_ExplainRoar_DE:
+	.string "TM05 enthält BRÜLLER. Mit BRÜLLER\n"
+	.string "ergreifen POKéMON die Flucht.$"
+
+Route114_Text_FossilManiacsHouseSign_DE:
+	.string "HAUS DES FOSSILIENFANS\n"
+	.string "“Fossilien werden dankbar\l"
+	.string "angenommen!”$"
+
+Route114_Text_LanettesHouse_DE:
+	.string "LANETTES HAUS$"
+
+Route114_Text_MeteorFallsSign_DE:
+	.string "METEORFÄLLE\n"
+	.string "HIER ENTLANG NACH METAROST CITY$"
+
+Route114_Text_Poochyena_DE:
+	.string "Wau! Wauwau!$"
+
 Route116_Text_BagIsJamPacked_DE:
 	.string "Dein BEUTEL ist randvoll. Ich kann dir\n"
 	.string "diesen WIEDERBALL nicht geben.$"
@@ -6024,6 +8816,444 @@ Route117_Text_RouteSignMauville_DE:
 Route117_Text_RouteSignVerdanturf_DE:
 	.string "ROUTE 117\n"
 	.string "{LEFT_ARROW} WIESENFLUR$"
+
+Route118_Text_CanCrossRiversWithSurf_DE:
+	.string "Auch ohne Boot kannst du Flüsse und\n"
+	.string "das Meer überqueren, wenn du ein\l"
+	.string "POKéMON hast, das SURFER beherrscht.\p"
+	.string "Auf POKéMON ist so viel Verlass!$"
+
+Route118_Text_DontYouLikeToFish_DE:
+	.string "Angelst du nicht gern?$"
+
+Route118_Text_IdenticalMindsTakeThis_DE:
+	.string "Hmm! Wir denken genau gleich!\p"
+	.string "Hmm! Nimm diese PROFIANGEL!$"
+
+Route118_Text_RouteSign119_DE:
+	.string "ROUTE 118\n"
+	.string "{UP_ARROW} ROUTE 119$"
+
+Route118_Text_RouteSignMauville_DE:
+	.string "ROUTE 118\n"
+	.string "{LEFT_ARROW} MALVENFROH CITY$"
+
+Route118_Text_StevenQuestions_DE:
+	.string "TROY: Hallo, {PLAYER}!\p"
+	.string "Ich bin es, TROY! Wir haben uns in der\n"
+	.string "Höhle bei FAUSTAUHAVEN getroffen.\p"
+	.string "Hast du seit unserem letzten Treffen\n"
+	.string "viele Arten von POKéMON kennengelernt?\p"
+	.string "In unserer weiten Welt gibt es viele,\n"
+	.string "viele Arten von POKéMON.\p"
+	.string "Wenn du nur deine Lieblinge aufziehen\n"
+	.string "willst, ist das in Ordnung.\p"
+	.string "Vielleicht macht es dir aber mehr Spaß,\n"
+	.string "alle möglichen POKéMON aufzuziehen.\p"
+	.string "Was meinst du als POKéMON-TRAINER?\p"
+	.string "Natürlich geht mich das nichts an.\p"
+	.string "Es wäre schön, wenn wir uns irgendwo\n"
+	.string "wiedersehen.$"
+
+Route118_Text_TryCatchingMonWithGoodRod_DE:
+	.string "Versuch, mit deiner PROFIANGEL alle\n"
+	.string "möglichen POKéMON zu fangen.$"
+
+Route118_Text_TryYourLuckFishing_DE:
+	.string "Wo immer Wasser ist, versuch dein Glück\n"
+	.string "beim Angeln.$"
+
+Route118_Text_YouAgreeGoodRodIsGood_DE:
+	.string "Hmm! Eine PROFIANGEL ist wirklich gut!\p"
+	.string "Findest du nicht auch?$"
+
+Route119_House_Text_RumorAboutCaveOfOrigin_DE:
+	.string "Ich habe von einer Höhle namens\n"
+	.string "URZEITHÖHLE gehört.\p"
+	.string "Man munkelt, dass dort die Geister von\n"
+	.string "POKéMON wiederbelebt werden. Kann so\l"
+	.string "etwas wirklich passieren?$"
+
+Route119_House_Text_Wingull_DE:
+	.string "WINGULL: Pihyoh!$"
+
+Route119_Text_BrendanDefeat_DE:
+	.string "Hmm… Du bist verdammt gut geworden.$"
+
+Route119_Text_BrendanExplainFly_DE:
+	.string "BRIX: Mit FLIEGEN bringt dich dein\n"
+	.string "POKéMON sofort in jede Stadt, in der du\l"
+	.string "schon warst.\p"
+	.string "Aber dafür brauchst du den ORDEN der\n"
+	.string "ARENA von BAUMHAUSEN CITY.\p"
+	.string "Jedenfalls muss ich weiter.$"
+
+Route119_Text_BrendanIllGiveYouThis_DE:
+	.string "BRIX: Ich würde sagen, du bist gut\n"
+	.string "genug, um überall nach POKéMON zu\l"
+	.string "suchen.\p"
+	.string "Hier, ich gebe dir das. Probier es aus.$"
+
+Route119_Text_BrendanIntro_DE:
+	.string "BRIX: {PLAYER}! Hier suchst du also nach\n"
+	.string "POKéMON?\p"
+	.string "Mal sehen, wie gut du geworden bist. Ich\n"
+	.string "teste dich!\p"
+	.string "Los! Das ist ein Kampf, also kämpf!$"
+
+Route119_Text_CanYourMonMakeSecretBase_DE:
+	.string "Kann dein POKéMON GEHEIMPOWER an\n"
+	.string "einem großen Grasbüschel einsetzen und\l"
+	.string "eine GEHEIMBASIS bauen?$"
+
+Route119_Text_DontGoNearWeatherInstitute_DE:
+	.string "Wache schieben ist überraschend\n"
+	.string "langweilig.\p"
+	.string "Hey, du! Geh bitte nicht in die Nähe des\n"
+	.string "WETTERINSTITUTS.$"
+
+Route119_Text_MayDefeat_DE:
+	.string "Achah! {PLAYER}, du bist stark!\p"
+	.string "Ich hatte schon Sorge, dass du beim\n"
+	.string "Training Probleme hast.$"
+
+Route119_Text_MayExplainFly_DE:
+	.string "MAIKE: Mit FLIEGEN bringt dich dein\n"
+	.string "POKéMON sofort in jede Stadt, in der du\l"
+	.string "schon warst.\p"
+	.string "Aber um FLIEGEN einzusetzen, brauchst\n"
+	.string "du den ORDEN der ARENA von BAUMHAUSEN\l"
+	.string "CITY. Das ist wichtig, vergiss es nicht.\p"
+	.string "Flieg doch mal zur Abwechslung nach\n"
+	.string "Hause nach WURZELHEIM.\p"
+	.string "Deine Mama macht sich bestimmt Sorgen\n"
+	.string "um dich, {PLAYER}.\p"
+	.string "Na dann, bis zum nächsten Mal!$"
+
+Route119_Text_MayIntro_DE:
+	.string "MAIKE: {PLAYER}! Wo warst du? Ich habe\n"
+	.string "dich gesucht!\p"
+	.string "Wie viel stärker bist du geworden? Ich\n"
+	.string "prüfe das mal!\p"
+	.string "Sind deine POKéMON bereit? Natürlich\n"
+	.string "sind sie das! Los!$"
+
+Route119_Text_MayPresentForYou_DE:
+	.string "MAIKE: Aber ich musste mir gar keine\n"
+	.string "Sorgen machen! Weiter so!\p"
+	.string "Und hier! Ich habe ein Geschenk für\n"
+	.string "dich.$"
+
+Route119_Text_RouteSignFortree_DE:
+	.string "ROUTE 119\n"
+	.string "{RIGHT_ARROW} BAUMHAUSEN CITY$"
+
+Route119_Text_ScottWayToGoBeSeeingYou_DE:
+	.string "SCOTT: Hahahah! Gut gemacht, {PLAYER}!\p"
+	.string "Ich bin gerade an einem TRAINER auf\n"
+	.string "einem RAD vorbeigekommen.\p"
+	.string "Den hast du doch eben besiegt, oder?\n"
+	.string "Das war ziemlich offensichtlich.\p"
+	.string "Das Kind sah richtig sauer aus, ganz rot\n"
+	.string "vor Wut.\p"
+	.string "Wir laufen uns echt oft über den Weg.\n"
+	.string "Geht es als Nächstes zur ARENA von\l"
+	.string "BAUMHAUSEN CITY?\p"
+	.string "Ich erwarte, dass du dich dort gut\n"
+	.string "schlägst. Bis bald!$"
+
+Route119_Text_ScottYouWonAtFortreeGym_DE:
+	.string "… … … … … … … … … … … Piep!\p"
+	.string "SCOTT: Hallo, {PLAYER}, ich bin’s!\p"
+	.string "Wie gedacht, du hast in der ARENA von\n"
+	.string "BAUMHAUSEN CITY gewonnen.\p"
+	.string "Deine Stärke… Vielleicht bist du\n"
+	.string "wirklich der TRAINER, den ich gesucht\l"
+	.string "habe.\p"
+	.string "Denk dran, ich bin dein Fan. Ich feuere\n"
+	.string "dich vom Rand aus an. Mach weiter so!\p"
+	.string "… … … … … … … … … … … Klick!$"
+
+Route119_Text_StayAwayFromWeatherInstitute_DE:
+	.string "Wir stehen hier Wache.\p"
+	.string "Hey, du! Halt dich vom WETTERINSTITUT\n"
+	.string "fern. Dort ist es nicht sicher.$"
+
+Route119_Text_TallGrassSnaresBikeTires_DE:
+	.string "Tss… Keine Chance…\p"
+	.string "Das hohe Gras verfängt sich in den\n"
+	.string "Reifen. Hier kann man nicht Rad fahren.$"
+
+Route119_Text_ThoughtFlyByCatchingBirdMons_DE:
+	.string "Ich dachte, man fliegt, indem man einen\n"
+	.string "ganzen Schwarm VOGEL-POKéMON fängt\l"
+	.string "und sich irgendwie an ihnen festhält.\p"
+	.string "Aber es gibt eine VM-Attacke namens\n"
+	.string "FLIEGEN!\p"
+	.string "Hätte ich das nur früher gewusst…$"
+
+Route119_Text_TrainerTipsDecoration_DE:
+	.string "TIPPS FÜR TRAINER\p"
+	.string "In einer GEHEIMBASIS kannst du bis zu\n"
+	.string "sechzehn Dekorationen und Möbel\l"
+	.string "aufstellen.\p"
+	.string "Wähle deine Lieblingsstücke und\n"
+	.string "gestalte deine ganz eigene\l"
+	.string "GEHEIMBASIS genau so, wie du willst.$"
+
+Route119_Text_WeatherInstitute_DE:
+	.string "WETTERINSTITUT$"
+
+Route119_WeatherInstitute_1F_Text_EveryoneWentUpstairs_DE:
+	.string "Während ich geschlafen habe, sind alle\n"
+	.string "nach oben gegangen!$"
+
+Route119_WeatherInstitute_1F_Text_Grunt1Defeat_DE:
+	.string "Verflixt… Von einem Kind erledigt…$"
+
+Route119_WeatherInstitute_1F_Text_Grunt1Intro_DE:
+	.string "Der BOSS interessiert sich für die\n"
+	.string "Forschung hier, deshalb hat er uns\l"
+	.string "geschickt.\p"
+	.string "Hör auf, dich einzumischen!$"
+
+Route119_WeatherInstitute_1F_Text_Grunt1PostBattle_DE:
+	.string "Unser BOSS weiß alles.\p"
+	.string "Aber ich bin nur ein RÜPEL. Was weiß ich\n"
+	.string "schon, was er denkt?$"
+
+Route119_WeatherInstitute_1F_Text_Grunt4Defeat_DE:
+	.string "Hä? Ich habe verloren?!$"
+
+Route119_WeatherInstitute_1F_Text_Grunt4Intro_DE:
+	.string "Hä? Was macht denn ein Kind hier?$"
+
+Route119_WeatherInstitute_1F_Text_Grunt4PostBattle_DE:
+	.string "Oh nein… Ich bekomme was zu hören, weil\n"
+	.string "ich gegen ein Kind verloren habe…\p"
+	.string "Ich sollte mich einfach ins Bett legen\n"
+	.string "und ein Nickerchen machen…$"
+
+Route119_WeatherInstitute_1F_Text_NoticingAbnormalWeather_DE:
+	.string "Im 2. Stock des INSTITUTS erforschen\n"
+	.string "wir das Wetter über HOENN.\p"
+	.string "In letzter Zeit beobachten wir\n"
+	.string "vereinzelte, kurze Dürren und\l"
+	.string "Starkregen…$"
+
+Route119_WeatherInstitute_1F_Text_ProfStudyingRain_DE:
+	.string "Der PROFESSOR liebt Regen. Das ist eine\n"
+	.string "Tatsache.\p"
+	.string "Aber wenn es dauernd regnet, haben die\n"
+	.string "Menschen Probleme. Das ist auch eine\l"
+	.string "Tatsache.\p"
+	.string "Deshalb erforscht der PROFESSOR, wie\n"
+	.string "man den Regen sinnvoll nutzen kann.$"
+
+Route119_WeatherInstitute_1F_Text_TakeRestInBed_DE:
+	.string "Da ist ein Bett… Ruhen wir uns aus.$"
+
+Route119_WeatherInstitute_1F_Text_WhatWereAquasUpTo_DE:
+	.string "Hallo! Du hast uns gerettet!\p"
+	.string "Was ich nicht verstehe: Was hatte TEAM\n"
+	.string "AQUA hier bloß vor?$"
+
+Route119_WeatherInstitute_1F_Text_WowYoureStrong_DE:
+	.string "Wow, du bist richtig stark!\p"
+	.string "Ich wünschte, ich wäre so ein\n"
+	.string "POKéMON-TRAINER wie du!$"
+
+Route119_WeatherInstitute_2F_Text_ChangingWeatherRidiculous_DE:
+	.string "Ich erforsche seit vielen Jahren den\n"
+	.string "Regen, aber es ist lächerlich zu\l"
+	.string "glauben, Menschen könnten das Wetter\l"
+	.string "frei verändern.$"
+
+Route119_WeatherInstitute_2F_Text_GroudonWeather_DE:
+	.string "Ich beobachte das Wetter über HOENN.\p"
+	.string "Zurzeit wird in {STR_VAR_1} eine Dürre\n"
+	.string "gemeldet.\p"
+	.string "Könnte das heißen, dass irgendwo bei\n"
+	.string "{STR_VAR_1}…$"
+
+Route119_WeatherInstitute_2F_Text_Grunt2Defeat_DE:
+	.string "Unser Plan wird von einem Kind\n"
+	.string "vereitelt?$"
+
+Route119_WeatherInstitute_2F_Text_Grunt2Intro_DE:
+	.string "Das INSTITUT hat eine Art POKéMON\n"
+	.string "geschaffen, das etwas mit dem Wetter\l"
+	.string "zu tun hat. Wir sind hier, um sie zu\l"
+	.string "holen!$"
+
+Route119_WeatherInstitute_2F_Text_Grunt2PostBattle_DE:
+	.string "Wenn das POKéMON von hier das Wetter\n"
+	.string "frei steuern kann, dann braucht TEAM\l"
+	.string "AQUA es unbedingt!$"
+
+Route119_WeatherInstitute_2F_Text_Grunt3Defeat_DE:
+	.string "Erwischt!$"
+
+Route119_WeatherInstitute_2F_Text_Grunt3Intro_DE:
+	.string "Wir sind TEAM AQUA! Wo es etwas\n"
+	.string "Seltenes gibt, tauchen wir auf!$"
+
+Route119_WeatherInstitute_2F_Text_Grunt3PostBattle_DE:
+	.string "Du hast keine Ahnung, worauf TEAM AQUA\n"
+	.string "hinarbeitet! Halt dich da raus!$"
+
+Route119_WeatherInstitute_2F_Text_Grunt5Defeat_DE:
+	.string "Oh, sieh dir nur meine POKéMON an!$"
+
+Route119_WeatherInstitute_2F_Text_Grunt5Intro_DE:
+	.string "Sag bloß, du suchst auch dieses\n"
+	.string "Wetter-POKéMON?\p"
+	.string "Kommt nicht in Frage! Wir waren zuerst\n"
+	.string "hier!$"
+
+Route119_WeatherInstitute_2F_Text_Grunt5PostBattle_DE:
+	.string "Pff, na und? Was wir wollen…\p"
+	.string "Was wir wirklich wollen, ist nicht hier…\n"
+	.string "Ihihihihi…$"
+
+Route119_WeatherInstitute_2F_Text_KyogreWeather_DE:
+	.string "Ich beobachte das Wetter über HOENN.\p"
+	.string "Zurzeit wird über {STR_VAR_1}\n"
+	.string "Starkregen gemeldet.\p"
+	.string "Könnte das heißen, dass irgendwo bei\n"
+	.string "{STR_VAR_1}…$"
+
+Route119_WeatherInstitute_2F_Text_NoAbnormalWeather_DE:
+	.string "Es wird kein ungewöhnliches Wetter mehr\n"
+	.string "gemeldet.\p"
+	.string "Der gelegentliche Regen ist eigentlich\n"
+	.string "ein Segen.$"
+
+Route119_WeatherInstitute_2F_Text_NoRoomForPokemon_DE:
+	.string "Hm? Für dieses POKéMON scheinst du\n"
+	.string "keinen Platz zu haben.$"
+
+Route119_WeatherInstitute_2F_Text_PlayerReceivedCastform_DE:
+	.string "{PLAYER} erhält FORMEO!$"
+
+Route119_WeatherInstitute_2F_Text_PokemonChangesWithWeather_DE:
+	.string "Dieses POKéMON verändert seine Gestalt\n"
+	.string "je nach Wetter.\p"
+	.string "Im INSTITUT gibt es viele davon, nimm es\n"
+	.string "ruhig.$"
+
+Route119_WeatherInstitute_2F_Text_ShellyDefeat_DE:
+	.string "Ahahahaha! Du bist widerlich stark!$"
+
+Route119_WeatherInstitute_2F_Text_ShellyIntro_DE:
+	.string "Ahahahaha!\p"
+	.string "Du willst dich in die Angelegenheiten\n"
+	.string "von TEAM AQUA einmischen?\p"
+	.string "Entweder bist du völlig furchtlos,\n"
+	.string "einfach ahnungslos oder beides!\p"
+	.string "Du bist so süß, dass es widerlich ist!\n"
+	.string "Ich mache dich fertig, Kleines!$"
+
+Route119_WeatherInstitute_2F_Text_ShellyPostBattle_DE:
+	.string "Es ist schon schlimm genug, dass TEAM\n"
+	.string "MAGMA herumstolpert, aber jetzt auch\l"
+	.string "noch du!\p"
+	.string "Warum schnüffelst du überhaupt in\n"
+	.string "unseren Angelegenheiten herum?$"
+
+Route119_WeatherInstitute_2F_Text_TeamMagmaJustPassedBy_DE:
+	.string "Wir haben ein Problem!\p"
+	.string "Eine Horde von TEAM MAGMA ist gerade am\n"
+	.string "WETTERINSTITUT vorbeigezogen.\p"
+	.string "Sie scheinen zum PYROBERG unterwegs zu\n"
+	.string "sein!$"
+
+Route119_WeatherInstitute_2F_Text_ThanksPleaseTakePokemon_DE:
+	.string "Danke! Dank dir sind wir in Sicherheit!\p"
+	.string "Es ist vielleicht eine seltsame Art, sich\n"
+	.string "zu bedanken, aber nimm dieses POKéMON.$"
+
+Route119_WeatherInstitute_2F_Text_WeHaveToHurryToMtPyre_DE:
+	.string "Was?!\p"
+	.string "Wir dürfen hier keine Zeit mehr\n"
+	.string "verlieren! Wir müssen auch zum\l"
+	.string "PYROBERG!\p"
+	.string "Ahahahaha! TEAM MAGMA, wartet nur!$"
+
+Route120_Text_RouteSign121_DE:
+	.string "{RIGHT_ARROW} ROUTE 121\n"
+	.string "{LEFT_ARROW} ROUTE 120$"
+
+Route120_Text_RouteSignFortree_DE:
+	.string "ROUTE 120\n"
+	.string "{LEFT_ARROW} BAUMHAUSEN CITY$"
+
+Route120_Text_StevenGiveDevonScope_DE:
+	.string "TROY: Verstehe… Dein Kampfstil ist\n"
+	.string "faszinierend.\p"
+	.string "Deine POKéMON sind offensichtlich\n"
+	.string "gewachsen, seit wir uns in\l"
+	.string "FAUSTAUHAVEN kennengelernt haben.\p"
+	.string "Ich möchte, dass du dieses DEVON-SCOPE\n"
+	.string "bekommst.\p"
+	.string "Wer weiß, vielleicht gibt es noch andere\n"
+	.string "versteckte POKéMON.$"
+
+Route120_Text_StevenGoodbye_DE:
+	.string "TROY: {PLAYER}.\p"
+	.string "Ich sehe gern POKéMON und TRAINER, die\n"
+	.string "gemeinsam nach Höherem streben.\p"
+	.string "Ich finde, du machst das großartig.\p"
+	.string "Na dann, bis irgendwann.$"
+
+Route120_Text_StevenGreeting_DE:
+	.string "TROY: Hm? {PLAYER}, hallo. Lange nicht\n"
+	.string "gesehen.\p"
+	.string "Hier ist etwas, das du nicht sehen\n"
+	.string "kannst, oder?\p"
+	.string "Wenn ich nun dieses Gerät auf das\n"
+	.string "unsichtbare Hindernis anwende…\p"
+	.string "Nein, nein. Statt es zu beschreiben,\n"
+	.string "zeige ich es dir lieber. Das macht mehr\l"
+	.string "Spaß.\p"
+	.string "{PLAYER}, sind deine POKéMON bereit für\n"
+	.string "einen Kampf?$"
+
+Route120_Text_StevenIllWaitHere_DE:
+	.string "TROY: Nein?\p"
+	.string "Ich warte hier, damit du dich\n"
+	.string "vorbereiten kannst.$"
+
+Route120_Text_StevenReadyForBattle_DE:
+	.string "TROY: {PLAYER}, sind deine POKéMON\n"
+	.string "bereit für einen Kampf?$"
+
+Route120_Text_StevenShowMeYourPower_DE:
+	.string "TROY: {PLAYER}, zeig mir deine wahre\n"
+	.string "Stärke als TRAINER!$"
+
+Route120_Text_StevenUsedDevonScope_DE:
+	.string "TROY benutzt das DEVON-SCOPE.\p"
+	.string "Ein unsichtbares POKéMON wird\n"
+	.string "vollständig sichtbar!\p"
+	.string "Das erschrockene POKéMON greift an!$"
+
+Route121_Text_AheadLoomsMtPyre_DE:
+	.string "Vor uns ragt der PYROBERG auf…\p"
+	.string "Ein natürliches Denkmal für die Geister\n"
+	.string "verstorbener POKéMON…$"
+
+Route121_Text_MtPyrePierSign_DE:
+	.string "PYROBERG-ANLEGESTELLE\p"
+	.string "…Das Schild ist alt und verwittert. Die\n"
+	.string "Worte sind kaum lesbar…$"
+
+Route121_Text_OkayMoveOutToMtPyre_DE:
+	.string "Okay! Wir rücken zum PYROBERG aus!$"
+
+Route121_Text_SafariZoneSign_DE:
+	.string "“Voller seltener POKéMON!”\n"
+	.string "SAFARI-ZONE$"
 
 RustboroCity_CuttersHouse_Text_DadHelpedClearLandOfTrees_DE:
 	.string "Als METAROST CITY erweitert wurde, hat\n"
@@ -7518,7 +10748,7 @@ SlateportCity_Harbor_Text_ThisWillHelpResearch_DE:
 
 SlateportCity_Harbor_Text_TradeForDeepSeaScale_DE:
 	.string "KAPT. BRIGG: Du tauschst ihn also gegen\n"
-	.string "meine ABYSSPLATTE?$"
+	.string "meine ABYSSSCHUPPE?$"
 
 SlateportCity_Harbor_Text_TradeForDeepSeaTooth_DE:
 	.string "KAPT. BRIGG: Du tauschst ihn also gegen\n"
@@ -7543,7 +10773,7 @@ SlateportCity_Harbor_Text_WouldYouTradeScanner_DE:
 	.string "{PLAYER}, würdest du deinen SCANNER\n"
 	.string "gegen etwas tauschen?\p"
 	.string "Zum Beispiel gegen meinen ABYSSZAHN\n"
-	.string "oder meine ABYSSPLATTE?$"
+	.string "oder meine ABYSSSCHUPPE?$"
 
 SlateportCity_Harbor_Text_YouMustHaveTicket_DE:
 	.string "{PLAYER} hat kein TICKET…\p"
@@ -8767,7 +11997,7 @@ VerdanturfTown_Mart_Text_NoStrategyGuidesForBattleTent_DE:
 	.string "eigenen Verstand verlassen…$"
 
 VerdanturfTown_Mart_Text_XSpecialIsCrucial_DE:
-	.string "In jedem POKéMON-Kampf ist X-SPEZIAL\n"
+	.string "In jedem POKéMON-Kampf ist X-SP.-ANG.\n"
 	.string "entscheidend.\p"
 	.string "Es verstärkt manche Attacken, wenn\n"
 	.string "auch nur für einen Kampf.$"
