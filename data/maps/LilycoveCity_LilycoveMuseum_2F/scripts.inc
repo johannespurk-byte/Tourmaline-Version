@@ -219,11 +219,11 @@ LilycoveCity_LilycoveMuseum_2F_EventScript_ShowToughPainting::
 	end
 
 LilycoveCity_LilycoveMuseum_2F_Text_ThisIsExhibitHall:
-	tm_de 519
+	tm_de 613
 	.string "This is our special exhibit hall.$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_ExplainExhibitHall:
-	tm_de 503
+	tm_de 597
 	.string "As you can plainly see, there is not\n"
 	.string "a single painting on exhibit.\p"
 	.string "Here, I don't wish to exhibit works of\n"
@@ -240,7 +240,7 @@ LilycoveCity_LilycoveMuseum_2F_Text_ExplainExhibitHall:
 	.string "forth into glorious life!$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_PleaseObtainPaintingsForExhibit:
-	tm_de 516
+	tm_de 610
 	.string "I beg your pardon. I didn't intend\n"
 	.string "to monopolize the conversation.\p"
 	.string "Now, as you are young, and yet\n"
@@ -253,13 +253,13 @@ LilycoveCity_LilycoveMuseum_2F_Text_PleaseObtainPaintingsForExhibit:
 	.string "it here?$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_WishToFillExhibit:
-	tm_de 521
+	tm_de 615
 	.string "I wish to fill this exhibit hall with\n"
 	.string "modern and vibrant paintings of\l"
 	.string "POKéMON.$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_ThanksAddedNewPainting:
-	tm_de 517
+	tm_de 611
 	.string "Thanks to you, we've added a new\n"
 	.string "painting to our collection!\p"
 	.string "I've heard it depicts your POKéMON.\n"
@@ -267,12 +267,12 @@ LilycoveCity_LilycoveMuseum_2F_Text_ThanksAddedNewPainting:
 	.string "Thank you so very, very much!$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_ItsYouPlayer:
-	tm_de 511
+	tm_de 605
 	.string "Ah! It's you!\n"
 	.string "{PLAYER}!$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_PaintingsAttractedMoreGuests:
-	tm_de 515
+	tm_de 609
 	.string "Isn't this marvelous?\n"
 	.string "This collection of paintings!\p"
 	.string "Each one of them flawless!\n"
@@ -283,16 +283,16 @@ LilycoveCity_LilycoveMuseum_2F_Text_PaintingsAttractedMoreGuests:
 	.string "This is my dream come true!$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_TokenOfGratitude:
-	tm_de 520
+	tm_de 614
 	.string "This is merely a token of my gratitude.$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_KeepThisForYou:
-	tm_de 512
+	tm_de 606
 	.string "I will keep this for you until we\n"
 	.string "meet again.$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_HonorToHaveYouVisit:
-	tm_de 504
+	tm_de 598
 	.string "Ah, so good to see you, {PLAYER}!\p"
 	.string "It's an honor to have you visit us\n"
 	.string "on your busy journeys.\p"
@@ -300,50 +300,50 @@ LilycoveCity_LilycoveMuseum_2F_Text_HonorToHaveYouVisit:
 	.string "visit with us.$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_ItsPinkPictureFrame:
-	tm_de 508
+	tm_de 602
 	.string "It's a picture frame with pink-colored\n"
 	.string "adornments.$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_ItsYellowPictureFrame:
-	tm_de 510
+	tm_de 604
 	.string "It's a picture frame with\n"
 	.string "yellow-colored adornments.$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_ItsBluePictureFrame:
-	tm_de 505
+	tm_de 599
 	.string "It's a picture frame with\n"
 	.string "blue-colored adornments.$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_ItsRedPictureFrame:
-	tm_de 509
+	tm_de 603
 	.string "It's a picture frame with\n"
 	.string "red-colored adornments.$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_ItsGreenPictureFrame:
-	tm_de 506
+	tm_de 600
 	.string "It's a picture frame with\n"
 	.string "green-colored adornments.$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_ItsPaintingOfPokemon:
-	tm_de 507
+	tm_de 601
 	.string "It's a painting of POKéMON.$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_NewPaintingsSurprisedMe:
-	tm_de 514
+	tm_de 608
 	.string "I've been away awhile, so the new\n"
 	.string "paintings up here surprised me.\p"
 	.string "I wish someone would paint my POKéMON\n"
 	.string "this pretty.$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_NewPaintingsRatherAmusing:
-	tm_de 513
+	tm_de 607
 	.string "Well… So this is where they show\n"
 	.string "the topical POKéMON paintings.\p"
 	.string "I see, these new paintings are indeed\n"
 	.string "rather amusing.$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_ThesePaintingsOfYourPokemon:
-	tm_de 518
+	tm_de 612
 	.string "Wow, is that right?\n"
 	.string "These paintings are of your POKéMON.\p"
 	.string "Isn't that just the ultimate joy for\n"

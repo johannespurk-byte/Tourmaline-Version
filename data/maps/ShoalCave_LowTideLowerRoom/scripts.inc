@@ -47,6 +47,7 @@ ShoalCave_LowTideLowerRoom_EventScript_ReceivedFocusBand::
 	end
 
 ShoalCave_LowTideLowerRoom_Text_CanOvercomeColdWithFocus:
+	tm_de 2348
 	.string "The penetrating cold around these\n"
 	.string "parts is an impediment to training.\p"
 	.string "But with focus, one can overcome!\p"
@@ -54,5 +55,6 @@ ShoalCave_LowTideLowerRoom_Text_CanOvercomeColdWithFocus:
 	.string "withstand the cold!$"
 
 ShoalCave_LowTideLowerRoom_Text_EverythingStartsWithFocus:
+	tm_de 2349
 	.string "Everything starts with focus!$"
 

@@ -10,11 +10,11 @@ RustboroCity_Flat1_1F_EventScript_Woman::
 	end
 
 RustboroCity_Flat1_1F_Text_EveryPokemonHasAbility:
-	tm_de 1987
+	tm_de 2121
 	.string "Every POKéMON has a special ability\n"
 	.string "that it can use.$"
 
 RustboroCity_Flat1_1F_Text_PokemonStrange:
-	tm_de 1988
+	tm_de 2122
 	.string "POKéMON are such strange creatures.$"
 
