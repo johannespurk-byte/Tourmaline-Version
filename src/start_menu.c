@@ -46,6 +46,7 @@
 #include "window.h"
 #include "union_room.h"
 #include "dexnav.h"
+#include "tourmaline_start_menu.h"
 #include "wild_encounter.h"
 #include "constants/battle_frontier.h"
 #include "constants/rgb.h"
@@ -604,8 +605,25 @@ void Task_ShowStartMenu(u8 taskId)
     }
 }
 
+// Tourmaline: the full-screen start menu, where the normal menu would be shown
+static bool32 CanUseFullStartMenu(void)
+{
+    return !IsOverworldLinkActive()
+        && !InUnionRoom()
+        && !GetSafariZoneFlag()
+        && !InBattlePike()
+        && CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE
+        && !InMultiPartnerRoom();
+}
+
 void ShowStartMenu(void)
 {
+    if (CanUseFullStartMenu())
+    {
+        Tourmaline_OpenStartMenu();
+        return;
+    }
+    Tourmaline_ForgetStartMenu();
     if (!IsOverworldLinkActive())
     {
         FreezeObjectEvents();

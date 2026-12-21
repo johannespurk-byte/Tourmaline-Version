@@ -2555,7 +2555,10 @@ static void NewGameBirchSpeech_ClearWindow(u8 windowId)
     u8 winWidth = GetWindowAttribute(windowId, WINDOW_WIDTH);
     u8 winHeight = GetWindowAttribute(windowId, WINDOW_HEIGHT);
 
-    FillWindowPixelRect(windowId, bgColor, 0, 0, maxCharWidth * winWidth, maxCharHeight * winHeight);
+    // Tourmaline: clear the whole window; the font's letter size left the end of long lines standing
+    (void)maxCharWidth;
+    (void)maxCharHeight;
+    FillWindowPixelRect(windowId, bgColor, 0, 0, winWidth * 8, winHeight * 8);
     CopyWindowToVram(windowId, COPYWIN_GFX);
 }
 

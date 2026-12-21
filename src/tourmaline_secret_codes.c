@@ -15,6 +15,7 @@
 #include "tourmaline_secret_codes.h"
 #include "constants/characters.h"
 #include "constants/flags.h"
+#include "tourmaline_start_menu.h"
 #include "constants/items.h"
 #include "constants/species.h"
 
@@ -214,6 +215,8 @@ static bool32 GiveRewards(const struct SecretCode *code)
     return TRUE;
 }
 
+static EWRAM_DATA bool8 sFromField = FALSE; // typed in from the start menu during the game
+
 static void RedeemCode(void)
 {
     s32 id = FindCode(sCodeInput);
@@ -232,8 +235,9 @@ static void RedeemCode(void)
     }
 
     // the party and the objects of the map live outside the save blocks until the game is
-    // continued; bring them in, so the save below keeps them
-    CopyPartyAndObjectsFromSave();
+    // continued; bring them in, so the save below keeps them (in the game they are live)
+    if (!sFromField)
+        CopyPartyAndObjectsFromSave();
     if (!Tourmaline_HasRoomForRewards(code->rewards))
     {
         StringCopy(sCodeMessage, TM_TEXT(sText_CodeNoRoom_EN, sText_CodeNoRoom_DE));
@@ -262,11 +266,23 @@ static void CB2_Tourmaline_SecretCodeEntered(void)
         RedeemCode();
         sHasCodeMessage = TRUE;
     }
-    SetMainCallback2(CB2_ReinitMainMenu);
+    if (sFromField)
+        SetMainCallback2(CB2_Tourmaline_OpenStartMenu);
+    else
+        SetMainCallback2(CB2_ReinitMainMenu);
 }
 
 void CB2_Tourmaline_StartSecretCodeEntry(void)
 {
+    sFromField = FALSE;
+    sCodeInput[0] = EOS;
+    DoNamingScreen(NAMING_SCREEN_CODE, sCodeInput, 0, 0, 0, CB2_Tourmaline_SecretCodeEntered);
+}
+
+// from the start menu during the game
+void CB2_Tourmaline_StartSecretCodeEntryFromField(void)
+{
+    sFromField = TRUE;
     sCodeInput[0] = EOS;
     DoNamingScreen(NAMING_SCREEN_CODE, sCodeInput, 0, 0, 0, CB2_Tourmaline_SecretCodeEntered);
 }

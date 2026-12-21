@@ -40,6 +40,7 @@ struct SecretCode
 #define GIFT_FLAG(_flag)                  { .type = CODE_REWARD_FLAG, .id = (_flag) }
 
 void CB2_Tourmaline_StartSecretCodeEntry(void);
+void CB2_Tourmaline_StartSecretCodeEntryFromField(void);
 const u8 *Tourmaline_GetSecretCodeMessage(void);
 void Tourmaline_ClearSecretCodeMessage(void);
 
