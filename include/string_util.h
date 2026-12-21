@@ -56,4 +56,8 @@ u8 *StringCopyUppercase(u8 *dest, const u8 *src);
 bool32 DoesStringProperlyTerminate(const u8 *str, u32 last);
 u8* const GetStringVar(u8 index);
 
+// Tourmaline: the German or English version of a text that starts with EXT_CTRL_CODE_TM_LANG.
+const u8 *Tourmaline_Localize(const u8 *str);
+const u8 *Tourmaline_ReadLangPointer(const u8 *str);
+
 #endif // GUARD_STRING_UTIL_H

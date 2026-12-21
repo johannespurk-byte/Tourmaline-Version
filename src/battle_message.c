@@ -3100,6 +3100,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
     u8 multiplayerId;
     u8 fontId = FONT_NORMAL;
 
+    src = Tourmaline_Localize(src);
     if (HasAnyBattleFlags(BATTLE_TYPE_RECORDED_LINK))
         multiplayerId = gRecordedBattleMultiplayerId;
     else

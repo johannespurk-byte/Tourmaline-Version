@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_lang.h"
 #include "battle.h"
 #include "blit.h"
 #include "dynamic_placeholder_text_util.h"
@@ -476,6 +477,7 @@ bool32 AddTextPrinter(struct TextPrinterTemplate *printerTemplate, u8 speed, Tex
     sTempTextPrinter.active = TRUE;
     sTempTextPrinter.state = RENDER_STATE_HANDLE_CHAR;
     sTempTextPrinter.printerTemplate = *printerTemplate;
+    sTempTextPrinter.printerTemplate.currentChar = Tourmaline_Localize(sTempTextPrinter.printerTemplate.currentChar);
     sTempTextPrinter.callback = callback;
     sTempTextPrinter.textSpeed = speed;
 
@@ -1502,6 +1504,12 @@ static u16 RenderText(struct TextPrinter *textPrinter)
                     return RENDER_PRINT;
                 }
                 return RENDER_REPEAT;
+            case EXT_CTRL_CODE_TM_LANG:
+                if (Tourmaline_IsGerman())
+                    textPrinter->printerTemplate.currentChar = Tourmaline_ReadLangPointer(textPrinter->printerTemplate.currentChar);
+                else
+                    textPrinter->printerTemplate.currentChar += 3;
+                return RENDER_REPEAT;
             case EXT_CTRL_CODE_SKIP:
                 textPrinter->printerTemplate.currentX = *textPrinter->printerTemplate.currentChar + textPrinter->printerTemplate.x;
                 textPrinter->printerTemplate.currentChar++;
@@ -1752,6 +1760,9 @@ static u32 UNUSED GetStringWidthFixedWidthFont(const u8 *str, u8 fontId, u8 lett
             case EXT_CTRL_CODE_SKIP:
             case EXT_CTRL_CODE_CLEAR_TO:
             case EXT_CTRL_CODE_MIN_LETTER_SPACING:
+            case EXT_CTRL_CODE_TM_LANG:
+                strPos += 3;
+                break;
             case EXT_CTRL_CODE_SPEAKER:
                 ++strPos;
                 break;
@@ -1827,6 +1838,7 @@ s32 GetStringWidth(u8 fontId, const u8 *str, s16 letterSpacing)
     int glyphWidth;
     s32 width;
 
+    str = Tourmaline_Localize(str);
     isJapanese = 0;
     minGlyphWidth = 0;
 
@@ -1910,6 +1922,9 @@ s32 GetStringWidth(u8 fontId, const u8 *str, s16 letterSpacing)
             case EXT_CTRL_CODE_ESCAPE:
             case EXT_CTRL_CODE_SHIFT_RIGHT:
             case EXT_CTRL_CODE_SHIFT_DOWN:
+            case EXT_CTRL_CODE_TM_LANG:
+                str += 3;
+                break;
             case EXT_CTRL_CODE_SPEAKER:
                 ++str;
                 break;
@@ -2094,6 +2109,9 @@ u8 RenderTextHandleBold(u8 *pixels, u8 fontId, u8 *str)
             case EXT_CTRL_CODE_SKIP:
             case EXT_CTRL_CODE_CLEAR_TO:
             case EXT_CTRL_CODE_MIN_LETTER_SPACING:
+            case EXT_CTRL_CODE_TM_LANG:
+                strPos += 3;
+                break;
             case EXT_CTRL_CODE_SPEAKER:
                 ++strPos;
                 break;

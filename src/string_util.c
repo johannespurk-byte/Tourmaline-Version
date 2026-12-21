@@ -3,6 +3,10 @@
 #include "text.h"
 #include "strings.h"
 #include "union_room_chat.h"
+#include "tourmaline_lang.h"
+
+extern const u8 *const gTourmalineDialogueDe[];
+extern const u32 gTourmalineDialogueDeCount;
 
 EWRAM_DATA u8 gStringVar1[0x100] = {0};
 EWRAM_DATA u8 gStringVar2[0x100] = {0};
@@ -343,8 +347,29 @@ u8 *ConvertIntToHexStringN(u8 *dest, s32 value, enum StringConvertMode mode, u8 
     return dest;
 }
 
+const u8 *Tourmaline_ReadLangPointer(const u8 *str)
+{
+    u32 index = str[0] | (str[1] << 7) | (str[2] << 14);
+    if (index >= gTourmalineDialogueDeCount)
+        return str + 3;
+    return gTourmalineDialogueDe[index];
+}
+
+const u8 *Tourmaline_Localize(const u8 *str)
+{
+    while (str != NULL && str[0] == EXT_CTRL_CODE_BEGIN && str[1] == EXT_CTRL_CODE_TM_LANG)
+    {
+        if (Tourmaline_IsGerman())
+            str = Tourmaline_ReadLangPointer(str + 2);
+        else
+            str += 5;
+    }
+    return str;
+}
+
 u8 *StringExpandPlaceholders(u8 *dest, const u8 *src)
 {
+    src = Tourmaline_Localize(src);
     for (;;)
     {
         u8 c = *src++;
@@ -365,6 +390,12 @@ u8 *StringExpandPlaceholders(u8 *dest, const u8 *src)
 
             switch (c)
             {
+            case EXT_CTRL_CODE_TM_LANG:
+                dest -= 2;
+                if (Tourmaline_IsGerman())
+                    return StringExpandPlaceholders(dest, Tourmaline_ReadLangPointer(src));
+                src += 3;
+                break;
             case EXT_CTRL_CODE_RESET_FONT:
             case EXT_CTRL_CODE_PAUSE_UNTIL_PRESS:
             case EXT_CTRL_CODE_FILL_WINDOW:
@@ -708,6 +739,7 @@ u8 GetExtCtrlCodeLength(u8 code)
         [EXT_CTRL_CODE_ACCENT]                 = 2,
         [EXT_CTRL_CODE_BACKGROUND]             = 2,
         [EXT_CTRL_CODE_TEXT_COLORS]            = 4,
+        [EXT_CTRL_CODE_TM_LANG]                = 4,
     };
 
     u8 length = 0;

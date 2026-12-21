@@ -7,6 +7,11 @@
 	.set _last_implicit_waitstate, -1
 
 	@ Does nothing.
+	@ Tourmaline: put before a text that has a German version (see make_german_dialogue.py)
+	.macro tm_de index:req
+	.byte 0xFC, 0x1D, (\index) & 0x7F, ((\index) >> 7) & 0x7F, ((\index) >> 14) & 0x7F
+	.endm
+
 	.macro nop
 	.byte SCR_OP_NOP
 	.endm
