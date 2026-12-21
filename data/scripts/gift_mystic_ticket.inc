@@ -36,7 +36,7 @@ MysticTicket_Obtained:
 	end
 
 sText_MysticTicketForYou:
-	tm_de 4782
+	tm_de 5029
 	.string "Thank you for using the MYSTERY\n"
 	.string "GIFT System.\p"
 	.string "You must be {PLAYER}.\n"

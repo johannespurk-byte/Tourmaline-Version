@@ -20,7 +20,7 @@ MysteryGiftScript_VisitingTrainerArrived:
 	end
 
 sText_MysteryGiftVisitingTrainerInstructions:
-	tm_de 4781
+	tm_de 5028
 	.string "Thank you for using the MYSTERY\n"
 	.string "GIFT System.\p"
 	.string "By holding this WONDER CARD, you\n"
@@ -37,7 +37,7 @@ sText_MysteryGiftVisitingTrainerInstructions:
 	.string "COMMUNICATION SYSTEM.$"
 
 sText_MysteryGiftVisitingTrainerArrived:
-	tm_de 4780
+	tm_de 5027
 	.string "Thank you for using the MYSTERY\n"
 	.string "GIFT System.\p"
 	.string "A TRAINER has arrived in\n"

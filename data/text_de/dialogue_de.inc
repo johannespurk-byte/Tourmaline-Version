@@ -2,7 +2,7 @@
 
 	.align 2
 gTourmalineDialogueDeCount::
-	.4byte 4787
+	.4byte 5034
 gTourmalineDialogueDe::
 	.4byte AbandonedShip_CaptainsOffice_Text_NoSuccessFindingScanner_DE
 	.4byte AbandonedShip_CaptainsOffice_Text_OhCanYouDeliverScanner_DE
@@ -1150,6 +1150,253 @@ gTourmalineDialogueDe::
 	.4byte MagmaHideout_4F_Text_TabithaDefeat_DE
 	.4byte MagmaHideout_4F_Text_TabithaIntro_DE
 	.4byte MagmaHideout_4F_Text_TabithaPostBattle_DE
+	.4byte MatchCall_DifferentRouteBattleRequestText1_DE
+	.4byte MatchCall_DifferentRouteBattleRequestText10_DE
+	.4byte MatchCall_DifferentRouteBattleRequestText11_DE
+	.4byte MatchCall_DifferentRouteBattleRequestText12_DE
+	.4byte MatchCall_DifferentRouteBattleRequestText13_DE
+	.4byte MatchCall_DifferentRouteBattleRequestText14_DE
+	.4byte MatchCall_DifferentRouteBattleRequestText2_DE
+	.4byte MatchCall_DifferentRouteBattleRequestText3_DE
+	.4byte MatchCall_DifferentRouteBattleRequestText4_DE
+	.4byte MatchCall_DifferentRouteBattleRequestText5_DE
+	.4byte MatchCall_DifferentRouteBattleRequestText6_DE
+	.4byte MatchCall_DifferentRouteBattleRequestText7_DE
+	.4byte MatchCall_DifferentRouteBattleRequestText8_DE
+	.4byte MatchCall_DifferentRouteBattleRequestText9_DE
+	.4byte MatchCall_NegativeBattleText1_DE
+	.4byte MatchCall_NegativeBattleText10_DE
+	.4byte MatchCall_NegativeBattleText11_DE
+	.4byte MatchCall_NegativeBattleText12_DE
+	.4byte MatchCall_NegativeBattleText13_DE
+	.4byte MatchCall_NegativeBattleText14_DE
+	.4byte MatchCall_NegativeBattleText2_DE
+	.4byte MatchCall_NegativeBattleText3_DE
+	.4byte MatchCall_NegativeBattleText4_DE
+	.4byte MatchCall_NegativeBattleText5_DE
+	.4byte MatchCall_NegativeBattleText6_DE
+	.4byte MatchCall_NegativeBattleText7_DE
+	.4byte MatchCall_NegativeBattleText8_DE
+	.4byte MatchCall_NegativeBattleText9_DE
+	.4byte MatchCall_PersonalizedText1_DE
+	.4byte MatchCall_PersonalizedText10_DE
+	.4byte MatchCall_PersonalizedText11_DE
+	.4byte MatchCall_PersonalizedText12_DE
+	.4byte MatchCall_PersonalizedText13_DE
+	.4byte MatchCall_PersonalizedText14_DE
+	.4byte MatchCall_PersonalizedText15_DE
+	.4byte MatchCall_PersonalizedText16_DE
+	.4byte MatchCall_PersonalizedText17_DE
+	.4byte MatchCall_PersonalizedText18_DE
+	.4byte MatchCall_PersonalizedText19_DE
+	.4byte MatchCall_PersonalizedText2_DE
+	.4byte MatchCall_PersonalizedText20_DE
+	.4byte MatchCall_PersonalizedText21_DE
+	.4byte MatchCall_PersonalizedText22_DE
+	.4byte MatchCall_PersonalizedText23_DE
+	.4byte MatchCall_PersonalizedText24_DE
+	.4byte MatchCall_PersonalizedText25_DE
+	.4byte MatchCall_PersonalizedText26_DE
+	.4byte MatchCall_PersonalizedText27_DE
+	.4byte MatchCall_PersonalizedText28_DE
+	.4byte MatchCall_PersonalizedText29_DE
+	.4byte MatchCall_PersonalizedText3_DE
+	.4byte MatchCall_PersonalizedText30_DE
+	.4byte MatchCall_PersonalizedText31_DE
+	.4byte MatchCall_PersonalizedText32_DE
+	.4byte MatchCall_PersonalizedText33_DE
+	.4byte MatchCall_PersonalizedText34_DE
+	.4byte MatchCall_PersonalizedText35_DE
+	.4byte MatchCall_PersonalizedText36_DE
+	.4byte MatchCall_PersonalizedText37_DE
+	.4byte MatchCall_PersonalizedText38_DE
+	.4byte MatchCall_PersonalizedText39_DE
+	.4byte MatchCall_PersonalizedText4_DE
+	.4byte MatchCall_PersonalizedText40_DE
+	.4byte MatchCall_PersonalizedText41_DE
+	.4byte MatchCall_PersonalizedText42_DE
+	.4byte MatchCall_PersonalizedText43_DE
+	.4byte MatchCall_PersonalizedText44_DE
+	.4byte MatchCall_PersonalizedText45_DE
+	.4byte MatchCall_PersonalizedText46_DE
+	.4byte MatchCall_PersonalizedText47_DE
+	.4byte MatchCall_PersonalizedText48_DE
+	.4byte MatchCall_PersonalizedText49_DE
+	.4byte MatchCall_PersonalizedText5_DE
+	.4byte MatchCall_PersonalizedText50_DE
+	.4byte MatchCall_PersonalizedText51_DE
+	.4byte MatchCall_PersonalizedText52_DE
+	.4byte MatchCall_PersonalizedText53_DE
+	.4byte MatchCall_PersonalizedText54_DE
+	.4byte MatchCall_PersonalizedText55_DE
+	.4byte MatchCall_PersonalizedText56_DE
+	.4byte MatchCall_PersonalizedText57_DE
+	.4byte MatchCall_PersonalizedText58_DE
+	.4byte MatchCall_PersonalizedText59_DE
+	.4byte MatchCall_PersonalizedText6_DE
+	.4byte MatchCall_PersonalizedText60_DE
+	.4byte MatchCall_PersonalizedText61_DE
+	.4byte MatchCall_PersonalizedText62_DE
+	.4byte MatchCall_PersonalizedText63_DE
+	.4byte MatchCall_PersonalizedText64_DE
+	.4byte MatchCall_PersonalizedText7_DE
+	.4byte MatchCall_PersonalizedText8_DE
+	.4byte MatchCall_PersonalizedText9_DE
+	.4byte MatchCall_PositiveBattleText1_DE
+	.4byte MatchCall_PositiveBattleText10_DE
+	.4byte MatchCall_PositiveBattleText11_DE
+	.4byte MatchCall_PositiveBattleText12_DE
+	.4byte MatchCall_PositiveBattleText13_DE
+	.4byte MatchCall_PositiveBattleText14_DE
+	.4byte MatchCall_PositiveBattleText2_DE
+	.4byte MatchCall_PositiveBattleText3_DE
+	.4byte MatchCall_PositiveBattleText4_DE
+	.4byte MatchCall_PositiveBattleText5_DE
+	.4byte MatchCall_PositiveBattleText6_DE
+	.4byte MatchCall_PositiveBattleText7_DE
+	.4byte MatchCall_PositiveBattleText8_DE
+	.4byte MatchCall_PositiveBattleText9_DE
+	.4byte MatchCall_SameRouteBattleRequestText1_DE
+	.4byte MatchCall_SameRouteBattleRequestText10_DE
+	.4byte MatchCall_SameRouteBattleRequestText11_DE
+	.4byte MatchCall_SameRouteBattleRequestText12_DE
+	.4byte MatchCall_SameRouteBattleRequestText13_DE
+	.4byte MatchCall_SameRouteBattleRequestText14_DE
+	.4byte MatchCall_SameRouteBattleRequestText2_DE
+	.4byte MatchCall_SameRouteBattleRequestText3_DE
+	.4byte MatchCall_SameRouteBattleRequestText4_DE
+	.4byte MatchCall_SameRouteBattleRequestText5_DE
+	.4byte MatchCall_SameRouteBattleRequestText6_DE
+	.4byte MatchCall_SameRouteBattleRequestText7_DE
+	.4byte MatchCall_SameRouteBattleRequestText8_DE
+	.4byte MatchCall_SameRouteBattleRequestText9_DE
+	.4byte MatchCall_Text_BirchRegisterCall_DE
+	.4byte MatchCall_Text_Brawly_PostRematch_DE
+	.4byte MatchCall_Text_Brawly_Preparing_DE
+	.4byte MatchCall_Text_Brawly_PreparingPostGame_DE
+	.4byte MatchCall_Text_Brawly_RematchReady_DE
+	.4byte MatchCall_Text_Brendan1_DE
+	.4byte MatchCall_Text_Brendan10_DE
+	.4byte MatchCall_Text_Brendan11_DE
+	.4byte MatchCall_Text_Brendan12_DE
+	.4byte MatchCall_Text_Brendan13_DE
+	.4byte MatchCall_Text_Brendan14_DE
+	.4byte MatchCall_Text_Brendan15_DE
+	.4byte MatchCall_Text_Brendan2_DE
+	.4byte MatchCall_Text_Brendan3_DE
+	.4byte MatchCall_Text_Brendan4_DE
+	.4byte MatchCall_Text_Brendan5_DE
+	.4byte MatchCall_Text_Brendan6_DE
+	.4byte MatchCall_Text_Brendan7_DE
+	.4byte MatchCall_Text_Brendan8_DE
+	.4byte MatchCall_Text_Brendan9_DE
+	.4byte MatchCall_Text_BrendanRayquazaCall_DE
+	.4byte MatchCall_Text_Drake_DE
+	.4byte MatchCall_Text_Flannery_PostRematch_DE
+	.4byte MatchCall_Text_Flannery_Preparing_DE
+	.4byte MatchCall_Text_Flannery_PreparingPostGame_DE
+	.4byte MatchCall_Text_Flannery_RematchReady_DE
+	.4byte MatchCall_Text_Glacia_DE
+	.4byte MatchCall_Text_Juan_PostRematch_DE
+	.4byte MatchCall_Text_Juan_Preparing_DE
+	.4byte MatchCall_Text_Juan_PreparingPostGame_DE
+	.4byte MatchCall_Text_Juan_RematchReady_DE
+	.4byte MatchCall_Text_May1_DE
+	.4byte MatchCall_Text_May10_DE
+	.4byte MatchCall_Text_May11_DE
+	.4byte MatchCall_Text_May12_DE
+	.4byte MatchCall_Text_May13_DE
+	.4byte MatchCall_Text_May14_DE
+	.4byte MatchCall_Text_May15_DE
+	.4byte MatchCall_Text_May2_DE
+	.4byte MatchCall_Text_May3_DE
+	.4byte MatchCall_Text_May4_DE
+	.4byte MatchCall_Text_May5_DE
+	.4byte MatchCall_Text_May6_DE
+	.4byte MatchCall_Text_May7_DE
+	.4byte MatchCall_Text_May8_DE
+	.4byte MatchCall_Text_May9_DE
+	.4byte MatchCall_Text_MayRayquazaCall_DE
+	.4byte MatchCall_Text_Mom1_DE
+	.4byte MatchCall_Text_Mom2_DE
+	.4byte MatchCall_Text_Mom3_DE
+	.4byte MatchCall_Text_MrStone1_DE
+	.4byte MatchCall_Text_MrStone10_DE
+	.4byte MatchCall_Text_MrStone11_DE
+	.4byte MatchCall_Text_MrStone2_DE
+	.4byte MatchCall_Text_MrStone3_DE
+	.4byte MatchCall_Text_MrStone4_DE
+	.4byte MatchCall_Text_MrStone5_DE
+	.4byte MatchCall_Text_MrStone6_DE
+	.4byte MatchCall_Text_MrStone7_DE
+	.4byte MatchCall_Text_MrStone8_DE
+	.4byte MatchCall_Text_MrStone9_DE
+	.4byte MatchCall_Text_Norman1_DE
+	.4byte MatchCall_Text_Norman2_DE
+	.4byte MatchCall_Text_Norman3_DE
+	.4byte MatchCall_Text_Norman4_DE
+	.4byte MatchCall_Text_Norman5_DE
+	.4byte MatchCall_Text_Norman_PostRematch_DE
+	.4byte MatchCall_Text_Norman_Preparing_DE
+	.4byte MatchCall_Text_Norman_PreparingPostGame_DE
+	.4byte MatchCall_Text_Norman_RematchReady_DE
+	.4byte MatchCall_Text_Phoebe_DE
+	.4byte MatchCall_Text_RegisteredBirch_DE
+	.4byte MatchCall_Text_Roxanne_PostRematch_DE
+	.4byte MatchCall_Text_Roxanne_Preparing_DE
+	.4byte MatchCall_Text_Roxanne_PreparingPostGame_DE
+	.4byte MatchCall_Text_Roxanne_RematchReady_DE
+	.4byte MatchCall_Text_Scott1_DE
+	.4byte MatchCall_Text_Scott2_DE
+	.4byte MatchCall_Text_Scott3_DE
+	.4byte MatchCall_Text_Scott4_DE
+	.4byte MatchCall_Text_Scott5_DE
+	.4byte MatchCall_Text_Scott6_DE
+	.4byte MatchCall_Text_Scott7_DE
+	.4byte MatchCall_Text_Sidney_DE
+	.4byte MatchCall_Text_Steven1_DE
+	.4byte MatchCall_Text_Steven2_DE
+	.4byte MatchCall_Text_Steven3_DE
+	.4byte MatchCall_Text_Steven4_DE
+	.4byte MatchCall_Text_Steven5_DE
+	.4byte MatchCall_Text_Steven6_DE
+	.4byte MatchCall_Text_Steven7_DE
+	.4byte MatchCall_Text_TateLiza_PostRematch_DE
+	.4byte MatchCall_Text_TateLiza_Preparing_DE
+	.4byte MatchCall_Text_TateLiza_PreparingPostGame_DE
+	.4byte MatchCall_Text_TateLiza_RematchReady_DE
+	.4byte MatchCall_Text_UnusedProfBirch_DE
+	.4byte MatchCall_Text_Wallace_DE
+	.4byte MatchCall_Text_Wally1_DE
+	.4byte MatchCall_Text_Wally2_DE
+	.4byte MatchCall_Text_Wally3_DE
+	.4byte MatchCall_Text_Wally4_DE
+	.4byte MatchCall_Text_Wally5_DE
+	.4byte MatchCall_Text_Wally6_DE
+	.4byte MatchCall_Text_Wally7_DE
+	.4byte MatchCall_Text_Wattson_PostRematch_DE
+	.4byte MatchCall_Text_Wattson_Preparing_DE
+	.4byte MatchCall_Text_Wattson_PreparingPostGame_DE
+	.4byte MatchCall_Text_Wattson_RematchReady_DE
+	.4byte MatchCall_Text_Winona_PostRematch_DE
+	.4byte MatchCall_Text_Winona_Preparing_DE
+	.4byte MatchCall_Text_Winona_PreparingPostGame_DE
+	.4byte MatchCall_Text_Winona_RematchReady_DE
+	.4byte MatchCall_WildBattleText1_DE
+	.4byte MatchCall_WildBattleText10_DE
+	.4byte MatchCall_WildBattleText11_DE
+	.4byte MatchCall_WildBattleText12_DE
+	.4byte MatchCall_WildBattleText13_DE
+	.4byte MatchCall_WildBattleText14_DE
+	.4byte MatchCall_WildBattleText15_DE
+	.4byte MatchCall_WildBattleText2_DE
+	.4byte MatchCall_WildBattleText3_DE
+	.4byte MatchCall_WildBattleText4_DE
+	.4byte MatchCall_WildBattleText5_DE
+	.4byte MatchCall_WildBattleText6_DE
+	.4byte MatchCall_WildBattleText7_DE
+	.4byte MatchCall_WildBattleText8_DE
+	.4byte MatchCall_WildBattleText9_DE
 	.4byte MauvilleCity_BikeShop_Text_AcroHandbookWhichPage_DE
 	.4byte MauvilleCity_BikeShop_Text_BunnyHops_DE
 	.4byte MauvilleCity_BikeShop_Text_ChoseAcroBike_DE
@@ -11325,6 +11572,2197 @@ MagmaHideout_4F_Text_TabithaPostBattle_DE:
 	.string "verschwendet hast, hat MARC GROUDON\l"
 	.string "bestimmt geweckt…$"
 
+MatchCall_DifferentRouteBattleRequestText1_DE:
+	.string "Hi! {PLAYER}, hallo! Hier ist {STR_VAR_1}.\p"
+	.string "Willst du gegen mich kämpfen?\p"
+	.string "Ich warte bei {STR_VAR_2} auf dich!$"
+
+MatchCall_DifferentRouteBattleRequestText10_DE:
+	.string "Oh, {PLAYER}, hallo… Hier ist {STR_VAR_1}.\n"
+	.string "Und, wie geht es dir?\p"
+	.string "Meine POKéMON sind viel stärker\n"
+	.string "geworden als vorher.\p"
+	.string "Ich hätte so gern noch einen Kampf\n"
+	.string "gegen dich, {PLAYER}.\p"
+	.string "Ich bin bei {STR_VAR_2}. Komm vorbei,\n"
+	.string "wenn du in der Nähe bist.$"
+
+MatchCall_DifferentRouteBattleRequestText11_DE:
+	.string "Ah, {PLAYER}. Hier ist {STR_VAR_1}. Wo\n"
+	.string "bist du wohl gerade?\p"
+	.string "Meine POKéMON sind voller Leben. Sie\n"
+	.string "scheinen sich auf deine POKéMON zu\l"
+	.string "freuen, {PLAYER}.\p"
+	.string "Ich bin gerade bei {STR_VAR_2}.\n"
+	.string "Hoffentlich suchst du uns auf.$"
+
+MatchCall_DifferentRouteBattleRequestText12_DE:
+	.string "Hallo, {PLAYER}. Ich bin’s, {STR_VAR_1}.\p"
+	.string "Ich muss dir sagen, meine POKéMON sind\n"
+	.string "in letzter Zeit ganz schön robust\l"
+	.string "geworden.\p"
+	.string "Ich würde sie gern in einem Kampf gegen\n"
+	.string "dich sehen, {PLAYER}.\p"
+	.string "Wir sind bei {STR_VAR_2}. Besuch uns\n"
+	.string "jederzeit!$"
+
+MatchCall_DifferentRouteBattleRequestText13_DE:
+	.string "Ah, hallo, {PLAYER}! Hier ist {STR_VAR_1}!\n"
+	.string "Geht es deinen POKéMON gut?\p"
+	.string "Meine POKéMON sind so gesund, dass sie\n"
+	.string "gar nicht verlieren können!\p"
+	.string "Ich würde so gern noch einmal gegen\n"
+	.string "dich kämpfen.\p"
+	.string "Wenn du bei {STR_VAR_2} bist, komm uns\n"
+	.string "besuchen.$"
+
+MatchCall_DifferentRouteBattleRequestText14_DE:
+	.string "Oh, hallo, {PLAYER}. Hier ist {STR_VAR_1}.\n"
+	.string "Hoffentlich geht es dir gut.\p"
+	.string "Oh ja! Meine POKéMON sind viel stärker\n"
+	.string "als vorher.\p"
+	.string "Findest du nicht, wir sollten kämpfen,\n"
+	.string "{PLAYER}?\p"
+	.string "Wir warten bei {STR_VAR_2} auf dich.\p"
+	.string "Komm uns jederzeit besuchen, okay?$"
+
+MatchCall_DifferentRouteBattleRequestText2_DE:
+	.string "Hallo, {PLAYER}! Hier ist {STR_VAR_1}.\p"
+	.string "Möchtest du wieder gegen mich kämpfen?\p"
+	.string "Du findest mich bei {STR_VAR_2}. Ich\n"
+	.string "warte!$"
+
+MatchCall_DifferentRouteBattleRequestText3_DE:
+	.string "Hey, {PLAYER}! Ich bin’s, {STR_VAR_1}.\p"
+	.string "Meine POKéMON sind seit letztem Mal viel\n"
+	.string "stärker geworden.\p"
+	.string "Ich will sehen, wie stark sie gegen\n"
+	.string "deine POKéMON geworden sind, {PLAYER}.\p"
+	.string "Also lass uns kämpfen!\p"
+	.string "Ich warte bei {STR_VAR_2} auf dich.$"
+
+MatchCall_DifferentRouteBattleRequestText4_DE:
+	.string "Hey, {PLAYER}. {STR_VAR_1} hier. Wie geht\n"
+	.string "es dir?\p"
+	.string "Meine POKéMON sind in letzter Zeit\n"
+	.string "ziemlich stark geworden.\p"
+	.string "Hey, wie wär’s mit noch einem Kampf\n"
+	.string "gegen mich?\p"
+	.string "Treffen wir uns bei {STR_VAR_2}, okay?$"
+
+MatchCall_DifferentRouteBattleRequestText5_DE:
+	.string "Hiya, {PLAYER}! Hier ist {STR_VAR_1}.\p"
+	.string "Meine POKéMON entwickeln sich prima.\p"
+	.string "Ich würde wirklich gern noch einmal\n"
+	.string "gegen dich kämpfen.\p"
+	.string "Ich halte bei {STR_VAR_2} nach dir\n"
+	.string "Ausschau. Bis bald!$"
+
+MatchCall_DifferentRouteBattleRequestText6_DE:
+	.string "Hey, {PLAYER}. {STR_VAR_1} hier. Ich\n"
+	.string "hoffe, bei dir läuft alles.\p"
+	.string "Ich dachte, ich hätte gern noch einen\n"
+	.string "Kampf gegen dich. Was meinst du?\p"
+	.string "Wenn du Lust auf einen Kampf hast, komm\n"
+	.string "nach {STR_VAR_2}.\p"
+	.string "Bis dann!$"
+
+MatchCall_DifferentRouteBattleRequestText7_DE:
+	.string "…Äh, {PLAYER}? {STR_VAR_1} hier… Und?\n"
+	.string "Werden deine POKéMON stärker?\p"
+	.string "Meine sind ganz schön stark geworden.\n"
+	.string "Das will ich dir zeigen.\p"
+	.string "Ich bin bei {STR_VAR_2}. Komm zu mir für\n"
+	.string "einen Kampf.\p"
+	.string "Bis dann.$"
+
+MatchCall_DifferentRouteBattleRequestText8_DE:
+	.string "Oh, {PLAYER}, wie geht es dir? Hier\n"
+	.string "spricht {STR_VAR_1}.\p"
+	.string "Ich hoffe, es geht dir gut. Meine\n"
+	.string "POKéMON sind sehr munter.\p"
+	.string "Wenn du mal in der Gegend bist, gib mir\n"
+	.string "bitte einen Rückkampf.\p"
+	.string "Ich bin bei {STR_VAR_2}. Bis dahin, auf\n"
+	.string "Wiedersehen!$"
+
+MatchCall_DifferentRouteBattleRequestText9_DE:
+	.string "Oh, {PLAYER}, hallo! Hier ist {STR_VAR_1}!\n"
+	.string "Wie geht es deinen POKéMON?\p"
+	.string "Meine POKéMON werden immer besser. Das\n"
+	.string "will ich dir zeigen, {PLAYER}.\p"
+	.string "Ich bin gerade bei {STR_VAR_2}, also\n"
+	.string "lass uns kämpfen, wenn du in der Nähe\l"
+	.string "bist.\p"
+	.string "Hoffentlich bis bald!$"
+
+MatchCall_NegativeBattleText1_DE:
+	.string "Hi! {PLAYER}, hallo! Hier ist {STR_VAR_1}.\p"
+	.string "Ich habe gegen einen anderen TRAINER\n"
+	.string "gekämpft, aber verloren.\p"
+	.string "Das war echt enttäuschend. Na ja, bis\n"
+	.string "bald!$"
+
+MatchCall_NegativeBattleText10_DE:
+	.string "Oh, {PLAYER}, hallo… Hier ist {STR_VAR_1}.\p"
+	.string "Vorhin hatte ich einen Kampf. Aber ich\n"
+	.string "habe verloren.\p"
+	.string "Ich muss meine POKéMON mehr trainieren.\n"
+	.string "Bis dann.$"
+
+MatchCall_NegativeBattleText11_DE:
+	.string "Ah, {PLAYER}. Hier ist {STR_VAR_1}. Wie\n"
+	.string "geht es deinen POKéMON?\p"
+	.string "Ich habe gerade schon wieder einen\n"
+	.string "Kampf verloren.\p"
+	.string "Na, bis dann!$"
+
+MatchCall_NegativeBattleText12_DE:
+	.string "Hallo, {PLAYER}. Ich bin’s, {STR_VAR_1}.\n"
+	.string "Kämpfst du noch fleißig?\p"
+	.string "Ich habe vor Kurzem verloren, deshalb\n"
+	.string "trainiere ich mein Team ganz neu.\p"
+	.string "Lass uns wieder treffen.$"
+
+MatchCall_NegativeBattleText13_DE:
+	.string "Ah, hallo, {PLAYER}! Hier ist {STR_VAR_1}!\p"
+	.string "Ich hoffe, es geht dir gut.\p"
+	.string "Ich hatte gerade vorhin einen Kampf.\p"
+	.string "{PLAYER}, sei auch so aktiv wie ich. Bis\n"
+	.string "bald!$"
+
+MatchCall_NegativeBattleText14_DE:
+	.string "Oh, hallo, {PLAYER}. Hier ist {STR_VAR_1}.\p"
+	.string "Geht es dir gut?\p"
+	.string "Du solltest aber ab und zu mal nach\n"
+	.string "Hause gehen.\p"
+	.string "Tschüss!$"
+
+MatchCall_NegativeBattleText2_DE:
+	.string "Hallo, {PLAYER}. Hier ist {STR_VAR_1}.\p"
+	.string "Nach unserem Kampf habe ich jemand\n"
+	.string "anderen herausgefordert.\p"
+	.string "Es war knapp, aber am Ende habe ich\n"
+	.string "verloren. Na ja!$"
+
+MatchCall_NegativeBattleText3_DE:
+	.string "Hey, {PLAYER}! Ich bin’s, {STR_VAR_1}.\p"
+	.string "Ich wurde gerade in einem Kampf\n"
+	.string "abgezogen.\p"
+	.string "Ich muss mein Team wohl noch mehr\n"
+	.string "trainieren!$"
+
+MatchCall_NegativeBattleText4_DE:
+	.string "Hey, {PLAYER}. {STR_VAR_1} hier.\p"
+	.string "Gestern habe ich noch einen Kampf\n"
+	.string "versucht, aber ich konnte nicht\l"
+	.string "gewinnen.\p"
+	.string "Mein Team braucht mehr Training. Okay,\n"
+	.string "bis später.$"
+
+MatchCall_NegativeBattleText5_DE:
+	.string "Hiya, {PLAYER}! Hier ist {STR_VAR_1}.\p"
+	.string "Wie geht es dir?\p"
+	.string "Ich kämpfe fleißig weiter, aber ich\n"
+	.string "gewinne nicht oft.\p"
+	.string "Es will einfach nicht klappen. Also,\n"
+	.string "mach’s gut!$"
+
+MatchCall_NegativeBattleText6_DE:
+	.string "Hey, {PLAYER}. {STR_VAR_1} hier.\p"
+	.string "Wie läuft es bei dir?\p"
+	.string "Ich habe in letzter Zeit hart gekämpft,\n"
+	.string "aber mit wenig Erfolg.\p"
+	.string "Ich komme nicht in Schwung. Mach’s gut.$"
+
+MatchCall_NegativeBattleText7_DE:
+	.string "{STR_VAR_1} hier. Wie läuft es so?\p"
+	.string "Ich habe gestern einen Kampf verloren\n"
+	.string "und muss ständig daran denken.\p"
+	.string "Ich muss mir einen Plan ausdenken… Bis\n"
+	.string "dann.$"
+
+MatchCall_NegativeBattleText8_DE:
+	.string "Oh, {PLAYER}, wie geht es dir? Hier\n"
+	.string "spricht {STR_VAR_1}.\p"
+	.string "Wie geht es deinen POKéMON? Ich habe\n"
+	.string "neulich einen Kampf verloren.\p"
+	.string "Ich muss mich mehr anstrengen! Bis\n"
+	.string "bald!$"
+
+MatchCall_NegativeBattleText9_DE:
+	.string "Oh, {PLAYER}, hallo! Hier ist {STR_VAR_1}!\p"
+	.string "Hör mal, hör mal, das musst du hören!\p"
+	.string "Ich hatte vorhin einen POKéMON-Kampf\n"
+	.string "und habe in letzter Sekunde verloren.\p"
+	.string "Oh, das wurmt mich so!$"
+
+MatchCall_PersonalizedText1_DE:
+	.string "Ich bin’s, {STR_VAR_1}, der\n"
+	.string "Bergliebhaber!\p"
+	.string "Na, weißt du die Berge inzwischen mehr\n"
+	.string "zu schätzen?\p"
+	.string "Ich sehe dich so selten in den Bergen…\p"
+	.string "Nächstes Mal treffen wir uns irgendwo\n"
+	.string "bei {STR_VAR_2}.$"
+
+MatchCall_PersonalizedText10_DE:
+	.string "Hier ist {STR_VAR_1}. Wie geht es dir?\p"
+	.string "Ist es nicht praktisch, dass wir so aus\n"
+	.string "der Ferne plaudern können?\p"
+	.string "Früher musste mich mein Vater fahren,\n"
+	.string "wenn ich mit jemandem sprechen wollte…\p"
+	.string "Ich muss jetzt los. Schön, dass wir\n"
+	.string "geplaudert haben.$"
+
+MatchCall_PersonalizedText11_DE:
+	.string "Hier ist {STR_VAR_1}! Hörst du mir mal\n"
+	.string "zu?\p"
+	.string "Ich mag die SAFARI-ZONE sehr, aber\n"
+	.string "jedes Mal verlaufe ich mich!\p"
+	.string "Das ganze hohe Gras! Und alles viel zu\n"
+	.string "weitläufig!\p"
+	.string "Jetzt, wo ich das losgeworden bin, geht\n"
+	.string "es mir besser!\p"
+	.string "Ich gehe wieder in die SAFARI-ZONE! Bis\n"
+	.string "dann!$"
+
+MatchCall_PersonalizedText12_DE:
+	.string "Hallo, {STR_VAR_1} hier. Ja, richtig, ich\n"
+	.string "bin reich, jawohl.\p"
+	.string "Ich muss dir sagen, mein Vermögen ist\n"
+	.string "seit unserem letzten Treffen\l"
+	.string "gewachsen.\p"
+	.string "Und meine POKéMON sind auch stärker\n"
+	.string "geworden.\p"
+	.string "Ich werde das Gefühl nicht los, dass\n"
+	.string "diese Welt für mich existiert!\p"
+	.string "Oh, sag nichts! Jeder weiß, dass es\n"
+	.string "stimmt!\p"
+	.string "Oh, entschuldige mich, ich muss zu einem\n"
+	.string "festlichen Abendessen.$"
+
+MatchCall_PersonalizedText13_DE:
+	.string "Ufufufufu… Ich bin’s, {STR_VAR_1}…\p"
+	.string "Rätst du, was ich gerade sehe? Zwei\n"
+	.string "{STR_VAR_2} in einem Kampf.\p"
+	.string "Vielleicht versuche ich, den Sieger zu\n"
+	.string "fangen… Ufufufufufu…\p"
+	.string "Ich… Ich habe gerade zu tun. Ich muss\n"
+	.string "los.$"
+
+MatchCall_PersonalizedText14_DE:
+	.string "Oh, hier ist {STR_VAR_1}!\p"
+	.string "Ich dachte gerade, dass mir das\n"
+	.string "VERLASSENE SCHIFF langweilig wird.\p"
+	.string "Aber wo ich schon mal hier bin und dich\n"
+	.string "einmal besiegen will, bleibe ich noch ein\l"
+	.string "bisschen.\p"
+	.string "Wenn du dich dazu gedrängt fühlst, komm\n"
+	.string "mich doch besuchen.\p"
+	.string "Ich glaube, heute fordere ich endlich\n"
+	.string "den Mann von nebenan zu einem Kampf\l"
+	.string "heraus.\p"
+	.string "Bis dann!$"
+
+MatchCall_PersonalizedText15_DE:
+	.string "Ich bin {STR_VAR_1}! Der Mann des\n"
+	.string "Meeres!\p"
+	.string "Weißt du, was ich denke?\p"
+	.string "Die TRAINER auf dem Meer sind die\n"
+	.string "Härtesten der Harten!\p"
+	.string "Du solltest von mir lernen und auf dem\n"
+	.string "Meer trainieren…\p"
+	.string "Hoppla, eine Riesenwelle kommt!\p"
+	.string "Eine tolle Trainingsgelegenheit! Sorry,\n"
+	.string "ich muss los!$"
+
+MatchCall_PersonalizedText16_DE:
+	.string "Hier ist {STR_VAR_1}! Hör mal, ich habe\n"
+	.string "meinen POKéMON Karate beigebracht.\p"
+	.string "Aber jetzt sind sie besser als ich! Ich\n"
+	.string "verliere nur noch gegen sie!\p"
+	.string "Aber auch wenn ich gegen POKéMON\n"
+	.string "verliere, gegen andere TRAINER verliere\l"
+	.string "ich nicht, nein!\p"
+	.string "Wir müssen wieder kämpfen! Ugwaah!$"
+
+MatchCall_PersonalizedText17_DE:
+	.string "Ich bin’s, {STR_VAR_1}. Wie läuft deine\n"
+	.string "Reise?\p"
+	.string "…Wow, wirklich? Klingt total aufregend!\p"
+	.string "Ich glaube, über eine deiner\n"
+	.string "Geschichten könnte ich einen Song\l"
+	.string "schreiben.\p"
+	.string "…Oh, hey, ich spüre es. Ich höre die\n"
+	.string "Riffs schon im Kopf.\p"
+	.string "Ich muss den Song gleich richtig\n"
+	.string "aufschreiben, also bin ich weg! Bis\l"
+	.string "später!$"
+
+MatchCall_PersonalizedText18_DE:
+	.string "Hier ist {STR_VAR_1}… Hör dir meinen\n"
+	.string "neuen Song an.\p"
+	.string "Lalala, {STR_VAR_2}, {STR_VAR_2}! Warum\n"
+	.string "bist du so {STR_VAR_2}? Warum kann ich\l"
+	.string "nicht du sein, {STR_VAR_2}? Lala,\l"
+	.string "{STR_VAR_2} und {STR_VAR_1},\l"
+	.string "{STR_VAR_1} und {STR_VAR_2}…\p"
+	.string "Refrain wiederholen, ausblenden…$"
+
+MatchCall_PersonalizedText19_DE:
+	.string "Ich bin {STR_VAR_1}, du weißt schon, der\n"
+	.string "Camping-Experte!\p"
+	.string "Als wir gekämpft haben, musste ich\n"
+	.string "einfach gegen dich verlieren.\p"
+	.string "Ich bin schließlich Experte fürs\n"
+	.string "Camping.\p"
+	.string "Aber ob Sieg oder Niederlage, beim\n"
+	.string "Camping kämpfe ich gern.\p"
+	.string "Kämpf wieder gegen uns, okay? Oh, und\n"
+	.string "lass uns auch mal campen gehen!$"
+
+MatchCall_PersonalizedText2_DE:
+	.string "Hier ist {STR_VAR_1}. Hallo.\p"
+	.string "Ich habe gerade einer neuen TRAINERIN\n"
+	.string "von dir erzählt.\p"
+	.string "Von einem starken TRAINER, der POKéMON\n"
+	.string "mit viel Sorgfalt aufzieht.\p"
+	.string "Ich hoffe, du wirst ein TRAINER, den\n"
+	.string "alle bewundern.\p"
+	.string "Hoffentlich sehen wir uns wieder!$"
+
+MatchCall_PersonalizedText20_DE:
+	.string "Ich bin’s, ich, {STR_VAR_1}!\p"
+	.string "Ehrlich gesagt würde ich gern andere\n"
+	.string "Berge als diesen besteigen.\p"
+	.string "Aber ich weiß nicht, ob es dort auch\n"
+	.string "solche Damen gibt wie am SCHLOTBERG.\p"
+	.string "Wenn du einen anderen Berg mit Damen\n"
+	.string "kennst, sag Bescheid!\p"
+	.string "Ehehehe, bis dann!$"
+
+MatchCall_PersonalizedText21_DE:
+	.string "… … … … … … … … … … … … Hier ist\n"
+	.string "{STR_VAR_1}…\p"
+	.string "… … … … … … … … … … … … Das war’s für\n"
+	.string "heute…$"
+
+MatchCall_PersonalizedText22_DE:
+	.string "Hier ist {STR_VAR_1}. Ich hatte heute\n"
+	.string "das Gefühl, dass ich mit dir plaudern\l"
+	.string "würde.\p"
+	.string "Mein Wunsch, dich zu besiegen, wächst\n"
+	.string "Tag und Nacht.\p"
+	.string "Du hast doch so einen Rivalen, oder?\n"
+	.string "Ich wünschte, ich wäre es…\p"
+	.string "Schön, dass du mir zugehört hast. Bis\n"
+	.string "dann!$"
+
+MatchCall_PersonalizedText23_DE:
+	.string "Hier ist {STR_VAR_1}.\p"
+	.string "Wenn ein starker TRAINER in der Nähe\n"
+	.string "ist, spüre ich das manchmal irgendwie.\p"
+	.string "Bist du hier vorbeigekommen, {PLAYER}?\n"
+	.string "Vielleicht warst du es.\p"
+	.string "Ich warte auf deinen Besuch. Tschüss!$"
+
+MatchCall_PersonalizedText24_DE:
+	.string "Hallo, hier ist {STR_VAR_1}. Du klingst\n"
+	.string "gut, {PLAYER}.\p"
+	.string "Ich bin um die ganze Welt gereist, aber\n"
+	.string "diese Region hat es mir wirklich\l"
+	.string "angetan.\p"
+	.string "Ich habe vor, eine Weile hierzubleiben.\n"
+	.string "Vielleicht sehen wir uns wieder?\p"
+	.string "Deine glänzenden Techniken habe ich\n"
+	.string "nicht vergessen.\p"
+	.string "Ich hoffe sehr auf einen Rückkampf.$"
+
+MatchCall_PersonalizedText25_DE:
+	.string "Schnief… Hier ist… {STR_VAR_1}…\n"
+	.string "…Schluchz…\p"
+	.string "FELIZIA hat mich heute im Unterricht\n"
+	.string "zusammengestaucht.\p"
+	.string "Aber ich mag sie trotzdem.\p"
+	.string "FELIZIA sagt mir genau, was ich falsch\n"
+	.string "gemacht habe, damit ich daraus lerne.\p"
+	.string "Ich gehe morgen ganz bestimmt wieder in\n"
+	.string "die TRAINERSCHULE!\p"
+	.string "Bis später!$"
+
+MatchCall_PersonalizedText26_DE:
+	.string "Hier ist {STR_VAR_1}!\p"
+	.string "FELIZIA hat mich gestern gegen sie\n"
+	.string "kämpfen lassen.\p"
+	.string "Das Ergebnis… Furchtbar, wie du dir\n"
+	.string "denken kannst.\p"
+	.string "Aber ich habe mich so gefreut, dass\n"
+	.string "FELIZIA mich überhaupt herausfordern\l"
+	.string "ließ!\p"
+	.string "Du glaubst nicht, wie sehr ich sie jetzt\n"
+	.string "noch mehr bewundere!\p"
+	.string "Ich werde mich richtig konzentrieren\n"
+	.string "und arbeiten! Ich muss los!$"
+
+MatchCall_PersonalizedText27_DE:
+	.string "Hi, hier ist ANNA! Ich bin heute wieder\n"
+	.string "mit meiner jüngeren Partnerin MEG\l"
+	.string "unterwegs.\p"
+	.string "Ich kümmere mich so gern um MEG und\n"
+	.string "POKéMON. Sie sind so süß!\p"
+	.string "Ich wünschte, ich könnte mich um sie\n"
+	.string "kümmern wie um Geschwister!\p"
+	.string "Oh, hallo, MEG! Hast du die Brötchen?\p"
+	.string "Hä? Nein, nein, ich behandle dich nicht\n"
+	.string "wie meine persönliche Sklavin!\p"
+	.string "Du hast den Kampf verloren, also musst\n"
+	.string "du zur Strafe das Brot kaufen!\p"
+	.string "Ich würde dich nie wie eine Sklavin\n"
+	.string "behandeln, MEG! Du bist mir viel zu\l"
+	.string "wichtig!\p"
+	.string "Ich muss jetzt los. Zeit für unseren\n"
+	.string "Snack!$"
+
+MatchCall_PersonalizedText28_DE:
+	.string "Ich liebe POKéMON! Hier ist {STR_VAR_1}\n"
+	.string "vom FANKLUB!\p"
+	.string "Das musst du hören! Mein süßes\n"
+	.string "POKéMON…\p"
+	.string "Schnorch! Wahaha! Mehr kann ich nicht\n"
+	.string "sagen! Das ist ein Geheimnis! Es ist\l"
+	.string "einfach zu süß für Worte!\p"
+	.string "Oh, mein süßes {STR_VAR_2} bettelt um\n"
+	.string "einen {POKEBLOCK}!\p"
+	.string "Das ist der Inbegriff von Niedlichkeit!\p"
+	.string "Sorry, ich kann jetzt nicht reden! Das\n"
+	.string "erzähle ich dir nächstes Mal!$"
+
+MatchCall_PersonalizedText29_DE:
+	.string "Ohoho!\p"
+	.string "Hier ist {STR_VAR_1}! Ich muss dir\n"
+	.string "unbedingt von meinem Liebling erzählen!\p"
+	.string "Bitte, du musst mir zuhören. Es geht um\n"
+	.string "mein geliebtes {STR_VAR_2}.\p"
+	.string "Wann immer es jemand hochhebt, springt\n"
+	.string "es direkt in meine Arme!\p"
+	.string "Oh… Oh… Kann es etwas Seligeres geben?\p"
+	.string "Oh, es fühlt sich so himmlisch an!\p"
+	.string "Ich bin so froh, dass ich etwas von\n"
+	.string "meinem Glück mit dir teilen konnte.\p"
+	.string "Nun, ich muss los. Tschüss!$"
+
+MatchCall_PersonalizedText3_DE:
+	.string "Hallo! Hier ist {STR_VAR_1}.\p"
+	.string "Ich liebe es, wo ich gerade bin. Es\n"
+	.string "duftet so herrlich süß!\p"
+	.string "Ich glaube, jemand hat BEEREN\n"
+	.string "gepflanzt, und jetzt blühen sie.\p"
+	.string "Bis irgendwann!$"
+
+MatchCall_PersonalizedText30_DE:
+	.string "Ich bin… {STR_VAR_1}. Man nennt mich\n"
+	.string "einen EXPERTEN.\p"
+	.string "Aber eines weiß ich. Aus eigener Kraft\n"
+	.string "könnte ich kein EXPERTE sein.\p"
+	.string "Nur mit Hilfe der POKéMON kann ein\n"
+	.string "TRAINER zum EXPERTEN werden.\p"
+	.string "Hmpf! Ich glaube, da habe ich etwas\n"
+	.string "Tiefgründiges gesagt!\p"
+	.string "Ich verabschiede mich in bester\n"
+	.string "Stimmung!$"
+
+MatchCall_PersonalizedText31_DE:
+	.string "Hier ist {STR_VAR_1}. Schön, mit dir zu\n"
+	.string "plaudern!\p"
+	.string "Ich fühle mich lebendig und erfrischt in\n"
+	.string "diesem heißen Quellbad.\p"
+	.string "Seit unserem Treffen habe ich gegen\n"
+	.string "junge TRAINER gekämpft, aber du bist\l"
+	.string "immer noch der Beste von allen.\p"
+	.string "Ich stelle mir vor, im Alter wirst du ein\n"
+	.string "EXPERTE! Ohohoho…$"
+
+MatchCall_PersonalizedText32_DE:
+	.string "Juhu! Hier ist {STR_VAR_1}! Was gibt’s?\p"
+	.string "Vielleicht bilde ich mir das ein, aber\n"
+	.string "wenn ich Kämpfe gewinne, fühlt sich\l"
+	.string "meine kurze Hose irgendwie besser an.\l"
+	.string "Vom Stoff her.\p"
+	.string "Was ich damit meine? Schwer zu erklären,\n"
+	.string "aber… Wie sag ich’s… Meine Hose fühlt\l"
+	.string "sich seidiger an!\p"
+	.string "Und als ich gegen dich gekämpft habe,\n"
+	.string "{PLAYER}, fühlte sie sich eklig und rau\l"
+	.string "an.\p"
+	.string "… … … … … … Das hast du doch nicht\n"
+	.string "wirklich geglaubt? Ehehehe, das war’s!\l"
+	.string "Tschüss!$"
+
+MatchCall_PersonalizedText33_DE:
+	.string "Ahoi! {STR_VAR_1} hier!\p"
+	.string "Wie immer angle ich mit voller Hingabe!\p"
+	.string "Gibt es außer Meer und Flüssen noch\n"
+	.string "andere Orte zum Angeln?\p"
+	.string "Ich habe diesen unbändigen Drang,\n"
+	.string "einfach überall zu angeln!\p"
+	.string "Oh, Mist, verflixt! Meine Schnur ist\n"
+	.string "verheddert!\p"
+	.string "Ich muss los! Such mir neue\n"
+	.string "Angelplätze!$"
+
+MatchCall_PersonalizedText34_DE:
+	.string "Hey! Hier ist {STR_VAR_1}. Lässt du es\n"
+	.string "locker angehen?\p"
+	.string "Schon als Kind war ich immer die Ruhe\n"
+	.string "selbst, weißt du?\p"
+	.string "Ich war nie der Typ, der sich stresst\n"
+	.string "oder etwas überstürzt.\p"
+	.string "Und trotzdem, stell dir vor, bin ich\n"
+	.string "jetzt TRIATHLET.\p"
+	.string "Man weiß eben nie, wohin einen das Leben\n"
+	.string "führt, verstehst du?\p"
+	.string "Du bist jetzt TRAINER, aber wer weiß,\n"
+	.string "was die Zukunft bringt?\p"
+	.string "Stell dir vor, du wärst Lehrer oder\n"
+	.string "vielleicht Künstler. Cool, oder?\p"
+	.string "Aber hey, bleib cool. Lass es locker\n"
+	.string "angehen. Bis dann.$"
+
+MatchCall_PersonalizedText35_DE:
+	.string "Hier ist {STR_VAR_1}! Ich fahre gerade\n"
+	.string "Rad.\p"
+	.string "Ich liebe Schwimmen und Laufen, aber\n"
+	.string "Radfahren ist meine große Liebe!\p"
+	.string "Dabei fühle ich mich, als wäre ich eins\n"
+	.string "mit dem Wind.\p"
+	.string "Es berauscht mich, als würde ich\n"
+	.string "fliegen!\p"
+	.string "Okay! Heute stelle ich einen neuen\n"
+	.string "Rekord auf dem RADWEG auf!\p"
+	.string "Du solltest es auch versuchen! Bis\n"
+	.string "dann!$"
+
+MatchCall_PersonalizedText36_DE:
+	.string "Yo, hier ist {STR_VAR_1}! Ich stecke\n"
+	.string "mitten in einem Triathlon!\p"
+	.string "Aber hey, für ein Schwätzchen habe ich\n"
+	.string "immer Zeit!\p"
+	.string "Mit POKéMON zu trainieren, fühlt sich\n"
+	.string "mächtig gut an!\p"
+	.string "Ohne Worte sind wir im Einklang, als\n"
+	.string "hätten wir ein gemeinsames Herz.\p"
+	.string "Das inspiriert mich!\p"
+	.string "Keuch… Reden beim Laufen… Mir geht die\n"
+	.string "Puste aus… Keuch… Muss… los…$"
+
+MatchCall_PersonalizedText37_DE:
+	.string "Hi, hier ist {STR_VAR_1}. Wenn du deine\n"
+	.string "Ausdauer verbessern willst, ist\l"
+	.string "Höhentraining das Richtige!\p"
+	.string "Versuch mal, auf einem Berggipfel zu\n"
+	.string "laufen. Du schnappst im Nu nach Luft!\p"
+	.string "Mir geht auch der Sauerstoff aus! Bis\n"
+	.string "dann!$"
+
+MatchCall_PersonalizedText38_DE:
+	.string "Oh, hier ist {STR_VAR_1}, hallo.\p"
+	.string "Ich bin viel geschwommen, aber ich\n"
+	.string "komme einfach nicht in PRACHTPOLIS\l"
+	.string "CITY an.\p"
+	.string "Vielleicht schwimme ich nur im Kreis.\p"
+	.string "Nein, nein, das kann nicht sein.\n"
+	.string "Wahahaha. Mach’s gut!$"
+
+MatchCall_PersonalizedText39_DE:
+	.string "Hey, hier ist {STR_VAR_1}… Hoppla!\p"
+	.string "Platsch!\p"
+	.string "Blubb-blubb-blubb-blubb…\p"
+	.string "Platsch!\p"
+	.string "Schnüffel-schnüffel!\n"
+	.string "Schnüffel-schnüffel!\p"
+	.string "Hey! Sorry! Ich hatte mich gerade mit\n"
+	.string "Sonnenöl eingecremt.\p"
+	.string "Da ist mir der POKéNAV aus der Hand ins\n"
+	.string "Wasser gerutscht!\p"
+	.string "Aber Mann, der POKéNAV von DEVON ist\n"
+	.string "robust. Er hat das Bad überlebt!\p"
+	.string "Jedenfalls bin ich beim Sonnenbaden,\n"
+	.string "also plaudern wir ein andermal.$"
+
+MatchCall_PersonalizedText4_DE:
+	.string "Hallo! Dreißig Jahre Forschungsreisen,\n"
+	.string "{STR_VAR_1} zu Diensten!\p"
+	.string "Du reist anscheinend voller Energie\n"
+	.string "überall herum.\p"
+	.string "Hast du neue Ruinen entdeckt? Erzähl\n"
+	.string "es mir bitte, wenn ja!\p"
+	.string "Und nun entschuldige mich, ich muss\n"
+	.string "Ruinen erforschen.$"
+
+MatchCall_PersonalizedText40_DE:
+	.string "Hallo, hier ist {STR_VAR_1}.\p"
+	.string "Von den drei Triathlon-Disziplinen mag\n"
+	.string "ich Schwimmen am liebsten.\p"
+	.string "Aber wenn ich zu lange im Meer bleibe,\n"
+	.string "werde ich dann nicht ganz schrumpelig?\p"
+	.string "Uuh, Triathlon ist so eine zermürbende\n"
+	.string "Prüfung der menschlichen Ausdauer!\l"
+	.string "Tschüss!$"
+
+MatchCall_PersonalizedText41_DE:
+	.string "Hallo, {PLAYER}. {STR_VAR_1} hier.\p"
+	.string "Wie geht es deinen POKéMON?\p"
+	.string "Meine DRACHEN-POKéMON scheinen in\n"
+	.string "Bestform zu sein. Bis dahin.$"
+
+MatchCall_PersonalizedText42_DE:
+	.string "{STR_VAR_1} hier.\p"
+	.string "Mein {STR_VAR_2} ist seit letztem Mal\n"
+	.string "noch stärker geworden.\p"
+	.string "Gegen dich verliere ich nicht noch\n"
+	.string "einmal. Wart’s nur ab!\p"
+	.string "Bis dann!$"
+
+MatchCall_PersonalizedText43_DE:
+	.string "Hier ist {STR_VAR_1}.\p"
+	.string "Ich habe meine Studien in der Kunst des\n"
+	.string "Verbergens fortgesetzt.\p"
+	.string "Aber ich war zu erfolgreich. Niemand\n"
+	.string "konnte mich finden. Mein Erfolg macht\l"
+	.string "mich einsam…\p"
+	.string "Wie Rauch verschwinde ich! Lebe wohl!$"
+
+MatchCall_PersonalizedText44_DE:
+	.string "Hier ist {STR_VAR_1}. Seit unserem\n"
+	.string "Treffen habe ich weiter trainiert.\p"
+	.string "Mein {STR_VAR_2} wird ziemlich stark.\p"
+	.string "Training am Strand ist effektiv, genau\n"
+	.string "wie ich dachte. Tschüss!$"
+
+MatchCall_PersonalizedText45_DE:
+	.string "Wie geht es dir? Hier ist {STR_VAR_1}.\p"
+	.string "Ob diese eklige Vulkanasche wohl bald\n"
+	.string "aufhört zu fallen?\p"
+	.string "Wenn sie zu hoch wird, verdeckt sie das\n"
+	.string "Muster auf meinem Sonnenschirm…\p"
+	.string "Versprechen wir uns, dass wir uns\n"
+	.string "wiedersehen!$"
+
+MatchCall_PersonalizedText46_DE:
+	.string "Hi, {STR_VAR_1} hier.\p"
+	.string "Wusstest du, dass man im Meer leichter\n"
+	.string "treibt als im Schwimmbad?\p"
+	.string "Wenn man einfach still liegt, treibt der\n"
+	.string "Körper von allein.\p"
+	.string "Aber pass auf, dass du nicht zu weit\n"
+	.string "hinausgetragen wirst, wenn du zu lange\l"
+	.string "treibst.\p"
+	.string "…Wo bin ich eigentlich? Ich muss los!$"
+
+MatchCall_PersonalizedText47_DE:
+	.string "Oh, {PLAYER}, hallo! Hier ist {STR_VAR_1}.\n"
+	.string "Ich bin gerade in den Bergen.\p"
+	.string "Aber der Boden ist zu holprig. Hier kann\n"
+	.string "ich mein Zelt nicht aufschlagen…\p"
+	.string "Oh, ich habe eine geniale Idee!\p"
+	.string "Vielleicht können meine POKéMON den\n"
+	.string "Boden hier platt stampfen!\p"
+	.string "Das probiere ich aus! Tschüss!$"
+
+MatchCall_PersonalizedText48_DE:
+	.string "Oh, hi, hi, hier ist {STR_VAR_1}!\p"
+	.string "Ich ziehe mit LIV POKéMON auf! Wir\n"
+	.string "geben uns ganz viel Mühe!\p"
+	.string "Wenn wir uns noch mehr anstrengen,\n"
+	.string "werden wir dann Nummer eins? Tschüss!$"
+
+MatchCall_PersonalizedText49_DE:
+	.string "{STR_VAR_1} hier!\p"
+	.string "Ich bin SEEMANN, aber gerade nicht auf\n"
+	.string "einem Boot.\p"
+	.string "Da frage ich mich: Wie nennt man einen\n"
+	.string "SEEMANN an Land?\p"
+	.string "Darüber denke ich nach, während ich auf\n"
+	.string "die Wellen starre.\p"
+	.string "Alles klar, bis zum nächsten Mal!$"
+
+MatchCall_PersonalizedText5_DE:
+	.string "Hier ist {STR_VAR_1}!\p"
+	.string "Weißt du, was ich heute mache? Ich\n"
+	.string "schaue vom Strand aus den Wellen zu!\p"
+	.string "Seufz… Die Wellen glitzern so. Von hier\n"
+	.string "ist das Meer am schönsten. Ich kriege\l"
+	.string "Hunger, also tschüss!$"
+
+MatchCall_PersonalizedText50_DE:
+	.string "Hier ist {STR_VAR_1}. Und? Neue POKéMON\n"
+	.string "gefangen?\p"
+	.string "Wenn du ein neues POKéMON fängst,\n"
+	.string "musst du es mir zeigen.\p"
+	.string "Ich bettle nicht darum, ehrlich. Ich\n"
+	.string "warte. Bis dann.$"
+
+MatchCall_PersonalizedText51_DE:
+	.string "Hier ist {STR_VAR_1}.\p"
+	.string "Ziehst du deine POKéMON optimal auf?\p"
+	.string "Wo ich bin, ist die Luft sauber. Die\n"
+	.string "perfekte Umgebung, um POKéMON\l"
+	.string "aufzuziehen.\p"
+	.string "Wenn du dich aufs Aufziehen von\n"
+	.string "POKéMON konzentrieren willst, solltest\l"
+	.string "du nach {STR_VAR_2} kommen. Mach’s gut.$"
+
+MatchCall_PersonalizedText52_DE:
+	.string "Hi, hier ist {STR_VAR_1}.\p"
+	.string "Ich habe meinem {STR_VAR_2} einen {POKEBLOCK}\n"
+	.string "gegeben. Es schien ihm sehr zu\l"
+	.string "schmecken.\p"
+	.string "POKéMON haben wohl Vorlieben und\n"
+	.string "Abneigungen bei {POKEBLOCK}.\p"
+	.string "Das finde ich faszinierend. Mach’s gut.$"
+
+MatchCall_PersonalizedText53_DE:
+	.string "{STR_VAR_1} hier.\p"
+	.string "Wenn man mit POKéMON zusammenarbeitet,\n"
+	.string "kann man es sich in der Wildnis\l"
+	.string "gemütlich machen.\p"
+	.string "Alle sollten das erkennen und mehr mit\n"
+	.string "POKéMON zusammenarbeiten.\p"
+	.string "Das wäre ideal. Das finde ich wirklich.\p"
+	.string "Ich glaube, du bist auf dem richtigen\n"
+	.string "Weg! Bis später!$"
+
+MatchCall_PersonalizedText54_DE:
+	.string "Hi, hier ist {STR_VAR_1}. Du weißt schon,\n"
+	.string "der TRAINER, der immer vorbereitet ist!\p"
+	.string "{PLAYER}, hast du genug Items? Sind\n"
+	.string "deine POKéMON einsatzbereit?\p"
+	.string "Immer alles perfekt in Ordnung zu\n"
+	.string "halten, ist das Geheimnis einer\l"
+	.string "gelingenden Reise.\p"
+	.string "Ich sollte meine eigenen Vorräte\n"
+	.string "prüfen! Sei wachsam!$"
+
+MatchCall_PersonalizedText55_DE:
+	.string "Hier ist {STR_VAR_1}! Hier ist\n"
+	.string "{STR_VAR_1}!\p"
+	.string "{STR_VAR_2} ist eine viel befahrene\n"
+	.string "Strecke, deshalb fordern mich jeden Tag\l"
+	.string "alle möglichen TRAINER heraus.\p"
+	.string "Heute habe ich fünf Kämpfe gewonnen\n"
+	.string "und nur drei verloren!\p"
+	.string "Wie lief es bei dir heute? Erzähl es mir\n"
+	.string "nächstes Mal, okay?$"
+
+MatchCall_PersonalizedText56_DE:
+	.string "Ich bin’s, {STR_VAR_1}.\p"
+	.string "Ich bin beliebt, weil ich viele\n"
+	.string "KÄFER-POKéMON habe, oder?\p"
+	.string "Na ja, heute habe ich einen Haufen\n"
+	.string "meiner Lieblingskäfer mit in die Schule\l"
+	.string "genommen.\p"
+	.string "Das Mädchen, das ich mag, hat\n"
+	.string "angefangen zu weinen! Lach ruhig, wenn\l"
+	.string "du willst.\p"
+	.string "Ich muss ihr beibringen, was\n"
+	.string "KÄFER-POKéMON so toll macht.\p"
+	.string "Schnief… Bis dann!$"
+
+MatchCall_PersonalizedText57_DE:
+	.string "Hah! Hah! Hah! Hah!\p"
+	.string "Hi! Hier ist {STR_VAR_1}! Hah! Hah!\p"
+	.string "Plaudern… beim Klettern… ist harte\n"
+	.string "Arbeit… Hah! Hah!\p"
+	.string "Urgh! Uff… Jetzt wird es steiler… Wir\n"
+	.string "plaudern… ein andermal… Hah! Hah! Hah!$"
+
+MatchCall_PersonalizedText58_DE:
+	.string "Oh, hi!\p"
+	.string "Ich suche immer noch mit KIRA nach\n"
+	.string "Schätzen!\p"
+	.string "Vielleicht gibt es hier gar keinen\n"
+	.string "Schatz…\p"
+	.string "Aber das Wichtigste ist, dass ich\n"
+	.string "zusammen mit KIRA suche.\p"
+	.string "Oh, hey, KIRA! W-warum bist du sauer?\p"
+	.string "Ich ignoriere dich doch nicht, Schatz!\n"
+	.string "Du bist meine Einzige!\p"
+	.string "…{PLAYER}, ich muss los, tschüss!$"
+
+MatchCall_PersonalizedText59_DE:
+	.string "Hier ist {STR_VAR_1}!\p"
+	.string "Ich war zum Training wieder in der ARENA\n"
+	.string "von FAUSTAUHAVEN.\p"
+	.string "KAMILLO, der ARENALEITER, scheint\n"
+	.string "jetzt stärker zu sein.\p"
+	.string "Irgendwas mit Abhärtung durch die\n"
+	.string "wilden Wellen…\p"
+	.string "Aber er ist immer noch so cool wie eh und\n"
+	.string "je. Die Damen lieben ihn! Ehrlich gesagt\l"
+	.string "macht mich das neidisch.\p"
+	.string "Ob sein Freund BRUNO wohl genauso ist\n"
+	.string "wie KAMILLO?\p"
+	.string "Du weißt schon, ganz verschwitzt oder\n"
+	.string "müffelnd und nennt Leute gern “große\l"
+	.string "Welle”, so in der Art.\p"
+	.string "Aber hey, diese Eifersucht ist nicht\n"
+	.string "sehr anständig, oder?\p"
+	.string "Vergiss einfach, dass wir dieses\n"
+	.string "Gespräch geführt haben, okay? Mach’s\l"
+	.string "gut!$"
+
+MatchCall_PersonalizedText6_DE:
+	.string "Mampf-kau… Oh, hallo, hier ist\n"
+	.string "{STR_VAR_1}. Ich liebe es, am Strand zu\l"
+	.string "essen.\p"
+	.string "Meinen POKéMON und mir geht es super.\n"
+	.string "Wir sind voll aufgetankt! Ich gehe\l"
+	.string "schwimmen. Tschüss!$"
+
+MatchCall_PersonalizedText60_DE:
+	.string "Es ist mir eine Freude, mit einem jungen\n"
+	.string "TRAINER wie dir zu plaudern.\p"
+	.string "Ich stelle mir vor, dass du POKéMON in\n"
+	.string "jedem Alter genießen wirst.\p"
+	.string "Wäre es nicht schön, wenn du eine\n"
+	.string "Partnerschaft wie unsere hättest?\p"
+	.string "Natürlich genießt du, {PLAYER}, schon\n"
+	.string "jetzt das Vertrauen und die\l"
+	.string "Freundschaft deiner POKéMON.\p"
+	.string "Du hast schon das Zeug zu langen,\n"
+	.string "beständigen Beziehungen!\p"
+	.string "Hahaha! Lass dich niemals entmutigen!$"
+
+MatchCall_PersonalizedText61_DE:
+	.string "Hi, hier ist {STR_VAR_1}! Wir haben\n"
+	.string "gerade einen Kampf gewonnen!\p"
+	.string "Wir gewinnen nicht oft, aber es war\n"
+	.string "gegen diesen coolen SCHWIMMER.\p"
+	.string "Meine Schwester war stinksauer!\p"
+	.string "Sie wollte so tun, als wäre sie schwach,\n"
+	.string "um Eindruck zu machen!\p"
+	.string "Sie staucht mich immer zusammen, ob wir\n"
+	.string "gewinnen oder verlieren!\p"
+	.string "{PLAYER}, kannst du ihr nächstes Mal\n"
+	.string "etwas sagen?\p"
+	.string "Okay, bis dann!$"
+
+MatchCall_PersonalizedText62_DE:
+	.string "{STR_VAR_1} hier, ja. Ich bin gestern\n"
+	.string "aufs Meer hinausgefahren.\p"
+	.string "Ich hatte gehofft, eine neue Ruine zum\n"
+	.string "Erforschen zu finden.\p"
+	.string "Aber die Strömung hat mich irgendwie\n"
+	.string "wieder zurück zum Ausgangspunkt\l"
+	.string "getragen.\p"
+	.string "Im Kämpfen bin ich auch noch schwach…\n"
+	.string "Spotte ruhig… Aber ich gebe nicht auf.\p"
+	.string "Mein Tag wird kommen, wenn ich eine neue\n"
+	.string "Ruine entdecke!\p"
+	.string "Das ist alles, was ich zu sagen habe!\n"
+	.string "Lebe wohl!$"
+
+MatchCall_PersonalizedText63_DE:
+	.string "Ahoi! Ich bin’s, {STR_VAR_1}! Ich bin\n"
+	.string "gerade auf ROUTE 108! Also da, wo ich\l"
+	.string "immer bin!\p"
+	.string "Heute ist eine bildhübsche SCHWIMMERIN\n"
+	.string "an mir vorbeigeschwommen!\p"
+	.string "Da habe ich sie mit einem Ruf\n"
+	.string "erschreckt!\p"
+	.string "Und sie hat mir einen bösen Blick\n"
+	.string "zugeworfen!\p"
+	.string "Das war’s von ROUTE 108! Präsentiert\n"
+	.string "von {STR_VAR_1}!$"
+
+MatchCall_PersonalizedText64_DE:
+	.string "Hier ist {STR_VAR_1}!\p"
+	.string "Ich habe ziemlich viel zu tun, aber ich\n"
+	.string "wollte dir sagen, dass ich heute wieder\l"
+	.string "fünf TRAINER besiegt habe.\p"
+	.string "Wenn ich so weitermache, kann ich dich\n"
+	.string "nächstes Mal wahrscheinlich schlagen.\p"
+	.string "Ich glaube, wir werden gute Rivalen, du\n"
+	.string "und ich. Bis dahin!$"
+
+MatchCall_PersonalizedText7_DE:
+	.string "Hallo, hier ist {STR_VAR_1}…\p"
+	.string "Ich bin diese ganze ASS-TRAINER-Sache\n"
+	.string "ein bisschen leid…\p"
+	.string "Alle halten mich für einen perfekten\n"
+	.string "TRAINER, und deshalb versuche ich,\l"
+	.string "diesen Erwartungen gerecht zu werden.\p"
+	.string "Aber das gehört wohl dazu, wenn man\n"
+	.string "ASS-TRAINER ist.\p"
+	.string "Ich muss mich einfach zusammenreißen…\n"
+	.string "und lächelnd durchhalten.\p"
+	.string "Du bist der einzige Mensch, dem ich mich\n"
+	.string "so anvertrauen kann.\p"
+	.string "Aber keine Sorge, wenn wir uns\n"
+	.string "wiedersehen, jammere ich nicht!$"
+
+MatchCall_PersonalizedText8_DE:
+	.string "Juhu, hier ist {STR_VAR_1}! Wie geht es\n"
+	.string "dir?\p"
+	.string "Ich ziehe meine POKéMON mit dir als Ziel\n"
+	.string "auf.\p"
+	.string "Bei unserem nächsten Kampf will ich\n"
+	.string "nicht verlieren.\p"
+	.string "Ist es nicht toll, TRAINER-Freunde zu\n"
+	.string "haben? Lass uns wieder treffen!$"
+
+MatchCall_PersonalizedText9_DE:
+	.string "Hier ist {STR_VAR_1}… Gerade eben,\n"
+	.string "hinter dir… War da nicht etwas…?\p"
+	.string "Die Kraft der POKéMON, die hier am\n"
+	.string "PYROBERG schlafen…\p"
+	.string "Sie erzählt mir von dir…\p"
+	.string "Du solltest schnell weggehen und dich\n"
+	.string "nie wieder umdrehen…\p"
+	.string "Kicher… Lebe wohl…$"
+
+MatchCall_PositiveBattleText1_DE:
+	.string "Hi! {PLAYER}, hallo! Hier ist {STR_VAR_1}!\p"
+	.string "Ich habe vorhin gegen einen anderen\n"
+	.string "TRAINER gekämpft. Ich habe gewonnen!\l"
+	.string "Gewonnen!\p"
+	.string "Mein {STR_VAR_2} hat sich so\n"
+	.string "angestrengt. Das ist so toll!$"
+
+MatchCall_PositiveBattleText10_DE:
+	.string "Oh, {PLAYER}, hallo… Hier ist {STR_VAR_1}.\p"
+	.string "Wie geht es dir so?\p"
+	.string "Meine POKéMON scheinen voller Energie\n"
+	.string "zu sein.\p"
+	.string "Ich habe gerade mit ihnen einen Kampf\n"
+	.string "gewonnen. Bis dann.$"
+
+MatchCall_PositiveBattleText11_DE:
+	.string "Ah, {PLAYER}. Hier ist {STR_VAR_1}.\p"
+	.string "Hattest du in letzter Zeit Kämpfe? Ich\n"
+	.string "habe heute schon wieder gewonnen!\p"
+	.string "Ich bin in Fahrt! Gahahaha! Na, bis\n"
+	.string "dann!$"
+
+MatchCall_PositiveBattleText12_DE:
+	.string "Hallo, {PLAYER}. Ich bin’s, {STR_VAR_1}.\p"
+	.string "Dir geht es hoffentlich gut? Ich\n"
+	.string "strotze noch vor Lebenskraft!\p"
+	.string "Gerade eben habe ich wieder einen Kampf\n"
+	.string "gewonnen. Euch jungem Volk mache ich\l"
+	.string "noch lange nicht Platz!$"
+
+MatchCall_PositiveBattleText13_DE:
+	.string "Ah, hallo, {PLAYER}! Hier ist {STR_VAR_1}!\p"
+	.string "Ich hoffe, es geht dir gut. Ich bin noch\n"
+	.string "ganz schön schwungvoll!\p"
+	.string "Ich habe gerade schon wieder einen\n"
+	.string "Kampf gewonnen. Oh, gegen junge Leute\l"
+	.string "verliere ich noch nicht!\p"
+	.string "Bis bald!$"
+
+MatchCall_PositiveBattleText14_DE:
+	.string "Oh, hallo, {PLAYER}. Hier ist {STR_VAR_1}.\p"
+	.string "Ich hatte vor Kurzem einen Kampf, und\n"
+	.string "mein {STR_VAR_2} war außergewöhnlich!\p"
+	.string "Ich wünschte, du hättest es sehen\n"
+	.string "können, {PLAYER}. Tschüss!$"
+
+MatchCall_PositiveBattleText2_DE:
+	.string "Hallo, {PLAYER}! Hier ist {STR_VAR_1}!\p"
+	.string "Ich hatte gestern einen Kampf und habe\n"
+	.string "gewonnen! Fantastisch!$"
+
+MatchCall_PositiveBattleText3_DE:
+	.string "Hey, {PLAYER}! Ich bin’s, {STR_VAR_1}! Wie\n"
+	.string "laufen deine Kämpfe?\p"
+	.string "Ich hatte neulich einen Kampf, und mein\n"
+	.string "{STR_VAR_2} hat groß aufgetrumpft!\p"
+	.string "Beim nächsten Kampf gegen dich,\n"
+	.string "{PLAYER}, verliere ich nicht!$"
+
+MatchCall_PositiveBattleText4_DE:
+	.string "Hey, {PLAYER}. {STR_VAR_1} hier.\p"
+	.string "Ich hatte vorhin einen Kampf. Ich habe\n"
+	.string "gewonnen, aber es war knapp.\p"
+	.string "Mein {STR_VAR_2} hat eine inspirierte\n"
+	.string "Vorstellung abgeliefert.$"
+
+MatchCall_PositiveBattleText5_DE:
+	.string "Hiya, {PLAYER}! Hier ist {STR_VAR_1}.\p"
+	.string "Wie geht es dir? Kämpfst du viel?\p"
+	.string "Ich habe gerade erst gewonnen! Mein\n"
+	.string "{STR_VAR_2} war brillant!\p"
+	.string "Wart’s ab. Nächstes Mal schlage ich\n"
+	.string "dich! Also, mach’s gut!$"
+
+MatchCall_PositiveBattleText6_DE:
+	.string "Hey, {PLAYER}. {STR_VAR_1} hier.\p"
+	.string "Wie läuft es bei dir?\p"
+	.string "Ich habe gerade eine Glückssträhne.\n"
+	.string "Eben habe ich wieder einen Kampf\l"
+	.string "gewonnen.\p"
+	.string "Bei unserem nächsten Kampf verliere ich\n"
+	.string "ganz bestimmt nicht!$"
+
+MatchCall_PositiveBattleText7_DE:
+	.string "{PLAYER}? {STR_VAR_1} hier.\p"
+	.string "Mein {STR_VAR_2} ist eine Wucht! Es hat\n"
+	.string "mir gerade wieder einen Sieg beschert!\p"
+	.string "Ich kann den Rückkampf gegen dich kaum\n"
+	.string "erwarten.$"
+
+MatchCall_PositiveBattleText8_DE:
+	.string "Oh, {PLAYER}, wie geht es dir? Hier\n"
+	.string "spricht {STR_VAR_1}.\p"
+	.string "Ich hoffe, es geht dir gut. Ich wollte\n"
+	.string "dir erzählen, dass ich gerade gewonnen\l"
+	.string "habe.\p"
+	.string "Mein {STR_VAR_2} hat sich für den Sieg\n"
+	.string "besonders angestrengt.\p"
+	.string "Bis bald!$"
+
+MatchCall_PositiveBattleText9_DE:
+	.string "Oh, {PLAYER}, hallo! Hier ist {STR_VAR_1}!\p"
+	.string "Wie halten sich deine POKéMON? Meine\n"
+	.string "haben gerade einen Kampf gewonnen!\p"
+	.string "Mein {STR_VAR_2} war spektakulär, muss\n"
+	.string "ich sagen!\p"
+	.string "Ich wünschte, ich hätte es dir zeigen\n"
+	.string "können! Bis bald!$"
+
+MatchCall_SameRouteBattleRequestText1_DE:
+	.string "Hi! {PLAYER}, hallo! Hier ist {STR_VAR_1}.\p"
+	.string "Hä? Moment, du bist bei {STR_VAR_2}?\p"
+	.string "Oh, wow, dann müssen wir kämpfen! Ich\n"
+	.string "warte auf dich! Bis gleich!$"
+
+MatchCall_SameRouteBattleRequestText10_DE:
+	.string "Oh, {PLAYER}, hallo… Hier ist {STR_VAR_1}.\p"
+	.string "Wie geht es dir? Oh, du bist bei\n"
+	.string "{STR_VAR_2}.\p"
+	.string "Dann sollten wir jetzt kämpfen.\p"
+	.string "Ich bin bereit und warte. Beeil dich!$"
+
+MatchCall_SameRouteBattleRequestText11_DE:
+	.string "Ah, {PLAYER}. Hier ist {STR_VAR_1}.\p"
+	.string "Ah, du bist also gerade bei {STR_VAR_2}?\p"
+	.string "Na, dann müssen wir doch kämpfen,\n"
+	.string "findest du nicht?\p"
+	.string "Ich warte hier auf dich! Bis ganz\n"
+	.string "gleich!$"
+
+MatchCall_SameRouteBattleRequestText12_DE:
+	.string "Hallo, {PLAYER}. Ich bin’s, {STR_VAR_1}.\n"
+	.string "Wo bist du wohl gerade?\p"
+	.string "{STR_VAR_2}? Das ist ja ganz in der\n"
+	.string "Nähe!\p"
+	.string "Was hältst du von einem Kampf, jetzt\n"
+	.string "gleich?\p"
+	.string "Ich kann warten. Bis gleich!$"
+
+MatchCall_SameRouteBattleRequestText13_DE:
+	.string "Ah, hallo, {PLAYER}! Hier ist {STR_VAR_1}!\p"
+	.string "Ich hoffe, es geht dir gut. Oh, du bist\n"
+	.string "bei {STR_VAR_2}?\p"
+	.string "Das ist nicht weit weg, also komm zu mir\n"
+	.string "für einen Kampf.\p"
+	.string "Ich warte auf dich. Bis dahin.$"
+
+MatchCall_SameRouteBattleRequestText14_DE:
+	.string "Oh, hallo, {PLAYER}. Hier ist {STR_VAR_1}.\p"
+	.string "Du bist wo? …{STR_VAR_2}? Das ist ganz\n"
+	.string "nah.\p"
+	.string "Findest du nicht, wir sollten kämpfen?\p"
+	.string "Ich halte nach dir Ausschau! Tschüss!$"
+
+MatchCall_SameRouteBattleRequestText2_DE:
+	.string "Hallo, {PLAYER}! Hier ist {STR_VAR_1}.\p"
+	.string "Oh? Du bist gerade zufällig bei\n"
+	.string "{STR_VAR_2}?\p"
+	.string "Möchtest du jetzt kämpfen? Ich warte\n"
+	.string "auf dich! Bis gleich!$"
+
+MatchCall_SameRouteBattleRequestText3_DE:
+	.string "Hey, {PLAYER}! Ich bin’s, {STR_VAR_1}.\p"
+	.string "Oh, hey, bist du gerade bei {STR_VAR_2}?\p"
+	.string "Wie wär’s mit einem Kampf gegen mich,\n"
+	.string "jetzt sofort?\p"
+	.string "Ich verliere nicht noch einmal! Ich\n"
+	.string "warte! Bis gleich!$"
+
+MatchCall_SameRouteBattleRequestText4_DE:
+	.string "Hey, {PLAYER}. {STR_VAR_1} hier.\p"
+	.string "Wo bist du gerade? Hä? {STR_VAR_2}?\p"
+	.string "Willst du jetzt kämpfen? Ich warte auf\n"
+	.string "dich. Bis gleich!$"
+
+MatchCall_SameRouteBattleRequestText5_DE:
+	.string "Hiya, {PLAYER}! Hier ist {STR_VAR_1}. Wie\n"
+	.string "geht es dir?\p"
+	.string "Wo bist du gerade? {STR_VAR_2}?\p"
+	.string "Na, wie wär’s mit einem schnellen\n"
+	.string "Rückkampf, jetzt sofort?\p"
+	.string "Ich halte nach dir Ausschau. Bis gleich!$"
+
+MatchCall_SameRouteBattleRequestText6_DE:
+	.string "Hey, {PLAYER}. {STR_VAR_1} hier. Wie geht\n"
+	.string "es deinen POKéMON?\p"
+	.string "Oh, wirklich? Du bist bei {STR_VAR_2}?\p"
+	.string "Na, dann sollten wir einen Rückkampf\n"
+	.string "machen.\p"
+	.string "Ich kann warten, klar. Bis gleich!$"
+
+MatchCall_SameRouteBattleRequestText7_DE:
+	.string "…Äh, {PLAYER}? {STR_VAR_1} hier…\p"
+	.string "Oh, du bist zufällig bei {STR_VAR_2}?\p"
+	.string "Dann lass uns kämpfen. Sofort, meine\n"
+	.string "ich.\p"
+	.string "Ich zeige dir meine POKéMON. Ich warte\n"
+	.string "auf dich.$"
+
+MatchCall_SameRouteBattleRequestText8_DE:
+	.string "Oh, {PLAYER}, wie geht es dir? Hier\n"
+	.string "spricht {STR_VAR_1}.\p"
+	.string "Ich hoffe, es geht dir gut. Oh, du bist\n"
+	.string "bei {STR_VAR_2}.\p"
+	.string "Möchtest du dann gegen mich kämpfen?\p"
+	.string "Ich warte auf dich. Bis gleich!$"
+
+MatchCall_SameRouteBattleRequestText9_DE:
+	.string "Oh, {PLAYER}, hallo! Hier ist {STR_VAR_1}!\p"
+	.string "Alles im Griff? Oh, du bist bei\n"
+	.string "{STR_VAR_2}?\p"
+	.string "Oh, na dann, findest du nicht, dass wir\n"
+	.string "kämpfen sollten?\p"
+	.string "Lass mich nicht zu lange warten!$"
+
+MatchCall_Text_BirchRegisterCall_DE:
+	.string "PROF. BIRK: Oh, {PLAYER}! Ich habe schon\n"
+	.string "von dir gehört!\p"
+	.string "Dein POKéNAV hat anscheinend ein\n"
+	.string "Upgrade mit MATCH CALL bekommen.\p"
+	.string "Dann sollte ich mich auch eintragen!\p"
+	.string "So kann ich deinen POKéDEX prüfen, auch\n"
+	.string "wenn du unterwegs bist.\p"
+	.string "… … … … … …$"
+
+MatchCall_Text_Brawly_PostRematch_DE:
+	.string "KAMILLO: {PLAYER}, ich glaube, Kämpfe\n"
+	.string "gegen dich werden mir nie langweilig!$"
+
+MatchCall_Text_Brawly_Preparing_DE:
+	.string "KAMILLO: Hey, {PLAYER}!\p"
+	.string "Ich habe aus unserem Kampf viel\n"
+	.string "gelernt.\p"
+	.string "Ich will mein Training neu aufziehen und\n"
+	.string "dann die ARENA wieder öffnen.\p"
+	.string "Es dauert noch etwas, bis ich die ARENA\n"
+	.string "wieder führen kann.\p"
+	.string "Aber wenn ich sie wieder öffne, will ich,\n"
+	.string "dass du uns noch einmal\l"
+	.string "herausforderst.$"
+
+MatchCall_Text_Brawly_PreparingPostGame_DE:
+	.string "KAMILLO: Hey, {PLAYER}! Glückwunsch!\p"
+	.string "Die Kunde von deinen Taten kam mit dem\n"
+	.string "Gezeitenwind!\p"
+	.string "Ich muss wohl noch mehr an meinem\n"
+	.string "Training arbeiten.\p"
+	.string "Es dauert noch etwas, bis ich die ARENA\n"
+	.string "wieder führen kann.\p"
+	.string "Aber wenn ich sie wieder öffne, will ich,\n"
+	.string "dass du uns noch einmal\l"
+	.string "herausforderst.$"
+
+MatchCall_Text_Brawly_RematchReady_DE:
+	.string "KAMILLO: Hey, {PLAYER}! Meine ARENA ist\n"
+	.string "bereit!\p"
+	.string "Komm jederzeit nach FAUSTAUHAVEN für\n"
+	.string "eine neue Herausforderung!$"
+
+MatchCall_Text_Brendan1_DE:
+	.string "BRIX: Hey, {PLAYER}!\p"
+	.string "MR. BRACK ist als SEEMANN in Rente\n"
+	.string "gegangen, aber manchmal sehe ich ihn\l"
+	.string "noch mit seinem PEEKO auf dem Meer.\p"
+	.string "Er liebt das Meer wohl immer noch.$"
+
+MatchCall_Text_Brendan10_DE:
+	.string "BRIX: Hi, {PLAYER}! Hast du die\n"
+	.string "Nachrichten gehört?\p"
+	.string "KAPT. BRIGG soll auf seiner\n"
+	.string "U-Boot-Expedition die MEERESHÖHLE\l"
+	.string "entdeckt haben.$"
+
+MatchCall_Text_Brendan11_DE:
+	.string "BRIX: Hey, {PLAYER}! Ist das nicht\n"
+	.string "genial?\p"
+	.string "Auch ohne Boot kann man mit einer\n"
+	.string "POKéMON-Attacke das Meer überqueren.\p"
+	.string "Und es gibt eine Attacke, mit der man\n"
+	.string "zum Meeresgrund kommt.\p"
+	.string "Mann, POKéMON können einfach alles!$"
+
+MatchCall_Text_Brendan12_DE:
+	.string "BRIX: Hallo, {PLAYER}! Wie hältst du\n"
+	.string "dich?\p"
+	.string "War dir auf dem Meer schon mal der Weg\n"
+	.string "auf die andere Seite versperrt?\p"
+	.string "Versuch, tief abzutauchen und den\n"
+	.string "Gräben am Grund zu folgen.\p"
+	.string "Wenn du auf der anderen Seite bist,\n"
+	.string "tauch wieder auf. Ganz einfach!$"
+
+MatchCall_Text_Brendan13_DE:
+	.string "BRIX: Hey, {PLAYER}!\p"
+	.string "Wie läuft’s? Füllst du deinen POKéDEX\n"
+	.string "erfolgreich?\p"
+	.string "Ich habe ein Gerücht gehört, dass es\n"
+	.string "uralte POKéMON gibt. Und nicht nur eins,\l"
+	.string "sondern drei!\p"
+	.string "Ich würde so gern wenigstens eins\n"
+	.string "fangen…$"
+
+MatchCall_Text_Brendan14_DE:
+	.string "BRIX: {PLAYER}! Ich habe die Gerüchte\n"
+	.string "gehört!\p"
+	.string "Du hast den ARENALEITER von\n"
+	.string "XENEROVILLE besiegt? Genial!\p"
+	.string "Jetzt bist du schon verdammt nah dran!$"
+
+MatchCall_Text_Brendan15_DE:
+	.string "BRIX: In ganz HOENN gibt es keinen\n"
+	.string "TRAINER, der nicht weiß, wer du bist,\l"
+	.string "{PLAYER}!\p"
+	.string "Wenn ich erzähle, dass ich mit dir\n"
+	.string "befreundet bin, {PLAYER}, werden alle\l"
+	.string "ziemlich neidisch!$"
+
+MatchCall_Text_Brendan2_DE:
+	.string "BRIX: Hey, {PLAYER}!\p"
+	.string "Ich verstehe nicht, warum kleine Orte\n"
+	.string "wie BLÜTENBURG CITY und FAUSTAUHAVEN\l"
+	.string "ARENEN haben.\p"
+	.string "Wo doch die große Hafenstadt\n"
+	.string "GRAPHITPORT CITY keine ARENA hat.\p"
+	.string "Wenn sie dort endlich eine bauen, sollte\n"
+	.string "ich mich als LEITER bewerben.$"
+
+MatchCall_Text_Brendan3_DE:
+	.string "BRIX: Yo, {PLAYER}!\p"
+	.string "Erinnerst du dich an den HOLZFÄLLER in\n"
+	.string "METAROST CITY? Er hatte dort ein Haus,\l"
+	.string "oder?\p"
+	.string "Stell dir vor, sein kleiner Bruder wohnt\n"
+	.string "in MALVENFROH CITY.\p"
+	.string "Rätst du, wie er heißt?\p"
+	.string "… … … … … … … … … … … …\p"
+	.string "Der ZERTRÜMMERER-TYP!$"
+
+MatchCall_Text_Brendan4_DE:
+	.string "BRIX: Diese Stimme… {PLAYER}?\p"
+	.string "Der METAFLURTUNNEL heißt so, weil er\n"
+	.string "METAROST CITY und WIESENFLUR\l"
+	.string "verbindet.\p"
+	.string "Wusstest du das?$"
+
+MatchCall_Text_Brendan5_DE:
+	.string "BRIX: {PLAYER}, was gibt’s?\p"
+	.string "Hey, ich bin gerade auf ROUTE 111.\p"
+	.string "Ich ruhe mich im Haus einer alten Dame\n"
+	.string "nördlich der Wüste aus.\p"
+	.string "Wenn du in der Gegend bist, solltest du\n"
+	.string "sie auch besuchen.$"
+
+MatchCall_Text_Brendan6_DE:
+	.string "BRIX: Hey, {PLAYER}!\p"
+	.string "Wusstest du vom TRUGTURM in der Wüste?\p"
+	.string "Man sagt, er ist wie eine Fata Morgana\n"
+	.string "nur manchmal zu sehen.\p"
+	.string "Den will ich sehen!$"
+
+MatchCall_Text_Brendan7_DE:
+	.string "BRIX: Wer ist da? Oh, {PLAYER}? Rate mal,\n"
+	.string "ich bin gerade auf ROUTE 119.\p"
+	.string "Hier gibt es einen großen Fluss, und es\n"
+	.string "regnet ständig.\p"
+	.string "Ich bin bis auf die Knochen durchnässt!$"
+
+MatchCall_Text_Brendan8_DE:
+	.string "BRIX: {PLAYER}!\p"
+	.string "Der PYROBERG ist eine Gedenkstätte für\n"
+	.string "POKéMON, deren Leben zu Ende gegangen\l"
+	.string "ist.\p"
+	.string "Deshalb wimmelt es dort wohl von\n"
+	.string "GEIST-POKéMON!$"
+
+MatchCall_Text_Brendan9_DE:
+	.string "BRIX: Hey, {PLAYER}.\p"
+	.string "Ich war auf dem Weg zurück zur heißen\n"
+	.string "Quelle in BAD LAVASTADT.\p"
+	.string "Aber beim SCHLOTPFAD bin ich fiesen\n"
+	.string "Gestalten begegnet.\p"
+	.string "Diese Widerlinge… Ich glaube, das war\n"
+	.string "TEAM MAGMA.$"
+
+MatchCall_Text_BrendanRayquazaCall_DE:
+	.string "… … … … … … … … … … … Piep!\p"
+	.string "BRIX: Hey, {PLAYER}! Ich war gerade in\n"
+	.string "PACIFIDLOG.\p"
+	.string "Da habe ich ein riesiges grünes POKéMON\n"
+	.string "über den Himmel fliegen sehen.\p"
+	.string "So etwas Unglaubliches habe ich noch\n"
+	.string "nie gesehen.\p"
+	.string "Ich wünschte, du hättest es sehen\n"
+	.string "können, {PLAYER}.\p"
+	.string "… … … … … … … … … … … Klick!$"
+
+MatchCall_Text_Drake_DE:
+	.string "DRAGAN: Diese Stimme… {PLAYER}, nicht\n"
+	.string "wahr? Du klingst gut…\p"
+	.string "Wie ich höre, gibt es jetzt eine Anlage\n"
+	.string "namens KAMPFZONE, die das Können von\l"
+	.string "TRAINERN prüft.\p"
+	.string "Aber wer echte Kämpfe will, für den gibt\n"
+	.string "es keinen Ersatz für die POKéMON-LIGA!\p"
+	.string "Findest du nicht, {PLAYER}?$"
+
+MatchCall_Text_Flannery_PostRematch_DE:
+	.string "FLAVIA: {PLAYER}… Ich bin sicher, dass\n"
+	.string "du mit jedem Training besser wirst.$"
+
+MatchCall_Text_Flannery_Preparing_DE:
+	.string "FLAVIA: {PLAYER}…\p"
+	.string "In unserem Kampf habe ich gemerkt, wie\n"
+	.string "unreif ich war.\p"
+	.string "Aber ich bin noch nicht fertig!\p"
+	.string "Ich trainiere neu und öffne die ARENA\n"
+	.string "wieder.\p"
+	.string "Wenn es so weit ist, {PLAYER}, fordere\n"
+	.string "uns bitte erneut heraus.$"
+
+MatchCall_Text_Flannery_PreparingPostGame_DE:
+	.string "FLAVIA: Hallo, {PLAYER}? Glückwunsch!\p"
+	.string "Die Kunde von deinem Erfolg hat uns\n"
+	.string "erreicht wie die Hitze eines Vulkans!\p"
+	.string "Unser Training läuft hier sehr gut.\p"
+	.string "Wenn die ARENA bereit ist, erscheint in\n"
+	.string "der MATCH CALL-Liste ein Zeichen neben\l"
+	.string "meinem Namen.$"
+
+MatchCall_Text_Flannery_RematchReady_DE:
+	.string "FLAVIA: Oh, {PLAYER}? Unsere ARENA ist\n"
+	.string "bereit!\p"
+	.string "Komm nach BAD LAVASTADT, für ein Bad in\n"
+	.string "der heißen Quelle und eine\l"
+	.string "Herausforderung!$"
+
+MatchCall_Text_Glacia_DE:
+	.string "FROSINA: Hallo, {PLAYER}.\p"
+	.string "Ich hoffe, du hast dich auf deiner\n"
+	.string "Stärke nicht ausgeruht?\p"
+	.string "Wenn du deine hitzigen Gefühle ein\n"
+	.string "wenig abkühlen musst, komm zur\l"
+	.string "POKéMON-LIGA…$"
+
+MatchCall_Text_Juan_PostRematch_DE:
+	.string "JUAN: {PLAYER}…\p"
+	.string "Wie die feinste Musik schlagen unsere\n"
+	.string "Kämpfe Akkorde der Inspiration in\l"
+	.string "meinem Herzen an…\p"
+	.string "Wenn ich die Augen schließe, sehe ich\n"
+	.string "dich mit der Melodie emporschweben…$"
+
+MatchCall_Text_Juan_Preparing_DE:
+	.string "JUAN: Hmm… {PLAYER}… nicht wahr?\p"
+	.string "Unser Kampf hat mich an meine erste\n"
+	.string "Begegnung mit WASSILI erinnert.\p"
+	.string "Vielleicht bist du ein Genie, das\n"
+	.string "WASSILI eines Tages übertrifft!$"
+
+MatchCall_Text_Juan_PreparingPostGame_DE:
+	.string "JUAN: Fufu… {PLAYER}… Du hast dein Ziel\n"
+	.string "endlich erreicht.\p"
+	.string "Mein Auge für Talent hat mich nicht\n"
+	.string "getäuscht…\p"
+	.string "Ich wünsche mir eine weitere Begegnung\n"
+	.string "mit dir, denn du hast den Gipfel von\l"
+	.string "Macht und Ansehen erklommen.$"
+
+MatchCall_Text_Juan_RematchReady_DE:
+	.string "JUAN: Hoho… {PLAYER}…\p"
+	.string "Unsere ARENA in XENEROVILLE ist\n"
+	.string "endlich wieder geöffnet.\p"
+	.string "Wenn du mich sehen möchtest, bist du\n"
+	.string "jederzeit willkommen.$"
+
+MatchCall_Text_May1_DE:
+	.string "MAIKE: Hi, {PLAYER}!\p"
+	.string "MR. BRACK ist als SEEMANN in Rente\n"
+	.string "gegangen, aber manchmal sehe ich ihn\l"
+	.string "noch mit seinem PEEKO auf dem Meer.\p"
+	.string "Er liebt das Meer wohl immer noch.$"
+
+MatchCall_Text_May10_DE:
+	.string "MAIKE: Hi, {PLAYER}! Hast du die\n"
+	.string "Nachrichten gesehen?\p"
+	.string "KAPT. BRIGG soll auf seiner\n"
+	.string "U-Boot-Expedition die MEERESHÖHLE\l"
+	.string "entdeckt haben.$"
+
+MatchCall_Text_May11_DE:
+	.string "MAIKE: Hi, {PLAYER}! Ist das nicht toll?\p"
+	.string "Auch ohne Boot kann man mit einer\n"
+	.string "POKéMON-Attacke das Meer überqueren.\p"
+	.string "Wusstest du, dass es noch mehr gibt?\p"
+	.string "Es gibt eine POKéMON-Attacke, mit der\n"
+	.string "man zum Meeresgrund kommt.$"
+
+MatchCall_Text_May12_DE:
+	.string "MAIKE: Hi, {PLAYER}! Hoffentlich ist\n"
+	.string "alles okay!\p"
+	.string "War dir auf dem Meer schon mal der Weg\n"
+	.string "auf die andere Seite versperrt?\p"
+	.string "Versuch, tief abzutauchen und\n"
+	.string "Unterwassergräben zu folgen.\p"
+	.string "Wenn du auf der anderen Seite bist,\n"
+	.string "tauch wieder auf. Ganz einfach!$"
+
+MatchCall_Text_May13_DE:
+	.string "MAIKE: Hi, {PLAYER}!\p"
+	.string "Wie läuft’s? Füllst du deinen POKéDEX?\p"
+	.string "Ich habe ein Gerücht gehört, dass es\n"
+	.string "uralte POKéMON gibt. Und zwar drei!\p"
+	.string "Ich würde so gern wenigstens eins\n"
+	.string "sehen…$"
+
+MatchCall_Text_May14_DE:
+	.string "MAIKE: {PLAYER}! Ich habe die Gerüchte\n"
+	.string "gehört!\p"
+	.string "Du hast den ARENALEITER von\n"
+	.string "XENEROVILLE besiegt?\p"
+	.string "Dann hast du ja nicht mehr weit, oder?$"
+
+MatchCall_Text_May15_DE:
+	.string "MAIKE: In ganz HOENN gibt es keinen\n"
+	.string "TRAINER mehr, der nicht weiß, wer du\l"
+	.string "bist, {PLAYER}!\p"
+	.string "Wenn ich erzähle, dass ich mit dir\n"
+	.string "befreundet bin, {PLAYER}, sind alle\l"
+	.string "überrascht!$"
+
+MatchCall_Text_May2_DE:
+	.string "MAIKE: Hi, {PLAYER}!\p"
+	.string "Weißt du, dass kleine Orte wie\n"
+	.string "BLÜTENBURG CITY und FAUSTAUHAVEN\l"
+	.string "ARENEN haben?\p"
+	.string "Aus irgendeinem Grund hat die große\n"
+	.string "Hafenstadt GRAPHITPORT CITY keine\l"
+	.string "ARENA.\p"
+	.string "Wenn sie dort endlich eine bauen, sollte\n"
+	.string "ich mich als LEITERIN bewerben.$"
+
+MatchCall_Text_May3_DE:
+	.string "MAIKE: Hi, {PLAYER}!\p"
+	.string "Erinnerst du dich an den HOLZFÄLLER in\n"
+	.string "METAROST CITY? Er hatte dort ein Haus,\l"
+	.string "weißt du noch?\p"
+	.string "Ich habe herausgefunden, dass sein\n"
+	.string "jüngerer Bruder in MALVENFROH CITY\l"
+	.string "wohnt.\p"
+	.string "Rätst du, wie er heißt?\p"
+	.string "… … … … … … … … … … … …\p"
+	.string "Der ZERTRÜMMERER-TYP!$"
+
+MatchCall_Text_May4_DE:
+	.string "MAIKE: {PLAYER}?\p"
+	.string "Der METAFLURTUNNEL… Er heißt so, weil\n"
+	.string "er METAROST CITY und WIESENFLUR\l"
+	.string "verbindet.$"
+
+MatchCall_Text_May5_DE:
+	.string "MAIKE: {PLAYER}, wie geht es dir?\p"
+	.string "Ich bin gerade auf ROUTE 111.\p"
+	.string "Ich ruhe mich im Haus einer alten Dame\n"
+	.string "aus.\p"
+	.string "Sie wohnt gleich nördlich der Wüste.$"
+
+MatchCall_Text_May6_DE:
+	.string "MAIKE: Hi, {PLAYER}!\p"
+	.string "Wusstest du vom TRUGTURM in der Wüste?\p"
+	.string "Man sagt, er taucht wie eine Fata\n"
+	.string "Morgana geheimnisvoll auf und\l"
+	.string "verschwindet wieder.\p"
+	.string "Ich würde ihn so gern sehen.$"
+
+MatchCall_Text_May7_DE:
+	.string "MAIKE: {PLAYER}, juhu! Ich bin gerade\n"
+	.string "auf ROUTE 119.\p"
+	.string "Hier gibt es einen großen Fluss, und es\n"
+	.string "regnet oft.\p"
+	.string "Ich bin klatschnass!$"
+
+MatchCall_Text_May8_DE:
+	.string "MAIKE: {PLAYER}, hi.\p"
+	.string "Der PYROBERG ist eine Gedenkstätte für\n"
+	.string "POKéMON, deren Leben zu Ende gegangen\l"
+	.string "ist.\p"
+	.string "Vielleicht wimmelt es deshalb dort von\n"
+	.string "GEIST-POKéMON!$"
+
+MatchCall_Text_May9_DE:
+	.string "MAIKE: Hi, {PLAYER}!\p"
+	.string "Ich wollte zur heißen Quelle in BAD\n"
+	.string "LAVASTADT.\p"
+	.string "Aber unterwegs, beim SCHLOTPFAD, bin\n"
+	.string "ich zwielichtigen Gestalten begegnet.\l"
+	.string "Die Stimmung war übel!$"
+
+MatchCall_Text_MayRayquazaCall_DE:
+	.string "… … … … … … … … … … … Piep!\p"
+	.string "MAIKE: Hi, {PLAYER}!\p"
+	.string "Ich war vorhin in PACIFIDLOG.\p"
+	.string "Da habe ich ein riesiges grünes POKéMON\n"
+	.string "hoch am Himmel fliegen sehen.\p"
+	.string "So… So etwas habe ich noch nie gesehen.\p"
+	.string "Was das wohl war? Ist das vielleicht\n"
+	.string "eine große Entdeckung?\p"
+	.string "… … … … … … … … … … … Klick!$"
+
+MatchCall_Text_Mom1_DE:
+	.string "MAMA: Dein Vater und du… Alle sind von\n"
+	.string "POKéMON gefesselt.\p"
+	.string "Was ist bloß der Reiz von POKéMON?\p"
+	.string "Ich? Ich liebe POKéMON, die mir bei der\n"
+	.string "Hausarbeit helfen.$"
+
+MatchCall_Text_Mom2_DE:
+	.string "MAMA: Hallo, {PLAYER}! Dein Vater\n"
+	.string "schließt sich in der ARENA von\l"
+	.string "BLÜTENBURG CITY ein.\p"
+	.string "Ab und zu kommt er nach Hause. Aber\n"
+	.string "sobald er alles aufgegessen hat, geht\l"
+	.string "er zurück in die ARENA.\p"
+	.string "Ich vermute, die Niederlage gegen dich\n"
+	.string "hat seinen Stolz schwer getroffen!$"
+
+MatchCall_Text_Mom3_DE:
+	.string "MAMA: {PLAYER}… Mach dir keine Sorgen um\n"
+	.string "mich oder das Haus.\p"
+	.string "Trag diese TURBOTRETER, bis sie\n"
+	.string "auseinanderfallen, Schatz!$"
+
+MatchCall_Text_MrStone1_DE:
+	.string "MR. TRUMM: Oh? {PLAYER}!\p"
+	.string "Wenn du mich anrufst, funktioniert der\n"
+	.string "POKéNAV offenbar richtig!\p"
+	.string "Es werden noch andere Leute\n"
+	.string "gespeichert, also ruf sie auch mal an!\p"
+	.string "Gut! Gut! Du scheinst ganz fröhlich zu\n"
+	.string "sein!\p"
+	.string "Hm… Woher ich das weiß?\p"
+	.string "Weil ich aus meinem Bürofenster auf\n"
+	.string "dich herabsehe!\p"
+	.string "Wahahaha! Bis bald!$"
+
+MatchCall_Text_MrStone10_DE:
+	.string "MR. TRUMM: {PLAYER}! Ich bin’s!\p"
+	.string "Du warst offenbar in alle möglichen\n"
+	.string "Dinge verwickelt, aber ich habe vor\l"
+	.string "lauter Arbeit keine Ahnung, worin\l"
+	.string "genau!\p"
+	.string "Aber ich bitte dich, den Weg zu gehen,\n"
+	.string "an den du glaubst.\p"
+	.string "Ich stehe immer hinter dir! Mach’s gut!$"
+
+MatchCall_Text_MrStone11_DE:
+	.string "MR. TRUMM: … … … … … … Bist du das\n"
+	.string "vielleicht, {PLAYER}?\p"
+	.string "Deine Stimme ist so voller\n"
+	.string "Selbstvertrauen, dass ich dich nicht\l"
+	.string "gleich erkannt habe!\p"
+	.string "Hm! Du musst uns irgendwann bei DEVON\n"
+	.string "besuchen!$"
+
+MatchCall_Text_MrStone2_DE:
+	.string "MR. TRUMM: Oh? {PLAYER}!\p"
+	.string "Was ist los? Hast du meinen kleinen\n"
+	.string "Auftrag vergessen?\p"
+	.string "Du sollst meinen Brief an TROY in\n"
+	.string "FAUSTAUHAVEN liefern.\p"
+	.string "Danach bringst du unser Paket zu KAPT.\n"
+	.string "BRIGG in GRAPHITPORT CITY.\p"
+	.string "Du erinnerst dich doch, oder?\p"
+	.string "So, als viel beschäftigter PRÄSIDENT\n"
+	.string "muss ich los! Tschüss!$"
+
+MatchCall_Text_MrStone3_DE:
+	.string "MR. TRUMM: Oh! {PLAYER}!\p"
+	.string "Ah, du hast TROY also getroffen! Dann\n"
+	.string "sollte ich dich belohnen!\p"
+	.string "Wenn du wieder in METAROST CITY bist,\n"
+	.string "besuch mich in meinem Büro.\p"
+	.string "Ich warte auf dich!$"
+
+MatchCall_Text_MrStone4_DE:
+	.string "MR. TRUMM: Oh! {PLAYER}!\p"
+	.string "Wusstest du, dass DEVON den\n"
+	.string "METAFLURTUNNEL gegraben hat?\p"
+	.string "Aber wir haben die Arbeiten eingestellt,\n"
+	.string "um die POKéMON in der Gegend zu\l"
+	.string "schützen.\p"
+	.string "Das ist doch selbstverständlich.\p"
+	.string "Es ist wichtiger, POKéMON in Frieden\n"
+	.string "leben zu lassen, als an unsere eigene\l"
+	.string "Bequemlichkeit zu denken.$"
+
+MatchCall_Text_MrStone5_DE:
+	.string "MR. TRUMM: Hallo, hallo, {PLAYER}!\p"
+	.string "Ich habe von jemandem aus BLÜTENBURG\n"
+	.string "CITY gehört, dass du NORMANS Kind bist!\p"
+	.string "Kein Wunder, dass du so fähig bist!$"
+
+MatchCall_Text_MrStone6_DE:
+	.string "MR. TRUMM: Wie bitte?\p"
+	.string "Du hast gegen deinen eigenen Vater\n"
+	.string "gekämpft und ihn besiegt?\p"
+	.string "Das ist erstaunlich!\p"
+	.string "Ich hatte keine Ahnung, dass ich mich\n"
+	.string "mit jemand so Besonderem angefreundet\l"
+	.string "habe! Wahaha!$"
+
+MatchCall_Text_MrStone7_DE:
+	.string "Hallo! Hier ist die DEVON CORPORATI… Oh,\n"
+	.string "hallo, {PLAYER}!\p"
+	.string "Unser PRÄSIDENT war vorhin hier, aber\n"
+	.string "er ist ausgegangen.\p"
+	.string "Unser PRÄSIDENT hat viel zu tun, aber\n"
+	.string "du scheinst genauso beschäftigt zu\l"
+	.string "sein, {PLAYER}.$"
+
+MatchCall_Text_MrStone8_DE:
+	.string "…Hä? …Was ist?\p"
+	.string "GROU… Ja? …DON?\p"
+	.string "Du bist kaum zu verstehen… …kann\n"
+	.string "nichts hören…\p"
+	.string "BZZZZ…$"
+
+MatchCall_Text_MrStone9_DE:
+	.string "…Hä? …Was ist?\p"
+	.string "Meeres… Ja? …Höhle…?\p"
+	.string "Du bist kaum zu verstehen… …kann\n"
+	.string "nichts hören…\p"
+	.string "BZZZZ…$"
+
+MatchCall_Text_Norman1_DE:
+	.string "PAPA: In METAROST CITY gibt es einen\n"
+	.string "Mann, den alle seltsamerweise den\l"
+	.string "HOLZFÄLLER nennen.\p"
+	.string "Wenn du in der Gegend bist, solltest du\n"
+	.string "ihn besuchen.$"
+
+MatchCall_Text_Norman2_DE:
+	.string "PAPA: Hm… Langsam, aber ganz sicher\n"
+	.string "wirst du stärker, {PLAYER}.\p"
+	.string "Je stärker du wirst, desto weiter und\n"
+	.string "höher fliegst du von Mama und mir fort…\p"
+	.string "Dieses Gefühl ist schwer zu erklären.$"
+
+MatchCall_Text_Norman3_DE:
+	.string "PAPA: Verstehe… Du hast vier ORDEN\n"
+	.string "gesammelt…\p"
+	.string "Jetzt führt kein Weg mehr daran vorbei.\n"
+	.string "Wir kämpfen, wie ich es versprochen\l"
+	.string "habe.\p"
+	.string "Komm jederzeit. Wir alle warten auf\n"
+	.string "dich!$"
+
+MatchCall_Text_Norman4_DE:
+	.string "PAPA: {PLAYER}! Du solltest Mama ab und\n"
+	.string "zu besuchen.\p"
+	.string "Ich bleibe hier und verdopple mein\n"
+	.string "Training.\p"
+	.string "Der Weg des Kämpfens ist tief und\n"
+	.string "unerbittlich!$"
+
+MatchCall_Text_Norman5_DE:
+	.string "PAPA: Oh, hallo, {PLAYER}!\p"
+	.string "Was ist das? MAGMAEMBLEM? Keine\n"
+	.string "Ahnung, was das sein soll.\p"
+	.string "Aber bei so einem Namen hat es\n"
+	.string "vielleicht etwas mit einem Vulkan zu\l"
+	.string "tun!$"
+
+MatchCall_Text_Norman_PostRematch_DE:
+	.string "PAPA: …Du erstaunst mich, {PLAYER}. Wie\n"
+	.string "viel höher wirst du noch fliegen?$"
+
+MatchCall_Text_Norman_Preparing_DE:
+	.string "PAPA: Hiyah! Haah! Dwah!\p"
+	.string "…Oh? {PLAYER}!\p"
+	.string "Du erwischst mich mitten in einer\n"
+	.string "POKéMON-Trainingseinheit!$"
+
+MatchCall_Text_Norman_PreparingPostGame_DE:
+	.string "PAPA: {PLAYER}!\p"
+	.string "Wer hätte gedacht, dass du CHAMP der\n"
+	.string "POKéMON-LIGA wirst…\p"
+	.string "Okay! Ich lasse mich nicht abhängen!$"
+
+MatchCall_Text_Norman_RematchReady_DE:
+	.string "PAPA: Hm? {PLAYER}? Gutes Timing!\p"
+	.string "Diesmal fordere ich dich zum Kampf\n"
+	.string "heraus.\p"
+	.string "Ich warte in der ARENA von BLÜTENBURG\n"
+	.string "CITY. Nimm meine Herausforderung\l"
+	.string "jederzeit an!$"
+
+MatchCall_Text_Phoebe_DE:
+	.string "ANTONIA: Hi, {PLAYER}!\p"
+	.string "Wie wär’s, wenn du mal wieder\n"
+	.string "vorbeikommst?\p"
+	.string "Ich würde gern sehen, wie viel enger\n"
+	.string "deine Bindung zu deinen POKéMON\l"
+	.string "geworden ist.$"
+
+MatchCall_Text_RegisteredBirch_DE:
+	.string "PROF. BIRK wurde im POKéNAV\n"
+	.string "gespeichert.$"
+
+MatchCall_Text_Roxanne_PostRematch_DE:
+	.string "FELIZIA: In der ARENA von METAROST\n"
+	.string "CITY sind wir stolz darauf, dass wir\l"
+	.string "gegeneinander gekämpft haben,\l"
+	.string "{PLAYER}.$"
+
+MatchCall_Text_Roxanne_Preparing_DE:
+	.string "FELIZIA: Oh, hallo, {PLAYER}!\p"
+	.string "Seit unserem Treffen trainiere ich hart\n"
+	.string "neu.\p"
+	.string "Ich brauche noch etwas Zeit, bevor ich\n"
+	.string "die ARENA wieder öffnen kann.\p"
+	.string "Aber dann besuch bitte meine ARENA für\n"
+	.string "einen Rückkampf!$"
+
+MatchCall_Text_Roxanne_PreparingPostGame_DE:
+	.string "FELIZIA: Bist du das, {PLAYER}?\n"
+	.string "Glückwunsch! Ich habe schon viel von\l"
+	.string "dir gehört!\p"
+	.string "Ich brauche noch etwas Zeit, bevor ich\n"
+	.string "die ARENA wieder öffnen kann.\p"
+	.string "Aber dann besuch bitte meine ARENA für\n"
+	.string "einen Rückkampf!$"
+
+MatchCall_Text_Roxanne_RematchReady_DE:
+	.string "FELIZIA: {PLAYER}! Meine ARENA ist\n"
+	.string "bereit!\p"
+	.string "Besuch METAROST CITY, wann immer du\n"
+	.string "kannst!$"
+
+MatchCall_Text_Scott1_DE:
+	.string "SCOTT: Hallöchen, {PLAYER}!\p"
+	.string "Du weißt doch, dass man POKéMON überall\n"
+	.string "finden kann?\p"
+	.string "In den Bergen, im Meer, überall im hohen\n"
+	.string "Gras?\p"
+	.string "Genau wie POKéMON findet man auch\n"
+	.string "überall TRAINER.\p"
+	.string "Deshalb muss ich auch überall\n"
+	.string "hinhetzen. Viel zu tun!$"
+
+MatchCall_Text_Scott2_DE:
+	.string "SCOTT: Ich bin gerade auf ROUTE 119.\n"
+	.string "Hier wimmelt es von TRAINERN!\p"
+	.string "Und überall wuchert hohes Gras, scheint\n"
+	.string "es.\p"
+	.string "In kurzen Hosen kitzelt das hier ganz\n"
+	.string "schön!$"
+
+MatchCall_Text_Scott3_DE:
+	.string "SCOTT: Hi, hi, {PLAYER}!\p"
+	.string "Warst du schon auf dem PYROBERG?\p"
+	.string "Der Ort ist eine Gedenkstätte für\n"
+	.string "verstorbene POKéMON.\p"
+	.string "Jeder TRAINER sollte ihn einmal bis zum\n"
+	.string "Gipfel besteigen.$"
+
+MatchCall_Text_Scott4_DE:
+	.string "SCOTT: Hi, {PLAYER}!\p"
+	.string "Ich höre von diesen seltsamen Banden,\n"
+	.string "die überall Ärger machen.\p"
+	.string "TEAM MAGMA und TEAM AQUA, glaube ich.\p"
+	.string "Ich würde meinen, unter ihnen gibt es\n"
+	.string "ein paar fähige TRAINER.\p"
+	.string "…Aber wenn es Schläger sind…$"
+
+MatchCall_Text_Scott5_DE:
+	.string "SCOTT: Oh, hi, {PLAYER}.\p"
+	.string "Ob es wohl am Meeresgrund starke\n"
+	.string "TRAINER gibt?\p"
+	.string "Selbst nachsehen kann ich nicht. Zum\n"
+	.string "einen kann ich nicht schwimmen. Und ich\l"
+	.string "ziehe keine POKéMON auf…$"
+
+MatchCall_Text_Scott6_DE:
+	.string "SCOTT: Hi, hi, {PLAYER}!\p"
+	.string "Du weißt, dass du die POKéMON-LIGA\n"
+	.string "herausfordern kannst, wenn du alle\l"
+	.string "ORDEN gesammelt hast?\p"
+	.string "Mit deinem Talent ist es kein\n"
+	.string "Hirngespinst, CHAMP zu werden.\p"
+	.string "Aber wusstest du das? Es gibt einen\n"
+	.string "Ort, der noch besser ist.\p"
+	.string "Aber mehr will ich vorerst nicht\n"
+	.string "verraten.\p"
+	.string "Darauf kannst du dich freuen.\p"
+	.string "Wenn du dich durch die POKéMON-LIGA\n"
+	.string "bis in die RUHMESHALLE gekämpft hast!$"
+
+MatchCall_Text_Scott7_DE:
+	.string "… … … … … … … … … … … …\p"
+	.string "SCOTT scheint außerhalb des\n"
+	.string "POKéNAV-Empfangsbereichs zu sein…$"
+
+MatchCall_Text_Sidney_DE:
+	.string "ULRICH: Yo, {PLAYER}!\p"
+	.string "Wenn du noch einmal gegen mich kämpfen\n"
+	.string "willst, komm jederzeit zurück zur\l"
+	.string "POKéMON-LIGA.\p"
+	.string "Ich bin immer hier! Ich warte!$"
+
+MatchCall_Text_Steven1_DE:
+	.string "TROY: Hi, {PLAYER}!\p"
+	.string "Warst du schon in MALVENFROH CITY?\p"
+	.string "Du solltest den RADLADEN besuchen und\n"
+	.string "dir ein EILRAD holen.\p"
+	.string "Dann erforsche gründlich die\n"
+	.string "GRANITHÖHLE.\p"
+	.string "Vielleicht machst du dort eine neue\n"
+	.string "Entdeckung.$"
+
+MatchCall_Text_Steven2_DE:
+	.string "TROY: Hi, {PLAYER}!\p"
+	.string "Ich habe schon viele verschiedene\n"
+	.string "TRAINER getroffen.\p"
+	.string "Aber du bist einzigartig. Du bist wie\n"
+	.string "niemand sonst.$"
+
+MatchCall_Text_Steven3_DE:
+	.string "TROY: Hi, {PLAYER}!\p"
+	.string "Was denkst du, wenn du mit deinen\n"
+	.string "POKéMON auf Abenteuerreise bist?\p"
+	.string "Siehst du sie als starke Partner?\p"
+	.string "Oder als lustige Gefährten?\p"
+	.string "Je nachdem, wie du denkst, verändert\n"
+	.string "sich die Bedeutung deines Abenteuers.$"
+
+MatchCall_Text_Steven4_DE:
+	.string "TROY: Hallo? {PLAYER}?\p"
+	.string "Ich stecke im RAUMFAHRTZENTRUM in\n"
+	.string "Schwierigkeiten.\p"
+	.string "Tut mir leid, aber ich kann jetzt nicht\n"
+	.string "reden. Tschüss!$"
+
+MatchCall_Text_Steven5_DE:
+	.string "TROY: Oh! {PLAYER}!\p"
+	.string "Wir müssen nicht reden. Die Zeit zum\n"
+	.string "Reden ist vorbei.\p"
+	.string "Du musst an dich glauben und das\n"
+	.string "Richtige tun.$"
+
+MatchCall_Text_Steven6_DE:
+	.string "… … … … … …\p"
+	.string "TROY scheint den Anruf nicht\n"
+	.string "anzunehmen…$"
+
+MatchCall_Text_Steven7_DE:
+	.string "TROY: {PLAYER}… Glückwunsch zum Einzug\n"
+	.string "in die RUHMESHALLE.\p"
+	.string "… … … … … … … … … … … …\p"
+	.string "Ich hoffe, wir sehen uns irgendwo\n"
+	.string "wieder!$"
+
+MatchCall_Text_TateLiza_PostRematch_DE:
+	.string "BEN: {PLAYER}, unser Kampf… SVENJA: Ist\n"
+	.string "eine unschätzbare Erfahrung.\p"
+	.string "BEN: Es wäre schön, wenn… SVENJA: Wir\n"
+	.string "alle wieder kämpfen könnten!$"
+
+MatchCall_Text_TateLiza_Preparing_DE:
+	.string "BEN: Oh! Du bist… SVENJA: {PLAYER}!\p"
+	.string "BEN: Wir trainieren wieder… SVENJA:\n"
+	.string "Damit wir unsere ARENA wieder öffnen\l"
+	.string "können!\p"
+	.string "BEN: Wenn unsere ARENA bereit ist…\n"
+	.string "SVENJA: Wenn unsere ARENA bereit ist…\p"
+	.string "BEN: Erscheint ein Zeichen bei unserem\n"
+	.string "Namen… SVENJA: In der MATCH\l"
+	.string "CALL-Liste.$"
+
+MatchCall_Text_TateLiza_PreparingPostGame_DE:
+	.string "BEN: {PLAYER}, Glückwunsch! SVENJA:\n"
+	.string "{PLAYER}, Glückwunsch!\p"
+	.string "BEN: Wir beide sind… SVENJA: Noch im\n"
+	.string "Training!\p"
+	.string "BEN: Wir brauchen noch etwas Zeit,\n"
+	.string "aber… SVENJA: Wenn unsere ARENA bereit\l"
+	.string "ist…\p"
+	.string "BEN: Erscheint ein Zeichen bei unserem\n"
+	.string "Namen… SVENJA: In der MATCH\l"
+	.string "CALL-Liste.$"
+
+MatchCall_Text_TateLiza_RematchReady_DE:
+	.string "BEN: {PLAYER}! SVENJA: {PLAYER}!\p"
+	.string "BEN: Unsere ARENA ist bereit! SVENJA:\n"
+	.string "Unsere ARENA ist bereit!\p"
+	.string "BEN: Besuch bitte… SVENJA: MOOSBACH\n"
+	.string "CITY, wann immer du willst!$"
+
+MatchCall_Text_UnusedProfBirch_DE:
+	.string "PROF. BIRK: Mit POKéDEX und POKéNAV\n"
+	.string "zusammen macht das Erforschen von\l"
+	.string "POKéMON noch mehr Spaß, was?$"
+
+MatchCall_Text_Wallace_DE:
+	.string "WASSILI: Hallo, {PLAYER}. Hast du TROY\n"
+	.string "getroffen?\p"
+	.string "Er ist… eigentlich unglaublich fähig.\p"
+	.string "Aber er ist ein seltsamer Mensch, der\n"
+	.string "nur selten kämpft.\p"
+	.string "Lieber sucht er nach seltenen Steinen.\p"
+	.string "Bestimmt gräbt er gerade irgendwo in\n"
+	.string "einer Höhle oder einem zerklüfteten\l"
+	.string "Berg.\p"
+	.string "Aber was ist eigentlich ein seltener\n"
+	.string "Stein? Mir fällt nur ein METEORIT ein…$"
+
+MatchCall_Text_Wally1_DE:
+	.string "HEIKO: Oh, {PLAYER}!\p"
+	.string "Ich werde immer gesünder und fitter.\p"
+	.string "Hoffentlich kann ich bald ein TRAINER\n"
+	.string "wie du werden, {PLAYER}!$"
+
+MatchCall_Text_Wally2_DE:
+	.string "HEIKO: {PLAYER}, hallo!\p"
+	.string "Seit der METAFLURTUNNEL durch ist, ist\n"
+	.string "WANDA ganz glücklich!$"
+
+MatchCall_Text_Wally3_DE:
+	.string "HEIKO: Oh, {PLAYER}!\p"
+	.string "Ich… Ich habe das Haus meines Onkels in\n"
+	.string "WIESENFLUR verlassen, ohne es\l"
+	.string "jemandem zu sagen.\p"
+	.string "Ob er wohl wütend auf mich ist…\p"
+	.string "{PLAYER}, du verstehst doch, wie ich\n"
+	.string "mich fühle, oder?$"
+
+MatchCall_Text_Wally4_DE:
+	.string "HEIKO: {PLAYER}? Ich bin’s, HEIKO!\p"
+	.string "Die Welt der TRAINER ist unglaublich!\p"
+	.string "Wenn ich meine POKéMON dabeihabe,\n"
+	.string "grüßen mich alle möglichen Leute!\p"
+	.string "Als würden alle durch POKéMON\n"
+	.string "miteinander verbunden!$"
+
+MatchCall_Text_Wally5_DE:
+	.string "HEIKO: {PLAYER}? Unglaublich! Das\n"
+	.string "TRASLA, das wir zusammen gefangen\l"
+	.string "haben? Es hat sich entwickelt, {PLAYER}!\p"
+	.string "Vielleicht bin ich talentiert…\p"
+	.string "Oh, aber so eingebildet sollte ich nicht\n"
+	.string "sein!\p"
+	.string "Schließlich gebührt das Lob dem\n"
+	.string "POKéMON!$"
+
+MatchCall_Text_Wally6_DE:
+	.string "… … … … … … … … … … … …\p"
+	.string "HEIKO scheint außerhalb des\n"
+	.string "POKéNAV-Empfangsbereichs zu sein…$"
+
+MatchCall_Text_Wally7_DE:
+	.string "HEIKO: Oh, {PLAYER}!\p"
+	.string "Bevor ich dich traf, habe ich kaum das\n"
+	.string "Haus verlassen…\p"
+	.string "Aber jetzt bin ich mit meinen eigenen\n"
+	.string "POKéMON auf Abenteuerreise…\p"
+	.string "{PLAYER}… Danke…$"
+
+MatchCall_Text_Wattson_PostRematch_DE:
+	.string "WALTER: Wahahaha!\p"
+	.string "Ein Kampf gegen dich ist immer voller\n"
+	.string "elektrisierender Energie!$"
+
+MatchCall_Text_Wattson_Preparing_DE:
+	.string "WALTER: Oh, du bist es!\p"
+	.string "Seit du weg bist, trainiere ich wieder\n"
+	.string "ganz von vorn.\p"
+	.string "Ich könnte noch ein klein wenig Zeit\n"
+	.string "brauchen, um meine ARENA wieder zu\l"
+	.string "öffnen.\p"
+	.string "Bis dahin musst du warten! Wahahahaha!$"
+
+MatchCall_Text_Wattson_PreparingPostGame_DE:
+	.string "WALTER: Wahahahaha!\p"
+	.string "Du hast es wirklich geschafft, was? Ich\n"
+	.string "höre viel von dir!\p"
+	.string "Ich muss anscheinend noch mehr\n"
+	.string "trainieren.\p"
+	.string "Ich könnte noch ein klein wenig Zeit\n"
+	.string "brauchen, um meine ARENA wieder zu\l"
+	.string "öffnen.\p"
+	.string "Bis dahin musst du warten! Wahahahaha!$"
+
+MatchCall_Text_Wattson_RematchReady_DE:
+	.string "WALTER: Oh, du bist es! Meine ARENA ist\n"
+	.string "bereit!\p"
+	.string "Besuch MALVENFROH CITY, wann immer du\n"
+	.string "willst! Wahahahaha!$"
+
+MatchCall_Text_Winona_PostRematch_DE:
+	.string "WIBKE: {PLAYER}… Auch wenn ich verloren\n"
+	.string "habe, meine Flügel werden nie brechen.\p"
+	.string "Ja, genauso wie du deinen Traum nie aus\n"
+	.string "den Augen verloren hast.$"
+
+MatchCall_Text_Winona_Preparing_DE:
+	.string "WIBKE: Hallo, {PLAYER}!\p"
+	.string "Dank unseres Kampfes habe ich meine\n"
+	.string "Schwächen erkannt!\p"
+	.string "Wenn ich die ARENA wieder öffne, werde\n"
+	.string "ich nicht noch einmal verlieren!$"
+
+MatchCall_Text_Winona_PreparingPostGame_DE:
+	.string "WIBKE: Du hast es geschafft, {PLAYER}!\p"
+	.string "Die Nachricht vom neuen CHAMP hat uns\n"
+	.string "in BAUMHAUSEN CITY erreicht!\p"
+	.string "Aber… Wenn wir das nächste Mal kämpfen,\n"
+	.string "geht es nicht so aus.$"
+
+MatchCall_Text_Winona_RematchReady_DE:
+	.string "WIBKE: Bist du das, {PLAYER}? Unsere\n"
+	.string "ARENA ist wieder in Betrieb!\p"
+	.string "Wir erwarten dich in BAUMHAUSEN CITY!$"
+
+MatchCall_WildBattleText1_DE:
+	.string "Hi! {PLAYER}, hallo! Hier ist {STR_VAR_1}.\p"
+	.string "Ich habe vorhin ein {STR_VAR_2}\n"
+	.string "gesehen, konnte es aber nicht fangen.\p"
+	.string "Dabei war es so knapp! Na ja, bis bald!$"
+
+MatchCall_WildBattleText10_DE:
+	.string "Oh, {PLAYER}, hallo… Hier ist {STR_VAR_1}.\p"
+	.string "Hör mal, ich hätte um Haaresbreite\n"
+	.string "dieses {STR_VAR_2} gefangen…\p"
+	.string "Aber es ist mir entwischt…\p"
+	.string "Ich muss mich mehr anstrengen. Bis\n"
+	.string "dann.$"
+
+MatchCall_WildBattleText11_DE:
+	.string "Ah, {PLAYER}. Hier ist {STR_VAR_1}. Wie\n"
+	.string "geht es dir?\p"
+	.string "Ich wollte vorhin ein wildes {STR_VAR_2}\n"
+	.string "fangen, aber es konnte fliehen.\p"
+	.string "Ich fühle mich geschlagen…$"
+
+MatchCall_WildBattleText12_DE:
+	.string "Hallo, {PLAYER}. Ich bin’s, {STR_VAR_1}.\n"
+	.string "Fängst du noch POKéMON?\p"
+	.string "Ich versuche es selbst, aber so leicht\n"
+	.string "ist das nicht.\p"
+	.string "Der Weg der POKéMON ist tief!$"
+
+MatchCall_WildBattleText13_DE:
+	.string "Ah, hallo, {PLAYER}! Hier ist {STR_VAR_1}!\n"
+	.string "Hast du POKéMON gefangen?\p"
+	.string "Ich versuche es selbst, aber mit wenig\n"
+	.string "Erfolg.\p"
+	.string "Der Weg der POKéMON ist tief!$"
+
+MatchCall_WildBattleText14_DE:
+	.string "Oh, hallo, {PLAYER}, wie geht es dir? Hier\n"
+	.string "ist {STR_VAR_1}.\p"
+	.string "Gerade eben wollte ich ein süßes\n"
+	.string "{STR_VAR_2} fangen.\p"
+	.string "Aber es ist entwischt! Oh, war ich\n"
+	.string "enttäuscht!\p"
+	.string "Tschüss!$"
+
+MatchCall_WildBattleText15_DE:
+	.string "Hey, {PLAYER}! Hier ist {STR_VAR_1}!\p"
+	.string "Ich habe mir überlegt, ein paar POKéMON\n"
+	.string "zu fangen.\p"
+	.string "Aber ich finde einfach keine. Das ist mir\n"
+	.string "ein Rätsel!\p"
+	.string "Ich bin mit meinem Latein am Ende! Bis\n"
+	.string "dann!$"
+
+MatchCall_WildBattleText2_DE:
+	.string "Hallo, {PLAYER}. Hier ist {STR_VAR_1}.\p"
+	.string "Ich wollte vorhin ein schönes\n"
+	.string "{STR_VAR_2} fangen.\p"
+	.string "Aber es ist entwischt. War ich\n"
+	.string "enttäuscht!\p"
+	.string "Okay, tschüss!$"
+
+MatchCall_WildBattleText3_DE:
+	.string "Hey, {PLAYER}! Ich bin’s, {STR_VAR_1}.\p"
+	.string "Ich habe gerade versucht, ein\n"
+	.string "{STR_VAR_2} zu fangen, aber es ist\l"
+	.string "abgehauen.\p"
+	.string "Es war sooo knapp!\p"
+	.string "Der Tag ist gelaufen… Na gut, bis dann!$"
+
+MatchCall_WildBattleText4_DE:
+	.string "Hey, {PLAYER}. {STR_VAR_1} hier.\p"
+	.string "Kennst du das POKéMON {STR_VAR_2}? Ich\n"
+	.string "hätte fast eins erwischt.\p"
+	.string "Das war gerade eben. Ich dachte, ich\n"
+	.string "hätte es, aber es ist entkommen.\p"
+	.string "Wenn ich es wiedersehe, kriege ich es\n"
+	.string "aber garantiert.\p"
+	.string "Okay, bis später.$"
+
+MatchCall_WildBattleText5_DE:
+	.string "Hiya, {PLAYER}! Hier ist {STR_VAR_1}.\n"
+	.string "Hast du in letzter Zeit POKéMON\l"
+	.string "gefangen?\p"
+	.string "Vorhin hätte ich fast eins geschnappt,\n"
+	.string "aber es hat sich losgerissen.\p"
+	.string "Also, mach’s gut!$"
+
+MatchCall_WildBattleText6_DE:
+	.string "Hey, {PLAYER}. {STR_VAR_1} hier. Hast du\n"
+	.string "in letzter Zeit POKéMON gefangen?\p"
+	.string "Neulich hätte ich fast eins erwischt.\n"
+	.string "Aber irgendwie ist es mir entwischt.\p"
+	.string "Mach’s gut.$"
+
+MatchCall_WildBattleText7_DE:
+	.string "…Äh, {PLAYER}? Ich bin’s, {STR_VAR_1}.\p"
+	.string "Oh, warte! Warte! Ich kann dieses\n"
+	.string "{STR_VAR_2} fangen…\p"
+	.string "Aaarrrgh! Es ist ausgebüxt! Das war\n"
+	.string "mehr als knapp!$"
+
+MatchCall_WildBattleText8_DE:
+	.string "Oh, {PLAYER}, wie geht es dir? Hier\n"
+	.string "spricht {STR_VAR_1}.\p"
+	.string "Hattest du in letzter Zeit Glück beim\n"
+	.string "Fangen von POKéMON?\p"
+	.string "Vorhin war ich ganz nah dran, aber mein\n"
+	.string "Ziel ist entkommen.\p"
+	.string "Ich muss mich mehr anstrengen! Bis\n"
+	.string "bald!$"
+
+MatchCall_WildBattleText9_DE:
+	.string "Oh, {PLAYER}, hallo! Hier ist {STR_VAR_1}!\p"
+	.string "Na? Sammelst du fleißig POKéMON?\p"
+	.string "Bei mir läuft es mies! Alle laufen mir\n"
+	.string "weg!\p"
+	.string "Bis dann!$"
+
 MauvilleCity_BikeShop_Text_AcroHandbookWhichPage_DE:
 	.string "Ein Handbuch über das KUNSTRAD.\p"
 	.string "Welche Seite möchtest du lesen?$"
@@ -14607,14 +17045,14 @@ PacifidlogTown_House5_Text_MirageIslandAppearDependingOnWeather_DE:
 
 PacifidlogTown_PokemonCenter_1F_Text_AncestorsLivedOnBoats_DE:
 	.string "Man sagt, die Vorfahren der Leute von\n"
-	.string "FLORAPHIS seien auf Booten geboren\l"
+	.string "PACIFIDLOG seien auf Booten geboren\l"
 	.string "und hätten ihr ganzes Leben an Bord\l"
 	.string "verbracht.\p"
 	.string "Soweit ich weiß, lebten sie so, weil sie\n"
 	.string "etwas suchten.$"
 
 PacifidlogTown_PokemonCenter_1F_Text_OnColonyOfCorsola_DE:
-	.string "FLORAPHIS schwimmt auf einer Kolonie\n"
+	.string "PACIFIDLOG schwimmt auf einer Kolonie\n"
 	.string "von CORASONN.\p"
 	.string "Würdest du mir das glauben, wenn ich es\n"
 	.string "dir erzähle?$"
@@ -14624,7 +17062,7 @@ PacifidlogTown_PokemonCenter_1F_Text_WhatColorTrainerCard_DE:
 	.string "Meiner ist kupfern!$"
 
 PacifidlogTown_Text_FastRunningCurrent_DE:
-	.string "Im Meer zwischen FLORAPHIS und\n"
+	.string "Im Meer zwischen PACIFIDLOG und\n"
 	.string "GRAPHITPORT CITY herrscht eine starke\l"
 	.string "Strömung.\p"
 	.string "Wenn du SURFST, wirst du vielleicht ganz\n"
@@ -14641,11 +17079,11 @@ PacifidlogTown_Text_SkyPillarTooScary_DE:
 	.string "hohen Turm etwas weiter draußen.\p"
 	.string "Ich würde ihn nicht hinaufsteigen. So\n"
 	.string "hoch oben ist es mir zu unheimlich.\p"
-	.string "Das Leben auf Meereshöhe in FLORAPHIS\n"
-	.string "passt mir gut.$"
+	.string "Das Leben auf Meereshöhe in\n"
+	.string "PACIFIDLOG passt mir gut.$"
 
 PacifidlogTown_Text_TownSign_DE:
-	.string "FLORAPHIS\p"
+	.string "PACIFIDLOG\p"
 	.string "“Wo die Morgensonne dem Wasser\n"
 	.string "zulächelt.”$"
 
@@ -23517,10 +25955,10 @@ Route131_Text_IanNotEnoughMons_DE:
 	.string "wir es mit dir auf!$"
 
 Route131_Text_IanPostBattle_DE:
-	.string "IAN: Weißt du, dass FLORAPHIS eine\n"
+	.string "IAN: Weißt du, dass PACIFIDLOG eine\n"
 	.string "schwimmende Stadt ist?\p"
 	.string "Also ist überall, wo Meer ist, ein Teil\n"
-	.string "von FLORAPHIS!$"
+	.string "von PACIFIDLOG!$"
 
 Route131_Text_KaraDefeat_DE:
 	.string "Da bin ich überfordert!$"
@@ -23539,7 +25977,7 @@ Route131_Text_KevinDefeat_DE:
 	.string "Hoppla!$"
 
 Route131_Text_KevinIntro_DE:
-	.string "Die Leute aus FLORAPHIS sind ein\n"
+	.string "Die Leute aus PACIFIDLOG sind ein\n"
 	.string "friedliches Völkchen.\p"
 	.string "Sie werden nie wütend. Das gilt auch für\n"
 	.string "mich.$"
@@ -23562,7 +26000,7 @@ Route131_Text_ReliNotEnoughMons_DE:
 	.string "können wir keinen Kampf genießen.$"
 
 Route131_Text_ReliPostBattle_DE:
-	.string "RELI: Die Leute aus FLORAPHIS leben\n"
+	.string "RELI: Die Leute aus PACIFIDLOG leben\n"
 	.string "von Geburt an mit dem Meer und den\l"
 	.string "POKéMON.$"
 

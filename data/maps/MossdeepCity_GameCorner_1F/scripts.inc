@@ -39,7 +39,7 @@ RS_MysteryEventsHouse_EventScript_Door::
 	end
 
 RS_MysteryEventsHouse_Text_OldManGreeting:
-	tm_de 1934
+	tm_de 2181
 	.string "When I was young, I traveled the world\n"
 	.string "as a POKéMON TRAINER.\p"
 	.string "Now that I've become an old buzzard,\n"
@@ -47,51 +47,51 @@ RS_MysteryEventsHouse_Text_OldManGreeting:
 	.string "TRAINERS battle.$"
 
 RS_MysteryEventsHouse_Text_DoorIsLocked:
-	tm_de 1931
+	tm_de 2178
 	.string "The door appears to be locked.$"
 
 RS_MysteryEventsHouse_Text_ChallengeVisitingTrainer:
-	tm_de 1930
+	tm_de 2177
 	.string "A TRAINER named {STR_VAR_1} is\n"
 	.string "visiting my home.\p"
 	.string "Would you like to challenge\n"
 	.string "{STR_VAR_1}?$"
 
 RS_MysteryEventsHouse_Text_YouWontBattle:
-	tm_de 1936
+	tm_de 2183
 	.string "You won't battle? I'm disappointed\n"
 	.string "that I can't see you battle…$"
 
 RS_MysteryEventsHouse_Text_KeepItToA3On3:
-	tm_de 1933
+	tm_de 2180
 	.string "Oh, good, good!\p"
 	.string "But my house isn't all that sturdy.\p"
 	.string "Could I ask you to keep it down to\n"
 	.string "a 3-on-3 match?$"
 
 RS_MysteryEventsHouse_Text_SaveYourProgress:
-	tm_de 1935
+	tm_de 2182
 	.string "Before you two battle, you should\n"
 	.string "save your progress.$"
 
 RS_MysteryEventsHouse_Text_HopeToSeeAGoodMatch:
-	tm_de 1932
+	tm_de 2179
 	.string "I hope to see a good match!$"
 
 RS_MysteryEventsHouse_Text_BattleTie:
-	tm_de 1928
+	tm_de 2175
 	.string "So, it became a standoff.\p"
 	.string "It was a brilliant match in which\n"
 	.string "neither side conceded a step!$"
 
 RS_MysteryEventsHouse_Text_BattleWon:
-	tm_de 1929
+	tm_de 2176
 	.string "That was superlative!\p"
 	.string "Why, it was like seeing myself in\n"
 	.string "my youth again!$"
 
 RS_MysteryEventsHouse_Text_BattleLost:
-	tm_de 1927
+	tm_de 2174
 	.string "Ah, too bad for you!\p"
 	.string "But it was a good match.\n"
 	.string "I hope you can win next time.$"

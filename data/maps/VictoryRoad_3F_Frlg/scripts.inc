@@ -60,7 +60,7 @@ VictoryRoad_3F_EventScript_Tyra::
 	end
 
 Text_DoubleEdgeTeach::
-	tm_de 4472
+	tm_de 4719
 	.string "You should be proud of yourself,\n"
 	.string "having battled your way through\l"
 	.string "VICTORY ROAD so courageously.\p"
@@ -70,116 +70,116 @@ Text_DoubleEdgeTeach::
 	.string "technique?$"
 
 Text_DoubleEdgeDeclined::
-	tm_de 4470
+	tm_de 4717
 	.string "I'll teach you the technique\n"
 	.string "anytime.$"
 
 Text_DoubleEdgeWhichMon::
-	tm_de 4473
+	tm_de 4720
 	.string "Which POKéMON should I teach\n"
 	.string "DOUBLE-EDGE?$"
 
 Text_DoubleEdgeTaught::
-	tm_de 4471
+	tm_de 4718
 	.string "Keep that drive going for the\n"
 	.string "POKéMON LEAGUE!\p"
 	.string "Take a run at them and knock 'em\n"
 	.string "out!$"
 
 VictoryRoad_3F_Text_GeorgeIntro::
-	tm_de 4638
+	tm_de 4885
 	.string "I heard rumors of a child prodigy.$"
 
 VictoryRoad_3F_Text_GeorgeDefeat::
-	tm_de 4637
+	tm_de 4884
 	.string "The rumors were true!$"
 
 VictoryRoad_3F_Text_GeorgePostBattle::
-	tm_de 4639
+	tm_de 4886
 	.string "So, it was you who beat GIOVANNI\n"
 	.string "of TEAM ROCKET?$"
 
 VictoryRoad_3F_Text_AlexaIntro::
-	tm_de 4629
+	tm_de 4876
 	.string "TRAINERS live to seek stronger\n"
 	.string "opponents.$"
 
 VictoryRoad_3F_Text_AlexaDefeat::
-	tm_de 4628
+	tm_de 4875
 	.string "Oh!\n"
 	.string "So strong!$"
 
 VictoryRoad_3F_Text_AlexaPostBattle::
-	tm_de 4630
+	tm_de 4877
 	.string "By fighting tough battles, you get\n"
 	.string "stronger.$"
 
 VictoryRoad_3F_Text_CarolineIntro::
-	tm_de 4632
+	tm_de 4879
 	.string "I'll show you just how good you\n"
 	.string "are. Not!$"
 
 VictoryRoad_3F_Text_CarolineDefeat::
-	tm_de 4631
+	tm_de 4878
 	.string "I'm furious!$"
 
 VictoryRoad_3F_Text_CarolinePostBattle::
-	tm_de 4633
+	tm_de 4880
 	.string "You showed me just how good\n"
 	.string "I was…$"
 
 VictoryRoad_3F_Text_ColbyIntro::
-	tm_de 4635
+	tm_de 4882
 	.string "Only the chosen can pass here!$"
 
 VictoryRoad_3F_Text_ColbyDefeat::
-	tm_de 4634
+	tm_de 4881
 	.string "I don't believe it!$"
 
 VictoryRoad_3F_Text_ColbyPostBattle::
-	tm_de 4636
+	tm_de 4883
 	.string "All TRAINERS here are headed to\n"
 	.string "the POKéMON LEAGUE.\p"
 	.string "Don't let down your guard.$"
 
 VictoryRoad_3F_Text_RayIntro::
-	tm_de 4641
+	tm_de 4888
 	.string "RAY: Together, the two of us are\n"
 	.string "destined for greatness!$"
 
 VictoryRoad_3F_Text_RayDefeat::
-	tm_de 4640
+	tm_de 4887
 	.string "RAY: Ludicrous!\n"
 	.string "This can't be!$"
 
 VictoryRoad_3F_Text_RayPostBattle::
-	tm_de 4643
+	tm_de 4890
 	.string "RAY: You've beaten us.\n"
 	.string "Greatness remains elusive…$"
 
 VictoryRoad_3F_Text_RayNotEnoughMons::
-	tm_de 4642
+	tm_de 4889
 	.string "RAY: Together, the two of us are\n"
 	.string "striving for the pinnacle.\p"
 	.string "We need you to bring two POKéMON\n"
 	.string "into battle with us.$"
 
 VictoryRoad_3F_Text_TyraIntro::
-	tm_de 4645
+	tm_de 4892
 	.string "TYRA: We're trying to become\n"
 	.string "champions together.$"
 
 VictoryRoad_3F_Text_TyraDefeat::
-	tm_de 4644
+	tm_de 4891
 	.string "TYRA: Oh, but…$"
 
 VictoryRoad_3F_Text_TyraPostBattle::
-	tm_de 4647
+	tm_de 4894
 	.string "TYRA: You've taught me that power\n"
 	.string "can be infinite in shape and form.$"
 
 VictoryRoad_3F_Text_TyraNotEnoughMons::
-	tm_de 4646
+	tm_de 4893
 	.string "TYRA: You can't battle with us if\n"
 	.string "you have only one POKéMON.$"
 

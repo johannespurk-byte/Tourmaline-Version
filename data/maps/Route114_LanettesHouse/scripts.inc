@@ -46,7 +46,7 @@ Route114_LanettesHouse_EventScript_PC::
 	end
 
 Route114_LanettesHouse_Text_EverythingClutteredKeepThis:
-	tm_de 2762
+	tm_de 3009
 	.string "LANETTE: Oh! {PLAYER}{KUN}!\p"
 	.string "I'm sorry everything is so cluttered…\n"
 	.string "When I get engrossed in research,\l"
@@ -55,14 +55,14 @@ Route114_LanettesHouse_Text_EverythingClutteredKeepThis:
 	.string "this a secret in exchange for this.$"
 
 Route114_LanettesHouse_Text_OrganizeYourBoxes:
-	tm_de 2763
+	tm_de 3010
 	.string "May I offer advice about my POKéMON\n"
 	.string "Storage System?\p"
 	.string "You should organize your BOXES so you\n"
 	.string "can tell which POKéMON are in them.$"
 
 Route114_LanettesHouse_Text_ResearchNotesPage1:
-	tm_de 2764
+	tm_de 3011
 	.string "It's LANETTE's research notes.\n"
 	.string "There's information about BOXES.\p"
 	.string "Design BOXES to hold 30 POKéMON each.\p"
@@ -71,7 +71,7 @@ Route114_LanettesHouse_Text_ResearchNotesPage1:
 	.string "Keep reading?$"
 
 Route114_LanettesHouse_Text_ResearchNotesPage2:
-	tm_de 2765
+	tm_de 3012
 	.string "A marking system should be added to\n"
 	.string "make POKéMON easier to organize.\p"
 	.string "The name and wallpaper design of each\n"
@@ -80,7 +80,7 @@ Route114_LanettesHouse_Text_ResearchNotesPage2:
 	.string "Keep reading?$"
 
 Route114_LanettesHouse_Text_ResearchNotesPage3:
-	tm_de 2766
+	tm_de 3013
 	.string "When storing a POKéMON, it should be\n"
 	.string "sent to the BOX inspected last.\p"
 	.string "If that BOX is full, the received\n"
@@ -90,11 +90,11 @@ Route114_LanettesHouse_Text_ResearchNotesPage3:
 	.string "to which POKéMON are sent.$"
 
 Route114_LanettesHouse_Text_ClosedTheNotebook:
-	tm_de 2760
+	tm_de 3007
 	.string "{PLAYER} closed the notebook.$"
 
 Route114_LanettesHouse_Text_EmailFromBill:
-	tm_de 2761
+	tm_de 3008
 	.string "There's an e-mail from someone on\n"
 	.string "the PC.\p"
 	.string "“… … … … … … …\p"

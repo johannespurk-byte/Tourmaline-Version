@@ -43,7 +43,7 @@ Route110_TrickHousePuzzle6_EventScript_Sebastian::
 	end
 
 Route110_TrickHousePuzzle6_Text_WroteSecretCodeLockOpened:
-	tm_de 2515
+	tm_de 2762
 	.string "{PLAYER} wrote down the secret code\n"
 	.string "on the door.\p"
 	.string "“TRICK MASTER is my life.”\n"
@@ -51,47 +51,47 @@ Route110_TrickHousePuzzle6_Text_WroteSecretCodeLockOpened:
 	.string "The lock clicked open!$"
 
 Route110_TrickHousePuzzle6_Text_SophiaIntro:
-	tm_de 2513
+	tm_de 2760
 	.string "When I heard there was a strange\n"
 	.string "house, I had to check it out.$"
 
 Route110_TrickHousePuzzle6_Text_SophiaDefeat:
-	tm_de 2512
+	tm_de 2759
 	.string "I've discovered a tough TRAINER!$"
 
 Route110_TrickHousePuzzle6_Text_SophiaPostBattle:
-	tm_de 2514
+	tm_de 2761
 	.string "I'm sure having a good time checking\n"
 	.string "this place out.\p"
 	.string "It's a challenge I've found worth\n"
 	.string "repeating!$"
 
 Route110_TrickHousePuzzle6_Text_BennyIntro:
-	tm_de 2507
+	tm_de 2754
 	.string "Maybe I could get my BIRD POKéMON\n"
 	.string "to fly over the wall…$"
 
 Route110_TrickHousePuzzle6_Text_BennyDefeat:
-	tm_de 2506
+	tm_de 2753
 	.string "Gwaaah! I blew it!$"
 
 Route110_TrickHousePuzzle6_Text_BennyPostBattle:
-	tm_de 2508
+	tm_de 2755
 	.string "Ehehehe… I guess I lost because\n"
 	.string "I was trying to cheat.$"
 
 Route110_TrickHousePuzzle6_Text_SebastianIntro:
-	tm_de 2510
+	tm_de 2757
 	.string "I'm getting dizzy from these rotating\n"
 	.string "doors…$"
 
 Route110_TrickHousePuzzle6_Text_SebastianDefeat:
-	tm_de 2509
+	tm_de 2756
 	.string "Everything's spinning around and\n"
 	.string "around. I can't take this anymore…$"
 
 Route110_TrickHousePuzzle6_Text_SebastianPostBattle:
-	tm_de 2511
+	tm_de 2758
 	.string "You don't seem to be affected at all.\n"
 	.string "Or do you have your poker face on?$"
 

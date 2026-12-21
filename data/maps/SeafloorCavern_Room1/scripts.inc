@@ -12,30 +12,30 @@ SeafloorCavern_Room1_EventScript_Grunt2::
 	end
 
 SeafloorCavern_Room1_Text_Grunt1Intro:
-	tm_de 3932
+	tm_de 4179
 	.string "We don't need a kid around!\n"
 	.string "Go on home already!$"
 
 SeafloorCavern_Room1_Text_Grunt1Defeat:
-	tm_de 3931
+	tm_de 4178
 	.string "I want to go home…$"
 
 SeafloorCavern_Room1_Text_Grunt1PostBattle:
-	tm_de 3933
+	tm_de 4180
 	.string "I want to get a promotion so I can\n"
 	.string "boss around the GRUNTS…$"
 
 SeafloorCavern_Room1_Text_Grunt2Intro:
-	tm_de 3935
+	tm_de 4182
 	.string "That submarine… It's tiny inside.\n"
 	.string "I'm sore all over!$"
 
 SeafloorCavern_Room1_Text_Grunt2Defeat:
-	tm_de 3934
+	tm_de 4181
 	.string "Losing makes me sore!$"
 
 SeafloorCavern_Room1_Text_Grunt2PostBattle:
-	tm_de 3936
+	tm_de 4183
 	.string "That submarine we jacked, man,\n"
 	.string "it's brutal as a ride.\l"
 	.string "It's way too tight in there!$"
