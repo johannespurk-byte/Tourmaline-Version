@@ -609,7 +609,10 @@ enum AnimBattler
 #define B_ANIM_FORM_CHANGE_DISGUISE     62
 #define B_ANIM_HELD_ITEM_BERRY          63
 #define B_ANIM_PROTECTED_ITSELF         64
-#define NUM_B_ANIMS_GENERAL             65
+#define B_ANIM_TM_RAID_PHASE            65 // Tourmaline: a raid boss enters a new phase
+#define B_ANIM_TM_RAID_SHIELD           66 // Tourmaline: its barrier rises (arg 0) or breaks (arg 1)
+#define B_ANIM_TM_RAID_AURA             67 // Tourmaline: its aura hits the player's Pokémon
+#define NUM_B_ANIMS_GENERAL             68
 
 // special animations table (sBattleAnims_Special)
 #define B_ANIM_LVL_UP                   0

@@ -27,6 +27,14 @@ enum RaidPlayerStatus
     RAID_STATUS_FROSTBITE,
 };
 
+// what happens when the boss is beaten in its last phase
+enum RaidCatch
+{
+    RAID_CATCH_NONE,        // it faints, as before
+    RAID_CATCH_GUARANTEED,  // the player may throw one ball, which always catches it
+    RAID_CATCH_RANDOM,      // the player may throw one ball, with the normal catch rate
+};
+
 enum RaidWeather
 {
     RAID_WEATHER_KEEP,      // leave the weather as it is
@@ -90,6 +98,7 @@ struct RaidBoss
     struct RaidPhase phases[MAX_RAID_PHASES];
     struct SecretCodeReward rewards[MAX_SECRET_CODE_REWARDS]; // for the first win
     bool8 repeatable;           // TRUE: can be fought again after the first win (no rewards then)
+    u8 catchMode;               // RAID_CATCH_*: may it be caught when it is beaten in its last phase?
 };
 
 // overworld (specials, VAR_0x8004 = raid id)
@@ -98,6 +107,11 @@ bool8 Tourmaline_FinishRaid(void);
 bool8 Tourmaline_IsRaidCleared(void);
 void Tourmaline_BufferRaidText(void);
 void Tourmaline_OnRaidBattleEnd(void);
+// battle: catching the boss after its last phase
+bool32 Tourmaline_RaidVictoryCatch(void);
+bool32 Tourmaline_RaidVictoryCatchGuaranteed(void);
+void Tourmaline_RaidPrepareCatch(u32 battler);
+bool32 Tourmaline_RaidCatching(void);
 
 // battle
 bool32 Tourmaline_IsRaidActive(void);

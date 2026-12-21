@@ -1142,6 +1142,8 @@ static u32 GetBallThrowableState(void)
         return BALL_THROW_UNABLE_NO_ROOM;
     else if (GetConfig(B_SEMI_INVULNERABLE_CATCH) >= GEN_4 &&  IsSemiInvulnerable(GetCatchingBattler(), CHECK_ALL))
         return BALL_THROW_UNABLE_SEMI_INVULNERABLE;
+    else if (Tourmaline_RaidCatching())
+        return BALL_THROW_ABLE;
     else if (FlagGet(WE_FLAG_NO_CATCHING) || !IsAllowedToUseBag() || Tourmaline_IsRaidActive())
         return BALL_THROW_UNABLE_DISABLED_FLAG;
 

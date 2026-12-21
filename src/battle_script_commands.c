@@ -6552,6 +6552,7 @@ static bool32 DoFaintedEffectsBlock(void)
              && !IsOnPlayerSide(gBattlerFainted))
             {
                 u8 hp = 1;
+                Tourmaline_RaidPrepareCatch(gBattlerFainted);
                 SetMonData(GetBattlerMon(gBattlerFainted), MON_DATA_HP, &hp);
                 BattleScriptCall(BattleScript_WildBattleVictory);
                 gBattleStruct->eventState.faintedEffects++;
@@ -9311,6 +9312,7 @@ void BS_TourmalineRaidBegin(void)
 void BS_TourmalineRaidHeal(void)
 {
     NATIVE_ARGS(const u8 *skipInstr);
+    gBattleScripting.battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
     if (Tourmaline_RaidHeal())
         gBattlescriptCurrInstr = cmd->nextInstr;
     else
@@ -9320,6 +9322,7 @@ void BS_TourmalineRaidHeal(void)
 void BS_TourmalineRaidTryMega(void)
 {
     NATIVE_ARGS(const u8 *skipInstr);
+    gBattleScripting.battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
     if (Tourmaline_RaidTryMega())
         gBattlescriptCurrInstr = cmd->nextInstr;
     else
@@ -9336,6 +9339,7 @@ void BS_TourmalineRaidMegaDone(void)
 void BS_TourmalineRaidBoosts(void)
 {
     NATIVE_ARGS(const u8 *skipInstr);
+    gBattleScripting.battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
     if (Tourmaline_RaidBoosts())
         gBattlescriptCurrInstr = cmd->nextInstr;
     else
@@ -9345,6 +9349,7 @@ void BS_TourmalineRaidBoosts(void)
 void BS_TourmalineRaidMoves(void)
 {
     NATIVE_ARGS(const u8 *skipInstr);
+    gBattleScripting.battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
     if (Tourmaline_RaidMoves())
         gBattlescriptCurrInstr = cmd->nextInstr;
     else
@@ -9354,6 +9359,7 @@ void BS_TourmalineRaidMoves(void)
 void BS_TourmalineRaidAbility(void)
 {
     NATIVE_ARGS(const u8 *skipInstr);
+    gBattleScripting.battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
     if (Tourmaline_RaidAbility())
         gBattlescriptCurrInstr = cmd->nextInstr;
     else
@@ -9363,6 +9369,7 @@ void BS_TourmalineRaidAbility(void)
 void BS_TourmalineRaidShield(void)
 {
     NATIVE_ARGS(const u8 *skipInstr);
+    gBattleScripting.battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
     if (Tourmaline_RaidShield())
         gBattlescriptCurrInstr = cmd->nextInstr;
     else
@@ -9372,6 +9379,7 @@ void BS_TourmalineRaidShield(void)
 void BS_TourmalineRaidWeather(void)
 {
     NATIVE_ARGS(const u8 *skipInstr);
+    gBattleScripting.battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
     if (Tourmaline_RaidWeather())
         gBattlescriptCurrInstr = cmd->nextInstr;
     else
@@ -9381,6 +9389,7 @@ void BS_TourmalineRaidWeather(void)
 void BS_TourmalineRaidTerrain(void)
 {
     NATIVE_ARGS(const u8 *skipInstr);
+    gBattleScripting.battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
     if (Tourmaline_RaidTerrain())
         gBattlescriptCurrInstr = cmd->nextInstr;
     else

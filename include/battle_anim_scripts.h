@@ -1024,5 +1024,8 @@ extern const u8 gBattleAnimSpecial_SubstituteToMon[];
 extern const u8 gBattleAnimSpecial_MonToSubstitute[];
 extern const u8 gBattleAnimSpecial_CriticalCaptureBallThrow[];
 extern const u8 gBattleAnimGeneral_ProtectedItself[];
+extern const u8 gBattleAnimGeneral_TourmalineRaidPhase[];
+extern const u8 gBattleAnimGeneral_TourmalineRaidShield[];
+extern const u8 gBattleAnimGeneral_TourmalineRaidAura[];
 
 #endif // GUARD_BATTLE_ANIM_SCRIPTS_H

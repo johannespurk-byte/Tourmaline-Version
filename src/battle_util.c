@@ -11407,6 +11407,7 @@ void SetValuesOnFaint(enum BattlerId battler)
 bool32 IsVictoryCatch(void)
 {
     return HasAnyBattleFlags(BATTLE_TYPE_RAID)
+        || Tourmaline_RaidVictoryCatch()
         || FlagGet(B_FLAG_VICTORY_CATCH_RANDOM)
         || FlagGet(B_FLAG_VICTORY_CATCH_GUARANTEED);
 }
@@ -11414,6 +11415,7 @@ bool32 IsVictoryCatch(void)
 bool32 IsVictoryCatchGuaranteed(void)
 {
     return HasAnyBattleFlags(BATTLE_TYPE_RAID)
+        || Tourmaline_RaidVictoryCatchGuaranteed()
         || FlagGet(B_FLAG_VICTORY_CATCH_GUARANTEED);
 }
 

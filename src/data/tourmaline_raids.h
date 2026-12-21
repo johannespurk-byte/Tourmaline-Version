@@ -106,6 +106,7 @@ static const struct RaidBoss sRaids[RAID_COUNT] =
         .name = COMPOUND_STRING("Mega Absol Raid"),
         .nameDE = COMPOUND_STRING("Mega-Absol-Raid"),
         .species = SPECIES_ABSOL,
+        .catchMode = RAID_CATCH_GUARANTEED, // nach der letzten Phase fangbar
         .level = 40,
         .nature = NATURE_ADAMANT,
         .heldItem = ITEM_ABSOLITE,

@@ -5017,10 +5017,10 @@ BattleScript_TourmalineRaidOpening::
 BattleScript_TourmalineRaidPhase::
 	flushtextbox
 	callnative BS_TourmalineRaidBegin
+	playanimation BS_SCRIPTING, B_ANIM_TM_RAID_PHASE
+	waitanimation
 	printstring STRINGID_TOURMALINE_RAID
 	waitmessage B_WAIT_TIME_LONG
-	playanimation BS_SCRIPTING, B_ANIM_TOTEM_FLARE
-	waitanimation
 	callnative BS_TourmalineRaidHeal
 	.4byte BattleScript_TourmalineRaidMega
 	playanimation BS_SCRIPTING, B_ANIM_SIMPLE_HEAL
@@ -5042,8 +5042,10 @@ BattleScript_TourmalineRaidMega:
 BattleScript_TourmalineRaidAbility:
 	callnative BS_TourmalineRaidAbility
 	.4byte BattleScript_TourmalineRaidBoosts
+	call BattleScript_AbilityPopUpScripting
 	printstring STRINGID_TOURMALINE_RAID
 	waitmessage B_WAIT_TIME_LONG
+	destroyabilitypopup
 	switchinabilities BS_SCRIPTING
 BattleScript_TourmalineRaidBoosts:
 	callnative BS_TourmalineRaidBoosts
@@ -5060,6 +5062,8 @@ BattleScript_TourmalineRaidMoves:
 BattleScript_TourmalineRaidShield:
 	callnative BS_TourmalineRaidShield
 	.4byte BattleScript_TourmalineRaidWeather
+	playanimation BS_SCRIPTING, B_ANIM_TM_RAID_SHIELD, sB_ANIM_ARG1
+	waitanimation
 	printstring STRINGID_TOURMALINE_RAID
 	waitmessage B_WAIT_TIME_LONG
 BattleScript_TourmalineRaidWeather:
@@ -5079,6 +5083,8 @@ BattleScript_TourmalineRaidTerrain:
 BattleScript_TourmalineRaidPlayerStatus:
 	callnative BS_TourmalineRaidPlayerStatus
 	.4byte BattleScript_TourmalineRaidPlayerStats
+	playanimation BS_TARGET, B_ANIM_TM_RAID_AURA
+	waitanimation
 	statusanimation BS_TARGET
 	updatestatusicon BS_TARGET
 	printstring STRINGID_TOURMALINE_RAID
@@ -5086,6 +5092,8 @@ BattleScript_TourmalineRaidPlayerStatus:
 BattleScript_TourmalineRaidPlayerStats:
 	callnative BS_TourmalineRaidPlayerStats
 	.4byte BattleScript_TourmalineRaidEnd
+	playanimation BS_TARGET, B_ANIM_TM_RAID_AURA
+	waitanimation
 	playanimation BS_TARGET, B_ANIM_STATS_CHANGE, sB_ANIM_ARG1
 	waitanimation
 	printstring STRINGID_TOURMALINE_RAID

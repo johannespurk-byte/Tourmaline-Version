@@ -35042,6 +35042,84 @@ gBattleAnimGeneral_DynamaxGrowth:: @ PORTED FROM CFRU
 	waitforvisualfinish
 	end
 
+@ Tourmaline: the raid boss gathers its power for a new phase: the screen goes dark,
+@ the ground shakes, a pink aura and sparks build up, a flash, then pillars of light.
+gBattleAnimGeneral_TourmalineRaidPhase::
+	monbg ANIM_ATTACKER
+	setalpha 12, 8
+	fadetobg BG_DARK
+	waitbgfadein
+	createvisualtask SoundTask_PlayDynamaxCry, 0
+	createvisualtask AnimTask_HorizontalShake, 5, ANIM_OPPONENT_LEFT, 4, 50
+	createvisualtask AnimTask_ElectricChargingParticles, 2, ANIM_ATTACKER, 60, 2, 12
+	blend_color_cycle selector=F_PAL_ATTACKER, delay=0, num_blends=6, initial_blend_y=0, target_blend_y=12, color=RGB(31, 6, 20)
+	call RainbowEndureEffect
+	call RainbowEndureEffect
+	call RainbowEndureEffect
+	call RainbowEndureEffect
+	delay 10
+	loopsewithpan SE_M_CHARGE, SOUND_PAN_ATTACKER, 14, 4
+	delay 30
+	playsewithpan SE_ORB, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_BlendBattleAnimPalExclude, 5, 5, 2, 0, 16, RGB_WHITEALPHA
+	waitforvisualfinish
+	createvisualtask AnimTask_BlendBattleAnimPalExclude, 5, 5, 2, 16, 0, RGB_WHITEALPHA
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 4, 0, 14, 1
+	playsewithpan SE_M_DRAGON_RAGE, SOUND_PAN_ATTACKER
+	call LightGeyser
+	call LightGeyser
+	call LightGeyser
+	waitforvisualfinish
+	call UnsetBackground
+	clearmonbg ANIM_ATTACKER
+	blendoff
+	end
+
+@ arg 0 = 0: a barrier rises around the boss; 1: the barrier breaks into shards
+gBattleAnimGeneral_TourmalineRaidShield::
+	jumpargeq 0, 1, TourmalineRaidShield_Break
+	monbg ANIM_ATTACKER
+	splitbgprio ANIM_ATTACKER
+	setalpha 12, 8
+	waitplaysewithpan SE_M_REFLECT, SOUND_PAN_ATTACKER, 16
+	createsprite gProtectSpriteTemplate, ANIM_ATTACKER, 2, 24, 0, 90
+	blend_color_cycle selector=F_PAL_ATTACKER, delay=0, num_blends=3, initial_blend_y=0, target_blend_y=10, color=RGB(12, 28, 31)
+	waitforvisualfinish
+	clearmonbg ANIM_ATTACKER
+	blendoff
+	end
+TourmalineRaidShield_Break:
+	monbg ANIM_ATTACKER
+	setalpha 12, 8
+	playsewithpan SE_M_BRICK_BREAK, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_BlendBattleAnimPalExclude, 5, 5, 2, 0, 12, RGB_WHITEALPHA
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 5, 0, 12, 1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=-16, y=-12, relative_to=ANIM_ATTACKER, animation=1
+	delay 3
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=16, y=8, relative_to=ANIM_ATTACKER, animation=1
+	delay 3
+	playsewithpan SE_M_REFLECT, SOUND_PAN_ATTACKER
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=12, y=-16, relative_to=ANIM_ATTACKER, animation=1
+	delay 3
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=-12, y=14, relative_to=ANIM_ATTACKER, animation=1
+	waitforvisualfinish
+	createvisualtask AnimTask_BlendBattleAnimPalExclude, 5, 5, 2, 12, 0, RGB_WHITEALPHA
+	waitforvisualfinish
+	clearmonbg ANIM_ATTACKER
+	blendoff
+	end
+
+gBattleAnimGeneral_TourmalineRaidAura::
+	monbg ANIM_ATTACKER
+	setalpha 12, 8
+	playsewithpan SE_M_PSYBEAM, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 3, 0, 14, 1
+	blend_color_cycle selector=F_PAL_ATTACKER, delay=0, num_blends=3, initial_blend_y=0, target_blend_y=12, color=RGB(31, 6, 20)
+	waitforvisualfinish
+	clearmonbg ANIM_ATTACKER
+	blendoff
+	end
+
 gBattleAnimGeneral_ProtectedItself::
 	monbg ANIM_ATTACKER
 	splitbgprio ANIM_TARGET

@@ -40,6 +40,7 @@ struct RaidState
     u8 phase;           // the next phase to come
     u8 curPhase;        // the phase being started right now (PHASE_OPENING for the opening)
     u8 shield;          // % less damage the boss takes
+    bool8 catching;     // the boss is beaten and the player may throw a ball
     u8 savedBattler;    // gBattleScripting.battler before the phase script
     u8 savedTarget;     // gBattlerTarget before the phase script
 };
@@ -274,7 +275,8 @@ void Tourmaline_OnRaidBattleEnd(void)
     sRaid.pending = FALSE;
     sRaid.openingPending = FALSE;
     sRaid.finished = TRUE;
-    sRaid.won = (gBattleOutcome == B_OUTCOME_WON);
+    sRaid.won = (gBattleOutcome == B_OUTCOME_WON || gBattleOutcome == B_OUTCOME_CAUGHT);
+    sRaid.catching = FALSE;
 }
 
 // specialvar: TRUE if the raid just fought was won. gStringVar4 then tells what the
@@ -414,6 +416,30 @@ s32 Tourmaline_RaidAdjustDamage(u32 battler, s32 damage)
     return damage;
 }
 
+// The boss can be caught once it is beaten in its last phase (if the raid allows it).
+bool32 Tourmaline_RaidVictoryCatch(void)
+{
+    return sRaid.active && GetRaid()->catchMode != RAID_CATCH_NONE && sRaid.phase >= GetRaid()->numPhases;
+}
+
+bool32 Tourmaline_RaidVictoryCatchGuaranteed(void)
+{
+    return Tourmaline_RaidVictoryCatch() && GetRaid()->catchMode == RAID_CATCH_GUARANTEED;
+}
+
+// The boss has been beaten: from now on its stats are its normal ones again (the caught
+// Pokémon does not keep the raised HP), and a ball may be thrown at it.
+void Tourmaline_RaidPrepareCatch(u32 battler)
+{
+    if (sRaid.active && battler == GetRaidBoss())
+        sRaid.catching = TRUE;
+}
+
+bool32 Tourmaline_RaidCatching(void)
+{
+    return sRaid.active && sRaid.catching;
+}
+
 bool32 Tourmaline_RaidPhasePending(void)
 {
     return sRaid.active && sRaid.pending && IsBattlerAlive(GetRaidBoss());
@@ -428,7 +454,7 @@ bool32 Tourmaline_RaidOpeningPending(void)
 // the raised HP of the boss away
 void Tourmaline_RaidKeepHp(u32 battler, struct Pokemon *mon, u32 hp, u32 maxHp)
 {
-    if (!sRaid.active || battler != GetRaidBoss())
+    if (!sRaid.active || sRaid.catching || battler != GetRaidBoss())
         return;
     if (GetRaid()->hpPercent == 0 || GetRaid()->hpPercent == 100)
         return;
@@ -603,6 +629,7 @@ bool32 Tourmaline_RaidShield(void)
         return FALSE;
     if (shield == RAID_SHIELD_OFF)
     {
+        gBattleScripting.animArg1 = 1;
         if (sRaid.shield == 0)
             return FALSE;
         sRaid.shield = 0;
@@ -612,6 +639,7 @@ bool32 Tourmaline_RaidShield(void)
     if (shield > 90)
         shield = 90;
     sRaid.shield = shield;
+    gBattleScripting.animArg1 = 0;
     sRaidMessage = TM_TEXT(sText_Shield_EN, sText_Shield_DE);
     return TRUE;
 }
