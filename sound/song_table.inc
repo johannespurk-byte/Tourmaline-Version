@@ -582,6 +582,11 @@ gSongTable::
 	song mus_tm_vs_licht_boss, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_eternity, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_eternity_boss, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_evil_team, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_evil_leader, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_frontier_brain, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_shiny, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_double, MUSIC_PLAYER_BGM, 0
 	song ph_trap_blend, MUSIC_PLAYER_SE2, 2
 	song ph_trap_held, MUSIC_PLAYER_SE2, 2
 	song ph_trap_solo, MUSIC_PLAYER_SE2, 2

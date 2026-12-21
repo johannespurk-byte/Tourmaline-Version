@@ -5141,12 +5141,12 @@ u16 GetBattleBGM(void)
         {
         case TRAINER_CLASS_AQUA_LEADER:
         case TRAINER_CLASS_MAGMA_LEADER:
-            return MUS_VS_AQUA_MAGMA_LEADER;
+            return MUS_TM_VS_EVIL_LEADER;
         case TRAINER_CLASS_TEAM_AQUA:
         case TRAINER_CLASS_TEAM_MAGMA:
         case TRAINER_CLASS_AQUA_ADMIN:
         case TRAINER_CLASS_MAGMA_ADMIN:
-            return MUS_VS_AQUA_MAGMA;
+            return MUS_TM_VS_EVIL_TEAM;
         case TRAINER_CLASS_TEAM_LICHT:
             return MUS_TM_VS_LICHT;
         case TRAINER_CLASS_LICHT_ADMIN:
@@ -5187,14 +5187,19 @@ u16 GetBattleBGM(void)
         case TRAINER_CLASS_FACTORY_HEAD:
         case TRAINER_CLASS_PIKE_QUEEN:
         case TRAINER_CLASS_PYRAMID_KING:
-            return MUS_VS_FRONTIER_BRAIN;
+            return MUS_TM_VS_FRONTIER_BRAIN;
         default:
+            if (HasAnyBattleFlags(BATTLE_TYPE_DOUBLE))
+                return MUS_TM_VS_DOUBLE;
             return MUS_TM_VS_TRAINER;
         }
     }
     else
     {
-        return Tourmaline_GetLegendMusic(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES), MUS_TM_VS_WILD);
+        struct Pokemon *wild = &gParties[B_TRAINER_OPPONENT_A][0];
+        // a shiny wild Pokémon has its own theme
+        return Tourmaline_GetLegendMusic(GetMonData(wild, MON_DATA_SPECIES),
+                                         IsMonShiny(wild) ? MUS_TM_VS_SHINY : MUS_TM_VS_WILD);
     }
 }
 
