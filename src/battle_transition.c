@@ -113,6 +113,8 @@ static void Task_AngledWipes(u8);
 static void Task_Mugshot(u8);
 static void Task_Aqua(u8);
 static void Task_Magma(u8);
+static void Task_Licht(u8);
+static void Task_Eternity(u8);
 static void Task_Regice(u8);
 static void Task_Registeel(u8);
 static void Task_Regirock(u8);
@@ -159,6 +161,10 @@ static bool8 Aqua_Init(struct Task *);
 static bool8 Aqua_SetGfx(struct Task *);
 static bool8 Magma_Init(struct Task *);
 static bool8 Magma_SetGfx(struct Task *);
+static bool8 Licht_Init(struct Task *);
+static bool8 Licht_SetGfx(struct Task *);
+static bool8 Eternity_Init(struct Task *);
+static bool8 Eternity_SetGfx(struct Task *);
 static bool8 FramesCountdown(struct Task *);
 static bool8 Regi_Init(struct Task *);
 static bool8 Regice_SetGfx(struct Task *);
@@ -306,6 +312,12 @@ static const u32 sTeamAqua_Tileset[] = INCGFX_U32("graphics/battle_transitions/t
 static const u32 sTeamAqua_Tilemap[] = INCGFX_U32("graphics/battle_transitions/team_aqua.bin", ".smolTM");
 static const u32 sTeamMagma_Tileset[] = INCGFX_U32("graphics/battle_transitions/team_magma.png", ".4bpp.smol");
 static const u32 sTeamMagma_Tilemap[] = INCGFX_U32("graphics/battle_transitions/team_magma.bin", ".smolTM");
+static const u32 sTeamLicht_Tileset[] = INCGFX_U32("graphics/battle_transitions/team_licht.png", ".4bpp.smol");
+static const u32 sTeamLicht_Tilemap[] = INCGFX_U32("graphics/battle_transitions/team_licht.bin", ".smolTM");
+static const u16 sTeamLicht_Palette[] = INCGFX_U16("graphics/battle_transitions/team_licht.pal", ".gbapal");
+static const u32 sTeamEternity_Tileset[] = INCGFX_U32("graphics/battle_transitions/team_eternity.png", ".4bpp.smol");
+static const u32 sTeamEternity_Tilemap[] = INCGFX_U32("graphics/battle_transitions/team_eternity.bin", ".smolTM");
+static const u16 sTeamEternity_Palette[] = INCGFX_U16("graphics/battle_transitions/team_eternity.pal", ".gbapal");
 static const u32 sRegis_Tileset[] = INCGFX_U32("graphics/battle_transitions/regis.png", ".4bpp", "-num_tiles 53 -Wnum_tiles");
 static const u16 sRegice_Palette[] = INCGFX_U16("graphics/battle_transitions/regice.pal", ".gbapal");
 static const u16 sRegisteel_Palette[] = INCGFX_U16("graphics/battle_transitions/registeel.pal", ".gbapal");
@@ -383,6 +395,8 @@ static const TaskFunc sTasks_Main[B_TRANSITION_COUNT] =
     [B_TRANSITION_FRONTIER_CIRCLES_CROSS_IN_SEQ] = Task_FrontierCirclesCrossInSeq,
     [B_TRANSITION_FRONTIER_CIRCLES_ASYMMETRIC_SPIRAL_IN_SEQ] = Task_FrontierCirclesAsymmetricSpiralInSeq,
     [B_TRANSITION_FRONTIER_CIRCLES_SYMMETRIC_SPIRAL_IN_SEQ] = Task_FrontierCirclesSymmetricSpiralInSeq,
+    [B_TRANSITION_LICHT] = Task_Licht,
+    [B_TRANSITION_ETERNITY] = Task_Eternity,
 };
 
 static const TransitionStateFunc sTaskHandlers[] =
@@ -427,6 +441,28 @@ static const TransitionStateFunc sMagma_Funcs[] =
 {
     Magma_Init,
     Magma_SetGfx,
+    PatternWeave_Blend1,
+    PatternWeave_Blend2,
+    PatternWeave_FinishAppear,
+    FramesCountdown,
+    PatternWeave_CircularMask
+};
+
+static const TransitionStateFunc sLicht_Funcs[] =
+{
+    Licht_Init,
+    Licht_SetGfx,
+    PatternWeave_Blend1,
+    PatternWeave_Blend2,
+    PatternWeave_FinishAppear,
+    FramesCountdown,
+    PatternWeave_CircularMask
+};
+
+static const TransitionStateFunc sEternity_Funcs[] =
+{
+    Eternity_Init,
+    Eternity_SetGfx,
     PatternWeave_Blend1,
     PatternWeave_Blend2,
     PatternWeave_FinishAppear,
@@ -1355,6 +1391,16 @@ static void Task_Magma(u8 taskId)
     while (sMagma_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
 }
 
+static void Task_Licht(u8 taskId)
+{
+    while (sLicht_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
+static void Task_Eternity(u8 taskId)
+{
+    while (sEternity_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
 static void Task_Regice(u8 taskId)
 {
     while (sRegice_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
@@ -1430,6 +1476,37 @@ static bool8 Magma_Init(struct Task *task)
     return FALSE;
 }
 
+// Tourmaline: the logos of Team Licht and Team Eternity, shown like the Aqua and Magma logos
+static bool8 Licht_Init(struct Task *task)
+{
+    u16 *tilemap, *tileset;
+
+    task->tEndDelay = 60;
+    InitPatternWeaveTransition(task);
+    GetBg0TilesDst(&tilemap, &tileset);
+    CpuFill16(0, tilemap, BG_SCREEN_SIZE);
+    DecompressDataWithHeaderVram(sTeamLicht_Tileset, tileset);
+    LoadPalette(sTeamLicht_Palette, BG_PLTT_ID(15), sizeof(sTeamLicht_Palette));
+
+    task->tState++;
+    return FALSE;
+}
+
+static bool8 Eternity_Init(struct Task *task)
+{
+    u16 *tilemap, *tileset;
+
+    task->tEndDelay = 60;
+    InitPatternWeaveTransition(task);
+    GetBg0TilesDst(&tilemap, &tileset);
+    CpuFill16(0, tilemap, BG_SCREEN_SIZE);
+    DecompressDataWithHeaderVram(sTeamEternity_Tileset, tileset);
+    LoadPalette(sTeamEternity_Palette, BG_PLTT_ID(15), sizeof(sTeamEternity_Palette));
+
+    task->tState++;
+    return FALSE;
+}
+
 static bool8 Regi_Init(struct Task *task)
 {
     u16 *tilemap, *tileset;
@@ -1496,6 +1573,30 @@ static bool8 Magma_SetGfx(struct Task *task)
 
     GetBg0TilesDst(&tilemap, &tileset);
     DecompressDataWithHeaderVram(sTeamMagma_Tilemap, tilemap);
+    SetSinWave((s16*)gScanlineEffectRegBuffers[0], 0, task->tSinIndex, 132, task->tAmplitude, DISPLAY_HEIGHT);
+
+    task->tState++;
+    return FALSE;
+}
+
+static bool8 Licht_SetGfx(struct Task *task)
+{
+    u16 *tilemap, *tileset;
+
+    GetBg0TilesDst(&tilemap, &tileset);
+    DecompressDataWithHeaderVram(sTeamLicht_Tilemap, tilemap);
+    SetSinWave((s16*)gScanlineEffectRegBuffers[0], 0, task->tSinIndex, 132, task->tAmplitude, DISPLAY_HEIGHT);
+
+    task->tState++;
+    return FALSE;
+}
+
+static bool8 Eternity_SetGfx(struct Task *task)
+{
+    u16 *tilemap, *tileset;
+
+    GetBg0TilesDst(&tilemap, &tileset);
+    DecompressDataWithHeaderVram(sTeamEternity_Tilemap, tilemap);
     SetSinWave((s16*)gScanlineEffectRegBuffers[0], 0, task->tSinIndex, 132, task->tAmplitude, DISPLAY_HEIGHT);
 
     task->tState++;

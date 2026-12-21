@@ -923,6 +923,16 @@ enum BattleTransition GetTrainerBattleTransition(void)
     if (DoesTrainerHaveMugshot(trainerId))
         return B_TRANSITION_MUGSHOT;
 
+    if (trainerClass == TRAINER_CLASS_TEAM_LICHT
+        || trainerClass == TRAINER_CLASS_LICHT_ADMIN
+        || trainerClass == TRAINER_CLASS_LICHT_LEADER)
+        return B_TRANSITION_LICHT;
+
+    if (trainerClass == TRAINER_CLASS_TEAM_ETERNITY
+        || trainerClass == TRAINER_CLASS_ETERNITY_ADMIN
+        || trainerClass == TRAINER_CLASS_ETERNITY_LEADER)
+        return B_TRANSITION_ETERNITY;
+
     if (trainerClass == TRAINER_CLASS_TEAM_MAGMA
         || trainerClass == TRAINER_CLASS_MAGMA_LEADER
         || trainerClass == TRAINER_CLASS_MAGMA_ADMIN)

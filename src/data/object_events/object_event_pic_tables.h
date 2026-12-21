@@ -3005,6 +3005,30 @@ static const struct SpriteFrameImage sPicTable_Piers[] = {
     overworld_ascending_frames(gObjectEventPic_Piers, 4, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_LichtGruntM[] = {
+    overworld_ascending_frames(gObjectEventPic_LichtGruntM, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_LichtGruntF[] = {
+    overworld_ascending_frames(gObjectEventPic_LichtGruntF, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_LichtLeader[] = {
+    overworld_ascending_frames(gObjectEventPic_LichtLeader, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_EternityGruntM[] = {
+    overworld_ascending_frames(gObjectEventPic_EternityGruntM, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_EternityGruntF[] = {
+    overworld_ascending_frames(gObjectEventPic_EternityGruntF, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_EternityLeader[] = {
+    overworld_ascending_frames(gObjectEventPic_EternityLeader, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_YellGrunt[] = {
     overworld_ascending_frames(gObjectEventPic_YellGrunt, 4, 4),
 };

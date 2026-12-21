@@ -5147,6 +5147,16 @@ u16 GetBattleBGM(void)
         case TRAINER_CLASS_AQUA_ADMIN:
         case TRAINER_CLASS_MAGMA_ADMIN:
             return MUS_VS_AQUA_MAGMA;
+        case TRAINER_CLASS_TEAM_LICHT:
+            return MUS_TM_VS_LICHT;
+        case TRAINER_CLASS_LICHT_ADMIN:
+        case TRAINER_CLASS_LICHT_LEADER:
+            return MUS_TM_VS_LICHT_BOSS;
+        case TRAINER_CLASS_TEAM_ETERNITY:
+            return MUS_TM_VS_ETERNITY;
+        case TRAINER_CLASS_ETERNITY_ADMIN:
+        case TRAINER_CLASS_ETERNITY_LEADER:
+            return MUS_TM_VS_ETERNITY_BOSS;
         case TRAINER_CLASS_LEADER:
             return MUS_TM_VS_GYM_LEADER;
         case TRAINER_CLASS_CHAMPION:

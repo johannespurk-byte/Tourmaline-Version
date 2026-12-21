@@ -16959,3 +16959,169 @@ Double Battle: No
 Kyogre
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_LICHT_GRUNT_1 ===
+Name: GRUNT
+Class: Team Licht
+Pic: Licht Grunt M
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Morelull
+Level: 14
+
+Fletchling
+Level: 15
+
+=== TRAINER_LICHT_GRUNT_2 ===
+Name: GRUNT
+Class: Team Licht
+Pic: Licht Grunt F
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Hatenna
+Level: 15
+
+Flabébé
+Level: 15
+
+=== TRAINER_LICHT_ADMIN_SOLARA ===
+Name: SOLARA
+Class: Licht Admin
+Pic: Licht Admin F
+Gender: Female
+Music: Aqua
+Items: Super Potion / Super Potion
+Double Battle: No
+AI: Basic Trainer
+Mugshot: Orange
+
+Litleo
+Level: 24
+
+Morgrem
+Level: 25
+
+Ponyta-Galar
+Level: 26
+
+=== TRAINER_LICHT_ADMIN_HELIO ===
+Name: HELIO
+Class: Licht Admin
+Pic: Licht Admin M
+Gender: Male
+Music: Aqua
+Items: Super Potion / Super Potion
+Double Battle: No
+AI: Basic Trainer
+Mugshot: Yellow
+
+Solrock
+Level: 25
+
+Helioptile
+Level: 25
+
+Staravia
+Level: 26
+
+=== TRAINER_LICHT_LEADER_LUMEN ===
+Name: LUMEN
+Class: Licht Leader
+Pic: Licht Leader
+Gender: Male
+Music: Aqua
+Items: Hyper Potion / Hyper Potion / Full Heal
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Gold
+
+Heliolisk
+Level: 40
+
+Volcarona
+Level: 41
+
+Hatterene
+Level: 41
+
+Talonflame
+Level: 42
+
+=== TRAINER_ETERNITY_GRUNT_1 ===
+Name: GRUNT
+Class: Team Eternity
+Pic: Eternity Grunt M
+Gender: Male
+Music: Magma
+Double Battle: No
+AI: Basic Trainer
+
+Zubat
+Level: 14
+
+Nickit
+Level: 15
+
+=== TRAINER_ETERNITY_GRUNT_2 ===
+Name: GRUNT
+Class: Team Eternity
+Pic: Eternity Grunt F
+Gender: Female
+Music: Magma
+Double Battle: No
+AI: Basic Trainer
+
+Gastly
+Level: 15
+
+Impidimp
+Level: 15
+
+=== TRAINER_ETERNITY_ADMIN_NYX ===
+Name: NYX
+Class: Eternity Admin
+Pic: Eternity Admin
+Gender: Female
+Music: Magma
+Items: Super Potion / Super Potion
+Double Battle: No
+AI: Basic Trainer
+Mugshot: Purple
+
+Haunter
+Level: 25
+
+Thievul
+Level: 25
+
+Golbat
+Level: 26
+
+=== TRAINER_ETERNITY_LEADER_AEON ===
+Name: AEON
+Class: Eternity Leader
+Pic: Eternity Leader
+Gender: Male
+Music: Magma
+Items: Hyper Potion / Hyper Potion / Full Heal
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Black
+
+Dragapult
+Level: 41
+
+Gengar
+Level: 41
+
+Grimmsnarl
+Level: 41
+
+Hydreigon
+Level: 43

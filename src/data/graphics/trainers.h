@@ -52,6 +52,24 @@ const u32 gTrainerFrontPic_GalacticGruntF[] = INCGFX_U32("graphics/trainers/fron
 const u16 gTrainerPalette_GalacticGruntF[] = INCGFX_U16("graphics/trainers/front_pics/galactic_grunt_f.png", ".gbapal");
 const u32 gTrainerFrontPic_Archer[] = INCGFX_U32("graphics/trainers/front_pics/archer.png", ".4bpp.smol");
 const u16 gTrainerPalette_Archer[] = INCGFX_U16("graphics/trainers/front_pics/archer.png", ".gbapal");
+const u32 gTrainerFrontPic_LichtGruntM[] = INCGFX_U32("graphics/trainers/front_pics/licht_grunt_m.png", ".4bpp.smol");
+const u16 gTrainerPalette_LichtGruntM[] = INCGFX_U16("graphics/trainers/front_pics/licht_grunt_m.png", ".gbapal");
+const u32 gTrainerFrontPic_LichtGruntF[] = INCGFX_U32("graphics/trainers/front_pics/licht_grunt_f.png", ".4bpp.smol");
+const u16 gTrainerPalette_LichtGruntF[] = INCGFX_U16("graphics/trainers/front_pics/licht_grunt_f.png", ".gbapal");
+const u32 gTrainerFrontPic_LichtAdminM[] = INCGFX_U32("graphics/trainers/front_pics/licht_admin_m.png", ".4bpp.smol");
+const u16 gTrainerPalette_LichtAdminM[] = INCGFX_U16("graphics/trainers/front_pics/licht_admin_m.png", ".gbapal");
+const u32 gTrainerFrontPic_LichtAdminF[] = INCGFX_U32("graphics/trainers/front_pics/licht_admin_f.png", ".4bpp.smol");
+const u16 gTrainerPalette_LichtAdminF[] = INCGFX_U16("graphics/trainers/front_pics/licht_admin_f.png", ".gbapal");
+const u32 gTrainerFrontPic_LichtLeader[] = INCGFX_U32("graphics/trainers/front_pics/licht_leader.png", ".4bpp.smol");
+const u16 gTrainerPalette_LichtLeader[] = INCGFX_U16("graphics/trainers/front_pics/licht_leader.png", ".gbapal");
+const u32 gTrainerFrontPic_EternityGruntM[] = INCGFX_U32("graphics/trainers/front_pics/eternity_grunt_m.png", ".4bpp.smol");
+const u16 gTrainerPalette_EternityGruntM[] = INCGFX_U16("graphics/trainers/front_pics/eternity_grunt_m.png", ".gbapal");
+const u32 gTrainerFrontPic_EternityGruntF[] = INCGFX_U32("graphics/trainers/front_pics/eternity_grunt_f.png", ".4bpp.smol");
+const u16 gTrainerPalette_EternityGruntF[] = INCGFX_U16("graphics/trainers/front_pics/eternity_grunt_f.png", ".gbapal");
+const u32 gTrainerFrontPic_EternityAdmin[] = INCGFX_U32("graphics/trainers/front_pics/eternity_admin.png", ".4bpp.smol");
+const u16 gTrainerPalette_EternityAdmin[] = INCGFX_U16("graphics/trainers/front_pics/eternity_admin.png", ".gbapal");
+const u32 gTrainerFrontPic_EternityLeader[] = INCGFX_U32("graphics/trainers/front_pics/eternity_leader.png", ".4bpp.smol");
+const u16 gTrainerPalette_EternityLeader[] = INCGFX_U16("graphics/trainers/front_pics/eternity_leader.png", ".gbapal");
 const u32 gTrainerFrontPic_ShadowTriad[] = INCGFX_U32("graphics/trainers/front_pics/shadow_triad.png", ".4bpp.smol");
 const u16 gTrainerPalette_ShadowTriad[] = INCGFX_U16("graphics/trainers/front_pics/shadow_triad.png", ".gbapal");
 const u32 gTrainerFrontPic_Hilbert[] = INCGFX_U32("graphics/trainers/front_pics/hilbert.png", ".4bpp.smol");
@@ -1440,6 +1458,42 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_ARCHER] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Archer, gTrainerPalette_Archer),
+    },
+    [TRAINER_PIC_LICHT_GRUNT_M] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LichtGruntM, gTrainerPalette_LichtGruntM),
+    },
+    [TRAINER_PIC_LICHT_GRUNT_F] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LichtGruntF, gTrainerPalette_LichtGruntF),
+    },
+    [TRAINER_PIC_LICHT_ADMIN_M] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LichtAdminM, gTrainerPalette_LichtAdminM),
+    },
+    [TRAINER_PIC_LICHT_ADMIN_F] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LichtAdminF, gTrainerPalette_LichtAdminF),
+    },
+    [TRAINER_PIC_LICHT_LEADER] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LichtLeader, gTrainerPalette_LichtLeader),
+    },
+    [TRAINER_PIC_ETERNITY_GRUNT_M] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_EternityGruntM, gTrainerPalette_EternityGruntM),
+    },
+    [TRAINER_PIC_ETERNITY_GRUNT_F] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_EternityGruntF, gTrainerPalette_EternityGruntF),
+    },
+    [TRAINER_PIC_ETERNITY_ADMIN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_EternityAdmin, gTrainerPalette_EternityAdmin),
+    },
+    [TRAINER_PIC_ETERNITY_LEADER] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_EternityLeader, gTrainerPalette_EternityLeader),
     },
 #undef PLAYER_CHAR_PIC
 };

@@ -490,6 +490,12 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Cyrus;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SkullGrunt;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MagmaGruntOras;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Piers;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LichtGruntM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LichtGruntF;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LichtLeader;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EternityGruntM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EternityGruntF;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EternityLeader;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_YellGrunt;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Guzma;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lysandre;
@@ -981,6 +987,12 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_GUZMA] = &gObjectEventGraphicsInfo_Guzma,
     [OBJ_EVENT_GFX_YELL_GRUNT] = &gObjectEventGraphicsInfo_YellGrunt,
     [OBJ_EVENT_GFX_PIERS] = &gObjectEventGraphicsInfo_Piers,
+    [OBJ_EVENT_GFX_LICHT_GRUNT_M] = &gObjectEventGraphicsInfo_LichtGruntM,
+    [OBJ_EVENT_GFX_LICHT_GRUNT_F] = &gObjectEventGraphicsInfo_LichtGruntF,
+    [OBJ_EVENT_GFX_LICHT_LEADER] = &gObjectEventGraphicsInfo_LichtLeader,
+    [OBJ_EVENT_GFX_ETERNITY_GRUNT_M] = &gObjectEventGraphicsInfo_EternityGruntM,
+    [OBJ_EVENT_GFX_ETERNITY_GRUNT_F] = &gObjectEventGraphicsInfo_EternityGruntF,
+    [OBJ_EVENT_GFX_ETERNITY_LEADER] = &gObjectEventGraphicsInfo_EternityLeader,
     [OBJ_EVENT_GFX_MAGMA_GRUNT_ORAS] = &gObjectEventGraphicsInfo_MagmaGruntOras,
     [OBJ_EVENT_GFX_PLAYER_CUSTOM_NORMAL]     = &gPlayerCustomGraphicsInfo[0],
     [OBJ_EVENT_GFX_PLAYER_CUSTOM_BIKE]       = &gPlayerCustomGraphicsInfo[1],
