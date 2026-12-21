@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_lang.h"
 #include "item.h"
 #include "berry.h"
 #include "pokeball.h"
@@ -803,9 +804,57 @@ static enum Item SanitizeBagItemId(enum Item itemId)
     return itemId;
 }
 
+// Tourmaline: German names of items, used when the game is German
+static const struct { u16 item; const u8 *name; } sTourmalineGermanItemNames[] =
+{
+    { ITEM_VENUSAURITE_Z, COMPOUND_STRING("Bisaflornit Z") },
+    { ITEM_BLASTOISINITE_Z, COMPOUND_STRING("Turtokit Z") },
+    { ITEM_CHARIZARDITE_Z, COMPOUND_STRING("Gluraknit Z") },
+    { ITEM_BUTTERFREENITE, COMPOUND_STRING("Smettbonit") },
+    { ITEM_PIKACHUNITE, COMPOUND_STRING("Pikachunit") },
+    { ITEM_MEOWTHITE, COMPOUND_STRING("Mauzinit") },
+    { ITEM_MACHAMPITE, COMPOUND_STRING("Machomeinit") },
+    { ITEM_GENGARITE_Z, COMPOUND_STRING("Gengarnit Z") },
+    { ITEM_KINGLERITE, COMPOUND_STRING("Kinglerit") },
+    { ITEM_LAPRASITE, COMPOUND_STRING("Laprasit") },
+    { ITEM_EEVITE, COMPOUND_STRING("Evolinit") },
+    { ITEM_SNORLAXITE, COMPOUND_STRING("Relaxonit") },
+    { ITEM_GARBODORITE, COMPOUND_STRING("Deponitoxit") },
+    { ITEM_MELMETALITE, COMPOUND_STRING("Melmetalit") },
+    { ITEM_RILLABOOMITE, COMPOUND_STRING("Gortromit") },
+    { ITEM_CINDERACITE, COMPOUND_STRING("Liberlonit") },
+    { ITEM_INTELEONITE, COMPOUND_STRING("Intelleonit") },
+    { ITEM_CORVIKNIGHTITE, COMPOUND_STRING("Krarmorit") },
+    { ITEM_ORBEETLITE, COMPOUND_STRING("Maritellitit") },
+    { ITEM_DREDNAWITE, COMPOUND_STRING("Kamalmit") },
+    { ITEM_COALOSSALITE, COMPOUND_STRING("Montecarbit") },
+    { ITEM_FLAPPLITE, COMPOUND_STRING("Drapfelit") },
+    { ITEM_APPLETUNITE, COMPOUND_STRING("Schlapfelit") },
+    { ITEM_SANDACONDITE, COMPOUND_STRING("Sanaconit") },
+    { ITEM_TOXTRICITITE_X, COMPOUND_STRING("Riffexnit X") },
+    { ITEM_TOXTRICITITE_Y, COMPOUND_STRING("Riffexnit Y") },
+    { ITEM_CENTISKORCHITE, COMPOUND_STRING("Infernopodit") },
+    { ITEM_HATTERENITE, COMPOUND_STRING("Silembrimit") },
+    { ITEM_GRIMMSNARLITE, COMPOUND_STRING("Olangaarit") },
+    { ITEM_ALCREMITE, COMPOUND_STRING("Pokusanit") },
+    { ITEM_COPPERAJITE, COMPOUND_STRING("Patinarajit") },
+    { ITEM_DURALUDITE, COMPOUND_STRING("Duraludonit") },
+    { ITEM_URSHIFITE, COMPOUND_STRING("Wulaosunit") },
+};
+
 const u8 *GetItemName(enum Item itemId)
 {
     const u8 *name = gItemsInfo[SanitizeItemId(itemId)].name;
+
+    if (Tourmaline_IsGerman())
+    {
+        u32 i;
+        for (i = 0; i < ARRAY_COUNT(sTourmalineGermanItemNames); i++)
+        {
+            if (sTourmalineGermanItemNames[i].item == itemId)
+                return sTourmalineGermanItemNames[i].name;
+        }
+    }
 
     return name == NULL ? gQuestionMarksItemName : name;
 }

@@ -5,7 +5,7 @@ static const struct FormChange sVenusaurFormChangeTable[] =
     {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_VENUSAUR_MEGA, ITEM_VENUSAURITE},
 #endif
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX,             SPECIES_VENUSAUR_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,             SPECIES_VENUSAUR_GMAX, ITEM_VENUSAURITE_Z},
 #endif
 #if B_FAINTING_KEEPS_FORM >= GEN_CHAMPIONS
     {FORM_CHANGE_FAINT,                         SPECIES_VENUSAUR, DONT_REVERT_FORM_AFTER_FAINTING_IN_BATTLE},
@@ -25,7 +25,7 @@ static const struct FormChange sCharizardFormChangeTable[] =
     {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_CHARIZARD_MEGA_Y, ITEM_CHARIZARDITE_Y},
 #endif
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX,             SPECIES_CHARIZARD_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,             SPECIES_CHARIZARD_GMAX, ITEM_CHARIZARDITE_Z},
 #endif
 #if B_FAINTING_KEEPS_FORM >= GEN_CHAMPIONS
     {FORM_CHANGE_FAINT,                         SPECIES_CHARIZARD, DONT_REVERT_FORM_AFTER_FAINTING_IN_BATTLE},
@@ -44,7 +44,7 @@ static const struct FormChange sBlastoiseFormChangeTable[] =
     {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_BLASTOISE_MEGA, ITEM_BLASTOISINITE},
 #endif
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX,             SPECIES_BLASTOISE_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,             SPECIES_BLASTOISE_GMAX, ITEM_BLASTOISINITE_Z},
 #endif
 #if B_FAINTING_KEEPS_FORM >= GEN_CHAMPIONS
     {FORM_CHANGE_FAINT,                         SPECIES_BLASTOISE, DONT_REVERT_FORM_AFTER_FAINTING_IN_BATTLE},
@@ -60,7 +60,7 @@ static const struct FormChange sBlastoiseFormChangeTable[] =
 static const struct FormChange sButterfreeFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_BUTTERFREE_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_BUTTERFREE_GMAX, ITEM_BUTTERFREENITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_BUTTERFREE},
     {FORM_CHANGE_END_BATTLE,        SPECIES_BUTTERFREE},
@@ -104,7 +104,7 @@ static const struct FormChange sPidgeotFormChangeTable[] =
 static const struct FormChange sPikachuFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_PIKACHU_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_PIKACHU_GMAX, ITEM_PIKACHUNITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_PIKACHU},
     {FORM_CHANGE_END_BATTLE,        SPECIES_PIKACHU},
@@ -146,7 +146,7 @@ static const struct FormChange sClefableFormChangeTable[] =
 static const struct FormChange sMeowthFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_MEOWTH_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_MEOWTH_GMAX, ITEM_MEOWTHITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_MEOWTH},
     {FORM_CHANGE_END_BATTLE,        SPECIES_MEOWTH},
@@ -174,7 +174,7 @@ static const struct FormChange sAlakazamFormChangeTable[] =
 static const struct FormChange sMachampFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_MACHAMP_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_MACHAMP_GMAX, ITEM_MACHAMPITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_MACHAMP},
     {FORM_CHANGE_END_BATTLE,        SPECIES_MACHAMP},
@@ -221,7 +221,7 @@ static const struct FormChange sGengarFormChangeTable[] =
     {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_GENGAR_MEGA, ITEM_GENGARITE},
 #endif
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX,             SPECIES_GENGAR_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,             SPECIES_GENGAR_GMAX, ITEM_GENGARITE_Z},
 #endif
 #if B_FAINTING_KEEPS_FORM >= GEN_CHAMPIONS
     {FORM_CHANGE_FAINT,                         SPECIES_GENGAR, DONT_REVERT_FORM_AFTER_FAINTING_IN_BATTLE},
@@ -255,7 +255,7 @@ static const struct FormChange sSteelixFormChangeTable[] =
 static const struct FormChange sKinglerFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_KINGLER_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_KINGLER_GMAX, ITEM_KINGLERITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_KINGLER},
     {FORM_CHANGE_END_BATTLE,        SPECIES_KINGLER},
@@ -349,7 +349,7 @@ static const struct FormChange sGyaradosFormChangeTable[] =
 static const struct FormChange sLaprasFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_LAPRAS_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_LAPRAS_GMAX, ITEM_LAPRASITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_LAPRAS},
     {FORM_CHANGE_END_BATTLE,        SPECIES_LAPRAS},
@@ -361,7 +361,7 @@ static const struct FormChange sLaprasFormChangeTable[] =
 static const struct FormChange sEeveeFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_EEVEE_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_EEVEE_GMAX, ITEM_EEVITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_EEVEE},
     {FORM_CHANGE_END_BATTLE,        SPECIES_EEVEE},
@@ -389,7 +389,7 @@ static const struct FormChange sAerodactylFormChangeTable[] =
 static const struct FormChange sSnorlaxFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_SNORLAX_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_SNORLAX_GMAX, ITEM_SNORLAXITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_SNORLAX},
     {FORM_CHANGE_END_BATTLE,        SPECIES_SNORLAX},
@@ -1343,7 +1343,7 @@ static const struct FormChange sScraftyFormChangeTable[] =
 static const struct FormChange sGarbodorFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_GARBODOR_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_GARBODOR_GMAX, ITEM_GARBODORITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_GARBODOR},
     {FORM_CHANGE_END_BATTLE,        SPECIES_GARBODOR},
@@ -2034,7 +2034,7 @@ static const struct FormChange sZeraoraFormChangeTable[] = {
 static const struct FormChange sMelmetalFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_MELMETAL_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_MELMETAL_GMAX, ITEM_MELMETALITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_MELMETAL},
     {FORM_CHANGE_END_BATTLE,        SPECIES_MELMETAL},
@@ -2046,7 +2046,7 @@ static const struct FormChange sMelmetalFormChangeTable[] =
 static const struct FormChange sRillaboomFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_RILLABOOM_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_RILLABOOM_GMAX, ITEM_RILLABOOMITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_RILLABOOM},
     {FORM_CHANGE_END_BATTLE,        SPECIES_RILLABOOM},
@@ -2058,7 +2058,7 @@ static const struct FormChange sRillaboomFormChangeTable[] =
 static const struct FormChange sCinderaceFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_CINDERACE_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_CINDERACE_GMAX, ITEM_CINDERACITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_CINDERACE},
     {FORM_CHANGE_END_BATTLE,        SPECIES_CINDERACE},
@@ -2070,7 +2070,7 @@ static const struct FormChange sCinderaceFormChangeTable[] =
 static const struct FormChange sInteleonFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_INTELEON_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_INTELEON_GMAX, ITEM_INTELEONITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_INTELEON},
     {FORM_CHANGE_END_BATTLE,        SPECIES_INTELEON},
@@ -2082,7 +2082,7 @@ static const struct FormChange sInteleonFormChangeTable[] =
 static const struct FormChange sCorviknightFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_CORVIKNIGHT_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_CORVIKNIGHT_GMAX, ITEM_CORVIKNIGHTITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_CORVIKNIGHT},
     {FORM_CHANGE_END_BATTLE,        SPECIES_CORVIKNIGHT},
@@ -2094,7 +2094,7 @@ static const struct FormChange sCorviknightFormChangeTable[] =
 static const struct FormChange sOrbeetleFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_ORBEETLE_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_ORBEETLE_GMAX, ITEM_ORBEETLITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_ORBEETLE},
     {FORM_CHANGE_END_BATTLE,        SPECIES_ORBEETLE},
@@ -2106,7 +2106,7 @@ static const struct FormChange sOrbeetleFormChangeTable[] =
 static const struct FormChange sDrednawFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_DREDNAW_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_DREDNAW_GMAX, ITEM_DREDNAWITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_DREDNAW},
     {FORM_CHANGE_END_BATTLE,        SPECIES_DREDNAW},
@@ -2118,7 +2118,7 @@ static const struct FormChange sDrednawFormChangeTable[] =
 static const struct FormChange sCoalossalFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_COALOSSAL_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_COALOSSAL_GMAX, ITEM_COALOSSALITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_COALOSSAL},
     {FORM_CHANGE_END_BATTLE,        SPECIES_COALOSSAL},
@@ -2130,7 +2130,7 @@ static const struct FormChange sCoalossalFormChangeTable[] =
 static const struct FormChange sFlappleFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_FLAPPLE_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_FLAPPLE_GMAX, ITEM_FLAPPLITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_FLAPPLE},
     {FORM_CHANGE_END_BATTLE,        SPECIES_FLAPPLE},
@@ -2140,7 +2140,7 @@ static const struct FormChange sFlappleFormChangeTable[] =
 static const struct FormChange sAppletunFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_APPLETUN_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_APPLETUN_GMAX, ITEM_APPLETUNITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_APPLETUN},
     {FORM_CHANGE_END_BATTLE,        SPECIES_APPLETUN},
@@ -2152,7 +2152,7 @@ static const struct FormChange sAppletunFormChangeTable[] =
 static const struct FormChange sSandacondaFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_SANDACONDA_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_SANDACONDA_GMAX, ITEM_SANDACONDITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_SANDACONDA},
     {FORM_CHANGE_END_BATTLE,        SPECIES_SANDACONDA},
@@ -2185,7 +2185,7 @@ static const struct FormChange sCramorantGulpMissleFormChangeTable[] =
 static const struct FormChange sToxtricityAmpedFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_TOXTRICITY_AMPED_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_TOXTRICITY_AMPED_GMAX, ITEM_TOXTRICITITE_X},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_TOXTRICITY_AMPED},
     {FORM_CHANGE_END_BATTLE,        SPECIES_TOXTRICITY_AMPED},
@@ -2195,7 +2195,7 @@ static const struct FormChange sToxtricityAmpedFormChangeTable[] =
 static const struct FormChange sToxtricityLowKeyFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_TOXTRICITY_LOW_KEY_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_TOXTRICITY_LOW_KEY_GMAX, ITEM_TOXTRICITITE_Y},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_TOXTRICITY_LOW_KEY},
     {FORM_CHANGE_END_BATTLE,        SPECIES_TOXTRICITY_LOW_KEY},
@@ -2207,7 +2207,7 @@ static const struct FormChange sToxtricityLowKeyFormChangeTable[] =
 static const struct FormChange sCentiskorchFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_CENTISKORCH_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_CENTISKORCH_GMAX, ITEM_CENTISKORCHITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_CENTISKORCH},
     {FORM_CHANGE_END_BATTLE,        SPECIES_CENTISKORCH},
@@ -2219,7 +2219,7 @@ static const struct FormChange sCentiskorchFormChangeTable[] =
 static const struct FormChange sHattereneFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_HATTERENE_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_HATTERENE_GMAX, ITEM_HATTERENITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_HATTERENE},
     {FORM_CHANGE_END_BATTLE,        SPECIES_HATTERENE},
@@ -2231,7 +2231,7 @@ static const struct FormChange sHattereneFormChangeTable[] =
 static const struct FormChange sGrimmsnarlFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_GRIMMSNARL_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_GRIMMSNARL_GMAX, ITEM_GRIMMSNARLITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_GRIMMSNARL},
     {FORM_CHANGE_END_BATTLE,        SPECIES_GRIMMSNARL},
@@ -2243,7 +2243,7 @@ static const struct FormChange sGrimmsnarlFormChangeTable[] =
 static const struct FormChange sAlcremieFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_ALCREMIE_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_ALCREMIE_GMAX, ITEM_ALCREMITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_ALCREMIE},
     {FORM_CHANGE_END_BATTLE,        SPECIES_ALCREMIE},
@@ -2294,7 +2294,7 @@ static const struct FormChange sMorpekoFormChangeTable[] =
 static const struct FormChange sCopperajahFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_COPPERAJAH_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_COPPERAJAH_GMAX, ITEM_COPPERAJITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_COPPERAJAH},
     {FORM_CHANGE_END_BATTLE,        SPECIES_COPPERAJAH},
@@ -2306,7 +2306,7 @@ static const struct FormChange sCopperajahFormChangeTable[] =
 static const struct FormChange sDuraludonFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_DURALUDON_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_DURALUDON_GMAX, ITEM_DURALUDITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_DURALUDON},
     {FORM_CHANGE_END_BATTLE,        SPECIES_DURALUDON},
@@ -2336,7 +2336,7 @@ static const struct FormChange sZamazentaFormChangeTable[] =
 static const struct FormChange sUrshifuSingleStrikeFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_URSHIFU_SINGLE_STRIKE_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_URSHIFU_SINGLE_STRIKE_GMAX, ITEM_URSHIFITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_URSHIFU_SINGLE_STRIKE},
     {FORM_CHANGE_END_BATTLE,        SPECIES_URSHIFU_SINGLE_STRIKE},
@@ -2346,7 +2346,7 @@ static const struct FormChange sUrshifuSingleStrikeFormChangeTable[] =
 static const struct FormChange sUrshifuRapidStrikeFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_URSHIFU_RAPID_STRIKE_GMAX},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_URSHIFU_RAPID_STRIKE_GMAX, ITEM_URSHIFITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_URSHIFU_RAPID_STRIKE},
     {FORM_CHANGE_END_BATTLE,        SPECIES_URSHIFU_RAPID_STRIKE},

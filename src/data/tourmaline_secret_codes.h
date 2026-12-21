@@ -17,7 +17,7 @@
 // Liste. Neue Codes deshalb immer HINTEN anhängen und keine alten löschen oder umsortieren,
 // sonst gelten bei alten Spielständen die falschen Codes als eingelöst. Einen Code abschalten:
 // .code auf etwas Unmögliches setzen, statt ihn zu löschen.
-// Platz ist für 1024 Codes (mehr: TOURMALINE_MAX_SECRET_CODES in include/global.h erhöhen).
+// Platz ist für 1280 Codes (mehr: TOURMALINE_MAX_SECRET_CODES in include/global.h erhöhen).
 
 static const struct SecretCode sSecretCodes[] =
 {
@@ -52,5 +52,84 @@ static const struct SecretCode sSecretCodes[] =
         },
         .message = COMPOUND_STRING("These vitamins never run out.\nUse them from the BAG!"),
         .messageDE = COMPOUND_STRING("Diese Vitamine gehen nie aus.\nBenutze sie im BEUTEL!"),
+    },
+    // 4
+    {
+        .code = COMPOUND_STRING("MEGASTEIN1"),
+        .rewards =
+        {
+            GIFT_ITEM(ITEM_VENUSAURITE_Z, 1),
+            GIFT_ITEM(ITEM_BLASTOISINITE_Z, 1),
+            GIFT_ITEM(ITEM_CHARIZARDITE_Z, 1),
+            GIFT_ITEM(ITEM_BUTTERFREENITE, 1),
+            GIFT_ITEM(ITEM_PIKACHUNITE, 1),
+            GIFT_ITEM(ITEM_MEOWTHITE, 1),
+            GIFT_ITEM(ITEM_MACHAMPITE, 1),
+            GIFT_ITEM(ITEM_MEGA_RING, 1),
+        },
+        .message = COMPOUND_STRING("New Mega Stones! Hold one and\nMega Evolve in battle."),
+        .messageDE = COMPOUND_STRING("Neue Mega-Steine! Trag einen und\nnutze die Mega-Entwicklung."),
+    },
+    // 5
+    {
+        .code = COMPOUND_STRING("MEGASTEIN2"),
+        .rewards =
+        {
+            GIFT_ITEM(ITEM_GENGARITE_Z, 1),
+            GIFT_ITEM(ITEM_KINGLERITE, 1),
+            GIFT_ITEM(ITEM_LAPRASITE, 1),
+            GIFT_ITEM(ITEM_EEVITE, 1),
+            GIFT_ITEM(ITEM_SNORLAXITE, 1),
+            GIFT_ITEM(ITEM_GARBODORITE, 1),
+            GIFT_ITEM(ITEM_MELMETALITE, 1),
+        },
+        .message = COMPOUND_STRING("New Mega Stones! Hold one and\nMega Evolve in battle."),
+        .messageDE = COMPOUND_STRING("Neue Mega-Steine! Trag einen und\nnutze die Mega-Entwicklung."),
+    },
+    // 6
+    {
+        .code = COMPOUND_STRING("MEGASTEIN3"),
+        .rewards =
+        {
+            GIFT_ITEM(ITEM_RILLABOOMITE, 1),
+            GIFT_ITEM(ITEM_CINDERACITE, 1),
+            GIFT_ITEM(ITEM_INTELEONITE, 1),
+            GIFT_ITEM(ITEM_CORVIKNIGHTITE, 1),
+            GIFT_ITEM(ITEM_ORBEETLITE, 1),
+            GIFT_ITEM(ITEM_DREDNAWITE, 1),
+            GIFT_ITEM(ITEM_COALOSSALITE, 1),
+        },
+        .message = COMPOUND_STRING("New Mega Stones! Hold one and\nMega Evolve in battle."),
+        .messageDE = COMPOUND_STRING("Neue Mega-Steine! Trag einen und\nnutze die Mega-Entwicklung."),
+    },
+    // 7
+    {
+        .code = COMPOUND_STRING("MEGASTEIN4"),
+        .rewards =
+        {
+            GIFT_ITEM(ITEM_FLAPPLITE, 1),
+            GIFT_ITEM(ITEM_APPLETUNITE, 1),
+            GIFT_ITEM(ITEM_SANDACONDITE, 1),
+            GIFT_ITEM(ITEM_TOXTRICITITE_X, 1),
+            GIFT_ITEM(ITEM_TOXTRICITITE_Y, 1),
+            GIFT_ITEM(ITEM_CENTISKORCHITE, 1),
+            GIFT_ITEM(ITEM_HATTERENITE, 1),
+        },
+        .message = COMPOUND_STRING("New Mega Stones! Hold one and\nMega Evolve in battle."),
+        .messageDE = COMPOUND_STRING("Neue Mega-Steine! Trag einen und\nnutze die Mega-Entwicklung."),
+    },
+    // 8
+    {
+        .code = COMPOUND_STRING("MEGASTEIN5"),
+        .rewards =
+        {
+            GIFT_ITEM(ITEM_GRIMMSNARLITE, 1),
+            GIFT_ITEM(ITEM_ALCREMITE, 1),
+            GIFT_ITEM(ITEM_COPPERAJITE, 1),
+            GIFT_ITEM(ITEM_DURALUDITE, 1),
+            GIFT_ITEM(ITEM_URSHIFITE, 1),
+        },
+        .message = COMPOUND_STRING("New Mega Stones! Hold one and\nMega Evolve in battle."),
+        .messageDE = COMPOUND_STRING("Neue Mega-Steine! Trag einen und\nnutze die Mega-Entwicklung."),
     },
 };
