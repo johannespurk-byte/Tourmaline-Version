@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_names.h"
 #include "malloc.h"
 #include "battle.h"
 #include "pokemon.h"
@@ -2620,7 +2621,7 @@ static void PrintAbilityOnAbilityPopUp(enum Ability ability, u8 spriteId1, u8 sp
     else
         x = 8;
 
-    PrintOnAbilityPopUp(gAbilitiesInfo[ability].name, spriteId1, spriteId2, x, y, FALSE);
+    PrintOnAbilityPopUp(GetAbilityName(ability), spriteId1, spriteId2, x, y, FALSE);
 }
 
 static void PrintItemOnItemPopUp(enum Item item, u8 spriteId1, u8 spriteId2)

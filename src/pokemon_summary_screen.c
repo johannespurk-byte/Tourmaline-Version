@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_names.h"
 #include "main.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -3574,7 +3575,7 @@ static void PrintMonAbilityName(void)
     if (BXPY_ShouldHideEnemyAbility(sMonSummaryScreen->mode))
         PrintTextOnWindow(AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ABILITY), COMPOUND_STRING("???"), 0, 1, 0, 1);
     else
-        PrintTextOnWindow(AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ABILITY), gAbilitiesInfo[ability].name, 0, 1, 0, 1);
+        PrintTextOnWindow(AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ABILITY), GetAbilityName(ability), 0, 1, 0, 1);
 }
 
 static void PrintMonAbilityDescription(void)

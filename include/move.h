@@ -280,8 +280,13 @@ static inline enum Move SanitizeMoveId(enum Move moveId)
     return moveId;
 }
 
+const u8 *Tourmaline_GermanMoveName(u32 move);
+
 static inline const u8 *GetMoveName(enum Move moveId)
 {
+    const u8 *german = Tourmaline_GermanMoveName(moveId);
+    if (german != NULL)
+        return german;
     return gMovesInfo[SanitizeMoveId(moveId)].name;
 }
 

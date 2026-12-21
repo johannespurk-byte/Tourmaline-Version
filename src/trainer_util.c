@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_names.h"
 #include "main.h"
 #include "data.h"
 #include "move.h"
@@ -86,7 +87,7 @@ bool32 SetCorrectAbilityNum(struct Pokemon *mon, enum Species species, enum Abil
         if (speciesInfo->abilities[abilityNum] == ability)
             break;
     }
-    assertf(abilityNum < maxAbilityNum, "illegal ability %S for %S", gAbilitiesInfo[ability].name, speciesInfo->speciesName)
+    assertf(abilityNum < maxAbilityNum, "illegal ability %S for %S", GetAbilityName(ability), speciesInfo->speciesName)
     {
         return FALSE;
     }

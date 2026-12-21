@@ -196,7 +196,7 @@ static void HandleSetEffectAbsorb(struct BattleCalcValues *cv, struct SetEffect 
     {
         u32 absorbPercentage = se->additionalEffect->argument.absorbPercentage;
 
-        assertf(absorbPercentage != 0, "Missing absorb percentage for %S", gMovesInfo[cv->move].name)
+        assertf(absorbPercentage != 0, "Missing absorb percentage for %S", GetMoveName(cv->move))
         {
             return;
         }
@@ -238,7 +238,7 @@ static void HandleSetEffectRandomFromList(struct BattleCalcValues *cv, struct Se
         validEffectCount++;
     }
 
-    assertf(validEffectCount != 0, "Missing or empty randomMoveEffects array for move %S", gMovesInfo[gCurrentMove].name)
+    assertf(validEffectCount != 0, "Missing or empty randomMoveEffects array for move %S", GetMoveName(gCurrentMove))
     {
         return;
     }
@@ -2316,7 +2316,7 @@ static void TrySubstitute(struct BattleCalcValues *cv, struct SetEffect *se)
     u32 hp;
     u32 factor = se->additionalEffect->argument.maxHpFraction;
 
-    assertf(factor != 0, "Missing missing maxHpFraction %S", gMovesInfo[cv->move].name)
+    assertf(factor != 0, "Missing missing maxHpFraction %S", GetMoveName(cv->move))
     {
         return;
     }
