@@ -15,4 +15,7 @@ static inline bool32 Tourmaline_IsGerman(void)
 // Pick one of two file-scope strings by the chosen language.
 #define TM_TEXT(en, de) (Tourmaline_IsGerman() ? (const u8 *)(de) : (const u8 *)(en))
 
+// The German or English battle message for a STRINGID_ (src/tourmaline_battle_de.c).
+const u8 *Tourmaline_BattleString(u32 id);
+
 #endif // GUARD_TOURMALINE_LANG_H

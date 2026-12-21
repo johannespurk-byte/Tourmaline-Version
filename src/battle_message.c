@@ -7,6 +7,7 @@
 #include "battle_message.h"
 #include "tourmaline_raid.h"
 #include "tourmaline_difficulty.h"
+#include "tourmaline_lang.h"
 #include "battle_setup.h"
 #include "battle_special.h"
 #include "battle_z_move.h"
@@ -130,10 +131,20 @@ static const u8 sText_Trainer1WithdrewPkmn[] = _("{B_TRAINER1_NAME_WITH_CLASS} w
 static const u8 sText_Trainer2WithdrewPkmn[] = _("{B_TRAINER2_NAME_WITH_CLASS} withdrew {B_BUFF1}!");
 static const u8 sText_LinkTrainer1WithdrewPkmn[] = _("{B_LINK_OPPONENT1_NAME} withdrew {B_BUFF1}!");
 static const u8 sText_LinkTrainer2WithdrewPkmn[] = _("{B_LINK_OPPONENT2_NAME} withdrew {B_BUFF1}!");
-static const u8 sText_WildPkmnPrefix[] = _("The wild ");
-static const u8 sText_FoePkmnPrefix[] = _("The opposing ");
-static const u8 sText_WildPkmnPrefixLower[] = _("the wild ");
-static const u8 sText_FoePkmnPrefixLower[] = _("the opposing ");
+static const u8 sText_WildPkmnPrefix_En[] = _("The wild ");
+static const u8 sText_FoePkmnPrefix_En[] = _("The opposing ");
+static const u8 sText_WildPkmnPrefixLower_En[] = _("the wild ");
+static const u8 sText_FoePkmnPrefixLower_En[] = _("the opposing ");
+// Tourmaline: German name prefixes. The German battle texts only put them in the nominative
+// or accusative, where the neuter article "das" fits.
+static const u8 sText_WildPkmnPrefix_De[] = _("Das wilde ");
+static const u8 sText_FoePkmnPrefix_De[] = _("Das gegnerische ");
+static const u8 sText_WildPkmnPrefixLower_De[] = _("das wilde ");
+static const u8 sText_FoePkmnPrefixLower_De[] = _("das gegnerische ");
+#define sText_WildPkmnPrefix TM_TEXT(sText_WildPkmnPrefix_En, sText_WildPkmnPrefix_De)
+#define sText_FoePkmnPrefix TM_TEXT(sText_FoePkmnPrefix_En, sText_FoePkmnPrefix_De)
+#define sText_WildPkmnPrefixLower TM_TEXT(sText_WildPkmnPrefixLower_En, sText_WildPkmnPrefixLower_De)
+#define sText_FoePkmnPrefixLower TM_TEXT(sText_FoePkmnPrefixLower_En, sText_FoePkmnPrefixLower_De)
 static const u8 sText_EmptyString8[] = _("");
 static const u8 sText_FoePkmnPrefix2[] = _("Opposing");
 static const u8 sText_AllyPkmnPrefix[] = _("Ally");
@@ -1577,10 +1588,19 @@ const u8 gText_RecordBattleToPass[] = _("Would you like to record your battle\no
 const u8 gText_BattleRecordedOnPass[] = _("{B_PLAYER_NAME}'s battle result was recorded\non the Frontier Pass.");
 static const u8 sText_LinkTrainerWantsToBattlePause[] = _("You are challenged by {B_LINK_OPPONENT1_NAME}!\p");
 static const u8 sText_TwoLinkTrainersWantToBattlePause[] = _("You are challenged by {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}!\p");
-static const u8 sText_Your1[] = _("Your");
-static const u8 sText_Opposing1[] = _("The opposing");
-static const u8 sText_Your2[] = _("your");
-static const u8 sText_Opposing2[] = _("the opposing");
+static const u8 sText_Your1_En[] = _("Your");
+static const u8 sText_Opposing1_En[] = _("The opposing");
+static const u8 sText_Your2_En[] = _("your");
+static const u8 sText_Opposing2_En[] = _("the opposing");
+// Tourmaline: in German the team words carry their noun, so the texts say "{B_ATK_TEAM1}" for "Your side".
+static const u8 sText_Your1_De[] = _("Dein Team");
+static const u8 sText_Opposing1_De[] = _("Das gegnerische Team");
+static const u8 sText_Your2_De[] = _("dein Team");
+static const u8 sText_Opposing2_De[] = _("das gegnerische Team");
+#define sText_Your1 TM_TEXT(sText_Your1_En, sText_Your1_De)
+#define sText_Opposing1 TM_TEXT(sText_Opposing1_En, sText_Opposing1_De)
+#define sText_Your2 TM_TEXT(sText_Your2_En, sText_Your2_De)
+#define sText_Opposing2 TM_TEXT(sText_Opposing2_En, sText_Opposing2_De)
 static const u8 sText_EmptyStatus[] = _("$$$$$$$");
 
 static const struct BattleWindowText sTextOnWindowsInfo_Normal[] =
@@ -2825,7 +2845,7 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
         }
         else
         {
-            stringPtr = gBattleStringsTable[stringID];
+            stringPtr = Tourmaline_BattleString(stringID);
         }
         break;
     }
@@ -3746,7 +3766,7 @@ void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
         {
         case B_BUFF_STRING: // battle string
             hword = T1_READ_16(&src[srcID + 1]);
-            StringAppend(dst, gBattleStringsTable[hword]);
+            StringAppend(dst, Tourmaline_BattleString(hword));
             srcID += 3;
             break;
         case B_BUFF_NUMBER: // int to string
