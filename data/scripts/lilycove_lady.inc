@@ -521,17 +521,21 @@ LilycoveCity_PokemonCenter_1F_EventScript_Pikachu::
 	end
 
 LilycoveCity_PokemonCenter_1F_Text_ImTheFavorLady:
+	tm_de 892
 	.string "I'm the FAVOR LADY…$"
 
 LilycoveCity_PokemonCenter_1F_Text_ObsessedWithThing:
+	tm_de 900
 	.string "I've recently developed an obsession\n"
 	.string "for {STR_VAR_1} things…$"
 
 LilycoveCity_PokemonCenter_1F_Text_ThankYouForLastTime:
+	tm_de 912
 	.string "Oh…\n"
 	.string "Thank you for last time…$"
 
 LilycoveCity_PokemonCenter_1F_Text_PlayerGaveMeBadThing:
+	tm_de 902
 	.string "Before, I think it was {STR_VAR_3}…\p"
 	.string "{STR_VAR_3} gave me one {STR_VAR_2},\n"
 	.string "saying it was {STR_VAR_1}.\p"
@@ -539,28 +543,34 @@ LilycoveCity_PokemonCenter_1F_Text_PlayerGaveMeBadThing:
 	.string "Not in the least bit.$"
 
 LilycoveCity_PokemonCenter_1F_Text_PlayerGaveMeGreatThing:
+	tm_de 903
 	.string "Before, {STR_VAR_3} gave me a very\n"
 	.string "{STR_VAR_1} {STR_VAR_2}.\p"
 	.string "I cherish it now.$"
 
 LilycoveCity_PokemonCenter_1F_Text_WillYouShareThing:
+	tm_de 918
 	.string "Listen, if you have anything that\n"
 	.string "is {STR_VAR_1}, will you share it\l"
 	.string "with me?$"
 
 LilycoveCity_PokemonCenter_1F_Text_WhatWillYouGiveMe:
+	tm_de 917
 	.string "…Really?\n"
 	.string "What will you give me?$"
 
 LilycoveCity_PokemonCenter_1F_Text_IsThatSoGoodbye:
+	tm_de 894
 	.string "Is that so?\n"
 	.string "Then, it's good-bye…$"
 
 LilycoveCity_PokemonCenter_1F_Text_NotWillingToShare:
+	tm_de 899
 	.string "Oh…\n"
 	.string "You're not willing to share?$"
 
 LilycoveCity_PokemonCenter_1F_Text_IllTryToCherishIt:
+	tm_de 889
 	.string "Oh?\n"
 	.string "That {STR_VAR_2} is {STR_VAR_1}?\p"
 	.string "…Oh, is that right?\p"
@@ -568,6 +578,7 @@ LilycoveCity_PokemonCenter_1F_Text_IllTryToCherishIt:
 	.string "I'll try to cherish it…$"
 
 LilycoveCity_PokemonCenter_1F_Text_IWillCherishThis:
+	tm_de 885
 	.string "Oh…\p"
 	.string "That's a quite {STR_VAR_1}\n"
 	.string "{STR_VAR_2}…\p"
@@ -577,6 +588,7 @@ LilycoveCity_PokemonCenter_1F_Text_IWillCherishThis:
 	.string "I will cherish this…$"
 
 LilycoveCity_PokemonCenter_1F_Text_IWillTreasureThis:
+	tm_de 886
 	.string "…Oh, oh, oh…\p"
 	.string "This is amazing!\n"
 	.string "This really is {STR_VAR_1}!\p"
@@ -587,57 +599,69 @@ LilycoveCity_PokemonCenter_1F_Text_IWillTreasureThis:
 	.string "of my life!$"
 
 LilycoveCity_PokemonCenter_1F_Text_IllGiveYouThisInReturn:
+	tm_de 887
 	.string "I'll give you this wonderful item in\n"
 	.string "return for your fabulous gift.\p"
 	.string "I hope you will cherish it…$"
 
 LilycoveCity_PokemonCenter_1F_Text_YouDontHaveSpaceForIt:
+	tm_de 922
 	.string "Oh, you can't have it if you don't have\n"
 	.string "the space for it.\p"
 	.string "Please come see me when you get\n"
 	.string "your BAG organized…$"
 
 LilycoveCity_PokemonCenter_1F_Text_ImTheQuizLady:
+	tm_de 893
 	.string "I'm the QUIZ LADY!\n"
 	.string "I love quizzes!$"
 
 LilycoveCity_PokemonCenter_1F_Text_WaitingToTakeYourQuiz:
+	tm_de 915
 	.string "Oh?\p"
 	.string "I'm waiting for a challenger to answer\n"
 	.string "the quiz you made.\p"
 	.string "We can chat another time, okay?$"
 
 LilycoveCity_PokemonCenter_1F_Text_WaitingForChallenger:
+	tm_de 914
 	.string "I'm waiting for someone to challenge\n"
 	.string "a quiz this {STR_VAR_1} thought up!$"
 
 LilycoveCity_PokemonCenter_1F_Text_TakeQuizChallenge:
+	tm_de 909
 	.string "If you answer correctly, you can win\n"
 	.string "fabulous prizes!\p"
 	.string "Would you like to take the quiz\n"
 	.string "challenge?$"
 
 LilycoveCity_PokemonCenter_1F_Text_WaitForAnswer:
+	tm_de 913
 	.string "… … … … … …\n"
 	.string "… … … … … …$"
 
 LilycoveCity_PokemonCenter_1F_Text_HowBoringBye:
+	tm_de 881
 	.string "Oh, how boring!\n"
 	.string "Bye-bye!$"
 
 LilycoveCity_PokemonCenter_1F_Text_YoureGoingToQuit:
+	tm_de 926
 	.string "Awww!\n"
 	.string "You're going to quit?$"
 
 LilycoveCity_PokemonCenter_1F_Text_TakeTheQuizAnotherTime:
+	tm_de 910
 	.string "Please take the quiz challenge\n"
 	.string "another time!$"
 
 LilycoveCity_PokemonCenter_1F_Text_YouGotItRight:
+	tm_de 923
 	.string "You're amazing! You've got it right!\n"
 	.string "You're one sharp customer!$"
 
 LilycoveCity_PokemonCenter_1F_Text_YouGotItRightYouveWonPersonsPrize:
+	tm_de 924
 	.string "Congratulations!\n"
 	.string "You've got the quiz right!\p"
 	.string "You've won a prize provided by\n"
@@ -645,31 +669,38 @@ LilycoveCity_PokemonCenter_1F_Text_YouGotItRightYouveWonPersonsPrize:
 
 @ Unused
 LilycoveCity_PokemonCenter_1F_Text_XReceivedOneY:
+	tm_de 921
 	.string "{STR_VAR_1} received\n"
 	.string "one {STR_VAR_2}!$"
 
 LilycoveCity_PokemonCenter_1F_Text_YourBagIsFilledUp:
+	tm_de 925
 	.string "Oh? Your BAG is filled up!\n"
 	.string "Come see me when you have room.$"
 
 LilycoveCity_PokemonCenter_1F_Text_WrongTheCorrectAnswerIs:
+	tm_de 920
 	.string "Hmm… Wrong!\n"
 	.string "The correct answer is “{STR_VAR_3}”!$"
 
 LilycoveCity_PokemonCenter_1F_Text_IGetToKeepPrize:
+	tm_de 884
 	.string "Too bad!\p"
 	.string "I get to keep the quiz prize\n"
 	.string "{STR_VAR_1} now!$"
 
 LilycoveCity_PokemonCenter_1F_Text_MakeYourOwnQuiz:
+	tm_de 895
 	.string "Listen, listen!\n"
 	.string "Would you like to make your own quiz?$"
 
 LilycoveCity_PokemonCenter_1F_Text_MaybeNextTime:
+	tm_de 896
 	.string "Oh, I see…\n"
 	.string "Well, maybe next time!$"
 
 LilycoveCity_PokemonCenter_1F_Text_PickYourPrize:
+	tm_de 901
 	.string "Okay, the first thing you have to do\n"
 	.string "is pick the prize for the person that\l"
 	.string "answers your quiz correctly.\p"
@@ -678,46 +709,55 @@ LilycoveCity_PokemonCenter_1F_Text_PickYourPrize:
 	.string "keep the prize!$"
 
 LilycoveCity_PokemonCenter_1F_Text_QuitChoosingPrize:
+	tm_de 904
 	.string "If you don't choose a prize,\n"
 	.string "your quiz can't be made.\p"
 	.string "Are you going to quit making\n"
 	.string "your quiz?$"
 
 LilycoveCity_PokemonCenter_1F_Text_WriteYourQuiz:
+	tm_de 919
 	.string "Oh, how nice!\n"
 	.string "That's a wonderful prize!\p"
 	.string "Next, you need to write your quiz\n"
 	.string "question and its answer.$"
 
 LilycoveCity_PokemonCenter_1F_Text_QuitWritingQuizQuestion:
+	tm_de 906
 	.string "Are you going to quit writing\n"
 	.string "your quiz question?$"
 
 @ Unused
 LilycoveCity_PokemonCenter_1F_Text_QuitWritingQuizAnswer:
+	tm_de 905
 	.string "Are you going to quit choosing\n"
 	.string "your quiz answer?$"
 
 LilycoveCity_PokemonCenter_1F_Text_IllLookForAChallenger:
+	tm_de 888
 	.string "Thank you!\n"
 	.string "You've put together a nice quiz.\p"
 	.string "I'll go look for someone who'll take\n"
 	.string "your quiz challenge right away.$"
 
 LilycoveCity_PokemonCenter_1F_Text_ImTheContestLady:
+	tm_de 891
 	.string "I'm the CONTEST LADY!\n"
 	.string "I sure do love CONTESTS!$"
 
 LilycoveCity_PokemonCenter_1F_Text_ThankForPokeblock:
+	tm_de 911
 	.string "Thanks for your {POKEBLOCK} before!$"
 
 LilycoveCity_PokemonCenter_1F_Text_MyFriendDisplaysQuality:
+	tm_de 897
 	.string "This is my friend {STR_VAR_1}!\n"
 	.string "It's the epitome of {STR_VAR_2}!\p"
 	.string "But I think that it will display\n"
 	.string "even more {STR_VAR_2}!$"
 
 LilycoveCity_PokemonCenter_1F_Text_DontHaveAPokeblockCase:
+	tm_de 878
 	.string "So, I need your help!\p"
 	.string "Please, may I have one {POKEBLOCK}?\n"
 	.string "All I'm asking for is one!\p"
@@ -726,25 +766,30 @@ LilycoveCity_PokemonCenter_1F_Text_DontHaveAPokeblockCase:
 	.string "That's no good. Next time, then!$"
 
 LilycoveCity_PokemonCenter_1F_Text_AskingForOnePokeblock:
+	tm_de 877
 	.string "So, I need your help!\p"
 	.string "Please, may I have one {POKEBLOCK}?\n"
 	.string "All I'm asking for is one!$"
 
 LilycoveCity_PokemonCenter_1F_Text_ICantHaveOnePokeblock:
+	tm_de 883
 	.string "Awww!\n"
 	.string "I can't have one {POKEBLOCK}?!$"
 
 LilycoveCity_PokemonCenter_1F_Text_WhatACheapskate:
+	tm_de 916
 	.string "Sheesh!\n"
 	.string "What a cheapskate!$"
 
 LilycoveCity_PokemonCenter_1F_Text_IllUseYourPokeblock:
+	tm_de 890
 	.string "Yay!\n"
 	.string "Thank you!\p"
 	.string "I'll feed my POKéMON your {POKEBLOCK}\n"
 	.string "right away.$"
 
 LilycoveCity_PokemonCenter_1F_Text_NoChangeThanks:
+	tm_de 898
 	.string "…It doesn't seem to have changed\n"
 	.string "in any way at all…\p"
 	.string "Hmm…\p"
@@ -752,6 +797,7 @@ LilycoveCity_PokemonCenter_1F_Text_NoChangeThanks:
 	.string "Thank you very much!$"
 
 LilycoveCity_PokemonCenter_1F_Text_ReallyImprovedThanks:
+	tm_de 908
 	.string "Oh, yay!\n"
 	.string "It's really delighted!\p"
 	.string "I think it really improved {STR_VAR_1}'s\n"
@@ -759,6 +805,7 @@ LilycoveCity_PokemonCenter_1F_Text_ReallyImprovedThanks:
 	.string "Thank you so much!$"
 
 LilycoveCity_PokemonCenter_1F_Text_ReadyToEnterContests:
+	tm_de 907
 	.string "Hmm…\p"
 	.string "I think we may be ready to enter\n"
 	.string "some CONTESTS.\p"

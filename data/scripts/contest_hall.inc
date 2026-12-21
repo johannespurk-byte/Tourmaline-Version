@@ -1356,6 +1356,7 @@ LilycoveCity_ContestLobby_EventScript_DelayForRSPlayer::
 	return
 
 LilycoveCity_ContestLobby_Text_ReceptionDontHavePokeblockCase:
+	tm_de 727
 	.string "Hello!\p"
 	.string "This is the reception counter for\n"
 	.string "POKéMON CONTESTS.\p"
@@ -1365,6 +1366,7 @@ LilycoveCity_ContestLobby_Text_ReceptionDontHavePokeblockCase:
 	.string "with this!$"
 
 LilycoveCity_ContestLobby_Text_NowThatWeveClearedThatUp:
+	tm_de 715
 	.string "Okay, now that we've cleared that\n"
 	.string "up…\p"
 	.string "Hello!\p"
@@ -1372,24 +1374,29 @@ LilycoveCity_ContestLobby_Text_NowThatWeveClearedThatUp:
 	.string "POKéMON CONTESTS.$"
 
 LilycoveCity_ContestLobby_Text_ContestReception:
+	tm_de 689
 	.string "Hello!\p"
 	.string "This is the reception counter for\n"
 	.string "POKéMON CONTESTS.$"
 
 @ Unused
 LilycoveCity_ContestLobby_Text_CounterOnlyFor4PlayerContests:
+	tm_de 690
 	.string "Hello!\p"
 	.string "This reception counter is only\n"
 	.string "for 4-player POKéMON CONTESTS.$"
 
 LilycoveCity_ContestLobby_Text_EnterContest1:
+	tm_de 692
 	.string "Would you like to enter your POKéMON\n"
 	.string "in our CONTESTS?$"
 
 LilycoveCity_ContestLobby_Text_WhichTopic1:
+	tm_de 736
 	.string "Which topic would you like?$"
 
 LilycoveCity_ContestLobby_Text_ExplainContests:
+	tm_de 700
 	.string "A POKéMON CONTEST involves four\n"
 	.string "TRAINERS entering one POKéMON each\l"
 	.string "in competitive judging.\p"
@@ -1409,6 +1416,7 @@ LilycoveCity_ContestLobby_Text_ExplainContests:
 	.string "score is declared the winner.$"
 
 LilycoveCity_ContestLobby_Text_ExplainContestTypes:
+	tm_de 699
 	.string "There are five kinds of CONTESTS.\p"
 	.string "COOL, BEAUTY, CUTE, SMART, and\n"
 	.string "TOUGH are the five categories.\p"
@@ -1416,6 +1424,7 @@ LilycoveCity_ContestLobby_Text_ExplainContestTypes:
 	.string "the POKéMON you plan to enter.$"
 
 LilycoveCity_ContestLobby_Text_ExplainContestRanks:
+	tm_de 698
 	.string "There are four ranks of POKéMON\n"
 	.string "CONTESTS.\p"
 	.string "NORMAL, SUPER, HYPER, and MASTER\n"
@@ -1434,28 +1443,35 @@ LilycoveCity_ContestLobby_Text_ExplainContestRanks:
 	.string "often as its TRAINER wants.$"
 
 LilycoveCity_ContestLobby_Text_EnterWhichRank:
+	tm_de 696
 	.string "Which Rank would you like to enter?$"
 
 LilycoveCity_ContestLobby_Text_EnterWhichContest1:
+	tm_de 694
 	.string "Which CONTEST would you like to enter?$"
 
 LilycoveCity_ContestLobby_Text_EnterWhichPokemon1:
+	tm_de 695
 	.string "Which POKéMON would you like to enter?$"
 
 LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank:
+	tm_de 713
 	.string "I'm terribly sorry, but your POKéMON\n"
 	.string "is not qualified to compete at this\l"
 	.string "Rank yet…$"
 
 LilycoveCity_ContestLobby_Text_EggCannotTakePart:
+	tm_de 691
 	.string "I'm sorry, but an EGG cannot take part\n"
 	.string "in a POKéMON CONTEST.$"
 
 LilycoveCity_ContestLobby_Text_MonInNoConditionForContest:
+	tm_de 712
 	.string "Your POKéMON appears to be in no\n"
 	.string "condition to take part in a CONTEST…$"
 
 LilycoveCity_ContestLobby_Text_AlreadyWonEnterAnyway:
+	tm_de 683
 	.string "Oh, but that RIBBON…\p"
 	.string "Your POKéMON has won this CONTEST\n"
 	.string "before, hasn't it?\p"
@@ -1463,29 +1479,35 @@ LilycoveCity_ContestLobby_Text_AlreadyWonEnterAnyway:
 	.string "CONTEST anyway?$"
 
 LilycoveCity_ContestLobby_Text_ConfirmContestMon:
+	tm_de 686
 	.string "Is that your CONTEST POKéMON?$"
 
 LilycoveCity_ContestLobby_Text_YourMonIsEntryNum4:
+	tm_de 738
 	.string "Okay, your POKéMON will be entered\n"
 	.string "in this CONTEST.\p"
 	.string "Your POKéMON is Entry No. 4.\n"
 	.string "The CONTEST will begin shortly.$"
 
 LilycoveCity_ContestLobby_Text_ComeThroughHere:
+	tm_de 685
 	.string "Please come in through here.\n"
 	.string "Good luck!$"
 
 LilycoveCity_ContestLobby_Text_PokemonWonWeHavePrize:
+	tm_de 723
 	.string "Congratulations! Your POKéMON is the\n"
 	.string "CONTEST winner!\p"
 	.string "We have your prize right here.\n"
 	.string "Please, right this way!$"
 
 LilycoveCity_ContestLobby_Text_ComeBackForPrizeLater:
+	tm_de 684
 	.string "Please come back for your prize\n"
 	.string "later on.$"
 
 ContestHall_Text_GettingStartedParticipantsAsFollows:
+	tm_de 258
 	.string "MC: Hello! We're just getting started\n"
 	.string "with a {STR_VAR_3} Rank POKéMON\l"
 	.string "{STR_VAR_2}!\p"
@@ -1493,6 +1515,7 @@ ContestHall_Text_GettingStartedParticipantsAsFollows:
 	.string "POKéMON are as follows:$"
 
 ContestHall_Text_GettingStartedParticipantsAsFollowsLink:
+	tm_de 259
 	.string "MC: Hello! We're just getting started\n"
 	.string "with a 4-player linked POKéMON\l"
 	.string "{STR_VAR_2}!\p"
@@ -1500,10 +1523,12 @@ ContestHall_Text_GettingStartedParticipantsAsFollowsLink:
 	.string "POKéMON are as follows:$"
 
 ContestHall_Text_EntryXTrainersMon:
+	tm_de 257
 	.string "MC: Entry No. {STR_VAR_2}!\n"
 	.string "{STR_VAR_1}'s {STR_VAR_3}!$"
 
 ContestHall_Text_SeenContestantsAudienceWillVote:
+	tm_de 270
 	.string "MC: We've just seen the four POKéMON\n"
 	.string "contestants.\p"
 	.string "Now it's time for primary judging!\p"
@@ -1513,9 +1538,11 @@ ContestHall_Text_SeenContestantsAudienceWillVote:
 	.string "voting begin!$"
 
 ContestHall_Text_VotingUnderWay:
+	tm_de 275
 	.string "Voting under way…$"
 
 ContestHall_Text_VotingCompleteLetsAppeal:
+	tm_de 274
 	.string "Voting is now complete!\p"
 	.string "While the votes are being tallied,\n"
 	.string "let's move on to secondary judging!\p"
@@ -1527,54 +1554,66 @@ ContestHall_Text_VotingCompleteLetsAppeal:
 	.string "Let's appeal!$"
 
 ContestHall_Text_ThatsItForJudging:
+	tm_de 272
 	.string "MC: That's it for judging!$"
 
 ContestHall_Text_ThankYouForAppeals:
+	tm_de 271
 	.string "Thank you all for a most wonderful\n"
 	.string "display of quality appeals!\p"
 	.string "This concludes all judging!\n"
 	.string "Thank you for your fine efforts!$"
 
 ContestHall_Text_JudgeLooksReady:
+	tm_de 261
 	.string "Now, all that remains is the pulse-\n"
 	.string "pounding proclamation of the winner.\p"
 	.string "The JUDGE looks ready to make\n"
 	.string "the announcement!$"
 
 ContestHall_Text_WeWillNowDeclareWinner:
+	tm_de 276
 	.string "JUDGE: We will now declare the winner!$"
 
 ContestHall_Text_CongratsTrainerXandMon:
+	tm_de 256
 	.string "MC: Entry No. {STR_VAR_2}!\p"
 	.string "{STR_VAR_3} and {STR_VAR_1},\n"
 	.string "congratulations!$"
 
 ContestHall_Text_CongratsPleaseCompeteAgain:
+	tm_de 255
 	.string "MC: Congratulations!\n"
 	.string "Please do compete again!$"
 
 ContestHall_Text_AcceptYourPrize:
+	tm_de 252
 	.string "MC: Here you are!\n"
 	.string "Please accept your prize!$"
 
 ContestHall_Text_ConferRibbonAsPrize:
+	tm_de 254
 	.string "We confer on you this RIBBON\n"
 	.string "as your prize!$"
 
 ContestHall_Text_ReceivedRibbon:
+	tm_de 268
 	.string "{PLAYER} received a RIBBON.$"
 
 ContestHall_Text_PutRibbonOnMon:
+	tm_de 267
 	.string "{PLAYER} put the RIBBON on\n"
 	.string "{STR_VAR_1}.$"
 
 ContestHall_Text_PickUpPrizeAtCounterLater:
+	tm_de 266
 	.string "Please pick up your prize at\n"
 	.string "the reception counter later.\l"
 	.string "Please do compete again!$"
 
 @ Unused
 ContestHall_Text_OnlyRegister4Players:
+	tm_de 264
 	.string "I only register four players for\n"
 	.string "POKéMON CONTESTS.\p"
 	.string "If three other players link up, all\n"
@@ -1582,19 +1621,23 @@ ContestHall_Text_OnlyRegister4Players:
 	.string "Would you like to take part?$"
 
 LilycoveCity_ContestLobby_Text_ProgressWillBeSaved:
+	tm_de 724
 	.string "Before entering a CONTEST, your\n"
 	.string "progress will be saved.$"
 
 LilycoveCity_ContestLobby_Text_ParticipateAnotherTime:
+	tm_de 717
 	.string "We hope you will participate another\n"
 	.string "time.$"
 
 @ Unused
 LilycoveCity_ContestLobby_Text_EnterContest2:
+	tm_de 693
 	.string "Would you like to enter a CONTEST?$"
 
 @ Unused
 LilycoveCity_ContestLobby_Text_Explain4PlayerContest:
+	tm_de 697
 	.string "When four players are ready, connect\n"
 	.string "over a Game Link cable, and register\l"
 	.string "with me, please.\p"
@@ -1614,20 +1657,25 @@ LilycoveCity_ContestLobby_Text_EnterWhichPokemon2:
 	.string "Which POKéMON would you like to enter?$"
 
 LilycoveCity_ContestLobby_Text_Transmitting:
+	tm_de 734
 	.string "Transmitting…$"
 
 LilycoveCity_ContestLobby_Text_TransmissionError:
+	tm_de 732
 	.string "Transmission error…$"
 
 LilycoveCity_ContestLobby_Text_PlayersChoseDifferentContest:
+	tm_de 719
 	.string "You may have chosen a different\n"
 	.string "CONTEST than another player.$"
 
 LilycoveCity_ContestLobby_Text_PlayersMadeDifferentChoice:
+	tm_de 720
 	.string "You may have made a different\n"
 	.string "choice than another player.$"
 
 LilycoveCity_ContestLobby_Text_PleaseWaitBButtonCancel:
+	tm_de 722
 	.string "Please wait.\n"
 	.string "… … B Button: Cancel$"
 
@@ -1638,18 +1686,22 @@ LilycoveCity_ContestLobby_Text_ParticipateAnotherTime2:
 
 @ Unused
 LilycoveCity_ContestLobby_Text_TransmissionErrorTryAgain:
+	tm_de 733
 	.string "Transmission error.\n"
 	.string "Please try again.$"
 
 LilycoveCity_ContestLobby_Text_YourMonIsEntryNumX:
+	tm_de 739
 	.string "Your POKéMON will be entered in\n"
 	.string "the CONTEST.\p"
 	.string "Your POKéMON is Entry No. {STR_VAR_2}.$"
 
 LilycoveCity_ContestLobby_Text_ContestBeginShortly:
+	tm_de 687
 	.string "The CONTEST will begin shortly.$"
 
 LilycoveCity_ContestLobby_Text_LinkContestReception:
+	tm_de 708
 	.string "Welcome! This is the POKéMON CONTEST\n"
 	.string "link reception counter.\p"
 	.string "You may enter CONTESTS together with\n"
@@ -1676,12 +1728,14 @@ LilycoveCity_ContestLobby_Text_EnterWhichPokemon3:
 	.string "Which POKéMON would you like to enter?$"
 
 LilycoveCity_ContestLobby_Text_PleaseDecideLinkLeader:
+	tm_de 721
 	.string "Please decide which of you will\n"
 	.string "become the GROUP LEADER.\p"
 	.string "The other players must then choose\n"
 	.string "“JOIN GROUP.”$"
 
 LilycoveCity_ContestLobby_Text_PlayerAt4PCounterUseGMode:
+	tm_de 718
 	.string "At least one player has entered using\n"
 	.string "the 4-player reception counter.\p"
 	.string "There must be four players connected\n"
@@ -1691,6 +1745,7 @@ LilycoveCity_ContestLobby_Text_PlayerAt4PCounterUseGMode:
 	.string "then register to enter again, please.$"
 
 LilycoveCity_ContestLobby_Text_ExplainLinkContest:
+	tm_de 703
 	.string "This is a CONTEST for two to four\n"
 	.string "players linked using a Wireless\l"
 	.string "Adapter or a GBA Game Link cable.\p"
@@ -1712,6 +1767,7 @@ LilycoveCity_ContestLobby_Text_ExplainLinkContest:
 	.string "the usual manner.$"
 
 LilycoveCity_ContestLobby_Text_ExplainEMode:
+	tm_de 701
 	.string "In E-MODE (EMERALD MODE),\n"
 	.string "a LINK CONTEST can be held with\l"
 	.string "two to four players. Each player must\l"
@@ -1726,6 +1782,7 @@ LilycoveCity_ContestLobby_Text_ExplainEMode:
 	.string "available in POKéMON Ruby or Sapphire.$"
 
 LilycoveCity_ContestLobby_Text_ExplainGMode:
+	tm_de 702
 	.string "G-MODE (GLOBAL MODE) is specifically\n"
 	.string "for four players who are linked using\l"
 	.string "GBA Game Link cables.\p"
@@ -1737,6 +1794,7 @@ LilycoveCity_ContestLobby_Text_ExplainGMode:
 	.string "counter (POKéMON Ruby or Sapphire).$"
 
 LilycoveCity_ContestLobby_Text_NoWirelessAdapterInGMode:
+	tm_de 714
 	.string "I'm terribly sorry.\p"
 	.string "G-MODE does not function\n"
 	.string "with Wireless Adapters.\p"
@@ -1744,42 +1802,51 @@ LilycoveCity_ContestLobby_Text_NoWirelessAdapterInGMode:
 	.string "again using a GBA Game Link cable.$"
 
 LilycoveCity_ContestLobby_Text_WhichContestMode:
+	tm_de 735
 	.string "Which CONTEST MODE would you like\n"
 	.string "to enter?$"
 
 ContestHall_Text_GettingStartedWireless:
+	tm_de 260
 	.string "MC: Hello! We're just getting started\n"
 	.string "with a 4-player linked POKéMON\l"
 	.string "{STR_VAR_2}!$"
 
 ContestHall_Text_ParticipantsAsFollows:
+	tm_de 265
 	.string "The participating TRAINERS and their\n"
 	.string "POKéMON are as follows:$"
 
 ContestHall_Text_WeveSeenContestants:
+	tm_de 277
 	.string "MC: We've just seen the four POKéMON\n"
 	.string "contestants.\p"
 	.string "Now it's time for primary judging!$"
 
 ContestHall_Text_AudienceWillVote:
+	tm_de 253
 	.string "The audience will vote on their\n"
 	.string "favorite POKéMON contestants.$"
 
 ContestHall_Text_LetVotingBegin:
+	tm_de 262
 	.string "Without any further ado,\n"
 	.string "let the voting begin!$"
 
 ContestHall_Text_VotingComplete:
+	tm_de 273
 	.string "Voting is now complete!\p"
 	.string "While the votes are being tallied,\n"
 	.string "let's move on to secondary judging!$"
 
 ContestHall_Text_SecondStageOfJudging:
+	tm_de 269
 	.string "The second stage of judging is\n"
 	.string "the much-anticipated appeal time!\p"
 	.string "May the contestants amaze us with\n"
 	.string "superb appeals of dazzling moves!$"
 
 ContestHall_Text_LetsAppeal:
+	tm_de 263
 	.string "Let's see a little enthusiasm!\n"
 	.string "Let's appeal!$"

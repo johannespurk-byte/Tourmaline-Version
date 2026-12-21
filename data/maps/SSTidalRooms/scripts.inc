@@ -67,125 +67,125 @@ SSTidalRooms_Text_TakeRestOnBed:
 	.string "Let's take a rest.$"
 
 SSTidalRooms_Text_ColtonIntro:
-	tm_de 3520
+	tm_de 3872
 	.string "I often sail to LILYCOVE CITY.\p"
 	.string "I enjoy attending CONTESTS,\n"
 	.string "you see.$"
 
 SSTidalRooms_Text_ColtonDefeat:
-	tm_de 3519
+	tm_de 3871
 	.string "That was an enjoyable match!$"
 
 SSTidalRooms_Text_ColtonPostBattle:
-	tm_de 3521
+	tm_de 3873
 	.string "I get so excited imagining what kinds\n"
 	.string "of POKéMON I'll get to see in the next\l"
 	.string "CONTEST. The anticipation of it thrills!$"
 
 SSTidalRooms_Text_MicahIntro:
-	tm_de 3535
+	tm_de 3887
 	.string "Are your friends strong?$"
 
 SSTidalRooms_Text_MicahDefeat:
-	tm_de 3534
+	tm_de 3886
 	.string "Your friends are, indeed, strong.$"
 
 SSTidalRooms_Text_MicahPostBattle:
-	tm_de 3536
+	tm_de 3888
 	.string "Friends need not be human.\n"
 	.string "For me, POKéMON are treasured friends!$"
 
 SSTidalRooms_Text_ThomasIntro:
-	tm_de 3542
+	tm_de 3894
 	.string "Child…\n"
 	.string "Did you knock on the door?$"
 
 SSTidalRooms_Text_ThomasDefeat:
-	tm_de 3541
+	tm_de 3893
 	.string "A loss is to be accepted without haste\n"
 	.string "or panic.$"
 
 SSTidalRooms_Text_ThomasPostBattle:
-	tm_de 3543
+	tm_de 3895
 	.string "To be never ruffled in any situation is\n"
 	.string "the GENTLEMAN's code of conduct.$"
 
 SSTidalRooms_Text_JedIntro:
-	tm_de 3527
+	tm_de 3879
 	.string "JED: I feel a little shy about this, but…\n"
 	.string "We'll show you our lovey-dovey power!$"
 
 SSTidalRooms_Text_JedDefeat:
-	tm_de 3526
+	tm_de 3878
 	.string "JED: Sigh…$"
 
 SSTidalRooms_Text_JedPostBattle:
-	tm_de 3529
+	tm_de 3881
 	.string "JED: It's the first time that our lovey-\n"
 	.string "dovey power couldn't prevail!\l"
 	.string "You must be an awesome TRAINER!$"
 
 SSTidalRooms_Text_JedNotEnoughMons:
-	tm_de 3528
+	tm_de 3880
 	.string "JED: You only have one POKéMON?\n"
 	.string "Isn't that just too lonesome?$"
 
 SSTidalRooms_Text_LeaIntro:
-	tm_de 3531
+	tm_de 3883
 	.string "LEA: I feel a little silly, but…\n"
 	.string "We'll show you our lovey-dovey power!$"
 
 SSTidalRooms_Text_LeaDefeat:
-	tm_de 3530
+	tm_de 3882
 	.string "LEA: Oh, boo!$"
 
 SSTidalRooms_Text_LeaPostBattle:
-	tm_de 3533
+	tm_de 3885
 	.string "LEA: I can't believe it!\n"
 	.string "Our lovey-dovey power failed…\l"
 	.string "You must be an awesome TRAINER!$"
 
 SSTidalRooms_Text_LeaNotEnoughMons:
-	tm_de 3532
+	tm_de 3884
 	.string "LEA: I wanted to battle…\n"
 	.string "But you don't even have two POKéMON…$"
 
 SSTidalRooms_Text_GarretIntro:
-	tm_de 3524
+	tm_de 3876
 	.string "Ah, you've come just in time.\p"
 	.string "I'm bored, you see.\n"
 	.string "You may entertain me.$"
 
 SSTidalRooms_Text_GarretDefeat:
-	tm_de 3523
+	tm_de 3875
 	.string "…That will do.$"
 
 SSTidalRooms_Text_GarretPostBattle:
-	tm_de 3525
+	tm_de 3877
 	.string "Perhaps I shall get Father to acquire\n"
 	.string "a yacht for me.\l"
 	.string "A yacht for me and POKéMON!$"
 
 SSTidalRooms_Text_NaomiIntro:
-	tm_de 3538
+	tm_de 3890
 	.string "Oh, you're such an adorable TRAINER.\n"
 	.string "Would you like to have tea?\l"
 	.string "Or would you rather battle?$"
 
 SSTidalRooms_Text_NaomiDefeat:
-	tm_de 3537
+	tm_de 3889
 	.string "I see.\n"
 	.string "You're the active sort.$"
 
 SSTidalRooms_Text_NaomiPostBattle:
-	tm_de 3539
+	tm_de 3891
 	.string "A world cruise on a luxury liner has its\n"
 	.string "charms, I must say…\p"
 	.string "But, I will admit there is an appealing\n"
 	.string "side to touring HOENN by ferry.$"
 
 SSTidalRooms_Text_NotSuspiciousTakeThis:
-	tm_de 3540
+	tm_de 3892
 	.string "Uh… Hi! I… I'm not acting suspicious!\n"
 	.string "Uh… You can have this! For free!\p"
 	.string "It… Honestly, I didn't SNATCH it from\n"
@@ -193,7 +193,7 @@ SSTidalRooms_Text_NotSuspiciousTakeThis:
 	.string "It's clean! You can use it!$"
 
 SSTidalRooms_Text_ExplainSnatch:
-	tm_de 3522
+	tm_de 3874
 	.string "SNATCH steals the beneficial effects\n"
 	.string "of certain moves before they can be\l"
 	.string "used by a foe or ally.$"

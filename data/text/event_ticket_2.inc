@@ -1,4 +1,5 @@
 EventTicket_Text_OldSeaMapTooFar:
+	tm_de 380
 	.string "What's up, youngster?\p"
 	.string "What, it's you who's supposed to have\n"
 	.string "a tattered old map?\p"
@@ -8,11 +9,13 @@ EventTicket_Text_OldSeaMapTooFar:
 	.string "I'm afraid I can't help you…$"
 
 EventTicket_Text_BrineyHoldOnASecond:
+	tm_de 376
 	.string "BRINEY: Hold on a second!\p"
 	.string "What's the idea of turning down\n"
 	.string "someone that I owe so much to?$"
 
 EventTicket_Text_BrineyLetsSail:
+	tm_de 377
 	.string "{PLAYER}{KUN}, I'm terribly sorry.\p"
 	.string "You came to me seeking my help,\n"
 	.string "and we almost turned you away.\p"
@@ -22,6 +25,7 @@ EventTicket_Text_BrineyLetsSail:
 	.string "this OLD SEA MAP!$"
 
 EventTicket_Text_OddTicketGetOnBoard:
+	tm_de 378
 	.string "Is it you who brought that odd\n"
 	.string "ticket?\p"
 	.string "Where you're trying to go is an island\n"
@@ -32,15 +36,18 @@ EventTicket_Text_OddTicketGetOnBoard:
 	.string "Get on board, youngster!$"
 
 FarawayIsland_Entrance_Text_SailorReturn:
+	tm_de 462
 	.string "CAPT. BRINEY can be so maddeningly\n"
 	.string "fickle…\p"
 	.string "Do you want to return to LILYCOVE?$"
 
 BirthIsland_Harbor_Text_SailorReturn:
+	tm_de 183
 	.string "What an oddly shaped island, eh?\n"
 	.string "Do you want to return to LILYCOVE?$"
 
 EventTicket_Text_OddTicketsWhereTo:
+	tm_de 379
 	.string "Is it you who brought those\n"
 	.string "odd tickets?\p"
 	.string "… … …Hm.\p"
@@ -54,12 +61,14 @@ EventTicket_Text_OddTicketsWhereTo:
 	.string "Where shall we sail first?$"
 
 NavelRock_Harbor_Text_SailorReturn:
+	tm_de 1683
 	.string "Did… Did you hear that?\n"
 	.string "That low growling from deep in there.\p"
 	.string "Are you sure it's safe?\n"
 	.string "Do you think we should leave?$"
 
 FarawayIsland_Entrance_Text_Sign:
+	tm_de 463
 	.string "The writing is fading as if it was\n"
 	.string "written a long time ago…\p"
 	.string "“…ber, 6th day\n"

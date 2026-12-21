@@ -242,18 +242,18 @@ Route128_EventScript_Carlee::
 	end
 
 Route128_Text_ArchieWhatHappened:
-	tm_de 3156
+	tm_de 3508
 	.string "ARCHIE: What happened…\n"
 	.string "What is this wretched scene…\p"
 	.string "Did I…make a horrible mistake?$"
 
 Route128_Text_ArchieIOnlyWanted:
-	tm_de 3155
+	tm_de 3507
 	.string "I…\n"
 	.string "I only wanted…$"
 
 Route128_Text_MaxieDoYouUnderstandNow:
-	tm_de 3177
+	tm_de 3529
 	.string "MAXIE: Do you understand now,\n"
 	.string "ARCHIE?\p"
 	.string "Do you finally see how disastrous\n"
@@ -263,7 +263,7 @@ Route128_Text_MaxieDoYouUnderstandNow:
 	.string "completely out of control!$"
 
 Route128_Text_MaxieResposibilityFallsToArchieAndMe:
-	tm_de 3178
+	tm_de 3530
 	.string "MAXIE: {PLAYER}, don't say anything.\p"
 	.string "I know that I have no right to be\n"
 	.string "critical of ARCHIE…\p"
@@ -276,19 +276,19 @@ Route128_Text_MaxieResposibilityFallsToArchieAndMe:
 	.string "to this falls to ARCHIE and me…$"
 
 Route128_Text_MaxieThisDefiesBelief:
-	tm_de 3179
+	tm_de 3531
 	.string "MAXIE: This defies belief…\p"
 	.string "Those super-ancient POKéMON…\p"
 	.string "Their power is unbelievable.\n"
 	.string "They've upset the balance of nature…$"
 
 Route128_Text_StevenWhatIsHappening:
-	tm_de 3184
+	tm_de 3536
 	.string "STEVEN: {PLAYER}{KUN}!\n"
 	.string "What is happening?$"
 
 Route128_Text_StevenWholeWorldWillDrown:
-	tm_de 3185
+	tm_de 3537
 	.string "This is terrible…\p"
 	.string "After the scorching heat wave ended,\n"
 	.string "this deluge began.\p"
@@ -301,7 +301,7 @@ Route128_Text_StevenWholeWorldWillDrown:
 	.string "SOOTOPOLIS might provide answers…$"
 
 Route128_Text_StevenImGoingToSootopolis:
-	tm_de 3183
+	tm_de 3535
 	.string "{PLAYER}{KUN}…\n"
 	.string "I don't know what you intend to do,\l"
 	.string "but don't do anything reckless.\p"

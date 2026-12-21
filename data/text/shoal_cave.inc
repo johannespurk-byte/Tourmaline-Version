@@ -1,5 +1,5 @@
 ShoalCave_LowTideEntranceRoom_Text_AreYouPlanningOnGoingInThere:
-	tm_de 3607
+	tm_de 4048
 	.string "Are you planning on going deep\n"
 	.string "in there?\p"
 	.string "How about bringing me back some\n"
@@ -8,7 +8,7 @@ ShoalCave_LowTideEntranceRoom_Text_AreYouPlanningOnGoingInThere:
 	.string "you bring me the ingredients.$"
 
 ShoalCave_LowTideEntranceRoom_Text_BringMe4ShoalSaltAndShells:
-	tm_de 3608
+	tm_de 4049
 	.string "If you bring me four each of the\n"
 	.string "SHOAL SALT and SHOAL SHELLS,\l"
 	.string "I can make you a SHELL BELL…\p"
@@ -16,14 +16,14 @@ ShoalCave_LowTideEntranceRoom_Text_BringMe4ShoalSaltAndShells:
 	.string "every day.$"
 
 ShoalCave_LowTideEntranceRoom_Text_WouldYouLikeShellBell:
-	tm_de 3613
+	tm_de 4054
 	.string "Oh, hey! SHOAL SALT and SHOAL SHELLS!\n"
 	.string "And enough of them, too!\p"
 	.string "Would you like me to make you\n"
 	.string "a SHELL BELL with them?$"
 
 ShoalCave_LowTideEntranceRoom_Text_MakeShellBellRightAway:
-	tm_de 3610
+	tm_de 4051
 	.string "All righty, then! I'll make you\n"
 	.string "a SHELL BELL right away.\p"
 	.string "… … … … … … … …\n"
@@ -31,7 +31,7 @@ ShoalCave_LowTideEntranceRoom_Text_MakeShellBellRightAway:
 	.string "There! Done!$"
 
 ShoalCave_LowTideEntranceRoom_Text_ExplainShellBell:
-	tm_de 3609
+	tm_de 4050
 	.string "Have a POKéMON hold on to that.\n"
 	.string "It'll love it, that's for certain.\p"
 	.string "Why, the SHELL BELL's chime…\n"
@@ -40,23 +40,23 @@ ShoalCave_LowTideEntranceRoom_Text_ExplainShellBell:
 	.string "so I can make you more.$"
 
 ShoalCave_LowTideEntranceRoom_Text_WantedToMakeShellBell:
-	tm_de 3612
+	tm_de 4053
 	.string "Oh… Is that so…\n"
 	.string "I wanted to make a SHELL BELL…$"
 
 ShoalCave_LowTideEntranceRoom_Text_NoSpaceInYourBag:
-	tm_de 3611
+	tm_de 4052
 	.string "You don't have space in your BAG\n"
 	.string "if I were to make it for you.\p"
 	.string "You should make room and come back\n"
 	.string "for a SHELL BELL.$"
 
 ShoalCave_Text_WasShoalSaltNowNothing:
-	tm_de 3616
+	tm_de 4057
 	.string "There was some SHOAL SALT here.\n"
 	.string "But, there's nothing here now.$"
 
 ShoalCave_Text_WasShoallShellNowNothing:
-	tm_de 3617
+	tm_de 4058
 	.string "There was a SHOAL SHELL here.\n"
 	.string "But, there's nothing here now.$"

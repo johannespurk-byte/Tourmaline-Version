@@ -20,7 +20,7 @@ SootopolisCity_House4_EventScript_Azumarill::
 	end
 
 SootopolisCity_House4_Text_AncientTreasuresWaitingInSea:
-	tm_de 3903
+	tm_de 4344
 	.string "Listen up, and I'll tell you something\n"
 	.string "good.\p"
 	.string "There's supposed to be an ancient\n"
@@ -29,7 +29,7 @@ SootopolisCity_House4_Text_AncientTreasuresWaitingInSea:
 	.string "to be discovered down there.$"
 
 SootopolisCity_House4_Text_StrollUnderwaterWithPokemon:
-	tm_de 3905
+	tm_de 4346
 	.string "Ancient treasures…\p"
 	.string "It would be nice if they existed, but\n"
 	.string "even if they didn't, it would be so\l"
@@ -37,6 +37,6 @@ SootopolisCity_House4_Text_StrollUnderwaterWithPokemon:
 	.string "stroll with my POKéMON.$"
 
 SootopolisCity_House4_Text_Azumarill:
-	tm_de 3904
+	tm_de 4345
 	.string "AZUMARILL: Marurii.$"
 

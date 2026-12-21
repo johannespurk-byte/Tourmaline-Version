@@ -1,5 +1,5 @@
 gText_PkmnTransferredSomeonesPC::
-	tm_de 4208
+	tm_de 4743
 	.string "{STR_VAR_2} was transferred to\n"
 	.string "SOMEONE'S PC.\p"
 	.string "It was placed in \n"
@@ -16,7 +16,7 @@ gText_PkmnTransferredLanettesPC::
 	.string "BOX “{STR_VAR_1}.”$"
 
 gText_PkmnTransferredSomeonesPCBoxFull::
-	tm_de 4209
+	tm_de 4744
 	.string "BOX “{STR_VAR_3}” on\n"
 	.string "SOMEONE'S PC was full.\p"
 	.string "{STR_VAR_2} was transferred to\n"
@@ -33,24 +33,24 @@ gText_PkmnTransferredLanettesPCBoxFull::
 	.string "BOX “{STR_VAR_1}.”$"
 
 gText_PkmnSentToPCAfterCatch::
-	tm_de 4207
+	tm_de 4742
 	.string "{STR_VAR_2} was sent to\n"
 	.string "{B_PC_CREATOR_NAME} PC.\p"
 	.string "It was placed in \n"
 	.string "BOX “{STR_VAR_1}”.$"
 
 gText_PlayerObtainedTheMon::
-	tm_de 4212
+	tm_de 4747
 	.string "{PLAYER} obtained\n"
 	.string "the {STR_VAR_1}!$"
 
 gText_NoMoreRoomForPokemon::
-	tm_de 4201
+	tm_de 4736
 	.string "There's no more room for POKéMON!\p"
 	.string "The POKéMON BOXES are full and\n"
 	.string "can't accept any more!$"
 
 gText_NicknameThisPokemon::
-	tm_de 4200
+	tm_de 4735
 	.string "Do you want to give a nickname to\n"
 	.string "this {STR_VAR_1}?$"

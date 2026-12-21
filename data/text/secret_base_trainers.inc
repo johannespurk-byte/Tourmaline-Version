@@ -1,4 +1,5 @@
 SecretBase_Text_Trainer0Intro:
+	tm_de 3984
 	.string "Have you made a SECRET BASE already?\p"
 	.string "I went here, there, everywhere before\n"
 	.string "choosing this place.\p"
@@ -6,28 +7,34 @@ SecretBase_Text_Trainer0Intro:
 	.string "you like to battle?$"
 
 SecretBase_Text_Trainer0AcceptBattle:
+	tm_de 3981
 	.string "Okay!\n"
 	.string "Here we come!$"
 
 SecretBase_Text_Trainer0DeclineBattle:
+	tm_de 3982
 	.string "Hunh?\n"
 	.string "Oh, you can't now…$"
 
 SecretBase_Text_Trainer0Defeated::
+	tm_de 3983
 	.string "Waaargh! You're too strong!\n"
 	.string "About me losing… Please keep it secret!$"
 
 SecretBase_Text_Trainer0PostBattle:
+	tm_de 3985
 	.string "What do you think of my SECRET BASE?\n"
 	.string "Come visit me again tomorrow.$"
 
 SecretBase_Text_Trainer0PreChampion:
+	tm_de 3986
 	.string "Have you made a SECRET BASE already?\p"
 	.string "I went here, there, everywhere before\n"
 	.string "choosing this place.\p"
 	.string "Feel free to hang out!$"
 
 SecretBase_Text_Trainer5Intro:
+	tm_de 4014
 	.string "There're a lot of places where\n"
 	.string "you can make a SECRET BASE.\p"
 	.string "But I like this spot best.\n"
@@ -35,28 +42,34 @@ SecretBase_Text_Trainer5Intro:
 	.string "Oh, would you like to have a battle?$"
 
 SecretBase_Text_Trainer5AcceptBattle:
+	tm_de 4011
 	.string "Okay, here goes!$"
 
 SecretBase_Text_Trainer5DeclineBattle:
+	tm_de 4012
 	.string "Oh…\n"
 	.string "You can't now, okay.$"
 
 SecretBase_Text_Trainer5Defeated::
+	tm_de 4013
 	.string "Hmmm… It's our loss…\n"
 	.string "But don't tell anyone!\l"
 	.string "It's a confidential secret!$"
 
 SecretBase_Text_Trainer5PostBattle:
+	tm_de 4015
 	.string "If you're in this area again,\n"
 	.string "I hope you'll visit me.$"
 
 SecretBase_Text_Trainer5PreChampion:
+	tm_de 4016
 	.string "There're a lot of places where you can\n"
 	.string "make a SECRET BASE.\p"
 	.string "But I like this spot best.\n"
 	.string "Don't you think it's nice?$"
 
 SecretBase_Text_Trainer1Intro:
+	tm_de 3990
 	.string "This is a popular spot.\n"
 	.string "It's always taken.\p"
 	.string "Oh! Were you thinking about\n"
@@ -65,54 +78,66 @@ SecretBase_Text_Trainer1Intro:
 	.string "spot if you can beat me.$"
 
 SecretBase_Text_Trainer1AcceptBattle:
+	tm_de 3987
 	.string "Okay!\n"
 	.string "I'm going to defend my SECRET BASE!$"
 
 SecretBase_Text_Trainer1DeclineBattle:
+	tm_de 3988
 	.string "Hunh? Is that right?\n"
 	.string "You're not interested in this spot?$"
 
 SecretBase_Text_Trainer1Defeated::
+	tm_de 3989
 	.string "I can't keep going!\n"
 	.string "I surrender!$"
 
 SecretBase_Text_Trainer1PostBattle:
+	tm_de 3991
 	.string "Okay, when I move one day,\n"
 	.string "this place will be yours!$"
 
 SecretBase_Text_Trainer1PreChampion:
+	tm_de 3992
 	.string "This is a popular spot.\n"
 	.string "It's always taken.\p"
 	.string "I waited a long time for it to open.\n"
 	.string "I finally got to use it!$"
 
 SecretBase_Text_Trainer6Intro:
+	tm_de 4020
 	.string "Welcome to my POKéMON LAB.\p"
 	.string "I carry out research on battling in\n"
 	.string "secrecy.\p"
 	.string "Would you like to see how strong I am?$"
 
 SecretBase_Text_Trainer6AcceptBattle:
+	tm_de 4017
 	.string "I'm going to go all out!$"
 
 SecretBase_Text_Trainer6DeclineBattle:
+	tm_de 4018
 	.string "Oh.\n"
 	.string "Some other time, then!$"
 
 SecretBase_Text_Trainer6Defeated::
+	tm_de 4019
 	.string "Hmm… I've still got lots to learn.\n"
 	.string "I have to study some more.$"
 
 SecretBase_Text_Trainer6PostBattle:
+	tm_de 4021
 	.string "Thanks for battling with me.\n"
 	.string "Please come back again tomorrow.$"
 
 SecretBase_Text_Trainer6PreChampion:
+	tm_de 4022
 	.string "Welcome to my POKéMON LAB.\p"
 	.string "I carry out research on battling in\n"
 	.string "secrecy.$"
 
 SecretBase_Text_Trainer2Intro:
+	tm_de 3996
 	.string "A big mansion is nice, but I like this\n"
 	.string "sort of place more.\p"
 	.string "I like it because all kinds of people\n"
@@ -120,28 +145,34 @@ SecretBase_Text_Trainer2Intro:
 	.string "So, how would you like a battle?$"
 
 SecretBase_Text_Trainer2AcceptBattle:
+	tm_de 3993
 	.string "That's the way!$"
 
 SecretBase_Text_Trainer2DeclineBattle:
+	tm_de 3994
 	.string "When you're ready, give me a shout!$"
 
 SecretBase_Text_Trainer2Defeated::
+	tm_de 3995
 	.string "Aww! Done in!\n"
 	.string "But it's still fun to battle!$"
 
 SecretBase_Text_Trainer2PostBattle:
+	tm_de 3997
 	.string "Well, anyway, I should go buy some\n"
 	.string "decorations and furniture.\p"
 	.string "I want my SECRET BASE to be a place\n"
 	.string "other people can enjoy.$"
 
 SecretBase_Text_Trainer2PreChampion:
+	tm_de 3998
 	.string "A big mansion is nice, but I like this\n"
 	.string "sort of place more.\p"
 	.string "I like it because all kinds of people\n"
 	.string "come visit me.$"
 
 SecretBase_Text_Trainer7Intro:
+	tm_de 4026
 	.string "I simply adore shopping for decorations\n"
 	.string "and furniture.\p"
 	.string "I also love raising POKéMON just\n"
@@ -150,27 +181,33 @@ SecretBase_Text_Trainer7Intro:
 	.string "with my POKéMON?$"
 
 SecretBase_Text_Trainer7AcceptBattle:
+	tm_de 4023
 	.string "Thank you.\n"
 	.string "Shall we begin?$"
 
 SecretBase_Text_Trainer7DeclineBattle:
+	tm_de 4024
 	.string "Oh.\n"
 	.string "How disappointing…$"
 
 SecretBase_Text_Trainer7Defeated::
+	tm_de 4025
 	.string "I concede…$"
 
 SecretBase_Text_Trainer7PostBattle:
+	tm_de 4027
 	.string "That was all in good fun!\n"
 	.string "I should go enjoy shopping now.$"
 
 SecretBase_Text_Trainer7PreChampion:
+	tm_de 4028
 	.string "I simply adore shopping for decorations\n"
 	.string "and furniture.\p"
 	.string "I also love raising POKéMON just\n"
 	.string "as much.$"
 
 SecretBase_Text_Trainer3Intro:
+	tm_de 4002
 	.string "Some people make their SECRET BASES in\n"
 	.string "hard-to-find places.\l"
 	.string "Do they want to just lie low?\p"
@@ -178,25 +215,31 @@ SecretBase_Text_Trainer3Intro:
 	.string "have a battle?$"
 
 SecretBase_Text_Trainer3AcceptBattle:
+	tm_de 3999
 	.string "I'm not going down easily!$"
 
 SecretBase_Text_Trainer3DeclineBattle:
+	tm_de 4000
 	.string "Oh… Are you maybe tired from searching\n"
 	.string "for this place?$"
 
 SecretBase_Text_Trainer3Defeated::
+	tm_de 4001
 	.string "I went down…$"
 
 SecretBase_Text_Trainer3PostBattle:
+	tm_de 4003
 	.string "Where's your SECRET BASE?\n"
 	.string "I should go visit you there.$"
 
 SecretBase_Text_Trainer3PreChampion:
+	tm_de 4004
 	.string "Some people make their SECRET BASES in\n"
 	.string "hard-to-find places.\l"
 	.string "Do they want to just lie low?$"
 
 SecretBase_Text_Trainer8Intro:
+	tm_de 4032
 	.string "People have told me that you can get\n"
 	.string "decorations in several ways.\p"
 	.string "We should have a race to see who can\n"
@@ -204,27 +247,33 @@ SecretBase_Text_Trainer8Intro:
 	.string "In the meantime, want to battle?$"
 
 SecretBase_Text_Trainer8AcceptBattle:
+	tm_de 4029
 	.string "This is my SECRET BASE.\n"
 	.string "I can't lose!$"
 
 SecretBase_Text_Trainer8DeclineBattle:
+	tm_de 4030
 	.string "I'll battle with you anytime.$"
 
 SecretBase_Text_Trainer8Defeated::
+	tm_de 4031
 	.string "Huh?\n"
 	.string "Did I just lose?$"
 
 SecretBase_Text_Trainer8PostBattle:
+	tm_de 4033
 	.string "I won't lose at collecting decorations.\n"
 	.string "Come visit again!$"
 
 SecretBase_Text_Trainer8PreChampion:
+	tm_de 4034
 	.string "People have told me that you can get\n"
 	.string "decorations in several ways.\p"
 	.string "We should have a race to see who can\n"
 	.string "get nicer decorations and furniture!$"
 
 SecretBase_Text_Trainer4Intro:
+	tm_de 4008
 	.string "I found a spot I liked, and I did it up\n"
 	.string "with my favorite decorations.\p"
 	.string "I raise my favorite POKéMON and grow\n"
@@ -233,20 +282,25 @@ SecretBase_Text_Trainer4Intro:
 	.string "Want to battle with me?$"
 
 SecretBase_Text_Trainer4AcceptBattle:
+	tm_de 4005
 	.string "Show me what you're made of!$"
 
 SecretBase_Text_Trainer4DeclineBattle:
+	tm_de 4006
 	.string "I guess there are times when you're not\n"
 	.string "into it.$"
 
 SecretBase_Text_Trainer4Defeated::
+	tm_de 4007
 	.string "I know exactly what you're made of now.$"
 
 SecretBase_Text_Trainer4PostBattle:
+	tm_de 4009
 	.string "We can both become stronger.\n"
 	.string "Let's keep at it!$"
 
 SecretBase_Text_Trainer4PreChampion:
+	tm_de 4010
 	.string "I found a spot I liked, and I did it up\n"
 	.string "with my favorite decorations.\p"
 	.string "I raise my favorite POKéMON and grow\n"
@@ -254,6 +308,7 @@ SecretBase_Text_Trainer4PreChampion:
 	.string "Every day is a great day.$"
 
 SecretBase_Text_Trainer9Intro:
+	tm_de 4038
 	.string "You can learn a lot about the taste\n"
 	.string "and sense of people by the kinds of\l"
 	.string "decorations they have, and how they\l"
@@ -263,21 +318,26 @@ SecretBase_Text_Trainer9Intro:
 	.string "Want to see my taste in battling?$"
 
 SecretBase_Text_Trainer9AcceptBattle:
+	tm_de 4035
 	.string "There's no holding back!$"
 
 SecretBase_Text_Trainer9DeclineBattle:
+	tm_de 4036
 	.string "I'll be happy to demonstrate my style\n"
 	.string "anytime.$"
 
 SecretBase_Text_Trainer9Defeated::
+	tm_de 4037
 	.string "You're supremely talented!\n"
 	.string "Your power seems to be limitless…$"
 
 SecretBase_Text_Trainer9PostBattle:
+	tm_de 4039
 	.string "What did you think of my style?\n"
 	.string "I'll keep on polishing it!$"
 
 SecretBase_Text_Trainer9PreChampion:
+	tm_de 4040
 	.string "You can learn a lot about the taste\n"
 	.string "and sense of people by the kinds of\l"
 	.string "decorations they have, and how they\l"

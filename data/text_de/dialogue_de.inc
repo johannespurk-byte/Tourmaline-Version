@@ -2,7 +2,7 @@
 
 	.align 2
 gTourmalineDialogueDeCount::
-	.4byte 4244
+	.4byte 4787
 gTourmalineDialogueDe::
 	.4byte AbandonedShip_CaptainsOffice_Text_NoSuccessFindingScanner_DE
 	.4byte AbandonedShip_CaptainsOffice_Text_OhCanYouDeliverScanner_DE
@@ -102,6 +102,68 @@ gTourmalineDialogueDe::
 	.4byte AquaHideout_B2F_Text_MattIntro_DE
 	.4byte AquaHideout_B2F_Text_MattPostBattle_DE
 	.4byte AquaHideout_B2F_Text_OurBossGotThroughHisPreparations_DE
+	.4byte BattleColosseum_2P_Text_TakePlaceStartBattle_DE
+	.4byte BerryBlender_Text_AllPlayersArrived_DE
+	.4byte BerryBlender_Text_BlendMasterExplainBerryBlending_DE
+	.4byte BerryBlender_Text_BlendMasterKnowHowToMakePokeblocks_DE
+	.4byte BerryBlender_Text_BlendMasterLetsBerryBlender_DE
+	.4byte BerryBlender_Text_BlendMasterNoBerries_DE
+	.4byte BerryBlender_Text_BlendMasterNoPokeblockCase_DE
+	.4byte BerryBlender_Text_BlendMasterPokeblockCaseFull_DE
+	.4byte BerryBlender_Text_BlendWithTheBlendMaster_DE
+	.4byte BerryBlender_Text_CanHaveOneOfMyBerries_DE
+	.4byte BerryBlender_Text_DontHaveAnyBerries_DE
+	.4byte BerryBlender_Text_DontHaveAnyBerries2_DE
+	.4byte BerryBlender_Text_DontHaveAnyBerries3_DE
+	.4byte BerryBlender_Text_DontHaveAnyBerriesHaveOne_DE
+	.4byte BerryBlender_Text_DontHaveAnyBerriesNoneToSpare_DE
+	.4byte BerryBlender_Text_DontHaveAnyBerriesToSpare_DE
+	.4byte BerryBlender_Text_DontHavePokeblockCase_DE
+	.4byte BerryBlender_Text_DontHavePokeblockCase2_DE
+	.4byte BerryBlender_Text_DontHavePokeblockCase3_DE
+	.4byte BerryBlender_Text_DontHavePokeblockCaseLink_DE
+	.4byte BerryBlender_Text_Excellent_DE
+	.4byte BerryBlender_Text_ExplainBerryBlending_DE
+	.4byte BerryBlender_Text_ExplainBerryBlending2_DE
+	.4byte BerryBlender_Text_ExplainBerryBlending3_DE
+	.4byte BerryBlender_Text_KnowHowToMakePokeblocks_DE
+	.4byte BerryBlender_Text_KnowHowToMakePokeblocks2_DE
+	.4byte BerryBlender_Text_KnowHowToMakePokeblocks3_DE
+	.4byte BerryBlender_Text_LeftUsInShock_DE
+	.4byte BerryBlender_Text_LetsBerryBlender_DE
+	.4byte BerryBlender_Text_LetsBerryBlender3_DE
+	.4byte BerryBlender_Text_LetsGetBlendingAlready_DE
+	.4byte BerryBlender_Text_LookGoodAtBlendingJoinUs_DE
+	.4byte BerryBlender_Text_LoveMakingPokeblocks_DE
+	.4byte BerryBlender_Text_MadeAmazingPokeblocksWithMaster_DE
+	.4byte BerryBlender_Text_MadeOldTimerSad_DE
+	.4byte BerryBlender_Text_MakeDeliciousPokeblocks_DE
+	.4byte BerryBlender_Text_MakePokeblocksUsingBerryBlender_DE
+	.4byte BerryBlender_Text_MakePokeblocksWithOurGroup_DE
+	.4byte BerryBlender_Text_MasterWorksOnSkillsInMountains_DE
+	.4byte BerryBlender_Text_NoBerriesLink_DE
+	.4byte BerryBlender_Text_OhDear_DE
+	.4byte BerryBlender_Text_Okay_DE
+	.4byte BerryBlender_Text_Player1And2Arrived_DE
+	.4byte BerryBlender_Text_Player1Arrived_DE
+	.4byte BerryBlender_Text_PokeblockCaseIsFull_DE
+	.4byte BerryBlender_Text_PokeblockCaseIsFull2_DE
+	.4byte BerryBlender_Text_PokeblockCaseIsFull3_DE
+	.4byte BerryBlender_Text_PokeblockCaseIsFullLink_DE
+	.4byte BerryBlender_Text_QualitiesOfBlendMaster_DE
+	.4byte BerryBlender_Text_SaveGameBeforeBerryBlenderLink_DE
+	.4byte BerryBlender_Text_SearchingForFriends_DE
+	.4byte BerryBlender_Text_SeeMyMasteryInAction_DE
+	.4byte BerryBlender_Text_SetNewBlenderRecord_DE
+	.4byte BerryBlender_Text_ThatsTooBad_DE
+	.4byte BerryBlender_Text_TooBusyNowIsee_DE
+	.4byte BerryBlender_Text_UseItToMakePokeblocksTogether_DE
+	.4byte BerryBlender_Text_WantToBlendPokeblocksWithUs_DE
+	.4byte BerryBlender_Text_WantToMakePokeblocks_DE
+	.4byte BerryBlender_Text_WhatAnExpert_DE
+	.4byte BerryBlender_Text_WhatKindOfPokeblockWillIGet_DE
+	.4byte BerryBlender_Text_WhoaAwesome_DE
+	.4byte BerryBlender_Text_WickedlyFast_DE
 	.4byte BerryTree_Text_APokemonAppeared_DE
 	.4byte BerryTree_Text_BerryGrowthStageBudding_DE
 	.4byte BerryTree_Text_BerryGrowthStageTrunk_DE
@@ -125,6 +187,68 @@ gTourmalineDialogueDe::
 	.4byte BerryTree_Text_WantToWater_DE
 	.4byte BerryTree_Text_WateredTheBerry_DE
 	.4byte BerryTree_Text_WeedIsGrowing_DE
+	.4byte BirthIsland_Harbor_Text_SailorReturn_DE
+	.4byte CableClub_Text_AccessRecordCorner_DE
+	.4byte CableClub_Text_AdapterNotConnected_DE
+	.4byte CableClub_Text_AskAboutLinking_DE
+	.4byte CableClub_Text_BattleUsingLinkCable_DE
+	.4byte CableClub_Text_CanMakeBerryPowder_DE
+	.4byte CableClub_Text_CanMixRecords_DE
+	.4byte CableClub_Text_CancelSelectedItem_DE
+	.4byte CableClub_Text_CantDoubleBattleWithXPlayers_DE
+	.4byte CableClub_Text_CantMixWithJapaneseGame_DE
+	.4byte CableClub_Text_CantSingleBattleWithXPlayers_DE
+	.4byte CableClub_Text_CantTradeEnigmaBerry_DE
+	.4byte CableClub_Text_ChooseGroupLeaderOfFour_DE
+	.4byte CableClub_Text_ChooseGroupLeaderOfTwo_DE
+	.4byte CableClub_Text_CloseThisMenu_DE
+	.4byte CableClub_Text_DirectYouToYourRoom_DE
+	.4byte CableClub_Text_EnjoyUnionRoom_DE
+	.4byte CableClub_Text_ExplainBattleModes_DE
+	.4byte CableClub_Text_ExplainWirelessClub_DE
+	.4byte CableClub_Text_ExplainWirelessClubFirstTime_DE
+	.4byte CableClub_Text_FirstTimeRightThisWay_DE
+	.4byte CableClub_Text_GotToLookAtColoredTrainerCard_DE
+	.4byte CableClub_Text_GotToLookAtTrainerCard_DE
+	.4byte CableClub_Text_GuideToVariousServices_DE
+	.4byte CableClub_Text_Hello_DE
+	.4byte CableClub_Text_HopeToSeeYouAgain_DE
+	.4byte CableClub_Text_HopeYouEnjoyWirelessSystem_DE
+	.4byte CableClub_Text_IncorrectNumberOfParticipants_DE
+	.4byte CableClub_Text_NeedBerryForBerryCrush_DE
+	.4byte CableClub_Text_NeedFourPlayers_DE
+	.4byte CableClub_Text_NeedTwoMonsForDoubleBattle_DE
+	.4byte CableClub_Text_NeedTwoMonsForUnionRoom_DE
+	.4byte CableClub_Text_NeedTwoMonsToTrade_DE
+	.4byte CableClub_Text_NoEnigmaBerryInUnionRoom_DE
+	.4byte CableClub_Text_NotSetUpForFarAwayRegion_DE
+	.4byte CableClub_Text_OhExcuseMe_DE
+	.4byte CableClub_Text_OkayToSaveProgress_DE
+	.4byte CableClub_Text_OtherTrainerNotReady_DE
+	.4byte CableClub_Text_ParticipantsStepUpToCounter_DE
+	.4byte CableClub_Text_PlayWhichBattleMode_DE
+	.4byte CableClub_Text_PlayerIsWaiting_DE
+	.4byte CableClub_Text_PleaseConfirmNumberAndRestart_DE
+	.4byte CableClub_Text_PleaseEnter_DE
+	.4byte CableClub_Text_PleaseVisitAgain_DE
+	.4byte CableClub_Text_PleaseWait_DE
+	.4byte CableClub_Text_RecordCornerUsingLinkCable_DE
+	.4byte CableClub_Text_ReturnsToPreviousStep_DE
+	.4byte CableClub_Text_TooBusyToNotice_DE
+	.4byte CableClub_Text_TradePokemon_DE
+	.4byte CableClub_Text_TradeUsingLinkCable_DE
+	.4byte CableClub_Text_TrainerCardDataOverwritten_DE
+	.4byte CableClub_Text_UnionRoomAdapterNotConnected_DE
+	.4byte CableClub_Text_UnionRoomInfo_DE
+	.4byte CableClub_Text_UseBerryCrush_DE
+	.4byte CableClub_Text_WelcomeUnionRoomEnter_DE
+	.4byte CableClub_Text_WelcomeWhichCableClubService_DE
+	.4byte CableClub_Text_WelcomeWhichDirectCornerRoom_DE
+	.4byte CableClub_Text_WhichBattleMode_DE
+	.4byte CableClub_Text_WhichService_DE
+	.4byte CableClub_Text_YouHaveAMonThatCantBeTaken_DE
+	.4byte CableClub_Text_YouMayBattleHere_DE
+	.4byte CableClub_Text_YouMayTradeHere_DE
 	.4byte CaveOfOrigin_B1F_Text_ButWereInCaveOfOrigin_DE
 	.4byte CaveOfOrigin_B1F_Text_CantYouRememberSomehow_DE
 	.4byte CaveOfOrigin_B1F_Text_OldLadyDidntMentionThat_DE
@@ -132,6 +256,32 @@ gTourmalineDialogueDe::
 	.4byte CaveOfOrigin_B1F_Text_WellHeadToSkyPillar_DE
 	.4byte CaveOfOrigin_B1F_Text_WhereIsRayquaza_DE
 	.4byte Common_Text_LookCloserAtMap_DE
+	.4byte ContestHall_Text_AcceptYourPrize_DE
+	.4byte ContestHall_Text_AudienceWillVote_DE
+	.4byte ContestHall_Text_ConferRibbonAsPrize_DE
+	.4byte ContestHall_Text_CongratsPleaseCompeteAgain_DE
+	.4byte ContestHall_Text_CongratsTrainerXandMon_DE
+	.4byte ContestHall_Text_EntryXTrainersMon_DE
+	.4byte ContestHall_Text_GettingStartedParticipantsAsFollows_DE
+	.4byte ContestHall_Text_GettingStartedParticipantsAsFollowsLink_DE
+	.4byte ContestHall_Text_GettingStartedWireless_DE
+	.4byte ContestHall_Text_JudgeLooksReady_DE
+	.4byte ContestHall_Text_LetVotingBegin_DE
+	.4byte ContestHall_Text_LetsAppeal_DE
+	.4byte ContestHall_Text_OnlyRegister4Players_DE
+	.4byte ContestHall_Text_ParticipantsAsFollows_DE
+	.4byte ContestHall_Text_PickUpPrizeAtCounterLater_DE
+	.4byte ContestHall_Text_PutRibbonOnMon_DE
+	.4byte ContestHall_Text_ReceivedRibbon_DE
+	.4byte ContestHall_Text_SecondStageOfJudging_DE
+	.4byte ContestHall_Text_SeenContestantsAudienceWillVote_DE
+	.4byte ContestHall_Text_ThankYouForAppeals_DE
+	.4byte ContestHall_Text_ThatsItForJudging_DE
+	.4byte ContestHall_Text_VotingComplete_DE
+	.4byte ContestHall_Text_VotingCompleteLetsAppeal_DE
+	.4byte ContestHall_Text_VotingUnderWay_DE
+	.4byte ContestHall_Text_WeWillNowDeclareWinner_DE
+	.4byte ContestHall_Text_WeveSeenContestants_DE
 	.4byte DesertUnderpass_Text_FoundClawFossil_DE
 	.4byte DesertUnderpass_Text_FoundRootFossil_DE
 	.4byte DewfordTown_Gym_Text_BrawlyDefeat_DE
@@ -229,6 +379,17 @@ gTourmalineDialogueDe::
 	.4byte DewfordTown_Text_XHuhIThinkYIsCool_DE
 	.4byte DewfordTown_Text_XIsTheBiggestHappeningThingRight_DE
 	.4byte DewfordTown_Text_YeahDefinitionOfInRightNow_DE
+	.4byte EventTicket_Text_AsYouLike_DE
+	.4byte EventTicket_Text_BrineyHoldOnASecond_DE
+	.4byte EventTicket_Text_BrineyLetsSail_DE
+	.4byte EventTicket_Text_OddTicketGetOnBoard_DE
+	.4byte EventTicket_Text_OddTicketsWhereTo_DE
+	.4byte EventTicket_Text_OldSeaMapTooFar_DE
+	.4byte EventTicket_Text_SailHome_DE
+	.4byte EventTicket_Text_ShowEonTicket_DE
+	.4byte EventTicket_Text_ShowOldSeaMap_DE
+	.4byte EventTicket_Text_SouthernIslandSailBack_DE
+	.4byte EventTicket_Text_ThatPass_DE
 	.4byte EverGrandeCity_ChampionsRoom_Text_BirchArriveRatePokedex_DE
 	.4byte EverGrandeCity_ChampionsRoom_Text_BirchCongratulations_DE
 	.4byte EverGrandeCity_ChampionsRoom_Text_BrendanAdvice_DE
@@ -305,6 +466,8 @@ gTourmalineDialogueDe::
 	.4byte FallarborTown_Text_RegionKnownForMeteors_DE
 	.4byte FallarborTown_Text_ShadyCharactersCozmosHome_DE
 	.4byte FallarborTown_Text_TownSign_DE
+	.4byte FarawayIsland_Entrance_Text_SailorReturn_DE
+	.4byte FarawayIsland_Entrance_Text_Sign_DE
 	.4byte FortreeCity_DecorationShop_Text_BuyingDeskForDolls_DE
 	.4byte FortreeCity_DecorationShop_Text_MerchandiseSentToPC_DE
 	.4byte FortreeCity_Gym_Text_AshleyDefeat_DE
@@ -524,22 +687,63 @@ gTourmalineDialogueDe::
 	.4byte LilycoveCity_ContestHall_Text_WantCuteMonOfMyOwn_DE
 	.4byte LilycoveCity_ContestHall_Text_WinBeautyContestMakesMeHappy_DE
 	.4byte LilycoveCity_ContestHall_Text_YoureBeautifulGrandpa_DE
+	.4byte LilycoveCity_ContestLobby_Text_AlreadyWonEnterAnyway_DE
+	.4byte LilycoveCity_ContestLobby_Text_ComeBackForPrizeLater_DE
+	.4byte LilycoveCity_ContestLobby_Text_ComeThroughHere_DE
+	.4byte LilycoveCity_ContestLobby_Text_ConfirmContestMon_DE
+	.4byte LilycoveCity_ContestLobby_Text_ContestBeginShortly_DE
 	.4byte LilycoveCity_ContestLobby_Text_ContestFeastForEyes_DE
+	.4byte LilycoveCity_ContestLobby_Text_ContestReception_DE
+	.4byte LilycoveCity_ContestLobby_Text_CounterOnlyFor4PlayerContests_DE
+	.4byte LilycoveCity_ContestLobby_Text_EggCannotTakePart_DE
+	.4byte LilycoveCity_ContestLobby_Text_EnterContest1_DE
+	.4byte LilycoveCity_ContestLobby_Text_EnterContest2_DE
+	.4byte LilycoveCity_ContestLobby_Text_EnterWhichContest1_DE
+	.4byte LilycoveCity_ContestLobby_Text_EnterWhichPokemon1_DE
+	.4byte LilycoveCity_ContestLobby_Text_EnterWhichRank_DE
+	.4byte LilycoveCity_ContestLobby_Text_Explain4PlayerContest_DE
+	.4byte LilycoveCity_ContestLobby_Text_ExplainContestRanks_DE
+	.4byte LilycoveCity_ContestLobby_Text_ExplainContestTypes_DE
+	.4byte LilycoveCity_ContestLobby_Text_ExplainContests_DE
+	.4byte LilycoveCity_ContestLobby_Text_ExplainEMode_DE
+	.4byte LilycoveCity_ContestLobby_Text_ExplainGMode_DE
+	.4byte LilycoveCity_ContestLobby_Text_ExplainLinkContest_DE
 	.4byte LilycoveCity_ContestLobby_Text_FineThatsTheWayItIs_DE
 	.4byte LilycoveCity_ContestLobby_Text_IllTakePaintingToMuseum_DE
 	.4byte LilycoveCity_ContestLobby_Text_LadyGaveMePokeblockCase_DE
 	.4byte LilycoveCity_ContestLobby_Text_LavishedCareOnMon_DE
+	.4byte LilycoveCity_ContestLobby_Text_LinkContestReception_DE
 	.4byte LilycoveCity_ContestLobby_Text_MadePokeblocksWithFamily_DE
 	.4byte LilycoveCity_ContestLobby_Text_MakePokeblocksDifferentBerries_DE
 	.4byte LilycoveCity_ContestLobby_Text_MasterRankHereICome_DE
+	.4byte LilycoveCity_ContestLobby_Text_MonInNoConditionForContest_DE
+	.4byte LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank_DE
+	.4byte LilycoveCity_ContestLobby_Text_NoWirelessAdapterInGMode_DE
+	.4byte LilycoveCity_ContestLobby_Text_NowThatWeveClearedThatUp_DE
 	.4byte LilycoveCity_ContestLobby_Text_OkaySeeYou_DE
+	.4byte LilycoveCity_ContestLobby_Text_ParticipateAnotherTime_DE
+	.4byte LilycoveCity_ContestLobby_Text_PlayerAt4PCounterUseGMode_DE
+	.4byte LilycoveCity_ContestLobby_Text_PlayersChoseDifferentContest_DE
+	.4byte LilycoveCity_ContestLobby_Text_PlayersMadeDifferentChoice_DE
+	.4byte LilycoveCity_ContestLobby_Text_PleaseDecideLinkLeader_DE
+	.4byte LilycoveCity_ContestLobby_Text_PleaseWaitBButtonCancel_DE
+	.4byte LilycoveCity_ContestLobby_Text_PokemonWonWeHavePrize_DE
+	.4byte LilycoveCity_ContestLobby_Text_ProgressWillBeSaved_DE
 	.4byte LilycoveCity_ContestLobby_Text_PutTheRibbonOnMon_DE
 	.4byte LilycoveCity_ContestLobby_Text_ReceivedARibbon_DE
+	.4byte LilycoveCity_ContestLobby_Text_ReceptionDontHavePokeblockCase_DE
 	.4byte LilycoveCity_ContestLobby_Text_ShouldITakePaintingToMuseum_DE
 	.4byte LilycoveCity_ContestLobby_Text_TakeHomeButIdLikeToTakeToMuseum_DE
 	.4byte LilycoveCity_ContestLobby_Text_TakeMementoOfPainting_DE
 	.4byte LilycoveCity_ContestLobby_Text_ToughContestIsExtreme_DE
+	.4byte LilycoveCity_ContestLobby_Text_TransmissionError_DE
+	.4byte LilycoveCity_ContestLobby_Text_TransmissionErrorTryAgain_DE
+	.4byte LilycoveCity_ContestLobby_Text_Transmitting_DE
+	.4byte LilycoveCity_ContestLobby_Text_WhichContestMode_DE
+	.4byte LilycoveCity_ContestLobby_Text_WhichTopic1_DE
 	.4byte LilycoveCity_ContestLobby_Text_WholeVarietyOfPokemonHere_DE
+	.4byte LilycoveCity_ContestLobby_Text_YourMonIsEntryNum4_DE
+	.4byte LilycoveCity_ContestLobby_Text_YourMonIsEntryNumX_DE
 	.4byte LilycoveCity_ContestLobby_Text_YourPokemonSpurredMeToPaint_DE
 	.4byte LilycoveCity_CoveLilyMotel_1F_Text_BetterGetWorkingOnGuestsDinner_DE
 	.4byte LilycoveCity_CoveLilyMotel_1F_Text_CantSeeTheTV_DE
@@ -565,12 +769,26 @@ gTourmalineDialogueDe::
 	.4byte LilycoveCity_DepartmentStoreRooftop_Text_NotEnoughMoney_DE
 	.4byte LilycoveCity_DepartmentStoreRooftop_Text_SetDatesForClearOutSales_DE
 	.4byte LilycoveCity_DepartmentStoreRooftop_Text_WhichDrinkWouldYouLike_DE
+	.4byte LilycoveCity_DepartmentStore_1F_Text_AllFiveDigitsMatched_DE
 	.4byte LilycoveCity_DepartmentStore_1F_Text_Azumarill_DE
 	.4byte LilycoveCity_DepartmentStore_1F_Text_BuyingSomethingForAzumarill_DE
+	.4byte LilycoveCity_DepartmentStore_1F_Text_ComeBackTomorrow_DE
 	.4byte LilycoveCity_DepartmentStore_1F_Text_FloorNamesSign_DE
+	.4byte LilycoveCity_DepartmentStore_1F_Text_FourDigitsMatched_DE
 	.4byte LilycoveCity_DepartmentStore_1F_Text_IBuyAllSortsOfThings_DE
+	.4byte LilycoveCity_DepartmentStore_1F_Text_LotteryCornerDrawTicket_DE
 	.4byte LilycoveCity_DepartmentStore_1F_Text_MomBuyingMeFurniture_DE
+	.4byte LilycoveCity_DepartmentStore_1F_Text_NoNumbersMatched_DE
+	.4byte LilycoveCity_DepartmentStore_1F_Text_NoRoomForThis_DE
+	.4byte LilycoveCity_DepartmentStore_1F_Text_PleasePickTicket_DE
+	.4byte LilycoveCity_DepartmentStore_1F_Text_PleaseVisitAgain_DE
+	.4byte LilycoveCity_DepartmentStore_1F_Text_PrizeWeveBeenHolding_DE
 	.4byte LilycoveCity_DepartmentStore_1F_Text_SpreadWordAboutWirelessComm_DE
+	.4byte LilycoveCity_DepartmentStore_1F_Text_ThreeDigitsMatched_DE
+	.4byte LilycoveCity_DepartmentStore_1F_Text_TicketMatchesPCMon_DE
+	.4byte LilycoveCity_DepartmentStore_1F_Text_TicketMatchesPartyMon_DE
+	.4byte LilycoveCity_DepartmentStore_1F_Text_TicketNumberIsXPleaseWait_DE
+	.4byte LilycoveCity_DepartmentStore_1F_Text_TwoDigitsMatched_DE
 	.4byte LilycoveCity_DepartmentStore_1F_Text_WelcomeToDeptStore_DE
 	.4byte LilycoveCity_DepartmentStore_1F_Text_WirelessCommIsFun_DE
 	.4byte LilycoveCity_DepartmentStore_2F_Text_GoodGiftForHusband_DE
@@ -663,9 +881,56 @@ gTourmalineDialogueDe::
 	.4byte LilycoveCity_MoveDeletersHouse_Text_MonsMoveShouldBeForgotten_DE
 	.4byte LilycoveCity_MoveDeletersHouse_Text_WhichMonShouldForget_DE
 	.4byte LilycoveCity_MoveDeletersHouse_Text_WhichMoveShouldBeForgotten_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_AskingForOnePokeblock_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_DontHaveAPokeblockCase_DE
 	.4byte LilycoveCity_PokemonCenter_1F_Text_HaventSeenRottenScoundrels_DE
 	.4byte LilycoveCity_PokemonCenter_1F_Text_HeardAboutRottenScoundrels_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_HowBoringBye_DE
 	.4byte LilycoveCity_PokemonCenter_1F_Text_HowManyKindsOfPokemon_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_ICantHaveOnePokeblock_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_IGetToKeepPrize_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_IWillCherishThis_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_IWillTreasureThis_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_IllGiveYouThisInReturn_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_IllLookForAChallenger_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_IllTryToCherishIt_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_IllUseYourPokeblock_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_ImTheContestLady_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_ImTheFavorLady_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_ImTheQuizLady_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_IsThatSoGoodbye_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_MakeYourOwnQuiz_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_MaybeNextTime_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_MyFriendDisplaysQuality_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_NoChangeThanks_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_NotWillingToShare_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_ObsessedWithThing_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_PickYourPrize_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_PlayerGaveMeBadThing_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_PlayerGaveMeGreatThing_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_QuitChoosingPrize_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_QuitWritingQuizAnswer_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_QuitWritingQuizQuestion_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_ReadyToEnterContests_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_ReallyImprovedThanks_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_TakeQuizChallenge_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_TakeTheQuizAnotherTime_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_ThankForPokeblock_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_ThankYouForLastTime_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_WaitForAnswer_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_WaitingForChallenger_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_WaitingToTakeYourQuiz_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_WhatACheapskate_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_WhatWillYouGiveMe_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_WillYouShareThing_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_WriteYourQuiz_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_WrongTheCorrectAnswerIs_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_XReceivedOneY_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_YouDontHaveSpaceForIt_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_YouGotItRight_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_YouGotItRightYouveWonPersonsPrize_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_YourBagIsFilledUp_DE
+	.4byte LilycoveCity_PokemonCenter_1F_Text_YoureGoingToQuit_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_AlwaysCheerForYou_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_BrawlyNoImYourFan_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_EveryoneThinksTrainerIsCool_DE
@@ -704,6 +969,8 @@ gTourmalineDialogueDe::
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_YoureOneWeWantToWin_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_YourePowerfulButNotTrueStrength_DE
 	.4byte LilycoveCity_PokemonTrainerFanClub_Text_YouveSurpassedYourFather_DE
+	.4byte LilycoveCity_Text_BecauseYoureTrainer_DE
+	.4byte LilycoveCity_Text_BerrySuitsYou_DE
 	.4byte LilycoveCity_Text_BrendanBattleMe_DE
 	.4byte LilycoveCity_Text_BrendanDefeat_DE
 	.4byte LilycoveCity_Text_BrendanGoingBackToLittleroot_DE
@@ -747,6 +1014,7 @@ gTourmalineDialogueDe::
 	.4byte LilycoveCity_Text_MovedLootIntoHideoutToday_DE
 	.4byte LilycoveCity_Text_MuseumSign_DE
 	.4byte LilycoveCity_Text_MuseumSignPlayersExhibit_DE
+	.4byte LilycoveCity_Text_PokeblocksSuitPokemon_DE
 	.4byte LilycoveCity_Text_SawTallTowerOnRoute131_DE
 	.4byte LilycoveCity_Text_SeaRemainsForeverYoung_DE
 	.4byte LilycoveCity_Text_SixtyYearsAgoHusbandProposed_DE
@@ -1047,6 +1315,20 @@ gTourmalineDialogueDe::
 	.4byte MirageTower_4F_Text_LeftRootFossilAlone_DE
 	.4byte MirageTower_4F_Text_TakeClawFossil_DE
 	.4byte MirageTower_4F_Text_TakeRootFossil_DE
+	.4byte MossdeepCity_GameCorner_1F_Text_AdapterNotConnected_DE
+	.4byte MossdeepCity_GameCorner_1F_Text_AllGoodToGo_DE
+	.4byte MossdeepCity_GameCorner_1F_Text_ComeAgain_DE
+	.4byte MossdeepCity_GameCorner_1F_Text_DescribeWhichGame_DE
+	.4byte MossdeepCity_GameCorner_1F_Text_DodrioBerryPickingInfo_DE
+	.4byte MossdeepCity_GameCorner_1F_Text_ExplainRequiredMon_DE
+	.4byte MossdeepCity_GameCorner_1F_Text_LeavingDoComeAgain_DE
+	.4byte MossdeepCity_GameCorner_1F_Text_OnlyDodrioAllowed_DE
+	.4byte MossdeepCity_GameCorner_1F_Text_PlayWhichGame_DE
+	.4byte MossdeepCity_GameCorner_1F_Text_PokemonJumpInfo_DE
+	.4byte MossdeepCity_GameCorner_1F_Text_RetryPlease_DE
+	.4byte MossdeepCity_GameCorner_1F_Text_ShortJumpingPokemonAllowed_DE
+	.4byte MossdeepCity_GameCorner_1F_Text_TalkToOldManToPlay_DE
+	.4byte MossdeepCity_GameCorner_1F_Text_WelcomeCanYouWait_DE
 	.4byte MossdeepCity_Gym_Text_BlakeDefeat_DE
 	.4byte MossdeepCity_Gym_Text_BlakeIntro_DE
 	.4byte MossdeepCity_Gym_Text_BlakePostBattle_DE
@@ -1403,6 +1685,9 @@ gTourmalineDialogueDe::
 	.4byte MtPyre_Summit_Text_ThoseTwoMenReturnedOrbs_DE
 	.4byte MtPyre_Summit_Text_WellThatTooIsFine_DE
 	.4byte MtPyre_Summit_Text_WillYouHearOutMyTale_DE
+	.4byte MysteryGift_Text_TheresATicketForYou_DE
+	.4byte MysteryGift_Text_TryUsingItAtLilycovePort_DE
+	.4byte NavelRock_Harbor_Text_SailorReturn_DE
 	.4byte NewMauville_Entrance_Text_DoorIsLocked_DE
 	.4byte NewMauville_Entrance_Text_UseBasementKey_DE
 	.4byte NewMauville_Entrance_Text_UsedBasementKey_DE
@@ -1495,6 +1780,7 @@ gTourmalineDialogueDe::
 	.4byte PetalburgCity_Gym_Text_GeorgeIntro_DE
 	.4byte PetalburgCity_Gym_Text_GeorgePostBadge_DE
 	.4byte PetalburgCity_Gym_Text_GeorgePostBattle_DE
+	.4byte PetalburgCity_Gym_Text_GiveEnigmaBerry_DE
 	.4byte PetalburgCity_Gym_Text_GymGuideAdvice_DE
 	.4byte PetalburgCity_Gym_Text_GymGuidePostVictory_DE
 	.4byte PetalburgCity_Gym_Text_GymStatue_DE
@@ -1627,6 +1913,24 @@ gTourmalineDialogueDe::
 	.4byte PlayersHouse_2F_Text_HowDoYouLikeYourRoom_DE
 	.4byte PlayersHouse_2F_Text_ItsAGameCube_DE
 	.4byte PlayersHouse_2F_Text_Notebook_DE
+	.4byte ProfileMan_Text_CollectTrainerProfiles_DE
+	.4byte ProfileMan_Text_EasyChatExplanation_DE
+	.4byte ProfileMan_Text_EvenBetterThanLastProfile_DE
+	.4byte ProfileMan_Text_FantasticProfile_DE
+	.4byte ProfileMan_Text_ImagineYouWouldHaveWonderfulProfile_DE
+	.4byte ProfileMan_Text_LetsSeeItThen_DE
+	.4byte ProfileMan_Text_LikeProfileWayItIs_DE
+	.4byte ProfileMan_Text_MayISeeYourNewProfile_DE
+	.4byte ProfileMan_Text_MayISeeYourProfile_DE
+	.4byte ProfileMan_Text_NotIntoItRightNow_DE
+	.4byte ProfileMan_Text_YouHaveWonderfulSmile_DE
+	.4byte ProfileMan_Text_YouKnowSecretSaying_DE
+	.4byte Questionnaire_Text_FillOut_DE
+	.4byte Questionnaire_Text_ThankYou_DE
+	.4byte Questionnaire_Text_YouCanAccessMysteryEvent_DE
+	.4byte Questionnaire_Text_YouCanAccessMysteryGift_DE
+	.4byte Questionnaire_Text_YouKnowThoseWordsEvent_DE
+	.4byte Questionnaire_Text_YouKnowThoseWordsGift_DE
 	.4byte RS_MysteryEventsHouse_Text_BattleLost_DE
 	.4byte RS_MysteryEventsHouse_Text_BattleTie_DE
 	.4byte RS_MysteryEventsHouse_Text_BattleWon_DE
@@ -1637,6 +1941,9 @@ gTourmalineDialogueDe::
 	.4byte RS_MysteryEventsHouse_Text_OldManGreeting_DE
 	.4byte RS_MysteryEventsHouse_Text_SaveYourProgress_DE
 	.4byte RS_MysteryEventsHouse_Text_YouWontBattle_DE
+	.4byte RecordCorner_Text_PlayerSentOverOneX_DE
+	.4byte RecordCorner_Text_TakeSeatAndWait_DE
+	.4byte RecordCorner_Text_ThanksForComing_DE
 	.4byte RivalsHouse_1F_Text_BrendanWhoAreYou_DE
 	.4byte RivalsHouse_1F_Text_DoYouHavePokemon_DE
 	.4byte RivalsHouse_1F_Text_LikeChildLikeFather_DE
@@ -1742,6 +2049,15 @@ gTourmalineDialogueDe::
 	.4byte Route104_MrBrineysHouse_Text_TellMeWheneverYouWantToSail_DE
 	.4byte Route104_MrBrineysHouse_Text_WaitUpPeeko_DE
 	.4byte Route104_MrBrineysHouse_Text_WhereAreWeBound_DE
+	.4byte Route104_PrettyPetalFlowerShop_Text_BerriesExplanation_DE
+	.4byte Route104_PrettyPetalFlowerShop_Text_FlowersBringHappiness_DE
+	.4byte Route104_PrettyPetalFlowerShop_Text_ImGrowingFlowers_DE
+	.4byte Route104_PrettyPetalFlowerShop_Text_IntroLearnAboutBerries_DE
+	.4byte Route104_PrettyPetalFlowerShop_Text_LearnAboutBerries_DE
+	.4byte Route104_PrettyPetalFlowerShop_Text_MachineMixesBerries_DE
+	.4byte Route104_PrettyPetalFlowerShop_Text_ThisIsPrettyPetalFlowerShop_DE
+	.4byte Route104_PrettyPetalFlowerShop_Text_WailmerPailExplanation_DE
+	.4byte Route104_PrettyPetalFlowerShop_Text_YouCanHaveThis_DE
 	.4byte Route104_Text_BillyDefeat_DE
 	.4byte Route104_Text_BillyIntro_DE
 	.4byte Route104_Text_BillyPostBattle_DE
@@ -1798,6 +2114,7 @@ gTourmalineDialogueDe::
 	.4byte Route104_Text_MiaPostBattle_DE
 	.4byte Route104_Text_MrBrineysCottage_DE
 	.4byte Route104_Text_OnlyThrowBallAtWildPokemon_DE
+	.4byte Route104_Text_PlantBerriesInSoilTakeThis_DE
 	.4byte Route104_Text_PrettyPetalFlowShop_DE
 	.4byte Route104_Text_RegisteredBrendan_DE
 	.4byte Route104_Text_RegisteredDadInPokenav_DE
@@ -1807,6 +2124,7 @@ gTourmalineDialogueDe::
 	.4byte Route104_Text_TMsAreOneTimeUse_DE
 	.4byte Route104_Text_ThrowBallAtWeakenedPokemon_DE
 	.4byte Route104_Text_TrainerTipsDoubleBattles_DE
+	.4byte Route104_Text_TrainersOftenMakeMonHoldBerries_DE
 	.4byte Route104_Text_WhatsItLikeAtBottomOfSea_DE
 	.4byte Route104_Text_WinstonDefeat_DE
 	.4byte Route104_Text_WinstonIntro_DE
@@ -2284,6 +2602,7 @@ gTourmalineDialogueDe::
 	.4byte Route111_Text_DustyRematchDefeat_DE
 	.4byte Route111_Text_DustyRematchIntro_DE
 	.4byte Route111_Text_ExplainSecretPower_DE
+	.4byte Route111_Text_GoingToTryToMakeDifferentColorBerries_DE
 	.4byte Route111_Text_HaydenIntro_DE
 	.4byte Route111_Text_HaydenPostBattle_DE
 	.4byte Route111_Text_HeidiDefeat_DE
@@ -2325,6 +2644,8 @@ gTourmalineDialogueDe::
 	.4byte Route111_Text_ViviDefeat_DE
 	.4byte Route111_Text_ViviIntro_DE
 	.4byte Route111_Text_ViviPostBattle_DE
+	.4byte Route111_Text_WateredPlantsEveryDayTakeBerry_DE
+	.4byte Route111_Text_WhatColorBerriesToLookForToday_DE
 	.4byte Route111_Text_WiltonDefeat_DE
 	.4byte Route111_Text_WiltonIntro_DE
 	.4byte Route111_Text_WiltonPostBattle_DE
@@ -2468,6 +2789,7 @@ gTourmalineDialogueDe::
 	.4byte Route114_Text_ClaudePostBattle_DE
 	.4byte Route114_Text_ExplainRoar_DE
 	.4byte Route114_Text_FossilManiacsHouseSign_DE
+	.4byte Route114_Text_FunToThinkAboutBerries_DE
 	.4byte Route114_Text_IvyDefeat_DE
 	.4byte Route114_Text_IvyIntro_DE
 	.4byte Route114_Text_IvyNotEnoughMons_DE
@@ -2479,6 +2801,7 @@ gTourmalineDialogueDe::
 	.4byte Route114_Text_LennyDefeat_DE
 	.4byte Route114_Text_LennyIntro_DE
 	.4byte Route114_Text_LennyPostBattle_DE
+	.4byte Route114_Text_LoveUsingBerryCrushShareBerry_DE
 	.4byte Route114_Text_LucasDefeat_DE
 	.4byte Route114_Text_LucasIntro_DE
 	.4byte Route114_Text_LucasPostBattle_DE
@@ -2500,6 +2823,7 @@ gTourmalineDialogueDe::
 	.4byte Route114_Text_SteveRegister_DE
 	.4byte Route114_Text_SteveRematchDefeat_DE
 	.4byte Route114_Text_SteveRematchIntro_DE
+	.4byte Route114_Text_TryBerryCrushWithFriends_DE
 	.4byte Route114_Text_TyraDefeat_DE
 	.4byte Route114_Text_TyraIntro_DE
 	.4byte Route114_Text_TyraNotEnoughMons_DE
@@ -2849,6 +3173,8 @@ gTourmalineDialogueDe::
 	.4byte Route120_Text_AngelicaDefeat_DE
 	.4byte Route120_Text_AngelicaIntro_DE
 	.4byte Route120_Text_AngelicaPostBattle_DE
+	.4byte Route120_Text_BerriesExpressionOfLoveIsntIt_DE
+	.4byte Route120_Text_BerryIsRareRaiseItWithCare_DE
 	.4byte Route120_Text_CallieDefeat_DE
 	.4byte Route120_Text_CallieIntro_DE
 	.4byte Route120_Text_CalliePostBattle_DE
@@ -2861,6 +3187,7 @@ gTourmalineDialogueDe::
 	.4byte Route120_Text_ColinDefeat_DE
 	.4byte Route120_Text_ColinIntro_DE
 	.4byte Route120_Text_ColinPostBattle_DE
+	.4byte Route120_Text_IllGetMoreBerriesFromBerryMaster_DE
 	.4byte Route120_Text_JeffreyDefeat_DE
 	.4byte Route120_Text_JeffreyIntro_DE
 	.4byte Route120_Text_JeffreyPostBattle_DE
@@ -2883,6 +3210,7 @@ gTourmalineDialogueDe::
 	.4byte Route120_Text_LorenzoDefeat_DE
 	.4byte Route120_Text_LorenzoIntro_DE
 	.4byte Route120_Text_LorenzoPostBattle_DE
+	.4byte Route120_Text_MakeYourOwnImpressions_DE
 	.4byte Route120_Text_RileyDefeat_DE
 	.4byte Route120_Text_RileyIntro_DE
 	.4byte Route120_Text_RileyPostBattle_DE
@@ -2901,6 +3229,21 @@ gTourmalineDialogueDe::
 	.4byte Route120_Text_StevenReadyForBattle_DE
 	.4byte Route120_Text_StevenShowMeYourPower_DE
 	.4byte Route120_Text_StevenUsedDevonScope_DE
+	.4byte Route120_Text_YesYouUnderstand_DE
+	.4byte Route121_SafariZoneEntrance_Text_ComeInAndEnjoy_DE
+	.4byte Route121_SafariZoneEntrance_Text_FirstTimeInfo_DE
+	.4byte Route121_SafariZoneEntrance_Text_HereAreYourSafariBalls_DE
+	.4byte Route121_SafariZoneEntrance_Text_NotEnoughMoney_DE
+	.4byte Route121_SafariZoneEntrance_Text_PCIsFull_DE
+	.4byte Route121_SafariZoneEntrance_Text_PlayAnotherTime_DE
+	.4byte Route121_SafariZoneEntrance_Text_PleaseEnjoyYourself_DE
+	.4byte Route121_SafariZoneEntrance_Text_Received30SafariBalls_DE
+	.4byte Route121_SafariZoneEntrance_Text_ThatWillBe500Please_DE
+	.4byte Route121_SafariZoneEntrance_Text_TrainerTip_DE
+	.4byte Route121_SafariZoneEntrance_Text_WelcomeFirstTime_DE
+	.4byte Route121_SafariZoneEntrance_Text_WelcomeToSafariZone_DE
+	.4byte Route121_SafariZoneEntrance_Text_WouldYouLikeToPlay_DE
+	.4byte Route121_SafariZoneEntrance_Text_YouNeedPokeblockCase_DE
 	.4byte Route121_Text_AheadLoomsMtPyre_DE
 	.4byte Route121_Text_CaleDefeat_DE
 	.4byte Route121_Text_CaleIntro_DE
@@ -2949,6 +3292,15 @@ gTourmalineDialogueDe::
 	.4byte Route121_Text_WalterPostBattle_DE
 	.4byte Route121_Text_WalterPostRematch_DE
 	.4byte Route121_Text_WalterRegister_DE
+	.4byte Route123_BerryMastersHouse_Text_Ah_DE
+	.4byte Route123_BerryMastersHouse_Text_DoneForToday_DE
+	.4byte Route123_BerryMastersHouse_Text_GoodSayingTakeThis_DE
+	.4byte Route123_BerryMastersHouse_Text_HeardAGoodSayingLately_DE
+	.4byte Route123_BerryMastersHouse_Text_InspirationalTakeThis_DE
+	.4byte Route123_BerryMastersHouse_Text_JoyNeverGoesOutOfMyLife_DE
+	.4byte Route123_BerryMastersHouse_Text_VisitPrettyPetalFlowerShop_DE
+	.4byte Route123_BerryMastersHouse_Text_WhyBeStingyTakeAnother_DE
+	.4byte Route123_BerryMastersHouse_Text_YoureDeservingOfBerry_DE
 	.4byte Route123_Text_AlbertoDefeat_DE
 	.4byte Route123_Text_AlbertoIntro_DE
 	.4byte Route123_Text_AlbertoPostBattle_DE
@@ -3552,6 +3904,35 @@ gTourmalineDialogueDe::
 	.4byte SSTidal_Text_HopeYouEnjoyVoyage_DE
 	.4byte SSTidal_Text_MadeLandInLilycove_DE
 	.4byte SSTidal_Text_MadeLandInSlateport_DE
+	.4byte SafariZone_North_Text_Fisherman_DE
+	.4byte SafariZone_North_Text_Man_DE
+	.4byte SafariZone_Northeast_Text_Boy_DE
+	.4byte SafariZone_Northeast_Text_Girl_DE
+	.4byte SafariZone_Northeast_Text_Woman_DE
+	.4byte SafariZone_Northwest_Text_Man_DE
+	.4byte SafariZone_RestHouse_Text_FatMan_DE
+	.4byte SafariZone_RestHouse_Text_PsychicM_DE
+	.4byte SafariZone_RestHouse_Text_Youngster_DE
+	.4byte SafariZone_South_Text_AreaOffLimits1_DE
+	.4byte SafariZone_South_Text_Boy_DE
+	.4byte SafariZone_South_Text_EnjoyTheRestOfYourAdventure_DE
+	.4byte SafariZone_South_Text_ExitEarlyThankYouForPlaying_DE
+	.4byte SafariZone_South_Text_GoodLuck_DE
+	.4byte SafariZone_South_Text_Man_DE
+	.4byte SafariZone_South_Text_StillHaveTimeExit_DE
+	.4byte SafariZone_South_Text_Youngster_DE
+	.4byte SafariZone_Southeast_Text_ExpansionIsFinished_DE
+	.4byte SafariZone_Southeast_Text_FatMan_DE
+	.4byte SafariZone_Southeast_Text_LittleGirl_DE
+	.4byte SafariZone_Southeast_Text_RichBoy_DE
+	.4byte SafariZone_Southwest_Text_RestHouseSign_DE
+	.4byte SafariZone_Southwest_Text_Woman_DE
+	.4byte SafariZone_Text_OutOfBalls_DE
+	.4byte SafariZone_Text_PlacePokeblockOnFeeder_DE
+	.4byte SafariZone_Text_PokeblockStillHere_DE
+	.4byte SafariZone_Text_PokeblockWasPlaced_DE
+	.4byte SafariZone_Text_TimesUp_DE
+	.4byte SafariZone_Text_WouldYouLikeToExit_DE
 	.4byte SeafloorCavern_Entrance_Text_HearMagmaNearMossdeep_DE
 	.4byte SeafloorCavern_Entrance_Text_HearMagmaNearMossdeepShort_DE
 	.4byte SeafloorCavern_Room1_Text_Grunt1Defeat_DE
@@ -3604,6 +3985,66 @@ gTourmalineDialogueDe::
 	.4byte SecretBase_Text_SmallIndentInWall_DE
 	.4byte SecretBase_Text_TooManyBasesDeleteSome_DE
 	.4byte SecretBase_Text_ToyTV_DE
+	.4byte SecretBase_Text_Trainer0AcceptBattle_DE
+	.4byte SecretBase_Text_Trainer0DeclineBattle_DE
+	.4byte SecretBase_Text_Trainer0Defeated_DE
+	.4byte SecretBase_Text_Trainer0Intro_DE
+	.4byte SecretBase_Text_Trainer0PostBattle_DE
+	.4byte SecretBase_Text_Trainer0PreChampion_DE
+	.4byte SecretBase_Text_Trainer1AcceptBattle_DE
+	.4byte SecretBase_Text_Trainer1DeclineBattle_DE
+	.4byte SecretBase_Text_Trainer1Defeated_DE
+	.4byte SecretBase_Text_Trainer1Intro_DE
+	.4byte SecretBase_Text_Trainer1PostBattle_DE
+	.4byte SecretBase_Text_Trainer1PreChampion_DE
+	.4byte SecretBase_Text_Trainer2AcceptBattle_DE
+	.4byte SecretBase_Text_Trainer2DeclineBattle_DE
+	.4byte SecretBase_Text_Trainer2Defeated_DE
+	.4byte SecretBase_Text_Trainer2Intro_DE
+	.4byte SecretBase_Text_Trainer2PostBattle_DE
+	.4byte SecretBase_Text_Trainer2PreChampion_DE
+	.4byte SecretBase_Text_Trainer3AcceptBattle_DE
+	.4byte SecretBase_Text_Trainer3DeclineBattle_DE
+	.4byte SecretBase_Text_Trainer3Defeated_DE
+	.4byte SecretBase_Text_Trainer3Intro_DE
+	.4byte SecretBase_Text_Trainer3PostBattle_DE
+	.4byte SecretBase_Text_Trainer3PreChampion_DE
+	.4byte SecretBase_Text_Trainer4AcceptBattle_DE
+	.4byte SecretBase_Text_Trainer4DeclineBattle_DE
+	.4byte SecretBase_Text_Trainer4Defeated_DE
+	.4byte SecretBase_Text_Trainer4Intro_DE
+	.4byte SecretBase_Text_Trainer4PostBattle_DE
+	.4byte SecretBase_Text_Trainer4PreChampion_DE
+	.4byte SecretBase_Text_Trainer5AcceptBattle_DE
+	.4byte SecretBase_Text_Trainer5DeclineBattle_DE
+	.4byte SecretBase_Text_Trainer5Defeated_DE
+	.4byte SecretBase_Text_Trainer5Intro_DE
+	.4byte SecretBase_Text_Trainer5PostBattle_DE
+	.4byte SecretBase_Text_Trainer5PreChampion_DE
+	.4byte SecretBase_Text_Trainer6AcceptBattle_DE
+	.4byte SecretBase_Text_Trainer6DeclineBattle_DE
+	.4byte SecretBase_Text_Trainer6Defeated_DE
+	.4byte SecretBase_Text_Trainer6Intro_DE
+	.4byte SecretBase_Text_Trainer6PostBattle_DE
+	.4byte SecretBase_Text_Trainer6PreChampion_DE
+	.4byte SecretBase_Text_Trainer7AcceptBattle_DE
+	.4byte SecretBase_Text_Trainer7DeclineBattle_DE
+	.4byte SecretBase_Text_Trainer7Defeated_DE
+	.4byte SecretBase_Text_Trainer7Intro_DE
+	.4byte SecretBase_Text_Trainer7PostBattle_DE
+	.4byte SecretBase_Text_Trainer7PreChampion_DE
+	.4byte SecretBase_Text_Trainer8AcceptBattle_DE
+	.4byte SecretBase_Text_Trainer8DeclineBattle_DE
+	.4byte SecretBase_Text_Trainer8Defeated_DE
+	.4byte SecretBase_Text_Trainer8Intro_DE
+	.4byte SecretBase_Text_Trainer8PostBattle_DE
+	.4byte SecretBase_Text_Trainer8PreChampion_DE
+	.4byte SecretBase_Text_Trainer9AcceptBattle_DE
+	.4byte SecretBase_Text_Trainer9DeclineBattle_DE
+	.4byte SecretBase_Text_Trainer9Defeated_DE
+	.4byte SecretBase_Text_Trainer9Intro_DE
+	.4byte SecretBase_Text_Trainer9PostBattle_DE
+	.4byte SecretBase_Text_Trainer9PreChampion_DE
 	.4byte SecretBase_Text_TreeCanBeClimbed_DE
 	.4byte SecretBase_Text_TreeUseSecretPower_DE
 	.4byte SecretBase_Text_VineDroppedDown_DE
@@ -3969,6 +4410,7 @@ gTourmalineDialogueDe::
 	.4byte SootopolisCity_Text_FlyingMonStoppedRampage_DE
 	.4byte SootopolisCity_Text_GiantPokemonSuddenlyAppeared_DE
 	.4byte SootopolisCity_Text_GiganticPokemonFight_DE
+	.4byte SootopolisCity_Text_GiveYouThisBerryToo_DE
 	.4byte SootopolisCity_Text_GoRedAndBlueMon_DE
 	.4byte SootopolisCity_Text_GreenOneSettlesThings_DE
 	.4byte SootopolisCity_Text_GroudonPleaseStop_DE
@@ -3979,10 +4421,13 @@ gTourmalineDialogueDe::
 	.4byte SootopolisCity_Text_KnowWhatsNeededToHelpHim_DE
 	.4byte SootopolisCity_Text_KyogreCalmDown_DE
 	.4byte SootopolisCity_Text_LeadSuperiorTrainerToCave_DE
+	.4byte SootopolisCity_Text_LikeSeasonBornIn_DE
 	.4byte SootopolisCity_Text_MaxieArchieLeft_DE
+	.4byte SootopolisCity_Text_NameIsKiriHaveOneOfThese_DE
 	.4byte SootopolisCity_Text_NeverBeenToSkyPillar_DE
 	.4byte SootopolisCity_Text_NightSkyFavoriteScenery_DE
 	.4byte SootopolisCity_Text_NoOrdinaryTourist_DE
+	.4byte SootopolisCity_Text_OhDoesntMatter_DE
 	.4byte SootopolisCity_Text_PhysicallyFitLivingHere_DE
 	.4byte SootopolisCity_Text_PrettyMonCameFromSky_DE
 	.4byte SootopolisCity_Text_SawLegendWithOwnEyes_DE
@@ -3993,17 +4438,28 @@ gTourmalineDialogueDe::
 	.4byte SootopolisCity_Text_SootopolisWillBeWrecked_DE
 	.4byte SootopolisCity_Text_ThankYouForHelpAcceptThis_DE
 	.4byte SootopolisCity_Text_ThatWasWicked_DE
+	.4byte SootopolisCity_Text_ThenILoveAutumn_DE
 	.4byte SootopolisCity_Text_ThisIsWicked_DE
 	.4byte SootopolisCity_Text_TryingMeaninglessToPokemon_DE
 	.4byte SootopolisCity_Text_TwoPokemonArentAngry_DE
 	.4byte SootopolisCity_Text_WeatherWentWild_DE
 	.4byte SootopolisCity_Text_WhatIsThatGreenPokemon_DE
+	.4byte SootopolisCity_Text_WhatKindOfWishInYourName_DE
 	.4byte SootopolisCity_Text_WhereDidLegendariesGo_DE
 	.4byte SootopolisCity_Text_WonderWhatWorldIsLike_DE
 	.4byte SootopolisCity_Text_YouBroughtFlyingMon_DE
+	.4byte SouthernIsland_Exterior_Text_Sign_DE
+	.4byte SouthernIsland_Interior_Text_Sign_DE
+	.4byte Text_ATownMap_DE
+	.4byte Text_AdvertisingPoster_DE
+	.4byte Text_BeautifulSkyWindow_DE
+	.4byte Text_BlinkingLights_DE
 	.4byte Text_Blueprint_DE
+	.4byte Text_Blueprints_DE
 	.4byte Text_BookShelf_DE
+	.4byte Text_Bookshelf_DE
 	.4byte Text_BootUpPC_DE
+	.4byte Text_Burglary_DE
 	.4byte Text_CantCut_DE
 	.4byte Text_CantDive_DE
 	.4byte Text_CantRockClimb_DE
@@ -4011,28 +4467,64 @@ gTourmalineDialogueDe::
 	.4byte Text_CantStrength_DE
 	.4byte Text_CantSurface_DE
 	.4byte Text_CantWaterfall_DE
+	.4byte Text_ChangeYourProfile_DE
+	.4byte Text_Computer_DE
+	.4byte Text_Cup_DE
 	.4byte Text_CurrentTooFast_DE
+	.4byte Text_DecidedNotTo_DE
+	.4byte Text_DishesPlatesNeatlyLinedUp_DE
+	.4byte Text_DontBeLikeThat_DE
 	.4byte Text_DoubleEdgeDeclined_DE
 	.4byte Text_DoubleEdgeTaught_DE
 	.4byte Text_DoubleEdgeTeach_DE
 	.4byte Text_DoubleEdgeWhichMon_DE
+	.4byte Text_Dresser_DE
 	.4byte Text_EggHatchHuh_DE
 	.4byte Text_EmptyTrashCan_DE
+	.4byte Text_ExplainProfile_DE
 	.4byte Text_FailSweetScent_DE
+	.4byte Text_Food_DE
+	.4byte Text_HeardThatBefore_DE
+	.4byte Text_HiWeMeetAgain_DE
+	.4byte Text_IdLoveToHearYourProfile_DE
+	.4byte Text_ImpressiveMachine_DE
+	.4byte Text_Kitchen_DE
+	.4byte Text_LikeProfileWayItIs_DE
+	.4byte Text_LinkErrorPleaseReset_DE
 	.4byte Text_MonUsedDive_DE
 	.4byte Text_MonUsedFieldMove_DE
 	.4byte Text_MonUsedRockClimb_DE
 	.4byte Text_MonUsedStrength_DE
 	.4byte Text_MonUsedWaterfall_DE
+	.4byte Text_NeatlyLinedUpTools_DE
+	.4byte Text_Painting_DE
 	.4byte Text_PictureBookShelf_DE
+	.4byte Text_PlayerFacingTVScreen_DE
+	.4byte Text_PlayersMadeDifferentSelections_DE
+	.4byte Text_PokeMartShelf_DE
+	.4byte Text_PokecenterSign_DE
+	.4byte Text_PokemartSign_DE
 	.4byte Text_PokemonCenterBookShelf_DE
+	.4byte Text_PolishedWindow_DE
+	.4byte Text_PowerPlantMachine_DE
+	.4byte Text_ProfileSaysSomethingAboutYou_DE
 	.4byte Text_ShopShelf_DE
+	.4byte Text_Snacks_DE
+	.4byte Text_SomeoneIsNotReadyToLink_DE
 	.4byte Text_SprayWoreOff_DE
 	.4byte Text_SprayWoreOffAskUseAnother_DE
 	.4byte Text_SprayWoreOffAskUseX_DE
 	.4byte Text_SprayWoreOffUseX_DE
 	.4byte Text_StrengthActivated_DE
+	.4byte Text_TastyFood_DE
+	.4byte Text_Telephone_DE
+	.4byte Text_TellMeWhatsYourProfile_DE
+	.4byte Text_TellMoreNextTime_DE
+	.4byte Text_TerminateLinkConfirmation_DE
+	.4byte Text_TerminateLinkPleaseWait_DE
+	.4byte Text_TrashBin_DE
 	.4byte Text_Vase_DE
+	.4byte Text_VideoGame_DE
 	.4byte Text_VoiceRangOutDontRunAway_DE
 	.4byte Text_WantToCut_DE
 	.4byte Text_WantToDive_DE
@@ -4041,7 +4533,11 @@ gTourmalineDialogueDe::
 	.4byte Text_WantToStrength_DE
 	.4byte Text_WantToSurface_DE
 	.4byte Text_WantToWaterfall_DE
+	.4byte Text_WeHopeToSeeYouAgain_DE
+	.4byte Text_WhatAreYouLikeNow_DE
+	.4byte Text_WhatsYourProfile_DE
 	.4byte Text_WouldYouLikeToMixRecords_DE
+	.4byte TradeCenter_Text_TakeSeatStartTrade_DE
 	.4byte Underwater_SeafloorCavern_Text_SubExplorer1_DE
 	.4byte VSSeeker_Text_BatteryNotChargedNeedXSteps_DE
 	.4byte VSSeeker_Text_NoTrainersWithinRange_DE
@@ -4189,6 +4685,42 @@ gTourmalineDialogueDe::
 	.4byte VictoryRoad_B2F_Text_VitoDefeat_DE
 	.4byte VictoryRoad_B2F_Text_VitoIntro_DE
 	.4byte VictoryRoad_B2F_Text_VitoPostBattle_DE
+	.4byte gBirchDexRatingText_AreYouCurious_DE
+	.4byte gBirchDexRatingText_Cancel_DE
+	.4byte gBirchDexRatingText_DexCompleted_DE
+	.4byte gBirchDexRatingText_LessThan10_DE
+	.4byte gBirchDexRatingText_LessThan100_DE
+	.4byte gBirchDexRatingText_LessThan110_DE
+	.4byte gBirchDexRatingText_LessThan120_DE
+	.4byte gBirchDexRatingText_LessThan130_DE
+	.4byte gBirchDexRatingText_LessThan140_DE
+	.4byte gBirchDexRatingText_LessThan150_DE
+	.4byte gBirchDexRatingText_LessThan160_DE
+	.4byte gBirchDexRatingText_LessThan170_DE
+	.4byte gBirchDexRatingText_LessThan180_DE
+	.4byte gBirchDexRatingText_LessThan190_DE
+	.4byte gBirchDexRatingText_LessThan20_DE
+	.4byte gBirchDexRatingText_LessThan200_DE
+	.4byte gBirchDexRatingText_LessThan30_DE
+	.4byte gBirchDexRatingText_LessThan40_DE
+	.4byte gBirchDexRatingText_LessThan50_DE
+	.4byte gBirchDexRatingText_LessThan60_DE
+	.4byte gBirchDexRatingText_LessThan70_DE
+	.4byte gBirchDexRatingText_LessThan80_DE
+	.4byte gBirchDexRatingText_LessThan90_DE
+	.4byte gBirchDexRatingText_OnANationwideBasis_DE
+	.4byte gBirchDexRatingText_SoYouveSeenAndCaught_DE
+	.4byte gPokeNewsTextBlendMaster_Ending_DE
+	.4byte gPokeNewsTextBlendMaster_Ongoing_DE
+	.4byte gPokeNewsTextBlendMaster_Upcoming_DE
+	.4byte gPokeNewsTextGameCorner_Ending_DE
+	.4byte gPokeNewsTextGameCorner_Ongoing_DE
+	.4byte gPokeNewsTextGameCorner_Upcoming_DE
+	.4byte gPokeNewsTextLilycove_Ongoing_DE
+	.4byte gPokeNewsTextLilycove_Upcoming_DE
+	.4byte gPokeNewsTextSlateport_Ending_DE
+	.4byte gPokeNewsTextSlateport_Ongoing_DE
+	.4byte gPokeNewsTextSlateport_Upcoming_DE
 	.4byte gText_AbnormalWeatherEnded_Rain_DE
 	.4byte gText_AbnormalWeatherEnded_Sun_DE
 	.4byte gText_AccessedBillsPC_DE
@@ -4196,8 +4728,11 @@ gTourmalineDialogueDe::
 	.4byte gText_AccessedPlayersPC_DE
 	.4byte gText_AccessedSomeonesPC_DE
 	.4byte gText_AlreadySavedFile_DE
+	.4byte gText_AwaitingLinkup_DE
 	.4byte gText_CoinCaseIsFull_DE
+	.4byte gText_ConfirmLinkWhenPlayersReady_DE
 	.4byte gText_ConfirmSave_DE
+	.4byte gText_ConfirmStartLinkWithXPlayers_DE
 	.4byte gText_DifferentSaveFile_DE
 	.4byte gText_FollowerLostInThought_DE
 	.4byte gText_FollowerLovesYou_DE
@@ -4241,9 +4776,17 @@ gTourmalineDialogueDe::
 	.4byte gText_YouWantTheUsual_DE
 	.4byte sText_FullParty_DE
 	.4byte sText_LostSignal_DE
+	.4byte sText_MysteryGiftAlteringCave_DE
+	.4byte sText_MysteryGiftBattleCountCard_DE
+	.4byte sText_MysteryGiftBattleCountCard_WonPrize_DE
 	.4byte sText_MysteryGiftEgg_DE
+	.4byte sText_MysteryGiftOldSeaMapBagFull_DE
+	.4byte sText_MysteryGiftOldSeaMapForYou_DE
+	.4byte sText_MysteryGiftOldSeaMapThankYou_DE
+	.4byte sText_MysteryGiftStampCard_DE
 	.4byte sText_MysteryGiftVisitingTrainerArrived_DE
 	.4byte sText_MysteryGiftVisitingTrainerInstructions_DE
+	.4byte sText_MysticTicketForYou_DE
 	.4byte sText_NotFoundNearby_DE
 	.4byte sText_PokemonGotAway_DE
 	.4byte sText_TooDark_DE
@@ -4709,6 +5252,318 @@ AquaHideout_B2F_Text_OurBossGotThroughHisPreparations_DE:
 	.string "unser BOSS seine Vorbereitungen\l"
 	.string "abgeschlossen!$"
 
+BattleColosseum_2P_Text_TakePlaceStartBattle_DE:
+	.string "Bitte nimm deinen Platz ein und beginne\n"
+	.string "den Kampf.$"
+
+BerryBlender_Text_AllPlayersArrived_DE:
+	.string "{STR_VAR_1}, {STR_VAR_2} und\n"
+	.string "{STR_VAR_3} sind da.$"
+
+BerryBlender_Text_BlendMasterExplainBerryBlending_DE:
+	.string "Hmmm!\p"
+	.string "Ach, das ist doch ganz einfach!\p"
+	.string "Wenn der Pfeil des MIXERS deine\n"
+	.string "Markierung erreicht, drückst du einfach\l"
+	.string "den A-Knopf.\p"
+	.string "Mehr musst du nicht tun.\p"
+	.string "Wenn du siehst, wie präzise ich den\n"
+	.string "A-Knopf drücke, wirst du es verstehen.$"
+
+BerryBlender_Text_BlendMasterKnowHowToMakePokeblocks_DE:
+	.string "Natürlich! Natürlich!\p"
+	.string "Übrigens… Du weißt doch, wie man aus\n"
+	.string "BEEREN {POKEBLOCK} mixt?$"
+
+BerryBlender_Text_BlendMasterLetsBerryBlender_DE:
+	.string "Gut!\p"
+	.string "Dann fangen wir an!\p"
+	.string "Alle zusammen mit dem MIXMEISTER, auf\n"
+	.string "zum BEERENMIXER!$"
+
+BerryBlender_Text_BlendMasterNoBerries_DE:
+	.string "Hmmm!\p"
+	.string "Du hast keine einzige BEERE!\p"
+	.string "Ich bin den ganzen Tag hier! Komm\n"
+	.string "schnell mit ein paar BEEREN zurück!$"
+
+BerryBlender_Text_BlendMasterNoPokeblockCase_DE:
+	.string "Hmmm!\p"
+	.string "Du scheinst keine POKéRIEGELBOX zu\n"
+	.string "haben!\p"
+	.string "Ich bin den ganzen Tag hier! Besorg dir\n"
+	.string "die POKéRIEGELBOX und komm schnell\l"
+	.string "zurück!$"
+
+BerryBlender_Text_BlendMasterPokeblockCaseFull_DE:
+	.string "Hmmm!\p"
+	.string "Deine POKéRIEGELBOX scheint voll zu\n"
+	.string "sein!\p"
+	.string "Ich bin den ganzen Tag hier! Benutze\n"
+	.string "ein paar {POKEBLOCK} und komm schnell zurück!$"
+
+BerryBlender_Text_BlendWithTheBlendMaster_DE:
+	.string "MIXMEISTER: So ist es! Der MIXMEISTER\n"
+	.string "bin ich!\p"
+	.string "Mix mit mir, und du wirst Zeuge meiner\n"
+	.string "Meisterschaft im Mixen!$"
+
+BerryBlender_Text_CanHaveOneOfMyBerries_DE:
+	.string "Na, das geht ja gar nicht, oder?\p"
+	.string "Wenn dir Reste nichts ausmachen,\n"
+	.string "bekommst du eine meiner BEEREN.\p"
+	.string "Dann können wir mit dem BEERENMIXER\n"
+	.string "zusammen {POKEBLOCK} herstellen.$"
+
+BerryBlender_Text_DontHaveAnyBerries_DE:
+	.string "Oh? Du hast keine BEEREN?\p"
+	.string "Ohne BEEREN kannst du keine {POKEBLOCK}\n"
+	.string "herstellen.$"
+
+BerryBlender_Text_DontHaveAnyBerries2_DE:
+	.string "Oh, Moment mal… Du hast ja keine BEEREN.\p"
+	.string "Ohne BEEREN kannst du keine {POKEBLOCK}\n"
+	.string "herstellen…\p"
+	.string "Wir sind immer hier, wenn du BEEREN zum\n"
+	.string "Mixen hast.$"
+
+BerryBlender_Text_DontHaveAnyBerries3_DE:
+	.string "Du hast keine BEEREN, oder?\p"
+	.string "Ohne BEEREN kannst du keine {POKEBLOCK}\n"
+	.string "herstellen.\p"
+	.string "Wir machen hier immer {POKEBLOCK}, also lass uns\n"
+	.string "zusammen welche machen, wenn du ein,\l"
+	.string "zwei BEEREN hast.$"
+
+BerryBlender_Text_DontHaveAnyBerriesHaveOne_DE:
+	.string "Oh? Du hast keine BEEREN?\p"
+	.string "Na, das geht ja gar nicht, oder?\p"
+	.string "Wenn dir Reste nichts ausmachen,\n"
+	.string "bekommst du eine meiner BEEREN.$"
+
+BerryBlender_Text_DontHaveAnyBerriesNoneToSpare_DE:
+	.string "Oh? Du hast keine BEEREN?\p"
+	.string "Wenn ich welche übrig hätte, würde ich\n"
+	.string "dir gern eine geben…\p"
+	.string "Aber heute habe ich keine übrig. Tut mir\n"
+	.string "leid.$"
+
+BerryBlender_Text_DontHaveAnyBerriesToSpare_DE:
+	.string "Wenn ich BEEREN übrig hätte, würde ich\n"
+	.string "dir gern eine geben…\p"
+	.string "Aber heute habe ich keine übrig. Dann\n"
+	.string "eben ein andermal.$"
+
+BerryBlender_Text_DontHavePokeblockCase_DE:
+	.string "Aber du hast keine POKéRIEGELBOX.\p"
+	.string "Besorg dir eine POKéRIEGELBOX und komm\n"
+	.string "dann zu mir.$"
+
+BerryBlender_Text_DontHavePokeblockCase2_DE:
+	.string "Oh, Moment mal… Du hast keine\n"
+	.string "POKéRIEGELBOX.\p"
+	.string "Besorg dir eine POKéRIEGELBOX und komm\n"
+	.string "dann wieder.$"
+
+BerryBlender_Text_DontHavePokeblockCase3_DE:
+	.string "Du scheinst noch keine POKéRIEGELBOX\n"
+	.string "zu haben.\p"
+	.string "Besorg dir eine POKéRIEGELBOX, bevor\n"
+	.string "du wiederkommst.$"
+
+BerryBlender_Text_DontHavePokeblockCaseLink_DE:
+	.string "Du hast keine POKéRIEGELBOX. Der\n"
+	.string "BEERENMIXER kann nicht benutzt\l"
+	.string "werden.$"
+
+BerryBlender_Text_Excellent_DE:
+	.string "Ausgezeichnet!$"
+
+BerryBlender_Text_ExplainBerryBlending_DE:
+	.string "Okay, dann eine kleine Erklärung.\p"
+	.string "Keine Sorge, es ist ganz einfach.\p"
+	.string "Wenn der Pfeil des MIXERS deine\n"
+	.string "Markierung erreicht, drückst du einfach\l"
+	.string "den A-Knopf.\p"
+	.string "Mehr musst du nicht tun. Wenn du es\n"
+	.string "probierst, merkst du, wie leicht es ist.$"
+
+BerryBlender_Text_ExplainBerryBlending2_DE:
+	.string "Okay! Ich erkläre es dir!\p"
+	.string "Wenn der Pfeil des sich drehenden\n"
+	.string "MIXERS deine Markierung erreicht,\l"
+	.string "drückst du einfach den A-Knopf.\p"
+	.string "Mehr braucht es nicht. Ziemlich leicht,\n"
+	.string "oder?$"
+
+BerryBlender_Text_ExplainBerryBlending3_DE:
+	.string "Oje!\p"
+	.string "Dann erkläre ich es dir ganz in Ruhe.\p"
+	.string "Wenn sich der Pfeil des MIXERS zu\n"
+	.string "deiner Markierung dreht, drückst du den\l"
+	.string "A-Knopf.\p"
+	.string "Mehr braucht es nicht. Ist doch\n"
+	.string "einfach, oder?$"
+
+BerryBlender_Text_KnowHowToMakePokeblocks_DE:
+	.string "Weißt du, wie man {POKEBLOCK} herstellt?$"
+
+BerryBlender_Text_KnowHowToMakePokeblocks2_DE:
+	.string "Du weißt doch bestimmt, wie man {POKEBLOCK} mixt,\n"
+	.string "oder?$"
+
+BerryBlender_Text_KnowHowToMakePokeblocks3_DE:
+	.string "Natürlich weißt du, wie man {POKEBLOCK} herstellt,\n"
+	.string "oder?$"
+
+BerryBlender_Text_LeftUsInShock_DE:
+	.string "Oje, oje…\p"
+	.string "Du hast uns ganz schön schockiert!$"
+
+BerryBlender_Text_LetsBerryBlender_DE:
+	.string "Dann lass uns anfangen!\p"
+	.string "Auf zum BEERENMIXER!$"
+
+BerryBlender_Text_LetsBerryBlender3_DE:
+	.string "Okay, Schätzchen! Fangen wir an!\p"
+	.string "Auf zum BEERENMIXER!$"
+
+BerryBlender_Text_LetsGetBlendingAlready_DE:
+	.string "Jetzt lass uns endlich mixen!$"
+
+BerryBlender_Text_LookGoodAtBlendingJoinUs_DE:
+	.string "Oje! Du siehst aus, als könntest du gut\n"
+	.string "mixen. Möchtest du mitmachen?$"
+
+BerryBlender_Text_LoveMakingPokeblocks_DE:
+	.string "Ich liebe es, {POKEBLOCK} herzustellen.\p"
+	.string "Ich habe immer ein paar BEEREN dabei.$"
+
+BerryBlender_Text_MadeAmazingPokeblocksWithMaster_DE:
+	.string "Als ich mit dem MEISTER gemixt habe,\n"
+	.string "haben wir tolle {POKEBLOCK} hergestellt!$"
+
+BerryBlender_Text_MadeOldTimerSad_DE:
+	.string "Oh… Jetzt hast du diesen alten Hasen\n"
+	.string "traurig gemacht…$"
+
+BerryBlender_Text_MakeDeliciousPokeblocks_DE:
+	.string "Ich mache leckere {POKEBLOCK} und mache meine\n"
+	.string "POKéMON damit noch niedlicher.$"
+
+BerryBlender_Text_MakePokeblocksUsingBerryBlender_DE:
+	.string "Wenn du willst, können wir mit dem\n"
+	.string "BEERENMIXER zusammen {POKEBLOCK} herstellen.$"
+
+BerryBlender_Text_MakePokeblocksWithOurGroup_DE:
+	.string "Oh, hallo! Wolltest du mit unserer\n"
+	.string "kleinen Gruppe {POKEBLOCK} herstellen?$"
+
+BerryBlender_Text_MasterWorksOnSkillsInMountains_DE:
+	.string "Der MIXMEISTER soll tief in den Bergen\n"
+	.string "an seinem Können feilen.\p"
+	.string "Manchmal kommt er nach SEEGRASULB\n"
+	.string "CITY und mixt den ganzen Tag BEEREN.$"
+
+BerryBlender_Text_NoBerriesLink_DE:
+	.string "Du hast keine BEEREN. Der BEERENMIXER\n"
+	.string "kann nicht benutzt werden.$"
+
+BerryBlender_Text_OhDear_DE:
+	.string "Oje!$"
+
+BerryBlender_Text_Okay_DE:
+	.string "Okay!$"
+
+BerryBlender_Text_Player1And2Arrived_DE:
+	.string "{STR_VAR_1} und {STR_VAR_2} sind da.$"
+
+BerryBlender_Text_Player1Arrived_DE:
+	.string "{STR_VAR_1} ist da.$"
+
+BerryBlender_Text_PokeblockCaseIsFull_DE:
+	.string "Aber deine POKéRIEGELBOX ist voll.\p"
+	.string "Benutze erst ein paar {POKEBLOCK}, bevor du\n"
+	.string "wiederkommst.$"
+
+BerryBlender_Text_PokeblockCaseIsFull2_DE:
+	.string "Oh, Moment mal… Deine POKéRIEGELBOX\n"
+	.string "ist voll.\p"
+	.string "Benutze ein paar {POKEBLOCK} und komm dann wieder.$"
+
+BerryBlender_Text_PokeblockCaseIsFull3_DE:
+	.string "Deine POKéRIEGELBOX scheint voll zu\n"
+	.string "sein.\p"
+	.string "Benutze ein paar {POKEBLOCK} und komm dann wieder.$"
+
+BerryBlender_Text_PokeblockCaseIsFullLink_DE:
+	.string "Deine POKéRIEGELBOX ist voll. Der\n"
+	.string "BEERENMIXER kann nicht benutzt\l"
+	.string "werden.$"
+
+BerryBlender_Text_QualitiesOfBlendMaster_DE:
+	.string "Augen, die dem Pfeil mit\n"
+	.string "maschinenhafter Genauigkeit folgen…\p"
+	.string "Eine Hand, die den A-Knopf mit\n"
+	.string "uhrwerkhafter Präzision drückt…\p"
+	.string "Diese Eigenschaften machen den\n"
+	.string "MIXMEISTER wahrhaft groß.$"
+
+BerryBlender_Text_SaveGameBeforeBerryBlenderLink_DE:
+	.string "Mit deinen Freunden werden im\n"
+	.string "BEERENMIXER aus BEEREN {POKEBLOCK} hergestellt.\p"
+	.string "Ist es okay, das Spiel vor der\n"
+	.string "Verbindung mit deinen Freunden zu\l"
+	.string "speichern?$"
+
+BerryBlender_Text_SearchingForFriends_DE:
+	.string "Suche nach deinen Freunden… … …\n"
+	.string "B-Knopf: Abbrechen$"
+
+BerryBlender_Text_SeeMyMasteryInAction_DE:
+	.string "MIXMEISTER: Hmmm! Du möchtest also\n"
+	.string "meine Meisterschaft in Aktion sehen?$"
+
+BerryBlender_Text_SetNewBlenderRecord_DE:
+	.string "Okay! Heute stelle ich einen neuen\n"
+	.string "MIXER-Geschwindigkeitsrekord auf!$"
+
+BerryBlender_Text_ThatsTooBad_DE:
+	.string "Schade…\p"
+	.string "Aber wir sind immer hier, wenn du Lust\n"
+	.string "aufs Mixen bekommst!$"
+
+BerryBlender_Text_TooBusyNowIsee_DE:
+	.string "Hmmm!\p"
+	.string "Du hast also gerade zu viel zu tun!\p"
+	.string "Aber keine Sorge! Ich bin den ganzen\n"
+	.string "Tag hier! Beeil dich mit deiner\l"
+	.string "Besorgung!$"
+
+BerryBlender_Text_UseItToMakePokeblocksTogether_DE:
+	.string "Damit stellen wir mit dem BEERENMIXER\n"
+	.string "zusammen {POKEBLOCK} her.$"
+
+BerryBlender_Text_WantToBlendPokeblocksWithUs_DE:
+	.string "Hallo! Wolltest du mit uns {POKEBLOCK} mixen?$"
+
+BerryBlender_Text_WantToMakePokeblocks_DE:
+	.string "Oh? Wolltest du mit diesem alten Hasen {POKEBLOCK}\n"
+	.string "herstellen?$"
+
+BerryBlender_Text_WhatAnExpert_DE:
+	.string "Was für ein Experte!$"
+
+BerryBlender_Text_WhatKindOfPokeblockWillIGet_DE:
+	.string "Was für einen {POKEBLOCK} ich wohl bekomme? Wie\n"
+	.string "aufregend!$"
+
+BerryBlender_Text_WhoaAwesome_DE:
+	.string "Wow! Super!$"
+
+BerryBlender_Text_WickedlyFast_DE:
+	.string "Wahnsinnig schnell!$"
+
 BerryTree_Text_APokemonAppeared_DE:
 	.string "Ein POKéMON ist aufgetaucht!$"
 
@@ -4799,6 +5654,342 @@ BerryTree_Text_WeedIsGrowing_DE:
 	.string "Hier wächst Unkraut. Möchtest du es\n"
 	.string "ausreißen?$"
 
+BirthIsland_Harbor_Text_SailorReturn_DE:
+	.string "Was für eine seltsam geformte Insel,\n"
+	.string "was? Möchtest du nach SEEGRASULB CITY\l"
+	.string "zurück?$"
+
+CableClub_Text_AccessRecordCorner_DE:
+	.string "Möchtest du die REKORDECKE nutzen?$"
+
+CableClub_Text_AdapterNotConnected_DE:
+	.string "Der Wireless-Adapter ist nicht richtig\n"
+	.string "angeschlossen.$"
+
+CableClub_Text_AskAboutLinking_DE:
+	.string "Hallo, {PLAYER}!\p"
+	.string "Ich bin es, TEALA, die Betreuerin im 1.\n"
+	.string "Stock des POKéMON-CENTERS.\p"
+	.string "Möchtest du mich etwas zum Verbinden\n"
+	.string "fragen?$"
+
+CableClub_Text_BattleUsingLinkCable_DE:
+	.string "Kämpfe per GBA-Game-Link-Kabel gegen\n"
+	.string "einen anderen TRAINER.$"
+
+CableClub_Text_CanMakeBerryPowder_DE:
+	.string "Zwei bis fünf TRAINER können zusammen\n"
+	.string "BEERENPULVER herstellen.$"
+
+CableClub_Text_CanMixRecords_DE:
+	.string "Die Rekorde von zwei bis vier Spielern\n"
+	.string "können gemischt werden.$"
+
+CableClub_Text_CancelSelectedItem_DE:
+	.string "Bricht den gewählten MENÜ-Punkt ab.$"
+
+CableClub_Text_CantDoubleBattleWithXPlayers_DE:
+	.string "Der DOPPELKAMPF-Modus kann nicht mit\n"
+	.string "{STR_VAR_1} Spielern gespielt werden.$"
+
+CableClub_Text_CantMixWithJapaneseGame_DE:
+	.string "Entschuldigung, ein\n"
+	.string "Übertragungsfehler.\p"
+	.string "Rekorde können nicht mit japanischen\n"
+	.string "Rubin- oder Saphir-Spielen gemischt\l"
+	.string "werden.\p"
+	.string "Außerdem kann man nicht gleichzeitig\n"
+	.string "mit japanischem Smaragd und\l"
+	.string "ausländischem Rubin oder Saphir\l"
+	.string "mischen.$"
+
+CableClub_Text_CantSingleBattleWithXPlayers_DE:
+	.string "Der EINZELKAMPF-Modus kann nicht mit\n"
+	.string "{STR_VAR_1} Spielern gespielt werden.$"
+
+CableClub_Text_CantTradeEnigmaBerry_DE:
+	.string "Ein POKéMON, das die {STR_VAR_1}-BEERE\n"
+	.string "trägt, kann nicht getauscht werden.$"
+
+CableClub_Text_ChooseGroupLeaderOfFour_DE:
+	.string "Entscheidet bitte, wer von euch vieren\n"
+	.string "GRUPPENLEITER wird.\p"
+	.string "Die anderen Spieler wählen dann\n"
+	.string "“GRUPPE BEITRETEN”.$"
+
+CableClub_Text_ChooseGroupLeaderOfTwo_DE:
+	.string "Entscheidet bitte, wer von euch beiden\n"
+	.string "LEITER wird.\p"
+	.string "Der andere Spieler wählt dann “GRUPPE\n"
+	.string "BEITRETEN”.$"
+
+CableClub_Text_CloseThisMenu_DE:
+	.string "Dieses Menü schließen.$"
+
+CableClub_Text_DirectYouToYourRoom_DE:
+	.string "Ich bringe dich jetzt zu deinem Raum.$"
+
+CableClub_Text_EnjoyUnionRoom_DE:
+	.string "Ich wünsche dir viel Spaß im\n"
+	.string "UNION-RAUM.$"
+
+CableClub_Text_ExplainBattleModes_DE:
+	.string "Es gibt drei Kampfmodi.\p"
+	.string "EINZELKAMPF ist für zwei TRAINER mit je\n"
+	.string "einem oder mehr POKéMON.\p"
+	.string "Jeder TRAINER hat jeweils ein POKéMON\n"
+	.string "im Kampf.\p"
+	.string "DOPPELKAMPF ist für zwei TRAINER mit je\n"
+	.string "zwei oder mehr POKéMON.\p"
+	.string "Jeder TRAINER schickt jeweils zwei\n"
+	.string "POKéMON in den Kampf.\p"
+	.string "MULTIKAMPF ist für vier TRAINER mit je\n"
+	.string "einem oder mehr POKéMON.\p"
+	.string "Jeder TRAINER hat jeweils ein POKéMON\n"
+	.string "im Kampf.$"
+
+CableClub_Text_ExplainWirelessClub_DE:
+	.string "Ich erkläre dir, wie der\n"
+	.string "POKéMON-WIRELESS-KLUB funktioniert.\p"
+	.string "Hier im obersten Stock gibt es zwei\n"
+	.string "Räume.\p"
+	.string "Zuerst der Raum links. Das ist der\n"
+	.string "UNION-RAUM.\p"
+	.string "Dort kannst du dich mit TRAINERN in\n"
+	.string "deiner Nähe verbinden, die den\l"
+	.string "UNION-RAUM ebenfalls betreten haben.\p"
+	.string "Mit ihnen kannst du zum Beispiel\n"
+	.string "chatten, kämpfen und tauschen.\p"
+	.string "Zweitens der Raum rechts, die\n"
+	.string "DIREKTECKE.\p"
+	.string "In diesem Raum kannst du mit deinen\n"
+	.string "Freunden POKéMON tauschen oder\l"
+	.string "kämpfen.\p"
+	.string "Manchmal findest du deine Freunde im\n"
+	.string "UNION-RAUM oder in der DIREKTECKE\l"
+	.string "nicht.\p"
+	.string "Dann geh bitte näher zu deinen\n"
+	.string "Freunden.\p"
+	.string "Wenn der Wireless-Adapter nicht\n"
+	.string "angeschlossen ist, kannst du dich auch\l"
+	.string "per GBA-Game-Link-Kabel verbinden.\p"
+	.string "Dann musst du in die DIREKTECKE gehen.\p"
+	.string "Viel Spaß mit dem\n"
+	.string "Wireless-Kommunikationssystem.$"
+
+CableClub_Text_ExplainWirelessClubFirstTime_DE:
+	.string "Im obersten Stock gibt es zwei Räume.\p"
+	.string "Zuerst der Raum links. Das ist der\n"
+	.string "UNION-RAUM.\p"
+	.string "Dort kannst du dich mit TRAINERN in\n"
+	.string "deiner Nähe verbinden, die den\l"
+	.string "UNION-RAUM ebenfalls betreten haben.\p"
+	.string "Mit ihnen kannst du zum Beispiel\n"
+	.string "chatten, kämpfen und tauschen.\p"
+	.string "Zweitens der Raum rechts, die\n"
+	.string "DIREKTECKE.\p"
+	.string "In diesem Raum kannst du mit deinen\n"
+	.string "Freunden POKéMON tauschen oder\l"
+	.string "kämpfen.\p"
+	.string "Wenn der Wireless-Adapter nicht\n"
+	.string "angeschlossen ist, kannst du dich auch\l"
+	.string "per GBA-Game-Link-Kabel verbinden.\p"
+	.string "Dann musst du in die DIREKTECKE gehen.\p"
+	.string "Viel Spaß mit dem\n"
+	.string "Wireless-Kommunikationssystem.$"
+
+CableClub_Text_FirstTimeRightThisWay_DE:
+	.string "Hallo! Ich heiße TEALA.\p"
+	.string "Du bist bestimmt zum ersten Mal hier\n"
+	.string "oben.\p"
+	.string "Ich zeige dir, wie das\n"
+	.string "Wireless-Kommunikationssystem\l"
+	.string "funktioniert.\p"
+	.string "Zuerst zeige ich dir diese Etage\n"
+	.string "unseres POKéMON-CENTERS.\p"
+	.string "Hier entlang, bitte.$"
+
+CableClub_Text_GotToLookAtColoredTrainerCard_DE:
+	.string "Treffer! Du darfst dir den TRAINERPASS\n"
+	.string "von {STR_VAR_1} ansehen!\p"
+	.string "Es ist ein {STR_VAR_2} Pass!$"
+
+CableClub_Text_GotToLookAtTrainerCard_DE:
+	.string "Treffer! Du darfst dir den TRAINERPASS\n"
+	.string "von {STR_VAR_1} ansehen!$"
+
+CableClub_Text_GuideToVariousServices_DE:
+	.string "Ein Überblick über die Dienste des\n"
+	.string "WIRELESS-KLUBS.$"
+
+CableClub_Text_Hello_DE:
+	.string "Hallo!$"
+
+CableClub_Text_HopeToSeeYouAgain_DE:
+	.string "Hoffentlich sehen wir uns wieder!$"
+
+CableClub_Text_HopeYouEnjoyWirelessSystem_DE:
+	.string "Viel Spaß mit dem\n"
+	.string "Wireless-Kommunikationssystem.$"
+
+CableClub_Text_IncorrectNumberOfParticipants_DE:
+	.string "Die Zahl der Teilnehmer stimmt nicht.$"
+
+CableClub_Text_NeedBerryForBerryCrush_DE:
+	.string "Für den BEERENQUETSCHER-Dienst\n"
+	.string "brauchst du mindestens eine BEERE.$"
+
+CableClub_Text_NeedFourPlayers_DE:
+	.string "Für diesen Kampfmodus braucht man vier\n"
+	.string "Spieler.$"
+
+CableClub_Text_NeedTwoMonsForDoubleBattle_DE:
+	.string "Für einen DOPPELKAMPF brauchst du\n"
+	.string "mindestens zwei POKéMON.$"
+
+CableClub_Text_NeedTwoMonsForUnionRoom_DE:
+	.string "Um den UNION-RAUM zu betreten,\n"
+	.string "brauchst du mindestens zwei POKéMON.$"
+
+CableClub_Text_NeedTwoMonsToTrade_DE:
+	.string "Zum Tauschen musst du mindestens zwei\n"
+	.string "POKéMON dabeihaben.$"
+
+CableClub_Text_NoEnigmaBerryInUnionRoom_DE:
+	.string "POKéMON, die die {STR_VAR_1}-BEERE\n"
+	.string "tragen, dürfen den UNION-RAUM nicht\l"
+	.string "betreten.$"
+
+CableClub_Text_NotSetUpForFarAwayRegion_DE:
+	.string "Es tut mir furchtbar leid.\p"
+	.string "Wir sind noch nicht darauf\n"
+	.string "eingerichtet, mit TRAINERN aus fernen\l"
+	.string "Regionen zu tauschen…$"
+
+CableClub_Text_OhExcuseMe_DE:
+	.string "Oh… Entschuldigung!$"
+
+CableClub_Text_OkayToSaveProgress_DE:
+	.string "Vor der Verbindung muss dein\n"
+	.string "Fortschritt gespeichert werden. Ist\l"
+	.string "das okay?$"
+
+CableClub_Text_OtherTrainerNotReady_DE:
+	.string "Der andere TRAINER ist noch nicht\n"
+	.string "bereit.$"
+
+CableClub_Text_ParticipantsStepUpToCounter_DE:
+	.string "Die Teilnehmer werden gebeten, an die\n"
+	.string "Anmeldung zu treten.$"
+
+CableClub_Text_PlayWhichBattleMode_DE:
+	.string "Welchen Kampfmodus möchtest du\n"
+	.string "spielen?$"
+
+CableClub_Text_PlayerIsWaiting_DE:
+	.string "{STR_VAR_1} scheint gerade zu spielen.\n"
+	.string "Viel Erfolg!$"
+
+CableClub_Text_PleaseConfirmNumberAndRestart_DE:
+	.string "Bitte prüft die Spielerzahl und fangt\n"
+	.string "noch einmal an.$"
+
+CableClub_Text_PleaseEnter_DE:
+	.string "Bitte tritt ein.$"
+
+CableClub_Text_PleaseVisitAgain_DE:
+	.string "Bitte besuch uns wieder.$"
+
+CableClub_Text_PleaseWait_DE:
+	.string "Bitte warten.$"
+
+CableClub_Text_RecordCornerUsingLinkCable_DE:
+	.string "Nutze die REKORDECKE per\n"
+	.string "GBA-Game-Link-Kabel mit anderen.$"
+
+CableClub_Text_ReturnsToPreviousStep_DE:
+	.string "Zurück zum vorherigen Schritt.$"
+
+CableClub_Text_TooBusyToNotice_DE:
+	.string "Dieser TRAINER ist zu beschäftigt, um\n"
+	.string "dich zu bemerken…$"
+
+CableClub_Text_TradePokemon_DE:
+	.string "Möchtest du POKéMON tauschen?$"
+
+CableClub_Text_TradeUsingLinkCable_DE:
+	.string "Tausche POKéMON per\n"
+	.string "GBA-Game-Link-Kabel mit einem anderen\l"
+	.string "Spieler.$"
+
+CableClub_Text_TrainerCardDataOverwritten_DE:
+	.string "Die Daten des TRAINERPASSES werden\n"
+	.string "überschrieben.$"
+
+CableClub_Text_UnionRoomAdapterNotConnected_DE:
+	.string "Dies ist der UNION-RAUM des\n"
+	.string "POKéMON-WIRELESS-KLUBS.\p"
+	.string "Leider ist dein Wireless-Adapter nicht\n"
+	.string "richtig angeschlossen.\p"
+	.string "Bitte komm wieder.$"
+
+CableClub_Text_UnionRoomInfo_DE:
+	.string "Die TRAINER im UNION-RAUM sind Spieler\n"
+	.string "in deiner Nähe, die den RAUM ebenfalls\l"
+	.string "betreten haben.\p"
+	.string "Hier kannst du alles Mögliche tun, zum\n"
+	.string "Beispiel Grüße austauschen.\p"
+	.string "Du kannst zwei POKéMON bis Lv. 30 für\n"
+	.string "einen Kampf eins gegen eins anmelden.\p"
+	.string "Du kannst mit zwei bis fünf Leuten\n"
+	.string "chatten.\p"
+	.string "Oder du kannst ein POKéMON zum Tausch\n"
+	.string "anbieten.\p"
+	.string "Möchtest du den RAUM betreten?$"
+
+CableClub_Text_UseBerryCrush_DE:
+	.string "Möchtest du das\n"
+	.string "BEERENQUETSCHER-System nutzen?$"
+
+CableClub_Text_WelcomeUnionRoomEnter_DE:
+	.string "Willkommen im UNION-RAUM des\n"
+	.string "POKéMON-WIRELESS-KLUBS.\p"
+	.string "Hier kannst du direkt mit anderen\n"
+	.string "TRAINERN interagieren, auch mit\l"
+	.string "solchen, die du gar nicht kennst.\p"
+	.string "Möchtest du den RAUM betreten?$"
+
+CableClub_Text_WelcomeWhichCableClubService_DE:
+	.string "Willkommen im POKéMON-KABELKLUB.\p"
+	.string "Welchen unserer Dienste möchtest du\n"
+	.string "nutzen?$"
+
+CableClub_Text_WelcomeWhichDirectCornerRoom_DE:
+	.string "Willkommen in der DIREKTECKE des\n"
+	.string "POKéMON-WIRELESS-KLUBS.\p"
+	.string "Hier kannst du direkt mit deinen\n"
+	.string "Freunden interagieren.\p"
+	.string "Welchen Raum möchtest du betreten?$"
+
+CableClub_Text_WhichBattleMode_DE:
+	.string "Welchen Kampfmodus möchtest du?$"
+
+CableClub_Text_WhichService_DE:
+	.string "Welchen unserer Dienste möchtest du\n"
+	.string "nutzen?$"
+
+CableClub_Text_YouHaveAMonThatCantBeTaken_DE:
+	.string "Du hast mindestens ein POKéMON, das\n"
+	.string "nicht mitgenommen werden kann.$"
+
+CableClub_Text_YouMayBattleHere_DE:
+	.string "Hier kannst du gegen deine Freunde\n"
+	.string "kämpfen.$"
+
+CableClub_Text_YouMayTradeHere_DE:
+	.string "Hier kannst du POKéMON mit einem\n"
+	.string "anderen TRAINER tauschen.$"
+
 CaveOfOrigin_B1F_Text_ButWereInCaveOfOrigin_DE:
 	.string "WASSILI: Die URZEITHÖHLE?\p"
 	.string "Aber da sind wir doch! Da musst du dir\n"
@@ -4861,6 +6052,139 @@ CaveOfOrigin_B1F_Text_WhereIsRayquaza_DE:
 Common_Text_LookCloserAtMap_DE:
 	.string "{PLAYER} sieht sich die Karte der Region\n"
 	.string "{REGION} genauer an.$"
+
+ContestHall_Text_AcceptYourPrize_DE:
+	.string "MODERATOR: Bitte sehr! Nimm deinen\n"
+	.string "Preis entgegen!$"
+
+ContestHall_Text_AudienceWillVote_DE:
+	.string "Das Publikum stimmt über seine\n"
+	.string "Lieblinge ab.$"
+
+ContestHall_Text_ConferRibbonAsPrize_DE:
+	.string "Wir verleihen dir dieses BAND als Preis!$"
+
+ContestHall_Text_CongratsPleaseCompeteAgain_DE:
+	.string "MODERATOR: Glückwunsch! Tritt bitte\n"
+	.string "wieder an!$"
+
+ContestHall_Text_CongratsTrainerXandMon_DE:
+	.string "MODERATOR: Startnummer {STR_VAR_2}!\p"
+	.string "{STR_VAR_3} und {STR_VAR_1}, herzlichen\n"
+	.string "Glückwunsch!$"
+
+ContestHall_Text_EntryXTrainersMon_DE:
+	.string "MODERATOR: Startnummer {STR_VAR_2}!\n"
+	.string "{STR_VAR_3} von {STR_VAR_1}!$"
+
+ContestHall_Text_GettingStartedParticipantsAsFollows_DE:
+	.string "MODERATOR: Hallo! Gleich beginnt ein\n"
+	.string "POKéMON-{STR_VAR_2} der Klasse\l"
+	.string "{STR_VAR_3}!\p"
+	.string "Die teilnehmenden TRAINER und ihre\n"
+	.string "POKéMON sind:$"
+
+ContestHall_Text_GettingStartedParticipantsAsFollowsLink_DE:
+	.string "MODERATOR: Hallo! Gleich beginnt ein\n"
+	.string "verbundener POKéMON-{STR_VAR_2} mit 4\l"
+	.string "Spielern!\p"
+	.string "Die teilnehmenden TRAINER und ihre\n"
+	.string "POKéMON sind:$"
+
+ContestHall_Text_GettingStartedWireless_DE:
+	.string "MODERATOR: Hallo! Gleich beginnt ein\n"
+	.string "verbundener POKéMON-{STR_VAR_2} mit 4\l"
+	.string "Spielern!$"
+
+ContestHall_Text_JudgeLooksReady_DE:
+	.string "Jetzt fehlt nur noch die spannende\n"
+	.string "Verkündung des Siegers.\p"
+	.string "Die JURY scheint bereit für die\n"
+	.string "Bekanntgabe!$"
+
+ContestHall_Text_LetVotingBegin_DE:
+	.string "Ohne weitere Umschweife: Die\n"
+	.string "Abstimmung beginnt!$"
+
+ContestHall_Text_LetsAppeal_DE:
+	.string "Etwas mehr Begeisterung, bitte! Auf\n"
+	.string "geht’s!$"
+
+ContestHall_Text_OnlyRegister4Players_DE:
+	.string "Ich melde nur vier Spieler für\n"
+	.string "POKéMON-WETTBEWERBE an.\p"
+	.string "Wenn sich drei andere Spieler verbinden,\n"
+	.string "können alle vier am selben WETTBEWERB\l"
+	.string "teilnehmen.\p"
+	.string "Möchtest du mitmachen?$"
+
+ContestHall_Text_ParticipantsAsFollows_DE:
+	.string "Die teilnehmenden TRAINER und ihre\n"
+	.string "POKéMON sind:$"
+
+ContestHall_Text_PickUpPrizeAtCounterLater_DE:
+	.string "Bitte hol deinen Preis später an der\n"
+	.string "Anmeldung ab. Tritt bitte wieder an!$"
+
+ContestHall_Text_PutRibbonOnMon_DE:
+	.string "{PLAYER} hat {STR_VAR_1} das BAND\n"
+	.string "angelegt.$"
+
+ContestHall_Text_ReceivedRibbon_DE:
+	.string "{PLAYER} erhält ein BAND.$"
+
+ContestHall_Text_SecondStageOfJudging_DE:
+	.string "Die zweite Runde ist die heiß ersehnte\n"
+	.string "Vorführungszeit!\p"
+	.string "Mögen uns die Teilnehmer mit\n"
+	.string "großartigen Vorführungen glänzender\l"
+	.string "Attacken verblüffen!$"
+
+ContestHall_Text_SeenContestantsAudienceWillVote_DE:
+	.string "MODERATOR: Wir haben die vier\n"
+	.string "POKéMON-Teilnehmer gesehen.\p"
+	.string "Jetzt ist Zeit für die Vorrunde!\p"
+	.string "Das Publikum stimmt über seine\n"
+	.string "Lieblinge ab.\p"
+	.string "Ohne weitere Umschweife: Die\n"
+	.string "Abstimmung beginnt!$"
+
+ContestHall_Text_ThankYouForAppeals_DE:
+	.string "Danke euch allen für diese wundervollen\n"
+	.string "Vorführungen!\p"
+	.string "Damit ist die Bewertung abgeschlossen!\n"
+	.string "Danke für eure tollen Leistungen!$"
+
+ContestHall_Text_ThatsItForJudging_DE:
+	.string "MODERATOR: Das war die Bewertung!$"
+
+ContestHall_Text_VotingComplete_DE:
+	.string "Die Abstimmung ist beendet!\p"
+	.string "Während die Stimmen ausgezählt werden,\n"
+	.string "geht es weiter mit der Hauptrunde!$"
+
+ContestHall_Text_VotingCompleteLetsAppeal_DE:
+	.string "Die Abstimmung ist beendet!\p"
+	.string "Während die Stimmen ausgezählt werden,\n"
+	.string "geht es weiter mit der Hauptrunde!\p"
+	.string "Die zweite Runde ist die heiß ersehnte\n"
+	.string "Vorführungszeit!\p"
+	.string "Mögen uns die Teilnehmer mit\n"
+	.string "großartigen Vorführungen glänzender\l"
+	.string "Attacken verblüffen!\p"
+	.string "Etwas mehr Begeisterung, bitte! Auf\n"
+	.string "geht’s!$"
+
+ContestHall_Text_VotingUnderWay_DE:
+	.string "Abstimmung läuft…$"
+
+ContestHall_Text_WeWillNowDeclareWinner_DE:
+	.string "JURY: Wir verkünden jetzt den Sieger!$"
+
+ContestHall_Text_WeveSeenContestants_DE:
+	.string "MODERATOR: Wir haben die vier\n"
+	.string "POKéMON-Teilnehmer gesehen.\p"
+	.string "Jetzt ist Zeit für die Vorrunde!$"
 
 DesertUnderpass_Text_FoundClawFossil_DE:
 	.string "{PLAYER} findet das KLAUENFOSSIL.$"
@@ -5404,6 +6728,86 @@ DewfordTown_Text_YeahDefinitionOfInRightNow_DE:
 	.string "“{STR_VAR_1}” ist gerade der Inbegriff\n"
 	.string "von “in”.$"
 
+EventTicket_Text_AsYouLike_DE:
+	.string "Ahoi, wie du willst.$"
+
+EventTicket_Text_BrineyHoldOnASecond_DE:
+	.string "BRACK: Moment mal!\p"
+	.string "Was fällt euch ein, jemanden\n"
+	.string "abzuweisen, dem ich so viel verdanke?$"
+
+EventTicket_Text_BrineyLetsSail_DE:
+	.string "{PLAYER}, es tut mir schrecklich leid.\p"
+	.string "Du bist gekommen, um meine Hilfe zu\n"
+	.string "suchen, und wir hätten dich fast\l"
+	.string "weggeschickt.\p"
+	.string "Lass mich das wiedergutmachen.\p"
+	.string "Wir stechen natürlich sofort in See!\p"
+	.string "Lass uns die Insel auf dieser ALTEN\n"
+	.string "KARTE finden!$"
+
+EventTicket_Text_OddTicketGetOnBoard_DE:
+	.string "Hast du dieses seltsame Ticket\n"
+	.string "mitgebracht?\p"
+	.string "Du willst zu einer Insel, die sehr, sehr\n"
+	.string "weit weg ist.\p"
+	.string "Niemand weiß, was einen dort erwartet…\p"
+	.string "Allein der Gedanke bringt mein\n"
+	.string "Seemannsblut in Wallung!\p"
+	.string "Komm an Bord, junger Mensch!$"
+
+EventTicket_Text_OddTicketsWhereTo_DE:
+	.string "Hast du diese seltsamen Tickets\n"
+	.string "mitgebracht?\p"
+	.string "… … …Hm.\p"
+	.string "Mit diesen Tickets kommst du zu Inseln,\n"
+	.string "die sehr, sehr weit weg sind.\p"
+	.string "Niemand weiß, was einen dort erwartet\n"
+	.string "oder was dort passieren kann.\p"
+	.string "Allein der Gedanke bringt mein\n"
+	.string "Seemannsblut in Wallung!\p"
+	.string "Komm an Bord, junger Mensch! Wohin\n"
+	.string "segeln wir zuerst?$"
+
+EventTicket_Text_OldSeaMapTooFar_DE:
+	.string "Was gibt’s, junger Mensch?\p"
+	.string "Was, du sollst eine zerfledderte alte\n"
+	.string "Karte haben?\p"
+	.string "Lass mal sehen. … … … … … …\p"
+	.string "Mann, das ist ziemlich weit weg. Da kann\n"
+	.string "ich dir leider nicht helfen…$"
+
+EventTicket_Text_SailHome_DE:
+	.string "Ahoi, alles klar! Dann segeln wir nach\n"
+	.string "Hause!$"
+
+EventTicket_Text_ShowEonTicket_DE:
+	.string "Ahoi, Kamerad, hast du diesen höchst\n"
+	.string "seltsamen PASS mitgebracht?\p"
+	.string "Ich sag dir was, du willst zu einem\n"
+	.string "winzigen Inselchen weit im Süden.\p"
+	.string "Wer weiß, was uns dort erwartet. Da\n"
+	.string "zittern mir die Planken!\p"
+	.string "Alle Mann an Bord!$"
+
+EventTicket_Text_ShowOldSeaMap_DE:
+	.string "Die Fähre nach GRAPHITPORT CITY ist…\p"
+	.string "Wie bitte? Ob wir zu diesem Ort auf der\n"
+	.string "Karte segeln können?\p"
+	.string "Ich kenne jemanden, der dir besser\n"
+	.string "helfen kann. Bitte warte.$"
+
+EventTicket_Text_SouthernIslandSailBack_DE:
+	.string "Ahoi, Kamerad, auf dieser vergessenen\n"
+	.string "Insel gibt es nichts zu sehen und\l"
+	.string "nichts zu tun.\p"
+	.string "Was meinst du, segeln wir zurück nach\n"
+	.string "SEEGRASULB CITY?$"
+
+EventTicket_Text_ThatPass_DE:
+	.string "Die Fähre nach GRAPHITPORT CITY ist…\p"
+	.string "Oh? Dieser PASS…$"
+
 EverGrandeCity_ChampionsRoom_Text_BirchArriveRatePokedex_DE:
 	.string "PROF. BIRK: Siehst du? Was habe ich dir\n"
 	.string "gesagt, {RIVAL}?\p"
@@ -5931,6 +7335,20 @@ FallarborTown_Text_ShadyCharactersCozmosHome_DE:
 FallarborTown_Text_TownSign_DE:
 	.string "LAUBWECHSELFELD\n"
 	.string "“Ein Bauerndorf mit kleinen Gärten.”$"
+
+FarawayIsland_Entrance_Text_SailorReturn_DE:
+	.string "KAPITÄN BRACK kann so zum\n"
+	.string "Verrücktwerden launisch sein…\p"
+	.string "Möchtest du nach SEEGRASULB CITY\n"
+	.string "zurück?$"
+
+FarawayIsland_Entrance_Text_Sign_DE:
+	.string "Die Schrift ist verblasst, als wäre sie\n"
+	.string "vor langer Zeit geschrieben worden…\p"
+	.string "“…ber, 6. Tag. Falls je ein Mensch… hier\n"
+	.string "wieder… Fuß setzt… sei es ein\l"
+	.string "gutherziger Mens… …it dieser Hoffnung\l"
+	.string "breche ich au…”$"
 
 FortreeCity_DecorationShop_Text_BuyingDeskForDolls_DE:
 	.string "Ich kaufe einen hübschen Tisch und\n"
@@ -7179,11 +8597,170 @@ LilycoveCity_ContestHall_Text_WinBeautyContestMakesMeHappy_DE:
 LilycoveCity_ContestHall_Text_YoureBeautifulGrandpa_DE:
 	.string "Kiyaaah! Du bist wunderschön, Opa!$"
 
+LilycoveCity_ContestLobby_Text_AlreadyWonEnterAnyway_DE:
+	.string "Oh, aber dieses BAND…\p"
+	.string "Dein POKéMON hat diesen WETTBEWERB\n"
+	.string "doch schon gewonnen, oder?\p"
+	.string "Möchtest du es trotzdem anmelden?$"
+
+LilycoveCity_ContestLobby_Text_ComeBackForPrizeLater_DE:
+	.string "Bitte hol deinen Preis später ab.$"
+
+LilycoveCity_ContestLobby_Text_ComeThroughHere_DE:
+	.string "Bitte komm hier entlang. Viel Glück!$"
+
+LilycoveCity_ContestLobby_Text_ConfirmContestMon_DE:
+	.string "Ist das dein WETTBEWERBS-POKéMON?$"
+
+LilycoveCity_ContestLobby_Text_ContestBeginShortly_DE:
+	.string "Der WETTBEWERB beginnt gleich.$"
+
 LilycoveCity_ContestLobby_Text_ContestFeastForEyes_DE:
 	.string "Wow, ein WETTBEWERB ist ein Fest für die\n"
 	.string "Augen!\p"
 	.string "Sieh dir all die POKéMON an, die geradezu\n"
 	.string "danach schreien, gemalt zu werden!$"
+
+LilycoveCity_ContestLobby_Text_ContestReception_DE:
+	.string "Hallo!\p"
+	.string "Hier ist die Anmeldung für\n"
+	.string "POKéMON-WETTBEWERBE.$"
+
+LilycoveCity_ContestLobby_Text_CounterOnlyFor4PlayerContests_DE:
+	.string "Hallo!\p"
+	.string "Diese Anmeldung ist nur für\n"
+	.string "POKéMON-WETTBEWERBE mit 4 Spielern.$"
+
+LilycoveCity_ContestLobby_Text_EggCannotTakePart_DE:
+	.string "Tut mir leid, aber ein EI kann nicht an\n"
+	.string "einem POKéMON-WETTBEWERB teilnehmen.$"
+
+LilycoveCity_ContestLobby_Text_EnterContest1_DE:
+	.string "Möchtest du dein POKéMON bei unseren\n"
+	.string "WETTBEWERBEN anmelden?$"
+
+LilycoveCity_ContestLobby_Text_EnterContest2_DE:
+	.string "Möchtest du an einem WETTBEWERB\n"
+	.string "teilnehmen?$"
+
+LilycoveCity_ContestLobby_Text_EnterWhichContest1_DE:
+	.string "An welchem WETTBEWERB möchtest du\n"
+	.string "teilnehmen?$"
+
+LilycoveCity_ContestLobby_Text_EnterWhichPokemon1_DE:
+	.string "Welches POKéMON möchtest du anmelden?$"
+
+LilycoveCity_ContestLobby_Text_EnterWhichRank_DE:
+	.string "In welcher Klasse möchtest du\n"
+	.string "antreten?$"
+
+LilycoveCity_ContestLobby_Text_Explain4PlayerContest_DE:
+	.string "Wenn vier Spieler bereit sind, verbindet\n"
+	.string "euch per GBA-Game-Link-Kabel und\l"
+	.string "meldet euch bei mir an.\p"
+	.string "Wählt bitte alle denselben WETTBEWERB.\p"
+	.string "Der WETTBEWERB beginnt, sobald alle\n"
+	.string "Spieler angemeldet sind.\p"
+	.string "Danach gelten die üblichen\n"
+	.string "WETTBEWERBS-Regeln.$"
+
+LilycoveCity_ContestLobby_Text_ExplainContestRanks_DE:
+	.string "Es gibt vier Klassen von\n"
+	.string "POKéMON-WETTBEWERBEN.\p"
+	.string "NORMAL, SUPER, HYPER und MEISTER sind\n"
+	.string "die vier Klassen.\p"
+	.string "In der NORMAL-Klasse darf jedes\n"
+	.string "POKéMON antreten.\p"
+	.string "Ein POKéMON, das in der NORMAL-Klasse\n"
+	.string "gewonnen hat, darf in derselben\l"
+	.string "Kategorie in die SUPER-Klasse\l"
+	.string "aufsteigen.\p"
+	.string "Genauso steigt ein Sieger der\n"
+	.string "SUPER-Klasse in die HYPER-Klasse auf\l"
+	.string "und ein Sieger der HYPER-Klasse in die\l"
+	.string "MEISTER-Klasse derselben Kategorie.\p"
+	.string "Ein POKéMON, das in der MEISTER-Klasse\n"
+	.string "gewonnen hat, darf dort so oft\l"
+	.string "antreten, wie sein TRAINER will.$"
+
+LilycoveCity_ContestLobby_Text_ExplainContestTypes_DE:
+	.string "Es gibt fünf Arten von WETTBEWERBEN.\p"
+	.string "COOL, SCHÖNHEIT, ANMUT, KLUGHEIT und\n"
+	.string "STÄRKE sind die fünf Kategorien.\p"
+	.string "Wähle den WETTBEWERB, der zu dem\n"
+	.string "POKéMON passt, das du anmelden willst.$"
+
+LilycoveCity_ContestLobby_Text_ExplainContests_DE:
+	.string "Bei einem POKéMON-WETTBEWERB melden\n"
+	.string "vier TRAINER je ein POKéMON an, das von\l"
+	.string "einer Jury bewertet wird.\p"
+	.string "Ein WETTBEWERB hat zwei\n"
+	.string "Bewertungsrunden, die Vorrunde und die\l"
+	.string "Hauptrunde.\p"
+	.string "In der Vorrunde stimmt das Publikum\n"
+	.string "über seine Lieblinge ab.\p"
+	.string "In der Hauptrunde präsentieren sich\n"
+	.string "die POKéMON mit ihren Attacken.\p"
+	.string "Plane deine Vorführungen sorgfältig, um\n"
+	.string "die Aufmerksamkeit der JURY zu\l"
+	.string "gewinnen und das Publikum zu\l"
+	.string "begeistern. Gib dein Bestes, um\l"
+	.string "aufzufallen.\p"
+	.string "Am Ende werden die Punkte beider\n"
+	.string "Runden addiert.\p"
+	.string "Das POKéMON mit den meisten Punkten\n"
+	.string "wird zum Sieger erklärt.$"
+
+LilycoveCity_ContestLobby_Text_ExplainEMode_DE:
+	.string "Im E-MODUS (SMARAGD-MODUS) kann ein\n"
+	.string "VERBINDUNGS-WETTBEWERB mit zwei bis\l"
+	.string "vier Spielern stattfinden. Jeder\l"
+	.string "Spieler braucht ein POKéMON\l"
+	.string "Smaragd-Modul.\p"
+	.string "Die Spieler müssen per Wireless-Adapter\n"
+	.string "oder GBA-Game-Link-Kabel verbunden\l"
+	.string "sein.\p"
+	.string "Bei weniger als vier Spielern füllen\n"
+	.string "TRAINER aus der Halle die\l"
+	.string "Startaufstellung auf.\p"
+	.string "Bitte beachte, dass der E-MODUS in\n"
+	.string "POKéMON Rubin und Saphir nicht\l"
+	.string "verfügbar ist.$"
+
+LilycoveCity_ContestLobby_Text_ExplainGMode_DE:
+	.string "Der G-MODUS (GLOBAL-MODUS) ist\n"
+	.string "speziell für vier Spieler, die per\l"
+	.string "GBA-Game-Link-Kabel verbunden sind.\p"
+	.string "Jeder Spieler braucht ein POKéMON\n"
+	.string "Smaragd-, Rubin- oder Saphir-Modul.\p"
+	.string "Der WETTBEWERB beginnt, wenn alle\n"
+	.string "Spieler den G-MODUS wählen (POKéMON\l"
+	.string "Smaragd) oder sich an der Anmeldung für\l"
+	.string "4 Spieler anmelden (POKéMON Rubin oder\l"
+	.string "Saphir).$"
+
+LilycoveCity_ContestLobby_Text_ExplainLinkContest_DE:
+	.string "Dies ist ein WETTBEWERB für zwei bis\n"
+	.string "vier Spieler, verbunden per\l"
+	.string "Wireless-Adapter oder\l"
+	.string "GBA-Game-Link-Kabel.\p"
+	.string "Zuerst wählen die Teilnehmer den Modus,\n"
+	.string "in dem sie antreten wollen.\p"
+	.string "Es gibt zwei verschiedene Modi.\p"
+	.string "Der E-MODUS (SMARAGD-MODUS) ist für\n"
+	.string "zwei bis vier Spieler mit je einem\l"
+	.string "POKéMON Smaragd-Modul.\p"
+	.string "Der G-MODUS (GLOBAL-MODUS) ist nur für\n"
+	.string "vier Spieler mit je einem POKéMON\l"
+	.string "Smaragd-, Rubin- oder Saphir-Modul.\p"
+	.string "Die Spieler sollten besprechen, welchen\n"
+	.string "Modus sie wollen, und dann denselben\l"
+	.string "wählen.\p"
+	.string "Sobald alle Spieler denselben\n"
+	.string "WETTBEWERB im selben Modus gewählt\l"
+	.string "haben, ist die Anmeldung abgeschlossen.\p"
+	.string "Danach beginnt der WETTBEWERB wie\n"
+	.string "gewohnt.$"
 
 LilycoveCity_ContestLobby_Text_FineThatsTheWayItIs_DE:
 	.string "Oh, gut, dann ist das eben so. Ich hänge\n"
@@ -7211,6 +8788,13 @@ LilycoveCity_ContestLobby_Text_LavishedCareOnMon_DE:
 	.string "Es ist in Bestform. Heute gehört der\n"
 	.string "Sieg mir!$"
 
+LilycoveCity_ContestLobby_Text_LinkContestReception_DE:
+	.string "Willkommen! Hier ist die Anmeldung für\n"
+	.string "verbundene POKéMON-WETTBEWERBE.\p"
+	.string "Du kannst zusammen mit einem oder\n"
+	.string "mehreren Freunden an WETTBEWERBEN\l"
+	.string "teilnehmen.$"
+
 LilycoveCity_ContestLobby_Text_MadePokeblocksWithFamily_DE:
 	.string "Ich habe mit Mama, Papa und meiner\n"
 	.string "großen Schwester {POKEBLOCK}S gemacht. Die sind\l"
@@ -7231,14 +8815,86 @@ LilycoveCity_ContestLobby_Text_MasterRankHereICome_DE:
 	.string "der Welt ist. Die Zeit ist gekommen!\l"
 	.string "Uheheheh.$"
 
+LilycoveCity_ContestLobby_Text_MonInNoConditionForContest_DE:
+	.string "Dein POKéMON scheint nicht in der\n"
+	.string "Verfassung für einen WETTBEWERB zu\l"
+	.string "sein…$"
+
+LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank_DE:
+	.string "Es tut mir schrecklich leid, aber dein\n"
+	.string "POKéMON ist für diese Klasse noch nicht\l"
+	.string "qualifiziert…$"
+
+LilycoveCity_ContestLobby_Text_NoWirelessAdapterInGMode_DE:
+	.string "Es tut mir schrecklich leid.\p"
+	.string "Der G-MODUS funktioniert nicht mit\n"
+	.string "Wireless-Adaptern.\p"
+	.string "Bitte wähle den E-MODUS oder versuch\n"
+	.string "es erneut mit einem\l"
+	.string "GBA-Game-Link-Kabel.$"
+
+LilycoveCity_ContestLobby_Text_NowThatWeveClearedThatUp_DE:
+	.string "Okay, nachdem das geklärt ist…\p"
+	.string "Hallo!\p"
+	.string "Hier ist die Anmeldung für\n"
+	.string "POKéMON-WETTBEWERBE.$"
+
 LilycoveCity_ContestLobby_Text_OkaySeeYou_DE:
 	.string "Okay, bis dann!$"
+
+LilycoveCity_ContestLobby_Text_ParticipateAnotherTime_DE:
+	.string "Wir hoffen, du nimmst ein andermal teil.$"
+
+LilycoveCity_ContestLobby_Text_PlayerAt4PCounterUseGMode_DE:
+	.string "Mindestens ein Spieler hat sich an der\n"
+	.string "Anmeldung für 4 Spieler angemeldet.\p"
+	.string "Es müssen vier Spieler per\n"
+	.string "GBA-Game-Link-Kabel verbunden sein.\p"
+	.string "Wenn die vier Spieler bereit sind, wählt\n"
+	.string "den G-MODUS (GLOBAL-MODUS) und meldet\l"
+	.string "euch bitte erneut an.$"
+
+LilycoveCity_ContestLobby_Text_PlayersChoseDifferentContest_DE:
+	.string "Vielleicht hast du einen anderen\n"
+	.string "WETTBEWERB gewählt als ein anderer\l"
+	.string "Spieler.$"
+
+LilycoveCity_ContestLobby_Text_PlayersMadeDifferentChoice_DE:
+	.string "Vielleicht hast du eine andere Wahl\n"
+	.string "getroffen als ein anderer Spieler.$"
+
+LilycoveCity_ContestLobby_Text_PleaseDecideLinkLeader_DE:
+	.string "Entscheidet bitte, wer von euch\n"
+	.string "GRUPPENLEITER wird.\p"
+	.string "Die anderen Spieler wählen dann\n"
+	.string "“GRUPPE BEITRETEN”.$"
+
+LilycoveCity_ContestLobby_Text_PleaseWaitBButtonCancel_DE:
+	.string "Bitte warten. … … B-Knopf: Abbrechen$"
+
+LilycoveCity_ContestLobby_Text_PokemonWonWeHavePrize_DE:
+	.string "Glückwunsch! Dein POKéMON hat den\n"
+	.string "WETTBEWERB gewonnen!\p"
+	.string "Wir haben deinen Preis gleich hier. Bitte\n"
+	.string "hier entlang!$"
+
+LilycoveCity_ContestLobby_Text_ProgressWillBeSaved_DE:
+	.string "Vor der Teilnahme an einem WETTBEWERB\n"
+	.string "wird dein Fortschritt gespeichert.$"
 
 LilycoveCity_ContestLobby_Text_PutTheRibbonOnMon_DE:
 	.string "{PLAYER} legt {STR_VAR_1} das BAND an.$"
 
 LilycoveCity_ContestLobby_Text_ReceivedARibbon_DE:
 	.string "{PLAYER} erhält ein BAND.$"
+
+LilycoveCity_ContestLobby_Text_ReceptionDontHavePokeblockCase_DE:
+	.string "Hallo!\p"
+	.string "Hier ist die Anmeldung für\n"
+	.string "POKéMON-WETTBEWERBE.\p"
+	.string "Oh? Du hast anscheinend noch keine\n"
+	.string "POKéRIEGELBOX.\p"
+	.string "Dann müssen wir dir die hier geben!$"
 
 LilycoveCity_ContestLobby_Text_ShouldITakePaintingToMuseum_DE:
 	.string "Was meinst du? Ich bin mir sicher, aber\n"
@@ -7269,10 +8925,39 @@ LilycoveCity_ContestLobby_Text_ToughContestIsExtreme_DE:
 	.string "strömende Schweiß… Ich werde\l"
 	.string "ohnmächtig!$"
 
+LilycoveCity_ContestLobby_Text_TransmissionError_DE:
+	.string "Übertragungsfehler…$"
+
+LilycoveCity_ContestLobby_Text_TransmissionErrorTryAgain_DE:
+	.string "Übertragungsfehler. Bitte versuch es\n"
+	.string "noch einmal.$"
+
+LilycoveCity_ContestLobby_Text_Transmitting_DE:
+	.string "Übertragung läuft…$"
+
+LilycoveCity_ContestLobby_Text_WhichContestMode_DE:
+	.string "In welchem WETTBEWERBS-MODUS\n"
+	.string "möchtest du antreten?$"
+
+LilycoveCity_ContestLobby_Text_WhichTopic1_DE:
+	.string "Welches Thema möchtest du?$"
+
 LilycoveCity_ContestLobby_Text_WholeVarietyOfPokemonHere_DE:
 	.string "Hier sieht man alle möglichen POKéMON.\p"
 	.string "Deshalb gehört dieser Ort zu meinem\n"
 	.string "täglichen Spaziergang.$"
+
+LilycoveCity_ContestLobby_Text_YourMonIsEntryNum4_DE:
+	.string "Okay, dein POKéMON wird für diesen\n"
+	.string "WETTBEWERB angemeldet.\p"
+	.string "Dein POKéMON hat die Startnummer 4. Der\n"
+	.string "WETTBEWERB beginnt gleich.$"
+
+LilycoveCity_ContestLobby_Text_YourMonIsEntryNumX_DE:
+	.string "Dein POKéMON wird für den WETTBEWERB\n"
+	.string "angemeldet.\p"
+	.string "Dein POKéMON hat die Startnummer\n"
+	.string "{STR_VAR_2}.$"
 
 LilycoveCity_ContestLobby_Text_YourPokemonSpurredMeToPaint_DE:
 	.string "Herzlichen Glückwunsch!\p"
@@ -7438,6 +9123,12 @@ LilycoveCity_DepartmentStoreRooftop_Text_WhichDrinkWouldYouLike_DE:
 	.string "Ein GETRÄNKEAUTOMAT. Welches Getränk\n"
 	.string "möchtest du?$"
 
+LilycoveCity_DepartmentStore_1F_Text_AllFiveDigitsMatched_DE:
+	.string "Ach du meine Güte, alle fünf Ziffern\n"
+	.string "stimmen überein!\p"
+	.string "Du hast den Hauptgewinn! Du hast\n"
+	.string "{STR_VAR_1} gewonnen!$"
+
 LilycoveCity_DepartmentStore_1F_Text_Azumarill_DE:
 	.string "AZUMARILL: Maririruu!$"
 
@@ -7445,6 +9136,9 @@ LilycoveCity_DepartmentStore_1F_Text_BuyingSomethingForAzumarill_DE:
 	.string "Ich kaufe etwas für mein AZUMARILL als\n"
 	.string "Belohnung für den Sieg in einem\l"
 	.string "WETTBEWERB.$"
+
+LilycoveCity_DepartmentStore_1F_Text_ComeBackTomorrow_DE:
+	.string "Bitte komm morgen wieder.$"
 
 LilycoveCity_DepartmentStore_1F_Text_FloorNamesSign_DE:
 	.string "EG: SERVICESCHALTER\n"
@@ -7455,18 +9149,81 @@ LilycoveCity_DepartmentStore_1F_Text_FloorNamesSign_DE:
 	.string "4. OG: POKé-PUPPEN-ETAGE\p"
 	.string "DACH: DACHTERRASSE$"
 
+LilycoveCity_DepartmentStore_1F_Text_FourDigitsMatched_DE:
+	.string "Vier Ziffern stimmen überein, also\n"
+	.string "gewinnst du den ersten Preis! Du hast\l"
+	.string "{STR_VAR_1} gewonnen!$"
+
 LilycoveCity_DepartmentStore_1F_Text_IBuyAllSortsOfThings_DE:
 	.string "Immer wenn ich ins KAUFHAUS komme,\n"
 	.string "kaufe ich alles Mögliche, weil es so viel\l"
 	.string "Spaß macht.$"
 
+LilycoveCity_DepartmentStore_1F_Text_LotteryCornerDrawTicket_DE:
+	.string "Hier ist die POKéMON-LOTTERIE.\p"
+	.string "Alle Kunden unseres KAUFHAUSES dürfen\n"
+	.string "ein POKéMON-LOS ziehen.\p"
+	.string "Wenn die Losnummer mit der ID-Nummer\n"
+	.string "eines deiner POKéMON übereinstimmt,\l"
+	.string "bekommst du ein tolles Geschenk.\p"
+	.string "Möchtest du ein POKéMON-LOS ziehen?$"
+
 LilycoveCity_DepartmentStore_1F_Text_MomBuyingMeFurniture_DE:
 	.string "Heute kauft mir meine Mama schöne\n"
 	.string "Möbel.$"
 
+LilycoveCity_DepartmentStore_1F_Text_NoNumbersMatched_DE:
+	.string "Tut mir leid. Keine der Nummern stimmt\n"
+	.string "überein.$"
+
+LilycoveCity_DepartmentStore_1F_Text_NoRoomForThis_DE:
+	.string "Oh? Du scheinst keinen Platz dafür zu\n"
+	.string "haben.\p"
+	.string "Bitte schaff Platz in deinem BEUTEL und\n"
+	.string "sag mir dann Bescheid.$"
+
+LilycoveCity_DepartmentStore_1F_Text_PleasePickTicket_DE:
+	.string "Bitte zieh ein LOS. …{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}$"
+
+LilycoveCity_DepartmentStore_1F_Text_PleaseVisitAgain_DE:
+	.string "Bitte besuch uns wieder.$"
+
+LilycoveCity_DepartmentStore_1F_Text_PrizeWeveBeenHolding_DE:
+	.string "{PLAYER}? Ja, ich habe dich erwartet.\p"
+	.string "Hier ist der Preis, den wir für dich\n"
+	.string "aufbewahrt haben.$"
+
 LilycoveCity_DepartmentStore_1F_Text_SpreadWordAboutWirelessComm_DE:
 	.string "Ich will allen erzählen, wie viel Spaß\n"
 	.string "drahtlose Kommunikation macht.$"
+
+LilycoveCity_DepartmentStore_1F_Text_ThreeDigitsMatched_DE:
+	.string "Drei Ziffern stimmen überein, also\n"
+	.string "gewinnst du den zweiten Preis! Du hast\l"
+	.string "{STR_VAR_1} gewonnen!$"
+
+LilycoveCity_DepartmentStore_1F_Text_TicketMatchesPCMon_DE:
+	.string "Glückwunsch!\p"
+	.string "Die ID-Nummer von {STR_VAR_1} aus\n"
+	.string "deiner PC-BOX stimmt mit deiner\l"
+	.string "Losnummer überein!$"
+
+LilycoveCity_DepartmentStore_1F_Text_TicketMatchesPartyMon_DE:
+	.string "Glückwunsch!\p"
+	.string "Die ID-Nummer von {STR_VAR_1} aus\n"
+	.string "deinem Team stimmt mit deiner\l"
+	.string "Losnummer überein!$"
+
+LilycoveCity_DepartmentStore_1F_Text_TicketNumberIsXPleaseWait_DE:
+	.string "Die Losnummer ist {STR_VAR_1}.\p"
+	.string "Ich prüfe, ob diese Nummer mit der\n"
+	.string "ID-Nummer eines deiner POKéMON\l"
+	.string "übereinstimmt. Bitte warte.$"
+
+LilycoveCity_DepartmentStore_1F_Text_TwoDigitsMatched_DE:
+	.string "Zwei Ziffern stimmen überein, also\n"
+	.string "gewinnst du den dritten Preis! Du hast\l"
+	.string "{STR_VAR_1} gewonnen!$"
 
 LilycoveCity_DepartmentStore_1F_Text_WelcomeToDeptStore_DE:
 	.string "Willkommen im KAUFHAUS SEEGRASULB\n"
@@ -7983,6 +9740,19 @@ LilycoveCity_MoveDeletersHouse_Text_WhichMonShouldForget_DE:
 LilycoveCity_MoveDeletersHouse_Text_WhichMoveShouldBeForgotten_DE:
 	.string "Welche Attacke soll vergessen werden?$"
 
+LilycoveCity_PokemonCenter_1F_Text_AskingForOnePokeblock_DE:
+	.string "Also brauche ich deine Hilfe!\p"
+	.string "Darf ich bitte einen {POKEBLOCK} haben? Nur einen\n"
+	.string "einzigen!$"
+
+LilycoveCity_PokemonCenter_1F_Text_DontHaveAPokeblockCase_DE:
+	.string "Also brauche ich deine Hilfe!\p"
+	.string "Darf ich bitte einen {POKEBLOCK} haben? Nur einen\n"
+	.string "einzigen!\p"
+	.string "…Oh, aber… Hast du keine\n"
+	.string "POKéRIEGELBOX? Das geht nicht. Dann\l"
+	.string "nächstes Mal!$"
+
 LilycoveCity_PokemonCenter_1F_Text_HaventSeenRottenScoundrels_DE:
 	.string "Diese üblen Schurken, die POKéMON\n"
 	.string "stehlen und METEORITEN klauen…\p"
@@ -7994,12 +9764,221 @@ LilycoveCity_PokemonCenter_1F_Text_HeardAboutRottenScoundrels_DE:
 	.string "POKéMON stehlen und METEORITEN\l"
 	.string "klauen.$"
 
+LilycoveCity_PokemonCenter_1F_Text_HowBoringBye_DE:
+	.string "Oh, wie langweilig! Tschüss!$"
+
 LilycoveCity_PokemonCenter_1F_Text_HowManyKindsOfPokemon_DE:
 	.string "Wie viele Arten von POKéMON es wohl auf\n"
 	.string "der Welt gibt?\p"
 	.string "Es wäre toll, über die Meere zu fahren\n"
 	.string "und mit Leuten in der Ferne POKéMON zu\l"
 	.string "tauschen.$"
+
+LilycoveCity_PokemonCenter_1F_Text_ICantHaveOnePokeblock_DE:
+	.string "Ooch! Ich darf keinen {POKEBLOCK} haben?!$"
+
+LilycoveCity_PokemonCenter_1F_Text_IGetToKeepPrize_DE:
+	.string "Schade!\p"
+	.string "Dann darf ich den Quizpreis {STR_VAR_1}\n"
+	.string "jetzt behalten!$"
+
+LilycoveCity_PokemonCenter_1F_Text_IWillCherishThis_DE:
+	.string "Oh…\p"
+	.string "{STR_VAR_2} ist ja ganz schön\n"
+	.string "{STR_VAR_1}…\p"
+	.string "Ist das nicht schön? So verträumt…\p"
+	.string "Danke… Ich werde es in Ehren halten…$"
+
+LilycoveCity_PokemonCenter_1F_Text_IWillTreasureThis_DE:
+	.string "…Oh, oh, oh…\p"
+	.string "Das ist ja unglaublich! Das ist wirklich\n"
+	.string "{STR_VAR_1}!\p"
+	.string "Ich hätte nie gedacht, dass {STR_VAR_2}\n"
+	.string "so {STR_VAR_1} sein kann!\p"
+	.string "Danke!\p"
+	.string "Das werde ich mein Leben lang wie einen\n"
+	.string "Schatz hüten!$"
+
+LilycoveCity_PokemonCenter_1F_Text_IllGiveYouThisInReturn_DE:
+	.string "Als Dank für dein fabelhaftes Geschenk\n"
+	.string "gebe ich dir dieses wunderbare Item.\p"
+	.string "Ich hoffe, du hältst es in Ehren…$"
+
+LilycoveCity_PokemonCenter_1F_Text_IllLookForAChallenger_DE:
+	.string "Danke! Du hast ein schönes Quiz\n"
+	.string "zusammengestellt.\p"
+	.string "Ich suche gleich jemanden, der sich an\n"
+	.string "deinem Quiz versucht.$"
+
+LilycoveCity_PokemonCenter_1F_Text_IllTryToCherishIt_DE:
+	.string "Oh? {STR_VAR_2} soll {STR_VAR_1} sein?\p"
+	.string "…Oh, ist das so?\p"
+	.string "Na, danke trotzdem. Ich versuche, es in\n"
+	.string "Ehren zu halten…$"
+
+LilycoveCity_PokemonCenter_1F_Text_IllUseYourPokeblock_DE:
+	.string "Juhu! Danke!\p"
+	.string "Ich füttere meine POKéMON gleich mit\n"
+	.string "deinem {POKEBLOCK}.$"
+
+LilycoveCity_PokemonCenter_1F_Text_ImTheContestLady_DE:
+	.string "Ich bin die WETTBEWERBSDAME! Ich liebe\n"
+	.string "WETTBEWERBE!$"
+
+LilycoveCity_PokemonCenter_1F_Text_ImTheFavorLady_DE:
+	.string "Ich bin die GEFALLENSDAME…$"
+
+LilycoveCity_PokemonCenter_1F_Text_ImTheQuizLady_DE:
+	.string "Ich bin die QUIZDAME! Ich liebe\n"
+	.string "Quizfragen!$"
+
+LilycoveCity_PokemonCenter_1F_Text_IsThatSoGoodbye_DE:
+	.string "Ach so? Dann auf Wiedersehen…$"
+
+LilycoveCity_PokemonCenter_1F_Text_MakeYourOwnQuiz_DE:
+	.string "Hör mal, hör mal! Möchtest du dein\n"
+	.string "eigenes Quiz erstellen?$"
+
+LilycoveCity_PokemonCenter_1F_Text_MaybeNextTime_DE:
+	.string "Oh, verstehe… Na, vielleicht nächstes\n"
+	.string "Mal!$"
+
+LilycoveCity_PokemonCenter_1F_Text_MyFriendDisplaysQuality_DE:
+	.string "Das ist mein Freund {STR_VAR_1}! Der\n"
+	.string "Inbegriff von {STR_VAR_2}!\p"
+	.string "Aber ich glaube, er kann noch mehr\n"
+	.string "{STR_VAR_2} zeigen!$"
+
+LilycoveCity_PokemonCenter_1F_Text_NoChangeThanks_DE:
+	.string "…Es scheint sich überhaupt nicht\n"
+	.string "verändert zu haben…\p"
+	.string "Hmm…\p"
+	.string "Na ja! Vielen Dank!$"
+
+LilycoveCity_PokemonCenter_1F_Text_NotWillingToShare_DE:
+	.string "Oh… Du willst nicht teilen?$"
+
+LilycoveCity_PokemonCenter_1F_Text_ObsessedWithThing_DE:
+	.string "In letzter Zeit bin ich ganz versessen\n"
+	.string "auf Dinge, die {STR_VAR_1} sind…$"
+
+LilycoveCity_PokemonCenter_1F_Text_PickYourPrize_DE:
+	.string "Okay, als Erstes musst du den Preis für\n"
+	.string "die Person aussuchen, die dein Quiz\l"
+	.string "richtig beantwortet.\p"
+	.string "Aber Vorsicht: Wenn die Person falsch\n"
+	.string "antwortet, darf ich den Preis behalten!$"
+
+LilycoveCity_PokemonCenter_1F_Text_PlayerGaveMeBadThing_DE:
+	.string "Vorhin war es, glaube ich, {STR_VAR_3}…\p"
+	.string "{STR_VAR_3} hat mir {STR_VAR_2} gegeben\n"
+	.string "und gesagt, es sei {STR_VAR_1}.\p"
+	.string "Aber es war nicht {STR_VAR_1}. Nicht im\n"
+	.string "Geringsten.$"
+
+LilycoveCity_PokemonCenter_1F_Text_PlayerGaveMeGreatThing_DE:
+	.string "Vorhin hat mir {STR_VAR_3} {STR_VAR_2}\n"
+	.string "gegeben, das wirklich {STR_VAR_1} war.\p"
+	.string "Jetzt halte ich es in Ehren.$"
+
+LilycoveCity_PokemonCenter_1F_Text_QuitChoosingPrize_DE:
+	.string "Wenn du keinen Preis aussuchst, kann\n"
+	.string "dein Quiz nicht erstellt werden.\p"
+	.string "Willst du das Erstellen deines Quiz\n"
+	.string "abbrechen?$"
+
+LilycoveCity_PokemonCenter_1F_Text_QuitWritingQuizAnswer_DE:
+	.string "Willst du das Auswählen deiner\n"
+	.string "Quizantwort abbrechen?$"
+
+LilycoveCity_PokemonCenter_1F_Text_QuitWritingQuizQuestion_DE:
+	.string "Willst du das Schreiben deiner\n"
+	.string "Quizfrage abbrechen?$"
+
+LilycoveCity_PokemonCenter_1F_Text_ReadyToEnterContests_DE:
+	.string "Hmm…\p"
+	.string "Ich glaube, wir sind bereit für ein paar\n"
+	.string "WETTBEWERBE.\p"
+	.string "Wenn du uns irgendwo bei einem siehst,\n"
+	.string "feuere uns bitte an.$"
+
+LilycoveCity_PokemonCenter_1F_Text_ReallyImprovedThanks_DE:
+	.string "Oh, juhu! Es freut sich riesig!\p"
+	.string "Ich glaube, {STR_VAR_2} von {STR_VAR_1}\n"
+	.string "hat sich auch richtig verbessert.\p"
+	.string "Vielen, vielen Dank!$"
+
+LilycoveCity_PokemonCenter_1F_Text_TakeQuizChallenge_DE:
+	.string "Wenn du richtig antwortest, kannst du\n"
+	.string "tolle Preise gewinnen!\p"
+	.string "Möchtest du dich am Quiz versuchen?$"
+
+LilycoveCity_PokemonCenter_1F_Text_TakeTheQuizAnotherTime_DE:
+	.string "Versuch dich bitte ein andermal am Quiz!$"
+
+LilycoveCity_PokemonCenter_1F_Text_ThankForPokeblock_DE:
+	.string "Danke für deinen {POKEBLOCK} von neulich!$"
+
+LilycoveCity_PokemonCenter_1F_Text_ThankYouForLastTime_DE:
+	.string "Oh… Danke für letztes Mal…$"
+
+LilycoveCity_PokemonCenter_1F_Text_WaitForAnswer_DE:
+	.string "… … … … … … … … … … … …$"
+
+LilycoveCity_PokemonCenter_1F_Text_WaitingForChallenger_DE:
+	.string "Ich warte auf jemanden, der sich an dem\n"
+	.string "Quiz von {STR_VAR_1} versucht!$"
+
+LilycoveCity_PokemonCenter_1F_Text_WaitingToTakeYourQuiz_DE:
+	.string "Oh?\p"
+	.string "Ich warte auf jemanden, der dein Quiz\n"
+	.string "beantwortet.\p"
+	.string "Wir können ein andermal plaudern, okay?$"
+
+LilycoveCity_PokemonCenter_1F_Text_WhatACheapskate_DE:
+	.string "Mensch! So ein Geizhals!$"
+
+LilycoveCity_PokemonCenter_1F_Text_WhatWillYouGiveMe_DE:
+	.string "…Wirklich? Was gibst du mir?$"
+
+LilycoveCity_PokemonCenter_1F_Text_WillYouShareThing_DE:
+	.string "Hör mal, wenn du etwas hast, das\n"
+	.string "{STR_VAR_1} ist, teilst du es mit mir?$"
+
+LilycoveCity_PokemonCenter_1F_Text_WriteYourQuiz_DE:
+	.string "Oh, wie schön! Das ist ein toller Preis!\p"
+	.string "Als Nächstes musst du deine Quizfrage\n"
+	.string "und die Antwort schreiben.$"
+
+LilycoveCity_PokemonCenter_1F_Text_WrongTheCorrectAnswerIs_DE:
+	.string "Hmm… Falsch! Die richtige Antwort\n"
+	.string "lautet “{STR_VAR_3}”!$"
+
+LilycoveCity_PokemonCenter_1F_Text_XReceivedOneY_DE:
+	.string "{STR_VAR_1} erhält {STR_VAR_2}!$"
+
+LilycoveCity_PokemonCenter_1F_Text_YouDontHaveSpaceForIt_DE:
+	.string "Oh, ohne Platz kannst du es nicht\n"
+	.string "haben.\p"
+	.string "Komm bitte wieder, wenn du deinen\n"
+	.string "BEUTEL aufgeräumt hast…$"
+
+LilycoveCity_PokemonCenter_1F_Text_YouGotItRight_DE:
+	.string "Du bist erstaunlich! Richtig! Du bist\n"
+	.string "ein ganz schlaues Köpfchen!$"
+
+LilycoveCity_PokemonCenter_1F_Text_YouGotItRightYouveWonPersonsPrize_DE:
+	.string "Glückwunsch! Du hast das Quiz richtig\n"
+	.string "beantwortet!\p"
+	.string "Du hast einen Preis von {STR_VAR_1}\n"
+	.string "gewonnen!$"
+
+LilycoveCity_PokemonCenter_1F_Text_YourBagIsFilledUp_DE:
+	.string "Oh? Dein BEUTEL ist voll! Komm wieder,\n"
+	.string "wenn du Platz hast.$"
+
+LilycoveCity_PokemonCenter_1F_Text_YoureGoingToQuit_DE:
+	.string "Ooch! Du willst aufhören?$"
 
 LilycoveCity_PokemonTrainerFanClub_Text_AlwaysCheerForYou_DE:
 	.string "Ich feuere dich immer an, {PLAYER}!\n"
@@ -8247,6 +10226,18 @@ LilycoveCity_PokemonTrainerFanClub_Text_YouveSurpassedYourFather_DE:
 	.string "übertroffen!\p"
 	.string "Ich sage es dir, also gibt es daran\n"
 	.string "keinen Zweifel!$"
+
+LilycoveCity_Text_BecauseYoureTrainer_DE:
+	.string "Wenn man es genau nimmt…\p"
+	.string "Weil du ein TRAINER bist!$"
+
+LilycoveCity_Text_BerrySuitsYou_DE:
+	.string "Wenn man es genau nimmt…\p"
+	.string "So wie mir Anzüge perfekt stehen, passt\n"
+	.string "eine frische Brise zum Meer.\p"
+	.string "Und zu dir passt eine BEERE wie\n"
+	.string "angegossen…\p"
+	.string "Warum das wohl so ist?$"
 
 LilycoveCity_Text_BrendanBattleMe_DE:
 	.string "BRIX: Wollen wir kämpfen und sehen, wer\n"
@@ -8534,6 +10525,11 @@ LilycoveCity_Text_MuseumSignPlayersExhibit_DE:
 	.string "MUSEUM VON SEEGRASULB CITY\p"
 	.string "“Ausstellung: {PLAYER}s\n"
 	.string "POKéMON-Sammlung!”$"
+
+LilycoveCity_Text_PokeblocksSuitPokemon_DE:
+	.string "Wenn man es genau nimmt…\p"
+	.string "So wie mir würdevolle Schlichtheit\n"
+	.string "steht, passen {POKEBLOCK} perfekt zu POKéMON.$"
 
 LilycoveCity_Text_SawTallTowerOnRoute131_DE:
 	.string "Ich habe irgendwo bei ROUTE 131 einen\n"
@@ -10287,6 +12283,83 @@ MirageTower_4F_Text_TakeRootFossil_DE:
 	.string "Nimmst du das FOSSIL, bricht der Boden\n"
 	.string "darum herum wohl zusammen…\p"
 	.string "Das WURZELFOSSIL trotzdem nehmen?$"
+
+MossdeepCity_GameCorner_1F_Text_AdapterNotConnected_DE:
+	.string "Der Wireless-Adapter ist nicht\n"
+	.string "angeschlossen. Komm wieder, wenn er\l"
+	.string "dran ist!$"
+
+MossdeepCity_GameCorner_1F_Text_AllGoodToGo_DE:
+	.string "Okay, alles bereit. Lass dich nicht von\n"
+	.string "den anderen schlagen!$"
+
+MossdeepCity_GameCorner_1F_Text_ComeAgain_DE:
+	.string "Alles klar, komm wieder!$"
+
+MossdeepCity_GameCorner_1F_Text_DescribeWhichGame_DE:
+	.string "Wenn du willst, erkläre ich dir die\n"
+	.string "Spielregeln.\p"
+	.string "Welches Spiel soll ich erklären?$"
+
+MossdeepCity_GameCorner_1F_Text_DodrioBerryPickingInfo_DE:
+	.string "“DODRI-BEERENPFLÜCKEN”\p"
+	.string "Steuere die drei Köpfe von DODRI, um\n"
+	.string "herabfallende BEEREN zu fangen.\p"
+	.string "Drücke rechts, oben oder links auf dem\n"
+	.string "Steuerkreuz, um die Köpfe zu bewegen.\p"
+	.string "Für dieses Spiel brauchst du ein DODRI.$"
+
+MossdeepCity_GameCorner_1F_Text_ExplainRequiredMon_DE:
+	.string "Du scheinst kein POKéMON zu haben, das\n"
+	.string "teilnehmen kann…\p"
+	.string "Soll ich dir erklären, welche POKéMON\n"
+	.string "teilnehmen dürfen?$"
+
+MossdeepCity_GameCorner_1F_Text_LeavingDoComeAgain_DE:
+	.string "Gehst du schon? Komm wieder!$"
+
+MossdeepCity_GameCorner_1F_Text_OnlyDodrioAllowed_DE:
+	.string "DODRI-BEERENPFLÜCKEN ist ein Spiel,\n"
+	.string "bei dem nur DODRI mitmachen darf.$"
+
+MossdeepCity_GameCorner_1F_Text_PlayWhichGame_DE:
+	.string "Alles klar, welches Spiel wolltest du\n"
+	.string "spielen?$"
+
+MossdeepCity_GameCorner_1F_Text_PokemonJumpInfo_DE:
+	.string "“POKéMON-SPRUNG”\p"
+	.string "Lass dein POKéMON mit dem A-Knopf über\n"
+	.string "das RANKENHIEB-Seil springen.\p"
+	.string "Nur kleine POKéMON bis etwa 70 cm\n"
+	.string "dürfen mitmachen.\p"
+	.string "POKéMON, die nur schwimmen, graben oder\n"
+	.string "fliegen, können schlecht springen.\p"
+	.string "Deshalb dürfen diese POKéMON nicht\n"
+	.string "mitmachen.\p"
+	.string "Wenn alle im Takt springen, passieren\n"
+	.string "gute Dinge.$"
+
+MossdeepCity_GameCorner_1F_Text_RetryPlease_DE:
+	.string "Könntest du es bitte noch einmal von\n"
+	.string "vorn versuchen?$"
+
+MossdeepCity_GameCorner_1F_Text_ShortJumpingPokemonAllowed_DE:
+	.string "Beim “POKéMON-SPRUNG” dürfen POKéMON\n"
+	.string "bis etwa 70 cm mitmachen.\p"
+	.string "Nicht teilnehmen dürfen POKéMON, die\n"
+	.string "nicht springen können.\p"
+	.string "Also POKéMON, die nur schwimmen, graben\n"
+	.string "oder fliegen.\p"
+	.string "Mehr musst du nicht wissen.$"
+
+MossdeepCity_GameCorner_1F_Text_TalkToOldManToPlay_DE:
+	.string "Wenn du spielen möchtest, sag bitte dem\n"
+	.string "alten Mann neben mir Bescheid.$"
+
+MossdeepCity_GameCorner_1F_Text_WelcomeCanYouWait_DE:
+	.string "Hallo, willkommen! Bist du hier, um per\n"
+	.string "Wireless-Kommunikation zu spielen?\p"
+	.string "Kannst du kurz warten?$"
 
 MossdeepCity_Gym_Text_BlakeDefeat_DE:
 	.string "Meine Kampfkünste sind auch nicht im\n"
@@ -12236,6 +14309,24 @@ MtPyre_Summit_Text_WillYouHearOutMyTale_DE:
 	.string "Sage, die man sich in HOENN seit Langem\l"
 	.string "erzählt?$"
 
+MysteryGift_Text_TheresATicketForYou_DE:
+	.string "Danke, dass du das GEHEIMEVENT-System\n"
+	.string "benutzt.\p"
+	.string "Du musst {PLAYER} sein. Hier ist ein\n"
+	.string "Ticket für dich.$"
+
+MysteryGift_Text_TryUsingItAtLilycovePort_DE:
+	.string "Es scheint für den Hafen von\n"
+	.string "SEEGRASULB CITY gedacht zu sein.\p"
+	.string "Probier es doch aus und finde heraus,\n"
+	.string "was es damit auf sich hat.$"
+
+NavelRock_Harbor_Text_SailorReturn_DE:
+	.string "Hast… Hast du das gehört? Dieses tiefe\n"
+	.string "Knurren von da drinnen.\p"
+	.string "Bist du sicher, dass es ungefährlich\n"
+	.string "ist? Sollten wir nicht lieber fahren?$"
+
 NewMauville_Entrance_Text_DoorIsLocked_DE:
 	.string "Die Tür ist verschlossen.$"
 
@@ -12750,6 +14841,12 @@ PetalburgCity_Gym_Text_GeorgePostBattle_DE:
 	.string "genug angestrengt habe.\p"
 	.string "Geh weiter! Als Nächstes kommt der\n"
 	.string "K.O.-RAUM.$"
+
+PetalburgCity_Gym_Text_GiveEnigmaBerry_DE:
+	.string "PAPA: Hallo, {PLAYER}!\p"
+	.string "Ich habe gerade eine sehr seltene\n"
+	.string "BEERE bekommen. Ich möchte, dass du sie\l"
+	.string "bekommst.$"
 
 PetalburgCity_Gym_Text_GymGuideAdvice_DE:
 	.string "Hey, wie läuft’s, angehender CHAMP\n"
@@ -13548,6 +15645,111 @@ PlayersHouse_2F_Text_Notebook_DE:
 	.string "Sichere deinen Fortschritt mit SICHERN.\p"
 	.string "Die restlichen Seiten sind leer…$"
 
+ProfileMan_Text_CollectTrainerProfiles_DE:
+	.string "Hallo, TRAINER! Du hast ein wunderbares\n"
+	.string "Lächeln.\p"
+	.string "Ich habe ein Hobby: Ich sammle die\n"
+	.string "Profile von POKéMON-TRAINERN.$"
+
+ProfileMan_Text_EasyChatExplanation_DE:
+	.string "Du erstellst dein Profil, indem du vier\n"
+	.string "Wörter oder Ausdrücke zusammenstellst.\p"
+	.string "Ich zeige dir hier ein Beispielprofil aus\n"
+	.string "vier Textbausteinen.\p"
+	.string "Du kannst diese vier Bausteine beliebig\n"
+	.string "gegen andere austauschen, um dein\l"
+	.string "eigenes Profil zu erstellen.\p"
+	.string "Es gibt sehr viele Textbausteine, die du\n"
+	.string "verwenden kannst.\p"
+	.string "Sie sind in Gruppen wie POKéMON,\n"
+	.string "Lebensstil und Hobbys eingeteilt, damit\l"
+	.string "du sie leichter findest.\p"
+	.string "Wähle also zuerst eine Gruppe von\n"
+	.string "Textbausteinen, um eine Liste\l"
+	.string "anzuzeigen.\p"
+	.string "Dann such dir den gewünschten Eintrag\n"
+	.string "aus.\p"
+	.string "Wiederhole das für die übrigen\n"
+	.string "Bausteine, und schon hast du dein\l"
+	.string "eigenes Profil.$"
+
+ProfileMan_Text_EvenBetterThanLastProfile_DE:
+	.string "Ja! Danke!\p"
+	.string "Hoffentlich ist es noch besser als das\n"
+	.string "Profil, das du mir letztes Mal gezeigt\l"
+	.string "hast.$"
+
+ProfileMan_Text_FantasticProfile_DE:
+	.string "F-fantastisch!\p"
+	.string "Dein Profil ist wunderbar! Es sagt\n"
+	.string "wirklich, was dich ausmacht.\p"
+	.string "Jeder, der dieses Profil hört, wäre von\n"
+	.string "dir hingerissen!\p"
+	.string "Danke!$"
+
+ProfileMan_Text_ImagineYouWouldHaveWonderfulProfile_DE:
+	.string "Oh nein, wirklich?\p"
+	.string "Ich dachte, jemand wie du hätte ein\n"
+	.string "wunderbares Profil…$"
+
+ProfileMan_Text_LetsSeeItThen_DE:
+	.string "Ja! Danke! Dann lass mal sehen.$"
+
+ProfileMan_Text_LikeProfileWayItIs_DE:
+	.string "Oh, dir gefällt dein Profil so, wie es ist.\p"
+	.string "Das verstehe ich, es ist auch so ein\n"
+	.string "wunderbares Profil.$"
+
+ProfileMan_Text_MayISeeYourNewProfile_DE:
+	.string "Darf ich dein neues Profil sehen?$"
+
+ProfileMan_Text_MayISeeYourProfile_DE:
+	.string "Also, wie sieht’s aus? Darf ich dein\n"
+	.string "Profil sehen?$"
+
+ProfileMan_Text_NotIntoItRightNow_DE:
+	.string "Oh? Gerade keine Lust?\p"
+	.string "Na, mir passt es jederzeit!$"
+
+ProfileMan_Text_YouHaveWonderfulSmile_DE:
+	.string "Hallo, TRAINER! Du hast ein wunderbares\n"
+	.string "Lächeln.$"
+
+ProfileMan_Text_YouKnowSecretSaying_DE:
+	.string "Oh? Du kennst den geheimen Spruch!\p"
+	.string "Das heißt, du bist jetzt Mitglied im\n"
+	.string "GEHEIMEVENT-KLUB!$"
+
+Questionnaire_Text_FillOut_DE:
+	.string "Hier liegt ein Fragebogen. Möchtest du\n"
+	.string "ihn ausfüllen?$"
+
+Questionnaire_Text_ThankYou_DE:
+	.string "Danke, dass du dir die Zeit genommen\n"
+	.string "hast, unseren Fragebogen auszufüllen.\p"
+	.string "Deine Rückmeldung wird künftig\n"
+	.string "berücksichtigt.$"
+
+Questionnaire_Text_YouCanAccessMysteryEvent_DE:
+	.string "Sobald du speicherst, kannst du das\n"
+	.string "GEHEIMEVENT aufrufen.$"
+
+Questionnaire_Text_YouCanAccessMysteryGift_DE:
+	.string "Sobald du speicherst, kannst du das\n"
+	.string "GEHEIMGESCHENK aufrufen.$"
+
+Questionnaire_Text_YouKnowThoseWordsEvent_DE:
+	.string "Oh, hallo! Du kennst diese Worte?\p"
+	.string "Dann weißt du bestimmt über das\n"
+	.string "GEHEIMEVENT Bescheid.$"
+
+Questionnaire_Text_YouKnowThoseWordsGift_DE:
+	.string "Oh, hallo! Du kennst diese Worte?\p"
+	.string "Dann weißt du bestimmt über das\n"
+	.string "GEHEIMGESCHENK Bescheid.\p"
+	.string "Ab jetzt solltest du GEHEIMGESCHENKE\n"
+	.string "empfangen können!$"
+
 RS_MysteryEventsHouse_Text_BattleLost_DE:
 	.string "Ach, Pech für dich!\p"
 	.string "Aber es war ein guter Kampf. Ich hoffe,\n"
@@ -13596,6 +15798,15 @@ RS_MysteryEventsHouse_Text_SaveYourProgress_DE:
 RS_MysteryEventsHouse_Text_YouWontBattle_DE:
 	.string "Du willst nicht kämpfen? Schade, dass\n"
 	.string "ich dich nicht kämpfen sehe…$"
+
+RecordCorner_Text_PlayerSentOverOneX_DE:
+	.string "{STR_VAR_1} hat {STR_VAR_2} geschickt.$"
+
+RecordCorner_Text_TakeSeatAndWait_DE:
+	.string "Bitte setz dich und warte.$"
+
+RecordCorner_Text_ThanksForComing_DE:
+	.string "Danke fürs Kommen.$"
 
 RivalsHouse_1F_Text_BrendanWhoAreYou_DE:
 	.string "Hey! Du…\p"
@@ -14197,6 +16408,73 @@ Route104_MrBrineysHouse_Text_WhereAreWeBound_DE:
 	.string "jederzeit aufs Meer hinaus!\p"
 	.string "Also, mein Freund, wohin geht die Reise?$"
 
+Route104_PrettyPetalFlowerShop_Text_BerriesExplanation_DE:
+	.string "BEEREN wachsen an Bäumen, die nur in\n"
+	.string "weicher, lockerer Erde gedeihen.\p"
+	.string "Wenn du BEEREN nimmst, pflanze bitte\n"
+	.string "wieder eine in die lockere Erde.\p"
+	.string "Eine gepflanzte BEERE treibt bald aus,\n"
+	.string "wächst zu einer Pflanze heran, blüht\l"
+	.string "wunderschön und trägt dann wieder\l"
+	.string "BEEREN.\p"
+	.string "Ich möchte die ganze weite Welt voller\n"
+	.string "schöner Blumen sehen. Das ist mein\l"
+	.string "Traum.\p"
+	.string "Bitte hilf mir dabei, {PLAYER}. Pflanze\n"
+	.string "BEEREN und bring mehr Blumen in die\l"
+	.string "Welt.$"
+
+Route104_PrettyPetalFlowerShop_Text_FlowersBringHappiness_DE:
+	.string "Blumen machen die Menschen so\n"
+	.string "glücklich, nicht wahr?$"
+
+Route104_PrettyPetalFlowerShop_Text_ImGrowingFlowers_DE:
+	.string "Ich will wie meine großen Schwestern\n"
+	.string "sein. Ich ziehe auch Blumen!\p"
+	.string "Bitte schön! Das ist für dich!$"
+
+Route104_PrettyPetalFlowerShop_Text_IntroLearnAboutBerries_DE:
+	.string "Wie heißt du?\p"
+	.string "{PLAYER}. Das ist ein schöner Name.\p"
+	.string "{PLAYER}, möchtest du etwas über\n"
+	.string "BEEREN lernen?$"
+
+Route104_PrettyPetalFlowerShop_Text_LearnAboutBerries_DE:
+	.string "{PLAYER}, möchtest du etwas über\n"
+	.string "BEEREN lernen?$"
+
+Route104_PrettyPetalFlowerShop_Text_MachineMixesBerries_DE:
+	.string "Du kannst eine BEERE pflanzen und groß\n"
+	.string "ziehen oder sie einem POKéMON zum\l"
+	.string "Tragen geben.\p"
+	.string "Aber jetzt gibt es eine Maschine, die\n"
+	.string "verschiedene BEEREN mixt und daraus\l"
+	.string "Süßigkeiten für POKéMON macht.\p"
+	.string "Ich will auch Süßigkeiten.$"
+
+Route104_PrettyPetalFlowerShop_Text_ThisIsPrettyPetalFlowerShop_DE:
+	.string "Hallo!\p"
+	.string "Dies ist der BLUMENLADEN BLÜTENPRACHT.\n"
+	.string "Wir verbreiten Blumen in der ganzen\l"
+	.string "Welt!$"
+
+Route104_PrettyPetalFlowerShop_Text_WailmerPailExplanation_DE:
+	.string "Gieß die BEERENPFLANZEN mit der\n"
+	.string "WAILMERKANNE, während sie wachsen.\p"
+	.string "Oh, und noch etwas.\p"
+	.string "Wenn du BEEREN eine Weile nicht\n"
+	.string "pflückst, fallen sie zu Boden. Aber sie\l"
+	.string "treiben wieder aus.\p"
+	.string "Ist das nicht toll? Als hätten sie einen\n"
+	.string "Lebenswillen.$"
+
+Route104_PrettyPetalFlowerShop_Text_YouCanHaveThis_DE:
+	.string "Hallo!\p"
+	.string "Je mehr Aufmerksamkeit du Blumen\n"
+	.string "schenkst, desto schöner blühen sie.\p"
+	.string "Du wirst die Blumenpflege lieben. Da bin\n"
+	.string "ich mir sicher. Das kannst du haben.$"
+
 Route104_Text_BillyDefeat_DE:
 	.string "Waah! Ich habe Sand in den\n"
 	.string "Turnschuhen! Total sandig!$"
@@ -14480,6 +16758,13 @@ Route104_Text_OnlyThrowBallAtWildPokemon_DE:
 	.string "ist ein Dieb.\p"
 	.string "Wirf POKéBÄLLE nur auf wilde POKéMON.$"
 
+Route104_Text_PlantBerriesInSoilTakeThis_DE:
+	.string "Wenn du BEEREN in weicher Erde wachsen\n"
+	.string "siehst, nimm sie ruhig.\p"
+	.string "Aber pflanze an derselben Stelle wieder\n"
+	.string "eine BEERE. Das gehört sich so.\p"
+	.string "Hier, das teile ich mit dir.$"
+
 Route104_Text_PrettyPetalFlowShop_DE:
 	.string "BLUMENLADEN BLÜTENPRACHT$"
 
@@ -14523,6 +16808,14 @@ Route104_Text_TrainerTipsDoubleBattles_DE:
 	.string "POKéMON in den Kampf: das linke in der\l"
 	.string "Liste und das oberste. Achte auf die\l"
 	.string "Reihenfolge.$"
+
+Route104_Text_TrainersOftenMakeMonHoldBerries_DE:
+	.string "So wie du aussiehst, bist du bestimmt\n"
+	.string "TRAINER, oder?\p"
+	.string "TRAINER lassen ihre POKéMON oft BEEREN\n"
+	.string "tragen.\p"
+	.string "Ob du BEEREN anbaust oder benutzt, ist\n"
+	.string "deine Sache.$"
 
 Route104_Text_WhatsItLikeAtBottomOfSea_DE:
 	.string "Das Meer, was?\p"
@@ -16730,6 +19023,11 @@ Route111_Text_ExplainSecretPower_DE:
 	.string "Ich suche jetzt auch nach anderen\n"
 	.string "Orten. Okay, tschüss!$"
 
+Route111_Text_GoingToTryToMakeDifferentColorBerries_DE:
+	.string "Ich gebe mir richtig Mühe, BEEREN in\n"
+	.string "verschiedenen Farben zu züchten.\p"
+	.string "Hoffentlich gibst du dir auch Mühe!$"
+
 Route111_Text_HaydenIntro_DE:
 	.string "Wer so ausgehungert ist wie ich, kennt\n"
 	.string "kein Erbarmen!$"
@@ -16927,6 +19225,17 @@ Route111_Text_ViviIntro_DE:
 Route111_Text_ViviPostBattle_DE:
 	.string "Das ist doof…\p"
 	.string "…Schnief… Oma!$"
+
+Route111_Text_WateredPlantsEveryDayTakeBerry_DE:
+	.string "Ich habe die Pflanzen jeden Tag\n"
+	.string "gegossen. Sie haben viele Blüten\l"
+	.string "bekommen.\p"
+	.string "Und mir auch viele BEEREN geschenkt.\p"
+	.string "Bitte schön! Die kannst du haben!$"
+
+Route111_Text_WhatColorBerriesToLookForToday_DE:
+	.string "Welche Farbe von BEEREN ich heute wohl\n"
+	.string "suche?$"
 
 Route111_Text_WiltonDefeat_DE:
 	.string "Ich verstehe, du hast sie beträchtlich\n"
@@ -17642,6 +19951,11 @@ Route114_Text_FossilManiacsHouseSign_DE:
 	.string "“Fossilien werden dankbar\l"
 	.string "angenommen!”$"
 
+Route114_Text_FunToThinkAboutBerries_DE:
+	.string "Welche BEERE soll ich pflanzen? BEEREN\n"
+	.string "benutzen oder horten?\p"
+	.string "Es macht Spaß, darüber nachzudenken.$"
+
 Route114_Text_IvyDefeat_DE:
 	.string "IVY: Was für ein erstaunlicher\n"
 	.string "Kampfstil!$"
@@ -17687,6 +20001,11 @@ Route114_Text_LennyPostBattle_DE:
 	.string "Als ich ein kleiner Knirps war, dachte\n"
 	.string "ich, jemand äfft mich nach und ruft\l"
 	.string "“Holleradiö” zurück.$"
+
+Route114_Text_LoveUsingBerryCrushShareBerry_DE:
+	.string "Ich liebe den BEERENQUETSCHER, deshalb\n"
+	.string "sammle ich BEEREN.\p"
+	.string "Wenn du willst, teile ich eine mit dir.$"
 
 Route114_Text_LucasDefeat_DE:
 	.string "Die Berge sind unerbittlich…$"
@@ -17777,6 +20096,10 @@ Route114_Text_SteveRematchDefeat_DE:
 Route114_Text_SteveRematchIntro_DE:
 	.string "Ufufufufufu… Komm, kämpf gegen meine\n"
 	.string "POKéMON…$"
+
+Route114_Text_TryBerryCrushWithFriends_DE:
+	.string "Probier den BEERENQUETSCHER doch mal\n"
+	.string "mit deinen Freunden aus.$"
 
 Route114_Text_TyraDefeat_DE:
 	.string "TYRA: Was für ein erstaunlicher\n"
@@ -19416,6 +21739,18 @@ Route120_Text_AngelicaPostBattle_DE:
 	.string "nicht stehen.\p"
 	.string "So etwas wäre dir nur im Weg.$"
 
+Route120_Text_BerriesExpressionOfLoveIsntIt_DE:
+	.string "BEEREN wachsen, indem sie Sonnenlicht\n"
+	.string "aufsaugen.\p"
+	.string "Wir helfen ihnen beim Wachsen, indem wir\n"
+	.string "sie regelmäßig gießen.\p"
+	.string "Das ist doch ein Ausdruck von Liebe,\n"
+	.string "nicht wahr?$"
+
+Route120_Text_BerryIsRareRaiseItWithCare_DE:
+	.string "Ich glaube, diese BEERE ist selten.\n"
+	.string "Hoffentlich ziehst du sie liebevoll auf.$"
+
 Route120_Text_CallieDefeat_DE:
 	.string "Au! Ich war diejenige, die sich wehgetan\n"
 	.string "hat.$"
@@ -19468,6 +21803,10 @@ Route120_Text_ColinPostBattle_DE:
 	.string "findest du nicht?\p"
 	.string "Während das POKéMON fliegt, können es\n"
 	.string "fast keine Attacken treffen.$"
+
+Route120_Text_IllGetMoreBerriesFromBerryMaster_DE:
+	.string "Ich hole mir mehr BEEREN vom\n"
+	.string "BEERENMEISTER.$"
 
 Route120_Text_JeffreyDefeat_DE:
 	.string "Verloren…$"
@@ -19556,6 +21895,11 @@ Route120_Text_LorenzoPostBattle_DE:
 	.string "Mit POKéMON zu reisen, wohin das Herz\n"
 	.string "begehrt… Das ist die Freude eines\l"
 	.string "TRAINERS.$"
+
+Route120_Text_MakeYourOwnImpressions_DE:
+	.string "Oh… Aber es ist wohl wichtig, sich seine\n"
+	.string "eigenen Gedanken zu machen…\p"
+	.string "Das kannst du haben.$"
 
 Route120_Text_RileyDefeat_DE:
 	.string "Verloren! Ich sollte meine Schande\n"
@@ -19649,6 +21993,85 @@ Route120_Text_StevenUsedDevonScope_DE:
 	.string "Ein unsichtbares POKéMON wird\n"
 	.string "vollständig sichtbar!\p"
 	.string "Das erschrockene POKéMON greift an!$"
+
+Route120_Text_YesYouUnderstand_DE:
+	.string "Ja, ja. Du verstehst, was ich meine.\p"
+	.string "Nimm das hier.$"
+
+Route121_SafariZoneEntrance_Text_ComeInAndEnjoy_DE:
+	.string "Komm herein und genieße die\n"
+	.string "SAFARI-ZONE!$"
+
+Route121_SafariZoneEntrance_Text_FirstTimeInfo_DE:
+	.string "Beim Betreten der SAFARI-ZONE\n"
+	.string "bekommst du 30 SAFARIBÄLLE zum Fangen\l"
+	.string "von POKéMON.\p"
+	.string "Das SAFARI-Spiel endet, wenn du keine\n"
+	.string "SAFARIBÄLLE mehr hast oder 500\l"
+	.string "Schritte gegangen bist.\p"
+	.string "Komm herein und genieße die\n"
+	.string "SAFARI-ZONE!$"
+
+Route121_SafariZoneEntrance_Text_HereAreYourSafariBalls_DE:
+	.string "Hier sind deine SAFARIBÄLLE.$"
+
+Route121_SafariZoneEntrance_Text_NotEnoughMoney_DE:
+	.string "Du hast nicht genug Geld. Tut mir leid.$"
+
+Route121_SafariZoneEntrance_Text_PCIsFull_DE:
+	.string "Entschuldigung! Deine PC-BOX ist voll.$"
+
+Route121_SafariZoneEntrance_Text_PlayAnotherTime_DE:
+	.string "Okay. Bitte spiel ein andermal!$"
+
+Route121_SafariZoneEntrance_Text_PleaseEnjoyYourself_DE:
+	.string "Wir sagen dir Bescheid, wenn dein Spiel\n"
+	.string "vorbei ist.\p"
+	.string "Bis dahin viel Vergnügen! Ab mit dir auf\n"
+	.string "deinen wilden Ausflug!$"
+
+Route121_SafariZoneEntrance_Text_Received30SafariBalls_DE:
+	.string "{PLAYER} erhält 30 SAFARIBÄLLE.$"
+
+Route121_SafariZoneEntrance_Text_ThatWillBe500Please_DE:
+	.string "Das macht dann ¥500, bitte.$"
+
+Route121_SafariZoneEntrance_Text_TrainerTip_DE:
+	.string "SAFARI-ZONE-TRAINERTIPP!\p"
+	.string "Wirf {POKEBLOCK} nach wilden POKéMON, damit sie\n"
+	.string "seltener fliehen.$"
+
+Route121_SafariZoneEntrance_Text_WelcomeFirstTime_DE:
+	.string "Willkommen in der SAFARI-ZONE! Bist du\n"
+	.string "zum ersten Mal hier?$"
+
+Route121_SafariZoneEntrance_Text_WelcomeToSafariZone_DE:
+	.string "Willkommen in der SAFARI-ZONE!\p"
+	.string "Hier kannst du viele POKéMON-Arten\n"
+	.string "sehen, die man in HOENN selten zu\l"
+	.string "Gesicht bekommt.\p"
+	.string "Und zwar wild und ungezähmt in ihrem\n"
+	.string "natürlichen Lebensraum.\p"
+	.string "Außerdem haben wir unsere Tore für\n"
+	.string "POKéMON-TRAINER geöffnet.\p"
+	.string "Du darfst POKéMON fangen und behalten!\p"
+	.string "Komm herein und genieße die\n"
+	.string "SAFARI-ZONE!$"
+
+Route121_SafariZoneEntrance_Text_WouldYouLikeToPlay_DE:
+	.string "Willkommen in der SAFARI-ZONE!\p"
+	.string "Fangen, so viel du willst, für nur ¥500!\n"
+	.string "Möchtest du ein SAFARI-Spiel spielen?$"
+
+Route121_SafariZoneEntrance_Text_YouNeedPokeblockCase_DE:
+	.string "Entschuldigung! Du scheinst keine\n"
+	.string "POKéRIEGELBOX zu haben.\p"
+	.string "Dein SAFARI-Spiel wird viel ergiebiger,\n"
+	.string "wenn du {POKEBLOCK} benutzt.\p"
+	.string "Bitte komm mit einer POKéRIEGELBOX\n"
+	.string "wieder.\p"
+	.string "Eine POKéRIEGELBOX bekommst du im\n"
+	.string "WETTBEWERBSHAUS von SEEGRASULB CITY.$"
 
 Route121_Text_AheadLoomsMtPyre_DE:
 	.string "Vor uns ragt der PYROBERG auf…\p"
@@ -19855,6 +22278,51 @@ Route121_Text_WalterRegister_DE:
 	.string "Dein POKéMON-Können ist\n"
 	.string "bemerkenswert. Erlaube mir, dich als\l"
 	.string "Andenken zu speichern.$"
+
+Route123_BerryMastersHouse_Text_Ah_DE:
+	.string "Ah…$"
+
+Route123_BerryMastersHouse_Text_DoneForToday_DE:
+	.string "Für heute bin ich fertig. Komm an einem\n"
+	.string "anderen Tag wieder.\p"
+	.string "Mögen Blumen die Welt erfüllen!$"
+
+Route123_BerryMastersHouse_Text_GoodSayingTakeThis_DE:
+	.string "Oh! Ein guter Spruch. Du bist schon\n"
+	.string "bemerkenswert.\p"
+	.string "Das sollst du haben.$"
+
+Route123_BerryMastersHouse_Text_HeardAGoodSayingLately_DE:
+	.string "Wie mein Mann BEEREN züchtet, oh, er ist\n"
+	.string "der Beste der Welt.\p"
+	.string "Er macht mich so stolz, wirklich.\p"
+	.string "Übrigens, Kind, hast du in letzter Zeit\n"
+	.string "einen guten Spruch gehört?$"
+
+Route123_BerryMastersHouse_Text_InspirationalTakeThis_DE:
+	.string "Ah! Was für ein bemerkenswerter Spruch!\n"
+	.string "Wirklich inspirierend!\p"
+	.string "Das sollst du haben.$"
+
+Route123_BerryMastersHouse_Text_JoyNeverGoesOutOfMyLife_DE:
+	.string "Unsere vier Enkel sollen es einmal\n"
+	.string "weiter bringen als mein Mann.\p"
+	.string "Die Freude geht mir im Leben nie aus!$"
+
+Route123_BerryMastersHouse_Text_VisitPrettyPetalFlowerShop_DE:
+	.string "Besuch unbedingt den BLUMENLADEN\n"
+	.string "BLÜTENPRACHT bei METAROST CITY.\p"
+	.string "Mögen Blumen die Welt erfüllen!$"
+
+Route123_BerryMastersHouse_Text_WhyBeStingyTakeAnother_DE:
+	.string "Warum geizig sein? Nimm noch eine!$"
+
+Route123_BerryMastersHouse_Text_YoureDeservingOfBerry_DE:
+	.string "Du darfst mich BEERENMEISTER nennen.\p"
+	.string "Ich träume davon, die Welt mit schönen\n"
+	.string "Blumen zu füllen, deshalb ziehe ich\l"
+	.string "BEEREN und verteile sie an alle.\p"
+	.string "Du hast eine verdient!$"
 
 Route123_Text_AlbertoDefeat_DE:
 	.string "Selbst besiegt sind VOGEL-POKéMON\n"
@@ -20499,7 +22967,7 @@ Route125_Text_StanIntro_DE:
 	.string "Hey, du! Sieh dir mein süßes POKéMON an!$"
 
 Route125_Text_StanPostBattle_DE:
-	.string "Der Charme von SEEMON hat mich\n"
+	.string "Der Charme von SEEPER hat mich\n"
 	.string "umgehauen, deshalb habe ich auch mit\l"
 	.string "dem Schwimmen angefangen.$"
 
@@ -21404,12 +23872,12 @@ Route134_Text_LaurelDefeat_DE:
 	.string "Hoppala!$"
 
 Route134_Text_LaurelIntro_DE:
-	.string "Meine LOVDISC suchen einen lustigen\n"
+	.string "Meine LIEBISKUS suchen einen lustigen\n"
 	.string "Kampf. Machst du mit?$"
 
 Route134_Text_LaurelPostBattle_DE:
 	.string "Es gibt einen Sammler, der hinter den\n"
-	.string "HERZSCHUPPEN von LOVDISC her ist.$"
+	.string "HERZSCHUPPEN von LIEBISKUS her ist.$"
 
 Route134_Text_MarleyDefeat_DE:
 	.string "Ich wusste nicht, dass es so eine\n"
@@ -22897,6 +25365,153 @@ SSTidal_Text_MadeLandInSlateport_DE:
 	.string "angelegt. Danke, dass du mit uns\l"
 	.string "gefahren bist.$"
 
+SafariZone_North_Text_Fisherman_DE:
+	.string "Ich bin auf der Mission,\n"
+	.string "WASSER-POKéMON zu finden, die es in\l"
+	.string "HOENN nicht gibt.\p"
+	.string "Weißt du, wo der See ist?$"
+
+SafariZone_North_Text_Man_DE:
+	.string "Ich fange hier jede Menge seltene\n"
+	.string "POKéMON und tausche sie mit meinen\l"
+	.string "Freunden!$"
+
+SafariZone_Northeast_Text_Boy_DE:
+	.string "Ich habe nur noch ein paar\n"
+	.string "SAFARIBÄLLE.\p"
+	.string "Es fällt mir schwer, mich zu\n"
+	.string "entscheiden, was ich fangen soll.$"
+
+SafariZone_Northeast_Text_Girl_DE:
+	.string "Ach, menno! Ich fange einfach nichts!\p"
+	.string "Wenn ich nichts fange, war der Eintritt\n"
+	.string "umsonst!$"
+
+SafariZone_Northeast_Text_Woman_DE:
+	.string "Ich habe gehört, dass man hier PIKACHU\n"
+	.string "sehen kann. Wo eins wohl ist?$"
+
+SafariZone_Northwest_Text_Man_DE:
+	.string "Keuch… Keuch… Ich… habe es bis hierher\n"
+	.string "geschafft… aber…\p"
+	.string "Ich bin erschöpft… Ich habe keine\n"
+	.string "Kraft mehr, POKéMON zu fangen…$"
+
+SafariZone_RestHouse_Text_FatMan_DE:
+	.string "Wenn du einen {POKEBLOCK} in den SPENDER legst,\n"
+	.string "lockt er POKéMON an.\p"
+	.string "Ich glaube, POKéMON mit ähnlichem Wesen\n"
+	.string "werden von bestimmten {POKEBLOCK} angezogen.$"
+
+SafariZone_RestHouse_Text_PsychicM_DE:
+	.string "Wenn du {POKEBLOCK} benutzt, laufen wilde POKéMON\n"
+	.string "nicht so schnell weg.\p"
+	.string "Bei POKéMON, die ohnehin selten fliehen,\n"
+	.string "bringt das nicht viel.$"
+
+SafariZone_RestHouse_Text_Youngster_DE:
+	.string "Ich habe keine {POKEBLOCK}, aber ich habe trotzdem\n"
+	.string "einige POKéMON gefangen.\p"
+	.string "Deine Fangchancen steigen, wenn du\n"
+	.string "näher herangehst, bevor du einen\l"
+	.string "SAFARIBALL wirfst.$"
+
+SafariZone_South_Text_AreaOffLimits1_DE:
+	.string "Dieser Bereich ist noch im Bau. Betreten\n"
+	.string "verboten, tut mir leid!$"
+
+SafariZone_South_Text_Boy_DE:
+	.string "Wusstest du das?\p"
+	.string "Wenn du einen {POKEBLOCK} in die eckige Kiste dort\n"
+	.string "legst, versammeln sich POKéMON\l"
+	.string "drumherum.$"
+
+SafariZone_South_Text_EnjoyTheRestOfYourAdventure_DE:
+	.string "Viel Spaß noch bei deinem wilden\n"
+	.string "Abenteuer!$"
+
+SafariZone_South_Text_ExitEarlyThankYouForPlaying_DE:
+	.string "Okay.\p"
+	.string "Ich nehme deine restlichen\n"
+	.string "SAFARIBÄLLE zurück.\p"
+	.string "Danke fürs Spielen. Wir hoffen, dich\n"
+	.string "wiederzusehen.$"
+
+SafariZone_South_Text_GoodLuck_DE:
+	.string "Viel Glück!\p"
+	.string "Wenn du etwas brauchst, sag mir einfach\n"
+	.string "Bescheid!$"
+
+SafariZone_South_Text_Man_DE:
+	.string "Ich würde gern tiefer hinein, aber ich\n"
+	.string "habe mein RAD vergessen.\p"
+	.string "Irgendwie glaube ich, dass in den\n"
+	.string "äußeren Gebieten seltene POKéMON\l"
+	.string "leben.$"
+
+SafariZone_South_Text_StillHaveTimeExit_DE:
+	.string "Du hast noch Zeit übrig. Möchtest du\n"
+	.string "die SAFARI-ZONE jetzt verlassen?$"
+
+SafariZone_South_Text_Youngster_DE:
+	.string "Ich habe einen {POKEBLOCK} in den {POKEBLOCK}-SPENDER gelegt.\n"
+	.string "Aber er ist anscheinend verschwunden.\p"
+	.string "Dann haben ihn wohl POKéMON gefressen,\n"
+	.string "ohne dass ich es gemerkt habe.$"
+
+SafariZone_Southeast_Text_ExpansionIsFinished_DE:
+	.string "Die Erweiterung der SAFARI-ZONE ist\n"
+	.string "jetzt fertig.\p"
+	.string "Wir hoffen, dir gefällt der neue Bereich.$"
+
+SafariZone_Southeast_Text_FatMan_DE:
+	.string "Die POKéMON in diesem Bereich sind alle\n"
+	.string "neu für mich.\p"
+	.string "Und ich darf diese seltenen POKéMON\n"
+	.string "fangen! Zu cool!$"
+
+SafariZone_Southeast_Text_LittleGirl_DE:
+	.string "Wow! Juhu! Diese POKéMON habe ich noch\n"
+	.string "nie gesehen!$"
+
+SafariZone_Southeast_Text_RichBoy_DE:
+	.string "Die POKéMON hier scheinen nicht aus\n"
+	.string "HOENN zu stammen.$"
+
+SafariZone_Southwest_Text_RestHouseSign_DE:
+	.string "“Gönn deinen müden Füßen eine Pause.”\n"
+	.string "RASTHAUS$"
+
+SafariZone_Southwest_Text_Woman_DE:
+	.string "Wenn ich einen {POKEBLOCK} nach POKéMON werfe, wird\n"
+	.string "er manchmal ignoriert.\p"
+	.string "Ob POKéMON beim Essen Vorlieben und\n"
+	.string "Abneigungen haben?$"
+
+SafariZone_Text_OutOfBalls_DE:
+	.string "Du hast keine SAFARIBÄLLE mehr. Dein\n"
+	.string "SAFARI-Spiel ist vorbei.$"
+
+SafariZone_Text_PlacePokeblockOnFeeder_DE:
+	.string "Möchtest du einen {POKEBLOCK} in den {POKEBLOCK}-SPENDER\n"
+	.string "legen?$"
+
+SafariZone_Text_PokeblockStillHere_DE:
+	.string "Der {STR_VAR_1}, den du vorhin\n"
+	.string "hineingelegt hast, ist noch da.$"
+
+SafariZone_Text_PokeblockWasPlaced_DE:
+	.string "{STR_VAR_1} wurde in den {POKEBLOCK}-SPENDER\n"
+	.string "gelegt.$"
+
+SafariZone_Text_TimesUp_DE:
+	.string "Ding-dong! Die Zeit ist um! Dein\n"
+	.string "SAFARI-Spiel ist vorbei.$"
+
+SafariZone_Text_WouldYouLikeToExit_DE:
+	.string "Möchtest du die SAFARI-ZONE jetzt\n"
+	.string "verlassen?$"
+
 SeafloorCavern_Entrance_Text_HearMagmaNearMossdeep_DE:
 	.string "Hey! Dein Gesicht kenne ich!\p"
 	.string "Wenn du hier bist, willst du uns\n"
@@ -23190,6 +25805,286 @@ SecretBase_Text_TooManyBasesDeleteSome_DE:
 SecretBase_Text_ToyTV_DE:
 	.string "Ein realistischer Spielzeug-Fernseher.\n"
 	.string "Man könnte ihn leicht für echt halten.$"
+
+SecretBase_Text_Trainer0AcceptBattle_DE:
+	.string "Okay! Wir kommen!$"
+
+SecretBase_Text_Trainer0DeclineBattle_DE:
+	.string "Hä? Oh, jetzt geht es nicht…$"
+
+SecretBase_Text_Trainer0Defeated_DE:
+	.string "Waaargh! Du bist zu stark! Dass ich\n"
+	.string "verloren habe… Bitte behalt es für\l"
+	.string "dich!$"
+
+SecretBase_Text_Trainer0Intro_DE:
+	.string "Hast du schon eine GEHEIMBASIS\n"
+	.string "gebaut?\p"
+	.string "Ich war hier, da und überall, bevor ich\n"
+	.string "mich für diesen Ort entschieden habe.\p"
+	.string "Wo du schon mal hier bist, wie wär’s mit\n"
+	.string "einem Kampf?$"
+
+SecretBase_Text_Trainer0PostBattle_DE:
+	.string "Wie findest du meine GEHEIMBASIS?\n"
+	.string "Besuch mich morgen wieder.$"
+
+SecretBase_Text_Trainer0PreChampion_DE:
+	.string "Hast du schon eine GEHEIMBASIS\n"
+	.string "gebaut?\p"
+	.string "Ich war hier, da und überall, bevor ich\n"
+	.string "mich für diesen Ort entschieden habe.\p"
+	.string "Fühl dich wie zu Hause!$"
+
+SecretBase_Text_Trainer1AcceptBattle_DE:
+	.string "Okay! Ich verteidige meine\n"
+	.string "GEHEIMBASIS!$"
+
+SecretBase_Text_Trainer1DeclineBattle_DE:
+	.string "Hä? Wirklich? Du interessierst dich\n"
+	.string "nicht für diesen Platz?$"
+
+SecretBase_Text_Trainer1Defeated_DE:
+	.string "Ich kann nicht mehr! Ich gebe auf!$"
+
+SecretBase_Text_Trainer1Intro_DE:
+	.string "Das ist ein beliebter Platz. Er ist immer\n"
+	.string "besetzt.\p"
+	.string "Oh! Wolltest du diesen Platz etwa auch?\p"
+	.string "Weißt du was, wenn du mich besiegst,\n"
+	.string "gehört er dir.$"
+
+SecretBase_Text_Trainer1PostBattle_DE:
+	.string "Okay, wenn ich irgendwann umziehe,\n"
+	.string "gehört dieser Platz dir!$"
+
+SecretBase_Text_Trainer1PreChampion_DE:
+	.string "Das ist ein beliebter Platz. Er ist immer\n"
+	.string "besetzt.\p"
+	.string "Ich habe lange gewartet, bis er frei\n"
+	.string "wurde. Endlich darf ich ihn nutzen!$"
+
+SecretBase_Text_Trainer2AcceptBattle_DE:
+	.string "So gefällt mir das!$"
+
+SecretBase_Text_Trainer2DeclineBattle_DE:
+	.string "Wenn du bereit bist, sag Bescheid!$"
+
+SecretBase_Text_Trainer2Defeated_DE:
+	.string "Ooch! Erledigt! Aber Kämpfen macht\n"
+	.string "trotzdem Spaß!$"
+
+SecretBase_Text_Trainer2Intro_DE:
+	.string "Eine große Villa ist nett, aber so ein\n"
+	.string "Ort gefällt mir besser.\p"
+	.string "Ich mag ihn, weil mich alle möglichen\n"
+	.string "Leute besuchen.\p"
+	.string "Also, wie wär’s mit einem Kampf?$"
+
+SecretBase_Text_Trainer2PostBattle_DE:
+	.string "Na ja, jedenfalls sollte ich ein paar\n"
+	.string "Deko-Artikel und Möbel kaufen.\p"
+	.string "Meine GEHEIMBASIS soll ein Ort sein, an\n"
+	.string "dem sich andere wohlfühlen.$"
+
+SecretBase_Text_Trainer2PreChampion_DE:
+	.string "Eine große Villa ist nett, aber so ein\n"
+	.string "Ort gefällt mir besser.\p"
+	.string "Ich mag ihn, weil mich alle möglichen\n"
+	.string "Leute besuchen.$"
+
+SecretBase_Text_Trainer3AcceptBattle_DE:
+	.string "So leicht gebe ich nicht auf!$"
+
+SecretBase_Text_Trainer3DeclineBattle_DE:
+	.string "Oh… Bist du vielleicht müde von der\n"
+	.string "Suche nach diesem Ort?$"
+
+SecretBase_Text_Trainer3Defeated_DE:
+	.string "Ich bin untergegangen…$"
+
+SecretBase_Text_Trainer3Intro_DE:
+	.string "Manche Leute bauen ihre GEHEIMBASIS\n"
+	.string "an schwer auffindbaren Orten. Wollen\l"
+	.string "die einfach untertauchen?\p"
+	.string "Aber da du mich gefunden hast, wie wär’s\n"
+	.string "mit einem Kampf?$"
+
+SecretBase_Text_Trainer3PostBattle_DE:
+	.string "Wo ist deine GEHEIMBASIS? Ich sollte\n"
+	.string "dich dort besuchen.$"
+
+SecretBase_Text_Trainer3PreChampion_DE:
+	.string "Manche Leute bauen ihre GEHEIMBASIS\n"
+	.string "an schwer auffindbaren Orten. Wollen\l"
+	.string "die einfach untertauchen?$"
+
+SecretBase_Text_Trainer4AcceptBattle_DE:
+	.string "Zeig mir, was in dir steckt!$"
+
+SecretBase_Text_Trainer4DeclineBattle_DE:
+	.string "Manchmal hat man eben keine Lust.$"
+
+SecretBase_Text_Trainer4Defeated_DE:
+	.string "Jetzt weiß ich genau, was in dir steckt.$"
+
+SecretBase_Text_Trainer4Intro_DE:
+	.string "Ich habe einen Platz gefunden, der mir\n"
+	.string "gefällt, und ihn mit meinen\l"
+	.string "Lieblingsdekorationen eingerichtet.\p"
+	.string "Ich ziehe mein Lieblings-POKéMON auf\n"
+	.string "und werde mit ihm stärker.\p"
+	.string "Das ist mein Ding. Willst du gegen mich\n"
+	.string "kämpfen?$"
+
+SecretBase_Text_Trainer4PostBattle_DE:
+	.string "Wir können beide stärker werden.\n"
+	.string "Bleiben wir dran!$"
+
+SecretBase_Text_Trainer4PreChampion_DE:
+	.string "Ich habe einen Platz gefunden, der mir\n"
+	.string "gefällt, und ihn mit meinen\l"
+	.string "Lieblingsdekorationen eingerichtet.\p"
+	.string "Ich ziehe mein Lieblings-POKéMON auf\n"
+	.string "und werde mit ihm stärker.\p"
+	.string "Jeder Tag ist ein toller Tag.$"
+
+SecretBase_Text_Trainer5AcceptBattle_DE:
+	.string "Okay, los geht’s!$"
+
+SecretBase_Text_Trainer5DeclineBattle_DE:
+	.string "Oh… Jetzt geht es nicht, okay.$"
+
+SecretBase_Text_Trainer5Defeated_DE:
+	.string "Hmmm… Wir haben verloren… Aber sag es\n"
+	.string "niemandem! Das ist streng geheim!$"
+
+SecretBase_Text_Trainer5Intro_DE:
+	.string "Es gibt viele Orte, an denen man eine\n"
+	.string "GEHEIMBASIS bauen kann.\p"
+	.string "Aber dieser Platz gefällt mir am besten.\n"
+	.string "Findest du ihn nicht schön?\p"
+	.string "Oh, möchtest du kämpfen?$"
+
+SecretBase_Text_Trainer5PostBattle_DE:
+	.string "Wenn du wieder in der Gegend bist,\n"
+	.string "besuch mich bitte.$"
+
+SecretBase_Text_Trainer5PreChampion_DE:
+	.string "Es gibt viele Orte, an denen man eine\n"
+	.string "GEHEIMBASIS bauen kann.\p"
+	.string "Aber dieser Platz gefällt mir am besten.\n"
+	.string "Findest du ihn nicht schön?$"
+
+SecretBase_Text_Trainer6AcceptBattle_DE:
+	.string "Ich gebe alles!$"
+
+SecretBase_Text_Trainer6DeclineBattle_DE:
+	.string "Oh. Dann ein andermal!$"
+
+SecretBase_Text_Trainer6Defeated_DE:
+	.string "Hmm… Ich muss noch viel lernen. Ich\n"
+	.string "muss weiterforschen.$"
+
+SecretBase_Text_Trainer6Intro_DE:
+	.string "Willkommen in meinem POKéMON-LABOR.\p"
+	.string "Ich erforsche hier im Geheimen das\n"
+	.string "Kämpfen.\p"
+	.string "Möchtest du sehen, wie stark ich bin?$"
+
+SecretBase_Text_Trainer6PostBattle_DE:
+	.string "Danke für den Kampf. Komm bitte morgen\n"
+	.string "wieder.$"
+
+SecretBase_Text_Trainer6PreChampion_DE:
+	.string "Willkommen in meinem POKéMON-LABOR.\p"
+	.string "Ich erforsche hier im Geheimen das\n"
+	.string "Kämpfen.$"
+
+SecretBase_Text_Trainer7AcceptBattle_DE:
+	.string "Danke. Wollen wir beginnen?$"
+
+SecretBase_Text_Trainer7DeclineBattle_DE:
+	.string "Oh. Wie enttäuschend…$"
+
+SecretBase_Text_Trainer7Defeated_DE:
+	.string "Ich gebe mich geschlagen…$"
+
+SecretBase_Text_Trainer7Intro_DE:
+	.string "Ich liebe es einfach, Deko-Artikel und\n"
+	.string "Möbel zu kaufen.\p"
+	.string "Genauso gern ziehe ich POKéMON auf.\p"
+	.string "Wärst du so freundlich, gegen meine\n"
+	.string "POKéMON zu kämpfen?$"
+
+SecretBase_Text_Trainer7PostBattle_DE:
+	.string "Das war ein großer Spaß! Jetzt gehe ich\n"
+	.string "schön einkaufen.$"
+
+SecretBase_Text_Trainer7PreChampion_DE:
+	.string "Ich liebe es einfach, Deko-Artikel und\n"
+	.string "Möbel zu kaufen.\p"
+	.string "Genauso gern ziehe ich POKéMON auf.$"
+
+SecretBase_Text_Trainer8AcceptBattle_DE:
+	.string "Das ist meine GEHEIMBASIS. Hier\n"
+	.string "verliere ich nicht!$"
+
+SecretBase_Text_Trainer8DeclineBattle_DE:
+	.string "Ich kämpfe jederzeit gegen dich.$"
+
+SecretBase_Text_Trainer8Defeated_DE:
+	.string "Hä? Habe ich gerade verloren?$"
+
+SecretBase_Text_Trainer8Intro_DE:
+	.string "Man hat mir erzählt, dass man auf\n"
+	.string "verschiedene Weise an Deko-Artikel\l"
+	.string "kommt.\p"
+	.string "Lass uns wetteifern, wer die schöneren\n"
+	.string "Deko-Artikel und Möbel bekommt!\p"
+	.string "Und bis dahin, wollen wir kämpfen?$"
+
+SecretBase_Text_Trainer8PostBattle_DE:
+	.string "Beim Sammeln von Deko-Artikeln verliere\n"
+	.string "ich nicht. Besuch mich wieder!$"
+
+SecretBase_Text_Trainer8PreChampion_DE:
+	.string "Man hat mir erzählt, dass man auf\n"
+	.string "verschiedene Weise an Deko-Artikel\l"
+	.string "kommt.\p"
+	.string "Lass uns wetteifern, wer die schöneren\n"
+	.string "Deko-Artikel und Möbel bekommt!$"
+
+SecretBase_Text_Trainer9AcceptBattle_DE:
+	.string "Ich halte mich nicht zurück!$"
+
+SecretBase_Text_Trainer9DeclineBattle_DE:
+	.string "Ich zeige dir meinen Stil jederzeit\n"
+	.string "gern.$"
+
+SecretBase_Text_Trainer9Defeated_DE:
+	.string "Du bist außerordentlich talentiert!\n"
+	.string "Deine Kraft scheint grenzenlos…$"
+
+SecretBase_Text_Trainer9Intro_DE:
+	.string "An den Dekorationen und wie jemand sie\n"
+	.string "aufstellt, erkennt man viel über seinen\l"
+	.string "Geschmack.\p"
+	.string "Was hältst du von meinem Geschmack?\n"
+	.string "Bist du sprachlos?\p"
+	.string "Willst du meinen Geschmack beim\n"
+	.string "Kämpfen sehen?$"
+
+SecretBase_Text_Trainer9PostBattle_DE:
+	.string "Wie fandest du meinen Stil? Ich feile\n"
+	.string "weiter daran!$"
+
+SecretBase_Text_Trainer9PreChampion_DE:
+	.string "An den Dekorationen und wie jemand sie\n"
+	.string "aufstellt, erkennt man viel über seinen\l"
+	.string "Geschmack.\p"
+	.string "Was hältst du von meinem Geschmack?\n"
+	.string "Bist du sprachlos?$"
 
 SecretBase_Text_TreeCanBeClimbed_DE:
 	.string "Wenn Ranken herabfallen, kann man\n"
@@ -25350,6 +28245,10 @@ SootopolisCity_Text_GiganticPokemonFight_DE:
 	.string "Wenn zwei so gigantische POKéMON so\n"
 	.string "wild kämpfen, können wir nicht viel tun.$"
 
+SootopolisCity_Text_GiveYouThisBerryToo_DE:
+	.string "KIRI gibt dir diese BEERE auch! Ich mag\n"
+	.string "sie ganz doll!$"
+
 SootopolisCity_Text_GoRedAndBlueMon_DE:
 	.string "Los, rotes POKéMON! Gib nicht nach,\n"
 	.string "blaues POKéMON!$"
@@ -25425,11 +28324,27 @@ SootopolisCity_Text_LeadSuperiorTrainerToCave_DE:
 	.string "WASSILI mich angewiesen, diesen\l"
 	.string "TRAINER in diese HÖHLE zu führen.$"
 
+SootopolisCity_Text_LikeSeasonBornIn_DE:
+	.string "Frühling, Sommer, Herbst und Winter.\p"
+	.string "Wenn man im Frühling geboren ist, mag\n"
+	.string "man dann den Frühling, und wenn man im\l"
+	.string "Sommer geboren ist, den Sommer?$"
+
 SootopolisCity_Text_MaxieArchieLeft_DE:
 	.string "TROY: Sieht so aus, als wären MARC und\n"
 	.string "ADRIAN beide irgendwohin verschwunden.\p"
 	.string "Vielleicht sind sie zum PYROBERG, um die\n"
 	.string "EDELSTEINE zurückzubringen…$"
+
+SootopolisCity_Text_NameIsKiriHaveOneOfThese_DE:
+	.string "Hallo, wie heißt du?\p"
+	.string "… … … … … … … … … Okay. Wie schön!\p"
+	.string "Ich heiße KIRI.\p"
+	.string "Mama und Papa haben mich so genannt,\n"
+	.string "damit ich gesund und warmherzig\l"
+	.string "aufwachse. Das haben sie sich\l"
+	.string "gewünscht.\p"
+	.string "Du kannst eine davon haben.$"
 
 SootopolisCity_Text_NeverBeenToSkyPillar_DE:
 	.string "TROY: Die HIMMELSSÄULE…\p"
@@ -25448,6 +28363,10 @@ SootopolisCity_Text_NoOrdinaryTourist_DE:
 	.string "Tourist.\p"
 	.string "Aber deshalb bist du wohl auch kein\n"
 	.string "außergewöhnlicher Tourist.$"
+
+SootopolisCity_Text_OhDoesntMatter_DE:
+	.string "Oh… Ist ja egal…\p"
+	.string "Es gibt so viel, was ich wissen will…$"
 
 SootopolisCity_Text_PhysicallyFitLivingHere_DE:
 	.string "Im Meer tauchen. Ständig Treppen rauf\n"
@@ -25510,6 +28429,11 @@ SootopolisCity_Text_ThankYouForHelpAcceptThis_DE:
 SootopolisCity_Text_ThatWasWicked_DE:
 	.string "Wow! Das war irre!$"
 
+SootopolisCity_Text_ThenILoveAutumn_DE:
+	.string "KIRI ist im Herbst geboren, also liebe\n"
+	.string "ich den Herbst!\p"
+	.string "Welche Jahreszeit magst du?$"
+
 SootopolisCity_Text_ThisIsWicked_DE:
 	.string "Wow! Das ist ja irre!$"
 
@@ -25541,6 +28465,10 @@ SootopolisCity_Text_WhatIsThatGreenPokemon_DE:
 	.string "Was? Was? Was? Was ist das für ein\n"
 	.string "grünes POKéMON?!$"
 
+SootopolisCity_Text_WhatKindOfWishInYourName_DE:
+	.string "Welcher Wunsch wohl in deinem Namen\n"
+	.string "steckt?$"
+
 SootopolisCity_Text_WhereDidLegendariesGo_DE:
 	.string "GROUDON und KYOGRE… Wo sind sie hin?\p"
 	.string "Verursachen sie anderswo Dürren oder\n"
@@ -25558,14 +28486,49 @@ SootopolisCity_Text_YouBroughtFlyingMon_DE:
 	.string "hergebracht?\p"
 	.string "Du bist ja erstaunlich!$"
 
+SouthernIsland_Exterior_Text_Sign_DE:
+	.string "“Wessen Erinnerungen verblassen, der\n"
+	.string "sucht sie in sein Herz zu meißeln…”$"
+
+SouthernIsland_Interior_Text_Sign_DE:
+	.string "“Alle Träume sind nur eine andere\n"
+	.string "Wirklichkeit. Vergiss das nie…”$"
+
+Text_ATownMap_DE:
+	.string "Eine STADTKARTE.$"
+
+Text_AdvertisingPoster_DE:
+	.string "Ein Werbeplakat für alle möglichen\n"
+	.string "Produkte.$"
+
+Text_BeautifulSkyWindow_DE:
+	.string "Draußen vor dem Fenster…\p"
+	.string "Der Himmel sieht fantastisch schön aus.$"
+
+Text_BlinkingLights_DE:
+	.string "Lichter in verschiedenen Farben\n"
+	.string "blinken an und aus.$"
+
 Text_Blueprint_DE:
 	.string "Eine Art Bauplan? Viel zu kompliziert!$"
+
+Text_Blueprints_DE:
+	.string "Eine Art Bauplan. Voller Diagramme und\n"
+	.string "Text.$"
 
 Text_BookShelf_DE:
 	.string "Voller Bücher aller Art.$"
 
+Text_Bookshelf_DE:
+	.string "Es ist vollgestopft mit\n"
+	.string "POKéMON-Büchern.$"
+
 Text_BootUpPC_DE:
 	.string "{PLAYER} schaltet den PC ein.$"
+
+Text_Burglary_DE:
+	.string "Hier gibt es eindeutige Spuren eines\n"
+	.string "Einbruchs…$"
 
 Text_CantCut_DE:
 	.string "Diesen Baum könnte man mit\n"
@@ -25596,9 +28559,31 @@ Text_CantWaterfall_DE:
 	.string "Eine Wasserwand stürzt mit gewaltigem\n"
 	.string "Tosen herab.$"
 
+Text_ChangeYourProfile_DE:
+	.string "Möchtest du dein Profil ändern?$"
+
+Text_Computer_DE:
+	.string "Lauter komplizierte Wörter und Zahlen,\n"
+	.string "die keinen Sinn ergeben…$"
+
+Text_Cup_DE:
+	.string "Eine Tasse mit einem POKéMON-Motiv.$"
+
 Text_CurrentTooFast_DE:
 	.string "Die Strömung ist viel zu stark! Hier\n"
 	.string "kann SURFER nicht eingesetzt werden…$"
+
+Text_DecidedNotTo_DE:
+	.string "Oh, du hast es dir anders überlegt? Du\n"
+	.string "bist ganz schön wankelmütig, was?$"
+
+Text_DishesPlatesNeatlyLinedUp_DE:
+	.string "Geschirr und Teller sind ordentlich\n"
+	.string "aufgereiht.$"
+
+Text_DontBeLikeThat_DE:
+	.string "Ach… Sei doch nicht so. Du kannst mir\n"
+	.string "dein Profil ruhig verraten.$"
 
 Text_DoubleEdgeDeclined_DE:
 	.string "Ich bringe dir die Technik jederzeit\n"
@@ -25622,14 +28607,67 @@ Text_DoubleEdgeWhichMon_DE:
 	.string "Welchem POKéMON soll ich RISIKOTACKLE\n"
 	.string "beibringen?$"
 
+Text_Dresser_DE:
+	.string "Eine schön gearbeitete Kommode. Da\n"
+	.string "passt viel hinein.$"
+
 Text_EggHatchHuh_DE:
 	.string "Hä?$"
 
 Text_EmptyTrashCan_DE:
 	.string "Er ist leer.$"
 
+Text_ExplainProfile_DE:
+	.string "Ein Profil besteht aus vier Wörtern\n"
+	.string "oder Ausdrücken.\p"
+	.string "Es gibt jede Menge Wörter für dein\n"
+	.string "Profil zur Auswahl.\p"
+	.string "Die Wörter und Ausdrücke sind in\n"
+	.string "mehrere praktische Gruppen eingeteilt.\p"
+	.string "Wähle zuerst eine Gruppe und dann ein\n"
+	.string "Wort oder einen Ausdruck.\p"
+	.string "…Es ist leichter, als es klingt. Probier\n"
+	.string "es doch mal!$"
+
 Text_FailSweetScent_DE:
 	.string "Hier scheint nichts zu sein…$"
+
+Text_Food_DE:
+	.string "Da steckt bestimmt jede Menge\n"
+	.string "Leckeres zu essen drin.$"
+
+Text_HeardThatBefore_DE:
+	.string "Oh, das habe ich schon mal gehört…\p"
+	.string "Mein Cousin, der weit weg wohnt, hat\n"
+	.string "das, glaube ich, immer gesagt.$"
+
+Text_HiWeMeetAgain_DE:
+	.string "Hallo! Wir sehen uns wieder!$"
+
+Text_IdLoveToHearYourProfile_DE:
+	.string "Hallo, schön dich kennenzulernen!\p"
+	.string "…Das ist aber unfreundlich. Wie wär’s,\n"
+	.string "wenn du auch Hallo sagst?\p"
+	.string "Also komm, erzähl mir von dir.\p"
+	.string "Ich würde gern dein Profil hören!$"
+
+Text_ImpressiveMachine_DE:
+	.string "Eine Art Maschine. Ganz schön\n"
+	.string "beeindruckend.$"
+
+Text_Kitchen_DE:
+	.string "Es riecht köstlich! Hier hat jemand\n"
+	.string "gekocht.$"
+
+Text_LikeProfileWayItIs_DE:
+	.string "Okay, dir gefällt dein Profil so, wie es\n"
+	.string "ist.\p"
+	.string "Finde ich auch.$"
+
+Text_LinkErrorPleaseReset_DE:
+	.string "Entschuldigung, ein Verbindungsfehler…\n"
+	.string "Bitte starte neu und versuch es noch\l"
+	.string "einmal.$"
 
 Text_MonUsedDive_DE:
 	.string "{STR_VAR_1} setzt TAUCHER ein.$"
@@ -25648,17 +28686,67 @@ Text_MonUsedStrength_DE:
 Text_MonUsedWaterfall_DE:
 	.string "{STR_VAR_1} setzt KASKADE ein.$"
 
+Text_NeatlyLinedUpTools_DE:
+	.string "Allerlei Werkzeuge sind ordentlich\n"
+	.string "aufgereiht.$"
+
+Text_Painting_DE:
+	.string "Ein hübsches Bild von einem POKéMON. Es\n"
+	.string "scheint sich wohlzufühlen.$"
+
 Text_PictureBookShelf_DE:
 	.string "Eine Reihe POKéMON-Bilderbücher.$"
+
+Text_PlayerFacingTVScreen_DE:
+	.string "Im Fernsehen läuft ein POKéMON! Es\n"
+	.string "scheint Spaß zu haben.$"
+
+Text_PlayersMadeDifferentSelections_DE:
+	.string "Die Verbindungspartner haben\n"
+	.string "anscheinend unterschiedliche\l"
+	.string "Auswahlen getroffen.$"
+
+Text_PokeMartShelf_DE:
+	.string "Wow! Jede Menge POKéMON-Kram!$"
+
+Text_PokecenterSign_DE:
+	.string "Heile deine POKéMON! POKéMON-CENTER$"
+
+Text_PokemartSign_DE:
+	.string "Alles, was du an Items brauchst!\n"
+	.string "POKéMON-SUPERMARKT$"
 
 Text_PokemonCenterBookShelf_DE:
 	.string "POKéMON-Zeitschriften!\n"
 	.string "POKéMON-FREUND…\p"
 	.string "POKéMON-HANDBUCH… SÜSSE POKéMON…$"
 
+Text_PolishedWindow_DE:
+	.string "Das Fenster ist blitzblank geputzt.$"
+
+Text_PowerPlantMachine_DE:
+	.string "Was ist das wohl für eine Maschine?\n"
+	.string "Lieber nicht daran herumspielen!$"
+
+Text_ProfileSaysSomethingAboutYou_DE:
+	.string "Hmhm…\p"
+	.string "Dein Profil sagt wirklich etwas darüber\n"
+	.string "aus, wer du bist.\p"
+	.string "Jetzt, wo ich dich besser kenne, sind\n"
+	.string "wir bessere Freunde denn je!$"
+
 Text_ShopShelf_DE:
 	.string "Die Regale sind voller\n"
 	.string "POKéMON-Fanartikel aller Art.$"
+
+Text_Snacks_DE:
+	.string "Hier liegt ein Haufen Snacks.$"
+
+Text_SomeoneIsNotReadyToLink_DE:
+	.string "Jemand ist noch nicht bereit für die\n"
+	.string "Verbindung.\p"
+	.string "Bitte komm wieder, wenn alle ihre\n"
+	.string "Vorbereitungen getroffen haben.$"
 
 Text_SprayWoreOff_DE:
 	.string "Die Wirkung von {STR_VAR_1} ist\n"
@@ -25679,10 +28767,41 @@ Text_StrengthActivated_DE:
 	.string "Dank STÄRKE kannst du jetzt\n"
 	.string "Felsbrocken verschieben.$"
 
+Text_TastyFood_DE:
+	.string "Oh, das riecht lecker! Da knurrt einem\n"
+	.string "glatt der Magen!$"
+
+Text_Telephone_DE:
+	.string "Ein Telefon. Lieber nicht benutzen.$"
+
+Text_TellMeWhatsYourProfile_DE:
+	.string "Erzähl mir etwas Gutes über dich. Wie\n"
+	.string "lautet dein Profil?$"
+
+Text_TellMoreNextTime_DE:
+	.string "Erzähl mir nächstes Mal bitte mehr von\n"
+	.string "dir!$"
+
+Text_TerminateLinkConfirmation_DE:
+	.string "Wenn du den Raum verlässt, wird die\n"
+	.string "Verbindung beendet. Ist das okay?$"
+
+Text_TerminateLinkPleaseWait_DE:
+	.string "Verbindung wird beendet… Du wirst aus\n"
+	.string "dem Raum begleitet. Bitte warte.$"
+
+Text_TrashBin_DE:
+	.string "Hier drin… ……\p"
+	.string "Ist nichts!$"
+
 Text_Vase_DE:
 	.string "Diese Vase sieht teuer aus… Ein Blick\n"
 	.string "hinein…\p"
 	.string "Aber sie ist leer.$"
+
+Text_VideoGame_DE:
+	.string "Das neueste Videospiel! Sieht nach\n"
+	.string "Spaß aus!$"
 
 Text_VoiceRangOutDontRunAway_DE:
 	.string "Eine Stimme ruft: “Lauf nicht weg!”$"
@@ -25718,9 +28837,22 @@ Text_WantToWaterfall_DE:
 	.string "Ein großer Wasserfall. Möchtest du\n"
 	.string "KASKADE einsetzen?$"
 
+Text_WeHopeToSeeYouAgain_DE:
+	.string "Hoffentlich sehen wir uns wieder!$"
+
+Text_WhatAreYouLikeNow_DE:
+	.string "Wie bist du jetzt so? Das würde ich\n"
+	.string "wirklich gern wissen.$"
+
+Text_WhatsYourProfile_DE:
+	.string "Wie lautet dein Profil?$"
+
 Text_WouldYouLikeToMixRecords_DE:
 	.string "Möchtest du mit anderen TRAINERN\n"
 	.string "Daten austauschen?$"
+
+TradeCenter_Text_TakeSeatStartTrade_DE:
+	.string "Bitte setz dich und beginne den Tausch.$"
 
 Underwater_SeafloorCavern_Text_SubExplorer1_DE:
 	.string "“TAUCHBOOT-FORSCHER 1” steht auf dem\n"
@@ -26442,6 +29574,261 @@ VictoryRoad_B2F_Text_VitoPostBattle_DE:
 	.string "verloren… Vielleicht gehe ich nach\l"
 	.string "Hause…$"
 
+gBirchDexRatingText_AreYouCurious_DE:
+	.string "PROF. BIRK: Ah, {PLAYER}!\p"
+	.string "Möchtest du wissen, wie weit dein\n"
+	.string "POKéDEX ist?$"
+
+gBirchDexRatingText_Cancel_DE:
+	.string "Hm? Oh, du hast noch nicht genug\n"
+	.string "POKéMON gefangen, damit es sich lohnt.$"
+
+gBirchDexRatingText_DexCompleted_DE:
+	.string "Glückwunsch! Dein POKéDEX ist\n"
+	.string "vollständig!$"
+
+gBirchDexRatingText_LessThan10_DE:
+	.string "Geh öfter ins hohe Gras und suche\n"
+	.string "sorgfältiger nach POKéMON.$"
+
+gBirchDexRatingText_LessThan100_DE:
+	.string "Warst du schon in der SAFARI-ZONE?\p"
+	.string "Angeblich gibt es POKéMON, die man nur\n"
+	.string "dort fangen kann.$"
+
+gBirchDexRatingText_LessThan110_DE:
+	.string "Endlich hast du die Marke von 100 Arten\n"
+	.string "erreicht.\p"
+	.string "Das ist ein beeindruckender POKéDEX!$"
+
+gBirchDexRatingText_LessThan120_DE:
+	.string "Vielleicht findet man mit ZERTRÜMMERER\n"
+	.string "noch weitere POKéMON.$"
+
+gBirchDexRatingText_LessThan130_DE:
+	.string "Du solltest durch Tausch mit anderen\n"
+	.string "noch mehr POKéMON bekommen.$"
+
+gBirchDexRatingText_LessThan140_DE:
+	.string "Ich habe von POKéMON gehört, die sich\n"
+	.string "entwickeln, wenn sie ihre TRAINER von\l"
+	.string "Herzen lieben.$"
+
+gBirchDexRatingText_LessThan150_DE:
+	.string "Ich hatte keine Ahnung, dass es in\n"
+	.string "HOENN so viele POKéMON-Arten gibt.$"
+
+gBirchDexRatingText_LessThan160_DE:
+	.string "Ab und zu tauchen manche POKéMON in\n"
+	.string "großer Zahl auf, wie bei einem\l"
+	.string "Massenauftreten.\p"
+	.string "Lass dir solche Gelegenheiten nicht\n"
+	.string "entgehen.$"
+
+gBirchDexRatingText_LessThan170_DE:
+	.string "Wer deinen POKéDEX durchblättert,\n"
+	.string "bekommt einen sehr guten Eindruck von\l"
+	.string "den POKéMON in HOENN.$"
+
+gBirchDexRatingText_LessThan180_DE:
+	.string "Ich würde sagen, du bist schon ein\n"
+	.string "POKéMON-PROFESSOR, und zwar ein guter!$"
+
+gBirchDexRatingText_LessThan190_DE:
+	.string "Mit einem so vollständigen POKéDEX bist\n"
+	.string "du ein echter Profi!$"
+
+gBirchDexRatingText_LessThan20_DE:
+	.string "Du kommst wohl langsam dahinter. Aber\n"
+	.string "ab jetzt wird es schwieriger.$"
+
+gBirchDexRatingText_LessThan200_DE:
+	.string "Du bist ganz kurz davor, den POKéDEX zu\n"
+	.string "vervollständigen. Das spüre ich bis in\l"
+	.string "die Knochen!$"
+
+gBirchDexRatingText_LessThan30_DE:
+	.string "Manche POKéMON tauchen nur in\n"
+	.string "bestimmten Gebieten auf. Du musst\l"
+	.string "hartnäckig sein.$"
+
+gBirchDexRatingText_LessThan40_DE:
+	.string "Es dürften noch mehr sein, aber das\n"
+	.string "sieht schon eher nach einem POKéDEX\l"
+	.string "aus.$"
+
+gBirchDexRatingText_LessThan50_DE:
+	.string "Das macht sich richtig gut. Bleib am\n"
+	.string "Ball.$"
+
+gBirchDexRatingText_LessThan60_DE:
+	.string "Benutzt du schon ANGELN? Im Meer gibt\n"
+	.string "es viele POKéMON.$"
+
+gBirchDexRatingText_LessThan70_DE:
+	.string "Wie wäre es, POKéMON nicht nur zu\n"
+	.string "fangen, sondern sie auch zu\l"
+	.string "entwickeln?$"
+
+gBirchDexRatingText_LessThan80_DE:
+	.string "Das wird ein fantastischer POKéDEX. Das\n"
+	.string "habe ich im Gefühl.$"
+
+gBirchDexRatingText_LessThan90_DE:
+	.string "So viele hast du schon gesammelt… Dein\n"
+	.string "Talent ist bemerkenswert!$"
+
+gBirchDexRatingText_OnANationwideBasis_DE:
+	.string "Hmhm… Landesweit betrachtet…\p"
+	.string "Du hast {STR_VAR_1} POKéMON gesehen\n"
+	.string "und {STR_VAR_2} POKéMON gefangen…$"
+
+gBirchDexRatingText_SoYouveSeenAndCaught_DE:
+	.string "Hmhm…\p"
+	.string "Du hast also {STR_VAR_1} POKéMON\n"
+	.string "gesehen und {STR_VAR_2} POKéMON\l"
+	.string "gefangen…$"
+
+gPokeNewsTextBlendMaster_Ending_DE:
+	.string "Hallo! Zeit für die POKéMON-NEWS.\p"
+	.string "Unglaublich! Geradezu zu unglaublich!\p"
+	.string "Der BEERENMIXER dreht sich in\n"
+	.string "schwindelerregendem Tempo!\p"
+	.string "Der MIXMEISTER wird seinem Ruf\n"
+	.string "gerecht!\p"
+	.string "Der MIXMEISTER verlässt SEEGRASULB\n"
+	.string "CITY schon bald.\p"
+	.string "Wer den MEISTER noch nicht in Aktion\n"
+	.string "gesehen hat, sollte diese Chance nicht\l"
+	.string "verpassen! Sofort nach SEEGRASULB\l"
+	.string "CITY!\p"
+	.string "Das waren die POKéMON-NEWS.$"
+
+gPokeNewsTextBlendMaster_Ongoing_DE:
+	.string "Hallo! Zeit für die POKéMON-NEWS.\p"
+	.string "Große Neuigkeiten für alle, die {POKEBLOCK}\n"
+	.string "herstellen.\p"
+	.string "Der legendäre MIXMEISTER ist endlich\n"
+	.string "da!\p"
+	.string "Der MIXMEISTER dreht den BEERENMIXER\n"
+	.string "im WETTBEWERBSHAUS von SEEGRASULB\l"
+	.string "CITY.\p"
+	.string "Wer tolle {POKEBLOCK} herstellen oder den MEISTER\n"
+	.string "in Aktion sehen will, sollte schnell nach\l"
+	.string "SEEGRASULB CITY.\p"
+	.string "Das waren die POKéMON-NEWS.$"
+
+gPokeNewsTextBlendMaster_Upcoming_DE:
+	.string "Hallo! Zeit für die POKéMON-NEWS.\p"
+	.string "Große Neuigkeiten für alle, die {POKEBLOCK}\n"
+	.string "herstellen.\p"
+	.string "Der legendäre MIXMEISTER kommt nach\n"
+	.string "SEEGRASULB CITY, und zwar in nur\l"
+	.string "{STR_VAR_1} Tagen!\p"
+	.string "Der MIXMEISTER soll in ganz HOENN der\n"
+	.string "Beste am BEERENMIXER sein.\p"
+	.string "Wer tolle {POKEBLOCK} herstellen oder den MEISTER\n"
+	.string "in Aktion sehen will, sollte seine\l"
+	.string "BEEREN aufsparen.\p"
+	.string "Das waren die POKéMON-NEWS.$"
+
+gPokeNewsTextGameCorner_Ending_DE:
+	.string "Hallo! Zeit für die POKéMON-NEWS.\p"
+	.string "Es ist so weit! Er ist endlich da!\p"
+	.string "Der Aktionstag der SPIELHALLE ist\n"
+	.string "endlich da!\p"
+	.string "Hast du heute Glück an den AUTOMATEN\n"
+	.string "und beim ROULETTE?\p"
+	.string "Die Zeit ist knapp und fast vorbei. Der\n"
+	.string "Ort: MALVENFROH CITY.\p"
+	.string "Das waren die POKéMON-NEWS.$"
+
+gPokeNewsTextGameCorner_Ongoing_DE:
+	.string "Hallo! Zeit für die POKéMON-NEWS.\p"
+	.string "Es ist so weit! Er ist endlich da!\p"
+	.string "Der Aktionstag der SPIELHALLE ist\n"
+	.string "endlich da!\p"
+	.string "Hast du heute Glück an den AUTOMATEN\n"
+	.string "und beim ROULETTE?\p"
+	.string "Der Ort: MALVENFROH CITY. Hier spielt\n"
+	.string "die Musik!\p"
+	.string "Das waren die POKéMON-NEWS.$"
+
+gPokeNewsTextGameCorner_Upcoming_DE:
+	.string "Hallo! Zeit für die POKéMON-NEWS.\p"
+	.string "Es naht! Es kommt endlich!\p"
+	.string "Der Aktionstag der SPIELHALLE ist in\n"
+	.string "genau so vielen Tagen: {STR_VAR_1}!\p"
+	.string "An diesem Tag haben selbst notorische\n"
+	.string "Pechvögel vielleicht Glück!\p"
+	.string "Das waren die POKéMON-NEWS.$"
+
+gPokeNewsTextLilycove_Ongoing_DE:
+	.string "Hallo! Zeit für die POKéMON-NEWS.\p"
+	.string "Darauf habt ihr alle gewartet!\p"
+	.string "Der Räumungsverkauf im KAUFHAUS von\n"
+	.string "SEEGRASULB CITY ist endlich da!\p"
+	.string "All die Dingsbums und der Krimskrams,\n"
+	.string "von denen du immer geträumt hast…\p"
+	.string "Vielleicht erwarten dich\n"
+	.string "schicksalhafte Begegnungen mit ihnen\l"
+	.string "allen!\p"
+	.string "Das waren die POKéMON-NEWS.$"
+
+gPokeNewsTextLilycove_Upcoming_DE:
+	.string "Hallo! Zeit für die POKéMON-NEWS.\p"
+	.string "Wir haben gerade tolle Neuigkeiten vom\n"
+	.string "KAUFHAUS in SEEGRASULB CITY bekommen.\p"
+	.string "Der Räumungsverkauf des KAUFHAUSES\n"
+	.string "ist in genau so vielen Tagen:\l"
+	.string "{STR_VAR_1}!\p"
+	.string "Das Dingsbums oder der Krimskrams, den\n"
+	.string "du dir schon immer gewünscht hast,\l"
+	.string "könnte dir gehören!\p"
+	.string "Das waren die POKéMON-NEWS.$"
+
+gPokeNewsTextSlateport_Ending_DE:
+	.string "Hallo! Zeit für die POKéMON-NEWS.\p"
+	.string "Darauf habt ihr alle gewartet!\p"
+	.string "Der ENERGIEGURU aus GRAPHITPORT CITY\n"
+	.string "legt sich auf dem MARKT gewaltig ins\l"
+	.string "Zeug!\p"
+	.string "Er verspricht unschlagbare Preise für\n"
+	.string "KALZIUM und PROTEIN!\p"
+	.string "Laut ENERGIEGURU ist noch reichlich\n"
+	.string "Ware übrig.\p"
+	.string "Wie wär’s mit einem vergnüglichen\n"
+	.string "Einkaufsbummel in GRAPHITPORT CITY?\p"
+	.string "Das waren die POKéMON-NEWS.$"
+
+gPokeNewsTextSlateport_Ongoing_DE:
+	.string "Hallo! Zeit für die POKéMON-NEWS.\p"
+	.string "Darauf habt ihr alle gewartet!\p"
+	.string "Der ENERGIEGURU aus GRAPHITPORT CITY\n"
+	.string "legt sich auf dem MARKT gewaltig ins\l"
+	.string "Zeug!\p"
+	.string "Er verspricht unschlagbare Preise für\n"
+	.string "KALZIUM und PROTEIN!\p"
+	.string "Ein Ausflug nach GRAPHITPORT CITY\n"
+	.string "lohnt sich. Wie wär’s mit einem\l"
+	.string "Einkaufsbummel nach Herzenslust?\p"
+	.string "Das waren die POKéMON-NEWS.$"
+
+gPokeNewsTextSlateport_Upcoming_DE:
+	.string "Hallo! Zeit für die POKéMON-NEWS.\p"
+	.string "Der beliebteste Typ von GRAPHITPORT\n"
+	.string "CITY, der ENERGIEGURU, macht wieder\l"
+	.string "Schlagzeilen!\p"
+	.string "Er verspricht: “In genau so vielen\n"
+	.string "Tagen lege ich mich gewaltig ins Zeug:\l"
+	.string "{STR_VAR_1}!”\p"
+	.string "Wofür genau, wollte er nicht verraten,\n"
+	.string "aber der ENERGIEGURU riet: “Spart euer\l"
+	.string "Geld. Das lohnt sich…”\p"
+	.string "Ein Ausflug nach GRAPHITPORT CITY\n"
+	.string "dürfte sich an diesem Tag lohnen.\p"
+	.string "Das waren die POKéMON-NEWS.$"
+
 gText_AbnormalWeatherEnded_Rain_DE:
 	.string "Der gewaltige Wolkenbruch scheint\n"
 	.string "aufgehört zu haben…$"
@@ -26466,11 +29853,24 @@ gText_AlreadySavedFile_DE:
 	.string "Es gibt bereits einen Spielstand.\n"
 	.string "Möchtest du ihn überschreiben?$"
 
+gText_AwaitingLinkup_DE:
+	.string "Warte auf Verbindung… … … B-Knopf:\n"
+	.string "Abbrechen$"
+
 gText_CoinCaseIsFull_DE:
 	.string "Schade! Der MÜNZKORB ist voll…$"
 
+gText_ConfirmLinkWhenPlayersReady_DE:
+	.string "Wenn alle Spieler bereit sind… A-Knopf:\n"
+	.string "Bestätigen B-Knopf: Abbrechen$"
+
 gText_ConfirmSave_DE:
 	.string "Möchtest du das Spiel speichern?$"
+
+gText_ConfirmStartLinkWithXPlayers_DE:
+	.string "Verbindung mit {STR_VAR_1} Spielern\n"
+	.string "starten. A-Knopf: Bestätigen B-Knopf:\l"
+	.string "Abbrechen$"
 
 gText_DifferentSaveFile_DE:
 	.string "ACHTUNG!\p"
@@ -26656,6 +30056,37 @@ sText_FullParty_DE:
 sText_LostSignal_DE:
 	.string "Keine Reaktion. Das Signal ist verloren!$"
 
+sText_MysteryGiftAlteringCave_DE:
+	.string "Danke, dass du das\n"
+	.string "GEHEIMGESCHENK-System benutzt.\p"
+	.string "Es gibt offenbar ein Gerücht über\n"
+	.string "Sichtungen seltener POKéMON.\p"
+	.string "Die Sichtungen sollen aus der\n"
+	.string "WANDELHÖHLE auf ROUTE 103 stammen.\p"
+	.string "Vielleicht lohnt es sich, diesem Gerücht\n"
+	.string "nachzugehen.$"
+
+sText_MysteryGiftBattleCountCard_DE:
+	.string "Danke, dass du das\n"
+	.string "GEHEIMGESCHENK-System benutzt.\p"
+	.string "Deine KAMPFZÄHLKARTE zeichnet deine\n"
+	.string "Kampfbilanz gegen TRAINER mit\l"
+	.string "derselben KARTE auf.\p"
+	.string "Suche TRAINER mit derselben KARTE wie\n"
+	.string "du und kämpfe gegen sie.\p"
+	.string "Die Gesamtrangliste kannst du in den\n"
+	.string "NEWS nachlesen.\p"
+	.string "Probier es doch mal aus!$"
+
+sText_MysteryGiftBattleCountCard_WonPrize_DE:
+	.string "Danke, dass du das\n"
+	.string "GEHEIMGESCHENK-System benutzt.\p"
+	.string "Glückwunsch!\p"
+	.string "Du hast einen Preis für drei gewonnene\n"
+	.string "Kämpfe bekommen!\p"
+	.string "Wir hoffen, du hast Lust auf noch mehr\n"
+	.string "Kämpfe.$"
+
 sText_MysteryGiftEgg_DE:
 	.string "Danke, dass du das\n"
 	.string "GEHEIMGESCHENK-System nutzt.\p"
@@ -26663,6 +30094,30 @@ sText_MysteryGiftEgg_DE:
 	.string "für dich: ein POKéMON-EI!\p"
 	.string "Bitte zieh es mit Liebe und Zuneigung\n"
 	.string "auf.$"
+
+sText_MysteryGiftOldSeaMapBagFull_DE:
+	.string "Oh, tut mir leid, {PLAYER}. Die\n"
+	.string "BASISITEM-Tasche deines BEUTELS ist\l"
+	.string "voll.\p"
+	.string "Bitte lager etwas auf deinem PC ein und\n"
+	.string "komm dann wieder.$"
+
+sText_MysteryGiftOldSeaMapForYou_DE:
+	.string "Danke, dass du das\n"
+	.string "GEHEIMGESCHENK-System benutzt.\p"
+	.string "Darf ich bestätigen, du bist {PLAYER}?\p"
+	.string "Wir haben diese ALTE KARTE erhalten,\n"
+	.string "die an dich adressiert ist.$"
+
+sText_MysteryGiftOldSeaMapThankYou_DE:
+	.string "Danke, dass du das\n"
+	.string "GEHEIMGESCHENK-System benutzt.$"
+
+sText_MysteryGiftStampCard_DE:
+	.string "Danke, dass du das\n"
+	.string "STEMPELKARTEN-System benutzt.\p"
+	.string "Dir fehlen noch {STR_VAR_1}, um deine\n"
+	.string "STEMPELKARTE zu füllen.$"
 
 sText_MysteryGiftVisitingTrainerArrived_DE:
 	.string "Danke, dass du das\n"
@@ -26690,6 +30145,12 @@ sText_MysteryGiftVisitingTrainerInstructions_DE:
 	.string "Trag das in eine Umfrage ein und schick\n"
 	.string "es an das\l"
 	.string "DRAHTLOS-KOMMUNIKATIONSSYSTEM.$"
+
+sText_MysticTicketForYou_DE:
+	.string "Danke, dass du das\n"
+	.string "GEHEIMGESCHENK-System benutzt.\p"
+	.string "Du musst {PLAYER} sein. Hier ist ein\n"
+	.string "Ticket für dich.$"
 
 sText_NotFoundNearby_DE:
 	.string "In der Nähe wurde nichts gefunden.\n"

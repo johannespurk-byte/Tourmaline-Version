@@ -255,16 +255,16 @@ BerryTree_EventScript_PlantBerry::
 	return
 
 BerryTree_Text_ItsSoftLoamySoil:
-	tm_de 105
+	tm_de 167
 	.string "It's soft, loamy soil.$"
 
 BerryTree_Text_WantToPlant:
-	tm_de 117
+	tm_de 179
 	.string "It's soft, loamy soil.\n"
 	.string "Want to plant a BERRY?$"
 
 BerryTree_Text_PlantedOneBerry:
-	tm_de 109
+	tm_de 171
 	.string "{PLAYER} planted one {STR_VAR_1} in\n"
 	.string "the soft, loamy soil.$"
 
@@ -290,11 +290,11 @@ BerryTree_Text_BerryGrowthStage3:
 .endif
 
 BerryTree_Text_BerryGrowthStageTrunk:
-	tm_de 100
+	tm_de 162
 	.string "The {STR_VAR_1}'s trunk is getting bigger!$"
 
 BerryTree_Text_BerryGrowthStageBudding:
-	tm_de 99
+	tm_de 161
 	.string "The {STR_VAR_1} tree has buds!$"
 
 BerryTree_Text_BerryGrowthStage4:
@@ -315,43 +315,43 @@ BerryTree_Text_CareAdverbGood:
 	.string "prettily$"
 
 BerryTree_Text_WantToPick:
-	tm_de 115
+	tm_de 177
 	.string "You found {STR_VAR_2} {STR_VAR_1}!\p"
 	.string "Do you want to pick the\n"
 	.string "{STR_VAR_1}?$"
 
 BerryTree_Text_PickedTheBerry:
-	tm_de 106
+	tm_de 168
 	.string "{PLAYER} picked the {STR_VAR_2} {STR_VAR_1}.$"
 
 BerryTree_Text_PutAwayBerry:
-	tm_de 111
+	tm_de 173
 	.string "{PLAYER} put away the {STR_VAR_1}\n"
 	.string "in the BAG's BERRIES POCKET.\p"
 	.string "The soil returned to its soft and\n"
 	.string "loamy state.$"
 
 BerryTree_Text_BerryPocketFull:
-	tm_de 103
+	tm_de 165
 	.string "The BAG's BERRIES POCKET is full.\p"
 	.string "The {STR_VAR_1} couldn't be taken.$"
 
 BerryTree_Text_BerryLeftUnpicked:
-	tm_de 101
+	tm_de 163
 	.string "{PLAYER} left the {STR_VAR_1}\n"
 	.string "unpicked.$"
 
 BerryTree_Text_WantToWater:
-	tm_de 118
+	tm_de 180
 	.string "Want to water the {STR_VAR_1} with the\n"
 	.string "WAILMER PAIL?$"
 
 BerryTree_Text_WateredTheBerry:
-	tm_de 119
+	tm_de 181
 	.string "{PLAYER} watered the {STR_VAR_1}.$"
 
 BerryTree_Text_PlantIsDelighted:
-	tm_de 108
+	tm_de 170
 	.string "The plant seems to be delighted.$"
 
 BerryTree_Text_ExclamationPoint:
@@ -392,29 +392,29 @@ BerryTree_EventScript_PickBerry_Mutation::
 	end
 
 BerryTree_Text_WantToPick_Mutation:
-	tm_de 116
+	tm_de 178
 	.string "You found {STR_VAR_2} {STR_VAR_1}\n"
 	.string "and 1 {STR_VAR_3}!\p"
 	.string "Do you want to pick them?$"
 
 BerryTree_Text_BerryLeftUnpicked_Mutation:
-	tm_de 102
+	tm_de 164
 	.string "{PLAYER} left the {STR_VAR_1}\n"
 	.string "and the {STR_VAR_3} unpicked.$"
 
 BerryTree_Text_BerryPocketFull_Mutation:
-	tm_de 104
+	tm_de 166
 	.string "The BAG's BERRIES POCKET is full.\p"
 	.string "The {STR_VAR_1} and the\n"
 	.string "{STR_VAR_3} couldn't be taken.$"
 
 BerryTree_Text_PickedTheBerry_Mutation:
-	tm_de 107
+	tm_de 169
 	.string "{PLAYER} picked the {STR_VAR_2} {STR_VAR_1}\n"
 	.string "and the {STR_VAR_3}.$"
 
 BerryTree_Text_PutAwayBerry_Mutation:
-	tm_de 112
+	tm_de 174
 	.string "{PLAYER} put away the {STR_VAR_1}\n"
 	.string "and the {STR_VAR_3} in the BAG's\l"
 	.string "BERRIES POCKET.\p"
@@ -431,12 +431,12 @@ BerryTree_EventScript_UseMulch::
 	return
 
 BerryTree_Text_WantToMulch:
-	tm_de 114
+	tm_de 176
 	.string "It's soft, loamy soil.\n"
 	.string "Put down some fertilizer?$"
 
 BerryTree_Text_ScatteredMulch:
-	tm_de 113
+	tm_de 175
 	.string "{PLAYER} scattered the {STR_VAR_1}\n"
 	.string "on the soft, loamy soil.$"
 .endif
@@ -460,12 +460,12 @@ BerryTree_EventScript_PullOutWeed::
 	return
 
 BerryTree_Text_WeedIsGrowing:
-	tm_de 120
+	tm_de 182
 	.string "A weed is growing here.\n"
 	.string "Do you want to pull it out?$"
 
 BerryTree_Text_PulledOutTheWeed:
-	tm_de 110
+	tm_de 172
 	.string "{PLAYER} pulled out the weed!$"
 .endif
 
@@ -483,6 +483,6 @@ BerryTree_EventScript_EncounterPests::
 	return
 
 BerryTree_Text_APokemonAppeared:
-	tm_de 98
+	tm_de 160
 	.string "A Pokémon appeared!$"
 .endif
