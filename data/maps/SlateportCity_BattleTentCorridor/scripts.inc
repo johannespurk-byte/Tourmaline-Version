@@ -154,6 +154,7 @@ SlateportCity_BattleTentCorridor_Movement_AttendantExit:
 @ Leftover text from when this was a Contest Hall in R/S
 @ Unused
 SlateportCity_ContestHall_Text_AdviceForContests:
+	tm_de 1016
 	.string "Want a tasty little bit of advice\n"
 	.string "for CONTESTS?\p"
 	.string "Using a certain move after another\n"
@@ -166,12 +167,14 @@ SlateportCity_ContestHall_Text_AdviceForContests:
 
 @ Unused
 SlateportCity_ContestHall_Text_MyPapaIsContestJudge:
+	tm_de 1029
 	.string "My papa, he's a CONTEST JUDGE.\p"
 	.string "I wonder what I should be when I\n"
 	.string "grow up, a JUDGE or a GYM LEADER?$"
 
 @ Unused
 SlateportCity_ContestHall_Text_ImLikeMajorlyCheesed:
+	tm_de 1022
 	.string "Hey, man, I'm like majorly cheesed,\n"
 	.string "you know. Like, you know, I just\l"
 	.string "wanted to know why my POKéMON\l"
@@ -185,6 +188,7 @@ SlateportCity_ContestHall_Text_ImLikeMajorlyCheesed:
 
 @ Unused
 SlateportCity_ContestHall_Text_ExplainTorment:
+	tm_de 1019
 	.string "That's, like, TM41, you know?\n"
 	.string "Hey, it's TORMENT, you hearing me?\p"
 	.string "Like, it won't let the other guy\n"
@@ -194,6 +198,7 @@ SlateportCity_ContestHall_Text_ExplainTorment:
 
 @ Unused
 SlateportCity_ContestHall_Text_MCStepUpTakePartInContest:
+	tm_de 1025
 	.string "MC: Oh, my, my!\n"
 	.string "Now isn't that a dandy of a POKéMON?\p"
 	.string "Please! Do step right up and take\n"
@@ -203,6 +208,7 @@ SlateportCity_ContestHall_Text_MCStepUpTakePartInContest:
 
 @ Unused
 SlateportCity_ContestHall_Text_JudgeWouldntDoToMissContest:
+	tm_de 1024
 	.string "JUDGE: Well, hello there!\n"
 	.string "I see that you're a TRAINER!\p"
 	.string "Then, it just wouldn't do for you\n"
@@ -212,11 +218,13 @@ SlateportCity_ContestHall_Text_JudgeWouldntDoToMissContest:
 
 @ Unused
 SlateportCity_ContestHall_Text_ItsAppealTime:
+	tm_de 1023
 	.string "It's appeal time!\n"
 	.string "What should I lead with?$"
 
 @ Unused
 SlateportCity_ContestHall_Text_DidntPayAttentionToAppeal:
+	tm_de 1018
 	.string "They didn't pay much attention to\n"
 	.string "my POKéMON's appeal…\p"
 	.string "Humph, that JUDGE, he doesn't know\n"
@@ -224,6 +232,7 @@ SlateportCity_ContestHall_Text_DidntPayAttentionToAppeal:
 
 @ Unused
 SlateportCity_ContestHall_Text_RewardWithSageAdvice:
+	tm_de 1030
 	.string "Oh, hi! You must be a serious fan to get\n"
 	.string "this close to the action.\p"
 	.string "I'll reward your enthusiasm with\n"
@@ -237,12 +246,14 @@ SlateportCity_ContestHall_Text_RewardWithSageAdvice:
 
 @ Unused
 SlateportCity_ContestHall_Text_MoreFreakedOutThanMon:
+	tm_de 1027
 	.string "I can't do this! I'm more freaked out\n"
 	.string "than my POKéMON.\p"
 	.string "I'm shivering and my heart is racing!$"
 
 @ Unused
 SlateportCity_ContestHall_Text_BattleAndContestAlike:
+	tm_de 1017
 	.string "A battle and a CONTEST aren't the\n"
 	.string "same, but they are alike, too.\p"
 	.string "You need to work hard and believe\n"
@@ -250,6 +261,7 @@ SlateportCity_ContestHall_Text_BattleAndContestAlike:
 
 @ Unused
 SlateportCity_ContestHall_Text_MonLooksOnTopOfGame:
+	tm_de 1026
 	.string "That POKéMON looks like it's on top\n"
 	.string "of its game, huh?\p"
 	.string "A POKéMON that does good in the\n"
@@ -258,18 +270,21 @@ SlateportCity_ContestHall_Text_MonLooksOnTopOfGame:
 
 @ Unused
 SlateportCity_ContestHall_Text_MyMonBetterThanThatLot:
+	tm_de 1028
 	.string "Will you look at that sorry sight?\p"
 	.string "Heh, my POKéMON's absolutely better\n"
 	.string "than that lot!$"
 
 @ Unused
 SlateportCity_ContestHall_Text_GetUrgeToMoveWithMon:
+	tm_de 1020
 	.string "Don't you get the urge to move with\n"
 	.string "POKéMON if they're putting on an\l"
 	.string "energetic appeal?$"
 
 @ Unused
 SlateportCity_ContestHall_Text_HyperRankStage:
+	tm_de 1021
 	.string "POKéMON CONTESTS\n"
 	.string "HYPER RANK STAGE!$"
 

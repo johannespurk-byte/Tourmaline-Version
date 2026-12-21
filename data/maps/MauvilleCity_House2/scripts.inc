@@ -42,24 +42,29 @@ MauvilleCity_House2_EventScript_DeclineTrade::
 	end
 
 MauvilleCity_House2_Text_BuyHarborMailAtSlateport:
+	tm_de 260
 	.string "If I had a BIKE, it'd be easy to cycle to\n"
 	.string "SLATEPORT for some shopping.\p"
 	.string "I'd be able to buy HARBOR MAIL at the\n"
 	.string "POKéMON MART in SLATEPORT…$"
 
 MauvilleCity_House2_Text_TradeHarborMailForCoinCase:
+	tm_de 263
 	.string "Oh! You have HARBOR MAIL?\n"
 	.string "Will you trade it for a COIN CASE?$"
 
 MauvilleCity_House2_Text_IllTradeYouCoinCase:
+	tm_de 261
 	.string "Oh, I'm so happy!\n"
 	.string "Okay, I'll trade you a COIN CASE!$"
 
 MauvilleCity_House2_Text_UseCoinCaseAtGameCorner:
+	tm_de 264
 	.string "That COIN CASE can be used\n"
 	.string "at the GAME CORNER.$"
 
 MauvilleCity_House2_Text_ThatsDisappointing:
+	tm_de 262
 	.string "Oh, that's disappointing.\p"
 	.string "A COIN CASE is needed for the\n"
 	.string "GAME CORNER.$"
