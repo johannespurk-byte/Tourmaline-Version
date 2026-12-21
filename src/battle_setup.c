@@ -762,6 +762,114 @@ static void CB2_EndMarowakBattle(void)
     }
 }
 
+// Tourmaline: backgrounds chosen by the place of the battle.
+static const struct
+{
+    u16 map;
+    u8 environment;
+    bool8 onWater;
+} sTourmalinePlaceEnvironments[] =
+{
+    {MAP_PETALBURG_WOODS, BATTLE_ENVIRONMENT_FOREST, FALSE},
+    {MAP_ROUTE119, BATTLE_ENVIRONMENT_FOREST, FALSE},
+    {MAP_ROUTE113, BATTLE_ENVIRONMENT_ASH, FALSE},
+    {MAP_MT_PYRE_1F, BATTLE_ENVIRONMENT_BURIAL_GROUND, FALSE},
+    {MAP_MT_PYRE_2F, BATTLE_ENVIRONMENT_BURIAL_GROUND, FALSE},
+    {MAP_MT_PYRE_3F, BATTLE_ENVIRONMENT_BURIAL_GROUND, FALSE},
+    {MAP_MT_PYRE_4F, BATTLE_ENVIRONMENT_BURIAL_GROUND, FALSE},
+    {MAP_MT_PYRE_5F, BATTLE_ENVIRONMENT_BURIAL_GROUND, FALSE},
+    {MAP_MT_PYRE_6F, BATTLE_ENVIRONMENT_BURIAL_GROUND, FALSE},
+    {MAP_MT_PYRE_EXTERIOR, BATTLE_ENVIRONMENT_BURIAL_GROUND, FALSE},
+    {MAP_MT_PYRE_SUMMIT, BATTLE_ENVIRONMENT_BURIAL_GROUND, FALSE},
+    {MAP_MT_CHIMNEY, BATTLE_ENVIRONMENT_VOLCANO, FALSE},
+    {MAP_JAGGED_PASS, BATTLE_ENVIRONMENT_VOLCANO, FALSE},
+    {MAP_FIERY_PATH, BATTLE_ENVIRONMENT_VOLCANO, FALSE},
+    {MAP_MAGMA_HIDEOUT_1F, BATTLE_ENVIRONMENT_VOLCANO, FALSE},
+    {MAP_MAGMA_HIDEOUT_2F_1R, BATTLE_ENVIRONMENT_VOLCANO, FALSE},
+    {MAP_MAGMA_HIDEOUT_2F_2R, BATTLE_ENVIRONMENT_VOLCANO, FALSE},
+    {MAP_MAGMA_HIDEOUT_2F_3R, BATTLE_ENVIRONMENT_VOLCANO, FALSE},
+    {MAP_MAGMA_HIDEOUT_3F_1R, BATTLE_ENVIRONMENT_VOLCANO, FALSE},
+    {MAP_MAGMA_HIDEOUT_3F_2R, BATTLE_ENVIRONMENT_VOLCANO, FALSE},
+    {MAP_MAGMA_HIDEOUT_3F_3R, BATTLE_ENVIRONMENT_VOLCANO, FALSE},
+    {MAP_MAGMA_HIDEOUT_4F, BATTLE_ENVIRONMENT_VOLCANO, FALSE},
+    {MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM, BATTLE_ENVIRONMENT_ICE, FALSE},
+    {MAP_SKY_PILLAR_1F, BATTLE_ENVIRONMENT_SKY_PILLAR, FALSE},
+    {MAP_SKY_PILLAR_2F, BATTLE_ENVIRONMENT_SKY_PILLAR, FALSE},
+    {MAP_SKY_PILLAR_3F, BATTLE_ENVIRONMENT_SKY_PILLAR, FALSE},
+    {MAP_SKY_PILLAR_4F, BATTLE_ENVIRONMENT_SKY_PILLAR, FALSE},
+    {MAP_SKY_PILLAR_5F, BATTLE_ENVIRONMENT_SKY_PILLAR, FALSE},
+    {MAP_SKY_PILLAR_TOP, BATTLE_ENVIRONMENT_SOARING, FALSE},
+    {MAP_SKY_PILLAR_OUTSIDE, BATTLE_ENVIRONMENT_SOARING, FALSE},
+    {MAP_FORTREE_CITY, BATTLE_ENVIRONMENT_SOARING, FALSE},
+    {MAP_MOSSDEEP_CITY_SPACE_CENTER_1F, BATTLE_ENVIRONMENT_SPACE, FALSE},
+    {MAP_MOSSDEEP_CITY_SPACE_CENTER_2F, BATTLE_ENVIRONMENT_SPACE, FALSE},
+    {MAP_RUSTBORO_CITY_GYM, BATTLE_ENVIRONMENT_ARENA_ROCK, TRUE},
+    {MAP_DEWFORD_TOWN_GYM, BATTLE_ENVIRONMENT_ARENA_FIGHT, TRUE},
+    {MAP_MAUVILLE_CITY_GYM, BATTLE_ENVIRONMENT_ARENA_ELECTRIC, TRUE},
+    {MAP_LAVARIDGE_TOWN_GYM_1F, BATTLE_ENVIRONMENT_ARENA_FIRE, TRUE},
+    {MAP_LAVARIDGE_TOWN_GYM_B1F, BATTLE_ENVIRONMENT_ARENA_FIRE, TRUE},
+    {MAP_PETALBURG_CITY_GYM, BATTLE_ENVIRONMENT_ARENA_NORMAL, TRUE},
+    {MAP_FORTREE_CITY_GYM, BATTLE_ENVIRONMENT_ARENA_FLYING, TRUE},
+    {MAP_MOSSDEEP_CITY_GYM, BATTLE_ENVIRONMENT_ARENA_PSYCHIC, TRUE},
+    {MAP_SOOTOPOLIS_CITY_GYM_1F, BATTLE_ENVIRONMENT_ARENA_WATER, TRUE},
+    {MAP_SOOTOPOLIS_CITY_GYM_B1F, BATTLE_ENVIRONMENT_ARENA_WATER, TRUE},
+    {MAP_PEWTER_CITY_GYM, BATTLE_ENVIRONMENT_ARENA_ROCK, TRUE},
+    {MAP_CERULEAN_CITY_GYM, BATTLE_ENVIRONMENT_ARENA_WATER, TRUE},
+    {MAP_VERMILION_CITY_GYM, BATTLE_ENVIRONMENT_ARENA_ELECTRIC, TRUE},
+    {MAP_CELADON_CITY_GYM, BATTLE_ENVIRONMENT_ARENA_GRASS, TRUE},
+    {MAP_FUCHSIA_CITY_GYM, BATTLE_ENVIRONMENT_ARENA_POISON, TRUE},
+    {MAP_SAFFRON_CITY_GYM, BATTLE_ENVIRONMENT_ARENA_PSYCHIC, TRUE},
+    {MAP_CINNABAR_ISLAND_GYM, BATTLE_ENVIRONMENT_ARENA_FIRE, TRUE},
+    {MAP_VIRIDIAN_CITY_GYM, BATTLE_ENVIRONMENT_ARENA_GROUND, TRUE},
+};
+
+static enum BattleEnvironments Tourmaline_GetPlaceEnvironment(u16 tileBehavior)
+{
+    u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    bool32 onWater = MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior)
+                  || TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING);
+    u32 weather = GetSavedWeather();
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sTourmalinePlaceEnvironments); i++)
+    {
+        if (sTourmalinePlaceEnvironments[i].map == map)
+        {
+            if (onWater && !sTourmalinePlaceEnvironments[i].onWater)
+                break;
+            return sTourmalinePlaceEnvironments[i].environment;
+        }
+    }
+    if (onWater)
+        return BATTLE_ENVIRONMENT_COUNT;
+    if (MetatileBehavior_IsPuddle(tileBehavior))
+        return BATTLE_ENVIRONMENT_PUDDLE;
+    if (MetatileBehavior_IsShallowFlowingWater(tileBehavior))
+        return BATTLE_ENVIRONMENT_MARSH;
+    if (MetatileBehavior_IsIce(tileBehavior))
+        return BATTLE_ENVIRONMENT_ICE;
+    if (MetatileBehavior_IsAshGrass(tileBehavior) || weather == WEATHER_VOLCANIC_ASH)
+        return BATTLE_ENVIRONMENT_ASH;
+    if (MetatileBehavior_IsSandOrDeepSand(tileBehavior))
+    {
+        if (weather == WEATHER_SANDSTORM || map == MAP_ROUTE111)
+            return BATTLE_ENVIRONMENT_DESERT;
+        return BATTLE_ENVIRONMENT_BEACH;
+    }
+    if (MetatileBehavior_IsTallGrass(tileBehavior) || MetatileBehavior_IsLongGrass(tileBehavior))
+        return BATTLE_ENVIRONMENT_COUNT;
+    if (weather == WEATHER_SNOW)
+        return BATTLE_ENVIRONMENT_SNOW;
+    if (gMapHeader.mapType == MAP_TYPE_ROUTE || gMapHeader.mapType == MAP_TYPE_TOWN || gMapHeader.mapType == MAP_TYPE_CITY)
+    {
+        if (weather == WEATHER_RAIN || weather == WEATHER_RAIN_THUNDERSTORM || weather == WEATHER_DOWNPOUR)
+            return BATTLE_ENVIRONMENT_PUDDLE;
+        if (weather == WEATHER_FOG_HORIZONTAL || weather == WEATHER_FOG_DIAGONAL)
+            return BATTLE_ENVIRONMENT_SWAMP;
+    }
+    return BATTLE_ENVIRONMENT_COUNT;
+}
+
 enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
 {
     u16 tileBehavior;
@@ -773,6 +881,12 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
         PlayerGetDestCoords(&x, &y);
 
     tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
+
+    {
+        enum BattleEnvironments place = Tourmaline_GetPlaceEnvironment(tileBehavior);
+        if (place != BATTLE_ENVIRONMENT_COUNT)
+            return place;
+    }
 
     if (MetatileBehavior_IsTallGrass(tileBehavior))
         return BATTLE_ENVIRONMENT_GRASS;
@@ -821,7 +935,9 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE113) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE113))
         return BATTLE_ENVIRONMENT_SAND;
     if (GetSavedWeather() == WEATHER_SANDSTORM)
-        return BATTLE_ENVIRONMENT_SAND;
+        return BATTLE_ENVIRONMENT_DESERT;
+    if (gMapHeader.mapType == MAP_TYPE_CITY)
+        return BATTLE_ENVIRONMENT_CITY;
 
     return BATTLE_ENVIRONMENT_PLAIN;
 }

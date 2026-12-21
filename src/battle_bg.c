@@ -29,6 +29,7 @@
 #include "constants/battle_anim.h"
 #include "constants/battle_partner.h"
 #include "data/battle_environment.h"
+#include "tourmaline_raid.h"
 
 // .rodata
 
@@ -892,6 +893,88 @@ static void LoadBattleEnvironmentEntryGfx(u16 environment)
     DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].entry.tilemap, (void *)BG_SCREEN_ADDR(28));
 }
 
+// Tourmaline: backgrounds chosen by the opponent.
+static u32 Tourmaline_GetLegendEnvironment(u32 species)
+{
+    if (gSpeciesInfo[species].isUltraBeast)
+        return BATTLE_ENVIRONMENT_ULTRA_SPACE;
+    switch (gSpeciesInfo[species].natDexNum)
+    {
+    case NATIONAL_DEX_ETERNATUS:
+        return BATTLE_ENVIRONMENT_ETERNITY;
+    case NATIONAL_DEX_GIRATINA:
+        return BATTLE_ENVIRONMENT_DISTORTION_WORLD;
+    case NATIONAL_DEX_DEOXYS:
+    case NATIONAL_DEX_JIRACHI:
+    case NATIONAL_DEX_DIALGA:
+    case NATIONAL_DEX_PALKIA:
+    case NATIONAL_DEX_ARCEUS:
+        return BATTLE_ENVIRONMENT_SPACE;
+    case NATIONAL_DEX_NECROZMA:
+    case NATIONAL_DEX_SOLGALEO:
+    case NATIONAL_DEX_LUNALA:
+        return BATTLE_ENVIRONMENT_ULTRA_SPACE;
+    case NATIONAL_DEX_HO_OH:
+    case NATIONAL_DEX_LUGIA:
+    case NATIONAL_DEX_LATIAS:
+    case NATIONAL_DEX_LATIOS:
+    case NATIONAL_DEX_ZAPDOS:
+    case NATIONAL_DEX_TORNADUS:
+    case NATIONAL_DEX_THUNDURUS:
+    case NATIONAL_DEX_LANDORUS:
+    case NATIONAL_DEX_ENAMORUS:
+        return BATTLE_ENVIRONMENT_SOARING;
+    case NATIONAL_DEX_ARTICUNO:
+    case NATIONAL_DEX_REGICE:
+    case NATIONAL_DEX_KYUREM:
+    case NATIONAL_DEX_GLASTRIER:
+        return BATTLE_ENVIRONMENT_SNOW;
+    case NATIONAL_DEX_MOLTRES:
+    case NATIONAL_DEX_ENTEI:
+    case NATIONAL_DEX_HEATRAN:
+    case NATIONAL_DEX_VOLCANION:
+        return BATTLE_ENVIRONMENT_VOLCANO;
+    case NATIONAL_DEX_MEW:
+    case NATIONAL_DEX_CELEBI:
+    case NATIONAL_DEX_SHAYMIN:
+    case NATIONAL_DEX_VIRIZION:
+    case NATIONAL_DEX_ZARUDE:
+        return BATTLE_ENVIRONMENT_FOREST;
+    case NATIONAL_DEX_MARSHADOW:
+    case NATIONAL_DEX_SPECTRIER:
+        return BATTLE_ENVIRONMENT_BURIAL_GROUND;
+    default:
+        break;
+    }
+    return BATTLE_ENVIRONMENT_COUNT;
+}
+
+static u32 Tourmaline_GetOpponentEnvironment(void)
+{
+    if (Tourmaline_IsRaidActive())
+        return BATTLE_ENVIRONMENT_RAID;
+    if (IsTrainerBattle())
+    {
+        switch (GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA))
+        {
+        case TRAINER_CLASS_TEAM_LICHT:
+        case TRAINER_CLASS_LICHT_ADMIN:
+        case TRAINER_CLASS_LICHT_LEADER:
+            return BATTLE_ENVIRONMENT_LICHT;
+        case TRAINER_CLASS_TEAM_ETERNITY:
+        case TRAINER_CLASS_ETERNITY_ADMIN:
+        case TRAINER_CLASS_ETERNITY_LEADER:
+            return BATTLE_ENVIRONMENT_ETERNITY;
+        default:
+            break;
+        }
+        if (gBattleEnvironment >= BATTLE_ENVIRONMENT_ARENA_NORMAL && gBattleEnvironment <= BATTLE_ENVIRONMENT_ARENA_GROUND)
+            return gBattleEnvironment;
+        return BATTLE_ENVIRONMENT_COUNT;
+    }
+    return Tourmaline_GetLegendEnvironment(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES));
+}
+
 static u8 GetBattleEnvironmentOverride(void)
 {
     u8 battleScene = GetCurrentMapBattleScene();
@@ -904,6 +987,8 @@ static u8 GetBattleEnvironmentOverride(void)
     }
     else if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_EREADER_TRAINER))
         return BATTLE_ENVIRONMENT_FRONTIER;
+    else if (Tourmaline_GetOpponentEnvironment() != BATTLE_ENVIRONMENT_COUNT)
+        return Tourmaline_GetOpponentEnvironment();
     else if (HasAnyBattleFlags(BATTLE_TYPE_LEGENDARY))
     {
         switch (GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES))
