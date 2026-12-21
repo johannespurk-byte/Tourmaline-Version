@@ -40,6 +40,8 @@
 #include "pokeblock.h"
 #include "pokemon.h"
 #include "tourmaline_raid.h"
+#include "tourmaline_names.h"
+#include "tourmaline_lang.h"
 #include "pokemon_animation.h"
 #include "pokemon_icon.h"
 #include "pokemon_summary_screen.h"
@@ -3181,6 +3183,8 @@ const u8 *GetSpeciesName(enum Species species)
     species = SanitizeSpeciesId(species);
     if (gSpeciesInfo[species].speciesName[0] == 0)
         return gSpeciesInfo[SPECIES_NONE].speciesName;
+    if (Tourmaline_IsGerman() && gTourmalineSpeciesNamesDe[species] != NULL)
+        return gTourmalineSpeciesNamesDe[species];
     return gSpeciesInfo[species].speciesName;
 }
 
@@ -3197,6 +3201,8 @@ const u8 *GetSpeciesPokedexDescription(enum Species species)
     species = SanitizeSpeciesId(species);
     if (gSpeciesInfo[species].description == NULL)
         return gSpeciesInfo[SPECIES_NONE].description;
+    if (Tourmaline_IsGerman() && gTourmalineSpeciesDescsDe[species] != NULL)
+        return gTourmalineSpeciesDescsDe[species];
     return gSpeciesInfo[species].description;
 }
 

@@ -145,7 +145,7 @@ for p in sorted(glob.glob('src/*.c')):
         files[p] = s2
         total += a + b + c
         print('%-36s abilities %2d  moves %d  species %d' % (p, a, b, c))
-    else:
+    elif p not in ('src/pokemon.c', 'src/item.c'):  # those two were patched above
         del files[p]
 
 for p, s in files.items():

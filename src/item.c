@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_names.h"
 #include "tourmaline_lang.h"
 #include "item.h"
 #include "berry.h"
@@ -168,7 +169,7 @@ const u8 sText_s[] =_("s");
 
 u8 *CopyItemNameHandlePlural(enum Item itemId, u8 *dst, u32 quantity)
 {
-    if (quantity == 1)
+    if (quantity == 1 || Tourmaline_IsGerman()) // German: the name as it is, without an English plural
     {
         return StringCopy(dst, GetItemName(itemId));
     }
@@ -856,6 +857,9 @@ const u8 *GetItemName(enum Item itemId)
         }
     }
 
+    if (Tourmaline_IsGerman() && itemId < ITEMS_COUNT && gTourmalineItemNamesDe[itemId] != NULL)
+        return gTourmalineItemNamesDe[itemId];
+
     return name == NULL ? gQuestionMarksItemName : name;
 }
 
@@ -905,7 +909,10 @@ u32 GetItemHoldEffectParam(enum Item itemId)
 
 const u8 *GetItemDescription(enum Item itemId)
 {
-    return gItemsInfo[SanitizeItemId(itemId)].description;
+    itemId = SanitizeItemId(itemId);
+    if (Tourmaline_IsGerman() && gTourmalineItemDescsDe[itemId] != NULL)
+        return gTourmalineItemDescsDe[itemId];
+    return gItemsInfo[itemId].description;
 }
 
 u8 GetItemImportance(enum Item itemId)

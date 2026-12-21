@@ -3585,7 +3585,7 @@ static void PrintMonAbilityDescription(void)
     if (BXPY_ShouldHideEnemyAbility(sMonSummaryScreen->mode))
         PrintTextOnWindowToFit(AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ABILITY), COMPOUND_STRING("???"), 0, 17, 0, 0);
     else
-        PrintTextOnWindowToFit(AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ABILITY), gAbilitiesInfo[ability].description, 0, 17, 0, 0);
+        PrintTextOnWindowToFit(AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ABILITY), GetAbilityDescription(ability), 0, 17, 0, 0);
 }
 
 static void BufferMonTrainerMemo(void)

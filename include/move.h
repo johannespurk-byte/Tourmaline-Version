@@ -281,6 +281,7 @@ static inline enum Move SanitizeMoveId(enum Move moveId)
 }
 
 const u8 *Tourmaline_GermanMoveName(u32 move);
+const u8 *Tourmaline_GermanMoveDescription(u32 move);
 
 static inline const u8 *GetMoveName(enum Move moveId)
 {
@@ -297,9 +298,13 @@ static inline enum BattleMoveEffects GetMoveEffect(enum Move moveId)
 
 static inline const u8 *GetMoveDescription(enum Move moveId)
 {
+    const u8 *german;
     moveId = SanitizeMoveId(moveId);
     if (GetMoveEffect(moveId) == EFFECT_PLACEHOLDER)
         return gNotDoneYetDescription;
+    german = Tourmaline_GermanMoveDescription(moveId);
+    if (german != NULL)
+        return german;
     return gMovesInfo[moveId].description;
 }
 
