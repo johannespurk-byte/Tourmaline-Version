@@ -47,15 +47,15 @@ NewMauville_Entrance_EventScript_DontOpenDoor::
 	end
 
 NewMauville_Entrance_Text_DoorIsLocked:
-	tm_de 1307
+	tm_de 1399
 	.string "The door is locked.$"
 
 NewMauville_Entrance_Text_UseBasementKey:
-	tm_de 1308
+	tm_de 1400
 	.string "Use the BASEMENT KEY?$"
 
 NewMauville_Entrance_Text_UsedBasementKey:
-	tm_de 1309
+	tm_de 1401
 	.string "{PLAYER} used the BASEMENT KEY.\p"
 	.string "The door opened!$"
 

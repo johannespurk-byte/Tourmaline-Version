@@ -69,52 +69,52 @@ Route119_WeatherInstitute_1F_EventScript_Grunt4::
 	end
 
 Route119_WeatherInstitute_1F_Text_Grunt1Intro:
-	tm_de 2005
+	tm_de 2810
 	.string "The BOSS got interested in\n"
 	.string "the research they have going here,\l"
 	.string "so he sent us out.\p"
 	.string "You quit meddling!$"
 
 Route119_WeatherInstitute_1F_Text_Grunt1Defeat:
-	tm_de 2004
+	tm_de 2809
 	.string "Blast it…\n"
 	.string "Blasted by a kid…$"
 
 Route119_WeatherInstitute_1F_Text_Grunt1PostBattle:
-	tm_de 2006
+	tm_de 2811
 	.string "Our BOSS knows everything.\p"
 	.string "But I'm just a GRUNT. What would I know\n"
 	.string "about what he's thinking?$"
 
 Route119_WeatherInstitute_1F_Text_Grunt4Intro:
-	tm_de 2008
+	tm_de 2813
 	.string "Huh?\n"
 	.string "What's a kid doing here?$"
 
 Route119_WeatherInstitute_1F_Text_Grunt4Defeat:
-	tm_de 2007
+	tm_de 2812
 	.string "Huh?\n"
 	.string "I lost?!$"
 
 Route119_WeatherInstitute_1F_Text_Grunt4PostBattle:
-	tm_de 2009
+	tm_de 2814
 	.string "Oh, no…\n"
 	.string "I'll catch an earful for losing to a kid…\p"
 	.string "I should just take a nap in the bed…$"
 
 Route119_WeatherInstitute_1F_Text_EveryoneWentUpstairs:
-	tm_de 2003
+	tm_de 2808
 	.string "While I was sleeping, everyone went\n"
 	.string "upstairs!$"
 
 Route119_WeatherInstitute_1F_Text_WowYoureStrong:
-	tm_de 2014
+	tm_de 2819
 	.string "Wow, you're really strong!\p"
 	.string "I wish I could be a POKéMON TRAINER\n"
 	.string "like you!$"
 
 Route119_WeatherInstitute_1F_Text_ProfStudyingRain:
-	tm_de 2011
+	tm_de 2816
 	.string "The PROFESSOR loves rain.\n"
 	.string "That's a fact.\p"
 	.string "But if it keeps raining, people will be in\n"
@@ -123,7 +123,7 @@ Route119_WeatherInstitute_1F_Text_ProfStudyingRain:
 	.string "if the rain can be put to good use.$"
 
 Route119_WeatherInstitute_1F_Text_NoticingAbnormalWeather:
-	tm_de 2010
+	tm_de 2815
 	.string "On the 2nd floor of the INSTITUTE,\n"
 	.string "we study the weather patterns over\l"
 	.string "the HOENN region.\p"
@@ -132,14 +132,14 @@ Route119_WeatherInstitute_1F_Text_NoticingAbnormalWeather:
 	.string "heavy rain lately…$"
 
 Route119_WeatherInstitute_1F_Text_WhatWereAquasUpTo:
-	tm_de 2013
+	tm_de 2818
 	.string "Hello!\n"
 	.string "We've been saved by your actions!\p"
 	.string "What I don't understand is what on\n"
 	.string "earth the AQUAS were up to.$"
 
 Route119_WeatherInstitute_1F_Text_TakeRestInBed:
-	tm_de 2012
+	tm_de 2817
 	.string "There's a bed…\n"
 	.string "Let's take a rest.$"
 

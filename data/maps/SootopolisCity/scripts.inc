@@ -1365,31 +1365,31 @@ SootopolisCity_Movement_DestroyTask::
 	step_end
 
 SootopolisCity_Text_GymSign:
-	tm_de 2700
+	tm_de 3968
 	.string "SOOTOPOLIS CITY POKéMON GYM\n"
 	.string "LEADER: JUAN\p"
 	.string "“The GYM LEADER with the beauty\n"
 	.string "of pure water!”$"
 
 SootopolisCity_Text_CitySign:
-	tm_de 2687
+	tm_de 3955
 	.string "SOOTOPOLIS CITY\p"
 	.string "“The mystical city where history\n"
 	.string "slumbers.”$"
 
 SootopolisCity_Text_DoorIsClosed:
-	tm_de 2691
+	tm_de 3959
 	.string "The door is closed.$"
 
 SootopolisCity_Text_PhysicallyFitLivingHere:
-	tm_de 2711
+	tm_de 3979
 	.string "Diving in the sea. Climbing up and\n"
 	.string "down stairs all the time…\p"
 	.string "If you live in this town, you end up\n"
 	.string "getting physically fit.$"
 
 SootopolisCity_Text_GiantPokemonSuddenlyAppeared:
-	tm_de 2695
+	tm_de 3963
 	.string "These giant POKéMON suddenly appeared\n"
 	.string "in the middle of the city!\p"
 	.string "And, I've never seen them before!\p"
@@ -1399,66 +1399,66 @@ SootopolisCity_Text_GiantPokemonSuddenlyAppeared:
 	.string "POKéMON?$"
 
 SootopolisCity_Text_WhatIsThatGreenPokemon:
-	tm_de 2725
+	tm_de 3993
 	.string "What? What? What?\n"
 	.string "What is that green POKéMON?!$"
 
 SootopolisCity_Text_WhereDidLegendariesGo:
-	tm_de 2726
+	tm_de 3994
 	.string "GROUDON and KYOGRE…\n"
 	.string "Where did they go?\p"
 	.string "Will they cause droughts or downpours\n"
 	.string "somewhere else?$"
 
 SootopolisCity_Text_TwoPokemonArentAngry:
-	tm_de 2723
+	tm_de 3991
 	.string "I just get this sense somehow that\n"
 	.string "the two POKéMON aren't angry.\p"
 	.string "I think… They probably can't control\n"
 	.string "their own power…$"
 
 SootopolisCity_Text_FlyingMonStoppedRampage:
-	tm_de 2694
+	tm_de 3962
 	.string "That flying POKéMON came down from\n"
 	.string "the sky and stopped the rampaging\l"
 	.string "POKéMON…$"
 
 SootopolisCity_Text_WonderWhatWorldIsLike:
-	tm_de 2727
+	tm_de 3995
 	.string "I… I've never been out of this city.\p"
 	.string "I wonder what the world is like on\n"
 	.string "the other side of this round sky?$"
 
 SootopolisCity_Text_ThisIsWicked:
-	tm_de 2721
+	tm_de 3989
 	.string "Wow!\n"
 	.string "This is wicked!$"
 
 SootopolisCity_Text_ThatWasWicked:
-	tm_de 2720
+	tm_de 3988
 	.string "Wow!\n"
 	.string "That was wicked!$"
 
 SootopolisCity_Text_GoRedAndBlueMon:
-	tm_de 2697
+	tm_de 3965
 	.string "Go for it, red POKéMON!\n"
 	.string "Don't back off, blue POKéMON!$"
 
 SootopolisCity_Text_DoYouKnowMonNames:
-	tm_de 2689
+	tm_de 3957
 	.string "… … … … … …\p"
 	.string "Hi, do you know the names of those\n"
 	.string "POKéMON fighting over there?$"
 
 SootopolisCity_Text_GreenOneSettlesThings:
-	tm_de 2698
+	tm_de 3966
 	.string "I was wondering which one would win,\n"
 	.string "the red one or the blue one, but, oh no,\l"
 	.string "it's the green one that settles things!\p"
 	.string "Talk about a huge turn of events!$"
 
 SootopolisCity_Text_SeeingLegendWithOwnEyes:
-	tm_de 2714
+	tm_de 3982
 	.string "There's an ancient legend that claims\n"
 	.string "the land and sea were shaped by\l"
 	.string "a colossal battle between POKéMON.\p"
@@ -1468,7 +1468,7 @@ SootopolisCity_Text_SeeingLegendWithOwnEyes:
 	.string "witness to something this huge!$"
 
 SootopolisCity_Text_SawLegendWithOwnEyes:
-	tm_de 2713
+	tm_de 3981
 	.string "There's an ancient legend that claims\n"
 	.string "the land and sea were shaped by\l"
 	.string "a colossal battle between POKéMON.\p"
@@ -1478,27 +1478,27 @@ SootopolisCity_Text_SawLegendWithOwnEyes:
 	.string "witness to something this huge!$"
 
 SootopolisCity_Text_BigPokemonFighting:
-	tm_de 2683
+	tm_de 3951
 	.string "A big POKéMON is fighting with\n"
 	.string "another big POKéMON!\p"
 	.string "Please, someone make them stop!$"
 
 SootopolisCity_Text_PrettyMonCameFromSky:
-	tm_de 2712
+	tm_de 3980
 	.string "A pretty POKéMON came down from\n"
 	.string "the sky…$"
 
 SootopolisCity_Text_SootopolisWillBeWrecked:
-	tm_de 2718
+	tm_de 3986
 	.string "Oh, no!\n"
 	.string "SOOTOPOLIS CITY will get wrecked!$"
 
 SootopolisCity_Text_SootopolisDidntGetWrecked:
-	tm_de 2716
+	tm_de 3984
 	.string "SOOTOPOLIS CITY didn't get wrecked!$"
 
 SootopolisCity_Text_NoOrdinaryTourist:
-	tm_de 2710
+	tm_de 3978
 	.string "Hm!\n"
 	.string "You've come all the way to SOOTOPOLIS?\l"
 	.string "You're no ordinary tourist.\p"
@@ -1506,11 +1506,11 @@ SootopolisCity_Text_NoOrdinaryTourist:
 	.string "an extraordinary tourist, either.$"
 
 SootopolisCity_Text_CityRegainedCalm:
-	tm_de 2686
+	tm_de 3954
 	.string "The city has regained its calm…$"
 
 SootopolisCity_Text_CaveOfOriginPleaseLeave:
-	tm_de 2684
+	tm_de 3952
 	.string "Who might you be?\p"
 	.string "This is the CAVE OF ORIGIN.\p"
 	.string "The spirits of POKéMON, becalmed at\n"
@@ -1518,7 +1518,7 @@ SootopolisCity_Text_CaveOfOriginPleaseLeave:
 	.string "Please leave.$"
 
 SootopolisCity_Text_LeadSuperiorTrainerToCave:
-	tm_de 2706
+	tm_de 3974
 	.string "A person with a strong will and\n"
 	.string "superior talent…\p"
 	.string "A TRAINER who has knowledge and\n"
@@ -1528,20 +1528,20 @@ SootopolisCity_Text_LeadSuperiorTrainerToCave:
 	.string "TRAINER to this CAVE.$"
 
 SootopolisCity_Text_AwakenedPokemonClash:
-	tm_de 2682
+	tm_de 3950
 	.string "Oh, my…\p"
 	.string "The clash between the two awakened\n"
 	.string "POKéMON was quelled by the awakening\l"
 	.string "of a third POKéMON…$"
 
 SootopolisCity_Text_CaveOfOriginSleepsToo:
-	tm_de 2685
+	tm_de 3953
 	.string "This is the CAVE OF ORIGIN…\p"
 	.string "With the passing of the crisis,\n"
 	.string "the cave, too, shall sleep…$"
 
 SootopolisCity_Text_SootopolisSkyBeautiful:
-	tm_de 2717
+	tm_de 3985
 	.string "SOOTOPOLIS sprang up as a town in\n"
 	.string "the crater of a volcano.\p"
 	.string "If you look up at the sky, the lip of\n"
@@ -1551,18 +1551,18 @@ SootopolisCity_Text_SootopolisSkyBeautiful:
 	.string "SOOTOPOLIS the most beautiful.$"
 
 SootopolisCity_Text_GiganticPokemonFight:
-	tm_de 2696
+	tm_de 3964
 	.string "When two POKéMON that gigantic\n"
 	.string "are fighting that savagely, there's\l"
 	.string "not much that we can do.$"
 
 SootopolisCity_Text_FearedWorstWhenPokemonFlewDown:
-	tm_de 2693
+	tm_de 3961
 	.string "When that third POKéMON flew down,\n"
 	.string "I feared the worst.$"
 
 SootopolisCity_Text_NightSkyFavoriteScenery:
-	tm_de 2709
+	tm_de 3977
 	.string "A circle of a night sky framed by\n"
 	.string "the crater of a volcano…\p"
 	.string "And in that ring, stars flicker and\n"
@@ -1570,7 +1570,7 @@ SootopolisCity_Text_NightSkyFavoriteScenery:
 	.string "It's my favorite scenery.$"
 
 SootopolisCity_Text_WeatherWentWild:
-	tm_de 2724
+	tm_de 3992
 	.string "The weather was clear this morning,\n"
 	.string "but…\p"
 	.string "All of a sudden, dark clouds brewed up,\n"
@@ -1582,14 +1582,14 @@ SootopolisCity_Text_WeatherWentWild:
 	.string "POKéMON?$"
 
 SootopolisCity_Text_YouBroughtFlyingMon:
-	tm_de 2728
+	tm_de 3996
 	.string "Oh?\p"
 	.string "It was you who brought that flying\n"
 	.string "POKéMON here?\p"
 	.string "Well, aren't you amazing!$"
 
 SootopolisCity_Text_GroudonPleaseStop:
-	tm_de 2699
+	tm_de 3967
 	.string "MAXIE: G… GROUDON…\n"
 	.string "Please! Stop what you're doing!\p"
 	.string "I know the extent of your power now!\p"
@@ -1597,7 +1597,7 @@ SootopolisCity_Text_GroudonPleaseStop:
 	.string "SOOTOPOLIS, will be utterly ruined!$"
 
 SootopolisCity_Text_AfterAllOurScheming:
-	tm_de 2680
+	tm_de 3948
 	.string "MAXIE: So the super-ancient POKéMON\n"
 	.string "weren't only GROUDON and KYOGRE…\p"
 	.string "After all our fruitless scheming and\n"
@@ -1608,7 +1608,7 @@ SootopolisCity_Text_AfterAllOurScheming:
 	.string "Fuhahaha…$"
 
 SootopolisCity_Text_KyogreCalmDown:
-	tm_de 2705
+	tm_de 3973
 	.string "ARCHIE: KYOGRE! What's wrong?!\n"
 	.string "Look over here! It's the RED ORB!\l"
 	.string "Calm down! KYOGRE!\p"
@@ -1618,7 +1618,7 @@ SootopolisCity_Text_KyogreCalmDown:
 	.string "It's not responding at all!$"
 
 SootopolisCity_Text_TryingMeaninglessToPokemon:
-	tm_de 2722
+	tm_de 3990
 	.string "ARCHIE: KYOGRE and GROUDON both\n"
 	.string "flew off to who knows where.\p"
 	.string "The weather in HOENN has returned\n"
@@ -1630,7 +1630,7 @@ SootopolisCity_Text_TryingMeaninglessToPokemon:
 	.string "to POKéMON…$"
 
 SootopolisCity_Text_InvolvedWithCrisisComeWithMe:
-	tm_de 2703
+	tm_de 3971
 	.string "STEVEN: Those POKéMON fighting…\n"
 	.string "GROUDON… And KYOGRE…\p"
 	.string "The two super-ancient POKéMON\n"
@@ -1646,7 +1646,7 @@ SootopolisCity_Text_InvolvedWithCrisisComeWithMe:
 	.string "Come with me, please.$"
 
 SootopolisCity_Text_DoesThisMakeYourFearPokemon:
-	tm_de 2690
+	tm_de 3958
 	.string "STEVEN: Listen, {PLAYER}{KUN}.\p"
 	.string "Does seeing GROUDON and KYOGRE make\n"
 	.string "you think POKéMON are to be feared?\p"
@@ -1656,7 +1656,7 @@ SootopolisCity_Text_DoesThisMakeYourFearPokemon:
 	.string "You already know.$"
 
 SootopolisCity_Text_HereWereAreHelpWallace:
-	tm_de 2702
+	tm_de 3970
 	.string "STEVEN: Okay, here we are!\p"
 	.string "Inside here you'll find someone named\n"
 	.string "WALLACE.\p"
@@ -1664,31 +1664,31 @@ SootopolisCity_Text_HereWereAreHelpWallace:
 	.string "help him…$"
 
 SootopolisCity_Text_KnowWhatsNeededToHelpHim:
-	tm_de 2704
+	tm_de 3972
 	.string "STEVEN: I think you have what's\n"
 	.string "needed to help him…$"
 
 SootopolisCity_Text_NeverBeenToSkyPillar:
-	tm_de 2708
+	tm_de 3976
 	.string "STEVEN: The SKY PILLAR…\p"
 	.string "I've never been there.\n"
 	.string "I wonder where it could be?$"
 
 SootopolisCity_Text_SoThatsRayquaza:
-	tm_de 2715
+	tm_de 3983
 	.string "STEVEN: So that's RAYQUAZA…\p"
 	.string "It's incredible how the two rampaging\n"
 	.string "POKéMON would flee from it in fear…$"
 
 SootopolisCity_Text_MaxieArchieLeft:
-	tm_de 2707
+	tm_de 3975
 	.string "STEVEN: It looks like both MAXIE and\n"
 	.string "ARCHIE have gone away somewhere.\p"
 	.string "Perhaps they've gone to MT. PYRE to\n"
 	.string "return those ORBS…$"
 
 SootopolisCity_Text_HaventYouScaledSkyPillar:
-	tm_de 2701
+	tm_de 3969
 	.string "WALLACE: Oh?\n"
 	.string "{PLAYER}{KUN}?\p"
 	.string "Haven't you scaled the SKY PILLAR\n"
@@ -1697,7 +1697,7 @@ SootopolisCity_Text_HaventYouScaledSkyPillar:
 	.string "the top of the SKY PILLAR…$"
 
 SootopolisCity_Text_AquaMagmaDidntMeanHarm:
-	tm_de 2681
+	tm_de 3949
 	.string "WALLACE: {PLAYER}{KUN}…\p"
 	.string "The leaders of TEAM MAGMA and AQUA,\n"
 	.string "I don't think they meant harm.\p"
@@ -1705,7 +1705,7 @@ SootopolisCity_Text_AquaMagmaDidntMeanHarm:
 	.string "have to say for themselves.$"
 
 SootopolisCity_Text_ThankYouForHelpAcceptThis:
-	tm_de 2719
+	tm_de 3987
 	.string "WALLACE: {PLAYER}{KUN}…\n"
 	.string "My eyes didn't deceive me.\p"
 	.string "Thanks to your help, SOOTOPOLIS…\n"
@@ -1715,7 +1715,7 @@ SootopolisCity_Text_ThankYouForHelpAcceptThis:
 	.string "Please accept it.$"
 
 SootopolisCity_Text_ExplainWaterfallGoToGym:
-	tm_de 2692
+	tm_de 3960
 	.string "That HIDDEN MACHINE contains\n"
 	.string "WATERFALL.\p"
 	.string "If you have the RAIN BADGE, a POKéMON\n"
@@ -1729,7 +1729,7 @@ SootopolisCity_Text_ExplainWaterfallGoToGym:
 	.string "that door.$"
 
 SootopolisCity_Text_DazzledByMentor:
-	tm_de 2688
+	tm_de 3956
 	.string "WALLACE: I'm sure that you will be\n"
 	.string "dazzled by my mentor's breathtakingly\l"
 	.string "elegant battle style.$"

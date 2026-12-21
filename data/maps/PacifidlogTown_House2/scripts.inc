@@ -91,7 +91,7 @@ PacifidlogTown_House2_EventScript_UnhappyAzurill::
 	end
 
 PacifidlogTown_House2_Text_ChairmansYoungerBrotherOnVacation:
-	tm_de 1337
+	tm_de 1429
 	.string "Er-hem!\p"
 	.string "I am the POKéMON FAN CLUB's most\n"
 	.string "important person, the CHAIRMAN's\l"
@@ -100,38 +100,38 @@ PacifidlogTown_House2_Text_ChairmansYoungerBrotherOnVacation:
 	.string "POKéMON, yes, indeed.$"
 
 PacifidlogTown_House2_Text_AhYourPokemon:
-	tm_de 1336
+	tm_de 1428
 	.string "Ah!\n"
 	.string "Your POKéMON…$"
 
 PacifidlogTown_House2_Text_AdoringPokemonTakeThis:
-	tm_de 1335
+	tm_de 1427
 	.string "It clearly likes you very much.\p"
 	.string "A POKéMON that adoring and adorable\n"
 	.string "deserves a TM like this, no?$"
 
 PacifidlogTown_House2_Text_PutInSomeMoreEffort:
-	tm_de 1341
+	tm_de 1433
 	.string "Hmm…\n"
 	.string "It's not bad, but it's also not good.\p"
 	.string "You, as the TRAINER, need to put in\n"
 	.string "some more effort.$"
 
 PacifidlogTown_House2_Text_ViciousPokemonTakeThis:
-	tm_de 1345
+	tm_de 1437
 	.string "It has a vicious look to it.\p"
 	.string "A frightening POKéMON like that\n"
 	.string "deserves a TM like this.$"
 
 PacifidlogTown_House2_Text_ExplainReturnFrustration:
-	tm_de 1339
+	tm_de 1431
 	.string "If a POKéMON likes you a lot, RETURN's\n"
 	.string "power is enhanced.\p"
 	.string "If it doesn't like you, FRUSTRATION's\n"
 	.string "power goes up.$"
 
 PacifidlogTown_House2_Text_GetGoodTMInXDays:
-	tm_de 1340
+	tm_de 1432
 	.string "Oh, yes. In about {STR_VAR_1} or so days,\n"
 	.string "I should be getting a good TM or two.\p"
 	.string "You should come see me then.\n"
@@ -139,20 +139,20 @@ PacifidlogTown_House2_Text_GetGoodTMInXDays:
 	.string "your POKéMON.$"
 
 PacifidlogTown_House2_Text_Rurii:
-	tm_de 1342
+	tm_de 1434
 	.string "AZURILL: Rurii.$"
 
 PacifidlogTown_House2_Text_VeryFriendlyWithTrainer:
-	tm_de 1344
+	tm_de 1436
 	.string "It appears to be very friendly with the\n"
 	.string "TRAINER.$"
 
 PacifidlogTown_House2_Text_Rururi:
-	tm_de 1343
+	tm_de 1435
 	.string "AZURILL: Rururi!$"
 
 PacifidlogTown_House2_Text_DoesntLikeTrainerVeryMuch:
-	tm_de 1338
+	tm_de 1430
 	.string "It doesn't appear to like the TRAINER\n"
 	.string "very much.$"
 

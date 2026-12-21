@@ -61,30 +61,37 @@ ApricornTree_EventScript_CancelPickingApricorn::
 	end
 
 ApricornTree_Text_Intro:
+	tm_de 59
 	.string "It's an Apricorn Tree!$"
 
 ApricornTree_Text_Empty:
+	tm_de 58
 	.string "There are no Apricorns…$"
 
 ApricornTree_Text_WantToPick:
+	tm_de 63
 	.string "…It's {STR_VAR_2} {STR_VAR_1}!\n"
 	.string "Do you want to pick the\l"
 	.string "{STR_VAR_1}?$"
 
 ApricornTree_Text_PickedTheApricorn:
+	tm_de 60
 	.string "{PLAYER} obtained\n"
 	.string "{STR_VAR_2} {STR_VAR_1}.$"
 
 ApricornTree_Text_PutAwayApricorn:
+	tm_de 62
 	.string "{PLAYER} put away the\n"
 	.string "{STR_VAR_1} in\l"
 	.string "the BAG's {STR_VAR_3} POCKET.$"
 
 ApricornTree_Text_PocketFull:
+	tm_de 61
 	.string "The BAG's {STR_VAR_3} POCKET is full.\p"
 	.string "{PLAYER} gave up on the\n"
 	.string "{STR_VAR_1}…$"
 
 ApricornTree_Text_ApricornLeftUnpicked:
+	tm_de 57
 	.string "{PLAYER} gave up on the\n"
 	.string "{STR_VAR_1}…$"

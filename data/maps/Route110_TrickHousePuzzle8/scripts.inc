@@ -28,7 +28,7 @@ Route110_TrickHousePuzzle8_EventScript_Leroy::
 	end
 
 Route110_TrickHousePuzzle8_Text_WroteSecretCodeLockOpened::
-	tm_de 1846
+	tm_de 2226
 	.string "{PLAYER} wrote down the secret code\n"
 	.string "on the door.\p"
 	.string "“TRICK MASTER I love.”\n"
@@ -36,46 +36,46 @@ Route110_TrickHousePuzzle8_Text_WroteSecretCodeLockOpened::
 	.string "The lock clicked open!$"
 
 Route110_TrickHousePuzzle8_Text_VincentIntro:
-	tm_de 1844
+	tm_de 2224
 	.string "Not many TRAINERS have made it\n"
 	.string "this far.$"
 
 Route110_TrickHousePuzzle8_Text_VincentDefeat:
-	tm_de 1843
+	tm_de 2223
 	.string "That must mean you're tough, too…$"
 
 Route110_TrickHousePuzzle8_Text_VincentPostBattle:
-	tm_de 1845
+	tm_de 2225
 	.string "You've beaten the POKéMON LEAGUE\n"
 	.string "CHAMPION? That's too much!$"
 
 Route110_TrickHousePuzzle8_Text_KeiraIntro:
-	tm_de 1838
+	tm_de 2218
 	.string "Consider yourself lucky to be\n"
 	.string "battling me!$"
 
 Route110_TrickHousePuzzle8_Text_KeiraDefeat:
-	tm_de 1837
+	tm_de 2217
 	.string "This isn't right!\n"
 	.string "I can't lose!$"
 
 Route110_TrickHousePuzzle8_Text_KeiraPostBattle:
-	tm_de 1839
+	tm_de 2219
 	.string "It's a miracle that you beat me.\n"
 	.string "You can brag about it.$"
 
 Route110_TrickHousePuzzle8_Text_LeroyIntro:
-	tm_de 1841
+	tm_de 2221
 	.string "You've been slugging through the TRICK\n"
 	.string "HOUSE challenge, too.$"
 
 Route110_TrickHousePuzzle8_Text_LeroyDefeat:
-	tm_de 1840
+	tm_de 2220
 	.string "I see…\n"
 	.string "You possess an extraordinary style.$"
 
 Route110_TrickHousePuzzle8_Text_LeroyPostBattle:
-	tm_de 1842
+	tm_de 2222
 	.string "Seeing someone like you should please\n"
 	.string "the TRICK MASTER.$"
 

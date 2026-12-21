@@ -20,25 +20,25 @@ SootopolisCity_House3_EventScript_Girl::
 	end
 
 SootopolisCity_House3_Text_JuanHasManyFansDoYou:
-	tm_de 2631
+	tm_de 3899
 	.string "You're a POKéMON TRAINER, aren't you?\p"
 	.string "SOOTOPOLIS's JUAN has many fans.\n"
 	.string "Even more than his student WALLACE!\p"
 	.string "Do you have any?$"
 
 SootopolisCity_House3_Text_YouMustBePrettyStrong:
-	tm_de 2634
+	tm_de 3902
 	.string "Oh, then you must be pretty strong.$"
 
 SootopolisCity_House3_Text_LonesomeTryWorkingHarder:
-	tm_de 2632
+	tm_de 3900
 	.string "Oh, dear…\n"
 	.string "That's a little lonesome.\p"
 	.string "Try working a little harder to get\n"
 	.string "a fan following.$"
 
 SootopolisCity_House3_Text_TrainerFanClubWasWild:
-	tm_de 2633
+	tm_de 3901
 	.string "Dedicated fans come over from even\n"
 	.string "outside of HOENN.\p"
 	.string "It was really wild when I went to the\n"

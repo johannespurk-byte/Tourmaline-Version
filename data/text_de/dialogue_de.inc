@@ -2,7 +2,7 @@
 
 	.align 2
 gTourmalineDialogueDeCount::
-	.4byte 2877
+	.4byte 4244
 gTourmalineDialogueDe::
 	.4byte AbandonedShip_CaptainsOffice_Text_NoSuccessFindingScanner_DE
 	.4byte AbandonedShip_CaptainsOffice_Text_OhCanYouDeliverScanner_DE
@@ -58,6 +58,16 @@ gTourmalineDialogueDe::
 	.4byte AbandonedShip_Rooms_1F_Text_ThaliaRematchIntro_DE
 	.4byte AbandonedShip_Rooms_B1F_Text_GettingQueasy_DE
 	.4byte AbandonedShip_Text_TheDoorIsOpen_DE
+	.4byte Aide_Text_DontHaveAnyRoomForItem_DE
+	.4byte Aide_Text_GetEnoughMonsComeBackForItem_DE
+	.4byte Aide_Text_HaventCaughtEnoughMonsForItem_DE
+	.4byte ApricornTree_Text_ApricornLeftUnpicked_DE
+	.4byte ApricornTree_Text_Empty_DE
+	.4byte ApricornTree_Text_Intro_DE
+	.4byte ApricornTree_Text_PickedTheApricorn_DE
+	.4byte ApricornTree_Text_PocketFull_DE
+	.4byte ApricornTree_Text_PutAwayApricorn_DE
+	.4byte ApricornTree_Text_WantToPick_DE
 	.4byte AquaHideout_1F_Text_BossIsInSlateportCity_DE
 	.4byte AquaHideout_1F_Text_BossIsOnRoute122_DE
 	.4byte AquaHideout_1F_Text_BossWentToJackASubmarine_DE
@@ -92,6 +102,29 @@ gTourmalineDialogueDe::
 	.4byte AquaHideout_B2F_Text_MattIntro_DE
 	.4byte AquaHideout_B2F_Text_MattPostBattle_DE
 	.4byte AquaHideout_B2F_Text_OurBossGotThroughHisPreparations_DE
+	.4byte BerryTree_Text_APokemonAppeared_DE
+	.4byte BerryTree_Text_BerryGrowthStageBudding_DE
+	.4byte BerryTree_Text_BerryGrowthStageTrunk_DE
+	.4byte BerryTree_Text_BerryLeftUnpicked_DE
+	.4byte BerryTree_Text_BerryLeftUnpicked_Mutation_DE
+	.4byte BerryTree_Text_BerryPocketFull_DE
+	.4byte BerryTree_Text_BerryPocketFull_Mutation_DE
+	.4byte BerryTree_Text_ItsSoftLoamySoil_DE
+	.4byte BerryTree_Text_PickedTheBerry_DE
+	.4byte BerryTree_Text_PickedTheBerry_Mutation_DE
+	.4byte BerryTree_Text_PlantIsDelighted_DE
+	.4byte BerryTree_Text_PlantedOneBerry_DE
+	.4byte BerryTree_Text_PulledOutTheWeed_DE
+	.4byte BerryTree_Text_PutAwayBerry_DE
+	.4byte BerryTree_Text_PutAwayBerry_Mutation_DE
+	.4byte BerryTree_Text_ScatteredMulch_DE
+	.4byte BerryTree_Text_WantToMulch_DE
+	.4byte BerryTree_Text_WantToPick_DE
+	.4byte BerryTree_Text_WantToPick_Mutation_DE
+	.4byte BerryTree_Text_WantToPlant_DE
+	.4byte BerryTree_Text_WantToWater_DE
+	.4byte BerryTree_Text_WateredTheBerry_DE
+	.4byte BerryTree_Text_WeedIsGrowing_DE
 	.4byte CaveOfOrigin_B1F_Text_ButWereInCaveOfOrigin_DE
 	.4byte CaveOfOrigin_B1F_Text_CantYouRememberSomehow_DE
 	.4byte CaveOfOrigin_B1F_Text_OldLadyDidntMentionThat_DE
@@ -1173,6 +1206,65 @@ gTourmalineDialogueDe::
 	.4byte MossdeepCity_Text_WantKingsRockStevenGaveMe_DE
 	.4byte MossdeepCity_Text_WhatToDoWithWeirdRock_DE
 	.4byte MossdeepCity_Text_YouCanKeepIt_DE
+	.4byte MoveRelearner_Text_AnythingElse_DE
+	.4byte MoveRelearner_Text_CantTeachMoveToEgg_DE
+	.4byte MoveRelearner_Text_CantTeachMoveToPkmn_DE
+	.4byte MoveRelearner_Text_ChoosePkmn_DE
+	.4byte MoveRelearner_Text_EggMoveLWR_DE
+	.4byte MoveRelearner_Text_EggMoves_DE
+	.4byte MoveRelearner_Text_HaveNoPkmn_DE
+	.4byte MoveRelearner_Text_LevelUpMoveLWR_DE
+	.4byte MoveRelearner_Text_LevelUpMoves_DE
+	.4byte MoveRelearner_Text_MoveLWR_DE
+	.4byte MoveRelearner_Text_SeeYa_DE
+	.4byte MoveRelearner_Text_TMMoveLWR_DE
+	.4byte MoveRelearner_Text_TMMoves_DE
+	.4byte MoveRelearner_Text_ThankYouComeAgain_DE
+	.4byte MoveRelearner_Text_TutorMoveLWR_DE
+	.4byte MoveRelearner_Text_TutormoveMoves_DE
+	.4byte MoveRelearner_Text_WhichXmoveShouldTeach_DE
+	.4byte MoveRelearner_Text_WouldLearnNewMoves_DE
+	.4byte MoveTutor_MimicDeclined_DE
+	.4byte MoveTutor_MimicTeach_DE
+	.4byte MoveTutor_Text_DoubleEdgeDeclined_DE
+	.4byte MoveTutor_Text_DoubleEdgeTaught_DE
+	.4byte MoveTutor_Text_DoubleEdgeTeach_DE
+	.4byte MoveTutor_Text_DoubleEdgeWhichMon_DE
+	.4byte MoveTutor_Text_DynamicPunchDeclined_DE
+	.4byte MoveTutor_Text_DynamicPunchTaught_DE
+	.4byte MoveTutor_Text_DynamicPunchTeach_DE
+	.4byte MoveTutor_Text_DynamicPunchWhichMon_DE
+	.4byte MoveTutor_Text_ExplosionDeclined_DE
+	.4byte MoveTutor_Text_ExplosionTaught_DE
+	.4byte MoveTutor_Text_ExplosionTeach_DE
+	.4byte MoveTutor_Text_ExplosionWhichMon_DE
+	.4byte MoveTutor_Text_FuryCutterDeclined_DE
+	.4byte MoveTutor_Text_FuryCutterTaught_DE
+	.4byte MoveTutor_Text_FuryCutterTeach_DE
+	.4byte MoveTutor_Text_FuryCutterWhichMon_DE
+	.4byte MoveTutor_Text_MetronomeDeclined_DE
+	.4byte MoveTutor_Text_MetronomeTaught_DE
+	.4byte MoveTutor_Text_MetronomeTeach_DE
+	.4byte MoveTutor_Text_MetronomeWhichMon_DE
+	.4byte MoveTutor_Text_MimicTaught_DE
+	.4byte MoveTutor_Text_MimicWhichMon_DE
+	.4byte MoveTutor_Text_RolloutDeclined_DE
+	.4byte MoveTutor_Text_RolloutTaught_DE
+	.4byte MoveTutor_Text_RolloutTeach_DE
+	.4byte MoveTutor_Text_RolloutWhichMon_DE
+	.4byte MoveTutor_Text_SleepTalkDeclined_DE
+	.4byte MoveTutor_Text_SleepTalkTaught_DE
+	.4byte MoveTutor_Text_SleepTalkTeach_DE
+	.4byte MoveTutor_Text_SleepTalkWhichMon_DE
+	.4byte MoveTutor_Text_SubstituteDeclined_DE
+	.4byte MoveTutor_Text_SubstituteTaught_DE
+	.4byte MoveTutor_Text_SubstituteTeach_DE
+	.4byte MoveTutor_Text_SubstituteWhichMon_DE
+	.4byte MoveTutor_Text_SwaggerDeclined_DE
+	.4byte MoveTutor_Text_SwaggerTaught_DE
+	.4byte MoveTutor_Text_SwaggerTeach_DE
+	.4byte MoveTutor_Text_SwaggerWhichMon_DE
+	.4byte MoveTutor_Text_ThisMoveCanOnlyBeLearnedOnce_DE
 	.4byte MtChimney_CableCarStation_Text_CableCarReadyGetOn_DE
 	.4byte MtChimney_CableCarStation_Text_RideAnotherTime_DE
 	.4byte MtChimney_CableCarStation_Text_StepThisWay_DE
@@ -1569,21 +1661,75 @@ gTourmalineDialogueDe::
 	.4byte Route101_Text_TakeTiredPokemonToPokeCenter_DE
 	.4byte Route101_Text_WildPokemonInTallGrass_DE
 	.4byte Route101_Text_YouSavedMe_DE
+	.4byte Route102_Text_AllenDefeated_DE
+	.4byte Route102_Text_AllenIntro_DE
+	.4byte Route102_Text_AllenPostBattle_DE
+	.4byte Route102_Text_CalvinDefeated_DE
+	.4byte Route102_Text_CalvinIntro_DE
+	.4byte Route102_Text_CalvinPostBattle_DE
+	.4byte Route102_Text_CalvinRegister_DE
+	.4byte Route102_Text_CalvinRegisterShort_DE
+	.4byte Route102_Text_CalvinRematchDefeated_DE
+	.4byte Route102_Text_CalvinRematchIntro_DE
+	.4byte Route102_Text_CalvinRematchPostBattle_DE
 	.4byte Route102_Text_CatchWholeBunchOfPokemon_DE
 	.4byte Route102_Text_ImNotVeryTall_DE
 	.4byte Route102_Text_LetsGoBack_DE
+	.4byte Route102_Text_RickDefeated_DE
+	.4byte Route102_Text_RickIntro_DE
+	.4byte Route102_Text_RickPostBattle_DE
 	.4byte Route102_Text_RouteSignOldale_DE
 	.4byte Route102_Text_RouteSignPetalburg_DE
+	.4byte Route102_Text_TianaDefeated_DE
+	.4byte Route102_Text_TianaIntro_DE
+	.4byte Route102_Text_TianaPostBattle_DE
 	.4byte Route102_Text_WallyIDidIt_DE
 	.4byte Route102_Text_WatchMeCatchPokemon_DE
+	.4byte Route103_Text_AmyDefeated_DE
+	.4byte Route103_Text_AmyIntro_DE
+	.4byte Route103_Text_AmyLivRegister_DE
+	.4byte Route103_Text_AmyNotEnoughPokemon_DE
+	.4byte Route103_Text_AmyPostBattle_DE
+	.4byte Route103_Text_AmyRematchDefeated_DE
+	.4byte Route103_Text_AndrewDefeated_DE
+	.4byte Route103_Text_AndrewIntro_DE
+	.4byte Route103_Text_AndrewPostBattle_DE
 	.4byte Route103_Text_BrendanDefeated_DE
 	.4byte Route103_Text_BrendanLetsBattle_DE
 	.4byte Route103_Text_BrendanRoute103Pokemon_DE
 	.4byte Route103_Text_BrendanTimeToHeadBack_DE
+	.4byte Route103_Text_DaisyDefeated_DE
+	.4byte Route103_Text_DaisyIntro_DE
+	.4byte Route103_Text_DaisyPostBattle_DE
+	.4byte Route103_Text_IsabelleDefeated_DE
+	.4byte Route103_Text_IsabelleIntro_DE
+	.4byte Route103_Text_IsabellePostBattle_DE
+	.4byte Route103_Text_LivDefeated_DE
+	.4byte Route103_Text_LivIntro_DE
+	.4byte Route103_Text_LivNotEnoughPokemon_DE
+	.4byte Route103_Text_LivPostBattle_DE
+	.4byte Route103_Text_LivRematchDefeated_DE
+	.4byte Route103_Text_LivRematchPostBattle_DE
+	.4byte Route103_Text_MarcosDefeated_DE
+	.4byte Route103_Text_MarcosIntro_DE
+	.4byte Route103_Text_MarcosPostBattle_DE
 	.4byte Route103_Text_MayDefeated_DE
 	.4byte Route103_Text_MayLetsBattle_DE
 	.4byte Route103_Text_MayRoute103Pokemon_DE
 	.4byte Route103_Text_MayTimeToHeadBack_DE
+	.4byte Route103_Text_MiguelDefeated_DE
+	.4byte Route103_Text_MiguelIntro_DE
+	.4byte Route103_Text_MiguelPostBattle_DE
+	.4byte Route103_Text_MiguelRegister_DE
+	.4byte Route103_Text_MiguelRematchDefeated_DE
+	.4byte Route103_Text_MiguelRematchIntro_DE
+	.4byte Route103_Text_MiguelRematchPostBattle_DE
+	.4byte Route103_Text_PeteDefeated_DE
+	.4byte Route103_Text_PeteIntro_DE
+	.4byte Route103_Text_PetePostBattle_DE
+	.4byte Route103_Text_RhettDefeated_DE
+	.4byte Route103_Text_RhettIntro_DE
+	.4byte Route103_Text_RhettPostBattle_DE
 	.4byte Route103_Text_RouteSign_DE
 	.4byte Route103_Text_ShortcutToOldale_DE
 	.4byte Route103_Text_ShouldHaveBroughtPotion_DE
@@ -1596,6 +1742,9 @@ gTourmalineDialogueDe::
 	.4byte Route104_MrBrineysHouse_Text_TellMeWheneverYouWantToSail_DE
 	.4byte Route104_MrBrineysHouse_Text_WaitUpPeeko_DE
 	.4byte Route104_MrBrineysHouse_Text_WhereAreWeBound_DE
+	.4byte Route104_Text_BillyDefeat_DE
+	.4byte Route104_Text_BillyIntro_DE
+	.4byte Route104_Text_BillyPostBattle_DE
 	.4byte Route104_Text_BrendanDefeat_DE
 	.4byte Route104_Text_BrendanDoingGreatLetsBattle_DE
 	.4byte Route104_Text_BrendanHowsYourPokedex_DE
@@ -1605,10 +1754,34 @@ gTourmalineDialogueDe::
 	.4byte Route104_Text_BrendanPostBattle_DE
 	.4byte Route104_Text_BrendanWeShouldRegister_DE
 	.4byte Route104_Text_BrineyLivesInSeasideCottage_DE
+	.4byte Route104_Text_CindyDefeat_DE
+	.4byte Route104_Text_CindyIntro_DE
+	.4byte Route104_Text_CindyPostBattle_DE
+	.4byte Route104_Text_CindyRegister1_DE
+	.4byte Route104_Text_CindyRegister2_DE
+	.4byte Route104_Text_CindyRematchDefeat_DE
+	.4byte Route104_Text_CindyRematchIntro_DE
 	.4byte Route104_Text_DadPokenavCall_DE
+	.4byte Route104_Text_DarianDefeat_DE
+	.4byte Route104_Text_DarianIntro_DE
+	.4byte Route104_Text_DarianPostBattle_DE
 	.4byte Route104_Text_DontNeedThisTakeIt_DE
 	.4byte Route104_Text_FlowerShopSellingSaplings_DE
+	.4byte Route104_Text_GinaDefeat_DE
+	.4byte Route104_Text_GinaIntro_DE
+	.4byte Route104_Text_GinaNotEnoughMons_DE
+	.4byte Route104_Text_GinaPostBattle_DE
+	.4byte Route104_Text_HaleyDefeat_DE
+	.4byte Route104_Text_HaleyIntro_DE
+	.4byte Route104_Text_HaleyPostBattle_DE
+	.4byte Route104_Text_HaleyPostRematch_DE
+	.4byte Route104_Text_HaleyRegister1_DE
+	.4byte Route104_Text_HaleyRematchDefeat_DE
+	.4byte Route104_Text_HaleyRematchIntro_DE
 	.4byte Route104_Text_ImNotATrainer_DE
+	.4byte Route104_Text_IvanDefeat_DE
+	.4byte Route104_Text_IvanIntro_DE
+	.4byte Route104_Text_IvanPostBattle_DE
 	.4byte Route104_Text_LandedInDewfordDeliverLetter_DE
 	.4byte Route104_Text_LikeFillingMouthWithSeedsTakeThis_DE
 	.4byte Route104_Text_MayDefeat_DE
@@ -1619,6 +1792,10 @@ gTourmalineDialogueDe::
 	.4byte Route104_Text_MayMinesDecentLetsBattle_DE
 	.4byte Route104_Text_MayPostBattle_DE
 	.4byte Route104_Text_MayWeShouldRegister_DE
+	.4byte Route104_Text_MiaDefeat_DE
+	.4byte Route104_Text_MiaIntro_DE
+	.4byte Route104_Text_MiaNotEnoughMons_DE
+	.4byte Route104_Text_MiaPostBattle_DE
 	.4byte Route104_Text_MrBrineysCottage_DE
 	.4byte Route104_Text_OnlyThrowBallAtWildPokemon_DE
 	.4byte Route104_Text_PrettyPetalFlowShop_DE
@@ -1631,7 +1808,104 @@ gTourmalineDialogueDe::
 	.4byte Route104_Text_ThrowBallAtWeakenedPokemon_DE
 	.4byte Route104_Text_TrainerTipsDoubleBattles_DE
 	.4byte Route104_Text_WhatsItLikeAtBottomOfSea_DE
+	.4byte Route104_Text_WinstonDefeat_DE
+	.4byte Route104_Text_WinstonIntro_DE
+	.4byte Route104_Text_WinstonPostBattle_DE
+	.4byte Route104_Text_WinstonPostRematch_DE
+	.4byte Route104_Text_WinstonRegister1_DE
+	.4byte Route104_Text_WinstonRematchDefeat_DE
+	.4byte Route104_Text_WinstonRematchIntro_DE
+	.4byte Route105_Text_AndresDefeated_DE
+	.4byte Route105_Text_AndresIntro_DE
+	.4byte Route105_Text_AndresPostBattle_DE
+	.4byte Route105_Text_AndresRegister_DE
+	.4byte Route105_Text_AndresRematchDefeated_DE
+	.4byte Route105_Text_AndresRematchIntro_DE
+	.4byte Route105_Text_AndresRematchPostBattle_DE
+	.4byte Route105_Text_BeverlyDefeated_DE
+	.4byte Route105_Text_BeverlyIntro_DE
+	.4byte Route105_Text_DominikDefeated_DE
+	.4byte Route105_Text_DominikIntro_DE
+	.4byte Route105_Text_DominikPostBattle_DE
+	.4byte Route105_Text_FosterDefeated_DE
+	.4byte Route105_Text_FosterIntro_DE
+	.4byte Route105_Text_FosterPostBattle_DE
+	.4byte Route105_Text_ImaniDefeated_DE
+	.4byte Route105_Text_ImaniIntro_DE
+	.4byte Route105_Text_ImaniPostBattle_DE
+	.4byte Route105_Text_JosueDefeated_DE
+	.4byte Route105_Text_JosueIntro_DE
+	.4byte Route105_Text_JosuePostBattle_DE
+	.4byte Route105_Text_LuisDefeated_DE
+	.4byte Route105_Text_LuisIntro_DE
+	.4byte Route105_Text_LuisPostBattle_DE
+	.4byte Route105_Text_PostBattle_DE
+	.4byte Route106_Text_DouglasDefeated_DE
+	.4byte Route106_Text_DouglasIntro_DE
+	.4byte Route106_Text_DouglasPostBattle_DE
+	.4byte Route106_Text_ElliotDefeated_DE
+	.4byte Route106_Text_ElliotIntro_DE
+	.4byte Route106_Text_ElliotPostBattle_DE
+	.4byte Route106_Text_ElliotRegister_DE
+	.4byte Route106_Text_ElliotRematchDefeated_DE
+	.4byte Route106_Text_ElliotRematchIntro_DE
+	.4byte Route106_Text_ElliotRematchPostBattle_DE
+	.4byte Route106_Text_KylaDefeated_DE
+	.4byte Route106_Text_KylaIntro_DE
+	.4byte Route106_Text_KylaPostBattle_DE
+	.4byte Route106_Text_NedDefeated_DE
+	.4byte Route106_Text_NedIntro_DE
+	.4byte Route106_Text_NedPostBattle_DE
 	.4byte Route106_Text_TrainerTips_DE
+	.4byte Route107_Text_BethDefeated_DE
+	.4byte Route107_Text_BethIntro_DE
+	.4byte Route107_Text_BethPostBattle_DE
+	.4byte Route107_Text_CamronDefeated_DE
+	.4byte Route107_Text_CamronIntro_DE
+	.4byte Route107_Text_CamronPostBattle_DE
+	.4byte Route107_Text_DarrinDefeated_DE
+	.4byte Route107_Text_DarrinIntro_DE
+	.4byte Route107_Text_DarrinPostBattle_DE
+	.4byte Route107_Text_DeniseDefeated_DE
+	.4byte Route107_Text_DeniseIntro_DE
+	.4byte Route107_Text_DenisePostBattle_DE
+	.4byte Route107_Text_LisaDefeated_DE
+	.4byte Route107_Text_LisaIntro_DE
+	.4byte Route107_Text_LisaNotEnoughPokemon_DE
+	.4byte Route107_Text_LisaPostBattle_DE
+	.4byte Route107_Text_RayDefeated_DE
+	.4byte Route107_Text_RayIntro_DE
+	.4byte Route107_Text_RayNotEnoughPokemon_DE
+	.4byte Route107_Text_RayPostBattle_DE
+	.4byte Route107_Text_TonyDefeated_DE
+	.4byte Route107_Text_TonyIntro_DE
+	.4byte Route107_Text_TonyPostBattle_DE
+	.4byte Route107_Text_TonyRegister_DE
+	.4byte Route107_Text_TonyRematchDefeated_DE
+	.4byte Route107_Text_TonyRematchIntro_DE
+	.4byte Route107_Text_TonyRematchPostBattle_DE
+	.4byte Route108_Text_CarolinaDefeated_DE
+	.4byte Route108_Text_CarolinaIntro_DE
+	.4byte Route108_Text_CarolinaPostBattle_DE
+	.4byte Route108_Text_CoryDefeated_DE
+	.4byte Route108_Text_CoryIntro_DE
+	.4byte Route108_Text_CoryPostBattle_DE
+	.4byte Route108_Text_CoryRegister_DE
+	.4byte Route108_Text_CoryRematchDefeated_DE
+	.4byte Route108_Text_CoryRematchIntro_DE
+	.4byte Route108_Text_CoryRematchPostBattle_DE
+	.4byte Route108_Text_JeromeDefeated_DE
+	.4byte Route108_Text_JeromeIntro_DE
+	.4byte Route108_Text_JeromePostBattle_DE
+	.4byte Route108_Text_MatthewDefeated_DE
+	.4byte Route108_Text_MatthewIntro_DE
+	.4byte Route108_Text_MatthewPostBattle_DE
+	.4byte Route108_Text_MissyDefeated_DE
+	.4byte Route108_Text_MissyIntro_DE
+	.4byte Route108_Text_MissyPostBattle_DE
+	.4byte Route108_Text_TaraDefeated_DE
+	.4byte Route108_Text_TaraIntro_DE
+	.4byte Route108_Text_TaraPostBattle_DE
 	.4byte Route109_SeashoreHouse_Text_BagFull_DE
 	.4byte Route109_SeashoreHouse_Text_DwayneDefeated_DE
 	.4byte Route109_SeashoreHouse_Text_DwayneIntro_DE
@@ -1649,13 +1923,63 @@ gTourmalineDialogueDe::
 	.4byte Route109_SeashoreHouse_Text_TakeTheseSodaPopBottles_DE
 	.4byte Route109_SeashoreHouse_Text_ThatsTooBad_DE
 	.4byte Route109_SeashoreHouse_Text_WantToBuySodaPop_DE
+	.4byte Route109_Text_AliceDefeated_DE
+	.4byte Route109_Text_AliceIntro_DE
+	.4byte Route109_Text_AlicePostBattle_DE
+	.4byte Route109_Text_AustinaDefeated_DE
+	.4byte Route109_Text_AustinaIntro_DE
+	.4byte Route109_Text_AustinaPostBattle_DE
 	.4byte Route109_Text_BrineyDeliverDevonGoods_DE
 	.4byte Route109_Text_BrineyDewfordItIs_DE
 	.4byte Route109_Text_BrineySailToDewfordQuestion_DE
 	.4byte Route109_Text_BrineyTellMeWhenYouNeedToSail_DE
 	.4byte Route109_Text_BrineyWhereAreWeBound_DE
+	.4byte Route109_Text_CarterDefeated_DE
+	.4byte Route109_Text_CarterIntro_DE
+	.4byte Route109_Text_CarterPostBattle_DE
+	.4byte Route109_Text_ChandlerDefeated_DE
+	.4byte Route109_Text_ChandlerIntro_DE
+	.4byte Route109_Text_ChandlerPostBattle_DE
 	.4byte Route109_Text_ChillAtMyPapasSpot_DE
+	.4byte Route109_Text_DavidDefeated_DE
+	.4byte Route109_Text_DavidIntro_DE
+	.4byte Route109_Text_DavidPostBattle_DE
+	.4byte Route109_Text_EdmondDefeated_DE
+	.4byte Route109_Text_EdmondIntro_DE
+	.4byte Route109_Text_EdmondPostBattle_DE
+	.4byte Route109_Text_ElijahDefeated_DE
+	.4byte Route109_Text_ElijahIntro_DE
+	.4byte Route109_Text_ElijahPostBattle_DE
+	.4byte Route109_Text_GwenDefeated_DE
+	.4byte Route109_Text_GwenIntro_DE
+	.4byte Route109_Text_GwenPostBattle_DE
+	.4byte Route109_Text_HaileyDefeated_DE
+	.4byte Route109_Text_HaileyIntro_DE
+	.4byte Route109_Text_HaileyPostBattle_DE
+	.4byte Route109_Text_HueyDefeated_DE
+	.4byte Route109_Text_HueyIntro_DE
+	.4byte Route109_Text_HueyPostBattle_DE
 	.4byte Route109_Text_LittleKidsDartAround_DE
+	.4byte Route109_Text_LolaDefeated_DE
+	.4byte Route109_Text_LolaIntro_DE
+	.4byte Route109_Text_LolaPostBattle_DE
+	.4byte Route109_Text_LolaRegister_DE
+	.4byte Route109_Text_LolaRematchIntro_DE
+	.4byte Route109_Text_LolaRematchPostBattle_DE
+	.4byte Route109_Text_MelDefeated_DE
+	.4byte Route109_Text_MelIntro_DE
+	.4byte Route109_Text_MelNotEnoughPokemon_DE
+	.4byte Route109_Text_MelPostBattle_DE
+	.4byte Route109_Text_PaulDefeated_DE
+	.4byte Route109_Text_PaulIntro_DE
+	.4byte Route109_Text_PaulNotEnoughPokemon_DE
+	.4byte Route109_Text_PaulPostBattle_DE
+	.4byte Route109_Text_RickyIntro_DE
+	.4byte Route109_Text_RickyPostBattle_DE
+	.4byte Route109_Text_RickyRegister_DE
+	.4byte Route109_Text_RickyRematchDefeated_DE
+	.4byte Route109_Text_RickyRematchIntro_DE
+	.4byte Route109_Text_RickyRematchPostBattle_DE
 	.4byte Route109_Text_SandCastleTakingLongTime_DE
 	.4byte Route109_Text_SeashoreHouseSign_DE
 	.4byte Route109_Text_TrainerTipsSign_DE
@@ -1665,10 +1989,29 @@ gTourmalineDialogueDe::
 	.4byte Route109_Text_ZigzagoonPicksUpLitter_DE
 	.4byte Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad_DE
 	.4byte Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_DE
+	.4byte Route110_Text_AbigailDefeated_DE
+	.4byte Route110_Text_AbigailIntro_DE
+	.4byte Route110_Text_AbigailPostBattle_DE
+	.4byte Route110_Text_AbigailRegister_DE
+	.4byte Route110_Text_AbigailRematchDefeated_DE
+	.4byte Route110_Text_AbigailRematchIntro_DE
+	.4byte Route110_Text_AbigailRematchPostBattle_DE
 	.4byte Route110_Text_AcroBikesDoNotQualify_DE
 	.4byte Route110_Text_AlwaysAimHigher_DE
+	.4byte Route110_Text_AlyssaDefeated_DE
+	.4byte Route110_Text_AlyssaIntro_DE
+	.4byte Route110_Text_AlyssaPostBattle_DE
+	.4byte Route110_Text_AnthonyDefeated_DE
+	.4byte Route110_Text_AnthonyIntro_DE
+	.4byte Route110_Text_AnthonyPostBattle_DE
 	.4byte Route110_Text_AquaActionsBringSmiles_DE
 	.4byte Route110_Text_AquaWasHere_DE
+	.4byte Route110_Text_BenjaminDefeated_DE
+	.4byte Route110_Text_BenjaminIntro_DE
+	.4byte Route110_Text_BenjaminPostBattle_DE
+	.4byte Route110_Text_BenjaminRegister_DE
+	.4byte Route110_Text_BenjaminRematchDefeated_DE
+	.4byte Route110_Text_BenjaminRematchIntro_DE
 	.4byte Route110_Text_BestRecord_DE
 	.4byte Route110_Text_BikeTechniques_DE
 	.4byte Route110_Text_BrendanDefeated_DE
@@ -1682,9 +2025,43 @@ gTourmalineDialogueDe::
 	.4byte Route110_Text_ChallengeReactionWorst_DE
 	.4byte Route110_Text_CyclingChallengeResultSummary_DE
 	.4byte Route110_Text_CyclingRoadSign_DE
+	.4byte Route110_Text_DaleDefeated_DE
+	.4byte Route110_Text_DaleIntro_DE
+	.4byte Route110_Text_DalePostBattle_DE
+	.4byte Route110_Text_EdwardDefeated_DE
+	.4byte Route110_Text_EdwardIntro_DE
+	.4byte Route110_Text_EdwardPostBattle_DE
+	.4byte Route110_Text_EdwinDefeated_DE
+	.4byte Route110_Text_EdwinIntro_DE
+	.4byte Route110_Text_EdwinPostBattle_DE
+	.4byte Route110_Text_EdwinRegister_DE
+	.4byte Route110_Text_EdwinRematchDefeated_DE
+	.4byte Route110_Text_EdwinRematchIntro_DE
+	.4byte Route110_Text_EdwinRematchPostBattle_DE
 	.4byte Route110_Text_HairStreamsBehindMe_DE
 	.4byte Route110_Text_HeardYouInstallMatchCall_DE
 	.4byte Route110_Text_ImagineSeeingYouHere_DE
+	.4byte Route110_Text_IsabelDefeated_DE
+	.4byte Route110_Text_IsabelIntro_DE
+	.4byte Route110_Text_IsabelPostBattle_DE
+	.4byte Route110_Text_IsabelRegister_DE
+	.4byte Route110_Text_IsabelRematchIntro_DE
+	.4byte Route110_Text_IsabelRematchPostBattle_DE
+	.4byte Route110_Text_JaclynDefeated_DE
+	.4byte Route110_Text_JaclynIntro_DE
+	.4byte Route110_Text_JaclynPostBattle_DE
+	.4byte Route110_Text_JacobDefeated_DE
+	.4byte Route110_Text_JacobIntro_DE
+	.4byte Route110_Text_JacobPostBattle_DE
+	.4byte Route110_Text_JasmineDefeated_DE
+	.4byte Route110_Text_JasmineIntro_DE
+	.4byte Route110_Text_JasminePostBattle_DE
+	.4byte Route110_Text_JosephDefeated_DE
+	.4byte Route110_Text_JosephIntro_DE
+	.4byte Route110_Text_JosephPostBattle_DE
+	.4byte Route110_Text_KalebDefeated_DE
+	.4byte Route110_Text_KalebIntro_DE
+	.4byte Route110_Text_KalebPostBattle_DE
 	.4byte Route110_Text_KeepAnEyeOutForRival_DE
 	.4byte Route110_Text_KickUpARuckus_DE
 	.4byte Route110_Text_MauvilleCitySign_DE
@@ -1700,6 +2077,9 @@ gTourmalineDialogueDe::
 	.4byte Route110_Text_SeasideParkingSign_DE
 	.4byte Route110_Text_SlateportCitySign_DE
 	.4byte Route110_Text_ThereIsNoRecord_DE
+	.4byte Route110_Text_TimmyDefeated_DE
+	.4byte Route110_Text_TimmyIntro_DE
+	.4byte Route110_Text_TimmyPostBattle_DE
 	.4byte Route110_Text_TrainerTipsPrlzSleep_DE
 	.4byte Route110_Text_TrainerTipsRegisterItems_DE
 	.4byte Route110_Text_TrickHouseSign_DE
@@ -1859,8 +2239,61 @@ gTourmalineDialogueDe::
 	.4byte Route111_OldLadysRestStop_Text_StillTiredTakeAnotherRest_DE
 	.4byte Route111_OldLadysRestStop_Text_TakeYourTimeRestUp_DE
 	.4byte Route111_Text_BattleOurFamily_DE
+	.4byte Route111_Text_BeauDefeat_DE
+	.4byte Route111_Text_BeauIntro_DE
+	.4byte Route111_Text_BeauPostBattle_DE
+	.4byte Route111_Text_BeckyDefeat_DE
+	.4byte Route111_Text_BeckyIntro_DE
+	.4byte Route111_Text_BeckyPostBattle_DE
+	.4byte Route111_Text_BiancaDefeat_DE
+	.4byte Route111_Text_BiancaIntro_DE
+	.4byte Route111_Text_BiancaPostBattle_DE
+	.4byte Route111_Text_BrandenDefeat_DE
+	.4byte Route111_Text_BrandenIntro_DE
+	.4byte Route111_Text_BrandenPostBattle_DE
+	.4byte Route111_Text_BrookeDefeat_DE
+	.4byte Route111_Text_BrookeIntro_DE
+	.4byte Route111_Text_BrookePostBattle_DE
+	.4byte Route111_Text_BrookePostRematch_DE
+	.4byte Route111_Text_BrookeRegister_DE
+	.4byte Route111_Text_BrookeRematchDefeat_DE
+	.4byte Route111_Text_BrookeRematchIntro_DE
+	.4byte Route111_Text_BryanDefeat_DE
+	.4byte Route111_Text_BryanIntro_DE
+	.4byte Route111_Text_BryanPostBattle_DE
+	.4byte Route111_Text_CeliaDefeat_DE
+	.4byte Route111_Text_CeliaIntro_DE
+	.4byte Route111_Text_CeliaPostBattle_DE
+	.4byte Route111_Text_CelinaDefeat_DE
+	.4byte Route111_Text_CelinaIntro_DE
+	.4byte Route111_Text_CelinaPostBattle_DE
 	.4byte Route111_Text_ClawFossilDisappeared_DE
+	.4byte Route111_Text_DaisukeDefeat_DE
+	.4byte Route111_Text_DaisukeIntro_DE
+	.4byte Route111_Text_DaisukePostBattle_DE
+	.4byte Route111_Text_DontHaveAnyRoom_DE
+	.4byte Route111_Text_DontWantThis_DE
+	.4byte Route111_Text_DrewDefeat_DE
+	.4byte Route111_Text_DrewIntro_DE
+	.4byte Route111_Text_DrewPostBattle_DE
+	.4byte Route111_Text_DustyDefeat_DE
+	.4byte Route111_Text_DustyIntro_DE
+	.4byte Route111_Text_DustyPostBattle_DE
+	.4byte Route111_Text_DustyPostRematch_DE
+	.4byte Route111_Text_DustyRegister_DE
+	.4byte Route111_Text_DustyRematchDefeat_DE
+	.4byte Route111_Text_DustyRematchIntro_DE
+	.4byte Route111_Text_ExplainSecretPower_DE
+	.4byte Route111_Text_HaydenIntro_DE
+	.4byte Route111_Text_HaydenPostBattle_DE
+	.4byte Route111_Text_HeidiDefeat_DE
+	.4byte Route111_Text_HeidiIntro_DE
+	.4byte Route111_Text_HeidiPostBattle_DE
+	.4byte Route111_Text_IreneDefeat_DE
+	.4byte Route111_Text_IreneIntro_DE
+	.4byte Route111_Text_IrenePostBattle_DE
 	.4byte Route111_Text_IsThatSo_DE
+	.4byte Route111_Text_MakingRoomUseTMToMakeYourOwn_DE
 	.4byte Route111_Text_MauvilleUncleToldMeToTakeRockSmash_DE
 	.4byte Route111_Text_MirageTowerClearlyVisible_DE
 	.4byte Route111_Text_MirageTowerHasntBeenSeenSince_DE
@@ -1874,6 +2307,12 @@ gTourmalineDialogueDe::
 	.4byte Route111_Text_ToughToKeepWinningUpTheRanks_DE
 	.4byte Route111_Text_TrainerHillSign_DE
 	.4byte Route111_Text_TrainerTipsSpAtkSpDef_DE
+	.4byte Route111_Text_TravisDefeat_DE
+	.4byte Route111_Text_TravisIntro_DE
+	.4byte Route111_Text_TravisPostBattle_DE
+	.4byte Route111_Text_TyronDefeat_DE
+	.4byte Route111_Text_TyronIntro_DE
+	.4byte Route111_Text_TyronPostBattle_DE
 	.4byte Route111_Text_VickyDefeat_DE
 	.4byte Route111_Text_VickyIntro_DE
 	.4byte Route111_Text_VickyPostBattle_DE
@@ -1886,6 +2325,13 @@ gTourmalineDialogueDe::
 	.4byte Route111_Text_ViviDefeat_DE
 	.4byte Route111_Text_ViviIntro_DE
 	.4byte Route111_Text_ViviPostBattle_DE
+	.4byte Route111_Text_WiltonDefeat_DE
+	.4byte Route111_Text_WiltonIntro_DE
+	.4byte Route111_Text_WiltonPostBattle_DE
+	.4byte Route111_Text_WiltonPostRematch_DE
+	.4byte Route111_Text_WiltonRegister_DE
+	.4byte Route111_Text_WiltonRematchDefeat_DE
+	.4byte Route111_Text_WiltonRematchIntro_DE
 	.4byte Route111_Text_WinstrateFamilyDestroyedMe_DE
 	.4byte Route111_Text_WinstrateHouseSign_DE
 	.4byte Route111_WinstrateFamilysHouse_Text_GrandsonStrong_DE
@@ -1897,13 +2343,35 @@ gTourmalineDialogueDe::
 	.4byte Route112_CableCarStation_Text_CableCarReadyGetOn_DE
 	.4byte Route112_CableCarStation_Text_RideAnotherTime_DE
 	.4byte Route112_CableCarStation_Text_StepThisWay_DE
+	.4byte Route112_Text_BriceDefeat_DE
+	.4byte Route112_Text_BriceIntro_DE
+	.4byte Route112_Text_BricePostBattle_DE
+	.4byte Route112_Text_BryantDefeat_DE
+	.4byte Route112_Text_BryantIntro_DE
+	.4byte Route112_Text_BryantPostBattle_DE
 	.4byte Route112_Text_CantLetAnyonePassUntilTheyreBack_DE
+	.4byte Route112_Text_CarolDefeat_DE
+	.4byte Route112_Text_CarolIntro_DE
+	.4byte Route112_Text_CarolPostBattle_DE
+	.4byte Route112_Text_LarryDefeat_DE
+	.4byte Route112_Text_LarryIntro_DE
+	.4byte Route112_Text_LarryPostBattle_DE
 	.4byte Route112_Text_LeaderGoingToAwakenThing_DE
 	.4byte Route112_Text_MtChimneyCableCarSign_DE
 	.4byte Route112_Text_MtChimneySign_DE
 	.4byte Route112_Text_NotEasyToGetBackToLavaridge_DE
 	.4byte Route112_Text_OhThatsWhyCrewWentToFallarbor_DE
 	.4byte Route112_Text_RouteSignLavaridge_DE
+	.4byte Route112_Text_ShaylaDefeat_DE
+	.4byte Route112_Text_ShaylaIntro_DE
+	.4byte Route112_Text_ShaylaPostBattle_DE
+	.4byte Route112_Text_TrentDefeat_DE
+	.4byte Route112_Text_TrentIntro_DE
+	.4byte Route112_Text_TrentPostBattle_DE
+	.4byte Route112_Text_TrentRegister_DE
+	.4byte Route112_Text_TrentRematchDefeat_DE
+	.4byte Route112_Text_TrentRematchIntro_DE
+	.4byte Route112_Text_TrentRematchPostBattle_DE
 	.4byte Route112_Text_YeahWeNeedMeteorite_DE
 	.4byte Route113_GlassWorkshop_Text_AllThatAshButDontWantAnything_DE
 	.4byte Route113_GlassWorkshop_Text_ExplainSootSack_DE
@@ -1921,11 +2389,52 @@ gTourmalineDialogueDe::
 	.4byte Route113_GlassWorkshop_Text_WhichGlassItemWoudYouLike_DE
 	.4byte Route113_GlassWorkshop_Text_WhichWouldYouLike_DE
 	.4byte Route113_Text_AshCanBeFashionedIntoGlass_DE
+	.4byte Route113_Text_CobyDefeat_DE
+	.4byte Route113_Text_CobyIntro_DE
+	.4byte Route113_Text_CobyPostBattle_DE
+	.4byte Route113_Text_DillonDefeat_DE
+	.4byte Route113_Text_DillonIntro_DE
+	.4byte Route113_Text_DillonPostBattle_DE
 	.4byte Route113_Text_FunWalkingThroughAsh_DE
 	.4byte Route113_Text_GlassWorkshopSign_DE
+	.4byte Route113_Text_JaylenDefeat_DE
+	.4byte Route113_Text_JaylenIntro_DE
+	.4byte Route113_Text_JaylenPostBattle_DE
+	.4byte Route113_Text_LaoDefeat_DE
+	.4byte Route113_Text_LaoIntro_DE
+	.4byte Route113_Text_LaoPostBattle_DE
+	.4byte Route113_Text_LaoPostRematch_DE
+	.4byte Route113_Text_LaoRegister_DE
+	.4byte Route113_Text_LawrenceDefeat_DE
+	.4byte Route113_Text_LawrenceIntro_DE
+	.4byte Route113_Text_LawrencePostBattle_DE
+	.4byte Route113_Text_LungDefeat_DE
+	.4byte Route113_Text_LungIntro_DE
+	.4byte Route113_Text_LungPostBattle_DE
+	.4byte Route113_Text_MadelineDefeat_DE
+	.4byte Route113_Text_MadelineIntro_DE
+	.4byte Route113_Text_MadelinePostBattle_DE
+	.4byte Route113_Text_MadelinePostRematch_DE
+	.4byte Route113_Text_MadelineRegister_DE
+	.4byte Route113_Text_MadelineRematchDefeat_DE
+	.4byte Route113_Text_MadelineRematchIntro_DE
 	.4byte Route113_Text_RouteSign111_DE
 	.4byte Route113_Text_RouteSignFallarbor_DE
+	.4byte Route113_Text_SophieDefeat_DE
+	.4byte Route113_Text_SophieIntro_DE
+	.4byte Route113_Text_SophiePostBattle_DE
+	.4byte Route113_Text_TiaDefeat_DE
+	.4byte Route113_Text_TiaIntro_DE
+	.4byte Route113_Text_TiaNotEnoughMons_DE
+	.4byte Route113_Text_TiaPostBattle_DE
+	.4byte Route113_Text_ToriDefeat_DE
+	.4byte Route113_Text_ToriIntro_DE
+	.4byte Route113_Text_ToriNotEnoughMons_DE
+	.4byte Route113_Text_ToriPostBattle_DE
 	.4byte Route113_Text_TrainerTipsRegisterKeyItems_DE
+	.4byte Route113_Text_WyattDefeat_DE
+	.4byte Route113_Text_WyattIntro_DE
+	.4byte Route113_Text_WyattPostBattle_DE
 	.4byte Route114_FossilManiacsHouse_Text_CrammedWithBooks_DE
 	.4byte Route114_FossilManiacsHouse_Text_DigReturnsYouToEntrance_DE
 	.4byte Route114_FossilManiacsHouse_Text_HaveThisToDigLikeMyBrother_DE
@@ -1942,25 +2451,151 @@ gTourmalineDialogueDe::
 	.4byte Route114_LanettesHouse_Text_ResearchNotesPage2_DE
 	.4byte Route114_LanettesHouse_Text_ResearchNotesPage3_DE
 	.4byte Route114_Text_AllMyMonDoesIsRoarTakeThis_DE
+	.4byte Route114_Text_AngelinaDefeat_DE
+	.4byte Route114_Text_AngelinaIntro_DE
+	.4byte Route114_Text_AngelinaPostBattle_DE
+	.4byte Route114_Text_BernieDefeat_DE
+	.4byte Route114_Text_BernieIntro_DE
+	.4byte Route114_Text_BerniePostBattle_DE
+	.4byte Route114_Text_BernieRegister_DE
+	.4byte Route114_Text_BernieRematchDefeat_DE
+	.4byte Route114_Text_BernieRematchIntro_DE
+	.4byte Route114_Text_CharlotteDefeat_DE
+	.4byte Route114_Text_CharlotteIntro_DE
+	.4byte Route114_Text_CharlottePostBattle_DE
+	.4byte Route114_Text_ClaudeDefeat_DE
+	.4byte Route114_Text_ClaudeIntro_DE
+	.4byte Route114_Text_ClaudePostBattle_DE
 	.4byte Route114_Text_ExplainRoar_DE
 	.4byte Route114_Text_FossilManiacsHouseSign_DE
+	.4byte Route114_Text_IvyDefeat_DE
+	.4byte Route114_Text_IvyIntro_DE
+	.4byte Route114_Text_IvyNotEnoughMons_DE
+	.4byte Route114_Text_IvyPostBattle_DE
+	.4byte Route114_Text_KaiDefeat_DE
+	.4byte Route114_Text_KaiIntro_DE
+	.4byte Route114_Text_KaiPostBattle_DE
 	.4byte Route114_Text_LanettesHouse_DE
+	.4byte Route114_Text_LennyDefeat_DE
+	.4byte Route114_Text_LennyIntro_DE
+	.4byte Route114_Text_LennyPostBattle_DE
+	.4byte Route114_Text_LucasDefeat_DE
+	.4byte Route114_Text_LucasIntro_DE
+	.4byte Route114_Text_LucasPostBattle_DE
 	.4byte Route114_Text_MeteorFallsSign_DE
+	.4byte Route114_Text_NancyDefeat_DE
+	.4byte Route114_Text_NancyIntro_DE
+	.4byte Route114_Text_NancyPostBattle_DE
+	.4byte Route114_Text_NolanDefeat_DE
+	.4byte Route114_Text_NolanIntro_DE
+	.4byte Route114_Text_NolanPostBattle_DE
 	.4byte Route114_Text_Poochyena_DE
+	.4byte Route114_Text_ShaneDefeat_DE
+	.4byte Route114_Text_ShaneIntro_DE
+	.4byte Route114_Text_ShanePostBattle_DE
+	.4byte Route114_Text_SteveDefeat_DE
+	.4byte Route114_Text_SteveIntro_DE
+	.4byte Route114_Text_StevePostBattle_DE
+	.4byte Route114_Text_StevePostRematch_DE
+	.4byte Route114_Text_SteveRegister_DE
+	.4byte Route114_Text_SteveRematchDefeat_DE
+	.4byte Route114_Text_SteveRematchIntro_DE
+	.4byte Route114_Text_TyraDefeat_DE
+	.4byte Route114_Text_TyraIntro_DE
+	.4byte Route114_Text_TyraNotEnoughMons_DE
+	.4byte Route114_Text_TyraPostBattle_DE
+	.4byte Route115_Text_AlixDefeat_DE
+	.4byte Route115_Text_AlixIntro_DE
+	.4byte Route115_Text_AlixPostBattle_DE
+	.4byte Route115_Text_CyndyDefeat_DE
+	.4byte Route115_Text_CyndyIntro_DE
+	.4byte Route115_Text_CyndyPostBattle_DE
+	.4byte Route115_Text_CyndyPostRematch_DE
+	.4byte Route115_Text_CyndyRegister_DE
+	.4byte Route115_Text_CyndyRematchDefeat_DE
+	.4byte Route115_Text_CyndyRematchIntro_DE
+	.4byte Route115_Text_HectorDefeat_DE
+	.4byte Route115_Text_HectorIntro_DE
+	.4byte Route115_Text_HectorPostBattle_DE
+	.4byte Route115_Text_HeleneDefeat_DE
+	.4byte Route115_Text_HeleneIntro_DE
+	.4byte Route115_Text_HelenePostBattle_DE
+	.4byte Route115_Text_JaidenDefeat_DE
+	.4byte Route115_Text_JaidenIntro_DE
+	.4byte Route115_Text_JaidenPostBattle_DE
+	.4byte Route115_Text_KoichiIntro_DE
+	.4byte Route115_Text_KoichiPostBattle_DE
+	.4byte Route115_Text_KyraDefeat_DE
+	.4byte Route115_Text_KyraIntro_DE
+	.4byte Route115_Text_KyraPostBattle_DE
+	.4byte Route115_Text_MarleneDefeat_DE
+	.4byte Route115_Text_MarleneIntro_DE
+	.4byte Route115_Text_MarlenePostBattle_DE
 	.4byte Route115_Text_MeteorFallsSign_DE
 	.4byte Route115_Text_NeverKnowWhenCavePokemonWillAppear_DE
+	.4byte Route115_Text_NobDefeat_DE
+	.4byte Route115_Text_NobIntro_DE
+	.4byte Route115_Text_NobPostBattle_DE
+	.4byte Route115_Text_NobPostRematch_DE
+	.4byte Route115_Text_NobRegister_DE
+	.4byte Route115_Text_NobRematchDefeat_DE
+	.4byte Route115_Text_NobRematchIntro_DE
 	.4byte Route115_Text_RouteSignRustboro_DE
+	.4byte Route115_Text_TimothyDefeat_DE
+	.4byte Route115_Text_TimothyIntro_DE
+	.4byte Route115_Text_TimothyPostBattle_DE
+	.4byte Route115_Text_TimothyPostRematch_DE
+	.4byte Route115_Text_TimothyRegister_DE
+	.4byte Route115_Text_TimothyRematchDefeat_DE
+	.4byte Route115_Text_TimothyRematchIntro_DE
 	.4byte Route116_Text_BagIsJamPacked_DE
 	.4byte Route116_Text_CanYouHelpMeFindGlasses_DE
 	.4byte Route116_Text_CantFindGlassesNotHere_DE
+	.4byte Route116_Text_ClarkDefeat_DE
+	.4byte Route116_Text_ClarkIntro_DE
+	.4byte Route116_Text_ClarkPostBattle_DE
+	.4byte Route116_Text_DawsonDefeat_DE
+	.4byte Route116_Text_DawsonIntro_DE
+	.4byte Route116_Text_DawsonPostBattle_DE
+	.4byte Route116_Text_DevanDefeat_DE
+	.4byte Route116_Text_DevanIntro_DE
+	.4byte Route116_Text_DevanPostBattle_DE
 	.4byte Route116_Text_DiggingTunnelWhenGoonOrderedMeOut_DE
 	.4byte Route116_Text_GoonHightailedItOutOfTunnel_DE
+	.4byte Route116_Text_JaniceDefeat_DE
+	.4byte Route116_Text_JaniceIntro_DE
+	.4byte Route116_Text_JanicePostBattle_DE
+	.4byte Route116_Text_JerryDefeat_DE
+	.4byte Route116_Text_JerryIntro_DE
+	.4byte Route116_Text_JerryPostBattle_DE
+	.4byte Route116_Text_JerryRegister1_DE
+	.4byte Route116_Text_JerryRematchDefeat_DE
+	.4byte Route116_Text_JerryRematchIntro_DE
+	.4byte Route116_Text_JoeyDefeat_DE
+	.4byte Route116_Text_JoeyIntro_DE
+	.4byte Route116_Text_JoeyPostBattle_DE
+	.4byte Route116_Text_JohnsonDefeat_DE
+	.4byte Route116_Text_JohnsonIntro_DE
+	.4byte Route116_Text_JohnsonPostBattle_DE
+	.4byte Route116_Text_JoseDefeat_DE
+	.4byte Route116_Text_JoseIntro_DE
+	.4byte Route116_Text_JosePostBattle_DE
+	.4byte Route116_Text_KarenDefeat_DE
+	.4byte Route116_Text_KarenIntro_DE
+	.4byte Route116_Text_KarenPostBattle_DE
+	.4byte Route116_Text_KarenPostRematch_DE
+	.4byte Route116_Text_KarenRegister1_DE
+	.4byte Route116_Text_KarenRematchDefeat_DE
+	.4byte Route116_Text_KarenRematchIntro_DE
 	.4byte Route116_Text_MayISeeThoseGlasses_DE
 	.4byte Route116_Text_NewBallAvailableAtMart_DE
 	.4byte Route116_Text_NotWhatImLookingFor_DE
 	.4byte Route116_Text_NotWhatImLookingForMaybeTheyArentHere_DE
 	.4byte Route116_Text_RouteSignRustboro_DE
 	.4byte Route116_Text_RusturfTunnelSign_DE
+	.4byte Route116_Text_SarahDefeat_DE
+	.4byte Route116_Text_SarahIntro_DE
+	.4byte Route116_Text_SarahPostBattle_DE
 	.4byte Route116_Text_ScoundrelMadeOffWithPeeko_DE
 	.4byte Route116_Text_ThankYouTokenOfAppreciation_DE
 	.4byte Route116_Text_TokenOfAppreciation_DE
@@ -1972,20 +2607,132 @@ gTourmalineDialogueDe::
 	.4byte Route116_TunnelersRestHouse_Text_ManDiggingHisWayToVerdanturf_DE
 	.4byte Route116_TunnelersRestHouse_Text_TunnelHasGoneThrough_DE
 	.4byte Route116_TunnelersRestHouse_Text_WeHadToStopBoring_DE
+	.4byte Route117_PokemonDayCare_Text_ComeAgain_DE
+	.4byte Route117_PokemonDayCare_Text_FineThenComeAgain_DE
+	.4byte Route117_PokemonDayCare_Text_GoodToSeeYou_DE
+	.4byte Route117_PokemonDayCare_Text_HeresYourMon_DE
+	.4byte Route117_PokemonDayCare_Text_HusbandWasLookingForYou_DE
+	.4byte Route117_PokemonDayCare_Text_ItWillCostX_DE
+	.4byte Route117_PokemonDayCare_Text_NotEnoughMoney_DE
+	.4byte Route117_PokemonDayCare_Text_TakeBackWhichMon_DE
+	.4byte Route117_PokemonDayCare_Text_TakeOtherOneBackToo_DE
+	.4byte Route117_PokemonDayCare_Text_TakeYourMonBack_DE
+	.4byte Route117_PokemonDayCare_Text_TookBackMon_DE
+	.4byte Route117_PokemonDayCare_Text_WeCanRaiseOneMore_DE
+	.4byte Route117_PokemonDayCare_Text_WellRaiseYourMon_DE
+	.4byte Route117_PokemonDayCare_Text_WhatWillYouBattleWith_DE
+	.4byte Route117_PokemonDayCare_Text_WhichMonShouldWeRaise_DE
+	.4byte Route117_PokemonDayCare_Text_WouldYouLikeUsToRaiseAMon_DE
+	.4byte Route117_PokemonDayCare_Text_YouHaveJustOneMon_DE
+	.4byte Route117_PokemonDayCare_Text_YoullBeLeftWithJustOne_DE
+	.4byte Route117_PokemonDayCare_Text_YourMonHasGrownXLevels_DE
+	.4byte Route117_PokemonDayCare_Text_YourTeamIsFull_DE
 	.4byte Route117_Text_AirIsTastyHere_DE
+	.4byte Route117_Text_AishaDefeat_DE
+	.4byte Route117_Text_AishaIntro_DE
+	.4byte Route117_Text_AishaPostBattle_DE
+	.4byte Route117_Text_AnnaAndMegRegister_DE
+	.4byte Route117_Text_AnnaDefeat_DE
+	.4byte Route117_Text_AnnaIntro_DE
+	.4byte Route117_Text_AnnaNotEnoughMons_DE
+	.4byte Route117_Text_AnnaPostBattle_DE
+	.4byte Route117_Text_AnnaRematchDefeat_DE
+	.4byte Route117_Text_AnnaRematchIntro_DE
 	.4byte Route117_Text_ArentTheseFlowersPretty_DE
+	.4byte Route117_Text_BrandiDefeat_DE
+	.4byte Route117_Text_BrandiIntro_DE
+	.4byte Route117_Text_BrandiPostBattle_DE
 	.4byte Route117_Text_DayCarePokemonHadNewMove_DE
 	.4byte Route117_Text_DayCareSign_DE
+	.4byte Route117_Text_DerekDefeat_DE
+	.4byte Route117_Text_DerekIntro_DE
+	.4byte Route117_Text_DerekPostBattle_DE
+	.4byte Route117_Text_DoYouWantEgg_DE
+	.4byte Route117_Text_DylanDefeat_DE
+	.4byte Route117_Text_DylanIntro_DE
+	.4byte Route117_Text_DylanPostBattle_DE
+	.4byte Route117_Text_DylanPostRematch_DE
+	.4byte Route117_Text_DylanRegister_DE
+	.4byte Route117_Text_DylanRematchDefeat_DE
+	.4byte Route117_Text_DylanRematchIntro_DE
+	.4byte Route117_Text_FriendlyWithOtherTrainersMon_DE
+	.4byte Route117_Text_IWillKeepDoYouWantIt_DE
+	.4byte Route117_Text_IllKeepIt_DE
+	.4byte Route117_Text_IsaacDefeat_DE
+	.4byte Route117_Text_IsaacIntro_DE
+	.4byte Route117_Text_IsaacPostBattle_DE
+	.4byte Route117_Text_IsaacPostRematch_DE
+	.4byte Route117_Text_IsaacRegister_DE
+	.4byte Route117_Text_IsaacRematchDefeat_DE
+	.4byte Route117_Text_IsaacRematchIntro_DE
+	.4byte Route117_Text_LydiaDefeat_DE
+	.4byte Route117_Text_LydiaIntro_DE
+	.4byte Route117_Text_LydiaPostBattle_DE
+	.4byte Route117_Text_LydiaPostRematch_DE
+	.4byte Route117_Text_LydiaRegister_DE
+	.4byte Route117_Text_LydiaRematchDefeat_DE
+	.4byte Route117_Text_LydiaRematchIntro_DE
+	.4byte Route117_Text_MariaDefeat_DE
+	.4byte Route117_Text_MariaIntro_DE
+	.4byte Route117_Text_MariaPostBattle_DE
+	.4byte Route117_Text_MariaPostRematch_DE
+	.4byte Route117_Text_MariaRegister_DE
+	.4byte Route117_Text_MariaRematchIntro_DE
+	.4byte Route117_Text_MegDefeat_DE
+	.4byte Route117_Text_MegIntro_DE
+	.4byte Route117_Text_MegNotEnoughMons_DE
+	.4byte Route117_Text_MegPostBattle_DE
+	.4byte Route117_Text_MegPostRematch_DE
+	.4byte Route117_Text_MegRematchDefeat_DE
+	.4byte Route117_Text_MegRematchIntro_DE
+	.4byte Route117_Text_MelinaDefeat_DE
+	.4byte Route117_Text_MelinaIntro_DE
+	.4byte Route117_Text_MelinaPostBattle_DE
+	.4byte Route117_Text_ReceivedEgg_DE
 	.4byte Route117_Text_RouteSignMauville_DE
 	.4byte Route117_Text_RouteSignVerdanturf_DE
+	.4byte Route117_Text_SeeWifeIfYouWantToPickUpMon_DE
+	.4byte Route117_Text_SeeWifeIfYoudLikeMeToRaiseMon_DE
+	.4byte Route117_Text_TakeGoodCareOfIt_DE
+	.4byte Route117_Text_YouHaveNoRoomForIt_DE
+	.4byte Route117_Text_YourMonIsDoingFine_DE
+	.4byte Route117_Text_YourMonsAreDoingFine_DE
+	.4byte Route118_Text_BarnyDefeat_DE
+	.4byte Route118_Text_BarnyIntro_DE
+	.4byte Route118_Text_BarnyPostBattle_DE
 	.4byte Route118_Text_CanCrossRiversWithSurf_DE
+	.4byte Route118_Text_ChesterDefeat_DE
+	.4byte Route118_Text_ChesterIntro_DE
+	.4byte Route118_Text_ChesterPostBattle_DE
+	.4byte Route118_Text_DaltonDefeat_DE
+	.4byte Route118_Text_DaltonIntro_DE
+	.4byte Route118_Text_DaltonPostBattle_DE
+	.4byte Route118_Text_DaltonPostRematch_DE
+	.4byte Route118_Text_DaltonRegister_DE
+	.4byte Route118_Text_DaltonRematchIntro_DE
+	.4byte Route118_Text_DeandreDefeat_DE
+	.4byte Route118_Text_DeandreIntro_DE
+	.4byte Route118_Text_DeandrePostBattle_DE
 	.4byte Route118_Text_DontYouLikeToFish_DE
 	.4byte Route118_Text_IdenticalMindsTakeThis_DE
+	.4byte Route118_Text_PerryDefeat_DE
+	.4byte Route118_Text_PerryIntro_DE
+	.4byte Route118_Text_PerryPostBattle_DE
+	.4byte Route118_Text_RoseDefeat_DE
+	.4byte Route118_Text_RoseIntro_DE
+	.4byte Route118_Text_RosePostBattle_DE
+	.4byte Route118_Text_RosePostRematch_DE
+	.4byte Route118_Text_RoseRegister_DE
+	.4byte Route118_Text_RoseRematchDefeat_DE
+	.4byte Route118_Text_RoseRematchIntro_DE
 	.4byte Route118_Text_RouteSign119_DE
 	.4byte Route118_Text_RouteSignMauville_DE
 	.4byte Route118_Text_StevenQuestions_DE
 	.4byte Route118_Text_TryCatchingMonWithGoodRod_DE
 	.4byte Route118_Text_TryYourLuckFishing_DE
+	.4byte Route118_Text_WadeDefeat_DE
+	.4byte Route118_Text_WadeIntro_DE
+	.4byte Route118_Text_WadePostBattle_DE
 	.4byte Route118_Text_YouAgreeGoodRodIsGood_DE
 	.4byte Route119_House_Text_RumorAboutCaveOfOrigin_DE
 	.4byte Route119_House_Text_Wingull_DE
@@ -1993,20 +2740,78 @@ gTourmalineDialogueDe::
 	.4byte Route119_Text_BrendanExplainFly_DE
 	.4byte Route119_Text_BrendanIllGiveYouThis_DE
 	.4byte Route119_Text_BrendanIntro_DE
+	.4byte Route119_Text_BrentDefeat_DE
+	.4byte Route119_Text_BrentIntro_DE
+	.4byte Route119_Text_BrentPostBattle_DE
 	.4byte Route119_Text_CanYourMonMakeSecretBase_DE
+	.4byte Route119_Text_CatherineDefeat_DE
+	.4byte Route119_Text_CatherineIntro_DE
+	.4byte Route119_Text_CatherinePostBattle_DE
+	.4byte Route119_Text_CatherinePostRematch_DE
+	.4byte Route119_Text_CatherineRegister_DE
+	.4byte Route119_Text_CatherineRematchDefeat_DE
+	.4byte Route119_Text_CatherineRematchIntro_DE
+	.4byte Route119_Text_ChrisDefeat_DE
+	.4byte Route119_Text_ChrisIntro_DE
+	.4byte Route119_Text_ChrisPostBattle_DE
+	.4byte Route119_Text_DaytonDefeat_DE
+	.4byte Route119_Text_DaytonIntro_DE
+	.4byte Route119_Text_DaytonPostBattle_DE
+	.4byte Route119_Text_DonaldDefeat_DE
+	.4byte Route119_Text_DonaldIntro_DE
+	.4byte Route119_Text_DonaldPostBattle_DE
 	.4byte Route119_Text_DontGoNearWeatherInstitute_DE
+	.4byte Route119_Text_DougDefeat_DE
+	.4byte Route119_Text_DougIntro_DE
+	.4byte Route119_Text_DougPostBattle_DE
+	.4byte Route119_Text_FabianDefeat_DE
+	.4byte Route119_Text_FabianIntro_DE
+	.4byte Route119_Text_FabianPostBattle_DE
+	.4byte Route119_Text_GregDefeat_DE
+	.4byte Route119_Text_GregIntro_DE
+	.4byte Route119_Text_GregPostBattle_DE
+	.4byte Route119_Text_HideoDefeat_DE
+	.4byte Route119_Text_HideoIntro_DE
+	.4byte Route119_Text_HideoPostBattle_DE
+	.4byte Route119_Text_HughDefeat_DE
+	.4byte Route119_Text_HughIntro_DE
+	.4byte Route119_Text_HughPostBattle_DE
+	.4byte Route119_Text_JacksonDefeat_DE
+	.4byte Route119_Text_JacksonIntro_DE
+	.4byte Route119_Text_JacksonPostBattle_DE
+	.4byte Route119_Text_JacksonPostRematch_DE
+	.4byte Route119_Text_JacksonRegister_DE
+	.4byte Route119_Text_JacksonRematchDefeat_DE
+	.4byte Route119_Text_JacksonRematchIntro_DE
+	.4byte Route119_Text_KentIntro_DE
+	.4byte Route119_Text_KentPostBattle_DE
 	.4byte Route119_Text_MayDefeat_DE
 	.4byte Route119_Text_MayExplainFly_DE
 	.4byte Route119_Text_MayIntro_DE
 	.4byte Route119_Text_MayPresentForYou_DE
+	.4byte Route119_Text_PhilDefeat_DE
+	.4byte Route119_Text_PhilIntro_DE
+	.4byte Route119_Text_PhilPostBattle_DE
+	.4byte Route119_Text_RachelDefeat_DE
+	.4byte Route119_Text_RachelIntro_DE
+	.4byte Route119_Text_RachelPostBattle_DE
 	.4byte Route119_Text_RouteSignFortree_DE
 	.4byte Route119_Text_ScottWayToGoBeSeeingYou_DE
 	.4byte Route119_Text_ScottYouWonAtFortreeGym_DE
 	.4byte Route119_Text_StayAwayFromWeatherInstitute_DE
+	.4byte Route119_Text_TakashiDefeat_DE
+	.4byte Route119_Text_TakashiIntro_DE
+	.4byte Route119_Text_TakashiPostBattle_DE
 	.4byte Route119_Text_TallGrassSnaresBikeTires_DE
+	.4byte Route119_Text_TaylorDefeat_DE
+	.4byte Route119_Text_TaylorIntro_DE
+	.4byte Route119_Text_TaylorPostBattle_DE
 	.4byte Route119_Text_ThoughtFlyByCatchingBirdMons_DE
 	.4byte Route119_Text_TrainerTipsDecoration_DE
 	.4byte Route119_Text_WeatherInstitute_DE
+	.4byte Route119_Text_YasuDefeat_DE
+	.4byte Route119_Text_YasuIntro_DE
+	.4byte Route119_Text_YasuPostBattle_DE
 	.4byte Route119_WeatherInstitute_1F_Text_EveryoneWentUpstairs_DE
 	.4byte Route119_WeatherInstitute_1F_Text_Grunt1Defeat_DE
 	.4byte Route119_WeatherInstitute_1F_Text_Grunt1Intro_DE
@@ -2041,6 +2846,52 @@ gTourmalineDialogueDe::
 	.4byte Route119_WeatherInstitute_2F_Text_TeamMagmaJustPassedBy_DE
 	.4byte Route119_WeatherInstitute_2F_Text_ThanksPleaseTakePokemon_DE
 	.4byte Route119_WeatherInstitute_2F_Text_WeHaveToHurryToMtPyre_DE
+	.4byte Route120_Text_AngelicaDefeat_DE
+	.4byte Route120_Text_AngelicaIntro_DE
+	.4byte Route120_Text_AngelicaPostBattle_DE
+	.4byte Route120_Text_CallieDefeat_DE
+	.4byte Route120_Text_CallieIntro_DE
+	.4byte Route120_Text_CalliePostBattle_DE
+	.4byte Route120_Text_ChipDefeat_DE
+	.4byte Route120_Text_ChipIntro_DE
+	.4byte Route120_Text_ChipPostBattle_DE
+	.4byte Route120_Text_ClarissaDefeat_DE
+	.4byte Route120_Text_ClarissaIntro_DE
+	.4byte Route120_Text_ClarissaPostBattle_DE
+	.4byte Route120_Text_ColinDefeat_DE
+	.4byte Route120_Text_ColinIntro_DE
+	.4byte Route120_Text_ColinPostBattle_DE
+	.4byte Route120_Text_JeffreyDefeat_DE
+	.4byte Route120_Text_JeffreyIntro_DE
+	.4byte Route120_Text_JeffreyPostBattle_DE
+	.4byte Route120_Text_JeffreyPostRematch_DE
+	.4byte Route120_Text_JeffreyRegister_DE
+	.4byte Route120_Text_JeffreyRematchDefeat_DE
+	.4byte Route120_Text_JeffreyRematchIntro_DE
+	.4byte Route120_Text_JennaDefeat_DE
+	.4byte Route120_Text_JennaIntro_DE
+	.4byte Route120_Text_JennaPostBattle_DE
+	.4byte Route120_Text_JenniferDefeat_DE
+	.4byte Route120_Text_JenniferIntro_DE
+	.4byte Route120_Text_JenniferPostBattle_DE
+	.4byte Route120_Text_KeigoDefeat_DE
+	.4byte Route120_Text_KeigoIntro_DE
+	.4byte Route120_Text_KeigoPostBattle_DE
+	.4byte Route120_Text_LeonelDefeat_DE
+	.4byte Route120_Text_LeonelIntro_DE
+	.4byte Route120_Text_LeonelPostBattle_DE
+	.4byte Route120_Text_LorenzoDefeat_DE
+	.4byte Route120_Text_LorenzoIntro_DE
+	.4byte Route120_Text_LorenzoPostBattle_DE
+	.4byte Route120_Text_RileyDefeat_DE
+	.4byte Route120_Text_RileyIntro_DE
+	.4byte Route120_Text_RileyPostBattle_DE
+	.4byte Route120_Text_RobertDefeat_DE
+	.4byte Route120_Text_RobertIntro_DE
+	.4byte Route120_Text_RobertPostBattle_DE
+	.4byte Route120_Text_RobertPostRematch_DE
+	.4byte Route120_Text_RobertRegister_DE
+	.4byte Route120_Text_RobertRematchDefeat_DE
 	.4byte Route120_Text_RouteSign121_DE
 	.4byte Route120_Text_RouteSignFortree_DE
 	.4byte Route120_Text_StevenGiveDevonScope_DE
@@ -2051,15 +2902,120 @@ gTourmalineDialogueDe::
 	.4byte Route120_Text_StevenShowMeYourPower_DE
 	.4byte Route120_Text_StevenUsedDevonScope_DE
 	.4byte Route121_Text_AheadLoomsMtPyre_DE
+	.4byte Route121_Text_CaleDefeat_DE
+	.4byte Route121_Text_CaleIntro_DE
+	.4byte Route121_Text_CalePostBattle_DE
+	.4byte Route121_Text_CristinDefeat_DE
+	.4byte Route121_Text_CristinIntro_DE
+	.4byte Route121_Text_CristinPostBattle_DE
+	.4byte Route121_Text_CristinPostRematch_DE
+	.4byte Route121_Text_CristinRegister_DE
+	.4byte Route121_Text_CristinRematchDefeat_DE
+	.4byte Route121_Text_CristinRematchIntro_DE
+	.4byte Route121_Text_JessicaDefeat_DE
+	.4byte Route121_Text_JessicaIntro_DE
+	.4byte Route121_Text_JessicaPostBattle_DE
+	.4byte Route121_Text_JessicaRegister_DE
+	.4byte Route121_Text_JessicaRematchDefeat_DE
+	.4byte Route121_Text_JessicaRematchIntro_DE
+	.4byte Route121_Text_JoyDefeat_DE
+	.4byte Route121_Text_JoyIntro_DE
+	.4byte Route121_Text_JoyNotEnoughMons_DE
+	.4byte Route121_Text_JoyPostBattle_DE
+	.4byte Route121_Text_KateDefeat_DE
+	.4byte Route121_Text_KateIntro_DE
+	.4byte Route121_Text_KateNotEnoughMons_DE
+	.4byte Route121_Text_KatePostBattle_DE
+	.4byte Route121_Text_MarcelDefeat_DE
+	.4byte Route121_Text_MarcelIntro_DE
+	.4byte Route121_Text_MarcelPostBattle_DE
 	.4byte Route121_Text_MtPyrePierSign_DE
+	.4byte Route121_Text_MylesDefeat_DE
+	.4byte Route121_Text_MylesIntro_DE
+	.4byte Route121_Text_MylesPostBattle_DE
 	.4byte Route121_Text_OkayMoveOutToMtPyre_DE
+	.4byte Route121_Text_PatDefeat_DE
+	.4byte Route121_Text_PatIntro_DE
+	.4byte Route121_Text_PatPostBattle_DE
 	.4byte Route121_Text_SafariZoneSign_DE
+	.4byte Route121_Text_TammyDefeat_DE
+	.4byte Route121_Text_TammyIntro_DE
+	.4byte Route121_Text_TammyPostBattle_DE
+	.4byte Route121_Text_VanessaDefeat_DE
+	.4byte Route121_Text_VanessaIntro_DE
+	.4byte Route121_Text_VanessaPostBattle_DE
+	.4byte Route121_Text_WalterDefeat_DE
+	.4byte Route121_Text_WalterIntro_DE
+	.4byte Route121_Text_WalterPostBattle_DE
+	.4byte Route121_Text_WalterPostRematch_DE
+	.4byte Route121_Text_WalterRegister_DE
+	.4byte Route123_Text_AlbertoDefeat_DE
+	.4byte Route123_Text_AlbertoIntro_DE
+	.4byte Route123_Text_AlbertoPostBattle_DE
 	.4byte Route123_Text_BerryMastersHouse_DE
+	.4byte Route123_Text_BraxtonDefeat_DE
+	.4byte Route123_Text_BraxtonIntro_DE
+	.4byte Route123_Text_BraxtonPostBattle_DE
+	.4byte Route123_Text_CameronDefeat_DE
+	.4byte Route123_Text_CameronIntro_DE
+	.4byte Route123_Text_CameronPostBattle_DE
+	.4byte Route123_Text_CameronPostRematch_DE
+	.4byte Route123_Text_CameronRegister_DE
+	.4byte Route123_Text_CameronRematchIntro_DE
 	.4byte Route123_Text_CheckTreesWithMyGrassMon_DE
+	.4byte Route123_Text_DavisDefeat_DE
+	.4byte Route123_Text_DavisIntro_DE
+	.4byte Route123_Text_DavisPostBattle_DE
+	.4byte Route123_Text_EdDefeat_DE
+	.4byte Route123_Text_EdIntro_DE
+	.4byte Route123_Text_EdPostBattle_DE
+	.4byte Route123_Text_FernandoDefeat_DE
+	.4byte Route123_Text_FernandoIntro_DE
+	.4byte Route123_Text_FernandoPostBattle_DE
+	.4byte Route123_Text_FernandoPostRematch_DE
+	.4byte Route123_Text_FernandoRegister_DE
+	.4byte Route123_Text_FernandoRematchDefeat_DE
+	.4byte Route123_Text_FernandoRematchIntro_DE
+	.4byte Route123_Text_FrederickDefeat_DE
+	.4byte Route123_Text_FrederickIntro_DE
+	.4byte Route123_Text_FrederickPostBattle_DE
+	.4byte Route123_Text_JackiDefeat_DE
+	.4byte Route123_Text_JackiIntro_DE
+	.4byte Route123_Text_JackiPostBattle_DE
+	.4byte Route123_Text_JackiPostRematch_DE
+	.4byte Route123_Text_JackiRegister_DE
+	.4byte Route123_Text_JackiRematchDefeat_DE
+	.4byte Route123_Text_JackiRematchIntro_DE
+	.4byte Route123_Text_JazmynDefeat_DE
+	.4byte Route123_Text_JazmynIntro_DE
+	.4byte Route123_Text_JazmynPostBattle_DE
+	.4byte Route123_Text_JonasDefeat_DE
+	.4byte Route123_Text_JonasIntro_DE
+	.4byte Route123_Text_JonasPostBattle_DE
+	.4byte Route123_Text_KayleyDefeat_DE
+	.4byte Route123_Text_KayleyIntro_DE
+	.4byte Route123_Text_KayleyPostBattle_DE
+	.4byte Route123_Text_KindraDefeat_DE
+	.4byte Route123_Text_KindraIntro_DE
+	.4byte Route123_Text_KindraPostBattle_DE
 	.4byte Route123_Text_LoveGrassMonsHaveAny_DE
+	.4byte Route123_Text_MiuDefeat_DE
+	.4byte Route123_Text_MiuIntro_DE
+	.4byte Route123_Text_MiuNotEnoughMons_DE
+	.4byte Route123_Text_MiuPostBattle_DE
 	.4byte Route123_Text_RouteSign_DE
 	.4byte Route123_Text_RouteSignMtPyre_DE
+	.4byte Route123_Text_VioletDefeat_DE
+	.4byte Route123_Text_VioletIntro_DE
+	.4byte Route123_Text_VioletPostBattle_DE
+	.4byte Route123_Text_WendyDefeat_DE
+	.4byte Route123_Text_WendyIntro_DE
+	.4byte Route123_Text_WendyPostBattle_DE
 	.4byte Route123_Text_YouLikeGrassMonsTooHaveThis_DE
+	.4byte Route123_Text_YukiDefeat_DE
+	.4byte Route123_Text_YukiIntro_DE
+	.4byte Route123_Text_YukiNotEnoughMons_DE
+	.4byte Route123_Text_YukiPostBattle_DE
 	.4byte Route124_DivingTreasureHuntersHouse_Text_BagFull_DE
 	.4byte Route124_DivingTreasureHuntersHouse_Text_ComeBackIfYouChangeMind_DE
 	.4byte Route124_DivingTreasureHuntersHouse_Text_Greeting_DE
@@ -2071,15 +3027,294 @@ gTourmalineDialogueDe::
 	.4byte Route124_DivingTreasureHuntersHouse_Text_WhatDoYouWantToTrade_DE
 	.4byte Route124_DivingTreasureHuntersHouse_Text_YouHaventGotAnyShards_DE
 	.4byte Route124_DivingTreasureHuntersHouse_Text_YoullTradeShardForStone_DE
+	.4byte Route124_Text_ChadDefeat_DE
+	.4byte Route124_Text_ChadIntro_DE
+	.4byte Route124_Text_ChadPostBattle_DE
+	.4byte Route124_Text_DeclanDefeat_DE
+	.4byte Route124_Text_DeclanIntro_DE
+	.4byte Route124_Text_DeclanPostBattle_DE
+	.4byte Route124_Text_GraceDefeat_DE
+	.4byte Route124_Text_GraceIntro_DE
+	.4byte Route124_Text_GracePostBattle_DE
 	.4byte Route124_Text_HuntersHouse_DE
+	.4byte Route124_Text_IsabellaDefeat_DE
+	.4byte Route124_Text_IsabellaIntro_DE
+	.4byte Route124_Text_IsabellaPostBattle_DE
+	.4byte Route124_Text_JennyDefeat_DE
+	.4byte Route124_Text_JennyIntro_DE
+	.4byte Route124_Text_JennyPostBattle_DE
+	.4byte Route124_Text_JennyPostRematch_DE
+	.4byte Route124_Text_JennyRegister_DE
+	.4byte Route124_Text_JennyRematchDefeat_DE
+	.4byte Route124_Text_JennyRematchIntro_DE
+	.4byte Route124_Text_LilaDefeat_DE
+	.4byte Route124_Text_LilaIntro_DE
+	.4byte Route124_Text_LilaNotEnoughMons_DE
+	.4byte Route124_Text_LilaPostBattle_DE
+	.4byte Route124_Text_LilaPostRematch_DE
+	.4byte Route124_Text_LilaRematchDefeat_DE
+	.4byte Route124_Text_LilaRematchIntro_DE
+	.4byte Route124_Text_LilaRoyRegister_DE
+	.4byte Route124_Text_RolandDefeat_DE
+	.4byte Route124_Text_RolandIntro_DE
+	.4byte Route124_Text_RolandPostBattle_DE
+	.4byte Route124_Text_RoyDefeat_DE
+	.4byte Route124_Text_RoyIntro_DE
+	.4byte Route124_Text_RoyNotEnoughMons_DE
+	.4byte Route124_Text_RoyPostBattle_DE
+	.4byte Route124_Text_RoyPostRematch_DE
+	.4byte Route124_Text_RoyRematchDefeat_DE
+	.4byte Route124_Text_RoyRematchIntro_DE
+	.4byte Route124_Text_SpencerDefeat_DE
+	.4byte Route124_Text_SpencerIntro_DE
+	.4byte Route124_Text_SpencerPostBattle_DE
+	.4byte Route125_Text_AuronDefeat_DE
+	.4byte Route125_Text_AuronIntro_DE
+	.4byte Route125_Text_AuronPostBattle_DE
+	.4byte Route125_Text_ErnestDefeat_DE
+	.4byte Route125_Text_ErnestIntro_DE
+	.4byte Route125_Text_ErnestPostBattle_DE
+	.4byte Route125_Text_ErnestRegister_DE
+	.4byte Route125_Text_ErnestRematchDefeat_DE
+	.4byte Route125_Text_ErnestRematchIntro_DE
+	.4byte Route125_Text_ErnestRematchPostBattle_DE
+	.4byte Route125_Text_IrisDefeat_DE
+	.4byte Route125_Text_IrisIntro_DE
+	.4byte Route125_Text_IrisNotEnoughMons_DE
+	.4byte Route125_Text_IrisPostBattle_DE
+	.4byte Route125_Text_KimDefeat_DE
+	.4byte Route125_Text_KimIntro_DE
+	.4byte Route125_Text_KimNotEnoughMons_DE
+	.4byte Route125_Text_KimPostBattle_DE
+	.4byte Route125_Text_NolenDefeat_DE
+	.4byte Route125_Text_NolenIntro_DE
+	.4byte Route125_Text_NolenPostBattle_DE
+	.4byte Route125_Text_PresleyDefeat_DE
+	.4byte Route125_Text_PresleyIntro_DE
+	.4byte Route125_Text_PresleyPostBattle_DE
+	.4byte Route125_Text_SharonIntro_DE
+	.4byte Route125_Text_SharonPostBattle_DE
+	.4byte Route125_Text_StanDefeat_DE
+	.4byte Route125_Text_StanIntro_DE
+	.4byte Route125_Text_StanPostBattle_DE
+	.4byte Route125_Text_TanyaDefeat_DE
+	.4byte Route125_Text_TanyaIntro_DE
+	.4byte Route125_Text_TanyaPostBattle_DE
+	.4byte Route126_Text_BarryDefeat_DE
+	.4byte Route126_Text_BarryIntro_DE
+	.4byte Route126_Text_BarryPostBattle_DE
+	.4byte Route126_Text_BrendaDefeat_DE
+	.4byte Route126_Text_BrendaIntro_DE
+	.4byte Route126_Text_BrendaPostBattle_DE
+	.4byte Route126_Text_DeanDefeat_DE
+	.4byte Route126_Text_DeanIntro_DE
+	.4byte Route126_Text_DeanPostBattle_DE
+	.4byte Route126_Text_IsobelDefeat_DE
+	.4byte Route126_Text_IsobelIntro_DE
+	.4byte Route126_Text_IsobelPostBattle_DE
+	.4byte Route126_Text_LeonardoDefeat_DE
+	.4byte Route126_Text_LeonardoIntro_DE
+	.4byte Route126_Text_LeonardoPostBattle_DE
+	.4byte Route126_Text_NikkiDefeat_DE
+	.4byte Route126_Text_NikkiIntro_DE
+	.4byte Route126_Text_NikkiPostBattle_DE
+	.4byte Route126_Text_PabloDefeat_DE
+	.4byte Route126_Text_PabloIntro_DE
+	.4byte Route126_Text_PabloPostBattle_DE
+	.4byte Route126_Text_PabloPostRematch_DE
+	.4byte Route126_Text_PabloRegister_DE
+	.4byte Route126_Text_PabloRematchDefeat_DE
+	.4byte Route126_Text_PabloRematchIntro_DE
+	.4byte Route126_Text_SiennaDefeat_DE
+	.4byte Route126_Text_SiennaIntro_DE
+	.4byte Route126_Text_SiennaPostBattle_DE
+	.4byte Route127_Text_AidanDefeat_DE
+	.4byte Route127_Text_AidanIntro_DE
+	.4byte Route127_Text_AidanPostBattle_DE
+	.4byte Route127_Text_AthenaDefeat_DE
+	.4byte Route127_Text_AthenaIntro_DE
+	.4byte Route127_Text_AthenaPostBattle_DE
+	.4byte Route127_Text_CamdenDefeat_DE
+	.4byte Route127_Text_CamdenIntro_DE
+	.4byte Route127_Text_CamdenPostBattle_DE
+	.4byte Route127_Text_DonnyDefeat_DE
+	.4byte Route127_Text_DonnyIntro_DE
+	.4byte Route127_Text_DonnyPostBattle_DE
+	.4byte Route127_Text_HenryDefeat_DE
+	.4byte Route127_Text_HenryIntro_DE
+	.4byte Route127_Text_HenryPostBattle_DE
+	.4byte Route127_Text_JonahDefeat_DE
+	.4byte Route127_Text_JonahIntro_DE
+	.4byte Route127_Text_JonahPostBattle_DE
+	.4byte Route127_Text_KojiDefeat_DE
+	.4byte Route127_Text_KojiIntro_DE
+	.4byte Route127_Text_KojiPostBattle_DE
+	.4byte Route127_Text_KojiPostRematch_DE
+	.4byte Route127_Text_KojiRegister_DE
+	.4byte Route127_Text_KojiRematchDefeat_DE
+	.4byte Route127_Text_KojiRematchIntro_DE
+	.4byte Route127_Text_RogerDefeat_DE
+	.4byte Route127_Text_RogerIntro_DE
+	.4byte Route127_Text_RogerPostBattle_DE
+	.4byte Route128_Text_AlexaDefeat_DE
+	.4byte Route128_Text_AlexaIntro_DE
+	.4byte Route128_Text_AlexaPostBattle_DE
 	.4byte Route128_Text_ArchieIOnlyWanted_DE
 	.4byte Route128_Text_ArchieWhatHappened_DE
+	.4byte Route128_Text_CarleeDefeat_DE
+	.4byte Route128_Text_CarleeIntro_DE
+	.4byte Route128_Text_CarleePostBattle_DE
+	.4byte Route128_Text_HarrisonDefeat_DE
+	.4byte Route128_Text_HarrisonIntro_DE
+	.4byte Route128_Text_HarrisonPostBattle_DE
+	.4byte Route128_Text_IsaiahDefeat_DE
+	.4byte Route128_Text_IsaiahIntro_DE
+	.4byte Route128_Text_IsaiahPostBattle_DE
+	.4byte Route128_Text_IsaiahPostRematch_DE
+	.4byte Route128_Text_IsaiahRegister_DE
+	.4byte Route128_Text_IsaiahRematchDefeat_DE
+	.4byte Route128_Text_IsaiahRematchIntro_DE
+	.4byte Route128_Text_KatelynDefeat_DE
+	.4byte Route128_Text_KatelynIntro_DE
+	.4byte Route128_Text_KatelynPostBattle_DE
+	.4byte Route128_Text_KatelynPostRematch_DE
+	.4byte Route128_Text_KatelynRegister_DE
+	.4byte Route128_Text_KatelynRematchDefeat_DE
+	.4byte Route128_Text_KatelynRematchIntro_DE
 	.4byte Route128_Text_MaxieDoYouUnderstandNow_DE
 	.4byte Route128_Text_MaxieResposibilityFallsToArchieAndMe_DE
 	.4byte Route128_Text_MaxieThisDefiesBelief_DE
+	.4byte Route128_Text_RubenDefeat_DE
+	.4byte Route128_Text_RubenIntro_DE
+	.4byte Route128_Text_RubenPostBattle_DE
 	.4byte Route128_Text_StevenImGoingToSootopolis_DE
 	.4byte Route128_Text_StevenWhatIsHappening_DE
 	.4byte Route128_Text_StevenWholeWorldWillDrown_DE
+	.4byte Route128_Text_WayneDefeat_DE
+	.4byte Route128_Text_WayneIntro_DE
+	.4byte Route128_Text_WaynePostBattle_DE
+	.4byte Route129_Text_AllisonDefeat_DE
+	.4byte Route129_Text_AllisonIntro_DE
+	.4byte Route129_Text_AllisonPostBattle_DE
+	.4byte Route129_Text_ChaseDefeat_DE
+	.4byte Route129_Text_ChaseIntro_DE
+	.4byte Route129_Text_ChasePostBattle_DE
+	.4byte Route129_Text_ClarenceDefeat_DE
+	.4byte Route129_Text_ClarenceIntro_DE
+	.4byte Route129_Text_ClarencePostBattle_DE
+	.4byte Route129_Text_ReedDefeat_DE
+	.4byte Route129_Text_ReedIntro_DE
+	.4byte Route129_Text_ReedPostBattle_DE
+	.4byte Route129_Text_TishaDefeat_DE
+	.4byte Route129_Text_TishaIntro_DE
+	.4byte Route129_Text_TishaPostBattle_DE
+	.4byte Route130_Text_KatieDefeat_DE
+	.4byte Route130_Text_KatieIntro_DE
+	.4byte Route130_Text_KatiePostBattle_DE
+	.4byte Route130_Text_RodneyDefeat_DE
+	.4byte Route130_Text_RodneyIntro_DE
+	.4byte Route130_Text_RodneyPostBattle_DE
+	.4byte Route130_Text_SantiagoDefeat_DE
+	.4byte Route130_Text_SantiagoIntro_DE
+	.4byte Route130_Text_SantiagoPostBattle_DE
+	.4byte Route131_Text_HermanDefeat_DE
+	.4byte Route131_Text_HermanIntro_DE
+	.4byte Route131_Text_HermanPostBattle_DE
+	.4byte Route131_Text_IanDefeat_DE
+	.4byte Route131_Text_IanIntro_DE
+	.4byte Route131_Text_IanNotEnoughMons_DE
+	.4byte Route131_Text_IanPostBattle_DE
+	.4byte Route131_Text_KaraDefeat_DE
+	.4byte Route131_Text_KaraIntro_DE
+	.4byte Route131_Text_KaraPostBattle_DE
+	.4byte Route131_Text_KevinDefeat_DE
+	.4byte Route131_Text_KevinIntro_DE
+	.4byte Route131_Text_KevinPostBattle_DE
+	.4byte Route131_Text_ReliDefeat_DE
+	.4byte Route131_Text_ReliIntro_DE
+	.4byte Route131_Text_ReliNotEnoughMons_DE
+	.4byte Route131_Text_ReliPostBattle_DE
+	.4byte Route131_Text_RichardDefeat_DE
+	.4byte Route131_Text_RichardIntro_DE
+	.4byte Route131_Text_RichardPostBattle_DE
+	.4byte Route131_Text_SusieDefeat_DE
+	.4byte Route131_Text_SusieIntro_DE
+	.4byte Route131_Text_SusiePostBattle_DE
+	.4byte Route131_Text_TaliaDefeat_DE
+	.4byte Route131_Text_TaliaIntro_DE
+	.4byte Route131_Text_TaliaPostBattle_DE
+	.4byte Route132_Text_DanaDefeat_DE
+	.4byte Route132_Text_DanaIntro_DE
+	.4byte Route132_Text_DanaPostBattle_DE
+	.4byte Route132_Text_DarcyDefeat_DE
+	.4byte Route132_Text_DarcyIntro_DE
+	.4byte Route132_Text_DarcyPostBattle_DE
+	.4byte Route132_Text_GilbertDefeat_DE
+	.4byte Route132_Text_GilbertIntro_DE
+	.4byte Route132_Text_GilbertPostBattle_DE
+	.4byte Route132_Text_JonathanDefeat_DE
+	.4byte Route132_Text_JonathanIntro_DE
+	.4byte Route132_Text_JonathanPostBattle_DE
+	.4byte Route132_Text_KiyoDefeat_DE
+	.4byte Route132_Text_KiyoIntro_DE
+	.4byte Route132_Text_KiyoPostBattle_DE
+	.4byte Route132_Text_MakaylaDefeat_DE
+	.4byte Route132_Text_MakaylaIntro_DE
+	.4byte Route132_Text_MakaylaPostBattle_DE
+	.4byte Route132_Text_PaxtonDefeat_DE
+	.4byte Route132_Text_PaxtonIntro_DE
+	.4byte Route132_Text_PaxtonPostBattle_DE
+	.4byte Route132_Text_RonaldDefeat_DE
+	.4byte Route132_Text_RonaldIntro_DE
+	.4byte Route132_Text_RonaldPostBattle_DE
+	.4byte Route133_Text_BeckDefeat_DE
+	.4byte Route133_Text_BeckIntro_DE
+	.4byte Route133_Text_BeckPostBattle_DE
+	.4byte Route133_Text_ConorDefeat_DE
+	.4byte Route133_Text_ConorIntro_DE
+	.4byte Route133_Text_ConorPostBattle_DE
+	.4byte Route133_Text_DebraDefeat_DE
+	.4byte Route133_Text_DebraIntro_DE
+	.4byte Route133_Text_DebraPostBattle_DE
+	.4byte Route133_Text_FranklinDefeat_DE
+	.4byte Route133_Text_FranklinIntro_DE
+	.4byte Route133_Text_FranklinPostBattle_DE
+	.4byte Route133_Text_LindaDefeat_DE
+	.4byte Route133_Text_LindaIntro_DE
+	.4byte Route133_Text_LindaPostBattle_DE
+	.4byte Route133_Text_MollieDefeat_DE
+	.4byte Route133_Text_MollieIntro_DE
+	.4byte Route133_Text_MolliePostBattle_DE
+	.4byte Route133_Text_WarrenDefeat_DE
+	.4byte Route133_Text_WarrenIntro_DE
+	.4byte Route133_Text_WarrenPostBattle_DE
+	.4byte Route134_Text_AaronDefeat_DE
+	.4byte Route134_Text_AaronIntro_DE
+	.4byte Route134_Text_AaronPostBattle_DE
+	.4byte Route134_Text_AlexDefeat_DE
+	.4byte Route134_Text_AlexIntro_DE
+	.4byte Route134_Text_AlexPostBattle_DE
+	.4byte Route134_Text_HitoshiDefeat_DE
+	.4byte Route134_Text_HitoshiIntro_DE
+	.4byte Route134_Text_HitoshiPostBattle_DE
+	.4byte Route134_Text_HudsonDefeat_DE
+	.4byte Route134_Text_HudsonIntro_DE
+	.4byte Route134_Text_HudsonPostBattle_DE
+	.4byte Route134_Text_JackDefeat_DE
+	.4byte Route134_Text_JackIntro_DE
+	.4byte Route134_Text_JackPostBattle_DE
+	.4byte Route134_Text_KelvinDefeat_DE
+	.4byte Route134_Text_KelvinIntro_DE
+	.4byte Route134_Text_KelvinPostBattle_DE
+	.4byte Route134_Text_LaurelDefeat_DE
+	.4byte Route134_Text_LaurelIntro_DE
+	.4byte Route134_Text_LaurelPostBattle_DE
+	.4byte Route134_Text_MarleyDefeat_DE
+	.4byte Route134_Text_MarleyIntro_DE
+	.4byte Route134_Text_MarleyPostBattle_DE
+	.4byte Route134_Text_ReynaDefeat_DE
+	.4byte Route134_Text_ReynaIntro_DE
+	.4byte Route134_Text_ReynaPostBattle_DE
 	.4byte RustboroCity_CuttersHouse_Text_DadHelpedClearLandOfTrees_DE
 	.4byte RustboroCity_CuttersHouse_Text_ExplainCut_DE
 	.4byte RustboroCity_CuttersHouse_Text_YouCanPutThisHMToGoodUse_DE
@@ -2352,8 +3587,41 @@ gTourmalineDialogueDe::
 	.4byte SeafloorCavern_Room9_Text_MaxieWeDontHaveTimeToArgue_DE
 	.4byte SeafloorCavern_Room9_Text_MaxieWhatHaveYouWrought_DE
 	.4byte SeafloorCavern_Room9_Text_RedOrbShinesByItself_DE
+	.4byte SecretBase_Text_AllDecorationsWillBeReturned_DE
+	.4byte SecretBase_Text_AlreadyRegisteredDelete_DE
+	.4byte SecretBase_Text_BattleTowerShield_DE
+	.4byte SecretBase_Text_ClumpOfGrass_DE
+	.4byte SecretBase_Text_ClumpUseSecretPower_DE
+	.4byte SecretBase_Text_DataUnregistered_DE
+	.4byte SecretBase_Text_DiscoveredSmallCavern_DE
+	.4byte SecretBase_Text_DiscoveredSmallEntrance_DE
+	.4byte SecretBase_Text_IndentUseSecretPower_DE
+	.4byte SecretBase_Text_MovingCompletedUseSecretPower_DE
+	.4byte SecretBase_Text_RegistrationCompleted_DE
+	.4byte SecretBase_Text_RegistryInfo_DE
+	.4byte SecretBase_Text_SeedotTV_DE
+	.4byte SecretBase_Text_SkittyTV_DE
+	.4byte SecretBase_Text_SmallIndentInWall_DE
+	.4byte SecretBase_Text_TooManyBasesDeleteSome_DE
+	.4byte SecretBase_Text_ToyTV_DE
+	.4byte SecretBase_Text_TreeCanBeClimbed_DE
+	.4byte SecretBase_Text_TreeUseSecretPower_DE
+	.4byte SecretBase_Text_VineDroppedDown_DE
+	.4byte SecretBase_Text_WantToMakeYourSecretBaseHere_DE
+	.4byte SecretBase_Text_WantToRegisterSecretBase_DE
+	.4byte SecretBase_Text_WhatWouldYouLikeToDo_DE
+	.4byte SecretBase_Text_WouldYouLikeToMoveBases_DE
+	.4byte ShoalCave_LowTideEntranceRoom_Text_AreYouPlanningOnGoingInThere_DE
+	.4byte ShoalCave_LowTideEntranceRoom_Text_BringMe4ShoalSaltAndShells_DE
+	.4byte ShoalCave_LowTideEntranceRoom_Text_ExplainShellBell_DE
+	.4byte ShoalCave_LowTideEntranceRoom_Text_MakeShellBellRightAway_DE
+	.4byte ShoalCave_LowTideEntranceRoom_Text_NoSpaceInYourBag_DE
+	.4byte ShoalCave_LowTideEntranceRoom_Text_WantedToMakeShellBell_DE
+	.4byte ShoalCave_LowTideEntranceRoom_Text_WouldYouLikeShellBell_DE
 	.4byte ShoalCave_LowTideLowerRoom_Text_CanOvercomeColdWithFocus_DE
 	.4byte ShoalCave_LowTideLowerRoom_Text_EverythingStartsWithFocus_DE
+	.4byte ShoalCave_Text_WasShoalSaltNowNothing_DE
+	.4byte ShoalCave_Text_WasShoallShellNowNothing_DE
 	.4byte SkyPillar_Outside_Text_DoorIsClosed_DE
 	.4byte SkyPillar_Outside_Text_EarthquakeNotMomentToWaste_DE
 	.4byte SkyPillar_Outside_Text_GotToGoBackForSootopolis_DE
@@ -2733,11 +4001,51 @@ gTourmalineDialogueDe::
 	.4byte SootopolisCity_Text_WhereDidLegendariesGo_DE
 	.4byte SootopolisCity_Text_WonderWhatWorldIsLike_DE
 	.4byte SootopolisCity_Text_YouBroughtFlyingMon_DE
+	.4byte Text_Blueprint_DE
+	.4byte Text_BookShelf_DE
+	.4byte Text_BootUpPC_DE
+	.4byte Text_CantCut_DE
+	.4byte Text_CantDive_DE
+	.4byte Text_CantRockClimb_DE
+	.4byte Text_CantSmash_DE
+	.4byte Text_CantStrength_DE
+	.4byte Text_CantSurface_DE
+	.4byte Text_CantWaterfall_DE
+	.4byte Text_CurrentTooFast_DE
 	.4byte Text_DoubleEdgeDeclined_DE
 	.4byte Text_DoubleEdgeTaught_DE
 	.4byte Text_DoubleEdgeTeach_DE
 	.4byte Text_DoubleEdgeWhichMon_DE
+	.4byte Text_EggHatchHuh_DE
+	.4byte Text_EmptyTrashCan_DE
+	.4byte Text_FailSweetScent_DE
+	.4byte Text_MonUsedDive_DE
+	.4byte Text_MonUsedFieldMove_DE
+	.4byte Text_MonUsedRockClimb_DE
+	.4byte Text_MonUsedStrength_DE
+	.4byte Text_MonUsedWaterfall_DE
+	.4byte Text_PictureBookShelf_DE
+	.4byte Text_PokemonCenterBookShelf_DE
+	.4byte Text_ShopShelf_DE
+	.4byte Text_SprayWoreOff_DE
+	.4byte Text_SprayWoreOffAskUseAnother_DE
+	.4byte Text_SprayWoreOffAskUseX_DE
+	.4byte Text_SprayWoreOffUseX_DE
+	.4byte Text_StrengthActivated_DE
+	.4byte Text_Vase_DE
+	.4byte Text_VoiceRangOutDontRunAway_DE
+	.4byte Text_WantToCut_DE
+	.4byte Text_WantToDive_DE
+	.4byte Text_WantToRockClimb_DE
+	.4byte Text_WantToSmash_DE
+	.4byte Text_WantToStrength_DE
+	.4byte Text_WantToSurface_DE
+	.4byte Text_WantToWaterfall_DE
+	.4byte Text_WouldYouLikeToMixRecords_DE
 	.4byte Underwater_SeafloorCavern_Text_SubExplorer1_DE
+	.4byte VSSeeker_Text_BatteryNotChargedNeedXSteps_DE
+	.4byte VSSeeker_Text_NoTrainersWithinRange_DE
+	.4byte VSSeeker_Text_TrainersNotReady_DE
 	.4byte VerdanturfTown_BattleTentLobby_Text_AttractionMutual_DE
 	.4byte VerdanturfTown_BattleTentLobby_Text_AttractionRunsDeep_DE
 	.4byte VerdanturfTown_BattleTentLobby_Text_GentleMonsScaryIfAngry_DE
@@ -2881,6 +4189,65 @@ gTourmalineDialogueDe::
 	.4byte VictoryRoad_B2F_Text_VitoDefeat_DE
 	.4byte VictoryRoad_B2F_Text_VitoIntro_DE
 	.4byte VictoryRoad_B2F_Text_VitoPostBattle_DE
+	.4byte gText_AbnormalWeatherEnded_Rain_DE
+	.4byte gText_AbnormalWeatherEnded_Sun_DE
+	.4byte gText_AccessedBillsPC_DE
+	.4byte gText_AccessedLanettesPC_DE
+	.4byte gText_AccessedPlayersPC_DE
+	.4byte gText_AccessedSomeonesPC_DE
+	.4byte gText_AlreadySavedFile_DE
+	.4byte gText_CoinCaseIsFull_DE
+	.4byte gText_ConfirmSave_DE
+	.4byte gText_DifferentSaveFile_DE
+	.4byte gText_FollowerLostInThought_DE
+	.4byte gText_FollowerLovesYou_DE
+	.4byte gText_FoundXItems_DE
+	.4byte gText_HowMayIServeYou_DE
+	.4byte gText_IllTakeYourPkmn_DE
+	.4byte gText_NicknameThisPokemon_DE
+	.4byte gText_NoMoreRoomForPokemon_DE
+	.4byte gText_NoRoomLeftForAnother_DE
+	.4byte gText_NothingToPutThemIn_DE
+	.4byte gText_NoticesGoldCard_DE
+	.4byte gText_ObtainedTheItem_DE
+	.4byte gText_ObtainedTheItems_DE
+	.4byte gText_PkmnSentToPCAfterCatch_DE
+	.4byte gText_PkmnTransferredSomeonesPC_DE
+	.4byte gText_PkmnTransferredSomeonesPCBoxFull_DE
+	.4byte gText_PlayerFoundItems_DE
+	.4byte gText_PlayerFoundOneItem_DE
+	.4byte gText_PlayerObtainedTheMon_DE
+	.4byte gText_PlayerPutItemInBag_DE
+	.4byte gText_PlayerSavedGame_DE
+	.4byte gText_PlayerUsedSurf_DE
+	.4byte gText_PlayerWhatCanIDoForYou_DE
+	.4byte gText_PleaseComeAgain_DE
+	.4byte gText_PutCoinsAwayInCoinCase_DE
+	.4byte gText_PutItemInPocket_DE
+	.4byte gText_RestoredPkmnToFullHealth_DE
+	.4byte gText_SaveError_DE
+	.4byte gText_SavingDontTurnOff_DE
+	.4byte gText_StorageSystemOpened_DE
+	.4byte gText_ThankYouForWaiting_DE
+	.4byte gText_TheBagIsFull_DE
+	.4byte gText_TheDecorWasTransferredToThePC_DE
+	.4byte gText_TooBadBagIsFull_DE
+	.4byte gText_WantToUseSurf_DE
+	.4byte gText_WantsToFly_DE
+	.4byte gText_WeHopeToSeeYouAgain_DE
+	.4byte gText_WelcomeCutShort_DE
+	.4byte gText_WhichPCShouldBeAccessed_DE
+	.4byte gText_WouldYouLikeToRestYourPkmn_DE
+	.4byte gText_YouWantTheUsual_DE
+	.4byte sText_FullParty_DE
+	.4byte sText_LostSignal_DE
+	.4byte sText_MysteryGiftEgg_DE
+	.4byte sText_MysteryGiftVisitingTrainerArrived_DE
+	.4byte sText_MysteryGiftVisitingTrainerInstructions_DE
+	.4byte sText_NotFoundNearby_DE
+	.4byte sText_PokemonGotAway_DE
+	.4byte sText_TooDark_DE
+	.4byte sText_TryMovingSlower_DE
 
 AbandonedShip_CaptainsOffice_Text_NoSuccessFindingScanner_DE:
 	.string "Ich untersuche dieses Schiff im\n"
@@ -3120,6 +4487,48 @@ AbandonedShip_Rooms_B1F_Text_GettingQueasy_DE:
 AbandonedShip_Text_TheDoorIsOpen_DE:
 	.string "Die Tür ist offen.$"
 
+Aide_Text_DontHaveAnyRoomForItem_DE:
+	.string "Oh! Du hast keinen Platz für\n"
+	.string "{STR_VAR_2}.$"
+
+Aide_Text_GetEnoughMonsComeBackForItem_DE:
+	.string "…Oh. Verstehe.\p"
+	.string "Wenn du {STR_VAR_1} Arten von POKéMON\n"
+	.string "hast, komm wieder und hol dir\l"
+	.string "{STR_VAR_2}.$"
+
+Aide_Text_HaventCaughtEnoughMonsForItem_DE:
+	.string "Mal sehen… Oje! Du hast erst\n"
+	.string "{STR_VAR_3} Arten von POKéMON\l"
+	.string "gefangen!\p"
+	.string "Für {STR_VAR_2} brauchst du {STR_VAR_1}\n"
+	.string "Arten.$"
+
+ApricornTree_Text_ApricornLeftUnpicked_DE:
+	.string "{PLAYER} lässt {STR_VAR_1} hängen…$"
+
+ApricornTree_Text_Empty_DE:
+	.string "Hier sind keine Aprikokos…$"
+
+ApricornTree_Text_Intro_DE:
+	.string "Ein Aprikoko-Baum!$"
+
+ApricornTree_Text_PickedTheApricorn_DE:
+	.string "{PLAYER} erhält {STR_VAR_2}x\n"
+	.string "{STR_VAR_1}.$"
+
+ApricornTree_Text_PocketFull_DE:
+	.string "Die TASCHE {STR_VAR_3} ist voll.\p"
+	.string "{PLAYER} lässt {STR_VAR_1} hängen…$"
+
+ApricornTree_Text_PutAwayApricorn_DE:
+	.string "{PLAYER} steckt {STR_VAR_1} in die\n"
+	.string "TASCHE {STR_VAR_3}.$"
+
+ApricornTree_Text_WantToPick_DE:
+	.string "…Da sind {STR_VAR_2}x {STR_VAR_1}!\n"
+	.string "Möchtest du {STR_VAR_1} pflücken?$"
+
 AquaHideout_1F_Text_BossIsInSlateportCity_DE:
 	.string "Was? Was? Was willst du von TEAM AQUA?\p"
 	.string "Unser BOSS ist nicht da! Er ist\n"
@@ -3299,6 +4708,96 @@ AquaHideout_B2F_Text_OurBossGotThroughHisPreparations_DE:
 	.string "Während ich mit dir gespielt habe, hat\n"
 	.string "unser BOSS seine Vorbereitungen\l"
 	.string "abgeschlossen!$"
+
+BerryTree_Text_APokemonAppeared_DE:
+	.string "Ein POKéMON ist aufgetaucht!$"
+
+BerryTree_Text_BerryGrowthStageBudding_DE:
+	.string "Der {STR_VAR_1}-Strauch hat Knospen!$"
+
+BerryTree_Text_BerryGrowthStageTrunk_DE:
+	.string "Der Stamm der {STR_VAR_1} wird größer!$"
+
+BerryTree_Text_BerryLeftUnpicked_DE:
+	.string "{PLAYER} lässt die {STR_VAR_1} hängen.$"
+
+BerryTree_Text_BerryLeftUnpicked_Mutation_DE:
+	.string "{PLAYER} lässt {STR_VAR_1} und\n"
+	.string "{STR_VAR_3} hängen.$"
+
+BerryTree_Text_BerryPocketFull_DE:
+	.string "Die BEERENTASCHE ist voll.\p"
+	.string "Die {STR_VAR_1} konnte nicht\n"
+	.string "mitgenommen werden.$"
+
+BerryTree_Text_BerryPocketFull_Mutation_DE:
+	.string "Die BEERENTASCHE ist voll.\p"
+	.string "{STR_VAR_1} und {STR_VAR_3} konnten\n"
+	.string "nicht mitgenommen werden.$"
+
+BerryTree_Text_ItsSoftLoamySoil_DE:
+	.string "Weiche, lockere Erde.$"
+
+BerryTree_Text_PickedTheBerry_DE:
+	.string "{PLAYER} pflückt {STR_VAR_2}x\n"
+	.string "{STR_VAR_1}.$"
+
+BerryTree_Text_PickedTheBerry_Mutation_DE:
+	.string "{PLAYER} pflückt {STR_VAR_2}x\n"
+	.string "{STR_VAR_1} und {STR_VAR_3}.$"
+
+BerryTree_Text_PlantIsDelighted_DE:
+	.string "Die Pflanze scheint sich zu freuen.$"
+
+BerryTree_Text_PlantedOneBerry_DE:
+	.string "{PLAYER} pflanzt eine {STR_VAR_1} in die\n"
+	.string "weiche, lockere Erde.$"
+
+BerryTree_Text_PulledOutTheWeed_DE:
+	.string "{PLAYER} reißt das Unkraut aus!$"
+
+BerryTree_Text_PutAwayBerry_DE:
+	.string "{PLAYER} steckt die {STR_VAR_1} in die\n"
+	.string "BEERENTASCHE.\p"
+	.string "Die Erde ist wieder weich und locker.$"
+
+BerryTree_Text_PutAwayBerry_Mutation_DE:
+	.string "{PLAYER} steckt {STR_VAR_1} und\n"
+	.string "{STR_VAR_3} in die BEERENTASCHE.\p"
+	.string "Die Erde ist wieder weich und locker.$"
+
+BerryTree_Text_ScatteredMulch_DE:
+	.string "{PLAYER} verteilt {STR_VAR_1} auf der\n"
+	.string "weichen, lockeren Erde.$"
+
+BerryTree_Text_WantToMulch_DE:
+	.string "Weiche, lockere Erde. Möchtest du\n"
+	.string "Dünger verteilen?$"
+
+BerryTree_Text_WantToPick_DE:
+	.string "Du hast {STR_VAR_2}x {STR_VAR_1}\n"
+	.string "gefunden!\p"
+	.string "Möchtest du die {STR_VAR_1} pflücken?$"
+
+BerryTree_Text_WantToPick_Mutation_DE:
+	.string "Du hast {STR_VAR_2}x {STR_VAR_1} und 1x\n"
+	.string "{STR_VAR_3} gefunden!\p"
+	.string "Möchtest du sie pflücken?$"
+
+BerryTree_Text_WantToPlant_DE:
+	.string "Weiche, lockere Erde. Möchtest du eine\n"
+	.string "BEERE pflanzen?$"
+
+BerryTree_Text_WantToWater_DE:
+	.string "Möchtest du die {STR_VAR_1} mit der\n"
+	.string "WAILMERKANNE gießen?$"
+
+BerryTree_Text_WateredTheBerry_DE:
+	.string "{PLAYER} gießt die {STR_VAR_1}.$"
+
+BerryTree_Text_WeedIsGrowing_DE:
+	.string "Hier wächst Unkraut. Möchtest du es\n"
+	.string "ausreißen?$"
 
 CaveOfOrigin_B1F_Text_ButWereInCaveOfOrigin_DE:
 	.string "WASSILI: Die URZEITHÖHLE?\p"
@@ -9672,6 +11171,305 @@ MossdeepCity_Text_YouCanKeepIt_DE:
 	.string "Du kannst ihn behalten, aber verrat es\n"
 	.string "TROY nicht.$"
 
+MoveRelearner_Text_AnythingElse_DE:
+	.string "Kann ich sonst noch etwas für dich tun?$"
+
+MoveRelearner_Text_CantTeachMoveToEgg_DE:
+	.string "Tut mir leid… Aber ein EI kann keine\n"
+	.string "Attacken lernen.$"
+
+MoveRelearner_Text_CantTeachMoveToPkmn_DE:
+	.string "Tut mir leid…\p"
+	.string "Ich habe anscheinend keine Attacke,\n"
+	.string "die ich diesem POKéMON beibringen kann.$"
+
+MoveRelearner_Text_ChoosePkmn_DE:
+	.string "Bitte wähle dein POKéMON.$"
+
+MoveRelearner_Text_EggMoveLWR_DE:
+	.string "Ei-Attacke$"
+
+MoveRelearner_Text_EggMoves_DE:
+	.string "Ei-Attacken$"
+
+MoveRelearner_Text_HaveNoPkmn_DE:
+	.string "Du hast keine POKéMON.$"
+
+MoveRelearner_Text_LevelUpMoveLWR_DE:
+	.string "Level-Attacke$"
+
+MoveRelearner_Text_LevelUpMoves_DE:
+	.string "Level-Attacken$"
+
+MoveRelearner_Text_MoveLWR_DE:
+	.string "Attacke$"
+
+MoveRelearner_Text_SeeYa_DE:
+	.string "Bis dann!$"
+
+MoveRelearner_Text_TMMoveLWR_DE:
+	.string "TM-Attacke$"
+
+MoveRelearner_Text_TMMoves_DE:
+	.string "TM-Attacken$"
+
+MoveRelearner_Text_ThankYouComeAgain_DE:
+	.string "Danke, dass du meine Dienste genutzt\n"
+	.string "hast. Komm gern wieder!$"
+
+MoveRelearner_Text_TutorMoveLWR_DE:
+	.string "Lehrer-Attacke$"
+
+MoveRelearner_Text_TutormoveMoves_DE:
+	.string "Lehrer-Attacken$"
+
+MoveRelearner_Text_WhichXmoveShouldTeach_DE:
+	.string "Welche {STR_VAR_3} soll ich beibringen?$"
+
+MoveRelearner_Text_WouldLearnNewMoves_DE:
+	.string "Hallo, ich bin der ATTACKEN-ERINNERER.\n"
+	.string "Möchtest du neue Attacken lernen?$"
+
+MoveTutor_MimicDeclined_DE:
+	.string "Ach, menno! Ich wollte deinem POKéMON\n"
+	.string "MIMIKRY beibringen!$"
+
+MoveTutor_MimicTeach_DE:
+	.string "Ah, junger Mensch!\p"
+	.string "Ich bin auch jung, aber ich ahme den\n"
+	.string "Stil und die Sprache der alten Leute\l"
+	.string "dieser Stadt nach.\p"
+	.string "Was meinst du, junger Mensch? Wärst du\n"
+	.string "einverstanden, wenn ich dir MIMIKRY\l"
+	.string "beibringe?$"
+
+MoveTutor_Text_DoubleEdgeDeclined_DE:
+	.string "Oh… Selbst du weist mich ab…$"
+
+MoveTutor_Text_DoubleEdgeTaught_DE:
+	.string "Ich lebe nicht mehr für die Liebe! Ich\n"
+	.string "werde hart!$"
+
+MoveTutor_Text_DoubleEdgeTeach_DE:
+	.string "Seufz…\p"
+	.string "Der ARENALEITER von XENEROVILLE ist\n"
+	.string "wirklich liebenswert und\l"
+	.string "bewundernswert.\p"
+	.string "Aber deshalb habe ich auch viele\n"
+	.string "Rivalinnen um seine Aufmerksamkeit.\p"
+	.string "Er hat einen Charme wie ein\n"
+	.string "RISIKOTACKLE. Ich konnte nicht mal\l"
+	.string "seinen Blick erhaschen.\p"
+	.string "Bitte lass mich deinem POKéMON\n"
+	.string "RISIKOTACKLE beibringen!$"
+
+MoveTutor_Text_DoubleEdgeWhichMon_DE:
+	.string "Okay, welchem POKéMON soll ich\n"
+	.string "RISIKOTACKLE beibringen?$"
+
+MoveTutor_Text_DynamicPunchDeclined_DE:
+	.string "Mist! Machst du dich auch noch über\n"
+	.string "mich lustig? Schlag! Schlag! Schlag!$"
+
+MoveTutor_Text_DynamicPunchTaught_DE:
+	.string "Gewinn mit diesem WUCHTSCHLAG in der\n"
+	.string "ARENA von MOOSBACH CITY!$"
+
+MoveTutor_Text_DynamicPunchTeach_DE:
+	.string "Ich kann nicht mehr!\p"
+	.string "Es ist völlig hoffnungslos!\p"
+	.string "Ich bin KAMPF-TRAINER, also kann ich in\n"
+	.string "der ARENA von MOOSBACH CITY nicht\l"
+	.string "gewinnen, egal wie sehr ich mich\l"
+	.string "anstrenge!\p"
+	.string "Argh! Schlag! Schlag! Schlag! Schlag!\n"
+	.string "Schlag! Schlag!\p"
+	.string "Was, sieh mich nicht so an! Ich schlage\n"
+	.string "nur auf den Boden!\p"
+	.string "Oder soll ich deinem POKéMON\n"
+	.string "WUCHTSCHLAG beibringen?$"
+
+MoveTutor_Text_DynamicPunchWhichMon_DE:
+	.string "Was? Wirklich? Du bist ein guter Mensch!\n"
+	.string "Welchem POKéMON soll ich es beibringen?$"
+
+MoveTutor_Text_ExplosionDeclined_DE:
+	.string "Gaah! Du lehnst ab, weil ich auf dem\n"
+	.string "Land lebe?$"
+
+MoveTutor_Text_ExplosionTaught_DE:
+	.string "Schon lange bringe ich POKéMON\n"
+	.string "EXPLOSION bei, aber meine eigene\l"
+	.string "EXPLOSION habe ich noch nicht\l"
+	.string "gezündet…\p"
+	.string "Vielleicht, weil ich tief im Inneren\n"
+	.string "lieber hierbleiben will…$"
+
+MoveTutor_Text_ExplosionTeach_DE:
+	.string "Ich habe nicht vor, für immer hier in der\n"
+	.string "Provinz festzusitzen.\p"
+	.string "Pass auf, ich gehe in die Stadt und\n"
+	.string "werde ein Riesenerfolg.\p"
+	.string "Im Ernst, ich löse eine riesige\n"
+	.string "EXPLOSION der Beliebtheit aus!\p"
+	.string "Wenn du das gehört hast, bringe ich\n"
+	.string "deinem POKéMON gern EXPLOSION bei!$"
+
+MoveTutor_Text_ExplosionWhichMon_DE:
+	.string "Gut! Also EXPLOSION! Welches POKéMON\n"
+	.string "will in die Luft gehen?$"
+
+MoveTutor_Text_FuryCutterDeclined_DE:
+	.string "Wir sind nicht auf einer Wellenlänge.$"
+
+MoveTutor_Text_FuryCutterTaught_DE:
+	.string "Es ist so spannend zu sehen, ob die\n"
+	.string "Attacke immer weiter trifft!$"
+
+MoveTutor_Text_FuryCutterTeach_DE:
+	.string "Es gibt eine Attacke, die stärker wird,\n"
+	.string "wenn man sie mehrmals hintereinander\l"
+	.string "einsetzt.\p"
+	.string "Es ist eine KÄFER-Attacke, und sie ist\n"
+	.string "irre cool.\p"
+	.string "Sie heißt ZORNKLINGE. Soll ich sie einem\n"
+	.string "POKéMON beibringen?$"
+
+MoveTutor_Text_FuryCutterWhichMon_DE:
+	.string "Juhu! Zeig mir, welchem POKéMON ich sie\n"
+	.string "beibringen soll.$"
+
+MoveTutor_Text_MetronomeDeclined_DE:
+	.string "Okay. Ich bin hier, falls du es dir\n"
+	.string "anders überlegst.$"
+
+MoveTutor_Text_MetronomeTaught_DE:
+	.string "Wenn ein POKéMON wie ein METRONOM mit\n"
+	.string "dem Finger wackelt, passieren allerlei\l"
+	.string "schöne Dinge.\p"
+	.string "Wäre es nicht toll, wenn wir das auch\n"
+	.string "könnten?$"
+
+MoveTutor_Text_MetronomeTeach_DE:
+	.string "Ich will alles Mögliche! Aber mein\n"
+	.string "Taschengeld ist alle…\p"
+	.string "Wäre es nicht schön, wenn es einen\n"
+	.string "Zauber gäbe, der Geld herbeischafft,\l"
+	.string "wenn man mit dem Finger wackelt?\p"
+	.string "Wenn du willst, bringe ich deinem\n"
+	.string "POKéMON METRONOM bei.\p"
+	.string "Geld erscheint keins, aber dein POKéMON\n"
+	.string "wackelt mit dem Finger. Ja?$"
+
+MoveTutor_Text_MetronomeWhichMon_DE:
+	.string "Okay! Ich bringe es bei! Welchem\n"
+	.string "POKéMON?$"
+
+MoveTutor_Text_MimicTaught_DE:
+	.string "MIMIKRY ist eine Attacke von großer\n"
+	.string "Tiefe.\p"
+	.string "Kannst du sie so perfekt ausführen wie\n"
+	.string "ich…?$"
+
+MoveTutor_Text_MimicWhichMon_DE:
+	.string "Fwofwo! So sei es! Zeig mir das POKéMON,\n"
+	.string "dem ich es beibringen soll.$"
+
+MoveTutor_Text_RolloutDeclined_DE:
+	.string "Du musst nicht schüchtern sein. Lass\n"
+	.string "uns rollen!$"
+
+MoveTutor_Text_RolloutTaught_DE:
+	.string "Im Gras herumzurollen, macht mich\n"
+	.string "glücklich. Los, lass uns rollen!$"
+
+MoveTutor_Text_RolloutTeach_DE:
+	.string "Wusstest du, dass man von hier aus ein\n"
+	.string "langes Stück in diese Richtung gehen\l"
+	.string "kann, ohne abzubiegen?\p"
+	.string "Vielleicht könnte ich sogar so rollen.\p"
+	.string "Glaubst du, dein POKéMON will auch\n"
+	.string "rollen?\p"
+	.string "Wenn du willst, bringe ich einem WALZER\n"
+	.string "bei.$"
+
+MoveTutor_Text_RolloutWhichMon_DE:
+	.string "Ehehe, klar doch! Toll wäre es, wenn das\n"
+	.string "POKéMON so aussähe wie ich.$"
+
+MoveTutor_Text_SleepTalkDeclined_DE:
+	.string "Oh, schon gut, schon gut. Du willst auch\n"
+	.string "mit KRAFTRESERVE wach bleiben…$"
+
+MoveTutor_Text_SleepTalkTaught_DE:
+	.string "Den Münztrick meiner Frau habe ich noch\n"
+	.string "nie hinbekommen.\p"
+	.string "Ich wäre froh, wenn er mir wenigstens\n"
+	.string "bei der SCHLAFREDE gelänge…$"
+
+MoveTutor_Text_SleepTalkTeach_DE:
+	.string "Hmpf! Meine Frau verlässt sich auf\n"
+	.string "KRAFTRESERVE, um wach zu bleiben.\p"
+	.string "Sie sollte einfach wie ich ein\n"
+	.string "Nickerchen machen und SCHLAFREDE\l"
+	.string "einsetzen.\p"
+	.string "Ich kann deinem POKéMON stattdessen\n"
+	.string "SCHLAFREDE beibringen. Interesse?$"
+
+MoveTutor_Text_SleepTalkWhichMon_DE:
+	.string "Ah, ein dankbares Kind! Welchem POKéMON\n"
+	.string "soll ich es beibringen?$"
+
+MoveTutor_Text_SubstituteDeclined_DE:
+	.string "Oh, nein?\p"
+	.string "Damit kann ein POKéMON eine Kopie von\n"
+	.string "sich erschaffen, weißt du.$"
+
+MoveTutor_Text_SubstituteTaught_DE:
+	.string "Wir Menschen sollten unser eigenes\n"
+	.string "Leben in vollen Zügen genießen!\p"
+	.string "Ich hoffe, das tust du auch!$"
+
+MoveTutor_Text_SubstituteTeach_DE:
+	.string "Wenn ich hier oben vom Dach aus die\n"
+	.string "weite Welt sehe…\p"
+	.string "Denke ich, wie schön es wäre, wenn es\n"
+	.string "mehr als nur ein Ich gäbe, damit ich alle\l"
+	.string "möglichen Leben genießen könnte.\p"
+	.string "Natürlich geht das nicht. Kicher…\p"
+	.string "Ich weiß! Soll dein POKéMON DELEGATOR\n"
+	.string "lernen?$"
+
+MoveTutor_Text_SubstituteWhichMon_DE:
+	.string "Kicher… Welchem POKéMON soll ich\n"
+	.string "DELEGATOR beibringen?$"
+
+MoveTutor_Text_SwaggerDeclined_DE:
+	.string "Was, nein? Kannst du dich nicht mal\n"
+	.string "darauf einlassen?$"
+
+MoveTutor_Text_SwaggerTaught_DE:
+	.string "Ab jetzt lobe ich mein POKéMON nur noch\n"
+	.string "ohne Angeberei.$"
+
+MoveTutor_Text_SwaggerTeach_DE:
+	.string "Heh! Mein POKéMON ist der Hammer!\n"
+	.string "Cooler als jedes andere POKéMON!\p"
+	.string "So habe ich angeberisch herumgetönt,\n"
+	.string "bis mich der VORSITZENDE\l"
+	.string "zusammengestaucht hat.\p"
+	.string "Da ist mir die Angeberei vergangen.\p"
+	.string "Wenn du willst, bringe ich einem deiner\n"
+	.string "POKéMON ANGEBEREI bei.$"
+
+MoveTutor_Text_SwaggerWhichMon_DE:
+	.string "Na gut, welches POKéMON will ANGEBEREI\n"
+	.string "lernen?$"
+
+MoveTutor_Text_ThisMoveCanOnlyBeLearnedOnce_DE:
+	.string "Diese Attacke kann nur einmal gelernt\n"
+	.string "werden. Ist das okay?$"
+
 MtChimney_CableCarStation_Text_CableCarReadyGetOn_DE:
 	.string "Die SEILBAHN ist bereit zur Talfahrt.\n"
 	.string "Möchtest du einsteigen?$"
@@ -12009,6 +13807,58 @@ Route101_Text_YouSavedMe_DE:
 	.string "Hier kann man nicht gut plaudern. Komm\n"
 	.string "doch später in mein POKéMON-LABOR, ja?$"
 
+Route102_Text_AllenDefeated_DE:
+	.string "Ich habe dich angesprochen, weil ich\n"
+	.string "dachte, ich könnte dich schlagen…$"
+
+Route102_Text_AllenIntro_DE:
+	.string "Bist du gerade erst TRAINER geworden?\n"
+	.string "Wir sind beide Anfänger!$"
+
+Route102_Text_AllenPostBattle_DE:
+	.string "Ich habe noch kein einziges Mal\n"
+	.string "gewonnen… Hoffentlich bald…$"
+
+Route102_Text_CalvinDefeated_DE:
+	.string "Arrgh, verloren… Ich hätte meine mehr\n"
+	.string "trainieren sollen…$"
+
+Route102_Text_CalvinIntro_DE:
+	.string "Wenn du POKéMON dabeihast, bist du ein\n"
+	.string "offizieller POKéMON-TRAINER! Meine\l"
+	.string "Herausforderung kannst du nicht\l"
+	.string "ablehnen!$"
+
+Route102_Text_CalvinPostBattle_DE:
+	.string "Hör mal. Wenn du stark bist, hättest du\n"
+	.string "mir das vorher sagen sollen!$"
+
+Route102_Text_CalvinRegister_DE:
+	.string "Seit ich dich gesehen habe, habe ich\n"
+	.string "hart trainiert.\p"
+	.string "Ich würde gern noch mal gegen dich\n"
+	.string "kämpfen. Speicherst du mich in deinem\l"
+	.string "POKéNAV?$"
+
+Route102_Text_CalvinRegisterShort_DE:
+	.string "Ich würde gern noch mal gegen dich\n"
+	.string "kämpfen. Speicherst du mich in deinem\l"
+	.string "POKéNAV?$"
+
+Route102_Text_CalvinRematchDefeated_DE:
+	.string "Arrgh, verloren… Ist meine\n"
+	.string "Trainingsmethode falsch?$"
+
+Route102_Text_CalvinRematchIntro_DE:
+	.string "Seit ich gegen dich verloren habe,\n"
+	.string "trainiere ich meine POKéMON verbissen.\l"
+	.string "Meine Herausforderung kannst du nicht\l"
+	.string "ablehnen!$"
+
+Route102_Text_CalvinRematchPostBattle_DE:
+	.string "Wenn du stärker wirst, werde ich auch\n"
+	.string "stärker.$"
+
 Route102_Text_CatchWholeBunchOfPokemon_DE:
 	.string "Ich fange einen ganzen Haufen\n"
 	.string "POKéMON!$"
@@ -12024,6 +13874,19 @@ Route102_Text_LetsGoBack_DE:
 	.string "{PLAYER}, danke! Lass uns zurück zur\n"
 	.string "ARENA gehen!$"
 
+Route102_Text_RickDefeated_DE:
+	.string "Au! Erledigt!$"
+
+Route102_Text_RickIntro_DE:
+	.string "Haha! Unsere Blicke haben sich\n"
+	.string "getroffen! Ich nehme es mit meinen\l"
+	.string "KÄFER-POKéMON mit dir auf!$"
+
+Route102_Text_RickPostBattle_DE:
+	.string "Wenn sich die Blicke zweier TRAINER\n"
+	.string "treffen, muss gekämpft werden! Das ist\l"
+	.string "die Regel!$"
+
 Route102_Text_RouteSignOldale_DE:
 	.string "ROUTE 102\n"
 	.string "{RIGHT_ARROW} ROSALTSTADT$"
@@ -12031,6 +13894,19 @@ Route102_Text_RouteSignOldale_DE:
 Route102_Text_RouteSignPetalburg_DE:
 	.string "ROUTE 102\n"
 	.string "{LEFT_ARROW} BLÜTENBURG CITY$"
+
+Route102_Text_TianaDefeated_DE:
+	.string "Jetzt habe ich deiner Karriere\n"
+	.string "geholfen…$"
+
+Route102_Text_TianaIntro_DE:
+	.string "Ich will immer weiter gewinnen und der\n"
+	.string "beste TRAINER werden.\p"
+	.string "Hilf mir bei meiner Karriere!$"
+
+Route102_Text_TianaPostBattle_DE:
+	.string "Um weiter aufzusteigen, muss ich wohl\n"
+	.string "mehr POKéMON fangen.$"
 
 Route102_Text_WallyIDidIt_DE:
 	.string "HEIKO: Ich hab’s geschafft… Das ist\n"
@@ -12042,6 +13918,44 @@ Route102_Text_WatchMeCatchPokemon_DE:
 	.string "Bitte schau zu, ob ich eins richtig\n"
 	.string "fangen kann.\p"
 	.string "…Woah!$"
+
+Route103_Text_AmyDefeated_DE:
+	.string "AMY: Oh-oh, wir haben verloren.$"
+
+Route103_Text_AmyIntro_DE:
+	.string "AMY: Ich bin AMY. Und das ist meine\n"
+	.string "kleine Schwester LIV. Wir kämpfen\l"
+	.string "zusammen!$"
+
+Route103_Text_AmyLivRegister_DE:
+	.string "LIV: Eigentlich sind wir viel besser…\n"
+	.string "Wirklich! Nächstes Mal zeigen wir es dir!$"
+
+Route103_Text_AmyNotEnoughPokemon_DE:
+	.string "AMY: Oh-oh, du hast nur ein POKéMON\n"
+	.string "dabei. So kannst du nicht gegen uns\l"
+	.string "kämpfen.$"
+
+Route103_Text_AmyPostBattle_DE:
+	.string "AMY: Gegen zwei TRAINER muss man an\n"
+	.string "alles Mögliche denken.$"
+
+Route103_Text_AmyRematchDefeated_DE:
+	.string "AMY: Ach, menno! Wieder nicht gewonnen…$"
+
+Route103_Text_AndrewDefeated_DE:
+	.string "Gah! Verloren! Jetzt bin ich noch\n"
+	.string "genervter!$"
+
+Route103_Text_AndrewIntro_DE:
+	.string "Gah! Meine Angelschnur ist total\n"
+	.string "verheddert! Ich werde sauer und\l"
+	.string "gemein! Jetzt reicht’s! Kämpf gegen\l"
+	.string "mich!$"
+
+Route103_Text_AndrewPostBattle_DE:
+	.string "Gah, ich koche immer noch vor Wut…\n"
+	.string "Grrrrr…$"
 
 Route103_Text_BrendanDefeated_DE:
 	.string "Hm, {PLAYER}, gar nicht übel.$"
@@ -12069,6 +13983,69 @@ Route103_Text_BrendanTimeToHeadBack_DE:
 	.string "mit jedem POKéMON anfreunden.\p"
 	.string "Wir sollten zurück ins LABOR.$"
 
+Route103_Text_DaisyDefeated_DE:
+	.string "Unser Duft hat dich nicht in die Irre\n"
+	.string "geführt…$"
+
+Route103_Text_DaisyIntro_DE:
+	.string "Hast du den Sog unseres\n"
+	.string "seelenberuhigenden Duftes gespürt?$"
+
+Route103_Text_DaisyPostBattle_DE:
+	.string "Aromatherapie ist eine Form der\n"
+	.string "seelischen Heilung mit Düften.$"
+
+Route103_Text_IsabelleDefeated_DE:
+	.string "Stöhn…$"
+
+Route103_Text_IsabelleIntro_DE:
+	.string "Pass auf, wo du hinschwimmst! Wir\n"
+	.string "stoßen gleich zusammen!$"
+
+Route103_Text_IsabellePostBattle_DE:
+	.string "Ich schwimme schlecht, deshalb habe ich\n"
+	.string "geübt… Tut mir leid, dass ich fast mit\l"
+	.string "dir zusammengestoßen bin.$"
+
+Route103_Text_LivDefeated_DE:
+	.string "LIV: Oh, wir haben verloren, große\n"
+	.string "Schwester…$"
+
+Route103_Text_LivIntro_DE:
+	.string "LIV: Wir kämpfen zusammen als ein Team.$"
+
+Route103_Text_LivNotEnoughPokemon_DE:
+	.string "LIV: Wenn du gegen uns kämpfen willst,\n"
+	.string "brauchst du zwei POKéMON! Sonst ist es\l"
+	.string "unfair!$"
+
+Route103_Text_LivPostBattle_DE:
+	.string "LIV: Wir sind ein perfektes Team, ich\n"
+	.string "und meine große Schwester…\p"
+	.string "Aber wir haben trotzdem verloren…$"
+
+Route103_Text_LivRematchDefeated_DE:
+	.string "LIV: Ooch, wieder verloren… Große\n"
+	.string "Schwester…$"
+
+Route103_Text_LivRematchPostBattle_DE:
+	.string "LIV: Wir sind ein perfektes Team, ich\n"
+	.string "und meine große Schwester…\p"
+	.string "Aber warum haben wir wieder verloren?$"
+
+Route103_Text_MarcosDefeated_DE:
+	.string "Meine Ein-Mann-Show ist ruiniert…$"
+
+Route103_Text_MarcosIntro_DE:
+	.string "Hat dich das Heulen meiner Gitarre\n"
+	.string "angelockt?$"
+
+Route103_Text_MarcosPostBattle_DE:
+	.string "Ich habe dort Gitarre gespielt, wo kaum\n"
+	.string "Leute sind, aber jetzt haben sich viele\l"
+	.string "Fans versammelt.\p"
+	.string "Heh, vielleicht sollte ich Profi werden.$"
+
 Route103_Text_MayDefeated_DE:
 	.string "Wow! Toll! {PLAYER}, du bist ziemlich gut!$"
 
@@ -12093,6 +14070,56 @@ Route103_Text_MayTimeToHeadBack_DE:
 	.string "Du kannst dich vielleicht mit jedem\n"
 	.string "POKéMON leicht anfreunden.\p"
 	.string "So, Zeit, zurück ins LABOR zu gehen.$"
+
+Route103_Text_MiguelDefeated_DE:
+	.string "Oh, meine Güte! Mein Schatz von\n"
+	.string "POKéMON!$"
+
+Route103_Text_MiguelIntro_DE:
+	.string "Mein POKéMON ist entzückend süß! Sei\n"
+	.string "nicht schüchtern, ich zeige es dir!$"
+
+Route103_Text_MiguelPostBattle_DE:
+	.string "Mein entzückendes POKéMON ist sogar\n"
+	.string "besiegt noch süß!$"
+
+Route103_Text_MiguelRegister_DE:
+	.string "Ich sorge dafür, dass du wiederkommst\n"
+	.string "und dir mein entzückendes POKéMON\l"
+	.string "ansiehst!$"
+
+Route103_Text_MiguelRematchDefeated_DE:
+	.string "Oh! Mein Schatz von POKéMON!$"
+
+Route103_Text_MiguelRematchIntro_DE:
+	.string "Hallo, du! Mein entzückend süßes\n"
+	.string "POKéMON ist noch süßer geworden!$"
+
+Route103_Text_MiguelRematchPostBattle_DE:
+	.string "Je mehr Zeit ich mit ihm verbringe,\n"
+	.string "desto süßer wird mein POKéMON.$"
+
+Route103_Text_PeteDefeated_DE:
+	.string "Oh, gut gemacht!$"
+
+Route103_Text_PeteIntro_DE:
+	.string "So eine Strecke… Die solltest du\n"
+	.string "einfach schwimmen!$"
+
+Route103_Text_PetePostBattle_DE:
+	.string "Oh, jetzt verstehe ich dich.\p"
+	.string "Mit so einem treuen POKéMON würde ich\n"
+	.string "auch SURFEN wollen!$"
+
+Route103_Text_RhettDefeated_DE:
+	.string "Whoa! Das Kind rockt!$"
+
+Route103_Text_RhettIntro_DE:
+	.string "Whoa! Wie bist du in so eine enge Ecke\n"
+	.string "gekommen?$"
+
+Route103_Text_RhettPostBattle_DE:
+	.string "Magst du enge Ecken wie diese?$"
 
 Route103_Text_RouteSign_DE:
 	.string "ROUTE 103\n"
@@ -12170,6 +14197,19 @@ Route104_MrBrineysHouse_Text_WhereAreWeBound_DE:
 	.string "jederzeit aufs Meer hinaus!\p"
 	.string "Also, mein Freund, wohin geht die Reise?$"
 
+Route104_Text_BillyDefeat_DE:
+	.string "Waah! Ich habe Sand in den\n"
+	.string "Turnschuhen! Total sandig!$"
+
+Route104_Text_BillyIntro_DE:
+	.string "Fußspuren im Sand zu hinterlassen,\n"
+	.string "macht so viel Spaß!$"
+
+Route104_Text_BillyPostBattle_DE:
+	.string "Ich will überall Fußspuren im Sand\n"
+	.string "hinterlassen, aber sie verschwinden so\l"
+	.string "schnell…$"
+
 Route104_Text_BrendanDefeat_DE:
 	.string "Hmm… Du bist ziemlich gut.$"
 
@@ -12217,6 +14257,37 @@ Route104_Text_BrineyLivesInSeasideCottage_DE:
 	.string "selbst das stürmischste Meer nicht\l"
 	.string "fürchtete.$"
 
+Route104_Text_CindyDefeat_DE:
+	.string "Oh, meine Güte!$"
+
+Route104_Text_CindyIntro_DE:
+	.string "Es war wohl Schicksal, dass wir uns\n"
+	.string "treffen. Darf ich dich um einen Kampf\l"
+	.string "bitten?$"
+
+Route104_Text_CindyPostBattle_DE:
+	.string "“Hallo” ist der Anfang von “Lebewohl”.\n"
+	.string "Ich hoffe, wir sehen uns wieder.$"
+
+Route104_Text_CindyRegister1_DE:
+	.string "Hallo, wir treffen uns wieder.\p"
+	.string "Wir scheinen uns anzuziehen. Speichern\n"
+	.string "wir uns gegenseitig im POKéNAV.$"
+
+Route104_Text_CindyRegister2_DE:
+	.string "Wir sollten feiern, dass wir uns\n"
+	.string "gegenseitig anzuziehen scheinen.\p"
+	.string "Speichern wir uns gegenseitig im\n"
+	.string "POKéNAV.$"
+
+Route104_Text_CindyRematchDefeat_DE:
+	.string "Oh, meine Güte… Ich habe mein Bestes\n"
+	.string "gegeben…$"
+
+Route104_Text_CindyRematchIntro_DE:
+	.string "Hallo, wir treffen uns wieder. Darf ich\n"
+	.string "dich um einen Kampf bitten?$"
+
 Route104_Text_DadPokenavCall_DE:
 	.string "… … … … … … … … … … … Piep!\p"
 	.string "PAPA: Oh, {PLAYER}?\p"
@@ -12229,6 +14300,19 @@ Route104_Text_DadPokenavCall_DE:
 	.string "freut mich.\p"
 	.string "Pass auf dich auf.\p"
 	.string "… … … … … … … … … … … Klick!$"
+
+Route104_Text_DarianDefeat_DE:
+	.string "Was zum…$"
+
+Route104_Text_DarianIntro_DE:
+	.string "Ich habe ein hart aussehendes POKéMON\n"
+	.string "geangelt!\p"
+	.string "Es hat etwas Magisches an sich! Es\n"
+	.string "sieht wirklich hart aus, ja wirklich!$"
+
+Route104_Text_DarianPostBattle_DE:
+	.string "Hey, KARPADOR, du wirst deinem Ruf ja\n"
+	.string "gar nicht gerecht, oder?$"
 
 Route104_Text_DontNeedThisTakeIt_DE:
 	.string "Dieser BLUMENLADEN verkauft seit\n"
@@ -12245,6 +14329,55 @@ Route104_Text_FlowerShopSellingSaplings_DE:
 	.string "zu viel gekauft habe. Wo soll ich die nur\l"
 	.string "hinstellen?$"
 
+Route104_Text_GinaDefeat_DE:
+	.string "GINA: Verlieren ärgert mich!$"
+
+Route104_Text_GinaIntro_DE:
+	.string "GINA: Okay, kämpfen wir mit unseren\n"
+	.string "POKéMON!$"
+
+Route104_Text_GinaNotEnoughMons_DE:
+	.string "GINA: Oh? Nur ein POKéMON? Dann\n"
+	.string "kämpfen wir nicht gegen dich.\p"
+	.string "Mit nur einem POKéMON ist es einsam. Das\n"
+	.string "ist nicht schön.$"
+
+Route104_Text_GinaPostBattle_DE:
+	.string "GINA: Du bist stark! Wir müssen noch\n"
+	.string "viel mehr trainieren!$"
+
+Route104_Text_HaleyDefeat_DE:
+	.string "Ich hätte nicht kämpfen sollen…$"
+
+Route104_Text_HaleyIntro_DE:
+	.string "Soll ich… Oder lieber nicht?\p"
+	.string "Okay, gut, ich kämpfe!$"
+
+Route104_Text_HaleyPostBattle_DE:
+	.string "Wenn du vor einer Entscheidung stehst\n"
+	.string "und jemand anderen für dich wählen\l"
+	.string "lässt, bereust du es, egal wie es\l"
+	.string "ausgeht.$"
+
+Route104_Text_HaleyPostRematch_DE:
+	.string "Ich habe mich zum Kampf entschieden,\n"
+	.string "also nehme ich diese Niederlage mit\l"
+	.string "Würde hin.\p"
+	.string "Trotzdem ärgert es mich, verloren zu\n"
+	.string "haben!$"
+
+Route104_Text_HaleyRegister1_DE:
+	.string "Du bist stark, aber soll ich dich in\n"
+	.string "meinem POKéNAV speichern? Vielleicht\l"
+	.string "lieber nicht…\p"
+	.string "Okay, gut, ich speichere dich!$"
+
+Route104_Text_HaleyRematchDefeat_DE:
+	.string "Ohh… Ich dachte, ich könnte gewinnen…$"
+
+Route104_Text_HaleyRematchIntro_DE:
+	.string "Komm schon, kämpf gegen mich!$"
+
 Route104_Text_ImNotATrainer_DE:
 	.string "Oh nein, ich bin kein TRAINER.\p"
 	.string "Aber stimmt schon: Wenn sich TRAINER in\n"
@@ -12252,6 +14385,21 @@ Route104_Text_ImNotATrainer_DE:
 	.string "Herausforderung.\p"
 	.string "Wenn du nicht kämpfen willst, bleib\n"
 	.string "außer Sichtweite.$"
+
+Route104_Text_IvanDefeat_DE:
+	.string "Ich dachte, ich wäre nicht so schlecht,\n"
+	.string "wenn ich das sagen darf, aber wohl\l"
+	.string "doch… Bäh…$"
+
+Route104_Text_IvanIntro_DE:
+	.string "Warum geheim halten? Ich bin der\n"
+	.string "Experte für WASSER-POKéMON!\p"
+	.string "Hä? Du kennst mich nicht?$"
+
+Route104_Text_IvanPostBattle_DE:
+	.string "Ich war zu sehr aufs Angeln fixiert. Ich\n"
+	.string "habe vergessen, meine POKéMON zu\l"
+	.string "trainieren…$"
 
 Route104_Text_LandedInDewfordDeliverLetter_DE:
 	.string "MR. BRACK: Ahoi! Wir sind in\n"
@@ -12306,6 +14454,23 @@ Route104_Text_MayWeShouldRegister_DE:
 	.string "TRAINER-RUF erweitert, was?\p"
 	.string "Lass uns gegenseitig speichern, damit\n"
 	.string "wir uns jederzeit erreichen.$"
+
+Route104_Text_MiaDefeat_DE:
+	.string "MIA: Wir haben zusammen gekämpft, aber\n"
+	.string "beide verloren…$"
+
+Route104_Text_MiaIntro_DE:
+	.string "MIA: Wir sind Zwillinge, also kämpfen wir\n"
+	.string "zusammen.$"
+
+Route104_Text_MiaNotEnoughMons_DE:
+	.string "MIA: Du willst gegen uns kämpfen?\p"
+	.string "Ohne zwei POKéMON geht das gar nicht.\n"
+	.string "Wir sind zu stark für dich!$"
+
+Route104_Text_MiaPostBattle_DE:
+	.string "MIA: Wir trainieren unsere POKéMON mehr\n"
+	.string "und werden so stark wie du.$"
 
 Route104_Text_MrBrineysCottage_DE:
 	.string "MR. BRACKS HÄUSCHEN$"
@@ -12363,11 +14528,424 @@ Route104_Text_WhatsItLikeAtBottomOfSea_DE:
 	.string "Das Meer, was?\p"
 	.string "Wie es wohl am Meeresgrund aussieht?$"
 
+Route104_Text_WinstonDefeat_DE:
+	.string "Warum konnte ich nicht gewinnen?$"
+
+Route104_Text_WinstonIntro_DE:
+	.string "Oh, klar, ich nehme deine\n"
+	.string "Herausforderung an. Ich habe ja viel\l"
+	.string "Geld.$"
+
+Route104_Text_WinstonPostBattle_DE:
+	.string "Manche Dinge kann man nicht mit Geld\n"
+	.string "kaufen. Zum Beispiel POKéMON…$"
+
+Route104_Text_WinstonPostRematch_DE:
+	.string "Ich bin unglaublich reich, aber bei\n"
+	.string "POKéMON kann ich einfach nicht\l"
+	.string "gewinnen…\p"
+	.string "So tiefgründig ist die Welt der\n"
+	.string "POKéMON…$"
+
+Route104_Text_WinstonRegister1_DE:
+	.string "Hm? Ah, du hast einen POKéNAV.\p"
+	.string "Ich lasse mich gern speichern.\n"
+	.string "Schließlich habe ich genug Geld.$"
+
+Route104_Text_WinstonRematchDefeat_DE:
+	.string "Schon wieder verloren? Warum konnte\n"
+	.string "ich nicht gewinnen?$"
+
+Route104_Text_WinstonRematchIntro_DE:
+	.string "Nach meiner Niederlage gegen dich habe\n"
+	.string "ich viel über POKéMON gelernt.$"
+
+Route105_Text_AndresDefeated_DE:
+	.string "Ja… Im Kämpfen bin ich nicht gut…$"
+
+Route105_Text_AndresIntro_DE:
+	.string "Ich bin überzeugt, dass das Meer\n"
+	.string "Geheimnisse vor uns hat.$"
+
+Route105_Text_AndresPostBattle_DE:
+	.string "Bestimmt gibt es in den Meeren der Welt\n"
+	.string "viele Geheimnisse zu entdecken.\p"
+	.string "Ich will sie alle finden!$"
+
+Route105_Text_AndresRegister_DE:
+	.string "Hä? Ich bin so schwach, und du willst\n"
+	.string "mich trotzdem in deinem POKéNAV\l"
+	.string "speichern?$"
+
+Route105_Text_AndresRematchDefeated_DE:
+	.string "Ja… Ich dachte nicht, dass ich gewinnen\n"
+	.string "könnte.$"
+
+Route105_Text_AndresRematchIntro_DE:
+	.string "Ich habe dir doch gesagt, dass ich\n"
+	.string "schwach bin… Willst du das wirklich?$"
+
+Route105_Text_AndresRematchPostBattle_DE:
+	.string "Im Kämpfen bin ich vielleicht schwach,\n"
+	.string "aber mein Entdeckerdrang ist\l"
+	.string "unschlagbar.\p"
+	.string "Ich werde die Meere der ganzen Welt\n"
+	.string "bereisen!$"
+
+Route105_Text_BeverlyDefeated_DE:
+	.string "Ich schwebe…$"
+
+Route105_Text_BeverlyIntro_DE:
+	.string "Im Wasser fühlt sich mein Körper\n"
+	.string "leichter an. Als wäre ich schlanker\l"
+	.string "geworden!$"
+
+Route105_Text_DominikDefeated_DE:
+	.string "Verloren… Jetzt bin ich blau vor\n"
+	.string "Kummer…$"
+
+Route105_Text_DominikIntro_DE:
+	.string "Im tiefblauen Meer schwimmen… Das ist\n"
+	.string "das Größte!$"
+
+Route105_Text_DominikPostBattle_DE:
+	.string "Warum ist das Meer blau?\p"
+	.string "Das habe ich im MUSEUM in GRAPHITPORT\n"
+	.string "CITY gelernt, aber wieder vergessen.$"
+
+Route105_Text_FosterDefeated_DE:
+	.string "Ich habe zu viel an den Felsen gedacht,\n"
+	.string "und meine POKéMON sind schwach\l"
+	.string "geblieben…$"
+
+Route105_Text_FosterIntro_DE:
+	.string "Hier in der Gegend soll es einen\n"
+	.string "mystischen Felsen geben. Weißt du\l"
+	.string "etwas darüber?$"
+
+Route105_Text_FosterPostBattle_DE:
+	.string "Ich kann stundenlang einen schönen\n"
+	.string "Felsen anstarren, ohne mich zu\l"
+	.string "langweilen.$"
+
+Route105_Text_ImaniDefeated_DE:
+	.string "Ich habe beim Faulenzen verloren!$"
+
+Route105_Text_ImaniIntro_DE:
+	.string "Der blaue, blaue Himmel… Das weite Meer…\n"
+	.string "So friedlich…$"
+
+Route105_Text_ImaniPostBattle_DE:
+	.string "Ich möchte hören, dass man mit mir gut\n"
+	.string "entspannen kann. Kicher.$"
+
+Route105_Text_JosueDefeated_DE:
+	.string "Ich habe verloren, weil ich auf dem Meer\n"
+	.string "gekämpft habe.$"
+
+Route105_Text_JosueIntro_DE:
+	.string "Ich bin vom Schwimmen erschöpft. Ich\n"
+	.string "bin es einfach nicht gewohnt.\p"
+	.string "Zur Abwechslung brauche ich einen\n"
+	.string "Kampf!$"
+
+Route105_Text_JosuePostBattle_DE:
+	.string "Ja, der Himmel passt viel besser zu mir\n"
+	.string "als das Meer.$"
+
+Route105_Text_LuisDefeated_DE:
+	.string "Blubb… Blubb…$"
+
+Route105_Text_LuisIntro_DE:
+	.string "Puh! Als ich dich gesehen habe, dachte\n"
+	.string "ich, da ertrinkt ein Kind.\p"
+	.string "Dir scheint es gut zu gehen, wie wär’s\n"
+	.string "also mit einem Kampf?$"
+
+Route105_Text_LuisPostBattle_DE:
+	.string "Wenn man ertrinkt, ist das Signal, mit\n"
+	.string "einem Arm Richtung Strand zu winken.$"
+
+Route105_Text_PostBattle_DE:
+	.string "Im Wasser wiegt man nur ein Zehntel.\p"
+	.string "Das hieße für mich… Hoppla! Mein\n"
+	.string "Gewicht verrate ich dir nicht!$"
+
+Route106_Text_DouglasDefeated_DE:
+	.string "Ich gebe auf!$"
+
+Route106_Text_DouglasIntro_DE:
+	.string "Hahaha! Laufen kann ich schlecht, aber\n"
+	.string "im Wasser kriegst du mich nicht!$"
+
+Route106_Text_DouglasPostBattle_DE:
+	.string "Beim Wettschwimmen würde ich nicht\n"
+	.string "verlieren…$"
+
+Route106_Text_ElliotDefeated_DE:
+	.string "Wie beim Hochseeangeln habe ich\n"
+	.string "spektakulär verloren!$"
+
+Route106_Text_ElliotIntro_DE:
+	.string "Was angelst du lieber, im Meer oder im\n"
+	.string "Bach?$"
+
+Route106_Text_ElliotPostBattle_DE:
+	.string "Angeln ist das Größte, ob im Meer oder im\n"
+	.string "Bach. Da stimmst du mir doch zu, oder?$"
+
+Route106_Text_ElliotRegister_DE:
+	.string "Angeln ist toll, aber Kämpfen auch. Wenn\n"
+	.string "du nichts dagegen hast, sehen wir uns\l"
+	.string "wieder?$"
+
+Route106_Text_ElliotRematchDefeated_DE:
+	.string "Wieder spektakulär verloren!$"
+
+Route106_Text_ElliotRematchIntro_DE:
+	.string "Ich habe beim Angeln viele POKéMON\n"
+	.string "gefangen. Ich zeige dir einen\l"
+	.string "beeindruckenden Kampf!$"
+
+Route106_Text_ElliotRematchPostBattle_DE:
+	.string "Ob Sieg oder Niederlage, POKéMON sind\n"
+	.string "das Größte! Da stimmst du mir doch zu,\l"
+	.string "oder?$"
+
+Route106_Text_KylaDefeated_DE:
+	.string "Hast du mich etwa geschont?$"
+
+Route106_Text_KylaIntro_DE:
+	.string "Das Meer ist mein Garten. Ich schone\n"
+	.string "dich nicht, nur weil du ein Kind bist!$"
+
+Route106_Text_KylaPostBattle_DE:
+	.string "Mit den Wellen treiben… Das liebe ich!\n"
+	.string "Probier es doch auch mal!$"
+
+Route106_Text_NedDefeated_DE:
+	.string "Ich habe verloren, weil ich mir das Klo\n"
+	.string "verkneife…$"
+
+Route106_Text_NedIntro_DE:
+	.string "Was machen Leute, wenn sie mal aufs Klo\n"
+	.string "müssen?\p"
+	.string "Was, wenn ein dicker Fisch anbeißt,\n"
+	.string "während ich auf dem Klo bin? Ich kann\l"
+	.string "einfach nicht gehen…$"
+
+Route106_Text_NedPostBattle_DE:
+	.string "Oh nein! Ich habe das Gefühl, gleich\n"
+	.string "beißt ein dicker Fisch an!$"
+
 Route106_Text_TrainerTips_DE:
 	.string "TIPPS FÜR TRAINER\p"
 	.string "Tipp zum Fangen von POKéMON mit der\n"
 	.string "ANGEL: Drücke den A-Knopf, wenn etwas\l"
 	.string "anbeißt.$"
+
+Route107_Text_BethDefeated_DE:
+	.string "Ich war nicht gut genug für dich.$"
+
+Route107_Text_BethIntro_DE:
+	.string "Du wolltest gegen mich kämpfen? Klar,\n"
+	.string "ich bin dabei!$"
+
+Route107_Text_BethPostBattle_DE:
+	.string "Ich glaube, du wirst immer besser. Ich\n"
+	.string "strenge mich auch an!$"
+
+Route107_Text_CamronDefeated_DE:
+	.string "Das hat mich erschöpft…$"
+
+Route107_Text_CamronIntro_DE:
+	.string "Ich bin mitten in einem Triathlon, aber\n"
+	.string "noch lange nicht müde!$"
+
+Route107_Text_CamronPostBattle_DE:
+	.string "Danach muss ich noch schwimmen und\n"
+	.string "laufen.\p"
+	.string "Ob ich das schaffe?$"
+
+Route107_Text_DarrinDefeated_DE:
+	.string "Ahaha, verloren… Ich mache ein\n"
+	.string "Nickerchen, glaube ich…$"
+
+Route107_Text_DarrinIntro_DE:
+	.string "Gähn…\p"
+	.string "Ich bin wohl eingeschlafen, während ich\n"
+	.string "in den Wellen getrieben bin.$"
+
+Route107_Text_DarrinPostBattle_DE:
+	.string "Treiben und von den Wellen geschaukelt\n"
+	.string "werden, das ist wie in einem weichen,\l"
+	.string "gemütlichen Bett zu schlafen.$"
+
+Route107_Text_DeniseDefeated_DE:
+	.string "Ich hasse das!$"
+
+Route107_Text_DeniseIntro_DE:
+	.string "Kennst du eine kleine Stadt namens\n"
+	.string "FAUSTAUHAVEN?$"
+
+Route107_Text_DenisePostBattle_DE:
+	.string "In der HALLE von FAUSTAUHAVEN ist\n"
+	.string "gerade ein komischer Spruch total\l"
+	.string "angesagt.$"
+
+Route107_Text_LisaDefeated_DE:
+	.string "LISA: Klasse. Du bist eine ganz andere\n"
+	.string "Liga.$"
+
+Route107_Text_LisaIntro_DE:
+	.string "LISA: Wir fordern dich als Schwester\n"
+	.string "und Bruder heraus!$"
+
+Route107_Text_LisaNotEnoughPokemon_DE:
+	.string "LISA: Wenn du gegen uns kämpfen willst,\n"
+	.string "bring mehr POKéMON mit.$"
+
+Route107_Text_LisaPostBattle_DE:
+	.string "LISA: Hast du Freunde, die mit dir an den\n"
+	.string "Strand gehen würden?$"
+
+Route107_Text_RayDefeated_DE:
+	.string "RAY: Wow, du bist auf einem höheren\n"
+	.string "Level als wir!$"
+
+Route107_Text_RayIntro_DE:
+	.string "RAY: Ich und meine Schwester kämpfen\n"
+	.string "immer mit POKéMON.\p"
+	.string "Ich verliere immer, aber zwei gegen zwei\n"
+	.string "können wir dich schlagen!$"
+
+Route107_Text_RayNotEnoughPokemon_DE:
+	.string "RAY: Wenn du gegen uns kämpfen willst,\n"
+	.string "hol mehr POKéMON!$"
+
+Route107_Text_RayPostBattle_DE:
+	.string "RAY: Meine Schwester hat mir mein\n"
+	.string "POKéMON geschenkt. Ich habe es\l"
+	.string "aufgezogen, und jetzt ist es mein\l"
+	.string "wichtigster Partner!$"
+
+Route107_Text_TonyDefeated_DE:
+	.string "Auf heimischem Terrain verloren… Ich\n"
+	.string "stehe unter Schock!$"
+
+Route107_Text_TonyIntro_DE:
+	.string "Das Meer ist mein Garten. Lass uns\n"
+	.string "kämpfen!$"
+
+Route107_Text_TonyPostBattle_DE:
+	.string "Ich schwimme durch die Meere mit einem\n"
+	.string "Herzen voller Träume…\p"
+	.string "Das ist ein Lied! Egal, ich schwimme\n"
+	.string "weiter.$"
+
+Route107_Text_TonyRegister_DE:
+	.string "Du hast mich bis ins Mark erschüttert!\n"
+	.string "Damit du mich nicht vergisst…$"
+
+Route107_Text_TonyRematchDefeated_DE:
+	.string "Was für ein Schock!\p"
+	.string "Mein POKéMON ist stärker geworden, aber\n"
+	.string "ich bin als TRAINER schwach geblieben!$"
+
+Route107_Text_TonyRematchIntro_DE:
+	.string "Beim Schwimmen im großen, weiten Meer\n"
+	.string "ist mein POKéMON stärker geworden!$"
+
+Route107_Text_TonyRematchPostBattle_DE:
+	.string "Was man im Kampf lernt, macht einen zum\n"
+	.string "stärkeren TRAINER. Das haben mich die\l"
+	.string "Wellen gelehrt.$"
+
+Route108_Text_CarolinaDefeated_DE:
+	.string "Das war überhaupt nicht süß.$"
+
+Route108_Text_CarolinaIntro_DE:
+	.string "Ich bin mächtig stolz auf meine\n"
+	.string "POKéMON. Wir zeigen dir einen\l"
+	.string "blitzschnellen Kampf!$"
+
+Route108_Text_CarolinaPostBattle_DE:
+	.string "Wo ich schon auf dem Meer bin, hätte ich\n"
+	.string "nichts gegen einen rosa Badeanzug mit\l"
+	.string "Rüschen…$"
+
+Route108_Text_CoryDefeated_DE:
+	.string "Waaah! Verloren! Waaah! Waaah!$"
+
+Route108_Text_CoryIntro_DE:
+	.string "Ich liebe WASSER-POKéMON. Andere\n"
+	.string "POKéMON liebe ich auch!$"
+
+Route108_Text_CoryPostBattle_DE:
+	.string "Schreien tut mir gut! Das baut mich auf!$"
+
+Route108_Text_CoryRegister_DE:
+	.string "Starke TRAINER liebe ich auch!\n"
+	.string "Speichere mich in deinem POKéNAV!$"
+
+Route108_Text_CoryRematchDefeated_DE:
+	.string "Waaah! Schon wieder verloren! Waaah!\n"
+	.string "Waaah!$"
+
+Route108_Text_CoryRematchIntro_DE:
+	.string "Ob Sieg oder Niederlage, ich liebe\n"
+	.string "Kämpfe auf dem Meer!$"
+
+Route108_Text_CoryRematchPostBattle_DE:
+	.string "Wenn du vor einer Herausforderung\n"
+	.string "stehst, schrei doch mal das Meer an!$"
+
+Route108_Text_JeromeDefeated_DE:
+	.string "So werde ich die sieben Meere nicht\n"
+	.string "durchschwimmen können…$"
+
+Route108_Text_JeromeIntro_DE:
+	.string "Mein Traum ist es, die sieben Weltmeere\n"
+	.string "zu durchschwimmen!$"
+
+Route108_Text_JeromePostBattle_DE:
+	.string "Mit Meeres-POKéMON zu spielen, ist eine\n"
+	.string "der Freuden des Schwimmens!$"
+
+Route108_Text_MatthewDefeated_DE:
+	.string "Ich sinke! Blubb… Blubb…$"
+
+Route108_Text_MatthewIntro_DE:
+	.string "Ahoi! Willst du auch zum VERLASSENEN\n"
+	.string "SCHIFF?$"
+
+Route108_Text_MatthewPostBattle_DE:
+	.string "Manche Leute gehen sogar in das\n"
+	.string "VERLASSENE SCHIFF hinein.$"
+
+Route108_Text_MissyDefeated_DE:
+	.string "Wenn ich einen Kampf verliere, bin ich\n"
+	.string "total gestresst!$"
+
+Route108_Text_MissyIntro_DE:
+	.string "Ich liebe das Meer! Beim Schwimmen\n"
+	.string "vergesse ich alle Sorgen!$"
+
+Route108_Text_MissyPostBattle_DE:
+	.string "Bau deinen Stress beim Schwimmen ab!\n"
+	.string "Das ist so gesund!$"
+
+Route108_Text_TaraDefeated_DE:
+	.string "Ach, menno!$"
+
+Route108_Text_TaraIntro_DE:
+	.string "Mein Lügner von Freund hat gesagt, ich\n"
+	.string "sehe im Bikini toll aus…$"
+
+Route108_Text_TaraPostBattle_DE:
+	.string "Selbst wenn es gelogen ist, höre ich\n"
+	.string "gern, dass ich toll aussehe… Wir\l"
+	.string "Mädchen sind so kompliziert…$"
 
 Route109_SeashoreHouse_Text_BagFull_DE:
 	.string "Oh, aber dein BEUTEL ist voll. Ich\n"
@@ -12450,6 +15028,31 @@ Route109_SeashoreHouse_Text_WantToBuySodaPop_DE:
 	.string "lieben ihn!\p"
 	.string "Nur ¥300 pro Flasche! Kauf welchen!$"
 
+Route109_Text_AliceDefeated_DE:
+	.string "Au, au, au!$"
+
+Route109_Text_AliceIntro_DE:
+	.string "Bist du richtig vor der Sonne\n"
+	.string "geschützt?$"
+
+Route109_Text_AlicePostBattle_DE:
+	.string "Die Wangen bekommen am leichtesten\n"
+	.string "Sonnenbrand!$"
+
+Route109_Text_AustinaDefeated_DE:
+	.string "Habe ich wegen des Schwimmreifens\n"
+	.string "verloren?$"
+
+Route109_Text_AustinaIntro_DE:
+	.string "Ohne Schwimmreifen kann ich nicht\n"
+	.string "schwimmen, aber bei POKéMON verliere\l"
+	.string "ich nicht!$"
+
+Route109_Text_AustinaPostBattle_DE:
+	.string "Mein Schwimmreifen ist ein\n"
+	.string "Modeaccessoire. Ohne ihn zeige ich mich\l"
+	.string "nicht.$"
+
 Route109_Text_BrineyDeliverDevonGoods_DE:
 	.string "MR. BRACK: Dann bring die DEVON-WAREN\n"
 	.string "ruhig hin. Ich warte hier.$"
@@ -12474,9 +15077,101 @@ Route109_Text_BrineyWhereAreWeBound_DE:
 	.string "jederzeit aufs Meer hinaus!\p"
 	.string "Nun, mein Freund, wohin geht die Fahrt?$"
 
+Route109_Text_CarterDefeated_DE:
+	.string "Der Typ hier hat einen verloren…$"
+
+Route109_Text_CarterIntro_DE:
+	.string "Wahaha! Der Typ hier fängt sich einen\n"
+	.string "dicken Fisch!$"
+
+Route109_Text_CarterPostBattle_DE:
+	.string "Der Typ hier hält dich für einen dicken\n"
+	.string "Fisch. Nein, für einen, der einer wird!$"
+
+Route109_Text_ChandlerDefeated_DE:
+	.string "Oh, oh! Schade!$"
+
+Route109_Text_ChandlerIntro_DE:
+	.string "Tadaa! Siehst du? Mein Schwimmreifen\n"
+	.string "ist rund!$"
+
+Route109_Text_ChandlerPostBattle_DE:
+	.string "Und dabei habe ich dir sogar meinen\n"
+	.string "runden Schwimmreifen gezeigt…$"
+
 Route109_Text_ChillAtMyPapasSpot_DE:
 	.string "Yo, TRAINER! Ob heiß aufs Kämpfen oder\n"
 	.string "ganz entspannt, chillt bei meinem Papa!$"
+
+Route109_Text_DavidDefeated_DE:
+	.string "Aiyah! Versagt!$"
+
+Route109_Text_DavidIntro_DE:
+	.string "Hiyah! Sieh dir meine gemeißelten\n"
+	.string "Bauchmuskeln an! Das nennt man\l"
+	.string "“definiert”!$"
+
+Route109_Text_DavidPostBattle_DE:
+	.string "Hiyah!\p"
+	.string "Meine Bauchmuskeln haben mit\n"
+	.string "POKéMON-Kämpfen nichts zu tun!$"
+
+Route109_Text_EdmondDefeated_DE:
+	.string "Uurgh… Ooooooohhhhhh… Uuurgh…$"
+
+Route109_Text_EdmondIntro_DE:
+	.string "Uuurgh… Kampf? Mit mir?$"
+
+Route109_Text_EdmondPostBattle_DE:
+	.string "Normalerweise bin ich stärker! Ich bin\n"
+	.string "nur hundeelend seekrank!\p"
+	.string "Dabei bin ich SEEMANN…$"
+
+Route109_Text_ElijahDefeated_DE:
+	.string "Selbst bei einer Niederlage bin ich cool,\n"
+	.string "was?$"
+
+Route109_Text_ElijahIntro_DE:
+	.string "Für einen Macho wie mich ist diese Art\n"
+	.string "von POKéMON genau das Richtige!$"
+
+Route109_Text_ElijahPostBattle_DE:
+	.string "Für einen Macho wie mich ist ein Hafen\n"
+	.string "die perfekte Kulisse!\p"
+	.string "Ich gehe wohl nach GRAPHITPORT CITY.$"
+
+Route109_Text_GwenDefeated_DE:
+	.string "Oh, du bist stark.$"
+
+Route109_Text_GwenIntro_DE:
+	.string "Hallo, großer TRAINER. Kämpfst du gegen\n"
+	.string "mich?$"
+
+Route109_Text_GwenPostBattle_DE:
+	.string "Wie bist du so stark geworden?$"
+
+Route109_Text_HaileyDefeated_DE:
+	.string "Dachte ich’s mir! Ich dachte nicht, dass\n"
+	.string "wir gewinnen.$"
+
+Route109_Text_HaileyIntro_DE:
+	.string "Ich kann nicht schwimmen, also tue ich\n"
+	.string "nur so.$"
+
+Route109_Text_HaileyPostBattle_DE:
+	.string "Wenn ich schwimmen lerne, werden meine\n"
+	.string "POKéMON bestimmt auch stärker.$"
+
+Route109_Text_HueyDefeated_DE:
+	.string "Du bist der Beste!$"
+
+Route109_Text_HueyIntro_DE:
+	.string "Ich habe in Häfen auf der ganzen Welt\n"
+	.string "Anker geworfen, aber GRAPHITPORT CITY\l"
+	.string "ist der beste.$"
+
+Route109_Text_HueyPostBattle_DE:
+	.string "Im besten Hafen war der beste TRAINER…$"
 
 Route109_Text_LittleKidsDartAround_DE:
 	.string "Kleine Kinder flitzen so schnell herum…\p"
@@ -12484,6 +15179,87 @@ Route109_Text_LittleKidsDartAround_DE:
 	.string "Augen lassen. Das ist sehr anstrengend.\p"
 	.string "Meine sind bei meinen POKéMON, also\n"
 	.string "sollte alles gut sein, aber…$"
+
+Route109_Text_LolaDefeated_DE:
+	.string "Mami!$"
+
+Route109_Text_LolaIntro_DE:
+	.string "Sieht ein Sonnenschirm nicht aus wie\n"
+	.string "eine riesige Blume?$"
+
+Route109_Text_LolaPostBattle_DE:
+	.string "Vom Himmel aus sieht der Strand aus wie\n"
+	.string "ein großer Blumengarten!$"
+
+Route109_Text_LolaRegister_DE:
+	.string "Ich? Ich bin jeden Tag hier!$"
+
+Route109_Text_LolaRematchIntro_DE:
+	.string "Gegen dich verliere ich nicht noch mal!\n"
+	.string "Deshalb habe ich meinen Schwimmreifen!$"
+
+Route109_Text_LolaRematchPostBattle_DE:
+	.string "Mit Schwimmreifen sind ich und meine\n"
+	.string "POKéMON viel niedlicher!$"
+
+Route109_Text_MelDefeated_DE:
+	.string "MEL: Wir haben verloren, und es ist meine\n"
+	.string "Schuld! PAUL wird mich hassen!$"
+
+Route109_Text_MelIntro_DE:
+	.string "MEL: Wir sind, so richtig, total verliebt.\n"
+	.string "Unsere Romanze heizt ganz HOENN ein!$"
+
+Route109_Text_MelNotEnoughPokemon_DE:
+	.string "MEL: Wir sind, so richtig, unsterblich\n"
+	.string "verliebt. Deshalb lassen wir unsere\l"
+	.string "POKéMON zusammen kämpfen.$"
+
+Route109_Text_MelPostBattle_DE:
+	.string "MEL: Ähm, PAUL, bist du sauer auf mich?\n"
+	.string "Bitte sei nicht sauer.$"
+
+Route109_Text_PaulDefeated_DE:
+	.string "PAUL: Na gut, ich gebe auf.$"
+
+Route109_Text_PaulIntro_DE:
+	.string "PAUL: Na, das verdirbt die Stimmung.\p"
+	.string "Ich wünschte, du würdest unsere\n"
+	.string "kostbare Zweisamkeit nicht stören.$"
+
+Route109_Text_PaulNotEnoughPokemon_DE:
+	.string "PAUL: Wir sind total, unsterblich\n"
+	.string "verliebt. Deshalb lassen wir unsere\l"
+	.string "POKéMON zusammen kämpfen.$"
+
+Route109_Text_PaulPostBattle_DE:
+	.string "PAUL: Verrat niemandem, dass wir hier\n"
+	.string "sind. Das ist unsere private Welt zu\l"
+	.string "zweit!$"
+
+Route109_Text_RickyIntro_DE:
+	.string "Ich habe Durst… Ein SPRUDEL im\n"
+	.string "STRANDHAUS wäre jetzt gut…$"
+
+Route109_Text_RickyPostBattle_DE:
+	.string "Ich bekomme Riesenhunger… Mein\n"
+	.string "Schwimmreifen sieht aus wie ein riesiger\l"
+	.string "Donut…$"
+
+Route109_Text_RickyRegister_DE:
+	.string "Kämpfst du noch mal gegen mich, wenn\n"
+	.string "ich nicht so durstig bin?$"
+
+Route109_Text_RickyRematchDefeated_DE:
+	.string "Verloren… Das liegt am Hunger…$"
+
+Route109_Text_RickyRematchIntro_DE:
+	.string "Ich habe Hunger, aber für einen Kampf\n"
+	.string "habe ich noch genug Schwung!$"
+
+Route109_Text_RickyRematchPostBattle_DE:
+	.string "Am Strand schmeckt alles irgendwie ein\n"
+	.string "bisschen besser.$"
 
 Route109_Text_SandCastleTakingLongTime_DE:
 	.string "Unsere Sandburg zu bauen, dauert ewig.$"
@@ -12534,6 +15310,34 @@ Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk_DE:
 	.string "den RADWEG. Das ist zu gefährlich.\p"
 	.string "Komm bitte mit einem RAD wieder.$"
 
+Route110_Text_AbigailDefeated_DE:
+	.string "POKéMON-Kämpfe sind auch hart!$"
+
+Route110_Text_AbigailIntro_DE:
+	.string "Der Triathlon ist extrem hart.\p"
+	.string "Man muss die drei Disziplinen Schwimmen,\n"
+	.string "Radfahren und Laufen schaffen.$"
+
+Route110_Text_AbigailPostBattle_DE:
+	.string "Ich bin erschöpft und brauche eine\n"
+	.string "Pause. Richtige Erholung ist wichtig.$"
+
+Route110_Text_AbigailRegister_DE:
+	.string "Weißt du, ich mag dich! Lass uns auf dem\n"
+	.string "RADWEG noch mal kämpfen.$"
+
+Route110_Text_AbigailRematchDefeated_DE:
+	.string "Wow… Wie kannst du so stark sein?$"
+
+Route110_Text_AbigailRematchIntro_DE:
+	.string "Ist es nicht toll, beim Radfahren zu\n"
+	.string "kämpfen?$"
+
+Route110_Text_AbigailRematchPostBattle_DE:
+	.string "Wolltest du einen Rekord aufstellen?\p"
+	.string "Tut mir leid, falls ich dich aufgehalten\n"
+	.string "habe!$"
+
 Route110_Text_AcroBikesDoNotQualify_DE:
 	.string "Auf diesem RADWEG werden Fahrer mit\n"
 	.string "EILRAD nach Zusammenstößen und\l"
@@ -12547,6 +15351,29 @@ Route110_Text_AlwaysAimHigher_DE:
 	.string "weitere Versuche von dir. Ziele immer\l"
 	.string "höher!$"
 
+Route110_Text_AlyssaDefeated_DE:
+	.string "Hoppla! Am Ende habe ich verloren!$"
+
+Route110_Text_AlyssaIntro_DE:
+	.string "Ich bin vom RADWEG gefallen…\p"
+	.string "Ich überwinde meine Scham, indem ich\n"
+	.string "gegen dich kämpfe!$"
+
+Route110_Text_AlyssaPostBattle_DE:
+	.string "Gestürzt… Verloren… Das ist so\n"
+	.string "demütigend!$"
+
+Route110_Text_AnthonyDefeated_DE:
+	.string "Totalschaden!$"
+
+Route110_Text_AnthonyIntro_DE:
+	.string "Yo, du! Kannst du mit meinem Tempo\n"
+	.string "mithalten?$"
+
+Route110_Text_AnthonyPostBattle_DE:
+	.string "Tempo allein reicht bei POKéMON nicht\n"
+	.string "zum Sieg. Ich muss das überdenken…$"
+
 Route110_Text_AquaActionsBringSmiles_DE:
 	.string "Die Taten von TEAM AQUA sollen den\n"
 	.string "Menschen ein Lächeln ins Gesicht\l"
@@ -12559,6 +15386,30 @@ Route110_Text_AquaWasHere_DE:
 	.string "übermalt.\p"
 	.string "Jetzt steht da “TEAM MAGMA ist der\n"
 	.string "Hammer!”$"
+
+Route110_Text_BenjaminDefeated_DE:
+	.string "Ich sollte bei POKéMON-Kämpfen nicht\n"
+	.string "in Panik geraten…$"
+
+Route110_Text_BenjaminIntro_DE:
+	.string "Keine Panik, wenn dein RAD schnell\n"
+	.string "fährt!$"
+
+Route110_Text_BenjaminPostBattle_DE:
+	.string "Kein Grund für Panik oder Stress. Ganz\n"
+	.string "ruhig. Wir haben viel Zeit.$"
+
+Route110_Text_BenjaminRegister_DE:
+	.string "Ich fahre ohne Stress weiter. Melde\n"
+	.string "dich, wenn du Lust hast.$"
+
+Route110_Text_BenjaminRematchDefeated_DE:
+	.string "Ich bin nicht in Panik geraten, habe\n"
+	.string "aber trotzdem verloren…$"
+
+Route110_Text_BenjaminRematchIntro_DE:
+	.string "Bist du nicht etwas zu schnell? Ganz\n"
+	.string "ruhig, und lass uns kämpfen.$"
 
 Route110_Text_BestRecord_DE:
 	.string "DER BISHERIGE REKORD…\p"
@@ -12632,6 +15483,60 @@ Route110_Text_CyclingChallengeResultSummary_DE:
 Route110_Text_CyclingRoadSign_DE:
 	.string "RADWEG AM MEER$"
 
+Route110_Text_DaleDefeated_DE:
+	.string "Verloren! Mist!$"
+
+Route110_Text_DaleIntro_DE:
+	.string "Hey! Schleich dich nicht so von hinten\n"
+	.string "an!$"
+
+Route110_Text_DalePostBattle_DE:
+	.string "Beim Angeln geht es nur um\n"
+	.string "Konzentration. Man muss sich auf den\l"
+	.string "Schwimmer konzentrieren.$"
+
+Route110_Text_EdwardDefeated_DE:
+	.string "Meinen eigenen Untergang habe ich\n"
+	.string "nicht vorhergesehen!$"
+
+Route110_Text_EdwardIntro_DE:
+	.string "Ich habe deine Absichten\n"
+	.string "vorhergesehen! Ich kann unmöglich\l"
+	.string "verlieren!$"
+
+Route110_Text_EdwardPostBattle_DE:
+	.string "Ich sehe deine Zukunft…\p"
+	.string "Hmm… Ich sehe ein strahlendes Licht…$"
+
+Route110_Text_EdwinDefeated_DE:
+	.string "Ich wollte meine Sammlung\n"
+	.string "vervollständigen…$"
+
+Route110_Text_EdwinIntro_DE:
+	.string "Darf ich deine POKéMON sehen? Nur ein\n"
+	.string "Blick, bitte?$"
+
+Route110_Text_EdwinPostBattle_DE:
+	.string "Wenn ich ein POKéMON sehe, das ich nicht\n"
+	.string "kenne, entbrennt meine\l"
+	.string "Sammlerleidenschaft!$"
+
+Route110_Text_EdwinRegister_DE:
+	.string "Ich sammle auch gern Einträge im\n"
+	.string "TRAINER-RUF…$"
+
+Route110_Text_EdwinRematchDefeated_DE:
+	.string "Deine POKéMON… Ich beneide dich.$"
+
+Route110_Text_EdwinRematchIntro_DE:
+	.string "Hallo, hast du neue POKéMON gefangen?\p"
+	.string "Darf ich deine POKéMON sehen? Nur ein\n"
+	.string "Blick, bitte?$"
+
+Route110_Text_EdwinRematchPostBattle_DE:
+	.string "Oh, ich sehne mich danach, alle seltenen\n"
+	.string "POKéMON zu besitzen!$"
+
 Route110_Text_HairStreamsBehindMe_DE:
 	.string "Wie gefällt dir, wie mein rabenschwarzes\n"
 	.string "Haar hinter mir herweht?\p"
@@ -12652,6 +15557,93 @@ Route110_Text_ImagineSeeingYouHere_DE:
 	.string "PROF. BIRK: Oh, {PLAYER}! Dass ich dich\n"
 	.string "hier treffe!\p"
 	.string "Und wo steckt mein {RIVAL}?$"
+
+Route110_Text_IsabelDefeated_DE:
+	.string "Oje, das geht so nicht.$"
+
+Route110_Text_IsabelIntro_DE:
+	.string "Ahahaha! Ich würde überall hingehen, um\n"
+	.string "meine entzückenden POKéMON\l"
+	.string "vorzuführen.$"
+
+Route110_Text_IsabelPostBattle_DE:
+	.string "Statt zu kämpfen, sollte ich meine\n"
+	.string "POKéMON vielleicht lieber im FANCLUB\l"
+	.string "vorführen.$"
+
+Route110_Text_IsabelRegister_DE:
+	.string "Das war längst nicht alles, womit ich\n"
+	.string "meine POKéMON vorführen kann.\p"
+	.string "Du wirst so oft wie möglich mein\n"
+	.string "Publikum sein!$"
+
+Route110_Text_IsabelRematchIntro_DE:
+	.string "Ahahahaha! Ich führe dir meine POKéMON\n"
+	.string "gern so oft vor, wie du willst!$"
+
+Route110_Text_IsabelRematchPostBattle_DE:
+	.string "Ich glaube, ich könnte nie aufhören,\n"
+	.string "meine POKéMON vorzuführen.\p"
+	.string "Aber ich kämpfe auch gern!$"
+
+Route110_Text_JaclynDefeated_DE:
+	.string "Ich habe wundersam verloren!$"
+
+Route110_Text_JaclynIntro_DE:
+	.string "Ahahahaha! Ich blende dich mit meinen\n"
+	.string "Wundern!$"
+
+Route110_Text_JaclynPostBattle_DE:
+	.string "Du hast nur durch ein Wunder gewonnen!\n"
+	.string "Ja, ein Wunder! Glaub nicht, dass du\l"
+	.string "immer gewinnst!$"
+
+Route110_Text_JacobDefeated_DE:
+	.string "Whoa! Meine Bremsen haben versagt!$"
+
+Route110_Text_JacobIntro_DE:
+	.string "Whoa! Pass auf! Du bist wohl keine\n"
+	.string "RAD-Rennen gewohnt.$"
+
+Route110_Text_JacobPostBattle_DE:
+	.string "Platte Reifen und Bremsprobleme können\n"
+	.string "schwere Verletzungen verursachen!\l"
+	.string "Überprüf dein RAD!$"
+
+Route110_Text_JasmineDefeated_DE:
+	.string "Ich habe Angst vor Muskelkrämpfen…$"
+
+Route110_Text_JasmineIntro_DE:
+	.string "Ich bin ohne Pause gefahren. Meine\n"
+	.string "Oberschenkel sind hart wie Stein!$"
+
+Route110_Text_JasminePostBattle_DE:
+	.string "Oh, du hast ORDEN? Kein Wunder, dass du\n"
+	.string "so stark bist!$"
+
+Route110_Text_JosephDefeated_DE:
+	.string "Du bist ja voll im Groove…$"
+
+Route110_Text_JosephIntro_DE:
+	.string "Okay! Vollgas! Wer nicht mitgroovt,\n"
+	.string "bleibt zurück!$"
+
+Route110_Text_JosephPostBattle_DE:
+	.string "Das zieht mich nicht runter! Die\n"
+	.string "Niederlage hat mich zu einem besseren\l"
+	.string "Mann gemacht!$"
+
+Route110_Text_KalebDefeated_DE:
+	.string "Hast du kein Mitgefühl, kein Erbarmen?$"
+
+Route110_Text_KalebIntro_DE:
+	.string "Wenn süße POKéMON einander helfen…\n"
+	.string "Einen niedlicheren Anblick gibt es\l"
+	.string "nicht!$"
+
+Route110_Text_KalebPostBattle_DE:
+	.string "Schon gut, schon gut, ihr habt euer\n"
+	.string "Bestes gegeben, meine Hübschen.$"
 
 Route110_Text_KeepAnEyeOutForRival_DE:
 	.string "PROF. BIRK: {PLAYER}…\p"
@@ -12729,6 +15721,17 @@ Route110_Text_ThereIsNoRecord_DE:
 	.string "DER BISHERIGE REKORD…\p"
 	.string "Anscheinend hat es noch niemand\n"
 	.string "versucht. Es gibt keinen Rekord…$"
+
+Route110_Text_TimmyDefeated_DE:
+	.string "Cool sein reicht nicht zum Sieg…$"
+
+Route110_Text_TimmyIntro_DE:
+	.string "Ich habe hier im Gras ein paar coole\n"
+	.string "POKéMON gefunden!$"
+
+Route110_Text_TimmyPostBattle_DE:
+	.string "Mit frisch gefangenen POKéMON ist es\n"
+	.string "schwer zu kämpfen.$"
 
 Route110_Text_TrainerTipsPrlzSleep_DE:
 	.string "TIPPS FÜR TRAINER\p"
@@ -13514,13 +16517,264 @@ Route111_Text_BattleOurFamily_DE:
 	.string "POKéMON-Kämpfen gegen unsere\l"
 	.string "vierköpfige Familie an?$"
 
+Route111_Text_BeauDefeat_DE:
+	.string "Mit Begeisterung allein kann ich nicht\n"
+	.string "gewinnen…$"
+
+Route111_Text_BeauIntro_DE:
+	.string "Mit dieser WÜSTENBRILLE fühle ich mich\n"
+	.string "wie ein Superheld. Gerade kann mich\l"
+	.string "niemand schlagen!$"
+
+Route111_Text_BeauPostBattle_DE:
+	.string "Eines Tages werde ich ein echter Held.\n"
+	.string "Ich strenge mich mehr an, damit ich und\l"
+	.string "meine POKéMON stärker werden.$"
+
+Route111_Text_BeckyDefeat_DE:
+	.string "Hat nicht gereicht…$"
+
+Route111_Text_BeckyIntro_DE:
+	.string "Ich habe gehört, in der Wüste kann man\n"
+	.string "Fossilien finden. Wo die wohl sind?$"
+
+Route111_Text_BeckyPostBattle_DE:
+	.string "Wenn man in der Wüste Fossilien findet,\n"
+	.string "muss hier früher ein Meer gewesen sein.$"
+
+Route111_Text_BiancaDefeat_DE:
+	.string "Oh, là, là! Das ist eine Menge zu\n"
+	.string "verkraften!$"
+
+Route111_Text_BiancaIntro_DE:
+	.string "Kommst du aus MALVENFROH CITY? Dann\n"
+	.string "bist du bestimmt voller Energie!$"
+
+Route111_Text_BiancaPostBattle_DE:
+	.string "Diese Straße hier… Du hast noch ein\n"
+	.string "ganzes Stück vor dir.$"
+
+Route111_Text_BrandenDefeat_DE:
+	.string "Tss! Ich dachte, ein Sandwich wäre\n"
+	.string "Bestechung genug…$"
+
+Route111_Text_BrandenIntro_DE:
+	.string "Ich gebe dir etwas von meinem Sandwich\n"
+	.string "ab, wenn du verlierst.$"
+
+Route111_Text_BrandenPostBattle_DE:
+	.string "Mein SANDAN isst meine Sandwiches so\n"
+	.string "gern.$"
+
+Route111_Text_BrookeDefeat_DE:
+	.string "Sie sahen nicht nur stark aus, sie sind\n"
+	.string "es auch!$"
+
+Route111_Text_BrookeIntro_DE:
+	.string "Oh, deine POKéMON sehen aus wie\n"
+	.string "ernsthafte Schauspieler. Ich muss dich\l"
+	.string "um ein Engagement bitten.$"
+
+Route111_Text_BrookePostBattle_DE:
+	.string "Ich dachte, ich ziehe meine POKéMON\n"
+	.string "fleißig auf, aber oh nein, es gibt noch\l"
+	.string "viel zu tun.$"
+
+Route111_Text_BrookePostRematch_DE:
+	.string "Vielleicht hätte ich die Entwicklung\n"
+	.string "meiner POKéMON stoppen sollen, bis sie\l"
+	.string "bessere Attacken gelernt haben…$"
+
+Route111_Text_BrookeRegister_DE:
+	.string "Ich wünschte, ich könnte mich mit mehr\n"
+	.string "starken Leuten wie dir anfreunden!$"
+
+Route111_Text_BrookeRematchDefeat_DE:
+	.string "Du hast ihnen gute Attacken\n"
+	.string "beigebracht!$"
+
+Route111_Text_BrookeRematchIntro_DE:
+	.string "Je nachdem, welche Attacken man ihnen\n"
+	.string "beibringt, werden POKéMON stärker oder\l"
+	.string "schwächer.\p"
+	.string "Welche Attacken kennen deine POKéMON?$"
+
+Route111_Text_BryanDefeat_DE:
+	.string "Oh! Deine Stärke! Sie ist in Geheimnis\n"
+	.string "gehüllt!$"
+
+Route111_Text_BryanIntro_DE:
+	.string "Wie stark bist du? Wir werden dieses\n"
+	.string "Geheimnis lüften!$"
+
+Route111_Text_BryanPostBattle_DE:
+	.string "Diese Wüste birgt Geheimnisse in ihrem\n"
+	.string "wandernden Sand!$"
+
+Route111_Text_CeliaDefeat_DE:
+	.string "Ooch! Ich hätte wirklich nicht\n"
+	.string "herkommen sollen!$"
+
+Route111_Text_CeliaIntro_DE:
+	.string "An so einen Ort hätte ich nicht zum\n"
+	.string "Picknick kommen sollen!$"
+
+Route111_Text_CeliaPostBattle_DE:
+	.string "In so einem Sandsturm kann ich nicht\n"
+	.string "mal mit WÜSTENBRILLE den Picknicktisch\l"
+	.string "decken…$"
+
+Route111_Text_CelinaDefeat_DE:
+	.string "Oh… Meine Güte… Das war zu viel\n"
+	.string "Aufregung.$"
+
+Route111_Text_CelinaIntro_DE:
+	.string "Zeig mir, wie ich ein bisschen Aufregung\n"
+	.string "in mein Leben bringe.$"
+
+Route111_Text_CelinaPostBattle_DE:
+	.string "Mein Puls rast immer noch. Du bist ein\n"
+	.string "fabelhafter TRAINER.$"
+
 Route111_Text_ClawFossilDisappeared_DE:
 	.string "Das KLAUENFOSSIL verschwindet im\n"
 	.string "Sand…$"
 
+Route111_Text_DaisukeDefeat_DE:
+	.string "Gnade! Ich gebe auf!$"
+
+Route111_Text_DaisukeIntro_DE:
+	.string "Um mich zu trainieren, fordere ich jeden\n"
+	.string "heraus, dem ich begegne!$"
+
+Route111_Text_DaisukePostBattle_DE:
+	.string "Ich kann nur weitertrainieren, bis ich\n"
+	.string "starke TRAINER wie dich besiegen kann.$"
+
+Route111_Text_DontHaveAnyRoom_DE:
+	.string "Oh, du hast keinen Platz dafür.\p"
+	.string "Ich bewahre sie für dich auf, komm ein\n"
+	.string "andermal wieder, okay?$"
+
+Route111_Text_DontWantThis_DE:
+	.string "Oh, du willst sie nicht? Wenn du es dir\n"
+	.string "anders überlegst, sag Bescheid, okay?$"
+
+Route111_Text_DrewDefeat_DE:
+	.string "Wegen der WÜSTENBRILLE konnte ich\n"
+	.string "nicht sehen, was neben mir passiert.$"
+
+Route111_Text_DrewIntro_DE:
+	.string "Oh, hey! Die WÜSTENBRILLE steht dir.\n"
+	.string "Aber ich finde, mir steht sie besser.\p"
+	.string "Entscheiden wir mit einem Kampf, wem sie\n"
+	.string "besser steht!$"
+
+Route111_Text_DrewPostBattle_DE:
+	.string "Mit der WÜSTENBRILLE kommt man durch\n"
+	.string "Sandstürme. Das freut mich!$"
+
+Route111_Text_DustyDefeat_DE:
+	.string "Ich habe nach Ruinen gesucht, aber\n"
+	.string "nicht nach starken POKéMON.$"
+
+Route111_Text_DustyIntro_DE:
+	.string "Seit dreißig Jahren suche ich nach\n"
+	.string "uralten Ruinen! Und ich werde\l"
+	.string "herausgefordert?$"
+
+Route111_Text_DustyPostBattle_DE:
+	.string "Seit dreißig Jahren suche ich nach\n"
+	.string "uralten Ruinen!\p"
+	.string "Nein, Moment, waren es vierzig Jahre?\n"
+	.string "Was war es noch?$"
+
+Route111_Text_DustyPostRematch_DE:
+	.string "Seit dreißig Jahren suche ich nach\n"
+	.string "uralten Ruinen!\p"
+	.string "Nein, Moment, waren es vierzig Jahre?\p"
+	.string "Hmm… Vielleicht sogar fünfzig… Wie\n"
+	.string "lange mache ich das schon?$"
+
+Route111_Text_DustyRegister_DE:
+	.string "Nach starken POKéMON habe ich nie\n"
+	.string "gesucht.\p"
+	.string "Aber aus irgendeinem Grund mag ich\n"
+	.string "POKéNAVS.$"
+
+Route111_Text_DustyRematchDefeat_DE:
+	.string "Keine Ruinen gefunden und auch keine\n"
+	.string "starken POKéMON…$"
+
+Route111_Text_DustyRematchIntro_DE:
+	.string "Seit dreißig Jahren suche ich nach\n"
+	.string "uralten Ruinen!\p"
+	.string "Nein, Moment, waren es vierzig Jahre?\n"
+	.string "Egal, werde ich herausgefordert?$"
+
+Route111_Text_ExplainSecretPower_DE:
+	.string "Such einen großen Baum, an dem\n"
+	.string "vielleicht Ranken herabfallen.\p"
+	.string "Setz vor dem Baum GEHEIMPOWER ein.\n"
+	.string "Dann lösen sich Ranken und fallen\l"
+	.string "herab, und du kannst hinaufklettern.\p"
+	.string "Dort hast du viel Platz für deine\n"
+	.string "Lieblingssachen.\p"
+	.string "Es wird dein eigenes geheimes Zimmer…\n"
+	.string "Eine GEHEIMBASIS!\p"
+	.string "Du solltest dir auch eine bauen.\p"
+	.string "Übrigens muss deine GEHEIMBASIS nicht\n"
+	.string "immer in einem Baum sein.\p"
+	.string "Versuch GEHEIMPOWER auch an\n"
+	.string "Felswänden mit kleinen Vertiefungen.\p"
+	.string "Ich suche jetzt auch nach anderen\n"
+	.string "Orten. Okay, tschüss!$"
+
+Route111_Text_HaydenIntro_DE:
+	.string "Wer so ausgehungert ist wie ich, kennt\n"
+	.string "kein Erbarmen!$"
+
+Route111_Text_HaydenPostBattle_DE:
+	.string "Mein Magen knurrt! Vielleicht kann ich\n"
+	.string "ein paar BEEREN grillen…$"
+
+Route111_Text_HeidiDefeat_DE:
+	.string "Ohhh! Du bist gemein!$"
+
+Route111_Text_HeidiIntro_DE:
+	.string "Ich mache ein Picknick in der Wüste.\p"
+	.string "Hier findet man immer einen TRAINER,\n"
+	.string "also kann ich auch einen Kampf\l"
+	.string "genießen!$"
+
+Route111_Text_HeidiPostBattle_DE:
+	.string "Wenn du in einem Sandsturm kämpfst,\n"
+	.string "achte auf die KP deiner POKéMON.\p"
+	.string "Sie können sonst besiegt werden!$"
+
+Route111_Text_IreneDefeat_DE:
+	.string "Oh, du bist widerlich gut!$"
+
+Route111_Text_IreneIntro_DE:
+	.string "Ich weiß nicht, wohin du willst, aber\n"
+	.string "hast du Lust auf einen Kampf?$"
+
+Route111_Text_IrenePostBattle_DE:
+	.string "Ich überlege, zum SCHLOTBERG zu gehen,\n"
+	.string "aber die Aussicht hier ist auch sehr\l"
+	.string "schön.$"
+
 Route111_Text_IsThatSo_DE:
 	.string "Ach so? Komm vorbei, wenn du es dir\n"
 	.string "anders überlegst!$"
+
+Route111_Text_MakingRoomUseTMToMakeYourOwn_DE:
+	.string "Was? Was ich hier mache?\p"
+	.string "Ich überlege, mir hier mit einer\n"
+	.string "POKéMON-Attacke ein eigenes Zimmer zu\l"
+	.string "bauen.\p"
+	.string "Ich weiß! Ich gebe dir diese TM. Baust\n"
+	.string "du dir damit auch ein eigenes Zimmer?$"
 
 Route111_Text_MauvilleUncleToldMeToTakeRockSmash_DE:
 	.string "Oh nein!\p"
@@ -13600,6 +16854,31 @@ Route111_Text_TrainerTipsSpAtkSpDef_DE:
 	.string "Ebenso steht SP.-VERT. für\n"
 	.string "“SPEZIAL-VERTEIDIGUNG”.$"
 
+Route111_Text_TravisDefeat_DE:
+	.string "Mein POKéMON hat seinen Schwung\n"
+	.string "verloren…$"
+
+Route111_Text_TravisIntro_DE:
+	.string "Ich bin voller Schwung! Und mein\n"
+	.string "POKéMON auch!$"
+
+Route111_Text_TravisPostBattle_DE:
+	.string "Wenn ich einen TRAINER mit viel Schwung\n"
+	.string "sehe, muss ich einfach hinsehen.$"
+
+Route111_Text_TyronDefeat_DE:
+	.string "Moment! Hast du dir meine POKéMON gut\n"
+	.string "angesehen?$"
+
+Route111_Text_TyronIntro_DE:
+	.string "Das ist meine Lieblingsart von POKéMON!$"
+
+Route111_Text_TyronPostBattle_DE:
+	.string "Im Kampf macht es mir Spaß, meine\n"
+	.string "POKéMON vorzuführen.\p"
+	.string "Bestimmt geht es allen so, wenn sie in\n"
+	.string "einen Kampf ziehen!$"
+
 Route111_Text_VickyDefeat_DE:
 	.string "Kwah! Du bist stark… Meine Enkelin\n"
 	.string "hatte recht…$"
@@ -13648,6 +16927,38 @@ Route111_Text_ViviIntro_DE:
 Route111_Text_ViviPostBattle_DE:
 	.string "Das ist doof…\p"
 	.string "…Schnief… Oma!$"
+
+Route111_Text_WiltonDefeat_DE:
+	.string "Ich verstehe, du hast sie beträchtlich\n"
+	.string "abgehärtet.$"
+
+Route111_Text_WiltonIntro_DE:
+	.string "Zeig mir, wie sehr du deine POKéMON\n"
+	.string "abgehärtet hast.$"
+
+Route111_Text_WiltonPostBattle_DE:
+	.string "POKéMON und TRAINER lernen viel durch\n"
+	.string "Kämpfe.\p"
+	.string "Wichtig ist, niemals aufzugeben, auch\n"
+	.string "wenn man verliert.$"
+
+Route111_Text_WiltonPostRematch_DE:
+	.string "So stark wie du bist, solltest du die\n"
+	.string "POKéMON-LIGA anpeilen.$"
+
+Route111_Text_WiltonRegister_DE:
+	.string "Von deinem Trainingsstil kann man viel\n"
+	.string "lernen.\p"
+	.string "Ich bitte um einen Rückkampf, wenn es\n"
+	.string "dir genehm ist.$"
+
+Route111_Text_WiltonRematchDefeat_DE:
+	.string "Uuh, du bist gut!$"
+
+Route111_Text_WiltonRematchIntro_DE:
+	.string "Wir trainieren hier, um auf die nächste\n"
+	.string "Stufe zu kommen. Bleib und trainiere mit\l"
+	.string "uns!$"
 
 Route111_Text_WinstrateFamilyDestroyedMe_DE:
 	.string "Ich habe die FAMILIE SIEGREICH\n"
@@ -13714,9 +17025,54 @@ Route112_CableCarStation_Text_RideAnotherTime_DE:
 Route112_CableCarStation_Text_StepThisWay_DE:
 	.string "Hier entlang, bitte.$"
 
+Route112_Text_BriceDefeat_DE:
+	.string "Verloren! Hahahaha!$"
+
+Route112_Text_BriceIntro_DE:
+	.string "Hahahaha! Wie wär’s mit einem Kampf? Du\n"
+	.string "und ich! Hahahaha!$"
+
+Route112_Text_BricePostBattle_DE:
+	.string "Hahahahaha! Mir ist was in die Nase\n"
+	.string "geflogen! Hahahaha-hatschi!$"
+
+Route112_Text_BryantDefeat_DE:
+	.string "Was für eine holprige Fahrt!$"
+
+Route112_Text_BryantIntro_DE:
+	.string "Ich habe auf dem FEURIGEN PFAD heiße\n"
+	.string "POKéMON gefangen! Sieh mal!$"
+
+Route112_Text_BryantPostBattle_DE:
+	.string "Mir gefällt, wie du kämpfst. Das hat eine\n"
+	.string "gewisse Note.$"
+
 Route112_Text_CantLetAnyonePassUntilTheyreBack_DE:
 	.string "Genau. Und bis sie zurück sind, lassen\n"
 	.string "wir niemanden durch, klar.$"
+
+Route112_Text_CarolDefeat_DE:
+	.string "Oh, du bist so stark!$"
+
+Route112_Text_CarolIntro_DE:
+	.string "Bei einem Picknick muss man einfach\n"
+	.string "singen! Komm, sing mit mir!$"
+
+Route112_Text_CarolPostBattle_DE:
+	.string "Es ist egal, ob man gut oder schlecht\n"
+	.string "singt oder kämpft.\p"
+	.string "Wer den meisten Spaß hat, gewinnt!$"
+
+Route112_Text_LarryDefeat_DE:
+	.string "Waaaah!$"
+
+Route112_Text_LarryIntro_DE:
+	.string "Ich bin stark. Ich weine nicht, wenn ich\n"
+	.string "verliere.$"
+
+Route112_Text_LarryPostBattle_DE:
+	.string "Ich weine nicht, weil ich meine Mami\n"
+	.string "vermisse! Schnief…$"
 
 Route112_Text_LeaderGoingToAwakenThing_DE:
 	.string "Hey, Mann, will unser Anführer dieses\n"
@@ -13745,6 +17101,56 @@ Route112_Text_OhThatsWhyCrewWentToFallarbor_DE:
 Route112_Text_RouteSignLavaridge_DE:
 	.string "ROUTE 112\n"
 	.string "{LEFT_ARROW} BAD LAVASTADT$"
+
+Route112_Text_ShaylaDefeat_DE:
+	.string "Oh, wie stark du bist! Du hast mir einen\n"
+	.string "ganz schönen Schrecken eingejagt!$"
+
+Route112_Text_ShaylaIntro_DE:
+	.string "Oh, bist du ein süßer TRAINER! Bitte, ich\n"
+	.string "brauche einen romantischen Kampf! Ich\l"
+	.string "bin ganz passabel!$"
+
+Route112_Text_ShaylaPostBattle_DE:
+	.string "Bist du gerade beschäftigt? Ich\n"
+	.string "dachte, wir könnten vielleicht gleich\l"
+	.string "noch mal kämpfen… Aber schon gut, wenn\l"
+	.string "du beschäftigt bist.$"
+
+Route112_Text_TrentDefeat_DE:
+	.string "Au! Ein Krampf in den Beinen!$"
+
+Route112_Text_TrentIntro_DE:
+	.string "Meine Beine sind vom Auf und Ab in den\n"
+	.string "Bergen steinhart.\p"
+	.string "Die knicken nicht so leicht ein, Freund!$"
+
+Route112_Text_TrentPostBattle_DE:
+	.string "Versuch mal, mit einem schweren\n"
+	.string "Rucksack von vielen Kilo diese\l"
+	.string "Bergpfade richtig hinaufzustampfen.\p"
+	.string "Das, mein Freund, bringt deinen Körper\n"
+	.string "in Topform.$"
+
+Route112_Text_TrentRegister_DE:
+	.string "Au, ein Krampf in den Beinen. Kannst du\n"
+	.string "mir Verbände aus meinem Rucksack\l"
+	.string "holen?\p"
+	.string "Nein, das ist mein POKéNAV! Na gut, dann\n"
+	.string "speichere ich dich.$"
+
+Route112_Text_TrentRematchDefeat_DE:
+	.string "An Kraft übertroffen?$"
+
+Route112_Text_TrentRematchIntro_DE:
+	.string "Ich halte mich mit Wandern fit. Kraft\n"
+	.string "habe ich im Überfluss!$"
+
+Route112_Text_TrentRematchPostBattle_DE:
+	.string "Ich habe gehört, oben auf dem\n"
+	.string "SCHLOTBERG gibt es richtig starke\l"
+	.string "TRAINER.\p"
+	.string "Ich will hinauf und sie herausfordern!$"
 
 Route112_Text_YeahWeNeedMeteorite_DE:
 	.string "Sieht so aus. Aber ich habe gehört,\n"
@@ -13850,6 +17256,30 @@ Route113_Text_AshCanBeFashionedIntoGlass_DE:
 	.string "Nimm diese Vulkanasche hier. Daraus\n"
 	.string "kann man Glas machen.$"
 
+Route113_Text_CobyDefeat_DE:
+	.string "Ein… Was?$"
+
+Route113_Text_CobyIntro_DE:
+	.string "Pff, mit diesen Flügeln schnippe ich\n"
+	.string "dich weg!$"
+
+Route113_Text_CobyPostBattle_DE:
+	.string "Ich weiß nicht, was ich sagen soll, wenn\n"
+	.string "ich so leicht besiegt werde…$"
+
+Route113_Text_DillonDefeat_DE:
+	.string "Du bist ganz schön stark!$"
+
+Route113_Text_DillonIntro_DE:
+	.string "Der Vulkanausbruch ist der Beweis, dass\n"
+	.string "die Erde lebt.$"
+
+Route113_Text_DillonPostBattle_DE:
+	.string "Au! Auuu! Ich sehe nichts! Ich habe\n"
+	.string "Asche in den Wimpern!\p"
+	.string "Verstehst du? Asche und Wimpern?\p"
+	.string "Okay, das war schlecht, sorry…$"
+
 Route113_Text_FunWalkingThroughAsh_DE:
 	.string "Es macht Spaß, durch die Vulkanasche\n"
 	.string "auf Boden und Gras zu laufen.\p"
@@ -13860,6 +17290,92 @@ Route113_Text_GlassWorkshopSign_DE:
 	.string "GLASWERKSTATT\n"
 	.string "“Aus Vulkanasche werden Glas-Items”$"
 
+Route113_Text_JaylenDefeat_DE:
+	.string "Pfui! Das stinkt!$"
+
+Route113_Text_JaylenIntro_DE:
+	.string "Errätst du, warum es hier so kühl ist?$"
+
+Route113_Text_JaylenPostBattle_DE:
+	.string "Die Vulkanasche verdeckt die Sonne,\n"
+	.string "deshalb wird es nicht sehr warm.\p"
+	.string "Das passt mir, ich halte keine Hitze\n"
+	.string "aus!$"
+
+Route113_Text_LaoDefeat_DE:
+	.string "In Ehren gestehe ich meine Niederlage\n"
+	.string "ein!$"
+
+Route113_Text_LaoIntro_DE:
+	.string "Aus der Asche springe ich hervor! Hiyah!\n"
+	.string "Ich fordere dich heraus!$"
+
+Route113_Text_LaoPostBattle_DE:
+	.string "Ich muss die Kunst der Tarnung\n"
+	.string "verfeinern. Ich empfehle mich.$"
+
+Route113_Text_LaoPostRematch_DE:
+	.string "Meine makellose Tarnung wurde von\n"
+	.string "meinen unreifen Kampfkünsten\l"
+	.string "verraten…\p"
+	.string "Ich empfehle mich.$"
+
+Route113_Text_LaoRegister_DE:
+	.string "Yiiyaah! Sieh die uralte Ninja-Technik\n"
+	.string "der POKéNAV-Speicherung!$"
+
+Route113_Text_LawrenceDefeat_DE:
+	.string "Ehehe. Wir wurden glatt besiegt.$"
+
+Route113_Text_LawrenceIntro_DE:
+	.string "Warst du vielleicht gerade dabei,\n"
+	.string "Vulkanasche zu sammeln?$"
+
+Route113_Text_LawrencePostBattle_DE:
+	.string "Ich sollte mich auch unter der Asche\n"
+	.string "verstecken.$"
+
+Route113_Text_LungDefeat_DE:
+	.string "Ich setze mein Ninjutsu gegen dich ein…\n"
+	.string "“VULKANASCHE-WIRBELMANTEL”!\p"
+	.string "…Was? Schon vorbei?$"
+
+Route113_Text_LungIntro_DE:
+	.string "Danke, dass du mich gefunden hast! Aber\n"
+	.string "kämpfen müssen wir trotzdem!$"
+
+Route113_Text_LungPostBattle_DE:
+	.string "Weißt du, was am Verstecken blöd ist?\n"
+	.string "Es ist einsam, wenn niemand\l"
+	.string "vorbeikommt.$"
+
+Route113_Text_MadelineDefeat_DE:
+	.string "Puh, puh… Ich bin erschöpft…$"
+
+Route113_Text_MadelineIntro_DE:
+	.string "Mit diesem Sonnenschirm schütze ich\n"
+	.string "mein liebes CAMAUB vor dieser\l"
+	.string "schmutzigen, ekligen Vulkanasche.$"
+
+Route113_Text_MadelinePostBattle_DE:
+	.string "Du bist sehr gut darin. Ich muss sagen,\n"
+	.string "ich bin beeindruckt!$"
+
+Route113_Text_MadelinePostRematch_DE:
+	.string "Du bist immer noch sehr gut darin. Ich\n"
+	.string "muss sagen, ich bin beeindruckt!$"
+
+Route113_Text_MadelineRegister_DE:
+	.string "Hier, komm unter meinen Schirm. Ich\n"
+	.string "speichere dich in meinem POKéNAV.$"
+
+Route113_Text_MadelineRematchDefeat_DE:
+	.string "Oh, wie super!$"
+
+Route113_Text_MadelineRematchIntro_DE:
+	.string "Oh, hallo, ist es nicht eine Weile her?\n"
+	.string "Darf ich dich zu einem Kampf einladen?$"
+
 Route113_Text_RouteSign111_DE:
 	.string "ROUTE 113\n"
 	.string "{RIGHT_ARROW} ROUTE 111$"
@@ -13868,12 +17384,70 @@ Route113_Text_RouteSignFallarbor_DE:
 	.string "ROUTE 113\n"
 	.string "{LEFT_ARROW} LAUBWECHSELFELD$"
 
+Route113_Text_SophieDefeat_DE:
+	.string "Das ist ein Traum. Ganz sicher…$"
+
+Route113_Text_SophieIntro_DE:
+	.string "Die Wärme hier macht mich schläfrig.\n"
+	.string "Kämpf gegen mich, damit ich wach bleibe.$"
+
+Route113_Text_SophiePostBattle_DE:
+	.string "Verlieren ärgert mich… Ich schlafe\n"
+	.string "einfach hier! Zzz!$"
+
+Route113_Text_TiaDefeat_DE:
+	.string "TIA: Nicht gewonnen… Langweilig, also\n"
+	.string "sammle ich mehr Asche.$"
+
+Route113_Text_TiaIntro_DE:
+	.string "TIA: Wir beide sammeln Asche. Und wir\n"
+	.string "kämpfen auch mit POKéMON.$"
+
+Route113_Text_TiaNotEnoughMons_DE:
+	.string "TIA: Wir wollen zwei gegen zwei kämpfen.\n"
+	.string "Sonst gewinnen wir nicht!$"
+
+Route113_Text_TiaPostBattle_DE:
+	.string "TIA: Wir haben viel Asche! Ich glaube,\n"
+	.string "genug für eine WEISSE FLÖTE!$"
+
+Route113_Text_ToriDefeat_DE:
+	.string "TORI: Verloren… Langweilig, also sammle\n"
+	.string "ich mehr Asche.$"
+
+Route113_Text_ToriIntro_DE:
+	.string "TORI: Wir beide sammeln Asche. Und wir\n"
+	.string "kämpfen auch mit POKéMON.$"
+
+Route113_Text_ToriNotEnoughMons_DE:
+	.string "TORI: Wir wollen zwei gegen zwei\n"
+	.string "kämpfen. Sonst würden wir verlieren!$"
+
+Route113_Text_ToriPostBattle_DE:
+	.string "TORI: Wie viel Asche haben wir?\n"
+	.string "Hoffentlich genug für eine WEISSE\l"
+	.string "FLÖTE.$"
+
 Route113_Text_TrainerTipsRegisterKeyItems_DE:
 	.string "TIPPS FÜR TRAINER\p"
 	.string "Du kannst eines der BASIS-ITEMS in\n"
 	.string "deinem BEUTEL auf SELECT legen.\p"
 	.string "Drücke einfach SELECT, um das Item\n"
 	.string "bequem zu benutzen.$"
+
+Route113_Text_WyattDefeat_DE:
+	.string "D-du freust dich über den Sieg? Obwohl\n"
+	.string "ich es nur bin?$"
+
+Route113_Text_WyattIntro_DE:
+	.string "D-du willst gegen mich kämpfen? Obwohl\n"
+	.string "ich mein POKéMON gerade erst gefangen\l"
+	.string "habe?$"
+
+Route113_Text_WyattPostBattle_DE:
+	.string "Oh, jetzt willst du dem Verlierer noch\n"
+	.string "was sagen?\p"
+	.string "Du bist ja so cool! Hmpf!$"
 
 Route114_FossilManiacsHouse_Text_CrammedWithBooks_DE:
 	.string "DER AUFBAU VON GESTEINSSCHICHTEN…\n"
@@ -13995,6 +17569,70 @@ Route114_Text_AllMyMonDoesIsRoarTakeThis_DE:
 	.string "Niemand traut sich in meine Nähe…\p"
 	.string "Seufz… Nimm mir bitte diese TM ab…$"
 
+Route114_Text_AngelinaDefeat_DE:
+	.string "Oh, verstehe. Gut zu wissen.$"
+
+Route114_Text_AngelinaIntro_DE:
+	.string "Hast du deine POKéMON schon oft\n"
+	.string "entwickelt?$"
+
+Route114_Text_AngelinaPostBattle_DE:
+	.string "Manche POKéMON verändern sich bei der\n"
+	.string "Entwicklung so stark, dass man\l"
+	.string "erschrickt!$"
+
+Route114_Text_BernieDefeat_DE:
+	.string "Danke, dass du mein Feuer gelöscht\n"
+	.string "hast!$"
+
+Route114_Text_BernieIntro_DE:
+	.string "Wenn du ein Lagerfeuer machst, halte\n"
+	.string "Wasser bereit.$"
+
+Route114_Text_BerniePostBattle_DE:
+	.string "Im Wald muss man mit jeder Art von Feuer\n"
+	.string "wirklich vorsichtig sein.\p"
+	.string "Unterschätze niemals die Kraft des\n"
+	.string "Feuers.$"
+
+Route114_Text_BernieRegister_DE:
+	.string "Du hast meinen Geist entflammt.\n"
+	.string "Speichern wir uns gegenseitig!$"
+
+Route114_Text_BernieRematchDefeat_DE:
+	.string "Ich wurde wohl gelöscht, bevor ich\n"
+	.string "auflodern konnte.$"
+
+Route114_Text_BernieRematchIntro_DE:
+	.string "Hast du gelernt, beim Lagerfeuer Wasser\n"
+	.string "bereitzuhalten?$"
+
+Route114_Text_CharlotteDefeat_DE:
+	.string "Das war kein bisschen süß!$"
+
+Route114_Text_CharlotteIntro_DE:
+	.string "Ich! Ich bin nicht nur hübsch!$"
+
+Route114_Text_CharlottePostBattle_DE:
+	.string "Ich will kein POKéMON, das nur süß ist.\p"
+	.string "Ich liebe süße, die ein, zwei Macken\n"
+	.string "haben!$"
+
+Route114_Text_ClaudeDefeat_DE:
+	.string "Beim Angeln hätte ich gewonnen…$"
+
+Route114_Text_ClaudeIntro_DE:
+	.string "Beim Angeln hättest du keine Chance\n"
+	.string "gegen mich. Also, her mit deinen\l"
+	.string "POKéMON!$"
+
+Route114_Text_ClaudePostBattle_DE:
+	.string "Ich glaube, ich versuche mein Glück bei\n"
+	.string "den METEORFÄLLEN und angle mir einen\l"
+	.string "dicken Fisch.\p"
+	.string "Da drin muss etwas sein. Ich weiß es\n"
+	.string "einfach.$"
+
 Route114_Text_ExplainRoar_DE:
 	.string "TM05 enthält BRÜLLER. Mit BRÜLLER\n"
 	.string "ergreifen POKéMON die Flucht.$"
@@ -14004,15 +17642,265 @@ Route114_Text_FossilManiacsHouseSign_DE:
 	.string "“Fossilien werden dankbar\l"
 	.string "angenommen!”$"
 
+Route114_Text_IvyDefeat_DE:
+	.string "IVY: Was für ein erstaunlicher\n"
+	.string "Kampfstil!$"
+
+Route114_Text_IvyIntro_DE:
+	.string "IVY: Wer hat dir etwas über POKéMON\n"
+	.string "beigebracht?$"
+
+Route114_Text_IvyNotEnoughMons_DE:
+	.string "IVY: Hast du nur ein POKéMON? Das muss\n"
+	.string "sich einsam anfühlen.$"
+
+Route114_Text_IvyPostBattle_DE:
+	.string "IVY: Ich trainiere POKéMON, weil TYRA,\n"
+	.string "meine Mentorin aus der Schule, es mir\l"
+	.string "beigebracht hat!$"
+
+Route114_Text_KaiDefeat_DE:
+	.string "Was sollte das denn? Ist meiner\n"
+	.string "geschrumpft?$"
+
+Route114_Text_KaiIntro_DE:
+	.string "Ich habe einen dicken Fisch an Land\n"
+	.string "gezogen! Einen riesigen, sage ich dir!$"
+
+Route114_Text_KaiPostBattle_DE:
+	.string "Okay! Dann angle ich mir einfach einen\n"
+	.string "größeren!$"
+
 Route114_Text_LanettesHouse_DE:
 	.string "LANETTES HAUS$"
+
+Route114_Text_LennyDefeat_DE:
+	.string "Holleradiö!$"
+
+Route114_Text_LennyIntro_DE:
+	.string "Holleradiö!\p"
+	.string "… …\p"
+	.string "Du musst “Holleradiö” rufen, weil es\n"
+	.string "hier kein Echo gibt!$"
+
+Route114_Text_LennyPostBattle_DE:
+	.string "Als ich ein kleiner Knirps war, dachte\n"
+	.string "ich, jemand äfft mich nach und ruft\l"
+	.string "“Holleradiö” zurück.$"
+
+Route114_Text_LucasDefeat_DE:
+	.string "Die Berge sind unerbittlich…$"
+
+Route114_Text_LucasIntro_DE:
+	.string "Wer nicht vorbereitet ist, hat in den\n"
+	.string "Bergen nichts verloren!$"
+
+Route114_Text_LucasPostBattle_DE:
+	.string "Im Winter werden die Berge durch\n"
+	.string "Schneestürme und Lawinen tödlich.$"
 
 Route114_Text_MeteorFallsSign_DE:
 	.string "METEORFÄLLE\n"
 	.string "HIER ENTLANG NACH METAROST CITY$"
 
+Route114_Text_NancyDefeat_DE:
+	.string "Oh nein!$"
+
+Route114_Text_NancyIntro_DE:
+	.string "Nach dem Essen muss ich mich bewegen.\n"
+	.string "Lass uns kämpfen!$"
+
+Route114_Text_NancyPostBattle_DE:
+	.string "Ich habe gerade lecker gegessen. Ich\n"
+	.string "werde müde…$"
+
+Route114_Text_NolanDefeat_DE:
+	.string "Ich kämpfe gern, aber deshalb bin ich\n"
+	.string "noch lange nicht gut darin…$"
+
+Route114_Text_NolanIntro_DE:
+	.string "Ich angle gern. Aber ich kämpfe auch\n"
+	.string "gern!\p"
+	.string "Wenn mich jemand herausfordert, bin ich\n"
+	.string "dabei, auch beim Angeln.$"
+
+Route114_Text_NolanPostBattle_DE:
+	.string "Diesmal schaffe ich es!\p"
+	.string "Das denke ich immer, deshalb komme ich\n"
+	.string "vom Angeln und von POKéMON nicht los.$"
+
 Route114_Text_Poochyena_DE:
 	.string "Wau! Wauwau!$"
+
+Route114_Text_ShaneDefeat_DE:
+	.string "Viel zu stark!$"
+
+Route114_Text_ShaneIntro_DE:
+	.string "Zelten macht Spaß! Man kann angeln,\n"
+	.string "Marshmallows rösten und\l"
+	.string "Gruselgeschichten erzählen!\p"
+	.string "Aber am besten sind die\n"
+	.string "POKéMON-Kämpfe!$"
+
+Route114_Text_ShanePostBattle_DE:
+	.string "Ich finde es toll, dass ich mit meinen\n"
+	.string "POKéMON zelten kann.$"
+
+Route114_Text_SteveDefeat_DE:
+	.string "M-meine POKéMON…$"
+
+Route114_Text_SteveIntro_DE:
+	.string "Ufufufufufu… Willst du gegen meine\n"
+	.string "POKéMON kämpfen?$"
+
+Route114_Text_StevePostBattle_DE:
+	.string "Ein großer Körper, ganz knubbelig und\n"
+	.string "hart, riesige Hörner und grausame\l"
+	.string "Reißzähne…\p"
+	.string "Ufufufufu… Ich wünschte, ich hätte so\n"
+	.string "ein POKéMON…$"
+
+Route114_Text_StevePostRematch_DE:
+	.string "Ufufufufufu…\p"
+	.string "Wenn ich POKéMON kämpfen sehe, zittere\n"
+	.string "und bebe ich am ganzen Körper…$"
+
+Route114_Text_SteveRegister_DE:
+	.string "Vergiss nicht, was du mir angetan hast!\n"
+	.string "Ich sorge dafür, dass du es nicht\l"
+	.string "vergisst!$"
+
+Route114_Text_SteveRematchDefeat_DE:
+	.string "Ich habe so ein Glück, deine POKéMON\n"
+	.string "sehen zu dürfen…$"
+
+Route114_Text_SteveRematchIntro_DE:
+	.string "Ufufufufufu… Komm, kämpf gegen meine\n"
+	.string "POKéMON…$"
+
+Route114_Text_TyraDefeat_DE:
+	.string "TYRA: Was für ein erstaunlicher\n"
+	.string "Kampfstil!$"
+
+Route114_Text_TyraIntro_DE:
+	.string "TYRA: Na klar. Ich bin in Stimmung. Ich\n"
+	.string "bringe dir ein bisschen was über\l"
+	.string "POKéMON bei.$"
+
+Route114_Text_TyraNotEnoughMons_DE:
+	.string "TYRA: Kicher… Wenn du gegen uns\n"
+	.string "kämpfen willst, reicht ein POKéMON\l"
+	.string "nicht!$"
+
+Route114_Text_TyraPostBattle_DE:
+	.string "TYRA: Ich habe meiner Jüngeren IVY\n"
+	.string "etwas über POKéMON beigebracht.$"
+
+Route115_Text_AlixDefeat_DE:
+	.string "Gah! Nicht schlecht!$"
+
+Route115_Text_AlixIntro_DE:
+	.string "Unsere Blicke haben sich getroffen!\n"
+	.string "Jetzt gibt es kein Entkommen!$"
+
+Route115_Text_AlixPostBattle_DE:
+	.string "Na ja. Ich glaube, ich TELEPORTIERE\n"
+	.string "mich nach Hause.$"
+
+Route115_Text_CyndyDefeat_DE:
+	.string "Ich habe nicht genug trainiert!$"
+
+Route115_Text_CyndyIntro_DE:
+	.string "Dieser Strand ist mein geheimer\n"
+	.string "Trainingsplatz! Misch dich nicht ein!$"
+
+Route115_Text_CyndyPostBattle_DE:
+	.string "Der Sand dämpft Stöße und verhindert\n"
+	.string "Verletzungen. Der perfekte Ort zum\l"
+	.string "Trainieren.$"
+
+Route115_Text_CyndyPostRematch_DE:
+	.string "Selbst wenn ich verliere, habe ich Spaß\n"
+	.string "daran. Ich liebe wohl einfach POKéMON.$"
+
+Route115_Text_CyndyRegister_DE:
+	.string "Na gut, du darfst herkommen. Dafür\n"
+	.string "möchte ich noch mal gegen dich kämpfen.$"
+
+Route115_Text_CyndyRematchDefeat_DE:
+	.string "Ich kann kämpfen, aber meine POKéMON…$"
+
+Route115_Text_CyndyRematchIntro_DE:
+	.string "Okay, auf in den Kampf!$"
+
+Route115_Text_HectorDefeat_DE:
+	.string "Du… Du willst mein POKéMON, oder?$"
+
+Route115_Text_HectorIntro_DE:
+	.string "Ich habe ein seltenes POKéMON! Soll ich\n"
+	.string "es dir zeigen?$"
+
+Route115_Text_HectorPostBattle_DE:
+	.string "Ich habe dieses seltene POKéMON. Das\n"
+	.string "reicht mir, um zufrieden zu sein.$"
+
+Route115_Text_HeleneDefeat_DE:
+	.string "Das ist zu demütigend!$"
+
+Route115_Text_HeleneIntro_DE:
+	.string "Meine POKéMON haben die Stärke eines\n"
+	.string "Schwarzgurts!$"
+
+Route115_Text_HelenePostBattle_DE:
+	.string "Ich treffe selten jemanden, der besser\n"
+	.string "ist als ich…\p"
+	.string "Jetzt verstehe ich! Du bist ein\n"
+	.string "ARENALEITER, oder?$"
+
+Route115_Text_JaidenDefeat_DE:
+	.string "Waaah! Unsere Strategie ist\n"
+	.string "gescheitert!$"
+
+Route115_Text_JaidenIntro_DE:
+	.string "Nimm das! Ultra-POKéMON-Ninja-Angriff!$"
+
+Route115_Text_JaidenPostBattle_DE:
+	.string "Aber meine POKéMON waren ultra, oder?$"
+
+Route115_Text_KoichiIntro_DE:
+	.string "Du!\p"
+	.string "Mein MACHOLLO!\p"
+	.string "Fordert einen Kampf!$"
+
+Route115_Text_KoichiPostBattle_DE:
+	.string "Meine MACHOLLO-Truppe!\p"
+	.string "Solange sie nach Kraft streben, werde\n"
+	.string "ich mit ihnen stark!$"
+
+Route115_Text_KyraDefeat_DE:
+	.string "Keuch, keuch…$"
+
+Route115_Text_KyraIntro_DE:
+	.string "Ich kämpfe beim Laufen! Versuch,\n"
+	.string "mitzuhalten!$"
+
+Route115_Text_KyraPostBattle_DE:
+	.string "Es war ein Fehler, beim Laufen zu\n"
+	.string "kämpfen!\p"
+	.string "Ich sollte eine Runde laufen, um mich zu\n"
+	.string "beruhigen…$"
+
+Route115_Text_MarleneDefeat_DE:
+	.string "Du hast meine Konzentration gebrochen!$"
+
+Route115_Text_MarleneIntro_DE:
+	.string "Du hast meine Meditation gestört…\n"
+	.string "Dafür wirst du bestraft.$"
+
+Route115_Text_MarlenePostBattle_DE:
+	.string "Ich habe mit meinen POKéMON meditiert.\n"
+	.string "Aber dieser Ort ist nicht sehr\l"
+	.string "friedlich…$"
 
 Route115_Text_MeteorFallsSign_DE:
 	.string "METEORFÄLLE\n"
@@ -14024,9 +17912,68 @@ Route115_Text_NeverKnowWhenCavePokemonWillAppear_DE:
 	.string "Man weiß nie, wann wilde POKéMON\n"
 	.string "auftauchen. Es ist voller Spannung.$"
 
+Route115_Text_NobDefeat_DE:
+	.string "Ugwaaaah! Mein Kopf ist hin!$"
+
+Route115_Text_NobIntro_DE:
+	.string "Meine größte Stärke ist, Ziegel mit der\n"
+	.string "Stirn zu zerschlagen!$"
+
+Route115_Text_NobPostBattle_DE:
+	.string "Ich bringe meinen POKéMON Karate bei.\p"
+	.string "Sieht aus, als würden sie viel besser als\n"
+	.string "ich. Darauf freue ich mich.$"
+
+Route115_Text_NobPostRematch_DE:
+	.string "Meine POKéMON werden stärker! Ich\n"
+	.string "verdopple mein Training!$"
+
+Route115_Text_NobRegister_DE:
+	.string "Du beeindruckst mich! Gib mir einen\n"
+	.string "Rückkampf, wenn ich neu trainiert habe!$"
+
+Route115_Text_NobRematchDefeat_DE:
+	.string "Ugwaaah! Wieder verloren!$"
+
+Route115_Text_NobRematchIntro_DE:
+	.string "Nachdem du mich besiegt hast, haben wir\n"
+	.string "hart an unseren Fähigkeiten\l"
+	.string "gearbeitet. Los, gib uns einen\l"
+	.string "Rückkampf!$"
+
 Route115_Text_RouteSignRustboro_DE:
 	.string "ROUTE 115\n"
 	.string "{DOWN_ARROW} METAROST CITY$"
+
+Route115_Text_TimothyDefeat_DE:
+	.string "Du bist viel stärker, als ich dachte!$"
+
+Route115_Text_TimothyIntro_DE:
+	.string "Hm… Du scheinst ziemlich fähig zu sein…\n"
+	.string "Leiste mir Gesellschaft!$"
+
+Route115_Text_TimothyPostBattle_DE:
+	.string "Geborene Genies gibt es nicht. Alles\n"
+	.string "hängt von der Mühe ab! Daran glaube\l"
+	.string "ich…$"
+
+Route115_Text_TimothyPostRematch_DE:
+	.string "Es braucht nur Mühe!\p"
+	.string "Ich habe verloren, weil ich mir nicht\n"
+	.string "genug Mühe gegeben habe!$"
+
+Route115_Text_TimothyRegister_DE:
+	.string "Hmm… Eine so klare Niederlage ist lange\n"
+	.string "her.\p"
+	.string "Wenn du erlaubst, wünsche ich mir eine\n"
+	.string "weitere Gelegenheit zum Kampf.$"
+
+Route115_Text_TimothyRematchDefeat_DE:
+	.string "So stark wie eh und je!$"
+
+Route115_Text_TimothyRematchIntro_DE:
+	.string "Hm… Wie immer spricht deine Gewandtheit\n"
+	.string "für sich. Komm, leiste mir Gesellschaft!$"
 
 Route116_Text_BagIsJamPacked_DE:
 	.string "Dein BEUTEL ist randvoll. Ich kann dir\n"
@@ -14039,6 +17986,43 @@ Route116_Text_CanYouHelpMeFindGlasses_DE:
 Route116_Text_CantFindGlassesNotHere_DE:
 	.string "Hmm… Ich finde meine Brille nirgends…\n"
 	.string "Vielleicht ist sie gar nicht hier…$"
+
+Route116_Text_ClarkDefeat_DE:
+	.string "Keuch… Keuch… Die Niederlage hat mich\n"
+	.string "müde gemacht…$"
+
+Route116_Text_ClarkIntro_DE:
+	.string "Wenn der Tunnel nicht durchgeht, dann\n"
+	.string "gehe ich eben über den Berg.$"
+
+Route116_Text_ClarkPostBattle_DE:
+	.string "Kein Problem, wenn es keinen Tunnel\n"
+	.string "gibt. Für einen WANDERER sind Berge\l"
+	.string "Straßen!$"
+
+Route116_Text_DawsonDefeat_DE:
+	.string "Oh, Baby, sag, dass das nicht wahr ist!$"
+
+Route116_Text_DawsonIntro_DE:
+	.string "Wenn du das prächtige Fell meiner\n"
+	.string "POKéMON siehst, wird dich ihre\l"
+	.string "Schönheit wehrlos machen!$"
+
+Route116_Text_DawsonPostBattle_DE:
+	.string "Oh nein, nein, nein! Du hast das Fell\n"
+	.string "meiner POKéMON zerzaust! Und meine\l"
+	.string "Frisur hast du auch ruiniert! Ich muss\l"
+	.string "sofort meinen Stylisten anrufen!$"
+
+Route116_Text_DevanDefeat_DE:
+	.string "Aiaiai! Gar kein Wettkampf!$"
+
+Route116_Text_DevanIntro_DE:
+	.string "Wir rocken dich hart!$"
+
+Route116_Text_DevanPostBattle_DE:
+	.string "Ich sollte andere POKéMON-Typen\n"
+	.string "ausprobieren, genau das sollte ich tun.$"
 
 Route116_Text_DiggingTunnelWhenGoonOrderedMeOut_DE:
 	.string "Nnn… Roar! Was ist hier los?\p"
@@ -14059,6 +18043,109 @@ Route116_Text_GoonHightailedItOutOfTunnel_DE:
 	.string "Der alberne Schläger ist aus dem Tunnel\n"
 	.string "abgehauen! Jetzt kann ich\l"
 	.string "weitergraben!$"
+
+Route116_Text_JaniceDefeat_DE:
+	.string "Du bist eine Stufe über mir…$"
+
+Route116_Text_JaniceIntro_DE:
+	.string "Ich zeige dir, wie stark mein süßes\n"
+	.string "POKéMON ist!$"
+
+Route116_Text_JanicePostBattle_DE:
+	.string "POKéMON, die süß und stark sind, das ist\n"
+	.string "das Ideal, finde ich.$"
+
+Route116_Text_JerryDefeat_DE:
+	.string "Ich habe in der Schule gefaulenzt…\n"
+	.string "Deshalb habe ich verloren.$"
+
+Route116_Text_JerryIntro_DE:
+	.string "In der TRAINERSCHULE lernen wir alles\n"
+	.string "Mögliche.\p"
+	.string "Ich will es mal richtig ausprobieren!$"
+
+Route116_Text_JerryPostBattle_DE:
+	.string "Ich muss ein paar Kurse in der\n"
+	.string "TRAINERSCHULE wiederholen. Sonst ist\l"
+	.string "FELIZIA sauer.$"
+
+Route116_Text_JerryRegister1_DE:
+	.string "In der TRAINERSCHULE habe ich gelernt,\n"
+	.string "dass man mit dem POKéNAV TRAINER\l"
+	.string "speichern kann.\p"
+	.string "Ich verstehe nicht ganz, was das heißt,\n"
+	.string "darf ich es einfach mal ausprobieren?$"
+
+Route116_Text_JerryRematchDefeat_DE:
+	.string "Hä? Ich habe doch fleißig gelernt.$"
+
+Route116_Text_JerryRematchIntro_DE:
+	.string "Ich habe in der TRAINERSCHULE\n"
+	.string "ernsthaft gelernt. Ich verliere nicht\l"
+	.string "wie beim letzten Mal.$"
+
+Route116_Text_JoeyDefeat_DE:
+	.string "Au! Eine Schramme! Da muss ein Pflaster\n"
+	.string "drauf!$"
+
+Route116_Text_JoeyIntro_DE:
+	.string "Meine POKéMON sind die Besten! Sieh sie\n"
+	.string "dir an!$"
+
+Route116_Text_JoeyPostBattle_DE:
+	.string "Pflaster sind ein Zeichen von Härte!\n"
+	.string "Ich habe noch eins!$"
+
+Route116_Text_JohnsonDefeat_DE:
+	.string "Das hat Spaß gemacht, obwohl ich\n"
+	.string "verloren habe.$"
+
+Route116_Text_JohnsonIntro_DE:
+	.string "Hier oben ist eine Sackgasse. Mir ist\n"
+	.string "langweilig, können wir kämpfen?$"
+
+Route116_Text_JohnsonPostBattle_DE:
+	.string "Willst du hierbleiben und mir\n"
+	.string "Gesellschaft leisten?$"
+
+Route116_Text_JoseDefeat_DE:
+	.string "Verloren! Ich dachte, ich hätte dich!$"
+
+Route116_Text_JoseIntro_DE:
+	.string "Meine KÄFER-POKéMON sind stark! Lass\n"
+	.string "uns kämpfen!$"
+
+Route116_Text_JosePostBattle_DE:
+	.string "KÄFER-POKéMON entwickeln sich schnell.\n"
+	.string "Deshalb werden sie auch schnell stark.$"
+
+Route116_Text_KarenDefeat_DE:
+	.string "Ich bin geschockt, ich habe verloren?$"
+
+Route116_Text_KarenIntro_DE:
+	.string "Ich lerne in der Schule und auch auf dem\n"
+	.string "Heimweg!$"
+
+Route116_Text_KarenPostBattle_DE:
+	.string "Ooch, so werde ich nie eine elegante\n"
+	.string "TRAINERIN wie FELIZIA!$"
+
+Route116_Text_KarenPostRematch_DE:
+	.string "Du hast FELIZIA besiegt? Dann kann ich\n"
+	.string "dich nicht schlagen. Noch nicht.$"
+
+Route116_Text_KarenRegister1_DE:
+	.string "Oh, wow! Ist das nicht ein POKéNAV? Ich\n"
+	.string "habe auch einen! Bitte speichere mich!$"
+
+Route116_Text_KarenRematchDefeat_DE:
+	.string "Ich bin geschockt. Schon wieder\n"
+	.string "verloren?$"
+
+Route116_Text_KarenRematchIntro_DE:
+	.string "Seit ich dich gesehen habe, habe ich\n"
+	.string "ganz viel gelernt. Du musst meine\l"
+	.string "Fortschritte sehen!$"
 
 Route116_Text_MayISeeThoseGlasses_DE:
 	.string "Diese Brille! Darf ich sie kurz sehen?$"
@@ -14089,6 +18176,21 @@ Route116_Text_RusturfTunnelSign_DE:
 	.string "“Verbindet METAROST CITY und\l"
 	.string "WIESENFLUR”\p"
 	.string "“Das Tunnelprojekt wurde eingestellt.”$"
+
+Route116_Text_SarahDefeat_DE:
+	.string "Oh, meine Güte. Das ist eine neue\n"
+	.string "Erfahrung für mich.$"
+
+Route116_Text_SarahIntro_DE:
+	.string "Damit du es weißt: Ich wurde noch nie\n"
+	.string "von jemandem in irgendetwas\l"
+	.string "übertroffen.$"
+
+Route116_Text_SarahPostBattle_DE:
+	.string "Mein Leben im Luxus gewährt mir alles,\n"
+	.string "was ich mir nur wünschen kann.\p"
+	.string "Doch bei POKéMON bedeutet mein\n"
+	.string "Reichtum nichts.$"
 
 Route116_Text_ScoundrelMadeOffWithPeeko_DE:
 	.string "Ohhh, was soll ich nur tun?\p"
@@ -14179,13 +18281,149 @@ Route116_TunnelersRestHouse_Text_WeHadToStopBoring_DE:
 	.string "Jetzt haben wir nichts zu tun und\n"
 	.string "faulenzen hier herum.$"
 
+Route117_PokemonDayCare_Text_ComeAgain_DE:
+	.string "Gut. Komm wieder.$"
+
+Route117_PokemonDayCare_Text_FineThenComeAgain_DE:
+	.string "Oh, na gut. Komm wieder.$"
+
+Route117_PokemonDayCare_Text_GoodToSeeYou_DE:
+	.string "Ah, du bist es! Schön, dich zu sehen.\n"
+	.string "Deinen POKéMON kann es nur gut gehen!$"
+
+Route117_PokemonDayCare_Text_HeresYourMon_DE:
+	.string "Perfekt! Hier ist dein POKéMON.$"
+
+Route117_PokemonDayCare_Text_HusbandWasLookingForYou_DE:
+	.string "Mein Mann hat dich gesucht.$"
+
+Route117_PokemonDayCare_Text_ItWillCostX_DE:
+	.string "Wenn du dein {STR_VAR_1} zurückwillst,\n"
+	.string "kostet das ¥{STR_VAR_2}.$"
+
+Route117_PokemonDayCare_Text_NotEnoughMoney_DE:
+	.string "Du hast nicht genug Geld…$"
+
+Route117_PokemonDayCare_Text_TakeBackWhichMon_DE:
+	.string "Welches POKéMON nimmst du zurück?$"
+
+Route117_PokemonDayCare_Text_TakeOtherOneBackToo_DE:
+	.string "Nimmst du das andere auch zurück?$"
+
+Route117_PokemonDayCare_Text_TakeYourMonBack_DE:
+	.string "Nimmst du dein POKéMON zurück?$"
+
+Route117_PokemonDayCare_Text_TookBackMon_DE:
+	.string "{PLAYER} holt {STR_VAR_1} bei der\n"
+	.string "PENSIONSLEITERIN ab.$"
+
+Route117_PokemonDayCare_Text_WeCanRaiseOneMore_DE:
+	.string "Wir können zwei deiner POKéMON\n"
+	.string "aufziehen. Sollen wir noch eines\l"
+	.string "aufziehen?$"
+
+Route117_PokemonDayCare_Text_WellRaiseYourMon_DE:
+	.string "Gut, wir ziehen dein {STR_VAR_1} eine\n"
+	.string "Weile auf.\p"
+	.string "Hol es später wieder ab.$"
+
+Route117_PokemonDayCare_Text_WhatWillYouBattleWith_DE:
+	.string "Wenn du mir dieses POKéMON hierlässt,\n"
+	.string "womit willst du dann kämpfen?\p"
+	.string "Komm ein andermal wieder.$"
+
+Route117_PokemonDayCare_Text_WhichMonShouldWeRaise_DE:
+	.string "Welches POKéMON sollen wir für dich\n"
+	.string "aufziehen?$"
+
+Route117_PokemonDayCare_Text_WouldYouLikeUsToRaiseAMon_DE:
+	.string "Ich bin die PENSIONSLEITERIN.\p"
+	.string "Wir können POKéMON für dich aufziehen.\p"
+	.string "Sollen wir eines aufziehen?$"
+
+Route117_PokemonDayCare_Text_YouHaveJustOneMon_DE:
+	.string "Oh? Aber du hast nur ein POKéMON.\p"
+	.string "Komm ein andermal wieder.$"
+
+Route117_PokemonDayCare_Text_YoullBeLeftWithJustOne_DE:
+	.string "Hä? Na, na.\p"
+	.string "Wenn du mir dieses POKéMON hierlässt,\n"
+	.string "bleibt dir nur noch eines.\p"
+	.string "Fang besser noch ein paar mehr, würde\n"
+	.string "ich sagen.$"
+
+Route117_PokemonDayCare_Text_YourMonHasGrownXLevels_DE:
+	.string "Dein {STR_VAR_1} ist um {STR_VAR_2}\n"
+	.string "Level gewachsen.$"
+
+Route117_PokemonDayCare_Text_YourTeamIsFull_DE:
+	.string "Dein POKéMON-Team ist voll. Schaff\n"
+	.string "Platz und komm dann wieder.$"
+
 Route117_Text_AirIsTastyHere_DE:
 	.string "Die Luft hier schmeckt gut!$"
+
+Route117_Text_AishaDefeat_DE:
+	.string "Ich verschwende keine Zeit mit Ärger\n"
+	.string "über eine Niederlage, lieber trainiere\l"
+	.string "ich.$"
+
+Route117_Text_AishaIntro_DE:
+	.string "Konzentrier dich auf den Sieg. So\n"
+	.string "kämpfe ich!$"
+
+Route117_Text_AishaPostBattle_DE:
+	.string "Ich glaube, wer Angst vor dem Verlieren\n"
+	.string "hat, verliert eher.$"
+
+Route117_Text_AnnaAndMegRegister_DE:
+	.string "ANNA: Das lassen wir nicht auf uns\n"
+	.string "sitzen! Du kommst doch wieder, oder?$"
+
+Route117_Text_AnnaDefeat_DE:
+	.string "ANNA: Ich bin mit meiner hübschen\n"
+	.string "jüngeren Mitschülerin hier! Lass mich\l"
+	.string "gewinnen!$"
+
+Route117_Text_AnnaIntro_DE:
+	.string "ANNA: Ich bin mit meiner hübschen\n"
+	.string "jüngeren Mitschülerin hier. Ich muss\l"
+	.string "gut sein!$"
+
+Route117_Text_AnnaNotEnoughMons_DE:
+	.string "ANNA: Wenn du gegen uns kämpfen willst,\n"
+	.string "bring zwei POKéMON mit.$"
+
+Route117_Text_AnnaPostBattle_DE:
+	.string "ANNA: Deine POKéMON haben gute\n"
+	.string "Kombinationen.\p"
+	.string "Ich würde sagen, du bist gleich nach\n"
+	.string "uns die Besten!$"
+
+Route117_Text_AnnaRematchDefeat_DE:
+	.string "ANNA: Ich bin nicht in Schwung\n"
+	.string "gekommen.$"
+
+Route117_Text_AnnaRematchIntro_DE:
+	.string "ANNA: Ich kann doch nicht immer vor\n"
+	.string "meiner jüngeren Partnerin verlieren,\l"
+	.string "oder?$"
 
 Route117_Text_ArentTheseFlowersPretty_DE:
 	.string "Was meinst du? Sind diese Blumen nicht\n"
 	.string "hübsch?\p"
 	.string "Ich habe sie alle gepflanzt!$"
+
+Route117_Text_BrandiDefeat_DE:
+	.string "Erstaunlich!$"
+
+Route117_Text_BrandiIntro_DE:
+	.string "Ich zeige dir die Kraft, die in einem\n"
+	.string "PSYCHO-POKéMON steckt!$"
+
+Route117_Text_BrandiPostBattle_DE:
+	.string "PSYCHO-POKéMON sind vielschichtig. Du\n"
+	.string "solltest ein paar fangen.$"
 
 Route117_Text_DayCarePokemonHadNewMove_DE:
 	.string "Ich habe mein POKéMON in der PENSION\n"
@@ -14199,6 +18437,209 @@ Route117_Text_DayCareSign_DE:
 	.string "POKéMON-PENSION\n"
 	.string "“Wir ziehen deine POKéMON auf.”$"
 
+Route117_Text_DerekDefeat_DE:
+	.string "Meine Unfähigkeit ist auch\n"
+	.string "unverändert…$"
+
+Route117_Text_DerekIntro_DE:
+	.string "Einst ein KÄFERSAMMLER! Und jetzt ein\n"
+	.string "KÄFERFREAK!\p"
+	.string "Aber meine Liebe zu POKéMON ist\n"
+	.string "unverändert!$"
+
+Route117_Text_DerekPostBattle_DE:
+	.string "Ich bin nur meinem Herzen gefolgt, und\n"
+	.string "jetzt nennen mich alle KÄFERFREAK…\p"
+	.string "Aber ich bin ja Experte für\n"
+	.string "KÄFER-POKéMON, also ist es nur\l"
+	.string "natürlich, dass sie mich KÄFERFREAK\l"
+	.string "nennen.$"
+
+Route117_Text_DoYouWantEgg_DE:
+	.string "Ah, du bist es!\p"
+	.string "Wir haben deine POKéMON aufgezogen,\n"
+	.string "und meine Güte, waren wir überrascht!\p"
+	.string "Deine POKéMON hatten ein EI!\p"
+	.string "Wir wissen nicht, wie es dorthin kam,\n"
+	.string "aber deine POKéMON hatten es.\p"
+	.string "Du willst es doch, oder?$"
+
+Route117_Text_DylanDefeat_DE:
+	.string "Mir ist die Energie ausgegangen!$"
+
+Route117_Text_DylanIntro_DE:
+	.string "Ich bin mitten in einem Triathlon, aber\n"
+	.string "egal, lass uns kämpfen!$"
+
+Route117_Text_DylanPostBattle_DE:
+	.string "Vielleicht habe ich es vermasselt…\p"
+	.string "Bei dem Kampf bin ich bestimmt auf den\n"
+	.string "letzten Platz gefallen…$"
+
+Route117_Text_DylanPostRematch_DE:
+	.string "Im Schwimmen und Radfahren war ich top,\n"
+	.string "aber bei POKéMON bin ich noch nicht\l"
+	.string "ganz so sicher.$"
+
+Route117_Text_DylanRegister_DE:
+	.string "POKéMON müssen auch stark sein? Ich\n"
+	.string "möchte, dass du mich trainierst!$"
+
+Route117_Text_DylanRematchDefeat_DE:
+	.string "Mir ist schon wieder die Energie\n"
+	.string "ausgegangen!$"
+
+Route117_Text_DylanRematchIntro_DE:
+	.string "Ich bin mitten in einem Triathlon, liege\n"
+	.string "aber bequem vorn. Machen wir einen\l"
+	.string "schnellen Kampf!$"
+
+Route117_Text_FriendlyWithOtherTrainersMon_DE:
+	.string "Übrigens, dein {STR_VAR_1} schien sich\n"
+	.string "mit {STR_VAR_3} von {STR_VAR_2} gut zu\l"
+	.string "verstehen.\p"
+	.string "Ich glaube sogar, ich habe gesehen, wie\n"
+	.string "es einen BRIEF bekommen hat.$"
+
+Route117_Text_IWillKeepDoYouWantIt_DE:
+	.string "Ich behalte es wirklich. Du willst es\n"
+	.string "doch, oder?$"
+
+Route117_Text_IllKeepIt_DE:
+	.string "Na gut, dann behalte ich es. Danke!$"
+
+Route117_Text_IsaacDefeat_DE:
+	.string "Du hast deine hervorragend\n"
+	.string "aufgezogen…$"
+
+Route117_Text_IsaacIntro_DE:
+	.string "Hör mal, würdest du gegen die POKéMON\n"
+	.string "kämpfen, die ich aufziehe?$"
+
+Route117_Text_IsaacPostBattle_DE:
+	.string "Bei POKéMON geht es nicht nur um Kraft.\p"
+	.string "Eine besondere Seite des Charakters zu\n"
+	.string "fördern, ist auch eine Art, POKéMON zu\l"
+	.string "genießen.$"
+
+Route117_Text_IsaacPostRematch_DE:
+	.string "Deine POKéMON entwickeln sich gut! Du\n"
+	.string "solltest sie bei WETTBEWERBEN antreten\l"
+	.string "lassen.$"
+
+Route117_Text_IsaacRegister_DE:
+	.string "Ich verdopple mein Training. Schaust du\n"
+	.string "mal bei uns vorbei?$"
+
+Route117_Text_IsaacRematchDefeat_DE:
+	.string "Du weißt, wie man sie richtig aufzieht.\n"
+	.string "Vielleicht hast du das Zeug zur\l"
+	.string "PENSION…$"
+
+Route117_Text_IsaacRematchIntro_DE:
+	.string "Die POKéMON, die ich aufziehe, sehen gut\n"
+	.string "aus, genau wie früher.$"
+
+Route117_Text_LydiaDefeat_DE:
+	.string "Ja, sie wachsen richtig heran.$"
+
+Route117_Text_LydiaIntro_DE:
+	.string "Bitte erlaube mir zu beurteilen, ob du\n"
+	.string "deine POKéMON richtig aufgezogen hast.$"
+
+Route117_Text_LydiaPostBattle_DE:
+	.string "Versuch, beim Aufziehen mehr auf die\n"
+	.string "Charakterzüge zu achten.$"
+
+Route117_Text_LydiaPostRematch_DE:
+	.string "POKéMON mögen je nach Wesen\n"
+	.string "unterschiedliche {POKEBLOCK}S.$"
+
+Route117_Text_LydiaRegister_DE:
+	.string "Ich bin froh, in dir einen\n"
+	.string "hervorragenden TRAINER getroffen zu\l"
+	.string "haben. Hoffentlich sehen wir uns\l"
+	.string "wieder.$"
+
+Route117_Text_LydiaRematchDefeat_DE:
+	.string "Sie wachsen bewundernswert heran.$"
+
+Route117_Text_LydiaRematchIntro_DE:
+	.string "Erlaube mir erneut zu beurteilen, ob du\n"
+	.string "deine POKéMON richtig aufgezogen hast.$"
+
+Route117_Text_MariaDefeat_DE:
+	.string "Ich muss wohl mehr üben.$"
+
+Route117_Text_MariaIntro_DE:
+	.string "Ich mache mein Triathlon-Training mit\n"
+	.string "POKéMON, also bin ich mir meines Tempos\l"
+	.string "ziemlich sicher.$"
+
+Route117_Text_MariaPostBattle_DE:
+	.string "Training hat nur Sinn, wenn man\n"
+	.string "regelmäßig dranbleibt.\p"
+	.string "Okay! Ich trainiere weiter! Ab morgen!$"
+
+Route117_Text_MariaPostRematch_DE:
+	.string "Ab morgen trainiere ich weiter. Lass uns\n"
+	.string "irgendwann wieder kämpfen!$"
+
+Route117_Text_MariaRegister_DE:
+	.string "Du scheinst richtig zu trainieren… Wenn\n"
+	.string "du willst, kämpfe ich später gegen dich!$"
+
+Route117_Text_MariaRematchIntro_DE:
+	.string "Bleibst du beim Training dran? Ich\n"
+	.string "schon! Ich zeige dir den Beweis!$"
+
+Route117_Text_MegDefeat_DE:
+	.string "MEG: Oh nein! Tut mir leid, ANNA! Ich\n"
+	.string "habe dich enttäuscht…$"
+
+Route117_Text_MegIntro_DE:
+	.string "MEG: Ich tue mich mit meiner super\n"
+	.string "älteren Mitschülerin zusammen und\l"
+	.string "besiege dich!$"
+
+Route117_Text_MegNotEnoughMons_DE:
+	.string "MEG: Hast du nur ein POKéMON? Dann\n"
+	.string "können wir nicht gegen dich kämpfen.\p"
+	.string "Wir wollen zwei gegen zwei kämpfen.$"
+
+Route117_Text_MegPostBattle_DE:
+	.string "MEG: Ich habe ANNA runtergezogen… Ohne\n"
+	.string "mich hätte sie gewonnen!$"
+
+Route117_Text_MegPostRematch_DE:
+	.string "MEG: Ich habe mit meiner älteren\n"
+	.string "Partnerin zusammen gekämpft, aber wir\l"
+	.string "haben verloren…\p"
+	.string "Das ist so entmutigend…$"
+
+Route117_Text_MegRematchDefeat_DE:
+	.string "MEG: Zu stark!$"
+
+Route117_Text_MegRematchIntro_DE:
+	.string "MEG: Ich tue mich mit meiner älteren\n"
+	.string "Partnerin zusammen und gewinne\l"
+	.string "diesmal!$"
+
+Route117_Text_MelinaDefeat_DE:
+	.string "Oh, das ist ziemlich beeindruckend!$"
+
+Route117_Text_MelinaIntro_DE:
+	.string "Ist es nicht schön? Beim Anblick\n"
+	.string "hübscher Blumen zu kämpfen?$"
+
+Route117_Text_MelinaPostBattle_DE:
+	.string "Es fühlt sich wunderbar an, zwischen\n"
+	.string "Blumen joggen zu gehen.$"
+
+Route117_Text_ReceivedEgg_DE:
+	.string "{PLAYER} erhält das EI vom\n"
+	.string "PENSIONSLEITER.$"
+
 Route117_Text_RouteSignMauville_DE:
 	.string "ROUTE 117\n"
 	.string "{RIGHT_ARROW} MALVENFROH CITY$"
@@ -14207,11 +18648,98 @@ Route117_Text_RouteSignVerdanturf_DE:
 	.string "ROUTE 117\n"
 	.string "{LEFT_ARROW} WIESENFLUR$"
 
+Route117_Text_SeeWifeIfYouWantToPickUpMon_DE:
+	.string "Wenn du deine POKéMON abholen willst,\n"
+	.string "sprich mit meiner Frau.$"
+
+Route117_Text_SeeWifeIfYoudLikeMeToRaiseMon_DE:
+	.string "Ich bin der PENSIONSLEITER.\p"
+	.string "Ich kümmere mich um die wertvollen\n"
+	.string "POKéMON von TRAINERN.\p"
+	.string "Wenn ich deine POKéMON aufziehen soll,\n"
+	.string "sprich mit meiner Frau.$"
+
+Route117_Text_TakeGoodCareOfIt_DE:
+	.string "Pass gut darauf auf.$"
+
+Route117_Text_YouHaveNoRoomForIt_DE:
+	.string "Du hast keinen Platz dafür… Komm\n"
+	.string "wieder, wenn du Platz geschaffen hast.$"
+
+Route117_Text_YourMonIsDoingFine_DE:
+	.string "Ah, du bist es! Schön, dich zu sehen.\n"
+	.string "Deinem {STR_VAR_1} geht es gut.$"
+
+Route117_Text_YourMonsAreDoingFine_DE:
+	.string "Ah, du bist es! {STR_VAR_1} und\n"
+	.string "{STR_VAR_2} geht es gut.$"
+
+Route118_Text_BarnyDefeat_DE:
+	.string "Ich dachte, mein Training läuft ganz\n"
+	.string "gut…$"
+
+Route118_Text_BarnyIntro_DE:
+	.string "Ich bin ANGLER, aber auch TRAINER. Ich\n"
+	.string "ziehe die POKéMON auf, die ich gefangen\l"
+	.string "habe.$"
+
+Route118_Text_BarnyPostBattle_DE:
+	.string "POKéMON nebenbei beim Angeln zu\n"
+	.string "trainieren, reichte nicht zum Sieg…\p"
+	.string "Habe ich alles nur halbherzig gemacht?$"
+
 Route118_Text_CanCrossRiversWithSurf_DE:
 	.string "Auch ohne Boot kannst du Flüsse und\n"
 	.string "das Meer überqueren, wenn du ein\l"
 	.string "POKéMON hast, das SURFER beherrscht.\p"
 	.string "Auf POKéMON ist so viel Verlass!$"
+
+Route118_Text_ChesterDefeat_DE:
+	.string "Abgehoben sind sie ja…$"
+
+Route118_Text_ChesterIntro_DE:
+	.string "Hebt ab! Meine VOGEL-POKéMON!$"
+
+Route118_Text_ChesterPostBattle_DE:
+	.string "Wenn sie stärker würden, könnten sie\n"
+	.string "freier fliegen…$"
+
+Route118_Text_DaltonDefeat_DE:
+	.string "La-lalala…$"
+
+Route118_Text_DaltonIntro_DE:
+	.string "Lass meine Melodie deine Seele rocken!$"
+
+Route118_Text_DaltonPostBattle_DE:
+	.string "Eine E-Gitarre muss nicht immer laut\n"
+	.string "sein…\p"
+	.string "Man kann ihr auch eine herzergreifende\n"
+	.string "Melodie entlocken…$"
+
+Route118_Text_DaltonPostRematch_DE:
+	.string "Wenn ich spiele, sollten dich meine\n"
+	.string "Gefühle über die E-Gitarre erreichen…$"
+
+Route118_Text_DaltonRegister_DE:
+	.string "Wenn ich bessere Melodien komponiere,\n"
+	.string "musst du zuhören kommen, okay?$"
+
+Route118_Text_DaltonRematchIntro_DE:
+	.string "Eine Melodie von meinen POKéMON und\n"
+	.string "mir… Wir bringen sie in deine Seele.$"
+
+Route118_Text_DeandreDefeat_DE:
+	.string "Bitte melden, POKéMON! Alles okay?\n"
+	.string "POKéMON 1, 2 und 3?!$"
+
+Route118_Text_DeandreIntro_DE:
+	.string "Los, los, los! POKéMON 1, 2 und 3!$"
+
+Route118_Text_DeandrePostBattle_DE:
+	.string "Ist es nicht cool, dass ich ein\n"
+	.string "POKéMON-Kampfteam habe?\p"
+	.string "Du kannst mich nachmachen, das stört\n"
+	.string "mich nicht!$"
 
 Route118_Text_DontYouLikeToFish_DE:
 	.string "Angelst du nicht gern?$"
@@ -14219,6 +18747,46 @@ Route118_Text_DontYouLikeToFish_DE:
 Route118_Text_IdenticalMindsTakeThis_DE:
 	.string "Hmm! Wir denken genau gleich!\p"
 	.string "Hmm! Nimm diese PROFIANGEL!$"
+
+Route118_Text_PerryDefeat_DE:
+	.string "Urgh… Abgestürzt…$"
+
+Route118_Text_PerryIntro_DE:
+	.string "VOGEL-POKéMON, die elegant am Himmel\n"
+	.string "FLIEGEN… Die sind die Besten!$"
+
+Route118_Text_PerryPostBattle_DE:
+	.string "Du hast tolle POKéMON. Ich muss meine\n"
+	.string "besser trainieren.$"
+
+Route118_Text_RoseDefeat_DE:
+	.string "Oh, meine Güte. Ich habe wohl verloren.$"
+
+Route118_Text_RoseIntro_DE:
+	.string "Der Duft von Blumen hat magische Kraft.\n"
+	.string "Er reinigt Körper und Seele.$"
+
+Route118_Text_RosePostBattle_DE:
+	.string "Blumen, POKéMON… Ich liebe alles, was\n"
+	.string "gut riecht.\p"
+	.string "Stinkende Sachen… Darauf verzichte\n"
+	.string "ich.$"
+
+Route118_Text_RosePostRematch_DE:
+	.string "Wenn man einen süßen Duft richtig\n"
+	.string "einsetzt, werden POKéMON davon\l"
+	.string "angelockt.$"
+
+Route118_Text_RoseRegister_DE:
+	.string "Schnupper… Dieser Geruch… Ein POKéNAV!\n"
+	.string "Wir müssen uns gegenseitig speichern!$"
+
+Route118_Text_RoseRematchDefeat_DE:
+	.string "Die Kraft des Duftes… Sie hat wohl\n"
+	.string "nicht viel bewirkt.$"
+
+Route118_Text_RoseRematchIntro_DE:
+	.string "Hat dich der süße Duft hergelockt?$"
 
 Route118_Text_RouteSign119_DE:
 	.string "ROUTE 118\n"
@@ -14252,6 +18820,19 @@ Route118_Text_TryCatchingMonWithGoodRod_DE:
 Route118_Text_TryYourLuckFishing_DE:
 	.string "Wo immer Wasser ist, versuch dein Glück\n"
 	.string "beim Angeln.$"
+
+Route118_Text_WadeDefeat_DE:
+	.string "Im Herzen übertroffen?$"
+
+Route118_Text_WadeIntro_DE:
+	.string "Für ANGLER ist die Ausrüstung\n"
+	.string "entscheidend.\p"
+	.string "Aber für TRAINER sind natürlich\n"
+	.string "POKéMON und Herz das Wichtigste!$"
+
+Route118_Text_WadePostBattle_DE:
+	.string "Wenn man es recht bedenkt, ist Angeln\n"
+	.string "ein Kampf zwischen ANGLER und POKéMON.$"
 
 Route118_Text_YouAgreeGoodRodIsGood_DE:
 	.string "Hmm! Eine PROFIANGEL ist wirklich gut!\p"
@@ -14291,16 +18872,205 @@ Route119_Text_BrendanIntro_DE:
 	.string "teste dich!\p"
 	.string "Los! Das ist ein Kampf, also kämpf!$"
 
+Route119_Text_BrentDefeat_DE:
+	.string "Hoppla! Verloren!$"
+
+Route119_Text_BrentIntro_DE:
+	.string "Wir sind der MIMIKRY-ZIRKEL! Wir machen\n"
+	.string "alles nach, was du tust!$"
+
+Route119_Text_BrentPostBattle_DE:
+	.string "Was am Nachahmen so toll ist?\p"
+	.string "Fufufu… Das wirst du nie verstehen…$"
+
 Route119_Text_CanYourMonMakeSecretBase_DE:
 	.string "Kann dein POKéMON GEHEIMPOWER an\n"
 	.string "einem großen Grasbüschel einsetzen und\l"
 	.string "eine GEHEIMBASIS bauen?$"
+
+Route119_Text_CatherineDefeat_DE:
+	.string "Wer nicht vorbereitet ist, dem\n"
+	.string "passieren Unfälle!$"
+
+Route119_Text_CatherineIntro_DE:
+	.string "Oh? Sieh mal einer an.\p"
+	.string "Für jemanden auf Abenteuerreise hast\n"
+	.string "du furchtbar wenig Gepäck.$"
+
+Route119_Text_CatherinePostBattle_DE:
+	.string "Du reist mit leichtem Gepäck, hast aber\n"
+	.string "alles, was du brauchst.\p"
+	.string "Und du bist geistig und körperlich voll\n"
+	.string "auf der Höhe.$"
+
+Route119_Text_CatherinePostRematch_DE:
+	.string "So wie du dich als TRAINER auf deine\n"
+	.string "POKéMON verlässt, verlassen sie sich\l"
+	.string "auf dich.$"
+
+Route119_Text_CatherineRegister_DE:
+	.string "Hast du einen POKéNAV? Den muss jeder\n"
+	.string "TRAINER haben.\p"
+	.string "Oh, du hast einen! Dann speichern wir\n"
+	.string "uns gegenseitig!$"
+
+Route119_Text_CatherineRematchDefeat_DE:
+	.string "Mir fehlt immer noch etwas…$"
+
+Route119_Text_CatherineRematchIntro_DE:
+	.string "Wie läuft deine Reise mit den POKéMON?$"
+
+Route119_Text_ChrisDefeat_DE:
+	.string "Ich habe keine Ahnung, was man zum\n"
+	.string "Siegen braucht.$"
+
+Route119_Text_ChrisIntro_DE:
+	.string "Du hast mich angesprochen… Also willst\n"
+	.string "du mich herausfordern!\p"
+	.string "Klar! Ich teste die POKéMON, die ich\n"
+	.string "beim SURFEN gefangen habe!$"
+
+Route119_Text_ChrisPostBattle_DE:
+	.string "Auf meinem POKéMON SURFEN…\p"
+	.string "Dann von seinem Rücken aus angeln…\p"
+	.string "Ein unbeschreiblich luxuriöser Moment!$"
+
+Route119_Text_DaytonDefeat_DE:
+	.string "Du bist ziemlich erstaunlich! Hohoho!$"
+
+Route119_Text_DaytonIntro_DE:
+	.string "Hohoho! Ich mag Kinder-TRAINER!\n"
+	.string "Machen wir einen guten Kampf!$"
+
+Route119_Text_DaytonPostBattle_DE:
+	.string "Hohoho! Ich versuche, den Schwung von\n"
+	.string "Kinder-TRAINERN wie dir nachzuahmen!$"
+
+Route119_Text_DonaldDefeat_DE:
+	.string "Ich wünschte, wir hätten uns nie\n"
+	.string "getroffen…$"
+
+Route119_Text_DonaldIntro_DE:
+	.string "Endlich treffen wir uns! Meine\n"
+	.string "KÄFER-POKéMON leisten dir\l"
+	.string "Gesellschaft!$"
+
+Route119_Text_DonaldPostBattle_DE:
+	.string "Ich will dich noch mehr nachahmen.\n"
+	.string "Kannst du dich beeilen und\l"
+	.string "weitergehen?$"
 
 Route119_Text_DontGoNearWeatherInstitute_DE:
 	.string "Wache schieben ist überraschend\n"
 	.string "langweilig.\p"
 	.string "Hey, du! Geh bitte nicht in die Nähe des\n"
 	.string "WETTERINSTITUTS.$"
+
+Route119_Text_DougDefeat_DE:
+	.string "Juhu, das war ein toller Kampf!$"
+
+Route119_Text_DougIntro_DE:
+	.string "Jep, jetzt hast du mich erwischt! Oder\n"
+	.string "wolltest du mir ausweichen?$"
+
+Route119_Text_DougPostBattle_DE:
+	.string "Wir sind der MIMIKRY-ZIRKEL!\n"
+	.string "Hoffentlich hat dir unsere Vorstellung\l"
+	.string "gefallen.$"
+
+Route119_Text_FabianDefeat_DE:
+	.string "Du hast mir gezeigt, wer der Boss ist!\n"
+	.string "Wir müssen die Niederlage schlucken, oh\l"
+	.string "nein!$"
+
+Route119_Text_FabianIntro_DE:
+	.string "Gib mir einen Powerakkord! Der Sieg ist\n"
+	.string "mein! Jetzt ist unsere Zeit, whoa, yeah!$"
+
+Route119_Text_FabianPostBattle_DE:
+	.string "Gib mir noch einen Powerakkord! Lass\n"
+	.string "mich in Ruh’! Für deinen Sieg büßt du!$"
+
+Route119_Text_GregDefeat_DE:
+	.string "Du bist ziemlich stark!$"
+
+Route119_Text_GregIntro_DE:
+	.string "Du weißt nicht, wer ich bin, oder?\p"
+	.string "Aber ich kenne dich auch nicht. Also\n"
+	.string "kämpfen wir!$"
+
+Route119_Text_GregPostBattle_DE:
+	.string "Bis du irgendwohin verschwindest,\n"
+	.string "machen wir jede deiner Bewegungen\l"
+	.string "nach.$"
+
+Route119_Text_HideoDefeat_DE:
+	.string "Ich verneige mich vor deiner\n"
+	.string "Überlegenheit.$"
+
+Route119_Text_HideoIntro_DE:
+	.string "Um einen Baum zu verstecken, nimm einen\n"
+	.string "Wald!$"
+
+Route119_Text_HideoPostBattle_DE:
+	.string "Um einen Baum zu verstecken, nimm einen\n"
+	.string "Wald! Um ein POKéMON zu verstecken,\l"
+	.string "nimm ein POKéMON!\p"
+	.string "Eine tiefere, verborgene Bedeutung hat\n"
+	.string "das nicht.$"
+
+Route119_Text_HughDefeat_DE:
+	.string "Erledigt!$"
+
+Route119_Text_HughIntro_DE:
+	.string "Der weite Himmel birgt unzählige\n"
+	.string "Versprechen!\p"
+	.string "Nichts ist vergleichbar mit dem reinen\n"
+	.string "Rausch des Fliegens!$"
+
+Route119_Text_HughPostBattle_DE:
+	.string "Meine VOGEL-POKéMON haben meinen\n"
+	.string "Traum vom Fliegen wahr gemacht!$"
+
+Route119_Text_JacksonDefeat_DE:
+	.string "Mir fehlte das POKéMON-Wissen…$"
+
+Route119_Text_JacksonIntro_DE:
+	.string "Wer hat das Wissen und die Technik zum\n"
+	.string "Überleben?\p"
+	.string "POKéMON-RANGER, wer sonst!$"
+
+Route119_Text_JacksonPostBattle_DE:
+	.string "Sich von der Zivilisation lösen und den\n"
+	.string "wilden Geist in sich wecken!\p"
+	.string "Das ist unsere Vision.$"
+
+Route119_Text_JacksonPostRematch_DE:
+	.string "Glaub an deine POKéMON. Glaub an dich\n"
+	.string "selbst.\p"
+	.string "Dann zeigt sich dir der Weg.$"
+
+Route119_Text_JacksonRegister_DE:
+	.string "Ich hoffe, du gibst mir einen\n"
+	.string "Rückkampf, ohne dich über mein\l"
+	.string "fehlendes Wissen lustig zu machen.$"
+
+Route119_Text_JacksonRematchDefeat_DE:
+	.string "Du bist stark geblieben!$"
+
+Route119_Text_JacksonRematchIntro_DE:
+	.string "Mit POKéMON zusammen gewinne ich\n"
+	.string "meinen wilden Geist zurück.$"
+
+Route119_Text_KentIntro_DE:
+	.string "Der MIMIKRY-ZIRKEL wurde von Leuten\n"
+	.string "gegründet, die gern nachahmen.\p"
+	.string "Sobald wir uns treffen, beginnt ein\n"
+	.string "Kampf!$"
+
+Route119_Text_KentPostBattle_DE:
+	.string "Willst du nicht unserem MIMIKRY-ZIRKEL\n"
+	.string "beitreten?$"
 
 Route119_Text_MayDefeat_DE:
 	.string "Achah! {PLAYER}, du bist stark!\p"
@@ -14333,6 +19103,29 @@ Route119_Text_MayPresentForYou_DE:
 	.string "Sorgen machen! Weiter so!\p"
 	.string "Und hier! Ich habe ein Geschenk für\n"
 	.string "dich.$"
+
+Route119_Text_PhilDefeat_DE:
+	.string "Uns fehlte das Potenzial…$"
+
+Route119_Text_PhilIntro_DE:
+	.string "Ich zeige dir das wahre Potenzial von\n"
+	.string "mir und meinen VOGEL-POKéMON!$"
+
+Route119_Text_PhilPostBattle_DE:
+	.string "Schon als kleines Kind habe ich\n"
+	.string "VOGEL-POKéMON bewundert…$"
+
+Route119_Text_RachelDefeat_DE:
+	.string "Oh, aber… Das ist nicht fair.$"
+
+Route119_Text_RachelIntro_DE:
+	.string "Wo und wann auch immer, ich habe meinen\n"
+	.string "Sonnenschirm immer in der Hand.$"
+
+Route119_Text_RachelPostBattle_DE:
+	.string "Ob mein Sonnenschirm schwer ist? In\n"
+	.string "deinem BEUTEL ist mehr Krempel, als ich\l"
+	.string "je herumtrage.$"
 
 Route119_Text_RouteSignFortree_DE:
 	.string "ROUTE 119\n"
@@ -14369,10 +19162,35 @@ Route119_Text_StayAwayFromWeatherInstitute_DE:
 	.string "Hey, du! Halt dich vom WETTERINSTITUT\n"
 	.string "fern. Dort ist es nicht sicher.$"
 
+Route119_Text_TakashiDefeat_DE:
+	.string "Du bist überraschend gut!$"
+
+Route119_Text_TakashiIntro_DE:
+	.string "Wenn du nicht auf der Hut bist, wird es\n"
+	.string "wehtun!$"
+
+Route119_Text_TakashiPostBattle_DE:
+	.string "Mein Überraschungsangriff ist\n"
+	.string "gescheitert…$"
+
 Route119_Text_TallGrassSnaresBikeTires_DE:
 	.string "Tss… Keine Chance…\p"
 	.string "Das hohe Gras verfängt sich in den\n"
 	.string "Reifen. Hier kann man nicht Rad fahren.$"
+
+Route119_Text_TaylorDefeat_DE:
+	.string "Aber wenn du gewinnst, verliere ich…$"
+
+Route119_Text_TaylorIntro_DE:
+	.string "Wenn du einen Schritt vorgehst, gehen\n"
+	.string "wir einen Schritt vor.\p"
+	.string "Wenn du nach rechts gehst, gehen wir\n"
+	.string "auch nach rechts…$"
+
+Route119_Text_TaylorPostBattle_DE:
+	.string "Deinen Sieg kann ich nicht nachmachen.\n"
+	.string "Das ist einfach unmöglich… Das macht\l"
+	.string "mich wahnsinnig…$"
 
 Route119_Text_ThoughtFlyByCatchingBirdMons_DE:
 	.string "Ich dachte, man fliegt, indem man einen\n"
@@ -14393,6 +19211,20 @@ Route119_Text_TrainerTipsDecoration_DE:
 
 Route119_Text_WeatherInstitute_DE:
 	.string "WETTERINSTITUT$"
+
+Route119_Text_YasuDefeat_DE:
+	.string "Ich gestehe meine Niederlage ein!$"
+
+Route119_Text_YasuIntro_DE:
+	.string "Im Schatten lauern und im Dunkeln\n"
+	.string "leben… Das ist mein Schicksal.\p"
+	.string "Ich trete hervor, um dich\n"
+	.string "herauszufordern!$"
+
+Route119_Text_YasuPostBattle_DE:
+	.string "Wer im Kampf besiegt wird, zieht sich\n"
+	.string "still in den Schatten zurück. Auch das\l"
+	.string "ist Schicksal…$"
 
 Route119_WeatherInstitute_1F_Text_EveryoneWentUpstairs_DE:
 	.string "Während ich geschlafen habe, sind alle\n"
@@ -14570,6 +19402,196 @@ Route119_WeatherInstitute_2F_Text_WeHaveToHurryToMtPyre_DE:
 	.string "PYROBERG!\p"
 	.string "Ahahahaha! TEAM MAGMA, wartet nur!$"
 
+Route120_Text_AngelicaDefeat_DE:
+	.string "Du hast meine Schönheit völlig\n"
+	.string "ruiniert…$"
+
+Route120_Text_AngelicaIntro_DE:
+	.string "Ich, POKéMON und mein Sonnenschirm…\p"
+	.string "Fehlt eines davon, ist das Bild der\n"
+	.string "Schönheit ruiniert.$"
+
+Route120_Text_AngelicaPostBattle_DE:
+	.string "Ein Sonnenschirm würde dir überhaupt\n"
+	.string "nicht stehen.\p"
+	.string "So etwas wäre dir nur im Weg.$"
+
+Route120_Text_CallieDefeat_DE:
+	.string "Au! Ich war diejenige, die sich wehgetan\n"
+	.string "hat.$"
+
+Route120_Text_CallieIntro_DE:
+	.string "Wenn du nicht aufpasst, tust du dir\n"
+	.string "weh!$"
+
+Route120_Text_CalliePostBattle_DE:
+	.string "Ob ich meine POKéMON entwickeln soll?\n"
+	.string "So wie sie sind, sind sie aber süß.$"
+
+Route120_Text_ChipDefeat_DE:
+	.string "Was für ein schmählicher Rückschlag…$"
+
+Route120_Text_ChipIntro_DE:
+	.string "Wer bist du denn?\p"
+	.string "Suchst du vielleicht nach uralten\n"
+	.string "Ruinen, die der Legende nach\l"
+	.string "möglicherweise existieren sollen?$"
+
+Route120_Text_ChipPostBattle_DE:
+	.string "Dieser riesige Felsen… Ich möchte\n"
+	.string "glauben, dass er uralte Ruinen birgt.\l"
+	.string "Aber ich sehe keinen Eingang.$"
+
+Route120_Text_ClarissaDefeat_DE:
+	.string "Ein Sonnenschirm schützt nicht vor\n"
+	.string "POKéMON-Attacken…$"
+
+Route120_Text_ClarissaIntro_DE:
+	.string "Warum ich diesen Sonnenschirm trage?\p"
+	.string "Das verrate ich dir, wenn du mich\n"
+	.string "besiegst.$"
+
+Route120_Text_ClarissaPostBattle_DE:
+	.string "Ich glaube, starkes Sonnenlicht ist\n"
+	.string "nicht gut für meine POKéMON. Deshalb\l"
+	.string "schütze ich sie mit dem Schirm.$"
+
+Route120_Text_ColinDefeat_DE:
+	.string "Du bist über mich hinausgeflogen!$"
+
+Route120_Text_ColinIntro_DE:
+	.string "Hast du Attacken, die ein fliegendes\n"
+	.string "POKéMON treffen können?$"
+
+Route120_Text_ColinPostBattle_DE:
+	.string "Die Attacke FLIEGEN ist praktisch,\n"
+	.string "findest du nicht?\p"
+	.string "Während das POKéMON fliegt, können es\n"
+	.string "fast keine Attacken treffen.$"
+
+Route120_Text_JeffreyDefeat_DE:
+	.string "Verloren…$"
+
+Route120_Text_JeffreyIntro_DE:
+	.string "… … … … … … … … … … … … Kämpfen?$"
+
+Route120_Text_JeffreyPostBattle_DE:
+	.string "… … … … … … … … … … … … Ich strenge mich\n"
+	.string "mehr an…$"
+
+Route120_Text_JeffreyPostRematch_DE:
+	.string "… … … … … … … … … … … … Ich strenge mich\n"
+	.string "mehr an… Für meine geliebten\l"
+	.string "KÄFER-POKéMON…$"
+
+Route120_Text_JeffreyRegister_DE:
+	.string "… … … … … … … … … … … … Hast du einen\n"
+	.string "POKéNAV…?$"
+
+Route120_Text_JeffreyRematchDefeat_DE:
+	.string "… … … … … … Wieder verloren…$"
+
+Route120_Text_JeffreyRematchIntro_DE:
+	.string "… … … … … … … … … … … … Noch mal kämpfen?$"
+
+Route120_Text_JennaDefeat_DE:
+	.string "Ich bin total fit, aber…$"
+
+Route120_Text_JennaIntro_DE:
+	.string "Wie fit bist du? Wenn du nicht fit bist,\n"
+	.string "kann es in kritischen Situationen hart\l"
+	.string "werden.$"
+
+Route120_Text_JennaPostBattle_DE:
+	.string "Fitnesstraining gehört zu meiner\n"
+	.string "Routine. Ich laufe immer mit meinen\l"
+	.string "POKéMON.$"
+
+Route120_Text_JenniferDefeat_DE:
+	.string "Du denkst offensichtlich mit.$"
+
+Route120_Text_JenniferIntro_DE:
+	.string "POKéMON haben viele Fähigkeiten. Wenn\n"
+	.string "du ein erstklassiger TRAINER werden\l"
+	.string "willst, lerne sie kennen.$"
+
+Route120_Text_JenniferPostBattle_DE:
+	.string "Die Fähigkeiten der POKéMON verändern\n"
+	.string "den Kampfstil.$"
+
+Route120_Text_KeigoDefeat_DE:
+	.string "Neue Ninja-Techniken zu erschaffen,\n"
+	.string "ist nur ein ferner Traum…$"
+
+Route120_Text_KeigoIntro_DE:
+	.string "Ich übernehme die Bewegungen der\n"
+	.string "POKéMON und erschaffe neue\l"
+	.string "Ninja-Techniken.$"
+
+Route120_Text_KeigoPostBattle_DE:
+	.string "Vielleicht sollte ich bei einem\n"
+	.string "Ninja-Meister in die Lehre gehen.$"
+
+Route120_Text_LeonelDefeat_DE:
+	.string "Ich habe deine Strategie in Aktion\n"
+	.string "gesehen!$"
+
+Route120_Text_LeonelIntro_DE:
+	.string "Die POKéMON in deinem Team… Haben sie\n"
+	.string "verschiedene Typen?$"
+
+Route120_Text_LeonelPostBattle_DE:
+	.string "Ich finde es toll, dass du mit deinen\n"
+	.string "Lieblings-POKéMON so stark kämpfst.$"
+
+Route120_Text_LorenzoDefeat_DE:
+	.string "Mit so starken POKéMON musst du\n"
+	.string "bestimmt nicht gerettet werden!$"
+
+Route120_Text_LorenzoIntro_DE:
+	.string "Ich prüfe deine POKéMON und sehe, ob\n"
+	.string "sie fit für die Wildnis sind.$"
+
+Route120_Text_LorenzoPostBattle_DE:
+	.string "Mit POKéMON zu reisen, wohin das Herz\n"
+	.string "begehrt… Das ist die Freude eines\l"
+	.string "TRAINERS.$"
+
+Route120_Text_RileyDefeat_DE:
+	.string "Verloren! Ich sollte meine Schande\n"
+	.string "tarnen!$"
+
+Route120_Text_RileyIntro_DE:
+	.string "Wir Ninjas verbergen uns unter\n"
+	.string "Tarnumhängen. Du wusstest bestimmt\l"
+	.string "nicht, wo ich war!$"
+
+Route120_Text_RileyPostBattle_DE:
+	.string "Unsere Tarnumhänge sind alle\n"
+	.string "handgemacht.$"
+
+Route120_Text_RobertDefeat_DE:
+	.string "Deine POKéMON waren stärker…$"
+
+Route120_Text_RobertIntro_DE:
+	.string "Mein POKéMON ist stark! Und deins?$"
+
+Route120_Text_RobertPostBattle_DE:
+	.string "Auf ein POKéMON, das stetig wächst,\n"
+	.string "kann man sich verlassen.$"
+
+Route120_Text_RobertPostRematch_DE:
+	.string "Meine POKéMON werden stärker. Ich muss\n"
+	.string "auch stärker werden.$"
+
+Route120_Text_RobertRegister_DE:
+	.string "Auf dich ist Verlass, dass du besser\n"
+	.string "wirst. Ich möchte dich in meinem\l"
+	.string "POKéNAV speichern!$"
+
+Route120_Text_RobertRematchDefeat_DE:
+	.string "Deine POKéMON sind echt stark.$"
+
 Route120_Text_RouteSign121_DE:
 	.string "{RIGHT_ARROW} ROUTE 121\n"
 	.string "{LEFT_ARROW} ROUTE 120$"
@@ -14633,29 +19655,433 @@ Route121_Text_AheadLoomsMtPyre_DE:
 	.string "Ein natürliches Denkmal für die Geister\n"
 	.string "verstorbener POKéMON…$"
 
+Route121_Text_CaleDefeat_DE:
+	.string "Natürlich habe ich verloren! Ich habe ja\n"
+	.string "beide Hände voll!$"
+
+Route121_Text_CaleIntro_DE:
+	.string "Siehst du nicht, dass ich all das Zeug\n"
+	.string "dabeihabe?\p"
+	.string "Und trotzdem bestehst du auf einem\n"
+	.string "Kampf?$"
+
+Route121_Text_CalePostBattle_DE:
+	.string "Ich habe im KAUFHAUS von SEEGRASULB\n"
+	.string "CITY zu viel gekauft.\p"
+	.string "Es ist ein Stück die Straße hinauf. Ich\n"
+	.string "wünschte, ich hätte einen BEUTEL wie\l"
+	.string "deinen.$"
+
+Route121_Text_CristinDefeat_DE:
+	.string "Nein! Du bist furchtbar!$"
+
+Route121_Text_CristinIntro_DE:
+	.string "Ich habe eine Routine. Fünf TRAINER am\n"
+	.string "Tag besiegen. Und rate mal? Du bist\l"
+	.string "Nummer fünf!$"
+
+Route121_Text_CristinPostBattle_DE:
+	.string "Ich hätte nicht gedacht, so leicht zu\n"
+	.string "verlieren… Nächstes Mal gewinne ich!$"
+
+Route121_Text_CristinPostRematch_DE:
+	.string "Ein Gegner, den ich einfach nicht\n"
+	.string "schlagen kann… Schnief… Ich kann nicht\l"
+	.string "glauben, dass das passiert…$"
+
+Route121_Text_CristinRegister_DE:
+	.string "Das war eine totale Demütigung! Ich\n"
+	.string "vergesse dich nicht… Gib mir deinen\l"
+	.string "POKéNAV!$"
+
+Route121_Text_CristinRematchDefeat_DE:
+	.string "Moment! Das ist gemein! Ich verlange\n"
+	.string "einen Rückkampf!$"
+
+Route121_Text_CristinRematchIntro_DE:
+	.string "Ich habe eine neue Routine. Zehn\n"
+	.string "TRAINER am Tag besiegen. Und rate mal?\l"
+	.string "Du bist Nummer zehn!$"
+
+Route121_Text_JessicaDefeat_DE:
+	.string "Oh, was fällt dir ein! Nimm das doch\n"
+	.string "nicht so ernst!$"
+
+Route121_Text_JessicaIntro_DE:
+	.string "Halt! Sieh dir meine kostbaren POKéMON\n"
+	.string "gut an!$"
+
+Route121_Text_JessicaPostBattle_DE:
+	.string "Vielleicht fange ich in der SAFARI-ZONE\n"
+	.string "mehr POKéMON.$"
+
+Route121_Text_JessicaRegister_DE:
+	.string "Diesmal habe ich dich geschont!\n"
+	.string "Nächstes Mal nicht!$"
+
+Route121_Text_JessicaRematchDefeat_DE:
+	.string "Oh, was fällt dir ein! Du schonst mich\n"
+	.string "immer noch nicht!$"
+
+Route121_Text_JessicaRematchIntro_DE:
+	.string "Meine kostbaren POKéMON sind\n"
+	.string "gewachsen! Sieh sie dir gut an!$"
+
+Route121_Text_JoyDefeat_DE:
+	.string "JOY: Bitte verzeih mir, KATE!$"
+
+Route121_Text_JoyIntro_DE:
+	.string "JOY: Zusammen kennen wir keine Angst!\n"
+	.string "Wir zeigen dir, wie stark wir sind!$"
+
+Route121_Text_JoyNotEnoughMons_DE:
+	.string "JOY: Du brauchst mindestens zwei\n"
+	.string "POKéMON, wenn du uns herausfordern\l"
+	.string "willst!$"
+
+Route121_Text_JoyPostBattle_DE:
+	.string "JOY: Ehehe, ich muss wieder mit KATE,\n"
+	.string "meiner älteren Mitschülerin, trainieren.$"
+
+Route121_Text_KateDefeat_DE:
+	.string "KATE: Ich habe es vor meiner jüngeren\n"
+	.string "Mitschülerin vermasselt…$"
+
+Route121_Text_KateIntro_DE:
+	.string "KATE: Zusammen kennen wir keine Angst!\n"
+	.string "Wir zeigen dir, wie stark wir sind!$"
+
+Route121_Text_KateNotEnoughMons_DE:
+	.string "KATE: Wenn du nur ein POKéMON hast,\n"
+	.string "können wir nicht gegen dich kämpfen.\p"
+	.string "Das wäre ja gemein.$"
+
+Route121_Text_KatePostBattle_DE:
+	.string "KATE: Wenn sich jemand auf mich\n"
+	.string "verlässt, will ich vor ihm unbedingt cool\l"
+	.string "aussehen…$"
+
+Route121_Text_MarcelDefeat_DE:
+	.string "Oh, was ist denn hier passiert?$"
+
+Route121_Text_MarcelIntro_DE:
+	.string "Meine POKéMON haben noch nie eine\n"
+	.string "Niederlage erlebt! Nach dem nächsten\l"
+	.string "Sieg melde ich sie bei WETTBEWERBEN an.$"
+
+Route121_Text_MarcelPostBattle_DE:
+	.string "Vielleicht muss ich meine Truppe noch\n"
+	.string "etwas trainieren, bevor ich sie bei\l"
+	.string "einem WETTBEWERB anmelde.$"
+
 Route121_Text_MtPyrePierSign_DE:
 	.string "PYROBERG-ANLEGESTELLE\p"
 	.string "…Das Schild ist alt und verwittert. Die\n"
 	.string "Worte sind kaum lesbar…$"
 
+Route121_Text_MylesDefeat_DE:
+	.string "Supergenial!$"
+
+Route121_Text_MylesIntro_DE:
+	.string "Nichts liebe ich mehr, als mir die\n"
+	.string "POKéMON anderer Leute anzusehen!$"
+
+Route121_Text_MylesPostBattle_DE:
+	.string "Sie sind toll, deine POKéMON! Wie ziehst\n"
+	.string "du sie auf?$"
+
 Route121_Text_OkayMoveOutToMtPyre_DE:
 	.string "Okay! Wir rücken zum PYROBERG aus!$"
+
+Route121_Text_PatDefeat_DE:
+	.string "Wow! Spektakulär!$"
+
+Route121_Text_PatIntro_DE:
+	.string "Alle sollen die POKéMON sehen, die ich\n"
+	.string "aufgezogen habe!$"
+
+Route121_Text_PatPostBattle_DE:
+	.string "Ich ziehe jedes POKéMON mit derselben\n"
+	.string "Liebe und Sorgfalt auf, ich habe keine\l"
+	.string "Lieblinge.$"
 
 Route121_Text_SafariZoneSign_DE:
 	.string "“Voller seltener POKéMON!”\n"
 	.string "SAFARI-ZONE$"
 
+Route121_Text_TammyDefeat_DE:
+	.string "Ich habe verloren…$"
+
+Route121_Text_TammyIntro_DE:
+	.string "Es gibt Kräfte auf der Welt, die wir\n"
+	.string "nicht verstehen…$"
+
+Route121_Text_TammyPostBattle_DE:
+	.string "Der PYROBERG… Dort wirkt eine\n"
+	.string "geheimnisvolle Kraft…$"
+
+Route121_Text_VanessaDefeat_DE:
+	.string "So habe ich das nicht gemeint!$"
+
+Route121_Text_VanessaIntro_DE:
+	.string "Spielst du mit meinen entzückend\n"
+	.string "hübschen POKéMON?$"
+
+Route121_Text_VanessaPostBattle_DE:
+	.string "Ich gehe zu einem WETTBEWERB in\n"
+	.string "SEEGRASULB CITY.\p"
+	.string "Meine POKéMON sollten die\n"
+	.string "Meisterklasse problemlos gewinnen.$"
+
+Route121_Text_WalterDefeat_DE:
+	.string "Ah, gut gespielt.$"
+
+Route121_Text_WalterIntro_DE:
+	.string "Mit meinen POKéMON bin ich in alle vier\n"
+	.string "Ecken der Welt gereist.\p"
+	.string "Man könnte sagen, ich habe ein gewisses\n"
+	.string "Vertrauen in meine Fähigkeiten.$"
+
+Route121_Text_WalterPostBattle_DE:
+	.string "Ich würde gern noch einmal mit meinen\n"
+	.string "POKéMON die Welt umrunden.$"
+
+Route121_Text_WalterPostRematch_DE:
+	.string "Deine POKéMON und du…\p"
+	.string "Ihr gemeinsames Können würde sogar in\n"
+	.string "Übersee als stark gelten.$"
+
+Route121_Text_WalterRegister_DE:
+	.string "Dein POKéMON-Können ist\n"
+	.string "bemerkenswert. Erlaube mir, dich als\l"
+	.string "Andenken zu speichern.$"
+
+Route123_Text_AlbertoDefeat_DE:
+	.string "Selbst besiegt sind VOGEL-POKéMON\n"
+	.string "cool!$"
+
+Route123_Text_AlbertoIntro_DE:
+	.string "Ich muss dir sagen, VOGEL-POKéMON sind\n"
+	.string "meine Besessenheit!\p"
+	.string "Vögel sind cool! Sie sind die Besten!$"
+
+Route123_Text_AlbertoPostBattle_DE:
+	.string "Ich sammle die Federn, die\n"
+	.string "VOGEL-POKéMON im Kampf verlieren.\p"
+	.string "Ich mache mir einen Hut aus\n"
+	.string "VOGEL-POKéMON-Federn.$"
+
 Route123_Text_BerryMastersHouse_DE:
 	.string "HAUS DES BEERENMEISTERS$"
+
+Route123_Text_BraxtonDefeat_DE:
+	.string "Oh, du verdienst sie, ganz klar!$"
+
+Route123_Text_BraxtonIntro_DE:
+	.string "Du scheinst eine große Sammlung von\n"
+	.string "ORDEN zu haben.\p"
+	.string "Mal sehen, ob du diese ORDEN wirklich\n"
+	.string "verdienst!$"
+
+Route123_Text_BraxtonPostBattle_DE:
+	.string "In diesem Kampf hast du deinen ORDEN\n"
+	.string "Ehre gemacht!$"
+
+Route123_Text_CameronDefeat_DE:
+	.string "Ich bin traurig…$"
+
+Route123_Text_CameronIntro_DE:
+	.string "Bei Psychokräften geht es um\n"
+	.string "Willenskraft.\p"
+	.string "Ich habe mir fest vorgenommen, gegen\n"
+	.string "niemanden zu verlieren. Das macht mich\l"
+	.string "stark!$"
+
+Route123_Text_CameronPostBattle_DE:
+	.string "Bei Psychokräften geht es um\n"
+	.string "Willenskraft. Ich dachte, ich würde\l"
+	.string "nicht gegen dich verlieren…$"
+
+Route123_Text_CameronPostRematch_DE:
+	.string "Ich sollte am PYROBERG trainieren… So\n"
+	.string "schlage ich dich nie…$"
+
+Route123_Text_CameronRegister_DE:
+	.string "Ich spüre es! Wir werden wieder\n"
+	.string "kämpfen! Ob ich gewinne, weiß ich aber\l"
+	.string "nicht…\p"
+	.string "Zeig mal deinen POKéNAV.$"
+
+Route123_Text_CameronRematchIntro_DE:
+	.string "Ich habe mich überzeugt, dass ich nicht\n"
+	.string "mehr verliere. Das macht mich stark!$"
 
 Route123_Text_CheckTreesWithMyGrassMon_DE:
 	.string "Ich untersuche Bäume mit meinen\n"
 	.string "PFLANZEN-POKéMON. Ich bin so was wie\l"
 	.string "ein Baumdoktor.$"
 
+Route123_Text_DavisDefeat_DE:
+	.string "Waaaah! Du Fiesling!$"
+
+Route123_Text_DavisIntro_DE:
+	.string "Das ist mein tolles KÄFER-POKéMON! Mein\n"
+	.string "großer Bruder hat es mir besorgt.$"
+
+Route123_Text_DavisPostBattle_DE:
+	.string "Sag meinem Bruder nicht, dass ich\n"
+	.string "verloren habe. Das musst du geheim\l"
+	.string "halten!$"
+
+Route123_Text_EdDefeat_DE:
+	.string "Irgendwie mag ich deine POKéMON.$"
+
+Route123_Text_EdIntro_DE:
+	.string "Wenn keine TRAINER da sind, lasse ich\n"
+	.string "meine POKéMON gegeneinander kämpfen.\l"
+	.string "Ich sehe ihnen zu.$"
+
+Route123_Text_EdPostBattle_DE:
+	.string "Hehe, ich klaue deine Kampfideen! Ich\n"
+	.string "glaube, damit werde ich besser.$"
+
+Route123_Text_FernandoDefeat_DE:
+	.string "Hey, Moment! Ich war noch beim Intro!$"
+
+Route123_Text_FernandoIntro_DE:
+	.string "Ich knipse dir das Licht aus, während\n"
+	.string "ich diesen Song durchrocke!$"
+
+Route123_Text_FernandoPostBattle_DE:
+	.string "Du bist felsenfest. Ich würde gern\n"
+	.string "einen Song über dich schreiben.$"
+
+Route123_Text_FernandoPostRematch_DE:
+	.string "Ich dachte, mein Song fesselt dich so,\n"
+	.string "dass du verlierst.$"
+
+Route123_Text_FernandoRegister_DE:
+	.string "Nächstes Mal hörst du dir den ganzen\n"
+	.string "Song an, ja?$"
+
+Route123_Text_FernandoRematchDefeat_DE:
+	.string "Hey, Moment! Ich bin noch nicht mal beim\n"
+	.string "Refrain!$"
+
+Route123_Text_FernandoRematchIntro_DE:
+	.string "Heute ist der Tag, an dem ich es\n"
+	.string "schaffe! Ich knipse dir das Licht aus,\l"
+	.string "bevor mein Song zu Ende ist!$"
+
+Route123_Text_FrederickDefeat_DE:
+	.string "Ah, ein mächtig fähiges Kind! Lass mich\n"
+	.string "etwas zu deinem Taschengeld\l"
+	.string "beisteuern.$"
+
+Route123_Text_FrederickIntro_DE:
+	.string "Hallo, Kind! Hast du etwas Zeit?$"
+
+Route123_Text_FrederickPostBattle_DE:
+	.string "Zu deinem Taschengeld beisteuern? War\n"
+	.string "das Preisgeld nicht genug?$"
+
+Route123_Text_JackiDefeat_DE:
+	.string "Überwältigt!$"
+
+Route123_Text_JackiIntro_DE:
+	.string "Freu dich nicht zu sehr, wenn deine\n"
+	.string "POKéMON Psychokräfte entwickeln.\p"
+	.string "Du musst diese Kräfte verfeinern, damit\n"
+	.string "sie wirklich nützlich sind.$"
+
+Route123_Text_JackiPostBattle_DE:
+	.string "Wir alle haben Psychokräfte. Wir haben\n"
+	.string "nur vergessen, wie man sie benutzt.$"
+
+Route123_Text_JackiPostRematch_DE:
+	.string "Deine Kraft mit POKéMON… Das könnte\n"
+	.string "auch eine Psychokraft sein.$"
+
+Route123_Text_JackiRegister_DE:
+	.string "Ich würde gern wieder gegen dich\n"
+	.string "antreten. Ist das okay?$"
+
+Route123_Text_JackiRematchDefeat_DE:
+	.string "Erstaunlich!$"
+
+Route123_Text_JackiRematchIntro_DE:
+	.string "Hast du die Psychokräfte in dir\n"
+	.string "erweckt?$"
+
+Route123_Text_JazmynDefeat_DE:
+	.string "Da geht mein Selbstvertrauen dahin…$"
+
+Route123_Text_JazmynIntro_DE:
+	.string "Mein Selbstvertrauen steigt, wenn ich\n"
+	.string "jemanden besiege, der offensichtlich\l"
+	.string "stark ist!$"
+
+Route123_Text_JazmynPostBattle_DE:
+	.string "Man sagt, man soll niemanden nach\n"
+	.string "seinem Aussehen beurteilen.\p"
+	.string "Aber oft lügt das Aussehen nicht…$"
+
+Route123_Text_JonasDefeat_DE:
+	.string "Wenn du nicht verlierst, wie soll ich\n"
+	.string "dann Spaß am Ninja-Spielen haben?$"
+
+Route123_Text_JonasIntro_DE:
+	.string "Ich lag im Hinterhalt, und ein TRAINER\n"
+	.string "ist in meine Falle getappt!$"
+
+Route123_Text_JonasPostBattle_DE:
+	.string "Nächstes Mal lauere ich einem\n"
+	.string "schwächer aussehenden TRAINER auf.$"
+
+Route123_Text_KayleyDefeat_DE:
+	.string "Du bist etwa fünfmal besser als ich!$"
+
+Route123_Text_KayleyIntro_DE:
+	.string "Ich habe gerade diesen Sonnenschirm\n"
+	.string "gekauft. Meine Niedlichkeit steigt\l"
+	.string "bestimmt um ein Drittel!$"
+
+Route123_Text_KayleyPostBattle_DE:
+	.string "Accessoires geschickt einzusetzen, ist\n"
+	.string "das Geheimnis modischer Ausstrahlung.$"
+
+Route123_Text_KindraDefeat_DE:
+	.string "Voller Lebenskraft…$"
+
+Route123_Text_KindraIntro_DE:
+	.string "Der PYROBERG… Wo die Seelen der\n"
+	.string "POKéMON schlafen… Werden auch deine\l"
+	.string "POKéMON schlafen?$"
+
+Route123_Text_KindraPostBattle_DE:
+	.string "Der PYROBERG… Wo die Seelen der\n"
+	.string "POKéMON schlafen…\p"
+	.string "Er muss voller Kraft sein, die Seelen\n"
+	.string "beruhigt…$"
+
 Route123_Text_LoveGrassMonsHaveAny_DE:
 	.string "Ich liebe PFLANZEN-POKéMON!\p"
 	.string "Hast du PFLANZEN-POKéMON?$"
+
+Route123_Text_MiuDefeat_DE:
+	.string "MIU: Oh-oh, wir haben verloren.$"
+
+Route123_Text_MiuIntro_DE:
+	.string "MIU: Hallo, TRAINER. Hoffentlich weinen\n"
+	.string "deine POKéMON nicht, wenn sie verlieren.$"
+
+Route123_Text_MiuNotEnoughMons_DE:
+	.string "MIU: Ohne zwei POKéMON macht der Kampf\n"
+	.string "keinen Spaß.$"
+
+Route123_Text_MiuPostBattle_DE:
+	.string "MIU: TRAINER, deine POKéMON sind stark,\n"
+	.string "weil ihr Freunde seid.$"
 
 Route123_Text_RouteSign_DE:
 	.string "{RIGHT_ARROW} ROUTE 123\n"
@@ -14665,12 +20091,50 @@ Route123_Text_RouteSignMtPyre_DE:
 	.string "{UP_ARROW} PYROBERG\n"
 	.string "“Für Zartbesaitete verboten.”$"
 
+Route123_Text_VioletDefeat_DE:
+	.string "Oh… Ich rieche den bitteren Duft des\n"
+	.string "Elends…$"
+
+Route123_Text_VioletIntro_DE:
+	.string "Man sagt, gute Zeiten sind von guten\n"
+	.string "Düften erfüllt.$"
+
+Route123_Text_VioletPostBattle_DE:
+	.string "Der Garten des BEERENMEISTERS ist von\n"
+	.string "belebenden Düften erfüllt.$"
+
+Route123_Text_WendyDefeat_DE:
+	.string "Mit Bravour bestanden!$"
+
+Route123_Text_WendyIntro_DE:
+	.string "Willst du wissen, wie stark du bist? Ich\n"
+	.string "bin der Test!$"
+
+Route123_Text_WendyPostBattle_DE:
+	.string "Sogar mich zu übertreffen… Deine\n"
+	.string "Stärke ist großartig!$"
+
 Route123_Text_YouLikeGrassMonsTooHaveThis_DE:
 	.string "Oh?\p"
 	.string "Du magst auch PFLANZEN-POKéMON, oder?\p"
 	.string "Ich bin so glücklich, das kannst du\n"
 	.string "haben! Als Zeichen unserer\l"
 	.string "Freundschaft.$"
+
+Route123_Text_YukiDefeat_DE:
+	.string "YUKI: Oh-oh, wir haben verloren.$"
+
+Route123_Text_YukiIntro_DE:
+	.string "YUKI: Okay! Wir besiegen die POKéMON\n"
+	.string "des TRAINERS!$"
+
+Route123_Text_YukiNotEnoughMons_DE:
+	.string "YUKI: Ohne zwei POKéMON macht der\n"
+	.string "Kampf keinen Spaß.$"
+
+Route123_Text_YukiPostBattle_DE:
+	.string "YUKI: Warum bist du so stark? Wir haben\n"
+	.string "noch nie verloren.$"
 
 Route124_DivingTreasureHuntersHouse_Text_BagFull_DE:
 	.string "Hoppla, dein BEUTEL ist voll. Wirf ein\n"
@@ -14725,8 +20189,573 @@ Route124_DivingTreasureHuntersHouse_Text_YoullTradeShardForStone_DE:
 	.string "Du tauschst also dein {STR_VAR_1}\n"
 	.string "gegen meinen {STR_VAR_2}?$"
 
+Route124_Text_ChadDefeat_DE:
+	.string "Blubb, blubb, blubb… Ich sinke…$"
+
+Route124_Text_ChadIntro_DE:
+	.string "Fufufufu… Ich tauche tief unter\n"
+	.string "Wasser, um im Verborgenen zu bleiben. In\l"
+	.string "der Tiefe bin ich unschlagbar!$"
+
+Route124_Text_ChadPostBattle_DE:
+	.string "Ich weiß aus sicherer Quelle, dass es\n"
+	.string "hier eine TAUCH-Stelle gibt.\p"
+	.string "Da will ich gleich wieder abtauchen…$"
+
+Route124_Text_DeclanDefeat_DE:
+	.string "Ich bin ganz trübsinnig. Blau wie der\n"
+	.string "Himmel…$"
+
+Route124_Text_DeclanIntro_DE:
+	.string "Da schwimme ich mutterseelenallein in\n"
+	.string "diesem weiten, schönen Meer.\p"
+	.string "Es gibt kein anderes Wort dafür. Das ist\n"
+	.string "erbärmlich!$"
+
+Route124_Text_DeclanPostBattle_DE:
+	.string "Ich sollte ein paar SCHWIMMERINNEN\n"
+	.string "ansprechen und sie zu einer langen\l"
+	.string "Schwimmrunde einladen.$"
+
+Route124_Text_GraceDefeat_DE:
+	.string "Ich hatte keine Ahnung, dass du so\n"
+	.string "stark bist!$"
+
+Route124_Text_GraceIntro_DE:
+	.string "Das Schwimmen wird mir langweilig… Wie\n"
+	.string "wär’s mit einem Kampf?$"
+
+Route124_Text_GracePostBattle_DE:
+	.string "Die ganze Mühe, die du investiert hast,\n"
+	.string "hat dich wohl so stark gemacht.$"
+
 Route124_Text_HuntersHouse_DE:
 	.string "HAUS DES SCHATZJÄGERS$"
+
+Route124_Text_IsabellaDefeat_DE:
+	.string "Ich habe nur Schweiß in den Augen! Ich\n"
+	.string "weine nicht!$"
+
+Route124_Text_IsabellaIntro_DE:
+	.string "Gegen so einen Surfer-TRAINER verliere\n"
+	.string "ich nicht.$"
+
+Route124_Text_IsabellaPostBattle_DE:
+	.string "Hier in der Gegend findet man hübsche,\n"
+	.string "bunte Bruchstücke von irgendwelchen\l"
+	.string "Dingen.$"
+
+Route124_Text_JennyDefeat_DE:
+	.string "Ach, Mist. Ich habe verloren.$"
+
+Route124_Text_JennyIntro_DE:
+	.string "Wenn man einfach so im Meer treibt,\n"
+	.string "kommen POKéMON zum Spielen vorbei.$"
+
+Route124_Text_JennyPostBattle_DE:
+	.string "Beim Schwimmen ist mir aufgefallen,\n"
+	.string "dass manche POKéMON angreifen und\l"
+	.string "andere nur zusehen.\p"
+	.string "POKéMON haben wohl ihren eigenen\n"
+	.string "Charakter.$"
+
+Route124_Text_JennyPostRematch_DE:
+	.string "Das hat nichts damit zu tun, aber\n"
+	.string "vielleicht besuche ich mal das\l"
+	.string "TRICKHAUS.$"
+
+Route124_Text_JennyRegister_DE:
+	.string "Es ist nur eine Laune, aber vielleicht\n"
+	.string "lasse ich mich in deinem POKéNAV\l"
+	.string "speichern.$"
+
+Route124_Text_JennyRematchDefeat_DE:
+	.string "Seltsam… Schon wieder verloren…$"
+
+Route124_Text_JennyRematchIntro_DE:
+	.string "Wenn man einfach so im Meer treibt, wird\n"
+	.string "man von TRAINERN herausgefordert!$"
+
+Route124_Text_LilaDefeat_DE:
+	.string "LILA: ROY! Deinetwegen haben wir\n"
+	.string "verloren! Dafür kriegst du später was\l"
+	.string "zu hören!$"
+
+Route124_Text_LilaIntro_DE:
+	.string "LILA: Seufz…\p"
+	.string "Da bin ich am Meer, und wer ist bei mir?\n"
+	.string "Mein kleiner Bruder!\p"
+	.string "Lass uns kämpfen, damit ich nicht daran\n"
+	.string "denken muss!$"
+
+Route124_Text_LilaNotEnoughMons_DE:
+	.string "LILA: Du willst gegen uns kämpfen?\n"
+	.string "Nicht ohne zwei POKéMON.$"
+
+Route124_Text_LilaPostBattle_DE:
+	.string "LILA: Seufz…\p"
+	.string "Wenn neben mir doch nur nicht mein\n"
+	.string "kleiner Bruder wäre, sondern ein netter\l"
+	.string "Freund…$"
+
+Route124_Text_LilaPostRematch_DE:
+	.string "LILA: Seufz…\p"
+	.string "Mit einem netten Freund würden wir mit\n"
+	.string "tollen Kombinationen jeden schlagen…$"
+
+Route124_Text_LilaRematchDefeat_DE:
+	.string "LILA: ROY! Deinetwegen haben wir wieder\n"
+	.string "verloren!\p"
+	.string "Nachher gibt es eine Trainingsstunde!$"
+
+Route124_Text_LilaRematchIntro_DE:
+	.string "LILA: Seufz…\p"
+	.string "Da bin ich am Meer, und wer ist bei mir?\n"
+	.string "Mein kleiner Bruder!\p"
+	.string "Oh, hallo, lange nicht gesehen. Lass uns\n"
+	.string "kämpfen, damit ich nicht grübeln muss!$"
+
+Route124_Text_LilaRoyRegister_DE:
+	.string "ROY: Kämpfst du noch mal gegen uns?\n"
+	.string "Aber sei nächstes Mal nachsichtig,\l"
+	.string "okay?$"
+
+Route124_Text_RolandDefeat_DE:
+	.string "Oh! Ich kann nicht…$"
+
+Route124_Text_RolandIntro_DE:
+	.string "Hm! Du reitest auf einem POKéMON, statt\n"
+	.string "selbst zu schwimmen…\p"
+	.string "Ich bin neidisch!$"
+
+Route124_Text_RolandPostBattle_DE:
+	.string "Mir wird kalt… Ich war zu lange im\n"
+	.string "Wasser…\p"
+	.string "Ich wünschte, ich könnte wie du auf\n"
+	.string "einem POKéMON reiten…$"
+
+Route124_Text_RoyDefeat_DE:
+	.string "ROY: Oh-oh… Meine große Schwester wird\n"
+	.string "mich zusammenstauchen…$"
+
+Route124_Text_RoyIntro_DE:
+	.string "ROY: Meine große Schwester ist stark\n"
+	.string "bei POKéMON!\p"
+	.string "Wein nicht, wenn du verlierst!$"
+
+Route124_Text_RoyNotEnoughMons_DE:
+	.string "ROY: Wolltest du gegen uns kämpfen?\n"
+	.string "Dann bring zwei POKéMON mit.$"
+
+Route124_Text_RoyPostBattle_DE:
+	.string "ROY: Meine große Schwester ist richtig\n"
+	.string "gruselig, wenn sie wütend wird.\p"
+	.string "Deshalb hat sie auch keinen Freund.$"
+
+Route124_Text_RoyPostRematch_DE:
+	.string "ROY: Meine große Schwester ist richtig\n"
+	.string "gruselig, wenn sie wütend wird.\p"
+	.string "Nachher lässt sie mich bestimmt richtig\n"
+	.string "hart mit POKéMON trainieren…$"
+
+Route124_Text_RoyRematchDefeat_DE:
+	.string "ROY: Oh-oh… Meine große Schwester wird\n"
+	.string "mich wieder zusammenstauchen.$"
+
+Route124_Text_RoyRematchIntro_DE:
+	.string "ROY: Wenn wir verlieren, gibt’s Ärger.\n"
+	.string "Ich gebe alles!$"
+
+Route124_Text_SpencerDefeat_DE:
+	.string "Im Kampf habe ich die Orientierung\n"
+	.string "verloren!$"
+
+Route124_Text_SpencerIntro_DE:
+	.string "Hey, hast du dich auf dem Meer verirrt?\p"
+	.string "Wenn du meine POKéMON besiegst, kann\n"
+	.string "ich dein Lotse sein.$"
+
+Route124_Text_SpencerPostBattle_DE:
+	.string "Viele Leute verlieren auf dem Meer die\n"
+	.string "Orientierung.\p"
+	.string "Wenn du auch so bist, sieh auf der KARTE\n"
+	.string "im POKéNAV nach.$"
+
+Route125_Text_AuronDefeat_DE:
+	.string "Oh, du hast keinen Müll ins Meer\n"
+	.string "geworfen.$"
+
+Route125_Text_AuronIntro_DE:
+	.string "Hey! Hast du Müll ins Meer geworfen?$"
+
+Route125_Text_AuronPostBattle_DE:
+	.string "Vorhin habe ich eine hässliche Flasche\n"
+	.string "in den Wellen treiben sehen.\p"
+	.string "Es macht mich wütend, dass jemand das\n"
+	.string "Meer verschmutzt!$"
+
+Route125_Text_ErnestDefeat_DE:
+	.string "Gwrroooar! Ich konnte nicht gewinnen!$"
+
+Route125_Text_ErnestIntro_DE:
+	.string "Ahoi! Ich bin ein kräftiger, harter\n"
+	.string "SEEMANN! Ich habe den Meeren der Welt\l"
+	.string "getrotzt!$"
+
+Route125_Text_ErnestPostBattle_DE:
+	.string "In der KÜSTENHÖHLE gibt es Ebbe und\n"
+	.string "Flut.\p"
+	.string "Übrigens dauert es etwa sechs Stunden\n"
+	.string "von Flut bis Ebbe. Wusstest du das?$"
+
+Route125_Text_ErnestRegister_DE:
+	.string "Speicher mich in deinem POKéNAV, dann\n"
+	.string "verrate ich dir etwas Gutes.$"
+
+Route125_Text_ErnestRematchDefeat_DE:
+	.string "Ich konnte nicht gewinnen! Einfach\n"
+	.string "nicht gewinnen!$"
+
+Route125_Text_ErnestRematchIntro_DE:
+	.string "Es ist höchste Zeit für meine Revanche!\n"
+	.string "Los, wir kämpfen!$"
+
+Route125_Text_ErnestRematchPostBattle_DE:
+	.string "Die KÜSTENHÖHLE…\p"
+	.string "Je nach Ebbe und Flut kommt man an\n"
+	.string "manche Stellen hin und an andere nicht.\p"
+	.string "Übrigens dauert es etwa sechs Stunden\n"
+	.string "von Flut bis Ebbe. Vergiss das nicht!$"
+
+Route125_Text_IrisDefeat_DE:
+	.string "IRIS: Oh, das war schon ziemlich knapp.$"
+
+Route125_Text_IrisIntro_DE:
+	.string "IRIS: KIM, sagst du mir, was wir hier\n"
+	.string "draußen suchen?$"
+
+Route125_Text_IrisNotEnoughMons_DE:
+	.string "IRIS: Oh, so etwas wie einen Kampf zwei\n"
+	.string "gegen eins könnten wir niemals machen.$"
+
+Route125_Text_IrisPostBattle_DE:
+	.string "IRIS: KIM, gehen wir wirklich in die\n"
+	.string "KÜSTENHÖHLE? Da werden wir ganz nass.$"
+
+Route125_Text_KimDefeat_DE:
+	.string "KIM: Ich dachte, wir gewinnen.$"
+
+Route125_Text_KimIntro_DE:
+	.string "KIM: In der KÜSTENHÖHLE lebt ein\n"
+	.string "komischer alter Mann. Hat mir jemand\l"
+	.string "erzählt. Gehst du auch zu ihm?$"
+
+Route125_Text_KimNotEnoughMons_DE:
+	.string "KIM: Nein, nein, nein! Du brauchst zwei\n"
+	.string "POKéMON, sonst geht das gar nicht!$"
+
+Route125_Text_KimPostBattle_DE:
+	.string "KIM: In der KÜSTENHÖHLE lebt doch ein\n"
+	.string "komischer alter Mann, oder?\p"
+	.string "Lass uns zu ihm gehen, IRIS!$"
+
+Route125_Text_NolenDefeat_DE:
+	.string "Ich gebe auf!$"
+
+Route125_Text_NolenIntro_DE:
+	.string "Ich habe dich kommen hören, also habe\n"
+	.string "ich auf dich gewartet!$"
+
+Route125_Text_NolenPostBattle_DE:
+	.string "Im Wasser breitet sich Schall schneller\n"
+	.string "aus als in der Luft.$"
+
+Route125_Text_PresleyDefeat_DE:
+	.string "Okay. Ich verrate dir, warum ich hier\n"
+	.string "bin.$"
+
+Route125_Text_PresleyIntro_DE:
+	.string "Warum kommt ein VOGELFREUND wie ich\n"
+	.string "wohl aufs Meer hinaus?$"
+
+Route125_Text_PresleyPostBattle_DE:
+	.string "Ich habe eine Flaschenpost ins Meer\n"
+	.string "geworfen.\p"
+	.string "Bestimmt findet sie eine SCHWIMMERIN!$"
+
+Route125_Text_SharonIntro_DE:
+	.string "Wie wär’s, wenn du es mit den\n"
+	.string "WASSER-POKéMON aufnimmst, die ich\l"
+	.string "aufgezogen habe?$"
+
+Route125_Text_SharonPostBattle_DE:
+	.string "Deine Kraft… Du bist echt. Ich bin\n"
+	.string "erstaunt!$"
+
+Route125_Text_StanDefeat_DE:
+	.string "Ich bin ins Schwimmen geraten…$"
+
+Route125_Text_StanIntro_DE:
+	.string "Hey, du! Sieh dir mein süßes POKéMON an!$"
+
+Route125_Text_StanPostBattle_DE:
+	.string "Der Charme von SEEMON hat mich\n"
+	.string "umgehauen, deshalb habe ich auch mit\l"
+	.string "dem Schwimmen angefangen.$"
+
+Route125_Text_TanyaDefeat_DE:
+	.string "Du bist zu viel für mich!$"
+
+Route125_Text_TanyaIntro_DE:
+	.string "Ich bin das Schwimmen leid. Hast du Lust\n"
+	.string "auf einen Kampf?$"
+
+Route125_Text_TanyaPostBattle_DE:
+	.string "Puh… Wo geht es nach MOOSBACH CITY?$"
+
+Route126_Text_BarryDefeat_DE:
+	.string "Ich gebe es zu! Du gewinnst!$"
+
+Route126_Text_BarryIntro_DE:
+	.string "Schwimmen trainiert den ganzen Körper!\n"
+	.string "Du wirst fit!$"
+
+Route126_Text_BarryPostBattle_DE:
+	.string "Dank meiner täglichen Schwimmrunden…\n"
+	.string "Sieh her! Bewundere diesen Körperbau!$"
+
+Route126_Text_BrendaDefeat_DE:
+	.string "Oh, neeeein!$"
+
+Route126_Text_BrendaIntro_DE:
+	.string "Hallo, Kleines! Willst du gegen mich\n"
+	.string "kämpfen?$"
+
+Route126_Text_BrendaPostBattle_DE:
+	.string "Ich liebe es, so mit POKéMON im Meer\n"
+	.string "herumzutollen!$"
+
+Route126_Text_DeanDefeat_DE:
+	.string "Ich bin erledigt?$"
+
+Route126_Text_DeanIntro_DE:
+	.string "Dieser hoch aufragende weiße Felsberg\n"
+	.string "ist XENEROVILLE.$"
+
+Route126_Text_DeanPostBattle_DE:
+	.string "Ich finde den Eingang nach\n"
+	.string "XENEROVILLE nicht. Wo der wohl ist?$"
+
+Route126_Text_IsobelDefeat_DE:
+	.string "Ack! Na warte… Blubb!$"
+
+Route126_Text_IsobelIntro_DE:
+	.string "Ist es nicht furchtbar, wenn einem\n"
+	.string "Meerwasser in die Nase kommt?$"
+
+Route126_Text_IsobelPostBattle_DE:
+	.string "Uuh, ich habe mich verschluckt! Bitter!\n"
+	.string "Salzig!!$"
+
+Route126_Text_LeonardoDefeat_DE:
+	.string "Mensch, Übermut hat mir gar nichts\n"
+	.string "gebracht.$"
+
+Route126_Text_LeonardoIntro_DE:
+	.string "Letztes Jahr konnte ich nicht mal\n"
+	.string "schwimmen, aber jetzt bin ich ein\l"
+	.string "ordentlicher SCHWIMMER.\p"
+	.string "Ich glaube, jetzt kann ich alles.$"
+
+Route126_Text_LeonardoPostBattle_DE:
+	.string "Wenn man etwas übt, wird man darin\n"
+	.string "besser.\p"
+	.string "Du bist jung, hab keine Angst, alles\n"
+	.string "Mögliche auszuprobieren!$"
+
+Route126_Text_NikkiDefeat_DE:
+	.string "Meine Fantasie ist wie eine Blase\n"
+	.string "geplatzt! Blubb, blubb, blubb…$"
+
+Route126_Text_NikkiIntro_DE:
+	.string "Ufufufufu! Ich bin eine Meerjungfrau!$"
+
+Route126_Text_NikkiPostBattle_DE:
+	.string "Du hast mich verdroschen… Ich will in\n"
+	.string "einer Welle der Verzweiflung\l"
+	.string "verschwinden…$"
+
+Route126_Text_PabloDefeat_DE:
+	.string "Hoppla! Zu stark! Nicht schlecht! Gar\n"
+	.string "nicht schlecht!$"
+
+Route126_Text_PabloIntro_DE:
+	.string "Sieh dir diesen gemeißelten Körper an!\n"
+	.string "Ich bin definierter als ein\l"
+	.string "SCHWARZGURT!$"
+
+Route126_Text_PabloPostBattle_DE:
+	.string "Die Niederlage gegen dich hat meine\n"
+	.string "Sinne geschärft! Ich trainiere mich und\l"
+	.string "meine POKéMON härter!$"
+
+Route126_Text_PabloPostRematch_DE:
+	.string "Ich trainiere noch härter! Du bist ein\n"
+	.string "toller Motivator! Du musst\l"
+	.string "wiederkommen!$"
+
+Route126_Text_PabloRegister_DE:
+	.string "Jep, du bist gar nicht schlecht! Ich\n"
+	.string "würde dich gern besser kennenlernen!$"
+
+Route126_Text_PabloRematchDefeat_DE:
+	.string "Hoppla! Wirklich zu stark! Nicht\n"
+	.string "schlecht! Gar nicht schlecht!$"
+
+Route126_Text_PabloRematchIntro_DE:
+	.string "Sieh dir diesen schönen Körper an! Ich\n"
+	.string "bin wohlgeformter als ein SCHWIMMER!$"
+
+Route126_Text_SiennaDefeat_DE:
+	.string "Du hattest mehr Herz!$"
+
+Route126_Text_SiennaIntro_DE:
+	.string "Ich stecke mein ganzes Herz hinein!$"
+
+Route126_Text_SiennaPostBattle_DE:
+	.string "Ich muss mich jetzt abkühlen… Ich\n"
+	.string "glaube, ich tauche mal ab.$"
+
+Route127_Text_AidanDefeat_DE:
+	.string "Puh… Ich gebe auf.$"
+
+Route127_Text_AidanIntro_DE:
+	.string "VOGEL-POKéMON haben ausgezeichnete\n"
+	.string "Augen. Sie erspähen Beute aus großer\l"
+	.string "Höhe.$"
+
+Route127_Text_AidanPostBattle_DE:
+	.string "Hier im Meer gibt es viele Tauchstellen.\p"
+	.string "Vom Himmel aus erkennt man sie leicht an\n"
+	.string "ihrer dunkleren Farbe.$"
+
+Route127_Text_AthenaDefeat_DE:
+	.string "Du hast mir keine Gelegenheit gegeben,\n"
+	.string "eine Strategie zu entwickeln.$"
+
+Route127_Text_AthenaIntro_DE:
+	.string "Wir sollten einen langsamen,\n"
+	.string "methodischen Kampf führen.$"
+
+Route127_Text_AthenaPostBattle_DE:
+	.string "Wenn mich das blaue Meer und der Himmel\n"
+	.string "umgeben, scheint die Zeit langsamer zu\l"
+	.string "vergehen.$"
+
+Route127_Text_CamdenDefeat_DE:
+	.string "Awawawawawa…$"
+
+Route127_Text_CamdenIntro_DE:
+	.string "Ich sehe es dir an. Du willst mich\n"
+	.string "herausfordern.$"
+
+Route127_Text_CamdenPostBattle_DE:
+	.string "Nach einem gut gespielten Kampf fühle\n"
+	.string "ich mich erfrischt und gelassen.$"
+
+Route127_Text_DonnyDefeat_DE:
+	.string "Arrrgh! Ich hasse Verlieren!$"
+
+Route127_Text_DonnyIntro_DE:
+	.string "Hast du einen Rivalen, gegen den du\n"
+	.string "einfach nicht verlieren willst?$"
+
+Route127_Text_DonnyPostBattle_DE:
+	.string "Wenn man einen Rivalen hat, hat man\n"
+	.string "doch das Gefühl, immer besser werden zu\l"
+	.string "müssen, oder?$"
+
+Route127_Text_HenryDefeat_DE:
+	.string "Da komme ich nicht mit!$"
+
+Route127_Text_HenryIntro_DE:
+	.string "Hoppla! Sag bloß, ich habe ein\n"
+	.string "SURFENDES POKéMON am Haken?$"
+
+Route127_Text_HenryPostBattle_DE:
+	.string "Dein starkes POKéMON am Haken zu\n"
+	.string "haben, wäre eine ganz schöne\l"
+	.string "Herausforderung!$"
+
+Route127_Text_JonahDefeat_DE:
+	.string "Obwohl ich verloren habe, bleibt mein\n"
+	.string "Herz ruhig…$"
+
+Route127_Text_JonahIntro_DE:
+	.string "Durch das Angeln habe ich einen\n"
+	.string "Zustand stiller Gelassenheit erreicht…\p"
+	.string "Erlaube mir, es dir zu zeigen…$"
+
+Route127_Text_JonahPostBattle_DE:
+	.string "Es spielt keine Rolle, dass ich nichts\n"
+	.string "fange. Die Schnur bleibt im Wasser…$"
+
+Route127_Text_KojiDefeat_DE:
+	.string "Autsch! Ein Kiesel unter dem\n"
+	.string "Zehennagel!$"
+
+Route127_Text_KojiIntro_DE:
+	.string "Lauf barfuß. Das härtet deine\n"
+	.string "Fußsohlen ab!$"
+
+Route127_Text_KojiPostBattle_DE:
+	.string "Barfuß laufen fühlt sich toll an. Aber\n"
+	.string "deine TURBOTRETER sind auch cool.$"
+
+Route127_Text_KojiPostRematch_DE:
+	.string "Willst du eine Weile barfuß laufen?\n"
+	.string "Damit ich deine TURBOTRETER\l"
+	.string "ausprobieren kann?$"
+
+Route127_Text_KojiRegister_DE:
+	.string "Das mache ich mit Leuten, die mich\n"
+	.string "besiegen! Hoffentlich machen wir das\l"
+	.string "wieder.$"
+
+Route127_Text_KojiRematchDefeat_DE:
+	.string "Autsch! Kiesel haben sich in meine\n"
+	.string "Fußgewölbe gebohrt!$"
+
+Route127_Text_KojiRematchIntro_DE:
+	.string "Ich laufe immer noch jeden Tag barfuß.\n"
+	.string "Meine Sohlen sind hart!$"
+
+Route127_Text_RogerDefeat_DE:
+	.string "Nein! Meine Schnur ist total\n"
+	.string "verheddert! Die Party ist vorbei!$"
+
+Route127_Text_RogerIntro_DE:
+	.string "Na, hey! Das ist ein Kampf zwischen\n"
+	.string "einem POKéMON-Fan und einem\l"
+	.string "Angelfreak!$"
+
+Route127_Text_RogerPostBattle_DE:
+	.string "Meine Angelschnur tanzt! Den\n"
+	.string "Verhedder-Tango! Hahaha, Knoten!$"
+
+Route128_Text_AlexaDefeat_DE:
+	.string "Oh! Wie konnte das passieren?!$"
+
+Route128_Text_AlexaIntro_DE:
+	.string "Wir haben so hart für die\n"
+	.string "Herausforderung der POKéMON-LIGA\l"
+	.string "gearbeitet…\p"
+	.string "Jetzt dürfen wir nicht verlieren!$"
+
+Route128_Text_AlexaPostBattle_DE:
+	.string "Nach allem, was ich getan habe, um\n"
+	.string "herzukommen, gebe ich nach einem\l"
+	.string "Rückschlag nicht auf.$"
 
 Route128_Text_ArchieIOnlyWanted_DE:
 	.string "Ich… Ich wollte doch nur…$"
@@ -14736,6 +20765,91 @@ Route128_Text_ArchieWhatHappened_DE:
 	.string "für ein elender Anblick…\p"
 	.string "Habe ich… einen schrecklichen Fehler\n"
 	.string "gemacht?$"
+
+Route128_Text_CarleeDefeat_DE:
+	.string "Wegen der grellen Sonne konnte ich\n"
+	.string "nicht gut sehen.$"
+
+Route128_Text_CarleeIntro_DE:
+	.string "Das Sonnenlicht scheint hier stärker zu\n"
+	.string "sein.$"
+
+Route128_Text_CarleePostBattle_DE:
+	.string "Ich sollte bald zurück. Ich muss mich\n"
+	.string "neu eincremen.$"
+
+Route128_Text_HarrisonDefeat_DE:
+	.string "Au! Gewinnen war wohl unmöglich.$"
+
+Route128_Text_HarrisonIntro_DE:
+	.string "Du siehst furchtbar stark aus. Ob ich\n"
+	.string "gewinnen kann?$"
+
+Route128_Text_HarrisonPostBattle_DE:
+	.string "Rund um PRACHTPOLIS CITY gibt es jede\n"
+	.string "Menge starke TRAINER.\p"
+	.string "Glaubst du, ich bin hier fehl am Platz?$"
+
+Route128_Text_IsaiahDefeat_DE:
+	.string "Mein erster Sieg scheint auch noch weit\n"
+	.string "weg zu sein…$"
+
+Route128_Text_IsaiahIntro_DE:
+	.string "PRACHTPOLIS CITY ist noch weit weg…$"
+
+Route128_Text_IsaiahPostBattle_DE:
+	.string "Mein ganzes Leben bestand aus\n"
+	.string "Niederlagen, aber ich gebe niemals auf!$"
+
+Route128_Text_IsaiahPostRematch_DE:
+	.string "Irgendwann erreiche ich PRACHTPOLIS\n"
+	.string "CITY, wo ich irgendwann gewinnen kann…$"
+
+Route128_Text_IsaiahRegister_DE:
+	.string "Ich weiß, ich bin jetzt noch nicht gut,\n"
+	.string "aber ich glaube, irgendwann kann ich\l"
+	.string "gewinnen.\p"
+	.string "Bitte speichere mich in deinem POKéNAV.$"
+
+Route128_Text_IsaiahRematchDefeat_DE:
+	.string "Mein erster Sieg steht noch aus…$"
+
+Route128_Text_IsaiahRematchIntro_DE:
+	.string "Ich fühle mich immer noch gut. Ich\n"
+	.string "schwimme weiter nach PRACHTPOLIS CITY.$"
+
+Route128_Text_KatelynDefeat_DE:
+	.string "Ein POKéMON-Kampf ist auch\n"
+	.string "zermürbend…$"
+
+Route128_Text_KatelynIntro_DE:
+	.string "Beim Triathlon muss man schwimmen, Rad\n"
+	.string "fahren und dann einen Marathon laufen.\p"
+	.string "Ein zermürbendes Rennen aus drei\n"
+	.string "Disziplinen.$"
+
+Route128_Text_KatelynPostBattle_DE:
+	.string "Als Nächstes muss ich Rad fahren, aber…\n"
+	.string "Ich bin kurz davor, das Handtuch zu\l"
+	.string "werfen…$"
+
+Route128_Text_KatelynPostRematch_DE:
+	.string "Du solltest ernsthaft über die\n"
+	.string "Herausforderungen auf der\l"
+	.string "SIEGESSTRASSE nachdenken.$"
+
+Route128_Text_KatelynRegister_DE:
+	.string "Na ja, ich mache das Beste daraus. Ich\n"
+	.string "hätte gern irgendwann einen Rückkampf.$"
+
+Route128_Text_KatelynRematchDefeat_DE:
+	.string "Ein POKéMON-Kampf ist wirklich hart und\n"
+	.string "unerbittlich…$"
+
+Route128_Text_KatelynRematchIntro_DE:
+	.string "Ein Triathlon ist lang. Aber der Weg zum\n"
+	.string "POKéMON-CHAMP ist wohl auch lang und\l"
+	.string "zermürbend.$"
 
 Route128_Text_MaxieDoYouUnderstandNow_DE:
 	.string "MARC: Verstehst du jetzt, ADRIAN?\p"
@@ -14762,6 +20876,17 @@ Route128_Text_MaxieThisDefiesBelief_DE:
 	.string "Ihre Kraft ist unglaublich. Sie haben\n"
 	.string "das Gleichgewicht der Natur gestört…$"
 
+Route128_Text_RubenDefeat_DE:
+	.string "Das kann nicht sein!$"
+
+Route128_Text_RubenIntro_DE:
+	.string "Es gibt keinen stärkeren TRAINER als\n"
+	.string "mich!$"
+
+Route128_Text_RubenPostBattle_DE:
+	.string "Es gibt wohl keinen stärkeren TRAINER\n"
+	.string "als dich!$"
+
 Route128_Text_StevenImGoingToSootopolis_DE:
 	.string "{PLAYER}… Ich weiß nicht, was du\n"
 	.string "vorhast, aber tu nichts Unüberlegtes.\p"
@@ -14783,6 +20908,536 @@ Route128_Text_StevenWholeWorldWillDrown_DE:
 	.string "Hier zu streiten, bringt nichts…\n"
 	.string "XENEROVILLE hat vielleicht die\l"
 	.string "Antworten…$"
+
+Route128_Text_WayneDefeat_DE:
+	.string "Ich bin am Boden zerstört!$"
+
+Route128_Text_WayneIntro_DE:
+	.string "Ich will nach PRACHTPOLIS CITY, also\n"
+	.string "habe ich ein POKéMON gefangen, das\l"
+	.string "KASKADE kann, um die Wasserfälle\l"
+	.string "hinaufzukommen.$"
+
+Route128_Text_WaynePostBattle_DE:
+	.string "Ooch, Mist!\p"
+	.string "Mein POKéMON kann KASKADE, aber ich\n"
+	.string "habe den ORDEN von XENEROVILLE nicht!$"
+
+Route129_Text_AllisonDefeat_DE:
+	.string "Ich war mir sicher, dass ich gewinne!$"
+
+Route129_Text_AllisonIntro_DE:
+	.string "Ich bin mitten in einem Triathlon, aber\n"
+	.string "klar, warum kämpfen wir nicht?$"
+
+Route129_Text_AllisonPostBattle_DE:
+	.string "Weißt du, was das Tollste am Triathlon\n"
+	.string "ist?\p"
+	.string "Die Grenzen der eigenen Kraft und\n"
+	.string "Ausdauer gegen Mutter Natur zu testen!$"
+
+Route129_Text_ChaseDefeat_DE:
+	.string "Wroooaaar! Nicht gewonnen!$"
+
+Route129_Text_ChaseIntro_DE:
+	.string "Das ist mein erster Triathlon. Ich bin\n"
+	.string "total angespannt und nervös!$"
+
+Route129_Text_ChasePostBattle_DE:
+	.string "Wenn ich so angespannt bin, kann ich\n"
+	.string "nicht alles geben.$"
+
+Route129_Text_ClarenceDefeat_DE:
+	.string "Gewinnen ist auch nicht leicht.$"
+
+Route129_Text_ClarenceIntro_DE:
+	.string "Surfen ist nicht so leicht, wie es\n"
+	.string "aussieht, oder?$"
+
+Route129_Text_ClarencePostBattle_DE:
+	.string "Du hast die POKéMON-LIGA im Visier?\n"
+	.string "Bleib dran!$"
+
+Route129_Text_ReedDefeat_DE:
+	.string "Geschlagen, ich bin geschlagen. Das\n"
+	.string "war’s, aus!$"
+
+Route129_Text_ReedIntro_DE:
+	.string "Hey, hey! Legen wir los!$"
+
+Route129_Text_ReedPostBattle_DE:
+	.string "Für Verlierer gibt es nichts. Zeit, nach\n"
+	.string "Hause zu verschwinden.$"
+
+Route129_Text_TishaDefeat_DE:
+	.string "Oh, meine Güte. Ich wollte mich noch\n"
+	.string "etwas entspannen…$"
+
+Route129_Text_TishaIntro_DE:
+	.string "Warum die Eile? Lass es uns langsam und\n"
+	.string "gemütlich angehen.$"
+
+Route129_Text_TishaPostBattle_DE:
+	.string "Hasst du es nicht auch, in der Eile\n"
+	.string "Fehler zu machen?\p"
+	.string "Deshalb lasse ich mir lieber Zeit.$"
+
+Route130_Text_KatieDefeat_DE:
+	.string "Wie das weite blaue Meer reicht die Welt\n"
+	.string "der POKéMON in unglaubliche Tiefen.$"
+
+Route130_Text_KatieIntro_DE:
+	.string "Im tiefblauen Meer findet mein\n"
+	.string "zerbrochenes blaues Herz Trost in den\l"
+	.string "Wellen.$"
+
+Route130_Text_KatiePostBattle_DE:
+	.string "Die Kinder der Welt träumen davon, eines\n"
+	.string "Tages POKéMON-CHAMP zu werden.$"
+
+Route130_Text_RodneyDefeat_DE:
+	.string "Dieses Kind ist furchtbar stark…$"
+
+Route130_Text_RodneyIntro_DE:
+	.string "Was für eine Überraschung! Ich hätte\n"
+	.string "nicht gedacht, einen TRAINER auf dem\l"
+	.string "Meer zu sehen.\p"
+	.string "Ich finde, wir sollten kämpfen!$"
+
+Route130_Text_RodneyPostBattle_DE:
+	.string "Deine Augen haben den Blick von\n"
+	.string "jemandem, der harte Prüfungen\l"
+	.string "bestanden hat. Das steht dir gut!$"
+
+Route130_Text_SantiagoDefeat_DE:
+	.string "Ich hätte etwas weniger friedlich sein\n"
+	.string "sollen!$"
+
+Route130_Text_SantiagoIntro_DE:
+	.string "So auf dem offenen Meer zu treiben… Wie\n"
+	.string "friedlich.$"
+
+Route130_Text_SantiagoPostBattle_DE:
+	.string "So schwimmen und kämpfen… Ich bin ein\n"
+	.string "glücklicher Kerl…$"
+
+Route131_Text_HermanDefeat_DE:
+	.string "Bäh!$"
+
+Route131_Text_HermanIntro_DE:
+	.string "Das Meer… Das Meer… Das Meer… Meer, so\n"
+	.string "weit das Auge reicht! Ich habe das Meer\l"
+	.string "satt!$"
+
+Route131_Text_HermanPostBattle_DE:
+	.string "Gelangweilt bin ich vom Meer, doch\n"
+	.string "schwimmen muss ich.\p"
+	.string "Ich bin ein geborener Schwimmer! Das\n"
+	.string "bin ich.$"
+
+Route131_Text_IanDefeat_DE:
+	.string "IAN: Ich habe mit meiner Schwester mein\n"
+	.string "Bestes gegeben, aber wir konnten\l"
+	.string "trotzdem nicht gewinnen…$"
+
+Route131_Text_IanIntro_DE:
+	.string "IAN: Ich gebe zusammen mit meiner\n"
+	.string "Schwester mein Bestes!$"
+
+Route131_Text_IanNotEnoughMons_DE:
+	.string "IAN: Wenn du zwei POKéMON hast, nehmen\n"
+	.string "wir es mit dir auf!$"
+
+Route131_Text_IanPostBattle_DE:
+	.string "IAN: Weißt du, dass FLORAPHIS eine\n"
+	.string "schwimmende Stadt ist?\p"
+	.string "Also ist überall, wo Meer ist, ein Teil\n"
+	.string "von FLORAPHIS!$"
+
+Route131_Text_KaraDefeat_DE:
+	.string "Da bin ich überfordert!$"
+
+Route131_Text_KaraIntro_DE:
+	.string "Warum lieben Männer Badeanzüge so\n"
+	.string "sehr?\p"
+	.string "Alle glotzen mich an!$"
+
+Route131_Text_KaraPostBattle_DE:
+	.string "Vielleicht schauen die Männer nicht\n"
+	.string "wegen meines Badeanzugs. Es muss meine\l"
+	.string "Schönheit sein!$"
+
+Route131_Text_KevinDefeat_DE:
+	.string "Hoppla!$"
+
+Route131_Text_KevinIntro_DE:
+	.string "Die Leute aus FLORAPHIS sind ein\n"
+	.string "friedliches Völkchen.\p"
+	.string "Sie werden nie wütend. Das gilt auch für\n"
+	.string "mich.$"
+
+Route131_Text_KevinPostBattle_DE:
+	.string "Tss! …Oh, Moment. Ich bin nicht wütend.\n"
+	.string "Ehrlich!\p"
+	.string "Aber Mann, bist du stark! Hahaha!$"
+
+Route131_Text_ReliDefeat_DE:
+	.string "RELI: Wir konnten nicht gewinnen,\n"
+	.string "obwohl wir zusammengearbeitet haben…$"
+
+Route131_Text_ReliIntro_DE:
+	.string "RELI: Wir arbeiten als Geschwister\n"
+	.string "zusammen und nehmen es mit dir auf!$"
+
+Route131_Text_ReliNotEnoughMons_DE:
+	.string "RELI: Du hast keine zwei POKéMON? Dann\n"
+	.string "können wir keinen Kampf genießen.$"
+
+Route131_Text_ReliPostBattle_DE:
+	.string "RELI: Die Leute aus FLORAPHIS leben\n"
+	.string "von Geburt an mit dem Meer und den\l"
+	.string "POKéMON.$"
+
+Route131_Text_RichardDefeat_DE:
+	.string "Von TRAINERN aufgezogene POKéMON sind\n"
+	.string "echt stark…$"
+
+Route131_Text_RichardIntro_DE:
+	.string "Das Meer wimmelt von POKéMON. Das\n"
+	.string "Schwimmen ist nicht leicht, sage ich dir.$"
+
+Route131_Text_RichardPostBattle_DE:
+	.string "Keuch… Keuch… Ich bin fix und fertig…\p"
+	.string "Der Hinweg ist leicht. Der Rückweg ist\n"
+	.string "das Schwere.\p"
+	.string "Ob ich für die Rückfahrt noch Kraft\n"
+	.string "habe?$"
+
+Route131_Text_SusieDefeat_DE:
+	.string "Du bist stark, obwohl du nicht so\n"
+	.string "aussiehst!$"
+
+Route131_Text_SusieIntro_DE:
+	.string "Hallo, Schätzchen, warte! Wir sollten\n"
+	.string "kämpfen, du und ich!$"
+
+Route131_Text_SusiePostBattle_DE:
+	.string "Hast du da drüben einen Typen gesehen,\n"
+	.string "der jammert, er habe das Meer satt?\p"
+	.string "Alles nur Gerede. Er ist hoffnungslos in\n"
+	.string "das Meer verliebt!$"
+
+Route131_Text_TaliaDefeat_DE:
+	.string "Oh? Habe ich verloren?$"
+
+Route131_Text_TaliaIntro_DE:
+	.string "Wenn du mich besiegst, gebe ich dir\n"
+	.string "tolle Informationen!$"
+
+Route131_Text_TaliaPostBattle_DE:
+	.string "Hier in der Nähe gibt es einen seltsamen\n"
+	.string "Ort. Dort steht ein riesiger Turm. Sieh\l"
+	.string "ihn dir doch mal an.$"
+
+Route132_Text_DanaDefeat_DE:
+	.string "Oh, bitte nicht!$"
+
+Route132_Text_DanaIntro_DE:
+	.string "Ich versuche, nicht dort zu schwimmen,\n"
+	.string "wo die Strömung zu stark ist.$"
+
+Route132_Text_DanaPostBattle_DE:
+	.string "Wenn ich abgetrieben werde, verliere ich\n"
+	.string "jede Orientierung…$"
+
+Route132_Text_DarcyDefeat_DE:
+	.string "Okay! Ich beschwere mich nicht mehr\n"
+	.string "über die anderen Leute hier.$"
+
+Route132_Text_DarcyIntro_DE:
+	.string "Ich habe hier gern allein trainiert.\n"
+	.string "Furchtbar, dass all diese Leute\l"
+	.string "gekommen sind!$"
+
+Route132_Text_DarcyPostBattle_DE:
+	.string "Vielleicht tue ich mich mit dem alten\n"
+	.string "Mann zusammen und fordere das andere\l"
+	.string "Team heraus.$"
+
+Route132_Text_GilbertDefeat_DE:
+	.string "Ich will mehr Kraft…$"
+
+Route132_Text_GilbertIntro_DE:
+	.string "Als Kind war ich ständig erkältet, aber\n"
+	.string "seit ich schwimme, bin ich total fit.$"
+
+Route132_Text_GilbertPostBattle_DE:
+	.string "TRAINER reisen durch Felder und Berge,\n"
+	.string "also müssen sie auch fit sein.$"
+
+Route132_Text_JonathanDefeat_DE:
+	.string "Wow! Das ist ganz schön stark!$"
+
+Route132_Text_JonathanIntro_DE:
+	.string "Jemand hat mich die ganze Zeit\n"
+	.string "angestarrt. Warst du das?$"
+
+Route132_Text_JonathanPostBattle_DE:
+	.string "Ich werde das Gefühl nicht los, dass\n"
+	.string "mich jemand beobachtet.\p"
+	.string "Ich kann mich nicht konzentrieren!$"
+
+Route132_Text_KiyoDefeat_DE:
+	.string "Ich verliere. Ich gestehe meine\n"
+	.string "Niederlage ein.$"
+
+Route132_Text_KiyoIntro_DE:
+	.string "Ich denke 24 Stunden am Tag über\n"
+	.string "POKéMON nach. Wie willst du mich da\l"
+	.string "schlagen?$"
+
+Route132_Text_KiyoPostBattle_DE:
+	.string "Urggh… Du bist ein POKéMON-Fanatiker,\n"
+	.string "oder?\p"
+	.string "Du denkst bestimmt 24 Stunden am Tag\n"
+	.string "über POKéMON nach, oder?$"
+
+Route132_Text_MakaylaDefeat_DE:
+	.string "Oh, ich war wohl nicht gut genug.$"
+
+Route132_Text_MakaylaIntro_DE:
+	.string "Ich bin immer mit meinem Mann zusammen,\n"
+	.string "aber ich kann auch ohne ihn gewinnen.$"
+
+Route132_Text_MakaylaPostBattle_DE:
+	.string "Der junge Mann da drüben sieht genauso\n"
+	.string "aus wie mein Mann in jungen Jahren.\p"
+	.string "Er bringt mich zum Erröten!$"
+
+Route132_Text_PaxtonDefeat_DE:
+	.string "Ah, allein konnte ich wohl doch nicht\n"
+	.string "gewinnen.$"
+
+Route132_Text_PaxtonIntro_DE:
+	.string "Wo ist meine Frau nur hin? Ich bin immer\n"
+	.string "mit ihr zusammen. Ob ich allein gewinnen\l"
+	.string "kann?$"
+
+Route132_Text_PaxtonPostBattle_DE:
+	.string "Meine Frau sucht mich bestimmt. Ich\n"
+	.string "sollte sie sofort suchen gehen.$"
+
+Route132_Text_RonaldDefeat_DE:
+	.string "Waah! Ich bin in der Niederlage\n"
+	.string "versunken!$"
+
+Route132_Text_RonaldIntro_DE:
+	.string "Sieg oder Niederlage, das weiß man erst,\n"
+	.string "wenn man es versucht!$"
+
+Route132_Text_RonaldPostBattle_DE:
+	.string "Ich kämpfe nie, wenn ich weiß, dass ich\n"
+	.string "gewinne. Ich kämpfe gern auf Messers\l"
+	.string "Schneide zwischen Sieg und Niederlage!$"
+
+Route133_Text_BeckDefeat_DE:
+	.string "Du… Du bist umwerfend cool!$"
+
+Route133_Text_BeckIntro_DE:
+	.string "Ich bin mit meinen VOGEL-POKéMON den\n"
+	.string "ganzen Weg hier herausgekommen.$"
+
+Route133_Text_BeckPostBattle_DE:
+	.string "Ich würde gern nach BAUMHAUSEN CITY\n"
+	.string "zurück, aber diesen Ort habe ich auch\l"
+	.string "lieb gewonnen.$"
+
+Route133_Text_ConorDefeat_DE:
+	.string "Du hast ein klares Ziel vor Augen.$"
+
+Route133_Text_ConorIntro_DE:
+	.string "Junge Leute lassen sich zu gern\n"
+	.string "treiben. Sie haben keine Richtung.$"
+
+Route133_Text_ConorPostBattle_DE:
+	.string "Lass dich nicht von anderen in die Irre\n"
+	.string "führen. Verlier nicht die Richtung, wenn\l"
+	.string "du älter wirst.$"
+
+Route133_Text_DebraDefeat_DE:
+	.string "Noch eine Niederlage…$"
+
+Route133_Text_DebraIntro_DE:
+	.string "Ich habe ein Leben voller Kummer und\n"
+	.string "Elend geführt… Ich wurde verstoßen und\l"
+	.string "bin hierher getrieben…$"
+
+Route133_Text_DebraPostBattle_DE:
+	.string "Ein Leben auf Treibgut… Das will ich\n"
+	.string "nicht mehr!$"
+
+Route133_Text_FranklinDefeat_DE:
+	.string "Stark! Viel zu stark!$"
+
+Route133_Text_FranklinIntro_DE:
+	.string "Hat dich die Strömung auch\n"
+	.string "hierhergetragen? Das muss Schicksal\l"
+	.string "sein. Lass uns kämpfen!$"
+
+Route133_Text_FranklinPostBattle_DE:
+	.string "Typisch, dass ausgerechnet ein starker\n"
+	.string "TRAINER wie du hier anlandet… Ich muss\l"
+	.string "verflucht sein…$"
+
+Route133_Text_LindaDefeat_DE:
+	.string "Nein! Bitte!$"
+
+Route133_Text_LindaIntro_DE:
+	.string "Willkommen! Ich habe dich erwartet!$"
+
+Route133_Text_LindaPostBattle_DE:
+	.string "Ein starkes Kind als TRAINER… Das nervt\n"
+	.string "so!$"
+
+Route133_Text_MollieDefeat_DE:
+	.string "Ich habe vielleicht Tausende Male\n"
+	.string "verloren, aber eine Niederlage schmerzt\l"
+	.string "trotzdem.$"
+
+Route133_Text_MollieIntro_DE:
+	.string "Ich habe bestimmt schon Tausende Male\n"
+	.string "gekämpft. Ich habe aufgehört zu\l"
+	.string "zählen.$"
+
+Route133_Text_MolliePostBattle_DE:
+	.string "Bleib dran, junger Mensch. Dann wirst du\n"
+	.string "wie mein Mann und ich.$"
+
+Route133_Text_WarrenDefeat_DE:
+	.string "Mist! Meine Methode ist noch zu lasch!$"
+
+Route133_Text_WarrenIntro_DE:
+	.string "Ich will gewinnen wie alle anderen, aber\n"
+	.string "ich ziehe POKéMON nicht so auf wie alle\l"
+	.string "anderen.$"
+
+Route133_Text_WarrenPostBattle_DE:
+	.string "Es macht viel mehr Spaß, die Dinge auf\n"
+	.string "meine Art zu machen, als wie alle\l"
+	.string "anderen zu sein. Ist doch klar!$"
+
+Route134_Text_AaronDefeat_DE:
+	.string "Ich gestehe meine Niederlage\n"
+	.string "bereitwillig ein.$"
+
+Route134_Text_AaronIntro_DE:
+	.string "Die wilde Strömung hier macht uns\n"
+	.string "stärker denn je.$"
+
+Route134_Text_AaronPostBattle_DE:
+	.string "Wir kehren zum Training zu den\n"
+	.string "METEORFÄLLEN zurück.\p"
+	.string "Wenn du willst, geh auch hin. Das härtet\n"
+	.string "dich garantiert ab!$"
+
+Route134_Text_AlexDefeat_DE:
+	.string "Schon wieder erschöpft…$"
+
+Route134_Text_AlexIntro_DE:
+	.string "Okidoki! Genug ausgeruht, Leute! Zeit\n"
+	.string "für einen Kampf!$"
+
+Route134_Text_AlexPostBattle_DE:
+	.string "Meine VOGEL-POKéMON werden nach einem\n"
+	.string "langen Flug schnell müde…$"
+
+Route134_Text_HitoshiDefeat_DE:
+	.string "… … … … … … … … … … … …$"
+
+Route134_Text_HitoshiIntro_DE:
+	.string "Du bist ein POKéMON-TRAINER. Worte\n"
+	.string "sind unnötig. Wir kämpfen jetzt.$"
+
+Route134_Text_HitoshiPostBattle_DE:
+	.string "Ich habe dich herausgefordert und doch\n"
+	.string "verloren. Ich schäme mich zutiefst…$"
+
+Route134_Text_HudsonDefeat_DE:
+	.string "Na, das ist ja was!$"
+
+Route134_Text_HudsonIntro_DE:
+	.string "Hör mal, hast du hier noch einen SEEMANN\n"
+	.string "gesehen?$"
+
+Route134_Text_HudsonPostBattle_DE:
+	.string "Unser Boot ist aufs Meer getrieben.\p"
+	.string "Mein Kumpel ist ein ängstlicher Kerl,\n"
+	.string "deshalb mache ich mir Sorgen um ihn.$"
+
+Route134_Text_JackDefeat_DE:
+	.string "Aiyeeeeh!$"
+
+Route134_Text_JackIntro_DE:
+	.string "Selbst POKéMON, die schwimmen können,\n"
+	.string "werden von der reißenden Strömung\l"
+	.string "mitgerissen.$"
+
+Route134_Text_JackPostBattle_DE:
+	.string "Ich glaube, POKéMON genießen die\n"
+	.string "reißende Strömung hier.$"
+
+Route134_Text_KelvinDefeat_DE:
+	.string "Awawawawah! Bitte, hör auf! Bitte!$"
+
+Route134_Text_KelvinIntro_DE:
+	.string "U-unser Boot! Die Strömung hat es\n"
+	.string "weggetragen!$"
+
+Route134_Text_KelvinPostBattle_DE:
+	.string "Wenn wir nicht SURFEN können, wie sollen\n"
+	.string "wir dann nach Hause kommen?\p"
+	.string "Eigentlich weiß ich, dass ein besiegtes\n"
+	.string "POKéMON noch SURFEN kann, aber es\l"
+	.string "fühlt sich falsch an.$"
+
+Route134_Text_LaurelDefeat_DE:
+	.string "Hoppala!$"
+
+Route134_Text_LaurelIntro_DE:
+	.string "Meine LOVDISC suchen einen lustigen\n"
+	.string "Kampf. Machst du mit?$"
+
+Route134_Text_LaurelPostBattle_DE:
+	.string "Es gibt einen Sammler, der hinter den\n"
+	.string "HERZSCHUPPEN von LOVDISC her ist.$"
+
+Route134_Text_MarleyDefeat_DE:
+	.string "Ich wusste nicht, dass es so eine\n"
+	.string "Technik gibt! Du hast uns gründlich\l"
+	.string "besiegt.$"
+
+Route134_Text_MarleyIntro_DE:
+	.string "Können deine POKéMON unseren\n"
+	.string "blitzschnellen Angriffen ausweichen?$"
+
+Route134_Text_MarleyPostBattle_DE:
+	.string "Meine Leidenschaft für Tempo habe ich\n"
+	.string "nicht verloren. Ich strenge mich mehr\l"
+	.string "an.$"
+
+Route134_Text_ReynaDefeat_DE:
+	.string "Das ist ein Witz! Erklär mir, wie ich\n"
+	.string "verloren habe!$"
+
+Route134_Text_ReynaIntro_DE:
+	.string "Meine POKéMON sind nicht so leicht\n"
+	.string "umzuhauen!$"
+
+Route134_Text_ReynaPostBattle_DE:
+	.string "Haha! Du hast gewonnen, eindeutig!\p"
+	.string "Ich arbeite mich wieder hoch, indem ich\n"
+	.string "gegen TRAINER antrete, die mir\l"
+	.string "begegnen!$"
 
 RustboroCity_CuttersHouse_Text_DadHelpedClearLandOfTrees_DE:
 	.string "Als METAROST CITY erweitert wurde, hat\n"
@@ -16459,6 +23114,154 @@ SeafloorCavern_Room9_Text_RedOrbShinesByItself_DE:
 	.string "Der ROTE EDELSTEIN beginnt plötzlich\n"
 	.string "von selbst zu leuchten!$"
 
+SecretBase_Text_AllDecorationsWillBeReturned_DE:
+	.string "Alle Dekorationen und Möbel in deiner\n"
+	.string "GEHEIMBASIS werden auf deinen PC\l"
+	.string "zurückgeschickt.\p"
+	.string "Ist das okay?$"
+
+SecretBase_Text_AlreadyRegisteredDelete_DE:
+	.string "Diese Daten sind bereits gespeichert.\n"
+	.string "Möchtest du sie löschen?$"
+
+SecretBase_Text_BattleTowerShield_DE:
+	.string "Ein Schild aus {STR_VAR_2} für\n"
+	.string "{STR_VAR_1} Siege in Folge im DUELLTURM.$"
+
+SecretBase_Text_ClumpOfGrass_DE:
+	.string "Wenn man dieses Grasbüschel bewegen\n"
+	.string "könnte, käme man vielleicht hinein.$"
+
+SecretBase_Text_ClumpUseSecretPower_DE:
+	.string "Wenn man dieses Grasbüschel bewegen\n"
+	.string "könnte, käme man vielleicht hinein.\p"
+	.string "GEHEIMPOWER einsetzen?$"
+
+SecretBase_Text_DataUnregistered_DE:
+	.string "Die Daten wurden gelöscht.$"
+
+SecretBase_Text_DiscoveredSmallCavern_DE:
+	.string "Eine kleine Höhle wurde entdeckt!$"
+
+SecretBase_Text_DiscoveredSmallEntrance_DE:
+	.string "Ein kleiner Eingang wurde entdeckt!$"
+
+SecretBase_Text_IndentUseSecretPower_DE:
+	.string "In der Wand ist eine kleine Vertiefung.\p"
+	.string "GEHEIMPOWER einsetzen?$"
+
+SecretBase_Text_MovingCompletedUseSecretPower_DE:
+	.string "Umzug abgeschlossen.\p"
+	.string "Möchtest du GEHEIMPOWER einsetzen?$"
+
+SecretBase_Text_RegistrationCompleted_DE:
+	.string "Speicherung abgeschlossen.$"
+
+SecretBase_Text_RegistryInfo_DE:
+	.string "Eine gespeicherte GEHEIMBASIS\n"
+	.string "verschwindet nur, wenn der andere\l"
+	.string "TRAINER sie an einen anderen Ort\l"
+	.string "verlegt.\p"
+	.string "Wird eine GEHEIMBASIS aus der Liste\n"
+	.string "gelöscht, kann eine andere ihren Platz\l"
+	.string "einnehmen.\p"
+	.string "Es können bis zu zehn GEHEIMBASEN\n"
+	.string "gespeichert werden.$"
+
+SecretBase_Text_SeedotTV_DE:
+	.string "Ein Spielzeug-Fernseher in Form eines\n"
+	.string "SAMURZEL. Er sieht aus, als würde er\l"
+	.string "gleich davonrollen…$"
+
+SecretBase_Text_SkittyTV_DE:
+	.string "Ein Spielzeug-Fernseher in Form eines\n"
+	.string "ENECO. Er sieht aus, als würde er gleich\l"
+	.string "davonspazieren…$"
+
+SecretBase_Text_SmallIndentInWall_DE:
+	.string "In der Wand ist eine kleine Vertiefung.$"
+
+SecretBase_Text_TooManyBasesDeleteSome_DE:
+	.string "Es können bis zu 10 Orte gespeichert\n"
+	.string "werden.\p"
+	.string "Lösche einen Ort, wenn du einen anderen\n"
+	.string "speichern willst.$"
+
+SecretBase_Text_ToyTV_DE:
+	.string "Ein realistischer Spielzeug-Fernseher.\n"
+	.string "Man könnte ihn leicht für echt halten.$"
+
+SecretBase_Text_TreeCanBeClimbed_DE:
+	.string "Wenn Ranken herabfallen, kann man\n"
+	.string "diesen Baum hinaufklettern.$"
+
+SecretBase_Text_TreeUseSecretPower_DE:
+	.string "Wenn Ranken herabfallen, kann man\n"
+	.string "diesen Baum hinaufklettern.\p"
+	.string "GEHEIMPOWER einsetzen?$"
+
+SecretBase_Text_VineDroppedDown_DE:
+	.string "Eine dicke Ranke fällt herab!$"
+
+SecretBase_Text_WantToMakeYourSecretBaseHere_DE:
+	.string "Möchtest du hier deine GEHEIMBASIS\n"
+	.string "einrichten?$"
+
+SecretBase_Text_WantToRegisterSecretBase_DE:
+	.string "Möchtest du die GEHEIMBASIS von\n"
+	.string "{STR_VAR_1} speichern?$"
+
+SecretBase_Text_WhatWouldYouLikeToDo_DE:
+	.string "Was möchtest du tun?$"
+
+SecretBase_Text_WouldYouLikeToMoveBases_DE:
+	.string "Du kannst nur eine GEHEIMBASIS haben.\p"
+	.string "Möchtest du aus der GEHEIMBASIS bei\n"
+	.string "{STR_VAR_1} umziehen?$"
+
+ShoalCave_LowTideEntranceRoom_Text_AreYouPlanningOnGoingInThere_DE:
+	.string "Willst du tief da hinein?\p"
+	.string "Bring mir doch etwas KÜSTENSALZ und\n"
+	.string "KÜSTENSCHALEN mit.\p"
+	.string "Wenn du mir die Zutaten bringst, mache\n"
+	.string "ich dir etwas Schönes.$"
+
+ShoalCave_LowTideEntranceRoom_Text_BringMe4ShoalSaltAndShells_DE:
+	.string "Wenn du mir je vier KÜSTENSALZ und\n"
+	.string "KÜSTENSCHALEN bringst, mache ich dir\l"
+	.string "eine MUSCHELGLOCKE…\p"
+	.string "Die Zutaten kannst du jeden Tag finden.$"
+
+ShoalCave_LowTideEntranceRoom_Text_ExplainShellBell_DE:
+	.string "Gib sie einem POKéMON zum Tragen. Es\n"
+	.string "wird sie lieben, ganz sicher.\p"
+	.string "Der Klang der MUSCHELGLOCKE… Einfach\n"
+	.string "himmlisch!\p"
+	.string "Die Zutaten findest du jeden Tag, also\n"
+	.string "kann ich dir mehr machen.$"
+
+ShoalCave_LowTideEntranceRoom_Text_MakeShellBellRightAway_DE:
+	.string "Na gut! Ich mache dir sofort eine\n"
+	.string "MUSCHELGLOCKE.\p"
+	.string "… … … … … … … … … … … … … … … …\p"
+	.string "So! Fertig!$"
+
+ShoalCave_LowTideEntranceRoom_Text_NoSpaceInYourBag_DE:
+	.string "In deinem BEUTEL wäre kein Platz, wenn\n"
+	.string "ich sie dir mache.\p"
+	.string "Schaff Platz und hol dir dann eine\n"
+	.string "MUSCHELGLOCKE.$"
+
+ShoalCave_LowTideEntranceRoom_Text_WantedToMakeShellBell_DE:
+	.string "Oh… Ach so… Ich wollte eine\n"
+	.string "MUSCHELGLOCKE machen…$"
+
+ShoalCave_LowTideEntranceRoom_Text_WouldYouLikeShellBell_DE:
+	.string "Oh, hey! KÜSTENSALZ und\n"
+	.string "KÜSTENSCHALEN! Und auch genug davon!\p"
+	.string "Soll ich dir daraus eine MUSCHELGLOCKE\n"
+	.string "machen?$"
+
 ShoalCave_LowTideLowerRoom_Text_CanOvercomeColdWithFocus_DE:
 	.string "Die durchdringende Kälte hier ist ein\n"
 	.string "Hindernis beim Training.\p"
@@ -16469,6 +23272,14 @@ ShoalCave_LowTideLowerRoom_Text_CanOvercomeColdWithFocus_DE:
 
 ShoalCave_LowTideLowerRoom_Text_EverythingStartsWithFocus_DE:
 	.string "Alles beginnt mit Konzentration!$"
+
+ShoalCave_Text_WasShoalSaltNowNothing_DE:
+	.string "Hier lag etwas KÜSTENSALZ. Aber jetzt\n"
+	.string "ist hier nichts mehr.$"
+
+ShoalCave_Text_WasShoallShellNowNothing_DE:
+	.string "Hier lag eine KÜSTENSCHALE. Aber jetzt\n"
+	.string "ist hier nichts mehr.$"
 
 SkyPillar_Outside_Text_DoorIsClosed_DE:
 	.string "Die Tür ist geschlossen.$"
@@ -18747,6 +25558,48 @@ SootopolisCity_Text_YouBroughtFlyingMon_DE:
 	.string "hergebracht?\p"
 	.string "Du bist ja erstaunlich!$"
 
+Text_Blueprint_DE:
+	.string "Eine Art Bauplan? Viel zu kompliziert!$"
+
+Text_BookShelf_DE:
+	.string "Voller Bücher aller Art.$"
+
+Text_BootUpPC_DE:
+	.string "{PLAYER} schaltet den PC ein.$"
+
+Text_CantCut_DE:
+	.string "Diesen Baum könnte man mit\n"
+	.string "ZERSCHNEIDER fällen!$"
+
+Text_CantDive_DE:
+	.string "Das Meer ist hier tief. Ein POKéMON\n"
+	.string "könnte vielleicht abtauchen.$"
+
+Text_CantRockClimb_DE:
+	.string "Die Felswand ist steil. Ein POKéMON\n"
+	.string "könnte sie vielleicht hinaufklettern.$"
+
+Text_CantSmash_DE:
+	.string "Ein schroffer Felsen, aber ein POKéMON\n"
+	.string "könnte ihn vielleicht zertrümmern.$"
+
+Text_CantStrength_DE:
+	.string "Ein großer Felsbrocken, aber ein\n"
+	.string "POKéMON könnte ihn vielleicht\l"
+	.string "wegschieben.$"
+
+Text_CantSurface_DE:
+	.string "Von oben fällt Licht herein. Ein POKéMON\n"
+	.string "könnte vielleicht auftauchen.$"
+
+Text_CantWaterfall_DE:
+	.string "Eine Wasserwand stürzt mit gewaltigem\n"
+	.string "Tosen herab.$"
+
+Text_CurrentTooFast_DE:
+	.string "Die Strömung ist viel zu stark! Hier\n"
+	.string "kann SURFER nicht eingesetzt werden…$"
+
 Text_DoubleEdgeDeclined_DE:
 	.string "Ich bringe dir die Technik jederzeit\n"
 	.string "bei.$"
@@ -18769,6 +25622,106 @@ Text_DoubleEdgeWhichMon_DE:
 	.string "Welchem POKéMON soll ich RISIKOTACKLE\n"
 	.string "beibringen?$"
 
+Text_EggHatchHuh_DE:
+	.string "Hä?$"
+
+Text_EmptyTrashCan_DE:
+	.string "Er ist leer.$"
+
+Text_FailSweetScent_DE:
+	.string "Hier scheint nichts zu sein…$"
+
+Text_MonUsedDive_DE:
+	.string "{STR_VAR_1} setzt TAUCHER ein.$"
+
+Text_MonUsedFieldMove_DE:
+	.string "{STR_VAR_1} setzt {STR_VAR_2} ein!$"
+
+Text_MonUsedRockClimb_DE:
+	.string "{STR_VAR_1} setzt KRAXLER ein!$"
+
+Text_MonUsedStrength_DE:
+	.string "{STR_VAR_1} setzt STÄRKE ein!\p"
+	.string "Dank STÄRKE von {STR_VAR_1} kannst du\n"
+	.string "jetzt Felsbrocken verschieben!$"
+
+Text_MonUsedWaterfall_DE:
+	.string "{STR_VAR_1} setzt KASKADE ein.$"
+
+Text_PictureBookShelf_DE:
+	.string "Eine Reihe POKéMON-Bilderbücher.$"
+
+Text_PokemonCenterBookShelf_DE:
+	.string "POKéMON-Zeitschriften!\n"
+	.string "POKéMON-FREUND…\p"
+	.string "POKéMON-HANDBUCH… SÜSSE POKéMON…$"
+
+Text_ShopShelf_DE:
+	.string "Die Regale sind voller\n"
+	.string "POKéMON-Fanartikel aller Art.$"
+
+Text_SprayWoreOff_DE:
+	.string "Die Wirkung von {STR_VAR_1} ist\n"
+	.string "verflogen…$"
+
+Text_SprayWoreOffAskUseAnother_DE:
+	.string "Die Wirkung von {STR_VAR_1} ist\n"
+	.string "verflogen! Noch eins benutzen?$"
+
+Text_SprayWoreOffAskUseX_DE:
+	.string "Die Wirkung von {STR_VAR_1} ist\n"
+	.string "verflogen… {STR_VAR_2} benutzen?$"
+
+Text_SprayWoreOffUseX_DE:
+	.string "{PLAYER} benutzt {STR_VAR_2}.$"
+
+Text_StrengthActivated_DE:
+	.string "Dank STÄRKE kannst du jetzt\n"
+	.string "Felsbrocken verschieben.$"
+
+Text_Vase_DE:
+	.string "Diese Vase sieht teuer aus… Ein Blick\n"
+	.string "hinein…\p"
+	.string "Aber sie ist leer.$"
+
+Text_VoiceRangOutDontRunAway_DE:
+	.string "Eine Stimme ruft: “Lauf nicht weg!”$"
+
+Text_WantToCut_DE:
+	.string "Diesen Baum könnte man mit\n"
+	.string "ZERSCHNEIDER fällen!\p"
+	.string "Möchtest du ZERSCHNEIDER einsetzen?$"
+
+Text_WantToDive_DE:
+	.string "Das Meer ist hier tief. Möchtest du\n"
+	.string "TAUCHER einsetzen?$"
+
+Text_WantToRockClimb_DE:
+	.string "Die Felswand ist steil. Möchtest du\n"
+	.string "KRAXLER einsetzen?$"
+
+Text_WantToSmash_DE:
+	.string "Dieser Felsen scheint zerbrechlich.\n"
+	.string "Möchtest du ZERTRÜMMERER einsetzen?$"
+
+Text_WantToStrength_DE:
+	.string "Ein großer Felsbrocken, aber ein\n"
+	.string "POKéMON könnte ihn vielleicht\l"
+	.string "wegschieben.\p"
+	.string "Möchtest du STÄRKE einsetzen?$"
+
+Text_WantToSurface_DE:
+	.string "Von oben fällt Licht herein. Möchtest\n"
+	.string "du TAUCHER einsetzen?$"
+
+Text_WantToWaterfall_DE:
+	.string "Ein großer Wasserfall. Möchtest du\n"
+	.string "KASKADE einsetzen?$"
+
+Text_WouldYouLikeToMixRecords_DE:
+	.string "Möchtest du mit anderen TRAINERN\n"
+	.string "Daten austauschen?$"
+
 Underwater_SeafloorCavern_Text_SubExplorer1_DE:
 	.string "“TAUCHBOOT-FORSCHER 1” steht auf dem\n"
 	.string "Rumpf.\p"
@@ -18776,6 +25729,21 @@ Underwater_SeafloorCavern_Text_SubExplorer1_DE:
 	.string "GRAPHITPORT CITY gestohlen hat!\p"
 	.string "TEAM AQUA muss hier an Land gegangen\n"
 	.string "sein.$"
+
+VSSeeker_Text_BatteryNotChargedNeedXSteps_DE:
+	.string "Der Akku ist nicht genug geladen.\p"
+	.string "Schritte bis zur vollen Ladung:\n"
+	.string "{STR_VAR_1}{PAUSE_UNTIL_PRESS}$"
+
+VSSeeker_Text_NoTrainersWithinRange_DE:
+	.string "In Reichweite sind keine TRAINER, die\n"
+	.string "kämpfen können…\p"
+	.string "Der KAMPFFAHNDER wurde ausgeschaltet.{PAUSE_UNTIL_PRESS}$"
+
+VSSeeker_Text_TrainersNotReady_DE:
+	.string "Die anderen TRAINER scheinen noch\n"
+	.string "nicht bereit für einen Kampf zu sein.\p"
+	.string "Warten wir noch etwas.{PAUSE_UNTIL_PRESS}$"
 
 VerdanturfTown_BattleTentLobby_Text_AttractionMutual_DE:
 	.string "Meine Gefühle für meine POKéMON… Die\n"
@@ -19473,3 +26441,267 @@ VictoryRoad_B2F_Text_VitoPostBattle_DE:
 	.string "Jetzt habe ich mein Selbstvertrauen\n"
 	.string "verloren… Vielleicht gehe ich nach\l"
 	.string "Hause…$"
+
+gText_AbnormalWeatherEnded_Rain_DE:
+	.string "Der gewaltige Wolkenbruch scheint\n"
+	.string "aufgehört zu haben…$"
+
+gText_AbnormalWeatherEnded_Sun_DE:
+	.string "Der intensive Sonnenschein scheint\n"
+	.string "nachgelassen zu haben…$"
+
+gText_AccessedBillsPC_DE:
+	.string "Zugriff auf BILLS PC.$"
+
+gText_AccessedLanettesPC_DE:
+	.string "Zugriff auf LANETTES PC.$"
+
+gText_AccessedPlayersPC_DE:
+	.string "Zugriff auf {PLAYER}s PC.$"
+
+gText_AccessedSomeonesPC_DE:
+	.string "Zugriff auf JEMANDES PC.$"
+
+gText_AlreadySavedFile_DE:
+	.string "Es gibt bereits einen Spielstand.\n"
+	.string "Möchtest du ihn überschreiben?$"
+
+gText_CoinCaseIsFull_DE:
+	.string "Schade! Der MÜNZKORB ist voll…$"
+
+gText_ConfirmSave_DE:
+	.string "Möchtest du das Spiel speichern?$"
+
+gText_DifferentSaveFile_DE:
+	.string "ACHTUNG!\p"
+	.string "Es ist bereits ein anderer Spielstand\n"
+	.string "gespeichert.\p"
+	.string "Wenn du jetzt speicherst, geht das\n"
+	.string "Abenteuer des anderen Spielstands mit\l"
+	.string "allen Items und POKéMON vollständig\l"
+	.string "verloren.\p"
+	.string "Möchtest du wirklich jetzt speichern\n"
+	.string "und den anderen Spielstand\l"
+	.string "überschreiben?$"
+
+gText_FollowerLostInThought_DE:
+	.string "{STR_VAR_1} scheint in Gedanken\n"
+	.string "versunken.$"
+
+gText_FollowerLovesYou_DE:
+	.string "{STR_VAR_1} schaut dich voller\n"
+	.string "Zuneigung an!$"
+
+gText_FoundXItems_DE:
+	.string "{PLAYER} findet {STR_VAR_1}x\n"
+	.string "{STR_VAR_2}!$"
+
+gText_HowMayIServeYou_DE:
+	.string "Willkommen!\p"
+	.string "Was darf es sein?$"
+
+gText_IllTakeYourPkmn_DE:
+	.string "Okay, ich nehme deine POKéMON für ein\n"
+	.string "paar Sekunden.$"
+
+gText_NicknameThisPokemon_DE:
+	.string "Möchtest du {STR_VAR_1} einen\n"
+	.string "Spitznamen geben?$"
+
+gText_NoMoreRoomForPokemon_DE:
+	.string "Es ist kein Platz mehr für POKéMON!\p"
+	.string "Die POKéMON-BOXEN sind voll!$"
+
+gText_NoRoomLeftForAnother_DE:
+	.string "Schade! Für ein weiteres {STR_VAR_2}\n"
+	.string "ist kein Platz mehr…$"
+
+gText_NothingToPutThemIn_DE:
+	.string "Schade! Du hast nichts, um sie\n"
+	.string "aufzubewahren…$"
+
+gText_NoticesGoldCard_DE:
+	.string "D-diese Karte… Ist das etwa… Der\n"
+	.string "GOLDPASS?!\p"
+	.string "Oh, wie herrlich das Gold glänzt! Die\n"
+	.string "vier Sterne funkeln richtig!\p"
+	.string "Ich habe schon einige TRAINER mit\n"
+	.string "SILBERPASS gesehen, aber {PLAYER}, du\l"
+	.string "bist der erste TRAINER mit GOLDPASS,\l"
+	.string "den ich je gesehen habe!\p"
+	.string "Okay, {PLAYER}, bitte erweise mir die\n"
+	.string "Ehre, deine POKéMON zu heilen!$"
+
+gText_ObtainedTheItem_DE:
+	.string "{STR_VAR_2} erhalten!$"
+
+gText_ObtainedTheItems_DE:
+	.string "{STR_VAR_1}x {STR_VAR_2} erhalten!$"
+
+gText_PkmnSentToPCAfterCatch_DE:
+	.string "{STR_VAR_2} wurde auf {B_PC_CREATOR_NAME} PC übertragen.\p"
+	.string "Es wurde in BOX “{STR_VAR_1}” abgelegt.$"
+
+gText_PkmnTransferredSomeonesPC_DE:
+	.string "{STR_VAR_2} wurde auf JEMANDES PC\n"
+	.string "übertragen.\p"
+	.string "Es wurde in BOX “{STR_VAR_1}” abgelegt.$"
+
+gText_PkmnTransferredSomeonesPCBoxFull_DE:
+	.string "BOX “{STR_VAR_3}” auf JEMANDES PC war\n"
+	.string "voll.\p"
+	.string "{STR_VAR_2} wurde in BOX “{STR_VAR_1}”\n"
+	.string "übertragen.$"
+
+gText_PlayerFoundItems_DE:
+	.string "{PLAYER} findet {STR_VAR_1}x\n"
+	.string "{STR_VAR_2}!$"
+
+gText_PlayerFoundOneItem_DE:
+	.string "{PLAYER} findet {STR_VAR_2}!$"
+
+gText_PlayerObtainedTheMon_DE:
+	.string "{PLAYER} erhält {STR_VAR_1}!$"
+
+gText_PlayerPutItemInBag_DE:
+	.string "{PLAYER} steckt {STR_VAR_2} in den\n"
+	.string "BEUTEL.$"
+
+gText_PlayerSavedGame_DE:
+	.string "{PLAYER} hat das Spiel gespeichert.$"
+
+gText_PlayerUsedSurf_DE:
+	.string "{STR_VAR_1} setzt SURFER ein!$"
+
+gText_PlayerWhatCanIDoForYou_DE:
+	.string "{PLAYER}, willkommen!\p"
+	.string "Was kann ich für dich tun?$"
+
+gText_PleaseComeAgain_DE:
+	.string "Beehre uns bald wieder!$"
+
+gText_PutCoinsAwayInCoinCase_DE:
+	.string "{PLAYER} steckt die JETONS in den\n"
+	.string "MÜNZKORB.$"
+
+gText_PutItemInPocket_DE:
+	.string "{PLAYER} steckt {STR_VAR_2} in die\n"
+	.string "TASCHE {STR_VAR_3}.$"
+
+gText_RestoredPkmnToFullHealth_DE:
+	.string "Danke fürs Warten.\p"
+	.string "Deine POKéMON sind wieder topfit.$"
+
+gText_SaveError_DE:
+	.string "Speicherfehler.\p"
+	.string "Bitte tausche den Speicherbaustein\n"
+	.string "aus.$"
+
+gText_SavingDontTurnOff_DE:
+	.string "SPEICHERN… SCHALTE DAS GERÄT NICHT\n"
+	.string "AUS.$"
+
+gText_StorageSystemOpened_DE:
+	.string "POKéMON-Lagerungssystem geöffnet.$"
+
+gText_ThankYouForWaiting_DE:
+	.string "Danke fürs Warten.$"
+
+gText_TheBagIsFull_DE:
+	.string "Der BEUTEL ist voll…$"
+
+gText_TheDecorWasTransferredToThePC_DE:
+	.string "{STR_VAR_2} wurde auf den PC\n"
+	.string "übertragen.$"
+
+gText_TooBadBagIsFull_DE:
+	.string "Schade! Der BEUTEL ist voll…$"
+
+gText_WantToUseSurf_DE:
+	.string "Das Wasser ist tiefblau… Möchtest du\n"
+	.string "SURFER einsetzen?$"
+
+gText_WantsToFly_DE:
+	.string "{STR_VAR_1} blickt unruhig zum Himmel.\p"
+	.string "Möchtest du FLIEGEN einsetzen?$"
+
+gText_WeHopeToSeeYouAgain_DE:
+	.string "Wir hoffen, dich bald wiederzusehen!$"
+
+gText_WelcomeCutShort_DE:
+	.string "Hallo und willkommen im POKéMON-CENTER.\p"
+	.string "Wir bringen deine erschöpften POKéMON\n"
+	.string "wieder ganz zu Kräften.\p"
+	.string "Möchtest du…$"
+
+gText_WhichPCShouldBeAccessed_DE:
+	.string "Auf welchen PC möchtest du zugreifen?$"
+
+gText_WouldYouLikeToRestYourPkmn_DE:
+	.string "Hallo und willkommen im POKéMON-CENTER.\p"
+	.string "Wir bringen deine erschöpften POKéMON\n"
+	.string "wieder ganz zu Kräften.\p"
+	.string "Möchtest du deine POKéMON ausruhen\n"
+	.string "lassen?$"
+
+gText_YouWantTheUsual_DE:
+	.string "Schön, dich zu sehen, {PLAYER}! Wie\n"
+	.string "immer, nehme ich an?$"
+
+sText_FullParty_DE:
+	.string "Oh, dein Team scheint voll zu sein.\p"
+	.string "Bitte komm wieder, wenn du ein POKéMON\n"
+	.string "im PC abgelegt hast.$"
+
+sText_LostSignal_DE:
+	.string "Keine Reaktion. Das Signal ist verloren!$"
+
+sText_MysteryGiftEgg_DE:
+	.string "Danke, dass du das\n"
+	.string "GEHEIMGESCHENK-System nutzt.\p"
+	.string "Das POKéMON-CENTER hat ein Geschenk\n"
+	.string "für dich: ein POKéMON-EI!\p"
+	.string "Bitte zieh es mit Liebe und Zuneigung\n"
+	.string "auf.$"
+
+sText_MysteryGiftVisitingTrainerArrived_DE:
+	.string "Danke, dass du das\n"
+	.string "GEHEIMGESCHENK-System nutzt.\p"
+	.string "Ein TRAINER ist in XENEROVILLE\n"
+	.string "eingetroffen und sucht dich.\p"
+	.string "Wir hoffen, du hast Spaß beim Kampf\n"
+	.string "gegen den Gast-TRAINER.\p"
+	.string "Mit anderen Passwörtern kannst du\n"
+	.string "weitere TRAINER einladen.\p"
+	.string "Such doch nach anderen Passwörtern,\n"
+	.string "die funktionieren.$"
+
+sText_MysteryGiftVisitingTrainerInstructions_DE:
+	.string "Danke, dass du das\n"
+	.string "GEHEIMGESCHENK-System nutzt.\p"
+	.string "Mit dieser WUNDERKARTE kannst du an\n"
+	.string "einer Umfrage im POKéMON-SUPERMARKT\l"
+	.string "teilnehmen.\p"
+	.string "Mit diesen Umfragen kannst du TRAINER\n"
+	.string "nach XENEROVILLE einladen.\p"
+	.string "…Hier ein geheimes Passwort für eine\n"
+	.string "Umfrage:\p"
+	.string "“GIVE ME AWESOME TRAINER”\p"
+	.string "Trag das in eine Umfrage ein und schick\n"
+	.string "es an das\l"
+	.string "DRAHTLOS-KOMMUNIKATIONSSYSTEM.$"
+
+sText_NotFoundNearby_DE:
+	.string "In der Nähe wurde nichts gefunden.\n"
+	.string "Versuch es in einem anderen Gebiet!$"
+
+sText_PokemonGotAway_DE:
+	.string "Das POKéMON ist entkommen!$"
+
+sText_TooDark_DE:
+	.string "Es ist zu dunkel, um nach POKéMON zu\n"
+	.string "suchen!$"
+
+sText_TryMovingSlower_DE:
+	.string "Das POKéMON ist entkommen! Beweg dich\n"
+	.string "langsamer.$"

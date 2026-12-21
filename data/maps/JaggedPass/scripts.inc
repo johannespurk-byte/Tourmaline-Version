@@ -148,7 +148,7 @@ JaggedPass_EventScript_Autumn::
 	end
 
 JaggedPass_Text_EricIntro:
-	tm_de 366
+	tm_de 399
 	.string "MT. CHIMNEY's JAGGED PASS…\p"
 	.string "Now this is what I've always wanted\n"
 	.string "in a mountain.\p"
@@ -156,138 +156,138 @@ JaggedPass_Text_EricIntro:
 	.string "It rocks my soul!$"
 
 JaggedPass_Text_EricDefeat:
-	tm_de 365
+	tm_de 398
 	.string "Losing left me bitter!$"
 
 JaggedPass_Text_EricPostBattle:
-	tm_de 367
+	tm_de 400
 	.string "Yes, I did lose at POKéMON…\p"
 	.string "But, when it comes to the love of\n"
 	.string "the mountains, I have you beat!$"
 
 JaggedPass_Text_DianaIntro:
-	tm_de 359
+	tm_de 392
 	.string "This place isn't your casual hike.\n"
 	.string "It's not suited for a picnic.$"
 
 JaggedPass_Text_DianaDefeat:
-	tm_de 358
+	tm_de 391
 	.string "Ohhh, no!\n"
 	.string "The ground is too bumpy…$"
 
 JaggedPass_Text_DianaPostBattle:
-	tm_de 360
+	tm_de 393
 	.string "Did you know?\p"
 	.string "Some people cleverly ride their\n"
 	.string "bicycles up this horribly bumpy pass.$"
 
 JaggedPass_Text_DianaRegister:
-	tm_de 362
+	tm_de 395
 	.string "Will you ever be back in this area?\n"
 	.string "If you do return, I'd like a rematch.$"
 
 JaggedPass_Text_DianaRematchIntro:
-	tm_de 364
+	tm_de 397
 	.string "Picnics are fun wherever you go.\n"
 	.string "Just like POKéMON!$"
 
 JaggedPass_Text_DianaRematchDefeat:
-	tm_de 363
+	tm_de 396
 	.string "I only lost because the ground is\n"
 	.string "too bumpy!$"
 
 JaggedPass_Text_DianaPostRematch:
-	tm_de 361
+	tm_de 394
 	.string "I'll forget about losing and just\n"
 	.string "enjoy this bumpy hike.$"
 
 JaggedPass_Text_EthanIntro:
-	tm_de 369
+	tm_de 402
 	.string "JAGGED PASS is hard to walk on.\n"
 	.string "It's a good place for training.$"
 
 JaggedPass_Text_EthanDefeat:
-	tm_de 368
+	tm_de 401
 	.string "It was all over while we were still\n"
 	.string "trying to find a good footing…$"
 
 JaggedPass_Text_EthanPostBattle:
-	tm_de 370
+	tm_de 403
 	.string "If I had an ACRO BIKE, I'd be able to\n"
 	.string "jump ledges.$"
 
 JaggedPass_Text_EthanRegister:
-	tm_de 372
+	tm_de 405
 	.string "When I get more used to this bumpiness,\n"
 	.string "I'll be sure to win!\p"
 	.string "Can you register me in your POKéNAV?$"
 
 JaggedPass_Text_EthanRematchIntro:
-	tm_de 374
+	tm_de 407
 	.string "I got used to this bumpiness.\n"
 	.string "I sing while I climb now.$"
 
 JaggedPass_Text_EthanRematchDefeat:
-	tm_de 373
+	tm_de 406
 	.string "It's still not easy to battle on this\n"
 	.string "bumpy ground…$"
 
 JaggedPass_Text_EthanPostRematch:
-	tm_de 371
+	tm_de 404
 	.string "I should get an ACRO BIKE from RYDEL\n"
 	.string "in MAUVILLE CITY…$"
 
 JaggedPass_Text_GruntIntro:
-	tm_de 377
+	tm_de 410
 	.string "Wah!\n"
 	.string "What are you doing here?\p"
 	.string "What am I doing in a place like this?\p"
 	.string "What business is it of yours?$"
 
 JaggedPass_Text_GruntDefeat:
-	tm_de 376
+	tm_de 409
 	.string "Urrrgh…\p"
 	.string "I should've ducked into our HIDEOUT\n"
 	.string "right away…$"
 
 JaggedPass_Text_GoWhereverYouWant:
-	tm_de 375
+	tm_de 408
 	.string "Okay, oh-kay!\n"
 	.string "I admit it--you're strong!\p"
 	.string "Don't worry about me.\n"
 	.string "Go wherever you want!$"
 
 JaggedPass_Text_BoulderShakingInResponseToEmblem:
-	tm_de 357
+	tm_de 390
 	.string "Oh! This boulder is shaking in response\n"
 	.string "to the MAGMA EMBLEM!$"
 
 JaggedPass_Text_JulioIntro:
-	tm_de 379
+	tm_de 412
 	.string "Aiyeeh! It's awfully scary to shoot\n"
 	.string "down the mountain in one go!$"
 
 JaggedPass_Text_JulioDefeat:
-	tm_de 378
+	tm_de 411
 	.string "I feel like I'm falling apart…$"
 
 JaggedPass_Text_JulioPostBattle:
-	tm_de 380
+	tm_de 413
 	.string "My bicycle bounced around so much,\n"
 	.string "my rear end's sore…$"
 
 JaggedPass_Text_AutumnIntro:
-	tm_de 355
+	tm_de 388
 	.string "I climb this hill every day.\n"
 	.string "I have confidence in my strength!$"
 
 JaggedPass_Text_AutumnDefeat:
-	tm_de 354
+	tm_de 387
 	.string "Hmm…\n"
 	.string "What went wrong?$"
 
 JaggedPass_Text_AutumnPostBattle:
-	tm_de 356
+	tm_de 389
 	.string "What is that odd rock protrusion\n"
 	.string "a little up the hill from here?$"
 

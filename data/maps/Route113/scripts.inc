@@ -133,31 +133,31 @@ Route113_EventScript_Wyatt::
 	end
 
 Route113_Text_AshCanBeFashionedIntoGlass:
-	tm_de 1916
+	tm_de 2384
 	.string "Wahahaha! Today's technology is a\n"
 	.string "wondrous thing!\p"
 	.string "Take this volcanic ash here.\n"
 	.string "It can be fashioned into glass.$"
 
 Route113_Text_FunWalkingThroughAsh:
-	tm_de 1917
+	tm_de 2391
 	.string "It's fun walking through the volcano's\n"
 	.string "ashes on the ground and grass.\p"
 	.string "You can see where you walked--it's\n"
 	.string "really neat!$"
 
 Route113_Text_RouteSign111:
-	tm_de 1919
+	tm_de 2414
 	.string "ROUTE 113\n"
 	.string "{RIGHT_ARROW} ROUTE 111$"
 
 Route113_Text_RouteSignFallarbor:
-	tm_de 1920
+	tm_de 2415
 	.string "ROUTE 113\n"
 	.string "{LEFT_ARROW} FALLARBOR TOWN$"
 
 Route113_Text_TrainerTipsRegisterKeyItems:
-	tm_de 1921
+	tm_de 2427
 	.string "TRAINER TIPS\p"
 	.string "You may register one of the KEY ITEMS\n"
 	.string "in your BAG as SELECT.\p"
@@ -165,7 +165,7 @@ Route113_Text_TrainerTipsRegisterKeyItems:
 	.string "the registered item conveniently.$"
 
 Route113_Text_GlassWorkshopSign:
-	tm_de 1918
+	tm_de 2392
 	.string "GLASS WORKSHOP\n"
 	.string "“Turning Volcanic Ash into Glass Items”$"
 
