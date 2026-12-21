@@ -3499,6 +3499,12 @@ static void TryDoEventsBeforeFirstTurn(void)
         gBattleStruct->eventState.beforeFirstTurn++;
         break;
     case FIRST_TURN_EVENTS_TOTEM_BOOST:
+        // Tourmaline: the opening of a raid
+        if (Tourmaline_RaidOpeningPending())
+        {
+            BattleScriptPushCursorAndCallback(BattleScript_TourmalineRaidOpening);
+            return;
+        }
         for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
         {
             if (gQueuedStatBoosts[battler].stats == 0)

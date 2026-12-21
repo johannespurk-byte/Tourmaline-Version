@@ -5010,6 +5010,10 @@ BattleScript_BelchFails::
 	goto BattleScript_MoveEnd
 
 @ Tourmaline: a raid boss enters its next phase (src/tourmaline_raid.c)
+BattleScript_TourmalineRaidOpening::
+	call BattleScript_TourmalineRaidPhase
+	end3
+
 BattleScript_TourmalineRaidPhase::
 	flushtextbox
 	callnative BS_TourmalineRaidBegin
@@ -5024,7 +5028,7 @@ BattleScript_TourmalineRaidPhase::
 	datahpupdate BS_SCRIPTING, ASSURANCE_IGNORE
 BattleScript_TourmalineRaidMega:
 	callnative BS_TourmalineRaidTryMega
-	.4byte BattleScript_TourmalineRaidBoosts
+	.4byte BattleScript_TourmalineRaidAbility
 	printstring STRINGID_TOURMALINE_RAID
 	waitmessage B_WAIT_TIME_LONG
 	handleformchange BS_SCRIPTING, 0
@@ -5035,14 +5039,55 @@ BattleScript_TourmalineRaidMega:
 	printstring STRINGID_TOURMALINE_RAID
 	waitmessage B_WAIT_TIME_LONG
 	switchinabilities BS_SCRIPTING
+BattleScript_TourmalineRaidAbility:
+	callnative BS_TourmalineRaidAbility
+	.4byte BattleScript_TourmalineRaidBoosts
+	printstring STRINGID_TOURMALINE_RAID
+	waitmessage B_WAIT_TIME_LONG
+	switchinabilities BS_SCRIPTING
 BattleScript_TourmalineRaidBoosts:
 	callnative BS_TourmalineRaidBoosts
 	.4byte BattleScript_TourmalineRaidMoves
+	playanimation BS_SCRIPTING, B_ANIM_STATS_CHANGE, sB_ANIM_ARG1
+	waitanimation
 	printstring STRINGID_TOURMALINE_RAID
 	waitmessage B_WAIT_TIME_LONG
 BattleScript_TourmalineRaidMoves:
 	callnative BS_TourmalineRaidMoves
+	.4byte BattleScript_TourmalineRaidShield
+	printstring STRINGID_TOURMALINE_RAID
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_TourmalineRaidShield:
+	callnative BS_TourmalineRaidShield
+	.4byte BattleScript_TourmalineRaidWeather
+	printstring STRINGID_TOURMALINE_RAID
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_TourmalineRaidWeather:
+	callnative BS_TourmalineRaidWeather
+	.4byte BattleScript_TourmalineRaidTerrain
+	printstring STRINGID_TOURMALINE_RAID
+	waitmessage B_WAIT_TIME_LONG
+	playanimation_var BS_BATTLER_0, sB_ANIM_ARG1
+	call BattleScript_ActivateWeatherAbilities
+BattleScript_TourmalineRaidTerrain:
+	callnative BS_TourmalineRaidTerrain
+	.4byte BattleScript_TourmalineRaidPlayerStatus
+	printstring STRINGID_TOURMALINE_RAID
+	waitmessage B_WAIT_TIME_LONG
+	playanimation BS_BATTLER_0, B_ANIM_RESTORE_BG
+	call BattleScript_ActivateTerrainEffects
+BattleScript_TourmalineRaidPlayerStatus:
+	callnative BS_TourmalineRaidPlayerStatus
+	.4byte BattleScript_TourmalineRaidPlayerStats
+	statusanimation BS_TARGET
+	updatestatusicon BS_TARGET
+	printstring STRINGID_TOURMALINE_RAID
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_TourmalineRaidPlayerStats:
+	callnative BS_TourmalineRaidPlayerStats
 	.4byte BattleScript_TourmalineRaidEnd
+	playanimation BS_TARGET, B_ANIM_STATS_CHANGE, sB_ANIM_ARG1
+	waitanimation
 	printstring STRINGID_TOURMALINE_RAID
 	waitmessage B_WAIT_TIME_LONG
 BattleScript_TourmalineRaidEnd:

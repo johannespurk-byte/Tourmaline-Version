@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_lang.h"
 #include "malloc.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -111,6 +112,7 @@ enum {
     MENU_CATALOG_MOWER,
     MENU_CHANGE_FORM,
     MENU_CHANGE_ABILITY,
+    MENU_SCALE_TO_CAP,
     MENU_FIELD_MOVES
 };
 
@@ -186,7 +188,7 @@ struct PartyMenuInternal
     u32 spriteIdCancelPokeball:7;
     u32 messageId:14;
     u8 windowId[3];
-    u8 actions[8];
+    u8 actions[9];
     u8 numActions;
     // In vanilla Emerald, only the first 0xB0 hwords (0x160 bytes) are actually used.
     // However, a full 0x100 hwords (0x200 bytes) are allocated.
@@ -483,6 +485,8 @@ static void CursorCb_CatalogFan(u8);
 static void CursorCb_CatalogMower(u8);
 static void CursorCb_ChangeForm(u8);
 static void CursorCb_ChangeAbility(u8);
+static void CursorCb_ScaleToCap(u8);
+static EWRAM_DATA bool8 sScalingToCap;
 void TryItemHoldFormChange(struct Pokemon *mon, s8 slotId, enum BattleTrainer trainer);
 static void ShowMoveSelectWindow(u8 slot);
 static void Task_HandleWhichMoveInput(u8 taskId);
@@ -2992,6 +2996,9 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
             AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_MAIL);
         else
             AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_ITEM);
+        // Tourmaline
+        if (!GetMonData(&mons[slotId], MON_DATA_IS_EGG))
+            AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SCALE_TO_CAP);
     }
     AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_CANCEL1);
 }
@@ -6075,6 +6082,7 @@ static void PartyMenuTryEvolution(u8 taskId)
     {
         GetEvolutionTargetSpecies(mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStopEvo, DO_EVO);
         FreePartyPointers();
+        sScalingToCap = FALSE;
         if (GetItemFieldFunc(gSpecialVar_ItemId) == ItemUseOutOfBattle_RareCandy && gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD && CheckBagHasItem(gSpecialVar_ItemId, 1))
             gCB2_AfterEvolution = CB2_ReturnToPartyMenuUsingRareCandy;
         else
@@ -6084,7 +6092,12 @@ static void PartyMenuTryEvolution(u8 taskId)
     }
     else
     {
-        if (gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD && CheckBagHasItem(gSpecialVar_ItemId, 1))
+        if (sScalingToCap)
+        {
+            sScalingToCap = FALSE;
+            gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+        }
+        else if (gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD && CheckBagHasItem(gSpecialVar_ItemId, 1))
             gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
         else
             gTasks[taskId].func = Task_ClosePartyMenuAfterText;
@@ -6988,6 +7001,58 @@ static void CursorCb_ChangeAbility(u8 taskId)
 {
     gSpecialVar_Result = 1;
     TryMultichoiceFormChange(taskId);
+}
+
+// Tourmaline: SCALE TO CAP raises the Pokémon to the level cap (src/caps.c). It then goes
+// through the same steps as a Rare Candy: the stats, the new moves and its evolution.
+static const u8 sText_ScaledToCap_EN[] = _("{STR_VAR_1} was raised to\nLv. {STR_VAR_2}!");
+static const u8 sText_ScaledToCap_DE[] = _("{STR_VAR_1} wurde auf\nLv. {STR_VAR_2} gebracht!");
+static const u8 sText_AlreadyAtCap_EN[] = _("{STR_VAR_1} has already reached\nthe level cap (Lv. {STR_VAR_2})!{PAUSE_UNTIL_PRESS}");
+static const u8 sText_AlreadyAtCap_DE[] = _("{STR_VAR_1} hat das Level-Cap\n(Lv. {STR_VAR_2}) schon erreicht!{PAUSE_UNTIL_PRESS}");
+
+static void CursorCb_ScaleToCap(u8 taskId)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
+    struct PartyMenuInternal *ptr = sPartyMenuInternal;
+    u32 cap = Tourmaline_GetScaleLevelCap();
+    u32 exp;
+
+    PlaySE(SE_SELECT);
+    PartyMenuRemoveWindow(&ptr->windowId[0]);
+    PartyMenuRemoveWindow(&ptr->windowId[1]);
+    GetMonNickname(mon, gStringVar1);
+    ConvertIntToDecimalStringN(gStringVar2, cap, STR_CONV_MODE_LEFT_ALIGN, 3);
+
+    sInitialLevel = GetMonData(mon, MON_DATA_LEVEL);
+    if (sInitialLevel >= cap)
+    {
+        sInitialLevel = 0;
+        sFinalLevel = 0;
+        StringExpandPlaceholders(gStringVar4, TM_TEXT(sText_AlreadyAtCap_EN, sText_AlreadyAtCap_DE));
+        DisplayPartyMenuMessage(gStringVar4, TRUE);
+        ScheduleBgCopyTilemapToVram(2);
+        gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+        return;
+    }
+
+    BufferMonStatsToTaskData(mon, ptr->data);
+    exp = gExperienceTables[gSpeciesInfo[GetMonData(mon, MON_DATA_SPECIES)].growthRate][cap];
+    SetMonData(mon, MON_DATA_EXP, &exp);
+    CalculateMonStats(mon);
+    BufferMonStatsToTaskData(mon, &ptr->data[NUM_STATS]);
+    sFinalLevel = GetMonData(mon, MON_DATA_LEVEL);
+    sScalingToCap = TRUE;
+    gSpecialVar_ItemId = ITEM_NONE;
+    gPartyMenuUseExitCallback = FALSE;
+    UpdateMonDisplayInfoAfterRareCandy(gPartyMenu.slotId, mon);
+    PlayFanfareByFanfareNum(FANFARE_LEVEL_UP);
+    // the display above uses the string buffers too
+    GetMonNickname(mon, gStringVar1);
+    ConvertIntToDecimalStringN(gStringVar2, sFinalLevel, STR_CONV_MODE_LEFT_ALIGN, 3);
+    StringExpandPlaceholders(gStringVar4, TM_TEXT(sText_ScaledToCap_EN, sText_ScaledToCap_DE));
+    DisplayPartyMenuMessage(gStringVar4, TRUE);
+    ScheduleBgCopyTilemapToVram(2);
+    gTasks[taskId].func = Task_DisplayLevelUpStatsPg1;
 }
 
 void TryItemHoldFormChange(struct Pokemon *mon, s8 slotId, enum BattleTrainer trainer)

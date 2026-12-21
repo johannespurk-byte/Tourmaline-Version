@@ -877,6 +877,13 @@ void ItemUseOutOfBattle_ResetEVs(u8 taskId)
     SetUpItemUseCallback(taskId);
 }
 
+// Tourmaline: src/tourmaline_items.c
+void ItemUseOutOfBattle_TourmalineInfinityVitamin(u8 taskId)
+{
+    gItemUseCB = ItemUseCB_TourmalineInfinityVitamin;
+    SetUpItemUseCallback(taskId);
+}
+
 void ItemUseOutOfBattle_ReduceEV(u8 taskId)
 {
     gItemUseCB = ItemUseCB_ReduceEV;

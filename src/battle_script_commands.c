@@ -9351,6 +9351,60 @@ void BS_TourmalineRaidMoves(void)
         gBattlescriptCurrInstr = cmd->skipInstr;
 }
 
+void BS_TourmalineRaidAbility(void)
+{
+    NATIVE_ARGS(const u8 *skipInstr);
+    if (Tourmaline_RaidAbility())
+        gBattlescriptCurrInstr = cmd->nextInstr;
+    else
+        gBattlescriptCurrInstr = cmd->skipInstr;
+}
+
+void BS_TourmalineRaidShield(void)
+{
+    NATIVE_ARGS(const u8 *skipInstr);
+    if (Tourmaline_RaidShield())
+        gBattlescriptCurrInstr = cmd->nextInstr;
+    else
+        gBattlescriptCurrInstr = cmd->skipInstr;
+}
+
+void BS_TourmalineRaidWeather(void)
+{
+    NATIVE_ARGS(const u8 *skipInstr);
+    if (Tourmaline_RaidWeather())
+        gBattlescriptCurrInstr = cmd->nextInstr;
+    else
+        gBattlescriptCurrInstr = cmd->skipInstr;
+}
+
+void BS_TourmalineRaidTerrain(void)
+{
+    NATIVE_ARGS(const u8 *skipInstr);
+    if (Tourmaline_RaidTerrain())
+        gBattlescriptCurrInstr = cmd->nextInstr;
+    else
+        gBattlescriptCurrInstr = cmd->skipInstr;
+}
+
+void BS_TourmalineRaidPlayerStatus(void)
+{
+    NATIVE_ARGS(const u8 *skipInstr);
+    if (Tourmaline_RaidPlayerStatus())
+        gBattlescriptCurrInstr = cmd->nextInstr;
+    else
+        gBattlescriptCurrInstr = cmd->skipInstr;
+}
+
+void BS_TourmalineRaidPlayerStats(void)
+{
+    NATIVE_ARGS(const u8 *skipInstr);
+    if (Tourmaline_RaidPlayerStats())
+        gBattlescriptCurrInstr = cmd->nextInstr;
+    else
+        gBattlescriptCurrInstr = cmd->skipInstr;
+}
+
 void BS_TourmalineRaidEnd(void)
 {
     NATIVE_ARGS();

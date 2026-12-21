@@ -7307,6 +7307,115 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_Glimmoranite,
     },
 
+    // Tourmaline: the Infinity vitamins
+    [ITEM_INFINITY_HP_UP] =
+    {
+        .name = ITEM_NAME("Infinity HP Up"),
+        .price = 0,
+        .importance = 1,
+        .description = COMPOUND_STRING(
+            "Never runs out.\n"
+            "Maxes out the\n"
+            "HP EVs."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_STAT_BOOST_DRINK,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TourmalineInfinityVitamin,
+        .secondaryId = 0,
+        .iconPic = gItemIcon_HPUp,
+        .iconPalette = gItemIconPalette_InfinityHPUp,
+    },
+
+    [ITEM_INFINITY_PROTEIN] =
+    {
+        .name = ITEM_NAME("Infinity Protein"),
+        .price = 0,
+        .importance = 1,
+        .description = COMPOUND_STRING(
+            "Never runs out.\n"
+            "Maxes out the\n"
+            "Attack EVs."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_STAT_BOOST_DRINK,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TourmalineInfinityVitamin,
+        .secondaryId = 1,
+        .iconPic = gItemIcon_Vitamin,
+        .iconPalette = gItemIconPalette_InfinityProtein,
+    },
+
+    [ITEM_INFINITY_IRON] =
+    {
+        .name = ITEM_NAME("Infinity Iron"),
+        .price = 0,
+        .importance = 1,
+        .description = COMPOUND_STRING(
+            "Never runs out.\n"
+            "Maxes out the\n"
+            "Defense EVs."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_STAT_BOOST_DRINK,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TourmalineInfinityVitamin,
+        .secondaryId = 2,
+        .iconPic = gItemIcon_Vitamin,
+        .iconPalette = gItemIconPalette_InfinityIron,
+    },
+
+    [ITEM_INFINITY_CARBOS] =
+    {
+        .name = ITEM_NAME("Infinity Carbos"),
+        .price = 0,
+        .importance = 1,
+        .description = COMPOUND_STRING(
+            "Never runs out.\n"
+            "Maxes out the\n"
+            "Speed EVs."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_STAT_BOOST_DRINK,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TourmalineInfinityVitamin,
+        .secondaryId = 3,
+        .iconPic = gItemIcon_Vitamin,
+        .iconPalette = gItemIconPalette_InfinityCarbos,
+    },
+
+    [ITEM_INFINITY_CALCIUM] =
+    {
+        .name = ITEM_NAME("Infinity Calcium"),
+        .price = 0,
+        .importance = 1,
+        .description = COMPOUND_STRING(
+            "Never runs out.\n"
+            "Maxes out the\n"
+            "Sp. Atk EVs."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_STAT_BOOST_DRINK,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TourmalineInfinityVitamin,
+        .secondaryId = 4,
+        .iconPic = gItemIcon_Vitamin,
+        .iconPalette = gItemIconPalette_InfinityCalcium,
+    },
+
+    [ITEM_INFINITY_ZINC] =
+    {
+        .name = ITEM_NAME("Infinity Zinc"),
+        .price = 0,
+        .importance = 1,
+        .description = COMPOUND_STRING(
+            "Never runs out.\n"
+            "Maxes out the\n"
+            "Sp. Def EVs."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_STAT_BOOST_DRINK,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TourmalineInfinityVitamin,
+        .secondaryId = 5,
+        .iconPic = gItemIcon_Vitamin,
+        .iconPalette = gItemIconPalette_InfinityZinc,
+    },
+
 // Gems
 #if I_PRICE >= GEN_9
     #define GEM_PRICE 15000

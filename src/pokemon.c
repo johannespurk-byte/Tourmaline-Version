@@ -5094,7 +5094,7 @@ bool32 IsSpeciesInHoennDex(enum Species species)
 u16 GetBattleBGM(void)
 {
     if (Tourmaline_IsRaidActive())
-        return MUS_TM_VS_RAID;
+        return Tourmaline_GetRaidMusic();
     if (HasAnyBattleFlags(BATTLE_TYPE_LEGENDARY))
     {
         switch (GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES))

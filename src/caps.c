@@ -5,21 +5,22 @@
 #include "pokemon.h"
 
 
+// The level caps by badge: the first flag not yet set gives the cap.
+static const u32 sLevelCapFlagMap[][2] =
+{
+    {FLAG_BADGE01_GET, 15},
+    {FLAG_BADGE02_GET, 19},
+    {FLAG_BADGE03_GET, 24},
+    {FLAG_BADGE04_GET, 29},
+    {FLAG_BADGE05_GET, 31},
+    {FLAG_BADGE06_GET, 33},
+    {FLAG_BADGE07_GET, 42},
+    {FLAG_BADGE08_GET, 46},
+    {FLAG_IS_CHAMPION, 58},
+};
+
 u32 GetCurrentLevelCap(void)
 {
-    static const u32 sLevelCapFlagMap[][2] =
-    {
-        {FLAG_BADGE01_GET, 15},
-        {FLAG_BADGE02_GET, 19},
-        {FLAG_BADGE03_GET, 24},
-        {FLAG_BADGE04_GET, 29},
-        {FLAG_BADGE05_GET, 31},
-        {FLAG_BADGE06_GET, 33},
-        {FLAG_BADGE07_GET, 42},
-        {FLAG_BADGE08_GET, 46},
-        {FLAG_IS_CHAMPION, 58},
-    };
-
     u32 i;
 
     if (B_LEVEL_CAP_TYPE == LEVEL_CAP_FLAG_LIST)
@@ -115,4 +116,20 @@ u32 GetCurrentEVCap(void)
     }
 
     return MAX_TOTAL_EVS;
+}
+
+// Tourmaline: the level "SCALE TO CAP" in the party menu raises a Pokémon to. Without a level
+// cap in the config (B_LEVEL_CAP_TYPE), it is taken from the badges in sLevelCapFlagMap.
+u32 Tourmaline_GetScaleLevelCap(void)
+{
+    u32 i;
+
+    if (B_LEVEL_CAP_TYPE != LEVEL_CAP_NONE)
+        return GetCurrentLevelCap();
+    for (i = 0; i < ARRAY_COUNT(sLevelCapFlagMap); i++)
+    {
+        if (!FlagGet(sLevelCapFlagMap[i][0]))
+            return sLevelCapFlagMap[i][1];
+    }
+    return MAX_LEVEL;
 }

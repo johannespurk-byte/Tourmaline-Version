@@ -21,7 +21,7 @@ struct SecretCodeReward
     u32 amount;
 };
 
-#define MAX_SECRET_CODE_REWARDS 4
+#define MAX_SECRET_CODE_REWARDS 8
 
 struct SecretCode
 {

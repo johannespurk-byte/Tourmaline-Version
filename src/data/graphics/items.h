@@ -199,6 +199,14 @@ const u16 gItemIconPalette_HPUp[] = INCGFX_U16("graphics/items/icon_palettes/hp_
 const u32 gItemIcon_Vitamin[] = INCGFX_U32("graphics/items/icons/vitamin.png", ".4bpp.smol");
 const u16 gItemIconPalette_Protein[] = INCGFX_U16("graphics/items/icon_palettes/protein.pal", ".gbapal");
 
+// Tourmaline: the Infinity vitamins
+const u16 gItemIconPalette_InfinityHPUp[] = INCGFX_U16("graphics/items/icon_palettes/infinity_hp_up.pal", ".gbapal");
+const u16 gItemIconPalette_InfinityProtein[] = INCGFX_U16("graphics/items/icon_palettes/infinity_protein.pal", ".gbapal");
+const u16 gItemIconPalette_InfinityIron[] = INCGFX_U16("graphics/items/icon_palettes/infinity_iron.pal", ".gbapal");
+const u16 gItemIconPalette_InfinityCarbos[] = INCGFX_U16("graphics/items/icon_palettes/infinity_carbos.pal", ".gbapal");
+const u16 gItemIconPalette_InfinityCalcium[] = INCGFX_U16("graphics/items/icon_palettes/infinity_calcium.pal", ".gbapal");
+const u16 gItemIconPalette_InfinityZinc[] = INCGFX_U16("graphics/items/icon_palettes/infinity_zinc.pal", ".gbapal");
+
 const u16 gItemIconPalette_Iron[] = INCGFX_U16("graphics/items/icon_palettes/iron.pal", ".gbapal");
 
 const u16 gItemIconPalette_Calcium[] = INCGFX_U16("graphics/items/icon_palettes/calcium.pal", ".gbapal");

@@ -9701,6 +9701,8 @@ void RecalcBattlerStats(enum BattlerId battler, struct Pokemon *mon, bool32 isDy
             }
         }
     }
+    // Tourmaline: a raid boss keeps its raised HP through form changes
+    Tourmaline_RaidKeepHp(battler, mon, hp, oldMaxHp);
     if (gBattleMons[battler].volatiles.speedSwapped && GetConfig(B_MEGA_EVO_SPEED_SWAP) >= GEN_CHAMPIONS)
         CopyMonLevelAndBaseStatsToBattleMon(battler, mon, FALSE);
     else

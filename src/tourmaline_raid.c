@@ -1,37 +1,47 @@
 #include "global.h"
 #include "battle.h"
+#include "battle_anim.h"
 #include "battle_controllers.h"
 #include "battle_gimmick.h"
+#include "battle_message.h"
 #include "battle_setup.h"
 #include "battle_util.h"
 #include "event_data.h"
 #include "move.h"
 #include "pokemon.h"
+#include "random.h"
 #include "string_util.h"
 #include "tourmaline_lang.h"
 #include "tourmaline_raid.h"
+#include "constants/abilities.h"
 #include "constants/battle.h"
-#include "constants/flags.h"
+#include "constants/battle_anim.h"
 #include "constants/items.h"
 #include "constants/moves.h"
+#include "constants/songs.h"
 #include "constants/species.h"
 
 // Tourmaline: raid boss battles (see include/tourmaline_raid.h).
 
 #include "data/tourmaline_raids.h"
 
-STATIC_ASSERT(RAID_COUNT <= RAID_CLEARED_FLAGS_MAX, TooManyRaids);
+STATIC_ASSERT(RAID_COUNT <= TOURMALINE_MAX_RAIDS, TooManyRaids_RaiseTourmalineMaxRaids);
+
+#define PHASE_OPENING 0xFF
 
 struct RaidState
 {
     bool8 active;       // a raid battle is running
     bool8 pending;      // the boss reached the mark of its next phase
+    bool8 openingPending; // the opening of the raid is still to come
     bool8 finished;     // the last raid battle is over ...
     bool8 won;          // ... and the player won it
-    u8 id;
+    u16 id;
     u8 phase;           // the next phase to come
-    u8 curPhase;        // the phase being started right now
+    u8 curPhase;        // the phase being started right now (PHASE_OPENING for the opening)
+    u8 shield;          // % less damage the boss takes
     u8 savedBattler;    // gBattleScripting.battler before the phase script
+    u8 savedTarget;     // gBattlerTarget before the phase script
 };
 
 static EWRAM_DATA struct RaidState sRaid = {0};
@@ -41,14 +51,95 @@ static const u8 sText_Intro_EN[]     = _("The raid boss {B_OPPONENT_MON1_NAME}\n
 static const u8 sText_Intro_DE[]     = _("Der Raid-Boss {B_OPPONENT_MON1_NAME}\nstellt sich dir entgegen!\p");
 static const u8 sText_Phase_EN[]     = _("{B_OPPONENT_MON1_NAME} refuses to fall!\nIts power is rising!");
 static const u8 sText_Phase_DE[]     = _("{B_OPPONENT_MON1_NAME} will nicht fallen!\nSeine Kraft steigt!");
+static const u8 sText_Opening_EN[]   = _("{B_OPPONENT_MON1_NAME} gives off\na menacing aura!");
+static const u8 sText_Opening_DE[]   = _("Von {B_OPPONENT_MON1_NAME} geht eine\nbedrohliche Aura aus!");
 static const u8 sText_MegaReact_EN[] = _("{B_OPPONENT_MON1_NAME} is wrapped\nin a blinding light!");
 static const u8 sText_MegaReact_DE[] = _("{B_OPPONENT_MON1_NAME} wird von einem\ngrellen Licht umhüllt!");
 static const u8 sText_MegaDone_EN[]  = _("{B_OPPONENT_MON1_NAME} has Mega Evolved!\nIts true power is unleashed!");
 static const u8 sText_MegaDone_DE[]  = _("{B_OPPONENT_MON1_NAME} hat sich mega-\nentwickelt! Seine wahre Kraft erwacht!");
 static const u8 sText_Boosts_EN[]    = _("The aura around {B_OPPONENT_MON1_NAME}\nraises its stats!");
 static const u8 sText_Boosts_DE[]    = _("Die Aura von {B_OPPONENT_MON1_NAME}\nsteigert seine Werte!");
+static const u8 sText_Recover_EN[]   = _("{B_OPPONENT_MON1_NAME} shook off\nits lowered stats!");
+static const u8 sText_Recover_DE[]   = _("{B_OPPONENT_MON1_NAME} schüttelt seine\ngesenkten Werte ab!");
 static const u8 sText_Moves_EN[]     = _("{B_OPPONENT_MON1_NAME} has learned\nnew moves!");
 static const u8 sText_Moves_DE[]     = _("{B_OPPONENT_MON1_NAME} beherrscht jetzt\nneue Attacken!");
+static const u8 sText_Ability_EN[]   = _("{B_OPPONENT_MON1_NAME} awakened the\nability {B_BUFF1}!");
+static const u8 sText_Ability_DE[]   = _("{B_OPPONENT_MON1_NAME} erweckt die\nFähigkeit {B_BUFF1}!");
+static const u8 sText_Shield_EN[]    = _("A mighty barrier now protects\n{B_OPPONENT_MON1_NAME}!");
+static const u8 sText_Shield_DE[]    = _("Eine mächtige Barriere schützt\njetzt {B_OPPONENT_MON1_NAME}!");
+static const u8 sText_ShieldOff_EN[] = _("The barrier around\n{B_OPPONENT_MON1_NAME} shattered!");
+static const u8 sText_ShieldOff_DE[] = _("Die Barriere um {B_OPPONENT_MON1_NAME}\nist zerbrochen!");
+
+static const u8 *const sText_Weather[][2] =
+{
+    [RAID_WEATHER_RAIN]      = { COMPOUND_STRING("{B_OPPONENT_MON1_NAME} called down\na raging downpour!"),
+                                 COMPOUND_STRING("{B_OPPONENT_MON1_NAME} ruft einen\nheftigen Regen herbei!") },
+    [RAID_WEATHER_SUN]       = { COMPOUND_STRING("{B_OPPONENT_MON1_NAME} made the\nsunlight burn harshly!"),
+                                 COMPOUND_STRING("{B_OPPONENT_MON1_NAME} lässt die Sonne\ngnadenlos brennen!") },
+    [RAID_WEATHER_SANDSTORM] = { COMPOUND_STRING("{B_OPPONENT_MON1_NAME} whipped up\na sandstorm!"),
+                                 COMPOUND_STRING("{B_OPPONENT_MON1_NAME} entfacht\neinen Sandsturm!") },
+    [RAID_WEATHER_HAIL]      = { COMPOUND_STRING("{B_OPPONENT_MON1_NAME} summoned\na fierce hailstorm!"),
+                                 COMPOUND_STRING("{B_OPPONENT_MON1_NAME} beschwört\neinen Hagelsturm!") },
+    [RAID_WEATHER_SNOW]      = { COMPOUND_STRING("{B_OPPONENT_MON1_NAME} made\nthe snow fall!"),
+                                 COMPOUND_STRING("{B_OPPONENT_MON1_NAME} lässt\nSchnee fallen!") },
+    [RAID_WEATHER_FOG]       = { COMPOUND_STRING("{B_OPPONENT_MON1_NAME} shrouded\nthe field in fog!"),
+                                 COMPOUND_STRING("{B_OPPONENT_MON1_NAME} hüllt das\nFeld in Nebel!") },
+};
+
+static const u8 sWeatherIds[] =
+{
+    [RAID_WEATHER_RAIN]      = BATTLE_WEATHER_RAIN,
+    [RAID_WEATHER_SUN]       = BATTLE_WEATHER_SUN,
+    [RAID_WEATHER_SANDSTORM] = BATTLE_WEATHER_SANDSTORM,
+    [RAID_WEATHER_HAIL]      = BATTLE_WEATHER_HAIL,
+    [RAID_WEATHER_SNOW]      = BATTLE_WEATHER_SNOW,
+    [RAID_WEATHER_FOG]       = BATTLE_WEATHER_FOG,
+};
+
+static const u8 *const sText_Terrain[][2] =
+{
+    [RAID_TERRAIN_GRASSY]   = { COMPOUND_STRING("{B_OPPONENT_MON1_NAME} made grass\ngrow all over the field!"),
+                                COMPOUND_STRING("{B_OPPONENT_MON1_NAME} lässt überall\nGras sprießen!") },
+    [RAID_TERRAIN_MISTY]    = { COMPOUND_STRING("{B_OPPONENT_MON1_NAME} covered the\nfield in mist!"),
+                                COMPOUND_STRING("{B_OPPONENT_MON1_NAME} bedeckt das\nFeld mit Nebel!") },
+    [RAID_TERRAIN_ELECTRIC] = { COMPOUND_STRING("{B_OPPONENT_MON1_NAME} charged the\nfield with electricity!"),
+                                COMPOUND_STRING("{B_OPPONENT_MON1_NAME} lädt das Feld\nmit Elektrizität auf!") },
+    [RAID_TERRAIN_PSYCHIC]  = { COMPOUND_STRING("{B_OPPONENT_MON1_NAME} made the\nfield feel strange!"),
+                                COMPOUND_STRING("{B_OPPONENT_MON1_NAME} erfüllt das Feld\nmit Psycho-Kraft!") },
+};
+
+static const u8 sTerrainIds[] =
+{
+    [RAID_TERRAIN_GRASSY]   = B_TERRAIN_GRASSY,
+    [RAID_TERRAIN_MISTY]    = B_TERRAIN_MISTY,
+    [RAID_TERRAIN_ELECTRIC] = B_TERRAIN_ELECTRIC,
+    [RAID_TERRAIN_PSYCHIC]  = B_TERRAIN_PSYCHIC,
+};
+
+static const u8 *const sText_PlayerStatus[][2] =
+{
+    [RAID_STATUS_POISON]    = { COMPOUND_STRING("The aura poisoned\n{B_PLAYER_MON1_NAME}!"),
+                                COMPOUND_STRING("Die Aura hat {B_PLAYER_MON1_NAME}\nvergiftet!") },
+    [RAID_STATUS_TOXIC]     = { COMPOUND_STRING("The aura badly poisoned\n{B_PLAYER_MON1_NAME}!"),
+                                COMPOUND_STRING("Die Aura hat {B_PLAYER_MON1_NAME}\nschwer vergiftet!") },
+    [RAID_STATUS_BURN]      = { COMPOUND_STRING("The aura burned\n{B_PLAYER_MON1_NAME}!"),
+                                COMPOUND_STRING("Die Aura hat {B_PLAYER_MON1_NAME}\nverbrannt!") },
+    [RAID_STATUS_PARALYSIS] = { COMPOUND_STRING("The aura paralyzed\n{B_PLAYER_MON1_NAME}!"),
+                                COMPOUND_STRING("Die Aura hat {B_PLAYER_MON1_NAME}\nparalysiert!") },
+    [RAID_STATUS_SLEEP]     = { COMPOUND_STRING("The aura made\n{B_PLAYER_MON1_NAME} fall asleep!"),
+                                COMPOUND_STRING("Die Aura hat {B_PLAYER_MON1_NAME}\neinschlafen lassen!") },
+    [RAID_STATUS_FREEZE]    = { COMPOUND_STRING("The aura froze\n{B_PLAYER_MON1_NAME} solid!"),
+                                COMPOUND_STRING("Die Aura hat {B_PLAYER_MON1_NAME}\neingefroren!") },
+    [RAID_STATUS_FROSTBITE] = { COMPOUND_STRING("The aura gave\n{B_PLAYER_MON1_NAME} frostbite!"),
+                                COMPOUND_STRING("Die Aura hat {B_PLAYER_MON1_NAME}\nErfrierungen zugefügt!") },
+};
+
+static const u8 sText_PlayerDown_EN[]  = _("The aura weakens\n{B_PLAYER_MON1_NAME}!");
+static const u8 sText_PlayerDown_DE[]  = _("Die Aura schwächt\n{B_PLAYER_MON1_NAME}!");
+static const u8 sText_PlayerUp_EN[]    = _("The aura strengthens\n{B_PLAYER_MON1_NAME}!");
+static const u8 sText_PlayerUp_DE[]    = _("Die Aura stärkt\n{B_PLAYER_MON1_NAME}!");
+static const u8 sText_PlayerClear_EN[] = _("The aura wiped out the stat boosts\nof {B_PLAYER_MON1_NAME}!");
+static const u8 sText_PlayerClear_DE[] = _("Die Aura löscht die Statuswert-\nBoni von {B_PLAYER_MON1_NAME}!");
 
 static const u8 sText_Offer1_EN[]    = _("I'm a raid guide! A mighty boss\nwaits for challengers here:\p");
 static const u8 sText_Offer1_DE[]    = _("Ich bin Raid-Führerin! Hier wartet\nein mächtiger Boss auf dich:\p");
@@ -67,6 +158,20 @@ static const u8 sText_Won_DE[]       = _("Wahnsinn! Du hast den Raid\ngemeistert
 static const u8 sText_NoRoom_EN[]    = _("\pThere is no room for your rewards.\nMake room and try again!");
 static const u8 sText_NoRoom_DE[]    = _("\pFür deine Belohnung ist kein Platz.\nMach Platz und versuch es noch mal!");
 
+// ---------------------------------------------------------------- save data
+
+static bool32 IsRaidWon(u32 id)
+{
+    return (gSaveBlock1Ptr->tourmalineRaidBits[id / 8] >> (id % 8)) & 1;
+}
+
+static void SetRaidWon(u32 id)
+{
+    gSaveBlock1Ptr->tourmalineRaidBits[id / 8] |= 1 << (id % 8);
+}
+
+// ---------------------------------------------------------------- helpers
+
 static const struct RaidBoss *GetRaid(void)
 {
     return &sRaids[sRaid.id];
@@ -77,9 +182,23 @@ static u32 GetRaidBoss(void)
     return GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
 }
 
+static u32 GetRaidPlayerMon(void)
+{
+    return GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
+}
+
 static const struct RaidPhase *GetCurrentPhase(void)
 {
+    if (sRaid.curPhase == PHASE_OPENING)
+        return &GetRaid()->opening;
     return &GetRaid()->phases[sRaid.curPhase];
+}
+
+static const u8 *PickText(const u8 *const text[2])
+{
+    if (text[1] != NULL && Tourmaline_IsGerman())
+        return text[1];
+    return text[0];
 }
 
 // ---------------------------------------------------------------- overworld
@@ -87,6 +206,7 @@ static const struct RaidPhase *GetCurrentPhase(void)
 static void CreateRaidBoss(const struct RaidBoss *raid)
 {
     struct PokemonTemplate template = {0};
+    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
     u32 i;
 
     template.species = raid->species;
@@ -114,7 +234,19 @@ static void CreateRaidBoss(const struct RaidBoss *raid)
     }
 
     ZeroEnemyPartyMons();
-    CreateMonFromTemplate(&gParties[B_TRAINER_OPPONENT_A][0], &template);
+    CreateMonFromTemplate(mon, &template);
+
+    if (raid->hpPercent != 0 && raid->hpPercent != 100)
+    {
+        u32 hp = GetMonData(mon, MON_DATA_MAX_HP) * raid->hpPercent / 100;
+
+        if (hp > 0xFFFF)
+            hp = 0xFFFF;
+        if (hp == 0)
+            hp = 1;
+        SetMonData(mon, MON_DATA_MAX_HP, &hp);
+        SetMonData(mon, MON_DATA_HP, &hp);
+    }
 }
 
 // special, VAR_0x8004 = raid id; use with waitstate
@@ -129,6 +261,7 @@ void Tourmaline_StartRaidBattle(void)
     memset(&sRaid, 0, sizeof(sRaid));
     sRaid.id = id;
     sRaid.active = TRUE;
+    sRaid.openingPending = sRaids[id].hasOpening;
     BattleSetup_StartScriptedWildBattle();
 }
 
@@ -139,6 +272,7 @@ void Tourmaline_OnRaidBattleEnd(void)
         return;
     sRaid.active = FALSE;
     sRaid.pending = FALSE;
+    sRaid.openingPending = FALSE;
     sRaid.finished = TRUE;
     sRaid.won = (gBattleOutcome == B_OUTCOME_WON);
 }
@@ -157,7 +291,7 @@ bool8 Tourmaline_FinishRaid(void)
 
     raid = GetRaid();
     StringCopy(gStringVar4, TM_TEXT(sText_Won_EN, sText_Won_DE));
-    if (!FlagGet(FLAG_RAID_CLEARED_00 + sRaid.id))
+    if (!IsRaidWon(sRaid.id))
     {
         if (!Tourmaline_HasRoomForRewards(raid->rewards)
          || !Tourmaline_GiveRewards(raid->rewards, gStringVar4))
@@ -165,7 +299,7 @@ bool8 Tourmaline_FinishRaid(void)
             StringAppend(gStringVar4, TM_TEXT(sText_NoRoom_EN, sText_NoRoom_DE));
             return TRUE;
         }
-        FlagSet(FLAG_RAID_CLEARED_00 + sRaid.id);
+        SetRaidWon(sRaid.id);
     }
     return TRUE;
 }
@@ -177,7 +311,7 @@ bool8 Tourmaline_IsRaidCleared(void)
 
     if (id >= RAID_COUNT)
         return TRUE;
-    return FlagGet(FLAG_RAID_CLEARED_00 + id) && !sRaids[id].repeatable;
+    return IsRaidWon(id) && !sRaids[id].repeatable;
 }
 
 static const u8 *GetRaidName(u32 id)
@@ -229,6 +363,13 @@ bool32 Tourmaline_RaidAllowsBag(void)
     return GetRaid()->allowBag;
 }
 
+u16 Tourmaline_GetRaidMusic(void)
+{
+    if (GetRaid()->music != 0)
+        return GetRaid()->music;
+    return MUS_TM_VS_RAID;
+}
+
 const u8 *Tourmaline_GetRaidIntroMessage(void)
 {
     return TM_TEXT(sText_Intro_EN, sText_Intro_DE);
@@ -239,8 +380,9 @@ const u8 *Tourmaline_GetRaidBattleMessage(void)
     return sRaidMessage != NULL ? sRaidMessage : TM_TEXT(sText_Phase_EN, sText_Phase_DE);
 }
 
-// Called wherever the boss loses HP. While phases are left, the boss is kept alive at
-// 1 HP; reaching the mark of the next phase starts it after the current move.
+// Called wherever the boss loses HP. Its barrier takes off a part of the damage. While
+// phases are left, the boss is kept alive at 1 HP; reaching the mark of the next phase
+// starts it after the current move.
 s32 Tourmaline_RaidAdjustDamage(u32 battler, s32 damage)
 {
     const struct RaidBoss *raid;
@@ -249,6 +391,14 @@ s32 Tourmaline_RaidAdjustDamage(u32 battler, s32 damage)
     if (!sRaid.active || damage <= 0 || battler != GetRaidBoss())
         return damage;
     raid = GetRaid();
+
+    if (sRaid.shield != 0)
+    {
+        damage = damage * (100 - sRaid.shield) / 100;
+        if (damage < 1)
+            damage = 1;
+    }
+
     if (sRaid.phase >= raid->numPhases)
         return damage;
 
@@ -269,14 +419,40 @@ bool32 Tourmaline_RaidPhasePending(void)
     return sRaid.active && sRaid.pending && IsBattlerAlive(GetRaidBoss());
 }
 
+bool32 Tourmaline_RaidOpeningPending(void)
+{
+    return sRaid.active && sRaid.openingPending && IsBattlerAlive(GetRaidBoss());
+}
+
+// battle_util.c, RecalcBattlerStats: a Mega Evolution or other form change must not take
+// the raised HP of the boss away
+void Tourmaline_RaidKeepHp(u32 battler, struct Pokemon *mon, u32 hp, u32 maxHp)
+{
+    if (!sRaid.active || battler != GetRaidBoss())
+        return;
+    if (GetRaid()->hpPercent == 0 || GetRaid()->hpPercent == 100)
+        return;
+    SetMonData(mon, MON_DATA_MAX_HP, &maxHp);
+    SetMonData(mon, MON_DATA_HP, &hp);
+}
+
 void Tourmaline_RaidBegin(void)
 {
     const struct RaidPhase *phase;
     u32 boss = GetRaidBoss();
 
-    sRaid.pending = FALSE;
-    sRaid.curPhase = sRaid.phase++;
+    if (sRaid.openingPending)
+    {
+        sRaid.openingPending = FALSE;
+        sRaid.curPhase = PHASE_OPENING;
+    }
+    else
+    {
+        sRaid.pending = FALSE;
+        sRaid.curPhase = sRaid.phase++;
+    }
     sRaid.savedBattler = gBattleScripting.battler;
+    sRaid.savedTarget = gBattlerTarget;
     gBattleScripting.battler = boss;
 
     phase = GetCurrentPhase();
@@ -284,6 +460,8 @@ void Tourmaline_RaidBegin(void)
         sRaidMessage = phase->messageDE;
     else if (phase->message != NULL)
         sRaidMessage = phase->message;
+    else if (sRaid.curPhase == PHASE_OPENING)
+        sRaidMessage = TM_TEXT(sText_Opening_EN, sText_Opening_DE);
     else
         sRaidMessage = TM_TEXT(sText_Phase_EN, sText_Phase_DE);
 
@@ -296,7 +474,6 @@ void Tourmaline_RaidBegin(void)
     }
 }
 
-// FALSE: nothing to heal
 bool32 Tourmaline_RaidHeal(void)
 {
     u32 boss = GetRaidBoss();
@@ -311,7 +488,6 @@ bool32 Tourmaline_RaidHeal(void)
     return TRUE;
 }
 
-// FALSE: no Mega Evolution in this phase (or not possible)
 bool32 Tourmaline_RaidTryMega(void)
 {
     u32 boss = GetRaidBoss();
@@ -336,34 +512,62 @@ void Tourmaline_RaidMegaDone(void)
     sRaidMessage = TM_TEXT(sText_MegaDone_EN, sText_MegaDone_DE);
 }
 
-// FALSE: no stat changes in this phase
+bool32 Tourmaline_RaidAbility(void)
+{
+    u32 ability = GetCurrentPhase()->ability;
+    u32 boss = GetRaidBoss();
+
+    if (ability == ABILITY_NONE || gBattleMons[boss].ability == ability)
+        return FALSE;
+    gBattleMons[boss].ability = ability;
+    PREPARE_ABILITY_BUFFER(gBattleTextBuff1, ability);
+    sRaidMessage = TM_TEXT(sText_Ability_EN, sText_Ability_DE);
+    return TRUE;
+}
+
+// raises the stats of the boss (and lifts its lowered stats, if the phase says so)
 bool32 Tourmaline_RaidBoosts(void)
 {
     const struct RaidPhase *phase = GetCurrentPhase();
     u32 boss = GetRaidBoss();
-    bool32 changed = FALSE;
+    bool32 raised = FALSE, recovered = FALSE;
     u32 stat;
 
     for (stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
     {
-        s32 stage;
+        s32 stage = gBattleMons[boss].statStages[stat];
 
-        if (phase->boosts[stat] == 0)
-            continue;
-        stage = gBattleMons[boss].statStages[stat] + phase->boosts[stat];
+        if (phase->clearDrops && stage < DEFAULT_STAT_STAGE)
+        {
+            stage = DEFAULT_STAT_STAGE;
+            recovered = TRUE;
+        }
+        if (phase->boosts[stat] != 0)
+        {
+            stage += phase->boosts[stat];
+            raised = TRUE;
+        }
         if (stage > MAX_STAT_STAGE)
             stage = MAX_STAT_STAGE;
         if (stage < 0)
             stage = 0;
         gBattleMons[boss].statStages[stat] = stage;
-        changed = TRUE;
     }
-    if (changed)
+    if (raised)
+    {
         sRaidMessage = TM_TEXT(sText_Boosts_EN, sText_Boosts_DE);
-    return changed;
+        gBattleScripting.animArg1 = STAT_ANIM_MULTIPLE_PLUS1;
+        gBattleScripting.animArg2 = 0;
+    }
+    else if (recovered)
+    {
+        sRaidMessage = TM_TEXT(sText_Recover_EN, sText_Recover_DE);
+        gBattleScripting.animArg1 = STAT_ANIM_MULTIPLE_PLUS1;
+        gBattleScripting.animArg2 = 0;
+    }
+    return raised || recovered;
 }
 
-// FALSE: no new moves in this phase
 bool32 Tourmaline_RaidMoves(void)
 {
     const struct RaidPhase *phase = GetCurrentPhase();
@@ -391,8 +595,170 @@ bool32 Tourmaline_RaidMoves(void)
     return changed;
 }
 
+bool32 Tourmaline_RaidShield(void)
+{
+    u32 shield = GetCurrentPhase()->shield;
+
+    if (shield == 0)
+        return FALSE;
+    if (shield == RAID_SHIELD_OFF)
+    {
+        if (sRaid.shield == 0)
+            return FALSE;
+        sRaid.shield = 0;
+        sRaidMessage = TM_TEXT(sText_ShieldOff_EN, sText_ShieldOff_DE);
+        return TRUE;
+    }
+    if (shield > 90)
+        shield = 90;
+    sRaid.shield = shield;
+    sRaidMessage = TM_TEXT(sText_Shield_EN, sText_Shield_DE);
+    return TRUE;
+}
+
+bool32 Tourmaline_RaidWeather(void)
+{
+    u32 weather = GetCurrentPhase()->weather;
+    u32 boss = GetRaidBoss();
+
+    if (weather == RAID_WEATHER_KEEP || weather >= ARRAY_COUNT(sWeatherIds))
+        return FALSE;
+    // the ability only decides which animation and text the engine picks
+    if (TryChangeBattleWeather(boss, sWeatherIds[weather], ABILITY_DRIZZLE) != WEATHER_FAILURE_SUCCESS)
+        return FALSE;
+    gBattleStruct->weatherDuration = 0; // lasts until something else changes it
+    gBattleStruct->weatherDurationTotal = 0;
+    sRaidMessage = PickText(sText_Weather[weather]);
+    return TRUE;
+}
+
+bool32 Tourmaline_RaidTerrain(void)
+{
+    u32 terrain = GetCurrentPhase()->terrain;
+    u32 boss = GetRaidBoss();
+
+    if (terrain == RAID_TERRAIN_KEEP || terrain >= ARRAY_COUNT(sTerrainIds))
+        return FALSE;
+    if (!TryChangeBattleTerrain(boss, sTerrainIds[terrain]))
+        return FALSE;
+    gFieldTimers.terrainTimer = 0; // lasts until something else changes it
+    gFieldTimers.terrainTimerTotal = 0;
+    sRaidMessage = PickText(sText_Terrain[terrain]);
+    return TRUE;
+}
+
+static bool32 CanGetRaidStatus(u32 boss, u32 target, u32 status)
+{
+    u32 abilityBoss = GetBattlerAbility(boss);
+    u32 abilityTarget = GetBattlerAbility(target);
+
+    switch (status)
+    {
+    case RAID_STATUS_POISON:
+    case RAID_STATUS_TOXIC:
+        return CanBePoisoned(boss, target, abilityBoss, abilityTarget);
+    case RAID_STATUS_BURN:
+        return CanBeBurned(boss, target, abilityTarget);
+    case RAID_STATUS_PARALYSIS:
+        return CanBeParalyzed(boss, target, abilityTarget);
+    case RAID_STATUS_SLEEP:
+        return CanBeSlept(boss, target, abilityTarget, NOT_BLOCKED_BY_SLEEP_CLAUSE);
+    case RAID_STATUS_FREEZE:
+    case RAID_STATUS_FROSTBITE:
+        return CanBeFrozen(boss, target, abilityTarget);
+    }
+    return FALSE;
+}
+
+bool32 Tourmaline_RaidPlayerStatus(void)
+{
+    u32 status = GetCurrentPhase()->playerStatus;
+    u32 boss = GetRaidBoss();
+    u32 target = GetRaidPlayerMon();
+    u32 status1;
+
+    if (status == RAID_STATUS_NONE || status >= ARRAY_COUNT(sText_PlayerStatus))
+        return FALSE;
+    if (!IsBattlerAlive(target) || gBattleMons[target].status1 & STATUS1_ANY)
+        return FALSE;
+    if (!CanGetRaidStatus(boss, target, status))
+        return FALSE;
+
+    switch (status)
+    {
+    case RAID_STATUS_POISON:    status1 = STATUS1_POISON;                           break;
+    case RAID_STATUS_TOXIC:     status1 = STATUS1_TOXIC_POISON;                     break;
+    case RAID_STATUS_BURN:      status1 = STATUS1_BURN;                             break;
+    case RAID_STATUS_PARALYSIS: status1 = STATUS1_PARALYSIS;                        break;
+    case RAID_STATUS_SLEEP:     status1 = STATUS1_SLEEP_TURN(2 + Random() % 3);     break;
+    case RAID_STATUS_FREEZE:    status1 = STATUS1_FREEZE;                           break;
+    default:                    status1 = STATUS1_FROSTBITE;                        break;
+    }
+
+    gBattleMons[target].status1 = status1;
+    BtlController_EmitSetMonData(target, B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, 0,
+                                 sizeof(gBattleMons[target].status1), &gBattleMons[target].status1);
+    MarkBattlerForControllerExec(target);
+    gBattlerTarget = target;
+    sRaidMessage = PickText(sText_PlayerStatus[status]);
+    return TRUE;
+}
+
+bool32 Tourmaline_RaidPlayerStats(void)
+{
+    const struct RaidPhase *phase = GetCurrentPhase();
+    u32 target = GetRaidPlayerMon();
+    bool32 cleared = FALSE;
+    s32 total = 0;
+    u32 stat;
+
+    if (!IsBattlerAlive(target))
+        return FALSE;
+
+    for (stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
+    {
+        s32 stage = gBattleMons[target].statStages[stat];
+
+        if (phase->clearPlayerBoosts && stage > DEFAULT_STAT_STAGE)
+        {
+            stage = DEFAULT_STAT_STAGE;
+            cleared = TRUE;
+        }
+        stage += phase->playerStats[stat];
+        total += phase->playerStats[stat];
+        if (stage > MAX_STAT_STAGE)
+            stage = MAX_STAT_STAGE;
+        if (stage < 0)
+            stage = 0;
+        gBattleMons[target].statStages[stat] = stage;
+    }
+
+    if (!cleared && total == 0)
+        return FALSE;
+
+    gBattlerTarget = target;
+    gBattleScripting.animArg2 = 0;
+    if (total < 0)
+    {
+        sRaidMessage = TM_TEXT(sText_PlayerDown_EN, sText_PlayerDown_DE);
+        gBattleScripting.animArg1 = STAT_ANIM_MULTIPLE_MINUS1;
+    }
+    else if (total > 0)
+    {
+        sRaidMessage = TM_TEXT(sText_PlayerUp_EN, sText_PlayerUp_DE);
+        gBattleScripting.animArg1 = STAT_ANIM_MULTIPLE_PLUS1;
+    }
+    else
+    {
+        sRaidMessage = TM_TEXT(sText_PlayerClear_EN, sText_PlayerClear_DE);
+        gBattleScripting.animArg1 = STAT_ANIM_MULTIPLE_MINUS1;
+    }
+    return TRUE;
+}
+
 void Tourmaline_RaidEnd(void)
 {
     gBattleScripting.battler = sRaid.savedBattler;
+    gBattlerTarget = sRaid.savedTarget;
     sRaidMessage = NULL;
 }

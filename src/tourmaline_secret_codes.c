@@ -26,10 +26,20 @@
 
 void CB2_ReinitMainMenu(void); // main_menu.c
 
-STATIC_ASSERT(ARRAY_COUNT(sSecretCodes) <= SECRET_CODES_MAX, TooManySecretCodes);
+STATIC_ASSERT(ARRAY_COUNT(sSecretCodes) <= TOURMALINE_MAX_SECRET_CODES, TooManySecretCodes_RaiseTourmaline_MaxSecretCodes);
+
+static bool32 IsCodeRedeemed(u32 id)
+{
+    return (gSaveBlock1Ptr->tourmalineCodeBits[id / 8] >> (id % 8)) & 1;
+}
+
+static void SetCodeRedeemed(u32 id)
+{
+    gSaveBlock1Ptr->tourmalineCodeBits[id / 8] |= 1 << (id % 8);
+}
 
 static EWRAM_DATA u8 sCodeInput[CODE_NAME_LENGTH + 1] = {0};
-static EWRAM_DATA u8 sCodeMessage[400] = {0};
+static EWRAM_DATA u8 sCodeMessage[700] = {0};
 static EWRAM_DATA bool8 sHasCodeMessage = FALSE;
 
 static const u8 sText_CodeInvalid_EN[]  = _("Sorry, this code is not valid.");
@@ -215,7 +225,7 @@ static void RedeemCode(void)
         return;
     }
     code = &sSecretCodes[id];
-    if (!code->reusable && FlagGet(FLAG_SECRET_CODE_00 + id))
+    if (!code->reusable && IsCodeRedeemed(id))
     {
         StringCopy(sCodeMessage, TM_TEXT(sText_CodeUsed_EN, sText_CodeUsed_DE));
         return;
@@ -237,7 +247,7 @@ static void RedeemCode(void)
         return;
     }
     if (!code->reusable)
-        FlagSet(FLAG_SECRET_CODE_00 + id);
+        SetCodeRedeemed(id);
     if (TrySavingData(SAVE_NORMAL) != SAVE_STATUS_OK)
         StringAppend(sCodeMessage, TM_TEXT(sText_SaveFailed_EN, sText_SaveFailed_DE));
 }

@@ -7,10 +7,45 @@
 // Tourmaline: raid boss battles. A raid is a wild battle against one strong boss.
 // The boss cannot be caught and the player cannot run. When its HP runs out (or drops
 // below a set mark), it does not faint but enters its next phase: it heals, can
-// Mega Evolve, raises its stats and learns new moves. Only in its last phase can it
-// be beaten. The raids themselves are listed in src/data/tourmaline_raids.h.
+// Mega Evolve, raises its stats, learns new moves, changes the weather, hits the
+// player's Pokémon with a status and more. Only in its last phase can it be beaten.
+// The raids themselves are listed in src/data/tourmaline_raids.h.
 
-#define MAX_RAID_PHASES 4
+#define MAX_RAID_PHASES 8
+#define RAID_SHIELD_OFF 0xFF   // for .shield: takes the barrier away again
+
+// what the player's Pokémon gets when a phase starts
+enum RaidPlayerStatus
+{
+    RAID_STATUS_NONE,
+    RAID_STATUS_POISON,
+    RAID_STATUS_TOXIC,      // badly poisoned
+    RAID_STATUS_BURN,
+    RAID_STATUS_PARALYSIS,
+    RAID_STATUS_SLEEP,
+    RAID_STATUS_FREEZE,
+    RAID_STATUS_FROSTBITE,
+};
+
+enum RaidWeather
+{
+    RAID_WEATHER_KEEP,      // leave the weather as it is
+    RAID_WEATHER_RAIN,
+    RAID_WEATHER_SUN,
+    RAID_WEATHER_SANDSTORM,
+    RAID_WEATHER_HAIL,
+    RAID_WEATHER_SNOW,
+    RAID_WEATHER_FOG,
+};
+
+enum RaidTerrain
+{
+    RAID_TERRAIN_KEEP,      // leave the terrain as it is
+    RAID_TERRAIN_GRASSY,
+    RAID_TERRAIN_MISTY,
+    RAID_TERRAIN_ELECTRIC,
+    RAID_TERRAIN_PSYCHIC,
+};
 
 struct RaidPhase
 {
@@ -18,8 +53,17 @@ struct RaidPhase
     u8 healPercent;             // % of its max HP it gets back (100 = full)
     bool8 megaEvolve;           // TRUE: Mega Evolves (the boss must hold its Mega Stone)
     bool8 cureStatus;           // TRUE: sleep, poison, burn etc. are gone
+    bool8 clearDrops;           // TRUE: its lowered stats go back to normal
     s8 boosts[NUM_BATTLE_STATS];// stat stages to add, by STAT_ATK, STAT_DEF, STAT_SPEED, ...
     u16 moves[MAX_MON_MOVES];   // new moves; MOVE_NONE keeps the move in that slot
+    u16 ability;                // new ability; ABILITY_NONE keeps the old one
+    u8 shield;                  // % less damage the boss takes from now on (at most 90);
+                                // 0 = no change, RAID_SHIELD_OFF = the barrier is gone
+    u8 weather;                 // RAID_WEATHER_*: lasts until something else changes it
+    u8 terrain;                 // RAID_TERRAIN_*: lasts until something else changes it
+    u8 playerStatus;            // RAID_STATUS_*: given to the player's Pokémon
+    s8 playerStats[NUM_BATTLE_STATS]; // stat stages to add to the player's Pokémon (e.g. -1)
+    bool8 clearPlayerBoosts;    // TRUE: the raised stats of the player's Pokémon go back to normal
     const u8 *message;          // shown when the phase starts (English); NULL = default text
     const u8 *messageDE;        // the same in German
 };
@@ -37,7 +81,11 @@ struct RaidBoss
     u8 ivs[NUM_STATS];          // HP, Atk, Def, Speed, SpAtk, SpDef
     u8 evs[NUM_STATS];          // the same order; up to 252 each, no total limit
     u16 moves[MAX_MON_MOVES];   // all MOVE_NONE: the moves it would know at its level
+    u16 hpPercent;              // its HP in % of normal (300 = three times); 0 = normal
+    u16 music;                  // MUS_...; 0 = the raid theme
     bool8 allowBag;             // TRUE: the player may use items (no Poké Balls)
+    bool8 hasOpening;           // TRUE: .opening happens right at the start of the battle
+    struct RaidPhase opening;   // like a phase, but at the start (hpThreshold/healPercent unused)
     u8 numPhases;               // how many of the phases below are used
     struct RaidPhase phases[MAX_RAID_PHASES];
     struct SecretCodeReward rewards[MAX_SECRET_CODE_REWARDS]; // for the first win
@@ -54,19 +102,28 @@ void Tourmaline_OnRaidBattleEnd(void);
 // battle
 bool32 Tourmaline_IsRaidActive(void);
 bool32 Tourmaline_RaidAllowsBag(void);
+u16 Tourmaline_GetRaidMusic(void);
 s32 Tourmaline_RaidAdjustDamage(u32 battler, s32 damage);
 bool32 Tourmaline_RaidPhasePending(void);
+bool32 Tourmaline_RaidOpeningPending(void);
+void Tourmaline_RaidKeepHp(u32 battler, struct Pokemon *mon, u32 hp, u32 maxHp);
 const u8 *Tourmaline_GetRaidBattleMessage(void);
 
 const u8 *Tourmaline_GetRaidIntroMessage(void);
 
-// steps of BattleScript_TourmalineRaidPhase (called by the BS_TourmalineRaid* natives)
+// steps of BattleScript_TourmalineRaidPhase (BS_TourmalineRaid* natives); FALSE = skip the step
 void Tourmaline_RaidBegin(void);
 bool32 Tourmaline_RaidHeal(void);
 bool32 Tourmaline_RaidTryMega(void);
 void Tourmaline_RaidMegaDone(void);
 bool32 Tourmaline_RaidBoosts(void);
 bool32 Tourmaline_RaidMoves(void);
+bool32 Tourmaline_RaidAbility(void);
+bool32 Tourmaline_RaidShield(void);
+bool32 Tourmaline_RaidWeather(void);
+bool32 Tourmaline_RaidTerrain(void);
+bool32 Tourmaline_RaidPlayerStatus(void);
+bool32 Tourmaline_RaidPlayerStats(void);
 void Tourmaline_RaidEnd(void);
 
 void BS_TourmalineRaidBegin(void);
@@ -75,6 +132,12 @@ void BS_TourmalineRaidTryMega(void);
 void BS_TourmalineRaidMegaDone(void);
 void BS_TourmalineRaidBoosts(void);
 void BS_TourmalineRaidMoves(void);
+void BS_TourmalineRaidAbility(void);
+void BS_TourmalineRaidShield(void);
+void BS_TourmalineRaidWeather(void);
+void BS_TourmalineRaidTerrain(void);
+void BS_TourmalineRaidPlayerStatus(void);
+void BS_TourmalineRaidPlayerStats(void);
 void BS_TourmalineRaidEnd(void);
 
 #endif // GUARD_TOURMALINE_RAID_H
