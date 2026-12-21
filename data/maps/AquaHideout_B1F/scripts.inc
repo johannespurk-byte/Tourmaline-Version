@@ -107,13 +107,16 @@ AquaHideout_B1F_EventScript_Grunt7::
 	end
 
 AquaHideout_B1F_Text_Grunt2Intro:
+	tm_de 10
 	.string "If you want to know the secret about\n"
 	.string "our HIDEOUT, you have me to beat!$"
 
 AquaHideout_B1F_Text_Grunt2Defeat:
+	tm_de 9
 	.string "I can't win at all…$"
 
 AquaHideout_B1F_Text_Grunt2PostBattle:
+	tm_de 11
 	.string "Our HIDEOUT's secret?\p"
 	.string "Well, let's just say…\n"
 	.string "There's a submarine at the far end!\p"
@@ -121,40 +124,49 @@ AquaHideout_B1F_Text_Grunt2PostBattle:
 	.string "Kekekeke…$"
 
 AquaHideout_B1F_Text_Grunt3Intro:
+	tm_de 13
 	.string "Fuel supply loaded A-OK!\n"
 	.string "In-cruise snacks loaded A-OK!\p"
 	.string "Nothing left to do but KO a pesky\n"
 	.string "meddler!$"
 
 AquaHideout_B1F_Text_Grunt3Defeat:
+	tm_de 12
 	.string "I took a serious licking!$"
 
 AquaHideout_B1F_Text_Grunt3PostBattle:
+	tm_de 14
 	.string "Humph!\n"
 	.string "This was supposed to happen!\p"
 	.string "My mission was to just hold you up!$"
 
 AquaHideout_B1F_Text_Grunt5Intro:
+	tm_de 16
 	.string "Yawn… Keeping watch over the\n"
 	.string "HIDEOUT bores me. I'll take you on.$"
 
 AquaHideout_B1F_Text_Grunt5Defeat:
+	tm_de 15
 	.string "Yawn…\n"
 	.string "Oh, I lost…$"
 
 AquaHideout_B1F_Text_Grunt5PostBattle:
+	tm_de 17
 	.string "If you scurry too much, other TEAM\n"
 	.string "AQUA members might get you.$"
 
 AquaHideout_B1F_Text_Grunt7Intro:
+	tm_de 19
 	.string "Hey!\n"
 	.string "You there!\p"
 	.string "Which do you think is cooler?\n"
 	.string "TEAM AQUA's uniform or TEAM MAGMA's?$"
 
 AquaHideout_B1F_Text_Grunt7Defeat:
+	tm_de 18
 	.string "I lost in a cool way…$"
 
 AquaHideout_B1F_Text_Grunt7PostBattle:
+	tm_de 20
 	.string "If you have a cool uniform, you look\n"
 	.string "good even in a loss, don't you think?$"

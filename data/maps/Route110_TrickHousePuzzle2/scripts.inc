@@ -100,7 +100,7 @@ Route110_TrickHousePuzzle2_EventScript_Georgia::
 	end
 
 Route110_TrickHousePuzzle2_Text_WroteSecretCodeLockOpened:
-	tm_de 1021
+	tm_de 1632
 	.string "{PLAYER} wrote down the secret code\n"
 	.string "on the door.\p"
 	.string "“TRICK MASTER is smart.”\n"
@@ -108,44 +108,44 @@ Route110_TrickHousePuzzle2_Text_WroteSecretCodeLockOpened:
 	.string "The lock clicked open!$"
 
 Route110_TrickHousePuzzle2_Text_TedIntro:
-	tm_de 1019
+	tm_de 1630
 	.string "Which switch closes which hole?$"
 
 Route110_TrickHousePuzzle2_Text_TedDefeat:
-	tm_de 1018
+	tm_de 1629
 	.string "After that battle, I'm even more\n"
 	.string "confused!$"
 
 Route110_TrickHousePuzzle2_Text_TedPostBattle:
-	tm_de 1020
+	tm_de 1631
 	.string "Can I get you to push all the buttons\n"
 	.string "for me?$"
 
 Route110_TrickHousePuzzle2_Text_PaulIntro:
-	tm_de 1016
+	tm_de 1627
 	.string "Oh! You're on your second TRICK HOUSE\n"
 	.string "challenge!$"
 
 Route110_TrickHousePuzzle2_Text_PaulDefeat:
-	tm_de 1015
+	tm_de 1626
 	.string "You're good at battling too?$"
 
 Route110_TrickHousePuzzle2_Text_PaulPostBattle:
-	tm_de 1017
+	tm_de 1628
 	.string "The TRICK MASTER rigged all the tricks\n"
 	.string "in this house all by himself.$"
 
 Route110_TrickHousePuzzle2_Text_GeorgiaIntro:
-	tm_de 1013
+	tm_de 1624
 	.string "I want to make my own GYM one day.\n"
 	.string "So, I'm studying how to set traps.$"
 
 Route110_TrickHousePuzzle2_Text_GeorgiaDefeat:
-	tm_de 1012
+	tm_de 1623
 	.string "I didn't study battling enough!$"
 
 Route110_TrickHousePuzzle2_Text_GeorgiaPostBattle:
-	tm_de 1014
+	tm_de 1625
 	.string "You're strong, aren't you?\n"
 	.string "Maybe even enough to be a GYM LEADER!$"
 

@@ -42,7 +42,7 @@ FallarborTown_BattleTentCorridor_Movement_AttendantEnterDoor:
 @ Leftover text from when this was a Contest Hall in R/S
 @ Unused
 FallarborTown_ContestHall_Text_DoAllRightInPreliminary:
-	tm_de 102
+	tm_de 142
 	.string "We do all right in the preliminary round,\n"
 	.string "but we can never win the appeals…\p"
 	.string "Maybe it means I have to watch what\n"
@@ -50,7 +50,7 @@ FallarborTown_ContestHall_Text_DoAllRightInPreliminary:
 
 @ Unused
 FallarborTown_ContestHall_Text_MonAllTheseRibbons:
-	tm_de 103
+	tm_de 143
 	.string "See!\n"
 	.string "My POKéMON won all these RIBBONS!\p"
 	.string "Have your POKéMON earned any RIBBONS?\n"
@@ -58,7 +58,7 @@ FallarborTown_ContestHall_Text_MonAllTheseRibbons:
 
 @ Unused
 FallarborTown_ContestHall_Text_CantWinEverywhere:
-	tm_de 101
+	tm_de 141
 	.string "I can't beat GYM LEADERS…\p"
 	.string "I can't win any CONTESTS…\p"
 	.string "I've been here, there, and everywhere,\n"
@@ -66,7 +66,7 @@ FallarborTown_ContestHall_Text_CantWinEverywhere:
 
 @ Unused
 FallarborTown_ContestHall_Text_SuperRankStage:
-	tm_de 104
+	tm_de 144
 	.string "POKéMON CONTESTS\n"
 	.string "SUPER RANK STAGE!$"
 

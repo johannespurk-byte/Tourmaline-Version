@@ -51,6 +51,7 @@ AquaHideout_1F_EventScript_Grunt1Defeated::
 	end
 
 AquaHideout_1F_Text_OurBossIsSnatchingSomething:
+	tm_de 6
 	.string "What? What? What do you want with \n"
 	.string "TEAM AQUA?\p"
 	.string "Our BOSS isn't here! He's gone off to\n"
@@ -61,6 +62,7 @@ AquaHideout_1F_Text_OurBossIsSnatchingSomething:
 	.string "you something that crucial?$"
 
 AquaHideout_1F_Text_WhereMightMagmaHideoutBe:
+	tm_de 8
 	.string "What? What?\n"
 	.string "Are you a TEAM MAGMA grunt?\p"
 	.string "I hear that TEAM MAGMA is trying to\n"
@@ -69,6 +71,7 @@ AquaHideout_1F_Text_WhereMightMagmaHideoutBe:
 	.string "But where might their HIDEOUT be?$"
 
 AquaHideout_1F_Text_BossWentToJackASubmarine:
+	tm_de 2
 	.string "What? What? What do you want with \n"
 	.string "TEAM AQUA?\p"
 	.string "Our BOSS isn't here!\n"
@@ -79,6 +82,7 @@ AquaHideout_1F_Text_BossWentToJackASubmarine:
 	.string "you something that crucial?$"
 
 AquaHideout_1F_Text_BossIsOnRoute122:
+	tm_de 1
 	.string "What? What? What do you want with \n"
 	.string "TEAM AQUA?\p"
 	.string "Our BOSS isn't here! He's on his way to\n"
@@ -89,6 +93,7 @@ AquaHideout_1F_Text_BossIsOnRoute122:
 	.string "you something that crucial?$"
 
 AquaHideout_1F_Text_TeamMagmaAtMtChimney:
+	tm_de 7
 	.string "What? What?\n"
 	.string "Are you a TEAM MAGMA grunt?\p"
 	.string "I hear that TEAM MAGMA is after\n"
@@ -96,6 +101,7 @@ AquaHideout_1F_Text_TeamMagmaAtMtChimney:
 	.string "But what is that POKéMON like?$"
 
 AquaHideout_1F_Text_BossIsInSlateportCity:
+	tm_de 0
 	.string "What? What? What do you want with\n"
 	.string "TEAM AQUA?\p"
 	.string "Our BOSS isn't here!\n"
@@ -106,14 +112,17 @@ AquaHideout_1F_Text_BossIsInSlateportCity:
 	.string "you something that crucial?$"
 
 AquaHideout_1F_Text_Grunt1Intro:
+	tm_de 4
 	.string "Ayiyiyi!\n"
 	.string "Suspicious character spotted!$"
 
 AquaHideout_1F_Text_Grunt1Defeat:
+	tm_de 3
 	.string "Grrrrr…\n"
 	.string "I lost it!$"
 
 AquaHideout_1F_Text_Grunt1PostBattle:
+	tm_de 5
 	.string "I took the loss for the TEAM,\n"
 	.string "but I did my job…$"
 

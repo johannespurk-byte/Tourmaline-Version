@@ -417,16 +417,16 @@ RusturfTunnel_EventScript_Mike::
 	end
 
 RusturfTunnel_Text_ComeAndGetSome:
-	tm_de 1482
+	tm_de 2118
 	.string "What, are you coming?\n"
 	.string "Come and get some, then!$"
 
 RusturfTunnel_Text_Peeko:
-	tm_de 1490
+	tm_de 2126
 	.string "PEEKO: Pii pihyoh!$"
 
 RusturfTunnel_Text_GruntIntro:
-	tm_de 1485
+	tm_de 2121
 	.string "Grah, keelhaul it all!\p"
 	.string "That hostage POKéMON turned out to\n"
 	.string "be worthless!\p"
@@ -436,12 +436,12 @@ RusturfTunnel_Text_GruntIntro:
 	.string "So you want to battle me?$"
 
 RusturfTunnel_Text_GruntDefeat:
-	tm_de 1484
+	tm_de 2120
 	.string "Urrrggh! My career in crime comes to\n"
 	.string "a dead end!$"
 
 RusturfTunnel_Text_GruntTakePackage:
-	tm_de 1486
+	tm_de 2122
 	.string "This is plain not right…\p"
 	.string "The BOSS told me this would be a\n"
 	.string "slick-and-easy job to pull.\p"
@@ -451,12 +451,12 @@ RusturfTunnel_Text_GruntTakePackage:
 	.string "You want it back that badly, take it!$"
 
 RusturfTunnel_Text_PeekoGladToSeeYouSafe:
-	tm_de 1491
+	tm_de 2127
 	.string "PEEKO!\n"
 	.string "Am I glad to see you're safe!$"
 
 RusturfTunnel_Text_ThankYouLetsGoHomePeeko:
-	tm_de 1492
+	tm_de 2128
 	.string "PEEKO owes her life to you!\p"
 	.string "They call me MR. BRINEY.\n"
 	.string "And, you are?\p"
@@ -473,7 +473,7 @@ RusturfTunnel_Text_ThankYouLetsGoHomePeeko:
 	.string "PEEKO: Pihyoh!$"
 
 RusturfTunnel_Text_WhyCantTheyKeepDigging:
-	tm_de 1495
+	tm_de 2131
 	.string "… …\p"
 	.string "Why can't they keep digging?\n"
 	.string "Is the bedrock too hard?\p"
@@ -486,34 +486,34 @@ RusturfTunnel_Text_WhyCantTheyKeepDigging:
 	.string "What am I to do?$"
 
 RusturfTunnel_Text_ToGetToVerdanturf:
-	tm_de 1493
+	tm_de 2129
 	.string "To get from RUSTBORO to VERDANTURF,\n"
 	.string "you need to go to DEWFORD, then pass\l"
 	.string "through SLATEPORT and MAUVILLE…$"
 
 RusturfTunnel_Text_YouShatteredBoulderTakeHM:
-	tm_de 1496
+	tm_de 2132
 	.string "Wow! You shattered that boulder\n"
 	.string "blocking the way.\p"
 	.string "To show you how much I appreciate it,\n"
 	.string "I'd like you to have this HM.$"
 
 RusturfTunnel_Text_ExplainStrength:
-	tm_de 1483
+	tm_de 2119
 	.string "That HM contains STRENGTH.\p"
 	.string "If a muscular POKéMON were to learn\n"
 	.string "that, it would be able to move even\l"
 	.string "large boulders.$"
 
 RusturfTunnel_Text_WandaReunion:
-	tm_de 1494
+	tm_de 2130
 	.string "WANDA!\n"
 	.string "Now I can see you anytime!\p"
 	.string "WANDA: That's…wonderful.\p"
 	.string "Please, take some rest at my home.$"
 
 RusturfTunnel_Text_BoyfriendOnOtherSideOfRock:
-	tm_de 1481
+	tm_de 2117
 	.string "On the other side of this rock…\n"
 	.string "My boyfriend is there.\p"
 	.string "He… He's not just digging the tunnel\n"
@@ -522,19 +522,19 @@ RusturfTunnel_Text_BoyfriendOnOtherSideOfRock:
 	.string "for the benefit of everyone.$"
 
 RusturfTunnel_Text_MikeIntro:
-	tm_de 1488
+	tm_de 2124
 	.string "What do you call a wild man up in the\n"
 	.string "mountains? A mountain man, right?\p"
 	.string "So why don't they call a POKéMON in\n"
 	.string "the mountains a mountain POKéMON?$"
 
 RusturfTunnel_Text_MikeDefeat:
-	tm_de 1487
+	tm_de 2123
 	.string "My POKéMON…\n"
 	.string "Ran out of power…$"
 
 RusturfTunnel_Text_MikePostBattle:
-	tm_de 1489
+	tm_de 2125
 	.string "They halted development here to\n"
 	.string "protect POKéMON, right?\l"
 	.string "There's a feel-good story!$"

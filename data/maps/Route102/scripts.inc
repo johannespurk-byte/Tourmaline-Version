@@ -74,7 +74,7 @@ Route102_EventScript_Allen::
 	end
 
 Route102_Text_WatchMeCatchPokemon:
-	tm_de 832
+	tm_de 1443
 	.string "WALLY: {PLAYER}…\n"
 	.string "POKéMON hide in tall grass like this,\l"
 	.string "don't they?\p"
@@ -83,17 +83,17 @@ Route102_Text_WatchMeCatchPokemon:
 	.string "…Whoa!$"
 
 Route102_Text_WallyIDidIt:
-	tm_de 831
+	tm_de 1442
 	.string "WALLY: I did it… It's my…\n"
 	.string "My POKéMON!$"
 
 Route102_Text_LetsGoBack:
-	tm_de 828
+	tm_de 1439
 	.string "{PLAYER}, thank you!\n"
 	.string "Let's go back to the GYM!$"
 
 Route102_Text_ImNotVeryTall:
-	tm_de 827
+	tm_de 1438
 	.string "I'm…not very tall, so I sink right\n"
 	.string "into tall grass.\p"
 	.string "The grass goes up my nose and…\n"
@@ -101,16 +101,16 @@ Route102_Text_ImNotVeryTall:
 	.string "Fwatchoo!$"
 
 Route102_Text_CatchWholeBunchOfPokemon:
-	tm_de 826
+	tm_de 1437
 	.string "I'm going to catch a whole bunch of\n"
 	.string "POKéMON!$"
 
 Route102_Text_RouteSignOldale:
-	tm_de 829
+	tm_de 1440
 	.string "ROUTE 102\n"
 	.string "{RIGHT_ARROW} OLDALE TOWN$"
 
 Route102_Text_RouteSignPetalburg:
-	tm_de 830
+	tm_de 1441
 	.string "ROUTE 102\n"
 	.string "{LEFT_ARROW} PETALBURG CITY$"

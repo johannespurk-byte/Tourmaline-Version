@@ -292,7 +292,7 @@ Route113_GlassWorkshop_EventScript_NinjaBoy::
 	end
 
 Route113_GlassWorkshop_Text_GoCollectAshWithThis:
-	tm_de 1163
+	tm_de 1774
 	.string "This area is covered in volcanic ash,\n"
 	.string "huff-puff!\p"
 	.string "I'm specially gifted, huff-puff.\p"
@@ -301,7 +301,7 @@ Route113_GlassWorkshop_Text_GoCollectAshWithThis:
 	.string "Go collect ashes with this, huff-puff.$"
 
 Route113_GlassWorkshop_Text_ExplainSootSack:
-	tm_de 1161
+	tm_de 1772
 	.string "Just take that SOOT SACK and walk\n"
 	.string "through piles of ash, huff-puff.\p"
 	.string "And it will fill up with the volcanic ash,\n"
@@ -310,12 +310,12 @@ Route113_GlassWorkshop_Text_ExplainSootSack:
 	.string "amount, come see me, huff-puff.$"
 
 Route113_GlassWorkshop_Text_LetsSeeCollectedAshes:
-	tm_de 1168
+	tm_de 1779
 	.string "Have you collected ashes, huff-puff?\n"
 	.string "Let me see, huff-puff.$"
 
 Route113_GlassWorkshop_Text_NotEnoughAshNeedX:
-	tm_de 1171
+	tm_de 1782
 	.string "Hmmm…\n"
 	.string "There's not enough ash here, huff-puff.\l"
 	.string "I can't make glass with this, huff-puff.\p"
@@ -324,29 +324,29 @@ Route113_GlassWorkshop_Text_NotEnoughAshNeedX:
 	.string "a BLUE FLUTE, huff-puff.$"
 
 Route113_GlassWorkshop_Text_WhichGlassItemWoudYouLike:
-	tm_de 1173
+	tm_de 1784
 	.string "Oh!\n"
 	.string "You've got a lot of ashes, huff-puff!\p"
 	.string "I'll make you a glass item, huff-puff!\n"
 	.string "Which one would you like, huff-puff?$"
 
 Route113_GlassWorkshop_Text_IsThatTheItemForYou:
-	tm_de 1166
+	tm_de 1777
 	.string "A {STR_VAR_1}, huff-puff?\n"
 	.string "Is that the one for you, huff-puff?$"
 
 Route113_GlassWorkshop_Text_WhichWouldYouLike:
-	tm_de 1174
+	tm_de 1785
 	.string "Which one would you like, huff-puff?$"
 
 Route113_GlassWorkshop_Text_IllMakeItemForYou:
-	tm_de 1165
+	tm_de 1776
 	.string "A {STR_VAR_1} it is, then, huff-puff!\p"
 	.string "Okay! I'll make it for you, huff-puff.\n"
 	.string "Just wait a little while, huff-puff.$"
 
 Route113_GlassWorkshop_Text_NotEnoughAshToMakeItem:
-	tm_de 1172
+	tm_de 1783
 	.string "A {STR_VAR_1}, huff-puff?\p"
 	.string "There's not enough ash here to make\n"
 	.string "that, though, huff-puff.\p"
@@ -357,38 +357,38 @@ Route113_GlassWorkshop_Text_NotEnoughAshToMakeItem:
 	.string "make instead, huff-puff?$"
 
 Route113_GlassWorkshop_Text_AllThatAshButDontWantAnything:
-	tm_de 1160
+	tm_de 1771
 	.string "You've collected all that ash, but you\n"
 	.string "don't want anything, huff-puff?$"
 
 Route113_GlassWorkshop_Text_IveFinishedGlassItem:
-	tm_de 1167
+	tm_de 1778
 	.string "Ah, I've finished your {STR_VAR_1}.\n"
 	.string "Take it, huff-puff.$"
 
 Route113_GlassWorkshop_Text_NoRoomInBag:
-	tm_de 1169
+	tm_de 1780
 	.string "Oh?\n"
 	.string "You've no room in your BAG, huff-puff.\p"
 	.string "I'll hold on to it, so come back later,\n"
 	.string "huff-puff.$"
 
 Route113_GlassWorkshop_Text_NoRoomInPC:
-	tm_de 1170
+	tm_de 1781
 	.string "Oh?\n"
 	.string "You've no room in your PC, huff-puff?\p"
 	.string "I'll hold on to it, so come back later,\n"
 	.string "huff-puff.$"
 
 Route113_GlassWorkshop_Text_HaventGotYourSootSack:
-	tm_de 1164
+	tm_de 1775
 	.string "Hah? You haven't got your SOOT SACK\n"
 	.string "with you, huff-puff.\p"
 	.string "You have to keep it with you to collect\n"
 	.string "volcanic ash, huff-puff.$"
 
 Route113_GlassWorkshop_Text_FunToBlowGlassFlute:
-	tm_de 1162
+	tm_de 1773
 	.string "It's fun to blow a glass flute while\n"
 	.string "my boss is talking.\p"
 	.string "Huff-huff! Puff-puff!$"

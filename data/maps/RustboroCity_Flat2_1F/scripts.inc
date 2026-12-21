@@ -16,11 +16,11 @@ RustboroCity_Flat2_1F_EventScript_Skitty::
 	end
 
 RustboroCity_Flat2_1F_Text_DevonWorkersLiveHere:
-	tm_de 1365
+	tm_de 2001
 	.string "DEVON CORPORATION's workers live in\n"
 	.string "this building.$"
 
 RustboroCity_Flat2_1F_Text_Skitty:
-	tm_de 1366
+	tm_de 2002
 	.string "SKITTY: Gyaaaah!$"
 

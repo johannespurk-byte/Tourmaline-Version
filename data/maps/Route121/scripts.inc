@@ -169,24 +169,24 @@ Route121_EventScript_RematchCristin::
 	end
 
 Route121_Text_OkayMoveOutToMtPyre:
-	tm_de 1304
+	tm_de 1915
 	.string "Okay!\n"
 	.string "We're to move out to MT. PYRE!$"
 
 Route121_Text_AheadLoomsMtPyre:
-	tm_de 1302
+	tm_de 1913
 	.string "Ahead looms MT. PYRE…\p"
 	.string "It is a natural monument to the spirits \n"
 	.string "of departed POKéMON…$"
 
 Route121_Text_MtPyrePierSign:
-	tm_de 1303
+	tm_de 1914
 	.string "MT. PYRE PIER\p"
 	.string "…The sign is old and worn out.\n"
 	.string "The words are barely legible…$"
 
 Route121_Text_SafariZoneSign:
-	tm_de 1305
+	tm_de 1916
 	.string "“Filled with rare POKéMON!”\n"
 	.string "SAFARI ZONE$"
 

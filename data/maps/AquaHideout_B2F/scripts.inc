@@ -87,6 +87,7 @@ AquaHideout_B2F_EventScript_Grunt8::
 	end
 
 AquaHideout_B2F_Text_MattIntro:
+	tm_de 31
 	.string "Hehehe…\p"
 	.string "Got here already, did you?\n"
 	.string "We underestimated you!\p"
@@ -97,15 +98,18 @@ AquaHideout_B2F_Text_MattIntro:
 	.string "I'm going to pulverize you!$"
 
 AquaHideout_B2F_Text_MattDefeat:
+	tm_de 30
 	.string "Hehehe…\n"
 	.string "So, I lost, too…$"
 
 AquaHideout_B2F_Text_OurBossGotThroughHisPreparations:
+	tm_de 33
 	.string "Hehehe!\p"
 	.string "While I was toying with you, our BOSS\n"
 	.string "got through his preparations!$"
 
 AquaHideout_B2F_Text_MattPostBattle:
+	tm_de 32
 	.string "Hehehe!\p"
 	.string "Our BOSS has already gone on his way to\n"
 	.string "some cave under the sea!\p"
@@ -116,18 +120,22 @@ AquaHideout_B2F_Text_MattPostBattle:
 	.string "Hehehe!$"
 
 AquaHideout_B2F_Text_Grunt4Intro:
+	tm_de 22
 	.string "Wahahah, I grew weary of waiting!\n"
 	.string "You owe me a battle, too!$"
 
 AquaHideout_B2F_Text_Grunt4Defeat:
+	tm_de 21
 	.string "Tired of waiting…\n"
 	.string "Lost and dazed…$"
 
 AquaHideout_B2F_Text_Grunt4PostBattle:
+	tm_de 23
 	.string "BOSS…\n"
 	.string "Is this good enough?$"
 
 AquaHideout_B2F_Text_Grunt6Intro:
+	tm_de 25
 	.string "Warp panels, the HIDEOUT's pride\n"
 	.string "and joy!\p"
 	.string "You're clueless about where you are,\n"
@@ -136,24 +144,29 @@ AquaHideout_B2F_Text_Grunt6Intro:
 	.string "lower the boom! That's our plan!$"
 
 AquaHideout_B2F_Text_Grunt6Defeat:
+	tm_de 24
 	.string "What's wrong with you?\n"
 	.string "You're not tired at all!$"
 
 AquaHideout_B2F_Text_Grunt6PostBattle:
+	tm_de 26
 	.string "That reminds me… I can't remember\n"
 	.string "where I put the MASTER BALL.\p"
 	.string "If I fail to guard it, our BOSS will\n"
 	.string "chew me out…$"
 
 AquaHideout_B2F_Text_Grunt8Intro:
+	tm_de 28
 	.string "When I joined TEAM AQUA, the first\n"
 	.string "thing I had to learn was how these\l"
 	.string "warp panels connected.$"
 
 AquaHideout_B2F_Text_Grunt8Defeat:
+	tm_de 27
 	.string "I was too occupied thinking about\n"
 	.string "the warp panels…$"
 
 AquaHideout_B2F_Text_Grunt8PostBattle:
+	tm_de 29
 	.string "I'll have to learn about how I can\n"
 	.string "battle more effectively…$"
