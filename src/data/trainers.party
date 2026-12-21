@@ -599,6 +599,7 @@ Music: Aqua
 Items: Super Potion / Super Potion
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Silver
 
 Mightyena
 Level: 41
@@ -4595,7 +4596,7 @@ Music: Elite Four
 Items: Full Restore / Full Restore
 Double Battle: No
 AI: Basic Trainer / Force Setup First Turn
-Mugshot: Purple
+Mugshot: Black
 
 Mightyena
 Level: 46
@@ -4646,7 +4647,7 @@ Music: Elite Four
 Items: Full Restore / Full Restore
 Double Battle: No
 AI: Basic Trainer
-Mugshot: Green
+Mugshot: Purple
 
 Dusclops
 Level: 48
@@ -4697,7 +4698,7 @@ Music: Elite Four
 Items: Full Restore / Full Restore
 Double Battle: No
 AI: Basic Trainer
-Mugshot: Pink
+Mugshot: Light Blue
 
 Sealeo
 Level: 50
@@ -4748,7 +4749,7 @@ Music: Elite Four
 Items: Full Restore / Full Restore
 Double Battle: No
 AI: Basic Trainer
-Mugshot: Blue
+Mugshot: Dark Green
 
 Shelgon
 Level: 52
@@ -4799,6 +4800,7 @@ Music: Female
 Items: Potion / Potion
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Brown
 
 Geodude
 Level: 12
@@ -4833,6 +4835,7 @@ Music: Male
 Items: Super Potion / Super Potion
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Orange
 
 Machop
 Level: 16
@@ -4867,6 +4870,7 @@ Music: Male
 Items: Super Potion / Super Potion
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Yellow
 
 Voltorb
 Level: 20
@@ -4909,6 +4913,7 @@ Music: Female
 Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Red
 
 Numel
 Level: 24
@@ -4951,6 +4956,7 @@ Music: Male
 Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Bronze
 
 Spinda
 Level: 27
@@ -4993,6 +4999,7 @@ Music: Female
 Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer / Risky
+Mugshot: White
 
 Swablu
 Level: 29
@@ -5043,6 +5050,7 @@ Music: Female
 Items: Hyper Potion / Hyper Potion / Hyper Potion / Hyper Potion
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Pink
 
 Claydol
 Level: 41
@@ -5085,6 +5093,7 @@ Music: Male
 Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Blue
 
 Luvdisc
 Level: 41
@@ -6251,7 +6260,7 @@ Music: Male
 Items: Full Restore / Full Restore / Full Restore / Full Restore
 Double Battle: No
 AI: Basic Trainer
-Mugshot: Yellow
+Mugshot: Platinum
 
 Wailord
 Level: 57
@@ -9463,6 +9472,7 @@ Music: Male
 Items: Full Restore / Full Restore
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Green
 
 Altaria
 Level: 44
@@ -9512,6 +9522,7 @@ Gender: Male
 Music: Male
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Treecko
 Level: 5
@@ -9525,6 +9536,7 @@ Gender: Male
 Music: Male
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Slugma
 Level: 18
@@ -9546,6 +9558,7 @@ Gender: Male
 Music: Male
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Slugma
 Level: 29
@@ -9567,6 +9580,7 @@ Gender: Male
 Music: Male
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Force Setup First Turn
+Mugshot: Gold
 
 Torchic
 Level: 5
@@ -9580,6 +9594,7 @@ Gender: Male
 Music: Male
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Wingull
 Level: 18
@@ -9601,6 +9616,7 @@ Gender: Male
 Music: Male
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Pelipper
 Level: 29
@@ -9622,6 +9638,7 @@ Gender: Male
 Music: Male
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Mudkip
 Level: 5
@@ -9635,6 +9652,7 @@ Gender: Male
 Music: Male
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Lombre
 Level: 18
@@ -9656,6 +9674,7 @@ Gender: Male
 Music: Male
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Lombre
 Level: 29
@@ -9677,6 +9696,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Treecko
 Level: 5
@@ -9690,6 +9710,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Wingull
 Level: 18
@@ -9711,6 +9732,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Slugma
 Level: 29
@@ -9732,6 +9754,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Torchic
 Level: 5
@@ -9745,6 +9768,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Wingull
 Level: 18
@@ -9766,6 +9790,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Pelipper
 Level: 29
@@ -9787,6 +9812,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Mudkip
 Level: 5
@@ -9800,6 +9826,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Lombre
 Level: 18
@@ -9821,6 +9848,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Lombre
 Level: 29
@@ -10853,6 +10881,7 @@ Gender: Male
 Music: Male
 Double Battle: No
 AI: Check Bad Move
+Mugshot: Gold
 
 Lotad
 Level: 13
@@ -10870,6 +10899,7 @@ Gender: Male
 Music: Male
 Double Battle: No
 AI: Check Bad Move
+Mugshot: Gold
 
 Wingull
 Level: 13
@@ -10977,6 +11007,7 @@ Gender: Male
 Music: Male
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Slugma
 Level: 13
@@ -10994,6 +11025,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Force Setup First Turn
+Mugshot: Gold
 
 Wingull
 Level: 13
@@ -11012,6 +11044,7 @@ Music: Magma
 Items: Super Potion / Super Potion
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Red
 
 Mightyena
 Level: 37
@@ -11034,6 +11067,7 @@ Music: Magma
 Items: Super Potion / Super Potion
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Red
 
 Mightyena
 Level: 24
@@ -12043,6 +12077,7 @@ Gender: Male
 Music: Male
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Green
 
 Ralts
 Level: 16
@@ -12057,6 +12092,7 @@ Music: Male
 Items: Full Restore / Full Restore
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Green
 
 Altaria
 Level: 47
@@ -12107,6 +12143,7 @@ Music: Male
 Items: Full Restore / Full Restore
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Green
 
 Altaria
 Level: 50
@@ -12157,6 +12194,7 @@ Music: Male
 Items: Full Restore / Full Restore
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Green
 
 Altaria
 Level: 53
@@ -12207,6 +12245,7 @@ Music: Male
 Items: Full Restore / Full Restore
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Green
 
 Altaria
 Level: 56
@@ -12256,6 +12295,7 @@ Gender: Male
 Music: Male
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Tropius
 Level: 31
@@ -12281,6 +12321,7 @@ Gender: Male
 Music: Male
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Tropius
 Level: 31
@@ -12306,6 +12347,7 @@ Gender: Male
 Music: Male
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Tropius
 Level: 31
@@ -12331,6 +12373,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Tropius
 Level: 31
@@ -12356,6 +12399,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Tropius
 Level: 31
@@ -12381,6 +12425,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Tropius
 Level: 31
@@ -13538,6 +13583,7 @@ Music: Magma
 Double Battle: No
 AI: Basic Trainer
 Multi Party: Half
+Mugshot: Red
 
 Mightyena
 Level: 42
@@ -14133,6 +14179,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Lotad
 Level: 13
@@ -14150,6 +14197,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Gold
 
 Torkoal
 Level: 13
@@ -14168,6 +14216,7 @@ Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Brown
 
 Golem
 Level: 32
@@ -14210,6 +14259,7 @@ Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Brown
 
 Omanyte
 Level: 37
@@ -14260,6 +14310,7 @@ Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Brown
 
 Omastar
 Level: 42
@@ -14310,6 +14361,7 @@ Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Brown
 
 Aerodactyl
 Level: 47
@@ -14368,6 +14420,7 @@ Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Orange
 
 Machamp @ Sitrus Berry
 Level: 33
@@ -14410,6 +14463,7 @@ Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Orange
 
 Machamp @ Sitrus Berry
 Level: 38
@@ -14452,6 +14506,7 @@ Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Orange
 
 Hitmonchan
 Level: 40
@@ -14502,6 +14557,7 @@ Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Orange
 
 Hitmonlee
 Level: 46
@@ -14560,6 +14616,7 @@ Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Yellow
 
 Mareep
 Level: 36
@@ -14602,6 +14659,7 @@ Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Yellow
 
 Pikachu
 Level: 39
@@ -14652,6 +14710,7 @@ Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Yellow
 
 Raichu
 Level: 44
@@ -14702,6 +14761,7 @@ Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Yellow
 
 Electabuzz
 Level: 50
@@ -14760,6 +14820,7 @@ Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Red
 
 Magcargo @ White Herb
 Level: 38
@@ -14802,6 +14863,7 @@ Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Red
 
 Growlithe
 Level: 41
@@ -14852,6 +14914,7 @@ Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Red
 
 Houndour
 Level: 46
@@ -14910,6 +14973,7 @@ Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Red
 
 Arcanine
 Level: 51
@@ -14968,6 +15032,7 @@ Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Bronze
 
 Chansey
 Level: 42
@@ -15010,6 +15075,7 @@ Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Bronze
 
 Slaking @ Sitrus Berry
 Level: 47
@@ -15060,6 +15126,7 @@ Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Bronze
 
 Slaking @ Sitrus Berry
 Level: 52
@@ -15110,6 +15177,7 @@ Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Bronze
 
 Slaking @ Sitrus Berry
 Level: 57
@@ -15168,6 +15236,7 @@ Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer / Risky
+Mugshot: White
 
 Dratini @ Sitrus Berry
 Level: 40
@@ -15218,6 +15287,7 @@ Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer / Risky
+Mugshot: White
 
 Hoothoot
 Level: 43
@@ -15276,6 +15346,7 @@ Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer / Risky
+Mugshot: White
 
 Noctowl
 Level: 48
@@ -15334,6 +15405,7 @@ Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer / Risky
+Mugshot: White
 
 Noctowl
 Level: 53
@@ -15392,6 +15464,7 @@ Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Pink
 
 Slowpoke
 Level: 48
@@ -15442,6 +15515,7 @@ Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Pink
 
 Drowzee
 Level: 53
@@ -15500,6 +15574,7 @@ Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Pink
 
 Hypno
 Level: 58
@@ -15558,6 +15633,7 @@ Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Pink
 
 Hypno
 Level: 63
@@ -15616,6 +15692,7 @@ Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Blue
 
 Poliwag
 Level: 46
@@ -15666,6 +15743,7 @@ Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Blue
 
 Poliwhirl
 Level: 50
@@ -15716,6 +15794,7 @@ Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Blue
 
 Lapras
 Level: 56
@@ -15774,6 +15853,7 @@ Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Basic Trainer
+Mugshot: Blue
 
 Lapras
 Level: 61

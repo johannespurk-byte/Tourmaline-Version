@@ -869,6 +869,17 @@ static const u16 sMugshotPal_Green[]  = INCGFX_U16("graphics/battle_transitions/
 static const u16 sMugshotPal_Pink[]   = INCGFX_U16("graphics/battle_transitions/pink_bg.pal", ".gbapal");
 static const u16 sMugshotPal_Blue[]   = INCGFX_U16("graphics/battle_transitions/blue_bg.pal", ".gbapal");
 static const u16 sMugshotPal_Yellow[] = INCGFX_U16("graphics/battle_transitions/yellow_bg.pal", ".gbapal");
+static const u16 sMugshotPal_Brown[] = INCGFX_U16("graphics/battle_transitions/brown_bg.pal", ".gbapal");
+static const u16 sMugshotPal_Gold[] = INCGFX_U16("graphics/battle_transitions/gold_bg.pal", ".gbapal");
+static const u16 sMugshotPal_Silver[] = INCGFX_U16("graphics/battle_transitions/silver_bg.pal", ".gbapal");
+static const u16 sMugshotPal_Red[] = INCGFX_U16("graphics/battle_transitions/red_bg.pal", ".gbapal");
+static const u16 sMugshotPal_Orange[] = INCGFX_U16("graphics/battle_transitions/orange_bg.pal", ".gbapal");
+static const u16 sMugshotPal_White[] = INCGFX_U16("graphics/battle_transitions/white_bg.pal", ".gbapal");
+static const u16 sMugshotPal_Black[] = INCGFX_U16("graphics/battle_transitions/black_bg.pal", ".gbapal");
+static const u16 sMugshotPal_LightBlue[] = INCGFX_U16("graphics/battle_transitions/light_blue_bg.pal", ".gbapal");
+static const u16 sMugshotPal_DarkGreen[] = INCGFX_U16("graphics/battle_transitions/dark_green_bg.pal", ".gbapal");
+static const u16 sMugshotPal_Bronze[] = INCGFX_U16("graphics/battle_transitions/bronze_bg.pal", ".gbapal");
+static const u16 sMugshotPal_Platinum[] = INCGFX_U16("graphics/battle_transitions/platinum_bg.pal", ".gbapal");
 static const u16 sMugshotPal_Brendan[] = INCGFX_U16("graphics/battle_transitions/brendan_bg.pal", ".gbapal");
 static const u16 sMugshotPal_May[] = INCGFX_U16("graphics/battle_transitions/may_bg.pal", ".gbapal");
 
@@ -878,7 +889,18 @@ static const u16 *const sOpponentMugshotsPals[MUGSHOT_COLOR_COUNT] =
     [MUGSHOT_COLOR_GREEN]  = sMugshotPal_Green,
     [MUGSHOT_COLOR_PINK]   = sMugshotPal_Pink,
     [MUGSHOT_COLOR_BLUE]   = sMugshotPal_Blue,
-    [MUGSHOT_COLOR_YELLOW] = sMugshotPal_Yellow
+    [MUGSHOT_COLOR_YELLOW] = sMugshotPal_Yellow,
+    [MUGSHOT_COLOR_BROWN] = sMugshotPal_Brown,
+    [MUGSHOT_COLOR_GOLD] = sMugshotPal_Gold,
+    [MUGSHOT_COLOR_SILVER] = sMugshotPal_Silver,
+    [MUGSHOT_COLOR_RED] = sMugshotPal_Red,
+    [MUGSHOT_COLOR_ORANGE] = sMugshotPal_Orange,
+    [MUGSHOT_COLOR_WHITE] = sMugshotPal_White,
+    [MUGSHOT_COLOR_BLACK] = sMugshotPal_Black,
+    [MUGSHOT_COLOR_LIGHT_BLUE] = sMugshotPal_LightBlue,
+    [MUGSHOT_COLOR_DARK_GREEN] = sMugshotPal_DarkGreen,
+    [MUGSHOT_COLOR_BRONZE] = sMugshotPal_Bronze,
+    [MUGSHOT_COLOR_PLATINUM] = sMugshotPal_Platinum,
 };
 
 static const u16 *const sPlayerMugshotsPals[GENDER_COUNT] =
@@ -2281,7 +2303,7 @@ static bool8 Mugshot_SetGfx(struct Task *task)
     enum MugshotColor mugshotColor = GetTrainerMugshotColorFromId(TRAINER_BATTLE_PARAM.opponentA);
 
     GetBg0TilesDst(&tilemap, &tileset);
-    CpuSet(sEliteFour_Tileset, tileset, 0xF0);
+    CpuSet(sEliteFour_Tileset, tileset, sizeof(sEliteFour_Tileset) / 2);
 
     if (mugshotColor >= ARRAY_COUNT(sOpponentMugshotsPals))
         mugshotColor = MUGSHOT_COLOR_PURPLE;
