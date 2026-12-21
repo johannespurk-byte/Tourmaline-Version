@@ -2414,6 +2414,10 @@ BattleScript_SelectingNotAllowedMoveGravity::
 	printselectionstring STRINGID_GRAVITYPREVENTSUSAGE
 	endselectionscript
 
+BattleScript_SelectingTourmalineBannedMove::
+	printselectionstring STRINGID_TOURMALINE_BANNED_MOVE
+	endselectionscript
+
 BattleScript_SelectingNotAllowedStuffCheeks::
 	printselectionstring STRINGID_STUFFCHEEKSCANTSELECT
 	endselectionscript

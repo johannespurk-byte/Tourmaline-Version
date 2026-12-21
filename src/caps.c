@@ -3,20 +3,30 @@
 #include "event_data.h"
 #include "caps.h"
 #include "pokemon.h"
+#include "constants/opponents.h"
 
 
-// The level caps by badge: the first flag not yet set gives the cap.
+// Tourmaline: the level caps. The first milestone not yet reached gives the cap: its
+// strongest Pokémon's level. A milestone is a badge or a beaten trainer (TRAINER_FLAG).
+#define TRAINER_FLAG(trainer) (TRAINER_FLAGS_START + (trainer))
 static const u32 sLevelCapFlagMap[][2] =
 {
-    {FLAG_BADGE01_GET, 15},
-    {FLAG_BADGE02_GET, 19},
-    {FLAG_BADGE03_GET, 24},
-    {FLAG_BADGE04_GET, 29},
-    {FLAG_BADGE05_GET, 31},
-    {FLAG_BADGE06_GET, 33},
-    {FLAG_BADGE07_GET, 42},
-    {FLAG_BADGE08_GET, 46},
-    {FLAG_IS_CHAMPION, 58},
+    {FLAG_BADGE01_GET,                        15}, // Roxanne
+    {FLAG_BADGE02_GET,                        19}, // Brawly
+    {FLAG_BADGE03_GET,                        24}, // Wattson
+    {TRAINER_FLAG(TRAINER_MAXIE_MT_CHIMNEY),  25}, // the villain team on Mt. Chimney
+    {FLAG_BADGE04_GET,                        29}, // Flannery
+    {FLAG_BADGE05_GET,                        31}, // Norman
+    {FLAG_BADGE06_GET,                        33}, // Winona
+    {TRAINER_FLAG(TRAINER_MAXIE_MAGMA_HIDEOUT), 39}, // the villain team's hideout
+    {FLAG_BADGE07_GET,                        42}, // Tate and Liza
+    {TRAINER_FLAG(TRAINER_MAXIE_MOSSDEEP),    44}, // the space center
+    {FLAG_BADGE08_GET,                        46}, // Juan
+    {TRAINER_FLAG(TRAINER_SIDNEY),            49}, // Elite Four
+    {TRAINER_FLAG(TRAINER_PHOEBE),            51},
+    {TRAINER_FLAG(TRAINER_GLACIA),            53},
+    {TRAINER_FLAG(TRAINER_DRAKE),             55},
+    {FLAG_IS_CHAMPION,                        58}, // the Champion
 };
 
 u32 GetCurrentLevelCap(void)

@@ -640,7 +640,7 @@ struct SaveBlock2
              u16 regionMapZoom:1; // whether the map is zoomed in
              u16 optionsLanguage:1; // Tourmaline: TOURMALINE_LANG_DE or TOURMALINE_LANG_EN
              u16 optionsFollowersOff:1; // Tourmaline: TRUE hides the follower Pokémon
-             //u16 padding1:2;
+             u16 tourmalineDifficulty:2; // Tourmaline: TM_DIFFICULTY_NORMAL/HARD/EXTREME
              //u16 padding2;
     /*0x18*/ struct Pokedex pokedex;
     /*0x90*/ u8 playerLookHead;   // character builder from Gangster Outbreak (see player_custom.c)

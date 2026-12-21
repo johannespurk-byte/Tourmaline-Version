@@ -1,0 +1,281 @@
+#include "global.h"
+#include "battle.h"
+#include "battle_setup.h"
+#include "battle_util.h"
+#include "data.h"
+#include "difficulty.h"
+#include "move.h"
+#include "pokemon.h"
+#include "tourmaline_difficulty.h"
+#include "tourmaline_lang.h"
+#include "constants/abilities.h"
+#include "constants/battle.h"
+#include "constants/battle_move_effects.h"
+#include "constants/difficulty.h"
+#include "constants/moves.h"
+#include "constants/opponents.h"
+
+// Tourmaline: the rules of the difficulty modes HARD and EXTREME (see patch_difficulty.py)
+
+static bool32 IsHardOrHarder(void)
+{
+    return GetCurrentDifficultyLevel() >= DIFFICULTY_HARD;
+}
+
+static bool32 IsExtreme(void)
+{
+    return GetCurrentDifficultyLevel() >= DIFFICULTY_EXTREME;
+}
+
+// ---------------------------------------------------------------- trainer levels
+
+static u32 GetPlayerMaxLevel(void)
+{
+    u32 i, level, maxLevel = 0;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) == SPECIES_NONE
+         || GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG))
+            continue;
+        level = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_LEVEL);
+        if (level > maxLevel)
+            maxLevel = level;
+    }
+    return maxLevel;
+}
+
+// The species a Pokémon would be at this level: plain level evolutions only
+static u32 EvolveForLevel(u32 species, u32 level)
+{
+    u32 depth, j, next;
+    const struct Evolution *evos;
+
+    for (depth = 0; depth < 3; depth++)
+    {
+        evos = GetSpeciesEvolutions(species);
+        if (evos == NULL)
+            break;
+        next = SPECIES_NONE;
+        for (j = 0; evos[j].method != EVOLUTIONS_END; j++)
+        {
+            if (evos[j].method == EVO_LEVEL && evos[j].params == NULL && evos[j].param <= level
+             && IsSpeciesEnabled(evos[j].targetSpecies))
+            {
+                next = evos[j].targetSpecies;
+                break;
+            }
+        }
+        if (next == SPECIES_NONE)
+            break;
+        species = next;
+    }
+    return species;
+}
+
+// TRUE if the Pokémon knows the moves it would learn by level (no moves set in the party file)
+static bool32 HasLevelUpMoves(struct Pokemon *mon)
+{
+    struct BoxPokemon copy = mon->box;
+    u32 i;
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+        SetBoxMonData(&copy, MON_DATA_MOVE1 + i, &(u16){MOVE_NONE});
+    GiveBoxMonInitialMoveset(&copy);
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        if (GetBoxMonData(&copy, MON_DATA_MOVE1 + i) != GetMonData(mon, MON_DATA_MOVE1 + i))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+// HARD: the trainer's Pokémon get the level of the player's strongest Pokémon.
+// EXTREME: one level more (at most 100).
+void Tourmaline_ScaleTrainerParty(struct Pokemon *party)
+{
+    u32 i, level, species, newSpecies;
+    bool32 levelUpMoves;
+
+    if (!IsHardOrHarder())
+        return;
+    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER))
+        return;
+
+    level = GetPlayerMaxLevel();
+    if (level == 0)
+        return;
+    if (IsExtreme())
+        level++;
+    if (level > MAX_LEVEL)
+        level = MAX_LEVEL;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        species = GetMonData(&party[i], MON_DATA_SPECIES);
+        if (species == SPECIES_NONE)
+            continue;
+        if (GetMonData(&party[i], MON_DATA_LEVEL) == level)
+            continue;
+
+        levelUpMoves = HasLevelUpMoves(&party[i]);
+        newSpecies = EvolveForLevel(species, level);
+        if (newSpecies != species)
+            SetMonData(&party[i], MON_DATA_SPECIES, &newSpecies);
+        SetMonData(&party[i], MON_DATA_EXP, &gExperienceTables[gSpeciesInfo[newSpecies].growthRate][level]);
+        CalculateMonStats(&party[i]);
+        if (levelUpMoves)
+        {
+            u32 j;
+            for (j = 0; j < MAX_MON_MOVES; j++)
+                SetMonData(&party[i], MON_DATA_MOVE1 + j, &(u16){MOVE_NONE});
+            GiveMonInitialMoveset(&party[i]);
+        }
+    }
+}
+
+// ---------------------------------------------------------------- the bag
+
+static bool32 TrainerForbidsBag(u32 trainerId)
+{
+    if (trainerId == TRAINER_NONE || trainerId >= TRAINERS_COUNT)
+        return FALSE;
+    return GetTrainerStructFromId(trainerId)->noBag;
+}
+
+bool32 Tourmaline_TrainerBattleAllowsBag(void)
+{
+    if (IsHardOrHarder())
+        return FALSE;
+    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER))
+        return TRUE;
+    if (TrainerForbidsBag(TRAINER_BATTLE_PARAM.opponentA))
+        return FALSE;
+    if ((gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS) && TrainerForbidsBag(TRAINER_BATTLE_PARAM.opponentB))
+        return FALSE;
+    return TRUE;
+}
+
+// ---------------------------------------------------------------- banned moves and abilities
+
+static bool32 IsPlayerBattler(u32 battler)
+{
+    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
+        return FALSE;
+    return GetBattlerSide(battler) == B_SIDE_PLAYER;
+}
+
+static bool32 IsWeatherMove(u32 move)
+{
+    switch (GetMoveEffect(move))
+    {
+    case EFFECT_WEATHER:
+    case EFFECT_WEATHER_AND_SWITCH:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+static bool32 IsStatBoostingStatusMove(u32 battler, u32 move)
+{
+    u32 i, target;
+
+    if (!IsBattleMoveStatus(move))
+        return FALSE;
+
+    switch (GetMoveEffect(move))
+    {
+    case EFFECT_BELLY_DRUM:
+    case EFFECT_ACUPRESSURE:
+    case EFFECT_STOCKPILE:
+    case EFFECT_GROWTH:
+    case EFFECT_GEOMANCY:
+    case EFFECT_NO_RETREAT:
+    case EFFECT_CLANGOROUS_SOUL:
+    case EFFECT_FLOWER_SHIELD:
+    case EFFECT_ROTOTILLER:
+    case EFFECT_MINIMIZE:
+    case EFFECT_DEFENSE_CURL:
+    case EFFECT_CHARGE:
+    case EFFECT_AUTOTOMIZE:
+    case EFFECT_PSYCH_UP:
+    case EFFECT_TIDY_UP:
+    case EFFECT_FOCUS_ENERGY:
+    case EFFECT_DRAGON_CHEER:
+    case EFFECT_STUFF_CHEEKS:
+        return TRUE;
+    case EFFECT_CURSE:
+        return !IS_BATTLER_OF_TYPE(battler, TYPE_GHOST);
+    default:
+        break;
+    }
+
+    // Swords Dance, Calm Mind, Shell Smash, Coaching, ...: a stat raise for the user's side
+    target = GetMoveTarget(move);
+    for (i = 0; i < GetMoveAdditionalEffectCount(move); i++)
+    {
+        const struct AdditionalEffect *effect = GetMoveAdditionalEffectById(move, i);
+        if (effect->moveEffect != STAT_CHANGE_EFFECT_PLUS)
+            continue;
+        if (effect->self)
+            return TRUE;
+        switch (target)
+        {
+        case TARGET_USER:
+        case TARGET_ALLY:
+        case TARGET_USER_AND_ALLY:
+        case TARGET_USER_OR_ALLY:
+        case TARGET_FIELD:
+        case TARGET_ALL_BATTLERS:
+            return TRUE;
+        default:
+            break;
+        }
+    }
+    return FALSE;
+}
+
+bool32 Tourmaline_IsMoveBanned(u32 battler, u32 move)
+{
+    if (move == MOVE_NONE || !IsHardOrHarder() || !IsPlayerBattler(battler))
+        return FALSE;
+    if (IsWeatherMove(move))
+        return TRUE;
+    if (IsExtreme() && IsStatBoostingStatusMove(battler, move))
+        return TRUE;
+    return FALSE;
+}
+
+bool32 Tourmaline_IsAbilityBanned(u32 battler, u32 ability)
+{
+    if (battler >= MAX_BATTLERS_COUNT || !IsHardOrHarder() || !IsPlayerBattler(battler))
+        return FALSE;
+    switch (ability)
+    {
+    case ABILITY_DRIZZLE:
+    case ABILITY_DROUGHT:
+    case ABILITY_SAND_STREAM:
+    case ABILITY_SNOW_WARNING:
+    case ABILITY_PRIMORDIAL_SEA:
+    case ABILITY_DESOLATE_LAND:
+    case ABILITY_DELTA_STREAM:
+    case ABILITY_ORICHALCUM_PULSE:
+    case ABILITY_SAND_SPIT:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+static const u8 sText_BannedHard_EN[]    = _("{B_CURRENT_MOVE} is banned\nin HARD mode!\p");
+static const u8 sText_BannedHard_DE[]    = _("{B_CURRENT_MOVE} ist im\nHARD-Modus verboten!\p");
+static const u8 sText_BannedExtreme_EN[] = _("{B_CURRENT_MOVE} is banned\nin EXTREME mode!\p");
+static const u8 sText_BannedExtreme_DE[] = _("{B_CURRENT_MOVE} ist im\nEXTREME-Modus verboten!\p");
+
+const u8 *Tourmaline_GetBannedMoveMessage(void)
+{
+    if (IsExtreme())
+        return TM_TEXT(sText_BannedExtreme_EN, sText_BannedExtreme_DE);
+    return TM_TEXT(sText_BannedHard_EN, sText_BannedHard_DE);
+}

@@ -137,7 +137,8 @@ struct Trainer
     u16 gender:1;
     u16 battleType:2;
     u16 partySize:3;
-    u16 padding:4;
+    u16 noBag:1; // Tourmaline: "Bag Use: No" in the party file
+    u16 padding:3;
     enum TrainerPicID trainerPic;
     u8 trainerName[TRAINER_NAME_LENGTH + 1];
     u8 poolSize;

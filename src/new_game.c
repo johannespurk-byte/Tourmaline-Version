@@ -231,7 +231,7 @@ void NewGameInitData(void)
     ResetTrainerHillResults();
     ResetTrainerTowerResults();
     ResetContestLinkResults();
-    SetCurrentDifficultyLevel(DIFFICULTY_NORMAL);
+    // Tourmaline: the difficulty was picked in Birch's speech and stays
     ResetItemFlags();
     ResetDexNav();
     ClearFollowerNPCData();

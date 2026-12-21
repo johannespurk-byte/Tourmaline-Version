@@ -139,6 +139,9 @@ struct Trainer
     struct String mugshot;
     int mugshot_line;
 
+    bool bag_use;
+    int bag_use_line;
+
     struct String starting_status[STARTING_STATUS_COUNT];
     int starting_status_n;
     int starting_status_line;
@@ -1032,12 +1035,12 @@ static bool token_int(struct Parser *p, const struct Token *t, int *i)
 
 static bool token_bool(struct Parser *p, const struct Token *t, bool *b)
 {
-    if (is_literal_token(t, "Yes"))
+    if (is_literal_token(t, "Yes") || is_literal_token(t, "True"))
     {
         *b = true;
         return true;
     }
-    else if (is_literal_token(t, "No"))
+    else if (is_literal_token(t, "No") || is_literal_token(t, "False"))
     {
         *b = false;
         return true;
@@ -1264,6 +1267,14 @@ static bool parse_trainer(struct Parser *p, const struct Parsed *parsed, struct 
             if (!token_battle_type(p, &value, &trainer->battle_type))
                 any_error = !show_parse_error(p);
         }
+        else if (is_literal_token(&key, "Bag Use"))
+        {
+            if (trainer->bag_use_line)
+                any_error = !set_show_parse_error(p, key.location, "duplicate 'Bag Use'");
+            trainer->bag_use_line = value.location.line;
+            if (!token_bool(p, &value, &trainer->bag_use))
+                any_error = !show_parse_error(p);
+        }
         else if (is_literal_token(&key, "Mugshot"))
         {
             if (trainer->mugshot_line)
@@ -1339,7 +1350,7 @@ static bool parse_trainer(struct Parser *p, const struct Parsed *parsed, struct 
         }
         else
         {
-            any_error = !set_show_parse_error(p, key.location, "expected one of 'Name', 'Class', 'Pic', 'Back Pic', 'Gender', 'Music', 'Items', 'Battle Type', 'Difficulty', 'Party Size', 'Multi Party', 'Pool Rules', 'Pool Pick Functions', 'Pool Prune' or 'AI'");
+            any_error = !set_show_parse_error(p, key.location, "expected one of 'Name', 'Class', 'Pic', 'Back Pic', 'Gender', 'Music', 'Items', 'Battle Type', 'Difficulty', 'Bag Use', 'Party Size', 'Multi Party', 'Pool Rules', 'Pool Pick Functions', 'Pool Prune' or 'AI'");
         }
     }
     if (!trainer->pic_line && !trainer->macro_line)
@@ -1899,6 +1910,12 @@ static void fprint_trainers(const char *output_path, FILE *f, struct Parsed *par
                 fprint_constant(f, "AI_FLAG", trainer->ai_flags[i]);
             }
             fprintf(f, ",\n");
+        }
+
+        if (trainer->bag_use_line && !trainer->bag_use)
+        {
+            fprintf(f, "#line %d\n", trainer->bag_use_line);
+            fprintf(f, "        .noBag = TRUE,\n");
         }
 
         if (!is_empty_string(trainer->mugshot))

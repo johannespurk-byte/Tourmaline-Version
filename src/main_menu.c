@@ -47,6 +47,7 @@
 #include "mystery_gift_menu.h"
 #include "region_map.h"
 #include "tourmaline_secret_codes.h"
+#include "tourmaline_difficulty.h"
 
 /*
  * Main menu state machine
@@ -1959,6 +1960,124 @@ static void Task_NewGameBirchSpeech_ReshowBirchLotad(u8 taskId)
     }
 }
 
+// ---------------------------------------------------------------- Tourmaline: difficulty
+
+static EWRAM_DATA u8 sDifficultyWindowId = 0;
+
+static const struct WindowTemplate sDifficultyWindowTemplate =
+{
+    .bg = 0,
+    .tilemapLeft = 3,
+    .tilemapTop = 2,
+    .width = 8,
+    .height = 6,
+    .paletteNum = 15,
+    .baseBlock = 0x120, // the language and builder windows are gone by now
+};
+
+static const u8 sText_AskDifficulty_EN[] = _("One more thing, {PLAYER}{KUN}.\pHow tough should your journey be?$");
+static const u8 sText_AskDifficulty_DE[] = _("Noch etwas, {PLAYER}{KUN}.\pWie schwer soll deine Reise sein?$");
+static const u8 sText_DifficultyItems[] = _("NORMAL\nHARD\nEXTREME");
+
+static const u8 sText_DescNormal_EN[] = _("NORMAL\nThe classic journey.\pLevel caps hold your team back\nuntil the next milestone.\pIs that your choice?$");
+static const u8 sText_DescNormal_DE[] = _("NORMAL\nDie klassische Reise.\pLevel-Caps bremsen dein Team\nbis zum nächsten Meilenstein.\pBist du sicher?$");
+static const u8 sText_DescHard_EN[]   = _("HARD\nFoes match your level, and there\lis no BAG in trainer battles.\pWeather moves and weather\nabilities are banned for you.\pIs that your choice?$");
+static const u8 sText_DescHard_DE[]   = _("HARD\nGegner haben dein Level, und\lgegen Trainer gibt es keinen BEUTEL.\pWetter-Attacken und Wetter-\nFähigkeiten sind für dich tabu.\pBist du sicher?$");
+static const u8 sText_DescExtreme_EN[] = _("EXTREME\nAll HARD rules, and foes are\lalways one level above you.\pStat-boosting moves like\nSWORDS DANCE are banned too.\pIs that your choice?$");
+static const u8 sText_DescExtreme_DE[] = _("EXTREME\nAlle HARD-Regeln, und Gegner\lsind immer ein Level höher.\pAuch Attacken wie SCHWERTTANZ,\ndie Werte steigern, sind tabu.\pBist du sicher?$");
+
+static void Task_Tourmaline_AskDifficulty(u8 taskId);
+static void Task_Tourmaline_ShowDifficultyMenu(u8 taskId);
+static void Task_Tourmaline_DifficultyMenu(u8 taskId);
+static void Task_Tourmaline_DifficultyYesNo(u8 taskId);
+static void Task_Tourmaline_ProcessDifficultyYesNo(u8 taskId);
+static void Task_Tourmaline_DifficultyDone(u8 taskId);
+
+static void Task_Tourmaline_AskDifficulty(u8 taskId)
+{
+    NewGameBirchSpeech_ClearWindow(0);
+    StringExpandPlaceholders(gStringVar4, TM_TEXT(sText_AskDifficulty_EN, sText_AskDifficulty_DE));
+    AddTextPrinterForMessage(TRUE);
+    gTasks[taskId].func = Task_Tourmaline_ShowDifficultyMenu;
+}
+
+static void Task_Tourmaline_ShowDifficultyMenu(u8 taskId)
+{
+    if (RunTextPrintersAndIsPrinter0Active())
+        return;
+
+    sDifficultyWindowId = AddWindow(&sDifficultyWindowTemplate);
+    DrawMainMenuWindowBorder(&sDifficultyWindowTemplate, 0xF3);
+    FillWindowPixelBuffer(sDifficultyWindowId, PIXEL_FILL(1));
+    PutWindowTilemap(sDifficultyWindowId);
+    AddTextPrinterParameterized(sDifficultyWindowId, FONT_NORMAL, sText_DifficultyItems, 8, 1, 0, NULL);
+    InitMenuInUpperLeftCornerNormal(sDifficultyWindowId, 3, gSaveBlock2Ptr->tourmalineDifficulty);
+    CopyWindowToVram(sDifficultyWindowId, COPYWIN_FULL);
+    gTasks[taskId].func = Task_Tourmaline_DifficultyMenu;
+}
+
+static void Task_Tourmaline_DifficultyMenu(u8 taskId)
+{
+    s8 choice = Menu_ProcessInputNoWrap();
+    const u8 *desc;
+
+    if (choice < 0 || choice > TM_DIFFICULTY_EXTREME)
+        return;
+
+    gSaveBlock2Ptr->tourmalineDifficulty = choice;
+    NewGameBirchSpeech_ClearGenderWindow(sDifficultyWindowId, TRUE);
+    RemoveWindow(sDifficultyWindowId);
+
+    if (choice == TM_DIFFICULTY_EXTREME)
+        desc = TM_TEXT(sText_DescExtreme_EN, sText_DescExtreme_DE);
+    else if (choice == TM_DIFFICULTY_HARD)
+        desc = TM_TEXT(sText_DescHard_EN, sText_DescHard_DE);
+    else
+        desc = TM_TEXT(sText_DescNormal_EN, sText_DescNormal_DE);
+    NewGameBirchSpeech_ClearWindow(0);
+    StringExpandPlaceholders(gStringVar4, desc);
+    AddTextPrinterForMessage(TRUE);
+    gTasks[taskId].func = Task_Tourmaline_DifficultyYesNo;
+}
+
+static void Task_Tourmaline_DifficultyYesNo(u8 taskId)
+{
+    if (RunTextPrintersAndIsPrinter0Active())
+        return;
+
+    {
+        struct WindowTemplate template = CreateWindowTemplate(0, 3, 2, 5, 4, 15, 0xDF);
+        CreateYesNoMenuWithText(&template, 0xF3, 2, 0, TM_TEXT(gText_YesNo, sText_YesNo_DE));
+    }
+    gTasks[taskId].func = Task_Tourmaline_ProcessDifficultyYesNo;
+}
+
+static void Task_Tourmaline_ProcessDifficultyYesNo(u8 taskId)
+{
+    switch (Menu_ProcessInputNoWrapClearOnChoose())
+    {
+    case 0:
+        PlaySE(SE_SELECT);
+        gTasks[taskId].func = Task_Tourmaline_DifficultyDone;
+        break;
+    case MENU_B_PRESSED:
+    case 1:
+        PlaySE(SE_SELECT);
+        gTasks[taskId].func = Task_Tourmaline_AskDifficulty;
+        break;
+    }
+}
+
+static void Task_Tourmaline_DifficultyDone(u8 taskId)
+{
+    gSprites[gTasks[taskId].tBirchSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
+    gSprites[gTasks[taskId].tLotadSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
+    NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 2);
+    NewGameBirchSpeech_StartFadePlatformIn(taskId, 1);
+    gTasks[taskId].tTimer = 64;
+    gTasks[taskId].func = Task_NewGameBirchSpeech_AreYouReady;
+}
+
 static void Task_NewGameBirchSpeech_WaitForSpriteFadeInAndTextPrinter(u8 taskId)
 {
     if (gTasks[taskId].tIsDoneFadingSprites)
@@ -1966,14 +2085,7 @@ static void Task_NewGameBirchSpeech_WaitForSpriteFadeInAndTextPrinter(u8 taskId)
         gSprites[gTasks[taskId].tBirchSpriteId].oam.objMode = ST_OAM_OBJ_NORMAL;
         gSprites[gTasks[taskId].tLotadSpriteId].oam.objMode = ST_OAM_OBJ_NORMAL;
         if (!RunTextPrintersAndIsPrinter0Active())
-        {
-            gSprites[gTasks[taskId].tBirchSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-            gSprites[gTasks[taskId].tLotadSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-            NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 2);
-            NewGameBirchSpeech_StartFadePlatformIn(taskId, 1);
-            gTasks[taskId].tTimer = 64;
-            gTasks[taskId].func = Task_NewGameBirchSpeech_AreYouReady;
-        }
+            gTasks[taskId].func = Task_Tourmaline_AskDifficulty; // Tourmaline: the fade follows
     }
 }
 

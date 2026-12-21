@@ -19,7 +19,8 @@
 #define MOVE_LIMITATION_UNUSABLE                (1 << 15)
 
 #define MOVE_LIMITATION_PLACEHOLDER             (1 << 16)
-#define MOVE_LIMITATIONS_ALL                    0xFFFF
+#define MOVE_LIMITATION_TOURMALINE              (1 << 17) // banned by the difficulty mode
+#define MOVE_LIMITATIONS_ALL                    (0xFFFF | MOVE_LIMITATION_TOURMALINE)
 
 // Lowest and highest percentages used for damage roll calculations
 #define DMG_ROLL_PERCENT_LO 85

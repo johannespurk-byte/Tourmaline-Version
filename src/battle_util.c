@@ -12,6 +12,7 @@
 #include "battle_interface.h"
 #include "battle_setup.h"
 #include "tourmaline_raid.h"
+#include "tourmaline_difficulty.h"
 #include "battle_z_move.h"
 #include "battle_gimmick.h"
 #include "battle_script_commands.h"
@@ -1335,6 +1336,12 @@ u32 TrySetCantSelectMoveBattleScript(enum BattlerId battler)
             limitations++;
     }
 
+    if (dynamaxBypassCheck && zMoveBypassCheck && Tourmaline_IsMoveBanned(battler, move))
+    {
+        if (SetCantSelectScript(battler, gCurrentMove, BattleScript_SelectingTourmalineBannedMove, BattleScript_SelectingTourmalineBannedMove))
+            limitations++;
+    }
+
     if (dynamaxBypassCheck && zMoveBypassCheck && IsHealBlockPreventingMove(battler, move))
     {
         if (SetCantSelectScript(battler, gCurrentMove, BattleScript_SelectingNotAllowedMoveHealBlockInPalace, BattleScript_SelectingNotAllowedMoveHealBlock))
@@ -1519,6 +1526,9 @@ u32 CheckMoveLimitations(enum BattlerId battler, u8 unusableMoves, u32 check)
             unusableMoves |= 1u << i;
         // Gorilla Tactics
         else if (check & MOVE_LIMITATION_CHOICE_ITEM && GetBattlerAbility(battler) == ABILITY_GORILLA_TACTICS && *choicedMove != MOVE_NONE && *choicedMove != MOVE_UNAVAILABLE && *choicedMove != move)
+            unusableMoves |= 1u << i;
+        // Tourmaline: banned by the difficulty mode
+        else if (check & MOVE_LIMITATION_TOURMALINE && Tourmaline_IsMoveBanned(battler, move))
             unusableMoves |= 1u << i;
         // Can't Use Twice flag
         else if (check & MOVE_LIMITATION_CANT_USE_TWICE && MoveCantBeUsedTwice(move) && move == gLastResultingMoves[battler])
@@ -2901,6 +2911,9 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
     enum Species speciesForm = SPECIES_NONE;
 
     if (HasAnyBattleFlags(BATTLE_TYPE_SAFARI))
+        return 0;
+
+    if (Tourmaline_IsAbilityBanned(battler, ability))
         return 0;
 
     if (gBattlerAttacker >= gBattlersCount)
@@ -4873,6 +4886,10 @@ enum Ability GetBattlerAbilityInternal(enum BattlerId battler, bool32 ignoreMold
     bool32 abilityCantBeSuppressed = gAbilitiesInfo[gBattleMons[battler].ability].cantBeSuppressed;
 
     if (gBattleStruct->battlerState[battler].notOnField || gSpecialStatuses[battler].attackerInParty)
+        return ABILITY_NONE;
+
+    // Tourmaline: weather abilities are banned for the player in HARD and EXTREME
+    if (Tourmaline_IsAbilityBanned(battler, gBattleMons[battler].ability))
         return ABILITY_NONE;
 
     if (abilityCantBeSuppressed)
@@ -11057,8 +11074,8 @@ bool32 IsBattlerInvalidForSpreadMove(enum BattlerId battlerAtk, enum BattlerId b
 
 bool32 IsAllowedToUseBag(void)
 {
-    // Tourmaline: no items in trainer battles
-    if (IsTrainerBattle())
+    // Tourmaline: no items in trainer battles in HARD and EXTREME, or when the trainer says so
+    if (IsTrainerBattle() && !Tourmaline_TrainerBattleAllowsBag())
         return FALSE;
     if (Tourmaline_IsRaidActive() && !Tourmaline_RaidAllowsBag())
         return FALSE;

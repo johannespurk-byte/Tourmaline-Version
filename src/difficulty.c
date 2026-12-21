@@ -2,25 +2,44 @@
 #include "data.h"
 #include "event_data.h"
 #include "script.h"
+#include "tourmaline_difficulty.h"
 #include "constants/battle.h"
 
+// Tourmaline: the mode the player picked in Birch's speech is kept in SaveBlock2
 enum DifficultyLevel GetCurrentDifficultyLevel(void)
 {
-    if (!B_VAR_DIFFICULTY)
+#if TESTING
+    if (B_VAR_DIFFICULTY)
+        return VarGet(B_VAR_DIFFICULTY);
+#endif
+    switch (gSaveBlock2Ptr->tourmalineDifficulty)
+    {
+    case TM_DIFFICULTY_HARD:
+        return DIFFICULTY_HARD;
+    case TM_DIFFICULTY_EXTREME:
+        return DIFFICULTY_EXTREME;
+    default:
         return DIFFICULTY_NORMAL;
-
-    return VarGet(B_VAR_DIFFICULTY);
+    }
 }
 
 void SetCurrentDifficultyLevel(enum DifficultyLevel desiredDifficulty)
 {
-    if (!B_VAR_DIFFICULTY)
+#if TESTING
+    if (B_VAR_DIFFICULTY)
+    {
+        if (desiredDifficulty > DIFFICULTY_MAX)
+            desiredDifficulty = DIFFICULTY_MAX;
+        VarSet(B_VAR_DIFFICULTY, desiredDifficulty);
         return;
-
-    if (desiredDifficulty > DIFFICULTY_MAX)
-        desiredDifficulty = DIFFICULTY_MAX;
-
-    VarSet(B_VAR_DIFFICULTY, desiredDifficulty);
+    }
+#endif
+    if (desiredDifficulty >= DIFFICULTY_EXTREME)
+        gSaveBlock2Ptr->tourmalineDifficulty = TM_DIFFICULTY_EXTREME;
+    else if (desiredDifficulty == DIFFICULTY_HARD)
+        gSaveBlock2Ptr->tourmalineDifficulty = TM_DIFFICULTY_HARD;
+    else
+        gSaveBlock2Ptr->tourmalineDifficulty = TM_DIFFICULTY_NORMAL;
 }
 
 enum DifficultyLevel GetBattlePartnerDifficultyLevel(u16 partnerId)
@@ -32,6 +51,9 @@ enum DifficultyLevel GetBattlePartnerDifficultyLevel(u16 partnerId)
 
     if (difficulty == DIFFICULTY_NORMAL)
         return DIFFICULTY_NORMAL;
+
+    if (difficulty == DIFFICULTY_EXTREME && gBattlePartners[difficulty][partnerId].party == NULL)
+        difficulty = DIFFICULTY_HARD;
 
     if (gBattlePartners[difficulty][partnerId].party == NULL)
         return DIFFICULTY_NORMAL;
@@ -45,6 +67,10 @@ enum DifficultyLevel GetTrainerDifficultyLevel(u16 trainerId)
 
     if (difficulty == DIFFICULTY_NORMAL)
         return DIFFICULTY_NORMAL;
+
+    // Tourmaline: EXTREME uses the HARD party when the trainer has no EXTREME one
+    if (difficulty == DIFFICULTY_EXTREME && gTrainers[difficulty][trainerId].party == NULL)
+        difficulty = DIFFICULTY_HARD;
 
     if (gTrainers[difficulty][trainerId].party == NULL)
         return DIFFICULTY_NORMAL;

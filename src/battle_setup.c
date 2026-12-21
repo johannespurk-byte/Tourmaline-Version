@@ -62,6 +62,7 @@
 #include "constants/weather.h"
 #include "fishing.h"
 #include "bxpy.h"
+#include "tourmaline_difficulty.h"
 
 enum TransitionType
 {
@@ -2401,6 +2402,7 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     if (!GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {
         CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));
+        Tourmaline_ScaleTrainerParty(party);
         return;
     }
 
@@ -2414,6 +2416,7 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     if (tempTrainer.partySize == 0)
         tempTrainer.partySize = origTrainer->partySize;
     CreateNPCTrainerPartyFromTrainer(party, (const struct Trainer *)(&tempTrainer));
+    Tourmaline_ScaleTrainerParty(party);
 }
 
 void CreateTrainerPartyForPlayer(void)
