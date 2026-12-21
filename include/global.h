@@ -1126,9 +1126,13 @@ struct Bag
     struct ItemSlot berries[BAG_BERRIES_COUNT];
 };
 
-// Tourmaline: how many secret codes and raids the save has room for (one bit each)
-#define TOURMALINE_MAX_SECRET_CODES 1024
-#define TOURMALINE_MAX_RAIDS        512
+// Tourmaline: how many secret codes and raids the save has room for (one bit each). The first
+// 1024 codes and 512 raids are in the first arrays, the rest after them, where older saves
+// had nothing.
+#define TOURMALINE_FIRST_SECRET_CODES 1024
+#define TOURMALINE_FIRST_RAIDS        512
+#define TOURMALINE_MAX_SECRET_CODES 1280
+#define TOURMALINE_MAX_RAIDS        1024
 
 struct SaveBlock1
 {
@@ -1249,8 +1253,10 @@ struct SaveBlock1
     struct DaycareMon route5DayCareMon;
 #endif
     // Tourmaline: one bit for each secret code redeemed and each raid won
-    u8 tourmalineCodeBits[TOURMALINE_MAX_SECRET_CODES / 8];
-    u8 tourmalineRaidBits[TOURMALINE_MAX_RAIDS / 8];
+    u8 tourmalineCodeBits[TOURMALINE_FIRST_SECRET_CODES / 8];
+    u8 tourmalineRaidBits[TOURMALINE_FIRST_RAIDS / 8];
+    u8 tourmalineCodeBits2[(TOURMALINE_MAX_SECRET_CODES - TOURMALINE_FIRST_SECRET_CODES) / 8];
+    u8 tourmalineRaidBits2[(TOURMALINE_MAX_RAIDS - TOURMALINE_FIRST_RAIDS) / 8];
     // sizeof: 0x3???
 };
 

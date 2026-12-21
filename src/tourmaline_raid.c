@@ -163,11 +163,22 @@ static const u8 sText_NoRoom_DE[]    = _("\pFür deine Belohnung ist kein Platz.
 
 static bool32 IsRaidWon(u32 id)
 {
+    if (id >= TOURMALINE_FIRST_RAIDS)
+    {
+        id -= TOURMALINE_FIRST_RAIDS;
+        return (gSaveBlock1Ptr->tourmalineRaidBits2[id / 8] >> (id % 8)) & 1;
+    }
     return (gSaveBlock1Ptr->tourmalineRaidBits[id / 8] >> (id % 8)) & 1;
 }
 
 static void SetRaidWon(u32 id)
 {
+    if (id >= TOURMALINE_FIRST_RAIDS)
+    {
+        id -= TOURMALINE_FIRST_RAIDS;
+        gSaveBlock1Ptr->tourmalineRaidBits2[id / 8] |= 1 << (id % 8);
+        return;
+    }
     gSaveBlock1Ptr->tourmalineRaidBits[id / 8] |= 1 << (id % 8);
 }
 

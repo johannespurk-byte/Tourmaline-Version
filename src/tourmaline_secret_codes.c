@@ -31,11 +31,22 @@ STATIC_ASSERT(ARRAY_COUNT(sSecretCodes) <= TOURMALINE_MAX_SECRET_CODES, TooManyS
 
 static bool32 IsCodeRedeemed(u32 id)
 {
+    if (id >= TOURMALINE_FIRST_SECRET_CODES)
+    {
+        id -= TOURMALINE_FIRST_SECRET_CODES;
+        return (gSaveBlock1Ptr->tourmalineCodeBits2[id / 8] >> (id % 8)) & 1;
+    }
     return (gSaveBlock1Ptr->tourmalineCodeBits[id / 8] >> (id % 8)) & 1;
 }
 
 static void SetCodeRedeemed(u32 id)
 {
+    if (id >= TOURMALINE_FIRST_SECRET_CODES)
+    {
+        id -= TOURMALINE_FIRST_SECRET_CODES;
+        gSaveBlock1Ptr->tourmalineCodeBits2[id / 8] |= 1 << (id % 8);
+        return;
+    }
     gSaveBlock1Ptr->tourmalineCodeBits[id / 8] |= 1 << (id % 8);
 }
 
