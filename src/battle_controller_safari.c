@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_lang.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -291,7 +292,7 @@ static void SafariHandleChooseAction(enum BattlerId battler)
         ActionSelectionDestroyCursorAt(i);
 
     ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
-    BattleStringExpandPlaceholdersToDisplayedString(gText_WhatWillPkmnDo2);
+    BattleStringExpandPlaceholdersToDisplayedString(TM_TEXT(gText_WhatWillPkmnDo2, gText_WhatWillPkmnDo2_De));
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_ACTION_PROMPT);
 }
 

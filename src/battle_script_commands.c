@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_lang.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
 #include "battle_message.h"
@@ -3381,7 +3382,7 @@ static void Cmd_yesnoboxlearnmove(void)
     {
     case 0:
         HandleBattleWindow(YESNOBOX_X_Y, 0);
-        BattlePutTextOnWindow(gText_BattleYesNoChoice, B_WIN_YESNO);
+        BattlePutTextOnWindow(TM_TEXT(gText_BattleYesNoChoice, gText_BattleYesNoChoice_De), B_WIN_YESNO);
         gBattleScripting.learnMoveState++;
         gBattleCommunication[CURSOR_POSITION] = 0;
         BattleCreateYesNoCursorAt(0);
@@ -3497,7 +3498,7 @@ static void Cmd_yesnoboxstoplearningmove(void)
     {
     case 0:
         HandleBattleWindow(YESNOBOX_X_Y, 0);
-        BattlePutTextOnWindow(gText_BattleYesNoChoice, B_WIN_YESNO);
+        BattlePutTextOnWindow(TM_TEXT(gText_BattleYesNoChoice, gText_BattleYesNoChoice_De), B_WIN_YESNO);
         gBattleScripting.learnMoveState++;
         gBattleCommunication[CURSOR_POSITION] = 0;
         BattleCreateYesNoCursorAt(0);
@@ -3795,7 +3796,7 @@ static void Cmd_yesnobox(void)
     {
     case 0:
         HandleBattleWindow(YESNOBOX_X_Y, 0);
-        BattlePutTextOnWindow(gText_BattleYesNoChoice, B_WIN_YESNO);
+        BattlePutTextOnWindow(TM_TEXT(gText_BattleYesNoChoice, gText_BattleYesNoChoice_De), B_WIN_YESNO);
         gBattleCommunication[0]++;
         gBattleCommunication[CURSOR_POSITION] = 0;
         BattleCreateYesNoCursorAt(0);
@@ -6022,7 +6023,7 @@ static void Cmd_givecaughtmon(void)
         break;
     case GIVECAUGHTMON_ASK_ADD_TO_PARTY:
         HandleBattleWindow(YESNOBOX_X_Y, 0);
-        BattlePutTextOnWindow(gText_BattleYesNoChoice, B_WIN_YESNO);
+        BattlePutTextOnWindow(TM_TEXT(gText_BattleYesNoChoice, gText_BattleYesNoChoice_De), B_WIN_YESNO);
         gBattleCommunication[MULTIUSE_STATE] = GIVECAUGHTMON_HANDLE_INPUT;
         gBattleCommunication[CURSOR_POSITION] = 0;
         BattleCreateYesNoCursorAt(0);
@@ -6292,7 +6293,7 @@ static void Cmd_trygivecaughtmonnick(void)
     {
     case 0:
         HandleBattleWindow(YESNOBOX_X_Y, 0);
-        BattlePutTextOnWindow(gText_BattleYesNoChoice, B_WIN_YESNO);
+        BattlePutTextOnWindow(TM_TEXT(gText_BattleYesNoChoice, gText_BattleYesNoChoice_De), B_WIN_YESNO);
         gBattleCommunication[MULTIUSE_STATE]++;
         gBattleCommunication[CURSOR_POSITION] = 0;
         BattleCreateYesNoCursorAt(0);
@@ -9159,7 +9160,7 @@ void BS_CatchOrNot(void)
     {
     case 0:
         HandleBattleWindow(CATCH_OR_NOT_X_Y, 0);
-        BattlePutTextOnWindow(gText_BattleCatchOrNot, B_CATCH_OR_NOT);
+        BattlePutTextOnWindow(TM_TEXT(gText_BattleCatchOrNot, gText_BattleCatchOrNot_De), B_CATCH_OR_NOT);
         gBattleCommunication[0]++;
         gBattleCommunication[CURSOR_POSITION] = 0;
         BattleCreateCatchOrNotCursorAt(0);

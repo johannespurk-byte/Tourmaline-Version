@@ -683,7 +683,7 @@ static void Task_EvolutionScene(u8 taskId)
     case EVOSTATE_INTRO_MSG:
         if (!gPaletteFade.active)
         {
-            StringExpandPlaceholders(gStringVar4, gText_PkmnIsEvolving);
+            StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_PkmnIsEvolving, gText_PkmnIsEvolving_De));
             BattlePutTextOnWindow(gStringVar4, B_WIN_MSG);
             gTasks[taskId].tState++;
         }
@@ -781,7 +781,7 @@ static void Task_EvolutionScene(u8 taskId)
         if (IsCryFinished())
         {
             u32 zero = 0;
-            StringExpandPlaceholders(gStringVar4, gText_CongratsPkmnEvolved);
+            StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_CongratsPkmnEvolved, gText_CongratsPkmnEvolved_De));
             BattlePutTextOnWindow(gStringVar4, B_WIN_MSG);
             PlayBGM(MUS_EVOLVED);
             gTasks[taskId].tState++;
@@ -868,7 +868,7 @@ static void Task_EvolutionScene(u8 taskId)
             if (gTasks[taskId].tEvoWasStopped) // FRLG auto cancellation
                 StringExpandPlaceholders(gStringVar4, gText_EllipsisQuestionMark);
             else
-                StringExpandPlaceholders(gStringVar4, gText_PkmnStoppedEvolving);
+                StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_PkmnStoppedEvolving, gText_PkmnStoppedEvolving_De));
 
             BattlePutTextOnWindow(gStringVar4, B_WIN_MSG);
             gTasks[taskId].tEvoWasStopped = TRUE;
@@ -927,7 +927,7 @@ static void Task_EvolutionScene(u8 taskId)
             if (!IsTextPrinterActiveOnWindow(0) && !IsSEPlaying())
             {
                 HandleBattleWindow(YESNOBOX_X_Y, 0);
-                BattlePutTextOnWindow(gText_BattleYesNoChoice, B_WIN_YESNO);
+                BattlePutTextOnWindow(TM_TEXT(gText_BattleYesNoChoice, gText_BattleYesNoChoice_De), B_WIN_YESNO);
                 gTasks[taskId].tLearnMoveState++;
                 sEvoCursorPos = 0;
                 BattleCreateYesNoCursorAt(0);
@@ -1117,7 +1117,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
     switch (gTasks[taskId].tState)
     {
     case T_EVOSTATE_INTRO_MSG:
-        StringExpandPlaceholders(gStringVar4, gText_PkmnIsEvolving);
+        StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_PkmnIsEvolving, gText_PkmnIsEvolving_De));
         DrawTextOnTradeWindow(0, gStringVar4, 1);
         gTasks[taskId].tState++;
         break;
@@ -1209,7 +1209,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
         if (IsCryFinished())
         {
             u32 zero = 0;
-            StringExpandPlaceholders(gStringVar4, gText_CongratsPkmnEvolved);
+            StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_CongratsPkmnEvolved, gText_CongratsPkmnEvolved_De));
             DrawTextOnTradeWindow(0, gStringVar4, 1);
             PlayFanfare(MUS_EVOLVED);
             gTasks[taskId].tState++;

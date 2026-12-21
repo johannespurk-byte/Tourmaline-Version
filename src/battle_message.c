@@ -74,63 +74,162 @@ EWRAM_DATA struct BattleMsgData *gBattleMsgDataPtr = NULL;
 static const u8 sText_EmptyString4[] = _("");
 
 const u8 gText_PkmnsXPreventsSwitching[] = _("{B_BUFF1} is preventing switching out with its {B_LAST_ABILITY} Ability!\p");
+const u8 gText_PkmnsXPreventsSwitching_De[] = _("{B_BUFF1} verhindert mit der Fähigkeit {B_LAST_ABILITY} das Auswechseln!\p");
 const u8 gText_StatSharply[] = _(" sharply");
 const u8 gText_StatRose[] = _("rose!");
 const u8 gText_StatFell[] = _("fell!");
 const u8 gText_DefendersStatRose[] = _("{B_DEF_NAME_WITH_PREFIX}'s {B_BUFF1} rose{B_BUFF2}!");
 static const u8 sText_GotAwaySafely[] = _("{PLAY_SE SE_FLEE}You got away safely!\p");
-static const u8 sText_PlayerDefeatedLinkTrainer[] = _("You defeated {B_LINK_OPPONENT1_NAME}!");
-static const u8 sText_TwoLinkTrainersDefeated[] = _("You defeated {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}!");
-static const u8 sText_PlayerLostAgainstLinkTrainer[] = _("You lost against {B_LINK_OPPONENT1_NAME}!");
-static const u8 sText_PlayerLostToTwo[] = _("You lost to {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}!");
-static const u8 sText_PlayerBattledToDrawLinkTrainer[] = _("You battled to a draw against {B_LINK_OPPONENT1_NAME}!");
-static const u8 sText_PlayerBattledToDrawVsTwo[] = _("You battled to a draw against {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}!");
-static const u8 sText_WildFled[] = _("{PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} fled!"); //not in gen 5+, replaced with match was forfeited text
-static const u8 sText_TwoWildFled[] = _("{PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME} fled!"); //not in gen 5+, replaced with match was forfeited text
+static const u8 sText_PlayerDefeatedLinkTrainer_En[] = _("You defeated {B_LINK_OPPONENT1_NAME}!");
+static const u8 sText_PlayerDefeatedLinkTrainer_De[] = _("Du hast {B_LINK_OPPONENT1_NAME} besiegt!");
+#define sText_PlayerDefeatedLinkTrainer TM_TEXT(sText_PlayerDefeatedLinkTrainer_En, sText_PlayerDefeatedLinkTrainer_De)
+static const u8 sText_TwoLinkTrainersDefeated_En[] = _("You defeated {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}!");
+static const u8 sText_TwoLinkTrainersDefeated_De[] = _("Du hast {B_LINK_OPPONENT1_NAME} und {B_LINK_OPPONENT2_NAME} besiegt!");
+#define sText_TwoLinkTrainersDefeated TM_TEXT(sText_TwoLinkTrainersDefeated_En, sText_TwoLinkTrainersDefeated_De)
+static const u8 sText_PlayerLostAgainstLinkTrainer_En[] = _("You lost against {B_LINK_OPPONENT1_NAME}!");
+static const u8 sText_PlayerLostAgainstLinkTrainer_De[] = _("Du hast gegen {B_LINK_OPPONENT1_NAME} verloren!");
+#define sText_PlayerLostAgainstLinkTrainer TM_TEXT(sText_PlayerLostAgainstLinkTrainer_En, sText_PlayerLostAgainstLinkTrainer_De)
+static const u8 sText_PlayerLostToTwo_En[] = _("You lost to {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}!");
+static const u8 sText_PlayerLostToTwo_De[] = _("Du hast gegen {B_LINK_OPPONENT1_NAME} und {B_LINK_OPPONENT2_NAME} verloren!");
+#define sText_PlayerLostToTwo TM_TEXT(sText_PlayerLostToTwo_En, sText_PlayerLostToTwo_De)
+static const u8 sText_PlayerBattledToDrawLinkTrainer_En[] = _("You battled to a draw against {B_LINK_OPPONENT1_NAME}!");
+static const u8 sText_PlayerBattledToDrawLinkTrainer_De[] = _("Unentschieden gegen {B_LINK_OPPONENT1_NAME}!");
+#define sText_PlayerBattledToDrawLinkTrainer TM_TEXT(sText_PlayerBattledToDrawLinkTrainer_En, sText_PlayerBattledToDrawLinkTrainer_De)
+static const u8 sText_PlayerBattledToDrawVsTwo_En[] = _("You battled to a draw against {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}!");
+static const u8 sText_PlayerBattledToDrawVsTwo_De[] = _("Unentschieden gegen {B_LINK_OPPONENT1_NAME} und {B_LINK_OPPONENT2_NAME}!");
+#define sText_PlayerBattledToDrawVsTwo TM_TEXT(sText_PlayerBattledToDrawVsTwo_En, sText_PlayerBattledToDrawVsTwo_De)
+static const u8 sText_WildFled_En[] = _("{PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} fled!"); //not in gen 5+, replaced with match was forfeited text
+static const u8 sText_WildFled_De[] = _("{PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} ist geflohen!");
+#define sText_WildFled TM_TEXT(sText_WildFled_En, sText_WildFled_De)
+static const u8 sText_TwoWildFled_En[] = _("{PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME} fled!"); //not in gen 5+, replaced with match was forfeited text
+static const u8 sText_TwoWildFled_De[] = _("{PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} und {B_LINK_OPPONENT2_NAME} sind geflohen!");
+#define sText_TwoWildFled TM_TEXT(sText_TwoWildFled_En, sText_TwoWildFled_De)
 static const u8 sText_PlayerDefeatedLinkTrainerTrainer1[] = _("You defeated {B_TRAINER1_NAME_WITH_CLASS}!\p");
-static const u8 sText_OpponentMon1Appeared[] = _("{B_OPPONENT_MON1_NAME} appeared!\p");
-static const u8 sText_WildPkmnAppeared[] = _("You encountered a wild {B_OPPONENT_MON1_NAME}!\p");
-static const u8 sText_LegendaryPkmnAppeared[] = _("You encountered a wild {B_OPPONENT_MON1_NAME}!\p");
-static const u8 sText_WildPkmnAppearedPause[] = _("You encountered a wild {B_OPPONENT_MON1_NAME}!{PAUSE 127}");
-static const u8 sText_TwoWildPkmnAppeared[] = _("Oh! A wild {B_OPPONENT_MON1_NAME} and {B_OPPONENT_MON2_NAME} appeared!\p");
+static const u8 sText_OpponentMon1Appeared_En[] = _("{B_OPPONENT_MON1_NAME} appeared!\p");
+static const u8 sText_OpponentMon1Appeared_De[] = _("{B_OPPONENT_MON1_NAME} erscheint!\p");
+#define sText_OpponentMon1Appeared TM_TEXT(sText_OpponentMon1Appeared_En, sText_OpponentMon1Appeared_De)
+static const u8 sText_WildPkmnAppeared_En[] = _("You encountered a wild {B_OPPONENT_MON1_NAME}!\p");
+static const u8 sText_WildPkmnAppeared_De[] = _("Ein wildes {B_OPPONENT_MON1_NAME} erscheint!\p");
+#define sText_WildPkmnAppeared TM_TEXT(sText_WildPkmnAppeared_En, sText_WildPkmnAppeared_De)
+static const u8 sText_LegendaryPkmnAppeared_En[] = _("You encountered a wild {B_OPPONENT_MON1_NAME}!\p");
+static const u8 sText_LegendaryPkmnAppeared_De[] = _("Ein wildes {B_OPPONENT_MON1_NAME} erscheint!\p");
+#define sText_LegendaryPkmnAppeared TM_TEXT(sText_LegendaryPkmnAppeared_En, sText_LegendaryPkmnAppeared_De)
+static const u8 sText_WildPkmnAppearedPause_En[] = _("You encountered a wild {B_OPPONENT_MON1_NAME}!{PAUSE 127}");
+static const u8 sText_WildPkmnAppearedPause_De[] = _("Ein wildes {B_OPPONENT_MON1_NAME} erscheint!{PAUSE 127}");
+#define sText_WildPkmnAppearedPause TM_TEXT(sText_WildPkmnAppearedPause_En, sText_WildPkmnAppearedPause_De)
+static const u8 sText_TwoWildPkmnAppeared_En[] = _("Oh! A wild {B_OPPONENT_MON1_NAME} and {B_OPPONENT_MON2_NAME} appeared!\p");
+static const u8 sText_TwoWildPkmnAppeared_De[] = _("Oh! Ein wildes {B_OPPONENT_MON1_NAME} und ein wildes {B_OPPONENT_MON2_NAME} erscheinen!\p");
+#define sText_TwoWildPkmnAppeared TM_TEXT(sText_TwoWildPkmnAppeared_En, sText_TwoWildPkmnAppeared_De)
 static const u8 sText_GhostAppearedCantId[] = _("The GHOST appeared!\pDarn!\nThe GHOST can't be ID'd!\p");
 static const u8 sText_TheGhostAppeared[] = _("The GHOST appeared!\p");
-static const u8 sText_Trainer1WantsToBattle[] = _("You are challenged by {B_TRAINER1_NAME_WITH_CLASS}!\p");
-static const u8 sText_LinkTrainerWantsToBattle[] = _("You are challenged by {B_LINK_OPPONENT1_NAME}!");
-static const u8 sText_TwoLinkTrainersWantToBattle[] = _("You are challenged by {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}!");
-static const u8 sText_Trainer1SentOutPkmn[] = _("{B_TRAINER1_NAME_WITH_CLASS} sent out {B_OPPONENT_MON1_NAME}!");
-static const u8 sText_Trainer1SentOutTwoPkmn[] = _("{B_TRAINER1_NAME_WITH_CLASS} sent out {B_OPPONENT_MON1_NAME} and {B_OPPONENT_MON2_NAME}!");
-static const u8 sText_Trainer1SentOutPkmn2[] = _("{B_TRAINER1_NAME_WITH_CLASS} sent out {B_BUFF1}!");
-static const u8 sText_LinkTrainerIntroSendOutPkmn[] = _("{B_LINK_OPPONENT1_NAME} sent out {B_LINK_OPPONENT_MON1_NAME}!");
-static const u8 sText_LinkTrainerSentOutPkmn[] = _("{B_LINK_OPPONENT1_NAME} sent out {B_BUFF1}!");
-static const u8 sText_LinkTrainer2SentOutPkmn2[] = _("{B_LINK_OPPONENT2_NAME} sent out {B_BUFF1}!");
-static const u8 sText_LinkTrainerSentOutTwoPkmn[] = _("{B_LINK_OPPONENT1_NAME} sent out {B_OPPONENT_MON1_NAME} and {B_OPPONENT_MON2_NAME}!");
-static const u8 sText_TwoLinkTrainersIntroSendOutPkmn[] = _("{B_LINK_OPPONENT1_NAME} sent out {B_LINK_OPPONENT_MON1_NAME}! {B_LINK_OPPONENT2_NAME} sent out {B_LINK_OPPONENT_MON2_NAME}!");
-static const u8 sText_LinkTrainerSentOutPkmn2[] = _("{B_LINK_OPPONENT1_NAME} sent out {B_LINK_OPPONENT_MON2_NAME}!");
-static const u8 sText_LinkTrainerMultiSentOutPkmn[] = _("{B_LINK_SCR_TRAINER_NAME} sent out {B_BUFF1}!");
-static const u8 sText_GoPkmn[] = _("Go! {B_PLAYER_MON1_NAME}!");
-static const u8 sText_GoTwoPkmn[] = _("Go! {B_PLAYER_MON1_NAME} and {B_PLAYER_MON2_NAME}!");
-static const u8 sText_GoPkmn2[] = _("Go! {B_BUFF1}!");
-static const u8 sText_DoItPkmn[] = _("You're in charge, {B_BUFF1}!");
-static const u8 sText_GoForItPkmn[] = _("Go for it, {B_BUFF1}!");
-static const u8 sText_BeCarefulPkmn[] = _("Be careful, {B_PLAYER_MON1_NAME}!");
-static const u8 sText_JustALittleMorePkmn[] = _("Just a little more! Hang in there, {B_BUFF1}!"); //currently unused, will require code changes
-static const u8 sText_YourFoesWeakGetEmPkmn[] = _("Your opponent's weak! Get 'em, {B_BUFF1}!");
-static const u8 sText_LinkPartnerSentOutPkmn1GoPkmn[] = _("{B_LINK_PARTNER_NAME} sent out {B_LINK_PLAYER_MON1_NAME}! Go, {B_LINK_PLAYER_MON2_NAME}!");
-static const u8 sText_LinkPartnerSentOutPkmn2GoPkmn[] = _("{B_LINK_PARTNER_NAME} sent out {B_LINK_PLAYER_MON2_NAME}! Go, {B_LINK_PLAYER_MON1_NAME}!");
-static const u8 sText_LinkPartnerSentOutPkmn1[] = _("{B_LINK_PARTNER_NAME} sent out {B_BUFF1}!");
-static const u8 sText_LinkPartnerSentOutPkmn2[] = _("{B_LINK_PARTNER_NAME} sent out {B_BUFF1}!");
-static const u8 sText_LinkPartnerWithdrewPkmn1[] = _("{B_LINK_PARTNER_NAME} withdrew {B_LINK_PLAYER_MON1_NAME}!");
-static const u8 sText_LinkPartnerWithdrewPkmn2[] = _("{B_LINK_PARTNER_NAME} withdrew {B_LINK_PLAYER_MON2_NAME}!");
-static const u8 sText_PkmnSwitchOut[] = _("{B_BUFF1}, switch out! Come back!"); //currently unused, I believe its used for when you switch on a Pokémon in shift mode
-static const u8 sText_PkmnThatsEnough[] = _("{B_BUFF1}, that's enough! Come back!");
-static const u8 sText_PkmnComeBack[] = _("{B_BUFF1}, come back!");
-static const u8 sText_PkmnOkComeBack[] = _("OK, {B_BUFF1}! Come back!");
-static const u8 sText_PkmnGoodComeBack[] = _("Good job, {B_BUFF1}! Come back!");
-static const u8 sText_Trainer1WithdrewPkmn[] = _("{B_TRAINER1_NAME_WITH_CLASS} withdrew {B_BUFF1}!");
-static const u8 sText_Trainer2WithdrewPkmn[] = _("{B_TRAINER2_NAME_WITH_CLASS} withdrew {B_BUFF1}!");
-static const u8 sText_LinkTrainer1WithdrewPkmn[] = _("{B_LINK_OPPONENT1_NAME} withdrew {B_BUFF1}!");
-static const u8 sText_LinkTrainer2WithdrewPkmn[] = _("{B_LINK_OPPONENT2_NAME} withdrew {B_BUFF1}!");
+static const u8 sText_Trainer1WantsToBattle_En[] = _("You are challenged by {B_TRAINER1_NAME_WITH_CLASS}!\p");
+static const u8 sText_Trainer1WantsToBattle_De[] = _("{B_TRAINER1_NAME_WITH_CLASS} fordert dich zum Kampf heraus!\p");
+#define sText_Trainer1WantsToBattle TM_TEXT(sText_Trainer1WantsToBattle_En, sText_Trainer1WantsToBattle_De)
+static const u8 sText_LinkTrainerWantsToBattle_En[] = _("You are challenged by {B_LINK_OPPONENT1_NAME}!");
+static const u8 sText_LinkTrainerWantsToBattle_De[] = _("{B_LINK_OPPONENT1_NAME} fordert dich zum Kampf heraus!");
+#define sText_LinkTrainerWantsToBattle TM_TEXT(sText_LinkTrainerWantsToBattle_En, sText_LinkTrainerWantsToBattle_De)
+static const u8 sText_TwoLinkTrainersWantToBattle_En[] = _("You are challenged by {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}!");
+static const u8 sText_TwoLinkTrainersWantToBattle_De[] = _("{B_LINK_OPPONENT1_NAME} und {B_LINK_OPPONENT2_NAME} fordern dich zum Kampf heraus!");
+#define sText_TwoLinkTrainersWantToBattle TM_TEXT(sText_TwoLinkTrainersWantToBattle_En, sText_TwoLinkTrainersWantToBattle_De)
+static const u8 sText_Trainer1SentOutPkmn_En[] = _("{B_TRAINER1_NAME_WITH_CLASS} sent out {B_OPPONENT_MON1_NAME}!");
+static const u8 sText_Trainer1SentOutPkmn_De[] = _("{B_TRAINER1_NAME_WITH_CLASS} schickt {B_OPPONENT_MON1_NAME} in den Kampf!");
+#define sText_Trainer1SentOutPkmn TM_TEXT(sText_Trainer1SentOutPkmn_En, sText_Trainer1SentOutPkmn_De)
+static const u8 sText_Trainer1SentOutTwoPkmn_En[] = _("{B_TRAINER1_NAME_WITH_CLASS} sent out {B_OPPONENT_MON1_NAME} and {B_OPPONENT_MON2_NAME}!");
+static const u8 sText_Trainer1SentOutTwoPkmn_De[] = _("{B_TRAINER1_NAME_WITH_CLASS} schickt {B_OPPONENT_MON1_NAME} und {B_OPPONENT_MON2_NAME} in den Kampf!");
+#define sText_Trainer1SentOutTwoPkmn TM_TEXT(sText_Trainer1SentOutTwoPkmn_En, sText_Trainer1SentOutTwoPkmn_De)
+static const u8 sText_Trainer1SentOutPkmn2_En[] = _("{B_TRAINER1_NAME_WITH_CLASS} sent out {B_BUFF1}!");
+static const u8 sText_Trainer1SentOutPkmn2_De[] = _("{B_TRAINER1_NAME_WITH_CLASS} schickt {B_BUFF1} in den Kampf!");
+#define sText_Trainer1SentOutPkmn2 TM_TEXT(sText_Trainer1SentOutPkmn2_En, sText_Trainer1SentOutPkmn2_De)
+static const u8 sText_LinkTrainerIntroSendOutPkmn_En[] = _("{B_LINK_OPPONENT1_NAME} sent out {B_LINK_OPPONENT_MON1_NAME}!");
+static const u8 sText_LinkTrainerIntroSendOutPkmn_De[] = _("{B_LINK_OPPONENT1_NAME} schickt {B_LINK_OPPONENT_MON1_NAME} in den Kampf!");
+#define sText_LinkTrainerIntroSendOutPkmn TM_TEXT(sText_LinkTrainerIntroSendOutPkmn_En, sText_LinkTrainerIntroSendOutPkmn_De)
+static const u8 sText_LinkTrainerSentOutPkmn_En[] = _("{B_LINK_OPPONENT1_NAME} sent out {B_BUFF1}!");
+static const u8 sText_LinkTrainerSentOutPkmn_De[] = _("{B_LINK_OPPONENT1_NAME} schickt {B_BUFF1} in den Kampf!");
+#define sText_LinkTrainerSentOutPkmn TM_TEXT(sText_LinkTrainerSentOutPkmn_En, sText_LinkTrainerSentOutPkmn_De)
+static const u8 sText_LinkTrainer2SentOutPkmn2_En[] = _("{B_LINK_OPPONENT2_NAME} sent out {B_BUFF1}!");
+static const u8 sText_LinkTrainer2SentOutPkmn2_De[] = _("{B_LINK_OPPONENT2_NAME} schickt {B_BUFF1} in den Kampf!");
+#define sText_LinkTrainer2SentOutPkmn2 TM_TEXT(sText_LinkTrainer2SentOutPkmn2_En, sText_LinkTrainer2SentOutPkmn2_De)
+static const u8 sText_LinkTrainerSentOutTwoPkmn_En[] = _("{B_LINK_OPPONENT1_NAME} sent out {B_OPPONENT_MON1_NAME} and {B_OPPONENT_MON2_NAME}!");
+static const u8 sText_LinkTrainerSentOutTwoPkmn_De[] = _("{B_LINK_OPPONENT1_NAME} schickt {B_OPPONENT_MON1_NAME} und {B_OPPONENT_MON2_NAME} in den Kampf!");
+#define sText_LinkTrainerSentOutTwoPkmn TM_TEXT(sText_LinkTrainerSentOutTwoPkmn_En, sText_LinkTrainerSentOutTwoPkmn_De)
+static const u8 sText_TwoLinkTrainersIntroSendOutPkmn_En[] = _("{B_LINK_OPPONENT1_NAME} sent out {B_LINK_OPPONENT_MON1_NAME}! {B_LINK_OPPONENT2_NAME} sent out {B_LINK_OPPONENT_MON2_NAME}!");
+static const u8 sText_TwoLinkTrainersIntroSendOutPkmn_De[] = _("{B_LINK_OPPONENT1_NAME} schickt {B_LINK_OPPONENT_MON1_NAME} in den Kampf! {B_LINK_OPPONENT2_NAME} schickt {B_LINK_OPPONENT_MON2_NAME} in den Kampf!");
+#define sText_TwoLinkTrainersIntroSendOutPkmn TM_TEXT(sText_TwoLinkTrainersIntroSendOutPkmn_En, sText_TwoLinkTrainersIntroSendOutPkmn_De)
+static const u8 sText_LinkTrainerSentOutPkmn2_En[] = _("{B_LINK_OPPONENT1_NAME} sent out {B_LINK_OPPONENT_MON2_NAME}!");
+static const u8 sText_LinkTrainerSentOutPkmn2_De[] = _("{B_LINK_OPPONENT1_NAME} schickt {B_LINK_OPPONENT_MON2_NAME} in den Kampf!");
+#define sText_LinkTrainerSentOutPkmn2 TM_TEXT(sText_LinkTrainerSentOutPkmn2_En, sText_LinkTrainerSentOutPkmn2_De)
+static const u8 sText_LinkTrainerMultiSentOutPkmn_En[] = _("{B_LINK_SCR_TRAINER_NAME} sent out {B_BUFF1}!");
+static const u8 sText_LinkTrainerMultiSentOutPkmn_De[] = _("{B_LINK_SCR_TRAINER_NAME} schickt {B_BUFF1} in den Kampf!");
+#define sText_LinkTrainerMultiSentOutPkmn TM_TEXT(sText_LinkTrainerMultiSentOutPkmn_En, sText_LinkTrainerMultiSentOutPkmn_De)
+static const u8 sText_GoPkmn_En[] = _("Go! {B_PLAYER_MON1_NAME}!");
+static const u8 sText_GoPkmn_De[] = _("Los, {B_PLAYER_MON1_NAME}!");
+#define sText_GoPkmn TM_TEXT(sText_GoPkmn_En, sText_GoPkmn_De)
+static const u8 sText_GoTwoPkmn_En[] = _("Go! {B_PLAYER_MON1_NAME} and {B_PLAYER_MON2_NAME}!");
+static const u8 sText_GoTwoPkmn_De[] = _("Los, {B_PLAYER_MON1_NAME} und {B_PLAYER_MON2_NAME}!");
+#define sText_GoTwoPkmn TM_TEXT(sText_GoTwoPkmn_En, sText_GoTwoPkmn_De)
+static const u8 sText_GoPkmn2_En[] = _("Go! {B_BUFF1}!");
+static const u8 sText_GoPkmn2_De[] = _("Los, {B_BUFF1}!");
+#define sText_GoPkmn2 TM_TEXT(sText_GoPkmn2_En, sText_GoPkmn2_De)
+static const u8 sText_DoItPkmn_En[] = _("You're in charge, {B_BUFF1}!");
+static const u8 sText_DoItPkmn_De[] = _("Du bist dran, {B_BUFF1}!");
+#define sText_DoItPkmn TM_TEXT(sText_DoItPkmn_En, sText_DoItPkmn_De)
+static const u8 sText_GoForItPkmn_En[] = _("Go for it, {B_BUFF1}!");
+static const u8 sText_GoForItPkmn_De[] = _("Gib alles, {B_BUFF1}!");
+#define sText_GoForItPkmn TM_TEXT(sText_GoForItPkmn_En, sText_GoForItPkmn_De)
+static const u8 sText_BeCarefulPkmn_En[] = _("Be careful, {B_PLAYER_MON1_NAME}!");
+static const u8 sText_BeCarefulPkmn_De[] = _("Sei vorsichtig, {B_PLAYER_MON1_NAME}!");
+#define sText_BeCarefulPkmn TM_TEXT(sText_BeCarefulPkmn_En, sText_BeCarefulPkmn_De)
+static const u8 sText_JustALittleMorePkmn_En[] = _("Just a little more! Hang in there, {B_BUFF1}!"); //currently unused, will require code changes
+static const u8 sText_JustALittleMorePkmn_De[] = _("Nur noch ein bisschen! Halte durch, {B_BUFF1}!");
+#define sText_JustALittleMorePkmn TM_TEXT(sText_JustALittleMorePkmn_En, sText_JustALittleMorePkmn_De)
+static const u8 sText_YourFoesWeakGetEmPkmn_En[] = _("Your opponent's weak! Get 'em, {B_BUFF1}!");
+static const u8 sText_YourFoesWeakGetEmPkmn_De[] = _("Der Gegner ist geschwächt! Schnapp ihn dir, {B_BUFF1}!");
+#define sText_YourFoesWeakGetEmPkmn TM_TEXT(sText_YourFoesWeakGetEmPkmn_En, sText_YourFoesWeakGetEmPkmn_De)
+static const u8 sText_LinkPartnerSentOutPkmn1GoPkmn_En[] = _("{B_LINK_PARTNER_NAME} sent out {B_LINK_PLAYER_MON1_NAME}! Go, {B_LINK_PLAYER_MON2_NAME}!");
+static const u8 sText_LinkPartnerSentOutPkmn1GoPkmn_De[] = _("{B_LINK_PARTNER_NAME} schickt {B_LINK_PLAYER_MON1_NAME} in den Kampf! Los, {B_LINK_PLAYER_MON2_NAME}!");
+#define sText_LinkPartnerSentOutPkmn1GoPkmn TM_TEXT(sText_LinkPartnerSentOutPkmn1GoPkmn_En, sText_LinkPartnerSentOutPkmn1GoPkmn_De)
+static const u8 sText_LinkPartnerSentOutPkmn2GoPkmn_En[] = _("{B_LINK_PARTNER_NAME} sent out {B_LINK_PLAYER_MON2_NAME}! Go, {B_LINK_PLAYER_MON1_NAME}!");
+static const u8 sText_LinkPartnerSentOutPkmn2GoPkmn_De[] = _("{B_LINK_PARTNER_NAME} schickt {B_LINK_PLAYER_MON2_NAME} in den Kampf! Los, {B_LINK_PLAYER_MON1_NAME}!");
+#define sText_LinkPartnerSentOutPkmn2GoPkmn TM_TEXT(sText_LinkPartnerSentOutPkmn2GoPkmn_En, sText_LinkPartnerSentOutPkmn2GoPkmn_De)
+static const u8 sText_LinkPartnerSentOutPkmn1_En[] = _("{B_LINK_PARTNER_NAME} sent out {B_BUFF1}!");
+static const u8 sText_LinkPartnerSentOutPkmn1_De[] = _("{B_LINK_PARTNER_NAME} schickt {B_BUFF1} in den Kampf!");
+#define sText_LinkPartnerSentOutPkmn1 TM_TEXT(sText_LinkPartnerSentOutPkmn1_En, sText_LinkPartnerSentOutPkmn1_De)
+static const u8 sText_LinkPartnerSentOutPkmn2_En[] = _("{B_LINK_PARTNER_NAME} sent out {B_BUFF1}!");
+static const u8 sText_LinkPartnerSentOutPkmn2_De[] = _("{B_LINK_PARTNER_NAME} schickt {B_BUFF1} in den Kampf!");
+#define sText_LinkPartnerSentOutPkmn2 TM_TEXT(sText_LinkPartnerSentOutPkmn2_En, sText_LinkPartnerSentOutPkmn2_De)
+static const u8 sText_LinkPartnerWithdrewPkmn1_En[] = _("{B_LINK_PARTNER_NAME} withdrew {B_LINK_PLAYER_MON1_NAME}!");
+static const u8 sText_LinkPartnerWithdrewPkmn1_De[] = _("{B_LINK_PARTNER_NAME} ruft {B_LINK_PLAYER_MON1_NAME} zurück!");
+#define sText_LinkPartnerWithdrewPkmn1 TM_TEXT(sText_LinkPartnerWithdrewPkmn1_En, sText_LinkPartnerWithdrewPkmn1_De)
+static const u8 sText_LinkPartnerWithdrewPkmn2_En[] = _("{B_LINK_PARTNER_NAME} withdrew {B_LINK_PLAYER_MON2_NAME}!");
+static const u8 sText_LinkPartnerWithdrewPkmn2_De[] = _("{B_LINK_PARTNER_NAME} ruft {B_LINK_PLAYER_MON2_NAME} zurück!");
+#define sText_LinkPartnerWithdrewPkmn2 TM_TEXT(sText_LinkPartnerWithdrewPkmn2_En, sText_LinkPartnerWithdrewPkmn2_De)
+static const u8 sText_PkmnSwitchOut_En[] = _("{B_BUFF1}, switch out! Come back!"); //currently unused, I believe its used for when you switch on a Pokémon in shift mode
+static const u8 sText_PkmnSwitchOut_De[] = _("{B_BUFF1}, Wechsel! Komm zurück!");
+#define sText_PkmnSwitchOut TM_TEXT(sText_PkmnSwitchOut_En, sText_PkmnSwitchOut_De)
+static const u8 sText_PkmnThatsEnough_En[] = _("{B_BUFF1}, that's enough! Come back!");
+static const u8 sText_PkmnThatsEnough_De[] = _("{B_BUFF1}, das reicht! Komm zurück!");
+#define sText_PkmnThatsEnough TM_TEXT(sText_PkmnThatsEnough_En, sText_PkmnThatsEnough_De)
+static const u8 sText_PkmnComeBack_En[] = _("{B_BUFF1}, come back!");
+static const u8 sText_PkmnComeBack_De[] = _("{B_BUFF1}, komm zurück!");
+#define sText_PkmnComeBack TM_TEXT(sText_PkmnComeBack_En, sText_PkmnComeBack_De)
+static const u8 sText_PkmnOkComeBack_En[] = _("OK, {B_BUFF1}! Come back!");
+static const u8 sText_PkmnOkComeBack_De[] = _("Okay, {B_BUFF1}! Komm zurück!");
+#define sText_PkmnOkComeBack TM_TEXT(sText_PkmnOkComeBack_En, sText_PkmnOkComeBack_De)
+static const u8 sText_PkmnGoodComeBack_En[] = _("Good job, {B_BUFF1}! Come back!");
+static const u8 sText_PkmnGoodComeBack_De[] = _("Gut gemacht, {B_BUFF1}! Komm zurück!");
+#define sText_PkmnGoodComeBack TM_TEXT(sText_PkmnGoodComeBack_En, sText_PkmnGoodComeBack_De)
+static const u8 sText_Trainer1WithdrewPkmn_En[] = _("{B_TRAINER1_NAME_WITH_CLASS} withdrew {B_BUFF1}!");
+static const u8 sText_Trainer1WithdrewPkmn_De[] = _("{B_TRAINER1_NAME_WITH_CLASS} ruft {B_BUFF1} zurück!");
+#define sText_Trainer1WithdrewPkmn TM_TEXT(sText_Trainer1WithdrewPkmn_En, sText_Trainer1WithdrewPkmn_De)
+static const u8 sText_Trainer2WithdrewPkmn_En[] = _("{B_TRAINER2_NAME_WITH_CLASS} withdrew {B_BUFF1}!");
+static const u8 sText_Trainer2WithdrewPkmn_De[] = _("{B_TRAINER2_NAME_WITH_CLASS} ruft {B_BUFF1} zurück!");
+#define sText_Trainer2WithdrewPkmn TM_TEXT(sText_Trainer2WithdrewPkmn_En, sText_Trainer2WithdrewPkmn_De)
+static const u8 sText_LinkTrainer1WithdrewPkmn_En[] = _("{B_LINK_OPPONENT1_NAME} withdrew {B_BUFF1}!");
+static const u8 sText_LinkTrainer1WithdrewPkmn_De[] = _("{B_LINK_OPPONENT1_NAME} ruft {B_BUFF1} zurück!");
+#define sText_LinkTrainer1WithdrewPkmn TM_TEXT(sText_LinkTrainer1WithdrewPkmn_En, sText_LinkTrainer1WithdrewPkmn_De)
+static const u8 sText_LinkTrainer2WithdrewPkmn_En[] = _("{B_LINK_OPPONENT2_NAME} withdrew {B_BUFF1}!");
+static const u8 sText_LinkTrainer2WithdrewPkmn_De[] = _("{B_LINK_OPPONENT2_NAME} ruft {B_BUFF1} zurück!");
+#define sText_LinkTrainer2WithdrewPkmn TM_TEXT(sText_LinkTrainer2WithdrewPkmn_En, sText_LinkTrainer2WithdrewPkmn_De)
 static const u8 sText_WildPkmnPrefix_En[] = _("The wild ");
 static const u8 sText_FoePkmnPrefix_En[] = _("The opposing ");
 static const u8 sText_WildPkmnPrefixLower_En[] = _("the wild ");
@@ -152,7 +251,9 @@ static const u8 sText_FoePkmnPrefix3[] = _("Opposing");
 static const u8 sText_AllyPkmnPrefix2[] = _("Ally");
 static const u8 sText_FoePkmnPrefix4[] = _("Opposing");
 static const u8 sText_AllyPkmnPrefix3[] = _("Ally");
-static const u8 sText_AttackerUsedX[] = _("{B_ATK_NAME_WITH_PREFIX} used {B_BUFF3}!");
+static const u8 sText_AttackerUsedX_En[] = _("{B_ATK_NAME_WITH_PREFIX} used {B_BUFF3}!");
+static const u8 sText_AttackerUsedX_De[] = _("{B_ATK_NAME_WITH_PREFIX} setzt {B_BUFF3} ein!");
+#define sText_AttackerUsedX TM_TEXT(sText_AttackerUsedX_En, sText_AttackerUsedX_De)
 static const u8 sText_ExclamationMark[] = _("!");
 static const u8 sText_ExclamationMark2[] = _("!");
 static const u8 sText_ExclamationMark3[] = _("!");
@@ -177,6 +278,18 @@ const u8 *const gStatNamesTable[NUM_BATTLE_STATS] =
     [STAT_SPDEF]   = sText_SpDefense,
     [STAT_ACC]     = sText_Accuracy,
     [STAT_EVASION] = sText_Evasiveness,
+};
+// Tourmaline: German stat names for the battle messages.
+static const u8 *const sStatNamesTableDe[NUM_BATTLE_STATS] =
+{
+    [STAT_HP]      = COMPOUND_STRING("KP"),
+    [STAT_ATK]     = COMPOUND_STRING("Angriff"),
+    [STAT_DEF]     = COMPOUND_STRING("Verteidigung"),
+    [STAT_SPEED]   = COMPOUND_STRING("Initiative"),
+    [STAT_SPATK]   = COMPOUND_STRING("Sp.-Angriff"),
+    [STAT_SPDEF]   = COMPOUND_STRING("Sp.-Verteidigung"),
+    [STAT_ACC]     = COMPOUND_STRING("Genauigkeit"),
+    [STAT_EVASION] = COMPOUND_STRING("Ausweichwert"),
 };
 const u8 *const gPokeblockWasTooXStringTable[FLAVOR_COUNT] =
 {
@@ -1483,30 +1596,43 @@ const u16 gBreakScreensStringIds[] =
 };
 
 const u8 gText_PkmnIsEvolving[] = _("What?\n{STR_VAR_1} is evolving!");
+const u8 gText_PkmnIsEvolving_De[] = _("Nanu?\n{STR_VAR_1} entwickelt sich!");
 const u8 gText_CongratsPkmnEvolved[] = _("Congratulations! Your {STR_VAR_1}\nevolved into {STR_VAR_2}!{WAIT_SE}\p");
+const u8 gText_CongratsPkmnEvolved_De[] = _("Glückwunsch! Dein {STR_VAR_1}\nhat sich zu {STR_VAR_2} entwickelt!{WAIT_SE}\p");
 const u8 gText_PkmnStoppedEvolving[] = _("Huh? {STR_VAR_1}\nstopped evolving!\p");
+const u8 gText_PkmnStoppedEvolving_De[] = _("Hm? Die Entwicklung von\n{STR_VAR_1} wurde abgebrochen!\p");
 const u8 gText_EllipsisQuestionMark[] = _("……?\p");
 const u8 gText_WhatWillPkmnDo[] = _("What will\n{B_BUFF1} do?");
+const u8 gText_WhatWillPkmnDo_De[] = _("Was soll\n{B_BUFF1} tun?");
 const u8 gText_WhatWillPkmnDo2[] = _("What will\n{B_PLAYER_NAME} do?");
+const u8 gText_WhatWillPkmnDo2_De[] = _("Was soll\n{B_PLAYER_NAME} tun?");
 const u8 gText_WhatWillWallyDo[] = _("What will\nWALLY do?");
+const u8 gText_WhatWillWallyDo_De[] = _("Was soll\nHEIKO tun?");
 const u8 gText_LinkStandby[] = _("{PAUSE 16}Link standby…");
 const u8 gText_BattleMenu[] = _("Battle{CLEAR_TO 56}Bag\nPokémon{CLEAR_TO 56}Run");
+const u8 gText_BattleMenu_De[] = _("Kampf{CLEAR_TO 56}Beutel\nPokémon{CLEAR_TO 56}Flucht");
 const u8 gText_SafariZoneMenu[] = _("Ball{CLEAR_TO 56}{POKEBLOCK}\nGo Near{CLEAR_TO 56}Run");
 const u8 gText_SafariZoneMenuFrlg[] = _("{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW 13 14 15}BALL{CLEAR_TO 56}BAIT\nROCK{CLEAR_TO 56}RUN");
 const u8 gText_MoveInterfacePP[] = _("PP ");
 const u8 gText_MoveInterfaceType[] = _("TYPE/");
+const u8 gText_MoveInterfaceType_De[] = _("TYP/");
 const u8 gText_MoveInterfacePPType[] = _("{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}PP\nTYPE/");
 const u8 gText_MoveInterfaceDynamicColors[] = _("{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}");
 const u8 gText_WhichMoveToForget4[] = _("{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Which move should\nbe forgotten?");
 const u8 gText_BattleCatchOrNot[] = _("{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Catch\nDon't catch");
+const u8 gText_BattleCatchOrNot_De[] = _("{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Fangen\nNicht fangen");
 const u8 gText_BattleYesNoChoice[] = _("{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Yes\nNo");
+const u8 gText_BattleYesNoChoice_De[] = _("{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Ja\nNein");
 const u8 gText_BattleSwitchWhich[] = _("{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Switch\nwhich?");
+const u8 gText_BattleSwitchWhich_De[] = _("{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Mit wem\ntauschen?");
 const u8 gText_BattleSwitchWhich2[] = _("{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}");
 const u8 gText_BattleSwitchWhich3[] = _("{UP_ARROW}");
 const u8 gText_BattleSwitchWhich4[] = _("{ESCAPE 4}");
 const u8 gText_BattleSwitchWhich5[] = _("-");
 const u8 gText_SafariBalls[] = _("Safari Balls");
+const u8 gText_SafariBalls_De[] = _("Safaribälle");
 const u8 gText_SafariBallLeft[] = _("Left: $");
+const u8 gText_SafariBallLeft_De[] = _("Übrig: $");
 const u8 gText_Sleep[] = _("sleep");
 const u8 gText_Poison[] = _("poison");
 const u8 gText_Burn[] = _("burn");
@@ -1550,15 +1676,33 @@ const u8 gText_Mind[] = _("Mind");
 const u8 gText_Skill[] = _("Skill");
 const u8 gText_Body[] = _("Body");
 const u8 gText_Judgment[] = _("{B_BUFF1}{CLEAR 13}Judgment{CLEAR 13}{B_BUFF2}");
-static const u8 sText_TwoTrainersSentPkmn[] = _("{B_TRAINER1_NAME_WITH_CLASS} sent out {B_OPPONENT_MON1_NAME}!\p{B_TRAINER2_NAME_WITH_CLASS} sent out {B_OPPONENT_MON2_NAME}!");
-static const u8 sText_Trainer2SentOutPkmn[] = _("{B_TRAINER2_NAME_WITH_CLASS} sent out {B_BUFF1}!");
-static const u8 sText_TwoTrainersWantToBattle[] = _("You are challenged by {B_TRAINER1_NAME_WITH_CLASS} and {B_TRAINER2_NAME_WITH_CLASS}!\p");
-static const u8 sText_InGamePartnerSentOutZGoN[] = _("{B_PARTNER_NAME_WITH_CLASS} sent out {B_PLAYER_MON2_NAME}! Go, {B_PLAYER_MON1_NAME}!");
-static const u8 sText_InGamePartnerSentOutNGoZ[] = _("{B_PARTNER_NAME_WITH_CLASS} sent out {B_PLAYER_MON1_NAME}! Go, {B_PLAYER_MON2_NAME}!");
-static const u8 sText_InGamePartnerSentOutPkmn1[] = _("{B_PARTNER_NAME_WITH_CLASS} sent out {B_PLAYER_MON1_NAME}!");
-static const u8 sText_InGamePartnerSentOutPkmn2[] = _("{B_PARTNER_NAME_WITH_CLASS} sent out {B_PLAYER_MON2_NAME}!");
-static const u8 sText_InGamePartnerWithdrewPkmn1[] = _("{B_PARTNER_NAME_WITH_CLASS} withdrew {B_PLAYER_MON1_NAME}!");
-static const u8 sText_InGamePartnerWithdrewPkmn2[] = _("{B_PARTNER_NAME_WITH_CLASS} withdrew {B_PLAYER_MON2_NAME}!");
+static const u8 sText_TwoTrainersSentPkmn_En[] = _("{B_TRAINER1_NAME_WITH_CLASS} sent out {B_OPPONENT_MON1_NAME}!\p{B_TRAINER2_NAME_WITH_CLASS} sent out {B_OPPONENT_MON2_NAME}!");
+static const u8 sText_TwoTrainersSentPkmn_De[] = _("{B_TRAINER1_NAME_WITH_CLASS} schickt {B_OPPONENT_MON1_NAME} in den Kampf!\p{B_TRAINER2_NAME_WITH_CLASS} schickt {B_OPPONENT_MON2_NAME} in den Kampf!");
+#define sText_TwoTrainersSentPkmn TM_TEXT(sText_TwoTrainersSentPkmn_En, sText_TwoTrainersSentPkmn_De)
+static const u8 sText_Trainer2SentOutPkmn_En[] = _("{B_TRAINER2_NAME_WITH_CLASS} sent out {B_BUFF1}!");
+static const u8 sText_Trainer2SentOutPkmn_De[] = _("{B_TRAINER2_NAME_WITH_CLASS} schickt {B_BUFF1} in den Kampf!");
+#define sText_Trainer2SentOutPkmn TM_TEXT(sText_Trainer2SentOutPkmn_En, sText_Trainer2SentOutPkmn_De)
+static const u8 sText_TwoTrainersWantToBattle_En[] = _("You are challenged by {B_TRAINER1_NAME_WITH_CLASS} and {B_TRAINER2_NAME_WITH_CLASS}!\p");
+static const u8 sText_TwoTrainersWantToBattle_De[] = _("{B_TRAINER1_NAME_WITH_CLASS} und {B_TRAINER2_NAME_WITH_CLASS} fordern dich zum Kampf heraus!\p");
+#define sText_TwoTrainersWantToBattle TM_TEXT(sText_TwoTrainersWantToBattle_En, sText_TwoTrainersWantToBattle_De)
+static const u8 sText_InGamePartnerSentOutZGoN_En[] = _("{B_PARTNER_NAME_WITH_CLASS} sent out {B_PLAYER_MON2_NAME}! Go, {B_PLAYER_MON1_NAME}!");
+static const u8 sText_InGamePartnerSentOutZGoN_De[] = _("{B_PARTNER_NAME_WITH_CLASS} schickt {B_PLAYER_MON2_NAME} in den Kampf! Los, {B_PLAYER_MON1_NAME}!");
+#define sText_InGamePartnerSentOutZGoN TM_TEXT(sText_InGamePartnerSentOutZGoN_En, sText_InGamePartnerSentOutZGoN_De)
+static const u8 sText_InGamePartnerSentOutNGoZ_En[] = _("{B_PARTNER_NAME_WITH_CLASS} sent out {B_PLAYER_MON1_NAME}! Go, {B_PLAYER_MON2_NAME}!");
+static const u8 sText_InGamePartnerSentOutNGoZ_De[] = _("{B_PARTNER_NAME_WITH_CLASS} schickt {B_PLAYER_MON1_NAME} in den Kampf! Los, {B_PLAYER_MON2_NAME}!");
+#define sText_InGamePartnerSentOutNGoZ TM_TEXT(sText_InGamePartnerSentOutNGoZ_En, sText_InGamePartnerSentOutNGoZ_De)
+static const u8 sText_InGamePartnerSentOutPkmn1_En[] = _("{B_PARTNER_NAME_WITH_CLASS} sent out {B_PLAYER_MON1_NAME}!");
+static const u8 sText_InGamePartnerSentOutPkmn1_De[] = _("{B_PARTNER_NAME_WITH_CLASS} schickt {B_PLAYER_MON1_NAME} in den Kampf!");
+#define sText_InGamePartnerSentOutPkmn1 TM_TEXT(sText_InGamePartnerSentOutPkmn1_En, sText_InGamePartnerSentOutPkmn1_De)
+static const u8 sText_InGamePartnerSentOutPkmn2_En[] = _("{B_PARTNER_NAME_WITH_CLASS} sent out {B_PLAYER_MON2_NAME}!");
+static const u8 sText_InGamePartnerSentOutPkmn2_De[] = _("{B_PARTNER_NAME_WITH_CLASS} schickt {B_PLAYER_MON2_NAME} in den Kampf!");
+#define sText_InGamePartnerSentOutPkmn2 TM_TEXT(sText_InGamePartnerSentOutPkmn2_En, sText_InGamePartnerSentOutPkmn2_De)
+static const u8 sText_InGamePartnerWithdrewPkmn1_En[] = _("{B_PARTNER_NAME_WITH_CLASS} withdrew {B_PLAYER_MON1_NAME}!");
+static const u8 sText_InGamePartnerWithdrewPkmn1_De[] = _("{B_PARTNER_NAME_WITH_CLASS} ruft {B_PLAYER_MON1_NAME} zurück!");
+#define sText_InGamePartnerWithdrewPkmn1 TM_TEXT(sText_InGamePartnerWithdrewPkmn1_En, sText_InGamePartnerWithdrewPkmn1_De)
+static const u8 sText_InGamePartnerWithdrewPkmn2_En[] = _("{B_PARTNER_NAME_WITH_CLASS} withdrew {B_PLAYER_MON2_NAME}!");
+static const u8 sText_InGamePartnerWithdrewPkmn2_De[] = _("{B_PARTNER_NAME_WITH_CLASS} ruft {B_PLAYER_MON2_NAME} zurück!");
+#define sText_InGamePartnerWithdrewPkmn2 TM_TEXT(sText_InGamePartnerWithdrewPkmn2_En, sText_InGamePartnerWithdrewPkmn2_De)
 
 const u16 gBattlePalaceFlavorTextTable[] =
 {
@@ -1581,13 +1725,23 @@ const u8 *const gRefereeStringsTable[] =
     [B_MSG_REF_COMMENCE_BATTLE]    = COMPOUND_STRING("REFEREE: {B_PLAYER_MON1_NAME} VS {B_OPPONENT_MON1_NAME}! Commence battling!"),
 };
 
-static const u8 sText_Trainer1Fled[] = _( "{PLAY_SE SE_FLEE}{B_TRAINER1_NAME_WITH_CLASS} fled!");
-static const u8 sText_PlayerLostAgainstTrainer1[] = _("You lost to {B_TRAINER1_NAME_WITH_CLASS}!");
-static const u8 sText_PlayerBattledToDrawTrainer1[] = _("You battled to a draw against {B_TRAINER1_NAME_WITH_CLASS}!");
+static const u8 sText_Trainer1Fled_En[] = _( "{PLAY_SE SE_FLEE}{B_TRAINER1_NAME_WITH_CLASS} fled!");
+static const u8 sText_Trainer1Fled_De[] = _("{PLAY_SE SE_FLEE}{B_TRAINER1_NAME_WITH_CLASS} ist geflohen!");
+#define sText_Trainer1Fled TM_TEXT(sText_Trainer1Fled_En, sText_Trainer1Fled_De)
+static const u8 sText_PlayerLostAgainstTrainer1_En[] = _("You lost to {B_TRAINER1_NAME_WITH_CLASS}!");
+static const u8 sText_PlayerLostAgainstTrainer1_De[] = _("Du hast gegen {B_TRAINER1_NAME_WITH_CLASS} verloren!");
+#define sText_PlayerLostAgainstTrainer1 TM_TEXT(sText_PlayerLostAgainstTrainer1_En, sText_PlayerLostAgainstTrainer1_De)
+static const u8 sText_PlayerBattledToDrawTrainer1_En[] = _("You battled to a draw against {B_TRAINER1_NAME_WITH_CLASS}!");
+static const u8 sText_PlayerBattledToDrawTrainer1_De[] = _("Unentschieden gegen {B_TRAINER1_NAME_WITH_CLASS}!");
+#define sText_PlayerBattledToDrawTrainer1 TM_TEXT(sText_PlayerBattledToDrawTrainer1_En, sText_PlayerBattledToDrawTrainer1_De)
 const u8 gText_RecordBattleToPass[] = _("Would you like to record your battle\non your Frontier Pass?");
 const u8 gText_BattleRecordedOnPass[] = _("{B_PLAYER_NAME}'s battle result was recorded\non the Frontier Pass.");
-static const u8 sText_LinkTrainerWantsToBattlePause[] = _("You are challenged by {B_LINK_OPPONENT1_NAME}!\p");
-static const u8 sText_TwoLinkTrainersWantToBattlePause[] = _("You are challenged by {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}!\p");
+static const u8 sText_LinkTrainerWantsToBattlePause_En[] = _("You are challenged by {B_LINK_OPPONENT1_NAME}!\p");
+static const u8 sText_LinkTrainerWantsToBattlePause_De[] = _("{B_LINK_OPPONENT1_NAME} fordert dich zum Kampf heraus!\p");
+#define sText_LinkTrainerWantsToBattlePause TM_TEXT(sText_LinkTrainerWantsToBattlePause_En, sText_LinkTrainerWantsToBattlePause_De)
+static const u8 sText_TwoLinkTrainersWantToBattlePause_En[] = _("You are challenged by {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}!\p");
+static const u8 sText_TwoLinkTrainersWantToBattlePause_De[] = _("{B_LINK_OPPONENT1_NAME} und {B_LINK_OPPONENT2_NAME} fordern dich zum Kampf heraus!\p");
+#define sText_TwoLinkTrainersWantToBattlePause TM_TEXT(sText_TwoLinkTrainersWantToBattlePause_En, sText_TwoLinkTrainersWantToBattlePause_De)
 static const u8 sText_Your1_En[] = _("Your");
 static const u8 sText_Opposing1_En[] = _("The opposing");
 static const u8 sText_Your2_En[] = _("your");
@@ -3818,7 +3972,7 @@ void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
             srcID += 3;
             break;
         case B_BUFF_STAT: // stats
-            StringAppend(dst, gStatNamesTable[src[srcID + 1]]);
+            StringAppend(dst, TM_TEXT(gStatNamesTable[src[srcID + 1]], sStatNamesTableDe[src[srcID + 1]]));
             srcID += 2;
             break;
         case B_BUFF_SPECIES: // species name

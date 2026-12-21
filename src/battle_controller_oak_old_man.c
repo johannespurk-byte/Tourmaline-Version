@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_lang.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -775,14 +776,14 @@ static void OakOldManHandleChooseAction(enum BattlerId battler)
 
     gBattlerControllerFuncs[battler] = HandleChooseActionAfterDma3;
     BattlePutTextOnWindow(gText_EmptyString3, B_WIN_MSG);
-    BattlePutTextOnWindow(gText_BattleMenu, B_WIN_ACTION_MENU);
+    BattlePutTextOnWindow(TM_TEXT(gText_BattleMenu, gText_BattleMenu_De), B_WIN_ACTION_MENU);
     for (i = 0; i < MAX_MON_MOVES; ++i)
         ActionSelectionDestroyCursorAt((u8)i);
     ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
     if (HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE))
     {
         PREPARE_MON_NICK_BUFFER(gBattleTextBuff1, battler, gBattlerPartyIndexes[battler]);
-        BattleStringExpandPlaceholdersToDisplayedString(gText_WhatWillPkmnDo);
+        BattleStringExpandPlaceholdersToDisplayedString(TM_TEXT(gText_WhatWillPkmnDo, gText_WhatWillPkmnDo_De));
     }
     else
         BattleStringExpandPlaceholdersToDisplayedString(gText_WhatWillOldManDo);

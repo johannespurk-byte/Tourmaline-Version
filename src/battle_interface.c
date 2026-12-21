@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_lang.h"
 #include "tourmaline_names.h"
 #include "malloc.h"
 #include "battle.h"
@@ -2039,7 +2040,7 @@ static void UpdateSafariBallsTextOnHealthbox(u8 healthboxSpriteId)
     gSprites[healthboxSpriteId].data[1] = healthboxSpriteId2;
     gSprites[healthboxSpriteId2].data[1] = SPRITE_NONE;
 
-    AddSpriteTextPrinterParameterized6(healthboxSpriteId, FONT_SMALL, 16, 3, 0, 0, sHealthBoxTextColor, 0, gText_SafariBalls);
+    AddSpriteTextPrinterParameterized6(healthboxSpriteId, FONT_SMALL, 16, 3, 0, 0, sHealthBoxTextColor, 0, TM_TEXT(gText_SafariBalls, gText_SafariBalls_De));
 
     gSprites[healthboxSpriteId].data[1] = savedValue1;
     gSprites[healthboxSpriteId2].data[1] = savedValue2;
@@ -2058,7 +2059,7 @@ static void UpdateLeftNoOfBallsTextOnHealthbox(u8 healthboxSpriteId)
     gSprites[healthboxSpriteId2].data[1] = SPRITE_NONE;
 
 
-    txtPtr = StringCopy(text, gText_SafariBallLeft);
+    txtPtr = StringCopy(text, TM_TEXT(gText_SafariBallLeft, gText_SafariBallLeft_De));
     ConvertIntToDecimalStringN(txtPtr, GetSafariBallCount(), STR_CONV_MODE_LEFT_ALIGN, 2);
 
     FillSpriteRectColor(healthboxSpriteId, 55, 19, 40, 12, HEALTHBOX_BG_INDEX);
