@@ -78,12 +78,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_SNIVY
     [SPECIES_SNIVY] =
     {
-        .baseHP        = 43,
-        .baseAttack    = 43,
-        .baseDefense   = 58,
-        .baseSpeed     = 72,
-        .baseSpAttack  = 43,
-        .baseSpDefense = 58,
+        .baseHP        = 45,
+        .baseAttack    = 45,
+        .baseDefense   = 55,
+        .baseSpeed     = 63,
+        .baseSpAttack  = 45,
+        .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_GRASS),
         .catchRate = 45,
         .expYield = 63,
@@ -149,12 +149,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_SERVINE] =
     {
-        .baseHP        = 56,
-        .baseAttack    = 56,
-        .baseDefense   = 76,
-        .baseSpeed     = 92,
-        .baseSpAttack  = 57,
-        .baseSpDefense = 76,
+        .baseHP        = 60,
+        .baseAttack    = 60,
+        .baseDefense   = 75,
+        .baseSpeed     = 83,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_GRASS),
         .catchRate = 45,
         .expYield = 145,
@@ -223,12 +223,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_SERPERIOR] =
     {
-        .baseHP        = 70,
-        .baseAttack    = 70,
-        .baseDefense   = 97,
-        .baseSpeed     = 124,
-        .baseSpAttack  = 70,
-        .baseSpDefense = 97,
+        .baseHP        = 75,
+        .baseAttack    = 75,
+        .baseDefense   = 95,
+        .baseSpeed     = 113,
+        .baseSpAttack  = 75,
+        .baseSpDefense = 95,
         .types = MON_TYPES(TYPE_GRASS, TYPE_DRAGON),
         .catchRate = 45,
         .expYield = 264,
@@ -296,12 +296,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_TEPIG
     [SPECIES_TEPIG] =
     {
-        .baseHP        = 67,
-        .baseAttack    = 72,
-        .baseDefense   = 41,
-        .baseSpeed     = 41,
-        .baseSpAttack  = 55,
-        .baseSpDefense = 41,
+        .baseHP        = 65,
+        .baseAttack    = 63,
+        .baseDefense   = 45,
+        .baseSpeed     = 45,
+        .baseSpAttack  = 45,
+        .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_FIRE),
         .catchRate = 45,
         .expYield = 63,
@@ -313,7 +313,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_BLAZE, ABILITY_THUNDER_FIST, ABILITY_THICK_FAT },
+        .abilities = { ABILITY_BLAZE, ABILITY_THICK_FAT, ABILITY_RECKLESS },
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Tepig"),
         .cryId = CRY_TEPIG,
@@ -369,12 +369,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_PIGNITE] =
     {
-        .baseHP        = 88,
-        .baseAttack    = 96,
-        .baseDefense   = 52,
-        .baseSpeed     = 53,
-        .baseSpAttack  = 76,
-        .baseSpDefense = 53,
+        .baseHP        = 90,
+        .baseAttack    = 93,
+        .baseDefense   = 55,
+        .baseSpeed     = 55,
+        .baseSpAttack  = 70,
+        .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_FIRE, TYPE_FIGHTING),
         .catchRate = 45,
         .expYield = 146,
@@ -386,7 +386,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_BLAZE, ABILITY_THUNDER_FIST, ABILITY_THICK_FAT },
+        .abilities = { ABILITY_BLAZE, ABILITY_THICK_FAT, ABILITY_RECKLESS },
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Pignite"),
         .cryId = CRY_PIGNITE,
@@ -456,7 +456,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_BLAZE, ABILITY_THUNDER_FIST, ABILITY_RECKLESS },
+        .abilities = { ABILITY_BLAZE, ABILITY_THICK_FAT, ABILITY_RECKLESS },
         .bodyColor = BODY_COLOR_RED,
         .noFlip = TRUE,
         .speciesName = _("Emboar"),
@@ -592,12 +592,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_OSHAWOTT
     [SPECIES_OSHAWOTT] =
     {
-        .baseHP        = 58,
-        .baseAttack    = 60,
-        .baseDefense   = 49,
-        .baseSpeed     = 40,
-        .baseSpAttack  = 69,
-        .baseSpDefense = 41,
+        .baseHP        = 55,
+        .baseAttack    = 55,
+        .baseDefense   = 45,
+        .baseSpeed     = 45,
+        .baseSpAttack  = 63,
+        .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_WATER),
         .catchRate = 45,
         .expYield = 63,
@@ -667,12 +667,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_DEWOTT] =
     {
-        .baseHP        = 76,
-        .baseAttack    = 79,
-        .baseDefense   = 63,
-        .baseSpeed     = 53,
-        .baseSpAttack  = 89,
-        .baseSpDefense = 53,
+        .baseHP        = 75,
+        .baseAttack    = 75,
+        .baseDefense   = 60,
+        .baseSpeed     = 60,
+        .baseSpAttack  = 83,
+        .baseSpDefense = 60,
         .types = MON_TYPES(TYPE_WATER),
         .catchRate = 45,
         .expYield = 145,
@@ -743,12 +743,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_SAMUROTT] =
     {
-        .baseHP        = 97,
-        .baseAttack    = 105,
-        .baseDefense   = 83,
-        .baseSpeed     = 63,
-        .baseSpAttack  = 117,
-        .baseSpDefense = 63,
+        .baseHP        = 95,
+        .baseAttack    = 100,
+        .baseDefense   = 85,
+        .baseSpeed     = 70,
+        .baseSpAttack  = 108,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_WATER, TYPE_FIGHTING),
         .catchRate = 45,
         .expYield = 264,
@@ -814,11 +814,11 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
     [SPECIES_SAMUROTT_HISUI] =
     {
         .baseHP        = 90,
-        .baseAttack    = 117,
-        .baseDefense   = 76,
-        .baseSpeed     = 83,
-        .baseSpAttack  = 105,
-        .baseSpDefense = 57,
+        .baseAttack    = 108,
+        .baseDefense   = 80,
+        .baseSpeed     = 85,
+        .baseSpAttack  = 100,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_WATER, TYPE_DARK),
         .catchRate = 45,
         .expYield = 264,
@@ -883,12 +883,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_PATRAT
     [SPECIES_PATRAT] =
     {
-        .baseHP        = 48,
-        .baseAttack    = 75,
-        .baseDefense   = 52,
-        .baseSpeed     = 59,
-        .baseSpAttack  = 33,
-        .baseSpDefense = 52,
+        .baseHP        = 45,
+        .baseAttack    = 55,
+        .baseDefense   = 39,
+        .baseSpeed     = 42,
+        .baseSpAttack  = 35,
+        .baseSpDefense = 39,
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 255,
         .expYield = 64,
@@ -953,13 +953,13 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_WATCHOG] =
     {
-        .baseHP        = 67,
-        .baseAttack    = 118,
-        .baseDefense   = 84,
-        .baseSpeed     = 98,
-        .baseSpAttack  = 48,
-        .baseSpDefense = 84,
-        .types = MON_TYPES(TYPE_NORMAL, TYPE_DARK),
+        .baseHP        = 70,
+        .baseAttack    = 90,
+        .baseDefense   = 70,
+        .baseSpeed     = 80,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 80,
+        .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 255,
         .expYield = 250,
         .evYield_Attack = 2,
@@ -1028,12 +1028,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_LILLIPUP
     [SPECIES_LILLIPUP] =
     {
-        .baseHP        = 52,
-        .baseAttack    = 73,
-        .baseDefense   = 55,
-        .baseSpeed     = 54,
-        .baseSpAttack  = 22,
-        .baseSpDefense = 55,
+        .baseHP        = 45,
+        .baseAttack    = 60,
+        .baseDefense   = 45,
+        .baseSpeed     = 55,
+        .baseSpAttack  = 25,
+        .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 255,
         .expYield = 62,
@@ -1103,12 +1103,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_HERDIER] =
     {
-        .baseHP        = 70,
-        .baseAttack    = 95,
-        .baseDefense   = 73,
-        .baseSpeed     = 65,
-        .baseSpAttack  = 29,
-        .baseSpDefense = 73,
+        .baseHP        = 65,
+        .baseAttack    = 80,
+        .baseDefense   = 65,
+        .baseSpeed     = 60,
+        .baseSpAttack  = 35,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 120,
         .expYield = 142,
@@ -1176,13 +1176,13 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_STOUTLAND] =
     {
-        .baseHP        = 89,
-        .baseAttack    = 125,
-        .baseDefense   = 95,
-        .baseSpeed     = 82,
-        .baseSpAttack  = 33,
-        .baseSpDefense = 95,
-        .types = MON_TYPES(TYPE_NORMAL, TYPE_DARK),
+        .baseHP        = 85,
+        .baseAttack    = 110,
+        .baseDefense   = 90,
+        .baseSpeed     = 80,
+        .baseSpAttack  = 45,
+        .baseSpDefense = 90,
+        .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 45,
     #if P_UPDATED_EXP_YIELDS >= GEN_8
         .expYield = 260,
@@ -1255,12 +1255,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_PURRLOIN
     [SPECIES_PURRLOIN] =
     {
-        .baseHP        = 47,
-        .baseAttack    = 63,
-        .baseDefense   = 38,
-        .baseSpeed     = 81,
-        .baseSpAttack  = 56,
-        .baseSpDefense = 38,
+        .baseHP        = 41,
+        .baseAttack    = 50,
+        .baseDefense   = 37,
+        .baseSpeed     = 66,
+        .baseSpAttack  = 50,
+        .baseSpDefense = 37,
         .types = MON_TYPES(TYPE_DARK),
         .catchRate = 255,
         .expYield = 65,
@@ -1326,12 +1326,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_LIEPARD] =
     {
-        .baseHP        = 73,
-        .baseAttack    = 102,
-        .baseDefense   = 56,
-        .baseSpeed     = 126,
-        .baseSpAttack  = 92,
-        .baseSpDefense = 56,
+        .baseHP        = 70,
+        .baseAttack    = 95,
+        .baseDefense   = 55,
+        .baseSpeed     = 110,
+        .baseSpAttack  = 90,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_DARK),
         .catchRate = 90,
         .expYield = 252,
@@ -1398,11 +1398,11 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
     [SPECIES_PANSAGE] =
     {
         .baseHP        = 50,
-        .baseAttack    = 63,
-        .baseDefense   = 43,
-        .baseSpeed     = 72,
-        .baseSpAttack  = 61,
-        .baseSpDefense = 43,
+        .baseAttack    = 53,
+        .baseDefense   = 48,
+        .baseSpeed     = 64,
+        .baseSpAttack  = 53,
+        .baseSpDefense = 48,
         .types = MON_TYPES(TYPE_GRASS),
         .catchRate = 190,
         .expYield = 66,
@@ -1470,12 +1470,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_SIMISAGE] =
     {
-        .baseHP        = 76,
-        .baseAttack    = 105,
-        .baseDefense   = 61,
-        .baseSpeed     = 114,
-        .baseSpAttack  = 101,
-        .baseSpDefense = 61,
+        .baseHP        = 75,
+        .baseAttack    = 98,
+        .baseDefense   = 63,
+        .baseSpeed     = 101,
+        .baseSpAttack  = 98,
+        .baseSpDefense = 63,
         .types = MON_TYPES(TYPE_GRASS),
         .catchRate = 75,
         .expYield = 259,
@@ -1542,11 +1542,11 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
     [SPECIES_PANSEAR] =
     {
         .baseHP        = 50,
-        .baseAttack    = 63,
-        .baseDefense   = 43,
-        .baseSpeed     = 72,
-        .baseSpAttack  = 61,
-        .baseSpDefense = 43,
+        .baseAttack    = 53,
+        .baseDefense   = 48,
+        .baseSpeed     = 64,
+        .baseSpAttack  = 53,
+        .baseSpDefense = 48,
         .types = MON_TYPES(TYPE_FIRE),
         .catchRate = 190,
         .expYield = 66,
@@ -1612,12 +1612,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_SIMISEAR] =
     {
-        .baseHP        = 76,
-        .baseAttack    = 105,
-        .baseDefense   = 61,
-        .baseSpeed     = 114,
-        .baseSpAttack  = 101,
-        .baseSpDefense = 61,
+        .baseHP        = 75,
+        .baseAttack    = 98,
+        .baseDefense   = 63,
+        .baseSpeed     = 101,
+        .baseSpAttack  = 98,
+        .baseSpDefense = 63,
         .types = MON_TYPES(TYPE_FIRE),
         .catchRate = 75,
         .expYield = 259,
@@ -1687,11 +1687,11 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
     [SPECIES_PANPOUR] =
     {
         .baseHP        = 50,
-        .baseAttack    = 63,
-        .baseDefense   = 43,
-        .baseSpeed     = 72,
-        .baseSpAttack  = 61,
-        .baseSpDefense = 43,
+        .baseAttack    = 53,
+        .baseDefense   = 48,
+        .baseSpeed     = 64,
+        .baseSpAttack  = 53,
+        .baseSpDefense = 48,
         .types = MON_TYPES(TYPE_WATER),
         .catchRate = 190,
         .expYield = 66,
@@ -1757,12 +1757,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_SIMIPOUR] =
     {
-        .baseHP        = 76,
-        .baseAttack    = 105,
-        .baseDefense   = 61,
-        .baseSpeed     = 114,
-        .baseSpAttack  = 101,
-        .baseSpDefense = 61,
+        .baseHP        = 75,
+        .baseAttack    = 98,
+        .baseDefense   = 63,
+        .baseSpeed     = 101,
+        .baseSpAttack  = 98,
+        .baseSpDefense = 63,
         .types = MON_TYPES(TYPE_WATER),
         .catchRate = 75,
         .expYield = 259,
@@ -1827,12 +1827,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_MUNNA
     [SPECIES_MUNNA] =
     {
-        .baseHP        = 84,
-        .baseAttack    = 32,
-        .baseDefense   = 55,
-        .baseSpeed     = 21,
-        .baseSpAttack  = 74,
-        .baseSpDefense = 64,
+        .baseHP        = 76,
+        .baseAttack    = 25,
+        .baseDefense   = 45,
+        .baseSpeed     = 24,
+        .baseSpAttack  = 67,
+        .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_PSYCHIC),
         .catchRate = 190,
         .expYield = 66,
@@ -1904,12 +1904,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_MUSHARNA] =
     {
-        .baseHP        = 126,
+        .baseHP        = 116,
         .baseAttack    = 55,
-        .baseDefense   = 90,
-        .baseSpeed     = 30,
-        .baseSpAttack  = 114,
-        .baseSpDefense = 101,
+        .baseDefense   = 85,
+        .baseSpeed     = 29,
+        .baseSpAttack  = 107,
+        .baseSpDefense = 95,
         .types = MON_TYPES(TYPE_PSYCHIC),
         .catchRate = 75,
         .expYield = 258,
@@ -1978,12 +1978,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_PIDOVE
     [SPECIES_PIDOVE] =
     {
-        .baseHP        = 54,
-        .baseAttack    = 77,
-        .baseDefense   = 54,
-        .baseSpeed     = 58,
-        .baseSpAttack  = 34,
-        .baseSpDefense = 33,
+        .baseHP        = 50,
+        .baseAttack    = 55,
+        .baseDefense   = 50,
+        .baseSpeed     = 43,
+        .baseSpAttack  = 36,
+        .baseSpDefense = 30,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_FLYING),
         .catchRate = 255,
         .expYield = 62,
@@ -2050,12 +2050,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_TRANQUILL] =
     {
-        .baseHP        = 67,
-        .baseAttack    = 101,
-        .baseDefense   = 67,
-        .baseSpeed     = 78,
-        .baseSpAttack  = 45,
-        .baseSpDefense = 44,
+        .baseHP        = 62,
+        .baseAttack    = 77,
+        .baseDefense   = 62,
+        .baseSpeed     = 65,
+        .baseSpAttack  = 50,
+        .baseSpDefense = 42,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_FLYING),
         .catchRate = 120,
         .expYield = 141,
@@ -2120,12 +2120,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_UNFEZANT] =
     {
-        .baseHP        = 84,
-        .baseAttack    = 137,
-        .baseDefense   = 84,
-        .baseSpeed     = 103,
-        .baseSpAttack  = 54,
-        .baseSpDefense = 54,
+        .baseHP        = 80,
+        .baseAttack    = 115,
+        .baseDefense   = 80,
+        .baseSpeed     = 93,
+        .baseSpAttack  = 65,
+        .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_FLYING),
         .catchRate = 45,
     #if P_UPDATED_EXP_YIELDS >= GEN_8
@@ -2216,12 +2216,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_BLITZLE
     [SPECIES_BLITZLE] =
     {
-        .baseHP        = 50,
-        .baseAttack    = 69,
-        .baseDefense   = 38,
-        .baseSpeed     = 90,
-        .baseSpAttack  = 47,
-        .baseSpDefense = 38,
+        .baseHP        = 45,
+        .baseAttack    = 60,
+        .baseDefense   = 32,
+        .baseSpeed     = 76,
+        .baseSpAttack  = 50,
+        .baseSpDefense = 32,
         .types = MON_TYPES(TYPE_ELECTRIC),
         .catchRate = 190,
         .expYield = 66,
@@ -2290,13 +2290,13 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_ZEBSTRIKA] =
     {
-        .baseHP        = 78,
-        .baseAttack    = 110,
-        .baseDefense   = 62,
-        .baseSpeed     = 137,
-        .baseSpAttack  = 69,
-        .baseSpDefense = 62,
-        .types = MON_TYPES(TYPE_ELECTRIC, TYPE_FIGHTING),
+        .baseHP        = 75,
+        .baseAttack    = 100,
+        .baseDefense   = 63,
+        .baseSpeed     = 116,
+        .baseSpAttack  = 80,
+        .baseSpDefense = 63,
+        .types = MON_TYPES(TYPE_ELECTRIC),
         .catchRate = 75,
         .expYield = 259,
         .evYield_Speed = 2,
@@ -2362,11 +2362,11 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
     [SPECIES_ROGGENROLA] =
     {
         .baseHP        = 55,
-        .baseAttack    = 84,
-        .baseDefense   = 86,
+        .baseAttack    = 75,
+        .baseDefense   = 85,
         .baseSpeed     = 15,
-        .baseSpAttack  = 32,
-        .baseSpDefense = 41,
+        .baseSpAttack  = 25,
+        .baseSpDefense = 25,
         .types = MON_TYPES(TYPE_ROCK),
         .catchRate = 255,
         .expYield = 63,
@@ -2436,12 +2436,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_BOLDORE] =
     {
-        .baseHP        = 69,
-        .baseAttack    = 110,
+        .baseHP        = 70,
+        .baseAttack    = 105,
         .baseDefense   = 105,
         .baseSpeed     = 20,
-        .baseSpAttack  = 48,
-        .baseSpDefense = 55,
+        .baseSpAttack  = 50,
+        .baseSpDefense = 40,
         .types = MON_TYPES(TYPE_ROCK),
         .catchRate = 120,
         .expYield = 142,
@@ -2515,12 +2515,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_GIGALITH] =
     {
-        .baseHP        = 86,
-        .baseAttack    = 138,
-        .baseDefense   = 132,
+        .baseHP        = 85,
+        .baseAttack    = 135,
+        .baseDefense   = 130,
         .baseSpeed     = 25,
         .baseSpAttack  = 60,
-        .baseSpDefense = 81,
+        .baseSpDefense = 80,
         .types = MON_TYPES(TYPE_ROCK),
         .catchRate = 45,
     #if P_UPDATED_EXP_YIELDS >= GEN_8
@@ -2596,12 +2596,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_WOOBAT
     [SPECIES_WOOBAT] =
     {
-        .baseHP        = 56,
-        .baseAttack    = 41,
-        .baseDefense   = 42,
-        .baseSpeed     = 84,
-        .baseSpAttack  = 58,
-        .baseSpDefense = 42,
+        .baseHP        = 55,
+        .baseAttack    = 45,
+        .baseDefense   = 43,
+        .baseSpeed     = 72,
+        .baseSpAttack  = 55,
+        .baseSpDefense = 43,
         .types = MON_TYPES(TYPE_PSYCHIC, TYPE_SOUND),
         .catchRate = 190,
         .expYield = 65,
@@ -2684,12 +2684,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_SWOOBAT] =
     {
-        .baseHP        = 79,
+        .baseHP        = 75,
         .baseAttack    = 60,
-        .baseDefense   = 64,
-        .baseSpeed     = 141,
-        .baseSpAttack  = 92,
-        .baseSpDefense = 64,
+        .baseDefense   = 65,
+        .baseSpeed     = 120,
+        .baseSpAttack  = 90,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_PSYCHIC, TYPE_SOUND),
         .catchRate = 45,
         .expYield = 250,
@@ -2759,12 +2759,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_DRILBUR
     [SPECIES_DRILBUR] =
     {
-        .baseHP        = 68,
-        .baseAttack    = 90,
-        .baseDefense   = 39,
-        .baseSpeed     = 62,
-        .baseSpAttack  = 31,
-        .baseSpDefense = 43,
+        .baseHP        = 60,
+        .baseAttack    = 85,
+        .baseDefense   = 40,
+        .baseSpeed     = 68,
+        .baseSpAttack  = 30,
+        .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_GROUND),
         .catchRate = 120,
         .expYield = 67,
@@ -2833,12 +2833,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_EXCADRILL] =
     {
-        .baseHP        = 113,
-        .baseAttack    = 141,
-        .baseDefense   = 61,
-        .baseSpeed     = 90,
+        .baseHP        = 110,
+        .baseAttack    = 135,
+        .baseDefense   = 60,
+        .baseSpeed     = 88,
         .baseSpAttack  = 50,
-        .baseSpDefense = 66,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_GROUND, TYPE_STEEL),
         .catchRate = 60,
         .expYield = 260,
@@ -2968,12 +2968,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_AUDINO
     [SPECIES_AUDINO] =
     {
-        .baseHP        = 121,
-        .baseAttack    = 68,
-        .baseDefense   = 99,
-        .baseSpeed     = 56,
-        .baseSpAttack  = 62,
-        .baseSpDefense = 99,
+        .baseHP        = 110,
+        .baseAttack    = 60,
+        .baseDefense   = 90,
+        .baseSpeed     = 50,
+        .baseSpAttack  = 65,
+        .baseSpDefense = 90,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_FAIRY),
         .catchRate = 255,
         .expYield = 182,
@@ -3041,12 +3041,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_MEGA_EVOLUTIONS
     [SPECIES_AUDINO_MEGA] =
     {
-        .baseHP        = 115,
-        .baseAttack    = 61,
-        .baseDefense   = 145,
-        .baseSpeed     = 54,
-        .baseSpAttack  = 88,
-        .baseSpDefense = 142,
+        .baseHP        = 110,
+        .baseAttack    = 60,
+        .baseDefense   = 126,
+        .baseSpeed     = 50,
+        .baseSpAttack  = 85,
+        .baseSpDefense = 134,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_FAIRY),
         .catchRate = 255,
         .expYield = 302,
@@ -3119,12 +3119,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_TIMBURR
     [SPECIES_TIMBURR] =
     {
-        .baseHP        = 69,
-        .baseAttack    = 87,
-        .baseDefense   = 58,
-        .baseSpeed     = 30,
-        .baseSpAttack  = 30,
-        .baseSpDefense = 38,
+        .baseHP        = 75,
+        .baseAttack    = 80,
+        .baseDefense   = 55,
+        .baseSpeed     = 35,
+        .baseSpAttack  = 25,
+        .baseSpDefense = 35,
         .types = MON_TYPES(TYPE_FIGHTING),
         .catchRate = 180,
         .expYield = 62,
@@ -3191,11 +3191,11 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
     [SPECIES_GURDURR] =
     {
         .baseHP        = 85,
-        .baseAttack    = 112,
-        .baseDefense   = 79,
-        .baseSpeed     = 37,
-        .baseSpAttack  = 42,
-        .baseSpDefense = 51,
+        .baseAttack    = 105,
+        .baseDefense   = 85,
+        .baseSpeed     = 40,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_FIGHTING),
         .catchRate = 90,
         .expYield = 142,
@@ -3265,12 +3265,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_CONKELDURR] =
     {
-        .baseHP        = 108,
-        .baseAttack    = 147,
-        .baseDefense   = 98,
-        .baseSpeed     = 46,
+        .baseHP        = 105,
+        .baseAttack    = 140,
+        .baseDefense   = 95,
+        .baseSpeed     = 45,
         .baseSpAttack  = 55,
-        .baseSpDefense = 66,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_FIGHTING),
         .catchRate = 45,
         .expYield = 260,
@@ -3335,12 +3335,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_TYMPOLE
     [SPECIES_TYMPOLE] =
     {
-        .baseHP        = 68,
-        .baseAttack    = 60,
-        .baseDefense   = 43,
-        .baseSpeed     = 53,
-        .baseSpAttack  = 46,
-        .baseSpDefense = 43,
+        .baseHP        = 50,
+        .baseAttack    = 50,
+        .baseDefense   = 40,
+        .baseSpeed     = 64,
+        .baseSpAttack  = 50,
+        .baseSpDefense = 40,
         .types = MON_TYPES(TYPE_WATER),
         .catchRate = 255,
         .expYield = 63,
@@ -3405,12 +3405,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_PALPITOAD] =
     {
-        .baseHP        = 93,
-        .baseAttack    = 77,
-        .baseDefense   = 57,
-        .baseSpeed     = 62,
-        .baseSpAttack  = 60,
-        .baseSpDefense = 57,
+        .baseHP        = 75,
+        .baseAttack    = 65,
+        .baseDefense   = 55,
+        .baseSpeed     = 69,
+        .baseSpAttack  = 65,
+        .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_WATER, TYPE_GROUND),
         .catchRate = 120,
         .expYield = 142,
@@ -3477,12 +3477,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_SEISMITOAD] =
     {
-        .baseHP        = 125,
-        .baseAttack    = 105,
-        .baseDefense   = 73,
-        .baseSpeed     = 72,
-        .baseSpAttack  = 73,
-        .baseSpDefense = 73,
+        .baseHP        = 105,
+        .baseAttack    = 95,
+        .baseDefense   = 75,
+        .baseSpeed     = 74,
+        .baseSpAttack  = 85,
+        .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_WATER, TYPE_GROUND),
         .catchRate = 45,
     #if P_UPDATED_EXP_YIELDS >= GEN_8
@@ -3558,12 +3558,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_THROH
     [SPECIES_THROH] =
     {
-        .baseHP        = 136,
-        .baseAttack    = 110,
-        .baseDefense   = 93,
-        .baseSpeed     = 48,
+        .baseHP        = 120,
+        .baseAttack    = 100,
+        .baseDefense   = 85,
+        .baseSpeed     = 45,
         .baseSpAttack  = 30,
-        .baseSpDefense = 93,
+        .baseSpDefense = 85,
         .types = MON_TYPES(TYPE_FIGHTING),
         .catchRate = 45,
         .expYield = 184,
@@ -3629,12 +3629,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_SAWK
     [SPECIES_SAWK] =
     {
-        .baseHP        = 82,
-        .baseAttack    = 141,
-        .baseDefense   = 82,
-        .baseSpeed     = 93,
+        .baseHP        = 75,
+        .baseAttack    = 125,
+        .baseDefense   = 75,
+        .baseSpeed     = 85,
         .baseSpAttack  = 30,
-        .baseSpDefense = 82,
+        .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_FIGHTING),
         .catchRate = 45,
         .expYield = 184,
@@ -3700,11 +3700,11 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
     [SPECIES_SEWADDLE] =
     {
         .baseHP        = 45,
-        .baseAttack    = 66,
-        .baseDefense   = 57,
-        .baseSpeed     = 54,
-        .baseSpAttack  = 36,
-        .baseSpDefense = 53,
+        .baseAttack    = 53,
+        .baseDefense   = 70,
+        .baseSpeed     = 42,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 60,
         .types = MON_TYPES(TYPE_BUG, TYPE_GRASS),
         .catchRate = 255,
         .expYield = 62,
@@ -3771,12 +3771,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_SWADLOON] =
     {
-        .baseHP        = 59,
-        .baseAttack    = 86,
-        .baseDefense   = 77,
-        .baseSpeed     = 66,
-        .baseSpAttack  = 45,
-        .baseSpDefense = 72,
+        .baseHP        = 55,
+        .baseAttack    = 63,
+        .baseDefense   = 90,
+        .baseSpeed     = 42,
+        .baseSpAttack  = 50,
+        .baseSpDefense = 80,
         .types = MON_TYPES(TYPE_BUG, TYPE_GRASS),
         .catchRate = 120,
         .expYield = 142,
@@ -3841,12 +3841,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_LEAVANNY] =
     {
-        .baseHP        = 76,
-        .baseAttack    = 123,
-        .baseDefense   = 83,
-        .baseSpeed     = 100,
-        .baseSpAttack  = 54,
-        .baseSpDefense = 83,
+        .baseHP        = 75,
+        .baseAttack    = 103,
+        .baseDefense   = 80,
+        .baseSpeed     = 92,
+        .baseSpAttack  = 70,
+        .baseSpDefense = 80,
         .types = MON_TYPES(TYPE_BUG, TYPE_GRASS),
         .catchRate = 45,
     #if P_UPDATED_EXP_YIELDS >= GEN_8
@@ -3917,12 +3917,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_VENIPEDE
     [SPECIES_VENIPEDE] =
     {
-        .baseHP        = 37,
-        .baseAttack    = 60,
-        .baseDefense   = 63,
-        .baseSpeed     = 72,
-        .baseSpAttack  = 32,
-        .baseSpDefense = 45,
+        .baseHP        = 30,
+        .baseAttack    = 45,
+        .baseDefense   = 59,
+        .baseSpeed     = 57,
+        .baseSpAttack  = 30,
+        .baseSpDefense = 39,
         .types = MON_TYPES(TYPE_BUG, TYPE_POISON),
         .catchRate = 255,
         .expYield = 62,
@@ -3995,12 +3995,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_WHIRLIPEDE] =
     {
-        .baseHP        = 47,
-        .baseAttack    = 75,
-        .baseDefense   = 89,
-        .baseSpeed     = 81,
-        .baseSpAttack  = 42,
-        .baseSpDefense = 68,
+        .baseHP        = 40,
+        .baseAttack    = 55,
+        .baseDefense   = 99,
+        .baseSpeed     = 47,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 79,
         .types = MON_TYPES(TYPE_BUG, TYPE_POISON),
         .catchRate = 120,
         .expYield = 141,
@@ -4071,12 +4071,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_SCOLIPEDE] =
     {
-        .baseHP        = 63,
-        .baseAttack    = 106,
-        .baseDefense   = 95,
-        .baseSpeed     = 123,
+        .baseHP        = 65,
+        .baseAttack    = 105,
+        .baseDefense   = 90,
+        .baseSpeed     = 115,
         .baseSpAttack  = 55,
-        .baseSpDefense = 73,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_BUG, TYPE_POISON),
         .catchRate = 45,
     #if P_UPDATED_EXP_YIELDS >= GEN_8
@@ -4213,12 +4213,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_COTTONEE] =
     {
-        .baseHP        = 42,
-        .baseAttack    = 32,
-        .baseDefense   = 64,
-        .baseSpeed     = 88,
-        .baseSpAttack  = 49,
-        .baseSpDefense = 54,
+        .baseHP        = 40,
+        .baseAttack    = 27,
+        .baseDefense   = 60,
+        .baseSpeed     = 66,
+        .baseSpAttack  = 37,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_GRASS, COTTONEE_FAMILY_TYPE2),
         .catchRate = 190,
         .expYield = 66,
@@ -4289,12 +4289,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_WHIMSICOTT] =
     {
-        .baseHP        = 61,
-        .baseAttack    = 56,
-        .baseDefense   = 93,
-        .baseSpeed     = 142,
-        .baseSpAttack  = 82,
-        .baseSpDefense = 80,
+        .baseHP        = 60,
+        .baseAttack    = 67,
+        .baseDefense   = 85,
+        .baseSpeed     = 116,
+        .baseSpAttack  = 77,
+        .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_GRASS, COTTONEE_FAMILY_TYPE2),
         .catchRate = 75,
         .expYield = 257,
@@ -4359,12 +4359,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_PETILIL
     [SPECIES_PETILIL] =
     {
-        .baseHP        = 49,
-        .baseAttack    = 33,
-        .baseDefense   = 54,
-        .baseSpeed     = 54,
-        .baseSpAttack  = 85,
-        .baseSpDefense = 54,
+        .baseHP        = 45,
+        .baseAttack    = 35,
+        .baseDefense   = 50,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 70,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_GRASS),
         .catchRate = 190,
         .expYield = 66,
@@ -4436,12 +4436,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_LILLIGANT] =
     {
-        .baseHP        = 74,
-        .baseAttack    = 48,
-        .baseDefense   = 80,
-        .baseSpeed     = 101,
-        .baseSpAttack  = 131,
-        .baseSpDefense = 80,
+        .baseHP        = 70,
+        .baseAttack    = 60,
+        .baseDefense   = 75,
+        .baseSpeed     = 90,
+        .baseSpAttack  = 110,
+        .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_GRASS),
         .catchRate = 75,
         .expYield = 257,
@@ -4507,12 +4507,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_HISUIAN_FORMS
     [SPECIES_LILLIGANT_HISUI] =
     {
-        .baseHP        = 73,
-        .baseAttack    = 125,
-        .baseDefense   = 79,
-        .baseSpeed     = 120,
-        .baseSpAttack  = 38,
-        .baseSpDefense = 79,
+        .baseHP        = 70,
+        .baseAttack    = 105,
+        .baseDefense   = 75,
+        .baseSpeed     = 105,
+        .baseSpAttack  = 50,
+        .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_GRASS, TYPE_FIGHTING),
         .catchRate = 75,
         .expYield = 257,
@@ -4578,12 +4578,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_BASCULIN
     [SPECIES_BASCULIN_RED_STRIPED] =
     {
-        .baseHP        = 78,
-        .baseAttack    = 109,
-        .baseDefense   = 71,
-        .baseSpeed     = 123,
-        .baseSpAttack  = 71,
-        .baseSpDefense = 57,
+        .baseHP        = 70,
+        .baseAttack    = 92,
+        .baseDefense   = 65,
+        .baseSpeed     = 98,
+        .baseSpAttack  = 80,
+        .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_WATER),
         .catchRate = 190,
         .expYield = 183,
@@ -4645,12 +4645,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_BASCULIN_BLUE_STRIPED] =
     {
-        .baseHP        = 78,
-        .baseAttack    = 109,
-        .baseDefense   = 71,
-        .baseSpeed     = 123,
-        .baseSpAttack  = 71,
-        .baseSpDefense = 57,
+        .baseHP        = 70,
+        .baseAttack    = 92,
+        .baseDefense   = 65,
+        .baseSpeed     = 98,
+        .baseSpAttack  = 80,
+        .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_WATER),
         .catchRate = 190,
         .expYield = 183,
@@ -4713,12 +4713,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_HISUIAN_FORMS
     [SPECIES_BASCULIN_WHITE_STRIPED] =
     {
-        .baseHP        = 98,
-        .baseAttack    = 100,
-        .baseDefense   = 57,
-        .baseSpeed     = 78,
-        .baseSpAttack  = 66,
-        .baseSpDefense = 61,
+        .baseHP        = 70,
+        .baseAttack    = 92,
+        .baseDefense   = 65,
+        .baseSpeed     = 98,
+        .baseSpAttack  = 80,
+        .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_WATER),
         .catchRate = 190,
         .expYield = 92,
@@ -4782,12 +4782,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_BASCULEGION_M] =
     {
-        .baseHP        = 130,
-        .baseAttack    = 119,
-        .baseDefense   = 62,
-        .baseSpeed     = 77,
-        .baseSpAttack  = 68,
-        .baseSpDefense = 74,
+        .baseHP        = 120,
+        .baseAttack    = 112,
+        .baseDefense   = 65,
+        .baseSpeed     = 78,
+        .baseSpAttack  = 80,
+        .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_WATER, TYPE_GHOST),
         .catchRate = 45,
         .expYield = 265,
@@ -4849,12 +4849,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_BASCULEGION_F] =
     {
-        .baseHP        = 127,
+        .baseHP        = 120,
         .baseAttack    = 92,
-        .baseDefense   = 61,
-        .baseSpeed     = 76,
-        .baseSpAttack  = 102,
-        .baseSpDefense = 72,
+        .baseDefense   = 65,
+        .baseSpeed     = 78,
+        .baseSpAttack  = 100,
+        .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_WATER, TYPE_GHOST),
         .catchRate = 45,
         .expYield = 265,
@@ -4918,12 +4918,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_SANDILE
     [SPECIES_SANDILE] =
     {
-        .baseHP        = 57,
-        .baseAttack    = 80,
-        .baseDefense   = 44,
-        .baseSpeed     = 61,
-        .baseSpAttack  = 33,
-        .baseSpDefense = 39,
+        .baseHP        = 50,
+        .baseAttack    = 72,
+        .baseDefense   = 35,
+        .baseSpeed     = 65,
+        .baseSpAttack  = 35,
+        .baseSpDefense = 35,
         .types = MON_TYPES(TYPE_GROUND, TYPE_DARK),
         .catchRate = 180,
         .expYield = 63,
@@ -4988,12 +4988,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_KROKOROK] =
     {
-        .baseHP        = 75,
-        .baseAttack    = 101,
-        .baseDefense   = 59,
-        .baseSpeed     = 79,
-        .baseSpAttack  = 42,
-        .baseSpDefense = 53,
+        .baseHP        = 60,
+        .baseAttack    = 82,
+        .baseDefense   = 45,
+        .baseSpeed     = 74,
+        .baseSpAttack  = 45,
+        .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_GROUND, TYPE_DARK),
         .catchRate = 90,
         .expYield = 143,
@@ -5056,12 +5056,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_KROOKODILE] =
     {
-        .baseHP        = 99,
-        .baseAttack    = 131,
+        .baseHP        = 95,
+        .baseAttack    = 117,
         .baseDefense   = 80,
-        .baseSpeed     = 94,
-        .baseSpAttack  = 52,
-        .baseSpDefense = 68,
+        .baseSpeed     = 92,
+        .baseSpAttack  = 65,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_GROUND, TYPE_DARK),
         .catchRate = 45,
     #if P_UPDATED_EXP_YIELDS >= GEN_8
@@ -5134,12 +5134,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_DARUMAKA
     [SPECIES_DARUMAKA] =
     {
-        .baseHP        = 73,
-        .baseAttack    = 97,
-        .baseDefense   = 40,
-        .baseSpeed     = 61,
-        .baseSpAttack  = 18,
-        .baseSpDefense = 40,
+        .baseHP        = 70,
+        .baseAttack    = 90,
+        .baseDefense   = 45,
+        .baseSpeed     = 50,
+        .baseSpAttack  = 15,
+        .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_FIRE),
         .catchRate = 120,
         .expYield = 66,
@@ -5206,12 +5206,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_DARMANITAN_STANDARD] =
     {
-        .baseHP        = 115,
-        .baseAttack    = 150,
-        .baseDefense   = 58,
-        .baseSpeed     = 103,
+        .baseHP        = 105,
+        .baseAttack    = 140,
+        .baseDefense   = 55,
+        .baseSpeed     = 95,
         .baseSpAttack  = 30,
-        .baseSpDefense = 58,
+        .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_FIRE),
         .catchRate = 60,
         .expYield = 257,
@@ -5350,12 +5350,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_GALARIAN_FORMS
     [SPECIES_DARUMAKA_GALAR] =
     {
-        .baseHP        = 73,
-        .baseAttack    = 97,
-        .baseDefense   = 40,
-        .baseSpeed     = 61,
-        .baseSpAttack  = 18,
-        .baseSpDefense = 40,
+        .baseHP        = 70,
+        .baseAttack    = 90,
+        .baseDefense   = 45,
+        .baseSpeed     = 50,
+        .baseSpAttack  = 15,
+        .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_ICE),
         .catchRate = 120,
         .expYield = 66,
@@ -5419,12 +5419,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_DARMANITAN_GALAR_STANDARD] =
     {
-        .baseHP        = 115,
-        .baseAttack    = 150,
-        .baseDefense   = 58,
-        .baseSpeed     = 103,
+        .baseHP        = 105,
+        .baseAttack    = 140,
+        .baseDefense   = 55,
+        .baseSpeed     = 95,
         .baseSpAttack  = 30,
-        .baseSpDefense = 58,
+        .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_ICE),
         .catchRate = 60,
         .expYield = 257,
@@ -5561,12 +5561,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_MARACTUS
     [SPECIES_MARACTUS] =
     {
-        .baseHP        = 84,
-        .baseAttack    = 78,
-        .baseDefense   = 74,
-        .baseSpeed     = 64,
-        .baseSpAttack  = 135,
-        .baseSpDefense = 74,
+        .baseHP        = 75,
+        .baseAttack    = 80,
+        .baseDefense   = 70,
+        .baseSpeed     = 65,
+        .baseSpAttack  = 110,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_GRASS),
         .catchRate = 255,
         .expYield = 183,
@@ -5636,12 +5636,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_DWEBBLE
     [SPECIES_DWEBBLE] =
     {
-        .baseHP        = 48,
-        .baseAttack    = 70,
-        .baseDefense   = 88,
-        .baseSpeed     = 39,
-        .baseSpAttack  = 40,
-        .baseSpDefense = 45,
+        .baseHP        = 50,
+        .baseAttack    = 65,
+        .baseDefense   = 85,
+        .baseSpeed     = 55,
+        .baseSpAttack  = 35,
+        .baseSpDefense = 35,
         .types = MON_TYPES(TYPE_BUG, TYPE_ROCK),
         .catchRate = 190,
         .expYield = 66,
@@ -5712,12 +5712,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_CRUSTLE] =
     {
-        .baseHP        = 74,
-        .baseAttack    = 112,
-        .baseDefense   = 137,
-        .baseSpeed     = 47,
-        .baseSpAttack  = 66,
-        .baseSpDefense = 79,
+        .baseHP        = 70,
+        .baseAttack    = 105,
+        .baseDefense   = 125,
+        .baseSpeed     = 45,
+        .baseSpAttack  = 65,
+        .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_BUG, TYPE_ROCK),
         .catchRate = 75,
         .expYield = 258,
@@ -5785,12 +5785,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_SCRAGGY
     [SPECIES_SCRAGGY] =
     {
-        .baseHP        = 47,
-        .baseAttack    = 68,
-        .baseDefense   = 79,
-        .baseSpeed     = 44,
-        .baseSpAttack  = 32,
-        .baseSpDefense = 78,
+        .baseHP        = 50,
+        .baseAttack    = 75,
+        .baseDefense   = 70,
+        .baseSpeed     = 48,
+        .baseSpAttack  = 35,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_DARK, TYPE_FIGHTING),
         .catchRate = 180,
         .expYield = 70,
@@ -5855,12 +5855,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_SCRAFTY] =
     {
-        .baseHP        = 68,
-        .baseAttack    = 95,
-        .baseDefense   = 125,
-        .baseSpeed     = 61,
+        .baseHP        = 65,
+        .baseAttack    = 90,
+        .baseDefense   = 115,
+        .baseSpeed     = 58,
         .baseSpAttack  = 45,
-        .baseSpDefense = 122,
+        .baseSpDefense = 115,
         .types = MON_TYPES(TYPE_DARK, TYPE_FIGHTING),
         .catchRate = 90,
         .expYield = 258,
@@ -5989,12 +5989,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_SIGILYPH
     [SPECIES_SIGILYPH] =
     {
-        .baseHP        = 74,
-        .baseAttack    = 46,
-        .baseDefense   = 84,
-        .baseSpeed     = 107,
-        .baseSpAttack  = 121,
-        .baseSpDefense = 84,
+        .baseHP        = 72,
+        .baseAttack    = 58,
+        .baseDefense   = 80,
+        .baseSpeed     = 97,
+        .baseSpAttack  = 103,
+        .baseSpDefense = 80,
         .types = MON_TYPES(TYPE_PSYCHIC, TYPE_FLYING),
         .catchRate = 45,
         .expYield = 186,
@@ -6067,12 +6067,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_YAMASK
     [SPECIES_YAMASK] =
     {
-        .baseHP        = 40,
-        .baseAttack    = 31,
-        .baseDefense   = 96,
-        .baseSpeed     = 24,
-        .baseSpAttack  = 64,
-        .baseSpDefense = 74,
+        .baseHP        = 38,
+        .baseAttack    = 30,
+        .baseDefense   = 85,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 55,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_GHOST),
         .catchRate = 190,
         .expYield = 66,
@@ -6141,12 +6141,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_COFAGRIGUS] =
     {
-        .baseHP        = 62,
+        .baseHP        = 58,
         .baseAttack    = 50,
-        .baseDefense   = 150,
-        .baseSpeed     = 31,
-        .baseSpAttack  = 103,
-        .baseSpDefense = 118,
+        .baseDefense   = 145,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 95,
+        .baseSpDefense = 105,
         .types = MON_TYPES(TYPE_GHOST, TYPE_STEEL),
         .catchRate = 90,
         .expYield = 257,
@@ -6210,12 +6210,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_GALARIAN_FORMS
     [SPECIES_YAMASK_GALAR] =
     {
-        .baseHP        = 40,
-        .baseAttack    = 64,
-        .baseDefense   = 96,
-        .baseSpeed     = 24,
-        .baseSpAttack  = 31,
-        .baseSpDefense = 74,
+        .baseHP        = 38,
+        .baseAttack    = 55,
+        .baseDefense   = 85,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 30,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_GROUND, TYPE_GHOST),
         .catchRate = 190,
         .expYield = 66,
@@ -6281,12 +6281,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_RUNERIGUS] =
     {
-        .baseHP        = 62,
-        .baseAttack    = 103,
-        .baseDefense   = 150,
-        .baseSpeed     = 31,
+        .baseHP        = 58,
+        .baseAttack    = 95,
+        .baseDefense   = 145,
+        .baseSpeed     = 30,
         .baseSpAttack  = 50,
-        .baseSpDefense = 118,
+        .baseSpDefense = 105,
         .types = MON_TYPES(TYPE_GROUND, TYPE_GHOST),
         .catchRate = 90,
         .expYield = 257,
@@ -6350,12 +6350,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_TIRTOUGA
     [SPECIES_TIRTOUGA] =
     {
-        .baseHP        = 53,
+        .baseHP        = 54,
         .baseAttack    = 78,
-        .baseDefense   = 100,
+        .baseDefense   = 103,
         .baseSpeed     = 22,
-        .baseSpAttack  = 56,
-        .baseSpDefense = 46,
+        .baseSpAttack  = 53,
+        .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_WATER, TYPE_ROCK),
         .catchRate = 45,
         .expYield = 71,
@@ -6422,12 +6422,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_CARRACOSTA] =
     {
-        .baseHP        = 77,
-        .baseAttack    = 113,
-        .baseDefense   = 143,
-        .baseSpeed     = 33,
-        .baseSpAttack  = 84,
-        .baseSpDefense = 68,
+        .baseHP        = 74,
+        .baseAttack    = 108,
+        .baseDefense   = 133,
+        .baseSpeed     = 32,
+        .baseSpAttack  = 83,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_WATER, TYPE_ROCK),
         .catchRate = 45,
         .expYield = 259,
@@ -6500,12 +6500,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_ARCHEN
     [SPECIES_ARCHEN] =
     {
-        .baseHP        = 54,
-        .baseAttack    = 104,
+        .baseHP        = 55,
+        .baseAttack    = 112,
         .baseDefense   = 45,
-        .baseSpeed     = 75,
-        .baseSpAttack  = 77,
-        .baseSpDefense = 46,
+        .baseSpeed     = 70,
+        .baseSpAttack  = 74,
+        .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_ROCK, TYPE_FLYING),
         .catchRate = 45,
         .expYield = 80,
@@ -6649,12 +6649,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_TRUBBISH
     [SPECIES_TRUBBISH] =
     {
-        .baseHP        = 54,
-        .baseAttack    = 66,
-        .baseDefense   = 60,
-        .baseSpeed     = 56,
-        .baseSpAttack  = 33,
-        .baseSpDefense = 60,
+        .baseHP        = 50,
+        .baseAttack    = 50,
+        .baseDefense   = 62,
+        .baseSpeed     = 65,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 62,
         .types = MON_TYPES(TYPE_POISON),
         .catchRate = 190,
         .expYield = 66,
@@ -6719,12 +6719,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_GARBODOR] =
     {
-        .baseHP        = 87,
-        .baseAttack    = 117,
-        .baseDefense   = 91,
-        .baseSpeed     = 80,
-        .baseSpAttack  = 46,
-        .baseSpDefense = 91,
+        .baseHP        = 80,
+        .baseAttack    = 95,
+        .baseDefense   = 82,
+        .baseSpeed     = 75,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 82,
         .types = MON_TYPES(TYPE_POISON),
         .catchRate = 60,
         .expYield = 256,
@@ -6855,12 +6855,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_ZORUA
     [SPECIES_ZORUA] =
     {
-        .baseHP        = 39,
-        .baseAttack    = 66,
-        .baseDefense   = 39,
-        .baseSpeed     = 68,
-        .baseSpAttack  = 82,
-        .baseSpDefense = 39,
+        .baseHP        = 40,
+        .baseAttack    = 65,
+        .baseDefense   = 40,
+        .baseSpeed     = 65,
+        .baseSpAttack  = 80,
+        .baseSpDefense = 40,
         .types = MON_TYPES(TYPE_DARK),
         .catchRate = 75,
         .expYield = 67,
@@ -6929,12 +6929,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_ZOROARK] =
     {
-        .baseHP        = 61,
+        .baseHP        = 60,
         .baseAttack    = 105,
-        .baseDefense   = 61,
-        .baseSpeed     = 107,
-        .baseSpAttack  = 126,
-        .baseSpDefense = 61,
+        .baseDefense   = 60,
+        .baseSpeed     = 105,
+        .baseSpAttack  = 120,
+        .baseSpDefense = 60,
         .types = MON_TYPES(TYPE_DARK),
         .catchRate = 45,
         .expYield = 260,
@@ -6946,7 +6946,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_ILLUSION, ABILITY_SHADOW_HEART, ABILITY_PHANTOM_SOUL },
+        .abilities = { ABILITY_ILLUSION, ABILITY_SHADOW_HEART, ABILITY_DREAD_AURA },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Zoroark"),
         .cryId = CRY_ZOROARK,
@@ -7002,12 +7002,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_HISUIAN_FORMS
     [SPECIES_ZORUA_HISUI] =
     {
-        .baseHP        = 36,
-        .baseAttack    = 63,
-        .baseDefense   = 39,
-        .baseSpeed     = 71,
+        .baseHP        = 35,
+        .baseAttack    = 60,
+        .baseDefense   = 40,
+        .baseSpeed     = 70,
         .baseSpAttack  = 85,
-        .baseSpDefense = 39,
+        .baseSpDefense = 40,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_GHOST),
         .catchRate = 75,
         .expYield = 67,
@@ -7071,12 +7071,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_ZOROARK_HISUI] =
     {
-        .baseHP        = 56,
+        .baseHP        = 55,
         .baseAttack    = 100,
-        .baseDefense   = 61,
-        .baseSpeed     = 112,
-        .baseSpAttack  = 131,
-        .baseSpDefense = 61,
+        .baseDefense   = 60,
+        .baseSpeed     = 110,
+        .baseSpAttack  = 125,
+        .baseSpDefense = 60,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_GHOST),
         .catchRate = 45,
         .expYield = 260,
@@ -7143,11 +7143,11 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
     [SPECIES_MINCCINO] =
     {
         .baseHP        = 55,
-        .baseAttack    = 62,
-        .baseDefense   = 42,
-        .baseSpeed     = 84,
-        .baseSpAttack  = 42,
-        .baseSpDefense = 42,
+        .baseAttack    = 50,
+        .baseDefense   = 40,
+        .baseSpeed     = 75,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 40,
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 255,
         .expYield = 65,
@@ -7213,13 +7213,13 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_CINCCINO] =
     {
-        .baseHP        = 82,
-        .baseAttack    = 104,
-        .baseDefense   = 65,
-        .baseSpeed     = 129,
-        .baseSpAttack  = 66,
-        .baseSpDefense = 65,
-        .types = MON_TYPES(TYPE_NORMAL, TYPE_FAIRY),
+        .baseHP        = 75,
+        .baseAttack    = 95,
+        .baseDefense   = 60,
+        .baseSpeed     = 115,
+        .baseSpAttack  = 65,
+        .baseSpDefense = 60,
+        .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 60,
         .expYield = 256,
         .evYield_Speed = 2,
@@ -7287,11 +7287,11 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
     [SPECIES_GOTHITA] =
     {
         .baseHP        = 45,
-        .baseAttack    = 27,
-        .baseDefense   = 59,
-        .baseSpeed     = 42,
-        .baseSpAttack  = 61,
-        .baseSpDefense = 76,
+        .baseAttack    = 30,
+        .baseDefense   = 50,
+        .baseSpeed     = 45,
+        .baseSpAttack  = 55,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_PSYCHIC),
         .catchRate = 200,
         .expYield = 62,
@@ -7362,12 +7362,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_GOTHORITA] =
     {
-        .baseHP        = 57,
-        .baseAttack    = 38,
-        .baseDefense   = 78,
-        .baseSpeed     = 53,
-        .baseSpAttack  = 79,
-        .baseSpDefense = 97,
+        .baseHP        = 60,
+        .baseAttack    = 45,
+        .baseDefense   = 70,
+        .baseSpeed     = 55,
+        .baseSpAttack  = 75,
+        .baseSpDefense = 85,
         .types = MON_TYPES(TYPE_PSYCHIC),
         .catchRate = 100,
         .expYield = 141,
@@ -7438,12 +7438,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_GOTHITELLE] =
     {
-        .baseHP        = 71,
-        .baseAttack    = 43,
-        .baseDefense   = 104,
+        .baseHP        = 70,
+        .baseAttack    = 55,
+        .baseDefense   = 95,
         .baseSpeed     = 65,
-        .baseSpAttack  = 104,
-        .baseSpDefense = 129,
+        .baseSpAttack  = 95,
+        .baseSpDefense = 110,
         .types = MON_TYPES(TYPE_PSYCHIC, TYPE_DARK),
         .catchRate = 50,
         .expYield = 258,
@@ -7514,12 +7514,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_SOLOSIS
     [SPECIES_SOLOSIS] =
     {
-        .baseHP        = 62,
-        .baseAttack    = 36,
-        .baseDefense   = 46,
-        .baseSpeed     = 19,
-        .baseSpAttack  = 94,
-        .baseSpDefense = 53,
+        .baseHP        = 45,
+        .baseAttack    = 30,
+        .baseDefense   = 40,
+        .baseSpeed     = 20,
+        .baseSpAttack  = 105,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_PSYCHIC),
         .catchRate = 200,
         .expYield = 62,
@@ -7588,12 +7588,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_DUOSION] =
     {
-        .baseHP        = 83,
-        .baseAttack    = 47,
-        .baseDefense   = 59,
-        .baseSpeed     = 27,
-        .baseSpAttack  = 118,
-        .baseSpDefense = 68,
+        .baseHP        = 65,
+        .baseAttack    = 40,
+        .baseDefense   = 50,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 125,
+        .baseSpDefense = 60,
         .types = MON_TYPES(TYPE_PSYCHIC),
         .catchRate = 100,
         .expYield = 141,
@@ -7660,12 +7660,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_REUNICLUS] =
     {
-        .baseHP        = 116,
-        .baseAttack    = 66,
-        .baseDefense   = 79,
-        .baseSpeed     = 31,
-        .baseSpAttack  = 135,
-        .baseSpDefense = 89,
+        .baseHP        = 110,
+        .baseAttack    = 65,
+        .baseDefense   = 75,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 125,
+        .baseSpDefense = 85,
         .types = MON_TYPES(TYPE_PSYCHIC),
         .catchRate = 50,
         .expYield = 258,
@@ -7734,12 +7734,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_DUCKLETT
     [SPECIES_DUCKLETT] =
     {
-        .baseHP        = 57,
-        .baseAttack    = 57,
-        .baseDefense   = 44,
-        .baseSpeed     = 72,
-        .baseSpAttack  = 53,
-        .baseSpDefense = 45,
+        .baseHP        = 62,
+        .baseAttack    = 44,
+        .baseDefense   = 50,
+        .baseSpeed     = 55,
+        .baseSpAttack  = 44,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_WATER, TYPE_FLYING),
         .catchRate = 190,
         .expYield = 66,
@@ -7810,12 +7810,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_SWANNA] =
     {
-        .baseHP        = 79,
-        .baseAttack    = 98,
-        .baseDefense   = 61,
-        .baseSpeed     = 122,
-        .baseSpAttack  = 90,
-        .baseSpDefense = 62,
+        .baseHP        = 75,
+        .baseAttack    = 87,
+        .baseDefense   = 63,
+        .baseSpeed     = 98,
+        .baseSpAttack  = 87,
+        .baseSpDefense = 63,
         .types = MON_TYPES(TYPE_WATER, TYPE_FLYING),
         .catchRate = 45,
         .expYield = 256,
@@ -7880,12 +7880,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_VANILLITE
     [SPECIES_VANILLITE] =
     {
-        .baseHP        = 39,
-        .baseAttack    = 51,
-        .baseDefense   = 51,
-        .baseSpeed     = 46,
-        .baseSpAttack  = 73,
-        .baseSpDefense = 61,
+        .baseHP        = 36,
+        .baseAttack    = 50,
+        .baseDefense   = 50,
+        .baseSpeed     = 44,
+        .baseSpAttack  = 65,
+        .baseSpDefense = 60,
         .types = MON_TYPES(TYPE_ICE),
         .catchRate = 255,
         .expYield = 64,
@@ -7956,12 +7956,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_VANILLISH] =
     {
-        .baseHP        = 52,
-        .baseAttack    = 66,
-        .baseDefense   = 67,
-        .baseSpeed     = 61,
-        .baseSpAttack  = 93,
-        .baseSpDefense = 78,
+        .baseHP        = 51,
+        .baseAttack    = 65,
+        .baseDefense   = 65,
+        .baseSpeed     = 59,
+        .baseSpAttack  = 80,
+        .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_ICE),
         .catchRate = 120,
         .expYield = 146,
@@ -8029,12 +8029,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_VANILLUXE] =
     {
-        .baseHP        = 66,
-        .baseAttack    = 85,
+        .baseHP        = 71,
+        .baseAttack    = 95,
         .baseDefense   = 85,
-        .baseSpeed     = 77,
-        .baseSpAttack  = 122,
-        .baseSpDefense = 100,
+        .baseSpeed     = 79,
+        .baseSpAttack  = 110,
+        .baseSpDefense = 95,
         .types = MON_TYPES(TYPE_ICE),
         .catchRate = 45,
         .expYield = 268,
@@ -8104,12 +8104,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_DEERLING
     [SPECIES_DEERLING_SPRING] =
     {
-        .baseHP        = 58,
-        .baseAttack    = 72,
-        .baseDefense   = 49,
-        .baseSpeed     = 72,
-        .baseSpAttack  = 35,
-        .baseSpDefense = 49,
+        .baseHP        = 60,
+        .baseAttack    = 60,
+        .baseDefense   = 50,
+        .baseSpeed     = 75,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_GRASS),
         .catchRate = 190,
         .expYield = 67,
@@ -8172,12 +8172,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_DEERLING_SUMMER] =
     {
-        .baseHP        = 58,
-        .baseAttack    = 72,
-        .baseDefense   = 49,
-        .baseSpeed     = 72,
-        .baseSpAttack  = 35,
-        .baseSpDefense = 49,
+        .baseHP        = 60,
+        .baseAttack    = 60,
+        .baseDefense   = 50,
+        .baseSpeed     = 75,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_GRASS),
         .catchRate = 190,
         .expYield = 67,
@@ -8240,12 +8240,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_DEERLING_AUTUMN] =
     {
-        .baseHP        = 58,
-        .baseAttack    = 72,
-        .baseDefense   = 49,
-        .baseSpeed     = 72,
-        .baseSpAttack  = 35,
-        .baseSpDefense = 49,
+        .baseHP        = 60,
+        .baseAttack    = 60,
+        .baseDefense   = 50,
+        .baseSpeed     = 75,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_GRASS),
         .catchRate = 190,
         .expYield = 67,
@@ -8308,12 +8308,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_DEERLING_WINTER] =
     {
-        .baseHP        = 58,
-        .baseAttack    = 72,
-        .baseDefense   = 49,
-        .baseSpeed     = 72,
-        .baseSpAttack  = 35,
-        .baseSpDefense = 49,
+        .baseHP        = 60,
+        .baseAttack    = 60,
+        .baseDefense   = 50,
+        .baseSpeed     = 75,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_GRASS),
         .catchRate = 190,
         .expYield = 67,
@@ -8376,12 +8376,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_SAWSBUCK_SPRING] =
     {
-        .baseHP        = 87,
-        .baseAttack    = 120,
-        .baseDefense   = 74,
-        .baseSpeed     = 108,
-        .baseSpAttack  = 49,
-        .baseSpDefense = 74,
+        .baseHP        = 80,
+        .baseAttack    = 100,
+        .baseDefense   = 70,
+        .baseSpeed     = 95,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_GRASS),
         .catchRate = 75,
         .expYield = 256,
@@ -8442,12 +8442,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_SAWSBUCK_SUMMER] =
     {
-        .baseHP        = 87,
-        .baseAttack    = 120,
-        .baseDefense   = 74,
-        .baseSpeed     = 108,
-        .baseSpAttack  = 49,
-        .baseSpDefense = 74,
+        .baseHP        = 80,
+        .baseAttack    = 100,
+        .baseDefense   = 70,
+        .baseSpeed     = 95,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_GRASS),
         .catchRate = 75,
         .expYield = 256,
@@ -8508,12 +8508,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_SAWSBUCK_AUTUMN] =
     {
-        .baseHP        = 87,
-        .baseAttack    = 120,
-        .baseDefense   = 74,
-        .baseSpeed     = 108,
-        .baseSpAttack  = 49,
-        .baseSpDefense = 74,
+        .baseHP        = 80,
+        .baseAttack    = 100,
+        .baseDefense   = 70,
+        .baseSpeed     = 95,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_GRASS),
         .catchRate = 75,
         .expYield = 256,
@@ -8574,12 +8574,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_SAWSBUCK_WINTER] =
     {
-        .baseHP        = 87,
-        .baseAttack    = 120,
-        .baseDefense   = 74,
-        .baseSpeed     = 108,
-        .baseSpAttack  = 49,
-        .baseSpDefense = 74,
+        .baseHP        = 80,
+        .baseAttack    = 100,
+        .baseDefense   = 70,
+        .baseSpeed     = 95,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_GRASS),
         .catchRate = 75,
         .expYield = 256,
@@ -8643,12 +8643,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_EMOLGA
     [SPECIES_EMOLGA] =
     {
-        .baseHP        = 61,
-        .baseAttack    = 92,
-        .baseDefense   = 69,
-        .baseSpeed     = 143,
-        .baseSpAttack  = 67,
-        .baseSpDefense = 69,
+        .baseHP        = 70,
+        .baseAttack    = 80,
+        .baseDefense   = 65,
+        .baseSpeed     = 110,
+        .baseSpAttack  = 85,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_FLYING),
         .catchRate = 200,
         .expYield = 180,
@@ -8717,12 +8717,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_KARRABLAST
     [SPECIES_KARRABLAST] =
     {
-        .baseHP        = 49,
-        .baseAttack    = 90,
-        .baseDefense   = 62,
-        .baseSpeed     = 30,
-        .baseSpAttack  = 39,
-        .baseSpDefense = 62,
+        .baseHP        = 50,
+        .baseAttack    = 75,
+        .baseDefense   = 45,
+        .baseSpeed     = 60,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_BUG),
         .catchRate = 200,
         .expYield = 66,
@@ -8787,12 +8787,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_ESCAVALIER] =
     {
-        .baseHP        = 73,
-        .baseAttack    = 145,
-        .baseDefense   = 110,
+        .baseHP        = 70,
+        .baseAttack    = 135,
+        .baseDefense   = 105,
         .baseSpeed     = 20,
         .baseSpAttack  = 60,
-        .baseSpDefense = 110,
+        .baseSpDefense = 105,
         .types = MON_TYPES(TYPE_BUG, TYPE_STEEL),
         .catchRate = 75,
         .expYield = 259,
@@ -8858,12 +8858,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_FOONGUS
     [SPECIES_FOONGUS] =
     {
-        .baseHP        = 84,
-        .baseAttack    = 60,
-        .baseDefense   = 49,
-        .baseSpeed     = 19,
-        .baseSpAttack  = 56,
-        .baseSpDefense = 58,
+        .baseHP        = 69,
+        .baseAttack    = 55,
+        .baseDefense   = 45,
+        .baseSpeed     = 15,
+        .baseSpAttack  = 55,
+        .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_GRASS, TYPE_POISON),
         .catchRate = 190,
         .expYield = 65,
@@ -8931,12 +8931,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_AMOONGUSS] =
     {
-        .baseHP        = 132,
-        .baseAttack    = 94,
-        .baseDefense   = 77,
-        .baseSpeed     = 32,
-        .baseSpAttack  = 87,
-        .baseSpDefense = 88,
+        .baseHP        = 120,
+        .baseAttack    = 85,
+        .baseDefense   = 80,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 85,
+        .baseSpDefense = 90,
         .types = MON_TYPES(TYPE_GRASS, TYPE_POISON),
         .catchRate = 75,
         .expYield = 255,
@@ -9006,12 +9006,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_FRILLISH
     [SPECIES_FRILLISH] =
     {
-        .baseHP        = 68,
-        .baseAttack    = 34,
-        .baseDefense   = 49,
+        .baseHP        = 55,
+        .baseAttack    = 40,
+        .baseDefense   = 50,
         .baseSpeed     = 40,
-        .baseSpAttack  = 62,
-        .baseSpDefense = 82,
+        .baseSpAttack  = 65,
+        .baseSpDefense = 85,
         .types = MON_TYPES(TYPE_WATER, TYPE_GHOST),
         .catchRate = 190,
         .expYield = 67,
@@ -9097,12 +9097,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_JELLICENT] =
     {
-        .baseHP        = 114,
-        .baseAttack    = 49,
-        .baseDefense   = 74,
-        .baseSpeed     = 61,
-        .baseSpAttack  = 93,
-        .baseSpDefense = 123,
+        .baseHP        = 100,
+        .baseAttack    = 60,
+        .baseDefense   = 70,
+        .baseSpeed     = 60,
+        .baseSpAttack  = 85,
+        .baseSpDefense = 105,
         .types = MON_TYPES(TYPE_WATER, TYPE_GHOST),
         .catchRate = 60,
         .expYield = 257,
@@ -9190,11 +9190,11 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
     [SPECIES_ALOMOMOLA] =
     {
         .baseHP        = 165,
-        .baseAttack    = 86,
-        .baseDefense   = 95,
-        .baseSpeed     = 74,
-        .baseSpAttack  = 41,
-        .baseSpDefense = 50,
+        .baseAttack    = 75,
+        .baseDefense   = 80,
+        .baseSpeed     = 65,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_WATER),
         .catchRate = 75,
         .expYield = 184,
@@ -9261,12 +9261,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_JOLTIK
     [SPECIES_JOLTIK] =
     {
-        .baseHP        = 49,
-        .baseAttack    = 44,
-        .baseDefense   = 44,
-        .baseSpeed     = 80,
-        .baseSpAttack  = 67,
-        .baseSpDefense = 44,
+        .baseHP        = 50,
+        .baseAttack    = 47,
+        .baseDefense   = 50,
+        .baseSpeed     = 65,
+        .baseSpAttack  = 57,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_BUG, TYPE_ELECTRIC),
         .catchRate = 190,
         .expYield = 66,
@@ -9334,12 +9334,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_GALVANTULA] =
     {
-        .baseHP        = 75,
-        .baseAttack    = 67,
-        .baseDefense   = 63,
-        .baseSpeed     = 132,
-        .baseSpAttack  = 112,
-        .baseSpDefense = 63,
+        .baseHP        = 70,
+        .baseAttack    = 77,
+        .baseDefense   = 60,
+        .baseSpeed     = 108,
+        .baseSpAttack  = 97,
+        .baseSpDefense = 60,
         .types = MON_TYPES(TYPE_BUG, TYPE_ELECTRIC),
         .catchRate = 75,
         .expYield = 256,
@@ -9410,12 +9410,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_FERROSEED
     [SPECIES_FERROSEED] =
     {
-        .baseHP        = 48,
-        .baseAttack    = 59,
-        .baseDefense   = 95,
-        .baseSpeed     = 15,
-        .baseSpAttack  = 30,
-        .baseSpDefense = 83,
+        .baseHP        = 44,
+        .baseAttack    = 50,
+        .baseDefense   = 91,
+        .baseSpeed     = 10,
+        .baseSpAttack  = 24,
+        .baseSpDefense = 86,
         .types = MON_TYPES(TYPE_GRASS, TYPE_STEEL),
         .catchRate = 255,
         .expYield = 66,
@@ -9482,12 +9482,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_FERROTHORN] =
     {
-        .baseHP        = 78,
-        .baseAttack    = 99,
-        .baseDefense   = 142,
+        .baseHP        = 74,
+        .baseAttack    = 94,
+        .baseDefense   = 131,
         .baseSpeed     = 20,
         .baseSpAttack  = 54,
-        .baseSpDefense = 123,
+        .baseSpDefense = 116,
         .types = MON_TYPES(TYPE_GRASS, TYPE_STEEL),
         .catchRate = 90,
         .expYield = 258,
@@ -9559,12 +9559,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_KLINK
     [SPECIES_KLINK] =
     {
-        .baseHP        = 36,
-        .baseAttack    = 61,
-        .baseDefense   = 77,
-        .baseSpeed     = 47,
-        .baseSpAttack  = 38,
-        .baseSpDefense = 55,
+        .baseHP        = 40,
+        .baseAttack    = 55,
+        .baseDefense   = 70,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 45,
+        .baseSpDefense = 60,
         .types = MON_TYPES(TYPE_STEEL),
         .catchRate = 130,
         .expYield = 63,
@@ -9632,12 +9632,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_KLANG] =
     {
-        .baseHP        = 51,
-        .baseAttack    = 85,
-        .baseDefense   = 103,
-        .baseSpeed     = 68,
-        .baseSpAttack  = 56,
-        .baseSpDefense = 77,
+        .baseHP        = 60,
+        .baseAttack    = 80,
+        .baseDefense   = 95,
+        .baseSpeed     = 50,
+        .baseSpAttack  = 70,
+        .baseSpDefense = 85,
         .types = MON_TYPES(TYPE_STEEL),
         .catchRate = 60,
         .expYield = 154,
@@ -9705,12 +9705,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_KLINKLANG] =
     {
-        .baseHP        = 56,
-        .baseAttack    = 104,
-        .baseDefense   = 128,
-        .baseSpeed     = 92,
-        .baseSpAttack  = 58,
-        .baseSpDefense = 86,
+        .baseHP        = 60,
+        .baseAttack    = 100,
+        .baseDefense   = 115,
+        .baseSpeed     = 90,
+        .baseSpAttack  = 70,
+        .baseSpDefense = 85,
         .types = MON_TYPES(TYPE_STEEL),
         .catchRate = 30,
         .expYield = 262,
@@ -9779,12 +9779,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_TYNAMO
     [SPECIES_TYNAMO] =
     {
-        .baseHP        = 48,
-        .baseAttack    = 73,
-        .baseDefense   = 48,
-        .baseSpeed     = 43,
-        .baseSpAttack  = 53,
-        .baseSpDefense = 48,
+        .baseHP        = 35,
+        .baseAttack    = 55,
+        .baseDefense   = 40,
+        .baseSpeed     = 60,
+        .baseSpAttack  = 45,
+        .baseSpDefense = 40,
         .types = MON_TYPES(TYPE_ELECTRIC),
         .catchRate = 190,
         .expYield = 63,
@@ -9864,12 +9864,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_EELEKTRIK] =
     {
-        .baseHP        = 67,
-        .baseAttack    = 97,
-        .baseDefense   = 66,
-        .baseSpeed     = 37,
-        .baseSpAttack  = 74,
-        .baseSpDefense = 66,
+        .baseHP        = 65,
+        .baseAttack    = 85,
+        .baseDefense   = 70,
+        .baseSpeed     = 40,
+        .baseSpAttack  = 75,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_ELECTRIC),
         .catchRate = 60,
         .expYield = 142,
@@ -9937,13 +9937,13 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_EELEKTROSS] =
     {
-        .baseHP        = 88,
-        .baseAttack    = 130,
-        .baseDefense   = 82,
-        .baseSpeed     = 45,
-        .baseSpAttack  = 95,
-        .baseSpDefense = 82,
-        .types = MON_TYPES(TYPE_ELECTRIC, TYPE_WATER),
+        .baseHP        = 85,
+        .baseAttack    = 115,
+        .baseDefense   = 80,
+        .baseSpeed     = 50,
+        .baseSpAttack  = 105,
+        .baseSpDefense = 80,
+        .types = MON_TYPES(TYPE_ELECTRIC),
         .catchRate = 30,
         .expYield = 261,
         .evYield_Attack = 3,
@@ -10074,12 +10074,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_ELGYEM
     [SPECIES_ELGYEM] =
     {
-        .baseHP        = 53,
-        .baseAttack    = 51,
-        .baseDefense   = 53,
-        .baseSpeed     = 28,
-        .baseSpAttack  = 88,
-        .baseSpDefense = 62,
+        .baseHP        = 55,
+        .baseAttack    = 55,
+        .baseDefense   = 55,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 85,
+        .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_PSYCHIC),
         .catchRate = 255,
         .expYield = 67,
@@ -10150,12 +10150,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_BEHEEYEM] =
     {
-        .baseHP        = 79,
-        .baseAttack    = 76,
-        .baseDefense   = 79,
-        .baseSpeed     = 42,
-        .baseSpAttack  = 138,
-        .baseSpDefense = 101,
+        .baseHP        = 75,
+        .baseAttack    = 75,
+        .baseDefense   = 75,
+        .baseSpeed     = 40,
+        .baseSpAttack  = 125,
+        .baseSpDefense = 95,
         .types = MON_TYPES(TYPE_PSYCHIC),
         .catchRate = 90,
         .expYield = 258,
@@ -10220,12 +10220,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_LITWICK
     [SPECIES_LITWICK] =
     {
-        .baseHP        = 43,
-        .baseAttack    = 32,
-        .baseDefense   = 57,
-        .baseSpeed     = 39,
-        .baseSpAttack  = 86,
-        .baseSpDefense = 57,
+        .baseHP        = 50,
+        .baseAttack    = 30,
+        .baseDefense   = 55,
+        .baseSpeed     = 20,
+        .baseSpAttack  = 65,
+        .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_GHOST, TYPE_FIRE),
         .catchRate = 190,
         .expYield = 63,
@@ -10297,12 +10297,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_LAMPENT] =
     {
-        .baseHP        = 54,
-        .baseAttack    = 41,
-        .baseDefense   = 69,
-        .baseSpeed     = 62,
-        .baseSpAttack  = 114,
-        .baseSpDefense = 69,
+        .baseHP        = 60,
+        .baseAttack    = 40,
+        .baseDefense   = 60,
+        .baseSpeed     = 55,
+        .baseSpAttack  = 95,
+        .baseSpDefense = 60,
         .types = MON_TYPES(TYPE_GHOST, TYPE_FIRE),
         .catchRate = 90,
         .expYield = 143,
@@ -10377,7 +10377,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .baseAttack    = 55,
         .baseDefense   = 90,
         .baseSpeed     = 80,
-        .baseSpAttack  = 149,
+        .baseSpAttack  = 145,
         .baseSpDefense = 90,
         .types = MON_TYPES(TYPE_GHOST, TYPE_FIRE),
         .catchRate = 45,
@@ -10513,11 +10513,11 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
     [SPECIES_AXEW] =
     {
         .baseHP        = 46,
-        .baseAttack    = 89,
-        .baseDefense   = 56,
-        .baseSpeed     = 58,
-        .baseSpAttack  = 34,
-        .baseSpDefense = 41,
+        .baseAttack    = 87,
+        .baseDefense   = 60,
+        .baseSpeed     = 57,
+        .baseSpAttack  = 30,
+        .baseSpDefense = 40,
         .types = MON_TYPES(TYPE_DRAGON),
         .catchRate = 75,
         .expYield = 65,
@@ -10582,12 +10582,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_FRAXURE] =
     {
-        .baseHP        = 62,
-        .baseAttack    = 119,
+        .baseHP        = 66,
+        .baseAttack    = 117,
         .baseDefense   = 70,
-        .baseSpeed     = 73,
-        .baseSpAttack  = 44,
-        .baseSpDefense = 53,
+        .baseSpeed     = 67,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_DRAGON),
         .catchRate = 60,
         .expYield = 147,
@@ -10723,12 +10723,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_CUBCHOO
     [SPECIES_CUBCHOO] =
     {
-        .baseHP        = 62,
-        .baseAttack    = 86,
-        .baseDefense   = 49,
-        .baseSpeed     = 36,
-        .baseSpAttack  = 51,
-        .baseSpDefense = 49,
+        .baseHP        = 55,
+        .baseAttack    = 70,
+        .baseDefense   = 40,
+        .baseSpeed     = 40,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 40,
         .types = MON_TYPES(TYPE_ICE),
         .catchRate = 120,
         .expYield = 67,
@@ -10798,12 +10798,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_BEARTIC] =
     {
-        .baseHP        = 98,
-        .baseAttack    = 137,
-        .baseDefense   = 82,
-        .baseSpeed     = 51,
+        .baseHP        = 95,
+        .baseAttack    = 130,
+        .baseDefense   = 80,
+        .baseSpeed     = 50,
         .baseSpAttack  = 70,
-        .baseSpDefense = 82,
+        .baseSpDefense = 80,
         .types = MON_TYPES(TYPE_ICE, TYPE_FIGHTING),
         .catchRate = 60,
         .expYield = 260,
@@ -10874,12 +10874,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_CRYOGONAL
     [SPECIES_CRYOGONAL] =
     {
-        .baseHP        = 81,
+        .baseHP        = 80,
         .baseAttack    = 50,
         .baseDefense   = 50,
-        .baseSpeed     = 106,
-        .baseSpAttack  = 96,
-        .baseSpDefense = 139,
+        .baseSpeed     = 105,
+        .baseSpAttack  = 95,
+        .baseSpDefense = 135,
         .types = MON_TYPES(TYPE_ICE),
         .catchRate = 25,
         .expYield = 188,
@@ -10947,12 +10947,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_SHELMET
     [SPECIES_SHELMET] =
     {
-        .baseHP        = 54,
-        .baseAttack    = 44,
-        .baseDefense   = 51,
-        .baseSpeed     = 72,
-        .baseSpAttack  = 60,
-        .baseSpDefense = 51,
+        .baseHP        = 50,
+        .baseAttack    = 40,
+        .baseDefense   = 85,
+        .baseSpeed     = 25,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_BUG),
         .catchRate = 200,
         .expYield = 66,
@@ -11020,12 +11020,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_ACCELGOR] =
     {
-        .baseHP        = 84,
+        .baseHP        = 80,
         .baseAttack    = 70,
-        .baseDefense   = 41,
-        .baseSpeed     = 150,
-        .baseSpAttack  = 110,
-        .baseSpDefense = 63,
+        .baseDefense   = 40,
+        .baseSpeed     = 145,
+        .baseSpAttack  = 100,
+        .baseSpDefense = 60,
         .types = MON_TYPES(TYPE_BUG),
         .catchRate = 75,
         .expYield = 259,
@@ -11090,12 +11090,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_STUNFISK
     [SPECIES_STUNFISK] =
     {
-        .baseHP        = 123,
-        .baseAttack    = 67,
-        .baseDefense   = 92,
-        .baseSpeed     = 34,
-        .baseSpAttack  = 88,
-        .baseSpDefense = 108,
+        .baseHP        = 109,
+        .baseAttack    = 66,
+        .baseDefense   = 84,
+        .baseSpeed     = 32,
+        .baseSpAttack  = 81,
+        .baseSpDefense = 99,
         .types = MON_TYPES(TYPE_GROUND, TYPE_ELECTRIC),
         .catchRate = 75,
         .expYield = 184,
@@ -11160,12 +11160,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_GALARIAN_FORMS
     [SPECIES_STUNFISK_GALAR] =
     {
-        .baseHP        = 123,
-        .baseAttack    = 88,
-        .baseDefense   = 108,
-        .baseSpeed     = 34,
-        .baseSpAttack  = 67,
-        .baseSpDefense = 92,
+        .baseHP        = 109,
+        .baseAttack    = 81,
+        .baseDefense   = 99,
+        .baseSpeed     = 32,
+        .baseSpAttack  = 66,
+        .baseSpDefense = 84,
         .types = MON_TYPES(TYPE_GROUND, TYPE_STEEL),
         .catchRate = 75,
         .expYield = 184,
@@ -11233,11 +11233,11 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
     [SPECIES_MIENFOO] =
     {
         .baseHP        = 45,
-        .baseAttack    = 87,
-        .baseDefense   = 44,
-        .baseSpeed     = 69,
-        .baseSpAttack  = 61,
-        .baseSpDefense = 44,
+        .baseAttack    = 85,
+        .baseDefense   = 50,
+        .baseSpeed     = 65,
+        .baseSpAttack  = 55,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_FIGHTING),
         .catchRate = 180,
         .expYield = 70,
@@ -11302,12 +11302,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_MIENSHAO] =
     {
-        .baseHP        = 66,
-        .baseAttack    = 131,
-        .baseDefense   = 61,
-        .baseSpeed     = 107,
+        .baseHP        = 65,
+        .baseAttack    = 125,
+        .baseDefense   = 60,
+        .baseSpeed     = 105,
         .baseSpAttack  = 95,
-        .baseSpDefense = 61,
+        .baseSpDefense = 60,
         .types = MON_TYPES(TYPE_FIGHTING),
         .catchRate = 45,
         .expYield = 260,
@@ -11377,12 +11377,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_DRUDDIGON
     [SPECIES_DRUDDIGON] =
     {
-        .baseHP        = 82,
-        .baseAttack    = 130,
-        .baseDefense   = 96,
-        .baseSpeed     = 50,
-        .baseSpAttack  = 61,
-        .baseSpDefense = 96,
+        .baseHP        = 77,
+        .baseAttack    = 120,
+        .baseDefense   = 90,
+        .baseSpeed     = 48,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 90,
         .types = MON_TYPES(TYPE_DRAGON, TYPE_FIRE),
         .catchRate = 45,
         .expYield = 185,
@@ -11452,12 +11452,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_GOLETT
     [SPECIES_GOLETT] =
     {
-        .baseHP        = 62,
-        .baseAttack    = 87,
-        .baseDefense   = 54,
-        .baseSpeed     = 37,
+        .baseHP        = 59,
+        .baseAttack    = 74,
+        .baseDefense   = 50,
+        .baseSpeed     = 35,
         .baseSpAttack  = 35,
-        .baseSpDefense = 54,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_GROUND, TYPE_GHOST),
         .catchRate = 190,
         .expYield = 66,
@@ -11522,12 +11522,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_GOLURK] =
     {
-        .baseHP        = 95,
-        .baseAttack    = 136,
-        .baseDefense   = 85,
-        .baseSpeed     = 58,
+        .baseHP        = 89,
+        .baseAttack    = 124,
+        .baseDefense   = 80,
+        .baseSpeed     = 55,
         .baseSpAttack  = 55,
-        .baseSpDefense = 85,
+        .baseSpDefense = 80,
         .types = MON_TYPES(TYPE_GROUND, TYPE_GHOST),
         .catchRate = 90,
         .expYield = 257,
@@ -11654,12 +11654,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_PAWNIARD
     [SPECIES_PAWNIARD] =
     {
-        .baseHP        = 56,
-        .baseAttack    = 84,
-        .baseDefense   = 73,
-        .baseSpeed     = 41,
-        .baseSpAttack  = 38,
-        .baseSpDefense = 48,
+        .baseHP        = 45,
+        .baseAttack    = 85,
+        .baseDefense   = 70,
+        .baseSpeed     = 60,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 40,
         .types = MON_TYPES(TYPE_DARK, TYPE_STEEL),
         .catchRate = 120,
         .expYield = 68,
@@ -11730,12 +11730,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_BISHARP] =
     {
-        .baseHP        = 81,
-        .baseAttack    = 122,
-        .baseDefense   = 104,
-        .baseSpeed     = 53,
-        .baseSpAttack  = 56,
-        .baseSpDefense = 74,
+        .baseHP        = 65,
+        .baseAttack    = 125,
+        .baseDefense   = 100,
+        .baseSpeed     = 70,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_DARK, TYPE_STEEL),
         .catchRate = 45,
         .expYield = 172,
@@ -11869,12 +11869,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_BOUFFALANT
     [SPECIES_BOUFFALANT] =
     {
-        .baseHP        = 100,
-        .baseAttack    = 119,
-        .baseDefense   = 100,
-        .baseSpeed     = 57,
+        .baseHP        = 95,
+        .baseAttack    = 110,
+        .baseDefense   = 95,
+        .baseSpeed     = 55,
         .baseSpAttack  = 40,
-        .baseSpDefense = 100,
+        .baseSpDefense = 95,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_FIGHTING),
         .catchRate = 45,
         .expYield = 186,
@@ -11941,11 +11941,11 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_RUFFLET
     [SPECIES_RUFFLET] =
     {
-        .baseHP        = 71,
-        .baseAttack    = 90,
+        .baseHP        = 70,
+        .baseAttack    = 83,
         .baseDefense   = 50,
-        .baseSpeed     = 56,
-        .baseSpAttack  = 33,
+        .baseSpeed     = 60,
+        .baseSpAttack  = 37,
         .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_FLYING),
         .catchRate = 190,
@@ -12018,11 +12018,11 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_BRAVIARY] =
     {
-        .baseHP        = 106,
-        .baseAttack    = 141,
+        .baseHP        = 100,
+        .baseAttack    = 123,
         .baseDefense   = 75,
         .baseSpeed     = 80,
-        .baseSpAttack  = 44,
+        .baseSpAttack  = 57,
         .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_FLYING),
         .catchRate = 60,
@@ -12090,12 +12090,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_HISUIAN_FORMS
     [SPECIES_BRAVIARY_HISUI] =
     {
-        .baseHP        = 121,
-        .baseAttack    = 71,
-        .baseDefense   = 69,
-        .baseSpeed     = 64,
-        .baseSpAttack  = 127,
-        .baseSpDefense = 69,
+        .baseHP        = 110,
+        .baseAttack    = 83,
+        .baseDefense   = 70,
+        .baseSpeed     = 65,
+        .baseSpAttack  = 112,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_PSYCHIC, TYPE_FLYING),
         .catchRate = 60,
         .expYield = 260,
@@ -12160,12 +12160,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_VULLABY
     [SPECIES_VULLABY] =
     {
-        .baseHP        = 81,
-        .baseAttack    = 48,
-        .baseDefense   = 78,
-        .baseSpeed     = 58,
-        .baseSpAttack  = 36,
-        .baseSpDefense = 69,
+        .baseHP        = 70,
+        .baseAttack    = 55,
+        .baseDefense   = 75,
+        .baseSpeed     = 60,
+        .baseSpAttack  = 45,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_DARK, TYPE_FLYING),
         .catchRate = 190,
         .expYield = 74,
@@ -12232,12 +12232,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_MANDIBUZZ] =
     {
-        .baseHP        = 123,
-        .baseAttack    = 63,
-        .baseDefense   = 112,
+        .baseHP        = 110,
+        .baseAttack    = 65,
+        .baseDefense   = 105,
         .baseSpeed     = 80,
-        .baseSpAttack  = 43,
-        .baseSpDefense = 100,
+        .baseSpAttack  = 55,
+        .baseSpDefense = 95,
         .types = MON_TYPES(TYPE_DARK, TYPE_FLYING),
         .catchRate = 60,
         .expYield = 260,
@@ -12303,12 +12303,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_HEATMOR
     [SPECIES_HEATMOR] =
     {
-        .baseHP        = 94,
-        .baseAttack    = 89,
-        .baseDefense   = 69,
-        .baseSpeed     = 68,
-        .baseSpAttack  = 126,
-        .baseSpDefense = 69,
+        .baseHP        = 85,
+        .baseAttack    = 97,
+        .baseDefense   = 66,
+        .baseSpeed     = 65,
+        .baseSpAttack  = 105,
+        .baseSpDefense = 66,
         .types = MON_TYPES(TYPE_FIRE, TYPE_BUG),
         .catchRate = 90,
         .expYield = 185,
@@ -12374,12 +12374,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_DURANT
     [SPECIES_DURANT] =
     {
-        .baseHP        = 61,
-        .baseAttack    = 117,
-        .baseDefense   = 122,
-        .baseSpeed     = 117,
+        .baseHP        = 58,
+        .baseAttack    = 109,
+        .baseDefense   = 112,
+        .baseSpeed     = 109,
         .baseSpAttack  = 48,
-        .baseSpDefense = 50,
+        .baseSpDefense = 48,
         .types = MON_TYPES(TYPE_BUG, TYPE_STEEL),
         .catchRate = 90,
         .expYield = 185,
@@ -12460,12 +12460,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_DEINO
     [SPECIES_DEINO] =
     {
-        .baseHP        = 58,
+        .baseHP        = 52,
         .baseAttack    = 65,
-        .baseDefense   = 56,
-        .baseSpeed     = 54,
-        .baseSpAttack  = 71,
-        .baseSpDefense = 56,
+        .baseDefense   = 50,
+        .baseSpeed     = 38,
+        .baseSpAttack  = 45,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_DARK, TYPE_DRAGON),
         .catchRate = 45,
         .expYield = 72,
@@ -12531,12 +12531,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_ZWEILOUS] =
     {
-        .baseHP        = 75,
-        .baseAttack    = 82,
-        .baseDefense   = 72,
-        .baseSpeed     = 73,
-        .baseSpAttack  = 94,
-        .baseSpDefense = 72,
+        .baseHP        = 72,
+        .baseAttack    = 85,
+        .baseDefense   = 70,
+        .baseSpeed     = 58,
+        .baseSpAttack  = 65,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_DARK, TYPE_DRAGON),
         .catchRate = 45,
         .expYield = 164,
@@ -12600,12 +12600,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_HYDREIGON] =
     {
-        .baseHP        = 91,
-        .baseAttack    = 93,
-        .baseDefense   = 88,
-        .baseSpeed     = 99,
-        .baseSpAttack  = 141,
-        .baseSpDefense = 88,
+        .baseHP        = 92,
+        .baseAttack    = 105,
+        .baseDefense   = 90,
+        .baseSpeed     = 98,
+        .baseSpAttack  = 125,
+        .baseSpDefense = 90,
         .types = MON_TYPES(TYPE_DARK, TYPE_DRAGON),
         .catchRate = 45,
         .expYield = 300,
@@ -12617,7 +12617,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .friendship = 35,
         .growthRate = GROWTH_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_DRAGON),
-        .abilities = { ABILITY_LEVITATE, ABILITY_DESPERATION, ABILITY_SKY_SOUL },
+        .abilities = { ABILITY_LEVITATE, ABILITY_DESPERATION, ABILITY_SHADOW_HEART },
         .bodyColor = BODY_COLOR_BLUE,
         .speciesName = _("Hydreigon"),
         .cryId = CRY_HYDREIGON,
@@ -12678,11 +12678,11 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
     [SPECIES_LARVESTA] =
     {
         .baseHP        = 55,
-        .baseAttack    = 55,
-        .baseDefense   = 47,
-        .baseSpeed     = 64,
-        .baseSpAttack  = 75,
-        .baseSpDefense = 64,
+        .baseAttack    = 85,
+        .baseDefense   = 55,
+        .baseSpeed     = 60,
+        .baseSpAttack  = 50,
+        .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_BUG, TYPE_FIRE),
         .catchRate = 45,
         .expYield = 72,
@@ -12773,7 +12773,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
-        .abilities = { ABILITY_FLAME_BODY, ABILITY_DANCE_FEVER, ABILITY_SKY_SOUL },
+        .abilities = { ABILITY_FLAME_BODY, ABILITY_DANCE_FEVER, ABILITY_SWARM },
         .bodyColor = BODY_COLOR_WHITE,
         .speciesName = _("Volcarona"),
         .cryId = CRY_VOLCARONA,
