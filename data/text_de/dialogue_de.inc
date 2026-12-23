@@ -19307,7 +19307,7 @@ PetalburgCity_PokemonCenter_1F_Text_ManyTypesOfPokemon_DE:
 	.string "schwer sein.$"
 
 PetalburgCity_PokemonCenter_1F_Text_MudkipIsWaterType_DE:
-	.string "Dein HYDROPI zum Beispiel ist vom Typ\n"
+	.string "Dein STACHLING zum Beispiel ist vom Typ\n"
 	.string "WASSER.\p"
 	.string "Es ist stark gegen FEUER.\p"
 	.string "Aber gegen PFLANZEN- und\n"
@@ -19325,14 +19325,14 @@ PetalburgCity_PokemonCenter_1F_Text_PCStorageSystem_DE:
 	.string "Wissenschaftsgenie sein!$"
 
 PetalburgCity_PokemonCenter_1F_Text_TorchicIsFireType_DE:
-	.string "Dein FLEMMLI zum Beispiel ist vom Typ\n"
+	.string "Dein GLUTLING zum Beispiel ist vom Typ\n"
 	.string "FEUER.\p"
 	.string "Es ist stark gegen PFLANZE und KÄFER.\p"
 	.string "Aber gegen WASSER-POKéMON ist es\n"
 	.string "schwach.$"
 
 PetalburgCity_PokemonCenter_1F_Text_TreeckoIsGrassType_DE:
-	.string "Dein GECKARBOR zum Beispiel ist vom Typ\n"
+	.string "Dein LOTINI zum Beispiel ist vom Typ\n"
 	.string "PFLANZE.\p"
 	.string "Es ist stark gegen WASSER und BODEN.\p"
 	.string "Aber gegen FEUER-POKéMON ist es\n"
