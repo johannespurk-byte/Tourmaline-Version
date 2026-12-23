@@ -160,3 +160,23 @@ for d, c in {'down': 0, 'left': 1, 'up': 2, 'right': 3}.items():
         cell = remove_bg(src.crop((cx - 16, 30 * n, cx + 16, 30 * n + 30)), white)
         frames[(d, n)] = (cell, 21)
 save(sheet(frames), OW_OUT + 'shelly.png')
+
+# ------------------------------------------------------------ Diantha (RPG Maker sheet, 64x64 cells, rows down/left/right/up)
+src = Image.open(SRC + 'diantha.png').convert('RGBA')
+frames = {}
+for d, r in {'down': 0, 'left': 1, 'up': 3}.items():
+    for n, c in ((0, 0), (1, 1), (2, 3)):
+        cell = scale(src.crop((64 * c + 5, 64 * r + 4, 64 * c + 59, 64 * r + 60)), (31, 32))
+        frames[(d, n)] = (cell, 31)
+save(sheet(frames), OW_OUT + 'diantha.png')
+
+# ------------------------------------------------------------ Leon (3x4 sheet, 22x34 cells on a green grid, rows up/down/left/right)
+src = Image.open(SRC + 'leon.png').convert('RGBA')
+GREEN = (88, 144, 88)
+frames = {}
+for d, r in {'up': 0, 'down': 1, 'left': 2}.items():
+    for n in range(3):
+        cell = src.crop((1 + 23 * n, 3 + 35 * r, 23 + 23 * n, 35 + 35 * r))
+        cell = remove_bg(cell, lambda p: p == GREEN, [(x, y) for x in range(cell.width) for y in range(cell.height)])
+        frames[(d, n)] = (cell, 31)
+save(sheet(frames), OW_OUT + 'leon.png')
