@@ -263,3 +263,12 @@ for d, r in {'down': 0, 'left': 1, 'up': 3}.items():
         cell = cell.crop(cell.getbbox())
         frames[(d, n)] = (cell, cell.height - 1)
 save(sheet(frames, feet=30), OW_OUT + 'xerosic.png')
+
+# ------------------------------------------------------------ Aliana (bowing, head to knees) and Mable (sitting, whole figure)
+for name, crop_h in (('aliana', 190), ('mable', None)):
+    art = Image.open(SRC + name + '_front.png').convert('RGBA')
+    if crop_h:
+        art = art.crop((0, 0, art.width, crop_h))
+    art = art.crop(art.getbbox())
+    k = min(64 / art.width, 64 / art.height)
+    save(front(scale(art, (round(art.width * k), round(art.height * k)))), PIC_OUT + name + '.png')
