@@ -8738,6 +8738,53 @@ Cry_Pecharunt::
 	.incbin "sound/direct_sound_samples/cries/pecharunt.bin"
 .endif
 .endif @ P_FAMILY_PECHARUNT
+
+@ Tourmaline: the new starters
+	.align 2
+Cry_Lotling::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/lotling.bin"
+.endif
+	.align 2
+Cry_Lotari::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/lotari.bin"
+.endif
+	.align 2
+Cry_Mandalotus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/mandalotus.bin"
+.endif
+	.align 2
+Cry_Emberkit::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/emberkit.bin"
+.endif
+	.align 2
+Cry_Cinderlynx::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/cinderlynx.bin"
+.endif
+	.align 2
+Cry_Frostblaze::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/frostblaze.bin"
+.endif
+	.align 2
+Cry_Finnip::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/finnip.bin"
+.endif
+	.align 2
+Cry_Reeflance::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/reeflance.bin"
+.endif
+	.align 2
+Cry_Toxirion::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/toxirion.bin"
+.endif
 .endif @ P_CRIES_ENABLED
 
 .if TESTING == TRUE

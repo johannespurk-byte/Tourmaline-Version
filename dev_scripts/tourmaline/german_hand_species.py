@@ -362,3 +362,19 @@ HAND_SPECIES.update({
     'FURRET_MEGA': 'Es rollt seinen langen Körper ein und schnellt auf den Gegner zu. Mit jedem Schlag wird es schneller, bis ihm kein Auge mehr folgen kann.',
     'FLAMIGO_MEGA': 'Auf einem Bein stehend, tritt es mit dem anderen schneller zu, als das Auge sehen kann. Seine Krallen spalten einen Felsbrocken.',
 })
+
+# Tourmaline: the new starters and their Megas
+HAND_SPECIES.update({
+    'LOTLING': 'Es sitzt stundenlang still mit geschlossenen Augen. Die Lotusblüte auf seinem Kopf öffnet sich jedes Mal ein Stück, wenn es etwas Neues lernt.',
+    'LOTARI': 'Es klettert auf die höchsten Bäume, um in der Morgensonne zu sitzen. Sein geringelter Schweif hält es auch auf dünnen Ästen im Gleichgewicht.',
+    'MANDALOTUS': 'In tiefe Gedanken versunken schwebt es über dem Boden. Die Lotusblüte hinter seinem Kopf leuchtet, wenn es die Zukunft sieht.',
+    'EMBERKIT': 'Die Pinsel an seinen Ohren brennen wie kleine Kerzen. In kalten Nächten rollt es sich im Schnee ein und schmilzt eine warme Mulde.',
+    'CINDERLYNX': 'Es jagt in verschneiten Bergen. Sein Kragen aus Glut hält es warm, und an seinen Pfoten bildet sich Reif, ohne ihm zu schaden.',
+    'FROSTBLAZE': 'Seine Mähne brennt an den Wurzeln und gefriert an den Spitzen. Wo es geht, treffen Feuer und Eis aufeinander.',
+    'FINNIP': 'Es versteckt sich zwischen Korallen und spreizt seine gestreiften Flossen, um größer zu wirken. Seine kleinen Stacheln brennen.',
+    'REEFLANCE': 'Mit dem langen Stachel auf dem Kopf bewacht es sein Riff. Es steht auf seinem eingerollten Schwanz und spreizt warnend die Flossen.',
+    'TOXIRION': 'Ein Ritter der Tiefsee. Seine Flossen breiten sich wie ein Umhang aus, und jeder Stachel seiner Krone trägt ein starkes Gift.',
+    'MANDALOTUS_MEGA': 'Sein drittes Auge öffnet sich, und es schwebt auf einem Thron aus tausend Blütenblättern. Seine Gedanken verändern das Kampffeld.',
+    'FROSTBLAZE_MEGA': 'Seine Mähne wird zu einem brennenden Polarlicht. Der Himmel über ihm leuchtet grün und violett, und seine Angriffe werden noch wilder.',
+    'TOXIRION_MEGA': 'Eine Krone aus Giftstacheln wächst aus seinem Kopf, und eine Giftwolke umgibt es. Wo es kämpft, wird das ganze Feld giftig.',
+})

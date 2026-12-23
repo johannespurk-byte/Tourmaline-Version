@@ -2713,3 +2713,28 @@ static const u16 sFlamigoFormSpeciesIdTable[] = {
 };
 #endif
 
+// Tourmaline: the new starters
+static const u16 sMandalotusFormSpeciesIdTable[] = {
+    SPECIES_MANDALOTUS,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_MANDALOTUS_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
+static const u16 sFrostblazeFormSpeciesIdTable[] = {
+    SPECIES_FROSTBLAZE,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_FROSTBLAZE_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
+static const u16 sToxirionFormSpeciesIdTable[] = {
+    SPECIES_TOXIRION,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_TOXIRION_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+

@@ -27876,3 +27876,155 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u32 gMonBackPic_FlamigoMega[] = INCGFX_U32("graphics/pokemon/flamigo/mega/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_FlamigoMega[] = INCGFX_U16("graphics/pokemon/flamigo/mega/shiny.pal", ".gbapal");
     const u8 gMonIcon_FlamigoMega[] = INCGFX_U8("graphics/pokemon/flamigo/mega/icon.png", ".4bpp.rlfast");
+
+// Tourmaline: the new starters of Eternia and their Megas
+    const u32 gMonFrontPic_Lotling[] = INCGFX_U32("graphics/pokemon/lotling/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Lotling[] = INCGFX_U16("graphics/pokemon/lotling/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Lotling[] = INCGFX_U32("graphics/pokemon/lotling/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Lotling[] = INCGFX_U16("graphics/pokemon/lotling/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Lotling[] = INCGFX_U8("graphics/pokemon/lotling/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Lotling[] = INCGFX_U8("graphics/pokemon/lotling/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_Lotling[] = INCGFX_COMP("graphics/pokemon/lotling/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Lotling[] = INCGFX_U16("graphics/pokemon/lotling/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Lotling[] = INCGFX_U16("graphics/pokemon/lotling/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_Lotari[] = INCGFX_U32("graphics/pokemon/lotari/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Lotari[] = INCGFX_U16("graphics/pokemon/lotari/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Lotari[] = INCGFX_U32("graphics/pokemon/lotari/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Lotari[] = INCGFX_U16("graphics/pokemon/lotari/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Lotari[] = INCGFX_U8("graphics/pokemon/lotari/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Lotari[] = INCGFX_U8("graphics/pokemon/lotari/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_Lotari[] = INCGFX_COMP("graphics/pokemon/lotari/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Lotari[] = INCGFX_U16("graphics/pokemon/lotari/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Lotari[] = INCGFX_U16("graphics/pokemon/lotari/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_Mandalotus[] = INCGFX_U32("graphics/pokemon/mandalotus/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Mandalotus[] = INCGFX_U16("graphics/pokemon/mandalotus/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Mandalotus[] = INCGFX_U32("graphics/pokemon/mandalotus/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Mandalotus[] = INCGFX_U16("graphics/pokemon/mandalotus/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Mandalotus[] = INCGFX_U8("graphics/pokemon/mandalotus/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Mandalotus[] = INCGFX_U8("graphics/pokemon/mandalotus/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_Mandalotus[] = INCGFX_COMP("graphics/pokemon/mandalotus/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Mandalotus[] = INCGFX_U16("graphics/pokemon/mandalotus/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Mandalotus[] = INCGFX_U16("graphics/pokemon/mandalotus/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_Emberkit[] = INCGFX_U32("graphics/pokemon/emberkit/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Emberkit[] = INCGFX_U16("graphics/pokemon/emberkit/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Emberkit[] = INCGFX_U32("graphics/pokemon/emberkit/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Emberkit[] = INCGFX_U16("graphics/pokemon/emberkit/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Emberkit[] = INCGFX_U8("graphics/pokemon/emberkit/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Emberkit[] = INCGFX_U8("graphics/pokemon/emberkit/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_Emberkit[] = INCGFX_COMP("graphics/pokemon/emberkit/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Emberkit[] = INCGFX_U16("graphics/pokemon/emberkit/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Emberkit[] = INCGFX_U16("graphics/pokemon/emberkit/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_Cinderlynx[] = INCGFX_U32("graphics/pokemon/cinderlynx/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Cinderlynx[] = INCGFX_U16("graphics/pokemon/cinderlynx/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Cinderlynx[] = INCGFX_U32("graphics/pokemon/cinderlynx/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Cinderlynx[] = INCGFX_U16("graphics/pokemon/cinderlynx/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Cinderlynx[] = INCGFX_U8("graphics/pokemon/cinderlynx/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Cinderlynx[] = INCGFX_U8("graphics/pokemon/cinderlynx/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_Cinderlynx[] = INCGFX_COMP("graphics/pokemon/cinderlynx/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Cinderlynx[] = INCGFX_U16("graphics/pokemon/cinderlynx/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Cinderlynx[] = INCGFX_U16("graphics/pokemon/cinderlynx/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_Frostblaze[] = INCGFX_U32("graphics/pokemon/frostblaze/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Frostblaze[] = INCGFX_U16("graphics/pokemon/frostblaze/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Frostblaze[] = INCGFX_U32("graphics/pokemon/frostblaze/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Frostblaze[] = INCGFX_U16("graphics/pokemon/frostblaze/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Frostblaze[] = INCGFX_U8("graphics/pokemon/frostblaze/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Frostblaze[] = INCGFX_U8("graphics/pokemon/frostblaze/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_Frostblaze[] = INCGFX_COMP("graphics/pokemon/frostblaze/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Frostblaze[] = INCGFX_U16("graphics/pokemon/frostblaze/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Frostblaze[] = INCGFX_U16("graphics/pokemon/frostblaze/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_Finnip[] = INCGFX_U32("graphics/pokemon/finnip/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Finnip[] = INCGFX_U16("graphics/pokemon/finnip/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Finnip[] = INCGFX_U32("graphics/pokemon/finnip/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Finnip[] = INCGFX_U16("graphics/pokemon/finnip/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Finnip[] = INCGFX_U8("graphics/pokemon/finnip/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Finnip[] = INCGFX_U8("graphics/pokemon/finnip/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_Finnip[] = INCGFX_COMP("graphics/pokemon/finnip/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Finnip[] = INCGFX_U16("graphics/pokemon/finnip/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Finnip[] = INCGFX_U16("graphics/pokemon/finnip/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_Reeflance[] = INCGFX_U32("graphics/pokemon/reeflance/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Reeflance[] = INCGFX_U16("graphics/pokemon/reeflance/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Reeflance[] = INCGFX_U32("graphics/pokemon/reeflance/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Reeflance[] = INCGFX_U16("graphics/pokemon/reeflance/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Reeflance[] = INCGFX_U8("graphics/pokemon/reeflance/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Reeflance[] = INCGFX_U8("graphics/pokemon/reeflance/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_Reeflance[] = INCGFX_COMP("graphics/pokemon/reeflance/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Reeflance[] = INCGFX_U16("graphics/pokemon/reeflance/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Reeflance[] = INCGFX_U16("graphics/pokemon/reeflance/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_Toxirion[] = INCGFX_U32("graphics/pokemon/toxirion/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Toxirion[] = INCGFX_U16("graphics/pokemon/toxirion/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Toxirion[] = INCGFX_U32("graphics/pokemon/toxirion/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Toxirion[] = INCGFX_U16("graphics/pokemon/toxirion/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Toxirion[] = INCGFX_U8("graphics/pokemon/toxirion/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Toxirion[] = INCGFX_U8("graphics/pokemon/toxirion/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_Toxirion[] = INCGFX_COMP("graphics/pokemon/toxirion/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Toxirion[] = INCGFX_U16("graphics/pokemon/toxirion/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Toxirion[] = INCGFX_U16("graphics/pokemon/toxirion/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_MandalotusMega[] = INCGFX_U32("graphics/pokemon/mandalotus/mega/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_MandalotusMega[] = INCGFX_U16("graphics/pokemon/mandalotus/mega/normal.pal", ".gbapal");
+    const u32 gMonBackPic_MandalotusMega[] = INCGFX_U32("graphics/pokemon/mandalotus/mega/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_MandalotusMega[] = INCGFX_U16("graphics/pokemon/mandalotus/mega/shiny.pal", ".gbapal");
+    const u8 gMonIcon_MandalotusMega[] = INCGFX_U8("graphics/pokemon/mandalotus/mega/icon.png", ".4bpp.rlfast");
+    const u32 gMonFrontPic_FrostblazeMega[] = INCGFX_U32("graphics/pokemon/frostblaze/mega/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_FrostblazeMega[] = INCGFX_U16("graphics/pokemon/frostblaze/mega/normal.pal", ".gbapal");
+    const u32 gMonBackPic_FrostblazeMega[] = INCGFX_U32("graphics/pokemon/frostblaze/mega/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_FrostblazeMega[] = INCGFX_U16("graphics/pokemon/frostblaze/mega/shiny.pal", ".gbapal");
+    const u8 gMonIcon_FrostblazeMega[] = INCGFX_U8("graphics/pokemon/frostblaze/mega/icon.png", ".4bpp.rlfast");
+    const u32 gMonFrontPic_ToxirionMega[] = INCGFX_U32("graphics/pokemon/toxirion/mega/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_ToxirionMega[] = INCGFX_U16("graphics/pokemon/toxirion/mega/normal.pal", ".gbapal");
+    const u32 gMonBackPic_ToxirionMega[] = INCGFX_U32("graphics/pokemon/toxirion/mega/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_ToxirionMega[] = INCGFX_U16("graphics/pokemon/toxirion/mega/shiny.pal", ".gbapal");
+    const u8 gMonIcon_ToxirionMega[] = INCGFX_U8("graphics/pokemon/toxirion/mega/icon.png", ".4bpp.rlfast");

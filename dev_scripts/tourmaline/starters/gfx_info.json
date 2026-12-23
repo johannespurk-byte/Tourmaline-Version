@@ -1,0 +1,158 @@
+{
+ "CINDERLYNX": {
+  "back_size": [
+   48,
+   64
+  ],
+  "back_y": 0,
+  "front_size": [
+   40,
+   56
+  ],
+  "front_y": 1,
+  "icon_pal": 5
+ },
+ "EMBERKIT": {
+  "back_size": [
+   48,
+   64
+  ],
+  "back_y": 0,
+  "front_size": [
+   40,
+   48
+  ],
+  "front_y": 1,
+  "icon_pal": 3
+ },
+ "FINNIP": {
+  "back_size": [
+   56,
+   48
+  ],
+  "back_y": 16,
+  "front_size": [
+   40,
+   32
+  ],
+  "front_y": 1,
+  "icon_pal": 3
+ },
+ "FROSTBLAZE": {
+  "back_size": [
+   48,
+   64
+  ],
+  "back_y": 0,
+  "front_size": [
+   48,
+   64
+  ],
+  "front_y": 1,
+  "icon_pal": 3
+ },
+ "FROSTBLAZE_MEGA": {
+  "back_size": [
+   48,
+   64
+  ],
+  "back_y": 0,
+  "front_size": [
+   48,
+   64
+  ],
+  "front_y": 1,
+  "icon_pal": 0
+ },
+ "LOTARI": {
+  "back_size": [
+   64,
+   64
+  ],
+  "back_y": 0,
+  "front_size": [
+   48,
+   56
+  ],
+  "front_y": 1,
+  "icon_pal": 1
+ },
+ "LOTLING": {
+  "back_size": [
+   64,
+   64
+  ],
+  "back_y": 6,
+  "front_size": [
+   40,
+   40
+  ],
+  "front_y": 1,
+  "icon_pal": 2
+ },
+ "MANDALOTUS": {
+  "back_size": [
+   64,
+   64
+  ],
+  "back_y": 0,
+  "front_size": [
+   56,
+   64
+  ],
+  "front_y": 1,
+  "icon_pal": 1
+ },
+ "MANDALOTUS_MEGA": {
+  "back_size": [
+   56,
+   64
+  ],
+  "back_y": 0,
+  "front_size": [
+   48,
+   64
+  ],
+  "front_y": 2,
+  "icon_pal": 4
+ },
+ "REEFLANCE": {
+  "back_size": [
+   64,
+   64
+  ],
+  "back_y": 0,
+  "front_size": [
+   56,
+   64
+  ],
+  "front_y": 1,
+  "icon_pal": 3
+ },
+ "TOXIRION": {
+  "back_size": [
+   64,
+   64
+  ],
+  "back_y": 3,
+  "front_size": [
+   64,
+   64
+  ],
+  "front_y": 1,
+  "icon_pal": 3
+ },
+ "TOXIRION_MEGA": {
+  "back_size": [
+   64,
+   64
+  ],
+  "back_y": 0,
+  "front_size": [
+   64,
+   64
+  ],
+  "front_y": 1,
+  "icon_pal": 2
+ }
+}

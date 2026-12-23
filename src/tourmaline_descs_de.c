@@ -5047,6 +5047,18 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Flaminkno\n"
         "die Mega-Entwicklung vollziehen."),
+    [ITEM_MANDALOTUSITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Mandalotus\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_FROSTBLAZITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Polarflamm\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_TOXIRIONITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Toxirion\n"
+        "die Mega-Entwicklung vollziehen."),
     [ITEM_NORMAL_GEM] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein Item zum Tragen. Dieses\n"
         "Juwel verstärkt einmalig eine\n"
@@ -7255,6 +7267,12 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
         "{FONT_NARROWER}Der erste Treffer nach dem Einwechseln geht daneben. Stärkere Geist-Attacken."),
     [ABILITY_X_RAY_EYES] = COMPOUND_STRING(
         "{FONT_NARROWER}Sieht die Items der Gegner. Seine Attacken ignorieren ihre Fähigkeiten."),
+    [ABILITY_ENLIGHTEN] = COMPOUND_STRING(
+        "{FONT_NARROWER}Nach einer Status-Attacke trifft die nächste Attacke 1,5-mal so stark."),
+    [ABILITY_FROSTFIRE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Feuer kann einfrieren, Eis verbrennen. Halber Feuer- und Eisschaden."),
+    [ABILITY_VENOM_SPINES] = COMPOUND_STRING(
+        "{FONT_NARROWER}Kontakt kann schwer vergiften. Wasser-Attacken können vergiften."),
     [ABILITY_CHARGED_WEB] = COMPOUND_STRING(
         "{FONT_NARROWER}Legt ein Klebenetz um die Gegner, das niemand entfernen kann."),
     [ABILITY_PSYCHIC_SURGE] = COMPOUND_STRING(
@@ -13147,6 +13165,65 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "dem anderen schneller zu, als das Auge\n"
         "sehen kann. Seine Krallen spalten\n"
         "einen Felsbrocken."),
+    [SPECIES_LOTLING] = COMPOUND_STRING(
+        "Es sitzt stundenlang still mit\n"
+        "geschlossenen Augen. Die Lotusblüte\n"
+        "auf seinem Kopf öffnet sich jedes Mal\n"
+        "ein Stück, wenn es etwas Neues lernt."),
+    [SPECIES_LOTARI] = COMPOUND_STRING(
+        "Es klettert auf die höchsten Bäume, um\n"
+        "in der Morgensonne zu sitzen. Sein\n"
+        "geringelter Schweif hält es auch auf\n"
+        "dünnen Ästen im Gleichgewicht."),
+    [SPECIES_MANDALOTUS] = COMPOUND_STRING(
+        "In tiefe Gedanken versunken schwebt es\n"
+        "über dem Boden. Die Lotusblüte hinter\n"
+        "seinem Kopf leuchtet, wenn es die\n"
+        "Zukunft sieht."),
+    [SPECIES_EMBERKIT] = COMPOUND_STRING(
+        "Die Pinsel an seinen Ohren brennen wie\n"
+        "kleine Kerzen. In kalten Nächten rollt\n"
+        "es sich im Schnee ein und schmilzt\n"
+        "eine warme Mulde."),
+    [SPECIES_CINDERLYNX] = COMPOUND_STRING(
+        "Es jagt in verschneiten Bergen. Sein\n"
+        "Kragen aus Glut hält es warm, und an\n"
+        "seinen Pfoten bildet sich Reif, ohne\n"
+        "ihm zu schaden."),
+    [SPECIES_FROSTBLAZE] = COMPOUND_STRING(
+        "Seine Mähne brennt an den Wurzeln und\n"
+        "gefriert an den Spitzen. Wo es geht,\n"
+        "treffen Feuer und Eis aufeinander."),
+    [SPECIES_FINNIP] = COMPOUND_STRING(
+        "Es versteckt sich zwischen Korallen\n"
+        "und spreizt seine gestreiften Flossen,\n"
+        "um größer zu wirken. Seine kleinen\n"
+        "Stacheln brennen."),
+    [SPECIES_REEFLANCE] = COMPOUND_STRING(
+        "Mit dem langen Stachel auf dem Kopf\n"
+        "bewacht es sein Riff. Es steht auf\n"
+        "seinem eingerollten Schwanz und\n"
+        "spreizt warnend die Flossen."),
+    [SPECIES_TOXIRION] = COMPOUND_STRING(
+        "Ein Ritter der Tiefsee. Seine Flossen\n"
+        "breiten sich wie ein Umhang aus, und\n"
+        "jeder Stachel seiner Krone trägt ein\n"
+        "starkes Gift."),
+    [SPECIES_MANDALOTUS_MEGA] = COMPOUND_STRING(
+        "Sein drittes Auge öffnet sich, und es\n"
+        "schwebt auf einem Thron aus tausend\n"
+        "Blütenblättern. Seine Gedanken\n"
+        "verändern das Kampffeld."),
+    [SPECIES_FROSTBLAZE_MEGA] = COMPOUND_STRING(
+        "Seine Mähne wird zu einem brennenden\n"
+        "Polarlicht. Der Himmel über ihm\n"
+        "leuchtet grün und violett, und seine\n"
+        "Angriffe werden noch wilder."),
+    [SPECIES_TOXIRION_MEGA] = COMPOUND_STRING(
+        "Eine Krone aus Giftstacheln wächst aus\n"
+        "seinem Kopf, und eine Giftwolke umgibt\n"
+        "es. Wo es kämpft, wird das ganze Feld\n"
+        "giftig."),
     [SPECIES_ZARUDE] = COMPOUND_STRING(
         "Reißen die an seinem Körper wachsenden\n"
         "Ranken ab, werden sie zu Nährstoffen für\n"

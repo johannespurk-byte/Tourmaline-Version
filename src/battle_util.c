@@ -4136,6 +4136,26 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             }
         }
             break;
+        case ABILITY_VENOM_SPINES: // Tourmaline: contact may badly poison the attacker
+            if (RandomPercentage(RNG_POISON_POINT, 30))
+            {
+                enum Ability abilityAtk = GetBattlerAbility(gBattlerAttacker);
+                if (IsBattlerAlive(gBattlerAttacker)
+                 && !gSpecialStatuses[gBattlerAttacker].attackerInParty
+                 && !gBattleStruct->unableToUseMove
+                 && IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES)
+                 && CanBePoisoned(battler, gBattlerAttacker, gLastUsedAbility, abilityAtk)
+                 && !CanBattlerAvoidContactEffects(gBattlerAttacker, battler, abilityAtk, GetBattlerHoldEffect(gBattlerAttacker), move))
+                {
+                    gEffectBattler = gBattlerAttacker;
+                    gBattleScripting.battler = battler;
+                    gBattleScripting.moveEffect = MOVE_EFFECT_TOXIC;
+                    PREPARE_ABILITY_BUFFER(gBattleTextBuff1, gLastUsedAbility);
+                    BattleScriptCall(BattleScript_AbilityStatusEffect);
+                    effect++;
+                }
+            }
+            break;
         case ABILITY_POISON_POINT:
             if (GetConfig(B_ABILITY_TRIGGER_CHANCE) >= GEN_4 ? RandomPercentage(RNG_POISON_POINT, 30) : RandomChance(RNG_POISON_POINT, 1, 3))
             {
@@ -4346,6 +4366,42 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
     case ABILITYEFFECT_MOVE_END_ATTACKER: // Same as above, but for attacker. battler should be the target instead of the attacker.
         switch (gLastUsedAbility) // Should always reset battler to gBattlerAttacker to have correct gBattlerAbility at the end
         {
+        case ABILITY_VENOM_SPINES: // Tourmaline: its Water moves may poison
+        case ABILITY_FROSTFIRE:    // Tourmaline: its Fire moves may freeze, its Ice moves may burn
+        {
+            u32 statusEffect = 0;
+            enum Ability abilityDef = GetBattlerAbility(battler);
+            if (!IsBattlerAlive(battler)
+             || IsMoveEffectBlockedByTarget(abilityDef)
+             || !IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES))
+                break;
+            if (gLastUsedAbility == ABILITY_VENOM_SPINES)
+            {
+                if (moveType == TYPE_WATER && CanBePoisoned(gBattlerAttacker, battler, gLastUsedAbility, abilityDef)
+                 && RandomPercentage(RNG_POISON_TOUCH, 30))
+                    statusEffect = MOVE_EFFECT_POISON;
+            }
+            else if (moveType == TYPE_FIRE)
+            {
+                if (CanBeFrozen(gBattlerAttacker, battler, abilityDef) && RandomPercentage(RNG_POISON_TOUCH, 20))
+                    statusEffect = MOVE_EFFECT_FREEZE_OR_FROSTBITE;
+            }
+            else if (moveType == TYPE_ICE)
+            {
+                if (CanBeBurned(gBattlerAttacker, battler, abilityDef) && RandomPercentage(RNG_POISON_TOUCH, 20))
+                    statusEffect = MOVE_EFFECT_BURN;
+            }
+            if (statusEffect)
+            {
+                gEffectBattler = battler;
+                gBattleScripting.battler = gBattlerAttacker;
+                gBattleScripting.moveEffect = statusEffect;
+                PREPARE_ABILITY_BUFFER(gBattleTextBuff1, gLastUsedAbility);
+                BattleScriptCall(BattleScript_AbilityStatusEffect);
+                effect++;
+            }
+            break;
+        }
         case ABILITY_POISON_TOUCH:
             if (IsBattlerAlive(battler)
              && !IsMoveEffectBlockedByTarget(GetBattlerAbility(battler))
@@ -6855,6 +6911,10 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
         if (moveType == TYPE_GHOST)
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.2));
         break;
+    case ABILITY_ENLIGHTEN: // Tourmaline: the new Grass starters
+        if (Tourmaline_IsEnlightened(battlerAtk))
+           modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
+        break;
     case ABILITY_STRONG_JAW:
         if (IsBitingMove(move))
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
@@ -7289,12 +7349,13 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
     // target's abilities
     switch (ctx->abilities[ctx->battlerDef])
     {
+    case ABILITY_FROSTFIRE: // Tourmaline: the new Fire starters
     case ABILITY_THICK_FAT:
         if (moveType == TYPE_FIRE || moveType == TYPE_ICE)
         {
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.5));
             if (ctx->updateFlags)
-                RecordAbilityBattle(battlerDef, ABILITY_THICK_FAT);
+                RecordAbilityBattle(battlerDef, ctx->abilities[battlerDef]);
         }
         break;
     case ABILITY_PURIFYING_SALT:

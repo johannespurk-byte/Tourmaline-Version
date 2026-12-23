@@ -1373,6 +1373,11 @@ void ResetPokedex(void)
         gSaveBlock1Ptr->dexCaught[i] = 0;
         gSaveBlock1Ptr->dexSeen[i] = 0;
     }
+    for (i = 0; i < NUM_DEX_FLAG_BYTES_EXTRA; i++)
+    {
+        gSaveBlock1Ptr->tourmalineDexCaught2[i] = 0;
+        gSaveBlock1Ptr->tourmalineDexSeen2[i] = 0;
+    }
 }
 
 void ResetPokedexScrollPositions(void)
@@ -4488,25 +4493,42 @@ s8 GetSetPokedexFlag(enum NationalDexOrder nationalDexNo, u8 caseID)
 {
     u32 index, bit, mask;
     s8 retVal = 0;
+    u8 *seen, *caught;
 
     nationalDexNo--;
     index = nationalDexNo / 8;
     bit = nationalDexNo % 8;
     mask = 1 << bit;
 
+    // Tourmaline: the new starters keep their bits at the end of SaveBlock1
+    if (index < NUM_DEX_FLAG_BYTES)
+    {
+        seen = &gSaveBlock1Ptr->dexSeen[index];
+        caught = &gSaveBlock1Ptr->dexCaught[index];
+    }
+    else if (index - NUM_DEX_FLAG_BYTES < NUM_DEX_FLAG_BYTES_EXTRA)
+    {
+        seen = &gSaveBlock1Ptr->tourmalineDexSeen2[index - NUM_DEX_FLAG_BYTES];
+        caught = &gSaveBlock1Ptr->tourmalineDexCaught2[index - NUM_DEX_FLAG_BYTES];
+    }
+    else
+    {
+        return 0;
+    }
+
     switch (caseID)
     {
     case FLAG_GET_SEEN:
-        retVal = ((gSaveBlock1Ptr->dexSeen[index] & mask) != 0);
+        retVal = ((*seen & mask) != 0);
         break;
     case FLAG_GET_CAUGHT:
-         retVal = ((gSaveBlock1Ptr->dexCaught[index] & mask) != 0);
+         retVal = ((*caught & mask) != 0);
         break;
     case FLAG_SET_SEEN:
-        gSaveBlock1Ptr->dexSeen[index] |= mask;
+        *seen |= mask;
         break;
     case FLAG_SET_CAUGHT:
-        gSaveBlock1Ptr->dexCaught[index] |= mask;
+        *caught |= mask;
         break;
     }
 

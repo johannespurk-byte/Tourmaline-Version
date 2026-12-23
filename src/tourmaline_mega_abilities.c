@@ -10,6 +10,7 @@
 
 static EWRAM_DATA u8 sMirageReady = 0;                     // one bit per battler
 static EWRAM_DATA bool8 sWebLocked[NUM_BATTLE_SIDES] = {0}; // the Charged Web on this side
+static EWRAM_DATA u8 sEnlightened = 0;                     // Enlighten: one bit per battler
 
 static const u8 sText_ChargedWeb_EN[] = _("A charged web spread out\naround the opposing team!");
 static const u8 sText_ChargedWeb_DE[] = _("Ein Starkstromnetz umgibt\ndas gegnerische Team!");
@@ -17,6 +18,7 @@ static const u8 sText_ChargedWeb_DE[] = _("Ein Starkstromnetz umgibt\ndas gegner
 void Tourmaline_MegaAbilitiesReset(void)
 {
     sMirageReady = 0;
+    sEnlightened = 0;
     sWebLocked[B_SIDE_PLAYER] = FALSE;
     sWebLocked[B_SIDE_OPPONENT] = FALSE;
 }
@@ -64,4 +66,23 @@ bool32 Tourmaline_IsWebLocked(u32 side)
 const u8 *Tourmaline_GetChargedWebMessage(void)
 {
     return TM_TEXT(sText_ChargedWeb_EN, sText_ChargedWeb_DE);
+}
+
+// Enlighten: after a status move the next damaging move gets x1.5; any other move ends it
+void Tourmaline_EnlightenAfterMove(u32 battler, u32 move)
+{
+    if (GetBattlerAbility(battler) == ABILITY_ENLIGHTEN && IsBattleMoveStatus(move))
+        sEnlightened |= 1u << battler;
+    else
+        sEnlightened &= ~(1u << battler);
+}
+
+bool32 Tourmaline_IsEnlightened(u32 battler)
+{
+    return (sEnlightened & (1u << battler)) != 0;
+}
+
+void Tourmaline_EnlightenClear(u32 battler)
+{
+    sEnlightened &= ~(1u << battler);
 }

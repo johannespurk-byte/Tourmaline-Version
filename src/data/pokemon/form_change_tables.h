@@ -2850,5 +2850,49 @@ static const struct FormChange sFlamigoFormChangeTable[] =
 };
 #endif
 
+// Tourmaline: the Megas of the new starters
+
+static const struct FormChange sMandalotusFormChangeTable[] =
+{
+#if P_MEGA_EVOLUTIONS
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_MANDALOTUS_MEGA, ITEM_MANDALOTUSITE},
+#if B_FAINTING_KEEPS_FORM >= GEN_CHAMPIONS
+    {FORM_CHANGE_FAINT,                      SPECIES_MANDALOTUS, DONT_REVERT_FORM_AFTER_FAINTING_IN_BATTLE},
+#else
+    {FORM_CHANGE_FAINT,                      SPECIES_MANDALOTUS},
+#endif
+    {FORM_CHANGE_END_BATTLE,                 SPECIES_MANDALOTUS},
+#endif
+    {FORM_CHANGE_TERMINATOR},
+};
+
+static const struct FormChange sFrostblazeFormChangeTable[] =
+{
+#if P_MEGA_EVOLUTIONS
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_FROSTBLAZE_MEGA, ITEM_FROSTBLAZITE},
+#if B_FAINTING_KEEPS_FORM >= GEN_CHAMPIONS
+    {FORM_CHANGE_FAINT,                      SPECIES_FROSTBLAZE, DONT_REVERT_FORM_AFTER_FAINTING_IN_BATTLE},
+#else
+    {FORM_CHANGE_FAINT,                      SPECIES_FROSTBLAZE},
+#endif
+    {FORM_CHANGE_END_BATTLE,                 SPECIES_FROSTBLAZE},
+#endif
+    {FORM_CHANGE_TERMINATOR},
+};
+
+static const struct FormChange sToxirionFormChangeTable[] =
+{
+#if P_MEGA_EVOLUTIONS
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_TOXIRION_MEGA, ITEM_TOXIRIONITE},
+#if B_FAINTING_KEEPS_FORM >= GEN_CHAMPIONS
+    {FORM_CHANGE_FAINT,                      SPECIES_TOXIRION, DONT_REVERT_FORM_AFTER_FAINTING_IN_BATTLE},
+#else
+    {FORM_CHANGE_FAINT,                      SPECIES_TOXIRION},
+#endif
+    {FORM_CHANGE_END_BATTLE,                 SPECIES_TOXIRION},
+#endif
+    {FORM_CHANGE_TERMINATOR},
+};
+
 #undef WHEN_LEARNED
 #undef WHEN_FORGOTTEN

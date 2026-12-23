@@ -9,4 +9,9 @@ bool32 Tourmaline_ChargedWebOnSwitchIn(u32 battler);
 bool32 Tourmaline_IsWebLocked(u32 side);
 const u8 *Tourmaline_GetChargedWebMessage(void);
 
+// Enlighten (the new Grass starters): a status move makes the next damaging move stronger
+void Tourmaline_EnlightenAfterMove(u32 battler, u32 move);
+bool32 Tourmaline_IsEnlightened(u32 battler);
+void Tourmaline_EnlightenClear(u32 battler);
+
 #endif // GUARD_TOURMALINE_MEGA_ABILITIES_H

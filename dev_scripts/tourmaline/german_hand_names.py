@@ -269,3 +269,25 @@ HAND_NAMES.update({
     'MOVE_SERENADE': 'Ständchen',
     'MOVE_SOOTHING_TONE': 'Sanfter Klang',
 })
+
+# Tourmaline: the new starters, their Mega Stones and abilities
+HAND_NAMES.update({
+    'SPECIES_LOTLING': 'Lotini',
+    'SPECIES_LOTARI': 'Lotari',
+    'SPECIES_MANDALOTUS': 'Mandalotus',
+    'SPECIES_EMBERKIT': 'Glutling',
+    'SPECIES_CINDERLYNX': 'Glutluchs',
+    'SPECIES_FROSTBLAZE': 'Polarflamm',
+    'SPECIES_FINNIP': 'Stachling',
+    'SPECIES_REEFLANCE': 'Rifflanz',
+    'SPECIES_TOXIRION': 'Toxirion',
+    'SPECIES_MANDALOTUS_MEGA': 'Mandalotus',
+    'SPECIES_FROSTBLAZE_MEGA': 'Polarflamm',
+    'SPECIES_TOXIRION_MEGA': 'Toxirion',
+    'ITEM_MANDALOTUSITE': 'Mandalotusnit',
+    'ITEM_FROSTBLAZITE': 'Polarflammnit',
+    'ITEM_TOXIRIONITE': 'Toxirionit',
+    'ABILITY_ENLIGHTEN': 'Erleuchtung',
+    'ABILITY_FROSTFIRE': 'Frostglut',
+    'ABILITY_VENOM_SPINES': 'Nesselgift',
+})

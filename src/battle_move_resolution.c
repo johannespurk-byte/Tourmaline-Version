@@ -4582,6 +4582,7 @@ static enum MoveEndResult MoveEndUpdateLastMoves(struct BattleCalcValues *cv)
                 gLastMoves[cv->battlerAtk] = gChosenMove;
                 gLastResultingMoves[cv->battlerAtk] = cv->move;
                 gLastUsedMoveType[cv->battlerAtk] = GetBattleMoveType(cv->move);
+                Tourmaline_EnlightenAfterMove(cv->battlerAtk, cv->move);
             }
         }
         else
@@ -4858,6 +4859,10 @@ static enum MoveEndResult MoveEndDefrost(struct BattleCalcValues *cv)
         enum BattlerId battler = (enum BattlerId)gBattleStruct->eventState.moveEndBattler++;
 
         if (battler == gBattlerAttacker)
+            continue;
+
+        // Tourmaline: the cold fire of Frostfire does not thaw (its Fire moves can even freeze)
+        if (cv->abilities[cv->battlerAtk] == ABILITY_FROSTFIRE)
             continue;
 
         if (!(gBattleMons[battler].status1 & STATUS1_ICY_ANY)

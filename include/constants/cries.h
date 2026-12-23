@@ -2555,6 +2555,16 @@ enum PokemonCry
 #if P_FAMILY_PECHARUNT
     CRY_PECHARUNT,
 #endif //P_FAMILY_PECHARUNT
+    // Tourmaline: the new starters
+    CRY_LOTLING,
+    CRY_LOTARI,
+    CRY_MANDALOTUS,
+    CRY_EMBERKIT,
+    CRY_CINDERLYNX,
+    CRY_FROSTBLAZE,
+    CRY_FINNIP,
+    CRY_REEFLANCE,
+    CRY_TOXIRION,
     CRY_COUNT,
 };
 

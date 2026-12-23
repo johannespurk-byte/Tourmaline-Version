@@ -2197,6 +2197,28 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .cantBeTraced = TRUE,
     },
 
+    [ABILITY_ENLIGHTEN] =
+    {
+        .name = _("Enlighten"),
+        .description = COMPOUND_STRING("After a status move, its next attack is 1.5x stronger."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_FROSTFIRE] =
+    {
+        .name = _("Frostfire"),
+        .description = COMPOUND_STRING("Fire may freeze, Ice may burn. Takes half Fire/Ice damage."),
+        .aiRating = 7,
+        .breakable = TRUE,
+    },
+
+    [ABILITY_VENOM_SPINES] =
+    {
+        .name = _("Venom Spines"),
+        .description = COMPOUND_STRING("Contact may badly poison. Its Water moves may poison."),
+        .aiRating = 6,
+    },
+
     [ABILITY_CHARGED_WEB] =
     {
         .name = _("Charged Web"),

@@ -143,7 +143,10 @@
 
 #define ROUND_BITS_TO_BYTES(numBits) DIV_ROUND_UP(numBits, 8)
 
-#define NUM_DEX_FLAG_BYTES ROUND_BITS_TO_BYTES(POKEMON_SLOTS_NUMBER)
+// Tourmaline: the dex flags stay as big as before the new starters, so old saves keep working.
+// National numbers past Pecharunt keep their bits in tourmalineDexSeen2/Caught2 (end of SaveBlock1).
+#define NUM_DEX_FLAG_BYTES ROUND_BITS_TO_BYTES(NATIONAL_DEX_PECHARUNT + 1)
+#define NUM_DEX_FLAG_BYTES_EXTRA 8
 #define NUM_FLAG_BYTES ROUND_BITS_TO_BYTES(FLAGS_COUNT)
 #define NUM_TRENDY_SAYING_BYTES ROUND_BITS_TO_BYTES(NUM_TRENDY_SAYINGS)
 
@@ -1258,6 +1261,8 @@ struct SaveBlock1
     u8 tourmalineRaidBits[TOURMALINE_FIRST_RAIDS / 8];
     u8 tourmalineCodeBits2[(TOURMALINE_MAX_SECRET_CODES - TOURMALINE_FIRST_SECRET_CODES) / 8];
     u8 tourmalineRaidBits2[(TOURMALINE_MAX_RAIDS - TOURMALINE_FIRST_RAIDS) / 8];
+    u8 tourmalineDexSeen2[NUM_DEX_FLAG_BYTES_EXTRA];
+    u8 tourmalineDexCaught2[NUM_DEX_FLAG_BYTES_EXTRA];
     // sizeof: 0x3???
 };
 

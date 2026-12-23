@@ -2552,6 +2552,15 @@ gCryTable::
 .if P_FAMILY_PECHARUNT == TRUE
 	cry Cry_Pecharunt
 .endif @ P_FAMILY_PECHARUNT
+	cry Cry_Lotling
+	cry Cry_Lotari
+	cry Cry_Mandalotus
+	cry Cry_Emberkit
+	cry Cry_Cinderlynx
+	cry Cry_Frostblaze
+	cry Cry_Finnip
+	cry Cry_Reeflance
+	cry Cry_Toxirion
 .endif @ P_CRIES_ENABLED
 
 	.align 2
@@ -5108,4 +5117,13 @@ gCryTable_Reverse::
 .if P_FAMILY_PECHARUNT == TRUE
 	cry_reverse Cry_Pecharunt
 .endif @ P_FAMILY_PECHARUNT
+	cry_reverse Cry_Lotling
+	cry_reverse Cry_Lotari
+	cry_reverse Cry_Mandalotus
+	cry_reverse Cry_Emberkit
+	cry_reverse Cry_Cinderlynx
+	cry_reverse Cry_Frostblaze
+	cry_reverse Cry_Finnip
+	cry_reverse Cry_Reeflance
+	cry_reverse Cry_Toxirion
 .endif @ P_CRIES_ENABLED

@@ -578,6 +578,9 @@ enum __attribute__((packed)) Ability
     ABILITY_PHANTOM_MIRAGE,
     ABILITY_X_RAY_EYES,
     ABILITY_CHARGED_WEB,
+    ABILITY_ENLIGHTEN,     // Tourmaline: the new starters
+    ABILITY_FROSTFIRE,
+    ABILITY_VENOM_SPINES,
     ABILITIES_COUNT_GEN9,
     ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
 };

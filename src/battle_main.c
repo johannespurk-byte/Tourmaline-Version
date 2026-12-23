@@ -2953,6 +2953,7 @@ static void ClearSetDataOnLeave(enum BattlerId battlerLeavingField)
     gBattleStruct->palaceFlags &= ~(1u << battlerLeavingField);
 
     gLastMoves[battlerLeavingField] = MOVE_NONE;
+    Tourmaline_EnlightenClear(battlerLeavingField);
     gLastLandedMoves[battlerLeavingField] = MOVE_NONE;
     gLastHitByType[battlerLeavingField] = 0;
     gLastUsedMoveType[battlerLeavingField] = 0;
