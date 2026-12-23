@@ -272,3 +272,26 @@ for name, crop_h in (('aliana', 190), ('mable', None)):
     art = art.crop(art.getbbox())
     k = min(64 / art.width, 64 / art.height)
     save(front(scale(art, (round(art.width * k), round(art.height * k)))), PIC_OUT + name + '.png')
+
+# ------------------------------------------------------------ Plumeria (3x4 sheet, 28x32 cells on a green grid, rows up/down/left/right)
+src = Image.open(SRC + 'plumeria.png').convert('RGBA')
+GREENS = {(34, 177, 76), (19, 100, 44)}
+frames = {}
+for d, r in {'up': 0, 'down': 1, 'left': 2}.items():
+    for n in range(3):
+        cell = src.crop((2 + 29 * n, 2 + 33 * r, 30 + 29 * n, 34 + 33 * r))
+        cell = remove_bg(cell, lambda p: p in GREENS, [(x, y) for x in range(cell.width) for y in range(cell.height)])
+        cell = cell.crop(cell.getbbox())
+        frames[(d, n)] = (cell, cell.height - 1)
+save(sheet(frames, feet=31), OW_OUT + 'plumeria.png')
+
+# ------------------------------------------------------------ Lusamine (3x4 sheet, 26x32 cells on a brown grid, rows up/down/left/right)
+src = Image.open(SRC + 'lusamine.png').convert('RGBA')
+frames = {}
+for d, r in {'up': 0, 'down': 1, 'left': 2}.items():
+    for n in range(3):
+        cell = src.crop((1 + 27 * n, 1 + 33 * r, 27 + 27 * n, 33 + 33 * r))
+        cell = remove_bg(cell, lambda p: p in BROWN, [(x, y) for x in range(cell.width) for y in range(cell.height)])
+        cell = cell.crop(cell.getbbox())
+        frames[(d, n)] = (cell, cell.height - 1)
+save(sheet(frames, feet=31), OW_OUT + 'lusamine.png')

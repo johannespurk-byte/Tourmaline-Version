@@ -18,3 +18,5 @@ cynthia.png  Cynthia overworld (RPG Maker sheet, to be converted). Artist unknow
 n.png: N, sprites by Luckygirl88 (most sprites), JpKEKS (back sprite), PokemonBrendan (running sprites); vs and mugshot sprites by Nintendo (not used)
 xerosic.png  Xerosic overworld (RPG Maker sheet). Artist unknown, add here.
 xerosic_front.png, bryony_front.png, celosia_front.png, aliana_front.png, mable_front.png, alder_front.png, mustard_front.png  official artwork (Nintendo / The Pokémon Company), scaled down.
+plumeria.png  Plumeria overworld (3x4 sheet). Artist unknown, add here.
+lusamine.png  Lusamine overworld (3x4 sheet). Artist unknown, add here.
