@@ -19,6 +19,9 @@ gSpecials::
 .endif
 	def_special HealPlayerParty
 	def_special Tourmaline_StartRaidBattle, waitstate=1
+	def_special Tourmaline_StartTotemBattle, waitstate=1
+	def_special Tourmaline_IsTotemCleared
+	def_special Tourmaline_BufferTotemText
 	def_special Tourmaline_FinishRaid
 	def_special Tourmaline_IsRaidCleared
 	def_special Tourmaline_BufferRaidText

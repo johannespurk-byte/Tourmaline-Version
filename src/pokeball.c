@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_totem.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "decompress.h"
@@ -443,6 +444,9 @@ static void Task_DoPokeballSendOutAnim(u8 taskId)
         gSprites[ballSpriteId].data[0] = 0;
         gSprites[ballSpriteId].callback = GetOpponentMonSendOutCallback();
         DoPokeballSendOutSoundEffect(battler);
+        // Tourmaline: a totem partner appears in a flash of light, without a Poké Ball
+        if (Tourmaline_TotemHidesBall(battler))
+            gSprites[ballSpriteId].invisible = TRUE;
         break;
     default:
         gBattlerTarget = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);

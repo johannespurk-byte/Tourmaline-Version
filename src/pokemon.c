@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_totem.h"
 #include "player_custom.h"
 #include "malloc.h"
 #include "apprentice.h"
@@ -5324,6 +5325,8 @@ static u16 Tourmaline_GetTrainerBattleMusic(u16 trainerId)
 
 u16 GetBattleBGM(void)
 {
+    if (Tourmaline_IsTotemActive())
+        return Tourmaline_GetTotemMusic();
     if (Tourmaline_IsRaidActive())
         return Tourmaline_GetRaidMusic();
     if (HasAnyBattleFlags(BATTLE_TYPE_LEGENDARY))

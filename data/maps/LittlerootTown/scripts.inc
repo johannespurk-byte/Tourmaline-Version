@@ -1037,3 +1037,8 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 LittlerootTown_EventScript_RaidGuide::
 	setvar VAR_0x8004, RAID_TRAINING_AUDINO
 	goto Common_EventScript_RaidGuide
+
+@ Tourmaline: the totem guide offers the trial of Totem Gengar
+LittlerootTown_EventScript_TotemGuide::
+	setvar VAR_0x8004, TOTEM_GENGAR
+	goto Common_EventScript_TotemGuide

@@ -303,6 +303,21 @@ static void CreateRaidBoss(const struct RaidBoss *raid)
     }
 }
 
+// tourmaline_totem.c: the totem battle starts the raid of its totem
+void Tourmaline_RaidPrepare(u32 id)
+{
+    if (id >= RAID_COUNT)
+        return;
+    CreateRaidBoss(&sRaids[id]);
+    memset(&sRaid, 0, sizeof(sRaid));
+    sRaidMessage = NULL;
+    sRaid.id = id;
+    sRaid.active = TRUE;
+    sRaid.openingPending = sRaids[id].hasOpening
+                        || sRaids[id].raidType == RAID_TYPE_TERA
+                        || sRaids[id].raidType == RAID_TYPE_DYNAMAX;
+}
+
 // special, VAR_0x8004 = raid id; use with waitstate
 void Tourmaline_StartRaidBattle(void)
 {

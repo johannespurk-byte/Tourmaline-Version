@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_totem.h"
 #include "tourmaline_names.h"
 #include "tourmaline_lang.h"
 #include "malloc.h"
@@ -7791,7 +7792,7 @@ static void BufferBattlePartyOrder(u8 *partyBattleOrder, u8 flankId)
         }
         return;
     }
-    else if (!IsDoubleBattle())
+    else if (!IsDoubleBattle() || Tourmaline_TotemPlayerSolo()) // Tourmaline: a totem battle has one player Pokémon
     {
         j = 1;
         partyIds[0] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)];

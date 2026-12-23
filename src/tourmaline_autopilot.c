@@ -3,6 +3,8 @@
 // It starts a new game, warps to a place, runs a scenario with simulated button presses and
 // writes what happens to the mGBA log, then ends the emulator with an exit code.
 #include "global.h"
+#include "tourmaline_totem.h"
+#include "constants/tourmaline_totems.h"
 #include "battle_main.h"
 #ifdef TOURMALINE_AUTOPILOT
 #include "main.h"
@@ -37,7 +39,7 @@ extern const u8 LittlerootTown_EventScript_RaidGuide[];
 
 enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_FUZZ, AP_DONE };
 
-#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11
+#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11 || TOURMALINE_AUTOPILOT == 12
 // the player's save, written into flash before it is loaded (autopilot.sav in the repo root)
 static const u8 sApSave[] = INCBIN_U8("autopilot.sav");
 #endif
@@ -137,7 +139,7 @@ void Autopilot_Frame(void)
         {
             ResetTasks();
             SetVBlankCallback(NULL);
-#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11
+#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11 || TOURMALINE_AUTOPILOT == 12
             // the player's own save (pokeemerald.sav next to the ROM): continue it
             {
                 u32 sec;
@@ -175,6 +177,24 @@ void Autopilot_Frame(void)
             }
             CreateScriptedWildMon(SPECIES_POOCHYENA, 3, ITEM_NONE);
             BattleSetup_StartScriptedWildBattle();
+            sState = AP_RAID;
+#elif TOURMALINE_AUTOPILOT == 12
+            // a totem battle (TOTEM_GENGAR); the lead gets a lot of HP so that the totem calls for help
+            {
+                u32 hp = 900;
+                HealPlayerParty();
+                SetMonData(&gPlayerParty[0], MON_DATA_MAX_HP, &hp);
+                SetMonData(&gPlayerParty[0], MON_DATA_HP, &hp);
+                hp = MOVE_SURF; // hits both sides of the totem
+                SetMonData(&gPlayerParty[0], MON_DATA_MOVE1, &hp);
+                hp = 30;
+                SetMonData(&gPlayerParty[0], MON_DATA_PP1, &hp);
+                hp = 260;
+                SetMonData(&gPlayerParty[0], MON_DATA_SPATK, &hp);
+                SetMonData(&gPlayerParty[0], MON_DATA_SPEED, &hp);
+                gSpecialVar_0x8004 = TOTEM_GENGAR;
+                Tourmaline_StartTotemBattle();
+            }
             sState = AP_RAID;
 #elif TOURMALINE_AUTOPILOT == 11
             sState = AP_FUZZ;
@@ -222,6 +242,18 @@ void Autopilot_Frame(void)
             sSeenBattle = TRUE;
         if (sFrame % 60 == 0)
             LogBattleState();
+#if TOURMALINE_AUTOPILOT == 12
+        if (gMain.inBattle && sFrame % 60 == 30)
+        {
+            u32 w[8] = { gBattleTurnCounter, gBattleMons[1].species, gBattleMons[1].hp, gBattleMons[3].species,
+                         gBattleMons[3].hp, gAbsentBattlerFlags, gBattleMons[0].hp, GetBattleBGM() };
+            ApLog("totem", 8, w);
+            {
+                u32 x[7] = { gBattlerFainted, gBattleMons[2].hp, gBattleMons[2].species, (u32)gBattlerControllerFuncs[0], (u32)gBattlerControllerFuncs[2], gBattlerAttacker, gBattlerTarget };
+                ApLog("tdbg", 7, x);
+            }
+        }
+#endif
         if (!sSeenBattle && gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && !ScriptContext_IsEnabled() && sFrame > 600)
         {
             LogBattleState();

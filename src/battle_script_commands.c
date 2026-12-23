@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_totem.h"
 #include "tourmaline_lang.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
@@ -2066,6 +2067,8 @@ bool32 NoAliveMonsForPlayer(void)
 
 static bool32 NoAliveMonsForOpponent(void)
 {
+    if (Tourmaline_TotemOpponentLost()) // Tourmaline: the partners flee once the totem is beaten
+        return TRUE;
     if (DoesPartyHaveBattleReadyMons(B_TRAINER_OPPONENT_A))
         return FALSE;
 
@@ -9306,6 +9309,53 @@ void BS_TryDoMoveEffectsBeforeMoves(void)
     }
 
     gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+// Tourmaline: the steps of BattleScript_TourmalineTotemCall and _TotemAnger
+void BS_TourmalineTotemCallBegin(void)
+{
+    NATIVE_ARGS();
+    Tourmaline_TotemCallBegin();
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_TourmalineTotemCallPartner(void)
+{
+    NATIVE_ARGS();
+    Tourmaline_TotemCallPartner();
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_TourmalineTotemArrived(void)
+{
+    NATIVE_ARGS();
+    Tourmaline_TotemArrived();
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_TourmalineTotemPartnerAura(void)
+{
+    NATIVE_ARGS(const u8 *skipInstr);
+    if (Tourmaline_TotemPartnerAura())
+        gBattlescriptCurrInstr = cmd->nextInstr;
+    else
+        gBattlescriptCurrInstr = cmd->skipInstr;
+}
+
+void BS_TourmalineTotemCallEnd(void)
+{
+    NATIVE_ARGS();
+    Tourmaline_TotemCallEnd();
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_TourmalineTotemAnger(void)
+{
+    NATIVE_ARGS(const u8 *skipInstr);
+    if (Tourmaline_TotemAnger())
+        gBattlescriptCurrInstr = cmd->nextInstr;
+    else
+        gBattlescriptCurrInstr = cmd->skipInstr;
 }
 
 // Tourmaline: the steps of BattleScript_TourmalineRaidPhase

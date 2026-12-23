@@ -273,6 +273,7 @@ static const u8* const sBattleAnims_General[NUM_B_ANIMS_GENERAL] =
     [B_ANIM_TM_THUNDERSTORM]        = gBattleAnimGeneral_TmThunderstorm,
     [B_ANIM_TM_AURORA]              = gBattleAnimGeneral_TmAurora,
     [B_ANIM_TM_ECLIPSE]             = gBattleAnimGeneral_TmEclipse,
+    [B_ANIM_TM_TOTEM_CALL]          = gBattleAnimGeneral_TourmalineTotemCall,
 };
 
 static const u8* const sBattleAnims_Special[NUM_B_ANIMS_SPECIAL] =

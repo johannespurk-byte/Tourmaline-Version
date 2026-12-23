@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_totem.h"
 #include "tourmaline_names.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -759,6 +760,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_MEGAEVOREACTING]                      = COMPOUND_STRING("{B_LAST_ITEM} is reacting to the Mega Ring!"), // Tourmaline: short, fits the box //actually displays the type of mega ring in inventory, but we didnt implement them :(
     [STRINGID_TOURMALINE_RAID]                      = COMPOUND_STRING(""),
     [STRINGID_TOURMALINE_BANNED_MOVE]               = COMPOUND_STRING(""),
+    [STRINGID_TOURMALINE_TOTEM]                     = COMPOUND_STRING(""),
     [STRINGID_MEGAEVOEVOLVED]                       = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} became Mega {B_BUFF1}!"), // Tourmaline: short, fits the box
     [STRINGID_DRASTICALLY]                          = gText_drastically,
     [STRINGID_SEVERELY]                             = gText_severely,
@@ -2674,7 +2676,11 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
     switch (stringID)
     {
     case STRINGID_INTROMSG: // first battle msg
-        if (Tourmaline_IsRaidActive())
+        if (Tourmaline_IsTotemActive())
+        {
+            stringPtr = Tourmaline_GetTotemIntroMessage();
+        }
+        else if (Tourmaline_IsRaidActive())
         {
             stringPtr = Tourmaline_GetRaidIntroMessage();
         }
@@ -3030,6 +3036,9 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
         break;
     case STRINGID_TOURMALINE_RAID:
         stringPtr = Tourmaline_GetRaidBattleMessage();
+        break;
+    case STRINGID_TOURMALINE_TOTEM:
+        stringPtr = Tourmaline_GetTotemBattleMessage();
         break;
     case STRINGID_TOURMALINE_BANNED_MOVE:
         stringPtr = Tourmaline_GetBannedMoveMessage();

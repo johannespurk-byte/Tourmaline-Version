@@ -576,8 +576,9 @@
 #define MUS_TM_ENC_ZINNIA           642 // Tourmaline: encounter theme, Zinnia
 #define MUS_TM_ENC_LILLIE           643 // Tourmaline: encounter theme, Lillie
 #define MUS_TM_INTRO_CUTE           644 // Tourmaline: the short intro once a save file exists
+#define MUS_TM_VS_TOTEM             645 // Tourmaline: battle theme, totem battles
 
-#define END_MUS                     644
+#define END_MUS                     645
 
 // These PH_* constants are phoneme sounds used by the "bard" NPC (see src/bard_music.c and src/mauville_old_man.c).
 // Each comes in a triplet of PH_*_BLEND, PH_*_HELD, and PH_*_SOLO, and the name of each triplet incorporates the English phonetic sound it represents.

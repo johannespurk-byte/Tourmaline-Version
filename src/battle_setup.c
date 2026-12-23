@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_totem.h"
 #include "data.h"
 #include "main.h"
 #include "battle.h"
@@ -724,6 +725,7 @@ static void CB2_EndWildBattle(void)
 
 static void CB2_EndScriptedWildBattle(void)
 {
+    Tourmaline_OnTotemBattleEnd();
     Tourmaline_OnRaidBattleEnd();
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
     ResetOamRange(0, 128);

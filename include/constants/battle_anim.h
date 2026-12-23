@@ -617,7 +617,8 @@ enum AnimBattler
 #define B_ANIM_TM_THUNDERSTORM          68 // Tourmaline weathers
 #define B_ANIM_TM_AURORA                69
 #define B_ANIM_TM_ECLIPSE               70
-#define NUM_B_ANIMS_GENERAL             71
+#define B_ANIM_TM_TOTEM_CALL            71 // Tourmaline: the totem calls for help
+#define NUM_B_ANIMS_GENERAL             72
 
 // special animations table (sBattleAnims_Special)
 #define B_ANIM_LVL_UP                   0

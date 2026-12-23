@@ -1025,6 +1025,7 @@ extern const u8 gBattleAnimSpecial_MonToSubstitute[];
 extern const u8 gBattleAnimSpecial_CriticalCaptureBallThrow[];
 extern const u8 gBattleAnimGeneral_ProtectedItself[];
 extern const u8 gBattleAnimGeneral_TourmalineRaidPhase[];
+extern const u8 gBattleAnimGeneral_TourmalineTotemCall[];
 extern const u8 gBattleAnimGeneral_TourmalineRaidShield[];
 extern const u8 gBattleAnimGeneral_TourmalineRaidAura[];
 extern const u8 gBattleAnimGeneral_TmThunderstorm[];

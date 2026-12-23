@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_totem.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_ai_main.h"
@@ -3492,6 +3493,7 @@ static void TryDoEventsBeforeFirstTurn(void)
                 if (!IsBattlerAlive(battler) || gBattleMons[battler].species == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
                     gAbsentBattlerFlags |= 1u << battler;
             }
+            Tourmaline_TotemOnBattleStart(); // Tourmaline: the player fights alone in a totem battle
         }
 
         // Allow for illegal abilities within tests.

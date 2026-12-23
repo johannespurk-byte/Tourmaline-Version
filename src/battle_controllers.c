@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_totem.h"
 #include "battle.h"
 #include "battle_ai_main.h"
 #include "battle_ai_util.h"
@@ -540,6 +541,9 @@ static void SetBattlePartyIds(void)
 
         if (HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS))
             gBattlerPartyIndexes[1] = PARTY_SLOT_0, gBattlerPartyIndexes[3] = PARTY_SLOT_0;
+        // Tourmaline: in a totem battle the player's second place stays empty
+        if (Tourmaline_TotemPlayerSolo())
+            gBattlerPartyIndexes[2] = gBattlerPartyIndexes[0];
     }
 }
 
@@ -2859,6 +2863,8 @@ void BtlController_HandleSpriteInvisibility(enum BattlerId battler)
 
 bool32 TwoPlayerIntroMons(enum BattlerId battler) // Double battle with both player Pokémon active.
 {
+    if (Tourmaline_TotemPlayerSolo()) // Tourmaline: in a totem battle the player fights alone
+        return FALSE;
     return (IsDoubleBattle() && IsValidForBattle(GetBattlerMon(battler ^ BIT_FLANK)));
 }
 

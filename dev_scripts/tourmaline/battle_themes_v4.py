@@ -516,6 +516,16 @@ THEMES = {
         prog=['1', '2', '7', '1'], b_prog=['4', '6', '2', '1'],
         motif=['5:2 4:1 3:1 2:2 1:2', '2:1 3:1 4:1 3:1 2:4', '5:2 6:1 8:1 9:2 8:2', '6:2 5:2 3:4'],
         b_motif=['8:3 9:1 10:2 9:2', '8:6 r:2']),
+    # totem battles: a frantic minor-key ritual with taiko, choir and a strings lead in C harmonic minor
+    'totem': dict(
+        key='C', mode='harmonic', bpm=166, lead='strings', lead_b='horn', comp=('riff', 'power_sync'),
+        bass=('synth', 'octave8'), drums='dnb', b_drums='tribal', d_drums='metal', perc=('taiko', 'taiko'),
+        pad='choir', counter='trumpet', extra='bell', form=['A', 'B', 'D', 'C', 'A2'], c_comp='arp16',
+        prog=['1', '6', '7', '5'], b_prog=['4', '5', '6', '5M'], d_prog=['6', '4', '5', '1'], d_lead='guitar',
+        d_comp='arp16',
+        motif=['1:1 2:1 3:2 5:2 3:2', '4:1 3:1 2:2 #7:4', '8:2 7:1 6:1 5:2 3:2', '5:4 r:4'],
+        b_motif=['10:2 9:1 8:1 7:2 8:2', '6:6 r:2'],
+        d_motif=['3:1 5:1 8:1 10:1 12:2 11:2', '10:2 8:2 7:4']),
 }
 
 # Encounter themes (when the trainer spots you): the same motif, lighter, in an 8-bar loop.
