@@ -22,3 +22,4 @@ plumeria.png  Plumeria overworld (3x4 sheet). Artist unknown, add here.
 lusamine.png  Lusamine overworld (3x4 sheet). Artist unknown, add here.
 gladion.png  Gladion overworld and front sprite sheet (2x). Artist unknown, add here.
 faba.png  Faba overworld (RPG Maker sheet, 2x). Artist unknown, add here.
+dulse_front.png, zossie_front.png, soliera_front.png, phyco_front.png  official artwork (Nintendo / The Pokémon Company), scaled down.

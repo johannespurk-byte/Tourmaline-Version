@@ -94,6 +94,14 @@ const u32 gTrainerFrontPic_Mable[] = INCGFX_U32("graphics/trainers/front_pics/ma
 const u16 gTrainerPalette_Mable[] = INCGFX_U16("graphics/trainers/front_pics/mable.png", ".gbapal");
 const u32 gTrainerFrontPic_Gladion[] = INCGFX_U32("graphics/trainers/front_pics/gladion.png", ".4bpp.smol");
 const u16 gTrainerPalette_Gladion[] = INCGFX_U16("graphics/trainers/front_pics/gladion.png", ".gbapal");
+const u32 gTrainerFrontPic_Dulse[] = INCGFX_U32("graphics/trainers/front_pics/dulse.png", ".4bpp.smol");
+const u16 gTrainerPalette_Dulse[] = INCGFX_U16("graphics/trainers/front_pics/dulse.png", ".gbapal");
+const u32 gTrainerFrontPic_Zossie[] = INCGFX_U32("graphics/trainers/front_pics/zossie.png", ".4bpp.smol");
+const u16 gTrainerPalette_Zossie[] = INCGFX_U16("graphics/trainers/front_pics/zossie.png", ".gbapal");
+const u32 gTrainerFrontPic_Soliera[] = INCGFX_U32("graphics/trainers/front_pics/soliera.png", ".4bpp.smol");
+const u16 gTrainerPalette_Soliera[] = INCGFX_U16("graphics/trainers/front_pics/soliera.png", ".gbapal");
+const u32 gTrainerFrontPic_Phyco[] = INCGFX_U32("graphics/trainers/front_pics/phyco.png", ".4bpp.smol");
+const u16 gTrainerPalette_Phyco[] = INCGFX_U16("graphics/trainers/front_pics/phyco.png", ".gbapal");
 const u32 gTrainerFrontPic_ShadowTriad[] = INCGFX_U32("graphics/trainers/front_pics/shadow_triad.png", ".4bpp.smol");
 const u16 gTrainerPalette_ShadowTriad[] = INCGFX_U16("graphics/trainers/front_pics/shadow_triad.png", ".gbapal");
 const u32 gTrainerFrontPic_Hilbert[] = INCGFX_U32("graphics/trainers/front_pics/hilbert.png", ".4bpp.smol");
@@ -1566,6 +1574,22 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_GLADION] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Gladion, gTrainerPalette_Gladion),
+    },
+    [TRAINER_PIC_DULSE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Dulse, gTrainerPalette_Dulse),
+    },
+    [TRAINER_PIC_ZOSSIE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Zossie, gTrainerPalette_Zossie),
+    },
+    [TRAINER_PIC_SOLIERA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Soliera, gTrainerPalette_Soliera),
+    },
+    [TRAINER_PIC_PHYCO] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Phyco, gTrainerPalette_Phyco),
     },
 #undef PLAYER_CHAR_PIC
 };

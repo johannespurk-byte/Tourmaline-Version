@@ -332,3 +332,12 @@ for d, r in {'down': 0, 'left': 1, 'up': 3}.items():
         cell = halve_best(src.crop((64 * c, 64 * r, 64 * c + 64, 64 * r + 64)))
         frames[(d, n)] = (cell, cell.height - 1)
 save(sheet(frames, feet=30), OW_OUT + 'faba.png')
+
+# ------------------------------------------------------------ Ultra Recon Squad: Dulse, Zossie, Soliera and Phyco (official artwork, head to thighs)
+for name, frac in (('dulse', 0.62), ('zossie', 0.62), ('soliera', 0.55), ('phyco', 0.6)):
+    art = Image.open(SRC + name + '_front.png').convert('RGBA')
+    art = art.crop(art.getbbox())
+    art = art.crop((0, 0, art.width, round(art.height * frac)))
+    art = art.crop(art.getbbox())
+    k = min(64 / art.width, 64 / art.height)
+    save(front(scale(art, (round(art.width * k), round(art.height * k)))), PIC_OUT + name + '.png')
