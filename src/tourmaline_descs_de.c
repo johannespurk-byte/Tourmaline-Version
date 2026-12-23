@@ -2382,6 +2382,246 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
     [MOVE_MALIGNANT_CHAIN] = COMPOUND_STRING(
         "Ätzende Kette. Vergiftet\n"
         "evtl. schwer."),
+    [MOVE_RUSH_STRIKE] = COMPOUND_STRING(
+        "Stürmt mit voller Wucht los.\n"
+        "Hohe Volltrefferquote."),
+    [MOVE_WILD_SWIPE] = COMPOUND_STRING(
+        "{FONT_NARROW}Schlägt wild um sich und trifft\n"
+        "zweimal hintereinander."),
+    [MOVE_PRISM_BEAM] = COMPOUND_STRING(
+        "{FONT_NARROW}Ein Strahl aus Regenbogenlicht.\n"
+        "Senkt evtl. die Spez.-Vert."),
+    [MOVE_LAST_STAND] = COMPOUND_STRING(
+        "{FONT_NARROW}Ein schwerer Schlag mit aller\n"
+        "Kraft. Senkt die eigene Init."),
+    [MOVE_PALM_BURST] = COMPOUND_STRING(
+        "{FONT_NARROW}Feuert Aura aus der Handfläche.\n"
+        "Senkt evtl. die Spez.-Vert."),
+    [MOVE_SPINNING_KICK] = COMPOUND_STRING(
+        "{FONT_NARROWER}Ein schneller Tritt aus der Drehung.\n"
+        "Hohe Volltrefferquote."),
+    [MOVE_SHOULDER_THROW] = COMPOUND_STRING(
+        "{FONT_NARROW}Wirft das Ziel über die\n"
+        "Schulter. Senkt evtl. die Vert."),
+    [MOVE_RISING_UPPERCUT] = COMPOUND_STRING(
+        "{FONT_NARROW}Ein steigender Aufwärtshaken.\n"
+        "Ziel schreckt evtl. zurück."),
+    [MOVE_GALE_TALONS] = COMPOUND_STRING(
+        "{FONT_NARROW}Schlitzt mit windschnellen\n"
+        "Krallen. Hohe Volltrefferquote."),
+    [MOVE_SKY_LANCE] = COMPOUND_STRING(
+        "Stürzt wie eine Lanze aus\n"
+        "dem Himmel auf das Ziel."),
+    [MOVE_TAILWIND_BURST] = COMPOUND_STRING(
+        "Ein Windstoß, der auch die\n"
+        "eigene Initiative erhöht."),
+    [MOVE_DOWNDRAFT] = COMPOUND_STRING(
+        "{FONT_NARROW}Ein drückender Fallwind. Senkt\n"
+        "evtl. die Init. des Ziels."),
+    [MOVE_TOXIN_BITE] = COMPOUND_STRING(
+        "Ein Biss voller Gift.\n"
+        "Vergiftet das Ziel evtl."),
+    [MOVE_ACID_RAIN] = COMPOUND_STRING(
+        "{FONT_NARROWER}Säureregen trifft beide Gegner. Senkt\n"
+        "evtl. die Spez.-Vert."),
+    [MOVE_VENOM_LASH] = COMPOUND_STRING(
+        "{FONT_NARROW}Peitscht mit giftigem Schweif.\n"
+        "Kann schwer vergiften."),
+    [MOVE_MIASMA] = COMPOUND_STRING(
+        "Hüllt das Ziel in giftige\n"
+        "Dämpfe. Vergiftet es evtl."),
+    [MOVE_CORROSIVE_CLAW] = COMPOUND_STRING(
+        "{FONT_NARROW}Klauen, die Panzer zersetzen.\n"
+        "Senkt evtl. die Vert."),
+    [MOVE_DUNE_CRASH] = COMPOUND_STRING(
+        "{FONT_NARROWER}Kracht mit einer Sandwelle heran. Senkt\n"
+        "evtl. die Genauigkeit."),
+    [MOVE_MUD_WAVE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Eine Schlammwelle trifft beide Gegner.\n"
+        "Senkt evtl. die Genauigkeit."),
+    [MOVE_EARTH_FANG] = COMPOUND_STRING(
+        "{FONT_NARROW}Beißt mit steinharten Zähnen.\n"
+        "Ziel schreckt evtl. zurück."),
+    [MOVE_QUAKE_FIST] = COMPOUND_STRING(
+        "{FONT_NARROWER}Ein Hieb, der den Boden beben lässt. Ziel\n"
+        "schreckt evtl. zurück."),
+    [MOVE_BOULDER_SMASH] = COMPOUND_STRING(
+        "{FONT_NARROWER}Schmettert einen Felsbrocken auf das\n"
+        "Ziel. Kann Zurückschrecken auslösen."),
+    [MOVE_CRYSTAL_BEAM] = COMPOUND_STRING(
+        "{FONT_NARROW}Ein Lichtstrahl aus Kristallen.\n"
+        "Senkt evtl. die Spez.-Vert."),
+    [MOVE_GRAVEL_SHOT] = COMPOUND_STRING(
+        "Verschießt zwei spitze\n"
+        "Steine hintereinander."),
+    [MOVE_STONE_FANG] = COMPOUND_STRING(
+        "Beißt mit felsigen Zähnen.\n"
+        "Ziel schreckt evtl. zurück."),
+    [MOVE_GEODE_SLAM] = COMPOUND_STRING(
+        "Schleudert eine riesige\n"
+        "Geode. Schwer zu zielen."),
+    [MOVE_STINGER_RUSH] = COMPOUND_STRING(
+        "Stürmt mit Stacheln heran.\n"
+        "Vergiftet evtl."),
+    [MOVE_SWARM_STRIKE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Ein Schwarm trifft beide Gegner. Senkt\n"
+        "evtl. den Spez.-Angr."),
+    [MOVE_MANTIS_SLASH] = COMPOUND_STRING(
+        "Schlitzt mit Sichelarmen.\n"
+        "Hohe Volltrefferquote."),
+    [MOVE_CHITIN_RAM] = COMPOUND_STRING(
+        "{FONT_NARROW}Rammt mit hartem Panzer. Erhöht\n"
+        "evtl. die eigene Vert."),
+    [MOVE_NECTAR_SIP] = COMPOUND_STRING(
+        "Saugt Energie wie Nektar.\n"
+        "Heilt den Anwender."),
+    [MOVE_SOUL_REND] = COMPOUND_STRING(
+        "{FONT_NARROW}Reißt an der Seele des Ziels.\n"
+        "Hohe Volltrefferquote."),
+    [MOVE_PHANTOM_WAIL] = COMPOUND_STRING(
+        "Ein geisterhaftes Klagen.\n"
+        "Senkt evtl. die Spez.-Vert."),
+    [MOVE_GRAVE_GRIP] = COMPOUND_STRING(
+        "{FONT_NARROW}Packt mit eisiger Geisterhand\n"
+        "zu. Senkt evtl. die Init."),
+    [MOVE_SPIRIT_DRAIN] = COMPOUND_STRING(
+        "Saugt den Geist des Ziels\n"
+        "aus. Heilt den Anwender."),
+    [MOVE_HAUNT_FANG] = COMPOUND_STRING(
+        "Ein unheimlicher Biss.\n"
+        "Verwirrt das Ziel evtl."),
+    [MOVE_IRON_FANGS] = COMPOUND_STRING(
+        "Beißt mit eisernen Zähnen.\n"
+        "Ziel schreckt evtl. zurück."),
+    [MOVE_STEEL_VOLLEY] = COMPOUND_STRING(
+        "{FONT_NARROW}Verschießt 2 bis 5\n"
+        "Stahlsplitter hintereinander."),
+    [MOVE_CHROME_BEAM] = COMPOUND_STRING(
+        "{FONT_NARROW}Ein Strahl aus poliertem Chrom.\n"
+        "Senkt evtl. die Spez.-Vert."),
+    [MOVE_STEEL_EDGE] = COMPOUND_STRING(
+        "{FONT_NARROW}Trifft mit scharfer Stahlkante.\n"
+        "Hohe Volltrefferquote."),
+    [MOVE_ANVIL_DROP] = COMPOUND_STRING(
+        "{FONT_NARROWER}Fällt wie ein Amboss auf das Ziel. Kann\n"
+        "Zurückschrecken auslösen."),
+    [MOVE_EMBER_CLAW] = COMPOUND_STRING(
+        "{FONT_NARROW}Schlitzt mit glühenden Klauen.\n"
+        "Verbrennt das Ziel evtl."),
+    [MOVE_INFERNO_WAVE] = COMPOUND_STRING(
+        "{FONT_NARROW}Eine Feuerwelle trifft beide\n"
+        "Gegner. Verbrennt evtl."),
+    [MOVE_MAGMA_FIST] = COMPOUND_STRING(
+        "{FONT_NARROW}Ein Hieb aus glühendem Gestein.\n"
+        "Verbrennt das Ziel evtl."),
+    [MOVE_PHOENIX_DIVE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Ein Feuersturz, der auch dem Anwender\n"
+        "schadet. Verbrennt evtl."),
+    [MOVE_AQUA_FANG] = COMPOUND_STRING(
+        "{FONT_NARROW}Beißt mit Zähnen aus Wasser.\n"
+        "Ziel schreckt evtl. zurück."),
+    [MOVE_TIDAL_CRASH] = COMPOUND_STRING(
+        "Kracht wie eine Flutwelle\n"
+        "auf das Ziel."),
+    [MOVE_RIPTIDE] = COMPOUND_STRING(
+        "{FONT_NARROW}Eine starke Strömung zieht das\n"
+        "Ziel. Senkt evtl. die Init."),
+    [MOVE_TORRENT_BLADE] = COMPOUND_STRING(
+        "{FONT_NARROW}Eine Klinge aus reißendem\n"
+        "Wasser. Hohe Volltrefferquote."),
+    [MOVE_THORN_LASH] = COMPOUND_STRING(
+        "{FONT_NARROW}Peitscht mit dornigen Ranken.\n"
+        "Vergiftet das Ziel evtl."),
+    [MOVE_POLLEN_STORM] = COMPOUND_STRING(
+        "{FONT_NARROW}Ein Pollensturm trifft beide\n"
+        "Gegner. Schläfert evtl. ein."),
+    [MOVE_ROOT_CRUSH] = COMPOUND_STRING(
+        "{FONT_NARROW}Wurzeln brechen unter dem Ziel\n"
+        "hervor. Senkt evtl. die Init."),
+    [MOVE_SAP_SIPHON] = COMPOUND_STRING(
+        "{FONT_NARROW}Saugt Kraft wie Pflanzensaft.\n"
+        "Heilt den Anwender."),
+    [MOVE_BRAMBLE_SPEAR] = COMPOUND_STRING(
+        "Trifft mit einem spitzen\n"
+        "Dorn immer zuerst."),
+    [MOVE_ARC_LASH] = COMPOUND_STRING(
+        "{FONT_NARROW}Peitscht mit einem Lichtbogen.\n"
+        "Paralysiert das Ziel evtl."),
+    [MOVE_STORM_COIL] = COMPOUND_STRING(
+        "{FONT_NARROW}Entlädt eine geladene\n"
+        "Blitzspule. Paralysiert evtl."),
+    [MOVE_STATIC_SNAP] = COMPOUND_STRING(
+        "Ein schneller Funkenschlag,\n"
+        "der immer zuerst trifft."),
+    [MOVE_ION_CANNON] = COMPOUND_STRING(
+        "{FONT_NARROW}Ein gewaltiger Ionenstoß. Senkt\n"
+        "den eigenen Spez.-Angr."),
+    [MOVE_MIND_BLADE] = COMPOUND_STRING(
+        "{FONT_NARROW}Eine Klinge aus Psychokraft.\n"
+        "Hohe Volltrefferquote."),
+    [MOVE_PSI_LANCE] = COMPOUND_STRING(
+        "{FONT_NARROW}Eine Lanze aus Psychokraft.\n"
+        "Senkt evtl. die Spez.-Vert."),
+    [MOVE_MIND_CRUSH] = COMPOUND_STRING(
+        "{FONT_NARROWER}Drückt das Ziel mit Geisteskraft nieder.\n"
+        "Verwirrt evtl."),
+    [MOVE_DREAM_SIPHON] = COMPOUND_STRING(
+        "Saugt die Träume des Ziels\n"
+        "aus. Heilt den Anwender."),
+    [MOVE_GLACIER_CRASH] = COMPOUND_STRING(
+        "{FONT_NARROWER}Lässt einen Gletscher auf das Ziel\n"
+        "stürzen. Es schreckt evtl. zurück."),
+    [MOVE_FROST_SPEAR] = COMPOUND_STRING(
+        "Schleudert einen Eisspeer.\n"
+        "Hohe Volltrefferquote."),
+    [MOVE_COLD_SNAP] = COMPOUND_STRING(
+        "{FONT_NARROW}Plötzlicher Frost trifft beide\n"
+        "Gegner. Senkt evtl. die Init."),
+    [MOVE_DIAMOND_FROST] = COMPOUND_STRING(
+        "Glitzernder Frost, der das\n"
+        "Ziel evtl. einfriert."),
+    [MOVE_HAIL_STRIKE] = COMPOUND_STRING(
+        "Bewirft das Ziel zweimal\n"
+        "hintereinander mit Hagel."),
+    [MOVE_DRACONIC_FANGS] = COMPOUND_STRING(
+        "Beißt mit Drachenzähnen.\n"
+        "Ziel schreckt evtl. zurück."),
+    [MOVE_WYRM_BREATH] = COMPOUND_STRING(
+        "{FONT_NARROW}Speit uraltes Drachenfeuer.\n"
+        "Senkt evtl. die Spez.-Vert."),
+    [MOVE_SCALE_STORM] = COMPOUND_STRING(
+        "{FONT_NARROW}Ein Sturm aus spitzen Schuppen\n"
+        "trifft beide Gegner."),
+    [MOVE_WYVERN_STRIKE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Ein Drachenhieb mit aller Kraft. Senkt\n"
+        "eigene Vert. und Spez.-Vert."),
+    [MOVE_BACK_STAB] = COMPOUND_STRING(
+        "Trifft von hinten. Immer\n"
+        "ein Volltreffer."),
+    [MOVE_MALICE_WAVE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Eine Welle der Bosheit trifft beide\n"
+        "Gegner. Kann Zurückschrecken auslösen."),
+    [MOVE_SHADOW_MUG] = COMPOUND_STRING(
+        "{FONT_NARROW}Überfällt das Ziel aus dem\n"
+        "Dunkel. Senkt evtl. die Vert."),
+    [MOVE_FIEND_FIST] = COMPOUND_STRING(
+        "Ein bösartiger Hieb. Ziel\n"
+        "schreckt evtl. zurück."),
+    [MOVE_PIXIE_STRIKE] = COMPOUND_STRING(
+        "Ein schelmischer Hieb.\n"
+        "Senkt evtl. den Angriff."),
+    [MOVE_STARLIGHT] = COMPOUND_STRING(
+        "{FONT_NARROW}Ein Strahl aus Sternenlicht.\n"
+        "Senkt evtl. den Spez.-Angr."),
+    [MOVE_FAIRY_RING] = COMPOUND_STRING(
+        "Ein Feenring saugt das Ziel\n"
+        "aus. Heilt den Anwender."),
+    [MOVE_GLITTER_DASH] = COMPOUND_STRING(
+        "Ein glitzernder Sprint, der\n"
+        "immer zuerst trifft."),
+    [MOVE_WISH_COMET] = COMPOUND_STRING(
+        "{FONT_NARROWER}Ruft einen Wunschkometen herab. Senkt\n"
+        "evtl. die Spez.-Vert."),
     [MOVE_BREAKNECK_BLITZ] = COMPOUND_STRING(
         "Z-Attacke. Stärke hängt\n"
         "von der Basis-Attacke ab."),
