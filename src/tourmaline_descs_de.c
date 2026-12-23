@@ -6666,7 +6666,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_WONDER_GUARD] = COMPOUND_STRING(
         "{FONT_NARROWER}Nur sehr effektive Treffer schaden."),
     [ABILITY_LEVITATE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Volle Immunität gegen alle Boden-Att.."),
+        "{FONT_NARROWER}Schwebt: immun gegen Boden, dritter Typ Flug."),
     [ABILITY_EFFECT_SPORE] = COMPOUND_STRING(
         "Gibt bei Kontakt Sporen ab."),
     [ABILITY_SYNCHRONIZE] = COMPOUND_STRING(
@@ -7057,6 +7057,98 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
         "{FONT_NARROWER}Lässt bei Kampfantritt ein Polarlicht erstrahlen."),
     [ABILITY_ECLIPSE_CALL] = COMPOUND_STRING(
         "{FONT_NARROWER}Ruft bei Kampfantritt eine Finsternis herbei."),
+    [ABILITY_EMBER_SOUL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Gibt ihm den Typ Feuer als dritten Typ."),
+    [ABILITY_TIDE_SOUL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Gibt ihm den Typ Wasser als dritten Typ."),
+    [ABILITY_GROVE_SOUL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Gibt ihm den Typ Pflanze als dritten Typ."),
+    [ABILITY_SPARK_SOUL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Gibt ihm den Typ Elektro als dritten Typ."),
+    [ABILITY_FROST_SOUL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Gibt ihm den Typ Eis als dritten Typ."),
+    [ABILITY_WARRIOR_SOUL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Gibt ihm den Typ Kampf als dritten Typ."),
+    [ABILITY_VENOM_SOUL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Gibt ihm den Typ Gift als dritten Typ."),
+    [ABILITY_EARTH_SOUL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Gibt ihm den Typ Boden als dritten Typ."),
+    [ABILITY_SKY_SOUL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Gibt ihm den Typ Flug als dritten Typ."),
+    [ABILITY_PSI_SOUL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Gibt ihm den Typ Psycho als dritten Typ."),
+    [ABILITY_SWARM_SOUL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Gibt ihm den Typ Käfer als dritten Typ."),
+    [ABILITY_STONE_SOUL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Gibt ihm den Typ Gestein als dritten Typ."),
+    [ABILITY_PHANTOM_SOUL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Gibt ihm den Typ Geist als dritten Typ."),
+    [ABILITY_DRAGON_SOUL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Gibt ihm den Typ Drache als dritten Typ."),
+    [ABILITY_SHADE_SOUL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Gibt ihm den Typ Unlicht als dritten Typ."),
+    [ABILITY_STEEL_SOUL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Gibt ihm den Typ Stahl als dritten Typ."),
+    [ABILITY_FAE_SOUL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Gibt ihm den Typ Fee als dritten Typ."),
+    [ABILITY_ECHO_SOUL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Gibt ihm den Typ Schall als dritten Typ."),
+    [ABILITY_PSI_OVERLORD] = COMPOUND_STRING(
+        "{FONT_NARROWER}Psycho-Attacken und sehr effektive Treffer sind stärker."),
+    [ABILITY_ORIGIN_GENE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Erhöht beim Eintritt Angriff und Spezial-Angriff."),
+    [ABILITY_GLACIAL_WINGS] = COMPOUND_STRING(
+        "{FONT_NARROWER}Stärkere Eis-Attacken, nimmt weniger Feuer/Gestein."),
+    [ABILITY_THUNDER_WINGS] = COMPOUND_STRING(
+        "{FONT_NARROWER}Stärkere Elektro-Attacken, Treffer können paralysieren."),
+    [ABILITY_PHOENIX_FLAME] = COMPOUND_STRING(
+        "{FONT_NARROWER}Stärkere Feuer-Attacken, heilt sich jede Runde etwas."),
+    [ABILITY_STORM_GUARDIAN] = COMPOUND_STRING(
+        "{FONT_NARROWER}Nimmt viel weniger Schaden, vor allem von Spezial-Attacken."),
+    [ABILITY_HOLY_PHOENIX] = COMPOUND_STRING(
+        "{FONT_NARROWER}Heilt sich jede Runde und bekommt keine Statusprobleme."),
+    [ABILITY_THUNDER_BEAST] = COMPOUND_STRING(
+        "{FONT_NARROWER}Stärkere Elektro-Attacken, bei vollen KP mit Vorrang."),
+    [ABILITY_VOLCANO_BEAST] = COMPOUND_STRING(
+        "{FONT_NARROWER}Stärkere Feuer-Attacken, ein K.O. erhöht den Angriff."),
+    [ABILITY_PURE_SPRING] = COMPOUND_STRING(
+        "{FONT_NARROWER}Stärkere Wasser-Attacken und keine Statusprobleme."),
+    [ABILITY_TIME_BLOOM] = COMPOUND_STRING(
+        "{FONT_NARROWER}Stärkere Pflanzen-Attacken, heilt sich jede Runde."),
+    [ABILITY_LIVING_STONE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Stärkere Gestein-Attacken, weniger physischer Schaden."),
+    [ABILITY_LIVING_ICE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Stärkere Eis-Attacken, weniger Spezial-Schaden."),
+    [ABILITY_LIVING_STEEL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Nimmt von jeder Attacke weniger Schaden."),
+    [ABILITY_EON_SHIELD] = COMPOUND_STRING(
+        "{FONT_NARROWER}Weniger Spezial-Schaden, heilt sich jede Runde."),
+    [ABILITY_EON_LANCE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Verstärkt Drachen- und Psycho-Attacken."),
+    [ABILITY_WISH_STAR] = COMPOUND_STRING(
+        "{FONT_NARROWER}Verstärkt Stahl- und Psycho-Attacken."),
+    [ABILITY_COSMIC_VIRUS] = COMPOUND_STRING(
+        "{FONT_NARROWER}Erhöht beim Eintritt die Initiative, sehr effektive Treffer stärker."),
+    [ABILITY_TIME_LORD] = COMPOUND_STRING(
+        "{FONT_NARROWER}Verstärkt Drachen- und Stahl-Attacken."),
+    [ABILITY_SPACE_LORD] = COMPOUND_STRING(
+        "{FONT_NARROWER}Verstärkt Drachen- und Wasser-Attacken."),
+    [ABILITY_SHADOW_LORD] = COMPOUND_STRING(
+        "{FONT_NARROWER}Verstärkt Geist- und Drachen-Attacken."),
+    [ABILITY_MAGMA_CORE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Stärkere Feuer-Attacken, weniger Wasser/Boden-Schaden."),
+    [ABILITY_LUNAR_VEIL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Weniger Spezial-Schaden, kann nicht einschlafen."),
+    [ABILITY_NIGHTMARE_LORD] = COMPOUND_STRING(
+        "{FONT_NARROWER}Stärkere Unlicht-Attacken, Treffer können einschläfern."),
+    [ABILITY_MIND_KEEPER] = COMPOUND_STRING(
+        "{FONT_NARROWER}Nimmt von jeder Attacke weniger Schaden."),
+    [ABILITY_HEART_KEEPER] = COMPOUND_STRING(
+        "{FONT_NARROWER}Heilt sich jede Runde und bekommt keine Statusprobleme."),
+    [ABILITY_WILL_KEEPER] = COMPOUND_STRING(
+        "{FONT_NARROWER}Stärkere Psycho-Attacken, erhöht beim Eintritt Initiative."),
+    [ABILITY_SWORD_OATH] = COMPOUND_STRING(
+        "{FONT_NARROWER}Stärkere Schneide-Attacken, ein K.O. erhöht den Angriff."),
     [ABILITY_PSYCHIC_SURGE] = COMPOUND_STRING(
         "Erzeugt ein Psychofeld."),
     [ABILITY_MISTY_SURGE] = COMPOUND_STRING(

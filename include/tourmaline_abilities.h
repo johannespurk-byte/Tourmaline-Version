@@ -29,6 +29,7 @@ enum TmAbilityKind
     TMA_CAT_RESIST,     // a = 0 physical / 1 special, b = damage percent
     TMA_SE_BOOST,       // a = percent on super effective hits
     TMA_STATUS_IMMUNE,  // a = TMS_* mask
+    TMA_ADD_TYPE,       // a = type: it gets this type as a third type when it enters
 };
 
 enum TmAbilityFlag

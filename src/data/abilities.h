@@ -209,7 +209,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_LEVITATE] =
     {
         .name = _("Levitate"),
-        .description = COMPOUND_STRING("Not hit by Ground attacks."),
+        .description = COMPOUND_STRING("Floats: Ground immune and a third Flying type."),
         .aiRating = 7,
         .breakable = TRUE,
     },
@@ -1842,6 +1842,328 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Eclipse Call"),
         .description = COMPOUND_STRING("Summons an eclipse."),
         .aiRating = 8,
+    },
+
+    [ABILITY_EMBER_SOUL] =
+    {
+        .name = _("Ember Soul"),
+        .description = COMPOUND_STRING("Gives it the Fire type as a third type."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_TIDE_SOUL] =
+    {
+        .name = _("Tide Soul"),
+        .description = COMPOUND_STRING("Gives it the Water type as a third type."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_GROVE_SOUL] =
+    {
+        .name = _("Grove Soul"),
+        .description = COMPOUND_STRING("Gives it the Grass type as a third type."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_SPARK_SOUL] =
+    {
+        .name = _("Spark Soul"),
+        .description = COMPOUND_STRING("Gives it the Electric type as a third type."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_FROST_SOUL] =
+    {
+        .name = _("Frost Soul"),
+        .description = COMPOUND_STRING("Gives it the Ice type as a third type."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_WARRIOR_SOUL] =
+    {
+        .name = _("Warrior Soul"),
+        .description = COMPOUND_STRING("Gives it the Fighting type as a third type."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_VENOM_SOUL] =
+    {
+        .name = _("Venom Soul"),
+        .description = COMPOUND_STRING("Gives it the Poison type as a third type."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_EARTH_SOUL] =
+    {
+        .name = _("Earth Soul"),
+        .description = COMPOUND_STRING("Gives it the Ground type as a third type."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_SKY_SOUL] =
+    {
+        .name = _("Sky Soul"),
+        .description = COMPOUND_STRING("Gives it the Flying type as a third type."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_PSI_SOUL] =
+    {
+        .name = _("Psi Soul"),
+        .description = COMPOUND_STRING("Gives it the Psychic type as a third type."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_SWARM_SOUL] =
+    {
+        .name = _("Swarm Soul"),
+        .description = COMPOUND_STRING("Gives it the Bug type as a third type."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_STONE_SOUL] =
+    {
+        .name = _("Stone Soul"),
+        .description = COMPOUND_STRING("Gives it the Rock type as a third type."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_PHANTOM_SOUL] =
+    {
+        .name = _("Phantom Soul"),
+        .description = COMPOUND_STRING("Gives it the Ghost type as a third type."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_DRAGON_SOUL] =
+    {
+        .name = _("Dragon Soul"),
+        .description = COMPOUND_STRING("Gives it the Dragon type as a third type."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_SHADE_SOUL] =
+    {
+        .name = _("Shade Soul"),
+        .description = COMPOUND_STRING("Gives it the Dark type as a third type."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_STEEL_SOUL] =
+    {
+        .name = _("Steel Soul"),
+        .description = COMPOUND_STRING("Gives it the Steel type as a third type."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_FAE_SOUL] =
+    {
+        .name = _("Fae Soul"),
+        .description = COMPOUND_STRING("Gives it the Fairy type as a third type."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_ECHO_SOUL] =
+    {
+        .name = _("Echo Soul"),
+        .description = COMPOUND_STRING("Gives it the Sound type as a third type."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_PSI_OVERLORD] =
+    {
+        .name = _("Psi Overlord"),
+        .description = COMPOUND_STRING("Psychic moves and super effective hits are stronger."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_ORIGIN_GENE] =
+    {
+        .name = _("Origin Gene"),
+        .description = COMPOUND_STRING("Raises Attack and Sp. Atk when it enters battle."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_GLACIAL_WINGS] =
+    {
+        .name = _("Glacial Wings"),
+        .description = COMPOUND_STRING("Stronger Ice moves; takes less from Fire and Rock."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_THUNDER_WINGS] =
+    {
+        .name = _("Thunder Wings"),
+        .description = COMPOUND_STRING("Stronger Electric moves; its hits may paralyze."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_PHOENIX_FLAME] =
+    {
+        .name = _("Phoenix Flame"),
+        .description = COMPOUND_STRING("Stronger Fire moves; heals a little every turn."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_STORM_GUARDIAN] =
+    {
+        .name = _("Storm Guardian"),
+        .description = COMPOUND_STRING("Takes much less damage, above all from special moves."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_HOLY_PHOENIX] =
+    {
+        .name = _("Holy Phoenix"),
+        .description = COMPOUND_STRING("Heals every turn and cannot get a status problem."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_THUNDER_BEAST] =
+    {
+        .name = _("Thunder Beast"),
+        .description = COMPOUND_STRING("Stronger Electric moves, which go first at full HP."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_VOLCANO_BEAST] =
+    {
+        .name = _("Volcano Beast"),
+        .description = COMPOUND_STRING("Stronger Fire moves; a KO raises its Attack."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_PURE_SPRING] =
+    {
+        .name = _("Pure Spring"),
+        .description = COMPOUND_STRING("Stronger Water moves and no status problems."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_TIME_BLOOM] =
+    {
+        .name = _("Time Bloom"),
+        .description = COMPOUND_STRING("Stronger Grass moves; heals every turn."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_LIVING_STONE] =
+    {
+        .name = _("Living Stone"),
+        .description = COMPOUND_STRING("Stronger Rock moves; takes less physical damage."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_LIVING_ICE] =
+    {
+        .name = _("Living Ice"),
+        .description = COMPOUND_STRING("Stronger Ice moves; takes less special damage."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_LIVING_STEEL] =
+    {
+        .name = _("Living Steel"),
+        .description = COMPOUND_STRING("Takes less damage from every attack."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_EON_SHIELD] =
+    {
+        .name = _("Eon Shield"),
+        .description = COMPOUND_STRING("Takes less special damage and heals every turn."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_EON_LANCE] =
+    {
+        .name = _("Eon Lance"),
+        .description = COMPOUND_STRING("Powers up Dragon and Psychic moves."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_WISH_STAR] =
+    {
+        .name = _("Wish Star"),
+        .description = COMPOUND_STRING("Powers up Steel and Psychic moves."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_COSMIC_VIRUS] =
+    {
+        .name = _("Cosmic Virus"),
+        .description = COMPOUND_STRING("Raises Speed on entry; super effective hits hurt more."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_TIME_LORD] =
+    {
+        .name = _("Time Lord"),
+        .description = COMPOUND_STRING("Powers up Dragon and Steel moves."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_SPACE_LORD] =
+    {
+        .name = _("Space Lord"),
+        .description = COMPOUND_STRING("Powers up Dragon and Water moves."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_SHADOW_LORD] =
+    {
+        .name = _("Shadow Lord"),
+        .description = COMPOUND_STRING("Powers up Ghost and Dragon moves."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_MAGMA_CORE] =
+    {
+        .name = _("Magma Core"),
+        .description = COMPOUND_STRING("Stronger Fire moves; takes less from Water and Ground."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_LUNAR_VEIL] =
+    {
+        .name = _("Lunar Veil"),
+        .description = COMPOUND_STRING("Takes less special damage and cannot fall asleep."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_NIGHTMARE_LORD] =
+    {
+        .name = _("Nightmare Lord"),
+        .description = COMPOUND_STRING("Stronger Dark moves; its hits may put foes to sleep."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_MIND_KEEPER] =
+    {
+        .name = _("Mind Keeper"),
+        .description = COMPOUND_STRING("Takes less damage from every attack."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_HEART_KEEPER] =
+    {
+        .name = _("Heart Keeper"),
+        .description = COMPOUND_STRING("Heals every turn and cannot get a status problem."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_WILL_KEEPER] =
+    {
+        .name = _("Will Keeper"),
+        .description = COMPOUND_STRING("Stronger Psychic moves; raises Speed on entry."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_SWORD_OATH] =
+    {
+        .name = _("Sword Oath"),
+        .description = COMPOUND_STRING("Stronger slicing moves; a KO raises its Attack."),
+        .aiRating = 9,
     },
 
     [ABILITY_MISTY_SURGE] =

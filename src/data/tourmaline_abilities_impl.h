@@ -284,6 +284,10 @@ u32 TmAbility_OnSwitchIn(enum BattlerId battler, enum Ability ability)
     {
         switch (e->kind)
         {
+        case TMA_ADD_TYPE: // Tourmaline: a third type, without a message
+            if (!IS_BATTLER_OF_TYPE(battler, e->a))
+                gBattleMons[battler].types[2] = e->a;
+            break;
         case TMA_ENTRY_LOWER:
             if (!IsOpposingSideEmpty(battler))
             {
