@@ -9,6 +9,7 @@
 #include "battle_hold_effects.h"
 #include "battle_interface.h"
 #include "battle_main.h"
+#include "tourmaline_abilities.h"
 #include "battle_message.h"
 #include "battle_pyramid.h"
 #include "battle_safari.h"
@@ -4425,13 +4426,14 @@ u32 GetBattlerTotalSpeedStat(enum BattlerId battler, enum Ability ability, enum 
     else if (ability == ABILITY_SURGE_SURFER && gFieldTimers.terrain == B_TERRAIN_ELECTRIC)
         speed *= 2;
     else if (ability == ABILITY_SLOW_START && gBattleMons[battler].volatiles.slowStartTimer != 0)
-        speed /= 2;
+        speed = (speed * 150) / 100; // Tourmaline: Quick Start
     else if ((ability == ABILITY_PROTOSYNTHESIS && !gBattleMons[battler].volatiles.transformed && weather & B_WEATHER_SUN) || gBattleMons[battler].volatiles.boosterEnergyActivated)
         speed = (GetParadoxBoostedStatId(battler) == STAT_SPEED) ? (speed * 150) / 100 : speed;
     else if (ability == ABILITY_QUARK_DRIVE && !(gBattleMons[battler].volatiles.transformed) && (gFieldTimers.terrain == B_TERRAIN_ELECTRIC || gBattleMons[battler].volatiles.boosterEnergyActivated))
         speed = (GetParadoxBoostedStatId(battler) == STAT_SPEED) ? (speed * 150) / 100 : speed;
     else if (ability == ABILITY_UNBURDEN && gBattleMons[battler].volatiles.unburdenActive)
         speed *= 2;
+    speed = speed * TmAbility_SpeedPercent(battler, ability) / 100;
 
     // player's badge boost
     if (!HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER)
@@ -4520,6 +4522,10 @@ s32 GetBattleMovePriority(enum BattlerId battler, enum Ability ability, enum Mov
     else if (ability == ABILITY_TRIAGE && IsHealingMove(move))
     {
         priority += 3;
+    }
+    else if (TmAbility_PriorityBoost(battler, ability, move))
+    {
+        priority++;
     }
 
     return priority;
@@ -5544,7 +5550,7 @@ enum Type TrySetAteType(enum Move move, enum BattlerId battlerAtk, enum Ability 
         ateType = TYPE_DRAGON;
         break;
     default:
-        ateType = TYPE_NONE;
+        ateType = TmAbility_AteType(attackerAbility);
         break;
     }
 

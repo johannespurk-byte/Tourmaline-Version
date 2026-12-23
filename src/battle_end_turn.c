@@ -3,6 +3,7 @@
 #include "battle_hold_effects.h"
 #include "battle_setup.h"
 #include "battle_util.h"
+#include "tourmaline_abilities.h"
 #include "battle_controllers.h"
 #include "battle_ai_record.h"
 #include "battle_stat_change.h"
@@ -1375,6 +1376,9 @@ static bool32 HandleEndTurnThirdEventBlock(struct BattleCalcValues *cv, enum Bat
                 effect = TRUE;
             break;
         default:
+            if (TmAbility_HasEndTurnEffect(ability)
+             && AbilityBattleEffects(ABILITYEFFECT_ENDTURN, battler, ability, MOVE_NONE, TRUE))
+                effect = TRUE;
             break;
         }
         gBattleStruct->eventState.endTurnBlock++;

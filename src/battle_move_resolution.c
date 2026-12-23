@@ -286,6 +286,14 @@ static enum CancelerResult CancelerTruant(struct BattleCalcValues *cv)
         return CANCELER_RESULT_SUCCESS;
 
     bool32 shouldLoaf = gBattleMons[cv->battlerAtk].volatiles.truantToggle;
+
+    // Tourmaline: Slack Off can always be used and does not make the user loaf
+    if (cv->move == MOVE_SLACK_OFF)
+    {
+        gBattleMons[cv->battlerAtk].volatiles.truantToggle = 0;
+        return CANCELER_RESULT_SUCCESS;
+    }
+
     if (GetConfig(B_TRUANT) >= GEN_5)
         gBattleMons[cv->battlerAtk].volatiles.truantToggle ^= 1;
 

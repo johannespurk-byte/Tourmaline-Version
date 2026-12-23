@@ -19,6 +19,7 @@
 #include "battle_hold_effects.h"
 #include "battle_main.h"
 #include "battle_stat_change.h"
+#include "tourmaline_abilities.h"
 #include "config_changes.h"
 #include "constants/battle.h"
 #include "move.h"
@@ -2243,6 +2244,7 @@ bool32 CanAbilityAbsorbMove(struct DamageContext *ctx)
         }
         break;
     default:
+        battleScript = TmAbility_AbsorbMove(ctx);
         break;
     }
 
@@ -3449,6 +3451,8 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
         default:
             break;
         }
+        if (effect == 0 && shouldAbilityTrigger)
+            effect = TmAbility_OnSwitchIn(battler, gLastUsedAbility);
         break;
     case ABILITYEFFECT_SWITCH_IN_FORM_CHANGE:
         if (shouldAbilityTrigger && TryBattleFormChange(battler, FORM_CHANGE_BATTLE_HP_PERCENT_SEND_OUT, ability))
@@ -3657,6 +3661,8 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             default:
                 break;
             }
+            if (effect == 0)
+                effect = TmAbility_OnEndTurn(battler, gLastUsedAbility);
         }
         break;
     case ABILITYEFFECT_COLOR_CHANGE:
@@ -4220,6 +4226,8 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
         default:
             break;
         }
+        if (effect == 0)
+            effect = TmAbility_OnTargetHit(battler, gLastUsedAbility, move, moveType);
         break;
     case ABILITYEFFECT_MOVE_END_ATTACKER: // Same as above, but for attacker. battler should be the target instead of the attacker.
         switch (gLastUsedAbility) // Should always reset battler to gBattlerAttacker to have correct gBattlerAbility at the end
@@ -4269,6 +4277,8 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
         default:
             break;
         }
+        if (effect == 0)
+            effect = TmAbility_OnAttackerHit(battler, gLastUsedAbility, move);
         // Set the battler back to attacker to have the correct gBattlerAbility
         battler = gBattlerAttacker;
         break;
@@ -4541,6 +4551,8 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
         default:
             break;
         }
+        if (!effect)
+            effect = TmAbility_OnFoesFainted(battler, ability);
         break;
     case ABILITYEFFECT_RECEIVER:
         switch (ability)
@@ -5524,6 +5536,12 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
         break;
     default:
         break;
+    }
+
+    if (battleScript == NULL && TmAbility_BlocksStatus(abilityDef, effect))
+    {
+        abilityAffected = TRUE;
+        battleScript = BattleScript_AbilityProtectedTarget;
     }
 
     if (IsNonVolatileStatusBlocked(battlerDef, abilityDef, abilityAffected, battleScript, option))
@@ -6684,8 +6702,6 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
     case ABILITY_RIVALRY:
         if (AreBattlersOfSameGender(battlerAtk, battlerDef))
             modifier = uq4_12_multiply(modifier, UQ_4_12(1.25));
-        else if (AreBattlersOfOppositeGender(battlerAtk, battlerDef))
-            modifier = uq4_12_multiply(modifier, UQ_4_12(0.75));
         break;
     case ABILITY_ANALYTIC:
         if (moveEffect == EFFECT_FUTURE_SIGHT)
@@ -6767,6 +6783,7 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
     default:
         break;
     }
+    modifier = uq4_12_multiply(modifier, TmAbility_PowerModifier(ctx));
 
     // field abilities
     enum BattlerId fieldAbilityBattler = MAX_BATTLERS_COUNT;
@@ -7023,37 +7040,33 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
         if (IsBattleMovePhysical(move))
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(2.0));
         break;
-    case ABILITY_SLOW_START:
+    case ABILITY_SLOW_START: // Tourmaline: Quick Start
         if (gBattleMons[battlerAtk].volatiles.slowStartTimer > 0 && IsBattleMovePhysical(move))
-            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.5));
+            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
         break;
     case ABILITY_SOLAR_POWER:
         if (IsBattleMoveSpecial(move) && IsBattlerWeatherAffected(ctx->holdEffects[ctx->battlerAtk], ctx->weather, B_WEATHER_SUN))
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
         break;
-    case ABILITY_DEFEATIST:
-        if (gBattleMons[battlerAtk].hp <= (gBattleMons[battlerAtk].maxHP / 2))
-            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.5));
-        break;
     case ABILITY_FLASH_FIRE:
         if (moveType == TYPE_FIRE && gBattleMons[battlerAtk].volatiles.flashFireBoosted)
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
         break;
-    case ABILITY_SWARM:
-        if (moveType == TYPE_BUG && gBattleMons[battlerAtk].hp <= (gBattleMons[battlerAtk].maxHP / 3))
-            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
+    case ABILITY_SWARM: // Tourmaline: x1.3, x1.8 at or below half HP
+        if (moveType == TYPE_BUG)
+            modifier = uq4_12_multiply_half_down(modifier, gBattleMons[battlerAtk].hp <= (gBattleMons[battlerAtk].maxHP / 2) ? UQ_4_12(1.8) : UQ_4_12(1.3));
         break;
-    case ABILITY_TORRENT:
-        if (moveType == TYPE_WATER && gBattleMons[battlerAtk].hp <= (gBattleMons[battlerAtk].maxHP / 3))
-            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
+    case ABILITY_TORRENT: // Tourmaline: x1.3, x1.8 at or below half HP
+        if (moveType == TYPE_WATER)
+            modifier = uq4_12_multiply_half_down(modifier, gBattleMons[battlerAtk].hp <= (gBattleMons[battlerAtk].maxHP / 2) ? UQ_4_12(1.8) : UQ_4_12(1.3));
         break;
-    case ABILITY_BLAZE:
-        if (moveType == TYPE_FIRE && gBattleMons[battlerAtk].hp <= (gBattleMons[battlerAtk].maxHP / 3))
-            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
+    case ABILITY_BLAZE: // Tourmaline: x1.3, x1.8 at or below half HP
+        if (moveType == TYPE_FIRE)
+            modifier = uq4_12_multiply_half_down(modifier, gBattleMons[battlerAtk].hp <= (gBattleMons[battlerAtk].maxHP / 2) ? UQ_4_12(1.8) : UQ_4_12(1.3));
         break;
-    case ABILITY_OVERGROW:
-        if (moveType == TYPE_GRASS && gBattleMons[battlerAtk].hp <= (gBattleMons[battlerAtk].maxHP / 3))
-            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
+    case ABILITY_OVERGROW: // Tourmaline: x1.3, x1.8 at or below half HP
+        if (moveType == TYPE_GRASS)
+            modifier = uq4_12_multiply_half_down(modifier, gBattleMons[battlerAtk].hp <= (gBattleMons[battlerAtk].maxHP / 2) ? UQ_4_12(1.8) : UQ_4_12(1.3));
         break;
     case ABILITY_PLUS:
         if (IsBattleMoveSpecial(move))
@@ -7137,6 +7150,7 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
     default:
         break;
     }
+    modifier = uq4_12_multiply(modifier, TmAbility_AtkStatModifier(ctx));
 
     // target's abilities
     switch (ctx->abilities[ctx->battlerDef])
@@ -7334,6 +7348,7 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
     default:
         break;
     }
+    modifier = uq4_12_multiply(modifier, TmAbility_DefStatModifier(ctx, usesDefStat));
 
     // ally's abilities
     switch (ctx->abilities[GetPartnerBattler(battlerDef)])
@@ -7588,6 +7603,10 @@ static inline uq4_12_t GetCollisionCourseElectroDriftModifier(enum Move move, uq
 
 static inline uq4_12_t GetAttackerAbilitiesModifier(enum BattlerId battlerAtk, uq4_12_t typeEffectivenessModifier, bool32 isCrit, enum Ability abilityAtk)
 {
+    uq4_12_t tmModifier = TmAbility_AttackerModifier(abilityAtk, typeEffectivenessModifier);
+    if (tmModifier != UQ_4_12(1.0))
+        return tmModifier;
+
     switch (abilityAtk)
     {
     case ABILITY_NEUROFORCE:
@@ -7672,7 +7691,7 @@ static inline uq4_12_t GetDefenderAbilitiesModifier(struct DamageContext *ctx)
     if (recordAbility && ctx->updateFlags)
         RecordAbilityBattle(ctx->battlerDef, ctx->abilities[ctx->battlerDef]);
 
-    return modifier;
+    return uq4_12_multiply(modifier, TmAbility_DefenderModifier(ctx));
 }
 
 static inline uq4_12_t GetDefenderPartnerAbilitiesModifier(struct DamageContext *ctx)
@@ -11569,3 +11588,5 @@ bool32 IsBattlerJawLocked(enum BattlerId battler)
 
     return FALSE;
 }
+
+#include "data/tourmaline_abilities_impl.h"
