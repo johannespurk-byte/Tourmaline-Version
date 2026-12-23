@@ -132,4 +132,18 @@ static const struct SecretCode sSecretCodes[] =
         .message = COMPOUND_STRING("New Mega Stones! Hold one and\nMega Evolve in battle."),
         .messageDE = COMPOUND_STRING("Neue Mega-Steine! Trag einen und\nnutze die Mega-Entwicklung."),
     },
+    // 9
+    {
+        .code = COMPOUND_STRING("MEGASTEIN6"),
+        .rewards =
+        {
+            GIFT_ITEM(ITEM_CALYREXITE_S, 1),
+            GIFT_ITEM(ITEM_CALYREXITE_I, 1),
+            GIFT_ITEM(ITEM_EXPLOUDITE, 1),
+            GIFT_ITEM(ITEM_YVELTALITE, 1),
+            GIFT_ITEM(ITEM_XERNEASITE, 1),
+        },
+        .message = COMPOUND_STRING("New Mega Stones! Hold one and\nMega Evolve in battle."),
+        .messageDE = COMPOUND_STRING("Neue Mega-Steine! Trag einen und\nnutze die Mega-Entwicklung."),
+    },
 };

@@ -8012,6 +8012,96 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_Urshifite,
     },
 
+    [ITEM_CALYREXITE_S] =
+    {
+        .name = ITEM_NAME("Calyrexite S"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "This stone enables\n"
+            "Calyrex (Shadow) to\n"
+            "Mega Evolve in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_TourmalineMegaStone,
+        .iconPalette = gItemIconPalette_CalyrexiteS,
+    },
+
+    [ITEM_CALYREXITE_I] =
+    {
+        .name = ITEM_NAME("Calyrexite I"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "This stone enables\n"
+            "Calyrex (Ice) to\n"
+            "Mega Evolve in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_TourmalineMegaStone,
+        .iconPalette = gItemIconPalette_CalyrexiteI,
+    },
+
+    [ITEM_EXPLOUDITE] =
+    {
+        .name = ITEM_NAME("Exploudite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "This stone enables\n"
+            "Exploud to\n"
+            "Mega Evolve in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_TourmalineMegaStone,
+        .iconPalette = gItemIconPalette_Exploudite,
+    },
+
+    [ITEM_YVELTALITE] =
+    {
+        .name = ITEM_NAME("Yveltalite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "This stone enables\n"
+            "Yveltal to\n"
+            "Mega Evolve in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_TourmalineMegaStone,
+        .iconPalette = gItemIconPalette_Yveltalite,
+    },
+
+    [ITEM_XERNEASITE] =
+    {
+        .name = ITEM_NAME("Xerneasite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "This stone enables\n"
+            "Xerneas to\n"
+            "Mega Evolve in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_TourmalineMegaStone,
+        .iconPalette = gItemIconPalette_Xerneasite,
+    },
+
 // Gems
 #if I_PRICE >= GEN_9
     #define GEM_PRICE 15000

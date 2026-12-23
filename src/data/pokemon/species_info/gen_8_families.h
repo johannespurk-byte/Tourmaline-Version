@@ -3763,7 +3763,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .levelUpLearnset = sToxtricityLowKeyLevelUpLearnset,
         .teachableLearnset = sToxtricityLowKeyTeachableLearnset,
         .formSpeciesIdTable = sToxtricityFormSpeciesIdTable,
-        .formChangeTable = sToxtricityAmpedFormChangeTable,
+        .formChangeTable = sToxtricityLowKeyFormChangeTable,
     },
 
 #if P_GIGANTAMAX_FORMS
@@ -3817,7 +3817,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .levelUpLearnset = sToxtricityLowKeyLevelUpLearnset,
         .teachableLearnset = sToxtricityLowKeyTeachableLearnset,
         .formSpeciesIdTable = sToxtricityFormSpeciesIdTable,
-        .formChangeTable = sToxtricityAmpedFormChangeTable,
+        .formChangeTable = sToxtricityLowKeyFormChangeTable,
     },
 #endif //P_GIGANTAMAX_FORMS
 #endif //P_FAMILY_TOXEL
@@ -8355,6 +8355,76 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .levelUpLearnset = sCalyrexIceLevelUpLearnset,
         .teachableLearnset = sCalyrexIceTeachableLearnset,
         .formSpeciesIdTable = sCalyrexFormSpeciesIdTable,
+        .formChangeTable = sCalyrexIceFormChangeTable,
+    },
+
+    [SPECIES_CALYREX_ICE_MEGA] =
+    {
+        .baseHP        = 110,
+        .baseAttack    = 195,
+        .baseDefense   = 185,
+        .baseSpeed     = 40,
+        .baseSpAttack  = 85,
+        .baseSpDefense = 165,
+        .types = MON_TYPES(TYPE_ICE, TYPE_FIGHTING),
+        .catchRate = 3,
+        .expYield = 340,
+        .evYield_Attack = 3,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = 100,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_MOXIE, ABILITY_MOXIE, ABILITY_MOXIE },
+        .bodyColor = BODY_COLOR_WHITE,
+        .speciesName = _("Calyrex"),
+        .cryId = CRY_CALYREX_ICE,
+        .natDexNum = NATIONAL_DEX_CALYREX,
+        .categoryName = _("High King"),
+        .height = 24,
+        .weight = 8091,
+        .description = COMPOUND_STRING(
+            "Glastrier's ice armor grows thick as a\n"
+            "glacier. It moves slowly, but each of\n"
+            "its kicks can shatter a mountain."),
+        .pokemonScale = 320,
+        .pokemonOffset = 7,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_CalyrexIceMega,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_CalyrexIceMega,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 7,
+        //.backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_CalyrexIceMega,
+        .shinyPalette = gMonShinyPalette_CalyrexIceMega,
+        .iconSprite = gMonIcon_CalyrexIceMega,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-5, 11, SHADOW_SIZE_L)
+        FOOTPRINT(Calyrex)
+        OVERWORLD(
+            sPicTable_CalyrexIce,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_CalyrexIce,
+            gShinyOverworldPalette_CalyrexIce
+        )
+        .isRestrictedLegendary = TRUE,
+        .cannotBeTraded = TRUE,
+        .isFrontierBanned = TRUE,
+        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .levelUpLearnset = sCalyrexIceLevelUpLearnset,
+        .teachableLearnset = sCalyrexIceTeachableLearnset,
+        .formSpeciesIdTable = sCalyrexFormSpeciesIdTable,
+        .formChangeTable = sCalyrexIceFormChangeTable,
+        .isMegaEvolution = TRUE,
     },
 
     [SPECIES_CALYREX_SHADOW] =
@@ -8423,6 +8493,76 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .levelUpLearnset = sCalyrexShadowLevelUpLearnset,
         .teachableLearnset = sCalyrexShadowTeachableLearnset,
         .formSpeciesIdTable = sCalyrexFormSpeciesIdTable,
+        .formChangeTable = sCalyrexShadowFormChangeTable,
+    },
+
+    [SPECIES_CALYREX_SHADOW_MEGA] =
+    {
+        .baseHP        = 100,
+        .baseAttack    = 85,
+        .baseDefense   = 90,
+        .baseSpeed     = 170,
+        .baseSpAttack  = 205,
+        .baseSpDefense = 130,
+        .types = MON_TYPES(TYPE_GHOST, TYPE_FAIRY),
+        .catchRate = 3,
+        .expYield = 340,
+        .evYield_SpAttack = 3,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = 100,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_SHADOW_SHIELD, ABILITY_SHADOW_SHIELD, ABILITY_SHADOW_SHIELD },
+        .bodyColor = BODY_COLOR_BLACK,
+        .speciesName = _("Calyrex"),
+        .cryId = CRY_CALYREX_SHADOW,
+        .natDexNum = NATIONAL_DEX_CALYREX,
+        .categoryName = _("High King"),
+        .height = 24,
+        .weight = 536,
+        .description = COMPOUND_STRING(
+            "Its bond with Spectrier glows in a pale\n"
+            "pink light. The king rides so fast that\n"
+            "foes see only its shining after-image."),
+        .pokemonScale = 320,
+        .pokemonOffset = 7,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_CalyrexShadowMega,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_CalyrexShadowMega,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 7,
+        //.backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_CalyrexShadowMega,
+        .shinyPalette = gMonShinyPalette_CalyrexShadowMega,
+        .iconSprite = gMonIcon_CalyrexShadowMega,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-5, 12, SHADOW_SIZE_L)
+        FOOTPRINT(Calyrex)
+        OVERWORLD(
+            sPicTable_CalyrexShadow,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_CalyrexShadow,
+            gShinyOverworldPalette_CalyrexShadow
+        )
+        .isRestrictedLegendary = TRUE,
+        .cannotBeTraded = TRUE,
+        .isFrontierBanned = TRUE,
+        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .levelUpLearnset = sCalyrexShadowLevelUpLearnset,
+        .teachableLearnset = sCalyrexShadowTeachableLearnset,
+        .formSpeciesIdTable = sCalyrexFormSpeciesIdTable,
+        .formChangeTable = sCalyrexShadowFormChangeTable,
+        .isMegaEvolution = TRUE,
     },
 #endif //P_FUSION_FORMS
 #endif //P_FAMILY_CALYREX

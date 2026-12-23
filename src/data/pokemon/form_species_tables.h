@@ -1824,6 +1824,7 @@ static const u16 sAvaluggFormSpeciesIdTable[] = {
 static const u16 sXerneasFormSpeciesIdTable[] = {
     SPECIES_XERNEAS_NEUTRAL,
     SPECIES_XERNEAS_ACTIVE,
+    SPECIES_XERNEAS_MEGA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_XERNEAS
@@ -2435,6 +2436,10 @@ static const u16 sCalyrexFormSpeciesIdTable[] = {
     SPECIES_CALYREX,
     SPECIES_CALYREX_ICE,
     SPECIES_CALYREX_SHADOW,
+#if P_FUSION_FORMS
+    SPECIES_CALYREX_ICE_MEGA,
+    SPECIES_CALYREX_SHADOW_MEGA,
+#endif
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_CALYREX
@@ -2573,3 +2578,20 @@ static const u16 sTerapagosFormSpeciesIdTable[] = {
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_TERAPAGOS
+
+// Tourmaline: new Mega forms
+#if P_FAMILY_WHISMUR
+static const u16 sExploudFormSpeciesIdTable[] = {
+    SPECIES_EXPLOUD,
+    SPECIES_EXPLOUD_MEGA,
+    FORM_SPECIES_END,
+};
+#endif
+
+#if P_FAMILY_YVELTAL
+static const u16 sYveltalFormSpeciesIdTable[] = {
+    SPECIES_YVELTAL,
+    SPECIES_YVELTAL_MEGA,
+    FORM_SPECIES_END,
+};
+#endif

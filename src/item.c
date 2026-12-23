@@ -841,6 +841,11 @@ static const struct { u16 item; const u8 *name; } sTourmalineGermanItemNames[] =
     { ITEM_COPPERAJITE, COMPOUND_STRING("Patinarajit") },
     { ITEM_DURALUDITE, COMPOUND_STRING("Duraludonit") },
     { ITEM_URSHIFITE, COMPOUND_STRING("Wulaosunit") },
+    { ITEM_CALYREXITE_S, COMPOUND_STRING("Coronospanit S") },
+    { ITEM_CALYREXITE_I, COMPOUND_STRING("Coronospanit I") },
+    { ITEM_EXPLOUDITE, COMPOUND_STRING("Krawummsnit") },
+    { ITEM_YVELTALITE, COMPOUND_STRING("Yveltalnit") },
+    { ITEM_XERNEASITE, COMPOUND_STRING("Xerneasnit") },
 };
 
 const u8 *GetItemName(enum Item itemId)

@@ -239,6 +239,11 @@ const u16 gItemIconPalette_Grimmsnarlite[] = INCGFX_U16("graphics/items/icon_pal
 const u16 gItemIconPalette_Alcremite[] = INCGFX_U16("graphics/items/icon_palettes/alcremite.pal", ".gbapal");
 const u16 gItemIconPalette_Copperajite[] = INCGFX_U16("graphics/items/icon_palettes/copperajite.pal", ".gbapal");
 const u16 gItemIconPalette_Duraludite[] = INCGFX_U16("graphics/items/icon_palettes/duraludite.pal", ".gbapal");
+const u16 gItemIconPalette_CalyrexiteS[] = INCGFX_U16("graphics/items/icon_palettes/calyrexite_s.pal", ".gbapal");
+const u16 gItemIconPalette_CalyrexiteI[] = INCGFX_U16("graphics/items/icon_palettes/calyrexite_i.pal", ".gbapal");
+const u16 gItemIconPalette_Exploudite[] = INCGFX_U16("graphics/items/icon_palettes/exploudite.pal", ".gbapal");
+const u16 gItemIconPalette_Yveltalite[] = INCGFX_U16("graphics/items/icon_palettes/yveltalite.pal", ".gbapal");
+const u16 gItemIconPalette_Xerneasite[] = INCGFX_U16("graphics/items/icon_palettes/xerneasite.pal", ".gbapal");
 const u16 gItemIconPalette_Urshifite[] = INCGFX_U16("graphics/items/icon_palettes/urshifite.pal", ".gbapal");
 
 const u16 gItemIconPalette_Iron[] = INCGFX_U16("graphics/items/icon_palettes/iron.pal", ".gbapal");

@@ -325,3 +325,12 @@ HAND_SPECIES.update({
     'TERAPAGOS_TERASTAL': 'Sein Panzer besteht aus Terakristall. Er saugt die Energie von Attacken auf.',
     'TERAPAGOS_STELLAR': 'Ein altes Tagebuch beschreibt es tief in der Erde wie einen Planeten, der im All schwebt.',
 })
+
+# Tourmaline: new Mega forms
+HAND_SPECIES.update({
+    'CALYREX_SHADOW_MEGA': 'Das Band zu Phantoross leuchtet in zartem Rosa. Der König reitet so schnell, dass Gegner nur sein leuchtendes Nachbild sehen.',
+    'CALYREX_ICE_MEGA': 'Der Eispanzer von Polaross wird so dick wie ein Gletscher. Es bewegt sich langsam, doch jeder Tritt zertrümmert einen Berg.',
+    'EXPLOUD_MEGA': 'Seine Lautsprecher-Röhren glühen vor Schallenergie. Ein einziger Schrei ist lauter als ein Sturm und über das ganze Meer zu hören.',
+    'YVELTAL_MEGA': 'Breitet es seine blutroten Flügel aus, verdunkelt sich die Sonne. In der Finsternis, die es herbeiruft, kennt seine Kraft keine Grenzen.',
+    'XERNEAS_MEGA': 'Sein Körper nimmt das Grün eines uralten Waldes an. Wo es geht, blühen Blumen, und ein Polarlicht erhellt den Nachthimmel.',
+})

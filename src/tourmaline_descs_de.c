@@ -4947,6 +4947,26 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "{FONT_NARROWER}Mit diesem Stein kann Wulaosu\n"
         "im Kampf die Mega-Entwicklung\n"
         "vollziehen."),
+    [ITEM_CALYREXITE_S] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Coronospa (Rappenreiter)\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_CALYREXITE_I] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Coronospa (Schimmelreiter)\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_EXPLOUDITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Krawumms\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_YVELTALITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Yveltal\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_XERNEASITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Xerneas\n"
+        "die Mega-Entwicklung vollziehen."),
     [ITEM_NORMAL_GEM] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein Item zum Tragen. Dieses\n"
         "Juwel verstärkt einmalig eine\n"
@@ -12917,6 +12937,31 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_URSHIFU_RAPID_STRIKE_GMAX] = COMPOUND_STRING(
         "Es wartet auf einem Bein auf den richtigen\n"
         "Moment, ohne auch nur zu zucken."),
+    [SPECIES_CALYREX_SHADOW_MEGA] = COMPOUND_STRING(
+        "Das Band zu Phantoross leuchtet in\n"
+        "zartem Rosa. Der König reitet so\n"
+        "schnell, dass Gegner nur sein\n"
+        "leuchtendes Nachbild sehen."),
+    [SPECIES_CALYREX_ICE_MEGA] = COMPOUND_STRING(
+        "Der Eispanzer von Polaross wird so\n"
+        "dick wie ein Gletscher. Es bewegt sich\n"
+        "langsam, doch jeder Tritt zertrümmert\n"
+        "einen Berg."),
+    [SPECIES_EXPLOUD_MEGA] = COMPOUND_STRING(
+        "Seine Lautsprecher-Röhren glühen vor\n"
+        "Schallenergie. Ein einziger Schrei ist\n"
+        "lauter als ein Sturm und über das\n"
+        "ganze Meer zu hören."),
+    [SPECIES_YVELTAL_MEGA] = COMPOUND_STRING(
+        "Breitet es seine blutroten Flügel aus,\n"
+        "verdunkelt sich die Sonne. In der\n"
+        "Finsternis, die es herbeiruft, kennt\n"
+        "seine Kraft keine Grenzen."),
+    [SPECIES_XERNEAS_MEGA] = COMPOUND_STRING(
+        "Sein Körper nimmt das Grün eines\n"
+        "uralten Waldes an. Wo es geht, blühen\n"
+        "Blumen, und ein Polarlicht erhellt den\n"
+        "Nachthimmel."),
     [SPECIES_ZARUDE] = COMPOUND_STRING(
         "Reißen die an seinem Körper wachsenden\n"
         "Ranken ab, werden sie zu Nährstoffen für\n"
