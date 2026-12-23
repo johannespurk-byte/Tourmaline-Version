@@ -180,3 +180,30 @@ for d, r in {'up': 0, 'down': 1, 'left': 2}.items():
         cell = remove_bg(cell, lambda p: p == GREEN, [(x, y) for x in range(cell.width) for y in range(cell.height)])
         frames[(d, n)] = (cell, 31)
 save(sheet(frames), OW_OUT + 'leon.png')
+
+# ------------------------------------------------------------ Alder and Mustard (official artwork, scaled down: head to thighs)
+for name, crop_h in (('alder', 205), ('mustard', 168)):
+    art = Image.open(SRC + name + '_front.png').convert('RGBA')
+    art = art.crop((0, 0, art.width, crop_h))
+    art = art.crop(art.getbbox())
+    k = min(64 / art.width, 64 / art.height)
+    save(front(scale(art, (round(art.width * k), round(art.height * k)))), PIC_OUT + name + '.png')
+
+# ------------------------------------------------------------ Zinnia (small sheet on a noisy white background)
+src = Image.open(SRC + 'zinnia.png').convert('RGBA')
+light = lambda p: min(p) >= 225
+art = remove_bg(src.crop((68, 0, 127, 80)), light)
+art = art.crop(art.getbbox())
+k = min(64 / art.width, 64 / art.height)
+save(front(scale(art, (round(art.width * k), round(art.height * k)))), PIC_OUT + 'zinnia.png')
+BOXES = {'down': [(3, 2, 18, 22), (24, 3, 39, 22)],
+         'up': [(3, 30, 18, 49), (23, 30, 38, 49), (43, 30, 58, 49)],
+         'left': [(4, 59, 18, 79), (24, 59, 38, 78), (44, 59, 58, 78)]}
+frames = {}
+for d, boxes in BOXES.items():
+    for n, (x0, y0, x1, y1) in enumerate(boxes):
+        cell = remove_bg(src.crop((x0 - 1, y0 - 1, x1 + 2, y1 + 2)), light)
+        cell = cell.crop(cell.getbbox())
+        frames[(d, n)] = (cell, cell.height - 1)
+frames[('down', 2)] = (frames[('down', 1)][0].transpose(Image.FLIP_LEFT_RIGHT), frames[('down', 1)][1])
+save(sheet(frames, feet=30), OW_OUT + 'zinnia.png')

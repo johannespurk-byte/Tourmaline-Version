@@ -228,6 +228,9 @@ enum __attribute__((packed)) TrainerPicID
     // Tourmaline: guest trainers
     TRAINER_PIC_MARNIE,
     TRAINER_PIC_SHELLY,
+    TRAINER_PIC_ALDER,
+    TRAINER_PIC_MUSTARD,
+    TRAINER_PIC_ZINNIA,
 
     TRAINER_PIC_COUNT,
 };
