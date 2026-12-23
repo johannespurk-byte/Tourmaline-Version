@@ -11,6 +11,10 @@ STATS = ['baseHP', 'baseAttack', 'baseDefense', 'baseSpeed', 'baseSpAttack', 'ba
 FLAGS = ['isLegendary', 'isMythical', 'isRestrictedLegendary', 'isSubLegendary', 'isUltraBeast', 'isParadox',
          'isTotem', 'isMegaEvolution', 'isPrimalReversion', 'isUltraBurst', 'isTeraForm', 'isGigantamax']
 
+# values of the macros in the species files; for '#if P_UPDATED_X >= GEN_N ... #else ...' the first one
+MACROS = {}
+DEFINE_RE = re.compile(r'^\s*#define (\w+) (.+)$', re.M)
+
 BLOCK_RE = re.compile(r'^    \[SPECIES_(\w+)\] =\n    \{\n.*?^    \},\n', re.S | re.M)
 
 
@@ -46,7 +50,12 @@ class Species:
 
     def stat(self, field):
         m = re.search(r'\.%s\s*=\s*([^,\n]+),' % field, self.text)
-        return value(m.group(1)) if m else None
+        if not m:
+            return None
+        expr = m.group(1).strip()
+        if expr in MACROS:
+            expr = MACROS[expr]
+        return value(expr.strip('()'))
 
     @property
     def stats(self):
@@ -57,9 +66,14 @@ class Species:
             self.text, n = re.subn(r'(\.%s\s*=\s*)[^,\n]+,' % f, lambda m: m.group(1) + str(v) + ',', self.text)
             assert n >= 1, (self.name, f)
 
+    def _field(self, name):
+        m = re.search(r'\.%s = (\w+),' % name, self.text)
+        return MACROS.get(m.group(1)) if m else None
+
     @property
     def types(self):
-        m = re.search(r'\.types = MON_TYPES\(([^)]*)\)', self.text)
+        m = (re.search(r'\.types = MON_TYPES\(([^)]*)\)', self.text) or re.search(r'MON_TYPES\(([^)]*)\)', self._field('types') or '')
+             or re.search(r'\{\s*([^}]*)\}', self._field('types') or ''))
         if not m:
             return None
         return [t.strip() for t in m.group(1).split(',')]
@@ -67,18 +81,20 @@ class Species:
     def set_types(self, types):
         new = 'MON_TYPES(%s)' % ', '.join(types)
         self.text, n = re.subn(r'MON_TYPES\([^)]*\)', new, self.text)
+        if n == 0:
+            self.text, n = re.subn(r'\.types = \w+,', '.types = %s,' % new, self.text)
         assert n >= 1, self.name
 
     @property
     def abilities(self):
-        m = re.search(r'\.abilities = \{\s*([^}]*)\}', self.text)
+        m = re.search(r'\.abilities = \{\s*([^}]*)\}', self.text) or re.search(r'\{\s*([^}]*)\}', self._field('abilities') or '')
         if not m:
             return None
         return [a.strip() for a in m.group(1).split(',') if a.strip()]
 
     def set_abilities(self, abilities):
         new = '.abilities = { %s }' % ', '.join(abilities)
-        self.text, n = re.subn(r'\.abilities = \{[^}]*\}', new, self.text)
+        self.text, n = re.subn(r'\.abilities = (\{[^}]*\}|\w+)', new, self.text)
         assert n >= 1, self.name
 
     def flag(self, f):
@@ -121,6 +137,8 @@ class Data:
         for path in sorted(glob.glob(SPECIES_GLOB)):
             s = open(path, encoding='utf-8').read()
             self.files[path] = s
+            for m in DEFINE_RE.finditer(s):
+                MACROS.setdefault(m.group(1), m.group(2).strip())
             for m in BLOCK_RE.finditer(s):
                 self.species[m.group(1)] = Species(m.group(1), path, m.group(0))
         self.prevo = {}
