@@ -909,13 +909,14 @@
 #define TRAINER_GUEST_WALLY_ORAS                899
 #define TRAINER_GUEST_KNIGHT                    900
 #define TRAINER_GUEST_SEER                      901
+#define TRAINER_GUEST_SIEBOLD                   902
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     902
-#define MAX_TRAINERS_COUNT_EMERALD 902
+#define TRAINERS_COUNT_EMERALD     903
+#define MAX_TRAINERS_COUNT_EMERALD 903
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG

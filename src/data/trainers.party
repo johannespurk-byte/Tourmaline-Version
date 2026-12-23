@@ -17973,3 +17973,28 @@ Level: 51
 
 Haxorus
 Level: 53
+
+=== TRAINER_GUEST_SIEBOLD ===
+Name: NARCISSE
+Class: Elite Four
+Pic: Siebold
+Gender: Male
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Clawitzer
+Level: 57
+
+Starmie
+Level: 57
+
+Barbaracle
+Level: 58
+
+Gyarados
+Level: 58
+
+Blastoise @ Blastoisinite
+Level: 60
