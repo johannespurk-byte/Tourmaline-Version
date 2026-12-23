@@ -244,6 +244,11 @@ enum Gender
 #define OPTIONS_BATTLE_STYLE_SHIFT 0
 #define OPTIONS_BATTLE_STYLE_SET 1
 
+// Tourmaline: how battle text moves on (gSaveBlock2Ptr->optionsBattleText)
+#define OPTIONS_BATTLE_TEXT_NORMAL 0 // like the original game: about one second, or A
+#define OPTIONS_BATTLE_TEXT_FAST   1 // half as long
+#define OPTIONS_BATTLE_TEXT_BUTTON 2 // every message waits for A or B
+
 enum __attribute__((packed)) Direction
 {
     DIR_NONE,

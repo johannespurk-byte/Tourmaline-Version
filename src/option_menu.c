@@ -25,11 +25,13 @@
 #define tButtonMode data[5]
 #define tWindowFrameType data[6]
 #define tLanguage data[7]
+#define tBattleText data[8]
 
 enum
 {
     MENUITEM_TEXTSPEED,
     MENUITEM_BATTLESCENE,
+    MENUITEM_BATTLETEXT,
     MENUITEM_SOUND,
     MENUITEM_BUTTONMODE,
     MENUITEM_FRAMETYPE,
@@ -45,10 +47,11 @@ enum
     WIN_OPTIONS
 };
 
-// Tourmaline: eight rows share the 112 px list window, so a row is 14 px high.
-#define ROW_HEIGHT 14
+// Tourmaline: nine rows share the 120 px list window, so a row is 13 px high.
+#define ROW_HEIGHT 13
 #define YPOS_TEXTSPEED    (MENUITEM_TEXTSPEED * ROW_HEIGHT)
 #define YPOS_BATTLESCENE  (MENUITEM_BATTLESCENE * ROW_HEIGHT)
+#define YPOS_BATTLETEXT   (MENUITEM_BATTLETEXT * ROW_HEIGHT)
 #define YPOS_SOUND        (MENUITEM_SOUND * ROW_HEIGHT)
 #define YPOS_BUTTONMODE   (MENUITEM_BUTTONMODE * ROW_HEIGHT)
 #define YPOS_FRAMETYPE    (MENUITEM_FRAMETYPE * ROW_HEIGHT)
@@ -69,6 +72,8 @@ static void TextSpeed_DrawChoices(u8 selection);
 static u8 BattleScene_ProcessInput(u8 selection);
 static void BattleScene_DrawChoices(u8 selection);
 static void Followers_DrawChoices(u8 selection);
+static u8 BattleText_ProcessInput(u8 selection);
+static void BattleText_DrawChoices(u8 selection);
 static u8 Sound_ProcessInput(u8 selection);
 static void Sound_DrawChoices(u8 selection);
 static u8 FrameType_ProcessInput(u8 selection);
@@ -120,6 +125,12 @@ static const u8 gText_FrameTypeNumber[]    = _("{COLOR GREEN}{SHADOW LIGHT_GREEN
 static const u8 gText_ButtonTypeNormal[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}NORMAL");
 static const u8 gText_ButtonTypeLR[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}LR");
 static const u8 gText_ButtonTypeLEqualsA[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}L=A");
+static const u8 sText_BattleTextFast_EN[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}FAST");
+static const u8 sText_BattleTextFast_DE[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SCHNELL");
+static const u8 sText_BattleTextNormal_EN[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}NORMAL");
+static const u8 sText_BattleTextNormal_DE[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}NORMAL");
+static const u8 sText_BattleTextButton_EN[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}PRESS A");
+static const u8 sText_BattleTextButton_DE[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}MIT A");
 static const u8 gText_LanguageGerman[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}DEUTSCH");
 static const u8 gText_LanguageEnglish[]    = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ENGLISH");
 
@@ -131,6 +142,7 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
 {
     [MENUITEM_TEXTSPEED]   = COMPOUND_STRING("TEXT SPEED"),
     [MENUITEM_BATTLESCENE] = COMPOUND_STRING("BATTLE SCENE"),
+    [MENUITEM_BATTLETEXT]  = COMPOUND_STRING("BATTLE TEXT"),
     [MENUITEM_SOUND]       = COMPOUND_STRING("SOUND"),
     [MENUITEM_BUTTONMODE]  = COMPOUND_STRING("BUTTON MODE"),
     [MENUITEM_FRAMETYPE]   = COMPOUND_STRING("FRAME"),
@@ -143,6 +155,7 @@ static const u8 *const sOptionMenuItemsNames_DE[MENUITEM_COUNT] =
 {
     [MENUITEM_TEXTSPEED]   = COMPOUND_STRING("TEXTTEMPO"),
     [MENUITEM_BATTLESCENE] = COMPOUND_STRING("ANIMATION"),
+    [MENUITEM_BATTLETEXT]  = COMPOUND_STRING("KAMPFTEXT"),
     [MENUITEM_SOUND]       = COMPOUND_STRING("TON"),
     [MENUITEM_BUTTONMODE]  = COMPOUND_STRING("TASTEN"),
     [MENUITEM_FRAMETYPE]   = COMPOUND_STRING("RAHMEN"),
@@ -165,9 +178,9 @@ static const struct WindowTemplate sOptionMenuWinTemplates[] =
     [WIN_OPTIONS] = {
         .bg = 0,
         .tilemapLeft = 2,
-        .tilemapTop = 5,
+        .tilemapTop = 4,
         .width = 26,
-        .height = 14,
+        .height = 15,
         .paletteNum = 1,
         .baseBlock = 0x36
     },
@@ -259,7 +272,7 @@ void CB2_InitOptionMenu(void)
         gMain.state++;
         break;
     case 3:
-        LoadBgTiles(1, GetWindowFrameTilesPal(gSaveBlock2Ptr->optionsWindowFrameType)->tiles, 0x120, 0x1A2);
+        LoadBgTiles(1, GetWindowFrameTilesPal(gSaveBlock2Ptr->optionsWindowFrameType)->tiles, 0x120, 0x1C0);
         gMain.state++;
         break;
     case 4:
@@ -300,6 +313,7 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tButtonMode = gSaveBlock2Ptr->optionsButtonMode;
         gTasks[taskId].tWindowFrameType = gSaveBlock2Ptr->optionsWindowFrameType;
         gTasks[taskId].tLanguage = gSaveBlock2Ptr->optionsLanguage;
+        gTasks[taskId].tBattleText = Tourmaline_GetBattleTextMode();
 
         DrawAllChoices(taskId);
         HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
@@ -369,6 +383,13 @@ static void Task_OptionMenuProcessInput(u8 taskId)
             if (previousOption != gTasks[taskId].tBattleSceneOff)
                 BattleScene_DrawChoices(gTasks[taskId].tBattleSceneOff);
             break;
+        case MENUITEM_BATTLETEXT:
+            previousOption = gTasks[taskId].tBattleText;
+            gTasks[taskId].tBattleText = BattleText_ProcessInput(gTasks[taskId].tBattleText);
+
+            if (previousOption != gTasks[taskId].tBattleText)
+                BattleText_DrawChoices(gTasks[taskId].tBattleText);
+            break;
         case MENUITEM_SOUND:
             previousOption = gTasks[taskId].tSound;
             gTasks[taskId].tSound = Sound_ProcessInput(gTasks[taskId].tSound);
@@ -432,6 +453,7 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->optionsButtonMode = gTasks[taskId].tButtonMode;
     gSaveBlock2Ptr->optionsWindowFrameType = gTasks[taskId].tWindowFrameType;
     gSaveBlock2Ptr->optionsLanguage = gTasks[taskId].tLanguage;
+    gSaveBlock2Ptr->optionsBattleText = gTasks[taskId].tBattleText;
 
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_OptionMenuFadeOut;
@@ -450,7 +472,7 @@ static void Task_OptionMenuFadeOut(u8 taskId)
 static void HighlightOptionMenuItem(u8 index)
 {
     SetGpuReg(REG_OFFSET_WIN0H, WIN_RANGE(16, DISPLAY_WIDTH - 16));
-    SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(index * ROW_HEIGHT + 40, index * ROW_HEIGHT + 40 + ROW_HEIGHT));
+    SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(index * ROW_HEIGHT + 32, index * ROW_HEIGHT + 32 + ROW_HEIGHT));
 }
 
 static void DrawOptionMenuChoice(const u8 *text, u8 x, u8 y, u8 style)
@@ -546,6 +568,57 @@ static void BattleScene_DrawChoices(u8 selection)
     DrawOptionMenuChoice(gText_BattleSceneOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_BattleSceneOff, CHOICES_RIGHT), YPOS_BATTLESCENE, styles[1]);
 }
 
+// Tourmaline: BATTLE TEXT, from left to right FAST, NORMAL, PRESS A
+static const u8 sBattleTextOrder[] = { OPTIONS_BATTLE_TEXT_FAST, OPTIONS_BATTLE_TEXT_NORMAL, OPTIONS_BATTLE_TEXT_BUTTON };
+
+static u8 BattleText_ProcessInput(u8 selection)
+{
+    u32 i, pos = 1;
+
+    for (i = 0; i < ARRAY_COUNT(sBattleTextOrder); i++)
+    {
+        if (sBattleTextOrder[i] == selection)
+            pos = i;
+    }
+    if (JOY_NEW(DPAD_RIGHT))
+    {
+        pos = (pos + 1) % ARRAY_COUNT(sBattleTextOrder);
+        sArrowPressed = TRUE;
+    }
+    if (JOY_NEW(DPAD_LEFT))
+    {
+        pos = (pos + ARRAY_COUNT(sBattleTextOrder) - 1) % ARRAY_COUNT(sBattleTextOrder);
+        sArrowPressed = TRUE;
+    }
+    return sBattleTextOrder[pos];
+}
+
+static void BattleText_DrawChoices(u8 selection)
+{
+    const u8 *text;
+    s32 width;
+
+    switch (selection)
+    {
+    case OPTIONS_BATTLE_TEXT_FAST:
+        text = TM_TEXT(sText_BattleTextFast_EN, sText_BattleTextFast_DE);
+        break;
+    case OPTIONS_BATTLE_TEXT_BUTTON:
+        text = TM_TEXT(sText_BattleTextButton_EN, sText_BattleTextButton_DE);
+        break;
+    default:
+        text = TM_TEXT(sText_BattleTextNormal_EN, sText_BattleTextNormal_DE);
+        break;
+    }
+
+    // one choice at a time, between two arrows (like TEXT SPEED)
+    FillWindowPixelRect(WIN_OPTIONS, PIXEL_FILL(1), CHOICES_LEFT, YPOS_BATTLETEXT, CHOICES_RIGHT + 8 - CHOICES_LEFT, ROW_HEIGHT);
+    width = GetStringWidth(FONT_NORMAL, text, 0);
+    DrawOptionMenuChoice(sText_ArrowLeft, CHOICES_LEFT, YPOS_BATTLETEXT, 0);
+    DrawOptionMenuChoice(text, (CHOICES_LEFT + CHOICES_RIGHT - width) / 2, YPOS_BATTLETEXT, 1);
+    DrawOptionMenuChoice(sText_ArrowRight, GetStringRightAlignXOffset(FONT_NORMAL, sText_ArrowRight, CHOICES_RIGHT), YPOS_BATTLETEXT, 0);
+}
+
 static void Followers_DrawChoices(u8 selection)
 {
     u8 styles[2];
@@ -591,7 +664,7 @@ static u8 FrameType_ProcessInput(u8 selection)
         else
             selection = 0;
 
-        LoadBgTiles(1, GetWindowFrameTilesPal(selection)->tiles, 0x120, 0x1A2);
+        LoadBgTiles(1, GetWindowFrameTilesPal(selection)->tiles, 0x120, 0x1C0);
         LoadPalette(GetWindowFrameTilesPal(selection)->pal, BG_PLTT_ID(7), PLTT_SIZE_4BPP);
         sArrowPressed = TRUE;
     }
@@ -602,7 +675,7 @@ static u8 FrameType_ProcessInput(u8 selection)
         else
             selection = WINDOW_FRAMES_COUNT - 1;
 
-        LoadBgTiles(1, GetWindowFrameTilesPal(selection)->tiles, 0x120, 0x1A2);
+        LoadBgTiles(1, GetWindowFrameTilesPal(selection)->tiles, 0x120, 0x1C0);
         LoadPalette(GetWindowFrameTilesPal(selection)->pal, BG_PLTT_ID(7), PLTT_SIZE_4BPP);
         sArrowPressed = TRUE;
     }
@@ -712,6 +785,7 @@ static void DrawAllChoices(u8 taskId)
 {
     TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
     BattleScene_DrawChoices(gTasks[taskId].tBattleSceneOff);
+    BattleText_DrawChoices(gTasks[taskId].tBattleText);
     Sound_DrawChoices(gTasks[taskId].tSound);
     ButtonMode_DrawChoices(gTasks[taskId].tButtonMode);
     FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
@@ -736,14 +810,14 @@ static void DrawOptionMenuTexts(void)
     CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
 }
 
-#define TILE_TOP_CORNER_L 0x1A2
-#define TILE_TOP_EDGE     0x1A3
-#define TILE_TOP_CORNER_R 0x1A4
-#define TILE_LEFT_EDGE    0x1A5
-#define TILE_RIGHT_EDGE   0x1A7
-#define TILE_BOT_CORNER_L 0x1A8
-#define TILE_BOT_EDGE     0x1A9
-#define TILE_BOT_CORNER_R 0x1AA
+#define TILE_TOP_CORNER_L 0x1C0
+#define TILE_TOP_EDGE     0x1C1
+#define TILE_TOP_CORNER_R 0x1C2
+#define TILE_LEFT_EDGE    0x1C3
+#define TILE_RIGHT_EDGE   0x1C5
+#define TILE_BOT_CORNER_L 0x1C6
+#define TILE_BOT_EDGE     0x1C7
+#define TILE_BOT_CORNER_R 0x1C8
 
 static void DrawBgWindowFrames(void)
 {
@@ -754,16 +828,14 @@ static void DrawBgWindowFrames(void)
     FillBgTilemapBufferRect(1, TILE_TOP_CORNER_R, 28,  0,  1,  1,  7);
     FillBgTilemapBufferRect(1, TILE_LEFT_EDGE,     1,  1,  1,  2,  7);
     FillBgTilemapBufferRect(1, TILE_RIGHT_EDGE,   28,  1,  1,  2,  7);
-    FillBgTilemapBufferRect(1, TILE_BOT_CORNER_L,  1,  3,  1,  1,  7);
-    FillBgTilemapBufferRect(1, TILE_BOT_EDGE,      2,  3, 27,  1,  7);
-    FillBgTilemapBufferRect(1, TILE_BOT_CORNER_R, 28,  3,  1,  1,  7);
+    // Tourmaline: one line divides the title from the list below it
+    FillBgTilemapBufferRect(1, TILE_LEFT_EDGE,     1,  3,  1,  1,  7);
+    FillBgTilemapBufferRect(1, TILE_BOT_EDGE,      2,  3, 26,  1,  7);
+    FillBgTilemapBufferRect(1, TILE_RIGHT_EDGE,   28,  3,  1,  1,  7);
 
     // Draw options list window frame
-    FillBgTilemapBufferRect(1, TILE_TOP_CORNER_L,  1,  4,  1,  1,  7);
-    FillBgTilemapBufferRect(1, TILE_TOP_EDGE,      2,  4, 26,  1,  7);
-    FillBgTilemapBufferRect(1, TILE_TOP_CORNER_R, 28,  4,  1,  1,  7);
-    FillBgTilemapBufferRect(1, TILE_LEFT_EDGE,     1,  5,  1, 18,  7);
-    FillBgTilemapBufferRect(1, TILE_RIGHT_EDGE,   28,  5,  1, 18,  7);
+    FillBgTilemapBufferRect(1, TILE_LEFT_EDGE,     1,  4,  1, 15,  7);
+    FillBgTilemapBufferRect(1, TILE_RIGHT_EDGE,   28,  4,  1, 15,  7);
     FillBgTilemapBufferRect(1, TILE_BOT_CORNER_L,  1, 19,  1,  1,  7);
     FillBgTilemapBufferRect(1, TILE_BOT_EDGE,      2, 19, 26,  1,  7);
     FillBgTilemapBufferRect(1, TILE_BOT_CORNER_R, 28, 19,  1,  1,  7);

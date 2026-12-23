@@ -106,6 +106,7 @@ static void SetDefaultOptions(void)
     gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SET; // Tourmaline: always SET
     gSaveBlock2Ptr->optionsFollowersOff = FALSE;
     gSaveBlock2Ptr->optionsBattleSceneOff = FALSE;
+    gSaveBlock2Ptr->optionsBattleText = OPTIONS_BATTLE_TEXT_NORMAL;
     gSaveBlock2Ptr->regionMapZoom = FALSE;
 }
 

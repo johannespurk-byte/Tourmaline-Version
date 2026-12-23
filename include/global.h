@@ -641,7 +641,8 @@ struct SaveBlock2
              u16 optionsLanguage:1; // Tourmaline: TOURMALINE_LANG_DE or TOURMALINE_LANG_EN
              u16 optionsFollowersOff:1; // Tourmaline: TRUE hides the follower Pokémon
              u16 tourmalineDifficulty:2; // Tourmaline: TM_DIFFICULTY_NORMAL/HARD/EXTREME
-             //u16 padding2;
+    /*0x16*/ u16 optionsBattleText:2; // Tourmaline: OPTIONS_BATTLE_TEXT_[NORMAL/FAST/BUTTON]
+             u16 padding2:14;
     /*0x18*/ struct Pokedex pokedex;
     /*0x90*/ u8 playerLookHead;   // character builder from Gangster Outbreak (see player_custom.c)
     /*0x91*/ u8 playerLookOutfit;

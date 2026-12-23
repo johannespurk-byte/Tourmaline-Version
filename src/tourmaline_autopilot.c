@@ -3,6 +3,7 @@
 // It starts a new game, warps to a place, runs a scenario with simulated button presses and
 // writes what happens to the mGBA log, then ends the emulator with an exit code.
 #include "global.h"
+#include "option_menu.h"
 #include "tourmaline_totem.h"
 #include "constants/tourmaline_totems.h"
 #include "battle_main.h"
@@ -37,9 +38,9 @@
 
 extern const u8 LittlerootTown_EventScript_RaidGuide[];
 
-enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_FUZZ, AP_DONE };
+enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_FUZZ, AP_OPTIONS, AP_DONE };
 
-#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11 || TOURMALINE_AUTOPILOT == 12
+#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11 || TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 13
 // the player's save, written into flash before it is loaded (autopilot.sav in the repo root)
 static const u8 sApSave[] = INCBIN_U8("autopilot.sav");
 #endif
@@ -139,7 +140,7 @@ void Autopilot_Frame(void)
         {
             ResetTasks();
             SetVBlankCallback(NULL);
-#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11 || TOURMALINE_AUTOPILOT == 12
+#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11 || TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 13
             // the player's own save (pokeemerald.sav next to the ROM): continue it
             {
                 u32 sec;
@@ -175,9 +176,20 @@ void Autopilot_Frame(void)
                     ApLog("party", 3, w);
                 }
             }
+#ifdef AP_BATTLE_TEXT
+            gSaveBlock2Ptr->optionsBattleText = AP_BATTLE_TEXT; // the option BATTLE TEXT to test
+#endif
             CreateScriptedWildMon(SPECIES_POOCHYENA, 3, ITEM_NONE);
             BattleSetup_StartScriptedWildBattle();
             sState = AP_RAID;
+#elif TOURMALINE_AUTOPILOT == 13
+            // the option menu, then a wild battle without any button presses
+            // (for the mGBA window: the keys and screenshots come from a Lua script)
+            gMain.savedCallback = CB2_ReturnToField;
+            gMain.state = 0;
+            SetMainCallback2(CB2_InitOptionMenu);
+            sState = AP_OPTIONS;
+            sMark = sFrame;
 #elif TOURMALINE_AUTOPILOT == 12
             // a totem battle (TOTEM_GENGAR); the lead gets a lot of HP so that the totem calls for help
             {
@@ -223,8 +235,9 @@ void Autopilot_Frame(void)
         {
             if (sFrame % 30 == 0)
             {
-                u32 w[6] = { sFrame, (u32)gBattleMainFunc, (u32)gBattlerControllerFuncs[0], (u32)gBattlescriptCurrInstr, gBattleControllerExecFlags, gBattleCommunication[0] };
-                ApLog("idle", 6, w);
+                u32 w[8] = { sFrame, (u32)gBattleMainFunc, (u32)gBattlerControllerFuncs[0], (u32)gBattlescriptCurrInstr, gBattleControllerExecFlags, gBattleCommunication[0],
+                             Tourmaline_IsChoosingAction(), gSaveBlock2Ptr->optionsBattleText };
+                ApLog("idle", 8, w);
             }
             break;
         }
@@ -373,6 +386,16 @@ void Autopilot_Frame(void)
         }
         break;
 #endif
+    case AP_OPTIONS:
+        if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && sFrame > sMark + 60)
+        {
+            v[0] = gSaveBlock2Ptr->optionsBattleText;
+            ApLog("options", 1, v);
+            CreateScriptedWildMon(SPECIES_POOCHYENA, 3, ITEM_NONE);
+            BattleSetup_StartScriptedWildBattle();
+            sState = AP_DONE;
+        }
+        break;
     case AP_DOOR:
         // walks into the Pokémon Center of Oldale Town and out again
         {
