@@ -503,3 +503,18 @@ for d, r in {'down': 0, 'left': 1, 'up': 3}.items():
         cell = halve_best(cell)
         frames[(d, n)] = (cell, cell.height - 1)
 save(sheet(frames, feet=30), OW_OUT + 'mustard.png')
+
+# ------------------------------------------------------------ Acerola (3x4 sheet, 27x34 cells on a noisy green grid, rows up/down/left/right)
+src = Image.open(SRC + 'acerola.png').convert('RGBA')
+greenish = lambda p: p[1] > p[0] + 25 and p[1] > p[2] + 25
+XS = [(1, 27), (28, 54), (55, 81)]
+YS = {'up': (1, 34), 'down': (35, 68), 'left': (69, 102)}
+frames = {}
+for d, (y0, y1) in YS.items():
+    for n, (x0, x1) in enumerate(XS):
+        cell = src.crop((x0, y0, x1, y1))
+        cell = despeckle(remove_bg(cell, greenish, [(x, y) for x in range(cell.width) for y in range(cell.height)]))
+        cell = cell.crop(cell.getbbox())
+        frames[(d, n)] = (cell, cell.height - 1)
+save(sheet(frames, feet=30), OW_OUT + 'acerola.png')
+ow_front('acerola')

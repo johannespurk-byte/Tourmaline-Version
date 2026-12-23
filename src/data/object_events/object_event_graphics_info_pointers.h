@@ -516,6 +516,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Barry;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Cynthia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hugh;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Mustard;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Acerola;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_YellGrunt;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Guzma;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lysandre;
@@ -1033,6 +1034,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_CYNTHIA] = &gObjectEventGraphicsInfo_Cynthia,
     [OBJ_EVENT_GFX_HUGH] = &gObjectEventGraphicsInfo_Hugh,
     [OBJ_EVENT_GFX_MUSTARD] = &gObjectEventGraphicsInfo_Mustard,
+    [OBJ_EVENT_GFX_ACEROLA] = &gObjectEventGraphicsInfo_Acerola,
     [OBJ_EVENT_GFX_MAGMA_GRUNT_ORAS] = &gObjectEventGraphicsInfo_MagmaGruntOras,
     [OBJ_EVENT_GFX_PLAYER_CUSTOM_NORMAL]     = &gPlayerCustomGraphicsInfo[0],
     [OBJ_EVENT_GFX_PLAYER_CUSTOM_BIKE]       = &gPlayerCustomGraphicsInfo[1],

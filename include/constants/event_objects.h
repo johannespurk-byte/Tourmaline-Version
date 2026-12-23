@@ -544,6 +544,7 @@ enum
     OBJ_EVENT_GFX_CYNTHIA,
     OBJ_EVENT_GFX_HUGH,
     OBJ_EVENT_GFX_MUSTARD,
+    OBJ_EVENT_GFX_ACEROLA,
 
     NUM_OBJ_EVENT_GFX,
 };
@@ -796,6 +797,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_CYNTHIA              0x1237
 #define OBJ_EVENT_PAL_TAG_HUGH                 0x1238
 #define OBJ_EVENT_PAL_TAG_MUSTARD              0x1239
+#define OBJ_EVENT_PAL_TAG_ACEROLA              0x123A
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 

@@ -18042,3 +18042,28 @@ Level: 49
 
 Metagross
 Level: 50
+
+=== TRAINER_GUEST_ACEROLA ===
+Name: LOLA
+Class: Elite Four
+Pic: Acerola
+Gender: Female
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Sableye
+Level: 57
+
+Drifblim
+Level: 57
+
+Froslass
+Level: 58
+
+Dhelmise
+Level: 58
+
+Palossand
+Level: 60
