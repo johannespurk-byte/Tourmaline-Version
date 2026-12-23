@@ -246,3 +246,20 @@ for d, (y0, y1) in YS.items():
         cell = cell.crop(cell.getbbox())
         frames[(d, n)] = (cell, cell.height - 1)
 save(sheet(frames, feet=31), OW_OUT + 'n.png')
+
+# ------------------------------------------------------------ Xerosic, Bryony and Celosia (Team Flare scientists)
+for name, crop_h in (('xerosic', 200), ('bryony', 190), ('celosia', 190)):   # official artwork, head to thighs
+    art = Image.open(SRC + name + '_front.png').convert('RGBA')
+    art = art.crop((0, 0, art.width, crop_h))
+    art = art.crop(art.getbbox())
+    k = min(64 / art.width, 64 / art.height)
+    save(front(scale(art, (round(art.width * k), round(art.height * k)))), PIC_OUT + name + '.png')
+# Xerosic's overworld sheet: RPG Maker, 32x48 cells drawn at 2x, rows down/left/right/up
+src = Image.open(SRC + 'xerosic.png').convert('RGBA')
+frames = {}
+for d, r in {'down': 0, 'left': 1, 'up': 3}.items():
+    for n, c in ((0, 0), (1, 1), (2, 3)):
+        cell = halve(src.crop((32 * c, 48 * r, 32 * c + 32, 48 * r + 48)))
+        cell = cell.crop(cell.getbbox())
+        frames[(d, n)] = (cell, cell.height - 1)
+save(sheet(frames, feet=30), OW_OUT + 'xerosic.png')

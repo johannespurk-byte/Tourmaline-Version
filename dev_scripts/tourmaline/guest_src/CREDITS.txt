@@ -16,3 +16,5 @@ unknown_grey_suit.png  (to be identified and converted). Artist unknown.
 unknown_long_hair.png  (to be identified and converted). Artist unknown.
 cynthia.png  Cynthia overworld (RPG Maker sheet, to be converted). Artist unknown, add here.
 n.png: N, sprites by Luckygirl88 (most sprites), JpKEKS (back sprite), PokemonBrendan (running sprites); vs and mugshot sprites by Nintendo (not used)
+xerosic.png  Xerosic overworld (RPG Maker sheet). Artist unknown, add here.
+xerosic_front.png, bryony_front.png, celosia_front.png, alder_front.png, mustard_front.png  official artwork (Nintendo / The Pokémon Company), scaled down.

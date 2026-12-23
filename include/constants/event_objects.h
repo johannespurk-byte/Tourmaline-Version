@@ -532,6 +532,7 @@ enum
     OBJ_EVENT_GFX_LEON,
     OBJ_EVENT_GFX_ZINNIA,
     OBJ_EVENT_GFX_N,
+    OBJ_EVENT_GFX_XEROSIC,
 
     NUM_OBJ_EVENT_GFX,
 };
@@ -772,6 +773,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_LEON                 0x122B
 #define OBJ_EVENT_PAL_TAG_ZINNIA               0x122C
 #define OBJ_EVENT_PAL_TAG_N                    0x122D
+#define OBJ_EVENT_PAL_TAG_XEROSIC              0x122E
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
