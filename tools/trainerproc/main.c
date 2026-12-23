@@ -139,6 +139,9 @@ struct Trainer
     struct String mugshot;
     int mugshot_line;
 
+    struct String battle_music;
+    int battle_music_line;
+
     bool bag_use;
     int bag_use_line;
 
@@ -1275,6 +1278,13 @@ static bool parse_trainer(struct Parser *p, const struct Parsed *parsed, struct 
             if (!token_bool(p, &value, &trainer->bag_use))
                 any_error = !show_parse_error(p);
         }
+        else if (is_literal_token(&key, "Battle Music"))
+        {
+            if (trainer->battle_music_line)
+                any_error = !set_show_parse_error(p, key.location, "duplicate 'Battle Music'");
+            trainer->battle_music_line = value.location.line;
+            trainer->battle_music = token_string(&value);
+        }
         else if (is_literal_token(&key, "Mugshot"))
         {
             if (trainer->mugshot_line)
@@ -1350,7 +1360,7 @@ static bool parse_trainer(struct Parser *p, const struct Parsed *parsed, struct 
         }
         else
         {
-            any_error = !set_show_parse_error(p, key.location, "expected one of 'Name', 'Class', 'Pic', 'Back Pic', 'Gender', 'Music', 'Items', 'Battle Type', 'Difficulty', 'Bag Use', 'Party Size', 'Multi Party', 'Pool Rules', 'Pool Pick Functions', 'Pool Prune' or 'AI'");
+            any_error = !set_show_parse_error(p, key.location, "expected one of 'Name', 'Class', 'Pic', 'Back Pic', 'Gender', 'Music', 'Battle Music', 'Items', 'Battle Type', 'Difficulty', 'Bag Use', 'Party Size', 'Multi Party', 'Pool Rules', 'Pool Pick Functions', 'Pool Prune' or 'AI'");
         }
     }
     if (!trainer->pic_line && !trainer->macro_line)
@@ -1916,6 +1926,18 @@ static void fprint_trainers(const char *output_path, FILE *f, struct Parsed *par
         {
             fprintf(f, "#line %d\n", trainer->bag_use_line);
             fprintf(f, "        .noBag = TRUE,\n");
+        }
+
+        if (!is_empty_string(trainer->battle_music))
+        {
+            // "Battle Music: Gladion" -> MUS_TM_VS_GLADION, "Battle Music: MUS_VS_WILD" stays as it is
+            fprintf(f, "#line %d\n", trainer->battle_music_line);
+            fprintf(f, "        .battleMusic = ");
+            if (is_constant(trainer->battle_music, "MUS"))
+                fprint_constant(f, "MUS", trainer->battle_music);
+            else
+                fprint_constant(f, "MUS_TM_VS", trainer->battle_music);
+            fprintf(f, ",\n");
         }
 
         if (!is_empty_string(trainer->mugshot))

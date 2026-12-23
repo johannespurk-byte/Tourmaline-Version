@@ -5123,59 +5123,159 @@ static u16 Tourmaline_GetLegendMusic(u16 species, u16 fallback)
     return fallback;
 }
 
-// Tourmaline: the villain teams and the guest characters have their own battle themes. Grunts and
-// bosses are found by their picture; everyone else by the encounter music set in trainers.party
-// ("Music: Gladion" gives Gladion's encounter theme and his battle theme). 0 = no special theme.
+// Tourmaline: "Battle Music:" of a trainer in trainers.party, 0 if it has none
+static u16 GetTrainerBattleMusicFromId(u16 trainerOpponentId)
+{
+    u32 sanitizedTrainerId = SanitizeTrainerId(trainerOpponentId);
+    enum DifficultyLevel difficulty = GetTrainerDifficultyLevel(sanitizedTrainerId);
+
+    if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || InTrainerHillChallenge())
+        return 0;
+    return gTrainers[difficulty][sanitizedTrainerId].battleMusic;
+}
+
+// Tourmaline: the battle theme of a trainer (patch_music_v4.py). In this order: the "Battle Music:"
+// field of trainers.party; the trainer's picture (team grunts, admins and bosses, the rivals); its
+// class (Aqua, Magma, Rocket, Licht, Eternity); its encounter music ("Music: Gladion"). 0 = none.
 static u16 Tourmaline_GetTrainerBattleMusic(u16 trainerId)
 {
+    u16 song = GetTrainerBattleMusicFromId(trainerId);
+
+    if (song)
+        return song;
     switch (GetTrainerPicFromId(trainerId))
     {
-    case TRAINER_PIC_FLARE_GRUNT_M:
-    case TRAINER_PIC_FLARE_ADMIN_F:
-    case TRAINER_PIC_FLARE_ADMIN_M:
-        return MUS_TM_VS_FLARE;
-    case TRAINER_PIC_LYSANDRE:
-        return MUS_TM_VS_FLARE_BOSS;
-    case TRAINER_PIC_SKULL_GRUNT_M:
-    case TRAINER_PIC_SKULL_GRUNT_F:
-        return MUS_TM_VS_SKULL;
-    case TRAINER_PIC_GUZMA:
-        return MUS_TM_VS_SKULL_BOSS;
+    case TRAINER_PIC_AQUA_GRUNT_M:
+    case TRAINER_PIC_AQUA_GRUNT_F:
+        return MUS_TM_VS_AQUA;
+    case TRAINER_PIC_AQUA_ADMIN_M:
+    case TRAINER_PIC_AQUA_ADMIN_F:
+    case TRAINER_PIC_SHELLY:
+        return MUS_TM_VS_AQUA_ADMIN;
+    case TRAINER_PIC_AQUA_LEADER_ARCHIE:
+        return MUS_TM_VS_AQUA_BOSS;
+    case TRAINER_PIC_MAGMA_GRUNT_M:
+    case TRAINER_PIC_MAGMA_GRUNT_F:
+        return MUS_TM_VS_MAGMA;
+    case TRAINER_PIC_MAGMA_ADMIN:
+    case TRAINER_PIC_TABITHA:
+    case TRAINER_PIC_COURTNEY:
+        return MUS_TM_VS_MAGMA_ADMIN;
+    case TRAINER_PIC_MAGMA_LEADER_MAXIE:
+        return MUS_TM_VS_MAGMA_BOSS;
+    case TRAINER_PIC_ROCKET_GRUNT_M_FRLG:
+    case TRAINER_PIC_ROCKET_GRUNT_F_FRLG:
+        return MUS_TM_VS_ROCKET;
+    case TRAINER_PIC_ARCHER:
+        return MUS_TM_VS_ROCKET_ADMIN;
+    case TRAINER_PIC_LEADER_GIOVANNI_FRLG:
+        return MUS_TM_VS_ROCKET_BOSS;
     case TRAINER_PIC_GALACTIC_GRUNT_M:
     case TRAINER_PIC_GALACTIC_GRUNT_F:
         return MUS_TM_VS_GALACTIC;
+    case TRAINER_PIC_MARS:
+    case TRAINER_PIC_SATURN:
+        return MUS_TM_VS_GALACTIC_ADMIN;
     case TRAINER_PIC_CYRUS:
         return MUS_TM_VS_GALACTIC_BOSS;
     case TRAINER_PIC_PLASMA_GRUNT_M_BW2:
     case TRAINER_PIC_PLASMA_GRUNT_F_BW2:
+        return MUS_TM_VS_PLASMA;
     case TRAINER_PIC_PLASMA_SAGE:
     case TRAINER_PIC_ZINZOLIN:
     case TRAINER_PIC_SHADOW_TRIAD:
-        return MUS_TM_VS_PLASMA;
+        return MUS_TM_VS_PLASMA_ADMIN;
     case TRAINER_PIC_GHETSIS_BW2:
-    case TRAINER_PIC_COLRESS:
         return MUS_TM_VS_PLASMA_BOSS;
-    case TRAINER_PIC_ROCKET_GRUNT_M_FRLG:
-    case TRAINER_PIC_ROCKET_GRUNT_F_FRLG:
-    case TRAINER_PIC_ARCHER:
-        return MUS_TM_VS_ROCKET;
-    case TRAINER_PIC_LEADER_GIOVANNI_FRLG:
-        return MUS_TM_VS_ROCKET_BOSS;
-    case TRAINER_PIC_MARNIE:
-    case TRAINER_PIC_PIERS:
-    case TRAINER_PIC_YELL_GRUNT_M:
-    case TRAINER_PIC_YELL_GRUNT_F:
-        return MUS_TM_VS_MARNIE;
+    case TRAINER_PIC_COLRESS:
+        return MUS_TM_VS_COLRESS;
+    case TRAINER_PIC_FLARE_GRUNT_M:
+        return MUS_TM_VS_FLARE;
+    case TRAINER_PIC_FLARE_ADMIN_F:
+    case TRAINER_PIC_FLARE_ADMIN_M:
     case TRAINER_PIC_XEROSIC:
     case TRAINER_PIC_BRYONY:
     case TRAINER_PIC_CELOSIA:
     case TRAINER_PIC_ALIANA:
     case TRAINER_PIC_MABLE:
-        return MUS_TM_VS_FLARE;
+        return MUS_TM_VS_FLARE_ADMIN;
+    case TRAINER_PIC_LYSANDRE:
+        return MUS_TM_VS_FLARE_BOSS;
+    case TRAINER_PIC_SKULL_GRUNT_M:
+    case TRAINER_PIC_SKULL_GRUNT_F:
+        return MUS_TM_VS_SKULL;
     case TRAINER_PIC_PLUMERIA:
+        return MUS_TM_VS_SKULL_ADMIN;
+    case TRAINER_PIC_GUZMA:
         return MUS_TM_VS_SKULL_BOSS;
+    case TRAINER_PIC_YELL_GRUNT_M:
+    case TRAINER_PIC_YELL_GRUNT_F:
+        return MUS_TM_VS_YELL;
+    case TRAINER_PIC_PIERS:
+        return MUS_TM_VS_YELL_BOSS;
+    case TRAINER_PIC_FABA:
+        return MUS_TM_VS_AETHER_ADMIN;
     case TRAINER_PIC_LUSAMINE:
         return MUS_TM_VS_AETHER_BOSS;
+    case TRAINER_PIC_LICHT_GRUNT_M:
+    case TRAINER_PIC_LICHT_GRUNT_F:
+        return MUS_TM_VS_LICHT;
+    case TRAINER_PIC_LICHT_ADMIN_M:
+    case TRAINER_PIC_LICHT_ADMIN_F:
+        return MUS_TM_VS_LICHT_ADMIN;
+    case TRAINER_PIC_LICHT_LEADER:
+        return MUS_TM_VS_LICHT_BOSS;
+    case TRAINER_PIC_ETERNITY_GRUNT_M:
+    case TRAINER_PIC_ETERNITY_GRUNT_F:
+        return MUS_TM_VS_ETERNITY;
+    case TRAINER_PIC_ETERNITY_ADMIN:
+        return MUS_TM_VS_ETERNITY_ADMIN;
+    case TRAINER_PIC_ETERNITY_LEADER:
+        return MUS_TM_VS_ETERNITY_BOSS;
+    case TRAINER_PIC_WALLY:
+    case TRAINER_PIC_WALLY_ORAS:
+        return MUS_TM_VS_WALLY;
+    case TRAINER_PIC_HUGH:
+        return MUS_TM_VS_HUGH;
+    case TRAINER_PIC_N:
+        return MUS_TM_VS_N;
+    case TRAINER_PIC_GLADION:
+        return MUS_TM_VS_GLADION;
+    case TRAINER_PIC_MARNIE:
+        return MUS_TM_VS_MARNIE;
+    default:
+        break;
+    }
+    switch (GetTrainerClassFromId(trainerId))
+    {
+    case TRAINER_CLASS_TEAM_AQUA:
+        return MUS_TM_VS_AQUA;
+    case TRAINER_CLASS_AQUA_ADMIN:
+        return MUS_TM_VS_AQUA_ADMIN;
+    case TRAINER_CLASS_AQUA_LEADER:
+        return MUS_TM_VS_AQUA_BOSS;
+    case TRAINER_CLASS_TEAM_MAGMA:
+        return MUS_TM_VS_MAGMA;
+    case TRAINER_CLASS_MAGMA_ADMIN:
+        return MUS_TM_VS_MAGMA_ADMIN;
+    case TRAINER_CLASS_MAGMA_LEADER:
+        return MUS_TM_VS_MAGMA_BOSS;
+    case TRAINER_CLASS_TEAM_ROCKET_FRLG:
+        return MUS_TM_VS_ROCKET;
+    case TRAINER_CLASS_BOSS_FRLG:
+        return MUS_TM_VS_ROCKET_BOSS;
+    case TRAINER_CLASS_TEAM_LICHT:
+        return MUS_TM_VS_LICHT;
+    case TRAINER_CLASS_LICHT_ADMIN:
+        return MUS_TM_VS_LICHT_ADMIN;
+    case TRAINER_CLASS_LICHT_LEADER:
+        return MUS_TM_VS_LICHT_BOSS;
+    case TRAINER_CLASS_TEAM_ETERNITY:
+        return MUS_TM_VS_ETERNITY;
+    case TRAINER_CLASS_ETERNITY_ADMIN:
+        return MUS_TM_VS_ETERNITY_ADMIN;
+    case TRAINER_CLASS_ETERNITY_LEADER:
+        return MUS_TM_VS_ETERNITY_BOSS;
     default:
         break;
     }
@@ -5217,7 +5317,6 @@ static u16 Tourmaline_GetTrainerBattleMusic(u16 trainerId)
         return MUS_TM_VS_MUSTARD;
     case TRAINER_ENCOUNTER_MUSIC_ZINNIA:
         return MUS_TM_VS_ZINNIA;
-    case TRAINER_ENCOUNTER_MUSIC_LILLIE:
     default:
         return 0;
     }
@@ -5255,44 +5354,19 @@ u16 GetBattleBGM(void)
 
         switch (trainerClass)
         {
-        case TRAINER_CLASS_TEAM_ROCKET_FRLG:
-            return MUS_TM_VS_ROCKET;
-        case TRAINER_CLASS_BOSS_FRLG:
-            return MUS_TM_VS_ROCKET_BOSS;
-        case TRAINER_CLASS_AQUA_LEADER:
-        case TRAINER_CLASS_MAGMA_LEADER:
-            return MUS_TM_VS_EVIL_LEADER;
-        case TRAINER_CLASS_TEAM_AQUA:
-        case TRAINER_CLASS_TEAM_MAGMA:
-        case TRAINER_CLASS_AQUA_ADMIN:
-        case TRAINER_CLASS_MAGMA_ADMIN:
-            return MUS_TM_VS_EVIL_TEAM;
-        case TRAINER_CLASS_TEAM_LICHT:
-            return MUS_TM_VS_LICHT;
-        case TRAINER_CLASS_LICHT_ADMIN:
-        case TRAINER_CLASS_LICHT_LEADER:
-            return MUS_TM_VS_LICHT_BOSS;
-        case TRAINER_CLASS_TEAM_ETERNITY:
-            return MUS_TM_VS_ETERNITY;
-        case TRAINER_CLASS_ETERNITY_ADMIN:
-        case TRAINER_CLASS_ETERNITY_LEADER:
-            return MUS_TM_VS_ETERNITY_BOSS;
         case TRAINER_CLASS_LEADER:
+        case TRAINER_CLASS_LEADER_FRLG:
             return MUS_TM_VS_GYM_LEADER;
         case TRAINER_CLASS_CHAMPION:
+        case TRAINER_CLASS_CHAMPION_FRLG:
             return MUS_TM_VS_CHAMPION;
         case TRAINER_CLASS_RIVAL:
             if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER))
                 return MUS_VS_RIVAL;
             if (!StringCompare(GetTrainerNameFromId(TRAINER_BATTLE_PARAM.opponentA), gText_BattleWallyName))
-                return MUS_TM_VS_ACE;
+                return MUS_TM_VS_WALLY;
             return MUS_TM_VS_RIVAL;
         case TRAINER_CLASS_ELITE_FOUR:
-            return MUS_TM_VS_ELITE_FOUR;
-        case TRAINER_CLASS_CHAMPION_FRLG:
-            return MUS_TM_VS_CHAMPION;
-        case TRAINER_CLASS_LEADER_FRLG:
-            return MUS_TM_VS_GYM_LEADER;
         case TRAINER_CLASS_ELITE_FOUR_FRLG:
             return MUS_TM_VS_ELITE_FOUR;
         case TRAINER_CLASS_COOLTRAINER:

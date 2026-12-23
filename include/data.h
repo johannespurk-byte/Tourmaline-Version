@@ -146,6 +146,7 @@ struct Trainer
     u8 poolPickIndex;
     u8 poolPruneIndex;
     u16 overrideTrainer;
+    u16 battleMusic; // Tourmaline: "Battle Music:" in the party file, 0 = chosen by the game
 };
 
 struct TrainerClass

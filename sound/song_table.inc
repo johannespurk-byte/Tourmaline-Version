@@ -573,43 +573,62 @@ gSongTable::
 	song mus_tm_vs_gym_leader, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_elite_four, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_champion, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_rival, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_legendary, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_mythical, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_eternatus, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_heroes, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_licht, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_licht_boss, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_eternity, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_eternity_boss, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_evil_team, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_evil_leader, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_frontier_brain, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_shiny, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_double, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_flare, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_flare_boss, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_skull, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_skull_boss, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_aether, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_aether_boss, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_galactic, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_galactic_boss, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_plasma, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_plasma_boss, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_cosmos, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_cosmos_boss, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_rocket, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_rocket_boss, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_rival, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_wally, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_barry, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_hop, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_gladion, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_marnie, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_hop, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_barry, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_hugh, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_n, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_aqua, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_aqua_admin, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_aqua_boss, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_magma, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_magma_admin, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_magma_boss, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_rocket, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_rocket_admin, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_rocket_boss, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_galactic, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_galactic_admin, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_galactic_boss, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_plasma, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_plasma_admin, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_plasma_boss, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_colress, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_flare, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_flare_admin, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_flare_boss, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_skull, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_skull_admin, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_skull_boss, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_yell, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_yell_admin, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_yell_boss, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_aether, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_aether_admin, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_aether_boss, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_cosmos, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_cosmos_admin, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_cosmos_boss, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_licht, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_licht_admin, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_licht_boss, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_eternity, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_eternity_admin, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_eternity_boss, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_cynthia, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_leon, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_diantha, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_alder, MUSIC_PLAYER_BGM, 0
-	song mus_tm_vs_n, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_mustard, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_zinnia, MUSIC_PLAYER_BGM, 0
 	song mus_tm_enc_flare, MUSIC_PLAYER_BGM, 0

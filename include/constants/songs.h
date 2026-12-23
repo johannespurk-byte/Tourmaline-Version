@@ -491,127 +491,146 @@
 #define MUS_RG_SLOW_PALLET          557 // MUS_RG_SLOWMASARA
 #define MUS_RG_TEACHY_TV_MENU       558 // MUS_RG_TVNOIZE
 #define MUS_TOURMALINE_PROF         559 // Tourmaline: the professor speech
-#define MUS_TM_VS_TRAINER           560 // Tourmaline: normal trainer battles
-#define MUS_TM_VS_ACE               561 // Tourmaline: ace trainers and veterans
-#define MUS_TM_VS_WILD              562 // Tourmaline: wild Pokémon
-#define MUS_TM_VS_RAID              563 // Tourmaline: raid bosses
-#define MUS_TM_VS_GYM_LEADER        564 // Tourmaline: gym leaders
-#define MUS_TM_VS_ELITE_FOUR        565 // Tourmaline: the Elite Four
-#define MUS_TM_VS_CHAMPION          566 // Tourmaline: the Champion
-#define MUS_TM_VS_RIVAL             567 // Tourmaline: the rival
-#define MUS_TM_VS_LEGENDARY         568 // Tourmaline: legendary Pokémon
-#define MUS_TM_VS_MYTHICAL          569 // Tourmaline: mythical Pokémon
-#define MUS_TM_VS_ETERNATUS         570 // Tourmaline: Eternatus
-#define MUS_TM_VS_HEROES            571 // Tourmaline: Zacian and Zamazenta
-#define MUS_TM_VS_LICHT             572 // Tourmaline: Team Licht grunts
-#define MUS_TM_VS_LICHT_BOSS        573 // Tourmaline: Team Licht leader and admins
-#define MUS_TM_VS_ETERNITY          574 // Tourmaline: Team Eternity grunts
-#define MUS_TM_VS_ETERNITY_BOSS     575 // Tourmaline: Team Eternity leader and admins
-#define MUS_TM_VS_EVIL_TEAM         576 // Tourmaline: Team Magma and Team Aqua grunts and admins
-#define MUS_TM_VS_EVIL_LEADER       577 // Tourmaline: Maxie and Archie
-#define MUS_TM_VS_FRONTIER_BRAIN    578 // Tourmaline: the Frontier Brains
-#define MUS_TM_VS_SHINY             579 // Tourmaline: shiny wild Pokémon
-#define MUS_TM_VS_DOUBLE            580 // Tourmaline: double battles against trainers
-#define MUS_TM_VS_FLARE             581 // Tourmaline: battle theme, Team Flare grunts and admins
-#define MUS_TM_VS_FLARE_BOSS        582 // Tourmaline: battle theme, Lysandre
-#define MUS_TM_VS_SKULL             583 // Tourmaline: battle theme, Team Skull grunts
-#define MUS_TM_VS_SKULL_BOSS        584 // Tourmaline: battle theme, Guzma and Plumeria
-#define MUS_TM_VS_AETHER            585 // Tourmaline: battle theme, the Aether Foundation
-#define MUS_TM_VS_AETHER_BOSS       586 // Tourmaline: battle theme, Lusamine
-#define MUS_TM_VS_GALACTIC          587 // Tourmaline: battle theme, Team Galactic grunts and commanders
-#define MUS_TM_VS_GALACTIC_BOSS     588 // Tourmaline: battle theme, Cyrus
-#define MUS_TM_VS_PLASMA            589 // Tourmaline: battle theme, Team Plasma
-#define MUS_TM_VS_PLASMA_BOSS       590 // Tourmaline: battle theme, Ghetsis and Colress
-#define MUS_TM_VS_COSMOS            591 // Tourmaline: battle theme, Macro Cosmos
-#define MUS_TM_VS_COSMOS_BOSS       592 // Tourmaline: battle theme, Chairman Rose
-#define MUS_TM_VS_ROCKET            593 // Tourmaline: battle theme, Team Rocket grunts and executives
-#define MUS_TM_VS_ROCKET_BOSS       594 // Tourmaline: battle theme, Giovanni
-#define MUS_TM_VS_GLADION           595 // Tourmaline: battle theme, Gladion
-#define MUS_TM_VS_MARNIE            596 // Tourmaline: battle theme, Marnie, Piers and Team Yell
-#define MUS_TM_VS_HOP               597 // Tourmaline: battle theme, Hop (tournament)
-#define MUS_TM_VS_BARRY             598 // Tourmaline: battle theme, Barry
-#define MUS_TM_VS_CYNTHIA           599 // Tourmaline: battle theme, Cynthia
-#define MUS_TM_VS_LEON              600 // Tourmaline: battle theme, Leon
-#define MUS_TM_VS_DIANTHA           601 // Tourmaline: battle theme, Diantha
-#define MUS_TM_VS_ALDER             602 // Tourmaline: battle theme, Alder
-#define MUS_TM_VS_N                 603 // Tourmaline: battle theme, N
-#define MUS_TM_VS_MUSTARD           604 // Tourmaline: battle theme, Mustard
-#define MUS_TM_VS_ZINNIA            605 // Tourmaline: battle theme, Zinnia
-#define MUS_TM_ENC_FLARE            606 // Tourmaline: encounter theme, Team Flare grunts and admins
-#define MUS_TM_ENC_SKULL            607 // Tourmaline: encounter theme, Team Skull grunts
-#define MUS_TM_ENC_AETHER           608 // Tourmaline: encounter theme, the Aether Foundation
-#define MUS_TM_ENC_GALACTIC         609 // Tourmaline: encounter theme, Team Galactic grunts and commanders
-#define MUS_TM_ENC_PLASMA           610 // Tourmaline: encounter theme, Team Plasma
-#define MUS_TM_ENC_COSMOS           611 // Tourmaline: encounter theme, Macro Cosmos
-#define MUS_TM_ENC_ROCKET           612 // Tourmaline: encounter theme, Team Rocket grunts and executives
-#define MUS_TM_ENC_GLADION          613 // Tourmaline: encounter theme, Gladion
-#define MUS_TM_ENC_MARNIE           614 // Tourmaline: encounter theme, Marnie, Piers and Team Yell
-#define MUS_TM_ENC_HOP              615 // Tourmaline: encounter theme, Hop (tournament)
-#define MUS_TM_ENC_BARRY            616 // Tourmaline: encounter theme, Barry
-#define MUS_TM_ENC_CYNTHIA          617 // Tourmaline: encounter theme, Cynthia
-#define MUS_TM_ENC_LEON             618 // Tourmaline: encounter theme, Leon
-#define MUS_TM_ENC_DIANTHA          619 // Tourmaline: encounter theme, Diantha
-#define MUS_TM_ENC_ALDER            620 // Tourmaline: encounter theme, Alder
-#define MUS_TM_ENC_N                621 // Tourmaline: encounter theme, N
-#define MUS_TM_ENC_MUSTARD          622 // Tourmaline: encounter theme, Mustard
-#define MUS_TM_ENC_ZINNIA           623 // Tourmaline: encounter theme, Zinnia
-#define MUS_TM_ENC_LILLIE           624 // Tourmaline: encounter theme, Lillie
+#define MUS_TM_VS_TRAINER           560 // Tourmaline: battle theme, normal trainer battles
+#define MUS_TM_VS_ACE               561 // Tourmaline: battle theme, ace trainers and veterans
+#define MUS_TM_VS_WILD              562 // Tourmaline: battle theme, wild Pokémon
+#define MUS_TM_VS_RAID              563 // Tourmaline: battle theme, raid bosses
+#define MUS_TM_VS_GYM_LEADER        564 // Tourmaline: battle theme, gym leaders
+#define MUS_TM_VS_ELITE_FOUR        565 // Tourmaline: battle theme, the Elite Four
+#define MUS_TM_VS_CHAMPION          566 // Tourmaline: battle theme, the Champion
+#define MUS_TM_VS_LEGENDARY         567 // Tourmaline: battle theme, legendary Pokémon
+#define MUS_TM_VS_MYTHICAL          568 // Tourmaline: battle theme, mythical Pokémon
+#define MUS_TM_VS_ETERNATUS         569 // Tourmaline: battle theme, Eternatus
+#define MUS_TM_VS_HEROES            570 // Tourmaline: battle theme, Zacian and Zamazenta
+#define MUS_TM_VS_FRONTIER_BRAIN    571 // Tourmaline: battle theme, the Frontier Brains
+#define MUS_TM_VS_SHINY             572 // Tourmaline: battle theme, shiny wild Pokémon
+#define MUS_TM_VS_DOUBLE            573 // Tourmaline: battle theme, double battles against trainers
+#define MUS_TM_VS_RIVAL             574 // Tourmaline: battle theme, the rival (May / Brendan)
+#define MUS_TM_VS_WALLY             575 // Tourmaline: battle theme, Wally
+#define MUS_TM_VS_BARRY             576 // Tourmaline: battle theme, Barry
+#define MUS_TM_VS_HOP               577 // Tourmaline: battle theme, Hop
+#define MUS_TM_VS_GLADION           578 // Tourmaline: battle theme, Gladion
+#define MUS_TM_VS_MARNIE            579 // Tourmaline: battle theme, Marnie
+#define MUS_TM_VS_HUGH              580 // Tourmaline: battle theme, Hugh
+#define MUS_TM_VS_N                 581 // Tourmaline: battle theme, N
+#define MUS_TM_VS_AQUA              582 // Tourmaline: battle theme, Team Aqua grunts
+#define MUS_TM_VS_AQUA_ADMIN        583 // Tourmaline: battle theme, Team Aqua admins
+#define MUS_TM_VS_AQUA_BOSS         584 // Tourmaline: battle theme, Archie
+#define MUS_TM_VS_MAGMA             585 // Tourmaline: battle theme, Team Magma grunts
+#define MUS_TM_VS_MAGMA_ADMIN       586 // Tourmaline: battle theme, Team Magma admins
+#define MUS_TM_VS_MAGMA_BOSS        587 // Tourmaline: battle theme, Maxie
+#define MUS_TM_VS_ROCKET            588 // Tourmaline: battle theme, Team Rocket grunts
+#define MUS_TM_VS_ROCKET_ADMIN      589 // Tourmaline: battle theme, Team Rocket executives
+#define MUS_TM_VS_ROCKET_BOSS       590 // Tourmaline: battle theme, Giovanni
+#define MUS_TM_VS_GALACTIC          591 // Tourmaline: battle theme, Team Galactic grunts
+#define MUS_TM_VS_GALACTIC_ADMIN    592 // Tourmaline: battle theme, Team Galactic commanders
+#define MUS_TM_VS_GALACTIC_BOSS     593 // Tourmaline: battle theme, Cyrus
+#define MUS_TM_VS_PLASMA            594 // Tourmaline: battle theme, Team Plasma grunts
+#define MUS_TM_VS_PLASMA_ADMIN      595 // Tourmaline: battle theme, the Seven Sages and the Shadow Triad
+#define MUS_TM_VS_PLASMA_BOSS       596 // Tourmaline: battle theme, Ghetsis
+#define MUS_TM_VS_COLRESS           597 // Tourmaline: battle theme, Colress
+#define MUS_TM_VS_FLARE             598 // Tourmaline: battle theme, Team Flare grunts
+#define MUS_TM_VS_FLARE_ADMIN       599 // Tourmaline: battle theme, Team Flare admins and scientists
+#define MUS_TM_VS_FLARE_BOSS        600 // Tourmaline: battle theme, Lysandre
+#define MUS_TM_VS_SKULL             601 // Tourmaline: battle theme, Team Skull grunts
+#define MUS_TM_VS_SKULL_ADMIN       602 // Tourmaline: battle theme, Plumeria
+#define MUS_TM_VS_SKULL_BOSS        603 // Tourmaline: battle theme, Guzma
+#define MUS_TM_VS_YELL              604 // Tourmaline: battle theme, Team Yell grunts
+#define MUS_TM_VS_YELL_ADMIN        605 // Tourmaline: battle theme, Team Yell captains
+#define MUS_TM_VS_YELL_BOSS         606 // Tourmaline: battle theme, Piers
+#define MUS_TM_VS_AETHER            607 // Tourmaline: battle theme, the Aether Foundation
+#define MUS_TM_VS_AETHER_ADMIN      608 // Tourmaline: battle theme, Faba
+#define MUS_TM_VS_AETHER_BOSS       609 // Tourmaline: battle theme, Lusamine
+#define MUS_TM_VS_COSMOS            610 // Tourmaline: battle theme, Macro Cosmos staff
+#define MUS_TM_VS_COSMOS_ADMIN      611 // Tourmaline: battle theme, Oleana
+#define MUS_TM_VS_COSMOS_BOSS       612 // Tourmaline: battle theme, Chairman Rose
+#define MUS_TM_VS_LICHT             613 // Tourmaline: battle theme, Team Licht grunts
+#define MUS_TM_VS_LICHT_ADMIN       614 // Tourmaline: battle theme, Team Licht admins
+#define MUS_TM_VS_LICHT_BOSS        615 // Tourmaline: battle theme, the Team Licht leader
+#define MUS_TM_VS_ETERNITY          616 // Tourmaline: battle theme, Team Eternity grunts
+#define MUS_TM_VS_ETERNITY_ADMIN    617 // Tourmaline: battle theme, Team Eternity admins
+#define MUS_TM_VS_ETERNITY_BOSS     618 // Tourmaline: battle theme, the Team Eternity leader
+#define MUS_TM_VS_CYNTHIA           619 // Tourmaline: battle theme, Cynthia
+#define MUS_TM_VS_LEON              620 // Tourmaline: battle theme, Leon
+#define MUS_TM_VS_DIANTHA           621 // Tourmaline: battle theme, Diantha
+#define MUS_TM_VS_ALDER             622 // Tourmaline: battle theme, Alder
+#define MUS_TM_VS_MUSTARD           623 // Tourmaline: battle theme, Mustard
+#define MUS_TM_VS_ZINNIA            624 // Tourmaline: battle theme, Zinnia
+#define MUS_TM_ENC_FLARE            625 // Tourmaline: encounter theme, Team Flare grunts
+#define MUS_TM_ENC_SKULL            626 // Tourmaline: encounter theme, Team Skull grunts
+#define MUS_TM_ENC_AETHER           627 // Tourmaline: encounter theme, the Aether Foundation
+#define MUS_TM_ENC_GALACTIC         628 // Tourmaline: encounter theme, Team Galactic grunts
+#define MUS_TM_ENC_PLASMA           629 // Tourmaline: encounter theme, Team Plasma grunts
+#define MUS_TM_ENC_COSMOS           630 // Tourmaline: encounter theme, Macro Cosmos staff
+#define MUS_TM_ENC_ROCKET           631 // Tourmaline: encounter theme, Team Rocket grunts
+#define MUS_TM_ENC_GLADION          632 // Tourmaline: encounter theme, Gladion
+#define MUS_TM_ENC_MARNIE           633 // Tourmaline: encounter theme, Marnie
+#define MUS_TM_ENC_HOP              634 // Tourmaline: encounter theme, Hop
+#define MUS_TM_ENC_BARRY            635 // Tourmaline: encounter theme, Barry
+#define MUS_TM_ENC_CYNTHIA          636 // Tourmaline: encounter theme, Cynthia
+#define MUS_TM_ENC_LEON             637 // Tourmaline: encounter theme, Leon
+#define MUS_TM_ENC_DIANTHA          638 // Tourmaline: encounter theme, Diantha
+#define MUS_TM_ENC_ALDER            639 // Tourmaline: encounter theme, Alder
+#define MUS_TM_ENC_N                640 // Tourmaline: encounter theme, N
+#define MUS_TM_ENC_MUSTARD          641 // Tourmaline: encounter theme, Mustard
+#define MUS_TM_ENC_ZINNIA           642 // Tourmaline: encounter theme, Zinnia
+#define MUS_TM_ENC_LILLIE           643 // Tourmaline: encounter theme, Lillie
 
-#define END_MUS                     624
+#define END_MUS                     643
 
 // These PH_* constants are phoneme sounds used by the "bard" NPC (see src/bard_music.c and src/mauville_old_man.c).
 // Each comes in a triplet of PH_*_BLEND, PH_*_HELD, and PH_*_SOLO, and the name of each triplet incorporates the English phonetic sound it represents.
-#define PH_TRAP_BLEND               625
-#define PH_TRAP_HELD                626
-#define PH_TRAP_SOLO                627
-#define PH_FACE_BLEND               628
-#define PH_FACE_HELD                629
-#define PH_FACE_SOLO                630
-#define PH_CLOTH_BLEND              631
-#define PH_CLOTH_HELD               632
-#define PH_CLOTH_SOLO               633
-#define PH_DRESS_BLEND              634
-#define PH_DRESS_HELD               635
-#define PH_DRESS_SOLO               636
-#define PH_FLEECE_BLEND             637
-#define PH_FLEECE_HELD              638
-#define PH_FLEECE_SOLO              639
-#define PH_KIT_BLEND                640
-#define PH_KIT_HELD                 641
-#define PH_KIT_SOLO                 642
-#define PH_PRICE_BLEND              643
-#define PH_PRICE_HELD               644
-#define PH_PRICE_SOLO               645
-#define PH_LOT_BLEND                646
-#define PH_LOT_HELD                 647
-#define PH_LOT_SOLO                 648
-#define PH_GOAT_BLEND               649
-#define PH_GOAT_HELD                650
-#define PH_GOAT_SOLO                651
-#define PH_THOUGHT_BLEND            652
-#define PH_THOUGHT_HELD             653
-#define PH_THOUGHT_SOLO             654
-#define PH_CHOICE_BLEND             655
-#define PH_CHOICE_HELD              656
-#define PH_CHOICE_SOLO              657
-#define PH_MOUTH_BLEND              658
-#define PH_MOUTH_HELD               659
-#define PH_MOUTH_SOLO               660
-#define PH_FOOT_BLEND               661
-#define PH_FOOT_HELD                662
-#define PH_FOOT_SOLO                663
-#define PH_GOOSE_BLEND              664
-#define PH_GOOSE_HELD               665
-#define PH_GOOSE_SOLO               666
-#define PH_STRUT_BLEND              667
-#define PH_STRUT_HELD               668
-#define PH_STRUT_SOLO               669
-#define PH_CURE_BLEND               670
-#define PH_CURE_HELD                671
-#define PH_CURE_SOLO                672
-#define PH_NURSE_BLEND              673
-#define PH_NURSE_HELD               674
-#define PH_NURSE_SOLO               675
+#define PH_TRAP_BLEND               644
+#define PH_TRAP_HELD                645
+#define PH_TRAP_SOLO                646
+#define PH_FACE_BLEND               647
+#define PH_FACE_HELD                648
+#define PH_FACE_SOLO                649
+#define PH_CLOTH_BLEND              650
+#define PH_CLOTH_HELD               651
+#define PH_CLOTH_SOLO               652
+#define PH_DRESS_BLEND              653
+#define PH_DRESS_HELD               654
+#define PH_DRESS_SOLO               655
+#define PH_FLEECE_BLEND             656
+#define PH_FLEECE_HELD              657
+#define PH_FLEECE_SOLO              658
+#define PH_KIT_BLEND                659
+#define PH_KIT_HELD                 660
+#define PH_KIT_SOLO                 661
+#define PH_PRICE_BLEND              662
+#define PH_PRICE_HELD               663
+#define PH_PRICE_SOLO               664
+#define PH_LOT_BLEND                665
+#define PH_LOT_HELD                 666
+#define PH_LOT_SOLO                 667
+#define PH_GOAT_BLEND               668
+#define PH_GOAT_HELD                669
+#define PH_GOAT_SOLO                670
+#define PH_THOUGHT_BLEND            671
+#define PH_THOUGHT_HELD             672
+#define PH_THOUGHT_SOLO             673
+#define PH_CHOICE_BLEND             674
+#define PH_CHOICE_HELD              675
+#define PH_CHOICE_SOLO              676
+#define PH_MOUTH_BLEND              677
+#define PH_MOUTH_HELD               678
+#define PH_MOUTH_SOLO               679
+#define PH_FOOT_BLEND               680
+#define PH_FOOT_HELD                681
+#define PH_FOOT_SOLO                682
+#define PH_GOOSE_BLEND              683
+#define PH_GOOSE_HELD               684
+#define PH_GOOSE_SOLO               685
+#define PH_STRUT_BLEND              686
+#define PH_STRUT_HELD               687
+#define PH_STRUT_SOLO               688
+#define PH_CURE_BLEND               689
+#define PH_CURE_HELD                690
+#define PH_CURE_SOLO                691
+#define PH_NURSE_BLEND              692
+#define PH_NURSE_HELD               693
+#define PH_NURSE_SOLO               694
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 
