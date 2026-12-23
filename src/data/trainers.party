@@ -18139,3 +18139,28 @@ Level: 53
 
 Zoroark
 Level: 54
+
+=== TRAINER_GUEST_KAREN ===
+Name: MELANIE
+Class: Elite Four
+Pic: Karen
+Gender: Female
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Umbreon
+Level: 57
+
+Vileplume
+Level: 57
+
+Gengar
+Level: 58
+
+Murkrow
+Level: 58
+
+Houndoom @ Houndoominite
+Level: 60

@@ -160,6 +160,8 @@ const u32 gTrainerFrontPic_Kahili[] = INCGFX_U32("graphics/trainers/front_pics/k
 const u16 gTrainerPalette_Kahili[] = INCGFX_U16("graphics/trainers/front_pics/kahili.png", ".gbapal");
 const u32 gTrainerFrontPic_Masked[] = INCGFX_U32("graphics/trainers/front_pics/masked.png", ".4bpp.smol");
 const u16 gTrainerPalette_Masked[] = INCGFX_U16("graphics/trainers/front_pics/masked.png", ".gbapal");
+const u32 gTrainerFrontPic_Karen[] = INCGFX_U32("graphics/trainers/front_pics/karen.png", ".4bpp.smol");
+const u16 gTrainerPalette_Karen[] = INCGFX_U16("graphics/trainers/front_pics/karen.png", ".gbapal");
 const u32 gTrainerFrontPic_ShadowTriad[] = INCGFX_U32("graphics/trainers/front_pics/shadow_triad.png", ".4bpp.smol");
 const u16 gTrainerPalette_ShadowTriad[] = INCGFX_U16("graphics/trainers/front_pics/shadow_triad.png", ".gbapal");
 const u32 gTrainerFrontPic_Hilbert[] = INCGFX_U32("graphics/trainers/front_pics/hilbert.png", ".4bpp.smol");
@@ -1764,6 +1766,10 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_MASKED] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Masked, gTrainerPalette_Masked),
+    },
+    [TRAINER_PIC_KAREN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Karen, gTrainerPalette_Karen),
     },
 #undef PLAYER_CHAR_PIC
 };
