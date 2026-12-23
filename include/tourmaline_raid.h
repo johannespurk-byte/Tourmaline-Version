@@ -192,4 +192,13 @@ void BS_TourmalineRaidDynamax(void);
 void BS_TourmalineRaidTera(void);
 void BS_TourmalineRaidHeldItem(void);
 
+#if TESTING
+void Tourmaline_TestStartRaid(u32 id);
+void Tourmaline_TestEndRaid(void);
+u32 Tourmaline_TestGetRaidSpecies(u32 id);
+u32 Tourmaline_TestGetRaidItem(u32 id);
+u32 Tourmaline_TestGetRaidPhases(u32 id);
+u32 Tourmaline_TestGetRaidPhase(void);
+#endif
+
 #endif // GUARD_TOURMALINE_RAID_H

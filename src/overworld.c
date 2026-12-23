@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_autopilot.h"
 #include "tourmaline_start_menu.h"
 #include "overworld.h"
 #include "battle_pyramid.h"
@@ -1934,6 +1935,9 @@ void CB2_NewGame(void)
     StopMapMusic();
     ResetSafariZoneFlag();
     NewGameInitData();
+#ifdef TOURMALINE_AUTOPILOT
+    Autopilot_NewGame();
+#endif
     ResetInitialPlayerAvatarState();
     PlayTimeCounter_Start();
     ScriptContext_Init();
@@ -1942,6 +1946,9 @@ void CB2_NewGame(void)
         gFieldCallback = FieldCB_WarpExitFadeFromBlack;
     else
         gFieldCallback = ExecuteTruckSequence;
+#ifdef TOURMALINE_AUTOPILOT
+    gFieldCallback = FieldCB_WarpExitFadeFromBlack;
+#endif
     gFieldCallback2 = NULL;
     DoMapLoadLoop(&gMain.state);
     SetFieldVBlankCallback();

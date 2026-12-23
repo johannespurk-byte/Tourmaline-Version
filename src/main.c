@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_autopilot.h"
 #include "crt0.h"
 #include "malloc.h"
 #include "link.h"
@@ -136,6 +137,9 @@ void AgbMainLoop(void)
     for (;;)
     {
         ReadKeys();
+#ifdef TOURMALINE_AUTOPILOT
+        Autopilot_Frame();
+#endif
 
         if (gSoftResetDisabled == FALSE
          && JOY_HELD_RAW(A_BUTTON)

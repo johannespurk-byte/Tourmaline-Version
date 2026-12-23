@@ -1,0 +1,240 @@
+// Tourmaline: a headless test drive of the real game (dev tool, only built when
+// TOURMALINE_AUTOPILOT is defined; see dev_scripts/tourmaline/autopilot.sh).
+// It starts a new game, warps to a place, runs a scenario with simulated button presses and
+// writes what happens to the mGBA log, then ends the emulator with an exit code.
+#include "global.h"
+#ifdef TOURMALINE_AUTOPILOT
+#include "main.h"
+#include "battle.h"
+#include "battle_main.h"
+#include "event_data.h"
+#include "field_screen_effect.h"
+#include "overworld.h"
+#include "script.h"
+#include "script_pokemon_util.h"
+#include "task.h"
+#include "tourmaline_autopilot.h"
+#include "constants/flags.h"
+#include "constants/items.h"
+#include "constants/maps.h"
+#include "constants/species.h"
+
+#define REG_DEBUG_ENABLE (*(vu16 *)0x4FFF780)
+#define REG_DEBUG_FLAGS  (*(vu16 *)0x4FFF700)
+#define REG_DEBUG_STRING ((char *)0x4FFF600)
+
+extern const u8 LittlerootTown_EventScript_RaidGuide[];
+
+enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_DONE };
+
+static EWRAM_DATA u32 sFrame = 0;
+static EWRAM_DATA u32 sState = 0;
+static EWRAM_DATA u32 sTimer = 0;
+static EWRAM_DATA u32 sMark = 0;
+static EWRAM_DATA u32 sWarps = 0;
+static EWRAM_DATA bool8 sSeenBattle = FALSE;
+static EWRAM_DATA bool8 sOpened = FALSE;
+
+static char *PutStr(char *dst, const char *src)
+{
+    while (*src)
+        *dst++ = *src++;
+    return dst;
+}
+
+static char *PutHex(char *dst, u32 v)
+{
+    s32 i;
+    *dst++ = '0';
+    *dst++ = 'x';
+    for (i = 28; i >= 0; i -= 4)
+        *dst++ = "0123456789abcdef"[(v >> i) & 0xF];
+    return dst;
+}
+
+// writes "label a b c ..." to the mGBA log
+static void ApLog(const char *label, u32 n, const u32 *vals)
+{
+    char *p = REG_DEBUG_STRING;
+    u32 i;
+
+    if (!sOpened)
+    {
+        REG_DEBUG_ENABLE = 0xC0DE;
+        sOpened = TRUE;
+    }
+    p = PutStr(p, "AP ");
+    p = PutStr(p, label);
+    for (i = 0; i < n; i++)
+    {
+        *p++ = ' ';
+        p = PutHex(p, vals[i]);
+    }
+    *p = '\0';
+    REG_DEBUG_FLAGS = 3 | 0x100; // info
+}
+
+static void ApExit(u32 code)
+{
+    u32 v[1] = { code };
+    ApLog("exit", 1, v);
+    {
+        register u32 _exitCode asm("r0") = code;
+        asm("swi 0x3" :: "r" (_exitCode));
+    }
+}
+
+static void PressA(void)
+{
+    if (sFrame % 6 == 0)
+    {
+        gMain.newKeys |= A_BUTTON;
+        gMain.newAndRepeatedKeys |= A_BUTTON;
+        gMain.heldKeys |= A_BUTTON;
+    }
+}
+
+static void LogBattleState(void)
+{
+    u32 v[9];
+    v[0] = sFrame;
+    v[1] = (u32)gMain.callback2;
+    v[2] = (u32)gBattleMainFunc;
+    v[3] = (u32)gBattlescriptCurrInstr;
+    v[4] = gBattleCommunication[0];
+    v[5] = gBattleControllerExecFlags;
+    v[6] = gBattleOutcome;
+    v[7] = gMain.inBattle;
+    v[8] = gBattleMons[1].hp;
+    ApLog("state", 9, v);
+}
+
+// main.c, every frame after the buttons are read
+void Autopilot_Frame(void)
+{
+    u32 v[4];
+
+    sFrame++;
+    switch (sState)
+    {
+    case AP_BOOT:
+        if (sFrame == 90) // the save blocks are set up by then
+        {
+            ResetTasks();
+            SetVBlankCallback(NULL);
+            SetMainCallback2(CB2_NewGame);
+            sState = AP_WAIT_OW;
+            sTimer = 0;
+        }
+        break;
+    case AP_WAIT_OW:
+        if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked())
+            sTimer++;
+        else
+            sTimer = 0;
+        if (sTimer == 30)
+        {
+            v[0] = sFrame;
+            ApLog("overworld", 1, v);
+#if TOURMALINE_AUTOPILOT == 5
+            sState = AP_DOOR;
+            sTimer = 0;
+            sMark = sFrame;
+            sWarps = gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8);
+#elif TOURMALINE_AUTOPILOT != 2
+            ScriptContext_SetupScript(LittlerootTown_EventScript_RaidGuide);
+            sState = AP_RAID;
+#else
+            sState = AP_WARP;
+            sTimer = 0;
+#endif
+        }
+        break;
+    case AP_RAID:
+        PressA();
+        if (gMain.inBattle)
+            sSeenBattle = TRUE;
+        if (sFrame % 120 == 0)
+            LogBattleState();
+        if (!sSeenBattle && gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && !ScriptContext_IsEnabled() && sFrame > 600)
+        {
+            LogBattleState();
+            ApExit(20); // the script ended without a battle
+        }
+        if (sSeenBattle && !gMain.inBattle && gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked())
+        {
+            LogBattleState();
+            ApExit(gBattleOutcome == B_OUTCOME_WON ? 0 : 10 + gBattleOutcome);
+        }
+        break;
+    case AP_DOOR:
+        // walks into the Pokémon Center of Oldale Town and out again
+        {
+            u32 map = gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8);
+            u32 key = (sTimer == 0) ? DPAD_UP : DPAD_DOWN;
+
+            gMain.heldKeys |= key;
+            gMain.newKeys |= (sFrame % 2) ? key : 0;
+            gMain.newAndRepeatedKeys |= key;
+            if (map != sWarps && gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked())
+            {
+                v[0] = sTimer;
+                v[1] = sFrame - sMark;
+                v[2] = map;
+                ApLog("door", 3, v);
+                sWarps = map;
+                sMark = sFrame;
+                if (++sTimer == 2)
+                    ApExit(0);
+            }
+        }
+        break;
+    case AP_WARP:
+        // warps back and forth between Littleroot Town and Route 101, measuring each map change
+        if (sTimer == 0)
+        {
+            if (sWarps & 1)
+                SetWarpDestination(MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN), WARP_ID_NONE, 10, 10);
+            else
+                SetWarpDestination(MAP_GROUP(MAP_ROUTE101), MAP_NUM(MAP_ROUTE101), WARP_ID_NONE, 10, 10);
+            DoWarp();
+            sMark = sFrame;
+            sTimer = 1;
+        }
+        else if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && sFrame > sMark + 2)
+        {
+            v[0] = sWarps;
+            v[1] = sFrame - sMark;
+            ApLog("warp", 2, v);
+            sWarps++;
+            sTimer = 0;
+            if (sWarps == 4)
+                ApExit(0);
+        }
+        break;
+    }
+    if (sFrame > 60 * 60 * 8)
+    {
+        LogBattleState();
+        ApExit(99);
+    }
+}
+
+// overworld.c, CB2_NewGame: a party and a start in Littleroot Town instead of the truck
+void Autopilot_NewGame(void)
+{
+    gSaveBlock2Ptr->optionsLanguage = 0;
+    FlagSet(FLAG_BADGE08_GET);
+#if TOURMALINE_AUTOPILOT == 1 || TOURMALINE_AUTOPILOT == 2 || TOURMALINE_AUTOPILOT == 5
+    ScriptGiveMon(SPECIES_MEWTWO, 60, ITEM_NONE);
+#elif TOURMALINE_AUTOPILOT == 4
+    ScriptGiveMon(SPECIES_TREECKO, 5, ITEM_NONE);
+#endif
+#if TOURMALINE_AUTOPILOT == 5
+    SetWarpDestination(MAP_GROUP(MAP_OLDALE_TOWN), MAP_NUM(MAP_OLDALE_TOWN), WARP_ID_NONE, 6, 19);
+#else
+    SetWarpDestination(MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN), WARP_ID_NONE, 16, 15);
+#endif
+    WarpIntoMap();
+}
+#endif // TOURMALINE_AUTOPILOT

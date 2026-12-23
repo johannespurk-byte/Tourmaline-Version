@@ -11,6 +11,8 @@
 #include "move.h"
 #include "palette.h"
 #include "pokemon.h"
+#include "egg_hatch.h"
+#include "script.h"
 #include "util.h"
 #include "constants/rgb.h"
 #include "random.h"
@@ -44,6 +46,8 @@ struct RaidState
     u8 phase;           // the next phase to come
     u8 curPhase;        // the phase being started right now (PHASE_OPENING for the opening)
     u8 shield;          // % less damage the boss takes
+    bool8 shieldApplied; // the barrier already took its share off shieldDamage
+    s32 shieldDamage;    // the damage after the barrier (the HP bar and the real HP get the same)
     bool8 catching;     // the boss is beaten and the player may throw a ball
     u8 savedBattler;    // gBattleScripting.battler before the phase script
     u8 savedTarget;     // gBattlerTarget before the phase script
@@ -291,6 +295,11 @@ void Tourmaline_StartRaidBattle(void)
 
     if (id >= RAID_COUNT)
         return;
+    if (CountPartyAliveNonEggMons() == 0) // Tourmaline: nothing to fight with
+    {
+        ScriptContext_Enable();
+        return;
+    }
 
     CreateRaidBoss(&sRaids[id]);
     memset(&sRaid, 0, sizeof(sRaid));
@@ -302,6 +311,46 @@ void Tourmaline_StartRaidBattle(void)
                         || sRaids[id].raidType == RAID_TYPE_DYNAMAX;
     BattleSetup_StartScriptedWildBattle();
 }
+
+#if TESTING
+// test/battle/tourmaline_raids.c: fight a raid in the battle test runner
+void Tourmaline_TestStartRaid(u32 id)
+{
+    memset(&sRaid, 0, sizeof(sRaid));
+    sRaidMessage = NULL;
+    sRaid.id = id;
+    sRaid.active = TRUE;
+    sRaid.openingPending = sRaids[id].hasOpening
+                        || sRaids[id].raidType == RAID_TYPE_TERA
+                        || sRaids[id].raidType == RAID_TYPE_DYNAMAX;
+}
+
+void Tourmaline_TestEndRaid(void)
+{
+    memset(&sRaid, 0, sizeof(sRaid));
+    sRaidMessage = NULL;
+}
+
+u32 Tourmaline_TestGetRaidSpecies(u32 id)
+{
+    return sRaids[id].species;
+}
+
+u32 Tourmaline_TestGetRaidItem(u32 id)
+{
+    return sRaids[id].heldItem;
+}
+
+u32 Tourmaline_TestGetRaidPhase(void)
+{
+    return sRaid.phase;
+}
+
+u32 Tourmaline_TestGetRaidPhases(u32 id)
+{
+    return sRaids[id].numPhases;
+}
+#endif
 
 // battle_setup.c, when a scripted wild battle ends
 void Tourmaline_OnRaidBattleEnd(void)
@@ -437,11 +486,19 @@ s32 Tourmaline_RaidAdjustDamage(u32 battler, s32 damage)
         return damage;
     raid = GetRaid();
 
-    if (sRaid.shield != 0)
+    // The same hit comes here twice (for the HP bar, then for the real HP): the barrier
+    // takes its share off only once.
+    if (sRaid.shieldApplied && damage == sRaid.shieldDamage)
+    {
+        sRaid.shieldApplied = FALSE;
+    }
+    else if (sRaid.shield != 0)
     {
         damage = damage * (100 - sRaid.shield) / 100;
         if (damage < 1)
             damage = 1;
+        sRaid.shieldApplied = TRUE;
+        sRaid.shieldDamage = damage;
     }
 
     if (sRaid.phase >= raid->numPhases)
