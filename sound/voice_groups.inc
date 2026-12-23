@@ -202,3 +202,4 @@
 .include "sound/voicegroups/rg_sevii_67.inc"
 .include "sound/voicegroups/drumsets/rg_credits.inc"
 .include "sound/voicegroups/tourmaline.inc"
+.include "sound/voicegroups/tourmaline_battle.inc"

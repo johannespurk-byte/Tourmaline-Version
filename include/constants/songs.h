@@ -512,62 +512,106 @@
 #define MUS_TM_VS_FRONTIER_BRAIN    578 // Tourmaline: the Frontier Brains
 #define MUS_TM_VS_SHINY             579 // Tourmaline: shiny wild Pokémon
 #define MUS_TM_VS_DOUBLE            580 // Tourmaline: double battles against trainers
+#define MUS_TM_VS_FLARE             581 // Tourmaline: battle theme, Team Flare grunts and admins
+#define MUS_TM_VS_FLARE_BOSS        582 // Tourmaline: battle theme, Lysandre
+#define MUS_TM_VS_SKULL             583 // Tourmaline: battle theme, Team Skull grunts
+#define MUS_TM_VS_SKULL_BOSS        584 // Tourmaline: battle theme, Guzma and Plumeria
+#define MUS_TM_VS_AETHER            585 // Tourmaline: battle theme, the Aether Foundation
+#define MUS_TM_VS_AETHER_BOSS       586 // Tourmaline: battle theme, Lusamine
+#define MUS_TM_VS_GALACTIC          587 // Tourmaline: battle theme, Team Galactic grunts and commanders
+#define MUS_TM_VS_GALACTIC_BOSS     588 // Tourmaline: battle theme, Cyrus
+#define MUS_TM_VS_PLASMA            589 // Tourmaline: battle theme, Team Plasma
+#define MUS_TM_VS_PLASMA_BOSS       590 // Tourmaline: battle theme, Ghetsis and Colress
+#define MUS_TM_VS_COSMOS            591 // Tourmaline: battle theme, Macro Cosmos
+#define MUS_TM_VS_COSMOS_BOSS       592 // Tourmaline: battle theme, Chairman Rose
+#define MUS_TM_VS_ROCKET            593 // Tourmaline: battle theme, Team Rocket grunts and executives
+#define MUS_TM_VS_ROCKET_BOSS       594 // Tourmaline: battle theme, Giovanni
+#define MUS_TM_VS_GLADION           595 // Tourmaline: battle theme, Gladion
+#define MUS_TM_VS_MARNIE            596 // Tourmaline: battle theme, Marnie, Piers and Team Yell
+#define MUS_TM_VS_HOP               597 // Tourmaline: battle theme, Hop (tournament)
+#define MUS_TM_VS_BARRY             598 // Tourmaline: battle theme, Barry
+#define MUS_TM_VS_CYNTHIA           599 // Tourmaline: battle theme, Cynthia
+#define MUS_TM_VS_LEON              600 // Tourmaline: battle theme, Leon
+#define MUS_TM_VS_DIANTHA           601 // Tourmaline: battle theme, Diantha
+#define MUS_TM_VS_ALDER             602 // Tourmaline: battle theme, Alder
+#define MUS_TM_VS_N                 603 // Tourmaline: battle theme, N
+#define MUS_TM_VS_MUSTARD           604 // Tourmaline: battle theme, Mustard
+#define MUS_TM_VS_ZINNIA            605 // Tourmaline: battle theme, Zinnia
+#define MUS_TM_ENC_FLARE            606 // Tourmaline: encounter theme, Team Flare grunts and admins
+#define MUS_TM_ENC_SKULL            607 // Tourmaline: encounter theme, Team Skull grunts
+#define MUS_TM_ENC_AETHER           608 // Tourmaline: encounter theme, the Aether Foundation
+#define MUS_TM_ENC_GALACTIC         609 // Tourmaline: encounter theme, Team Galactic grunts and commanders
+#define MUS_TM_ENC_PLASMA           610 // Tourmaline: encounter theme, Team Plasma
+#define MUS_TM_ENC_COSMOS           611 // Tourmaline: encounter theme, Macro Cosmos
+#define MUS_TM_ENC_ROCKET           612 // Tourmaline: encounter theme, Team Rocket grunts and executives
+#define MUS_TM_ENC_GLADION          613 // Tourmaline: encounter theme, Gladion
+#define MUS_TM_ENC_MARNIE           614 // Tourmaline: encounter theme, Marnie, Piers and Team Yell
+#define MUS_TM_ENC_HOP              615 // Tourmaline: encounter theme, Hop (tournament)
+#define MUS_TM_ENC_BARRY            616 // Tourmaline: encounter theme, Barry
+#define MUS_TM_ENC_CYNTHIA          617 // Tourmaline: encounter theme, Cynthia
+#define MUS_TM_ENC_LEON             618 // Tourmaline: encounter theme, Leon
+#define MUS_TM_ENC_DIANTHA          619 // Tourmaline: encounter theme, Diantha
+#define MUS_TM_ENC_ALDER            620 // Tourmaline: encounter theme, Alder
+#define MUS_TM_ENC_N                621 // Tourmaline: encounter theme, N
+#define MUS_TM_ENC_MUSTARD          622 // Tourmaline: encounter theme, Mustard
+#define MUS_TM_ENC_ZINNIA           623 // Tourmaline: encounter theme, Zinnia
+#define MUS_TM_ENC_LILLIE           624 // Tourmaline: encounter theme, Lillie
 
-#define END_MUS                     580
+#define END_MUS                     624
 
 // These PH_* constants are phoneme sounds used by the "bard" NPC (see src/bard_music.c and src/mauville_old_man.c).
 // Each comes in a triplet of PH_*_BLEND, PH_*_HELD, and PH_*_SOLO, and the name of each triplet incorporates the English phonetic sound it represents.
-#define PH_TRAP_BLEND               581
-#define PH_TRAP_HELD                582
-#define PH_TRAP_SOLO                583
-#define PH_FACE_BLEND               584
-#define PH_FACE_HELD                585
-#define PH_FACE_SOLO                586
-#define PH_CLOTH_BLEND              587
-#define PH_CLOTH_HELD               588
-#define PH_CLOTH_SOLO               589
-#define PH_DRESS_BLEND              590
-#define PH_DRESS_HELD               591
-#define PH_DRESS_SOLO               592
-#define PH_FLEECE_BLEND             593
-#define PH_FLEECE_HELD              594
-#define PH_FLEECE_SOLO              595
-#define PH_KIT_BLEND                596
-#define PH_KIT_HELD                 597
-#define PH_KIT_SOLO                 598
-#define PH_PRICE_BLEND              599
-#define PH_PRICE_HELD               600
-#define PH_PRICE_SOLO               601
-#define PH_LOT_BLEND                602
-#define PH_LOT_HELD                 603
-#define PH_LOT_SOLO                 604
-#define PH_GOAT_BLEND               605
-#define PH_GOAT_HELD                606
-#define PH_GOAT_SOLO                607
-#define PH_THOUGHT_BLEND            608
-#define PH_THOUGHT_HELD             609
-#define PH_THOUGHT_SOLO             610
-#define PH_CHOICE_BLEND             611
-#define PH_CHOICE_HELD              612
-#define PH_CHOICE_SOLO              613
-#define PH_MOUTH_BLEND              614
-#define PH_MOUTH_HELD               615
-#define PH_MOUTH_SOLO               616
-#define PH_FOOT_BLEND               617
-#define PH_FOOT_HELD                618
-#define PH_FOOT_SOLO                619
-#define PH_GOOSE_BLEND              620
-#define PH_GOOSE_HELD               621
-#define PH_GOOSE_SOLO               622
-#define PH_STRUT_BLEND              623
-#define PH_STRUT_HELD               624
-#define PH_STRUT_SOLO               625
-#define PH_CURE_BLEND               626
-#define PH_CURE_HELD                627
-#define PH_CURE_SOLO                628
-#define PH_NURSE_BLEND              629
-#define PH_NURSE_HELD               630
-#define PH_NURSE_SOLO               631
+#define PH_TRAP_BLEND               625
+#define PH_TRAP_HELD                626
+#define PH_TRAP_SOLO                627
+#define PH_FACE_BLEND               628
+#define PH_FACE_HELD                629
+#define PH_FACE_SOLO                630
+#define PH_CLOTH_BLEND              631
+#define PH_CLOTH_HELD               632
+#define PH_CLOTH_SOLO               633
+#define PH_DRESS_BLEND              634
+#define PH_DRESS_HELD               635
+#define PH_DRESS_SOLO               636
+#define PH_FLEECE_BLEND             637
+#define PH_FLEECE_HELD              638
+#define PH_FLEECE_SOLO              639
+#define PH_KIT_BLEND                640
+#define PH_KIT_HELD                 641
+#define PH_KIT_SOLO                 642
+#define PH_PRICE_BLEND              643
+#define PH_PRICE_HELD               644
+#define PH_PRICE_SOLO               645
+#define PH_LOT_BLEND                646
+#define PH_LOT_HELD                 647
+#define PH_LOT_SOLO                 648
+#define PH_GOAT_BLEND               649
+#define PH_GOAT_HELD                650
+#define PH_GOAT_SOLO                651
+#define PH_THOUGHT_BLEND            652
+#define PH_THOUGHT_HELD             653
+#define PH_THOUGHT_SOLO             654
+#define PH_CHOICE_BLEND             655
+#define PH_CHOICE_HELD              656
+#define PH_CHOICE_SOLO              657
+#define PH_MOUTH_BLEND              658
+#define PH_MOUTH_HELD               659
+#define PH_MOUTH_SOLO               660
+#define PH_FOOT_BLEND               661
+#define PH_FOOT_HELD                662
+#define PH_FOOT_SOLO                663
+#define PH_GOOSE_BLEND              664
+#define PH_GOOSE_HELD               665
+#define PH_GOOSE_SOLO               666
+#define PH_STRUT_BLEND              667
+#define PH_STRUT_HELD               668
+#define PH_STRUT_SOLO               669
+#define PH_CURE_BLEND               670
+#define PH_CURE_HELD                671
+#define PH_CURE_SOLO                672
+#define PH_NURSE_BLEND              673
+#define PH_NURSE_HELD               674
+#define PH_NURSE_SOLO               675
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

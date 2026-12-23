@@ -587,6 +587,50 @@ gSongTable::
 	song mus_tm_vs_frontier_brain, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_shiny, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_double, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_flare, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_flare_boss, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_skull, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_skull_boss, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_aether, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_aether_boss, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_galactic, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_galactic_boss, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_plasma, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_plasma_boss, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_cosmos, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_cosmos_boss, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_rocket, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_rocket_boss, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_gladion, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_marnie, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_hop, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_barry, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_cynthia, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_leon, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_diantha, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_alder, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_n, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_mustard, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_zinnia, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_flare, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_skull, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_aether, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_galactic, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_plasma, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_cosmos, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_rocket, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_gladion, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_marnie, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_hop, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_barry, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_cynthia, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_leon, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_diantha, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_alder, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_n, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_mustard, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_zinnia, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_lillie, MUSIC_PLAYER_BGM, 0
 	song ph_trap_blend, MUSIC_PLAYER_SE2, 2
 	song ph_trap_held, MUSIC_PLAYER_SE2, 2
 	song ph_trap_solo, MUSIC_PLAYER_SE2, 2

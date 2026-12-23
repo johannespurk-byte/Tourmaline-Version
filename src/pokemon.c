@@ -5120,6 +5120,96 @@ static u16 Tourmaline_GetLegendMusic(u16 species, u16 fallback)
     return fallback;
 }
 
+// Tourmaline: the villain teams and the guest characters have their own battle themes. Grunts and
+// bosses are found by their picture; everyone else by the encounter music set in trainers.party
+// ("Music: Gladion" gives Gladion's encounter theme and his battle theme). 0 = no special theme.
+static u16 Tourmaline_GetTrainerBattleMusic(u16 trainerId)
+{
+    switch (GetTrainerPicFromId(trainerId))
+    {
+    case TRAINER_PIC_FLARE_GRUNT_M:
+    case TRAINER_PIC_FLARE_ADMIN_F:
+    case TRAINER_PIC_FLARE_ADMIN_M:
+        return MUS_TM_VS_FLARE;
+    case TRAINER_PIC_LYSANDRE:
+        return MUS_TM_VS_FLARE_BOSS;
+    case TRAINER_PIC_SKULL_GRUNT_M:
+    case TRAINER_PIC_SKULL_GRUNT_F:
+        return MUS_TM_VS_SKULL;
+    case TRAINER_PIC_GUZMA:
+        return MUS_TM_VS_SKULL_BOSS;
+    case TRAINER_PIC_GALACTIC_GRUNT_M:
+    case TRAINER_PIC_GALACTIC_GRUNT_F:
+        return MUS_TM_VS_GALACTIC;
+    case TRAINER_PIC_CYRUS:
+        return MUS_TM_VS_GALACTIC_BOSS;
+    case TRAINER_PIC_PLASMA_GRUNT_M_BW2:
+    case TRAINER_PIC_PLASMA_GRUNT_F_BW2:
+    case TRAINER_PIC_PLASMA_SAGE:
+    case TRAINER_PIC_ZINZOLIN:
+    case TRAINER_PIC_SHADOW_TRIAD:
+        return MUS_TM_VS_PLASMA;
+    case TRAINER_PIC_GHETSIS_BW2:
+    case TRAINER_PIC_COLRESS:
+        return MUS_TM_VS_PLASMA_BOSS;
+    case TRAINER_PIC_ROCKET_GRUNT_M_FRLG:
+    case TRAINER_PIC_ROCKET_GRUNT_F_FRLG:
+    case TRAINER_PIC_ARCHER:
+        return MUS_TM_VS_ROCKET;
+    case TRAINER_PIC_LEADER_GIOVANNI_FRLG:
+        return MUS_TM_VS_ROCKET_BOSS;
+    case TRAINER_PIC_MARNIE:
+    case TRAINER_PIC_PIERS:
+    case TRAINER_PIC_YELL_GRUNT_M:
+    case TRAINER_PIC_YELL_GRUNT_F:
+        return MUS_TM_VS_MARNIE;
+    default:
+        break;
+    }
+    switch (GetTrainerEncounterMusicId(trainerId))
+    {
+    case TRAINER_ENCOUNTER_MUSIC_FLARE:
+        return MUS_TM_VS_FLARE;
+    case TRAINER_ENCOUNTER_MUSIC_SKULL:
+        return MUS_TM_VS_SKULL;
+    case TRAINER_ENCOUNTER_MUSIC_AETHER:
+        return MUS_TM_VS_AETHER;
+    case TRAINER_ENCOUNTER_MUSIC_GALACTIC:
+        return MUS_TM_VS_GALACTIC;
+    case TRAINER_ENCOUNTER_MUSIC_PLASMA:
+        return MUS_TM_VS_PLASMA;
+    case TRAINER_ENCOUNTER_MUSIC_COSMOS:
+        return MUS_TM_VS_COSMOS;
+    case TRAINER_ENCOUNTER_MUSIC_ROCKET:
+        return MUS_TM_VS_ROCKET;
+    case TRAINER_ENCOUNTER_MUSIC_GLADION:
+        return MUS_TM_VS_GLADION;
+    case TRAINER_ENCOUNTER_MUSIC_MARNIE:
+        return MUS_TM_VS_MARNIE;
+    case TRAINER_ENCOUNTER_MUSIC_HOP:
+        return MUS_TM_VS_HOP;
+    case TRAINER_ENCOUNTER_MUSIC_BARRY:
+        return MUS_TM_VS_BARRY;
+    case TRAINER_ENCOUNTER_MUSIC_CYNTHIA:
+        return MUS_TM_VS_CYNTHIA;
+    case TRAINER_ENCOUNTER_MUSIC_LEON:
+        return MUS_TM_VS_LEON;
+    case TRAINER_ENCOUNTER_MUSIC_DIANTHA:
+        return MUS_TM_VS_DIANTHA;
+    case TRAINER_ENCOUNTER_MUSIC_ALDER:
+        return MUS_TM_VS_ALDER;
+    case TRAINER_ENCOUNTER_MUSIC_N:
+        return MUS_TM_VS_N;
+    case TRAINER_ENCOUNTER_MUSIC_MUSTARD:
+        return MUS_TM_VS_MUSTARD;
+    case TRAINER_ENCOUNTER_MUSIC_ZINNIA:
+        return MUS_TM_VS_ZINNIA;
+    case TRAINER_ENCOUNTER_MUSIC_LILLIE:
+    default:
+        return 0;
+    }
+}
+
 u16 GetBattleBGM(void)
 {
     if (Tourmaline_IsRaidActive())
@@ -5143,8 +5233,19 @@ u16 GetBattleBGM(void)
         else
             trainerClass = GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA);
 
+        if (!HasAnyBattleFlags(BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL))
+        {
+            u16 song = Tourmaline_GetTrainerBattleMusic(TRAINER_BATTLE_PARAM.opponentA);
+            if (song)
+                return song;
+        }
+
         switch (trainerClass)
         {
+        case TRAINER_CLASS_TEAM_ROCKET_FRLG:
+            return MUS_TM_VS_ROCKET;
+        case TRAINER_CLASS_BOSS_FRLG:
+            return MUS_TM_VS_ROCKET_BOSS;
         case TRAINER_CLASS_AQUA_LEADER:
         case TRAINER_CLASS_MAGMA_LEADER:
             return MUS_TM_VS_EVIL_LEADER;

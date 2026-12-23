@@ -1632,5 +1632,7 @@ if __name__ == '__main__':
     compose_title()
     compose_intro()
     compose_prof()
-    compose_battles()
+    # the battle themes come from battle_music_v3.py now (each one its own style)
+    import battle_music_v3
+    battle_music_v3.main()
     print('music written')
