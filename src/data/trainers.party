@@ -534,6 +534,7 @@ Music: Aqua
 Items: Super Potion
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Navy
 
 Mightyena
 Level: 34
@@ -564,6 +565,7 @@ Gender: Female
 Music: Aqua
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Navy
 
 Carvanha
 Level: 28
@@ -581,6 +583,7 @@ Gender: Female
 Music: Aqua
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Navy
 
 Sharpedo
 Level: 37
@@ -599,7 +602,7 @@ Music: Aqua
 Items: Super Potion / Super Potion
 Double Battle: No
 AI: Basic Trainer
-Mugshot: Silver
+Mugshot: Navy
 
 Mightyena
 Level: 41
@@ -9382,6 +9385,7 @@ Music: Magma
 Double Battle: No
 AI: Check Bad Move
 Multi Party: Half
+Mugshot: Crimson
 
 Camerupt
 Level: 36
@@ -10964,6 +10968,7 @@ Gender: Male
 Music: Magma
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Crimson
 
 Numel
 Level: 18
@@ -11044,7 +11049,7 @@ Music: Magma
 Items: Super Potion / Super Potion
 Double Battle: No
 AI: Basic Trainer
-Mugshot: Red
+Mugshot: Crimson
 
 Mightyena
 Level: 37
@@ -11067,7 +11072,7 @@ Music: Magma
 Items: Super Potion / Super Potion
 Double Battle: No
 AI: Basic Trainer
-Mugshot: Red
+Mugshot: Crimson
 
 Mightyena
 Level: 24
@@ -13539,6 +13544,7 @@ Gender: Male
 Music: Magma
 Double Battle: No
 AI: Check Bad Move
+Mugshot: Crimson
 
 Numel
 Level: 26
@@ -13583,7 +13589,7 @@ Music: Magma
 Double Battle: No
 AI: Basic Trainer
 Multi Party: Half
-Mugshot: Red
+Mugshot: Crimson
 
 Mightyena
 Level: 42
@@ -16999,7 +17005,7 @@ Music: Aqua
 Items: Super Potion / Super Potion
 Double Battle: No
 AI: Basic Trainer
-Mugshot: Orange
+Mugshot: Sand
 
 Litleo
 Level: 24
@@ -17019,7 +17025,7 @@ Music: Aqua
 Items: Super Potion / Super Potion
 Double Battle: No
 AI: Basic Trainer
-Mugshot: Yellow
+Mugshot: Sand
 
 Solrock
 Level: 25
@@ -17039,7 +17045,7 @@ Music: Aqua
 Items: Hyper Potion / Hyper Potion / Full Heal
 Double Battle: No
 AI: Smart Trainer
-Mugshot: Gold
+Mugshot: Sand
 
 Heliolisk
 Level: 40
@@ -17092,7 +17098,7 @@ Music: Magma
 Items: Super Potion / Super Potion
 Double Battle: No
 AI: Basic Trainer
-Mugshot: Purple
+Mugshot: Violet
 
 Haunter
 Level: 25
@@ -17112,7 +17118,7 @@ Music: Magma
 Items: Hyper Potion / Hyper Potion / Full Heal
 Double Battle: No
 AI: Smart Trainer
-Mugshot: Black
+Mugshot: Violet
 
 Dragapult
 Level: 41
@@ -17207,6 +17213,7 @@ Music: Aqua
 Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Smart Trainer
+Mugshot: Navy
 
 Mightyena
 Level: 40
@@ -17338,6 +17345,7 @@ Music: Flare
 Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Smart Trainer
+Mugshot: Orange
 
 Electrode
 Level: 48
@@ -17357,6 +17365,7 @@ Music: Flare
 Items: Super Potion
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Orange
 
 Liepard
 Level: 46
@@ -17373,6 +17382,7 @@ Music: Flare
 Items: Super Potion
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Orange
 
 Manectric
 Level: 46
@@ -17389,6 +17399,7 @@ Music: Flare
 Items: Super Potion
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Orange
 
 Mightyena
 Level: 46
@@ -17405,6 +17416,7 @@ Music: Flare
 Items: Super Potion
 Double Battle: No
 AI: Basic Trainer
+Mugshot: Orange
 
 Houndoom
 Level: 46
@@ -17421,6 +17433,7 @@ Music: Skull
 Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Smart Trainer
+Mugshot: Silver
 
 Golbat
 Level: 46
@@ -17440,6 +17453,7 @@ Music: Aether
 Items: Full Restore / Full Restore
 Double Battle: No
 AI: Smart Trainer
+Mugshot: White
 
 Clefable
 Level: 57
@@ -17490,6 +17504,7 @@ Music: Aether
 Items: Hyper Potion
 Double Battle: No
 AI: Basic Trainer
+Mugshot: White
 
 Claydol
 Level: 46
@@ -17626,6 +17641,7 @@ Music: Magma
 Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Smart Trainer
+Mugshot: Crimson
 
 Mightyena
 Level: 44
@@ -17645,6 +17661,7 @@ Music: Galactic
 Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Smart Trainer
+Mugshot: Teal
 
 Golbat
 Level: 47
@@ -17664,6 +17681,7 @@ Music: Galactic
 Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Smart Trainer
+Mugshot: Teal
 
 Kadabra
 Level: 47

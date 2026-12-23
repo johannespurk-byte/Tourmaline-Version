@@ -1060,6 +1060,58 @@ enum BattleTransition GetTrainerBattleTransition(void)
         || trainerClass == TRAINER_CLASS_AQUA_ADMIN)
         return B_TRANSITION_AQUA;
 
+    // Tourmaline: the logos of the other teams (patch_mugshots_v2.py)
+    if (trainerClass == TRAINER_CLASS_TEAM_ROCKET_FRLG || trainerClass == TRAINER_CLASS_BOSS_FRLG)
+        return B_TRANSITION_ROCKET;
+    switch (GetTrainerPicFromId(TRAINER_BATTLE_PARAM.opponentA))
+    {
+    case TRAINER_PIC_ROCKET_GRUNT_M_FRLG:
+    case TRAINER_PIC_ROCKET_GRUNT_F_FRLG:
+    case TRAINER_PIC_ARCHER:
+    case TRAINER_PIC_LEADER_GIOVANNI_FRLG:
+        return B_TRANSITION_ROCKET;
+    case TRAINER_PIC_GALACTIC_GRUNT_M:
+    case TRAINER_PIC_GALACTIC_GRUNT_F:
+    case TRAINER_PIC_MARS:
+    case TRAINER_PIC_SATURN:
+    case TRAINER_PIC_CYRUS:
+        return B_TRANSITION_GALACTIC;
+    case TRAINER_PIC_PLASMA_GRUNT_M_BW2:
+    case TRAINER_PIC_PLASMA_GRUNT_F_BW2:
+    case TRAINER_PIC_PLASMA_SAGE:
+    case TRAINER_PIC_ZINZOLIN:
+    case TRAINER_PIC_SHADOW_TRIAD:
+    case TRAINER_PIC_GHETSIS_BW2:
+    case TRAINER_PIC_COLRESS:
+        return B_TRANSITION_PLASMA;
+    case TRAINER_PIC_FLARE_GRUNT_M:
+    case TRAINER_PIC_FLARE_ADMIN_F:
+    case TRAINER_PIC_FLARE_ADMIN_M:
+    case TRAINER_PIC_XEROSIC:
+    case TRAINER_PIC_BRYONY:
+    case TRAINER_PIC_CELOSIA:
+    case TRAINER_PIC_ALIANA:
+    case TRAINER_PIC_MABLE:
+    case TRAINER_PIC_LYSANDRE:
+        return B_TRANSITION_FLARE;
+    case TRAINER_PIC_SKULL_GRUNT_M:
+    case TRAINER_PIC_SKULL_GRUNT_F:
+    case TRAINER_PIC_PLUMERIA:
+    case TRAINER_PIC_GUZMA:
+        return B_TRANSITION_SKULL;
+    case TRAINER_PIC_YELL_GRUNT_M:
+    case TRAINER_PIC_YELL_GRUNT_F:
+    case TRAINER_PIC_PIERS:
+        return B_TRANSITION_YELL;
+    case TRAINER_PIC_FABA:
+    case TRAINER_PIC_LUSAMINE:
+        return B_TRANSITION_AETHER;
+    default:
+        break;
+    }
+    if (GetTrainerEncounterMusicId(TRAINER_BATTLE_PARAM.opponentA) == TRAINER_ENCOUNTER_MUSIC_COSMOS)
+        return B_TRANSITION_COSMOS;
+
     switch (GetTrainerBattleType(trainerId))
     {
     case TRAINER_BATTLE_TYPE_SINGLES:

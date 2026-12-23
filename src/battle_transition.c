@@ -1,4 +1,8 @@
 #include "global.h"
+#include "menu.h"
+#include "string_util.h"
+#include "text.h"
+#include "window.h"
 #include "battle.h"
 #include "battle_transition.h"
 #include "battle_transition_frontier.h"
@@ -115,6 +119,14 @@ static void Task_Aqua(u8);
 static void Task_Magma(u8);
 static void Task_Licht(u8);
 static void Task_Eternity(u8);
+static void Task_Rocket(u8);
+static void Task_Galactic(u8);
+static void Task_Plasma(u8);
+static void Task_Flare(u8);
+static void Task_Skull(u8);
+static void Task_Yell(u8);
+static void Task_Aether(u8);
+static void Task_Cosmos(u8);
 static void Task_Regice(u8);
 static void Task_Registeel(u8);
 static void Task_Regirock(u8);
@@ -165,6 +177,8 @@ static bool8 Licht_Init(struct Task *);
 static bool8 Licht_SetGfx(struct Task *);
 static bool8 Eternity_Init(struct Task *);
 static bool8 Eternity_SetGfx(struct Task *);
+static bool8 TeamLogo_Init(struct Task *);
+static bool8 TeamLogo_SetGfx(struct Task *);
 static bool8 FramesCountdown(struct Task *);
 static bool8 Regi_Init(struct Task *);
 static bool8 Regice_SetGfx(struct Task *);
@@ -318,6 +332,50 @@ static const u16 sTeamLicht_Palette[] = INCGFX_U16("graphics/battle_transitions/
 static const u32 sTeamEternity_Tileset[] = INCGFX_U32("graphics/battle_transitions/team_eternity.png", ".4bpp.smol");
 static const u32 sTeamEternity_Tilemap[] = INCGFX_U32("graphics/battle_transitions/team_eternity.bin", ".smolTM");
 static const u16 sTeamEternity_Palette[] = INCGFX_U16("graphics/battle_transitions/team_eternity.pal", ".gbapal");
+static const u32 sTeamRocket_Tileset[] = INCGFX_U32("graphics/battle_transitions/team_rocket.png", ".4bpp.smol");
+static const u32 sTeamRocket_Tilemap[] = INCGFX_U32("graphics/battle_transitions/team_rocket.bin", ".smolTM");
+static const u16 sTeamRocket_Palette[] = INCGFX_U16("graphics/battle_transitions/team_rocket.pal", ".gbapal");
+static const u32 sTeamGalactic_Tileset[] = INCGFX_U32("graphics/battle_transitions/team_galactic.png", ".4bpp.smol");
+static const u32 sTeamGalactic_Tilemap[] = INCGFX_U32("graphics/battle_transitions/team_galactic.bin", ".smolTM");
+static const u16 sTeamGalactic_Palette[] = INCGFX_U16("graphics/battle_transitions/team_galactic.pal", ".gbapal");
+static const u32 sTeamPlasma_Tileset[] = INCGFX_U32("graphics/battle_transitions/team_plasma.png", ".4bpp.smol");
+static const u32 sTeamPlasma_Tilemap[] = INCGFX_U32("graphics/battle_transitions/team_plasma.bin", ".smolTM");
+static const u16 sTeamPlasma_Palette[] = INCGFX_U16("graphics/battle_transitions/team_plasma.pal", ".gbapal");
+static const u32 sTeamFlare_Tileset[] = INCGFX_U32("graphics/battle_transitions/team_flare.png", ".4bpp.smol");
+static const u32 sTeamFlare_Tilemap[] = INCGFX_U32("graphics/battle_transitions/team_flare.bin", ".smolTM");
+static const u16 sTeamFlare_Palette[] = INCGFX_U16("graphics/battle_transitions/team_flare.pal", ".gbapal");
+static const u32 sTeamSkull_Tileset[] = INCGFX_U32("graphics/battle_transitions/team_skull.png", ".4bpp.smol");
+static const u32 sTeamSkull_Tilemap[] = INCGFX_U32("graphics/battle_transitions/team_skull.bin", ".smolTM");
+static const u16 sTeamSkull_Palette[] = INCGFX_U16("graphics/battle_transitions/team_skull.pal", ".gbapal");
+static const u32 sTeamYell_Tileset[] = INCGFX_U32("graphics/battle_transitions/team_yell.png", ".4bpp.smol");
+static const u32 sTeamYell_Tilemap[] = INCGFX_U32("graphics/battle_transitions/team_yell.bin", ".smolTM");
+static const u16 sTeamYell_Palette[] = INCGFX_U16("graphics/battle_transitions/team_yell.pal", ".gbapal");
+static const u32 sTeamAether_Tileset[] = INCGFX_U32("graphics/battle_transitions/team_aether.png", ".4bpp.smol");
+static const u32 sTeamAether_Tilemap[] = INCGFX_U32("graphics/battle_transitions/team_aether.bin", ".smolTM");
+static const u16 sTeamAether_Palette[] = INCGFX_U16("graphics/battle_transitions/team_aether.pal", ".gbapal");
+static const u32 sTeamCosmos_Tileset[] = INCGFX_U32("graphics/battle_transitions/team_cosmos.png", ".4bpp.smol");
+static const u32 sTeamCosmos_Tilemap[] = INCGFX_U32("graphics/battle_transitions/team_cosmos.bin", ".smolTM");
+static const u16 sTeamCosmos_Palette[] = INCGFX_U16("graphics/battle_transitions/team_cosmos.pal", ".gbapal");
+
+// Tourmaline: the logos of eight more teams (make_mugshot_gfx_v2.py), shown like the Aqua and Magma logos
+static const struct
+{
+    const u32 *tileset;
+    const u32 *tilemap;
+    const u16 *palette;
+} sTeamLogos[] =
+{
+    {sTeamRocket_Tileset, sTeamRocket_Tilemap, sTeamRocket_Palette},
+    {sTeamGalactic_Tileset, sTeamGalactic_Tilemap, sTeamGalactic_Palette},
+    {sTeamPlasma_Tileset, sTeamPlasma_Tilemap, sTeamPlasma_Palette},
+    {sTeamFlare_Tileset, sTeamFlare_Tilemap, sTeamFlare_Palette},
+    {sTeamSkull_Tileset, sTeamSkull_Tilemap, sTeamSkull_Palette},
+    {sTeamYell_Tileset, sTeamYell_Tilemap, sTeamYell_Palette},
+    {sTeamAether_Tileset, sTeamAether_Tilemap, sTeamAether_Palette},
+    {sTeamCosmos_Tileset, sTeamCosmos_Tilemap, sTeamCosmos_Palette},
+};
+
+static EWRAM_DATA u8 sTeamLogoId = 0;
 static const u32 sRegis_Tileset[] = INCGFX_U32("graphics/battle_transitions/regis.png", ".4bpp", "-num_tiles 53 -Wnum_tiles");
 static const u16 sRegice_Palette[] = INCGFX_U16("graphics/battle_transitions/regice.pal", ".gbapal");
 static const u16 sRegisteel_Palette[] = INCGFX_U16("graphics/battle_transitions/registeel.pal", ".gbapal");
@@ -397,6 +455,14 @@ static const TaskFunc sTasks_Main[B_TRANSITION_COUNT] =
     [B_TRANSITION_FRONTIER_CIRCLES_SYMMETRIC_SPIRAL_IN_SEQ] = Task_FrontierCirclesSymmetricSpiralInSeq,
     [B_TRANSITION_LICHT] = Task_Licht,
     [B_TRANSITION_ETERNITY] = Task_Eternity,
+    [B_TRANSITION_ROCKET] = Task_Rocket,
+    [B_TRANSITION_GALACTIC] = Task_Galactic,
+    [B_TRANSITION_PLASMA] = Task_Plasma,
+    [B_TRANSITION_FLARE] = Task_Flare,
+    [B_TRANSITION_SKULL] = Task_Skull,
+    [B_TRANSITION_YELL] = Task_Yell,
+    [B_TRANSITION_AETHER] = Task_Aether,
+    [B_TRANSITION_COSMOS] = Task_Cosmos,
 };
 
 static const TransitionStateFunc sTaskHandlers[] =
@@ -463,6 +529,17 @@ static const TransitionStateFunc sEternity_Funcs[] =
 {
     Eternity_Init,
     Eternity_SetGfx,
+    PatternWeave_Blend1,
+    PatternWeave_Blend2,
+    PatternWeave_FinishAppear,
+    FramesCountdown,
+    PatternWeave_CircularMask
+};
+
+static const TransitionStateFunc sTeamLogo_Funcs[] =
+{
+    TeamLogo_Init,
+    TeamLogo_SetGfx,
     PatternWeave_Blend1,
     PatternWeave_Blend2,
     PatternWeave_FinishAppear,
@@ -916,6 +993,16 @@ static const u16 sMugshotPal_LightBlue[] = INCGFX_U16("graphics/battle_transitio
 static const u16 sMugshotPal_DarkGreen[] = INCGFX_U16("graphics/battle_transitions/dark_green_bg.pal", ".gbapal");
 static const u16 sMugshotPal_Bronze[] = INCGFX_U16("graphics/battle_transitions/bronze_bg.pal", ".gbapal");
 static const u16 sMugshotPal_Platinum[] = INCGFX_U16("graphics/battle_transitions/platinum_bg.pal", ".gbapal");
+static const u16 sMugshotPal_Crimson[] = INCGFX_U16("graphics/battle_transitions/crimson_bg.pal", ".gbapal");
+static const u16 sMugshotPal_Navy[] = INCGFX_U16("graphics/battle_transitions/navy_bg.pal", ".gbapal");
+static const u16 sMugshotPal_Teal[] = INCGFX_U16("graphics/battle_transitions/teal_bg.pal", ".gbapal");
+static const u16 sMugshotPal_Lime[] = INCGFX_U16("graphics/battle_transitions/lime_bg.pal", ".gbapal");
+static const u16 sMugshotPal_Magenta[] = INCGFX_U16("graphics/battle_transitions/magenta_bg.pal", ".gbapal");
+static const u16 sMugshotPal_Violet[] = INCGFX_U16("graphics/battle_transitions/violet_bg.pal", ".gbapal");
+static const u16 sMugshotPal_Indigo[] = INCGFX_U16("graphics/battle_transitions/indigo_bg.pal", ".gbapal");
+static const u16 sMugshotPal_Cyan[] = INCGFX_U16("graphics/battle_transitions/cyan_bg.pal", ".gbapal");
+static const u16 sMugshotPal_Rose[] = INCGFX_U16("graphics/battle_transitions/rose_bg.pal", ".gbapal");
+static const u16 sMugshotPal_Sand[] = INCGFX_U16("graphics/battle_transitions/sand_bg.pal", ".gbapal");
 static const u16 sMugshotPal_Brendan[] = INCGFX_U16("graphics/battle_transitions/brendan_bg.pal", ".gbapal");
 static const u16 sMugshotPal_May[] = INCGFX_U16("graphics/battle_transitions/may_bg.pal", ".gbapal");
 
@@ -937,6 +1024,16 @@ static const u16 *const sOpponentMugshotsPals[MUGSHOT_COLOR_COUNT] =
     [MUGSHOT_COLOR_DARK_GREEN] = sMugshotPal_DarkGreen,
     [MUGSHOT_COLOR_BRONZE] = sMugshotPal_Bronze,
     [MUGSHOT_COLOR_PLATINUM] = sMugshotPal_Platinum,
+    [MUGSHOT_COLOR_CRIMSON] = sMugshotPal_Crimson,
+    [MUGSHOT_COLOR_NAVY] = sMugshotPal_Navy,
+    [MUGSHOT_COLOR_TEAL] = sMugshotPal_Teal,
+    [MUGSHOT_COLOR_LIME] = sMugshotPal_Lime,
+    [MUGSHOT_COLOR_MAGENTA] = sMugshotPal_Magenta,
+    [MUGSHOT_COLOR_VIOLET] = sMugshotPal_Violet,
+    [MUGSHOT_COLOR_INDIGO] = sMugshotPal_Indigo,
+    [MUGSHOT_COLOR_CYAN] = sMugshotPal_Cyan,
+    [MUGSHOT_COLOR_ROSE] = sMugshotPal_Rose,
+    [MUGSHOT_COLOR_SAND] = sMugshotPal_Sand,
 };
 
 static const u16 *const sPlayerMugshotsPals[GENDER_COUNT] =
@@ -1401,6 +1498,59 @@ static void Task_Eternity(u8 taskId)
     while (sEternity_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
 }
 
+static void Task_TeamLogo(u8 taskId)
+{
+    while (sTeamLogo_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
+static void Task_Rocket(u8 taskId)
+{
+    sTeamLogoId = 0;
+    Task_TeamLogo(taskId);
+}
+
+static void Task_Galactic(u8 taskId)
+{
+    sTeamLogoId = 1;
+    Task_TeamLogo(taskId);
+}
+
+static void Task_Plasma(u8 taskId)
+{
+    sTeamLogoId = 2;
+    Task_TeamLogo(taskId);
+}
+
+static void Task_Flare(u8 taskId)
+{
+    sTeamLogoId = 3;
+    Task_TeamLogo(taskId);
+}
+
+static void Task_Skull(u8 taskId)
+{
+    sTeamLogoId = 4;
+    Task_TeamLogo(taskId);
+}
+
+static void Task_Yell(u8 taskId)
+{
+    sTeamLogoId = 5;
+    Task_TeamLogo(taskId);
+}
+
+static void Task_Aether(u8 taskId)
+{
+    sTeamLogoId = 6;
+    Task_TeamLogo(taskId);
+}
+
+static void Task_Cosmos(u8 taskId)
+{
+    sTeamLogoId = 7;
+    Task_TeamLogo(taskId);
+}
+
 static void Task_Regice(u8 taskId)
 {
     while (sRegice_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
@@ -1502,6 +1652,33 @@ static bool8 Eternity_Init(struct Task *task)
     CpuFill16(0, tilemap, BG_SCREEN_SIZE);
     DecompressDataWithHeaderVram(sTeamEternity_Tileset, tileset);
     LoadPalette(sTeamEternity_Palette, BG_PLTT_ID(15), sizeof(sTeamEternity_Palette));
+
+    task->tState++;
+    return FALSE;
+}
+
+static bool8 TeamLogo_Init(struct Task *task)
+{
+    u16 *tilemap, *tileset;
+
+    task->tEndDelay = 60;
+    InitPatternWeaveTransition(task);
+    GetBg0TilesDst(&tilemap, &tileset);
+    CpuFill16(0, tilemap, BG_SCREEN_SIZE);
+    DecompressDataWithHeaderVram(sTeamLogos[sTeamLogoId].tileset, tileset);
+    LoadPalette(sTeamLogos[sTeamLogoId].palette, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+
+    task->tState++;
+    return FALSE;
+}
+
+static bool8 TeamLogo_SetGfx(struct Task *task)
+{
+    u16 *tilemap, *tileset;
+
+    GetBg0TilesDst(&tilemap, &tileset);
+    DecompressDataWithHeaderVram(sTeamLogos[sTeamLogoId].tilemap, tilemap);
+    SetSinWave((s16*)gScanlineEffectRegBuffers[0], 0, task->tSinIndex, 132, task->tAmplitude, DISPLAY_HEIGHT);
 
     task->tState++;
     return FALSE;
@@ -2359,6 +2536,74 @@ static void VBlankCB_Wave(void)
 #define tOpponentSpriteBId   data[12]
 #define tPlayerSpriteId     data[14]
 #define tPartnerSpriteId    data[13]
+#define tHoldTimer          data[5]
+
+// Tourmaline: the new mugshot screen (patch_mugshots_v2.py)
+#define MUGSHOT_OPPONENT_X      176
+#define MUGSHOT_OPPONENT_B_X     92
+#define MUGSHOT_OPPONENT_Y       44
+#define MUGSHOT_PLAYER_X         64
+#define MUGSHOT_PARTNER_X       152
+#define MUGSHOT_PLAYER_Y        114
+#define MUGSHOT_HOLD_FRAMES      44   // the finished screen stays this long before the fade
+
+#define TAG_MUGSHOT_EXTRA       0x6E40
+#define PALTAG_MUGSHOT_EXTRA    0x6E40
+
+enum
+{
+    MUGSHOT_PLATE_OPP_L,
+    MUGSHOT_PLATE_OPP_R,
+    MUGSHOT_PLATE_PLY_L,
+    MUGSHOT_PLATE_PLY_R,
+    MUGSHOT_VS,
+    MUGSHOT_EXTRA_COUNT
+};
+
+static EWRAM_DATA u8 sMugshotExtraSpriteIds[MUGSHOT_EXTRA_COUNT] = {0};
+
+static const u32 sMugshotPlateOpponent_Gfx[] = INCGFX_U32("graphics/battle_transitions/mugshot_plate_opponent.png", ".4bpp");
+static const u32 sMugshotPlatePlayer_Gfx[] = INCGFX_U32("graphics/battle_transitions/mugshot_plate_player.png", ".4bpp");
+static const u32 sMugshotVs_Gfx[] = INCGFX_U32("graphics/battle_transitions/mugshot_vs.png", ".4bpp");
+static const u16 sMugshotPlate_Pal[] = INCGFX_U16("graphics/battle_transitions/mugshot_plate.pal", ".gbapal");
+
+static const struct OamData sOam_MugshotExtra =
+{
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .shape = SPRITE_SHAPE(64x32),
+    .size = SPRITE_SIZE(64x32),
+    .priority = 0,
+};
+
+static void SpriteCB_MugshotVs(struct Sprite *);
+
+static const struct SpriteTemplate sSpriteTemplate_MugshotPlate =
+{
+    .tileTag = TAG_MUGSHOT_EXTRA,
+    .paletteTag = PALTAG_MUGSHOT_EXTRA,
+    .oam = &sOam_MugshotExtra,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_MugshotTrainerPic,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_MugshotVs =
+{
+    .tileTag = TAG_MUGSHOT_EXTRA + MUGSHOT_VS,
+    .paletteTag = PALTAG_MUGSHOT_EXTRA,
+    .oam = &sOam_MugshotExtra,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_MugshotVs,
+};
+
+static void StartMugshotExtra(u32 id)
+{
+    if (sMugshotExtraSpriteIds[id] < MAX_SPRITES)
+        gSprites[sMugshotExtraSpriteIds[id]].data[0]++;
+}
 
 // Sprite data for trainer sprites in mugshots
 #define sState       data[0]
@@ -2510,6 +2755,8 @@ static bool8 Mugshot_StartOpponentSlide(struct Task *task)
 
     // Start opponent slide
     IncrementTrainerPicState(task->tOpponentSpriteAId);
+    StartMugshotExtra(MUGSHOT_PLATE_OPP_L);
+    StartMugshotExtra(MUGSHOT_PLATE_OPP_R);
 
     PlaySE(SE_MUGSHOT);
 
@@ -2536,6 +2783,10 @@ static bool8 Mugshot_WaitStartPlayerSlide(struct Task *task)
             IncrementTrainerPicState(task->tPartnerSpriteId);
         }
         IncrementTrainerPicState(task->tPlayerSpriteId);
+        StartMugshotExtra(MUGSHOT_PLATE_PLY_L);
+        StartMugshotExtra(MUGSHOT_PLATE_PLY_R);
+        if (sMugshotExtraSpriteIds[MUGSHOT_VS] < MAX_SPRITES)
+            gSprites[sMugshotExtraSpriteIds[MUGSHOT_VS]].data[1] = TRUE;
     }
     return FALSE;
 }
@@ -2547,7 +2798,7 @@ static bool8 Mugshot_WaitPlayerSlide(struct Task *task)
 
     if (gPartnerTrainerId != TRAINER_PARTNER(PARTNER_NONE) && HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER))
     {
-        if (IsTrainerPicSlideDone(task->tPartnerSpriteId))
+        if (IsTrainerPicSlideDone(task->tPartnerSpriteId) && ++task->tHoldTimer > MUGSHOT_HOLD_FRAMES)
         {
             sTransitionData->VBlank_DMA = FALSE;
             SetVBlankCallback(NULL);
@@ -2569,7 +2820,7 @@ static bool8 Mugshot_WaitPlayerSlide(struct Task *task)
     }
     else
     {
-        if (IsTrainerPicSlideDone(task->tPlayerSpriteId))
+        if (IsTrainerPicSlideDone(task->tPlayerSpriteId) && ++task->tHoldTimer > MUGSHOT_HOLD_FRAMES)
         {
             sTransitionData->VBlank_DMA = FALSE;
             SetVBlankCallback(NULL);
@@ -2700,88 +2951,267 @@ static void HBlankCB_Mugshots(void)
         REG_BG0HOFS = sTransitionData->BG0HOFS_Upper;
 }
 
+#define sTargetX     data[3]
+
+// The pixel at (x, y) of a 64x64 trainer picture (4bpp tiles, eight in a row)
+#define PIC_PIXEL(buf, px, py) (((buf)[((((py) / 8) * 8 + (px) / 8) * TILE_SIZE_4BPP) + ((py) % 8) * 4 + ((px) % 8) / 2] >> (((px) & 1) * 4)) & 0xF)
+
+// Moves the picture up so that the head is near the top of the cut-out (the upper half of the
+// picture, shown twice as big), and returns how far the head is from the middle, in screen pixels.
+static s16 Mugshot_FitTrainerPic(u8 spriteId, const u8 *buffer)
+{
+    s32 x, y, top = -1, minX = 64, maxX = -1, shift;
+    u32 *vram;
+
+    for (y = 0; y < 64 && top < 0; y++)
+    {
+        for (x = 0; x < 64; x++)
+        {
+            if (PIC_PIXEL(buffer, x, y))
+            {
+                top = y;
+                break;
+            }
+        }
+    }
+    if (top < 0)
+        return 0;
+    for (y = top; y < top + 14 && y < 64; y++)
+    {
+        for (x = 0; x < 64; x++)
+        {
+            if (PIC_PIXEL(buffer, x, y))
+            {
+                if (x < minX)
+                    minX = x;
+                if (x > maxX)
+                    maxX = x;
+            }
+        }
+    }
+    shift = top - 3;
+    if (shift > 24)
+        shift = 24;
+    if (shift > 0)
+    {
+        vram = (u32 *)(OBJ_VRAM0 + gSprites[spriteId].oam.tileNum * TILE_SIZE_4BPP);
+        for (y = 0; y < 64; y++)
+        {
+            for (x = 0; x < 8; x++)
+            {
+                u32 *dst = vram + (((y / 8) * 8 + x) * TILE_SIZE_4BPP + (y % 8) * 4) / 4;
+                if (y + shift < 64)
+                    *dst = *(const u32 *)(buffer + (((y + shift) / 8) * 8 + x) * TILE_SIZE_4BPP + ((y + shift) % 8) * 4);
+                else
+                    *dst = 0;
+            }
+        }
+    }
+    if (maxX < 0)
+        return 0;
+    return (32 - (minX + maxX + 1) / 2) * 2;
+}
+
+static u8 CreateMugshotTrainerPic(enum TrainerPicID picId, s16 targetX, s16 y, bool32 fromRight)
+{
+    u8 *buffer = Alloc(TRAINER_PIC_SIZE);
+    s16 offset = 0;
+    u8 spriteId = CreateTrainerSprite(picId, fromRight ? DISPLAY_WIDTH + 64 : -64, y, 0, buffer);
+    struct Sprite *sprite = &gSprites[spriteId];
+
+    if (buffer != NULL)
+    {
+        offset = Mugshot_FitTrainerPic(spriteId, buffer);
+        Free(buffer);
+    }
+    sprite->callback = SpriteCB_MugshotTrainerPic;
+    sprite->subpriority = 2;
+    sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
+    sprite->oam.matrixNum = AllocOamMatrix();
+    sprite->oam.shape = SPRITE_SHAPE(64x32);
+    sprite->oam.size = SPRITE_SIZE(64x32);
+    CalcCenterToCornerVec(sprite, SPRITE_SHAPE(64x32), SPRITE_SIZE(64x32), ST_OAM_AFFINE_DOUBLE);
+    // the player's side looks to the right: mirrored
+    SetOamMatrixRotationScaling(sprite->oam.matrixNum, fromRight ? -512 : 512, 512, 0);
+    sprite->sTargetX = targetX + (fromRight ? -offset : offset);
+    sprite->sSlideDir = fromRight;
+    return spriteId;
+}
+
+// The plate graphic is 16x4 tiles (like a window); a sprite half is 8x4 tiles.
+static inline u32 MugshotPlateTile(u32 i)
+{
+    return ((i % 16) / 8) * 32 + (i / 16) * 8 + i % 8;
+}
+
+static void Mugshot_PrintPlate(u8 *sheet, const u32 *plateGfx, const u8 *line1, const u8 *line2, bool32 player)
+{
+    static const u8 sOpponentColors[2][3] = {{0, 5, 1}, {0, 5, 7}};
+    static const u8 sPlayerColors[2][3] = {{0, 5, 1}, {0, 5, 12}};
+    const u8 (*colors)[3] = player ? sPlayerColors : sOpponentColors;
+    struct WindowTemplate template = {.bg = 0, .tilemapLeft = 0, .tilemapTop = 0, .width = 16, .height = 4, .paletteNum = 15, .baseBlock = 1};
+    const u8 *src = (const u8 *)plateGfx;
+    s32 x1, x2;
+    u32 windowId, i, j;
+    u8 *text, *dst;
+
+    for (i = 0; i < 64; i++)
+        CpuCopy32(src + i * TILE_SIZE_4BPP, sheet + MugshotPlateTile(i) * TILE_SIZE_4BPP, TILE_SIZE_4BPP);
+    windowId = AddWindow(&template);
+    if (windowId == WINDOW_NONE)
+        return;
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(0));
+    if (player)
+    {
+        x1 = 120 - GetStringWidth(FONT_SMALL, line1, 0);
+        x2 = 120 - GetStringWidth(FONT_NORMAL, line2, 0);
+        if (x1 < 26)
+            x1 = 26;
+        if (x2 < 26)
+            x2 = 26;
+    }
+    else
+    {
+        x1 = 8;
+        x2 = 12;
+    }
+    AddTextPrinterParameterized3(windowId, FONT_SMALL, x1, 1, colors[0], TEXT_SKIP_DRAW, line1);
+    AddTextPrinterParameterized3(windowId, FONT_NORMAL, x2, 14, colors[1], TEXT_SKIP_DRAW, line2);
+    text = (u8 *)gWindows[windowId].tileData;
+    for (i = 0; i < 64; i++)
+    {
+        dst = sheet + MugshotPlateTile(i) * TILE_SIZE_4BPP;
+        for (j = 0; j < TILE_SIZE_4BPP; j++)
+        {
+            u8 t = text[i * TILE_SIZE_4BPP + j];
+            if (t & 0x0F)
+                dst[j] = (dst[j] & 0xF0) | (t & 0x0F);
+            if (t & 0xF0)
+                dst[j] = (dst[j] & 0x0F) | (t & 0xF0);
+        }
+    }
+    RemoveWindow(windowId);
+}
+
+static u8 CreateMugshotPlateHalf(const u8 *gfx, u32 id, s16 targetX, s16 y, bool32 fromRight)
+{
+    struct SpriteSheet sheet = {gfx, 32 * TILE_SIZE_4BPP, TAG_MUGSHOT_EXTRA + id};
+    struct SpriteTemplate template = sSpriteTemplate_MugshotPlate;
+    u8 spriteId;
+
+    template.tileTag = TAG_MUGSHOT_EXTRA + id;
+    LoadSpriteSheet(&sheet);
+    spriteId = CreateSprite(&template, targetX + (fromRight ? 160 : -160), y, 1);
+    if (spriteId < MAX_SPRITES)
+    {
+        gSprites[spriteId].sTargetX = targetX;
+        gSprites[spriteId].sSlideDir = fromRight;
+    }
+    return spriteId;
+}
+
+static void Mugshot_CreateExtras(bool32 twoOpponents, bool32 partner)
+{
+    u16 pal[16];
+    u8 names[2 * TRAINER_NAME_LENGTH + 8];
+    u8 *sheet, *end;
+    const u8 *line2;
+    enum MugshotColor color = GetTrainerMugshotColorFromId(TRAINER_BATTLE_PARAM.opponentA);
+    struct SpritePalette spritePal = {pal, PALTAG_MUGSHOT_EXTRA};
+    struct SpriteSheet vs = {sMugshotVs_Gfx, 32 * TILE_SIZE_4BPP, TAG_MUGSHOT_EXTRA + MUGSHOT_VS};
+    u32 i;
+
+    for (i = 0; i < MUGSHOT_EXTRA_COUNT; i++)
+        sMugshotExtraSpriteIds[i] = MAX_SPRITES;
+    if (color == MUGSHOT_COLOR_NONE || color >= ARRAY_COUNT(sOpponentMugshotsPals))
+        color = MUGSHOT_COLOR_PURPLE;
+
+    // the plates' palette: fixed colours, then the opponent's and the player's colour
+    CpuCopy16(sMugshotPlate_Pal, pal, 6 * sizeof(u16));
+    CpuCopy16(sOpponentMugshotsPals[color] + 5, pal + 6, 5 * sizeof(u16));
+    CpuCopy16(sPlayerMugshotsPals[gSaveBlock2Ptr->playerGender], pal + 11, 5 * sizeof(u16));
+    gReservedSpritePaletteCount = 12;
+    if (LoadSpritePalette(&spritePal) == 0xFF)
+        return;
+    sheet = Alloc(64 * TILE_SIZE_4BPP);
+    if (sheet == NULL)
+        return;
+
+    // the opponent's plate: class and name
+    line2 = GetTrainerNameFromId(TRAINER_BATTLE_PARAM.opponentA);
+    if (twoOpponents)
+    {
+        end = StringCopy(names, line2);
+        end = StringCopy(end, COMPOUND_STRING(" & "));
+        StringCopy(end, GetTrainerNameFromId(TRAINER_BATTLE_PARAM.opponentB));
+        line2 = names;
+    }
+    Mugshot_PrintPlate(sheet, sMugshotPlateOpponent_Gfx, GetTrainerClassNameFromId(TRAINER_BATTLE_PARAM.opponentA), line2, FALSE);
+    sMugshotExtraSpriteIds[MUGSHOT_PLATE_OPP_L] = CreateMugshotPlateHalf(sheet, MUGSHOT_PLATE_OPP_L, 32, 60, FALSE);
+    sMugshotExtraSpriteIds[MUGSHOT_PLATE_OPP_R] = CreateMugshotPlateHalf(sheet + 32 * TILE_SIZE_4BPP, MUGSHOT_PLATE_OPP_R, 96, 60, FALSE);
+
+    // the player's plate (not with a partner, whose picture stands there)
+    if (!partner)
+    {
+        Mugshot_PrintPlate(sheet, sMugshotPlatePlayer_Gfx,
+                           gSaveBlock2Ptr->playerGender == MALE ? COMPOUND_STRING("TRAINER") : COMPOUND_STRING("TRAINERIN"),
+                           gSaveBlock2Ptr->playerName, TRUE);
+        sMugshotExtraSpriteIds[MUGSHOT_PLATE_PLY_L] = CreateMugshotPlateHalf(sheet, MUGSHOT_PLATE_PLY_L, 144, 130, TRUE);
+        sMugshotExtraSpriteIds[MUGSHOT_PLATE_PLY_R] = CreateMugshotPlateHalf(sheet + 32 * TILE_SIZE_4BPP, MUGSHOT_PLATE_PLY_R, 208, 130, TRUE);
+    }
+    Free(sheet);
+
+    // the VS emblem in the middle, it pops in when the player slides in
+    LoadSpriteSheet(&vs);
+    i = CreateSprite(&sSpriteTemplate_MugshotVs, DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, 0);
+    if (i < MAX_SPRITES)
+    {
+        struct Sprite *sprite = &gSprites[i];
+        sprite->invisible = TRUE;
+        sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
+        sprite->oam.matrixNum = AllocOamMatrix();
+        CalcCenterToCornerVec(sprite, SPRITE_SHAPE(64x32), SPRITE_SIZE(64x32), ST_OAM_AFFINE_DOUBLE);
+        SetOamMatrixRotationScaling(sprite->oam.matrixNum, 0x100, 0x100, 0);
+        sMugshotExtraSpriteIds[MUGSHOT_VS] = i;
+    }
+}
+
+static void SpriteCB_MugshotVs(struct Sprite *sprite)
+{
+    static const s16 sScales[] = {0x30, 0x60, 0xA0, 0xE0, 0x130, 0x150, 0x138, 0x118, 0x100};
+
+    if (!sprite->data[1])
+        return;
+    if (sprite->data[0] < (s16)ARRAY_COUNT(sScales) - 1)
+        sprite->data[0]++;
+    sprite->invisible = FALSE;
+    SetOamMatrixRotationScaling(sprite->oam.matrixNum, sScales[sprite->data[0]], sScales[sprite->data[0]], 0);
+}
+
 static void Mugshots_CreateTrainerPics(struct Task *task)
 {
-    struct Sprite *opponentSpriteA, *opponentSpriteB=0, *playerSprite, *partnerSprite=0;
-
-    enum TrainerPicID trainerAPicId = GetTrainerPicFromId(TRAINER_BATTLE_PARAM.opponentA);
-    enum TrainerPicID trainerBPicId = GetTrainerPicFromId(TRAINER_BATTLE_PARAM.opponentB);
-    enum TrainerPicID partnerPicId = GetTrainerPicFromId(gPartnerTrainerId);
-    struct Coords16 mugshotCoordsA = GetTrainerFrontPicMugshotCoords(trainerAPicId);
-    s16 opponentARotationScales = 0;
-    s16 opponentBRotationScales = 0;
+    bool32 twoOpponents = TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE && HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS);
+    bool32 partner = gPartnerTrainerId != TRAINER_PARTNER(PARTNER_NONE) && HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER);
 
     gReservedSpritePaletteCount = 10;
-    if (TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE && HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS))
-    {
-        struct Coords16 mugshotCoordsB = GetTrainerFrontPicMugshotCoords(trainerBPicId);
-        task->tOpponentSpriteBId = CreateTrainerSprite(trainerBPicId,
-                                                    mugshotCoordsB.x - 240,
-                                                    mugshotCoordsB.y + 42,
-                                                    0, NULL);
-        opponentSpriteB = &gSprites[task->tOpponentSpriteBId];
-        opponentSpriteB->callback = SpriteCB_MugshotTrainerPicPartner;
-        opponentSpriteB->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
-        opponentSpriteB->oam.matrixNum = AllocOamMatrix();
-        opponentSpriteB->oam.shape = SPRITE_SHAPE(64x32);
-        opponentSpriteB->oam.size = SPRITE_SIZE(64x32);
-        CalcCenterToCornerVec(opponentSpriteB, SPRITE_SHAPE(64x32), SPRITE_SIZE(64x32), ST_OAM_AFFINE_DOUBLE);
-        opponentBRotationScales = GetTrainerFrontPicMugshotRotation(trainerBPicId);
-        SetOamMatrixRotationScaling(opponentSpriteB->oam.matrixNum, opponentBRotationScales, opponentBRotationScales, 0);
-    }
-
-    task->tOpponentSpriteAId = CreateTrainerSprite(trainerAPicId,
-                                                  mugshotCoordsA.x - 32,
-                                                  mugshotCoordsA.y + 42,
-                                                  0, NULL);
-
+    if (twoOpponents)
+        task->tOpponentSpriteBId = CreateMugshotTrainerPic(GetTrainerPicFromId(TRAINER_BATTLE_PARAM.opponentB),
+                                                           MUGSHOT_OPPONENT_B_X, MUGSHOT_OPPONENT_Y, FALSE);
+    task->tOpponentSpriteAId = CreateMugshotTrainerPic(GetTrainerPicFromId(TRAINER_BATTLE_PARAM.opponentA),
+                                                       twoOpponents ? MUGSHOT_OPPONENT_X + 12 : MUGSHOT_OPPONENT_X,
+                                                       MUGSHOT_OPPONENT_Y, FALSE);
+    if (twoOpponents)
+        gSprites[task->tOpponentSpriteBId].callback = SpriteCB_MugshotTrainerPicPartner;
     gReservedSpritePaletteCount = 12;
-    if (gPartnerTrainerId != TRAINER_PARTNER(PARTNER_NONE) && HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER))
+    if (partner)
     {
-        task->tPartnerSpriteId = CreateTrainerSprite(partnerPicId,
-                                                DISPLAY_WIDTH + 240,
-                                                106,
-                                                0, NULL);
-        partnerSprite = &gSprites[task->tPartnerSpriteId];
-        partnerSprite->callback = SpriteCB_MugshotTrainerPicPartner;
-        partnerSprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
-        partnerSprite->oam.matrixNum = AllocOamMatrix();
-        partnerSprite->oam.shape = SPRITE_SHAPE(64x32);
-        partnerSprite->oam.size = SPRITE_SIZE(64x32);
-        CalcCenterToCornerVec(partnerSprite, SPRITE_SHAPE(64x32), SPRITE_SIZE(64x32), ST_OAM_AFFINE_DOUBLE);
-        SetOamMatrixRotationScaling(partnerSprite->oam.matrixNum, -512, 512, 0);
+        task->tPartnerSpriteId = CreateMugshotTrainerPic(GetTrainerPicFromId(gPartnerTrainerId),
+                                                         MUGSHOT_PARTNER_X, MUGSHOT_PLAYER_Y, TRUE);
+        gSprites[task->tPartnerSpriteId].callback = SpriteCB_MugshotTrainerPicPartner;
     }
-
-    task->tPlayerSpriteId = CreateTrainerSprite(PlayerGenderToFrontTrainerPicId(gSaveBlock2Ptr->playerGender),
-                                                DISPLAY_WIDTH + 32,
-                                                106,
-                                                0, NULL);
-
-    opponentSpriteA = &gSprites[task->tOpponentSpriteAId];
-    playerSprite = &gSprites[task->tPlayerSpriteId];
-
-    opponentSpriteA->callback = SpriteCB_MugshotTrainerPic;
-    playerSprite->callback = SpriteCB_MugshotTrainerPic;
-
-    opponentSpriteA->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
-    playerSprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
-
-    opponentSpriteA->oam.matrixNum = AllocOamMatrix();
-    playerSprite->oam.matrixNum = AllocOamMatrix();
-
-    opponentSpriteA->oam.shape = SPRITE_SHAPE(64x32);
-    playerSprite->oam.shape = SPRITE_SHAPE(64x32);
-
-    opponentSpriteA->oam.size = SPRITE_SIZE(64x32);
-    playerSprite->oam.size = SPRITE_SIZE(64x32);
-
-    CalcCenterToCornerVec(opponentSpriteA, SPRITE_SHAPE(64x32), SPRITE_SIZE(64x32), ST_OAM_AFFINE_DOUBLE);
-    CalcCenterToCornerVec(playerSprite, SPRITE_SHAPE(64x32), SPRITE_SIZE(64x32), ST_OAM_AFFINE_DOUBLE);
-
-    opponentARotationScales = GetTrainerFrontPicMugshotRotation(trainerAPicId);
-
-    SetOamMatrixRotationScaling(opponentSpriteA->oam.matrixNum, opponentARotationScales, opponentARotationScales, 0);
-    SetOamMatrixRotationScaling(playerSprite->oam.matrixNum, -512, 512, 0);
+    task->tPlayerSpriteId = CreateMugshotTrainerPic(PlayerGenderToFrontTrainerPicId(gSaveBlock2Ptr->playerGender),
+                                                    partner ? MUGSHOT_PLAYER_X - 8 : MUGSHOT_PLAYER_X, MUGSHOT_PLAYER_Y, TRUE);
+    Mugshot_CreateExtras(twoOpponents, partner);
 }
 
 static void SpriteCB_MugshotTrainerPic(struct Sprite *sprite)
@@ -2815,42 +3245,36 @@ static bool8 MugshotTrainerPic_Init(struct Sprite *sprite)
     return TRUE;
 }
 
+// Tourmaline: slide fast until close to the target, then ease into it
 static bool8 MugshotTrainerPic_Slide(struct Sprite *sprite)
 {
     sprite->x += sprite->sSlideSpeed;
 
-    // Advance state when pic passes ~40% of screen
-    if (sprite->sSlideDir && sprite->x < DISPLAY_WIDTH - 107)
-        sprite->sState++;
-    else if (!sprite->sSlideDir && sprite->x > 103)
+    if ((sprite->sSlideDir && sprite->x <= sprite->sTargetX + 40)
+     || (!sprite->sSlideDir && sprite->x >= sprite->sTargetX - 40))
         sprite->sState++;
     return FALSE;
 }
 
 static bool8 MugshotTrainerPic_SlidePartner(struct Sprite *sprite)
 {
-    sprite->x += sprite->sSlideSpeed;
-
-    // Advance state when pic passes ~40% of screen
-    if (sprite->sSlideDir && sprite->x < DISPLAY_WIDTH - 60)
-        sprite->sState++;
-    else if (!sprite->sSlideDir && sprite->x > 60)
-        sprite->sState++;
-    return FALSE;
+    return MugshotTrainerPic_Slide(sprite);
 }
 
 static bool8 MugshotTrainerPic_SlideSlow(struct Sprite *sprite)
 {
-    // Add acceleration value to speed, then add speed.
-    // For both sides acceleration is opposite speed, so slide slows down.
-    sprite->sSlideSpeed += sprite->sSlideAccel;
-    sprite->x += sprite->sSlideSpeed;
+    s16 distance = sprite->sTargetX - sprite->x;
+    s16 step = distance / 3;
 
-    // Advance state when slide comes to a stop
-    if (sprite->sSlideSpeed == 0)
+    if (step == 0)
+        step = (distance > 0) - (distance < 0);
+    sprite->x += step;
+
+    if (sprite->x == sprite->sTargetX)
     {
         sprite->sState++;
-        sprite->sSlideAccel = -sprite->sSlideAccel;
+        sprite->sSlideSpeed = 0;
+        sprite->sSlideAccel = sprite->sSlideDir ? 1 : -1;
         sprite->sDone = TRUE;
     }
     return FALSE;
