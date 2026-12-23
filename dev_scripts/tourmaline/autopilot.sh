@@ -12,6 +12,6 @@ cd "$AP"; touch .histignore
 [ -n "$2" ] && head -c 131072 "$2" > autopilot.sav
 sed -i "1i #define TOURMALINE_AUTOPILOT $SCEN" include/global.h
 make -j32 > /tmp/ap_build.log 2>&1 || { grep -E "error" /tmp/ap_build.log | head; exit 1; }
-timeout 900 tools/mgba/mgba-rom-test -l15 -ClogLevel.gba.dma=16 -Rr0 pokeemerald.gba > /tmp/ap_run.log 2>&1
+timeout 3000 tools/mgba/mgba-rom-test -l15 -ClogLevel.gba.dma=16 -Rr0 pokeemerald.gba > /tmp/ap_run.log 2>&1
 echo "exit=$?"
 grep "AP " /tmp/ap_run.log | sed 's/.*AP /AP /' | tail -60

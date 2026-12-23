@@ -2716,8 +2716,9 @@ void SpriteCB_PlayerMonSlideIn(struct Sprite *sprite)
     }
     else if (sprite->data[3] == 1)
     {
-        if (sprite->animEnded)
-            return;
+        // Tourmaline: no wait for the sprite animation here. Battle sprites animate three times as
+        // fast, so the animation could already be over and the player's Pokemon never slid in
+        // (the battle froze when a follower Pokemon walked behind the player)
         sprite->data[4] = sprite->x;
         sprite->x = -33;
         sprite->invisible = FALSE;

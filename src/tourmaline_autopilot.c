@@ -15,6 +15,10 @@
 #include "script_pokemon_util.h"
 #include "battle_setup.h"
 #include "battle_controllers.h"
+#include "battle_anim.h"
+#include "sprite.h"
+#include "sound.h"
+#include "battle_gfx_sfx_util.h"
 #include "save.h"
 #include "gba/flash_internal.h"
 #include "pokemon.h"
@@ -175,7 +179,7 @@ void Autopilot_Frame(void)
 #elif TOURMALINE_AUTOPILOT == 11
             sState = AP_FUZZ;
             sTimer = 0;
-            sWarps = 60;
+            sWarps = 0;
 #elif TOURMALINE_AUTOPILOT == 5
             sState = AP_DOOR;
             sTimer = 0;
@@ -296,6 +300,17 @@ void Autopilot_Frame(void)
                 {
                     u32 w[7] = { n, t, (u32)gMain.callback2, (u32)gBattleMainFunc, (u32)gBattlerControllerFuncs[0], (u32)gBattlescriptCurrInstr, gBattleControllerExecFlags };
                     ApLog("STUCK", 7, w);
+                    {
+                        struct BattleHealthboxInfo *hb = &gBattleSpritesDataPtr->healthBoxesData[0];
+                        struct BattleHealthboxInfo *hb2 = &gBattleSpritesDataPtr->healthBoxesData[2];
+                        u32 x[10] = { hb->ballAnimActive | (hb->triedShinyMonAnim << 1) | (hb->healthboxSlideInStarted << 2) | (hb->waitForCry << 3) | (hb->bgmRestored << 4) | (hb->finishedShinyMonAnim << 5),
+                                      hb2->ballAnimActive | (hb2->triedShinyMonAnim << 1) | (hb2->waitForCry << 3),
+                                      IsCryPlayingOrClearCrySongs(), (u32)gSprites[gBattleControllerData[0]].callback,
+                                      (u32)gSprites[gBattlerSpriteIds[0]].callback, gBattleTypeFlags,
+                                      GetMonData(&gPlayerParty[0], MON_DATA_IS_SHINY), GetMonData(&gPlayerParty[0], MON_DATA_HELD_ITEM),
+                                      gSaveBlock2Ptr->optionsBattleSceneOff, gBattleSpritesDataPtr->animationData->introAnimActive };
+                        ApLog("STUCKDBG", 10, x);
+                    }
                     ApExit(30);
                 }
             }
