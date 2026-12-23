@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Tourmaline: sprites for the new Mega forms (Calyrex Ice and Shadow, Exploud, Yveltal, Xerneas).
 
-Each Mega starts from the base form's sprites and gets its own colours plus a glowing
-one-pixel Mega aura around its outline. Writes graphics/pokemon/<mon>/<form>/ and, with
+Each Mega starts from the base form's sprites and gets its own colours, hand-drawn
+additions from mega_art.py (ghost wings, ice crystals, speaker cones, a halo ring,
+blossoms) and a glowing one-pixel Mega aura around its new outline. Writes graphics/pokemon/<mon>/<form>/ and, with
 --preview DIR, an enlarged side-by-side preview. Run from the repository root.
 """
 import colorsys, os, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image
 
 def read_pal(p):
@@ -53,22 +55,6 @@ MEGAS = [
      [(180, 260, 140, 1.1, 1.0, 0.15)], [(180, 260, 100, 1.0, 1.0, 0.15)], (112, 232, 96), (248, 200, 232)),
 ]
 
-def free_index(images, pal):
-    used = set()
-    for im in images:
-        used |= set(im.getdata())
-    for i in range(15, 0, -1):
-        if i not in used:
-            return i, images
-    # merge the two most similar colours so one slot becomes free
-    cand = sorted(used - {0})
-    best = min(((sum((a - b) ** 2 for a, b in zip(pal[i], pal[j])), i, j) for i in cand for j in cand if i < j))
-    _, keep, drop = best
-    images = [im.point(lambda p: keep if p == drop else p) for im in images]
-    for im in images:
-        im.putpalette(sum((list(c) for c in pal), []))
-    return drop, images
-
 def add_aura(im, idx):
     w, h = im.size
     src = im.load()
@@ -86,40 +72,114 @@ def add_aura(im, idx):
                     break
     return out
 
+from mega_art import ART, COLORS
+
+def dist(a, b):
+    return sum((x - y) ** 2 for x, y in zip(a, b))
+
+def merge_slot(images, pal, keep_out):
+    used = set()
+    for im in images:
+        used |= set(im.getdata())
+    for i in range(15, 0, -1):
+        if i not in used and i not in keep_out:
+            return i, images
+    cand = sorted(used - {0} - set(keep_out))
+    _, keep, drop = min((dist(pal[i], pal[j]), i, j) for i in cand for j in cand if i < j)
+    images = [im.point(lambda p: keep if p == drop else p) for im in images]
+    return drop, images
+
+def stamp(im, art, x0, y0, cmap, oy=0, under=False):
+    px = im.load()
+    orig = im.copy().load()
+    for y, row in enumerate(art):
+        for x, ch in enumerate(row):
+            if ch == '.':
+                continue
+            X, Y = x0 + x, y0 + y
+            if 0 <= X < 64 and 0 <= Y < 64:
+                if under and orig[X, Y + oy] != 0:
+                    continue
+                px[X, Y + oy] = cmap[ch]
+
+def build(name, base, front, new, rules, srules, aura, saura, preview):
+    B = 'graphics/pokemon/%s/' % base
+    N = 'graphics/pokemon/%s/' % new
+    pal, spal = read_pal(B + 'normal.pal'), read_pal(B + 'shiny.pal')
+    f, b = Image.open(B + front + '.png'), Image.open(B + 'back.png')
+    pal_n, pal_s = recolor(pal, rules), recolor(spal, srules)
+    art = ART[name]
+    chars = sorted({c for fr in art['front'] for st in fr for r in st[0] for c in r} | {c for st in art['back'] for r in st[0] for c in r})
+    chars = [c for c in chars if c != '.']
+    imgs = [f, b]
+    reserved = []
+    # outline colour: the darkest colour of the sprite
+    outline = min(range(1, 16), key=lambda i: sum(pal_n[i]))
+    cmap = {'#': outline}
+    reserved.append(outline)
+    # aura slot first
+    aidx, imgs = merge_slot(imgs, pal_n, reserved); reserved.append(aidx)
+    for c in chars:
+        if c == '#':
+            continue
+        want = COLORS[c]
+        near = min(range(1, 16), key=lambda i: dist(pal_n[i], want))
+        if dist(pal_n[near], want) <= 24 * 24 and near != aidx:
+            cmap[c] = near
+            reserved.append(near)
+            continue
+        idx, imgs = merge_slot(imgs, pal_n, reserved)
+        reserved.append(idx)
+        pal_n[idx] = want
+        # shiny: same addition colour, hue taken from what the shiny base does is out of scope
+        pal_s[idx] = want
+        cmap[c] = idx
+    f, b = imgs
+    f, b = f.copy(), b.copy()
+    for k, frame in enumerate(art['front']):
+        for st in frame:
+            stamp(f, st[0], st[1], st[2], cmap, oy=64 * k, under=len(st) > 3)
+    for st in art['back']:
+        stamp(b, st[0], st[1], st[2], cmap, under=len(st) > 3)
+    pal_n[aidx], pal_s[aidx] = aura, saura
+    f, b = add_aura(f, aidx), add_aura(b, aidx)
+    for im in (f, b):
+        im.putpalette(sum((list(c) for c in pal_n), []))
+    if preview is None:
+        os.makedirs(N, exist_ok=True)
+        f.save(N + front + '.png', transparency=0)
+        b.save(N + 'back.png', transparency=0)
+        write_pal(N + 'normal.pal', pal_n)
+        write_pal(N + 'shiny.pal', pal_s)
+        shutil.copyfile(B + 'icon.png', N + 'icon.png')
+    return f, b, pal_n, pal_s, Image.open(B + front + '.png'), pal
+
+def show(im, p, fr=0):
+    c = im.crop((0, fr * 64, 64, 64 + fr * 64))
+    out = Image.new('RGB', (64, 64), (255, 255, 255))
+    px = c.load()
+    for y in range(64):
+        for x in range(64):
+            if px[x, y]:
+                out.putpixel((x, y), tuple(p[px[x, y]]))
+    return out
+
 def main():
     preview = sys.argv[sys.argv.index('--preview') + 1] if '--preview' in sys.argv else None
     rows = []
-    for name, base, front, new, rules, srules, aura, saura in MEGAS:
-        B = 'graphics/pokemon/%s/' % base
-        N = 'graphics/pokemon/%s/' % new
-        os.makedirs(N, exist_ok=True)
-        pal, spal = read_pal(B + 'normal.pal'), read_pal(B + 'shiny.pal')
-        f, b = Image.open(B + front + '.png'), Image.open(B + 'back.png')
-        idx, (f, b) = free_index([f, b], pal)
-        npal, nspal = recolor(pal, rules), recolor(spal, srules)
-        npal[idx], nspal[idx] = aura, saura
-        f, b = add_aura(f, idx), add_aura(b, idx)
-        for im in (f, b):
-            im.putpalette(sum((list(c) for c in npal), []))
-        f.save(N + front + '.png', transparency=0)
-        b.save(N + 'back.png', transparency=0)
-        write_pal(N + 'normal.pal', npal)
-        write_pal(N + 'shiny.pal', nspal)
-        shutil.copyfile(B + 'icon.png', N + 'icon.png')
-        if preview:
-            def show(im, p):
-                im = im.crop((0, 0, 64, 64)).convert('P')
-                im.putpalette(sum((list(c) for c in p), []))
-                return im.convert('RGB')
-            ob = Image.open(B + front + '.png')
-            rows.append([show(ob, pal), show(f, npal), show(f, nspal), show(b, npal)])
+    for m in MEGAS:
+        f, b, pn, ps, of, op = build(*m, preview)
+        frames = f.height // 64
+        row = [show(of, op, 0)] + [show(f, pn, k) for k in range(frames)] + [show(f, ps, 0), show(b, pn)]
+        rows.append(row)
     if preview:
-        sheet = Image.new('RGB', (4 * 64, len(rows) * 64), (255, 255, 255))
-        for r, row in enumerate(rows):
-            for c, im in enumerate(row):
-                bg = Image.new('RGB', (64, 64), (230, 230, 230))
-                sheet.paste(im, (c * 64, r * 64))
-        sheet.resize((sheet.width * 3, sheet.height * 3), Image.NEAREST).save(preview)
+        W = max(len(r) for r in rows)
+        sh = Image.new('RGB', (W * 66, len(rows) * 66), (180, 180, 180))
+        for y, r in enumerate(rows):
+            for x, c in enumerate(r):
+                sh.paste(c, (x * 66, y * 66))
+        sh.resize((sh.width * 3, sh.height * 3), Image.NEAREST).save(preview)
     print('ok')
+
 
 main()
