@@ -4967,6 +4967,58 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Xerneas\n"
         "die Mega-Entwicklung vollziehen."),
+    [ITEM_FLYGONITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Libelldra\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_VIVILLONITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Vivillon\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_GOGOATITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Chevrumm\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_VOLCANIONITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Volcanion\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_ETERNATUSITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Endynalos\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_LUNATONITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Lunastein\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_SOLROCKITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Sonnfel\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_HO_OHNITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Ho-Oh\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_LUGIANITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Lugia\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_GROUDONITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Groudon\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_KYOGRITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Kyogre\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_REGIGIGASITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Regigigas\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_JADE_ORB] = COMPOUND_STRING(
+        "{FONT_NARROWER}Eine grün leuchtende Kugel,\n"
+        "in der die Kraft des Himmels\n"
+        "ruhen soll."),
     [ITEM_NORMAL_GEM] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein Item zum Tragen. Dieses\n"
         "Juwel verstärkt einmalig eine\n"
@@ -7169,6 +7221,8 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
         "{FONT_NARROWER}Stärkere Psycho-Attacken, erhöht beim Eintritt Initiative."),
     [ABILITY_SWORD_OATH] = COMPOUND_STRING(
         "{FONT_NARROWER}Stärkere Schneide-Attacken, ein K.O. erhöht den Angriff."),
+    [ABILITY_PHOENIX_ASH] = COMPOUND_STRING(
+        "{FONT_NARROWER}Steht einmal pro Kampf mit vollen KP wieder auf, statt zu fallen."),
     [ABILITY_PSYCHIC_SURGE] = COMPOUND_STRING(
         "Erzeugt ein Psychofeld."),
     [ABILITY_MISTY_SURGE] = COMPOUND_STRING(
@@ -12962,6 +13016,68 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "uralten Waldes an. Wo es geht, blühen\n"
         "Blumen, und ein Polarlicht erhellt den\n"
         "Nachthimmel."),
+    [SPECIES_FLYGON_MEGA] = COMPOUND_STRING(
+        "Seine roten Linsen werden zu großen\n"
+        "Facettenaugen. Seine Flügel schlagen\n"
+        "so schnell, dass sie wie ein Schwarm\n"
+        "aus tausend Käfern singen."),
+    [SPECIES_VIVILLON_MEGA] = COMPOUND_STRING(
+        "Seine Flügel leuchten in den Farben\n"
+        "aller Länder zugleich. Die Schuppen,\n"
+        "die es verstreut, schützen es vor\n"
+        "jedem ersten Treffer."),
+    [SPECIES_GOGOAT_MEGA] = COMPOUND_STRING(
+        "Seine Hörner werden zu einer Krone aus\n"
+        "Wurzeln. Wo es aufstampft, sprießt\n"
+        "Gras, und der Boden selbst erhebt sich\n"
+        "mit ihm."),
+    [SPECIES_VOLCANION_MEGA] = COMPOUND_STRING(
+        "Sein Arm wird zur Dampfkanone. Ein\n"
+        "Schuss schmilzt Stein und spaltet\n"
+        "einen Hügel."),
+    [SPECIES_ETERNATUS_MEGA] = COMPOUND_STRING(
+        "Sein Kern brennt heller als ein Stern.\n"
+        "Das Gift, das es verströmt, bedeckt\n"
+        "das ganze Kampffeld und zehrt an\n"
+        "seinen Gegnern."),
+    [SPECIES_LUNATONE_MEGA] = COMPOUND_STRING(
+        "In Neumondnächten wird es dunkel wie\n"
+        "ein Schatten. Sein Auge glüht, und\n"
+        "jedes Licht um es herum erlischt."),
+    [SPECIES_SOLROCK_MEGA] = COMPOUND_STRING(
+        "Seine Strahlen brennen wie die\n"
+        "Mittagssonne. Die Hitze, die es\n"
+        "abgibt, lässt Flüsse austrocknen und\n"
+        "die Luft über ihm flimmern."),
+    [SPECIES_HO_OH_MEGA] = COMPOUND_STRING(
+        "Seine Federn glühen in\n"
+        "Regenbogenfeuer. Fällt es, erhebt es\n"
+        "sich aus seiner Asche und strahlt\n"
+        "heller als zuvor."),
+    [SPECIES_LUGIA_MEGA] = COMPOUND_STRING(
+        "Es schläft am Grund des Meeres und\n"
+        "beruhigt die Wellen mit seinem Geist.\n"
+        "Seine Gedanken sind über den ganzen\n"
+        "Ozean zu spüren."),
+    [SPECIES_GROUDON_MEGA] = COMPOUND_STRING(
+        "Durch die Risse seines Körpers fließt\n"
+        "Magma. Mit jedem Schritt schmilzt der\n"
+        "Boden zu einem Meer aus glühendem\n"
+        "Gestein."),
+    [SPECIES_KYOGRE_MEGA] = COMPOUND_STRING(
+        "Es taucht ins Polarmeer, und sein\n"
+        "Körper wird zu Eis. Wo es schwimmt,\n"
+        "gefrieren die Wellen, und es beginnt\n"
+        "zu schneien."),
+    [SPECIES_REGIGIGAS_MEGA] = COMPOUND_STRING(
+        "Auf seinem Körper wachsen Moos und\n"
+        "uralte Bäume. Es soll ganze Kontinente\n"
+        "mit der Kraft seiner Wurzeln gezogen\n"
+        "haben."),
+    [SPECIES_RAYQUAZA_PRIMAL] = COMPOUND_STRING(
+        "Durch die Kraft der Jadekugel kehrt es\n"
+        "zu seiner ältesten Form zurück. Wohin\n"
+        "es auch fliegt, folgt ihm der Donner."),
     [SPECIES_ZARUDE] = COMPOUND_STRING(
         "Reißen die an seinem Körper wachsenden\n"
         "Ranken ab, werden sie zu Nährstoffen für\n"

@@ -8992,6 +8992,23 @@ bool32 TryRevertPartyMonFormChange(enum PartySlot partyIndex)
 {
      bool32 changedForm = FALSE;
 
+    // Tourmaline: a Mega goes back to exactly the form it had before (Mega Vivillon is one
+    // form for all 20 patterns)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][partyIndex];
+        enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+        enum Species original = gBattleStruct->partyState[B_SIDE_PLAYER][partyIndex].changedSpecies;
+
+        if (original != SPECIES_NONE && original != species && gSpeciesInfo[species].isMegaEvolution
+         && !gSpeciesInfo[original].isMegaEvolution)
+        {
+            SetMonData(mon, MON_DATA_SPECIES, &original);
+            CalculateMonStats(mon);
+            gBattleStruct->partyState[B_SIDE_PLAYER][partyIndex].changedSpecies = SPECIES_NONE;
+            return TRUE;
+        }
+    }
+
     // Appeared in battle and didn't faint
     if (gBattleStruct->partyState[B_SIDE_PLAYER][partyIndex].sentOut && GetMonData(&gParties[B_TRAINER_PLAYER][partyIndex], MON_DATA_HP) != 0)
         changedForm = TryFormChange(&gParties[B_TRAINER_PLAYER][partyIndex], FORM_CHANGE_END_BATTLE_ENVIRONMENT, B_TRAINER_PLAYER);

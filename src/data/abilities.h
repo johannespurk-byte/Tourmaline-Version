@@ -2166,6 +2166,16 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 9,
     },
 
+    [ABILITY_PHOENIX_ASH] =
+    {
+        .name = _("Phoenix Ash"),
+        .description = COMPOUND_STRING("Once per battle, rises again with full HP instead of fainting."),
+        .aiRating = 10,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+    },
+
     [ABILITY_MISTY_SURGE] =
     {
         .name = _("Misty Surge"),

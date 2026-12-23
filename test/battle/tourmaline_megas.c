@@ -72,3 +72,78 @@ SINGLE_BATTLE_TEST("Tourmaline Megas: a Calyrex stone only works for its own rid
         EXPECT_EQ(player->species, base);
     }
 }
+
+SINGLE_BATTLE_TEST("Tourmaline Megas: the second batch of Megas evolve with their own stones")
+{
+    u32 base, mega, item;
+    PARAMETRIZE { base = SPECIES_FLYGON;             mega = SPECIES_FLYGON_MEGA;     item = ITEM_FLYGONITE; }
+    PARAMETRIZE { base = SPECIES_VIVILLON_MEADOW;    mega = SPECIES_VIVILLON_MEGA;   item = ITEM_VIVILLONITE; }
+    PARAMETRIZE { base = SPECIES_VIVILLON_POKEBALL;  mega = SPECIES_VIVILLON_MEGA;   item = ITEM_VIVILLONITE; }
+    PARAMETRIZE { base = SPECIES_GOGOAT;             mega = SPECIES_GOGOAT_MEGA;     item = ITEM_GOGOATITE; }
+    PARAMETRIZE { base = SPECIES_VOLCANION;          mega = SPECIES_VOLCANION_MEGA;  item = ITEM_VOLCANIONITE; }
+    PARAMETRIZE { base = SPECIES_ETERNATUS;          mega = SPECIES_ETERNATUS_MEGA;  item = ITEM_ETERNATUSITE; }
+    PARAMETRIZE { base = SPECIES_LUNATONE;           mega = SPECIES_LUNATONE_MEGA;   item = ITEM_LUNATONITE; }
+    PARAMETRIZE { base = SPECIES_SOLROCK;            mega = SPECIES_SOLROCK_MEGA;    item = ITEM_SOLROCKITE; }
+    PARAMETRIZE { base = SPECIES_HO_OH;              mega = SPECIES_HO_OH_MEGA;      item = ITEM_HO_OHNITE; }
+    PARAMETRIZE { base = SPECIES_LUGIA;              mega = SPECIES_LUGIA_MEGA;      item = ITEM_LUGIANITE; }
+    PARAMETRIZE { base = SPECIES_GROUDON;            mega = SPECIES_GROUDON_MEGA;    item = ITEM_GROUDONITE; }
+    PARAMETRIZE { base = SPECIES_KYOGRE;             mega = SPECIES_KYOGRE_MEGA;     item = ITEM_KYOGRITE; }
+    PARAMETRIZE { base = SPECIES_REGIGIGAS;          mega = SPECIES_REGIGIGAS_MEGA;  item = ITEM_REGIGIGASITE; }
+    GIVEN {
+        PLAYER(base) { Item(item); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, player);
+    } THEN {
+        EXPECT_EQ(player->species, mega);
+    }
+}
+
+SINGLE_BATTLE_TEST("Tourmaline Megas: Rayquaza holding the Jade Orb undergoes Primal Reversion")
+{
+    GIVEN {
+        PLAYER(SPECIES_RAYQUAZA) { Item(ITEM_JADE_ORB); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_PRIMAL_REVERSION, player);
+    } THEN {
+        EXPECT_EQ(player->species, SPECIES_RAYQUAZA_PRIMAL);
+    }
+}
+
+SINGLE_BATTLE_TEST("Tourmaline Megas: Phoenix Ash revives once with full HP")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_PHOENIX_ASH); HP(10); MaxHP(200); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_TACKLE); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
+        ABILITY_POPUP(player, ABILITY_PHOENIX_ASH);
+    } THEN {
+        EXPECT_EQ(player->hp, player->maxHP);
+    }
+}
+
+SINGLE_BATTLE_TEST("Tourmaline Megas: Phoenix Ash works only once per battle")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_PHOENIX_ASH); HP(1); MaxHP(1); }
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_TACKLE); }
+        TURN { MOVE(opponent, MOVE_TACKLE); SEND_OUT(player, 1); }
+    } SCENE {
+        ABILITY_POPUP(player, ABILITY_PHOENIX_ASH);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
+        NOT ABILITY_POPUP(player, ABILITY_PHOENIX_ASH);
+    } THEN {
+        EXPECT_EQ(player->species, SPECIES_WOBBUFFET);
+    }
+}

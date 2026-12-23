@@ -1556,7 +1556,8 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         )                                                                                   \
         .levelUpLearnset = sVivillonLevelUpLearnset,                                        \
         .teachableLearnset = sVivillonTeachableLearnset,                                    \
-        .formSpeciesIdTable = sVivillonFormSpeciesIdTable
+        .formSpeciesIdTable = sVivillonFormSpeciesIdTable,                                  \
+        .formChangeTable = sVivillonFormChangeTable
 
     [SPECIES_VIVILLON_ICY_SNOW] =
     {
@@ -1626,6 +1627,74 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
             "topography of the land it was born in. This\n"
             "form is from lands where flowers bloom.\n"
             "It scatters toxic color scales in battle."),
+    },
+
+    [SPECIES_VIVILLON_MEGA] =
+    {
+        .baseHP        = 80,
+        .baseAttack    = 50,
+        .baseDefense   = 80,
+        .baseSpeed     = 130,
+        .baseSpAttack  = 145,
+        .baseSpDefense = 75,
+        .types = MON_TYPES(TYPE_BUG, TYPE_FLYING),
+        .catchRate = 45,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_8) ? 206 : 185,
+        .evYield_HP = 1,
+        .evYield_Speed = 1,
+        .evYield_SpAttack = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
+        .abilities = { ABILITY_MULTISCALE, ABILITY_MULTISCALE, ABILITY_MULTISCALE },
+        .bodyColor = BODY_COLOR_PINK,
+        .speciesName = _("Vivillon"),
+        .cryId = CRY_VIVILLON,
+        .natDexNum = NATIONAL_DEX_VIVILLON,
+        .categoryName = _("Scale"),
+        .height = 12,
+        .weight = 170,
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_VivillonMega,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = sAnims_Vivillon,
+        .frontAnimId = ANIM_ZIGZAG_SLOW,
+        .enemyMonElevation = 9,
+        .backPic = gMonBackPic_VivillonMega,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_CIRCLE_COUNTERCLOCKWISE,
+        .palette = gMonPalette_VivillonMega,
+        .shinyPalette = gMonShinyPalette_VivillonMega,
+        .iconSprite = gMonIcon_VivillonMega,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 20, SHADOW_SIZE_M)
+        FOOTPRINT(Vivillon)
+        OVERWORLD(
+            sPicTable_VivillonMeadow,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_VivillonMeadow,
+            gShinyOverworldPalette_VivillonMeadow
+        )
+        .levelUpLearnset = sVivillonLevelUpLearnset,
+        .teachableLearnset = sVivillonTeachableLearnset,
+        .formSpeciesIdTable = sVivillonFormSpeciesIdTable,
+        .description = COMPOUND_STRING(
+            "Its wings shine in the colours of every\n"
+            "land at once. The scales it scatters\n"
+            "shield it from any first blow."),
+        .formChangeTable = sVivillonMegaFormChangeTable,
+        .isMegaEvolution = TRUE,
     },
 
     [SPECIES_VIVILLON_MODERN] =
@@ -2532,6 +2601,79 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         )
         .levelUpLearnset = sGogoatLevelUpLearnset,
         .teachableLearnset = sGogoatTeachableLearnset,
+        .formSpeciesIdTable = sGogoatFormSpeciesIdTable,
+        .formChangeTable = sGogoatFormChangeTable,
+    },
+
+    [SPECIES_GOGOAT_MEGA] =
+    {
+        .baseHP        = 133,
+        .baseAttack    = 135,
+        .baseDefense   = 92,
+        .baseSpeed     = 78,
+        .baseSpAttack  = 107,
+        .baseSpDefense = 86,
+        .types = MON_TYPES(TYPE_GRASS, TYPE_GROUND),
+        .catchRate = 45,
+        .expYield = 266,
+        .evYield_HP = 2,
+        .itemCommon = ITEM_MIRACLE_SEED,
+        .itemRare = ITEM_CHOICE_BAND,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_GRASSY_SURGE, ABILITY_GRASSY_SURGE, ABILITY_GRASSY_SURGE },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("Gogoat"),
+        .cryId = CRY_GOGOAT,
+        .natDexNum = NATIONAL_DEX_GOGOAT,
+        .categoryName = _("Mount"),
+        .height = 17,
+        .weight = 910,
+        .description = COMPOUND_STRING(
+            "Its horns grow into a crown of roots.\n"
+            "Wherever it stamps, grass shoots up\n"
+            "and the ground itself rises with it."),
+        .pokemonScale = 259,
+        .pokemonOffset = 0,
+        .trainerScale = 290,
+        .trainerOffset = 1,
+        .frontPic = gMonFrontPic_GogoatMega,
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
+        .frontPicYOffset = 2,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 1),
+            ANIMCMD_FRAME(1, 36),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_V_STRETCH,
+        .backPic = gMonBackPic_GogoatMega,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 9,
+        .backAnimId = BACK_ANIM_DIP_RIGHT_SIDE,
+        .palette = gMonPalette_GogoatMega,
+        .shinyPalette = gMonShinyPalette_GogoatMega,
+        .iconSprite = gMonIcon_GogoatMega,
+        .iconPalIndex = 1,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(2, 9, SHADOW_SIZE_XL_BATTLE_ONLY)
+        FOOTPRINT(Gogoat)
+        OVERWORLD(
+            sPicTable_Gogoat,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Gogoat,
+            gShinyOverworldPalette_Gogoat
+        )
+        .levelUpLearnset = sGogoatLevelUpLearnset,
+        .teachableLearnset = sGogoatTeachableLearnset,
+        .formSpeciesIdTable = sGogoatFormSpeciesIdTable,
+        .formChangeTable = sGogoatFormChangeTable,
+        .isMegaEvolution = TRUE,
     },
 #endif //P_FAMILY_SKIDDO
 
@@ -7801,6 +7943,79 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
         .levelUpLearnset = sVolcanionLevelUpLearnset,
         .teachableLearnset = sVolcanionTeachableLearnset,
+        .formSpeciesIdTable = sVolcanionFormSpeciesIdTable,
+        .formChangeTable = sVolcanionFormChangeTable,
+    },
+
+    [SPECIES_VOLCANION_MEGA] =
+    {
+        .baseHP        = 80,
+        .baseAttack    = 120,
+        .baseDefense   = 130,
+        .baseSpeed     = 90,
+        .baseSpAttack  = 165,
+        .baseSpDefense = 115,
+        .types = MON_TYPES(TYPE_FIRE, TYPE_WATER),
+        .catchRate = 3,
+        .expYield = 300,
+        .evYield_SpAttack = 3,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = 100,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_MEGA_LAUNCHER, ABILITY_MEGA_LAUNCHER, ABILITY_MEGA_LAUNCHER },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("Volcanion"),
+        .cryId = CRY_VOLCANION,
+        .natDexNum = NATIONAL_DEX_VOLCANION,
+        .categoryName = _("Steam"),
+        .height = 17,
+        .weight = 1950,
+        .description = COMPOUND_STRING(
+            "Its arm turns into a great steam cannon.\n"
+            "A single blast is hot enough to melt\n"
+            "rock and strong enough to split a hill."),
+        .pokemonScale = 259,
+        .pokemonOffset = 0,
+        .trainerScale = 290,
+        .trainerOffset = 1,
+        .frontPic = gMonFrontPic_VolcanionMega,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 45),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_V_SHAKE_TWICE,
+        .backPic = gMonBackPic_VolcanionMega,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 3,
+        .backAnimId = BACK_ANIM_SHAKE_GLOW_RED,
+        .palette = gMonPalette_VolcanionMega,
+        .shinyPalette = gMonShinyPalette_VolcanionMega,
+        .iconSprite = gMonIcon_VolcanionMega,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 12, SHADOW_SIZE_XL_BATTLE_ONLY)
+        FOOTPRINT(Volcanion)
+        OVERWORLD(
+            sPicTable_Volcanion,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Volcanion,
+            gShinyOverworldPalette_Volcanion
+        )
+        .isMythical = TRUE,
+        .isFrontierBanned = TRUE,
+        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .levelUpLearnset = sVolcanionLevelUpLearnset,
+        .teachableLearnset = sVolcanionTeachableLearnset,
+        .formSpeciesIdTable = sVolcanionFormSpeciesIdTable,
+        .formChangeTable = sVolcanionFormChangeTable,
+        .isMegaEvolution = TRUE,
     },
 #endif //P_FAMILY_VOLCANION
 

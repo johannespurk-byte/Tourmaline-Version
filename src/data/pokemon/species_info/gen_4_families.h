@@ -7281,6 +7281,84 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
         .levelUpLearnset = sRegigigasLevelUpLearnset,
         .teachableLearnset = sRegigigasTeachableLearnset,
+        .formSpeciesIdTable = sRegigigasFormSpeciesIdTable,
+        .formChangeTable = sRegigigasFormChangeTable,
+    },
+
+    [SPECIES_REGIGIGAS_MEGA] =
+    {
+        .baseHP        = 110,
+        .baseAttack    = 190,
+        .baseDefense   = 130,
+        .baseSpeed     = 110,
+        .baseSpAttack  = 90,
+        .baseSpDefense = 140,
+        .types = MON_TYPES(TYPE_GRASS, TYPE_NORMAL),
+        .catchRate = 3,
+    #if P_UPDATED_EXP_YIELDS >= GEN_8
+        .expYield = 335,
+    #elif P_UPDATED_EXP_YIELDS >= GEN_5
+        .expYield = 302,
+    #else
+        .expYield = 220,
+    #endif
+        .evYield_Attack = 3,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = 0,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_SHEER_FORCE, ABILITY_SHEER_FORCE, ABILITY_SHEER_FORCE },
+        .bodyColor = BODY_COLOR_WHITE,
+        .speciesName = _("Regigigas"),
+        .cryId = CRY_REGIGIGAS,
+        .natDexNum = NATIONAL_DEX_REGIGIGAS,
+        .categoryName = _("Colossal"),
+        .height = 37,
+        .weight = 4200,
+        .description = COMPOUND_STRING(
+            "Moss and ancient trees grow on its\n"
+            "body. It is said to have pulled whole\n"
+            "continents with the strength of roots."),
+        .pokemonScale = 256,
+        .pokemonOffset = 2,
+        .trainerScale = 610,
+        .trainerOffset = 17,
+        .frontPic = gMonFrontPic_RegigigasMega,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 4,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 40),
+            ANIMCMD_FRAME(0, 5),
+        ),
+        .frontAnimId = ANIM_V_SHAKE,
+        .backPic = gMonBackPic_RegigigasMega,
+        .backPicSize = MON_COORDS_SIZE(64, 40),
+        .backPicYOffset = 13,
+        .backAnimId = BACK_ANIM_V_SHAKE_LOW,
+        .palette = gMonPalette_RegigigasMega,
+        .shinyPalette = gMonShinyPalette_RegigigasMega,
+        .iconSprite = gMonIcon_RegigigasMega,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(3, 10, SHADOW_SIZE_XL_BATTLE_ONLY)
+        FOOTPRINT(Regigigas)
+        OVERWORLD(
+            sPicTable_Regigigas,
+            SIZE_64x64,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Regigigas,
+            gShinyOverworldPalette_Regigigas
+        )
+        .isSubLegendary = TRUE,
+        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .levelUpLearnset = sRegigigasLevelUpLearnset,
+        .teachableLearnset = sRegigigasTeachableLearnset,
+        .formSpeciesIdTable = sRegigigasFormSpeciesIdTable,
+        .formChangeTable = sRegigigasFormChangeTable,
+        .isMegaEvolution = TRUE,
     },
 #endif //P_FAMILY_REGIGIGAS
 

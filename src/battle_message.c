@@ -7,6 +7,7 @@
 #include "battle_controllers.h"
 #include "battle_message.h"
 #include "tourmaline_raid.h"
+#include "tourmaline_phoenix.h"
 #include "tourmaline_difficulty.h"
 #include "tourmaline_lang.h"
 #include "battle_setup.h"
@@ -761,6 +762,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_TOURMALINE_RAID]                      = COMPOUND_STRING(""),
     [STRINGID_TOURMALINE_BANNED_MOVE]               = COMPOUND_STRING(""),
     [STRINGID_TOURMALINE_TOTEM]                     = COMPOUND_STRING(""),
+    [STRINGID_TOURMALINE_PHOENIX]                   = COMPOUND_STRING(""),
     [STRINGID_MEGAEVOEVOLVED]                       = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} became Mega {B_BUFF1}!"), // Tourmaline: short, fits the box
     [STRINGID_DRASTICALLY]                          = gText_drastically,
     [STRINGID_SEVERELY]                             = gText_severely,
@@ -3039,6 +3041,9 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
         break;
     case STRINGID_TOURMALINE_TOTEM:
         stringPtr = Tourmaline_GetTotemBattleMessage();
+        break;
+    case STRINGID_TOURMALINE_PHOENIX:
+        stringPtr = Tourmaline_GetPhoenixBattleMessage();
         break;
     case STRINGID_TOURMALINE_BANNED_MOVE:
         stringPtr = Tourmaline_GetBannedMoveMessage();

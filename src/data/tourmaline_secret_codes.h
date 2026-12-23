@@ -146,4 +146,35 @@ static const struct SecretCode sSecretCodes[] =
         .message = COMPOUND_STRING("New Mega Stones! Hold one and\nMega Evolve in battle."),
         .messageDE = COMPOUND_STRING("Neue Mega-Steine! Trag einen und\nnutze die Mega-Entwicklung."),
     },
+    // 10
+    {
+        .code = COMPOUND_STRING("MEGASTEIN7"),
+        .rewards =
+        {
+            GIFT_ITEM(ITEM_FLYGONITE, 1),
+            GIFT_ITEM(ITEM_VIVILLONITE, 1),
+            GIFT_ITEM(ITEM_GOGOATITE, 1),
+            GIFT_ITEM(ITEM_VOLCANIONITE, 1),
+            GIFT_ITEM(ITEM_ETERNATUSITE, 1),
+            GIFT_ITEM(ITEM_LUNATONITE, 1),
+            GIFT_ITEM(ITEM_SOLROCKITE, 1),
+        },
+        .message = COMPOUND_STRING("New Mega Stones! Hold one and\nMega Evolve in battle."),
+        .messageDE = COMPOUND_STRING("Neue Mega-Steine! Trag einen und\nnutze die Mega-Entwicklung."),
+    },
+    // 11
+    {
+        .code = COMPOUND_STRING("MEGASTEIN8"),
+        .rewards =
+        {
+            GIFT_ITEM(ITEM_HO_OHNITE, 1),
+            GIFT_ITEM(ITEM_LUGIANITE, 1),
+            GIFT_ITEM(ITEM_GROUDONITE, 1),
+            GIFT_ITEM(ITEM_KYOGRITE, 1),
+            GIFT_ITEM(ITEM_REGIGIGASITE, 1),
+            GIFT_ITEM(ITEM_JADE_ORB, 1),
+        },
+        .message = COMPOUND_STRING("New Mega Stones! Hold one and\nMega Evolve in battle."),
+        .messageDE = COMPOUND_STRING("Neue Mega-Steine! Trag einen und\nnutze die Mega-Entwicklung."),
+    },
 };

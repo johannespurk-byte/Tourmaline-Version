@@ -334,3 +334,20 @@ HAND_SPECIES.update({
     'YVELTAL_MEGA': 'Breitet es seine blutroten Flügel aus, verdunkelt sich die Sonne. In der Finsternis, die es herbeiruft, kennt seine Kraft keine Grenzen.',
     'XERNEAS_MEGA': 'Sein Körper nimmt das Grün eines uralten Waldes an. Wo es geht, blühen Blumen, und ein Polarlicht erhellt den Nachthimmel.',
 })
+
+# Tourmaline: more Mega forms and Primal Rayquaza
+HAND_SPECIES.update({
+    'FLYGON_MEGA': 'Seine roten Linsen werden zu großen Facettenaugen. Seine Flügel schlagen so schnell, dass sie wie ein Schwarm aus tausend Käfern singen.',
+    'VIVILLON_MEGA': 'Seine Flügel leuchten in den Farben aller Länder zugleich. Die Schuppen, die es verstreut, schützen es vor jedem ersten Treffer.',
+    'GOGOAT_MEGA': 'Seine Hörner werden zu einer Krone aus Wurzeln. Wo es aufstampft, sprießt Gras, und der Boden selbst erhebt sich mit ihm.',
+    'VOLCANION_MEGA': 'Sein Arm wird zur Dampfkanone. Ein Schuss schmilzt Stein und spaltet einen Hügel.',
+    'ETERNATUS_MEGA': 'Sein Kern brennt heller als ein Stern. Das Gift, das es verströmt, bedeckt das ganze Kampffeld und zehrt an seinen Gegnern.',
+    'LUNATONE_MEGA': 'In Neumondnächten wird es dunkel wie ein Schatten. Sein Auge glüht, und jedes Licht um es herum erlischt.',
+    'SOLROCK_MEGA': 'Seine Strahlen brennen wie die Mittagssonne. Die Hitze, die es abgibt, lässt Flüsse austrocknen und die Luft über ihm flimmern.',
+    'HO_OH_MEGA': 'Seine Federn glühen in Regenbogenfeuer. Fällt es, erhebt es sich aus seiner Asche und strahlt heller als zuvor.',
+    'LUGIA_MEGA': 'Es schläft am Grund des Meeres und beruhigt die Wellen mit seinem Geist. Seine Gedanken sind über den ganzen Ozean zu spüren.',
+    'GROUDON_MEGA': 'Durch die Risse seines Körpers fließt Magma. Mit jedem Schritt schmilzt der Boden zu einem Meer aus glühendem Gestein.',
+    'KYOGRE_MEGA': 'Es taucht ins Polarmeer, und sein Körper wird zu Eis. Wo es schwimmt, gefrieren die Wellen, und es beginnt zu schneien.',
+    'REGIGIGAS_MEGA': 'Auf seinem Körper wachsen Moos und uralte Bäume. Es soll ganze Kontinente mit der Kraft seiner Wurzeln gezogen haben.',
+    'RAYQUAZA_PRIMAL': 'Durch die Kraft der Jadekugel kehrt es zu seiner ältesten Form zurück. Wohin es auch fliegt, folgt ihm der Donner.',
+})

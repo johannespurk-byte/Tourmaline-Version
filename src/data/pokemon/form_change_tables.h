@@ -939,6 +939,7 @@ static const struct FormChange sKyogreFormChangeTable[] =
 #if P_PRIMAL_REVERSIONS
     {FORM_CHANGE_BATTLE_PRIMAL_REVERSION, SPECIES_KYOGRE_PRIMAL, ITEM_BLUE_ORB},
 #endif
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_KYOGRE_MEGA, ITEM_KYOGRITE},
     {FORM_CHANGE_END_BATTLE,              SPECIES_KYOGRE},
     {FORM_CHANGE_TERMINATOR},
 };
@@ -950,6 +951,7 @@ static const struct FormChange sGroudonFormChangeTable[] =
 #if P_PRIMAL_REVERSIONS
     {FORM_CHANGE_BATTLE_PRIMAL_REVERSION, SPECIES_GROUDON_PRIMAL, ITEM_RED_ORB},
 #endif
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_GROUDON_MEGA, ITEM_GROUDONITE},
     {FORM_CHANGE_END_BATTLE,              SPECIES_GROUDON},
     {FORM_CHANGE_TERMINATOR},
 };
@@ -960,6 +962,9 @@ static const struct FormChange sRayquazaFormChangeTable[] =
 {
 #if P_MEGA_EVOLUTIONS
     {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_MOVE,    SPECIES_RAYQUAZA_MEGA, MOVE_DRAGON_ASCENT},
+#endif
+#if P_PRIMAL_REVERSIONS
+    {FORM_CHANGE_BATTLE_PRIMAL_REVERSION,       SPECIES_RAYQUAZA_PRIMAL, ITEM_JADE_ORB},
 #endif
     {FORM_CHANGE_FAINT,                         SPECIES_RAYQUAZA},
     {FORM_CHANGE_END_BATTLE,                    SPECIES_RAYQUAZA},
@@ -2597,6 +2602,150 @@ static const struct FormChange sYveltalFormChangeTable[] =
     {FORM_CHANGE_FAINT,                      SPECIES_YVELTAL},
 #endif
     {FORM_CHANGE_END_BATTLE,                 SPECIES_YVELTAL},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif
+
+// Tourmaline: more Mega forms
+
+#if P_FAMILY_TRAPINCH
+static const struct FormChange sFlygonFormChangeTable[] =
+{
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_FLYGON_MEGA, ITEM_FLYGONITE},
+#if B_FAINTING_KEEPS_FORM >= GEN_CHAMPIONS
+    {FORM_CHANGE_FAINT,                      SPECIES_FLYGON, DONT_REVERT_FORM_AFTER_FAINTING_IN_BATTLE},
+#else
+    {FORM_CHANGE_FAINT,                      SPECIES_FLYGON},
+#endif
+    {FORM_CHANGE_END_BATTLE,                 SPECIES_FLYGON},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif
+
+#if P_FAMILY_SKIDDO
+static const struct FormChange sGogoatFormChangeTable[] =
+{
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_GOGOAT_MEGA, ITEM_GOGOATITE},
+#if B_FAINTING_KEEPS_FORM >= GEN_CHAMPIONS
+    {FORM_CHANGE_FAINT,                      SPECIES_GOGOAT, DONT_REVERT_FORM_AFTER_FAINTING_IN_BATTLE},
+#else
+    {FORM_CHANGE_FAINT,                      SPECIES_GOGOAT},
+#endif
+    {FORM_CHANGE_END_BATTLE,                 SPECIES_GOGOAT},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif
+
+#if P_FAMILY_VOLCANION
+static const struct FormChange sVolcanionFormChangeTable[] =
+{
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_VOLCANION_MEGA, ITEM_VOLCANIONITE},
+#if B_FAINTING_KEEPS_FORM >= GEN_CHAMPIONS
+    {FORM_CHANGE_FAINT,                      SPECIES_VOLCANION, DONT_REVERT_FORM_AFTER_FAINTING_IN_BATTLE},
+#else
+    {FORM_CHANGE_FAINT,                      SPECIES_VOLCANION},
+#endif
+    {FORM_CHANGE_END_BATTLE,                 SPECIES_VOLCANION},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif
+
+#if P_FAMILY_ETERNATUS
+static const struct FormChange sEternatusFormChangeTable[] =
+{
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_ETERNATUS_MEGA, ITEM_ETERNATUSITE},
+#if B_FAINTING_KEEPS_FORM >= GEN_CHAMPIONS
+    {FORM_CHANGE_FAINT,                      SPECIES_ETERNATUS, DONT_REVERT_FORM_AFTER_FAINTING_IN_BATTLE},
+#else
+    {FORM_CHANGE_FAINT,                      SPECIES_ETERNATUS},
+#endif
+    {FORM_CHANGE_END_BATTLE,                 SPECIES_ETERNATUS},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif
+
+#if P_FAMILY_LUNATONE
+static const struct FormChange sLunatoneFormChangeTable[] =
+{
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_LUNATONE_MEGA, ITEM_LUNATONITE},
+#if B_FAINTING_KEEPS_FORM >= GEN_CHAMPIONS
+    {FORM_CHANGE_FAINT,                      SPECIES_LUNATONE, DONT_REVERT_FORM_AFTER_FAINTING_IN_BATTLE},
+#else
+    {FORM_CHANGE_FAINT,                      SPECIES_LUNATONE},
+#endif
+    {FORM_CHANGE_END_BATTLE,                 SPECIES_LUNATONE},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif
+
+#if P_FAMILY_SOLROCK
+static const struct FormChange sSolrockFormChangeTable[] =
+{
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_SOLROCK_MEGA, ITEM_SOLROCKITE},
+#if B_FAINTING_KEEPS_FORM >= GEN_CHAMPIONS
+    {FORM_CHANGE_FAINT,                      SPECIES_SOLROCK, DONT_REVERT_FORM_AFTER_FAINTING_IN_BATTLE},
+#else
+    {FORM_CHANGE_FAINT,                      SPECIES_SOLROCK},
+#endif
+    {FORM_CHANGE_END_BATTLE,                 SPECIES_SOLROCK},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif
+
+#if P_FAMILY_HO_OH
+static const struct FormChange sHoOhFormChangeTable[] =
+{
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_HO_OH_MEGA, ITEM_HO_OHNITE},
+#if B_FAINTING_KEEPS_FORM >= GEN_CHAMPIONS
+    {FORM_CHANGE_FAINT,                      SPECIES_HO_OH, DONT_REVERT_FORM_AFTER_FAINTING_IN_BATTLE},
+#else
+    {FORM_CHANGE_FAINT,                      SPECIES_HO_OH},
+#endif
+    {FORM_CHANGE_END_BATTLE,                 SPECIES_HO_OH},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif
+
+#if P_FAMILY_LUGIA
+static const struct FormChange sLugiaFormChangeTable[] =
+{
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_LUGIA_MEGA, ITEM_LUGIANITE},
+#if B_FAINTING_KEEPS_FORM >= GEN_CHAMPIONS
+    {FORM_CHANGE_FAINT,                      SPECIES_LUGIA, DONT_REVERT_FORM_AFTER_FAINTING_IN_BATTLE},
+#else
+    {FORM_CHANGE_FAINT,                      SPECIES_LUGIA},
+#endif
+    {FORM_CHANGE_END_BATTLE,                 SPECIES_LUGIA},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif
+
+#if P_FAMILY_REGIGIGAS
+static const struct FormChange sRegigigasFormChangeTable[] =
+{
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_REGIGIGAS_MEGA, ITEM_REGIGIGASITE},
+#if B_FAINTING_KEEPS_FORM >= GEN_CHAMPIONS
+    {FORM_CHANGE_FAINT,                      SPECIES_REGIGIGAS, DONT_REVERT_FORM_AFTER_FAINTING_IN_BATTLE},
+#else
+    {FORM_CHANGE_FAINT,                      SPECIES_REGIGIGAS},
+#endif
+    {FORM_CHANGE_END_BATTLE,                 SPECIES_REGIGIGAS},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif
+
+#if P_FAMILY_SCATTERBUG
+// Every Vivillon pattern Mega Evolves into the same Mega. Afterwards it goes back to its own
+// pattern (TryRevertPartyMonFormChange in battle_util.c).
+static const struct FormChange sVivillonFormChangeTable[] =
+{
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_VIVILLON_MEGA, ITEM_VIVILLONITE},
+    {FORM_CHANGE_TERMINATOR},
+};
+
+static const struct FormChange sVivillonMegaFormChangeTable[] =
+{
+    {FORM_CHANGE_END_BATTLE,                 SPECIES_VIVILLON_MEADOW},
     {FORM_CHANGE_TERMINATOR},
 };
 #endif

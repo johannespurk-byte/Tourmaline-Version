@@ -1054,6 +1054,7 @@ static const u16 sKyogreFormSpeciesIdTable[] = {
 #if P_PRIMAL_REVERSIONS
     SPECIES_KYOGRE_PRIMAL,
 #endif
+    SPECIES_KYOGRE_MEGA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_KYOGRE
@@ -1064,6 +1065,7 @@ static const u16 sGroudonFormSpeciesIdTable[] = {
 #if P_PRIMAL_REVERSIONS
     SPECIES_GROUDON_PRIMAL,
 #endif
+    SPECIES_GROUDON_MEGA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_GROUDON
@@ -1073,6 +1075,9 @@ static const u16 sRayquazaFormSpeciesIdTable[] = {
     SPECIES_RAYQUAZA,
 #if P_MEGA_EVOLUTIONS
     SPECIES_RAYQUAZA_MEGA,
+#endif
+#if P_PRIMAL_REVERSIONS
+    SPECIES_RAYQUAZA_PRIMAL,
 #endif
     FORM_SPECIES_END,
 };
@@ -1651,6 +1656,7 @@ static const u16 sVivillonFormSpeciesIdTable[] = {
     SPECIES_VIVILLON_JUNGLE,
     SPECIES_VIVILLON_FANCY,
     SPECIES_VIVILLON_POKEBALL,
+    SPECIES_VIVILLON_MEGA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_SCATTERBUG
@@ -2407,6 +2413,7 @@ static const u16 sZamazentaFormSpeciesIdTable[] = {
 static const u16 sEternatusFormSpeciesIdTable[] = {
     SPECIES_ETERNATUS,
     SPECIES_ETERNATUS_ETERNAMAX,
+    SPECIES_ETERNATUS_MEGA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_ETERNATUS
@@ -2595,3 +2602,69 @@ static const u16 sYveltalFormSpeciesIdTable[] = {
     FORM_SPECIES_END,
 };
 #endif
+
+// Tourmaline: more Mega forms
+#if P_FAMILY_TRAPINCH
+static const u16 sFlygonFormSpeciesIdTable[] = {
+    SPECIES_FLYGON,
+    SPECIES_FLYGON_MEGA,
+    FORM_SPECIES_END,
+};
+#endif
+
+#if P_FAMILY_SKIDDO
+static const u16 sGogoatFormSpeciesIdTable[] = {
+    SPECIES_GOGOAT,
+    SPECIES_GOGOAT_MEGA,
+    FORM_SPECIES_END,
+};
+#endif
+
+#if P_FAMILY_VOLCANION
+static const u16 sVolcanionFormSpeciesIdTable[] = {
+    SPECIES_VOLCANION,
+    SPECIES_VOLCANION_MEGA,
+    FORM_SPECIES_END,
+};
+#endif
+
+#if P_FAMILY_LUNATONE
+static const u16 sLunatoneFormSpeciesIdTable[] = {
+    SPECIES_LUNATONE,
+    SPECIES_LUNATONE_MEGA,
+    FORM_SPECIES_END,
+};
+#endif
+
+#if P_FAMILY_SOLROCK
+static const u16 sSolrockFormSpeciesIdTable[] = {
+    SPECIES_SOLROCK,
+    SPECIES_SOLROCK_MEGA,
+    FORM_SPECIES_END,
+};
+#endif
+
+#if P_FAMILY_HO_OH
+static const u16 sHoOhFormSpeciesIdTable[] = {
+    SPECIES_HO_OH,
+    SPECIES_HO_OH_MEGA,
+    FORM_SPECIES_END,
+};
+#endif
+
+#if P_FAMILY_LUGIA
+static const u16 sLugiaFormSpeciesIdTable[] = {
+    SPECIES_LUGIA,
+    SPECIES_LUGIA_MEGA,
+    FORM_SPECIES_END,
+};
+#endif
+
+#if P_FAMILY_REGIGIGAS
+static const u16 sRegigigasFormSpeciesIdTable[] = {
+    SPECIES_REGIGIGAS,
+    SPECIES_REGIGIGAS_MEGA,
+    FORM_SPECIES_END,
+};
+#endif
+

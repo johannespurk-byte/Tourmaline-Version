@@ -327,3 +327,190 @@ ART = {
         'back': [(BLOSSOM, 8, 1), (BLOSSOM, 28, 0), (BLOSSOM, 50, 3)],
     },
 }
+
+# ---------------------------------------------------------------- more Megas (second batch)
+COLORS.update({
+    'O': (248, 136, 40),   # flame orange
+    'H': (248, 224, 96),   # hot yellow
+    'B': (120, 232, 248),  # electric cyan
+    'Z': (128, 232, 64),   # toxic green
+    'X': (40, 120, 40),    # toxic dark green
+    'U': (168, 112, 240),  # ghost / psychic violet
+    'A': (112, 72, 40),    # root brown
+    'C': (248, 248, 248),  # steam white
+    'g': (176, 192, 208),  # steam grey
+})
+
+def tint(st, mapping):
+    return [''.join(mapping.get(c, c) for c in row) for row in st]
+
+ANT_L = S('''
+#......
+.#.....
+..#....
+...#...
+...#...
+....#..
+....#..
+''')
+ANT_R = [r[::-1] for r in ANT_L]
+BUGWING = S('''
+.........##.......
+.......##CC#......
+.....##CCCC#......
+....#CCCgCC#......
+...#CCgCCCC#......
+..#CgCCCCCg#......
+..#CCCCCgC#.......
+.#CgCCCCCC#.......
+.#CCCCgCC#........
+#CCCCCCC#.........
+#CCCgCC#..........
+.#CCC##...........
+..###.............
+''')
+SPARK = S('''
+.#.
+#Y#
+.#.
+''')
+STEAM = S('''
+...####...
+..#CCCC#..
+.#CCCCCC##
+#CCgCCCCCC#
+#CCCCCCgCC#
+.#CgCCCCC#.
+..##CCC##..
+....###....
+''')
+STEAM_S = S('''
+.###.
+#CCC#
+#CgC#
+.###.
+''')
+BUBBLE = S('''
+.###.
+#ZWZ#
+#ZZX#
+#XXX#
+.###.
+''')
+BUBBLE_S = S('''
+.##.
+#ZW#
+#XZ#
+.##.
+''')
+CRACK = S('''
+.H......
+.OH.....
+..OH....
+..HO....
+...OH...
+....OH..
+...HO...
+...OH...
+....OH..
+.....O..
+''')
+SNOW = S('''
+..I..
+I.I.I
+.III.
+IIWII
+.III.
+I.I.I
+..I..
+''')
+BOLT = S('''
+....##
+...#H#
+..#H#.
+.#HH##
+#HHHH#
+##HH#.
+.#H#..
+#H#...
+##....
+''')
+ORB = S('''
+.###.
+#UWU#
+#UUU#
+.###.
+''')
+GHOST = tint(WISP, {'P': 'U', 'Q': 'V'})
+GHOST_S = tint(WISP_S, {'P': 'U', 'Q': 'V'})
+SCALE_A = tint(SPARK, {'Y': 'F'})
+SCALE_B = tint(SPARK, {'Y': 'I'})
+SCALE_C = tint(SPARK, {'Y': 'L'})
+
+def ring2(cx, cy, rx, ry, c1, c2, w=2):
+    return [r.replace('R', c1).replace('M', c2) for r in ring(cx, cy, rx, ry, w)]
+
+ART.update({
+    'FlygonMega': {
+        'front': [[(ANT_L, 8, 0), (ANT_R, 24, 0), (BUGWING, 45, 0, 'u')],
+                  [(ANT_L, 10, 0), (ANT_R, 26, 0), (BUGWING, 46, 0, 'u')]],
+        'back': [],
+    },
+    'VivillonMega': {
+        'front': [[(SPARK, 8, 12), (SCALE_A, 14, 26), (SCALE_B, 48, 10), (SCALE_C, 52, 26), (SPARK, 18, 48),
+                   (SCALE_B, 44, 50), (SCALE_C, 6, 30), (SCALE_A, 56, 16)],
+                  [(SPARK, 14, 14), (SCALE_A, 18, 28), (SCALE_B, 40, 12), (SCALE_C, 44, 28), (SPARK, 20, 50),
+                   (SCALE_B, 42, 50)]],
+        'back': [],
+    },
+    'GogoatMega': {
+        'front': [[(LEAF2, 2, 0), (BLOSSOM, 13, 0), (LEAF2, 26, 1), (LEAF2, 9, 47), (LEAF2, 52, 45)],
+                  [(LEAF2, 14, 0), (BLOSSOM, 26, 0), (LEAF2, 40, 1), (LEAF2, 21, 47), (LEAF2, 56, 45)]],
+        'back': [],
+    },
+    'VolcanionMega': {
+        'front': [[(STEAM, 1, 3), (STEAM_S, 9, 15), (STEAM_S, 57, 2)],
+                  [(STEAM, 1, 5), (STEAM_S, 8, 17), (STEAM_S, 57, 3)]],
+        'back': [(STEAM, 50, 2)],
+    },
+    'EternatusMega': {
+        'front': [[(BUBBLE, 46, 2), (BUBBLE_S, 55, 9), (BUBBLE, 52, 54), (BUBBLE_S, 2, 47)]],
+        'back': [(BUBBLE, 2, 4), (BUBBLE_S, 56, 6)],
+    },
+    'LunatoneMega': {
+        'front': [[(GHOST, 4, 6), (GHOST_S, 52, 4), (GHOST, 54, 50), (GHOST_S, 6, 52)],
+                  [(GHOST, 4, 8), (GHOST_S, 54, 6), (GHOST, 54, 50), (GHOST_S, 4, 50)]],
+        'back': [(GHOST, 4, 4)],
+    },
+    'SolrockMega': {
+        'front': [[(ring2(32, 32, 27, 27, 'O', 'H'), 0, 0, 'u')], [(ring2(33, 32, 27, 27, 'O', 'H'), 0, 0, 'u')]],
+        'back': [(ring2(32, 36, 28, 24, 'O', 'H'), 0, 0, 'u')],
+    },
+    'HoOhMega': {
+        'front': [[(ring2(29, 13, 9, 9, 'H', 'O'), 0, 0, 'u'), (SCALE_A, 3, 50), (SPARK, 58, 48)],
+                  [(ring2(30, 13, 9, 9, 'H', 'O'), 0, 0, 'u'), (SCALE_A, 3, 50), (SPARK, 58, 48)]],
+        'back': [],
+    },
+    'LugiaMega': {
+        'front': [[(ORB, 20, 4), (ORB, 28, 14), (ORB, 50, 50)], [(ORB, 2, 52), (ORB, 46, 2), (ORB, 54, 10)]],
+        'back': [(ORB, 4, 4)],
+    },
+    'GroudonMega': {
+        'front': [[(CRACK, 14, 26), (CRACK, 24, 32)], [(CRACK, 22, 26), (CRACK, 33, 32)]],
+        'back': [],
+    },
+    'KyogreMega': {
+        'front': [[(SNOW, 30, 2), (SNOW, 48, 3), (SNOW, 2, 50), (ICE_SMALL, 58, 44)],
+                  [(SNOW, 30, 3), (SNOW, 48, 2), (SNOW, 3, 52), (ICE_SMALL, 58, 46)]],
+        'back': [(SNOW, 4, 4), (SNOW, 54, 6)],
+    },
+    'RayquazaPrimal': {
+        'front': [[(BOLT, 15, 1), (BOLT, 55, 18), (BOLT, 56, 48)], [(BOLT, 16, 2), (BOLT, 55, 20), (BOLT, 56, 50)]],
+        'back': [(BOLT, 4, 4)],
+    },
+    'RegigigasMega': {
+        'front': [[(LEAF2, 10, 2), (LEAF2, 29, 0), (LEAF2, 50, 4), (LEAF2, 2, 30)],
+                  [(LEAF2, 14, 2), (LEAF2, 33, 0), (LEAF2, 52, 8), (LEAF2, 4, 36)]],
+        'back': [],
+    },
+})

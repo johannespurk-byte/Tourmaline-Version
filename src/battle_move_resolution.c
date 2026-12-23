@@ -1,5 +1,6 @@
 #include "global.h"
 #include "tourmaline_raid.h"
+#include "tourmaline_phoenix.h"
 #include "battle.h"
 #include "battle_arena.h"
 #include "battle_environment.h"
@@ -3122,6 +3123,7 @@ static enum CancelerResult CancelerHealthBarUpdate(struct BattleCalcValues *cv)
 
         // Tourmaline: raid boss phases
         gBattleStruct->moveDamage[battlerDef] = Tourmaline_RaidAdjustDamage(battlerDef, gBattleStruct->moveDamage[battlerDef]);
+        gBattleStruct->moveDamage[battlerDef] = Tourmaline_PhoenixAdjustDamage(battlerDef, gBattleStruct->moveDamage[battlerDef]); // Tourmaline: Phoenix Ash
         s32 dmgUpdate = min(gBattleStruct->moveDamage[battlerDef], 10000);
         BtlController_EmitHealthBarUpdate(battlerDef, B_COMM_TO_CONTROLLER, dmgUpdate);
         MarkBattlerForControllerExec(battlerDef);
@@ -3185,6 +3187,7 @@ static bool32 TryMoveDamageUpdate(struct BattleCalcValues *cv)
 
             // Deal damage to the battler
             gBattleStruct->moveDamage[cv->battlerDef] = Tourmaline_RaidAdjustDamage(cv->battlerDef, gBattleStruct->moveDamage[cv->battlerDef]);
+            gBattleStruct->moveDamage[cv->battlerDef] = Tourmaline_PhoenixAdjustDamage(cv->battlerDef, gBattleStruct->moveDamage[cv->battlerDef]);
             hpBefore = gBattleMons[cv->battlerDef].hp;
             if (gBattleMons[cv->battlerDef].hp > gBattleStruct->moveDamage[cv->battlerDef])
             {
@@ -5483,6 +5486,13 @@ static enum MoveEndResult MoveEndCardButton(struct BattleCalcValues *cv)
 static enum MoveEndResult MoveEndFormChange(struct BattleCalcValues *cv)
 {
     enum MoveEndResult result = MOVEEND_RESULT_CONTINUE;
+
+    // Tourmaline: Phoenix Ash, the Pokemon rises again with full HP (this step runs again afterwards)
+    if (Tourmaline_PhoenixPending())
+    {
+        BattleScriptCall(BattleScript_TourmalinePhoenixAsh);
+        return MOVEEND_RESULT_RUN_SCRIPT;
+    }
 
     // Tourmaline: the raid boss enters its next phase (this step runs again afterwards)
     if (Tourmaline_RaidPhasePending())

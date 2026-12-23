@@ -5077,6 +5077,18 @@ BattleScript_TourmalineRaidOpening::
 	call BattleScript_TourmalineRaidPhase
 	end3
 
+BattleScript_TourmalinePhoenixAsh::
+	flushtextbox
+	callnative BS_TourmalinePhoenixBegin
+	call BattleScript_AbilityPopUpScripting
+	playanimation BS_SCRIPTING, B_ANIM_TM_RAID_PHASE
+	waitanimation
+	healthbarupdate BS_SCRIPTING
+	datahpupdate BS_SCRIPTING, ASSURANCE_IGNORE
+	printstring STRINGID_TOURMALINE_PHOENIX
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_TourmalineRaidPhase::
 	flushtextbox
 	callnative BS_TourmalineRaidBegin

@@ -10,6 +10,7 @@
 #include "battle_ai_util.h"
 #include "battle_scripts.h"
 #include "tourmaline_raid.h"
+#include "tourmaline_phoenix.h"
 #include "battle_switch_in.h"
 #include "battle_environment.h"
 #include "battle_gimmick.h"
@@ -1082,6 +1083,8 @@ static void Cmd_healthbarupdate(void)
 
     if (gBattleStruct->passiveHpUpdate[battler] > 0) // Tourmaline: raid boss phases
         gBattleStruct->passiveHpUpdate[battler] = Tourmaline_RaidAdjustDamage(battler, gBattleStruct->passiveHpUpdate[battler]);
+    if (gBattleStruct->passiveHpUpdate[battler] > 0) // Tourmaline: Phoenix Ash
+        gBattleStruct->passiveHpUpdate[battler] = Tourmaline_PhoenixAdjustDamage(battler, gBattleStruct->passiveHpUpdate[battler]);
     BtlController_EmitHealthBarUpdate(battler, B_COMM_TO_CONTROLLER, min(gBattleStruct->passiveHpUpdate[battler], 10000));
     MarkBattlerForControllerExec(battler);
     gBattlescriptCurrInstr = cmd->nextInstr;
@@ -1105,6 +1108,7 @@ static void Cmd_datahpupdate(void)
     else
     {
         gBattleStruct->passiveHpUpdate[battler] = Tourmaline_RaidAdjustDamage(battler, gBattleStruct->passiveHpUpdate[battler]);
+        gBattleStruct->passiveHpUpdate[battler] = Tourmaline_PhoenixAdjustDamage(battler, gBattleStruct->passiveHpUpdate[battler]);
         if (gBattleMons[battler].hp > gBattleStruct->passiveHpUpdate[battler])
             gBattleMons[battler].hp -= gBattleStruct->passiveHpUpdate[battler];
         else
@@ -9377,6 +9381,13 @@ TM_RAID_STEP(BS_TourmalineRaidDynamax, Tourmaline_RaidDynamax)
 TM_RAID_STEP(BS_TourmalineRaidTera, Tourmaline_RaidTera)
 TM_RAID_STEP(BS_TourmalineRaidHeldItem, Tourmaline_RaidHeldItem)
 #undef TM_RAID_STEP
+
+void BS_TourmalinePhoenixBegin(void)
+{
+    NATIVE_ARGS();
+    gBattleScripting.battler = Tourmaline_PhoenixBegin();
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
 
 void BS_TourmalineRaidBegin(void)
 {

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "tourmaline_totem.h"
+#include "tourmaline_phoenix.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_ai_main.h"
@@ -3494,6 +3495,7 @@ static void TryDoEventsBeforeFirstTurn(void)
                     gAbsentBattlerFlags |= 1u << battler;
             }
             Tourmaline_TotemOnBattleStart(); // Tourmaline: the player fights alone in a totem battle
+            Tourmaline_PhoenixReset();       // Tourmaline: Phoenix Ash works once per battle
         }
 
         // Allow for illegal abilities within tests.

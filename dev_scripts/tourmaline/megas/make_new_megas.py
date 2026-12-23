@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Tourmaline: sprites for the new Mega forms (Calyrex Ice and Shadow, Exploud, Yveltal, Xerneas).
+"""Tourmaline: sprites for the new Mega forms (Calyrex Ice and Shadow, Exploud, Yveltal, Xerneas,
+Flygon, Vivillon, Gogoat, Volcanion, Eternatus, Lunatone, Solrock, Ho-Oh, Lugia, Groudon, Kyogre,
+Regigigas, and Primal Rayquaza).
 
 Each Mega starts from the base form's sprites and gets its own colours, hand-drawn
 additions from mega_art.py (ghost wings, ice crystals, speaker cones, a halo ring,
@@ -53,6 +55,52 @@ MEGAS = [
     # Fairy/Grass: the blue body turns forest green, a leaf-green aura
     ('XerneasMega', 'xerneas/active', 'anim_front', 'xerneas/mega',
      [(180, 260, 140, 1.1, 1.0, 0.15)], [(180, 260, 100, 1.0, 1.0, 0.15)], (112, 232, 96), (248, 200, 232)),
+]
+
+
+# second batch: Flygon, Vivillon, Gogoat, Volcanion, Eternatus, Lunatone, Solrock, Ho-Oh, Lugia,
+# Groudon, Kyogre, Regigigas and Primal Rayquaza
+MEGAS += [
+    # Dragon/Bug: emerald body, crimson aura, bug antennae and a second pair of wings
+    ('FlygonMega', 'flygon', 'anim_front', 'flygon/mega',
+     [(60, 170, 150, 1.1, 0.95, 0.2)], [(60, 170, 45, 1.0, 1.0, 0.2)], (232, 56, 72), (248, 200, 64)),
+    # Bug/Flying: violet wings with scales in many colours
+    ('VivillonMega', 'vivillon/meadow', 'anim_front', 'vivillon/mega',
+     [(280, 360, 265, 1.0, 1.0, 0.2), (0, 20, 250, 1.0, 0.9, 0.2)], [(0, 360, 200, 1.0, 1.0, 0.2)], (248, 200, 64), (120, 232, 248)),
+    # Grass/Ground: deep green mane, leaves and a blossom on the horns
+    ('GogoatMega', 'gogoat', 'anim_front', 'gogoat/mega',
+     [(90, 170, 120, 1.1, 0.9, 0.2)], [(90, 170, 60, 1.0, 1.0, 0.2)], (120, 224, 96), (248, 200, 96)),
+    # Fire/Water: darker red, bright water rings, steam clouds
+    ('VolcanionMega', 'volcanion', 'anim_front', 'volcanion/mega',
+     [(0, 30, 355, 1.1, 0.9, 0.25), (170, 210, 190, 1.2, 1.05, 0.2)], [(0, 30, 30, 1.0, 1.0, 0.25)], (200, 232, 248), (248, 168, 64)),
+    # Dragon/Poison: magenta body, toxic green core and poison bubbles
+    ('EternatusMega', 'eternatus', 'front', 'eternatus/mega',
+     [(230, 300, 285, 1.1, 1.0, 0.2), (330, 20, 110, 1.0, 1.1, 0.3)], [(330, 20, 300, 1.0, 1.0, 0.3)], (128, 232, 64), (248, 96, 200)),
+    # Rock/Ghost: the moon turns dark violet, ghost lights around it
+    ('LunatoneMega', 'lunatone', 'anim_front', 'lunatone/mega',
+     [(25, 70, 265, 1.4, 0.75, 0.1)], [(25, 70, 200, 1.4, 0.75, 0.1)], (168, 120, 248), (120, 232, 248)),
+    # Rock/Fire: red-hot body, golden rays and a ring of flame behind it
+    ('SolrockMega', 'solrock', 'anim_front', 'solrock/mega',
+     [(5, 35, 355, 1.15, 0.95, 0.3), (38, 65, 45, 1.1, 1.1, 0.25)], [(5, 35, 280, 1.0, 1.0, 0.3)], (248, 168, 40), (200, 120, 248)),
+    # Fire/Fairy: the green wing tips turn fairy pink, a golden halo between the wings
+    ('HoOhMega', 'ho_oh', 'anim_front', 'ho_oh/mega',
+     [(70, 170, 325, 1.0, 1.05, 0.2)], [(70, 170, 200, 1.0, 1.0, 0.2)], (248, 168, 216), (248, 232, 120)),
+    # Psychic/Water: violet fins and floating psychic orbs
+    ('LugiaMega', 'lugia', 'anim_front', 'lugia/mega',
+     [(195, 255, 290, 1.15, 1.0, 0.25)], [(195, 255, 330, 1.0, 1.0, 0.25)], (200, 120, 248), (120, 200, 248)),
+    # Ground/Fire: glowing orange body and magma cracks on the belly
+    ('GroudonMega', 'groudon', 'anim_front', 'groudon/mega',
+     [(340, 25, 15, 1.1, 1.1, 0.3)], [(340, 25, 45, 1.0, 1.0, 0.3)], (248, 200, 48), (248, 96, 40)),
+    # Water/Ice: icy blue body, pale lines, snow crystals
+    ('KyogreMega', 'kyogre', 'anim_front', 'kyogre/mega',
+     [(200, 245, 192, 0.7, 1.25, 0.25), (340, 25, 190, 0.6, 1.3, 0.3)], [(200, 245, 240, 0.6, 1.2, 0.2)], (200, 240, 248), (248, 248, 248)),
+    # Primal Dragon/Electric: jade body, glowing cyan rings, golden fins, lightning
+    ('RayquazaPrimal', 'rayquaza', 'anim_front', 'rayquaza/primal',
+     [(90, 175, 158, 1.1, 0.95, 0.2), (40, 75, 185, 1.0, 1.15, 0.3), (330, 25, 45, 1.0, 1.1, 0.3)],
+     [(0, 360, 280, 1.0, 1.0, 0.2)], (120, 232, 248), (248, 232, 96)),
+    # Grass/Normal: the golden parts turn mossy green, leaves on its shoulders
+    ('RegigigasMega', 'regigigas', 'anim_front', 'regigigas/mega',
+     [(28, 60, 95, 1.0, 0.9, 0.25)], [(28, 60, 60, 1.0, 1.0, 0.25)], (112, 216, 96), (248, 232, 120)),
 ]
 
 def add_aura(im, idx):
