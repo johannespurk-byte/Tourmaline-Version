@@ -1300,8 +1300,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROW}Teilt Angriff und Spez.-Angr.\n"
         "gerecht mit dem Ziel."),
     [MOVE_WONDER_ROOM] = COMPOUND_STRING(
-        "{FONT_NARROW}Vert. und Spez.-Vert. tauschen\n"
-        "5 Runden die Plätze."),
+        "{FONT_NARROW}Tauscht 5 Runden Vert./Sp.-Vert.\n"
+        "Zusatzeffekte doppelt so oft."),
     [MOVE_PSYSHOCK] = COMPOUND_STRING(
         "{FONT_NARROWER}Anw. erzeugt eine seltsame Energiewelle,\n"
         "die dem Ziel physischen Schaden zufügt."),
@@ -1318,8 +1318,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROW}Lässt das Ziel 3 Runden\n"
         "schweben. Leichter zu treffen."),
     [MOVE_MAGIC_ROOM] = COMPOUND_STRING(
-        "Getragene Items wirken 5\n"
-        "Runden lang nicht."),
+        "{FONT_NARROW}5 Runden wirken keine Items und\n"
+        "Status-Attacken treffen immer."),
     [MOVE_SMACK_DOWN] = COMPOUND_STRING(
         "Wirft einen Stein und holt\n"
         "das Ziel auf den Boden."),
@@ -3054,6 +3054,42 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
     [MOVE_SOOTHING_TONE] = COMPOUND_STRING(
         "{FONT_NARROW}Heilt das Team ein wenig und\n"
         "beseitigt Statusveränderungen."),
+    [MOVE_STORM_CALL] = COMPOUND_STRING(
+        "{FONT_NARROW}Ruft ein Gewitter herbei, das\n"
+        "5 Runden lang tobt."),
+    [MOVE_STORM_STRIKE] = COMPOUND_STRING(
+        "{FONT_NARROW}Ein Blitz aus den Wolken. Im\n"
+        "Gewitter stärker."),
+    [MOVE_SKY_LIGHT] = COMPOUND_STRING(
+        "{FONT_NARROW}Lässt 5 Runden lang ein\n"
+        "Polarlicht erstrahlen."),
+    [MOVE_AURORA_RAY] = COMPOUND_STRING(
+        "{FONT_NARROW}Strahl aus Polarlicht. Senkt evtl.\n"
+        "Sp.-Ang. Im Polarlicht stärker."),
+    [MOVE_DARKEN] = COMPOUND_STRING(
+        "{FONT_NARROW}Verdeckt die Sonne 5 Runden\n"
+        "lang mit einer Finsternis."),
+    [MOVE_SHADOW_CORONA] = COMPOUND_STRING(
+        "{FONT_NARROW}Eine dunkle Korona brennt. In\n"
+        "der Finsternis stärker."),
+    [MOVE_TOXIC_TERRAIN] = COMPOUND_STRING(
+        "{FONT_NARROW}Flutet das Feld 5 Runden\n"
+        "lang mit giftiger Säure."),
+    [MOVE_ACID_FLOOD] = COMPOUND_STRING(
+        "{FONT_NARROW}Eine Welle aus Säure. Vergiftet\n"
+        "evtl. Im Giftfeld stärker."),
+    [MOVE_ACID_STRIKE] = COMPOUND_STRING(
+        "{FONT_NARROW}Ein ätzender Hieb. Im Giftfeld\n"
+        "schlägt er zuerst zu."),
+    [MOVE_MAGMA_TERRAIN] = COMPOUND_STRING(
+        "{FONT_NARROW}Bedeckt das Feld 5 Runden\n"
+        "lang mit Magma."),
+    [MOVE_MAGMA_WAVE] = COMPOUND_STRING(
+        "{FONT_NARROW}Eine Welle aus Magma. Verbrennt\n"
+        "evtl. Im Glutfeld stärker."),
+    [MOVE_EMBER_RUSH] = COMPOUND_STRING(
+        "{FONT_NARROW}Ein glühender Ansturm. Im\n"
+        "Glutfeld schlägt er zuerst zu."),
     [MOVE_BREAKNECK_BLITZ] = COMPOUND_STRING(
         "Z-Attacke. Stärke hängt\n"
         "von der Basis-Attacke ab."),

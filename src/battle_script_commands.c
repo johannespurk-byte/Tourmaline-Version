@@ -9419,6 +9419,16 @@ void BS_TourmalineRaidTerrain(void)
         gBattlescriptCurrInstr = cmd->skipInstr;
 }
 
+void BS_TourmalineRaidRoom(void)
+{
+    NATIVE_ARGS(const u8 *skipInstr);
+    gBattleScripting.battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+    if (Tourmaline_RaidRoom())
+        gBattlescriptCurrInstr = cmd->nextInstr;
+    else
+        gBattlescriptCurrInstr = cmd->skipInstr;
+}
+
 void BS_TourmalineRaidPlayerStatus(void)
 {
     NATIVE_ARGS(const u8 *skipInstr);

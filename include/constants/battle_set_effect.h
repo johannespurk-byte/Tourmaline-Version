@@ -202,6 +202,11 @@ enum __attribute__((packed)) MoveEffect
     SECRET_POWER_ACC_MINUS_1,
 
     MOVE_EFFECT_DAZE, // Tourmaline
+    MOVE_EFFECT_TM_TOXIC_TERRAIN, // Tourmaline fields
+    MOVE_EFFECT_TM_MAGMA_TERRAIN,
+    MOVE_EFFECT_TM_THUNDERSTORM,
+    MOVE_EFFECT_TM_AURORA,
+    MOVE_EFFECT_TM_ECLIPSE,
     NUM_MOVE_EFFECTS
 };
 

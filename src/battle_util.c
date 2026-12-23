@@ -6768,6 +6768,13 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
         modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
     if (IsBattlerTerrainAffected(battlerDef, ctx->abilities[battlerDef], ctx->holdEffects[battlerDef], B_TERRAIN_MAGMA, ctx->terrain) && moveType == TYPE_WATER)
         modifier = uq4_12_multiply(modifier, UQ_4_12(0.5));
+    // Tourmaline: moves that draw power from the new fields
+    if ((ctx->move == MOVE_STORM_STRIKE && ctx->weather & B_WEATHER_TM_THUNDERSTORM)
+     || (ctx->move == MOVE_AURORA_RAY && ctx->weather & B_WEATHER_TM_AURORA)
+     || (ctx->move == MOVE_SHADOW_CORONA && ctx->weather & B_WEATHER_TM_ECLIPSE)
+     || (ctx->move == MOVE_ACID_FLOOD && ctx->terrain == B_TERRAIN_TOXIC)
+     || (ctx->move == MOVE_MAGMA_WAVE && ctx->terrain == B_TERRAIN_MAGMA))
+        modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
     if (IsFieldMudSportAffected(ctx->moveType))
         modifier = uq4_12_multiply(modifier, UQ_4_12(GetConfig(B_SPORT_DMG_REDUCTION) >= GEN_5 ? 0.33 : 0.5));
     if (IsFieldWaterSportAffected(ctx->moveType))
@@ -9923,6 +9930,8 @@ u32 CalcSecondaryEffectChance(enum BattlerId battler, enum Ability battlerAbilit
         secondaryEffectChance *= 2;
     if (hasRainbow)
         secondaryEffectChance *= 2;
+    if (gFieldStatuses & STATUS_FIELD_WONDER_ROOM) // Tourmaline
+        secondaryEffectChance *= 2;
 
     return secondaryEffectChance;
 }
@@ -10756,7 +10765,8 @@ bool32 CanMoveSkipAccuracyCalc(struct BattleCalcValues *cv, u32 weather, enum Re
 
     if (gBattleMons[battlerAtk].volatiles.battlerWithSureHit == battlerDef + 1
      || CanMoveSkipAccuracyCheck(battlerAtk, cv->move)
-     || gBattleMons[battlerDef].volatiles.glaiveRush)
+     || gBattleMons[battlerDef].volatiles.glaiveRush
+     || (gFieldStatuses & STATUS_FIELD_MAGIC_ROOM && IsBattleMoveStatus(cv->move))) // Tourmaline
     {
         effect = TRUE;
     }

@@ -112,6 +112,12 @@ static const u8 *const sText_Weather[][2] =
                                  COMPOUND_STRING("{B_OPPONENT_MON1_NAME} lässt\nSchnee fallen!") },
     [RAID_WEATHER_FOG]       = { COMPOUND_STRING("{B_OPPONENT_MON1_NAME} shrouded\nthe field in fog!"),
                                  COMPOUND_STRING("{B_OPPONENT_MON1_NAME} hüllt das\nFeld in Nebel!") },
+    [RAID_WEATHER_THUNDERSTORM] = { COMPOUND_STRING("{B_OPPONENT_MON1_NAME} called down\na raging thunderstorm!"),
+                                 COMPOUND_STRING("{B_OPPONENT_MON1_NAME} ruft ein\ntosendes Gewitter herbei!") },
+    [RAID_WEATHER_AURORA]    = { COMPOUND_STRING("{B_OPPONENT_MON1_NAME} lit up\nthe sky with an aurora!"),
+                                 COMPOUND_STRING("{B_OPPONENT_MON1_NAME} lässt ein\nPolarlicht erstrahlen!") },
+    [RAID_WEATHER_ECLIPSE]   = { COMPOUND_STRING("{B_OPPONENT_MON1_NAME} swallowed\nthe sun in darkness!"),
+                                 COMPOUND_STRING("{B_OPPONENT_MON1_NAME} verschluckt\ndie Sonne in Finsternis!") },
 };
 
 static const u8 sWeatherIds[] =
@@ -122,6 +128,9 @@ static const u8 sWeatherIds[] =
     [RAID_WEATHER_HAIL]      = BATTLE_WEATHER_HAIL,
     [RAID_WEATHER_SNOW]      = BATTLE_WEATHER_SNOW,
     [RAID_WEATHER_FOG]       = BATTLE_WEATHER_FOG,
+    [RAID_WEATHER_THUNDERSTORM] = BATTLE_WEATHER_TM_THUNDERSTORM,
+    [RAID_WEATHER_AURORA]    = BATTLE_WEATHER_TM_AURORA,
+    [RAID_WEATHER_ECLIPSE]   = BATTLE_WEATHER_TM_ECLIPSE,
 };
 
 static const u8 *const sText_Terrain[][2] =
@@ -134,6 +143,10 @@ static const u8 *const sText_Terrain[][2] =
                                 COMPOUND_STRING("{B_OPPONENT_MON1_NAME} lädt das Feld\nmit Elektrizität auf!") },
     [RAID_TERRAIN_PSYCHIC]  = { COMPOUND_STRING("{B_OPPONENT_MON1_NAME} made the\nfield feel strange!"),
                                 COMPOUND_STRING("{B_OPPONENT_MON1_NAME} erfüllt das Feld\nmit Psycho-Kraft!") },
+    [RAID_TERRAIN_TOXIC]    = { COMPOUND_STRING("{B_OPPONENT_MON1_NAME} flooded the\nfield with toxic acid!"),
+                                COMPOUND_STRING("{B_OPPONENT_MON1_NAME} flutet das Feld\nmit giftiger Säure!") },
+    [RAID_TERRAIN_MAGMA]    = { COMPOUND_STRING("{B_OPPONENT_MON1_NAME} covered the\nfield in molten magma!"),
+                                COMPOUND_STRING("{B_OPPONENT_MON1_NAME} bedeckt das Feld\nmit glühendem Magma!") },
 };
 
 static const u8 sTerrainIds[] =
@@ -142,6 +155,8 @@ static const u8 sTerrainIds[] =
     [RAID_TERRAIN_MISTY]    = B_TERRAIN_MISTY,
     [RAID_TERRAIN_ELECTRIC] = B_TERRAIN_ELECTRIC,
     [RAID_TERRAIN_PSYCHIC]  = B_TERRAIN_PSYCHIC,
+    [RAID_TERRAIN_TOXIC]    = B_TERRAIN_TOXIC,
+    [RAID_TERRAIN_MAGMA]    = B_TERRAIN_MAGMA,
 };
 
 static const u8 *const sText_PlayerStatus[][2] =
@@ -809,6 +824,49 @@ bool32 Tourmaline_RaidTerrain(void)
     gFieldTimers.terrainTimer = 0; // lasts until something else changes it
     gFieldTimers.terrainTimerTotal = 0;
     sRaidMessage = PickText(sText_Terrain[terrain]);
+    return TRUE;
+}
+
+static const u8 *const sText_Room[][2] =
+{
+    [RAID_ROOM_TRICK]  = { COMPOUND_STRING("{B_OPPONENT_MON1_NAME} twisted\nthe dimensions!"),
+                           COMPOUND_STRING("{B_OPPONENT_MON1_NAME} verzerrt\ndie Dimensionen!") },
+    [RAID_ROOM_WONDER] = { COMPOUND_STRING("{B_OPPONENT_MON1_NAME} created\na Wonder Room!"),
+                           COMPOUND_STRING("{B_OPPONENT_MON1_NAME} erschafft\neinen Wunderraum!") },
+    [RAID_ROOM_MAGIC]  = { COMPOUND_STRING("{B_OPPONENT_MON1_NAME} created\na Magic Room!"),
+                           COMPOUND_STRING("{B_OPPONENT_MON1_NAME} erschafft\neinen Magieraum!") },
+};
+
+// The room stays for the rest of the raid (a timer of 0 never runs out).
+bool32 Tourmaline_RaidRoom(void)
+{
+    u32 room = GetCurrentPhase()->room;
+    u32 status;
+
+    switch (room)
+    {
+    case RAID_ROOM_TRICK:
+        status = STATUS_FIELD_TRICK_ROOM;
+        gFieldTimers.trickRoomTimer = 0;
+        gBattleScripting.animArg1 = B_ANIM_TRICK_ROOM;
+        break;
+    case RAID_ROOM_WONDER:
+        status = STATUS_FIELD_WONDER_ROOM;
+        gFieldTimers.wonderRoomTimer = 0;
+        gBattleScripting.animArg1 = B_ANIM_WONDER_ROOM;
+        break;
+    case RAID_ROOM_MAGIC:
+        status = STATUS_FIELD_MAGIC_ROOM;
+        gFieldTimers.magicRoomTimer = 0;
+        gBattleScripting.animArg1 = B_ANIM_MAGIC_ROOM;
+        break;
+    default:
+        return FALSE;
+    }
+    if (gFieldStatuses & status)
+        return FALSE;
+    gFieldStatuses |= status;
+    sRaidMessage = PickText(sText_Room[room]);
     return TRUE;
 }
 

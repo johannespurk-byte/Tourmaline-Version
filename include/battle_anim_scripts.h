@@ -1030,5 +1030,10 @@ extern const u8 gBattleAnimGeneral_TourmalineRaidAura[];
 extern const u8 gBattleAnimGeneral_TmThunderstorm[];
 extern const u8 gBattleAnimGeneral_TmAurora[];
 extern const u8 gBattleAnimGeneral_TmEclipse[];
+extern const u8 gBattleAnimMove_TmStormCall[];
+extern const u8 gBattleAnimMove_TmSkyLight[];
+extern const u8 gBattleAnimMove_TmDarken[];
+extern const u8 gBattleAnimMove_TmToxicTerrain[];
+extern const u8 gBattleAnimMove_TmMagmaTerrain[];
 
 #endif // GUARD_BATTLE_ANIM_SCRIPTS_H

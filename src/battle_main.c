@@ -4526,6 +4526,12 @@ s32 GetBattleMovePriority(enum BattlerId battler, enum Ability ability, enum Mov
         gProtectStructs[battler].pranksterElevated = 1;
         priority++;
     }
+    else if (((move == MOVE_ACID_STRIKE && gFieldTimers.terrain == B_TERRAIN_TOXIC)
+            || (move == MOVE_EMBER_RUSH && gFieldTimers.terrain == B_TERRAIN_MAGMA)) // Tourmaline
+          && IsBattlerGrounded(battler, ability, GetBattlerHoldEffect(battler)))
+    {
+        priority++;
+    }
     else if (GetMoveEffect(move) == EFFECT_GRASSY_GLIDE
           && IsGrassyTerrainAffected(battler, ability, GetBattlerHoldEffect(battler), gFieldTimers.terrain)
           && GetActiveGimmick(gBattlerAttacker) != GIMMICK_DYNAMAX && !IsGimmickSelected(battler, GIMMICK_DYNAMAX))

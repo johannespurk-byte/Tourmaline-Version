@@ -5173,11 +5173,17 @@ BattleScript_TourmalineRaidWeather:
 	call BattleScript_ActivateWeatherAbilities
 BattleScript_TourmalineRaidTerrain:
 	callnative BS_TourmalineRaidTerrain
-	.4byte BattleScript_TourmalineRaidPlayerStatus
+	.4byte BattleScript_TourmalineRaidRoom
 	printstring STRINGID_TOURMALINE_RAID
 	waitmessage B_WAIT_TIME_LONG
 	playanimation BS_BATTLER_0, B_ANIM_RESTORE_BG
 	call BattleScript_ActivateTerrainEffects
+BattleScript_TourmalineRaidRoom:
+	callnative BS_TourmalineRaidRoom
+	.4byte BattleScript_TourmalineRaidPlayerStatus
+	playanimation_var BS_BATTLER_0, sB_ANIM_ARG1
+	printstring STRINGID_TOURMALINE_RAID
+	waitmessage B_WAIT_TIME_LONG
 BattleScript_TourmalineRaidPlayerStatus:
 	callnative BS_TourmalineRaidPlayerStatus
 	.4byte BattleScript_TourmalineRaidPlayerStats

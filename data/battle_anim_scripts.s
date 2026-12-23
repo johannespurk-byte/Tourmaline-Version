@@ -35120,6 +35120,39 @@ gBattleAnimGeneral_TourmalineRaidAura::
 	blendoff
 	end
 
+gBattleAnimMove_TmStormCall::
+	goto gBattleAnimGeneral_TmThunderstorm
+
+gBattleAnimMove_TmSkyLight::
+	goto gBattleAnimGeneral_TmAurora
+
+gBattleAnimMove_TmDarken::
+	goto gBattleAnimGeneral_TmEclipse
+
+gBattleAnimMove_TmToxicTerrain::
+	playsewithpan SE_M_TOXIC, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_ScaleMonAndRestore, 5, -7, -7, 11, ANIM_ATTACKER, 0
+	waitforvisualfinish
+	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB(12, 31, 6), 12, 5, 1
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 3, 0, 8, RGB(14, 4, 20)
+	delay 20
+	playsewithpan SE_M_BUBBLE3, SOUND_PAN_TARGET
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 3, 8, 0, RGB(14, 4, 20)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_TmMagmaTerrain::
+	playsewithpan SE_M_FLAME_WHEEL, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_ScaleMonAndRestore, 5, -7, -7, 11, ANIM_ATTACKER, 0
+	waitforvisualfinish
+	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB(31, 14, 2), 12, 5, 1
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 3, 0, 9, RGB(28, 8, 0)
+	delay 20
+	playsewithpan SE_M_FLAMETHROWER, SOUND_PAN_TARGET
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 3, 9, 0, RGB(28, 8, 0)
+	waitforvisualfinish
+	end
+
 gBattleAnimGeneral_TmThunderstorm::
 	playsewithpan SE_M_RAIN_DANCE, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, (F_PAL_BG | F_PAL_BATTLERS_2), 2, 0, 7, RGB(3, 3, 9)

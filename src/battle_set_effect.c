@@ -1451,6 +1451,15 @@ static void HandleSetEffectWeather(struct BattleCalcValues *cv, struct SetEffect
     case MOVE_EFFECT_SNOW:
         weather = BATTLE_WEATHER_SNOW;
         break;
+    case MOVE_EFFECT_TM_THUNDERSTORM: // Tourmaline
+        weather = BATTLE_WEATHER_TM_THUNDERSTORM;
+        break;
+    case MOVE_EFFECT_TM_AURORA:
+        weather = BATTLE_WEATHER_TM_AURORA;
+        break;
+    case MOVE_EFFECT_TM_ECLIPSE:
+        weather = BATTLE_WEATHER_TM_ECLIPSE;
+        break;
     default:
         break;
     }
@@ -1496,6 +1505,12 @@ static void HandleSetEffectTerrain(struct BattleCalcValues *cv, struct SetEffect
         break;
     case MOVE_EFFECT_PSYCHIC_TERRAIN:
         terrain = B_TERRAIN_PSYCHIC;
+        break;
+    case MOVE_EFFECT_TM_TOXIC_TERRAIN: // Tourmaline
+        terrain = B_TERRAIN_TOXIC;
+        break;
+    case MOVE_EFFECT_TM_MAGMA_TERRAIN:
+        terrain = B_TERRAIN_MAGMA;
         break;
     default:
         break;
@@ -4307,6 +4322,11 @@ static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct Se
     [MOVE_EFFECT_GRASSY_TERRAIN] = HandleSetEffectTerrain,
     [MOVE_EFFECT_ELECTRIC_TERRAIN] = HandleSetEffectTerrain,
     [MOVE_EFFECT_PSYCHIC_TERRAIN] = HandleSetEffectTerrain,
+    [MOVE_EFFECT_TM_TOXIC_TERRAIN] = HandleSetEffectTerrain,
+    [MOVE_EFFECT_TM_MAGMA_TERRAIN] = HandleSetEffectTerrain,
+    [MOVE_EFFECT_TM_THUNDERSTORM] = HandleSetEffectWeather,
+    [MOVE_EFFECT_TM_AURORA] = HandleSetEffectWeather,
+    [MOVE_EFFECT_TM_ECLIPSE] = HandleSetEffectWeather,
     [MOVE_EFFECT_VOLCALITH] = HandleSetEffectGmaxNonTypeDamage,
     [MOVE_EFFECT_VINE_LASH] = HandleSetEffectGmaxNonTypeDamage,
     [MOVE_EFFECT_WILDFIRE] = HandleSetEffectGmaxNonTypeDamage,
@@ -4428,6 +4448,11 @@ static inline bool32 IgnoreTargetingForMoveEffect(enum MoveEffect moveEffect) //
     case MOVE_EFFECT_ELECTRIC_TERRAIN:
     case MOVE_EFFECT_PSYCHIC_TERRAIN:
     case MOVE_EFFECT_DEFOG:
+    case MOVE_EFFECT_TM_TOXIC_TERRAIN:
+    case MOVE_EFFECT_TM_MAGMA_TERRAIN:
+    case MOVE_EFFECT_TM_THUNDERSTORM:
+    case MOVE_EFFECT_TM_AURORA:
+    case MOVE_EFFECT_TM_ECLIPSE:
     case MOVE_EFFECT_ION_DELUGE:
     case MOVE_EFFECT_HAZE:
     case MOVE_EFFECT_VINE_LASH:

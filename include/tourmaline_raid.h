@@ -62,6 +62,9 @@ enum RaidWeather
     RAID_WEATHER_HAIL,
     RAID_WEATHER_SNOW,
     RAID_WEATHER_FOG,
+    RAID_WEATHER_THUNDERSTORM, // Tourmaline weathers
+    RAID_WEATHER_AURORA,
+    RAID_WEATHER_ECLIPSE,
 };
 
 enum RaidTerrain
@@ -71,6 +74,16 @@ enum RaidTerrain
     RAID_TERRAIN_MISTY,
     RAID_TERRAIN_ELECTRIC,
     RAID_TERRAIN_PSYCHIC,
+    RAID_TERRAIN_TOXIC,     // Tourmaline terrains
+    RAID_TERRAIN_MAGMA,
+};
+
+enum RaidRoom
+{
+    RAID_ROOM_KEEP,         // leave the rooms as they are
+    RAID_ROOM_TRICK,        // Trick Room, lasts until the raid ends
+    RAID_ROOM_WONDER,       // Wonder Room
+    RAID_ROOM_MAGIC,        // Magic Room
 };
 
 struct RaidPhase
@@ -87,6 +100,7 @@ struct RaidPhase
                                 // 0 = no change, RAID_SHIELD_OFF = the barrier is gone
     u8 weather;                 // RAID_WEATHER_*: lasts until something else changes it
     u8 terrain;                 // RAID_TERRAIN_*: lasts until something else changes it
+    u8 room;                    // RAID_ROOM_*: Trick, Wonder or Magic Room for the rest of the raid
     u8 playerStatus;            // RAID_STATUS_*: given to the player's Pokémon
     s8 playerStats[NUM_BATTLE_STATS]; // stat stages to add to the player's Pokémon (e.g. -1)
     bool8 clearPlayerBoosts;    // TRUE: the raised stats of the player's Pokémon go back to normal
@@ -161,6 +175,7 @@ bool32 Tourmaline_RaidAbility(void);
 bool32 Tourmaline_RaidShield(void);
 bool32 Tourmaline_RaidWeather(void);
 bool32 Tourmaline_RaidTerrain(void);
+bool32 Tourmaline_RaidRoom(void);
 bool32 Tourmaline_RaidPlayerStatus(void);
 bool32 Tourmaline_RaidPlayerStats(void);
 void Tourmaline_RaidEnd(void);

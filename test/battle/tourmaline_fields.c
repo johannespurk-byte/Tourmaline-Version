@@ -22,7 +22,7 @@ SINGLE_BATTLE_TEST("Toxic Terrain hurts grounded Pokemon that are not Poison or 
 SINGLE_BATTLE_TEST("Toxic Terrain boosts Poison moves by 30%", s16 damage)
 {
     u32 ability;
-    PARAMETRIZE { ability = ABILITY_STENCH; }
+    PARAMETRIZE { ability = ABILITY_STICKY_HOLD; }
     PARAMETRIZE { ability = ABILITY_TOXIC_SURGE; }
     GIVEN {
         PLAYER(SPECIES_GRIMER) { Ability(ability); }
@@ -118,5 +118,61 @@ SINGLE_BATTLE_TEST("Forecast turns Castform into an Electric type in a thunderst
         TURN {}
     } THEN {
         EXPECT(gBattleMons[B_POSITION_PLAYER_LEFT].types[0] == TYPE_ELECTRIC);
+    }
+}
+
+SINGLE_BATTLE_TEST("Storm Call starts a thunderstorm")
+{
+    GIVEN {
+        PLAYER(SPECIES_PIKACHU);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_STORM_CALL); }
+    } THEN {
+        EXPECT(gBattleWeather & B_WEATHER_TM_THUNDERSTORM);
+    }
+}
+
+SINGLE_BATTLE_TEST("Acid Strike strikes first on Toxic Terrain")
+{
+    GIVEN {
+        PLAYER(SPECIES_GRIMER) { Ability(ABILITY_TOXIC_SURGE); Speed(1); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_ACID_STRIKE); MOVE(opponent, MOVE_CELEBRATE); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_ACID_STRIKE, player);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
+    }
+}
+
+SINGLE_BATTLE_TEST("Magma Wave is 50% stronger on Magma Terrain", s16 damage)
+{
+    u32 ability;
+    PARAMETRIZE { ability = ABILITY_FLASH_FIRE; }
+    PARAMETRIZE { ability = ABILITY_MAGMA_SURGE; }
+    GIVEN {
+        PLAYER(SPECIES_HEATRAN) { Ability(ability); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_MAGMA_WAVE); }
+    } SCENE {
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_MUL_EQ(results[0].damage, Q_4_12(1.95), results[1].damage);
+    }
+}
+
+SINGLE_BATTLE_TEST("Magic Room makes status moves always hit")
+{
+    PASSES_RANDOMLY(100, 100, RNG_ACCURACY);
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_MAGIC_ROOM); }
+        TURN { MOVE(player, MOVE_HYPNOSIS); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPNOSIS, player);
     }
 }

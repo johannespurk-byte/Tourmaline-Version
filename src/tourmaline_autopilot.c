@@ -3,6 +3,7 @@
 // It starts a new game, warps to a place, runs a scenario with simulated button presses and
 // writes what happens to the mGBA log, then ends the emulator with an exit code.
 #include "global.h"
+#include "battle_main.h"
 #ifdef TOURMALINE_AUTOPILOT
 #include "main.h"
 #include "battle.h"
@@ -151,7 +152,15 @@ void Autopilot_Frame(void)
         }
         break;
     case AP_RAID:
-        PressA();
+        if (gMain.inBattle && gMain.callback2 != BattleMainCB2 && (sFrame % 40) == 20)
+        {
+            gMain.newKeys |= DPAD_DOWN; // pick the next Pokémon in the party menu
+            gMain.newAndRepeatedKeys |= DPAD_DOWN;
+        }
+        else
+        {
+            PressA();
+        }
         if (gMain.inBattle)
             sSeenBattle = TRUE;
         if (sFrame % 120 == 0)
@@ -227,8 +236,15 @@ void Autopilot_NewGame(void)
     FlagSet(FLAG_BADGE08_GET);
 #if TOURMALINE_AUTOPILOT == 1 || TOURMALINE_AUTOPILOT == 2 || TOURMALINE_AUTOPILOT == 5
     ScriptGiveMon(SPECIES_MEWTWO, 60, ITEM_NONE);
-#elif TOURMALINE_AUTOPILOT == 4
+#elif TOURMALINE_AUTOPILOT == 4 || TOURMALINE_AUTOPILOT == 6 || TOURMALINE_AUTOPILOT == 7
     ScriptGiveMon(SPECIES_TREECKO, 5, ITEM_NONE);
+#if TOURMALINE_AUTOPILOT == 7
+    ScriptGiveMon(SPECIES_WURMPLE, 5, ITEM_NONE);
+#endif
+#if TOURMALINE_AUTOPILOT == 6
+    gSaveBlock2Ptr->optionsBattleSceneOff = TRUE; // battle animations off
+    gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;
+#endif
 #endif
 #if TOURMALINE_AUTOPILOT == 5
     SetWarpDestination(MAP_GROUP(MAP_OLDALE_TOWN), MAP_NUM(MAP_OLDALE_TOWN), WARP_ID_NONE, 6, 19);

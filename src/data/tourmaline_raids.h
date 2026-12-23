@@ -67,8 +67,10 @@
 //   .ability       Neue Fähigkeit, z. B. ABILITY_INTIMIDATE
 //   .shield        Barriere: so viel % weniger Schaden nimmt er ab jetzt (höchstens 90).
 //                  RAID_SHIELD_OFF nimmt die Barriere wieder weg.
-//   .weather       Wetter, das bleibt: RAID_WEATHER_RAIN, _SUN, _SANDSTORM, _HAIL, _SNOW, _FOG
-//   .terrain       Feld, das bleibt: RAID_TERRAIN_GRASSY, _MISTY, _ELECTRIC, _PSYCHIC
+//   .weather       Wetter, das bleibt: RAID_WEATHER_RAIN, _SUN, _SANDSTORM, _HAIL, _SNOW, _FOG,
+//                  _THUNDERSTORM (Gewitter), _AURORA (Polarlicht), _ECLIPSE (Finsternis)
+//   .terrain       Feld, das bleibt: RAID_TERRAIN_GRASSY, _MISTY, _ELECTRIC, _PSYCHIC, _TOXIC, _MAGMA
+//   .room          Raum bis zum Ende: RAID_ROOM_TRICK (Bizarroraum), _WONDER (Wunderraum), _MAGIC (Magieraum)
 //   .playerStatus  Das Pokémon des Spielers bekommt einen Status: RAID_STATUS_POISON, _TOXIC,
 //                  _BURN, _PARALYSIS, _SLEEP, _FREEZE, _FROSTBITE
 //                  (nicht, wenn es schon einen hat oder dagegen immun ist, z. B. Gift-Typ)
@@ -148,7 +150,7 @@ static const struct RaidBoss sRaids[RAID_COUNT] =
         .hasOpening = TRUE,
         .opening =
         {
-            .weather = RAID_WEATHER_FOG,
+            .weather = RAID_WEATHER_ECLIPSE,
             .shield = 30,
             .message = COMPOUND_STRING("A dark fog rises around\n{B_OPPONENT_MON1_NAME}!"),
             .messageDE = COMPOUND_STRING("Dunkler Nebel steigt um\n{B_OPPONENT_MON1_NAME} auf!"),
@@ -187,6 +189,7 @@ static const struct RaidBoss sRaids[RAID_COUNT] =
                 .boosts = { [STAT_ATK] = 2 },
                 .ability = ABILITY_TOUGH_CLAWS,
                 .terrain = RAID_TERRAIN_PSYCHIC,
+                .room = RAID_ROOM_WONDER,
                 .shield = 20,
                 .message = COMPOUND_STRING("{B_OPPONENT_MON1_NAME} is enraged!\nThis is its last stand!"),
                 .messageDE = COMPOUND_STRING("{B_OPPONENT_MON1_NAME} rast vor Wut!\nDas ist sein letztes Aufbäumen!"),
@@ -222,6 +225,7 @@ static const struct RaidBoss sRaids[RAID_COUNT] =
                 .cureStatus = TRUE,
                 .clearDrops = TRUE,
                 .weather = RAID_WEATHER_SUN,
+                .terrain = RAID_TERRAIN_MAGMA,
                 .message = COMPOUND_STRING("The ground shakes!\n{B_OPPONENT_MON1_NAME} reverts to its primal form!"),
                 .messageDE = COMPOUND_STRING("Die Erde bebt!\n{B_OPPONENT_MON1_NAME} kehrt zum Ursprung zurück!"),
             },
@@ -258,6 +262,7 @@ static const struct RaidBoss sRaids[RAID_COUNT] =
         {
             {
                 .hpThreshold = 50,
+                .weather = RAID_WEATHER_THUNDERSTORM,
                 .teraType = TYPE_FLYING,
                 .moves = { MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_BRAVE_BIRD },
                 .shield = 40,
@@ -298,6 +303,8 @@ static const struct RaidBoss sRaids[RAID_COUNT] =
                 .hpThreshold = 0,
                 .healPercent = 60,
                 .weather = RAID_WEATHER_SUN,
+                .terrain = RAID_TERRAIN_MAGMA,
+                .room = RAID_ROOM_MAGIC,
                 .boosts = { [STAT_SPATK] = 1 },
             },
         },

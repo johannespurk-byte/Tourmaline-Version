@@ -371,12 +371,12 @@ static const struct BattleInfoEffectData sBattleInfoEffects[INFO_COUNT] =
     [INFO_MAGIC_ROOM] =
     {
         COMPOUND_STRING("Magic Room"),
-        COMPOUND_STRING("Most held items do not work.")
+        COMPOUND_STRING("Most held items, berries included, do not work, and status moves always hit.")
     },
     [INFO_WONDER_ROOM] =
     {
         COMPOUND_STRING("Wonder Room"),
-        COMPOUND_STRING("Pokémon's Defense and Sp. Def stats are swapped.")
+        COMPOUND_STRING("Pokémon's Defense and Sp. Def stats are swapped, and added effects of moves are twice as likely.")
     },
     [INFO_CRITICAL_HIT_BOOST] =
     {
