@@ -65,9 +65,24 @@ TEMPLATES = [
     ("lysandre", "LYSANDRE", "people/lysandre.png", False, "calem"),
     ("archer", "ARCHER", "people/archer.png", False, "lucas"),
     ("galactic_b", "GALACTIC", "people/galactic_grunt_2.png", False, "lucas"),
+    # Tourmaline guest characters (nine 32x32 frames, made by dev_scripts/tourmaline/make_guest_gfx.py)
+    ("marnie", "MARY", "people/guests/marnie.png", True, "gloria"),
+    ("hop", "HOP", "people/guests/hop.png", False, "victor"),
+    ("lillie", "LILLY", "people/guests/lillie.png", True, "selene"),
+    ("shelly", "SHELLY", "people/guests/shelly.png", True, "may"),
+    ("diantha", "DIANTHA", "people/guests/diantha.png", True, "serena"),
+    ("leon", "DELION", "people/guests/leon.png", False, "victor"),
+    ("zinnia", "AMALIA", "people/guests/zinnia.png", True, "may"),
+    ("n", "N", "people/guests/n.png", False, "hilbert"),
+    ("xerosic", "XEROS", "people/guests/xerosic.png", False, "calem"),
+    ("plumeria", "FRAN", "people/guests/plumeria.png", True, "selene"),
+    ("lusamine", "SAMANTHA", "people/guests/lusamine.png", True, "selene"),
+    ("gladion", "GLADIO", "people/guests/gladion.png", False, "elio"),
+    ("faba", "FABIAN", "people/guests/faba.png", False, "elio"),
 ]
 # sheets with nine 32x32 frames (the other sheets have 16x32 frames)
-WIDE_SHEETS = {"piers", "yell_m", "guzma", "skull", "lysandre", "galactic_b"}
+WIDE_SHEETS = {"piers", "yell_m", "guzma", "skull", "lysandre", "galactic_b",
+               "marnie", "hop", "lillie", "shelly", "diantha", "leon", "zinnia", "n", "xerosic", "plumeria", "lusamine", "gladion", "faba"}
 # trainer pics: (front pic id, front palette symbol, back pic id, back palette symbol); villains borrow a hero back pic
 PICS_FOR = {
     "brendan": ("BRENDAN", "Brendan", "BRENDAN", "Brendan"), "may": ("MAY", "May", "MAY", "May"),
@@ -99,6 +114,20 @@ PICS_FOR = {
     "lysandre": ("LYSANDRE", "Lysandre", "STEVEN", "Steven"),
     "archer": ("ARCHER", "Archer", "STEVEN", "Steven"),
     "galactic_b": ("GALACTIC_GRUNT_M", "GalacticGruntM", "STEVEN", "Steven"),
+    # guests: their own battle picture; the back pic of a hero of their region (men without a hat: Steven)
+    "marnie": ("MARNIE", "Marnie", "GLORIA", "Gloria"),
+    "hop": ("HOP", "Hop", "VICTOR", "Victor"),
+    "lillie": ("LILLIE", "Lillie", "SELENE", "Selene"),
+    "shelly": ("SHELLY", "Shelly", "MAY", "May"),
+    "diantha": ("DIANTHA", "Diantha", "SERENA", "Serena"),
+    "leon": ("LEON", "Leon", "VICTOR", "Victor"),
+    "zinnia": ("ZINNIA", "Zinnia", "MAY", "May"),
+    "n": ("N", "N", "HILBERT", "Hilbert"),
+    "xerosic": ("XEROSIC", "Xerosic", "STEVEN", "Steven"),
+    "plumeria": ("PLUMERIA", "Plumeria", "SELENE", "Selene"),
+    "lusamine": ("LUSAMINE", "Lusamine", "SELENE", "Selene"),
+    "gladion": ("GLADION", "Gladion", "STEVEN", "Steven"),
+    "faba": ("FABA", "Faba", "STEVEN", "Steven"),
 }
 # pic palette roles: 0 keep, 1 skin, 2 hair, 3 hat, 4 top, 5 bottom (stored as role << 2 | shade)
 PIC_ROLES = {"skin": 1, "hair": 2, "hat": 3, "top": 4, "bottom": 5}
@@ -399,6 +428,8 @@ def build_npc(name, head, outfit, colors, std_frames):
 
 def silver_front_pic():
     """64x64 battle front pic from the 64x96 speech pic (8bpp, colours 96-111): crop to the top 64 rows of the body"""
+    if not os.path.exists("graphics/oak_speech/silver/pic.png"):  # Tourmaline has no Silver speech pic
+        return
     im = Image.open("graphics/oak_speech/silver/pic.png")
     pal = read_jasc("graphics/oak_speech/silver/pal.pal")
     src = im.load()

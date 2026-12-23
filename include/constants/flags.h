@@ -1341,7 +1341,14 @@
 // See constants/opponents.h. The values there + FLAG_TRAINER_FLAG_START are the flag IDs
 
 #define TRAINER_FLAGS_START                                         0x500
-#define TRAINER_FLAGS_END                                           (TRAINER_FLAGS_START + MAX_TRAINERS_COUNT - 1) // 0x85F
+#define TRAINER_FLAGS_END                                           (TRAINER_FLAGS_START + TRAINER_GUESTS_START - 1) // 0x85F
+// Tourmaline: the guest trainers (constants/opponents.h) have no room here; their flags are the unused 0x020-0x04F.
+// Use TRAINER_FLAG_ID(trainer) for the flag of any trainer.
+#define FLAG_GUEST_TRAINERS_START                                   0x20
+#define FLAG_GUEST_TRAINERS_END                                     0x4F
+#define TRAINER_FLAG_ID(trainer) ((trainer) >= TRAINER_GUESTS_START && (trainer) < TRAINERS_COUNT_EMERALD \
+                                  ? FLAG_GUEST_TRAINERS_START + (trainer) - TRAINER_GUESTS_START \
+                                  : TRAINER_FLAGS_START + (trainer))
 
 // System Flags
 

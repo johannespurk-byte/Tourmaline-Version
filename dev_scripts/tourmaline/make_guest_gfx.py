@@ -341,3 +341,24 @@ for name, frac in (('dulse', 0.62), ('zossie', 0.62), ('soliera', 0.55), ('phyco
     art = art.crop(art.getbbox())
     k = min(64 / art.width, 64 / art.height)
     save(front(scale(art, (round(art.width * k), round(art.height * k)))), PIC_OUT + name + '.png')
+
+# ------------------------------------------------------------ battle pictures for guests that only have an overworld sprite:
+# the front-facing standing frame at twice its size, so they keep the pixel look of their sprite
+def ow_front(name):
+    sheet_img = Image.open(OW_OUT + name + '.png')
+    pal = sheet_img.getpalette()
+    frame = sheet_img.crop((0, 0, 32, 32))
+    rgba = Image.new('RGBA', frame.size, (0, 0, 0, 0))
+    fp, rp = frame.load(), rgba.load()
+    for x in range(32):
+        for y in range(32):
+            v = fp[x, y]
+            if v:
+                rp[x, y] = tuple(pal[3 * v:3 * v + 3]) + (255,)
+    rgba = rgba.crop(rgba.getbbox())
+    k = max(1, min(64 // rgba.width, 64 // rgba.height))
+    save(front(rgba.resize((rgba.width * k, rgba.height * k), Image.NEAREST)), PIC_OUT + name + '.png')
+
+
+for name in ('hop', 'lillie', 'diantha', 'leon', 'plumeria', 'lusamine', 'faba'):
+    ow_front(name)

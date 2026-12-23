@@ -8,7 +8,7 @@
 
 // Tourmaline: the level caps. The first milestone not yet reached gives the cap: its
 // strongest Pokémon's level. A milestone is a badge or a beaten trainer (TRAINER_FLAG).
-#define TRAINER_FLAG(trainer) (TRAINER_FLAGS_START + (trainer))
+#define TRAINER_FLAG(trainer) TRAINER_FLAG_ID(trainer)
 static const u32 sLevelCapFlagMap[][2] =
 {
     {FLAG_BADGE01_GET,                        15}, // Roxanne

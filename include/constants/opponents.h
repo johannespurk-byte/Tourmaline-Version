@@ -869,13 +869,38 @@
 #define TRAINER_ETERNITY_GRUNT_2                861
 #define TRAINER_ETERNITY_ADMIN_NYX              862
 #define TRAINER_ETERNITY_LEADER_AEON            863
+// Tourmaline: guest characters (their defeated flags are FLAG_GUEST_TRAINERS_START + n, see constants/flags.h)
+#define TRAINER_GUESTS_START                    864
+#define TRAINER_GUEST_MARNIE                    864
+#define TRAINER_GUEST_HOP                       865
+#define TRAINER_GUEST_LILLIE                    866
+#define TRAINER_GUEST_SHELLY                    867
+#define TRAINER_GUEST_DIANTHA                   868
+#define TRAINER_GUEST_LEON                      869
+#define TRAINER_GUEST_ZINNIA                    870
+#define TRAINER_GUEST_N                         871
+#define TRAINER_GUEST_XEROSIC                   872
+#define TRAINER_GUEST_BRYONY                    873
+#define TRAINER_GUEST_CELOSIA                   874
+#define TRAINER_GUEST_ALIANA                    875
+#define TRAINER_GUEST_MABLE                     876
+#define TRAINER_GUEST_PLUMERIA                  877
+#define TRAINER_GUEST_LUSAMINE                  878
+#define TRAINER_GUEST_GLADION                   879
+#define TRAINER_GUEST_FABA                      880
+#define TRAINER_GUEST_ALDER                     881
+#define TRAINER_GUEST_MUSTARD                   882
+#define TRAINER_GUEST_DULSE                     883
+#define TRAINER_GUEST_ZOSSIE                    884
+#define TRAINER_GUEST_SOLIERA                   885
+#define TRAINER_GUEST_PHYCO                     886
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     864
-#define MAX_TRAINERS_COUNT_EMERALD 864
+#define TRAINERS_COUNT_EMERALD     887
+#define MAX_TRAINERS_COUNT_EMERALD 887
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG

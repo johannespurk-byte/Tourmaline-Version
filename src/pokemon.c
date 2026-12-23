@@ -5163,6 +5163,16 @@ static u16 Tourmaline_GetTrainerBattleMusic(u16 trainerId)
     case TRAINER_PIC_YELL_GRUNT_M:
     case TRAINER_PIC_YELL_GRUNT_F:
         return MUS_TM_VS_MARNIE;
+    case TRAINER_PIC_XEROSIC:
+    case TRAINER_PIC_BRYONY:
+    case TRAINER_PIC_CELOSIA:
+    case TRAINER_PIC_ALIANA:
+    case TRAINER_PIC_MABLE:
+        return MUS_TM_VS_FLARE;
+    case TRAINER_PIC_PLUMERIA:
+        return MUS_TM_VS_SKULL_BOSS;
+    case TRAINER_PIC_LUSAMINE:
+        return MUS_TM_VS_AETHER_BOSS;
     default:
         break;
     }
