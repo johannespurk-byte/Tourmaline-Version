@@ -295,3 +295,40 @@ for d, r in {'up': 0, 'down': 1, 'left': 2}.items():
         cell = cell.crop(cell.getbbox())
         frames[(d, n)] = (cell, cell.height - 1)
 save(sheet(frames, feet=31), OW_OUT + 'lusamine.png')
+
+# ------------------------------------------------------------ Gladion (sheet drawn at 2x on transparent; per row walk x3 then run x3)
+src = Image.open(SRC + 'gladion.png').convert('RGBA')
+
+
+def halve_best(img):
+    """Halve 2x pixel art, picking the pixel grid offset that fits best."""
+    px = img.load()
+
+    def misfit(ox, oy):
+        return sum(len({px[x, y], px[x + 1, y], px[x, y + 1], px[x + 1, y + 1]}) > 1
+                   for x in range(ox, img.width - 1, 2) for y in range(oy, img.height - 1, 2))
+    ox, oy = min(((a, b) for a in (0, 1) for b in (0, 1)), key=lambda o: misfit(*o))
+    out = halve(img, ox, oy)
+    return out.crop(out.getbbox())
+
+
+g_front = halve_best(src.crop((259, 274, 312, 391)))
+save(front(g_front), PIC_OUT + 'gladion.png')
+BOXES = {'down': [(0, 18, 31, 61), (33, 18, 64, 61), (66, 18, 97, 61)],
+         'up': [(2, 83, 29, 126), (35, 83, 62, 126), (68, 83, 95, 126)],
+         'left': [(0, 148, 29, 191), (33, 150, 62, 191), (66, 152, 97, 191)]}
+frames = {}
+for d, boxes in BOXES.items():
+    for n, (x0, y0, x1, y1) in enumerate(boxes):
+        cell = halve_best(src.crop((x0, y0 - 2, x1 + 1, y1 + 3)))
+        frames[(d, n)] = (cell, cell.height - 1)
+save(sheet(frames, feet=30), OW_OUT + 'gladion.png')
+
+# ------------------------------------------------------------ Faba (RPG Maker, 64x64 cells drawn at 2x, rows down/left/right/up)
+src = Image.open(SRC + 'faba.png').convert('RGBA')
+frames = {}
+for d, r in {'down': 0, 'left': 1, 'up': 3}.items():
+    for n, c in ((0, 0), (1, 1), (2, 3)):
+        cell = halve_best(src.crop((64 * c, 64 * r, 64 * c + 64, 64 * r + 64)))
+        frames[(d, n)] = (cell, cell.height - 1)
+save(sheet(frames, feet=30), OW_OUT + 'faba.png')

@@ -535,6 +535,8 @@ enum
     OBJ_EVENT_GFX_XEROSIC,
     OBJ_EVENT_GFX_PLUMERIA,
     OBJ_EVENT_GFX_LUSAMINE,
+    OBJ_EVENT_GFX_GLADION,
+    OBJ_EVENT_GFX_FABA,
 
     NUM_OBJ_EVENT_GFX,
 };
@@ -778,6 +780,8 @@ enum
 #define OBJ_EVENT_PAL_TAG_XEROSIC              0x122E
 #define OBJ_EVENT_PAL_TAG_PLUMERIA             0x122F
 #define OBJ_EVENT_PAL_TAG_LUSAMINE             0x1230
+#define OBJ_EVENT_PAL_TAG_GLADION              0x1231
+#define OBJ_EVENT_PAL_TAG_FABA                 0x1232
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 

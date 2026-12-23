@@ -507,6 +507,8 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_N;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Xerosic;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Plumeria;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lusamine;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Gladion;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Faba;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_YellGrunt;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Guzma;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lysandre;
@@ -1015,6 +1017,8 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_XEROSIC] = &gObjectEventGraphicsInfo_Xerosic,
     [OBJ_EVENT_GFX_PLUMERIA] = &gObjectEventGraphicsInfo_Plumeria,
     [OBJ_EVENT_GFX_LUSAMINE] = &gObjectEventGraphicsInfo_Lusamine,
+    [OBJ_EVENT_GFX_GLADION] = &gObjectEventGraphicsInfo_Gladion,
+    [OBJ_EVENT_GFX_FABA] = &gObjectEventGraphicsInfo_Faba,
     [OBJ_EVENT_GFX_MAGMA_GRUNT_ORAS] = &gObjectEventGraphicsInfo_MagmaGruntOras,
     [OBJ_EVENT_GFX_PLAYER_CUSTOM_NORMAL]     = &gPlayerCustomGraphicsInfo[0],
     [OBJ_EVENT_GFX_PLAYER_CUSTOM_BIKE]       = &gPlayerCustomGraphicsInfo[1],
