@@ -7011,6 +7011,16 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
         "Typ passend zur Disc."),
     [ABILITY_ELECTRIC_SURGE] = COMPOUND_STRING(
         "Erzeugt ein Elektrofeld."),
+    [ABILITY_TOXIC_SURGE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Erzeugt bei Kampfantritt ein Giftfeld."),
+    [ABILITY_MAGMA_SURGE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Erzeugt bei Kampfantritt ein Glutfeld."),
+    [ABILITY_STORM_BRINGER] = COMPOUND_STRING(
+        "{FONT_NARROWER}Ruft bei Kampfantritt ein Gewitter herbei."),
+    [ABILITY_AURORA_GLOW] = COMPOUND_STRING(
+        "{FONT_NARROWER}Lässt bei Kampfantritt ein Polarlicht erstrahlen."),
+    [ABILITY_ECLIPSE_CALL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Ruft bei Kampfantritt eine Finsternis herbei."),
     [ABILITY_PSYCHIC_SURGE] = COMPOUND_STRING(
         "Erzeugt ein Psychofeld."),
     [ABILITY_MISTY_SURGE] = COMPOUND_STRING(

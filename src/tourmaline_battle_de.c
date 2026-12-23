@@ -704,6 +704,23 @@ static const u8 *const sBattleStringsDe[STRINGID_COUNT] =
     [STRINGID_ZMOVEUNLEASHED] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} entfesselt seine Z-Attacke mit voller Kraft!"),
     [STRINGID_ZMOVEZBOOSTCRIT] = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} erhöht seine Volltrefferquote mit Z-Kraft!"),
     [STRINGID_ZPOWERSURROUNDS] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} umgibt sich mit Z-Kraft!"),
+    [STRINGID_TM_TOXICTERRAIN_SET] = COMPOUND_STRING("Giftige Säure breitet sich auf dem Kampffeld aus!"),
+    [STRINGID_TM_TOXICTERRAIN_END] = COMPOUND_STRING("Die giftige Säure ist versickert."),
+    [STRINGID_TM_TOXICTERRAIN_HURT] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} wird von der Säure verätzt!"),
+    [STRINGID_TM_MAGMATERRAIN_SET] = COMPOUND_STRING("Glühendes Magma bedeckt das Kampffeld!"),
+    [STRINGID_TM_MAGMATERRAIN_END] = COMPOUND_STRING("Das Magma ist erkaltet."),
+    [STRINGID_TM_MAGMATERRAIN_HEAL] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} tankt Kraft aus dem Magma!"),
+    [STRINGID_TM_STORM_START] = COMPOUND_STRING("Ein heftiges Gewitter zieht auf!"),
+    [STRINGID_TM_STORM_TURN] = COMPOUND_STRING("Das Gewitter tobt."),
+    [STRINGID_TM_STORM_END] = COMPOUND_STRING("Das Gewitter ist abgezogen."),
+    [STRINGID_TM_STORM_HURT] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} wird von einem Blitz getroffen!"),
+    [STRINGID_TM_AURORA_START] = COMPOUND_STRING("Ein Polarlicht erstrahlt am Himmel!"),
+    [STRINGID_TM_AURORA_TURN] = COMPOUND_STRING("Das Polarlicht leuchtet sanft."),
+    [STRINGID_TM_AURORA_END] = COMPOUND_STRING("Das Polarlicht ist verblasst."),
+    [STRINGID_TM_AURORA_HEAL] = COMPOUND_STRING("Das Polarlicht heilt {B_ATK_NAME_WITH_PREFIX2}!"),
+    [STRINGID_TM_ECLIPSE_START] = COMPOUND_STRING("Eine Finsternis verschluckt die Sonne!"),
+    [STRINGID_TM_ECLIPSE_TURN] = COMPOUND_STRING("Die Finsternis hält an."),
+    [STRINGID_TM_ECLIPSE_END] = COMPOUND_STRING("Die Finsternis ist vorüber."),
 };
 
 const u8 *Tourmaline_BattleString(u32 id)

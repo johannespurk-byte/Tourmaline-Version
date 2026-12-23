@@ -1809,6 +1809,41 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 8,
     },
 
+    [ABILITY_TOXIC_SURGE] =
+    {
+        .name = _("Toxic Surge"),
+        .description = COMPOUND_STRING("Makes the field toxic."),
+        .aiRating = 8,
+    },
+
+    [ABILITY_MAGMA_SURGE] =
+    {
+        .name = _("Magma Surge"),
+        .description = COMPOUND_STRING("Covers the field in magma."),
+        .aiRating = 8,
+    },
+
+    [ABILITY_STORM_BRINGER] =
+    {
+        .name = _("Storm Bringer"),
+        .description = COMPOUND_STRING("Summons a thunderstorm."),
+        .aiRating = 8,
+    },
+
+    [ABILITY_AURORA_GLOW] =
+    {
+        .name = _("Aurora Glow"),
+        .description = COMPOUND_STRING("Summons an aurora."),
+        .aiRating = 8,
+    },
+
+    [ABILITY_ECLIPSE_CALL] =
+    {
+        .name = _("Eclipse Call"),
+        .description = COMPOUND_STRING("Summons an eclipse."),
+        .aiRating = 8,
+    },
+
     [ABILITY_MISTY_SURGE] =
     {
         .name = _("Misty Surge"),

@@ -4429,6 +4429,10 @@ u32 GetBattlerTotalSpeedStat(enum BattlerId battler, enum Ability ability, enum 
     else if (ability == ABILITY_SLUSH_RUSH  && weather & B_WEATHER_ICY_ANY)
         speed *= 2;
 
+    // Tourmaline: Electric types are faster in a thunderstorm
+    if (weather & B_WEATHER_TM_THUNDERSTORM && IS_BATTLER_OF_TYPE(battler, TYPE_ELECTRIC))
+        speed = (speed * 150) / 100;
+
     // other abilities
     if (ability == ABILITY_QUICK_FEET && gBattleMons[battler].status1 & STATUS1_ANY)
         speed = (speed * 150) / 100;
@@ -5612,6 +5616,12 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
                 return TYPE_ROCK;
             else if (weather & B_WEATHER_ICY_ANY)
                 return TYPE_ICE;
+            else if (weather & B_WEATHER_TM_THUNDERSTORM)
+                return TYPE_ELECTRIC;
+            else if (weather & B_WEATHER_TM_AURORA)
+                return TYPE_FAIRY;
+            else if (weather & B_WEATHER_TM_ECLIPSE)
+                return TYPE_GHOST;
             else
                 return moveType;
         }

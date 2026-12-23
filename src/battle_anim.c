@@ -270,6 +270,9 @@ static const u8* const sBattleAnims_General[NUM_B_ANIMS_GENERAL] =
     [B_ANIM_TM_RAID_PHASE]          = gBattleAnimGeneral_TourmalineRaidPhase,
     [B_ANIM_TM_RAID_SHIELD]         = gBattleAnimGeneral_TourmalineRaidShield,
     [B_ANIM_TM_RAID_AURA]           = gBattleAnimGeneral_TourmalineRaidAura,
+    [B_ANIM_TM_THUNDERSTORM]        = gBattleAnimGeneral_TmThunderstorm,
+    [B_ANIM_TM_AURORA]              = gBattleAnimGeneral_TmAurora,
+    [B_ANIM_TM_ECLIPSE]             = gBattleAnimGeneral_TmEclipse,
 };
 
 static const u8* const sBattleAnims_Special[NUM_B_ANIMS_SPECIAL] =

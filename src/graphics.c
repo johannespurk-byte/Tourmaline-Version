@@ -1564,6 +1564,14 @@ const u16 gBattleAnimBgPalette_MistyTerrain[] = INCGFX_U16("graphics/battle_anim
 const u32 gBattleAnimBgTilemap_MistyTerrain[] = INCGFX_U32("graphics/battle_anims/backgrounds/misty_terrain.bin", ".smolTM");
 #endif
 
+// Tourmaline terrains
+const u32 gBattleAnimBgImage_ToxicTerrain[] = INCGFX_U32("graphics/battle_anims/backgrounds/toxic_terrain.png", ".4bpp.smol");
+const u16 gBattleAnimBgPalette_ToxicTerrain[] = INCGFX_U16("graphics/battle_anims/backgrounds/toxic_terrain.pal", ".gbapal");
+const u32 gBattleAnimBgTilemap_ToxicTerrain[] = INCGFX_U32("graphics/battle_anims/backgrounds/toxic_terrain.bin", ".smolTM");
+const u32 gBattleAnimBgImage_MagmaTerrain[] = INCGFX_U32("graphics/battle_anims/backgrounds/magma_terrain.png", ".4bpp.smol");
+const u16 gBattleAnimBgPalette_MagmaTerrain[] = INCGFX_U16("graphics/battle_anims/backgrounds/magma_terrain.pal", ".gbapal");
+const u32 gBattleAnimBgTilemap_MagmaTerrain[] = INCGFX_U32("graphics/battle_anims/backgrounds/magma_terrain.bin", ".smolTM");
+
 const u32 gBattleAnimBgImage_Nightmare[] = INCGFX_U32("graphics/battle_anims/backgrounds/nightmare.png", ".4bpp.smol");
 const u16 gBattleAnimBgPalette_Nightmare[] = INCGFX_U16("graphics/battle_anims/backgrounds/nightmare.pal", ".gbapal");
 const u32 gBattleAnimBgTilemap_Nightmare[] = INCGFX_U32("graphics/battle_anims/backgrounds/nightmare.bin", ".smolTM");

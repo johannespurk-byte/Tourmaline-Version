@@ -673,6 +673,31 @@ static const struct BattleInfoEffectData sBattleInfoEffects[INFO_COUNT] =
         COMPOUND_STRING("Psychic Terrain"),
         COMPOUND_STRING("Pokémon on the ground have the power of their Psychic-type moves boosted by 30% and they are immune to priority moves.")
     },
+    [INFO_TOXIC_TERRAIN] =
+    {
+        COMPOUND_STRING("Toxic Terrain"),
+        COMPOUND_STRING("Grounded Pokémon that are not Poison or Steel types lose 1/12 of their HP each turn. Poison-type moves get 30% stronger.")
+    },
+    [INFO_MAGMA_TERRAIN] =
+    {
+        COMPOUND_STRING("Magma Terrain"),
+        COMPOUND_STRING("Fire-type moves get 30% stronger and Water-type moves are halved. Grounded Fire types heal each turn and nobody can be frozen.")
+    },
+    [INFO_TM_THUNDERSTORM] =
+    {
+        COMPOUND_STRING("Thunderstorm"),
+        COMPOUND_STRING("Electric-type moves get 30% stronger and Electric types are faster. Pokémon that are not Electric, Ground or Steel types lose 1/16 of their HP each turn.")
+    },
+    [INFO_TM_AURORA] =
+    {
+        COMPOUND_STRING("Aurora"),
+        COMPOUND_STRING("Fairy- and Psychic-type moves get 30% stronger. Every Pokémon heals 1/16 of its HP each turn and Fairy types get a higher Sp. Def.")
+    },
+    [INFO_TM_ECLIPSE] =
+    {
+        COMPOUND_STRING("Eclipse"),
+        COMPOUND_STRING("Ghost- and Dark-type moves get 30% stronger, Ghost and Dark types get a higher Defense, and other moves are less accurate.")
+    },
     [INFO_THROAT_CHOP] =
     {
         COMPOUND_STRING("Throat Chopped"),
@@ -2454,6 +2479,9 @@ static enum BattleInfoLabels GetStatusEffectFromWeather(void)
     case BATTLE_WEATHER_SNOW:          return INFO_SNOW;
     case BATTLE_WEATHER_FOG:           return INFO_FOG;
     case BATTLE_WEATHER_STRONG_WINDS:  return INFO_STRONG_WINDS;
+    case BATTLE_WEATHER_TM_THUNDERSTORM: return INFO_TM_THUNDERSTORM;
+    case BATTLE_WEATHER_TM_AURORA:     return INFO_TM_AURORA;
+    case BATTLE_WEATHER_TM_ECLIPSE:    return INFO_TM_ECLIPSE;
     case BATTLE_WEATHER_COUNT:         return INFO_NONE;
     }
 
@@ -2468,6 +2496,8 @@ static enum BattleInfoLabels GetStatusEffectFromTerrain(void)
     case B_TERRAIN_GRASSY:   return INFO_GRASSY_TERRAIN;
     case B_TERRAIN_MISTY:    return INFO_MISTY_TERRAIN;
     case B_TERRAIN_PSYCHIC:  return INFO_PSYCHIC_TERRAIN;
+    case B_TERRAIN_TOXIC:    return INFO_TOXIC_TERRAIN;
+    case B_TERRAIN_MAGMA:    return INFO_MAGMA_TERRAIN;
     case B_TERRAIN_NONE:     return INFO_NONE;
     case B_TERRAIN_COUNT:    return INFO_NONE;
     }

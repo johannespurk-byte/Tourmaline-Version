@@ -183,6 +183,35 @@ static bool32 HandleEndTurnWeatherDamage(struct BattleCalcValues *cv, enum Battl
             }
         }
         break;
+    case BATTLE_WEATHER_TM_THUNDERSTORM: // Tourmaline
+        if (!IS_BATTLER_ANY_TYPE(battler, TYPE_ELECTRIC, TYPE_GROUND, TYPE_STEEL)
+         && ability != ABILITY_OVERCOAT
+         && ability != ABILITY_LIGHTNING_ROD
+         && ability != ABILITY_VOLT_ABSORB
+         && ability != ABILITY_MOTOR_DRIVE
+         && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERGROUND
+         && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERWATER
+         && cv->holdEffects[battler] != HOLD_EFFECT_SAFETY_GOGGLES
+         && !IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
+        {
+            SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_TM_STORM;
+            BattleScriptCall(BattleScript_DamagingWeather);
+            effect = TRUE;
+        }
+        break;
+    case BATTLE_WEATHER_TM_AURORA: // Tourmaline
+        if (!IsBattlerAtMaxHp(battler)
+         && !gBattleMons[battler].volatiles.healBlockTimer
+         && !IsSemiInvulnerable(battler, CHECK_ALL))
+        {
+            SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
+            BattleScriptCall(BattleScript_TmAuroraHeals);
+            effect = TRUE;
+        }
+        break;
+    case BATTLE_WEATHER_TM_ECLIPSE:
+        break;
     case BATTLE_WEATHER_NONE:
     case BATTLE_WEATHER_COUNT:
         break;
@@ -414,6 +443,27 @@ static bool32 HandleEndTurnFirstEventBlock(struct BattleCalcValues *cv, enum Bat
         {
             SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
             BattleScriptCall(BattleScript_GrassyTerrainHeals);
+            effect = TRUE;
+        }
+        else if (gFieldTimers.terrain == B_TERRAIN_TOXIC // Tourmaline
+         && !IS_BATTLER_ANY_TYPE(battler, TYPE_POISON, TYPE_STEEL)
+         && !IsSemiInvulnerable(battler, CHECK_ALL)
+         && IsBattlerGrounded(battler, cv->abilities[battler], cv->holdEffects[battler])
+         && !IsAbilityAndRecord(battler, cv->abilities[battler], ABILITY_MAGIC_GUARD))
+        {
+            SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 12);
+            BattleScriptCall(BattleScript_TmToxicTerrainHurts);
+            effect = TRUE;
+        }
+        else if (gFieldTimers.terrain == B_TERRAIN_MAGMA // Tourmaline
+         && IS_BATTLER_OF_TYPE(battler, TYPE_FIRE)
+         && !IsBattlerAtMaxHp(battler)
+         && !gBattleMons[battler].volatiles.healBlockTimer
+         && !IsSemiInvulnerable(battler, CHECK_ALL)
+         && IsBattlerGrounded(battler, cv->abilities[battler], cv->holdEffects[battler]))
+        {
+            SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
+            BattleScriptCall(BattleScript_TmMagmaTerrainHeals);
             effect = TRUE;
         }
         gBattleStruct->eventState.endTurnBlock++;

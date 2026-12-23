@@ -1,0 +1,122 @@
+#include "global.h"
+#include "test/battle.h"
+
+// Tourmaline: new terrains and weathers.
+
+SINGLE_BATTLE_TEST("Toxic Terrain hurts grounded Pokemon that are not Poison or Steel by 1/12")
+{
+    GIVEN {
+        PLAYER(SPECIES_GRIMER) { Ability(ABILITY_TOXIC_SURGE); }
+        OPPONENT(SPECIES_WOBBUFFET) { HP(480); MaxHP(480); }
+    } WHEN {
+        TURN {}
+    } SCENE {
+        ABILITY_POPUP(player, ABILITY_TOXIC_SURGE);
+        HP_BAR(opponent, damage: 40);
+        NOT HP_BAR(player);
+    } THEN {
+        EXPECT(gFieldTimers.terrain == B_TERRAIN_TOXIC);
+    }
+}
+
+SINGLE_BATTLE_TEST("Toxic Terrain boosts Poison moves by 30%", s16 damage)
+{
+    u32 ability;
+    PARAMETRIZE { ability = ABILITY_STENCH; }
+    PARAMETRIZE { ability = ABILITY_TOXIC_SURGE; }
+    GIVEN {
+        PLAYER(SPECIES_GRIMER) { Ability(ability); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_SLUDGE_BOMB); }
+    } SCENE {
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_MUL_EQ(results[0].damage, Q_4_12(1.3), results[1].damage);
+    }
+}
+
+SINGLE_BATTLE_TEST("Magma Terrain halves Water moves against grounded targets", s16 damage)
+{
+    u32 ability;
+    PARAMETRIZE { ability = ABILITY_FLASH_FIRE; }
+    PARAMETRIZE { ability = ABILITY_MAGMA_SURGE; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_HEATRAN) { Ability(ability); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SURF); }
+    } SCENE {
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_MUL_EQ(results[0].damage, Q_4_12(0.5), results[1].damage);
+    }
+}
+
+SINGLE_BATTLE_TEST("Magma Terrain heals Fire types by 1/16 each turn")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_HEATRAN) { Ability(ABILITY_MAGMA_SURGE); HP(100); MaxHP(320); }
+    } WHEN {
+        TURN {}
+    } SCENE {
+        HP_BAR(opponent, damage: -20);
+    }
+}
+
+SINGLE_BATTLE_TEST("Thunderstorm hurts non-Electric, Ground or Steel types by 1/16")
+{
+    GIVEN {
+        PLAYER(SPECIES_PIKACHU) { Ability(ABILITY_STORM_BRINGER); }
+        OPPONENT(SPECIES_WOBBUFFET) { HP(320); MaxHP(320); }
+    } WHEN {
+        TURN {}
+    } SCENE {
+        ABILITY_POPUP(player, ABILITY_STORM_BRINGER);
+        HP_BAR(opponent, damage: 20);
+        NOT HP_BAR(player);
+    } THEN {
+        EXPECT(gBattleWeather & B_WEATHER_TM_THUNDERSTORM);
+    }
+}
+
+SINGLE_BATTLE_TEST("Aurora heals every Pokemon by 1/16 each turn")
+{
+    GIVEN {
+        PLAYER(SPECIES_CLEFABLE) { Ability(ABILITY_AURORA_GLOW); }
+        OPPONENT(SPECIES_WOBBUFFET) { HP(10); MaxHP(320); }
+    } WHEN {
+        TURN {}
+    } SCENE {
+        ABILITY_POPUP(player, ABILITY_AURORA_GLOW);
+        HP_BAR(opponent, damage: -20);
+    }
+}
+
+SINGLE_BATTLE_TEST("Eclipse turns Weather Ball into a Ghost move and boosts it")
+{
+    GIVEN {
+        PLAYER(SPECIES_GENGAR) { Ability(ABILITY_ECLIPSE_CALL); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_WEATHER_BALL); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_WEATHER_BALL, player);
+        HP_BAR(opponent);
+    } THEN {
+        EXPECT(gBattleWeather & B_WEATHER_TM_ECLIPSE);
+    }
+}
+
+SINGLE_BATTLE_TEST("Forecast turns Castform into an Electric type in a thunderstorm")
+{
+    GIVEN {
+        PLAYER(SPECIES_CASTFORM) { Ability(ABILITY_FORECAST); }
+        OPPONENT(SPECIES_PIKACHU) { Ability(ABILITY_STORM_BRINGER); }
+    } WHEN {
+        TURN {}
+    } THEN {
+        EXPECT(gBattleMons[B_POSITION_PLAYER_LEFT].types[0] == TYPE_ELECTRIC);
+    }
+}

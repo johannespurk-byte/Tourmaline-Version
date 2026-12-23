@@ -541,7 +541,9 @@ enum AnimBattler
 #define BG_RAINBOW_PLAYER 81
 #define BG_RAINBOW_OPPONENT 82
 #define BG_SWAMP 83
-#define BG_COUNT 84
+#define BG_TOXIC_TERRAIN 84 // Tourmaline
+#define BG_MAGMA_TERRAIN 85 // Tourmaline
+#define BG_COUNT 86
 
 // table ids for general animations (sBattleAnims_General)
 #define B_ANIM_STATS_CHANGE             0
@@ -612,7 +614,10 @@ enum AnimBattler
 #define B_ANIM_TM_RAID_PHASE            65 // Tourmaline: a raid boss enters a new phase
 #define B_ANIM_TM_RAID_SHIELD           66 // Tourmaline: its barrier rises (arg 0) or breaks (arg 1)
 #define B_ANIM_TM_RAID_AURA             67 // Tourmaline: its aura hits the player's Pokémon
-#define NUM_B_ANIMS_GENERAL             68
+#define B_ANIM_TM_THUNDERSTORM          68 // Tourmaline weathers
+#define B_ANIM_TM_AURORA                69
+#define B_ANIM_TM_ECLIPSE               70
+#define NUM_B_ANIMS_GENERAL             71
 
 // special animations table (sBattleAnims_Special)
 #define B_ANIM_LVL_UP                   0

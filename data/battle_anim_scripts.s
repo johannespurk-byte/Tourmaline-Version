@@ -35120,6 +35120,48 @@ gBattleAnimGeneral_TourmalineRaidAura::
 	blendoff
 	end
 
+gBattleAnimGeneral_TmThunderstorm::
+	playsewithpan SE_M_RAIN_DANCE, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, (F_PAL_BG | F_PAL_BATTLERS_2), 2, 0, 7, RGB(3, 3, 9)
+	waitforvisualfinish
+	createvisualtask AnimTask_CreateRaindrops, 2, 0, 3, 60
+	delay 18
+	invert_screen_color scenery=1 | 2 | 4
+	playsewithpan SE_M_THUNDER_WAVE, SOUND_PAN_TARGET
+	delay 2
+	invert_screen_color scenery=1 | 2 | 4
+	delay 22
+	invert_screen_color scenery=1 | 2 | 4
+	playsewithpan SE_M_THUNDER_WAVE, SOUND_PAN_ATTACKER
+	delay 2
+	invert_screen_color scenery=1 | 2 | 4
+	waitforvisualfinish
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, (F_PAL_BG | F_PAL_BATTLERS_2), 2, 7, 0, RGB(3, 3, 9)
+	waitforvisualfinish
+	end
+
+gBattleAnimGeneral_TmAurora::
+	playsewithpan SE_M_HEAL_BELL, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 3, 0, 9, RGB(6, 31, 18)
+	waitforvisualfinish
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 3, 9, 0, RGB(6, 31, 18)
+	waitforvisualfinish
+	playsewithpan SE_M_HEAL_BELL, SOUND_PAN_TARGET
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 3, 0, 9, RGB(26, 10, 31)
+	waitforvisualfinish
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 3, 9, 0, RGB(26, 10, 31)
+	waitforvisualfinish
+	end
+
+gBattleAnimGeneral_TmEclipse::
+	playsewithpan SE_M_SUPERSONIC, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, (F_PAL_BG | F_PAL_BATTLERS_2), 4, 0, 13, RGB(2, 0, 6)
+	waitforvisualfinish
+	delay 20
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, (F_PAL_BG | F_PAL_BATTLERS_2), 4, 13, 0, RGB(2, 0, 6)
+	waitforvisualfinish
+	end
+
 gBattleAnimGeneral_ProtectedItself::
 	monbg ANIM_ATTACKER
 	splitbgprio ANIM_TARGET

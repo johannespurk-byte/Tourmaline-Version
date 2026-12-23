@@ -291,6 +291,39 @@ const struct BattleWeatherInfo gBattleWeatherInfo[BATTLE_WEATHER_COUNT] = {
         .animation = B_ANIM_STRONG_WINDS,
         .type = BATTLE_WEATHER_STRONG_WINDS,
     },
+    [BATTLE_WEATHER_TM_THUNDERSTORM] = // Tourmaline
+    {
+        .flag = B_WEATHER_TM_THUNDERSTORM,
+        .rock = HOLD_EFFECT_DAMP_ROCK,
+        .abilityStartMessage = B_MSG_ABILITY_TM_STORM,
+        .moveStartMessage = B_MSG_STARTED_TM_STORM,
+        .endMessage = B_MSG_WEATHER_END_TM_STORM,
+        .continuesMessage = B_MSG_WEATHER_TURN_TM_STORM,
+        .animation = B_ANIM_TM_THUNDERSTORM,
+        .type = BATTLE_WEATHER_TM_THUNDERSTORM,
+    },
+    [BATTLE_WEATHER_TM_AURORA] = // Tourmaline
+    {
+        .flag = B_WEATHER_TM_AURORA,
+        .rock = HOLD_EFFECT_ICY_ROCK,
+        .abilityStartMessage = B_MSG_ABILITY_TM_AURORA,
+        .moveStartMessage = B_MSG_STARTED_TM_AURORA,
+        .endMessage = B_MSG_WEATHER_END_TM_AURORA,
+        .continuesMessage = B_MSG_WEATHER_TURN_TM_AURORA,
+        .animation = B_ANIM_TM_AURORA,
+        .type = BATTLE_WEATHER_TM_AURORA,
+    },
+    [BATTLE_WEATHER_TM_ECLIPSE] = // Tourmaline
+    {
+        .flag = B_WEATHER_TM_ECLIPSE,
+        .rock = HOLD_EFFECT_SMOOTH_ROCK,
+        .abilityStartMessage = B_MSG_ABILITY_TM_ECLIPSE,
+        .moveStartMessage = B_MSG_STARTED_TM_ECLIPSE,
+        .endMessage = B_MSG_WEATHER_END_TM_ECLIPSE,
+        .continuesMessage = B_MSG_WEATHER_TURN_TM_ECLIPSE,
+        .animation = B_ANIM_TM_ECLIPSE,
+        .type = BATTLE_WEATHER_TM_ECLIPSE,
+    },
 };
 
 enum BattleWeather GetBattleWeather(u32 weather)
@@ -356,6 +389,30 @@ const struct TerrainInfo gBattleTerrainInfo[B_TERRAIN_COUNT] = {
         .seedHoldEffect = HOLD_EFFECT_PARAM_PSYCHIC_TERRAIN,
         .startMessage = B_MSG_TERRAIN_SET_PSYCHIC,
         .endMessage = B_MSG_TERRAIN_END_PSYCHIC,
+    },
+
+    [B_TERRAIN_TOXIC] = { // Tourmaline
+        .type = TYPE_POISON,
+        .secretPowerAnimation = gBattleAnimMove_Sludge,
+        .secretPowerEffect = MOVE_EFFECT_POISON,
+        .naturePowerMove = MOVE_SLUDGE_BOMB,
+        .battleBackground = BG_TOXIC_TERRAIN,
+        .seedStat = STAT_DEF,
+        .seedHoldEffect = 15,
+        .startMessage = B_MSG_TERRAIN_SET_TOXIC,
+        .endMessage = B_MSG_TERRAIN_END_TOXIC,
+    },
+
+    [B_TERRAIN_MAGMA] = { // Tourmaline
+        .type = TYPE_FIRE,
+        .secretPowerAnimation = gBattleAnimMove_Ember,
+        .secretPowerEffect = MOVE_EFFECT_BURN,
+        .naturePowerMove = MOVE_FLAMETHROWER,
+        .battleBackground = BG_MAGMA_TERRAIN,
+        .seedStat = STAT_SPDEF,
+        .seedHoldEffect = 15,
+        .startMessage = B_MSG_TERRAIN_SET_MAGMA,
+        .endMessage = B_MSG_TERRAIN_END_MAGMA,
     },
 };
 
@@ -3272,6 +3329,28 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_TOXIC_SURGE: // Tourmaline
+        case ABILITY_MAGMA_SURGE:
+            if (!shouldAbilityTrigger)
+                break;
+            if (TryChangeBattleTerrain(battler, gLastUsedAbility == ABILITY_TOXIC_SURGE ? B_TERRAIN_TOXIC : B_TERRAIN_MAGMA))
+            {
+                BattleScriptCall(BattleScript_TmTerrainSurgeActivates);
+                effect++;
+            }
+            break;
+        case ABILITY_STORM_BRINGER: // Tourmaline
+            if (shouldAbilityTrigger && TryChangeWeatherWithAbility(battler, BATTLE_WEATHER_TM_THUNDERSTORM, gLastUsedAbility))
+                effect++;
+            break;
+        case ABILITY_AURORA_GLOW:
+            if (shouldAbilityTrigger && TryChangeWeatherWithAbility(battler, BATTLE_WEATHER_TM_AURORA, gLastUsedAbility))
+                effect++;
+            break;
+        case ABILITY_ECLIPSE_CALL:
+            if (shouldAbilityTrigger && TryChangeWeatherWithAbility(battler, BATTLE_WEATHER_TM_ECLIPSE, gLastUsedAbility))
+                effect++;
+            break;
         case ABILITY_INTIMIDATE:
             if (shouldAbilityTrigger && !IsOpposingSideEmpty(battler))
             {
@@ -4770,6 +4849,25 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 BattleScriptCall(BattleScript_BattlerFormChangeWithString);
                 effect++;
             }
+            if (gLastUsedAbility == ABILITY_FORECAST && !effect) // Tourmaline
+            {
+                enum Type fcType = TYPE_NORMAL;
+                if (battlerWeatherAffected && (weather & B_WEATHER_TM_THUNDERSTORM))
+                    fcType = TYPE_ELECTRIC;
+                else if (battlerWeatherAffected && (weather & B_WEATHER_TM_AURORA))
+                    fcType = TYPE_FAIRY;
+                else if (battlerWeatherAffected && (weather & B_WEATHER_TM_ECLIPSE))
+                    fcType = TYPE_GHOST;
+                if (gBattleMons[battler].species == SPECIES_CASTFORM_NORMAL
+                 && (gBattleMons[battler].types[0] != fcType || gBattleMons[battler].types[1] != fcType))
+                {
+                    SET_BATTLER_TYPE(battler, fcType);
+                    PREPARE_TYPE_BUFFER(gBattleTextBuff1, fcType);
+                    gBattleScripting.battler = battler;
+                    BattleScriptCall(BattleScript_MimicryActivates);
+                    effect++;
+                }
+            }
             break;
         }
         case ABILITY_PROTOSYNTHESIS:
@@ -5513,7 +5611,8 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
         {
             battleScript = BattleScript_AlreadyBurned;
         }
-        else if (IS_BATTLER_OF_TYPE(battlerDef, TYPE_ICE) || IsBattlerWeatherAffected(GetBattlerHoldEffect(battlerDef), GetWeather(), B_WEATHER_SUN))
+        else if (IS_BATTLER_OF_TYPE(battlerDef, TYPE_ICE) || IsBattlerWeatherAffected(GetBattlerHoldEffect(battlerDef), GetWeather(), B_WEATHER_SUN)
+              || gFieldTimers.terrain == B_TERRAIN_MAGMA) // Tourmaline
         {
             battleScript = BattleScript_DoesntAffectScripting;
         }
@@ -6662,6 +6761,13 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
         modifier = uq4_12_multiply(modifier, (B_TERRAIN_TYPE_BOOST >= GEN_8 ? UQ_4_12(1.3) : UQ_4_12(1.5)));
     if (IsPsychicTerrainAffected(battlerAtk, ctx->abilities[battlerAtk], ctx->holdEffects[battlerAtk], ctx->terrain) && moveType == TYPE_PSYCHIC)
         modifier = uq4_12_multiply(modifier, (B_TERRAIN_TYPE_BOOST >= GEN_8 ? UQ_4_12(1.3) : UQ_4_12(1.5)));
+    // Tourmaline terrains
+    if (IsBattlerTerrainAffected(battlerAtk, ctx->abilities[battlerAtk], ctx->holdEffects[battlerAtk], B_TERRAIN_TOXIC, ctx->terrain) && moveType == TYPE_POISON)
+        modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
+    if (IsBattlerTerrainAffected(battlerAtk, ctx->abilities[battlerAtk], ctx->holdEffects[battlerAtk], B_TERRAIN_MAGMA, ctx->terrain) && moveType == TYPE_FIRE)
+        modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
+    if (IsBattlerTerrainAffected(battlerDef, ctx->abilities[battlerDef], ctx->holdEffects[battlerDef], B_TERRAIN_MAGMA, ctx->terrain) && moveType == TYPE_WATER)
+        modifier = uq4_12_multiply(modifier, UQ_4_12(0.5));
     if (IsFieldMudSportAffected(ctx->moveType))
         modifier = uq4_12_multiply(modifier, UQ_4_12(GetConfig(B_SPORT_DMG_REDUCTION) >= GEN_5 ? 0.33 : 0.5));
     if (IsFieldWaterSportAffected(ctx->moveType))
@@ -7416,6 +7522,11 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
 	 && IS_BATTLER_OF_TYPE(battlerDef, TYPE_ICE)
 	 && usesDefStat)
         modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
+    // Tourmaline: Eclipse raises Defense of Ghost and Dark types, Aurora raises Sp. Def of Fairy types
+    if (attackerWeather & B_WEATHER_TM_ECLIPSE && usesDefStat && IS_BATTLER_ANY_TYPE(battlerDef, TYPE_GHOST, TYPE_DARK))
+        modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
+    if (attackerWeather & B_WEATHER_TM_AURORA && !usesDefStat && IS_BATTLER_OF_TYPE(battlerDef, TYPE_FAIRY))
+        modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
 
     modifier = ApplyDefensiveBadgeBoost(modifier, battlerDef, move);
 
@@ -7486,6 +7597,14 @@ static uq4_12_t GetWeatherDamageModifier(struct DamageContext *ctx)
             return UQ_4_12(1.0);
         return (ctx->moveType == TYPE_FIRE) ? UQ_4_12(0.5) : UQ_4_12(1.5);
     }
+
+    // Tourmaline weathers
+    if (attackerWeather & B_WEATHER_TM_THUNDERSTORM && ctx->moveType == TYPE_ELECTRIC)
+        return UQ_4_12(1.3);
+    if (attackerWeather & B_WEATHER_TM_AURORA && (ctx->moveType == TYPE_FAIRY || ctx->moveType == TYPE_PSYCHIC))
+        return UQ_4_12(1.3);
+    if (attackerWeather & B_WEATHER_TM_ECLIPSE && (ctx->moveType == TYPE_GHOST || ctx->moveType == TYPE_DARK))
+        return UQ_4_12(1.3);
 
     return UQ_4_12(1.0);
 }
@@ -10837,6 +10956,10 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
 
     if (weather & B_WEATHER_FOG)
         calc = (calc * 60) / 100; // modified by 3/5
+
+    // Tourmaline: in an Eclipse only Ghost and Dark moves keep their full accuracy
+    if (weather & B_WEATHER_TM_ECLIPSE && GetBattleMoveType(cv->move) != TYPE_GHOST && GetBattleMoveType(cv->move) != TYPE_DARK)
+        calc = (calc * 85) / 100;
 
     return calc;
 }
