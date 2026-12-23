@@ -17998,3 +17998,25 @@ Level: 58
 
 Blastoise @ Blastoisinite
 Level: 60
+
+=== TRAINER_GUEST_PUNK ===
+Name: PUNKERIN
+Class: Pkmn Trainer 1
+Pic: Punk
+Gender: Female
+Music: Skull
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+
+Scrafty
+Level: 48
+
+Toxapex
+Level: 48
+
+Drapion
+Level: 49
+
+Salazzle
+Level: 50
