@@ -116,6 +116,36 @@ const u32 gTrainerFrontPic_Lusamine[] = INCGFX_U32("graphics/trainers/front_pics
 const u16 gTrainerPalette_Lusamine[] = INCGFX_U16("graphics/trainers/front_pics/lusamine.png", ".gbapal");
 const u32 gTrainerFrontPic_Faba[] = INCGFX_U32("graphics/trainers/front_pics/faba.png", ".4bpp.smol");
 const u16 gTrainerPalette_Faba[] = INCGFX_U16("graphics/trainers/front_pics/faba.png", ".gbapal");
+const u32 gTrainerFrontPic_Courtney[] = INCGFX_U32("graphics/trainers/front_pics/courtney.png", ".4bpp.smol");
+const u16 gTrainerPalette_Courtney[] = INCGFX_U16("graphics/trainers/front_pics/courtney.png", ".gbapal");
+const u32 gTrainerFrontPic_Mars[] = INCGFX_U32("graphics/trainers/front_pics/mars.png", ".4bpp.smol");
+const u16 gTrainerPalette_Mars[] = INCGFX_U16("graphics/trainers/front_pics/mars.png", ".gbapal");
+const u32 gTrainerFrontPic_Saturn[] = INCGFX_U32("graphics/trainers/front_pics/saturn.png", ".4bpp.smol");
+const u16 gTrainerPalette_Saturn[] = INCGFX_U16("graphics/trainers/front_pics/saturn.png", ".gbapal");
+const u32 gTrainerFrontPic_Barry[] = INCGFX_U32("graphics/trainers/front_pics/barry.png", ".4bpp.smol");
+const u16 gTrainerPalette_Barry[] = INCGFX_U16("graphics/trainers/front_pics/barry.png", ".gbapal");
+const u32 gTrainerFrontPic_Cynthia[] = INCGFX_U32("graphics/trainers/front_pics/cynthia.png", ".4bpp.smol");
+const u16 gTrainerPalette_Cynthia[] = INCGFX_U16("graphics/trainers/front_pics/cynthia.png", ".gbapal");
+const u32 gTrainerFrontPic_Hugh[] = INCGFX_U32("graphics/trainers/front_pics/hugh.png", ".4bpp.smol");
+const u16 gTrainerPalette_Hugh[] = INCGFX_U16("graphics/trainers/front_pics/hugh.png", ".gbapal");
+const u32 gTrainerFrontPic_Lucian[] = INCGFX_U32("graphics/trainers/front_pics/lucian.png", ".4bpp.smol");
+const u16 gTrainerPalette_Lucian[] = INCGFX_U16("graphics/trainers/front_pics/lucian.png", ".gbapal");
+const u32 gTrainerFrontPic_Flint[] = INCGFX_U32("graphics/trainers/front_pics/flint.png", ".4bpp.smol");
+const u16 gTrainerPalette_Flint[] = INCGFX_U16("graphics/trainers/front_pics/flint.png", ".gbapal");
+const u32 gTrainerFrontPic_Shauntal[] = INCGFX_U32("graphics/trainers/front_pics/shauntal.png", ".4bpp.smol");
+const u16 gTrainerPalette_Shauntal[] = INCGFX_U16("graphics/trainers/front_pics/shauntal.png", ".gbapal");
+const u32 gTrainerFrontPic_Marshal[] = INCGFX_U32("graphics/trainers/front_pics/marshal.png", ".4bpp.smol");
+const u16 gTrainerPalette_Marshal[] = INCGFX_U16("graphics/trainers/front_pics/marshal.png", ".gbapal");
+const u32 gTrainerFrontPic_Caitlin[] = INCGFX_U32("graphics/trainers/front_pics/caitlin.png", ".4bpp.smol");
+const u16 gTrainerPalette_Caitlin[] = INCGFX_U16("graphics/trainers/front_pics/caitlin.png", ".gbapal");
+const u32 gTrainerFrontPic_ScientistCoat[] = INCGFX_U32("graphics/trainers/front_pics/grey_coat.png", ".4bpp.smol");
+const u16 gTrainerPalette_ScientistCoat[] = INCGFX_U16("graphics/trainers/front_pics/grey_coat.png", ".gbapal");
+const u32 gTrainerFrontPic_WallyOras[] = INCGFX_U32("graphics/trainers/front_pics/wally_oras.png", ".4bpp.smol");
+const u16 gTrainerPalette_WallyOras[] = INCGFX_U16("graphics/trainers/front_pics/wally_oras.png", ".gbapal");
+const u32 gTrainerFrontPic_Knight[] = INCGFX_U32("graphics/trainers/front_pics/knight.png", ".4bpp.smol");
+const u16 gTrainerPalette_Knight[] = INCGFX_U16("graphics/trainers/front_pics/knight.png", ".gbapal");
+const u32 gTrainerFrontPic_Seer[] = INCGFX_U32("graphics/trainers/front_pics/seer.png", ".4bpp.smol");
+const u16 gTrainerPalette_Seer[] = INCGFX_U16("graphics/trainers/front_pics/seer.png", ".gbapal");
 const u32 gTrainerFrontPic_ShadowTriad[] = INCGFX_U32("graphics/trainers/front_pics/shadow_triad.png", ".4bpp.smol");
 const u16 gTrainerPalette_ShadowTriad[] = INCGFX_U16("graphics/trainers/front_pics/shadow_triad.png", ".gbapal");
 const u32 gTrainerFrontPic_Hilbert[] = INCGFX_U32("graphics/trainers/front_pics/hilbert.png", ".4bpp.smol");
@@ -1632,6 +1662,66 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_FABA] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Faba, gTrainerPalette_Faba),
+    },
+    [TRAINER_PIC_COURTNEY] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Courtney, gTrainerPalette_Courtney),
+    },
+    [TRAINER_PIC_MARS] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Mars, gTrainerPalette_Mars),
+    },
+    [TRAINER_PIC_SATURN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Saturn, gTrainerPalette_Saturn),
+    },
+    [TRAINER_PIC_BARRY] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Barry, gTrainerPalette_Barry),
+    },
+    [TRAINER_PIC_CYNTHIA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Cynthia, gTrainerPalette_Cynthia),
+    },
+    [TRAINER_PIC_HUGH] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Hugh, gTrainerPalette_Hugh),
+    },
+    [TRAINER_PIC_LUCIAN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Lucian, gTrainerPalette_Lucian),
+    },
+    [TRAINER_PIC_FLINT] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Flint, gTrainerPalette_Flint),
+    },
+    [TRAINER_PIC_SHAUNTAL] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Shauntal, gTrainerPalette_Shauntal),
+    },
+    [TRAINER_PIC_MARSHAL] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Marshal, gTrainerPalette_Marshal),
+    },
+    [TRAINER_PIC_CAITLIN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Caitlin, gTrainerPalette_Caitlin),
+    },
+    [TRAINER_PIC_SCIENTIST_COAT] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_ScientistCoat, gTrainerPalette_ScientistCoat),
+    },
+    [TRAINER_PIC_WALLY_ORAS] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_WallyOras, gTrainerPalette_WallyOras),
+    },
+    [TRAINER_PIC_KNIGHT] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Knight, gTrainerPalette_Knight),
+    },
+    [TRAINER_PIC_SEER] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Seer, gTrainerPalette_Seer),
     },
 #undef PLAYER_CHAR_PIC
 };

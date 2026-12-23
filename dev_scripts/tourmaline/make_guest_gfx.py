@@ -362,3 +362,134 @@ def ow_front(name):
 
 for name in ('hop', 'lillie', 'diantha', 'leon', 'plumeria', 'lusamine', 'faba'):
     ow_front(name)
+
+
+# ------------------------------------------------------------ Courtney (sheet with 1x sprites in a cross, on green)
+def near(c, d=30):
+    return lambda p: max(abs(p[i] - c[i]) for i in range(3)) <= d
+
+
+def cut(src, box, is_bg, margin=2):
+    x0, y0, x1, y1 = box
+    cell = remove_bg(src.crop((x0 - margin, y0 - margin, x1 + margin, y1 + margin)), is_bg)
+    return cell.crop(cell.getbbox())
+
+
+src = Image.open(SRC + 'courtney.png').convert('RGBA')
+green = near((0, 128, 0), 8)
+art = cut(src, (157, 77, 191, 146), green)
+save(front(art.crop((0, 0, art.width, 64))), PIC_OUT + 'courtney.png')
+BOXES = {'up': [(117, 141, 140, 166), (117, 112, 140, 139), (117, 82, 140, 109)],
+         'down': [(117, 171, 140, 196), (117, 198, 140, 225), (117, 228, 140, 255)],
+         'left': [(97, 156, 112, 181), (75, 155, 90, 181), (54, 155, 69, 181)]}
+frames = {}
+for d, boxes in BOXES.items():
+    for n, box in enumerate(boxes):
+        cell = cut(src, box, green)
+        frames[(d, n)] = (cell, cell.height - 1)
+save(sheet(frames, feet=30), OW_OUT + 'courtney.png')
+
+# ------------------------------------------------------------ Mars (RPG Maker, 64x64 cells drawn at 2x, rows down/left/right/up)
+src = Image.open(SRC + 'mars.png').convert('RGBA')
+frames = {}
+for d, r in {'down': 0, 'left': 1, 'up': 3}.items():
+    for n, c in ((0, 0), (1, 1), (2, 3)):
+        cell = halve_best(src.crop((64 * c, 64 * r, 64 * c + 64, 64 * r + 64)))
+        frames[(d, n)] = (cell, cell.height - 1)
+save(sheet(frames, feet=30), OW_OUT + 'mars.png')
+
+# ------------------------------------------------------------ Cynthia (RPG Maker sheet, 32x48 cells, rows down/left/right/up)
+src = Image.open(SRC + 'cynthia.png').convert('RGBA')
+frames = {}
+for d, r in {'down': 0, 'left': 1, 'up': 3}.items():
+    for n, c in ((0, 0), (1, 1), (2, 3)):
+        cell = src.crop((32 * c, 48 * r, 32 * c + 32, 48 * r + 48))
+        cell = cell.crop(cell.getbbox())   # 40 pixels tall: shrink without blurring the face
+        cell = cell.resize((round(cell.width * 32 / cell.height), 32), Image.NEAREST)
+        frames[(d, n)] = (cell, cell.height - 1)
+save(sheet(frames, feet=31), OW_OUT + 'cynthia.png')
+art = src.crop((32, 0, 64, 48))   # battle picture: a standing frame at twice its size, head to waist
+art = art.crop(art.getbbox())
+art = art.resize((art.width * 2, art.height * 2), Image.NEAREST)
+save(front(art.crop((0, 0, art.width, 64))), PIC_OUT + 'cynthia.png')
+
+# ------------------------------------------------------------ Saturn (sheet by Backburner26: 3x4 frames, rows down/up/right/left, and a battle sprite)
+src = Image.open(SRC + 'saturn.png').convert('RGBA')
+mint = near((211, 242, 185), 40)
+art = despeckle(cut(src, (240, 24, 288, 104), mint))
+art = art.crop(art.getbbox())
+save(front(art.crop((0, 0, art.width, 64))), PIC_OUT + 'saturn.png')
+frames = {}
+for d, r in {'down': 0, 'up': 1, 'left': 3}.items():
+    for n, (x0, x1) in enumerate(((13, 39), (40, 67), (69, 96))):
+        y0, y1 = ((0, 36), (36, 70), (70, 103), (103, 138))[r]
+        cell = despeckle(remove_bg(src.crop((x0, y0, x1, y1)), mint))
+        cell = cell.crop(cell.getbbox())
+        frames[(d, n)] = (cell, cell.height - 1)
+save(sheet(frames, feet=30), OW_OUT + 'saturn.png')
+
+# ------------------------------------------------------------ Barry (3x4 frames on orange panels, rows down/up/left/right, and a battle sprite)
+src = Image.open(SRC + 'barry.png').convert('RGBA')
+orange = lambda p: near((255, 166, 106), 40)(p) or near((255, 127, 38), 40)(p)
+art = despeckle(cut(src, (22, 46, 67, 119), orange, 3))
+art = art.crop(art.getbbox())
+save(front(art.crop((0, 0, art.width, 64))), PIC_OUT + 'barry.png')
+frames = {}
+for d, r in {'down': 0, 'up': 1, 'left': 2}.items():
+    for n, (x0, x1) in enumerate(((79, 104), (104, 130), (130, 156))):
+        y0, y1 = ((4, 40), (40, 75), (75, 110), (110, 145))[r]
+        cell = despeckle(remove_bg(src.crop((x0, y0, x1, y1)), orange))
+        cell = cell.crop(cell.getbbox())
+        frames[(d, n)] = (cell, cell.height - 1)
+save(sheet(frames, feet=30), OW_OUT + 'barry.png')
+
+# ------------------------------------------------------------ Lucian (battle sprite with its animation frames; the first frame, head to thighs)
+src = Image.open(SRC + 'lucian.png').convert('RGBA')
+art = despeckle(cut(src, (10, 8, 38, 92), lambda p: min(p) >= 235))
+art = art.crop(art.getbbox())
+save(front(art.crop((0, 0, art.width, 64))), PIC_OUT + 'lucian.png')
+
+# ------------------------------------------------------------ official artwork, head to thighs: Flint, Shauntal, Marshal, the scientist in the white coat, Wally (ORAS), Caitlin, a knight (3D model), a seer
+for name, frac in (('flint', 0.6), ('shauntal', 0.55), ('marshal', 0.62), ('grey_coat', 0.6), ('wally_oras', 0.6), ('caitlin', 0.6), ('knight', 0.6), ('seer', 0.5)):
+    side = {'caitlin': 0.3, 'knight': 0.3, 'seer': 0.15}.get(name, 0)   # wide cape / T-pose: only the middle
+    art = Image.open(SRC + name + '_front.png').convert('RGBA')
+    art = art.crop(art.getbbox())
+    art = art.crop((round(art.width * side), 0, round(art.width * (1 - side)), round(art.height * frac)))
+    art = art.crop(art.getbbox())
+    k = min(64 / art.width, 64 / art.height)
+    save(front(scale(art, (round(art.width * k), round(art.height * k)))), PIC_OUT + name + '.png')
+
+ow_front('mars')
+
+# ------------------------------------------------------------ Hugh (sheet on white: 3x4 walking frames, rows down/right/up/left, and a battle sprite)
+src = remove_bg(Image.open(SRC + 'hugh.png'), lambda p: min(p) >= 235)
+
+
+def figures(img, region):
+    """Bounding boxes of the separate figures inside region, by rows of similar height."""
+    x0, y0, x1, y1 = region
+    px = img.load()
+    cols = [x for x in range(x0, x1) if any(px[x, y][3] for y in range(y0, y1))]
+    rows = [y for y in range(y0, y1) if any(px[x, y][3] for x in range(x0, x1))]
+
+    def runs(v):
+        out, start = [], v[0]
+        for a, b in zip(v, v[1:] + [None]):
+            if b != a + 1:
+                out.append((start, a + 1))
+                start = b
+        return out
+    return runs(cols), runs(rows)
+
+
+xs, ys = figures(src, (0, 0, 85, src.height))
+frames = {}
+for d, r in {'down': 0, 'up': 2, 'left': 3}.items():
+    for n, c in ((0, 1), (1, 0), (2, 2)):
+        cell = src.crop((xs[c][0], ys[r][0], xs[c][1], ys[r][1]))
+        cell = cell.crop(cell.getbbox())
+        frames[(d, n)] = (cell, cell.height - 1)
+save(sheet(frames, feet=30), OW_OUT + 'hugh.png')
+art = src.crop((190, 0, src.width, src.height))
+art = art.crop(art.getbbox())
+save(front(art.crop((0, 0, art.width, 64))), PIC_OUT + 'hugh.png')

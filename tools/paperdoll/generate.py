@@ -79,10 +79,17 @@ TEMPLATES = [
     ("lusamine", "SAMANTHA", "people/guests/lusamine.png", True, "selene"),
     ("gladion", "GLADIO", "people/guests/gladion.png", False, "elio"),
     ("faba", "FABIAN", "people/guests/faba.png", False, "elio"),
+    ("courtney", "COURTNEY", "people/guests/courtney.png", True, "may"),
+    ("mars", "MARS", "people/guests/mars.png", True, "dawn"),
+    ("saturn", "SATURN", "people/guests/saturn.png", False, "lucas"),
+    ("barry", "BARRY", "people/guests/barry.png", False, "lucas"),
+    ("cynthia", "CYNTHIA", "people/guests/cynthia.png", True, "dawn"),
+    ("hugh", "MATISSE", "people/guests/hugh.png", False, "nate"),
 ]
 # sheets with nine 32x32 frames (the other sheets have 16x32 frames)
 WIDE_SHEETS = {"piers", "yell_m", "guzma", "skull", "lysandre", "galactic_b",
-               "marnie", "hop", "lillie", "shelly", "diantha", "leon", "zinnia", "n", "xerosic", "plumeria", "lusamine", "gladion", "faba"}
+               "marnie", "hop", "lillie", "shelly", "diantha", "leon", "zinnia", "n", "xerosic", "plumeria", "lusamine", "gladion", "faba",
+               "courtney", "mars", "saturn", "barry", "cynthia", "hugh"}
 # trainer pics: (front pic id, front palette symbol, back pic id, back palette symbol); villains borrow a hero back pic
 PICS_FOR = {
     "brendan": ("BRENDAN", "Brendan", "BRENDAN", "Brendan"), "may": ("MAY", "May", "MAY", "May"),
@@ -128,6 +135,12 @@ PICS_FOR = {
     "lusamine": ("LUSAMINE", "Lusamine", "SELENE", "Selene"),
     "gladion": ("GLADION", "Gladion", "STEVEN", "Steven"),
     "faba": ("FABA", "Faba", "STEVEN", "Steven"),
+    "courtney": ("COURTNEY", "Courtney", "MAY", "May"),
+    "mars": ("MARS", "Mars", "DAWN", "Dawn"),
+    "saturn": ("SATURN", "Saturn", "STEVEN", "Steven"),
+    "barry": ("BARRY", "Barry", "LUCAS", "Lucas"),
+    "cynthia": ("CYNTHIA", "Cynthia", "DAWN", "Dawn"),
+    "hugh": ("HUGH", "Hugh", "NATE", "Nate"),
 }
 # pic palette roles: 0 keep, 1 skin, 2 hair, 3 hat, 4 top, 5 bottom (stored as role << 2 | shade)
 PIC_ROLES = {"skin": 1, "hair": 2, "hat": 3, "top": 4, "bottom": 5}

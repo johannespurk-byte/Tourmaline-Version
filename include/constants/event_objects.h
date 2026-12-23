@@ -537,6 +537,12 @@ enum
     OBJ_EVENT_GFX_LUSAMINE,
     OBJ_EVENT_GFX_GLADION,
     OBJ_EVENT_GFX_FABA,
+    OBJ_EVENT_GFX_COURTNEY,
+    OBJ_EVENT_GFX_MARS,
+    OBJ_EVENT_GFX_SATURN,
+    OBJ_EVENT_GFX_BARRY,
+    OBJ_EVENT_GFX_CYNTHIA,
+    OBJ_EVENT_GFX_HUGH,
 
     NUM_OBJ_EVENT_GFX,
 };
@@ -782,6 +788,12 @@ enum
 #define OBJ_EVENT_PAL_TAG_LUSAMINE             0x1230
 #define OBJ_EVENT_PAL_TAG_GLADION              0x1231
 #define OBJ_EVENT_PAL_TAG_FABA                 0x1232
+#define OBJ_EVENT_PAL_TAG_COURTNEY             0x1233
+#define OBJ_EVENT_PAL_TAG_MARS                 0x1234
+#define OBJ_EVENT_PAL_TAG_SATURN               0x1235
+#define OBJ_EVENT_PAL_TAG_BARRY                0x1236
+#define OBJ_EVENT_PAL_TAG_CYNTHIA              0x1237
+#define OBJ_EVENT_PAL_TAG_HUGH                 0x1238
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 

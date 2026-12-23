@@ -17616,3 +17616,360 @@ Level: 51
 
 Claydol
 Level: 52
+
+=== TRAINER_GUEST_COURTNEY ===
+Name: COURTNEY
+Class: Magma Admin
+Pic: Courtney
+Gender: Female
+Music: Magma
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+
+Mightyena
+Level: 44
+
+Crobat
+Level: 45
+
+Camerupt @ Cameruptite
+Level: 46
+
+=== TRAINER_GUEST_MARS ===
+Name: MARS
+Class: Pkmn Trainer 1
+Pic: Mars
+Gender: Female
+Music: Galactic
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+
+Golbat
+Level: 47
+
+Bronzong
+Level: 47
+
+Purugly
+Level: 48
+
+=== TRAINER_GUEST_SATURN ===
+Name: SATURN
+Class: Pkmn Trainer 1
+Pic: Saturn
+Gender: Male
+Music: Galactic
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+
+Kadabra
+Level: 47
+
+Bronzong
+Level: 47
+
+Toxicroak
+Level: 48
+
+=== TRAINER_GUEST_BARRY ===
+Name: BARRY
+Class: Pkmn Trainer 1
+Pic: Barry
+Gender: Male
+Music: Barry
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Staraptor
+Level: 50
+
+Heracross
+Level: 50
+
+Roserade
+Level: 50
+
+Floatzel
+Level: 50
+
+Rapidash
+Level: 50
+
+Empoleon
+Level: 52
+
+=== TRAINER_GUEST_CYNTHIA ===
+Name: CYNTHIA
+Class: Champion
+Pic: Cynthia
+Gender: Female
+Music: Cynthia
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Spiritomb
+Level: 62
+
+Roserade
+Level: 61
+
+Togekiss
+Level: 62
+
+Milotic
+Level: 62
+
+Lucario
+Level: 63
+
+Garchomp @ Garchompite
+Level: 65
+
+=== TRAINER_GUEST_HUGH ===
+Name: MATISSE
+Class: Pkmn Trainer 1
+Pic: Hugh
+Gender: Male
+Music: Intense
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Unfezant
+Level: 50
+
+Simisage
+Level: 49
+
+Bouffalant
+Level: 50
+
+Eelektross
+Level: 50
+
+Emboar
+Level: 52
+
+=== TRAINER_GUEST_LUCIAN ===
+Name: LUCIAN
+Class: Elite Four
+Pic: Lucian
+Gender: Male
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Mr. Mime
+Level: 57
+
+Espeon
+Level: 57
+
+Bronzong
+Level: 58
+
+Alakazam
+Level: 58
+
+Gallade
+Level: 60
+
+=== TRAINER_GUEST_FLINT ===
+Name: IGNAZ
+Class: Elite Four
+Pic: Flint
+Gender: Male
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Rapidash
+Level: 57
+
+Drifblim
+Level: 57
+
+Lopunny
+Level: 58
+
+Infernape
+Level: 58
+
+Magmortar
+Level: 60
+
+=== TRAINER_GUEST_SHAUNTAL ===
+Name: ANISSA
+Class: Elite Four
+Pic: Shauntal
+Gender: Female
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Cofagrigus
+Level: 57
+
+Drifblim
+Level: 57
+
+Golurk
+Level: 58
+
+Jellicent
+Level: 58
+
+Chandelure
+Level: 60
+
+=== TRAINER_GUEST_MARSHAL ===
+Name: EUGEN
+Class: Elite Four
+Pic: Marshal
+Gender: Male
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Throh
+Level: 57
+
+Sawk
+Level: 57
+
+Breloom
+Level: 58
+
+Mienshao
+Level: 58
+
+Conkeldurr
+Level: 60
+
+=== TRAINER_GUEST_CAITLIN ===
+Name: KATTLEA
+Class: Elite Four
+Pic: Caitlin
+Gender: Female
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Musharna
+Level: 57
+
+Sigilyph
+Level: 57
+
+Reuniclus
+Level: 58
+
+Metagross
+Level: 58
+
+Gothitelle
+Level: 60
+
+=== TRAINER_GUEST_SCIENTIST_COAT ===
+Name: FORSCHERIN
+Class: Scientist Frlg
+Pic: Scientist Coat
+Gender: Female
+Music: Female
+Items: Hyper Potion
+Double Battle: No
+AI: Basic Trainer
+
+Magneton
+Level: 46
+
+Porygon2
+Level: 46
+
+Klinklang
+Level: 47
+
+=== TRAINER_GUEST_WALLY_ORAS ===
+Name: HEIKO
+Class: Pkmn Trainer 1
+Pic: Wally Oras
+Gender: Male
+Music: Male
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Altaria
+Level: 53
+
+Delcatty
+Level: 53
+
+Roserade
+Level: 53
+
+Magnezone
+Level: 53
+
+Gallade @ Galladite
+Level: 55
+
+=== TRAINER_GUEST_KNIGHT ===
+Name: RITTER
+Class: Pkmn Trainer 1
+Pic: Knight
+Gender: Male
+Music: Cool
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Bisharp
+Level: 51
+
+Escavalier
+Level: 51
+
+Corviknight
+Level: 52
+
+Duraludon
+Level: 52
+
+Aegislash
+Level: 54
+
+=== TRAINER_GUEST_SEER ===
+Name: SEHERIN
+Class: Pkmn Trainer 1
+Pic: Seer
+Gender: Female
+Music: Female
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+
+Flygon
+Level: 50
+
+Altaria
+Level: 50
+
+Marowak
+Level: 51
+
+Dragalge
+Level: 51
+
+Haxorus
+Level: 53

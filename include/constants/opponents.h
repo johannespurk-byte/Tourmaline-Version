@@ -894,13 +894,28 @@
 #define TRAINER_GUEST_ZOSSIE                    884
 #define TRAINER_GUEST_SOLIERA                   885
 #define TRAINER_GUEST_PHYCO                     886
+#define TRAINER_GUEST_COURTNEY                  887
+#define TRAINER_GUEST_MARS                      888
+#define TRAINER_GUEST_SATURN                    889
+#define TRAINER_GUEST_BARRY                     890
+#define TRAINER_GUEST_CYNTHIA                   891
+#define TRAINER_GUEST_HUGH                      892
+#define TRAINER_GUEST_LUCIAN                    893
+#define TRAINER_GUEST_FLINT                     894
+#define TRAINER_GUEST_SHAUNTAL                  895
+#define TRAINER_GUEST_MARSHAL                   896
+#define TRAINER_GUEST_CAITLIN                   897
+#define TRAINER_GUEST_SCIENTIST_COAT            898
+#define TRAINER_GUEST_WALLY_ORAS                899
+#define TRAINER_GUEST_KNIGHT                    900
+#define TRAINER_GUEST_SEER                      901
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     887
-#define MAX_TRAINERS_COUNT_EMERALD 887
+#define TRAINERS_COUNT_EMERALD     902
+#define MAX_TRAINERS_COUNT_EMERALD 902
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG
