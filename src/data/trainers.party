@@ -18067,3 +18067,28 @@ Level: 58
 
 Palossand
 Level: 60
+
+=== TRAINER_GUEST_RESEARCHER ===
+Name: MAYLA
+Class: Pkmn Trainer 1
+Pic: Olivia
+Gender: Female
+Music: Intense
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Relicanth
+Level: 55
+
+Carbink
+Level: 55
+
+Probopass
+Level: 56
+
+Golem
+Level: 56
+
+Lycanroc
+Level: 58

@@ -268,6 +268,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_PUNK,
     TRAINER_PIC_RESEARCHER,
     TRAINER_PIC_ACEROLA,
+    TRAINER_PIC_OLIVIA,
 
     TRAINER_PIC_COUNT,
 };
