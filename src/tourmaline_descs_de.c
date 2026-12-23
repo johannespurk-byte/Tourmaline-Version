@@ -16,11 +16,11 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Ein Handkantenschlag, der\n"
         "immer ein Volltreffer ist."),
     [MOVE_DOUBLE_SLAP] = COMPOUND_STRING(
-        "{FONT_NARROWER}Trifft das Ziel zwei- bis fünfmal\n"
-        "hintereinander mit einem Duplexhieb."),
+        "{FONT_NARROWER}Ohrfeigt das Ziel zweimal hintereinander\n"
+        "mit beiden Händen."),
     [MOVE_COMET_PUNCH] = COMPOUND_STRING(
-        "{FONT_NARROWER}Der Anwender greift das Ziel fünfmal\n"
-        "hintereinander mit kräftigen Hieben an."),
+        "{FONT_NARROW}Ein kometenschneller Stahlhieb.\n"
+        "Hohe Volltrefferquote."),
     [MOVE_MEGA_PUNCH] = COMPOUND_STRING(
         "Ein unglaublich kräftiger\n"
         "Hieb."),
@@ -1186,8 +1186,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Gebündeltes Licht. Senkt\n"
         "evtl. die Spez.-Vert."),
     [MOVE_ROCK_CLIMB] = COMPOUND_STRING(
-        "{FONT_NARROW}Eine stürmische Attacke, die\n"
-        "das Ziel eventuell verwirrt."),
+        "{FONT_NARROW}Klettert hoch und kracht auf\n"
+        "das Ziel. Verwirrt es evtl."),
     [MOVE_DEFOG] = COMPOUND_STRING(
         "Entfernt Hindernisse und\n"
         "senkt den Fluchtwert."),

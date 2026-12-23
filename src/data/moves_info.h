@@ -25,6 +25,7 @@ const u8 gNotDoneYetDescription[] = _(
     "Its effect is in development.");
 
 // Tourmaline move rework 2: see dev_scripts/tourmaline/patch_move_rework2.py
+// Tourmaline move rework 3: see dev_scripts/tourmaline/patch_move_rework3.py
 const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 {
     [MOVE_NONE] =
@@ -97,17 +98,17 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Double Slap"),
         .description = COMPOUND_STRING(
-            "Repeatedly slaps the foe\n"
-            "2 to 5 times."),
+            "Slaps the foe twice in a\n"
+            "row with both hands."),
         .effect = EFFECT_HIT,
-        .power = 25,
+        .power = 40,
         .type = TYPE_NORMAL,
         .accuracy = 100,
         .pp = 10,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
-        .multiHit = TRUE,
+        .strikeCount = 2,
         .makesContact = TRUE,
         .contestEffect = C_UPDATED_MOVE_EFFECTS >= GEN_6 ? CONTEST_EFFECT_QUALITY_DEPENDS_ON_TIMING : CONTEST_EFFECT_STARTLE_MON_WITH_JUDGES_ATTENTION,
         .contestCategory = C_UPDATED_MOVE_CATEGORIES >= GEN_6 ? CONTEST_CATEGORY_CUTE : CONTEST_CATEGORY_TOUGH,
@@ -121,24 +122,24 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Comet Punch"),
         .description = COMPOUND_STRING(
-            "Repeatedly punches the foe\n"
-            "2 to 5 times."),
+            "A comet-fast steel punch.\n"
+            "High critical-hit ratio."),
         .effect = EFFECT_HIT,
-        .power = 25,
-        .type = TYPE_NORMAL,
+        .power = 80,
+        .type = TYPE_STEEL,
         .accuracy = 100,
         .pp = 15,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
-        .multiHit = TRUE,
+        .criticalHitStage = 1,
         .makesContact = TRUE,
         .punchingMove = TRUE,
         .contestEffect = C_UPDATED_MOVE_EFFECTS >= GEN_6 ? CONTEST_EFFECT_QUALITY_DEPENDS_ON_TIMING : CONTEST_EFFECT_BETTER_IF_SAME_TYPE,
         .contestCategory = CONTEST_CATEGORY_TOUGH,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_CometPunch,
+        .battleAnimScript = gBattleAnimMove_MeteorMash,
     },
 
     [MOVE_MEGA_PUNCH] =
@@ -358,7 +359,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         #endif
         .effect = EFFECT_TWO_TURNS_ATTACK,
         .power = 80,
-        .type = TYPE_NORMAL,
+        .type = TYPE_FLYING,
         .accuracy = B_UPDATED_MOVE_DATA >= GEN_3 ? 100 : 75,
     #if B_UPDATED_MOVE_DATA >= GEN_4
         .criticalHitStage = 1,
@@ -563,7 +564,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .effect = EFFECT_HIT,
         .power = 50,
         .type = TYPE_NORMAL,
-        .accuracy = 90,
+        .accuracy = 95,
         .pp = 20,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -775,7 +776,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Kicks sand at the foe to\n"
             "hurt it and lower Speed."),
         .effect = EFFECT_HIT,
-        .power = 25,
+        .power = 50,
         .type = TYPE_GROUND,
         .accuracy = 100,
         .pp = 15,
@@ -956,7 +957,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .effect = EFFECT_HIT,
         .power = 50,
         .type = TYPE_NORMAL,
-        .accuracy = 90,
+        .accuracy = 95,
         .pp = 20,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -1058,7 +1059,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Whips both foes with its\n"
             "tail to lower Defense."),
         .effect = EFFECT_HIT,
-        .power = 20,
+        .power = 50,
         .type = TYPE_NORMAL,
         .accuracy = 100,
         .pp = 30,
@@ -1159,7 +1160,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "A piercing glare hurts\n"
             "foes and lowers Defense."),
         .effect = EFFECT_HIT,
-        .power = 20,
+        .power = 50,
         .type = TYPE_DARK,
         .accuracy = 100,
         .pp = 30,
@@ -1213,8 +1214,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "A cute cry hits both foes\n"
             "and lowers their Attack."),
         .effect = EFFECT_HIT,
-        .power = 20,
-        .type = TYPE_FAIRY,
+        .power = 50,
+        .type = TYPE_SOUND,
         .accuracy = 100,
         .pp = 40,
         .target = TARGET_BOTH,
@@ -2241,7 +2242,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Sticky silk hits both foes\n"
             "and lowers their Speed."),
         .effect = EFFECT_HIT,
-        .power = 20,
+        .power = 50,
         .type = TYPE_BUG,
         .accuracy = 100,
         .pp = 40,
@@ -2296,7 +2297,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .effect = EFFECT_HIT,
         .power = 50,
         .type = TYPE_FIRE,
-        .accuracy = 90,
+        .accuracy = 95,
         .pp = 15,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -2935,7 +2936,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Slams with a hard body and\n"
             "raises the user's Defense."),
         .effect = EFFECT_HIT,
-        .power = 40,
+        .power = 50,
         .type = TYPE_NORMAL,
         .accuracy = 100,
         .pp = 30,
@@ -3558,7 +3559,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .effect = EFFECT_HIT,
         .power = 50,
         .type = TYPE_WATER,
-        .accuracy = 90,
+        .accuracy = 95,
         .pp = B_UPDATED_MOVE_DATA >= GEN_5 ? 15 : 10,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -4451,7 +4452,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Slashes with sharp edges\n"
             "and raises the user's Atk."),
         .effect = EFFECT_HIT,
-        .power = 40,
+        .power = 50,
         .type = TYPE_NORMAL,
         .accuracy = 100,
         .pp = 30,
@@ -4711,9 +4712,9 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Kicks the foe 3 times in a\n"
             "row with rising intensity."),
         .effect = EFFECT_TRIPLE_KICK,
-        .power = 10,
+        .power = 20,
         .type = TYPE_FIGHTING,
-        .accuracy = 90,
+        .accuracy = 95,
         .pp = 10,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -5328,7 +5329,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Hurls mud in the foe's face\n"
             "to lower its Speed."),
         .effect = EFFECT_HIT,
-        .power = 40,
+        .power = 55,
         .type = TYPE_GROUND,
         .accuracy = 100,
         .pp = 10,
@@ -6428,7 +6429,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Inflicts double damage if\n"
             "used on a foe switching out."),
         .effect = EFFECT_PURSUIT,
-        .power = 40,
+        .power = 50,
         .type = TYPE_DARK,
         .accuracy = 100,
         .pp = 20,
@@ -7062,7 +7063,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .effect = EFFECT_HIT,
         .power = 50,
         .type = TYPE_WATER,
-        .accuracy = 90,
+        .accuracy = 95,
         .pp = 15,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -8807,7 +8808,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "An attack that may shock\n"
             "the foe into flinching."),
         .effect = EFFECT_HIT,
-        .power = 50,
+        .power = 55,
         .type = TYPE_GHOST,
         .accuracy = 100,
         .pp = 15,
@@ -9301,7 +9302,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .effect = EFFECT_HIT,
         .power = 50,
         .type = TYPE_GROUND,
-        .accuracy = 90,
+        .accuracy = 95,
         .pp = 15,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -12008,12 +12009,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Rock Climb"),
         .description = COMPOUND_STRING(
-            "A charging attack that may\n"
-            "confuse the foe."),
+            "Climbs and crashes into the\n"
+            "foe. May confuse it."),
         .effect = EFFECT_HIT,
         .power = 90,
-        .type = TYPE_NORMAL,
-        .accuracy = 85,
+        .type = TYPE_ROCK,
+        .accuracy = 95,
         .pp = 20,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -13744,7 +13745,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Does more damage every turn\n"
             "it is used."),
         .effect = EFFECT_ECHOED_VOICE,
-        .power = 40,
+        .power = 50,
         .type = TYPE_SOUND,
         .accuracy = 100,
         .pp = 15,
@@ -16187,7 +16188,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "A friendly bump that hurts\n"
             "and lowers foe's Attack."),
         .effect = EFFECT_HIT,
-        .power = 40,
+        .power = 50,
         .type = TYPE_NORMAL,
         .accuracy = 100,
         .pp = 20,
@@ -16214,7 +16215,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "A shocking secret hurts\n"
             "and lowers the Sp. Atk."),
         .effect = EFFECT_HIT,
-        .power = 40,
+        .power = 50,
         .type = TYPE_SOUND,
         .accuracy = 100,
         .pp = 20,
@@ -16325,7 +16326,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Hits 2-5 times with throwing\n"
             "stars. Always goes first."),
         .effect = EFFECT_SPECIES_POWER_OVERRIDE,
-        .power = 15,
+        .power = 20,
         .type = TYPE_WATER,
         .accuracy = 100,
         .pp = 20,
@@ -16735,7 +16736,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Strikes first with a cute\n"
             "look. Lowers Attack."),
         .effect = EFFECT_HIT,
-        .power = 30,
+        .power = 40,
         .type = TYPE_FAIRY,
         .accuracy = 100,
         .pp = 30,
@@ -16811,7 +16812,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .effect = EFFECT_HIT,
         .power = 50,
         .type = TYPE_BUG,
-        .accuracy = 90,
+        .accuracy = 95,
         .pp = 20,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -19293,7 +19294,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .effect = EFFECT_HIT,
         .power = 50,
         .type = B_UPDATED_MOVE_TYPES >= GEN_CHAMPIONS ? TYPE_STEEL : TYPE_GRASS,
-        .accuracy = 90,
+        .accuracy = 95,
         .pp = 15,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -19821,7 +19822,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .effect = EFFECT_SCALE_SHOT,
         .power = 25,
         .type = TYPE_DRAGON,
-        .accuracy = 90,
+        .accuracy = 100,
         .pp = 20,
         .target = TARGET_SELECTED,
         .priority = 0,

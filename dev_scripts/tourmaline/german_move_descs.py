@@ -46,3 +46,10 @@ REWORKED_MOVES_DE = {
     'MOVE_BABY_DOLL_EYES': 'Greift zuerst mit süßem Blick an. Senkt den Angriff.',
     'MOVE_ZIPPY_ZAP': 'Greift zuerst an, immer ein Volltreffer. Erhöht die Init.',
 }
+
+# patch_move_rework3.py
+REWORKED_MOVES_DE.update({
+    'MOVE_COMET_PUNCH': 'Ein kometenschneller Stahlhieb. Hohe Volltrefferquote.',
+    'MOVE_DOUBLE_SLAP': 'Ohrfeigt das Ziel zweimal hintereinander mit beiden Händen.',
+    'MOVE_ROCK_CLIMB': 'Klettert hoch und kracht auf das Ziel. Verwirrt es evtl.',
+})
