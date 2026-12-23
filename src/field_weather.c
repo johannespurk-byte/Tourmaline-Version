@@ -406,6 +406,7 @@ static bool8 FadeInScreen_RainShowShade(void)
     if (gWeatherPtr->fadeScreenCounter == 16)
         return FALSE;
 
+    gWeatherPtr->fadeScreenCounter += 3; // Tourmaline: four times as fast
     if (++gWeatherPtr->fadeScreenCounter >= 16)
     {
         ApplyColorMap(0, 32, 3);
@@ -422,6 +423,7 @@ static bool8 FadeInScreen_Drought(void)
     if (gWeatherPtr->fadeScreenCounter == 16)
         return FALSE;
 
+    gWeatherPtr->fadeScreenCounter += 3; // Tourmaline: four times as fast
     if (++gWeatherPtr->fadeScreenCounter >= 16)
     {
         ApplyColorMap(0, 32, -6);
@@ -438,7 +440,9 @@ static bool8 FadeInScreen_FogHorizontal(void)
     if (gWeatherPtr->fadeScreenCounter == 16)
         return FALSE;
 
-    gWeatherPtr->fadeScreenCounter++;
+    gWeatherPtr->fadeScreenCounter += 4; // Tourmaline: four times as fast
+    if (gWeatherPtr->fadeScreenCounter > 16)
+        gWeatherPtr->fadeScreenCounter = 16;
     ApplyFogBlend(16 - gWeatherPtr->fadeScreenCounter, gWeatherPtr->fadeDestColor);
     return TRUE;
 }

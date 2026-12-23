@@ -187,52 +187,52 @@ static const u8 sDoorAnimTiles_TrainerTowerRoofElevator[] = INCGFX_U8("graphics/
 #endif // IS_FRLG
 
 static const struct DoorAnimFrame sDoorAnimFrames_Open1x1[] = {
-    {4, -1},
-    {4, 0 * TILE_SIZE_4BPP},
-    {4, 4 * TILE_SIZE_4BPP},
-    {4, 8 * TILE_SIZE_4BPP},
+    {2, -1},
+    {2, 0 * TILE_SIZE_4BPP},
+    {2, 4 * TILE_SIZE_4BPP},
+    {2, 8 * TILE_SIZE_4BPP},
     {}
 };
 
 static const struct DoorAnimFrame sDoorAnimFrames_Close1x1[] = {
-    {4, 8 * TILE_SIZE_4BPP},
-    {4, 4 * TILE_SIZE_4BPP},
-    {4, 0 * TILE_SIZE_4BPP},
-    {4, -1},
+    {2, 8 * TILE_SIZE_4BPP},
+    {2, 4 * TILE_SIZE_4BPP},
+    {2, 0 * TILE_SIZE_4BPP},
+    {2, -1},
     {}
 };
 
 static const struct DoorAnimFrame sDoorAnimFrames_Open1x2[] = {
-    {4, -1},
-    {4, 0 * TILE_SIZE_4BPP},
-    {4, 8 * TILE_SIZE_4BPP},
-    {4, 16 * TILE_SIZE_4BPP},
+    {2, -1},
+    {2, 0 * TILE_SIZE_4BPP},
+    {2, 8 * TILE_SIZE_4BPP},
+    {2, 16 * TILE_SIZE_4BPP},
     {}
 };
 
 static const struct DoorAnimFrame sDoorAnimFrames_Close1x2[] = {
-    {4, 16 * TILE_SIZE_4BPP},
-    {4, 8 * TILE_SIZE_4BPP},
-    {4, 0 * TILE_SIZE_4BPP},
-    {4, -1},
+    {2, 16 * TILE_SIZE_4BPP},
+    {2, 8 * TILE_SIZE_4BPP},
+    {2, 0 * TILE_SIZE_4BPP},
+    {2, -1},
     {}
 };
 
 static const struct DoorAnimFrame sDoorAnimFrames_Open2x2[] =
 {
-    {4, -1},
-    {4, 0 * TILE_SIZE_4BPP},
-    {4, 16 * TILE_SIZE_4BPP},
-    {4, 32 * TILE_SIZE_4BPP},
+    {2, -1},
+    {2, 0 * TILE_SIZE_4BPP},
+    {2, 16 * TILE_SIZE_4BPP},
+    {2, 32 * TILE_SIZE_4BPP},
     {0, 0},
 };
 
 static const struct DoorAnimFrame sDoorAnimFrames_Close2x2[] =
 {
-    {4, 32 * TILE_SIZE_4BPP},
-    {4, 16 * TILE_SIZE_4BPP},
-    {4, 0 * TILE_SIZE_4BPP},
-    {4, -1},
+    {2, 32 * TILE_SIZE_4BPP},
+    {2, 16 * TILE_SIZE_4BPP},
+    {2, 0 * TILE_SIZE_4BPP},
+    {2, -1},
     {}
 };
 

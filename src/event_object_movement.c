@@ -5903,6 +5903,14 @@ bool8 FollowablePlayerMovement_Step(struct ObjectEvent *objectEvent, struct Spri
         // don't move if already in the player's last position
         return FALSE;
     }
+    else if (abs(x - targetX) + abs(y - targetY) > 1 && !ArePlayerFieldControlsLocked())
+    {
+        // Tourmaline: fell behind (the player is fast), catch up instead of cutting a corner
+        // through NPCs or walls
+        MoveObjectEventToMapCoords(objectEvent, targetX, targetY);
+        ObjectEventTurn(objectEvent, gObjectEvents[gPlayerAvatar.objectEventId].movementDirection);
+        return FALSE;
+    }
 
     // Follow player
     direction = GetDirectionToFace(x, y, targetX, targetY);
@@ -5932,6 +5940,11 @@ bool8 FollowablePlayerMovement_Step(struct ObjectEvent *objectEvent, struct Spri
     else if (PlayerGetCopyableMovement() == COPY_MOVE_JUMP2)
     {
         ObjectEventSetSingleMovement(objectEvent, sprite, GetWalkSlowMovementAction(direction));
+    }
+    else if (gSprites[gPlayerAvatar.spriteId].data[4] >= MOVE_SPEED_FAST_2)
+    {
+        // Tourmaline: the player walks this fast, so the follower does too
+        objectEvent->movementActionId = GetWalkFasterMovementAction(direction);
     }
     else if (gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_FAST_1)
     {

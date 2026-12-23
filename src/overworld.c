@@ -1378,10 +1378,9 @@ void Overworld_ChangeMusicTo(u16 newMusic)
 u8 GetMapMusicFadeoutSpeed(void)
 {
     const struct MapHeader *mapHeader = GetDestinationWarpMapHeader();
-    if (IsMapTypeIndoors(mapHeader->mapType) == TRUE)
-        return 2;
-    else
-        return 4;
+    // Tourmaline: faster map changes
+    (void)mapHeader;
+    return 1;
 }
 
 void TryFadeOutOldMapMusic(void)
