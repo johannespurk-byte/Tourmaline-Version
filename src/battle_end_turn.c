@@ -625,6 +625,25 @@ static bool32 HandleEndTurnFrostbite(struct BattleCalcValues *cv, enum BattlerId
     return effect;
 }
 
+// Tourmaline: the ringing of a dazed Pokémon's ears hurts it every turn
+static bool32 HandleEndTurnDaze(struct BattleCalcValues *cv, enum BattlerId battler)
+{
+    bool32 effect = FALSE;
+
+    gBattleStruct->eventState.endTurnBattler++;
+
+    if (gBattleMons[battler].status1 & STATUS1_DAZE
+     && IsBattlerPresent(battler)
+     && !IsAbilityAndRecord(battler, cv->abilities[battler], ABILITY_MAGIC_GUARD))
+    {
+        SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
+        BattleScriptCall(BattleScript_DazeTurnDmg);
+        effect = TRUE;
+    }
+
+    return effect;
+}
+
 static bool32 HandleEndTurnNightmare(struct BattleCalcValues *cv, enum BattlerId battler)
 {
     bool32 effect = FALSE;
@@ -1584,6 +1603,7 @@ static bool32 (*const sEndTurnEffectHandlers[])(struct BattleCalcValues *cv, enu
     [ENDTURN_POISON] = HandleEndTurnPoison,
     [ENDTURN_BURN] = HandleEndTurnBurn,
     [ENDTURN_FROSTBITE] = HandleEndTurnFrostbite,
+    [ENDTURN_DAZE] = HandleEndTurnDaze,
     [ENDTURN_NIGHTMARE] = HandleEndTurnNightmare,
     [ENDTURN_CURSE] = HandleEndTurnCurse,
     [ENDTURN_WRAP] = HandleEndTurnWrap,

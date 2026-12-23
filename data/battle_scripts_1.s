@@ -2868,6 +2868,33 @@ BattleScript_FrostbiteTurnDmg::
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_DoStatusTurnDmg
 
+@ Tourmaline: daze (patch_battle_rules.py)
+BattleScript_DazeTurnDmg::
+	printstring STRINGID_PKMNHURTBYDAZE
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_DoStatusTurnDmg
+
+BattleScript_BattlerDazeHealed::
+	printstring STRINGID_PKMNDAZEHEALED
+	waitmessage B_WAIT_TIME_LONG
+	updatestatusicon BS_SCRIPTING
+	return
+
+BattleScript_MoveEffectDaze::
+	statusanimation BS_EFFECT_BATTLER
+	printstring STRINGID_PKMNGOTDAZED
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_UpdateEffectStatusIconRet
+
+@ Tourmaline: a confused Pokémon pays a tenth of the damage it dealt
+BattleScript_ConfusionRecoil::
+	printstring STRINGID_ITHURTCONFUSION
+	waitmessage B_WAIT_TIME_LONG
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
+	tryfaintmon BS_ATTACKER
+	return
+
 BattleScript_MoveUsedIsFrozen::
 	printstring STRINGID_PKMNISFROZEN
 	waitmessage B_WAIT_TIME_LONG

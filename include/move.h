@@ -163,6 +163,7 @@ struct MoveInfo
     bool32 danceMove:1;
     bool32 windMove:1;
     bool32 slicingMove:1;
+    bool32 stabbingMove:1; // Tourmaline: horn and jab moves
     bool32 healingMove:1;
     bool32 minimizeDoubleDamage:1;
     // end of word
@@ -183,7 +184,7 @@ struct MoveInfo
     bool32 alwaysHitsOnSameType:1; // Always hits if user is of same type as move
     bool32 noAffectOnSameTypeTarget:1; // Fails if target is of same type as move
     bool32 accDecreaseIfUserNotSameType:1; // Accuracy is increased by 10% if user is of same type as move
-    bool32 padding1:15;
+    bool32 padding1:14;
     // end of word
 
     // Ban flags
@@ -458,6 +459,11 @@ static inline bool32 IsWindMove(enum Move moveId)
 static inline bool32 IsSlicingMove(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].slicingMove;
+}
+
+static inline bool32 IsStabbingMove(enum Move moveId)
+{
+    return gMovesInfo[SanitizeMoveId(moveId)].stabbingMove;
 }
 
 static inline bool32 IsHealingMove(enum Move moveId)

@@ -194,11 +194,11 @@ static enum CancelerResult CancelerAsleepOrFrozen(struct BattleCalcValues *cv)
     }
     else if (gBattleMons[cv->battlerAtk].status1 & STATUS1_FREEZE && !MoveThawsUser(cv->move))
     {
-        if (!RandomPercentage(RNG_FROZEN, (GetConfig(B_FREEZE_TURNS) >= GEN_CHAMPIONS ? 25 : 20)) && GetBattlerPartyState(cv->battlerAtk)->freezeTurns < 2)
+        // Tourmaline: frozen for exactly three turns
+        if (GetBattlerPartyState(cv->battlerAtk)->freezeTurns < 3)
         {
             result = CANCELER_RESULT_FAILURE;
-            if (GetConfig(B_FREEZE_TURNS) >= GEN_CHAMPIONS)
-                GetBattlerPartyState(cv->battlerAtk)->freezeTurns++;
+            GetBattlerPartyState(cv->battlerAtk)->freezeTurns++;
             gBattlescriptCurrInstr = BattleScript_MoveUsedIsFrozen;
         }
         else // unfreeze
@@ -434,8 +434,9 @@ static enum CancelerResult CancelerConfused(struct BattleCalcValues *cv)
 
         if (vol->confusionTimer)
         {
-             // confusion dmg
-            if (RandomPercentage(RNG_CONFUSION, (GetConfig(B_CONFUSION_SELF_DMG_CHANCE) >= GEN_7 ? 33 : 50)))
+             // Tourmaline: no more self-hits; the confused Pokémon pays a tenth of the damage it
+             // deals afterwards (MoveEndConfusionRecoil)
+            if (FALSE)
             {
                 gBattleCommunication[MULTISTRING_CHOOSER] = TRUE;
                 gBattlerTarget = gBattlerAttacker;
@@ -5499,6 +5500,31 @@ static enum MoveEndResult MoveEndFormChange(struct BattleCalcValues *cv)
     return result;
 }
 
+// Tourmaline: a confused Pokémon takes a tenth of the damage it dealt with its move
+static enum MoveEndResult MoveEndConfusionRecoil(struct BattleCalcValues *cv)
+{
+    enum MoveEndResult result = MOVEEND_RESULT_CONTINUE;
+    enum BattlerId battler = cv->battlerAtk;
+
+    if (gBattleMons[battler].volatiles.confusionTimer
+     && !gBattleStruct->unableToUseMove
+     && gBattleStruct->accumulatedDamage > 0
+     && gBattleStruct->battlerState[battler].originalBattlerPartyId == PARTY_SIZE
+     && IsBattlerAlive(battler)
+     && !IsAbilityAndRecord(battler, cv->abilities[battler], ABILITY_MAGIC_GUARD))
+    {
+        s32 damage = gBattleStruct->accumulatedDamage / 10;
+        if (damage < 1)
+            damage = 1;
+        SetPassiveDamageAmount(battler, damage);
+        BattleScriptCall(BattleScript_ConfusionRecoil);
+        result = MOVEEND_RESULT_RUN_SCRIPT;
+    }
+
+    gBattleScripting.moveendState++;
+    return result;
+}
+
 static enum MoveEndResult MoveEndLifeOrbShellBell(struct BattleCalcValues *cv)
 {
     enum MoveEndResult result = MOVEEND_RESULT_CONTINUE;
@@ -6212,6 +6238,7 @@ static enum MoveEndResult (*const sMoveEndHandlers[])(struct BattleCalcValues *c
     [MOVEEND_KEE_MARANGA_HP_THRESHOLD_ITEM_TARGET] = MoveEndKeeMarangaHpThresholdItemTarget,
     [MOVEEND_CARD_BUTTON] = MoveEndCardButton,
     [MOVEEND_FORM_CHANGE] = MoveEndFormChange,
+    [MOVEEND_CONFUSION_RECOIL] = MoveEndConfusionRecoil,
     [MOVEEND_LIFE_ORB_SHELL_BELL] = MoveEndLifeOrbShellBell,
     [MOVEEND_EMERGENCY_EXIT] = MoveEndEmergencyExit,
     [MOVEEND_MOVE_SWITCH_USER] = MoveEndMoveSwitchUser,
@@ -6502,6 +6529,8 @@ static enum MoveResult StatChangeBeforeChange(struct BattleCalcValues *cv)
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FREEZE;
             else if (status & STATUS1_FROSTBITE)
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FROSTBITE;
+            else if (status & STATUS1_DAZE)
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_DAZE;
 
             gBattleScripting.battler = cv->battlerAtk;
             gBattleMons[gBattlerAttacker].status1 = 0;

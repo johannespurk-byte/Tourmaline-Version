@@ -3541,6 +3541,8 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FREEZE;
                     if (gBattleMons[battler].status1 & STATUS1_FROSTBITE)
                         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FROSTBITE;
+                    else if (gBattleMons[battler].status1 & STATUS1_DAZE)
+                        gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_DAZE;
 
                     gBattleMons[battler].status1 = 0;
                     gBattleMons[battler].volatiles.nightmare = FALSE;
@@ -5507,6 +5509,17 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
         {
             abilityAffected = TRUE;
             battleScript = BattleScript_DoesntAffectScripting;
+        }
+        break;
+    case MOVE_EFFECT_DAZE: // Tourmaline: Sound and Ground types and Soundproof are immune
+        if (IS_BATTLER_OF_TYPE(battlerDef, TYPE_SOUND) || IS_BATTLER_OF_TYPE(battlerDef, TYPE_GROUND))
+        {
+            battleScript = BattleScript_DoesntAffectScripting;
+        }
+        else if (abilityDef == ABILITY_SOUNDPROOF)
+        {
+            abilityAffected = TRUE;
+            battleScript = BattleScript_AbilityProtectedTarget;
         }
         break;
     default:
@@ -10710,6 +10723,10 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
 
     u32 calc = gAccuracyStageRatios[buff].dividend * moveAcc;
     calc /= gAccuracyStageRatios[buff].divisor;
+
+    // Tourmaline: a dazed Pokémon aims worse
+    if (gBattleMons[battlerAtk].status1 & STATUS1_DAZE)
+        calc = (calc * 80) / 100;
 
     // Attacker's ability
     switch (cv->abilities[battlerAtk])

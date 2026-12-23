@@ -435,6 +435,7 @@ static const u8 *GetCureNonVolatileScript(u32 nonVolatile)
     if (nonVolatile & STATUS1_BURN)      return BattleScript_BattlerBurnHeal;
     if (nonVolatile & STATUS1_FREEZE)    return BattleScript_BattlerDefrosted;
     if (nonVolatile & STATUS1_FROSTBITE) return BattleScript_BattlerFrostbiteHealed;
+    if (nonVolatile & STATUS1_DAZE)      return BattleScript_BattlerDazeHealed;
     if (nonVolatile & STATUS1_PSN_ANY)   return BattleScript_BattlerPoisonHealed;
 
     errorf("Status cure script missing");
@@ -2943,6 +2944,7 @@ static void HandleSetEffectRefresh(struct BattleCalcValues *cv, struct SetEffect
         else if (status & STATUS1_BURN)         cureString = STRINGID_SCRCUREDBURN;
         else if (status & STATUS1_FREEZE)       cureString = STRINGID_PKMNWASDEFROSTED;
         else if (status & STATUS1_FROSTBITE)    cureString = STRINGID_PKMNFROSTBITEHEALED;
+        else if (status & STATUS1_DAZE)         cureString = STRINGID_PKMNDAZEHEALED;
         else if (status & STATUS1_SLEEP)        cureString = STRINGID_SCRCUREDSLEEP;
 
         gBattleScripting.battler = se->effectBattler;
@@ -4158,6 +4160,7 @@ static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct Se
     [MOVE_EFFECT_PARALYSIS] = HandleSetEffectNonVolatile,
     [MOVE_EFFECT_TOXIC] = HandleSetEffectNonVolatile,
     [MOVE_EFFECT_FROSTBITE] = HandleSetEffectNonVolatile,
+    [MOVE_EFFECT_DAZE] = HandleSetEffectNonVolatile,
     [MOVE_EFFECT_CONFUSION] = HandleSetEffectConfusion,
     [MOVE_EFFECT_FLINCH] = HandleSetEffectFlinch,
     [MOVE_EFFECT_ABSORB] = HandleSetEffectAbsorb,
@@ -4520,6 +4523,7 @@ static inline enum MoveEffect GetSynchronizeEffect(u32 status)
     if (status & STATUS1_PARALYSIS)    return MOVE_EFFECT_PARALYSIS;
     if (status & STATUS1_SLEEP)        return MOVE_EFFECT_SLEEP;
     if (status & STATUS1_FROSTBITE)    return MOVE_EFFECT_FREEZE_OR_FROSTBITE;
+    if (status & STATUS1_DAZE)         return MOVE_EFFECT_DAZE;
 
     return MOVE_EFFECT_NONE;
 }
@@ -4532,6 +4536,7 @@ enum StringID GetStatus1String(u32 status1)
     if (status1 & STATUS1_PARALYSIS)    return STRINGID_PKMNWASPARALYZED;
     if (status1 & STATUS1_SLEEP)        return STRINGID_PKMNFELLASLEEP;
     if (status1 & STATUS1_FROSTBITE)    return STRINGID_PKMNGOTFROSTBITE;
+    if (status1 & STATUS1_DAZE)         return STRINGID_PKMNGOTDAZED;
 
     return STRINGID_EMPTYSTRING3;
 }

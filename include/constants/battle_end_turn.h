@@ -21,6 +21,7 @@ enum EndTurnResolutionOrder
     ENDTURN_POISON,
     ENDTURN_BURN,
     ENDTURN_FROSTBITE,
+    ENDTURN_DAZE, // Tourmaline
     ENDTURN_NIGHTMARE,
     ENDTURN_CURSE,
     ENDTURN_WRAP,

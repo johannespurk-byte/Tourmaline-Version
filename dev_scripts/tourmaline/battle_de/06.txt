@@ -1,0 +1,5 @@
+# Tourmaline: the Sound-type status Benommen (patch_battle_rules.py)
+STRINGID_PKMNGOTDAZED = {B_EFF_NAME_WITH_PREFIX} ist vom Lärm benommen!
+STRINGID_PKMNHURTBYDAZE = {B_ATK_NAME_WITH_PREFIX} leidet unter dem Dröhnen in den Ohren!
+STRINGID_PKMNDAZEHEALED = {B_SCR_NAME_WITH_PREFIX} ist nicht mehr benommen!
+STRINGID_PKMNSITEMHEALEDDAZE = {B_SCR_NAME_WITH_PREFIX} ist dank {B_LAST_ITEM} nicht mehr benommen!

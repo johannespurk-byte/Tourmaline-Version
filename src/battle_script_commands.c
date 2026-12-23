@@ -1359,7 +1359,7 @@ void SetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId effectBattle
         gBattlescriptCurrInstr = BattleScript_MoveEffectBurn;
         break;
     case MOVE_EFFECT_FREEZE:
-        GetBattlerPartyState(effectBattler)->freezeTurns = 2;
+        GetBattlerPartyState(effectBattler)->freezeTurns = 0;  // Tourmaline: three turns
         gBattleMons[effectBattler].status1 |= STATUS1_FREEZE;
         gBattlescriptCurrInstr = BattleScript_MoveEffectFreeze;
         break;
@@ -1374,6 +1374,10 @@ void SetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId effectBattle
     case MOVE_EFFECT_FROSTBITE:
         gBattleMons[effectBattler].status1 |= STATUS1_FROSTBITE;
         gBattlescriptCurrInstr = BattleScript_MoveEffectFrostbite;
+        break;
+    case MOVE_EFFECT_DAZE:
+        gBattleMons[effectBattler].status1 |= STATUS1_DAZE;
+        gBattlescriptCurrInstr = BattleScript_MoveEffectDaze;
         break;
     default:
         break;
@@ -8449,6 +8453,8 @@ void BS_CureStatus(void)
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FREEZE;
     else if (status & STATUS1_FROSTBITE)
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FROSTBITE;
+    else if (status & STATUS1_DAZE)
+        gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_DAZE;
 
     gBattleScripting.battler = battler;
 
