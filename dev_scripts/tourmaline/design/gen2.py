@@ -262,3 +262,12 @@ fam('Lugia, Ho-Oh, Celebi: Original-Werte und ihre eigenen Tourmaline-Fähigkeit
     'HO_OH':  (None, [106, 130, 90, 90, 110, 154], None),
     'CELEBI': (None, [100, 100, 100, 100, 100, 100], None),
 })
+
+
+# Species whose data sits in a shared #define: MACRO_NAME: (label, types or None, stats or None, abilities or None)
+MACROS = [
+    ('Icognito (alle 28 Buchstaben): kann nur Kraftreserve und war mit 336 sehr schwach. Jetzt ein schneller '
+     'Sonder-Angreifer mit 450; Aufwertung und Analyse helfen der einen Attacke.', {
+        'UNOWN_MISC_INFO': ('Icognito (alle Buchstaben)', None, [60, 60, 60, 90, 120, 60], ['LEVITATE', 'TINTED_LENS', 'ANALYTIC']),
+    }),
+]
