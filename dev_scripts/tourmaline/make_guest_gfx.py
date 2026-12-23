@@ -65,13 +65,13 @@ def scale(img, size):
     return out
 
 
-def to_indexed(img):
+def to_indexed(img, method=Image.Quantize.MEDIANCUT):
     """15 colours plus transparent index 0, shared by the whole image."""
     px = img.load()
     solid = [px[x, y][:3] for y in range(img.height) for x in range(img.width) if px[x, y][3]]
     strip = Image.new('RGB', (len(solid), 1))
     strip.putdata(solid)
-    q = strip.quantize(15, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    q = strip.quantize(15, method=method, dither=Image.Dither.NONE)
     pal = q.getpalette()[:45]
     idx = list(q.getdata())
     out = Image.new('P', img.size, 0)
@@ -102,8 +102,8 @@ def front(img, w=64, h=64):
     return out
 
 
-def save(img, path):
-    to_indexed(img).save(path)
+def save(img, path, method=Image.Quantize.MEDIANCUT):
+    to_indexed(img, method).save(path)
     print('wrote', path)
 
 
@@ -207,3 +207,42 @@ for d, boxes in BOXES.items():
         frames[(d, n)] = (cell, cell.height - 1)
 frames[('down', 2)] = (frames[('down', 1)][0].transpose(Image.FLIP_LEFT_RIGHT), frames[('down', 1)][1])
 save(sheet(frames, feet=30), OW_OUT + 'zinnia.png')
+
+# ------------------------------------------------------------ N (sheet by Luckygirl88 and others on white, rows up/down/left/right)
+src = Image.open(SRC + 'n.png').convert('RGBA')
+white = lambda p: min(p) >= 185 and max(p) - min(p) <= 40   # white with JPEG noise
+
+
+def despeckle(img):
+    """Drop opaque pixels with fewer than two opaque neighbours and very light stray pixels at the edge."""
+    px = img.load()
+    w, h = img.size
+    drop = []
+    for x in range(w):
+        for y in range(h):
+            if not px[x, y][3]:
+                continue
+            nb = sum(1 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                     if 0 <= x + dx < w and 0 <= y + dy < h and px[x + dx, y + dy][3])
+            if nb < 2 or (nb < 4 and min(px[x, y][:3]) >= 170 and max(px[x, y][:3]) - min(px[x, y][:3]) <= 40):
+                drop.append((x, y))
+    for x, y in drop:
+        px[x, y] = (0, 0, 0, 0)
+    return img
+
+
+art = despeckle(remove_bg(src.crop((414, 252, 476, 338)), white))
+art = art.crop(art.getbbox())
+k = min(64 / art.width, 64 / art.height)
+# pixel art: keep the original colours (smooth scaling washes the green hair into the clothes)
+save(front(art.resize((round(art.width * k), round(art.height * k)), Image.NEAREST)), PIC_OUT + 'n.png',
+     Image.Quantize.MAXCOVERAGE)  # keeps the small green areas (hair) that median cut merges away
+XS = [(1, 34), (34, 67), (67, 101)]
+YS = {'up': (2, 37), 'down': (37, 72), 'left': (72, 104)}
+frames = {}
+for d, (y0, y1) in YS.items():
+    for n, (x0, x1) in enumerate(XS):
+        cell = despeckle(remove_bg(src.crop((x0, y0, x1, y1)), white))
+        cell = cell.crop(cell.getbbox())
+        frames[(d, n)] = (cell, cell.height - 1)
+save(sheet(frames, feet=31), OW_OUT + 'n.png')
