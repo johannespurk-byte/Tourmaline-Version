@@ -1746,6 +1746,12 @@ static void CB2_HandleStartMultiBattle(void)
     }
 }
 
+// Tourmaline: for the autopilot
+bool32 Tourmaline_IsChoosingAction(void)
+{
+    return gBattleMainFunc == HandleTurnActionSelectionState;
+}
+
 void BattleMainCB2(void)
 {
     // Tourmaline: battle animations play four times as fast. The anim script and its

@@ -31,9 +31,9 @@
 
 extern const u8 LittlerootTown_EventScript_RaidGuide[];
 
-enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_DONE };
+enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_FUZZ, AP_DONE };
 
-#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10
+#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11
 // the player's save, written into flash before it is loaded (autopilot.sav in the repo root)
 static const u8 sApSave[] = INCBIN_U8("autopilot.sav");
 #endif
@@ -133,7 +133,7 @@ void Autopilot_Frame(void)
         {
             ResetTasks();
             SetVBlankCallback(NULL);
-#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10
+#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11
             // the player's own save (pokeemerald.sav next to the ROM): continue it
             {
                 u32 sec;
@@ -172,6 +172,10 @@ void Autopilot_Frame(void)
             CreateScriptedWildMon(SPECIES_POOCHYENA, 3, ITEM_NONE);
             BattleSetup_StartScriptedWildBattle();
             sState = AP_RAID;
+#elif TOURMALINE_AUTOPILOT == 11
+            sState = AP_FUZZ;
+            sTimer = 0;
+            sWarps = 60;
 #elif TOURMALINE_AUTOPILOT == 5
             sState = AP_DOOR;
             sTimer = 0;
@@ -225,6 +229,103 @@ void Autopilot_Frame(void)
             ApExit(gBattleOutcome == B_OUTCOME_WON ? 0 : 10 + gBattleOutcome);
         }
         break;
+#if TOURMALINE_AUTOPILOT == 11
+    case AP_FUZZ:
+        // many wild battles; in battle n the buttons follow pattern n during the intro.
+        // n < 60: one A press n*3 frames after the battle starts; then hold A, hold B, mash A, mash B
+        {
+            u32 n = sWarps;
+            u32 t = sFrame - sMark;
+            if (sTimer == 0)
+            {
+                if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked())
+                {
+                    HealPlayerParty();
+                    CreateScriptedWildMon(SPECIES_POOCHYENA, 3, ITEM_NONE);
+                    BattleSetup_StartScriptedWildBattle();
+                    sTimer = 1;
+                    sMark = sFrame;
+                }
+            }
+            else if (sTimer == 1)
+            {
+                // the intro, up to the action menu
+                u32 keys = 0;
+                if (n < 60)
+                    keys = (t == 20 + n * 3) ? A_BUTTON : 0;
+                else if (n == 60)
+                    keys = A_BUTTON | 0x8000;
+                else if (n == 61)
+                    keys = B_BUTTON | 0x8000;
+                else if (n == 62)
+                    keys = (t % 2) ? A_BUTTON : 0;
+                else
+                    keys = (t % 2) ? B_BUTTON : 0;
+                if (keys & 0x8000)
+                {
+                    gMain.heldKeys |= keys & 0x7FFF;
+                    if (t % 8 == 0)
+                        gMain.newKeys |= keys & 0x7FFF;
+                    gMain.newAndRepeatedKeys |= keys & 0x7FFF;
+                }
+                else if (keys)
+                {
+                    gMain.newKeys |= keys;
+                    gMain.newAndRepeatedKeys |= keys;
+                    gMain.heldKeys |= keys;
+                }
+                if (gMain.inBattle && Tourmaline_IsChoosingAction() && t > 60 && !(keys & 0x8000))
+                {
+                    u32 w[2] = { n, t };
+                    ApLog("menu", 2, w);
+                    sTimer = 2;
+                }
+                else if (gMain.inBattle && Tourmaline_IsChoosingAction() && t > 1200)
+                {
+                    u32 w[2] = { n, t };
+                    ApLog("menu", 2, w);
+                    sTimer = 2;
+                }
+                else if (!gMain.inBattle && t > 300)
+                {
+                    u32 w[2] = { n, t };
+                    ApLog("ended", 2, w);
+                    sTimer = 2;
+                }
+                else if (t > 3000)
+                {
+                    u32 w[7] = { n, t, (u32)gMain.callback2, (u32)gBattleMainFunc, (u32)gBattlerControllerFuncs[0], (u32)gBattlescriptCurrInstr, gBattleControllerExecFlags };
+                    ApLog("STUCK", 7, w);
+                    ApExit(30);
+                }
+            }
+            else
+            {
+                if (gMain.inBattle)
+                    PressA();
+                if (!gMain.inBattle && gMain.callback2 == CB2_Overworld)
+                {
+                    if (sFrame % 120 == 0)
+                    {
+                        // a scripted battle without a script leaves the controls locked
+                        UnlockPlayerFieldControls();
+                    }
+                    if (ArePlayerFieldControlsLocked())
+                        break;
+                    sTimer = 0;
+                    if (++sWarps == 64)
+                        ApExit(0);
+                }
+                else if (t > 9000)
+                {
+                    u32 w[6] = { n, t, (u32)gMain.callback2, (u32)gBattleMainFunc, (u32)gBattlerControllerFuncs[0], (u32)gBattlescriptCurrInstr };
+                    ApLog("STUCK2", 6, w);
+                    ApExit(31);
+                }
+            }
+        }
+        break;
+#endif
     case AP_DOOR:
         // walks into the Pokémon Center of Oldale Town and out again
         {
@@ -271,7 +372,7 @@ void Autopilot_Frame(void)
         }
         break;
     }
-    if (sFrame > 60 * 60 * 8)
+    if (sFrame > 60 * 60 * (TOURMALINE_AUTOPILOT == 11 ? 200 : 8))
     {
         LogBattleState();
         ApExit(99);
