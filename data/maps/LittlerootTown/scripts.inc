@@ -924,9 +924,9 @@ LittlerootTown_Text_WaitPlayer:
 LittlerootTown_Text_WearTheseRunningShoes:
 	tm_de 1170
 	.string "MOM: {PLAYER}! {PLAYER}! Did you\n"
-	.string "introduce yourself to PROF. BIRCH?\p"
+	.string "introduce yourself to PROF. CEDAR?\p"
 	.string "Oh! What an adorable POKéMON!\n"
-	.string "You got it from PROF. BIRCH. How nice!\p"
+	.string "You got it from PROF. CEDAR. How nice!\p"
 	.string "You're your father's child, all right.\n"
 	.string "You look good together with POKéMON!\p"
 	.string "Here, honey! If you're going out on an\n"
@@ -966,10 +966,10 @@ LittlerootTown_Text_CanUsePCToStoreItems:
 
 LittlerootTown_Text_BirchSpendsDaysInLab:
 	tm_de 1155
-	.string "PROF. BIRCH spends days in his LAB\n"
+	.string "PROF. CEDAR spends days in his LAB\n"
 	.string "studying, then he'll suddenly go out in\l"
 	.string "the wild to do more research…\p"
-	.string "When does PROF. BIRCH spend time\n"
+	.string "When does PROF. CEDAR spend time\n"
 	.string "at home?$"
 
 LittlerootTown_Text_IfYouGoInGrassPokemonWillJumpOut:
@@ -995,7 +995,7 @@ LittlerootTown_Text_CanYouGoSeeWhatsHappening:
 
 LittlerootTown_Text_YouSavedBirch:
 	tm_de 1171
-	.string "You saved PROF. BIRCH!\n"
+	.string "You saved PROF. CEDAR!\n"
 	.string "I'm so glad!$"
 
 LittlerootTown_Text_GoodLuckCatchingPokemon:
@@ -1010,7 +1010,7 @@ LittlerootTown_Text_TownSign:
 
 LittlerootTown_Text_ProfBirchsLab:
 	tm_de 1166
-	.string "PROF. BIRCH'S POKéMON LAB$"
+	.string "PROF. CEDAR'S POKéMON LAB$"
 
 LittlerootTown_Text_PlayersHouse:
 	tm_de 1164
@@ -1018,11 +1018,11 @@ LittlerootTown_Text_PlayersHouse:
 
 LittlerootTown_Text_ProfBirchsHouse:
 	tm_de 1165
-	.string "PROF. BIRCH'S HOUSE$"
+	.string "PROF. CEDAR'S HOUSE$"
 
 LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 	tm_de 1154
-	.string "PROF. BIRCH: Well, well, {PLAYER}{KUN}!\n"
+	.string "PROF. CEDAR: Well, well, {PLAYER}{KUN}!\n"
 	.string "That was good work out there!\p"
 	.string "I knew there was something special\n"
 	.string "about you when I first saw you,\l"

@@ -8,6 +8,8 @@
 #include "constants/tourmaline_totems.h"
 #include "battle_main.h"
 #ifdef TOURMALINE_AUTOPILOT
+#include "gpu_regs.h"
+#include "new_game.h"
 #include "main.h"
 #include "battle.h"
 #include "battle_main.h"
@@ -38,7 +40,7 @@
 
 extern const u8 LittlerootTown_EventScript_RaidGuide[];
 
-enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_FUZZ, AP_OPTIONS, AP_DONE };
+enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_FUZZ, AP_OPTIONS, AP_DONE, AP_PROF };
 
 #if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11 || TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 13
 // the player's save, written into flash before it is loaded (autopilot.sav in the repo root)
@@ -112,6 +114,104 @@ static void PressA(void)
     }
 }
 
+#if TOURMALINE_AUTOPILOT == 14 || TOURMALINE_AUTOPILOT == 15
+// Writes the screen to the log ("AP scr ..." lines): the GPU registers, the palette, OAM and VRAM
+// as hex. dev_scripts/tourmaline/ap_screens.py turns them into pictures.
+static void ApDumpBytes(const char *label, const u8 *src, u32 size)
+{
+    u32 off, i;
+
+    for (off = 0; off < size; off += 100)
+    {
+        char *p = REG_DEBUG_STRING;
+        p = PutStr(p, "AP scr ");
+        p = PutStr(p, label);
+        *p++ = ' ';
+        for (i = 16; i <= 16; i -= 4)
+            *p++ = "0123456789abcdef"[(off >> i) & 0xF];
+        *p++ = ' ';
+        for (i = 0; i < 100 && off + i < size; i++)
+        {
+            *p++ = "0123456789abcdef"[src[off + i] >> 4];
+            *p++ = "0123456789abcdef"[src[off + i] & 0xF];
+        }
+        *p = '\0';
+        REG_DEBUG_FLAGS = 3 | 0x100;
+    }
+}
+
+static void ApDumpScreen(u32 step)
+{
+    u16 regs[0x30];
+    u32 i, v[2] = { sFrame, step };
+
+    for (i = 0; i < 0x30; i++)
+        regs[i] = GetGpuReg(i * 2);
+    ApLog("shot", 2, v);
+    ApDumpBytes("io", (const u8 *)regs, sizeof(regs));
+    ApDumpBytes("pal", (const u8 *)PLTT, PLTT_SIZE);
+    ApDumpBytes("oam", (const u8 *)OAM, OAM_SIZE);
+    ApDumpBytes("vram", (const u8 *)VRAM, 0x18000);
+}
+
+static void ApPress(u16 keys)
+{
+    gMain.newKeys |= keys;
+    gMain.newAndRepeatedKeys |= keys;
+    gMain.heldKeys |= keys;
+}
+
+// plays the scene with button presses; a picture 50 frames after each new step
+static void ApProfFrame(void)
+{
+    u32 step = Autopilot_ProfStep();
+
+    if (step != sMark)
+    {
+        sMark = step;
+        sTimer = 0;
+        sSeenBattle = FALSE; // here: "picture taken"
+    }
+    sTimer++;
+    if (!sSeenBattle && sTimer == 50 && sWarps < 40)
+    {
+        ApDumpScreen(step);
+        sSeenBattle = TRUE;
+        sWarps++;
+    }
+    if (Autopilot_InBuilder())
+    {
+        // change the head, roll the dice, take a picture of each, then DONE
+        switch (sTimer)
+        {
+        case 70:  ApPress(DPAD_RIGHT); break;
+        case 90:  ApPress(DPAD_DOWN); break;
+        case 100: ApPress(DPAD_RIGHT); break;
+        case 130: ApDumpScreen(step); break;
+        case 140: case 148: case 156: case 164: case 172: case 180: ApPress(DPAD_DOWN); break;
+        case 190: ApPress(A_BUTTON); break;
+        case 230: ApDumpScreen(step); break;
+        case 240: ApPress(DPAD_DOWN); break;
+        case 250: ApPress(A_BUTTON); break;
+        }
+    }
+    else if (!Autopilot_InMainMenu())
+    {
+        // the naming screen: START jumps to OK, then A
+        if (gMain.callback2 == CB2_NewGame)
+            ApExit(0);
+        if (sFrame % 60 == 20)
+            ApPress(START_BUTTON);
+        else if (sFrame % 60 == 50)
+            ApPress(A_BUTTON);
+    }
+    else if (sTimer > 60 && sTimer % 20 == 0)
+    {
+        ApPress(A_BUTTON);
+    }
+}
+#endif
+
 static void LogBattleState(void)
 {
     u32 v[9];
@@ -151,13 +251,21 @@ void Autopilot_Frame(void)
             v[1] = gSaveFileStatus;
             ApLog("loadsave", 2, v);
             SetMainCallback2(CB2_ContinueSavedGame);
+#elif TOURMALINE_AUTOPILOT == 14 || TOURMALINE_AUTOPILOT == 15
+            gSaveBlock2Ptr->optionsLanguage = (TOURMALINE_AUTOPILOT == 15); // 0 = German, 1 = English
+            Autopilot_StartProfessorScene();
 #else
             SetMainCallback2(CB2_NewGame);
 #endif
-            sState = AP_WAIT_OW;
+            sState = (TOURMALINE_AUTOPILOT == 14 || TOURMALINE_AUTOPILOT == 15) ? AP_PROF : AP_WAIT_OW;
             sTimer = 0;
         }
         break;
+#if TOURMALINE_AUTOPILOT == 14 || TOURMALINE_AUTOPILOT == 15
+    case AP_PROF:
+        ApProfFrame();
+        break;
+#endif
     case AP_WAIT_OW:
         if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked())
             sTimer++;

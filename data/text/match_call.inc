@@ -2642,7 +2642,7 @@ MatchCall_Text_May14::
 MatchCall_Text_May15::
 	tm_de 1385
 	.string "MAY: There isn't a single TRAINER\n"
-	.string "left in HOENN who doesn't know who\l"
+	.string "left in ETERNIA who doesn't know who\l"
 	.string "you are, {PLAYER}{KUN}!\p"
 	.string "When I tell people that I'm friends\n"
 	.string "with you, {PLAYER}{KUN}, they're all\l"
@@ -2783,7 +2783,7 @@ MatchCall_Text_Brendan14::
 MatchCall_Text_Brendan15::
 	tm_de 1359
 	.string "BRENDAN: There isn't a TRAINER in\n"
-	.string "all of HOENN who doesn't know who\l"
+	.string "all of ETERNIA who doesn't know who\l"
 	.string "you are, {PLAYER}!\p"
 	.string "When I tell people that I'm friends\n"
 	.string "with you, {PLAYER}, they get pretty\l"
@@ -3066,7 +3066,7 @@ MatchCall_Text_Steven7::
 
 MatchCall_Text_BirchRegisterCall:
 	tm_de 1348
-	.string "PROF. BIRCH: Oh, {PLAYER}{KUN}!\n"
+	.string "PROF. CEDAR: Oh, {PLAYER}{KUN}!\n"
 	.string "I've already heard about you!\p"
 	.string "It seems your POKéNAV's been\n"
 	.string "upgraded with MATCH CALL.\p"
@@ -3078,12 +3078,12 @@ MatchCall_Text_BirchRegisterCall:
 
 MatchCall_Text_RegisteredBirch:
 	tm_de 1419
-	.string "Registered PROF. BIRCH\n"
+	.string "Registered PROF. CEDAR\n"
 	.string "in the POKéNAV.$"
 
 MatchCall_Text_UnusedProfBirch:
 	tm_de 1443
-	.string "PROF. BIRCH: When one has both\n"
+	.string "PROF. CEDAR: When one has both\n"
 	.string "the POKéDEX and POKéNAV, studying\l"
 	.string "POKéMON becomes more fun, eh?$"
 

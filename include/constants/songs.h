@@ -280,7 +280,8 @@
 // Music
 #define START_MUS                   350
 
-#define MUS_LITTLEROOT_TEST         350 // MUS_TETSUJI          // Unused, likely a test track.
+#define MUS_TM_BUILDER              350 // Tourmaline: the character builder (this slot was the unused MUS_LITTLEROOT_TEST)
+#define MUS_LITTLEROOT_TEST         MUS_TM_BUILDER
 #define MUS_GSC_ROUTE38             351 // MUS_FIELD13          // Unused, likely a test track.
 #define MUS_CAUGHT                  352 // MUS_KACHI22
 #define MUS_VICTORY_WILD            353 // MUS_KACHI2

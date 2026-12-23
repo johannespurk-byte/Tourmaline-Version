@@ -95,7 +95,7 @@ LilycoveCity_CoveLilyMotel_2F_Text_ImTheProgrammer:
 LilycoveCity_CoveLilyMotel_2F_Text_ImTheGraphicArtist:
 	tm_de 825
 	.string "I'm the GRAPHIC ARTIST! Aren't the\n"
-	.string "POKéMON of HOENN interesting?$"
+	.string "POKéMON of ETERNIA interesting?$"
 
 LilycoveCity_CoveLilyMotel_2F_Text_GirlsAreCute:
 	tm_de 824

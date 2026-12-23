@@ -7317,7 +7317,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             "According to an article in a\n"
             "dubious magazine, this Pokémon has some\n"
             "connection to Mega Evolution that\n"
-            "occurs in Hoenn."),
+            "occurs in Eternia."),
         .pokemonScale = 356,
         .pokemonOffset = 17,
         .trainerScale = 256,

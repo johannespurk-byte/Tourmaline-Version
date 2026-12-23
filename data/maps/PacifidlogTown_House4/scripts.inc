@@ -30,7 +30,7 @@ PacifidlogTown_House4_EventScript_No::
 PacifidlogTown_House4_Text_PeopleSawHighFlyingPokemon:
 	tm_de 2202
 	.string "People were saying they saw a POKéMON\n"
-	.string "flying high above HOENN.\p"
+	.string "flying high above ETERNIA.\p"
 	.string "Is it flying around all the time?\n"
 	.string "Doesn't it need to rest somewhere?$"
 

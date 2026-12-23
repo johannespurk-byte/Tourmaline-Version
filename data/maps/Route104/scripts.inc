@@ -1082,7 +1082,7 @@ Route104_Text_PrettyPetalFlowShop:
 Route104_Text_TrainerTipsDoubleBattles:
 	tm_de 2592
 	.string "TRAINER TIPS\p"
-	.string "In the HOENN region there are pairs\n"
+	.string "In the ETERNIA region there are pairs\n"
 	.string "of TRAINERS who challenge others\l"
 	.string "for 2-on-2 POKéMON battles called\l"
 	.string "DOUBLE BATTLES.\p"

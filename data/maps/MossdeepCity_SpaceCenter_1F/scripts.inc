@@ -322,8 +322,8 @@ MossdeepCity_SpaceCenter_1F_Text_FoundThisYouCanHaveIt:
 
 MossdeepCity_SpaceCenter_1F_Text_HoennFamousForMeteorShowers:
 	tm_de 1891
-	.string "The HOENN region has been famous for \n"
-	.string "its meteor showers for a long time.$"
+	.string "The ETERNIA region has been famous\n"
+	.string "for its meteor showers for a long time.$"
 
 MossdeepCity_SpaceCenter_1F_Text_MagmaCantStealFuelTakeThis:
 	tm_de 1892

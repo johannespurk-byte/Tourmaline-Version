@@ -303,7 +303,7 @@ MauvilleCity_BikeShop_Text_HowToTurnMachBike:
 MauvilleCity_BikeShop_Text_SandySlopes:
 	tm_de 1494
 	.string "There are small sandy slopes\n"
-	.string "throughout the HOENN region.\p"
+	.string "throughout the ETERNIA region.\p"
 	.string "The loose, crumbly sand makes it\n"
 	.string "impossible to climb normally.\p"
 	.string "But if you have a MACH BIKE, you can\n"

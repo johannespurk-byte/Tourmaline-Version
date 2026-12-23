@@ -726,7 +726,7 @@ gTVTrainerFanClubSpecialText00::
 	.string "TRAINER FAN CLUB\n"
 	.string "{STR_VAR_1} SPECIAL!\p"
 	.string "This is a special presentation for\n"
-	.string "the fans of {STR_VAR_1} all over HOENN!\p"
+	.string "the fans of {STR_VAR_1} all over ETERNIA!\p"
 	.string "Today, we ask the question, “What do\n"
 	.string "people think of {STR_VAR_1}?”\p"
 	.string "We posed the question to {STR_VAR_2}\n"
@@ -1435,7 +1435,7 @@ TrendWatcher_Text_Outro::
 
 gTVHoennTreasureInvestigatorsText00::
 	tm_de 5329
-	.string "HOENN TREASURE INVESTIGATORS!\p"
+	.string "ETERNIA TREASURE INVESTIGATORS!\p"
 	.string "Hi, gang!\n"
 	.string "Score any secret items lately?\p"
 	.string "As always, we'll examine eyewitness\n"
@@ -1783,7 +1783,7 @@ gTVPokemonLotteryWinnerFlashReportText00::
 	.string "This has been a live broadcast from\n"
 	.string "the LILYCOVE DEPARTMENT STORE,\l"
 	.string "offering you the greatest selection\l"
-	.string "in all HOENN!$"
+	.string "in all ETERNIA!$"
 
 gTVThePokemonBattleSeminarText00::
 	tm_de 5421
@@ -2216,7 +2216,7 @@ gTVPokemonNewsBattleFrontierText18::
 
 gTVWhatsNo1InHoennTodayText00::
 	tm_de 5454
-	.string "WHAT'S NO. 1 IN HOENN TODAY?\n"
+	.string "WHAT'S NO. 1 IN ETERNIA TODAY?\n"
 	.string "Yes, it's that time again!\p"
 	.string "Hello, viewers! Are you giving your\n"
 	.string "best at whatever you do?\p"

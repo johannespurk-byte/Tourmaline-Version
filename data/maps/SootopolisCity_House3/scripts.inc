@@ -40,7 +40,7 @@ SootopolisCity_House3_Text_LonesomeTryWorkingHarder:
 SootopolisCity_House3_Text_TrainerFanClubWasWild:
 	tm_de 4846
 	.string "Dedicated fans come over from even\n"
-	.string "outside of HOENN.\p"
+	.string "outside of ETERNIA.\p"
 	.string "It was really wild when I went to the\n"
 	.string "TRAINER FAN CLUB in LILYCOVE.$"
 

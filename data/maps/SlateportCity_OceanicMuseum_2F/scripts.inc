@@ -418,9 +418,9 @@ SlateportCity_OceanicMuseum_2F_Text_PressureExperiment:
 
 SlateportCity_OceanicMuseum_2F_Text_HoennModel:
 	tm_de 4635
-	.string "“MODEL OF HOENN REGION”\p"
+	.string "“MODEL OF ETERNIA REGION”\p"
 	.string "It's a miniature diorama of the\n"
-	.string "HOENN region.\p"
+	.string "ETERNIA region.\p"
 	.string "Where is LITTLEROOT TOWN on this?$"
 
 SlateportCity_OceanicMuseum_2F_Text_DeepSeawaterDisplay:

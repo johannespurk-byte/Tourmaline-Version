@@ -119,7 +119,7 @@ SootopolisCity_Gym_B1F_Text_ConniePostBattle:
 SootopolisCity_Gym_B1F_Text_BridgetIntro:
 	tm_de 4821
 	.string "The POKéMON GYM of the highest level\n"
-	.string "in the HOENN region…\p"
+	.string "in the ETERNIA region…\p"
 	.string "That's the SOOTOPOLIS GYM.$"
 
 SootopolisCity_Gym_B1F_Text_BridgetDefeat:

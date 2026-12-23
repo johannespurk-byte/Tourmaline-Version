@@ -339,7 +339,7 @@ MauvilleCity_PokemonCenter_1F_Text_TrendsStartedStory::
 	.string "This TRAINER started new trends\n"
 	.string "{STR_VAR_1} times!\p"
 	.string "{STR_VAR_3} is setting trends for all\n"
-	.string "the HOENN region!$"
+	.string "the ETERNIA region!$"
 
 MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedTitle::
 	tm_de 1576

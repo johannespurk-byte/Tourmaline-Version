@@ -182,7 +182,7 @@ SSTidalRooms_Text_NaomiPostBattle:
 	.string "A world cruise on a luxury liner has its\n"
 	.string "charms, I must say…\p"
 	.string "But, I will admit there is an appealing\n"
-	.string "side to touring HOENN by ferry.$"
+	.string "side to touring ETERNIA by ferry.$"
 
 SSTidalRooms_Text_NotSuspiciousTakeThis:
 	tm_de 4365

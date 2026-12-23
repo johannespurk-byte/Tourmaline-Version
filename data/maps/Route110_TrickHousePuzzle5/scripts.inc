@@ -965,7 +965,7 @@ Route110_TrickHousePuzzle5_Text_Mechadoll2Quiz2:
 	tm_de 2962
 	.string "MECHADOLL 2 QUIZ.\p"
 	.string "Which of these POKéMON was chasing\n"
-	.string "PROF. BIRCH?$"
+	.string "PROF. CEDAR?$"
 
 Route110_TrickHousePuzzle5_Text_Mechadoll2Quiz3:
 	tm_de 2963

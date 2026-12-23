@@ -478,7 +478,7 @@ DewfordTown_Gym_Text_BrawlyPostRematch:
 	tm_de 320
 	.string "BRAWLY: Battling is vast and it's deep.\n"
 	.string "You can't see the bottom.\l"
-	.string "It's just like the sea of HOENN!$"
+	.string "It's just like the sea of ETERNIA!$"
 
 DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons:
 	tm_de 323

@@ -240,7 +240,7 @@ EverGrandeCity_ChampionsRoom_Text_IntroSpeech:
 	.string "others like you have achieved.\p"
 	.string "Now!\p"
 	.string "Who can most elegantly dance with\n"
-	.string "their POKéMON in HOENN?\p"
+	.string "their POKéMON in ETERNIA?\p"
 	.string "Show me right here and now!$"
 
 EverGrandeCity_ChampionsRoom_Text_Defeat:
@@ -267,7 +267,7 @@ EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech:
 	.string "You now stand at the glorious peak\n"
 	.string "of the POKéMON LEAGUE.\p"
 	.string "I now proclaim you to be the new\n"
-	.string "HOENN region…$"
+	.string "ETERNIA region…$"
 
 EverGrandeCity_ChampionsRoom_Text_MayAdvice:
 	tm_de 430
@@ -297,7 +297,7 @@ EverGrandeCity_ChampionsRoom_Text_BrendanYouveWon:
 
 EverGrandeCity_ChampionsRoom_Text_BirchArriveRatePokedex:
 	tm_de 423
-	.string "PROF. BIRCH: See?\n"
+	.string "PROF. CEDAR: See?\n"
 	.string "What did I tell you, {RIVAL}?\p"
 	.string "Didn't I tell you that you don't need\n"
 	.string "to worry about {PLAYER}{KUN}?\p"
@@ -314,7 +314,7 @@ EverGrandeCity_ChampionsRoom_Text_BirchArriveRatePokedex:
 
 EverGrandeCity_ChampionsRoom_Text_BirchCongratulations:
 	tm_de 424
-	.string "PROF. BIRCH: Anyways,\n"
+	.string "PROF. CEDAR: Anyways,\n"
 	.string "congratulations!\p"
 	.string "Now, go proudly into the final room!$"
 
@@ -331,7 +331,7 @@ EverGrandeCity_ChampionsRoom_Text_WallaceWaitOutside:
 	.string "From here on, only those TRAINERS who\n"
 	.string "have become CHAMPIONS may enter.\p"
 	.string "You'll have to wait outside with\n"
-	.string "PROF. BIRCH.$"
+	.string "PROF. CEDAR.$"
 
 EverGrandeCity_ChampionsRoom_Text_MayCongratulations:
 	tm_de 431

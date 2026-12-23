@@ -246,6 +246,11 @@ static void Task_NewGameBirchSpeech_FadePlayerToWhite(u8);
 static void Task_NewGameBirchSpeech_Cleanup(u8);
 static void SpriteCB_Null(struct Sprite *);
 static void Task_NewGameBirchSpeech_ReturnFromNamingScreenShowTextbox(u8);
+static void Task_Tourmaline_Legend(u8);
+static void Task_Tourmaline_BuilderAskLook(u8);
+static void Task_Tourmaline_BuilderLookYesNo(u8);
+static void Tourmaline_ShowNameBox(void);
+static void Tourmaline_HideNameBox(void);
 
 // .rodata
 
@@ -1275,6 +1280,47 @@ static void Tourmaline_StartMainMenuScene(void)
         CreateTask(Task_Tourmaline_SceneLife, 3);
 }
 
+// ---------------------------------------------------------------- Tourmaline: name box
+
+// The professor's name above the text box while he speaks. Its tiles are those of the old
+// language window (window 1), which the scene does not use any more.
+static EWRAM_DATA u8 sNameBoxWindowId = 0;
+
+static const struct WindowTemplate sNameBoxWindowTemplate =
+{
+    .bg = 0,
+    .tilemapLeft = 3,
+    .tilemapTop = 11,
+    .width = 8,
+    .height = 2,
+    .paletteNum = 15,
+    .baseBlock = 0x6D,
+};
+
+static void Tourmaline_ShowNameBox(void)
+{
+    static const u8 sColors[3] = {1, 2, 3};
+    const u8 *name = TM_TEXT(COMPOUND_STRING("PROF. CEDAR"), COMPOUND_STRING("PROF. ZEDER"));
+
+    if (sNameBoxWindowId == WINDOW_NONE)
+        sNameBoxWindowId = AddWindow(&sNameBoxWindowTemplate);
+    DrawMainMenuWindowBorder(&sNameBoxWindowTemplate, 0xF3);
+    FillWindowPixelBuffer(sNameBoxWindowId, PIXEL_FILL(1));
+    AddTextPrinterParameterized3(sNameBoxWindowId, FONT_NORMAL, (8 * 8 - GetStringWidth(FONT_NORMAL, name, 0)) / 2, 0,
+                                 sColors, TEXT_SKIP_DRAW, name);
+    PutWindowTilemap(sNameBoxWindowId);
+    CopyWindowToVram(sNameBoxWindowId, COPYWIN_FULL);
+}
+
+static void Tourmaline_HideNameBox(void)
+{
+    if (sNameBoxWindowId == WINDOW_NONE)
+        return;
+    NewGameBirchSpeech_ClearGenderWindow(sNameBoxWindowId, TRUE);
+    RemoveWindow(sNameBoxWindowId);
+    sNameBoxWindowId = WINDOW_NONE;
+}
+
 // ---------------------------------------------------------------- Tourmaline: language menu
 
 // Tourmaline: the language is chosen before the intro now (src/tourmaline_intro.c)
@@ -1322,6 +1368,7 @@ static void Task_NewGameBirchSpeech_Init(u8 taskId)
     FreeAllSpritePalettes();
     ResetAllPicSprites();
     AddBirchSpeechObjects(taskId);
+    sNameBoxWindowId = WINDOW_NONE;
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     gTasks[taskId].tBG1HOFS = 0;
     gTasks[taskId].func = Task_Tourmaline_WaitToShowLanguageMenu;
@@ -1372,6 +1419,7 @@ static void Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome(u8 taskId)
             PutWindowTilemap(0);
             CopyWindowToVram(0, COPYWIN_GFX);
             NewGameBirchSpeech_ClearWindow(0);
+            Tourmaline_ShowNameBox();
             StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_Birch_Welcome, gText_Birch_Welcome_DE));
             AddTextPrinterForMessage(TRUE);
             gTasks[taskId].func = Task_NewGameBirchSpeech_ThisIsAPokemon;
@@ -1395,6 +1443,19 @@ static void Task_NewGameBirchSpeech_MainSpeech(u8 taskId)
     if (!RunTextPrintersAndIsPrinter0Active())
     {
         StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_Birch_MainSpeech, gText_Birch_MainSpeech_DE));
+        AddTextPrinterForMessage(TRUE);
+        gTasks[taskId].func = Task_Tourmaline_Legend;
+    }
+}
+
+// Tourmaline: the sun goes down while PROF. ZEDER tells the legend of the Tourmaline
+static void Task_Tourmaline_Legend(u8 taskId)
+{
+    if (!RunTextPrintersAndIsPrinter0Active())
+    {
+        Tourmaline_StartSceneMood(MOOD_NIGHT);
+        PlaySE(SE_M_MOONLIGHT);
+        StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_Birch_Legend, gText_Birch_Legend_DE));
         AddTextPrinterForMessage(TRUE);
         gTasks[taskId].func = Task_NewGameBirchSpeech_AndYouAre;
     }
@@ -1464,6 +1525,7 @@ static void Task_NewGameBirchSpeech_StartBirchLotadPlatformFade(u8 taskId)
         NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 2);
         NewGameBirchSpeech_StartFadePlatformIn(taskId, 1);
         Tourmaline_StartSceneMood(MOOD_NIGHT);
+        Tourmaline_HideNameBox();
         gTasks[taskId].tTimer = 64;
         gTasks[taskId].func = Task_NewGameBirchSpeech_SlidePlatformAway;
     }
@@ -1531,12 +1593,14 @@ enum
     BUILDER_ROW_HAT,
     BUILDER_ROW_TOP,
     BUILDER_ROW_BOTTOM,
+    BUILDER_ROW_RANDOM,
     BUILDER_ROW_DONE,
     BUILDER_ROW_COUNT,
 };
 
 #define BUILDER_PAL_TAG      0x7A10
-#define BUILDER_ROW_HEIGHT   12
+#define BUILDER_ROW_HEIGHT   9
+#define BUILDER_ROWS_Y       13  // below the title
 #define BUILDER_TURN_FRAMES  72
 #define BUILDER_PIC_X        198
 #define BUILDER_WALKER_X     142
@@ -1578,6 +1642,7 @@ static const u8 *const sBuilderRowLabels[BUILDER_ROW_COUNT] =
     [BUILDER_ROW_HAT]    = COMPOUND_STRING("HAT"),
     [BUILDER_ROW_TOP]    = COMPOUND_STRING("TOP"),
     [BUILDER_ROW_BOTTOM] = COMPOUND_STRING("BOTTOM"),
+    [BUILDER_ROW_RANDOM] = COMPOUND_STRING("RANDOM"),
     [BUILDER_ROW_DONE]   = COMPOUND_STRING("DONE"),
 };
 
@@ -1590,6 +1655,7 @@ static const u8 *const sBuilderRowLabels_DE[BUILDER_ROW_COUNT] =
     [BUILDER_ROW_HAT]    = COMPOUND_STRING("MÜTZE"),
     [BUILDER_ROW_TOP]    = COMPOUND_STRING("SHIRT"),
     [BUILDER_ROW_BOTTOM] = COMPOUND_STRING("HOSE"),
+    [BUILDER_ROW_RANDOM] = COMPOUND_STRING("ZUFALL"),
     [BUILDER_ROW_DONE]   = COMPOUND_STRING("FERTIG"),
 };
 
@@ -1614,6 +1680,7 @@ static u32 Builder_GetValueCount(u32 row)
     case BUILDER_ROW_HEAD:
     case BUILDER_ROW_OUTFIT:
         return PLAYER_PART_COUNT;
+    case BUILDER_ROW_RANDOM:
     case BUILDER_ROW_DONE:
         return 0;
     default:
@@ -1640,18 +1707,22 @@ static const u8 *Builder_GetValueName(u32 row)
 
 static void Builder_DrawRows(void)
 {
-    static const u8 sColors[3] = {1, 2, 3};
+    static const u8 sColors[3] = {TEXT_COLOR_TRANSPARENT, 2, 3};
+    const u8 *title = TM_TEXT(COMPOUND_STRING("YOUR LOOK"), COMPOUND_STRING("DEIN AUSSEHEN"));
     u8 *str;
     u32 row;
 
     FillWindowPixelBuffer(sBuilder->windowId, PIXEL_FILL(1));
+    AddTextPrinterParameterized3(sBuilder->windowId, FONT_SMALL, (13 * 8 - GetStringWidth(FONT_SMALL, title, 0)) / 2, 0,
+                                 sColors, TEXT_SKIP_DRAW, title);
+    FillWindowPixelRect(sBuilder->windowId, PIXEL_FILL(3), 4, 11, 13 * 8 - 8, 1);
     for (row = 0; row < BUILDER_ROW_COUNT; row++)
     {
-        u32 y = 1 + row * BUILDER_ROW_HEIGHT;
+        u32 y = BUILDER_ROWS_Y + row * BUILDER_ROW_HEIGHT;
         if (row == sBuilder->cursor)
             AddTextPrinterParameterized3(sBuilder->windowId, FONT_SMALL, 0, y, sColors, TEXT_SKIP_DRAW, COMPOUND_STRING("{RIGHT_ARROW}"));
         AddTextPrinterParameterized3(sBuilder->windowId, FONT_SMALL, 8, y, sColors, TEXT_SKIP_DRAW, TM_TEXT(sBuilderRowLabels[row], sBuilderRowLabels_DE[row]));
-        if (row != BUILDER_ROW_DONE)
+        if (Builder_GetValueCount(row) != 0)
         {
             str = StringCopy(gStringVar4, COMPOUND_STRING("{LEFT_ARROW}"));
             str = StringCopy(str, Builder_GetValueName(row));
@@ -1693,6 +1764,43 @@ static void Builder_UpdatePreview(u8 taskId)
     Builder_RefreshPlayerPic(taskId);
 }
 
+// a new look: one character for head and outfit (those fit together best), and each colour
+// is either the original one or a new one
+static void Builder_Randomize(void)
+{
+    u32 row;
+
+    *Builder_GetValuePtr(BUILDER_ROW_HEAD) = Random() % Builder_GetValueCount(BUILDER_ROW_HEAD);
+    *Builder_GetValuePtr(BUILDER_ROW_OUTFIT) = *Builder_GetValuePtr(BUILDER_ROW_HEAD);
+    for (row = BUILDER_ROW_OUTFIT + 1; row < BUILDER_ROW_RANDOM; row++)
+        *Builder_GetValuePtr(row) = (Random() & 1) ? 0 : Random() % Builder_GetValueCount(row);
+}
+
+// the walking preview turns around slowly
+static void Builder_Turn(void)
+{
+    if (++sBuilder->timer >= BUILDER_TURN_FRAMES)
+    {
+        sBuilder->timer = 0;
+        Builder_SetFacing((sBuilder->facing + 1) % 4);
+    }
+}
+
+static void Builder_OpenPanel(void)
+{
+    sBuilder->windowId = AddWindow(&sBuilderWindowTemplate);
+    DrawMainMenuWindowBorder(&sBuilderWindowTemplate, 0xF3);
+    PutWindowTilemap(sBuilder->windowId);
+    Builder_DrawRows();
+    CopyWindowToVram(sBuilder->windowId, COPYWIN_FULL);
+}
+
+static void Builder_ClosePanel(void)
+{
+    NewGameBirchSpeech_ClearGenderWindow(sBuilder->windowId, TRUE);
+    RemoveWindow(sBuilder->windowId);
+}
+
 static void Builder_Start(u8 taskId)
 {
     struct SpritePalette palette;
@@ -1701,11 +1809,7 @@ static void Builder_Start(u8 taskId)
     PlayerCustom_GetLook(&sBuilder->look);
     PlayerCustom_BuildPreview(&sBuilder->look, sBuilder->gfx, sBuilder->pal);
 
-    sBuilder->windowId = AddWindow(&sBuilderWindowTemplate);
-    DrawMainMenuWindowBorder(&sBuilderWindowTemplate, 0xF3);
-    PutWindowTilemap(sBuilder->windowId);
-    Builder_DrawRows();
-    CopyWindowToVram(sBuilder->windowId, COPYWIN_FULL);
+    Builder_OpenPanel();
 
     palette.data = sBuilder->pal;
     palette.tag = BUILDER_PAL_TAG;
@@ -1741,11 +1845,8 @@ static void Task_NewGameBirchSpeech_Builder(u8 taskId)
     u32 count = Builder_GetValueCount(row);
     u8 *value;
 
-    if (++sBuilder->timer >= BUILDER_TURN_FRAMES)
-    {
-        sBuilder->timer = 0;
-        Builder_SetFacing((sBuilder->facing + 1) % 4);
-    }
+    RunTextPrinters(); // PROF. ZEDER may still be talking
+    Builder_Turn();
 
     if (JOY_NEW(DPAD_UP))
     {
@@ -1758,6 +1859,13 @@ static void Task_NewGameBirchSpeech_Builder(u8 taskId)
         sBuilder->cursor = (row + 1) % BUILDER_ROW_COUNT;
         PlaySE(SE_SELECT);
         Builder_DrawRows();
+    }
+    else if (row == BUILDER_ROW_RANDOM && JOY_NEW(A_BUTTON | DPAD_LEFT | DPAD_RIGHT))
+    {
+        Builder_Randomize();
+        PlaySE(SE_BALL_OPEN);
+        Builder_DrawRows();
+        Builder_UpdatePreview(taskId);
     }
     else if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT) && count != 0)
     {
@@ -1780,11 +1888,49 @@ static void Task_NewGameBirchSpeech_Builder(u8 taskId)
             return;
         }
         PlayerCustom_SetLook(&sBuilder->look); // also sets the player's gender from the chosen head
-        NewGameBirchSpeech_ClearGenderWindow(sBuilder->windowId, TRUE);
-        RemoveWindow(sBuilder->windowId);
+        Builder_ClosePanel();
+        Tourmaline_ShowNameBox();
+        NewGameBirchSpeech_ClearWindow(0);
+        StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_Birch_LookOk, gText_Birch_LookOk_DE));
+        AddTextPrinterForMessage(TRUE);
+        gTasks[taskId].func = Task_Tourmaline_BuilderAskLook;
+    }
+}
+
+// Tourmaline: "Do you want to look like this?" - No goes back to the builder
+static void Task_Tourmaline_BuilderAskLook(u8 taskId)
+{
+    Builder_Turn();
+    if (!RunTextPrintersAndIsPrinter0Active())
+    {
+        struct WindowTemplate template = CreateWindowTemplate(0, 3, 2, 5, 4, 15, 0xDF);
+        CreateYesNoMenuWithText(&template, 0xF3, 2, 0, TM_TEXT(gText_YesNo, sText_YesNo_DE));
+        gTasks[taskId].func = Task_Tourmaline_BuilderLookYesNo;
+    }
+}
+
+static void Task_Tourmaline_BuilderLookYesNo(u8 taskId)
+{
+    Builder_Turn();
+    switch (Menu_ProcessInputNoWrapClearOnChoose())
+    {
+    case 0:
+        PlaySE(SE_SELECT);
         Builder_Destroy();
         gSprites[gTasks[taskId].tPlayerSpriteId].x = 180;
+        PlayBGM(MUS_TOURMALINE_PROF);
         gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
+        break;
+    case MENU_B_PRESSED:
+    case 1:
+        PlaySE(SE_SELECT);
+        Tourmaline_HideNameBox();
+        NewGameBirchSpeech_ClearWindow(0);
+        StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_Birch_LookAgain, gText_Birch_LookAgain_DE));
+        AddTextPrinterForMessage(TRUE);
+        Builder_OpenPanel();
+        gTasks[taskId].func = Task_NewGameBirchSpeech_Builder;
+        break;
     }
 }
 
@@ -1801,6 +1947,7 @@ static void Task_NewGameBirchSpeech_WaitToShowGenderMenu(u8 taskId)
     if (!RunTextPrintersAndIsPrinter0Active())
     {
         Builder_Start(taskId);
+        PlayBGM(MUS_TM_BUILDER);
         gTasks[taskId].func = Task_NewGameBirchSpeech_Builder;
     }
 }
@@ -1836,6 +1983,7 @@ static void Task_NewGameBirchSpeech_StartNamingScreen(u8 taskId)
     if (!gPaletteFade.active)
     {
         FreeAllWindowBuffers();
+        sNameBoxWindowId = WINDOW_NONE;
         FreeAndDestroyMonPicSprite(gTasks[taskId].tLotadSpriteId);
         NewGameBirchSpeech_SetDefaultPlayerName(Random() % NUM_PRESET_NAMES);
         DestroyTask(taskId);
@@ -1914,7 +2062,6 @@ static void Task_NewGameBirchSpeech_ReshowBirchLotad(u8 taskId)
         gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
         NewGameBirchSpeech_StartFadeInTarget1OutTarget2(taskId, 2);
         NewGameBirchSpeech_StartFadePlatformOut(taskId, 1);
-        Tourmaline_StartSceneMood(MOOD_DUSK);
         NewGameBirchSpeech_ClearWindow(0);
         StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_Birch_YourePlayer, gText_Birch_YourePlayer_DE));
         AddTextPrinterForMessage(TRUE);
@@ -2075,6 +2222,7 @@ static void Task_NewGameBirchSpeech_AreYouReady(u8 taskId)
         gTasks[taskId].tPlayerSpriteId = spriteId;
         NewGameBirchSpeech_StartFadeInTarget1OutTarget2(taskId, 2);
         NewGameBirchSpeech_StartFadePlatformOut(taskId, 1);
+        NewGameBirchSpeech_ClearWindow(0);
         StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_Birch_AreYouReady, gText_Birch_AreYouReady_DE));
         AddTextPrinterForMessage(TRUE);
         gTasks[taskId].func = Task_NewGameBirchSpeech_ShrinkPlayer;
@@ -2090,6 +2238,7 @@ static void Task_NewGameBirchSpeech_ShrinkPlayer(u8 taskId)
         gSprites[gTasks[taskId].tPlayerSpriteId].oam.objMode = ST_OAM_OBJ_NORMAL;
         if (!RunTextPrintersAndIsPrinter0Active())
         {
+            Tourmaline_HideNameBox();
             spriteId = gTasks[taskId].tPlayerSpriteId;
             gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
             gSprites[spriteId].affineAnims = sSpriteAffineAnimTable_PlayerShrink;
@@ -2199,6 +2348,7 @@ static void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void)
     SetVBlankCallback(VBlankCB_MainMenu);
     SetMainCallback2(CB2_MainMenu);
     InitWindows(sNewGameBirchSpeechTextWindows);
+    sNameBoxWindowId = WINDOW_NONE;
     LoadMainMenuWindowFrameTiles(0, 0xF3);
     LoadMessageBoxGfx(0, BIRCH_DLG_BASE_TILE_NUM, BG_PLTT_ID(15));
     PutWindowTilemap(0);
@@ -2546,8 +2696,44 @@ static void Task_NewGameBirchSpeech_ReturnFromNamingScreenShowTextbox(u8 taskId)
     if (gTasks[taskId].tTimer-- <= 0)
     {
         DrawDialogFrameWithCustomTile(0, TRUE, BIRCH_DLG_BASE_TILE_NUM);
+        Tourmaline_ShowNameBox();
         gTasks[taskId].func = Task_NewGameBirchSpeech_SoItsPlayerName;
     }
 }
 
 #undef tTimer
+
+#ifdef TOURMALINE_AUTOPILOT
+// dev_scripts/tourmaline/autopilot.sh 14 (German) and 15 (English): the professor scene on its own
+void Autopilot_StartProfessorScene(void)
+{
+    u8 taskId;
+
+    InitMainMenu(FALSE);
+    taskId = FindTaskIdByFunc(Task_MainMenuCheckSaveFile);
+    gTasks[taskId].func = Task_NewGameBirchSpeech_Init;
+}
+
+bool32 Autopilot_InMainMenu(void)
+{
+    return gMain.callback2 == CB2_MainMenu;
+}
+
+bool32 Autopilot_InBuilder(void)
+{
+    return FindTaskIdByFunc(Task_NewGameBirchSpeech_Builder) != TASK_NONE;
+}
+
+// the function of the scene's task (the only task with priority 0), to see when a new step begins
+u32 Autopilot_ProfStep(void)
+{
+    u32 i;
+
+    for (i = 0; i < NUM_TASKS; i++)
+    {
+        if (gTasks[i].isActive && gTasks[i].priority == 0)
+            return (u32)gTasks[i].func;
+    }
+    return 0;
+}
+#endif // TOURMALINE_AUTOPILOT

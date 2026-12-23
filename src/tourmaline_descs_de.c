@@ -4420,11 +4420,11 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
     [ITEM_RED_ORB] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein rot schimmernder Stein,\n"
         "von dem in den Legenden der\n"
-        "Hoenn-Region berichtet wird."),
+        "Eternia-Region berichtet wird."),
     [ITEM_BLUE_ORB] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein blau schimmernder Stein,\n"
         "von dem in den Legenden der\n"
-        "Hoenn-Region berichtet wird."),
+        "Eternia-Region berichtet wird."),
     [ITEM_VENUSAURITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Bisaflor\n"
         "im Kampf die Mega-Entwicklung\n"
@@ -7934,7 +7934,7 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_PIKACHU_HOENN] = COMPOUND_STRING(
         "Dieses Pikachu trägt die Kappe seines\n"
         "Partners. Sie zeigt das starke Band, das\n"
-        "die beiden auf ihren Reisen durch Hoenn\n"
+        "die beiden auf ihren Reisen durch Eternia\n"
         "geknüpft haben."),
     [SPECIES_PIKACHU_SINNOH] = COMPOUND_STRING(
         "Dieses Pikachu trägt die Kappe seines\n"

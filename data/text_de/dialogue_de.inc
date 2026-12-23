@@ -7250,7 +7250,7 @@ DewfordTown_Gym_Text_BrawlyPostBattle_DE:
 DewfordTown_Gym_Text_BrawlyPostRematch_DE:
 	.string "KAMILLO: Kämpfen ist weit und tief. Man\n"
 	.string "sieht nie den Grund. Genau wie das Meer\l"
-	.string "von HOENN!$"
+	.string "von ETERNIA!$"
 
 DewfordTown_Gym_Text_BrawlyPreRematch_DE:
 	.string "KAMILLO: Eine Welle zieht sich zurück,\n"
@@ -7843,7 +7843,7 @@ EventTicket_Text_ThatPass_DE:
 	.string "Oh? Dieser PASS…$"
 
 EverGrandeCity_ChampionsRoom_Text_BirchArriveRatePokedex_DE:
-	.string "PROF. BIRK: Siehst du? Was habe ich dir\n"
+	.string "PROF. ZEDER: Siehst du? Was habe ich dir\n"
 	.string "gesagt, {RIVAL}?\p"
 	.string "Habe ich nicht gesagt, du musst dir um\n"
 	.string "{PLAYER} keine Sorgen machen?\p"
@@ -7860,7 +7860,7 @@ EverGrandeCity_ChampionsRoom_Text_BirchArriveRatePokedex_DE:
 	.string "Zeig mal her.$"
 
 EverGrandeCity_ChampionsRoom_Text_BirchCongratulations_DE:
-	.string "PROF. BIRK: Jedenfalls herzlichen\n"
+	.string "PROF. ZEDER: Jedenfalls herzlichen\n"
 	.string "Glückwunsch!\p"
 	.string "Nun geh stolz in den letzten Raum!$"
 
@@ -7908,8 +7908,8 @@ EverGrandeCity_ChampionsRoom_Text_IntroSpeech_DE:
 	.string "Und hier werden deine Leistungen an\n"
 	.string "denen anderer wie dir gemessen.\p"
 	.string "Nun!\p"
-	.string "Wer in HOENN tanzt am elegantesten mit\n"
-	.string "seinen POKéMON?\p"
+	.string "Wer in ETERNIA tanzt am elegantesten\n"
+	.string "mit seinen POKéMON?\p"
 	.string "Zeig es mir, hier und jetzt!$"
 
 EverGrandeCity_ChampionsRoom_Text_MayAdvice_DE:
@@ -7942,7 +7942,7 @@ EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech_DE:
 	.string "Du stehst nun auf dem glorreichen\n"
 	.string "Gipfel der POKéMON-LIGA.\p"
 	.string "Hiermit erkläre ich dich zum neuen\n"
-	.string "CHAMP der Region HOENN…$"
+	.string "CHAMP der Region ETERNIA…$"
 
 EverGrandeCity_ChampionsRoom_Text_WallaceComeWithMe_DE:
 	.string "WASSILI: {PLAYER}…\p"
@@ -7954,7 +7954,8 @@ EverGrandeCity_ChampionsRoom_Text_WallaceWaitOutside_DE:
 	.string "WASSILI: Es tut mir leid, aber…\p"
 	.string "Ab hier dürfen nur TRAINER hinein, die\n"
 	.string "CHAMP geworden sind.\p"
-	.string "Du musst mit PROF. BIRK draußen warten.$"
+	.string "Du musst mit PROF. ZEDER draußen\n"
+	.string "warten.$"
 
 EverGrandeCity_DrakesRoom_Text_Defeat_DE:
 	.string "Hervorragend, das muss man sagen.$"
@@ -7998,8 +7999,9 @@ EverGrandeCity_GlaciasRoom_Text_Defeat_DE:
 EverGrandeCity_GlaciasRoom_Text_IntroSpeech_DE:
 	.string "Willkommen, mein Name ist FROSINA von\n"
 	.string "den TOP VIER.\p"
-	.string "Ich bin von weit her nach HOENN gereist,\n"
-	.string "um meine Eiskünste zu verfeinern.\p"
+	.string "Ich bin von weit her nach ETERNIA\n"
+	.string "gereist, um meine Eiskünste zu\l"
+	.string "verfeinern.\p"
 	.string "Aber ich habe nur Herausforderungen\n"
 	.string "schwacher TRAINER und ihrer POKéMON\l"
 	.string "erlebt.\p"
@@ -10299,7 +10301,7 @@ LilycoveCity_CoveLilyMotel_2F_Text_GirlsAreCute_DE:
 
 LilycoveCity_CoveLilyMotel_2F_Text_ImTheGraphicArtist_DE:
 	.string "Ich bin der GRAFIKER! Sind die POKéMON\n"
-	.string "von HOENN nicht interessant?$"
+	.string "von ETERNIA nicht interessant?$"
 
 LilycoveCity_CoveLilyMotel_2F_Text_ImTheProgrammer_DE:
 	.string "Ich? Du redest mit mir? Ich bin der\n"
@@ -10761,7 +10763,7 @@ LilycoveCity_LilycoveMuseum_1F_Text_MuseumTouristDestination_DE:
 	.string "Das KUNSTMUSEUM ist zu einem beliebten\n"
 	.string "Ausflugsziel geworden.\p"
 	.string "Toll für SEEGRASULB CITY… Nein, toll für\n"
-	.string "ganz HOENN!\p"
+	.string "ganz ETERNIA!\p"
 	.string "Ich habe gehört, ein einzelner TRAINER\n"
 	.string "hat alle Gemälde oben besorgt.$"
 
@@ -11694,7 +11696,7 @@ LilycoveCity_Text_ImArtDealer_DE:
 
 LilycoveCity_Text_ImFromKanto_DE:
 	.string "Ich komme aus KANTO.\p"
-	.string "Die Region HOENN ist so schön mit all\n"
+	.string "Die Region ETERNIA ist so schön mit all\n"
 	.string "dem Wasser und der grünen Natur.\p"
 	.string "Hä? Moment mal…\p"
 	.string "Gibt es vielleicht seltene POKéMON, die\n"
@@ -11707,7 +11709,7 @@ LilycoveCity_Text_JustArrivedAndSawRarePokemon_DE:
 	.string "DRACHEN-POKéMON hoch oben am Himmel\l"
 	.string "fliegen sehen.\p"
 	.string "Leben solche coolen POKéMON in der\n"
-	.string "Region HOENN?$"
+	.string "Region ETERNIA?$"
 
 LilycoveCity_Text_MayBattleMe_DE:
 	.string "MAIKE: Komm schon, kämpf gegen mich,\n"
@@ -11894,7 +11896,7 @@ LittlerootTown_ProfessorBirchsLab_Text_BetterLeaveOthersAlone_DE:
 	.string "Ruhe.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_BirchAwayOnFieldwork_DE:
-	.string "Hä? PROF. BIRK?\p"
+	.string "Hä? PROF. ZEDER?\p"
 	.string "Der PROF ist auf Feldforschung. Ergo\n"
 	.string "ist er nicht hier.\p"
 	.string "Oh, ich erkläre dir, was Feldforschung\n"
@@ -11906,7 +11908,7 @@ LittlerootTown_ProfessorBirchsLab_Text_BirchAwayOnFieldwork_DE:
 	.string "selbst, statt hier darüber zu lesen.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo_DE:
-	.string "PROF. BIRK erforscht Lebensräume und\n"
+	.string "PROF. ZEDER erforscht Lebensräume und\n"
 	.string "Verbreitung der POKéMON.\p"
 	.string "Der PROF freut sich auch über die Hilfe\n"
 	.string "von {RIVAL}. Da steckt viel Liebe drin.$"
@@ -11917,7 +11919,7 @@ LittlerootTown_ProfessorBirchsLab_Text_BirchIsntOneForDeskWork_DE:
 	.string "selbst, statt hier darüber zu lesen.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_BirchRivalGoneHome_DE:
-	.string "PROF. BIRK: {RIVAL}? Ist wohl nach\n"
+	.string "PROF. ZEDER: {RIVAL}? Ist wohl nach\n"
 	.string "Hause gegangen.\p"
 	.string "Oder das Kind kriecht schon wieder\n"
 	.string "irgendwo im hohen Gras herum…\p"
@@ -11953,14 +11955,14 @@ LittlerootTown_ProfessorBirchsLab_Text_BrendanWhereShouldIGoNext_DE:
 	.string "POKéMON suchen…$"
 
 LittlerootTown_ProfessorBirchsLab_Text_BrendanYouCanThankMe_DE:
-	.string "BRIX: Ich bin durch ganz HOENN gezogen\n"
-	.string "und habe POKéMON erforscht.\p"
+	.string "BRIX: Ich bin durch ganz ETERNIA\n"
+	.string "gezogen und habe POKéMON erforscht.\p"
 	.string "Den NATIONALEN POKéDEX hast du also\n"
 	.string "mir zu verdanken.\p"
 	.string "Ja, du hast Glück, {PLAYER}!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_CanHaveAnyOneOfRarePokemon_DE:
-	.string "PROF. BIRK: Das sind seltene POKéMON\n"
+	.string "PROF. ZEDER: Das sind seltene POKéMON\n"
 	.string "aus einer anderen Region!\p"
 	.string "Du darfst dir eines dieser drei POKéMON\n"
 	.string "aussuchen!$"
@@ -11982,12 +11984,12 @@ LittlerootTown_ProfessorBirchsLab_Text_CatchCutePokemonWithPokeBalls_DE:
 	.string "sie mit POKéBÄLLEN!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_CompletedDexChoosePokemon_DE:
-	.string "PROF. BIRK: Oh, {PLAYER}! Lass mich mal\n"
+	.string "PROF. ZEDER: Oh, {PLAYER}! Lass mich mal\n"
 	.string "deinen POKéDEX sehen.\p"
 	.string "… … … … … … … … … … … …\p"
 	.string "Ja, da gibt es keinen Zweifel.\p"
-	.string "Du hast den POKéDEX von HOENN wirklich\n"
-	.string "vervollständigt.\p"
+	.string "Du hast den POKéDEX von ETERNIA\n"
+	.string "wirklich vervollständigt.\p"
 	.string "Das ist mehr als nur beeindruckend.\p"
 	.string "Ich habe ein Geschenk für dich.\p"
 	.string "Sieh es als Dank für deine fantastische\n"
@@ -11998,7 +12000,7 @@ LittlerootTown_ProfessorBirchsLab_Text_CompletedDexChoosePokemon_DE:
 	.string "aussuchen!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait_DE:
-	.string "PROF. BIRK: Unzählige POKéMON warten\n"
+	.string "PROF. ZEDER: Unzählige POKéMON warten\n"
 	.string "auf dich!\p"
 	.string "Ach, jetzt juckt es mich wieder,\n"
 	.string "rauszugehen und zu forschen!$"
@@ -12008,7 +12010,7 @@ LittlerootTown_ProfessorBirchsLab_Text_CrammedWithBooksOnPokemon_DE:
 	.string "POKéMON.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_DontBeThatWay_DE:
-	.string "PROF. BIRK: Ach, sei doch nicht so. Du\n"
+	.string "PROF. ZEDER: Ach, sei doch nicht so. Du\n"
 	.string "solltest mein Kind kennenlernen.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_DontHaveAnyRoomForPokemon_DE:
@@ -12016,7 +12018,7 @@ LittlerootTown_ProfessorBirchsLab_Text_DontHaveAnyRoomForPokemon_DE:
 	.string "POKéMON.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex_DE:
-	.string "PROF. BIRK: Der POKéDEX ist ein\n"
+	.string "PROF. ZEDER: Der POKéDEX ist ein\n"
 	.string "Hightech-Gerät, das automatisch jedes\l"
 	.string "POKéMON aufzeichnet, das du triffst\l"
 	.string "oder fängst.\p"
@@ -12027,22 +12029,22 @@ LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex_DE:
 	.string "Feldforschung auf und zeigt es mir.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_GetRivalToTeachYou_DE:
-	.string "PROF. BIRK: Prima! {RIVAL} wird sich\n"
+	.string "PROF. ZEDER: Prima! {RIVAL} wird sich\n"
 	.string "auch freuen.\p"
 	.string "Lass dir von {RIVAL} zeigen, was es\n"
 	.string "heißt, ein TRAINER zu sein.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting_DE:
-	.string "PROF. BIRK: Hör zu, {PLAYER}. Du hast den\n"
-	.string "POKéDEX von HOENN vervollständigt,\l"
-	.string "aber deine POKéMON-Reise ist noch\l"
-	.string "nicht zu Ende.\p"
+	.string "PROF. ZEDER: Hör zu, {PLAYER}. Du hast\n"
+	.string "den POKéDEX von ETERNIA\l"
+	.string "vervollständigt, aber deine\l"
+	.string "POKéMON-Reise ist noch nicht zu Ende.\p"
 	.string "Der Weg der POKéMON hat kein Ende.\p"
 	.string "Irgendwo wartet noch ein Fleckchen\n"
 	.string "Gras auf dich!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting2_DE:
-	.string "PROF. BIRK: Aber hör zu. Du bist jetzt\n"
+	.string "PROF. ZEDER: Aber hör zu. Du bist jetzt\n"
 	.string "CHAMP, aber deine POKéMON-Reise ist\l"
 	.string "noch nicht zu Ende.\p"
 	.string "Der Weg der POKéMON hat kein Ende.\p"
@@ -12050,7 +12052,7 @@ LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting2_DE:
 	.string "Gras auf dich!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex_DE:
-	.string "PROF. BIRK: Oh, hallo, {PLAYER}!\p"
+	.string "PROF. ZEDER: Oh, hallo, {PLAYER}!\p"
 	.string "Ich habe gehört, du hast {RIVAL} gleich\n"
 	.string "beim ersten Versuch besiegt.\l"
 	.string "Hervorragend!\p"
@@ -12066,7 +12068,7 @@ LittlerootTown_ProfessorBirchsLab_Text_HeyYourBagsFull_DE:
 	.string "Hey, dein BEUTEL ist voll.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon_DE:
-	.string "PROF. BIRK: Also, {PLAYER}.\p"
+	.string "PROF. ZEDER: Also, {PLAYER}.\p"
 	.string "Dein Vater hat mir schon viel von dir\n"
 	.string "erzählt.\p"
 	.string "Ich habe gehört, dass du noch kein\n"
@@ -12117,7 +12119,7 @@ LittlerootTown_ProfessorBirchsLab_Text_MayWhereShouldIGoNext_DE:
 	.string "nach POKéMON suchen?$"
 
 LittlerootTown_ProfessorBirchsLab_Text_MightBeGoodIdeaToGoSeeRival_DE:
-	.string "PROF. BIRK: Wenn du dich mit POKéMON\n"
+	.string "PROF. ZEDER: Wenn du dich mit POKéMON\n"
 	.string "beschäftigst und Erfahrung sammelst,\l"
 	.string "wirst du bestimmt ein hervorragender\l"
 	.string "TRAINER.\p"
@@ -12134,19 +12136,19 @@ LittlerootTown_ProfessorBirchsLab_Text_OhYourBagsFull_DE:
 	.string "Oh? Dein BEUTEL ist voll.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_OkayAllDone_DE:
-	.string "PROF. BIRK: So, fertig!$"
+	.string "PROF. ZEDER: So, fertig!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeToNational_DE:
-	.string "PROF. BIRK: So…\p"
+	.string "PROF. ZEDER: So…\p"
 	.string "{PLAYER} und {RIVAL}, ihr beide habt mir\n"
 	.string "bei der Erforschung der POKéMON\l"
 	.string "geholfen.\p"
 	.string "Dank euch kommen neue Erkenntnisse\n"
 	.string "ans Licht.\p"
-	.string "Anscheinend gibt es in HOENN auch\n"
+	.string "Anscheinend gibt es in ETERNIA auch\n"
 	.string "POKéMON aus anderen Regionen.\p"
 	.string "Das zeigt, wie reich und vielfältig die\n"
-	.string "Natur in HOENN ist.\p"
+	.string "Natur in ETERNIA ist.\p"
 	.string "Deshalb finde ich, dass eure POKéDEX\n"
 	.string "auf den NATIONALEN Modus erweitert\l"
 	.string "werden sollten.\p"
@@ -12157,8 +12159,8 @@ LittlerootTown_ProfessorBirchsLab_Text_PCUsedForResearch_DE:
 	.string "daran herumspielen.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_PickedFinePokemon_DE:
-	.string "PROF. BIRK: Verstehe! Du hast ein tolles\n"
-	.string "POKéMON gewählt!$"
+	.string "PROF. ZEDER: Verstehe! Du hast ein\n"
+	.string "tolles POKéMON gewählt!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_PokedexUpgradedToNational_DE:
 	.string "Der POKéDEX von {PLAYER} wurde auf den\n"
@@ -12166,7 +12168,7 @@ LittlerootTown_ProfessorBirchsLab_Text_PokedexUpgradedToNational_DE:
 
 LittlerootTown_ProfessorBirchsLab_Text_ReceivedJohtoStarter_DE:
 	.string "{PLAYER} erhält {STR_VAR_1} von PROF.\n"
-	.string "BIRK!$"
+	.string "ZEDER!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_ReceivedPokedex_DE:
 	.string "{PLAYER} erhält den POKéDEX!$"
@@ -12193,35 +12195,36 @@ LittlerootTown_ProfessorBirchsLab_Text_SeriousLookingMachine_DE:
 	.string "Forschung.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_TakeYourTimeAllInvaluable_DE:
-	.string "PROF. BIRK: Lass dir Zeit mit der\n"
+	.string "PROF. ZEDER: Lass dir Zeit mit der\n"
 	.string "Entscheidung.\p"
 	.string "Sie sind alle unbezahlbar.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_WhyNotGiveNicknameToMon_DE:
-	.string "PROF. BIRK: Willst du deinem {STR_VAR_1}\n"
-	.string "nicht gleich einen Spitznamen geben?$"
+	.string "PROF. ZEDER: Willst du deinem\n"
+	.string "{STR_VAR_1} nicht gleich einen\l"
+	.string "Spitznamen geben?$"
 
 LittlerootTown_ProfessorBirchsLab_Text_YoullTakeChikorita_DE:
-	.string "PROF. BIRK: Du wählst das\n"
+	.string "PROF. ZEDER: Du wählst das\n"
 	.string "Pflanzen-POKéMON ENDIVIE!\p"
 	.string "Du weißt genau, was du tust.\p"
 	.string "Du nimmst also ENDIVIE?$"
 
 LittlerootTown_ProfessorBirchsLab_Text_YoullTakeCyndaquil_DE:
-	.string "PROF. BIRK: Das Feuer-POKéMON\n"
+	.string "PROF. ZEDER: Das Feuer-POKéMON\n"
 	.string "FEURIGEL hat es dir angetan!\p"
 	.string "Du hast ein gutes Auge wie immer!\p"
 	.string "Du entscheidest dich also für\n"
 	.string "FEURIGEL?$"
 
 LittlerootTown_ProfessorBirchsLab_Text_YoullTakeTotodile_DE:
-	.string "PROF. BIRK: Du wählst das\n"
+	.string "PROF. ZEDER: Du wählst das\n"
 	.string "Wasser-POKéMON KARNIMANI!\p"
 	.string "Du weißt, wie man ein gutes aussucht.\p"
 	.string "Du nimmst also KARNIMANI?$"
 
 LittlerootTown_Text_BirchSomethingToShowYouAtLab_DE:
-	.string "PROF. BIRK: Na, so was, {PLAYER}! Das\n"
+	.string "PROF. ZEDER: Na, so was, {PLAYER}! Das\n"
 	.string "hast du da draußen gut gemacht!\p"
 	.string "Ich wusste gleich, dass du etwas\n"
 	.string "Besonderes bist, aber damit hätte ich\l"
@@ -12232,10 +12235,10 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab_DE:
 	.string "mein LABOR.$"
 
 LittlerootTown_Text_BirchSpendsDaysInLab_DE:
-	.string "PROF. BIRK forscht tagelang in seinem\n"
+	.string "PROF. ZEDER forscht tagelang in seinem\n"
 	.string "LABOR, und dann zieht er plötzlich los,\l"
 	.string "um draußen weiterzuforschen…\p"
-	.string "Wann ist PROF. BIRK eigentlich mal zu\n"
+	.string "Wann ist PROF. ZEDER eigentlich mal zu\n"
 	.string "Hause?$"
 
 LittlerootTown_Text_CanUsePCToStoreItems_DE:
@@ -12299,10 +12302,10 @@ LittlerootTown_Text_PlayersHouse_DE:
 	.string "HAUS VON {PLAYER}$"
 
 LittlerootTown_Text_ProfBirchsHouse_DE:
-	.string "HAUS VON PROF. BIRK$"
+	.string "HAUS VON PROF. ZEDER$"
 
 LittlerootTown_Text_ProfBirchsLab_DE:
-	.string "PROF. BIRKS POKéMON-LABOR$"
+	.string "PROF. ZEDERS POKéMON-LABOR$"
 
 LittlerootTown_Text_SwitchShoesWithRunningShoes_DE:
 	.string "{PLAYER} zieht die TURBOTRETER an.$"
@@ -12316,9 +12319,10 @@ LittlerootTown_Text_WaitPlayer_DE:
 
 LittlerootTown_Text_WearTheseRunningShoes_DE:
 	.string "MAMA: {PLAYER}! {PLAYER}! Hast du dich\n"
-	.string "PROF. BIRK vorgestellt?\p"
+	.string "PROF. ZEDER vorgestellt?\p"
 	.string "Oh! Was für ein süßes POKéMON! Das hast\n"
-	.string "du von PROF. BIRK bekommen? Wie schön!\p"
+	.string "du von PROF. ZEDER bekommen? Wie\l"
+	.string "schön!\p"
 	.string "Du bist eben ganz der Vater. Ihr seht\n"
 	.string "zusammen richtig gut aus!\p"
 	.string "Hier, Schatz! Wenn du auf\n"
@@ -12327,8 +12331,8 @@ LittlerootTown_Text_WearTheseRunningShoes_DE:
 	.string "Damit bist du flott unterwegs!$"
 
 LittlerootTown_Text_YouSavedBirch_DE:
-	.string "Du hast PROF. BIRK gerettet! Ich bin so\n"
-	.string "froh!$"
+	.string "Du hast PROF. ZEDER gerettet! Ich bin\n"
+	.string "so froh!$"
 
 MagmaHideout_1F_Text_Grunt1Defeat_DE:
 	.string "Zum Training komme ich auch immer zu\n"
@@ -13779,8 +13783,8 @@ MatchCall_SameRouteBattleRequestText9_DE:
 	.string "Lass mich nicht zu lange warten!$"
 
 MatchCall_Text_BirchRegisterCall_DE:
-	.string "PROF. BIRK: Oh, {PLAYER}! Ich habe schon\n"
-	.string "von dir gehört!\p"
+	.string "PROF. ZEDER: Oh, {PLAYER}! Ich habe\n"
+	.string "schon von dir gehört!\p"
 	.string "Dein POKéNAV hat anscheinend ein\n"
 	.string "Upgrade mit MATCH CALL bekommen.\p"
 	.string "Dann sollte ich mich auch eintragen!\p"
@@ -13873,7 +13877,7 @@ MatchCall_Text_Brendan14_DE:
 	.string "Jetzt bist du schon verdammt nah dran!$"
 
 MatchCall_Text_Brendan15_DE:
-	.string "BRIX: In ganz HOENN gibt es keinen\n"
+	.string "BRIX: In ganz ETERNIA gibt es keinen\n"
 	.string "TRAINER, der nicht weiß, wer du bist,\l"
 	.string "{PLAYER}!\p"
 	.string "Wenn ich erzähle, dass ich mit dir\n"
@@ -14086,7 +14090,7 @@ MatchCall_Text_May14_DE:
 	.string "Dann hast du ja nicht mehr weit, oder?$"
 
 MatchCall_Text_May15_DE:
-	.string "MAIKE: In ganz HOENN gibt es keinen\n"
+	.string "MAIKE: In ganz ETERNIA gibt es keinen\n"
 	.string "TRAINER mehr, der nicht weiß, wer du\l"
 	.string "bist, {PLAYER}!\p"
 	.string "Wenn ich erzähle, dass ich mit dir\n"
@@ -14368,7 +14372,7 @@ MatchCall_Text_Phoebe_DE:
 	.string "geworden ist.$"
 
 MatchCall_Text_RegisteredBirch_DE:
-	.string "PROF. BIRK wurde im POKéNAV\n"
+	.string "PROF. ZEDER wurde im POKéNAV\n"
 	.string "gespeichert.$"
 
 MatchCall_Text_Roxanne_PostRematch_DE:
@@ -14561,7 +14565,7 @@ MatchCall_Text_TateLiza_RematchReady_DE:
 	.string "CITY, wann immer du willst!$"
 
 MatchCall_Text_UnusedProfBirch_DE:
-	.string "PROF. BIRK: Mit POKéDEX und POKéNAV\n"
+	.string "PROF. ZEDER: Mit POKéDEX und POKéNAV\n"
 	.string "zusammen macht das Erforschen von\l"
 	.string "POKéMON noch mehr Spaß, was?$"
 
@@ -14925,7 +14929,8 @@ MauvilleCity_BikeShop_Text_RydelGreeting_DE:
 	.string "Radladen.$"
 
 MauvilleCity_BikeShop_Text_SandySlopes_DE:
-	.string "In ganz HOENN gibt es kleine Sandhänge.\p"
+	.string "In ganz ETERNIA gibt es kleine\n"
+	.string "Sandhänge.\p"
 	.string "Der lockere, bröckelige Sand macht es\n"
 	.string "unmöglich, sie normal hinaufzugehen.\p"
 	.string "Aber mit einem EILRAD flitzt du einen\n"
@@ -15813,7 +15818,7 @@ MauvilleCity_PokemonCenter_1F_Text_TrendsStartedStory_DE:
 	.string "Dieser TRAINER hat {STR_VAR_1}-mal\n"
 	.string "einen neuen Trend gestartet!\p"
 	.string "{STR_VAR_3} setzt Trends für ganz\n"
-	.string "HOENN!$"
+	.string "ETERNIA!$"
 
 MauvilleCity_PokemonCenter_1F_Text_TrendsStartedTitle_DE:
 	.string "Der Trendsetter$"
@@ -16995,7 +17000,7 @@ MossdeepCity_SpaceCenter_1F_Text_HaywireButSuccessfulLaunchNumber_DE:
 	.string "ist der {STR_VAR_1}. erfolgreiche Start!$"
 
 MossdeepCity_SpaceCenter_1F_Text_HoennFamousForMeteorShowers_DE:
-	.string "Die Region HOENN ist seit Langem für\n"
+	.string "Die Region ETERNIA ist seit Langem für\n"
 	.string "ihre Meteorschauer berühmt.$"
 
 MossdeepCity_SpaceCenter_1F_Text_MagmaCantStealFuelTakeThis_DE:
@@ -18387,12 +18392,12 @@ MtPyre_Summit_Text_Grunt4PostBattle_DE:
 
 MtPyre_Summit_Text_HearTheNewLegendOfHoenn_DE:
 	.string "Meine Aufgabe ist es, die Sagen von\n"
-	.string "HOENN an künftige Generationen\l"
+	.string "ETERNIA an künftige Generationen\l"
 	.string "weiterzugeben.\p"
 	.string "Und die Krise, die gerade in\n"
 	.string "XENEROVILLE zu Ende ging, hat eine\l"
 	.string "Sage neu geschrieben…\p"
-	.string "Hast du Zeit, die neue Sage von HOENN\n"
+	.string "Hast du Zeit, die neue Sage von ETERNIA\n"
 	.string "zu hören?$"
 
 MtPyre_Summit_Text_HoennTrioTale_DE:
@@ -18453,13 +18458,13 @@ MtPyre_Summit_Text_WillYouHearOutMyTale_DE:
 	.string "Am PYROBERG beruhigen wir die Geister\n"
 	.string "verstorbener POKéMON…\p"
 	.string "Von diesem hohen Ort aus sieht man ganz\n"
-	.string "HOENN…\p"
+	.string "ETERNIA…\p"
 	.string "Die körperlosen Geister der POKéMON\n"
 	.string "müssen hier Trost finden…\p"
 	.string "Ist es Zufall, dass du hier bist…\p"
 	.string "Hörst du dir meine Geschichte an? Eine\n"
-	.string "Sage, die man sich in HOENN seit Langem\l"
-	.string "erzählt?$"
+	.string "Sage, die man sich in ETERNIA seit\l"
+	.string "Langem erzählt?$"
 
 MysteryGift_Text_TheresATicketForYou_DE:
 	.string "Danke, dass du das GEHEIMEVENT-System\n"
@@ -18615,7 +18620,7 @@ OldaleTown_Text_WaitDontComeInHere_DE:
 	.string "ja?$"
 
 PacifidlogTown_House1_Text_RegiStory_DE:
-	.string "In der Region HOENN gibt es drei\n"
+	.string "In der Region ETERNIA gibt es drei\n"
 	.string "POKéMON, die die Kraft von Gestein, Eis\l"
 	.string "und Stahl verkörpern.\p"
 	.string "Jedes von ihnen soll sich tief in einer\n"
@@ -18719,7 +18724,7 @@ PacifidlogTown_House3_Text_WontAcceptAnyLessThanRealMon_DE:
 
 PacifidlogTown_House4_Text_PeopleSawHighFlyingPokemon_DE:
 	.string "Die Leute sagen, sie hätten ein POKéMON\n"
-	.string "hoch über HOENN fliegen sehen.\p"
+	.string "hoch über ETERNIA fliegen sehen.\p"
 	.string "Fliegt es die ganze Zeit herum? Muss es\n"
 	.string "sich nicht irgendwo ausruhen?$"
 
@@ -19632,7 +19637,7 @@ PlayersHouse_1F_Text_DadShouldStayLonger_DE:
 	.string "länger bleiben.$"
 
 PlayersHouse_1F_Text_DidYouMeetProfBirch_DE:
-	.string "MAMA: Hast du dich PROF. BIRK\n"
+	.string "MAMA: Hast du dich PROF. ZEDER\n"
 	.string "vorgestellt?$"
 
 PlayersHouse_1F_Text_DontPushYourselfTooHard_DE:
@@ -19643,7 +19648,7 @@ PlayersHouse_1F_Text_DontPushYourselfTooHard_DE:
 PlayersHouse_1F_Text_GoIntroduceYourselfNextDoor_DE:
 	.string "Ach ja. Ein Freund von PAPA wohnt hier\n"
 	.string "im Ort.\p"
-	.string "Sein Name ist PROF. BIRK.\p"
+	.string "Sein Name ist PROF. ZEDER.\p"
 	.string "Er wohnt direkt nebenan. Geh doch mal\n"
 	.string "rüber und stell dich vor.$"
 
@@ -19680,9 +19685,9 @@ PlayersHouse_1F_Text_ItsOverWeMissedHim_DE:
 
 PlayersHouse_1F_Text_LatiEmergencyNewsFlash_DE:
 	.string "Wir unterbrechen für eine Eilmeldung!\p"
-	.string "An verschiedenen Orten in HOENN wurde\n"
-	.string "ein fliegendes BZZT…farbenes POKéMON\l"
-	.string "gesichtet.\p"
+	.string "An verschiedenen Orten in ETERNIA\n"
+	.string "wurde ein fliegendes BZZT…farbenes\l"
+	.string "POKéMON gesichtet.\p"
 	.string "Um welches POKéMON es sich handelt, ist\n"
 	.string "noch unbekannt.\p"
 	.string "Wir kehren nun zu unserem Spielfilm\n"
@@ -19967,7 +19972,7 @@ RivalsHouse_1F_Text_BrendanWhoAreYou_DE:
 	.string "nebenan eingezogen, stimmt’s?\p"
 	.string "Ich wusste nicht, dass du ein Mädchen\n"
 	.string "bist.\p"
-	.string "Papa, PROF. BIRK, meinte, unser neuer\n"
+	.string "Papa, PROF. ZEDER, meinte, unser neuer\n"
 	.string "Nachbar sei das Kind eines\l"
 	.string "ARENALEITERS, also dachte ich, du wärst\l"
 	.string "ein Junge.\p"
@@ -20001,7 +20006,7 @@ RivalsHouse_1F_Text_MayWhoAreYou_DE:
 	.string "mit POKéMON auf der ganzen Welt\l"
 	.string "anfreunden.\p"
 	.string "Ich… ich habe von meinem Vater, PROF.\n"
-	.string "BIRK, von dir gehört, {PLAYER}.\p"
+	.string "ZEDER, von dir gehört, {PLAYER}.\p"
 	.string "Ich hatte gehofft, dass du nett bist\n"
 	.string "und wir Freunde werden können.\p"
 	.string "Oh, das ist albern, oder? Ich… ich habe\n"
@@ -20073,7 +20078,7 @@ RivalsHouse_2F_Text_BrendanWhoAreYou_DE:
 	.string "nebenan eingezogen, stimmt’s?\p"
 	.string "Ich wusste nicht, dass du ein Mädchen\n"
 	.string "bist.\p"
-	.string "Papa, PROF. BIRK, meinte, unser neuer\n"
+	.string "Papa, PROF. ZEDER, meinte, unser neuer\n"
 	.string "Nachbar sei das Kind eines\l"
 	.string "ARENALEITERS, also dachte ich, du wärst\l"
 	.string "ein Junge.\p"
@@ -20121,7 +20126,7 @@ RivalsHouse_2F_Text_MayWhoAreYou_DE:
 	.string "mit POKéMON auf der ganzen Welt\l"
 	.string "anfreunden.\p"
 	.string "Ich… ich habe von meinem Vater, PROF.\n"
-	.string "BIRK, von dir gehört, {PLAYER}.\p"
+	.string "ZEDER, von dir gehört, {PLAYER}.\p"
 	.string "Ich hatte gehofft, dass du nett bist\n"
 	.string "und wir Freunde werden können.\p"
 	.string "Oh, das ist albern, oder? Ich… ich habe\n"
@@ -20160,7 +20165,7 @@ Route101_Text_WildPokemonInTallGrass_DE:
 	.string "ins hohe Gras gehen und suchen.$"
 
 Route101_Text_YouSavedMe_DE:
-	.string "PROF. BIRK: Puh…\p"
+	.string "PROF. ZEDER: Puh…\p"
 	.string "Ich war im hohen Gras, um wilde POKéMON\n"
 	.string "zu erforschen, als ich angegriffen\l"
 	.string "wurde.\p"
@@ -20953,7 +20958,7 @@ Route104_Text_ThrowBallAtWeakenedPokemon_DE:
 
 Route104_Text_TrainerTipsDoubleBattles_DE:
 	.string "TIPPS FÜR TRAINER\p"
-	.string "In HOENN gibt es TRAINER-Paare, die\n"
+	.string "In ETERNIA gibt es TRAINER-Paare, die\n"
 	.string "andere zu 2-gegen-2-Kämpfen\l"
 	.string "herausfordern, den DOPPELKÄMPFEN.\p"
 	.string "Im DOPPELKAMPF schickt man zwei\n"
@@ -21653,7 +21658,7 @@ Route109_Text_MelDefeated_DE:
 
 Route109_Text_MelIntro_DE:
 	.string "MEL: Wir sind, so richtig, total verliebt.\n"
-	.string "Unsere Romanze heizt ganz HOENN ein!$"
+	.string "Unsere Romanze heizt ganz ETERNIA ein!$"
 
 Route109_Text_MelNotEnoughPokemon_DE:
 	.string "MEL: Wir sind, so richtig, unsterblich\n"
@@ -21999,7 +22004,7 @@ Route110_Text_HeardYouInstallMatchCall_DE:
 	.string "… … … … … …$"
 
 Route110_Text_ImagineSeeingYouHere_DE:
-	.string "PROF. BIRK: Oh, {PLAYER}! Dass ich dich\n"
+	.string "PROF. ZEDER: Oh, {PLAYER}! Dass ich dich\n"
 	.string "hier treffe!\p"
 	.string "Und wo steckt mein {RIVAL}?$"
 
@@ -22091,7 +22096,7 @@ Route110_Text_KalebPostBattle_DE:
 	.string "Bestes gegeben, meine Hübschen.$"
 
 Route110_Text_KeepAnEyeOutForRival_DE:
-	.string "PROF. BIRK: {PLAYER}…\p"
+	.string "PROF. ZEDER: {PLAYER}…\p"
 	.string "Behalte bitte mein {RIVAL} im Auge. … …\n"
 	.string "… … … …\p"
 	.string "So, ich sollte weiter. Bis bald, {PLAYER}!$"
@@ -22144,7 +22149,7 @@ Route110_Text_RatedForNumberOfCollisions_DE:
 	.string "Gesamtzeit bewertet.$"
 
 Route110_Text_RegisteredBirchInPokenav_DE:
-	.string "PROF. BIRK wurde im POKéNAV\n"
+	.string "PROF. ZEDER wurde im POKéNAV\n"
 	.string "gespeichert.$"
 
 Route110_Text_RideBikeAtFullSpeed_DE:
@@ -22462,7 +22467,7 @@ Route110_TrickHouseEntrance_Text_ThenFarewell_DE:
 Route110_TrickHouseEntrance_Text_TheyCallMeTrickMaster_DE:
 	.string "Siehe!\p"
 	.string "Ich bin das größte lebende Rätsel von\n"
-	.string "ganz HOENN! Man nennt mich…\p"
+	.string "ganz ETERNIA! Man nennt mich…\p"
 	.string "den TRICKMEISTER! Wahahaha! Freut\n"
 	.string "mich!$"
 
@@ -22683,7 +22688,7 @@ Route110_TrickHousePuzzle5_Text_Mechadoll2Quiz1_DE:
 
 Route110_TrickHousePuzzle5_Text_Mechadoll2Quiz2_DE:
 	.string "QUIZ VON ROBOPUPPE 2.\p"
-	.string "Welches dieser POKéMON hat PROF. BIRK\n"
+	.string "Welches dieser POKéMON hat PROF. ZEDER\n"
 	.string "gejagt?$"
 
 Route110_TrickHousePuzzle5_Text_Mechadoll2Quiz3_DE:
@@ -25733,7 +25738,7 @@ Route119_WeatherInstitute_1F_Text_Grunt4PostBattle_DE:
 
 Route119_WeatherInstitute_1F_Text_NoticingAbnormalWeather_DE:
 	.string "Im 2. Stock des INSTITUTS erforschen\n"
-	.string "wir das Wetter über HOENN.\p"
+	.string "wir das Wetter über ETERNIA.\p"
 	.string "In letzter Zeit beobachten wir\n"
 	.string "vereinzelte, kurze Dürren und\l"
 	.string "Starkregen…$"
@@ -25767,7 +25772,7 @@ Route119_WeatherInstitute_2F_Text_ChangingWeatherRidiculous_DE:
 	.string "frei verändern.$"
 
 Route119_WeatherInstitute_2F_Text_GroudonWeather_DE:
-	.string "Ich beobachte das Wetter über HOENN.\p"
+	.string "Ich beobachte das Wetter über ETERNIA.\p"
 	.string "Zurzeit wird in {STR_VAR_1} eine Dürre\n"
 	.string "gemeldet.\p"
 	.string "Könnte das heißen, dass irgendwo bei\n"
@@ -25814,7 +25819,7 @@ Route119_WeatherInstitute_2F_Text_Grunt5PostBattle_DE:
 	.string "Ihihihihi…$"
 
 Route119_WeatherInstitute_2F_Text_KyogreWeather_DE:
-	.string "Ich beobachte das Wetter über HOENN.\p"
+	.string "Ich beobachte das Wetter über ETERNIA.\p"
 	.string "Zurzeit wird über {STR_VAR_1}\n"
 	.string "Starkregen gemeldet.\p"
 	.string "Könnte das heißen, dass irgendwo bei\n"
@@ -26200,7 +26205,7 @@ Route121_SafariZoneEntrance_Text_WelcomeFirstTime_DE:
 Route121_SafariZoneEntrance_Text_WelcomeToSafariZone_DE:
 	.string "Willkommen in der SAFARI-ZONE!\p"
 	.string "Hier kannst du viele POKéMON-Arten\n"
-	.string "sehen, die man in HOENN selten zu\l"
+	.string "sehen, die man in ETERNIA selten zu\l"
 	.string "Gesicht bekommt.\p"
 	.string "Und zwar wild und ungezähmt in ihrem\n"
 	.string "natürlichen Lebensraum.\p"
@@ -27520,7 +27525,7 @@ Route128_Text_StevenWholeWorldWillDrown_DE:
 	.string "Nach der sengenden Hitzewelle hat\n"
 	.string "diese Sintflut begonnen.\p"
 	.string "Wenn das nicht aufhört, wird ganz\n"
-	.string "HOENN… Nein, die ganze Welt wird\l"
+	.string "ETERNIA… Nein, die ganze Welt wird\l"
 	.string "ertrinken.\p"
 	.string "Diese riesige Regenwolke breitet sich\n"
 	.string "von XENEROVILLE aus…\p"
@@ -28285,7 +28290,8 @@ RustboroCity_DevonCorp_3F_Text_MrStoneExplainPokenavRestUp_DE:
 	.string "POKéNAV.\p"
 	.string "Für jeden TRAINER auf Abenteuerreise\n"
 	.string "ist er unverzichtbar.\p"
-	.string "Er enthält eine Karte der Region HOENN.\p"
+	.string "Er enthält eine Karte der Region\n"
+	.string "ETERNIA.\p"
 	.string "Damit findest du FAUSTAUHAVEN und\n"
 	.string "GRAPHITPORT CITY ganz leicht!\p"
 	.string "Übrigens habe ich gehört, dass finstere\n"
@@ -29475,7 +29481,7 @@ SSTidalRooms_Text_NaomiPostBattle_DE:
 	.string "Eine Weltreise auf einem Luxusliner hat\n"
 	.string "ihren Reiz, das muss ich sagen…\p"
 	.string "Aber ich gebe zu, eine Rundreise durch\n"
-	.string "HOENN mit der Fähre hat auch ihren\l"
+	.string "ETERNIA mit der Fähre hat auch ihren\l"
 	.string "Charme.$"
 
 SSTidalRooms_Text_NotSuspiciousTakeThis_DE:
@@ -29520,7 +29526,7 @@ SSTidal_Text_MadeLandInSlateport_DE:
 SafariZone_North_Text_Fisherman_DE:
 	.string "Ich bin auf der Mission,\n"
 	.string "WASSER-POKéMON zu finden, die es in\l"
-	.string "HOENN nicht gibt.\p"
+	.string "ETERNIA nicht gibt.\p"
 	.string "Weißt du, wo der See ist?$"
 
 SafariZone_North_Text_Man_DE:
@@ -29628,7 +29634,7 @@ SafariZone_Southeast_Text_LittleGirl_DE:
 
 SafariZone_Southeast_Text_RichBoy_DE:
 	.string "Die POKéMON hier scheinen nicht aus\n"
-	.string "HOENN zu stammen.$"
+	.string "ETERNIA zu stammen.$"
 
 SafariZone_Southwest_Text_RestHouseSign_DE:
 	.string "“Gönn deinen müden Füßen eine Pause.”\n"
@@ -30968,8 +30974,9 @@ SlateportCity_OceanicMuseum_2F_Text_Grunt2Defeat_DE:
 	.string "Was?! Ich habe auch verloren!$"
 
 SlateportCity_OceanicMuseum_2F_Text_HoennModel_DE:
-	.string "“MODELL DER REGION HOENN”\p"
-	.string "Ein Miniatur-Diorama der Region HOENN.\p"
+	.string "“MODELL DER REGION ETERNIA”\p"
+	.string "Ein Miniatur-Diorama der Region\n"
+	.string "ETERNIA.\p"
 	.string "Wo liegt hier wohl WURZELHEIM?$"
 
 SlateportCity_OceanicMuseum_2F_Text_LetMeTakeCareOfThis_DE:
@@ -31982,7 +31989,7 @@ SootopolisCity_Gym_1F_Text_ExplainWaterPulse_DE:
 	.string "… … … … … …$"
 
 SootopolisCity_Gym_1F_Text_GoGetFortreeBadge_DE:
-	.string "In HOENN fehlt dir nur noch ein ORDEN.\p"
+	.string "In ETERNIA fehlt dir nur noch ein ORDEN.\p"
 	.string "Wenn du die POKéMON-LIGA\n"
 	.string "herausfordern willst, brauchst du den\l"
 	.string "letzten ORDEN aus der ARENA in\l"
@@ -32003,7 +32010,8 @@ SootopolisCity_Gym_1F_Text_GymGuideAdvice_DE:
 
 SootopolisCity_Gym_1F_Text_GymGuidePostVictory_DE:
 	.string "Wow! Du hast sogar JUAN besiegt, der\n"
-	.string "angeblich der Beste in ganz HOENN war!\p"
+	.string "angeblich der Beste in ganz ETERNIA\l"
+	.string "war!\p"
 	.string "Okay! Sieh dir deinen TRAINERPASS an.\p"
 	.string "Wenn du alle ORDEN hast, bist du bereit\n"
 	.string "für die POKéMON-LIGA!$"
@@ -32049,12 +32057,12 @@ SootopolisCity_Gym_1F_Text_JuanIntro_DE:
 	.string "geformt von meinen POKéMON und mir!$"
 
 SootopolisCity_Gym_1F_Text_JuanPostBattle_DE:
-	.string "TRAINER, die alle ORDEN von HOENN\n"
+	.string "TRAINER, die alle ORDEN von ETERNIA\n"
 	.string "gesammelt haben, sollten sich zum\l"
 	.string "ultimativen Ziel begeben.\p"
 	.string "Der POKéMON-LIGA.\p"
-	.string "Reise in den äußersten Osten von HOENN,\n"
-	.string "zur Insel PRACHTPOLIS CITY.\p"
+	.string "Reise in den äußersten Osten von\n"
+	.string "ETERNIA, zur Insel PRACHTPOLIS CITY.\p"
 	.string "Dort findest du die POKéMON-LIGA.$"
 
 SootopolisCity_Gym_1F_Text_JuanPostRematch_DE:
@@ -32158,7 +32166,7 @@ SootopolisCity_Gym_B1F_Text_BridgetDefeat_DE:
 
 SootopolisCity_Gym_B1F_Text_BridgetIntro_DE:
 	.string "Die POKéMON-ARENA mit dem höchsten\n"
-	.string "Niveau in der Region HOENN…\p"
+	.string "Niveau in der Region ETERNIA…\p"
 	.string "Das ist die ARENA von XENEROVILLE.$"
 
 SootopolisCity_Gym_B1F_Text_BridgetPostBattle_DE:
@@ -32278,7 +32286,7 @@ SootopolisCity_House3_Text_LonesomeTryWorkingHarder_DE:
 
 SootopolisCity_House3_Text_TrainerFanClubWasWild_DE:
 	.string "Treue Fans kommen sogar von außerhalb\n"
-	.string "von HOENN.\p"
+	.string "von ETERNIA.\p"
 	.string "Als ich im TRAINER-FANCLUB in\n"
 	.string "SEEGRASULB CITY war, ging es richtig\l"
 	.string "wild zu.$"
@@ -32526,7 +32534,7 @@ SootopolisCity_PokemonCenter_1F_Text_EveryoneTakenRefuge_DE:
 
 SootopolisCity_PokemonCenter_1F_Text_WallaceToughestInHoenn_DE:
 	.string "Man sagt, WASSILI sei der stärkste\n"
-	.string "TRAINER der ganzen Region HOENN.\p"
+	.string "TRAINER der ganzen Region ETERNIA.\p"
 	.string "Die ARENA dieser Stadt leitet der\n"
 	.string "TRAINER, der WASSILI ausgebildet hat.\p"
 	.string "Aber die TOP VIER… Sie sollen noch\n"
@@ -32659,8 +32667,8 @@ SootopolisCity_Text_GroudonPleaseStop_DE:
 	.string "Jetzt kenne ich das Ausmaß deiner\n"
 	.string "Kraft!\p"
 	.string "Wenn du weitermachst, wird nicht nur\n"
-	.string "XENEROVILLE, sondern ganz HOENN völlig\l"
-	.string "zerstört!$"
+	.string "XENEROVILLE, sondern ganz ETERNIA\l"
+	.string "völlig zerstört!$"
 
 SootopolisCity_Text_GymSign_DE:
 	.string "POKéMON-ARENA XENEROVILLE\n"
@@ -32816,7 +32824,7 @@ SootopolisCity_Text_ThankYouForHelpAcceptThis_DE:
 	.string "WASSILI: {PLAYER}… Meine Augen haben\n"
 	.string "mich nicht getäuscht.\p"
 	.string "Dank deiner Hilfe wurde XENEROVILLE…\n"
-	.string "Nein, ganz HOENN gerettet.\p"
+	.string "Nein, ganz ETERNIA gerettet.\p"
 	.string "Im Namen aller Menschen danke ich dir.\p"
 	.string "Das ist ein Geschenk von mir. Bitte nimm\n"
 	.string "es an.$"
@@ -32835,7 +32843,8 @@ SootopolisCity_Text_ThisIsWicked_DE:
 SootopolisCity_Text_TryingMeaninglessToPokemon_DE:
 	.string "ADRIAN: KYOGRE und GROUDON sind beide\n"
 	.string "wer weiß wohin geflogen.\p"
-	.string "Das Wetter in HOENN ist wieder normal…\p"
+	.string "Das Wetter in ETERNIA ist wieder\n"
+	.string "normal…\p"
 	.string "Haha… Hahaha…\p"
 	.string "Vielleicht war das, was wir vorhatten,\n"
 	.string "für POKéMON etwas Kleines, ja\l"
@@ -34448,7 +34457,7 @@ VictoryRoad_B2F_Text_VitoPostBattle_DE:
 	.string "Hause…$"
 
 gBirchDexRatingText_AreYouCurious_DE:
-	.string "PROF. BIRK: Ah, {PLAYER}!\p"
+	.string "PROF. ZEDER: Ah, {PLAYER}!\p"
 	.string "Möchtest du wissen, wie weit dein\n"
 	.string "POKéDEX ist?$"
 
@@ -34489,7 +34498,7 @@ gBirchDexRatingText_LessThan140_DE:
 
 gBirchDexRatingText_LessThan150_DE:
 	.string "Ich hatte keine Ahnung, dass es in\n"
-	.string "HOENN so viele POKéMON-Arten gibt.$"
+	.string "ETERNIA so viele POKéMON-Arten gibt.$"
 
 gBirchDexRatingText_LessThan160_DE:
 	.string "Ab und zu tauchen manche POKéMON in\n"
@@ -34501,7 +34510,7 @@ gBirchDexRatingText_LessThan160_DE:
 gBirchDexRatingText_LessThan170_DE:
 	.string "Wer deinen POKéDEX durchblättert,\n"
 	.string "bekommt einen sehr guten Eindruck von\l"
-	.string "den POKéMON in HOENN.$"
+	.string "den POKéMON in ETERNIA.$"
 
 gBirchDexRatingText_LessThan180_DE:
 	.string "Ich würde sagen, du bist schon ein\n"
@@ -34598,7 +34607,7 @@ gPokeNewsTextBlendMaster_Upcoming_DE:
 	.string "Der legendäre MIXMEISTER kommt nach\n"
 	.string "SEEGRASULB CITY, und zwar in nur\l"
 	.string "{STR_VAR_1} Tagen!\p"
-	.string "Der MIXMEISTER soll in ganz HOENN der\n"
+	.string "Der MIXMEISTER soll in ganz ETERNIA der\n"
 	.string "Beste am BEERENMIXER sein.\p"
 	.string "Wer tolle {POKEBLOCK} herstellen oder den MEISTER\n"
 	.string "in Aktion sehen will, sollte seine\l"
@@ -35063,7 +35072,7 @@ gTVFindThatGamerText03_DE:
 	.string "Das war’s für heute!$"
 
 gTVHoennTreasureInvestigatorsText00_DE:
-	.string "HOENNS SCHATZSUCHER!\p"
+	.string "ETERNIAS SCHATZSUCHER!\p"
 	.string "Hallo, Leute! In letzter Zeit geheime\n"
 	.string "Items gefunden?\p"
 	.string "Wie immer prüfen wir\n"
@@ -35469,7 +35478,7 @@ gTVPokemonLotteryWinnerFlashReportText00_DE:
 	.string "Besuch!\p"
 	.string "Das war eine Liveübertragung aus dem\n"
 	.string "KAUFHAUS von SEEGRASULB CITY, mit der\l"
-	.string "größten Auswahl in ganz HOENN!$"
+	.string "größten Auswahl in ganz ETERNIA!$"
 
 gTVPokemonTodayFailedText00_DE:
 	.string "Hallo!\p"
@@ -35937,7 +35946,7 @@ gTVTodaysRivalTrainerText10_DE:
 gTVTrainerFanClubSpecialText00_DE:
 	.string "TRAINER-FANKLUB: {STR_VAR_1}-SPEZIAL!\p"
 	.string "Eine Sondersendung für die Fans von\n"
-	.string "{STR_VAR_1} in ganz HOENN!\p"
+	.string "{STR_VAR_1} in ganz ETERNIA!\p"
 	.string "Heute fragen wir: “Was halten die Leute\n"
 	.string "von {STR_VAR_1}?”\p"
 	.string "Wir haben die Frage {STR_VAR_2} als\n"
@@ -36073,8 +36082,8 @@ gTVTrainerFanClubText11_DE:
 	.string "FANS: {STR_VAR_3}!$"
 
 gTVWhatsNo1InHoennTodayText00_DE:
-	.string "WER IST HEUTE DIE NR. 1 IN HOENN? Ja, es\n"
-	.string "ist wieder so weit!\p"
+	.string "WER IST HEUTE DIE NR. 1 IN ETERNIA? Ja,\n"
+	.string "es ist wieder so weit!\p"
 	.string "Hallo, liebe Zuschauer! Gebt ihr bei\n"
 	.string "allem, was ihr tut, euer Bestes?\p"
 	.string "Sehen wir uns den TRAINER an, der heute\n"

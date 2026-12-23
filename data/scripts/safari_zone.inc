@@ -102,7 +102,7 @@ Route121_SafariZoneEntrance_Text_WelcomeToSafariZone:
 	tm_de 3710
 	.string "Welcome to the SAFARI ZONE!\p"
 	.string "Here, you may witness many kinds of\n"
-	.string "POKéMON rarely seen in HOENN.\p"
+	.string "POKéMON rarely seen in ETERNIA.\p"
 	.string "And, you'll see them in their wild,\n"
 	.string "untamed state in natural habitats.\p"
 	.string "What's more, we've thrown open the\n"
@@ -234,7 +234,7 @@ SafariZone_Northwest_Text_Man:
 SafariZone_North_Text_Fisherman:
 	tm_de 4373
 	.string "I'm on a mission to find WATER POKéMON\n"
-	.string "you don't see in HOENN.\p"
+	.string "you don't see in ETERNIA.\p"
 	.string "Do you have any idea where the lake is?$"
 
 SafariZone_North_Text_Man:
@@ -312,7 +312,7 @@ SafariZone_Southeast_Text_FatMan:
 SafariZone_Southeast_Text_RichBoy:
 	tm_de 4393
 	.string "The POKéMON around here seem to be\n"
-	.string "from somewhere other than HOENN.$"
+	.string "from somewhere other than ETERNIA.$"
 
 SafariZone_Northeast_Text_Boy:
 	tm_de 4375

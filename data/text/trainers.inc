@@ -1172,7 +1172,7 @@ Route109_Text_PaulNotEnoughPokemon:
 Route109_Text_MelIntro:
 	tm_de 2754
 	.string "MEL: We're, like, totally in love.\n"
-	.string "Our romance is heating up all of HOENN!$"
+	.string "Our love is heating up all of ETERNIA!$"
 
 Route109_Text_MelDefeated:
 	tm_de 2753

@@ -1,6 +1,6 @@
 gBirchDexRatingText_AreYouCurious::
 	tm_de 5249
-	.string "PROF. BIRCH: Ah, {PLAYER}{KUN}!\p"
+	.string "PROF. CEDAR: Ah, {PLAYER}{KUN}!\p"
 	.string "Are you curious about how your\n"
 	.string "POKéDEX is coming along?$"
 
@@ -94,7 +94,7 @@ gBirchDexRatingText_LessThan140::
 gBirchDexRatingText_LessThan150::
 	tm_de 5258
 	.string "I had no idea that there were so\n"
-	.string "many POKéMON species in the HOENN\l"
+	.string "many POKéMON species in the ETERNIA\l"
 	.string "region.$"
 
 gBirchDexRatingText_LessThan160::
@@ -107,7 +107,7 @@ gBirchDexRatingText_LessThan160::
 gBirchDexRatingText_LessThan170::
 	tm_de 5260
 	.string "One can get a very good idea about\n"
-	.string "the POKéMON of the HOENN region\l"
+	.string "the POKéMON of the ETERNIA region\l"
 	.string "by looking through your POKéDEX.$"
 
 gBirchDexRatingText_LessThan180::

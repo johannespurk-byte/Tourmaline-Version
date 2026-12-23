@@ -13,7 +13,7 @@ HAND_SPECIES = {
     'BEEDRILL_MEGA': 'Seine Beine sind zu Giftstacheln geworden. Den letzten Stich setzt es mit dem Stachel am Hinterleib.',
     'PIDGEOT_MEGA': 'Seine Muskelkraft ist enorm gestiegen. Es kann zwei Wochen lang ohne Pause fliegen.',
     'RATTATA_ALOLA': 'Es nagt sich durch Türen in Häuser und stiehlt mit zuckenden Schnurrhaaren jedes Essen, das es findet.',
-    'PIKACHU_HOENN': _CAP % 'auf ihren Reisen durch Hoenn',
+    'PIKACHU_HOENN': _CAP % 'auf ihren Reisen durch Eternia',
     'PIKACHU_SINNOH': _CAP % 'auf ihren Reisen durch Sinnoh',
     'PIKACHU_UNOVA': _CAP % 'auf ihren Reisen durch Einall',
     'PIKACHU_KALOS': _CAP % 'auf ihren Reisen durch Kalos',

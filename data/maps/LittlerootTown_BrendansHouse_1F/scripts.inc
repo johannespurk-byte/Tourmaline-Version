@@ -330,7 +330,7 @@ PlayersHouse_1F_Text_GoIntroduceYourselfNextDoor:
 	tm_de 2354
 	.string "Oh, yes.\n"
 	.string "One of DAD's friends lives in town.\p"
-	.string "PROF. BIRCH is his name.\p"
+	.string "PROF. CEDAR is his name.\p"
 	.string "He lives right next door, so you should\n"
 	.string "go over and introduce yourself.$"
 
@@ -341,7 +341,7 @@ PlayersHouse_1F_Text_SeeYouHoney:
 PlayersHouse_1F_Text_DidYouMeetProfBirch:
 	tm_de 2352
 	.string "MOM: Did you introduce yourself to\n"
-	.string "PROF. BIRCH?$"
+	.string "PROF. CEDAR?$"
 
 PlayersHouse_1F_Text_YouShouldRestABit:
 	tm_de 2377
@@ -445,7 +445,7 @@ PlayersHouse_1F_Text_LatiEmergencyNewsFlash:
 	tm_de 2361
 	.string "We bring you this emergency\n"
 	.string "news flash!\p"
-	.string "In various HOENN locales, there have\n"
+	.string "In various ETERNIA locales, there have\n"
 	.string "been reports of a BZZT…colored\l"
 	.string "POKéMON in flight.\p"
 	.string "The identity of this POKéMON is\n"

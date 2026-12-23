@@ -324,7 +324,7 @@ Route119_WeatherInstitute_2F_Text_ChangingWeatherRidiculous:
 Route119_WeatherInstitute_2F_Text_GroudonWeather:
 	tm_de 3618
 	.string "I track weather patterns over\n"
-	.string "the HOENN region.\p"
+	.string "the ETERNIA region.\p"
 	.string "Presently, a drought has been recorded\n"
 	.string "in {STR_VAR_1}.\p"
 	.string "Could that mean, somewhere near\n"
@@ -333,7 +333,7 @@ Route119_WeatherInstitute_2F_Text_GroudonWeather:
 Route119_WeatherInstitute_2F_Text_KyogreWeather:
 	tm_de 3628
 	.string "I track weather patterns over\n"
-	.string "the HOENN region.\p"
+	.string "the ETERNIA region.\p"
 	.string "Presently, heavy rainfall has been\n"
 	.string "recorded over {STR_VAR_1}.\p"
 	.string "Could that mean, somewhere near\n"
