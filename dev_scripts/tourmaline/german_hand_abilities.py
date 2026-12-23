@@ -192,4 +192,5 @@ HAND_ABILITIES = {
     'FIRE_MANE': 'Stärkt Feuer-Attacken.',
     'SPICY_SPRAY': 'Verbrennt Angreifer bei Treffern.',
     'AURA_GUARD': 'Halbiert Schaden durch Kontakt.',
+    'SPEARHEAD': 'Stärkt Horn- und Stich-Attacken.',
 }

@@ -2556,4 +2556,12 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Aura Guard"),
         .description = COMPOUND_STRING("Halves damage from contact."),
     },
+
+    // Tourmaline
+    [ABILITY_SPEARHEAD] =
+    {
+        .name = _("Spearhead"),
+        .description = COMPOUND_STRING("Ups horn and jab moves."),
+        .aiRating = 7,
+    },
 };
