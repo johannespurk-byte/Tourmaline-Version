@@ -18020,3 +18020,25 @@ Level: 49
 
 Salazzle
 Level: 50
+
+=== TRAINER_GUEST_RESEARCHER ===
+Name: FORSCHER
+Class: Scientist Frlg
+Pic: Researcher
+Gender: Male
+Music: Male
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+
+Rotom
+Level: 48
+
+Porygon-Z
+Level: 48
+
+Magnezone
+Level: 49
+
+Metagross
+Level: 50

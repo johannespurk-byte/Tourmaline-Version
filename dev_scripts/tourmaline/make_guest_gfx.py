@@ -449,8 +449,8 @@ art = despeckle(cut(src, (10, 8, 38, 92), lambda p: min(p) >= 235))
 art = art.crop(art.getbbox())
 save(front(art.crop((0, 0, art.width, 64))), PIC_OUT + 'lucian.png')
 
-# ------------------------------------------------------------ official artwork, head to thighs: Flint, Shauntal, Marshal, the scientist in the white coat, Wally (ORAS), Caitlin, a knight (3D model), a seer, Siebold, a punk girl (3D model)
-for name, frac in (('flint', 0.6), ('shauntal', 0.55), ('marshal', 0.62), ('grey_coat', 0.6), ('wally_oras', 0.6), ('caitlin', 0.6), ('knight', 0.6), ('seer', 0.5), ('siebold', 0.55), ('punk', 0.6)):
+# ------------------------------------------------------------ official artwork, head to thighs: Flint, Shauntal, Marshal, the scientist in the white coat, Wally (ORAS), Caitlin, a knight (3D model), a seer, Siebold, a punk girl (3D model), a researcher with glasses
+for name, frac in (('flint', 0.6), ('shauntal', 0.55), ('marshal', 0.62), ('grey_coat', 0.6), ('wally_oras', 0.6), ('caitlin', 0.6), ('knight', 0.6), ('seer', 0.5), ('siebold', 0.55), ('punk', 0.6), ('glasses', 0.55)):
     side = {'caitlin': 0.3, 'knight': 0.3, 'seer': 0.15, 'punk': 0.3}.get(name, 0)   # wide cape / T-pose: only the middle
     art = Image.open(SRC + name + '_front.png').convert('RGBA')
     art = art.crop(art.getbbox())
