@@ -54,6 +54,7 @@ static const u32 sPlayerPartGfx_Saturn[] = INCGFX_U32("graphics/object_events/pi
 static const u32 sPlayerPartGfx_Barry[] = INCGFX_U32("graphics/object_events/pics/player_parts/barry.png", ".4bpp", "-mwidth 2 -mheight 4");
 static const u32 sPlayerPartGfx_Cynthia[] = INCGFX_U32("graphics/object_events/pics/player_parts/cynthia.png", ".4bpp", "-mwidth 2 -mheight 4");
 static const u32 sPlayerPartGfx_Hugh[] = INCGFX_U32("graphics/object_events/pics/player_parts/hugh.png", ".4bpp", "-mwidth 2 -mheight 4");
+static const u32 sPlayerPartGfx_Mustard[] = INCGFX_U32("graphics/object_events/pics/player_parts/mustard.png", ".4bpp", "-mwidth 2 -mheight 4");
 static const u32 sPlayerPartGfx_Brendan_Bike[] = INCGFX_U32("graphics/object_events/pics/player_parts/states/brendan_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const u32 sPlayerPartGfx_Brendan_Surf[] = INCGFX_U32("graphics/object_events/pics/player_parts/states/brendan_surf.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const u32 sPlayerPartGfx_Brendan_Fish[] = INCGFX_U32("graphics/object_events/pics/player_parts/states/brendan_fish.png", ".4bpp", "-mwidth 4 -mheight 4");
@@ -1086,5 +1087,18 @@ static const struct PlayerPartData sPlayerParts[PLAYER_PART_COUNT] = {
         .ownBackPic = FALSE,
         .frontRoles = {0, 16, 4, 5, 16, 0, 0, 17, 17, 0, 20, 18, 0, 0, 0, 0},
         .backRoles = {0, 0, 0, 0, 8, 12, 9, 9, 10, 8, 5, 4, 18, 17, 16, 16},
+    },
+    [PLAYER_PART_MUSTARD] = {
+        .name = COMPOUND_STRING("MASTRICH"),
+        .gfx = sPlayerPartGfx_Mustard,
+        .palette = {0x7C1F, 0x0000, 0x431C, 0x36BA, 0x52D8, 0x3569, 0x1084, 0x52D8, 0x3569, 0x52D8, 0x52D8, 0x2D8C, 0x0843, 0x52D8, 0x2D8C, 0x77BD},
+        .neck = {12, 14, 12, 12, 12, 14, 14, 11, 11, 12, 14, 12, 12, 12, 14, 14, 11, 11},
+        .stateHead = PLAYER_STATE_HEAD_CALEM,
+        .female = FALSE,
+        .frontPic = TRAINER_PIC_MUSTARD,
+        .backPic = TRAINER_PIC_STEVEN,
+        .ownBackPic = FALSE,
+        .frontRoles = {0, 0, 20, 0, 0, 0, 0, 20, 16, 0, 21, 0, 0, 0, 0, 0},
+        .backRoles = {0, 4, 4, 5, 0, 0, 0, 16, 17, 8, 9, 10, 0, 0, 0, 0},
     },
 };

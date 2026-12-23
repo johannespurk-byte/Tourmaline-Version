@@ -553,6 +553,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Barry, OBJ_EVENT_PAL_TAG_BARRY},
     {gObjectEventPal_Cynthia, OBJ_EVENT_PAL_TAG_CYNTHIA},
     {gObjectEventPal_Hugh, OBJ_EVENT_PAL_TAG_HUGH},
+    {gObjectEventPal_Mustard, OBJ_EVENT_PAL_TAG_MUSTARD},
     {gObjectEventPal_MagmaGruntOras,          OBJ_EVENT_PAL_TAG_MAGMA_GRUNT_ORAS},
     {gPlayerCustomPalette,                  OBJ_EVENT_PAL_TAG_PLAYER_CUSTOM},
     {gObjectEventPal_Silver,                OBJ_EVENT_PAL_TAG_SILVER},

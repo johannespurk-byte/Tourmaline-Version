@@ -85,11 +85,12 @@ TEMPLATES = [
     ("barry", "BARRY", "people/guests/barry.png", False, "lucas"),
     ("cynthia", "CYNTHIA", "people/guests/cynthia.png", True, "dawn"),
     ("hugh", "MATISSE", "people/guests/hugh.png", False, "nate"),
+    ("mustard", "MASTRICH", "people/guests/mustard.png", False, "calem"),
 ]
 # sheets with nine 32x32 frames (the other sheets have 16x32 frames)
 WIDE_SHEETS = {"piers", "yell_m", "guzma", "skull", "lysandre", "galactic_b",
                "marnie", "hop", "lillie", "shelly", "diantha", "leon", "zinnia", "n", "xerosic", "plumeria", "lusamine", "gladion", "faba",
-               "courtney", "mars", "saturn", "barry", "cynthia", "hugh"}
+               "courtney", "mars", "saturn", "barry", "cynthia", "hugh", "mustard"}
 # trainer pics: (front pic id, front palette symbol, back pic id, back palette symbol); villains borrow a hero back pic
 PICS_FOR = {
     "brendan": ("BRENDAN", "Brendan", "BRENDAN", "Brendan"), "may": ("MAY", "May", "MAY", "May"),
@@ -141,6 +142,7 @@ PICS_FOR = {
     "barry": ("BARRY", "Barry", "LUCAS", "Lucas"),
     "cynthia": ("CYNTHIA", "Cynthia", "DAWN", "Dawn"),
     "hugh": ("HUGH", "Hugh", "NATE", "Nate"),
+    "mustard": ("MUSTARD", "Mustard", "STEVEN", "Steven"),
 }
 # pic palette roles: 0 keep, 1 skin, 2 hair, 3 hat, 4 top, 5 bottom (stored as role << 2 | shade)
 PIC_ROLES = {"skin": 1, "hair": 2, "hat": 3, "top": 4, "bottom": 5}

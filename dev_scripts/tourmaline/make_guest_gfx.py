@@ -493,3 +493,13 @@ save(sheet(frames, feet=30), OW_OUT + 'hugh.png')
 art = src.crop((190, 0, src.width, src.height))
 art = art.crop(art.getbbox())
 save(front(art.crop((0, 0, art.width, 64))), PIC_OUT + 'hugh.png')
+
+# ------------------------------------------------------------ Mustard's overworld sprite (RPG Maker, 64x64 cells at 2x on black, rows down/left/right/up)
+src = Image.open(SRC + 'mustard.png').convert('RGBA')
+frames = {}
+for d, r in {'down': 0, 'left': 1, 'up': 3}.items():
+    for n, c in ((0, 0), (1, 1), (2, 3)):
+        cell = remove_bg(src.crop((64 * c, 64 * r, 64 * c + 64, 64 * r + 64)), lambda p: max(p) <= 24)
+        cell = halve_best(cell)
+        frames[(d, n)] = (cell, cell.height - 1)
+save(sheet(frames, feet=30), OW_OUT + 'mustard.png')
