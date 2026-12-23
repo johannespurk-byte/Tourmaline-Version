@@ -13,6 +13,8 @@ void MainCB2_Intro(void);
 void Task_Scene1_Load(u8);
 void Task_TourmalineIntro(u8 taskId);
 void TourmalineIntro_Free(void);
+void Task_TourmalineIntroStart(u8 taskId);
+bool32 TourmalineIntro_CanSkip(void);
 
 
 #endif // GUARD_INTRO_H

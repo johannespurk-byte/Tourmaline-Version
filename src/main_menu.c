@@ -271,8 +271,6 @@ static const u8 gText_WirelessNotConnected[] = _("The Wireless Adapter is not\nc
 
 
 // Tourmaline: language choice at the start of a new game, and the German texts of the scene
-static const u8 sText_ChooseLanguage[] = _("Bitte wähle eine Sprache.\nPlease choose a language.");
-static const u8 sText_LanguageItems[] = _("DEUTSCH\nENGLISH");
 static const u8 sText_ThisIsAPokemon_DE[] = _("Das nennen wir ein “POKéMON”.{PAUSE 96}\p");
 static const u8 sText_YesNo_DE[] = _("JA\nNEIN");
 
@@ -1279,20 +1277,7 @@ static void Tourmaline_StartMainMenuScene(void)
 
 // ---------------------------------------------------------------- Tourmaline: language menu
 
-static EWRAM_DATA u8 sLanguageWindowId = 0;
-
-static const struct WindowTemplate sLanguageWindowTemplate =
-{
-    .bg = 0,
-    .tilemapLeft = 11,
-    .tilemapTop = 6,
-    .width = 8,
-    .height = 4,
-    .paletteNum = 15,
-    .baseBlock = 0x120, // the builder window uses the same tiles later
-};
-
-static void Task_Tourmaline_LanguageMenu(u8 taskId);
+// Tourmaline: the language is chosen before the intro now (src/tourmaline_intro.c)
 static void Task_Tourmaline_LanguageMenuDone(u8 taskId);
 
 static void Task_Tourmaline_WaitToShowLanguageMenu(u8 taskId)
@@ -1306,29 +1291,6 @@ static void Task_Tourmaline_WaitToShowLanguageMenu(u8 taskId)
     DrawDialogFrameWithCustomTile(0, TRUE, BIRCH_DLG_BASE_TILE_NUM);
     PutWindowTilemap(0);
     NewGameBirchSpeech_ClearWindow(0);
-    AddTextPrinterParameterized(0, FONT_NORMAL, sText_ChooseLanguage, 0, 1, 0, NULL);
-    CopyWindowToVram(0, COPYWIN_FULL);
-
-    sLanguageWindowId = AddWindow(&sLanguageWindowTemplate);
-    DrawMainMenuWindowBorder(&sLanguageWindowTemplate, 0xF3);
-    FillWindowPixelBuffer(sLanguageWindowId, PIXEL_FILL(1));
-    PutWindowTilemap(sLanguageWindowId);
-    AddTextPrinterParameterized(sLanguageWindowId, FONT_NORMAL, sText_LanguageItems, 8, 1, 0, NULL);
-    InitMenuInUpperLeftCornerNormal(sLanguageWindowId, 2, gSaveBlock2Ptr->optionsLanguage);
-    CopyWindowToVram(sLanguageWindowId, COPYWIN_FULL);
-    gTasks[taskId].func = Task_Tourmaline_LanguageMenu;
-}
-
-static void Task_Tourmaline_LanguageMenu(u8 taskId)
-{
-    s8 choice = Menu_ProcessInputNoWrap();
-
-    if (choice != 0 && choice != 1)
-        return;
-
-    gSaveBlock2Ptr->optionsLanguage = (choice == 0) ? TOURMALINE_LANG_DE : TOURMALINE_LANG_EN;
-    NewGameBirchSpeech_ClearGenderWindow(sLanguageWindowId, TRUE);
-    RemoveWindow(sLanguageWindowId);
     FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, 32, 32);
     CopyBgTilemapBufferToVram(0);
     gTasks[taskId].func = Task_Tourmaline_LanguageMenuDone;

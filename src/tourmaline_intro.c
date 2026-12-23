@@ -19,6 +19,8 @@
 #include "title_screen.h"
 #include "trig.h"
 #include "window.h"
+#include "menu.h"
+#include "save.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/species.h"
@@ -30,17 +32,21 @@
     the bar numbers below are the same as in dev_scripts/tourmaline/make_music.py.
       bars 1-4    night sky, a star falls
       bars 5-8    it becomes the TOURMALINE (crystal theme)
-      bars 9-12   the golden age: the sky glows, motes of light rise from the land
+      bars 9-12   the golden age: CALYREX guards the crystal, motes of light rise from the land
       bars 13-22  a shadow wakes: the sky turns red, Eternatus rises, the Darkest Day
       bars 23-24  Eternatus' wrath rains down on the land
       bars 25-26  Zacian and Zamazenta arrive
       bars 27-35  the battle
-      bars 36-40  the heroes falter, the crystal answers, they take their Crowned forms
+      bars 36-40  the heroes falter, CALYREX gives them the crystal's power: their Crowned forms
       bars 41-42  the final strike
-      bars 43-46  epilogue: Eternatus sleeps, the crystal breaks
+      bars 43-46  epilogue: Eternatus sleeps, Calyrex's power is spent, the crystal breaks
       bars 47-50  the heroes leave at dawn
       bars 51-56  ages pass, the shadow stirs
-    Any button skips to the title screen (handled by MainCB2_Intro in intro.c).
+    The story cannot be skipped the first time; after that any button skips to the title screen
+    (MainCB2_Intro in intro.c asks TourmalineIntro_CanSkip).
+
+    Before the story the language is asked, on a game without a save file. Once a save file exists,
+    a short intro without text plays instead (Task_TourmalineCuteIntro, theme MUS_TM_INTRO_CUTE).
 */
 
 #define BAR(b)          (((b) - 1) * 120)
@@ -78,7 +84,7 @@
 #define T_NIGHT         BAR(51)
 #define T_NIGHT_END     BAR(52)
 #define T_EYES          BAR(53)
-#define T_FADE          BEAT(55, 2)
+#define T_FADE          BEAT(56, 2)
 
 // BG1 (Eternatus) uses a 256x512 map: the picture is at the top, the rest is empty.
 #define RISE_Y_START    342
@@ -106,6 +112,7 @@ enum Hero
     HERO_ZAMAZENTA,
     HERO_ZACIAN_CROWNED,
     HERO_ZAMAZENTA_CROWNED,
+    HERO_CALYREX,
     HERO_COUNT,
 };
 
@@ -115,6 +122,7 @@ static const u16 sHeroSpecies[HERO_COUNT] =
     [HERO_ZAMAZENTA] = SPECIES_ZAMAZENTA,
     [HERO_ZACIAN_CROWNED] = SPECIES_ZACIAN_CROWNED,
     [HERO_ZAMAZENTA_CROWNED] = SPECIES_ZAMAZENTA_CROWNED,
+    [HERO_CALYREX] = SPECIES_CALYREX,
 };
 
 static const u32 sSky_Gfx[] = INCGFX_U32("graphics/tourmaline_intro/sky.png", ".4bpp.smol");
@@ -187,10 +195,10 @@ static const struct StoryText sStory[] =
      COMPOUND_STRING("Er wurde zu einem Kristall,"), COMPOUND_STRING("der in zwei Farben strahlte…")},
     {BEAT(7, 1), BEAT(9, 0), WIN_BOTTOM, COMPOUND_STRING("…the TOURMALINE,"), COMPOUND_STRING("the beating heart of our land."),
      COMPOUND_STRING("…dem TURMALIN,"), COMPOUND_STRING("dem schlagenden Herzen des Landes.")},
-    {BEAT(9, 1), BEAT(11, 0), WIN_TOP, COMPOUND_STRING("Its light gave life to the land."), COMPOUND_STRING("Forests grew and rivers sang."),
-     COMPOUND_STRING("Sein Licht schenkte dem Land Leben."), COMPOUND_STRING("Wälder wuchsen, Flüsse sangen.")},
-    {BEAT(11, 1), BEAT(13, 0), WIN_TOP, COMPOUND_STRING("People and POKéMON lived"), COMPOUND_STRING("side by side in peace."),
-     COMPOUND_STRING("Menschen und POKéMON lebten"), COMPOUND_STRING("Seite an Seite in Frieden.")},
+    {BEAT(9, 1), BEAT(11, 0), WIN_TOP, COMPOUND_STRING("CALYREX, King of Bountiful Harvest,"), COMPOUND_STRING("became the crystal's guardian."),
+     COMPOUND_STRING("CORONOSPA, der König der Fülle,"), COMPOUND_STRING("wurde der Hüter des Kristalls.")},
+    {BEAT(11, 1), BEAT(13, 0), WIN_TOP, COMPOUND_STRING("Under its light the land bloomed."), COMPOUND_STRING("People and POKéMON lived in peace."),
+     COMPOUND_STRING("In seinem Licht erblühte das Land."), COMPOUND_STRING("Mensch und POKéMON lebten in Frieden.")},
     {BEAT(13, 1), BEAT(15, 0), WIN_BOTTOM, COMPOUND_STRING("But deep beneath the earth,"), COMPOUND_STRING("a shadow had awoken."),
      COMPOUND_STRING("Doch tief unter der Erde"), COMPOUND_STRING("war ein Schatten erwacht.")},
     {BEAT(16, 2), BEAT(18, 1), WIN_TOP, COMPOUND_STRING("ETERNATUS, born of darkness,"), COMPOUND_STRING("hungered for the crystal's light."),
@@ -209,20 +217,22 @@ static const struct StoryText sStory[] =
      COMPOUND_STRING("Schwert und Schild schlugen zu,"), COMPOUND_STRING("doch die Finsternis wich nicht.")},
     {BEAT(36, 0), BEAT(37, 1), WIN_TOP, COMPOUND_STRING("ETERNATUS struck back."), COMPOUND_STRING("The heroes began to falter…"),
      COMPOUND_STRING("ENDYNALOS schlug zurück."), COMPOUND_STRING("Die Helden begannen zu wanken…")},
-    {BEAT(37, 2), BEAT(39, 1), WIN_TOP, COMPOUND_STRING("…until the TOURMALINE"), COMPOUND_STRING("answered their courage!"),
-     COMPOUND_STRING("…bis der TURMALIN"), COMPOUND_STRING("ihrem Mut antwortete!")},
-    {BEAT(43, 2), BEAT(45, 1), WIN_TOP, COMPOUND_STRING("ETERNATUS fell into"), COMPOUND_STRING("a deep, deep sleep."),
-     COMPOUND_STRING("ENDYNALOS fiel in einen"), COMPOUND_STRING("tiefen, tiefen Schlaf.")},
+    {BEAT(37, 2), BEAT(39, 1), WIN_TOP, COMPOUND_STRING("…until CALYREX gave the heroes"), COMPOUND_STRING("the power of the TOURMALINE!"),
+     COMPOUND_STRING("…bis CORONOSPA den Helden"), COMPOUND_STRING("die Kraft des TURMALINS schenkte!")},
+    {BEAT(43, 2), BEAT(45, 1), WIN_TOP, COMPOUND_STRING("ETERNATUS fell into a deep sleep,"), COMPOUND_STRING("and CALYREX's power was spent."),
+     COMPOUND_STRING("ENDYNALOS fiel in tiefen Schlaf,"), COMPOUND_STRING("und CORONOSPAs Kraft war erschöpft.")},
     {BEAT(45, 2), BEAT(47, 0), WIN_TOP, COMPOUND_STRING("But the TOURMALINE broke in two,"), COMPOUND_STRING("and its halves were lost."),
      COMPOUND_STRING("Doch der TURMALIN zerbrach,"), COMPOUND_STRING("seine Hälften gingen verloren.")},
     {BEAT(47, 1), BEAT(49, 0), WIN_TOP, COMPOUND_STRING("The heroes left without a word"), COMPOUND_STRING("to watch over the land from afar."),
      COMPOUND_STRING("Die Helden zogen still davon,"), COMPOUND_STRING("um von fern über das Land zu wachen.")},
     {BEAT(49, 1), BEAT(51, 0), WIN_TOP, COMPOUND_STRING("Where the halves had fallen,"), COMPOUND_STRING("people built a new home."),
      COMPOUND_STRING("Wo die Hälften gefallen waren,"), COMPOUND_STRING("bauten Menschen eine neue Heimat.")},
-    {BEAT(51, 1), BEAT(53, 0), WIN_TOP, COMPOUND_STRING("Ages have passed since then."), COMPOUND_STRING("Now the shadow stirs again…"),
+    {BEAT(51, 1), BEAT(52, 3), WIN_TOP, COMPOUND_STRING("Ages have passed since then."), COMPOUND_STRING("Now the shadow stirs again…"),
      COMPOUND_STRING("Seither sind Zeitalter vergangen."), COMPOUND_STRING("Nun regt sich der Schatten erneut…")},
-    {BEAT(53, 2), BEAT(55, 2), WIN_BOTTOM, COMPOUND_STRING("…and a new legend is waiting"), COMPOUND_STRING("for its hero: you."),
-     COMPOUND_STRING("…und eine neue Legende"), COMPOUND_STRING("wartet auf ihren Helden: dich.")},
+    {BEAT(53, 0), BEAT(54, 2), WIN_TOP, COMPOUND_STRING("Whoever unites the two halves"), COMPOUND_STRING("can wake ETERNATUS… or seal it."),
+     COMPOUND_STRING("Wer die beiden Hälften vereint,"), COMPOUND_STRING("kann ENDYNALOS wecken… oder bannen.")},
+    {BEAT(54, 3), BEAT(57, 3), WIN_BOTTOM, COMPOUND_STRING("A new legend is waiting"), COMPOUND_STRING("for its hero: you."),
+     COMPOUND_STRING("Eine neue Legende wartet"), COMPOUND_STRING("auf ihren Helden: dich.")},
 };
 
 #define TEXT_FADE_FRAMES 16
@@ -394,6 +404,19 @@ static const struct SpriteTemplate sSpriteTemplate_Shield = TEMPLATE(TAG_SHIELD,
 static const struct SpriteTemplate sSpriteTemplate_Impact = TEMPLATE(TAG_IMPACT, &sOam_32x32, sAnims_Impact, SpriteCB_DestroyAtEnd);
 static const struct SpriteTemplate sSpriteTemplate_Half = TEMPLATE(TAG_GEM_HALVES, &sOam_32x32, sAnims_Halves, SpriteCallbackDummy);
 
+// Tourmaline: which intro is on screen
+enum
+{
+    INTRO_MODE_NONE,
+    INTRO_MODE_LANGUAGE,
+    INTRO_MODE_STORY,
+    INTRO_MODE_CUTE,
+};
+
+static EWRAM_DATA u8 sIntroMode = INTRO_MODE_NONE;
+static EWRAM_DATA bool8 sLanguageChosen = FALSE; // asked once per power-on
+static EWRAM_DATA bool8 sStorySeen = FALSE;      // watched to the end once since power-on
+
 static EWRAM_DATA struct
 {
     u16 timer;
@@ -539,7 +562,7 @@ static void UpdateHeroes(u32 t)
     s16 x, y;
     u32 i;
 
-    for (i = 0; i < HERO_COUNT; i++)
+    for (i = 0; i < HERO_CALYREX; i++)
     {
         struct Sprite *sprite = &gSprites[sIntro.heroSprite[i]];
         bool32 isCrowned = (i >= HERO_ZACIAN_CROWNED);
@@ -559,6 +582,50 @@ static void UpdateHeroes(u32 t)
         else
             sprite->y2 = 0;
     }
+}
+
+// Calyrex guards the crystal in the golden age, gives the heroes its power and is left without
+// strength in the epilogue
+#define T_CALYREX_IN    (T_GOLDEN + 20)
+#define T_CALYREX_OUT   T_GEM_FADES
+#define T_CALYREX_GIVE  (T_CRYSTAL + 20)
+#define T_CALYREX_WEAK  BEAT(43, 2)
+#define T_CALYREX_GONE  BEAT(45, 2)
+
+static void CalyrexBurst(s16 x, s16 y)
+{
+    u32 i;
+    for (i = 0; i < 12; i++)
+        CreateSparkle(x - 28 + (Random() % 57), y - 30 + (Random() % 61));
+}
+
+static void UpdateCalyrex(u32 t)
+{
+    struct Sprite *sprite = &gSprites[sIntro.heroSprite[HERO_CALYREX]];
+    bool32 shown = (t >= T_CALYREX_IN && t < T_CALYREX_OUT)
+                || (t >= T_CALYREX_GIVE && t < T_SHATTER)
+                || (t >= T_CALYREX_WEAK && t < T_CALYREX_GONE);
+
+    sprite->x = 120;
+    sprite->y = (t >= T_CALYREX_GIVE && t < T_SHATTER) ? 66 : 112;
+    sprite->y2 = Sin((t * 3) & 0xFF, 3);
+    sprite->hFlip = FALSE;
+    if (t == T_CALYREX_IN || t == T_CALYREX_OUT || t == T_CALYREX_GIVE || t == T_SHATTER
+     || t == T_CALYREX_WEAK || t == T_CALYREX_GONE)
+        CalyrexBurst(sprite->x, (t == T_SHATTER) ? 66 : sprite->y);
+    if (t == T_CALYREX_IN + 12 || t == T_CALYREX_GIVE + 12)
+        PlayCry_NormalNoDucking(SPECIES_CALYREX, 0, CRY_VOLUME, CRY_PRIORITY_NORMAL);
+    // its psychic power glows around it; in the epilogue it barely glows
+    if (shown && (t % (t >= T_CALYREX_WEAK ? 14 : 5)) == 0)
+        CreateSparkle(sprite->x - 26 + (Random() % 53), sprite->y - 30 + (Random() % 61));
+    // the power flows from Calyrex down into the crystal
+    if (t >= T_CALYREX_GIVE && t < T_SHATTER && (t % 4) == 0)
+    {
+        u8 spriteId = CreateSprite(&sSpriteTemplate_Sparkle, 120 - 6 + (Random() % 13), 80, 1);
+        if (spriteId != MAX_SPRITES)
+            gSprites[spriteId].data[1] = 3;
+    }
+    sprite->invisible = !shown;
 }
 
 static void UpdateCrystal(u32 t)
@@ -690,6 +757,9 @@ static void UpdatePalettes(u32 t)
     {
         u32 mask = (1 << BG_PAL_SKY) | (1 << BG_PAL_CLOUDS) | (1 << BG_PAL_ETERNATUS) | (0xFFFF << 16);
         BlendPalettes(mask, sIntro.flash, sIntro.flashColor);
+        // Calyrex has given all its power
+        if (t >= T_CALYREX_WEAK && t < T_CALYREX_GONE)
+            BlendPalettes(1 << (16 + IndexOfSpritePaletteTag(TAG_HERO + HERO_CALYREX)), 6, RGB(4, 0, 6));
         // the heroes weaken after Eternatus' counter
         if (t >= T_COUNTER + 10 && t < T_SHATTER)
         {
@@ -867,6 +937,58 @@ static void UpdateHalves(u32 t)
     }
 }
 
+static void CreateRisingSparkle(s16 x, s16 y)
+{
+    u8 spriteId = CreateSprite(&sSpriteTemplate_Sparkle, x, y, 1);
+    if (spriteId != MAX_SPRITES)
+        gSprites[spriteId].data[1] = -3;
+}
+
+// Tourmaline: sound effects for the story, timed like everything else to the bars of the theme
+static void PlayStorySounds(u32 t)
+{
+    if (t == T_STAR_FALLS)
+        PlaySE(SE_M_RAZOR_WIND);
+    if (t == T_GEM_APPEARS)
+        PlaySE(SE_SHINY);
+    if (t == T_GOLDEN)
+        PlaySE(SE_M_HEAL_BELL);
+    if (t == T_RISE_START)
+        PlaySE(SE_M_EARTHQUAKE);
+    if (t == T_HITS || t == T_HITS + 30 || t == T_HITS + 60)
+        PlaySE(SE_THUNDER);
+    if (t >= T_WRATH && t < T_WRATH_END && (t % 40) == 10)
+        PlaySE(SE_M_EXPLOSION);
+    if (t == T_ZACIAN + 2)
+        PlaySE(SE_M_SWORDS_DANCE);
+    if (t == T_ZAMAZENTA + 2)
+        PlaySE(SE_M_HARDEN);
+    if (t == T_BEAM_1 || t == T_BEAM_2)
+        PlaySE(SE_M_HYPER_BEAM);
+    if (t == T_SHIELD)
+        PlaySE(SE_M_REFLECT);
+    if (t == BAR(29) || t == BEAT(29, 2))
+        PlaySE(SE_M_CUT);
+    if (t == BAR(33))
+        PlaySE(SE_M_TAKE_DOWN);
+    if (t == BAR(34))
+        PlaySE(SE_M_MEGA_KICK);
+    if (t == T_COUNTER - 2)
+        PlaySE(SE_M_EXPLOSION);
+    if (t == T_CRYSTAL)
+        PlaySE(SE_M_COSMIC_POWER);
+    if (t == T_SHATTER)
+        PlaySE(SE_M_BRICK_BREAK);
+    if (t == T_SHATTER + 16)
+        PlaySE(SE_SHINY);
+    if (t == T_FINAL_STRIKE + 36)
+        PlaySE(SE_M_SELF_DESTRUCT);
+    if (t == T_DAWN + 20)
+        PlaySE(SE_M_MORNING_SUN);
+    if (t == T_EYES)
+        PlaySE(SE_M_DETECT);
+}
+
 static void UpdateScene(void)
 {
     u32 t = sIntro.timer;
@@ -883,6 +1005,7 @@ static void UpdateScene(void)
             CreateSparkle(120 - 24 + (Random() % 49), 64 - 24 + (Random() % 49));
     }
     UpdateCrystal(t);
+    PlayStorySounds(t);
 
     // --- the golden age: motes of light rise from the land
     if (t >= T_GOLDEN && t < T_GOLDEN_END - 30 && (t % 3) == 0)
@@ -911,6 +1034,12 @@ static void UpdateScene(void)
         PlayCry_NormalNoDucking(SPECIES_ETERNATUS, 0, CRY_VOLUME, CRY_PRIORITY_NORMAL);
     if (t == T_HITS || t == T_HITS + 30 || t == T_HITS + 60)
         Flash(12, RGB_WHITE, 16);
+    // lightning through the Darkest Day
+    if (t == BEAT(20, 2) || t == BEAT(21, 1) || t == BEAT(22, 3))
+    {
+        Flash(7, RGB(31, 28, 31), 6);
+        PlaySE(SE_THUNDER);
+    }
 
     // --- Eternatus' wrath: energy rains down on the land
     if (t == T_WRATH)
@@ -928,6 +1057,7 @@ static void UpdateScene(void)
     if (t == T_ZAMAZENTA + 20)
         PlayCry_NormalNoDucking(SPECIES_ZAMAZENTA, 0, CRY_VOLUME, CRY_PRIORITY_NORMAL);
     UpdateHeroes(t);
+    UpdateCalyrex(t);
 
     // --- the battle
     if (t >= T_BEAM_1 && t < BEAT(28, 2) && (t % 5) == 0)
@@ -956,6 +1086,14 @@ static void UpdateScene(void)
         for (i = 0; i < 20; i++)
             CreateSparkle(120 - 40 + (Random() % 81), 104 - 40 + (Random() % 81));
         Flash(16, RGB_WHITE, 0);
+    }
+    // light rises around the heroes as they take their Crowned forms
+    if (t >= T_SHATTER && t < T_CROWNED_CRY + 60 && (t % 3) == 0)
+    {
+        struct Sprite *zacian = &gSprites[sIntro.heroSprite[HERO_ZACIAN_CROWNED]];
+        struct Sprite *zamazenta = &gSprites[sIntro.heroSprite[HERO_ZAMAZENTA_CROWNED]];
+        CreateRisingSparkle(zacian->x - 20 + (Random() % 41), zacian->y + 24);
+        CreateRisingSparkle(zamazenta->x - 20 + (Random() % 41), zamazenta->y + 24);
     }
     if (t == T_CROWNED_CRY)
         PlayCry_NormalNoDucking(SPECIES_ZACIAN_CROWNED, 0, CRY_VOLUME, CRY_PRIORITY_NORMAL);
@@ -1038,8 +1176,368 @@ void Task_TourmalineIntro(u8 taskId)
     UpdateScene();
     if (sIntro.timer > T_FADE && !gPaletteFade.active)
     {
+        sStorySeen = TRUE;
         DestroyTask(taskId);
         TourmalineIntro_Free();
+        SetMainCallback2(CB2_InitTitleScreen);
+        return;
+    }
+    sIntro.timer++;
+}
+
+
+// ================================================================ which intro plays
+
+bool32 TourmalineIntro_CanSkip(void)
+{
+    return sIntroMode == INTRO_MODE_CUTE || (sIntroMode == INTRO_MODE_STORY && sStorySeen);
+}
+
+static bool32 HasSaveFile(void)
+{
+    return gSaveFileStatus != SAVE_STATUS_EMPTY && gSaveFileStatus != SAVE_STATUS_CORRUPT
+        && gSaveFileStatus != SAVE_STATUS_NO_FLASH;
+}
+
+static void Task_TourmalineLanguage(u8 taskId);
+static void Task_TourmalineCuteIntro(u8 taskId);
+
+// Started by the copyright screen. The save file is loaded in the same frame, so the choice is
+// made here, one frame later.
+void Task_TourmalineIntroStart(u8 taskId)
+{
+    gTasks[taskId].data[0] = 0;
+    if (HasSaveFile())
+    {
+        sIntroMode = INTRO_MODE_CUTE;
+        gTasks[taskId].func = Task_TourmalineCuteIntro;
+    }
+    else if (!sLanguageChosen)
+    {
+        sIntroMode = INTRO_MODE_LANGUAGE;
+        gTasks[taskId].func = Task_TourmalineLanguage;
+    }
+    else
+    {
+        sIntroMode = INTRO_MODE_STORY;
+        gTasks[taskId].func = Task_TourmalineIntro;
+    }
+}
+
+// ================================================================ language choice
+
+enum { WIN_LANG_PROMPT, WIN_LANG_MENU, WIN_LANG_COUNT };
+
+static const struct BgTemplate sLanguageBgTemplates[] =
+{
+    {.bg = 0, .charBaseIndex = 2, .mapBaseIndex = 31, .screenSize = 0, .paletteMode = 0, .priority = 0, .baseTile = 0},
+};
+
+static const struct WindowTemplate sLanguageWindowTemplates[] =
+{
+    [WIN_LANG_PROMPT] = {.bg = 0, .tilemapLeft = 2, .tilemapTop = 12, .width = 26, .height = 4, .paletteNum = 15, .baseBlock = 1},
+    [WIN_LANG_MENU]   = {.bg = 0, .tilemapLeft = 11, .tilemapTop = 16, .width = 9, .height = 4, .paletteNum = 15, .baseBlock = 1 + 26 * 4},
+    DUMMY_WIN_TEMPLATE,
+};
+
+static const u8 sText_LanguagePrompt1[] = _("Bitte wähle eine Sprache.");
+static const u8 sText_LanguagePrompt2[] = _("Please choose a language.");
+static const u8 sText_LanguageItems[] = _("DEUTSCH\nENGLISH");
+
+// 1 = background (the same as the screen), 2 = text, 3 = shadow
+static const u16 sLanguagePal[] = {RGB(2, 1, 6), RGB(2, 1, 6), RGB(31, 31, 30), RGB(10, 8, 16)};
+
+static void SetUpLanguageScreen(void)
+{
+    static const u8 sColors[3] = {1, 2, 3};
+    u32 width = sLanguageWindowTemplates[WIN_LANG_PROMPT].width * 8;
+
+    SetVBlankCallback(NULL);
+    SetGpuReg(REG_OFFSET_DISPCNT, 0);
+    SetGpuReg(REG_OFFSET_BLDCNT, 0);
+    SetGpuReg(REG_OFFSET_BLDALPHA, 0);
+    SetGpuReg(REG_OFFSET_BLDY, 0);
+    DmaFill16(3, 0, (void *)VRAM, VRAM_SIZE);
+    DmaFill32(3, 0, (void *)OAM, OAM_SIZE);
+    CpuFill16(0, gPlttBufferUnfaded, PLTT_SIZE);
+    CpuFill16(0, gPlttBufferFaded, PLTT_SIZE);
+    ScanlineEffect_Stop();
+    ResetSpriteData();
+    FreeAllSpritePalettes();
+    gReservedSpritePaletteCount = 0;
+
+    ResetBgsAndClearDma3BusyFlags(0);
+    InitBgsFromTemplates(0, sLanguageBgTemplates, ARRAY_COUNT(sLanguageBgTemplates));
+    InitWindows(sLanguageWindowTemplates);
+    DeactivateAllTextPrinters();
+    sIntro.windowsReady = TRUE;
+    LoadPalette(sLanguagePal, BG_PLTT_ID(0), sizeof(sLanguagePal));
+    LoadPalette(sLanguagePal, BG_PLTT_ID(15), sizeof(sLanguagePal));
+
+    FillWindowPixelBuffer(WIN_LANG_PROMPT, PIXEL_FILL(1));
+    AddTextPrinterParameterized3(WIN_LANG_PROMPT, FONT_NORMAL, GetStringCenterAlignXOffset(FONT_NORMAL, sText_LanguagePrompt1, width), 1, sColors, TEXT_SKIP_DRAW, sText_LanguagePrompt1);
+    AddTextPrinterParameterized3(WIN_LANG_PROMPT, FONT_NORMAL, GetStringCenterAlignXOffset(FONT_NORMAL, sText_LanguagePrompt2, width), 16, sColors, TEXT_SKIP_DRAW, sText_LanguagePrompt2);
+    PutWindowTilemap(WIN_LANG_PROMPT);
+    CopyWindowToVram(WIN_LANG_PROMPT, COPYWIN_FULL);
+    FillWindowPixelBuffer(WIN_LANG_MENU, PIXEL_FILL(1));
+    AddTextPrinterParameterized(WIN_LANG_MENU, FONT_NORMAL, sText_LanguageItems, 8, 1, 0, NULL);
+    PutWindowTilemap(WIN_LANG_MENU);
+    InitMenuInUpperLeftCornerNormal(WIN_LANG_MENU, 2, gSaveBlock2Ptr->optionsLanguage == TOURMALINE_LANG_EN);
+    CopyWindowToVram(WIN_LANG_MENU, COPYWIN_FULL);
+
+    // the TOURMALINE floats above the question
+    LoadSpriteSheets(sSpriteSheets);
+    LoadSpritePalette(&sSpritePalette);
+    sIntro.crystalSprite = CreateSprite(&sSpriteTemplate_Crystal, 120, 52, 0);
+    SetOamMatrix(gSprites[sIntro.crystalSprite].oam.matrixNum, 0x80, 0, 0, 0x80);
+    sIntro.timer = 0;
+
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+    SetVBlankCallback(VBlankCB_TourmalineIntro);
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
+    ShowBg(0);
+}
+
+static void Task_TourmalineLanguage(u8 taskId)
+{
+    s16 *state = &gTasks[taskId].data[0];
+
+    switch (*state)
+    {
+    case 0:
+        SetUpLanguageScreen();
+        (*state)++;
+        return;
+    case 1:
+        if (!gPaletteFade.active)
+        {
+            s8 choice = Menu_ProcessInputNoWrap();
+            if (choice == 0 || choice == 1)
+            {
+                gSaveBlock2Ptr->optionsLanguage = (choice == 0) ? TOURMALINE_LANG_DE : TOURMALINE_LANG_EN;
+                sLanguageChosen = TRUE;
+                PlaySE(SE_SHINY);
+                BeginNormalPaletteFade(PALETTES_ALL, 2, 0, 16, RGB_BLACK);
+                (*state)++;
+            }
+        }
+        break;
+    case 2:
+        if (!gPaletteFade.active)
+        {
+            TourmalineIntro_Free();
+            sIntroMode = INTRO_MODE_STORY;
+            gTasks[taskId].data[0] = 0;
+            gTasks[taskId].func = Task_TourmalineIntro;
+            return;
+        }
+        break;
+    }
+
+    // the crystal bobs and sparkles
+    gSprites[sIntro.crystalSprite].y2 = Sin((sIntro.timer * 2) & 0xFF, 4);
+    SetOamMatrix(gSprites[sIntro.crystalSprite].oam.matrixNum, 0x80, 0, 0, 0x80);
+    if ((sIntro.timer % 9) == 0)
+        CreateSparkle(120 - 20 + (Random() % 41), 52 - 20 + (Random() % 41));
+    sIntro.timer++;
+}
+
+// ================================================================ the short intro (save file exists)
+
+#define TAG_CUTE 0x7A20
+
+enum { CUTE_PICHU, CUTE_TOGEPI, CUTE_EEVEE, CUTE_SWABLU, CUTE_COUNT };
+
+struct CuteMon
+{
+    u16 species;
+    u8 arriveBar;   // walks / flies in during this bar
+    bool8 fromLeft;
+    bool8 flies;
+    s16 startX, startY;
+    s16 x, y;       // where it stays
+};
+
+static const struct CuteMon sCuteMons[CUTE_COUNT] =
+{
+    [CUTE_PICHU]  = {SPECIES_PICHU,  2, TRUE,  FALSE, -36, 124, 46, 124},
+    [CUTE_TOGEPI] = {SPECIES_TOGEPI, 3, FALSE, FALSE, 276, 124, 196, 124},
+    [CUTE_EEVEE]  = {SPECIES_EEVEE,  4, TRUE,  FALSE, -36, 130, 94, 130},
+    [CUTE_SWABLU] = {SPECIES_SWABLU, 5, FALSE, TRUE,  276, 30, 150, 104},
+};
+
+#define CUTE_T_SHINE   BAR(9)
+#define CUTE_T_FADE    BEAT(9, 2)
+
+static const u32 sMeadow_Gfx[] = INCGFX_U32("graphics/tourmaline_intro/meadow.png", ".4bpp.smol");
+static const u32 sMeadow_Tilemap[] = INCGFX_U32("graphics/tourmaline_intro/meadow.bin", ".smolTM");
+static const u16 sMeadow_Pal[] = INCBIN_U16("graphics/tourmaline_intro/meadow.gbapal");
+static const u16 sSkyMorning_Pal[] = INCBIN_U16("graphics/tourmaline_intro/sky_morning.gbapal");
+
+static EWRAM_DATA u8 sCuteSprites[CUTE_COUNT] = {0};
+
+static void SetUpCuteScene(void)
+{
+    u32 i;
+
+    SetVBlankCallback(NULL);
+    SetGpuReg(REG_OFFSET_DISPCNT, 0);
+    SetGpuReg(REG_OFFSET_BLDCNT, 0);
+    SetGpuReg(REG_OFFSET_BLDALPHA, 0);
+    SetGpuReg(REG_OFFSET_BLDY, 0);
+    DmaFill16(3, 0, (void *)VRAM, VRAM_SIZE);
+    DmaFill32(3, 0, (void *)OAM, OAM_SIZE);
+    CpuFill16(0, gPlttBufferUnfaded, PLTT_SIZE);
+    CpuFill16(0, gPlttBufferFaded, PLTT_SIZE);
+    ScanlineEffect_Stop();
+    ResetSpriteData();
+    FreeAllSpritePalettes();
+    gReservedSpritePaletteCount = 0;
+
+    DecompressDataWithHeaderVram(sSky_Gfx, (void *)BG_CHAR_ADDR(0));
+    DecompressDataWithHeaderVram(sSky_Tilemap, (void *)BG_SCREEN_ADDR(30));
+    DecompressDataWithHeaderVram(sClouds_Gfx, (void *)BG_CHAR_ADDR(1));
+    DecompressDataWithHeaderVram(sClouds_Tilemap, (void *)BG_SCREEN_ADDR(29));
+    DecompressDataWithHeaderVram(sMeadow_Gfx, (void *)BG_CHAR_ADDR(2));
+    DecompressDataWithHeaderVram(sMeadow_Tilemap, (void *)BG_SCREEN_ADDR(28));
+    LoadPalette(sSkyMorning_Pal, BG_PLTT_ID(BG_PAL_SKY), PLTT_SIZE_4BPP);
+    LoadPalette(sClouds_Pal, BG_PLTT_ID(BG_PAL_CLOUDS), PLTT_SIZE_4BPP);
+    LoadPalette(sMeadow_Pal, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
+
+    SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(28) | BGCNT_16COLOR | BGCNT_TXT256x256);
+    SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(29) | BGCNT_16COLOR | BGCNT_TXT256x256);
+    SetGpuReg(REG_OFFSET_BG3CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(30) | BGCNT_16COLOR | BGCNT_TXT256x256);
+    SetGpuReg(REG_OFFSET_BG1HOFS, 0);
+    SetGpuReg(REG_OFFSET_BG1VOFS, 0);
+    SetGpuReg(REG_OFFSET_BG2HOFS, 0);
+    SetGpuReg(REG_OFFSET_BG2VOFS, 24);
+    SetGpuReg(REG_OFFSET_BG3HOFS, 0);
+    SetGpuReg(REG_OFFSET_BG3VOFS, 0);
+    // light clouds drift over the morning sky
+    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG2 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG3);
+    SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(6, 12));
+
+    LoadSpriteSheets(sSpriteSheets);
+    LoadSpritePalette(&sSpritePalette);
+    sIntro.crystalSprite = CreateSprite(&sSpriteTemplate_Crystal, 120, -24, 0);
+    SetOamMatrix(gSprites[sIntro.crystalSprite].oam.matrixNum, 0x80, 0, 0, 0x80);
+    for (i = 0; i < CUTE_COUNT; i++)
+    {
+        const struct CuteMon *mon = &sCuteMons[i];
+        struct CompressedSpriteSheet sheet = {gSpeciesInfo[mon->species].frontPic, 64 * 64 / 2, TAG_CUTE + i};
+        struct SpriteTemplate template = {.tileTag = TAG_CUTE + i, .paletteTag = TAG_CUTE + i, .oam = &sOam_64x64,
+                                          .anims = gDummySpriteAnimTable, .images = NULL,
+                                          .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy};
+        LoadCompressedSpriteSheet(&sheet);
+        LoadSpritePaletteWithTag(gSpeciesInfo[mon->species].palette, TAG_CUTE + i);
+        sCuteSprites[i] = CreateSprite(&template, mon->startX, mon->startY, 2);
+        // front sprites look to the left: the ones coming from the left look the way they walk
+        gSprites[sCuteSprites[i]].hFlip = mon->fromLeft;
+        gSprites[sCuteSprites[i]].invisible = TRUE;
+    }
+    sIntro.timer = 0;
+
+    BeginNormalPaletteFade(PALETTES_ALL, 1, 16, 0, RGB_BLACK);
+    SetVBlankCallback(VBlankCB_TourmalineIntro);
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
+    m4aSongNumStart(MUS_TM_INTRO_CUTE);
+}
+
+static void UpdateCuteMon(u32 i, u32 t)
+{
+    const struct CuteMon *mon = &sCuteMons[i];
+    struct Sprite *sprite = &gSprites[sCuteSprites[i]];
+    u32 start = BAR(mon->arriveBar);
+    s32 hop = 0;
+
+    if (t < start)
+        return;
+    sprite->invisible = FALSE;
+    if (t < start + BAR(2))
+    {
+        // walks or flies in, one hop per beat
+        s32 p = Ease((t - start) * 256 / BAR(2));
+        sprite->x = mon->startX + (mon->x - mon->startX) * p / 256;
+        sprite->y = mon->startY + (mon->y - mon->startY) * p / 256;
+        hop = mon->flies ? 3 : 12;
+    }
+    else
+    {
+        sprite->x = mon->x;
+        sprite->y = mon->y;
+        if (t == start + BAR(2))
+        {
+            PlayCry_NormalNoDucking(mon->species, 0, CRY_VOLUME * 3 / 4, CRY_PRIORITY_NORMAL);
+            CreateSparkle(mon->x - 10 + (Random() % 21), mon->y - 24);
+            CreateSparkle(mon->x - 10 + (Random() % 21), mon->y - 30);
+            // it turns to look at the crystal
+            sprite->hFlip = (mon->x < 120);
+        }
+        // bars 6-8: everyone hops to the music, two on the beat and two off it
+        if (t >= BAR(6) && t < CUTE_T_SHINE && ((t / 30) % 2) == (i % 2))
+            hop = 10;
+        if (t >= CUTE_T_SHINE)
+            hop = 18;
+    }
+    if (mon->flies)
+        sprite->y2 = Sin((t * 12) & 0xFF, 3) - (hop > 3 ? hop / 2 : 0);
+    else if (hop)
+        sprite->y2 = -Sin(((t % 30) * 128 / 30) & 0xFF, hop);
+    else
+        sprite->y2 = 0;
+    if (t >= CUTE_T_SHINE)
+        sprite->y2 = -Sin(((t - CUTE_T_SHINE) * 128 / 40) & 0xFF, hop);
+}
+
+static void Task_TourmalineCuteIntro(u8 taskId)
+{
+    u32 t, i;
+    struct Sprite *gem;
+
+    if (gTasks[taskId].data[0] == 0)
+    {
+        SetUpCuteScene();
+        gTasks[taskId].data[0] = 1;
+        return;
+    }
+
+    t = sIntro.timer;
+    gem = &gSprites[sIntro.crystalSprite];
+    // the crystal floats down and hovers over the meadow
+    if (t < 100)
+        gem->y = -24 + 84 * Ease(t * 256 / 100) / 256;
+    else
+        gem->y = 60;
+    gem->y2 = Sin((t * 2) & 0xFF, 4);
+    {
+        // the crystal is shown twice its size and pulses on every beat in bars 6-8
+        s32 scale = 0x80;
+        if (t >= BAR(6) && t < CUTE_T_SHINE)
+            scale -= Sin(((t % 30) * 128 / 30) & 0xFF, 16);
+        else if (t >= CUTE_T_SHINE)
+            scale = max(0x40, 0x80 - (s32)(t - CUTE_T_SHINE));
+        SetOamMatrix(gem->oam.matrixNum, scale, 0, 0, scale);
+    }
+    if ((t % 7) == 0)
+        CreateSparkle(gem->x - 24 + (Random() % 49), gem->y - 24 + (Random() % 49));
+    for (i = 0; i < CUTE_COUNT; i++)
+        UpdateCuteMon(i, t);
+    SetGpuReg(REG_OFFSET_BG2HOFS, t / 3);
+
+    // the end: the crystal shines and everyone jumps for joy
+    if (t == CUTE_T_SHINE)
+    {
+        for (i = 0; i < 24; i++)
+            CreateSparkle(120 - 60 + (Random() % 121), 60 - 30 + (Random() % 61));
+        PlaySE(SE_SHINY);
+    }
+    if (t >= CUTE_T_SHINE && t < CUTE_T_FADE && (t % 2) == 0)
+        CreateRisingSparkle(Random() % DISPLAY_WIDTH, 150);
+    if (t == CUTE_T_FADE)
+        BeginNormalPaletteFade(PALETTES_ALL, 2, 0, 16, RGB_WHITEALPHA);
+    if (t > CUTE_T_FADE && !gPaletteFade.active)
+    {
+        DestroyTask(taskId);
         SetMainCallback2(CB2_InitTitleScreen);
         return;
     }

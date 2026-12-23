@@ -1025,7 +1025,8 @@ void MainCB2_Intro(void)
     AnimateSprites();
     BuildOamBuffer();
     UpdatePaletteFade();
-    if (gMain.newKeys != 0 && !gPaletteFade.active)
+    // Tourmaline: the story cannot be skipped the first time, nor the language choice
+    if (gMain.newKeys != 0 && !gPaletteFade.active && TourmalineIntro_CanSkip())
         SetMainCallback2(MainCB2_EndIntro);
     else if (gIntroFrameCounter != -1)
         gIntroFrameCounter++;
@@ -1108,7 +1109,7 @@ static u8 SetUpCopyrightScreen(void)
         CreateTask(Task_HandleExpansionIntro, 0);
 #else
         // Tourmaline: new intro instead of the Flygon / bike / legendaries scenes
-        CreateTask(Task_TourmalineIntro, 0);
+        CreateTask(Task_TourmalineIntroStart, 0);
         SetMainCallback2(MainCB2_Intro);
 #endif
         if (gMultibootProgramStruct.gcmb_field_2 != 0)

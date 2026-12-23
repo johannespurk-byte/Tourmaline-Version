@@ -24,6 +24,7 @@
 #include "graphics.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
+#include "tourmaline_lang.h"
 
 enum {
     TAG_VERSION = 1000,
@@ -67,6 +68,7 @@ static const u16 sUnusedUnknownPal[] = INCGFX_U16("graphics/title_screen/unused.
 
 static const u32 sTitleScreenEternatusGfx[] = INCGFX_U32("graphics/title_screen/eternatus.png", ".4bpp.smol");
 static const u32 sTitleScreenEternatusTilemap[] = INCGFX_U32("graphics/title_screen/eternatus.bin", ".smolTM");
+static const u16 sTitleScreenCalyrexCrystalPal[] = INCBIN_U16("graphics/title_screen/calyrex_crystal.gbapal");
 static const u32 sTitleScreenLogoShineGfx[] = INCGFX_U32("graphics/title_screen/logo_shine.png", ".4bpp.smol");
 static const u32 sTitleScreenCloudsGfx[] = INCGFX_U32("graphics/title_screen/clouds.png", ".4bpp.smol");
 
@@ -315,6 +317,16 @@ static const struct CompressedSpriteSheet sSpriteSheet_PressStart[] =
 {
     {
         .data = gTitleScreenPressStartGfx,
+        .size = 0x520,
+        .tag = TAG_PRESS_START_COPYRIGHT
+    },
+    {},
+};
+
+static const struct CompressedSpriteSheet sSpriteSheet_PressStartDe[] =
+{
+    {
+        .data = gTitleScreenPressStartDeGfx,
         .size = 0x520,
         .tag = TAG_PRESS_START_COPYRIGHT
     },
@@ -633,8 +645,12 @@ void CB2_InitTitleScreen(void)
         FreeAllSpritePalettes();
         gReservedSpritePaletteCount = 9;
         LoadCompressedSpriteSheet(&sSpriteSheet_EmeraldVersion[0]);
-        LoadCompressedSpriteSheet(&sSpriteSheet_PressStart[0]);
+        if (Tourmaline_IsGerman())
+            LoadCompressedSpriteSheet(&sSpriteSheet_PressStartDe[0]);
+        else
+            LoadCompressedSpriteSheet(&sSpriteSheet_PressStart[0]);
         LoadCompressedSpriteSheet(&sPokemonLogoShineSpriteSheet[0]);
+        LoadPalette(sTitleScreenCalyrexCrystalPal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
         LoadPalette(gTitleScreenEmeraldVersionPal, OBJ_PLTT_ID(0), PLTT_SIZE_4BPP);
         LoadSpritePalette(&sSpritePalette_PressStart[0]);
         gMain.state = 2;
@@ -643,15 +659,16 @@ void CB2_InitTitleScreen(void)
     {
         u8 taskId = CreateTask(Task_TitleScreenPhase1, 0);
 
-        gTasks[taskId].tCounter = 256;
-        gTasks[taskId].tSkipToNext = FALSE;
-        gTasks[taskId].tPointless = -16;
-        gTasks[taskId].tBg2Y = -32;
+        // Tourmaline: show the finished title screen right away
+        gTasks[taskId].tCounter = 0;
+        gTasks[taskId].tSkipToNext = TRUE;
+        gTasks[taskId].tPointless = 0;
+        gTasks[taskId].tBg2Y = 0;
         gMain.state = 3;
         break;
     }
     case 3:
-        BeginNormalPaletteFade(PALETTES_ALL, 1, 16, 0, RGB_WHITEALPHA);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         SetVBlankCallback(VBlankCB);
         gMain.state = 4;
         break;
@@ -684,12 +701,9 @@ void CB2_InitTitleScreen(void)
         gMain.state = 5;
         break;
     case 5:
-        if (!UpdatePaletteFade())
-        {
-            StartPokemonLogoShine(SHINE_MODE_SINGLE_NO_BG_COLOR);
-            ScanlineEffect_InitWave(0, DISPLAY_HEIGHT, 4, 4, 0, SCANLINE_EFFECT_REG_BG1HOFS, TRUE);
-            SetMainCallback2(MainCB2);
-        }
+        // Tourmaline: no logo shine and no wait, the scene fades in from black
+        ScanlineEffect_InitWave(0, DISPLAY_HEIGHT, 4, 4, 0, SCANLINE_EFFECT_REG_BG1HOFS, TRUE);
+        SetMainCallback2(MainCB2);
         break;
     }
 }
@@ -887,6 +901,19 @@ static void CB2_GoToBerryFixScreen(void)
 
 static void UpdateLegendaryMarkingColor(u8 frameNum)
 {
+    if (gPaletteFade.active)
+        return;
+    if ((frameNum % 4) == 2)
+    {
+        // Tourmaline: Calyrex's psychic aura and the crystal light pulse too
+        s32 cyan = Cos(frameNum + 64, Q_8_8(0.5)) + Q_8_8(0.5);
+        s32 glow = Cos(frameNum * 2, Q_8_8(0.5)) + Q_8_8(0.5);
+        u16 aura = RGB(4 + Q_8_8_TO_INT(cyan * 10), 16 + Q_8_8_TO_INT(cyan * 13), 24 + Q_8_8_TO_INT(cyan * 7));
+        u16 light = RGB(31, 15 + Q_8_8_TO_INT(glow * 14), 23 + Q_8_8_TO_INT(glow * 7));
+        LoadPalette(&aura, BG_PLTT_ID(15) + 15, sizeof(aura));
+        LoadPalette(&light, BG_PLTT_ID(15) + 9, sizeof(light));
+        LoadPalette(&light, BG_PLTT_ID(14) + 14, sizeof(light));
+    }
     if ((frameNum % 4) == 0) // Change color every 4th frame
     {
         s32 intensity = Cos(frameNum, Q_8_8(0.5)) + Q_8_8(0.5);
