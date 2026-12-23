@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_raid.h"
 #include "tourmaline_lang.h"
 #include "tourmaline_names.h"
 #include "malloc.h"
@@ -2273,12 +2274,14 @@ static void MoveBattleBarGraphically(enum BattlerId battler, u8 whichBar)
         for (i = 0; i < 6; i++)
         {
             u8 healthbarSpriteId = gSprites[gBattleSpritesDataPtr->battleBars[battler].healthboxSpriteId].hMain_HealthBarSpriteId;
+            u32 tile[8]; // Tourmaline: drawn here first, so a raid boss can get its phase marks
+
+            CpuCopy32(GetHealthboxElementGfxPtr(barElementId) + array[i] * 32, tile, 32);
+            Tourmaline_RaidMarkHpBar(battler, i, (u8 *)tile);
             if (i < 2)
-                CpuCopy32(GetHealthboxElementGfxPtr(barElementId) + array[i] * 32,
-                          (void *)(OBJ_VRAM0 + (gSprites[healthbarSpriteId].oam.tileNum + 2 + i) * TILE_SIZE_4BPP), 32);
+                CpuCopy32(tile, (void *)(OBJ_VRAM0 + (gSprites[healthbarSpriteId].oam.tileNum + 2 + i) * TILE_SIZE_4BPP), 32);
             else
-                CpuCopy32(GetHealthboxElementGfxPtr(barElementId) + array[i] * 32,
-                          (void *)(OBJ_VRAM0 + 64 + (i + gSprites[healthbarSpriteId].oam.tileNum) * TILE_SIZE_4BPP), 32);
+                CpuCopy32(tile, (void *)(OBJ_VRAM0 + 64 + (i + gSprites[healthbarSpriteId].oam.tileNum) * TILE_SIZE_4BPP), 32);
         }
         break;
     case EXP_BAR:

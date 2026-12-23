@@ -192,6 +192,8 @@ void BS_TourmalineRaidDynamax(void);
 void BS_TourmalineRaidTera(void);
 void BS_TourmalineRaidHeldItem(void);
 
+void Tourmaline_RaidMarkHpBar(u32 battler, u32 tileId, u8 *tile);
+
 #if TESTING
 void Tourmaline_TestStartRaid(u32 id);
 void Tourmaline_TestEndRaid(void);

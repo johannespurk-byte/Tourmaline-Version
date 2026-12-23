@@ -516,6 +516,39 @@ s32 Tourmaline_RaidAdjustDamage(u32 battler, s32 damage)
     return damage;
 }
 
+// battle_interface.c: the HP bar of the boss shows where its next phases start. tile is one
+// of the 6 tiles of the bar (48 pixels), 8x8 pixels at 4 bits each. The marks are yellow.
+#define RAID_MARK_COLOR 12
+void Tourmaline_RaidMarkHpBar(u32 battler, u32 tileId, u8 *tile)
+{
+    const struct RaidBoss *raid;
+    u32 p, y;
+
+    if (!sRaid.active || sRaid.catching || battler != GetRaidBoss())
+        return;
+    raid = GetRaid();
+    for (p = sRaid.phase; p < raid->numPhases; p++)
+    {
+        u32 threshold = raid->phases[p].hpThreshold;
+        u32 px, x;
+
+        if (threshold == 0 || threshold >= 100)
+            break; // the next phase starts a new bar
+        px = threshold * 48 / 100;
+        if (px / 8 != tileId)
+            continue;
+        x = px % 8;
+        for (y = 1; y <= 6; y++)
+        {
+            u8 *b = &tile[y * 4 + x / 2];
+            if (x & 1)
+                *b = (*b & 0x0F) | (RAID_MARK_COLOR << 4);
+            else
+                *b = (*b & 0xF0) | RAID_MARK_COLOR;
+        }
+    }
+}
+
 // The boss can be caught once it is beaten in its last phase (if the raid allows it).
 bool32 Tourmaline_RaidVictoryCatch(void)
 {
