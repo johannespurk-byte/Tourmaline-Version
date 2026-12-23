@@ -343,11 +343,16 @@ u32 GetPlayerTextSpeedDelay(void)
 
 u32 GetPlayerTextSpeedModifier(void)
 {
+    // Tourmaline: battle text prints twice as fast
+    if (gMain.inBattle)
+        return min(sTextSpeedModifiers[GetPlayerTextSpeed()] * 2, 31);
     return sTextSpeedModifiers[GetPlayerTextSpeed()];
 }
 
 u32 GetPlayerTextScrollSpeed(void)
 {
+    if (gMain.inBattle)
+        return sTextScrollSpeeds[GetPlayerTextSpeed()] + 2;
     return sTextScrollSpeeds[GetPlayerTextSpeed()];
 }
 

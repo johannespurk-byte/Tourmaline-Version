@@ -1756,6 +1756,14 @@ void BattleMainCB2(void)
         RunTasks();
         AnimateSprites();
     }
+    // Tourmaline: all other battle sprites (trainer slides, Poké Ball throws, send-outs,
+    // fainting, healthboxes) move three times as fast too; not while the player chooses,
+    // so the bouncing Pokémon keeps its calm rhythm
+    if (i == 0 && gBattleMainFunc != HandleTurnActionSelectionState)
+    {
+        AnimateSprites();
+        AnimateSprites();
+    }
 
     AnimateSprites();
     BuildOamBuffer();
