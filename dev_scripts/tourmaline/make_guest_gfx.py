@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Tourmaline: overworld sprites and trainer pictures for the guest trainers.
+
+Reads the sprite sheets in dev_scripts/tourmaline/guest_src/ and writes 16-colour GBA images:
+  graphics/object_events/pics/people/guests/<name>.png   nine 32x32 frames in Gen 3 order
+  graphics/trainers/front_pics/<name>.png                64x64 trainer picture
+Run from the repository root. Credits for the source sheets are in guest_src/CREDITS.txt.
+"""
+from collections import deque
+from PIL import Image
+
+SRC = 'dev_scripts/tourmaline/guest_src/'
+OW_OUT = 'graphics/object_events/pics/people/guests/'
+PIC_OUT = 'graphics/trainers/front_pics/'
+
+# Gen 3 frame order: stand down, up, left, then walk down x2, up x2, left x2
+ORDER = [('down', 0), ('up', 0), ('left', 0), ('down', 1), ('down', 2), ('up', 1), ('up', 2), ('left', 1), ('left', 2)]
+
+
+def remove_bg(img, is_bg, seeds=None):
+    """Make transparent every pixel reached from the border through background-coloured pixels."""
+    img = img.convert('RGBA')
+    px = img.load()
+    w, h = img.size
+    seen = [[False] * h for _ in range(w)]
+    q = deque()
+    if seeds is None:
+        seeds = [(x, y) for x in range(w) for y in (0, h - 1)] + [(x, y) for y in range(h) for x in (0, w - 1)]
+    for s in seeds:
+        q.append(s)
+    while q:
+        x, y = q.popleft()
+        if x < 0 or y < 0 or x >= w or y >= h or seen[x][y]:
+            continue
+        seen[x][y] = True
+        if px[x, y][3] and not is_bg(px[x, y][:3]):
+            continue
+        px[x, y] = (0, 0, 0, 0)
+        q.extend(((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))
+    return img
+
+
+def halve(img, ox=0, oy=0):
+    """Undo a 2x enlargement: average the opaque pixels of each 2x2 block."""
+    px = img.load()
+    w, h = (img.width - ox) // 2, (img.height - oy) // 2
+    out = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    op = out.load()
+    for x in range(w):
+        for y in range(h):
+            block = [px[ox + 2 * x + i, oy + 2 * y + j] for i in (0, 1) for j in (0, 1)]
+            solid = [p for p in block if p[3] > 127]
+            if len(solid) >= 2:
+                op[x, y] = tuple(sum(p[k] for p in solid) // len(solid) for k in range(3)) + (255,)
+    return out
+
+
+def scale(img, size):
+    out = img.convert('RGBa').resize(size, Image.LANCZOS).convert('RGBA')
+    px = out.load()
+    for x in range(out.width):
+        for y in range(out.height):
+            p = px[x, y]
+            px[x, y] = p[:3] + (255,) if p[3] > 140 else (0, 0, 0, 0)
+    return out
+
+
+def to_indexed(img):
+    """15 colours plus transparent index 0, shared by the whole image."""
+    px = img.load()
+    solid = [px[x, y][:3] for y in range(img.height) for x in range(img.width) if px[x, y][3]]
+    strip = Image.new('RGB', (len(solid), 1))
+    strip.putdata(solid)
+    q = strip.quantize(15, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    pal = q.getpalette()[:45]
+    idx = list(q.getdata())
+    out = Image.new('P', img.size, 0)
+    op = out.load()
+    i = 0
+    for y in range(img.height):
+        for x in range(img.width):
+            if px[x, y][3]:
+                op[x, y] = idx[i] + 1
+                i += 1
+    out.putpalette([255, 0, 255] + pal + [0, 0, 0] * (15 - len(pal) // 3))
+    return out
+
+
+def sheet(frames, size=32, feet=31):
+    """frames: {(dir, n): (cell image, feet row inside the cell)} -> strip of nine frames."""
+    out = Image.new('RGBA', (size * len(ORDER), size), (0, 0, 0, 0))
+    for i, key in enumerate(ORDER):
+        cell, foot = frames[key]
+        out.alpha_composite(cell, (i * size + (size - cell.width) // 2, feet - foot)) if feet - foot >= 0 else \
+            out.alpha_composite(cell.crop((0, foot - feet, cell.width, cell.height)), (i * size + (size - cell.width) // 2, 0))
+    return out
+
+
+def front(img, w=64, h=64):
+    out = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    out.alpha_composite(img, ((w - img.width) // 2, h - img.height))
+    return out
+
+
+def save(img, path):
+    to_indexed(img).save(path)
+    print('wrote', path)
+
+
+def grey_bg(p):  # the baked-in grey checkerboard of a screenshot
+    return max(p) - min(p) <= 14 and 96 <= p[0] <= 222
+
+
+# ------------------------------------------------------------ Marnie (screenshot, 2x, JPEG noise)
+src = Image.open(SRC + 'marnie.png').convert('RGBA')
+b = src.load()
+for x in range(src.width):  # frame lines of the screenshot
+    for y in range(src.height):
+        if x < 4 or y < 4 or x >= src.width - 4 or y >= src.height - 4:
+            b[x, y] = (192, 192, 192, 255)
+fig = halve(remove_bg(src.crop((31, 62, 131, 226)), grey_bg), 1, 0)
+bb = fig.getbbox()
+fig = fig.crop(bb)
+fig = scale(fig, (round(fig.width * 64 / fig.height), 64))
+save(front(fig), PIC_OUT + 'marnie.png')
+frames = {}
+for d, r in {'down': 0, 'up': 1, 'right': 2, 'left': 3}.items():
+    for n, c in ((0, 0), (1, 1), (2, 3)):
+        cell = halve(remove_bg(src.crop((145 + 64 * c, 64 * r, 145 + 64 * c + 64, 64 * r + 64)), grey_bg), 0, 0)
+        frames[(d, n)] = (cell, 31)
+save(sheet(frames), OW_OUT + 'marnie.png')
+
+# ------------------------------------------------------------ Hop (RPG Maker sheet, 32x48 cells)
+src = Image.open(SRC + 'hop.png').convert('RGBA')
+frames = {}
+for d, r in {'down': 0, 'left': 1, 'right': 2, 'up': 3}.items():
+    for n, c in ((0, 0), (1, 1), (2, 3)):
+        cell = scale(src.crop((32 * c, 48 * r, 32 * c + 32, 48 * r + 48)), (22, 33))
+        frames[(d, n)] = (cell, 31)
+save(sheet(frames), OW_OUT + 'hop.png')
+
+# ------------------------------------------------------------ Lillie (3x4 sheet, 30x28 cells on a brown grid)
+src = Image.open(SRC + 'lillie.png').convert('RGBA')
+BROWN = {(188, 144, 88), (153, 87, 53)}
+frames = {}
+for d, r in {'up': 0, 'down': 1, 'right': 2, 'left': 3}.items():
+    for n in range(3):
+        cell = remove_bg(src.crop((1 + 31 * n, 1 + 29 * r, 31 + 31 * n, 29 + 29 * r)), lambda p: p in BROWN)
+        frames[(d, n)] = (cell, 27)
+save(sheet(frames), OW_OUT + 'lillie.png')
+
+# ------------------------------------------------------------ Shelly (sheet by Swizzler121)
+src = Image.open(SRC + 'shelly.png').convert('RGBA')
+white = lambda p: p == (255, 255, 255)
+save(front(remove_bg(src.crop((13, 0, 54, 64)), white)), PIC_OUT + 'shelly.png')
+frames = {}
+for d, c in {'down': 0, 'left': 1, 'up': 2, 'right': 3}.items():
+    cx = (78, 109, 138, 167)[c]
+    for n in range(3):
+        cell = remove_bg(src.crop((cx - 16, 30 * n, cx + 16, 30 * n + 30)), white)
+        frames[(d, n)] = (cell, 21)
+save(sheet(frames), OW_OUT + 'shelly.png')

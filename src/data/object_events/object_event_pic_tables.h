@@ -3029,6 +3029,22 @@ static const struct SpriteFrameImage sPicTable_EternityLeader[] = {
     overworld_ascending_frames(gObjectEventPic_EternityLeader, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Marnie[] = {
+    overworld_ascending_frames(gObjectEventPic_Marnie, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Hop[] = {
+    overworld_ascending_frames(gObjectEventPic_Hop, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Lillie[] = {
+    overworld_ascending_frames(gObjectEventPic_Lillie, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Shelly[] = {
+    overworld_ascending_frames(gObjectEventPic_Shelly, 4, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_YellGrunt[] = {
     overworld_ascending_frames(gObjectEventPic_YellGrunt, 4, 4),
 };

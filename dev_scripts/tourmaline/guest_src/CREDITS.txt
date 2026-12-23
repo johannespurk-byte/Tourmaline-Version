@@ -1,0 +1,9 @@
+Tourmaline: sources of the guest trainer sprites
+================================================
+
+shelly.png  Aqua Admin Shelly, trainer picture and overworld sprite.
+            Sprites created/ripped by Swizzler121 (credit required, do not claim as your own).
+marnie.png  Marnie, trainer picture and overworld sprite. Source supplied by the project owner;
+            add the original artist here once known.
+hop.png     Hop, overworld sprite (RPG Maker sheet, scaled down). Artist unknown, add here.
+lillie.png  Lillie, overworld sprite. Artist unknown, add here.

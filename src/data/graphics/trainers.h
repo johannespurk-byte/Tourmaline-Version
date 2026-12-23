@@ -70,6 +70,10 @@ const u32 gTrainerFrontPic_EternityAdmin[] = INCGFX_U32("graphics/trainers/front
 const u16 gTrainerPalette_EternityAdmin[] = INCGFX_U16("graphics/trainers/front_pics/eternity_admin.png", ".gbapal");
 const u32 gTrainerFrontPic_EternityLeader[] = INCGFX_U32("graphics/trainers/front_pics/eternity_leader.png", ".4bpp.smol");
 const u16 gTrainerPalette_EternityLeader[] = INCGFX_U16("graphics/trainers/front_pics/eternity_leader.png", ".gbapal");
+const u32 gTrainerFrontPic_Marnie[] = INCGFX_U32("graphics/trainers/front_pics/marnie.png", ".4bpp.smol");
+const u16 gTrainerPalette_Marnie[] = INCGFX_U16("graphics/trainers/front_pics/marnie.png", ".gbapal");
+const u32 gTrainerFrontPic_Shelly[] = INCGFX_U32("graphics/trainers/front_pics/shelly.png", ".4bpp.smol");
+const u16 gTrainerPalette_Shelly[] = INCGFX_U16("graphics/trainers/front_pics/shelly.png", ".gbapal");
 const u32 gTrainerFrontPic_ShadowTriad[] = INCGFX_U32("graphics/trainers/front_pics/shadow_triad.png", ".4bpp.smol");
 const u16 gTrainerPalette_ShadowTriad[] = INCGFX_U16("graphics/trainers/front_pics/shadow_triad.png", ".gbapal");
 const u32 gTrainerFrontPic_Hilbert[] = INCGFX_U32("graphics/trainers/front_pics/hilbert.png", ".4bpp.smol");
@@ -1494,6 +1498,14 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_ETERNITY_LEADER] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_EternityLeader, gTrainerPalette_EternityLeader),
+    },
+    [TRAINER_PIC_MARNIE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Marnie, gTrainerPalette_Marnie),
+    },
+    [TRAINER_PIC_SHELLY] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Shelly, gTrainerPalette_Shelly),
     },
 #undef PLAYER_CHAR_PIC
 };

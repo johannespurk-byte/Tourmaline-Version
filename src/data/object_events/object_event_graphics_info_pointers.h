@@ -496,6 +496,10 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LichtLeader
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EternityGruntM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EternityGruntF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EternityLeader;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Marnie;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hop;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lillie;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Shelly;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_YellGrunt;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Guzma;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lysandre;
@@ -993,6 +997,10 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_ETERNITY_GRUNT_M] = &gObjectEventGraphicsInfo_EternityGruntM,
     [OBJ_EVENT_GFX_ETERNITY_GRUNT_F] = &gObjectEventGraphicsInfo_EternityGruntF,
     [OBJ_EVENT_GFX_ETERNITY_LEADER] = &gObjectEventGraphicsInfo_EternityLeader,
+    [OBJ_EVENT_GFX_MARNIE] = &gObjectEventGraphicsInfo_Marnie,
+    [OBJ_EVENT_GFX_HOP] = &gObjectEventGraphicsInfo_Hop,
+    [OBJ_EVENT_GFX_LILLIE] = &gObjectEventGraphicsInfo_Lillie,
+    [OBJ_EVENT_GFX_SHELLY] = &gObjectEventGraphicsInfo_Shelly,
     [OBJ_EVENT_GFX_MAGMA_GRUNT_ORAS] = &gObjectEventGraphicsInfo_MagmaGruntOras,
     [OBJ_EVENT_GFX_PLAYER_CUSTOM_NORMAL]     = &gPlayerCustomGraphicsInfo[0],
     [OBJ_EVENT_GFX_PLAYER_CUSTOM_BIKE]       = &gPlayerCustomGraphicsInfo[1],
