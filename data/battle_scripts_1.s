@@ -5025,11 +5025,46 @@ BattleScript_TourmalineRaidPhase::
 	waitanimation
 	printstring STRINGID_TOURMALINE_RAID
 	waitmessage B_WAIT_TIME_LONG
+	callnative BS_TourmalineRaidSpecies
+	.4byte BattleScript_TourmalineRaidDynamax
+	printstring STRINGID_TOURMALINE_RAID
+	waitmessage B_WAIT_TIME_LONG
+	handleformchange BS_SCRIPTING, 0, FALSE
+	playanimation BS_SCRIPTING, B_ANIM_FORM_CHANGE
+	waitanimation
+	handleformchange BS_SCRIPTING, 1
+	switchinabilities BS_SCRIPTING
+BattleScript_TourmalineRaidDynamax:
+	callnative BS_TourmalineRaidDynamax
+	.4byte BattleScript_TourmalineRaidTera
+	printstring STRINGID_TOURMALINE_RAID
+	waitmessage B_WAIT_TIME_MED
+	returntoball BS_SCRIPTING, TRUE
+	switchinanim BS_SCRIPTING, TRUE, TRUE
+	updatedynamax
+	playanimation BS_SCRIPTING, B_ANIM_DYNAMAX_GROWTH
+	waitanimation
+BattleScript_TourmalineRaidTera:
+	callnative BS_TourmalineRaidTera
+	.4byte BattleScript_TourmalineRaidHealStep
+	playanimation BS_SCRIPTING, B_ANIM_TERA_CHARGE
+	waitanimation
+	applyterastallization
+	playanimation BS_SCRIPTING, B_ANIM_TERA_ACTIVATE
+	waitanimation
+	printstring STRINGID_TOURMALINE_RAID
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_TourmalineRaidHealStep:
 	callnative BS_TourmalineRaidHeal
-	.4byte BattleScript_TourmalineRaidMega
+	.4byte BattleScript_TourmalineRaidHeldItem
 	playanimation BS_SCRIPTING, B_ANIM_SIMPLE_HEAL
 	healthbarupdate BS_SCRIPTING
 	datahpupdate BS_SCRIPTING, ASSURANCE_IGNORE
+BattleScript_TourmalineRaidHeldItem:
+	callnative BS_TourmalineRaidHeldItem
+	.4byte BattleScript_TourmalineRaidMega
+	printstring STRINGID_TOURMALINE_RAID
+	waitmessage B_WAIT_TIME_LONG
 BattleScript_TourmalineRaidMega:
 	callnative BS_TourmalineRaidTryMega
 	.4byte BattleScript_TourmalineRaidAbility

@@ -27,6 +27,24 @@ enum RaidPlayerStatus
     RAID_STATUS_FROSTBITE,
 };
 
+// what kind of raid it is: decides which gimmicks the boss and the player get
+enum RaidType
+{
+    RAID_TYPE_NORMAL,       // no Tera, no Dynamax; the boss may Mega Evolve in a phase
+    RAID_TYPE_MEGA,         // the boss Mega Evolves in a phase; the player may use Mega and Z
+    RAID_TYPE_TERA,         // the boss is Terastallized; the player may Terastallize
+    RAID_TYPE_DYNAMAX,      // the boss is Dynamaxed for the whole battle; the player may Dynamax
+    RAID_TYPE_COUNT,
+};
+
+// for .blockPlayerGimmicks: what the player may NOT use, even if the raid type would allow it
+#define RAID_GIMMICK_MEGA         (1 << 0)
+#define RAID_GIMMICK_Z            (1 << 1)
+#define RAID_GIMMICK_ULTRA_BURST  (1 << 2)
+#define RAID_GIMMICK_DYNAMAX      (1 << 3)
+#define RAID_GIMMICK_TERA         (1 << 4)
+#define RAID_GIMMICK_ALL          0x1F
+
 // what happens when the boss is beaten in its last phase
 enum RaidCatch
 {
@@ -74,6 +92,9 @@ struct RaidPhase
     bool8 clearPlayerBoosts;    // TRUE: the raised stats of the player's Pokémon go back to normal
     const u8 *message;          // shown when the phase starts (English); NULL = default text
     const u8 *messageDE;        // the same in German
+    u16 species;                // the boss turns into this species; SPECIES_NONE = no change
+    u8 teraType;                // Tera raid: its new Tera type (TYPE_FIRE, ...); TYPE_NONE = no change
+    u16 heldItem;               // the boss now holds this item; ITEM_NONE = no change
 };
 
 struct RaidBoss
@@ -99,6 +120,10 @@ struct RaidBoss
     struct SecretCodeReward rewards[MAX_SECRET_CODE_REWARDS]; // for the first win
     bool8 repeatable;           // TRUE: can be fought again after the first win (no rewards then)
     u8 catchMode;               // RAID_CATCH_*: may it be caught when it is beaten in its last phase?
+    u8 raidType;                // RAID_TYPE_*
+    u8 teraType;                // Tera raid: its Tera type at the start; TYPE_NONE = its own type
+    bool8 gigantamax;           // Dynamax raid: TRUE = it Gigantamaxes (if it has such a form)
+    u8 blockPlayerGimmicks;     // RAID_GIMMICK_* the player may not use in this raid
 };
 
 // overworld (specials, VAR_0x8004 = raid id)
@@ -153,5 +178,18 @@ void BS_TourmalineRaidTerrain(void);
 void BS_TourmalineRaidPlayerStatus(void);
 void BS_TourmalineRaidPlayerStats(void);
 void BS_TourmalineRaidEnd(void);
+
+// raid types
+bool32 Tourmaline_RaidBlocksGimmick(u32 battler, u32 gimmick);
+bool32 Tourmaline_RaidGrantsGimmick(u32 battler, u32 gimmick);
+void Tourmaline_RaidTintPalettes(u32 firstPalette, u32 numPalettes);
+bool32 Tourmaline_RaidSpecies(void);
+bool32 Tourmaline_RaidDynamax(void);
+bool32 Tourmaline_RaidTera(void);
+bool32 Tourmaline_RaidHeldItem(void);
+void BS_TourmalineRaidSpecies(void);
+void BS_TourmalineRaidDynamax(void);
+void BS_TourmalineRaidTera(void);
+void BS_TourmalineRaidHeldItem(void);
 
 #endif // GUARD_TOURMALINE_RAID_H

@@ -7,3 +7,11 @@ marnie.png  Marnie, trainer picture and overworld sprite. Source supplied by the
             add the original artist here once known.
 hop.png     Hop, overworld sprite (RPG Maker sheet, scaled down). Artist unknown, add here.
 lillie.png  Lillie, overworld sprite. Artist unknown, add here.
+saturn.png  Saturn, trainer picture and overworld sprite. Sprites by Backburner26 (credit required).
+mars.png    Mars (to be converted). Artist unknown, add here.
+courtney.png Courtney (to be converted). Artist unknown, add here.
+unknown_pink_girl.png  (to be identified and converted). Artist unknown.
+barry.png   Barry (to be converted). Artist unknown, add here.
+unknown_grey_suit.png  (to be identified and converted). Artist unknown.
+unknown_long_hair.png  (to be identified and converted). Artist unknown.
+cynthia.png  Cynthia overworld (RPG Maker sheet, to be converted). Artist unknown, add here.

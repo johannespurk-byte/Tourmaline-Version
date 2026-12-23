@@ -9303,6 +9303,22 @@ void BS_TryDoMoveEffectsBeforeMoves(void)
 }
 
 // Tourmaline: the steps of BattleScript_TourmalineRaidPhase
+#define TM_RAID_STEP(name, func)                                                \
+void name(void)                                                                 \
+{                                                                               \
+    NATIVE_ARGS(const u8 *skipInstr);                                           \
+    gBattleScripting.battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);  \
+    if (func())                                                                 \
+        gBattlescriptCurrInstr = cmd->nextInstr;                                \
+    else                                                                        \
+        gBattlescriptCurrInstr = cmd->skipInstr;                                \
+}
+TM_RAID_STEP(BS_TourmalineRaidSpecies, Tourmaline_RaidSpecies)
+TM_RAID_STEP(BS_TourmalineRaidDynamax, Tourmaline_RaidDynamax)
+TM_RAID_STEP(BS_TourmalineRaidTera, Tourmaline_RaidTera)
+TM_RAID_STEP(BS_TourmalineRaidHeldItem, Tourmaline_RaidHeldItem)
+#undef TM_RAID_STEP
+
 void BS_TourmalineRaidBegin(void)
 {
     NATIVE_ARGS();

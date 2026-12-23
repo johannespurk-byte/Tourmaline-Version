@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_raid.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -73,6 +74,10 @@ bool32 CanTerastallize(enum BattlerId battler)
     if (gBattleMons[battler].volatiles.transformed && GetBaseSpecies(gBattleMons[battler].species) == SPECIES_TERAPAGOS)
         return FALSE;
 
+    // Tourmaline: the raid type decides who may Terastallize
+    if (Tourmaline_RaidBlocksGimmick(battler, GIMMICK_TERA))
+        return FALSE;
+
     // Prevents Zigzagoon from terastalizing in vanilla.
     if (HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE) && !IsOnPlayerSide(battler))
         return FALSE;
@@ -80,6 +85,10 @@ bool32 CanTerastallize(enum BattlerId battler)
     if (TESTING || !IsOnPlayerSide(battler))
     {
         // Skip all other checks in this block, go to HasTrainerUsedGimmick
+    }
+    else if (Tourmaline_RaidGrantsGimmick(battler, GIMMICK_TERA))
+    {
+        // Tourmaline: a Tera raid lends the player the power, no Tera Orb charge needed
     }
     else if (!HasPlayerUnlockedGimmick(GIMMICK_TERA))
     {

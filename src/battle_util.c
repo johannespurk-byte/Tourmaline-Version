@@ -8648,8 +8648,8 @@ bool32 CanMegaEvolve(enum BattlerId battler)
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
     enum BattlerPosition position = GetBattlerPosition(battler);
 
-    // Tourmaline: a raid boss Mega Evolves only when its phase says so
-    if (Tourmaline_IsRaidActive() && !IsOnPlayerSide(battler))
+    // Tourmaline: a raid boss Mega Evolves only when its phase says so; the raid type decides for the player
+    if (Tourmaline_RaidBlocksGimmick(battler, GIMMICK_MEGA))
         return FALSE;
 
     // Check if Player has a Mega Ring.
@@ -8692,6 +8692,9 @@ bool32 CanUltraBurst(enum BattlerId battler)
 {
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
     enum BattlerPosition position = GetBattlerPosition(battler);
+
+    if (Tourmaline_RaidBlocksGimmick(battler, GIMMICK_ULTRA_BURST)) // Tourmaline
+        return FALSE;
 
     // Check if Player has a Z-Ring
     if (!TESTING && (position == B_POSITION_PLAYER_LEFT

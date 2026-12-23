@@ -8,7 +8,10 @@
 #include "battle_util.h"
 #include "event_data.h"
 #include "move.h"
+#include "palette.h"
 #include "pokemon.h"
+#include "util.h"
+#include "constants/rgb.h"
 #include "random.h"
 #include "string_util.h"
 #include "tourmaline_lang.h"
@@ -43,13 +46,32 @@ struct RaidState
     bool8 catching;     // the boss is beaten and the player may throw a ball
     u8 savedBattler;    // gBattleScripting.battler before the phase script
     u8 savedTarget;     // gBattlerTarget before the phase script
+    u8 savedAttacker;   // gBattlerAttacker before the phase script
 };
+
+static EWRAM_DATA u8 sRaidIntro[200] = {0};
 
 static EWRAM_DATA struct RaidState sRaid = {0};
 static EWRAM_DATA const u8 *sRaidMessage = NULL;
 
 static const u8 sText_Intro_EN[]     = _("The raid boss {B_OPPONENT_MON1_NAME}\nchallenges you!\p");
 static const u8 sText_Intro_DE[]     = _("Der Raid-Boss {B_OPPONENT_MON1_NAME}\nstellt sich dir entgegen!\p");
+static const u8 *const sText_IntroType[RAID_TYPE_COUNT][2] =
+{
+    [RAID_TYPE_MEGA]    = { COMPOUND_STRING("A Mega Raid begins!\p"),    COMPOUND_STRING("Ein Mega-Raid beginnt!\p") },
+    [RAID_TYPE_TERA]    = { COMPOUND_STRING("A Tera Raid begins!\p"),    COMPOUND_STRING("Ein Tera-Raid beginnt!\p") },
+    [RAID_TYPE_DYNAMAX] = { COMPOUND_STRING("A Dynamax Raid begins!\p"), COMPOUND_STRING("Ein Dynamax-Raid beginnt!\p") },
+};
+static const u8 sText_Species_EN[]   = _("{B_BUFF1} transforms\ninto {B_BUFF2}!");
+static const u8 sText_Species_DE[]   = _("{B_BUFF1} verwandelt sich\nin {B_BUFF2}!");
+static const u8 sText_Dynamax_EN[]   = _("Dynamax energy surges\naround {B_OPPONENT_MON1_NAME}!");
+static const u8 sText_Dynamax_DE[]   = _("Dynamax-Energie strömt\num {B_OPPONENT_MON1_NAME}!");
+static const u8 sText_TeraStart_EN[] = _("{B_OPPONENT_MON1_NAME} shines with\nthe {B_BUFF1} Tera type!");
+static const u8 sText_TeraStart_DE[] = _("{B_OPPONENT_MON1_NAME} erstrahlt im\nTera-Typ {B_BUFF1}!");
+static const u8 sText_TeraType_EN[]  = _("{B_OPPONENT_MON1_NAME} changed its\nTera type to {B_BUFF1}!");
+static const u8 sText_TeraType_DE[]  = _("{B_OPPONENT_MON1_NAME} wechselt seinen\nTera-Typ zu {B_BUFF1}!");
+static const u8 sText_HeldItem_EN[]  = _("{B_OPPONENT_MON1_NAME} now holds\n{B_LAST_ITEM}!");
+static const u8 sText_HeldItem_DE[]  = _("{B_OPPONENT_MON1_NAME} trägt jetzt\n{B_LAST_ITEM}!");
 static const u8 sText_Phase_EN[]     = _("{B_OPPONENT_MON1_NAME} refuses to fall!\nIts power is rising!");
 static const u8 sText_Phase_DE[]     = _("{B_OPPONENT_MON1_NAME} will nicht fallen!\nSeine Kraft steigt!");
 static const u8 sText_Opening_EN[]   = _("{B_OPPONENT_MON1_NAME} gives off\na menacing aura!");
@@ -273,7 +295,10 @@ void Tourmaline_StartRaidBattle(void)
     memset(&sRaid, 0, sizeof(sRaid));
     sRaid.id = id;
     sRaid.active = TRUE;
-    sRaid.openingPending = sRaids[id].hasOpening;
+    // a Tera or Dynamax boss changes right at the start
+    sRaid.openingPending = sRaids[id].hasOpening
+                        || sRaids[id].raidType == RAID_TYPE_TERA
+                        || sRaids[id].raidType == RAID_TYPE_DYNAMAX;
     BattleSetup_StartScriptedWildBattle();
 }
 
@@ -385,7 +410,13 @@ u16 Tourmaline_GetRaidMusic(void)
 
 const u8 *Tourmaline_GetRaidIntroMessage(void)
 {
-    return TM_TEXT(sText_Intro_EN, sText_Intro_DE);
+    u32 type = GetRaid()->raidType;
+
+    if (type >= RAID_TYPE_COUNT || sText_IntroType[type][0] == NULL)
+        return TM_TEXT(sText_Intro_EN, sText_Intro_DE);
+    StringCopy(sRaidIntro, PickText(sText_IntroType[type]));
+    StringAppend(sRaidIntro, TM_TEXT(sText_Intro_EN, sText_Intro_DE));
+    return sRaidIntro;
 }
 
 const u8 *Tourmaline_GetRaidBattleMessage(void)
@@ -490,6 +521,7 @@ void Tourmaline_RaidBegin(void)
     }
     sRaid.savedBattler = gBattleScripting.battler;
     sRaid.savedTarget = gBattlerTarget;
+    sRaid.savedAttacker = gBattlerAttacker;
     gBattleScripting.battler = boss;
 
     phase = GetCurrentPhase();
@@ -530,6 +562,9 @@ bool32 Tourmaline_RaidTryMega(void)
     u32 boss = GetRaidBoss();
 
     if (!GetCurrentPhase()->megaEvolve || IsBattlerMegaEvolved(boss))
+        return FALSE;
+    // no Mega Evolution in a Tera or Dynamax raid
+    if (GetRaid()->raidType == RAID_TYPE_TERA || GetRaid()->raidType == RAID_TYPE_DYNAMAX)
         return FALSE;
 
     gLastUsedItem = gBattleMons[boss].item;
@@ -799,5 +834,185 @@ void Tourmaline_RaidEnd(void)
 {
     gBattleScripting.battler = sRaid.savedBattler;
     gBattlerTarget = sRaid.savedTarget;
+    gBattlerAttacker = sRaid.savedAttacker;
     sRaidMessage = NULL;
+}
+
+// ---------------------------------------------------------------- raid types
+
+static u32 GetGimmickBit(u32 gimmick)
+{
+    switch (gimmick)
+    {
+    case GIMMICK_MEGA:        return RAID_GIMMICK_MEGA;
+    case GIMMICK_Z_MOVE:      return RAID_GIMMICK_Z;
+    case GIMMICK_ULTRA_BURST: return RAID_GIMMICK_ULTRA_BURST;
+    case GIMMICK_DYNAMAX:     return RAID_GIMMICK_DYNAMAX;
+    case GIMMICK_TERA:        return RAID_GIMMICK_TERA;
+    }
+    return 0;
+}
+
+// what the player may use in this raid
+static u32 GetPlayerGimmicks(void)
+{
+    u32 allowed;
+
+    switch (GetRaid()->raidType)
+    {
+    case RAID_TYPE_TERA:
+        allowed = RAID_GIMMICK_TERA;
+        break;
+    case RAID_TYPE_DYNAMAX:
+        allowed = RAID_GIMMICK_DYNAMAX;
+        break;
+    default:
+        allowed = RAID_GIMMICK_MEGA | RAID_GIMMICK_Z | RAID_GIMMICK_ULTRA_BURST;
+        break;
+    }
+    return allowed & ~GetRaid()->blockPlayerGimmicks;
+}
+
+// TRUE: the battler may not use this gimmick now. The boss never uses one on its own:
+// its Mega Evolution, Tera type and Dynamax come only from the raid.
+bool32 Tourmaline_RaidBlocksGimmick(u32 battler, u32 gimmick)
+{
+    if (!sRaid.active)
+        return FALSE;
+    if (!IsOnPlayerSide(battler))
+        return TRUE;
+    return !(GetPlayerGimmicks() & GetGimmickBit(gimmick));
+}
+
+// TRUE: the raid lends the player this power, even without the Dynamax Band or a charged Tera Orb
+bool32 Tourmaline_RaidGrantsGimmick(u32 battler, u32 gimmick)
+{
+    if (!sRaid.active || !IsOnPlayerSide(battler) || !(GetPlayerGimmicks() & GetGimmickBit(gimmick)))
+        return FALSE;
+    return (gimmick == GIMMICK_DYNAMAX && GetRaid()->raidType == RAID_TYPE_DYNAMAX)
+        || (gimmick == GIMMICK_TERA && GetRaid()->raidType == RAID_TYPE_TERA);
+}
+
+// battle_bg.c: the text box and the menus take on the colour of the raid type
+void Tourmaline_RaidTintPalettes(u32 firstPalette, u32 numPalettes)
+{
+    static const u16 colors[RAID_TYPE_COUNT] =
+    {
+        [RAID_TYPE_NORMAL]  = RGB(31, 18, 4),
+        [RAID_TYPE_MEGA]    = RGB(24, 8, 31),
+        [RAID_TYPE_TERA]    = RGB(6, 26, 31),
+        [RAID_TYPE_DYNAMAX] = RGB(31, 4, 12),
+    };
+    u32 type;
+
+    if (!sRaid.active)
+        return;
+    type = GetRaid()->raidType;
+    if (type >= RAID_TYPE_COUNT)
+        type = RAID_TYPE_NORMAL;
+    BlendPalette(BG_PLTT_ID(firstPalette), numPalettes * 16, 5, colors[type]);
+    CpuCopy16(&gPlttBufferFaded[BG_PLTT_ID(firstPalette)], &gPlttBufferUnfaded[BG_PLTT_ID(firstPalette)],
+              PLTT_SIZEOF(numPalettes * 16));
+}
+
+static struct Pokemon *GetRaidBossMon(void)
+{
+    return &gParties[B_TRAINER_OPPONENT_A][gBattlerPartyIndexes[GetRaidBoss()]];
+}
+
+// the boss turns into another species (e.g. Groudon -> Primal Groudon); its HP stay as they are
+bool32 Tourmaline_RaidSpecies(void)
+{
+    u16 species = GetCurrentPhase()->species;
+    u32 boss = GetRaidBoss();
+    struct Pokemon *mon = GetRaidBossMon();
+
+    if (species == SPECIES_NONE || species >= NUM_SPECIES || species == gBattleMons[boss].species)
+        return FALSE;
+
+    PREPARE_SPECIES_BUFFER(gBattleTextBuff1, gBattleMons[boss].species);
+    PREPARE_SPECIES_BUFFER(gBattleTextBuff2, species);
+    if (GetBattlerPartyState(boss)->changedSpecies == SPECIES_NONE)
+        GetBattlerPartyState(boss)->changedSpecies = gBattleMons[boss].species;
+    SetMonData(mon, MON_DATA_SPECIES, &species);
+    SetMonData(mon, MON_DATA_NICKNAME, GetSpeciesName(species));
+    gBattleMons[boss].species = species;
+    RecalcBattlerStats(boss, mon, FALSE);
+    sRaidMessage = TM_TEXT(sText_Species_EN, sText_Species_DE);
+    return TRUE;
+}
+
+// Dynamax raid: the boss Dynamaxes at the start and stays Dynamaxed
+bool32 Tourmaline_RaidDynamax(void)
+{
+    u32 boss = GetRaidBoss();
+    struct Pokemon *mon = GetRaidBossMon();
+
+    if (sRaid.curPhase != PHASE_OPENING || GetRaid()->raidType != RAID_TYPE_DYNAMAX
+     || GetActiveGimmick(boss) != GIMMICK_NONE)
+        return FALSE;
+
+    if (GetRaid()->gigantamax)
+    {
+        bool8 factor = TRUE;
+        SetMonData(mon, MON_DATA_GIGANTAMAX_FACTOR, &factor);
+    }
+    SetActiveGimmick(boss, GIMMICK_DYNAMAX);
+    SetGimmickAsActivated(boss, GIMMICK_DYNAMAX);
+    gBattleStruct->dynamax.dynamaxTurns[boss] = 0; // 0: the end of turn never takes it away
+    gBattleStruct->choicedMove[boss] = MOVE_NONE;
+    if (GetRaid()->gigantamax)
+        TryBattleFormChange(boss, FORM_CHANGE_BATTLE_GIGANTAMAX, GetBattlerAbility(boss));
+    sRaidMessage = TM_TEXT(sText_Dynamax_EN, sText_Dynamax_DE);
+    return TRUE;
+}
+
+// Tera raid: the boss Terastallizes at the start; later phases can change its Tera type
+bool32 Tourmaline_RaidTera(void)
+{
+    const struct RaidPhase *phase = GetCurrentPhase();
+    u32 boss = GetRaidBoss();
+    struct Pokemon *mon = GetRaidBossMon();
+    u32 type;
+
+    if (GetRaid()->raidType != RAID_TYPE_TERA)
+        return FALSE;
+
+    if (GetActiveGimmick(boss) != GIMMICK_TERA)
+    {
+        type = phase->teraType;
+        if (type == TYPE_NONE)
+            type = GetRaid()->teraType;
+        if (type == TYPE_NONE)
+            type = GetMonData(mon, MON_DATA_TERA_TYPE);
+        SetMonData(mon, MON_DATA_TERA_TYPE, &type);
+        SetActiveGimmick(boss, GIMMICK_TERA);
+        SetGimmickAsActivated(boss, GIMMICK_TERA);
+        sRaidMessage = TM_TEXT(sText_TeraStart_EN, sText_TeraStart_DE);
+    }
+    else
+    {
+        type = phase->teraType;
+        if (type == TYPE_NONE || type == GetMonData(mon, MON_DATA_TERA_TYPE))
+            return FALSE;
+        SetMonData(mon, MON_DATA_TERA_TYPE, &type);
+        sRaidMessage = TM_TEXT(sText_TeraType_EN, sText_TeraType_DE);
+    }
+    PREPARE_TYPE_BUFFER(gBattleTextBuff1, type);
+    gBattlerAttacker = boss; // applyterastallization works on the attacker
+    return TRUE;
+}
+
+bool32 Tourmaline_RaidHeldItem(void)
+{
+    u16 item = GetCurrentPhase()->heldItem;
+    u32 boss = GetRaidBoss();
+
+    if (item == ITEM_NONE || item == gBattleMons[boss].item)
+        return FALSE;
+    gBattleMons[boss].item = item;
+    SetMonData(GetRaidBossMon(), MON_DATA_HELD_ITEM, &item);
+    gLastUsedItem = item;
+    sRaidMessage = TM_TEXT(sText_HeldItem_EN, sText_HeldItem_DE);
+    return TRUE;
 }
