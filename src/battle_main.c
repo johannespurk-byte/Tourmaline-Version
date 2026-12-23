@@ -1746,6 +1746,16 @@ static void CB2_HandleStartMultiBattle(void)
 
 void BattleMainCB2(void)
 {
+    // Tourmaline: battle animations play four times as fast. The anim script and its
+    // visual tasks and sprites get three extra steps per frame while an animation runs.
+    u32 i;
+    for (i = 0; i < 3 && gAnimScriptActive; i++)
+    {
+        gAnimScriptCallback();
+        RunTasks();
+        AnimateSprites();
+    }
+
     AnimateSprites();
     BuildOamBuffer();
     RunTextPrinters();

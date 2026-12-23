@@ -113,13 +113,14 @@ bool32 BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 targ
     }
     else
     {
-        gPaletteFade.deltaY = 2;
+        gPaletteFade.deltaY = 4; // Tourmaline: fades take half as long
 
         if (delay < 0)
         {
             gPaletteFade.deltaY += (delay * -1);
             delay = 0;
         }
+        delay /= 2;
 
         gPaletteFadeSelectedPalettes = selectedPalettes;
         gPaletteFade.delayCounter = delay;
