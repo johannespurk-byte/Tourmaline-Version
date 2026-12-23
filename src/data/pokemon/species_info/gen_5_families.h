@@ -6997,7 +6997,83 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .levelUpLearnset = sZoroarkLevelUpLearnset,
         .teachableLearnset = sZoroarkTeachableLearnset,
         .formSpeciesIdTable = sZoroarkFormSpeciesIdTable,
+        .formChangeTable = sZoroarkFormChangeTable,
     },
+
+#if P_MEGA_EVOLUTIONS
+    [SPECIES_ZOROARK_MEGA] =
+    {
+        .baseHP        = 60,
+        .baseAttack    = 125,
+        .baseDefense   = 60,
+        .baseSpeed     = 135,
+        .baseSpAttack  = 155,
+        .baseSpDefense = 75,
+        .types = MON_TYPES(TYPE_GHOST),
+        .catchRate = 45,
+        .expYield = 260,
+        .evYield_SpAttack = 2,
+        .itemCommon = ITEM_BLACK_GLASSES,
+        .itemRare = ITEM_LIFE_ORB,
+        .genderRatio = PERCENT_FEMALE(12.5),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_PHANTOM_MIRAGE, ABILITY_PHANTOM_MIRAGE, ABILITY_PHANTOM_MIRAGE },
+        .bodyColor = BODY_COLOR_GRAY,
+        .speciesName = _("Zoroark"),
+        .cryId = CRY_ZOROARK,
+        .natDexNum = NATIONAL_DEX_ZOROARK,
+        .categoryName = _("Illusion Fox"),
+        .height = 16,
+        .weight = 811,
+        .description = COMPOUND_STRING(
+            "Its illusions become real ghosts. Foes\n"
+            "strike at its shadow, and the true\n"
+            "Zoroark laughs at them from behind."),
+        .pokemonScale = 259,
+        .pokemonOffset = 1,
+        .trainerScale = 296,
+        .trainerOffset = 1,
+        .frontPic = gMonFrontPic_ZoroarkMega,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 2,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 18),
+            ANIMCMD_FRAME(0, 8),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(0, 15),
+        ),
+        .frontAnimId = ANIM_FLICKER_INCREASING,
+        .backPic = gMonBackPic_ZoroarkMega,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 10,
+        .backAnimId = BACK_ANIM_JOLT_RIGHT,
+        .palette = gMonPalette_ZoroarkMega,
+        .shinyPalette = gMonShinyPalette_ZoroarkMega,
+        .iconSprite = gMonIcon_ZoroarkMega,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(1, 8, SHADOW_SIZE_L)
+        FOOTPRINT(Zoroark)
+        OVERWORLD(
+            sPicTable_Zoroark,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Zoroark,
+            gShinyOverworldPalette_Zoroark
+        )
+        .levelUpLearnset = sZoroarkLevelUpLearnset,
+        .teachableLearnset = sZoroarkTeachableLearnset,
+        .formSpeciesIdTable = sZoroarkFormSpeciesIdTable,
+        .formChangeTable = sZoroarkFormChangeTable,
+        .isMegaEvolution = TRUE,
+    },
+#endif //P_MEGA_EVOLUTIONS
 
 #if P_HISUIAN_FORMS
     [SPECIES_ZORUA_HISUI] =
@@ -7135,7 +7211,79 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .levelUpLearnset = sZoroarkHisuiLevelUpLearnset,
         .teachableLearnset = sZoroarkHisuiTeachableLearnset,
         .formSpeciesIdTable = sZoroarkFormSpeciesIdTable,
+        .formChangeTable = sZoroarkHisuiFormChangeTable,
     },
+
+#if P_MEGA_EVOLUTIONS
+    [SPECIES_ZOROARK_HISUI_MEGA] =
+    {
+        .baseHP        = 55,
+        .baseAttack    = 115,
+        .baseDefense   = 70,
+        .baseSpeed     = 135,
+        .baseSpAttack  = 160,
+        .baseSpDefense = 75,
+        .types = MON_TYPES(TYPE_GHOST, TYPE_DARK),
+        .catchRate = 45,
+        .expYield = 260,
+        .evYield_SpAttack = 2,
+        .itemCommon = ITEM_SILK_SCARF,
+        .itemRare = ITEM_LIFE_ORB,
+        .genderRatio = PERCENT_FEMALE(12.5),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_SUPREME_OVERLORD, ABILITY_SUPREME_OVERLORD, ABILITY_SUPREME_OVERLORD },
+        .bodyColor = BODY_COLOR_GRAY,
+        .noFlip = TRUE,
+        .speciesName = _("Zoroark"),
+        .cryId = CRY_ZOROARK,
+        .natDexNum = NATIONAL_DEX_ZOROARK,
+        .categoryName = _("Baneful Fox"),
+        .height = 16,
+        .weight = 730,
+        .description = COMPOUND_STRING(
+            "The grudge of its fallen kin burns in\n"
+            "its mane. With every friend it loses,\n"
+            "its curses grow more terrible."),
+        .pokemonScale = 259,
+        .pokemonOffset = 1,
+        .trainerScale = 296,
+        .trainerOffset = 1,
+        .frontPic = gMonFrontPic_ZoroarkHisuiMega,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 1,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_ZoroarkHisuiMega,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        //.backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_ZoroarkHisuiMega,
+        .shinyPalette = gMonShinyPalette_ZoroarkHisuiMega,
+        .iconSprite = gMonIcon_ZoroarkHisuiMega,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(11, 13, SHADOW_SIZE_L)
+        FOOTPRINT(Zoroark)
+        OVERWORLD(
+            sPicTable_ZoroarkHisui,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_ZoroarkHisui,
+            gShinyOverworldPalette_ZoroarkHisui
+        )
+        .isHisuianForm = TRUE,
+        .levelUpLearnset = sZoroarkHisuiLevelUpLearnset,
+        .teachableLearnset = sZoroarkHisuiTeachableLearnset,
+        .formSpeciesIdTable = sZoroarkFormSpeciesIdTable,
+        .formChangeTable = sZoroarkHisuiFormChangeTable,
+        .isMegaEvolution = TRUE,
+    },
+#endif //P_MEGA_EVOLUTIONS
 #endif //P_HISUIAN_FORMS
 #endif //P_FAMILY_ZORUA
 
@@ -9404,7 +9552,87 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         )
         .levelUpLearnset = sGalvantulaLevelUpLearnset,
         .teachableLearnset = sGalvantulaTeachableLearnset,
+        .formSpeciesIdTable = sGalvantulaFormSpeciesIdTable,
+        .formChangeTable = sGalvantulaFormChangeTable,
     },
+
+#if P_MEGA_EVOLUTIONS
+    [SPECIES_GALVANTULA_MEGA] =
+    {
+        .baseHP        = 70,
+        .baseAttack    = 80,
+        .baseDefense   = 80,
+        .baseSpeed     = 135,
+        .baseSpAttack  = 145,
+        .baseSpDefense = 97,
+        .types = MON_TYPES(TYPE_ELECTRIC, TYPE_BUG),
+        .catchRate = 75,
+        .expYield = 256,
+        .evYield_Speed = 2,
+        .itemCommon = ITEM_SILVER_POWDER,
+        .itemRare = ITEM_LIFE_ORB,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
+        .abilities = { ABILITY_CHARGED_WEB, ABILITY_CHARGED_WEB, ABILITY_CHARGED_WEB },
+        .bodyColor = BODY_COLOR_YELLOW,
+        .speciesName = _("Galvantula"),
+        .cryId = CRY_GALVANTULA,
+        .natDexNum = NATIONAL_DEX_GALVANTULA,
+        .categoryName = _("EleSpider"),
+        .height = 8,
+        .weight = 143,
+        .description = COMPOUND_STRING(
+            "It spins a web of pure lightning over\n"
+            "the whole battlefield. Nothing can tear\n"
+            "it down while Galvantula is near."),
+        .pokemonScale = 366,
+        .pokemonOffset = 10,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_GalvantulaMega,
+        .frontPicSize = MON_COORDS_SIZE(56, 48),
+        .frontPicYOffset = 10,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(0, 6),
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(0, 6),
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(0, 6),
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(0, 6),
+        ),
+        .frontAnimId = ANIM_CIRCLE_C_CLOCKWISE_SLOW,
+        .backPic = gMonBackPic_GalvantulaMega,
+        .backPicSize = MON_COORDS_SIZE(64, 40),
+        .backPicYOffset = 18,
+        .backAnimId = BACK_ANIM_SHAKE_FLASH_YELLOW,
+        .palette = gMonPalette_GalvantulaMega,
+        .shinyPalette = gMonShinyPalette_GalvantulaMega,
+        .iconSprite = gMonIcon_GalvantulaMega,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, -2, SHADOW_SIZE_L)
+        FOOTPRINT(Galvantula)
+        OVERWORLD(
+            sPicTable_Galvantula,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Galvantula,
+            gShinyOverworldPalette_Galvantula
+        )
+        .levelUpLearnset = sGalvantulaLevelUpLearnset,
+        .teachableLearnset = sGalvantulaTeachableLearnset,
+        .formSpeciesIdTable = sGalvantulaFormSpeciesIdTable,
+        .formChangeTable = sGalvantulaFormChangeTable,
+        .isMegaEvolution = TRUE,
+    },
+#endif //P_MEGA_EVOLUTIONS
 #endif //P_FAMILY_JOLTIK
 
 #if P_FAMILY_FERROSEED

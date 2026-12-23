@@ -420,6 +420,7 @@ extern const u8 BattleScript_PastelVeilActivates[];
 extern const u8 BattleScript_AttackerFormChangeMoveEffect[];
 extern const u8 BattleScript_TourmalineRaidPhase[];
 extern const u8 BattleScript_TourmalinePhoenixAsh[];
+extern const u8 BattleScript_TourmalineChargedWeb[];
 extern const u8 BattleScript_TourmalineTotemCall[];
 extern const u8 BattleScript_TourmalineTotemAnger[];
 extern const u8 BattleScript_TourmalineRaidOpening[];

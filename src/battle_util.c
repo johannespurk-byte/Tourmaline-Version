@@ -8,6 +8,7 @@
 #include "battle_main.h"
 #include "battle_pyramid.h"
 #include "battle_util.h"
+#include "tourmaline_mega_abilities.h"
 #include "battle_controllers.h"
 #include "battle_interface.h"
 #include "battle_setup.h"
@@ -3086,6 +3087,40 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_PHANTOM_MIRAGE: // Tourmaline: Mega Zoroark
+            Tourmaline_MirageOnSwitchIn(battler);
+            break;
+        case ABILITY_CHARGED_WEB: // Tourmaline: Mega Galvantula
+            if (shouldAbilityTrigger && Tourmaline_ChargedWebOnSwitchIn(battler))
+            {
+                gBattlerAbility = battler;
+                BattleScriptCall(BattleScript_TourmalineChargedWeb);
+                effect++;
+            }
+            break;
+        case ABILITY_X_RAY_EYES: // Tourmaline: Mega Luxray, Frisk and then Mold Breaker
+            if (shouldAbilityTrigger)
+            {
+                enum BattlerId foe;
+
+                for (foe = B_BATTLER_0; foe < gBattlersCount; foe++)
+                {
+                    if (!IsBattlerAlly(battler, foe) && IsBattlerAlive(foe) && gBattleMons[foe].item != ITEM_NONE)
+                        break;
+                }
+                gBattlerAbility = gEffectBattler = battler;
+                if (foe != gBattlersCount)
+                {
+                    BattleScriptCall(BattleScript_FriskActivates);
+                }
+                else
+                {
+                    gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_MOLDBREAKER;
+                    BattleScriptCall(BattleScript_SwitchInAbilityMsg);
+                }
+                effect++;
+            }
+            break;
         case ABILITY_TERAVOLT:
             if (shouldAbilityTrigger)
             {
@@ -4940,6 +4975,7 @@ bool32 IsMoldBreakerTypeAbility(enum BattlerId battler, enum Ability ability, en
         return FALSE;
 
     if (ability == ABILITY_MOLD_BREAKER
+     || ability == ABILITY_X_RAY_EYES // Tourmaline: Mega Luxray
      || ability == ABILITY_TERAVOLT
      || ability == ABILITY_TURBOBLAZE
      || (ability == ABILITY_MYCELIUM_MIGHT && IsBattleMoveStatus(move)))
@@ -6814,6 +6850,10 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
     case ABILITY_TOUGH_CLAWS:
         if (IsMoveMakingContact(battlerAtk, battlerDef, ctx->abilities[battlerAtk], ctx->holdEffects[battlerAtk], ctx->move))
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
+        break;
+    case ABILITY_PHANTOM_MIRAGE: // Tourmaline: Mega Zoroark
+        if (moveType == TYPE_GHOST)
+           modifier = uq4_12_multiply(modifier, UQ_4_12(1.2));
         break;
     case ABILITY_STRONG_JAW:
         if (IsBitingMove(move))

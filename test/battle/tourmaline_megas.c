@@ -147,3 +147,165 @@ SINGLE_BATTLE_TEST("Tourmaline Megas: Phoenix Ash works only once per battle")
         EXPECT_EQ(player->species, SPECIES_WOBBUFFET);
     }
 }
+
+// ---------------------------------------------------------------- third batch of Megas
+
+SINGLE_BATTLE_TEST("Tourmaline Megas: the third batch evolves with its own stones")
+{
+    u32 base, mega, item;
+    PARAMETRIZE { base = SPECIES_ZOROARK;       mega = SPECIES_ZOROARK_MEGA;       item = ITEM_ZOROARKITE; }
+    PARAMETRIZE { base = SPECIES_ZOROARK_HISUI; mega = SPECIES_ZOROARK_HISUI_MEGA; item = ITEM_HISUI_ZOROARKITE; }
+    PARAMETRIZE { base = SPECIES_LUXRAY;        mega = SPECIES_LUXRAY_MEGA;        item = ITEM_LUXRAYITE; }
+    PARAMETRIZE { base = SPECIES_GALVANTULA;    mega = SPECIES_GALVANTULA_MEGA;    item = ITEM_GALVANTULITE; }
+    PARAMETRIZE { base = SPECIES_TROPIUS;       mega = SPECIES_TROPIUS_MEGA;       item = ITEM_TROPIUSITE; }
+    PARAMETRIZE { base = SPECIES_FURRET;        mega = SPECIES_FURRET_MEGA;        item = ITEM_FURRETITE; }
+    PARAMETRIZE { base = SPECIES_FLAMIGO;       mega = SPECIES_FLAMIGO_MEGA;       item = ITEM_FLAMIGONITE; }
+    GIVEN {
+        PLAYER(base) { Item(item); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, player);
+    } THEN {
+        EXPECT_EQ(player->species, mega);
+    }
+}
+
+SINGLE_BATTLE_TEST("Tourmaline Megas: a Zoroark stone only works for its own Zoroark")
+{
+    u32 base, item;
+    PARAMETRIZE { base = SPECIES_ZOROARK;       item = ITEM_HISUI_ZOROARKITE; }
+    PARAMETRIZE { base = SPECIES_ZOROARK_HISUI; item = ITEM_ZOROARKITE; }
+    GIVEN {
+        PLAYER(base) { Item(item); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); }
+    } THEN {
+        EXPECT_EQ(player->species, base);
+    }
+}
+
+SINGLE_BATTLE_TEST("Tourmaline: Phantom Mirage: the first hit after coming in misses, the second one hits")
+{
+    u32 turns;
+    PARAMETRIZE { turns = 1; }
+    PARAMETRIZE { turns = 2; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_PHANTOM_MIRAGE); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_TACKLE); }
+        if (turns == 2)
+            TURN { MOVE(opponent, MOVE_TACKLE); }
+    } THEN {
+        if (turns == 1)
+            EXPECT_EQ(player->hp, player->maxHP);
+        else
+            EXPECT_LT(player->hp, player->maxHP);
+    }
+}
+
+SINGLE_BATTLE_TEST("Tourmaline: Phantom Mirage: Mega Zoroark is not hit in the turn it Mega Evolves")
+{
+    GIVEN {
+        PLAYER(SPECIES_ZOROARK) { Item(ITEM_ZOROARKITE); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); MOVE(opponent, MOVE_TACKLE); }
+    } THEN {
+        EXPECT_EQ(player->species, SPECIES_ZOROARK_MEGA);
+        EXPECT_EQ(player->hp, player->maxHP);
+    }
+}
+
+SINGLE_BATTLE_TEST("Tourmaline: Phantom Mirage: status moves do not use it up")
+{
+    u32 first;
+    PARAMETRIZE { first = MOVE_CONFUSE_RAY; }
+    PARAMETRIZE { first = MOVE_CELEBRATE; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_PHANTOM_MIRAGE); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(opponent, first); }
+        TURN { MOVE(opponent, MOVE_TACKLE); }
+    } THEN {
+        EXPECT_EQ(player->hp, player->maxHP);
+    }
+}
+
+SINGLE_BATTLE_TEST("Tourmaline: X-Ray Eyes: its moves ignore the target's ability")
+{
+    u32 ability;
+    PARAMETRIZE { ability = ABILITY_X_RAY_EYES; }
+    PARAMETRIZE { ability = ABILITY_MOLD_BREAKER; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ability); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_WONDER_GUARD); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_TACKLE); }
+    } SCENE {
+        HP_BAR(opponent);
+    }
+}
+
+SINGLE_BATTLE_TEST("Tourmaline: Charged Web: lays a Sticky Web around the foes when it comes in")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_CHARGED_WEB); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); }
+    } SCENE {
+        ABILITY_POPUP(player, ABILITY_CHARGED_WEB);
+    } THEN {
+        EXPECT(IsHazardOnSide(B_SIDE_OPPONENT, HAZARDS_STICKY_WEB));
+    }
+}
+
+SINGLE_BATTLE_TEST("Tourmaline: Charged Web: Mega Galvantula lays it when it Mega Evolves")
+{
+    GIVEN {
+        PLAYER(SPECIES_GALVANTULA) { Item(ITEM_GALVANTULITE); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
+    } THEN {
+        EXPECT_EQ(player->species, SPECIES_GALVANTULA_MEGA);
+        EXPECT(IsHazardOnSide(B_SIDE_OPPONENT, HAZARDS_STICKY_WEB));
+    }
+}
+
+SINGLE_BATTLE_TEST("Tourmaline: Charged Web: Defog, Rapid Spin, Mortal Spin, Tidy Up and Court Change do not remove it")
+{
+    u32 move;
+    PARAMETRIZE { move = MOVE_DEFOG; }
+    PARAMETRIZE { move = MOVE_RAPID_SPIN; }
+    PARAMETRIZE { move = MOVE_MORTAL_SPIN; }
+    PARAMETRIZE { move = MOVE_TIDY_UP; }
+    PARAMETRIZE { move = MOVE_COURT_CHANGE; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_CHARGED_WEB); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(opponent, move); }
+    } THEN {
+        EXPECT(IsHazardOnSide(B_SIDE_OPPONENT, HAZARDS_STICKY_WEB));
+        EXPECT(!IsHazardOnSide(B_SIDE_PLAYER, HAZARDS_STICKY_WEB));
+    }
+}
+
+SINGLE_BATTLE_TEST("Tourmaline: Charged Web: a normal Sticky Web can still be removed")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_STICKY_WEB); }
+        TURN { MOVE(opponent, MOVE_RAPID_SPIN); }
+    } THEN {
+        EXPECT(!IsHazardOnSide(B_SIDE_OPPONENT, HAZARDS_STICKY_WEB));
+    }
+}

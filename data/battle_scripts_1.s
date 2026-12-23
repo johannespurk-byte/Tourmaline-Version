@@ -5077,6 +5077,12 @@ BattleScript_TourmalineRaidOpening::
 	call BattleScript_TourmalineRaidPhase
 	end3
 
+BattleScript_TourmalineChargedWeb::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_TOURMALINE_CHARGED_WEB
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_TourmalinePhoenixAsh::
 	flushtextbox
 	callnative BS_TourmalinePhoenixBegin

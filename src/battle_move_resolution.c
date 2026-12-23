@@ -1,6 +1,7 @@
 #include "global.h"
 #include "tourmaline_raid.h"
 #include "tourmaline_phoenix.h"
+#include "tourmaline_mega_abilities.h"
 #include "battle.h"
 #include "battle_arena.h"
 #include "battle_environment.h"
@@ -2573,7 +2574,7 @@ static enum CancelerResult CancelerAccuracyCheck(struct BattleCalcValues *cv)
         if (ShouldSkipFailureCheckOnBattler(cv->battlerDef))
             continue;
 
-        if (DoesMoveMissTarget(cv))
+        if (Tourmaline_MirageEvades(cv->battlerAtk, cv->battlerDef, cv->move) || DoesMoveMissTarget(cv))
         {
             AddBattlerMoveResultFlag(cv->battlerDef, MOVE_RESULT_MISSED);
 

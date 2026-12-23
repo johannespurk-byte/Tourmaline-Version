@@ -1422,6 +1422,10 @@ static const u16 sZoroarkFormSpeciesIdTable[] = {
 #if P_HISUIAN_FORMS
     SPECIES_ZOROARK_HISUI,
 #endif
+    SPECIES_ZOROARK_MEGA,
+#if P_HISUIAN_FORMS
+    SPECIES_ZOROARK_HISUI_MEGA,
+#endif
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_ZORUA
@@ -2664,6 +2668,47 @@ static const u16 sLugiaFormSpeciesIdTable[] = {
 static const u16 sRegigigasFormSpeciesIdTable[] = {
     SPECIES_REGIGIGAS,
     SPECIES_REGIGIGAS_MEGA,
+    FORM_SPECIES_END,
+};
+#endif
+
+// Tourmaline: the third batch of Mega forms
+#if P_FAMILY_SHINX
+static const u16 sLuxrayFormSpeciesIdTable[] = {
+    SPECIES_LUXRAY,
+    SPECIES_LUXRAY_MEGA,
+    FORM_SPECIES_END,
+};
+#endif
+
+#if P_FAMILY_JOLTIK
+static const u16 sGalvantulaFormSpeciesIdTable[] = {
+    SPECIES_GALVANTULA,
+    SPECIES_GALVANTULA_MEGA,
+    FORM_SPECIES_END,
+};
+#endif
+
+#if P_FAMILY_TROPIUS
+static const u16 sTropiusFormSpeciesIdTable[] = {
+    SPECIES_TROPIUS,
+    SPECIES_TROPIUS_MEGA,
+    FORM_SPECIES_END,
+};
+#endif
+
+#if P_FAMILY_SENTRET
+static const u16 sFurretFormSpeciesIdTable[] = {
+    SPECIES_FURRET,
+    SPECIES_FURRET_MEGA,
+    FORM_SPECIES_END,
+};
+#endif
+
+#if P_FAMILY_FLAMIGO
+static const u16 sFlamigoFormSpeciesIdTable[] = {
+    SPECIES_FLAMIGO,
+    SPECIES_FLAMIGO_MEGA,
     FORM_SPECIES_END,
 };
 #endif

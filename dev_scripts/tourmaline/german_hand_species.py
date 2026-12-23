@@ -351,3 +351,14 @@ HAND_SPECIES.update({
     'REGIGIGAS_MEGA': 'Auf seinem Körper wachsen Moos und uralte Bäume. Es soll ganze Kontinente mit der Kraft seiner Wurzeln gezogen haben.',
     'RAYQUAZA_PRIMAL': 'Durch die Kraft der Jadekugel kehrt es zu seiner ältesten Form zurück. Wohin es auch fliegt, folgt ihm der Donner.',
 })
+
+# Tourmaline: the third batch of Mega forms
+HAND_SPECIES.update({
+    'ZOROARK_MEGA': 'Seine Illusionen werden zu echten Geistern. Gegner schlagen nach seinem Schatten, während das echte Zoroark hinter ihnen lacht.',
+    'ZOROARK_HISUI_MEGA': 'In seiner Mähne brennt der Groll seiner gefallenen Gefährten. Mit jedem Freund, den es verliert, werden seine Flüche schrecklicher.',
+    'LUXRAY_MEGA': 'Seine goldenen Augen sehen durch Wände und jede List. Nichts, was seine Gegner verbergen, bleibt vor ihm verborgen.',
+    'GALVANTULA_MEGA': 'Es spinnt ein Netz aus reinem Blitz über das ganze Kampffeld. Solange Voltula in der Nähe ist, kann es niemand zerreißen.',
+    'TROPIUS_MEGA': 'Seine Blätter werden zu Drachenflügeln. Die Früchte an seinem Hals leuchten wie eine kleine Sonne und lassen die Luft flimmern.',
+    'FURRET_MEGA': 'Es rollt seinen langen Körper ein und schnellt auf den Gegner zu. Mit jedem Schlag wird es schneller, bis ihm kein Auge mehr folgen kann.',
+    'FLAMIGO_MEGA': 'Auf einem Bein stehend, tritt es mit dem anderen schneller zu, als das Auge sehen kann. Seine Krallen spalten einen Felsbrocken.',
+})

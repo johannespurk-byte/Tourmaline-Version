@@ -5019,6 +5019,34 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "{FONT_NARROWER}Eine grün leuchtende Kugel,\n"
         "in der die Kraft des Himmels\n"
         "ruhen soll."),
+    [ITEM_ZOROARKITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Zoroark\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_HISUI_ZOROARKITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Hisui-Zoroark\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_LUXRAYITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Luxtra\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_GALVANTULITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Voltula\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_TROPIUSITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Tropius\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_FURRETITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Wiesenior\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_FLAMIGONITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Flaminkno\n"
+        "die Mega-Entwicklung vollziehen."),
     [ITEM_NORMAL_GEM] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein Item zum Tragen. Dieses\n"
         "Juwel verstärkt einmalig eine\n"
@@ -7223,6 +7251,12 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
         "{FONT_NARROWER}Stärkere Schneide-Attacken, ein K.O. erhöht den Angriff."),
     [ABILITY_PHOENIX_ASH] = COMPOUND_STRING(
         "{FONT_NARROWER}Steht einmal pro Kampf mit vollen KP wieder auf, statt zu fallen."),
+    [ABILITY_PHANTOM_MIRAGE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Der erste Treffer nach dem Einwechseln geht daneben. Stärkere Geist-Attacken."),
+    [ABILITY_X_RAY_EYES] = COMPOUND_STRING(
+        "{FONT_NARROWER}Sieht die Items der Gegner. Seine Attacken ignorieren ihre Fähigkeiten."),
+    [ABILITY_CHARGED_WEB] = COMPOUND_STRING(
+        "{FONT_NARROWER}Legt ein Klebenetz um die Gegner, das niemand entfernen kann."),
     [ABILITY_PSYCHIC_SURGE] = COMPOUND_STRING(
         "Erzeugt ein Psychofeld."),
     [ABILITY_MISTY_SURGE] = COMPOUND_STRING(
@@ -13078,6 +13112,41 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Durch die Kraft der Jadekugel kehrt es\n"
         "zu seiner ältesten Form zurück. Wohin\n"
         "es auch fliegt, folgt ihm der Donner."),
+    [SPECIES_ZOROARK_MEGA] = COMPOUND_STRING(
+        "Seine Illusionen werden zu echten\n"
+        "Geistern. Gegner schlagen nach seinem\n"
+        "Schatten, während das echte Zoroark\n"
+        "hinter ihnen lacht."),
+    [SPECIES_ZOROARK_HISUI_MEGA] = COMPOUND_STRING(
+        "In seiner Mähne brennt der Groll\n"
+        "seiner gefallenen Gefährten. Mit jedem\n"
+        "Freund, den es verliert, werden seine\n"
+        "Flüche schrecklicher."),
+    [SPECIES_LUXRAY_MEGA] = COMPOUND_STRING(
+        "Seine goldenen Augen sehen durch Wände\n"
+        "und jede List. Nichts, was seine\n"
+        "Gegner verbergen, bleibt vor ihm\n"
+        "verborgen."),
+    [SPECIES_GALVANTULA_MEGA] = COMPOUND_STRING(
+        "Es spinnt ein Netz aus reinem Blitz\n"
+        "über das ganze Kampffeld. Solange\n"
+        "Voltula in der Nähe ist, kann es\n"
+        "niemand zerreißen."),
+    [SPECIES_TROPIUS_MEGA] = COMPOUND_STRING(
+        "Seine Blätter werden zu\n"
+        "Drachenflügeln. Die Früchte an seinem\n"
+        "Hals leuchten wie eine kleine Sonne\n"
+        "und lassen die Luft flimmern."),
+    [SPECIES_FURRET_MEGA] = COMPOUND_STRING(
+        "Es rollt seinen langen Körper ein und\n"
+        "schnellt auf den Gegner zu. Mit jedem\n"
+        "Schlag wird es schneller, bis ihm kein\n"
+        "Auge mehr folgen kann."),
+    [SPECIES_FLAMIGO_MEGA] = COMPOUND_STRING(
+        "Auf einem Bein stehend, tritt es mit\n"
+        "dem anderen schneller zu, als das Auge\n"
+        "sehen kann. Seine Krallen spalten\n"
+        "einen Felsbrocken."),
     [SPECIES_ZARUDE] = COMPOUND_STRING(
         "Reißen die an seinem Körper wachsenden\n"
         "Ranken ab, werden sie zu Nährstoffen für\n"

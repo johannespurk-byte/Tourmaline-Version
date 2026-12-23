@@ -2,6 +2,7 @@
 #include "assertf.h"
 #include "battle.h"
 #include "battle_set_effect.h"
+#include "tourmaline_mega_abilities.h"
 #include "battle_util.h"
 #include "battle_script_commands.h"
 #include "battle_hold_effects.h"
@@ -3838,7 +3839,13 @@ static void HandleSetEffectCourtChange(struct BattleCalcValues *cv, struct SetEf
     COURTCHANGE_SWAP(SIDE_STATUS_SEA_OF_FIRE, seaOfFireTimer, temp);
     COURTCHANGE_SWAP(SIDE_STATUS_SWAMP, swampTimer, temp);
 
-    // Hazards
+    // Hazards (Tourmaline: a Charged Web stays where it is)
+    bool32 lockedWeb[NUM_BATTLE_SIDES] = {Tourmaline_IsWebLocked(B_SIDE_PLAYER), Tourmaline_IsWebLocked(B_SIDE_OPPONENT)};
+    for (u32 i = 0; i < NUM_BATTLE_SIDES; i++)
+    {
+        if (lockedWeb[i])
+            RemoveHazardFromField(i, HAZARDS_STICKY_WEB);
+    }
     u32 tempQueue[HAZARDS_MAX_COUNT] = {HAZARDS_NONE};
     for (u32 i = 0; i < HAZARDS_MAX_COUNT; i++)
         tempQueue[i] = gBattleStruct->hazardsQueue[B_SIDE_PLAYER][i];
@@ -3855,6 +3862,14 @@ static void HandleSetEffectCourtChange(struct BattleCalcValues *cv, struct SetEf
 
     // Track which side originally set the Sticky Web
     SWAP(sideTimerPlayer->stickyWebBattlerSide, sideTimerOpp->stickyWebBattlerSide, temp);
+    for (u32 i = 0; i < NUM_BATTLE_SIDES; i++)
+    {
+        if (lockedWeb[i] && !IsHazardOnSide(i, HAZARDS_STICKY_WEB))
+        {
+            PushHazardTypeToQueue(i, HAZARDS_STICKY_WEB);
+            gSideTimers[i].stickyWebBattlerSide = i ^ BIT_SIDE;
+        }
+    }
 
     // Swap what type set the Gigantamax damage over time effect
     SWAP(sideTimerPlayer->damageNonTypesType, sideTimerOpp->damageNonTypesType, temp);

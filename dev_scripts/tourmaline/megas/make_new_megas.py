@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Tourmaline: sprites for the new Mega forms (Calyrex Ice and Shadow, Exploud, Yveltal, Xerneas,
 Flygon, Vivillon, Gogoat, Volcanion, Eternatus, Lunatone, Solrock, Ho-Oh, Lugia, Groudon, Kyogre,
-Regigigas, and Primal Rayquaza).
+Regigigas, Primal Rayquaza, Zoroark, Hisuian Zoroark, Luxray, Galvantula, Tropius,
+Furret and Flamigo). --only A,B builds only the named ones.
 
 Each Mega starts from the base form's sprites and gets its own colours, hand-drawn
 additions from mega_art.py (ghost wings, ice crystals, speaker cones, a halo ring,
@@ -101,6 +102,32 @@ MEGAS += [
     # Grass/Normal: the golden parts turn mossy green, leaves on its shoulders
     ('RegigigasMega', 'regigigas', 'anim_front', 'regigigas/mega',
      [(28, 60, 95, 1.0, 0.9, 0.25)], [(28, 60, 60, 1.0, 1.0, 0.25)], (112, 216, 96), (248, 232, 120)),
+]
+
+
+# third batch: Zoroark, Hisuian Zoroark, Luxray, Galvantula, Tropius, Furret and Flamigo
+MEGAS += [
+    # Ghost: the red mane turns ghostly violet, ghost lights around it
+    ('ZoroarkMega', 'zoroark', 'anim_front', 'zoroark/mega',
+     [(330, 25, 275, 1.0, 1.0, 0.25)], [(0, 360, 185, 1.0, 1.0, 0.25)], (176, 120, 232), (120, 232, 248)),
+    # Ghost/Dark: the red hair turns deep magenta, dark ghost lights
+    ('ZoroarkHisuiMega', 'zoroark/hisui', 'front', 'zoroark/hisui_mega',
+     [(330, 30, 295, 1.05, 0.85, 0.25)], [(0, 360, 200, 1.0, 1.0, 0.25)], (232, 96, 200), (120, 232, 248)),
+    # Dark/Electric: the blue fur turns deep night blue, lightning
+    ('LuxrayMega', 'luxray', 'anim_front', 'luxray/mega',
+     [(190, 250, 232, 1.2, 0.72, 0.2)], [(190, 250, 280, 1.0, 1.0, 0.2)], (248, 224, 64), (200, 120, 248)),
+    # Electric/Bug: brighter yellow and blue, a web in the corners
+    ('GalvantulaMega', 'galvantula', 'anim_front', 'galvantula/mega',
+     [(40, 65, 52, 1.1, 1.1, 0.25), (190, 250, 205, 1.1, 1.1, 0.2)], [(40, 65, 120, 1.0, 1.0, 0.25)], (120, 232, 248), (248, 232, 96)),
+    # Grass/Dragon: the brown body turns dragon teal
+    ('TropiusMega', 'tropius', 'anim_front', 'tropius/mega',
+     [(12, 38, 168, 0.9, 0.95, 0.2)], [(12, 38, 205, 1.0, 1.0, 0.2)], (128, 232, 96), (248, 200, 96)),
+    # Normal/Fighting: red-brown stripes and fighting flames
+    ('FurretMega', 'furret', 'anim_front', 'furret/mega',
+     [(15, 36, 6, 1.2, 0.85, 0.4)], [(15, 36, 340, 1.0, 1.0, 0.25)], (248, 136, 40), (248, 200, 64)),
+    # Fighting/Flying: deeper red-pink feathers, wind arcs
+    ('FlamigoMega', 'flamigo', 'front', 'flamigo/mega',
+     [(315, 12, 348, 1.2, 0.95, 0.2)], [(315, 12, 200, 1.0, 1.0, 0.2)], (248, 96, 48), (120, 232, 248)),
 ]
 
 def add_aura(im, idx):
@@ -215,7 +242,10 @@ def show(im, p, fr=0):
 def main():
     preview = sys.argv[sys.argv.index('--preview') + 1] if '--preview' in sys.argv else None
     rows = []
+    only = sys.argv[sys.argv.index('--only') + 1].split(',') if '--only' in sys.argv else None
     for m in MEGAS:
+        if only and m[0] not in only:
+            continue
         f, b, pn, ps, of, op = build(*m, preview)
         frames = f.height // 64
         row = [show(of, op, 0)] + [show(f, pn, k) for k in range(frames)] + [show(f, ps, 0), show(b, pn)]

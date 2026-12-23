@@ -514,3 +514,63 @@ ART.update({
         'back': [],
     },
 })
+
+
+# ---------------------------------------------------------------- third batch: Zoroark, Hisuian Zoroark,
+# Luxray, Galvantula, Tropius, Furret, Flamigo
+import math
+
+def web(n, flip=False):
+    """A corner cobweb n x n: rays from the corner and three threads across them."""
+    rows = [['.'] * n for _ in range(n)]
+    for a in (0, 22, 45, 68, 90):
+        for r in range(n):
+            x = round(r * math.cos(math.radians(a)))
+            y = round(r * math.sin(math.radians(a)))
+            if x < n and y < n:
+                rows[y][x] = 'C'
+    for rad in (n * 0.35, n * 0.62, n * 0.9):
+        for t in range(0, 91, 3):
+            x = round(rad * math.cos(math.radians(t)))
+            y = round(rad * math.sin(math.radians(t)))
+            if x < n and y < n and rows[y][x] == '.':
+                rows[y][x] = 'g'
+    out = [''.join(r) for r in rows]
+    return [r[::-1] for r in out] if flip else out
+
+FIGHT_FLAME = tint(FLAME, {'P': 'O', 'W': 'H'})
+WIND = tint(ARC, {'T': 'C', 'S': 'g'})
+
+ART.update({
+    'ZoroarkMega': {
+        'front': [[(GHOST, 53, 1), (GHOST_S, 2, 47), (GHOST_S, 44, 54)],
+                  [(GHOST, 53, 3), (GHOST_S, 2, 45), (GHOST_S, 44, 54)]],
+        'back': [(GHOST, 54, 2)],
+    },
+    'ZoroarkHisuiMega': {
+        'front': [[(GHOST, 1, 2), (GHOST_S, 57, 2), (GHOST_S, 30, 0)]],
+        'back': [(GHOST_S, 56, 4)],
+    },
+    'LuxrayMega': {
+        'front': [[(BOLT, 1, 1), (BOLT, 1, 44)], [(BOLT, 1, 2), (BOLT, 1, 45)]],
+        'back': [(BOLT, 4, 4)],
+    },
+    'GalvantulaMega': {
+        'front': [[(web(16), 0, 0), (web(16, True), 48, 0), (SPARK, 4, 52), (SPARK, 56, 52)],
+                  [(web(16), 0, 0), (web(16, True), 48, 0), (SPARK, 6, 50), (SPARK, 54, 50)]],
+        'back': [(web(14), 0, 0), (web(14, True), 50, 0)],
+    },
+    'TropiusMega': {
+        'front': [[(LEAF2, 2, 48), (SPARK, 57, 52)], [(LEAF2, 2, 50), (SPARK, 57, 50)]],
+        'back': [],
+    },
+    'FurretMega': {
+        'front': [[(FIGHT_FLAME, 3, 3), (FIGHT_FLAME, 56, 4), (FIGHT_FLAME, 57, 40)],
+                  [(FIGHT_FLAME, 3, 5), (FIGHT_FLAME, 56, 2), (FIGHT_FLAME, 57, 42)]],
+        'back': [(FIGHT_FLAME, 4, 4)],
+    },
+    'FlamigoMega': {
+        'front': [[(WIND, 4, 20), (WIND, 12, 32), (FIGHT_FLAME, 6, 50)]],
+        'back': [],
+    },
+})

@@ -1,6 +1,7 @@
 #include "global.h"
 #include "tourmaline_totem.h"
 #include "tourmaline_phoenix.h"
+#include "tourmaline_mega_abilities.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_ai_main.h"
@@ -3496,6 +3497,7 @@ static void TryDoEventsBeforeFirstTurn(void)
             }
             Tourmaline_TotemOnBattleStart(); // Tourmaline: the player fights alone in a totem battle
             Tourmaline_PhoenixReset();       // Tourmaline: Phoenix Ash works once per battle
+            Tourmaline_MegaAbilitiesReset(); // Tourmaline: Phantom Mirage, Charged Web
         }
 
         // Allow for illegal abilities within tests.

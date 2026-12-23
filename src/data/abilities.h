@@ -2176,6 +2176,37 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .cantBeTraced = TRUE,
     },
 
+    [ABILITY_PHANTOM_MIRAGE] =
+    {
+        .name = _("Phantom Mirage"),
+        .description = COMPOUND_STRING("The first hit after entering misses. Stronger Ghost moves."),
+        .aiRating = 8,
+        .breakable = TRUE,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+    },
+
+    [ABILITY_X_RAY_EYES] =
+    {
+        .name = _("X-Ray Eyes"),
+        .description = COMPOUND_STRING("Sees the foes' items. Its moves ignore their abilities."),
+        .aiRating = 7,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+    },
+
+    [ABILITY_CHARGED_WEB] =
+    {
+        .name = _("Charged Web"),
+        .description = COMPOUND_STRING("Lays a Sticky Web around the foes that can't be removed."),
+        .aiRating = 8,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+    },
+
     [ABILITY_MISTY_SURGE] =
     {
         .name = _("Misty Surge"),

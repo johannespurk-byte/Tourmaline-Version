@@ -8335,6 +8335,132 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_JadeOrb,
     },
 
+    [ITEM_ZOROARKITE] =
+    {
+        .name = ITEM_NAME("Zoroarkite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "This stone enables\n"
+            "Zoroark to\n"
+            "Mega Evolve in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_TourmalineMegaStone,
+        .iconPalette = gItemIconPalette_Zoroarkite,
+    },
+
+    [ITEM_HISUI_ZOROARKITE] =
+    {
+        .name = ITEM_NAME("Hisui Zoroarkite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "This stone enables\n"
+            "Hisuian Zoroark to\n"
+            "Mega Evolve in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_TourmalineMegaStone,
+        .iconPalette = gItemIconPalette_HisuiZoroarkite,
+    },
+
+    [ITEM_LUXRAYITE] =
+    {
+        .name = ITEM_NAME("Luxrayite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "This stone enables\n"
+            "Luxray to\n"
+            "Mega Evolve in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_TourmalineMegaStone,
+        .iconPalette = gItemIconPalette_Luxrayite,
+    },
+
+    [ITEM_GALVANTULITE] =
+    {
+        .name = ITEM_NAME("Galvantulite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "This stone enables\n"
+            "Galvantula to\n"
+            "Mega Evolve in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_TourmalineMegaStone,
+        .iconPalette = gItemIconPalette_Galvantulite,
+    },
+
+    [ITEM_TROPIUSITE] =
+    {
+        .name = ITEM_NAME("Tropiusite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "This stone enables\n"
+            "Tropius to\n"
+            "Mega Evolve in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_TourmalineMegaStone,
+        .iconPalette = gItemIconPalette_Tropiusite,
+    },
+
+    [ITEM_FURRETITE] =
+    {
+        .name = ITEM_NAME("Furretite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "This stone enables\n"
+            "Furret to\n"
+            "Mega Evolve in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_TourmalineMegaStone,
+        .iconPalette = gItemIconPalette_Furretite,
+    },
+
+    [ITEM_FLAMIGONITE] =
+    {
+        .name = ITEM_NAME("Flamigonite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "This stone enables\n"
+            "Flamigo to\n"
+            "Mega Evolve in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_TourmalineMegaStone,
+        .iconPalette = gItemIconPalette_Flamigonite,
+    },
+
 // Gems
 #if I_PRICE >= GEN_9
     #define GEM_PRICE 15000

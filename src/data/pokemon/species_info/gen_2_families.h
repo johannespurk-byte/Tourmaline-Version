@@ -1015,7 +1015,81 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         )
         .levelUpLearnset = sFurretLevelUpLearnset,
         .teachableLearnset = sFurretTeachableLearnset,
+        .formSpeciesIdTable = sFurretFormSpeciesIdTable,
+        .formChangeTable = sFurretFormChangeTable,
     },
+
+#if P_MEGA_EVOLUTIONS
+    [SPECIES_FURRET_MEGA] =
+    {
+        .baseHP        = 90,
+        .baseAttack    = 110,
+        .baseDefense   = 80,
+        .baseSpeed     = 125,
+        .baseSpAttack  = 50,
+        .baseSpDefense = 60,
+        .types = MON_TYPES(TYPE_NORMAL, TYPE_FIGHTING),
+        .catchRate = 90,
+        .expYield = 249,
+        .evYield_Speed = 2,
+        .itemCommon = ITEM_SILK_SCARF,
+        .itemRare = ITEM_CHOICE_SCARF,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_SPEED_BOOST, ABILITY_SPEED_BOOST, ABILITY_SPEED_BOOST },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("Furret"),
+        .cryId = CRY_FURRET,
+        .natDexNum = NATIONAL_DEX_FURRET,
+        .categoryName = _("Long Body"),
+        .height = 18,
+        .weight = 325,
+        .description = COMPOUND_STRING(
+            "It wraps its long body into a coil and\n"
+            "springs at its foe. It moves faster\n"
+            "with every blow until no eye can follow."),
+        .pokemonScale = 346,
+        .pokemonOffset = 11,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_FurretMega,
+        .frontPicSize = MON_COORDS_SIZE(48, 56),
+        .frontPicYOffset = 4,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 35),
+            ANIMCMD_FRAME(0, 5),
+        ),
+        .frontAnimId = ANIM_H_JUMPS_V_STRETCH,
+        .backPic = gMonBackPic_FurretMega,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 6,
+        .backAnimId = BACK_ANIM_CONCAVE_ARC_LARGE,
+        .palette = gMonPalette_FurretMega,
+        .shinyPalette = gMonShinyPalette_FurretMega,
+        .iconSprite = gMonIcon_FurretMega,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-1, 9, SHADOW_SIZE_M)
+        FOOTPRINT(Furret)
+        OVERWORLD(
+            sPicTable_Furret,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Furret,
+            gShinyOverworldPalette_Furret
+        )
+        .levelUpLearnset = sFurretLevelUpLearnset,
+        .teachableLearnset = sFurretTeachableLearnset,
+        .formSpeciesIdTable = sFurretFormSpeciesIdTable,
+        .formChangeTable = sFurretFormChangeTable,
+        .isMegaEvolution = TRUE,
+    },
+#endif //P_MEGA_EVOLUTIONS
 #endif //P_FAMILY_SENTRET
 
 #if P_FAMILY_HOOTHOOT

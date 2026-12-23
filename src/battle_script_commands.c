@@ -11,6 +11,7 @@
 #include "battle_scripts.h"
 #include "tourmaline_raid.h"
 #include "tourmaline_phoenix.h"
+#include "tourmaline_mega_abilities.h"
 #include "battle_switch_in.h"
 #include "battle_environment.h"
 #include "battle_gimmick.h"
@@ -4422,6 +4423,8 @@ static bool32 DefogClearHazards(enum BattleSide side, bool32 clear)
 
     for (u32 hazardType = HAZARDS_NONE + 1; hazardType < HAZARDS_MAX_COUNT; hazardType++)
     {
+        if (hazardType == HAZARDS_STICKY_WEB && Tourmaline_IsWebLocked(side)) // Tourmaline: Charged Web
+            continue;
         bool32 checkOrClear = clear ? IsHazardOnSideAndClear(side, hazardType) : IsHazardOnSide(side, hazardType);
         if (checkOrClear)
         {
@@ -5260,6 +5263,8 @@ static void Cmd_rapidspinfree(void)
     {
         for (u32 hazardType = HAZARDS_NONE + 1; hazardType < HAZARDS_MAX_COUNT; hazardType++)
         {
+            if (hazardType == HAZARDS_STICKY_WEB && Tourmaline_IsWebLocked(atkSide)) // Tourmaline: Charged Web
+                continue;
             if (IsHazardOnSideAndClear(atkSide, hazardType))
             {
                 gBattleScripting.battler = gBattlerAttacker;
@@ -5269,6 +5274,7 @@ static void Cmd_rapidspinfree(void)
                 return;
             }
         }
+        gBattlescriptCurrInstr = cmd->nextInstr; // Tourmaline: only a Charged Web is left
     }
     else
     {

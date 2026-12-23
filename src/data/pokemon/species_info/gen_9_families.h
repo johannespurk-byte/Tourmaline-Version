@@ -5092,7 +5092,79 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .levelUpLearnset = sFlamigoLevelUpLearnset,
         .teachableLearnset = sFlamigoTeachableLearnset,
         .eggMoveLearnset = sFlamigoEggMoveLearnset,
+        .formSpeciesIdTable = sFlamigoFormSpeciesIdTable,
+        .formChangeTable = sFlamigoFormChangeTable,
     },
+
+#if P_MEGA_EVOLUTIONS
+    [SPECIES_FLAMIGO_MEGA] =
+    {
+        .baseHP        = 82,
+        .baseAttack    = 145,
+        .baseDefense   = 84,
+        .baseSpeed     = 110,
+        .baseSpAttack  = 75,
+        .baseSpDefense = 104,
+        .types = MON_TYPES(TYPE_FIGHTING, TYPE_FLYING),
+        .catchRate = 100,
+        .expYield = 187,
+        .evYield_Attack = 2,
+        .itemCommon = ITEM_SHARP_BEAK,
+        .itemRare = ITEM_LIFE_ORB,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
+        .abilities = { ABILITY_TOUGH_CLAWS, ABILITY_TOUGH_CLAWS, ABILITY_TOUGH_CLAWS },
+        .bodyColor = BODY_COLOR_PINK,
+        .speciesName = _("Flamigo"),
+        .cryId = CRY_FLAMIGO,
+        .natDexNum = NATIONAL_DEX_FLAMIGO,
+        .categoryName = _("Synchronize"),
+        .height = 16,
+        .weight = 370,
+        .description = COMPOUND_STRING(
+            "Standing on one leg, it strikes with\n"
+            "the other faster than the eye can see.\n"
+            "Its claws can split a boulder."),
+        .pokemonScale = 356,
+        .pokemonOffset = 17,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_FlamigoMega,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 2,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_FlamigoMega,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 3,
+        //.backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_FlamigoMega,
+        .shinyPalette = gMonShinyPalette_FlamigoMega,
+        .iconSprite = gMonIcon_FlamigoMega,
+        .iconPalIndex = 1,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 12, SHADOW_SIZE_S)
+        FOOTPRINT(Flamigo)
+        OVERWORLD(
+            sPicTable_Flamigo,
+            SIZE_32x32,
+            SHADOW_SIZE_S,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Flamigo,
+            gShinyOverworldPalette_Flamigo
+        )
+        .levelUpLearnset = sFlamigoLevelUpLearnset,
+        .teachableLearnset = sFlamigoTeachableLearnset,
+        .eggMoveLearnset = sFlamigoEggMoveLearnset,
+        .formSpeciesIdTable = sFlamigoFormSpeciesIdTable,
+        .formChangeTable = sFlamigoFormChangeTable,
+        .isMegaEvolution = TRUE,
+    },
+#endif //P_MEGA_EVOLUTIONS
 #endif //P_FAMILY_FLAMIGO
 
 #if P_FAMILY_CETODDLE
