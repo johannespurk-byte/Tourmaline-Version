@@ -5690,9 +5690,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
 #if P_FAMILY_JIGGLYPUFF
 #if P_UPDATED_TYPES >= GEN_6
-    #define JIGGLYPUFF_FAMILY_TYPES { TYPE_NORMAL, TYPE_FAIRY}
+    #define JIGGLYPUFF_FAMILY_TYPES { TYPE_SOUND, TYPE_FAIRY}  // Tourmaline
 #else
-    #define JIGGLYPUFF_FAMILY_TYPES { TYPE_NORMAL, TYPE_NORMAL}
+    #define JIGGLYPUFF_FAMILY_TYPES { TYPE_SOUND, TYPE_SOUND}  // Tourmaline
 #endif
 
 #if P_GEN_2_CROSS_EVOS

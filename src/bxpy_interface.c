@@ -2253,6 +2253,7 @@ static const union AnimCmd * const sSpriteAnimTable_MonTypeIcon[] =
     sAnim_MonTypeDark,
     sAnim_MonTypeFairy,
     sAnim_MonTypeStellar,
+    sAnim_MonTypeMystery,   // Tourmaline: TYPE_SOUND has no frame in this sheet
 };
 
 static void SpriteCB_BXPYType(struct Sprite *sprite)

@@ -5765,7 +5765,7 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
     {
         return TYPE_DARK;
     }
-    else if (moveType == TYPE_NORMAL
+    else if ((moveType == TYPE_NORMAL || moveType == TYPE_SOUND)  // Tourmaline: Sound moves too
           && ability != ABILITY_NORMALIZE
           && gimmick != GIMMICK_DYNAMAX
           && gimmick != GIMMICK_Z_MOVE)
