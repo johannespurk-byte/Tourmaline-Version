@@ -156,6 +156,8 @@ const u32 gTrainerFrontPic_Acerola[] = INCGFX_U32("graphics/trainers/front_pics/
 const u16 gTrainerPalette_Acerola[] = INCGFX_U16("graphics/trainers/front_pics/acerola.png", ".gbapal");
 const u32 gTrainerFrontPic_Olivia[] = INCGFX_U32("graphics/trainers/front_pics/olivia.png", ".4bpp.smol");
 const u16 gTrainerPalette_Olivia[] = INCGFX_U16("graphics/trainers/front_pics/olivia.png", ".gbapal");
+const u32 gTrainerFrontPic_Kahili[] = INCGFX_U32("graphics/trainers/front_pics/kahili.png", ".4bpp.smol");
+const u16 gTrainerPalette_Kahili[] = INCGFX_U16("graphics/trainers/front_pics/kahili.png", ".gbapal");
 const u32 gTrainerFrontPic_ShadowTriad[] = INCGFX_U32("graphics/trainers/front_pics/shadow_triad.png", ".4bpp.smol");
 const u16 gTrainerPalette_ShadowTriad[] = INCGFX_U16("graphics/trainers/front_pics/shadow_triad.png", ".gbapal");
 const u32 gTrainerFrontPic_Hilbert[] = INCGFX_U32("graphics/trainers/front_pics/hilbert.png", ".4bpp.smol");
@@ -1752,6 +1754,10 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_OLIVIA] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Olivia, gTrainerPalette_Olivia),
+    },
+    [TRAINER_PIC_KAHILI] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Kahili, gTrainerPalette_Kahili),
     },
 #undef PLAYER_CHAR_PIC
 };

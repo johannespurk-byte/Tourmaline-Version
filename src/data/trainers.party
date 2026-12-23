@@ -18092,3 +18092,28 @@ Level: 56
 
 Lycanroc
 Level: 58
+
+=== TRAINER_GUEST_KAHILI ===
+Name: KAHILI
+Class: Elite Four
+Pic: Kahili
+Gender: Female
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Skarmory
+Level: 57
+
+Crobat
+Level: 57
+
+Oricorio
+Level: 58
+
+Mandibuzz
+Level: 58
+
+Toucannon
+Level: 60
