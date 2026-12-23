@@ -13,6 +13,11 @@
 #include "overworld.h"
 #include "script.h"
 #include "script_pokemon_util.h"
+#include "battle_setup.h"
+#include "battle_controllers.h"
+#include "save.h"
+#include "gba/flash_internal.h"
+#include "pokemon.h"
 #include "task.h"
 #include "tourmaline_autopilot.h"
 #include "constants/flags.h"
@@ -27,6 +32,11 @@
 extern const u8 LittlerootTown_EventScript_RaidGuide[];
 
 enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_DONE };
+
+#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10
+// the player's save, written into flash before it is loaded (autopilot.sav in the repo root)
+static const u8 sApSave[] = INCBIN_U8("autopilot.sav");
+#endif
 
 static EWRAM_DATA u32 sFrame = 0;
 static EWRAM_DATA u32 sState = 0;
@@ -123,7 +133,20 @@ void Autopilot_Frame(void)
         {
             ResetTasks();
             SetVBlankCallback(NULL);
+#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10
+            // the player's own save (pokeemerald.sav next to the ROM): continue it
+            {
+                u32 sec;
+                for (sec = 0; sec < 32; sec++)
+                    ProgramFlashSector(sec, (u8 *)&sApSave[sec * 4096]);
+            }
+            v[0] = LoadGameSave(SAVE_NORMAL);
+            v[1] = gSaveFileStatus;
+            ApLog("loadsave", 2, v);
+            SetMainCallback2(CB2_ContinueSavedGame);
+#else
             SetMainCallback2(CB2_NewGame);
+#endif
             sState = AP_WAIT_OW;
             sTimer = 0;
         }
@@ -137,7 +160,19 @@ void Autopilot_Frame(void)
         {
             v[0] = sFrame;
             ApLog("overworld", 1, v);
-#if TOURMALINE_AUTOPILOT == 5
+#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 9 || TOURMALINE_AUTOPILOT == 10
+            {
+                u32 i;
+                for (i = 0; i < PARTY_SIZE; i++)
+                {
+                    u32 w[3] = { i, GetMonData(&gPlayerParty[i], MON_DATA_SPECIES), GetMonData(&gPlayerParty[i], MON_DATA_LEVEL) };
+                    ApLog("party", 3, w);
+                }
+            }
+            CreateScriptedWildMon(SPECIES_POOCHYENA, 3, ITEM_NONE);
+            BattleSetup_StartScriptedWildBattle();
+            sState = AP_RAID;
+#elif TOURMALINE_AUTOPILOT == 5
             sState = AP_DOOR;
             sTimer = 0;
             sMark = sFrame;
@@ -152,6 +187,20 @@ void Autopilot_Frame(void)
         }
         break;
     case AP_RAID:
+#if TOURMALINE_AUTOPILOT == 10
+        // no buttons for the first 30 seconds of the battle: does it reach the action menu by itself?
+        if (gMain.inBattle && sMark == 0)
+            sMark = sFrame;
+        if (sMark == 0 || sFrame - sMark < 1800)
+        {
+            if (sFrame % 30 == 0)
+            {
+                u32 w[6] = { sFrame, (u32)gBattleMainFunc, (u32)gBattlerControllerFuncs[0], (u32)gBattlescriptCurrInstr, gBattleControllerExecFlags, gBattleCommunication[0] };
+                ApLog("idle", 6, w);
+            }
+            break;
+        }
+#endif
         if (gMain.inBattle && gMain.callback2 != BattleMainCB2 && (sFrame % 40) == 20)
         {
             gMain.newKeys |= DPAD_DOWN; // pick the next Pokémon in the party menu
@@ -163,7 +212,7 @@ void Autopilot_Frame(void)
         }
         if (gMain.inBattle)
             sSeenBattle = TRUE;
-        if (sFrame % 120 == 0)
+        if (sFrame % 60 == 0)
             LogBattleState();
         if (!sSeenBattle && gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && !ScriptContext_IsEnabled() && sFrame > 600)
         {
@@ -236,7 +285,7 @@ void Autopilot_NewGame(void)
     FlagSet(FLAG_BADGE08_GET);
 #if TOURMALINE_AUTOPILOT == 1 || TOURMALINE_AUTOPILOT == 2 || TOURMALINE_AUTOPILOT == 5
     ScriptGiveMon(SPECIES_MEWTWO, 60, ITEM_NONE);
-#elif TOURMALINE_AUTOPILOT == 4 || TOURMALINE_AUTOPILOT == 6 || TOURMALINE_AUTOPILOT == 7
+#elif TOURMALINE_AUTOPILOT == 4 || TOURMALINE_AUTOPILOT == 6 || TOURMALINE_AUTOPILOT == 7 || TOURMALINE_AUTOPILOT == 9
     ScriptGiveMon(SPECIES_TREECKO, 5, ITEM_NONE);
 #if TOURMALINE_AUTOPILOT == 7
     ScriptGiveMon(SPECIES_WURMPLE, 5, ITEM_NONE);
