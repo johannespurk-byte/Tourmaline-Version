@@ -9796,6 +9796,22 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Diese Form nimmt es bei Hagel an. Im\n"
         "Gefrierfach verwandelte es sich nicht.\n"
         "Seine Haut ist glatt wie Eis."),
+    [SPECIES_CASTFORM_SANDY] = COMPOUND_STRING(
+        "Diese Form nimmt es im Sandsturm an. Es\n"
+        "wirbelt den Sand um seinen Körper. Seine\n"
+        "Haut ist hart wie Sandstein."),
+    [SPECIES_CASTFORM_STORMY] = COMPOUND_STRING(
+        "Diese Form nimmt es im Gewitter an. In\n"
+        "seinem dunklen Körper zucken Blitze. Wer\n"
+        "es berührt, steht unter Strom."),
+    [SPECIES_CASTFORM_AURORA] = COMPOUND_STRING(
+        "Diese Form nimmt es unter Polarlicht an.\n"
+        "Ein schimmerndes Lichtband umgibt es. Es\n"
+        "soll ein Jahr lang Glück bringen."),
+    [SPECIES_CASTFORM_ECLIPSE] = COMPOUND_STRING(
+        "Diese Form nimmt es bei Finsternis an. Sein\n"
+        "Gesicht wird dunkel wie die verdeckte\n"
+        "Sonne, nur ein goldener Rand leuchtet."),
     [SPECIES_KECLEON] = COMPOUND_STRING(
         "Es kann nach Belieben seine Farbe ändern.\n"
         "Das gezackte Muster auf seinem Bauch\n"

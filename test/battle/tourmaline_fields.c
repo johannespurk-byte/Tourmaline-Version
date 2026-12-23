@@ -109,15 +109,22 @@ SINGLE_BATTLE_TEST("Eclipse turns Weather Ball into a Ghost move and boosts it")
     }
 }
 
-SINGLE_BATTLE_TEST("Forecast turns Castform into an Electric type in a thunderstorm")
+SINGLE_BATTLE_TEST("Forecast turns Castform into its form for each new weather")
 {
+    u32 ability, species;
+    enum Type type;
+    PARAMETRIZE { ability = ABILITY_STORM_BRINGER; species = SPECIES_CASTFORM_STORMY;  type = TYPE_ELECTRIC; }
+    PARAMETRIZE { ability = ABILITY_AURORA_GLOW;   species = SPECIES_CASTFORM_AURORA;  type = TYPE_FAIRY; }
+    PARAMETRIZE { ability = ABILITY_ECLIPSE_CALL;  species = SPECIES_CASTFORM_ECLIPSE; type = TYPE_GHOST; }
+    PARAMETRIZE { ability = ABILITY_SAND_STREAM;   species = SPECIES_CASTFORM_SANDY;   type = TYPE_ROCK; }
     GIVEN {
         PLAYER(SPECIES_CASTFORM) { Ability(ABILITY_FORECAST); }
-        OPPONENT(SPECIES_PIKACHU) { Ability(ABILITY_STORM_BRINGER); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ability); }
     } WHEN {
         TURN {}
     } THEN {
-        EXPECT(gBattleMons[B_POSITION_PLAYER_LEFT].types[0] == TYPE_ELECTRIC);
+        EXPECT(gBattleMons[B_POSITION_PLAYER_LEFT].species == species);
+        EXPECT(gBattleMons[B_POSITION_PLAYER_LEFT].types[0] == type);
     }
 }
 

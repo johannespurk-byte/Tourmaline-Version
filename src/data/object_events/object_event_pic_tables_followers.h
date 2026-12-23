@@ -2800,6 +2800,18 @@ static const struct SpriteFrameImage sPicTable_CastformRainy[] = {
 static const struct SpriteFrameImage sPicTable_CastformSnowy[] = {
     overworld_ascending_frames(gObjectEventPic_CastformSnowy, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_CastformSandy[] = {
+    overworld_ascending_frames(gObjectEventPic_CastformSandy, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_CastformStormy[] = {
+    overworld_ascending_frames(gObjectEventPic_CastformStormy, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_CastformAurora[] = {
+    overworld_ascending_frames(gObjectEventPic_CastformAurora, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_CastformEclipse[] = {
+    overworld_ascending_frames(gObjectEventPic_CastformEclipse, 4, 4),
+};
 #endif //P_FAMILY_CASTFORM
 
 #if P_FAMILY_KECLEON

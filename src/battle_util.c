@@ -4849,25 +4849,6 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 BattleScriptCall(BattleScript_BattlerFormChangeWithString);
                 effect++;
             }
-            if (gLastUsedAbility == ABILITY_FORECAST && !effect) // Tourmaline
-            {
-                enum Type fcType = TYPE_NORMAL;
-                if (battlerWeatherAffected && (weather & B_WEATHER_TM_THUNDERSTORM))
-                    fcType = TYPE_ELECTRIC;
-                else if (battlerWeatherAffected && (weather & B_WEATHER_TM_AURORA))
-                    fcType = TYPE_FAIRY;
-                else if (battlerWeatherAffected && (weather & B_WEATHER_TM_ECLIPSE))
-                    fcType = TYPE_GHOST;
-                if (gBattleMons[battler].species == SPECIES_CASTFORM_NORMAL
-                 && (gBattleMons[battler].types[0] != fcType || gBattleMons[battler].types[1] != fcType))
-                {
-                    SET_BATTLER_TYPE(battler, fcType);
-                    PREPARE_TYPE_BUFFER(gBattleTextBuff1, fcType);
-                    gBattleScripting.battler = battler;
-                    BattleScriptCall(BattleScript_MimicryActivates);
-                    effect++;
-                }
-            }
             break;
         }
         case ABILITY_PROTOSYNTHESIS:

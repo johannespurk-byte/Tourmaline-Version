@@ -12954,9 +12954,25 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gMonShinyPalette_CastformRainy[] = INCGFX_U16("graphics/pokemon/castform/rainy/shiny.pal", ".gbapal");
 
     const u32 gMonFrontPic_CastformSnowy[] = INCGFX_U32("graphics/pokemon/castform/snowy/anim_front.png", ".4bpp.smol");
+    const u32 gMonFrontPic_CastformSandy[] = INCGFX_U32("graphics/pokemon/castform/sandy/anim_front.png", ".4bpp.smol");
+    const u32 gMonFrontPic_CastformStormy[] = INCGFX_U32("graphics/pokemon/castform/stormy/anim_front.png", ".4bpp.smol");
+    const u32 gMonFrontPic_CastformAurora[] = INCGFX_U32("graphics/pokemon/castform/aurora/anim_front.png", ".4bpp.smol");
+    const u32 gMonFrontPic_CastformEclipse[] = INCGFX_U32("graphics/pokemon/castform/eclipse/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_CastformSnowy[] = INCGFX_U16("graphics/pokemon/castform/snowy/normal.pal", ".gbapal");
+    const u16 gMonPalette_CastformSandy[] = INCGFX_U16("graphics/pokemon/castform/sandy/normal.pal", ".gbapal");
+    const u16 gMonPalette_CastformStormy[] = INCGFX_U16("graphics/pokemon/castform/stormy/normal.pal", ".gbapal");
+    const u16 gMonPalette_CastformAurora[] = INCGFX_U16("graphics/pokemon/castform/aurora/normal.pal", ".gbapal");
+    const u16 gMonPalette_CastformEclipse[] = INCGFX_U16("graphics/pokemon/castform/eclipse/normal.pal", ".gbapal");
     const u32 gMonBackPic_CastformSnowy[] = INCGFX_U32("graphics/pokemon/castform/snowy/back.png", ".4bpp.smol");
+    const u32 gMonBackPic_CastformSandy[] = INCGFX_U32("graphics/pokemon/castform/sandy/back.png", ".4bpp.smol");
+    const u32 gMonBackPic_CastformStormy[] = INCGFX_U32("graphics/pokemon/castform/stormy/back.png", ".4bpp.smol");
+    const u32 gMonBackPic_CastformAurora[] = INCGFX_U32("graphics/pokemon/castform/aurora/back.png", ".4bpp.smol");
+    const u32 gMonBackPic_CastformEclipse[] = INCGFX_U32("graphics/pokemon/castform/eclipse/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_CastformSnowy[] = INCGFX_U16("graphics/pokemon/castform/snowy/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_CastformSandy[] = INCGFX_U16("graphics/pokemon/castform/sandy/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_CastformStormy[] = INCGFX_U16("graphics/pokemon/castform/stormy/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_CastformAurora[] = INCGFX_U16("graphics/pokemon/castform/aurora/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_CastformEclipse[] = INCGFX_U16("graphics/pokemon/castform/eclipse/shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_CastformNormal[] = INCGFX_U32("graphics/pokemon/castform/front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_CastformNormal[] = INCGFX_U16("graphics/pokemon/castform/normal_gba.pal", ".gbapal");
@@ -12974,9 +12990,25 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gMonShinyPalette_CastformRainy[] = INCGFX_U16("graphics/pokemon/castform/rainy/shiny_gba.pal", ".gbapal");
 
     const u32 gMonFrontPic_CastformSnowy[] = INCGFX_U32("graphics/pokemon/castform/snowy/front_gba.png", ".4bpp.smol");
+    const u32 gMonFrontPic_CastformSandy[] = INCGFX_U32("graphics/pokemon/castform/sandy/front_gba.png", ".4bpp.smol");
+    const u32 gMonFrontPic_CastformStormy[] = INCGFX_U32("graphics/pokemon/castform/stormy/front_gba.png", ".4bpp.smol");
+    const u32 gMonFrontPic_CastformAurora[] = INCGFX_U32("graphics/pokemon/castform/aurora/front_gba.png", ".4bpp.smol");
+    const u32 gMonFrontPic_CastformEclipse[] = INCGFX_U32("graphics/pokemon/castform/eclipse/front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_CastformSnowy[] = INCGFX_U16("graphics/pokemon/castform/snowy/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_CastformSandy[] = INCGFX_U16("graphics/pokemon/castform/sandy/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_CastformStormy[] = INCGFX_U16("graphics/pokemon/castform/stormy/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_CastformAurora[] = INCGFX_U16("graphics/pokemon/castform/aurora/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_CastformEclipse[] = INCGFX_U16("graphics/pokemon/castform/eclipse/normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_CastformSnowy[] = INCGFX_U32("graphics/pokemon/castform/snowy/back_gba.png", ".4bpp.smol");
+    const u32 gMonBackPic_CastformSandy[] = INCGFX_U32("graphics/pokemon/castform/sandy/back_gba.png", ".4bpp.smol");
+    const u32 gMonBackPic_CastformStormy[] = INCGFX_U32("graphics/pokemon/castform/stormy/back_gba.png", ".4bpp.smol");
+    const u32 gMonBackPic_CastformAurora[] = INCGFX_U32("graphics/pokemon/castform/aurora/back_gba.png", ".4bpp.smol");
+    const u32 gMonBackPic_CastformEclipse[] = INCGFX_U32("graphics/pokemon/castform/eclipse/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_CastformSnowy[] = INCGFX_U16("graphics/pokemon/castform/snowy/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_CastformSandy[] = INCGFX_U16("graphics/pokemon/castform/sandy/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_CastformStormy[] = INCGFX_U16("graphics/pokemon/castform/stormy/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_CastformAurora[] = INCGFX_U16("graphics/pokemon/castform/aurora/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_CastformEclipse[] = INCGFX_U16("graphics/pokemon/castform/eclipse/shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_CastformNormal[] = INCGFX_U8("graphics/pokemon/castform/icon.png", ".4bpp.rlfast");
@@ -12990,21 +13022,37 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonIcon_CastformSunny[] = INCGFX_U8("graphics/pokemon/castform/sunny/icon.png", ".4bpp.rlfast");
     const u8 gMonIcon_CastformRainy[] = INCGFX_U8("graphics/pokemon/castform/rainy/icon.png", ".4bpp.rlfast");
     const u8 gMonIcon_CastformSnowy[] = INCGFX_U8("graphics/pokemon/castform/snowy/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_CastformSandy[] = INCGFX_U8("graphics/pokemon/castform/sandy/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_CastformStormy[] = INCGFX_U8("graphics/pokemon/castform/stormy/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_CastformAurora[] = INCGFX_U8("graphics/pokemon/castform/aurora/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_CastformEclipse[] = INCGFX_U8("graphics/pokemon/castform/eclipse/icon.png", ".4bpp.rlfast");
 
 #if OW_POKEMON_OBJECT_EVENTS
     const u32 gObjectEventPic_CastformNormal[] = INCGFX_COMP("graphics/pokemon/castform/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
     const u32 gObjectEventPic_CastformSunny[] = INCGFX_COMP("graphics/pokemon/castform/sunny/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
     const u32 gObjectEventPic_CastformRainy[] = INCGFX_COMP("graphics/pokemon/castform/rainy/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
     const u32 gObjectEventPic_CastformSnowy[] = INCGFX_COMP("graphics/pokemon/castform/snowy/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+    const u32 gObjectEventPic_CastformSandy[] = INCGFX_COMP("graphics/pokemon/castform/sandy/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+    const u32 gObjectEventPic_CastformStormy[] = INCGFX_COMP("graphics/pokemon/castform/stormy/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+    const u32 gObjectEventPic_CastformAurora[] = INCGFX_COMP("graphics/pokemon/castform/aurora/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+    const u32 gObjectEventPic_CastformEclipse[] = INCGFX_COMP("graphics/pokemon/castform/eclipse/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
     const u16 gOverworldPalette_CastformNormal[] = INCGFX_U16("graphics/pokemon/castform/overworld_normal.pal", ".gbapal");
     const u16 gOverworldPalette_CastformSunny[] = INCGFX_U16("graphics/pokemon/castform/sunny/overworld_normal.pal", ".gbapal");
     const u16 gOverworldPalette_CastformRainy[] = INCGFX_U16("graphics/pokemon/castform/rainy/overworld_normal.pal", ".gbapal");
     const u16 gOverworldPalette_CastformSnowy[] = INCGFX_U16("graphics/pokemon/castform/snowy/overworld_normal.pal", ".gbapal");
+    const u16 gOverworldPalette_CastformSandy[] = INCGFX_U16("graphics/pokemon/castform/sandy/overworld_normal.pal", ".gbapal");
+    const u16 gOverworldPalette_CastformStormy[] = INCGFX_U16("graphics/pokemon/castform/stormy/overworld_normal.pal", ".gbapal");
+    const u16 gOverworldPalette_CastformAurora[] = INCGFX_U16("graphics/pokemon/castform/aurora/overworld_normal.pal", ".gbapal");
+    const u16 gOverworldPalette_CastformEclipse[] = INCGFX_U16("graphics/pokemon/castform/eclipse/overworld_normal.pal", ".gbapal");
     const u16 gShinyOverworldPalette_CastformNormal[] = INCGFX_U16("graphics/pokemon/castform/overworld_shiny.pal", ".gbapal");
     const u16 gShinyOverworldPalette_CastformSunny[] = INCGFX_U16("graphics/pokemon/castform/sunny/overworld_shiny.pal", ".gbapal");
     const u16 gShinyOverworldPalette_CastformRainy[] = INCGFX_U16("graphics/pokemon/castform/rainy/overworld_shiny.pal", ".gbapal");
     const u16 gShinyOverworldPalette_CastformSnowy[] = INCGFX_U16("graphics/pokemon/castform/snowy/overworld_shiny.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_CastformSandy[] = INCGFX_U16("graphics/pokemon/castform/sandy/overworld_shiny.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_CastformStormy[] = INCGFX_U16("graphics/pokemon/castform/stormy/overworld_shiny.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_CastformAurora[] = INCGFX_U16("graphics/pokemon/castform/aurora/overworld_shiny.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_CastformEclipse[] = INCGFX_U16("graphics/pokemon/castform/eclipse/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_FAMILY_CASTFORM
