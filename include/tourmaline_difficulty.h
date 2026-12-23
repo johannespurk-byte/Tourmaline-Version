@@ -15,5 +15,8 @@ bool32 Tourmaline_TrainerBattleAllowsBag(void);
 bool32 Tourmaline_IsMoveBanned(u32 battler, u32 move);
 bool32 Tourmaline_IsAbilityBanned(u32 battler, u32 ability);
 const u8 *Tourmaline_GetBannedMoveMessage(void);
+u32 Tourmaline_GetPlayerMaxLevel(void);
+u32 Tourmaline_GetWildLevel(void);
+bool32 Tourmaline_BattleAllowsTeraAndDynamax(void);
 
 #endif // GUARD_TOURMALINE_DIFFICULTY_H

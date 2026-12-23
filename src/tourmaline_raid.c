@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_difficulty.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -244,7 +245,7 @@ static void CreateRaidBoss(const struct RaidBoss *raid)
     u32 i;
 
     template.species = raid->species;
-    template.level = raid->level;
+    template.level = Tourmaline_GetPlayerMaxLevel() ? Tourmaline_GetPlayerMaxLevel() : raid->level; // Tourmaline: like the strongest party Pokémon
     template.heldItem = raid->heldItem;
     template.nature = raid->nature;
     template.gender = MON_GENDER_RANDOM;

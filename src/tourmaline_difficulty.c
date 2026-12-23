@@ -8,6 +8,8 @@
 #include "pokemon.h"
 #include "tourmaline_difficulty.h"
 #include "tourmaline_lang.h"
+#include "tourmaline_raid.h"
+#include "constants/trainers.h"
 #include "constants/abilities.h"
 #include "constants/battle.h"
 #include "constants/battle_move_effects.h"
@@ -29,7 +31,7 @@ static bool32 IsExtreme(void)
 
 // ---------------------------------------------------------------- trainer levels
 
-static u32 GetPlayerMaxLevel(void)
+u32 Tourmaline_GetPlayerMaxLevel(void)
 {
     u32 i, level, maxLevel = 0;
 
@@ -102,7 +104,7 @@ void Tourmaline_ScaleTrainerParty(struct Pokemon *party)
     if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER))
         return;
 
-    level = GetPlayerMaxLevel();
+    level = Tourmaline_GetPlayerMaxLevel();
     if (level == 0)
         return;
     if (IsExtreme())
@@ -278,4 +280,52 @@ const u8 *Tourmaline_GetBannedMoveMessage(void)
     if (IsExtreme())
         return TM_TEXT(sText_BannedExtreme_EN, sText_BannedExtreme_DE);
     return TM_TEXT(sText_BannedHard_EN, sText_BannedHard_DE);
+}
+
+// ---------------------------------------------------------------- wild levels
+// Wild Pokémon are 2 levels below the player's strongest Pokémon.
+u32 Tourmaline_GetWildLevel(void)
+{
+    u32 level = Tourmaline_GetPlayerMaxLevel();
+
+    if (level == 0)
+        return 0;
+    if (level <= 2)
+        return 1;
+    return level - 2;
+}
+
+// ---------------------------------------------------------------- Terastallization and Dynamax
+static bool32 IsBossTrainer(u16 trainerId)
+{
+    if (trainerId == 0 || trainerId == 0xFFFF)
+        return FALSE;
+    switch (GetTrainerClassFromId(trainerId))
+    {
+    case TRAINER_CLASS_LEADER:
+    case TRAINER_CLASS_ELITE_FOUR:
+    case TRAINER_CLASS_CHAMPION:
+    case TRAINER_CLASS_MAGMA_LEADER:
+    case TRAINER_CLASS_AQUA_LEADER:
+    case TRAINER_CLASS_RIVAL:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+// Terastallization and Dynamax are for raids and boss battles only.
+bool32 Tourmaline_BattleAllowsTeraAndDynamax(void)
+{
+    if (Tourmaline_IsRaidActive())
+        return TRUE;
+    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER))
+        return TRUE;
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
+        return FALSE;
+    if (IsBossTrainer(TRAINER_BATTLE_PARAM.opponentA))
+        return TRUE;
+    if ((gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS) && IsBossTrainer(TRAINER_BATTLE_PARAM.opponentB))
+        return TRUE;
+    return FALSE;
 }

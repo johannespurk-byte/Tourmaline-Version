@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_difficulty.h"
 #include "tourmaline_raid.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -76,6 +77,10 @@ bool32 CanTerastallize(enum BattlerId battler)
 
     // Tourmaline: the raid type decides who may Terastallize
     if (Tourmaline_RaidBlocksGimmick(battler, GIMMICK_TERA))
+        return FALSE;
+
+    // Tourmaline: only raids and boss battles allow Terastallization
+    if (!TESTING && !Tourmaline_BattleAllowsTeraAndDynamax())
         return FALSE;
 
     // Prevents Zigzagoon from terastalizing in vanilla.

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_difficulty.h"
 #include "battle_setup.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
@@ -377,6 +378,10 @@ u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, en
     u8 max;
     u8 range;
     u8 rand;
+    u32 tmLevel = Tourmaline_GetWildLevel(); // Tourmaline: 2 below the strongest party Pokémon
+
+    if (tmLevel != 0)
+        return tmLevel;
 
     if (LURE_STEP_COUNT == 0)
     {

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_difficulty.h"
 #include "tourmaline_raid.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -82,6 +83,10 @@ bool32 CanDynamax(enum BattlerId battler)
 
     // Tourmaline: the raid type decides who may Dynamax
     if (Tourmaline_RaidBlocksGimmick(battler, GIMMICK_DYNAMAX))
+        return FALSE;
+
+    // Tourmaline: only raids and boss battles allow Dynamax
+    if (!TESTING && !Tourmaline_BattleAllowsTeraAndDynamax())
         return FALSE;
 
     // Check if Player has a Dynamax Band (a Dynamax raid lends the player the power).
