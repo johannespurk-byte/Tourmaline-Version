@@ -111,6 +111,7 @@ enum {
     MENU_CATALOG_FRIDGE,
     MENU_CATALOG_FAN,
     MENU_CATALOG_MOWER,
+    MENU_CATALOG_JUKEBOX,
     MENU_CHANGE_FORM,
     MENU_CHANGE_ABILITY,
     MENU_SCALE_TO_CAP,
@@ -484,6 +485,7 @@ static void CursorCb_CatalogWashing(u8);
 static void CursorCb_CatalogFridge(u8);
 static void CursorCb_CatalogFan(u8);
 static void CursorCb_CatalogMower(u8);
+static void CursorCb_CatalogJukebox(u8);
 static void CursorCb_ChangeForm(u8);
 static void CursorCb_ChangeAbility(u8);
 static void CursorCb_ScaleToCap(u8);
@@ -6981,6 +6983,13 @@ static void CursorCb_CatalogMower(u8 taskId)
 {
     gSpecialVar_Result = 5;
     gSpecialVar_0x8000 = ROTOM_MOW_MOVE;
+    TryMultichoiceFormChange(taskId);
+}
+
+static void CursorCb_CatalogJukebox(u8 taskId)
+{
+    gSpecialVar_Result = 6;
+    gSpecialVar_0x8000 = ROTOM_JUKEBOX_MOVE;
     TryMultichoiceFormChange(taskId);
 }
 

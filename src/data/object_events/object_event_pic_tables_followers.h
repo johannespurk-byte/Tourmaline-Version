@@ -3552,6 +3552,9 @@ static const struct SpriteFrameImage sPicTable_RotomFan[] = {
 static const struct SpriteFrameImage sPicTable_RotomMow[] = {
     overworld_ascending_frames(gObjectEventPic_RotomMow, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_RotomJukebox[] = {
+    overworld_ascending_frames(gObjectEventPic_RotomJukebox, 4, 4),
+};
 #endif //P_FAMILY_ROTOM
 
 #if P_FAMILY_UXIE

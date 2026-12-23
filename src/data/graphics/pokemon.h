@@ -15799,10 +15799,15 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonIcon_RotomFan[] = INCGFX_U8("graphics/pokemon/rotom/fan/icon.png", ".4bpp.rlfast");
 
     const u32 gMonFrontPic_RotomMow[] = INCGFX_U32("graphics/pokemon/rotom/mow/anim_front.png", ".4bpp.smol");
+    const u32 gMonFrontPic_RotomJukebox[] = INCGFX_U32("graphics/pokemon/rotom/jukebox/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_RotomMow[] = INCGFX_U16("graphics/pokemon/rotom/mow/normal.pal", ".gbapal");
+    const u16 gMonPalette_RotomJukebox[] = INCGFX_U16("graphics/pokemon/rotom/jukebox/normal.pal", ".gbapal");
     const u32 gMonBackPic_RotomMow[] = INCGFX_U32("graphics/pokemon/rotom/mow/back.png", ".4bpp.smol");
+    const u32 gMonBackPic_RotomJukebox[] = INCGFX_U32("graphics/pokemon/rotom/jukebox/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_RotomMow[] = INCGFX_U16("graphics/pokemon/rotom/mow/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_RotomJukebox[] = INCGFX_U16("graphics/pokemon/rotom/jukebox/shiny.pal", ".gbapal");
     const u8 gMonIcon_RotomMow[] = INCGFX_U8("graphics/pokemon/rotom/mow/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_RotomJukebox[] = INCGFX_U8("graphics/pokemon/rotom/jukebox/icon.png", ".4bpp.rlfast");
 
 #if OW_POKEMON_OBJECT_EVENTS
     const u32 gObjectEventPic_Rotom[] = INCGFX_COMP("graphics/pokemon/rotom/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
@@ -15811,6 +15816,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u32 gObjectEventPic_RotomFrost[] = INCGFX_COMP("graphics/pokemon/rotom/frost/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
     const u32 gObjectEventPic_RotomFan[] = INCGFX_COMP("graphics/pokemon/rotom/fan/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
     const u32 gObjectEventPic_RotomMow[] = INCGFX_COMP("graphics/pokemon/rotom/mow/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+    const u32 gObjectEventPic_RotomJukebox[] = INCGFX_COMP("graphics/pokemon/rotom/jukebox/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
     const u16 gOverworldPalette_Rotom[] = INCGFX_U16("graphics/pokemon/rotom/overworld_normal.pal", ".gbapal");
     const u16 gOverworldPalette_RotomHeat[] = INCGFX_U16("graphics/pokemon/rotom/heat/overworld_normal.pal", ".gbapal");
@@ -15818,12 +15824,14 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gOverworldPalette_RotomFrost[] = INCGFX_U16("graphics/pokemon/rotom/frost/overworld_normal.pal", ".gbapal");
     const u16 gOverworldPalette_RotomFan[] = INCGFX_U16("graphics/pokemon/rotom/fan/overworld_normal.pal", ".gbapal");
     const u16 gOverworldPalette_RotomMow[] = INCGFX_U16("graphics/pokemon/rotom/mow/overworld_normal.pal", ".gbapal");
+    const u16 gOverworldPalette_RotomJukebox[] = INCGFX_U16("graphics/pokemon/rotom/jukebox/overworld_normal.pal", ".gbapal");
     const u16 gShinyOverworldPalette_Rotom[] = INCGFX_U16("graphics/pokemon/rotom/overworld_shiny.pal", ".gbapal");
     const u16 gShinyOverworldPalette_RotomHeat[] = INCGFX_U16("graphics/pokemon/rotom/heat/overworld_shiny.pal", ".gbapal");
     const u16 gShinyOverworldPalette_RotomWash[] = INCGFX_U16("graphics/pokemon/rotom/wash/overworld_shiny.pal", ".gbapal");
     const u16 gShinyOverworldPalette_RotomFrost[] = INCGFX_U16("graphics/pokemon/rotom/frost/overworld_shiny.pal", ".gbapal");
     const u16 gShinyOverworldPalette_RotomFan[] = INCGFX_U16("graphics/pokemon/rotom/fan/overworld_shiny.pal", ".gbapal");
     const u16 gShinyOverworldPalette_RotomMow[] = INCGFX_U16("graphics/pokemon/rotom/mow/overworld_shiny.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_RotomJukebox[] = INCGFX_U16("graphics/pokemon/rotom/jukebox/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_FAMILY_ROTOM

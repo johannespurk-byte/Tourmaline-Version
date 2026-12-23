@@ -10397,6 +10397,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_ROTOM_MOW] = COMPOUND_STRING(
         "Es mäht Gras und Blumen und stolziert\n"
         "danach stolz herum."),
+    [SPECIES_ROTOM_JUKEBOX] = COMPOUND_STRING(
+        "Es steckt in einer alten Jukebox, spielt\n"
+        "Tag und Nacht laute Musik und blinkt im\n"
+        "Takt. Seine Noten sind elektrisch geladen."),
     [SPECIES_UXIE] = COMPOUND_STRING(
         "Ihm wird Ehrfurcht entgegengebracht, da\n"
         "es boshafte Menschen ihrer Erinnerungen\n"
