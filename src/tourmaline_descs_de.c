@@ -5887,6 +5887,18 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
     [ITEM_REMEDY] = COMPOUND_STRING(
         "Bitteres Pulver.\n"
         "Füllt 20 KP auf."),
+    [ITEM_CHOICE_DUMPLING] = COMPOUND_STRING(
+        "Knödel, der Kraft\n"
+        "und Initiative\n"
+        "erhöht."),
+    [ITEM_SWAP_SNACK] = COMPOUND_STRING(
+        "Snack, der\n"
+        "Verteidigung und\n"
+        "Fluchtwert erhöht."),
+    [ITEM_TWICE_SPICED_RADISH] = COMPOUND_STRING(
+        "Scharfer Rettich,\n"
+        "der Angriff und Vert.\n"
+        "erhöht."),
     [ITEM_POKESHI_DOLL] = COMPOUND_STRING(
         "Ein Holzspielzeug in\n"
         "Pokémon-Form.\n"

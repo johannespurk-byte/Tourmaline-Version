@@ -15,6 +15,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from german_hand_names import HAND_NAMES  # noqa: E402
+
 DE, EN = '6', '9'
 CSV = sys.argv[1]
 LIMITS = {'species': 12, 'move': 16, 'item': 20, 'ability': 16}
@@ -84,7 +87,7 @@ def build(kind, entries, prefix, by_ident, by_en):
             continue
         seen.add(const)
         key = const[len(prefix):].lower()
-        de = by_ident.get(key) or by_en.get(norm(english))
+        de = HAND_NAMES.get(const) or by_ident.get(key) or by_en.get(norm(english))
         if de is None:
             missing += 1
             continue
@@ -111,7 +114,7 @@ ARRAYS = {'species': ('gTourmalineSpeciesNamesDe', 'NUM_SPECIES'), 'move': ('gTo
           'item': ('gTourmalineItemNamesDe', 'ITEMS_COUNT'), 'ability': ('gTourmalineAbilityNamesDe', 'ABILITIES_COUNT')}
 
 out = ['// Tourmaline: German names, made by dev_scripts/tourmaline/make_german_names.py',
-       '// from the PokeAPI name tables. Do not edit by hand.',
+       '// from the PokeAPI name tables and german_hand_names.py. Do not edit by hand.',
        '#include "global.h"', '#include "constants/species.h"', '#include "constants/moves.h"',
        '#include "constants/items.h"', '#include "constants/abilities.h"', '#include "tourmaline_names.h"', '']
 report = []
