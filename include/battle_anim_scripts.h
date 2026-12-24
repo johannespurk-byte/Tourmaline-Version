@@ -427,6 +427,7 @@ extern const u8 gBattleAnimMove_ShadowClaw[];
 extern const u8 gBattleAnimMove_ThunderFang[];
 extern const u8 gBattleAnimMove_IceFang[];
 extern const u8 gBattleAnimMove_FireFang[];
+extern const u8 gBattleAnimMove_RagnarokFang[]; // Tourmaline
 extern const u8 gBattleAnimMove_ShadowSneak[];
 extern const u8 gBattleAnimMove_MudBomb[];
 extern const u8 gBattleAnimMove_PsychoCut[];

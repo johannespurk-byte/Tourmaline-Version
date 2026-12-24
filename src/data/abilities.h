@@ -2212,11 +2212,18 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
-    [ABILITY_VENOM_SPINES] =
+    [ABILITY_VENOM_GILLS] =
     {
-        .name = _("Venom Spines"),
+        .name = _("Venom Gills"),
         .description = COMPOUND_STRING("Contact may badly poison. Its Water moves may poison."),
         .aiRating = 6,
+    },
+
+    [ABILITY_SOUND_CASCADE] =
+    {
+        .name = _("Sound Cascade"),
+        .description = COMPOUND_STRING("Sound moves in a row grow stronger each time."),
+        .aiRating = 7,
     },
 
     [ABILITY_CHARGED_WEB] =

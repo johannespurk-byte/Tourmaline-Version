@@ -4583,6 +4583,7 @@ static enum MoveEndResult MoveEndUpdateLastMoves(struct BattleCalcValues *cv)
                 gLastResultingMoves[cv->battlerAtk] = cv->move;
                 gLastUsedMoveType[cv->battlerAtk] = GetBattleMoveType(cv->move);
                 Tourmaline_EnlightenAfterMove(cv->battlerAtk, cv->move);
+                Tourmaline_CascadeAfterMove(cv->battlerAtk, gLastUsedMoveType[cv->battlerAtk]);
             }
         }
         else

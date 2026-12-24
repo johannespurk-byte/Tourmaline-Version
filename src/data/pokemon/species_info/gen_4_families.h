@@ -1661,7 +1661,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .abilities = { ABILITY_X_RAY_EYES, ABILITY_X_RAY_EYES, ABILITY_X_RAY_EYES },
         .bodyColor = BODY_COLOR_BLUE,
         .speciesName = _("Luxray"),
-        .cryId = CRY_LUXRAY,
+        .cryId = CRY_LUXRAY_MEGA,
         .natDexNum = NATIONAL_DEX_LUXRAY,
         .categoryName = _("Gleam Eyes"),
         .height = 14,
@@ -4728,9 +4728,9 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .bodyColor = BODY_COLOR_BLUE,
         .speciesName = _("Garchomp"),
     #if P_MODIFIED_MEGA_CRIES
-        .cryId = CRY_GARCHOMP, //CRY_GARCHOMP_MEGA_Z (unreleased)
+        .cryId = CRY_GARCHOMP_MEGA_Z, //CRY_GARCHOMP_MEGA_Z (unreleased)
     #else
-        .cryId = CRY_GARCHOMP,
+        .cryId = CRY_GARCHOMP_MEGA_Z,
     #endif // P_MODIFIED_MEGA_CRIES
         .natDexNum = NATIONAL_DEX_GARCHOMP,
         .categoryName = _("Mach"),
@@ -7401,7 +7401,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .abilities = { ABILITY_SHEER_FORCE, ABILITY_SHEER_FORCE, ABILITY_SHEER_FORCE },
         .bodyColor = BODY_COLOR_WHITE,
         .speciesName = _("Regigigas"),
-        .cryId = CRY_REGIGIGAS,
+        .cryId = CRY_REGIGIGAS_MEGA,
         .natDexNum = NATIONAL_DEX_REGIGIGAS,
         .categoryName = _("Colossal"),
         .height = 37,

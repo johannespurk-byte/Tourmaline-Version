@@ -198,11 +198,26 @@ static const struct SecretCode sSecretCodes[] =
         .code = COMPOUND_STRING("MEGASTEIN10"),
         .rewards =
         {
-            GIFT_ITEM(ITEM_MANDALOTUSITE, 1),
-            GIFT_ITEM(ITEM_FROSTBLAZITE, 1),
-            GIFT_ITEM(ITEM_TOXIRIONITE, 1),
+            GIFT_ITEM(ITEM_ORACERVIDITE, 1),
+            GIFT_ITEM(ITEM_FENRIGORITE, 1),
+            GIFT_ITEM(ITEM_TOXOLOTLITE, 1),
         },
         .message = COMPOUND_STRING("New Mega Stones! Hold one and\nMega Evolve in battle."),
         .messageDE = COMPOUND_STRING("Neue Mega-Steine! Trag einen und\nnutze die Mega-Entwicklung."),
+    },
+    // 14
+    {
+        .code = COMPOUND_STRING("ETERNIA"),
+        .rewards =
+        {
+            GIFT_MON(SPECIES_FERNAWN, 5),
+            GIFT_MON(SPECIES_KINDLUP, 5),
+            GIFT_MON(SPECIES_GILLKIN, 5),
+            GIFT_MON(SPECIES_TOXIKIT, 5),
+            GIFT_MON(SPECIES_HOOPLET, 5),
+            GIFT_MON(SPECIES_CHIMELET, 5),
+        },
+        .message = COMPOUND_STRING("The new Pokémon of Eternia\nwant to travel with you."),
+        .messageDE = COMPOUND_STRING("Die neuen Pokémon von Eternia\nwollen mit dir reisen."),
     },
 };

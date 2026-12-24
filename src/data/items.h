@@ -8461,14 +8461,14 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_Flamigonite,
     },
 
-    [ITEM_MANDALOTUSITE] =
+    [ITEM_ORACERVIDITE] =
     {
-        .name = ITEM_NAME("Mandalotusite"),
+        .name = ITEM_NAME("Oracervidite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
             "This stone enables\n"
-            "Mandalotus to\n"
+            "Oracervid to\n"
             "Mega Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
@@ -8476,17 +8476,17 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
         .iconPic = gItemIcon_TourmalineMegaStone,
-        .iconPalette = gItemIconPalette_Mandalotusite,
+        .iconPalette = gItemIconPalette_Oracervidite,
     },
 
-    [ITEM_FROSTBLAZITE] =
+    [ITEM_FENRIGORITE] =
     {
-        .name = ITEM_NAME("Frostblazite"),
+        .name = ITEM_NAME("Fenrigorite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
             "This stone enables\n"
-            "Frostblaze to\n"
+            "Fenrigore to\n"
             "Mega Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
@@ -8494,17 +8494,17 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
         .iconPic = gItemIcon_TourmalineMegaStone,
-        .iconPalette = gItemIconPalette_Frostblazite,
+        .iconPalette = gItemIconPalette_Fenrigorite,
     },
 
-    [ITEM_TOXIRIONITE] =
+    [ITEM_TOXOLOTLITE] =
     {
-        .name = ITEM_NAME("Toxirionite"),
+        .name = ITEM_NAME("Toxolotlite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
             "This stone enables\n"
-            "Toxirion to\n"
+            "Toxolotl to\n"
             "Mega Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
@@ -8512,7 +8512,7 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
         .iconPic = gItemIcon_TourmalineMegaStone,
-        .iconPalette = gItemIconPalette_Toxirionite,
+        .iconPalette = gItemIconPalette_Toxolotlite,
     },
 
 // Gems

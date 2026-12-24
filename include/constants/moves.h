@@ -1143,6 +1143,11 @@ enum __attribute__((packed)) Move
     MOVE_MAGMA_TERRAIN,
     MOVE_MAGMA_WAVE,
     MOVE_EMBER_RUSH,
+    // Tourmaline: signature moves of the new Eternia Pokemon
+    MOVE_FATEBLOOM,
+    MOVE_RAGNAROK_FANG,
+    MOVE_ELIXIR_SURGE,
+    MOVE_GRAND_FINALE,
     MOVES_COUNT_TOURMALINE,
 
     MOVES_COUNT = MOVES_COUNT_TOURMALINE,

@@ -4136,7 +4136,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             }
         }
             break;
-        case ABILITY_VENOM_SPINES: // Tourmaline: contact may badly poison the attacker
+        case ABILITY_VENOM_GILLS: // Tourmaline: contact may badly poison the attacker
             if (RandomPercentage(RNG_POISON_POINT, 30))
             {
                 enum Ability abilityAtk = GetBattlerAbility(gBattlerAttacker);
@@ -4366,7 +4366,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
     case ABILITYEFFECT_MOVE_END_ATTACKER: // Same as above, but for attacker. battler should be the target instead of the attacker.
         switch (gLastUsedAbility) // Should always reset battler to gBattlerAttacker to have correct gBattlerAbility at the end
         {
-        case ABILITY_VENOM_SPINES: // Tourmaline: its Water moves may poison
+        case ABILITY_VENOM_GILLS: // Tourmaline: its Water moves may poison
         case ABILITY_FROSTFIRE:    // Tourmaline: its Fire moves may freeze, its Ice moves may burn
         {
             u32 statusEffect = 0;
@@ -4375,7 +4375,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
              || IsMoveEffectBlockedByTarget(abilityDef)
              || !IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES))
                 break;
-            if (gLastUsedAbility == ABILITY_VENOM_SPINES)
+            if (gLastUsedAbility == ABILITY_VENOM_GILLS)
             {
                 if (moveType == TYPE_WATER && CanBePoisoned(gBattlerAttacker, battler, gLastUsedAbility, abilityDef)
                  && RandomPercentage(RNG_POISON_TOUCH, 30))
@@ -6910,6 +6910,10 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
     case ABILITY_PHANTOM_MIRAGE: // Tourmaline: Mega Zoroark
         if (moveType == TYPE_GHOST)
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.2));
+        break;
+    case ABILITY_SOUND_CASCADE: // Tourmaline: the instrument dragons
+        if (moveType == TYPE_SOUND)
+           modifier = uq4_12_multiply(modifier, UQ_4_12(1.0) + Tourmaline_CascadeCount(battlerAtk) * UQ_4_12(0.2));
         break;
     case ABILITY_ENLIGHTEN: // Tourmaline: the new Grass starters
         if (Tourmaline_IsEnlightened(battlerAtk))

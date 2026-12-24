@@ -11,6 +11,7 @@
 static EWRAM_DATA u8 sMirageReady = 0;                     // one bit per battler
 static EWRAM_DATA bool8 sWebLocked[NUM_BATTLE_SIDES] = {0}; // the Charged Web on this side
 static EWRAM_DATA u8 sEnlightened = 0;                     // Enlighten: one bit per battler
+static EWRAM_DATA u8 sCascade[MAX_BATTLERS_COUNT] = {0};   // Sound Cascade: Sound moves in a row
 
 static const u8 sText_ChargedWeb_EN[] = _("A charged web spread out\naround the opposing team!");
 static const u8 sText_ChargedWeb_DE[] = _("Ein Starkstromnetz umgibt\ndas gegnerische Team!");
@@ -19,6 +20,7 @@ void Tourmaline_MegaAbilitiesReset(void)
 {
     sMirageReady = 0;
     sEnlightened = 0;
+    memset(sCascade, 0, sizeof(sCascade));
     sWebLocked[B_SIDE_PLAYER] = FALSE;
     sWebLocked[B_SIDE_OPPONENT] = FALSE;
 }
@@ -85,4 +87,19 @@ bool32 Tourmaline_IsEnlightened(u32 battler)
 void Tourmaline_EnlightenClear(u32 battler)
 {
     sEnlightened &= ~(1u << battler);
+    sCascade[battler] = 0;
+}
+
+// Sound Cascade: counts the Sound moves used in a row (up to 3); any other move ends the chain
+void Tourmaline_CascadeAfterMove(u32 battler, u32 moveType)
+{
+    if (moveType != TYPE_SOUND || GetBattlerAbility(battler) != ABILITY_SOUND_CASCADE)
+        sCascade[battler] = 0;
+    else if (sCascade[battler] < 3)
+        sCascade[battler]++;
+}
+
+u32 Tourmaline_CascadeCount(u32 battler)
+{
+    return sCascade[battler];
 }

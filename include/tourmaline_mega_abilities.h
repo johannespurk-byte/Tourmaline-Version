@@ -14,4 +14,8 @@ void Tourmaline_EnlightenAfterMove(u32 battler, u32 move);
 bool32 Tourmaline_IsEnlightened(u32 battler);
 void Tourmaline_EnlightenClear(u32 battler);
 
+// Sound Cascade (the instrument dragons): every Sound move in a row is 20% stronger, up to 60%
+void Tourmaline_CascadeAfterMove(u32 battler, u32 moveType);
+u32 Tourmaline_CascadeCount(u32 battler);
+
 #endif // GUARD_TOURMALINE_MEGA_ABILITIES_H

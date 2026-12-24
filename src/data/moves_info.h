@@ -28810,6 +28810,114 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_FlameCharge,
     },
 
+    [MOVE_FATEBLOOM] =
+    {
+        .name = COMPOUND_STRING("Fatebloom"),
+        .description = COMPOUND_STRING(
+            "Grass and Psychic at once. May\n"
+            "lower the foe's Sp. Def."),
+        .effect = EFFECT_TWO_TYPED_MOVE,
+        .power = 90,
+        .type = TYPE_GRASS,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .argument = { .type = TYPE_PSYCHIC },
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .spDef = 1,
+            .chance = 20,
+        }),
+        .contestEffect = CONTEST_EFFECT_BETTER_WHEN_AUDIENCE_EXCITED,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_FleurCannon,
+    },
+
+    [MOVE_RAGNAROK_FANG] =
+    {
+        .name = COMPOUND_STRING("Ragnarok Fang"),
+        .description = COMPOUND_STRING(
+            "A bite of fire and ice at the\n"
+            "same time. May burn the foe."),
+        .effect = EFFECT_TWO_TYPED_MOVE,
+        .power = 95,
+        .type = TYPE_FIRE,
+        .accuracy = 95,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .argument = { .type = TYPE_ICE },
+        .makesContact = TRUE,
+        .bitingMove = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_BURN,
+            .chance = 10,
+        }),
+        .contestEffect = CONTEST_EFFECT_BETTER_WHEN_AUDIENCE_EXCITED,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_RagnarokFang,
+    },
+
+    [MOVE_ELIXIR_SURGE] =
+    {
+        .name = COMPOUND_STRING("Elixir Surge"),
+        .description = COMPOUND_STRING(
+            "Restores half the damage dealt.\n"
+            "The brew may also poison."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_WATER,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .healingMove = B_HEAL_BLOCKING >= GEN_6,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_ABSORB,
+            .argument.absorbPercentage = 50,
+        }, {
+            .moveEffect = MOVE_EFFECT_POISON,
+            .chance = 20,
+        }),
+        .contestEffect = CONTEST_EFFECT_BETTER_WHEN_AUDIENCE_EXCITED,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_BouncyBubble,
+    },
+
+    [MOVE_GRAND_FINALE] =
+    {
+        .name = COMPOUND_STRING("Grand Finale"),
+        .description = COMPOUND_STRING(
+            "Sound and Dragon at once. It\n"
+            "strikes both foes."),
+        .effect = EFFECT_TWO_TYPED_MOVE,
+        .power = 110,
+        .type = TYPE_SOUND,
+        .accuracy = 95,
+        .pp = 5,
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .argument = { .type = TYPE_DRAGON },
+        .soundMove = TRUE,
+        .ignoresSubstitute = B_UPDATED_MOVE_FLAGS >= GEN_6,
+        .contestEffect = CONTEST_EFFECT_BETTER_WHEN_AUDIENCE_EXCITED,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_ClangorousSoulblaze,
+    },
+
     [MOVE_BREAKNECK_BLITZ] =
     {
         .name = COMPOUND_STRING("Breakneck Blitz"),
