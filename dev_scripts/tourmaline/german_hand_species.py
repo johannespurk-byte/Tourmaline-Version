@@ -411,3 +411,20 @@ HAND_SPECIES.update({
     'KINGDRA_MEGA': 'Der gekrönte Herrscher der Tiefsee. Steigt es zur Oberfläche auf, sammeln sich die Wolken und verneigen sich mit Regen vor ihm.',
     'CRESCENDRAKE_MEGA': 'Aus seinem Rücken wachsen Orgelpfeifen, und sein Herz schlägt wie eine Trommel. Den Schlussakkord vergisst niemand mehr.',
 })
+
+# Tourmaline: texts from new_mons/new_data.py
+HAND_SPECIES.update({
+    'PLAGUIN': 'Sein Schnabel ist eine Maske aus Eis. Es zieht von Ort zu Ort, atmet Krankheiten ein und friert sie in kleinen Flaschen ein.',
+    'VALOREON': 'Vor jedem Kampf bindet es sein Stirnband neu. Es greift nie von hinten an und verneigt sich vor jedem, der es besiegt.',
+    'PHANTEON': 'Seine Beine vergehen zu Nebel, und im Schnee bleibt keine Spur. Die Irrlichter seiner Mähne führen verirrte Kinder heim.',
+    'DRACEON': 'In ihm ist das Blut eines alten Drachen erwacht. Ist es wütend, stellt sich seine goldene Halskrause auf und glüht.',
+    'CHITINEON': 'Tagsüber schläft es in Rosenblüten. Nachts schimmern seine Flügeldecken in allen Farben, und es tanzt durch den Wald.',
+    'FERREON': 'Jeden Abend poliert es seine Rüstung. Sein Schweif ist eine Klinge, doch es zieht sie nur, um andere zu beschützen.',
+    'LITHOREON': 'In seiner Mähne wachsen Turmaline. Es steht so lange still, dass Wanderer es für einen Felsen halten und sich daraufsetzen.',
+    'TERREON': 'Mit seinen großen Ohren hört es Wasser tief unter der Wüste. Alte Höhlenbilder zeigen, wie es ganze Völker führte.',
+    'TOXEON': 'Die grellen Ringe im Fell sind eine Warnung. Ein Tropfen von seinem Schweif heilt oder lähmt, und nur es selbst weiß, was.',
+    'SONEON': 'Seine Ohren sind Trichter, die jeden Laut schön klingen lassen. Treffen sich zwei, singen sie zweistimmig bis zum Morgen.',
+    'ZEPHYREON': 'Es ist so leicht, dass es über Wolken läuft. Wo es seinen Schweif schüttelt, weht den ganzen Tag ein warmer Wind.',
+    'PLAGUIN_MEGA': 'All die Krankheiten, die es je eingefroren hat, sind sein Umhang geworden. In seinem kalten Atem rostet sogar Stahl.',
+})
+HAND_SPECIES['EEVEE'] = 'Seine Gene sind instabil. Steine, Orte, Wetter und sogar Melodien verändern es. Kein anderes Pokémon kann sich in so viele Formen entwickeln.'

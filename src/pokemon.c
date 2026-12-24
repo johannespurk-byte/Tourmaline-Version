@@ -492,6 +492,7 @@ const struct NatureInfo gNaturesInfo[NUM_NATURES] =
 #include "data/pokemon/wild_encounter_ow_behavior.h"
 #include "data/object_events/object_event_pic_tables_followers.h"
 #include "data/pokemon/tourmaline_starters_data.h"
+#include "data/pokemon/tourmaline_new_mons_data.h"
 
 #include "data/pokemon/species_info.h"
 
@@ -4559,7 +4560,8 @@ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode m
             switch (evolutions[i].method)
             {
             case EVO_SPIN:
-                if (gSpecialVar_0x8000 == evolutions[i].param)
+                if (gSpecialVar_0x8000 == evolutions[i].param
+                 || (evolutions[i].param == SPIN_ANY && gSpecialVar_0x8000 != SPIN_NONE)) // Tourmaline
                     conditionsMet = TRUE;
                 break;
             }

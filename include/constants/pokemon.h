@@ -379,6 +379,7 @@ enum EvoSpinDirections {
     SPIN_CCW_SHORT,             // Player spins counter-clockwise
     SPIN_CCW_LONG,              // Player spins counter-clockwise
     SPIN_EITHER,                // Player spins either clockwise or counter-clockwise
+    SPIN_ANY,                   // Tourmaline: any spin, no matter how long
 };
 
 enum ShinyMode {

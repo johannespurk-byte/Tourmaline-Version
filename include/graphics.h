@@ -717,6 +717,7 @@ extern const u16 gItemIconPalette_Groudonite[];
 extern const u16 gItemIconPalette_Kyogrite[];
 extern const u16 gItemIconPalette_Regigigasite[];
 extern const u16 gItemIconPalette_JadeOrb[];
+extern const u16 gItemIconPalette_Plaguinite[];
 extern const u16 gItemIconPalette_Haxorite[];
 extern const u16 gItemIconPalette_Dragapultite[];
 extern const u16 gItemIconPalette_Hydreigonite[];

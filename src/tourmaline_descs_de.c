@@ -5091,6 +5091,10 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Crescendrak\n"
         "die Mega-Entwicklung vollziehen."),
+    [ITEM_PLAGUINITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Pestuin\n"
+        "die Mega-Entwicklung vollziehen."),
     [ITEM_NORMAL_GEM] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein Item zum Tragen. Dieses\n"
         "Juwel verstärkt einmalig eine\n"
@@ -7305,6 +7309,8 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
         "{FONT_NARROWER}Feuer kann einfrieren, Eis verbrennen. Halber Feuer- und Eisschaden."),
     [ABILITY_VENOM_GILLS] = COMPOUND_STRING(
         "{FONT_NARROWER}Kontakt kann schwer vergiften. Wasser-Attacken können vergiften."),
+    [ABILITY_FROST_PLAGUE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Gift- und Eis-Attacken sind gegen Stahl sehr effektiv."),
     [ABILITY_SOUND_CASCADE] = COMPOUND_STRING(
         "{FONT_NARROWER}Schall-Attacken in Folge werden jedes Mal um 20 % stärker."),
     [ABILITY_CHARGED_WEB] = COMPOUND_STRING(
@@ -13318,6 +13324,70 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Orgelpfeifen, und sein Herz schlägt\n"
         "wie eine Trommel. Den Schlussakkord\n"
         "vergisst niemand mehr."),
+    [SPECIES_PLAGUIN] = COMPOUND_STRING(
+        "Sein Schnabel ist eine Maske aus Eis.\n"
+        "Es zieht von Ort zu Ort, atmet\n"
+        "Krankheiten ein und friert sie in\n"
+        "kleinen Flaschen ein."),
+    [SPECIES_VALOREON] = COMPOUND_STRING(
+        "Vor jedem Kampf bindet es sein\n"
+        "Stirnband neu. Es greift nie von\n"
+        "hinten an und verneigt sich vor jedem,\n"
+        "der es besiegt."),
+    [SPECIES_PHANTEON] = COMPOUND_STRING(
+        "Seine Beine vergehen zu Nebel, und im\n"
+        "Schnee bleibt keine Spur. Die\n"
+        "Irrlichter seiner Mähne führen\n"
+        "verirrte Kinder heim."),
+    [SPECIES_DRACEON] = COMPOUND_STRING(
+        "In ihm ist das Blut eines alten\n"
+        "Drachen erwacht. Ist es wütend, stellt\n"
+        "sich seine goldene Halskrause auf und\n"
+        "glüht."),
+    [SPECIES_CHITINEON] = COMPOUND_STRING(
+        "Tagsüber schläft es in Rosenblüten.\n"
+        "Nachts schimmern seine Flügeldecken in\n"
+        "allen Farben, und es tanzt durch den\n"
+        "Wald."),
+    [SPECIES_FERREON] = COMPOUND_STRING(
+        "Jeden Abend poliert es seine Rüstung.\n"
+        "Sein Schweif ist eine Klinge, doch es\n"
+        "zieht sie nur, um andere zu\n"
+        "beschützen."),
+    [SPECIES_LITHOREON] = COMPOUND_STRING(
+        "In seiner Mähne wachsen Turmaline. Es\n"
+        "steht so lange still, dass Wanderer es\n"
+        "für einen Felsen halten und sich\n"
+        "daraufsetzen."),
+    [SPECIES_TERREON] = COMPOUND_STRING(
+        "Mit seinen großen Ohren hört es Wasser\n"
+        "tief unter der Wüste. Alte\n"
+        "Höhlenbilder zeigen, wie es ganze\n"
+        "Völker führte."),
+    [SPECIES_TOXEON] = COMPOUND_STRING(
+        "Die grellen Ringe im Fell sind eine\n"
+        "Warnung. Ein Tropfen von seinem\n"
+        "Schweif heilt oder lähmt, und nur es\n"
+        "selbst weiß, was."),
+    [SPECIES_SONEON] = COMPOUND_STRING(
+        "Seine Ohren sind Trichter, die jeden\n"
+        "Laut schön klingen lassen. Treffen\n"
+        "sich zwei, singen sie zweistimmig bis\n"
+        "zum Morgen."),
+    [SPECIES_ZEPHYREON] = COMPOUND_STRING(
+        "Es ist so leicht, dass es über Wolken\n"
+        "läuft. Wo es seinen Schweif schüttelt,\n"
+        "weht den ganzen Tag ein warmer Wind."),
+    [SPECIES_PLAGUIN_MEGA] = COMPOUND_STRING(
+        "All die Krankheiten, die es je\n"
+        "eingefroren hat, sind sein Umhang\n"
+        "geworden. In seinem kalten Atem rostet\n"
+        "sogar Stahl."),
+    [SPECIES_EEVEE] = COMPOUND_STRING(
+        "Seine Gene sind instabil. Steine, Orte,\n"
+        "Wetter und sogar Melodien verändern es.\n"
+        "Kein anderes Pokémon kann sich in so\n"
+        "viele Formen entwickeln."),
     [SPECIES_ZARUDE] = COMPOUND_STRING(
         "Reißen die an seinem Körper wachsenden\n"
         "Ranken ab, werden sie zu Nährstoffen für\n"

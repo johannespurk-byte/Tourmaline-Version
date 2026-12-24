@@ -582,6 +582,7 @@ enum __attribute__((packed)) Ability
     ABILITY_FROSTFIRE,
     ABILITY_VENOM_GILLS,
     ABILITY_SOUND_CASCADE, // Tourmaline: the instrument dragons
+    ABILITY_FROST_PLAGUE,  // Tourmaline: Mega Plaguin
     ABILITIES_COUNT_GEN9,
     ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
 };

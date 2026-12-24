@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Tourmaline: the cries of Plaguin and the new evolutions of Eevee, synthesised from scratch
+with the voices of eternia_mons/make_cries.py. From the repository root."""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'eternia_mons'))
+from make_cries import *
+
+
+def plaguin():
+    b = B(1.0)                                              # a muffled honk behind a mask, breath, clinking glass
+    noise(b, 0, .22, .3, .3, att=.08, rel=.1)
+    throat(b, .14, .26, [(0, 300), (.4, 390), (1, 290)], [(0, 420), (1, 380)], [(0, 900), (1, 820)], growl=.35, bright=.75, rel=.08)
+    throat(b, .44, .42, [(0, 330), (.3, 450), (1, 250)], [(0, 460), (1, 380)], [(0, 980), (1, 800)], growl=.45, bright=.75, vib=(11, .02), rel=.18)
+    chime(b, .3, .3, 3300, .12); chime(b, .62, .35, 2794, .12)
+    finish('plaguin', b, .24, .09)
+
+
+def plaguin_mega():
+    b = B(1.7)                                              # a storm of frost, a deep double call, shattering ice
+    noise(b, 0, 1.2, .22, .2, att=.35, rel=.6)
+    throat(b, .1, .5, [(0, 130), (.4, 185), (1, 140)], [(0, 400), (1, 420)], [(0, 850), (1, 900)], vol=.9, growl=.6, breath=.4, rel=.15)
+    throat(b, .55, .85, [(0, 170), (.3, 265), (1, 115)], [(0, 480), (.4, 620), (1, 380)], [(0, 1000), (.4, 1250), (1, 800)], vol=1.0, growl=.6, breath=.3, vib=(7, .025), rel=.35)
+    throat(b, .6, .7, [(0, 340), (.3, 530), (1, 260)], [(0, 700), (1, 600)], [(0, 1400), (1, 1200)], vol=.3, rel=.3)
+    for i, hz in enumerate((3520, 2960, 2489, 3951)):
+        chime(b, .7 + .11 * i, .4, hz, .13)
+    finish('plaguin_mega', b, .3, .13, drive=1.2)
+
+
+def valoreon():
+    b = B(.85)                                              # two sharp battle shouts and a proud bark
+    for st, hz in ((0, 560), (.16, 640)):
+        throat(b, st, .12, [(0, hz), (.3, hz * 1.4), (1, hz)], [(0, 800), (1, 700)], [(0, 1700), (1, 1500)], growl=.3, att=.005, rel=.04)
+        noise(b, st, .05, .3, .2, att=.002, rel=.04)
+    throat(b, .34, .42, [(0, 520), (.25, 860), (1, 560)], [(0, 700), (.3, 1050), (1, 700)], [(0, 1600), (1, 1900)], growl=.35, rel=.16)
+    finish('valoreon', b, .14, .08, drive=1.2)
+
+
+def phanteon():
+    b = B(1.15)                                             # a call that swells backwards and drifts away
+    c = B(1.15)
+    throat(c, .1, .6, [(0, 980), (.5, 700), (1, 620)], [(0, 700), (1, 500)], [(0, 1800), (1, 1300)], vib=(5, .03), breath=.35, rel=.45, att=.01)
+    n = int(.72 * RATE)
+    b[:n] = c[:n][::-1]
+    throat(b, .62, .45, [(0, 640), (.4, 930), (1, 700)], [(0, 480), (1, 420)], [(0, 1300), (1, 1000)], vol=.45, vib=(7, .04), breath=.3, rel=.3)
+    chime(b, .6, .5, 1865, .09)
+    finish('phanteon', b, .42, .12)
+
+
+def draceon():
+    b = B(1.0)                                              # a young dragon: growl, then a rasping roar
+    throat(b, 0, .22, [(0, 210), (1, 270)], [(0, 480), (1, 620)], [(0, 1200), (1, 1400)], growl=.7, breath=.3)
+    throat(b, .18, .7, [(0, 320), (.25, 610), (.6, 560), (1, 300)], [(0, 520), (.3, 900), (1, 520)], [(0, 1300), (.3, 1800), (1, 1200)], growl=.55, vib=(15, .02), rel=.28)
+    brass(b, .3, .5, 220, .18, .06, .25)
+    finish('draceon', b, .2, .1, drive=1.3)
+
+
+def chitineon():
+    b = B(.85)                                              # clicking, whirring wings, a bright chirrup
+    for i in range(5):
+        noise(b, .045 * i, .02, .5, .05, att=.001, rel=.015, seed=i)
+        chime(b, .045 * i, .04, 2300 + 200 * i, .25)
+    throat(b, .26, .24, [(0, 1050), (1, 1380)], [(0, 1100), (1, 1300)], [(0, 2500), (1, 2700)], growl=.6, vib=(38, .09), rel=.06)
+    throat(b, .5, .3, [(0, 1250), (.3, 1650), (1, 1100)], [(0, 1200), (1, 1100)], [(0, 2600), (1, 2300)], growl=.45, vib=(42, .07), rel=.12)
+    finish('chitineon', b, .12, .06)
+
+
+def ferreon():
+    b = B(1.05)                                             # a drawn sword and a noble bark in a helmet
+    noise(b, 0, .28, .2, .02, att=.12, rel=.1)
+    chime(b, .12, .8, 1244, .3, ((1, 1), (2.32, .6), (3.9, .4), (4.7, .2)))
+    throat(b, .28, .16, [(0, 430), (.4, 560), (1, 440)], [(0, 640), (1, 560)], [(0, 1450), (1, 1300)], att=.008, rel=.05)
+    throat(b, .48, .42, [(0, 450), (.3, 690), (1, 470)], [(0, 640), (.3, 820), (1, 600)], [(0, 1500), (1, 1350)], growl=.2, rel=.18)
+    chime(b, .48, .5, 933, .16, ((1, 1), (2.32, .6), (3.9, .3)))
+    finish('ferreon', b, .3, .05)
+
+
+def lithoreon():
+    b = B(1.0)                                              # grinding stone, a deep hum, crystal notes
+    noise(b, 0, .4, .4, .82, att=.03, rel=.2, crackle=.02)
+    throat(b, .08, .3, [(0, 190), (1, 240)], [(0, 420), (1, 480)], [(0, 950), (1, 1050)], growl=.5, bright=.8)
+    throat(b, .36, .5, [(0, 270), (.3, 380), (1, 240)], [(0, 480), (.3, 640), (1, 440)], [(0, 1100), (1, 1000)], growl=.3, bright=.85, rel=.2)
+    for i, hz in enumerate((1568, 1976, 2349)):
+        chime(b, .4 + .1 * i, .5, hz, .17)
+    finish('lithoreon', b, .2, .11)
+
+
+def terreon():
+    b = B(.9)                                               # a fennec: quick chatter, then a long soft call; sand hisses
+    for i in range(3):
+        throat(b, .09 * i, .08, [(0, 880 + 60 * i), (1, 720)], [(0, 900), (1, 760)], [(0, 1900), (1, 1700)], att=.006, rel=.03, seed=i)
+    throat(b, .3, .46, [(0, 700), (.35, 980), (1, 610)], [(0, 700), (.4, 950), (1, 640)], [(0, 1700), (1, 1450)], vib=(19, .03), rel=.2)
+    noise(b, .2, .65, .1, .1, att=.25, rel=.3)
+    finish('terreon', b, .16, .1)
+
+
+def toxeon():
+    b = B(.95)                                              # a croak like a tree frog, bubbles, a sly hiss
+    for i in range(2):
+        throat(b, .17 * i, .14, [(0, 480), (.5, 760), (1, 640)], [(0, 520), (1, 820)], [(0, 1500), (1, 1900)], growl=.7, att=.006, rel=.04, seed=i)
+    throat(b, .38, .4, [(0, 560), (.35, 820), (1, 430)], [(0, 560), (.4, 860), (1, 500)], [(0, 1600), (1, 1300)], growl=.5, vib=(24, .05), rel=.15)
+    for i in range(4):
+        bubble(b, .3 + .12 * i, 380 + 70 * (i % 2), .28)
+    noise(b, .62, .3, .16, .05, att=.05, rel=.2)
+    finish('toxeon', b, .2, .08)
+
+
+def soneon():
+    b = B(1.1)                                              # three sung notes in thirds, a harp under them
+    for i, (st, d, hz) in enumerate(((0, .2, 659), (.18, .2, 784), (.36, .55, 988))):
+        for k, v in ((1, .6), (1.26, .35)):
+            throat(b, st, d, [(0, hz * k), (1, hz * k)], [(0, 750), (1, 850)], [(0, 1700), (1, 1900)], vol=v, vib=(6, .012), att=.03, rel=.1 if i < 2 else .3)
+    for i, hz in enumerate((330, 494, 659, 988, 1319)):
+        chime(b, .07 * i, .6, hz, .14, ((1, 1), (2, .4), (3, .2)))
+    finish('soneon', b, .28, .13)
+
+
+def zephyreon():
+    b = B(.95)                                              # wind, then a whistle that climbs like a lark
+    noise(b, 0, .85, .2, .3, att=.3, rel=.45)
+    throat(b, .1, .16, [(0, 900), (1, 1200)], [(0, 1000), (1, 1200)], [(0, 2300), (1, 2400)], breath=.3, rel=.05)
+    throat(b, .28, .5, [(0, 1050), (.3, 1560), (.6, 1400), (1, 1750)], [(0, 1100), (1, 1500)], [(0, 2400), (1, 2700)], vib=(13, .035), breath=.25, rel=.22)
+    finish('zephyreon', b, .25, .1)
+
+
+if __name__ == '__main__':
+    todo = [plaguin, plaguin_mega, valoreon, phanteon, draceon, chitineon, ferreon, lithoreon, terreon, toxeon, soneon, zephyreon]
+    for f in todo:
+        if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]:
+            f()
+    print('cries:', len(todo))

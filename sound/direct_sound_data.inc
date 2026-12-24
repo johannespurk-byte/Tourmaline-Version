@@ -9559,3 +9559,75 @@ Cry_CrescendrakeMega::
 	.if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/crescendrake_mega.bin"
 	.endif
+
+	.align 2
+Cry_Plaguin::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/plaguin.bin"
+	.endif
+
+	.align 2
+Cry_Valoreon::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/valoreon.bin"
+	.endif
+
+	.align 2
+Cry_Phanteon::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/phanteon.bin"
+	.endif
+
+	.align 2
+Cry_Draceon::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/draceon.bin"
+	.endif
+
+	.align 2
+Cry_Chitineon::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/chitineon.bin"
+	.endif
+
+	.align 2
+Cry_Ferreon::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/ferreon.bin"
+	.endif
+
+	.align 2
+Cry_Lithoreon::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/lithoreon.bin"
+	.endif
+
+	.align 2
+Cry_Terreon::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/terreon.bin"
+	.endif
+
+	.align 2
+Cry_Toxeon::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/toxeon.bin"
+	.endif
+
+	.align 2
+Cry_Soneon::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/soneon.bin"
+	.endif
+
+	.align 2
+Cry_Zephyreon::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/zephyreon.bin"
+	.endif
+
+	.align 2
+Cry_PlaguinMega::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/plaguin_mega.bin"
+	.endif

@@ -159,6 +159,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
     #include "species_info/gen_8_families.h"
     #include "species_info/gen_9_families.h"
     #include "species_info/tourmaline_starters.h"
+    #include "species_info/tourmaline_new_mons.h"
 
     [SPECIES_EGG] =
     {

@@ -53,7 +53,7 @@
 extern const u8 Common_EventScript_Raid[];
 extern const u8 Common_EventScript_Totem[];
 
-enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_FUZZ, AP_OPTIONS, AP_DONE, AP_PROF, AP_MONKEY, AP_ANIMS, AP_PLACES };
+enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_FUZZ, AP_OPTIONS, AP_DONE, AP_PROF, AP_MONKEY, AP_ANIMS, AP_PLACES, AP_SHOW };
 
 #if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11 || TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 13 || TOURMALINE_AUTOPILOT == 16
 // the player's save, written into flash before it is loaded (autopilot.sav in the repo root)
@@ -301,6 +301,124 @@ static void LogBattleState(void)
     ApLog("state", 9, v);
 }
 
+#if TOURMALINE_AUTOPILOT == 22
+// Shows every species from AP_FROM to AP_TO: as a follower, in battle from the back and (the next
+// one) from the front. Then the evolution pages of AP_DEX (a National Dex number) in the Pokedex.
+#include "pokedex.h"
+#include "event_object_movement.h"
+#ifndef AP_FROM
+#define AP_FROM SPECIES_PLAGUIN
+#define AP_TO   SPECIES_ZEPHYREON
+#endif
+#ifndef AP_DEX
+#define AP_DEX  NATIONAL_DEX_EEVEE
+#endif
+static void ApKey(u16 key)
+{
+    gMain.newKeys |= key;
+    gMain.newAndRepeatedKeys |= key;
+}
+
+static void ApShowFrame(void)
+{
+    static EWRAM_DATA u32 sNow = 0;
+    static EWRAM_DATA u32 sPhase = 0;
+    u32 v[2];
+
+    if (sTimer == 0)
+        sNow = AP_FROM;
+    sTimer++;
+    switch (sPhase)
+    {
+    case 0: // the follower
+        if (sTimer < 30)
+            break;
+        ZeroPlayerPartyMons();
+        ScriptGiveMon(sNow, 50, ITEM_NONE);
+        UpdateFollowingPokemon();
+        sPhase = 1;
+        sMark = sFrame;
+        break;
+    case 1:
+        if (sFrame - sMark < 60)
+            gMain.heldKeys |= (sFrame - sMark < 30) ? DPAD_RIGHT : DPAD_LEFT;
+        if (sFrame - sMark == 90)
+        {
+            ApDumpScreen(sNow);
+            CreateScriptedWildMon(sNow + 1 > AP_TO ? AP_FROM : sNow + 1, 5, ITEM_NONE);
+            BattleSetup_StartScriptedWildBattle();
+            sPhase = 2;
+        }
+        break;
+    case 2: // the battle
+        if (gMain.inBattle && gMain.callback2 == BattleMainCB2 && Tourmaline_IsChoosingAction())
+        {
+            v[0] = sNow;
+            ApLog("shown", 1, v);
+            ApDumpScreen(sNow);
+            gBattleMons[1].hp = 1;
+            gBattleMons[0].moves[0] = MOVE_SURF; // hits every type
+            gBattleMons[0].pp[0] = 15;
+            sPhase = 3;
+        }
+        else if (sFrame % 8 == 0)
+        {
+            ApKey(A_BUTTON);
+        }
+        break;
+    case 3:
+        if (sFrame % 9 == 0)
+            ApKey(A_BUTTON);
+        if (!gMain.inBattle && gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked())
+        {
+            sPhase = 0;
+            sTimer = 1;
+            if (++sNow > AP_TO)
+            {
+                EnableNationalPokedex();
+                GetSetPokedexFlag(AP_DEX, FLAG_SET_SEEN);
+                GetSetPokedexFlag(AP_DEX, FLAG_SET_CAUGHT);
+                sPhase = 4;
+                sMark = sFrame;
+                SetMainCallback2(CB2_OpenPokedex);
+            }
+        }
+        break;
+    case 4:
+        {
+            u32 t = sFrame - sMark, right = 0, down = 0; // the list starts at the first Pokemon that was seen
+            if (t >= 200 && t % 40 == 0)
+            {
+                u32 n = (t - 200) / 40;
+                if (n == 0)
+                    ApDumpScreen(1);
+                if (n < right)
+                    ApKey(DPAD_RIGHT);
+                else if (n < right + down)
+                    ApKey(DPAD_DOWN);
+                else if (n == right + down)
+                    ApKey(A_BUTTON);
+                else if (n >= right + down + 6)
+                {
+                    static const u16 keys[] = { 0, DPAD_RIGHT, 0, DPAD_RIGHT, 0, SELECT_BUTTON, 0, SELECT_BUTTON, 0, DPAD_LEFT, 0, DPAD_RIGHT, 0 };
+                    u32 m = n - right - down - 6;
+                    if (m % 3 == 0 && m / 3 < ARRAY_COUNT(keys))
+                    {
+                        if (keys[m / 3] != 0)
+                            ApKey(keys[m / 3]);
+                        else
+                            ApDumpScreen(m);
+                    }
+                    if (m / 3 >= ARRAY_COUNT(keys))
+                        ApExit(0);
+                }
+            }
+        }
+        break;
+    }
+}
+#endif
+
 #if TOURMALINE_AUTOPILOT == 21
 // Goes to every place of a raid or totem on the maps, takes pictures and touches it.
 // AP_PLAY = n: only place n, fights the battle (with a very strong lead) and looks again.
@@ -506,6 +624,9 @@ void Autopilot_Frame(void)
                 BattleSetup_StartScriptedWildBattle();
             }
             sState = AP_RAID;
+#elif TOURMALINE_AUTOPILOT == 22
+            sState = AP_SHOW;
+            sTimer = 0;
 #elif TOURMALINE_AUTOPILOT == 21
             sState = AP_PLACES;
             sTimer = 0;
@@ -1113,6 +1234,11 @@ void Autopilot_Frame(void)
         }
         break;
 #endif
+#if TOURMALINE_AUTOPILOT == 22
+    case AP_SHOW:
+        ApShowFrame();
+        break;
+#endif
 #if TOURMALINE_AUTOPILOT == 21
     case AP_PLACES:
         ApPlacesFrame();
@@ -1142,7 +1268,7 @@ void Autopilot_Frame(void)
         }
         break;
     }
-    if (sFrame > 60 * 60 * (TOURMALINE_AUTOPILOT == 11 ? 200 : TOURMALINE_AUTOPILOT >= 17 && TOURMALINE_AUTOPILOT <= 21 ? 900 : 8))
+    if (sFrame > 60 * 60 * (TOURMALINE_AUTOPILOT == 11 ? 200 : TOURMALINE_AUTOPILOT >= 17 && TOURMALINE_AUTOPILOT <= 22 ? 900 : 8))
     {
         LogBattleState();
         ApExit(99);
@@ -1187,7 +1313,7 @@ void Autopilot_NewGame(void)
         SetMonData(&gPlayerParty[0], MON_DATA_PP1, &val);
     }
 #endif
-#if TOURMALINE_AUTOPILOT >= 17 && TOURMALINE_AUTOPILOT <= 20
+#if (TOURMALINE_AUTOPILOT >= 17 && TOURMALINE_AUTOPILOT <= 20) || TOURMALINE_AUTOPILOT == 22
     ScriptGiveMon(SPECIES_SWAMPERT, 36, ITEM_SWAMPERTITE);
     ScriptGiveMon(SPECIES_SWELLOW, 34, ITEM_NONE);
     ScriptGiveMon(SPECIES_MIGHTYENA, 34, ITEM_NONE);

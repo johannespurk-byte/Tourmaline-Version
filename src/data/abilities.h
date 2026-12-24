@@ -2226,6 +2226,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 7,
     },
 
+    [ABILITY_FROST_PLAGUE] =
+    {
+        .name = _("Frost Plague"),
+        .description = COMPOUND_STRING("Poison and Ice moves are strong against Steel."),
+        .aiRating = 8,
+    },
+
     [ABILITY_CHARGED_WEB] =
     {
         .name = _("Charged Web"),

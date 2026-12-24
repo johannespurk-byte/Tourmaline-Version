@@ -270,6 +270,7 @@ const u16 gItemIconPalette_Dragapultite[] = INCGFX_U16("graphics/items/icon_pale
 const u16 gItemIconPalette_Hydreigonite[] = INCGFX_U16("graphics/items/icon_palettes/hydreigonite.pal", ".gbapal");
 const u16 gItemIconPalette_Kingdranite[] = INCGFX_U16("graphics/items/icon_palettes/kingdranite.pal", ".gbapal");
 const u16 gItemIconPalette_Crescendrakite[] = INCGFX_U16("graphics/items/icon_palettes/crescendrakite.pal", ".gbapal");
+const u16 gItemIconPalette_Plaguinite[] = INCGFX_U16("graphics/items/icon_palettes/plaguinite.pal", ".gbapal");
 const u16 gItemIconPalette_JadeOrb[] = INCGFX_U16("graphics/items/icon_palettes/jade_orb.pal", ".gbapal");
 const u16 gItemIconPalette_Xerneasite[] = INCGFX_U16("graphics/items/icon_palettes/xerneasite.pal", ".gbapal");
 const u16 gItemIconPalette_Urshifite[] = INCGFX_U16("graphics/items/icon_palettes/urshifite.pal", ".gbapal");

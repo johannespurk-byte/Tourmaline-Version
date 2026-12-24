@@ -2637,6 +2637,18 @@ gCryTable::
 	cry Cry_HydreigonMega
 	cry Cry_KingdraMega
 	cry Cry_CrescendrakeMega
+	cry Cry_Plaguin
+	cry Cry_Valoreon
+	cry Cry_Phanteon
+	cry Cry_Draceon
+	cry Cry_Chitineon
+	cry Cry_Ferreon
+	cry Cry_Lithoreon
+	cry Cry_Terreon
+	cry Cry_Toxeon
+	cry Cry_Soneon
+	cry Cry_Zephyreon
+	cry Cry_PlaguinMega
 .endif @ P_CRIES_ENABLED
 
 	.align 2
@@ -5278,4 +5290,16 @@ gCryTable_Reverse::
 	cry_reverse Cry_HydreigonMega
 	cry_reverse Cry_KingdraMega
 	cry_reverse Cry_CrescendrakeMega
+	cry_reverse Cry_Plaguin
+	cry_reverse Cry_Valoreon
+	cry_reverse Cry_Phanteon
+	cry_reverse Cry_Draceon
+	cry_reverse Cry_Chitineon
+	cry_reverse Cry_Ferreon
+	cry_reverse Cry_Lithoreon
+	cry_reverse Cry_Terreon
+	cry_reverse Cry_Toxeon
+	cry_reverse Cry_Soneon
+	cry_reverse Cry_Zephyreon
+	cry_reverse Cry_PlaguinMega
 .endif @ P_CRIES_ENABLED

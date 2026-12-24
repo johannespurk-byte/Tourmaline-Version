@@ -8527,6 +8527,14 @@ static inline void MulByTypeEffectiveness(struct DamageContext *ctx, uq4_12_t *m
         mod = UQ_4_12(1.0);
     if (GetMoveEffect(ctx->move) == EFFECT_SUPER_EFFECTIVE_ON_ARG && defType == GetMoveArgType(ctx->move) && !ctx->isAnticipation)
         mod = UQ_4_12(2.0);
+    // Tourmaline: Frost Plague (Mega Plaguin)
+    if (defType == TYPE_STEEL && (ctx->moveType == TYPE_POISON || ctx->moveType == TYPE_ICE)
+     && ctx->abilities[ctx->battlerAtk] == ABILITY_FROST_PLAGUE && !ctx->isAnticipation)
+    {
+        mod = UQ_4_12(2.0);
+        if (ctx->updateFlags)
+            RecordAbilityBattle(ctx->battlerAtk, ABILITY_FROST_PLAGUE);
+    }
     if (ctx->moveType == TYPE_GROUND && defType == TYPE_FLYING && IsBattlerGrounded(ctx->battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef]) && mod == UQ_4_12(0.0))
         mod = UQ_4_12(1.0);
     if (ctx->moveType == TYPE_STELLAR && GetActiveGimmick(ctx->battlerDef) == GIMMICK_TERA)

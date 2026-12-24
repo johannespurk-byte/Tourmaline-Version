@@ -244,4 +244,31 @@ static const struct SecretCode sSecretCodes[] =
         .message = COMPOUND_STRING("Raid energy surges across Hoenn!\nEvery raid can be found now!"),
         .messageDE = COMPOUND_STRING("Raid-Energie strömt durch Hoenn!\nAlle Raids sind jetzt zu finden!"),
     },
+    // 17
+    {
+        .code = COMPOUND_STRING("PESTUIN"),
+        .rewards =
+        {
+            GIFT_MON(SPECIES_PLAGUIN, 20),
+            GIFT_ITEM(ITEM_PLAGUINITE, 1),
+        },
+        .message = COMPOUND_STRING("The plague doctor will see\nyou now."),
+        .messageDE = COMPOUND_STRING("Der Pest-Doktor hat jetzt\nZeit für dich."),
+    },
+    // 18
+    {
+        .code = COMPOUND_STRING("EVOLI"),
+        .rewards =
+        {
+            GIFT_MON(SPECIES_EEVEE, 10),
+            GIFT_ITEM(ITEM_DUSK_STONE, 1),
+            GIFT_ITEM(ITEM_DRAGON_SCALE, 1),
+            GIFT_ITEM(ITEM_METAL_COAT, 1),
+            GIFT_ITEM(ITEM_HARD_STONE, 1),
+            GIFT_ITEM(ITEM_BLACK_SLUDGE, 1),
+            GIFT_ITEM(ITEM_SHARP_BEAK, 1),
+        },
+        .message = COMPOUND_STRING("Eevee can become ten more\nPokémon now!"),
+        .messageDE = COMPOUND_STRING("Evoli kann jetzt zu zehn weiteren\nPokémon werden!"),
+    },
 };

@@ -308,3 +308,21 @@ HAND_NAMES.update({
     'MOVE_GRAND_FINALE': 'Großes Finale',
     'ABILITY_SOUND_CASCADE': 'Klangkaskade',
 })
+
+# Tourmaline: names from new_mons/new_data.py
+HAND_NAMES.update({
+    'SPECIES_PLAGUIN': 'Pestuin',
+    'SPECIES_VALOREON': 'Bravura',
+    'SPECIES_PHANTEON': 'Spektrala',
+    'SPECIES_DRACEON': 'Drakonira',
+    'SPECIES_CHITINEON': 'Chitina',
+    'SPECIES_FERREON': 'Ferrura',
+    'SPECIES_LITHOREON': 'Lithura',
+    'SPECIES_TERREON': 'Terrana',
+    'SPECIES_TOXEON': 'Toxiana',
+    'SPECIES_SONEON': 'Melodira',
+    'SPECIES_ZEPHYREON': 'Zephira',
+    'SPECIES_PLAGUIN_MEGA': 'Pestuin',
+    'ITEM_PLAGUINITE': 'Pestuinnit',
+})
+HAND_NAMES['ABILITY_FROST_PLAGUE'] = 'Kältepest'
