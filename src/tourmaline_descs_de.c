@@ -5071,6 +5071,26 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Toxolotl\n"
         "die Mega-Entwicklung vollziehen."),
+    [ITEM_HAXORITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Maxax\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_DRAGAPULTITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Katapuldra\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_HYDREIGONITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Trikephalo\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_KINGDRANITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Seedraking\n"
+        "die Mega-Entwicklung vollziehen."),
+    [ITEM_CRESCENDRAKITE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Crescendrak\n"
+        "die Mega-Entwicklung vollziehen."),
     [ITEM_NORMAL_GEM] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein Item zum Tragen. Dieses\n"
         "Juwel verstärkt einmalig eine\n"
@@ -13273,6 +13293,31 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Ein lebendes Orchester. Sein Lied\n"
         "beginnt als Flüstern und endet als\n"
         "Sturm, der Felsen spaltet."),
+    [SPECIES_HAXORUS_MEGA] = COMPOUND_STRING(
+        "Seine Schuppen sind zu Stahl geworden,\n"
+        "und aus Rücken und Armen wachsen\n"
+        "Axtklingen. Beim Schwung glühen sie\n"
+        "rot auf."),
+    [SPECIES_DRAGAPULT_MEGA] = COMPOUND_STRING(
+        "Geisterfeuer treibt es lautlos durch\n"
+        "die Nacht. Seine Grolldra fliegen in\n"
+        "Schwärmen aus und schlagen immer\n"
+        "wieder zu."),
+    [SPECIES_HYDREIGON_MEGA] = COMPOUND_STRING(
+        "In seiner Brust schlägt ein Kern aus\n"
+        "brennender Wut. Die drei Köpfe\n"
+        "streiten nicht mehr. Sie wollen nur\n"
+        "noch alles verbrennen."),
+    [SPECIES_KINGDRA_MEGA] = COMPOUND_STRING(
+        "Der gekrönte Herrscher der Tiefsee.\n"
+        "Steigt es zur Oberfläche auf, sammeln\n"
+        "sich die Wolken und verneigen sich mit\n"
+        "Regen vor ihm."),
+    [SPECIES_CRESCENDRAKE_MEGA] = COMPOUND_STRING(
+        "Aus seinem Rücken wachsen\n"
+        "Orgelpfeifen, und sein Herz schlägt\n"
+        "wie eine Trommel. Den Schlussakkord\n"
+        "vergisst niemand mehr."),
     [SPECIES_ZARUDE] = COMPOUND_STRING(
         "Reißen die an seinem Körper wachsenden\n"
         "Ranken ab, werden sie zu Nährstoffen für\n"

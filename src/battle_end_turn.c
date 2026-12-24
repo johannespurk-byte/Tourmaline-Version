@@ -1640,10 +1640,10 @@ static bool32 HandleEndTurnDynamax(struct BattleCalcValues *cv, enum BattlerId b
     return effect;
 }
 
-// Tourmaline: the totem may call a partner (and gets angry when one fainted)
+// Tourmaline: turning points of the totem, the pulse of its aura, its rage and its calls
 static bool32 HandleEndTurnTourmalineTotem(struct BattleCalcValues *cv, enum BattlerId battler)
 {
-    if (Tourmaline_TotemTryCall())
+    if (Tourmaline_TotemEndTurn())
         return TRUE; // runs again after the script
     gBattleStruct->eventState.endTurn++;
     return FALSE;

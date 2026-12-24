@@ -703,6 +703,14 @@ gSongTable::
 	song ph_nurse_blend, MUSIC_PLAYER_SE2, 2
 	song ph_nurse_held, MUSIC_PLAYER_SE2, 2
 	song ph_nurse_solo, MUSIC_PLAYER_SE2, 2
+	song se_tm_phoenix, MUSIC_PLAYER_SE1, 1
+	song se_tm_totem_drum, MUSIC_PLAYER_SE1, 1
+	song se_tm_totem_awaken, MUSIC_PLAYER_SE1, 1
+	song se_tm_totem_call, MUSIC_PLAYER_SE1, 1
+	song se_tm_totem_shield, MUSIC_PLAYER_SE1, 1
+	song se_tm_totem_shatter, MUSIC_PLAYER_SE1, 1
+	song se_tm_totem_rage, MUSIC_PLAYER_SE1, 1
+	song se_tm_totem_stage, MUSIC_PLAYER_SE1, 1
 
 	.align 2
 dummy_song_header:

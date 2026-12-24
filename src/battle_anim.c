@@ -274,6 +274,15 @@ static const u8* const sBattleAnims_General[NUM_B_ANIMS_GENERAL] =
     [B_ANIM_TM_AURORA]              = gBattleAnimGeneral_TmAurora,
     [B_ANIM_TM_ECLIPSE]             = gBattleAnimGeneral_TmEclipse,
     [B_ANIM_TM_TOTEM_CALL]          = gBattleAnimGeneral_TourmalineTotemCall,
+    [B_ANIM_TM_PHOENIX_ASH]         = gBattleAnimGeneral_TmPhoenixAsh,
+    [B_ANIM_TM_TOTEM_AWAKEN]        = gBattleAnimGeneral_TmTotemAwaken,
+    [B_ANIM_TM_TOTEM_ARRIVE]        = gBattleAnimGeneral_TmTotemArrive,
+    [B_ANIM_TM_TOTEM_RAGE]          = gBattleAnimGeneral_TmTotemRage,
+    [B_ANIM_TM_TOTEM_STAGE]         = gBattleAnimGeneral_TmTotemStage,
+    [B_ANIM_TM_TOTEM_SHIELD]        = gBattleAnimGeneral_TmTotemShield,
+    [B_ANIM_TM_TOTEM_SHATTER]       = gBattleAnimGeneral_TmTotemShatter,
+    [B_ANIM_TM_TOTEM_PULSE]         = gBattleAnimGeneral_TmTotemPulse,
+    [B_ANIM_TM_TOTEM_VICTORY]       = gBattleAnimGeneral_TmTotemVictory,
 };
 
 static const u8* const sBattleAnims_Special[NUM_B_ANIMS_SPECIAL] =
@@ -400,6 +409,9 @@ void LaunchBattleAnimation(u32 animType, u32 animId)
         case B_ANIM_SEA_OF_FIRE:
         case B_ANIM_SWAMP:
         case B_ANIM_TERA_CHARGE:
+        case B_ANIM_TM_PHOENIX_ASH:
+        case B_ANIM_TM_TOTEM_AWAKEN:
+        case B_ANIM_TM_TOTEM_STAGE:
             sAnimHideHpBoxes = TRUE;
             break;
         default:

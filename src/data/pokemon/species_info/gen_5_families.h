@@ -10945,7 +10945,84 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         )
         .levelUpLearnset = sHaxorusLevelUpLearnset,
         .teachableLearnset = sHaxorusTeachableLearnset,
+        .formSpeciesIdTable = sHaxorusFormSpeciesIdTable,
+        .formChangeTable = sHaxorusFormChangeTable,
     },
+
+#if P_MEGA_EVOLUTIONS
+    [SPECIES_HAXORUS_MEGA] =
+    {
+        .baseHP        = 76,
+        .baseAttack    = 187,
+        .baseDefense   = 130,
+        .baseSpeed     = 97,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 90,
+        .types = MON_TYPES(TYPE_DRAGON, TYPE_STEEL),
+        .catchRate = 45,
+        .expYield = 270,
+        .evYield_Attack = 3,
+        .itemCommon = ITEM_DRAGON_FANG,
+        .itemRare = ITEM_LIFE_ORB,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 40,
+        .friendship = 35,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MONSTER, EGG_GROUP_DRAGON),
+        .abilities = { ABILITY_SHARPNESS, ABILITY_SHARPNESS, ABILITY_SHARPNESS },
+        .bodyColor = BODY_COLOR_YELLOW,
+        .speciesName = _("Haxorus"),
+        .cryId = CRY_HAXORUS_MEGA,
+        .natDexNum = NATIONAL_DEX_HAXORUS,
+        .categoryName = _("Axe Jaw"),
+        .height = 18,
+        .weight = 1055,
+        .description = COMPOUND_STRING(
+            "Its scales have turned to steel, and\n"
+            "axe blades grow from its back and its\n"
+            "arms. They glow red when it swings\n"
+            "them."),
+        .pokemonScale = 267,
+        .pokemonOffset = 2,
+        .trainerScale = 286,
+        .trainerOffset = 1,
+        .frontPic = gMonFrontPic_HaxorusMega,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 20),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_H_SHAKE,
+        .backPic = gMonBackPic_HaxorusMega,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 8,
+        .backAnimId = BACK_ANIM_V_SHAKE_LOW,
+        .palette = gMonPalette_HaxorusMega,
+        .shinyPalette = gMonShinyPalette_HaxorusMega,
+        .iconSprite = gMonIcon_HaxorusMega,
+        .iconPalIndex = 1,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(2, 9, SHADOW_SIZE_L)
+        FOOTPRINT(Haxorus)
+        OVERWORLD(
+            sPicTable_Haxorus,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Haxorus,
+            gShinyOverworldPalette_Haxorus
+        )
+        .levelUpLearnset = sHaxorusLevelUpLearnset,
+        .teachableLearnset = sHaxorusTeachableLearnset,
+        .formSpeciesIdTable = sHaxorusFormSpeciesIdTable,
+        .formChangeTable = sHaxorusFormChangeTable,
+        .isMegaEvolution = TRUE,
+    },
+#endif //P_MEGA_EVOLUTIONS
 #endif //P_FAMILY_AXEW
 
 #if P_FAMILY_CUBCHOO
@@ -12899,7 +12976,88 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         )
         .levelUpLearnset = sHydreigonLevelUpLearnset,
         .teachableLearnset = sHydreigonTeachableLearnset,
+        .formSpeciesIdTable = sHydreigonFormSpeciesIdTable,
+        .formChangeTable = sHydreigonFormChangeTable,
     },
+
+#if P_MEGA_EVOLUTIONS
+    [SPECIES_HYDREIGON_MEGA] =
+    {
+        .baseHP        = 92,
+        .baseAttack    = 115,
+        .baseDefense   = 110,
+        .baseSpeed     = 118,
+        .baseSpAttack  = 165,
+        .baseSpDefense = 100,
+        .types = MON_TYPES(TYPE_DARK, TYPE_DRAGON),
+        .catchRate = 45,
+        .expYield = 300,
+        .evYield_SpAttack = 3,
+        .itemCommon = ITEM_BLACK_GLASSES,
+        .itemRare = ITEM_LIFE_ORB,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 40,
+        .friendship = 35,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_DRAGON),
+        .abilities = { ABILITY_NIGHT_FURY, ABILITY_NIGHT_FURY, ABILITY_NIGHT_FURY },
+        .bodyColor = BODY_COLOR_BLUE,
+        .speciesName = _("Hydreigon"),
+        .cryId = CRY_HYDREIGON_MEGA,
+        .natDexNum = NATIONAL_DEX_HYDREIGON,
+        .categoryName = _("Brutal"),
+        .height = 18,
+        .weight = 1600,
+        .description = COMPOUND_STRING(
+            "A core of burning rage beats in its\n"
+            "chest. The three heads no longer fight\n"
+            "each other. They only want to burn."),
+        .pokemonScale = 267,
+        .pokemonOffset = 2,
+        .trainerScale = 286,
+        .trainerOffset = 1,
+        .frontPic = gMonFrontPic_HydreigonMega,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 12),
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 30),
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 12),
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 15),
+        ),
+        .frontAnimId = ANIM_RISING_WOBBLE,
+        .enemyMonElevation = 3,
+        .backPic = gMonBackPic_HydreigonMega,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 11,
+        .backAnimId = BACK_ANIM_GROW_STUTTER,
+        .palette = gMonPalette_HydreigonMega,
+        .shinyPalette = gMonShinyPalette_HydreigonMega,
+        .iconSprite = gMonIcon_HydreigonMega,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(1, 16, SHADOW_SIZE_M)
+        FOOTPRINT(Hydreigon)
+        OVERWORLD(
+            sPicTable_Hydreigon,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Hydreigon,
+            gShinyOverworldPalette_Hydreigon
+        )
+        .levelUpLearnset = sHydreigonLevelUpLearnset,
+        .teachableLearnset = sHydreigonTeachableLearnset,
+        .formSpeciesIdTable = sHydreigonFormSpeciesIdTable,
+        .formChangeTable = sHydreigonFormChangeTable,
+        .isMegaEvolution = TRUE,
+    },
+#endif //P_MEGA_EVOLUTIONS
 #endif //P_FAMILY_DEINO
 
 #if P_FAMILY_LARVESTA

@@ -142,7 +142,6 @@ struct RaidBoss
 
 // overworld (specials, VAR_0x8004 = raid id)
 void Tourmaline_StartRaidBattle(void);
-void Tourmaline_RaidPrepare(u32 id);
 bool8 Tourmaline_FinishRaid(void);
 bool8 Tourmaline_IsRaidCleared(void);
 void Tourmaline_BufferRaidText(void);

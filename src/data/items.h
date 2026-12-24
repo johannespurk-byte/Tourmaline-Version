@@ -8335,6 +8335,96 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_JadeOrb,
     },
 
+    [ITEM_HAXORITE] =
+    {
+        .name = ITEM_NAME("Haxorite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "This stone enables\n"
+            "Haxorus to\n"
+            "Mega Evolve in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_TourmalineMegaStone,
+        .iconPalette = gItemIconPalette_Haxorite,
+    },
+
+    [ITEM_DRAGAPULTITE] =
+    {
+        .name = ITEM_NAME("Dragapultite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "This stone enables\n"
+            "Dragapult to\n"
+            "Mega Evolve in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_TourmalineMegaStone,
+        .iconPalette = gItemIconPalette_Dragapultite,
+    },
+
+    [ITEM_HYDREIGONITE] =
+    {
+        .name = ITEM_NAME("Hydreigonite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "This stone enables\n"
+            "Hydreigon to\n"
+            "Mega Evolve in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_TourmalineMegaStone,
+        .iconPalette = gItemIconPalette_Hydreigonite,
+    },
+
+    [ITEM_KINGDRANITE] =
+    {
+        .name = ITEM_NAME("Kingdranite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "This stone enables\n"
+            "Kingdra to\n"
+            "Mega Evolve in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_TourmalineMegaStone,
+        .iconPalette = gItemIconPalette_Kingdranite,
+    },
+
+    [ITEM_CRESCENDRAKITE] =
+    {
+        .name = ITEM_NAME("Crescendrakite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "This stone enables\n"
+            "Crescendrake to\n"
+            "Mega Evolve in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_TourmalineMegaStone,
+        .iconPalette = gItemIconPalette_Crescendrakite,
+    },
+
     [ITEM_ZOROARKITE] =
     {
         .name = ITEM_NAME("Zoroarkite"),

@@ -5,6 +5,7 @@
 #include "global.h"
 #include "option_menu.h"
 #include "tourmaline_totem.h"
+#include "constants/abilities.h"
 #include "constants/tourmaline_totems.h"
 #include "battle_main.h"
 #ifdef TOURMALINE_AUTOPILOT
@@ -42,7 +43,7 @@ extern const u8 LittlerootTown_EventScript_RaidGuide[];
 
 enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_FUZZ, AP_OPTIONS, AP_DONE, AP_PROF };
 
-#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11 || TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 13
+#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11 || TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 13 || TOURMALINE_AUTOPILOT == 16
 // the player's save, written into flash before it is loaded (autopilot.sav in the repo root)
 static const u8 sApSave[] = INCBIN_U8("autopilot.sav");
 #endif
@@ -114,7 +115,7 @@ static void PressA(void)
     }
 }
 
-#if TOURMALINE_AUTOPILOT == 14 || TOURMALINE_AUTOPILOT == 15
+#if TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT >= 14
 // Writes the screen to the log ("AP scr ..." lines): the GPU registers, the palette, OAM and VRAM
 // as hex. dev_scripts/tourmaline/ap_screens.py turns them into pictures.
 static void ApDumpBytes(const char *label, const u8 *src, u32 size)
@@ -154,6 +155,30 @@ static void ApDumpScreen(u32 step)
     ApDumpBytes("vram", (const u8 *)VRAM, 0x18000);
 }
 
+#if TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 16
+// pictures of the general animations (B_ANIM_...) in a battle: one every AP_SHOT_EVERY frames
+#ifndef AP_SHOT_EVERY
+#define AP_SHOT_EVERY (TOURMALINE_AUTOPILOT == 16 ? 7 : 14)
+#endif
+static EWRAM_DATA u32 sShots = 0;
+static EWRAM_DATA u32 sAnimFrame = 0;
+static void ApAnimShots(void)
+{
+    if (!gMain.inBattle || gMain.callback2 != BattleMainCB2)
+        return;
+    if (gAnimScriptActive)
+        sAnimFrame++;
+    else
+        sAnimFrame = 0;
+    if (sShots < 160 && ((gAnimScriptActive && sAnimFrame % AP_SHOT_EVERY == 4) || sFrame % 400 == 0))
+    {
+        ApDumpScreen(sAnimFrame);
+        sShots++;
+    }
+}
+#endif
+
+#if TOURMALINE_AUTOPILOT == 14 || TOURMALINE_AUTOPILOT == 15
 static void ApPress(u16 keys)
 {
     gMain.newKeys |= keys;
@@ -211,6 +236,7 @@ static void ApProfFrame(void)
     }
 }
 #endif
+#endif
 
 static void LogBattleState(void)
 {
@@ -240,7 +266,7 @@ void Autopilot_Frame(void)
         {
             ResetTasks();
             SetVBlankCallback(NULL);
-#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11 || TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 13
+#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11 || TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 13 || TOURMALINE_AUTOPILOT == 16
             // the player's own save (pokeemerald.sav next to the ROM): continue it
             {
                 u32 sec;
@@ -316,6 +342,27 @@ void Autopilot_Frame(void)
                 Tourmaline_StartTotemBattle();
             }
             sState = AP_RAID;
+#elif TOURMALINE_AUTOPILOT == 16
+            // Ho-Oh with Phoenix Ash and 1 HP: it faints and rises from the ashes
+            {
+                u32 val = SPECIES_HO_OH;
+                HealPlayerParty();
+                SetMonData(&gPlayerParty[0], MON_DATA_SPECIES, &val);
+                val = 200;
+                SetMonData(&gPlayerParty[0], MON_DATA_MAX_HP, &val);
+                val = 30;
+                SetMonData(&gPlayerParty[0], MON_DATA_HP, &val);
+                val = MOVE_CELEBRATE;
+                SetMonData(&gPlayerParty[0], MON_DATA_MOVE1, &val);
+                CreateScriptedWildMon(SPECIES_LAPRAS, 40, ITEM_NONE);
+                val = MOVE_SURF;
+                SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_MOVE1, &val);
+                SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_MOVE2, &val);
+                SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_MOVE3, &val);
+                SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_MOVE4, &val);
+                BattleSetup_StartScriptedWildBattle();
+            }
+            sState = AP_RAID;
 #elif TOURMALINE_AUTOPILOT == 11
             sState = AP_FUZZ;
             sTimer = 0;
@@ -335,6 +382,25 @@ void Autopilot_Frame(void)
         }
         break;
     case AP_RAID:
+#if TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 16
+        ApAnimShots();
+#endif
+#if TOURMALINE_AUTOPILOT == 12
+        gBattleMons[0].volatiles.disabledMove = MOVE_NONE; // Cursed Body: the A button only picks Surf
+        // a level-up works out its HP anew: keep it alive
+        if (gMain.inBattle && gBattleMons[0].hp != 0 && gBattleMons[0].hp < 500)
+        {
+            gBattleMons[0].hp = gBattleMons[0].maxHP = 900;
+            SetMonData(&gPlayerParty[0], MON_DATA_MAX_HP, &gBattleMons[0].maxHP);
+            SetMonData(&gPlayerParty[0], MON_DATA_HP, &gBattleMons[0].hp);
+        }
+#endif
+#if TOURMALINE_AUTOPILOT == 16
+        if (gMain.inBattle)
+            gBattleMons[0].ability = ABILITY_PHOENIX_ASH;
+        if (sFrame > 12000)
+            ApExit(0);
+#endif
 #if TOURMALINE_AUTOPILOT == 10
         // no buttons for the first 30 seconds of the battle: does it reach the action menu by itself?
         if (gMain.inBattle && sMark == 0)

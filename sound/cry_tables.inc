@@ -2632,6 +2632,11 @@ gCryTable::
 	cry Cry_OracervidMega
 	cry Cry_FenrigoreMega
 	cry Cry_ToxolotlMega
+	cry Cry_HaxorusMega
+	cry Cry_DragapultMega
+	cry Cry_HydreigonMega
+	cry Cry_KingdraMega
+	cry Cry_CrescendrakeMega
 .endif @ P_CRIES_ENABLED
 
 	.align 2
@@ -5268,4 +5273,9 @@ gCryTable_Reverse::
 	cry_reverse Cry_OracervidMega
 	cry_reverse Cry_FenrigoreMega
 	cry_reverse Cry_ToxolotlMega
+	cry_reverse Cry_HaxorusMega
+	cry_reverse Cry_DragapultMega
+	cry_reverse Cry_HydreigonMega
+	cry_reverse Cry_KingdraMega
+	cry_reverse Cry_CrescendrakeMega
 .endif @ P_CRIES_ENABLED

@@ -42,6 +42,7 @@
 #include "constants/abilities.h"
 #include "constants/moves.h"
 #include "tourmaline_raid.h"
+#include "tourmaline_totem.h"
 
 #define STAT_STAGE(battler, stat) (gBattleMons[battler].statStages[stat - 1])
 
@@ -117,7 +118,7 @@ bool32 CanUseZMove(enum BattlerId battler)
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
     enum BattlerPosition position = GetBattlerPosition(battler);
 
-    if (Tourmaline_RaidBlocksGimmick(battler, GIMMICK_Z_MOVE)) // Tourmaline
+    if (Tourmaline_RaidBlocksGimmick(battler, GIMMICK_Z_MOVE) || Tourmaline_TotemBlocksGimmick(battler, GIMMICK_Z_MOVE)) // Tourmaline
         return FALSE;
 
     // Check if Player has Z-Power Ring.

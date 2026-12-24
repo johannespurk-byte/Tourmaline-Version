@@ -74,7 +74,7 @@ def render(s):
                     layers[y][x].append((prio, 1 + bg, colors[col], bg, False))
     if dispcnt & 0x1000:
         one_d = dispcnt & 0x40
-        for i in range(127, -1, -1):
+        for i in range(128):  # a lower number is drawn on top
             a0, a1, a2 = u16(oam, i * 8), u16(oam, i * 8 + 2), u16(oam, i * 8 + 4)
             affine = a0 & 0x100
             if not affine and a0 & 0x200:

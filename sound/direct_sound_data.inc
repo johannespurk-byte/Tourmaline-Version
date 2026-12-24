@@ -1,4 +1,52 @@
 	.align 2
+DirectSoundWaveData_tm_fx_phoenix::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_fx_phoenix.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_fx_totem_drum::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_fx_totem_drum.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_fx_totem_awaken::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_fx_totem_awaken.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_fx_totem_call::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_fx_totem_call.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_fx_totem_shield::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_fx_totem_shield.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_fx_totem_shatter::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_fx_totem_shatter.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_fx_totem_rage::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_fx_totem_rage.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_fx_totem_stage::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_fx_totem_stage.bin"
+	.endif
+
+	.align 2
 DirectSoundWaveData_sc88pro_glockenspiel::
 	.incbin "sound/direct_sound_samples/sc88pro_glockenspiel.bin"
 
@@ -9445,3 +9493,33 @@ Cry_ToxolotlMega::
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/toxolotl_mega.bin"
 .endif
+
+	.align 2
+Cry_HaxorusMega::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/haxorus_mega.bin"
+	.endif
+
+	.align 2
+Cry_DragapultMega::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/dragapult_mega.bin"
+	.endif
+
+	.align 2
+Cry_HydreigonMega::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/hydreigon_mega.bin"
+	.endif
+
+	.align 2
+Cry_KingdraMega::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/kingdra_mega.bin"
+	.endif
+
+	.align 2
+Cry_CrescendrakeMega::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/crescendrake_mega.bin"
+	.endif

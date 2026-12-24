@@ -1,6 +1,7 @@
 #include "global.h"
 #include "tourmaline_difficulty.h"
 #include "tourmaline_raid.h"
+#include "tourmaline_totem.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -82,7 +83,7 @@ bool32 CanDynamax(enum BattlerId battler)
         return FALSE;
 
     // Tourmaline: the raid type decides who may Dynamax
-    if (Tourmaline_RaidBlocksGimmick(battler, GIMMICK_DYNAMAX))
+    if (Tourmaline_RaidBlocksGimmick(battler, GIMMICK_DYNAMAX) || Tourmaline_TotemBlocksGimmick(battler, GIMMICK_DYNAMAX))
         return FALSE;
 
     // Tourmaline: only raids and boss battles allow Dynamax
@@ -90,7 +91,7 @@ bool32 CanDynamax(enum BattlerId battler)
         return FALSE;
 
     // Check if Player has a Dynamax Band (a Dynamax raid lends the player the power).
-    if (!TESTING && !Tourmaline_RaidGrantsGimmick(battler, GIMMICK_DYNAMAX)
+    if (!TESTING && !Tourmaline_RaidGrantsGimmick(battler, GIMMICK_DYNAMAX) && !Tourmaline_TotemGrantsGimmick(battler, GIMMICK_DYNAMAX)
         && (GetBattlerPosition(battler) == B_POSITION_PLAYER_LEFT
         || (!HasAnyBattleFlags(BATTLE_TYPE_MULTI) && GetBattlerPosition(battler) == B_POSITION_PLAYER_RIGHT)))
     {

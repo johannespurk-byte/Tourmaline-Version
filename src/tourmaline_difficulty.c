@@ -9,6 +9,7 @@
 #include "tourmaline_difficulty.h"
 #include "tourmaline_lang.h"
 #include "tourmaline_raid.h"
+#include "tourmaline_totem.h"
 #include "constants/trainers.h"
 #include "constants/abilities.h"
 #include "constants/battle.h"
@@ -317,7 +318,7 @@ static bool32 IsBossTrainer(u16 trainerId)
 // Terastallization and Dynamax are for raids and boss battles only.
 bool32 Tourmaline_BattleAllowsTeraAndDynamax(void)
 {
-    if (Tourmaline_IsRaidActive())
+    if (Tourmaline_IsRaidActive() || Tourmaline_TotemAllowsTeraAndDynamax())
         return TRUE;
     if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER))
         return TRUE;

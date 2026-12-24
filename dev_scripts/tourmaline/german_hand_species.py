@@ -402,3 +402,12 @@ HAND_SPECIES.update({
     'FENRIGORE_MEGA': 'Drei Feuerschweife und eine Mähne aus Eis brechen aus ihm hervor. Über ihm brennt der Nachthimmel in den Farben des Polarlichts.',
     'TOXOLOTL_MEGA': 'Es hat sein eigenes Elixier getrunken. Seine Kiemen sind zu einem leuchtenden Mantel gewachsen, und jeder Tropfen vergiftet den Boden.',
 })
+
+# Tourmaline: the dragon Megas
+HAND_SPECIES.update({
+    'HAXORUS_MEGA': 'Seine Schuppen sind zu Stahl geworden, und aus Rücken und Armen wachsen Axtklingen. Beim Schwung glühen sie rot auf.',
+    'DRAGAPULT_MEGA': 'Geisterfeuer treibt es lautlos durch die Nacht. Seine Grolldra fliegen in Schwärmen aus und schlagen immer wieder zu.',
+    'HYDREIGON_MEGA': 'In seiner Brust schlägt ein Kern aus brennender Wut. Die drei Köpfe streiten nicht mehr. Sie wollen nur noch alles verbrennen.',
+    'KINGDRA_MEGA': 'Der gekrönte Herrscher der Tiefsee. Steigt es zur Oberfläche auf, sammeln sich die Wolken und verneigen sich mit Regen vor ihm.',
+    'CRESCENDRAKE_MEGA': 'Aus seinem Rücken wachsen Orgelpfeifen, und sein Herz schlägt wie eine Trommel. Den Schlussakkord vergisst niemand mehr.',
+})

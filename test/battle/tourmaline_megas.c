@@ -125,6 +125,7 @@ SINGLE_BATTLE_TEST("Tourmaline Megas: Phoenix Ash revives once with full HP")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
         ABILITY_POPUP(player, ABILITY_PHOENIX_ASH);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_TM_PHOENIX_ASH, player);
     } THEN {
         EXPECT_EQ(player->hp, player->maxHP);
     }
@@ -307,5 +308,27 @@ SINGLE_BATTLE_TEST("Tourmaline: Charged Web: a normal Sticky Web can still be re
         TURN { MOVE(opponent, MOVE_RAPID_SPIN); }
     } THEN {
         EXPECT(!IsHazardOnSide(B_SIDE_OPPONENT, HAZARDS_STICKY_WEB));
+    }
+}
+
+SINGLE_BATTLE_TEST("Tourmaline Megas: the dragons evolve with their own stones")
+{
+    u32 base, mega, item;
+    PARAMETRIZE { base = SPECIES_HAXORUS;      mega = SPECIES_HAXORUS_MEGA;      item = ITEM_HAXORITE; }
+    PARAMETRIZE { base = SPECIES_DRAGAPULT;    mega = SPECIES_DRAGAPULT_MEGA;    item = ITEM_DRAGAPULTITE; }
+    PARAMETRIZE { base = SPECIES_HYDREIGON;    mega = SPECIES_HYDREIGON_MEGA;    item = ITEM_HYDREIGONITE; }
+    PARAMETRIZE { base = SPECIES_KINGDRA;      mega = SPECIES_KINGDRA_MEGA;      item = ITEM_KINGDRANITE; }
+    PARAMETRIZE { base = SPECIES_CRESCENDRAKE; mega = SPECIES_CRESCENDRAKE_MEGA; item = ITEM_CRESCENDRAKITE; }
+    GIVEN {
+        PLAYER(base) { Item(item); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, player);
+    } THEN {
+        EXPECT_EQ(player->species, mega);
+        if (mega == SPECIES_HAXORUS_MEGA)
+            EXPECT_EQ(player->types[1], TYPE_STEEL);
     }
 }

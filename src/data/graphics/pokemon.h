@@ -28150,3 +28150,30 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gShinyOverworldPalette_Crescendrake[] = INCGFX_U16("graphics/pokemon/crescendrake/overworld_shiny.pal", ".gbapal");
 #endif
 #endif
+
+// Tourmaline: the dragon Megas
+    const u32 gMonFrontPic_HaxorusMega[] = INCGFX_U32("graphics/pokemon/haxorus/mega/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_HaxorusMega[] = INCGFX_U16("graphics/pokemon/haxorus/mega/normal.pal", ".gbapal");
+    const u32 gMonBackPic_HaxorusMega[] = INCGFX_U32("graphics/pokemon/haxorus/mega/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_HaxorusMega[] = INCGFX_U16("graphics/pokemon/haxorus/mega/shiny.pal", ".gbapal");
+    const u8 gMonIcon_HaxorusMega[] = INCGFX_U8("graphics/pokemon/haxorus/mega/icon.png", ".4bpp.rlfast");
+    const u32 gMonFrontPic_DragapultMega[] = INCGFX_U32("graphics/pokemon/dragapult/mega/front.png", ".4bpp.smol");
+    const u16 gMonPalette_DragapultMega[] = INCGFX_U16("graphics/pokemon/dragapult/mega/normal.pal", ".gbapal");
+    const u32 gMonBackPic_DragapultMega[] = INCGFX_U32("graphics/pokemon/dragapult/mega/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_DragapultMega[] = INCGFX_U16("graphics/pokemon/dragapult/mega/shiny.pal", ".gbapal");
+    const u8 gMonIcon_DragapultMega[] = INCGFX_U8("graphics/pokemon/dragapult/mega/icon.png", ".4bpp.rlfast");
+    const u32 gMonFrontPic_HydreigonMega[] = INCGFX_U32("graphics/pokemon/hydreigon/mega/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_HydreigonMega[] = INCGFX_U16("graphics/pokemon/hydreigon/mega/normal.pal", ".gbapal");
+    const u32 gMonBackPic_HydreigonMega[] = INCGFX_U32("graphics/pokemon/hydreigon/mega/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_HydreigonMega[] = INCGFX_U16("graphics/pokemon/hydreigon/mega/shiny.pal", ".gbapal");
+    const u8 gMonIcon_HydreigonMega[] = INCGFX_U8("graphics/pokemon/hydreigon/mega/icon.png", ".4bpp.rlfast");
+    const u32 gMonFrontPic_KingdraMega[] = INCGFX_U32("graphics/pokemon/kingdra/mega/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_KingdraMega[] = INCGFX_U16("graphics/pokemon/kingdra/mega/normal.pal", ".gbapal");
+    const u32 gMonBackPic_KingdraMega[] = INCGFX_U32("graphics/pokemon/kingdra/mega/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_KingdraMega[] = INCGFX_U16("graphics/pokemon/kingdra/mega/shiny.pal", ".gbapal");
+    const u8 gMonIcon_KingdraMega[] = INCGFX_U8("graphics/pokemon/kingdra/mega/icon.png", ".4bpp.rlfast");
+    const u32 gMonFrontPic_CrescendrakeMega[] = INCGFX_U32("graphics/pokemon/crescendrake/mega/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_CrescendrakeMega[] = INCGFX_U16("graphics/pokemon/crescendrake/mega/normal.pal", ".gbapal");
+    const u32 gMonBackPic_CrescendrakeMega[] = INCGFX_U32("graphics/pokemon/crescendrake/mega/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_CrescendrakeMega[] = INCGFX_U16("graphics/pokemon/crescendrake/mega/shiny.pal", ".gbapal");
+    const u8 gMonIcon_CrescendrakeMega[] = INCGFX_U8("graphics/pokemon/crescendrake/mega/icon.png", ".4bpp.rlfast");

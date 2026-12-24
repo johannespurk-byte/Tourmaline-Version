@@ -52,7 +52,7 @@ MONS = [
  dict(key='ARPEGGON', camel='Arpeggon', de='Arpeggon', fam=DRAGON, stage=1, types='TYPE_DRAGON, TYPE_SOUND', stats=(70, 74, 68, 60, 83, 65), evo=(50, 'CRESCENDRAKE'), ev=('SpAttack', 2), exp=147, cat='Harp Dragon', h=13, w=560, color='BLUE',
       dex=['Its wings are strung like a harp. When', 'the wind blows through mountain', 'valleys, whole flocks of them play', 'together.'],
       dexde='Seine Flügel sind bespannt wie eine Harfe. Weht der Wind durch die Bergtäler, musizieren ganze Schwärme miteinander.'),
- dict(key='CRESCENDRAKE', camel='Crescendrake', de='Crescendrak', fam=DRAGON, stage=2, types='TYPE_DRAGON, TYPE_SOUND', stats=(95, 95, 90, 85, 130, 105), evo=None, ev=('SpAttack', 3), exp=300, cat='Maestro', h=22, w=1980, color='BLUE',
+ dict(key='CRESCENDRAKE', camel='Crescendrake', de='Crescendrak', fam=DRAGON, stage=2, types='TYPE_DRAGON, TYPE_SOUND', stats=(95, 95, 90, 85, 130, 105), evo=None, ev=('SpAttack', 3), exp=300, cat='Maestro', h=22, w=1980, color='BLUE', mega='CRESCENDRAKE_MEGA',
       dex=['A living orchestra. Its song starts as', 'a whisper and ends as a storm that', 'splits rock. Legends say it sang the', 'mountains of Eternia awake.'],
       dexde='Ein lebendes Orchester. Sein Lied beginnt als Flüstern und endet als Sturm, der Felsen spaltet.'),
 ]
@@ -66,6 +66,9 @@ MEGAS = [
  dict(key='TOXOLOTL_MEGA', base='TOXOLOTL', camel='ToxolotlMega', stats=(98, 82, 114, 85, 135, 116), ability='TOXIC_SURGE', stone='TOXOLOTLITE', h=20, w=1010, icon=((122, 28, 122), (255, 152, 208)), icon2=((64, 176, 48), (190, 255, 72)),
       dex=['It drank its own elixir. Its gills', 'have grown into a glowing mantle, and', 'the ground turns toxic wherever it', 'lets a drop fall.'],
       dexde='Es hat sein eigenes Elixier getrunken. Seine Kiemen sind zu einem leuchtenden Mantel gewachsen, und jeder Tropfen vergiftet den Boden.'),
+ dict(key='CRESCENDRAKE_MEGA', base='CRESCENDRAKE', camel='CrescendrakeMega', stats=(95, 105, 110, 105, 170, 115), ability='CRESCENDO', stone='CRESCENDRAKITE', h=26, w=2240, icon=((72, 56, 144), (176, 160, 240)), icon2=((168, 40, 112), (255, 168, 216)),
+      dex=['Organ pipes grow from its back, and its', 'heart beats like a drum. Whoever hears', 'the final chord will remember it for a', 'lifetime.'],
+      dexde='Aus seinem Rücken wachsen Orgelpfeifen, und sein Herz schlägt wie eine Trommel. Den Schlussakkord vergisst niemand mehr.'),
 ]
 BY = {m['key']: m for m in MONS}
 

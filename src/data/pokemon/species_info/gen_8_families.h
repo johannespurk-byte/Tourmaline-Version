@@ -7075,7 +7075,79 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         )
         .levelUpLearnset = sDragapultLevelUpLearnset,
         .teachableLearnset = sDragapultTeachableLearnset,
+        .formSpeciesIdTable = sDragapultFormSpeciesIdTable,
+        .formChangeTable = sDragapultFormChangeTable,
     },
+
+#if P_MEGA_EVOLUTIONS
+    [SPECIES_DRAGAPULT_MEGA] =
+    {
+        .baseHP        = 88,
+        .baseAttack    = 160,
+        .baseDefense   = 85,
+        .baseSpeed     = 172,
+        .baseSpAttack  = 110,
+        .baseSpDefense = 85,
+        .types = MON_TYPES(TYPE_DRAGON, TYPE_GHOST),
+        .catchRate = 45,
+        .expYield = 300,
+        .evYield_Speed = 3,
+        .itemCommon = ITEM_DRAGON_FANG,
+        .itemRare = ITEM_LIFE_ORB,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 40,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_AMORPHOUS, EGG_GROUP_DRAGON),
+        .abilities = { ABILITY_BARRAGE, ABILITY_BARRAGE, ABILITY_BARRAGE },
+        .bodyColor = BODY_COLOR_GREEN,
+        .speciesName = _("Dragapult"),
+        .cryId = CRY_DRAGAPULT_MEGA,
+        .natDexNum = NATIONAL_DEX_DRAGAPULT,
+        .categoryName = _("Stealth"),
+        .height = 30,
+        .weight = 500,
+        .description = COMPOUND_STRING(
+            "Ghost fire drives it through the night\n"
+            "without a sound. Its Dreepy fly out in\n"
+            "swarms and strike again and again."),
+        .pokemonScale = 275,
+        .pokemonOffset = 7,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_DragapultMega,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 2,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .enemyMonElevation = 3,
+        .backPic = gMonBackPic_DragapultMega,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 4,
+        //.backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_DragapultMega,
+        .shinyPalette = gMonShinyPalette_DragapultMega,
+        .iconSprite = gMonIcon_DragapultMega,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 12, SHADOW_SIZE_M)
+        FOOTPRINT(Dragapult)
+        OVERWORLD(
+            sPicTable_Dragapult,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Dragapult,
+            gShinyOverworldPalette_Dragapult
+        )
+        .levelUpLearnset = sDragapultLevelUpLearnset,
+        .teachableLearnset = sDragapultTeachableLearnset,
+        .formSpeciesIdTable = sDragapultFormSpeciesIdTable,
+        .formChangeTable = sDragapultFormChangeTable,
+        .isMegaEvolution = TRUE,
+    },
+#endif //P_MEGA_EVOLUTIONS
 #endif //P_FAMILY_DREEPY
 
 #if P_FAMILY_ZACIAN

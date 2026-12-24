@@ -19,6 +19,7 @@
 #include "string_util.h"
 #include "tourmaline_lang.h"
 #include "tourmaline_raid.h"
+#include "tourmaline_totem.h"
 #include "constants/abilities.h"
 #include "constants/battle.h"
 #include "constants/battle_anim.h"
@@ -205,6 +206,7 @@ static const u8 sText_NoRoom_DE[]    = _("\pFür deine Belohnung ist kein Platz.
 
 static bool32 IsRaidWon(u32 id)
 {
+    Tourmaline_MoveOldTotemWin();
     if (id >= TOURMALINE_FIRST_RAIDS)
     {
         id -= TOURMALINE_FIRST_RAIDS;
@@ -301,21 +303,6 @@ static void CreateRaidBoss(const struct RaidBoss *raid)
         SetMonData(mon, MON_DATA_MAX_HP, &hp);
         SetMonData(mon, MON_DATA_HP, &hp);
     }
-}
-
-// tourmaline_totem.c: the totem battle starts the raid of its totem
-void Tourmaline_RaidPrepare(u32 id)
-{
-    if (id >= RAID_COUNT)
-        return;
-    CreateRaidBoss(&sRaids[id]);
-    memset(&sRaid, 0, sizeof(sRaid));
-    sRaidMessage = NULL;
-    sRaid.id = id;
-    sRaid.active = TRUE;
-    sRaid.openingPending = sRaids[id].hasOpening
-                        || sRaids[id].raidType == RAID_TYPE_TERA
-                        || sRaids[id].raidType == RAID_TYPE_DYNAMAX;
 }
 
 // special, VAR_0x8004 = raid id; use with waitstate
@@ -540,6 +527,8 @@ s32 Tourmaline_RaidAdjustDamage(u32 battler, s32 damage)
         damage = hp - 1;
         sRaid.pending = TRUE;
     }
+    if (sRaid.shieldApplied)
+        sRaid.shieldDamage = damage;
     newHp = hp - damage;
     if (newHp * 100 <= gBattleMons[battler].maxHP * raid->phases[sRaid.phase].hpThreshold)
         sRaid.pending = TRUE;

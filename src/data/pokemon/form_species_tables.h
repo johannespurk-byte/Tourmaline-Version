@@ -2738,3 +2738,44 @@ static const u16 sToxolotlFormSpeciesIdTable[] = {
     FORM_SPECIES_END,
 };
 
+// Tourmaline: the dragon Megas
+#if P_FAMILY_AXEW
+static const u16 sHaxorusFormSpeciesIdTable[] = {
+    SPECIES_HAXORUS,
+    SPECIES_HAXORUS_MEGA,
+    FORM_SPECIES_END,
+};
+#endif
+
+#if P_FAMILY_DREEPY
+static const u16 sDragapultFormSpeciesIdTable[] = {
+    SPECIES_DRAGAPULT,
+    SPECIES_DRAGAPULT_MEGA,
+    FORM_SPECIES_END,
+};
+#endif
+
+#if P_FAMILY_DEINO
+static const u16 sHydreigonFormSpeciesIdTable[] = {
+    SPECIES_HYDREIGON,
+    SPECIES_HYDREIGON_MEGA,
+    FORM_SPECIES_END,
+};
+#endif
+
+#if P_FAMILY_HORSEA
+static const u16 sKingdraFormSpeciesIdTable[] = {
+    SPECIES_KINGDRA,
+    SPECIES_KINGDRA_MEGA,
+    FORM_SPECIES_END,
+};
+#endif
+
+#if 1
+static const u16 sCrescendrakeFormSpeciesIdTable[] = {
+    SPECIES_CRESCENDRAKE,
+    SPECIES_CRESCENDRAKE_MEGA,
+    FORM_SPECIES_END,
+};
+#endif
+

@@ -35247,24 +35247,227 @@ gBattleAnimGeneral_ProtectedItself::
 	end
 
 @ Tourmaline: the totem calls for help (the attacker is the totem)
-gBattleAnimGeneral_TourmalineTotemCall::
-	monbg ANIM_ATTACKER
-	setalpha 12, 8
-	fadetobg BG_DARK
-	waitbgfadein
-	createvisualtask SoundTask_PlayDynamaxCry, 0
-	createvisualtask AnimTask_HorizontalShake, 5, ANIM_ATTACKER, 3, 40
-	blend_color_cycle selector=F_PAL_ATTACKER, delay=0, num_blends=4, initial_blend_y=0, target_blend_y=12, color=RGB(31, 24, 4)
-	call RainbowEndureEffect
-	call RainbowEndureEffect
+
+@ Tourmaline: Phoenix Ash. The Pokémon burns out, falls to ashes, and rises from the flames.
+@ Timed to SE_TM_PHOENIX: 0 crumbling, 80 and 97 heartbeats, 114 the fire swells, 174 the rebirth.
+gBattleAnimGeneral_TmPhoenixAsh::
+	setalpha 13, 7
+	playsewithpan SE_TM_PHOENIX, 0
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 0, 13, RGB(5, 1, 1)
+	createvisualtask AnimTask_TmMonGlow, 5, RGB(31, 12, 0), 0, 11, 2
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_SPARKS, 10, 3
+	delay 30
+	createvisualtask AnimTask_TmMonGlow, 5, RGB(9, 8, 9), 9, 15, 2
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 1, 0, 16, 1
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_ASH, 24, 2
+	delay 18
+	createvisualtask AnimTask_TmMonScale, 5, 0x100, 0x700, 32, TRUE
+	delay 40
+	createsprite gTmFireRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 18, 45, 4, 16, 0, 2
+	delay 17
+	createsprite gTmFireRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 18, 60, 4, 16, 0, 2
+	delay 12
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_GATHER, 26, 2
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 5, 13, 8, RGB(12, 2, 0)
 	delay 20
-	playsewithpan SE_M_HYPER_BEAM, SOUND_PAN_TARGET
-	createvisualtask AnimTask_BlendBattleAnimPalExclude, 5, 5, 2, 0, 16, RGB_WHITEALPHA
+	createsprite gTmFireRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 16, 190, 6, 34, 0, 1
+	delay 36
+	@ the rebirth
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 16, 8, RGB(31, 28, 18)
+	createvisualtask AnimTask_HorizontalShake, 5, ANIM_PLAYER_RIGHT, 5, 24
+	createsprite gTmFirePillarSpriteTemplate, ANIM_ATTACKER, 3, 0, 120, 62
+	createvisualtask AnimTask_TmMonGlow, 5, RGB(31, 31, 26), 16, 0, 5
+	createvisualtask AnimTask_TmMonScale, 5, 0x700, 0x100, 22, FALSE
+	createsprite gTmFireRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 10, 195, 26, 0, 1
+	delay 8
+	createsprite gTmPhoenixWingSpriteTemplate, ANIM_ATTACKER, 3, 0, 92
+	createsprite gTmPhoenixWingSpriteTemplate, ANIM_ATTACKER, 3, 1, 92
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_FEATHER_BURST, 12, 0
+	delay 8
+	createsprite gTmFireRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 24, 20, 195, 30, 0, 3
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 4, 8, 4, RGB(20, 6, 0)
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_SPARKS, 16, 4
+	delay 40
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_FEATHER_FALL, 9, 7
+	delay 40
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 6, 4, 0, RGB(20, 6, 0)
 	waitforvisualfinish
-	createvisualtask AnimTask_BlendBattleAnimPalExclude, 5, 5, 2, 16, 0, RGB_WHITEALPHA
-	call LightGeyser
+	blendoff
+	end
+
+@ Tourmaline: the totem animations. Their colour is the aura colour of the totem.
+
+@ the battle begins: the mask of the totem rises over the arena and opens its eyes
+gBattleAnimGeneral_TmTotemAwaken::
+	setalpha 11, 9
+	playsewithpan SE_TM_TOTEM_AWAKEN, 0
+	createvisualtask AnimTask_TmTotemBackdrop, 5, 0, 13, 4
+	createvisualtask AnimTask_HorizontalShake, 5, ANIM_PLAYER_RIGHT, 2, 130
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 60, 0, 26, 10, 170, 200, 3, 3
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_RUBBLE, 16, 7
+	delay 40
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_RUNE_RISE, 14, 8
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 0, 10, 9
+	delay 24
+	createsprite gTmTotemFaceSpriteTemplate, ANIM_ATTACKER, 2, 0, -8, 90, 128, 110, 1
+	delay 90
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 12, 0, RGB_WHITE
+	createvisualtask AnimTask_HorizontalShake, 5, ANIM_PLAYER_RIGHT, 6, 26
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 10, 195, 28, 6, 1
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_RUNE_BURST, 12, 0
+	createsprite gTmTotemPillarSpriteTemplate, ANIM_ATTACKER, 3, 0, 110, 60
+	delay 20
+	createvisualtask AnimTask_TmTotemBackdrop, 5, 12, 0, 5
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 12, 0, 5
 	waitforvisualfinish
-	call UnsetBackground
-	clearmonbg ANIM_ATTACKER
+	blendoff
+	end
+
+@ it calls for help: horn and drums, sound rings, runes that fly off
+gBattleAnimGeneral_TourmalineTotemCall::
+	setalpha 11, 9
+	playsewithpan SE_TM_TOTEM_CALL, 0
+	createvisualtask AnimTask_TmTotemBackdrop, 5, 0, 10, 2
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 0, 8, 3
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 60, 0, 26, 20, 150, 150, 4, 3
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_RUNE_ORBIT, 6, 0
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 2, 0, 20, 2
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, -4, 10, 190, 34, 0, 1
+	delay 25
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, -4, 10, 190, 34, 0, 1
+	delay 26
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 3, 0, 24, 2
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, -4, 10, 195, 34, 0, 1
+	delay 17
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, -4, 10, 195, 34, 0, 1
+	delay 17
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, -4, 10, 195, 34, 0, 1
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_RUNE_BURST, 10, 0
+	delay 30
+	createvisualtask AnimTask_TmTotemBackdrop, 5, 10, 0, 4
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 8, 0, 4
+	waitforvisualfinish
+	blendoff
+	end
+
+@ the helper has arrived: a column of light, the aura passes over to it
+gBattleAnimGeneral_TmTotemArrive::
+	setalpha 11, 9
+	playsewithpan SE_TM_TOTEM_DRUM, 0
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 60, 0, 26, 20, 130, 60, 6, 3
+	createsprite gTmTotemPillarSpriteTemplate, ANIM_ATTACKER, 3, 0, 90, 46
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 14, 0, 3
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_RUNE_RISE, 10, 4
+	delay 22
+	playsewithpan SE_TM_TOTEM_DRUM, 0
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 10, 160, 26, 4, 1
+	waitforvisualfinish
+	blendoff
+	end
+
+@ a helper falls: rage
+gBattleAnimGeneral_TmTotemRage::
+	setalpha 11, 9
+	playsewithpan SE_TM_TOTEM_RAGE, 0
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 11, RGB(9, 0, 1)
+	createvisualtask AnimTask_TmMonGlow, 5, RGB(31, 2, 2), 0, 11, 2
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 3, 0, 50, 1
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_RUBBLE, 18, 4
+	createsprite gTmTotemFaceSpriteTemplate, ANIM_ATTACKER, 2, 0, -8, 26, 80, 120, 3
+	delay 80
+	createvisualtask AnimTask_HorizontalShake, 5, ANIM_PLAYER_RIGHT, 6, 24
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 10, 195, 24, 0, 1
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_SHARDS, 10, 0
+	delay 16
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 3, 11, 0, RGB(9, 0, 1)
+	createvisualtask AnimTask_TmMonGlow, 5, RGB(31, 2, 2), 11, 0, 3
+	waitforvisualfinish
+	blendoff
+	end
+
+@ a turning point: the totem draws in all light and lets it go again
+gBattleAnimGeneral_TmTotemStage::
+	setalpha 11, 9
+	playsewithpan SE_TM_TOTEM_STAGE, 0
+	createvisualtask AnimTask_TmTotemBackdrop, 5, 0, 16, 5
+	createvisualtask AnimTask_TmMonGlow, 5, RGB_BLACK, 0, 14, 6
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_RUNE_GATHER, 20, 4
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 190, 6, 50, 6, 1
+	delay 45
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 190, 6, 50, -6, 1
+	delay 72
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 16, 0, RGB_WHITE
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 16, 0, 5
+	createvisualtask AnimTask_HorizontalShake, 5, ANIM_PLAYER_RIGHT, 7, 34
+	createsprite gTmTotemPillarSpriteTemplate, ANIM_ATTACKER, 3, 0, 130, 66
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 10, 195, 26, 0, 1
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_RUNE_BURST, 14, 0
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_RUBBLE, 14, 3
+	delay 14
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 24, 20, 195, 32, 4, 3
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_RUNE_RISE, 10, 5
+	waitforvisualfinish
+	blendoff
+	end
+
+@ its shield: a turning seal closes around it
+gBattleAnimGeneral_TmTotemShield::
+	setalpha 11, 9
+	playsewithpan SE_TM_TOTEM_SHIELD, 0
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 0, 9, 3
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 190, 105, 80, 5, 1
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_RUNE_ORBIT, 8, 0
+	delay 36
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 105, 125, 40, -7, 1
+	delay 20
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 9, 0, 3
+	waitforvisualfinish
+	blendoff
+	end
+
+@ its shield shatters
+gBattleAnimGeneral_TmTotemShatter::
+	setalpha 11, 9
+	playsewithpan SE_TM_TOTEM_SHATTER, 0
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 10, 0, RGB_WHITE
+	createvisualtask AnimTask_TmMonGlow, 5, RGB_WHITE, 14, 0, 2
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 5, 0, 12, 1
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_SHARDS, 18, 0
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 100, 195, 16, 3, 1
+	waitforvisualfinish
+	blendoff
+	end
+
+@ its aura washes over the player's Pokémon (played on that Pokémon)
+gBattleAnimGeneral_TmTotemPulse::
+	setalpha 11, 9
+	playsewithpan SE_TM_TOTEM_DRUM, 0
+	createvisualtask AnimTask_TmTotemBackdrop, 5, 0, 9, 1
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 190, 30, 30, 4, 1
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 0, 12, 2
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_RUNE_GATHER, 10, 2
+	delay 28
+	playsewithpan SE_TM_TOTEM_DRUM, 0
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 4, 0, 14, 1
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 12, 0, 2
+	createvisualtask AnimTask_TmTotemBackdrop, 5, 9, 0, 3
+	waitforvisualfinish
+	blendoff
+	end
+
+@ the totem is beaten: its seal bursts, its aura flies away
+gBattleAnimGeneral_TmTotemVictory::
+	setalpha 11, 9
+	playsewithpan SE_TM_TOTEM_SHATTER, 0
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 3, 14, 0, RGB_WHITE
+	createvisualtask AnimTask_TmMonGlow, 5, RGB_WHITE, 16, 0, 4
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_SHARDS, 14, 0
+	createsprite gTmTotemPillarSpriteTemplate, ANIM_ATTACKER, 3, 0, 100, 80
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_RUNE_RISE, 18, 4
+	delay 10
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 20, 195, 40, 5, 1
+	delay 24
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 20, 195, 40, 5, 1
+	waitforvisualfinish
 	blendoff
 	end

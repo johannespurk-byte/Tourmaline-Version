@@ -1432,6 +1432,16 @@ const struct BattleAnimation gBattleAnimTable[ANIM_TAG_COUNT] =
     BATTLE_ANIMATION(ANIM_TAG_TATSUGIRI_CURLY, gBattleAnimSpriteGfx_TatsugiriCurly, 0x200, gBattleAnimSpritePal_TatsugiriCurly),
     BATTLE_ANIMATION(ANIM_TAG_TATSUGIRI_DROOPY, gBattleAnimSpriteGfx_TatsugiriDroopy, 0x200, gBattleAnimSpritePal_TatsugiriDroopy),
     BATTLE_ANIMATION(ANIM_TAG_TATSUGIRI_STRETCHY, gBattleAnimSpriteGfx_TatsugiriStretchy, 0x200, gBattleAnimSpritePal_TatsugiriStretchy),
+    BATTLE_ANIMATION(ANIM_TAG_TM_PHOENIX_WING, gBattleAnimSpriteGfx_TmPhoenixWing, 0x0800, gBattleAnimSpritePal_TmPhoenixWing),
+    BATTLE_ANIMATION(ANIM_TAG_TM_PHOENIX_FEATHER, gBattleAnimSpriteGfx_TmPhoenixFeather, 0x0200, gBattleAnimSpritePal_TmPhoenixFeather),
+    BATTLE_ANIMATION(ANIM_TAG_TM_PHOENIX_EMBER, gBattleAnimSpriteGfx_TmPhoenixEmber, 0x0080, gBattleAnimSpritePal_TmPhoenixEmber),
+    BATTLE_ANIMATION(ANIM_TAG_TM_PHOENIX_PILLAR, gBattleAnimSpriteGfx_TmPhoenixPillar, 0x0800, gBattleAnimSpritePal_TmPhoenixPillar),
+    BATTLE_ANIMATION(ANIM_TAG_TM_PHOENIX_RING, gBattleAnimSpriteGfx_TmPhoenixRing, 0x0800, gBattleAnimSpritePal_TmPhoenixRing),
+    BATTLE_ANIMATION(ANIM_TAG_TM_TOTEM_FACE, gBattleAnimSpriteGfx_TmTotemFace, 0x1000, gBattleAnimSpritePal_TmTotemFace),
+    BATTLE_ANIMATION(ANIM_TAG_TM_TOTEM_RUNE, gBattleAnimSpriteGfx_TmTotemRune, 0x0200, gBattleAnimSpritePal_TmTotemRune),
+    BATTLE_ANIMATION(ANIM_TAG_TM_TOTEM_RING, gBattleAnimSpriteGfx_TmTotemRing, 0x0800, gBattleAnimSpritePal_TmTotemRing),
+    BATTLE_ANIMATION(ANIM_TAG_TM_TOTEM_PILLAR, gBattleAnimSpriteGfx_TmTotemPillar, 0x0800, gBattleAnimSpritePal_TmTotemPillar),
+    BATTLE_ANIMATION(ANIM_TAG_TM_TOTEM_SHARD, gBattleAnimSpriteGfx_TmTotemShard, 0x0200, gBattleAnimSpritePal_TmTotemShard),
 };
 
 const struct BattleAnimBackground gBattleAnimBackgroundTable[] =

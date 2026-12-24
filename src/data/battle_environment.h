@@ -841,6 +841,58 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .palette = gBattleEnvironmentPalette_TmEternity,
         .battleIntroSlide = BattleIntroSlide3,
     },
+    [BATTLE_ENVIRONMENT_TOTEM_NIGHT] =
+    {
+        .name = _("Night Shrine"),
+        .naturePower = CAVE_NATURE_POWER,
+        .secretPowerAnimation = CAVE_SECRET_POWER_ANIMATION,
+        .secretPowerEffect = CAVE_SECRET_POWER_EFFECT,
+        .camouflageType = CAVE_CAMOUFLAGE_TYPE,
+        .camouflageBlend = CAVE_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Cave),
+        .background = ENVIRONMENT_BACKGROUND(TmTotemNight),
+        .palette = gBattleEnvironmentPalette_TmTotemNight,
+        .battleIntroSlide = BattleIntroSlide1,
+    },
+    [BATTLE_ENVIRONMENT_TOTEM_JUNGLE] =
+    {
+        .name = _("Jungle Altar"),
+        .naturePower = CAVE_NATURE_POWER,
+        .secretPowerAnimation = CAVE_SECRET_POWER_ANIMATION,
+        .secretPowerEffect = CAVE_SECRET_POWER_EFFECT,
+        .camouflageType = CAVE_CAMOUFLAGE_TYPE,
+        .camouflageBlend = CAVE_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Cave),
+        .background = ENVIRONMENT_BACKGROUND(TmTotemJungle),
+        .palette = gBattleEnvironmentPalette_TmTotemJungle,
+        .battleIntroSlide = BattleIntroSlide1,
+    },
+    [BATTLE_ENVIRONMENT_TOTEM_FIRE] =
+    {
+        .name = _("Fire Altar"),
+        .naturePower = CAVE_NATURE_POWER,
+        .secretPowerAnimation = CAVE_SECRET_POWER_ANIMATION,
+        .secretPowerEffect = CAVE_SECRET_POWER_EFFECT,
+        .camouflageType = CAVE_CAMOUFLAGE_TYPE,
+        .camouflageBlend = CAVE_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Cave),
+        .background = ENVIRONMENT_BACKGROUND(TmTotemFire),
+        .palette = gBattleEnvironmentPalette_TmTotemFire,
+        .battleIntroSlide = BattleIntroSlide1,
+    },
+    [BATTLE_ENVIRONMENT_TOTEM_SEA] =
+    {
+        .name = _("Sunken Temple"),
+        .naturePower = CAVE_NATURE_POWER,
+        .secretPowerAnimation = CAVE_SECRET_POWER_ANIMATION,
+        .secretPowerEffect = CAVE_SECRET_POWER_EFFECT,
+        .camouflageType = CAVE_CAMOUFLAGE_TYPE,
+        .camouflageBlend = CAVE_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Cave),
+        .background = ENVIRONMENT_BACKGROUND(TmTotemSea),
+        .palette = gBattleEnvironmentPalette_TmTotemSea,
+        .battleIntroSlide = BattleIntroSlide1,
+    },
 };
 
 static const struct {

@@ -30,6 +30,7 @@
 #include "constants/battle_partner.h"
 #include "data/battle_environment.h"
 #include "tourmaline_raid.h"
+#include "tourmaline_totem.h"
 
 // .rodata
 
@@ -951,6 +952,8 @@ static u32 Tourmaline_GetLegendEnvironment(u32 species)
 
 static u32 Tourmaline_GetOpponentEnvironment(void)
 {
+    if (Tourmaline_IsTotemActive())
+        return Tourmaline_GetTotemEnvironment();
     if (Tourmaline_IsRaidActive())
         return BATTLE_ENVIRONMENT_RAID;
     if (IsTrainerBattle())
@@ -1059,6 +1062,7 @@ void LoadBattleMenuWindowGfx(void)
     LoadUserWindowBorderGfx(2, 0x22, BG_PLTT_ID(1));
     LoadPalette(gBattleTextboxPalette + 16, BG_PLTT_ID(1), PLTT_SIZE_4BPP); // Tourmaline: the dark menu frames
     Tourmaline_RaidTintPalettes(1, 1); // Tourmaline: raid colours
+    Tourmaline_TotemTintPalettes(1, 1); // Tourmaline: the colour of the aura
     LoadPalette(gBattleWindowTextPalette, BG_PLTT_ID(5), PLTT_SIZE_4BPP);
 
     if (HasAnyBattleFlags(BATTLE_TYPE_ARENA | BATTLE_TYPE_POKEDUDE)
@@ -1085,6 +1089,7 @@ void LoadBattleTextboxAndBackground(void)
     LoadPalette(gBattleTextboxPalette, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
     LoadBattleMenuWindowGfx();
     Tourmaline_RaidTintPalettes(0, 1); // Tourmaline: raid colours
+    Tourmaline_TotemTintPalettes(0, 1); // Tourmaline: the colour of the aura
     if (B_TERRAIN_BG_CHANGE == TRUE)
         DrawTerrainTypeBattleBackground();
     else
@@ -1425,6 +1430,7 @@ bool8 LoadChosenBattleElement(u8 caseId)
     case 2:
         LoadPalette(gBattleTextboxPalette, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
         Tourmaline_RaidTintPalettes(0, 2); // Tourmaline: raid colours
+        Tourmaline_TotemTintPalettes(0, 2); // Tourmaline: the colour of the aura
         break;
     case 3:
         DecompressDataWithHeaderVram(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tileset, (void *)(BG_CHAR_ADDR(2)));

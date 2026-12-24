@@ -616,7 +616,7 @@ static void CB2_InitBattleInternal(void)
     if (!IsTrainerBattle())
     {
         if (!HasAnyBattleFlags(BATTLE_TYPE_LEGENDARY | BATTLE_TYPE_PYRAMID | BATTLE_TYPE_PIKE)
-         && !Tourmaline_IsRaidActive()) // Tourmaline: the raid boss keeps the item the raid gives it
+         && !Tourmaline_IsRaidActive() && !Tourmaline_IsTotemActive()) // Tourmaline: raid bosses and totems keep their item
             SetWildMonHeldItem();
         TryFormChange(&gParties[B_TRAINER_OPPONENT_A][0], FORM_CHANGE_BEGIN_WILD_ENCOUNTER, B_TRAINER_OPPONENT_A);
         if (IsDoubleBattle())
@@ -3539,6 +3539,12 @@ static void TryDoEventsBeforeFirstTurn(void)
         gBattleStruct->eventState.beforeFirstTurn++;
         break;
     case FIRST_TURN_EVENTS_TOTEM_BOOST:
+        // Tourmaline: a totem awakens
+        if (Tourmaline_TotemOpeningPending())
+        {
+            BattleScriptPushCursorAndCallback(BattleScript_TourmalineTotemOpening);
+            return;
+        }
         // Tourmaline: the opening of a raid
         if (Tourmaline_RaidOpeningPending())
         {
@@ -3738,7 +3744,7 @@ u8 IsRunningFromBattleImpossible(enum BattlerId battler)
     enum HoldEffect holdEffect;
     u32 i;
 
-    if (FlagGet(WE_FLAG_NO_RUNNING) || Tourmaline_IsRaidActive())
+    if (FlagGet(WE_FLAG_NO_RUNNING) || Tourmaline_IsRaidActive() || (Tourmaline_IsTotemActive() && !Tourmaline_TotemAllowsRun()))
     {
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CANT_ESCAPE;
         return BATTLE_RUN_FORBIDDEN;
@@ -5893,7 +5899,7 @@ void ScriptSetTotemBoost(struct ScriptContext *ctx)
 
 bool32 IsWildMonSmart(void)
 {
-    if (Tourmaline_IsRaidActive())
+    if (Tourmaline_IsRaidActive() || Tourmaline_TotemIsSmart())
         return TRUE;
 #if WE_SMART_WILD_AI_FLAG != 0
     return (FlagGet(WE_SMART_WILD_AI_FLAG));

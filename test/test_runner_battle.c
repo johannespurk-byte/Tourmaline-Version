@@ -17,6 +17,7 @@
 #include "trainer_pools.h"
 #include "window.h"
 #include "tourmaline_raid.h"
+#include "tourmaline_totem.h"
 #include "constants/characters.h"
 #include "constants/trainers.h"
 #include "constants/abilities.h"
@@ -2073,6 +2074,7 @@ static void TearDownBattle(void)
     }
     SetCurrentDifficultyLevel(DIFFICULTY_NORMAL);
     Tourmaline_TestEndRaid(); // Tourmaline
+    Tourmaline_TestEndTotem();
 
     // Set Battle Controllers to BATTLE_CONTROLLER_NONE
     for (u32 i = 0; i < MAX_BATTLERS_COUNT; i++)

@@ -1,5 +1,6 @@
 #include "config/general.h"
 #include "config/battle.h"
+#include "constants/tourmaline_totems.h"
 #include "constants/global.h"
 #include "constants/battle.h"
 #include "constants/pokemon.h"
@@ -5087,7 +5088,7 @@ BattleScript_TourmalinePhoenixAsh::
 	flushtextbox
 	callnative BS_TourmalinePhoenixBegin
 	call BattleScript_AbilityPopUpScripting
-	playanimation BS_SCRIPTING, B_ANIM_TM_RAID_PHASE
+	playanimation BS_SCRIPTING, B_ANIM_TM_PHOENIX_ASH
 	waitanimation
 	healthbarupdate BS_SCRIPTING
 	datahpupdate BS_SCRIPTING, ASSURANCE_IGNORE
@@ -5224,43 +5225,191 @@ BattleScript_TourmalineRaidEnd:
 	callnative BS_TourmalineRaidEnd
 	return
 
-@ Tourmaline: the totem calls a partner (src/tourmaline_totem.c)
+@ Tourmaline: the totem battles (src/tourmaline_totem.c). A step that has nothing to do jumps to \skip.
+	.macro totemstep step:req, skip:req
+	callnative BS_TourmalineTotemStep
+	.byte \step
+	.4byte \skip
+	.endm
+
+	.macro totemmessage
+	printstring STRINGID_TOURMALINE_TOTEM
+	waitmessage B_WAIT_TIME_LONG
+	.endm
+
+@ the start of the battle: the totem awakens, its aura appears, then .opening
+BattleScript_TourmalineTotemOpening::
+	flushtextbox
+	totemstep TOTEM_STEP_OPEN, BattleScript_TourmalineTotemOpeningAura
+	playanimation_var BS_SCRIPTING, sB_ANIM_ARG1
+	waitanimation
+BattleScript_TourmalineTotemOpeningAura:
+	totemstep TOTEM_STEP_AURA, BattleScript_TourmalineTotemOpeningAction
+	playanimation BS_SCRIPTING, B_ANIM_STATS_CHANGE, sB_ANIM_ARG1
+	waitanimation
+	totemmessage
+BattleScript_TourmalineTotemOpeningAction:
+	totemstep TOTEM_STEP_HAS_OPENING, BattleScript_TourmalineTotemOpeningEnd
+	call BattleScript_TourmalineTotemAction
+	end3
+BattleScript_TourmalineTotemOpeningEnd:
+	call BattleScript_TourmalineTotemActionEnd
+	end3
+
+@ an action: a turning point, a pulse of the aura, rage, the opening
+BattleScript_TourmalineTotemAction::
+	flushtextbox
+	totemstep TOTEM_STEP_BEGIN, BattleScript_TourmalineTotemActionMessage
+	playanimation_var BS_SCRIPTING, sB_ANIM_ARG1
+	waitanimation
+BattleScript_TourmalineTotemActionMessage:
+	totemmessage
+	totemstep TOTEM_STEP_SPECIES, BattleScript_TourmalineTotemActionHeal
+	totemmessage
+	handleformchange BS_SCRIPTING, 0, FALSE
+	playanimation BS_SCRIPTING, B_ANIM_FORM_CHANGE
+	waitanimation
+	handleformchange BS_SCRIPTING, 1
+	switchinabilities BS_SCRIPTING
+BattleScript_TourmalineTotemActionHeal:
+	totemstep TOTEM_STEP_HEAL, BattleScript_TourmalineTotemActionItem
+	playanimation BS_SCRIPTING, B_ANIM_SIMPLE_HEAL
+	healthbarupdate BS_SCRIPTING
+	datahpupdate BS_SCRIPTING, ASSURANCE_IGNORE
+BattleScript_TourmalineTotemActionItem:
+	totemstep TOTEM_STEP_ITEM, BattleScript_TourmalineTotemActionMega
+	totemmessage
+BattleScript_TourmalineTotemActionMega:
+	totemstep TOTEM_STEP_MEGA, BattleScript_TourmalineTotemActionAbility
+	totemmessage
+	handleformchange BS_SCRIPTING, 0
+	playanimation BS_SCRIPTING, B_ANIM_MEGA_EVOLUTION
+	waitanimation
+	handleformchange BS_SCRIPTING, 1
+	totemstep TOTEM_STEP_MEGA_DONE, BattleScript_TourmalineTotemActionAbility
+	totemmessage
+	switchinabilities BS_SCRIPTING
+BattleScript_TourmalineTotemActionAbility:
+	totemstep TOTEM_STEP_ABILITY, BattleScript_TourmalineTotemActionStats
+	call BattleScript_AbilityPopUpScripting
+	totemmessage
+	destroyabilitypopup
+	switchinabilities BS_SCRIPTING
+BattleScript_TourmalineTotemActionStats:
+	totemstep TOTEM_STEP_STATS, BattleScript_TourmalineTotemActionMoves
+	playanimation BS_SCRIPTING, B_ANIM_STATS_CHANGE, sB_ANIM_ARG1
+	waitanimation
+	totemmessage
+BattleScript_TourmalineTotemActionMoves:
+	totemstep TOTEM_STEP_MOVES, BattleScript_TourmalineTotemActionShield
+	totemmessage
+BattleScript_TourmalineTotemActionShield:
+	totemstep TOTEM_STEP_SHIELD, BattleScript_TourmalineTotemActionWeather
+	totemstep TOTEM_STEP_SHIELD_ANIM, BattleScript_TourmalineTotemActionShieldMessage
+	playanimation_var BS_SCRIPTING, sB_ANIM_ARG1
+	waitanimation
+BattleScript_TourmalineTotemActionShieldMessage:
+	totemmessage
+BattleScript_TourmalineTotemActionWeather:
+	totemstep TOTEM_STEP_WEATHER, BattleScript_TourmalineTotemActionTerrain
+	totemmessage
+	playanimation_var BS_BATTLER_0, sB_ANIM_ARG1
+	call BattleScript_ActivateWeatherAbilities
+BattleScript_TourmalineTotemActionTerrain:
+	totemstep TOTEM_STEP_TERRAIN, BattleScript_TourmalineTotemActionRoom
+	totemmessage
+	playanimation BS_BATTLER_0, B_ANIM_RESTORE_BG
+	call BattleScript_ActivateTerrainEffects
+BattleScript_TourmalineTotemActionRoom:
+	totemstep TOTEM_STEP_ROOM, BattleScript_TourmalineTotemActionPlayer
+	playanimation_var BS_BATTLER_0, sB_ANIM_ARG1
+	totemmessage
+BattleScript_TourmalineTotemActionPlayer:
+	@ once for each of the player's Pokémon on the field
+	totemstep TOTEM_STEP_PLAYER_HIT, BattleScript_TourmalineTotemActionEnd
+	totemstep TOTEM_STEP_PLAYER_ANIM, BattleScript_TourmalineTotemActionPlayerDamage
+	playanimation_var BS_TARGET, sB_ANIM_ARG1
+	waitanimation
+BattleScript_TourmalineTotemActionPlayerDamage:
+	totemstep TOTEM_STEP_PLAYER_DAMAGE, BattleScript_TourmalineTotemActionPlayerStatus
+	healthbarupdate BS_TARGET
+	datahpupdate BS_TARGET, ASSURANCE_IGNORE
+	totemmessage
+BattleScript_TourmalineTotemActionPlayerStatus:
+	totemstep TOTEM_STEP_PLAYER_STATUS, BattleScript_TourmalineTotemActionPlayerStats
+	statusanimation BS_TARGET
+	updatestatusicon BS_TARGET
+	totemmessage
+BattleScript_TourmalineTotemActionPlayerStats:
+	totemstep TOTEM_STEP_PLAYER_STATS, BattleScript_TourmalineTotemActionPlayer
+	playanimation BS_TARGET, B_ANIM_STATS_CHANGE, sB_ANIM_ARG1
+	waitanimation
+	totemmessage
+	goto BattleScript_TourmalineTotemActionPlayer
+BattleScript_TourmalineTotemActionEnd:
+	totemstep TOTEM_STEP_END, BattleScript_TourmalineTotemReturn
+BattleScript_TourmalineTotemReturn:
+	return
+
+@ its shield has taken its last hit
+BattleScript_TourmalineTotemShatter::
+	flushtextbox
+	totemstep TOTEM_STEP_SHIELD_ANIM, BattleScript_TourmalineTotemShatterMessage
+	playanimation_var BS_SCRIPTING, sB_ANIM_ARG1
+	waitanimation
+BattleScript_TourmalineTotemShatterMessage:
+	totemmessage
+	goto BattleScript_TourmalineTotemActionEnd
+
+@ the totem calls a partner
 BattleScript_TourmalineTotemCall::
 	flushtextbox
-	callnative BS_TourmalineTotemCallBegin
+	totemstep TOTEM_STEP_CALL, BattleScript_TourmalineTotemReturn
 	printstring STRINGID_TOURMALINE_TOTEM
 	waitmessage B_WAIT_TIME_MED
-	playanimation BS_SCRIPTING, B_ANIM_TM_TOTEM_CALL
+	totemstep TOTEM_STEP_CALL_ANIM, BattleScript_TourmalineTotemCallSendOut
+	playanimation_var BS_SCRIPTING, sB_ANIM_ARG1
 	waitanimation
-	callnative BS_TourmalineTotemCallPartner
+BattleScript_TourmalineTotemCallSendOut:
+	totemstep TOTEM_STEP_SEND_OUT, BattleScript_TourmalineTotemCallEffects
 	getswitchedmondata BS_SCRIPTING
 	switchindataupdate BS_SCRIPTING
 	hpthresholds BS_SCRIPTING
 	switchinanim BS_SCRIPTING, FALSE, FALSE
 	waitstate
-	callnative BS_TourmalineTotemArrived
-	printstring STRINGID_TOURMALINE_TOTEM
-	waitmessage B_WAIT_TIME_LONG
-	callnative BS_TourmalineTotemPartnerAura
-	.4byte BattleScript_TourmalineTotemCallEffects
-	playanimation BS_SCRIPTING, B_ANIM_TOTEM_FLARE
+	totemstep TOTEM_STEP_ARRIVED, BattleScript_TourmalineTotemCallEffects
+	totemmessage
+	totemstep TOTEM_STEP_ARRIVE_ANIM, BattleScript_TourmalineTotemCallAura
+	playanimation_var BS_SCRIPTING, sB_ANIM_ARG1
 	waitanimation
-	printstring STRINGID_TOURMALINE_TOTEM
-	waitmessage B_WAIT_TIME_LONG
+BattleScript_TourmalineTotemCallAura:
+	totemstep TOTEM_STEP_PARTNER_AURA, BattleScript_TourmalineTotemCallEffects
+	totemmessage
 BattleScript_TourmalineTotemCallEffects:
 	switchineffects BS_SCRIPTING
 	switchinevents
-	callnative BS_TourmalineTotemCallEnd
+	totemstep TOTEM_STEP_END, BattleScript_TourmalineTotemReturn
 	return
 
-@ Tourmaline: a partner fainted, the totem gets stronger
-BattleScript_TourmalineTotemAnger::
-	callnative BS_TourmalineTotemAnger
-	.4byte BattleScript_TourmalineTotemAngerEnd
-	playanimation BS_SCRIPTING, B_ANIM_TOTEM_FLARE
+@ the totem is beaten; its fainting follows
+BattleScript_TourmalineTotemVictory::
+	totemstep TOTEM_STEP_VICTORY_ANIM, BattleScript_TourmalineTotemVictoryMessage
+	playanimation_var BS_SCRIPTING, sB_ANIM_ARG1
 	waitanimation
-	printstring STRINGID_TOURMALINE_TOTEM
-	waitmessage B_WAIT_TIME_LONG
-BattleScript_TourmalineTotemAngerEnd:
-	callnative BS_TourmalineTotemCallEnd
+BattleScript_TourmalineTotemVictoryMessage:
+	totemstep TOTEM_STEP_VICTORY, BattleScript_TourmalineTotemReturn
+	totemmessage
+	goto BattleScript_TourmalineTotemActionEnd
+
+@ .immune: a status or a lowered stat does not get through
+BattleScript_TourmalineTotemProtected::
+	pause B_WAIT_TIME_SHORT
+	totemmessage
+	return
+
+@ .turnLimit: the totem leaves
+BattleScript_TourmalineTotemTimeUp::
+	flushtextbox
+	totemstep TOTEM_STEP_TIME_UP, BattleScript_TourmalineTotemReturn
+	totemmessage
 	return

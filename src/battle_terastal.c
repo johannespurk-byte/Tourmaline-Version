@@ -1,6 +1,7 @@
 #include "global.h"
 #include "tourmaline_difficulty.h"
 #include "tourmaline_raid.h"
+#include "tourmaline_totem.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -76,7 +77,7 @@ bool32 CanTerastallize(enum BattlerId battler)
         return FALSE;
 
     // Tourmaline: the raid type decides who may Terastallize
-    if (Tourmaline_RaidBlocksGimmick(battler, GIMMICK_TERA))
+    if (Tourmaline_RaidBlocksGimmick(battler, GIMMICK_TERA) || Tourmaline_TotemBlocksGimmick(battler, GIMMICK_TERA))
         return FALSE;
 
     // Tourmaline: only raids and boss battles allow Terastallization
@@ -91,7 +92,7 @@ bool32 CanTerastallize(enum BattlerId battler)
     {
         // Skip all other checks in this block, go to HasTrainerUsedGimmick
     }
-    else if (Tourmaline_RaidGrantsGimmick(battler, GIMMICK_TERA))
+    else if (Tourmaline_RaidGrantsGimmick(battler, GIMMICK_TERA) || Tourmaline_TotemGrantsGimmick(battler, GIMMICK_TERA))
     {
         // Tourmaline: a Tera raid lends the player the power, no Tera Orb charge needed
     }

@@ -1083,7 +1083,7 @@ static void Cmd_healthbarupdate(void)
         return;
 
     if (gBattleStruct->passiveHpUpdate[battler] > 0) // Tourmaline: raid boss phases
-        gBattleStruct->passiveHpUpdate[battler] = Tourmaline_RaidAdjustDamage(battler, gBattleStruct->passiveHpUpdate[battler]);
+        gBattleStruct->passiveHpUpdate[battler] = Tourmaline_TotemAdjustDamage(battler, Tourmaline_RaidAdjustDamage(battler, gBattleStruct->passiveHpUpdate[battler]), FALSE);
     if (gBattleStruct->passiveHpUpdate[battler] > 0) // Tourmaline: Phoenix Ash
         gBattleStruct->passiveHpUpdate[battler] = Tourmaline_PhoenixAdjustDamage(battler, gBattleStruct->passiveHpUpdate[battler]);
     BtlController_EmitHealthBarUpdate(battler, B_COMM_TO_CONTROLLER, min(gBattleStruct->passiveHpUpdate[battler], 10000));
@@ -1108,7 +1108,7 @@ static void Cmd_datahpupdate(void)
     }
     else
     {
-        gBattleStruct->passiveHpUpdate[battler] = Tourmaline_RaidAdjustDamage(battler, gBattleStruct->passiveHpUpdate[battler]);
+        gBattleStruct->passiveHpUpdate[battler] = Tourmaline_TotemAdjustDamage(battler, Tourmaline_RaidAdjustDamage(battler, gBattleStruct->passiveHpUpdate[battler]), FALSE);
         gBattleStruct->passiveHpUpdate[battler] = Tourmaline_PhoenixAdjustDamage(battler, gBattleStruct->passiveHpUpdate[battler]);
         if (gBattleMons[battler].hp > gBattleStruct->passiveHpUpdate[battler])
             gBattleMons[battler].hp -= gBattleStruct->passiveHpUpdate[battler];
@@ -6568,12 +6568,18 @@ static bool32 DoFaintedEffectsBlock(void)
             gBattleStruct->eventState.faintedEffects++;
             break;
         case FAINTED_EFFECTS_BLOCK_VICTORY_CATCH:
+            if (Tourmaline_TotemVictoryPending(gBattlerFainted)) // Tourmaline: runs again after the script
+            {
+                BattleScriptCall(BattleScript_TourmalineTotemVictory);
+                return TRUE;
+            }
             if (IsVictoryCatch()
              && gBattleStruct->victoryCatchState != VICTORY_CATCH_FAINTED
              && !IsOnPlayerSide(gBattlerFainted))
             {
                 u8 hp = 1;
                 Tourmaline_RaidPrepareCatch(gBattlerFainted);
+                Tourmaline_TotemPrepareCatch(gBattlerFainted);
                 SetMonData(GetBattlerMon(gBattlerFainted), MON_DATA_HP, &hp);
                 BattleScriptCall(BattleScript_WildBattleVictory);
                 gBattleStruct->eventState.faintedEffects++;
@@ -9322,53 +9328,6 @@ void BS_TryDoMoveEffectsBeforeMoves(void)
     }
 
     gBattlescriptCurrInstr = cmd->nextInstr;
-}
-
-// Tourmaline: the steps of BattleScript_TourmalineTotemCall and _TotemAnger
-void BS_TourmalineTotemCallBegin(void)
-{
-    NATIVE_ARGS();
-    Tourmaline_TotemCallBegin();
-    gBattlescriptCurrInstr = cmd->nextInstr;
-}
-
-void BS_TourmalineTotemCallPartner(void)
-{
-    NATIVE_ARGS();
-    Tourmaline_TotemCallPartner();
-    gBattlescriptCurrInstr = cmd->nextInstr;
-}
-
-void BS_TourmalineTotemArrived(void)
-{
-    NATIVE_ARGS();
-    Tourmaline_TotemArrived();
-    gBattlescriptCurrInstr = cmd->nextInstr;
-}
-
-void BS_TourmalineTotemPartnerAura(void)
-{
-    NATIVE_ARGS(const u8 *skipInstr);
-    if (Tourmaline_TotemPartnerAura())
-        gBattlescriptCurrInstr = cmd->nextInstr;
-    else
-        gBattlescriptCurrInstr = cmd->skipInstr;
-}
-
-void BS_TourmalineTotemCallEnd(void)
-{
-    NATIVE_ARGS();
-    Tourmaline_TotemCallEnd();
-    gBattlescriptCurrInstr = cmd->nextInstr;
-}
-
-void BS_TourmalineTotemAnger(void)
-{
-    NATIVE_ARGS(const u8 *skipInstr);
-    if (Tourmaline_TotemAnger())
-        gBattlescriptCurrInstr = cmd->nextInstr;
-    else
-        gBattlescriptCurrInstr = cmd->skipInstr;
 }
 
 // Tourmaline: the steps of BattleScript_TourmalineRaidPhase

@@ -1136,7 +1136,8 @@ struct Bag
 #define TOURMALINE_FIRST_SECRET_CODES 1024
 #define TOURMALINE_FIRST_RAIDS        512
 #define TOURMALINE_MAX_SECRET_CODES 1280
-#define TOURMALINE_MAX_RAIDS        1024
+#define TOURMALINE_MAX_RAIDS        768
+#define TOURMALINE_MAX_TOTEMS       256 // the last bit is used by Tourmaline_MoveOldTotemWin
 
 struct SaveBlock1
 {
@@ -1261,6 +1262,7 @@ struct SaveBlock1
     u8 tourmalineRaidBits[TOURMALINE_FIRST_RAIDS / 8];
     u8 tourmalineCodeBits2[(TOURMALINE_MAX_SECRET_CODES - TOURMALINE_FIRST_SECRET_CODES) / 8];
     u8 tourmalineRaidBits2[(TOURMALINE_MAX_RAIDS - TOURMALINE_FIRST_RAIDS) / 8];
+    u8 tourmalineTotemBits[TOURMALINE_MAX_TOTEMS / 8];
     u8 tourmalineDexSeen2[NUM_DEX_FLAG_BYTES_EXTRA];
     u8 tourmalineDexCaught2[NUM_DEX_FLAG_BYTES_EXTRA];
     // sizeof: 0x3???

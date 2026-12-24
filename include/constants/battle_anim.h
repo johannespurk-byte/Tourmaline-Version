@@ -425,7 +425,17 @@
 #define ANIM_TAG_TATSUGIRI_DROOPY           (ANIM_SPRITES_START + 410)
 #define ANIM_TAG_TATSUGIRI_STRETCHY         (ANIM_SPRITES_START + 411)
 #define ANIM_TAG_SAFARI_BAIT                (ANIM_SPRITES_START + 412)
-#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_SAFARI_BAIT + 1)
+#define ANIM_TAG_TM_PHOENIX_WING            (ANIM_SPRITES_START + 413)
+#define ANIM_TAG_TM_PHOENIX_FEATHER         (ANIM_SPRITES_START + 414)
+#define ANIM_TAG_TM_PHOENIX_EMBER           (ANIM_SPRITES_START + 415)
+#define ANIM_TAG_TM_PHOENIX_PILLAR          (ANIM_SPRITES_START + 416)
+#define ANIM_TAG_TM_PHOENIX_RING            (ANIM_SPRITES_START + 417)
+#define ANIM_TAG_TM_TOTEM_FACE              (ANIM_SPRITES_START + 418)
+#define ANIM_TAG_TM_TOTEM_RUNE              (ANIM_SPRITES_START + 419)
+#define ANIM_TAG_TM_TOTEM_RING              (ANIM_SPRITES_START + 420)
+#define ANIM_TAG_TM_TOTEM_PILLAR            (ANIM_SPRITES_START + 421)
+#define ANIM_TAG_TM_TOTEM_SHARD             (ANIM_SPRITES_START + 422)
+#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_TM_TOTEM_SHARD + 1)
 
 // battlers
 enum AnimBattler
@@ -618,7 +628,30 @@ enum AnimBattler
 #define B_ANIM_TM_AURORA                69
 #define B_ANIM_TM_ECLIPSE               70
 #define B_ANIM_TM_TOTEM_CALL            71 // Tourmaline: the totem calls for help
-#define NUM_B_ANIMS_GENERAL             72
+#define B_ANIM_TM_PHOENIX_ASH           72 // Tourmaline: Phoenix Ash: burns to ashes and rises again
+#define B_ANIM_TM_TOTEM_AWAKEN          73 // Tourmaline: the totem battle begins
+#define B_ANIM_TM_TOTEM_ARRIVE          74 // Tourmaline: a helper has arrived
+#define B_ANIM_TM_TOTEM_RAGE            75 // Tourmaline: a helper was beaten
+#define B_ANIM_TM_TOTEM_STAGE           76 // Tourmaline: a turning point
+#define B_ANIM_TM_TOTEM_SHIELD          77 // Tourmaline: its shield rises
+#define B_ANIM_TM_TOTEM_PULSE           78 // Tourmaline: its aura hits the player's Pokémon
+#define B_ANIM_TM_TOTEM_VICTORY         79 // Tourmaline: the totem is beaten
+#define B_ANIM_TM_TOTEM_SHATTER         80 // Tourmaline: its shield shatters
+#define NUM_B_ANIMS_GENERAL             81
+
+// Tourmaline: particle streams for AnimTask_TmEmit (src/battle_anim_tourmaline.c)
+#define TM_EMIT_ASH                     0
+#define TM_EMIT_SPARKS                  1
+#define TM_EMIT_GATHER                  2
+#define TM_EMIT_FEATHER_BURST           3
+#define TM_EMIT_FEATHER_FALL            4
+#define TM_EMIT_RUNE_RISE               5
+#define TM_EMIT_RUNE_GATHER             6
+#define TM_EMIT_RUNE_ORBIT              7
+#define TM_EMIT_RUNE_BURST              8
+#define TM_EMIT_SHARDS                  9
+#define TM_EMIT_RUBBLE                  10
+
 
 // special animations table (sBattleAnims_Special)
 #define B_ANIM_LVL_UP                   0

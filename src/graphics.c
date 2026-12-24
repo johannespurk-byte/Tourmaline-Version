@@ -45,6 +45,26 @@ const u16 gBattleAnimSpritePal_OmegaSymbol[] = INCGFX_U16("graphics/battle_anims
 
 const u32 gBattleAnimSpriteGfx_TeraSymbol[] = INCGFX_U32("graphics/battle_anims/sprites/tera_symbol.png", ".4bpp.smol");
 const u16 gBattleAnimSpritePal_TeraSymbol[] = INCGFX_U16("graphics/battle_anims/sprites/tera_symbol.png", ".gbapal");
+const u32 gBattleAnimSpriteGfx_TmPhoenixWing[] = INCGFX_U32("graphics/battle_anims/sprites/tm_phoenix_wing.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_TmPhoenixWing[] = INCGFX_U16("graphics/battle_anims/sprites/tm_phoenix_wing.png", ".gbapal");
+const u32 gBattleAnimSpriteGfx_TmPhoenixFeather[] = INCGFX_U32("graphics/battle_anims/sprites/tm_phoenix_feather.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_TmPhoenixFeather[] = INCGFX_U16("graphics/battle_anims/sprites/tm_phoenix_feather.png", ".gbapal");
+const u32 gBattleAnimSpriteGfx_TmPhoenixEmber[] = INCGFX_U32("graphics/battle_anims/sprites/tm_phoenix_ember.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_TmPhoenixEmber[] = INCGFX_U16("graphics/battle_anims/sprites/tm_phoenix_ember.png", ".gbapal");
+const u32 gBattleAnimSpriteGfx_TmPhoenixPillar[] = INCGFX_U32("graphics/battle_anims/sprites/tm_phoenix_pillar.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_TmPhoenixPillar[] = INCGFX_U16("graphics/battle_anims/sprites/tm_phoenix_pillar.png", ".gbapal");
+const u32 gBattleAnimSpriteGfx_TmPhoenixRing[] = INCGFX_U32("graphics/battle_anims/sprites/tm_phoenix_ring.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_TmPhoenixRing[] = INCGFX_U16("graphics/battle_anims/sprites/tm_phoenix_ring.png", ".gbapal");
+const u32 gBattleAnimSpriteGfx_TmTotemFace[] = INCGFX_U32("graphics/battle_anims/sprites/tm_totem_face.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_TmTotemFace[] = INCGFX_U16("graphics/battle_anims/sprites/tm_totem_face.png", ".gbapal");
+const u32 gBattleAnimSpriteGfx_TmTotemRune[] = INCGFX_U32("graphics/battle_anims/sprites/tm_totem_rune.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_TmTotemRune[] = INCGFX_U16("graphics/battle_anims/sprites/tm_totem_rune.png", ".gbapal");
+const u32 gBattleAnimSpriteGfx_TmTotemRing[] = INCGFX_U32("graphics/battle_anims/sprites/tm_totem_ring.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_TmTotemRing[] = INCGFX_U16("graphics/battle_anims/sprites/tm_totem_ring.png", ".gbapal");
+const u32 gBattleAnimSpriteGfx_TmTotemPillar[] = INCGFX_U32("graphics/battle_anims/sprites/tm_totem_pillar.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_TmTotemPillar[] = INCGFX_U16("graphics/battle_anims/sprites/tm_totem_pillar.png", ".gbapal");
+const u32 gBattleAnimSpriteGfx_TmTotemShard[] = INCGFX_U32("graphics/battle_anims/sprites/tm_totem_shard.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_TmTotemShard[] = INCGFX_U16("graphics/battle_anims/sprites/tm_totem_shard.png", ".gbapal");
 
 const u32 gBattleAnimSpriteGfx_FlashCannonBall[] = INCGFX_U32("graphics/battle_anims/sprites/flash_cannon_ball.png", ".4bpp.smol");
 const u16 gBattleAnimSpritePal_FlashCannonBall[] = INCGFX_U16("graphics/battle_anims/sprites/flash_cannon_ball.png", ".gbapal");

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "tourmaline_raid.h"
+#include "tourmaline_totem.h"
 #include "tourmaline_lang.h"
 #include "tourmaline_names.h"
 #include "malloc.h"
@@ -2278,6 +2279,7 @@ static void MoveBattleBarGraphically(enum BattlerId battler, u8 whichBar)
 
             CpuCopy32(GetHealthboxElementGfxPtr(barElementId) + array[i] * 32, tile, 32);
             Tourmaline_RaidMarkHpBar(battler, i, (u8 *)tile);
+            Tourmaline_TotemMarkHpBar(battler, i, (u8 *)tile);
             if (i < 2)
                 CpuCopy32(tile, (void *)(OBJ_VRAM0 + (gSprites[healthbarSpriteId].oam.tileNum + 2 + i) * TILE_SIZE_4BPP), 32);
             else

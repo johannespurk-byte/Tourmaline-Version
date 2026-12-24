@@ -1363,5 +1363,71 @@
         )
         .levelUpLearnset = sCrescendrakeLevelUpLearnset,
         .teachableLearnset = sCrescendrakeTeachableLearnset,
+        .formSpeciesIdTable = sCrescendrakeFormSpeciesIdTable,
+        .formChangeTable = sCrescendrakeFormChangeTable,
     },
+
+#if P_MEGA_EVOLUTIONS
+    [SPECIES_CRESCENDRAKE_MEGA] =
+    {
+        .baseHP        = 95,
+        .baseAttack    = 105,
+        .baseDefense   = 110,
+        .baseSpeed     = 105,
+        .baseSpAttack  = 170,
+        .baseSpDefense = 115,
+        .types = MON_TYPES(TYPE_DRAGON, TYPE_SOUND),
+        .catchRate = 45,
+        .expYield = 315,
+        .evYield_SpAttack = 3,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 40,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_CRESCENDO, ABILITY_CRESCENDO, ABILITY_CRESCENDO },
+        .bodyColor = BODY_COLOR_BLUE,
+        .speciesName = _("Crescendrake"),
+        .cryId = CRY_CRESCENDRAKE_MEGA,
+        .natDexNum = NATIONAL_DEX_CRESCENDRAKE,
+        .categoryName = _("Maestro"),
+        .height = 26,
+        .weight = 2240,
+        .description = COMPOUND_STRING(
+            "Organ pipes grow from its back, and its\n"
+            "heart beats like a drum. Whoever hears\n"
+            "the final chord will remember it for a\n"
+            "lifetime."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 290,
+        .trainerOffset = 1,
+        .frontPic = gMonFrontPic_CrescendrakeMega,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 1,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 8),
+            ANIMCMD_FRAME(1, 18),
+            ANIMCMD_FRAME(0, 8),
+            ANIMCMD_FRAME(1, 18),
+            ANIMCMD_FRAME(0, 4),
+        ),
+        .frontAnimId = ANIM_GROW_VIBRATE,
+        .backPic = gMonBackPic_CrescendrakeMega,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 1,
+        .backAnimId = BACK_ANIM_CONCAVE_ARC_LARGE,
+        .palette = gMonPalette_CrescendrakeMega,
+        .shinyPalette = gMonShinyPalette_CrescendrakeMega,
+        .iconSprite = gMonIcon_CrescendrakeMega,
+        .iconPalIndex = 2,
+        SHADOW(0, 10, SHADOW_SIZE_L)
+        .levelUpLearnset = sCrescendrakeLevelUpLearnset,
+        .teachableLearnset = sCrescendrakeTeachableLearnset,
+        .isMegaEvolution = TRUE,
+        .formSpeciesIdTable = sCrescendrakeFormSpeciesIdTable,
+        .formChangeTable = sCrescendrakeFormChangeTable,
+    },
+
+#endif //P_MEGA_EVOLUTIONS
 

@@ -21,7 +21,7 @@ Common_EventScript_TotemGuide::
 	copyvar VAR_0x8004, VAR_0x8006
 	special Tourmaline_StartTotemBattle
 	waitstate
-	specialvar VAR_RESULT, Tourmaline_FinishRaid
+	specialvar VAR_RESULT, Tourmaline_FinishTotem
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_TotemGuideEnd
 	msgbox gStringVar4, MSGBOX_DEFAULT
 Common_EventScript_TotemGuideEnd:

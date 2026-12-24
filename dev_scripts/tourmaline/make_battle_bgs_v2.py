@@ -1590,6 +1590,155 @@ def s_raid(img, rng):
     floor_lava(['3a2836', '34242f', '2c1e28', '241820'], 'ff60c0', 'ffd0f0')(img, rng)
     floor_reflect(img, 'ff60c0', HZ, 10, 0.3)
 
+# --- totem arenas: each has its own place, with carved poles that watch the battle
+def totem_pole(img, x, y1, faces, cols, eye, w=6, fh=13):
+    """faces from the ground up; cols = dark, mid, lit, edge"""
+    dk, md, lt, ed = cols
+    for f in range(faces):
+        yb = y1 - f * fh
+        for y in range(yb - fh, yb):
+            k = y - (yb - fh)
+            half = w - (1 if k in (0, fh - 1) else 0)
+            for xx in range(x - half, x + half + 1):
+                u = (xx - x) / half
+                c = lt if u < -0.45 else (md if u < 0.4 else dk)
+                if k in (0, fh - 1) or abs(xx - x) == half:
+                    c = ed
+                img.set(xx, y, c)
+        t = yb - fh
+        for s in (-1, 1):
+            for k in range(3):                      # brow, eye
+                img.set(x + s * (1 + k), t + 4 - k // 2, ed)
+                img.set(x + s * (2 + k // 2), t + 5, eye)
+            img.set(x + s * 2, t + 6, eye)
+        for k in range(3):
+            img.set(x, t + 5 + k, lt)
+        img.set(x - 1, t + 7, md); img.set(x + 1, t + 7, ed)
+        for k in range(-3, 4):
+            img.set(x + k, t + 10, ed if k % 2 else lt)
+            img.set(x + k, t + 9, ed)
+        if f % 2:                                    # wings on every second face
+            for s in (-1, 1):
+                for k in range(1, 9):
+                    for j in range(max(1, 5 - k // 2)):
+                        img.set(x + s * (w + k), t + 3 - k // 3 + j, lt if j == 0 else (md if j < 3 else ed))
+    t = y1 - faces * fh
+    for s in (-1, 1):
+        for k in range(6):
+            img.set(x + s * (w - 3 + k // 2), t - k, lt if s < 0 else md)
+            img.set(x + s * (w - 2 + k // 2), t - k, ed)
+
+def brazier(img, x, y, flame, core, stone=('5a5060', '2a2430')):
+    glow(img, x, y - 5, 15, flame, 0.45)
+    for k in range(8):
+        half = max(0, int(2.6 - k * 0.33 + (0.7 if k % 3 == 1 else 0)))
+        for dx in range(-half, half + 1):
+            img.set(x + dx + (1 if k > 5 else 0), y - 2 - k, core if abs(dx) < half and k < 5 else flame)
+    for dx in range(-4, 5):
+        img.set(x + dx, y - 1, stone[0]); img.set(x + dx, y, stone[1] if dx > 0 else stone[0])
+    for k in range(1, 6):
+        img.set(x - 1, y + k, stone[0]); img.set(x, y + k, stone[0]); img.set(x + 1, y + k, stone[1])
+
+@scene('totem_night', 'cave', 211,
+       plat(('6a5a8c', '53466f', '3d3354'), ('2c2440', '141020'), 'a890d8', '0a0812', thick=6,
+            rings=[('b070ff', 0.42, 0.48), ('b070ff', 0.84, 0.9)], glow=('9050f0', 0.6), cracks=('b070ff', 'ecd8ff', 4), bands=3))
+def s_totem_night(img, rng):
+    rows(img, 0, HZ, ['0c0820', '1c1038', '3a1c60', '64348c'])
+    stars(img, rng, 60, ('d8c8ff', '9078c8', 'ffffff'))
+    moon(img, 176, 19, 15, 'f0dcff', 'c49cf0', 'a060f0')
+    ridge(img, heights(212, 40, 14, 5, 4), '3a2860', '281a48', '180f30', rim='7a58b8')
+    for x in (112, 146, 206, 240):                  # broken pillars of the shrine
+        h = 14 + (x * 7) % 11
+        for y in range(HZ - h, HZ):
+            for dx in range(-4, 5):
+                c = '6c5a94' if dx < -1 else ('4c3e70' if dx < 2 else '2c2246')
+                img.set(x + dx, y, '1a1230' if y % 9 == 0 else c)
+        for dx in range(-6, 7):
+            img.set(x + dx, HZ - h - 1, '9480c0'); img.set(x + dx, HZ - h, '3a2e58')
+    totem_pole(img, 128, HZ, 3, ('2c2246', '4c3e70', '7a68a8', '140e26'), 'f08cff')
+    totem_pole(img, 224, HZ, 3, ('2c2246', '4c3e70', '7a68a8', '140e26'), 'f08cff')
+    totem_pole(img, 18, HZ, 3, ('2c2246', '4c3e70', '7a68a8', '140e26'), 'f08cff')
+    rows(img, HZ, H, ['4a3c68', '40345c', '342a4c', '28203c'])
+    floor_stone(['4a3c68', '40345c', '342a4c', '28203c'], '1c1430', '5c4c80')(img, rng)
+    floor_reflect(img, 'a060f0', HZ, 12, 0.35)
+    scatter(img, rng, 9, spark('c890ff'))
+
+@scene('totem_jungle', 'tall_grass', 221,
+       plat(('b0b078', '96985f', '788048'), ('566038', '2e3820'), 'd8e0a0', '1c2414', thick=6,
+            rings=[('5c8c38', 0.44, 0.5), ('e0c858', 0.85, 0.9)], bands=3))
+def s_totem_jungle(img, rng):
+    rows(img, 0, HZ, ['2c6058', '4c9070', '88bc7c', 'd0e08c'])
+    glow(img, 176, 8, 50, 'f8f4b0', 0.6)
+    treeline(img, rng, 28, 5, 10, 15, ('6caa6c', '4c8c5c', '387450', '2c6048'), seed=3)
+    treeline(img, rng, 40, 3, 8, 12, ('4c9440', '347434', '24582c', '183f22'), seed=9)
+    for y in range(26, HZ):                         # a stepped altar in the distance
+        step = (y - 26) // 5
+        for x in range(176 - 14 - step * 7, 176 + 15 + step * 7):
+            img.set(x, y, 'd0c890' if (y - 26) % 5 == 0 else ('a09c68' if x < 176 else '808050'))
+    for y in range(31, HZ):
+        for x in range(173, 180):
+            img.set(x, y, '3c3c28' if y % 3 else 'b8b480')
+    wood = ('7c4428', 'a86434', 'd89450', '40200f')
+    totem_pole(img, 126, HZ + 1, 3, wood, 'fff078'); totem_pole(img, 228, HZ + 1, 3, wood, 'fff078'); totem_pole(img, 20, HZ + 1, 3, wood, 'fff078')
+    for x0 in range(4, W, 23):                      # lianas
+        n = 5 + (x0 * 13) % 13
+        for y in range(n):
+            img.set(x0 + (1 if y % 5 > 2 else 0), y, '1f5030'); img.set(x0 + 1 + (1 if y % 5 > 2 else 0), y, '3c8038')
+    rows(img, HZ, H, ['6c9c48', '5c8c40', '4c7c38', '3c6830'])
+    scatter(img, rng, 26, tuft(('a8d060', '78ac48', '3c6830')))
+    scatter(img, rng, 9, blade(('c0e070', '6c9c48', '345c2c')))
+    scatter(img, rng, 5, flower('f070a0', 'ffd0e0'))
+    scatter(img, rng, 5, pebble('c8c090', '908c60', '4c5030'))
+
+@scene('totem_fire', 'rock', 231,
+       plat(('705048', '583c38', '42292a'), ('301c20', '160a0e'), 'c07048', '0c0406', thick=6,
+            rings=[('ff9030', 0.43, 0.49), ('ff5818', 0.85, 0.91)], glow=('ff5010', 0.7), cracks=('ff7020', 'fff0a0', 5), bands=3))
+def s_totem_fire(img, rng):
+    rows(img, 0, HZ, ['200810', '501018', '982818', 'f07028'])
+    ridge(img, heights(232, 30, 16, 4, 4), '5c2020', '401418', '280c12', rim='e06028')
+    for x in range(W):                              # a wall of flames on the horizon
+        h = 9 + 7 * math.sin(x / W * math.tau * 8) * math.sin(x / W * math.tau * 5 + 1) + 5 * hn(x // 2 % 128, 3, 233)
+        for y in range(int(HZ - h), HZ):
+            t = (y - (HZ - h)) / h
+            img.set(x, y, 'f04818' if t < 0.28 else ('ff8028' if t < 0.55 else ('ffc048' if t < 0.82 else 'fff0a0')))
+    stone = ('30181c', '583030', '905040', '14080a')
+    totem_pole(img, 126, HZ, 3, stone, 'ffe060'); totem_pole(img, 228, HZ, 3, stone, 'ffe060'); totem_pole(img, 20, HZ, 3, stone, 'ffe060')
+    for _ in range(46):
+        img.set(rng.randrange(W), rng.randrange(HZ - 10), rng.choice(('ffa040', 'ffe080', 'e05020')))
+    floor_lava(['5a3430', '4c2a28', '3e2020', '2e1618'], 'ff6818', 'ffe880')(img, rng)
+    floor_reflect(img, 'ff7020', HZ, 12, 0.45)
+
+@scene('totem_sea', 'underwater', 241,
+       plat(('b8dcd0', '90c0b8', '689c9c'), ('407078', '1c3c4c'), 'e8fff0', '102834', thick=6,
+            rings=[('40e0d0', 0.43, 0.49), ('f0e090', 0.85, 0.9)], glow=('30c8d0', 0.45), bands=3))
+def s_totem_sea(img, rng):
+    rows(img, 0, HZ, ['a0f0f0', '4cb8d8', '2080b8', '145890'])
+    for k, x0 in enumerate((24, 70, 118, 168, 214)):  # light falls in from above
+        for y in range(HZ):
+            for x in range(int(x0 + y * 0.5), int(x0 + y * 0.5 + 7 + y * 0.12)):
+                img.blend(x, y, 'e0fff8', 0.38 * (1 - y / HZ))
+    ridge(img, heights(242, 40, 10, 5, 3), '1c6c98', '145884', '104870')
+    for x in (108, 148, 206, 246):                  # columns of the temple
+        h = 26 if x in (148, 206) else 15 + x % 7
+        for y in range(HZ - h, HZ):
+            for dx in range(-4, 5):
+                img.set(x + dx, y, 'b0e0d8' if dx < -2 else ('5c9ca8' if dx % 3 == 0 else ('84c4c4' if dx < 2 else '3c7890')))
+        for dx in range(-6, 7):
+            img.set(x + dx, HZ - h, '3c7890'); img.set(x + dx, HZ - h - 1, 'd8fff0')
+    for x in range(140, 215):                        # its roof still stands
+        img.set(x, HZ - 28, 'd8fff0'); img.set(x, HZ - 27, '84c4c4'); img.set(x, HZ - 29, '84c4c4')
+        for y in range(HZ - 29 - max(0, 9 - abs(x - 177) // 4), HZ - 29):
+            img.set(x, y, '84c4c4' if x < 177 else '5c9ca8')
+    coral = ('1c5068', '3c8890', '78c8b8', '0c2c44')
+    totem_pole(img, 127, HZ, 3, coral, 'fff0a0'); totem_pole(img, 228, HZ, 3, coral, 'fff0a0'); totem_pole(img, 20, HZ, 3, coral, 'fff0a0')
+    for _ in range(34):
+        x, y = rng.randrange(W), rng.randrange(HZ)
+        img.set(x, y, 'f0ffff'); img.set(x + 1, y, 'a0e8f0')
+    rows(img, HZ, H, ['68b8b8', '58a4ac', '4890a0', '387c90'])
+    floor_stone(['68b8b8', '58a4ac', '4890a0', '387c90'], '2c6078', '8cd4c8')(img, rng)
+    scatter(img, rng, 9, blade(('70d888', '38a070', '1c6860')))
+    scatter(img, rng, 5, spark('e0fff8'))
+
 # --- gym arenas
 CROWD = ('f0c8a0', 'e05050', '5080e0', 'f0d050', '60b060', 'f8f8f8', '303040')
 
