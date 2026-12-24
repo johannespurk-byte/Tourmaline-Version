@@ -7,7 +7,7 @@
 // Tourmaline: totem battles, the great trials. A wild double battle: the player fights alone with
 // one Pokémon (or with two, see .playerDouble); the totem has an aura and calls partners.
 // The rules are the same for every totem: no items at all (only a ball once it is beaten, if it can
-// be caught), no rewards, and a beaten totem is never fought again.
+// be caught), no rewards, and a beaten totem is gone for good. The player finds it on a map.
 // How to make a totem: src/data/tourmaline/LIESMICH.txt
 
 #define MAX_TOTEM_PARTNERS 8
@@ -36,8 +36,9 @@ struct TotemPartner
 {
     u16 species;
     u8 level;                   // 0 = the level of the totem plus .levelOffset
-    s8 levelOffset;             // 0 = 2 levels below the totem
+    s8 levelOffset;             // e.g. -2 = 2 levels below the totem
     u8 nature;                  // NATURE_ADAMANT, ...
+    u8 gender;                  // BOSS_GENDER_*
     u16 heldItem;
     u8 abilityNum;              // 0, 1 or 2 (2 = hidden ability)
     u16 ability;                // a set ability (ABILITY_...); ABILITY_NONE = the one of .abilityNum
@@ -56,38 +57,35 @@ struct TotemBattle
 {
     BOSS_COMMON_FIELDS
 
-    // ---- the aura
-    u8 partnerGuard;            // % less damage while a partner is at its side; 0 = none
-    u8 partnerHeal;             // % of its HP a partner gives back at the end of a turn; 0 = none
-    u8 adapt;                   // % less damage from a move of the same type as the last one; 0 = none
-    u8 weakness;                // TYPE_...: the first hit of this type cracks the aura (once per
-                                // turning point): its raised stats fall, the next pulse fails
+    // ==== only totems: the aura
+    u8 partnerGuard;            // % less damage while a partner is at its side
+    u8 partnerHeal;             // % of its HP a partner gives back at the end of a turn
+    u8 adapt;                   // % less damage from a move of the same type as the last one
+    u8 weakness;                // TYPE_...: a hit of this type cracks the aura
+    u8 crackStages;             // the crack: that many stages less for everything that is raised
+    bool8 crackStopsPulse;      // the crack: TRUE = the next pulse fails
+    bool8 crackRepeats;         // FALSE: once per turning point; TRUE: every hit of this type
 
-    // ---- partners and calls
-    bool8 hasRage;              // TRUE: .rage happens each time one of its partners is beaten
-    struct BossAction rage;
+    // ==== only totems: partners
+    u8 maxCalls;                // how often it calls on its own (BOSS_UNLIMITED = no limit)
     u8 callOrder;               // TOTEM_CALL_*
-    u8 maxCalls;                // how often it may call; 0 = once for every partner in the list
-    u8 firstCallTurn;           // the first turn at whose end it may call (0 or 1 = after turn 1)
-    u8 turnsBetweenCalls;       // turns it waits after a call; 0 = 1
+    bool8 callAtStart;          // TRUE: the first partner is already there when the battle begins
+    u8 firstCallTurn;           // the first turn at whose end it may call
+    u8 turnsBetweenCalls;       // turns it waits after a call
     u8 callChance;              // % chance to call at the end of a turn; 0 = always
     u8 callBelowHp;             // calls only when its HP are at or below this %; 0 = at any HP
-    bool8 callAtStart;          // TRUE: the first partner is already there when the battle begins
     bool8 partnersStay;         // TRUE: the partners keep fighting when the totem is beaten
-    u8 numPartners;
+    struct BossAction rage;     // happens each time one of its partners is beaten
     struct TotemPartner partners[MAX_TOTEM_PARTNERS];
 
-    // ---- rules for the player
+    // ==== only totems: rules
     bool8 playerDouble;         // TRUE: the player fights with two Pokémon instead of one
-    bool8 allowRun;             // TRUE: the player may run
 };
 
-// overworld (specials, VAR_0x8004 = totem id); see data/tourmaline/totem_people.inc
-void Tourmaline_StartTotemBattle(void);
+// totem_trial.c
+bool32 Tourmaline_IsTotemBeaten(u32 id);
+void Tourmaline_StartTotemBattle(void);               // VAR_0x8004 = totem id
 bool8 Tourmaline_FinishTotem(void);
-bool8 Tourmaline_IsTotemCleared(void);
-void Tourmaline_BufferTotemText(void);
-void Tourmaline_PushTotemList(void);
 void Tourmaline_MoveOldTotemWin(void);
 
 // battle

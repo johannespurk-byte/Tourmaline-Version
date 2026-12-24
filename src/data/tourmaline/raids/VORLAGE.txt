@@ -1,0 +1,179 @@
+// VORLAGE FÜR EINEN RAID. Hier steht jede Einstellung, die es gibt.
+// So geht es: Datei kopieren (raids/mein_boss.h), RAID_MEIN_BOSS ersetzen, Werte ändern,
+// alles löschen, was du nicht brauchst. Was nicht in der Datei steht, gibt es bei diesem Raid nicht.
+[RAID_MEIN_BOSS] =
+{
+    // ==== 1. WO ER STEHT
+    NAME("Mega Absol", "Mega-Absol"),       // Texte immer: erst Englisch, dann Deutsch
+    .places = { { MAP_ROUTE102, 20, 8 }, { MAP_ROUTE103, 30, 10 } }, // Karte, x, y (bis zu 4 Orte)
+    .onePlacePerDay = TRUE,                 // jeden Tag nur an einem der Orte; weglassen = an allen
+    .look = BOSS_LOOK_MEGA,                 // _POKEMON (der Boss selbst), _DEN, _MEGA, _TERA, _DYNAMAX
+    .movement = MOVEMENT_TYPE_WALK_IN_PLACE_DOWN, // wie er sich auf der Karte bewegt; weglassen = so
+    .time = BOSS_TIME_ANY,                  // _ANY immer, _DAY nur am Tag, _NIGHT nur abends und nachts
+    .dayChance = 100,                       // % Chance, dass er an einem Tag da ist
+    .minBadges = 3,                         // so viele Orden braucht man
+    .showLocked = TRUE,                     // auch ohne die Orden schon zu sehen (lehnt dann ab)
+    .neededFlag = 0,                        // FLAG_...: erst nach diesem Ereignis; 0 = egal
+    .respawnDays = 1,                       // nach einem Sieg so viele Tage weg; 0 = bleibt stehen,
+                                            // RAID_NEVER_AGAIN = nach dem ersten Sieg für immer weg
+    // Texte auf der Karte, jeder darf fehlen (dann kommt der normale Text)
+    OFFER_TEXT("A dark energy...\nFight?", "Eine dunkle Energie...\nKämpfen?"),   // beim Berühren
+    LOCKED_TEXT("Come back stronger!", "Komm stärker wieder!"),                   // zu wenig Orden
+    GO_TEXT("Here it comes!", "Da kommt es!"),                                    // nach „Ja“
+    DECLINE_TEXT("Maybe later...", "Vielleicht später..."),                       // nach „Nein“
+    WON_TEXT("You did it!", "Du hast es geschafft!"),                             // nach dem Sieg
+    LOST_TEXT("Not this time...", "Diesmal nicht..."),                            // ohne Sieg, z. B. Zeit um.
+                                            // Sind alle deine Pokémon besiegt, geht es wie immer zum Pokémon-Center.
+
+    // ==== 2. DAS POKÉMON
+    .species = SPECIES_ABSOL,
+    .levelMode = BOSS_LEVEL_PARTY,          // _PARTY wie dein stärkstes Pokémon, _FIXED genau .level,
+                                            // _AT_LEAST wie dein stärkstes, aber mindestens .level
+    .level = 30,                            // für _FIXED und _AT_LEAST
+    .levelOffset = 2,                       // + 2 Level (auch negativ)
+    .nature = NATURE_ADAMANT,
+    .gender = BOSS_GENDER_FEMALE,           // _RANDOM, _MALE, _FEMALE
+    .shiny = FALSE,
+    .heldItem = ITEM_ABSOLITE,
+    .abilityNum = 2,                        // 0, 1 oder 2 (2 = versteckte Fähigkeit)
+    .ability = ABILITY_NONE,                // oder eine beliebige Fähigkeit
+    .moves = { MOVE_NIGHT_SLASH, MOVE_PSYCHO_CUT, MOVE_SWORDS_DANCE, MOVE_QUICK_ATTACK },
+    .ivs = { 31, 31, 31, 31, 31, 31 },      // KP, Angriff, Vert., Initiative, Sp.-Ang., Sp.-Vert.
+    .evs = { 0, 252, 0, 252, 0, 0 },        // dieselbe Reihenfolge, je bis 252
+
+    // ==== 3. STÄRKE UND SCHUTZ
+    .hpPercent = 200,                       // KP in % (200 = doppelt so viele)
+    .aura = { [STAT_ATK] = 1 },             // Statuswert-Stufen von Anfang an
+    .damageCap = 50,                        // kein Treffer nimmt mehr als 50 % seiner KP
+    .immune = BOSS_IMMUNE_STATUS | BOSS_IMMUNE_STAT_DROPS, // keine Statusprobleme, keine Senkungen
+    .superEffectiveHits = 2,                // sehr effektive Treffer zählen am Schild doppelt
+
+    // ==== 4. ARENA, MUSIK UND TEXTE
+    .arena = RAID_ARENA_MEGA,               // _DEN, _MEGA, _TERA, _DYNAMAX, _PRIMAL, _MAP (wie die Karte)
+    .music = MUS_TM_VS_RAID_MEGA,           // MUS_TM_VS_RAID, _MEGA, _TERA, _DYNAMAX, _PRIMAL, _FINAL ...
+    .auraColor = RGB(22, 9, 31),            // Rot, Grün, Blau von 0 bis 31
+    TITLE("A Mega Raid begins!", "Ein Mega-Raid beginnt!"),   // Texte im Kampf, jeder darf fehlen
+    INTRO("{B_OPPONENT_MON1_NAME} appears!", "{B_OPPONENT_MON1_NAME} erscheint!"),
+    AURA_TEXT("The air trembles!", "Die Luft bebt!"),
+    VICTORY_TEXT("It is over!", "Es ist vorbei!"),
+    OWN_TEXTS(TEXT(BT_STUN, "It staggers!", "Es taumelt!"),   // jede andere Meldung, siehe
+              TEXT(BT_SHATTER, "Crash!", "Klirr!")),          // src/tourmaline/boss_texts.h
+    .anims = { .awaken = 0, .stage = 0, .pulse = 0, .playerHit = 0, .shield = 0, .shatter = 0,
+               .victory = 0, .charge = 0, .blast = 0 },       // B_ANIM_...; 0 = normal, BOSS_ANIM_NONE = keine
+
+    // ==== 5. DER KAMPF
+    .raidType = RAID_TYPE_MEGA,             // _NORMAL, _MEGA, _TERA, _DYNAMAX
+    .teraType = TYPE_NONE,                  // nur _TERA: sein Tera-Typ
+    .gigantamax = FALSE,                    // nur _DYNAMAX: als Gigadynamax
+
+    // gleich zu Beginn. Das hier ist eine Aktion: Dieselben Felder gibt es bei .pulse, .charge und .stages.
+    .opening =
+    {
+        MESSAGE("It roars!", "Es brüllt!"),
+        .anim = 0,                          // B_ANIM_...
+        .music = 0,                         // MUS_...: neue Musik ab jetzt
+        // der Boss
+        .species = SPECIES_NONE,            // verwandelt sich in ...
+        .teraType = TYPE_NONE,              // Tera-Raid: neuer Tera-Typ
+        .healPercent = 0,                   // heilt sich um ... %
+        .heldItem = ITEM_NONE,              // trägt jetzt ...
+        .megaEvolve = FALSE,                // Mega-Entwicklung (mit passendem Stein)
+        .ability = ABILITY_NONE,            // neue Fähigkeit
+        .stats = { [STAT_SPEED] = 1 },      // Statuswert-Stufen
+        .clearDrops = FALSE,                // seine gesenkten Werte werden normal
+        .cureStatus = FALSE,                // seine Statusprobleme sind weg
+        .moves = { MOVE_NONE },             // neue Attacken; MOVE_NONE = diese bleibt
+        .shield = 50,                       // 50 % weniger Schaden; BOSS_SHIELD_OFF = Schild weg
+        .shieldHits = 3,                    // zerbricht nach 3 Treffern; 0 = hält
+        // das Feld (Turns: so viele Runden; 0 = bis etwas anderes kommt)
+        .weather = BOSS_WEATHER_ECLIPSE,    // _RAIN _SUN _SANDSTORM _HAIL _SNOW _FOG _THUNDERSTORM _AURORA _ECLIPSE
+        .weatherTurns = 0,
+        .terrain = BOSS_TERRAIN_KEEP,       // _GRASSY _MISTY _ELECTRIC _PSYCHIC _TOXIC _MAGMA
+        .terrainTurns = 0,
+        .room = BOSS_ROOM_KEEP,             // _TRICK _WONDER _MAGIC
+        .roomTurns = 0,
+        // deine Pokémon
+        .playerDamage = 0,                  // nimmt ... % der KP
+        .playerDeadly = FALSE,              // TRUE = kann besiegen; sonst bleibt 1 KP
+        .playerHeal = 0,                    // heilt ... %
+        .playerCure = FALSE,                // heilt Statusprobleme
+        .playerStatus = BOSS_STATUS_NONE,   // _POISON _TOXIC _BURN _PARALYSIS _SLEEP _FREEZE _FROSTBITE
+        .playerStatusChance = 0,            // % Chance dafür; 0 = immer
+        .playerStats = { [STAT_ATK] = -1 },
+        .clearPlayerBoosts = FALSE,         // deine Steigerungen sind weg
+    },
+
+    // immer wieder am Ende einer Runde
+    .pulse =
+    {
+        .everyTurns = 3,                    // alle 3 Runden
+        .firstTurn = 2,                     // zum ersten Mal nach Runde 2; 0 = nach .everyTurns
+        .onlyBelowHp = 0,                   // nur wenn er höchstens ... % KP hat; 0 = immer
+        .action = { .playerDamage = 8 },
+    },
+
+    // der Ladeangriff: Er sammelt Energie, dann passiert .action
+    .charge =
+    {
+        .everyTurns = 5,
+        .firstTurn = 4,
+        .onlyBelowHp = 0,
+        .gatherTurns = 1,                   // so viele Runden sammelt er
+        .breakPercent = 10,                 // so viel Schaden (% seiner KP) unterbricht ihn; 0 = nichts
+        .keepsAttacking = FALSE,            // TRUE = greift beim Sammeln trotzdem an
+        .ignoresProtect = FALSE,            // TRUE = Schutzschild hilft nicht
+        MESSAGE("Its horn glows...", "Sein Horn glüht..."),
+        .action = { MESSAGE("Disaster!", "Unheil!"), .playerDamage = 60, .playerDeadly = TRUE },
+    },
+
+    // benommen: Er verliert Züge und nimmt mehr Schaden
+    .stun =
+    {
+        .moves = 1,                         // so viele Züge verliert er; 0 = nie benommen
+        .onShatter = TRUE,                  // wenn sein Schild zerbricht
+        .onInterrupt = TRUE,                // wenn der Ladeangriff unterbrochen wird
+        .extraDamage = 50,                  // solange 50 % mehr Schaden
+        .stats = { [STAT_DEF] = -1, [STAT_SPDEF] = -1 },
+    },
+
+    // die Phasen, bis zu 8, der Reihe nach
+    .stages =
+    {
+        {
+            .belowHp = 50,                  // bei 50 % KP
+            .holdAtHp = TRUE,               // kein Treffer geht vorher unter diese 50 %
+            .action = { .shield = 50, .shieldHits = 3 },
+        },
+        {
+            .lastStand = TRUE,              // wenn er besiegt würde: bleibt bei 1 KP, der Kampf geht weiter
+            .action = { .healPercent = 100, .megaEvolve = TRUE, .clearDrops = TRUE, .music = MUS_TM_VS_RAID_FINAL },
+        },
+        {
+            .atTurn = 12,                   // am Ende von Runde 12
+            .action = { .stats = { [STAT_ATK] = 2 } },
+        },
+    },
+
+    // ==== 6. REGELN
+    .playerGimmicks = BOSS_GIMMICK_MEGA | BOSS_GIMMICK_Z, // was du darfst: _MEGA _Z _ULTRA_BURST _DYNAMAX _TERA, _ALL
+    .allowBag = FALSE,                      // Items erlaubt (keine Bälle)
+    .allowRun = FALSE,                      // Flucht erlaubt
+    .simpleAi = FALSE,                      // TRUE = kämpft planlos wie ein wildes Pokémon
+    .maxFaints = 4,                         // vorbei nach 4 besiegten Pokémon von dir; 0 = egal
+    .turnLimit = 30,                        // vorbei nach Runde 30; 0 = egal
+    TURN_LIMIT_TEXT("Too slow!", "Zu langsam!"),
+    .catchMode = BOSS_CATCH_RANDOM,         // nach dem Sieg fangen: _NONE nie, _RANDOM ein Ball, _GUARANTEED sicher
+
+    // ==== 7. BEUTE
+    .rewards = { GIFT_ITEM(ITEM_ABSOLITE, 1), GIFT_MONEY(5000) }, // nur beim ersten Sieg
+    .drops =                                // bei jedem Sieg, bis zu 8 Items
+    {
+        { .item = ITEM_EXP_CANDY_M, .count = 3, .chance = 100 },
+        { .item = ITEM_NUGGET, .count = 1, .chance = 40 },
+    },
+    .money = 1000,                          // Geld pro Wurf
+    .rolls = 1,                             // so oft wird um die Beute gewürfelt
+    .bonusTurns = 12,                       // Sieg in höchstens 12 Runden ...
+    .bonusTurnRolls = 1,                    // ... gibt so viele Würfe mehr
+    .bonusNoFaintRolls = 1,                 // keins deiner Pokémon besiegt: so viele Würfe mehr
+},

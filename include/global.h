@@ -1130,14 +1130,13 @@ struct Bag
     struct ItemSlot berries[BAG_BERRIES_COUNT];
 };
 
-// Tourmaline: how many secret codes and raids the save has room for (one bit each). The first
-// 1024 codes and 512 raids are in the first arrays, the rest after them, where older saves
-// had nothing.
+// Tourmaline: how many secret codes (one bit each), raids (one bit and one byte each) and totems
+// (one bit each) the save has room for. The arrays keep the places they have in older saves.
 #define TOURMALINE_FIRST_SECRET_CODES 1024
-#define TOURMALINE_FIRST_RAIDS        512
-#define TOURMALINE_MAX_SECRET_CODES 1280
-#define TOURMALINE_MAX_RAIDS        768
-#define TOURMALINE_MAX_TOTEMS       256 // the last bit is used by Tourmaline_MoveOldTotemWin
+#define TOURMALINE_MAX_SECRET_CODES   1280
+#define TOURMALINE_MAX_RAIDS          80
+#define TOURMALINE_FIRST_RAID_DAYS    48
+#define TOURMALINE_MAX_TOTEMS         256 // the last bit is used by Tourmaline_MoveOldTotemWin
 
 struct SaveBlock1
 {
@@ -1257,11 +1256,12 @@ struct SaveBlock1
     u8 rivalName[PLAYER_NAME_LENGTH + 1];
     struct DaycareMon route5DayCareMon;
 #endif
-    // Tourmaline: one bit for each secret code redeemed and each raid won
+    // Tourmaline: secret codes redeemed, raids won, days until a raid is back, totems beaten
     u8 tourmalineCodeBits[TOURMALINE_FIRST_SECRET_CODES / 8];
-    u8 tourmalineRaidBits[TOURMALINE_FIRST_RAIDS / 8];
+    u8 tourmalineRaidBits[16];
+    u8 tourmalineRaidDays[TOURMALINE_FIRST_RAID_DAYS];
     u8 tourmalineCodeBits2[(TOURMALINE_MAX_SECRET_CODES - TOURMALINE_FIRST_SECRET_CODES) / 8];
-    u8 tourmalineRaidBits2[(TOURMALINE_MAX_RAIDS - TOURMALINE_FIRST_RAIDS) / 8];
+    u8 tourmalineRaidDays2[TOURMALINE_MAX_RAIDS - TOURMALINE_FIRST_RAID_DAYS];
     u8 tourmalineTotemBits[TOURMALINE_MAX_TOTEMS / 8];
     u8 tourmalineDexSeen2[NUM_DEX_FLAG_BYTES_EXTRA];
     u8 tourmalineDexCaught2[NUM_DEX_FLAG_BYTES_EXTRA];

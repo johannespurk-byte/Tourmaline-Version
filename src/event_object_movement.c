@@ -38,6 +38,7 @@
 #include "sound.h"
 #include "sprite.h"
 #include "task.h"
+#include "tourmaline_boss.h"
 #include "trainer_see.h"
 #include "trainer_hill.h"
 #include "util.h"
@@ -555,6 +556,10 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Hugh, OBJ_EVENT_PAL_TAG_HUGH},
     {gObjectEventPal_Mustard, OBJ_EVENT_PAL_TAG_MUSTARD},
     {gObjectEventPal_Acerola, OBJ_EVENT_PAL_TAG_ACEROLA},
+    {gObjectEventPal_RaidDen, OBJ_EVENT_PAL_TAG_RAID_DEN},
+    {gObjectEventPal_RaidMega, OBJ_EVENT_PAL_TAG_RAID_MEGA},
+    {gObjectEventPal_RaidTera, OBJ_EVENT_PAL_TAG_RAID_TERA},
+    {gObjectEventPal_RaidDynamax, OBJ_EVENT_PAL_TAG_RAID_DYNAMAX},
     {gObjectEventPal_MagmaGruntOras,          OBJ_EVENT_PAL_TAG_MAGMA_GRUNT_ORAS},
     {gPlayerCustomPalette,                  OBJ_EVENT_PAL_TAG_PLAYER_CUSTOM},
     {gObjectEventPal_Silver,                OBJ_EVENT_PAL_TAG_SILVER},
@@ -2958,7 +2963,7 @@ void TrySpawnObjectEvents(s16 cameraX, s16 cameraY)
         else if (InTrainerHill())
             objectCount = HILL_TRAINERS_PER_FLOOR;
         else
-            objectCount = gMapHeader.events->objectEventCount;
+            objectCount = gMapHeader.events->objectEventCount + Tourmaline_CountPlacesHere();
 
         for (i = 0; i < objectCount; i++)
         {
@@ -2966,7 +2971,8 @@ void TrySpawnObjectEvents(s16 cameraX, s16 cameraY)
             s16 npcX = template->x + MAP_OFFSET;
             s16 npcY = template->y + MAP_OFFSET;
 
-            if (top <= npcY && bottom >= npcY && left <= npcX && right >= npcX && !FlagGet(template->flagId))
+            if (top <= npcY && bottom >= npcY && left <= npcX && right >= npcX && !FlagGet(template->flagId)
+             && !Tourmaline_IsPlaceHidden(template))
             {
                 if (template->graphicsId == OBJ_EVENT_GFX_LIGHT_SPRITE)
                     SpawnLightSprite(npcX, npcY, cameraX, cameraY, template->trainerRange_berryTreeId); // light sprite instead
@@ -3778,10 +3784,13 @@ const struct ObjectEventTemplate *GetObjectEventTemplateByLocalIdAndMap(u8 local
     if (gSaveBlock1Ptr->location.mapNum == mapNum && gSaveBlock1Ptr->location.mapGroup == mapGroup)
     {
         templates = gSaveBlock1Ptr->objectEventTemplates;
-        count = gMapHeader.events->objectEventCount;
+        count = gMapHeader.events->objectEventCount + Tourmaline_CountPlacesHere();
     }
     else
     {
+        templates = Tourmaline_GetPlaceTemplate(localId, mapNum, mapGroup);
+        if (templates != NULL)
+            return templates;
         mapHeader = Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum);
         templates = mapHeader->events->objectEvents;
         count = mapHeader->events->objectEventCount;

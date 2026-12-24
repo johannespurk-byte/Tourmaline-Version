@@ -5,23 +5,66 @@
 #include "constants/pokemon.h"
 #include "constants/tourmaline_boss.h"
 
-// Tourmaline: what raid bosses and totems have in common. docs: src/data/tourmaline/LIESMICH.txt
+// Tourmaline: what raid bosses and totems have in common.
+// How to make or change one: src/data/tourmaline/LIESMICH.txt
 //
+//   src/data/tourmaline/           ALL settings: one file for each raid and each totem
+//
+//   src/tourmaline/boss_place.c    the places on the maps: who stands where and when, touching them
 //   src/tourmaline/boss_core.c     rules, damage, turning points, what happens at the end of a turn
 //   src/tourmaline/boss_action.c   carries out an action (struct BossAction), step by step
-//   src/tourmaline/boss_texts.h    all messages of the battles
-//   src/tourmaline/raid_battle.c   only raids: raid types, charged attack, stun, cheers
-//   src/tourmaline/raid_den.c      only raids: board, offer, unlocking, raid of the day, rank, rewards
+//   src/tourmaline/boss_texts.h    the normal texts of the battles
+//   src/tourmaline/raid_battle.c   only raids: Dynamax, Tera, charged attack, stun
+//   src/tourmaline/raid_loot.c     only raids: start, loot, days until it is back
 //   src/tourmaline/totem_battle.c  only totems: partners, adaptation, crack in the aura
-//   src/tourmaline/totem_trial.c   only totems: list of the trials, offer, saving the win
-//   data/tourmaline/               scripts of the battles and of the people
-//   src/data/tourmaline/           one file for each raid boss and each totem
+//   src/tourmaline/totem_trial.c   only totems: start, saving the win
+//   data/tourmaline/               scripts of the battles and of the places
+//
+// The rule for all settings: what is not written in the file of a boss does not exist (0 = none).
+// Only texts, music, colours and animations have a normal one that is used instead.
 
 #define MAX_BOSS_STAGES    8
+#define MAX_BOSS_PLACES    4
 
 #define BOSS_ANIM_NONE     0xFF // for every animation: play none
 #define BOSS_SHIELD_OFF    0xFF // for .shield: takes the shield away
 #define BOSS_NEXT_PARTNER  0xFF // for .callPartner: the next one in the list
+#define BOSS_UNLIMITED     0xFF // for .maxCalls: as often as it likes
+
+// ---------------------------------------------------------------- the places on the maps
+
+struct BossPlace
+{
+    u16 map;                    // MAP_...
+    s16 x, y;                   // as in Porymap; all 0 = this place is not used
+};
+
+// what stands there
+enum BossLook
+{
+    BOSS_LOOK_POKEMON,          // the boss itself
+    BOSS_LOOK_DEN,              // a well of raid energy with a pillar of light
+    BOSS_LOOK_MEGA,             // a violet crystal
+    BOSS_LOOK_TERA,             // shining Tera crystals
+    BOSS_LOOK_DYNAMAX,          // a red storm
+    BOSS_LOOK_COUNT,
+};
+
+enum BossTime
+{
+    BOSS_TIME_ANY,
+    BOSS_TIME_DAY,              // morning and day
+    BOSS_TIME_NIGHT,            // evening and night
+};
+
+// ---------------------------------------------------------------- the Pokémon
+
+enum BossGender
+{
+    BOSS_GENDER_RANDOM,
+    BOSS_GENDER_MALE,
+    BOSS_GENDER_FEMALE,
+};
 
 // how the level is set
 enum BossLevelMode
@@ -94,7 +137,30 @@ enum BossCatch
 #define BOSS_GIMMICK_DYNAMAX     (1 << 3)
 #define BOSS_GIMMICK_TERA        (1 << 4)
 #define BOSS_GIMMICK_ALL         0x1F
-#define BOSS_GIMMICK_NONE        0x80
+
+// ---------------------------------------------------------------- texts
+
+// every text of the battle; .ownTexts can replace each of them for one boss
+enum BossText
+{
+    BT_INTRO, BT_AURA, BT_OPENING, BT_STAGE, BT_PULSE, BT_PROTECT, BT_SPECIES, BT_ITEM, BT_MEGA, BT_MEGA_DONE,
+    BT_ABILITY, BT_STATS, BT_STATS_DOWN, BT_RECOVER, BT_MOVES, BT_SHIELD, BT_SHATTER, BT_PLAYER_DAMAGE,
+    BT_PLAYER_DOWN, BT_PLAYER_UP, BT_PLAYER_CLEAR, BT_PLAYER_HEAL, BT_PLAYER_CURE, BT_VICTORY, BT_TIME_UP,
+    // raids
+    BT_DYNAMAX, BT_TERA_START, BT_TERA_CHANGE, BT_CHARGE, BT_CHARGE_HINT, BT_GATHERING, BT_BLAST, BT_GUARDED,
+    BT_INTERRUPT, BT_STUN, BT_STUNNED, BT_FAINTS_UP,
+    // totems
+    BT_RAGE, BT_CALL, BT_ARRIVE, BT_PARTNER_AURA, BT_PARTNER_HEAL, BT_ADAPT, BT_CRACK,
+    BT_COUNT,
+};
+
+struct BossOwnText
+{
+    u8 id;                      // BT_*
+    const u8 *text, *textDE;
+};
+
+// ---------------------------------------------------------------- the course of the battle
 
 // what the boss does. Everything that is left out (0) does not happen.
 struct BossAction
@@ -117,9 +183,12 @@ struct BossAction
     u8 shield;                  // % less damage (1-90); BOSS_SHIELD_OFF = the shield is gone
     u8 shieldHits;              // the shield shatters after that many hits; 0 = it holds
     // the field
-    u8 weather;                 // BOSS_WEATHER_*, lasts until something else changes it
-    u8 terrain;                 // BOSS_TERRAIN_*, the same
-    u8 room;                    // BOSS_ROOM_*, for the rest of the battle
+    u8 weather;                 // BOSS_WEATHER_*
+    u8 weatherTurns;            // how many turns it lasts; 0 = until something else changes it
+    u8 terrain;                 // BOSS_TERRAIN_*
+    u8 terrainTurns;            // the same
+    u8 room;                    // BOSS_ROOM_*
+    u8 roomTurns;               // the same
     // the player's Pokémon (all that are on the field)
     u8 playerDamage;            // % of their max HP
     bool8 playerDeadly;         // TRUE: that can make them faint; otherwise 1 HP stays
@@ -143,7 +212,7 @@ struct BossStage
     u8 atTurn;                  // at the end of this turn
     u8 partnersDown;            // totems: when that many of its partners have been beaten
     bool8 holdAtHp;             // with .belowHp: no hit takes it below that mark before this
-                                // happened (raids: always)
+                                // has happened
     struct BossAction action;
 };
 
@@ -176,52 +245,65 @@ struct BossAnims
 
 // the fields that raid bosses and totems share; always first in struct RaidBoss and struct TotemBattle
 #define BOSS_COMMON_FIELDS \
-    /* ---- the Pokémon */ \
+    /* ==== 1. where it is found */ \
     const u8 *name;             /* e.g. "Totem Gengar" (English) */ \
     const u8 *nameDE;           /* the same in German */ \
+    struct BossPlace places[MAX_BOSS_PLACES]; \
+    bool8 onePlacePerDay;       /* TRUE: only at one of its places, another one every day */ \
+    u8 look;                    /* BOSS_LOOK_* */ \
+    u8 movement;                /* MOVEMENT_TYPE_...; 0 = it moves on the spot */ \
+    u8 time;                    /* BOSS_TIME_*: when it is there */ \
+    u8 dayChance;               /* % chance that it is there on a day; 0 = every day */ \
+    u8 minBadges;               /* badges the player needs */ \
+    u16 neededFlag;             /* FLAG_... that must be set; 0 = none */ \
+    bool8 showLocked;           /* TRUE: it is already there without the badges, but refuses */ \
+    const u8 *offerText, *offerTextDE;       /* when it is touched; ends with a yes/no question */ \
+    const u8 *lockedText, *lockedTextDE;     /* .showLocked: not enough badges yet */ \
+    const u8 *goText, *goTextDE;             /* after "yes"; NULL = none */ \
+    const u8 *declineText, *declineTextDE;   /* after "no"; NULL = none */ \
+    const u8 *wonText, *wonTextDE;           /* after the win */ \
+    const u8 *lostText, *lostTextDE;         /* after a battle that ended without a win */ \
+    /* ==== 2. the Pokémon */ \
     u16 species; \
     u8 levelMode;               /* BOSS_LEVEL_* */ \
     u8 level;                   /* for BOSS_LEVEL_FIXED and _AT_LEAST */ \
     s8 levelOffset;             /* added to the level (e.g. 2 = two levels stronger) */ \
     u8 nature;                  /* NATURE_... */ \
+    u8 gender;                  /* BOSS_GENDER_* */ \
+    bool8 shiny; \
     u16 heldItem; \
     u8 abilityNum;              /* 0, 1 or 2 (2 = hidden ability) */ \
     u16 ability;                /* a set ability; ABILITY_NONE = the one of .abilityNum */ \
-    bool8 shiny; \
-    u8 ivs[NUM_STATS];          /* HP, Atk, Def, Speed, SpAtk, SpDef */ \
-    u8 evs[NUM_STATS];          /* the same order; up to 252 each, no total limit */ \
     u16 moves[MAX_MON_MOVES];   /* all MOVE_NONE: the moves it would know at its level */ \
-    u16 hpPercent;              /* its HP in % of normal; 0 = normal (raids: by .stars) */ \
-    /* ---- its aura and what protects it */ \
+    u8 ivs[NUM_STATS];          /* HP, Atk, Def, Speed, SpAtk, SpDef; 0-31 */ \
+    u8 evs[NUM_STATS];          /* the same order; up to 252 each, no total limit */ \
+    /* ==== 3. its strength and what protects it */ \
+    u16 hpPercent;              /* its HP in % of normal; 0 = normal */ \
     s8 aura[NUM_BATTLE_STATS];  /* stat stages at the start */ \
-    const u8 *auraText, *auraTextDE; \
-    u16 auraColor;              /* RGB(red, green, blue), 0-31 each: animations, text box, menus */ \
     u8 damageCap;               /* no hit takes more than % of its max HP; 0 = no limit */ \
     u8 immune;                  /* BOSS_IMMUNE_* */ \
-    /* ---- arena, music, texts, animations */ \
+    u8 superEffectiveHits;      /* a very effective hit counts that many times for the shield; 0 = 1 */ \
+    /* ==== 4. looks, music and texts of the battle */ \
     u8 arena;                   /* RAID_ARENA_* / TOTEM_ARENA_* */ \
     u16 music;                  /* MUS_...; 0 = the normal theme */ \
-    const u8 *intro, *introDE;  /* the first message of the battle; NULL = default */ \
-    const u8 *victoryText, *victoryTextDE; /* when it is beaten; NULL = default */ \
+    u16 auraColor;              /* RGB(red, green, blue), 0-31 each: animations, text box, menus */ \
+    const u8 *title, *titleDE;  /* the line before the intro ("A Mega Raid begins!") */ \
+    const u8 *intro, *introDE;  /* the first message of the battle */ \
+    const u8 *auraText, *auraTextDE;       /* when its aura appears */ \
+    const u8 *victoryText, *victoryTextDE; /* when it is beaten */ \
+    const struct BossOwnText *ownTexts;    /* any other text of the battle, see OWN_TEXTS */ \
     struct BossAnims anims; \
-    /* ---- the course of the battle */ \
-    bool8 hasOpening;           /* TRUE: .opening happens right after it appeared */ \
-    struct BossAction opening; \
-    struct BossPulse pulse; \
-    u8 numStages;               /* how many of the turning points are used */ \
-    struct BossStage stages[MAX_BOSS_STAGES]; \
-    /* ---- rules */ \
-    u8 playerGimmicks;          /* BOSS_GIMMICK_*; 0 = the default (see LIESMICH.txt) */ \
+    /* ==== 5. the course of the battle */ \
+    struct BossAction opening;  /* right after it has appeared */ \
+    struct BossPulse pulse;     /* again and again */ \
+    struct BossStage stages[MAX_BOSS_STAGES]; /* the turning points */ \
+    /* ==== 6. rules */ \
+    u8 playerGimmicks;          /* BOSS_GIMMICK_*: what the player may use; 0 = nothing */ \
+    bool8 allowRun;             /* TRUE: the player may run */ \
     bool8 simpleAi;             /* TRUE: it picks its moves like a normal wild Pokémon */ \
     u8 turnLimit;               /* the boss leaves at the end of this turn, not beaten; 0 = none */ \
     const u8 *turnLimitText, *turnLimitTextDE; \
-    u8 catchMode;               /* BOSS_CATCH_* */ \
-    /* ---- what the person says who offers the battle; NULL = default */ \
-    const u8 *offerText, *offerTextDE;       /* ends with a yes/no question */ \
-    const u8 *goText, *goTextDE; \
-    const u8 *declineText, *declineTextDE; \
-    const u8 *wonText, *wonTextDE; \
-    const u8 *clearedText, *clearedTextDE;   /* when it cannot be fought again */
+    u8 catchMode;               /* BOSS_CATCH_* */
 
 struct BossCommon { BOSS_COMMON_FIELDS };
 
@@ -259,6 +341,31 @@ s32 Tourmaline_BossAdjustDamage(u32 battler, s32 damage, bool32 isMove);
 bool32 Tourmaline_BossIsImmune(u32 battler, u32 immunity);
 void Tourmaline_BossKeepHp(u32 battler, struct Pokemon *mon, u32 hp, u32 maxHp);
 void Tourmaline_OnBossBattleEnd(void);
+
+// ---------------------------------------------------------------- the places (boss_place.c)
+
+struct ObjectEventTemplate;
+
+void Tourmaline_AddPlaces(void);                      // overworld.c, when the objects of a map are loaded
+u32 Tourmaline_CountPlacesHere(void);                 // event_object_movement.c
+bool32 Tourmaline_IsPlaceHidden(const struct ObjectEventTemplate *template);
+const struct ObjectEventTemplate *Tourmaline_GetPlaceTemplate(u32 localId, u32 mapNum, u32 mapGroup);
+
+// specials for data/tourmaline/boss_places.inc
+void Tourmaline_TouchPlace(void);
+void Tourmaline_ChooseRaid(void);
+void Tourmaline_ChooseTotem(void);
+u16 Tourmaline_GetPlaceState(void);
+bool8 Tourmaline_BufferPlaceText(void);
+void Tourmaline_StartPlaceBattle(void);
+bool8 Tourmaline_FinishPlaceBattle(void);
+void Tourmaline_RefreshPlace(void);
+
+// for the autopilot and the tests
+bool32 Tourmaline_GetPlaceNumber(u32 number, struct BossPlace *place);
+#if TESTING
+bool32 Tourmaline_TestIsThere(u32 boss, u32 placeId);
+#endif
 
 // catching it after the win
 bool32 Tourmaline_BossVictoryCatch(void);

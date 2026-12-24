@@ -33,7 +33,7 @@ static const struct { u8 id; const u8 *text[2]; } sWeather[] =
     [BOSS_WEATHER_FOG]          = { BATTLE_WEATHER_FOG,             TX("{B_OPPONENT_MON1_NAME} shrouded\nthe field in fog!", "{B_OPPONENT_MON1_NAME} hüllt das\nFeld in Nebel!") },
     [BOSS_WEATHER_THUNDERSTORM] = { BATTLE_WEATHER_TM_THUNDERSTORM, TX("{B_OPPONENT_MON1_NAME} called down\na raging thunderstorm!", "{B_OPPONENT_MON1_NAME} ruft ein\ntosendes Gewitter herbei!") },
     [BOSS_WEATHER_AURORA]       = { BATTLE_WEATHER_TM_AURORA,       TX("{B_OPPONENT_MON1_NAME} lit up\nthe sky with an aurora!", "{B_OPPONENT_MON1_NAME} lässt ein\nPolarlicht erstrahlen!") },
-    [BOSS_WEATHER_ECLIPSE]      = { BATTLE_WEATHER_TM_ECLIPSE,      TX("{B_OPPONENT_MON1_NAME} swallowed\nthe sun in darkness!", "{B_OPPONENT_MON1_NAME} verschluckt\ndie Sonne in Finsternis!") },
+    [BOSS_WEATHER_ECLIPSE]      = { BATTLE_WEATHER_TM_ECLIPSE,      TX("{B_OPPONENT_MON1_NAME} shrouds\nthe sun in darkness!", "{B_OPPONENT_MON1_NAME} hüllt\ndie Sonne in Finsternis!") },
 };
 
 static const struct { u8 id; const u8 *text[2]; } sTerrain[] =
@@ -161,7 +161,7 @@ static void OrderPartner(u32 order)
         if (partner != 0xFF)
             gTmBoss.orderedPartner = partner + 1;
     }
-    else if (order != 0 && order <= gTmBoss.totem->numPartners)
+    else if (order != 0 && order <= CountPartners())
     {
         gTmBoss.orderedPartner = order;
     }
@@ -182,13 +182,6 @@ static bool32 Step_Begin(void)
         OrderPartner(action->callPartner);
     if (action->cureStatus && gBattleMons[boss].status1 != 0)
         SetStatus(boss, 0);
-    if (gTmBoss.cheering) // the spectators: this one is about the player's Pokémon
-    {
-        u32 player = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
-
-        gBattleScripting.battler = player;
-        PREPARE_MON_NICK_BUFFER(gBattleTextBuff1, player, gBattlerPartyIndexes[player]);
-    }
     return PickAnim(action->anim, gTmBoss.actionAnim);
 }
 
@@ -351,8 +344,8 @@ static bool32 Step_Weather(void)
     // the ability only decides which animation and text the engine picks
     if (TryChangeBattleWeather(BossBattler(), sWeather[weather].id, ABILITY_DRIZZLE) != WEATHER_FAILURE_SUCCESS)
         return FALSE;
-    gBattleStruct->weatherDuration = 0; // lasts until something else changes it
-    gBattleStruct->weatherDurationTotal = 0;
+    gBattleStruct->weatherDuration = gTmBoss.action->weatherTurns; // 0: until something else changes it
+    gBattleStruct->weatherDurationTotal = gTmBoss.action->weatherTurns;
     gTmBossMessage = PickPair(sWeather[weather].text);
     return TRUE;
 }
@@ -364,13 +357,13 @@ static bool32 Step_Terrain(void)
     if (terrain == BOSS_TERRAIN_KEEP || terrain >= ARRAY_COUNT(sTerrain)
      || !TryChangeBattleTerrain(BossBattler(), sTerrain[terrain].id))
         return FALSE;
-    gFieldTimers.terrainTimer = 0; // lasts until something else changes it
-    gFieldTimers.terrainTimerTotal = 0;
+    gFieldTimers.terrainTimer = gTmBoss.action->terrainTurns; // 0: until something else changes it
+    gFieldTimers.terrainTimerTotal = gTmBoss.action->terrainTurns;
     gTmBossMessage = PickPair(sTerrain[terrain].text);
     return TRUE;
 }
 
-// The room stays for the rest of the battle (a timer of 0 never runs out).
+// (a timer of 0 never runs out)
 static bool32 Step_Room(void)
 {
     u32 room = gTmBoss.action->room;
@@ -380,17 +373,17 @@ static bool32 Step_Room(void)
     {
     case BOSS_ROOM_TRICK:
         status = STATUS_FIELD_TRICK_ROOM;
-        gFieldTimers.trickRoomTimer = 0;
+        gFieldTimers.trickRoomTimer = gTmBoss.action->roomTurns;
         gBattleScripting.animArg1 = B_ANIM_TRICK_ROOM;
         break;
     case BOSS_ROOM_WONDER:
         status = STATUS_FIELD_WONDER_ROOM;
-        gFieldTimers.wonderRoomTimer = 0;
+        gFieldTimers.wonderRoomTimer = gTmBoss.action->roomTurns;
         gBattleScripting.animArg1 = B_ANIM_WONDER_ROOM;
         break;
     case BOSS_ROOM_MAGIC:
         status = STATUS_FIELD_MAGIC_ROOM;
-        gFieldTimers.magicRoomTimer = 0;
+        gFieldTimers.magicRoomTimer = gTmBoss.action->roomTurns;
         gBattleScripting.animArg1 = B_ANIM_MAGIC_ROOM;
         break;
     default:
@@ -576,7 +569,6 @@ static bool32 Step_End(void)
     gBattlerAttacker = gTmBoss.savedAttacker;
     gBattlerTarget = gTmBoss.savedTarget;
     gTmBossMessage = NULL;
-    gTmBoss.cheering = FALSE;
     if (gTmBoss.chargeState == CHARGE_BLASTING)
         gTmBoss.chargeState = CHARGE_NONE;
     RedrawBossHpBar();
@@ -601,7 +593,7 @@ static bool32 RunStep(u32 step)
     case BOSS_STEP_AURA:
         return Step_Aura();
     case BOSS_STEP_HAS_OPENING:
-        return data->hasOpening;
+        return HasAction(&data->opening);
     case BOSS_STEP_BEGIN:
         return Step_Begin();
     case BOSS_STEP_SPECIES:

@@ -105,7 +105,7 @@ s32 TotemAdjustDamage(s32 damage, bool32 isMove)
         }
         if (gTmBoss.adapting)
             damage = damage * (100 - min(totem->adapt, 100)) / 100;
-        if (totem->weakness != TYPE_NONE && type == totem->weakness && !gTmBoss.cracked)
+        if (totem->weakness != TYPE_NONE && type == totem->weakness && (!gTmBoss.cracked || totem->crackRepeats))
             gTmBoss.cracked = gTmBoss.crackPending = TRUE;
     }
     return damage;
@@ -133,17 +133,18 @@ bool32 TotemEventPending(void)
     return FALSE;
 }
 
-// a crack in the aura: one stage less for everything that is raised, and the next pulse fails
+// a crack in the aura: everything that is raised falls, and the next pulse may fail
 static bool32 Step_Crack(void)
 {
+    const struct TotemBattle *totem = gTmBoss.totem;
     u32 stat, boss = BossBattler();
 
     for (stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
     {
         if (gBattleMons[boss].statStages[stat] > DEFAULT_STAT_STAGE)
-            gBattleMons[boss].statStages[stat]--;
+            gBattleMons[boss].statStages[stat] = max(DEFAULT_STAT_STAGE, gBattleMons[boss].statStages[stat] - totem->crackStages);
     }
-    gTmBoss.skipPulse = TRUE;
+    gTmBoss.skipPulse = totem->crackStopsPulse;
     PREPARE_TYPE_BUFFER(gBattleTextBuff1, gTmBoss.totem->weakness);
     gBattleScripting.battler = boss;
     gTmBossMessage = BossText(BT_CRACK);
@@ -152,22 +153,31 @@ static bool32 Step_Crack(void)
 
 // ---------------------------------------------------------------- partners
 
+u32 CountPartners(void)
+{
+    u32 n = 0;
+
+    while (n < MAX_TOTEM_PARTNERS && gTmBoss.totem->partners[n].species != SPECIES_NONE)
+        n++;
+    return n;
+}
+
 // the next partner to call, or 0xFF if none
 u32 PickPartner(void)
 {
-    const struct TotemBattle *totem = gTmBoss.totem;
+    u32 partners = CountPartners();
 
-    if (totem->numPartners == 0)
+    if (partners == 0)
         return 0xFF;
-    switch (totem->callOrder)
+    switch (gTmBoss.totem->callOrder)
     {
     case TOTEM_CALL_RANDOM:
-        return Random() % totem->numPartners;
+        return Random() % partners;
     case TOTEM_CALL_CYCLE:
-        return gTmBoss.nextPartner % totem->numPartners;
+        return gTmBoss.nextPartner % partners;
     case TOTEM_CALL_IN_ORDER:
     default:
-        return gTmBoss.nextPartner < totem->numPartners ? gTmBoss.nextPartner : 0xFF;
+        return gTmBoss.nextPartner < partners ? gTmBoss.nextPartner : 0xFF;
     }
 }
 
@@ -179,11 +189,12 @@ void CreatePartner(const struct TotemPartner *p, u32 slot)
     u32 status = GetStatus1(p->status);
 
     if (level == 0)
-        level = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_LEVEL) + (p->levelOffset != 0 ? p->levelOffset : -2);
+        level = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_LEVEL) + p->levelOffset;
     data.species = p->species;
     data.heldItem = p->heldItem;
     data.nature = p->nature;
     data.abilityNum = p->abilityNum;
+    data.gender = p->gender;
     data.shiny = p->shiny;
     data.ivs = p->ivs;
     data.evs = p->evs;
@@ -221,11 +232,11 @@ static bool32 MayCall(void)
         return FALSE;
     if (gTmBoss.orderedPartner != 0)
         return TRUE;
-    if (gTmBoss.calls >= (totem->maxCalls != 0 ? totem->maxCalls : totem->numPartners) || PickPartner() == 0xFF)
+    if ((totem->maxCalls != BOSS_UNLIMITED && gTmBoss.calls >= totem->maxCalls) || PickPartner() == 0xFF)
         return FALSE;
     if (gBattleTurnCounter < totem->firstCallTurn)
         return FALSE;
-    if (gTmBoss.called && gBattleTurnCounter < gTmBoss.lastCallTurn + max(1, totem->turnsBetweenCalls))
+    if (gTmBoss.called && gBattleTurnCounter < gTmBoss.lastCallTurn + totem->turnsBetweenCalls)
         return FALSE;
     if (totem->callBelowHp != 0 && !IsBossBelowHp(totem->callBelowHp))
         return FALSE;
@@ -269,7 +280,7 @@ bool32 TotemEndTurnBegin(void)
     {
         gTmBoss.partnerOut = FALSE;
         gTmBoss.partnersDown++;
-        gTmBoss.ragePending = totem->hasRage;
+        gTmBoss.ragePending = HasAction(&totem->rage);
     }
     if (!IsBattlerAlive(boss))
         return FALSE;

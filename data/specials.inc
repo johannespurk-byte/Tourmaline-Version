@@ -18,16 +18,16 @@
 gSpecials::
 .endif
 	def_special HealPlayerParty
+	def_special Tourmaline_TouchPlace
+	def_special Tourmaline_ChooseRaid
+	def_special Tourmaline_ChooseTotem
+	def_special Tourmaline_GetPlaceState
+	def_special Tourmaline_BufferPlaceText
+	def_special Tourmaline_StartPlaceBattle
+	def_special Tourmaline_FinishPlaceBattle
+	def_special Tourmaline_RefreshPlace
 	def_special Tourmaline_StartRaidBattle, waitstate=1
 	def_special Tourmaline_StartTotemBattle, waitstate=1
-	def_special Tourmaline_FinishTotem
-	def_special Tourmaline_IsTotemCleared
-	def_special Tourmaline_BufferTotemText
-	def_special Tourmaline_FinishRaid
-	def_special Tourmaline_GetRaidState
-	def_special Tourmaline_PushRaidList
-	def_special Tourmaline_PushTotemList
-	def_special Tourmaline_BufferRaidText
 	def_special SetCableClubWarp
 	def_special DoCableClubWarp, waitstate=1
 	def_special ReturnFromLinkRoom, waitstate=1

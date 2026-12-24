@@ -3,7 +3,14 @@
 #include "event_data.h"
 #include "item.h"
 #include "tourmaline_boss.h"
+#include "rtc.h"
 #include "tourmaline_raid.h"
+#include "tourmaline_totem.h"
+#include "constants/event_object_movement.h"
+#include "constants/flags.h"
+#include "constants/maps.h"
+#include "constants/rgb.h"
+#include "constants/songs.h"
 #include "constants/tourmaline_boss.h"
 #include "constants/tourmaline_raids.h"
 
@@ -32,7 +39,11 @@ WILD_BATTLE_TEST("Tourmaline raids start and change phases without getting stuck
             TURN { MOVE(player, MOVE_MOONBLAST); MOVE(opponent, MOVE_POUND); }
     } SCENE {
     } THEN {
-        EXPECT_EQ(Tourmaline_TestGetStagesDone(), Tourmaline_TestGetRaid(raid)->numStages);
+        u32 stages = 0;
+
+        for (u32 i = 0; i < MAX_BOSS_STAGES; i++)
+            stages += Tourmaline_TestGetRaid(raid)->stages[i].belowHp != 0 || Tourmaline_TestGetRaid(raid)->stages[i].lastStand;
+        EXPECT_EQ(Tourmaline_TestGetStagesDone(), stages);
     }
 }
 
@@ -106,8 +117,9 @@ WILD_BATTLE_TEST("Tourmaline raids survive switching the player's Pokemon")
 
 static const struct RaidBoss sCharger =
 {
-    .species = SPECIES_WOBBUFFET, .stars = 1,
+    .species = SPECIES_WOBBUFFET,
     .charge = { .everyTurns = 9, .firstTurn = 1, .breakPercent = 15, .action = { .playerDamage = 50 } },
+    .stun = { .moves = 1, .onInterrupt = TRUE, .extraDamage = 50, .stats = { [STAT_DEF] = -1 } },
 };
 
 WILD_BATTLE_TEST("Tourmaline raids: the charged attack hits after one turn, unless the player protects itself")
@@ -158,7 +170,7 @@ WILD_BATTLE_TEST("Tourmaline raids: enough damage interrupts the charged attack 
 
 WILD_BATTLE_TEST("Tourmaline raids: a very effective hit counts twice for the shield")
 {
-    static const struct RaidBoss sRaid = { .species = SPECIES_WOBBUFFET, .stars = 1, .hasOpening = TRUE, .opening = { .shield = 50, .shieldHits = 2 } };
+    static const struct RaidBoss sRaid = { .species = SPECIES_WOBBUFFET, .superEffectiveHits = 2, .opening = { .shield = 50, .shieldHits = 2 } };
     u32 move;
     PARAMETRIZE { move = MOVE_BITE; }
     PARAMETRIZE { move = MOVE_SEISMIC_TOSS; }
@@ -176,37 +188,221 @@ WILD_BATTLE_TEST("Tourmaline raids: a very effective hit counts twice for the sh
     }
 }
 
-TEST("Tourmaline raids: rank, reward and the first win")
+WILD_BATTLE_TEST("Tourmaline raids: what is not in the file does not exist")
 {
+    static const struct RaidBoss sPlain = { .species = SPECIES_WOBBUFFET, .opening = { .shield = 50, .shieldHits = 1 } };
+    GIVEN {
+        Tourmaline_TestStartRaidData(&sPlain);
+        HERO; FOE(1000, 1000);
+    } WHEN {
+        HIT; HIT;
+    } SCENE {
+        HP_BAR(opponent, damage: 50);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_TM_RAID_SHATTER, opponent);
+        NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_TM_RAID_STUN, opponent); // no .stun
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
+        HP_BAR(opponent, damage: 100);
+    } THEN {
+        EXPECT(!Tourmaline_TestIsRaidStunned());
+        EXPECT(!Tourmaline_BossAllowsRun());
+        EXPECT(!Tourmaline_BossAllowsBag());
+    }
+}
+
+WILD_BATTLE_TEST("Tourmaline raids: stun for two moves, own strength")
+{
+    static const struct RaidBoss sRaid =
+    {
+        .species = SPECIES_WOBBUFFET, .opening = { .shield = 50, .shieldHits = 1 },
+        .stun = { .moves = 2, .onShatter = TRUE, .extraDamage = 100 },
+    };
+    GIVEN {
+        Tourmaline_TestStartRaidData(&sRaid);
+        HERO; FOE(2000, 2000);
+    } WHEN {
+        HIT; HIT; HIT;
+    } SCENE {
+        HP_BAR(opponent, damage: 50);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_TM_RAID_STUN, opponent);
+        HP_BAR(opponent, damage: 200);
+        NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_TM_RAID_STUN, opponent);
+        HP_BAR(opponent, damage: 100);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
+    } THEN {
+        EXPECT_EQ(BOSS.statStages[STAT_DEF], DEFAULT_STAT_STAGE);
+    }
+}
+
+WILD_BATTLE_TEST("Tourmaline raids: the charge can take longer, ignore Protect and leave the moves")
+{
+    static const struct RaidBoss sRaid =
+    {
+        .species = SPECIES_WOBBUFFET,
+        .charge = { .everyTurns = 9, .firstTurn = 1, .gatherTurns = 2, .keepsAttacking = TRUE, .ignoresProtect = TRUE, .action = { .playerDamage = 50 } },
+    };
+    GIVEN {
+        Tourmaline_TestStartRaidData(&sRaid);
+        HERO; FOE(5000, 5000);
+    } WHEN {
+        WAIT;
+        HIT; // no .breakPercent: nothing interrupts it
+        TURN { MOVE(player, MOVE_PROTECT); MOVE(opponent, MOVE_CELEBRATE); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_TM_RAID_CHARGE, opponent);
+        NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_TM_RAID_BLAST, opponent);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_TM_RAID_BLAST, opponent);
+    } THEN {
+        EXPECT_EQ(player->hp, 450);
+    }
+}
+
+WILD_BATTLE_TEST("Tourmaline raids: weather, terrain and room can end after some turns")
+{
+    static const struct RaidBoss sRaid =
+    {
+        .species = SPECIES_WOBBUFFET,
+        .opening = { .weather = BOSS_WEATHER_RAIN, .weatherTurns = 2, .terrain = BOSS_TERRAIN_MISTY, .terrainTurns = 2, .room = BOSS_ROOM_TRICK, .roomTurns = 2 },
+    };
+    u32 turns;
+    PARAMETRIZE { turns = 1; }
+    PARAMETRIZE { turns = 2; }
+    GIVEN {
+        Tourmaline_TestStartRaidData(&sRaid);
+        HERO; FOE(500, 500);
+    } WHEN {
+        for (u32 t = 0; t < turns; t++)
+            TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_CELEBRATE); }
+    } SCENE {
+    } THEN {
+        EXPECT_EQ((gBattleWeather & B_WEATHER_RAIN) != 0, turns == 1);
+        EXPECT_EQ(gFieldTimers.terrain == B_TERRAIN_MISTY, turns == 1);
+        EXPECT_EQ((gFieldStatuses & STATUS_FIELD_TRICK_ROOM) != 0, turns == 1);
+    }
+}
+
+TEST("Tourmaline raids: the first win, the loot and the bonus")
+{
+    const struct RaidBoss *raid = Tourmaline_TestGetRaid(RAID_MEGA_ABSOL);
+
     memset(gSaveBlock1Ptr->tourmalineRaidBits, 0, sizeof(gSaveBlock1Ptr->tourmalineRaidBits));
     ClearBag();
-    gSpecialVar_0x8004 = RAID_MEGA_ABSOL;
     Tourmaline_TestFinishRaid(RAID_MEGA_ABSOL, FALSE, 5, 5);
     EXPECT(!Tourmaline_FinishRaid());
     EXPECT(!CheckBagHasItem(ITEM_ABSOLITE, 1));
+    EXPECT_EQ(Tourmaline_GetRaidDaysLeft(RAID_MEGA_ABSOL), 0);
     Tourmaline_TestFinishRaid(RAID_MEGA_ABSOL, TRUE, 5, 0);
+    EXPECT_EQ(Tourmaline_TestGetRaidRolls(), raid->rolls + raid->bonusTurnRolls + raid->bonusNoFaintRolls);
     EXPECT(Tourmaline_FinishRaid());
-    EXPECT_EQ(Tourmaline_TestGetRaidRank(), RAID_RANK_S);
     EXPECT(CheckBagHasItem(ITEM_ABSOLITE, 1));
+    EXPECT_EQ(Tourmaline_GetRaidDaysLeft(RAID_MEGA_ABSOL), raid->respawnDays);
     // the first reward comes only once, the loot every time
     Tourmaline_TestFinishRaid(RAID_MEGA_ABSOL, TRUE, 40, 4);
+    EXPECT_EQ(Tourmaline_TestGetRaidRolls(), raid->rolls);
     EXPECT(Tourmaline_FinishRaid());
-    EXPECT_EQ(Tourmaline_TestGetRaidRank(), RAID_RANK_C);
     EXPECT(!CheckBagHasItem(ITEM_ABSOLITE, 2));
+    Tourmaline_RaidsNewDay(255);
     Tourmaline_TestEndBoss();
 }
 
-TEST("Tourmaline raids: every raid can be the raid of the day")
+TEST("Tourmaline places: a raid disappears after the win and is back some days later")
 {
-    u32 day, i, seen = 0;
+    u32 last = TOURMALINE_MAX_RAIDS - 1;
 
+    FlagSet(FLAG_TOURMALINE_ALL_RAIDS);
+    Tourmaline_RaidsNewDay(255);
+    ClearBag();
+    EXPECT(Tourmaline_TestIsThere(RAID_MEGA_MEWTWO, 0));
+    Tourmaline_TestFinishRaid(RAID_MEGA_MEWTWO, TRUE, 5, 0);
+    EXPECT(Tourmaline_FinishRaid());
+    for (u32 day = 0; day < Tourmaline_TestGetRaid(RAID_MEGA_MEWTWO)->respawnDays; day++)
+    {
+        EXPECT(!Tourmaline_TestIsThere(RAID_MEGA_MEWTWO, 0));
+        Tourmaline_RaidsNewDay(1);
+    }
+    EXPECT(Tourmaline_TestIsThere(RAID_MEGA_MEWTWO, 0));
+    EXPECT_EQ(Tourmaline_GetRaidDaysLeft(last), 0);
+    FlagClear(FLAG_TOURMALINE_ALL_RAIDS);
+    Tourmaline_TestEndBoss();
+}
+
+TEST("Tourmaline places: badges, one place per day, totems only once")
+{
+    u32 i, day, seen = 0;
+    s16 days = gLocalTime.days;
+
+    (void)days;
+    FlagClear(FLAG_TOURMALINE_ALL_RAIDS);
+    for (i = 0; i < NUM_BADGES; i++)
+        FlagClear(gBadgeFlags[i]);
+    Tourmaline_RaidsNewDay(255);
+    // .showLocked: it is there, but the battle is refused
+    EXPECT(Tourmaline_TestIsThere(RAID_MEGA_MEWTWO, 0));
+    gSpecialVar_0x8004 = RAID_MEGA_MEWTWO;
+    Tourmaline_ChooseRaid();
+    EXPECT_EQ(Tourmaline_GetPlaceState(), PLACE_STATE_LOCKED);
     for (i = 0; i < NUM_BADGES; i++)
         FlagSet(gBadgeFlags[i]);
-    for (day = 0; day < 200; day++)
+    EXPECT_EQ(Tourmaline_GetPlaceState(), PLACE_STATE_OPEN);
+    for (day = 0; day < 40; day++)
     {
-        u32 raid = Tourmaline_GetDailyRaid(day);
-        EXPECT_LT(raid, RAID_COUNT);
-        seen |= 1 << raid;
+        u32 places = 0;
+
+        gSaveBlock2Ptr->localTimeOffset.days--;
+        for (i = 0; i < 3; i++)
+        {
+            if (Tourmaline_TestIsThere(RAID_MEGA_ABSOL, i))
+            {
+                places++;
+                seen |= 1 << i;
+            }
+        }
+        EXPECT_EQ(places, 1);
     }
-    EXPECT_EQ(seen, (1 << RAID_COUNT) - 1);
+    gSaveBlock2Ptr->localTimeOffset.days += 40;
+    EXPECT_EQ(seen, 7);
+
+    memset(gSaveBlock1Ptr->tourmalineTotemBits, 0, sizeof(gSaveBlock1Ptr->tourmalineTotemBits));
+    gSaveBlock1Ptr->tourmalineRaidBits[0] = 0;
+    EXPECT(Tourmaline_TestIsThere(RAID_COUNT + TOTEM_GENGAR, 0));
+    Tourmaline_TestFinishTotem(TOTEM_GENGAR, TRUE);
+    EXPECT(Tourmaline_FinishTotem());
+    EXPECT(!Tourmaline_TestIsThere(RAID_COUNT + TOTEM_GENGAR, 0));
+    Tourmaline_RaidsNewDay(255);
+    EXPECT(!Tourmaline_TestIsThere(RAID_COUNT + TOTEM_GENGAR, 0));
+    Tourmaline_TestEndBoss();
+}
+
+// the templates in src/data/tourmaline must always compile
+#undef MESSAGE // here it is the message of an action again
+#define RAID_MEIN_BOSS   0
+#define TOTEM_MEIN_BOSS  0
+#include "../../src/data/tourmaline/boss_macros.h"
+static const struct RaidBoss sRaidTemplate[] =
+{
+    #include "../../src/data/tourmaline/raids/VORLAGE.txt"
+};
+static const struct TotemBattle sTotemTemplate[] =
+{
+    #include "../../src/data/tourmaline/totems/VORLAGE.txt"
+};
+
+WILD_BATTLE_TEST("Tourmaline raids and totems: the templates work")
+{
+    bool32 totem;
+    PARAMETRIZE { totem = FALSE; }
+    PARAMETRIZE { totem = TRUE; }
+    GIVEN {
+        if (totem)
+            Tourmaline_TestStartTotemData(&sTotemTemplate[0]);
+        else
+            Tourmaline_TestStartRaidData(&sRaidTemplate[0]);
+        PLAYER(SPECIES_WOBBUFFET) { Level(100); HP(9000); MaxHP(9000); Speed(1); Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_ABSOL) { Level(20); HP(5000); MaxHP(5000); Speed(100); Item(ITEM_ABSOLITE); Moves(MOVE_CELEBRATE); }
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_CELEBRATE); }
+        TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_CELEBRATE); }
+    } SCENE {
+    }
 }

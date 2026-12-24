@@ -1,99 +1,60 @@
-RAIDS UND TOTEMS: SO IST ALLES AUFGEBAUT
-========================================
+RAIDS UND TOTEMS
+================
 
-Wo ist was?
-  src/data/tourmaline/raids/       eine Datei für jeden Raid-Boss
-  src/data/tourmaline/totems/      eine Datei für jedes Totem
-  src/data/tourmaline/raids.h      die Liste der Raids (jede neue Datei hier eintragen)
-  src/data/tourmaline/totems.h     die Liste der Totems
-  include/constants/tourmaline_raids.h, tourmaline_totems.h   die Nummern
-  include/tourmaline_boss.h        alle Felder, die Raids und Totems gemeinsam haben
-  include/tourmaline_raid.h        die Felder, die es nur bei Raids gibt
-  include/tourmaline_totem.h       die Felder, die es nur bei Totems gibt
-  src/tourmaline/boss_core.c       Regeln, Schaden, Wendepunkte, Rundenende
-  src/tourmaline/boss_action.c     führt eine Aktion Schritt für Schritt aus
-  src/tourmaline/boss_texts.h      alle Standard-Meldungen
-  src/tourmaline/raid_battle.c     nur Raids: Ladeangriff, Betäubung, Zuschauer, Tera, Dynamax
-  src/tourmaline/raid_den.c        nur Raids: Raid-Brett, Raid des Tages, Wertung, Belohnung
-  src/tourmaline/totem_battle.c    nur Totems: Helfer, Rage, Anpassung, Riss in der Aura
-  src/tourmaline/totem_trial.c     nur Totems: Liste der Prüfungen, Sieg speichern
-  data/tourmaline/                 Skripte der Kämpfe und der Personen
+Alles, was du einstellen willst, steht in diesem Ordner:
 
+  raids/       eine Datei für jeden Raid         raids/VORLAGE.txt    jede Einstellung, erklärt
+  totems/      eine Datei für jedes Totem        totems/VORLAGE.txt   jede Einstellung, erklärt
 
-EIN NEUER RAID
---------------
-  1. include/constants/tourmaline_raids.h: neue Nummer RAID_... hinten anhängen, RAID_COUNT + 1.
-  2. Eine Datei aus raids/ kopieren und ändern.
-  3. In raids.h eine Zeile #include dafür eintragen.
-  Fertig: Der Raid steht am Raid-Brett. Eine Person kann ihn auch direkt anbieten:
-      setvar VAR_0x8004, RAID_...
-      goto Common_EventScript_RaidGuide
+Die wichtigste Regel: WAS IN DER DATEI STEHT, GILT. WAS NICHT DARIN STEHT, GIBT ES NICHT.
+Es gibt keine Stufen und keine versteckten Werte. Nur Texte, Musik, Farbe und Animationen haben
+einen normalen Ersatz, wenn du nichts angibst.
 
-EIN NEUES TOTEM
----------------
-  Genauso mit include/constants/tourmaline_totems.h, totems/ und totems.h.
-      setvar VAR_0x8004, TOTEM_...
-      goto Common_EventScript_TotemGuide
+Jede Datei hat dieselben Abschnitte in derselben Reihenfolge:
 
-Nummern nie ändern oder neu vergeben: Darunter steht der Sieg im Spielstand.
+  1. WO ER STEHT             Karte und Feld, Aussehen, Orden, Tageszeit, wann er wiederkommt
+  2. DAS POKÉMON             Art, Level, Wesen, Item, Fähigkeit, Attacken, DV, EV
+  3. STÄRKE UND SCHUTZ       KP, Aura, höchster Treffer, Immunität, Schwachstelle
+  4. ARENA, MUSIK UND TEXTE
+  5. DER KAMPF               Beginn, Puls, Ladeangriff, Benommenheit, Phasen
+  6. DIE HELFER              nur Totems
+  7. REGELN                  Mega/Tera/Dynamax, Beutel, Flucht, Zeitlimit, Fangen
+  8. BEUTE                   nur Raids (dort Abschnitt 7, die Regeln sind Abschnitt 6)
 
 
-DIE STUFEN DER RAIDS (.stars)
+EIN NEUER RAID IN 4 SCHRITTEN
 -----------------------------
-Alles, was der Raid nicht selbst festlegt, kommt von der Stufe:
+  1. include/constants/tourmaline_raids.h: hinten eine neue Nummer RAID_... und RAID_COUNT + 1
+  2. raids/VORLAGE.txt nach raids/mein_boss.h kopieren und ändern
+  3. raids.h: eine Zeile  #include "raids/mein_boss.h"
+  4. python3 dev_scripts/tourmaline/orte.py      (prüft, ob der Boss an seinem Ort stehen kann)
+Fertig. In Porymap musst du nichts eintragen: Der Boss erscheint von selbst auf der Karte.
 
-  Stufe  KP     Level  DV   höchster     Niederlagen  Zuschauer  Runden für  Orden
-                            Treffer      bis Schluss  helfen     Wertung S
-    1    120 %   -2     5   frei         frei         3x          6          0
-    2    150 %    0    10   frei         frei         3x          8          1
-    3    180 %    0    15   frei         frei         2x         10          2
-    4    220 %   +1    20   60 %         5            2x         12          4
-    5    270 %   +2    25   50 %         5            2x         14          5
-    6    330 %   +3    31   45 %         4            1x         17          6
-    7    400 %   +4    31   40 %         4            1x         20          8
+EIN NEUES TOTEM geht genauso mit tourmaline_totems.h, totems/ und totems.h.
 
-  Level: gerechnet vom stärksten Pokémon im Team des Spielers.
-  Wertung: S = schnell und ohne Niederlage, A = eins von beidem, B = höchstens 2 Niederlagen, C = Rest.
-  S würfelt dreimal um die Beute, A zweimal, B und C einmal. Der Raid des Tages würfelt doppelt so oft.
+Platz ist für 80 Raids und 255 Totems. Nummern nie ändern oder neu vergeben: Darunter steht der Sieg
+im Spielstand.
 
 
-WAS EIN BOSS KANN
------------------
-  .opening       passiert sofort nach dem Erscheinen (.hasOpening = TRUE)
-  .stages        Wendepunkte, bei Raids die Phasen: bei KP (.belowHp), statt der Niederlage
-                 (.lastStand), in einer Runde (.atTurn), nach besiegten Helfern (.partnersDown)
-  .pulse         alle paar Runden
-  Jede Aktion kann: heilen, mega-entwickeln, Art, Item, Fähigkeit, Werte und Attacken ändern, Schild
-  aufbauen, Wetter, Feld und Räume rufen, den Spieler treffen, heilen, schwächen, Status geben,
-  die Musik wechseln.
-
-  Schild: .shield = weniger Schaden in %, .shieldHits = so viele Treffer hält er. Auf der KP-Leiste
-  liegt dann eine weiße Linie: ein Stück für jeden Treffer. Bei Raids zählt ein sehr effektiver
-  Treffer doppelt, und wenn der Schild zerbricht, ist der Boss betäubt: Er verliert seine nächste
-  Attacke, Verteidigung und Sp. Vert. sinken, und er nimmt 50 % mehr Schaden.
-  Gelbe Striche auf der KP-Leiste zeigen die nächsten Wendepunkte.
-
-  Nur Raids:
-  .charge        Ladeangriff: Der Boss sammelt eine Runde lang Energie und greift nicht an. Genug
-                 Schaden (.breakPercent) unterbricht ihn und betäubt den Boss. Schutzschild und
-                 ähnliche Attacken halten ihn auf. Sonst trifft er alles.
-  Zuschauer      Wird ein Pokémon besiegt, feuern sie das nächste an: Heilung oder bessere Werte.
-  .maxFaints     Nach so vielen Niederlagen ist der Raid verloren.
-
-  Nur Totems:
-  .partners      Helfer, die das Totem ruft
-  .partnerGuard  weniger Schaden, solange ein Helfer da ist
-  .partnerHeal   der Helfer heilt das Totem jede Runde
-  .rage          passiert, wenn ein Helfer besiegt wird
-  .adapt         weniger Schaden, wenn der Spieler zweimal nacheinander denselben Typ einsetzt
-  .weakness      Der erste Treffer dieses Typs reißt die Aura auf: Erhöhte Werte sinken um eine
-                 Stufe, und der nächste Puls fällt aus. Einmal bis zum nächsten Wendepunkt.
+EINEN GUTEN ORT FINDEN
+----------------------
+  python3 dev_scripts/tourmaline/orte.py MAP_ROUTE102
+zeigt freie Stellen auf dieser Karte mit x und y. Die Zahlen sind dieselben wie in Porymap.
 
 
-FESTE REGELN DER TOTEMS
------------------------
-  - keine Belohnung
-  - jedes Totem nur einmal: Nach dem Sieg ist die Prüfung vorbei
-  - kein Beutel. Nur wenn das Totem gefangen werden darf (.catchMode), kommt nach dem Sieg ein Ball.
+EINEN BOSS IN EIN EIGENES SKRIPT EINBAUEN (Szene, Altar, Schalter)
+------------------------------------------------------------------
+  setvar VAR_0x8004, RAID_...              setvar VAR_0x8004, TOTEM_...
+  goto Common_EventScript_Raid             goto Common_EventScript_Totem
+Der Boss braucht dafür keinen Ort (.places weglassen).
 
-  .playerGimmicks (beide): 0 = Mega, Z und Ultrawelle; Tera-Raid: nur Tera; Dynamax-Raid: nur Dynamax.
+
+WO DER CODE STEHT (nur, wenn du etwas ganz Neues erfinden willst)
+-----------------------------------------------------------------
+  include/tourmaline_boss.h, _raid.h, _totem.h    alle Felder
+  src/tourmaline/boss_place.c                     die Orte auf den Karten
+  src/tourmaline/boss_core.c, boss_action.c       der Kampf, Aktionen
+  src/tourmaline/boss_texts.h                     alle normalen Texte
+  src/tourmaline/raid_battle.c, raid_loot.c       nur Raids: Kampf, Beute
+  src/tourmaline/totem_battle.c, totem_trial.c    nur Totems: Kampf, Sieg
+  data/tourmaline/                                die Skripte

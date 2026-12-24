@@ -65,8 +65,28 @@ const u8 *PickText(const u8 *en, const u8 *de, const u8 *fallback)
 const u8 *BossText(u32 text)
 {
     const u8 *const *t = sTexts[ByKind(KIND_RAID, KIND_TOTEM)][text];
+    const struct BossOwnText *own = gTmBoss.data->ownTexts;
 
+    for (; own != NULL && own->text != NULL; own++)
+    {
+        if (own->id == text)
+            return PickText(own->text, own->textDE, NULL);
+    }
     return TM_TEXT(t[0], t[1]);
+}
+
+// FALSE if nothing at all is written in it
+bool32 HasAction(const struct BossAction *action)
+{
+    const u8 *bytes = (const u8 *)action;
+    u32 i;
+
+    for (i = 0; i < sizeof(*action); i++)
+    {
+        if (bytes[i] != 0)
+            return TRUE;
+    }
+    return FALSE;
 }
 
 void SaveBattlers(void)
@@ -113,16 +133,17 @@ void SetBossState(const struct RaidBoss *raid, const struct TotemBattle *totem, 
     gTmBoss.id = id;
     gTmBoss.active = TRUE;
     gTmBoss.opening = TRUE;
-    gTmBoss.hpPercent = gTmBoss.data->hpPercent;
-    gTmBoss.damageCap = gTmBoss.data->damageCap;
-    if (raid != NULL)
-        InitRaid();
-    if (gTmBoss.hpPercent == 0)
-        gTmBoss.hpPercent = 100;
+    gTmBoss.hpPercent = gTmBoss.data->hpPercent != 0 ? gTmBoss.data->hpPercent : 100;
 }
 
 void CreateMonFromData(struct Pokemon *mon, const struct BossMonData *data, s32 level)
 {
+    static const u8 sGenders[] =
+    {
+        [BOSS_GENDER_RANDOM] = MON_GENDER_RANDOM,
+        [BOSS_GENDER_MALE]   = MON_MALE,
+        [BOSS_GENDER_FEMALE] = MON_FEMALE,
+    };
     struct PokemonTemplate template = {0};
     u32 i;
 
@@ -132,7 +153,7 @@ void CreateMonFromData(struct Pokemon *mon, const struct BossMonData *data, s32 
     template.nature = data->nature;
     template.abilityNum = data->abilityNum;
     template.isShiny = data->shiny;
-    template.gender = MON_GENDER_RANDOM;
+    template.gender = sGenders[min(data->gender, BOSS_GENDER_FEMALE)];
     template.origin = STATIC_WILDMON_ORIGIN;
     template.doNotUseDefaultAbility = TRUE;
     template.ignoreTotalEvCheck = TRUE;
@@ -161,18 +182,15 @@ void CreateMonFromData(struct Pokemon *mon, const struct BossMonData *data, s32 
 // after SetBossState
 void CreateBossMon(void)
 {
-    static const u8 sIvsByStars[MAX_RAID_STARS + 1] = { 0, 5, 10, 15, 20, 25, 31, 31 };
-    static const s8 sLevelsByStars[MAX_RAID_STARS + 1] = { 0, -2, 0, 0, 1, 2, 3, 4 };
     const struct BossCommon *boss = gTmBoss.data;
     struct BossMonData data;
-    u8 ivs[NUM_STATS];
     s32 level = boss->level, party = Tourmaline_GetPlayerMaxLevel();
-    u32 i, sum = 0;
 
     data.species = boss->species;
     data.heldItem = boss->heldItem;
     data.nature = boss->nature;
     data.abilityNum = boss->abilityNum;
+    data.gender = boss->gender;
     data.shiny = boss->shiny;
     data.ivs = boss->ivs;
     data.evs = boss->evs;
@@ -181,20 +199,6 @@ void CreateBossMon(void)
 
     if (party != 0 && (boss->levelMode == BOSS_LEVEL_PARTY || (boss->levelMode == BOSS_LEVEL_AT_LEAST && party > level)))
         level = party;
-    if (IsRaid())
-    {
-        u32 stars = GetRaidStars(gTmBoss.raid);
-
-        for (i = 0; i < NUM_STATS; i++)
-        {
-            sum += boss->ivs[i];
-            ivs[i] = sIvsByStars[stars];
-        }
-        if (sum == 0)
-            data.ivs = ivs;
-        if (boss->levelMode == BOSS_LEVEL_PARTY && boss->levelOffset == 0)
-            level += sLevelsByStars[stars];
-    }
     ZeroEnemyPartyMons();
     CreateMonFromData(&gParties[B_TRAINER_OPPONENT_A][0], &data, level + boss->levelOffset);
 }
@@ -236,25 +240,12 @@ bool32 Tourmaline_BossAllowsBag(void)
 
 bool32 Tourmaline_BossAllowsRun(void)
 {
-    return IsTotem() && gTmBoss.totem->allowRun;
+    return gTmBoss.active && gTmBoss.data->allowRun;
 }
 
 bool32 Tourmaline_BossIsSmart(void)
 {
     return gTmBoss.active && !gTmBoss.data->simpleAi;
-}
-
-static u32 GetPlayerGimmicks(void)
-{
-    u32 gimmicks = gTmBoss.data->playerGimmicks;
-
-    if (gimmicks != 0)
-        return gimmicks & BOSS_GIMMICK_ALL;
-    if (IsRaid() && gTmBoss.raid->raidType == RAID_TYPE_TERA)
-        return BOSS_GIMMICK_TERA;
-    if (IsRaid() && gTmBoss.raid->raidType == RAID_TYPE_DYNAMAX)
-        return BOSS_GIMMICK_DYNAMAX;
-    return BOSS_GIMMICK_MEGA | BOSS_GIMMICK_Z | BOSS_GIMMICK_ULTRA_BURST;
 }
 
 static u32 GetGimmickBit(u32 gimmick)
@@ -272,7 +263,7 @@ static u32 GetGimmickBit(u32 gimmick)
 
 bool32 Tourmaline_BossAllowsTeraAndDynamax(void)
 {
-    return gTmBoss.active && (IsRaid() || (GetPlayerGimmicks() & (BOSS_GIMMICK_DYNAMAX | BOSS_GIMMICK_TERA)));
+    return gTmBoss.active && (IsRaid() || (gTmBoss.data->playerGimmicks & (BOSS_GIMMICK_DYNAMAX | BOSS_GIMMICK_TERA)));
 }
 
 // TRUE: the battler may not use this gimmick. The boss never uses one on its own.
@@ -280,7 +271,7 @@ bool32 Tourmaline_BossBlocksGimmick(u32 battler, u32 gimmick)
 {
     if (!gTmBoss.active)
         return FALSE;
-    return !IsOnPlayerSide(battler) || !(GetPlayerGimmicks() & GetGimmickBit(gimmick));
+    return !IsOnPlayerSide(battler) || !(gTmBoss.data->playerGimmicks & GetGimmickBit(gimmick));
 }
 
 // TRUE: the player gets this power without a Dynamax Band or a charged Tera Orb
@@ -288,7 +279,7 @@ bool32 Tourmaline_BossGrantsGimmick(u32 battler, u32 gimmick)
 {
     return gTmBoss.active && IsOnPlayerSide(battler)
         && (gimmick == GIMMICK_DYNAMAX || gimmick == GIMMICK_TERA)
-        && (GetPlayerGimmicks() & GetGimmickBit(gimmick));
+        && (gTmBoss.data->playerGimmicks & GetGimmickBit(gimmick));
 }
 
 // ---------------------------------------------------------------- looks
@@ -312,54 +303,29 @@ u32 Tourmaline_GetBossEnvironment(void)
         [RAID_ARENA_DYNAMAX] = BATTLE_ENVIRONMENT_RAID_DYNAMAX,
         [RAID_ARENA_PRIMAL]  = BATTLE_ENVIRONMENT_RAID_PRIMAL,
     };
-    static const u8 sTypeArenas[RAID_TYPE_COUNT] =
-    {
-        [RAID_TYPE_NORMAL]  = RAID_ARENA_DEN,
-        [RAID_TYPE_MEGA]    = RAID_ARENA_MEGA,
-        [RAID_TYPE_TERA]    = RAID_ARENA_TERA,
-        [RAID_TYPE_DYNAMAX] = RAID_ARENA_DYNAMAX,
-    };
     u32 arena = gTmBoss.data->arena;
 
     if (IsTotem())
         return (arena == TOTEM_ARENA_MAP || arena >= TOTEM_ARENA_COUNT) ? gBattleEnvironment : sTotemArenas[arena];
-    if (arena == RAID_ARENA_TYPE)
-        arena = sTypeArenas[gTmBoss.raid->raidType];
     return arena >= RAID_ARENA_MAP ? gBattleEnvironment : sRaidArenas[arena];
 }
 
 u16 Tourmaline_GetBossMusic(void)
 {
-    static const u16 sRaidMusic[RAID_TYPE_COUNT] =
-    {
-        [RAID_TYPE_NORMAL]  = MUS_TM_VS_RAID,
-        [RAID_TYPE_MEGA]    = MUS_TM_VS_RAID_MEGA,
-        [RAID_TYPE_TERA]    = MUS_TM_VS_RAID_TERA,
-        [RAID_TYPE_DYNAMAX] = MUS_TM_VS_RAID_DYNAMAX,
-    };
-
     if (gTmBoss.music != 0)
         return gTmBoss.music;
     if (gTmBoss.data->music != 0)
         return gTmBoss.data->music;
-    return IsTotem() ? MUS_TM_VS_TOTEM : sRaidMusic[gTmBoss.raid->raidType];
+    return IsTotem() ? MUS_TM_VS_TOTEM : MUS_TM_VS_RAID;
 }
 
 u16 Tourmaline_GetBossAuraColor(void)
 {
-    static const u16 sRaidColors[RAID_TYPE_COUNT] =
-    {
-        [RAID_TYPE_NORMAL]  = RGB(31, 10, 22),
-        [RAID_TYPE_MEGA]    = RGB(22, 9, 31),
-        [RAID_TYPE_TERA]    = RGB(5, 25, 31),
-        [RAID_TYPE_DYNAMAX] = RGB(31, 5, 12),
-    };
-
     if (gTmBoss.data == NULL)
         return RGB(31, 22, 6);
     if (gTmBoss.data->auraColor != 0)
         return gTmBoss.data->auraColor;
-    return IsTotem() ? RGB(31, 22, 6) : sRaidColors[gTmBoss.raid->raidType];
+    return IsTotem() ? RGB(31, 22, 6) : RGB(31, 10, 22);
 }
 
 // battle_bg.c: the text box and the menus take on the colour of the aura
@@ -410,7 +376,7 @@ void Tourmaline_BossMarkHpBar(u32 battler, u32 tileId, u8 *tile)
 
     if (!gTmBoss.active || gTmBoss.catching || battler != BossBattler())
         return;
-    for (i = 0; i < gTmBoss.data->numStages; i++)
+    for (i = 0; i < MAX_BOSS_STAGES; i++)
     {
         const struct BossStage *stage = &gTmBoss.data->stages[i];
         u32 px = stage->belowHp * 48 / 100;
@@ -441,16 +407,14 @@ void Tourmaline_BossMarkHpBar(u32 battler, u32 tileId, u8 *tile)
 
 const u8 *Tourmaline_GetBossIntroMessage(void)
 {
+    const u8 *title = NULL;
     u8 *end = sIntro;
 
     if (IsRaid())
-    {
-        const u8 *const (*t)[2] = sText_RaidBegins[gTmBoss.raid->raidType];
-
-        end = StringCopy(end, TM_TEXT(t[0][0], t[0][1]));
-        end = ConvertIntToDecimalStringN(end, GetRaidStars(gTmBoss.raid), STR_CONV_MODE_LEFT_ALIGN, 1);
-        end = StringCopy(end, TM_TEXT(t[1][0], t[1][1]));
-    }
+        title = TM_TEXT(sText_RaidTitle[gTmBoss.raid->raidType][0], sText_RaidTitle[gTmBoss.raid->raidType][1]);
+    title = PickText(gTmBoss.data->title, gTmBoss.data->titleDE, title);
+    if (title != NULL)
+        end = StringCopy(end, title);
     StringCopy(end, PickText(gTmBoss.data->intro, gTmBoss.data->introDE, BossText(BT_INTRO)));
     return sIntro;
 }
@@ -467,7 +431,7 @@ static s32 GetNextHpStage(void)
 {
     u32 i;
 
-    for (i = 0; i < gTmBoss.data->numStages; i++)
+    for (i = 0; i < MAX_BOSS_STAGES; i++)
     {
         if (!(gTmBoss.stagesDone & (1 << i)) && (gTmBoss.data->stages[i].belowHp != 0 || gTmBoss.data->stages[i].lastStand))
             return i;
@@ -479,9 +443,8 @@ static void ShieldTakesHit(u32 battler)
 {
     u32 hits = 1;
 
-    // raids: a very effective hit counts twice
-    if (IsRaid() && (gBattleStruct->moveResultFlags[battler] & MOVE_RESULT_HIGH_EFFECTIVENESS))
-        hits = 2;
+    if (gTmBoss.data->superEffectiveHits != 0 && (gBattleStruct->moveResultFlags[battler] & MOVE_RESULT_HIGH_EFFECTIVENESS))
+        hits = gTmBoss.data->superEffectiveHits;
     if (gTmBoss.shieldHits > hits)
     {
         gTmBoss.shieldHits -= hits;
@@ -512,8 +475,8 @@ s32 Tourmaline_BossAdjustDamage(u32 battler, s32 damage, bool32 isMove)
         return damage;
     }
 
-    if (gTmBoss.stunTurns != 0)
-        damage = damage * 3 / 2;
+    if (gTmBoss.stunMoves != 0)
+        damage = damage * (100 + gTmBoss.raid->stun.extraDamage) / 100;
     if (gTmBoss.shield != 0)
     {
         damage = damage * (100 - gTmBoss.shield) / 100;
@@ -522,8 +485,8 @@ s32 Tourmaline_BossAdjustDamage(u32 battler, s32 damage, bool32 isMove)
     }
     if (IsTotem())
         damage = TotemAdjustDamage(damage, isMove);
-    if (gTmBoss.damageCap != 0)
-        damage = min(damage, maxHp * gTmBoss.damageCap / 100);
+    if (gTmBoss.data->damageCap != 0)
+        damage = min(damage, maxHp * gTmBoss.data->damageCap / 100);
     damage = max(1, damage);
 
     next = GetNextHpStage();
@@ -533,7 +496,7 @@ s32 Tourmaline_BossAdjustDamage(u32 battler, s32 damage, bool32 isMove)
         bool32 beaten = (damage >= hp);
         s32 floor = 1;
 
-        if (stage->belowHp != 0 && (stage->holdAtHp || IsRaid()))
+        if (stage->belowHp != 0 && stage->holdAtHp)
             floor = max(1, maxHp * stage->belowHp / 100);
         if (hp - damage < floor)
             damage = max(0, hp - floor);
@@ -547,7 +510,7 @@ s32 Tourmaline_BossAdjustDamage(u32 battler, s32 damage, bool32 isMove)
         s32 percent = gTmBoss.raid->charge.breakPercent;
 
         gTmBoss.chargeDamage += damage;
-        if (gTmBoss.chargeDamage * 100 >= maxHp * (percent != 0 ? percent : 10))
+        if (percent != 0 && gTmBoss.chargeDamage * 100 >= maxHp * percent)
             gTmBoss.chargeState = CHARGE_BROKEN;
     }
     gTmBoss.counted = TRUE;
@@ -603,7 +566,7 @@ bool32 Tourmaline_BossStagePending(void)
         return TRUE;
     if (IsTotem() && TotemEventPending())
         return TRUE;
-    for (i = 0; i < gTmBoss.data->numStages; i++)
+    for (i = 0; i < MAX_BOSS_STAGES; i++)
     {
         if (!(gTmBoss.stagesPending & (1 << i)))
             continue;
@@ -660,7 +623,7 @@ static bool32 BossEndTurn(void)
     if (!IsBattlerAlive(BossBattler()))
         return FALSE;
 
-    for (i = 0; i < data->numStages; i++)
+    for (i = 0; i < MAX_BOSS_STAGES; i++)
     {
         const struct BossStage *stage = &data->stages[i];
 

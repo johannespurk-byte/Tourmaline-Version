@@ -1,5 +1,5 @@
 // Tourmaline: alle Totems. Jedes steht in seiner eigenen Datei in totems/.
-// Anleitung: LIESMICH.txt in diesem Ordner.
+// Anleitung: LIESMICH.txt in diesem Ordner. Leere Vorlage: totems/VORLAGE.txt
 #include "boss_macros.h"
 
 static const struct TotemBattle sTotems[TOTEM_COUNT] =

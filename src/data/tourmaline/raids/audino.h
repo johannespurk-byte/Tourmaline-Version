@@ -1,17 +1,40 @@
-// Stufe 1: der Trainings-Raid. Hier ist der Beutel erlaubt.
+// Der Trainings-Raid. Hier ist der Beutel erlaubt.
 [RAID_TRAINING_AUDINO] =
 {
+    // ==== 1. WO ER STEHT
     NAME("Mega Audino", "Mega-Ohrdoch"),
-    .stars = 1,
-    .raidType = RAID_TYPE_MEGA,
+    .places = { { MAP_ROUTE101, 5, 5 } },
+    .look = BOSS_LOOK_MEGA,
+    .respawnDays = 1,
+
+    // ==== 2. DAS POKÉMON
     .species = SPECIES_AUDINO,
+    .levelMode = BOSS_LEVEL_PARTY,
+    .levelOffset = -2,
     .nature = NATURE_HARDY,
     .heldItem = ITEM_AUDINITE,
     .moves = { MOVE_POUND, MOVE_GROWL },
-    .allowBag = TRUE,
-    .simpleAi = TRUE,
+    .ivs = { 5, 5, 5, 5, 5, 5 },
 
-    .numStages = 1,
+    // ==== 3. STÄRKE UND SCHUTZ
+    .hpPercent = 120,
+    .superEffectiveHits = 2,
+
+    // ==== 4. ARENA, MUSIK UND TEXTE
+    .arena = RAID_ARENA_MEGA,
+    .music = MUS_TM_VS_RAID_MEGA,
+    .auraColor = RGB(22, 9, 31),
+
+    // ==== 5. DER KAMPF
+    .raidType = RAID_TYPE_MEGA,
+    .stun =
+    {
+        .moves = 1,
+        .onShatter = TRUE,
+        .onInterrupt = TRUE,
+        .extraDamage = 50,
+        .stats = { [STAT_DEF] = -1, [STAT_SPDEF] = -1 },
+    },
     .stages =
     {
         {
@@ -31,5 +54,24 @@
         },
     },
 
+    // ==== 6. REGELN
+    .playerGimmicks = BOSS_GIMMICK_MEGA | BOSS_GIMMICK_Z | BOSS_GIMMICK_ULTRA_BURST,
+    .simpleAi = TRUE,
+    .allowBag = TRUE,
+    .catchMode = BOSS_CATCH_NONE,
+
+    // ==== 7. BEUTE
     .rewards = { GIFT_ITEM(ITEM_RARE_CANDY, 2), GIFT_ITEM(ITEM_SUPER_POTION, 3), GIFT_MONEY(1000) },
+    .drops =
+    {
+        { .item = ITEM_EXP_CANDY_S, .count = 2, .chance = 100 },
+        { .item = ITEM_SUPER_POTION, .count = 1, .chance = 60 },
+        { .item = ITEM_REVIVE, .count = 1, .chance = 25 },
+        { .item = ITEM_RARE_CANDY, .count = 1, .chance = 10 },
+    },
+    .money = 500,
+    .rolls = 1,
+    .bonusTurns = 6,
+    .bonusTurnRolls = 1,
+    .bonusNoFaintRolls = 1,
 },

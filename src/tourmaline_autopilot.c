@@ -38,6 +38,7 @@
 #include "constants/opponents.h"
 #include "data.h"
 #include "pokemon.h"
+#include "string_util.h"
 #include "task.h"
 #include "tourmaline_autopilot.h"
 #include "constants/flags.h"
@@ -49,10 +50,10 @@
 #define REG_DEBUG_FLAGS  (*(vu16 *)0x4FFF700)
 #define REG_DEBUG_STRING ((char *)0x4FFF600)
 
-extern const u8 LittlerootTown_EventScript_RaidGuide[];
-extern const u8 LittlerootTown_EventScript_TotemGuide[];
+extern const u8 Common_EventScript_Raid[];
+extern const u8 Common_EventScript_Totem[];
 
-enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_FUZZ, AP_OPTIONS, AP_DONE, AP_PROF, AP_MONKEY, AP_ANIMS };
+enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_FUZZ, AP_OPTIONS, AP_DONE, AP_PROF, AP_MONKEY, AP_ANIMS, AP_PLACES };
 
 #if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11 || TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 13 || TOURMALINE_AUTOPILOT == 16
 // the player's save, written into flash before it is loaded (autopilot.sav in the repo root)
@@ -300,6 +301,100 @@ static void LogBattleState(void)
     ApLog("state", 9, v);
 }
 
+#if TOURMALINE_AUTOPILOT == 21
+// Goes to every place of a raid or totem on the maps, takes pictures and touches it.
+// AP_PLAY = n: only place n, fights the battle (with a very strong lead) and looks again.
+#ifndef AP_PLAY
+#define AP_PLAY 0xFF
+#endif
+static bool32 ApIsPlaceThere(void)
+{
+    u32 i;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        if (gObjectEvents[i].active && gObjectEvents[i].localId >= 70 && gObjectEvents[i].localId <= 99)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static void ApPlacesFrame(void)
+{
+    static EWRAM_DATA u32 sPlace = 0;
+    struct BossPlace place;
+    u32 v[4];
+
+    if (AP_PLAY != 0xFF && sTimer == 0)
+        sPlace = AP_PLAY;
+#ifdef AP_FIRST
+    if (sTimer == 0 && sPlace < AP_FIRST)
+        sPlace = AP_FIRST;
+#endif
+    if (sTimer == 0)
+    {
+        if (!Tourmaline_GetPlaceNumber(sPlace, &place))
+            ApExit(0);
+        SetWarpDestination(place.map >> 8, place.map & 0xFF, WARP_ID_NONE, place.x, place.y + 1);
+        DoWarp();
+        sTimer = 1;
+        return;
+    }
+    if (sTimer == 1)
+    {
+        if (gMain.callback2 != CB2_Overworld || ArePlayerFieldControlsLocked())
+            return;
+    }
+    sTimer++;
+    if (sTimer == 60 || sTimer == 75 || sTimer == 90)
+        ApDumpScreen(sPlace * 10 + (sTimer - 60) / 15);
+    if (sTimer >= 95 && sTimer < 100)
+        gMain.heldKeys = gMain.newKeys = DPAD_UP;
+    if (sTimer == 120)
+    {
+        v[0] = sPlace;
+        v[1] = ApIsPlaceThere();
+        ApLog("place", 2, v);
+        gMain.newKeys = A_BUTTON;
+    }
+    if (sTimer == 300)
+    {
+        v[0] = sPlace;
+        v[1] = ArePlayerFieldControlsLocked(); // the script has started
+        ApLog("touched", 2, v);
+        ApDumpScreen(sPlace * 10 + 3);
+    }
+    if (AP_PLAY != 0xFF && sTimer > 300)
+    {
+        if (sTimer % 16 == 0)
+            gMain.newKeys = A_BUTTON;
+        else if (gMain.inBattle && sTimer % 16 == 8) // other moves, and out of a menu again
+        {
+            static const u16 sKeys[] = { DPAD_RIGHT, DPAD_DOWN, DPAD_UP, DPAD_LEFT, B_BUTTON, B_BUTTON, A_BUTTON, A_BUTTON };
+            gMain.newKeys = sKeys[(sFrame * 2654435761u) >> 29];
+        }
+        if (sTimer % 120 == 0 && !gMain.inBattle)
+            ApDumpScreen(1000 + sTimer / 120);
+        if (sTimer > 600 && gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked())
+        {
+            v[0] = ApIsPlaceThere();
+            v[1] = gBattleOutcome;
+            ApLog("after", 2, v);
+            ApDumpScreen(9999);
+            ApExit(0);
+        }
+        return;
+    }
+    if (sTimer > 300 && sTimer % 16 == 0)
+        gMain.newKeys = B_BUTTON;
+    if (sTimer > 340 && !ArePlayerFieldControlsLocked())
+    {
+        sPlace++;
+        sTimer = 0;
+    }
+}
+#endif
+
 // main.c, every frame after the buttons are read
 void Autopilot_Frame(void)
 {
@@ -411,6 +506,9 @@ void Autopilot_Frame(void)
                 BattleSetup_StartScriptedWildBattle();
             }
             sState = AP_RAID;
+#elif TOURMALINE_AUTOPILOT == 21
+            sState = AP_PLACES;
+            sTimer = 0;
 #elif TOURMALINE_AUTOPILOT == 11
             sState = AP_FUZZ;
             sTimer = 0;
@@ -443,7 +541,7 @@ void Autopilot_Frame(void)
             }
             sState = AP_RAID;
 #elif defined(AP_CALM)
-            ScriptContext_SetupScript(LittlerootTown_EventScript_TotemGuide);
+            ScriptContext_SetupScript(Common_EventScript_Totem);
             sState = AP_RAID;
 #else
             sState = AP_MONKEY;
@@ -456,7 +554,7 @@ void Autopilot_Frame(void)
             sState = AP_MONKEY;
             sTimer = 0;
 #elif TOURMALINE_AUTOPILOT != 2
-            ScriptContext_SetupScript(LittlerootTown_EventScript_RaidGuide);
+            ScriptContext_SetupScript(Common_EventScript_Raid);
             sState = AP_RAID;
 #else
             sState = AP_WARP;
@@ -1015,6 +1113,11 @@ void Autopilot_Frame(void)
         }
         break;
 #endif
+#if TOURMALINE_AUTOPILOT == 21
+    case AP_PLACES:
+        ApPlacesFrame();
+        break;
+#endif
     case AP_WARP:
         // warps back and forth between Littleroot Town and Route 101, measuring each map change
         if (sTimer == 0)
@@ -1039,7 +1142,7 @@ void Autopilot_Frame(void)
         }
         break;
     }
-    if (sFrame > 60 * 60 * (TOURMALINE_AUTOPILOT == 11 ? 200 : TOURMALINE_AUTOPILOT >= 17 && TOURMALINE_AUTOPILOT <= 20 ? 900 : 8))
+    if (sFrame > 60 * 60 * (TOURMALINE_AUTOPILOT == 11 ? 200 : TOURMALINE_AUTOPILOT >= 17 && TOURMALINE_AUTOPILOT <= 21 ? 900 : 8))
     {
         LogBattleState();
         ApExit(99);
@@ -1051,6 +1154,7 @@ void Autopilot_NewGame(void)
 {
     gSaveBlock2Ptr->optionsLanguage = 0;
     FlagSet(FLAG_BADGE08_GET);
+    StringCopy(gSaveBlock2Ptr->playerName, COMPOUND_STRING("Test"));
 #if TOURMALINE_AUTOPILOT == 1 || TOURMALINE_AUTOPILOT == 2 || TOURMALINE_AUTOPILOT == 5
     ScriptGiveMon(SPECIES_MEWTWO, 60, ITEM_NONE);
 #elif TOURMALINE_AUTOPILOT == 4 || TOURMALINE_AUTOPILOT == 6 || TOURMALINE_AUTOPILOT == 7 || TOURMALINE_AUTOPILOT == 9
@@ -1062,6 +1166,26 @@ void Autopilot_NewGame(void)
     gSaveBlock2Ptr->optionsBattleSceneOff = TRUE; // battle animations off
     gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;
 #endif
+#endif
+#if TOURMALINE_AUTOPILOT == 21
+    {
+        u32 i, val = 999;
+
+        for (i = 0; i < NUM_BADGES; i++)
+            FlagSet(gBadgeFlags[i]);
+#ifndef AP_LOCKED
+        FlagSet(FLAG_TOURMALINE_ALL_RAIDS);
+#endif
+        ScriptGiveMon(SPECIES_SWAMPERT, 60, ITEM_NONE);
+        SetMonData(&gPlayerParty[0], MON_DATA_MAX_HP, &val);
+        SetMonData(&gPlayerParty[0], MON_DATA_HP, &val);
+        SetMonData(&gPlayerParty[0], MON_DATA_SPATK, &val);
+        SetMonData(&gPlayerParty[0], MON_DATA_SPEED, &val);
+        val = MOVE_DARK_PULSE;
+        SetMonData(&gPlayerParty[0], MON_DATA_MOVE1, &val);
+        val = 40;
+        SetMonData(&gPlayerParty[0], MON_DATA_PP1, &val);
+    }
 #endif
 #if TOURMALINE_AUTOPILOT >= 17 && TOURMALINE_AUTOPILOT <= 20
     ScriptGiveMon(SPECIES_SWAMPERT, 36, ITEM_SWAMPERTITE);

@@ -1,0 +1,135 @@
+// VORLAGE FÜR EIN TOTEM. Hier steht jede Einstellung, die es nur bei Totems gibt; die gemeinsamen
+// (Aktionen, Texte, Orte) sind in raids/VORLAGE.txt genau erklärt und heißen hier genauso.
+// So geht es: Datei kopieren (totems/mein_totem.h), TOTEM_MEIN_BOSS ersetzen, Werte ändern,
+// alles löschen, was du nicht brauchst. Was nicht in der Datei steht, gibt es bei diesem Totem nicht.
+//
+// Fest für alle Totems: keine Belohnung, nur einmal zu besiegen, kein Beutel im Kampf
+// (nur ein Ball, wenn es besiegt ist und .catchMode das Fangen erlaubt).
+[TOTEM_MEIN_BOSS] =
+{
+    // ==== 1. WO ES STEHT
+    NAME("Totem Absol", "Totem-Absol"),
+    .places = { { MAP_ROUTE102, 20, 8 } },  // Karte, x, y (bis zu 4 Orte)
+    .onePlacePerDay = FALSE,
+    .look = BOSS_LOOK_POKEMON,
+    .movement = 0,
+    .time = BOSS_TIME_ANY,
+    .dayChance = 0,
+    .minBadges = 0,
+    .showLocked = FALSE,
+    .neededFlag = 0,
+    OFFER_TEXT("It stares at you.\nFight?", "Es starrt dich an.\nKämpfen?"),
+    LOCKED_TEXT("Not yet...", "Noch nicht..."),
+    GO_TEXT("The aura rises!", "Die Aura steigt!"),
+    DECLINE_TEXT("It waits.", "Es wartet."),
+    WON_TEXT("You passed the trial!", "Du hast die Prüfung bestanden!"),
+    LOST_TEXT("It turns away.", "Es wendet sich ab."),
+
+    // ==== 2. DAS POKÉMON
+    .species = SPECIES_ABSOL,
+    .levelMode = BOSS_LEVEL_PARTY,
+    .level = 0,
+    .levelOffset = 0,
+    .nature = NATURE_ADAMANT,
+    .gender = BOSS_GENDER_RANDOM,
+    .shiny = FALSE,
+    .heldItem = ITEM_ABSOLITE,
+    .abilityNum = 0,
+    .ability = ABILITY_NONE,
+    .moves = { MOVE_NIGHT_SLASH, MOVE_PSYCHO_CUT, MOVE_SWORDS_DANCE, MOVE_QUICK_ATTACK },
+    .ivs = { 31, 31, 31, 31, 31, 31 },
+    .evs = { 0, 252, 0, 252, 0, 0 },
+
+    // ==== 3. STÄRKE UND SCHUTZ
+    .hpPercent = 200,
+    .aura = { [STAT_ATK] = 1, [STAT_SPEED] = 1 },
+    .damageCap = 60,
+    .immune = 0,
+    .superEffectiveHits = 1,
+    .partnerGuard = 20,                     // 20 % weniger Schaden, solange ein Helfer da ist
+    .partnerHeal = 5,                       // ein Helfer heilt es jede Runde um 5 %
+    .adapt = 30,                            // 30 % weniger Schaden, wenn du denselben Typ wiederholst
+    .weakness = TYPE_FAIRY,                 // dieser Typ reißt die Aura auf:
+    .crackStages = 1,                       // ... jede Steigerung fällt um so viele Stufen
+    .crackStopsPulse = TRUE,                // ... der nächste Puls fällt aus
+    .crackRepeats = FALSE,                  // FALSE = einmal pro Wendepunkt, TRUE = bei jedem Treffer
+
+    // ==== 4. ARENA, MUSIK UND TEXTE
+    .arena = TOTEM_ARENA_NIGHT,             // _NIGHT, _JUNGLE, _FIRE, _SEA, _STORM, _ICE, _MAP (wie die Karte)
+    .music = MUS_TM_VS_TOTEM,               // MUS_TM_VS_TOTEM, _WILD, _DEEP, _STORM, _FINAL ...
+    .auraColor = RGB(21, 7, 29),
+    TITLE("The trial begins!", "Die Prüfung beginnt!"),
+    INTRO("{B_OPPONENT_MON1_NAME} awakens!", "{B_OPPONENT_MON1_NAME} erwacht!"),
+    AURA_TEXT("Its aura flares up!", "Seine Aura lodert auf!"),
+    VICTORY_TEXT("Its aura fades.", "Seine Aura erlischt."),
+    OWN_TEXTS(TEXT(BT_CRACK, "The aura cracks!", "Die Aura reißt!")),
+    .anims = { .awaken = 0, .stage = 0, .pulse = 0, .playerHit = 0, .shield = 0, .shatter = 0,
+               .victory = 0, .call = 0, .arrive = 0, .rage = 0 },
+
+    // ==== 5. DER KAMPF
+    .opening = { .weather = BOSS_WEATHER_ECLIPSE },
+    .pulse =
+    {
+        .everyTurns = 4,
+        .onlyWithPartner = FALSE,           // TRUE = nur solange ein Helfer da ist
+        .action = { .playerDamage = 8 },
+    },
+    .stages =                               // die Wendepunkte, bis zu 8
+    {
+        {
+            .belowHp = 50,
+            .holdAtHp = TRUE,
+            .action = { .shield = 40, .shieldHits = 2, .callPartner = BOSS_NEXT_PARTNER }, // ruft sofort einen Helfer
+        },
+        {
+            .partnersDown = 2,              // wenn 2 Helfer besiegt sind
+            .action = { .stats = { [STAT_ATK] = 1 } },
+        },
+        {
+            .lastStand = TRUE,
+            .action = { .healPercent = 60, .megaEvolve = TRUE, .music = MUS_TM_VS_TOTEM_FINAL },
+        },
+    },
+
+    // ==== 6. DIE HELFER
+    .maxCalls = 3,                          // so oft ruft es von selbst; BOSS_UNLIMITED = beliebig oft
+    .callOrder = TOTEM_CALL_IN_ORDER,       // _IN_ORDER der Reihe nach, _RANDOM zufällig, _CYCLE immer im Kreis
+    .callAtStart = FALSE,                   // TRUE = der erste ist gleich da
+    .firstCallTurn = 1,                     // frühestens nach Runde 1
+    .turnsBetweenCalls = 2,                 // Pause zwischen zwei Rufen
+    .callChance = 100,                      // % Chance pro Runde
+    .callBelowHp = 0,                       // nur wenn es höchstens ... % KP hat; 0 = immer
+    .partnersStay = FALSE,                  // TRUE = sie kämpfen weiter, wenn das Totem besiegt ist
+    .rage = { .stats = { [STAT_ATK] = 1 } }, // eine Aktion, immer wenn ein Helfer fällt
+    .partners =                             // bis zu 8
+    {
+        {
+            .species = SPECIES_HOUNDOUR,
+            .level = 0,                     // festes Level; 0 = wie das Totem ...
+            .levelOffset = -2,              // ... und 2 darunter
+            .nature = NATURE_JOLLY,
+            .gender = BOSS_GENDER_RANDOM,
+            .heldItem = ITEM_SITRUS_BERRY,
+            .abilityNum = 0,
+            .ability = ABILITY_NONE,
+            .shiny = FALSE,
+            .ivs = { 15, 15, 15, 15, 15, 15 },
+            .evs = { 0 },
+            .moves = { MOVE_BITE, MOVE_FLAMETHROWER, MOVE_HOWL, MOVE_ROAR },
+            .hpPercent = 100,
+            .aura = { [STAT_SPEED] = 1 },   // seine eigene Aura
+            .status = BOSS_STATUS_NONE,     // kommt schon mit einem Statusproblem
+            CALL_TEXT("It howls!", "Es heult!"),
+            ARRIVE_TEXT("{B_BUFF1} runs up!", "{B_BUFF1} rennt herbei!"),
+        },
+    },
+
+    // ==== 7. REGELN
+    .playerGimmicks = BOSS_GIMMICK_MEGA | BOSS_GIMMICK_Z,
+    .playerDouble = FALSE,                  // TRUE = du kämpfst mit zwei Pokémon
+    .allowRun = FALSE,
+    .simpleAi = FALSE,
+    .turnLimit = 0,
+    TURN_LIMIT_TEXT("It leaves.", "Es zieht sich zurück."),
+    .catchMode = BOSS_CATCH_NONE,           // _NONE, _RANDOM, _GUARANTEED
+},

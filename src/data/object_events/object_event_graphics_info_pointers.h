@@ -517,6 +517,10 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Cynthia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hugh;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Mustard;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Acerola;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RaidDen;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RaidMega;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RaidTera;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RaidDynamax;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_YellGrunt;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Guzma;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lysandre;
@@ -1035,6 +1039,10 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_HUGH] = &gObjectEventGraphicsInfo_Hugh,
     [OBJ_EVENT_GFX_MUSTARD] = &gObjectEventGraphicsInfo_Mustard,
     [OBJ_EVENT_GFX_ACEROLA] = &gObjectEventGraphicsInfo_Acerola,
+    [OBJ_EVENT_GFX_RAID_DEN] = &gObjectEventGraphicsInfo_RaidDen,
+    [OBJ_EVENT_GFX_RAID_MEGA] = &gObjectEventGraphicsInfo_RaidMega,
+    [OBJ_EVENT_GFX_RAID_TERA] = &gObjectEventGraphicsInfo_RaidTera,
+    [OBJ_EVENT_GFX_RAID_DYNAMAX] = &gObjectEventGraphicsInfo_RaidDynamax,
     [OBJ_EVENT_GFX_MAGMA_GRUNT_ORAS] = &gObjectEventGraphicsInfo_MagmaGruntOras,
     [OBJ_EVENT_GFX_PLAYER_CUSTOM_NORMAL]     = &gPlayerCustomGraphicsInfo[0],
     [OBJ_EVENT_GFX_PLAYER_CUSTOM_BIKE]       = &gPlayerCustomGraphicsInfo[1],

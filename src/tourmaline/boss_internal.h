@@ -60,17 +60,12 @@ struct BossState
     u16 chargeTurn;                     // the turn in which it has started to charge
     s32 chargeDamage;                   // the damage since then
     u8 guarded;                         // battlers that have protected themselves this turn (bits)
-    u8 stunTurns;                       // it cannot move and takes more damage
+    u8 stunMoves;                       // moves it still loses; it takes more damage meanwhile
     bool8 stunSkipped;                  // it has lost a move because of that
     u16 stunTurn;                       // the first turn that counts for it
     bool8 charged;                      // it has charged an attack at least once
     bool8 interrupted;
     bool8 inEndTurn;
-    u8 cheersLeft;
-    u8 faintsCheered;                   // faints the spectators have already reacted to
-    bool8 cheering;
-    u8 maxFaints;
-    u8 damageCap;
     bool8 leaveByFaints;
 
     // ---- totems
@@ -99,19 +94,7 @@ struct BossState
 extern struct BossState gTmBoss;
 extern const u8 *gTmBossMessage;
 
-// ---- boss_texts.h
-enum BossText
-{
-    BT_INTRO, BT_AURA, BT_OPENING, BT_STAGE, BT_PULSE, BT_PROTECT, BT_SPECIES, BT_ITEM, BT_MEGA, BT_MEGA_DONE,
-    BT_ABILITY, BT_STATS, BT_STATS_DOWN, BT_RECOVER, BT_MOVES, BT_SHIELD, BT_SHATTER, BT_PLAYER_DAMAGE,
-    BT_PLAYER_DOWN, BT_PLAYER_UP, BT_PLAYER_CLEAR, BT_PLAYER_HEAL, BT_PLAYER_CURE, BT_VICTORY, BT_TIME_UP,
-    // raids
-    BT_DYNAMAX, BT_TERA_START, BT_TERA_CHANGE, BT_CHARGE, BT_CHARGE_HINT, BT_GATHERING, BT_BLAST, BT_GUARDED,
-    BT_INTERRUPT, BT_STUN, BT_STUNNED, BT_CHEER, BT_FAINTS_UP,
-    // totems
-    BT_RAGE, BT_CALL, BT_ARRIVE, BT_PARTNER_AURA, BT_PARTNER_HEAL, BT_ADAPT, BT_CRACK,
-    BT_COUNT,
-};
+// ---- texts
 const u8 *BossText(u32 text);
 const u8 *PickText(const u8 *en, const u8 *de, const u8 *fallback);
 
@@ -125,7 +108,7 @@ const u8 *PickText(const u8 *en, const u8 *de, const u8 *fallback);
 struct BossMonData
 {
     u16 species, heldItem;
-    u8 nature, abilityNum;
+    u8 nature, abilityNum, gender;
     bool8 shiny;
     const u8 *ivs, *evs;
     const u16 *moves;
@@ -133,6 +116,7 @@ struct BossMonData
 };
 u32 BossBattler(void);
 struct Pokemon *BossMon(void);
+bool32 HasAction(const struct BossAction *action);
 bool32 IsRaid(void);
 bool32 IsTotem(void);
 void SetBossState(const struct RaidBoss *raid, const struct TotemBattle *totem, u32 id);
@@ -150,15 +134,18 @@ void SetStatAnim(s32 sum);
 bool32 PickAnim(u32 own, u32 normal);
 
 // ---- raid_battle.c
-void InitRaid(void);
 bool32 RaidEndTurn(void);
 bool32 RaidStartsCharge(void);
 bool32 RaidEventPending(void);
 void RaidStageStarts(void);
-u32 GetRaidStars(const struct RaidBoss *raid);
 bool32 RunRaidStep(u32 step);
 
+// ---- raid_loot.c, totem_trial.c: the data of all bosses
+const struct RaidBoss *GetRaidData(u32 id);
+const struct TotemBattle *GetTotemData(u32 id);
+
 // ---- totem_battle.c
+u32 CountPartners(void);
 bool32 TotemEndTurnBegin(void);
 bool32 TotemCalls(void);
 s32 TotemAdjustDamage(s32 damage, bool32 isMove);

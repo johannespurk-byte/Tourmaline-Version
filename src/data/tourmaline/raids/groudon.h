@@ -1,22 +1,40 @@
-// Stufe 6: Groudon kehrt mitten im Kampf zu seiner Urform zurück.
+// Groudon kehrt mitten im Kampf zu seiner Urform zurück.
 [RAID_PRIMAL_GROUDON] =
 {
+    // ==== 1. WO ER STEHT
     NAME("Primal Groudon", "Proto-Groudon"),
-    .stars = 6,
-    .raidType = RAID_TYPE_NORMAL,
+    .places = { { MAP_ROUTE111, 34, 61 } },
+    .look = BOSS_LOOK_POKEMON,
+    .minBadges = 6,
+    .showLocked = TRUE,
+    .respawnDays = 2,
+
+    // ==== 2. DAS POKÉMON
     .species = SPECIES_GROUDON,
+    .levelMode = BOSS_LEVEL_PARTY,
+    .levelOffset = 3,
     .nature = NATURE_ADAMANT,
+    .moves = { MOVE_PRECIPICE_BLADES, MOVE_FIRE_PUNCH, MOVE_STONE_EDGE, MOVE_BULK_UP },
+    .ivs = { 31, 31, 31, 31, 31, 31 },
+
+    // ==== 3. STÄRKE UND SCHUTZ
     .hpPercent = 200,
+    .damageCap = 45,
+    .superEffectiveHits = 2,
+
+    // ==== 4. ARENA, MUSIK UND TEXTE
     .arena = RAID_ARENA_PRIMAL,
     .music = MUS_TM_VS_RAID_PRIMAL,
     .auraColor = RGB(31, 8, 3),
-    .moves = { MOVE_PRECIPICE_BLADES, MOVE_FIRE_PUNCH, MOVE_STONE_EDGE, MOVE_BULK_UP },
     INTRO("The earth splits open!\n{B_OPPONENT_MON1_NAME} has awoken!", "Die Erde reißt auf!\n{B_OPPONENT_MON1_NAME} ist erwacht!"),
 
+    // ==== 5. DER KAMPF
+    .raidType = RAID_TYPE_NORMAL,
     .charge =
     {
         .everyTurns = 5,
         .firstTurn = 4,
+        .breakPercent = 10,
         MESSAGE("Magma rises under the feet\nof {B_OPPONENT_MON1_NAME}!", "Unter {B_OPPONENT_MON1_NAME}\nsteigt Magma auf!"),
         .action =
         {
@@ -25,12 +43,19 @@
             .playerDeadly = TRUE,
         },
     },
-
-    .numStages = 3,
+    .stun =
+    {
+        .moves = 1,
+        .onShatter = TRUE,
+        .onInterrupt = TRUE,
+        .extraDamage = 50,
+        .stats = { [STAT_DEF] = -1, [STAT_SPDEF] = -1 },
+    },
     .stages =
     {
         {
             .belowHp = 50,
+            .holdAtHp = TRUE,
             .action =
             {
                 MESSAGE("{B_OPPONENT_MON1_NAME} hardens its armour\nin the magma!", "{B_OPPONENT_MON1_NAME} härtet seinen Panzer\nim Magma!"),
@@ -53,6 +78,7 @@
         },
         {
             .belowHp = 40,
+            .holdAtHp = TRUE,
             .action =
             {
                 .stats = { [STAT_ATK] = 1, [STAT_DEF] = 1 },
@@ -64,6 +90,25 @@
         },
     },
 
-    .rewards = { GIFT_ITEM(ITEM_RED_ORB, 1), GIFT_ITEM(ITEM_RARE_CANDY, 10), GIFT_MONEY(30000) },
+    // ==== 6. REGELN
+    .playerGimmicks = BOSS_GIMMICK_MEGA | BOSS_GIMMICK_Z | BOSS_GIMMICK_ULTRA_BURST,
+    .maxFaints = 4,
     .catchMode = BOSS_CATCH_RANDOM,
+
+    // ==== 7. BEUTE
+    .rewards = { GIFT_ITEM(ITEM_RED_ORB, 1), GIFT_ITEM(ITEM_RARE_CANDY, 10), GIFT_MONEY(30000) },
+    .drops =
+    {
+        { .item = ITEM_EXP_CANDY_L, .count = 3, .chance = 100 },
+        { .item = ITEM_MAX_REVIVE, .count = 1, .chance = 60 },
+        { .item = ITEM_RARE_CANDY, .count = 3, .chance = 60 },
+        { .item = ITEM_BOTTLE_CAP, .count = 1, .chance = 35 },
+        { .item = ITEM_ABILITY_CAPSULE, .count = 1, .chance = 20 },
+        { .item = ITEM_ABILITY_PATCH, .count = 1, .chance = 5 },
+    },
+    .money = 3000,
+    .rolls = 1,
+    .bonusTurns = 17,
+    .bonusTurnRolls = 1,
+    .bonusNoFaintRolls = 1,
 },

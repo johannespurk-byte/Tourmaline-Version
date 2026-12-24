@@ -1,4 +1,5 @@
-// Tourmaline: every message of the raid and totem battles: { English, German }.
+// Tourmaline: the normal text of every message of the raid and totem battles: { English, German }.
+// A single boss can replace each of them with .ownTexts in its file.
 // {B_OPPONENT_MON1_NAME} = the boss, {B_LAST_ITEM} = its item, {B_BUFF1} = whatever fits: the
 // player's Pokémon, a type, an ability, a partner.
 
@@ -45,7 +46,6 @@ static const u8 *const sTexts[KIND_COUNT][BT_COUNT][2] =
         [BT_INTERRUPT]     = TX("The energy of {B_OPPONENT_MON1_NAME}\ngot out of control!", "Die Energie von {B_OPPONENT_MON1_NAME}\ngerät außer Kontrolle!"),
         [BT_STUN]          = TX("{B_OPPONENT_MON1_NAME} is stunned!\nNow is your chance!", "{B_OPPONENT_MON1_NAME} ist benommen!\nDas ist deine Chance!"),
         [BT_STUNNED]       = TX("{B_OPPONENT_MON1_NAME} is stunned\nand cannot move!", "{B_OPPONENT_MON1_NAME} ist benommen\nund kann nicht angreifen!"),
-        [BT_CHEER]         = TX("The spectators cheer for\n{B_BUFF1}!", "Die Zuschauer feuern\n{B_BUFF1} an!"),
         [BT_FAINTS_UP]     = TX("Too many of your Pokémon fell!\nThe raid energy hurls you out!", "Zu viele deiner Pokémon fielen!\nDie Raid-Energie wirft dich raus!"),
     },
     [KIND_TOTEM] =
@@ -86,11 +86,11 @@ static const u8 *const sTexts[KIND_COUNT][BT_COUNT][2] =
     },
 };
 
-// the first message of a raid: 0, the number of stars, 1
-static const u8 *const sText_RaidBegins[RAID_TYPE_COUNT][2][2] =
+// the line before the intro; .title replaces it
+static const u8 *const sText_RaidTitle[RAID_TYPE_COUNT][2] =
 {
-    [RAID_TYPE_NORMAL]  = { TX("A level ", "Ein Raid der Stufe "),         TX(" raid begins!\p", "\nbeginnt!\p") },
-    [RAID_TYPE_MEGA]    = { TX("A level ", "Ein Mega-Raid der Stufe "),    TX(" Mega Raid begins!\p", "\nbeginnt!\p") },
-    [RAID_TYPE_TERA]    = { TX("A level ", "Ein Tera-Raid der Stufe "),    TX(" Tera Raid begins!\p", "\nbeginnt!\p") },
-    [RAID_TYPE_DYNAMAX] = { TX("A level ", "Ein Dynamax-Raid der Stufe "), TX(" Dynamax Raid begins!\p", "\nbeginnt!\p") },
+    [RAID_TYPE_NORMAL]  = TX("A raid begins!\p", "Ein Raid beginnt!\p"),
+    [RAID_TYPE_MEGA]    = TX("A Mega Raid begins!\p", "Ein Mega-Raid beginnt!\p"),
+    [RAID_TYPE_TERA]    = TX("A Tera Raid begins!\p", "Ein Tera-Raid beginnt!\p"),
+    [RAID_TYPE_DYNAMAX] = TX("A Dynamax Raid begins!\p", "Ein Dynamax-Raid beginnt!\p"),
 };

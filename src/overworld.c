@@ -69,6 +69,7 @@
 #include "task.h"
 #include "tileset_anims.h"
 #include "time_events.h"
+#include "tourmaline_boss.h"
 #include "trainer_hill.h"
 #include "trainer_pokemon_sprites.h"
 #include "tv.h"
@@ -563,6 +564,7 @@ void LoadObjEventTemplatesFromHeader(void)
             gSaveBlock1Ptr->objectEventTemplates[i] = gMapHeader.events->objectEvents[i];
         }
     }
+    Tourmaline_AddPlaces(); // raids and totems
 }
 
 void LoadSaveblockObjEventScripts(void)
@@ -572,7 +574,10 @@ void LoadSaveblockObjEventScripts(void)
     s32 i;
 
     for (i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
-        savObjTemplates[i].script = mapHeaderObjTemplates[i].script;
+        savObjTemplates[i].script = i < gMapHeader.events->objectEventCount ? mapHeaderObjTemplates[i].script : NULL;
+    // the objects past those of the map are the raids and totems, which may have changed since the save
+    CpuFill32(0, &savObjTemplates[gMapHeader.events->objectEventCount], sizeof(*savObjTemplates) * (OBJECT_EVENT_TEMPLATES_COUNT - gMapHeader.events->objectEventCount));
+    Tourmaline_AddPlaces();
 }
 
 static struct ObjectEventTemplate *GetObjectEventTemplate(u8 localId)

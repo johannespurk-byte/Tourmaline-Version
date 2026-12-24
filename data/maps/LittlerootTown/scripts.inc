@@ -1033,10 +1033,3 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 	.string "Let's go to my LAB.$"
 
 
-@ Tourmaline: the raid board, a list of all raids
-LittlerootTown_EventScript_RaidGuide::
-	goto Common_EventScript_RaidBoard
-
-@ Tourmaline: the trials of all totems
-LittlerootTown_EventScript_TotemGuide::
-	goto Common_EventScript_TotemBoard

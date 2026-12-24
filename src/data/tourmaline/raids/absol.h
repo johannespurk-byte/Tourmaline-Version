@@ -1,20 +1,40 @@
-// Stufe 4: Mega-Absol, der Bote des Unheils. Zeigt fast alles, was ein Raid kann.
+// Mega-Absol, der Bote des Unheils. Zeigt fast alles, was ein Raid kann.
 [RAID_MEGA_ABSOL] =
 {
+    // ==== 1. WO ER STEHT
     NAME("Mega Absol", "Mega-Absol"),
-    .stars = 4,
-    .raidType = RAID_TYPE_MEGA,
+    .places = { { MAP_ROUTE113, 56, 10 }, { MAP_ROUTE114, 12, 71 }, { MAP_ROUTE120, 23, 5 } },
+    .onePlacePerDay = TRUE,       // jeden Tag an einem anderen dieser Orte
+    .look = BOSS_LOOK_MEGA,
+    .minBadges = 4,
+    .showLocked = TRUE,
+    .respawnDays = 1,
+
+    // ==== 2. DAS POKÉMON
     .species = SPECIES_ABSOL,
+    .levelMode = BOSS_LEVEL_PARTY,
+    .levelOffset = 1,
     .nature = NATURE_ADAMANT,
     .heldItem = ITEM_ABSOLITE,
     .abilityNum = 2,
-    .evs = { 0, 252, 0, 252, 0, 0 },
-    .hpPercent = 160,
     .moves = { MOVE_NIGHT_SLASH, MOVE_PSYCHO_CUT, MOVE_SWORDS_DANCE, MOVE_QUICK_ATTACK },
+    .ivs = { 20, 20, 20, 20, 20, 20 },
+    .evs = { 0, 252, 0, 252, 0, 0 },
+
+    // ==== 3. STÄRKE UND SCHUTZ
+    .hpPercent = 160,
+    .damageCap = 60,
+    .superEffectiveHits = 2,
+
+    // ==== 4. ARENA, MUSIK UND TEXTE
+    .arena = RAID_ARENA_MEGA,
+    .music = MUS_TM_VS_RAID_MEGA,
+    .auraColor = RGB(22, 9, 31),
     INTRO("A shadow falls over the temple...\n{B_OPPONENT_MON1_NAME} brings disaster!", "Ein Schatten fällt auf den Tempel...\n{B_OPPONENT_MON1_NAME} bringt das Unheil!"),
     VICTORY_TEXT("The disaster has been averted!", "Das Unheil ist abgewendet!"),
 
-    .hasOpening = TRUE,
+    // ==== 5. DER KAMPF
+    .raidType = RAID_TYPE_MEGA,
     .opening =
     {
         MESSAGE("A dark fog rises around\n{B_OPPONENT_MON1_NAME}!", "Dunkler Nebel steigt um\n{B_OPPONENT_MON1_NAME} auf!"),
@@ -22,11 +42,11 @@
         .shield = 40,
         .shieldHits = 2,
     },
-
     .charge =
     {
         .everyTurns = 5,
         .firstTurn = 4,
+        .breakPercent = 10,
         MESSAGE("{B_OPPONENT_MON1_NAME}'s horn glows...\nIt foresees a disaster!", "Das Horn von {B_OPPONENT_MON1_NAME} glüht...\nEs sieht ein Unheil kommen!"),
         .action =
         {
@@ -35,12 +55,19 @@
             .playerDeadly = TRUE,
         },
     },
-
-    .numStages = 3,
+    .stun =
+    {
+        .moves = 1,
+        .onShatter = TRUE,
+        .onInterrupt = TRUE,
+        .extraDamage = 50,
+        .stats = { [STAT_DEF] = -1, [STAT_SPDEF] = -1 },
+    },
     .stages =
     {
         {
             .belowHp = 60,
+            .holdAtHp = TRUE,
             .action =
             {
                 MESSAGE("{B_OPPONENT_MON1_NAME} senses danger\nand grows faster!", "{B_OPPONENT_MON1_NAME} spürt die Gefahr\nund wird schneller!"),
@@ -64,6 +91,7 @@
         },
         {
             .belowHp = 40,
+            .holdAtHp = TRUE,
             .action =
             {
                 MESSAGE("{B_OPPONENT_MON1_NAME} is enraged!\nThis is its last stand!", "{B_OPPONENT_MON1_NAME} rast vor Wut!\nDas ist sein letztes Aufbäumen!"),
@@ -75,6 +103,25 @@
         },
     },
 
-    .rewards = { GIFT_ITEM(ITEM_ABSOLITE, 1), GIFT_ITEM(ITEM_RARE_CANDY, 5), GIFT_MONEY(10000) },
+    // ==== 6. REGELN
+    .playerGimmicks = BOSS_GIMMICK_MEGA | BOSS_GIMMICK_Z | BOSS_GIMMICK_ULTRA_BURST,
+    .maxFaints = 5,
     .catchMode = BOSS_CATCH_GUARANTEED,
+
+    // ==== 7. BEUTE
+    .rewards = { GIFT_ITEM(ITEM_ABSOLITE, 1), GIFT_ITEM(ITEM_RARE_CANDY, 5), GIFT_MONEY(10000) },
+    .drops =
+    {
+        { .item = ITEM_EXP_CANDY_M, .count = 3, .chance = 100 },
+        { .item = ITEM_MAX_POTION, .count = 1, .chance = 50 },
+        { .item = ITEM_NUGGET, .count = 1, .chance = 40 },
+        { .item = ITEM_RARE_CANDY, .count = 1, .chance = 50 },
+        { .item = ITEM_PP_UP, .count = 1, .chance = 20 },
+        { .item = ITEM_BOTTLE_CAP, .count = 1, .chance = 10 },
+    },
+    .money = 2000,
+    .rolls = 1,
+    .bonusTurns = 12,
+    .bonusTurnRolls = 1,
+    .bonusNoFaintRolls = 1,
 },

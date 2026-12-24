@@ -15,6 +15,7 @@
 #include "constants/battle_special.h"
 #include "constants/battle_tent.h"
 #include "constants/battle_tower.h"
+#include "constants/tourmaline_boss.h"
 #include "constants/tourmaline_raids.h"
 #include "constants/tourmaline_totems.h"
 #include "constants/berry.h"
@@ -1054,8 +1055,7 @@ gStdScripts_End::
 .endif
 
 	.include "data/scripts/std_msgbox.inc"
-	.include "data/tourmaline/raid_people.inc"
-	.include "data/tourmaline/totem_people.inc"
+	.include "data/tourmaline/boss_places.inc"
 	.include "data/scripts/trainer_battle.inc"
 	.include "data/scripts/new_game.inc"
 	.include "data/scripts/hall_of_fame.inc"

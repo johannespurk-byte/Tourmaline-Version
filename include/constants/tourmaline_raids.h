@@ -18,21 +18,4 @@
 #define RAID_MEGA_MEWTWO        11
 #define RAID_COUNT              12
 
-// in the list of the raid guide (VAR_RESULT) besides the numbers above
-#define RAID_LIST_CANCEL        0x7E
-
-// what Tourmaline_BufferRaidText puts into gStringVar4 (VAR_0x8005)
-#define RAID_TEXT_OFFER         0
-#define RAID_TEXT_DECLINE       1
-#define RAID_TEXT_GO            2
-#define RAID_TEXT_CLEARED       3
-#define RAID_TEXT_LOCKED        4
-#define RAID_TEXT_WELCOME       5
-#define RAID_TEXT_LOST          6
-
-// what Tourmaline_GetRaidState returns
-#define RAID_STATE_OPEN         0
-#define RAID_STATE_CLEARED      1 // won, cannot be fought again
-#define RAID_STATE_LOCKED       2 // needs more badges
-
 #endif // GUARD_CONSTANTS_TOURMALINE_RAIDS_H

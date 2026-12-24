@@ -1,15 +1,36 @@
-// Stufe 5: ein Tera-Raid mit drei Tera-Typen, zuletzt Stellar.
+// Ein Tera-Raid mit drei Tera-Typen, zuletzt Stellar.
 [RAID_TERA_DRAGONITE] =
 {
+    // ==== 1. WO ER STEHT
     NAME("Tera Dragonite", "Tera-Dragoran"),
-    .stars = 5,
-    .raidType = RAID_TYPE_TERA,
-    .teraType = TYPE_NORMAL,
+    .places = { { MAP_ROUTE118, 59, 10 } },
+    .look = BOSS_LOOK_TERA,
+    .minBadges = 5,
+    .showLocked = TRUE,
+    .respawnDays = 1,
+
+    // ==== 2. DAS POKÉMON
     .species = SPECIES_DRAGONITE,
+    .levelMode = BOSS_LEVEL_PARTY,
+    .levelOffset = 2,
     .nature = NATURE_ADAMANT,
     .abilityNum = 2,
     .moves = { MOVE_EXTREME_SPEED, MOVE_DRAGON_DANCE, MOVE_EARTHQUAKE, MOVE_FIRE_PUNCH },
+    .ivs = { 25, 25, 25, 25, 25, 25 },
 
+    // ==== 3. STÄRKE UND SCHUTZ
+    .hpPercent = 270,
+    .damageCap = 50,
+    .superEffectiveHits = 2,
+
+    // ==== 4. ARENA, MUSIK UND TEXTE
+    .arena = RAID_ARENA_TERA,
+    .music = MUS_TM_VS_RAID_TERA,
+    .auraColor = RGB(5, 25, 31),
+
+    // ==== 5. DER KAMPF
+    .raidType = RAID_TYPE_TERA,
+    .teraType = TYPE_NORMAL,
     .charge =
     {
         .everyTurns = 5,
@@ -23,12 +44,19 @@
             .playerDeadly = TRUE,
         },
     },
-
-    .numStages = 3,
+    .stun =
+    {
+        .moves = 1,
+        .onShatter = TRUE,
+        .onInterrupt = TRUE,
+        .extraDamage = 50,
+        .stats = { [STAT_DEF] = -1, [STAT_SPDEF] = -1 },
+    },
     .stages =
     {
         {
             .belowHp = 70,
+            .holdAtHp = TRUE,
             .action =
             {
                 .teraType = TYPE_FLYING,
@@ -40,6 +68,7 @@
         },
         {
             .belowHp = 35,
+            .holdAtHp = TRUE,
             .action =
             {
                 .clearDrops = TRUE,
@@ -63,5 +92,24 @@
         },
     },
 
+    // ==== 6. REGELN
+    .playerGimmicks = BOSS_GIMMICK_TERA,
+    .maxFaints = 5,
+    .catchMode = BOSS_CATCH_NONE,
+
+    // ==== 7. BEUTE
     .rewards = { GIFT_ITEM(ITEM_RARE_CANDY, 5), GIFT_ITEM(ITEM_DRAGON_SCALE, 1), GIFT_MONEY(20000) },
+    .drops =
+    {
+        { .item = ITEM_EXP_CANDY_L, .count = 2, .chance = 100 },
+        { .item = ITEM_MAX_REVIVE, .count = 1, .chance = 40 },
+        { .item = ITEM_RARE_CANDY, .count = 2, .chance = 60 },
+        { .item = ITEM_BOTTLE_CAP, .count = 1, .chance = 20 },
+        { .item = ITEM_ABILITY_CAPSULE, .count = 1, .chance = 10 },
+    },
+    .money = 2500,
+    .rolls = 1,
+    .bonusTurns = 14,
+    .bonusTurnRolls = 1,
+    .bonusNoFaintRolls = 1,
 },

@@ -1193,6 +1193,20 @@ static const union AnimCmd sAnim_HoOhStayStill[] =
     ANIMCMD_JUMP(0),
 };
 
+// Tourmaline: the raid places glow all the time, whatever they are told to do
+static const union AnimCmd sAnim_RaidPlace[] =
+{
+    ANIMCMD_FRAME(0, 10),
+    ANIMCMD_FRAME(1, 10),
+    ANIMCMD_FRAME(2, 10),
+    ANIMCMD_FRAME(3, 10),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnimTable_RaidPlace[] = {
+    [ANIM_STD_FACE_SOUTH ... ANIM_STD_GO_FASTEST_EAST] = sAnim_RaidPlace,
+};
+
 static const union AnimCmd *const sAnimTable_Inanimate[] = {
     [ANIM_STAY_STILL] = sAnim_StayStill,
 };

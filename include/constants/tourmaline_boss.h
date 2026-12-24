@@ -48,4 +48,17 @@
 #define BOSS_STEP_PARTNER_AURA    41
 #define BOSS_STEP_CRACK           42
 
+// what Tourmaline_GetPlaceState returns
+#define PLACE_STATE_OPEN    0
+#define PLACE_STATE_LOCKED  1 // not enough badges yet
+#define PLACE_STATE_GONE    2 // beaten and not back yet
+
+// what Tourmaline_BufferPlaceText puts into gStringVar4 (VAR_0x8005)
+#define PLACE_TEXT_OFFER    0
+#define PLACE_TEXT_GO       1
+#define PLACE_TEXT_DECLINE  2
+#define PLACE_TEXT_LOCKED   3
+#define PLACE_TEXT_GONE     4
+#define PLACE_TEXT_LOST     5
+
 #endif // GUARD_CONSTANTS_TOURMALINE_BOSS_H

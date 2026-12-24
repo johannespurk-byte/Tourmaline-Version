@@ -7,52 +7,15 @@
 #include "constants/battle_anim.h"
 #include "constants/moves.h"
 
-// Tourmaline: what only raid bosses can do in battle: Dynamax and Tera, the charged attack, being
-// stunned when their barrier shatters, and the spectators who cheer for the player.
-
-// what the stars set, as far as the raid itself says nothing else
-static const u16 sHpByStars[MAX_RAID_STARS + 1]     = { 0, 120, 150, 180, 220, 270, 330, 400 };
-static const u8 sDamageCapByStars[MAX_RAID_STARS + 1] = { 0, 0, 0, 0, 60, 50, 45, 40 }; // % of max HP
-static const u8 sMaxFaintsByStars[MAX_RAID_STARS + 1] = { 0, 0, 0, 0, 5, 5, 4, 4 };     // 0 = no limit
-static const u8 sCheersByStars[MAX_RAID_STARS + 1]  = { 0, 3, 3, 2, 2, 2, 1, 1 };
-
-// what the spectators do, in turn
-static const struct BossAction sCheerActions[] =
-{
-    { .playerHeal = 30, .playerCure = TRUE },
-    { .playerStats = { [STAT_ATK] = 1, [STAT_SPATK] = 1, [STAT_SPEED] = 1 } },
-    { .playerHeal = 20, .playerStats = { [STAT_DEF] = 1, [STAT_SPDEF] = 1 } },
-};
-
-u32 GetRaidStars(const struct RaidBoss *raid)
-{
-    return min(MAX_RAID_STARS, max(1, raid->stars));
-}
-
-// SetBossState, before the Pokémon is made
-void InitRaid(void)
-{
-    const struct RaidBoss *raid = gTmBoss.raid;
-    u32 stars = GetRaidStars(raid);
-
-    if (gTmBoss.hpPercent == 0)
-        gTmBoss.hpPercent = sHpByStars[stars];
-    if (gTmBoss.damageCap == 0)
-        gTmBoss.damageCap = sDamageCapByStars[stars];
-    gTmBoss.maxFaints = raid->maxFaints != 0 ? raid->maxFaints : sMaxFaintsByStars[stars];
-    if (gTmBoss.maxFaints == RAID_NONE_AT_ALL)
-        gTmBoss.maxFaints = 0;
-    gTmBoss.cheersLeft = raid->cheers != 0 ? raid->cheers : sCheersByStars[stars];
-    if (gTmBoss.cheersLeft == RAID_NONE_AT_ALL)
-        gTmBoss.cheersLeft = 0;
-}
+// Tourmaline: what only raid bosses can do in battle: Dynamax and Tera, the charged attack and
+// being stunned.
 
 // ---------------------------------------------------------------- what happens when
 
 // a phase begins: it comes to its senses, and a charged attack is forgotten
 void RaidStageStarts(void)
 {
-    gTmBoss.stunTurns = 0;
+    gTmBoss.stunMoves = 0;
     if (gTmBoss.chargeState != CHARGE_BLASTING)
         gTmBoss.chargeState = CHARGE_NONE;
 }
@@ -73,14 +36,14 @@ bool32 Tourmaline_BossSkipsMove(u32 battler)
 {
     if (!Tourmaline_IsRaidActive() || battler != BossBattler())
         return FALSE;
-    if (gTmBoss.stunTurns != 0)
+    if (gTmBoss.stunMoves != 0)
     {
         if (gBattleTurnCounter >= gTmBoss.stunTurn)
             gTmBoss.stunSkipped = TRUE;
         gTmBossMessage = BossText(BT_STUNNED);
         return TRUE;
     }
-    if (gTmBoss.chargeState == CHARGE_GATHERING)
+    if (gTmBoss.chargeState == CHARGE_GATHERING && !gTmBoss.raid->charge.keepsAttacking)
     {
         gTmBossMessage = BossText(BT_GATHERING);
         return TRUE;
@@ -88,47 +51,29 @@ bool32 Tourmaline_BossSkipsMove(u32 battler)
     return FALSE;
 }
 
-static void StartCheer(u32 faints)
-{
-    u32 cheer = (faints - 1) % ARRAY_COUNT(sCheerActions);
-
-    gTmBoss.cheersLeft--;
-    StartAction(&sCheerActions[cheer], BT_CHEER, 0, B_ANIM_TM_RAID_CHEER);
-    gTmBoss.cheering = TRUE;
-    BattleScriptCall(BattleScript_TourmalineBossAction);
-}
-
 // at the end of a turn, after the phases. TRUE = a battle script was started
 bool32 RaidEndTurn(void)
 {
-    u32 player = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
-    u32 faints = gBattleResults.playerFaintCounter;
+    const struct RaidBoss *raid = gTmBoss.raid;
 
-    if (gTmBoss.stunTurns != 0 && gTmBoss.stunSkipped && gBattleTurnCounter >= gTmBoss.stunTurn)
-        gTmBoss.stunTurns = 0;
-
-    if (gTmBoss.maxFaints != 0 && faints >= gTmBoss.maxFaints)
+    if (gTmBoss.stunMoves != 0 && gTmBoss.stunSkipped && gBattleTurnCounter >= gTmBoss.stunTurn)
+    {
+        gTmBoss.stunSkipped = FALSE;
+        gTmBoss.stunMoves--;
+    }
+    if (raid->maxFaints != 0 && gBattleResults.playerFaintCounter >= raid->maxFaints)
     {
         gTmBoss.leaveByFaints = TRUE;
         SaveBattlers();
         BattleScriptCall(BattleScript_TourmalineBossLeaves);
         return TRUE;
     }
-    if (gTmBoss.chargeState == CHARGE_GATHERING && gBattleTurnCounter > gTmBoss.chargeTurn)
+    if (gTmBoss.chargeState == CHARGE_GATHERING && gBattleTurnCounter >= gTmBoss.chargeTurn + max(1, raid->charge.gatherTurns))
     {
         gTmBoss.chargeState = CHARGE_BLASTING;
-        StartAction(&gTmBoss.raid->charge.action, BT_BLAST, gTmBoss.data->anims.blast, B_ANIM_TM_RAID_BLAST);
+        StartAction(&raid->charge.action, BT_BLAST, gTmBoss.data->anims.blast, B_ANIM_TM_RAID_BLAST);
         BattleScriptCall(BattleScript_TourmalineBossAction);
         return TRUE;
-    }
-    if (faints > gTmBoss.faintsCheered && IsBattlerAlive(player))
-    {
-        gTmBoss.faintsCheered = faints;
-        if (gTmBoss.cheersLeft != 0)
-        {
-            StartCheer(faints);
-            return TRUE;
-        }
     }
     return FALSE;
 }
@@ -139,7 +84,7 @@ bool32 RaidStartsCharge(void)
     const struct RaidCharge *charge = &gTmBoss.raid->charge;
     u32 first = charge->firstTurn != 0 ? charge->firstTurn : charge->everyTurns;
 
-    if (charge->everyTurns == 0 || gTmBoss.chargeState != CHARGE_NONE || gTmBoss.stunTurns != 0
+    if (charge->everyTurns == 0 || gTmBoss.chargeState != CHARGE_NONE || gTmBoss.stunMoves != 0
      || gBattleTurnCounter < first || (gBattleTurnCounter - first) % charge->everyTurns != 0
      || (gTmBoss.charged && gTmBoss.chargeTurn == gBattleTurnCounter))
         return FALSE;
@@ -211,22 +156,23 @@ static bool32 Step_Tera(void)
     return TRUE;
 }
 
-// (the turn counter goes up between the moves and the end of a turn)
-// It is stunned until it has lost its next move. A turn in which it was only gathering energy
-// does not count.
+// It is stunned until it has lost its next moves. A turn in which it was only gathering energy
+// does not count. (The turn counter goes up between the moves and the end of a turn.)
 static bool32 Step_Stun(bool32 interrupted)
 {
-    static const s8 sStunStages[NUM_BATTLE_STATS] = { [STAT_DEF] = -1, [STAT_SPDEF] = -1 };
+    const struct RaidStun *stun = &gTmBoss.raid->stun;
     u32 boss = BossBattler();
 
     if (!IsBattlerAlive(boss) || gTmBoss.stagesPending != 0)
         return FALSE;
-    gTmBoss.stunTurns = 1;
+    if (stun->moves == 0 || !(interrupted ? stun->onInterrupt : stun->onShatter))
+        return FALSE;
+    gTmBoss.stunMoves = stun->moves;
     gTmBoss.stunSkipped = FALSE;
     gTmBoss.stunTurn = gBattleTurnCounter + (interrupted && !gTmBoss.inEndTurn ? 1 : 0);
     if (gTmBoss.chargeState == CHARGE_GATHERING)
         gTmBoss.chargeState = CHARGE_NONE;
-    AddStages(boss, sStunStages);
+    AddStages(boss, stun->stats);
     gTmBossMessage = BossText(BT_STUN);
     return TRUE;
 }
@@ -246,7 +192,7 @@ bool32 RunRaidStep(u32 step)
         return PickAnim(gTmBoss.data->anims.charge, B_ANIM_TM_RAID_CHARGE);
     case BOSS_STEP_CHARGE_HINT:
         gTmBossMessage = BossText(BT_CHARGE_HINT);
-        return TRUE;
+        return charge->breakPercent != 0 && !charge->ignoresProtect;
     case BOSS_STEP_INTERRUPT:
         gTmBoss.interrupted = TRUE;
         gTmBossMessage = BossText(BT_INTERRUPT);
@@ -259,7 +205,7 @@ bool32 RunRaidStep(u32 step)
         return Step_Stun(interrupted);
     }
     case BOSS_STEP_PLAYER_GUARDED:
-        if (gTmBoss.chargeState != CHARGE_BLASTING || !(gTmBoss.guarded & (1u << gBattlerTarget)))
+        if (gTmBoss.chargeState != CHARGE_BLASTING || charge->ignoresProtect || !(gTmBoss.guarded & (1u << gBattlerTarget)))
             return FALSE;
         gTmBossMessage = BossText(BT_GUARDED);
         return TRUE;
@@ -270,6 +216,6 @@ bool32 RunRaidStep(u32 step)
 #if TESTING
 bool32 Tourmaline_TestIsRaidStunned(void)
 {
-    return gTmBoss.stunTurns != 0;
+    return gTmBoss.stunMoves != 0;
 }
 #endif

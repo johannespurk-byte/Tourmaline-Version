@@ -241,7 +241,7 @@ static const struct SecretCode sSecretCodes[] =
         {
             GIFT_FLAG(FLAG_TOURMALINE_ALL_RAIDS),
         },
-        .message = COMPOUND_STRING("Every raid on the raid board\nis open to you now!"),
-        .messageDE = COMPOUND_STRING("Alle Raids am Raid-Brett\nstehen dir jetzt offen!"),
+        .message = COMPOUND_STRING("Raid energy surges across Hoenn!\nEvery raid can be found now!"),
+        .messageDE = COMPOUND_STRING("Raid-Energie strömt durch Hoenn!\nAlle Raids sind jetzt zu finden!"),
     },
 };
