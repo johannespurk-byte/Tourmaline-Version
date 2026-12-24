@@ -113,7 +113,7 @@ def entry(b, info, m=None):
     if m:
         e += '        .isMegaEvolution = TRUE,\n'
     if b.get('mega'):
-        e += '        .formSpeciesIdTable = s%sFormSpeciesIdTable,\n        .formChangeTable = s%sFormChangeTable,\n' % (b['camel'], b['camel'])
+        e += '        .formSpeciesIdTable = %s,\n        .formChangeTable = s%sFormChangeTable,\n' % (b.get('forms', 's%sFormSpeciesIdTable' % b['camel']), b['camel'])
     elif b.get('forms'): # a regional form: the table of the original Pokemon (form_species_tables.h)
         e += '        .formSpeciesIdTable = %s,\n' % b['forms']
     if b.get('evo') and not m:
@@ -139,7 +139,8 @@ def main():
         if m.get('mega'):
             g = [x for x in MEGAS if x['key'] == m['mega']][0]
             t += '#if P_MEGA_EVOLUTIONS\n' + entry(m, graphics(g, True), g) + '#endif //P_MEGA_EVOLUTIONS\n\n'
-            d += 'static const u16 s%sFormSpeciesIdTable[] = {\n    SPECIES_%s,\n    SPECIES_%s,\n    FORM_SPECIES_END,\n};\n\n' % (n, m['key'], g['key'])
+            if not m.get('forms'):
+                d += 'static const u16 s%sFormSpeciesIdTable[] = {\n    SPECIES_%s,\n    SPECIES_%s,\n    FORM_SPECIES_END,\n};\n\n' % (n, m['key'], g['key'])
             d += ('static const struct FormChange s%sFormChangeTable[] =\n{\n    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_%s, ITEM_%s},\n'
                   '#if B_FAINTING_KEEPS_FORM >= GEN_CHAMPIONS\n    {FORM_CHANGE_FAINT,                      SPECIES_%s, DONT_REVERT_FORM_AFTER_FAINTING_IN_BATTLE},\n#else\n'
                   '    {FORM_CHANGE_FAINT,                      SPECIES_%s},\n#endif\n    {FORM_CHANGE_END_BATTLE,                 SPECIES_%s},\n    {FORM_CHANGE_TERMINATOR},\n};\n\n') % (n, g['key'], g['stone'], m['key'], m['key'], m['key'])

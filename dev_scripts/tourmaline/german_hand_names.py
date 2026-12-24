@@ -335,3 +335,27 @@ HAND_NAMES.update({
     'SPECIES_FLAAFFY_ETERNIA': 'Waaty',
     'SPECIES_AMPHAROS_ETERNIA': 'Ampharos',
 })
+
+# Tourmaline: names from new_mons/new_data.py
+HAND_NAMES.update({
+    'SPECIES_BUDEW_ETERNIA': 'Knospi',
+    'SPECIES_ROSELIA_ETERNIA': 'Roselia',
+    'SPECIES_ROSERADE_ETERNIA': 'Roserade',
+    'SPECIES_ROLYCOLY_ETERNIA': 'Klonkett',
+    'SPECIES_CARKOL_ETERNIA': 'Wagong',
+    'SPECIES_COALOSSAL_ETERNIA': 'Montecarbo',
+    'SPECIES_CATERPIE_ETERNIA': 'Raupy',
+    'SPECIES_METAPOD_ETERNIA': 'Safcon',
+    'SPECIES_BUTTERFREE_ETERNIA': 'Smettbo',
+    'SPECIES_SNIVY_ETERNIA': 'Serpifeu',
+    'SPECIES_SERVINE_ETERNIA': 'Efoserp',
+    'SPECIES_SERPERIOR_ETERNIA': 'Serpiroyal',
+    'SPECIES_CHIMCHAR_ETERNIA': 'Panflam',
+    'SPECIES_MONFERNO_ETERNIA': 'Panpyro',
+    'SPECIES_INFERNAPE_ETERNIA': 'Panferno',
+    'SPECIES_SPHEAL_ETERNIA': 'Seemops',
+    'SPECIES_SEALEO_ETERNIA': 'Seejong',
+    'SPECIES_WALREIN_ETERNIA': 'Walraisa',
+    'SPECIES_COALOSSAL_ETERNIA_MEGA': 'Montecarbo',
+    'SPECIES_BUTTERFREE_ETERNIA_MEGA': 'Smettbo',
+})

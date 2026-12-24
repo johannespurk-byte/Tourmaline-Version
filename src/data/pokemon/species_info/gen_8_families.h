@@ -2312,6 +2312,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
             gOverworldPalette_Rolycoly,
             gShinyOverworldPalette_Rolycoly
         )
+        .formSpeciesIdTable = sRolycolyFormSpeciesIdTable,
         .levelUpLearnset = sRolycolyLevelUpLearnset,
         .teachableLearnset = sRolycolyTeachableLearnset,
         .eggMoveLearnset = sRolycolyEggMoveLearnset,
@@ -2382,6 +2383,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
             gOverworldPalette_Carkol,
             gShinyOverworldPalette_Carkol
         )
+        .formSpeciesIdTable = sCarkolFormSpeciesIdTable,
         .levelUpLearnset = sCarkolLevelUpLearnset,
         .teachableLearnset = sCarkolTeachableLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 34, SPECIES_COALOSSAL}),

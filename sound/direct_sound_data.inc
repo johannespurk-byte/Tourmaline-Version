@@ -9649,3 +9649,123 @@ Cry_AmpharosEternia::
 	.if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/ampharos_eternia.bin"
 	.endif
+
+	.align 2
+Cry_BudewEternia::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/budew_eternia.bin"
+	.endif
+
+	.align 2
+Cry_RoseliaEternia::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/roselia_eternia.bin"
+	.endif
+
+	.align 2
+Cry_RoseradeEternia::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/roserade_eternia.bin"
+	.endif
+
+	.align 2
+Cry_RolycolyEternia::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/rolycoly_eternia.bin"
+	.endif
+
+	.align 2
+Cry_CarkolEternia::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/carkol_eternia.bin"
+	.endif
+
+	.align 2
+Cry_CoalossalEternia::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/coalossal_eternia.bin"
+	.endif
+
+	.align 2
+Cry_CaterpieEternia::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/caterpie_eternia.bin"
+	.endif
+
+	.align 2
+Cry_MetapodEternia::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/metapod_eternia.bin"
+	.endif
+
+	.align 2
+Cry_ButterfreeEternia::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/butterfree_eternia.bin"
+	.endif
+
+	.align 2
+Cry_SnivyEternia::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/snivy_eternia.bin"
+	.endif
+
+	.align 2
+Cry_ServineEternia::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/servine_eternia.bin"
+	.endif
+
+	.align 2
+Cry_SerperiorEternia::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/serperior_eternia.bin"
+	.endif
+
+	.align 2
+Cry_ChimcharEternia::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/chimchar_eternia.bin"
+	.endif
+
+	.align 2
+Cry_MonfernoEternia::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/monferno_eternia.bin"
+	.endif
+
+	.align 2
+Cry_InfernapeEternia::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/infernape_eternia.bin"
+	.endif
+
+	.align 2
+Cry_SphealEternia::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/spheal_eternia.bin"
+	.endif
+
+	.align 2
+Cry_SealeoEternia::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/sealeo_eternia.bin"
+	.endif
+
+	.align 2
+Cry_WalreinEternia::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/walrein_eternia.bin"
+	.endif
+
+	.align 2
+Cry_CoalossalEterniaMega::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/coalossal_eternia_mega.bin"
+	.endif
+
+	.align 2
+Cry_ButterfreeEterniaMega::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/butterfree_eternia_mega.bin"
+	.endif

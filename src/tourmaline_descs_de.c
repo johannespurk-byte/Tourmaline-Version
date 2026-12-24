@@ -13414,6 +13414,100 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "die Träume einer ganzen Stadt.\n"
         "Verirrte Seeleute sahen darin ihr\n"
         "Zuhause."),
+    [SPECIES_BUDEW_ETERNIA] = COMPOUND_STRING(
+        "Es keimt in Asche, die noch warm ist.\n"
+        "Wer im Winter seine Knospen an die\n"
+        "Ohren hält, friert nicht mehr."),
+    [SPECIES_ROSELIA_ETERNIA] = COMPOUND_STRING(
+        "Die Blüten seiner Rosen glimmen wie\n"
+        "Kohlen. Verliebte lassen sich von ihm\n"
+        "Laternen anzünden, die nie ausgehen\n"
+        "sollen."),
+    [SPECIES_ROSERADE_ETERNIA] = COMPOUND_STRING(
+        "Hinter seiner Maske aus Asche tanzt\n"
+        "es, bis sein Umhang Funken wirft. Den\n"
+        "letzten Schritt hat nie jemand\n"
+        "gesehen."),
+    [SPECIES_ROLYCOLY_ETERNIA] = COMPOUND_STRING(
+        "Es fraß Turmaline statt Kohle. Rollt\n"
+        "es bergab, laden sich seine Kristalle\n"
+        "auf und der Staub auf ihm steht zu\n"
+        "Berge."),
+    [SPECIES_CARKOL_ETERNIA] = COMPOUND_STRING(
+        "Seine Ladung aus Edelsteinen summt\n"
+        "unter Druck. In alten Minen\n"
+        "beleuchtete ein einziges nachts alle\n"
+        "Stollen."),
+    [SPECIES_COALOSSAL_ETERNIA] = COMPOUND_STRING(
+        "Auf seinem Rücken wächst ein Berg aus\n"
+        "Turmalin. Es ist sanft, doch wer einen\n"
+        "Stein stehlen will, bekommt einen\n"
+        "Schlag."),
+    [SPECIES_CATERPIE_ETERNIA] = COMPOUND_STRING(
+        "Nachts kriecht es über alte Gräber.\n"
+        "Das Licht seiner Augen zeigt verirrten\n"
+        "Wanderern den Weg zurück ins Dorf."),
+    [SPECIES_METAPOD_ETERNIA] = COMPOUND_STRING(
+        "Es wickelt sich in Stoff aus einer\n"
+        "anderen Welt. Wer genau hinhört,\n"
+        "vernimmt leise Stimmen, die ihm\n"
+        "Geschichten erzählen."),
+    [SPECIES_BUTTERFREE_ETERNIA] = COMPOUND_STRING(
+        "Es fliegt verirrten Seelen voraus,\n"
+        "damit sie sich nicht fürchten. Sein\n"
+        "Schädelmuster ist keine Drohung,\n"
+        "sondern ein Gruß."),
+    [SPECIES_SNIVY_ETERNIA] = COMPOUND_STRING(
+        "Es ist ein Kind des Königshofs und\n"
+        "weiß das auch. Es läuft nur über Sand,\n"
+        "den vor ihm noch niemand betreten hat."),
+    [SPECIES_SERVINE_ETERNIA] = COMPOUND_STRING(
+        "Die Augen auf seiner Haube sehen durch\n"
+        "jeden Sandsturm. Es führt Karawanen\n"
+        "zum Wasser, verlangt aber erst eine\n"
+        "Verbeugung."),
+    [SPECIES_SERPERIOR_ETERNIA] = COMPOUND_STRING(
+        "Die Königin der Wüste. Ein einziger\n"
+        "Blick ihrer Haube hält einen Sturm an.\n"
+        "Kobras stehen an ihrem Hof Wache."),
+    [SPECIES_CHIMCHAR_ETERNIA] = COMPOUND_STRING(
+        "Es trommelt mit dem Schweif, sogar im\n"
+        "Schlaf. Setzt der Takt einmal aus,\n"
+        "stimmt etwas nicht mit ihm."),
+    [SPECIES_MONFERNO_ETERNIA] = COMPOUND_STRING(
+        "Es kämpft im Takt der eigenen Trommel.\n"
+        "Ganze Trupps spielen so laut, dass die\n"
+        "Blätter von den Bäumen fallen."),
+    [SPECIES_INFERNAPE_ETERNIA] = COMPOUND_STRING(
+        "Fünf Trommeln umkreisen es und\n"
+        "antworten auf jeden Schlag. Seine\n"
+        "Mähne besteht aus Klang und fällt\n"
+        "erst, wenn es ruht."),
+    [SPECIES_SPHEAL_ETERNIA] = COMPOUND_STRING(
+        "Es kugelt von einer heißen Quelle zur\n"
+        "nächsten. Das Handtuch auf seinem Kopf\n"
+        "faltet jeden Morgen die ganze Herde\n"
+        "neu."),
+    [SPECIES_SEALEO_ETERNIA] = COMPOUND_STRING(
+        "Mit der Nase prüft es das Wasser und\n"
+        "heizt es, bis es genau richtig ist.\n"
+        "Alte Leute schwören auf ein Bad neben\n"
+        "ihm."),
+    [SPECIES_WALREIN_ETERNIA] = COMPOUND_STRING(
+        "Seine Stoßzähne sind aus Obsidian vom\n"
+        "Grund eines Vulkans. Wo es sich\n"
+        "schlafen legt, entsteht eine neue\n"
+        "heiße Quelle."),
+    [SPECIES_COALOSSAL_ETERNIA_MEGA] = COMPOUND_STRING(
+        "Sein ganzer Körper ist eine riesige\n"
+        "Kristalldruse. Zwischen den Spitzen\n"
+        "springen Blitze, die nie den Boden\n"
+        "berühren."),
+    [SPECIES_BUTTERFREE_ETERNIA_MEGA] = COMPOUND_STRING(
+        "Mondlicht fällt durch seine Flügel wie\n"
+        "durch Kirchenfenster. In seiner\n"
+        "Laterne hält es eine einzelne Seele\n"
+        "warm."),
     [SPECIES_ZARUDE] = COMPOUND_STRING(
         "Reißen die an seinem Körper wachsenden\n"
         "Ranken ab, werden sie zu Nährstoffen für\n"

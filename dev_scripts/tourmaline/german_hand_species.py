@@ -435,3 +435,27 @@ HAND_SPECIES.update({
     'FLAAFFY_ETERNIA': 'Nachts schüttelt es seine Wolle über schlafenden Städten aus. Wo ein Stern hinfällt, hat niemand einen Albtraum.',
     'AMPHAROS_ETERNIA': 'In seiner leuchtenden Kugel bewahrt es die Träume einer ganzen Stadt. Verirrte Seeleute sahen darin ihr Zuhause.',
 })
+
+# Tourmaline: texts from new_mons/new_data.py
+HAND_SPECIES.update({
+    'BUDEW_ETERNIA': 'Es keimt in Asche, die noch warm ist. Wer im Winter seine Knospen an die Ohren hält, friert nicht mehr.',
+    'ROSELIA_ETERNIA': 'Die Blüten seiner Rosen glimmen wie Kohlen. Verliebte lassen sich von ihm Laternen anzünden, die nie ausgehen sollen.',
+    'ROSERADE_ETERNIA': 'Hinter seiner Maske aus Asche tanzt es, bis sein Umhang Funken wirft. Den letzten Schritt hat nie jemand gesehen.',
+    'ROLYCOLY_ETERNIA': 'Es fraß Turmaline statt Kohle. Rollt es bergab, laden sich seine Kristalle auf und der Staub auf ihm steht zu Berge.',
+    'CARKOL_ETERNIA': 'Seine Ladung aus Edelsteinen summt unter Druck. In alten Minen beleuchtete ein einziges nachts alle Stollen.',
+    'COALOSSAL_ETERNIA': 'Auf seinem Rücken wächst ein Berg aus Turmalin. Es ist sanft, doch wer einen Stein stehlen will, bekommt einen Schlag.',
+    'CATERPIE_ETERNIA': 'Nachts kriecht es über alte Gräber. Das Licht seiner Augen zeigt verirrten Wanderern den Weg zurück ins Dorf.',
+    'METAPOD_ETERNIA': 'Es wickelt sich in Stoff aus einer anderen Welt. Wer genau hinhört, vernimmt leise Stimmen, die ihm Geschichten erzählen.',
+    'BUTTERFREE_ETERNIA': 'Es fliegt verirrten Seelen voraus, damit sie sich nicht fürchten. Sein Schädelmuster ist keine Drohung, sondern ein Gruß.',
+    'SNIVY_ETERNIA': 'Es ist ein Kind des Königshofs und weiß das auch. Es läuft nur über Sand, den vor ihm noch niemand betreten hat.',
+    'SERVINE_ETERNIA': 'Die Augen auf seiner Haube sehen durch jeden Sandsturm. Es führt Karawanen zum Wasser, verlangt aber erst eine Verbeugung.',
+    'SERPERIOR_ETERNIA': 'Die Königin der Wüste. Ein einziger Blick ihrer Haube hält einen Sturm an. Kobras stehen an ihrem Hof Wache.',
+    'CHIMCHAR_ETERNIA': 'Es trommelt mit dem Schweif, sogar im Schlaf. Setzt der Takt einmal aus, stimmt etwas nicht mit ihm.',
+    'MONFERNO_ETERNIA': 'Es kämpft im Takt der eigenen Trommel. Ganze Trupps spielen so laut, dass die Blätter von den Bäumen fallen.',
+    'INFERNAPE_ETERNIA': 'Fünf Trommeln umkreisen es und antworten auf jeden Schlag. Seine Mähne besteht aus Klang und fällt erst, wenn es ruht.',
+    'SPHEAL_ETERNIA': 'Es kugelt von einer heißen Quelle zur nächsten. Das Handtuch auf seinem Kopf faltet jeden Morgen die ganze Herde neu.',
+    'SEALEO_ETERNIA': 'Mit der Nase prüft es das Wasser und heizt es, bis es genau richtig ist. Alte Leute schwören auf ein Bad neben ihm.',
+    'WALREIN_ETERNIA': 'Seine Stoßzähne sind aus Obsidian vom Grund eines Vulkans. Wo es sich schlafen legt, entsteht eine neue heiße Quelle.',
+    'COALOSSAL_ETERNIA_MEGA': 'Sein ganzer Körper ist eine riesige Kristalldruse. Zwischen den Spitzen springen Blitze, die nie den Boden berühren.',
+    'BUTTERFREE_ETERNIA_MEGA': 'Mondlicht fällt durch seine Flügel wie durch Kirchenfenster. In seiner Laterne hält es eine einzelne Seele warm.',
+})

@@ -97,6 +97,8 @@ if 'tourmaline_new_mons' not in load('src/data/pokemon/species_info.h'):
 # ------------------------------------------------------------------ Mega Stones
 if megas:
     IT = 'include/constants/items.h'
+    megas = [m for m in megas if 'ITEM_%s =' % m['stone'] not in load(IT)] # forms use the stone of the original
+if megas:
     q = re.search(r'    ITEM_(\w+) = (\d+),\n\n    ITEMS_COUNT,', load(IT))
     after, num = q[1], int(q[2])
     sub(IT, '    ITEM_%s = %d,\n' % (after, num), '    ITEM_%s = %d,\n' % (after, num) + ''.join('    ITEM_%s = %d,\n' % (m['stone'], num + 1 + i) for i, m in enumerate(megas)))

@@ -44,6 +44,10 @@ static const u16 sButterfreeFormSpeciesIdTable[] = {
 #if P_GIGANTAMAX_FORMS
     SPECIES_BUTTERFREE_GMAX,
 #endif
+    SPECIES_BUTTERFREE_ETERNIA, // Tourmaline
+#if P_MEGA_EVOLUTIONS
+    SPECIES_BUTTERFREE_ETERNIA_MEGA,
+#endif
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_CATERPIE
@@ -2185,6 +2189,10 @@ static const u16 sCoalossalFormSpeciesIdTable[] = {
 #if P_GIGANTAMAX_FORMS
     SPECIES_COALOSSAL_GMAX,
 #endif
+    SPECIES_COALOSSAL_ETERNIA, // Tourmaline
+#if P_MEGA_EVOLUTIONS
+    SPECIES_COALOSSAL_ETERNIA_MEGA,
+#endif
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_ROLYCOLY
@@ -2792,3 +2800,130 @@ static const u16 sCrescendrakeFormSpeciesIdTable[] = {
 };
 #endif
 
+#if P_FAMILY_ROSELIA
+static const u16 sBudewFormSpeciesIdTable[] = {
+    SPECIES_BUDEW,
+    SPECIES_BUDEW_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_ROSELIA
+
+#if P_FAMILY_ROSELIA
+static const u16 sRoseliaFormSpeciesIdTable[] = {
+    SPECIES_ROSELIA,
+    SPECIES_ROSELIA_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_ROSELIA
+
+#if P_FAMILY_ROSELIA
+static const u16 sRoseradeFormSpeciesIdTable[] = {
+    SPECIES_ROSERADE,
+    SPECIES_ROSERADE_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_ROSELIA
+
+#if P_FAMILY_ROLYCOLY
+static const u16 sRolycolyFormSpeciesIdTable[] = {
+    SPECIES_ROLYCOLY,
+    SPECIES_ROLYCOLY_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_ROLYCOLY
+
+#if P_FAMILY_ROLYCOLY
+static const u16 sCarkolFormSpeciesIdTable[] = {
+    SPECIES_CARKOL,
+    SPECIES_CARKOL_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_ROLYCOLY
+
+#if P_FAMILY_CATERPIE
+static const u16 sCaterpieFormSpeciesIdTable[] = {
+    SPECIES_CATERPIE,
+    SPECIES_CATERPIE_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_CATERPIE
+
+#if P_FAMILY_CATERPIE
+static const u16 sMetapodFormSpeciesIdTable[] = {
+    SPECIES_METAPOD,
+    SPECIES_METAPOD_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_CATERPIE
+
+#if P_FAMILY_SNIVY
+static const u16 sSnivyFormSpeciesIdTable[] = {
+    SPECIES_SNIVY,
+    SPECIES_SNIVY_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_SNIVY
+
+#if P_FAMILY_SNIVY
+static const u16 sServineFormSpeciesIdTable[] = {
+    SPECIES_SERVINE,
+    SPECIES_SERVINE_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_SNIVY
+
+#if P_FAMILY_SNIVY
+static const u16 sSerperiorFormSpeciesIdTable[] = {
+    SPECIES_SERPERIOR,
+    SPECIES_SERPERIOR_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_SNIVY
+
+#if P_FAMILY_CHIMCHAR
+static const u16 sChimcharFormSpeciesIdTable[] = {
+    SPECIES_CHIMCHAR,
+    SPECIES_CHIMCHAR_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_CHIMCHAR
+
+#if P_FAMILY_CHIMCHAR
+static const u16 sMonfernoFormSpeciesIdTable[] = {
+    SPECIES_MONFERNO,
+    SPECIES_MONFERNO_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_CHIMCHAR
+
+#if P_FAMILY_CHIMCHAR
+static const u16 sInfernapeFormSpeciesIdTable[] = {
+    SPECIES_INFERNAPE,
+    SPECIES_INFERNAPE_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_CHIMCHAR
+
+#if P_FAMILY_SPHEAL
+static const u16 sSphealFormSpeciesIdTable[] = {
+    SPECIES_SPHEAL,
+    SPECIES_SPHEAL_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_SPHEAL
+
+#if P_FAMILY_SPHEAL
+static const u16 sSealeoFormSpeciesIdTable[] = {
+    SPECIES_SEALEO,
+    SPECIES_SEALEO_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_SPHEAL
+
+#if P_FAMILY_SPHEAL
+static const u16 sWalreinFormSpeciesIdTable[] = {
+    SPECIES_WALREIN,
+    SPECIES_WALREIN_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_SPHEAL

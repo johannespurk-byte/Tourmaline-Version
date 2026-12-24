@@ -86,6 +86,50 @@ TEST("Tourmaline: the dream sheep of Eternia are forms of Mareep's line")
     EXPECT_EQ(GetEvolutionTargetSpecies(&gParties[B_TRAINER_PLAYER][0], EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStop, CHECK_EVO), SPECIES_FLAAFFY_ETERNIA);
 }
 
+TEST("Tourmaline: package 2 of the forms of Eternia belongs to the originals")
+{
+    static const u16 lines[][3] = {
+        {SPECIES_BUDEW, SPECIES_ROSELIA, SPECIES_ROSERADE}, {SPECIES_ROLYCOLY, SPECIES_CARKOL, SPECIES_COALOSSAL}, {SPECIES_CATERPIE, SPECIES_METAPOD, SPECIES_BUTTERFREE},
+        {SPECIES_SNIVY, SPECIES_SERVINE, SPECIES_SERPERIOR}, {SPECIES_CHIMCHAR, SPECIES_MONFERNO, SPECIES_INFERNAPE}, {SPECIES_SPHEAL, SPECIES_SEALEO, SPECIES_WALREIN},
+    };
+
+    for (u32 k = 0; k < ARRAY_COUNT(lines) * 3; k++)
+    {
+        u32 orig = lines[k / 3][k % 3], form = SPECIES_BUDEW_ETERNIA + k;
+        const struct SpeciesInfo *a = &gSpeciesInfo[orig], *b = &gSpeciesInfo[form];
+        EXPECT(a->formSpeciesIdTable == b->formSpeciesIdTable);
+        EXPECT_EQ(b->formSpeciesIdTable[0], orig);
+        EXPECT_EQ(SpeciesToNationalPokedexNum(form), SpeciesToNationalPokedexNum(orig));
+        EXPECT_EQ(a->baseHP, b->baseHP);
+        EXPECT_EQ(a->baseAttack, b->baseAttack);
+        EXPECT_EQ(a->baseDefense, b->baseDefense);
+        EXPECT_EQ(a->baseSpeed, b->baseSpeed);
+        EXPECT_EQ(a->baseSpAttack, b->baseSpAttack);
+        EXPECT_EQ(a->baseSpDefense, b->baseSpDefense);
+        EXPECT((u32)b->cryId != CRY_NONE && (u32)a->cryId != (u32)b->cryId);
+        EXPECT(b->frontPic != NULL && b->backPic != NULL && b->overworldData.images != NULL);
+        EXPECT_EQ(GetEggSpecies(form), SPECIES_BUDEW_ETERNIA + k / 3 * 3);
+        EXPECT_EQ(GetEggSpecies(orig), lines[k / 3][0]);
+    }
+}
+
+TEST("Tourmaline: evolutions of the forms of Eternia, package 2")
+{
+    static const u16 evos[][3] = { // species, level, item
+        {SPECIES_ROSELIA_ETERNIA, 20, ITEM_FIRE_STONE}, {SPECIES_ROLYCOLY_ETERNIA, 18, ITEM_NONE}, {SPECIES_CARKOL_ETERNIA, 20, ITEM_THUNDER_STONE}, {SPECIES_CATERPIE_ETERNIA, 7, ITEM_NONE},
+        {SPECIES_SNIVY_ETERNIA, 17, ITEM_NONE}, {SPECIES_SERVINE_ETERNIA, 36, ITEM_NONE}, {SPECIES_CHIMCHAR_ETERNIA, 14, ITEM_NONE}, {SPECIES_MONFERNO_ETERNIA, 36, ITEM_NONE},
+        {SPECIES_SPHEAL_ETERNIA, 32, ITEM_NONE}, {SPECIES_SEALEO_ETERNIA, 44, ITEM_NONE},
+    };
+    bool32 canStop;
+
+    for (u32 k = 0; k < ARRAY_COUNT(evos); k++)
+    {
+        enum EvolutionMode mode = evos[k][2] ? EVO_MODE_ITEM_USE : EVO_MODE_NORMAL;
+        CreateMon(&gParties[B_TRAINER_PLAYER][0], evos[k][0], evos[k][1], 1, OTID_STRUCT_PLAYER_ID);
+        EXPECT_EQ(GetEvolutionTargetSpecies(&gParties[B_TRAINER_PLAYER][0], mode, evos[k][2], NULL, &canStop, CHECK_EVO), evos[k][0] + 1);
+    }
+}
+
 TEST("Tourmaline: Infinite Candy, Infinite Repel and PokeVial are never used up")
 {
     static const u16 items[] = { ITEM_INFINITE_CANDY, ITEM_INFINITE_REPEL, ITEM_POKE_VIAL };

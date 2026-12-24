@@ -290,4 +290,67 @@ static const struct SecretCode sSecretCodes[] =
         .message = COMPOUND_STRING("Mareep of Eternia hopes that\nyou sleep well!"),
         .messageDE = COMPOUND_STRING("Eternia-Voltilamm wünscht dir\nsüße Träume!"),
     },
+    // 21
+    {
+        .code = COMPOUND_STRING("GLUTROSE"),
+        .rewards =
+        {
+            GIFT_MON(SPECIES_BUDEW_ETERNIA, 5),
+            GIFT_ITEM(ITEM_FIRE_STONE, 1),
+        },
+        .message = COMPOUND_STRING("Budew of Eternia keeps\nyou warm!"),
+        .messageDE = COMPOUND_STRING("Eternia-Knospi hält dich\nschön warm!"),
+    },
+    // 22
+    {
+        .code = COMPOUND_STRING("TURMALIN"),
+        .rewards =
+        {
+            GIFT_MON(SPECIES_ROLYCOLY_ETERNIA, 5),
+            GIFT_ITEM(ITEM_COALOSSALITE, 1),
+        },
+        .message = COMPOUND_STRING("Rolycoly of Eternia rolls\nyour way!"),
+        .messageDE = COMPOUND_STRING("Eternia-Klonkett kommt zu\ndir gerollt!"),
+    },
+    // 23
+    {
+        .code = COMPOUND_STRING("SEELENLICHT"),
+        .rewards =
+        {
+            GIFT_MON(SPECIES_CATERPIE_ETERNIA, 5),
+            GIFT_ITEM(ITEM_BUTTERFREENITE, 1),
+        },
+        .message = COMPOUND_STRING("Caterpie of Eternia lights\nyour way!"),
+        .messageDE = COMPOUND_STRING("Eternia-Raupy leuchtet dir\nden Weg!"),
+    },
+    // 24
+    {
+        .code = COMPOUND_STRING("PHARAO"),
+        .rewards =
+        {
+            GIFT_MON(SPECIES_SNIVY_ETERNIA, 5),
+        },
+        .message = COMPOUND_STRING("Snivy of Eternia expects\na bow!"),
+        .messageDE = COMPOUND_STRING("Eternia-Serpifeu erwartet eine\nVerbeugung!"),
+    },
+    // 25
+    {
+        .code = COMPOUND_STRING("TROMMEL"),
+        .rewards =
+        {
+            GIFT_MON(SPECIES_CHIMCHAR_ETERNIA, 5),
+        },
+        .message = COMPOUND_STRING("Chimchar of Eternia gives\nyou the beat!"),
+        .messageDE = COMPOUND_STRING("Eternia-Panflam gibt dir\nden Takt vor!"),
+    },
+    // 26
+    {
+        .code = COMPOUND_STRING("ROBBALL"),
+        .rewards =
+        {
+            GIFT_MON(SPECIES_SPHEAL_ETERNIA, 5),
+        },
+        .message = COMPOUND_STRING("Spheal of Eternia invites you\nto a hot spring!"),
+        .messageDE = COMPOUND_STRING("Eternia-Seemops lädt dich in\ndie heiße Quelle ein!"),
+    },
 };
