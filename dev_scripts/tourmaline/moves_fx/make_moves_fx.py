@@ -55,7 +55,7 @@ if '--setup' in sys.argv:
     B, E = '// Tourmaline: move effects (moves_fx/make_moves_fx.py)', '// Tourmaline: end of the move effects'
     s = open('include/constants/battle_anim.h').read()
     if B not in s:
-        s = re.sub(r'(#define ANIM_TAG_COUNT\s+GET_TRUE_SPRITE_INDEX\()\w+( \+ 1\))', r'\1ANIM_TAG_TMFX_LAST\2', s)
+        s = re.sub(r'(#define ANIM_TAG_COUNT\s+GET_TRUE_SPRITE_INDEX\()\w+( \+ 1\))', r'\1ANIM_TAG_TM_RAID_STAR\2', s)
         open('include/constants/battle_anim.h', 'w').write(s)
     first = 423
     k = re.search(r'#define ANIM_TAG_COUNT[^\n]*\n', s)[0]

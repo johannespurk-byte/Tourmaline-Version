@@ -1,0 +1,172 @@
+#ifndef GUARD_TOURMALINE_BOSS_INTERNAL_H
+#define GUARD_TOURMALINE_BOSS_INTERNAL_H
+
+// Tourmaline: shared by the files in src/tourmaline/. The battle engine only sees
+// include/tourmaline_boss.h.
+
+#include "global.h"
+#include "battle.h"
+#include "battle_util.h"
+#include "tourmaline_boss.h"
+#include "tourmaline_lang.h"
+#include "tourmaline_raid.h"
+#include "tourmaline_totem.h"
+
+enum BossKind { KIND_RAID, KIND_TOTEM, KIND_COUNT };
+
+enum RaidChargeState { CHARGE_NONE, CHARGE_GATHERING, CHARGE_BROKEN, CHARGE_BLASTING };
+
+struct BossState
+{
+    const struct BossCommon *data;      // the same as raid or totem below
+    const struct RaidBoss *raid;        // NULL in a totem battle
+    const struct TotemBattle *totem;    // NULL in a raid
+    u16 id;
+    bool8 active;
+    bool8 finished;                     // the last battle is over ...
+    bool8 won;                          // ... and the player won it
+    bool8 opening;                      // the opening has not been shown yet
+    bool8 victoryShown;
+    bool8 catching;                     // it is beaten and the player may throw a ball
+    u8 stagesDone;                      // one bit for each turning point
+    u8 stagesPending;
+    u16 music;                          // MUS_... an action has changed to; 0 = none
+    u16 hpPercent;                      // its HP in % of normal
+    u16 pulseTurn;                      // the turn of the last pulse
+
+    // the action that is happening right now
+    const struct BossAction *action;
+    const u8 *actionText;               // its default message
+    u8 actionAnim;                      // its default animation
+    bool8 inOpening;
+    u8 target;                          // the next battler for the player steps
+    u8 savedBattler;
+    u8 savedAttacker;
+    u8 savedTarget;
+
+    // its shield
+    u8 shield;                          // % less damage
+    u8 shieldHits;                      // hits it still takes; 0 = it holds
+    u8 shieldMaxHits;
+    bool8 shieldBroken;                 // it has taken its last hit: shatters after the move
+
+    // the hit that was already reduced (each hit comes twice, see Tourmaline_BossAdjustDamage)
+    bool8 counted;
+    s32 countedDamage;
+    s32 countedHp;
+
+    // ---- raids
+    u8 chargeState;
+    u16 chargeTurn;                     // the turn in which it has started to charge
+    s32 chargeDamage;                   // the damage since then
+    u8 guarded;                         // battlers that have protected themselves this turn (bits)
+    u8 stunTurns;                       // it cannot move and takes more damage
+    bool8 stunSkipped;                  // it has lost a move because of that
+    u16 stunTurn;                       // the first turn that counts for it
+    bool8 charged;                      // it has charged an attack at least once
+    bool8 interrupted;
+    bool8 inEndTurn;
+    u8 cheersLeft;
+    u8 faintsCheered;                   // faints the spectators have already reacted to
+    bool8 cheering;
+    u8 maxFaints;
+    u8 damageCap;
+    bool8 leaveByFaints;
+
+    // ---- totems
+    u16 lastCallTurn;
+    u8 calls;                           // how often the totem has called
+    u8 nextPartner;                     // in order / cycle: the next partner in the list
+    u8 orderedPartner;                  // an action calls this one (number in the list + 1)
+    u8 partner;                         // the partner being called right now
+    u8 slot;                            // its place in the enemy party
+    bool8 called;                       // it has called at least once
+    bool8 arriving;                     // the partner is being sent out: its ball stays invisible
+    bool8 partnerOut;                   // a partner is on the field
+    u8 partnersDown;                    // partners that were beaten
+    bool8 ragePending;
+    u16 partnerHealTurn;
+    u8 lastHitType;                     // type of the last move that hit it (+ 1)
+    u16 lastHitTurn;
+    bool8 adapting;                     // it knows the type of the move of this turn
+    bool8 adaptShown;
+    bool8 adaptPending;
+    bool8 cracked;                      // its weakness was already hit since the last turning point
+    bool8 crackPending;
+    bool8 skipPulse;
+};
+
+extern struct BossState gTmBoss;
+extern const u8 *gTmBossMessage;
+
+// ---- boss_texts.h
+enum BossText
+{
+    BT_INTRO, BT_AURA, BT_OPENING, BT_STAGE, BT_PULSE, BT_PROTECT, BT_SPECIES, BT_ITEM, BT_MEGA, BT_MEGA_DONE,
+    BT_ABILITY, BT_STATS, BT_STATS_DOWN, BT_RECOVER, BT_MOVES, BT_SHIELD, BT_SHATTER, BT_PLAYER_DAMAGE,
+    BT_PLAYER_DOWN, BT_PLAYER_UP, BT_PLAYER_CLEAR, BT_PLAYER_HEAL, BT_PLAYER_CURE, BT_VICTORY, BT_TIME_UP,
+    // raids
+    BT_DYNAMAX, BT_TERA_START, BT_TERA_CHANGE, BT_CHARGE, BT_CHARGE_HINT, BT_GATHERING, BT_BLAST, BT_GUARDED,
+    BT_INTERRUPT, BT_STUN, BT_STUNNED, BT_CHEER, BT_FAINTS_UP,
+    // totems
+    BT_RAGE, BT_CALL, BT_ARRIVE, BT_PARTNER_AURA, BT_PARTNER_HEAL, BT_ADAPT, BT_CRACK,
+    BT_COUNT,
+};
+const u8 *BossText(u32 text);
+const u8 *PickText(const u8 *en, const u8 *de, const u8 *fallback);
+
+// two texts, English and German; T2 picks one
+#define TEXT2(_name, _en, _de) \
+    static const u8 _name##_EN[] = _(_en); \
+    static const u8 _name##_DE[] = _(_de)
+#define T2(_name) TM_TEXT(_name##_EN, _name##_DE)
+
+// ---- boss_core.c
+struct BossMonData
+{
+    u16 species, heldItem;
+    u8 nature, abilityNum;
+    bool8 shiny;
+    const u8 *ivs, *evs;
+    const u16 *moves;
+    u16 hpPercent;
+};
+u32 BossBattler(void);
+struct Pokemon *BossMon(void);
+bool32 IsRaid(void);
+bool32 IsTotem(void);
+void SetBossState(const struct RaidBoss *raid, const struct TotemBattle *totem, u32 id);
+void CreateBossMon(void);
+void CreateMonFromData(struct Pokemon *mon, const struct BossMonData *data, s32 level);
+void SaveBattlers(void);
+void StartAction(const struct BossAction *action, u32 text, u32 ownAnim, u32 anim);
+bool32 IsBossBelowHp(u32 percent);
+void RedrawBossHpBar(void);
+
+// ---- boss_action.c
+u32 GetStatus1(u32 status);
+bool32 AddStages(u32 battler, const s8 *stages);
+void SetStatAnim(s32 sum);
+bool32 PickAnim(u32 own, u32 normal);
+
+// ---- raid_battle.c
+void InitRaid(void);
+bool32 RaidEndTurn(void);
+bool32 RaidStartsCharge(void);
+bool32 RaidEventPending(void);
+void RaidStageStarts(void);
+u32 GetRaidStars(const struct RaidBoss *raid);
+bool32 RunRaidStep(u32 step);
+
+// ---- totem_battle.c
+bool32 TotemEndTurnBegin(void);
+bool32 TotemCalls(void);
+s32 TotemAdjustDamage(s32 damage, bool32 isMove);
+bool32 TotemEventPending(void);
+bool32 IsPartnerAlive(void);
+u32 PartnerBattler(void);
+u32 PickPartner(void);
+void CreatePartner(const struct TotemPartner *p, u32 slot);
+bool32 RunTotemStep(u32 step);
+
+#endif // GUARD_TOURMALINE_BOSS_INTERNAL_H

@@ -6,15 +6,15 @@
 #include "random.h"
 #include "sprite.h"
 #include "task.h"
-#include "tourmaline_totem.h"
+#include "tourmaline_boss.h"
 #include "trig.h"
 #include "util.h"
 #include "constants/rgb.h"
 
-// Tourmaline: the building blocks of the Phoenix Ash and totem animations. The scripts are at the
+// Tourmaline: the building blocks of the Phoenix Ash, raid and totem animations. The scripts are at the
 // end of data/battle_anim_scripts.s, the sprites come from dev_scripts/tourmaline/fx.
-// The phoenix sprites share one fire palette; the totem sprites share one grey ramp that is
-// recoloured with the aura colour of the totem (.auraColor in src/data/tourmaline_totems.h).
+// The phoenix sprites share one fire palette; the raid and totem sprites share one grey ramp that
+// is recoloured with the aura colour of the boss (.auraColor in src/data/tourmaline/).
 
 #define PAL_FIRE   ANIM_TAG_TM_PHOENIX_EMBER
 #define PAL_TOTEM  ANIM_TAG_TM_TOTEM_FACE
@@ -46,6 +46,7 @@ static void SpriteCB_Ring(struct Sprite *sprite);
 static void SpriteCB_Wing(struct Sprite *sprite);
 static void SpriteCB_Pillar(struct Sprite *sprite);
 static void SpriteCB_Face(struct Sprite *sprite);
+static void SpriteCB_Orb(struct Sprite *sprite);
 
 #define TEMPLATE(_name, _tag, _pal, _oam, _anims, _cb) \
     const struct SpriteTemplate _name = \
@@ -57,7 +58,11 @@ TEMPLATE(gTmFirePillarSpriteTemplate, ANIM_TAG_TM_PHOENIX_PILLAR, PAL_FIRE, gOam
 TEMPLATE(gTmTotemRingSpriteTemplate, ANIM_TAG_TM_TOTEM_RING, PAL_TOTEM, gOamData_AffineDouble_ObjBlend_64x64, gDummySpriteAnimTable, SpriteCB_Ring);
 TEMPLATE(gTmTotemPillarSpriteTemplate, ANIM_TAG_TM_TOTEM_PILLAR, PAL_TOTEM, gOamData_AffineDouble_ObjBlend_64x64, gDummySpriteAnimTable, SpriteCB_Pillar);
 TEMPLATE(gTmTotemFaceSpriteTemplate, ANIM_TAG_TM_TOTEM_FACE, PAL_TOTEM, gOamData_AffineDouble_ObjBlend_64x64, sAnims_Face, SpriteCB_Face);
+TEMPLATE(gTmRaidHexSpriteTemplate, ANIM_TAG_TM_RAID_HEX, PAL_TOTEM, gOamData_AffineDouble_ObjBlend_64x64, gDummySpriteAnimTable, SpriteCB_Ring);
+TEMPLATE(gTmRaidOrbSpriteTemplate, ANIM_TAG_TM_RAID_ORB, PAL_TOTEM, gOamData_AffineDouble_ObjBlend_64x64, gDummySpriteAnimTable, SpriteCB_Orb);
 
+static TEMPLATE(sGemTemplate, ANIM_TAG_TM_RAID_GEM, PAL_TOTEM, gOamData_AffineOff_ObjNormal_16x16, sAnims_Glyph, SpriteCB_Particle);
+static TEMPLATE(sStarTemplate, ANIM_TAG_TM_RAID_STAR, PAL_TOTEM, gOamData_AffineOff_ObjNormal_16x16, sAnims_Glyph, SpriteCB_Particle);
 static TEMPLATE(sEmberTemplate, ANIM_TAG_TM_PHOENIX_EMBER, PAL_FIRE, gOamData_AffineOff_ObjNormal_8x8, sAnims_Ember, SpriteCB_Particle);
 static TEMPLATE(sAshTemplate, ANIM_TAG_TM_PHOENIX_EMBER, ANIM_TAG_TM_TOTEM_SHARD, gOamData_AffineOff_ObjNormal_8x8, sAnims_Ember, SpriteCB_Particle);
 static TEMPLATE(sFeatherTemplate, ANIM_TAG_TM_PHOENIX_FEATHER, PAL_FIRE, gOamData_AffineOff_ObjNormal_16x16, sAnims_Feather, SpriteCB_Particle);
@@ -67,7 +72,7 @@ static TEMPLATE(sShardTemplate, ANIM_TAG_TM_TOTEM_SHARD, PAL_TOTEM, gOamData_Aff
 static void PaintTotemPalette(struct Sprite *sprite)
 {
     u32 i, k, offset = OBJ_PLTT_ID(sprite->oam.paletteNum);
-    u16 aura = Tourmaline_GetTotemAuraColor();
+    u16 aura = Tourmaline_GetBossAuraColor();
     s32 rgb[3] = { GET_R(aura), GET_G(aura), GET_B(aura) };
 
     if (sprite->template->paletteTag != PAL_TOTEM)
@@ -143,6 +148,49 @@ static void SpriteCB_Ring(struct Sprite *sprite)
     sprite->data[6] = max(1, gBattleAnimArgs[6]);
     SetMatrix(sprite, sprite->data[2], sprite->data[2], 0, sprite->data[6]);
     sprite->callback = SpriteCB_Ring_Step;
+}
+
+// ---------------------------------------------------------------- a ball of energy
+// args: x, y, size at the start, size at the end (percent), frames, 0 = it stays, 1 = it flies to the other side
+static void SpriteCB_Orb_Step(struct Sprite *sprite)
+{
+    s32 t = ++sprite->data[0], n = sprite->data[1];
+    s32 size = sprite->data[2] + (sprite->data[3] - sprite->data[2]) * t / n;
+
+    if (t >= n)
+    {
+        DestroyAnimSprite(sprite);
+        return;
+    }
+    if (sprite->data[6])                                        // faster and faster, in a flat arc
+    {
+        s32 ease = t * t * 256 / (n * n);
+        sprite->x2 = sprite->data[4] * ease / 256;
+        sprite->y2 = sprite->data[5] * ease / 256 - Sin(t * 128 / n, 14);
+    }
+    else
+    {
+        size += (t & 4) ? 5 : -5;                               // it throbs
+    }
+    SetMatrix(sprite, size, size, t * 5, 1);
+}
+
+static void SpriteCB_Orb(struct Sprite *sprite)
+{
+    enum BattlerId target = GetOppositeBattler(gBattleAnimAttacker);
+
+    PlaceAtAttacker(sprite, gBattleAnimArgs[0], gBattleAnimArgs[1]);
+    PaintTotemPalette(sprite);
+    sprite->data[0] = 0;
+    sprite->data[2] = gBattleAnimArgs[2];
+    sprite->data[3] = gBattleAnimArgs[3];
+    sprite->data[1] = gBattleAnimArgs[4];
+    sprite->data[6] = gBattleAnimArgs[5];
+    // the other side may be empty, so the places are fixed
+    sprite->data[4] = (IsOnPlayerSide(target) ? 72 : 176) - sprite->x;
+    sprite->data[5] = (IsOnPlayerSide(target) ? 84 : 40) - sprite->y;
+    SetMatrix(sprite, sprite->data[2], sprite->data[2], 0, 1);
+    sprite->callback = SpriteCB_Orb_Step;
 }
 
 // ---------------------------------------------------------------- the wings of the phoenix
@@ -298,6 +346,13 @@ static const struct Emitter sEmitters[] =
     [TM_EMIT_RUNE_BURST]    = { &sRuneTemplate,    PATH_POLAR, 30,  8,  0,   0,  0,  0,   2,  44,  2, 12,  0,  4, 4 },
     [TM_EMIT_SHARDS]        = { &sShardTemplate,   PATH_LINE,  34, 10,  0,  -4, 18, 18,   0, -26, 44, 20,  8,  0, 4 },
     [TM_EMIT_RUBBLE]        = { &sShardTemplate,   PATH_LINE,  28, 10,  0,  26, 34,  2,   0, -34, 10, 12,  7,  0, 4 },
+    [TM_EMIT_GEM_GATHER]    = { &sGemTemplate,     PATH_POLAR, 36,  0,  0,   0,  0,  0,  -4, -36,  0,  0,  0, 82, 4 },
+    [TM_EMIT_GEM_BURST]     = { &sGemTemplate,     PATH_POLAR, 28,  8,  0,   0,  0,  0,  -1,  54,  1, 14,  0,  4, 4 },
+    [TM_EMIT_GEM_RISE]      = { &sGemTemplate,     PATH_LINE,  34, 12,  0,  26, 40,  4,   0, -28,  0, 10,  0,  0, 4 },
+    [TM_EMIT_GEM_SHARDS]    = { &sGemTemplate,     PATH_LINE,  38, 10,  0,  -4, 22, 22,   0, -30, 50, 22,  8,  0, 4 },
+    [TM_EMIT_STARS]         = { &sStarTemplate,    PATH_ORBIT, 88,  0,  0, -26,  0,  0,   5,   0,  0,  0,  0, 26, 4 },
+    [TM_EMIT_CONFETTI]      = { &sStarTemplate,    PATH_DRIFT, 52, 16,  0, -50, 48,  8,   0,  24,  0,  8,  0,  0, 4 },
+    [TM_EMIT_STAR_BURST]    = { &sStarTemplate,    PATH_POLAR, 26,  8,  0,  -4,  0,  0,   2,  42,  2, 12,  0,  4, 4 },
 };
 
 static s32 Vary(u32 range)
@@ -467,7 +522,7 @@ void AnimTask_TmMonGlow(u8 taskId)
         task->data[3] = gBattleAnimArgs[2];
         task->data[4] = max(1, gBattleAnimArgs[3]);
         if (task->data[1] == -1)
-            task->data[1] = Tourmaline_GetTotemAuraColor();
+            task->data[1] = Tourmaline_GetBossAuraColor();
     }
     if (task->data[5]++ % task->data[4] != 0)
         return;
@@ -486,7 +541,7 @@ void AnimTask_TmTotemBackdrop(u8 taskId)
 
     if (task->data[0] == 0)
     {
-        u16 aura = Tourmaline_GetTotemAuraColor();
+        u16 aura = Tourmaline_GetBossAuraColor();
         task->data[0] = 1;
         task->data[1] = RGB(GET_R(aura) / 6, GET_G(aura) / 6, GET_B(aura) / 6);
         task->data[2] = gBattleAnimArgs[0];

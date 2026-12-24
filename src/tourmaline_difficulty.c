@@ -318,7 +318,7 @@ static bool32 IsBossTrainer(u16 trainerId)
 bool32 Tourmaline_BattleAllowsTeraAndDynamax(void)
 {
     // raids and totems are wild battles
-    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER) && (Tourmaline_IsRaidActive() || Tourmaline_TotemAllowsTeraAndDynamax()))
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER) && Tourmaline_BossAllowsTeraAndDynamax())
         return TRUE;
     if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER))
         return TRUE;

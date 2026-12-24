@@ -952,10 +952,8 @@ static u32 Tourmaline_GetLegendEnvironment(u32 species)
 
 static u32 Tourmaline_GetOpponentEnvironment(void)
 {
-    if (Tourmaline_IsTotemActive())
-        return Tourmaline_GetTotemEnvironment();
-    if (Tourmaline_IsRaidActive())
-        return BATTLE_ENVIRONMENT_RAID;
+    if (Tourmaline_IsBossActive())
+        return Tourmaline_GetBossEnvironment();
     if (IsTrainerBattle())
     {
         switch (GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA))
@@ -1061,8 +1059,7 @@ void LoadBattleMenuWindowGfx(void)
     LoadUserWindowBorderGfx(2, 0x12, BG_PLTT_ID(1));
     LoadUserWindowBorderGfx(2, 0x22, BG_PLTT_ID(1));
     LoadPalette(gBattleTextboxPalette + 16, BG_PLTT_ID(1), PLTT_SIZE_4BPP); // Tourmaline: the dark menu frames
-    Tourmaline_RaidTintPalettes(1, 1); // Tourmaline: raid colours
-    Tourmaline_TotemTintPalettes(1, 1); // Tourmaline: the colour of the aura
+    Tourmaline_BossTintPalettes(1, 1); // Tourmaline: the colour of the aura
     LoadPalette(gBattleWindowTextPalette, BG_PLTT_ID(5), PLTT_SIZE_4BPP);
 
     if (HasAnyBattleFlags(BATTLE_TYPE_ARENA | BATTLE_TYPE_POKEDUDE)
@@ -1088,8 +1085,7 @@ void LoadBattleTextboxAndBackground(void)
     CopyBgTilemapBufferToVram(0);
     LoadPalette(gBattleTextboxPalette, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
     LoadBattleMenuWindowGfx();
-    Tourmaline_RaidTintPalettes(0, 1); // Tourmaline: raid colours
-    Tourmaline_TotemTintPalettes(0, 1); // Tourmaline: the colour of the aura
+    Tourmaline_BossTintPalettes(0, 1); // Tourmaline: the colour of the aura
     if (B_TERRAIN_BG_CHANGE == TRUE)
         DrawTerrainTypeBattleBackground();
     else
@@ -1429,8 +1425,7 @@ bool8 LoadChosenBattleElement(u8 caseId)
         break;
     case 2:
         LoadPalette(gBattleTextboxPalette, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
-        Tourmaline_RaidTintPalettes(0, 2); // Tourmaline: raid colours
-        Tourmaline_TotemTintPalettes(0, 2); // Tourmaline: the colour of the aura
+        Tourmaline_BossTintPalettes(0, 2); // Tourmaline: the colour of the aura
         break;
     case 3:
         DecompressDataWithHeaderVram(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tileset, (void *)(BG_CHAR_ADDR(2)));
@@ -1454,7 +1449,13 @@ bool8 LoadChosenBattleElement(u8 caseId)
 
 void DrawTerrainTypeBattleBackground(void)
 {
-    if (gFieldTimers.terrain != B_TERRAIN_NONE)
+    if (gFieldTimers.terrain != B_TERRAIN_NONE && Tourmaline_IsBossActive())
+    {
+        // Tourmaline: the arena stays, a terrain only colours it
+        DrawMainBattleBackground();
+        Tourmaline_BossTintArena(2, 3, gFieldTimers.terrain);
+    }
+    else if (gFieldTimers.terrain != B_TERRAIN_NONE)
         LoadMoveBg(gBattleTerrainInfo[gFieldTimers.terrain].battleBackground);
     else
         DrawMainBattleBackground();

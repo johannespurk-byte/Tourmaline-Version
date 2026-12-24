@@ -652,6 +652,15 @@ gSongTable::
 	song mus_tm_enc_lillie, MUSIC_PLAYER_BGM, 0
 	song mus_tm_intro_cute, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_totem, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_raid_mega, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_raid_tera, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_raid_dynamax, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_raid_primal, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_raid_final, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_totem_wild, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_totem_deep, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_totem_storm, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_totem_final, MUSIC_PLAYER_BGM, 0
 	song ph_trap_blend, MUSIC_PLAYER_SE2, 2
 	song ph_trap_held, MUSIC_PLAYER_SE2, 2
 	song ph_trap_solo, MUSIC_PLAYER_SE2, 2
@@ -711,6 +720,12 @@ gSongTable::
 	song se_tm_totem_shatter, MUSIC_PLAYER_SE1, 1
 	song se_tm_totem_rage, MUSIC_PLAYER_SE1, 1
 	song se_tm_totem_stage, MUSIC_PLAYER_SE1, 1
+	song se_tm_raid_awaken, MUSIC_PLAYER_SE1, 1
+	song se_tm_raid_shield, MUSIC_PLAYER_SE1, 1
+	song se_tm_raid_break, MUSIC_PLAYER_SE1, 1
+	song se_tm_raid_charge, MUSIC_PLAYER_SE1, 1
+	song se_tm_raid_blast, MUSIC_PLAYER_SE1, 1
+	song se_tm_raid_cheer, MUSIC_PLAYER_SE1, 1
 
 	.align 2
 dummy_song_header:

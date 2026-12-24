@@ -578,72 +578,87 @@
 #define MUS_TM_ENC_LILLIE           643 // Tourmaline: encounter theme, Lillie
 #define MUS_TM_INTRO_CUTE           644 // Tourmaline: the short intro once a save file exists
 #define MUS_TM_VS_TOTEM             645 // Tourmaline: battle theme, totem battles
+#define MUS_TM_VS_RAID_MEGA         646 // Tourmaline: battle theme, Mega raids
+#define MUS_TM_VS_RAID_TERA         647 // Tourmaline: battle theme, Tera raids
+#define MUS_TM_VS_RAID_DYNAMAX      648 // Tourmaline: battle theme, Dynamax raids
+#define MUS_TM_VS_RAID_PRIMAL       649 // Tourmaline: battle theme, primal raids
+#define MUS_TM_VS_RAID_FINAL        650 // Tourmaline: battle theme, the last phase of a raid
+#define MUS_TM_VS_TOTEM_WILD        651 // Tourmaline: battle theme, totems of jungle and fire
+#define MUS_TM_VS_TOTEM_DEEP        652 // Tourmaline: battle theme, totems of sea and ice
+#define MUS_TM_VS_TOTEM_STORM       653 // Tourmaline: battle theme, totems of the storm
+#define MUS_TM_VS_TOTEM_FINAL       654 // Tourmaline: battle theme, a totem in its last stand
 
-#define END_MUS                     645
+#define END_MUS                     654
 
 // These PH_* constants are phoneme sounds used by the "bard" NPC (see src/bard_music.c and src/mauville_old_man.c).
 // Each comes in a triplet of PH_*_BLEND, PH_*_HELD, and PH_*_SOLO, and the name of each triplet incorporates the English phonetic sound it represents.
-#define PH_TRAP_BLEND               646
-#define PH_TRAP_HELD                647
-#define PH_TRAP_SOLO                648
-#define PH_FACE_BLEND               649
-#define PH_FACE_HELD                650
-#define PH_FACE_SOLO                651
-#define PH_CLOTH_BLEND              652
-#define PH_CLOTH_HELD               653
-#define PH_CLOTH_SOLO               654
-#define PH_DRESS_BLEND              655
-#define PH_DRESS_HELD               656
-#define PH_DRESS_SOLO               657
-#define PH_FLEECE_BLEND             658
-#define PH_FLEECE_HELD              659
-#define PH_FLEECE_SOLO              660
-#define PH_KIT_BLEND                661
-#define PH_KIT_HELD                 662
-#define PH_KIT_SOLO                 663
-#define PH_PRICE_BLEND              664
-#define PH_PRICE_HELD               665
-#define PH_PRICE_SOLO               666
-#define PH_LOT_BLEND                667
-#define PH_LOT_HELD                 668
-#define PH_LOT_SOLO                 669
-#define PH_GOAT_BLEND               670
-#define PH_GOAT_HELD                671
-#define PH_GOAT_SOLO                672
-#define PH_THOUGHT_BLEND            673
-#define PH_THOUGHT_HELD             674
-#define PH_THOUGHT_SOLO             675
-#define PH_CHOICE_BLEND             676
-#define PH_CHOICE_HELD              677
-#define PH_CHOICE_SOLO              678
-#define PH_MOUTH_BLEND              679
-#define PH_MOUTH_HELD               680
-#define PH_MOUTH_SOLO               681
-#define PH_FOOT_BLEND               682
-#define PH_FOOT_HELD                683
-#define PH_FOOT_SOLO                684
-#define PH_GOOSE_BLEND              685
-#define PH_GOOSE_HELD               686
-#define PH_GOOSE_SOLO               687
-#define PH_STRUT_BLEND              688
-#define PH_STRUT_HELD               689
-#define PH_STRUT_SOLO               690
-#define PH_CURE_BLEND               691
-#define PH_CURE_HELD                692
-#define PH_CURE_SOLO                693
-#define PH_NURSE_BLEND              694
-#define PH_NURSE_HELD               695
-#define PH_NURSE_SOLO               696
+#define PH_TRAP_BLEND               655
+#define PH_TRAP_HELD                656
+#define PH_TRAP_SOLO                657
+#define PH_FACE_BLEND               658
+#define PH_FACE_HELD                659
+#define PH_FACE_SOLO                660
+#define PH_CLOTH_BLEND              661
+#define PH_CLOTH_HELD               662
+#define PH_CLOTH_SOLO               663
+#define PH_DRESS_BLEND              664
+#define PH_DRESS_HELD               665
+#define PH_DRESS_SOLO               666
+#define PH_FLEECE_BLEND             667
+#define PH_FLEECE_HELD              668
+#define PH_FLEECE_SOLO              669
+#define PH_KIT_BLEND                670
+#define PH_KIT_HELD                 671
+#define PH_KIT_SOLO                 672
+#define PH_PRICE_BLEND              673
+#define PH_PRICE_HELD               674
+#define PH_PRICE_SOLO               675
+#define PH_LOT_BLEND                676
+#define PH_LOT_HELD                 677
+#define PH_LOT_SOLO                 678
+#define PH_GOAT_BLEND               679
+#define PH_GOAT_HELD                680
+#define PH_GOAT_SOLO                681
+#define PH_THOUGHT_BLEND            682
+#define PH_THOUGHT_HELD             683
+#define PH_THOUGHT_SOLO             684
+#define PH_CHOICE_BLEND             685
+#define PH_CHOICE_HELD              686
+#define PH_CHOICE_SOLO              687
+#define PH_MOUTH_BLEND              688
+#define PH_MOUTH_HELD               689
+#define PH_MOUTH_SOLO               690
+#define PH_FOOT_BLEND               691
+#define PH_FOOT_HELD                692
+#define PH_FOOT_SOLO                693
+#define PH_GOOSE_BLEND              694
+#define PH_GOOSE_HELD               695
+#define PH_GOOSE_SOLO               696
+#define PH_STRUT_BLEND              697
+#define PH_STRUT_HELD               698
+#define PH_STRUT_SOLO               699
+#define PH_CURE_BLEND               700
+#define PH_CURE_HELD                701
+#define PH_CURE_SOLO                702
+#define PH_NURSE_BLEND              703
+#define PH_NURSE_HELD               704
+#define PH_NURSE_SOLO               705
 
 // Tourmaline: long sound effects (dev_scripts/tourmaline/fx/make_sfx.py)
-#define SE_TM_PHOENIX               697
-#define SE_TM_TOTEM_DRUM            698
-#define SE_TM_TOTEM_AWAKEN          699
-#define SE_TM_TOTEM_CALL            700
-#define SE_TM_TOTEM_SHIELD          701
-#define SE_TM_TOTEM_SHATTER         702
-#define SE_TM_TOTEM_RAGE            703
-#define SE_TM_TOTEM_STAGE           704
+#define SE_TM_PHOENIX               706
+#define SE_TM_TOTEM_DRUM            707
+#define SE_TM_TOTEM_AWAKEN          708
+#define SE_TM_TOTEM_CALL            709
+#define SE_TM_TOTEM_SHIELD          710
+#define SE_TM_TOTEM_SHATTER         711
+#define SE_TM_TOTEM_RAGE            712
+#define SE_TM_TOTEM_STAGE           713
+#define SE_TM_RAID_AWAKEN           714
+#define SE_TM_RAID_SHIELD           715
+#define SE_TM_RAID_BREAK            716
+#define SE_TM_RAID_CHARGE           717
+#define SE_TM_RAID_BLAST            718
+#define SE_TM_RAID_CHEER            719
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

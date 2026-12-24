@@ -183,6 +183,69 @@ def shard():
     return out
 
 
+def raid_hex():
+    """The barrier of a raid boss: a big hexagon made of small ones."""
+    im, d = canvas(64, 64)
+    def hexa(x, y, r):
+        return [((x + r * math.cos(math.tau * (i + .5) / 6)) * Q, (y + r * math.sin(math.tau * (i + .5) / 6)) * Q) for i in range(6)]
+    def line(pts, v, w):
+        d.line(pts + pts[:2], fill=v, width=int(w * Q), joint='curve')
+    r = 7.2
+    for row in range(-3, 4):
+        for col in range(-3, 4):
+            x, y = 32 + (col + (row % 2) / 2) * r * 1.732, 32 + row * r * 1.5
+            if max(abs((x - 32) * .5 + (y - 32) * .866), abs((x - 32) * .5 - (y - 32) * .866), abs(x - 32)) < 22:
+                d.polygon(hexa(x, y, r * .72), fill=int(52 + 60 * max(0, 1 - math.hypot(x - 24, y - 22) / 26)))
+                line(hexa(x, y, r * .9), 128, .7)
+    for q, v, w in ((30.6, 120, 1), (29, 240, 2), (26, 150, .8)):
+        line(hexa(32, 32, q), v, w)
+    for i in range(6):
+        a = math.tau * (i + .5) / 6; x, y = 32 + 28.4 * math.cos(a), 32 + 28.4 * math.sin(a)
+        poly(d, [(x + 3 * math.cos(k * math.tau / 4), y + 3 * math.sin(k * math.tau / 4)) for k in range(4)], 255)
+    return finish(im, 1.15, 26)
+
+
+def raid_orb():
+    """A ball of energy with swirls."""
+    im, d = canvas(64, 64)
+    px = im.load()
+    for y in range(64 * Q):
+        for x in range(64 * Q):
+            dx, dy = x / Q - 32, y / Q - 32
+            r = math.hypot(dx, dy) / 31
+            if r < 1:
+                sw = .5 + .5 * math.sin(math.atan2(dy, dx) * 3 + r * 9)
+                rim = max(0, 1 - abs(r - .86) / .12)
+                v = max(0, 1 - r / .55) * 1.25 + .3 * (1 - r) + sw * .5 * (1 - abs(r - .55) * 1.8) + rim * .55
+                px[x, y] = int(255 * max(0, min(1, v)))
+    return finish(im, 1.05, 34)
+
+
+def raid_gem():
+    out = Image.new('L', (16, 64), 0)
+    for f, ang in enumerate((0, 42, 90, 138)):
+        im, d = canvas(16, 16)
+        a = math.radians(ang); c, s = math.cos(a), math.sin(a)
+        def t(p): return [(8 + x * c - y * s, 8 + x * s + y * c) for x, y in p]
+        poly(d, t([(0, -7.6), (3.4, -3), (3.4, 3), (0, 7.6), (-3.4, 3), (-3.4, -3)]), 110)
+        poly(d, t([(0, -6.6), (0, 6.6), (-2.6, 2.6), (-2.6, -2.6)]), 235)
+        poly(d, t([(0, -6.6), (2.6, -2.6), (2.6, 2.6), (0, 6.6)]), 165)
+        poly(d, t([(-.8, -4), (.7, -4.6), (.7, 1)]), 255)
+        out.paste(finish(im, 1.05), (0, 16 * f))
+    return out
+
+
+def raid_star():
+    out = Image.new('L', (16, 64), 0)
+    for f, ang in enumerate((0, 18, 36, 54)):
+        im, d = canvas(16, 16)
+        for r, v in ((7.6, 100), (6.6, 200), (4.4, 255)):
+            poly(d, [(8 + (r if k % 2 == 0 else r * .46) * math.sin(math.tau * k / 10 + math.radians(ang)),
+                      8 - (r if k % 2 == 0 else r * .46) * math.cos(math.tau * k / 10 + math.radians(ang))) for k in range(10)], v)
+        out.paste(finish(im), (0, 16 * f))
+    return out
+
+
 def save(name, im, ramp):
     p = Image.new('P', im.size); p.putdata(list(im.getdata()))
     f = [v for c in [(0, 0, 0)] + ramp for v in c]
@@ -195,7 +258,8 @@ def main():
     tf = Image.new('L', (64, 128), 0); tf.paste(face(False), (0, 0)); tf.paste(face(True), (0, 64))
     L = [('phoenix_wing', wing(), FIRE), ('phoenix_feather', feather(), FIRE), ('phoenix_ember', ember(), FIRE), ('phoenix_pillar', pillar(), FIRE),
          ('phoenix_ring', ring(False), FIRE), ('totem_face', tf, GREY), ('totem_rune', rune(), GREY), ('totem_ring', ring(True), GREY),
-         ('totem_pillar', pillar(), GREY), ('totem_shard', shard(), GREY)]
+         ('totem_pillar', pillar(), GREY), ('totem_shard', shard(), GREY),
+         ('raid_hex', raid_hex(), GREY), ('raid_orb', raid_orb(), GREY), ('raid_gem', raid_gem(), GREY), ('raid_star', raid_star(), GREY)]
     ims = [save(*q) for q in L]
     if '--sheet' in sys.argv:
         s = Image.new('RGB', (sum(i.width + 4 for i in ims) * 3, 400), (40, 60, 60)); x = 0

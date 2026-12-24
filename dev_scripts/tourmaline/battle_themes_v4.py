@@ -33,14 +33,6 @@ THEMES = {
         bass_vol=70, drums='dnb', chip='sq2', counter='xylo', prog=['1', '7', '4', '1'], b_prog=['4', '5', '6', '7'],
         motif=['8:1 7:1 5:1 7:1 8:2 5:2', '6:1 7:1 8:1 6:1 5:4', '3:1 4:1 5:1 8:1 7:1 5:1 4:1 3:1', '2:2 7:2 8:4'],
         b_motif=['5:1 6:1 7:1 8:1 9:2 7:2', '8:6 r:2']),
-    # raid bosses: a colossus in D minor, choir, taiko and tremolo strings
-    'raid': dict(
-        key='D', mode='harmonic', bpm=132, lead='horn', lead_b='trumpet', comp=('strings', 'tremolo'),
-        bass=('tuba', 'half'), drums='halftime', b_drums='tribal', perc=('taiko', 'taiko'), pad='choir',
-        counter='trumpet', form=['A', 'C', 'B', 'A2'], c_comp='pluck', prog=['1', '4', '6', '5'],
-        b_prog=['6', '7', '1', '5'],
-        motif=['1:2 5:2 4:2 3:2', '2:3 3:1 4:4', '6:2 5:2 8:2 7:2', '5:6 r:2'],
-        b_motif=['8:3 9:1 10:2 8:2', '7:6 r:2']),
     # gym leaders: a big stadium march-rock in E major with brass
     'gym_leader': dict(
         key='E', mode='major', bpm=154, lead='trumpet', lead_b='horn', comp=('riff', 'power_sync'),
@@ -516,16 +508,103 @@ THEMES = {
         prog=['1', '2', '7', '1'], b_prog=['4', '6', '2', '1'],
         motif=['5:2 4:1 3:1 2:2 1:2', '2:1 3:1 4:1 3:1 2:4', '5:2 6:1 8:1 9:2 8:2', '6:2 5:2 3:4'],
         b_motif=['8:3 9:1 10:2 9:2', '8:6 r:2']),
-    # totem battles: a frantic minor-key ritual with taiko, choir and a strings lead in C harmonic minor
+    # ================================================================ raids and totems
+    # raids: a colossus in D minor that never stops marching; choir, taiko, horns and a guitar bridge
+    'raid': dict(
+        key='D', mode='harmonic', bpm=146, lead='horn', lead_b='trumpet', comp=('strings', 'tremolo'),
+        bass=('synth', 'gallop'), drums='tribal', b_drums='rock', d_drums='metal', perc=('taiko', 'taiko'), pad='choir',
+        counter='trumpet', form=['A', 'B', 'D', 'C', 'A2'], c_comp='pluck', d_comp='tremolo', d_lead='guitar',
+        prog=['1', '6', '4', '5'], b_prog=['6', '7', '1', '5'], d_prog=['4', '1', '6', '5'],
+        motif=['1:1.5 1:0.5 5:2 4:1 3:1 4:2', '6:3 5:1 4:4', '8:1.5 8:0.5 7:2 6:1 5:1 4:2', '5:3 #7:1 8:4'],
+        b_motif=['10:3 9:1 8:2 5:2', '6:2 8:2 7:4'],
+        d_motif=['4:0.5 6:0.5 8:0.5 11:0.5 10:2 8:1 6:1 8:2', '9:2 7:2 5:4']),
+    # Mega raids: the stone awakens; a racing F sharp minor with a guitar lead and a bell
+    'raid_mega': dict(
+        key='F#', mode='aeolian', bpm=172, lead='guitar', lead_b='strings', comp=('riff', 'gallop'),
+        bass=('synth', 'octave8'), drums='metal', b_drums='dnb', d_drums='halftime', pad='choir', counter='horn',
+        extra='bell', form=['A', 'B', 'D', 'A2'], prog=['1', '6', '3', '7'], b_prog=['4', '6', '7', '5M'],
+        d_prog=['6', '7', '1', '1'], d_lead='voice', d_comp='tremolo',
+        motif=['5:1 8:2 7:1 8:1 9:1 10:2', '10:1 9:1 8:1 6:1 8:4', '5:1 10:2 9:1 8:1 7:1 5:2', '7:1.5 9:1.5 7:1 9:4'],
+        b_motif=['8:2 11:3 10:1 9:2', '8:1 9:1 10:2 7:4'],
+        d_motif=['3:4 8:4', '7:2 9:2 8:4']),
+    # Tera raids: light in a thousand facets; glass and harp over drum and bass, A lydian
+    'raid_tera': dict(
+        key='A', mode='lydian', bpm=164, lead='glock', lead_vol=92, lead_b='strings', comp=('harp', 'arp16'),
+        bass=('synth', 'octave8'), drums='dnb', b_drums='trap', pad='choir', counter='flute', extra='bell',
+        form=['A', 'B', 'C', 'A2'], c_comp='pluck', prog=['1', '2', '6', '3'], b_prog=['4d', '5', '6', '2'],
+        motif=['8:1 12:1 11:1 9:1 10:2 5:2', '6:1 9:1 11:2 9:4', '10:1 12:1 13:1 12:1 10:2 8:2', '7:3 9:1 10:4'],
+        b_motif=['11:3 10:1 9:2 11:2', '12:3 9:1 10:4']),
+    # Dynamax raids: a stadium full of people; claps, brass and slap bass in B flat minor
+    'raid_dynamax': dict(
+        key='Bb', mode='dorian', bpm=140, lead='trumpet', lead_b='organ', comp=('riff', 'power_sync'),
+        bass=('slap', 'slap'), drums='rock', b_drums='march', d_drums='halftime', perc=('clap', 'clap'), pad='choir',
+        counter='horn', form=['A', 'B', 'D', 'A2'], prog=['1', '4', '1', '7'], b_prog=['3', '4', '7', '1'],
+        d_prog=['1', '3', '4', '4'], d_lead='overdrive', d_comp='tremolo',
+        motif=['1:1 1:1 r:1 3:1 5:2 r:2', '6:1 5:1 r:1 4:1 6:2 r:2', '8:1 8:1 r:1 7:1 5:2 3:2', '4:1 3:1 2:2 7:2 r:2'],
+        b_motif=['10:2 9:1 7:1 10:4', '11:2 10:1 8:1 9:4'],
+        d_motif=['8:3 10:1 12:4', '11:2 10:2 8:4']),
+    # primal raids: older than the continents; slow, enormous, C phrygian dominant
+    'raid_primal': dict(
+        key='C', mode='phrydom', bpm=118, lead='horn', lead_b='church', comp=('strings', 'tremolo'),
+        bass=('tuba', 'pedal8'), drums='tribal', b_drums='halftime', d_drums='metal', perc=('taiko', 'taiko'),
+        pad='choir', counter='tuba', extra='bell', form=['A', 'C', 'B', 'D', 'A2'], c_comp='pluck',
+        prog=['1', '2', '1', '7'], b_prog=['4', '1', '2', '1'], d_prog=['1', '2', '4', '2'], d_lead='trumpet',
+        motif=['1:3 2:1 3:4', '2:3 4:1 6:4', '5:3 6:1 8:2 5:2', '4:2 2:2 1:4'],
+        b_motif=['8:4 6:2 5:2', '8:2 9:2 8:4'],
+        d_motif=['5:1 6:1 5:1 3:1 5:2 8:2', '9:2 8:1 6:1 9:4']),
+    # the last phase of a raid: everything at once, E minor at full speed
+    'raid_final': dict(
+        key='E', mode='harmonic', bpm=184, lead='strings', lead_vol=104, lead_b='trumpet', comp=('riff', 'power8'),
+        bass=('synth', 'gallop'), drums='blast', b_drums='metal', d_drums='punk', pad='choir', counter='horn',
+        extra='bell', form=['A', 'B', 'D', 'A2'], prog=['1', '4', '6', '5'], b_prog=['6', '7', '1', '5M'],
+        d_prog=['4', '1', '5', '1'], d_lead='guitar',
+        motif=['8:1 7:1 8:1 5:1 8:2 10:2', '11:1 10:1 8:1 6:1 8:4', '10:1 9:1 10:1 8:1 13:2 10:2', '9:2 7:2 12:4'],
+        b_motif=['13:2 12:1 10:1 8:4', '9:1 10:1 11:2 14:4'],
+        d_motif=['11:0.5 10:0.5 8:0.5 6:0.5 4:1 6:1 8:2 11:2', '10:1 8:1 5:2 8:4']),
+    # totems: a ritual by night in C sharp minor; gamelan, taiko and a voice that calls, the band answers
     'totem': dict(
-        key='C', mode='harmonic', bpm=166, lead='strings', lead_b='horn', comp=('riff', 'power_sync'),
-        bass=('synth', 'octave8'), drums='dnb', b_drums='tribal', d_drums='metal', perc=('taiko', 'taiko'),
-        pad='choir', counter='trumpet', extra='bell', form=['A', 'B', 'D', 'C', 'A2'], c_comp='arp16',
-        prog=['1', '6', '7', '5'], b_prog=['4', '5', '6', '5M'], d_prog=['6', '4', '5', '1'], d_lead='guitar',
+        key='C#', mode='hungarian', bpm=158, lead='shaku', lead_b='voice', comp=('gamelan', 'arp8'),
+        bass=('fretless', 'pedal8'), drums='tribal', b_drums='dnb', d_drums='metal', perc=('taiko', 'taiko'),
+        pad='choir', counter='strings', form=['A', 'B', 'D', 'C', 'A2'], c_comp='pluck',
+        prog=['1', '1', '6', '5M'], b_prog=['6', '1', '6', '5M'], d_prog=['1', '6', '1', '5M'], d_lead='guitar',
         d_comp='arp16',
-        motif=['1:1 2:1 3:2 5:2 3:2', '4:1 3:1 2:2 #7:4', '8:2 7:1 6:1 5:2 3:2', '5:4 r:4'],
-        b_motif=['10:2 9:1 8:1 7:2 8:2', '6:6 r:2'],
-        d_motif=['3:1 5:1 8:1 10:1 12:2 11:2', '10:2 8:2 7:4']),
+        motif=['5:1 r:1 5:1 6:1 5:1 4:1 3:2', '1:1 r:1 3:1 4:1 5:4', '8:1 r:1 8:1 7:1 6:1 5:1 6:2', '5:2 4:1 5:1 2:4'],
+        b_motif=['8:4 10:2 8:2', '10:1 9:1 8:2 5:4'],
+        d_motif=['1:1 3:1 5:1 8:1 7:1 8:1 5:2', '6:1 8:1 10:2 9:4']),
+    # totems of jungle and fire: congas, flute and heat, G dorian in twelve
+    'totem_wild': dict(
+        key='G', mode='dorian', meter='12/8', bpm=138, lead='flute', lead_b='horn', comp=('xylo', 'arp8'),
+        bass=('fretless', 'six8'), drums='gallop68', perc=('conga', 'conga'), pad='choir', counter='trumpet',
+        prog=['1', '4', '1', '7'], b_prog=['3', '4', '6d', '5M'],
+        motif=['5:1 7:1 8:1 5:3 4:1 3:1 1:1 3:3', '4:2 6:1 8:3 6:2 4:1 6:3', '8:1 9:1 10:1 8:3 7:1 5:1 4:1 5:3', '4:2 2:1 7:3 9:6'],
+        b_motif=['10:6 9:3 7:3', '8:3 11:3 10:6']),
+    # totems of sea and ice: the deep is slow, then it pulls; E flat minor, harp and choir
+    'totem_deep': dict(
+        key='Eb', mode='aeolian', bpm=150, lead='oboe', lead_b='strings', comp=('harp', 'arp16'),
+        bass=('fretless', 'half'), drums='halftime', b_drums='dnb', d_drums='tribal', perc=('taiko', 'taiko'),
+        pad='choir', counter='glock', extra='bell', form=['A', 'B', 'D', 'A2'], prog=['1', '3', '6', '4'],
+        b_prog=['6', '7', '5', '1'], d_prog=['4', '1', '7', '5M'], d_lead='voice', d_comp='tremolo',
+        motif=['5:3 3:1 5:2 8:2', '7:3 5:1 7:4', '8:3 6:1 10:2 8:2', '6:1 5:1 4:2 1:4'],
+        b_motif=['8:1 10:1 13:2 12:2 10:2', '11:2 9:2 7:4'],
+        d_motif=['8:4 6:4', '5:2 8:2 10:4']),
+    # totems of the storm: sparks in B minor; acid bass, square waves and thunder drums
+    'totem_storm': dict(
+        key='B', mode='aeolian', bpm=174, lead='sq1', lead_vol=66, lead_b='trumpet', comp=('riff', 'power_sync'),
+        bass=('acid', 'acid16'), drums='dnb', b_drums='punk', d_drums='halftime', perc=('taiko', 'taiko'), pad='choir',
+        counter='strings', chip='sq2', form=['A', 'B', 'D', 'A2'], prog=['1', '7', '6', '7'], b_prog=['4', '7', '3', '5M'],
+        d_prog=['6', '6', '7', '7'], d_lead='horn',
+        motif=['8:0.5 8:0.5 5:1 8:1 9:1 10:2 8:2', '9:0.5 9:0.5 7:1 9:1 11:1 9:4', '10:0.5 10:0.5 8:1 10:1 11:1 13:2 10:2', '11:1 9:1 7:2 9:4'],
+        b_motif=['11:3 10:1 8:2 6:2', '9:2 11:2 7:4'],
+        d_motif=['8:3 6:1 10:4', '9:3 7:1 11:4']),
+    # a totem in its last stand: the ritual breaks loose, C sharp minor, twice as angry
+    'totem_final': dict(
+        key='C#', mode='harmonic', bpm=182, lead='guitar', lead_b='voice', comp=('strings', 'tremolo'),
+        bass=('synth', 'octave8'), drums='metal', b_drums='blast', d_drums='tribal', perc=('taiko', 'taiko'),
+        pad='choir', counter='shaku', form=['A', 'B', 'D', 'A2'], prog=['1', '6', '4', '5'],
+        b_prog=['6', '7', '1', '5M'], d_prog=['1', '4', '1', '5M'], d_lead='shaku', d_comp='arp16',
+        motif=['8:1 5:1 8:1 9:1 10:1 9:1 8:2', '6:1 8:1 10:1 8:1 6:4', '11:1 8:1 11:1 10:1 8:1 6:1 8:2', '9:2 11:1 9:1 7:4'],
+        b_motif=['10:3 8:1 13:4', '11:2 9:2 7:4'],
+        d_motif=['5:1 r:1 5:1 6:1 5:1 4:1 3:2', '4:1 6:1 8:2 6:4']),
 }
 
 # Encounter themes (when the trainer spots you): the same motif, lighter, in an 8-bar loop.

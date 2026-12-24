@@ -2,8 +2,10 @@
 #include "test/battle.h"
 #include "event_data.h"
 #include "item.h"
-#include "tourmaline_raid.h"
+#include "money.h"
+#include "tourmaline_boss.h"
 #include "tourmaline_totem.h"
+#include "constants/tourmaline_boss.h"
 #include "constants/tourmaline_totems.h"
 
 // Tourmaline: the totem battles. Seismic Toss from level 100 takes off exactly 100 HP.
@@ -15,27 +17,74 @@
 
 static const struct TotemBattle sPlain = { .species = SPECIES_WOBBUFFET };
 
-WILD_BATTLE_TEST("Tourmaline totems: Gengar passes through all its turning points without a raid")
+WILD_BATTLE_TEST("Tourmaline totems: every totem passes through its turning points and can be beaten")
 {
+    u32 totem = 0;
+    const struct TotemBattle *data;
+
+    for (u32 j = 0; j < TOTEM_COUNT; j++)
+        PARAMETRIZE { totem = j; }
+    data = Tourmaline_TestGetTotem(totem);
     GIVEN {
-        Tourmaline_TestStartTotem(TOTEM_GENGAR);
-        PLAYER(SPECIES_RAYQUAZA) { Level(100); Speed(200); Item(ITEM_LIFE_ORB); Moves(MOVE_DARK_PULSE, MOVE_SHADOW_BALL); }
-        OPPONENT(SPECIES_GENGAR) { Level(30); Speed(1); Item(ITEM_GENGARITE); Moves(MOVE_CELEBRATE); }
+        Tourmaline_TestStartTotem(totem);
+        PLAYER(SPECIES_MEW) { Level(100); HP(900); MaxHP(900); SpAttack(4000); Speed(200); Ability(ABILITY_NEUTRALIZING_GAS); Moves(MOVE_DARK_PULSE); }
+        OPPONENT(data->species) { Level(30); HP(1000); MaxHP(1000); Speed(1); Item(data->heldItem); Moves(MOVE_CELEBRATE); }
     } WHEN {
-        // two moves, because Cursed Body may disable the first one
-        TURN { MOVE(player, MOVE_DARK_PULSE); MOVE(opponent, MOVE_CELEBRATE); }
-        TURN { MOVE(player, MOVE_SHADOW_BALL); MOVE(opponent, MOVE_CELEBRATE); }
+        for (u32 t = 0; t < data->numStages; t++)
+            TURN { MOVE(player, MOVE_DARK_PULSE); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_TM_TOTEM_AWAKEN, opponent);
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_TM_TOTEM_STAGE, opponent);
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_TM_TOTEM_SHIELD, opponent);
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, opponent);
     } THEN {
         EXPECT(!Tourmaline_IsRaidActive());
-        EXPECT_EQ(Tourmaline_TestGetTotemStagesDone(), 3);
-        EXPECT_EQ(TOTEM_LEFT.species, SPECIES_GENGAR_MEGA);
-        EXPECT_EQ(TOTEM_LEFT.moves[3], MOVE_HEX);
+        EXPECT_EQ(Tourmaline_TestGetStagesDone(), data->numStages);
     }
+}
+
+WILD_BATTLE_TEST("Tourmaline totems: its weakness cracks the aura, once, and the next pulse fails")
+{
+    static const struct TotemBattle sTotem =
+    {
+        .species = SPECIES_WOBBUFFET, .aura = { [STAT_SPDEF] = 1 }, .weakness = TYPE_WATER,
+        .pulse = { .everyTurns = 1, .action = { .playerDamage = 10 } },
+    };
+    GIVEN {
+        Tourmaline_TestStartTotemData(&sTotem);
+        PLAYER(SPECIES_WOBBUFFET) { Level(20); HP(900); MaxHP(900); Speed(100); Moves(MOVE_WATER_GUN, MOVE_CELEBRATE); }
+        FOE(1000, 1000);
+    } WHEN {
+        TURN { MOVE(player, MOVE_WATER_GUN); MOVE(opponent, MOVE_CELEBRATE); }
+        TURN { MOVE(player, MOVE_WATER_GUN); MOVE(opponent, MOVE_CELEBRATE); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_TM_TOTEM_CRACK, opponent);
+        NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_TM_TOTEM_CRACK, opponent);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_TM_TOTEM_WAVE, opponent);
+    } THEN {
+        EXPECT_EQ(TOTEM_LEFT.statStages[STAT_SPDEF], DEFAULT_STAT_STAGE);
+        EXPECT_EQ(player->hp, 810);
+    }
+}
+
+WILD_BATTLE_TEST("Tourmaline totems: it gets used to the same type")
+{
+    static const struct TotemBattle sTotem = { .species = SPECIES_WOBBUFFET, .adapt = 50 };
+    GIVEN {
+        Tourmaline_TestStartTotemData(&sTotem);
+        HERO; FOE(1000, 1000);
+    } WHEN {
+        HIT; HIT;
+    } SCENE {
+        HP_BAR(opponent, damage: 100);
+        HP_BAR(opponent, damage: 50);
+    }
+}
+
+TEST("Tourmaline totems: the bag stays closed until it is beaten")
+{
+    static const struct TotemBattle sCatch = { .species = SPECIES_WOBBUFFET, .catchMode = BOSS_CATCH_RANDOM };
+
+    Tourmaline_TestStartTotemData(&sCatch);
+    EXPECT(!Tourmaline_BossAllowsBag());
+    EXPECT(!Tourmaline_BossCatching());
+    Tourmaline_TestEndBoss();
 }
 
 WILD_BATTLE_TEST("Tourmaline totems: the aura raises its stats at the start")
@@ -130,7 +179,7 @@ WILD_BATTLE_TEST("Tourmaline totems: the shield takes hits and shatters")
         HP_BAR(opponent, damage: 100);
     } THEN {
         EXPECT_EQ(TOTEM_LEFT.hp, 800);
-        EXPECT_EQ(Tourmaline_TestGetTotemShield(), 0);
+        EXPECT_EQ(Tourmaline_TestGetShield(), 0);
     }
 }
 
@@ -175,7 +224,7 @@ WILD_BATTLE_TEST("Tourmaline totems: the aura pulses every other turn and never 
     static const struct TotemBattle sTotem =
     {
         .species = SPECIES_WOBBUFFET,
-        .pulse = { .everyTurns = 2, .action = { .playerDamage = 10, .playerStatus = TOTEM_STATUS_PARALYSIS, .playerStats = { [STAT_DEF] = -1 } } },
+        .pulse = { .everyTurns = 2, .action = { .playerDamage = 10, .playerStatus = BOSS_STATUS_PARALYSIS, .playerStats = { [STAT_DEF] = -1 } } },
     };
     PARAMETRIZE { hp = 500; left = 450; }
     PARAMETRIZE { hp = 5;   left = 1; }
@@ -204,7 +253,7 @@ WILD_BATTLE_TEST("Tourmaline totems: atTurn starts weather, terrain, room, abili
         .species = SPECIES_WOBBUFFET,
         .numStages = 1,
         .stages = { { .atTurn = 2, .action = {
-            .weather = TOTEM_WEATHER_RAIN, .terrain = TOTEM_TERRAIN_MISTY, .room = TOTEM_ROOM_TRICK,
+            .weather = BOSS_WEATHER_RAIN, .terrain = BOSS_TERRAIN_MISTY, .room = BOSS_ROOM_TRICK,
             .ability = ABILITY_LEVITATE, .species = SPECIES_SNORLAX, .heldItem = ITEM_LEFTOVERS } } },
     };
     GIVEN {
@@ -229,7 +278,7 @@ WILD_BATTLE_TEST("Tourmaline totems: atTurn starts weather, terrain, room, abili
 WILD_BATTLE_TEST("Tourmaline totems: immunities stop status and lowered stats")
 {
     bool32 immune;
-    static const struct TotemBattle sTotem = { .species = SPECIES_WOBBUFFET, .immune = TOTEM_IMMUNE_STATUS | TOTEM_IMMUNE_STAT_DROPS };
+    static const struct TotemBattle sTotem = { .species = SPECIES_WOBBUFFET, .immune = BOSS_IMMUNE_STATUS | BOSS_IMMUNE_STAT_DROPS };
     PARAMETRIZE { immune = FALSE; }
     PARAMETRIZE { immune = TRUE; }
     GIVEN {
@@ -293,8 +342,10 @@ TEST("Tourmaline totems: a win from the old raid slot moves over once")
     EXPECT_EQ(gSaveBlock1Ptr->tourmalineRaidBits[0], 1 << 5);
 }
 
-TEST("Tourmaline totems: a win is saved and rewarded, a loss is not")
+TEST("Tourmaline totems: a win is saved, gives nothing and cannot be repeated")
 {
+    u32 money = GetMoney(&gSaveBlock1Ptr->money);
+
     memset(gSaveBlock1Ptr->tourmalineTotemBits, 0, sizeof(gSaveBlock1Ptr->tourmalineTotemBits));
     gSaveBlock1Ptr->tourmalineRaidBits[0] = 0;
     ClearBag();
@@ -302,11 +353,12 @@ TEST("Tourmaline totems: a win is saved and rewarded, a loss is not")
     Tourmaline_TestFinishTotem(TOTEM_GENGAR, FALSE);
     EXPECT(!Tourmaline_FinishTotem());
     EXPECT(!Tourmaline_IsTotemCleared());
-    gBattleResults.playerFaintCounter = 0;
     Tourmaline_TestFinishTotem(TOTEM_GENGAR, TRUE);
     EXPECT(Tourmaline_FinishTotem());
     EXPECT(Tourmaline_IsTotemCleared());
-    EXPECT(CheckBagHasItem(ITEM_GENGARITE, 1));
-    EXPECT(CheckBagHasItem(ITEM_PP_MAX, 1));
+    EXPECT(!CheckBagHasItem(ITEM_GENGARITE, 1));
+    EXPECT(!CheckBagHasItem(ITEM_PP_MAX, 1));
+    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), money);
     EXPECT(!Tourmaline_FinishTotem());
+    Tourmaline_TestEndBoss();
 }

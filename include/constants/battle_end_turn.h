@@ -58,7 +58,7 @@ enum EndTurnResolutionOrder
     ENDTURN_ARENA_TURN_END,
     ENDTURN_FAINTED_MON_ACTIONS,
     ENDTURN_DYNAMAX,
-    ENDTURN_TOURMALINE_TOTEM, // Tourmaline: the totem calls a partner
+    ENDTURN_TOURMALINE_BOSS, // Tourmaline: raid bosses and totems
     ENDTURN_TRAINER_A_SLIDES,
     ENDTURN_TRAINER_B_SLIDES,
     ENDTURN_TRAINER_PARTNER_SLIDES,

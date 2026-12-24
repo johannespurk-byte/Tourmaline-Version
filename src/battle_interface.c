@@ -881,6 +881,10 @@ void GetBattlerHealthboxCoords(enum BattlerId battler, s16 *x, s16 *y)
     enum BattlerPosition position = GetBattlerPosition(battler);
     enum BattleCoordTypes index = GetBattlerCoordsIndex(battler);
 
+    // Tourmaline: a totem is alone at first, but leaves room for the box of a partner
+    if (position == B_POSITION_OPPONENT_LEFT && Tourmaline_IsTotemActive())
+        index = BATTLE_COORDS_DOUBLES;
+
     *x = sBattlerHealthboxCoords[index][position][0];
     *y = sBattlerHealthboxCoords[index][position][1];
 }
@@ -2278,8 +2282,7 @@ static void MoveBattleBarGraphically(enum BattlerId battler, u8 whichBar)
             u32 tile[8]; // Tourmaline: drawn here first, so a raid boss can get its phase marks
 
             CpuCopy32(GetHealthboxElementGfxPtr(barElementId) + array[i] * 32, tile, 32);
-            Tourmaline_RaidMarkHpBar(battler, i, (u8 *)tile);
-            Tourmaline_TotemMarkHpBar(battler, i, (u8 *)tile);
+            Tourmaline_BossMarkHpBar(battler, i, (u8 *)tile);
             if (i < 2)
                 CpuCopy32(tile, (void *)(OBJ_VRAM0 + (gSprites[healthbarSpriteId].oam.tileNum + 2 + i) * TILE_SIZE_4BPP), 32);
             else

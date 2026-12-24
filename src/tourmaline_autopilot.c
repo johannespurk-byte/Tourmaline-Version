@@ -198,6 +198,11 @@ static void ApDumpScreen(u32 step)
 }
 
 #if TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT >= 16
+#ifdef AP_BOSS
+#define IS_BOSS_SHOW TRUE
+#else
+#define IS_BOSS_SHOW FALSE
+#endif
 // pictures of the general animations (B_ANIM_...) in a battle: one every AP_SHOT_EVERY frames
 #ifndef AP_SHOT_EVERY
 #define AP_SHOT_EVERY (TOURMALINE_AUTOPILOT >= 17 ? 90 : TOURMALINE_AUTOPILOT == 16 ? 7 : 14)
@@ -417,7 +422,27 @@ void Autopilot_Frame(void)
             sWarps = gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8);
 #elif TOURMALINE_AUTOPILOT == 17
             // a totem battle like in the game: the person in Littleroot Town, a normal party
-#ifdef AP_CALM
+#if defined(AP_BOSS) // one boss with a strong lead, pictures of its animations: a raid, or 100 + a totem
+            {
+                u32 val = 999;
+                HealPlayerParty();
+                SetMonData(&gPlayerParty[0], MON_DATA_MAX_HP, &val);
+                SetMonData(&gPlayerParty[0], MON_DATA_HP, &val);
+                SetMonData(&gPlayerParty[0], MON_DATA_SPATK, &val);
+                SetMonData(&gPlayerParty[0], MON_DATA_ATK, &val);
+                SetMonData(&gPlayerParty[0], MON_DATA_SPEED, &val);
+                val = MOVE_DARK_PULSE;
+                SetMonData(&gPlayerParty[0], MON_DATA_MOVE1, &val);
+                val = 40;
+                SetMonData(&gPlayerParty[0], MON_DATA_PP1, &val);
+                gSpecialVar_0x8004 = AP_BOSS % 100;
+                if (AP_BOSS >= 100)
+                    Tourmaline_StartTotemBattle();
+                else
+                    Tourmaline_StartRaidBattle();
+            }
+            sState = AP_RAID;
+#elif defined(AP_CALM)
             ScriptContext_SetupScript(LittlerootTown_EventScript_TotemGuide);
             sState = AP_RAID;
 #else
@@ -440,12 +465,12 @@ void Autopilot_Frame(void)
         }
         break;
     case AP_RAID:
-#if TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 16
+#if TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 16 || defined(AP_BOSS)
         ApAnimShots();
 #endif
 #if TOURMALINE_AUTOPILOT == 17 || TOURMALINE_AUTOPILOT == 18 || TOURMALINE_AUTOPILOT == 20
         // a picture every AP_SHOT_EVERY frames, and what everyone may use (Tera, Dynamax, ...)
-        if (gMain.inBattle && sFrame % AP_SHOT_EVERY == 0 && sShots < 300)
+        if (!IS_BOSS_SHOW && gMain.inBattle && sFrame % AP_SHOT_EVERY == 0 && sShots < 300)
         {
             ApDumpScreen(sFrame);
             sShots++;
@@ -831,7 +856,7 @@ void Autopilot_Frame(void)
                 sTimer = 1;
                 sMark = sFrame;
 #if TOURMALINE_AUTOPILOT == 17
-                gSpecialVar_0x8004 = TOTEM_GENGAR;
+                gSpecialVar_0x8004 = (gTourmalineApSeed[1] + sWarps) % TOTEM_COUNT;
                 Tourmaline_StartTotemBattle();
 #elif TOURMALINE_AUTOPILOT == 20 // raids and wild battles in turns
                 if (sWarps & 2)

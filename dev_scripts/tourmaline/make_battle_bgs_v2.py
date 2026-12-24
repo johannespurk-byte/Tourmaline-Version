@@ -1563,34 +1563,121 @@ def s_ultra_space(img, rng):
     persp(img, 'c8a0e0', 'ffffff', tile=20, alt_amt=0.25)
     scatter(img, rng, 20, spark('ffffff'))
 
-# --- raid den
-@scene('raid', 'cave', 28,
-       plat(('6a5060', '544050', '3e2e3c'), ('3a2836', '1c121a'), '8a6a7a', '0a0608', thick=6,
-            rings=[('ff70c8', 0.45, 0.52), ('ff70c8', 0.86, 0.9)], glow=('ff50c0', 0.7), cracks=('ff70c8', 'ffd0f0', 4), bands=3))
-def s_raid(img, rng):
-    rows(img, 0, HZ, ['0c0610', '20102a', '3a1838', '4a2040'])
-    for y in range(HZ):
-        for x in range(W):
-            v = hn(x // 4 % 64, y // 3, 111)
-            if v > 0.75:
-                img.blend(x, y, '6a4058', 0.45)
-    for y in range(0, HZ):
-        w = 6 + (HZ - y) * 0.05
-        for x in range(int(128 - w * 2.5), int(128 + w * 2.5) + 1):
-            d = abs(x - 128) / (w * 2.5)
-            img.blend(x, y, 'ff60c0', 0.55 * max(0.0, 1 - d) ** 1.5)
-        for x in range(int(128 - w * 0.4), int(128 + w * 0.4) + 1):
-            img.set(x, y, 'ffe0f8')
-    for _ in range(40):
-        cx, cy = rng.randrange(W), rng.randrange(HZ)
-        img.set(cx, cy, rng.choice(('ff90d8', 'ffd0f0')))
-    hs = heights(112, 38, 10, 4, 3)
-    ridge(img, hs, '3a2232', '2a1824', '1e1018', rim='7a3a60')
-    rows(img, HZ, H, ['3a2836', '34242f', '2c1e28', '241820'])
-    floor_lava(['3a2836', '34242f', '2c1e28', '241820'], 'ff60c0', 'ffd0f0')(img, rng)
-    floor_reflect(img, 'ff60c0', HZ, 10, 0.3)
+# --- raids and totems: every arena is a place of its own. The boss stands at x = 176, its health box
+# covers the top left, so the eye-catchers stand around x = 112-240.
+def beam(img, cx, col, core, w0=10, w1=20, a=0.6, y0=0, y1=HZ):
+    """a pillar of light behind the boss"""
+    for y in range(y0, y1):
+        w = w0 + (w1 - w0) * (y - y0) / max(1, y1 - y0)
+        for x in range(int(cx - w), int(cx + w) + 1):
+            img.blend(x, y, col, a * max(0.0, 1 - abs(x - cx) / w) ** 1.3)
+        for x in range(int(cx - w * 0.16), int(cx + w * 0.16) + 1):
+            img.blend(x, y, core, 0.8)
 
-# --- totem arenas: each has its own place, with carved poles that watch the battle
+def bolt(img, rng, x, y0, y1, col, core, forks=2):
+    y = y0
+    while y < y1:
+        n = rng.randrange(3, 7)
+        dx = rng.choice((-1, 1))
+        for k in range(n):
+            if y >= y1:
+                break
+            x += dx if k % 2 else 0
+            img.set(x - 1, y, col); img.set(x, y, core); img.set(x + 1, y, col)
+            y += 1
+        if forks and rng.random() < 0.4:
+            fx, fy, d = x, y, -dx
+            for k in range(rng.randrange(5, 11)):
+                fx += d; fy += 1 if k % 2 else 0
+                if fy < y1:
+                    img.set(fx, fy, col)
+            forks -= 1
+
+def crystal(img, x, yb, h, w, lean, cols):
+    """a crystal with four faces; cols = lit, mid, dark, edge"""
+    lit, mid, dk, ed = cols
+    for y in range(int(yb - h), int(yb)):
+        t = (y - (yb - h)) / h
+        half = w * min(1.0, t * 3.2 + 0.12)
+        cx = x + lean * (1 - t) * h
+        for xx in range(int(cx - half), int(cx + half) + 1):
+            u = (xx - cx) / max(1, half)
+            c = ed if abs(u) > 0.93 else (lit if u < -0.35 else (mid if u < 0.25 else dk))
+            if t * 3.2 < 0.88 and u > -0.1 and u < 0.3:
+                c = lit
+            img.set(xx, y, c)
+
+def column(img, x, y0, y1, cols, w=4, cap=True, broken=False):
+    lit, mid, dk, ed = cols
+    for y in range(y0, y1):
+        for dx in range(-w, w + 1):
+            if broken and y < y0 + 4 and hn(x + dx, y0, 7) > 0.35 + (y - y0) * 0.2:
+                continue
+            c = lit if dx < -w * 0.4 else (mid if dx < w * 0.45 else dk)
+            if (dx + w) % 3 == 2:
+                c = mix(c, dk, 0.5)
+            if abs(dx) == w:
+                c = ed
+            img.set(x + dx, y, c)
+    for dx in range(-w - 2, w + 3):
+        if cap and not broken:
+            img.set(x + dx, y0 - 2, lit); img.set(x + dx, y0 - 1, mid); img.set(x + dx, y0, ed)
+        img.set(x + dx, y1 - 2, lit); img.set(x + dx, y1 - 1, dk)
+
+def idol(img, x, yb, cols, eye, core, kind='owl', s=1.0):
+    """a stone idol, about 26 x 40: cols = lit, mid, dark, edge"""
+    lit, mid, dk, ed = cols
+    def shade(u):
+        return lit if u < -0.4 else (mid if u < 0.35 else dk)
+    def block(x0, x1, y0, y1, bev=0):
+        for y in range(y0, y1):
+            cut = max(0, bev - (y - y0))
+            for xx in range(x0 + cut, x1 + 1 - cut):
+                u = (xx - (x0 + x1) / 2) / max(1, (x1 - x0) / 2)
+                edge = xx in (x0 + cut, x1 - cut) or y in (y0, y1 - 1)
+                img.set(xx, y, ed if edge else shade(u))
+    block(x - 13, x + 13, yb - 6, yb)                      # foot
+    block(x - 10, x + 10, yb - 20, yb - 5, 2)              # body
+    block(x - 12, x + 12, yb - 36, yb - 18, 4)             # head
+    for k in range(3):                                     # belly marks
+        for dx in range(-6 + k * 2, 7 - k * 2):
+            img.set(x + dx, yb - 16 + k * 4, dk); img.set(x + dx, yb - 15 + k * 4, lit)
+    ey = yb - 29
+    if kind == 'owl':
+        for sx in (-1, 1):
+            for y in range(-3, 4):
+                for dx in range(-3, 4):
+                    d = math.hypot(dx, y)
+                    if d <= 3.6:
+                        img.set(x + sx * 5 + dx, ey + y, core if d < 1.5 else (eye if d < 2.7 else ed))
+            for k in range(6):                              # ears
+                for j in range(3 - k // 2):
+                    img.set(x + sx * (9 + k // 2 - j), yb - 36 - k, ed if j == 0 else lit)
+        for k in range(4):
+            for dx in range(-(3 - k) // 2, (3 - k) // 2 + 1):
+                img.set(x + dx, ey + 4 + k, lit if k < 2 else dk)
+    else:                                                   # beast: slanted eyes, fangs, horns
+        for sx in (-1, 1):
+            for k in range(6):
+                for j in range(3):
+                    img.set(x + sx * (3 + k), ey + 1 - k // 2 + j, core if j == 1 and 0 < k < 5 else eye)
+                img.set(x + sx * (2 + k), ey - 2 - k // 2, ed)
+            for k in range(9):                              # horns
+                for j in range(max(1, 4 - k // 2)):
+                    img.set(x + sx * (9 + k // 2 + (k * k) // 26) - sx * j, yb - 35 - k, ed if j == 0 else (lit if sx < 0 else mid))
+        for dx in range(-7, 8):
+            img.set(x + dx, ey + 6, ed); img.set(x + dx, ey + 7, ed)
+            if dx % 3 == 0:
+                img.set(x + dx, ey + 7, core); img.set(x + dx, ey + 8, lit)
+        img.set(x - 1, ey + 3, ed); img.set(x + 1, ey + 3, ed)
+
+def runes(img, y, col, seed=0, step=13):
+    for x in range(3, W, step):
+        for dy in range(4):
+            for dx in range(4):
+                if hn(x + dx, dy, seed) > 0.45:
+                    img.set(x + dx, y + dy, col)
+
 def totem_pole(img, x, y1, faces, cols, eye, w=6, fh=13):
     """faces from the ground up; cols = dark, mid, lit, edge"""
     dk, md, lt, ed = cols
@@ -1639,105 +1726,391 @@ def brazier(img, x, y, flame, core, stone=('5a5060', '2a2430')):
     for k in range(1, 6):
         img.set(x - 1, y + k, stone[0]); img.set(x, y + k, stone[0]); img.set(x + 1, y + k, stone[1])
 
-@scene('totem_night', 'cave', 211,
-       plat(('6a5a8c', '53466f', '3d3354'), ('2c2440', '141020'), 'a890d8', '0a0812', thick=6,
-            rings=[('b070ff', 0.42, 0.48), ('b070ff', 0.84, 0.9)], glow=('9050f0', 0.6), cracks=('b070ff', 'ecd8ff', 4), bands=3))
-def s_totem_night(img, rng):
-    rows(img, 0, HZ, ['0c0820', '1c1038', '3a1c60', '64348c'])
-    stars(img, rng, 60, ('d8c8ff', '9078c8', 'ffffff'))
-    moon(img, 176, 19, 15, 'f0dcff', 'c49cf0', 'a060f0')
-    ridge(img, heights(212, 40, 14, 5, 4), '3a2860', '281a48', '180f30', rim='7a58b8')
-    for x in (112, 146, 206, 240):                  # broken pillars of the shrine
-        h = 14 + (x * 7) % 11
-        for y in range(HZ - h, HZ):
-            for dx in range(-4, 5):
-                c = '6c5a94' if dx < -1 else ('4c3e70' if dx < 2 else '2c2246')
-                img.set(x + dx, y, '1a1230' if y % 9 == 0 else c)
-        for dx in range(-6, 7):
-            img.set(x + dx, HZ - h - 1, '9480c0'); img.set(x + dx, HZ - h, '3a2e58')
-    totem_pole(img, 128, HZ, 3, ('2c2246', '4c3e70', '7a68a8', '140e26'), 'f08cff')
-    totem_pole(img, 224, HZ, 3, ('2c2246', '4c3e70', '7a68a8', '140e26'), 'f08cff')
-    totem_pole(img, 18, HZ, 3, ('2c2246', '4c3e70', '7a68a8', '140e26'), 'f08cff')
-    rows(img, HZ, H, ['4a3c68', '40345c', '342a4c', '28203c'])
-    floor_stone(['4a3c68', '40345c', '342a4c', '28203c'], '1c1430', '5c4c80')(img, rng)
-    floor_reflect(img, 'a060f0', HZ, 12, 0.35)
-    scatter(img, rng, 9, spark('c890ff'))
-
-@scene('totem_jungle', 'tall_grass', 221,
-       plat(('b0b078', '96985f', '788048'), ('566038', '2e3820'), 'd8e0a0', '1c2414', thick=6,
-            rings=[('5c8c38', 0.44, 0.5), ('e0c858', 0.85, 0.9)], bands=3))
-def s_totem_jungle(img, rng):
-    rows(img, 0, HZ, ['2c6058', '4c9070', '88bc7c', 'd0e08c'])
-    glow(img, 176, 8, 50, 'f8f4b0', 0.6)
-    treeline(img, rng, 28, 5, 10, 15, ('6caa6c', '4c8c5c', '387450', '2c6048'), seed=3)
-    treeline(img, rng, 40, 3, 8, 12, ('4c9440', '347434', '24582c', '183f22'), seed=9)
-    for y in range(26, HZ):                         # a stepped altar in the distance
-        step = (y - 26) // 5
-        for x in range(176 - 14 - step * 7, 176 + 15 + step * 7):
-            img.set(x, y, 'd0c890' if (y - 26) % 5 == 0 else ('a09c68' if x < 176 else '808050'))
-    for y in range(31, HZ):
-        for x in range(173, 180):
-            img.set(x, y, '3c3c28' if y % 3 else 'b8b480')
-    wood = ('7c4428', 'a86434', 'd89450', '40200f')
-    totem_pole(img, 126, HZ + 1, 3, wood, 'fff078'); totem_pole(img, 228, HZ + 1, 3, wood, 'fff078'); totem_pole(img, 20, HZ + 1, 3, wood, 'fff078')
-    for x0 in range(4, W, 23):                      # lianas
-        n = 5 + (x0 * 13) % 13
-        for y in range(n):
-            img.set(x0 + (1 if y % 5 > 2 else 0), y, '1f5030'); img.set(x0 + 1 + (1 if y % 5 > 2 else 0), y, '3c8038')
-    rows(img, HZ, H, ['6c9c48', '5c8c40', '4c7c38', '3c6830'])
-    scatter(img, rng, 26, tuft(('a8d060', '78ac48', '3c6830')))
-    scatter(img, rng, 9, blade(('c0e070', '6c9c48', '345c2c')))
-    scatter(img, rng, 5, flower('f070a0', 'ffd0e0'))
-    scatter(img, rng, 5, pebble('c8c090', '908c60', '4c5030'))
-
-@scene('totem_fire', 'rock', 231,
-       plat(('705048', '583c38', '42292a'), ('301c20', '160a0e'), 'c07048', '0c0406', thick=6,
-            rings=[('ff9030', 0.43, 0.49), ('ff5818', 0.85, 0.91)], glow=('ff5010', 0.7), cracks=('ff7020', 'fff0a0', 5), bands=3))
-def s_totem_fire(img, rng):
-    rows(img, 0, HZ, ['200810', '501018', '982818', 'f07028'])
-    ridge(img, heights(232, 30, 16, 4, 4), '5c2020', '401418', '280c12', rim='e06028')
-    for x in range(W):                              # a wall of flames on the horizon
-        h = 9 + 7 * math.sin(x / W * math.tau * 8) * math.sin(x / W * math.tau * 5 + 1) + 5 * hn(x // 2 % 128, 3, 233)
-        for y in range(int(HZ - h), HZ):
-            t = (y - (HZ - h)) / h
-            img.set(x, y, 'f04818' if t < 0.28 else ('ff8028' if t < 0.55 else ('ffc048' if t < 0.82 else 'fff0a0')))
-    stone = ('30181c', '583030', '905040', '14080a')
-    totem_pole(img, 126, HZ, 3, stone, 'ffe060'); totem_pole(img, 228, HZ, 3, stone, 'ffe060'); totem_pole(img, 20, HZ, 3, stone, 'ffe060')
-    for _ in range(46):
-        img.set(rng.randrange(W), rng.randrange(HZ - 10), rng.choice(('ffa040', 'ffe080', 'e05020')))
-    floor_lava(['5a3430', '4c2a28', '3e2020', '2e1618'], 'ff6818', 'ffe880')(img, rng)
-    floor_reflect(img, 'ff7020', HZ, 12, 0.45)
-
-@scene('totem_sea', 'underwater', 241,
-       plat(('b8dcd0', '90c0b8', '689c9c'), ('407078', '1c3c4c'), 'e8fff0', '102834', thick=6,
-            rings=[('40e0d0', 0.43, 0.49), ('f0e090', 0.85, 0.9)], glow=('30c8d0', 0.45), bands=3))
-def s_totem_sea(img, rng):
-    rows(img, 0, HZ, ['a0f0f0', '4cb8d8', '2080b8', '145890'])
-    for k, x0 in enumerate((24, 70, 118, 168, 214)):  # light falls in from above
-        for y in range(HZ):
-            for x in range(int(x0 + y * 0.5), int(x0 + y * 0.5 + 7 + y * 0.12)):
-                img.blend(x, y, 'e0fff8', 0.38 * (1 - y / HZ))
-    ridge(img, heights(242, 40, 10, 5, 3), '1c6c98', '145884', '104870')
-    for x in (108, 148, 206, 246):                  # columns of the temple
-        h = 26 if x in (148, 206) else 15 + x % 7
-        for y in range(HZ - h, HZ):
-            for dx in range(-4, 5):
-                img.set(x + dx, y, 'b0e0d8' if dx < -2 else ('5c9ca8' if dx % 3 == 0 else ('84c4c4' if dx < 2 else '3c7890')))
-        for dx in range(-6, 7):
-            img.set(x + dx, HZ - h, '3c7890'); img.set(x + dx, HZ - h - 1, 'd8fff0')
-    for x in range(140, 215):                        # its roof still stands
-        img.set(x, HZ - 28, 'd8fff0'); img.set(x, HZ - 27, '84c4c4'); img.set(x, HZ - 29, '84c4c4')
-        for y in range(HZ - 29 - max(0, 9 - abs(x - 177) // 4), HZ - 29):
-            img.set(x, y, '84c4c4' if x < 177 else '5c9ca8')
-    coral = ('1c5068', '3c8890', '78c8b8', '0c2c44')
-    totem_pole(img, 127, HZ, 3, coral, 'fff0a0'); totem_pole(img, 228, HZ, 3, coral, 'fff0a0'); totem_pole(img, 20, HZ, 3, coral, 'fff0a0')
+# a den: a hole in the roof, crystals, and energy that shoots up from the ground
+@scene('raid', 'cave', 28,
+       plat(('7a5c74', '5c4460', '422f48'), ('3a2840', '180e1e'), 'b088a8', '0a0610', thick=7,
+            rings=[('ff70c8', 0.45, 0.52), ('ff70c8', 0.86, 0.9)], glow=('ff50c0', 0.7), cracks=('ff70c8', 'ffd0f0', 4), bands=3))
+def s_raid(img, rng):
+    rows(img, 0, HZ, ['1a0c26', '341640', '5c2458', '84306c'])
+    glow(img, 176, 0, 46, 'ffd8f8', 0.6)
+    beam(img, 176, 'ff60c0', 'ffe8fc', 16, 24, 0.75)
+    back = heights(113, 34, 14, 6, 4)
+    ridge(img, back, '4c2850', '3a1c40', '281030', rim='9c4c84')
+    top = heights(114, 17, 12, 7, 4)                  # the roof with its hole
+    for x in range(W):
+        hole = max(0.0, 1 - abs(x - 176) / 30.0)
+        lim = (26 - top[x]) * (1 - hole * 1.15) + 3 * hn(x // 3, 1, 5)
+        for y in range(int(max(0, lim))):
+            img.set(x, y, '6c3c60' if y >= lim - 1.5 else ('2a1630' if hn(x // 4, y // 3, 8) > 0.6 else '1e0e24'))
+    for x, h, w, ln in ((120, 26, 5, -0.12), (131, 17, 4, 0.18), (111, 14, 3, -0.3), (229, 30, 5, 0.14), (218, 16, 4, -0.2), (241, 18, 4, 0.3), (20, 24, 5, -0.1), (60, 18, 4, 0.15)):
+        crystal(img, x, HZ, h, w, ln, ('ffc8f0', 'e068b8', '903880', '481848'))
     for _ in range(34):
-        x, y = rng.randrange(W), rng.randrange(HZ)
-        img.set(x, y, 'f0ffff'); img.set(x + 1, y, 'a0e8f0')
-    rows(img, HZ, H, ['68b8b8', '58a4ac', '4890a0', '387c90'])
-    floor_stone(['68b8b8', '58a4ac', '4890a0', '387c90'], '2c6078', '8cd4c8')(img, rng)
-    scatter(img, rng, 9, blade(('70d888', '38a070', '1c6860')))
-    scatter(img, rng, 5, spark('e0fff8'))
+        img.set(rng.randrange(118, 236), rng.randrange(HZ), rng.choice(('ff90d8', 'ffe0f8')))
+    floor_lava(['4a3048', '40293f', '342034', '281828'], 'ff60c0', 'ffd0f0')(img, rng)
+    floor_reflect(img, 'ff60c0', HZ, 12, 0.4)
+
+# Mega raids: a sanctuary with a giant Mega Stone
+@scene('raid_mega', 'cave', 281,
+       plat(('d8d0e8', 'b0a4cc', '8878ac'), ('5c4c84', '241a40'), 'f8f4ff', '100a20', thick=7,
+            rings=[('ff70a8', 0.40, 0.46), ('60d8ff', 0.62, 0.67), ('ffd860', 0.86, 0.91)], glow=('c080ff', 0.45), bands=3))
+def s_raid_mega(img, rng):
+    rows(img, 0, HZ, ['100a2c', '281a58', '4c2c88', '8848b0'])
+    stars(img, rng, 40, ('c8b8ff', '8070c0', 'ffffff'))
+    cx, cy, r = 176, 21, 22                            # the stone: a sphere with a double helix
+    glow(img, cx, cy, 46, 'c070ff', 0.75, 0, HZ)
+    for y in range(int(cy - r), min(HZ, int(cy + r) + 1)):
+        for x in range(cx - r, cx + r + 1):
+            d = math.hypot(x + 0.5 - cx, y + 0.5 - cy) / r
+            if d > 1:
+                continue
+            u, v = (x - cx) / r, (y - cy) / r
+            wave = 0.42 * math.sin(v * 3.6 + 0.4)
+            c = mix('f8f0ff', '7c50c8', min(1, d * d * 0.75 + max(0, u + v) * 0.3))
+            if abs(u - wave) < 0.15:
+                c = 'ff6098'
+            elif abs(u + wave) < 0.15:
+                c = '40c0f8'
+            if d > 0.93:
+                c = '482890'
+            if math.hypot(u + 0.42, v + 0.45) < 0.17:
+                c = 'ffffff'
+            img.set(x, y, c)
+    st = ('b8a8dc', '8470b4', '503c84', '1c1238')
+    for x, y0 in ((118, 8), (138, 18), (214, 18), (234, 8), (16, 8), (58, 18)):
+        column(img, x, y0, HZ, st, 5 if y0 == 8 else 4)
+    for x in range(W):                                  # steps
+        for k in range(3):
+            if abs(x - 176) < 34 + k * 9:
+                img.set(x, HZ - 6 + k * 2, 'dcd0f4'); img.set(x, HZ - 5 + k * 2, '6c5898')
+    floor_tiles(['7c68a8', '6c5898', '584684', '44346c'], '34265c', '9c88c8')(img, rng)
+    floor_reflect(img, 'c080ff', HZ, 14, 0.4)
+
+# Tera raids: a cave of crystal, light in every colour
+@scene('raid_tera', 'cave', 282,
+       plat(('d0f4f8', '98d0e8', '6898cc'), ('4468a8', '182858'), 'ffffff', '0c1430', thick=7,
+            rings=[('fff0a0', 0.42, 0.47), ('ffa0e0', 0.86, 0.91)], glow=('80f0ff', 0.5), spokes=6, bands=3))
+def s_raid_tera(img, rng):
+    rows(img, 0, HZ, ['142058', '2454a0', '50a0d8', 'b0f0f8'])
+    for k in range(15):                                 # rays in rainbow colours
+        a0 = math.pi * (k + 0.5) / 15
+        col = ('ff90c0', 'ffe080', '90ffb0', '80e0ff', 'c0a0ff')[k % 5]
+        for rr in range(8, 130):
+            for j in range(-rr // 22, rr // 22 + 1):
+                x, y = 176 + math.cos(a0) * rr + j, 40 - math.sin(a0) * rr
+                if 0 <= y < HZ:
+                    img.blend(x, y, col, 0.33 * (1 - rr / 150))
+    glow(img, 176, 34, 40, 'ffffff', 0.8, 0, HZ)
+    pal = [('f0ffff', '98e0f8', '4890d0', '204888'), ('ffe8f8', 'f0a0e0', 'a858b8', '502870'), ('fffce0', 'f0d878', 'c09040', '604820')]
+    for i, (x, h, w, ln) in enumerate(((108, 24, 5, -0.2), (118, 40, 7, -0.08), (133, 25, 5, 0.12), (144, 13, 3, 0.25), (246, 26, 5, 0.22), (233, 42, 7, 0.08), (219, 24, 5, -0.14), (208, 12, 3, -0.3),
+                                         (10, 34, 6, -0.1), (30, 22, 5, 0.16), (70, 26, 5, -0.1))):
+        crystal(img, x, HZ, h, w, ln, pal[i % 3 if i % 4 else 0])
+    for x in range(6, W, 22):                           # crystals hang from the roof
+        h = 5 + (x * 7) % 9
+        for y in range(h):
+            for dx in range(-(h - y) // 3, (h - y) // 3 + 1):
+                img.set(x + dx, y, 'c8f8ff' if dx < 0 else '5890d0')
+    for _ in range(9):
+        x, y = rng.randrange(116, 238), rng.randrange(4, 40)
+        for d in (-1, 1):
+            img.set(x + d, y, 'ffffff'); img.set(x, y + d, 'ffffff')
+        img.set(x, y, 'ffffff')
+    rows(img, HZ, H, ['88c8e8', '70a8d8', '5888c0', '4468a0'])
+    persp(img, '3c60a0', 'd8ffff', tile=22, alt_amt=0.3)
+    scatter(img, rng, 22, spark('f0ffff')); scatter(img, rng, 8, spark('ffc0f0'))
+
+# Dynamax raids: a stadium under a red vortex
+@scene('raid_dynamax', 'building', 283,
+       plat(('f8e8f0', 'd8a8c0', 'a86488'), ('782850', '2c0c24'), 'ffffff', '18060f', thick=7,
+            rings=[('e02060', 0.40, 0.47), ('e02060', 0.84, 0.91)], center=('ff4880', 0.05), glow=('ff3070', 0.35), bands=3))
+def s_raid_dynamax(img, rng):
+    rows(img, 0, HZ, ['180818', '4c1038', '901848', 'd83860'])
+    for y in range(HZ):                                 # the vortex of energy clouds
+        for x in range(W):
+            dx, dy = x - 176, (y - 6) * 3.0
+            d = math.hypot(dx, dy)
+            v = math.sin(math.atan2(dy, dx) * 2 + d * 0.13)
+            if v > 0.25:
+                img.blend(x, y, 'ff5088' if v > 0.75 else 'b02058', 0.62 * max(0, 1 - d / 150))
+            elif v < -0.6:
+                img.blend(x, y, '200818', 0.45 * max(0, 1 - d / 150))
+    glow(img, 176, 6, 34, 'ffd8e8', 0.9, 0, HZ)
+    for x in range(W):                                  # the stands: two tiers and floodlights
+        roof = 27 + int(3 * math.cos((x - 176) / W * TAU))
+        for y in range(roof, HZ):
+            t = y - roof
+            if t < 2:
+                c = 'f0d8e4' if t == 0 else '8c5878'
+            elif t in (9, 10):
+                c = 'e02860' if (x // 16) % 2 else 'f8f0f4'
+            elif t > 16:
+                c = '3c1430'
+            else:
+                v = hn(x // 2, y // 2, 31)
+                c = rng.choice(('f8d0b0', 'ff7098', 'ffe080', 'ffffff')) if v > 0.72 and (y - roof) % 2 else ('5c2448' if (y // 2) % 2 else '481a3a')
+            img.set(x, y, c)
+    for x in (122, 230, 22, 74):
+        for y in range(8, 30):
+            img.set(x, y, '604058'); img.set(x + 1, y, '301828')
+        for y in range(4, 10):
+            for dx in range(-6, 8):
+                img.set(x + dx, y, '301828' if y in (4, 9) or dx in (-6, 7) else ('ffffff' if (dx + 6) % 3 else 'f8c0d8'))
+        glow(img, x, 7, 16, 'ffe8f0', 0.55, 0, HZ)
+    rows(img, HZ, H, ['a84068', '94345c', '7c2850', '601c40'])
+    floor_stripes(['a84068', '94345c', '7c2850', '601c40'], 'c05c80')(img, rng)
+    court(img, 'f8d8e4')
+
+# primal raids: the cave where land and sea meet, magma on one side, water on the other
+@scene('raid_primal', 'cave', 284,
+       plat(('a89078', '7c6858', '584840'), ('4c3830', '1c100c'), 'e0c8a0', '100806', thick=8,
+            rings=[('ff8030', 0.43, 0.49), ('40b0ff', 0.85, 0.91)], cracks=('ff7828', 'fff0a0', 5), bands=3))
+def s_raid_primal(img, rng):
+    for y in range(HZ):
+        for x in range(W):
+            t = 0.5 - 0.5 * math.cos((x - 176 + 64) / W * TAU)   # red on the left of the boss, blue on the right
+            img.set(x, y, mix(grad(['38100c', '701c10', 'c84418', 'ff9838'], y / HZ), grad(['0a1038', '14306c', '2468a8', '60c8e8'], y / HZ), t))
+    ridge(img, heights(285, 33, 13, 5, 4), '4c3430', '38241f', '241612', rim='a87050')
+    top = heights(286, 14, 12, 8, 4)
+    for x in range(W):                                  # roof with stalactites
+        lim = 20 - top[x] + 6 * max(0, math.sin(x * 0.42)) * hn(x // 15, 2, 3) * 2
+        for y in range(int(max(1, lim))):
+            img.set(x, y, '7c5444' if y >= lim - 1.4 else ('2c1a18' if hn(x // 4, y // 3, 6) > 0.5 else '201210'))
+    for x0, a, b, c in ((121, 'ffe890', 'ff9030', 'd84010'), (138, 'ffd070', 'f87020', 'b83008'), (216, 'e0ffff', '70d0f8', '2878c8'), (233, 'f8ffff', '88dcf8', '3088d0'), (18, 'ffe890', 'ff9030', 'd84010'), (66, 'e0ffff', '70d0f8', '2878c8')):
+        for y in range(8, HZ):                          # falls of lava and water
+            w = 4 + (y > 40) * 2
+            for dx in range(-w, w + 1):
+                v = hn(x0 + dx, (y + dx * 3) // 5, 41)
+                img.set(x0 + dx, y, a if v > 0.7 else (b if v > 0.28 else c))
+        glow(img, x0, 44, 16, b, 0.5, 0, HZ)
+    for s, (e0, e1) in ((-1, ('ff5010', 'fff0a0')), (1, ('2070ff', 'c8f8ff'))):   # two old signs in the rock
+        cx = 176 + s * 15
+        for k in range(9):
+            for j in range(2):
+                img.set(cx + s * (k - 4), 24 + (k * k) // 7 + j * 4, e0); img.set(cx + s * (k - 4), 25 + (k * k) // 7 + j * 4, e1)
+    floor_lava(['64483c', '543c32', '443028', '32221c'], 'ff7828', 'fff0a0')(img, rng)
+    for y in range(HZ, H):                              # and the sea runs in from the right
+        lim = 196 + 9 * math.sin(y * 0.33) - (y - HZ) * 0.25
+        for x in range(int(lim), W + 14):
+            img.set(x % W, y, 'd8ffff' if x < lim + 1.5 else ('88dcf8' if hn(x // 4, y, 9) > 0.86 else grad(['48a0d8', '2c78b8', '1c5494'], (y - HZ) / (H - HZ))))
+
+# totem of the night: two owl idols, a blood moon, cloth and candles
+@scene('totem_night', 'cave', 211,
+       plat(('7c6aa4', '5c4c80', '40335c'), ('2c2044', '100a1c'), 'c0a4f0', '0a0612', thick=8,
+            rings=[('c070ff', 0.36, 0.42), ('ff60b0', 0.62, 0.66), ('c070ff', 0.85, 0.91)], glow=('9050f0', 0.55), cracks=('b070ff', 'ecd8ff', 4), bands=3))
+def s_totem_night(img, rng):
+    rows(img, 0, HZ, ['0a0620', '1c0c3c', '441868', '8c3090'])
+    stars(img, rng, 55, ('d8c8ff', '9078c8', 'ffffff'))
+    glow(img, 176, 20, 60, 'ff70c0', 0.55, 0, HZ)
+    for y in range(HZ):
+        for x in range(150, 203):
+            d = math.hypot(x + 0.5 - 176, y + 0.5 - 21)
+            if d <= 22:
+                img.set(x, y, 'e068a4' if x + y > 211 or any(math.hypot(x - 176 - a, y - 21 - b) < q for a, b, q in ((-9, -6, 5), (4, -10, 3), (-3, 7, 4), (9, 3, 5), (-14, 5, 3))) else ('ffc0e0' if d < 20 else 'ff90c8'))
+    ridge(img, heights(212, 42, 12, 6, 4), '341c54', '24123e', '180a2c', rim='7a3c90')
+    st = ('8c78b8', '5c4a88', '362a58', '140c26')
+    idol(img, 122, HZ + 1, st, 'c050ff', 'fff0ff'); idol(img, 231, HZ + 1, st, 'c050ff', 'fff0ff'); idol(img, 20, HZ + 1, st, 'c050ff', 'fff0ff')
+    for x in range(136, 218):                           # a garland of cloth between them
+        y = 9 + 7 * (1 - ((x - 177) / 41.0) ** 2)
+        img.set(x, y, '2a1440')
+        if x % 9 < 5:
+            for k in range(5 - abs(x % 9 - 2)):
+                img.set(x, y + 1 + k, 'f060b0' if x % 18 < 9 else '9858e0')
+    for x in (144, 152, 202, 210):
+        brazier(img, x, HZ - 6, 'c060ff', 'ffe8ff')
+    floor_stone(['5c4a7c', '4c3c6c', '3c2e58', '2c2044'], '1a1030', '7c68a4')(img, rng)
+    floor_reflect(img, 'ff70c0', HZ, 12, 0.35)
+    scatter(img, rng, 10, spark('d898ff'))
+
+# totem of the jungle: an overgrown stepped temple with a waterfall and two poles
+@scene('totem_jungle', 'tall_grass', 221,
+       plat(('c8c088', 'a09860', '787844'), ('5c6034', '28301a'), 'f0f0b0', '1a2010', thick=8,
+            rings=[('5c9c38', 0.36, 0.42), ('e0b848', 0.62, 0.66), ('5c9c38', 0.86, 0.91)], fringe=('b0d860', '6ca440', '386828'), bands=3))
+def s_totem_jungle(img, rng):
+    rows(img, 0, HZ, ['387c78', '68b080', 'b0d888', 'f0f0a0'])
+    glow(img, 176, 6, 60, 'fffcc8', 0.8, 0, HZ)
+    treeline(img, rng, 26, 5, 10, 15, ('8cc87c', '64a868', '488c5c', '347050'), seed=3)
+    for k in range(6):                                  # the temple fills the middle
+        y0 = 6 + k * 7
+        hw = 13 + k * 8
+        for y in range(y0, min(HZ, y0 + 7)):
+            for x in range(176 - hw, 176 + hw + 1):
+                u = (x - 176) / hw
+                c = 'f0e8b0' if y == y0 else ('504c2c' if y == y0 + 6 else ('c4b880' if u < -0.3 else ('a09460' if u < 0.4 else '787048')))
+                if (x + k * 5) % 11 == 0 and y != y0:
+                    c = '686040'
+                if hn(x // 3, y // 2, 15) > 0.8:
+                    c = '5c9440'
+                img.set(x, y, c)
+    for y in range(6, HZ):                              # water runs down the stairs
+        for dx in range(-5, 6):
+            v = hn(dx, (y - abs(dx)) // 3, 17)
+            img.set(176 + dx, y, 'ffffff' if (y - 6) % 7 == 0 or v > 0.75 else ('98e0f0' if v > 0.35 else '50a8d0'))
+    glow(img, 176, HZ - 2, 14, 'ffffff', 0.7, 0, HZ)
+    wood = ('7c3c24', 'b0602c', 'f0a050', '38180c')
+    totem_pole(img, 121, HZ + 1, 3, wood, 'fff078', 7); totem_pole(img, 232, HZ + 1, 3, wood, 'fff078', 7); totem_pole(img, 20, HZ + 1, 3, wood, 'fff078', 7)
+    for x0 in range(2, W, 9):                           # a roof of leaves and lianas
+        n = 3 + (x0 * 13) % 9
+        if 150 < x0 < 204:
+            n = n // 3
+        for y in range(n):
+            for dx in range(-4 + y // 3, 5 - y // 3):
+                img.set(x0 + dx, y, '2c6c34' if dx < 0 else '1c4c28')
+        if x0 % 4 == 2:
+            for y in range(n, n + 9):
+                img.set(x0 + (y // 3) % 2, y, '3c8038')
+            img.set(x0, n + 9, 'ff78a8'); img.set(x0 + 1, n + 9, 'ffd0e0')
+    rows(img, HZ, H, ['7cac4c', '689c44', '54883c', '407030'])
+    scatter(img, rng, 26, tuft(('b8e068', '80b84c', '407030')))
+    scatter(img, rng, 9, blade(('d0f078', '78a848', '3c6830')))
+    scatter(img, rng, 5, flower('ff70a8', 'ffe0e8'))
+    scatter(img, rng, 5, pebble('d0c898', '989468', '505434'))
+
+# totem of the fire: horned beasts in front of a volcano that erupts
+@scene('totem_fire', 'rock', 231,
+       plat(('80584c', '5c3c38', '402829'), ('30181a', '120608'), 'f09058', '080203', thick=8,
+            rings=[('ffb040', 0.36, 0.42), ('ff5818', 0.62, 0.66), ('ffb040', 0.86, 0.91)], glow=('ff5010', 0.6), cracks=('ff7020', 'fff0a0', 6), bands=3))
+def s_totem_fire(img, rng):
+    rows(img, 0, HZ, ['1c060c', '4c0c14', 'a02818', 'ff8830'])
+    for y in range(20):                                 # ash clouds, lit from below
+        for x in range(W):
+            v = hn(x // 9, y // 4, 71) * 0.5 + hn(x // 5, y // 3, 72) * 0.5
+            if v > 0.5 + y * 0.012:
+                img.blend(x, y, 'c84820' if v > 0.72 else '2c1014', 0.6)
+    glow(img, 176, 10, 40, 'ffd070', 0.9, 0, HZ)
+    for y in range(13, HZ):                             # the volcano
+        hw = 10 + (y - 13) * 1.35
+        for x in range(int(176 - hw), int(176 + hw) + 1):
+            u = (x - 176) / hw
+            img.set(x, y, '6c3028' if u < -0.35 else ('4c2020' if u < 0.35 else '341416'))
+            if abs(abs(u) - 1) < 1.3 / hw:
+                img.set(x, y, 'e06830')
+    for k in range(26):                                 # its eruption
+        a = math.pi * (0.12 + 0.76 * k / 25)
+        L = 9 + 7 * hn(k, 3, 5)
+        for rr in range(int(L)):
+            x, y = 176 + math.cos(a) * rr * 1.7, 13 - math.sin(a) * rr + rr * rr * 0.045
+            if y >= 0:
+                img.set(x, y, 'fff8c0' if rr < 5 else ('ffc048' if rr < 10 else 'ff7020'))
+    for s in (-0.55, -0.1, 0.42):                        # rivers of lava
+        x = 176 + s * 8
+        for y in range(13, HZ):
+            x += s * 1.25 + 0.9 * math.sin(y * 0.6 + s * 9) * 0.6
+            for dx in range(-1, 2 + (y > 32)):
+                img.set(x + dx, y, 'fff0a0' if dx == 0 else 'ff7820')
+    st = ('9c5848', '683830', '3c1c1c', '120607')
+    idol(img, 120, HZ + 1, st, 'ffb030', 'fffcd0', 'beast'); idol(img, 233, HZ + 1, st, 'ffb030', 'fffcd0', 'beast'); idol(img, 20, HZ + 1, st, 'ffb030', 'fffcd0', 'beast')
+    for _ in range(40):
+        img.set(rng.randrange(W), rng.randrange(HZ - 6), rng.choice(('ffa040', 'ffe080', 'ff6020')))
+    floor_lava(['64403a', '543430', '442828', '30191b'], 'ff6818', 'ffe880')(img, rng)
+    floor_reflect(img, 'ff8030', HZ, 13, 0.5)
+
+# totem of the sea: a sunken temple with the statue of a sea dragon
+@scene('totem_sea', 'underwater', 241,
+       plat(('d0f0e0', '9cd0c4', '6ca4a4'), ('40747c', '16303e'), 'f8fff4', '0c2430', thick=8,
+            rings=[('30d8d0', 0.36, 0.42), ('f8e890', 0.62, 0.66), ('30d8d0', 0.86, 0.91)], glow=('30c8d0', 0.4), bands=3))
+def s_totem_sea(img, rng):
+    rows(img, 0, HZ, ['c0fff8', '58c8e0', '2488c0', '145c98'])
+    for x0, w0 in ((20, 7), (62, 5), (112, 8), (150, 6), (184, 9), (226, 6)):   # light from above
+        for y in range(HZ):
+            for x in range(int(x0 + y * 0.45), int(x0 + y * 0.45 + w0 + y * 0.14)):
+                img.blend(x, y, 'f0fffc', 0.42 * (1 - y / HZ))
+    ridge(img, heights(242, 38, 12, 5, 4), '2478a4', '18608e', '104c78')
+    st = ('d8fcf0', '94d0cc', '5094a4', '1c4c64')
+    for x in range(134, 219):                            # the gable
+        for y in range(int(3 + abs(x - 176) * 0.17), 14):
+            img.set(x, y, 'e8fff8' if y < 4.5 + abs(x - 176) * 0.17 else ('94d0cc' if y < 11 else '5094a4'))
+    for x in (140, 153, 200, 213):
+        column(img, x, 15, HZ, st, 4)
+    for t in range(150):                                 # the dragon: an S-shaped neck, a head, a crest
+        u = t / 149
+        x = 176 + 9 * math.sin(u * 5.6 + 0.5) * (1 - u * 0.25)
+        y = 46 - u * 30
+        w = 5.4 - u * 2.0
+        for dx in range(-int(w), int(w) + 1):
+            img.set(x + dx, y, 'f8e8a0' if dx < -w * 0.3 else ('d0a850' if dx < w * 0.4 else '8c6830'))
+        if t % 12 == 0:
+            for k in range(4):
+                img.set(x + w + k, y - k // 2, '8c6830')
+    hx0 = 176 + 9 * math.sin(6.1) * 0.75
+    for dx in range(-11, 6):
+        for dy in range(-3, 4):
+            if abs(dy) <= 3 - max(0, (-dx - 3) // 3):
+                img.set(hx0 + dx, 16 + dy, 'f8e8a0' if dy < 0 else 'd0a850')
+    for k in range(7):
+        img.set(hx0 + 4 + k, 13 - k, 'f8e8a0'); img.set(hx0 + 5 + k, 13 - k, '8c6830'); img.set(hx0 + 4 + k, 17 + k // 2, 'd0a850')
+    img.set(hx0 - 2, 15, 'ff4060'); img.set(hx0 - 1, 15, 'ff4060')
+    coral = ('1c5870', '409898', '98e0c8', '0a2c44')
+    totem_pole(img, 120, HZ + 1, 3, coral, 'fff0a0', 7); totem_pole(img, 233, HZ + 1, 3, coral, 'fff0a0', 7); totem_pole(img, 20, HZ + 1, 3, coral, 'fff0a0', 7)
+    for k in range(9):                                   # chains of bubbles
+        x, y = rng.randrange(W), rng.randrange(20, HZ)
+        for j in range(4):
+            img.set(x + (j % 2), y - j * 4, 'f8ffff'); img.set(x + 1 + (j % 2), y - j * 4, 'a0f0f8')
+    floor_stone(['78ccc4', '64b8b8', '50a0a8', '3c8898'], '2c6880', 'a4e8d8')(img, rng)
+    scatter(img, rng, 10, blade(('80e898', '40b078', '1c7068')))
+    scatter(img, rng, 5, flower('ff88a0', 'ffe0e0'))
+    scatter(img, rng, 5, spark('f0fffc'))
+
+# totem of the storm: a peak above the clouds, rods of copper, lightning
+@scene('totem_storm', 'rock', 251,
+       plat(('b0b4c0', '848a9c', '5c6278'), ('444a60', '181c2c'), 'f0f4ff', '0a0c18', thick=8,
+            rings=[('ffe840', 0.36, 0.42), ('60c8ff', 0.62, 0.66), ('ffe840', 0.86, 0.91)], glow=('ffe030', 0.45), cracks=('ffd830', 'ffffd0', 3), bands=3))
+def s_totem_storm(img, rng):
+    rows(img, 0, HZ, ['10122c', '262c54', '485488', '8890b8'])
+    for i in range(9):                                   # thunder clouds, lit from the inside
+        cloud(img, rng, 10 + i * 30, 5 + (i * 5) % 7, 46, 11, '7078a4' if i % 3 else 'c8c8f0', '444c78', '262a4c')
+    glow(img, 176, 14, 44, 'fff8b0', 0.75, 0, HZ)
+    r2 = random.Random(77)
+    bolt(img, r2, 154, 4, 40, 'ffe040', 'ffffff'); bolt(img, r2, 199, 2, 38, 'ffe040', 'ffffff'); bolt(img, r2, 72, 4, 36, '8cd0ff', 'ffffff')
+    ridge(img, heights(252, 43, 18, 6, 5), '5c6488', '404868', '2c3250', rim='a8b0d8')
+    for x in (119, 235, 20):                             # rods with coils, sparks at the top
+        for y in range(10, HZ):
+            for dx in range(-3, 4):
+                img.set(x + dx, y, 'f0a860' if dx < -1 else ('b87038' if dx < 2 else '70401c'))
+            if y % 6 < 2:
+                for dx in range(-6, 7):
+                    img.set(x + dx, y, 'ffd090' if y % 6 == 0 and dx < 2 else '905024')
+        glow(img, x, 7, 15, 'fff060', 0.9, 0, HZ)
+        disc(img, x, 7, 4.6, 'fff078', 0, HZ, 'c89820')
+        img.set(x - 2, 5, 'ffffff'); img.set(x - 1, 5, 'ffffff')
+    wood = ('343c5c', '58648c', '98a4d0', '141828')
+    totem_pole(img, 137, HZ + 1, 2, wood, 'fff040'); totem_pole(img, 216, HZ + 1, 2, wood, 'fff040')
+    for x in range(W):                                   # a sea of clouds below the edge
+        h = 3 + 3 * abs(math.sin(x * 0.11)) + 2 * abs(math.sin(x * 0.27))
+        for y in range(int(HZ - h), HZ):
+            img.set(x, y, 'e8ecff' if y < HZ - h + 1.5 else 'a8b0d8')
+    floor_stone(['7c8298', '6c7288', '585e74', '444a60'], '2c3048', 'a0a8c0')(img, rng)
+    floor_reflect(img, 'ffe860', HZ, 9, 0.3)
+    scatter(img, rng, 8, spark('fff070'))
+
+# totem of the ice: a hall of ice under the northern lights
+@scene('totem_ice', 'cave', 261,
+       plat(('f0fcff', 'b8e0f0', '84b4d8'), ('5888b8', '1c3460'), 'ffffff', '10203c', thick=8,
+            rings=[('60d0ff', 0.36, 0.42), ('d0a0ff', 0.62, 0.66), ('60d0ff', 0.86, 0.91)], glow=('80e8ff', 0.4), bands=3))
+def s_totem_ice(img, rng):
+    rows(img, 0, HZ, ['0c1440', '183070', '3468a8', '88c8e8'])
+    stars(img, rng, 45, ('d0e8ff', '90b0e0', 'ffffff'))
+    for x in range(W):                                   # curtains of light
+        for k, (col, y0, a) in enumerate((('60ffb0', 11, 0.75), ('b080ff', 5, 0.6), ('60e0ff', 18, 0.45))):
+            y1 = y0 + 5 * math.sin(x / W * TAU * (2 + k) + k * 2)
+            L = 10 + 9 * hn(x // 3, k, 90)
+            for y in range(int(max(0, y1 - L)), int(y1) + 4):
+                img.blend(x, y, col, a * (1 - abs(y - y1) / (L + 1)))
+    ridge(img, heights(262, 37, 15, 5, 4), 'd8f0ff', '88b4dc', '5888bc', rim='ffffff')
+    ic = ('f0ffff', 'a8dcf4', '6098cc', '2c5488')
+    for x, y0 in ((138, 12), (214, 12), (52, 12)):       # an arch of ice
+        column(img, x, y0, HZ, ic, 4)
+    for x in range(134, 219):
+        y = 3 + ((x - 176) / 42.0) ** 2 * 9
+        for k in range(5):
+            img.set(x, y + k, 'ffffff' if k == 0 else ('a8dcf4' if k < 4 else '4c80b8'))
+        if x % 5 == 0:
+            for k in range(3 + x % 4):
+                img.set(x, y + 5 + k, 'd8f8ff')
+    st = ('e0f8ff', '98ccec', '5488c0', '1c3868')
+    idol(img, 118, HZ + 1, st, 'c070ff', 'ffffff'); idol(img, 235, HZ + 1, st, 'c070ff', 'ffffff'); idol(img, 20, HZ + 1, st, 'c070ff', 'ffffff')
+    for _ in range(40):
+        img.set(rng.randrange(W), rng.randrange(HZ), 'ffffff')
+    floor_ice(['c8e8f8', 'a8d4ec', '88bce0', '68a0d0'], '5890c4', 'ffffff')(img, rng)
+    floor_reflect(img, '80ffd0', HZ, 10, 0.35)
 
 # --- gym arenas
 CROWD = ('f0c8a0', 'e05050', '5080e0', 'f0d050', '60b060', 'f8f8f8', '303040')

@@ -5716,8 +5716,8 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
     }
 
     // Tourmaline: the aura of a totem
-    if (battleScript == NULL && Tourmaline_TotemIsImmune(battlerDef, TOTEM_IMMUNE_STATUS))
-        battleScript = BattleScript_TourmalineTotemProtected;
+    if (battleScript == NULL && Tourmaline_BossIsImmune(battlerDef, BOSS_IMMUNE_STATUS))
+        battleScript = BattleScript_TourmalineBossProtected;
 
     if (battleScript == NULL && TmAbility_BlocksStatus(abilityDef, effect))
     {
@@ -8906,7 +8906,7 @@ bool32 CanMegaEvolve(enum BattlerId battler)
     enum BattlerPosition position = GetBattlerPosition(battler);
 
     // Tourmaline: a raid boss Mega Evolves only when its phase says so; the raid type decides for the player
-    if (Tourmaline_RaidBlocksGimmick(battler, GIMMICK_MEGA) || Tourmaline_TotemBlocksGimmick(battler, GIMMICK_MEGA))
+    if (Tourmaline_BossBlocksGimmick(battler, GIMMICK_MEGA))
         return FALSE;
 
     // Check if Player has a Mega Ring.
@@ -8950,7 +8950,7 @@ bool32 CanUltraBurst(enum BattlerId battler)
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
     enum BattlerPosition position = GetBattlerPosition(battler);
 
-    if (Tourmaline_RaidBlocksGimmick(battler, GIMMICK_ULTRA_BURST) || Tourmaline_TotemBlocksGimmick(battler, GIMMICK_ULTRA_BURST)) // Tourmaline
+    if (Tourmaline_BossBlocksGimmick(battler, GIMMICK_ULTRA_BURST)) // Tourmaline
         return FALSE;
 
     // Check if Player has a Z-Ring
@@ -9996,8 +9996,7 @@ void RecalcBattlerStats(enum BattlerId battler, struct Pokemon *mon, bool32 isDy
         }
     }
     // Tourmaline: a raid boss keeps its raised HP through form changes
-    Tourmaline_RaidKeepHp(battler, mon, hp, oldMaxHp);
-    Tourmaline_TotemKeepHp(battler, mon, hp, oldMaxHp);
+    Tourmaline_BossKeepHp(battler, mon, hp, oldMaxHp);
     if (gBattleMons[battler].volatiles.speedSwapped && GetConfig(B_MEGA_EVO_SPEED_SWAP) >= GEN_CHAMPIONS)
         CopyMonLevelAndBaseStatsToBattleMon(battler, mon, FALSE);
     else
@@ -11366,9 +11365,7 @@ bool32 IsAllowedToUseBag(void)
     // Tourmaline: no items in trainer battles in HARD and EXTREME, or when the trainer says so
     if (IsTrainerBattle() && !Tourmaline_TrainerBattleAllowsBag())
         return FALSE;
-    if (Tourmaline_IsRaidActive() && !Tourmaline_RaidAllowsBag())
-        return FALSE;
-    if (Tourmaline_IsTotemActive() && !Tourmaline_TotemAllowsBag())
+    if (Tourmaline_IsBossActive() && !Tourmaline_BossAllowsBag())
         return FALSE;
 
     switch (VarGet(B_VAR_NO_BAG_USE))
@@ -11715,8 +11712,7 @@ void SetValuesOnFaint(enum BattlerId battler)
 bool32 IsVictoryCatch(void)
 {
     return HasAnyBattleFlags(BATTLE_TYPE_RAID)
-        || Tourmaline_RaidVictoryCatch()
-        || Tourmaline_TotemVictoryCatch()
+        || Tourmaline_BossVictoryCatch()
         || FlagGet(B_FLAG_VICTORY_CATCH_RANDOM)
         || FlagGet(B_FLAG_VICTORY_CATCH_GUARANTEED);
 }
@@ -11724,8 +11720,7 @@ bool32 IsVictoryCatch(void)
 bool32 IsVictoryCatchGuaranteed(void)
 {
     return HasAnyBattleFlags(BATTLE_TYPE_RAID)
-        || Tourmaline_RaidVictoryCatchGuaranteed()
-        || Tourmaline_TotemVictoryCatchGuaranteed()
+        || Tourmaline_BossVictoryCatchGuaranteed()
         || FlagGet(B_FLAG_VICTORY_CATCH_GUARANTEED);
 }
 

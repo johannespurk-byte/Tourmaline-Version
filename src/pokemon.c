@@ -5326,10 +5326,8 @@ static u16 Tourmaline_GetTrainerBattleMusic(u16 trainerId)
 
 u16 GetBattleBGM(void)
 {
-    if (Tourmaline_IsTotemActive())
-        return Tourmaline_GetTotemMusic();
-    if (Tourmaline_IsRaidActive())
-        return Tourmaline_GetRaidMusic();
+    if (Tourmaline_IsBossActive())
+        return Tourmaline_GetBossMusic();
     if (HasAnyBattleFlags(BATTLE_TYPE_LEGENDARY))
     {
         return Tourmaline_GetLegendMusic(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES), MUS_TM_VS_LEGENDARY);

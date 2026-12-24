@@ -690,12 +690,12 @@ static bool32 IsAbilityBlocked(struct BattleCalcValues *cv, struct StatChange *s
     if (st->certain)
         return FALSE;
 
-    if (Tourmaline_TotemIsImmune(cv->battlerDef, TOTEM_IMMUNE_STAT_DROPS)) // Tourmaline: the aura of a totem
+    if (Tourmaline_BossIsImmune(cv->battlerDef, BOSS_IMMUNE_STAT_DROPS)) // Tourmaline: the aura of a totem
     {
         if (!st->onlyChecking)
         {
             MarkStatsAsDone(st, NUM_BATTLE_STATS);
-            st->script = BattleScript_TourmalineTotemProtected;
+            st->script = BattleScript_TourmalineBossProtected;
         }
     }
     else if (CanAbilityPreventStatLoss(cv->abilities[cv->battlerDef]))

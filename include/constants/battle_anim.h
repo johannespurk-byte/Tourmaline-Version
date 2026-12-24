@@ -548,7 +548,12 @@
 #define TM_MON_SWAY          12
 #define TM_MON_STOMP         13
 // Tourmaline: end of the move effects
-#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_TMFX_LAST + 1)
+// Tourmaline: raids (fx/make_fx_sprites.py)
+#define ANIM_TAG_TM_RAID_HEX                (ANIM_TAG_TMFX_LAST + 1)
+#define ANIM_TAG_TM_RAID_ORB                (ANIM_TAG_TMFX_LAST + 2)
+#define ANIM_TAG_TM_RAID_GEM                (ANIM_TAG_TMFX_LAST + 3)
+#define ANIM_TAG_TM_RAID_STAR               (ANIM_TAG_TMFX_LAST + 4)
+#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_TM_RAID_STAR + 1)
 
 // battlers
 enum AnimBattler
@@ -735,7 +740,7 @@ enum AnimBattler
 #define B_ANIM_HELD_ITEM_BERRY          63
 #define B_ANIM_PROTECTED_ITSELF         64
 #define B_ANIM_TM_RAID_PHASE            65 // Tourmaline: a raid boss enters a new phase
-#define B_ANIM_TM_RAID_SHIELD           66 // Tourmaline: its barrier rises (arg 0) or breaks (arg 1)
+#define B_ANIM_TM_RAID_SHIELD           66 // Tourmaline: its barrier rises
 #define B_ANIM_TM_RAID_AURA             67 // Tourmaline: its aura hits the player's Pokémon
 #define B_ANIM_TM_THUNDERSTORM          68 // Tourmaline weathers
 #define B_ANIM_TM_AURORA                69
@@ -750,7 +755,17 @@ enum AnimBattler
 #define B_ANIM_TM_TOTEM_PULSE           78 // Tourmaline: its aura hits the player's Pokémon
 #define B_ANIM_TM_TOTEM_VICTORY         79 // Tourmaline: the totem is beaten
 #define B_ANIM_TM_TOTEM_SHATTER         80 // Tourmaline: its shield shatters
-#define NUM_B_ANIMS_GENERAL             81
+#define B_ANIM_TM_RAID_AWAKEN           81 // Tourmaline: the raid begins
+#define B_ANIM_TM_RAID_SHATTER          82 // Tourmaline: the barrier of a raid boss shatters
+#define B_ANIM_TM_RAID_PULSE            83 // Tourmaline: a wave of raid energy
+#define B_ANIM_TM_RAID_CHARGE           84 // Tourmaline: it gathers energy for its attack
+#define B_ANIM_TM_RAID_BLAST            85 // Tourmaline: the charged attack
+#define B_ANIM_TM_RAID_STUN             86 // Tourmaline: it is stunned
+#define B_ANIM_TM_RAID_CHEER            87 // Tourmaline: the spectators cheer (on the player's Pokemon)
+#define B_ANIM_TM_RAID_VICTORY          88 // Tourmaline: the raid boss is beaten
+#define B_ANIM_TM_TOTEM_WAVE            89 // Tourmaline: the aura of the totem pulses
+#define B_ANIM_TM_TOTEM_CRACK           90 // Tourmaline: a crack in its aura
+#define NUM_B_ANIMS_GENERAL             91
 
 // Tourmaline: particle streams for AnimTask_TmEmit (src/battle_anim_tourmaline.c)
 #define TM_EMIT_ASH                     0
@@ -764,6 +779,13 @@ enum AnimBattler
 #define TM_EMIT_RUNE_BURST              8
 #define TM_EMIT_SHARDS                  9
 #define TM_EMIT_RUBBLE                  10
+#define TM_EMIT_GEM_GATHER              11
+#define TM_EMIT_GEM_BURST               12
+#define TM_EMIT_GEM_RISE                13
+#define TM_EMIT_GEM_SHARDS              14
+#define TM_EMIT_STARS                   15
+#define TM_EMIT_CONFETTI                16
+#define TM_EMIT_STAR_BURST              17
 
 
 // special animations table (sBattleAnims_Special)

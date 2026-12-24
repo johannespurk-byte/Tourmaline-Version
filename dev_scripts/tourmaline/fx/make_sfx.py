@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tourmaline: synthesised sound effects for the Phoenix Ash rebirth and the totem battles.
+"""Tourmaline: synthesised sound effects for the Phoenix Ash rebirth, raids and totem battles.
 
 Writes sound/direct_sound_samples/tm_fx_*.wav, sound/songs/midi/se_tm_*.mid, the voice group
 tourmaline_fx and the entries in midi.cfg. Every sound is one long sample, triggered by one note.
@@ -9,7 +9,8 @@ import math, os, random, re, struct, sys, wave
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'eternia_mons'))
 from make_cries import throat, chime, brass, noise, RATE, TAU
 
-NAMES = ['phoenix', 'totem_drum', 'totem_awaken', 'totem_call', 'totem_shield', 'totem_shatter', 'totem_rage', 'totem_stage']
+NAMES = ['phoenix', 'totem_drum', 'totem_awaken', 'totem_call', 'totem_shield', 'totem_shatter', 'totem_rage', 'totem_stage',
+         'raid_awaken', 'raid_shield', 'raid_break', 'raid_charge', 'raid_blast', 'raid_cheer']
 
 
 def B(sec):
@@ -177,6 +178,83 @@ def stage():
     return finish('totem_stage', b, 1.6, .5)
 
 
+def raid_awaken():
+    # crystals ring one after the other, the air hums, then the den bursts open
+    b = B(3.4)
+    swell(b, 0, 1.75, .02, .4, 1.4, power=1.6)
+    for i in range(16):
+        chime(b, 1.65 * (i / 16) ** .8, .5, 196 * 2 ** (i * 2 / 12), .1 + .014 * i, ((1, 1), (2.76, .4), (5.4, .15)))
+    for det in (1, 1.008, .5):
+        throat(b, .1, 1.65, [(0, 98 * det), (1, 294 * det)], [(0, 350), (1, 900)], [(0, 900), (1, 2100)], vol=.4, growl=.3, att=.6, rel=.05)
+    boom(b, 1.78, 44, 2.1, 1.4, 5, 1.0)
+    noise(b, 1.78, 1.2, .8, .3, att=.003, rel=1.1)
+    for hz, v in ((98, .7), (146.8, .6), (233.1, .5), (293.7, .4)):
+        choir(b, 1.8, 1.5, hz, v, (680, 1200), att=.03, rel=1.0)
+    echo(b, .16, .28)
+    return finish('raid_awaken', b, 1.5, .5)
+
+
+def raid_shield():
+    b = B(1.6)
+    for i, hz in enumerate((523, 659, 784)):
+        chime(b, .13 * i, .7, hz, .45, ((1, 1), (2.76, .5), (5.4, .2)))
+        noise(b, .13 * i, .08, .9, .35, att=.002, rel=.07)
+    boom(b, .58, 84, 1.1, .6, 2, .4)
+    for hz in (261.6, 392, 523, 1046):
+        chime(b, .58, 1.0, hz, .35, ((1, 1), (2.01, .5), (3.01, .25)))
+    echo(b, .08, .35)
+    return finish('raid_shield', b, 1.3, .35)
+
+
+def raid_break():
+    # it cracks twice and bursts
+    b = B(1.9)
+    for t, v in ((0, .6), (.12, .8)):
+        noise(b, t, .07, 1.0, .3, att=.001, rel=.06, crackle=.1); boom(b, t, 160, v, .12, 2, .7)
+    boom(b, .26, 56, 1.8, .7, 5, 1.0); noise(b, .26, .7, .95, .2, att=.002, rel=.65, crackle=.06)
+    rnd = random.Random(21)
+    for i in range(30):
+        chime(b, .27 + 1.2 * (i / 30) ** 1.5, rnd.uniform(.15, .45), rnd.uniform(1200, 4600), .32 * (1 - i / 34), ((1, 1), (2.76, .5), (4.1, .2)))
+    echo(b, .1, .27)
+    return finish('raid_break', b, 1.5, .35)
+
+
+def raid_charge():
+    # it hums higher and higher, with a pulse that gets faster
+    b = B(2.6)
+    for det, v in ((1, .8), (1.01, .6), (2.005, .4), (.5, .7)):
+        throat(b, 0, 2.3, [(0, 82 * det), (.6, 196 * det), (1, 392 * det)], [(0, 320), (1, 1100)], [(0, 800), (1, 2600)], vol=v * .5, growl=.25, vib=(9, .02), att=.5, rel=.1)
+    t, gap = 0.0, .34
+    while t < 2.25:
+        boom(b, t, 58 + 26 * t, .5 + .2 * t, .22, 2, .3); chime(b, t, .25, 440 * 2 ** (t / 1.4), .14); t += gap; gap = max(.07, gap * .86)
+    swell(b, .2, 2.1, .05, .7, .9, power=2)
+    return finish('raid_charge', b, 1.4, .25)
+
+
+def raid_blast():
+    b = B(2.5)
+    swell(b, 0, .42, .1, .9, 1.0, power=1.2)
+    throat(b, .4, .45, [(0, 900), (1, 160)], [(0, 1800), (1, 500)], [(0, 3000), (1, 1300)], vol=1.0, growl=.4, breath=.4, att=.01, rel=.1)
+    boom(b, .8, 40, 2.4, 1.6, 6, 1.2, 5); boom(b, .93, 52, 1.2, .8, 4, .9, 6); boom(b, 1.1, 36, 1.2, 1.1, 4, .7, 7)
+    noise(b, .8, 1.5, .9, .12, att=.002, rel=1.4, crackle=.02, seed=12)
+    echo(b, .15, .25)
+    return finish('raid_blast', b, 2.0, .45)
+
+
+def raid_cheer():
+    # many voices and hands, a bright triad on top
+    b = B(2.2)
+    rnd = random.Random(33)
+    for i in range(20):
+        hz = rnd.uniform(170, 420); t = rnd.uniform(0, .35)
+        throat(b, t, rnd.uniform(1.0, 1.6), [(0, hz), (.3, hz * 1.25), (1, hz * .95)], [(0, 600), (1, 780)], [(0, 1100), (1, 1300)], vol=.17, breath=.35, vib=(rnd.uniform(4, 8), .03), att=.15, rel=.6, seed=i)
+    for i in range(70):
+        noise(b, rnd.uniform(.05, 1.8), .035, .8, .5, att=.001, rel=.03, seed=i)
+    for i, hz in enumerate((523, 659, 784, 1046)):
+        chime(b, .1 * i, .9, hz, .3)
+    return finish('raid_cheer', b, 1.2, .5)
+
+
 def vlq(n):
     o = [n & 127]
     while n > 127:
@@ -193,7 +271,8 @@ def midi(name, sec):
 
 
 if __name__ == '__main__':
-    for n, f in zip(NAMES, (phoenix, drum, awaken, call, shield, shatter, rage, stage)):
+    for n, f in zip(NAMES, (phoenix, drum, awaken, call, shield, shatter, rage, stage,
+                              raid_awaken, raid_shield, raid_break, raid_charge, raid_blast, raid_cheer)):
         s = f(); midi(n, s); print('%-14s %.2f s' % (n, s))
     c = re.sub(r'^se_tm_.*\n', '', open('sound/songs/midi/midi.cfg').read(), flags=re.M).rstrip('\n') + '\n'
     c += ''.join('%-30s -E -R0 -G_tourmaline_fx -P5\n' % ('se_tm_%s.mid:' % n) for n in NAMES)

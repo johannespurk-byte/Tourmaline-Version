@@ -1083,7 +1083,7 @@ static void Cmd_healthbarupdate(void)
         return;
 
     if (gBattleStruct->passiveHpUpdate[battler] > 0) // Tourmaline: raid boss phases
-        gBattleStruct->passiveHpUpdate[battler] = Tourmaline_TotemAdjustDamage(battler, Tourmaline_RaidAdjustDamage(battler, gBattleStruct->passiveHpUpdate[battler]), FALSE);
+        gBattleStruct->passiveHpUpdate[battler] = Tourmaline_BossAdjustDamage(battler, gBattleStruct->passiveHpUpdate[battler], FALSE);
     if (gBattleStruct->passiveHpUpdate[battler] > 0) // Tourmaline: Phoenix Ash
         gBattleStruct->passiveHpUpdate[battler] = Tourmaline_PhoenixAdjustDamage(battler, gBattleStruct->passiveHpUpdate[battler]);
     BtlController_EmitHealthBarUpdate(battler, B_COMM_TO_CONTROLLER, min(gBattleStruct->passiveHpUpdate[battler], 10000));
@@ -1108,7 +1108,7 @@ static void Cmd_datahpupdate(void)
     }
     else
     {
-        gBattleStruct->passiveHpUpdate[battler] = Tourmaline_TotemAdjustDamage(battler, Tourmaline_RaidAdjustDamage(battler, gBattleStruct->passiveHpUpdate[battler]), FALSE);
+        gBattleStruct->passiveHpUpdate[battler] = Tourmaline_BossAdjustDamage(battler, gBattleStruct->passiveHpUpdate[battler], FALSE);
         gBattleStruct->passiveHpUpdate[battler] = Tourmaline_PhoenixAdjustDamage(battler, gBattleStruct->passiveHpUpdate[battler]);
         if (gBattleMons[battler].hp > gBattleStruct->passiveHpUpdate[battler])
             gBattleMons[battler].hp -= gBattleStruct->passiveHpUpdate[battler];
@@ -1872,7 +1872,11 @@ static void Cmd_getexp(void)
                     PREPARE_STRING_BUFFER(gBattleTextBuff2, stringId);
                     PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff3, 6, gBattleStruct->battlerExpReward);
 
-                    if (wasSentOut || holdEffect == HOLD_EFFECT_EXP_SHARE)
+                    if (B_EXP_CAP_TYPE == EXP_CAP_HARD && gBattleStruct->battlerExpReward == 0)
+                    {
+                        // Tourmaline: at the level cap there is no "gained 0 EXP" message
+                    }
+                    else if (wasSentOut || holdEffect == HOLD_EFFECT_EXP_SHARE)
                     {
                         PrepareStringBattle(STRINGID_PKMNGAINEDEXP, 0);
                     }
@@ -6570,9 +6574,9 @@ static bool32 DoFaintedEffectsBlock(void)
             gBattleStruct->eventState.faintedEffects++;
             break;
         case FAINTED_EFFECTS_BLOCK_VICTORY_CATCH:
-            if (Tourmaline_TotemVictoryPending(gBattlerFainted)) // Tourmaline: runs again after the script
+            if (Tourmaline_BossVictoryPending(gBattlerFainted)) // Tourmaline: runs again after the script
             {
-                BattleScriptCall(BattleScript_TourmalineTotemVictory);
+                BattleScriptCall(BattleScript_TourmalineBossVictory);
                 return TRUE;
             }
             if (IsVictoryCatch()
@@ -6580,8 +6584,7 @@ static bool32 DoFaintedEffectsBlock(void)
              && !IsOnPlayerSide(gBattlerFainted))
             {
                 u8 hp = 1;
-                Tourmaline_RaidPrepareCatch(gBattlerFainted);
-                Tourmaline_TotemPrepareCatch(gBattlerFainted);
+                Tourmaline_BossPrepareCatch(gBattlerFainted);
                 SetMonData(GetBattlerMon(gBattlerFainted), MON_DATA_HP, &hp);
                 BattleScriptCall(BattleScript_WildBattleVictory);
                 gBattleStruct->eventState.faintedEffects++;
@@ -9333,155 +9336,9 @@ void BS_TryDoMoveEffectsBeforeMoves(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
-// Tourmaline: the steps of BattleScript_TourmalineRaidPhase
-#define TM_RAID_STEP(name, func)                                                \
-void name(void)                                                                 \
-{                                                                               \
-    NATIVE_ARGS(const u8 *skipInstr);                                           \
-    gBattleScripting.battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);  \
-    if (func())                                                                 \
-        gBattlescriptCurrInstr = cmd->nextInstr;                                \
-    else                                                                        \
-        gBattlescriptCurrInstr = cmd->skipInstr;                                \
-}
-TM_RAID_STEP(BS_TourmalineRaidSpecies, Tourmaline_RaidSpecies)
-TM_RAID_STEP(BS_TourmalineRaidDynamax, Tourmaline_RaidDynamax)
-TM_RAID_STEP(BS_TourmalineRaidTera, Tourmaline_RaidTera)
-TM_RAID_STEP(BS_TourmalineRaidHeldItem, Tourmaline_RaidHeldItem)
-#undef TM_RAID_STEP
-
 void BS_TourmalinePhoenixBegin(void)
 {
     NATIVE_ARGS();
     gBattleScripting.battler = Tourmaline_PhoenixBegin();
-    gBattlescriptCurrInstr = cmd->nextInstr;
-}
-
-void BS_TourmalineRaidBegin(void)
-{
-    NATIVE_ARGS();
-    Tourmaline_RaidBegin();
-    gBattlescriptCurrInstr = cmd->nextInstr;
-}
-
-void BS_TourmalineRaidHeal(void)
-{
-    NATIVE_ARGS(const u8 *skipInstr);
-    gBattleScripting.battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
-    if (Tourmaline_RaidHeal())
-        gBattlescriptCurrInstr = cmd->nextInstr;
-    else
-        gBattlescriptCurrInstr = cmd->skipInstr;
-}
-
-void BS_TourmalineRaidTryMega(void)
-{
-    NATIVE_ARGS(const u8 *skipInstr);
-    gBattleScripting.battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
-    if (Tourmaline_RaidTryMega())
-        gBattlescriptCurrInstr = cmd->nextInstr;
-    else
-        gBattlescriptCurrInstr = cmd->skipInstr;
-}
-
-void BS_TourmalineRaidMegaDone(void)
-{
-    NATIVE_ARGS();
-    Tourmaline_RaidMegaDone();
-    gBattlescriptCurrInstr = cmd->nextInstr;
-}
-
-void BS_TourmalineRaidBoosts(void)
-{
-    NATIVE_ARGS(const u8 *skipInstr);
-    gBattleScripting.battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
-    if (Tourmaline_RaidBoosts())
-        gBattlescriptCurrInstr = cmd->nextInstr;
-    else
-        gBattlescriptCurrInstr = cmd->skipInstr;
-}
-
-void BS_TourmalineRaidMoves(void)
-{
-    NATIVE_ARGS(const u8 *skipInstr);
-    gBattleScripting.battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
-    if (Tourmaline_RaidMoves())
-        gBattlescriptCurrInstr = cmd->nextInstr;
-    else
-        gBattlescriptCurrInstr = cmd->skipInstr;
-}
-
-void BS_TourmalineRaidAbility(void)
-{
-    NATIVE_ARGS(const u8 *skipInstr);
-    gBattleScripting.battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
-    if (Tourmaline_RaidAbility())
-        gBattlescriptCurrInstr = cmd->nextInstr;
-    else
-        gBattlescriptCurrInstr = cmd->skipInstr;
-}
-
-void BS_TourmalineRaidShield(void)
-{
-    NATIVE_ARGS(const u8 *skipInstr);
-    gBattleScripting.battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
-    if (Tourmaline_RaidShield())
-        gBattlescriptCurrInstr = cmd->nextInstr;
-    else
-        gBattlescriptCurrInstr = cmd->skipInstr;
-}
-
-void BS_TourmalineRaidWeather(void)
-{
-    NATIVE_ARGS(const u8 *skipInstr);
-    gBattleScripting.battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
-    if (Tourmaline_RaidWeather())
-        gBattlescriptCurrInstr = cmd->nextInstr;
-    else
-        gBattlescriptCurrInstr = cmd->skipInstr;
-}
-
-void BS_TourmalineRaidTerrain(void)
-{
-    NATIVE_ARGS(const u8 *skipInstr);
-    gBattleScripting.battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
-    if (Tourmaline_RaidTerrain())
-        gBattlescriptCurrInstr = cmd->nextInstr;
-    else
-        gBattlescriptCurrInstr = cmd->skipInstr;
-}
-
-void BS_TourmalineRaidRoom(void)
-{
-    NATIVE_ARGS(const u8 *skipInstr);
-    gBattleScripting.battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
-    if (Tourmaline_RaidRoom())
-        gBattlescriptCurrInstr = cmd->nextInstr;
-    else
-        gBattlescriptCurrInstr = cmd->skipInstr;
-}
-
-void BS_TourmalineRaidPlayerStatus(void)
-{
-    NATIVE_ARGS(const u8 *skipInstr);
-    if (Tourmaline_RaidPlayerStatus())
-        gBattlescriptCurrInstr = cmd->nextInstr;
-    else
-        gBattlescriptCurrInstr = cmd->skipInstr;
-}
-
-void BS_TourmalineRaidPlayerStats(void)
-{
-    NATIVE_ARGS(const u8 *skipInstr);
-    if (Tourmaline_RaidPlayerStats())
-        gBattlescriptCurrInstr = cmd->nextInstr;
-    else
-        gBattlescriptCurrInstr = cmd->skipInstr;
-}
-
-void BS_TourmalineRaidEnd(void)
-{
-    NATIVE_ARGS();
-    Tourmaline_RaidEnd();
     gBattlescriptCurrInstr = cmd->nextInstr;
 }

@@ -1033,12 +1033,10 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 	.string "Let's go to my LAB.$"
 
 
-@ Tourmaline: the raid guide offers the Mega Audino training raid
+@ Tourmaline: the raid board, a list of all raids
 LittlerootTown_EventScript_RaidGuide::
-	setvar VAR_0x8004, RAID_TRAINING_AUDINO
-	goto Common_EventScript_RaidGuide
+	goto Common_EventScript_RaidBoard
 
-@ Tourmaline: the totem guide offers the trial of Totem Gengar
+@ Tourmaline: the trials of all totems
 LittlerootTown_EventScript_TotemGuide::
-	setvar VAR_0x8004, TOTEM_GENGAR
-	goto Common_EventScript_TotemGuide
+	goto Common_EventScript_TotemBoard

@@ -1442,6 +1442,10 @@ const struct BattleAnimation gBattleAnimTable[ANIM_TAG_COUNT] =
     BATTLE_ANIMATION(ANIM_TAG_TM_TOTEM_RING, gBattleAnimSpriteGfx_TmTotemRing, 0x0800, gBattleAnimSpritePal_TmTotemRing),
     BATTLE_ANIMATION(ANIM_TAG_TM_TOTEM_PILLAR, gBattleAnimSpriteGfx_TmTotemPillar, 0x0800, gBattleAnimSpritePal_TmTotemPillar),
     BATTLE_ANIMATION(ANIM_TAG_TM_TOTEM_SHARD, gBattleAnimSpriteGfx_TmTotemShard, 0x0200, gBattleAnimSpritePal_TmTotemShard),
+    BATTLE_ANIMATION(ANIM_TAG_TM_RAID_HEX, gBattleAnimSpriteGfx_TmRaidHex, 0x0800, gBattleAnimSpritePal_TmRaidHex),
+    BATTLE_ANIMATION(ANIM_TAG_TM_RAID_ORB, gBattleAnimSpriteGfx_TmRaidOrb, 0x0800, gBattleAnimSpritePal_TmRaidOrb),
+    BATTLE_ANIMATION(ANIM_TAG_TM_RAID_GEM, gBattleAnimSpriteGfx_TmRaidGem, 0x0200, gBattleAnimSpritePal_TmRaidGem),
+    BATTLE_ANIMATION(ANIM_TAG_TM_RAID_STAR, gBattleAnimSpriteGfx_TmRaidStar, 0x0200, gBattleAnimSpritePal_TmRaidStar),
     // Tourmaline: move effects (moves_fx/make_moves_fx.py)
     BATTLE_ANIMATION(ANIM_TAG_TMFX_LANCE, gBattleAnimSpriteGfx_TmFxLance, 0x0800, gBattleAnimSpritePal_TmFxWhite),
     BATTLE_ANIMATION(ANIM_TAG_TMFX_DRILL, gBattleAnimSpriteGfx_TmFxDrill, 0x0800, gBattleAnimSpritePal_TmFxWhite),

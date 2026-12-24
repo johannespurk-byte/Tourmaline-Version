@@ -488,8 +488,7 @@ void CB2_InitBattle(void)
 {
     if (IsTrainerBattle()) // Tourmaline: nothing of a raid or a totem battle may be left in a trainer battle
     {
-        Tourmaline_OnTotemBattleEnd();
-        Tourmaline_OnRaidBattleEnd();
+        Tourmaline_OnBossBattleEnd();
     }
     if (!(gBattleTypeFlags & BATTLE_TYPE_RECORDED))
         MoveSaveBlocks_ResetHeap();
@@ -621,7 +620,7 @@ static void CB2_InitBattleInternal(void)
     if (!IsTrainerBattle())
     {
         if (!HasAnyBattleFlags(BATTLE_TYPE_LEGENDARY | BATTLE_TYPE_PYRAMID | BATTLE_TYPE_PIKE)
-         && !Tourmaline_IsRaidActive() && !Tourmaline_IsTotemActive()) // Tourmaline: raid bosses and totems keep their item
+         && !Tourmaline_IsBossActive()) // Tourmaline: raid bosses and totems keep their item
             SetWildMonHeldItem();
         TryFormChange(&gParties[B_TRAINER_OPPONENT_A][0], FORM_CHANGE_BEGIN_WILD_ENCOUNTER, B_TRAINER_OPPONENT_A);
         if (IsDoubleBattle())
@@ -3518,7 +3517,7 @@ static void TryDoEventsBeforeFirstTurn(void)
                 if (!IsBattlerAlive(battler) || gBattleMons[battler].species == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
                     gAbsentBattlerFlags |= 1u << battler;
             }
-            Tourmaline_TotemOnBattleStart(); // Tourmaline: the player fights alone in a totem battle
+            Tourmaline_BossOnBattleStart(); // Tourmaline: the player fights alone in a totem battle
             Tourmaline_PhoenixReset();       // Tourmaline: Phoenix Ash works once per battle
             Tourmaline_MegaAbilitiesReset(); // Tourmaline: Phantom Mirage, Charged Web
         }
@@ -3561,16 +3560,10 @@ static void TryDoEventsBeforeFirstTurn(void)
         gBattleStruct->eventState.beforeFirstTurn++;
         break;
     case FIRST_TURN_EVENTS_TOTEM_BOOST:
-        // Tourmaline: a totem awakens
-        if (Tourmaline_TotemOpeningPending())
+        // Tourmaline: a raid boss or a totem awakens
+        if (Tourmaline_BossOpeningPending())
         {
-            BattleScriptPushCursorAndCallback(BattleScript_TourmalineTotemOpening);
-            return;
-        }
-        // Tourmaline: the opening of a raid
-        if (Tourmaline_RaidOpeningPending())
-        {
-            BattleScriptPushCursorAndCallback(BattleScript_TourmalineRaidOpening);
+            BattleScriptPushCursorAndCallback(BattleScript_TourmalineBossOpening);
             return;
         }
         for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
@@ -3701,6 +3694,7 @@ bool32 EndTurnEvents(void) // Called from Battle Script
 {
     gBattleStruct->speedTieBreaks = RandomUniform(RNG_SPEED_TIE, 0, Factorial(MAX_BATTLERS_COUNT) - 1);
 
+    Tourmaline_BossBeforeEndTurn();
     TurnValuesCleanUp(TRUE);
 
     if (DoEndTurnEffects())
@@ -3766,7 +3760,7 @@ u8 IsRunningFromBattleImpossible(enum BattlerId battler)
     enum HoldEffect holdEffect;
     u32 i;
 
-    if (FlagGet(WE_FLAG_NO_RUNNING) || Tourmaline_IsRaidActive() || (Tourmaline_IsTotemActive() && !Tourmaline_TotemAllowsRun()))
+    if (FlagGet(WE_FLAG_NO_RUNNING) || (Tourmaline_IsBossActive() && !Tourmaline_BossAllowsRun()))
     {
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CANT_ESCAPE;
         return BATTLE_RUN_FORBIDDEN;
@@ -5921,7 +5915,7 @@ void ScriptSetTotemBoost(struct ScriptContext *ctx)
 
 bool32 IsWildMonSmart(void)
 {
-    if (Tourmaline_IsRaidActive() || Tourmaline_TotemIsSmart())
+    if (Tourmaline_BossIsSmart())
         return TRUE;
 #if WE_SMART_WILD_AI_FLAG != 0
     return (FlagGet(WE_SMART_WILD_AI_FLAG));

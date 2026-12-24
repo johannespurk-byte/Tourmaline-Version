@@ -283,6 +283,16 @@ static const u8* const sBattleAnims_General[NUM_B_ANIMS_GENERAL] =
     [B_ANIM_TM_TOTEM_SHATTER]       = gBattleAnimGeneral_TmTotemShatter,
     [B_ANIM_TM_TOTEM_PULSE]         = gBattleAnimGeneral_TmTotemPulse,
     [B_ANIM_TM_TOTEM_VICTORY]       = gBattleAnimGeneral_TmTotemVictory,
+    [B_ANIM_TM_RAID_AWAKEN]         = gBattleAnimGeneral_TmRaidAwaken,
+    [B_ANIM_TM_RAID_SHATTER]        = gBattleAnimGeneral_TmRaidShatter,
+    [B_ANIM_TM_RAID_PULSE]          = gBattleAnimGeneral_TmRaidPulse,
+    [B_ANIM_TM_RAID_CHARGE]         = gBattleAnimGeneral_TmRaidCharge,
+    [B_ANIM_TM_RAID_BLAST]          = gBattleAnimGeneral_TmRaidBlast,
+    [B_ANIM_TM_RAID_STUN]           = gBattleAnimGeneral_TmRaidStun,
+    [B_ANIM_TM_RAID_CHEER]          = gBattleAnimGeneral_TmRaidCheer,
+    [B_ANIM_TM_RAID_VICTORY]        = gBattleAnimGeneral_TmRaidVictory,
+    [B_ANIM_TM_TOTEM_WAVE]          = gBattleAnimGeneral_TmTotemWave,
+    [B_ANIM_TM_TOTEM_CRACK]         = gBattleAnimGeneral_TmTotemCrack,
 };
 
 static const u8* const sBattleAnims_Special[NUM_B_ANIMS_SPECIAL] =
@@ -412,6 +422,10 @@ void LaunchBattleAnimation(u32 animType, u32 animId)
         case B_ANIM_TM_PHOENIX_ASH:
         case B_ANIM_TM_TOTEM_AWAKEN:
         case B_ANIM_TM_TOTEM_STAGE:
+        case B_ANIM_TM_RAID_AWAKEN:
+        case B_ANIM_TM_RAID_PHASE:
+        case B_ANIM_TM_RAID_CHARGE:
+        case B_ANIM_TM_RAID_BLAST:
             sAnimHideHpBoxes = TRUE;
             break;
         default:

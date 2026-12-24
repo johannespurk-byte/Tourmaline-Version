@@ -118,7 +118,7 @@ bool32 CanUseZMove(enum BattlerId battler)
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
     enum BattlerPosition position = GetBattlerPosition(battler);
 
-    if (Tourmaline_RaidBlocksGimmick(battler, GIMMICK_Z_MOVE) || Tourmaline_TotemBlocksGimmick(battler, GIMMICK_Z_MOVE)) // Tourmaline
+    if (Tourmaline_BossBlocksGimmick(battler, GIMMICK_Z_MOVE)) // Tourmaline
         return FALSE;
 
     // Check if Player has Z-Power Ring.

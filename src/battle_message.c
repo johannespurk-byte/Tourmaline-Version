@@ -760,9 +760,8 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_TERRAINBECOMESPSYCHIC]                = COMPOUND_STRING("The battlefield got weird!"),
     [STRINGID_TARGETELECTRIFIED]                    = COMPOUND_STRING("{B_EFF_NAME_WITH_PREFIX}'s moves have been electrified!"),
     [STRINGID_MEGAEVOREACTING]                      = COMPOUND_STRING("{B_LAST_ITEM} is reacting to the Mega Ring!"), // Tourmaline: short, fits the box //actually displays the type of mega ring in inventory, but we didnt implement them :(
-    [STRINGID_TOURMALINE_RAID]                      = COMPOUND_STRING(""),
+    [STRINGID_TOURMALINE_BOSS]                      = COMPOUND_STRING(""),
     [STRINGID_TOURMALINE_BANNED_MOVE]               = COMPOUND_STRING(""),
-    [STRINGID_TOURMALINE_TOTEM]                     = COMPOUND_STRING(""),
     [STRINGID_TOURMALINE_PHOENIX]                   = COMPOUND_STRING(""),
     [STRINGID_TOURMALINE_CHARGED_WEB]               = COMPOUND_STRING(""),
     [STRINGID_MEGAEVOEVOLVED]                       = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} became Mega {B_BUFF1}!"), // Tourmaline: short, fits the box
@@ -2680,13 +2679,9 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
     switch (stringID)
     {
     case STRINGID_INTROMSG: // first battle msg
-        if (Tourmaline_IsTotemActive())
+        if (Tourmaline_IsBossActive())
         {
-            stringPtr = Tourmaline_GetTotemIntroMessage();
-        }
-        else if (Tourmaline_IsRaidActive())
-        {
-            stringPtr = Tourmaline_GetRaidIntroMessage();
+            stringPtr = Tourmaline_GetBossIntroMessage();
         }
         else if (IsTrainerBattle())
         {
@@ -3038,11 +3033,8 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
     case STRINGID_TRAINERSLIDE:
         stringPtr = gBattleStruct->trainerSlideMsg;
         break;
-    case STRINGID_TOURMALINE_RAID:
-        stringPtr = Tourmaline_GetRaidBattleMessage();
-        break;
-    case STRINGID_TOURMALINE_TOTEM:
-        stringPtr = Tourmaline_GetTotemBattleMessage();
+    case STRINGID_TOURMALINE_BOSS:
+        stringPtr = Tourmaline_GetBossBattleMessage();
         break;
     case STRINGID_TOURMALINE_PHOENIX:
         stringPtr = Tourmaline_GetPhoenixBattleMessage();

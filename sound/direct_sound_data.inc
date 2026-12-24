@@ -1,4 +1,40 @@
 	.align 2
+DirectSoundWaveData_tm_fx_raid_awaken::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_fx_raid_awaken.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_fx_raid_shield::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_fx_raid_shield.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_fx_raid_break::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_fx_raid_break.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_fx_raid_charge::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_fx_raid_charge.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_fx_raid_blast::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_fx_raid_blast.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_fx_raid_cheer::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_fx_raid_cheer.bin"
+	.endif
+
+	.align 2
 DirectSoundWaveData_tm_fx_phoenix::
 	.if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/tm_fx_phoenix.bin"

@@ -35083,84 +35083,6 @@ gBattleAnimGeneral_DynamaxGrowth:: @ PORTED FROM CFRU
 	waitforvisualfinish
 	end
 
-@ Tourmaline: the raid boss gathers its power for a new phase: the screen goes dark,
-@ the ground shakes, a pink aura and sparks build up, a flash, then pillars of light.
-gBattleAnimGeneral_TourmalineRaidPhase::
-	monbg ANIM_ATTACKER
-	setalpha 12, 8
-	fadetobg BG_DARK
-	waitbgfadein
-	createvisualtask SoundTask_PlayDynamaxCry, 0
-	createvisualtask AnimTask_HorizontalShake, 5, ANIM_OPPONENT_LEFT, 4, 50
-	createvisualtask AnimTask_ElectricChargingParticles, 2, ANIM_ATTACKER, 60, 2, 12
-	blend_color_cycle selector=F_PAL_ATTACKER, delay=0, num_blends=6, initial_blend_y=0, target_blend_y=12, color=RGB(31, 6, 20)
-	call RainbowEndureEffect
-	call RainbowEndureEffect
-	call RainbowEndureEffect
-	call RainbowEndureEffect
-	delay 10
-	loopsewithpan SE_M_CHARGE, SOUND_PAN_ATTACKER, 14, 4
-	delay 30
-	playsewithpan SE_ORB, SOUND_PAN_ATTACKER
-	createvisualtask AnimTask_BlendBattleAnimPalExclude, 5, 5, 2, 0, 16, RGB_WHITEALPHA
-	waitforvisualfinish
-	createvisualtask AnimTask_BlendBattleAnimPalExclude, 5, 5, 2, 16, 0, RGB_WHITEALPHA
-	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 4, 0, 14, 1
-	playsewithpan SE_M_DRAGON_RAGE, SOUND_PAN_ATTACKER
-	call LightGeyser
-	call LightGeyser
-	call LightGeyser
-	waitforvisualfinish
-	call UnsetBackground
-	clearmonbg ANIM_ATTACKER
-	blendoff
-	end
-
-@ arg 0 = 0: a barrier rises around the boss; 1: the barrier breaks into shards
-gBattleAnimGeneral_TourmalineRaidShield::
-	jumpargeq 0, 1, TourmalineRaidShield_Break
-	monbg ANIM_ATTACKER
-	splitbgprio ANIM_ATTACKER
-	setalpha 12, 8
-	waitplaysewithpan SE_M_REFLECT, SOUND_PAN_ATTACKER, 16
-	createsprite gProtectSpriteTemplate, ANIM_ATTACKER, 2, 24, 0, 90
-	blend_color_cycle selector=F_PAL_ATTACKER, delay=0, num_blends=3, initial_blend_y=0, target_blend_y=10, color=RGB(12, 28, 31)
-	waitforvisualfinish
-	clearmonbg ANIM_ATTACKER
-	blendoff
-	end
-TourmalineRaidShield_Break:
-	monbg ANIM_ATTACKER
-	setalpha 12, 8
-	playsewithpan SE_M_BRICK_BREAK, SOUND_PAN_ATTACKER
-	createvisualtask AnimTask_BlendBattleAnimPalExclude, 5, 5, 2, 0, 12, RGB_WHITEALPHA
-	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 5, 0, 12, 1
-	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=-16, y=-12, relative_to=ANIM_ATTACKER, animation=1
-	delay 3
-	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=16, y=8, relative_to=ANIM_ATTACKER, animation=1
-	delay 3
-	playsewithpan SE_M_REFLECT, SOUND_PAN_ATTACKER
-	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=12, y=-16, relative_to=ANIM_ATTACKER, animation=1
-	delay 3
-	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=-12, y=14, relative_to=ANIM_ATTACKER, animation=1
-	waitforvisualfinish
-	createvisualtask AnimTask_BlendBattleAnimPalExclude, 5, 5, 2, 12, 0, RGB_WHITEALPHA
-	waitforvisualfinish
-	clearmonbg ANIM_ATTACKER
-	blendoff
-	end
-
-gBattleAnimGeneral_TourmalineRaidAura::
-	monbg ANIM_ATTACKER
-	setalpha 12, 8
-	playsewithpan SE_M_PSYBEAM, SOUND_PAN_ATTACKER
-	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 3, 0, 14, 1
-	blend_color_cycle selector=F_PAL_ATTACKER, delay=0, num_blends=3, initial_blend_y=0, target_blend_y=12, color=RGB(31, 6, 20)
-	waitforvisualfinish
-	clearmonbg ANIM_ATTACKER
-	blendoff
-	end
-
 gBattleAnimMove_TmStormCall::
 	goto gBattleAnimGeneral_TmThunderstorm
 
@@ -35468,6 +35390,274 @@ gBattleAnimGeneral_TmTotemVictory::
 	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 20, 195, 40, 5, 1
 	delay 24
 	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 20, 195, 40, 5, 1
+	waitforvisualfinish
+	blendoff
+	end
+
+@ Tourmaline: raids and totems. The building blocks are in src/battle_anim_tourmaline.c, the aura
+@ colour of the boss (.auraColor) tints everything that belongs to it. A ring, a hexagon:
+@ x, y, size at the start, at the end, frames, spin, squash (3 = flat on the ground)
+
+@ the raid begins: the den goes dark, crystals gather, a ball of energy bursts and there it stands
+gBattleAnimGeneral_TmRaidAwaken::
+	setalpha 11, 9
+	playsewithpan SE_TM_RAID_AWAKEN, 0
+	createvisualtask AnimTask_TmTotemBackdrop, 5, 0, 13, 3
+	createvisualtask AnimTask_TmMonGlow, 5, RGB_BLACK, 0, 15, 3
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_GEM_GATHER, 22, 4
+	createsprite gTmRaidOrbSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 8, 105, 100, 0
+	createvisualtask AnimTask_HorizontalShake, 5, ANIM_PLAYER_RIGHT, 2, 90
+	delay 40
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 60, 0, 28, 190, 60, 60, 5, 3
+	delay 60
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 16, 0, RGB_WHITE
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 16, 0, 4
+	createvisualtask AnimTask_HorizontalShake, 5, ANIM_PLAYER_RIGHT, 7, 30
+	createsprite gTmTotemPillarSpriteTemplate, ANIM_ATTACKER, 3, 0, 150, 70
+	createsprite gTmRaidHexSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 20, 195, 28, 3, 1
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_GEM_BURST, 14, 0
+	delay 14
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 60, 0, 28, 30, 195, 40, 4, 3
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_GEM_RISE, 14, 4
+	delay 20
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 3, 0, 14, 1
+	waitforvisualfinish
+	blendoff
+	end
+
+@ a new phase: energy shoots out of the ground on both sides, then through the boss
+gBattleAnimGeneral_TourmalineRaidPhase::
+	setalpha 11, 9
+	playsewithpan SE_TM_TOTEM_STAGE, 0
+	createvisualtask AnimTask_TmTotemBackdrop, 5, 0, 15, 3
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 0, 12, 5
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_GEM_GATHER, 24, 4
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 2, 0, 50, 2
+	createsprite gTmRaidHexSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 195, 20, 46, 6, 1
+	delay 40
+	createsprite gTmTotemPillarSpriteTemplate, ANIM_ATTACKER, 3, -44, 46, 50
+	delay 14
+	createsprite gTmTotemPillarSpriteTemplate, ANIM_ATTACKER, 3, 44, 46, 50
+	delay 14
+	createsprite gTmRaidHexSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 195, 20, 40, -6, 1
+	delay 48
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 16, 0, RGB_WHITE
+	createvisualtask AnimTask_TmMonGlow, 5, RGB_WHITE, 16, 0, 4
+	createvisualtask AnimTask_HorizontalShake, 5, ANIM_PLAYER_RIGHT, 8, 36
+	createsprite gTmTotemPillarSpriteTemplate, ANIM_ATTACKER, 3, 0, 170, 64
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 60, 0, 28, 30, 195, 34, 4, 3
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_GEM_BURST, 16, 0
+	delay 12
+	createsprite gTmRaidHexSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 20, 195, 30, 2, 1
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_GEM_RISE, 14, 4
+	waitforvisualfinish
+	blendoff
+	end
+
+@ its barrier: hexagons close around it
+gBattleAnimGeneral_TourmalineRaidShield::
+	setalpha 11, 9
+	playsewithpan SE_TM_RAID_SHIELD, 0
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 0, 9, 3
+	createsprite gTmRaidHexSpriteTemplate, ANIM_ATTACKER, 2, -30, 6, 10, 62, 60, 0, 1
+	delay 8
+	createsprite gTmRaidHexSpriteTemplate, ANIM_ATTACKER, 2, 30, 6, 10, 62, 52, 0, 1
+	delay 8
+	createsprite gTmRaidHexSpriteTemplate, ANIM_ATTACKER, 2, 0, -26, 10, 62, 44, 0, 1
+	delay 20
+	createsprite gTmRaidHexSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 190, 118, 56, 0, 1
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_GEM_BURST, 8, 0
+	delay 24
+	createvisualtask AnimTask_TmMonGlow, 5, RGB_WHITE, 11, 0, 2
+	waitforvisualfinish
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 4, 0, 2
+	waitforvisualfinish
+	blendoff
+	end
+
+@ its barrier breaks into crystals
+gBattleAnimGeneral_TmRaidShatter::
+	setalpha 11, 9
+	playsewithpan SE_TM_RAID_BREAK, 0
+	createsprite gTmRaidHexSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 118, 124, 16, 0, 1
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 3, 0, 8, 1
+	delay 14
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 13, 0, RGB_WHITE
+	createvisualtask AnimTask_TmMonGlow, 5, RGB_WHITE, 15, 0, 2
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 6, 0, 14, 1
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_GEM_SHARDS, 20, 0
+	createsprite gTmRaidHexSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 110, 195, 14, 7, 1
+	delay 8
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_GEM_SHARDS, 10, 0
+	waitforvisualfinish
+	blendoff
+	end
+
+@ a wave of raid energy runs over the ground
+gBattleAnimGeneral_TmRaidPulse::
+	setalpha 11, 9
+	playsewithpan SE_TM_TOTEM_DRUM, 0
+	createvisualtask AnimTask_TmTotemBackdrop, 5, 0, 8, 2
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 0, 9, 2
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 60, 0, 28, 20, 195, 34, 4, 3
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_GEM_RISE, 10, 3
+	delay 26
+	playsewithpan SE_TM_TOTEM_DRUM, 0
+	createvisualtask AnimTask_HorizontalShake, 5, ANIM_PLAYER_RIGHT, 4, 16
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 60, 0, 28, 20, 195, 34, -4, 3
+	delay 16
+	createvisualtask AnimTask_TmTotemBackdrop, 5, 8, 0, 2
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 9, 0, 2
+	waitforvisualfinish
+	blendoff
+	end
+
+@ a wave of energy hits one of the player's Pokémon (played on that Pokémon)
+gBattleAnimGeneral_TourmalineRaidAura::
+	setalpha 11, 9
+	playsewithpan SE_M_PSYBEAM, SOUND_PAN_ATTACKER
+	createsprite gTmRaidHexSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 190, 40, 24, 5, 1
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 0, 12, 2
+	delay 24
+	playsewithpan SE_TM_TOTEM_DRUM, 0
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 4, 0, 14, 1
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_GEM_BURST, 10, 0
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 12, 0, 2
+	waitforvisualfinish
+	blendoff
+	end
+
+@ it gathers energy: a ball grows in front of it
+gBattleAnimGeneral_TmRaidCharge::
+	setalpha 11, 9
+	playsewithpan SE_TM_RAID_CHARGE, 0
+	createvisualtask AnimTask_TmTotemBackdrop, 5, 0, 11, 3
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 0, 10, 6
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_GEM_GATHER, 26, 4
+	createsprite gTmRaidOrbSpriteTemplate, ANIM_ATTACKER, 2, -16, 4, 6, 92, 128, 0
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 1, 0, 60, 2
+	delay 34
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, -16, 4, 180, 10, 34, 6, 1
+	delay 34
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, -16, 4, 180, 10, 34, -6, 1
+	delay 34
+	createvisualtask AnimTask_HorizontalShake, 5, ANIM_PLAYER_RIGHT, 3, 26
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 10, 0, 3
+	createvisualtask AnimTask_TmTotemBackdrop, 5, 11, 0, 3
+	waitforvisualfinish
+	blendoff
+	end
+
+@ and lets go: the ball flies to the player's side and bursts there
+gBattleAnimGeneral_TmRaidBlast::
+	setalpha 11, 9
+	playsewithpan SE_TM_RAID_BLAST, 0
+	createvisualtask AnimTask_TmTotemBackdrop, 5, 0, 14, 1
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 14, 0, 4
+	createsprite gTmRaidOrbSpriteTemplate, ANIM_ATTACKER, 2, -16, 4, 30, 110, 26, 0
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_GEM_GATHER, 10, 2
+	delay 26
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, -16, 4, 20, 195, 20, 0, 1
+	createsprite gTmRaidOrbSpriteTemplate, ANIM_ATTACKER, 2, -16, 4, 110, 190, 24, 1
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 5, 0, 10, 1
+	delay 23
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 3, 16, 0, RGB_WHITE
+	createvisualtask AnimTask_HorizontalShake, 5, ANIM_PLAYER_RIGHT, 9, 44
+	createvisualtask AnimTask_HorizontalShake, 5, ANIM_PLAYER_LEFT, 6, 40
+	waitforvisualfinish
+	blendoff
+	end
+
+@ it is stunned: it staggers, stars circle over its head
+gBattleAnimGeneral_TmRaidStun::
+	playsewithpan SE_M_DIZZY_PUNCH, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_STARS, 5, 0
+	createvisualtask AnimTask_TmMonGlow, 5, RGB(12, 12, 14), 0, 8, 2
+	createvisualtask AnimTask_SwayMon, 5, 0, 6, 2048, 3, ANIM_ATTACKER
+	delay 40
+	playsewithpan SE_M_DIZZY_PUNCH, SOUND_PAN_ATTACKER
+	delay 34
+	createvisualtask AnimTask_TmMonGlow, 5, RGB(12, 12, 14), 8, 0, 2
+	waitforvisualfinish
+	end
+
+@ the spectators cheer: stars rain on the player's Pokémon
+gBattleAnimGeneral_TmRaidCheer::
+	setalpha 11, 9
+	playsewithpan SE_TM_RAID_CHEER, 0
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_CONFETTI, 22, 4
+	delay 24
+	createvisualtask AnimTask_TmMonGlow, 5, RGB(31, 28, 12), 0, 10, 2
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 10, 160, 34, 4, 1
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_STAR_BURST, 10, 0
+	delay 30
+	createvisualtask AnimTask_TmMonGlow, 5, RGB(31, 28, 12), 10, 0, 3
+	waitforvisualfinish
+	blendoff
+	end
+
+@ the raid is won: its energy bursts out of it and flies away as crystals
+gBattleAnimGeneral_TmRaidVictory::
+	setalpha 11, 9
+	playsewithpan SE_TM_RAID_BREAK, 0
+	createvisualtask AnimTask_TmTotemBackdrop, 5, 0, 10, 1
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 3, 0, 40, 1
+	createsprite gTmTotemPillarSpriteTemplate, ANIM_ATTACKER, 3, -26, 26, 60
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_GEM_BURST, 6, 0
+	delay 14
+	createsprite gTmTotemPillarSpriteTemplate, ANIM_ATTACKER, 3, 24, 32, 54
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_GEM_BURST, 8, 0
+	delay 14
+	createvisualtask AnimTask_TmMonGlow, 5, RGB_WHITE, 0, 16, 1
+	delay 16
+	playsewithpan SE_TM_RAID_BLAST, 0
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 4, 16, 0, RGB_WHITE
+	createvisualtask AnimTask_TmMonGlow, 5, RGB_WHITE, 16, 0, 5
+	createvisualtask AnimTask_HorizontalShake, 5, ANIM_PLAYER_RIGHT, 7, 30
+	createsprite gTmTotemPillarSpriteTemplate, ANIM_ATTACKER, 3, 0, 170, 70
+	createsprite gTmRaidHexSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 20, 195, 34, 4, 1
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_GEM_SHARDS, 18, 0
+	delay 18
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 60, 0, 28, 30, 195, 40, 4, 3
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_GEM_RISE, 14, 4
+	waitforvisualfinish
+	blendoff
+	end
+
+@ the aura of a totem pulses through the arena
+gBattleAnimGeneral_TmTotemWave::
+	setalpha 11, 9
+	playsewithpan SE_TM_TOTEM_DRUM, 0
+	createvisualtask AnimTask_TmTotemBackdrop, 5, 0, 9, 2
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 0, 10, 2
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 60, 0, 26, 20, 195, 44, 5, 3
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_RUNE_ORBIT, 6, 0
+	delay 22
+	playsewithpan SE_TM_TOTEM_DRUM, 0
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 10, 195, 40, -4, 1
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_RUNE_BURST, 10, 0
+	delay 22
+	playsewithpan SE_TM_TOTEM_DRUM, 0
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 60, 0, 26, 20, 195, 40, 5, 3
+	createvisualtask AnimTask_TmTotemBackdrop, 5, 9, 0, 3
+	createvisualtask AnimTask_TmMonGlow, 5, -1, 10, 0, 3
+	waitforvisualfinish
+	blendoff
+	end
+
+@ its weakness: a crack runs through its aura, pieces break off
+gBattleAnimGeneral_TmTotemCrack::
+	setalpha 11, 9
+	playsewithpan SE_TM_TOTEM_SHATTER, 0
+	createsprite gTmTotemRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 110, 116, 24, 0, 1
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 5, 0, 16, 1
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 9, 0, RGB_WHITE
+	createvisualtask AnimTask_TmMonGlow, 5, RGB_WHITE, 14, 0, 2
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_SHARDS, 10, 0
+	delay 18
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_SHARDS, 8, 0
+	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_RUNE_RISE, 8, 3
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_ATTACKER, 2, 0, 20, 2
 	waitforvisualfinish
 	blendoff
 	end

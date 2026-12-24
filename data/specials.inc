@@ -24,7 +24,9 @@ gSpecials::
 	def_special Tourmaline_IsTotemCleared
 	def_special Tourmaline_BufferTotemText
 	def_special Tourmaline_FinishRaid
-	def_special Tourmaline_IsRaidCleared
+	def_special Tourmaline_GetRaidState
+	def_special Tourmaline_PushRaidList
+	def_special Tourmaline_PushTotemList
 	def_special Tourmaline_BufferRaidText
 	def_special SetCableClubWarp
 	def_special DoCableClubWarp, waitstate=1

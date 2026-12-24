@@ -234,4 +234,14 @@ static const struct SecretCode sSecretCodes[] =
         .message = COMPOUND_STRING("New Mega Stones! Hold one and\nMega Evolve in battle."),
         .messageDE = COMPOUND_STRING("Neue Mega-Steine! Trag einen und\nnutze die Mega-Entwicklung."),
     },
+    // 16
+    {
+        .code = COMPOUND_STRING("RAIDALARM"),
+        .rewards =
+        {
+            GIFT_FLAG(FLAG_TOURMALINE_ALL_RAIDS),
+        },
+        .message = COMPOUND_STRING("Every raid on the raid board\nis open to you now!"),
+        .messageDE = COMPOUND_STRING("Alle Raids am Raid-Brett\nstehen dir jetzt offen!"),
+    },
 };

@@ -418,17 +418,8 @@ extern const u8 BattleScript_WanderingSpiritActivates[];
 extern const u8 BattleScript_MirrorArmorReflect[];
 extern const u8 BattleScript_PastelVeilActivates[];
 extern const u8 BattleScript_AttackerFormChangeMoveEffect[];
-extern const u8 BattleScript_TourmalineTotemOpening[];
-extern const u8 BattleScript_TourmalineTotemAction[];
-extern const u8 BattleScript_TourmalineTotemShatter[];
-extern const u8 BattleScript_TourmalineTotemCall[];
-extern const u8 BattleScript_TourmalineTotemVictory[];
-extern const u8 BattleScript_TourmalineTotemTimeUp[];
-extern const u8 BattleScript_TourmalineTotemProtected[];
-extern const u8 BattleScript_TourmalineRaidPhase[];
 extern const u8 BattleScript_TourmalinePhoenixAsh[];
 extern const u8 BattleScript_TourmalineChargedWeb[];
-extern const u8 BattleScript_TourmalineRaidOpening[];
 extern const u8 BattleScript_BothCanNoLongerEscape[];
 extern const u8 BattleScript_EndTurnStatChange[];
 extern const u8 BattleScript_NeutralizingGasExits[];
@@ -667,5 +658,19 @@ extern const u8 BattleScript_TarShotMessage[];
 extern const u8 BattleScript_Stockpile[];
 extern const u8 BattleScript_Memento[];
 extern const u8 BattleScript_TakeHeart[];
+
+// Tourmaline: raids and totems (data/tourmaline/boss_battle_scripts.inc)
+extern const u8 BattleScript_TourmalineBossOpening[];
+extern const u8 BattleScript_TourmalineBossAction[];
+extern const u8 BattleScript_TourmalineBossShatter[];
+extern const u8 BattleScript_TourmalineBossMessage[];
+extern const u8 BattleScript_TourmalineBossVictory[];
+extern const u8 BattleScript_TourmalineBossProtected[];
+extern const u8 BattleScript_TourmalineBossLeaves[];
+extern const u8 BattleScript_TourmalineBossSkipsMove[];
+extern const u8 BattleScript_TourmalineRaidCharge[];
+extern const u8 BattleScript_TourmalineRaidInterrupt[];
+extern const u8 BattleScript_TourmalineTotemCall[];
+extern const u8 BattleScript_TourmalineTotemCrack[];
 
 #endif // GUARD_BATTLE_SCRIPTS_H

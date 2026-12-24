@@ -1641,9 +1641,9 @@ static bool32 HandleEndTurnDynamax(struct BattleCalcValues *cv, enum BattlerId b
 }
 
 // Tourmaline: turning points of the totem, the pulse of its aura, its rage and its calls
-static bool32 HandleEndTurnTourmalineTotem(struct BattleCalcValues *cv, enum BattlerId battler)
+static bool32 HandleEndTurnTourmalineBoss(struct BattleCalcValues *cv, enum BattlerId battler)
 {
-    if (Tourmaline_TotemEndTurn())
+    if (Tourmaline_BossEndTurn())
         return TRUE; // runs again after the script
     gBattleStruct->eventState.endTurn++;
     return FALSE;
@@ -1704,7 +1704,7 @@ static bool32 (*const sEndTurnEffectHandlers[])(struct BattleCalcValues *cv, enu
     [ENDTURN_ARENA_TURN_END] = HandleEndTurnArenaTurnEnd,
     [ENDTURN_FAINTED_MON_ACTIONS] = HandleEndTurnFaintedMonActions,
     [ENDTURN_DYNAMAX] = HandleEndTurnDynamax,
-    [ENDTURN_TOURMALINE_TOTEM] = HandleEndTurnTourmalineTotem,
+    [ENDTURN_TOURMALINE_BOSS] = HandleEndTurnTourmalineBoss,
     [ENDTURN_TRAINER_A_SLIDES] = HandleEndTurnTrainerASlides,
     [ENDTURN_TRAINER_B_SLIDES] = HandleEndTurnTrainerBSlides,
     [ENDTURN_TRAINER_PARTNER_SLIDES] = HandleEndTurnTrainerPartnerSlides,

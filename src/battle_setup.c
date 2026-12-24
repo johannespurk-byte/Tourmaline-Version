@@ -725,8 +725,7 @@ static void CB2_EndWildBattle(void)
 
 static void CB2_EndScriptedWildBattle(void)
 {
-    Tourmaline_OnTotemBattleEnd();
-    Tourmaline_OnRaidBattleEnd();
+    Tourmaline_OnBossBattleEnd();
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
     ResetOamRange(0, 128);
 
