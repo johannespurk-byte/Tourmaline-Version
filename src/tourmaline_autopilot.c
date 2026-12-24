@@ -181,6 +181,8 @@ static void ApDumpBytes(const char *label, const u8 *src, u32 size)
     }
 }
 
+extern u32 gTmFxFailed; // pictures of a move that found no room (battle_anim_tourmaline_moves.c)
+
 static void ApDumpScreen(u32 step)
 {
     u16 regs[0x30];
@@ -708,6 +710,14 @@ void Autopilot_Frame(void)
         }
         if (sTimer == 2)
         {
+            // the open action menu makes the player's Pokémon bob up and down, over and over; in a real
+            // turn it is closed (Dig waits for the Pokémon to be back at height 0)
+            for (i = 0; i < gBattlersCount; i++)
+            {
+                gBattlerControllerFuncs[i] = BattleControllerDummy;
+                EndBounceEffect(i, BOUNCE_MON);
+                EndBounceEffect(i, BOUNCE_HEALTHBOX);
+            }
             if (sFrame - sMark < 60)
                 break;
             for (i = 0; i < MAX_SPRITES; i++)
@@ -718,6 +728,12 @@ void Autopilot_Frame(void)
                 count += (GetSpritePaletteTagByPaletteNum(i) != 0xFFFF) << 16;
             for (i = 0; i < NUM_TASKS; i++)
                 count += gTasks[i].isActive << 24;
+            if (gTmFxFailed != 0)
+            {
+                u32 w[3] = { sMove, sSide, gTmFxFailed };
+                ApLog("fxfail", 3, w);
+                gTmFxFailed = 0;
+            }
             if (sBefore != 0 && count != sBefore)
             {
                 u32 w[4] = { sMove, sSide, sBefore, count };
@@ -753,6 +769,10 @@ void Autopilot_Frame(void)
             }
             break;
         }
+#ifdef AP_ANIM_SHOTS
+        if ((sFrame - sMark) % AP_ANIM_SHOTS == AP_ANIM_SHOTS / 2 && (sFrame - sMark) < 256 && gAnimScriptActive)
+            ApDumpScreen((sMove << 12) | (sSide << 8) | (sFrame - sMark));
+#endif
         gAnimScriptCallback();
         if (!gAnimScriptActive)
         {

@@ -35471,3 +35471,5 @@ gBattleAnimGeneral_TmTotemVictory::
 	waitforvisualfinish
 	blendoff
 	end
+
+	.include "data/battle_anim_tourmaline_moves.inc"
