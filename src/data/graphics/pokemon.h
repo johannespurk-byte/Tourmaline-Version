@@ -28678,3 +28678,275 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u32 gMonBackPic_ButterfreeEterniaMega[] = INCGFX_U32("graphics/pokemon/butterfree/eternia_mega/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_ButterfreeEterniaMega[] = INCGFX_U16("graphics/pokemon/butterfree/eternia_mega/shiny.pal", ".gbapal");
     const u8 gMonIcon_ButterfreeEterniaMega[] = INCGFX_U8("graphics/pokemon/butterfree/eternia_mega/icon.png", ".4bpp.rlfast");
+
+// Tourmaline: more Pokemon of Eternia (dev_scripts/tourmaline/new_mons)
+    const u32 gMonFrontPic_CarvanhaEternia[] = INCGFX_U32("graphics/pokemon/carvanha/eternia/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_CarvanhaEternia[] = INCGFX_U16("graphics/pokemon/carvanha/eternia/normal.pal", ".gbapal");
+    const u32 gMonBackPic_CarvanhaEternia[] = INCGFX_U32("graphics/pokemon/carvanha/eternia/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_CarvanhaEternia[] = INCGFX_U16("graphics/pokemon/carvanha/eternia/shiny.pal", ".gbapal");
+    const u8 gMonIcon_CarvanhaEternia[] = INCGFX_U8("graphics/pokemon/carvanha/eternia/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_CarvanhaEternia[] = INCGFX_U8("graphics/pokemon/carvanha/eternia/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_CarvanhaEternia[] = INCGFX_COMP("graphics/pokemon/carvanha/eternia/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_CarvanhaEternia[] = INCGFX_U16("graphics/pokemon/carvanha/eternia/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_CarvanhaEternia[] = INCGFX_U16("graphics/pokemon/carvanha/eternia/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_SharpedoEternia[] = INCGFX_U32("graphics/pokemon/sharpedo/eternia/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_SharpedoEternia[] = INCGFX_U16("graphics/pokemon/sharpedo/eternia/normal.pal", ".gbapal");
+    const u32 gMonBackPic_SharpedoEternia[] = INCGFX_U32("graphics/pokemon/sharpedo/eternia/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_SharpedoEternia[] = INCGFX_U16("graphics/pokemon/sharpedo/eternia/shiny.pal", ".gbapal");
+    const u8 gMonIcon_SharpedoEternia[] = INCGFX_U8("graphics/pokemon/sharpedo/eternia/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_SharpedoEternia[] = INCGFX_U8("graphics/pokemon/sharpedo/eternia/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_SharpedoEternia[] = INCGFX_COMP("graphics/pokemon/sharpedo/eternia/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_SharpedoEternia[] = INCGFX_U16("graphics/pokemon/sharpedo/eternia/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_SharpedoEternia[] = INCGFX_U16("graphics/pokemon/sharpedo/eternia/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_SwabluEternia[] = INCGFX_U32("graphics/pokemon/swablu/eternia/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_SwabluEternia[] = INCGFX_U16("graphics/pokemon/swablu/eternia/normal.pal", ".gbapal");
+    const u32 gMonBackPic_SwabluEternia[] = INCGFX_U32("graphics/pokemon/swablu/eternia/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_SwabluEternia[] = INCGFX_U16("graphics/pokemon/swablu/eternia/shiny.pal", ".gbapal");
+    const u8 gMonIcon_SwabluEternia[] = INCGFX_U8("graphics/pokemon/swablu/eternia/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_SwabluEternia[] = INCGFX_U8("graphics/pokemon/swablu/eternia/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_SwabluEternia[] = INCGFX_COMP("graphics/pokemon/swablu/eternia/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_SwabluEternia[] = INCGFX_U16("graphics/pokemon/swablu/eternia/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_SwabluEternia[] = INCGFX_U16("graphics/pokemon/swablu/eternia/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_AltariaEternia[] = INCGFX_U32("graphics/pokemon/altaria/eternia/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_AltariaEternia[] = INCGFX_U16("graphics/pokemon/altaria/eternia/normal.pal", ".gbapal");
+    const u32 gMonBackPic_AltariaEternia[] = INCGFX_U32("graphics/pokemon/altaria/eternia/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_AltariaEternia[] = INCGFX_U16("graphics/pokemon/altaria/eternia/shiny.pal", ".gbapal");
+    const u8 gMonIcon_AltariaEternia[] = INCGFX_U8("graphics/pokemon/altaria/eternia/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_AltariaEternia[] = INCGFX_U8("graphics/pokemon/altaria/eternia/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_AltariaEternia[] = INCGFX_COMP("graphics/pokemon/altaria/eternia/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_AltariaEternia[] = INCGFX_U16("graphics/pokemon/altaria/eternia/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_AltariaEternia[] = INCGFX_U16("graphics/pokemon/altaria/eternia/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_AronEternia[] = INCGFX_U32("graphics/pokemon/aron/eternia/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_AronEternia[] = INCGFX_U16("graphics/pokemon/aron/eternia/normal.pal", ".gbapal");
+    const u32 gMonBackPic_AronEternia[] = INCGFX_U32("graphics/pokemon/aron/eternia/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_AronEternia[] = INCGFX_U16("graphics/pokemon/aron/eternia/shiny.pal", ".gbapal");
+    const u8 gMonIcon_AronEternia[] = INCGFX_U8("graphics/pokemon/aron/eternia/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_AronEternia[] = INCGFX_U8("graphics/pokemon/aron/eternia/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_AronEternia[] = INCGFX_COMP("graphics/pokemon/aron/eternia/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_AronEternia[] = INCGFX_U16("graphics/pokemon/aron/eternia/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_AronEternia[] = INCGFX_U16("graphics/pokemon/aron/eternia/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_LaironEternia[] = INCGFX_U32("graphics/pokemon/lairon/eternia/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_LaironEternia[] = INCGFX_U16("graphics/pokemon/lairon/eternia/normal.pal", ".gbapal");
+    const u32 gMonBackPic_LaironEternia[] = INCGFX_U32("graphics/pokemon/lairon/eternia/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_LaironEternia[] = INCGFX_U16("graphics/pokemon/lairon/eternia/shiny.pal", ".gbapal");
+    const u8 gMonIcon_LaironEternia[] = INCGFX_U8("graphics/pokemon/lairon/eternia/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_LaironEternia[] = INCGFX_U8("graphics/pokemon/lairon/eternia/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_LaironEternia[] = INCGFX_COMP("graphics/pokemon/lairon/eternia/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_LaironEternia[] = INCGFX_U16("graphics/pokemon/lairon/eternia/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_LaironEternia[] = INCGFX_U16("graphics/pokemon/lairon/eternia/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_AggronEternia[] = INCGFX_U32("graphics/pokemon/aggron/eternia/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_AggronEternia[] = INCGFX_U16("graphics/pokemon/aggron/eternia/normal.pal", ".gbapal");
+    const u32 gMonBackPic_AggronEternia[] = INCGFX_U32("graphics/pokemon/aggron/eternia/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_AggronEternia[] = INCGFX_U16("graphics/pokemon/aggron/eternia/shiny.pal", ".gbapal");
+    const u8 gMonIcon_AggronEternia[] = INCGFX_U8("graphics/pokemon/aggron/eternia/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_AggronEternia[] = INCGFX_U8("graphics/pokemon/aggron/eternia/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_AggronEternia[] = INCGFX_COMP("graphics/pokemon/aggron/eternia/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_AggronEternia[] = INCGFX_U16("graphics/pokemon/aggron/eternia/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_AggronEternia[] = INCGFX_U16("graphics/pokemon/aggron/eternia/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_GastlyEternia[] = INCGFX_U32("graphics/pokemon/gastly/eternia/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_GastlyEternia[] = INCGFX_U16("graphics/pokemon/gastly/eternia/normal.pal", ".gbapal");
+    const u32 gMonBackPic_GastlyEternia[] = INCGFX_U32("graphics/pokemon/gastly/eternia/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_GastlyEternia[] = INCGFX_U16("graphics/pokemon/gastly/eternia/shiny.pal", ".gbapal");
+    const u8 gMonIcon_GastlyEternia[] = INCGFX_U8("graphics/pokemon/gastly/eternia/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_GastlyEternia[] = INCGFX_U8("graphics/pokemon/gastly/eternia/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_GastlyEternia[] = INCGFX_COMP("graphics/pokemon/gastly/eternia/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_GastlyEternia[] = INCGFX_U16("graphics/pokemon/gastly/eternia/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_GastlyEternia[] = INCGFX_U16("graphics/pokemon/gastly/eternia/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_HaunterEternia[] = INCGFX_U32("graphics/pokemon/haunter/eternia/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_HaunterEternia[] = INCGFX_U16("graphics/pokemon/haunter/eternia/normal.pal", ".gbapal");
+    const u32 gMonBackPic_HaunterEternia[] = INCGFX_U32("graphics/pokemon/haunter/eternia/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_HaunterEternia[] = INCGFX_U16("graphics/pokemon/haunter/eternia/shiny.pal", ".gbapal");
+    const u8 gMonIcon_HaunterEternia[] = INCGFX_U8("graphics/pokemon/haunter/eternia/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_HaunterEternia[] = INCGFX_U8("graphics/pokemon/haunter/eternia/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_HaunterEternia[] = INCGFX_COMP("graphics/pokemon/haunter/eternia/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_HaunterEternia[] = INCGFX_U16("graphics/pokemon/haunter/eternia/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_HaunterEternia[] = INCGFX_U16("graphics/pokemon/haunter/eternia/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_GengarEternia[] = INCGFX_U32("graphics/pokemon/gengar/eternia/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_GengarEternia[] = INCGFX_U16("graphics/pokemon/gengar/eternia/normal.pal", ".gbapal");
+    const u32 gMonBackPic_GengarEternia[] = INCGFX_U32("graphics/pokemon/gengar/eternia/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_GengarEternia[] = INCGFX_U16("graphics/pokemon/gengar/eternia/shiny.pal", ".gbapal");
+    const u8 gMonIcon_GengarEternia[] = INCGFX_U8("graphics/pokemon/gengar/eternia/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_GengarEternia[] = INCGFX_U8("graphics/pokemon/gengar/eternia/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_GengarEternia[] = INCGFX_COMP("graphics/pokemon/gengar/eternia/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_GengarEternia[] = INCGFX_U16("graphics/pokemon/gengar/eternia/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_GengarEternia[] = INCGFX_U16("graphics/pokemon/gengar/eternia/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_BeldumEternia[] = INCGFX_U32("graphics/pokemon/beldum/eternia/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_BeldumEternia[] = INCGFX_U16("graphics/pokemon/beldum/eternia/normal.pal", ".gbapal");
+    const u32 gMonBackPic_BeldumEternia[] = INCGFX_U32("graphics/pokemon/beldum/eternia/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_BeldumEternia[] = INCGFX_U16("graphics/pokemon/beldum/eternia/shiny.pal", ".gbapal");
+    const u8 gMonIcon_BeldumEternia[] = INCGFX_U8("graphics/pokemon/beldum/eternia/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_BeldumEternia[] = INCGFX_U8("graphics/pokemon/beldum/eternia/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_BeldumEternia[] = INCGFX_COMP("graphics/pokemon/beldum/eternia/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_BeldumEternia[] = INCGFX_U16("graphics/pokemon/beldum/eternia/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_BeldumEternia[] = INCGFX_U16("graphics/pokemon/beldum/eternia/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_MetangEternia[] = INCGFX_U32("graphics/pokemon/metang/eternia/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_MetangEternia[] = INCGFX_U16("graphics/pokemon/metang/eternia/normal.pal", ".gbapal");
+    const u32 gMonBackPic_MetangEternia[] = INCGFX_U32("graphics/pokemon/metang/eternia/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_MetangEternia[] = INCGFX_U16("graphics/pokemon/metang/eternia/shiny.pal", ".gbapal");
+    const u8 gMonIcon_MetangEternia[] = INCGFX_U8("graphics/pokemon/metang/eternia/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_MetangEternia[] = INCGFX_U8("graphics/pokemon/metang/eternia/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_MetangEternia[] = INCGFX_COMP("graphics/pokemon/metang/eternia/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_MetangEternia[] = INCGFX_U16("graphics/pokemon/metang/eternia/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_MetangEternia[] = INCGFX_U16("graphics/pokemon/metang/eternia/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_MetagrossEternia[] = INCGFX_U32("graphics/pokemon/metagross/eternia/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_MetagrossEternia[] = INCGFX_U16("graphics/pokemon/metagross/eternia/normal.pal", ".gbapal");
+    const u32 gMonBackPic_MetagrossEternia[] = INCGFX_U32("graphics/pokemon/metagross/eternia/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_MetagrossEternia[] = INCGFX_U16("graphics/pokemon/metagross/eternia/shiny.pal", ".gbapal");
+    const u8 gMonIcon_MetagrossEternia[] = INCGFX_U8("graphics/pokemon/metagross/eternia/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_MetagrossEternia[] = INCGFX_U8("graphics/pokemon/metagross/eternia/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_MetagrossEternia[] = INCGFX_COMP("graphics/pokemon/metagross/eternia/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_MetagrossEternia[] = INCGFX_U16("graphics/pokemon/metagross/eternia/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_MetagrossEternia[] = INCGFX_U16("graphics/pokemon/metagross/eternia/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_WailmerEternia[] = INCGFX_U32("graphics/pokemon/wailmer/eternia/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_WailmerEternia[] = INCGFX_U16("graphics/pokemon/wailmer/eternia/normal.pal", ".gbapal");
+    const u32 gMonBackPic_WailmerEternia[] = INCGFX_U32("graphics/pokemon/wailmer/eternia/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_WailmerEternia[] = INCGFX_U16("graphics/pokemon/wailmer/eternia/shiny.pal", ".gbapal");
+    const u8 gMonIcon_WailmerEternia[] = INCGFX_U8("graphics/pokemon/wailmer/eternia/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_WailmerEternia[] = INCGFX_U8("graphics/pokemon/wailmer/eternia/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_WailmerEternia[] = INCGFX_COMP("graphics/pokemon/wailmer/eternia/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_WailmerEternia[] = INCGFX_U16("graphics/pokemon/wailmer/eternia/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_WailmerEternia[] = INCGFX_U16("graphics/pokemon/wailmer/eternia/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_WailordEternia[] = INCGFX_U32("graphics/pokemon/wailord/eternia/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_WailordEternia[] = INCGFX_U16("graphics/pokemon/wailord/eternia/normal.pal", ".gbapal");
+    const u32 gMonBackPic_WailordEternia[] = INCGFX_U32("graphics/pokemon/wailord/eternia/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_WailordEternia[] = INCGFX_U16("graphics/pokemon/wailord/eternia/shiny.pal", ".gbapal");
+    const u8 gMonIcon_WailordEternia[] = INCGFX_U8("graphics/pokemon/wailord/eternia/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_WailordEternia[] = INCGFX_U8("graphics/pokemon/wailord/eternia/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_WailordEternia[] = INCGFX_COMP("graphics/pokemon/wailord/eternia/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_WailordEternia[] = INCGFX_U16("graphics/pokemon/wailord/eternia/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_WailordEternia[] = INCGFX_U16("graphics/pokemon/wailord/eternia/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_SkorupiEternia[] = INCGFX_U32("graphics/pokemon/skorupi/eternia/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_SkorupiEternia[] = INCGFX_U16("graphics/pokemon/skorupi/eternia/normal.pal", ".gbapal");
+    const u32 gMonBackPic_SkorupiEternia[] = INCGFX_U32("graphics/pokemon/skorupi/eternia/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_SkorupiEternia[] = INCGFX_U16("graphics/pokemon/skorupi/eternia/shiny.pal", ".gbapal");
+    const u8 gMonIcon_SkorupiEternia[] = INCGFX_U8("graphics/pokemon/skorupi/eternia/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_SkorupiEternia[] = INCGFX_U8("graphics/pokemon/skorupi/eternia/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_SkorupiEternia[] = INCGFX_COMP("graphics/pokemon/skorupi/eternia/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_SkorupiEternia[] = INCGFX_U16("graphics/pokemon/skorupi/eternia/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_SkorupiEternia[] = INCGFX_U16("graphics/pokemon/skorupi/eternia/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_DrapionEternia[] = INCGFX_U32("graphics/pokemon/drapion/eternia/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_DrapionEternia[] = INCGFX_U16("graphics/pokemon/drapion/eternia/normal.pal", ".gbapal");
+    const u32 gMonBackPic_DrapionEternia[] = INCGFX_U32("graphics/pokemon/drapion/eternia/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_DrapionEternia[] = INCGFX_U16("graphics/pokemon/drapion/eternia/shiny.pal", ".gbapal");
+    const u8 gMonIcon_DrapionEternia[] = INCGFX_U8("graphics/pokemon/drapion/eternia/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_DrapionEternia[] = INCGFX_U8("graphics/pokemon/drapion/eternia/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_DrapionEternia[] = INCGFX_COMP("graphics/pokemon/drapion/eternia/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_DrapionEternia[] = INCGFX_U16("graphics/pokemon/drapion/eternia/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_DrapionEternia[] = INCGFX_U16("graphics/pokemon/drapion/eternia/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_AggronEterniaMega[] = INCGFX_U32("graphics/pokemon/aggron/eternia_mega/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_AggronEterniaMega[] = INCGFX_U16("graphics/pokemon/aggron/eternia_mega/normal.pal", ".gbapal");
+    const u32 gMonBackPic_AggronEterniaMega[] = INCGFX_U32("graphics/pokemon/aggron/eternia_mega/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_AggronEterniaMega[] = INCGFX_U16("graphics/pokemon/aggron/eternia_mega/shiny.pal", ".gbapal");
+    const u8 gMonIcon_AggronEterniaMega[] = INCGFX_U8("graphics/pokemon/aggron/eternia_mega/icon.png", ".4bpp.rlfast");
+    const u32 gMonFrontPic_GengarEterniaMega[] = INCGFX_U32("graphics/pokemon/gengar/eternia_mega/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_GengarEterniaMega[] = INCGFX_U16("graphics/pokemon/gengar/eternia_mega/normal.pal", ".gbapal");
+    const u32 gMonBackPic_GengarEterniaMega[] = INCGFX_U32("graphics/pokemon/gengar/eternia_mega/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_GengarEterniaMega[] = INCGFX_U16("graphics/pokemon/gengar/eternia_mega/shiny.pal", ".gbapal");
+    const u8 gMonIcon_GengarEterniaMega[] = INCGFX_U8("graphics/pokemon/gengar/eternia_mega/icon.png", ".4bpp.rlfast");
+    const u32 gMonFrontPic_MetagrossEterniaMega[] = INCGFX_U32("graphics/pokemon/metagross/eternia_mega/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_MetagrossEterniaMega[] = INCGFX_U16("graphics/pokemon/metagross/eternia_mega/normal.pal", ".gbapal");
+    const u32 gMonBackPic_MetagrossEterniaMega[] = INCGFX_U32("graphics/pokemon/metagross/eternia_mega/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_MetagrossEterniaMega[] = INCGFX_U16("graphics/pokemon/metagross/eternia_mega/shiny.pal", ".gbapal");
+    const u8 gMonIcon_MetagrossEterniaMega[] = INCGFX_U8("graphics/pokemon/metagross/eternia_mega/icon.png", ".4bpp.rlfast");

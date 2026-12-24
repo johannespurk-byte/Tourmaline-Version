@@ -388,6 +388,10 @@ static const u16 sGengarFormSpeciesIdTable[] = {
 #if P_GIGANTAMAX_FORMS
     SPECIES_GENGAR_GMAX,
 #endif
+    SPECIES_GENGAR_ETERNIA, // Tourmaline
+#if P_MEGA_EVOLUTIONS
+    SPECIES_GENGAR_ETERNIA_MEGA,
+#endif
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_GASTLY
@@ -906,6 +910,10 @@ static const u16 sAggronFormSpeciesIdTable[] = {
 #if P_MEGA_EVOLUTIONS
     SPECIES_AGGRON_MEGA,
 #endif
+    SPECIES_AGGRON_ETERNIA, // Tourmaline
+#if P_MEGA_EVOLUTIONS
+    SPECIES_AGGRON_ETERNIA_MEGA,
+#endif
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_ARON
@@ -936,6 +944,7 @@ static const u16 sSharpedoFormSpeciesIdTable[] = {
 #if P_MEGA_EVOLUTIONS
     SPECIES_SHARPEDO_MEGA,
 #endif
+    SPECIES_SHARPEDO_ETERNIA, // Tourmaline
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_CARVANHA
@@ -956,6 +965,7 @@ static const u16 sAltariaFormSpeciesIdTable[] = {
 #if P_MEGA_EVOLUTIONS
     SPECIES_ALTARIA_MEGA,
 #endif
+    SPECIES_ALTARIA_ETERNIA, // Tourmaline
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_SWABLU
@@ -1040,6 +1050,10 @@ static const u16 sMetagrossFormSpeciesIdTable[] = {
     SPECIES_METAGROSS,
 #if P_MEGA_EVOLUTIONS
     SPECIES_METAGROSS_MEGA,
+#endif
+    SPECIES_METAGROSS_ETERNIA, // Tourmaline
+#if P_MEGA_EVOLUTIONS
+    SPECIES_METAGROSS_ETERNIA_MEGA,
 #endif
     FORM_SPECIES_END,
 };
@@ -2927,3 +2941,99 @@ static const u16 sWalreinFormSpeciesIdTable[] = {
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_SPHEAL
+
+#if P_FAMILY_CARVANHA
+static const u16 sCarvanhaFormSpeciesIdTable[] = {
+    SPECIES_CARVANHA,
+    SPECIES_CARVANHA_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_CARVANHA
+
+#if P_FAMILY_SWABLU
+static const u16 sSwabluFormSpeciesIdTable[] = {
+    SPECIES_SWABLU,
+    SPECIES_SWABLU_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_SWABLU
+
+#if P_FAMILY_ARON
+static const u16 sAronFormSpeciesIdTable[] = {
+    SPECIES_ARON,
+    SPECIES_ARON_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_ARON
+
+#if P_FAMILY_ARON
+static const u16 sLaironFormSpeciesIdTable[] = {
+    SPECIES_LAIRON,
+    SPECIES_LAIRON_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_ARON
+
+#if P_FAMILY_GASTLY
+static const u16 sGastlyFormSpeciesIdTable[] = {
+    SPECIES_GASTLY,
+    SPECIES_GASTLY_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_GASTLY
+
+#if P_FAMILY_GASTLY
+static const u16 sHaunterFormSpeciesIdTable[] = {
+    SPECIES_HAUNTER,
+    SPECIES_HAUNTER_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_GASTLY
+
+#if P_FAMILY_BELDUM
+static const u16 sBeldumFormSpeciesIdTable[] = {
+    SPECIES_BELDUM,
+    SPECIES_BELDUM_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_BELDUM
+
+#if P_FAMILY_BELDUM
+static const u16 sMetangFormSpeciesIdTable[] = {
+    SPECIES_METANG,
+    SPECIES_METANG_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_BELDUM
+
+#if P_FAMILY_WAILMER
+static const u16 sWailmerFormSpeciesIdTable[] = {
+    SPECIES_WAILMER,
+    SPECIES_WAILMER_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_WAILMER
+
+#if P_FAMILY_WAILMER
+static const u16 sWailordFormSpeciesIdTable[] = {
+    SPECIES_WAILORD,
+    SPECIES_WAILORD_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_WAILMER
+
+#if P_FAMILY_SKORUPI
+static const u16 sSkorupiFormSpeciesIdTable[] = {
+    SPECIES_SKORUPI,
+    SPECIES_SKORUPI_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_SKORUPI
+
+#if P_FAMILY_SKORUPI
+static const u16 sDrapionFormSpeciesIdTable[] = {
+    SPECIES_DRAPION,
+    SPECIES_DRAPION_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_SKORUPI

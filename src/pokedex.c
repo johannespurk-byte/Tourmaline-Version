@@ -35,6 +35,7 @@
 #include "config/pokedex_plus_hgss.h"
 
 EWRAM_DATA struct PokedexView *sPokedexView = NULL;
+static EWRAM_DATA enum Species sCaughtFormSpecies = SPECIES_NONE; // Tourmaline
 static EWRAM_DATA u16 sLastSelectedPokemon = 0;
 static EWRAM_DATA u8 sPokeBallRotation = 0;
 EWRAM_DATA struct PokedexListItem *sPokedexListItem = NULL;
@@ -3168,9 +3169,52 @@ void PrintInfoScreenText(const u8 *str, u8 left, u8 top)
 #define tMonSpriteId     data[4]
 #define tTrainerSpriteId data[5]
 
+// Tourmaline: forms with an entry of their own (Eternia, Alola, Galar, Hisui, Paldea)
+static bool32 HasOwnDexPage(enum Species species)
+{
+    const struct SpeciesInfo *info = &gSpeciesInfo[species];
+
+    if (info->isMegaEvolution || info->isGigantamax || info->isTotem || info->description == NULL)
+        return FALSE;
+    return (species >= SPECIES_MAREEP_ETERNIA && species < SPECIES_CUSTOM_END)
+        || info->isAlolanForm || info->isGalarianForm || info->isHisuianForm || info->isPaldeanForm;
+}
+
+// The form after the one on the screen; the original species after the last one
+static enum Species GetNextDexForm(enum NationalDexOrder dexNum)
+{
+    enum Species base = NationalPokedexNumToSpecies(dexNum);
+    enum Species shown = NationalPokedexNumToSpeciesForm(dexNum);
+    const u16 *forms = GetSpeciesFormTable(base);
+    bool32 found = (shown == base);
+
+    for (u32 i = 0; forms != NULL && forms[i] != FORM_SPECIES_END; i++)
+    {
+        if (found && forms[i] != base && HasOwnDexPage(forms[i]))
+            return forms[i];
+        if (forms[i] == shown)
+            found = TRUE;
+    }
+    return base;
+}
+
+static bool32 DexNumHasForms(enum NationalDexOrder dexNum)
+{
+    const u16 *forms = GetSpeciesFormTable(NationalPokedexNumToSpecies(dexNum));
+
+    for (u32 i = 0; forms != NULL && forms[i] != FORM_SPECIES_END; i++)
+    {
+        if (i != 0 && HasOwnDexPage(forms[i]))
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static u8 LoadInfoScreen(struct PokedexListItem *item, u8 monSpriteId)
 {
     u8 taskId;
+
+    sPokedexView->formSpecies = SPECIES_NONE;
 
     sPokedexListItem = item;
     gAreaTimeOfDay = GetTimeOfDayForDex();
@@ -3204,6 +3248,7 @@ static bool8 IsInfoScreenScrolling(u8 taskId)
 
 static u8 StartInfoScreenScroll(struct PokedexListItem *item, u8 taskId)
 {
+    sPokedexView->formSpecies = SPECIES_NONE;
     sPokedexListItem = item;
     gTasks[taskId].tScrolling = TRUE;
     gTasks[taskId].tMonSpriteDone = FALSE;
@@ -3368,6 +3413,14 @@ void Task_HandleInfoScreenInput(u8 taskId)
     if (TryHandleInfoScreenInput_HGSS(taskId))
         return;
 
+    if (JOY_NEW(SELECT_BUTTON) && DexNumHasForms(sPokedexListItem->dexNum)) // Tourmaline
+    {
+        enum Species next = GetNextDexForm(sPokedexListItem->dexNum);
+        StartInfoScreenScroll(sPokedexListItem, taskId);
+        sPokedexView->formSpecies = next;
+        return;
+    }
+
     if (JOY_NEW(A_BUTTON))
     {
         switch (sPokedexView->selectedScreen)
@@ -3459,6 +3512,7 @@ static void Task_ExitInfoScreen(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
+        sPokedexView->formSpecies = SPECIES_NONE;
         FreeAndDestroyMonPicSprite(gTasks[taskId].tMonSpriteId);
         FreeInfoScreenWindowAndBgBuffers();
         DestroyTask(taskId);
@@ -4049,7 +4103,9 @@ static void Task_DisplayCaughtMonDexPage(u8 taskId)
         gTasks[taskId].tState++;
         break;
     case 3:
+        sCaughtFormSpecies = species; // Tourmaline
         PrintMonInfo(dexNum, IsNationalPokedexEnabled(), 1, 1);
+        sCaughtFormSpecies = SPECIES_NONE;
         CopyWindowToVram(WIN_INFO, COPYWIN_FULL);
         CopyBgTilemapBufferToVram(2);
         CopyBgTilemapBufferToVram(3);
@@ -4197,6 +4253,11 @@ static void PrintMonInfo(u32 num, u32 value, u32 owned, u32 newEntry)
     }
     PrintInfoScreenText(category, 0x64, 0x29);
     PrintMonMeasurements(species,owned);
+    if (!newEntry && DexNumHasForms(num)) // Tourmaline
+    {
+        static const u8 sColor[] = {TEXT_COLOR_TRANSPARENT, TEXT_DYNAMIC_COLOR_6, TEXT_COLOR_LIGHT_GRAY};
+        AddTextPrinterParameterized4(0, FONT_SMALL_NARROWER, 224 - GetStringWidth(FONT_SMALL_NARROWER, COMPOUND_STRING("SELECT: Form"), 0), 52, 0, 0, sColor, TEXT_SKIP_DRAW, COMPOUND_STRING("SELECT: Form"));
+    }
     if (owned)
         description = GetSpeciesPokedexDescription(species);
     else
@@ -5917,6 +5978,12 @@ static void ClearSearchParameterBoxText(void)
 enum Species NationalPokedexNumToSpeciesForm(enum NationalDexOrder nationalNum)
 {
     if (POKEDEX_PLUS_HGSS && nationalNum && sPokedexView && sPokedexView->formSpecies)
+        return sPokedexView->formSpecies;
+    if (!POKEDEX_PLUS_HGSS && nationalNum && sPokedexView == NULL && sCaughtFormSpecies && gSpeciesInfo[sCaughtFormSpecies].natDexNum == nationalNum)
+        return sCaughtFormSpecies; // Tourmaline: the page after a catch
+    // Tourmaline: the form chosen with SELECT on the info screen
+    if (!POKEDEX_PLUS_HGSS && nationalNum && sPokedexView && sPokedexView->formSpecies
+     && gSpeciesInfo[sPokedexView->formSpecies].natDexNum == nationalNum)
         return sPokedexView->formSpecies;
 
     return NationalPokedexNumToSpecies(nationalNum);

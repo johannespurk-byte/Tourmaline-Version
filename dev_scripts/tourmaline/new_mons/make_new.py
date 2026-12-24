@@ -88,7 +88,7 @@ def entry(b, info, m=None):
     e += '        .evYield_%s = %d,\n' % b['ev']
     if b.get('items'):
         e += '        .itemCommon = %s,\n        .itemRare = %s,\n' % b['items']
-    e += '        .genderRatio = PERCENT_FEMALE(%s),\n        .eggCycles = %d,\n' % (b['gender'], b['cycles'])
+    e += '        .genderRatio = %s,\n        .eggCycles = %d,\n' % ('PERCENT_FEMALE(%s)' % b['gender'] if b['gender'] else 'MON_GENDERLESS', b['cycles'])
     e += '        .friendship = STANDARD_FRIENDSHIP,\n        .growthRate = GROWTH_%s,\n' % b['growth']
     e += '        .eggGroups = MON_EGG_GROUPS(%s),\n' % ('EGG_GROUP_NO_EGGS_DISCOVERED' if m else b['eggs'])
     e += '        .abilities = { ABILITY_%s, ABILITY_%s, ABILITY_%s },\n' % ab

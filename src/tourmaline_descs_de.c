@@ -13508,6 +13508,91 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "durch Kirchenfenster. In seiner\n"
         "Laterne hält es eine einzelne Seele\n"
         "warm."),
+    [SPECIES_CARVANHA_ETERNIA] = COMPOUND_STRING(
+        "Als das Meer der Wüste austrocknete,\n"
+        "schwamm es einfach weiter. Im Sand\n"
+        "verrät es nur noch seine Rückenflosse."),
+    [SPECIES_SHARPEDO_ETERNIA] = COMPOUND_STRING(
+        "Seine rostigen Platten stammen von\n"
+        "versunkenen Schiffen. Karawanen\n"
+        "fürchten das Geräusch seiner Säge im\n"
+        "Fels."),
+    [SPECIES_SWABLU_ETERNIA] = COMPOUND_STRING(
+        "Seine Schwingen sind kleine\n"
+        "Sturmwolken. Erschrickt es, regnet es\n"
+        "eine Minute lang, aber nur genau über\n"
+        "ihm."),
+    [SPECIES_ALTARIA_ETERNIA] = COMPOUND_STRING(
+        "Es singt vor jedem Gewitter. Die\n"
+        "Bauern von Eternia lassen ihre Fenster\n"
+        "offen, um den ersten Ton zu hören."),
+    [SPECIES_ARON_ETERNIA] = COMPOUND_STRING(
+        "Es wurde gemeißelt, um einen Tempel zu\n"
+        "bewachen. Nach tausend Jahren Schlaf\n"
+        "wuchs eine Wiese auf seinem Kopf."),
+    [SPECIES_LAIRON_ETERNIA] = COMPOUND_STRING(
+        "Die Zeichen auf ihm erzählen die\n"
+        "Geschichte seines Tempels. Deckt Moos\n"
+        "ein Wort zu, möchte es gebürstet\n"
+        "werden."),
+    [SPECIES_AGGRON_ETERNIA] = COMPOUND_STRING(
+        "Wo einst seine Hörner saßen, wachsen\n"
+        "zwei Bäume. Weil Vögel darin nisten,\n"
+        "geht es immer nur im Schritt."),
+    [SPECIES_GASTLY_ETERNIA] = COMPOUND_STRING(
+        "Es blieb zurück, als der Jahrmarkt\n"
+        "weiterzog. Es schmeckt nach Erdbeeren,\n"
+        "beißt aber zurück."),
+    [SPECIES_HAUNTER_ETERNIA] = COMPOUND_STRING(
+        "Mit klebrigen Händen stibitzt es Süßes\n"
+        "aus Taschen. Dafür lässt es einen Witz\n"
+        "da, der erst Tage später lustig ist."),
+    [SPECIES_GENGAR_ETERNIA] = COMPOUND_STRING(
+        "Der Direktor eines Zirkus, der nur um\n"
+        "Mitternacht erscheint. Wer über seine\n"
+        "Tricks lacht, darf wieder nach Hause."),
+    [SPECIES_BELDUM_ETERNIA] = COMPOUND_STRING(
+        "Es ist der Klöppel einer Glocke, die\n"
+        "am Meeresgrund liegt. Es sucht nach\n"
+        "ihr und schlägt zu jeder vollen\n"
+        "Stunde."),
+    [SPECIES_METANG_ETERNIA] = COMPOUND_STRING(
+        "Seine zwei Glocken sind aufeinander\n"
+        "gestimmt. Hat eine davon einen Sprung,\n"
+        "summt es den fehlenden Ton selbst."),
+    [SPECIES_METAGROSS_ETERNIA] = COMPOUND_STRING(
+        "Der Turm einer Kathedrale, die im Meer\n"
+        "versank. Läutet seine große Glocke,\n"
+        "legen sich die Wellen zur Ruhe."),
+    [SPECIES_WAILMER_ETERNIA] = COMPOUND_STRING(
+        "Es hüpft von Wolke zu Wolke und\n"
+        "verschluckt Sternschnuppen. Deshalb\n"
+        "glitzert sein Rücken."),
+    [SPECIES_WAILORD_ETERNIA] = COMPOUND_STRING(
+        "In klaren Nächten gleitet es über\n"
+        "Eternia. Seeleute richten sich nach\n"
+        "den Sternbildern auf seinem Rücken."),
+    [SPECIES_SKORUPI_ETERNIA] = COMPOUND_STRING(
+        "Ob Drache oder Skorpion, weiß niemand.\n"
+        "Es brüllt wie ein Drache, ist dabei\n"
+        "aber nur so laut wie eine Katze."),
+    [SPECIES_DRAPION_ETERNIA] = COMPOUND_STRING(
+        "Das Gift seiner zwei Schweife wird an\n"
+        "der Luft zu Nebel. Jagt es, leuchtet\n"
+        "das ganze Tal violett."),
+    [SPECIES_AGGRON_ETERNIA_MEGA] = COMPOUND_STRING(
+        "Auf den Schultern trägt es die letzten\n"
+        "Säulen seines Tempels. Wo es geht,\n"
+        "beginnt der Frühling früher."),
+    [SPECIES_GENGAR_ETERNIA_MEGA] = COMPOUND_STRING(
+        "Auf seinem Kopf dreht sich ein ganzes\n"
+        "Karussell. Die Fahrt ist umsonst, doch\n"
+        "niemand weiß, wie lange sie dauert."),
+    [SPECIES_METAGROSS_ETERNIA_MEGA] = COMPOUND_STRING(
+        "Acht Glocken umkreisen es, eine für\n"
+        "jeden versunkenen Turm. Zusammen\n"
+        "spielen sie ein Lied, das niemand\n"
+        "schrieb."),
     [SPECIES_ZARUDE] = COMPOUND_STRING(
         "Reißen die an seinem Körper wachsenden\n"
         "Ranken ab, werden sie zu Nährstoffen für\n"

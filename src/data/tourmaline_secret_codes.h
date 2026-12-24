@@ -353,4 +353,79 @@ static const struct SecretCode sSecretCodes[] =
         .message = COMPOUND_STRING("Spheal of Eternia invites you\nto a hot spring!"),
         .messageDE = COMPOUND_STRING("Eternia-Seemops lädt dich in\ndie heiße Quelle ein!"),
     },
+    // 27
+    {
+        .code = COMPOUND_STRING("SANDHAI"),
+        .rewards =
+        {
+            GIFT_MON(SPECIES_CARVANHA_ETERNIA, 5),
+        },
+        .message = COMPOUND_STRING("Carvanha of Eternia swims\nthrough the sand to you!"),
+        .messageDE = COMPOUND_STRING("Eternia-Kanivanha schwimmt durch\nden Sand zu dir!"),
+    },
+    // 28
+    {
+        .code = COMPOUND_STRING("GEWITTER"),
+        .rewards =
+        {
+            GIFT_MON(SPECIES_SWABLU_ETERNIA, 5),
+        },
+        .message = COMPOUND_STRING("Swablu of Eternia brings\nsome rain!"),
+        .messageDE = COMPOUND_STRING("Eternia-Wablu bringt etwas\nRegen mit!"),
+    },
+    // 29
+    {
+        .code = COMPOUND_STRING("WALDTEMPEL"),
+        .rewards =
+        {
+            GIFT_MON(SPECIES_ARON_ETERNIA, 5),
+            GIFT_ITEM(ITEM_LEAF_STONE, 1),
+            GIFT_ITEM(ITEM_AGGRONITE, 1),
+        },
+        .message = COMPOUND_STRING("Aron of Eternia guards\nyou now!"),
+        .messageDE = COMPOUND_STRING("Eternia-Stollunior bewacht jetzt\ndich!"),
+    },
+    // 30
+    {
+        .code = COMPOUND_STRING("ZUCKERWATTE"),
+        .rewards =
+        {
+            GIFT_MON(SPECIES_GASTLY_ETERNIA, 5),
+            GIFT_ITEM(ITEM_SHINY_STONE, 1),
+            GIFT_ITEM(ITEM_GENGARITE, 1),
+        },
+        .message = COMPOUND_STRING("Gastly of Eternia is sweet,\nbut it bites!"),
+        .messageDE = COMPOUND_STRING("Eternia-Nebulak ist süß,\naber es beißt!"),
+    },
+    // 31
+    {
+        .code = COMPOUND_STRING("GLOCKENTURM"),
+        .rewards =
+        {
+            GIFT_MON(SPECIES_BELDUM_ETERNIA, 5),
+            GIFT_ITEM(ITEM_METAGROSSITE, 1),
+        },
+        .message = COMPOUND_STRING("Beldum of Eternia rings\nfor you!"),
+        .messageDE = COMPOUND_STRING("Eternia-Tanhel läutet\nfür dich!"),
+    },
+    // 32
+    {
+        .code = COMPOUND_STRING("HIMMELSWAL"),
+        .rewards =
+        {
+            GIFT_MON(SPECIES_WAILMER_ETERNIA, 5),
+        },
+        .message = COMPOUND_STRING("Wailmer of Eternia comes down\nfrom the clouds!"),
+        .messageDE = COMPOUND_STRING("Eternia-Wailmer schwebt aus den\nWolken herab!"),
+    },
+    // 33
+    {
+        .code = COMPOUND_STRING("MANTIKOR"),
+        .rewards =
+        {
+            GIFT_MON(SPECIES_SKORUPI_ETERNIA, 5),
+        },
+        .message = COMPOUND_STRING("Skorupi of Eternia roars\nas loudly as it can!"),
+        .messageDE = COMPOUND_STRING("Eternia-Pionskora brüllt, so laut\nes nur kann!"),
+    },
 };

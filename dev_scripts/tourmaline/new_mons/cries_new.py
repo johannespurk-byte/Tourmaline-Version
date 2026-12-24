@@ -348,6 +348,187 @@ def walrein_eternia():
     finish('walrein_eternia', b, .3, .13, drive=1.25)
 
 
+BRONZE = ((1, 1), (2.4, .6), (3.0, .4), (4.5, .2))
+
+
+def carvanha_eternia():
+    b = B(.8)                                               # sand hisses, two snaps, a rasp
+    noise(b, 0, .3, .28, .3, att=.05, rel=.12)
+    for st in (.08, .2):
+        noise(b, st, .03, .5, .15, att=.001, rel=.025); chime(b, st, .07, 1244, .16)
+    throat(b, .28, .34, [(0, 420), (.3, 580), (1, 330)], [(0, 560), (1, 440)], [(0, 1350), (1, 1100)], growl=.7, rel=.12)
+    finish('carvanha_eternia', b, .14, .08, drive=1.15)
+
+
+def sharpedo_eternia():
+    b = B(1.15)                                             # a circular saw spins up into a roar
+    throat(b, 0, .5, [(0, 180), (1, 720)], [(0, 900), (1, 1700)], [(0, 2000), (1, 3000)], vol=.35, growl=.8, att=.1, rel=.15)
+    chime(b, .4, .5, 1661, .16, ((1, 1), (2.32, .6), (3.9, .4)))
+    throat(b, .36, .6, [(0, 210), (.25, 340), (1, 150)], [(0, 480), (.3, 700), (1, 400)], [(0, 1100), (.3, 1450), (1, 900)], growl=.75, vib=(26, .03), rel=.25)
+    noise(b, .5, .5, .2, .3, att=.1, rel=.3)
+    finish('sharpedo_eternia', b, .2, .1, drive=1.35)
+
+
+def swablu_eternia():
+    b = B(.75)                                              # a chirp that ends in a spark
+    throat(b, .02, .14, [(0, 1100), (.5, 1500), (1, 1300)], [(0, 1100), (1, 1350)], [(0, 2500), (1, 2600)], rel=.05)
+    throat(b, .2, .26, [(0, 1300), (.3, 1750), (1, 1150)], [(0, 1250), (1, 1050)], [(0, 2700), (1, 2300)], vib=(18, .05), rel=.1)
+    crackle(b, .3, .22, 8, .3, 1)
+    finish('swablu_eternia', b, .22, .09)
+
+
+def altaria_eternia():
+    b = B(1.4)                                              # a sung phrase, thunder far away
+    for st, d, h0, h1 in ((0, .2, 740, 880), (.22, .2, 880, 1040), (.44, .5, 1040, 830)):
+        throat(b, st, d, [(0, h0), (.6, h1), (1, h1 * .97)], [(0, 850), (1, 950)], [(0, 2000), (1, 2100)], vib=(7, .025), breath=.12, att=.03, rel=.08 if st < .4 else .25)
+    noise(b, .5, .8, .45, .92, att=.12, rel=.5, crackle=.01)
+    crackle(b, .5, .15, 8, .35, 4)
+    finish('altaria_eternia', b, .34, .13)
+
+
+def aron_eternia():
+    b = B(.8)                                               # stone on stone and a drowsy grunt
+    noise(b, 0, .2, .45, .8, att=.01, rel=.1, crackle=.03)
+    throat(b, .14, .14, [(0, 250), (1, 310)], [(0, 440), (1, 520)], [(0, 1000), (1, 1100)], growl=.5, rel=.05)
+    throat(b, .34, .3, [(0, 300), (.35, 390), (1, 260)], [(0, 500), (1, 420)], [(0, 1100), (1, 950)], growl=.4, rel=.12)
+    chime(b, .36, .35, 988, .14)
+    finish('aron_eternia', b, .2, .1)
+
+
+def lairon_eternia():
+    b = B(1.05)                                             # a slab is pushed aside, a long grumble, leaves
+    noise(b, 0, .4, .45, .86, att=.05, rel=.15, crackle=.02)
+    throat(b, .2, .6, [(0, 170), (.3, 245), (.7, 210), (1, 150)], [(0, 420), (.3, 540), (1, 380)], [(0, 950), (1, 850)], growl=.6, rel=.22)
+    noise(b, .5, .4, .16, .12, att=.12, rel=.2)
+    chime(b, .3, .5, 784, .15)
+    finish('lairon_eternia', b, .24, .11, drive=1.15)
+
+
+def aggron_eternia():
+    b = B(1.45)                                             # a temple gate opens
+    noise(b, 0, .7, .45, .9, att=.12, rel=.3, crackle=.02)
+    throat(b, .1, .35, [(0, 115), (.5, 160), (1, 135)], [(0, 380), (1, 450)], [(0, 850), (1, 950)], growl=.65, rel=.1)
+    throat(b, .48, .75, [(0, 145), (.25, 235), (.6, 200), (1, 100)], [(0, 440), (.3, 600), (1, 360)], [(0, 1000), (.3, 1200), (1, 800)], growl=.6, vib=(9, .03), rel=.32)
+    for i, hz in enumerate((587, 784, 880)):
+        chime(b, .5 + .13 * i, .7, hz, .13)
+    finish('aggron_eternia', b, .3, .13, drive=1.3)
+
+
+def aggron_eternia_mega():
+    b = B(1.8)                                              # the gate, a choir of stone, blossoms
+    noise(b, 0, 1.0, .42, .9, att=.15, rel=.5, crackle=.02)
+    brass(b, .3, 1.1, 98, .25, .15, .4); brass(b, .35, 1.0, 147, .16, .15, .4)
+    throat(b, .08, .4, [(0, 95), (.5, 140), (1, 115)], [(0, 380), (1, 450)], [(0, 850), (1, 950)], growl=.7, rel=.1)
+    throat(b, .5, 1.0, [(0, 125), (.25, 230), (.6, 190), (1, 82)], [(0, 440), (.3, 640), (1, 350)], [(0, 1000), (.3, 1300), (1, 780)], growl=.65, vib=(8, .03), rel=.4)
+    for i, hz in enumerate((1175, 1397, 1760, 2093)):
+        chime(b, .7 + .1 * i, .7, hz, .1)
+    finish('aggron_eternia_mega', b, .32, .14, drive=1.4)
+
+
+def gastly_eternia():
+    b = B(.85)                                              # a giggle and a pop
+    for i in range(4):
+        throat(b, .1 * i, .08, [(0, 900 - 50 * i), (.5, 1120 - 60 * i), (1, 900 - 50 * i)], [(0, 900), (1, 1000)], [(0, 2200), (1, 2100)], breath=.25, att=.008, rel=.035, seed=i)
+    bubble(b, .5, 560, .5); chime(b, .52, .25, 1760, .12)
+    finish('gastly_eternia', b, .36, .12)
+
+
+def haunter_eternia():
+    b = B(1.05)                                             # a laugh that slides away
+    for i in range(3):
+        throat(b, .13 * i, .11, [(0, 560), (.5, 740 + 50 * i), (1, 600)], [(0, 760), (1, 900)], [(0, 1800), (1, 1850)], growl=.25, breath=.2, att=.008, rel=.04, seed=i)
+    throat(b, .42, .45, [(0, 700), (.3, 950), (1, 420)], [(0, 900), (1, 520)], [(0, 2000), (1, 1300)], vib=(8, .07), breath=.25, rel=.22)
+    finish('haunter_eternia', b, .38, .13)
+
+
+def gengar_eternia():
+    b = B(1.3)                                              # a showman's laugh, a slide whistle, a drum
+    for i in range(4):
+        throat(b, .12 * i, .1, [(0, 330 + 30 * i), (.5, 450 + 30 * i), (1, 340 + 30 * i)], [(0, 700), (1, 860)], [(0, 1500), (1, 1600)], growl=.4, att=.006, rel=.035, seed=i)
+    throat(b, .52, .3, [(0, 600), (1, 1500)], [(0, 900), (1, 1800)], [(0, 2000), (1, 3000)], vol=.3, bright=.7, rel=.06)
+    throat(b, .58, .45, [(0, 420), (.3, 620), (1, 300)], [(0, 800), (.3, 980), (1, 560)], [(0, 1700), (1, 1300)], growl=.45, vib=(9, .06), rel=.2)
+    drum(b, .84, 120, .6, .2); chime(b, .84, .35, 2637, .12)
+    finish('gengar_eternia', b, .32, .12, drive=1.1)
+
+
+def gengar_eternia_mega():
+    b = B(1.8)                                              # an own little barrel organ figure and a huge laugh
+    for i, hz in enumerate((523, 784, 622, 932, 698, 1047)):
+        chime(b, .11 * i, .22, hz * 2, .14, ((1, 1), (2, .5), (3, .3)))
+    for i in range(5):
+        throat(b, .2 + .15 * i, .13, [(0, 230 + 22 * i), (.5, 340 + 25 * i), (1, 240 + 22 * i)], [(0, 640), (1, 820)], [(0, 1350), (1, 1500)], growl=.55, att=.006, rel=.045, seed=i)
+    throat(b, .98, .6, [(0, 360), (.25, 560), (1, 190)], [(0, 760), (.3, 960), (1, 480)], [(0, 1600), (1, 1100)], growl=.6, vib=(8, .07), rel=.28)
+    finish('gengar_eternia_mega', b, .36, .14, drive=1.25)
+
+
+def beldum_eternia():
+    b = B(.95)                                              # one stroke, one hum
+    chime(b, 0, .8, 880, .5, BRONZE)
+    throat(b, .12, .4, [(0, 440), (1, 430)], [(0, 480), (1, 560)], [(0, 1100), (1, 1200)], growl=.2, bright=.8, vib=(6, .01), rel=.2)
+    finish('beldum_eternia', b, .28, .12)
+
+
+def metang_eternia():
+    b = B(1.15)                                             # two tuned strokes and a metal voice
+    chime(b, 0, .8, 587, .45, BRONZE); chime(b, .2, .8, 740, .45, BRONZE)
+    throat(b, .3, .5, [(0, 220), (.3, 294), (1, 215)], [(0, 480), (.3, 620), (1, 440)], [(0, 1100), (1, 1000)], growl=.45, rel=.2)
+    finish('metang_eternia', b, .3, .12)
+
+
+def metagross_eternia():
+    b = B(1.7)                                              # the great bell over a deep machine
+    for st, hz in ((0, 196), (.38, 147), (.76, 196)):
+        chime(b, st, 1.1, hz, .5, BRONZE)
+    throat(b, .3, .9, [(0, 98), (.3, 147), (.7, 130), (1, 92)], [(0, 400), (.3, 540), (1, 360)], [(0, 900), (.3, 1150), (1, 800)], growl=.55, vib=(6, .02), rel=.35)
+    finish('metagross_eternia', b, .36, .15, drive=1.15)
+
+
+def metagross_eternia_mega():
+    b = B(1.9)                                              # eight bells, one after the other, then together
+    for i, hz in enumerate((392, 494, 440, 587, 523, 659, 587, 784)):
+        chime(b, .08 * i, .9, hz, .22, BRONZE)
+    chime(b, .7, 1.2, 98, .6, BRONZE)
+    throat(b, .55, 1.0, [(0, 98), (.25, 185), (.6, 156), (1, 80)], [(0, 420), (.3, 620), (1, 360)], [(0, 950), (.3, 1300), (1, 800)], growl=.6, vib=(7, .025), rel=.4)
+    finish('metagross_eternia_mega', b, .36, .15, drive=1.25)
+
+
+def wailmer_eternia():
+    b = B(1.0)                                              # a bouncing whale song among stars
+    throat(b, 0, .3, [(0, 330), (.6, 590), (1, 520)], [(0, 420), (1, 560)], [(0, 1050), (1, 1250)], bright=.75, vib=(5, .02), att=.05, rel=.12)
+    throat(b, .34, .42, [(0, 560), (.4, 400), (1, 640)], [(0, 540), (1, 600)], [(0, 1200), (1, 1300)], bright=.75, vib=(5, .03), att=.05, rel=.2)
+    for i, hz in enumerate((2093, 2637, 3136)):
+        chime(b, .3 + .12 * i, .4, hz, .1)
+    finish('wailmer_eternia', b, .4, .15)
+
+
+def wailord_eternia():
+    b = B(1.8)                                              # a long song high above the clouds
+    noise(b, 0, 1.5, .12, .5, att=.5, rel=.7)
+    throat(b, .05, .7, [(0, 130), (.5, 247), (1, 220)], [(0, 360), (1, 480)], [(0, 850), (1, 1000)], bright=.7, vib=(4, .02), att=.12, rel=.25)
+    throat(b, .7, .9, [(0, 233), (.3, 370), (.7, 330), (1, 165)], [(0, 470), (.4, 560), (1, 380)], [(0, 1050), (1, 850)], bright=.7, vib=(4, .035), att=.1, rel=.42)
+    for i, hz in enumerate((1568, 2093, 2637)):
+        chime(b, .8 + .16 * i, .5, hz, .08)
+    finish('wailord_eternia', b, .42, .17)
+
+
+def skorupi_eternia():
+    b = B(.8)                                               # claws click, a roar as loud as a cat
+    for i in range(4):
+        noise(b, .05 * i, .016, .45, .08, att=.001, rel=.013, seed=i)
+    throat(b, .22, .42, [(0, 640), (.25, 900), (1, 520)], [(0, 700), (.3, 960), (1, 560)], [(0, 1700), (1, 1400)], growl=.65, vib=(28, .04), rel=.16)
+    finish('skorupi_eternia', b, .16, .08, drive=1.1)
+
+
+def drapion_eternia():
+    b = B(1.4)                                              # wing beats, a rattling double roar, hissing poison
+    for st in (0, .17):
+        noise(b, st, .13, .35, .7, att=.04, rel=.07)
+    throat(b, .28, .25, [(0, 240), (.5, 350), (1, 290)], [(0, 560), (1, 680)], [(0, 1250), (1, 1400)], growl=.75, rel=.06)
+    throat(b, .55, .62, [(0, 280), (.25, 470), (.6, 400), (1, 200)], [(0, 600), (.3, 860), (1, 480)], [(0, 1350), (.3, 1650), (1, 1050)], growl=.7, vib=(30, .04), rel=.26)
+    noise(b, .85, .45, .22, .06, att=.12, rel=.28)
+    finish('drapion_eternia', b, .22, .1, drive=1.35)
+
+
 if __name__ == '__main__':
     todo = [plaguin, plaguin_mega, valoreon, phanteon, draceon, chitineon, ferreon, lithoreon, terreon, toxeon, soneon, zephyreon, mareep_eternia, flaaffy_eternia, ampharos_eternia]
     todo += [f for n, f in list(globals().items()) if n.endswith(('_eternia', '_eternia_mega')) and f not in todo]

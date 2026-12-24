@@ -2672,6 +2672,26 @@ gCryTable::
 	cry Cry_WalreinEternia
 	cry Cry_CoalossalEterniaMega
 	cry Cry_ButterfreeEterniaMega
+	cry Cry_CarvanhaEternia
+	cry Cry_SharpedoEternia
+	cry Cry_SwabluEternia
+	cry Cry_AltariaEternia
+	cry Cry_AronEternia
+	cry Cry_LaironEternia
+	cry Cry_AggronEternia
+	cry Cry_GastlyEternia
+	cry Cry_HaunterEternia
+	cry Cry_GengarEternia
+	cry Cry_BeldumEternia
+	cry Cry_MetangEternia
+	cry Cry_MetagrossEternia
+	cry Cry_WailmerEternia
+	cry Cry_WailordEternia
+	cry Cry_SkorupiEternia
+	cry Cry_DrapionEternia
+	cry Cry_AggronEterniaMega
+	cry Cry_GengarEterniaMega
+	cry Cry_MetagrossEterniaMega
 .endif @ P_CRIES_ENABLED
 
 	.align 2
@@ -5348,4 +5368,24 @@ gCryTable_Reverse::
 	cry_reverse Cry_WalreinEternia
 	cry_reverse Cry_CoalossalEterniaMega
 	cry_reverse Cry_ButterfreeEterniaMega
+	cry_reverse Cry_CarvanhaEternia
+	cry_reverse Cry_SharpedoEternia
+	cry_reverse Cry_SwabluEternia
+	cry_reverse Cry_AltariaEternia
+	cry_reverse Cry_AronEternia
+	cry_reverse Cry_LaironEternia
+	cry_reverse Cry_AggronEternia
+	cry_reverse Cry_GastlyEternia
+	cry_reverse Cry_HaunterEternia
+	cry_reverse Cry_GengarEternia
+	cry_reverse Cry_BeldumEternia
+	cry_reverse Cry_MetangEternia
+	cry_reverse Cry_MetagrossEternia
+	cry_reverse Cry_WailmerEternia
+	cry_reverse Cry_WailordEternia
+	cry_reverse Cry_SkorupiEternia
+	cry_reverse Cry_DrapionEternia
+	cry_reverse Cry_AggronEterniaMega
+	cry_reverse Cry_GengarEterniaMega
+	cry_reverse Cry_MetagrossEterniaMega
 .endif @ P_CRIES_ENABLED

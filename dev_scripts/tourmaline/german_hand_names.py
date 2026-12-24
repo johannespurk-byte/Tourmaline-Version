@@ -359,3 +359,27 @@ HAND_NAMES.update({
     'SPECIES_COALOSSAL_ETERNIA_MEGA': 'Montecarbo',
     'SPECIES_BUTTERFREE_ETERNIA_MEGA': 'Smettbo',
 })
+
+# Tourmaline: names from new_mons/new_data.py
+HAND_NAMES.update({
+    'SPECIES_CARVANHA_ETERNIA': 'Kanivanha',
+    'SPECIES_SHARPEDO_ETERNIA': 'Tohaido',
+    'SPECIES_SWABLU_ETERNIA': 'Wablu',
+    'SPECIES_ALTARIA_ETERNIA': 'Altaria',
+    'SPECIES_ARON_ETERNIA': 'Stollunior',
+    'SPECIES_LAIRON_ETERNIA': 'Stollrak',
+    'SPECIES_AGGRON_ETERNIA': 'Stolloss',
+    'SPECIES_GASTLY_ETERNIA': 'Nebulak',
+    'SPECIES_HAUNTER_ETERNIA': 'Alpollo',
+    'SPECIES_GENGAR_ETERNIA': 'Gengar',
+    'SPECIES_BELDUM_ETERNIA': 'Tanhel',
+    'SPECIES_METANG_ETERNIA': 'Metang',
+    'SPECIES_METAGROSS_ETERNIA': 'Metagross',
+    'SPECIES_WAILMER_ETERNIA': 'Wailmer',
+    'SPECIES_WAILORD_ETERNIA': 'Wailord',
+    'SPECIES_SKORUPI_ETERNIA': 'Pionskora',
+    'SPECIES_DRAPION_ETERNIA': 'Piondragi',
+    'SPECIES_AGGRON_ETERNIA_MEGA': 'Stolloss',
+    'SPECIES_GENGAR_ETERNIA_MEGA': 'Gengar',
+    'SPECIES_METAGROSS_ETERNIA_MEGA': 'Metagross',
+})

@@ -459,3 +459,27 @@ HAND_SPECIES.update({
     'COALOSSAL_ETERNIA_MEGA': 'Sein ganzer Körper ist eine riesige Kristalldruse. Zwischen den Spitzen springen Blitze, die nie den Boden berühren.',
     'BUTTERFREE_ETERNIA_MEGA': 'Mondlicht fällt durch seine Flügel wie durch Kirchenfenster. In seiner Laterne hält es eine einzelne Seele warm.',
 })
+
+# Tourmaline: texts from new_mons/new_data.py
+HAND_SPECIES.update({
+    'CARVANHA_ETERNIA': 'Als das Meer der Wüste austrocknete, schwamm es einfach weiter. Im Sand verrät es nur noch seine Rückenflosse.',
+    'SHARPEDO_ETERNIA': 'Seine rostigen Platten stammen von versunkenen Schiffen. Karawanen fürchten das Geräusch seiner Säge im Fels.',
+    'SWABLU_ETERNIA': 'Seine Schwingen sind kleine Sturmwolken. Erschrickt es, regnet es eine Minute lang, aber nur genau über ihm.',
+    'ALTARIA_ETERNIA': 'Es singt vor jedem Gewitter. Die Bauern von Eternia lassen ihre Fenster offen, um den ersten Ton zu hören.',
+    'ARON_ETERNIA': 'Es wurde gemeißelt, um einen Tempel zu bewachen. Nach tausend Jahren Schlaf wuchs eine Wiese auf seinem Kopf.',
+    'LAIRON_ETERNIA': 'Die Zeichen auf ihm erzählen die Geschichte seines Tempels. Deckt Moos ein Wort zu, möchte es gebürstet werden.',
+    'AGGRON_ETERNIA': 'Wo einst seine Hörner saßen, wachsen zwei Bäume. Weil Vögel darin nisten, geht es immer nur im Schritt.',
+    'GASTLY_ETERNIA': 'Es blieb zurück, als der Jahrmarkt weiterzog. Es schmeckt nach Erdbeeren, beißt aber zurück.',
+    'HAUNTER_ETERNIA': 'Mit klebrigen Händen stibitzt es Süßes aus Taschen. Dafür lässt es einen Witz da, der erst Tage später lustig ist.',
+    'GENGAR_ETERNIA': 'Der Direktor eines Zirkus, der nur um Mitternacht erscheint. Wer über seine Tricks lacht, darf wieder nach Hause.',
+    'BELDUM_ETERNIA': 'Es ist der Klöppel einer Glocke, die am Meeresgrund liegt. Es sucht nach ihr und schlägt zu jeder vollen Stunde.',
+    'METANG_ETERNIA': 'Seine zwei Glocken sind aufeinander gestimmt. Hat eine davon einen Sprung, summt es den fehlenden Ton selbst.',
+    'METAGROSS_ETERNIA': 'Der Turm einer Kathedrale, die im Meer versank. Läutet seine große Glocke, legen sich die Wellen zur Ruhe.',
+    'WAILMER_ETERNIA': 'Es hüpft von Wolke zu Wolke und verschluckt Sternschnuppen. Deshalb glitzert sein Rücken.',
+    'WAILORD_ETERNIA': 'In klaren Nächten gleitet es über Eternia. Seeleute richten sich nach den Sternbildern auf seinem Rücken.',
+    'SKORUPI_ETERNIA': 'Ob Drache oder Skorpion, weiß niemand. Es brüllt wie ein Drache, ist dabei aber nur so laut wie eine Katze.',
+    'DRAPION_ETERNIA': 'Das Gift seiner zwei Schweife wird an der Luft zu Nebel. Jagt es, leuchtet das ganze Tal violett.',
+    'AGGRON_ETERNIA_MEGA': 'Auf den Schultern trägt es die letzten Säulen seines Tempels. Wo es geht, beginnt der Frühling früher.',
+    'GENGAR_ETERNIA_MEGA': 'Auf seinem Kopf dreht sich ein ganzes Karussell. Die Fahrt ist umsonst, doch niemand weiß, wie lange sie dauert.',
+    'METAGROSS_ETERNIA_MEGA': 'Acht Glocken umkreisen es, eine für jeden versunkenen Turm. Zusammen spielen sie ein Lied, das niemand schrieb.',
+})

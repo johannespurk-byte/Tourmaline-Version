@@ -1,4 +1,6 @@
 #include "global.h"
+#include "field_weather.h"
+#include "constants/weather.h"
 #include "battle.h"
 #include "daycare.h"
 #include "event_data.h"
@@ -128,6 +130,61 @@ TEST("Tourmaline: evolutions of the forms of Eternia, package 2")
         CreateMon(&gParties[B_TRAINER_PLAYER][0], evos[k][0], evos[k][1], 1, OTID_STRUCT_PLAYER_ID);
         EXPECT_EQ(GetEvolutionTargetSpecies(&gParties[B_TRAINER_PLAYER][0], mode, evos[k][2], NULL, &canStop, CHECK_EVO), evos[k][0] + 1);
     }
+}
+
+TEST("Tourmaline: package 3 of the forms of Eternia belongs to the originals")
+{
+    static const u16 orig[] = {
+        SPECIES_CARVANHA, SPECIES_SHARPEDO, SPECIES_SWABLU, SPECIES_ALTARIA, SPECIES_ARON, SPECIES_LAIRON, SPECIES_AGGRON, SPECIES_GASTLY, SPECIES_HAUNTER, SPECIES_GENGAR,
+        SPECIES_BELDUM, SPECIES_METANG, SPECIES_METAGROSS, SPECIES_WAILMER, SPECIES_WAILORD, SPECIES_SKORUPI, SPECIES_DRAPION,
+    };
+
+    for (u32 k = 0; k < ARRAY_COUNT(orig); k++)
+    {
+        u32 form = SPECIES_CARVANHA_ETERNIA + k;
+        const struct SpeciesInfo *a = &gSpeciesInfo[orig[k]], *b = &gSpeciesInfo[form];
+        EXPECT(a->formSpeciesIdTable == b->formSpeciesIdTable);
+        EXPECT_EQ(b->formSpeciesIdTable[0], orig[k]);
+        EXPECT_EQ(SpeciesToNationalPokedexNum(form), SpeciesToNationalPokedexNum(orig[k]));
+        EXPECT_EQ(a->baseHP + a->baseAttack + a->baseDefense + a->baseSpeed + a->baseSpAttack + a->baseSpDefense,
+                  b->baseHP + b->baseAttack + b->baseDefense + b->baseSpeed + b->baseSpAttack + b->baseSpDefense);
+        EXPECT_EQ(a->genderRatio, b->genderRatio);
+        EXPECT((u32)b->cryId != CRY_NONE && (u32)a->cryId != (u32)b->cryId);
+        EXPECT(b->frontPic != NULL && b->backPic != NULL && b->overworldData.images != NULL);
+    }
+    EXPECT_EQ(GetEggSpecies(SPECIES_SHARPEDO_ETERNIA), SPECIES_CARVANHA_ETERNIA);
+    EXPECT_EQ(GetEggSpecies(SPECIES_AGGRON_ETERNIA), SPECIES_ARON_ETERNIA);
+    EXPECT_EQ(GetEggSpecies(SPECIES_METAGROSS_ETERNIA), SPECIES_BELDUM_ETERNIA);
+    EXPECT_EQ(GetEggSpecies(SPECIES_METAGROSS), SPECIES_BELDUM);
+}
+
+TEST("Tourmaline: evolutions of the forms of Eternia, package 3")
+{
+    static const u16 evos[][3] = { // species, level, item
+        {SPECIES_SWABLU_ETERNIA, 35, ITEM_NONE}, {SPECIES_ARON_ETERNIA, 32, ITEM_NONE}, {SPECIES_LAIRON_ETERNIA, 32, ITEM_LEAF_STONE}, {SPECIES_GASTLY_ETERNIA, 25, ITEM_NONE},
+        {SPECIES_HAUNTER_ETERNIA, 25, ITEM_SHINY_STONE}, {SPECIES_BELDUM_ETERNIA, 20, ITEM_NONE}, {SPECIES_METANG_ETERNIA, 42, ITEM_NONE}, {SPECIES_SKORUPI_ETERNIA, 40, ITEM_NONE},
+    };
+    bool32 canStop;
+
+    for (u32 k = 0; k < ARRAY_COUNT(evos); k++)
+    {
+        enum EvolutionMode mode = evos[k][2] ? EVO_MODE_ITEM_USE : EVO_MODE_NORMAL;
+        CreateMon(&gParties[B_TRAINER_PLAYER][0], evos[k][0], evos[k][1], 1, OTID_STRUCT_PLAYER_ID);
+        EXPECT_EQ(GetEvolutionTargetSpecies(&gParties[B_TRAINER_PLAYER][0], mode, evos[k][2], NULL, &canStop, CHECK_EVO), evos[k][0] + 1);
+    }
+}
+
+TEST("Tourmaline: Carvanha of Eternia evolves in a sandstorm only")
+{
+    u32 old = gWeatherPtr->currWeather, shouldEvolve;
+    bool32 canStop;
+    PARAMETRIZE { shouldEvolve = FALSE; }
+    PARAMETRIZE { shouldEvolve = TRUE; }
+
+    gWeatherPtr->currWeather = shouldEvolve ? WEATHER_SANDSTORM : WEATHER_NONE;
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_CARVANHA_ETERNIA, 30, 1, OTID_STRUCT_PLAYER_ID);
+    EXPECT_EQ(GetEvolutionTargetSpecies(&gParties[B_TRAINER_PLAYER][0], EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStop, CHECK_EVO), shouldEvolve ? SPECIES_SHARPEDO_ETERNIA : SPECIES_NONE);
+    gWeatherPtr->currWeather = old;
 }
 
 TEST("Tourmaline: Infinite Candy, Infinite Repel and PokeVial are never used up")

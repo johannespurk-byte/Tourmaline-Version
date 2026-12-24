@@ -879,7 +879,7 @@
               {
                 "min_level": 19,
                 "max_level": 19,
-                "species": "SPECIES_BALTOY"
+                "species": "SPECIES_CARVANHA_ETERNIA"
               },
               {
                 "min_level": 21,
@@ -3427,7 +3427,7 @@
               {
                 "min_level": 27,
                 "max_level": 27,
-                "species": "SPECIES_LINOONE"
+                "species": "SPECIES_SWABLU_ETERNIA"
               },
               {
                 "min_level": 26,
@@ -3586,7 +3586,7 @@
               {
                 "min_level": 26,
                 "max_level": 26,
-                "species": "SPECIES_ODDISH"
+                "species": "SPECIES_ARON_ETERNIA"
               },
               {
                 "min_level": 27,
@@ -3740,7 +3740,7 @@
               {
                 "min_level": 26,
                 "max_level": 26,
-                "species": "SPECIES_ODDISH"
+                "species": "SPECIES_GASTLY_ETERNIA"
               },
               {
                 "min_level": 28,
@@ -4941,12 +4941,12 @@
               {
                 "min_level": 15,
                 "max_level": 25,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_WAILMER_ETERNIA"
               },
               {
                 "min_level": 25,
                 "max_level": 30,
-                "species": "SPECIES_PELIPPER"
+                "species": "SPECIES_WAILMER_ETERNIA"
               },
               {
                 "min_level": 25,
@@ -7613,7 +7613,7 @@
               {
                 "min_level": 14,
                 "max_level": 14,
-                "species": "SPECIES_ZUBAT"
+                "species": "SPECIES_SKORUPI_ETERNIA"
               },
               {
                 "min_level": 16,
@@ -8075,7 +8075,7 @@
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_ZUBAT"
+                "species": "SPECIES_BELDUM_ETERNIA"
               },
               {
                 "min_level": 30,
@@ -8144,7 +8144,7 @@
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_ZUBAT"
+                "species": "SPECIES_BELDUM_ETERNIA"
               },
               {
                 "min_level": 30,
@@ -8213,7 +8213,7 @@
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_ZUBAT"
+                "species": "SPECIES_BELDUM_ETERNIA"
               },
               {
                 "min_level": 30,
@@ -8367,7 +8367,7 @@
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_ZUBAT"
+                "species": "SPECIES_BELDUM_ETERNIA"
               },
               {
                 "min_level": 30,
