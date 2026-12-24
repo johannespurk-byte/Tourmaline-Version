@@ -674,6 +674,171 @@ static const u16 sZephyreonTeachableLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 
+static const struct LevelUpMove sMareepEterniaLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_MOVE( 4, MOVE_CONFUSION),
+    LEVEL_UP_MOVE( 8, MOVE_HYPNOSIS),
+    LEVEL_UP_MOVE(11, MOVE_SWIFT),
+    LEVEL_UP_MOVE(15, MOVE_COTTON_SPORE),
+    LEVEL_UP_MOVE(18, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(22, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(25, MOVE_CALM_MIND),
+    LEVEL_UP_MOVE(29, MOVE_DREAM_EATER),
+    LEVEL_UP_MOVE(32, MOVE_COTTON_GUARD),
+    LEVEL_UP_MOVE(36, MOVE_PSYCHIC),
+    LEVEL_UP_MOVE(40, MOVE_LIGHT_SCREEN),
+    LEVEL_UP_MOVE(45, MOVE_FUTURE_SIGHT),
+    LEVEL_UP_END
+};
+
+static const u16 sMareepEterniaTeachableLearnset[] = {
+    MOVE_ATTRACT,
+    MOVE_BODY_SLAM,
+    MOVE_CALM_MIND,
+    MOVE_DOUBLE_EDGE,
+    MOVE_DOUBLE_TEAM,
+    MOVE_DREAM_EATER,
+    MOVE_ENDURE,
+    MOVE_FACADE,
+    MOVE_FLASH,
+    MOVE_FRUSTRATION,
+    MOVE_HIDDEN_POWER,
+    MOVE_LIGHT_SCREEN,
+    MOVE_MIMIC,
+    MOVE_PROTECT,
+    MOVE_PSYCHIC,
+    MOVE_RAIN_DANCE,
+    MOVE_REFLECT,
+    MOVE_REST,
+    MOVE_RETURN,
+    MOVE_SAFEGUARD,
+    MOVE_SECRET_POWER,
+    MOVE_SHADOW_BALL,
+    MOVE_SKILL_SWAP,
+    MOVE_SLEEP_TALK,
+    MOVE_SNORE,
+    MOVE_SUBSTITUTE,
+    MOVE_SWAGGER,
+    MOVE_SWIFT,
+    MOVE_TAUNT,
+    MOVE_THIEF,
+    MOVE_TOXIC,
+    MOVE_UNAVAILABLE,
+};
+
+static const struct LevelUpMove sFlaaffyEterniaLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
+    LEVEL_UP_MOVE( 1, MOVE_HYPNOSIS),
+    LEVEL_UP_MOVE(11, MOVE_SWIFT),
+    LEVEL_UP_MOVE(16, MOVE_COTTON_SPORE),
+    LEVEL_UP_MOVE(20, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(25, MOVE_SNARL),
+    LEVEL_UP_MOVE(29, MOVE_CALM_MIND),
+    LEVEL_UP_MOVE(34, MOVE_DREAM_EATER),
+    LEVEL_UP_MOVE(38, MOVE_COTTON_GUARD),
+    LEVEL_UP_MOVE(43, MOVE_PSYCHIC),
+    LEVEL_UP_MOVE(47, MOVE_DARK_PULSE),
+    LEVEL_UP_MOVE(52, MOVE_FUTURE_SIGHT),
+    LEVEL_UP_END
+};
+
+static const u16 sFlaaffyEterniaTeachableLearnset[] = {
+    MOVE_ATTRACT,
+    MOVE_BODY_SLAM,
+    MOVE_CALM_MIND,
+    MOVE_DARK_PULSE,
+    MOVE_DOUBLE_EDGE,
+    MOVE_DOUBLE_TEAM,
+    MOVE_DREAM_EATER,
+    MOVE_ENDURE,
+    MOVE_FACADE,
+    MOVE_FLASH,
+    MOVE_FRUSTRATION,
+    MOVE_HIDDEN_POWER,
+    MOVE_LIGHT_SCREEN,
+    MOVE_MIMIC,
+    MOVE_PROTECT,
+    MOVE_PSYCHIC,
+    MOVE_RAIN_DANCE,
+    MOVE_REFLECT,
+    MOVE_REST,
+    MOVE_RETURN,
+    MOVE_SAFEGUARD,
+    MOVE_SECRET_POWER,
+    MOVE_SHADOW_BALL,
+    MOVE_SKILL_SWAP,
+    MOVE_SLEEP_TALK,
+    MOVE_SNORE,
+    MOVE_SUBSTITUTE,
+    MOVE_SWAGGER,
+    MOVE_SWIFT,
+    MOVE_TAUNT,
+    MOVE_THIEF,
+    MOVE_TOXIC,
+    MOVE_UNAVAILABLE,
+};
+
+static const struct LevelUpMove sAmpharosEterniaLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 0, MOVE_NIGHTFALL),
+    LEVEL_UP_MOVE( 1, MOVE_MOONBLAST),
+    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
+    LEVEL_UP_MOVE( 1, MOVE_HYPNOSIS),
+    LEVEL_UP_MOVE( 1, MOVE_SWIFT),
+    LEVEL_UP_MOVE(16, MOVE_COTTON_SPORE),
+    LEVEL_UP_MOVE(20, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(25, MOVE_SNARL),
+    LEVEL_UP_MOVE(29, MOVE_CALM_MIND),
+    LEVEL_UP_MOVE(35, MOVE_DREAM_EATER),
+    LEVEL_UP_MOVE(40, MOVE_COTTON_GUARD),
+    LEVEL_UP_MOVE(46, MOVE_PSYCHIC),
+    LEVEL_UP_MOVE(51, MOVE_DARK_PULSE),
+    LEVEL_UP_MOVE(57, MOVE_FUTURE_SIGHT),
+    LEVEL_UP_MOVE(62, MOVE_MOONBLAST),
+    LEVEL_UP_END
+};
+
+static const u16 sAmpharosEterniaTeachableLearnset[] = {
+    MOVE_ATTRACT,
+    MOVE_BODY_SLAM,
+    MOVE_BRICK_BREAK,
+    MOVE_CALM_MIND,
+    MOVE_DARK_PULSE,
+    MOVE_DOUBLE_EDGE,
+    MOVE_DOUBLE_TEAM,
+    MOVE_DREAM_EATER,
+    MOVE_ENDURE,
+    MOVE_FACADE,
+    MOVE_FLASH,
+    MOVE_FRUSTRATION,
+    MOVE_HIDDEN_POWER,
+    MOVE_HYPER_BEAM,
+    MOVE_LIGHT_SCREEN,
+    MOVE_MIMIC,
+    MOVE_PROTECT,
+    MOVE_PSYCHIC,
+    MOVE_RAIN_DANCE,
+    MOVE_REFLECT,
+    MOVE_REST,
+    MOVE_RETURN,
+    MOVE_SAFEGUARD,
+    MOVE_SECRET_POWER,
+    MOVE_SHADOW_BALL,
+    MOVE_SKILL_SWAP,
+    MOVE_SLEEP_TALK,
+    MOVE_SNORE,
+    MOVE_STRENGTH,
+    MOVE_SUBSTITUTE,
+    MOVE_SWAGGER,
+    MOVE_SWIFT,
+    MOVE_TAUNT,
+    MOVE_THIEF,
+    MOVE_TOXIC,
+    MOVE_UNAVAILABLE,
+};
+
 #if OW_POKEMON_OBJECT_EVENTS
 static const struct SpriteFrameImage sPicTable_Plaguin[] = {
     overworld_ascending_frames(gObjectEventPic_Plaguin, 4, 4),
@@ -707,5 +872,14 @@ static const struct SpriteFrameImage sPicTable_Soneon[] = {
 };
 static const struct SpriteFrameImage sPicTable_Zephyreon[] = {
     overworld_ascending_frames(gObjectEventPic_Zephyreon, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_MareepEternia[] = {
+    overworld_ascending_frames(gObjectEventPic_MareepEternia, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_FlaaffyEternia[] = {
+    overworld_ascending_frames(gObjectEventPic_FlaaffyEternia, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_AmpharosEternia[] = {
+    overworld_ascending_frames(gObjectEventPic_AmpharosEternia, 4, 4),
 };
 #endif //OW_POKEMON_OBJECT_EVENTS

@@ -122,8 +122,34 @@ def zephyreon():
     finish('zephyreon', b, .25, .1)
 
 
+def mareep_eternia():
+    b = B(.95)                                              # a sleepy bleat and a music box
+    for i, hz in enumerate((1568, 1319, 1047)):
+        chime(b, .1 * i, .5, hz, .16)
+    throat(b, .12, .55, [(0, 520), (.25, 640), (1, 430)], [(0, 700), (1, 560)], [(0, 1600), (1, 1300)], growl=.2, vib=(9, .06), breath=.15, rel=.25)
+    finish('mareep_eternia', b, .28, .12)
+
+
+def flaaffy_eternia():
+    b = B(1.05)                                             # two bleats, the second one drifts off
+    throat(b, 0, .2, [(0, 480), (.4, 600), (1, 520)], [(0, 680), (1, 600)], [(0, 1550), (1, 1400)], growl=.25, vib=(10, .06), rel=.08)
+    throat(b, .26, .6, [(0, 540), (.2, 720), (1, 400)], [(0, 720), (1, 520)], [(0, 1650), (1, 1200)], growl=.2, vib=(8, .07), breath=.2, rel=.3)
+    for i, hz in enumerate((1175, 1568, 1976)):
+        chime(b, .3 + .12 * i, .5, hz, .14)
+    finish('flaaffy_eternia', b, .3, .12)
+
+
+def ampharos_eternia():
+    b = B(1.5)                                              # a deep lullaby call under slow bells
+    for i, hz in enumerate((392, 494, 587, 784)):
+        chime(b, .16 * i, .9, hz * 2, .15)
+    throat(b, .05, .45, [(0, 300), (.4, 390), (1, 340)], [(0, 520), (1, 600)], [(0, 1150), (1, 1250)], growl=.25, vib=(6, .03), rel=.15)
+    throat(b, .5, .75, [(0, 360), (.3, 500), (1, 250)], [(0, 600), (.3, 720), (1, 440)], [(0, 1300), (1, 950)], growl=.25, vib=(5, .05), breath=.2, rel=.4)
+    finish('ampharos_eternia', b, .36, .15)
+
+
 if __name__ == '__main__':
-    todo = [plaguin, plaguin_mega, valoreon, phanteon, draceon, chitineon, ferreon, lithoreon, terreon, toxeon, soneon, zephyreon]
+    todo = [plaguin, plaguin_mega, valoreon, phanteon, draceon, chitineon, ferreon, lithoreon, terreon, toxeon, soneon, zephyreon, mareep_eternia, flaaffy_eternia, ampharos_eternia]
     for f in todo:
         if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]:
             f()

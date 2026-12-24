@@ -656,11 +656,24 @@ static const u16 sFeraligatrFormSpeciesIdTable[] = {
 #endif //P_FAMILY_TOTODILE
 
 #if P_FAMILY_MAREEP
+static const u16 sMareepFormSpeciesIdTable[] = {
+    SPECIES_MAREEP,
+    SPECIES_MAREEP_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+
+static const u16 sFlaaffyFormSpeciesIdTable[] = {
+    SPECIES_FLAAFFY,
+    SPECIES_FLAAFFY_ETERNIA, // Tourmaline
+    FORM_SPECIES_END,
+};
+
 static const u16 sAmpharosFormSpeciesIdTable[] = {
     SPECIES_AMPHAROS,
 #if P_MEGA_EVOLUTIONS
     SPECIES_AMPHAROS_MEGA,
 #endif
+    SPECIES_AMPHAROS_ETERNIA, // Tourmaline
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_MAREEP

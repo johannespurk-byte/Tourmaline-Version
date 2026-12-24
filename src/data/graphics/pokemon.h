@@ -28349,3 +28349,50 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u32 gMonBackPic_PlaguinMega[] = INCGFX_U32("graphics/pokemon/plaguin/mega/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_PlaguinMega[] = INCGFX_U16("graphics/pokemon/plaguin/mega/shiny.pal", ".gbapal");
     const u8 gMonIcon_PlaguinMega[] = INCGFX_U8("graphics/pokemon/plaguin/mega/icon.png", ".4bpp.rlfast");
+
+// Tourmaline: more Pokemon of Eternia (dev_scripts/tourmaline/new_mons)
+    const u32 gMonFrontPic_MareepEternia[] = INCGFX_U32("graphics/pokemon/mareep/eternia/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_MareepEternia[] = INCGFX_U16("graphics/pokemon/mareep/eternia/normal.pal", ".gbapal");
+    const u32 gMonBackPic_MareepEternia[] = INCGFX_U32("graphics/pokemon/mareep/eternia/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_MareepEternia[] = INCGFX_U16("graphics/pokemon/mareep/eternia/shiny.pal", ".gbapal");
+    const u8 gMonIcon_MareepEternia[] = INCGFX_U8("graphics/pokemon/mareep/eternia/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_MareepEternia[] = INCGFX_U8("graphics/pokemon/mareep/eternia/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_MareepEternia[] = INCGFX_COMP("graphics/pokemon/mareep/eternia/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_MareepEternia[] = INCGFX_U16("graphics/pokemon/mareep/eternia/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_MareepEternia[] = INCGFX_U16("graphics/pokemon/mareep/eternia/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_FlaaffyEternia[] = INCGFX_U32("graphics/pokemon/flaaffy/eternia/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_FlaaffyEternia[] = INCGFX_U16("graphics/pokemon/flaaffy/eternia/normal.pal", ".gbapal");
+    const u32 gMonBackPic_FlaaffyEternia[] = INCGFX_U32("graphics/pokemon/flaaffy/eternia/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_FlaaffyEternia[] = INCGFX_U16("graphics/pokemon/flaaffy/eternia/shiny.pal", ".gbapal");
+    const u8 gMonIcon_FlaaffyEternia[] = INCGFX_U8("graphics/pokemon/flaaffy/eternia/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_FlaaffyEternia[] = INCGFX_U8("graphics/pokemon/flaaffy/eternia/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_FlaaffyEternia[] = INCGFX_COMP("graphics/pokemon/flaaffy/eternia/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_FlaaffyEternia[] = INCGFX_U16("graphics/pokemon/flaaffy/eternia/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_FlaaffyEternia[] = INCGFX_U16("graphics/pokemon/flaaffy/eternia/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+    const u32 gMonFrontPic_AmpharosEternia[] = INCGFX_U32("graphics/pokemon/ampharos/eternia/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_AmpharosEternia[] = INCGFX_U16("graphics/pokemon/ampharos/eternia/normal.pal", ".gbapal");
+    const u32 gMonBackPic_AmpharosEternia[] = INCGFX_U32("graphics/pokemon/ampharos/eternia/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_AmpharosEternia[] = INCGFX_U16("graphics/pokemon/ampharos/eternia/shiny.pal", ".gbapal");
+    const u8 gMonIcon_AmpharosEternia[] = INCGFX_U8("graphics/pokemon/ampharos/eternia/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_AmpharosEternia[] = INCGFX_U8("graphics/pokemon/ampharos/eternia/footprint.png", ".1bpp");
+#endif
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_AmpharosEternia[] = INCGFX_COMP("graphics/pokemon/ampharos/eternia/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_AmpharosEternia[] = INCGFX_U16("graphics/pokemon/ampharos/eternia/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_AmpharosEternia[] = INCGFX_U16("graphics/pokemon/ampharos/eternia/overworld_shiny.pal", ".gbapal");
+#endif
+#endif

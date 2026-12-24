@@ -227,6 +227,14 @@ void PlayFanfare(u16 songNum)
     CreateFanfareTask();
 }
 
+// Tourmaline: the same jingle in half the time (Pokemon Center)
+void PlayFanfareTwiceAsFast(u16 songNum)
+{
+    PlayFanfare(songNum);
+    m4aMPlayTempoControl(gMPlayTable[gSongTable[songNum].ms].info, 0x200);
+    sFanfareCounter /= 2;
+}
+
 bool8 IsFanfareTaskInactive(void)
 {
     if (FuncIsActiveTask(Task_Fanfare) == TRUE)

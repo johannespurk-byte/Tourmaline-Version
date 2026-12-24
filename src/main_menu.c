@@ -173,6 +173,7 @@
  *  - Destroys itself when done.
  */
 
+#define PROF_SCENE_MON SPECIES_MAREEP_ETERNIA // Tourmaline: the Pokemon that Prof. Zeder sends out
 #define OPTION_MENU_FLAG (1 << 15)
 
 // Static type declarations
@@ -1467,12 +1468,12 @@ static void Task_NewGameBirchSpeechSub_InitPokeBall(u8 taskId)
 {
     u8 spriteId = gTasks[sBirchSpeechMainTaskId].tLotadSpriteId;
 
-    gSprites[spriteId].x = 100;
-    gSprites[spriteId].y = 75;
+    gSprites[spriteId].x = 108;
+    gSprites[spriteId].y = 72;
     gSprites[spriteId].invisible = FALSE;
     gSprites[spriteId].data[0] = 0;
 
-    CreatePokeballSpriteToReleaseMon(spriteId, gSprites[spriteId].oam.paletteNum, 112, 58, 0, 0, 32, PALETTES_BG, SPECIES_FLETCHLING);
+    CreatePokeballSpriteToReleaseMon(spriteId, gSprites[spriteId].oam.paletteNum, 112, 58, 0, 0, 32, PALETTES_BG, PROF_SCENE_MON);
     gTasks[taskId].func = Task_NewGameBirchSpeechSub_WaitForLotad;
     gTasks[sBirchSpeechMainTaskId].tTimer = 0;
 }
@@ -1488,6 +1489,7 @@ static void Task_NewGameBirchSpeechSub_WaitForLotad(u8 taskId)
         if (sprite->callback != SpriteCallbackDummy)
             return;
         sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
+        PlayCry_Normal(PROF_SCENE_MON, 0);
         break;
     case 1:
         if (gTasks[sBirchSpeechMainTaskId].tTimer >= 96)
@@ -2056,8 +2058,8 @@ static void Task_NewGameBirchSpeech_ReshowBirchLotad(u8 taskId)
         gSprites[spriteId].invisible = FALSE;
         gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
         spriteId = gTasks[taskId].tLotadSpriteId;
-        gSprites[spriteId].x = 100;
-        gSprites[spriteId].y = 75;
+        gSprites[spriteId].x = 108;
+        gSprites[spriteId].y = 72;
         gSprites[spriteId].invisible = FALSE;
         gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
         NewGameBirchSpeech_StartFadeInTarget1OutTarget2(taskId, 2);
@@ -2370,7 +2372,7 @@ static void SpriteCB_MovePlayerDownWhileShrinking(struct Sprite *sprite)
 
 static u8 NewGameBirchSpeech_CreateLotadSprite(u8 x, u8 y)
 {
-    return CreateMonPicSprite_Affine(SPECIES_FLETCHLING, FALSE, 0, MON_PIC_AFFINE_FRONT, x, y, 14, TAG_NONE);
+    return CreateMonPicSprite_Affine(PROF_SCENE_MON, FALSE, 0, MON_PIC_AFFINE_FRONT, x, y, 14, TAG_NONE);
 }
 
 static u8 Tourmaline_CreatePlayerPic(s16 x, s16 y)

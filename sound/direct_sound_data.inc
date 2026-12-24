@@ -9631,3 +9631,21 @@ Cry_PlaguinMega::
 	.if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/plaguin_mega.bin"
 	.endif
+
+	.align 2
+Cry_MareepEternia::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/mareep_eternia.bin"
+	.endif
+
+	.align 2
+Cry_FlaaffyEternia::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/flaaffy_eternia.bin"
+	.endif
+
+	.align 2
+Cry_AmpharosEternia::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/ampharos_eternia.bin"
+	.endif

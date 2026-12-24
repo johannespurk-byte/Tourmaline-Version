@@ -326,3 +326,12 @@ HAND_NAMES.update({
     'ITEM_PLAGUINITE': 'Pestuinnit',
 })
 HAND_NAMES['ABILITY_FROST_PLAGUE'] = 'Kältepest'
+
+HAND_NAMES.update({'ITEM_INFINITE_CANDY': 'Unendlich-Bonbon', 'ITEM_INFINITE_REPEL': 'Unendlich-Schutz', 'ITEM_POKE_VIAL': 'PokéVial'})
+
+# Tourmaline: names from new_mons/new_data.py
+HAND_NAMES.update({
+    'SPECIES_MAREEP_ETERNIA': 'Voltilamm',
+    'SPECIES_FLAAFFY_ETERNIA': 'Waaty',
+    'SPECIES_AMPHAROS_ETERNIA': 'Ampharos',
+})

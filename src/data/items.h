@@ -8335,6 +8335,55 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_JadeOrb,
     },
 
+    [ITEM_INFINITE_CANDY] =
+    {
+        .name = ITEM_NAME("Infinite Candy"),
+        .price = 0,
+        .importance = 1,
+        .description = COMPOUND_STRING(
+            "Raises the level of\n"
+            "a Pokémon by one.\n"
+            "Never runs out."),
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_RareCandy,
+        .effect = gItemEffect_RareCandy,
+        .iconPic = gItemIcon_InfiniteCandy,
+        .iconPalette = gItemIconPalette_InfiniteCandy,
+    },
+
+    [ITEM_INFINITE_REPEL] =
+    {
+        .name = ITEM_NAME("Infinite Repel"),
+        .price = 0,
+        .importance = 1,
+        .description = COMPOUND_STRING(
+            "Keeps all wild\n"
+            "Pokémon away until it\n"
+            "is turned off."),
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_InfiniteRepel,
+        .iconPic = gItemIcon_InfiniteRepel,
+        .iconPalette = gItemIconPalette_InfiniteRepel,
+    },
+
+    [ITEM_POKE_VIAL] =
+    {
+        .name = ITEM_NAME("PokéVial"),
+        .price = 0,
+        .importance = 1,
+        .description = COMPOUND_STRING(
+            "Heals the whole team\n"
+            "anywhere, as often as\n"
+            "you like."),
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_PokeVial,
+        .iconPic = gItemIcon_PokeVial,
+        .iconPalette = gItemIconPalette_PokeVial,
+    },
+
     [ITEM_PLAGUINITE] =
     {
         .name = ITEM_NAME("Plaguinite"),

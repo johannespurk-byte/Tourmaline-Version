@@ -1085,6 +1085,8 @@ bool8 UpdateRepelCounter(void)
         return FALSE;
     if (InUnionRoom() == TRUE)
         return FALSE;
+    if (repelLureVar == REPEL_ENDLESS) // Tourmaline
+        return FALSE;
 
     if (steps != 0)
     {
@@ -1118,6 +1120,8 @@ bool8 IsWildLevelAllowedByRepel(u8 wildLevel)
 
     if (!REPEL_STEP_COUNT)
         return TRUE;
+    if (VarGet(VAR_REPEL_STEP_COUNT) == REPEL_ENDLESS) // Tourmaline: keeps everyone away, whatever their level
+        return FALSE;
 
     for (i = 0; i < PARTY_SIZE; i++)
     {

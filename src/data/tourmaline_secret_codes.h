@@ -271,4 +271,23 @@ static const struct SecretCode sSecretCodes[] =
         .message = COMPOUND_STRING("Eevee can become ten more\nPokémon now!"),
         .messageDE = COMPOUND_STRING("Evoli kann jetzt zu zehn weiteren\nPokémon werden!"),
     },
+    // 19
+    {
+        .code = COMPOUND_STRING("UNENDLICH"),
+        .rewards =
+        {
+            GIFT_ITEM(ITEM_INFINITE_CANDY, 1),
+            GIFT_ITEM(ITEM_INFINITE_REPEL, 1),
+            GIFT_ITEM(ITEM_POKE_VIAL, 1),
+        },
+        .message = COMPOUND_STRING("Three items that never\nrun out!"),
+        .messageDE = COMPOUND_STRING("Drei Items, die niemals\nzu Ende gehen!"),
+    },
+    // 20
+    {
+        .code = COMPOUND_STRING("TRAUMSCHAF"),
+        .rewards = { GIFT_MON(SPECIES_MAREEP_ETERNIA, 5) },
+        .message = COMPOUND_STRING("Mareep of Eternia hopes that\nyou sleep well!"),
+        .messageDE = COMPOUND_STRING("Eternia-Voltilamm wünscht dir\nsüße Träume!"),
+    },
 };

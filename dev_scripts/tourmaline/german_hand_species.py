@@ -428,3 +428,10 @@ HAND_SPECIES.update({
     'PLAGUIN_MEGA': 'All die Krankheiten, die es je eingefroren hat, sind sein Umhang geworden. In seinem kalten Atem rostet sogar Stahl.',
 })
 HAND_SPECIES['EEVEE'] = 'Seine Gene sind instabil. Steine, Orte, Wetter und sogar Melodien verändern es. Kein anderes Pokémon kann sich in so viele Formen entwickeln.'
+
+# Tourmaline: texts from new_mons/new_data.py
+HAND_SPECIES.update({
+    'MAREEP_ETERNIA': 'Wer die Sterne in seiner Wolle zählt, schläft vor dem zehnten ein. Die Kugel an seinem Schweif zeigt, was man träumt.',
+    'FLAAFFY_ETERNIA': 'Nachts schüttelt es seine Wolle über schlafenden Städten aus. Wo ein Stern hinfällt, hat niemand einen Albtraum.',
+    'AMPHAROS_ETERNIA': 'In seiner leuchtenden Kugel bewahrt es die Träume einer ganzen Stadt. Verirrte Seeleute sahen darin ihr Zuhause.',
+})

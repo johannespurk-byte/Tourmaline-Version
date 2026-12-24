@@ -1,6 +1,10 @@
 #include "global.h"
 #include "battle.h"
+#include "daycare.h"
 #include "event_data.h"
+#include "item.h"
+#include "wild_encounter.h"
+#include "constants/item.h"
 #include "pokemon.h"
 #include "test/test.h"
 
@@ -60,4 +64,48 @@ TEST("Tourmaline: Eevee's evolutions by level, crits and spinning")
     gSpecialVar_0x8000 = SPIN_CW_SHORT;
     EXPECT_EQ(GetEvolutionTargetSpecies(mon, mode, arg, NULL, &canStop, CHECK_EVO), expected);
     gPartyCriticalHits[0] = 0;
+}
+
+TEST("Tourmaline: the dream sheep of Eternia are forms of Mareep's line")
+{
+    static const u16 forms[][2] = { {SPECIES_MAREEP, SPECIES_MAREEP_ETERNIA}, {SPECIES_FLAAFFY, SPECIES_FLAAFFY_ETERNIA}, {SPECIES_AMPHAROS, SPECIES_AMPHAROS_ETERNIA} };
+    bool32 canStop;
+
+    for (u32 k = 0; k < ARRAY_COUNT(forms); k++)
+    {
+        const struct SpeciesInfo *a = &gSpeciesInfo[forms[k][0]], *b = &gSpeciesInfo[forms[k][1]];
+        EXPECT_EQ(b->formSpeciesIdTable[0], forms[k][0]);
+        EXPECT_EQ(SpeciesToNationalPokedexNum(forms[k][1]), SpeciesToNationalPokedexNum(forms[k][0]));
+        EXPECT_EQ(a->baseHP + a->baseAttack + a->baseDefense + a->baseSpeed + a->baseSpAttack + a->baseSpDefense,
+                  b->baseHP + b->baseAttack + b->baseDefense + b->baseSpeed + b->baseSpAttack + b->baseSpDefense);
+        EXPECT((u32)a->cryId != (u32)b->cryId);
+        EXPECT_EQ(GetEggSpecies(forms[k][1]), SPECIES_MAREEP_ETERNIA);
+        EXPECT_EQ(GetEggSpecies(forms[k][0]), SPECIES_MAREEP);
+    }
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_MAREEP_ETERNIA, 15, 1, OTID_STRUCT_PLAYER_ID);
+    EXPECT_EQ(GetEvolutionTargetSpecies(&gParties[B_TRAINER_PLAYER][0], EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStop, CHECK_EVO), SPECIES_FLAAFFY_ETERNIA);
+}
+
+TEST("Tourmaline: Infinite Candy, Infinite Repel and PokeVial are never used up")
+{
+    static const u16 items[] = { ITEM_INFINITE_CANDY, ITEM_INFINITE_REPEL, ITEM_POKE_VIAL };
+
+    for (u32 k = 0; k < ARRAY_COUNT(items); k++)
+    {
+        EXPECT(AddBagItem(items[k], 1));
+        EXPECT(RemoveBagItem(items[k], 1));
+        EXPECT(CheckBagHasItem(items[k], 1));
+    }
+}
+
+TEST("Tourmaline: the Infinite Repel does not wear off and keeps every level away")
+{
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_WOBBUFFET, 5, 1, OTID_STRUCT_PLAYER_ID);
+    VarSet(VAR_REPEL_STEP_COUNT, REPEL_ENDLESS);
+    for (u32 k = 0; k < 300; k++)
+        EXPECT(!UpdateRepelCounter());
+    EXPECT_EQ(VarGet(VAR_REPEL_STEP_COUNT), REPEL_ENDLESS);
+    EXPECT(!IsWildLevelAllowedByRepel(100));
+    VarSet(VAR_REPEL_STEP_COUNT, 0);
+    EXPECT(IsWildLevelAllowedByRepel(2));
 }

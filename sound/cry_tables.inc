@@ -2649,6 +2649,9 @@ gCryTable::
 	cry Cry_Soneon
 	cry Cry_Zephyreon
 	cry Cry_PlaguinMega
+	cry Cry_MareepEternia
+	cry Cry_FlaaffyEternia
+	cry Cry_AmpharosEternia
 .endif @ P_CRIES_ENABLED
 
 	.align 2
@@ -5302,4 +5305,7 @@ gCryTable_Reverse::
 	cry_reverse Cry_Soneon
 	cry_reverse Cry_Zephyreon
 	cry_reverse Cry_PlaguinMega
+	cry_reverse Cry_MareepEternia
+	cry_reverse Cry_FlaaffyEternia
+	cry_reverse Cry_AmpharosEternia
 .endif @ P_CRIES_ENABLED

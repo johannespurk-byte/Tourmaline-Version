@@ -53,7 +53,7 @@
 extern const u8 Common_EventScript_Raid[];
 extern const u8 Common_EventScript_Totem[];
 
-enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_FUZZ, AP_OPTIONS, AP_DONE, AP_PROF, AP_MONKEY, AP_ANIMS, AP_PLACES, AP_SHOW };
+enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_FUZZ, AP_OPTIONS, AP_DONE, AP_PROF, AP_MONKEY, AP_ANIMS, AP_PLACES, AP_SHOW, AP_ITEMS };
 
 #if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11 || TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 13 || TOURMALINE_AUTOPILOT == 16
 // the player's save, written into flash before it is loaded (autopilot.sav in the repo root)
@@ -419,6 +419,150 @@ static void ApShowFrame(void)
 }
 #endif
 
+#if TOURMALINE_AUTOPILOT == 23
+// The nurse of Oldale Town with a stop watch, then the three items that are never used up:
+// with SELECT and from the Bag.
+#include "field_effect.h"
+#include "item_menu.h"
+#include "wild_encounter.h"
+#include "constants/field_effects.h"
+static void ApKey(u16 key)
+{
+    gMain.newKeys |= key;
+    gMain.newAndRepeatedKeys |= key;
+}
+
+static bool32 ApFree(void)
+{
+    return gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked();
+}
+
+static void ApHurt(void)
+{
+    u32 hp = 1;
+    SetMonData(&gPlayerParty[0], MON_DATA_HP, &hp);
+}
+
+static void ApItemsLog(u32 step)
+{
+    u32 v[7] = { step, GetMonData(&gPlayerParty[0], MON_DATA_HP), GetMonData(&gPlayerParty[0], MON_DATA_LEVEL), VarGet(VAR_REPEL_STEP_COUNT), IsWildLevelAllowedByRepel(100),
+                 CheckBagHasItem(ITEM_POKE_VIAL, 1) + CheckBagHasItem(ITEM_INFINITE_REPEL, 1) + CheckBagHasItem(ITEM_INFINITE_CANDY, 1), sFrame };
+    ApLog("items", 7, v);
+}
+
+static void ApItemsFrame(void)
+{
+    static const u16 items[] = { ITEM_POKE_VIAL, ITEM_INFINITE_REPEL, ITEM_INFINITE_REPEL, ITEM_INFINITE_CANDY, ITEM_INFINITE_CANDY };
+    static EWRAM_DATA u32 sStep = 0;
+    static EWRAM_DATA u32 sHeal = 0;
+    u32 t = sFrame - sMark;
+
+    switch (sStep)
+    {
+    case 0:
+        for (t = 0; t < NUM_BADGES; t++) // no level cap
+            FlagSet(gBadgeFlags[t]);
+        FlagSet(FLAG_IS_CHAMPION);
+        FlagSet(TRAINER_FLAG_ID(TRAINER_MAXIE_MT_CHIMNEY));
+        AddBagItem(ITEM_POKE_VIAL, 1);
+        AddBagItem(ITEM_INFINITE_REPEL, 1);
+        AddBagItem(ITEM_INFINITE_CANDY, 1);
+        ApHurt();
+        SetWarpDestination(MAP_GROUP(MAP_OLDALE_TOWN_POKEMON_CENTER_1F), MAP_NUM(MAP_OLDALE_TOWN_POKEMON_CENTER_1F), WARP_ID_NONE, 7, 4);
+        DoWarp();
+        sStep = 1;
+        sMark = sFrame;
+        break;
+    case 1:
+        if (t < 120 || !ApFree())
+            break;
+        ApKey(DPAD_UP);
+        gMain.heldKeys |= DPAD_UP;
+        sStep = 2;
+        sMark = sFrame;
+        break;
+    case 2: // the nurse
+        if (t == 30)
+            ApKey(A_BUTTON);
+        if (t > 40 && t % 8 == 0)
+            ApKey(A_BUTTON);
+        if (FieldEffectActiveListContains(FLDEFF_POKECENTER_HEAL))
+        {
+            sHeal++;
+            if (sHeal == 40)
+                ApDumpScreen(sHeal);
+        }
+        if (t > 60 && sHeal != 0 && !FieldEffectActiveListContains(FLDEFF_POKECENTER_HEAL) && ApFree())
+        {
+            u32 v[2] = { sHeal, t };
+            ApLog("nurse", 2, v);
+            ApItemsLog(2);
+            sStep = 3;
+            sTimer = 0;
+            sMark = sFrame;
+        }
+        break;
+    case 3: // SELECT
+        if (t == 1)
+        {
+            ApHurt();
+            gSaveBlock1Ptr->registeredItem = items[sTimer];
+            ApItemsLog(100 + sTimer);
+        }
+        if (t == 60)
+            ApKey(SELECT_BUTTON);
+        if (t == 160)
+            ApDumpScreen(sTimer);
+        if (t > 170 && t % 30 == 0)
+            ApKey(t > 900 ? B_BUTTON : A_BUTTON);
+        if (t > 260 && ApFree())
+        {
+            ApItemsLog(110 + sTimer);
+            sMark = sFrame;
+            if (++sTimer == 4)
+            {
+                sStep = 4;
+                sTimer = 0;
+            }
+        }
+        if (t > 2500)
+        {
+            ApDumpScreen(99);
+            ApExit(30);
+        }
+        break;
+    case 4: // the Bag: the key items are one pocket to the left
+        if (t == 60)
+        {
+            ApHurt();
+            ApItemsLog(200);
+            gFieldCallback = FieldCB_ContinueScript;
+            PlayRainStoppingSoundEffect();
+            CleanupOverworldWindowsAndTilemaps();
+            SetMainCallback2(CB2_BagMenuFromStartMenu);
+        }
+        if (t == 160)
+            ApKey(DPAD_LEFT);
+        if (t >= 240 && t < 2000 && t % 40 == 0)
+        {
+            static const u16 keys[] = { DPAD_DOWN, DPAD_DOWN, DPAD_DOWN, DPAD_DOWN, A_BUTTON, A_BUTTON, 0, 0, 0, 0, 0, 0, A_BUTTON, 0, DPAD_DOWN, 0, A_BUTTON, 0,
+                                        A_BUTTON, 0, 0, 0, A_BUTTON, 0, 0, A_BUTTON, 0, 0, 0, A_BUTTON, 0, 0, A_BUTTON, 0, 0, 0 };
+            u32 n = (t - 240) / 40;
+            if (n < ARRAY_COUNT(keys) && keys[n] != 0)
+                ApKey(keys[n]);
+            else
+                ApDumpScreen(n);
+        }
+        if (t == 2000)
+        {
+            ApItemsLog(210);
+            ApExit(0);
+        }
+        break;
+    }
+}
+#endif
+
 #if TOURMALINE_AUTOPILOT == 21
 // Goes to every place of a raid or totem on the maps, takes pictures and touches it.
 // AP_PLAY = n: only place n, fights the battle (with a very strong lead) and looks again.
@@ -624,6 +768,8 @@ void Autopilot_Frame(void)
                 BattleSetup_StartScriptedWildBattle();
             }
             sState = AP_RAID;
+#elif TOURMALINE_AUTOPILOT == 23
+            sState = AP_ITEMS;
 #elif TOURMALINE_AUTOPILOT == 22
             sState = AP_SHOW;
             sTimer = 0;
@@ -1234,6 +1380,11 @@ void Autopilot_Frame(void)
         }
         break;
 #endif
+#if TOURMALINE_AUTOPILOT == 23
+    case AP_ITEMS:
+        ApItemsFrame();
+        break;
+#endif
 #if TOURMALINE_AUTOPILOT == 22
     case AP_SHOW:
         ApShowFrame();
@@ -1268,7 +1419,7 @@ void Autopilot_Frame(void)
         }
         break;
     }
-    if (sFrame > 60 * 60 * (TOURMALINE_AUTOPILOT == 11 ? 200 : TOURMALINE_AUTOPILOT >= 17 && TOURMALINE_AUTOPILOT <= 22 ? 900 : 8))
+    if (sFrame > 60 * 60 * (TOURMALINE_AUTOPILOT == 11 ? 200 : TOURMALINE_AUTOPILOT >= 17 && TOURMALINE_AUTOPILOT <= 23 ? 900 : 8))
     {
         LogBattleState();
         ApExit(99);
@@ -1313,7 +1464,7 @@ void Autopilot_NewGame(void)
         SetMonData(&gPlayerParty[0], MON_DATA_PP1, &val);
     }
 #endif
-#if (TOURMALINE_AUTOPILOT >= 17 && TOURMALINE_AUTOPILOT <= 20) || TOURMALINE_AUTOPILOT == 22
+#if (TOURMALINE_AUTOPILOT >= 17 && TOURMALINE_AUTOPILOT <= 20) || TOURMALINE_AUTOPILOT >= 22
     ScriptGiveMon(SPECIES_SWAMPERT, 36, ITEM_SWAMPERTITE);
     ScriptGiveMon(SPECIES_SWELLOW, 34, ITEM_NONE);
     ScriptGiveMon(SPECIES_MIGHTYENA, 34, ITEM_NONE);

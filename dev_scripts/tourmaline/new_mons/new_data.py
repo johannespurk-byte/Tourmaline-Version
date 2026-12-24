@@ -78,6 +78,28 @@ MEGAS = [
 ]
 BY = {m['key']: m for m in MONS}
 
+# ------------------------------------------------------------------ forms of Eternia: the dream sheep
+DREAM_TEACH = ['CALM_MIND', 'PSYCHIC', 'SHADOW_BALL', 'SKILL_SWAP', 'TAUNT', 'THIEF', 'TOXIC', 'HIDDEN_POWER', 'LIGHT_SCREEN', 'REFLECT', 'PROTECT', 'RAIN_DANCE', 'SAFEGUARD', 'FRUSTRATION', 'RETURN', 'DOUBLE_TEAM', 'FACADE', 'SECRET_POWER', 'REST', 'ATTRACT', 'FLASH', 'DREAM_EATER', 'BODY_SLAM', 'DOUBLE_EDGE', 'ENDURE', 'MIMIC', 'SLEEP_TALK', 'SNORE', 'SUBSTITUTE', 'SWAGGER', 'SWIFT']
+DREAM_AB = ('DROWSY_FUR', 'PSI_FOCUS', 'DEEP_CALM')
+DREAM = dict(ab=DREAM_AB, gender='50', cycles=20, growth='MEDIUM_SLOW', eggs='EGG_GROUP_MONSTER, EGG_GROUP_FIELD', near='AMPHAROS')
+MONS += [
+ dict(DREAM, key='MAREEP_ETERNIA', camel='MareepEternia', name='Mareep', dexkey='MAREEP', de='Voltilamm', folder='mareep/eternia', types=('PSYCHIC',), stats=(55, 40, 40, 35, 65, 45), ev=('SpAttack', 1), exp=63, cat='Dream Wool', h=6, w=78,
+      color='BLUE', size=0, catch=235, items=('ITEM_STARDUST', 'ITEM_EVIOLITE'), forms='sMareepFormSpeciesIdTable', evo='{EVO_LEVEL, 15, SPECIES_FLAAFFY_ETERNIA}', teach=DREAM_TEACH,
+      learn=[(1, 'TACKLE'), (1, 'GROWL'), (4, 'CONFUSION'), (8, 'HYPNOSIS'), (11, 'SWIFT'), (15, 'COTTON_SPORE'), (18, 'PSYBEAM'), (22, 'TAKE_DOWN'), (25, 'CALM_MIND'), (29, 'DREAM_EATER'), (32, 'COTTON_GUARD'), (36, 'PSYCHIC'), (40, 'LIGHT_SCREEN'), (45, 'FUTURE_SIGHT')],
+      dex='If you count the stars in its wool, you fall asleep before the tenth. The small moon in its tail shows what you dream of.',
+      dexde='Wer die Sterne in seiner Wolle zählt, schläft vor dem zehnten ein. Die Kugel an seinem Schweif zeigt, was man träumt.'),
+ dict(DREAM, key='FLAAFFY_ETERNIA', camel='FlaaffyEternia', name='Flaaffy', dexkey='FLAAFFY', de='Waaty', folder='flaaffy/eternia', types=('PSYCHIC', 'DARK'), stats=(70, 55, 55, 45, 80, 60), ev=('SpAttack', 2), exp=142, cat='Dream Wool', h=8, w=133,
+      color='PURPLE', size=1, catch=120, items=('ITEM_STARDUST', 'ITEM_EVIOLITE'), forms='sFlaaffyFormSpeciesIdTable', evo='{EVO_LEVEL, 30, SPECIES_AMPHAROS_ETERNIA, CONDITIONS({IF_TIME, TIME_NIGHT})}', teach=DREAM_TEACH + ['DARK_PULSE'],
+      learn=[(1, 'TACKLE'), (1, 'GROWL'), (1, 'CONFUSION'), (1, 'HYPNOSIS'), (11, 'SWIFT'), (16, 'COTTON_SPORE'), (20, 'PSYBEAM'), (25, 'SNARL'), (29, 'CALM_MIND'), (34, 'DREAM_EATER'), (38, 'COTTON_GUARD'), (43, 'PSYCHIC'), (47, 'DARK_PULSE'), (52, 'FUTURE_SIGHT')],
+      dex='It shakes its wool over sleeping towns at night. Wherever a star falls down, nobody has a nightmare.',
+      dexde='Nachts schüttelt es seine Wolle über schlafenden Städten aus. Wo ein Stern hinfällt, hat niemand einen Albtraum.'),
+ dict(DREAM, key='AMPHAROS_ETERNIA', camel='AmpharosEternia', name='Ampharos', dexkey='AMPHAROS', de='Ampharos', folder='ampharos/eternia', types=('PSYCHIC', 'DARK'), stats=(90, 75, 85, 55, 115, 90), ev=('SpAttack', 3), exp=260, cat='Dream', h=14, w=615,
+      color='BLUE', size=2, catch=45, items=('ITEM_STARDUST', 'ITEM_STAR_PIECE'), forms='sAmpharosFormSpeciesIdTable', teach=DREAM_TEACH + ['DARK_PULSE', 'HYPER_BEAM', 'STRENGTH', 'BRICK_BREAK'],
+      learn=[(0, 'NIGHTFALL'), (1, 'MOONBLAST'), (1, 'CONFUSION'), (1, 'HYPNOSIS'), (1, 'SWIFT'), (16, 'COTTON_SPORE'), (20, 'PSYBEAM'), (25, 'SNARL'), (29, 'CALM_MIND'), (35, 'DREAM_EATER'), (40, 'COTTON_GUARD'), (46, 'PSYCHIC'), (51, 'DARK_PULSE'), (57, 'FUTURE_SIGHT'), (62, 'MOONBLAST')],
+      dex='In its glowing ball it keeps the dreams of a whole town. Sailors who were lost at sea saw their home in it.',
+      dexde='In seiner leuchtenden Kugel bewahrt es die Träume einer ganzen Stadt. Verirrte Seeleute sahen darin ihr Zuhause.'),
+]
+
 # the new ways for Eevee to evolve; they are tried before the old ones
 EEVEE = [
  '{EVO_BATTLE_END, 0, SPECIES_VALOREON, CONDITIONS({IF_CRITICAL_HITS_GE, 3})}',

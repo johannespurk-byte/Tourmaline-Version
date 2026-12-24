@@ -1272,7 +1272,7 @@ static void PokeballGlowEffect_PlaceBalls(struct Sprite *sprite)
     u8 spriteId;
     if (sprite->sTimer == 0 || (--sprite->sTimer) == 0)
     {
-        sprite->sTimer = 25;
+        sprite->sTimer = sprite->sPlayHealSe ? 6 : 25; // Tourmaline: a faster Pokemon Center
         spriteId = CreateSpriteAtEnd(&sSpriteTemplate_PokeballGlow, sPokeballCoordOffsets[sprite->sCounter].x + sprite->x2, sPokeballCoordOffsets[sprite->sCounter].y + sprite->y2, 0);
         gSprites[spriteId].oam.priority = 2;
         gSprites[spriteId].sEffectSpriteId = sprite->sSpriteId;
@@ -1282,7 +1282,7 @@ static void PokeballGlowEffect_PlaceBalls(struct Sprite *sprite)
     }
     if (sprite->sNumMons == 0)
     {
-        sprite->sTimer = 32;
+        sprite->sTimer = sprite->sPlayHealSe ? 8 : 32;
         sprite->sState++;
     }
 }
@@ -1297,7 +1297,7 @@ static void PokeballGlowEffect_TryPlaySe(struct Sprite *sprite)
         sprite->data[3] = 0;
         if (sprite->sPlayHealSe)
         {
-            PlayFanfare(MUS_HEAL);
+            PlayFanfareTwiceAsFast(MUS_HEAL);
         }
     }
 }
@@ -1307,7 +1307,7 @@ static void PokeballGlowEffect_Flash1(struct Sprite *sprite)
     u8 phase;
     if ((--sprite->sTimer) == 0)
     {
-        sprite->sTimer = 8;
+        sprite->sTimer = sprite->sPlayHealSe ? 4 : 8;
         sprite->sCounter++;
         sprite->sCounter &= 3;
 
@@ -1323,10 +1323,10 @@ static void PokeballGlowEffect_Flash1(struct Sprite *sprite)
     phase = sprite->sCounter;
     MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 5, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
     MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 3, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    if (sprite->data[3] > 2)
+    if (sprite->data[3] > (sprite->sPlayHealSe ? 1 : 2))
     {
         sprite->sState++;
-        sprite->sTimer = 8;
+        sprite->sTimer = sprite->sPlayHealSe ? 4 : 8;
         sprite->sCounter = 0;
     }
 }
@@ -1336,13 +1336,13 @@ static void PokeballGlowEffect_Flash2(struct Sprite *sprite)
     u8 phase;
     if ((--sprite->sTimer) == 0)
     {
-        sprite->sTimer = 8;
+        sprite->sTimer = sprite->sPlayHealSe ? 4 : 8;
         sprite->sCounter++;
         sprite->sCounter &= 3;
         if (sprite->sCounter == 3)
         {
             sprite->sState++;
-            sprite->sTimer = 30;
+            sprite->sTimer = sprite->sPlayHealSe ? 4 : 30;
         }
     }
     phase = sprite->sCounter;

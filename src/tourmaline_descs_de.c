@@ -5095,6 +5095,18 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Pestuin\n"
         "die Mega-Entwicklung vollziehen."),
+    [ITEM_INFINITE_CANDY] = COMPOUND_STRING(
+        "{FONT_NARROWER}Erhöht das Level eines\n"
+        "Pokémon um 1. Wird\n"
+        "nie verbraucht."),
+    [ITEM_INFINITE_REPEL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Hält alle wilden Pokémon\n"
+        "fern, bis du es wieder\n"
+        "ausschaltest."),
+    [ITEM_POKE_VIAL] = COMPOUND_STRING(
+        "{FONT_NARROWER}Heilt überall das ganze\n"
+        "Team, so oft du\n"
+        "möchtest."),
     [ITEM_NORMAL_GEM] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein Item zum Tragen. Dieses\n"
         "Juwel verstärkt einmalig eine\n"
@@ -13388,6 +13400,20 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Wetter und sogar Melodien verändern es.\n"
         "Kein anderes Pokémon kann sich in so\n"
         "viele Formen entwickeln."),
+    [SPECIES_MAREEP_ETERNIA] = COMPOUND_STRING(
+        "Wer die Sterne in seiner Wolle zählt,\n"
+        "schläft vor dem zehnten ein. Die Kugel\n"
+        "an seinem Schweif zeigt, was man\n"
+        "träumt."),
+    [SPECIES_FLAAFFY_ETERNIA] = COMPOUND_STRING(
+        "Nachts schüttelt es seine Wolle über\n"
+        "schlafenden Städten aus. Wo ein Stern\n"
+        "hinfällt, hat niemand einen Albtraum."),
+    [SPECIES_AMPHAROS_ETERNIA] = COMPOUND_STRING(
+        "In seiner leuchtenden Kugel bewahrt es\n"
+        "die Träume einer ganzen Stadt.\n"
+        "Verirrte Seeleute sahen darin ihr\n"
+        "Zuhause."),
     [SPECIES_ZARUDE] = COMPOUND_STRING(
         "Reißen die an seinem Körper wachsenden\n"
         "Ranken ab, werden sie zu Nährstoffen für\n"

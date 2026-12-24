@@ -42,6 +42,8 @@
 #include "script.h"
 #include "sound.h"
 #include "strings.h"
+#include "tourmaline_lang.h"
+#include "script_pokemon_util.h"
 #include "string_util.h"
 #include "task.h"
 #include "text.h"
@@ -99,6 +101,14 @@ static const u8 sText_UsedVar2WildRepelled[] = _("{PLAYER} used the\n{STR_VAR_2}
 static const u8 sText_PlayedPokeFluteCatchy[] = _("Played the POKé FLUTE.\pNow, that's a catchy tune!{PAUSE_UNTIL_PRESS}");
 static const u8 sText_PlayedPokeFlute[] = _("Played the POKé FLUTE.");
 static const u8 sText_PokeFluteAwakenedMon[] = _("The POKé FLUTE awakened sleeping\nPOKéMON.{PAUSE_UNTIL_PRESS}");
+
+// Tourmaline
+static const u8 sText_InfiniteRepelOn[] = _("The Infinite Repel is on.\nWild POKéMON stay away.{PAUSE_UNTIL_PRESS}");
+static const u8 sText_InfiniteRepelOn_DE[] = _("Der Unendlich-Schutz ist an.\nWilde Pokémon bleiben fern.{PAUSE_UNTIL_PRESS}");
+static const u8 sText_InfiniteRepelOff[] = _("The Infinite Repel is off.\nWild POKéMON can appear again.{PAUSE_UNTIL_PRESS}");
+static const u8 sText_InfiniteRepelOff_DE[] = _("Der Unendlich-Schutz ist aus.\nWilde Pokémon tauchen wieder auf.{PAUSE_UNTIL_PRESS}");
+static const u8 sText_PokeVial[] = _("The PokéVial restored your team\nto full health.{PAUSE_UNTIL_PRESS}");
+static const u8 sText_PokeVial_DE[] = _("Das PokéVial hat dein Team\nvollständig geheilt.{PAUSE_UNTIL_PRESS}");
 
 // EWRAM variables
 EWRAM_DATA static TaskFunc sItemUseOnFieldCB = NULL;
@@ -1009,6 +1019,39 @@ static void Task_UseRepel(u8 taskId)
         else
             DisplayItemMessageInBattlePyramid(taskId, gStringVar4, Task_CloseBattlePyramidBagMessage);
     }
+}
+
+// Tourmaline: a message of an item that works from the Bag and with SELECT
+static void DisplayMessageBagOrField(u8 taskId, const u8 *text)
+{
+    StringExpandPlaceholders(gStringVar4, text);
+    if (gTasks[taskId].tUsingRegisteredKeyItem)
+        DisplayItemMessageOnField(taskId, gStringVar4, Task_CloseCantUseKeyItemMessage);
+    else
+        DisplayItemMessage(taskId, FONT_NORMAL, gStringVar4, CloseItemMessage);
+}
+
+void ItemUseOutOfBattle_InfiniteRepel(u8 taskId)
+{
+    if (VarGet(VAR_REPEL_STEP_COUNT) == REPEL_ENDLESS)
+    {
+        VarSet(VAR_REPEL_STEP_COUNT, 0);
+        PlaySE(SE_PC_OFF);
+        DisplayMessageBagOrField(taskId, TM_TEXT(sText_InfiniteRepelOff, sText_InfiniteRepelOff_DE));
+    }
+    else
+    {
+        VarSet(VAR_REPEL_STEP_COUNT, REPEL_ENDLESS);
+        PlaySE(SE_REPEL);
+        DisplayMessageBagOrField(taskId, TM_TEXT(sText_InfiniteRepelOn, sText_InfiniteRepelOn_DE));
+    }
+}
+
+void ItemUseOutOfBattle_PokeVial(u8 taskId)
+{
+    HealPlayerParty();
+    PlaySE(SE_USE_ITEM);
+    DisplayMessageBagOrField(taskId, TM_TEXT(sText_PokeVial, sText_PokeVial_DE));
 }
 
 void ItemUseOutOfBattle_Lure(u8 taskId)

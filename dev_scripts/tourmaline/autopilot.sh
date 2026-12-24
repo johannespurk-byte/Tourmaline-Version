@@ -4,6 +4,7 @@
 #   autopilot.sh 8 save.sav  -> a wild battle from that save (10: the same without any button presses)
 #   autopilot.sh 21 -> all places of raids and totems on the maps; APDEF="AP_PLAY=3" fights at place 3
 #   autopilot.sh 22 -> pictures of the species AP_FROM to AP_TO and the evolution pages of AP_DEX
+#   autopilot.sh 23 -> the nurse with a stop watch, PokeVial, Infinite Repel and Infinite Candy
 # Usage from the repo root. The copy lives in ~/tvap (kept for fast rebuilds).
 SCEN=${1:-1}
 SRC=$(pwd)

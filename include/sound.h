@@ -17,6 +17,7 @@ void PlayFanfareByFanfareNum(u8 fanfareNum);
 bool8 WaitFanfare(bool8 stop);
 void PlayFanfare(u16 songNum);
 bool8 IsFanfareTaskInactive(void);
+void PlayFanfareTwiceAsFast(u16 songNum);
 void FadeInNewBGM(u16 songNum, u8 speed);
 void FadeOutBGMTemporarily(u8 speed);
 bool8 IsBGMPausedOrStopped(void);

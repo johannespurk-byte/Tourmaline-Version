@@ -1,7 +1,7 @@
 """Followers of Plaguin and the new evolutions of Eevee, seen from the front and from behind."""
 from pix import *
 from art_walk import C, legs, eyes
-import art_eon, art_plague
+import art_eon, art_plague, art_dream
 
 GR = 30.4
 
@@ -159,14 +159,16 @@ def doctor(north, st):
     return p
 
 
-FORMS = {**art_plague.FORMS, **art_eon.FORMS}
+FORMS = {**art_plague.FORMS, **art_eon.FORMS, **art_dream.FORMS}
 
 
 def chibi(key, north, st):
+    if key in art_dream.FORMS:
+        return art_dream.chibi(key, north, st)
     return doctor(north, st) if key == 'PLAGUIN' else eon(key, north, st)
 
 
-HEIGHT = {'PLAGUIN': 29}
+HEIGHT = {'PLAGUIN': 29, **art_dream.HEIGHT}
 
 
 def frames(key):

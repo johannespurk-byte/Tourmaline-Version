@@ -92,7 +92,7 @@ def entry(b, info, m=None):
     e += '        .friendship = STANDARD_FRIENDSHIP,\n        .growthRate = GROWTH_%s,\n' % b['growth']
     e += '        .eggGroups = MON_EGG_GROUPS(%s),\n' % ('EGG_GROUP_NO_EGGS_DISCOVERED' if m else b['eggs'])
     e += '        .abilities = { ABILITY_%s, ABILITY_%s, ABILITY_%s },\n' % ab
-    e += '        .bodyColor = BODY_COLOR_%s,\n        .speciesName = _("%s"),\n        .cryId = CRY_%s,\n' % (b['color'], b['camel'], key)
+    e += '        .bodyColor = BODY_COLOR_%s,\n        .speciesName = _("%s"),\n        .cryId = CRY_%s,\n' % (b['color'], b.get('name', b['camel']), key)
     e += '        .natDexNum = NATIONAL_DEX_%s,\n        .categoryName = _("%s"),\n        .height = %d,\n        .weight = %d,\n' % (b.get('dexkey', b['key']), b['cat'], q['h'], q['w'])
     dx = wrap(q['dex'])
     e += '        .description = COMPOUND_STRING(\n' + '\n'.join('            "%s%s"' % (l, '\\n' if i < len(dx) - 1 else '') for i, l in enumerate(dx)) + '),\n'
@@ -114,6 +114,8 @@ def entry(b, info, m=None):
         e += '        .isMegaEvolution = TRUE,\n'
     if b.get('mega'):
         e += '        .formSpeciesIdTable = s%sFormSpeciesIdTable,\n        .formChangeTable = s%sFormChangeTable,\n' % (b['camel'], b['camel'])
+    elif b.get('forms'): # a regional form: the table of the original Pokemon (form_species_tables.h)
+        e += '        .formSpeciesIdTable = %s,\n' % b['forms']
     if b.get('evo') and not m:
         e += '        .evolutions = EVOLUTION(%s),\n' % b['evo']
     return e + '    },\n\n'
