@@ -2752,6 +2752,7 @@ static void Cmd_getswitchedmondata(void)
     }
 
     gBattlerPartyIndexes[battler] = gBattleStruct->monToSwitchIntoId[battler];
+    Tourmaline_TotemSyncSolo();
 
     BtlController_EmitGetMonData(battler, B_COMM_TO_CONTROLLER, REQUEST_ALL_BATTLE, 1u << gBattlerPartyIndexes[battler]);
     MarkBattlerForControllerExec(battler);
@@ -2781,6 +2782,7 @@ static void Cmd_switchindataupdate(void)
     assertf(IsBattlerAlive(battler))
     {
         gBattlerPartyIndexes[battler] = gBattleStruct->monToSwitchIntoId[battler] = GetArbitraryValidSwitchIn(trainer);
+        Tourmaline_TotemSyncSolo();
         BtlController_EmitGetMonData(battler, B_COMM_TO_CONTROLLER, REQUEST_ALL_BATTLE, 1u << gBattlerPartyIndexes[battler]);
         MarkBattlerForControllerExec(battler);
         return;
@@ -7239,7 +7241,8 @@ void BS_ItemRestoreHP(void)
 
             enum BattlerId partner = GetPartnerBattler(gBattlerAttacker);
             // Absent battlers on the field need to be replaced
-            if (IsDoubleBattle() && (gAbsentBattlerFlags & (1u << partner)))
+            // (Tourmaline: not in a totem battle, where the second place stays empty)
+            if (IsDoubleBattle() && (gAbsentBattlerFlags & (1u << partner)) && !Tourmaline_TotemPlayerSolo())
             {
                 gAbsentBattlerFlags &= ~(1u << partner);
                 gBattleCommunication[MULTIUSE_STATE] = TRUE;
@@ -7596,7 +7599,7 @@ void BS_TryRevivalBlessing(void)
         PREPARE_SPECIES_BUFFER(gBattleTextBuff1, GetMonData(&party[gSelectedMonPartyId], MON_DATA_SPECIES));
 
         // If an on-field battler is revived, it needs to be sent out again.
-        if (IsDoubleBattle() &&
+        if (IsDoubleBattle() && !Tourmaline_TotemPlayerSolo() &&
             gBattlerPartyIndexes[GetPartnerBattler(gBattlerAttacker)] == gSelectedMonPartyId)
         {
             enum BattlerId i = GetPartnerBattler(gBattlerAttacker);

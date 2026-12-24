@@ -808,7 +808,11 @@ void Tourmaline_TotemOnBattleStart(void)
     if (!sTotem.active)
         return;
     if (IsDoubleBattle() && !GetTotem()->playerDouble)
-        gAbsentBattlerFlags |= 1u << GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT);
+    {
+        battler = GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT);
+        gAbsentBattlerFlags |= 1u << battler;
+        gBattleMons[battler].hp = 0;
+    }
     // an empty place is not on the field: nothing may hit it or make it faint
     for (battler = 0; battler < gBattlersCount; battler++)
     {
@@ -820,6 +824,14 @@ void Tourmaline_TotemOnBattleStart(void)
     if (sTotem.partnerOut && IsPartnerAlive()
      && GetTotem()->partners[sTotem.partner].ability != ABILITY_NONE)
         gBattleMons[PartnerBattler()].ability = GetTotem()->partners[sTotem.partner].ability;
+}
+
+// The player's empty place always points to the same Pokémon as the one that fights. Otherwise the
+// party menu would say that a Pokémon which has been switched out is still in battle.
+void Tourmaline_TotemSyncSolo(void)
+{
+    if (Tourmaline_TotemPlayerSolo() && IsDoubleBattle())
+        gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT)] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)];
 }
 
 // battle_main.c, before the first turn: TRUE once

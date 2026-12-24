@@ -54,6 +54,7 @@ struct OamDimensions32
 };
 
 static void SortSprites(u32 *spritePriorities, s32 n);
+static bool32 HasSpriteLostItsMatrix(struct Sprite *sprite);
 static u32 CreateSpriteAt(u32 index, const struct SpriteTemplate *template, s16 x, s16 y, u32 subpriority);
 static void ResetOamMatrices(void);
 static void ResetSprite(struct Sprite *sprite);
@@ -571,8 +572,20 @@ u32 CreateSpriteAndAnimate(const struct SpriteTemplate *template, s16 x, s16 y, 
     return MAX_SPRITES;
 }
 
+#ifdef TOURMALINE_AUTOPILOT // who has destroyed which sprite, for the log of a hanging battle
+EWRAM_DATA u32 gApDestroyed[MAX_SPRITES + 1][3] = {0};
+#endif
+
 void DestroySprite(struct Sprite *sprite)
 {
+#ifdef TOURMALINE_AUTOPILOT
+    if (sprite->inUse)
+    {
+        gApDestroyed[sprite - gSprites][0] = (u32)__builtin_return_address(0);
+        gApDestroyed[sprite - gSprites][1] = (u32)sprite->callback;
+        gApDestroyed[sprite - gSprites][2] = gMain.vblankCounter1;
+    }
+#endif
     if (sprite->inUse)
     {
         if (!sprite->usingSheet)
@@ -1423,6 +1436,11 @@ void SeekSpriteAnim(struct Sprite *sprite, u8 animCmdIndex)
 
 void StartSpriteAffineAnim(struct Sprite *sprite, u8 animNum)
 {
+    if (HasSpriteLostItsMatrix(sprite)) // Tourmaline: see InitSpriteAffineAnim
+    {
+        sprite->affineAnimEnded = TRUE;
+        return;
+    }
     u8 matrixNum = GetSpriteMatrixNum(sprite);
     AffineAnimStateStartAnim(matrixNum, animNum);
     sprite->affineAnimBeginning = TRUE;
@@ -1523,6 +1541,23 @@ void InitSpriteAffineAnim(struct Sprite *sprite)
         sprite->affineAnimBeginning = TRUE;
         AffineAnimStateReset(matrixNum);
     }
+    else
+    {
+        // Tourmaline: all 32 matrices are in use. The sprite would keep matrix 0, which belongs to a Pokémon,
+        // and give it back when it is destroyed. A later animation would then get the matrix of the Pokémon and
+        // never end. The sprite is drawn without rotation and scaling instead, and its animation counts as over.
+        sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
+        sprite->oam.matrixNum = 0;
+        sprite->affineAnimEnded = TRUE;
+    }
+}
+
+static bool32 HasSpriteLostItsMatrix(struct Sprite *sprite)
+{
+    return !(sprite->oam.affineMode & ST_OAM_AFFINE_ON_MASK)
+        && sprite->template != NULL
+        && sprite->template->oam != NULL
+        && (sprite->template->oam->affineMode & ST_OAM_AFFINE_ON_MASK);
 }
 
 void SetOamMatrixRotationScaling(u8 matrixNum, s16 xScale, s16 yScale, u16 rotation)

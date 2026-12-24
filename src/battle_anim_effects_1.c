@@ -6854,6 +6854,9 @@ static void AnimDoubleTeam(struct Sprite *sprite)
         // If Ally Switch - destroy the mon sprites, they'll be created again later.
         if (gTasks[sprite->sTaskId].tIsAllySwitch && gTasks[sprite->sTaskId].tBattlerId == GetPartnerBattler(gBattlerAttacker))
         {
+            // Tourmaline: DestroySprite alone never gives back the matrices of the two Pokémon
+            FreeSpriteOamMatrix(&gSprites[gBattlerSpriteIds[gBattlerAttacker]]);
+            FreeSpriteOamMatrix(&gSprites[gBattlerSpriteIds[GetPartnerBattler(gBattlerAttacker)]]);
             DestroySprite(&gSprites[gBattlerSpriteIds[gBattlerAttacker]]);
             DestroySprite(&gSprites[gBattlerSpriteIds[GetPartnerBattler(gBattlerAttacker)]]);
         }
@@ -6982,6 +6985,14 @@ static void AnimWavyMusicNotes(struct Sprite *sprite)
     {
         x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
         y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
+    }
+
+    // Tourmaline: a move on the user itself (Tune Up). The notes would stay where they are and the
+    // animation would never end, so they rise to both sides instead.
+    if (abs(x - sprite->x) < 8 && abs(y - sprite->y) < 8)
+    {
+        x = sprite->x + ((cmd->unk1 & 1) ? 48 : -48);
+        y = max(sprite->y - 40, 0);
     }
 
     sprite->sX = sprite->x << 4;

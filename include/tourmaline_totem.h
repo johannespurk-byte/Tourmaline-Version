@@ -326,6 +326,7 @@ const u8 *Tourmaline_GetTotemBattleMessage(void);
 
 // battle: what happens
 void Tourmaline_TotemOnBattleStart(void);
+void Tourmaline_TotemSyncSolo(void);
 bool32 Tourmaline_TotemOpeningPending(void);
 bool32 Tourmaline_TotemStagePending(void);
 bool32 Tourmaline_TotemEndTurn(void);

@@ -486,6 +486,11 @@ const u8 *const gStatusConditionStringsTable[][2] =
 
 void CB2_InitBattle(void)
 {
+    if (IsTrainerBattle()) // Tourmaline: nothing of a raid or a totem battle may be left in a trainer battle
+    {
+        Tourmaline_OnTotemBattleEnd();
+        Tourmaline_OnRaidBattleEnd();
+    }
     if (!(gBattleTypeFlags & BATTLE_TYPE_RECORDED))
         MoveSaveBlocks_ResetHeap();
     AllocateBattleResources();
@@ -1763,8 +1768,11 @@ void BattleMainCB2(void)
     for (i = 0; i < 3 && gAnimScriptActive; i++)
     {
         gAnimScriptCallback();
-        RunTasks();
+        // The tasks always have to come between two steps of the sprites, as in a normal frame. Some tasks wait
+        // for a value that a sprite shows for one step only; a Poké Ball that a Pokémon broke out of could
+        // vanish unnoticed, and the next animation never ended.
         AnimateSprites();
+        RunTasks();
     }
     // Tourmaline: all other battle sprites (trainer slides, Poké Ball throws, send-outs,
     // fainting, healthboxes) move three times as fast too; not while the player chooses,
@@ -2776,8 +2784,22 @@ void BeginBattleIntro(void)
     gBattleMainFunc = DoBattleIntro;
 }
 
+// Tourmaline: a battler without a sprite must not keep the number of its old sprite. As soon as the number
+// is given to another sprite, the shadow, a switch-in or an animation would use or destroy that one, and the
+// battle would wait forever. gSprites[MAX_SPRITES] is the dummy at the end of the array.
+static void ForgetDestroyedBattlerSprites(void)
+{
+    gSprites[MAX_SPRITES].callback = SpriteCallbackDummy;
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+    {
+        if (gBattlerSpriteIds[battler] < MAX_SPRITES && !gSprites[gBattlerSpriteIds[battler]].inUse)
+            gBattlerSpriteIds[battler] = MAX_SPRITES;
+    }
+}
+
 static void BattleMainCB1(void)
 {
+    ForgetDestroyedBattlerSprites();
     gBattleMainFunc();
     for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
         gBattlerControllerFuncs[battler](battler);

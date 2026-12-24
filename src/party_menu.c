@@ -7866,7 +7866,7 @@ static void BufferBattlePartyOrderBySide(u8 *partyBattleOrder, u8 flankId, enum 
         }
         return;
     }
-    else if (IsDoubleBattle() == FALSE)
+    else if (IsDoubleBattle() == FALSE || (IsOnPlayerSide(battler) && Tourmaline_TotemPlayerSolo())) // Tourmaline: one player Pokémon
     {
         j = 1;
         partyIndexes[0] = gBattlerPartyIndexes[leftBattler];

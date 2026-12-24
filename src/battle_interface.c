@@ -3517,14 +3517,33 @@ static const struct SpriteTemplate sSpriteTemplate_WeatherIndicator =
     .callback = SpriteCallbackDummy,
 };
 
+// Tourmaline: the bag, the party menu and the like clear all sprites. If the task outlives that, its number
+// belongs to another sprite (a shadow, a Pokémon, a part of an animation), and moving or destroying that one
+// would freeze the battle.
+static bool32 IsWeatherIndicatorSprite(u32 spriteId)
+{
+    return spriteId < MAX_SPRITES && gSprites[spriteId].inUse && gSprites[spriteId].template == &sSpriteTemplate_WeatherIndicator;
+}
+
 static void Task_WeatherIndicatorHandler(u8 taskId)
 {
+    if (gTasks[taskId].tState != INDICATOR_STATE_DRAW_SPRITE && !IsWeatherIndicatorSprite(gTasks[taskId].tSpriteId))
+    {
+        FreeSpriteTilesByTag(TAG_WEATHER_INDICATOR_GFX);
+        FreeSpritePaletteByTag(TAG_WEATHER_INDICATOR_PAL);
+        DestroyTask(taskId);
+        return;
+    }
+
     switch (gTasks[taskId].tState)
     {
     case INDICATOR_STATE_DRAW_SPRITE:
         LoadCompressedSpriteSheet(&sSpriteSheet_WeatherIndicator);
         LoadSpritePalette(&sSpritePalette_WeatherIndicator);
         gTasks[taskId].tSpriteId = CreateSprite(&sSpriteTemplate_WeatherIndicator, 120, -8, 0);
+        gTasks[taskId].tState++;
+        if (gTasks[taskId].tSpriteId >= MAX_SPRITES)
+            break;
 
         //  Sun already has correct offset
         if (gTasks[taskId].tWeather & B_WEATHER_RAIN)
@@ -3533,8 +3552,6 @@ static void Task_WeatherIndicatorHandler(u8 taskId)
             gSprites[gTasks[taskId].tSpriteId].oam.tileNum += 16;
         else if (gTasks[taskId].tWeather & (B_WEATHER_SNOW | B_WEATHER_HAIL))
             gSprites[gTasks[taskId].tSpriteId].oam.tileNum += 24;
-
-        gTasks[taskId].tState++;
         break;
     case INDICATOR_STATE_SLIDE_IN:
         if (gSprites[gTasks[taskId].tSpriteId].y < 8)

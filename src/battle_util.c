@@ -1832,6 +1832,10 @@ bool32 HasNoMonsToSwitch(enum BattlerId battler, enum PartySlot partyIdBattlerOn
 
     bool32 isPlayerSide = IsOnPlayerSide(battler);
 
+    // Tourmaline: in a totem battle nobody ever takes the player's second place
+    if (isPlayerSide && Tourmaline_TotemPlayerSolo() && GetBattlerPosition(battler) == B_POSITION_PLAYER_RIGHT)
+        return TRUE;
+
     if (IsMultiVsOneOpponentBattle() && !isPlayerSide)
     {
         flankId = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);

@@ -22,11 +22,21 @@
 #include "battle_setup.h"
 #include "battle_controllers.h"
 #include "battle_anim.h"
+#include "palette.h"
+#include "tourmaline_raid.h"
+#include "constants/tourmaline_raids.h"
 #include "sprite.h"
 #include "sound.h"
 #include "battle_gfx_sfx_util.h"
 #include "save.h"
 #include "gba/flash_internal.h"
+#include "item.h"
+#include "tourmaline_difficulty.h"
+#include "random.h"
+#include "trainer_util.h"
+#include "battle_gimmick.h"
+#include "constants/opponents.h"
+#include "data.h"
 #include "pokemon.h"
 #include "task.h"
 #include "tourmaline_autopilot.h"
@@ -40,12 +50,23 @@
 #define REG_DEBUG_STRING ((char *)0x4FFF600)
 
 extern const u8 LittlerootTown_EventScript_RaidGuide[];
+extern const u8 LittlerootTown_EventScript_TotemGuide[];
 
-enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_FUZZ, AP_OPTIONS, AP_DONE, AP_PROF };
+enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_FUZZ, AP_OPTIONS, AP_DONE, AP_PROF, AP_MONKEY, AP_ANIMS };
 
 #if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11 || TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 13 || TOURMALINE_AUTOPILOT == 16
 // the player's save, written into flash before it is loaded (autopilot.sav in the repo root)
 static const u8 sApSave[] = INCBIN_U8("autopilot.sav");
+#endif
+
+const u8 *Tourmaline_DebugAnimPtr(void);
+extern u32 gOamMatrixAllocBitmap;
+extern u32 gApLastMain;
+extern u32 gApDestroyed[MAX_SPRITES + 1][3];
+// monkey.sh writes another seed into each copy of the ROM
+const volatile u32 gTourmalineApSeed[2] = { 0x5EED1234, 1 };
+#ifndef AP_BATTLES
+#define AP_BATTLES 40
 #endif
 
 static EWRAM_DATA u32 sFrame = 0;
@@ -105,6 +126,25 @@ static void ApExit(u32 code)
     }
 }
 
+void gApAssertInfo(void) // assertf.c: the battle at a failed assertion, at most 60 times
+{
+    static EWRAM_DATA u32 sCount = 0;
+    u32 b;
+
+    if (!gMain.inBattle || gBattleStruct == NULL || ++sCount > 60)
+        return;
+    for (b = 0; b < gBattlersCount; b++)
+    {
+        u32 w[7] = { b | gBattlerAttacker << 4, gChosenActionByBattler[b], gChosenMoveByBattler[b], gBattleStruct->chosenMovePositions[b], gBattleMons[b].moves[0] | gBattleMons[b].moves[1] << 16, gBattleMons[b].moves[2] | gBattleMons[b].moves[3] << 16, gBattleMons[b].species };
+        ApLog("ainfo", 7, w);
+    }
+}
+
+void gApFatal(void) // assertf.c
+{
+    ApExit(96);
+}
+
 static void PressA(void)
 {
     if (sFrame % 6 == 0)
@@ -155,14 +195,14 @@ static void ApDumpScreen(u32 step)
     ApDumpBytes("vram", (const u8 *)VRAM, 0x18000);
 }
 
-#if TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 16
+#if TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT >= 16
 // pictures of the general animations (B_ANIM_...) in a battle: one every AP_SHOT_EVERY frames
 #ifndef AP_SHOT_EVERY
-#define AP_SHOT_EVERY (TOURMALINE_AUTOPILOT == 16 ? 7 : 14)
+#define AP_SHOT_EVERY (TOURMALINE_AUTOPILOT >= 17 ? 90 : TOURMALINE_AUTOPILOT == 16 ? 7 : 14)
 #endif
 static EWRAM_DATA u32 sShots = 0;
-static EWRAM_DATA u32 sAnimFrame = 0;
-static void ApAnimShots(void)
+static EWRAM_DATA UNUSED u32 sAnimFrame = 0;
+static UNUSED void ApAnimShots(void)
 {
     if (!gMain.inBattle || gMain.callback2 != BattleMainCB2)
         return;
@@ -259,6 +299,7 @@ void Autopilot_Frame(void)
     u32 v[4];
 
     sFrame++;
+    gApLastMain = sFrame;
     switch (sState)
     {
     case AP_BOOT:
@@ -372,6 +413,21 @@ void Autopilot_Frame(void)
             sTimer = 0;
             sMark = sFrame;
             sWarps = gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8);
+#elif TOURMALINE_AUTOPILOT == 17
+            // a totem battle like in the game: the person in Littleroot Town, a normal party
+#ifdef AP_CALM
+            ScriptContext_SetupScript(LittlerootTown_EventScript_TotemGuide);
+            sState = AP_RAID;
+#else
+            sState = AP_MONKEY;
+            sTimer = 0;
+#endif
+#elif TOURMALINE_AUTOPILOT == 19
+            sState = AP_ANIMS;
+            sTimer = 0;
+#elif TOURMALINE_AUTOPILOT == 18 || TOURMALINE_AUTOPILOT == 20
+            sState = AP_MONKEY;
+            sTimer = 0;
 #elif TOURMALINE_AUTOPILOT != 2
             ScriptContext_SetupScript(LittlerootTown_EventScript_RaidGuide);
             sState = AP_RAID;
@@ -384,6 +440,21 @@ void Autopilot_Frame(void)
     case AP_RAID:
 #if TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 16
         ApAnimShots();
+#endif
+#if TOURMALINE_AUTOPILOT == 17 || TOURMALINE_AUTOPILOT == 18 || TOURMALINE_AUTOPILOT == 20
+        // a picture every AP_SHOT_EVERY frames, and what everyone may use (Tera, Dynamax, ...)
+        if (gMain.inBattle && sFrame % AP_SHOT_EVERY == 0 && sShots < 300)
+        {
+            ApDumpScreen(sFrame);
+            sShots++;
+        }
+        if (gMain.inBattle && gMain.callback2 == BattleMainCB2 && sFrame % 60 == 0)
+        {
+            u32 w[12] = { gBattleTurnCounter, gBattleTypeFlags, Tourmaline_BattleAllowsTeraAndDynamax(),
+                          gBattleStruct->gimmick.usableGimmick[0], gBattleStruct->gimmick.usableGimmick[1], gBattleStruct->gimmick.usableGimmick[2], gBattleStruct->gimmick.usableGimmick[3],
+                          gAbsentBattlerFlags, gBattleMons[0].hp, gBattleMons[1].hp, gBattleMons[2].hp, gBattleMons[3].hp };
+            ApLog("real", 12, w);
+        }
 #endif
 #if TOURMALINE_AUTOPILOT == 12
         gBattleMons[0].volatiles.disabledMove = MOVE_NONE; // Cursed Body: the A button only picks Surf
@@ -592,6 +663,313 @@ void Autopilot_Frame(void)
             }
         }
         break;
+#if TOURMALINE_AUTOPILOT == 19
+    case AP_ANIMS:
+        // the animation of every move, by the player's and by the opponent's Pokémon; see anims.sh.
+        // The seed is: first move + number of moves << 16; bit 31 = double battle, bit 30 = second turn
+    {
+        static EWRAM_DATA u32 sMove = 0, sSide = 0, sBefore = 0;
+        u32 seed = gTourmalineApSeed[1], i, count = 0;
+
+        if (sTimer == 0)
+        {
+            if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked())
+            {
+                sTimer = 1;
+                sMove = seed & 0xFFFF;
+                InitTrainerBattleParameter();
+                TRAINER_BATTLE_PARAM.opponentA = (seed >> 31) ? TRAINER_GINA_AND_MIA_1 : TRAINER_SAWYER_1;
+                BattleSetup_StartTrainerBattle();
+            }
+            break;
+        }
+#ifdef AP_BEAT
+        if (sFrame % 30 == 0)
+        {
+            u32 w[6] = { sFrame, (u32)gMain.callback2, (u32)gBattleMainFunc, gBattleTypeFlags, sTimer, sMove };
+            ApLog("beat", 6, w);
+        }
+#endif
+        if (sTimer == 1)
+        {
+            if (gMain.callback2 == BattleMainCB2 && gChosenActionByBattler[0] == B_ACTION_NONE && gBattleCommunication[0] == 2 && gBattleTurnCounter == 0 && gBattlerControllerFuncs[0] != NULL)
+                sTimer = 2;
+            else if (sFrame % 20 == 0)
+                gMain.newKeys |= A_BUTTON;
+            sMark = sFrame;
+            if (sFrame > 9000)
+            {
+                u32 w[7] = { (u32)gMain.callback2, (u32)gBattleMainFunc, gBattleTypeFlags, gChosenActionByBattler[0], gBattleCommunication[0], (u32)gBattlerControllerFuncs[0], gBattleTurnCounter };
+                ApLog("nobattle", 7, w);
+                ApDumpScreen(1);
+                ApExit(97);
+            }
+            break;
+        }
+        if (sTimer == 2)
+        {
+            if (sFrame - sMark < 60)
+                break;
+            for (i = 0; i < MAX_SPRITES; i++)
+                count += gSprites[i].inUse;
+            for (i = 0; i < 32; i++) // affine matrices that nobody gives back
+                count += ((gOamMatrixAllocBitmap >> i) & 1) << 8;
+            for (i = 0; i < 16; i++) // sprite palettes
+                count += (GetSpritePaletteTagByPaletteNum(i) != 0xFFFF) << 16;
+            for (i = 0; i < NUM_TASKS; i++)
+                count += gTasks[i].isActive << 24;
+            if (sBefore != 0 && count != sBefore)
+            {
+                u32 w[4] = { sMove, sSide, sBefore, count };
+                ApLog("animleak", 4, w);
+            }
+            if (sBefore != 0 && ++sSide == ((seed >> 30) & 1 ? 4 : 2))
+            {
+                sSide = 0;
+                sMove++;
+            }
+            sBefore = count;
+            if (sMove >= MOVES_COUNT || sMove >= (seed & 0xFFFF) + ((seed >> 16) & 0x3FFF))
+                ApExit(0);
+            else
+            {
+                enum BattlerId atk = (seed >> 30) & 1 ? sSide / 2 : sSide, def;
+                enum MoveTarget target = GetMoveTarget(sMove);
+
+                if (target == TARGET_USER || target == TARGET_USER_AND_ALLY || target == TARGET_FIELD || target == TARGET_ALL_BATTLERS)
+                    def = atk;
+                else if (target == TARGET_ALLY || target == TARGET_USER_OR_ALLY)
+                    def = (seed >> 31) ? GetPartnerBattler(atk) : atk;
+                else
+                    def = atk ^ 1;
+                gBattlerAttacker = gBattleAnimAttacker = atk;
+                gBattlerTarget = gBattleAnimTarget = def;
+                gAnimMoveTurn = (seed >> 30) & 1 ? sSide & 1 : 0; // both turns, one after the other
+                gAnimMovePower = GetMovePower(sMove);
+                gAnimMoveDmg = 30;
+                LaunchBattleAnimation(ANIM_TYPE_MOVE, sMove);
+                sMark = sFrame;
+                sTimer = 3;
+            }
+            break;
+        }
+        gAnimScriptCallback();
+        if (!gAnimScriptActive)
+        {
+            sMark = sFrame - 50;
+            sTimer = 2;
+        }
+        else if (sFrame - sMark > 1800)
+        {
+            u32 w[5] = { sMove, sSide, gAnimVisualTaskCount, gAnimSoundTaskCount, (u32)Tourmaline_DebugAnimPtr() };
+            ApLog("animhang", 5, w);
+            for (i = 0; i < MAX_SPRITES; i++)
+            {
+                if (gSprites[i].inUse)
+                {
+                    u32 v[7] = { i, (u32)gSprites[i].callback, gSprites[i].x, gSprites[i].y, (u16)gSprites[i].data[0], (u16)gSprites[i].data[1], (u16)gSprites[i].data[2] };
+                    ApLog("spr", 7, v);
+                }
+            }
+            for (i = 0; i < NUM_TASKS; i++)
+            {
+                if (gTasks[i].isActive)
+                {
+                    u32 v[7] = { i, (u32)gTasks[i].func, (u16)gTasks[i].data[0], (u16)gTasks[i].data[1], (u16)gTasks[i].data[2], (u16)gTasks[i].data[3], (u16)gTasks[i].data[4] };
+                    ApLog("task", 7, v);
+                }
+            }
+            ApDumpScreen(sMove);
+            ApExit(98);
+        }
+        break;
+    }
+#endif
+#if TOURMALINE_AUTOPILOT == 17 || TOURMALINE_AUTOPILOT == 18 || TOURMALINE_AUTOPILOT == 20
+    case AP_MONKEY:
+        // battle after battle with random buttons: 17 = totem, 18 = trainers. "AP hang" = nothing has moved
+        // on for two minutes. "AP power" = someone may use Tera (5) or Dynamax (4) or has used it.
+        if (sTimer == 0)
+        {
+            if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked())
+            {
+                if (sWarps == 0)
+                    SeedRng(gTourmalineApSeed[1]);
+                HealPlayerParty();
+                gBattleOutcome = 0;
+                if (sWarps & 1) // every other battle with a strong party, so that some are won
+                {
+                    u32 k, stat = 700;
+                    for (k = 0; k < gPlayerPartyCount; k++)
+                    {
+                        SetMonData(&gPlayerParty[k], MON_DATA_ATK, &stat);
+                        SetMonData(&gPlayerParty[k], MON_DATA_SPATK, &stat);
+                        SetMonData(&gPlayerParty[k], MON_DATA_DEF, &stat);
+                        SetMonData(&gPlayerParty[k], MON_DATA_SPDEF, &stat);
+                    }
+                }
+                sTimer = 1;
+                sMark = sFrame;
+#if TOURMALINE_AUTOPILOT == 17
+                gSpecialVar_0x8004 = TOTEM_GENGAR;
+                Tourmaline_StartTotemBattle();
+#elif TOURMALINE_AUTOPILOT == 20 // raids and wild battles in turns
+                if (sWarps & 2)
+                {
+                    CreateScriptedWildMon(1 + Random() % 900, 30, ITEM_NONE);
+                    BattleSetup_StartScriptedWildBattle();
+                }
+                else
+                {
+                    gSpecialVar_0x8004 = (gTourmalineApSeed[1] + sWarps / 4) % RAID_COUNT;
+                    Tourmaline_StartRaidBattle();
+                }
+#else
+                InitTrainerBattleParameter();
+                TRAINER_BATTLE_PARAM.opponentA = 1 + (gTourmalineApSeed[1] * 97 + sWarps * 7) % (TRAINERS_COUNT - 1);
+                if (sWarps % 5 == 4) // every fifth one is a rival
+                {
+                    u32 id = TRAINER_BATTLE_PARAM.opponentA;
+                    while (GetTrainerClassFromId(id) != TRAINER_CLASS_RIVAL)
+                        id = 1 + id % (TRAINERS_COUNT - 1);
+                    TRAINER_BATTLE_PARAM.opponentA = id;
+                }
+                BattleSetup_StartTrainerBattle();
+#endif
+            }
+        }
+        else if (gMain.inBattle)
+        {
+            static EWRAM_DATA u32 sTurn = 0, sHp = 0;
+            u32 r, hp = gBattleMons[0].hp + gBattleMons[1].hp * 1000 + gBattleMons[3].hp * 77 + gBattlerPartyIndexes[0] * 100000;
+
+            sSeenBattle = TRUE;
+            if (gBattleTurnCounter != sTurn || hp != sHp)
+            {
+                sTurn = gBattleTurnCounter;
+                sHp = hp;
+                sMark = sFrame;
+            }
+            if (sFrame % 7 == 0)
+            {
+                u16 key;
+                r = Random() % 100;
+                key = r < 62 ? A_BUTTON : r < 70 ? B_BUTTON : r < 78 ? DPAD_DOWN : r < 85 ? DPAD_UP : r < 91 ? DPAD_LEFT : r < 97 ? DPAD_RIGHT : START_BUTTON;
+                // lost in the menus for too long: back to the battle, FIGHT, first usable move
+                if (sFrame - sMark > 1200)
+                {
+                    if (gMain.callback2 != BattleMainCB2)
+                    {
+                        r = Random() % 100;
+                        key = r < 45 ? A_BUTTON : r < 65 ? DPAD_DOWN : r < 75 ? DPAD_UP : r < 85 ? DPAD_RIGHT : r < 88 ? DPAD_LEFT : B_BUTTON;
+                    }
+                    else
+                    {
+                        gActionSelectionCursor[0] = gActionSelectionCursor[2] = 0;
+                        gMoveSelectionCursor[2] = (sFrame >> 9) % MAX_MON_MOVES;
+                        gMoveSelectionCursor[0] = (sFrame >> 9) % MAX_MON_MOVES;
+                        key = (sFrame / 7) % 24 ? A_BUTTON : B_BUTTON;
+                    }
+                }
+                gMain.newKeys |= key;
+                gMain.newAndRepeatedKeys |= key;
+                gMain.heldKeys |= key;
+            }
+            if (gMain.callback2 == BattleMainCB2 && gBattleStruct != NULL && gBattleOutcome == 0 && sFrame % 30 == 0)
+            {
+                u32 b;
+                for (b = 0; b < gBattlersCount; b++)
+                {
+                    enum Gimmick use = gBattleStruct->gimmick.usableGimmick[b], act = GetActiveGimmick(b);
+                    if (use == GIMMICK_TERA || use == GIMMICK_DYNAMAX || act == GIMMICK_TERA || act == GIMMICK_DYNAMAX)
+                    {
+                        u32 w[6] = { TRAINER_BATTLE_PARAM.opponentA, GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA), b, use, act, gBattleTypeFlags };
+                        ApLog("power", 6, w);
+                    }
+                }
+#if TOURMALINE_AUTOPILOT == 17
+                if (!(gAbsentBattlerFlags & 4) && gBattleTurnCounter > 0)
+                {
+                    u32 v[3] = { gBattleTurnCounter, (u32)gBattleMainFunc, gAbsentBattlerFlags };
+                    ApLog("ghost", 3, v);
+                }
+#endif
+            }
+#ifdef AP_SHOTS_BATTLE
+            if (sWarps == AP_SHOTS_BATTLE && sFrame % 100 == 0 && sFrame - sMark < 2500)
+            {
+                u32 w[4] = { sFrame, gBattleTurnCounter, gBattlerPartyIndexes[0], gBattleMons[3].species };
+                ApLog("look", 4, w);
+                ApDumpScreen(sFrame);
+            }
+#endif
+            if (sFrame - sMark > 17900 && sFrame % 60 == 0)
+            {
+                u32 w[7] = { (u32)gMain.callback2, (u32)gBattlerControllerFuncs[0], gBattleCommunication[0], gBattleCommunication[2], gChosenActionByBattler[0], gBattleControllerExecFlags, sFrame };
+                ApLog("wait", 7, w);
+                ApDumpScreen(sFrame);
+            }
+            if (sFrame - sMark > 18000)
+            {
+                LogBattleState();
+                ApDumpScreen(sWarps);
+                {
+                    u32 i, w[7];
+                    for (i = 0; i < MAX_BATTLERS_COUNT; i++)
+                        w[i] = (u32)gBattlerControllerFuncs[i];
+                    ApLog("funcs", 4, w);
+                    for (i = 0; i < MAX_BATTLERS_COUNT; i++)
+                    {
+                        u32 v[7] = { i, gBattlerSpriteIds[i], gHealthboxSpriteIds[i], gBattleSpritesDataPtr->healthBoxesData[i].ballAnimActive, gBattleSpritesDataPtr->healthBoxesData[i].healthboxSlideInStarted, gBattleSpritesDataPtr->healthBoxesData[i].specialAnimActive, gBattleSpritesDataPtr->healthBoxesData[i].triedShinyMonAnim };
+                        ApLog("box", 7, v);
+                    }
+                    for (i = 0; i < MAX_SPRITES; i++)
+                    {
+                        if (gSprites[i].inUse)
+                        {
+                            u32 v[7] = { i, (u32)gSprites[i].callback, gSprites[i].oam.tileNum, gSprites[i].invisible, (u16)gSprites[i].x | (gSprites[i].y << 16), (u16)gSprites[i].data[0], gSprites[i].template->tileTag };
+                            ApLog("spr", 7, v);
+                        }
+                    }
+                    for (i = 0; i < 0x38; i++)
+                    {
+                        u32 v[5] = { i, gApDestroyed[i][0], gApDestroyed[i][1], gApDestroyed[i][2], gMain.vblankCounter1 };
+                        ApLog("dead", 5, v);
+                    }
+                    {
+                        u32 v[7] = { (u32)gAnimScriptCallback, gAnimScriptActive, gAnimVisualTaskCount, gAnimSoundTaskCount, (u32)Tourmaline_DebugAnimPtr(), IsSEPlaying(), gPaletteFade.active };
+                        ApLog("anim", 7, v);
+                    }
+                    for (i = 0; i < NUM_TASKS; i++)
+                    {
+                        if (gTasks[i].isActive)
+                        {
+                            u32 v[4] = { i, (u32)gTasks[i].func, (u16)gTasks[i].data[0], (u16)gTasks[i].data[1] };
+                            ApLog("task", 4, v);
+                        }
+                    }
+                }
+                ApLog("hang", 0, NULL);
+                ApExit(98);
+            }
+        }
+        else if (sSeenBattle && gMain.callback2 == CB2_Overworld)
+        {
+            u32 w[5] = { sWarps, gBattleOutcome, gBattleTurnCounter, TRAINER_BATTLE_PARAM.opponentA, sFrame };
+            ApLog("battle", 5, w);
+            sSeenBattle = FALSE;
+            sTimer = 0;
+            UnlockPlayerFieldControls();
+            ScriptContext_Init();
+            if (++sWarps == AP_BATTLES)
+                ApExit(0);
+        }
+        else if (sFrame % 7 == 0) // texts after a defeat
+        {
+            gMain.newKeys |= A_BUTTON;
+        }
+        break;
+#endif
     case AP_WARP:
         // warps back and forth between Littleroot Town and Route 101, measuring each map change
         if (sTimer == 0)
@@ -616,7 +994,7 @@ void Autopilot_Frame(void)
         }
         break;
     }
-    if (sFrame > 60 * 60 * (TOURMALINE_AUTOPILOT == 11 ? 200 : 8))
+    if (sFrame > 60 * 60 * (TOURMALINE_AUTOPILOT == 11 ? 200 : TOURMALINE_AUTOPILOT >= 17 && TOURMALINE_AUTOPILOT <= 20 ? 900 : 8))
     {
         LogBattleState();
         ApExit(99);
@@ -639,6 +1017,20 @@ void Autopilot_NewGame(void)
     gSaveBlock2Ptr->optionsBattleSceneOff = TRUE; // battle animations off
     gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;
 #endif
+#endif
+#if TOURMALINE_AUTOPILOT >= 17 && TOURMALINE_AUTOPILOT <= 20
+    ScriptGiveMon(SPECIES_SWAMPERT, 36, ITEM_SWAMPERTITE);
+    ScriptGiveMon(SPECIES_SWELLOW, 34, ITEM_NONE);
+    ScriptGiveMon(SPECIES_MIGHTYENA, 34, ITEM_NONE);
+    ScriptGiveMon(SPECIES_MANECTRIC, 33, ITEM_NONE);
+    AddBagItem(ITEM_MEGA_RING, 1);
+    AddBagItem(ITEM_TERA_ORB, 1);
+    AddBagItem(ITEM_DYNAMAX_BAND, 1);
+    AddBagItem(ITEM_HYPER_POTION, 99);
+    AddBagItem(ITEM_REVIVE, 99);
+    AddBagItem(ITEM_FULL_HEAL, 99);
+    AddBagItem(ITEM_X_ATTACK, 99);
+    AddBagItem(ITEM_POKE_BALL, 99);
 #endif
 #if TOURMALINE_AUTOPILOT == 5
     SetWarpDestination(MAP_GROUP(MAP_OLDALE_TOWN), MAP_NUM(MAP_OLDALE_TOWN), WARP_ID_NONE, 6, 19);

@@ -22,6 +22,11 @@ struct BitUnPackArgs
 
 extern void BitUnPack(const void *src, void *dest, const struct BitUnPackArgs *);
 
+#ifdef TOURMALINE_AUTOPILOT
+void gApFatal(void);
+void gApAssertInfo(void);
+#endif
+
 static const u16 sPltts[MODE_COUNT][2] =
 {
     INCGFX_U16("graphics/crash_screen/assertf.pal", ".gbapal"),
@@ -445,6 +450,16 @@ void AssertfCrashScreen(const void *return1, const char *fmt, ...)
 {
     va_list va;
     va_start(va, fmt);
+#ifdef TOURMALINE_AUTOPILOT // note it in the log and go on, as if the player had pressed a button
+    {
+        const char *file = va_arg(va, const char *);
+        int line = va_arg(va, int);
+        DebugPrintfLevel(MGBA_LOG_WARN, "AP assert %s:%d %s | %d by %x %x", file, line, fmt, va_arg(va, int), (u32)return1, (u32)__builtin_return_address(0));
+        va_end(va);
+        gApAssertInfo();
+        return;
+    }
+#endif
     CrashScreen(MODE_ASSERTF, return1, __builtin_return_address(0), fmt, va);
     va_end(va);
 }
@@ -453,6 +468,14 @@ _Noreturn void FatalfCrashScreen(const void *return1, const char *fmt, ...)
 {
     va_list va;
     va_start(va, fmt);
+#ifdef TOURMALINE_AUTOPILOT
+    {
+        const char *file = va_arg(va, const char *);
+        int line = va_arg(va, int);
+        DebugPrintfLevel(MGBA_LOG_WARN, "AP assert FATAL %s:%d %s", file, line, fmt);
+        gApFatal();
+    }
+#endif
     CrashScreen(MODE_FATALF, return1, __builtin_return_address(0), fmt, va);
     va_end(va);
 

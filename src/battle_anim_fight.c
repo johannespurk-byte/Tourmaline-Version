@@ -938,7 +938,11 @@ void AnimSuperpowerFireball(struct Sprite *sprite)
         sprite->oam.priority = GetBattlerSpriteBGPriority(gBattleAnimTarget);
     }
 
-    if (IsContest())
+    // Tourmaline: Aura Sphere uses this with a sprite that has a matrix. The bits would make it the number of
+    // another matrix, and the right one would never be given back.
+    if (sprite->oam.affineMode & ST_OAM_AFFINE_ON_MASK)
+        ;
+    else if (IsContest())
         sprite->oam.matrixNum |= ST_OAM_HFLIP;
     else if (IsOnPlayerSide(battler))
         sprite->oam.matrixNum |= (ST_OAM_HFLIP | ST_OAM_VFLIP);

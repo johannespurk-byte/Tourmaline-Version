@@ -701,7 +701,7 @@ void AnimTask_ThrowBall(u8 taskId)
 static void AnimTask_ThrowBall_Step(u8 taskId)
 {
     u8 spriteId = gTasks[taskId].tSpriteId;
-    if ((u16)gSprites[spriteId].sDuration == 0xFFFF)
+    if ((u16)gSprites[spriteId].sDuration == 0xFFFF || !gSprites[spriteId].inUse) // Tourmaline: or already gone
         DestroyAnimVisualTask(taskId);
 }
 

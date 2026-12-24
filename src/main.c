@@ -353,8 +353,27 @@ void SetSerialCallback(IntrCallback callback)
     gMain.serialCallback = callback;
 }
 
+#ifdef TOURMALINE_AUTOPILOT // the game does not come out of a function: where is it?
+EWRAM_DATA u32 gApLastMain = 0;
+#endif
+
 static void VBlankIntr(void)
 {
+#ifdef TOURMALINE_AUTOPILOT
+    {
+        static EWRAM_DATA u32 sLast = 0, sSame = 0;
+        if (gApLastMain != sLast)
+        {
+            sLast = gApLastMain;
+            sSame = 0;
+        }
+        else if (++sSame >= 600 && sSame < 640)
+        {
+            // the BIOS has pushed r0-r3, r12 and the address of the interrupted code
+            DebugPrintfLevel(MGBA_LOG_WARN, "AP stuck %x lr %x", *(vu32 *)0x03007F9C - 4, 0);
+        }
+    }
+#endif
     if (gWirelessCommType != 0)
         RfuVSync();
     else if (gLinkVSyncDisabled == FALSE)

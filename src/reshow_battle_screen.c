@@ -307,6 +307,8 @@ void CreateBattlerSprite(enum BattlerId battler)
         u8 posY;
         enum BattlerPosition position = GetBattlerPosition(battler);
 
+        gBattlerSpriteIds[battler] = MAX_SPRITES; // Tourmaline: all sprites are gone; an empty place gets no new one
+
         if (IsGhostBattleWithoutScope())
             posY = GetGhostSpriteDefault_Y(battler);
         else if (gBattleSpritesDataPtr->battlerData[battler].behindSubstitute)

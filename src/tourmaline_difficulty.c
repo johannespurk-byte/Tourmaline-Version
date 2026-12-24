@@ -308,7 +308,6 @@ static bool32 IsBossTrainer(u16 trainerId)
     case TRAINER_CLASS_CHAMPION:
     case TRAINER_CLASS_MAGMA_LEADER:
     case TRAINER_CLASS_AQUA_LEADER:
-    case TRAINER_CLASS_RIVAL:
         return TRUE;
     default:
         return FALSE;
@@ -318,7 +317,8 @@ static bool32 IsBossTrainer(u16 trainerId)
 // Terastallization and Dynamax are for raids and boss battles only.
 bool32 Tourmaline_BattleAllowsTeraAndDynamax(void)
 {
-    if (Tourmaline_IsRaidActive() || Tourmaline_TotemAllowsTeraAndDynamax())
+    // raids and totems are wild battles
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER) && (Tourmaline_IsRaidActive() || Tourmaline_TotemAllowsTeraAndDynamax()))
         return TRUE;
     if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER))
         return TRUE;
