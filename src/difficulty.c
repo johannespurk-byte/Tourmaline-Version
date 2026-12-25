@@ -69,10 +69,10 @@ enum DifficultyLevel GetTrainerDifficultyLevel(u16 trainerId)
         return DIFFICULTY_NORMAL;
 
     // Tourmaline: EXTREME uses the HARD party when the trainer has no EXTREME one
-    if (difficulty == DIFFICULTY_EXTREME && gTrainers[difficulty][trainerId].party == NULL)
+    if (difficulty == DIFFICULTY_EXTREME && GetTrainerData(difficulty, trainerId)->party == NULL)
         difficulty = DIFFICULTY_HARD;
 
-    if (gTrainers[difficulty][trainerId].party == NULL)
+    if (GetTrainerData(difficulty, trainerId)->party == NULL)
         return DIFFICULTY_NORMAL;
 
     return difficulty;

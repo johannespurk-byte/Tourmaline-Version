@@ -23,17 +23,17 @@ CoraliaIsle_House1_EventScript_Other::
 	end
 
 CoraliaIsle_House1_Text_Gift:
-	tm_de 408
+	tm_de 411
 	.string "Oh, {PLAYER}! You're setting out\n"
 	.string "today, aren't you? I picked these\l"
 	.string "for you.$"
 
 CoraliaIsle_House1_Text_After:
-	tm_de 407
+	tm_de 410
 	.string "If a POKéMON holds an ORAN BERRY,\n"
 	.string "it eats it when it feels weak.$"
 
 CoraliaIsle_House1_Text_Other:
-	tm_de 409
+	tm_de 412
 	.string "Grandma says I may leave the isle\n"
 	.string "when I'm as tall as the lighthouse!$"

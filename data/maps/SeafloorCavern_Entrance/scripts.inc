@@ -57,7 +57,7 @@ SeafloorCavern_Entrance_EventScript_GruntFacePlayerNorth::
 	return
 
 SeafloorCavern_Entrance_Text_HearMagmaNearMossdeep:
-	tm_de 4783
+	tm_de 4806
 	.string "Hey!\n"
 	.string "I remember your face!\p"
 	.string "If you're here, it must mean that\n"
@@ -74,7 +74,7 @@ SeafloorCavern_Entrance_Text_HearMagmaNearMossdeep:
 	.string "look good near the sea!$"
 
 SeafloorCavern_Entrance_Text_HearMagmaNearMossdeepShort:
-	tm_de 4784
+	tm_de 4807
 	.string "A punk like you, do you really think\n"
 	.string "you can take on TEAM AQUA?\p"
 	.string "I'd say you're too early by about\n"

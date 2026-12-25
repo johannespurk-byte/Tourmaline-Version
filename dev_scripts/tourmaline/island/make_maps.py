@@ -157,17 +157,20 @@ write_scripts(HALL, r'''
 	map_script MAP_SCRIPT_ON_LOAD, @@_OnLoad
 	.byte 0
 
+@ locked until the player has beaten both rivals in MOSSGROVE
 @@_OnLoad:
 	call_if_lt VAR_CORALIA_STATE, 3, @@_EventScript_LockParentsDoor
 	end
 
 @@_EventScript_LockParentsDoor::
+	goto_if_ge VAR_CORALIA_LAB, 4, Common_EventScript_NopReturn
 	setmetatile 15, 1, METATILE_CoraliaHall_Door, TRUE
 	return
 
 @@_EventScript_ParentsDoor::
 	lockall
 	goto_if_ge VAR_CORALIA_STATE, 3, @@_EventScript_ParentsDoorOpen
+	goto_if_ge VAR_CORALIA_LAB, 4, @@_EventScript_ParentsDoorOpen
 	playse SE_PIN
 	msgbox @@_Text_DoorLocked, MSGBOX_DEFAULT
 	releaseall
@@ -278,7 +281,7 @@ write_scripts(KITCHEN, r'''
 	applymovement LOCALID_CORALIA_DAD, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
 	msgbox @@_Text_NothingAtAll, MSGBOX_DEFAULT
-	msgbox @@_Text_SailorAtThePier, MSGBOX_DEFAULT
+	msgbox @@_Text_LinneaIsWaiting, MSGBOX_DEFAULT
 	setvar VAR_CORALIA_STATE, 2
 	releaseall
 	end
@@ -325,7 +328,9 @@ write_scripts(KITCHEN, r'''
 @@_EventScript_Mom::
 	lock
 	faceplayer
-	msgbox @@_Text_MomTakeCare, MSGBOX_DEFAULT
+	call_if_lt VAR_CORALIA_LAB, 3, @@_EventScript_MomWaits
+	call_if_eq VAR_CORALIA_LAB, 3, @@_EventScript_MomMeetsPokemon
+	call_if_ge VAR_CORALIA_LAB, 4, @@_EventScript_MomRoomOpen
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
 	applymovement LOCALID_CORALIA_MOM, Common_Movement_FaceOriginalDirection
@@ -333,10 +338,31 @@ write_scripts(KITCHEN, r'''
 	release
 	end
 
+@@_EventScript_MomWaits::
+	msgbox @@_Text_MomTakeCare, MSGBOX_DEFAULT
+	return
+
+@@_EventScript_MomMeetsPokemon::
+	msgbox @@_Text_MomMeetsPokemon, MSGBOX_DEFAULT
+	return
+
+@@_EventScript_MomRoomOpen::
+	msgbox @@_Text_MomRoomOpen, MSGBOX_DEFAULT
+	return
+
+@@_EventScript_DadCode::
+	msgbox @@_Text_DadRemindsCode, MSGBOX_DEFAULT
+	return
+
+@@_EventScript_DadBattles::
+	msgbox @@_Text_DadBattles, MSGBOX_DEFAULT
+	return
+
 @@_EventScript_Dad::
 	lock
 	faceplayer
-	msgbox @@_Text_DadRemindsCode, MSGBOX_DEFAULT
+	call_if_lt VAR_CORALIA_LAB, 3, @@_EventScript_DadCode
+	call_if_ge VAR_CORALIA_LAB, 3, @@_EventScript_DadBattles
 	closemessage
 	applymovement LOCALID_CORALIA_DAD, Common_Movement_FaceOriginalDirection
 	waitmovement 0
@@ -389,10 +415,10 @@ write_scripts(KITCHEN, r'''
 ''', [
     ('GoodMorning', "MOM: Good morning, {PLAYER}! It's ten o'clock already, sleepyhead!\\pCome and sit with us. There are pancakes!",
      "MAMA: Guten Morgen, {PLAYER}! Es ist schon zehn Uhr, du Schlafmütze!\\pKomm, setz dich zu uns. Es gibt Pfannkuchen!"),
-    ('DadAsksAboutDream', "DAD: Good morning! You tossed and turned a lot last night.\\pA dark shadow in your dream? And a light that brought you back?\\pHm… They say on our isle that CRESSELIA watches over children's dreams.\\pLooks like somebody has taken good care of you!",
-     "PAPA: Guten Morgen! Du hast heute Nacht ganz schön unruhig geschlafen.\\pEin dunkler Schatten im Traum? Und ein Licht, das dich zurückgeholt hat?\\pHm… Auf unserer Insel sagt man, dass CRESSELIA über die Träume der Kinder wacht.\\pDa hat wohl jemand gut auf dich aufgepasst!"),
-    ('MomBigDay', "MOM: And that on your big day! PROF. CEDAR is waiting for you in the new LAB in the village. You're getting your first POKéMON!\\pAnd later we'll move to LITTLEROOT TOWN, not far from DAD's GYM.\\pBut wait, I have something for you!",
-     "MAMA: Und das vor deinem großen Tag! PROF. ZEDER wartet im neuen LABOR im Dorf auf dich. Du bekommst dein erstes POKéMON!\\pUnd danach ziehen wir nach WURZELHEIM, nicht weit weg von PAPAs ARENA.\\pAber warte, ich habe da noch etwas für dich!"),
+    ('DadAsksAboutDream', "DAD: Good morning! You tossed and turned a lot last night.\\pA giant shadow in your dream? And a king with flowers who brought you back?\\pHm… On our isle, they tell stories about CALYREX. Wherever he passes, everything starts to bloom.\\pLooks like somebody has taken good care of you!",
+     "PAPA: Guten Morgen! Du hast heute Nacht ganz schön unruhig geschlafen.\\pEin riesiger Schatten im Traum? Und ein König mit Blumen, der dich zurückgeholt hat?\\pHm… Auf unserer Insel erzählt man sich von CORONOSPA. Wo er vorbeikommt, fängt alles an zu blühen.\\pDa hat wohl jemand gut auf dich aufgepasst!"),
+    ('MomBigDay', "MOM: And that on your big day! PROF. CEDAR arrived last night and has opened his new LAB in the village.\\pToday you're getting your first POKéMON! I'm so excited!\\pBut wait, I have something for you!",
+     "MAMA: Und das vor deinem großen Tag! PROF. ZEDER ist heute Nacht angekommen und hat sein neues LABOR im Dorf eröffnet.\\pHeute bekommst du dein erstes POKéMON! Ich bin ganz aufgeregt!\\pAber warte, ich habe da noch etwas für dich!"),
     ('TakeTheseShoes', "MOM: Here, honey! These RUNNING SHOES are for you.", "MAMA: Hier, Schatz! Diese TURBOTRETER sind für dich."),
     ('PutOnShoes', "{PLAYER} put on the RUNNING SHOES!", "{PLAYER} zieht die TURBOTRETER an!"),
     ('ExplainShoes', "MOM: They fit perfectly! Hold down the B Button to run.\\pBut don't run in the house… Oh well, today you may!", "MAMA: Sie passen perfekt! Halte den B-Knopf gedrückt, um zu rennen.\\pAber nicht im Haus… Na gut, heute darfst du!"),
@@ -400,9 +426,15 @@ write_scripts(KITCHEN, r'''
      "PAPA: Pssst! {PLAYER}, komm mal näher…\\p…Ich kenne einen geheimen Code!\\pÖffne das MENÜ, wähle GEHEIMCODES und gib dieses Wort ein:\\p“BEGINNING”\\pDann bekommst du eine Kleinigkeit für deine Reise. Aber das bleibt unter uns!"),
     ('WhatAreYouWhispering', "MOM: What are you two whispering about?", "MAMA: Was flüstert ihr beiden denn da?"),
     ('NothingAtAll', "DAD: Oh, nothing! Nothing at all! These pancakes are really delicious!", "PAPA: Ach, nichts! Gar nichts! Die Pfannkuchen sind wirklich köstlich!"),
-    ('SailorAtThePier', "MOM: …I see.\\pGo to the LAB first, it's south of the fountain. After that, do have a look around our isle!\\pThe sailor at the pier in the south takes you to LITTLEROOT whenever you like.\\pWe'll take the fast ferry and will be there before you!",
-     "MAMA: …Aha.\\pGeh zuerst ins LABOR, südlich vom Brunnen. Und dann schau dich ruhig noch auf unserer Insel um!\\pDer Matrose am Steg im Süden bringt dich nach WURZELHEIM, wann immer du willst.\\pWir nehmen die schnelle Fähre und sind bestimmt vor dir da!"),
+    ('LinneaIsWaiting', "MOM: …I see.\\pOff you go, then! LINNEA is already waiting outside. The two of you wanted to go to the LAB together!\\pAnd come back to us afterwards. We want to meet your POKéMON!",
+     "MAMA: …Aha.\\pDann aber los! LINNEA wartet schon draußen auf dich. Ihr wollt doch zusammen ins LABOR gehen!\\pUnd komm uns danach besuchen. Wir wollen dein POKéMON kennenlernen!"),
     ('MomTakeCare', "MOM: Take good care of yourself, {PLAYER}. And rest whenever you're tired!", "MAMA: Pass gut auf dich auf, {PLAYER}. Und ruh dich aus, wenn du müde bist!"),
+    ('MomMeetsPokemon', "MOM: So this is your POKéMON! Oh, isn't it cute! It fits you perfectly.\\pCome on, rest for a bit, both of you!",
+     "MAMA: Das ist also dein POKéMON! Ach, ist das süß! Es passt perfekt zu dir.\\pKommt, ruht euch beide ein bisschen aus!"),
+    ('MomRoomOpen', "MOM: You beat both of them? In MOSSGROVE? I'm so proud of you!\\pBy the way, our room is open now. DAD's game console is in there, but don't tell him that I told you!",
+     "MAMA: Du hast beide besiegt? In MOOSHAIN? Ich bin so stolz auf dich!\\pÜbrigens, unser Zimmer ist jetzt offen. Da steht PAPAs Spielkonsole, aber verrat ihm nicht, dass du das von mir hast!"),
+    ('DadBattles', "DAD: Two battles on your very first day? That's my child!\\pRemember: a good TRAINER knows the strengths of their POKéMON. A great one knows its favourite food.",
+     "PAPA: Zwei Kämpfe gleich am ersten Tag? Ganz mein Kind!\\pMerk dir: Wer gut trainiert, kennt die Stärken seiner POKéMON. Wer großartig trainiert, kennt ihr Lieblingsessen."),
     ('DadRemindsCode', "DAD: Have you forgotten it? Psst…\\pMENU, then SECRET CODES, then “BEGINNING”.\\pNot a word to MOM!", "PAPA: Hast du ihn vergessen? Pssst…\\pMENÜ, dann GEHEIMCODES, dann “BEGINNING”.\\pKein Wort zu MAMA!"),
     ('Breakfast', "Pancakes, fried eggs and hot cocoa. The best breakfast on the isle!", "Pfannkuchen, Spiegeleier und heißer Kakao. Das beste Frühstück der ganzen Insel!"),
     ('Note', "There's a note on the table.\\p“Dear {PLAYER}, this house will always be your home. Come and rest here whenever you like.\\p“Our room is open. You may use the game console, but don't break my record!\\pMOM and DAD”",

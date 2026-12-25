@@ -1,6 +1,8 @@
 #ifndef GUARD_CONSTANTS_OPPONENTS_H
 #define GUARD_CONSTANTS_OPPONENTS_H
 
+#include "constants/opponents_tourmaline.h"
+
 #include "constants/battle_partner.h"
 #include "constants/opponents_frlg.h"
 
@@ -929,7 +931,8 @@
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG
 #define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_FRLG
 #else
-#define TRAINERS_COUNT                      TRAINERS_COUNT_EMERALD
+// Tourmaline: 910 to 999 are partners and unused, then come the trainers of src/data/trainers_tourmaline.party
+#define TRAINERS_COUNT                      TRAINERS_COUNT_TOURMALINE
 #define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_EMERALD
 #endif
 #define TRAINER_PARTNER(partner)           (MAX_TRAINERS_COUNT + partner)

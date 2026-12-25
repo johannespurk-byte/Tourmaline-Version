@@ -77,9 +77,9 @@ gText_Birch_SoItsPlayer::
 
 gText_Birch_YourePlayer::
 	.string "{PLAYER}{KUN}! What a fine name.\p"
-	.string "Ah, now I remember! You're the\n"
-	.string "one moving to LITTLEROOT, my\l"
-	.string "hometown! We'll be neighbours!\p"
+	.string "Ah, now I remember! You live on\n"
+	.string "CORALIA ISLE! I'm taking the night\l"
+	.string "boat and opening my new LAB there!\p"
 	.string "You know… when you stepped\n"
 	.string "into the light just now, the\l"
 	.string "TOURMALINE flickered.\p"
@@ -95,10 +95,10 @@ gText_Birch_AreYouReady::
 	.string "And somewhere out there, the\n"
 	.string "two halves of the TOURMALINE\l"
 	.string "are waiting to be found.\p"
-	.string "Drop by my LAB once you've\n"
-	.string "settled in. Something tells me\l"
-	.string "we'll meet again very soon.\p"
-	.string "Off you go! Your adventure starts now!\p$"
+	.string "But now, get some sleep! Tomorrow\n"
+	.string "I'll be waiting for you in my LAB.\l"
+	.string "I'm bringing somebody for you.\p"
+	.string "Good night, {PLAYER}{KUN}. Sweet dreams!\p$"
 
 @ German versions (picked in main_menu.c by the chosen language)
 
@@ -184,9 +184,10 @@ gText_Birch_SoItsPlayer_DE::
 
 gText_Birch_YourePlayer_DE::
 	.string "{PLAYER}{KUN}! Ein schöner Name.\p"
-	.string "Ah, jetzt weiß ich es wieder! Du ziehst\n"
-	.string "nach WURZELHEIM, in meine Heimatstadt!\l"
-	.string "Dann sind wir ja Nachbarn!\p"
+	.string "Ah, jetzt weiß ich es wieder! Du\n"
+	.string "wohnst auf der INSEL CORALIA!\p"
+	.string "Heute Nacht komme ich mit dem Boot\n"
+	.string "und eröffne dort mein neues LABOR!\p"
 	.string "Weißt du… als du eben ins\n"
 	.string "Licht getreten bist, hat\l"
 	.string "der TURMALIN geflackert.\p"
@@ -203,8 +204,8 @@ gText_Birch_AreYouReady_DE::
 	.string "Und irgendwo da draußen warten\n"
 	.string "die zwei Hälften des TURMALIN\l"
 	.string "darauf, gefunden zu werden.\p"
-	.string "Komm in meinem LABOR vorbei, wenn du\n"
-	.string "dich eingelebt hast. Ich habe das\l"
-	.string "Gefühl, wir sehen uns schon bald wieder.\p"
-	.string "Auf geht's! Dein\n"
-	.string "Abenteuer beginnt jetzt!\p$"
+	.string "Aber jetzt schlaf erst einmal! Morgen\n"
+	.string "warte ich in meinem LABOR auf dich.\l"
+	.string "Ich bringe jemanden für dich mit.\p"
+	.string "Gute Nacht, {PLAYER}{KUN}.\n"
+	.string "Träum was Schönes!\p$"

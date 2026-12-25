@@ -2,17 +2,20 @@ CoraliaIsle_Home_Hall_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, CoraliaIsle_Home_Hall_OnLoad
 	.byte 0
 
+@ locked until the player has beaten both rivals in MOSSGROVE
 CoraliaIsle_Home_Hall_OnLoad:
 	call_if_lt VAR_CORALIA_STATE, 3, CoraliaIsle_Home_Hall_EventScript_LockParentsDoor
 	end
 
 CoraliaIsle_Home_Hall_EventScript_LockParentsDoor::
+	goto_if_ge VAR_CORALIA_LAB, 4, Common_EventScript_NopReturn
 	setmetatile 15, 1, METATILE_CoraliaHall_Door, TRUE
 	return
 
 CoraliaIsle_Home_Hall_EventScript_ParentsDoor::
 	lockall
 	goto_if_ge VAR_CORALIA_STATE, 3, CoraliaIsle_Home_Hall_EventScript_ParentsDoorOpen
+	goto_if_ge VAR_CORALIA_LAB, 4, CoraliaIsle_Home_Hall_EventScript_ParentsDoorOpen
 	playse SE_PIN
 	msgbox CoraliaIsle_Home_Hall_Text_DoorLocked, MSGBOX_DEFAULT
 	releaseall

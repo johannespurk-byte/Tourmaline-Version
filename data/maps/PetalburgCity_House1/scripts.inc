@@ -10,13 +10,13 @@ PetalburgCity_House1_EventScript_Woman::
 	end
 
 PetalburgCity_House1_Text_TravelingIsWonderful:
-	tm_de 2626
+	tm_de 2649
 	.string "Traveling is wonderful!\p"
 	.string "When I was young, I roamed the seas\n"
 	.string "and the mountains!$"
 
 PetalburgCity_House1_Text_GoOnAdventure:
-	tm_de 2625
+	tm_de 2648
 	.string "Sigh…\p"
 	.string "I wish I could go on an adventure\n"
 	.string "with some POKéMON…\p"

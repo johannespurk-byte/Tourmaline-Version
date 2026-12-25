@@ -283,7 +283,7 @@ DewfordTown_Gym_EventScript_GymStatue::
 	end
 
 DewfordTown_Gym_Text_GymGuideAdvice:
-	tm_de 552
+	tm_de 575
 	.string "Hey, how's it going, CHAMPION-\n"
 	.string "bound {PLAYER}?\p"
 	.string "DEWFORD's GYM LEADER BRAWLY commands\n"
@@ -300,37 +300,37 @@ DewfordTown_Gym_Text_GymGuideAdvice:
 	.string "Hey, okay, go for it!$"
 
 DewfordTown_Gym_Text_GymGuidePostVictory:
-	tm_de 553
+	tm_de 576
 	.string "Whoah! It's turned too bright in here!\p"
 	.string "Your future is bright, too!$"
 
 DewfordTown_Gym_Text_TakaoIntro:
-	tm_de 569
+	tm_de 592
 	.string "Might is right!\n"
 	.string "Come on!$"
 
 DewfordTown_Gym_Text_TakaoDefeat:
-	tm_de 568
+	tm_de 591
 	.string "Not enough power…$"
 
 DewfordTown_Gym_Text_TakaoPostBattle:
-	tm_de 570
+	tm_de 593
 	.string "Your skill overcame my strength!\n"
 	.string "Your technique is commendable!$"
 
 DewfordTown_Gym_Text_JocelynIntro:
-	tm_de 557
+	tm_de 580
 	.string "There's no need for BRAWLY to be\n"
 	.string "involved!\p"
 	.string "I'll crush you!$"
 
 DewfordTown_Gym_Text_JocelynDefeat:
-	tm_de 556
+	tm_de 579
 	.string "But… How?\n"
 	.string "How could I lose so easily?$"
 
 DewfordTown_Gym_Text_JocelynPostBattle:
-	tm_de 558
+	tm_de 581
 	.string "I'm not going to waste this loss.\n"
 	.string "I'll use it to motivate me to train!\p"
 	.string "One day I'll become a GYM LEADER…\p"
@@ -338,69 +338,69 @@ DewfordTown_Gym_Text_JocelynPostBattle:
 	.string "CHAMPION!$"
 
 DewfordTown_Gym_Text_LauraIntro:
-	tm_de 561
+	tm_de 584
 	.string "Don't you dare brush me off!\n"
 	.string "It's not my fault if you cry!$"
 
 DewfordTown_Gym_Text_LauraDefeat:
-	tm_de 560
+	tm_de 583
 	.string "Waaaaaaah!\n"
 	.string "I lost!$"
 
 DewfordTown_Gym_Text_LauraPostBattle:
-	tm_de 562
+	tm_de 585
 	.string "I battle in the dark to make my heart\n"
 	.string "stronger.\p"
 	.string "But because it's so dark, I can never\n"
 	.string "see BRAWLY's face…$"
 
 DewfordTown_Gym_Text_LilithIntro:
-	tm_de 564
+	tm_de 587
 	.string "Ufufu…\n"
 	.string "Are you stumbling around in the dark?$"
 
 DewfordTown_Gym_Text_LilithDefeat:
-	tm_de 563
+	tm_de 586
 	.string "Oh, you…\n"
 	.string "I don't want to know you!$"
 
 DewfordTown_Gym_Text_LilithPostBattle:
-	tm_de 565
+	tm_de 588
 	.string "You deserve to stay lost and end up\n"
 	.string "back at the entrance again!$"
 
 DewfordTown_Gym_Text_BrendenIntro:
-	tm_de 546
+	tm_de 569
 	.string "I'll show you the gumption of\n"
 	.string "a sailing man!$"
 
 DewfordTown_Gym_Text_BrendenDefeat:
-	tm_de 545
+	tm_de 568
 	.string "How'd this happen?\n"
 	.string "It's not like me to lose this way!$"
 
 DewfordTown_Gym_Text_BrendenPostBattle:
-	tm_de 547
+	tm_de 570
 	.string "Oh, aye! You're worthy of seeing\n"
 	.string "our GYM LEADER.$"
 
 DewfordTown_Gym_Text_CristianIntro:
-	tm_de 549
+	tm_de 572
 	.string "If you mean to pass, it has to be\n"
 	.string "through me!$"
 
 DewfordTown_Gym_Text_CristianDefeat:
-	tm_de 548
+	tm_de 571
 	.string "Grrrrr!\n"
 	.string "Vastly overpowered!$"
 
 DewfordTown_Gym_Text_CristianPostBattle:
-	tm_de 550
+	tm_de 573
 	.string "You win!\n"
 	.string "Go after that BADGE!$"
 
 DewfordTown_Gym_Text_BrawlyIntro:
-	tm_de 539
+	tm_de 562
 	.string "I'm BRAWLY!\n"
 	.string "DEWFORD's GYM LEADER!\p"
 	.string "I've been churned in the rough waves\n"
@@ -410,7 +410,7 @@ DewfordTown_Gym_Text_BrawlyIntro:
 	.string "Let me see what you're made of!$"
 
 DewfordTown_Gym_Text_BrawlyDefeat:
-	tm_de 538
+	tm_de 561
 	.string "Whoah, wow! You made a much bigger\n"
 	.string "splash than I expected!\p"
 	.string "You swamped me!\p"
@@ -418,12 +418,12 @@ DewfordTown_Gym_Text_BrawlyDefeat:
 	.string "Take this GYM BADGE!$"
 
 DewfordTown_Gym_Text_ReceivedKnuckleBadge:
-	tm_de 566
+	tm_de 589
 	.string "{PLAYER} received the KNUCKLE BADGE\n"
 	.string "from BRAWLY.$"
 
 DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
-	tm_de 559
+	tm_de 582
 	.string "The KNUCKLE BADGE makes all POKéMON\n"
 	.string "up to Level 30, even those you get in\l"
 	.string "trades, obey without question.\p"
@@ -433,35 +433,35 @@ DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
 	.string "MACHINE, too.$"
 
 DewfordTown_Gym_Text_ExplainBulkUp:
-	tm_de 551
+	tm_de 574
 	.string "That TM08 contains BULK UP.\p"
 	.string "It's a move that raises both ATTACK\n"
 	.string "and DEFENSE stats.\p"
 	.string "… … … … … …$"
 
 DewfordTown_Gym_Text_RegisteredBrawly:
-	tm_de 567
+	tm_de 590
 	.string "Registered GYM LEADER BRAWLY\n"
 	.string "in the POKéNAV.$"
 
 DewfordTown_Gym_Text_BrawlyPostBattle:
-	tm_de 540
+	tm_de 563
 	.string "I can see your talent becoming a giant\n"
 	.string "wave to cause a storm of astonishment\l"
 	.string "among TRAINERS one day!$"
 
 DewfordTown_Gym_Text_GymStatue:
-	tm_de 554
+	tm_de 577
 	.string "DEWFORD TOWN POKéMON GYM$"
 
 DewfordTown_Gym_Text_GymStatueCertified:
-	tm_de 555
+	tm_de 578
 	.string "DEWFORD TOWN POKéMON GYM\p"
 	.string "BRAWLY'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 
 DewfordTown_Gym_Text_BrawlyPreRematch:
-	tm_de 542
+	tm_de 565
 	.string "{TM_NAME}BRAWLY: A wave may draw back, but it\n"
 	.string "always returns to the shore.\p"
 	.string "A giant wave of a talent like you…\n"
@@ -470,18 +470,18 @@ DewfordTown_Gym_Text_BrawlyPreRematch:
 	.string "you've gone!$"
 
 DewfordTown_Gym_Text_BrawlyRematchDefeat:
-	tm_de 543
+	tm_de 566
 	.string "Wow!\n"
 	.string "Swamped again!$"
 
 DewfordTown_Gym_Text_BrawlyPostRematch:
-	tm_de 541
+	tm_de 564
 	.string "{TM_NAME}BRAWLY: Battling is vast and it's deep.\n"
 	.string "You can't see the bottom.\l"
 	.string "It's just like the sea of ETERNIA!$"
 
 DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons:
-	tm_de 544
+	tm_de 567
 	.string "{TM_NAME}BRAWLY: A wave may draw back, but it\n"
 	.string "always returns to the shore.\p"
 	.string "A giant wave of a talent like you…\n"

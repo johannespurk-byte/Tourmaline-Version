@@ -30,6 +30,7 @@
 #define FLAG_TEMP_HIDE_CORVIN_2  FLAG_TEMP_7
 #define FLAG_TEMP_HIDE_ZEDER     FLAG_TEMP_8
 #define FLAG_TEMP_HIDE_BALLS     FLAG_TEMP_9
+#define FLAG_TEMP_HIDE_BOAT      FLAG_TEMP_A
 #define FLAG_TEMP_E      (TEMP_FLAGS_START + 0xE)  // When set, follower Pokémon won't be spawned
 #define FLAG_TEMP_F      (TEMP_FLAGS_START + 0xF)  // Unused Flag
 #define FLAG_TEMP_10     (TEMP_FLAGS_START + 0x10) // Unused Flag
@@ -1352,7 +1353,11 @@
 // Use TRAINER_FLAG_ID(trainer) for the flag of any trainer.
 #define FLAG_GUEST_TRAINERS_START                                   0x20
 #define FLAG_GUEST_TRAINERS_END                                     0x4F
-#define TRAINER_FLAG_ID(trainer) ((trainer) >= TRAINER_GUESTS_START && (trainer) < TRAINERS_COUNT_EMERALD \
+// The trainers from TRAINER_TOURMALINE_START on have their own place in SaveBlock3 (see GetFlagPointer).
+#define TOURMALINE_TRAINER_FLAGS_START                              0x8000
+#define TRAINER_FLAG_ID(trainer) ((trainer) >= TRAINER_TOURMALINE_START && (trainer) < TRAINER_TOURMALINE_START + TRAINER_TOURMALINE_MAX \
+                                  ? TOURMALINE_TRAINER_FLAGS_START + (trainer) - TRAINER_TOURMALINE_START \
+                                  : (trainer) >= TRAINER_GUESTS_START && (trainer) < TRAINERS_COUNT_EMERALD \
                                   ? FLAG_GUEST_TRAINERS_START + (trainer) - TRAINER_GUESTS_START \
                                   : TRAINER_FLAGS_START + (trainer))
 

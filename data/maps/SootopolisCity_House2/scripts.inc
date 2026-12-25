@@ -19,19 +19,19 @@ SootopolisCity_House2_EventScript_DontKnowAboutOrbs::
 	return
 
 SootopolisCity_House2_Text_DidYouKnowAboutMtPyreOrbs:
-	tm_de 5224
+	tm_de 5247
 	.string "MT. PYRE…\p"
 	.string "At its peak are two orbs placed side\n"
 	.string "by side. Did you know?$"
 
 SootopolisCity_House2_Text_YesTwoOrbsSideBySide:
-	tm_de 5226
+	tm_de 5249
 	.string "Yes, two orbs side by side…\p"
 	.string "The sight of them together…\n"
 	.string "It is somehow soothing…$"
 
 SootopolisCity_House2_Text_OughtToVisitAndSee:
-	tm_de 5225
+	tm_de 5248
 	.string "Is that so?\n"
 	.string "Perhaps you ought to visit and see…$"
 

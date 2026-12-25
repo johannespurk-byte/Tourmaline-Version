@@ -1,0 +1,1501 @@
+/*
+TOURMALINE: ALLE EIGENEN TRAINER
+================================
+Hier stehen nur die Trainer von Tourmaline. Die Trainer aus Smaragd stehen weiter in trainers.party.
+
+EINEN NEUEN TRAINER ANLEGEN
+  1. Einen Block kopieren und ans Ende des passenden Abschnitts setzen. Die Reihenfolge ist egal.
+  2. Ihm einen neuen Namen geben:  === TRAINER_MEIN_NAME ===   (nur A-Z, 0-9 und _)
+  3. make starten. Die Nummer vergibt das Spiel selbst (include/constants/opponents_tourmaline.h).
+  4. Im Skript benutzen:  trainerbattle_single TRAINER_MEIN_NAME, Text_Intro, Text_Verloren
+
+  Platz ist fuer 4000 neue Trainer. Jeder merkt sich im Spielstand, ob er besiegt ist.
+  Eine vergebene Nummer bleibt fuer immer gleich, auch wenn ein Block verschoben oder geloescht wird.
+
+FELDER (Pflicht: Name und Pic)
+  Name, Class, Pic, Gender (Male / Female)
+  Music           Musik beim Ansprechen        Battle Music   Kampfmusik (z. B. MUS_TM_VS_ACE)
+  Items           A / B / C                    Double Battle  Yes / No
+  AI              Check Bad Move / Try To Faint / Basic Trainer / Smart Trainer ...
+  Mugshot         VS-Bild mit Farbe            Difficulty     Hard oder Extreme: zweiter Block mit gleichem Namen
+  Darunter eine Leerzeile, dann jedes Pokemon im Showdown-Format, dazwischen je eine Leerzeile.
+  Alle Felder erklaert der Kopf von trainers.party.
+
+DIE RIVALEN: Fernawn, Kindlup oder Gillkin steht bei LINNEA und CORVIN fuer den Starter, der zu ihnen gehoert.
+CORVIN hat den, der den Starter des Spielers schlaegt, LINNEA den dritten.
+*/
+
+/* ----------------------------------------------------------------------------------------------------
+   INSEL CORALIA: die Rivalen, in der Reihenfolge der Kaempfe
+   ---------------------------------------------------------------------------------------------------- */
+
+=== TRAINER_ISLE_LINNEA_LAB ===
+Name: LINNEA
+Class: Rival
+Pic: Linnea
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Fernawn
+Level: 5
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_ISLE_CORVIN_1 ===
+Name: CORVIN
+Class: Rival
+Pic: Corvin
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Fernawn
+Level: 5
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_ISLE_LINNEA ===
+Name: LINNEA
+Class: Rival
+Pic: Linnea
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Mareep
+Level: 8
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+
+Fernawn
+Level: 9
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+
+=== TRAINER_ISLE_LINNEA_2 ===
+Name: LINNEA
+Class: Rival
+Pic: Linnea
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Mareep
+Level: 9
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Swablu
+Level: 9
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Fernawn
+Level: 10
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_ISLE_CORVIN_2 ===
+Name: CORVIN
+Class: Rival
+Pic: Corvin
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Rookidee
+Level: 10
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Fernawn
+Level: 11
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+/* ----------------------------------------------------------------------------------------------------
+   INSEL CORALIA: Trainer auf dem Inselpfad und dem Leuchtturmweg
+   ---------------------------------------------------------------------------------------------------- */
+
+=== TRAINER_ISLE_JONAS ===
+Name: JONAS
+Class: Youngster
+Pic: Youngster
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+Pidgey
+Level: 6
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Skitty
+Level: 6
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_ISLE_MIRA ===
+Name: MIRA
+Class: Lass
+Pic: Lass
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Check Bad Move
+
+Buneary
+Level: 7
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Cleffa
+Level: 6
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_ISLE_BENNO ===
+Name: BENNO
+Class: Bug Catcher
+Pic: Bug Catcher
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+Wurmple
+Level: 6
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Combee
+Level: 7
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Ledyba
+Level: 7
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_ISLE_LEONIE ===
+Name: LEONIE
+Class: Picnicker
+Pic: Picnicker
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Check Bad Move
+
+Shroomish
+Level: 8
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Mareep
+Level: 8
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_ISLE_HANNES ===
+Name: HANNES
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+Geodude
+Level: 8
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Machop
+Level: 9
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Munchlax
+Level: 9
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_ISLE_NELE ===
+Name: NELE
+Class: Tuber F
+Pic: Tuber F
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Check Bad Move
+
+Azurill
+Level: 8
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Marill
+Level: 9
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_ISLE_OLAF ===
+Name: OLAF
+Class: Fisherman
+Pic: Fisherman
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+Magikarp
+Level: 7
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Krabby
+Level: 8
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Wingull
+Level: 8
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_ISLE_KAI ===
+Name: KAI
+Class: Sailor
+Pic: Sailor
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+Wingull
+Level: 9
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Machop
+Level: 9
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Staryu
+Level: 10
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+/* ----------------------------------------------------------------------------------------------------
+   TEAM LICHT
+   ---------------------------------------------------------------------------------------------------- */
+
+=== TRAINER_LICHT_GRUNT_1 ===
+Name: GRUNT
+Class: Team Licht
+Pic: Licht Grunt M
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Morelull
+Level: 14
+
+Fletchling
+Level: 15
+
+=== TRAINER_LICHT_GRUNT_2 ===
+Name: GRUNT
+Class: Team Licht
+Pic: Licht Grunt F
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Hatenna
+Level: 15
+
+Flabébé
+Level: 15
+
+=== TRAINER_LICHT_ADMIN_SOLARA ===
+Name: SOLARA
+Class: Licht Admin
+Pic: Licht Admin F
+Gender: Female
+Music: Aqua
+Items: Super Potion / Super Potion
+Double Battle: No
+AI: Basic Trainer
+Mugshot: Sand
+
+Litleo
+Level: 24
+
+Morgrem
+Level: 25
+
+Ponyta-Galar
+Level: 26
+
+=== TRAINER_LICHT_ADMIN_HELIO ===
+Name: HELIO
+Class: Licht Admin
+Pic: Licht Admin M
+Gender: Male
+Music: Aqua
+Items: Super Potion / Super Potion
+Double Battle: No
+AI: Basic Trainer
+Mugshot: Sand
+
+Solrock
+Level: 25
+
+Helioptile
+Level: 25
+
+Staravia
+Level: 26
+
+=== TRAINER_LICHT_LEADER_LUMEN ===
+Name: LUMEN
+Class: Licht Leader
+Pic: Licht Leader
+Gender: Male
+Music: Aqua
+Items: Hyper Potion / Hyper Potion / Full Heal
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Sand
+
+Heliolisk
+Level: 40
+
+Volcarona
+Level: 41
+
+Hatterene
+Level: 41
+
+Talonflame
+Level: 42
+
+/* ----------------------------------------------------------------------------------------------------
+   TEAM ETERNITY
+   ---------------------------------------------------------------------------------------------------- */
+
+=== TRAINER_ETERNITY_GRUNT_1 ===
+Name: GRUNT
+Class: Team Eternity
+Pic: Eternity Grunt M
+Gender: Male
+Music: Magma
+Double Battle: No
+AI: Basic Trainer
+
+Zubat
+Level: 14
+
+Nickit
+Level: 15
+
+=== TRAINER_ETERNITY_GRUNT_2 ===
+Name: GRUNT
+Class: Team Eternity
+Pic: Eternity Grunt F
+Gender: Female
+Music: Magma
+Double Battle: No
+AI: Basic Trainer
+
+Gastly
+Level: 15
+
+Impidimp
+Level: 15
+
+=== TRAINER_ETERNITY_ADMIN_NYX ===
+Name: NYX
+Class: Eternity Admin
+Pic: Eternity Admin
+Gender: Female
+Music: Magma
+Items: Super Potion / Super Potion
+Double Battle: No
+AI: Basic Trainer
+Mugshot: Violet
+
+Haunter
+Level: 25
+
+Thievul
+Level: 25
+
+Golbat
+Level: 26
+
+=== TRAINER_ETERNITY_LEADER_AEON ===
+Name: AEON
+Class: Eternity Leader
+Pic: Eternity Leader
+Gender: Male
+Music: Magma
+Items: Hyper Potion / Hyper Potion / Full Heal
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Violet
+
+Dragapult
+Level: 41
+
+Gengar
+Level: 41
+
+Grimmsnarl
+Level: 41
+
+Hydreigon
+Level: 43
+
+/* ----------------------------------------------------------------------------------------------------
+   GASTTRAINER aus anderen Regionen
+   ---------------------------------------------------------------------------------------------------- */
+
+=== TRAINER_GUEST_MARNIE ===
+Name: MARY
+Class: Pkmn Trainer 1
+Pic: Marnie
+Gender: Female
+Music: Marnie
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Liepard
+Level: 47
+
+Toxicroak
+Level: 47
+
+Scrafty
+Level: 48
+
+Morpeko
+Level: 48
+
+Grimmsnarl
+Level: 50
+
+=== TRAINER_GUEST_HOP ===
+Name: HOP
+Class: Pkmn Trainer 1
+Pic: Hop
+Gender: Male
+Music: Hop
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Dubwool
+Level: 47
+
+Pincurchin
+Level: 47
+
+Corviknight
+Level: 48
+
+Snorlax
+Level: 48
+
+Inteleon
+Level: 50
+
+=== TRAINER_GUEST_LILLIE ===
+Name: LILLY
+Class: Pkmn Trainer 1
+Pic: Lillie
+Gender: Female
+Music: Lillie
+Items: Super Potion / Super Potion
+Double Battle: No
+AI: Basic Trainer
+
+Ribombee
+Level: 44
+
+Comfey
+Level: 44
+
+Lilligant
+Level: 45
+
+Clefable
+Level: 46
+
+=== TRAINER_GUEST_SHELLY ===
+Name: SHELLY
+Class: Aqua Admin
+Pic: Shelly
+Gender: Female
+Music: Aqua
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Navy
+
+Mightyena
+Level: 40
+
+Crawdaunt
+Level: 40
+
+Walrein
+Level: 41
+
+Sharpedo
+Level: 42
+
+=== TRAINER_GUEST_DIANTHA ===
+Name: DIANTHA
+Class: Champion
+Pic: Diantha
+Gender: Female
+Music: Diantha
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Hawlucha
+Level: 60
+
+Tyrantrum
+Level: 60
+
+Aurorus
+Level: 60
+
+Sylveon
+Level: 61
+
+Goodra
+Level: 61
+
+Gardevoir @ Gardevoirite
+Level: 63
+
+=== TRAINER_GUEST_LEON ===
+Name: DELION
+Class: Champion
+Pic: Leon
+Gender: Male
+Music: Leon
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Aegislash
+Level: 62
+
+Dragapult
+Level: 62
+
+Haxorus
+Level: 62
+
+Seismitoad
+Level: 63
+
+Mr. Rime
+Level: 63
+
+Charizard @ Charizardite Y
+Level: 65
+
+=== TRAINER_GUEST_ZINNIA ===
+Name: AMALIA
+Class: Pkmn Trainer 1
+Pic: Zinnia
+Gender: Female
+Music: Zinnia
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Tyranitar
+Level: 55
+
+Altaria
+Level: 55
+
+Goodra
+Level: 55
+
+Noivern
+Level: 56
+
+Salamence @ Salamencite
+Level: 58
+
+=== TRAINER_GUEST_N ===
+Name: N
+Class: Pkmn Trainer 1
+Pic: N
+Gender: Male
+Music: N
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Zoroark
+Level: 54
+
+Carracosta
+Level: 54
+
+Vanilluxe
+Level: 54
+
+Archeops
+Level: 54
+
+Klinklang
+Level: 55
+
+Zekrom
+Level: 57
+
+=== TRAINER_GUEST_XEROSIC ===
+Name: XEROS
+Class: Scientist Frlg
+Pic: Xerosic
+Gender: Male
+Music: Flare
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Orange
+
+Electrode
+Level: 48
+
+Malamar
+Level: 49
+
+Crobat
+Level: 50
+
+=== TRAINER_GUEST_BRYONY ===
+Name: BRYONY
+Class: Scientist Frlg
+Pic: Bryony
+Gender: Female
+Music: Flare
+Items: Super Potion
+Double Battle: No
+AI: Basic Trainer
+Mugshot: Orange
+
+Liepard
+Level: 46
+
+Bisharp
+Level: 47
+
+=== TRAINER_GUEST_CELOSIA ===
+Name: CELOSIA
+Class: Scientist Frlg
+Pic: Celosia
+Gender: Female
+Music: Flare
+Items: Super Potion
+Double Battle: No
+AI: Basic Trainer
+Mugshot: Orange
+
+Manectric
+Level: 46
+
+Drapion
+Level: 47
+
+=== TRAINER_GUEST_ALIANA ===
+Name: ALIANA
+Class: Scientist Frlg
+Pic: Aliana
+Gender: Female
+Music: Flare
+Items: Super Potion
+Double Battle: No
+AI: Basic Trainer
+Mugshot: Orange
+
+Mightyena
+Level: 46
+
+Druddigon
+Level: 47
+
+=== TRAINER_GUEST_MABLE ===
+Name: MABLE
+Class: Scientist Frlg
+Pic: Mable
+Gender: Female
+Music: Flare
+Items: Super Potion
+Double Battle: No
+AI: Basic Trainer
+Mugshot: Orange
+
+Houndoom
+Level: 46
+
+Weavile
+Level: 47
+
+=== TRAINER_GUEST_PLUMERIA ===
+Name: FRAN
+Class: Pkmn Trainer 1
+Pic: Plumeria
+Gender: Female
+Music: Skull
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Silver
+
+Golbat
+Level: 46
+
+Toxapex
+Level: 46
+
+Salazzle
+Level: 48
+
+=== TRAINER_GUEST_LUSAMINE ===
+Name: SAMANTHA
+Class: Pkmn Trainer 1
+Pic: Lusamine
+Gender: Female
+Music: Aether
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+Mugshot: White
+
+Clefable
+Level: 57
+
+Lilligant
+Level: 57
+
+Mismagius
+Level: 57
+
+Milotic
+Level: 58
+
+Bewear
+Level: 59
+
+=== TRAINER_GUEST_GLADION ===
+Name: GLADIO
+Class: Pkmn Trainer 1
+Pic: Gladion
+Gender: Male
+Music: Gladion
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Zoroark
+Level: 50
+
+Weavile
+Level: 50
+
+Lucario
+Level: 51
+
+Crobat
+Level: 51
+
+Silvally
+Level: 53
+
+=== TRAINER_GUEST_FABA ===
+Name: FABIAN
+Class: Scientist Frlg
+Pic: Faba
+Gender: Male
+Music: Aether
+Items: Hyper Potion
+Double Battle: No
+AI: Basic Trainer
+Mugshot: White
+
+Claydol
+Level: 46
+
+Bruxish
+Level: 46
+
+Hypno
+Level: 47
+
+=== TRAINER_GUEST_ALDER ===
+Name: LAURO
+Class: Champion
+Pic: Alder
+Gender: Male
+Music: Alder
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Accelgor
+Level: 60
+
+Bouffalant
+Level: 60
+
+Druddigon
+Level: 60
+
+Vanilluxe
+Level: 60
+
+Escavalier
+Level: 61
+
+Volcarona
+Level: 63
+
+=== TRAINER_GUEST_MUSTARD ===
+Name: MASTRICH
+Class: Champion
+Pic: Mustard
+Gender: Male
+Music: Mustard
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Luxray
+Level: 60
+
+Corviknight
+Level: 60
+
+Lucario
+Level: 61
+
+Kommo-o
+Level: 61
+
+Urshifu
+Level: 63
+
+=== TRAINER_GUEST_DULSE ===
+Name: DULSE
+Class: Pkmn Trainer 1
+Pic: Dulse
+Gender: Male
+Music: Cool
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+
+Porygon-Z
+Level: 52
+
+Dragonite
+Level: 53
+
+=== TRAINER_GUEST_ZOSSIE ===
+Name: ZOSSIE
+Class: Pkmn Trainer 1
+Pic: Zossie
+Gender: Female
+Music: Cool
+Items: Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+
+Togekiss
+Level: 51
+
+Magnezone
+Level: 52
+
+=== TRAINER_GUEST_SOLIERA ===
+Name: SOLIERA
+Class: Pkmn Trainer 1
+Pic: Soliera
+Gender: Female
+Music: Cool
+Items: Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+
+Lunatone
+Level: 51
+
+Beheeyem
+Level: 52
+
+=== TRAINER_GUEST_PHYCO ===
+Name: PHYCO
+Class: Pkmn Trainer 1
+Pic: Phyco
+Gender: Male
+Music: Cool
+Items: Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+
+Solrock
+Level: 51
+
+Claydol
+Level: 52
+
+=== TRAINER_GUEST_COURTNEY ===
+Name: COURTNEY
+Class: Magma Admin
+Pic: Courtney
+Gender: Female
+Music: Magma
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Crimson
+
+Mightyena
+Level: 44
+
+Crobat
+Level: 45
+
+Camerupt @ Cameruptite
+Level: 46
+
+=== TRAINER_GUEST_MARS ===
+Name: MARS
+Class: Pkmn Trainer 1
+Pic: Mars
+Gender: Female
+Music: Galactic
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Teal
+
+Golbat
+Level: 47
+
+Bronzong
+Level: 47
+
+Purugly
+Level: 48
+
+=== TRAINER_GUEST_SATURN ===
+Name: SATURN
+Class: Pkmn Trainer 1
+Pic: Saturn
+Gender: Male
+Music: Galactic
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Teal
+
+Kadabra
+Level: 47
+
+Bronzong
+Level: 47
+
+Toxicroak
+Level: 48
+
+=== TRAINER_GUEST_BARRY ===
+Name: BARRY
+Class: Pkmn Trainer 1
+Pic: Barry
+Gender: Male
+Music: Barry
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Staraptor
+Level: 50
+
+Heracross
+Level: 50
+
+Roserade
+Level: 50
+
+Floatzel
+Level: 50
+
+Rapidash
+Level: 50
+
+Empoleon
+Level: 52
+
+=== TRAINER_GUEST_CYNTHIA ===
+Name: CYNTHIA
+Class: Champion
+Pic: Cynthia
+Gender: Female
+Music: Cynthia
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Spiritomb
+Level: 62
+
+Roserade
+Level: 61
+
+Togekiss
+Level: 62
+
+Milotic
+Level: 62
+
+Lucario
+Level: 63
+
+Garchomp @ Garchompite
+Level: 65
+
+=== TRAINER_GUEST_HUGH ===
+Name: MATISSE
+Class: Pkmn Trainer 1
+Pic: Hugh
+Gender: Male
+Music: Intense
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Unfezant
+Level: 50
+
+Simisage
+Level: 49
+
+Bouffalant
+Level: 50
+
+Eelektross
+Level: 50
+
+Emboar
+Level: 52
+
+=== TRAINER_GUEST_LUCIAN ===
+Name: LUCIAN
+Class: Elite Four
+Pic: Lucian
+Gender: Male
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Mr. Mime
+Level: 57
+
+Espeon
+Level: 57
+
+Bronzong
+Level: 58
+
+Alakazam
+Level: 58
+
+Gallade
+Level: 60
+
+=== TRAINER_GUEST_FLINT ===
+Name: IGNAZ
+Class: Elite Four
+Pic: Flint
+Gender: Male
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Rapidash
+Level: 57
+
+Drifblim
+Level: 57
+
+Lopunny
+Level: 58
+
+Infernape
+Level: 58
+
+Magmortar
+Level: 60
+
+=== TRAINER_GUEST_SHAUNTAL ===
+Name: ANISSA
+Class: Elite Four
+Pic: Shauntal
+Gender: Female
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Cofagrigus
+Level: 57
+
+Drifblim
+Level: 57
+
+Golurk
+Level: 58
+
+Jellicent
+Level: 58
+
+Chandelure
+Level: 60
+
+=== TRAINER_GUEST_MARSHAL ===
+Name: EUGEN
+Class: Elite Four
+Pic: Marshal
+Gender: Male
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Throh
+Level: 57
+
+Sawk
+Level: 57
+
+Breloom
+Level: 58
+
+Mienshao
+Level: 58
+
+Conkeldurr
+Level: 60
+
+=== TRAINER_GUEST_CAITLIN ===
+Name: KATTLEA
+Class: Elite Four
+Pic: Caitlin
+Gender: Female
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Musharna
+Level: 57
+
+Sigilyph
+Level: 57
+
+Reuniclus
+Level: 58
+
+Metagross
+Level: 58
+
+Gothitelle
+Level: 60
+
+=== TRAINER_GUEST_SCIENTIST_COAT ===
+Name: FORSCHERIN
+Class: Scientist Frlg
+Pic: Scientist Coat
+Gender: Female
+Music: Female
+Items: Hyper Potion
+Double Battle: No
+AI: Basic Trainer
+
+Magneton
+Level: 46
+
+Porygon2
+Level: 46
+
+Klinklang
+Level: 47
+
+=== TRAINER_GUEST_WALLY_ORAS ===
+Name: HEIKO
+Class: Pkmn Trainer 1
+Pic: Wally Oras
+Gender: Male
+Music: Male
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Altaria
+Level: 53
+
+Delcatty
+Level: 53
+
+Roserade
+Level: 53
+
+Magnezone
+Level: 53
+
+Gallade @ Galladite
+Level: 55
+
+=== TRAINER_GUEST_KNIGHT ===
+Name: RITTER
+Class: Pkmn Trainer 1
+Pic: Knight
+Gender: Male
+Music: Cool
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Bisharp
+Level: 51
+
+Escavalier
+Level: 51
+
+Corviknight
+Level: 52
+
+Duraludon
+Level: 52
+
+Aegislash
+Level: 54
+
+=== TRAINER_GUEST_SEER ===
+Name: SEHERIN
+Class: Pkmn Trainer 1
+Pic: Seer
+Gender: Female
+Music: Female
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+
+Flygon
+Level: 50
+
+Altaria
+Level: 50
+
+Marowak
+Level: 51
+
+Dragalge
+Level: 51
+
+Haxorus
+Level: 53
+
+=== TRAINER_GUEST_SIEBOLD ===
+Name: NARCISSE
+Class: Elite Four
+Pic: Siebold
+Gender: Male
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Clawitzer
+Level: 57
+
+Starmie
+Level: 57
+
+Barbaracle
+Level: 58
+
+Gyarados
+Level: 58
+
+Blastoise @ Blastoisinite
+Level: 60
+
+=== TRAINER_GUEST_PUNK ===
+Name: PUNKERIN
+Class: Pkmn Trainer 1
+Pic: Punk
+Gender: Female
+Music: Skull
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+
+Scrafty
+Level: 48
+
+Toxapex
+Level: 48
+
+Drapion
+Level: 49
+
+Salazzle
+Level: 50
+
+=== TRAINER_GUEST_RESEARCHER ===
+Name: FORSCHER
+Class: Scientist Frlg
+Pic: Researcher
+Gender: Male
+Music: Male
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+
+Rotom
+Level: 48
+
+Porygon-Z
+Level: 48
+
+Magnezone
+Level: 49
+
+Metagross
+Level: 50
+
+=== TRAINER_GUEST_ACEROLA ===
+Name: LOLA
+Class: Elite Four
+Pic: Acerola
+Gender: Female
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Sableye
+Level: 57
+
+Drifblim
+Level: 57
+
+Froslass
+Level: 58
+
+Dhelmise
+Level: 58
+
+Palossand
+Level: 60
+
+=== TRAINER_GUEST_OLIVIA ===
+Name: MAYLA
+Class: Pkmn Trainer 1
+Pic: Olivia
+Gender: Female
+Music: Intense
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Relicanth
+Level: 55
+
+Carbink
+Level: 55
+
+Probopass
+Level: 56
+
+Golem
+Level: 56
+
+Lycanroc
+Level: 58
+
+=== TRAINER_GUEST_KAHILI ===
+Name: KAHILI
+Class: Elite Four
+Pic: Kahili
+Gender: Female
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Skarmory
+Level: 57
+
+Crobat
+Level: 57
+
+Oricorio
+Level: 58
+
+Mandibuzz
+Level: 58
+
+Toucannon
+Level: 60
+
+=== TRAINER_GUEST_MASKED ===
+Name: MASKIERTER
+Class: Pkmn Trainer 1
+Pic: Masked
+Gender: Male
+Music: Suspicious
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Banette
+Level: 52
+
+Mismagius
+Level: 52
+
+Honchkrow
+Level: 53
+
+Zoroark
+Level: 54
+
+=== TRAINER_GUEST_KAREN ===
+Name: MELANIE
+Class: Elite Four
+Pic: Karen
+Gender: Female
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Umbreon
+Level: 57
+
+Vileplume
+Level: 57
+
+Gengar
+Level: 58
+
+Murkrow
+Level: 58
+
+Houndoom @ Houndoominite
+Level: 60
+
+/* ----------------------------------------------------------------------------------------------------
+   NEUE TRAINER: ab hier ist Platz
+   ---------------------------------------------------------------------------------------------------- */
+

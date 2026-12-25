@@ -29,26 +29,26 @@ Route111_OldLadysRestStop_EventScript_DeclineRest::
 	end
 
 Route111_OldLadysRestStop_Text_RestUpHere:
-	tm_de 3376
+	tm_de 3399
 	.string "Oh, dear, dear.\n"
 	.string "Aren't your POKéMON exhausted?\p"
 	.string "If you'd like, rest up here.\n"
 	.string "That's a fine idea! You should do that.$"
 
 Route111_OldLadysRestStop_Text_TakeYourTimeRestUp:
-	tm_de 3378
+	tm_de 3401
 	.string "That's right.\n"
 	.string "Take your time and rest up!$"
 
 Route111_OldLadysRestStop_Text_StillTiredTakeAnotherRest:
-	tm_de 3377
+	tm_de 3400
 	.string "Oh, dear, dear.\n"
 	.string "Are your POKéMON still tired?\p"
 	.string "You should take another rest here.\n"
 	.string "That's a fine idea. You should do that.$"
 
 Route111_OldLadysRestStop_Text_DontNeedToBeShy:
-	tm_de 3375
+	tm_de 3398
 	.string "Is that so?\n"
 	.string "You don't need to be shy about it.$"
 

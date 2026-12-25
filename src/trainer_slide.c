@@ -127,6 +127,8 @@ static const u8* const *GetTrainerSlideArray(enum DifficultyLevel difficulty, u3
 #else
     if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER))
         return sFrontierTrainerSlides[difficulty][trainerId];
+    else if (trainerId >= TRAINER_PARTNER(PARTNER_COUNT)) // Tourmaline: trainers_tourmaline.party
+        return sTrainerSlides[difficulty][TRAINER_NONE];
     else
         return sTrainerSlides[difficulty][trainerId];
 #endif // TESTING

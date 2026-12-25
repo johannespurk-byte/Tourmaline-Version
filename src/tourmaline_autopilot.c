@@ -1011,7 +1011,7 @@ static void ApPlacesFrame(void)
 
 // main.c, every frame after the buttons are read
 #if TOURMALINE_AUTOPILOT == 24 || TOURMALINE_AUTOPILOT == 26 || TOURMALINE_AUTOPILOT == 27
-// 24: the start of the game: nightmare, house, CORALIA ISLE, the boat, LITTLEROOT and back, then all five trainers to MOSSGROVE
+// 24: the start of the game: nightmare, house, the way to the laboratory with LINNEA, both battles there, then all five trainers to MOSSGROVE
 // 26: the sights of the isle: camp fire, sand castles, lighthouse, waterfall, shops, a visible wild POKéMON, a save from the old isle
 #include "tourmaline_nightmare.h"
 #include "field_message_box.h"
@@ -1077,6 +1077,8 @@ static const s16 sWay[][3] =
     GIVE, WARP(MAP_CORALIA_ISLE_TRAIL, 18, 37), WAIT(60), WALK(18, 36), SHOT, WALK(18, 33), SHOT, WALK(18, 26), WALK(30, 26), SHOT, WALK(38, 26), WALK(38, 25), WALK(48, 25), SHOT,
     WALK(56, 25), WALK(56, 24), SHOT, WALK(59, 24), WALK(59, 18), WALK(66, 18), SHOT, PUSH(DPAD_RIGHT), WAIT(60), SHOT, WALK(17, 18), SHOT, WALK(17, 28), WALK(14, 28), WALK(14, 27), SHOT, PUSH(DPAD_UP), SHOT,
     WARP(MAP_CORALIA_ISLE_LAB, 6, 8), SHOT, WARP(MAP_CORALIA_ISLE_LAB, 2, 8), KEY(DPAD_LEFT), SHOT,
+#elif defined(AP_OLD_BOAT) // a game that has been to LITTLEROOT TOWN before: the boat is still there
+    WAIT(60), WARP(MAP_CORALIA_ISLE_SOUTH_BEACH, 44, 15), WAIT(60), WALK(44, 19), WALK(45, 19), SHOT,
 #elif defined(AP_HOENN) // with the POKéMON from the isle: the other rival at home, the laboratory and ROUTE 103
     WAIT(60), WARP(MAP_CORALIA_ISLE_LAB, 6, 10), WAIT(60), WALK(6, 7), WALK(5 + AP_STARTER, 7), WALK(5 + AP_STARTER, 5), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(100),
     LOSE(0), WAIT(200), SHOT, LOSE(1), WAIT(200), SHOT,
@@ -1092,24 +1094,15 @@ static const s16 sWay[][3] =
 #else
     SHOT, WALK(4, 3), WALK(4, 6), WALK(5, 6), WALK(5, 9), PUSH(DPAD_DOWN),
     SHOT, WALK(2, 3), WALK(15, 3), WALK(15, 2), KEY(DPAD_UP), KEY(A_BUTTON), WALK(15, 3), WALK(12, 3), WALK(12, 2), KEY(DPAD_UP), KEY(A_BUTTON), WALK(12, 3), WALK(8, 3), WALK(8, 6), PUSH(DPAD_DOWN),
-    SHOT, WALK(8, 11), PUSH(DPAD_DOWN),
-    // no POKéMON yet: the ways north and east are closed
-    SHOT, WALK(11, 12), WALK(18, 12), WALK(18, 3), KEY(DPAD_UP), SHOT, WALK(18, 12), WALK(37, 12), KEY(DPAD_RIGHT), SHOT,
-    WALK(14, 12), WALK(14, 24), SHOT, WALK(18, 24), WALK(18, 33), PUSH(DPAD_DOWN),
-    // the sailor does not leave without a partner, so back to the laboratory
-    SHOT, WALK(44, 11), SHOT, WALK(44, 19), WALK(45, 19), SHOT, KEY(DPAD_DOWN), KEY(A_BUTTON), WAIT(60), WALK(44, 19), WALK(44, 0), PUSH(DPAD_UP),
-    WALK(18, 31), WALK(25, 31), SHOT, PUSH(DPAD_UP),
+    SHOT, WALK(8, 11), PUSH(DPAD_DOWN), WAIT(30), // LINNEA takes the player to the laboratory
     SHOT, WALK(6, 8), KEY(DPAD_DOWN), WAIT(30), WALK(5 + AP_STARTER, 8), WALK(5 + AP_STARTER, 5), KEY(DPAD_UP), SHOT, KEY(A_BUTTON), WAIT(100), SHOT,
     WALK(9, 6), WALK(9, 3), WALK(7, 3), KEY(DPAD_LEFT), KEY(A_BUTTON), WAIT(60), WALK(9, 3), WALK(9, 6), WALK(6, 6), WALK(6, 9), PUSH(DPAD_DOWN),
-    WALK(18, 31), WALK(18, 33), PUSH(DPAD_DOWN),
-    WALK(44, 11), WALK(44, 19), WALK(45, 19), KEY(DPAD_DOWN), KEY(A_BUTTON), PUSH(0),
-    SHOT, WALK(5, 11), WALK(5, 9), PUSH(DPAD_UP), SHOT, PUSH(DPAD_DOWN), WALK(5, 10), WALK(14, 10), WALK(14, 9), PUSH(DPAD_UP), SHOT, PUSH(DPAD_DOWN), WALK(14, 11), WALK(14, 12),
-    WALK(10, 12), KEY(DPAD_UP), KEY(A_BUTTON), PUSH(0),
-    SHOT, WALK(44, 0), PUSH(DPAD_UP), WALK(18, 24), WALK(14, 24), WALK(14, 12), WALK(11, 12), WALK(11, 9), PUSH(DPAD_UP),
-    SHOT, WALK(8, 9), WALK(7, 9), WALK(7, 8), KEY(DPAD_UP), WALK(8, 8), WALK(8, 6), WALK(7, 6), KEY(DPAD_LEFT), KEY(A_BUTTON), WALK(8, 6), WALK(8, 2), PUSH(DPAD_UP),
-    WALK(8, 3), WALK(15, 3), WALK(15, 2), PUSH(DPAD_UP),
-    SHOT, WALK(6, 7), WALK(11, 7), WALK(11, 6), SHOT, KEY(DPAD_UP), KEY(A_BUTTON), WALK(11, 7), WALK(6, 7), WALK(6, 9), PUSH(DPAD_DOWN),
-    WALK(15, 3), WALK(8, 3), WALK(8, 6), PUSH(DPAD_DOWN), WALK(8, 11), PUSH(DPAD_DOWN),
+    // back to the parents, then to the pier: there is no boat
+    SHOT, WALK(18, 31), WALK(18, 24), WALK(14, 24), WALK(14, 12), WALK(11, 12), WALK(11, 9), PUSH(DPAD_UP),
+    WALK(8, 8), WALK(7, 8), WALK(7, 7), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), WALK(7, 8), WALK(3, 8), WALK(3, 7), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), WALK(3, 8), WALK(8, 8), WALK(8, 11), PUSH(DPAD_DOWN),
+    WALK(11, 12), WALK(14, 12), WALK(14, 24), WALK(18, 24), WALK(18, 33), PUSH(DPAD_DOWN), WALK(44, 11), WALK(44, 19), WALK(45, 19), SHOT,
+#ifndef AP_SHORT
+    WALK(44, 19), WALK(44, 0), PUSH(DPAD_UP), WALK(18, 24), WALK(14, 24), WALK(14, 12),
     WALK(11, 12), WALK(25, 12), WALK(25, 9), PUSH(DPAD_UP), SHOT, WALK(4, 4), WALK(4, 3), KEY(DPAD_LEFT), KEY(A_BUTTON), WALK(4, 7), PUSH(DPAD_DOWN),
     WALK(25, 12), WALK(14, 12), WALK(14, 24), WALK(6, 24), WALK(6, 22), SHOT, PUSH(DPAD_UP), SHOT, WALK(3, 7), PUSH(DPAD_DOWN),
     WALK(6, 24), WALK(28, 24), WALK(28, 23), PUSH(DPAD_UP), SHOT, WALK(3, 8), PUSH(DPAD_DOWN), WALK(28, 24), WALK(14, 24), WALK(14, 12), GIVE,
@@ -1121,7 +1114,9 @@ static const s16 sWay[][3] =
     WALK(33, 14), WALK(28, 14), WALK(28, 18), WALK(20, 18), WALK(20, 13), KEY(DPAD_UP), KEY(A_BUTTON), SHOT,
     WALK(20, 18), WALK(19, 18), WALK(19, 15), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), // CORVIN and, at the lighthouse, LINNEA
     WARP(MAP_CORALIA_ISLE_COAST, 37, 27), WALK(37, 25), KEY(DPAD_UP), SHOT, KEY(A_BUTTON), WAIT(60), HAS(ITEM_SOOTHE_BELL), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60),
+    WARP(MAP_CORALIA_ISLE_HOME_HALL, 15, 3), WAIT(60), WALK(15, 2), PUSH(DPAD_UP), SHOT, WARP(MAP_CORALIA_ISLE_HOME_KITCHEN, 3, 7), WAIT(60), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60),
     WARP(MAP_MOSSGROVE, 2, 18), WAIT(60), PUSH(DPAD_LEFT), WALK(62, 18), WALK(62, 22), GRASS,
+#endif
 #endif
 };
 
@@ -1140,6 +1135,9 @@ static void ApStartFrame(void)
     v[6] = VarGet(VAR_LITTLEROOT_RIVAL_STATE);
 #endif
 
+#ifdef AP_OLD_BOAT
+    VarSet(VAR_CORALIA_STATE, 3);
+#endif
     gMain.heldKeys = gMain.newKeys = 0;
     if (gMain.callback2 != CB2_Overworld || ArePlayerFieldControlsLocked())
     {
@@ -1480,6 +1478,15 @@ void Autopilot_Frame(void)
         break;
 #if TOURMALINE_AUTOPILOT == 24 || TOURMALINE_AUTOPILOT == 26 || TOURMALINE_AUTOPILOT == 27
     case AP_START:
+#ifdef AP_DREAM // only the nightmare, a picture every AP_DREAM frames
+        if (gMain.callback2 != CB2_Tourmaline_Nightmare && sTimer > 100 && gMain.callback2 == CB2_Overworld)
+            ApExit(0);
+        if (++sTimer % AP_DREAM == 0)
+            ApDumpScreen(sTimer);
+        if (sTimer % 40 == 0)
+            gMain.newKeys = gMain.newAndRepeatedKeys = A_BUTTON;
+        break;
+#endif
         ApStartFrame();
         break;
 #endif
@@ -2099,6 +2106,8 @@ void Autopilot_Frame(void)
                         id = 1 + id % (TRAINERS_COUNT - 1);
                     TRAINER_BATTLE_PARAM.opponentA = id;
                 }
+                while (GetTrainerStructFromId(TRAINER_BATTLE_PARAM.opponentA)->partySize == 0) // numbers without a trainer
+                    TRAINER_BATTLE_PARAM.opponentA = 1 + TRAINER_BATTLE_PARAM.opponentA % (TRAINERS_COUNT - 1);
                 BattleSetup_StartTrainerBattle();
 #endif
             }

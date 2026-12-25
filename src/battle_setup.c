@@ -2492,7 +2492,7 @@ void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     {
         CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));
         Tourmaline_ScaleTrainerParty(party);
-        if (trainerNum == TRAINER_ISLE_CORVIN_1)
+        if (trainerNum == TRAINER_ISLE_LINNEA_LAB || trainerNum == TRAINER_ISLE_CORVIN_1)
             Tourmaline_RemoveStabMoves(&party[0]);
         return;
     }

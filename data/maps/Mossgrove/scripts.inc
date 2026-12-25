@@ -116,7 +116,10 @@ Mossgrove_EventScript_LinneaFights::
 	setspeaker SP_NAME_LINNEA
 	msgbox Mossgrove_Text_LinneaHeals, MSGBOX_DEFAULT
 	closemessage
-	call Common_EventScript_OutOfCenterPartyHeal
+	closemessage
+	playfanfare MUS_HEAL
+	special HealPlayerParty
+	waitfanfare
 	setspeaker SP_NAME_LINNEA
 	msgbox Mossgrove_Text_LinneaReady, MSGBOX_DEFAULT
 	closemessage
@@ -138,7 +141,10 @@ Mossgrove_EventScript_CorvinFights::
 	setspeaker SP_NAME_CORVIN
 	msgbox Mossgrove_Text_CorvinHeals, MSGBOX_DEFAULT
 	closemessage
-	call Common_EventScript_OutOfCenterPartyHeal
+	closemessage
+	playfanfare MUS_HEAL
+	special HealPlayerParty
+	waitfanfare
 	playbgm MUS_ENCOUNTER_BRENDAN, FALSE
 	setspeaker SP_NAME_CORVIN
 	msgbox Mossgrove_Text_CorvinIntro, MSGBOX_DEFAULT
@@ -150,7 +156,10 @@ Mossgrove_EventScript_CorvinFights::
 	setspeaker SP_NAME_LINNEA
 	msgbox Mossgrove_Text_LinneaGoodbye, MSGBOX_DEFAULT
 	closemessage
-	call Common_EventScript_OutOfCenterPartyHeal
+	closemessage
+	playfanfare MUS_HEAL
+	special HealPlayerParty
+	waitfanfare
 	fadescreen FADE_TO_BLACK
 	removeobject LOCALID_MOSSGROVE_LINNEA
 	removeobject LOCALID_MOSSGROVE_CORVIN
@@ -320,56 +329,56 @@ Mossgrove_EventScript_Well::
 	end
 
 Mossgrove_Text_LinneaIntro:
-	tm_de 2284
+	tm_de 2307
 	.string "{PLAYER}! You've made it through\n"
 	.string "the woods! Isn't it lovely here?\p"
 	.string "CORVIN and I made a bet: whoever\n"
 	.string "beats you may choose the ice cream!$"
 
 Mossgrove_Text_CorvinWaits:
-	tm_de 2278
+	tm_de 2301
 	.string "I didn't bet. I only said that I'd\n"
 	.string "win.$"
 
 Mossgrove_Text_LinneaHeals:
-	tm_de 2283
+	tm_de 2306
 	.string "I'll go first! But your POKéMON\n"
 	.string "look tired from the long way. Hold\l"
 	.string "still, I'll take care of them!$"
 
 Mossgrove_Text_LinneaReady:
-	tm_de 2285
+	tm_de 2308
 	.string "All fit! Now show us what the two\n"
 	.string "of you have learned!$"
 
 Mossgrove_Text_LinneaDefeat:
-	tm_de 2281
+	tm_de 2304
 	.string "Oh! There goes my strawberry ice\n"
 	.string "cream!$"
 
 Mossgrove_Text_LinneaAfter:
-	tm_de 2280
+	tm_de 2303
 	.string "Wow, you've become so strong!\n"
 	.string "CORVIN, it's your turn. Good luck!$"
 
 Mossgrove_Text_CorvinHeals:
-	tm_de 2276
+	tm_de 2299
 	.string "Wait. I don't want a win against a\n"
 	.string "tired team.\p"
 	.string "Here, heal your POKéMON first.$"
 
 Mossgrove_Text_CorvinIntro:
-	tm_de 2277
+	tm_de 2300
 	.string "Since the LAB, I've been thinking\n"
 	.string "about every single move, {PLAYER}.\l"
 	.string "This time I'm prepared!$"
 
 Mossgrove_Text_CorvinDefeat:
-	tm_de 2275
+	tm_de 2298
 	.string "That… wasn't part of my plan.$"
 
 Mossgrove_Text_CorvinAfter:
-	tm_de 2273
+	tm_de 2296
 	.string "Hmpf. You're getting better. That\n"
 	.string "annoys me.\p"
 	.string "My grandfather was the LEADER of\n"
@@ -378,7 +387,7 @@ Mossgrove_Text_CorvinAfter:
 	.string "I'll go and have a look at it now.$"
 
 Mossgrove_Text_LinneaGoodbye:
-	tm_de 2282
+	tm_de 2305
 	.string "Then {PLAYER} gets to choose the\n"
 	.string "ice cream!\p"
 	.string "I'll run back to the lighthouse, I\n"
@@ -386,21 +395,21 @@ Mossgrove_Text_LinneaGoodbye:
 	.string "let me heal your POKéMON once more!$"
 
 Mossgrove_Text_CorvinArena:
-	tm_de 2274
+	tm_de 2297
 	.string "Closed. Of all days.\p"
 	.string "Then I'll train in the woods until\n"
 	.string "it opens. And you'll still be my\l"
 	.string "first opponent!$"
 
 Mossgrove_Text_ArenaDoor:
-	tm_de 2268
+	tm_de 2291
 	.string "The door is locked.\p"
 	.string "“The GYM LEADER is on a journey.\n"
 	.string "The GYM opens when the leaves\l"
 	.string "dance!”$"
 
 Mossgrove_Text_ArenaGuide:
-	tm_de 2269
+	tm_de 2292
 	.string "A GYM in the middle of the woods,\n"
 	.string "isn't it splendid?\p"
 	.string "Unfortunately, it's still closed.\n"
@@ -409,14 +418,14 @@ Mossgrove_Text_ArenaGuide:
 	.string "stronger!$"
 
 Mossgrove_Text_Boy:
-	tm_de 2272
+	tm_de 2295
 	.string "If you call into the well, somebody\n"
 	.string "answers!\p"
 	.string "…It always says the same as me,\n"
 	.string "though.$"
 
 Mossgrove_Text_OldMan:
-	tm_de 2286
+	tm_de 2309
 	.string "Our grandparents built MOSSGROVE\n"
 	.string "without cutting down a single\l"
 	.string "healthy tree.\p"
@@ -424,45 +433,45 @@ Mossgrove_Text_OldMan:
 	.string "that.$"
 
 Mossgrove_Text_Woman:
-	tm_de 2291
+	tm_de 2314
 	.string "Have you been to the herb shop? The\n"
 	.string "tea there is bitter, but you'll be\l"
 	.string "able to climb trees afterwards!$"
 
 Mossgrove_Text_Berries:
-	tm_de 2270
+	tm_de 2293
 	.string "The forest gives us more berries\n"
 	.string "than we can eat. Take some!$"
 
 Mossgrove_Text_BerriesTomorrow:
-	tm_de 2271
+	tm_de 2294
 	.string "New ones will be ripe tomorrow.\n"
 	.string "Drop by again!$"
 
 Mossgrove_Text_Shroomish:
-	tm_de 2287
+	tm_de 2310
 	.string "{TM_NAME}SHROOMISH: Shroo…\p"
 	.string "It's hiding between the mushrooms.\n"
 	.string "It thinks nobody can see it.$"
 
 Mossgrove_Text_Hoothoot:
-	tm_de 2279
+	tm_de 2302
 	.string "{TM_NAME}HOOTHOOT: Hoo-hoot.\p"
 	.string "It stands on one leg. Is it asleep?$"
 
 Mossgrove_Text_SignVillage:
-	tm_de 2289
+	tm_de 2312
 	.string "MOSSGROVE\p"
 	.string "“The village the trees keep watch\n"
 	.string "over.”$"
 
 Mossgrove_Text_SignArena:
-	tm_de 2288
+	tm_de 2311
 	.string "MOSSGROVE GYM\p"
 	.string "…A note covers the LEADER's name:\p"
 	.string "“Closed until further notice”$"
 
 Mossgrove_Text_Well:
-	tm_de 2290
+	tm_de 2313
 	.string "Cool, clear water. The moss on the\n"
 	.string "stones is soft as a pillow.$"

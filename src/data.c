@@ -227,13 +227,16 @@ const union AnimCmd *const gAnims_Trainer[] ={
     sAnim_GeneralFrame0,
 };
 
+const struct Trainer gNoTrainer = {0}; // for numbers without a trainer
+
 #if !TESTING
-const struct Trainer gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT] =
+const struct Trainer *const gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT] =
 {
 #if IS_FRLG
 #include "data/trainers_frlg.h"
 #else
 #include "data/trainers.h"
+#include "data/trainers_tourmaline.h"
 #endif
 };
 #endif

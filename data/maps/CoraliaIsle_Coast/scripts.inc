@@ -177,14 +177,14 @@ CoraliaIsle_Coast_Text_KaiAfter:
 CoraliaIsle_Coast_Text_OldMan:
 	tm_de 353
 	.string "When I was young, I had a terrible\n"
-	.string "dream here. A dark shadow didn't\l"
+	.string "dream here. A giant shadow didn't\l"
 	.string "let me go…\p"
-	.string "Then a light like the moon came\n"
-	.string "over the sea and took the fear\l"
-	.string "away.\p"
-	.string "It was CRESSELIA! It lost this\n"
-	.string "feather, and I've kept it ever\l"
-	.string "since.$"
+	.string "Then a king came over the sea on a\n"
+	.string "white steed, and flowers bloomed\l"
+	.string "all around him.\p"
+	.string "It was CALYREX! He left me this\n"
+	.string "blossom. It hasn't withered to this\l"
+	.string "day.$"
 
 CoraliaIsle_Coast_Text_Painter:
 	tm_de 354

@@ -150,7 +150,7 @@ D = mw.DOORS
 S = mw.SIGNS
 fx, fy = 31 + mw.VX, 27 + mw.VY
 outdoor(ISLE, [
-    obj('LITTLE_GIRL', 41, 68, 'WANDER_AROUND', '@Girl', rx=2, ry=1),
+    obj('LITTLE_GIRL', 41, 68, 'WANDER_AROUND', '@Girl', local='LOCALID_CORALIA_GIRL', rx=2, ry=1),
     mon('SKITTY', 47, 67, 'WANDER_AROUND', '@Skitty', 2, 1),
     obj('WOMAN_1', 34, 62, 'WANDER_LEFT_AND_RIGHT', '@Woman', rx=2),
     obj('LINNEA', 45, 60, 'FACE_LEFT', '0x0', 'FLAG_TEMP_HIDE_LINNEA', 'LOCALID_CORALIA_LINNEA'),
@@ -172,7 +172,13 @@ write_scripts(ISLE, r'''
 	setflag FLAG_VISITED_CORALIA_ISLE
 	call CoraliaIsle_EventScript_CheckRoutes
 	call CoraliaIsle_Lab_EventScript_SetRivals
+	call_if_eq VAR_CORALIA_LAB, 0, @@_EventScript_GirlStands
 	end
+
+@ out of the way of LINNEA and the player
+@@_EventScript_GirlStands::
+	setobjectmovementtype LOCALID_CORALIA_GIRL, MOVEMENT_TYPE_LOOK_AROUND
+	return
 ''' + lab.VILLAGE_FRAME + lab.village_scene() + r'''
 @ VAR_CORALIA_ROUTES  0: saved on the old isle (see Tourmaline_LeaveOldIsland), 1: no POKéMON yet, 2: both routes are open
 CoraliaIsle_EventScript_CheckRoutes::
@@ -278,8 +284,8 @@ fx, fy = mw.FIRE
 bx, by, bw, bh = mw.PIER
 KRABBY = ((19, 93), (34, 96), (49, 95), (57, 94), (20, 88), (60, 96))
 outdoor(SOUTH, [
-    obj('SAILOR', bx + 2, by + 7, 'FACE_UP', '@Sailor', local='LOCALID_CORALIA_SAILOR'),
-    obj('MR_BRINEYS_BOAT', bx + bw, by + 7, 'FACE_LEFT', '0x0', local='LOCALID_CORALIA_BOAT', z=1),
+    obj('SAILOR', bx + 2, by + 7, 'FACE_UP', '@Sailor', 'FLAG_TEMP_HIDE_BOAT', 'LOCALID_CORALIA_SAILOR'),
+    obj('MR_BRINEYS_BOAT', bx + bw, by + 7, 'FACE_LEFT', '0x0', 'FLAG_TEMP_HIDE_BOAT', local='LOCALID_CORALIA_BOAT', z=1),
     obj('TM_CAMPFIRE', fx, fy, 'WALK_IN_PLACE_DOWN', '@Fire', 'FLAG_CORALIA_FIRE_OUT', 'LOCALID_CORALIA_CAMPFIRE'),
     obj('HIKER', fx - 3, fy, 'FACE_RIGHT', '@Seat', 'FLAG_CORALIA_FIRE_OUT', 'LOCALID_CORALIA_STORYTELLER'),
     obj('LITTLE_GIRL', fx + 3, fy, 'FACE_LEFT', '@Seat', 'FLAG_CORALIA_FIRE_OUT', 'LOCALID_CORALIA_LISTENER'),
@@ -307,7 +313,13 @@ write_scripts(SOUTH, r'''
 	setflag FLAG_VISITED_CORALIA_ISLE
 	call CoraliaIsle_EventScript_CheckRoutes
 	special Tourmaline_SetCampfire
+	call_if_lt VAR_CORALIA_STATE, 3, @@_EventScript_NoBoat
 	end
+
+@ The story stays on the isle: only games that left it with an older version still have the boat
+@@_EventScript_NoBoat::
+	setflag FLAG_TEMP_HIDE_BOAT
+	return
 
 @@_OnResume:
 	end
@@ -477,7 +489,7 @@ LEAVEHOME
      "Ich passe auf die Schwimmer auf. Und die KRABBY passen auf mich auf.\\pSie sind übrigens harmlos. Gegen sie kämpft hier niemand. Das ist alter Brauch!"),
     ('Customer', "Lemonade or ice cream? Lemonade or ice cream…\\pOh, I'll take both!", "Limonade oder Eis? Limonade oder Eis…\\pAch, ich nehme beides!"),
     ('Gentleman', "I came here for a week. That was eleven years ago.", "Ich wollte eine Woche hier bleiben. Das war vor elf Jahren."),
-    ('SignPier', "PIER\\pBoats to LITTLEROOT TOWN", "STEG\\pBoote nach WURZELHEIM"),
+    ('SignPier', "PIER\\pFishing allowed. No running, the planks are wet!", "STEG\\pAngeln erlaubt. Nicht rennen, die Planken sind nass!"),
     ('Castle', "There's a tiny crown on the highest tower.", "Auf dem höchsten Turm steckt eine winzige Krone."),
 ])
 
@@ -516,8 +528,8 @@ write_scripts(COAST, r'''
     ('KaiIntro', "I've crossed every sea of ETERNIA! Show me what a landlubber can do!", "Ich habe jedes Meer von ETERNIA befahren! Zeig mal, was eine Landratte so kann!"),
     ('KaiDefeat', "Man overboard!", "Mann über Bord!"),
     ('KaiAfter', "In a storm, this light brought me home three times. I bring it flowers every year.", "Bei Sturm hat mich dieses Licht dreimal nach Hause gebracht. Jedes Jahr bringe ich ihm Blumen."),
-    ('OldMan', "When I was young, I had a terrible dream here. A dark shadow didn't let me go…\\pThen a light like the moon came over the sea and took the fear away.\\pIt was CRESSELIA! It lost this feather, and I've kept it ever since.",
-     "Als ich jung war, hatte ich hier einen schrecklichen Traum. Ein dunkler Schatten ließ mich nicht los…\\pDann kam ein Licht wie der Mond übers Meer und nahm mir die Angst.\\pDas war CRESSELIA! Diese Feder hat es verloren, und ich bewahre sie bis heute auf."),
+    ('OldMan', "When I was young, I had a terrible dream here. A giant shadow didn't let me go…\\pThen a king came over the sea on a white steed, and flowers bloomed all around him.\\pIt was CALYREX! He left me this blossom. It hasn't withered to this day.",
+     "Als ich jung war, hatte ich hier einen schrecklichen Traum. Ein riesiger Schatten ließ mich nicht los…\\pDann kam ein König auf einem weißen Ross übers Meer, und um ihn herum blühten überall Blumen.\\pDas war CORONOSPA! Diese Blüte hat er mir dagelassen. Sie ist bis heute nicht verwelkt."),
     ('Painter', "I paint the lighthouse every day. It never keeps still!\\p…The clouds, I mean.", "Ich male jeden Tag den Leuchtturm. Er hält einfach nie still!\\p…Also, die Wolken."),
     ('SignDunes', "LIGHTHOUSE WAY\\pWEST: CORALIA ISLE\\nEAST: LIGHTHOUSE".replace('\\n', '\\p'), "LEUCHTTURMWEG\\pWESTEN: INSEL CORALIA\\pOSTEN: LEUCHTTURM"),
     ('SignLighthouse', "CORALIA LIGHTHOUSE\\pIt shows every sailor the way home.", "LEUCHTTURM VON CORALIA\\pEr zeigt jedem Seemann den Weg nach Hause."),

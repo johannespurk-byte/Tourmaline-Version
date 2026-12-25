@@ -5,8 +5,10 @@
 #   autopilot.sh 21 -> all places of raids and totems on the maps; APDEF="AP_PLAY=3" fights at place 3
 #   autopilot.sh 22 -> pictures of the species AP_FROM to AP_TO and the evolution pages of AP_DEX
 #   autopilot.sh 23 -> the nurse with a stop watch, PokeVial, Infinite Repel and Infinite Candy
-#   autopilot.sh 24 -> the start of the game: nightmare, house, CORALIA ISLE, LITTLEROOT and back, the way to MOSSGROVE
+#   autopilot.sh 24 -> the start of the game: nightmare, house, the laboratory with both battles, the way to MOSSGROVE
+#                      (APDEF="AP_SHORT=1": only as far as the pier; AP_LOSE_LAB=1: both battles in the laboratory are lost)
 #                      (APDEF="AP_GROVE=1": only that way, the two rivals at its end and the rooms there; AP_OLD_SAVE=1 with a save: a new game over it)
+#                      (APDEF="AP_DREAM=24": only the nightmare, a picture every 24 frames; AP_OLD_BOAT=1: the boat in old games)
 #   autopilot.sh 26 -> the sights of CORALIA ISLE: camp fire, sand castles, waterfall, shops, visible wild POKéMON
 #   autopilot.sh 27 -> the names of speakers in the name box: dialogue, TV, a call, battles against pairs of trainers
 #   autopilot.sh 25 -> pictures of the menus, the code BEGINNING, flying to, fishing and surfing at CORALIA ISLE

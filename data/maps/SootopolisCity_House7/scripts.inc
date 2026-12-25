@@ -10,7 +10,7 @@ SootopolisCity_House7_EventScript_PokefanF::
 	end
 
 SootopolisCity_House7_Text_CityFromEruptedVolcano:
-	tm_de 5242
+	tm_de 5265
 	.string "An underwater volcano erupted and\n"
 	.string "forced itself up from the depths.\p"
 	.string "Its crater emerged from the sea and\n"
@@ -19,7 +19,7 @@ SootopolisCity_House7_Text_CityFromEruptedVolcano:
 	.string "being.$"
 
 SootopolisCity_House7_Text_CaveMadeToKeepSomething:
-	tm_de 5241
+	tm_de 5264
 	.string "The cave that links SOOTOPOLIS and\n"
 	.string "the outside world…\p"
 	.string "It seems as if the cave was made to\n"

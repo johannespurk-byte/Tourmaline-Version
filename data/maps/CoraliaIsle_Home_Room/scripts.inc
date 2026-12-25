@@ -114,7 +114,7 @@ CoraliaIsle_Home_Room_EventScript_Swablu::
 	end
 
 CoraliaIsle_Home_Room_Text_OnlyADream:
-	tm_de 397
+	tm_de 400
 	.string "…!\p"
 	.string "… … …\p"
 	.string "It was only a dream…\p"
@@ -123,23 +123,23 @@ CoraliaIsle_Home_Room_Text_OnlyADream:
 	.string "real!$"
 
 CoraliaIsle_Home_Room_Text_SmellOfBreakfast:
-	tm_de 401
+	tm_de 404
 	.string "Mmmh! It smells of pancakes. MOM\n"
 	.string "and DAD must be in the kitchen\l"
 	.string "already.$"
 
 CoraliaIsle_Home_Room_Text_RestABit:
-	tm_de 399
+	tm_de 402
 	.string "It's your soft, warm bed.\p"
 	.string "Do you want to rest a bit?$"
 
 CoraliaIsle_Home_Room_Text_WellRested:
-	tm_de 405
+	tm_de 408
 	.string "Only sweet dreams this time! You\n"
 	.string "feel wonderful.$"
 
 CoraliaIsle_Home_Room_Text_MailFromProf:
-	tm_de 396
+	tm_de 399
 	.string "{PLAYER} booted up the computer.\p"
 	.string "There's a mail from PROF. CEDAR!\p"
 	.string "“Hello, {PLAYER}! I arrive on your\n"
@@ -149,19 +149,19 @@ CoraliaIsle_Home_Room_Text_MailFromProf:
 	.string "somebody for you.”$"
 
 CoraliaIsle_Home_Room_Text_Window:
-	tm_de 406
+	tm_de 409
 	.string "The sea glitters in the morning\n"
 	.string "sun. You can hear the WINGULL from\l"
 	.string "here.$"
 
 CoraliaIsle_Home_Room_Text_TV:
-	tm_de 404
+	tm_de 407
 	.string "A cartoon is on! A MUNCHLAX is\n"
 	.string "looking for its lunch box.\p"
 	.string "…It's sitting on it!$"
 
 CoraliaIsle_Home_Room_Text_Shelf:
-	tm_de 400
+	tm_de 403
 	.string "“The Little PIPLUP”, “A Star for\n"
 	.string "CLEFFA”, “First Steps for\l"
 	.string "TRAINERS”…\p"
@@ -169,21 +169,21 @@ CoraliaIsle_Home_Room_Text_Shelf:
 	.string "times.$"
 
 CoraliaIsle_Home_Room_Text_Lamp:
-	tm_de 395
+	tm_de 398
 	.string "The night-light is still on. It\n"
 	.string "stayed on all night long.$"
 
 CoraliaIsle_Home_Room_Text_Pikachu:
-	tm_de 398
+	tm_de 401
 	.string "Your PIKACHU doll. It squeaks when\n"
 	.string "you squeeze it!$"
 
 CoraliaIsle_Home_Room_Text_Snorlax:
-	tm_de 402
+	tm_de 405
 	.string "The big SNORLAX doll. Nothing is\n"
 	.string "better to cuddle!$"
 
 CoraliaIsle_Home_Room_Text_Swablu:
-	tm_de 403
+	tm_de 406
 	.string "Your SWABLU doll is as fluffy as a\n"
 	.string "cloud.$"

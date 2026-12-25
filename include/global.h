@@ -311,6 +311,7 @@ struct SaveBlock3
     struct PokeblockFeeder pokeblockFeeders[NUM_POKEBLOCK_FEEDERS];
 #endif // !OW_DISABLE_POKEFEEDERS
 #endif // OW_ALLOW_SAFARI_SAVING
+    u8 tourmalineTrainerFlags[TRAINER_TOURMALINE_MAX / 8]; // Tourmaline: defeated trainers of trainers_tourmaline.party
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

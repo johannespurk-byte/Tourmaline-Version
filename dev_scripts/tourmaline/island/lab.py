@@ -1,5 +1,5 @@
 """Tourmaline: the laboratory of PROF. ZEDER in the village and the two rivals from CORALIA ISLE. Imported by routes.py.
-   VAR_CORALIA_LAB  0: nothing yet, 1: LINNEA has called the player, 2: may choose a POKéMON, 3: has POKéMON and POKéDEX,
+   VAR_CORALIA_LAB  0: nothing yet, 1: LINNEA has brought the player to the laboratory, 2: may choose a POKéMON, 3: has POKéMON and POKéDEX,
                     4: has beaten LINNEA and CORVIN in MOSSGROVE,
                     9: a game from the time before the laboratory that has already left the isle"""
 from mapkit import *
@@ -33,6 +33,8 @@ LEFT, RIGHT, UP, DOWN = ('walk_in_place_faster_' + d for d in ('left', 'right', 
 SPECIES = ('FERNAWN', 'KINDLUP', 'GILLKIN')
 BALLS = ('LOCALID_CORALIA_LAB_BALL_GRASS', 'LOCALID_CORALIA_LAB_BALL_FIRE', 'LOCALID_CORALIA_LAB_BALL_WATER')
 KIND = ('Grass', 'Fire', 'Water')
+# the team is healed on the spot, without a black screen
+HEAL_HERE = '\tclosemessage\n\tplayfanfare MUS_HEAL\n\tspecial HealPlayerParty\n\twaitfanfare\n'
 
 # ------------------------------------------------------------------ outside: LINNEA calls the player (in the scripts of the village)
 
@@ -42,6 +44,15 @@ VILLAGE_FRAME = '''
 	.2byte 0
 '''
 OUT = 'LOCALID_CORALIA_LINNEA'
+
+
+def together(way, after=False):
+    """LINNEA walks one step ahead of the player; way: d, u, l, r. With after, it ends with LINNEA in the last
+       place and the player beside her; else with the player in the last place"""
+    step = dict(d='walk_down', u='walk_up', l='walk_left', r='walk_right')
+    if after:
+        return move(OUT, *[step[c] for c in way[1:]]) + move(ME, *[step[c] for c in way[:-1]]) + WAIT
+    return move(OUT, *[step[c] for c in way[1:] + way[-1]]) + move(ME, *[step[c] for c in way]) + WAIT
 
 
 def village_scene():
@@ -59,11 +70,19 @@ def village_scene():
 	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
 	waitmovement 0
 	playbgm MUS_ENCOUNTER_MAY, FALSE
-''' + move(OUT, *['walk_fast_left'] * 8 + ['walk_fast_up'] * 2) + WAIT + move(ME, DOWN) + WAIT + say('LINNEA', 'LinneaGreets', 'LinneaCorvin', 'LinneaWay') + '\tclosemessage\n' + move(
-        OUT, 'walk_fast_down', 'walk_fast_down', *['walk_fast_right'] * 7 + ['walk_fast_down'] * 7) + move(ME, 'delay_16', 'delay_16', RIGHT) + WAIT + '''	removeobject LOCALID_CORALIA_LINNEA
-	setflag FLAG_TEMP_HIDE_LINNEA
+''' + move(OUT, *['walk_fast_left'] * 8 + ['walk_fast_up'] * 2) + WAIT + move(ME, DOWN) + WAIT + say('LINNEA', 'LinneaGreets', 'LinneaDream') + '\tclosemessage\n' + \
+        together('dddrrrddddrrrd') + move(OUT, RIGHT) + move(ME, RIGHT) + WAIT + '\tdelay 20\n' + say('LINNEA', 'LinneaShadow') + \
+        move(OUT, UP) + move(ME, DOWN) + WAIT + say('LINNEA', 'LinneaWish') + '\tclosemessage\n' + move(OUT, RIGHT) + move(ME, RIGHT) + WAIT + '\tdelay 30\n\tplayse SE_PUDDLE\n\tdelay 50\n' + \
+        move(OUT, 'emote_heart', 'delay_16', 'delay_16') + WAIT + say('LINNEA', 'LinneaSecret') + '\tclosemessage\n' + together('d' * 14 + 'r' * 8, True) + \
+        move(OUT, 'delay_16', LEFT) + WAIT + say('LINNEA', 'LinneaHere') + '''	closemessage
+	opendoor 25, 30
+	waitdooranim
+''' + move(OUT, 'walk_up', 'set_invisible') + move(ME, 'walk_right', 'walk_up') + WAIT + '''	hideplayer
+	closedoor 25, 30
+	waitdooranim
 	setvar VAR_CORALIA_LAB, 1
-	fadedefaultbgm
+	warpsilent MAP_CORALIA_ISLE_LAB, 6, 10
+	waitstate
 	releaseall
 	end
 
@@ -77,11 +96,14 @@ def village_scene():
 
 
 VILLAGE_TEXTS = [
-    ('LinneaGreets', "{PLAYER}! There you are! Did you oversleep again?\\pToday's the big day! PROF. CEDAR came with the night boat and has opened the LAB!",
-     "{PLAYER}! Da bist du ja! Hast du wieder verschlafen?\\pHeute ist der große Tag! PROF. ZEDER ist mit dem Nachtboot gekommen und hat das LABOR geöffnet!"),
-    ('LinneaCorvin', "There's a POKéMON for each of us: one for you, one for me… and one for CORVIN.\\pI bet he's been standing at the door since sunrise!",
-     "Für jeden von uns ist ein POKéMON dabei: eins für dich, eins für mich… und eins für CORVIN.\\pDer steht bestimmt schon seit Sonnenaufgang vor der Tür!"),
-    ('LinneaWay', "The LAB is the white house with the dome, south of the fountain.\\pCome on, the last one there is a SLOWPOKE!", "Das LABOR ist das weiße Haus mit der Kuppel, südlich vom Brunnen.\\pKomm, der Letzte ist ein FLEGMON!"),
+    ('LinneaGreets', "{PLAYER}! There you are! I've been standing here since nine!\\pPROF. CEDAR came with the night boat and has opened the LAB. Today we're getting our first POKéMON!",
+     "{PLAYER}! Da bist du ja! Ich stehe hier schon seit neun Uhr!\\pPROF. ZEDER ist mit dem Nachtboot gekommen und hat das LABOR geöffnet. Heute bekommen wir unsere ersten POKéMON!"),
+    ('LinneaDream', "But you look tired… A nightmare?\\pTell me about it on the way. Come on, let's go together!",
+     "Aber du siehst müde aus… Ein Albtraum?\\pErzähl mir unterwegs davon. Komm, wir gehen zusammen!"),
+    ('LinneaShadow', "A giant shadow? And then a king, and everything around him was in bloom?\\pThat sounds like an old fairy tale!", "Ein riesiger Schatten? Und dann ein König, um den herum alles geblüht hat?\\pDas klingt ja wie aus einem alten Märchen!"),
+    ('LinneaWish', "You know what? Let's make a wish at the fountain. That helps against bad dreams!", "Weißt du was? Wir wünschen uns etwas am Brunnen. Das hilft gegen böse Träume!"),
+    ('LinneaSecret', "I won't tell you what I wished for. Otherwise it won't come true!\\pAnd now quickly to the LAB!", "Was ich mir gewünscht habe, verrate ich nicht. Sonst geht es nicht in Erfüllung!\\pUnd jetzt schnell zum LABOR!"),
+    ('LinneaHere', "Here we are! CORVIN is surely inside already. He can never wait.\\pAre you ready? I'm so nervous!", "Da sind wir! CORVIN ist bestimmt schon drin. Der kann es ja nie erwarten.\\pBist du bereit? Ich bin so aufgeregt!"),
 ]
 
 # ------------------------------------------------------------------ the laboratory
@@ -151,6 +173,10 @@ def write_lab():
 	clearflag FLAG_TEMP_HIDE_LINNEA
 	clearflag FLAG_TEMP_HIDE_CORVIN
 	clearflag FLAG_TEMP_HIDE_BALLS
+	goto_if_eq VAR_CORALIA_LAB, 2, Common_EventScript_NopReturn
+	setobjectxyperm LOCALID_CORALIA_LAB_ZEDER, 10, 3
+	setobjectmovementtype LOCALID_CORALIA_LAB_ZEDER, MOVEMENT_TYPE_FACE_UP
+	setobjectxyperm LOCALID_CORALIA_LAB_LINNEA, 7, 10
 	return
 
 @ A game that left the isle before there was a laboratory gets its POKéMON in LITTLEROOT (or has got it already)
@@ -183,9 +209,30 @@ def write_lab():
 
 @@_EventScript_Welcome::
 	lockall
-''' + move(ME, *['walk_up'] * 4) + WAIT + move(L, RIGHT) + move(C, LEFT) + WAIT + say('LINNEA', 'LinneaThere') + move(L, UP) + move(C, UP) + WAIT + \
-        say('CEDAR', 'Welcome', 'AboutYou') + say('CORVIN', 'CorvinHurry') + move(L, RIGHT) + WAIT + say('LINNEA', 'LinneaPatience') + move(L, UP) + WAIT + \
-        say('CEDAR', 'ThreePokemon') + move(C, LEFT) + WAIT + say('CORVIN', 'CorvinFine') + move(C, UP) + WAIT + r'''	setvar VAR_CORALIA_LAB, 2
+''' + move(ME, *['walk_up'] * 4) + move(L, 'walk_up', 'walk_left', 'walk_left', 'walk_left', 'walk_up', 'walk_up', 'walk_up') + WAIT + move(C, LEFT) + move(ME, RIGHT) + WAIT + say('CORVIN', 'CorvinLate') + move(L, RIGHT) + WAIT + \
+        say('LINNEA', 'LinneaLate') + '\tclosemessage\n' + r'''	playse SE_BIKE_BELL
+	setvar VAR_0x8004, 0 @ the machine at the wall goes off
+	setvar VAR_0x8005, 2
+	setvar VAR_0x8006, 8
+	setvar VAR_0x8007, 4
+	special ShakeCamera
+	playse SE_M_THUNDERBOLT
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	applymovement LOCALID_CORALIA_LAB_LINNEA, Common_Movement_ExclamationMark
+	applymovement LOCALID_CORALIA_LAB_CORVIN, Common_Movement_ExclamationMark
+	waitstate
+	waitmovement 0
+''' + move(L, UP) + move(C, UP) + move(ME, UP) + WAIT + say('CEDAR', 'CedarMachine') + '\tclosemessage\n' + move(Z, DOWN, 'delay_16', UP, 'delay_16') + WAIT + say('CEDAR', 'CedarMeasured') + move(L, RIGHT) + WAIT + \
+        say('LINNEA', 'LinneaTells') + '\tclosemessage\n\tapplymovement %s, Common_Movement_ExclamationMark\n' % Z + WAIT + move(Z, *['walk_left'] * 4 + [DOWN]) + move(L, 'delay_16', UP) + WAIT + \
+        '\tcopyobjectxytoperm %s\n\tcopyobjectxytoperm %s\n' % (Z, L) + say('CEDAR', 'CedarDream', 'CedarFlowers') + move(C, LEFT) + WAIT + say('CORVIN', 'CorvinHurry') + move(L, RIGHT) + WAIT + say('LINNEA', 'LinneaPatience') + \
+        move(L, UP) + move(C, UP) + WAIT + say('CEDAR', 'Welcome', 'ThreePokemon') + ''.join('''	bufferspeciesname STR_VAR_1, SPECIES_%s
+	showmonpic SPECIES_%s, 10, 3
+	playmoncry SPECIES_%s, CRY_MODE_NORMAL
+	setspeaker SP_NAME_CEDAR
+	msgbox @@_Text_Present%s, MSGBOX_DEFAULT
+	waitmoncry
+	hidemonpic
+''' % (sp, sp, sp, k) for sp, k in zip(SPECIES, KIND)) + say('LINNEA', 'LinneaCute') + say('CEDAR', 'YouFirst') + move(C, LEFT) + WAIT + say('CORVIN', 'CorvinFine') + move(C, UP) + WAIT + r'''	setvar VAR_CORALIA_LAB, 2
 	releaseall
 	end
 
@@ -226,13 +273,17 @@ def write_lab():
 ''' + say('CORVIN', 'CorvinTook') + '\tclosemessage\n' + r'''	call_if_eq VAR_STARTER_MON, 0, @@_EventScript_LinneaTakesWater
 	call_if_eq VAR_STARTER_MON, 1, @@_EventScript_LinneaTakesGrass
 	call_if_eq VAR_STARTER_MON, 2, @@_EventScript_LinneaTakesFire
-''' + say('LINNEA', 'LinneaTook') + say('CEDAR', 'Partners') + '\tclosemessage\n' + '\tplaybgm MUS_ENCOUNTER_BRENDAN, FALSE\n\tapplymovement %s, Common_Movement_ExclamationMark\n' % C + WAIT + \
-        move(C, LEFT) + move(ME, 'walk_down', RIGHT) + move(L, RIGHT) + WAIT + say('CORVIN', 'CorvinChallenge') + r'''	closemessage
+''' + say('LINNEA', 'LinneaTook') + say('CEDAR', 'Partners') + '\tclosemessage\n' + \
+        '\tplaybgm MUS_ENCOUNTER_MAY, FALSE\n\tapplymovement %s, Common_Movement_ExclamationMark\n' % L + WAIT + move(L, RIGHT) + move(ME, 'walk_down', LEFT) + move(C, LEFT) + WAIT + say('LINNEA', 'LinneaChallenge') + r'''	closemessage
+	trainerbattle_earlyrival TRAINER_ISLE_LINNEA_LAB, RIVAL_BATTLE_HEAL_AFTER, @@_Text_LinneaDefeat, @@_Text_LinneaVictory
+	call_if_eq VAR_RESULT, TRUE, @@_EventScript_LinneaWon
+	call_if_eq VAR_RESULT, FALSE, @@_EventScript_LinneaLost
+''' + move(ME, UP) + WAIT + say('CEDAR', 'CedarHeals') + HEAL_HERE + '\tplaybgm MUS_ENCOUNTER_BRENDAN, FALSE\n\tapplymovement %s, Common_Movement_ExclamationMark\n' % C + WAIT + move(ME, RIGHT) + WAIT + \
+        say('CORVIN', 'CorvinChallenge') + r'''	closemessage
 	trainerbattle_earlyrival TRAINER_ISLE_CORVIN_1, RIVAL_BATTLE_HEAL_AFTER, @@_Text_CorvinDefeat, @@_Text_CorvinVictory
-	special HealPlayerParty
 	call_if_eq VAR_RESULT, TRUE, @@_EventScript_CorvinWon
 	call_if_eq VAR_RESULT, FALSE, @@_EventScript_CorvinLost
-''' + say('LINNEA', 'LinneaWow') + move(ME, UP) + move(L, UP) + move(C, UP) + WAIT + say('CEDAR', 'WhatABattle', 'Pokedex') + r'''	closemessage
+''' + say('LINNEA', 'LinneaWow') + move(ME, UP) + move(L, UP) + move(C, UP) + WAIT + say('CEDAR', 'CedarHealsAgain') + HEAL_HERE + say('CEDAR', 'WhatABattle', 'Pokedex') + r'''	closemessage
 	playfanfare MUS_OBTAIN_ITEM
 	message @@_Text_ReceivedPokedex
 	waitmessage
@@ -248,6 +299,9 @@ def write_lab():
 ''' + move(L, 'walk_down', 'walk_down', 'walk_down', 'walk_right', 'walk_right', 'walk_down') + move(ME, 'delay_16', 'delay_16', 'delay_16', DOWN) + WAIT + '\tplayse SE_EXIT\n\tremoveobject %s\n' % L + r'''	setvar VAR_CORALIA_LAB, 3
 	releaseall
 	end
+
+@@_EventScript_LinneaWon::
+''' + say('LINNEA', 'LinneaWon') + '\treturn\n\n@@_EventScript_LinneaLost::\n' + say('LINNEA', 'LinneaLost') + r'''	return
 
 @@_EventScript_CorvinWon::
 ''' + say('CORVIN', 'CorvinWon') + '\treturn\n\n@@_EventScript_CorvinLost::\n' + say('CORVIN', 'CorvinLost') + r'''	return
@@ -277,9 +331,7 @@ def write_lab():
 	lock
 	faceplayer
 	goto_if_eq VAR_CORALIA_LAB, 2, @@_EventScript_ZederChoose
-''' + say('CEDAR', 'ZederRest') + r'''	closemessage
-	call Common_EventScript_OutOfCenterPartyHeal
-''' + say('CEDAR', 'ZederSeeYou') + r'''	release
+''' + say('CEDAR', 'ZederRest') + HEAL_HERE + say('CEDAR', 'ZederSeeYou') + r'''	release
 	end
 
 @@_EventScript_ZederChoose::
@@ -305,15 +357,37 @@ def write_lab():
 
 
 TEXTS = [
-    ('LinneaThere', "There you are! We've been waiting for you!", "Da bist du ja! Wir haben schon auf dich gewartet!"),
-    ('Welcome', "Ah, {PLAYER}! Now we're all here. Welcome to my LAB!\\pI'm CEDAR. All of ETERNIA calls me the POKéMON PROFESSOR.",
-     "Ah, {PLAYER}! Jetzt sind wir vollzählig. Willkommen in meinem LABOR!\\pIch heiße ZEDER. In ganz ETERNIA nennt man mich den POKéMON-PROFESSOR."),
-    ('AboutYou', "The three of you grew up on this isle. LINNEA knows every flower here and CORVIN knows every type chart by heart.\\pAnd you, {PLAYER}… Your DAD told me about your dream. A light that drives away the darkness! That's a good sign.",
-     "Ihr drei seid auf dieser Insel groß geworden. LINNEA kennt hier jede Blume und CORVIN jede Typentabelle auswendig.\\pUnd du, {PLAYER}… Dein PAPA hat mir von deinem Traum erzählt. Ein Licht, das die Dunkelheit vertreibt! Das ist ein gutes Zeichen."),
-    ('CorvinHurry', "Yes, yes, a dream. Can we finally get to the POKéMON, PROF?", "Ja, ja, ein Traum. Können wir jetzt endlich zu den POKéMON kommen, PROF?"),
+    ('CorvinLate', "You're late. Three minutes.",
+     "Ihr seid zu spät. Drei Minuten."),
+    ('LinneaLate', "Three minutes are nothing at all, CORVIN! We had to make a wish first!",
+     "Drei Minuten sind doch gar nichts, CORVIN! Wir mussten uns erst noch etwas wünschen!"),
+    ('CedarMachine', "Wait, wait… Don't fall apart on me now, old thing!",
+     "Halt, halt… Fall mir jetzt bloß nicht auseinander, altes Ding!"),
+    ('CedarMeasured', "There! The same reading as last night! At three o'clock, it measured dark energy. Right here, above the village!",
+     "Da! Derselbe Ausschlag wie heute Nacht! Um drei Uhr hat sie dunkle Energie gemessen. Genau hier, über dem Dorf!"),
+    ('LinneaTells', "Last night? {PLAYER} had a nightmare then! About a giant shadow!",
+     "Heute Nacht? Da hatte {PLAYER} doch einen Albtraum! Von einem riesigen Schatten!"),
+    ('CedarDream', "A shadow? {PLAYER}, is that true?\\pAnd then a light came, you say? And flowers…?",
+     "Ein Schatten? {PLAYER}, ist das wahr?\\pUnd dann kam ein Licht, sagst du? Und Blumen…?"),
+    ('CedarFlowers', "Flowers, in the middle of the night. That can't be a coincidence.\\pWe have to talk about that in peace some time. Not a word to the newspaper!",
+     "Blumen, mitten in der Nacht. Das kann kein Zufall sein.\\pDarüber müssen wir einmal in Ruhe reden. Kein Wort zur Zeitung!"),
+    ('Welcome', "Ho, ho! I was the same at your age. Forgive an old man!\\pSo then: welcome to my LAB! I'm CEDAR. All of ETERNIA calls me the POKéMON PROFESSOR.",
+     "Ho, ho! So war ich in eurem Alter auch. Verzeiht einem alten Mann!\\pAlso dann: Willkommen in meinem LABOR! Ich heiße ZEDER. In ganz ETERNIA nennt man mich den POKéMON-PROFESSOR."),
+    ('CorvinHurry', "Dreams, machines… Can we finally get to the POKéMON, PROF?",
+     "Träume, Maschinen… Können wir jetzt endlich zu den POKéMON kommen, PROF?"),
     ('LinneaPatience', "CORVIN! Don't be so impatient!", "CORVIN! Sei doch nicht so ungeduldig!"),
-    ('ThreePokemon', "Ho, ho! That's how I was at your age.\\pThere are three POKéMON on the table. They all come from ETERNIA and have been looking forward to you.\\p{PLAYER}, you go first. Step up to the table and take your time!",
-     "Ho, ho! So war ich in eurem Alter auch.\\pAuf dem Tisch warten drei POKéMON. Sie stammen alle aus ETERNIA und freuen sich schon auf euch.\\p{PLAYER}, du fängst an. Tritt an den Tisch und lass dir Zeit!"),
+    ('ThreePokemon', "I've brought three POKéMON for you. They all come from ETERNIA, and they're at least as nervous as you are.\\pMay I introduce them?",
+     "Ich habe euch drei POKéMON mitgebracht. Sie stammen alle aus ETERNIA und sind mindestens so aufgeregt wie ihr.\\pDarf ich vorstellen?"),
+    ('PresentGrass', "On the left, {STR_VAR_1}! A GRASS POKéMON.\\pIt slept in my hat the whole way here.",
+     "Links {STR_VAR_1}! Ein PFLANZEN-POKéMON.\\pEs hat die ganze Überfahrt in meinem Hut geschlafen."),
+    ('PresentFire', "In the middle, {STR_VAR_1}! A FIRE POKéMON.\\pIt has already burned a hole in my coat.",
+     "In der Mitte {STR_VAR_1}! Ein FEUER-POKéMON.\\pEs hat mir schon ein Loch in den Kittel gebrannt."),
+    ('PresentWater', "And on the right, {STR_VAR_1}! A WATER POKéMON.\\pIt would have loved to swim here by itself.",
+     "Und rechts {STR_VAR_1}! Ein WASSER-POKéMON.\\pEs wäre am liebsten selbst hierher geschwommen."),
+    ('LinneaCute', "Oh, they're all so cute!",
+     "Oh, sind die alle süß!"),
+    ('YouFirst', "{PLAYER}, after a night like that, you may go first. Step up to the table and take your time!",
+     "{PLAYER}, nach so einer Nacht darfst du anfangen. Tritt an den Tisch und lass dir Zeit!"),
     ('CorvinFine', "Hmpf. Fine by me. I'll just take the one that beats yours.", "Hmpf. Von mir aus. Dann nehme ich eben das, das deins besiegt."),
     ('DontLeave', "Hold on, {PLAYER}! Your partner is still waiting on the table.", "Nicht so schnell, {PLAYER}! Auf dem Tisch wartet noch dein Partner."),
     ('FromTheFront', "Do come around to the front of the table, please.", "Komm doch bitte nach vorn an den Tisch."),
@@ -325,26 +399,45 @@ TEXTS = [
     ('CorvinTook', "{STR_VAR_1}. Just as I planned.\\pYou should have learned the type chart, {PLAYER}.", "{STR_VAR_1}. Genau wie geplant.\\pDu hättest die Typentabelle lernen sollen, {PLAYER}."),
     ('LinneaTook', "Then you belong to me! Hello, {STR_VAR_1}!\\pOh, look! It winked at me!", "Dann gehörst du zu mir! Hallo, {STR_VAR_1}!\\pOh, schaut mal! Es hat mir zugezwinkert!"),
     ('Partners', "Splendid! Three TRAINERS, three partners. From today on, you'll grow together.", "Prächtig! Drei TRAINER, drei Partner. Von heute an wachst ihr zusammen."),
-    ('CorvinChallenge', "Growing is for flowers. I want to win.\\p{PLAYER}! Let's see right now which of us chose better!", "Wachsen ist etwas für Blumen. Ich will gewinnen.\\p{PLAYER}! Wir finden jetzt gleich heraus, wer besser gewählt hat!"),
+    ('LinneaChallenge', "Oh, I can't wait any longer! {PLAYER}, shall we try it out right away?\\pA real battle, just the two of us! But be nice to {STR_VAR_1}, okay?",
+     "Oh, ich kann nicht länger warten! {PLAYER}, wollen wir es gleich ausprobieren?\\pEin echter Kampf, nur wir zwei! Aber sei lieb zu {STR_VAR_1}, ja?"),
+    ('LinneaDefeat', "Oh! You two were faster!",
+     "Oh! Ihr zwei wart schneller!"),
+    ('LinneaVictory', "We won? Really?",
+     "Wir haben gewonnen? Wirklich?"),
+    ('LinneaWon', "That was our very first victory! But you were so close!",
+     "Das war unser allererster Sieg! Aber ihr wart ganz nah dran!"),
+    ('LinneaLost', "That was great! Your two hearts are already beating in time!",
+     "Das war toll! Eure Herzen schlagen ja jetzt schon im gleichen Takt!"),
+    ('CedarHeals', "Bravo, both of you! Now let me just get your POKéMON fit again.",
+     "Bravo, ihr beiden! Jetzt mache ich eure POKéMON schnell wieder fit."),
+    ('CedarHealsAgain', "What a battle! Quickly, let me take care of your POKéMON once more.",
+     "Was für ein Kampf! Schnell, ich kümmere mich noch einmal um eure POKéMON."),
+    ('CorvinChallenge', "Enough warming up. Now it's my turn.\\p{PLAYER}! Let's see which of us chose better!",
+     "Genug aufgewärmt. Jetzt bin ich dran.\\p{PLAYER}! Wir finden jetzt heraus, wer von uns besser gewählt hat!"),
     ('CorvinDefeat', "What? But I had the better type!", "Was? Aber ich hatte doch den besseren Typ!"),
     ('CorvinVictory', "Exactly as I calculated.", "Genau wie berechnet."),
     ('CorvinWon', "See? Preparation is everything.\\pBut… you didn't give up. Not bad.", "Siehst du? Vorbereitung ist alles.\\pAber… du hast nicht aufgegeben. Nicht übel."),
     ('CorvinLost', "So there's more to it than the type chart…\\pEnjoy it. That won't happen a second time.", "Es zählt also mehr als die Typentabelle…\\pGenieß es. Ein zweites Mal passiert mir das nicht."),
     ('LinneaWow', "Wow! That was so exciting! I forgot to breathe!", "Wahnsinn! War das spannend! Ich habe das Atmen vergessen!"),
-    ('WhatABattle', "What a first battle! Don't worry, your POKéMON are already fit again.", "Was für ein erster Kampf! Keine Sorge, eure POKéMON sind schon wieder fit."),
-    ('Pokedex', "Now for my request. ETERNIA is full of POKéMON nobody has ever described.\\pTake this POKéDEX with you, all three of you!", "Nun zu meiner Bitte. ETERNIA ist voller POKéMON, die noch niemand beschrieben hat.\\pNehmt diesen POKéDEX mit, alle drei!"),
+    ('WhatABattle', "Two battles, one right after the other, and that on the very first day! I haven't seen that in a long time.",
+     "Zwei Kämpfe direkt hintereinander, und das gleich am ersten Tag! Das habe ich lange nicht mehr erlebt."),
+    ('Pokedex', "Now for my request. ETERNIA is full of POKéMON nobody has ever described.\\pEach of you gets a POKéDEX from me. Help me fill it!",
+     "Nun zu meiner Bitte. ETERNIA ist voller POKéMON, die noch niemand beschrieben hat.\\pIhr bekommt alle drei einen POKéDEX von mir. Helft mir, ihn zu füllen!"),
     ('ReceivedPokedex', "{PLAYER} received the POKéDEX!", "{PLAYER} erhält den POKéDEX!"),
     ('ExplainPokedex', "It records every POKéMON you meet. If you catch one, it learns much more.\\pAnd for that you'll need these!", "Er zeichnet jedes POKéMON auf, dem ihr begegnet. Fangt ihr eins, erfährt er noch viel mehr.\\pUnd dafür braucht ihr die hier!"),
-    ('GoAndExplore', "The ways to the lighthouse and to MOSSGROVE are open to you now.\\pWhen you've seen enough, take the boat to LITTLEROOT TOWN. My big LAB is there.",
-     "Die Wege zum Leuchtturm und nach MOOSHAIN stehen euch jetzt offen.\\pWenn ihr genug gesehen habt, nehmt das Boot nach WURZELHEIM. Dort ist mein großes LABOR."),
+    ('GoAndExplore', "The ways to the lighthouse and to MOSSGROVE are open to you now.\\pAnd keep your eyes open. If you see a strange shadow somewhere, come to me at once!",
+     "Die Wege zum Leuchtturm und nach MOOSHAIN stehen euch jetzt offen.\\pUnd haltet die Augen auf. Wenn ihr irgendwo einen seltsamen Schatten seht, kommt sofort zu mir!"),
     ('CorvinLeaves', "I'm going to MOSSGROVE. There's a GYM there.\\pTry to keep up, {PLAYER}.", "Ich gehe nach MOOSHAIN. Dort gibt es eine ARENA.\\pVersuch mitzuhalten, {PLAYER}."),
     ('LinneaLeaves', "He means it nicely. I think.\\pI'm going to the lighthouse, you can see the whole coast from there. Drop by!\\pOh, and take these with you!", "Er meint es nett. Glaube ich.\\pIch gehe zum Leuchtturm, von da sieht man die ganze Küste. Komm vorbei!\\pAch, und nimm die hier mit!"),
     ('LinneaChoose', "I like all three of them! How are you supposed to choose?", "Ich mag sie alle drei! Wie soll man sich da entscheiden?"),
     ('CorvinChoose', "Grass beats water, water beats fire, fire beats grass. So choose wisely.", "Pflanze schlägt Wasser, Wasser schlägt Feuer, Feuer schlägt Pflanze. Also überleg gut."),
     ('ZederRest', "Back already, {PLAYER}? Let your POKéMON rest for a moment.", "Schon zurück, {PLAYER}? Gönn deinen POKéMON eine kleine Pause."),
-    ('ZederSeeYou', "All fit! As soon as you set sail, I'll go to LITTLEROOT as well.\\pWe'll meet there in my big LAB!", "Alle fit! Sobald du in See stichst, fahre ich auch nach WURZELHEIM.\\pDort sehen wir uns in meinem großen LABOR!"),
+    ('ZederSeeYou', "All fit! And {PLAYER}… if you ever have a dream like that again, tell me. I'm always here.",
+     "Alle fit! Und {PLAYER}… falls du noch einmal so etwas träumst, sag mir Bescheid. Ich bin immer hier."),
     ('Aide', "The PROFESSOR hasn't slept all night. And why? Because of the anticipation!", "Der PROFESSOR hat die ganze Nacht nicht geschlafen. Und warum? Vor lauter Vorfreude!"),
-    ('AideAlone', "PROF. CEDAR has gone back to LITTLEROOT TOWN.\\pI look after the LAB here. And after the biscuits.", "PROF. ZEDER ist wieder in WURZELHEIM.\\pIch passe hier auf das LABOR auf. Und auf die Kekse."),
+    ('AideAlone', "PROF. CEDAR is travelling.\\pI look after the LAB here. And after the biscuits.",
+     "PROF. ZEDER ist verreist.\\pIch passe hier auf das LABOR auf. Und auf die Kekse."),
     ('Books', "“The Legend of the Tourmaline”, “Light and Shadow”, “1000 Kinds of Moss”…\\pThere's a cedar leaf between the pages.", "“Die Legende vom Turmalin”, “Licht und Schatten”, “1000 Arten von Moos”…\\pZwischen den Seiten steckt ein Zedernzweig."),
     ('Machine', "A machine with a lot of little lamps. It hums softly to itself.", "Eine Maschine mit vielen kleinen Lampen. Sie summt leise vor sich hin."),
     ('Map', "A map of CORALIA ISLE. Somebody has marked the lighthouse with a red cross.\\p“Measured strange light at night!”", "Eine Karte der INSEL CORALIA. Jemand hat den Leuchtturm rot angekreuzt.\\p“Nachts seltsames Licht gemessen!”"),
@@ -406,7 +499,7 @@ COAST_TEXTS = [
 
 GATE = 6    # the rows of the way into the village, from 24 on; the player and the rivals meet in the third one
 GL, GC = 'LOCALID_MOSSGROVE_LINNEA', 'LOCALID_MOSSGROVE_CORVIN'
-HEAL = '\tcall Common_EventScript_OutOfCenterPartyHeal\n'
+HEAL = HEAL_HERE
 
 
 def rivals_grove():

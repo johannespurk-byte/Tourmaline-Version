@@ -4830,7 +4830,7 @@ u8 GetTrainerEncounterMusicId(u16 trainerOpponentId)
     else if (InTrainerHillChallenge())
         return GetTrainerEncounterMusicIdInTrainerHill(trainerOpponentId);
     else
-        return gTrainers[difficulty][sanitizedTrainerId].encounterMusic;
+        return GetTrainerData(difficulty, sanitizedTrainerId)->encounterMusic;
 }
 
 u16 ModifyStatByNature(u8 nature, u16 stat, enum Stat statIndex)
@@ -5135,7 +5135,7 @@ static u16 GetTrainerBattleMusicFromId(u16 trainerOpponentId)
 
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || InTrainerHillChallenge())
         return 0;
-    return gTrainers[difficulty][sanitizedTrainerId].battleMusic;
+    return GetTrainerData(difficulty, sanitizedTrainerId)->battleMusic;
 }
 
 // Tourmaline: the battle theme of a trainer (patch_music_v4.py). In this order: the "Battle Music:"

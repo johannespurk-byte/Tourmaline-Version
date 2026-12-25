@@ -10,7 +10,7 @@ SlateportCity_House_EventScript_Girl::
 	end
 
 SlateportCity_House_Text_NatureToDoWithStatGains:
-	tm_de 4967
+	tm_de 4990
 	.string "My POKéMON has a HASTY nature.\p"
 	.string "It has higher SPEED compared to\n"
 	.string "my other POKéMON.\p"
@@ -18,7 +18,7 @@ SlateportCity_House_Text_NatureToDoWithStatGains:
 	.string "do with the stat gains of POKéMON.$"
 
 SlateportCity_House_Text_MustBeGoingToBattleTent:
-	tm_de 4966
+	tm_de 4989
 	.string "You're a TRAINER, aren't you?\p"
 	.string "Since you came to SLATEPORT CITY,\n"
 	.string "you must be going to the BATTLE TENT.$"

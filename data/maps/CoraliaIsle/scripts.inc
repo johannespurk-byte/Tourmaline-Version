@@ -7,7 +7,13 @@ CoraliaIsle_OnTransition:
 	setflag FLAG_VISITED_CORALIA_ISLE
 	call CoraliaIsle_EventScript_CheckRoutes
 	call CoraliaIsle_Lab_EventScript_SetRivals
+	call_if_eq VAR_CORALIA_LAB, 0, CoraliaIsle_EventScript_GirlStands
 	end
+
+@ out of the way of LINNEA and the player
+CoraliaIsle_EventScript_GirlStands::
+	setobjectmovementtype LOCALID_CORALIA_GIRL, MOVEMENT_TYPE_LOOK_AROUND
+	return
 
 CoraliaIsle_OnFrame:
 	map_script_2 VAR_CORALIA_LAB, 0, CoraliaIsle_EventScript_LinneaCalls
@@ -33,17 +39,53 @@ CoraliaIsle_EventScript_LinneaCalls::
 	setspeaker SP_NAME_LINNEA
 	msgbox CoraliaIsle_Text_LinneaGreets, MSGBOX_DEFAULT
 	setspeaker SP_NAME_LINNEA
-	msgbox CoraliaIsle_Text_LinneaCorvin, MSGBOX_DEFAULT
-	setspeaker SP_NAME_LINNEA
-	msgbox CoraliaIsle_Text_LinneaWay, MSGBOX_DEFAULT
+	msgbox CoraliaIsle_Text_LinneaDream, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_CORALIA_LINNEA, CoraliaIsle_Movement_M2
 	applymovement LOCALID_PLAYER, CoraliaIsle_Movement_M3
 	waitmovement 0
-	removeobject LOCALID_CORALIA_LINNEA
-	setflag FLAG_TEMP_HIDE_LINNEA
+	applymovement LOCALID_CORALIA_LINNEA, CoraliaIsle_Movement_M4
+	applymovement LOCALID_PLAYER, CoraliaIsle_Movement_M5
+	waitmovement 0
+	delay 20
+	setspeaker SP_NAME_LINNEA
+	msgbox CoraliaIsle_Text_LinneaShadow, MSGBOX_DEFAULT
+	applymovement LOCALID_CORALIA_LINNEA, CoraliaIsle_Movement_M6
+	applymovement LOCALID_PLAYER, CoraliaIsle_Movement_M7
+	waitmovement 0
+	setspeaker SP_NAME_LINNEA
+	msgbox CoraliaIsle_Text_LinneaWish, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_CORALIA_LINNEA, CoraliaIsle_Movement_M8
+	applymovement LOCALID_PLAYER, CoraliaIsle_Movement_M9
+	waitmovement 0
+	delay 30
+	playse SE_PUDDLE
+	delay 50
+	applymovement LOCALID_CORALIA_LINNEA, CoraliaIsle_Movement_M10
+	waitmovement 0
+	setspeaker SP_NAME_LINNEA
+	msgbox CoraliaIsle_Text_LinneaSecret, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_CORALIA_LINNEA, CoraliaIsle_Movement_M11
+	applymovement LOCALID_PLAYER, CoraliaIsle_Movement_M12
+	waitmovement 0
+	applymovement LOCALID_CORALIA_LINNEA, CoraliaIsle_Movement_M13
+	waitmovement 0
+	setspeaker SP_NAME_LINNEA
+	msgbox CoraliaIsle_Text_LinneaHere, MSGBOX_DEFAULT
+	closemessage
+	opendoor 25, 30
+	waitdooranim
+	applymovement LOCALID_CORALIA_LINNEA, CoraliaIsle_Movement_M14
+	applymovement LOCALID_PLAYER, CoraliaIsle_Movement_M15
+	waitmovement 0
+	hideplayer
+	closedoor 25, 30
+	waitdooranim
 	setvar VAR_CORALIA_LAB, 1
-	fadedefaultbgm
+	warpsilent MAP_CORALIA_ISLE_LAB, 6, 10
+	waitstate
 	releaseall
 	end
 
@@ -71,28 +113,130 @@ CoraliaIsle_Movement_M1:
 	step_end
 
 CoraliaIsle_Movement_M2:
-	walk_fast_down
-	walk_fast_down
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_down
+	walk_down
 	step_end
 
 CoraliaIsle_Movement_M3:
-	delay_16
-	delay_16
+	walk_down
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_down
+	step_end
+
+CoraliaIsle_Movement_M4:
 	walk_in_place_faster_right
+	step_end
+
+CoraliaIsle_Movement_M5:
+	walk_in_place_faster_right
+	step_end
+
+CoraliaIsle_Movement_M6:
+	walk_in_place_faster_up
+	step_end
+
+CoraliaIsle_Movement_M7:
+	walk_in_place_faster_down
+	step_end
+
+CoraliaIsle_Movement_M8:
+	walk_in_place_faster_right
+	step_end
+
+CoraliaIsle_Movement_M9:
+	walk_in_place_faster_right
+	step_end
+
+CoraliaIsle_Movement_M10:
+	emote_heart
+	delay_16
+	delay_16
+	step_end
+
+CoraliaIsle_Movement_M11:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+CoraliaIsle_Movement_M12:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+CoraliaIsle_Movement_M13:
+	delay_16
+	walk_in_place_faster_left
+	step_end
+
+CoraliaIsle_Movement_M14:
+	walk_up
+	set_invisible
+	step_end
+
+CoraliaIsle_Movement_M15:
+	walk_right
+	walk_up
 	step_end
 
 @ VAR_CORALIA_ROUTES  0: saved on the old isle (see Tourmaline_LeaveOldIsland), 1: no POKéMON yet, 2: both routes are open
@@ -182,35 +326,51 @@ CoraliaIsle_EventScript_Fountain::
 	end
 
 CoraliaIsle_Text_LinneaGreets:
-	tm_de 492
-	.string "{PLAYER}! There you are! Did you\n"
-	.string "oversleep again?\p"
-	.string "Today's the big day! PROF. CEDAR\n"
-	.string "came with the night boat and has\l"
-	.string "opened the LAB!$"
+	tm_de 512
+	.string "{PLAYER}! There you are! I've been\n"
+	.string "standing here since nine!\p"
+	.string "PROF. CEDAR came with the night\n"
+	.string "boat and has opened the LAB. Today\l"
+	.string "we're getting our first POKéMON!$"
 
-CoraliaIsle_Text_LinneaCorvin:
-	tm_de 491
-	.string "There's a POKéMON for each of us:\n"
-	.string "one for you, one for me… and one\l"
-	.string "for CORVIN.\p"
-	.string "I bet he's been standing at the\n"
-	.string "door since sunrise!$"
+CoraliaIsle_Text_LinneaDream:
+	tm_de 511
+	.string "But you look tired… A nightmare?\p"
+	.string "Tell me about it on the way. Come\n"
+	.string "on, let's go together!$"
 
-CoraliaIsle_Text_LinneaWay:
-	tm_de 493
-	.string "The LAB is the white house with the\n"
-	.string "dome, south of the fountain.\p"
-	.string "Come on, the last one there is a\n"
-	.string "SLOWPOKE!$"
+CoraliaIsle_Text_LinneaShadow:
+	tm_de 515
+	.string "A giant shadow? And then a king,\n"
+	.string "and everything around him was in\l"
+	.string "bloom?\p"
+	.string "That sounds like an old fairy tale!$"
+
+CoraliaIsle_Text_LinneaWish:
+	tm_de 516
+	.string "You know what? Let's make a wish at\n"
+	.string "the fountain. That helps against\l"
+	.string "bad dreams!$"
+
+CoraliaIsle_Text_LinneaSecret:
+	tm_de 514
+	.string "I won't tell you what I wished for.\n"
+	.string "Otherwise it won't come true!\p"
+	.string "And now quickly to the LAB!$"
+
+CoraliaIsle_Text_LinneaHere:
+	tm_de 513
+	.string "Here we are! CORVIN is surely\n"
+	.string "inside already. He can never wait.\p"
+	.string "Are you ready? I'm so nervous!$"
 
 CoraliaIsle_Text_SignLab:
-	tm_de 497
+	tm_de 520
 	.string "PROF. CEDAR's LAB\p"
 	.string "“Curious? Come in!”$"
 
 CoraliaIsle_Text_NoPokemonYet:
-	tm_de 495
+	tm_de 518
 	.string "Something rustled in the tall grass\n"
 	.string "ahead…\p"
 	.string "It's too dangerous without a\n"
@@ -220,29 +380,29 @@ CoraliaIsle_Text_NoPokemonYet:
 	.string "dome, south of the fountain.$"
 
 CoraliaIsle_Text_Girl:
-	tm_de 490
+	tm_de 510
 	.string "SKITTY always chases its own tail!\n"
 	.string "It has never caught it, though.$"
 
 CoraliaIsle_Text_Skitty:
-	tm_de 500
+	tm_de 523
 	.string "{TM_NAME}SKITTY: Meeow?$"
 
 CoraliaIsle_Text_Woman:
-	tm_de 501
+	tm_de 524
 	.string "Every house here has flowers at its\n"
 	.string "windows. The whole village smells\l"
 	.string "of them in summer!$"
 
 CoraliaIsle_Text_Gardener:
-	tm_de 489
+	tm_de 509
 	.string "We have a beach to the west and one\n"
 	.string "to the south. At the southern one,\l"
 	.string "they light a camp fire every\l"
 	.string "evening!$"
 
 CoraliaIsle_Text_Boy:
-	tm_de 487
+	tm_de 507
 	.string "To the east, the path follows the\n"
 	.string "coast to the lighthouse. To the\l"
 	.string "north, it leads through the woods\l"
@@ -251,29 +411,29 @@ CoraliaIsle_Text_Boy:
 	.string "TRAINERS on the way are too strong!$"
 
 CoraliaIsle_Text_SignVillage:
-	tm_de 499
+	tm_de 522
 	.string "CORALIA ISLE\p"
 	.string "“Where the waves sing you to\n"
 	.string "sleep.”$"
 
 CoraliaIsle_Text_SignTrail:
-	tm_de 498
+	tm_de 521
 	.string "NORTH: INLAND PATH to MOSSGROVE\p"
 	.string "Wild POKéMON! Please take one of\n"
 	.string "your own with you.$"
 
 CoraliaIsle_Text_SignCoast:
-	tm_de 496
+	tm_de 519
 	.string "EAST: LIGHTHOUSE WAY\p"
 	.string "Wild POKéMON! Please take one of\n"
 	.string "your own with you.$"
 
 CoraliaIsle_Text_Mailbox:
-	tm_de 494
+	tm_de 517
 	.string "{PLAYER}'s family$"
 
 CoraliaIsle_Text_Fountain:
-	tm_de 488
+	tm_de 508
 	.string "The water is crystal clear. Coins\n"
 	.string "glitter at the bottom.\p"
 	.string "People make a wish here.$"

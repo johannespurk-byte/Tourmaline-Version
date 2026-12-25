@@ -2,7 +2,7 @@
 
 	.align 2
 gTourmalineDialogueDeCount::
-	.4byte 5992
+	.4byte 6015
 gTourmalineDialogueDe::
 	.4byte AbandonedShip_CaptainsOffice_Text_NoSuccessFindingScanner_DE
 	.4byte AbandonedShip_CaptainsOffice_Text_OhCanYouDeliverScanner_DE
@@ -373,19 +373,22 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Home_Kitchen_Text_Breakfast_DE
 	.4byte CoraliaIsle_Home_Kitchen_Text_Clock_DE
 	.4byte CoraliaIsle_Home_Kitchen_Text_DadAsksAboutDream_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_DadBattles_DE
 	.4byte CoraliaIsle_Home_Kitchen_Text_DadRemindsCode_DE
 	.4byte CoraliaIsle_Home_Kitchen_Text_DadWhispersCode_DE
 	.4byte CoraliaIsle_Home_Kitchen_Text_ExplainShoes_DE
 	.4byte CoraliaIsle_Home_Kitchen_Text_Fridge_DE
 	.4byte CoraliaIsle_Home_Kitchen_Text_GoodMorning_DE
 	.4byte CoraliaIsle_Home_Kitchen_Text_Kitchen_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_LinneaIsWaiting_DE
 	.4byte CoraliaIsle_Home_Kitchen_Text_MomBigDay_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_MomMeetsPokemon_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_MomRoomOpen_DE
 	.4byte CoraliaIsle_Home_Kitchen_Text_MomTakeCare_DE
 	.4byte CoraliaIsle_Home_Kitchen_Text_Newspaper_DE
 	.4byte CoraliaIsle_Home_Kitchen_Text_Note_DE
 	.4byte CoraliaIsle_Home_Kitchen_Text_NothingAtAll_DE
 	.4byte CoraliaIsle_Home_Kitchen_Text_PutOnShoes_DE
-	.4byte CoraliaIsle_Home_Kitchen_Text_SailorAtThePier_DE
 	.4byte CoraliaIsle_Home_Kitchen_Text_Stove_DE
 	.4byte CoraliaIsle_Home_Kitchen_Text_TV_DE
 	.4byte CoraliaIsle_Home_Kitchen_Text_TakeTheseShoes_DE
@@ -420,10 +423,15 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_House3_Text_After_DE
 	.4byte CoraliaIsle_House3_Text_Gift_DE
 	.4byte CoraliaIsle_House3_Text_Other_DE
-	.4byte CoraliaIsle_Lab_Text_AboutYou_DE
 	.4byte CoraliaIsle_Lab_Text_Aide_DE
 	.4byte CoraliaIsle_Lab_Text_AideAlone_DE
 	.4byte CoraliaIsle_Lab_Text_Books_DE
+	.4byte CoraliaIsle_Lab_Text_CedarDream_DE
+	.4byte CoraliaIsle_Lab_Text_CedarFlowers_DE
+	.4byte CoraliaIsle_Lab_Text_CedarHeals_DE
+	.4byte CoraliaIsle_Lab_Text_CedarHealsAgain_DE
+	.4byte CoraliaIsle_Lab_Text_CedarMachine_DE
+	.4byte CoraliaIsle_Lab_Text_CedarMeasured_DE
 	.4byte CoraliaIsle_Lab_Text_ChooseFire_DE
 	.4byte CoraliaIsle_Lab_Text_ChooseGrass_DE
 	.4byte CoraliaIsle_Lab_Text_ChooseWater_DE
@@ -433,6 +441,7 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Lab_Text_CorvinDefeat_DE
 	.4byte CoraliaIsle_Lab_Text_CorvinFine_DE
 	.4byte CoraliaIsle_Lab_Text_CorvinHurry_DE
+	.4byte CoraliaIsle_Lab_Text_CorvinLate_DE
 	.4byte CoraliaIsle_Lab_Text_CorvinLeaves_DE
 	.4byte CoraliaIsle_Lab_Text_CorvinLost_DE
 	.4byte CoraliaIsle_Lab_Text_CorvinTook_DE
@@ -444,16 +453,26 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Lab_Text_Glass_DE
 	.4byte CoraliaIsle_Lab_Text_Globe_DE
 	.4byte CoraliaIsle_Lab_Text_GoAndExplore_DE
+	.4byte CoraliaIsle_Lab_Text_LinneaChallenge_DE
 	.4byte CoraliaIsle_Lab_Text_LinneaChoose_DE
+	.4byte CoraliaIsle_Lab_Text_LinneaCute_DE
+	.4byte CoraliaIsle_Lab_Text_LinneaDefeat_DE
+	.4byte CoraliaIsle_Lab_Text_LinneaLate_DE
 	.4byte CoraliaIsle_Lab_Text_LinneaLeaves_DE
+	.4byte CoraliaIsle_Lab_Text_LinneaLost_DE
 	.4byte CoraliaIsle_Lab_Text_LinneaPatience_DE
-	.4byte CoraliaIsle_Lab_Text_LinneaThere_DE
+	.4byte CoraliaIsle_Lab_Text_LinneaTells_DE
 	.4byte CoraliaIsle_Lab_Text_LinneaTook_DE
+	.4byte CoraliaIsle_Lab_Text_LinneaVictory_DE
+	.4byte CoraliaIsle_Lab_Text_LinneaWon_DE
 	.4byte CoraliaIsle_Lab_Text_LinneaWow_DE
 	.4byte CoraliaIsle_Lab_Text_Machine_DE
 	.4byte CoraliaIsle_Lab_Text_Map_DE
 	.4byte CoraliaIsle_Lab_Text_Partners_DE
 	.4byte CoraliaIsle_Lab_Text_Pokedex_DE
+	.4byte CoraliaIsle_Lab_Text_PresentFire_DE
+	.4byte CoraliaIsle_Lab_Text_PresentGrass_DE
+	.4byte CoraliaIsle_Lab_Text_PresentWater_DE
 	.4byte CoraliaIsle_Lab_Text_Received_DE
 	.4byte CoraliaIsle_Lab_Text_ReceivedPokedex_DE
 	.4byte CoraliaIsle_Lab_Text_TakeYourTime_DE
@@ -461,6 +480,7 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Lab_Text_Tubes_DE
 	.4byte CoraliaIsle_Lab_Text_Welcome_DE
 	.4byte CoraliaIsle_Lab_Text_WhatABattle_DE
+	.4byte CoraliaIsle_Lab_Text_YouFirst_DE
 	.4byte CoraliaIsle_Lab_Text_ZederRest_DE
 	.4byte CoraliaIsle_Lab_Text_ZederSeeYou_DE
 	.4byte CoraliaIsle_SouthBeach_Text_AllAboard_DE
@@ -495,9 +515,12 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Text_Fountain_DE
 	.4byte CoraliaIsle_Text_Gardener_DE
 	.4byte CoraliaIsle_Text_Girl_DE
-	.4byte CoraliaIsle_Text_LinneaCorvin_DE
+	.4byte CoraliaIsle_Text_LinneaDream_DE
 	.4byte CoraliaIsle_Text_LinneaGreets_DE
-	.4byte CoraliaIsle_Text_LinneaWay_DE
+	.4byte CoraliaIsle_Text_LinneaHere_DE
+	.4byte CoraliaIsle_Text_LinneaSecret_DE
+	.4byte CoraliaIsle_Text_LinneaShadow_DE
+	.4byte CoraliaIsle_Text_LinneaWish_DE
 	.4byte CoraliaIsle_Text_Mailbox_DE
 	.4byte CoraliaIsle_Text_NoPokemonYet_DE
 	.4byte CoraliaIsle_Text_SignCoast_DE
@@ -7876,13 +7899,14 @@ CoraliaIsle_Coast_Text_OlafIntro_DE:
 
 CoraliaIsle_Coast_Text_OldMan_DE:
 	.string "Als ich jung war, hatte ich hier einen\n"
-	.string "schrecklichen Traum. Ein dunkler\l"
+	.string "schrecklichen Traum. Ein riesiger\l"
 	.string "Schatten ließ mich nicht los…\p"
-	.string "Dann kam ein Licht wie der Mond übers\n"
-	.string "Meer und nahm mir die Angst.\p"
-	.string "Das war CRESSELIA! Diese Feder hat es\n"
-	.string "verloren, und ich bewahre sie bis heute\l"
-	.string "auf.$"
+	.string "Dann kam ein König auf einem weißen\n"
+	.string "Ross übers Meer, und um ihn herum\l"
+	.string "blühten überall Blumen.\p"
+	.string "Das war CORONOSPA! Diese Blüte hat er\n"
+	.string "mir dagelassen. Sie ist bis heute nicht\l"
+	.string "verwelkt.$"
 
 CoraliaIsle_Coast_Text_Painter_DE:
 	.string "Ich male jeden Tag den Leuchtturm. Er\n"
@@ -7954,13 +7978,21 @@ CoraliaIsle_Home_Kitchen_Text_Clock_DE:
 CoraliaIsle_Home_Kitchen_Text_DadAsksAboutDream_DE:
 	.string "{TM_NAME}PAPA: Guten Morgen! Du hast heute Nacht\n"
 	.string "ganz schön unruhig geschlafen.\p"
-	.string "Ein dunkler Schatten im Traum? Und ein\n"
-	.string "Licht, das dich zurückgeholt hat?\p"
-	.string "Hm… Auf unserer Insel sagt man, dass\n"
-	.string "CRESSELIA über die Träume der Kinder\l"
-	.string "wacht.\p"
+	.string "Ein riesiger Schatten im Traum? Und ein\n"
+	.string "König mit Blumen, der dich zurückgeholt\l"
+	.string "hat?\p"
+	.string "Hm… Auf unserer Insel erzählt man sich\n"
+	.string "von CORONOSPA. Wo er vorbeikommt,\l"
+	.string "fängt alles an zu blühen.\p"
 	.string "Da hat wohl jemand gut auf dich\n"
 	.string "aufgepasst!$"
+
+CoraliaIsle_Home_Kitchen_Text_DadBattles_DE:
+	.string "{TM_NAME}PAPA: Zwei Kämpfe gleich am ersten Tag?\n"
+	.string "Ganz mein Kind!\p"
+	.string "Merk dir: Wer gut trainiert, kennt die\n"
+	.string "Stärken seiner POKéMON. Wer großartig\l"
+	.string "trainiert, kennt ihr Lieblingsessen.$"
 
 CoraliaIsle_Home_Kitchen_Text_DadRemindsCode_DE:
 	.string "{TM_NAME}PAPA: Hast du ihn vergessen? Pssst…\p"
@@ -7999,16 +8031,36 @@ CoraliaIsle_Home_Kitchen_Text_Kitchen_DE:
 	.string "Alles ist blitzblank. Es duftet nach\n"
 	.string "frischen Pfannkuchen.$"
 
+CoraliaIsle_Home_Kitchen_Text_LinneaIsWaiting_DE:
+	.string "{TM_NAME}MAMA: …Aha.\p"
+	.string "Dann aber los! LINNEA wartet schon\n"
+	.string "draußen auf dich. Ihr wollt doch\l"
+	.string "zusammen ins LABOR gehen!\p"
+	.string "Und komm uns danach besuchen. Wir\n"
+	.string "wollen dein POKéMON kennenlernen!$"
+
 CoraliaIsle_Home_Kitchen_Text_MomBigDay_DE:
 	.string "{TM_NAME}MAMA: Und das vor deinem großen Tag! PROF.\n"
-	.string "ZEDER wartet im neuen LABOR im Dorf\l"
-	.string "auf dich. Du bekommst dein erstes\l"
-	.string "POKéMON!\p"
-	.string "Und danach ziehen wir nach\n"
-	.string "WURZELHEIM, nicht weit weg von PAPAs\l"
-	.string "ARENA.\p"
+	.string "ZEDER ist heute Nacht angekommen und\l"
+	.string "hat sein neues LABOR im Dorf eröffnet.\p"
+	.string "Heute bekommst du dein erstes\n"
+	.string "POKéMON! Ich bin ganz aufgeregt!\p"
 	.string "Aber warte, ich habe da noch etwas für\n"
 	.string "dich!$"
+
+CoraliaIsle_Home_Kitchen_Text_MomMeetsPokemon_DE:
+	.string "{TM_NAME}MAMA: Das ist also dein POKéMON! Ach, ist das\n"
+	.string "süß! Es passt perfekt zu dir.\p"
+	.string "Kommt, ruht euch beide ein bisschen\n"
+	.string "aus!$"
+
+CoraliaIsle_Home_Kitchen_Text_MomRoomOpen_DE:
+	.string "{TM_NAME}MAMA: Du hast beide besiegt? In MOOSHAIN?\n"
+	.string "Ich bin so stolz auf dich!\p"
+	.string "Übrigens, unser Zimmer ist jetzt offen.\n"
+	.string "Da steht PAPAs Spielkonsole, aber\l"
+	.string "verrat ihm nicht, dass du das von mir\l"
+	.string "hast!$"
 
 CoraliaIsle_Home_Kitchen_Text_MomTakeCare_DE:
 	.string "{TM_NAME}MAMA: Pass gut auf dich auf, {PLAYER}. Und ruh\n"
@@ -8035,17 +8087,6 @@ CoraliaIsle_Home_Kitchen_Text_NothingAtAll_DE:
 
 CoraliaIsle_Home_Kitchen_Text_PutOnShoes_DE:
 	.string "{PLAYER} zieht die TURBOTRETER an!$"
-
-CoraliaIsle_Home_Kitchen_Text_SailorAtThePier_DE:
-	.string "{TM_NAME}MAMA: …Aha.\p"
-	.string "Geh zuerst ins LABOR, südlich vom\n"
-	.string "Brunnen. Und dann schau dich ruhig noch\l"
-	.string "auf unserer Insel um!\p"
-	.string "Der Matrose am Steg im Süden bringt\n"
-	.string "dich nach WURZELHEIM, wann immer du\l"
-	.string "willst.\p"
-	.string "Wir nehmen die schnelle Fähre und sind\n"
-	.string "bestimmt vor dir da!$"
 
 CoraliaIsle_Home_Kitchen_Text_Stove_DE:
 	.string "Die Pfanne ist noch warm.$"
@@ -8207,23 +8248,13 @@ CoraliaIsle_House3_Text_Other_DE:
 	.string "beigebracht! Ich treffe immer die\l"
 	.string "Lampe.$"
 
-CoraliaIsle_Lab_Text_AboutYou_DE:
-	.string "Ihr drei seid auf dieser Insel groß\n"
-	.string "geworden. LINNEA kennt hier jede Blume\l"
-	.string "und CORVIN jede Typentabelle\l"
-	.string "auswendig.\p"
-	.string "Und du, {PLAYER}… Dein PAPA hat mir von\n"
-	.string "deinem Traum erzählt. Ein Licht, das die\l"
-	.string "Dunkelheit vertreibt! Das ist ein gutes\l"
-	.string "Zeichen.$"
-
 CoraliaIsle_Lab_Text_Aide_DE:
 	.string "Der PROFESSOR hat die ganze Nacht\n"
 	.string "nicht geschlafen. Und warum? Vor\l"
 	.string "lauter Vorfreude!$"
 
 CoraliaIsle_Lab_Text_AideAlone_DE:
-	.string "PROF. ZEDER ist wieder in WURZELHEIM.\p"
+	.string "PROF. ZEDER ist verreist.\p"
 	.string "Ich passe hier auf das LABOR auf. Und\n"
 	.string "auf die Kekse.$"
 
@@ -8232,6 +8263,36 @@ CoraliaIsle_Lab_Text_Books_DE:
 	.string "Schatten”, “1000 Arten von Moos”…\p"
 	.string "Zwischen den Seiten steckt ein\n"
 	.string "Zedernzweig.$"
+
+CoraliaIsle_Lab_Text_CedarDream_DE:
+	.string "Ein Schatten? {PLAYER}, ist das wahr?\p"
+	.string "Und dann kam ein Licht, sagst du? Und\n"
+	.string "Blumen…?$"
+
+CoraliaIsle_Lab_Text_CedarFlowers_DE:
+	.string "Blumen, mitten in der Nacht. Das kann\n"
+	.string "kein Zufall sein.\p"
+	.string "Darüber müssen wir einmal in Ruhe\n"
+	.string "reden. Kein Wort zur Zeitung!$"
+
+CoraliaIsle_Lab_Text_CedarHeals_DE:
+	.string "Bravo, ihr beiden! Jetzt mache ich eure\n"
+	.string "POKéMON schnell wieder fit.$"
+
+CoraliaIsle_Lab_Text_CedarHealsAgain_DE:
+	.string "Was für ein Kampf! Schnell, ich\n"
+	.string "kümmere mich noch einmal um eure\l"
+	.string "POKéMON.$"
+
+CoraliaIsle_Lab_Text_CedarMachine_DE:
+	.string "Halt, halt… Fall mir jetzt bloß nicht\n"
+	.string "auseinander, altes Ding!$"
+
+CoraliaIsle_Lab_Text_CedarMeasured_DE:
+	.string "Da! Derselbe Ausschlag wie heute\n"
+	.string "Nacht! Um drei Uhr hat sie dunkle\l"
+	.string "Energie gemessen. Genau hier, über dem\l"
+	.string "Dorf!$"
 
 CoraliaIsle_Lab_Text_ChooseFire_DE:
 	.string "Das ist {STR_VAR_1}, das\n"
@@ -8257,10 +8318,9 @@ CoraliaIsle_Lab_Text_Computer_DE:
 	.string "Man sollte lieber nicht weiterlesen.$"
 
 CoraliaIsle_Lab_Text_CorvinChallenge_DE:
-	.string "Wachsen ist etwas für Blumen. Ich will\n"
-	.string "gewinnen.\p"
-	.string "{PLAYER}! Wir finden jetzt gleich\n"
-	.string "heraus, wer besser gewählt hat!$"
+	.string "Genug aufgewärmt. Jetzt bin ich dran.\p"
+	.string "{PLAYER}! Wir finden jetzt heraus, wer\n"
+	.string "von uns besser gewählt hat!$"
 
 CoraliaIsle_Lab_Text_CorvinChoose_DE:
 	.string "Pflanze schlägt Wasser, Wasser\n"
@@ -8276,8 +8336,11 @@ CoraliaIsle_Lab_Text_CorvinFine_DE:
 	.string "das, das deins besiegt.$"
 
 CoraliaIsle_Lab_Text_CorvinHurry_DE:
-	.string "Ja, ja, ein Traum. Können wir jetzt\n"
+	.string "Träume, Maschinen… Können wir jetzt\n"
 	.string "endlich zu den POKéMON kommen, PROF?$"
+
+CoraliaIsle_Lab_Text_CorvinLate_DE:
+	.string "Ihr seid zu spät. Drei Minuten.$"
 
 CoraliaIsle_Lab_Text_CorvinLeaves_DE:
 	.string "Ich gehe nach MOOSHAIN. Dort gibt es\n"
@@ -8328,13 +8391,31 @@ CoraliaIsle_Lab_Text_Globe_DE:
 CoraliaIsle_Lab_Text_GoAndExplore_DE:
 	.string "Die Wege zum Leuchtturm und nach\n"
 	.string "MOOSHAIN stehen euch jetzt offen.\p"
-	.string "Wenn ihr genug gesehen habt, nehmt das\n"
-	.string "Boot nach WURZELHEIM. Dort ist mein\l"
-	.string "großes LABOR.$"
+	.string "Und haltet die Augen auf. Wenn ihr\n"
+	.string "irgendwo einen seltsamen Schatten\l"
+	.string "seht, kommt sofort zu mir!$"
+
+CoraliaIsle_Lab_Text_LinneaChallenge_DE:
+	.string "Oh, ich kann nicht länger warten!\n"
+	.string "{PLAYER}, wollen wir es gleich\l"
+	.string "ausprobieren?\p"
+	.string "Ein echter Kampf, nur wir zwei! Aber sei\n"
+	.string "lieb zu {STR_VAR_1}, ja?$"
 
 CoraliaIsle_Lab_Text_LinneaChoose_DE:
 	.string "Ich mag sie alle drei! Wie soll man sich\n"
 	.string "da entscheiden?$"
+
+CoraliaIsle_Lab_Text_LinneaCute_DE:
+	.string "Oh, sind die alle süß!$"
+
+CoraliaIsle_Lab_Text_LinneaDefeat_DE:
+	.string "Oh! Ihr zwei wart schneller!$"
+
+CoraliaIsle_Lab_Text_LinneaLate_DE:
+	.string "Drei Minuten sind doch gar nichts,\n"
+	.string "CORVIN! Wir mussten uns erst noch\l"
+	.string "etwas wünschen!$"
 
 CoraliaIsle_Lab_Text_LinneaLeaves_DE:
 	.string "Er meint es nett. Glaube ich.\p"
@@ -8342,18 +8423,30 @@ CoraliaIsle_Lab_Text_LinneaLeaves_DE:
 	.string "man die ganze Küste. Komm vorbei!\p"
 	.string "Ach, und nimm die hier mit!$"
 
+CoraliaIsle_Lab_Text_LinneaLost_DE:
+	.string "Das war toll! Eure Herzen schlagen ja\n"
+	.string "jetzt schon im gleichen Takt!$"
+
 CoraliaIsle_Lab_Text_LinneaPatience_DE:
 	.string "CORVIN! Sei doch nicht so ungeduldig!$"
 
-CoraliaIsle_Lab_Text_LinneaThere_DE:
-	.string "Da bist du ja! Wir haben schon auf dich\n"
-	.string "gewartet!$"
+CoraliaIsle_Lab_Text_LinneaTells_DE:
+	.string "Heute Nacht? Da hatte {PLAYER} doch\n"
+	.string "einen Albtraum! Von einem riesigen\l"
+	.string "Schatten!$"
 
 CoraliaIsle_Lab_Text_LinneaTook_DE:
 	.string "Dann gehörst du zu mir! Hallo,\n"
 	.string "{STR_VAR_1}!\p"
 	.string "Oh, schaut mal! Es hat mir\n"
 	.string "zugezwinkert!$"
+
+CoraliaIsle_Lab_Text_LinneaVictory_DE:
+	.string "Wir haben gewonnen? Wirklich?$"
+
+CoraliaIsle_Lab_Text_LinneaWon_DE:
+	.string "Das war unser allererster Sieg! Aber ihr\n"
+	.string "wart ganz nah dran!$"
 
 CoraliaIsle_Lab_Text_LinneaWow_DE:
 	.string "Wahnsinn! War das spannend! Ich habe\n"
@@ -8376,7 +8469,26 @@ CoraliaIsle_Lab_Text_Pokedex_DE:
 	.string "Nun zu meiner Bitte. ETERNIA ist voller\n"
 	.string "POKéMON, die noch niemand beschrieben\l"
 	.string "hat.\p"
-	.string "Nehmt diesen POKéDEX mit, alle drei!$"
+	.string "Ihr bekommt alle drei einen POKéDEX\n"
+	.string "von mir. Helft mir, ihn zu füllen!$"
+
+CoraliaIsle_Lab_Text_PresentFire_DE:
+	.string "In der Mitte {STR_VAR_1}! Ein\n"
+	.string "FEUER-POKéMON.\p"
+	.string "Es hat mir schon ein Loch in den Kittel\n"
+	.string "gebrannt.$"
+
+CoraliaIsle_Lab_Text_PresentGrass_DE:
+	.string "Links {STR_VAR_1}! Ein\n"
+	.string "PFLANZEN-POKéMON.\p"
+	.string "Es hat die ganze Überfahrt in meinem\n"
+	.string "Hut geschlafen.$"
+
+CoraliaIsle_Lab_Text_PresentWater_DE:
+	.string "Und rechts {STR_VAR_1}! Ein\n"
+	.string "WASSER-POKéMON.\p"
+	.string "Es wäre am liebsten selbst hierher\n"
+	.string "geschwommen.$"
 
 CoraliaIsle_Lab_Text_Received_DE:
 	.string "{PLAYER} erhält {STR_VAR_1} von PROF.\n"
@@ -8390,12 +8502,11 @@ CoraliaIsle_Lab_Text_TakeYourTime_DE:
 	.string "nur einmal.$"
 
 CoraliaIsle_Lab_Text_ThreePokemon_DE:
-	.string "Ho, ho! So war ich in eurem Alter auch.\p"
-	.string "Auf dem Tisch warten drei POKéMON. Sie\n"
-	.string "stammen alle aus ETERNIA und freuen\l"
-	.string "sich schon auf euch.\p"
-	.string "{PLAYER}, du fängst an. Tritt an den\n"
-	.string "Tisch und lass dir Zeit!$"
+	.string "Ich habe euch drei POKéMON\n"
+	.string "mitgebracht. Sie stammen alle aus\l"
+	.string "ETERNIA und sind mindestens so\l"
+	.string "aufgeregt wie ihr.\p"
+	.string "Darf ich vorstellen?$"
 
 CoraliaIsle_Lab_Text_Tubes_DE:
 	.string "In den Glasröhren blubbert etwas. Auf\n"
@@ -8403,24 +8514,30 @@ CoraliaIsle_Lab_Text_Tubes_DE:
 	.string "trinken!”$"
 
 CoraliaIsle_Lab_Text_Welcome_DE:
-	.string "Ah, {PLAYER}! Jetzt sind wir vollzählig.\n"
-	.string "Willkommen in meinem LABOR!\p"
-	.string "Ich heiße ZEDER. In ganz ETERNIA nennt\n"
+	.string "Ho, ho! So war ich in eurem Alter auch.\n"
+	.string "Verzeiht einem alten Mann!\p"
+	.string "Also dann: Willkommen in meinem LABOR!\n"
+	.string "Ich heiße ZEDER. In ganz ETERNIA nennt\l"
 	.string "man mich den POKéMON-PROFESSOR.$"
 
 CoraliaIsle_Lab_Text_WhatABattle_DE:
-	.string "Was für ein erster Kampf! Keine Sorge,\n"
-	.string "eure POKéMON sind schon wieder fit.$"
+	.string "Zwei Kämpfe direkt hintereinander, und\n"
+	.string "das gleich am ersten Tag! Das habe ich\l"
+	.string "lange nicht mehr erlebt.$"
+
+CoraliaIsle_Lab_Text_YouFirst_DE:
+	.string "{PLAYER}, nach so einer Nacht darfst du\n"
+	.string "anfangen. Tritt an den Tisch und lass\l"
+	.string "dir Zeit!$"
 
 CoraliaIsle_Lab_Text_ZederRest_DE:
 	.string "Schon zurück, {PLAYER}? Gönn deinen\n"
 	.string "POKéMON eine kleine Pause.$"
 
 CoraliaIsle_Lab_Text_ZederSeeYou_DE:
-	.string "Alle fit! Sobald du in See stichst, fahre\n"
-	.string "ich auch nach WURZELHEIM.\p"
-	.string "Dort sehen wir uns in meinem großen\n"
-	.string "LABOR!$"
+	.string "Alle fit! Und {PLAYER}… falls du noch\n"
+	.string "einmal so etwas träumst, sag mir\l"
+	.string "Bescheid. Ich bin immer hier.$"
 
 CoraliaIsle_SouthBeach_Text_AllAboard_DE:
 	.string "Alle Mann an Bord! Leinen los!$"
@@ -8523,7 +8640,8 @@ CoraliaIsle_SouthBeach_Text_Rested_DE:
 
 CoraliaIsle_SouthBeach_Text_SignPier_DE:
 	.string "STEG\p"
-	.string "Boote nach WURZELHEIM$"
+	.string "Angeln erlaubt. Nicht rennen, die\n"
+	.string "Planken sind nass!$"
 
 CoraliaIsle_SouthBeach_Text_Stand_DE:
 	.string "Eis und kalte Getränke! Was darf es\n"
@@ -8590,24 +8708,40 @@ CoraliaIsle_Text_Girl_DE:
 	.string "Schwanz! Erwischt hat es ihn aber noch\l"
 	.string "nie.$"
 
-CoraliaIsle_Text_LinneaCorvin_DE:
-	.string "Für jeden von uns ist ein POKéMON\n"
-	.string "dabei: eins für dich, eins für mich… und\l"
-	.string "eins für CORVIN.\p"
-	.string "Der steht bestimmt schon seit\n"
-	.string "Sonnenaufgang vor der Tür!$"
+CoraliaIsle_Text_LinneaDream_DE:
+	.string "Aber du siehst müde aus… Ein Albtraum?\p"
+	.string "Erzähl mir unterwegs davon. Komm, wir\n"
+	.string "gehen zusammen!$"
 
 CoraliaIsle_Text_LinneaGreets_DE:
-	.string "{PLAYER}! Da bist du ja! Hast du wieder\n"
-	.string "verschlafen?\p"
-	.string "Heute ist der große Tag! PROF. ZEDER ist\n"
-	.string "mit dem Nachtboot gekommen und hat\l"
-	.string "das LABOR geöffnet!$"
+	.string "{PLAYER}! Da bist du ja! Ich stehe hier\n"
+	.string "schon seit neun Uhr!\p"
+	.string "PROF. ZEDER ist mit dem Nachtboot\n"
+	.string "gekommen und hat das LABOR geöffnet.\l"
+	.string "Heute bekommen wir unsere ersten\l"
+	.string "POKéMON!$"
 
-CoraliaIsle_Text_LinneaWay_DE:
-	.string "Das LABOR ist das weiße Haus mit der\n"
-	.string "Kuppel, südlich vom Brunnen.\p"
-	.string "Komm, der Letzte ist ein FLEGMON!$"
+CoraliaIsle_Text_LinneaHere_DE:
+	.string "Da sind wir! CORVIN ist bestimmt schon\n"
+	.string "drin. Der kann es ja nie erwarten.\p"
+	.string "Bist du bereit? Ich bin so aufgeregt!$"
+
+CoraliaIsle_Text_LinneaSecret_DE:
+	.string "Was ich mir gewünscht habe, verrate\n"
+	.string "ich nicht. Sonst geht es nicht in\l"
+	.string "Erfüllung!\p"
+	.string "Und jetzt schnell zum LABOR!$"
+
+CoraliaIsle_Text_LinneaShadow_DE:
+	.string "Ein riesiger Schatten? Und dann ein\n"
+	.string "König, um den herum alles geblüht hat?\p"
+	.string "Das klingt ja wie aus einem alten\n"
+	.string "Märchen!$"
+
+CoraliaIsle_Text_LinneaWish_DE:
+	.string "Weißt du was? Wir wünschen uns etwas\n"
+	.string "am Brunnen. Das hilft gegen böse\l"
+	.string "Träume!$"
 
 CoraliaIsle_Text_Mailbox_DE:
 	.string "Hier wohnt Familie {PLAYER}.$"

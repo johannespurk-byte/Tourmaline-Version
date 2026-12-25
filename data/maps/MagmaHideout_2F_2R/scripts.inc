@@ -22,38 +22,38 @@ MagmaHideout_2F_2R_EventScript_Grunt8::
 	end
 
 MagmaHideout_2F_2R_Text_Grunt15Intro:
-	tm_de 1425
+	tm_de 1448
 	.string "I don't have a bone to pick with you.\n"
 	.string "I'm just following orders!$"
 
 MagmaHideout_2F_2R_Text_Grunt15Defeat:
-	tm_de 1424
+	tm_de 1447
 	.string "I may have lost, but…$"
 
 MagmaHideout_2F_2R_Text_Grunt15PostBattle:
-	tm_de 1426
+	tm_de 1449
 	.string "We dug up something beyond belief!\n"
 	.string "And, we got the BLUE ORB!\p"
 	.string "All that's left is for our leader to…\n"
 	.string "Fufufu… Fwahahaha!$"
 
 MagmaHideout_2F_2R_Text_Grunt6Intro:
-	tm_de 1428
+	tm_de 1451
 	.string "I can't stand heat. Maybe I should've\n"
 	.string "joined TEAM AQUA instead…$"
 
 MagmaHideout_2F_2R_Text_Grunt6Defeat:
-	tm_de 1427
+	tm_de 1450
 	.string "Yeah, I really may not be right for\n"
 	.string "TEAM MAGMA…$"
 
 MagmaHideout_2F_2R_Text_Grunt6PostBattle:
-	tm_de 1429
+	tm_de 1452
 	.string "Don't you get lonely for the sea\n"
 	.string "being in a place like this?$"
 
 MagmaHideout_2F_2R_Text_Grunt7Intro:
-	tm_de 1431
+	tm_de 1454
 	.string "You can hear tremors here sometimes.\p"
 	.string "Could it be the volcano rattling?\n"
 	.string "Or is it GROU…\p"
@@ -61,30 +61,30 @@ MagmaHideout_2F_2R_Text_Grunt7Intro:
 	.string "No, no, never mind!$"
 
 MagmaHideout_2F_2R_Text_Grunt7Defeat:
-	tm_de 1430
+	tm_de 1453
 	.string "You're a fiery battler.\n"
 	.string "Just like a volcano!$"
 
 MagmaHideout_2F_2R_Text_Grunt7PostBattle:
-	tm_de 1432
+	tm_de 1455
 	.string "You just happened to win this time,\n"
 	.string "but that doesn't matter.\p"
 	.string "TEAM MAGMA's goal is about to be\n"
 	.string "reached!$"
 
 MagmaHideout_2F_2R_Text_Grunt8Intro:
-	tm_de 1434
+	tm_de 1457
 	.string "One of our guys was freaking out that\n"
 	.string "he lost his MAGMA EMBLEM…\p"
 	.string "Wait a minute!\n"
 	.string "Was it you who found it?$"
 
 MagmaHideout_2F_2R_Text_Grunt8Defeat:
-	tm_de 1433
+	tm_de 1456
 	.string "I'm having trouble believing this…$"
 
 MagmaHideout_2F_2R_Text_Grunt8PostBattle:
-	tm_de 1435
+	tm_de 1458
 	.string "I'm getting this feeling that our plan\n"
 	.string "is going to end in failure…$"
 

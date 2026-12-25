@@ -208,6 +208,8 @@ u8 *GetFlagPointer(u16 id)
 {
     if (id == 0)
         return NULL;
+    else if (id >= TOURMALINE_TRAINER_FLAGS_START && id < TOURMALINE_TRAINER_FLAGS_START + TRAINER_TOURMALINE_MAX)
+        return &gSaveBlock3Ptr->tourmalineTrainerFlags[(id - TOURMALINE_TRAINER_FLAGS_START) / 8];
     else if (id < SPECIAL_FLAGS_START)
         return &gSaveBlock1Ptr->flags[id / 8];
 #if TESTING

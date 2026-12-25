@@ -37,6 +37,7 @@
   ],
   "object_events": [
     {
+      "local_id": "LOCALID_CORALIA_GIRL",
       "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
       "x": 15,
       "y": 20,
