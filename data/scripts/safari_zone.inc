@@ -69,37 +69,37 @@ SafariZone_EventScript_PokeblockPresent::
 	end
 
 SafariZone_Text_WouldYouLikeToExit:
-	tm_de 4609
+	tm_de 4710
 	.string "Would you like to exit the SAFARI\n"
 	.string "ZONE right now?$"
 
 SafariZone_Text_TimesUp:
-	tm_de 4608
+	tm_de 4709
 	.string "Ding-dong! Time's up!\n"
 	.string "Your SAFARI Game is over.$"
 
 SafariZone_Text_OutOfBalls:
-	tm_de 4604
+	tm_de 4705
 	.string "You've run out of SAFARI BALLS.\n"
 	.string "Your SAFARI Game is over.$"
 
 SafariZone_Text_PlacePokeblockOnFeeder:
-	tm_de 4605
+	tm_de 4706
 	.string "Would you like to place a {POKEBLOCK}\n"
 	.string "on the {POKEBLOCK} FEEDER?$"
 
 SafariZone_Text_PokeblockStillHere:
-	tm_de 4606
+	tm_de 4707
 	.string "The {STR_VAR_1} you left\n"
 	.string "before is still here.$"
 
 SafariZone_Text_PokeblockWasPlaced:
-	tm_de 4607
+	tm_de 4708
 	.string "The {STR_VAR_1} was placed\n"
 	.string "on the {POKEBLOCK} FEEDER.$"
 
 Route121_SafariZoneEntrance_Text_WelcomeToSafariZone:
-	tm_de 3906
+	tm_de 4007
 	.string "Welcome to the SAFARI ZONE!\p"
 	.string "Here, you may witness many kinds of\n"
 	.string "POKéMON rarely seen in ETERNIA.\p"
@@ -112,16 +112,16 @@ Route121_SafariZoneEntrance_Text_WelcomeToSafariZone:
 	.string "Come in and enjoy the SAFARI ZONE!$"
 
 Route121_SafariZoneEntrance_Text_WelcomeFirstTime:
-	tm_de 3905
+	tm_de 4006
 	.string "Welcome to the SAFARI ZONE!\n"
 	.string "Is it your first time here?$"
 
 Route121_SafariZoneEntrance_Text_ComeInAndEnjoy:
-	tm_de 3895
+	tm_de 3996
 	.string "Come in and enjoy the SAFARI ZONE!$"
 
 Route121_SafariZoneEntrance_Text_FirstTimeInfo:
-	tm_de 3896
+	tm_de 3997
 	.string "When you enter the SAFARI ZONE, you\n"
 	.string "start with 30 SAFARI BALLS for\l"
 	.string "catching POKéMON.\p"
@@ -131,47 +131,47 @@ Route121_SafariZoneEntrance_Text_FirstTimeInfo:
 	.string "Come in and enjoy the SAFARI ZONE!$"
 
 Route121_SafariZoneEntrance_Text_WouldYouLikeToPlay:
-	tm_de 3907
+	tm_de 4008
 	.string "Welcome to the SAFARI ZONE!\p"
 	.string "All you can catch for just ¥500!\n"
 	.string "Would you like to play a SAFARI Game?$"
 
 Route121_SafariZoneEntrance_Text_PlayAnotherTime:
-	tm_de 3900
+	tm_de 4001
 	.string "Okay.\n"
 	.string "Please play another time!$"
 
 Route121_SafariZoneEntrance_Text_NotEnoughMoney:
-	tm_de 3898
+	tm_de 3999
 	.string "You don't have enough money.\n"
 	.string "Sorry.$"
 
 Route121_SafariZoneEntrance_Text_ThatWillBe500Please:
-	tm_de 3903
+	tm_de 4004
 	.string "That will be ¥500, please.$"
 
 Route121_SafariZoneEntrance_Text_HereAreYourSafariBalls:
-	tm_de 3897
+	tm_de 3998
 	.string "Here are your SAFARI BALLS.$"
 
 Route121_SafariZoneEntrance_Text_Received30SafariBalls:
-	tm_de 3902
+	tm_de 4003
 	.string "{PLAYER} received 30 SAFARI BALLS.$"
 
 Route121_SafariZoneEntrance_Text_PleaseEnjoyYourself:
-	tm_de 3901
+	tm_de 4002
 	.string "We'll let you know when your game\n"
 	.string "is over.\p"
 	.string "So, until then, enjoy yourself, please!\n"
 	.string "Off you go on your wild excursion!$"
 
 Route121_SafariZoneEntrance_Text_PCIsFull:
-	tm_de 3899
+	tm_de 4000
 	.string "Excuse me!\n"
 	.string "Your PC BOX is full.$"
 
 Route121_SafariZoneEntrance_Text_YouNeedPokeblockCase:
-	tm_de 3908
+	tm_de 4009
 	.string "Excuse me!\n"
 	.string "You seem to be without a {POKEBLOCK} CASE.\p"
 	.string "Your SAFARI Game will be much more\n"
@@ -181,17 +181,17 @@ Route121_SafariZoneEntrance_Text_YouNeedPokeblockCase:
 	.string "the LILYCOVE CONTEST HALL.$"
 
 SafariZone_South_Text_StillHaveTimeExit:
-	tm_de 4596
+	tm_de 4697
 	.string "You still have time left. Would you like\n"
 	.string "to exit the SAFARI ZONE now?$"
 
 SafariZone_South_Text_EnjoyTheRestOfYourAdventure:
-	tm_de 4592
+	tm_de 4693
 	.string "Please enjoy the rest of your wild\n"
 	.string "adventure!$"
 
 SafariZone_South_Text_ExitEarlyThankYouForPlaying:
-	tm_de 4593
+	tm_de 4694
 	.string "Okay.\p"
 	.string "I'll take back your remaining SAFARI\n"
 	.string "BALLS.\p"
@@ -199,69 +199,69 @@ SafariZone_South_Text_ExitEarlyThankYouForPlaying:
 	.string "We hope to see you again.$"
 
 SafariZone_South_Text_GoodLuck:
-	tm_de 4594
+	tm_de 4695
 	.string "Good luck!\p"
 	.string "If you need anything, don't hesitate\n"
 	.string "to tell me, please!$"
 
 SafariZone_South_Text_Boy:
-	tm_de 4591
+	tm_de 4692
 	.string "Did you know?\p"
 	.string "If you put a {POKEBLOCK} in that square box,\n"
 	.string "POKéMON gather around.$"
 
 SafariZone_South_Text_Man:
-	tm_de 4595
+	tm_de 4696
 	.string "I want to keep going deeper, but I\n"
 	.string "forgot to bring a BIKE.\p"
 	.string "Something tells me that rare POKéMON\n"
 	.string "live in the outlying areas.$"
 
 SafariZone_Southwest_Text_Woman:
-	tm_de 4603
+	tm_de 4704
 	.string "Sometimes, when I toss a {POKEBLOCK} at \n"
 	.string "POKéMON, it gets ignored.\p"
 	.string "Do POKéMON have likes and dislikes\n"
 	.string "about what they eat?$"
 
 SafariZone_Northwest_Text_Man:
-	tm_de 4585
+	tm_de 4686
 	.string "Gasp… Gasp…\n"
 	.string "I…made it out here…but…\p"
 	.string "I'm exhausted… I don't have the\n"
 	.string "energy to catch POKéMON…$"
 
 SafariZone_North_Text_Fisherman:
-	tm_de 4580
+	tm_de 4681
 	.string "I'm on a mission to find WATER POKéMON\n"
 	.string "you don't see in ETERNIA.\p"
 	.string "Do you have any idea where the lake is?$"
 
 SafariZone_North_Text_Man:
-	tm_de 4581
+	tm_de 4682
 	.string "I'm going to catch a lot of rare POKéMON\n"
 	.string "here and trade them with my friends!$"
 
 SafariZone_South_Text_Youngster:
-	tm_de 4597
+	tm_de 4698
 	.string "I put a {POKEBLOCK} on the {POKEBLOCK} FEEDER.\n"
 	.string "But it seems to have disappeared.\p"
 	.string "I guess POKéMON must have eaten it\n"
 	.string "without me noticing.$"
 
 Route121_SafariZoneEntrance_Text_TrainerTip:
-	tm_de 3904
+	tm_de 4005
 	.string "SAFARI ZONE TRAINER TIP!\p"
 	.string "Throw {POKEBLOCK}S at wild POKéMON to make\n"
 	.string "them less likely to flee.$"
 
 SafariZone_Southwest_Text_RestHouseSign:
-	tm_de 4602
+	tm_de 4703
 	.string "“Relieve your tired feet.”\n"
 	.string "REST HOUSE$"
 
 SafariZone_RestHouse_Text_Youngster:
-	tm_de 4588
+	tm_de 4689
 	.string "I don't have any {POKEBLOCK}S, but I caught\n"
 	.string "a good number of POKéMON.\p"
 	.string "You can improve your chances of making\n"
@@ -269,65 +269,65 @@ SafariZone_RestHouse_Text_Youngster:
 	.string "before throwing a SAFARI BALL.$"
 
 SafariZone_RestHouse_Text_PsychicM:
-	tm_de 4587
+	tm_de 4688
 	.string "If you use {POKEBLOCK}S, wild POKéMON won't\n"
 	.string "be so quick to run away.\p"
 	.string "It's not much use to give {POKEBLOCK}S to\n"
 	.string "POKéMON that don't flee easily.$"
 
 SafariZone_RestHouse_Text_FatMan:
-	tm_de 4586
+	tm_de 4687
 	.string "If you put a {POKEBLOCK} on the FEEDER,\n"
 	.string "POKéMON are attracted to it.\p"
 	.string "I think POKéMON with the same sort of\n"
 	.string "nature are drawn by a certain {POKEBLOCK}.$"
 
 SafariZone_South_Text_AreaOffLimits1:
-	tm_de 4589
+	tm_de 4690
 	.string "This area is still under construction.\n"
 	.string "It's off-limits, sorry!$"
 
 SafariZone_Southeast_Text_ExpansionIsFinished:
-	tm_de 4598
+	tm_de 4699
 	.string "The SAFARI ZONE's expansion project\n"
 	.string "is finished now.\p"
 	.string "We hope you will enjoy the new area.$"
 
 SafariZone_South_Text_AreaOffLimits2:
-	tm_de 4590
+	tm_de 4691
 	.string "This area is still under construction.\n"
 	.string "It's off-limits, sorry!$"
 
 SafariZone_Southeast_Text_LittleGirl:
-	tm_de 4600
+	tm_de 4701
 	.string "Wow! Whee! I haven't seen any of\n"
 	.string "these POKéMON before!$"
 
 SafariZone_Southeast_Text_FatMan:
-	tm_de 4599
+	tm_de 4700
 	.string "The POKéMON in this area are all\n"
 	.string "new to me.\p"
 	.string "And I'm allowed to catch these rare\n"
 	.string "POKéMON! Too cool!$"
 
 SafariZone_Southeast_Text_RichBoy:
-	tm_de 4601
+	tm_de 4702
 	.string "The POKéMON around here seem to be\n"
 	.string "from somewhere other than ETERNIA.$"
 
 SafariZone_Northeast_Text_Boy:
-	tm_de 4582
+	tm_de 4683
 	.string "I only have a couple SAFARI BALLS left.\p"
 	.string "I'm having a hard time trying to\n"
 	.string "decide what I should catch.$"
 
 SafariZone_Northeast_Text_Woman:
-	tm_de 4584
+	tm_de 4685
 	.string "I heard that you can see PIKACHU here.\n"
 	.string "Where might one be?$"
 
 SafariZone_Northeast_Text_Girl:
-	tm_de 4583
+	tm_de 4684
 	.string "Oh, boo!\n"
 	.string "I can't seem to catch anything!\p"
 	.string "I'll end up wasting the admission\n"

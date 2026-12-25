@@ -3029,6 +3029,10 @@ static const struct SpriteFrameImage sPicTable_EternityLeader[] = {
     overworld_ascending_frames(gObjectEventPic_EternityLeader, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_TmCampfire[] = {
+    overworld_ascending_frames(gObjectEventPic_TmCampfire, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_Marnie[] = {
     overworld_ascending_frames(gObjectEventPic_Marnie, 4, 4),
 };

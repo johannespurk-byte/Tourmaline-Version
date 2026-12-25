@@ -25,6 +25,7 @@ class Builder:
     def __init__(self, primary):
         self.ppals = [read_pal('%s/palettes/%02d.pal' % (primary, i)) for i in range(6)]
         self.meta, self.index, self.joints, self.alias = [], {}, [], {}
+        self.squeeze = False
 
     def joint(self, colors):
         """these colours (the result of getcolors) come into one palette"""
@@ -63,10 +64,56 @@ class Builder:
 
     def build(self, out, npals=7, verbose=True):
         """if the colours do not fit, the most similar ones become the same"""
-        for near in (0, 1, 2, 3, 5, 6, 9, 12):
+        for near in (0, 1, 2, 3):
             if self.try_build(out, npals, verbose, self.similar(near)):
                 return
+        self.squeeze = True
+        if self.try_build(out, npals, verbose, self.similar(2)):
+            return
         raise SystemExit('%s: too many colours' % out)
+
+    @staticmethod
+    def nearest(c, pal):
+        return min(pal, key=lambda k: (3 * (c[0] - k[0]) ** 2 + 4 * (c[1] - k[1]) ** 2 + 2 * (c[2] - k[2]) ** 2, k))
+
+    def fewer(self, rest, pals, npals):
+        """gives up palettes: the tiles of the cheapest one move to the others and take their nearest colours"""
+        count = {}
+        for a, b, _ in self.meta:
+            for t in a + b:
+                if t is not None and not isinstance(t, int):
+                    d = count.setdefault(frozenset(c for c in t if c is not None), {})
+                    for c in t:
+                        if c is not None:
+                            d[c] = d.get(c, 0) + 1
+        fixed = set(self.joints)
+
+        def cost(s, p):
+            e = 0
+            for c in s - p:
+                k = self.nearest(c, p)
+                e += (3 * (c[0] - k[0]) ** 2 + 4 * (c[1] - k[1]) ** 2 + 2 * (c[2] - k[2]) ** 2) * count.get(s, {}).get(c, 1)
+            return e if s not in fixed else e * 10000
+        place = {s: min(i for i, p in enumerate(pals) if s <= p) for s in rest}
+        while len(pals) > npals:
+            best = None
+            for v in range(len(pals)):
+                others = [set(p) for i, p in enumerate(pals) if i != v]
+                total, put = 0, {}
+                for s in sorted((s for s in rest if place[s] == v), key=lambda s: (s not in fixed, -len(s), sorted(s))):
+                    e, i = min((cost(s, p | s if len(p | s) <= 15 else p), i) for i, p in enumerate(others))
+                    if len(others[i] | s) <= 15:
+                        others[i] |= s
+                    total += e
+                    put[s] = i
+                if best is None or total < best[0]:
+                    best = (total, v, others, put)
+            total, v, pals, put = best
+            place = {s: put[s] if i == v else i - (i > v) for s, i in place.items()}
+            print('    a palette less: error %d' % total)
+        for _ in range(4):                               # every tile chooses again
+            place = {s: min((cost(s, p), i) for i, p in enumerate(pals))[1] for s in rest}
+        return pals, place
 
     def similar(self, near):
         """colour -> the colour that replaces it"""
@@ -145,12 +192,15 @@ class Builder:
             if len(best) <= npals:
                 break
         pals = best
+        place = {}
+        if len(pals) > npals and self.squeeze:
+            pals, place = self.fewer(rest, pals, npals)
         if len(pals) > npals:
             if verbose:
                 print('   ', len(pals), 'palettes', [len(p) for p in pals])
             return False
         for s in rest:
-            sets[s] = 6 + next(i for i, p in enumerate(pals) if s <= p)
+            sets[s] = 6 + (place[s] if place else next(i for i, p in enumerate(pals) if s <= p))
         lists = {i: p for i, p in enumerate(self.ppals)}
         self.sets, self.lists = sets, lists
         lists.update({6 + i: [(0, 0, 0)] + sorted(p) for i, p in enumerate(pals)})
@@ -163,6 +213,9 @@ class Builder:
                 return t
             p = sets[frozenset(c for c in t if c is not None)]
             lut = {c: i for i, c in reversed(list(enumerate(lists[p]))) if i}
+            for c in t:
+                if c is not None and c not in lut:
+                    lut[c] = lut[self.nearest(c, lists[p][1:])]
             q = tuple(0 if c is None else lut[c] for c in t)
             if q not in known:
                 n = len(tiles)

@@ -16,6 +16,7 @@
 #include "secret_base.h"
 #include "sound.h"
 #include "task.h"
+#include "tourmaline_island.h"
 #include "constants/field_tasks.h"
 #include "constants/items.h"
 #include "constants/songs.h"
@@ -171,6 +172,7 @@ static void RunTimeBasedEvents(s16 *data)
         if (gMain.vblankCounter1 & TIME_UPDATE_INTERVAL)
         {
             DoTimeBasedEvents();
+            Tourmaline_UpdateCampfire();
             tState++;
         }
         break;

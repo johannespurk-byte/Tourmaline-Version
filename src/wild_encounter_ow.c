@@ -20,6 +20,7 @@
 #include "sprite.h"
 #include "sound.h"
 #include "task.h"
+#include "tourmaline_island.h"
 #include "trainer_hill.h"
 #include "wild_encounter.h"
 #include "constants/battle_frontier.h"
@@ -53,6 +54,8 @@
 #define OWE_SPAWN_TIME_REPLACEMENT      240 // The number of frames before an existing spawn will be replaced with a new one (requires WE_OWE_SPAWN_REPLACEMENT).
 #define OWE_SPAWN_TIME_LURE             0
 #define OWE_SPAWN_TIME_MINIMUM          30  // The minimum value the spawn wait time can be reset to. Prevents spawn attempts every frame.
+#define OWE_SPAWN_TIME_NEXT             90  // Tourmaline: the number of frames after a spawn before the next one appears.
+#define OWE_CALM_AFTER_BATTLE           240 // Tourmaline: the number of frames without new spawns after a battle with one of them.
 #define OWE_SPAWN_TIME_PER_ACTIVE       30  // The number of frames that will be added to the countdown per currently active spawn.
 
 #define OWE_DEFAULT_CHASE_RANGE         5
@@ -176,6 +179,7 @@ static void Task_OWEApproachForBattle(u8 taskId);
 static bool32 CheckValidOWESpecies(enum Species speciesId);
 
 static EWRAM_DATA u8 sOWESpawnCountdown = 0;
+static EWRAM_DATA u8 sOWECalmFrames = 0; // Tourmaline: no new ones for a moment after a battle
 
 struct AgeSort
 {
@@ -233,12 +237,15 @@ void UpdateOverworldWildEncounter(void)
 {
     //Check if possible to spawn.
 
+    if (!Tourmaline_ShowsWildPokemon() && sOWESpawnCountdown == OWE_NO_ENCOUNTER_SET)
+        return;
+
     bool32 shouldSpawnWaterMons = ShouldSpawnWaterOWE();
     
     if (ArePlayerFieldControlsLocked() || FlagGet(DN_FLAG_SEARCHING) || !CheckCurrentWildMonHeaderForOWE(shouldSpawnWaterMons))
         return;
 
-    if (!WE_OW_ENCOUNTERS
+    if (!Tourmaline_ShowsWildPokemon()
      || FlagGet(WE_OWE_FLAG_DISABLED)
      || FlagGet(WE_FLAG_NO_ENCOUNTER)
      || FlagGet(DN_FLAG_SEARCHING)
@@ -256,6 +263,17 @@ void UpdateOverworldWildEncounter(void)
     else if (sOWESpawnCountdown == OWE_NO_ENCOUNTER_SET)
     {
         SetMinimumOWESpawnTimer();
+    }
+
+    if (sOWECalmFrames)
+    {
+        // Tourmaline: back from a battle the others run away, too, or they would start the next one right away
+#ifndef OWE_TEST_CLEAR
+        if (sOWECalmFrames == OWE_CALM_AFTER_BATTLE)
+            DespawnAllOverworldWildEncounters(OWE_GENERATED, 0);
+#endif
+        sOWECalmFrames--;
+        return;
     }
 
     if (sOWESpawnCountdown)
@@ -627,7 +645,7 @@ static bool32 StartWildBattleWithOWE_CheckDoubleBattle(struct ObjectEvent *owe, 
 
 void SetMinimumOWESpawnTimer(void)
 {
-    if (!WE_OW_ENCOUNTERS)
+    if (!Tourmaline_ShowsWildPokemon())
         return;
 
     sOWESpawnCountdown = OWE_SPAWN_TIME_MINIMUM;
@@ -1094,7 +1112,7 @@ void DespawnAllOverworldWildEncounters(enum TypeOWE oweType, u32 flags)
 
 u32 TryAndDespawnOldestGeneratedOWE_ToFreeObject(void)
 {
-    if (!WE_OW_ENCOUNTERS)
+    if (!Tourmaline_ShowsWildPokemon())
         return OBJECT_EVENTS_COUNT;
 
     return RemoveOldestGeneratedOWE();
@@ -1112,6 +1130,16 @@ void DespawnOWEOnBattleStart(void)
     ClearObjectEvent(owe);
     SetNewOWESpawnCountdown();
     gSpecialVar_LastTalked = LOCALID_NONE;
+
+#ifdef OWE_TEST_CLEAR
+    // Tourmaline: the others run away, too, or they would start the next battle right away
+    for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        if (gObjectEvents[i].active && IsOverworldWildEncounter(&gObjectEvents[i], OWE_GENERATED))
+            ClearObjectEvent(&gObjectEvents[i]);
+    }
+#endif
+    sOWECalmFrames = OWE_CALM_AFTER_BATTLE;
 }
 
 void TryDespawnOWEsCrossingMapConnection(void)
@@ -1154,7 +1182,7 @@ static void SetNewOWESpawnCountdown(void)
     else if (LURE_STEP_COUNT && numActive < OWE_SPAWNS_MAX)
         sOWESpawnCountdown = OWE_SPAWN_TIME_LURE;
     else
-        sOWESpawnCountdown = OWE_SPAWN_TIME_MINIMUM + (OWE_SPAWN_TIME_PER_ACTIVE * numActive);
+        sOWESpawnCountdown = OWE_SPAWN_TIME_NEXT + (OWE_SPAWN_TIME_PER_ACTIVE * numActive);
 }
 
 static void DoOWESpawnAnim(struct ObjectEvent *owe)

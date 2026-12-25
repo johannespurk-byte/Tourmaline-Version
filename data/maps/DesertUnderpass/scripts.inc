@@ -30,11 +30,11 @@ DesertUnderpass_EventScript_GiveRootFossil::
 
 @ Unused
 DesertUnderpass_Text_FoundRootFossil::
-	tm_de 413
+	tm_de 483
 	.string "{PLAYER} found the ROOT FOSSIL.$"
 
 @ Unused
 DesertUnderpass_Text_FoundClawFossil::
-	tm_de 412
+	tm_de 482
 	.string "{PLAYER} found the CLAW FOSSIL.$"
 

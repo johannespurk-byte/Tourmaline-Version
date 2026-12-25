@@ -363,12 +363,22 @@
     {
       "id": "HEAL_LOCATION_CORALIA_ISLE",
       "map": "MAP_CORALIA_ISLE",
-      "x": 24,
-      "y": 19,
+      "x": 11,
+      "y": 9,
       "respawn_map": "MAP_CORALIA_ISLE_HOME_KITCHEN",
       "respawn_npc": "LOCALID_CORALIA_MOM",
       "respawn_x": 3,
       "respawn_y": 5
+    },
+    {
+      "id": "HEAL_LOCATION_MOSSGROVE",
+      "map": "MAP_MOSSGROVE",
+      "x": 14,
+      "y": 27,
+      "respawn_map": "MAP_MOSSGROVE_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_MOSSGROVE_NURSE",
+      "respawn_x": 7,
+      "respawn_y": 4
     }
   ]
 }

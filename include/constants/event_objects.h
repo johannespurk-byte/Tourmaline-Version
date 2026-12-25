@@ -549,6 +549,7 @@ enum
     OBJ_EVENT_GFX_RAID_MEGA, // the raid places on the maps
     OBJ_EVENT_GFX_RAID_TERA, // the raid places on the maps
     OBJ_EVENT_GFX_RAID_DYNAMAX, // the raid places on the maps
+    OBJ_EVENT_GFX_TM_CAMPFIRE, // on the beach of CORALIA ISLE
 
     NUM_OBJ_EVENT_GFX,
 };
@@ -761,6 +762,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_SERENA                     0x11F9
 #define OBJ_EVENT_PAL_TAG_ELIO                       0x11FA
 #define OBJ_EVENT_PAL_TAG_SELENE                     0x11FB
+#define OBJ_EVENT_PAL_TAG_TM_CAMPFIRE                0x11FE
 #define OBJ_EVENT_PAL_TAG_VICTOR                     0x11FC
 #define OBJ_EVENT_PAL_TAG_GLORIA                     0x11FD
 #define OBJ_EVENT_PAL_TAG_PLAYER_CUSTOM            0x1210

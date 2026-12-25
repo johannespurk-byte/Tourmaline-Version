@@ -16,13 +16,13 @@ LilycoveCity_House1_EventScript_Kecleon::
 	end
 
 LilycoveCity_House1_Text_PokemonPartnersNotTools:
-	tm_de 989
+	tm_de 1059
 	.string "POKéMON are partners to people.\n"
 	.string "They aren't our tools.\p"
 	.string "Unfortunately, there are some people\n"
 	.string "who fail to understand that…$"
 
 LilycoveCity_House1_Text_Kecleon:
-	tm_de 988
+	tm_de 1058
 	.string "KECLEON: Ruroro?$"
 

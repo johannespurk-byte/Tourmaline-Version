@@ -24,7 +24,7 @@ MysteryGiftScript_BattleCardInfo:
 	end
 
 sText_MysteryGiftBattleCountCard:
-	tm_de 5772
+	tm_de 5873
 	.string "Thank you for using the MYSTERY\n"
 	.string "GIFT System.\p"
 	.string "Your BATTLE COUNT CARD keeps\n"
@@ -37,7 +37,7 @@ sText_MysteryGiftBattleCountCard:
 	.string "Please do give it a try!$"
 
 sText_MysteryGiftBattleCountCard_WonPrize:
-	tm_de 5773
+	tm_de 5874
 	.string "Thank you for using the MYSTERY\n"
 	.string "GIFT System.\p"
 	.string "Congratulations!\p"

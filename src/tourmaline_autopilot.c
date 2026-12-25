@@ -381,34 +381,6 @@ static const struct { void (*open)(void); bool8 field; u16 keys[26]; } sPages[] 
 #undef A
 #undef B
 
-static bool32 ApFindShore(s16 *px, s16 *py, u16 *dir)
-{
-    static const s8 d[4][2] = { {0, 1}, {0, -1}, {-1, 0}, {1, 0} };
-    static const u16 keys[4] = { DPAD_DOWN, DPAD_UP, DPAD_LEFT, DPAD_RIGHT };
-    s32 x, y, i;
-
-    for (y = gMapHeader.mapLayout->height - 3; y > 2; y--)
-    {
-        for (x = 3; x < gMapHeader.mapLayout->width - 3; x++)
-        {
-            s32 mx = x + MAP_OFFSET, my = y + MAP_OFFSET;
-            if (MapGridGetCollisionAt(mx, my) || MapGridGetElevationAt(mx, my) != 3 || MetatileBehavior_IsSurfableWaterOrUnderwater(MapGridGetMetatileBehaviorAt(mx, my)))
-                continue;
-            for (i = 0; i < 4; i++)
-            {
-                if (MetatileBehavior_IsSurfableWaterOrUnderwater(MapGridGetMetatileBehaviorAt(mx + d[i][0], my + d[i][1])) && !MapGridGetCollisionAt(mx + d[i][0], my + d[i][1]))
-                {
-                    *px = x;
-                    *py = y;
-                    *dir = keys[i];
-                    return TRUE;
-                }
-            }
-        }
-    }
-    return FALSE;
-}
-
 static void ApMenusFrame(void)
 {
     static EWRAM_DATA u32 sPage = 0;
@@ -547,13 +519,14 @@ static void ApMenusFrame(void)
             ApDumpScreen(901);
             if (!v[2])
                 ApExit(50);
-            if (!ApFindShore(&sX, &sY, &sDir))
-                ApExit(51);
+            sX = 20; // the south beach: sand on the edge of the water
+            sY = 15;
+            sDir = DPAD_DOWN;
             v[0] = sX;
             v[1] = sY;
             v[2] = sDir;
             ApLog("shore", 3, v);
-            SetWarpDestination(MAP_GROUP(MAP_CORALIA_ISLE), MAP_NUM(MAP_CORALIA_ISLE), WARP_ID_NONE, sX, sY);
+            SetWarpDestination(MAP_GROUP(MAP_CORALIA_ISLE_SOUTH_BEACH), MAP_NUM(MAP_CORALIA_ISLE_SOUTH_BEACH), WARP_ID_NONE, sX, sY);
             DoWarp();
             sStep = 5;
             sMark = sFrame;
@@ -1031,42 +1004,83 @@ static void ApPlacesFrame(void)
 #endif
 
 // main.c, every frame after the buttons are read
-#if TOURMALINE_AUTOPILOT == 24
-// the start of the game: nightmare, house, CORALIA ISLE, the boat, LITTLEROOT and back
+#if TOURMALINE_AUTOPILOT == 24 || TOURMALINE_AUTOPILOT == 26
+// 24: the start of the game: nightmare, house, CORALIA ISLE, the boat, LITTLEROOT and back, then all five trainers to MOSSGROVE
+// 26: the sights of the isle: camp fire, sand castles, lighthouse, waterfall, shops, a visible wild POKéMON, a save from the old isle
 #include "tourmaline_nightmare.h"
+#include "event_scripts.h"
+#include "event_object_movement.h"
+#include "fieldmap.h"
+#include "wild_encounter_ow.h"
+#include "constants/moves.h"
 #define WALK(x, y) {x, y, 0}
 #define KEY(k)     {-1, -1, k}   // press a key once
 #define SHOT       {-2, 0, 0}
 #define PUSH(k)    {-3, 0, k}    // hold a key until the map changes
 #define GIVE       {-4, 0, 0}
-#define GRASS      {-5, 0, 0}    // walk up and down until a battle begins
+#define GRASS      {-5, 0, 0}    // walk up and down until a battle has been won
+#define WARP(m, x, y) {-6, m, (x) << 8 | (y)}
+#define TIME(h)    {-7, h, 0}
+#define WAIT(n)    {-8, 0, n}
+#define OLDSAVE    {-9, 0, 0}
+#define HAS(i)     {-10, 0, i}
 static const s16 sWay[][3] =
 {
+#if TOURMALINE_AUTOPILOT == 26
+#ifdef TOURMALINE_SOAK // many battles with visible wild POKéMON on the water
+    GIVE, TIME(14), WARP(MAP_CORALIA_ISLE_TRAIL, 45, 21), WALK(45, 19), KEY(DPAD_UP), KEY(A_BUTTON), WALK(45, 15),
+    GRASS, GRASS, GRASS, GRASS, GRASS, GRASS, GRASS, GRASS, GRASS, GRASS, GRASS, GRASS,
+#endif
+    GIVE, TIME(14), WARP(MAP_CORALIA_ISLE_SOUTH_BEACH, 50, 11), SHOT, KEY(DPAD_RIGHT), WALK(52, 11), KEY(DPAD_UP), KEY(A_BUTTON),
+    WALK(50, 11), WALK(50, 10), TIME(21), WAIT(9000), SHOT, KEY(DPAD_LEFT), KEY(A_BUTTON), TIME(9), WAIT(9000), SHOT,
+    WARP(MAP_CORALIA_ISLE_SOUTH_BEACH, 36, 8), WALK(36, 7), KEY(DPAD_UP), KEY(A_BUTTON), SHOT, WARP(MAP_CORALIA_ISLE_SOUTH_BEACH, 24, 12), SHOT, WARP(MAP_CORALIA_ISLE_SOUTH_BEACH, 58, 9), SHOT,
+    WARP(MAP_CORALIA_ISLE_WEST_BEACH, 14, 18), SHOT, KEY(DPAD_LEFT), KEY(A_BUTTON), WARP(MAP_CORALIA_ISLE_WEST_BEACH, 8, 23), KEY(DPAD_LEFT), KEY(A_BUTTON), SHOT, WARP(MAP_CORALIA_ISLE_WEST_BEACH, 18, 6), SHOT,
+    WARP(MAP_CORALIA_ISLE_COAST, 7, 13), SHOT, WARP(MAP_CORALIA_ISLE_COAST, 38, 24), SHOT, WARP(MAP_CORALIA_ISLE_COAST, 21, 45), SHOT, WARP(MAP_CORALIA_ISLE_COAST, 40, 35), SHOT,
+    WARP(MAP_CORALIA_ISLE_COAST, 16, 22), WALK(16, 21), WARP(MAP_CORALIA_ISLE_COAST, 20, 46), WALK(19, 46), WARP(MAP_CORALIA_ISLE_COAST, 27, 31), WALK(27, 29), // the three trainers
+    WARP(MAP_CORALIA_ISLE_TRAIL, 45, 21), SHOT, WALK(45, 19), KEY(DPAD_UP), KEY(A_BUTTON), WALK(45, 11), SHOT, KEY(DPAD_UP), KEY(A_BUTTON), SHOT, WALK(45, 3), WALK(49, 3), KEY(DPAD_RIGHT), KEY(A_BUTTON), SHOT, HAS(ITEM_KINGDRANITE),
+    TIME(22), WARP(MAP_MOSSGROVE, 14, 28), SHOT, WARP(MAP_MOSSGROVE, 24, 18), SHOT, WARP(MAP_CORALIA_ISLE, 18, 14), SHOT, TIME(12),
+    WARP(MAP_MOSSGROVE_POKEMON_CENTER_1F, 7, 5), WALK(7, 4), KEY(DPAD_UP), KEY(A_BUTTON), SHOT, WALK(7, 6), WALK(2, 6), PUSH(DPAD_LEFT), SHOT,
+    WARP(MAP_MOSSGROVE_HERB_SHOP, 3, 5), SHOT, WALK(3, 4), KEY(DPAD_UP), KEY(A_BUTTON), SHOT, WARP(MAP_MOSSGROVE_MART, 4, 3), KEY(DPAD_LEFT), SHOT, WALK(3, 3), KEY(DPAD_LEFT), KEY(A_BUTTON),
+    WARP(MAP_MOSSGROVE_HOUSE1, 3, 6), SHOT, WARP(MAP_MOSSGROVE_HOUSE2, 3, 6), SHOT, WARP(MAP_MOSSGROVE_HOUSE3, 3, 6), SHOT, WARP(MAP_MOSSGROVE_HOUSE4, 3, 6), SHOT,
+    OLDSAVE, WAIT(200), SHOT,
+#else
     SHOT, WALK(4, 3), WALK(4, 6), WALK(5, 6), WALK(5, 9), PUSH(DPAD_DOWN),
     SHOT, WALK(2, 3), WALK(15, 3), WALK(15, 2), KEY(DPAD_UP), KEY(A_BUTTON), WALK(15, 3), WALK(12, 3), WALK(12, 2), KEY(DPAD_UP), KEY(A_BUTTON), WALK(12, 3), WALK(8, 3), WALK(8, 6), PUSH(DPAD_DOWN),
     SHOT, WALK(8, 11), PUSH(DPAD_DOWN),
-    SHOT, WALK(24, 20), WALK(27, 20), SHOT, WALK(27, 26), SHOT, WALK(27, 32), WALK(32, 32), WALK(32, 41), SHOT, WALK(28, 41), WALK(28, 38), WALK(26, 38), WALK(26, 40), WALK(32, 40), WALK(32, 50), SHOT, KEY(DPAD_DOWN), KEY(A_BUTTON), PUSH(0),
+    // no POKéMON yet: the ways north and east are closed
+    SHOT, WALK(11, 12), WALK(18, 12), WALK(18, 3), KEY(DPAD_UP), SHOT, WALK(18, 12), WALK(37, 12), KEY(DPAD_RIGHT), SHOT,
+    WALK(14, 12), WALK(14, 24), SHOT, WALK(18, 24), WALK(18, 33), PUSH(DPAD_DOWN),
+    SHOT, WALK(44, 11), SHOT, WALK(44, 19), WALK(45, 19), SHOT, KEY(DPAD_DOWN), KEY(A_BUTTON), PUSH(0),
     SHOT, WALK(5, 11), WALK(5, 9), PUSH(DPAD_UP), SHOT, PUSH(DPAD_DOWN), WALK(5, 10), WALK(14, 10), WALK(14, 9), PUSH(DPAD_UP), SHOT, PUSH(DPAD_DOWN), WALK(14, 11), WALK(14, 12),
     WALK(10, 12), KEY(DPAD_UP), KEY(A_BUTTON), PUSH(0),
-    SHOT, WALK(32, 32), WALK(27, 32), WALK(27, 20), WALK(24, 20), WALK(24, 19), PUSH(DPAD_UP),
+    SHOT, WALK(44, 0), PUSH(DPAD_UP), WALK(18, 24), WALK(14, 24), WALK(14, 12), WALK(11, 12), WALK(11, 9), PUSH(DPAD_UP),
     SHOT, WALK(8, 9), WALK(7, 9), WALK(7, 8), KEY(DPAD_UP), WALK(8, 8), WALK(8, 6), WALK(7, 6), KEY(DPAD_LEFT), KEY(A_BUTTON), WALK(8, 6), WALK(8, 2), PUSH(DPAD_UP),
     WALK(8, 3), WALK(15, 3), WALK(15, 2), PUSH(DPAD_UP),
     SHOT, WALK(6, 7), WALK(11, 7), WALK(11, 6), SHOT, KEY(DPAD_UP), KEY(A_BUTTON), WALK(11, 7), WALK(6, 7), WALK(6, 9), PUSH(DPAD_DOWN),
     WALK(15, 3), WALK(8, 3), WALK(8, 6), PUSH(DPAD_DOWN), WALK(8, 11), PUSH(DPAD_DOWN),
-    WALK(24, 23), WALK(38, 23), WALK(38, 19), PUSH(DPAD_UP), SHOT, WALK(4, 4), WALK(4, 3), KEY(DPAD_LEFT), KEY(A_BUTTON), WALK(4, 7), PUSH(DPAD_DOWN),
-    WALK(38, 22), WALK(39, 22), SHOT, WALK(39, 33), WALK(43, 33), SHOT, PUSH(DPAD_UP), SHOT, WALK(3, 8), PUSH(DPAD_DOWN),
-    WALK(39, 33), WALK(19, 33), WALK(19, 32), PUSH(DPAD_UP), SHOT, WALK(3, 7), PUSH(DPAD_DOWN),
-    WALK(19, 33), WALK(32, 33), GIVE, WALK(32, 41), WALK(37, 41), WALK(37, 39), GRASS,
+    WALK(11, 12), WALK(25, 12), WALK(25, 9), PUSH(DPAD_UP), SHOT, WALK(4, 4), WALK(4, 3), KEY(DPAD_LEFT), KEY(A_BUTTON), WALK(4, 7), PUSH(DPAD_DOWN),
+    WALK(25, 12), WALK(14, 12), WALK(14, 24), WALK(6, 24), WALK(6, 22), SHOT, PUSH(DPAD_UP), SHOT, WALK(3, 7), PUSH(DPAD_DOWN),
+    WALK(6, 24), WALK(28, 24), WALK(28, 23), PUSH(DPAD_UP), SHOT, WALK(3, 8), PUSH(DPAD_DOWN), WALK(28, 24), WALK(14, 24), WALK(14, 12), GIVE,
+    PUSH(DPAD_LEFT), SHOT, WALK(15, 12), WALK(15, 16), SHOT, WALK(15, 12), PUSH(DPAD_RIGHT),
+    WALK(18, 12), PUSH(DPAD_UP), WALK(18, 27), SHOT, WALK(18, 26), WALK(38, 26), SHOT, WALK(38, 25), WALK(56, 25), WALK(56, 24), WALK(59, 24), WALK(59, 18), SHOT, PUSH(DPAD_RIGHT),
+    SHOT, WALK(17, 18), SHOT, WALK(17, 28), WALK(14, 28), WALK(14, 27), PUSH(DPAD_UP), SHOT, WALK(7, 8), PUSH(DPAD_DOWN),
+    WALK(14, 28), WALK(24, 28), WALK(24, 27), SHOT, PUSH(DPAD_UP), SHOT, WALK(3, 7), PUSH(DPAD_DOWN),
+    WALK(24, 28), WALK(28, 28), WALK(28, 14), WALK(33, 14), WALK(33, 12), SHOT, PUSH(DPAD_UP), SHOT, WALK(3, 7), PUSH(DPAD_DOWN),
+    WALK(33, 14), WALK(28, 14), WALK(28, 18), WALK(20, 18), WALK(20, 13), KEY(DPAD_UP), KEY(A_BUTTON), SHOT,
+    WALK(20, 18), PUSH(DPAD_LEFT), WALK(62, 18), WALK(62, 22), GRASS,
+#endif
 };
 
 static void ApStartFrame(void)
 {
     static u32 sStep, sWait, sMap, sLocked;
+    static u32 sFightEnd;
     static s16 sOldX, sOldY;
     const s16 *step = sWay[sStep];
     s16 x = gSaveBlock1Ptr->pos.x, y = gSaveBlock1Ptr->pos.y;
     u32 map = gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8);
     u32 v[7] = {sStep, map, x, y, VarGet(VAR_CORALIA_STATE), gLocalTime.hours, gLocalTime.minutes};
+    static bool8 sFought;
 
     gMain.heldKeys = gMain.newKeys = 0;
     if (gMain.callback2 != CB2_Overworld || ArePlayerFieldControlsLocked())
@@ -1075,18 +1089,35 @@ static void ApStartFrame(void)
         sLocked++;
         if (sLocked % 90 == 89 && (gMain.callback2 != CB2_Overworld || sLocked < 6000))
             ApDumpScreen(10000 + sFrame);
-        if (sLocked % 90 == 0)
-            gMain.newKeys = A_BUTTON;
+        if (sLocked % (gMain.inBattle ? 20 : 90) == 0)
+            gMain.newKeys = sLocked > 1500 && !gMain.inBattle ? B_BUTTON : A_BUTTON; // B: out of the shops
+        if (gMain.inBattle && gBattleMons[1].hp > 1 && gMain.callback2 == BattleMainCB2)
+            gBattleMons[1].hp = 1;
+        if (gMain.inBattle && !sFought)
+        {
+            sFought = TRUE;
+            v[4] = TRAINER_BATTLE_PARAM.opponentA;
+            v[5] = gBattleTypeFlags;
+            v[6] = sFrame - sFightEnd; // how long the last battle has been over
+            ApLog("battle", 7, v);
+        }
+        if (gMain.inBattle)
+            sFightEnd = sFrame;
         if (step[0] == -1 && sWait >= 20)
             sStep++;
         sWait = 0;
-        if (step[0] == -5 && sLocked == 600)
-            ApExit(0);
         if (sLocked > 30000)
             ApExit(3);
         return;
     }
     sLocked = 0;
+    if (sFought && step[0] == -5)
+    {
+        sStep++;
+        sFought = FALSE;
+        return;
+    }
+    sFought = FALSE;
     if (sStep >= ARRAY_COUNT(sWay))
         ApExit(0);
     if (++sWait == 1)
@@ -1125,11 +1156,70 @@ static void ApStartFrame(void)
         }
         return;
     case -4:
-        ScriptGiveMon(SPECIES_MUDKIP, 5, ITEM_NONE);
+    {
+        u32 i, n = 30;
+        ZeroPlayerPartyMons();
+        ScriptGiveMon(SPECIES_SWAMPERT, 60, ITEM_NONE);
+        i = MOVE_SURF;
+        SetMonData(&gPlayerParty[0], MON_DATA_MOVE1, &i);
+        SetMonData(&gPlayerParty[0], MON_DATA_PP1, &n);
+        i = MOVE_WATERFALL;
+        SetMonData(&gPlayerParty[0], MON_DATA_MOVE2, &i);
+        SetMonData(&gPlayerParty[0], MON_DATA_PP2, &n);
+        for (i = 0; i < NUM_BADGES; i++)
+            FlagSet(gBadgeFlags[i]);
+        FlagSet(FLAG_SYS_POKEMON_GET);
+        VarSet(VAR_CORALIA_ROUTES, 2);
+        break;
+    }
+    case -6:
+        if (sWait == 1)
+        {
+            SetWarpDestination(step[1] >> 8, step[1] & 0xFF, WARP_ID_NONE, step[2] >> 8, step[2] & 0xFF);
+            DoWarp();
+            sStep++;
+            sWait = 0;
+        }
+        return;
+    case -7:
+        RtcInitLocalTimeOffset(step[1], 0);
+        break;
+    case -8:
+        if (sWait < step[2])
+            return;
+        break;
+    case -9: // as if the game had been saved on the isle before it grew
+        VarSet(VAR_CORALIA_ROUTES, 0);
+        gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(MAP_CORALIA_ISLE);
+        gSaveBlock1Ptr->location.mapNum = MAP_NUM(MAP_CORALIA_ISLE);
+        gSaveBlock1Ptr->pos.x = 52;
+        gSaveBlock1Ptr->pos.y = 50;
+        SetMainCallback2(CB2_ContinueSavedGame);
+        break;
+    case -10:
+        v[0] = step[2];
+        v[1] = CheckBagHasItem(step[2], 1);
+        ApLog("has", 2, v);
+        if (!v[1])
+            ApExit(5);
         break;
     case -5:
-        gMain.heldKeys = sWait / 40 % 2 ? DPAD_UP : DPAD_DOWN;
-        if (sWait > 9000)
+        gMain.heldKeys = (const u16[]){DPAD_UP, DPAD_LEFT, DPAD_DOWN, DPAD_RIGHT}[sWait / 80 % 4];
+        for (u32 i = 0; i < OBJECT_EVENTS_COUNT && sWait % 320 < 240; i++) // towards a visible wild POKéMON
+        {
+            if (gObjectEvents[i].active && IsOverworldWildEncounter(&gObjectEvents[i], OWE_ANY))
+            {
+                s32 dx = gObjectEvents[i].currentCoords.x - MAP_OFFSET - x, dy = gObjectEvents[i].currentCoords.y - MAP_OFFSET - y;
+                if (dx != 0 && (dy == 0 || sWait / 40 % 2))
+                    gMain.heldKeys = dx < 0 ? DPAD_LEFT : DPAD_RIGHT;
+                else
+                    gMain.heldKeys = dy < 0 ? DPAD_UP : DPAD_DOWN;
+                break;
+            }
+        }
+        if (sWait == 600)
+            ApDumpScreen(sStep);
+        if (sWait > 30000)
             ApExit(4);
         return;
     default:
@@ -1195,7 +1285,7 @@ void Autopilot_Frame(void)
             sTimer = 0;
         }
         break;
-#if TOURMALINE_AUTOPILOT == 24
+#if TOURMALINE_AUTOPILOT == 24 || TOURMALINE_AUTOPILOT == 26
     case AP_START:
         ApStartFrame();
         break;
@@ -1219,6 +1309,11 @@ void Autopilot_Frame(void)
         {
             v[0] = sFrame;
             ApLog("overworld", 1, v);
+#if TOURMALINE_AUTOPILOT == 26
+            sState = AP_START;
+            sTimer = 0;
+            break;
+#endif
 #if TOURMALINE_AUTOPILOT == 25
             sState = AP_MENUS;
             sTimer = 0;
@@ -1960,7 +2055,7 @@ void Autopilot_Frame(void)
         }
         break;
     }
-    if (sFrame > 60 * 60 * (TOURMALINE_AUTOPILOT == 11 ? 200 : TOURMALINE_AUTOPILOT >= 17 && TOURMALINE_AUTOPILOT <= 25 && TOURMALINE_AUTOPILOT != 24 ? 900 : 8))
+    if (sFrame > 60 * 60 * (TOURMALINE_AUTOPILOT == 11 ? 200 : TOURMALINE_AUTOPILOT >= 17 && TOURMALINE_AUTOPILOT <= 26 ? 900 : 8))
     {
         LogBattleState();
         ApExit(99);

@@ -664,22 +664,22 @@
 #define FLAG_HIDDEN_ITEM_ROUTE_123_RARE_CANDY                (FLAG_HIDDEN_ITEMS_START + 0x6E)
 #define FLAG_HIDDEN_ITEM_ROUTE_105_BIG_PEARL                 (FLAG_HIDDEN_ITEMS_START + 0x6F)
 
-#define FLAG_UNUSED_0x264  0x264 // Unused Flag
-#define FLAG_UNUSED_0x265  0x265 // Unused Flag
-#define FLAG_UNUSED_0x266  0x266 // Unused Flag
-#define FLAG_UNUSED_0x267  0x267 // Unused Flag
-#define FLAG_UNUSED_0x268  0x268 // Unused Flag
-#define FLAG_UNUSED_0x269  0x269 // Unused Flag
-#define FLAG_UNUSED_0x26A  0x26A // Unused Flag
-#define FLAG_UNUSED_0x26B  0x26B // Unused Flag
-#define FLAG_UNUSED_0x26C  0x26C // Unused Flag
-#define FLAG_UNUSED_0x26D  0x26D // Unused Flag
-#define FLAG_UNUSED_0x26E  0x26E // Unused Flag
-#define FLAG_UNUSED_0x26F  0x26F // Unused Flag
-#define FLAG_UNUSED_0x270  0x270 // Unused Flag
-#define FLAG_UNUSED_0x271  0x271 // Unused Flag
-#define FLAG_UNUSED_0x272  0x272 // Unused Flag
-#define FLAG_UNUSED_0x273  0x273 // Unused Flag
+#define FLAG_VISITED_MOSSGROVE                                  0x264 // Tourmaline: CORALIA ISLE
+#define FLAG_CORALIA_FIRE_OUT                                   0x265 // Tourmaline: CORALIA ISLE
+#define FLAG_ITEM_CORALIA_TRAIL_SUPER_POTION                    0x266 // Tourmaline: CORALIA ISLE
+#define FLAG_ITEM_CORALIA_TRAIL_NEST_BALL                       0x267 // Tourmaline: CORALIA ISLE
+#define FLAG_ITEM_CORALIA_TRAIL_MIRACLE_SEED                    0x268 // Tourmaline: CORALIA ISLE
+#define FLAG_ITEM_CORALIA_TRAIL_KINGDRANITE                     0x269 // Tourmaline: CORALIA ISLE
+#define FLAG_ITEM_CORALIA_COAST_NET_BALL                        0x26A // Tourmaline: CORALIA ISLE
+#define FLAG_ITEM_CORALIA_COAST_MYSTIC_WATER                    0x26B // Tourmaline: CORALIA ISLE
+#define FLAG_ITEM_CORALIA_BEACH_STARDUST                        0x26C // Tourmaline: CORALIA ISLE
+#define FLAG_RECEIVED_CORALIA_BOTTLE_POST                       0x26D // Tourmaline: CORALIA ISLE
+#define FLAG_RECEIVED_MOSSGROVE_REPEL                           0x26E // Tourmaline: CORALIA ISLE
+#define FLAG_RECEIVED_MOSSGROVE_LEFTOVERS                       0x26F // Tourmaline: CORALIA ISLE
+#define FLAG_RECEIVED_MOSSGROVE_HERB                            0x270 // Tourmaline: CORALIA ISLE
+#define FLAG_HIDDEN_ITEM_CORALIA_TRAIL_ETHER                    (FLAG_HIDDEN_ITEMS_START + 0x7D) // Tourmaline: CORALIA ISLE
+#define FLAG_HIDDEN_ITEM_CORALIA_BEACH_BIG_PEARL                (FLAG_HIDDEN_ITEMS_START + 0x7E) // Tourmaline: CORALIA ISLE
+#define FLAG_HIDDEN_ITEM_CORALIA_COAST_HEART_SCALE              (FLAG_HIDDEN_ITEMS_START + 0x7F) // Tourmaline: CORALIA ISLE
 #define FLAG_UNUSED_0x274  0x274 // Unused Flag
 #define FLAG_UNUSED_0x275  0x275 // Unused Flag
 #define FLAG_UNUSED_0x276  0x276 // Unused Flag
@@ -1626,8 +1626,8 @@
 #define FLAG_UNUSED_0x94C                           (DAILY_FLAGS_START + 0x2C) // Unused Flag
 #define FLAG_UNUSED_0x94D                           (DAILY_FLAGS_START + 0x2D) // Unused Flag
 #define FLAG_UNUSED_0x94E                           (DAILY_FLAGS_START + 0x2E) // Unused Flag
-#define FLAG_UNUSED_0x94F                           (DAILY_FLAGS_START + 0x2F) // Unused Flag
-#define FLAG_UNUSED_0x950                           (DAILY_FLAGS_START + 0x30) // Unused Flag
+#define FLAG_DAILY_CORALIA_BEACHCOMBER             (DAILY_FLAGS_START + 0x2F) // Tourmaline: CORALIA ISLE
+#define FLAG_DAILY_MOSSGROVE_BERRIES               (DAILY_FLAGS_START + 0x30) // Tourmaline: CORALIA ISLE
 #define FLAG_UNUSED_0x951                           (DAILY_FLAGS_START + 0x31) // Unused Flag
 #define FLAG_UNUSED_0x952                           (DAILY_FLAGS_START + 0x32) // Unused Flag
 #define FLAG_UNUSED_0x953                           (DAILY_FLAGS_START + 0x33) // Unused Flag

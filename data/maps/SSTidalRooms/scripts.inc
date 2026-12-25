@@ -63,130 +63,130 @@ SSTidalRooms_EventScript_Naomi::
 	end
 
 SSTidalRooms_Text_TakeRestOnBed:
-	tm_de 4572
+	tm_de 4673
 	.string "There's a bed…\n"
 	.string "Let's take a rest.$"
 
 SSTidalRooms_Text_ColtonIntro:
-	tm_de 4551
+	tm_de 4652
 	.string "I often sail to LILYCOVE CITY.\p"
 	.string "I enjoy attending CONTESTS,\n"
 	.string "you see.$"
 
 SSTidalRooms_Text_ColtonDefeat:
-	tm_de 4550
+	tm_de 4651
 	.string "That was an enjoyable match!$"
 
 SSTidalRooms_Text_ColtonPostBattle:
-	tm_de 4552
+	tm_de 4653
 	.string "I get so excited imagining what kinds\n"
 	.string "of POKéMON I'll get to see in the next\l"
 	.string "CONTEST. The anticipation of it thrills!$"
 
 SSTidalRooms_Text_MicahIntro:
-	tm_de 4566
+	tm_de 4667
 	.string "Are your friends strong?$"
 
 SSTidalRooms_Text_MicahDefeat:
-	tm_de 4565
+	tm_de 4666
 	.string "Your friends are, indeed, strong.$"
 
 SSTidalRooms_Text_MicahPostBattle:
-	tm_de 4567
+	tm_de 4668
 	.string "Friends need not be human.\n"
 	.string "For me, POKéMON are treasured friends!$"
 
 SSTidalRooms_Text_ThomasIntro:
-	tm_de 4574
+	tm_de 4675
 	.string "Child…\n"
 	.string "Did you knock on the door?$"
 
 SSTidalRooms_Text_ThomasDefeat:
-	tm_de 4573
+	tm_de 4674
 	.string "A loss is to be accepted without haste\n"
 	.string "or panic.$"
 
 SSTidalRooms_Text_ThomasPostBattle:
-	tm_de 4575
+	tm_de 4676
 	.string "To be never ruffled in any situation is\n"
 	.string "the GENTLEMAN's code of conduct.$"
 
 SSTidalRooms_Text_JedIntro:
-	tm_de 4558
+	tm_de 4659
 	.string "JED: I feel a little shy about this, but…\n"
 	.string "We'll show you our lovey-dovey power!$"
 
 SSTidalRooms_Text_JedDefeat:
-	tm_de 4557
+	tm_de 4658
 	.string "JED: Sigh…$"
 
 SSTidalRooms_Text_JedPostBattle:
-	tm_de 4560
+	tm_de 4661
 	.string "JED: It's the first time that our lovey-\n"
 	.string "dovey power couldn't prevail!\l"
 	.string "You must be an awesome TRAINER!$"
 
 SSTidalRooms_Text_JedNotEnoughMons:
-	tm_de 4559
+	tm_de 4660
 	.string "JED: You only have one POKéMON?\n"
 	.string "Isn't that just too lonesome?$"
 
 SSTidalRooms_Text_LeaIntro:
-	tm_de 4562
+	tm_de 4663
 	.string "LEA: I feel a little silly, but…\n"
 	.string "We'll show you our lovey-dovey power!$"
 
 SSTidalRooms_Text_LeaDefeat:
-	tm_de 4561
+	tm_de 4662
 	.string "LEA: Oh, boo!$"
 
 SSTidalRooms_Text_LeaPostBattle:
-	tm_de 4564
+	tm_de 4665
 	.string "LEA: I can't believe it!\n"
 	.string "Our lovey-dovey power failed…\l"
 	.string "You must be an awesome TRAINER!$"
 
 SSTidalRooms_Text_LeaNotEnoughMons:
-	tm_de 4563
+	tm_de 4664
 	.string "LEA: I wanted to battle…\n"
 	.string "But you don't even have two POKéMON…$"
 
 SSTidalRooms_Text_GarretIntro:
-	tm_de 4555
+	tm_de 4656
 	.string "Ah, you've come just in time.\p"
 	.string "I'm bored, you see.\n"
 	.string "You may entertain me.$"
 
 SSTidalRooms_Text_GarretDefeat:
-	tm_de 4554
+	tm_de 4655
 	.string "…That will do.$"
 
 SSTidalRooms_Text_GarretPostBattle:
-	tm_de 4556
+	tm_de 4657
 	.string "Perhaps I shall get Father to acquire\n"
 	.string "a yacht for me.\l"
 	.string "A yacht for me and POKéMON!$"
 
 SSTidalRooms_Text_NaomiIntro:
-	tm_de 4569
+	tm_de 4670
 	.string "Oh, you're such an adorable TRAINER.\n"
 	.string "Would you like to have tea?\l"
 	.string "Or would you rather battle?$"
 
 SSTidalRooms_Text_NaomiDefeat:
-	tm_de 4568
+	tm_de 4669
 	.string "I see.\n"
 	.string "You're the active sort.$"
 
 SSTidalRooms_Text_NaomiPostBattle:
-	tm_de 4570
+	tm_de 4671
 	.string "A world cruise on a luxury liner has its\n"
 	.string "charms, I must say…\p"
 	.string "But, I will admit there is an appealing\n"
 	.string "side to touring ETERNIA by ferry.$"
 
 SSTidalRooms_Text_NotSuspiciousTakeThis:
-	tm_de 4571
+	tm_de 4672
 	.string "Uh… Hi! I… I'm not acting suspicious!\n"
 	.string "Uh… You can have this! For free!\p"
 	.string "It… Honestly, I didn't SNATCH it from\n"
@@ -194,7 +194,7 @@ SSTidalRooms_Text_NotSuspiciousTakeThis:
 	.string "It's clean! You can use it!$"
 
 SSTidalRooms_Text_ExplainSnatch:
-	tm_de 4553
+	tm_de 4654
 	.string "SNATCH steals the beneficial effects\n"
 	.string "of certain moves before they can be\l"
 	.string "used by a foe or ally.$"

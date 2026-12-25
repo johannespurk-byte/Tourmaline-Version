@@ -29,7 +29,7 @@ CoraliaIsle_House2_EventScript_Mon::
 	end
 
 CoraliaIsle_House2_Text_Gift:
-	tm_de 389
+	tm_de 405
 	.string "I knit sweaters from my MAREEP's\n"
 	.string "wool. They're wonderfully warm, but\l"
 	.string "they crackle a bit!\p"
@@ -37,11 +37,11 @@ CoraliaIsle_House2_Text_Gift:
 	.string "them more than I do.$"
 
 CoraliaIsle_House2_Text_After:
-	tm_de 388
+	tm_de 404
 	.string "The picture in your hallway shows\n"
 	.string "my MAREEP. Your MOM painted it\l"
 	.string "herself!$"
 
 CoraliaIsle_House2_Text_Mon:
-	tm_de 390
+	tm_de 406
 	.string "MAREEP: Baaah!$"

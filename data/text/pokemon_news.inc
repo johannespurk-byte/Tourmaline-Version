@@ -1,6 +1,6 @@
 
 gPokeNewsTextSlateport_Upcoming::
-	tm_de 5524
+	tm_de 5625
 	.string "Greetings!\n"
 	.string "It's time for POKéMON NEWS.\p"
 	.string "SLATEPORT's most popular kind of guy,\n"
@@ -16,7 +16,7 @@ gPokeNewsTextSlateport_Upcoming::
 	.string "That's the news on POKéMON NEWS.$"
 
 gPokeNewsTextSlateport_Ongoing::
-	tm_de 5523
+	tm_de 5624
 	.string "Greetings!\n"
 	.string "It's time for POKéMON NEWS.\p"
 	.string "This is the news you've all been\n"
@@ -31,7 +31,7 @@ gPokeNewsTextSlateport_Ongoing::
 	.string "That's the news on POKéMON NEWS.$"
 
 gPokeNewsTextSlateport_Ending::
-	tm_de 5522
+	tm_de 5623
 	.string "Greetings!\n"
 	.string "It's time for POKéMON NEWS.\p"
 	.string "This is the news you've all been\n"
@@ -47,7 +47,7 @@ gPokeNewsTextSlateport_Ending::
 	.string "That's the news on POKéMON NEWS.$"
 
 gPokeNewsTextGameCorner_Upcoming::
-	tm_de 5518
+	tm_de 5619
 	.string "Greetings!\n"
 	.string "It's time for POKéMON NEWS.\p"
 	.string "It's approaching!\n"
@@ -59,7 +59,7 @@ gPokeNewsTextGameCorner_Upcoming::
 	.string "That's the news on POKéMON NEWS.$"
 
 gPokeNewsTextGameCorner_Ongoing::
-	tm_de 5517
+	tm_de 5618
 	.string "Greetings!\n"
 	.string "It's time for POKéMON NEWS.\p"
 	.string "It's here!\n"
@@ -73,7 +73,7 @@ gPokeNewsTextGameCorner_Ongoing::
 	.string "That's the news on POKéMON NEWS.$"
 
 gPokeNewsTextGameCorner_Ending::
-	tm_de 5516
+	tm_de 5617
 	.string "Greetings!\n"
 	.string "It's time for POKéMON NEWS.\p"
 	.string "It's here!\n"
@@ -87,7 +87,7 @@ gPokeNewsTextGameCorner_Ending::
 	.string "That's the news on POKéMON NEWS.$"
 
 gPokeNewsTextLilycove_Upcoming::
-	tm_de 5521
+	tm_de 5622
 	.string "Greetings!\n"
 	.string "It's time for POKéMON NEWS.\p"
 	.string "We've just received wonderful news\n"
@@ -99,7 +99,7 @@ gPokeNewsTextLilycove_Upcoming::
 	.string "That's the news on POKéMON NEWS.$"
 
 gPokeNewsTextLilycove_Ongoing::
-	tm_de 5520
+	tm_de 5621
 	.string "Greetings!\n"
 	.string "It's time for POKéMON NEWS.\p"
 	.string "This is the news you've all been\n"
@@ -113,7 +113,7 @@ gPokeNewsTextLilycove_Ongoing::
 	.string "That's the news on POKéMON NEWS.$"
 
 gPokeNewsTextLilycove_Ending::
-	tm_de 5519
+	tm_de 5620
 	.string "Greetings!\n"
 	.string "It's time for POKéMON NEWS.\p"
 	.string "This is the news you've all been\n"
@@ -127,7 +127,7 @@ gPokeNewsTextLilycove_Ending::
 	.string "That's the news on POKéMON NEWS.$"
 
 gPokeNewsTextBlendMaster_Upcoming::
-	tm_de 5515
+	tm_de 5616
 	.string "Greetings!\n"
 	.string "It's time for POKéMON NEWS.\p"
 	.string "We have big news for everyone\n"
@@ -144,7 +144,7 @@ gPokeNewsTextBlendMaster_Upcoming::
 	.string "That's the news on POKéMON NEWS.$"
 
 gPokeNewsTextBlendMaster_Ongoing::
-	tm_de 5514
+	tm_de 5615
 	.string "Greetings!\n"
 	.string "It's time for POKéMON NEWS.\p"
 	.string "We have big news for everyone\n"
@@ -160,7 +160,7 @@ gPokeNewsTextBlendMaster_Ongoing::
 	.string "That's the news on POKéMON NEWS.$"
 
 gPokeNewsTextBlendMaster_Ending::
-	tm_de 5513
+	tm_de 5614
 	.string "Greetings!\n"
 	.string "It's time for POKéMON NEWS.\p"
 	.string "It's incredible!\n"

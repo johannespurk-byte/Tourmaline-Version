@@ -1638,6 +1638,38 @@
       "y": 12,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_CORALIA_BEACH",
+      "name": "{TM_DE}CORALIA BEACH$STRAND CORALIA",
+      "x": 1,
+      "y": 12,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_CORALIA_TRAIL",
+      "name": "{TM_DE}INLAND PATH$INSELPFAD",
+      "x": 1,
+      "y": 12,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_CORALIA_COAST",
+      "name": "{TM_DE}LIGHTHOUSE WAY$LEUCHTTURMWEG",
+      "x": 1,
+      "y": 12,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_MOSSGROVE",
+      "name": "{TM_DE}MOSSGROVE$MOOSHAIN",
+      "x": 2,
+      "y": 12,
+      "width": 1,
+      "height": 1
     }
   ]
 }

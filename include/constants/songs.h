@@ -664,6 +664,8 @@
 #define MUS_TM_CORALIA              720
 #define MUS_TM_CORALIA_HOME         721
 #define MUS_TM_NIGHTMARE            722
+#define MUS_TM_CORALIA_BEACH        723
+#define MUS_TM_CORALIA_FOREST       724
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

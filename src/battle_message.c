@@ -107,7 +107,7 @@ static const u8 sText_WildFled_De[] = _("{PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME
 static const u8 sText_TwoWildFled_En[] = _("{PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME} fled!"); //not in gen 5+, replaced with match was forfeited text
 static const u8 sText_TwoWildFled_De[] = _("{PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} und {B_LINK_OPPONENT2_NAME} sind geflohen!");
 #define sText_TwoWildFled TM_TEXT(sText_TwoWildFled_En, sText_TwoWildFled_De)
-static const u8 sText_PlayerDefeatedLinkTrainerTrainer1[] = _("You defeated {B_TRAINER1_NAME_WITH_CLASS}!\p");
+static const u8 sText_PlayerDefeatedLinkTrainerTrainer1[] = _("{TM_DE}You defeated {B_TRAINER1_NAME_WITH_CLASS}!\p$Du hast {B_TRAINER1_NAME_WITH_CLASS} besiegt!\p");
 static const u8 sText_OpponentMon1Appeared_En[] = _("{B_OPPONENT_MON1_NAME} appeared!\p");
 static const u8 sText_OpponentMon1Appeared_De[] = _("{B_OPPONENT_MON1_NAME} erscheint!\p");
 #define sText_OpponentMon1Appeared TM_TEXT(sText_OpponentMon1Appeared_En, sText_OpponentMon1Appeared_De)
@@ -310,7 +310,7 @@ static const u8 sText_EnigmaBerry[] = _("ENIGMA BERRY"); //no decapitalize until
 static const u8 sText_BerrySuffix[] = _(" BERRY"); //no decapitalize until it is everywhere
 const u8 gText_EmptyString3[] = _("");
 
-static const u8 sText_TwoInGameTrainersDefeated[] = _("You defeated {B_TRAINER1_NAME_WITH_CLASS} and {B_TRAINER2_NAME_WITH_CLASS}!\p");
+static const u8 sText_TwoInGameTrainersDefeated[] = _("{TM_DE}You defeated {B_TRAINER1_NAME_WITH_CLASS} and {B_TRAINER2_NAME_WITH_CLASS}!\p$Du hast {B_TRAINER1_NAME_WITH_CLASS} und {B_TRAINER2_NAME_WITH_CLASS} besiegt!\p");
 
 // New battle strings.
 const u8 gText_drastically[] = _(" drastically");
@@ -1019,14 +1019,14 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_POWERCONSTRUCTTRANSFORM]              = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} transformed into its Complete Forme!"),
     [STRINGID_ABILITYSHIELDPROTECTS]                = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX}'s Ability is protected by the effects of its {B_LAST_ITEM}!"),
     [STRINGID_MONTOOSCAREDTOMOVE]                   = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} is too scared to move!"),
-    [STRINGID_GHOSTGETOUTGETOUT]                    = COMPOUND_STRING("GHOST: Get out…… Get out……"),
-    [STRINGID_SILPHSCOPEUNVEILED]                   = COMPOUND_STRING("SILPH SCOPE unveiled the GHOST's\nidentity!"),
-    [STRINGID_GHOSTWASMAROWAK]                      = COMPOUND_STRING("The GHOST was MAROWAK!\p"),
+    [STRINGID_GHOSTGETOUTGETOUT]                    = COMPOUND_STRING("{TM_DE}GHOST: Get out…… Get out……$GEIST: Verschwinde…… Verschwinde……"),
+    [STRINGID_SILPHSCOPEUNVEILED]                   = COMPOUND_STRING("{TM_DE}SILPH SCOPE unveiled the GHOST's\nidentity!$Das SILPH SCOPE enthüllt, wer der\nGEIST ist!"),
+    [STRINGID_GHOSTWASMAROWAK]                      = COMPOUND_STRING("{TM_DE}The GHOST was MAROWAK!\p$Der GEIST war KNOGGA!\p"),
     [STRINGID_TRAINER1MON1COMEBACK]                 = COMPOUND_STRING("{B_TRAINER1_NAME}: {B_OPPONENT_MON1_NAME}, come back!"),
-    [STRINGID_THREWROCK]                            = COMPOUND_STRING("{B_PLAYER_NAME} threw a ROCK\nat the {B_OPPONENT_MON1_NAME}!"),
-    [STRINGID_THREWBAIT]                            = COMPOUND_STRING("{B_PLAYER_NAME} threw some BAIT\nat the {B_OPPONENT_MON1_NAME}!"),
-    [STRINGID_PKMNANGRY]                            = COMPOUND_STRING("{B_OPPONENT_MON1_NAME} is angry!"),
-    [STRINGID_PKMNEATING]                           = COMPOUND_STRING("{B_OPPONENT_MON1_NAME} is eating!"),
+    [STRINGID_THREWROCK]                            = COMPOUND_STRING("{TM_DE}{B_PLAYER_NAME} threw a ROCK\nat the {B_OPPONENT_MON1_NAME}!${B_PLAYER_NAME} wirft einen STEIN\nauf {B_OPPONENT_MON1_NAME}!"),
+    [STRINGID_THREWBAIT]                            = COMPOUND_STRING("{TM_DE}{B_PLAYER_NAME} threw some BAIT\nat the {B_OPPONENT_MON1_NAME}!${B_PLAYER_NAME} wirft {B_OPPONENT_MON1_NAME}\neinen KÖDER zu!"),
+    [STRINGID_PKMNANGRY]                            = COMPOUND_STRING("{TM_DE}{B_OPPONENT_MON1_NAME} is angry!${B_OPPONENT_MON1_NAME} ist wütend!"),
+    [STRINGID_PKMNEATING]                           = COMPOUND_STRING("{TM_DE}{B_OPPONENT_MON1_NAME} is eating!${B_OPPONENT_MON1_NAME} frisst!"),
     [STRINGID_PKMNDISGUISEWASBUSTED]                = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s disguise was busted!"),
     [STRINGID_ZENMODETRIGGERED]                     = COMPOUND_STRING("{B_SCR_ABILITY} triggered!"),
     [STRINGID_ZENMODEENDED]                         = COMPOUND_STRING("{B_SCR_ABILITY} ended!"),
@@ -3312,7 +3312,8 @@ static const u8 *BattleStringGetOpponentClassByTrainerId(u16 trainerId)
     else
         toCpy = gTrainerClasses[GetTrainerClassFromId(trainerId)].name;
 
-    return toCpy;
+    // Tourmaline: callers copy it letter by letter, so give them the chosen language only
+    return Tourmaline_Localize(toCpy);
 }
 
 // Ensure the defined length for an item name can contain the full defined length of a berry name.
@@ -3323,7 +3324,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
 {
     u32 dstID = 0; // if they used dstID, why not use srcID as well?
     const u8 *toCpy = NULL;
-    u8 text[max(max(max(32, TRAINER_NAME_LENGTH + 1), POKEMON_NAME_LENGTH + 1), ITEM_NAME_LENGTH)];
+    u8 text[max(max(max(40, TRAINER_NAME_LENGTH + 1), POKEMON_NAME_LENGTH + 1), ITEM_NAME_LENGTH)];
     u8 *textStart = &text[0];
     u8 multiplayerId;
     u8 fontId = FONT_NORMAL;
@@ -3753,7 +3754,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                 break;
             case B_TXT_PARTNER_NAME_WITH_CLASS:
                 toCpy = textStart;
-                classString = gTrainerClasses[GetFrontierOpponentClass(gPartnerTrainerId)].name;
+                classString = Tourmaline_Localize(gTrainerClasses[GetFrontierOpponentClass(gPartnerTrainerId)].name);
                 while (classString[classLength] != EOS)
                 {
                     textStart[classLength] = classString[classLength];
@@ -3815,7 +3816,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                     {
                     case B_POSITION_PLAYER_RIGHT:
                         if (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER))
-                            classString = gTrainerClasses[GetFrontierOpponentClass(gPartnerTrainerId)].name;
+                            classString = Tourmaline_Localize(gTrainerClasses[GetFrontierOpponentClass(gPartnerTrainerId)].name);
                         break;
                     case B_POSITION_OPPONENT_LEFT:
                         classString = BattleStringGetOpponentClassByTrainerId(TRAINER_BATTLE_PARAM.opponentA);

@@ -536,6 +536,28 @@ const struct Tileset gTileset_TmIsland =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_TmCoast =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmCoast,
+    .palettes = gTilesetPalettes_TmCoast,
+    .metatiles = gMetatiles_TmCoast,
+    .metatileAttributes = gMetatileAttributes_TmCoast,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmGrove =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmGrove,
+    .palettes = gTilesetPalettes_TmGrove,
+    .metatiles = gMetatiles_TmGrove,
+    .metatileAttributes = gMetatileAttributes_TmGrove,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_BrendansMaysHouse =
 {
     .isCompressed = TRUE,

@@ -370,7 +370,7 @@ MossdeepCity_Gym_EventScript_RedFloorSwitch::
 	end
 
 MossdeepCity_Gym_Text_GymGuideAdvice:
-	tm_de 1970
+	tm_de 2040
 	.string "Yo, how's it going, CHAMPION-bound\n"
 	.string "{PLAYER}?\p"
 	.string "The GYM LEADERS here use\n"
@@ -385,42 +385,42 @@ MossdeepCity_Gym_Text_GymGuideAdvice:
 	.string "POKéMON. Go for it!$"
 
 MossdeepCity_Gym_Text_GymGuidePostVictory:
-	tm_de 1971
+	tm_de 2041
 	.string "Wow, you're astounding!\n"
 	.string "You're one great TRAINER!$"
 
 MossdeepCity_Gym_Text_PrestonIntro:
-	tm_de 1993
+	tm_de 2063
 	.string "Battles hinge on the strength of your\n"
 	.string "spirit! The weak-spirited will never win!$"
 
 MossdeepCity_Gym_Text_PrestonDefeat:
-	tm_de 1992
+	tm_de 2062
 	.string "I lost!\n"
 	.string "I must temper my spirit again!$"
 
 MossdeepCity_Gym_Text_PrestonPostBattle:
-	tm_de 1994
+	tm_de 2064
 	.string "The indecisive lose.\n"
 	.string "That's my warning to you.$"
 
 MossdeepCity_Gym_Text_VirgilIntro:
-	tm_de 2012
+	tm_de 2082
 	.string "Let me see your talent!$"
 
 MossdeepCity_Gym_Text_VirgilDefeat:
-	tm_de 2011
+	tm_de 2081
 	.string "You possess spectacular talent!$"
 
 MossdeepCity_Gym_Text_VirgilPostBattle:
-	tm_de 2013
+	tm_de 2083
 	.string "If there are prodigies in the world,\n"
 	.string "then our GYM LEADERS are them!\p"
 	.string "However, you may be even more talented\n"
 	.string "than them…$"
 
 MossdeepCity_Gym_Text_BlakeIntro:
-	tm_de 1963
+	tm_de 2033
 	.string "Fufufufu… Watch me levitate a POKé\n"
 	.string "BALL telekinetically!\p"
 	.string "Wrooooooooaaaar!\n"
@@ -428,12 +428,12 @@ MossdeepCity_Gym_Text_BlakeIntro:
 	.string "Sometimes, I'm out of sync…$"
 
 MossdeepCity_Gym_Text_BlakeDefeat:
-	tm_de 1962
+	tm_de 2032
 	.string "My POKéMON battling skills are out\n"
 	.string "of sync, too!$"
 
 MossdeepCity_Gym_Text_BlakePostBattle:
-	tm_de 1964
+	tm_de 2034
 	.string "A POKé BALL was too heavy to lift\n"
 	.string "psychically. But this dust bunny…\p"
 	.string "Whoooooooooooooooh!\n"
@@ -442,54 +442,54 @@ MossdeepCity_Gym_Text_BlakePostBattle:
 	.string "I didn't blow on it! Honestly!$"
 
 MossdeepCity_Gym_Text_HannahIntro:
-	tm_de 1975
+	tm_de 2045
 	.string "When you lose to me, don't be too hard\n"
 	.string "on yourself.\p"
 	.string "It's not that you're weak--I'm just\n"
 	.string "too strong!$"
 
 MossdeepCity_Gym_Text_HannahDefeat:
-	tm_de 1974
+	tm_de 2044
 	.string "You're just too strong!$"
 
 MossdeepCity_Gym_Text_HannahPostBattle:
-	tm_de 1976
+	tm_de 2046
 	.string "I'm not going to get down on myself for\n"
 	.string "losing. I just need to train harder.\p"
 	.string "Positive thinking--that's my strong\n"
 	.string "point!$"
 
 MossdeepCity_Gym_Text_SamanthaIntro:
-	tm_de 1998
+	tm_de 2068
 	.string "I see it…\n"
 	.string "I see your future…\p"
 	.string "If you can beat me, I will tell you\n"
 	.string "your future!$"
 
 MossdeepCity_Gym_Text_SamanthaDefeat:
-	tm_de 1997
+	tm_de 2067
 	.string "I surrender!$"
 
 MossdeepCity_Gym_Text_SamanthaPostBattle:
-	tm_de 1999
+	tm_de 2069
 	.string "You will wage a terrifically intense\n"
 	.string "battle with our GYM LEADERS…\p"
 	.string "The result…\n"
 	.string "You won't hear it from me!$"
 
 MossdeepCity_Gym_Text_MauraIntro:
-	tm_de 1984
+	tm_de 2054
 	.string "The roads you have traveled…\n"
 	.string "What you have experienced…\p"
 	.string "Come at me with everything you've\n"
 	.string "learned!$"
 
 MossdeepCity_Gym_Text_MauraDefeat:
-	tm_de 1983
+	tm_de 2053
 	.string "You've traveled a path of greatness!$"
 
 MossdeepCity_Gym_Text_MauraPostBattle:
-	tm_de 1985
+	tm_de 2055
 	.string "A bright future awaits those who have\n"
 	.string "worked diligently.\p"
 	.string "For those who lazed idly, there is\n"
@@ -497,99 +497,99 @@ MossdeepCity_Gym_Text_MauraPostBattle:
 	.string "What goes around comes around…$"
 
 MossdeepCity_Gym_Text_SylviaIntro:
-	tm_de 2001
+	tm_de 2071
 	.string "Even at the risk of life, I will win\n"
 	.string "this battle!$"
 
 MossdeepCity_Gym_Text_SylviaDefeat:
-	tm_de 2000
+	tm_de 2070
 	.string "What you do…\n"
 	.string "It horrifies me…$"
 
 MossdeepCity_Gym_Text_SylviaPostBattle:
-	tm_de 2002
+	tm_de 2072
 	.string "How dare you beat me…\p"
 	.string "It won't be my fault if something\n"
 	.string "horrible befalls you…$"
 
 MossdeepCity_Gym_Text_NateIntro:
-	tm_de 1987
+	tm_de 2057
 	.string "Hohoho.\p"
 	.string "You need me to show you how tenacious\n"
 	.string "the PSYCHIC type can be.$"
 
 MossdeepCity_Gym_Text_NateDefeat:
-	tm_de 1986
+	tm_de 2056
 	.string "Oh! My, my!\n"
 	.string "Your battle style is fantastic!$"
 
 MossdeepCity_Gym_Text_NatePostBattle:
-	tm_de 1988
+	tm_de 2058
 	.string "I… I don't let defeat rattle m-me,\n"
 	.string "however b-badly.$"
 
 MossdeepCity_Gym_Text_KathleenIntro:
-	tm_de 1978
+	tm_de 2048
 	.string "Let me show you a perfectly awful,\n"
 	.string "horrifying time!$"
 
 MossdeepCity_Gym_Text_KathleenDefeat:
-	tm_de 1977
+	tm_de 2047
 	.string "N-nooooo!$"
 
 MossdeepCity_Gym_Text_KathleenPostBattle:
-	tm_de 1979
+	tm_de 2049
 	.string "Your vitality is contagious!\n"
 	.string "Get away from me quickly!$"
 
 MossdeepCity_Gym_Text_CliffordIntro:
-	tm_de 1966
+	tm_de 2036
 	.string "I may be past my prime, but I suggest\n"
 	.string "you not patronize me.$"
 
 MossdeepCity_Gym_Text_CliffordDefeat:
-	tm_de 1965
+	tm_de 2035
 	.string "Ah, you overflow with the power\n"
 	.string "of youth!$"
 
 MossdeepCity_Gym_Text_CliffordPostBattle:
-	tm_de 1967
+	tm_de 2037
 	.string "It seems that I could not overcome\n"
 	.string "your youthful energy.$"
 
 MossdeepCity_Gym_Text_MaceyIntro:
-	tm_de 1981
+	tm_de 2051
 	.string "You're not getting through to the end!\n"
 	.string "Not if I can help it!$"
 
 MossdeepCity_Gym_Text_MaceyDefeat:
-	tm_de 1980
+	tm_de 2050
 	.string "How could you be so ludicrously\n"
 	.string "strong?$"
 
 MossdeepCity_Gym_Text_MaceyPostBattle:
-	tm_de 1982
+	tm_de 2052
 	.string "Humph! You may be strong, but you're\n"
 	.string "not suitable for the PSYCHIC type!\p"
 	.string "The way you battle is somehow brutal!$"
 
 MossdeepCity_Gym_Text_NicholasIntro:
-	tm_de 1990
+	tm_de 2060
 	.string "Wroooar! Have a taste of my super\n"
 	.string "POKéMON hard-battling power!$"
 
 MossdeepCity_Gym_Text_NicholasDefeat:
-	tm_de 1989
+	tm_de 2059
 	.string "Oh!\n"
 	.string "Done in!$"
 
 MossdeepCity_Gym_Text_NicholasPostBattle:
-	tm_de 1991
+	tm_de 2061
 	.string "All right! I think I'll develop a special\n"
 	.string "invincible POKéMON power next.$"
 
 MossdeepCity_Gym_Text_TateAndLizaIntro:
-	tm_de 2004
+	tm_de 2074
 	.string "TATE: Hehehe… Were you surprised?\p"
 	.string "LIZA: Fufufu… Were you surprised?\p"
 	.string "TATE: That there are two GYM LEADERS?\n"
@@ -604,19 +604,19 @@ MossdeepCity_Gym_Text_TateAndLizaIntro:
 	.string "LIZA: Can you beat it?$"
 
 MossdeepCity_Gym_Text_TateAndLizaDefeat:
-	tm_de 2003
+	tm_de 2073
 	.string "TATE: What?! Our combination…\n"
 	.string "LIZA: Was shattered!\p"
 	.string "TATE: It can't be helped. You've won…\n"
 	.string "LIZA: So, in recognition, take this.$"
 
 MossdeepCity_Gym_Text_ReceivedMindBadge:
-	tm_de 1995
+	tm_de 2065
 	.string "{PLAYER} received the MIND BADGE\n"
 	.string "from TATE and LIZA.$"
 
 MossdeepCity_Gym_Text_ExplainMindBadgeTakeThis:
-	tm_de 1969
+	tm_de 2039
 	.string "TATE: The MIND BADGE enhances the\n"
 	.string "SP. ATK and SP. DEF of POKéMON.\p"
 	.string "LIZA: It also lets you use the HM move\n"
@@ -624,7 +624,7 @@ MossdeepCity_Gym_Text_ExplainMindBadgeTakeThis:
 	.string "TATE: You should also take this, too.$"
 
 MossdeepCity_Gym_Text_ExplainCalmMind:
-	tm_de 1968
+	tm_de 2038
 	.string "TATE: That TM04 contains…\n"
 	.string "LIZA: CALM MIND!\p"
 	.string "TATE: It raises SP. ATK and…\n"
@@ -634,12 +634,12 @@ MossdeepCity_Gym_Text_ExplainCalmMind:
 	.string "… … … … … …$"
 
 MossdeepCity_Gym_Text_RegisteredTateAndLiza:
-	tm_de 1996
+	tm_de 2066
 	.string "Registered GYM LEADERS TATE & LIZA\n"
 	.string "in the POKéNAV.$"
 
 MossdeepCity_Gym_Text_TateAndLizaPostBattle:
-	tm_de 2006
+	tm_de 2076
 	.string "TATE: Looks like the bond between you\n"
 	.string "and your POKéMON is far stronger than\l"
 	.string "the bond that we share as twins.\p"
@@ -647,7 +647,7 @@ MossdeepCity_Gym_Text_TateAndLizaPostBattle:
 	.string "We've battled you, so we know.$"
 
 MossdeepCity_Gym_Text_TateAndLizaNeedTwoMons:
-	tm_de 2005
+	tm_de 2075
 	.string "TATE: Hehehe… Were you surprised?\p"
 	.string "LIZA: That there are two GYM LEADERS?\p"
 	.string "TATE: Oops, you have only one…\n"
@@ -657,17 +657,17 @@ MossdeepCity_Gym_Text_TateAndLizaNeedTwoMons:
 	.string "bring some more POKéMON.$"
 
 MossdeepCity_Gym_Text_GymStatue:
-	tm_de 1972
+	tm_de 2042
 	.string "MOSSDEEP CITY POKéMON GYM$"
 
 MossdeepCity_Gym_Text_GymStatueCertified:
-	tm_de 1973
+	tm_de 2043
 	.string "MOSSDEEP CITY POKéMON GYM\p"
 	.string "LIZA AND TATE'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 
 MossdeepCity_Gym_Text_TateAndLizaPreRematch:
-	tm_de 2008
+	tm_de 2078
 	.string "TATE: POKéMON…\n"
 	.string "LIZA: POKéMON…\p"
 	.string "TATE: By changing the party's mix…\n"
@@ -680,19 +680,19 @@ MossdeepCity_Gym_Text_TateAndLizaPreRematch:
 	.string "LIZA: We'll show you again and again!$"
 
 MossdeepCity_Gym_Text_TateAndLizaRematchDefeat:
-	tm_de 2009
+	tm_de 2079
 	.string "TATE: You and your POKéMON…\n"
 	.string "LIZA: It's as if you were siblings!$"
 
 MossdeepCity_Gym_Text_TateAndLizaPostRematch:
-	tm_de 2007
+	tm_de 2077
 	.string "TATE: You can knock us down,\n"
 	.string "but we'll never stay down!\p"
 	.string "LIZA: Because the two of us,\n"
 	.string "we always support each other!$"
 
 MossdeepCity_Gym_Text_TateAndLizaRematchNeedTwoMons:
-	tm_de 2010
+	tm_de 2080
 	.string "TATE: You're back again…\n"
 	.string "LIZA: You're back again…\p"
 	.string "TATE: To give us a rematch.\n"

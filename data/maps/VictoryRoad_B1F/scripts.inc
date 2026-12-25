@@ -27,77 +27,77 @@ VictoryRoad_B1F_EventScript_Halle::
 	end
 
 VictoryRoad_B1F_Text_SamuelIntro:
-	tm_de 5465
+	tm_de 5566
 	.string "The thought that I'm getting closer to\n"
 	.string "the POKéMON LEAGUE…\p"
 	.string "I'm getting stage fright…$"
 
 VictoryRoad_B1F_Text_SamuelDefeat:
-	tm_de 5464
+	tm_de 5565
 	.string "I couldn't do a thing…$"
 
 VictoryRoad_B1F_Text_SamuelPostBattle:
-	tm_de 5466
+	tm_de 5567
 	.string "The POKéMON LEAGUE became distant\n"
 	.string "again… What a letdown…$"
 
 VictoryRoad_B1F_Text_ShannonIntro:
-	tm_de 5468
+	tm_de 5569
 	.string "To win your way through the POKéMON\n"
 	.string "LEAGUE, you need the trust of your\l"
 	.string "POKéMON.$"
 
 VictoryRoad_B1F_Text_ShannonDefeat:
-	tm_de 5467
+	tm_de 5568
 	.string "Your relationship is based on\n"
 	.string "solid trust.$"
 
 VictoryRoad_B1F_Text_ShannonPostBattle:
-	tm_de 5469
+	tm_de 5570
 	.string "By being together all the time, trust\n"
 	.string "grows between POKéMON and TRAINERS.$"
 
 VictoryRoad_B1F_Text_MichelleIntro:
-	tm_de 5459
+	tm_de 5560
 	.string "This isn't the goal. It's only a place\n"
 	.string "on the way to the POKéMON LEAGUE.$"
 
 VictoryRoad_B1F_Text_MichelleDefeat:
-	tm_de 5458
+	tm_de 5559
 	.string "That's the way!$"
 
 VictoryRoad_B1F_Text_MichellePostBattle:
-	tm_de 5460
+	tm_de 5561
 	.string "You'll do fine, for sure!\n"
 	.string "Your POKéMON are all eager to go!$"
 
 VictoryRoad_B1F_Text_MitchellIntro:
-	tm_de 5462
+	tm_de 5563
 	.string "My POKéMON are cosmically\n"
 	.string "awe inspiring!$"
 
 VictoryRoad_B1F_Text_MitchellDefeat:
-	tm_de 5461
+	tm_de 5562
 	.string "I've never met anyone like you before.$"
 
 VictoryRoad_B1F_Text_MitchellPostBattle:
-	tm_de 5463
+	tm_de 5564
 	.string "Even outside of battle, I sense\n"
 	.string "incredible power emanating from you\l"
 	.string "and your POKéMON.$"
 
 VictoryRoad_B1F_Text_HalleIntro:
-	tm_de 5456
+	tm_de 5557
 	.string "Okay, no need to get your back up!\n"
 	.string "Relax, let's take it easy!$"
 
 VictoryRoad_B1F_Text_HalleDefeat:
-	tm_de 5455
+	tm_de 5556
 	.string "Whoa!\n"
 	.string "Wonderful!$"
 
 VictoryRoad_B1F_Text_HallePostBattle:
-	tm_de 5457
+	tm_de 5558
 	.string "Sure, this is VICTORY ROAD.\p"
 	.string "But it's not all that different from\n"
 	.string "the path you've taken so far.\p"

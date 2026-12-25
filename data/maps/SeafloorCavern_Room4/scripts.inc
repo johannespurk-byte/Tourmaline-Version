@@ -12,30 +12,30 @@ SeafloorCavern_Room4_EventScript_Grunt4::
 	end
 
 SeafloorCavern_Room4_Text_Grunt3Intro:
-	tm_de 4625
+	tm_de 4726
 	.string "Who are you?\n"
 	.string "Where did you come in from?$"
 
 SeafloorCavern_Room4_Text_Grunt3Defeat:
-	tm_de 4624
+	tm_de 4725
 	.string "Lost it…$"
 
 SeafloorCavern_Room4_Text_Grunt3PostBattle:
-	tm_de 4626
+	tm_de 4727
 	.string "I can't find the way out!\p"
 	.string "I'm not afraid. Don't get me wrong!$"
 
 SeafloorCavern_Room4_Text_Grunt4Intro:
-	tm_de 4628
+	tm_de 4729
 	.string "Who are you?\n"
 	.string "Where do you think you're going?$"
 
 SeafloorCavern_Room4_Text_Grunt4Defeat:
-	tm_de 4627
+	tm_de 4728
 	.string "I failed to win!$"
 
 SeafloorCavern_Room4_Text_Grunt4PostBattle:
-	tm_de 4629
+	tm_de 4730
 	.string "My partner forgot the map in that\n"
 	.string "submarine!\p"
 	.string "How's that for being useless?$"

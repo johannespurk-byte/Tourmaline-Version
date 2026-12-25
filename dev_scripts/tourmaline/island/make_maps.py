@@ -1,71 +1,10 @@
 #!/usr/bin/env python3
-"""Tourmaline: people, signs, warps and scripts of the starting island (map.json, scripts.inc and the
-   German texts in dialogue_de/24_coralia.txt). Run from the repository root after make_island.py,
-   then make_german_dialogue.py."""
-import json
-import os
-import re
+"""Tourmaline: people, signs, warps and scripts of CORALIA ISLE (map.json, scripts.inc and the German texts in
+   dialogue_de/24_coralia.txt). Here: the houses of the village; everything outdoors and MOSSGROVE: routes.py;
+   the landscape: make_world.py (runs with it). Run from the repository root after make_island.py, then
+   make_german_dialogue.py."""
 import struct
-import textwrap
-
-M = 'data/maps/'
-ROOM, HALL, KITCHEN, PARENTS = 'CoraliaIsle_Home_Room', 'CoraliaIsle_Home_Hall', 'CoraliaIsle_Home_Kitchen', 'CoraliaIsle_Home_ParentsRoom'
-ISLE, H1, H2, H3 = 'CoraliaIsle', 'CoraliaIsle_House1', 'CoraliaIsle_House2', 'CoraliaIsle_House3'
-IDS = {ISLE: 'MAP_CORALIA_ISLE', ROOM: 'MAP_CORALIA_ISLE_HOME_ROOM', HALL: 'MAP_CORALIA_ISLE_HOME_HALL', KITCHEN: 'MAP_CORALIA_ISLE_HOME_KITCHEN',
-       PARENTS: 'MAP_CORALIA_ISLE_HOME_PARENTS_ROOM', H1: 'MAP_CORALIA_ISLE_HOUSE1', H2: 'MAP_CORALIA_ISLE_HOUSE2', H3: 'MAP_CORALIA_ISLE_HOUSE3'}
-MUSIC = 'MUS_TM_CORALIA'
-HOME_MUSIC = 'MUS_TM_CORALIA_HOME'
-
-
-def obj(gfx, x, y, move, script, flag='0', local=None, rx=0, ry=0, item='0', z=3):
-    o = {'local_id': local} if local else {}
-    o.update(graphics_id=gfx if '(' in gfx else 'OBJ_EVENT_GFX_' + gfx, x=x, y=y, elevation=z, movement_type='MOVEMENT_TYPE_' + move, movement_range_x=rx,
-             movement_range_y=ry, trainer_type='TRAINER_TYPE_NONE', trainer_sight_or_berry_tree_id=item, script=script, flag=flag)
-    return o
-
-
-def ball(x, y, item, flag):
-    return obj('ITEM_BALL', x, y, 'FACE_DOWN', 'Common_EventScript_FindItem', flag, item=item)
-
-
-def warp(x, y, dest, n):
-    return dict(x=x, y=y, elevation=0, dest_map=IDS[dest], dest_warp_id=str(n))
-
-
-def sign(x, y, script, z=0):
-    return dict(type='sign', x=x, y=y, elevation=z, player_facing_dir='BG_EVENT_PLAYER_FACING_ANY', script=script)
-
-
-def hidden(x, y, item, flag):
-    return dict(type='hidden_item', x=x, y=y, elevation=3, item=item, flag=flag)
-
-
-def write_map(name, layout, warps, objects=(), signs=(), outdoor=False, music=HOME_MUSIC):
-    d = dict(id=IDS[name], name=name, layout=layout, music=music, region='REGION_HOENN', region_map_section='MAPSEC_CORALIA_ISLE', requires_flash=False,
-             weather='WEATHER_SUNNY' if outdoor else 'WEATHER_NONE', map_type='MAP_TYPE_TOWN' if outdoor else 'MAP_TYPE_INDOOR', allow_cycling=outdoor,
-             allow_escaping=False, allow_running=True, show_map_name=outdoor, battle_scene='MAP_BATTLE_SCENE_NORMAL', connections=None,
-             object_events=list(objects), warp_events=list(warps), coord_events=[], bg_events=list(signs))
-    os.makedirs(M + name, exist_ok=True)
-    open(M + name + '/map.json', 'w').write(json.dumps(d, indent=2) + '\n')
-
-
-DE = []
-
-
-def write_scripts(name, code, texts):
-    out = code.strip('\n').replace('@@', name) + '\n'
-    for label, en, de in texts:
-        label = name + '_Text_' + label
-        out += '\n%s:\n' % label
-        boxes = en.split('\\p')
-        for i, b in enumerate(boxes):
-            lines = textwrap.wrap(b, 35)
-            for j, l in enumerate(lines):
-                end = ('$' if i == len(boxes) - 1 else '\\p') if j == len(lines) - 1 else '\\n' if j == 0 else '\\l'
-                out += '\t.string "%s%s"\n' % (l, end)
-        DE.append('%s = %s' % (label, de))
-    open(M + name + '/scripts.inc', 'w', encoding='utf-8').write(out)
-
+from mapkit import *
 
 # ------------------------------------------------------------------ the bedroom
 
@@ -548,187 +487,9 @@ write_scripts(PARENTS, r'''
     ('Photo', "A photo is next to the lamp. It's you as a baby, with a SLAKOTH in your arms!", "Neben der Lampe steht ein Foto. Das bist du als Baby, mit einem BUMMELZ im Arm!"),
 ])
 
-# ------------------------------------------------------------------ the island
+# ------------------------------------------------------------------ the isle
 
-write_map(ISLE, 'LAYOUT_TM_ISLAND', [warp(24, 18, KITCHEN, 1), warp(38, 18, H1, 0), warp(19, 31, H2, 0), warp(43, 32, H3, 0)], [
-    obj('SAILOR', 32, 51, 'FACE_UP', '@Sailor', local='LOCALID_CORALIA_SAILOR'),
-    obj('MR_BRINEYS_BOAT', 35, 51, 'FACE_LEFT', '0x0', local='LOCALID_CORALIA_BOAT', z=1),
-    obj('LITTLE_GIRL', 30, 30, 'WANDER_AROUND', '@Girl', rx=2, ry=1),
-    obj('OBJ_EVENT_GFX_SPECIES(SKITTY)', 34, 29, 'WANDER_AROUND', '@Skitty', rx=2, ry=1),
-    obj('TUBER_M', 45, 43, 'FACE_RIGHT', '@Tuber'),
-    obj('EXPERT_M', 50, 22, 'LOOK_AROUND', '@OldMan'),
-    obj('FISHERMAN', 5, 28, 'FACE_LEFT', '@Fisherman'),
-    obj('WOMAN_1', 29, 22, 'WANDER_LEFT_AND_RIGHT', '@Woman', rx=3),
-    obj('OBJ_EVENT_GFX_SPECIES(WINGULL)', 24, 48, 'WANDER_AROUND', '@Wingull', rx=2, ry=1),
-    ball(31, 7, 'ITEM_POKE_BALL', 'FLAG_ITEM_CORALIA_ISLE_POKE_BALL'),
-    ball(46, 19, 'ITEM_RARE_CANDY', 'FLAG_ITEM_CORALIA_ISLE_RARE_CANDY'),
-    ball(10, 22, 'ITEM_PEARL', 'FLAG_ITEM_CORALIA_ISLE_PEARL')], [
-    sign(29, 24, '@SignVillage'), sign(29, 44, '@SignPier'), sign(47, 21, '@SignMeadow'), sign(51, 20, '@SignLighthouse'), sign(26, 19, '@Mailbox'),
-    sign(53, 20, '@LighthouseDoor')] + [sign(x, y, '@Fountain') for x in (31, 32, 33) for y in (27, 28, 29)], outdoor=True, music=MUSIC)
-write_scripts(ISLE, r'''
-@@_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
-	.byte 0
-
-@@_OnTransition:
-	setflag FLAG_VISITED_CORALIA_ISLE
-	end
-
-@@_EventScript_Sailor::
-	lock
-	faceplayer
-	call_if_lt VAR_CORALIA_STATE, 3, @@_EventScript_AskFirstTrip
-	call_if_ge VAR_CORALIA_STATE, 3, @@_EventScript_AskTrip
-	goto_if_eq VAR_RESULT, NO, @@_EventScript_StayHere
-	msgbox @@_Text_AllAboard, MSGBOX_DEFAULT
-	closemessage
-	call_if_lt VAR_CORALIA_STATE, 3, @@_EventScript_LeaveHome
-	call CoraliaIsle_EventScript_ShipSounds
-	warp MAP_LITTLEROOT_TOWN, 9, 11
-	waitstate
-	release
-	end
-
-@@_EventScript_AskFirstTrip::
-	msgbox @@_Text_FirstTrip, MSGBOX_YESNO
-	return
-
-@@_EventScript_AskTrip::
-	msgbox @@_Text_Trip, MSGBOX_YESNO
-	return
-
-@@_EventScript_StayHere::
-	msgbox @@_Text_StayHere, MSGBOX_DEFAULT
-	release
-	end
-
-@ the waves carry the boat away; used by the sailor in LITTLEROOT, too
-CoraliaIsle_EventScript_ShipSounds::
-	playse SE_SHIP
-	fadescreen FADE_TO_BLACK
-	delay 60
-	return
-
-@ what the moving truck did before: the new house in LITTLEROOT is ready to live in
-@@_EventScript_LeaveHome::
-	setvar VAR_CORALIA_STATE, 3
-	setflag FLAG_HIDE_CORALIA_ISLE_PARENTS
-	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_TRUCK
-	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_TRUCK
-	setflag FLAG_HIDE_LITTLEROOT_TOWN_MOM_OUTSIDE
-	setflag FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1
-	setflag FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_2
-	clearflag FLAG_HIDE_LITTLEROOT_TOWN_FAT_MAN
-	setvar VAR_LITTLEROOT_INTRO_STATE, 7
-	setflag FLAG_SYS_TV_HOME
-	checkplayergender
-	goto_if_eq VAR_RESULT, FEMALE, @@_EventScript_LeaveHomeFemale
-	setrespawn HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F
-	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MOM
-	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_MOM
-	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_SIBLING
-	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F_POKE_BALL
-	setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 1
-	return
-
-@@_EventScript_LeaveHomeFemale::
-	setrespawn HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F
-	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_MOM
-	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_MOM
-	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_SIBLING
-	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_2F_POKE_BALL
-	setvar VAR_LITTLEROOT_HOUSES_STATE_MAY, 1
-	return
-
-@@_EventScript_Girl::
-	msgbox @@_Text_Girl, MSGBOX_NPC
-	end
-
-@@_EventScript_Skitty::
-	lock
-	faceplayer
-	waitse
-	playmoncry SPECIES_SKITTY, CRY_MODE_NORMAL
-	msgbox @@_Text_Skitty, MSGBOX_DEFAULT
-	waitmoncry
-	release
-	end
-
-@@_EventScript_Wingull::
-	lock
-	faceplayer
-	waitse
-	playmoncry SPECIES_WINGULL, CRY_MODE_NORMAL
-	msgbox @@_Text_Wingull, MSGBOX_DEFAULT
-	waitmoncry
-	release
-	end
-
-@@_EventScript_Tuber::
-	msgbox @@_Text_Tuber, MSGBOX_NPC
-	end
-
-@@_EventScript_OldMan::
-	msgbox @@_Text_OldMan, MSGBOX_NPC
-	end
-
-@@_EventScript_Fisherman::
-	msgbox @@_Text_Fisherman, MSGBOX_NPC
-	end
-
-@@_EventScript_Woman::
-	msgbox @@_Text_Woman, MSGBOX_NPC
-	end
-
-@@_EventScript_SignVillage::
-	msgbox @@_Text_SignVillage, MSGBOX_SIGN
-	end
-
-@@_EventScript_SignPier::
-	msgbox @@_Text_SignPier, MSGBOX_SIGN
-	end
-
-@@_EventScript_SignMeadow::
-	msgbox @@_Text_SignMeadow, MSGBOX_SIGN
-	end
-
-@@_EventScript_SignLighthouse::
-	msgbox @@_Text_SignLighthouse, MSGBOX_SIGN
-	end
-
-@@_EventScript_LighthouseDoor::
-	msgbox @@_Text_LighthouseDoor, MSGBOX_SIGN
-	end
-
-@@_EventScript_Mailbox::
-	msgbox @@_Text_Mailbox, MSGBOX_SIGN
-	end
-
-@@_EventScript_Fountain::
-	msgbox @@_Text_Fountain, MSGBOX_SIGN
-	end
-''', [
-    ('FirstTrip', "Ahoy, {PLAYER}! Your parents told me you're going to LITTLEROOT TOWN today.\\pThe sea is calm and my boat is ready. Shall we set sail?",
-     "Ahoi, {PLAYER}! Deine Eltern haben erzählt, dass du heute nach WURZELHEIM willst.\\pDie See ist ruhig und mein Boot liegt bereit. Wollen wir ablegen?"),
-    ('Trip', "Ahoy, {PLAYER}! Shall I take you to LITTLEROOT TOWN?", "Ahoi, {PLAYER}! Soll ich dich nach WURZELHEIM bringen?"),
-    ('AllAboard', "All aboard! Cast off!", "Alle Mann an Bord! Leinen los!"),
-    ('StayHere', "Enjoy the sun a bit longer. I'm not going anywhere.", "Dann genieß noch ein bisschen die Sonne. Ich laufe dir nicht weg."),
-    ('Girl', "SKITTY always chases its own tail! It has never caught it, though.", "ENECO jagt immer seinen eigenen Schwanz! Erwischt hat es ihn aber noch nie."),
-    ('Skitty', "SKITTY: Meeow?", "ENECO: Miiiau?"),
-    ('Wingull', "WINGULL: Pihyoh!", "WINGULL: Pihjoh!"),
-    ('Tuber', "I'm building a castle! A KRABBY lives in it. It's the king!", "Ich baue eine Burg! Da wohnt ein KRABBY drin. Es ist der König!"),
-    ('OldMan', "When I was young, I had a terrible dream here. A dark shadow didn't let me go…\\pThen a light like the moon came over the sea and took the fear away.\\pIt was CRESSELIA! It lost this feather, and I've kept it ever since.",
-     "Als ich jung war, hatte ich hier einen schrecklichen Traum. Ein dunkler Schatten ließ mich nicht los…\\pDann kam ein Licht wie der Mond übers Meer und nahm mir die Angst.\\pDas war CRESSELIA! Diese Feder hat es verloren, und ich bewahre sie bis heute auf."),
-    ('Fisherman', "Listen to the waves… Shhh…\\pThere's no better place for fishing in all of ETERNIA!", "Hör dir das Rauschen der Wellen an… Schhh…\\pIn ganz ETERNIA gibt es keinen schöneren Ort zum Angeln!"),
-    ('Woman', "Every house here has flowers at its windows. The whole village smells of them in summer!", "Bei uns hat jedes Haus Blumen am Fenster. Im Sommer duftet das ganze Dorf danach!"),
-    ('SignVillage', "CORALIA ISLE\\p“Where the waves sing you to sleep.”", "INSEL CORALIA\\p“Wo dich die Wellen in den Schlaf singen.”"),
-    ('SignPier', "PIER\\pBoats to LITTLEROOT TOWN", "STEG\\pBoote nach WURZELHEIM"),
-    ('SignMeadow', "Wild POKéMON live in the tall grass!\\pPlease take a POKéMON of your own with you.", "Im hohen Gras leben wilde POKéMON!\\pBitte nimm ein eigenes POKéMON mit."),
-    ('SignLighthouse', "CORALIA LIGHTHOUSE\\pIt shows every sailor the way home.", "LEUCHTTURM VON CORALIA\\pEr zeigt jedem Seemann den Weg nach Hause."),
-    ('LighthouseDoor', "It's locked. The lighthouse keeper sleeps during the day.", "Abgeschlossen. Der Leuchtturmwärter schläft am Tag."),
-    ('Mailbox', "{PLAYER}'s family", "Hier wohnt Familie {PLAYER}."),
-    ('Fountain', "The water is crystal clear. Coins glitter at the bottom.\\pPeople make a wish here.", "Das Wasser ist glasklar. Am Boden glitzern Münzen.\\pHier darf man sich etwas wünschen."),
-])
+import routes
 
 # ------------------------------------------------------------------ the neighbours
 
@@ -810,17 +571,17 @@ LittlerootTown_Text_SailorAnotherTime = MATROSE: Alles klar. Ich warte hier.
 
 raw = open(M + 'map_groups.json').read()
 G = json.loads(raw)
-G['gMapGroup_CoraliaIsle'] = [ISLE, ROOM, HALL, KITCHEN, PARENTS, H1, H2, H3]
+G['gMapGroup_CoraliaIsle'] = list(IDS)
 if 'gMapGroup_CoraliaIsle' not in G['group_order']:
     G['group_order'].append('gMapGroup_CoraliaIsle')
 new = json.dumps(G, indent=2) + '\n'
 if new != raw:
     open(M + 'map_groups.json', 'w').write(new)
 t = open('data/event_scripts.s').read()
-if 'maps/CoraliaIsle/' not in t:
-    i = t.index('\t.include "data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc"\n')
-    t = t[:i] + ''.join('\t.include "data/maps/%s/scripts.inc"\n' % n for n in IDS) + t[i:]
-    open('data/event_scripts.s', 'w').write(t)
+t = re.sub(r'\t\.include "data/maps/(CoraliaIsle|Mossgrove)\w*/scripts\.inc"\n', '', t)
+i = t.index('\t.include "data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc"\n')
+t = t[:i] + ''.join('\t.include "data/maps/%s/scripts.inc"\n' % n for n in IDS) + t[i:]
+open('data/event_scripts.s', 'w').write(t)
 b = open('data/layouts/TmHomeHall/map.bin', 'rb').read()
 door = struct.unpack_from('<H', b, (18 + 15) * 2)[0] & 1023
 t = open('include/constants/metatile_labels.h').read()

@@ -300,7 +300,7 @@ const struct TypeInfo gTypesInfo[NUMBER_OF_MON_TYPES] =
     },
     [TYPE_WATER] =
     {
-        .name = _("Water"),
+        .name = _("{TM_DE}Water$Wasser"),
         .generic = COMPOUND_STRING("{TM_DE}a WATER move$eine WASSER-Attacke"),
         .palette = 14,
         .zMove = MOVE_HYDRO_VORTEX,
@@ -322,7 +322,7 @@ const struct TypeInfo gTypesInfo[NUMBER_OF_MON_TYPES] =
     },
     [TYPE_GRASS] =
     {
-        .name = _("Grass"),
+        .name = _("{TM_DE}Grass$Pflanze"),
         .generic = COMPOUND_STRING("{TM_DE}a GRASS move$eine PFLANZEN-Attacke"),
         .palette = 15,
         .zMove = MOVE_BLOOM_DOOM,
@@ -388,7 +388,7 @@ const struct TypeInfo gTypesInfo[NUMBER_OF_MON_TYPES] =
     },
     [TYPE_ICE] =
     {
-        .name = _("Ice"),
+        .name = _("{TM_DE}Ice$Eis"),
         .generic = COMPOUND_STRING("{TM_DE}an ICE move$eine EIS-Attacke"),
         .palette = 14,
         .zMove = MOVE_SUBZERO_SLAMMER,
@@ -491,7 +491,7 @@ const struct TypeInfo gTypesInfo[NUMBER_OF_MON_TYPES] =
     },
     [TYPE_SOUND] =  // Tourmaline
     {
-        .name = _("Sound"),
+        .name = _("{TM_DE}Sound$Klang"),
         .generic = COMPOUND_STRING("{TM_DE}a SOUND move$eine SOUND-Attacke"),
         .palette = 15,
         .zMove = MOVE_BREAKNECK_BLITZ,

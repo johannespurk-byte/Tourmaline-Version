@@ -32,6 +32,7 @@
 #include "secret_base.h"
 #include "sound.h"
 #include "start_menu.h"
+#include "tourmaline_island.h"
 #include "trainer_see.h"
 #include "trainer_hill.h"
 #include "vs_seeker.h"
@@ -894,7 +895,7 @@ void RestartWildEncounterImmunitySteps(void)
 
 static bool32 ShouldDisableRandomEncounters(void)
 {
-    if (FlagGet(WE_FLAG_NO_ENCOUNTER))
+    if (FlagGet(WE_FLAG_NO_ENCOUNTER) || Tourmaline_ShowsWildPokemon())
         return TRUE;
 
     if (!WE_VANILLA_RANDOM && WE_OW_ENCOUNTERS)

@@ -729,6 +729,8 @@ gSongTable::
 	song mus_tm_coralia, MUSIC_PLAYER_BGM, 0
 	song mus_tm_coralia_home, MUSIC_PLAYER_BGM, 0
 	song mus_tm_nightmare, MUSIC_PLAYER_BGM, 0
+	song mus_tm_coralia_beach, MUSIC_PLAYER_BGM, 0
+	song mus_tm_coralia_forest, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:
