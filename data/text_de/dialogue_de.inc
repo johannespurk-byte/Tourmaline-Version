@@ -2,7 +2,7 @@
 
 	.align 2
 gTourmalineDialogueDeCount::
-	.4byte 6101
+	.4byte 6163
 gTourmalineDialogueDe::
 	.4byte AbandonedShip_CaptainsOffice_Text_NoSuccessFindingScanner_DE
 	.4byte AbandonedShip_CaptainsOffice_Text_OhCanYouDeliverScanner_DE
@@ -516,6 +516,7 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Text_Gardener_DE
 	.4byte CoraliaIsle_Text_Girl_DE
 	.4byte CoraliaIsle_Text_LinneaDream_DE
+	.4byte CoraliaIsle_Text_LinneaFirst_DE
 	.4byte CoraliaIsle_Text_LinneaGreets_DE
 	.4byte CoraliaIsle_Text_LinneaHere_DE
 	.4byte CoraliaIsle_Text_LinneaSecret_DE
@@ -2272,6 +2273,49 @@ gTourmalineDialogueDe::
 	.4byte MossdeepCity_Text_WantKingsRockStevenGaveMe_DE
 	.4byte MossdeepCity_Text_WhatToDoWithWeirdRock_DE
 	.4byte MossdeepCity_Text_YouCanKeepIt_DE
+	.4byte Mossgrove_Gym_Text_AnniAfter_DE
+	.4byte Mossgrove_Gym_Text_AnniDefeat_DE
+	.4byte Mossgrove_Gym_Text_AnniIntro_DE
+	.4byte Mossgrove_Gym_Text_BadgeInfo_DE
+	.4byte Mossgrove_Gym_Text_Curtain_DE
+	.4byte Mossgrove_Gym_Text_CurtainOpens_DE
+	.4byte Mossgrove_Gym_Text_ExplainTM_DE
+	.4byte Mossgrove_Gym_Text_FriedaAfter_DE
+	.4byte Mossgrove_Gym_Text_FriedaDefeat_DE
+	.4byte Mossgrove_Gym_Text_FriedaIntro_DE
+	.4byte Mossgrove_Gym_Text_GotBadge_DE
+	.4byte Mossgrove_Gym_Text_Guide_DE
+	.4byte Mossgrove_Gym_Text_GuideAfter_DE
+	.4byte Mossgrove_Gym_Text_KurtAfter_DE
+	.4byte Mossgrove_Gym_Text_KurtDefeat_DE
+	.4byte Mossgrove_Gym_Text_KurtIntro_DE
+	.4byte Mossgrove_Gym_Text_Loom_DE
+	.4byte Mossgrove_Gym_Text_LuisAfter_DE
+	.4byte Mossgrove_Gym_Text_LuisDefeat_DE
+	.4byte Mossgrove_Gym_Text_LuisIntro_DE
+	.4byte Mossgrove_Gym_Text_NadjaAfter_DE
+	.4byte Mossgrove_Gym_Text_NadjaDefeat_DE
+	.4byte Mossgrove_Gym_Text_NadjaIntro_DE
+	.4byte Mossgrove_Gym_Text_OneLeft_DE
+	.4byte Mossgrove_Gym_Text_RosalieAfter_DE
+	.4byte Mossgrove_Gym_Text_RosalieDefeat_DE
+	.4byte Mossgrove_Gym_Text_RosalieIntro_DE
+	.4byte Mossgrove_Gym_Text_SericaAfter_DE
+	.4byte Mossgrove_Gym_Text_SericaDefeat_DE
+	.4byte Mossgrove_Gym_Text_SericaIntro_DE
+	.4byte Mossgrove_Gym_Text_Spinarak_DE
+	.4byte Mossgrove_Gym_Text_SpindleBlue_DE
+	.4byte Mossgrove_Gym_Text_SpindleGold_DE
+	.4byte Mossgrove_Gym_Text_SpindleRed_DE
+	.4byte Mossgrove_Gym_Text_SpindleRests_DE
+	.4byte Mossgrove_Gym_Text_Statue_DE
+	.4byte Mossgrove_Gym_Text_StatueBeaten_DE
+	.4byte Mossgrove_Gym_Text_TakeThis_DE
+	.4byte Mossgrove_Gym_Text_ThreadsLeft_DE
+	.4byte Mossgrove_Gym_Text_WebBlue_DE
+	.4byte Mossgrove_Gym_Text_WebGold_DE
+	.4byte Mossgrove_Gym_Text_WebRed_DE
+	.4byte Mossgrove_Gym_Text_Wool_DE
 	.4byte Mossgrove_HerbShop_Text_Clerk_DE
 	.4byte Mossgrove_HerbShop_Text_Healer_DE
 	.4byte Mossgrove_HerbShop_Text_HealerAfter_DE
@@ -2288,6 +2332,7 @@ gTourmalineDialogueDe::
 	.4byte Mossgrove_House4_Text_Challenge_DE
 	.4byte Mossgrove_House4_Text_Defeat_DE
 	.4byte Mossgrove_House4_Text_Follow_DE
+	.4byte Mossgrove_House4_Text_KeptEgg_DE
 	.4byte Mossgrove_House4_Text_Later_DE
 	.4byte Mossgrove_House4_Text_Passed_DE
 	.4byte Mossgrove_House4_Text_TheTrial_DE
@@ -2304,12 +2349,16 @@ gTourmalineDialogueDe::
 	.4byte Mossgrove_PokemonCenter_1F_Text_Planter_DE
 	.4byte Mossgrove_PokemonCenter_1F_Text_Twin_DE
 	.4byte Mossgrove_Text_ArenaDoor_DE
+	.4byte Mossgrove_Text_ArenaDoorOpen_DE
 	.4byte Mossgrove_Text_ArenaGuide_DE
+	.4byte Mossgrove_Text_ArenaGuideBeaten_DE
+	.4byte Mossgrove_Text_ArenaGuideOpen_DE
 	.4byte Mossgrove_Text_Berries_DE
 	.4byte Mossgrove_Text_BerriesTomorrow_DE
 	.4byte Mossgrove_Text_Boy_DE
 	.4byte Mossgrove_Text_CorvinAfter_DE
 	.4byte Mossgrove_Text_CorvinArena_DE
+	.4byte Mossgrove_Text_CorvinArenaOpen_DE
 	.4byte Mossgrove_Text_CorvinDefeat_DE
 	.4byte Mossgrove_Text_CorvinHeals_DE
 	.4byte Mossgrove_Text_CorvinIntro_DE
@@ -2330,6 +2379,7 @@ gTourmalineDialogueDe::
 	.4byte Mossgrove_Text_OldMan_DE
 	.4byte Mossgrove_Text_Shroomish_DE
 	.4byte Mossgrove_Text_SignArena_DE
+	.4byte Mossgrove_Text_SignArenaOpen_DE
 	.4byte Mossgrove_Text_SignVillage_DE
 	.4byte Mossgrove_Text_SignWoods_DE
 	.4byte Mossgrove_Text_Sister_DE
@@ -2337,17 +2387,25 @@ gTourmalineDialogueDe::
 	.4byte Mossgrove_Text_Well_DE
 	.4byte Mossgrove_Text_Woman_DE
 	.4byte Mossgrove_TrialWoods_Text_Advice_DE
+	.4byte Mossgrove_TrialWoods_Text_Again_DE
 	.4byte Mossgrove_TrialWoods_Text_AltarAsk_DE
 	.4byte Mossgrove_TrialWoods_Text_AltarDone_DE
 	.4byte Mossgrove_TrialWoods_Text_AltarMissing_DE
 	.4byte Mossgrove_TrialWoods_Text_Ambush_DE
+	.4byte Mossgrove_TrialWoods_Text_AnEgg_DE
 	.4byte Mossgrove_TrialWoods_Text_AskRhyme_DE
+	.4byte Mossgrove_TrialWoods_Text_BasketBack_DE
 	.4byte Mossgrove_TrialWoods_Text_BasketFull_DE
+	.4byte Mossgrove_TrialWoods_Text_BasketGone_DE
 	.4byte Mossgrove_TrialWoods_Text_CallAgain_DE
 	.4byte Mossgrove_TrialWoods_Text_Combee_DE
 	.4byte Mossgrove_TrialWoods_Text_CombeeBeaten_DE
 	.4byte Mossgrove_TrialWoods_Text_DewLily_DE
 	.4byte Mossgrove_TrialWoods_Text_DryLily_DE
+	.4byte Mossgrove_TrialWoods_Text_EggGift_DE
+	.4byte Mossgrove_TrialWoods_Text_EggMoves_DE
+	.4byte Mossgrove_TrialWoods_Text_EggNoRoom_DE
+	.4byte Mossgrove_TrialWoods_Text_EggToPC_DE
 	.4byte Mossgrove_TrialWoods_Text_Farewell_DE
 	.4byte Mossgrove_TrialWoods_Text_FloraAfter_DE
 	.4byte Mossgrove_TrialWoods_Text_FloraDefeat_DE
@@ -2358,6 +2416,7 @@ gTourmalineDialogueDe::
 	.4byte Mossgrove_TrialWoods_Text_GoldFungi_DE
 	.4byte Mossgrove_TrialWoods_Text_GotBasket_DE
 	.4byte Mossgrove_TrialWoods_Text_GotDEW_DE
+	.4byte Mossgrove_TrialWoods_Text_GotEgg_DE
 	.4byte Mossgrove_TrialWoods_Text_GotGLOWCAP_DE
 	.4byte Mossgrove_TrialWoods_Text_GotHONEY_DE
 	.4byte Mossgrove_TrialWoods_Text_GotMINT_DE
@@ -2369,6 +2428,9 @@ gTourmalineDialogueDe::
 	.4byte Mossgrove_TrialWoods_Text_Here_DE
 	.4byte Mossgrove_TrialWoods_Text_Hints_DE
 	.4byte Mossgrove_TrialWoods_Text_HoneyTreeEmpty_DE
+	.4byte Mossgrove_TrialWoods_Text_LeaveAsk_DE
+	.4byte Mossgrove_TrialWoods_Text_LeaveNo_DE
+	.4byte Mossgrove_TrialWoods_Text_LeaveYes_DE
 	.4byte Mossgrove_TrialWoods_Text_Nettle_DE
 	.4byte Mossgrove_TrialWoods_Text_NettleEmpty_DE
 	.4byte Mossgrove_TrialWoods_Text_Oddish1_DE
@@ -7949,15 +8011,19 @@ CoraliaIsle_Coast_Text_LinneaDefeat_DE:
 	.string "Ihr zwei passt richtig gut zusammen!$"
 
 CoraliaIsle_Coast_Text_LinneaLater_DE:
-	.string "Na gut! Wir bleiben noch ein bisschen\n"
-	.string "hier und schauen aufs Meer.$"
+	.string "Na gut! Wir bleiben hier und schauen\n"
+	.string "aufs Meer. Aber schleich dich nicht\l"
+	.string "ohne unseren Kampf nach MOOSHAIN!$"
 
 CoraliaIsle_Coast_Text_LinneaThanks_DE:
 	.string "Das hat Spaß gemacht! Mein Partner\n"
 	.string "strahlt über das ganze Gesicht.\p"
 	.string "Hier, das gehört jetzt dir. Trägt ein\n"
 	.string "POKéMON es, fühlt es sich bei dir\l"
-	.string "geborgen.$"
+	.string "geborgen.\p"
+	.string "Nördlich vom Dorf beginnt der\n"
+	.string "INSELPFAD. Er führt nach MOOSHAIN. Wir\l"
+	.string "sehen uns dort!$"
 
 CoraliaIsle_Coast_Text_NeleAfter_DE:
 	.string "AZURILL und ich treiben überall. Sogar\n"
@@ -8475,8 +8541,10 @@ CoraliaIsle_Lab_Text_Globe_DE:
 	.string "dass dein Daumen es ganz verdeckt.$"
 
 CoraliaIsle_Lab_Text_GoAndExplore_DE:
-	.string "Die Wege zum Leuchtturm und nach\n"
-	.string "MOOSHAIN stehen euch jetzt offen.\p"
+	.string "Der Weg zum Leuchtturm steht euch\n"
+	.string "jetzt offen. LINNEA zeigt dir dort\l"
+	.string "alles. Danach geht es über den\l"
+	.string "INSELPFAD nach MOOSHAIN.\p"
 	.string "Und haltet die Augen auf. Wenn ihr\n"
 	.string "irgendwo einen seltsamen Schatten\l"
 	.string "seht, kommt sofort zu mir!$"
@@ -8506,7 +8574,9 @@ CoraliaIsle_Lab_Text_LinneaLate_DE:
 CoraliaIsle_Lab_Text_LinneaLeaves_DE:
 	.string "Er meint es nett. Glaube ich.\p"
 	.string "Ich gehe zum Leuchtturm, von da sieht\n"
-	.string "man die ganze Küste. Komm vorbei!\p"
+	.string "man die ganze Küste. Komm zuerst\l"
+	.string "dorthin, versprochen? Ich will noch mal\l"
+	.string "gegen dich kämpfen!\p"
 	.string "Ach, und nimm die hier mit!$"
 
 CoraliaIsle_Lab_Text_LinneaLost_DE:
@@ -8798,6 +8868,14 @@ CoraliaIsle_Text_LinneaDream_DE:
 	.string "Aber du siehst müde aus… Ein Albtraum?\p"
 	.string "Erzähl mir unterwegs davon. Komm, wir\n"
 	.string "gehen zusammen!$"
+
+CoraliaIsle_Text_LinneaFirst_DE:
+	.string "Halt! LINNEA wartet am Leuchtturm auf\n"
+	.string "dich, und du wolltest doch\l"
+	.string "vorbeikommen!\p"
+	.string "Der Weg dorthin führt nach Osten, die\n"
+	.string "Küste entlang. Danach ist immer noch\l"
+	.string "Zeit für den INSELPFAD.$"
 
 CoraliaIsle_Text_LinneaGreets_DE:
 	.string "{PLAYER}! Da bist du ja! Ich stehe hier\n"
@@ -19864,6 +19942,238 @@ MossdeepCity_Text_YouCanKeepIt_DE:
 	.string "Du kannst ihn behalten, aber verrat es\n"
 	.string "TROY nicht.$"
 
+Mossgrove_Gym_Text_AnniAfter_DE:
+	.string "Die blaue Spindel in der Mitte bewirkt\n"
+	.string "mehr, als man denkt. Schau immer auch,\l"
+	.string "was sich schließt!$"
+
+Mossgrove_Gym_Text_AnniDefeat_DE:
+	.string "4217…$"
+
+Mossgrove_Gym_Text_AnniIntro_DE:
+	.string "Ich habe hier alle Fäden gezählt. Es\n"
+	.string "sind genau 4218! Und du willst einen\l"
+	.string "davon zerreißen?$"
+
+Mossgrove_Gym_Text_BadgeInfo_DE:
+	.string "Ich habe ihn in Silber gewebt: den\n"
+	.string "SEIDEN-ORDEN. Auch POKéMON, die du von\l"
+	.string "anderen bekommen hast, gehorchen dir\l"
+	.string "jetzt bis Lv. 20.\p"
+	.string "Und du darfst außerhalb von Kämpfen\n"
+	.string "ZERSCHNEIDER einsetzen. Aber bitte\l"
+	.string "nicht an meinem Vorhang!$"
+
+Mossgrove_Gym_Text_Curtain_DE:
+	.string "Ein schwerer Vorhang aus Seide. Fäden,\n"
+	.string "die ihn noch halten: {STR_VAR_1}.\p"
+	.string "Jeder der sechs TRAINER der ARENA\n"
+	.string "hütet einen davon.$"
+
+Mossgrove_Gym_Text_CurtainOpens_DE:
+	.string "Schnipp! Das war der letzte Faden!\p"
+	.string "Im Norden gleitet der Seidenvorhang\n"
+	.string "auf. Der Weg zu SERICA ist frei!$"
+
+Mossgrove_Gym_Text_ExplainTM_DE:
+	.string "TM51 enthält SEIDENFALLE. Klebrige\n"
+	.string "Seide, die schadet und immer die\l"
+	.string "Initiative des Zieles senkt.\p"
+	.string "Wer langsam ist, hat Zeit zum\n"
+	.string "Nachdenken. Denk auf deiner Reise\l"
+	.string "daran, {PLAYER}!$"
+
+Mossgrove_Gym_Text_FriedaAfter_DE:
+	.string "Seitdem bringe ich immer ein zweites\n"
+	.string "Stück Kuchen mit. Jetzt sind wir\l"
+	.string "Freunde!$"
+
+Mossgrove_Gym_Text_FriedaDefeat_DE:
+	.string "Da geht er hin, mein Kuchen.$"
+
+Mossgrove_Gym_Text_FriedaIntro_DE:
+	.string "Eigentlich wollte ich nur picknicken.\n"
+	.string "Aber die Käfer waren schneller!$"
+
+Mossgrove_Gym_Text_GotBadge_DE:
+	.string "{PLAYER} erhält von SERICA den\n"
+	.string "SEIDEN-ORDEN.$"
+
+Mossgrove_Gym_Text_Guide_DE:
+	.string "He, zukünftiger CHAMP! Willkommen in\n"
+	.string "der ARENA von MOOSHAIN!\p"
+	.string "Die Netze hier sind zu klebrig, um\n"
+	.string "durchzulaufen. Drehst du aber an einer\l"
+	.string "Spindel, öffnen sich alle geschlossenen\l"
+	.string "Netze ihrer Farbe. Die offenen gehen\l"
+	.string "dafür zu!\p"
+	.string "SERICA sitzt hinter einem\n"
+	.string "Seidenvorhang. Er hängt an sechs\l"
+	.string "Fäden, und jeder der sechs TRAINER hier\l"
+	.string "hütet einen. Du musst sie also alle\l"
+	.string "besiegen!\p"
+	.string "SERICA setzt auf KÄFER-POKéMON.\n"
+	.string "FEUER, FLUG und GESTEIN wirken Wunder.\l"
+	.string "Aber Vorsicht: Auf deiner Seite liegt\l"
+	.string "von Anfang an ein KLEBENETZ. Wer\l"
+	.string "hereinkommt, wird langsamer.\l"
+	.string "FLUG-POKéMON stört das nicht!\p"
+	.string "Verhedderst du dich in den Netzen, geh\n"
+	.string "einfach hinaus und wieder hinein. Dann\l"
+	.string "hängen alle wie am Anfang.$"
+
+Mossgrove_Gym_Text_GuideAfter_DE:
+	.string "Du hast jeden Faden entwirrt! Der\n"
+	.string "SEIDEN-ORDEN steht dir ausgezeichnet,\l"
+	.string "zukünftiger CHAMP!$"
+
+Mossgrove_Gym_Text_KurtAfter_DE:
+	.string "SERICA hat einmal meine ganze\n"
+	.string "Sammlung entwirrt. Im Dunkeln! Diese\l"
+	.string "Frau hat Zauberhände.$"
+
+Mossgrove_Gym_Text_KurtDefeat_DE:
+	.string "Na gut, es kommt nicht nur auf die\n"
+	.string "Beine an.$"
+
+Mossgrove_Gym_Text_KurtIntro_DE:
+	.string "Sechs Beine sind besser als vier! Soll\n"
+	.string "ich es dir beweisen?$"
+
+Mossgrove_Gym_Text_Loom_DE:
+	.string "Auf dem Webstuhl ist ein halb fertiges\n"
+	.string "Tuch gespannt. Das Muster zeigt ein\l"
+	.string "schlafendes MATRIFOL.$"
+
+Mossgrove_Gym_Text_LuisAfter_DE:
+	.string "Ich fange sie mit dem Netz, aber jedes\n"
+	.string "zweite lasse ich wieder frei. Das ist\l"
+	.string "nur gerecht!$"
+
+Mossgrove_Gym_Text_LuisDefeat_DE:
+	.string "Oje, ein Loch im Netz…$"
+
+Mossgrove_Gym_Text_LuisIntro_DE:
+	.string "Hab dich! Du bist mir direkt ins Netz\n"
+	.string "gegangen!$"
+
+Mossgrove_Gym_Text_NadjaAfter_DE:
+	.string "Heil deine POKéMON, bevor du zu SERICA\n"
+	.string "gehst. Ihr Netz wartet schon auf dich,\l"
+	.string "bevor der Kampf überhaupt begonnen\l"
+	.string "hat.$"
+
+Mossgrove_Gym_Text_NadjaDefeat_DE:
+	.string "Glatt durchgeschnitten!$"
+
+Mossgrove_Gym_Text_NadjaIntro_DE:
+	.string "Zu SERICA kommt niemand, bevor mein\n"
+	.string "Faden durchgeschnitten ist. Und ich bin\l"
+	.string "die Beste in dieser ARENA!$"
+
+Mossgrove_Gym_Text_OneLeft_DE:
+	.string "Schnipp! Ein Faden des Seidenvorhangs\n"
+	.string "ist durchgeschnitten.\p"
+	.string "Nur noch einer ist übrig!$"
+
+Mossgrove_Gym_Text_RosalieAfter_DE:
+	.string "Erst ein WAUMPEL, dann ein Kokon, und\n"
+	.string "dann erst können sie fliegen. Geduld\l"
+	.string "lohnt sich!$"
+
+Mossgrove_Gym_Text_RosalieDefeat_DE:
+	.string "Was für eine anmutige Niederlage!$"
+
+Mossgrove_Gym_Text_RosalieIntro_DE:
+	.string "Psst! Sie trocknen gerade ihre Flügel.\n"
+	.string "…Na, jetzt sind sie wach. Dann lass uns\l"
+	.string "tanzen!$"
+
+Mossgrove_Gym_Text_SericaAfter_DE:
+	.string "Jede Reise ist ein Faden. Vor deinem\n"
+	.string "liegen noch viele Knoten, und ich freue\l"
+	.string "mich darauf, von jedem zu hören.$"
+
+Mossgrove_Gym_Text_SericaDefeat_DE:
+	.string "Mein feinster Faden… Du hast ihn nicht\n"
+	.string "zerrissen. Du hast ihn entwirrt!$"
+
+Mossgrove_Gym_Text_SericaIntro_DE:
+	.string "Ich habe jeden deiner Schritte gespürt.\n"
+	.string "Alle Fäden dieser ARENA laufen in\l"
+	.string "meinen Händen zusammen.\p"
+	.string "DRESSELLA hat für dich getanzt, nicht\n"
+	.string "wahr? Der ganze Wald flüstert davon.\l"
+	.string "Deshalb bin ich zurückgekommen.\p"
+	.string "Ich bin SERICA. Ich webe, und ich\n"
+	.string "warte. Auch meine KÄFER-POKéMON\l"
+	.string "haben Geduld.\p"
+	.string "Du stehst schon mitten in meinem Netz.\n"
+	.string "Zeig mir, ob du dich daraus befreien\l"
+	.string "kannst!$"
+
+Mossgrove_Gym_Text_Spinarak_DE:
+	.string "WEBARAK: Weeeb!\p"
+	.string "Es wickelt Garn auf, Runde um Runde. Es\n"
+	.string "scheint sehr stolz auf seine Arbeit zu\l"
+	.string "sein.$"
+
+Mossgrove_Gym_Text_SpindleBlue_DE:
+	.string "Eine Spindel mit blauem Garn. Sie\n"
+	.string "bewegt alle blauen Netze der ARENA.\p"
+	.string "Daran drehen?$"
+
+Mossgrove_Gym_Text_SpindleGold_DE:
+	.string "Eine Spindel mit goldenem Garn. Sie\n"
+	.string "bewegt alle goldenen Netze der ARENA.\p"
+	.string "Daran drehen?$"
+
+Mossgrove_Gym_Text_SpindleRed_DE:
+	.string "Eine Spindel mit rotem Garn. Sie bewegt\n"
+	.string "alle roten Netze der ARENA.\p"
+	.string "Daran drehen?$"
+
+Mossgrove_Gym_Text_SpindleRests_DE:
+	.string "Die Spindel ist leer. Alle Netze sind\n"
+	.string "offen.$"
+
+Mossgrove_Gym_Text_Statue_DE:
+	.string "ARENA VON MOOSHAIN\p"
+	.string "LEITUNG: SERICA\p"
+	.string "“Die, bei der alle Fäden\n"
+	.string "zusammenlaufen.”$"
+
+Mossgrove_Gym_Text_StatueBeaten_DE:
+	.string "ARENA VON MOOSHAIN\p"
+	.string "LEITUNG: SERICA\p"
+	.string "SIEGREICHE TRAINER:\n"
+	.string "{PLAYER}$"
+
+Mossgrove_Gym_Text_TakeThis_DE:
+	.string "Und das hier ist auch für dich. Ich habe\n"
+	.string "es selbst aufgewickelt.$"
+
+Mossgrove_Gym_Text_ThreadsLeft_DE:
+	.string "Schnipp! Ein Faden des Seidenvorhangs\n"
+	.string "ist durchgeschnitten.\p"
+	.string "{STR_VAR_1} halten ihn noch.$"
+
+Mossgrove_Gym_Text_WebBlue_DE:
+	.string "Ein Netz aus blauem Garn. Es ist viel zu\n"
+	.string "klebrig, um hindurchzukommen.$"
+
+Mossgrove_Gym_Text_WebGold_DE:
+	.string "Ein Netz aus goldenem Garn. Es ist viel\n"
+	.string "zu klebrig, um hindurchzukommen.$"
+
+Mossgrove_Gym_Text_WebRed_DE:
+	.string "Ein Netz aus rotem Garn. Es ist viel zu\n"
+	.string "klebrig, um hindurchzukommen.$"
+
+Mossgrove_Gym_Text_Wool_DE:
+	.string "Seidenknäuel in allen Farben. Sie sind\n"
+	.string "noch warm von der Sonne.$"
+
 Mossgrove_HerbShop_Text_Clerk_DE:
 	.string "Willkommen im KRÄUTERLADEN. Alles hier\n"
 	.string "wächst in unserem Wald.\p"
@@ -19942,14 +20252,20 @@ Mossgrove_House4_Text_Follow_DE:
 	.string "Ich gehe schon vor. Wir treffen uns im\n"
 	.string "BLÜTENWALD!$"
 
+Mossgrove_House4_Text_KeptEgg_DE:
+	.string "Schön, dass du da bist! Ich habe auf\n"
+	.string "etwas für dich aufgepasst: das Ei, das\l"
+	.string "DRESSELLA zurückgelassen hat. Es\l"
+	.string "gehört dir!$"
+
 Mossgrove_House4_Text_Later_DE:
 	.string "DRESSELLA tanzt noch immer jeden\n"
 	.string "Morgen durch den Wald. Ich glaube, es\l"
 	.string "denkt an dich.\p"
-	.string "In ETERNIA gibt es noch mehr\n"
-	.string "TOTEM-POKéMON. Halt die Augen offen!\l"
-	.string "Und jetzt stillhalten, ich heile dein\l"
-	.string "Team.$"
+	.string "Übrigens: Die ARENA im Dorf hat wieder\n"
+	.string "geöffnet. SERICA lässt nur hinein, wer\l"
+	.string "meine Prüfung bestanden hat. Und jetzt\l"
+	.string "stillhalten, ich heile dein Team.$"
 
 Mossgrove_House4_Text_Passed_DE:
 	.string "Wunderbar! Du und dein Team, ihr seid\n"
@@ -20027,17 +20343,34 @@ Mossgrove_PokemonCenter_1F_Text_Twin_DE:
 	.string "Nachts winken wir uns mit Lampen zu!$"
 
 Mossgrove_Text_ArenaDoor_DE:
-	.string "Die Tür ist abgeschlossen.\p"
-	.string "“ARENALEITUNG auf Reisen. Die ARENA\n"
-	.string "öffnet, wenn die Blätter tanzen!”$"
+	.string "Die Tür ist abgeschlossen. Feine\n"
+	.string "Seidenfäden hängen davor.\p"
+	.string "“SERICA ist auf Reisen. Die ARENA\n"
+	.string "öffnet, wenn DRESSELLA wieder tanzt!”$"
+
+Mossgrove_Text_ArenaDoorOpen_DE:
+	.string "Die Tür ist offen!$"
 
 Mossgrove_Text_ArenaGuide_DE:
 	.string "Eine ARENA mitten im Wald, ist das\n"
 	.string "nicht prächtig?\p"
-	.string "Leider ist sie noch geschlossen. Die\n"
-	.string "ARENALEITUNG trainiert auf Reisen.\l"
-	.string "Komm später wieder, wenn du stärker\l"
-	.string "bist!$"
+	.string "Leider ist sie noch geschlossen.\n"
+	.string "SERICA, die ARENALEITERIN, kommt erst\l"
+	.string "zurück, wenn jemand die Prüfung im\l"
+	.string "BLÜTENWALD bestanden hat. SILVAN\l"
+	.string "weiß mehr darüber, er wohnt im\l"
+	.string "Südosten.$"
+
+Mossgrove_Text_ArenaGuideBeaten_DE:
+	.string "Du trägst ja den SEIDEN-ORDEN! Den hat\n"
+	.string "seit Jahren niemand bekommen.\l"
+	.string "MOOSHAIN ist stolz auf dich!$"
+
+Mossgrove_Text_ArenaGuideOpen_DE:
+	.string "Sie ist wieder da! SERICA kam heute\n"
+	.string "früh nach Hause, und als Erstes hat sie\l"
+	.string "neue Netze aufgehängt.\p"
+	.string "Nur hinein, die ARENA ist offen!$"
 
 Mossgrove_Text_Berries_DE:
 	.string "Der Wald schenkt uns mehr Beeren, als\n"
@@ -20064,6 +20397,14 @@ Mossgrove_Text_CorvinArena_DE:
 	.string "Dann trainiere ich eben im Wald, bis sie\n"
 	.string "öffnet. Und du bleibst trotzdem mein\l"
 	.string "erster Gegner!$"
+
+Mossgrove_Text_CorvinArenaOpen_DE:
+	.string "SERICA ist zurück. Sie hat damals alles\n"
+	.string "von meinem Großvater gelernt.\p"
+	.string "Ich gehe erst hinein, wenn mein Team\n"
+	.string "perfekt ist. Geh du zuerst. Dann weiß\l"
+	.string "ich wenigstens, worauf ich achten\l"
+	.string "muss!$"
 
 Mossgrove_Text_CorvinDefeat_DE:
 	.string "Das… war in meinem Plan nicht\n"
@@ -20098,9 +20439,9 @@ Mossgrove_Text_CorvinWaits_DE:
 
 Mossgrove_Text_Father_DE:
 	.string "Ich kümmere mich um den Garten der\n"
-	.string "ARENA, bis sie wieder öffnet. Die\l"
-	.string "Pflanzen werden langsam etwas…\l"
-	.string "lebhaft.$"
+	.string "ARENA. Jeden Morgen hängen neue Netze\l"
+	.string "zwischen den Blumen. Mit Tau darauf\l"
+	.string "sehen sie aus wie Schmuck!$"
 
 Mossgrove_Text_Hoothoot_DE:
 	.string "{TM_NAME}HOOTHOOT: Huuu-hu.\p"
@@ -20167,8 +20508,16 @@ Mossgrove_Text_Shroomish_DE:
 
 Mossgrove_Text_SignArena_DE:
 	.string "ARENA VON MOOSHAIN\p"
-	.string "…Ein Zettel verdeckt den Namen:\p"
-	.string "“Bis auf Weiteres geschlossen”$"
+	.string "LEITUNG: SERICA\p"
+	.string "…Darauf klebt ein Zettel:\p"
+	.string "“Geschlossen, bis jemand die\n"
+	.string "PFLANZEN-PRÜFUNG besteht.”$"
+
+Mossgrove_Text_SignArenaOpen_DE:
+	.string "ARENA VON MOOSHAIN\p"
+	.string "LEITUNG: SERICA\p"
+	.string "“Die, bei der alle Fäden\n"
+	.string "zusammenlaufen.”$"
 
 Mossgrove_Text_SignVillage_DE:
 	.string "MOOSHAIN\p"
@@ -20210,6 +20559,13 @@ Mossgrove_TrialWoods_Text_Advice_DE:
 	.string "den Spruch noch einmal hören willst\l"
 	.string "oder dein Team eine Pause braucht.$"
 
+Mossgrove_TrialWoods_Text_Again_DE:
+	.string "Da bist du ja wieder! Der Wald ist zur\n"
+	.string "Ruhe gekommen, und alles wächst\l"
+	.string "wieder an seinem Platz.\p"
+	.string "Neuer Versuch, neuer KORB. Wie es geht,\n"
+	.string "weißt du ja schon!$"
+
 Mossgrove_TrialWoods_Text_AltarAsk_DE:
 	.string "Die Schale auf dem ALTAR ist leer. Du\n"
 	.string "hast alles, was du brauchst.\p"
@@ -20228,13 +20584,28 @@ Mossgrove_TrialWoods_Text_AltarMissing_DE:
 Mossgrove_TrialWoods_Text_Ambush_DE:
 	.string "Das sind gar keine Pilze!$"
 
+Mossgrove_TrialWoods_Text_AnEgg_DE:
+	.string "Warte… Da, in der Schale auf dem ALTAR!\n"
+	.string "Das ist ja ein EI!\p"
+	.string "DRESSELLA hat es zurückgelassen. Das\n"
+	.string "hat es noch nie getan!$"
+
 Mossgrove_TrialWoods_Text_AskRhyme_DE:
 	.string "Soll ich dir den Spruch noch einmal\n"
 	.string "sagen und wo du suchen kannst?$"
 
+Mossgrove_TrialWoods_Text_BasketBack_DE:
+	.string "Den KORB und die restlichen Zutaten\n"
+	.string "bekomme ich zurück. Die braucht der\l"
+	.string "Wald für den Nächsten, der kommt.$"
+
 Mossgrove_TrialWoods_Text_BasketFull_DE:
 	.string "Alle sechs Zutaten sind im KORB! Jetzt\n"
 	.string "aber zum ALTAR im Norden!$"
+
+Mossgrove_TrialWoods_Text_BasketGone_DE:
+	.string "{PLAYER} gibt den KORB mit allen\n"
+	.string "Zutaten zurück.$"
 
 Mossgrove_TrialWoods_Text_CallAgain_DE:
 	.string "Der Duft hängt noch immer in der Luft.\p"
@@ -20259,11 +20630,31 @@ Mossgrove_TrialWoods_Text_DryLily_DE:
 	.string "Eine weiße Lilie. Die Sonne hat sie ganz\n"
 	.string "ausgetrocknet.$"
 
+Mossgrove_TrialWoods_Text_EggGift_DE:
+	.string "Es hat dir sein Kind anvertraut. Trag es\n"
+	.string "bei dir, dann schlüpft es eines Tages.\l"
+	.string "Da steckt bestimmt etwas ganz\l"
+	.string "Besonderes drin!$"
+
+Mossgrove_TrialWoods_Text_EggMoves_DE:
+	.string "Das EI wackelt. Es glitzert seltsam im\n"
+	.string "Licht.$"
+
+Mossgrove_TrialWoods_Text_EggNoRoom_DE:
+	.string "Oh, du hast ja gar keinen Platz, weder\n"
+	.string "im Team noch in den BOXEN. Ich halte\l"
+	.string "das EI bei mir zu Hause warm. Hol es dir\l"
+	.string "dort ab!$"
+
+Mossgrove_TrialWoods_Text_EggToPC_DE:
+	.string "Dein Team ist voll. Das EI wurde in eine\n"
+	.string "BOX im PC geschickt.$"
+
 Mossgrove_TrialWoods_Text_Farewell_DE:
-	.string "Das war erst die erste Prüfung. Da\n"
-	.string "draußen warten noch andere\l"
-	.string "TOTEM-POKéMON, und nicht alle mögen\l"
-	.string "Blumen!\p"
+	.string "Und noch etwas: SERICA, die LEITERIN\n"
+	.string "der ARENA von MOOSHAIN, ist zurück. Sie\l"
+	.string "öffnet ihre Tür nur denen, die diese\l"
+	.string "Prüfung bestanden haben. Also dir!\p"
 	.string "Ich gehe jetzt nach Hause. Bei mir bist\n"
 	.string "du immer willkommen!$"
 
@@ -20304,6 +20695,9 @@ Mossgrove_TrialWoods_Text_GotBasket_DE:
 Mossgrove_TrialWoods_Text_GotDEW_DE:
 	.string "{PLAYER} legt den MORGENTAU in den\n"
 	.string "KORB!$"
+
+Mossgrove_TrialWoods_Text_GotEgg_DE:
+	.string "{PLAYER} erhält das EI des TOTEMS!$"
 
 Mossgrove_TrialWoods_Text_GotGLOWCAP_DE:
 	.string "{PLAYER} legt den LEUCHTPILZ in den\n"
@@ -20360,6 +20754,25 @@ Mossgrove_TrialWoods_Text_HoneyTreeEmpty_DE:
 	.string "Hier duftet es süß. Die WADRIBIE sind\n"
 	.string "zu den nächsten Blumen\l"
 	.string "weitergeflogen.$"
+
+Mossgrove_TrialWoods_Text_LeaveAsk_DE:
+	.string "Halt! Während der Prüfung darf niemand\n"
+	.string "den BLÜTENWALD verlassen.\p"
+	.string "Gehst du jetzt, musst du mir den KORB\n"
+	.string "mit allen Zutaten zurückgeben, und die\l"
+	.string "Prüfung beginnt noch mal ganz von\l"
+	.string "vorn. Möchtest du wirklich gehen?$"
+
+Mossgrove_TrialWoods_Text_LeaveNo_DE:
+	.string "Gut so! DRESSELLA mag Leute, die nicht\n"
+	.string "aufgeben.$"
+
+Mossgrove_TrialWoods_Text_LeaveYes_DE:
+	.string "In Ordnung. Ich nehme den KORB und\n"
+	.string "bringe alles wieder dorthin, wo es\l"
+	.string "hingehört.\p"
+	.string "Komm wieder, wenn du bereit bist. Ich\n"
+	.string "warte hier!$"
 
 Mossgrove_TrialWoods_Text_Nettle_DE:
 	.string "Ein Busch voller Brennnesseln. Autsch!\n"

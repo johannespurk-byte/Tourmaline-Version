@@ -565,6 +565,7 @@ void LoadObjEventTemplatesFromHeader(void)
             gSaveBlock1Ptr->objectEventTemplates[i] = gMapHeader.events->objectEvents[i];
         }
     }
+    Tourmaline_CheckTrial();
     Tourmaline_AddPlaces(); // raids and totems
 }
 
@@ -1576,6 +1577,8 @@ bool8 IsMapTypeOutdoors(enum MapType mapType)
 
 bool8 Overworld_MapTypeAllowsTeleportAndFly(enum MapType mapType)
 {
+    if (Tourmaline_IsTrialRunning()) // nobody leaves the first totem trial without asking SILVAN
+        return FALSE;
     if (mapType == MAP_TYPE_ROUTE
      || mapType == MAP_TYPE_TOWN
      || mapType == MAP_TYPE_OCEAN_ROUTE

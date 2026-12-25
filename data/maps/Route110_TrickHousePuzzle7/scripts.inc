@@ -315,7 +315,7 @@ Route110_TrickHousePuzzle7_EventScript_Everett::
 	end
 
 Route110_TrickHousePuzzle7_Text_WroteSecretCodeLockOpened::
-	tm_de 3470
+	tm_de 3532
 	.string "{PLAYER} wrote down the secret code\n"
 	.string "on the door.\p"
 	.string "“TRICK MASTER is huggable.”\n"
@@ -323,89 +323,89 @@ Route110_TrickHousePuzzle7_Text_WroteSecretCodeLockOpened::
 	.string "The lock clicked open!$"
 
 Route110_TrickHousePuzzle7_Text_JoshuaIntro:
-	tm_de 3462
+	tm_de 3524
 	.string "The TRICK MASTER always vanishes\n"
 	.string "like smoke. How does he do it?$"
 
 Route110_TrickHousePuzzle7_Text_JoshuaDefeat:
-	tm_de 3461
+	tm_de 3523
 	.string "Aiyeeeh! You're much too strong!\n"
 	.string "How do you do it?$"
 
 Route110_TrickHousePuzzle7_Text_JoshuaPostBattle:
-	tm_de 3463
+	tm_de 3525
 	.string "I wish I could appear and disappear as\n"
 	.string "if I were smoke, too.$"
 
 Route110_TrickHousePuzzle7_Text_PatriciaIntro:
-	tm_de 3468
+	tm_de 3530
 	.string "Going around the same spot…\n"
 	.string "It begets ill fortune…$"
 
 Route110_TrickHousePuzzle7_Text_PatriciaDefeat:
-	tm_de 3467
+	tm_de 3529
 	.string "Defeated!\n"
 	.string "It's a bad sign…$"
 
 Route110_TrickHousePuzzle7_Text_PatriciaPostBattle:
-	tm_de 3469
+	tm_de 3531
 	.string "I've circled the same spot over ten\n"
 	.string "times now… It's ill fortune…$"
 
 Route110_TrickHousePuzzle7_Text_AlexisIntro:
-	tm_de 3453
+	tm_de 3515
 	.string "Whoever wins will get through here\n"
 	.string "first. That's the feeling I get.$"
 
 Route110_TrickHousePuzzle7_Text_AlexisDefeat:
-	tm_de 3452
+	tm_de 3514
 	.string "Oh!\n"
 	.string "Well, go ahead, then!$"
 
 Route110_TrickHousePuzzle7_Text_AlexisPostBattle:
-	tm_de 3454
+	tm_de 3516
 	.string "You're solving all the puzzles in the\n"
 	.string "TRICK HOUSE. That's the feeling I get.$"
 
 Route110_TrickHousePuzzle7_Text_MarielaIntro:
-	tm_de 3465
+	tm_de 3527
 	.string "Nufufufu, here at last!\n"
 	.string "Let's get right with it!$"
 
 Route110_TrickHousePuzzle7_Text_MarielaDefeat:
-	tm_de 3464
+	tm_de 3526
 	.string "You're so casual about winning!$"
 
 Route110_TrickHousePuzzle7_Text_MarielaPostBattle:
-	tm_de 3466
+	tm_de 3528
 	.string "Humph! I'm not upset!\n"
 	.string "Not me!$"
 
 Route110_TrickHousePuzzle7_Text_AlvaroIntro:
-	tm_de 3456
+	tm_de 3518
 	.string "I ever so closely watched you coming!$"
 
 Route110_TrickHousePuzzle7_Text_AlvaroDefeat:
-	tm_de 3455
+	tm_de 3517
 	.string "This outcome I didn't see coming…$"
 
 Route110_TrickHousePuzzle7_Text_AlvaroPostBattle:
-	tm_de 3457
+	tm_de 3519
 	.string "Well, anyway, we both picked a weird\n"
 	.string "place to get acquainted.\p"
 	.string "As one weirdo to another,\n"
 	.string "let's do our best!$"
 
 Route110_TrickHousePuzzle7_Text_EverettIntro:
-	tm_de 3459
+	tm_de 3521
 	.string "It's awfully cramped in here…$"
 
 Route110_TrickHousePuzzle7_Text_EverettDefeat:
-	tm_de 3458
+	tm_de 3520
 	.string "Oh, yes, strong you are.$"
 
 Route110_TrickHousePuzzle7_Text_EverettPostBattle:
-	tm_de 3460
+	tm_de 3522
 	.string "I was hoping to switch places with you\n"
 	.string "when I beat you, but…$"
 

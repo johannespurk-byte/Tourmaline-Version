@@ -14,7 +14,18 @@ MUSIC = 'MUS_TM_CORALIA'
 HOME_MUSIC = 'MUS_TM_CORALIA_HOME'
 
 
+def hoenn_people():
+    # the FireRed people are not in this game: someone with their graphics would crash it
+    text = open('src/data/object_events/object_event_graphics_info_pointers.h', encoding='utf-8').read()
+    text = re.sub(r'(?s)#if IS_FRLG.*?#endif // IS_FRLG', '', text)
+    return set(re.findall(r'\[OBJ_EVENT_GFX_(\w+)\]', text))
+
+
+HOENN_PEOPLE = hoenn_people()
+
+
 def obj(gfx, x, y, move, script, flag='0', local=None, rx=0, ry=0, item='0', z=3):
+    assert '(' in gfx or gfx in HOENN_PEOPLE or gfx.startswith('VAR_'), 'no graphics for %s' % gfx
     o = {'local_id': local} if local else {}
     o.update(graphics_id=gfx if '(' in gfx else 'OBJ_EVENT_GFX_' + gfx, x=x, y=y, elevation=z, movement_type='MOVEMENT_TYPE_' + move, movement_range_x=rx,
              movement_range_y=ry, trainer_type='TRAINER_TYPE_NONE', trainer_sight_or_berry_tree_id=item, script=script, flag=flag)

@@ -170,6 +170,8 @@ def main():
     build_room('parents', 'TmHomeParents', 'tm_home_parents', 'LAYOUT_TM_HOME_PARENTS')
     build_room('center', 'TmGroveCenter', 'tm_grove_center', 'LAYOUT_TM_GROVE_CENTER')
     build_room('mart', 'TmGroveMart', 'tm_grove_mart', 'LAYOUT_TM_GROVE_MART')
+    import gym_room
+    gym_room.build()
 
 
 if __name__ == '__main__':

@@ -80,7 +80,7 @@ GraniteCave_StevensRoom_Movement_StevenExitSouth:
 	step_end
 
 GraniteCave_StevensRoom_Text_ImStevenLetterForMe:
-	tm_de 859
+	tm_de 860
 	.string "My name is STEVEN.\p"
 	.string "I'm interested in rare stones,\n"
 	.string "so I travel here and there.\p"
@@ -88,7 +88,7 @@ GraniteCave_StevensRoom_Text_ImStevenLetterForMe:
 	.string "A LETTER for me?$"
 
 GraniteCave_StevensRoom_Text_ThankYouTakeThis:
-	tm_de 863
+	tm_de 864
 	.string "{TM_NAME}STEVEN: Okay, thank you.\p"
 	.string "You went through all this trouble to\n"
 	.string "deliver that. I need to thank you.\p"
@@ -98,7 +98,7 @@ GraniteCave_StevensRoom_Text_ThankYouTakeThis:
 	.string "STEEL WING.$"
 
 GraniteCave_StevensRoom_Text_CouldBecomeChampionLetsRegister:
-	tm_de 858
+	tm_de 859
 	.string "{TM_NAME}STEVEN: Your POKéMON appear quite\n"
 	.string "capable.\p"
 	.string "If you keep training, you could even\n"
@@ -110,16 +110,16 @@ GraniteCave_StevensRoom_Text_CouldBecomeChampionLetsRegister:
 	.string "… … … … … …$"
 
 GraniteCave_StevensRoom_Text_RegisteredSteven:
-	tm_de 862
+	tm_de 863
 	.string "Registered STEVEN\n"
 	.string "in the POKéNAV.$"
 
 GraniteCave_StevensRoom_Text_IveGotToHurryAlong:
-	tm_de 860
+	tm_de 861
 	.string "Now, I've got to hurry along.$"
 
 GraniteCave_StevensRoom_Text_OhBagIsFull:
-	tm_de 861
+	tm_de 862
 	.string "Oh, your BAG is full…\n"
 	.string "That's too bad, then.$"
 

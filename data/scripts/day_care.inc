@@ -266,7 +266,7 @@ EventScript_EggHatch::
 	end
 
 Route117_Text_SeeWifeIfYoudLikeMeToRaiseMon:
-	tm_de 3960
+	tm_de 4022
 	.string "I'm the DAY-CARE MAN.\p"
 	.string "I help take care of the precious\n"
 	.string "POKéMON of TRAINERS.\p"
@@ -274,7 +274,7 @@ Route117_Text_SeeWifeIfYoudLikeMeToRaiseMon:
 	.string "have a word with my wife.$"
 
 Route117_Text_DoYouWantEgg:
-	tm_de 3913
+	tm_de 3975
 	.string "Ah, it's you!\p"
 	.string "We were raising your POKéMON,\n"
 	.string "and my goodness, were we surprised!\p"
@@ -284,31 +284,31 @@ Route117_Text_DoYouWantEgg:
 	.string "You do want it, yes?$"
 
 Route117_Text_YourMonIsDoingFine:
-	tm_de 3963
+	tm_de 4025
 	.string "Ah, it's you! Good to see you.\n"
 	.string "Your {STR_VAR_1}'s doing fine.$"
 
 Route117_Text_IllKeepIt:
-	tm_de 3923
+	tm_de 3985
 	.string "Well then, I'll keep it.\n"
 	.string "Thanks!$"
 
 Route117_Text_YouHaveNoRoomForIt:
-	tm_de 3962
+	tm_de 4024
 	.string "You have no room for it…\n"
 	.string "Come back when you've made room.$"
 
 Route117_Text_ReceivedEgg:
-	tm_de 3956
+	tm_de 4018
 	.string "{PLAYER} received the EGG from\n"
 	.string "the DAY-CARE MAN.$"
 
 Route117_Text_TakeGoodCareOfIt:
-	tm_de 3961
+	tm_de 4023
 	.string "Take good care of it.$"
 
 Route117_Text_FriendlyWithOtherTrainersMon:
-	tm_de 3921
+	tm_de 3983
 	.string "By the way, about your {STR_VAR_1},\n"
 	.string "it seemed to be friendly with\l"
 	.string "{STR_VAR_2}'s {STR_VAR_3}.\p"
@@ -317,122 +317,122 @@ Route117_Text_FriendlyWithOtherTrainersMon:
 
 @ Unused
 Route117_Text_SeeWifeIfYouWantToPickUpMon:
-	tm_de 3959
+	tm_de 4021
 	.string "If you want to pick up your POKéMON,\n"
 	.string "have a word with my wife.$"
 
 Route117_Text_YourMonsAreDoingFine:
-	tm_de 3964
+	tm_de 4026
 	.string "Ah, it's you! Your {STR_VAR_1} and\n"
 	.string "{STR_VAR_2} are doing fine.$"
 
 Route117_Text_IWillKeepDoYouWantIt:
-	tm_de 3922
+	tm_de 3984
 	.string "I really will keep it.\n"
 	.string "You do want this, yes?$"
 
 Route117_PokemonDayCare_Text_WouldYouLikeUsToRaiseAMon:
-	tm_de 3886
+	tm_de 3948
 	.string "I'm the DAY-CARE LADY.\p"
 	.string "We can raise POKéMON for you.\p"
 	.string "Would you like us to raise one?$"
 
 Route117_PokemonDayCare_Text_WhichMonShouldWeRaise:
-	tm_de 3885
+	tm_de 3947
 	.string "Which POKéMON should we raise for\n"
 	.string "you?$"
 
 Route117_PokemonDayCare_Text_WellRaiseYourMon:
-	tm_de 3883
+	tm_de 3945
 	.string "Fine, we'll raise your {STR_VAR_1}\n"
 	.string "for a while.\p"
 	.string "Come back for it later.$"
 
 Route117_PokemonDayCare_Text_WeCanRaiseOneMore:
-	tm_de 3882
+	tm_de 3944
 	.string "We can raise two of your POKéMON.\n"
 	.string "Would you like us to raise one more?$"
 
 Route117_PokemonDayCare_Text_HusbandWasLookingForYou:
-	tm_de 3875
+	tm_de 3937
 	.string "My husband was looking for you.$"
 
 Route117_PokemonDayCare_Text_FineThenComeAgain:
-	tm_de 3872
+	tm_de 3934
 	.string "Oh, fine, then.\n"
 	.string "Come again.$"
 
 Route117_PokemonDayCare_Text_NotEnoughMoney:
-	tm_de 3877
+	tm_de 3939
 	.string "You don't have enough money…$"
 
 Route117_PokemonDayCare_Text_TakeOtherOneBackToo:
-	tm_de 3879
+	tm_de 3941
 	.string "Will you take back the other one,\n"
 	.string "too?$"
 
 Route117_PokemonDayCare_Text_ComeAgain:
-	tm_de 3871
+	tm_de 3933
 	.string "Fine.\n"
 	.string "Come again.$"
 
 Route117_PokemonDayCare_Text_GoodToSeeYou:
-	tm_de 3873
+	tm_de 3935
 	.string "Ah, it's you! Good to see you.\n"
 	.string "Your POKéMON can only be doing good!$"
 
 Route117_PokemonDayCare_Text_YourMonHasGrownXLevels:
-	tm_de 3889
+	tm_de 3951
 	.string "By level, your {STR_VAR_1} has\n"
 	.string "grown by {STR_VAR_2}.$"
 
 Route117_PokemonDayCare_Text_YourTeamIsFull:
-	tm_de 3890
+	tm_de 3952
 	.string "Your POKéMON team is full.\n"
 	.string "Make room, then come see me.$"
 
 @ Unused
 Route117_PokemonDayCare_Text_TakeBackWhichMon:
-	tm_de 3878
+	tm_de 3940
 	.string "Which POKéMON will you take back?$"
 
 Route117_PokemonDayCare_Text_ItWillCostX:
-	tm_de 3876
+	tm_de 3938
 	.string "If you want your {STR_VAR_1} back,\n"
 	.string "it will cost ¥{STR_VAR_2}.$"
 
 Route117_PokemonDayCare_Text_HeresYourMon:
-	tm_de 3874
+	tm_de 3936
 	.string "Perfect!\n"
 	.string "Here's your POKéMON.$"
 
 Route117_PokemonDayCare_Text_TookBackMon:
-	tm_de 3881
+	tm_de 3943
 	.string "{PLAYER} took back {STR_VAR_1} from\n"
 	.string "the DAY-CARE LADY.$"
 
 Route117_PokemonDayCare_Text_YouHaveJustOneMon:
-	tm_de 3887
+	tm_de 3949
 	.string "Oh? But you have just one\n"
 	.string "POKéMON.\p"
 	.string "Come back another time.$"
 
 Route117_PokemonDayCare_Text_TakeYourMonBack:
-	tm_de 3880
+	tm_de 3942
 	.string "Will you take your POKéMON back?$"
 
 Route117_PokemonDayCare_Text_WhatWillYouBattleWith:
-	tm_de 3884
+	tm_de 3946
 	.string "If you leave me that POKéMON,\n"
 	.string "what will you battle with?\p"
 	.string "Come back another time.$"
 
 Text_EggHatchHuh:
-	tm_de 5531
+	tm_de 5593
 	.string "Huh?$"
 
 Route117_PokemonDayCare_Text_YoullBeLeftWithJustOne:
-	tm_de 3888
+	tm_de 3950
 	.string "Huh?\n"
 	.string "Now, now.\p"
 	.string "If you leave that POKéMON with\n"

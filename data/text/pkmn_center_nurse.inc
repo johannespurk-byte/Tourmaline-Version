@@ -1,5 +1,5 @@
 gText_WouldYouLikeToRestYourPkmn::
-	tm_de 6082
+	tm_de 6144
 	.string "Hello, and welcome to\n"
 	.string "the POKéMON CENTER.\p"
 	.string "We restore your tired POKéMON\n"
@@ -7,22 +7,22 @@ gText_WouldYouLikeToRestYourPkmn::
 	.string "Would you like to rest your POKéMON?$"
 
 gText_IllTakeYourPkmn::
-	tm_de 6017
+	tm_de 6079
 	.string "Okay, I'll take your POKéMON\n"
 	.string "for a few seconds.$"
 
 gText_RestoredPkmnToFullHealth::
-	tm_de 6056
+	tm_de 6118
 	.string "Thank you for waiting.\p"
 	.string "We've restored your POKéMON\n"
 	.string "to full health.$"
 
 gText_WeHopeToSeeYouAgain::
-	tm_de 6077
+	tm_de 6139
 	.string "We hope to see you again!$"
 
 gText_WelcomeCutShort::
-	tm_de 6079
+	tm_de 6141
 	.string "Hello, and welcome to\n"
 	.string "the POKéMON CENTER.\p"
 	.string "We restore your tired POKéMON\n"
@@ -30,7 +30,7 @@ gText_WelcomeCutShort::
 	.string "Would you like to…$"
 
 gText_NoticesGoldCard::
-	tm_de 6028
+	tm_de 6090
 	.string "Th-that card…\n"
 	.string "Could it be… The GOLD CARD?!\p"
 	.string "Oh, the gold color is brilliant!\n"
@@ -43,19 +43,19 @@ gText_NoticesGoldCard::
 	.string "the honor of resting your POKéMON!$"
 
 gText_YouWantTheUsual::
-	tm_de 6083
+	tm_de 6145
 	.string "I'm delighted to see you, {PLAYER}!\n"
 	.string "You want the usual, am I right?$"
 
 gText_IllTakeYourPkmn2::
-	tm_de 6018
+	tm_de 6080
 	.string "Okay, I'll take your POKéMON\n"
 	.string "for a few seconds.$"
 
 gText_ThankYouForWaiting::
-	tm_de 6068
+	tm_de 6130
 	.string "Thank you for waiting.$"
 
 gText_WeHopeToSeeYouAgain2::
-	tm_de 6078
+	tm_de 6140
 	.string "We hope to see you again!$"

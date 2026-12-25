@@ -28,6 +28,7 @@ CoraliaIsle_Coast_EventScript_Linnea::
 	trainerbattle_no_intro TRAINER_ISLE_LINNEA, CoraliaIsle_Coast_Text_LinneaDefeat
 	lock
 	faceplayer
+	setvar VAR_CORALIA_ROUTES, 2
 CoraliaIsle_Coast_EventScript_LinneaGift::
 	setspeaker SP_NAME_LINNEA
 	msgbox CoraliaIsle_Coast_Text_LinneaThanks, MSGBOX_DEFAULT
@@ -110,8 +111,10 @@ CoraliaIsle_Coast_Text_LinneaDefeat:
 
 CoraliaIsle_Coast_Text_LinneaLater:
 	tm_de 345
-	.string "All right! We're staying here for a\n"
-	.string "while and looking at the sea.$"
+	.string "All right! We're staying here and\n"
+	.string "looking at the sea. But don't sneak\l"
+	.string "off to MOSSGROVE without our\l"
+	.string "battle!$"
 
 CoraliaIsle_Coast_Text_LinneaThanks:
 	tm_de 346
@@ -119,7 +122,10 @@ CoraliaIsle_Coast_Text_LinneaThanks:
 	.string "all over its face.\p"
 	.string "Here, this belongs to you now. If a\n"
 	.string "POKéMON wears it, it feels safe\l"
-	.string "with you.$"
+	.string "with you.\p"
+	.string "The INLAND PATH starts north of the\n"
+	.string "village. It leads to MOSSGROVE. See\l"
+	.string "you there!$"
 
 CoraliaIsle_Coast_Text_LinneaAfter:
 	tm_de 341

@@ -8,10 +8,18 @@ Mossgrove_TrialWoods_OnTransition:
 	setflag FLAG_TEMP_HIDE_ODDISH_1
 	setflag FLAG_TEMP_HIDE_ODDISH_2
 	setflag FLAG_TEMP_HIDE_ODDISH_3
+	setflag FLAG_TEMP_HIDE_EGG
 	call_if_unset FLAG_TRIAL_MINT, Mossgrove_TrialWoods_EventScript_ShowOddish
 	call_if_set FLAG_TRIAL_HONEY, Mossgrove_TrialWoods_EventScript_HideCombee
-	call_if_ge VAR_CORALIA_TRIAL, 4, Mossgrove_TrialWoods_EventScript_HideSilvan
+	call_if_eq VAR_CORALIA_TRIAL, 2, Mossgrove_TrialWoods_EventScript_StayHere
+	call_if_eq VAR_CORALIA_TRIAL, 3, Mossgrove_TrialWoods_EventScript_StayHere
+	call_if_ge VAR_CORALIA_TRIAL, 4, Mossgrove_TrialWoods_EventScript_TrialOver
 	end
+
+@ who loses a battle during the trial wakes up next to SILVAN, not in the village
+Mossgrove_TrialWoods_EventScript_StayHere::
+	setrespawn HEAL_LOCATION_BLOSSOM_WOODS
+	return
 
 Mossgrove_TrialWoods_EventScript_ShowOddish::
 	clearflag FLAG_TEMP_HIDE_ODDISH_1
@@ -21,8 +29,10 @@ Mossgrove_TrialWoods_EventScript_HideCombee::
 	setflag FLAG_TEMP_HIDE_COMBEE
 	return
 
-Mossgrove_TrialWoods_EventScript_HideSilvan::
+Mossgrove_TrialWoods_EventScript_TrialOver::
 	setflag FLAG_TEMP_HIDE_SILVAN
+	setflag FLAG_TEMP_HIDE_ODDISH_1
+	setflag FLAG_TEMP_HIDE_COMBEE
 	return
 
 @ ---------------------------------------------------------------- the task
@@ -44,10 +54,18 @@ Mossgrove_TrialWoods_EventScript_Arrive1::
 Mossgrove_TrialWoods_EventScript_Explain::
 	applymovement LOCALID_PLAYER, Mossgrove_TrialWoods_Movement_M2
 	waitmovement 0
+	goto_if_set FLAG_TRIAL_RESTARTED, Mossgrove_TrialWoods_EventScript_ExplainAgain
 	setspeaker SP_NAME_SILVAN
 	msgbox Mossgrove_TrialWoods_Text_Here, MSGBOX_DEFAULT
 	setspeaker SP_NAME_SILVAN
 	msgbox Mossgrove_TrialWoods_Text_Task, MSGBOX_DEFAULT
+	goto Mossgrove_TrialWoods_EventScript_Basket
+	end
+
+Mossgrove_TrialWoods_EventScript_ExplainAgain::
+	setspeaker SP_NAME_SILVAN
+	msgbox Mossgrove_TrialWoods_Text_Again, MSGBOX_DEFAULT
+Mossgrove_TrialWoods_EventScript_Basket::
 	closemessage
 	playfanfare MUS_OBTAIN_ITEM
 	message Mossgrove_TrialWoods_Text_GotBasket
@@ -61,6 +79,7 @@ Mossgrove_TrialWoods_EventScript_Explain::
 	msgbox Mossgrove_TrialWoods_Text_Advice, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_CORALIA_TRIAL, 2
+	setrespawn HEAL_LOCATION_BLOSSOM_WOODS
 	getplayerxy VAR_0x8004, VAR_0x8005
 	call_if_eq VAR_0x8005, 20, Mossgrove_TrialWoods_EventScript_SilvanAside0
 	call_if_eq VAR_0x8005, 21, Mossgrove_TrialWoods_EventScript_SilvanAside1
@@ -76,6 +95,33 @@ Mossgrove_TrialWoods_EventScript_SilvanAside1::
 	applymovement LOCALID_TRIAL_SILVAN, Mossgrove_TrialWoods_Movement_M4
 	waitmovement 0
 	return
+
+@ ---------------------------------------------------------------- nobody just walks out of the trial
+
+Mossgrove_TrialWoods_EventScript_Leave::
+	lockall
+	applymovement LOCALID_PLAYER, Mossgrove_TrialWoods_Movement_M5
+	waitmovement 0
+	setspeaker SP_NAME_SILVAN
+	msgbox Mossgrove_TrialWoods_Text_LeaveAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Mossgrove_TrialWoods_EventScript_LeaveNow
+	setspeaker SP_NAME_SILVAN
+	msgbox Mossgrove_TrialWoods_Text_LeaveNo, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Mossgrove_TrialWoods_Movement_M6
+	waitmovement 0
+	releaseall
+	end
+
+Mossgrove_TrialWoods_EventScript_LeaveNow::
+	setspeaker SP_NAME_SILVAN
+	msgbox Mossgrove_TrialWoods_Text_LeaveYes, MSGBOX_DEFAULT
+	closemessage
+	special Tourmaline_ResetTrial
+	warp MAP_MOSSGROVE, 37, 20
+	waitstate
+	releaseall
+	end
 
 Mossgrove_TrialWoods_EventScript_Silvan::
 	lock
@@ -212,6 +258,7 @@ Mossgrove_TrialWoods_EventScript_GotROOT::
 
 Mossgrove_TrialWoods_EventScript_DewLily::
 	lockall
+	goto_if_ge VAR_CORALIA_TRIAL, 4, Mossgrove_TrialWoods_EventScript_LilyEmpty
 	goto_if_set FLAG_TRIAL_DEW, Mossgrove_TrialWoods_EventScript_LilyEmpty
 	msgbox Mossgrove_TrialWoods_Text_DewLily, MSGBOX_DEFAULT
 	call Mossgrove_TrialWoods_EventScript_GotDEW
@@ -227,6 +274,7 @@ Mossgrove_TrialWoods_EventScript_DryLily::
 
 Mossgrove_TrialWoods_EventScript_Glowcap::
 	lockall
+	goto_if_ge VAR_CORALIA_TRIAL, 4, Mossgrove_TrialWoods_EventScript_GlowcapRest
 	goto_if_set FLAG_TRIAL_GLOWCAP, Mossgrove_TrialWoods_EventScript_GlowcapRest
 	msgbox Mossgrove_TrialWoods_Text_Glowcap, MSGBOX_DEFAULT
 	call Mossgrove_TrialWoods_EventScript_GotGLOWCAP
@@ -240,6 +288,7 @@ Mossgrove_TrialWoods_EventScript_GlowcapRest::
 
 Mossgrove_TrialWoods_EventScript_Stump::
 	lockall
+	goto_if_ge VAR_CORALIA_TRIAL, 4, Mossgrove_TrialWoods_EventScript_StumpEmpty
 	goto_if_set FLAG_TRIAL_ROOT, Mossgrove_TrialWoods_EventScript_StumpEmpty
 	msgbox Mossgrove_TrialWoods_Text_Stump, MSGBOX_DEFAULT
 	call Mossgrove_TrialWoods_EventScript_GotROOT
@@ -253,6 +302,7 @@ Mossgrove_TrialWoods_EventScript_StumpEmpty::
 
 Mossgrove_TrialWoods_EventScript_Nettle::
 	lockall
+	goto_if_ge VAR_CORALIA_TRIAL, 4, Mossgrove_TrialWoods_EventScript_NettleEmpty
 	goto_if_set FLAG_TRIAL_NETTLE, Mossgrove_TrialWoods_EventScript_NettleEmpty
 	msgbox Mossgrove_TrialWoods_Text_Nettle, MSGBOX_DEFAULT
 	call Mossgrove_TrialWoods_EventScript_GotNETTLE
@@ -295,6 +345,7 @@ Mossgrove_TrialWoods_EventScript_GoldFungi::
 Mossgrove_TrialWoods_EventScript_HoneyTree::
 Mossgrove_TrialWoods_EventScript_Combee::
 	lockall
+	goto_if_ge VAR_CORALIA_TRIAL, 4, Mossgrove_TrialWoods_EventScript_HoneyTreeEmpty
 	goto_if_set FLAG_TRIAL_HONEY, Mossgrove_TrialWoods_EventScript_HoneyTreeEmpty
 	playmoncry SPECIES_COMBEE, CRY_MODE_ENCOUNTER
 	msgbox Mossgrove_TrialWoods_Text_Combee, MSGBOX_YESNO
@@ -339,7 +390,7 @@ Mossgrove_TrialWoods_EventScript_Oddish1::
 	waitmoncry
 	closemessage
 	playse SE_FLEE
-	applymovement LOCALID_TRIAL_ODDISH_1, Mossgrove_TrialWoods_Movement_M5
+	applymovement LOCALID_TRIAL_ODDISH_1, Mossgrove_TrialWoods_Movement_M7
 	waitmovement 0
 	removeobject LOCALID_TRIAL_ODDISH_1
 	setflag FLAG_TEMP_HIDE_ODDISH_1
@@ -355,7 +406,7 @@ Mossgrove_TrialWoods_EventScript_Oddish2::
 	waitmoncry
 	closemessage
 	playse SE_FLEE
-	applymovement LOCALID_TRIAL_ODDISH_2, Mossgrove_TrialWoods_Movement_M6
+	applymovement LOCALID_TRIAL_ODDISH_2, Mossgrove_TrialWoods_Movement_M8
 	waitmovement 0
 	removeobject LOCALID_TRIAL_ODDISH_2
 	setflag FLAG_TEMP_HIDE_ODDISH_2
@@ -381,6 +432,7 @@ Mossgrove_TrialWoods_EventScript_Flora::
 Mossgrove_TrialWoods_EventScript_FloraGives::
 	lock
 	faceplayer
+	goto_if_ge VAR_CORALIA_TRIAL, 4, Mossgrove_TrialWoods_EventScript_FloraAfter
 	goto_if_set FLAG_TRIAL_PETAL, Mossgrove_TrialWoods_EventScript_FloraAfter
 	msgbox Mossgrove_TrialWoods_Text_FloraGives, MSGBOX_DEFAULT
 	call Mossgrove_TrialWoods_EventScript_GotPETAL
@@ -394,6 +446,7 @@ Mossgrove_TrialWoods_EventScript_Till::
 Mossgrove_TrialWoods_EventScript_TillGives::
 	lock
 	faceplayer
+	goto_if_ge VAR_CORALIA_TRIAL, 4, Mossgrove_TrialWoods_EventScript_TillAfter
 	goto_if_set FLAG_TRIAL_RESIN, Mossgrove_TrialWoods_EventScript_TillAfter
 	msgbox Mossgrove_TrialWoods_Text_TillGives, MSGBOX_DEFAULT
 	call Mossgrove_TrialWoods_EventScript_GotRESIN
@@ -581,10 +634,10 @@ Mossgrove_TrialWoods_EventScript_TotemComes::
 	setvar VAR_0x8005, 36
 	special Tourmaline_TrialPetals
 	fadescreen FADE_FROM_WHITE
-	applymovement LOCALID_TRIAL_TOTEM, Mossgrove_TrialWoods_Movement_M7
+	applymovement LOCALID_TRIAL_TOTEM, Mossgrove_TrialWoods_Movement_M9
 	waitmovement 0
 	playse SE_LEDGE
-	applymovement LOCALID_TRIAL_TOTEM, Mossgrove_TrialWoods_Movement_M8
+	applymovement LOCALID_TRIAL_TOTEM, Mossgrove_TrialWoods_Movement_M10
 	waitmovement 0
 	playmoncry SPECIES_LILLIGANT, CRY_MODE_ENCOUNTER
 	message Mossgrove_TrialWoods_Text_TotemAppears
@@ -599,17 +652,20 @@ Mossgrove_TrialWoods_EventScript_TotemComes::
 	goto_if_eq VAR_RESULT, FALSE, Mossgrove_TrialWoods_EventScript_TotemLost
 	lockall
 	setvar VAR_CORALIA_TRIAL, 4
+	setrespawn HEAL_LOCATION_MOSSGROVE
 	setflag FLAG_TEMP_HIDE_SILVAN
 	removeobject LOCALID_TRIAL_SILVAN
 	playmoncry SPECIES_LILLIGANT, CRY_MODE_NORMAL
 	msgbox Mossgrove_TrialWoods_Text_TotemBeaten, MSGBOX_DEFAULT
 	waitmoncry
 	closemessage
+	clearflag FLAG_TEMP_HIDE_EGG
+	addobject LOCALID_TRIAL_EGG
 	call Mossgrove_TrialWoods_EventScript_TotemLeaves
 	clearflag FLAG_TEMP_HIDE_SILVAN_ALTAR
 	addobject LOCALID_TRIAL_SILVAN_ALTAR
-	applymovement LOCALID_TRIAL_SILVAN_ALTAR, Mossgrove_TrialWoods_Movement_M9
-	applymovement LOCALID_PLAYER, Mossgrove_TrialWoods_Movement_M10
+	applymovement LOCALID_TRIAL_SILVAN_ALTAR, Mossgrove_TrialWoods_Movement_M11
+	applymovement LOCALID_PLAYER, Mossgrove_TrialWoods_Movement_M12
 	waitmovement 0
 	setspeaker SP_NAME_SILVAN
 	msgbox Mossgrove_TrialWoods_Text_YouDidIt, MSGBOX_DEFAULT
@@ -617,14 +673,59 @@ Mossgrove_TrialWoods_EventScript_TotemComes::
 	giveitem ITEM_LEAF_STONE
 	closemessage
 	setspeaker SP_NAME_SILVAN
+	msgbox Mossgrove_TrialWoods_Text_BasketBack, MSGBOX_DEFAULT
+	closemessage
+	playse SE_RG_BAG_POCKET
+	special Tourmaline_EndTrial
+	msgbox Mossgrove_TrialWoods_Text_BasketGone, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_TRIAL_SILVAN_ALTAR, Common_Movement_ExclamationMark
+	playse SE_PIN
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Mossgrove_TrialWoods_Movement_M13
+	waitmovement 0
+	setspeaker SP_NAME_SILVAN
+	msgbox Mossgrove_TrialWoods_Text_AnEgg, MSGBOX_DEFAULT
+	closemessage
+	playse SE_BIKE_HOP
+	applymovement LOCALID_TRIAL_EGG, Mossgrove_TrialWoods_Movement_M14
+	waitmovement 0
+	msgbox Mossgrove_TrialWoods_Text_EggMoves, MSGBOX_DEFAULT
+	closemessage
+	removeobject LOCALID_TRIAL_EGG
+	setflag FLAG_TEMP_HIDE_EGG
+	call Mossgrove_TrialWoods_EventScript_GetEgg
+	applymovement LOCALID_PLAYER, Mossgrove_TrialWoods_Movement_M15
+	waitmovement 0
+	setspeaker SP_NAME_SILVAN
+	msgbox Mossgrove_TrialWoods_Text_EggGift, MSGBOX_DEFAULT
+	setspeaker SP_NAME_SILVAN
 	msgbox Mossgrove_TrialWoods_Text_Farewell, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_TRIAL_SILVAN_ALTAR, Mossgrove_TrialWoods_Movement_M11
+	applymovement LOCALID_TRIAL_SILVAN_ALTAR, Mossgrove_TrialWoods_Movement_M16
 	waitmovement 0
 	removeobject LOCALID_TRIAL_SILVAN_ALTAR
 	setflag FLAG_TEMP_HIDE_SILVAN_ALTAR
 	releaseall
 	end
+
+@ the egg that the totem has left; SILVAN keeps it as long as there is no room for it (also called in his house)
+Mossgrove_TrialWoods_EventScript_GetEgg::
+	special Tourmaline_GiveTotemEgg
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Mossgrove_TrialWoods_EventScript_EggNoRoom
+	setflag FLAG_RECEIVED_TOTEM_EGG
+	playfanfare MUS_OBTAIN_ITEM
+	message Mossgrove_TrialWoods_Text_GotEgg
+	waitmessage
+	waitfanfare
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Common_EventScript_NopReturn
+	msgbox Mossgrove_TrialWoods_Text_EggToPC, MSGBOX_DEFAULT
+	return
+
+Mossgrove_TrialWoods_EventScript_EggNoRoom::
+	setspeaker SP_NAME_SILVAN
+	msgbox Mossgrove_TrialWoods_Text_EggNoRoom, MSGBOX_DEFAULT
+	return
 
 Mossgrove_TrialWoods_EventScript_TotemLost::
 	lockall
@@ -648,12 +749,12 @@ Mossgrove_TrialWoods_EventScript_TotemLeaves::
 	return
 
 Mossgrove_TrialWoods_EventScript_StepRight::
-	applymovement LOCALID_PLAYER, Mossgrove_TrialWoods_Movement_M12
+	applymovement LOCALID_PLAYER, Mossgrove_TrialWoods_Movement_M17
 	waitmovement 0
 	return
 
 Mossgrove_TrialWoods_EventScript_StepLeft::
-	applymovement LOCALID_PLAYER, Mossgrove_TrialWoods_Movement_M13
+	applymovement LOCALID_PLAYER, Mossgrove_TrialWoods_Movement_M18
 	waitmovement 0
 	return
 
@@ -684,6 +785,14 @@ Mossgrove_TrialWoods_Movement_M4:
 	step_end
 
 Mossgrove_TrialWoods_Movement_M5:
+	walk_in_place_faster_right
+	step_end
+
+Mossgrove_TrialWoods_Movement_M6:
+	walk_right
+	step_end
+
+Mossgrove_TrialWoods_Movement_M7:
 	jump_in_place_right
 	walk_fast_right
 	walk_fast_right
@@ -691,7 +800,7 @@ Mossgrove_TrialWoods_Movement_M5:
 	walk_fast_right
 	step_end
 
-Mossgrove_TrialWoods_Movement_M6:
+Mossgrove_TrialWoods_Movement_M8:
 	jump_in_place_up
 	walk_fast_up
 	walk_fast_up
@@ -699,41 +808,53 @@ Mossgrove_TrialWoods_Movement_M6:
 	walk_fast_up
 	step_end
 
-Mossgrove_TrialWoods_Movement_M7:
-	walk_in_place_faster_left
-	walk_in_place_faster_up
-	walk_in_place_faster_right
-	walk_in_place_faster_down
-	walk_in_place_faster_left
-	walk_in_place_faster_up
-	walk_in_place_faster_right
-	walk_in_place_faster_down
-	walk_in_place_faster_left
-	walk_in_place_faster_up
-	walk_in_place_faster_right
-	walk_in_place_faster_down
-	step_end
-
-Mossgrove_TrialWoods_Movement_M8:
-	jump_2_down
-	step_end
-
 Mossgrove_TrialWoods_Movement_M9:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
+	walk_in_place_faster_left
+	walk_in_place_faster_up
+	walk_in_place_faster_right
+	walk_in_place_faster_down
+	walk_in_place_faster_left
+	walk_in_place_faster_up
+	walk_in_place_faster_right
+	walk_in_place_faster_down
+	walk_in_place_faster_left
+	walk_in_place_faster_up
+	walk_in_place_faster_right
+	walk_in_place_faster_down
 	step_end
 
 Mossgrove_TrialWoods_Movement_M10:
+	jump_2_down
+	step_end
+
+Mossgrove_TrialWoods_Movement_M11:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+Mossgrove_TrialWoods_Movement_M12:
 	delay_16
 	delay_16
 	delay_16
 	walk_in_place_faster_down
 	step_end
 
-Mossgrove_TrialWoods_Movement_M11:
+Mossgrove_TrialWoods_Movement_M13:
+	walk_in_place_faster_up
+	step_end
+
+Mossgrove_TrialWoods_Movement_M14:
+	jump_in_place_down
+	step_end
+
+Mossgrove_TrialWoods_Movement_M15:
+	walk_in_place_faster_down
+	step_end
+
+Mossgrove_TrialWoods_Movement_M16:
 	walk_down
 	walk_down
 	walk_down
@@ -742,12 +863,12 @@ Mossgrove_TrialWoods_Movement_M11:
 	walk_down
 	step_end
 
-Mossgrove_TrialWoods_Movement_M12:
+Mossgrove_TrialWoods_Movement_M17:
 	walk_right
 	walk_in_place_faster_up
 	step_end
 
-Mossgrove_TrialWoods_Movement_M13:
+Mossgrove_TrialWoods_Movement_M18:
 	walk_left
 	walk_in_place_faster_up
 	step_end
@@ -777,7 +898,7 @@ Mossgrove_TrialWoods_Text_NameROOT:
 	.string "{TM_DE}BITTERROOT$BITTERWURZ$"
 
 Mossgrove_TrialWoods_Text_Here:
-	tm_de 2362
+	tm_de 2421
 	.string "There you are! Welcome to the\n"
 	.string "BLOSSOM WOODS. Take a deep breath…\l"
 	.string "Doesn't it smell wonderful?\p"
@@ -788,7 +909,7 @@ Mossgrove_TrialWoods_Text_Here:
 	.string "right scent.$"
 
 Mossgrove_TrialWoods_Text_Task:
-	tm_de 2390
+	tm_de 2452
 	.string "That's your trial: find SIX\n"
 	.string "ingredients and put them into the\l"
 	.string "bowl on the altar in the north, in\l"
@@ -798,18 +919,49 @@ Mossgrove_TrialWoods_Text_Task:
 	.string "pockets of TRAINERS. Take this for\l"
 	.string "them!$"
 
+Mossgrove_TrialWoods_Text_Again:
+	tm_de 2383
+	.string "There you are again! The woods have\n"
+	.string "come to rest, and everything grows\l"
+	.string "in its old place.\p"
+	.string "A new try, a new BASKET. You\n"
+	.string "already know how it works!$"
+
+Mossgrove_TrialWoods_Text_LeaveAsk:
+	tm_de 2424
+	.string "Wait! During the trial, nobody may\n"
+	.string "leave the BLOSSOM WOODS.\p"
+	.string "If you go now, you have to give me\n"
+	.string "back the BASKET with all the\l"
+	.string "ingredients, and the trial starts\l"
+	.string "again from the beginning. Do you\l"
+	.string "really want to leave?$"
+
+Mossgrove_TrialWoods_Text_LeaveNo:
+	tm_de 2425
+	.string "Good! LILLIGANT likes people who\n"
+	.string "don't give up.$"
+
+Mossgrove_TrialWoods_Text_LeaveYes:
+	tm_de 2426
+	.string "All right. I'll take the BASKET and\n"
+	.string "put everything back where it\l"
+	.string "belongs.\p"
+	.string "Come back when you're ready. I'll\n"
+	.string "wait here!$"
+
 Mossgrove_TrialWoods_Text_GotBasket:
-	tm_de 2352
+	tm_de 2410
 	.string "{PLAYER} received the BASKET!$"
 
 Mossgrove_TrialWoods_Text_Rhyme0:
-	tm_de 2374
+	tm_de 2436
 	.string "And now listen carefully. This old\n"
 	.string "rhyme tells you what you need, and\l"
 	.string "in which order:$"
 
 Mossgrove_TrialWoods_Text_Rhyme:
-	tm_de 2373
+	tm_de 2435
 	.string "“First comes the DEW, so clear and\n"
 	.string "bright, then stir the GLOWCAP's\l"
 	.string "gentle light.\p"
@@ -820,7 +972,7 @@ Mossgrove_TrialWoods_Text_Rhyme:
 	.string "lets the TOTEM hear your call.”$"
 
 Mossgrove_TrialWoods_Text_Advice:
-	tm_de 2332
+	tm_de 2382
 	.string "Not everything that grows here\n"
 	.string "belongs in the bowl. So look\l"
 	.string "closely!\p"
@@ -829,12 +981,12 @@ Mossgrove_TrialWoods_Text_Advice:
 	.string "your team needs a rest.$"
 
 Mossgrove_TrialWoods_Text_AskRhyme:
-	tm_de 2337
+	tm_de 2389
 	.string "Shall I tell you the rhyme again,\n"
 	.string "and where to look?$"
 
 Mossgrove_TrialWoods_Text_Hints:
-	tm_de 2363
+	tm_de 2422
 	.string "The DEW lies in a lily at the pond\n"
 	.string "in the south east. The GLOWCAP\l"
 	.string "grows in the clearing in the south.\p"
@@ -846,12 +998,12 @@ Mossgrove_TrialWoods_Text_Hints:
 	.string "away if you beat them.$"
 
 Mossgrove_TrialWoods_Text_Heals:
-	tm_de 2361
+	tm_de 2420
 	.string "And now a little rest for your\n"
 	.string "team!$"
 
 Mossgrove_TrialWoods_Text_Ready:
-	tm_de 2371
+	tm_de 2433
 	.string "I can smell it from here! The\n"
 	.string "offering is perfect.\p"
 	.string "Go to the ALTAR and call LILLIGANT.\n"
@@ -860,324 +1012,372 @@ Mossgrove_TrialWoods_Text_Ready:
 	.string "I'll heal your team once more!$"
 
 Mossgrove_TrialWoods_Text_BasketFull:
-	tm_de 2338
+	tm_de 2391
 	.string "All six ingredients are in the\n"
 	.string "BASKET! Now to the ALTAR in the\l"
 	.string "north!$"
 
 Mossgrove_TrialWoods_Text_GotDEW:
-	tm_de 2353
+	tm_de 2411
 	.string "{PLAYER} put the MORNING DEW into\n"
 	.string "the BASKET!$"
 
 Mossgrove_TrialWoods_Text_GotGLOWCAP:
-	tm_de 2354
+	tm_de 2413
 	.string "{PLAYER} put the GLOWCAP into the\n"
 	.string "BASKET!$"
 
 Mossgrove_TrialWoods_Text_GotHONEY:
-	tm_de 2355
+	tm_de 2414
 	.string "{PLAYER} put the WILD HONEY into\n"
 	.string "the BASKET!$"
 
 Mossgrove_TrialWoods_Text_GotRESIN:
-	tm_de 2359
+	tm_de 2418
 	.string "{PLAYER} put the AMBER RESIN into\n"
 	.string "the BASKET!$"
 
 Mossgrove_TrialWoods_Text_GotMINT:
-	tm_de 2356
+	tm_de 2415
 	.string "{PLAYER} put the DREAM MINT into\n"
 	.string "the BASKET!$"
 
 Mossgrove_TrialWoods_Text_GotPETAL:
-	tm_de 2358
+	tm_de 2417
 	.string "{PLAYER} put the SUN PETAL into the\n"
 	.string "BASKET!$"
 
 Mossgrove_TrialWoods_Text_GotNETTLE:
-	tm_de 2357
+	tm_de 2416
 	.string "{PLAYER} put the STINGNETTLE into\n"
 	.string "the BASKET!$"
 
 Mossgrove_TrialWoods_Text_GotROOT:
-	tm_de 2360
+	tm_de 2419
 	.string "{PLAYER} put the BITTERROOT into\n"
 	.string "the BASKET!$"
 
 Mossgrove_TrialWoods_Text_DewLily:
-	tm_de 2342
+	tm_de 2396
 	.string "This lily stands in the shade.\n"
 	.string "Clear MORNING DEW still sparkles in\l"
 	.string "its blossom!$"
 
 Mossgrove_TrialWoods_Text_DryLily:
-	tm_de 2343
+	tm_de 2397
 	.string "A white lily. The sun has dried it\n"
 	.string "completely.$"
 
 Mossgrove_TrialWoods_Text_Glowcap:
-	tm_de 2349
+	tm_de 2407
 	.string "These mushrooms give off a soft\n"
 	.string "blue light. They must be GLOWCAPS!$"
 
 Mossgrove_TrialWoods_Text_GlowcapRest:
-	tm_de 2350
+	tm_de 2408
 	.string "The other GLOWCAPS should go on\n"
 	.string "glowing here.$"
 
 Mossgrove_TrialWoods_Text_RedFungi:
-	tm_de 2372
+	tm_de 2434
 	.string "Red mushrooms. They don't glow. One\n"
 	.string "of them is… blinking?$"
 
 Mossgrove_TrialWoods_Text_GoldFungi:
-	tm_de 2351
+	tm_de 2409
 	.string "Golden mushrooms! Do they glow, or\n"
 	.string "is that only the sun? You reach out\l"
 	.string "your hand…$"
 
 Mossgrove_TrialWoods_Text_Ambush:
-	tm_de 2336
+	tm_de 2387
 	.string "Those aren't mushrooms at all!$"
 
 Mossgrove_TrialWoods_Text_Stump:
-	tm_de 2388
+	tm_de 2450
 	.string "A gnarled root grows out of the\n"
 	.string "stump. It smells very bitter.$"
 
 Mossgrove_TrialWoods_Text_StumpEmpty:
-	tm_de 2389
+	tm_de 2451
 	.string "There's nothing left on the stump\n"
 	.string "but moss.$"
 
 Mossgrove_TrialWoods_Text_Nettle:
-	tm_de 2365
+	tm_de 2427
 	.string "A bush full of nettles. Ouch! One\n"
 	.string "leaf sticks to your sleeve.$"
 
 Mossgrove_TrialWoods_Text_NettleEmpty:
-	tm_de 2366
+	tm_de 2428
 	.string "Nettles. Once was enough.$"
 
 Mossgrove_TrialWoods_Text_Combee:
-	tm_de 2340
+	tm_de 2394
 	.string "COMBEE: Bzzzz!\p"
 	.string "The swarm is guarding the honey in\n"
 	.string "the tree. Do you want to take on\l"
 	.string "the strongest one?$"
 
 Mossgrove_TrialWoods_Text_CombeeBeaten:
-	tm_de 2341
+	tm_de 2395
 	.string "The swarm is impressed! It leaves a\n"
 	.string "piece of honeycomb for you.$"
 
 Mossgrove_TrialWoods_Text_HoneyTreeEmpty:
-	tm_de 2364
+	tm_de 2423
 	.string "It smells sweet here. The COMBEE\n"
 	.string "have flown on to the next flowers.$"
 
 Mossgrove_TrialWoods_Text_Oddish1:
-	tm_de 2367
+	tm_de 2429
 	.string "{TM_NAME}ODDISH: Oddish!\p"
 	.string "It has a sprig of mint in its\n"
 	.string "mouth! It giggles and runs away to\l"
 	.string "the EAST.$"
 
 Mossgrove_TrialWoods_Text_Oddish2:
-	tm_de 2368
+	tm_de 2430
 	.string "{TM_NAME}ODDISH: Odd-odd-oddish!\p"
 	.string "It wants to play tag! And off it\n"
 	.string "goes, to the honey tree in the\l"
 	.string "NORTH WEST.$"
 
 Mossgrove_TrialWoods_Text_Oddish3:
-	tm_de 2369
+	tm_de 2431
 	.string "{TM_NAME}ODDISH: Oddiii…\p"
 	.string "It's completely out of breath.\n"
 	.string "You've won! It gives you its mint\l"
 	.string "as a prize.$"
 
 Mossgrove_TrialWoods_Text_OddishHappy:
-	tm_de 2370
+	tm_de 2432
 	.string "ODDISH rubs against your leg. It's\n"
 	.string "happy!$"
 
 Mossgrove_TrialWoods_Text_FloraIntro:
-	tm_de 2348
+	tm_de 2406
 	.string "You're looking for something bright\n"
 	.string "and yellow, aren't you? You'll have\l"
 	.string "to earn it!$"
 
 Mossgrove_TrialWoods_Text_FloraDefeat:
-	tm_de 2346
+	tm_de 2404
 	.string "My garden is wilting!$"
 
 Mossgrove_TrialWoods_Text_FloraGives:
-	tm_de 2347
+	tm_de 2405
 	.string "You've got a green thumb for\n"
 	.string "battles! Here, a petal of my most\l"
 	.string "beautiful sunflower.$"
 
 Mossgrove_TrialWoods_Text_FloraAfter:
-	tm_de 2345
+	tm_de 2403
 	.string "The lilies here close when the sun\n"
 	.string "shines on them. Only the one in the\l"
 	.string "shade on the other side of the pond\l"
 	.string "still has dew.$"
 
 Mossgrove_TrialWoods_Text_TillIntro:
-	tm_de 2394
+	tm_de 2456
 	.string "I've found something golden! You'll\n"
 	.string "only get it if you beat my bugs!$"
 
 Mossgrove_TrialWoods_Text_TillDefeat:
-	tm_de 2392
+	tm_de 2454
 	.string "Squashed!$"
 
 Mossgrove_TrialWoods_Text_TillGives:
-	tm_de 2393
+	tm_de 2455
 	.string "A promise is a promise. This RESIN\n"
 	.string "comes from the oldest tree in the\l"
 	.string "woods. It sticks to everything!$"
 
 Mossgrove_TrialWoods_Text_TillAfter:
-	tm_de 2391
+	tm_de 2453
 	.string "My hand is still stuck to my net.\n"
 	.string "Oh well.$"
 
 Mossgrove_TrialWoods_Text_RunaIntro:
-	tm_de 2377
+	tm_de 2439
 	.string "Halt! The ALTAR lies ahead. I make\n"
 	.string "sure that nobody wakes the TOTEM\l"
 	.string "just for fun!$"
 
 Mossgrove_TrialWoods_Text_RunaDefeat:
-	tm_de 2376
+	tm_de 2438
 	.string "You're serious about it!$"
 
 Mossgrove_TrialWoods_Text_RunaAfter:
-	tm_de 2375
+	tm_de 2437
 	.string "The rhyme is carved into the sign\n"
 	.string "next to the ALTAR. If you mix\l"
 	.string "something up, simply start again.$"
 
 Mossgrove_TrialWoods_Text_SignTrial:
-	tm_de 2381
+	tm_de 2443
 	.string "BLOSSOM WOODS\p"
 	.string "Place of the first totem trial\p"
 	.string "NORTH EAST: ALTAR\p"
 	.string "SOUTH EAST: POND$"
 
 Mossgrove_TrialWoods_Text_SignRecipe:
-	tm_de 2380
+	tm_de 2442
 	.string "An old rhyme is carved into the\n"
 	.string "wood:$"
 
 Mossgrove_TrialWoods_Text_AltarMissing:
-	tm_de 2335
+	tm_de 2386
 	.string "An altar covered in moss, with an\n"
 	.string "empty bowl on top.\p"
 	.string "Something is still missing…$"
 
 Mossgrove_TrialWoods_Text_AltarAsk:
-	tm_de 2333
+	tm_de 2384
 	.string "The bowl on the altar is empty. You\n"
 	.string "have everything you need.\p"
 	.string "Do you want to put the ingredients\n"
 	.string "in?$"
 
 Mossgrove_TrialWoods_Text_WhatNext:
-	tm_de 2398
+	tm_de 2460
 	.string "What goes into the bowl?$"
 
 Mossgrove_TrialWoods_Text_Step1:
-	tm_de 2382
+	tm_de 2444
 	.string "Clear drops collect at the bottom\n"
 	.string "of the bowl.$"
 
 Mossgrove_TrialWoods_Text_Step2:
-	tm_de 2383
+	tm_de 2445
 	.string "The water begins to glow!$"
 
 Mossgrove_TrialWoods_Text_Step3:
-	tm_de 2384
+	tm_de 2446
 	.string "It smells sweet. A few leaves start\n"
 	.string "to rustle.$"
 
 Mossgrove_TrialWoods_Text_Step4:
-	tm_de 2385
+	tm_de 2447
 	.string "The brew turns thick and golden.$"
 
 Mossgrove_TrialWoods_Text_Step5:
-	tm_de 2386
+	tm_de 2448
 	.string "A fresh breeze blows through the\n"
 	.string "clearing.$"
 
 Mossgrove_TrialWoods_Text_Step6:
-	tm_de 2387
+	tm_de 2449
 	.string "The petal melts like sunlight. The\n"
 	.string "scent rises and fills the whole\l"
 	.string "forest!$"
 
 Mossgrove_TrialWoods_Text_WrongPart:
-	tm_de 2399
+	tm_de 2461
 	.string "Pffft! The brew hisses and turns\n"
 	.string "grey. That was wrong!\p"
 	.string "Luckily, there's enough left in the\n"
 	.string "BASKET. Start again?$"
 
 Mossgrove_TrialWoods_Text_ScentHeals:
-	tm_de 2379
+	tm_de 2441
 	.string "The scent gives your POKéMON new\n"
 	.string "strength!$"
 
 Mossgrove_TrialWoods_Text_CallAgain:
-	tm_de 2339
+	tm_de 2393
 	.string "The scent still hangs in the air.\p"
 	.string "Do you want to call the TOTEM\n"
 	.string "POKéMON?$"
 
 Mossgrove_TrialWoods_Text_Rustling:
-	tm_de 2378
+	tm_de 2440
 	.string "The ground trembles… Petals are\n"
 	.string "flying in from everywhere!$"
 
 Mossgrove_TrialWoods_Text_TotemAppears:
-	tm_de 2395
+	tm_de 2457
 	.string "TOTEM LILLIGANT dances out of the\n"
 	.string "sea of blossoms and challenges you!$"
 
 Mossgrove_TrialWoods_Text_TotemBeaten:
-	tm_de 2396
+	tm_de 2458
 	.string "LILLIGANT curtsies to you. You have\n"
 	.string "passed its trial!$"
 
 Mossgrove_TrialWoods_Text_TotemLost:
-	tm_de 2397
+	tm_de 2459
 	.string "LILLIGANT turns away and vanishes\n"
 	.string "among the blossoms.\p"
 	.string "But the scent still hangs in the\n"
 	.string "air…$"
 
 Mossgrove_TrialWoods_Text_YouDidIt:
-	tm_de 2400
+	tm_de 2462
 	.string "I saw everything! LILLIGANT hasn't\n"
 	.string "danced like that for years!\p"
 	.string "{PLAYER}, you've passed the TRIAL\n"
 	.string "OF THE GRASS! Please take this. It\l"
 	.string "was lying among the petals.$"
 
+Mossgrove_TrialWoods_Text_BasketBack:
+	tm_de 2390
+	.string "The BASKET and what is left of the\n"
+	.string "ingredients stay here with me. The\l"
+	.string "woods will need them for the next\l"
+	.string "one who comes.$"
+
+Mossgrove_TrialWoods_Text_BasketGone:
+	tm_de 2392
+	.string "{PLAYER} gave back the BASKET with\n"
+	.string "all the ingredients.$"
+
+Mossgrove_TrialWoods_Text_AnEgg:
+	tm_de 2388
+	.string "Wait… There, in the bowl on the\n"
+	.string "ALTAR! That's an EGG!\p"
+	.string "LILLIGANT has left it there. I've\n"
+	.string "never seen it do that before!$"
+
+Mossgrove_TrialWoods_Text_EggMoves:
+	tm_de 2399
+	.string "The EGG wobbles. It glitters\n"
+	.string "strangely in the light.$"
+
+Mossgrove_TrialWoods_Text_GotEgg:
+	tm_de 2412
+	.string "{PLAYER} received the TOTEM's EGG!$"
+
+Mossgrove_TrialWoods_Text_EggToPC:
+	tm_de 2401
+	.string "Your team is full. The EGG was sent\n"
+	.string "to a BOX in the PC.$"
+
+Mossgrove_TrialWoods_Text_EggNoRoom:
+	tm_de 2400
+	.string "Oh, you have no room for it,\n"
+	.string "neither in your team nor in your\l"
+	.string "BOXES. I'll keep the EGG warm at my\l"
+	.string "place. Come and get it!$"
+
+Mossgrove_TrialWoods_Text_EggGift:
+	tm_de 2398
+	.string "It has entrusted its child to you.\n"
+	.string "Carry it with you, then it'll hatch\l"
+	.string "some day. Something very special\l"
+	.string "must be in there!$"
+
 Mossgrove_TrialWoods_Text_Farewell:
-	tm_de 2344
-	.string "This was only the first trial.\n"
-	.string "Other TOTEM POKéMON are waiting out\l"
-	.string "there, and not all of them love\l"
-	.string "flowers!\p"
+	tm_de 2402
+	.string "And one more thing: SERICA, the\n"
+	.string "LEADER of the GYM in MOSSGROVE, is\l"
+	.string "back. She only opens her door to\l"
+	.string "those who have passed this trial.\l"
+	.string "So to you!\p"
 	.string "I'm going home now. You're always\n"
 	.string "welcome at my place!$"
 
 Mossgrove_TrialWoods_Text_AltarDone:
-	tm_de 2334
+	tm_de 2385
 	.string "The bowl is empty. A single petal\n"
 	.string "lies in it. It smells of summer.$"

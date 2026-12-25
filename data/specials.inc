@@ -652,3 +652,6 @@ gSpecials::
 	def_special Tourmaline_SetCampfire
 	def_special Tourmaline_BufferTrialBasket
 	def_special Tourmaline_TrialPetals
+	def_special Tourmaline_EndTrial
+	def_special Tourmaline_ResetTrial
+	def_special Tourmaline_GiveTotemEgg

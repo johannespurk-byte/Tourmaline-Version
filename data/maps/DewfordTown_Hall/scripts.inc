@@ -255,28 +255,28 @@ DewfordTown_Hall_EventScript_ReceivedSludgeBomb::
 	end
 
 DewfordTown_Hall_Text_CantImagineLifeWithoutTrend:
-	tm_de 598
+	tm_de 599
 	.string "What's in vogue? Why, it has to be\n"
 	.string "“{STR_VAR_1}”!\p"
 	.string "I can't imagine what life would be like\n"
 	.string "without “{STR_VAR_1}”!$"
 
 DewfordTown_Hall_Text_GettingBoredOfTrend:
-	tm_de 602
+	tm_de 603
 	.string "What's in vogue? Why, it has to be\n"
 	.string "“{STR_VAR_1}”!\p"
 	.string "But I'm getting kind of bored with it.\p"
 	.string "I should look for the next big thing.$"
 
 DewfordTown_Hall_Text_TeachingMonAboutTrend:
-	tm_de 613
+	tm_de 614
 	.string "I'm teaching my POKéMON about\n"
 	.string "“{STR_VAR_1},”\l"
 	.string "but it's not going well.\p"
 	.string "It's a bit too much, I think.$"
 
 DewfordTown_Hall_Text_DeepLinkBetweenXAndY:
-	tm_de 601
+	tm_de 602
 	.string "I'm studying up on the hip and trendy\n"
 	.string "“{STR_VAR_1}” now.\p"
 	.string "Is it true that there's a deep link\n"
@@ -284,33 +284,33 @@ DewfordTown_Hall_Text_DeepLinkBetweenXAndY:
 	.string "and “{STR_VAR_2}”?$"
 
 DewfordTown_Hall_Text_MyHunchWasRight:
-	tm_de 608
+	tm_de 609
 	.string "Oh!\n"
 	.string "So, my hunch was right!\p"
 	.string "I'm one step closer to being hip and\n"
 	.string "happening, yowza!$"
 
 DewfordTown_Hall_Text_NotEasyToKeepUp:
-	tm_de 609
+	tm_de 610
 	.string "What?!\n"
 	.string "Is that so?!\p"
 	.string "It's not easy for an older fellow like\n"
 	.string "me to keep up with trends!$"
 
 DewfordTown_Hall_Text_TVShowAboutTrend:
-	tm_de 612
+	tm_de 613
 	.string "This whole business about\n"
 	.string "“{STR_VAR_1}”…\l"
 	.string "Isn't there a TV show on it?$"
 
 DewfordTown_Hall_Text_IsTrendMorePopularAcrossSea:
-	tm_de 605
+	tm_de 606
 	.string "Across the sea…\p"
 	.string "Is “{STR_VAR_1}”\n"
 	.string "even more popular?$"
 
 DewfordTown_Hall_Text_CollectTrendMerchandise:
-	tm_de 599
+	tm_de 600
 	.string "I collect official\n"
 	.string "“{STR_VAR_1}”\l"
 	.string "licensed merchandise.\p"
@@ -325,7 +325,7 @@ DewfordTown_Hall_Text_CollectTrendMerchandise:
 	.string "I'm not sharing anything with you!$"
 
 DewfordTown_Hall_Text_BooksAboutTrend:
-	tm_de 596
+	tm_de 597
 	.string "IDENTIFYING GOOD\n"
 	.string "“{STR_VAR_1}” &\l"
 	.string "BAD “{STR_VAR_1}”…\p"
@@ -338,27 +338,27 @@ DewfordTown_Hall_Text_BooksAboutTrend:
 	.string "“{STR_VAR_1}.”$"
 
 DewfordTown_Hall_Text_TrendsScream:
-	tm_de 616
+	tm_de 617
 	.string "“{STR_VAR_1}'S\n"
 	.string "SCREAM” is the title.$"
 
 DewfordTown_Hall_Text_TrendsSmile:
-	tm_de 617
+	tm_de 618
 	.string "“{STR_VAR_1}'S\n"
 	.string "SMILE” is the title.$"
 
 DewfordTown_Hall_Text_LastTrend:
-	tm_de 606
+	tm_de 607
 	.string "It's titled “THE LAST\n"
 	.string "{STR_VAR_1}”.$"
 
 DewfordTown_Hall_Text_BirthOfTrend:
-	tm_de 595
+	tm_de 596
 	.string "It's titled “THE BIRTH OF\n"
 	.string "{STR_VAR_1}”.$"
 
 DewfordTown_Hall_Text_SawTrendCoolestThing:
-	tm_de 611
+	tm_de 612
 	.string "I saw “{STR_VAR_1}”!\n"
 	.string "Cool, huh?\p"
 	.string "It's, like, the coolest thing going!\p"
@@ -366,7 +366,7 @@ DewfordTown_Hall_Text_SawTrendCoolestThing:
 	.string "It was the real thing, oh yeah!$"
 
 DewfordTown_Hall_Text_AllegedTrendNotAuthentic:
-	tm_de 594
+	tm_de 595
 	.string "Oh, no, no, no.\p"
 	.string "That alleged\n"
 	.string "“{STR_VAR_1}”\l"
@@ -377,7 +377,7 @@ DewfordTown_Hall_Text_AllegedTrendNotAuthentic:
 	.string "Ah, no matter. It's astonishing!$"
 
 DewfordTown_Hall_Text_ComposedTrendThemeSong:
-	tm_de 600
+	tm_de 601
 	.string "Hey, listen, I composed a theme song\n"
 	.string "for “{STR_VAR_1}.”\p"
 	.string "“{STR_VAR_1}”\n"
@@ -390,7 +390,7 @@ DewfordTown_Hall_Text_ComposedTrendThemeSong:
 	.string "{STR_VAR_1}!$"
 
 DewfordTown_Hall_Text_WorkOnYourSinging:
-	tm_de 619
+	tm_de 620
 	.string "… …\p"
 	.string "I dare say, chap, it would pay for you\n"
 	.string "to work on your singing before you\l"
@@ -398,14 +398,14 @@ DewfordTown_Hall_Text_WorkOnYourSinging:
 	.string "“{STR_VAR_1}.”$"
 
 DewfordTown_Hall_Text_OrganizeTrendParty:
-	tm_de 610
+	tm_de 611
 	.string "Anyway, as I was saying earlier, we\n"
 	.string "should get together and organize a\l"
 	.string "“{STR_VAR_1}” party\l"
 	.string "on the island.$"
 
 DewfordTown_Hall_Text_BrilliantIndeed:
-	tm_de 597
+	tm_de 598
 	.string "Oh, a smashing good idea!\p"
 	.string "It will settle once and for all\n"
 	.string "who is the best at\l"
@@ -415,7 +415,7 @@ DewfordTown_Hall_Text_BrilliantIndeed:
 	.string "around “{STR_VAR_1}”!$"
 
 DewfordTown_Hall_Text_TrendHasBecomePartOfLife:
-	tm_de 614
+	tm_de 615
 	.string "I was thinking, though…\p"
 	.string "Wouldn't you agree that\n"
 	.string "“{STR_VAR_1}” has\l"
@@ -423,7 +423,7 @@ DewfordTown_Hall_Text_TrendHasBecomePartOfLife:
 	.string "being a part of our daily lives?$"
 
 DewfordTown_Hall_Text_TrendWeighsHeavilyOnMind:
-	tm_de 615
+	tm_de 616
 	.string "Beg pardon?\n"
 	.string "That much, what?\p"
 	.string "However, it's true that\n"
@@ -435,13 +435,13 @@ DewfordTown_Hall_Text_TrendWeighsHeavilyOnMind:
 	.string "PROFESSOR, old sport!$"
 
 DewfordTown_Hall_Text_IfWeTeamUpWellBeInvincible:
-	tm_de 604
+	tm_de 605
 	.string "If you and me team up as a combo,\n"
 	.string "we'll be invincible when it comes to all\l"
 	.string "things “{STR_VAR_1}”!$"
 
 DewfordTown_Hall_Text_WellBeTrendDuo:
-	tm_de 618
+	tm_de 619
 	.string "Spot on, my friend!\p"
 	.string "We shall be the\n"
 	.string "“{STR_VAR_1}” DUO!\p"
@@ -449,7 +449,7 @@ DewfordTown_Hall_Text_WellBeTrendDuo:
 	.string "Hahahah!$"
 
 DewfordTown_Hall_Text_GiveYouSludgeBomb:
-	tm_de 603
+	tm_de 604
 	.string "For me, SLUDGE BOMB is at the peak\n"
 	.string "of popularity. It's the one.\p"
 	.string "Hunh? You're telling me that you don't\n"
@@ -458,7 +458,7 @@ DewfordTown_Hall_Text_GiveYouSludgeBomb:
 	.string "I'll give you one.$"
 
 DewfordTown_Hall_Text_LoveSludgeBombButTrendInToo:
-	tm_de 607
+	tm_de 608
 	.string "I love SLUDGE BOMB.\p"
 	.string "But POKéMON with the move\n"
 	.string "“{STR_VAR_1}”\l"

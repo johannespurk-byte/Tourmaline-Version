@@ -250,6 +250,60 @@
     },
     {
       "type": "trigger",
+      "x": 16,
+      "y": 2,
+      "elevation": 3,
+      "var": "VAR_CORALIA_ROUTES",
+      "var_value": "3",
+      "script": "CoraliaIsle_EventScript_LinneaFirst"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 2,
+      "elevation": 3,
+      "var": "VAR_CORALIA_ROUTES",
+      "var_value": "3",
+      "script": "CoraliaIsle_EventScript_LinneaFirst"
+    },
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 2,
+      "elevation": 3,
+      "var": "VAR_CORALIA_ROUTES",
+      "var_value": "3",
+      "script": "CoraliaIsle_EventScript_LinneaFirst"
+    },
+    {
+      "type": "trigger",
+      "x": 19,
+      "y": 2,
+      "elevation": 3,
+      "var": "VAR_CORALIA_ROUTES",
+      "var_value": "3",
+      "script": "CoraliaIsle_EventScript_LinneaFirst"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 2,
+      "elevation": 3,
+      "var": "VAR_CORALIA_ROUTES",
+      "var_value": "3",
+      "script": "CoraliaIsle_EventScript_LinneaFirst"
+    },
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 2,
+      "elevation": 3,
+      "var": "VAR_CORALIA_ROUTES",
+      "var_value": "3",
+      "script": "CoraliaIsle_EventScript_LinneaFirst"
+    },
+    {
+      "type": "trigger",
       "x": 38,
       "y": 10,
       "elevation": 3,

@@ -14,7 +14,7 @@ import grove_rooms
 import trial_art
 import island_art as art
 from home_art import BLUE, GOLD, GREY, LEAF, LILAC, MINT, OAK, PINK, RED, WALNUT, WHITE
-from make_island import MB_DOOR, SEC, Primary, blend, cobbles, register
+from make_island import MB_DOOR, MB_NORTH_DOOR, SEC, Primary, blend, cobbles, register
 from tsbuild import Builder
 
 W, H = 184, 110
@@ -50,6 +50,7 @@ SIGNS = dict(village=(47, 62), west=(24, 62), pier=(42, 95), trail=(42, 55), coa
              grove=(101, 25), arena=(119, 21), trail_end=(90, 24), sands=(12, 59),
              woods=(132, 30), trial=(145, 27), recipe=(162, 14))
 GROVE_DOORS = dict(center=(110, 34), mart=(120, 34), house1=(107, 19), house2=(129, 27), house3=(104, 40), house4=(127, 40), herbs=(129, 19))
+ARENA = (113, 15)
 ARENA_DOOR = ((116, 20), (117, 20))
 FIRE = (52, 92)                                          # the flame; the logs lie around it
 PIER = (43, 95, 4, 9)
@@ -394,7 +395,9 @@ class World:
         self.path((129, 28), (139, 28))                  # to the woods in the east
         for y in (26, 30):
             self.put(trial_art.pole(), 133, y, over=1)
-        self.put(beach.arena(), 112, 15, over=1)
+        self.put(beach.arena(), *ARENA, over=1)
+        for x, y in ARENA_DOOR:
+            self.solid[y][x] = False
         self.put(beach.well(), 116, 29)
         self.put(beach.stump(), 104, 23); self.put(beach.stump(), 122, 40); self.put(beach.stump(), 105, 29)
         for x, y in ((109, 24), (119, 24), (109, 38), (122, 38)):
@@ -493,6 +496,11 @@ class World:
                 x0, y0, w, h = MAPS[name][:4]
                 blocks = [self.cell(b, x, y, door, plain, grass, sand, stone, line, green) for y in range(y0, y0 + h) for x in range(x0, x0 + w)]
                 self.out[name] = blocks
+            if 'Mossgrove' in names:                     # the door of the GYM with its padlock, for the script of the map
+                x, y = ARENA
+                self.mid.paste(beach.arena(True).crop((0, 16, 128, 96)), (x * 16, y * 16 + 16))
+                self.locked = {c: self.cell(b, *c, door, plain, grass, sand, stone, line, green) & 1023 for c in self.area(x + 3, y + 4, 2, 2)}
+                self.mid.paste(beach.arena().crop((0, 16, 128, 96)), (x * 16, y * 16 + 16))
             b.build(SEC + folder)
             for name in names:
                 x0, y0, w, h, lname, layout = MAPS[name]
@@ -554,6 +562,8 @@ class World:
                     low = P.picture(m)
             if planks or self.solid[y][x]:
                 beh = 0
+            if (x, y) in ARENA_DOOR:
+                beh = MB_NORTH_DOOR
             n = b.cell(low, mid if high is None else None, high, beh, base=base if low else P.meta[m][:4], merge=mid if high is not None else None)
         return n | (1 if self.solid[y][x] else 0) << 10 | z << 12
 

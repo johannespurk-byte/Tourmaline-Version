@@ -59,6 +59,7 @@
 #define FLAG_TEMP_HIDE_ODDISH_2       FLAG_TEMP_16
 #define FLAG_TEMP_HIDE_ODDISH_3       FLAG_TEMP_17
 #define FLAG_TEMP_HIDE_TANGELA        FLAG_TEMP_18
+#define FLAG_TEMP_HIDE_EGG            FLAG_TEMP_19
 #define NUM_TEMP_FLAGS   (TEMP_FLAGS_END - TEMP_FLAGS_START + 1)
 
 #if IS_FRLG
@@ -81,9 +82,9 @@
 #define FLAG_RECEIVED_POKE_VIAL 0x2B // Tourmaline: from the rivals in MOSSGROVE
 #define FLAG_ITEM_TRIAL_SUPER_POTION 0x2C // Tourmaline
 #define FLAG_ITEM_TRIAL_FRIEND_BALL 0x2D // Tourmaline
-#define FLAG_UNUSED_0x02E    0x2E // Unused Flag
-#define FLAG_UNUSED_0x02F    0x2F // Unused Flag
-#define FLAG_UNUSED_0x030    0x30 // Unused Flag
+#define FLAG_TRIAL_RESTARTED 0x2E // Tourmaline: the player has left the first totem trial before its end
+#define FLAG_RECEIVED_TOTEM_EGG 0x2F // Tourmaline: the shiny PETILIL of totem LILLIGANT
+#define FLAG_RECEIVED_TM_SILK_SNARE 0x30 // Tourmaline: from SERICA
 #define FLAG_UNUSED_0x031    0x31 // Unused Flag
 #define FLAG_UNUSED_0x032    0x32 // Unused Flag
 #define FLAG_UNUSED_0x033    0x33 // Unused Flag

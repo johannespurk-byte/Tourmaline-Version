@@ -37,7 +37,7 @@ Route110_TrickHousePuzzle1_EventScript_Robin::
 	end
 
 Route110_TrickHousePuzzle1_Text_WroteSecretCodeLockOpened::
-	tm_de 3386
+	tm_de 3448
 	.string "{PLAYER} wrote down the secret code\n"
 	.string "on the door.\p"
 	.string "“TRICK MASTER is fabulous.”\n"
@@ -45,43 +45,43 @@ Route110_TrickHousePuzzle1_Text_WroteSecretCodeLockOpened::
 	.string "The lock clicked open!$"
 
 Route110_TrickHousePuzzle1_Text_SallyIntro:
-	tm_de 3384
+	tm_de 3446
 	.string "I'll hack and slash my way to victory\n"
 	.string "with the CUT we just learned!$"
 
 Route110_TrickHousePuzzle1_Text_SallyDefeat:
-	tm_de 3383
+	tm_de 3445
 	.string "Why are you so serious?$"
 
 Route110_TrickHousePuzzle1_Text_SallyPostBattle:
-	tm_de 3385
+	tm_de 3447
 	.string "I never get tired of hacking\n"
 	.string "and slashing!$"
 
 Route110_TrickHousePuzzle1_Text_EddieIntro:
-	tm_de 3378
+	tm_de 3440
 	.string "I wandered into this weird house\n"
 	.string "by accident…$"
 
 Route110_TrickHousePuzzle1_Text_EddieDefeat:
-	tm_de 3377
+	tm_de 3439
 	.string "And now I've lost…$"
 
 Route110_TrickHousePuzzle1_Text_EddiePostBattle:
-	tm_de 3379
+	tm_de 3441
 	.string "I lost my way, I lost a battle, and I'm\n"
 	.string "now even more lost… I can't get out…$"
 
 Route110_TrickHousePuzzle1_Text_RobinIntro:
-	tm_de 3381
+	tm_de 3443
 	.string "Just who is the TRICK MASTER?$"
 
 Route110_TrickHousePuzzle1_Text_RobinDefeat:
-	tm_de 3380
+	tm_de 3442
 	.string "I lost while I was lost in thought!$"
 
 Route110_TrickHousePuzzle1_Text_RobinPostBattle:
-	tm_de 3382
+	tm_de 3444
 	.string "You're strong!\n"
 	.string "Just who are you?$"
 

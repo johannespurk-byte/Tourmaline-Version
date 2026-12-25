@@ -20,16 +20,16 @@ Mossgrove_House2_EventScript_Seedot::
 	end
 
 Mossgrove_House2_Text_Mother:
-	tm_de 2275
+	tm_de 2319
 	.string "We have to count our nuts every\n"
 	.string "evening. One of them is always a\l"
 	.string "SEEDOT!$"
 
 Mossgrove_House2_Text_Child:
-	tm_de 2274
+	tm_de 2318
 	.string "I nearly cracked it! It was not\n"
 	.string "happy…$"
 
 Mossgrove_House2_Text_Seedot:
-	tm_de 2276
+	tm_de 2320
 	.string "{TM_NAME}SEEDOT: Doot?$"

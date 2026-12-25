@@ -141,6 +141,9 @@ const u16 gMetatileAttributes_TmGroveCenter[] = INCBIN_U16("data/tilesets/second
 const u16 gMetatiles_TmGroveMart[] = INCBIN_U16("data/tilesets/secondary/tm_grove_mart/metatiles.bin");
 const u16 gMetatileAttributes_TmGroveMart[] = INCBIN_U16("data/tilesets/secondary/tm_grove_mart/metatile_attributes.bin");
 
+const u16 gMetatiles_TmGroveGym[] = INCBIN_U16("data/tilesets/secondary/tm_grove_gym/metatiles.bin");
+const u16 gMetatileAttributes_TmGroveGym[] = INCBIN_U16("data/tilesets/secondary/tm_grove_gym/metatile_attributes.bin");
+
 const u16 gMetatiles_BrendansMaysHouse[] = INCBIN_U16("data/tilesets/secondary/brendans_mays_house/metatiles.bin");
 const u16 gMetatileAttributes_BrendansMaysHouse[] = INCBIN_U16("data/tilesets/secondary/brendans_mays_house/metatile_attributes.bin");
 

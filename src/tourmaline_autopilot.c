@@ -1021,6 +1021,7 @@ static void ApPlacesFrame(void)
 #include "event_object_movement.h"
 #include "fieldmap.h"
 #include "wild_encounter_ow.h"
+#include "constants/event_objects.h"
 #include "constants/moves.h"
 #define WALK(x, y) {x, y, 0}
 #define KEY(k)     {-1, -1, k}   // press a key once
@@ -1037,6 +1038,12 @@ static void ApPlacesFrame(void)
 #define PARTY      {-12, 0, 0}   // two strong POKéMON
 #define TEXT(i)    {-13, i, 0}   // a text with speakers
 #define ENGLISH    {-14, 0, 0}
+#define GOTO(x, y) {-15, x, y}   // finds the way itself, around people and webs; goes on if there is none
+#define SET(v, n)  {-16, n, v}   // a variable
+#define ANSWER(k)  {-17, 0, k}   // the button for the next script instead of A
+#define STATE      {-18, 0, 0}   // writes the first totem trial, the badge and the party to the log
+#define HATCH      {-19, 0, 0}   // the EGGS of the party hatch after the next steps
+#define FULL       {-20, 0, 0}   // a full party
 #if TOURMALINE_AUTOPILOT == 27 // the names of speakers in the name box
 extern const u8 MossdeepCity_Gym_Text_ExplainCalmMind[], LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon[];
 extern const u8 LilycoveCity_PokemonCenter_1F_Text_Zigzagoon[], SlateportCity_Text_BigSmileForCamera[], gTVPokemonTodayFailedText00[], ContestLiveUpdates_Text_Intro[], MatchCall_Text_TateLiza_Preparing[], PetalburgCity_Text_GymSign[];
@@ -1071,9 +1078,33 @@ static const s16 sWay[][3] =
     WARP(MAP_MOSSGROVE_HERB_SHOP, 3, 5), SHOT, WALK(3, 4), KEY(DPAD_UP), KEY(A_BUTTON), SHOT, WARP(MAP_MOSSGROVE_MART, 4, 3), KEY(DPAD_LEFT), SHOT, WALK(3, 3), KEY(DPAD_LEFT), KEY(A_BUTTON),
     WARP(MAP_MOSSGROVE_HOUSE1, 3, 6), SHOT, WARP(MAP_MOSSGROVE_HOUSE2, 3, 6), SHOT, WARP(MAP_MOSSGROVE_HOUSE3, 3, 6), SHOT, WARP(MAP_MOSSGROVE_HOUSE4, 3, 6), SHOT,
     OLDSAVE, WAIT(200), SHOT,
+#elif defined(AP_LEAVE) // the first totem trial: leaving is asked, giving up starts it again, a lost battle does not lead out of the woods
+    GIVE, SET(VAR_CORALIA_TRIAL, 1), WARP(MAP_MOSSGROVE_TRIAL_WOODS, 0, 20), WAIT(60), WALK(2, 20), WAIT(30), STATE, GOTO(5, 34), KEY(DPAD_LEFT), KEY(A_BUTTON), WAIT(60), STATE,
+    GOTO(3, 20), SHOT, ANSWER(B_BUTTON), WALK(1, 20), WAIT(30), SHOT, STATE, LOSE(0), WAIT(300), SHOT, STATE,
+    ANSWER(A_BUTTON), GOTO(2, 20), WALK(1, 20), WAIT(60), SHOT, STATE, WALK(39, 20), PUSH(DPAD_RIGHT), WALK(2, 20), WAIT(30), SHOT, STATE,
+    WARP(MAP_MOSSGROVE, 20, 14), WAIT(60), STATE, // out in any other way
+#elif defined(AP_GATE) // nobody gets to MOSSGROVE before the battle against LINNEA at the lighthouse
+    GIVE, SET(VAR_CORALIA_LAB, 3), WARP(MAP_CORALIA_ISLE, 18, 4), WAIT(60), WALK(18, 2), WAIT(60), SHOT, STATE,
+    WARP(MAP_CORALIA_ISLE_COAST, 37, 27), WAIT(60), WALK(37, 25), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), SHOT, HAS(ITEM_SOOTHE_BELL),
+    WARP(MAP_CORALIA_ISLE, 18, 4), WAIT(60), WALK(18, 1), PUSH(DPAD_UP), WAIT(60), STATE, SHOT,
+#elif defined(AP_GYM) // the GYM of MOSSGROVE: closed before the trial, then the shortest way through the webs (gym_plan.py), all TRAINERS and SERICA
+    GIVE, SET(VAR_CORALIA_TRIAL, 3), SET(VAR_CORALIA_LAB, 4), WARP(MAP_MOSSGROVE, 20, 14), WAIT(60), WALK(20, 13), KEY(DPAD_UP), KEY(DPAD_UP), WAIT(60), KEY(A_BUTTON), WAIT(60), SHOT, STATE,
+    SET(VAR_CORALIA_TRIAL, 4), WARP(MAP_MOSSGROVE, 20, 14), WAIT(60), KEY(DPAD_RIGHT), WAIT(30), SHOT, WALK(20, 13), PUSH(DPAD_UP), WAIT(60), SHOT, GOTO(12, 25), KEY(DPAD_RIGHT), KEY(A_BUTTON), WAIT(60),
+    GOTO(10, 20), GOTO(10, 15), GOTO(9, 13), KEY(DPAD_LEFT), KEY(A_BUTTON), WAIT(40), SHOT, GOTO(10, 20), GOTO(12, 18), KEY(DPAD_RIGHT), KEY(A_BUTTON), WAIT(40), GOTO(5, 20), WAIT(60), SHOT,
+    GOTO(3, 16), WAIT(60), SHOT, GOTO(5, 9), WAIT(60), SHOT, GOTO(2, 8), KEY(DPAD_LEFT), KEY(A_BUTTON), WAIT(40), SHOT, GOTO(3, 15), GOTO(3, 20), GOTO(10, 20), GOTO(12, 18), KEY(DPAD_RIGHT), KEY(A_BUTTON), WAIT(40),
+    GOTO(10, 15), GOTO(9, 13), KEY(DPAD_LEFT), KEY(A_BUTTON), WAIT(40), GOTO(10, 20), GOTO(12, 18), KEY(DPAD_RIGHT), KEY(A_BUTTON), WAIT(40), SHOT, GOTO(3, 20), GOTO(3, 15), GOTO(10, 15), GOTO(18, 16), WAIT(60), SHOT,
+    GOTO(16, 9), WAIT(60), SHOT, GOTO(17, 15), GOTO(10, 15), GOTO(3, 15), GOTO(3, 20), GOTO(10, 20), GOTO(12, 18), KEY(DPAD_RIGHT), KEY(A_BUTTON), WAIT(40), GOTO(10, 15), GOTO(9, 13), KEY(DPAD_LEFT), KEY(A_BUTTON), WAIT(40),
+    GOTO(10, 20), GOTO(12, 18), KEY(DPAD_RIGHT), KEY(A_BUTTON), WAIT(40), GOTO(3, 20), GOTO(3, 15), GOTO(3, 10), GOTO(10, 9), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), SHOT, GOTO(10, 8), WAIT(60), SHOT,
+    GOTO(10, 4), SHOT, KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), SHOT, HAS(ITEM_TM_SILK_SNARE), STATE, KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60),
+    GOTO(9, 24), KEY(DPAD_LEFT), GOTO(8, 24), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), SHOT, GOTO(10, 25), PUSH(DPAD_DOWN), WAIT(60), SHOT, GOTO(22, 15), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60),
 #elif defined(AP_ALTAR) // only the end of the trial: the altar with all ingredients, twice, because the first battle may be lost (AP_LOSE_TOTEM)
-    GIVE, WARP(MAP_MOSSGROVE_TRIAL_WOODS, 24, 7), WAIT(60), WALK(24, 6), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(200), SHOT,
-    WARP(MAP_MOSSGROVE_TRIAL_WOODS, 23, 7), WAIT(60), WALK(23, 6), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(200), SHOT, HAS(ITEM_LEAF_STONE),
+    GIVE,
+#ifdef AP_FULL
+    FULL,
+#endif
+    WARP(MAP_MOSSGROVE_TRIAL_WOODS, 24, 7), WAIT(60), WALK(24, 6), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(200), SHOT,
+    WARP(MAP_MOSSGROVE_TRIAL_WOODS, 23, 7), WAIT(60), WALK(23, 6), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(200), SHOT, HAS(ITEM_LEAF_STONE), STATE,
+    WARP(MAP_MOSSGROVE_TRIAL_WOODS, 23, 10), WAIT(60), SHOT, WARP(MAP_MOSSGROVE_HOUSE4, 7, 6), WAIT(60), STATE, HATCH, WALK(3, 6), WALK(7, 6), WALK(3, 6), WALK(7, 6), WAIT(60), STATE,
 #elif defined(AP_TRIAL) // SILVAN, the woods of the first totem trial, all ingredients, the altar and the totem
     GIVE, WARP(MAP_MOSSGROVE, 36, 20), WAIT(60), WALK(37, 20), SHOT, KEY(DPAD_RIGHT), KEY(A_BUTTON), WAIT(30),
     WARP(MAP_MOSSGROVE_HOUSE4, 3, 6), WAIT(60), WALK(7, 6), WALK(7, 5), SHOT, KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), SHOT, WALK(7, 6), WALK(3, 6), WALK(3, 7), PUSH(DPAD_DOWN),
@@ -1123,6 +1154,7 @@ static const s16 sWay[][3] =
     WALK(25, 12), WALK(14, 12), WALK(14, 24), WALK(6, 24), WALK(6, 22), SHOT, PUSH(DPAD_UP), SHOT, WALK(3, 7), PUSH(DPAD_DOWN),
     WALK(6, 24), WALK(28, 24), WALK(28, 23), PUSH(DPAD_UP), SHOT, WALK(3, 8), PUSH(DPAD_DOWN), WALK(28, 24), WALK(14, 24), WALK(14, 12), GIVE,
     PUSH(DPAD_LEFT), SHOT, WALK(15, 12), WALK(15, 16), SHOT, WALK(15, 12), PUSH(DPAD_RIGHT),
+    WARP(MAP_CORALIA_ISLE_COAST, 37, 27), WAIT(60), WALK(37, 25), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), WARP(MAP_CORALIA_ISLE, 18, 12), WAIT(60), // LINNEA at the lighthouse opens the way
     WALK(18, 12), PUSH(DPAD_UP), WALK(18, 27), SHOT, WALK(18, 26), WALK(38, 26), SHOT, WALK(38, 25), WALK(56, 25), WALK(56, 24), WALK(59, 24), WALK(59, 18), SHOT, PUSH(DPAD_RIGHT),
     SHOT, WALK(17, 18), SHOT, WALK(17, 28), WALK(14, 28), WALK(14, 27), PUSH(DPAD_UP), SHOT, WALK(7, 8), PUSH(DPAD_DOWN),
     WALK(14, 28), WALK(24, 28), WALK(24, 27), SHOT, PUSH(DPAD_UP), SHOT, WALK(3, 7), PUSH(DPAD_DOWN),
@@ -1136,11 +1168,24 @@ static const s16 sWay[][3] =
 #endif
 };
 
+static bool32 ApSomeoneAt(s32 x, s32 y)
+{
+    for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        if (gObjectEvents[i].active && !gObjectEvents[i].isPlayer && gObjectEvents[i].localId != OBJ_EVENT_ID_FOLLOWER
+         && gObjectEvents[i].currentCoords.x == x && gObjectEvents[i].currentCoords.y == y)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static void ApStartFrame(void)
 {
+    static u16 sPathKey;
     static u32 sStep, sWait, sMap, sLocked;
     static u32 sFightEnd;
     static s16 sOldX, sOldY;
+    static u16 sAnswer; // 0: A
     const s16 *step = sWay[sStep];
     s16 x = gSaveBlock1Ptr->pos.x, y = gSaveBlock1Ptr->pos.y;
     u32 map = gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8);
@@ -1162,21 +1207,23 @@ static void ApStartFrame(void)
         if (sLocked % 90 == 89 && (gMain.callback2 != CB2_Overworld || sLocked < 14000))
             ApDumpScreen(10000 + sFrame);
         if (sLocked % (gMain.inBattle ? 20 : 90) == 0)
-            gMain.newKeys = sLocked > 1500 && !gMain.inBattle && map != MAP_CORALIA_ISLE_LAB && map != MAP_MOSSGROVE_TRIAL_WOODS && map != MAP_MOSSGROVE_HOUSE4 ? B_BUTTON : A_BUTTON; // B: out of the shops
+            gMain.newKeys = sLocked > 1500 && !gMain.inBattle && map != MAP_CORALIA_ISLE_LAB && map != MAP_MOSSGROVE_TRIAL_WOODS && map != MAP_MOSSGROVE_HOUSE4 && map != MAP_MOSSGROVE_GYM ? B_BUTTON : sAnswer ? sAnswer : A_BUTTON; // B: out of the shops
 #ifdef AP_WRONG // mix up the ingredients
         static u8 sWrong;
         if (map == MAP_MOSSGROVE_TRIAL_WOODS && !gMain.inBattle && gSpecialVar_0x8009 == 2 && sLocked % 90 == 80 && sWrong < 4 && ++sWrong)
             gMain.newKeys = gMain.newAndRepeatedKeys = DPAD_DOWN;
 #endif
 #ifdef AP_LOSE_TOTEM // lose the first battle against the totem
-        static bool8 sLost;
+        static bool8 sLost, sLostBefore;
+        if (gMain.inBattle && gBattleOutcome == B_OUTCOME_LOST)
+            sLostBefore = TRUE;
         if (gMain.inBattle && Tourmaline_IsTotemActive() && !sLost && gMain.callback2 == BattleMainCB2)
         {
             gBattleMons[1].hp = gBattleMons[1].maxHP;
             if (gBattleMons[0].hp > 1)
                 gBattleMons[0].hp = 1;
         }
-        else if (!gMain.inBattle && map != MAP_MOSSGROVE_TRIAL_WOODS && VarGet(VAR_CORALIA_TRIAL) == 3)
+        else if (!gMain.inBattle && sLostBefore && gMain.callback2 == CB2_Overworld)
             sLost = TRUE;
         if (gMain.inBattle && Tourmaline_IsTotemActive() && !sLost)
             ;
@@ -1189,6 +1236,26 @@ static void ApStartFrame(void)
             if (gBattleMons[0].hp > 1)
                 gBattleMons[0].hp = 1;
         }
+        else
+#endif
+#ifdef AP_PARTNERS // the totem holds out until it has called all its partners
+        static u32 sCalls, sPartner;
+        if (gMain.inBattle && Tourmaline_IsTotemActive() && gMain.callback2 == BattleMainCB2)
+        {
+            if (gBattleMons[3].species != sPartner && gBattleMons[3].hp != 0)
+            {
+                sPartner = gBattleMons[3].species;
+                v[0] = ++sCalls;
+                v[1] = sPartner;
+                v[2] = gBattleMons[3].level;
+                ApLog("partner", 3, v);
+                ApDumpScreen(30000 + sCalls);
+            }
+            if (gBattleMons[3].hp > 1)
+                gBattleMons[3].hp = 1;
+        }
+        if (gMain.inBattle && Tourmaline_IsTotemActive() && sCalls < 3 && gMain.callback2 == BattleMainCB2)
+            gBattleMons[1].hp = gBattleMons[1].maxHP;
         else
 #endif
         if (gMain.inBattle && gBattleMons[1].hp > 1 && gMain.callback2 == BattleMainCB2)
@@ -1342,6 +1409,88 @@ static void ApStartFrame(void)
         VarSet(VAR_CORALIA_STATE, 3);
         SetMainCallback2(CB2_WhiteOut);
         break;
+    case -15:
+    {
+        static EWRAM_DATA u8 sFrom[48][64] = {0}, sTodo[48 * 64][2] = {0};
+        static const s8 sDirs[4][2] = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
+        static const u16 sKeys[4] = {DPAD_UP, DPAD_DOWN, DPAD_LEFT, DPAD_RIGHT}; // from the end back to the player
+        u32 i, first = 0, last = 1;
+
+        if (x == step[1] && y == step[2])
+            break;
+        if (sWait % 4 != 1) // hold the last key
+        {
+            gMain.heldKeys = sPathKey;
+            return;
+        }
+        memset(sFrom, 0, sizeof(sFrom));
+        sTodo[0][0] = step[1], sTodo[0][1] = step[2];
+        sFrom[step[2]][step[1]] = 5;
+        while (first < last && sFrom[y][x] == 0)
+        {
+            s32 a = sTodo[first][0], b = sTodo[first][1];
+            first++;
+            for (i = 0; i < 4; i++)
+            {
+                s32 c = a + sDirs[i][0], d = b + sDirs[i][1];
+                if (c < 0 || d < 0 || c >= 64 || d >= 48 || c >= gMapHeader.mapLayout->width || d >= gMapHeader.mapLayout->height || sFrom[d][c] != 0)
+                    continue;
+                if ((c != x || d != y) && (MapGridGetCollisionAt(c + MAP_OFFSET, d + MAP_OFFSET) || ApSomeoneAt(c + MAP_OFFSET, d + MAP_OFFSET)))
+                    continue;
+                sFrom[d][c] = i + 1;
+                sTodo[last][0] = c, sTodo[last][1] = d;
+                last++;
+            }
+        }
+        if (sFrom[y][x] == 0)
+        {
+            sPathKey = 0;
+            if (sWait < 300)
+                return;
+            ApLog("noway", 5, v);
+            break;
+        }
+        sPathKey = gMain.heldKeys = sKeys[sFrom[y][x] - 1];
+        if (sWait > 6000)
+        {
+            ApLog("stuck", 5, v);
+            ApDumpScreen(sStep);
+            ApExit(2);
+        }
+        return;
+    }
+    case -16:
+        VarSet(step[2], step[1]);
+        break;
+    case -17:
+        sAnswer = step[2];
+        break;
+    case -18:
+    {
+        u32 i, w[8] = {VarGet(VAR_CORALIA_TRIAL), FlagGet(FLAG_TRIAL_RESTARTED), 0, VarGet(VAR_CORALIA_ROUTES), FlagGet(FLAG_BADGE01_GET), FlagGet(FLAG_RECEIVED_TOTEM_EGG), gSaveBlock1Ptr->lastHealLocation.mapNum};
+
+        for (i = FLAG_TRIAL_DEW; i <= FLAG_TRIAL_NETTLE; i++)
+            w[2] += FlagGet(i);
+        ApLog("state", 7, w);
+        for (i = 0; i < PARTY_SIZE && GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) != SPECIES_NONE; i++)
+        {
+            u32 m[5] = {i, GetMonData(&gPlayerParty[i], MON_DATA_SPECIES), GetMonData(&gPlayerParty[i], MON_DATA_LEVEL), GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG), GetMonData(&gPlayerParty[i], MON_DATA_IS_SHINY)};
+            ApLog("party", 5, m);
+        }
+        break;
+    }
+    case -19:
+        for (u32 i = 0, n = 0; i < PARTY_SIZE; i++)
+        {
+            if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+                SetMonData(&gPlayerParty[i], MON_DATA_FRIENDSHIP, &n);
+        }
+        gSaveBlock1Ptr->daycare.stepCounter = 253;
+        break;
+    case -20:
+        while (GetMonData(&gPlayerParty[PARTY_SIZE - 1], MON_DATA_SPECIES) == SPECIES_NONE)
+            ScriptGiveMon(SPECIES_ZIGZAGOON, 5, ITEM_NONE);
+        break;
 #if TOURMALINE_AUTOPILOT == 27
     case -12:
         ZeroPlayerPartyMons();
@@ -1442,8 +1591,13 @@ static void ApTeams(void)
             VarSet(VAR_CORALIA_LAB, AP_LAB);
             for (trainer = 1; trainer < TRAINERS_COUNT; trainer++)
             {
+#ifdef AP_BOSSES // everyone who has a team of their own for HARD
+                if (GetTrainerData(DIFFICULTY_HARD, trainer)->party == NULL || starter != 0)
+                    continue;
+#else
                 if (GetTrainerClassFromId(trainer) != TRAINER_CLASS_RIVAL)
                     continue;
+#endif
                 CreateNPCTrainerParty(party, trainer);
                 for (i = 0; i < PARTY_SIZE; i++)
                 {
@@ -1473,6 +1627,39 @@ void Autopilot_Frame(void)
 
     sFrame++;
     gApLastMain = sFrame;
+#ifdef AP_SPRITES // sprites with a broken animation
+    for (u32 i = 0; i < MAX_SPRITES; i++)
+    {
+        struct Sprite *s = &gSprites[i];
+        if (s->inUse && ((u32)s->anims < 0x08000000 || (u32)s->anims[s->animNum] < 0x08000000 || (u32)s->callback < 0x02000000 || ((u32)s->callback & 1) == 0 || s->anims[s->animNum][s->animCmdIndex + 1].type < -3
+         || s->anims[s->animNum][s->animCmdIndex].type < -3))
+        {
+            u32 w[8] = {i, (u32)s->anims, s->animNum, s->animCmdIndex, (u32)s->callback, s->template ? (u32)s->template->callback : 0, s->data[0], sFrame};
+            ApLog("sprite", 8, w);
+        }
+    }
+#endif
+    { // how much of the stack has been in use
+        static u32 sLeast; // free bytes
+        u32 *p = (u32 *)0x03006E80, n = 0, here = (u32)&n;
+
+        if (sFrame == 1)
+        {
+            for (u32 *q = p; (u32)q < here - 64; q++)
+                *q = 0x5AFE5AFE;
+        }
+        else if (sFrame % 16 == 0)
+        {
+            while (p[n] == 0x5AFE5AFE)
+                n++;
+            if (sLeast == 0 || n * 4 < sLeast)
+            {
+                v[0] = sLeast = n * 4;
+                v[1] = sFrame;
+                ApLog("stack", 2, v);
+            }
+        }
+    }
     switch (sState)
     {
     case AP_BOOT:

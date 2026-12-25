@@ -8,5 +8,8 @@ enum Species Tourmaline_GetRivalSpecies(u32 trainerPic, enum Species species);
 void Tourmaline_SetCampfire(void);
 void Tourmaline_UpdateCampfire(void);
 void Tourmaline_LeaveOldIsland(void);
+// src/tourmaline/trial.c
+bool32 Tourmaline_IsTrialRunning(void);
+void Tourmaline_CheckTrial(void);
 
 #endif // GUARD_TOURMALINE_ISLAND_H

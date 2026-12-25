@@ -39,7 +39,8 @@ Pic: Linnea
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Smart Trainer
+Mugshot: Pink
 
 Gillkin
 Level: 5
@@ -52,7 +53,8 @@ Pic: Linnea
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Smart Trainer
+Mugshot: Pink
 
 Fernawn
 Level: 5
@@ -65,7 +67,8 @@ Pic: Linnea
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Smart Trainer
+Mugshot: Pink
 
 Kindlup
 Level: 5
@@ -78,7 +81,8 @@ Pic: Corvin
 Gender: Male
 Music: Cool
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Smart Trainer
+Mugshot: Navy
 
 Kindlup
 Level: 5
@@ -91,7 +95,8 @@ Pic: Corvin
 Gender: Male
 Music: Cool
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Smart Trainer
+Mugshot: Navy
 
 Gillkin
 Level: 5
@@ -104,7 +109,8 @@ Pic: Corvin
 Gender: Male
 Music: Cool
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Smart Trainer
+Mugshot: Navy
 
 Fernawn
 Level: 5
@@ -117,13 +123,95 @@ Pic: Linnea
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Smart Trainer
+Mugshot: Pink
 
 Mareep
 Level: 8
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 Gillkin
+Level: 9
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+
+=== TRAINER_ISLE_LINNEA ===
+Name: LINNEA
+Class: Rival
+Pic: Linnea
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Pink
+Difficulty: Hard
+
+Mareep
+Level: 9
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Modest Nature
+- Thunder Shock
+- Growl
+- Thunder Wave
+
+Buneary
+Level: 9
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+
+Gillkin @ Oran Berry
+Level: 10
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+=== TRAINER_ISLE_LINNEA ===
+Name: LINNEA
+Class: Rival
+Pic: Linnea
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Pink
+Difficulty: Extreme
+
+Mareep
+Ability: Static
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Thunder Shock
+- Thunder Wave
+- Growl
+
+Buneary @ Silk Scarf
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+
+Eevee @ Oran Berry
+Ability: Adaptability
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+
+Gillkin @ Oran Berry
+Level: 11
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+=== TRAINER_ISLE_LINNEA_FIRE ===
+Name: LINNEA
+Class: Rival
+Pic: Linnea
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Pink
+
+Marill
+Level: 8
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+
+Fernawn
 Level: 9
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
@@ -134,13 +222,75 @@ Pic: Linnea
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Smart Trainer
+Mugshot: Pink
+Difficulty: Hard
 
 Marill
+Ability: Huge Power
+Level: 9
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+
+Skitty
+Level: 9
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+
+Fernawn @ Oran Berry
+Level: 10
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+=== TRAINER_ISLE_LINNEA_FIRE ===
+Name: LINNEA
+Class: Rival
+Pic: Linnea
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Pink
+Difficulty: Extreme
+
+Marill @ Mystic Water
+Ability: Huge Power
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+
+Skitty @ Silk Scarf
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+
+Mareep
+Ability: Static
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Thunder Shock
+- Thunder Wave
+- Growl
+
+Fernawn @ Oran Berry
+Level: 11
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+=== TRAINER_ISLE_LINNEA_WATER ===
+Name: LINNEA
+Class: Rival
+Pic: Linnea
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Pink
+
+Eevee
 Level: 8
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
-Fernawn
+Kindlup
 Level: 9
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
@@ -151,15 +301,60 @@ Pic: Linnea
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Smart Trainer
+Mugshot: Pink
+Difficulty: Hard
 
 Eevee
-Level: 8
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
-
-Kindlup
+Ability: Adaptability
 Level: 9
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+
+Mareep
+Ability: Static
+Level: 9
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Modest Nature
+
+Kindlup @ Oran Berry
+Level: 10
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+=== TRAINER_ISLE_LINNEA_WATER ===
+Name: LINNEA
+Class: Rival
+Pic: Linnea
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Pink
+Difficulty: Extreme
+
+Eevee @ Silk Scarf
+Ability: Adaptability
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+
+Mareep
+Ability: Static
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Thunder Shock
+- Thunder Wave
+- Growl
+
+Buneary @ Oran Berry
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+
+Kindlup @ Oran Berry
+Level: 11
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 === TRAINER_ISLE_LINNEA_2 ===
 Name: LINNEA
@@ -168,18 +363,117 @@ Pic: Linnea
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Smart Trainer
+Mugshot: Pink
 
 Mareep
-Level: 9
+Level: 10
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Swablu
-Level: 9
+Level: 10
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Gillkin
+Level: 11
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_ISLE_LINNEA_2 ===
+Name: LINNEA
+Class: Rival
+Pic: Linnea
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Pink
+Difficulty: Hard
+
+Mareep
+Ability: Static
+Level: 11
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Modest Nature
+- Thunder Shock
+- Thunder Wave
+- Growl
+
+Swablu
+Ability: Natural Cure
+Level: 11
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Bold Nature
+
+Buneary @ Silk Scarf
+Level: 11
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+
+Gillkin @ Oran Berry
+Level: 12
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+=== TRAINER_ISLE_LINNEA_2 ===
+Name: LINNEA
+Class: Rival
+Pic: Linnea
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Pink
+Difficulty: Extreme
+
+Mareep @ Magnet
+Ability: Static
+Level: 12
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Thunder Shock
+- Thunder Wave
+- Growl
+
+Swablu @ Oran Berry
+Ability: Natural Cure
+Level: 12
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+
+Buneary @ Silk Scarf
+Level: 12
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+
+Eevee
+Ability: Adaptability
+Level: 12
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+
+Gillkin @ Sitrus Berry
+Level: 13
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+=== TRAINER_ISLE_LINNEA_2_FIRE ===
+Name: LINNEA
+Class: Rival
+Pic: Linnea
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Pink
+
+Marill
 Level: 10
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Skitty
+Level: 10
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Fernawn
+Level: 11
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_ISLE_LINNEA_2_FIRE ===
@@ -189,18 +483,92 @@ Pic: Linnea
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Smart Trainer
+Mugshot: Pink
+Difficulty: Hard
 
 Marill
-Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Ability: Huge Power
+Level: 11
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
 
 Skitty
-Level: 9
+Level: 11
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+
+Swablu
+Ability: Natural Cure
+Level: 11
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Bold Nature
+
+Fernawn @ Oran Berry
+Level: 12
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+=== TRAINER_ISLE_LINNEA_2_FIRE ===
+Name: LINNEA
+Class: Rival
+Pic: Linnea
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Pink
+Difficulty: Extreme
+
+Marill @ Mystic Water
+Ability: Huge Power
+Level: 12
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+
+Skitty @ Silk Scarf
+Level: 12
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+
+Swablu @ Oran Berry
+Ability: Natural Cure
+Level: 12
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+
+Mareep
+Ability: Static
+Level: 12
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Thunder Shock
+- Thunder Wave
+- Growl
+
+Fernawn @ Sitrus Berry
+Level: 13
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+=== TRAINER_ISLE_LINNEA_2_WATER ===
+Name: LINNEA
+Class: Rival
+Pic: Linnea
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Pink
+
+Eevee
+Level: 10
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Fernawn
+Buneary
 Level: 10
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Kindlup
+Level: 11
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_ISLE_LINNEA_2_WATER ===
@@ -210,18 +578,92 @@ Pic: Linnea
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Smart Trainer
+Mugshot: Pink
+Difficulty: Hard
 
 Eevee
-Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Ability: Adaptability
+Level: 11
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
 
 Buneary
-Level: 9
+Level: 11
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+
+Mareep
+Ability: Static
+Level: 11
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Modest Nature
+
+Kindlup @ Oran Berry
+Level: 12
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+=== TRAINER_ISLE_LINNEA_2_WATER ===
+Name: LINNEA
+Class: Rival
+Pic: Linnea
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Pink
+Difficulty: Extreme
+
+Eevee @ Silk Scarf
+Ability: Adaptability
+Level: 12
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+
+Buneary @ Oran Berry
+Level: 12
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+
+Mareep @ Magnet
+Ability: Static
+Level: 12
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Thunder Shock
+- Thunder Wave
+- Growl
+
+Marill
+Ability: Huge Power
+Level: 12
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+
+Kindlup @ Sitrus Berry
+Level: 13
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+=== TRAINER_ISLE_CORVIN_2 ===
+Name: CORVIN
+Class: Rival
+Pic: Corvin
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Navy
+
+Rookidee
+Level: 11
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Nickit
+Level: 11
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Kindlup
-Level: 10
+Level: 12
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_ISLE_CORVIN_2 ===
@@ -231,18 +673,89 @@ Pic: Corvin
 Gender: Male
 Music: Cool
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Smart Trainer
+Mugshot: Navy
+Difficulty: Hard
 
 Rookidee
-Level: 10
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Ability: Keen Eye
+Level: 12
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
 
 Nickit
-Level: 10
+Level: 12
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+
+Houndour
+Ability: Flash Fire
+Level: 12
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Modest Nature
+
+Kindlup @ Oran Berry
+Level: 13
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+=== TRAINER_ISLE_CORVIN_2 ===
+Name: CORVIN
+Class: Rival
+Pic: Corvin
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Navy
+Difficulty: Extreme
+
+Rookidee @ Sharp Beak
+Ability: Keen Eye
+Level: 13
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+
+Nickit @ Black Glasses
+Level: 13
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+
+Houndour
+Ability: Flash Fire
+Level: 13
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+
+Machop @ Oran Berry
+Ability: Guts
+Level: 13
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+
+Kindlup @ Sitrus Berry
+Level: 14
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+=== TRAINER_ISLE_CORVIN_2_FIRE ===
+Name: CORVIN
+Class: Rival
+Pic: Corvin
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Navy
+
+Murkrow
+Level: 11
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Kindlup
+Poochyena
 Level: 11
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Gillkin
+Level: 12
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_ISLE_CORVIN_2_FIRE ===
@@ -252,18 +765,89 @@ Pic: Corvin
 Gender: Male
 Music: Cool
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Smart Trainer
+Mugshot: Navy
+Difficulty: Hard
 
 Murkrow
-Level: 10
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Ability: Super Luck
+Level: 12
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
 
 Poochyena
-Level: 10
+Level: 12
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+
+Machop
+Ability: Guts
+Level: 12
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+
+Gillkin @ Oran Berry
+Level: 13
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+=== TRAINER_ISLE_CORVIN_2_FIRE ===
+Name: CORVIN
+Class: Rival
+Pic: Corvin
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Navy
+Difficulty: Extreme
+
+Murkrow @ Sharp Beak
+Ability: Super Luck
+Level: 13
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+
+Poochyena @ Black Glasses
+Level: 13
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+
+Machop @ Oran Berry
+Ability: Guts
+Level: 13
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+
+Houndour
+Ability: Flash Fire
+Level: 13
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+
+Gillkin @ Sitrus Berry
+Level: 14
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+=== TRAINER_ISLE_CORVIN_2_WATER ===
+Name: CORVIN
+Class: Rival
+Pic: Corvin
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Navy
+
+Starly
+Level: 11
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Gillkin
+Houndour
 Level: 11
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Fernawn
+Level: 12
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_ISLE_CORVIN_2_WATER ===
@@ -273,19 +857,67 @@ Pic: Corvin
 Gender: Male
 Music: Cool
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Smart Trainer
+Mugshot: Navy
+Difficulty: Hard
 
 Starly
-Level: 10
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Level: 12
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
 
 Houndour
-Level: 10
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Ability: Flash Fire
+Level: 12
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Modest Nature
 
-Fernawn
-Level: 11
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Machop
+Ability: Guts
+Level: 12
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+
+Fernawn @ Oran Berry
+Level: 13
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+=== TRAINER_ISLE_CORVIN_2_WATER ===
+Name: CORVIN
+Class: Rival
+Pic: Corvin
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Navy
+Difficulty: Extreme
+
+Starly @ Sharp Beak
+Level: 13
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+
+Houndour @ Charcoal
+Ability: Flash Fire
+Level: 13
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+
+Machop @ Oran Berry
+Ability: Guts
+Level: 13
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+
+Nickit
+Level: 13
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+
+Fernawn @ Sitrus Berry
+Level: 14
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 /* ----------------------------------------------------------------------------------------------------
    INSEL CORALIA: Trainer auf dem Inselpfad und dem Leuchtturmweg
@@ -301,11 +933,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Pidgey
-Level: 6
+Level: 8
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Skitty
-Level: 6
+Level: 8
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_ISLE_MIRA ===
@@ -318,11 +950,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Buneary
-Level: 7
+Level: 9
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Cleffa
-Level: 6
+Level: 8
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_ISLE_BENNO ===
@@ -335,15 +967,15 @@ Double Battle: No
 AI: Check Bad Move
 
 Wurmple
-Level: 6
+Level: 8
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Combee
-Level: 7
+Level: 9
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Ledyba
-Level: 7
+Level: 9
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_ISLE_LEONIE ===
@@ -356,11 +988,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Shroomish
-Level: 8
+Level: 9
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Mareep
-Level: 8
+Level: 10
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_ISLE_HANNES ===
@@ -373,15 +1005,15 @@ Double Battle: No
 AI: Check Bad Move
 
 Geodude
-Level: 8
+Level: 10
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Machop
-Level: 9
+Level: 10
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Munchlax
-Level: 9
+Level: 10
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_ISLE_NELE ===
@@ -394,11 +1026,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Azurill
-Level: 8
+Level: 6
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Marill
-Level: 9
+Level: 6
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_ISLE_OLAF ===
@@ -411,15 +1043,15 @@ Double Battle: No
 AI: Check Bad Move
 
 Magikarp
-Level: 7
+Level: 5
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Krabby
-Level: 8
+Level: 7
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Wingull
-Level: 8
+Level: 7
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_ISLE_KAI ===
@@ -432,15 +1064,15 @@ Double Battle: No
 AI: Check Bad Move
 
 Wingull
-Level: 9
+Level: 7
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Machop
-Level: 9
+Level: 7
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Staryu
-Level: 10
+Level: 8
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 /* ----------------------------------------------------------------------------------------------------
@@ -455,19 +1087,123 @@ Gender: Male
 Music: Cool
 Battle Music: MUS_TM_VS_GYM_LEADER
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Smart Trainer
+Mugshot: Green
 
 Skiddo
-Level: 11
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
-
-Morelull
 Level: 12
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
-Tangela @ Oran Berry
+Morelull
 Level: 13
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+Tangela @ Oran Berry
+Level: 14
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+=== TRAINER_ISLE_SILVAN ===
+Name: SILVAN
+Class: Grove Warden
+Pic: Silvan
+Gender: Male
+Music: Cool
+Battle Music: MUS_TM_VS_GYM_LEADER
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Green
+Difficulty: Hard
+
+Skiddo
+Ability: Sap Sipper
+Level: 14
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+
+Lotad
+Ability: Swift Swim
+Level: 14
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Modest Nature
+- Bubble Beam
+- Absorb
+- Growl
+
+Morelull
+Ability: Effect Spore
+Level: 14
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Bold Nature
+- Moonlight
+- Absorb
+- Sleep Powder
+- Fairy Wind
+
+Tangela @ Sitrus Berry
+Ability: Leaf Guard
+Level: 15
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Bold Nature
+- Vine Whip
+- Bind
+- Stun Spore
+- Ancient Power
+
+=== TRAINER_ISLE_SILVAN ===
+Name: SILVAN
+Class: Grove Warden
+Pic: Silvan
+Gender: Male
+Music: Cool
+Battle Music: MUS_TM_VS_GYM_LEADER
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Green
+Difficulty: Extreme
+
+Skiddo @ Miracle Seed
+Ability: Sap Sipper
+Level: 15
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+
+Lombre @ Mystic Water
+Ability: Swift Swim
+Level: 15
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Bubble Beam
+- Mega Drain
+- Fake Out
+
+Ferroseed @ Rocky Helmet
+Ability: Iron Barbs
+Level: 15
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Relaxed Nature
+- Metal Claw
+- Leech Seed
+- Rollout
+
+Shiinotic @ Oran Berry
+Ability: Effect Spore
+Level: 15
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+- Moonlight
+- Mega Drain
+- Sleep Powder
+- Draining Kiss
+
+Tangela @ Eviolite
+Ability: Regenerator
+Level: 16
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+- Mega Drain
+- Leech Seed
+- Sleep Powder
+- Ancient Power
 
 === TRAINER_ISLE_FLORA ===
 Name: FLORA
@@ -479,11 +1215,11 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint
 
 Budew
-Level: 10
+Level: 12
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 
 Sunkern
-Level: 11
+Level: 12
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 
 === TRAINER_ISLE_TILL ===
@@ -496,15 +1232,15 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint
 
 Sewaddle
-Level: 10
+Level: 12
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 
 Paras
-Level: 10
+Level: 12
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 
 Cutiefly
-Level: 11
+Level: 13
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 
 === TRAINER_ISLE_RUNA ===
@@ -517,12 +1253,315 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint
 
 Cherubi
-Level: 11
+Level: 13
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 Bounsweet
-Level: 12
+Level: 13
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+
+/* ----------------------------------------------------------------------------------------------------
+   DIE ARENA VON MOOSHAIN (KAEFER): sechs Pflicht-Trainer und die Leiterin SERICA
+   Ihr Klebenetz liegt vom ersten Zug an auf der Seite des Spielers: "Starting Status: Sticky Web Player".
+   ---------------------------------------------------------------------------------------------------- */
+
+=== TRAINER_ISLE_LUIS ===
+Name: LUIS
+Class: Bug Catcher
+Pic: Bug Catcher
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Butterfree
+Level: 14
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Beedrill
+Level: 14
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_ISLE_ANNI ===
+Name: ANNI
+Class: Lass
+Pic: Lass
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Basic Trainer
+
+Ledyba
+Level: 14
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Cutiefly
+Level: 15
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_ISLE_ROSALIE ===
+Name: ROSALIE
+Class: Aroma Lady
+Pic: Aroma Lady
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+Beautifly
+Level: 15
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Dustox
+Level: 15
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_ISLE_KURT ===
+Name: KURT
+Class: Bug Maniac
+Pic: Bug Maniac
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Basic Trainer
+
+Nincada
+Level: 14
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Pineco
+Level: 15
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Karrablast
+Level: 15
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_ISLE_FRIEDA ===
+Name: FRIEDA
+Class: Picnicker
+Pic: Picnicker
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Basic Trainer
+
+Combee
+Level: 15
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Surskit
+Level: 15
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_ISLE_NADJA ===
+Name: NADJA
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+Joltik
+Level: 15
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Dewpider
+Level: 16
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Spinarak
+Level: 15
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_ISLE_SERICA ===
+Name: SERICA
+Class: Leader
+Pic: Serica
+Gender: Female
+Music: Female
+Battle Music: MUS_TM_VS_GYM_LEADER
+Items: Super Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Purple
+Starting Status: Sticky Web Player
+
+Beautifly
+Ability: Swarm
+Level: 15
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Silk Snare
+- Absorb
+- Gust
+- Stun Spore
+
+Cutiefly
+Ability: Shield Dust
+Level: 15
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Fairy Wind
+- Silk Snare
+- Absorb
+
+Spidops
+Ability: Insomnia
+Level: 16
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Impish Nature
+- Bug Bite
+- Silk Trap
+- Assurance
+
+Leavanny @ Oran Berry
+Ability: Swarm
+Level: 17
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Silk Snare
+- Razor Leaf
+- Bug Bite
+- Protect
+
+=== TRAINER_ISLE_SERICA ===
+Name: SERICA
+Class: Leader
+Pic: Serica
+Gender: Female
+Music: Female
+Battle Music: MUS_TM_VS_GYM_LEADER
+Items: Super Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Purple
+Starting Status: Sticky Web Player
+Difficulty: Hard
+
+Dewpider @ Mystic Water
+Ability: Water Bubble
+Level: 16
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Bubble Beam
+- Bug Bite
+- Infestation
+
+Cutiefly
+Ability: Shield Dust
+Level: 16
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Fairy Wind
+- Silk Snare
+- Stun Spore
+- Absorb
+
+Joltik
+Ability: Compound Eyes
+Level: 16
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Electroweb
+- Silk Snare
+- Absorb
+- Thunder Wave
+
+Spidops @ Oran Berry
+Ability: Stakeout
+Level: 17
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Impish Nature
+- Bug Bite
+- Silk Trap
+- Assurance
+- Rock Tomb
+
+Leavanny @ Sitrus Berry
+Ability: Swarm
+Level: 18
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+- Bug Bite
+- Razor Leaf
+- Silk Snare
+- Protect
+
+=== TRAINER_ISLE_SERICA ===
+Name: SERICA
+Class: Leader
+Pic: Serica
+Gender: Female
+Music: Female
+Battle Music: MUS_TM_VS_GYM_LEADER
+Items: Super Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Purple
+Starting Status: Sticky Web Player
+Difficulty: Extreme
+
+Araquanid @ Mystic Water
+Ability: Water Bubble
+Level: 17
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Liquidation
+- Leech Life
+- Infestation
+- Protect
+
+Masquerain @ Oran Berry
+Ability: Intimidate
+Level: 17
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Air Cutter
+- Silk Snare
+- Bubble Beam
+- Stun Spore
+
+Ribombee @ Focus Sash
+Ability: Shield Dust
+Level: 17
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Draining Kiss
+- Silk Snare
+- Stun Spore
+- Quiver Dance
+
+Joltik @ Eviolite
+Ability: Compound Eyes
+Level: 17
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Electroweb
+- Silk Snare
+- Giga Drain
+- Thunder Wave
+
+Spidops @ Rocky Helmet
+Ability: Stakeout
+Level: 18
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Impish Nature
+- Bug Bite
+- Silk Trap
+- Rock Tomb
+- Circle Throw
+
+Leavanny @ Sitrus Berry
+Ability: Swarm
+Level: 19
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Leaf Blade
+- Lunge
+- Rock Tomb
+- Swords Dance
 
 /* ----------------------------------------------------------------------------------------------------
    TEAM LICHT
@@ -566,7 +1605,7 @@ Gender: Female
 Music: Aqua
 Items: Super Potion / Super Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Sand
 
 Litleo
@@ -578,6 +1617,117 @@ Level: 25
 Ponyta-Galar
 Level: 26
 
+=== TRAINER_LICHT_ADMIN_SOLARA ===
+Name: SOLARA
+Class: Licht Admin
+Pic: Licht Admin F
+Gender: Female
+Music: Aqua
+Items: Super Potion / Super Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Sand
+Difficulty: Hard
+
+Litleo
+Level: 26
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Modest Nature
+- Flamethrower
+- Hyper Voice
+- Noble Roar
+
+Morgrem
+Ability: Prankster
+Level: 26
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Careful Nature
+- Reflect
+- Light Screen
+- Spirit Break
+- Foul Play
+
+Togetic
+Ability: Serene Grace
+Level: 26
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Calm Nature
+- Dazzling Gleam
+- Air Slash
+- Yawn
+- Wish
+
+Ponyta-Galar @ Sitrus Berry
+Ability: Pastel Veil
+Level: 27
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Psycho Cut
+- Play Rough
+- Double Kick
+
+=== TRAINER_LICHT_ADMIN_SOLARA ===
+Name: SOLARA
+Class: Licht Admin
+Pic: Licht Admin F
+Gender: Female
+Music: Aqua
+Items: Super Potion / Super Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Sand
+Difficulty: Extreme
+
+Pyroar @ Charcoal
+Ability: Rivalry
+Level: 27
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Flamethrower
+- Hyper Voice
+- Will O Wisp
+- Protect
+
+Morgrem @ Light Clay
+Ability: Prankster
+Level: 27
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+- Reflect
+- Light Screen
+- Spirit Break
+- Foul Play
+
+Togetic @ Eviolite
+Ability: Serene Grace
+Level: 27
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Calm Nature
+- Dazzling Gleam
+- Air Slash
+- Thunder Wave
+- Roost
+
+Espeon @ Twisted Spoon
+Ability: Magic Bounce
+Level: 27
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Psychic
+- Shadow Ball
+- Calm Mind
+- Morning Sun
+
+Ponyta-Galar @ Focus Sash
+Ability: Pastel Veil
+Level: 28
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Psycho Cut
+- Play Rough
+- High Horsepower
+- Swords Dance
+
 === TRAINER_LICHT_ADMIN_HELIO ===
 Name: HELIO
 Class: Licht Admin
@@ -586,7 +1736,7 @@ Gender: Male
 Music: Aqua
 Items: Super Potion / Super Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Sand
 
 Solrock
@@ -597,6 +1747,114 @@ Level: 25
 
 Staravia
 Level: 26
+
+=== TRAINER_LICHT_ADMIN_HELIO ===
+Name: HELIO
+Class: Licht Admin
+Pic: Licht Admin M
+Gender: Male
+Music: Aqua
+Items: Super Potion / Super Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Sand
+Difficulty: Hard
+
+Solrock
+Ability: Levitate
+Level: 26
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Zen Headbutt
+- Rock Slide
+- Will O Wisp
+
+Helioptile
+Ability: Dry Skin
+Level: 26
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Thunderbolt
+- Grass Knot
+- Thunder Wave
+
+Litleo
+Level: 26
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Modest Nature
+- Flamethrower
+- Hyper Voice
+
+Staravia @ Sitrus Berry
+Ability: Intimidate
+Level: 27
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+- Wing Attack
+- Quick Attack
+- Double Team
+
+=== TRAINER_LICHT_ADMIN_HELIO ===
+Name: HELIO
+Class: Licht Admin
+Pic: Licht Admin M
+Gender: Male
+Music: Aqua
+Items: Super Potion / Super Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Sand
+Difficulty: Extreme
+
+Solrock @ Lum Berry
+Ability: Levitate
+Level: 27
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Zen Headbutt
+- Rock Slide
+- Will O Wisp
+- Explosion
+
+Heliolisk @ Magnet
+Ability: Dry Skin
+Level: 27
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Thunderbolt
+- Grass Knot
+- Volt Switch
+- Thunder Wave
+
+Larvesta @ Eviolite
+Ability: Flame Body
+Level: 27
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+- Flare Blitz
+- Leech Life
+- Will O Wisp
+- Morning Sun
+
+Sunflora @ Miracle Seed
+Ability: Chlorophyll
+Level: 27
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Giga Drain
+- Earth Power
+- Synthesis
+- Leech Seed
+
+Staravia @ Choice Band
+Ability: Reckless
+Level: 28
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Brave Bird
+- Double Edge
+- Close Combat
+- U Turn
 
 === TRAINER_LICHT_LEADER_LUMEN ===
 Name: LUMEN
@@ -620,6 +1878,140 @@ Level: 41
 
 Talonflame
 Level: 42
+
+=== TRAINER_LICHT_LEADER_LUMEN ===
+Name: LUMEN
+Class: Licht Leader
+Pic: Licht Leader
+Gender: Male
+Music: Aqua
+Items: Hyper Potion / Hyper Potion / Full Heal
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Sand
+Difficulty: Hard
+
+Heliolisk @ Magnet
+Ability: Dry Skin
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Thunderbolt
+- Grass Knot
+- Hyper Voice
+- Thunder Wave
+
+Hatterene @ Leftovers
+Ability: Magic Bounce
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Quiet Nature
+- Psychic
+- Dazzling Gleam
+- Mystical Fire
+- Calm Mind
+
+Togekiss
+Ability: Serene Grace
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Air Slash
+- Dazzling Gleam
+- Thunder Wave
+- Roost
+
+Talonflame @ Sharp Beak
+Ability: Gale Wings
+Level: 43
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Brave Bird
+- Flare Blitz
+- Will O Wisp
+- Roost
+
+Volcarona @ Sitrus Berry
+Ability: Flame Body
+Level: 44
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Fiery Dance
+- Bug Buzz
+- Quiver Dance
+- Giga Drain
+
+=== TRAINER_LICHT_LEADER_LUMEN ===
+Name: LUMEN
+Class: Licht Leader
+Pic: Licht Leader
+Gender: Male
+Music: Aqua
+Items: Hyper Potion / Hyper Potion / Full Heal
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Sand
+Difficulty: Extreme
+
+Ninetales-Alola @ Light Clay
+Ability: Snow Warning
+Level: 44
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Aurora Veil
+- Blizzard
+- Moonblast
+- Freeze Dry
+
+Heliolisk @ Focus Sash
+Ability: Dry Skin
+Level: 44
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Thunderbolt
+- Grass Knot
+- Volt Switch
+- Thunder Wave
+
+Hatterene @ Leftovers
+Ability: Magic Bounce
+Level: 44
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Quiet Nature
+- Psychic
+- Dazzling Gleam
+- Mystical Fire
+- Calm Mind
+
+Togekiss @ Kings Rock
+Ability: Serene Grace
+Level: 44
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Air Slash
+- Dazzling Gleam
+- Thunder Wave
+- Nasty Plot
+
+Talonflame @ Heavy Duty Boots
+Ability: Gale Wings
+Level: 45
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Brave Bird
+- Flare Blitz
+- Swords Dance
+- Roost
+
+Volcarona @ Heavy Duty Boots
+Ability: Flame Body
+Level: 46
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Fiery Dance
+- Bug Buzz
+- Quiver Dance
+- Giga Drain
 
 /* ----------------------------------------------------------------------------------------------------
    TEAM ETERNITY
@@ -663,7 +2055,7 @@ Gender: Female
 Music: Magma
 Items: Super Potion / Super Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Violet
 
 Haunter
@@ -674,6 +2066,115 @@ Level: 25
 
 Golbat
 Level: 26
+
+=== TRAINER_ETERNITY_ADMIN_NYX ===
+Name: NYX
+Class: Eternity Admin
+Pic: Eternity Admin
+Gender: Female
+Music: Magma
+Items: Super Potion / Super Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Violet
+Difficulty: Hard
+
+Haunter
+Level: 26
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Shadow Ball
+- Sludge Bomb
+- Hypnosis
+
+Thievul
+Ability: Stakeout
+Level: 26
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Dark Pulse
+- Snarl
+- Nasty Plot
+
+Sableye
+Ability: Prankster
+Level: 26
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Careful Nature
+- Will O Wisp
+- Foul Play
+- Recover
+
+Golbat @ Sitrus Berry
+Ability: Inner Focus
+Level: 27
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+- Cross Poison
+- Air Slash
+- Confuse Ray
+- Leech Life
+
+=== TRAINER_ETERNITY_ADMIN_NYX ===
+Name: NYX
+Class: Eternity Admin
+Pic: Eternity Admin
+Gender: Female
+Music: Magma
+Items: Super Potion / Super Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Violet
+Difficulty: Extreme
+
+Haunter @ Focus Sash
+Level: 27
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Shadow Ball
+- Sludge Bomb
+- Hypnosis
+- Dream Eater
+
+Thievul @ Life Orb
+Ability: Stakeout
+Level: 27
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Dark Pulse
+- Snarl
+- Nasty Plot
+- Grass Knot
+
+Sableye @ Leftovers
+Ability: Prankster
+Level: 27
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+- Will O Wisp
+- Foul Play
+- Recover
+- Taunt
+
+Duskull @ Eviolite
+Ability: Levitate
+Level: 27
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Relaxed Nature
+- Will O Wisp
+- Night Shade
+- Pain Split
+- Shadow Sneak
+
+Golbat @ Eviolite
+Ability: Infiltrator
+Level: 28
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Cross Poison
+- Brave Bird
+- Leech Life
+- Roost
 
 === TRAINER_ETERNITY_LEADER_AEON ===
 Name: AEON
@@ -697,6 +2198,140 @@ Level: 41
 
 Hydreigon
 Level: 43
+
+=== TRAINER_ETERNITY_LEADER_AEON ===
+Name: AEON
+Class: Eternity Leader
+Pic: Eternity Leader
+Gender: Male
+Music: Magma
+Items: Hyper Potion / Hyper Potion / Full Heal
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Violet
+Difficulty: Hard
+
+Dragapult
+Ability: Infiltrator
+Level: 43
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Naive Nature
+- Dragon Darts
+- Shadow Ball
+- Flamethrower
+- U Turn
+
+Gengar
+Ability: Cursed Body
+Level: 43
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Shadow Ball
+- Sludge Bomb
+- Focus Blast
+- Hypnosis
+
+Grimmsnarl @ Light Clay
+Ability: Prankster
+Level: 43
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Careful Nature
+- Reflect
+- Light Screen
+- Spirit Break
+- Thunder Wave
+
+Dusknoir @ Leftovers
+Ability: Frisk
+Level: 43
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Shadow Punch
+- Earthquake
+- Will O Wisp
+- Pain Split
+
+Hydreigon @ Sitrus Berry
+Ability: Levitate
+Level: 45
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Dark Pulse
+- Dragon Pulse
+- Flamethrower
+- Nasty Plot
+
+=== TRAINER_ETERNITY_LEADER_AEON ===
+Name: AEON
+Class: Eternity Leader
+Pic: Eternity Leader
+Gender: Male
+Music: Magma
+Items: Hyper Potion / Hyper Potion / Full Heal
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Violet
+Difficulty: Extreme
+
+Grimmsnarl @ Light Clay
+Ability: Prankster
+Level: 45
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+- Reflect
+- Light Screen
+- Spirit Break
+- Thunder Wave
+
+Dragapult @ Life Orb
+Ability: Infiltrator
+Level: 45
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Naive Nature
+- Dragon Darts
+- Phantom Force
+- Flamethrower
+- U Turn
+
+Gengar @ Focus Sash
+Ability: Cursed Body
+Level: 45
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Shadow Ball
+- Sludge Wave
+- Focus Blast
+- Destiny Bond
+
+Dusknoir @ Leftovers
+Ability: Frisk
+Level: 45
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Shadow Punch
+- Earthquake
+- Will O Wisp
+- Pain Split
+
+Weavile @ Black Glasses
+Ability: Pressure
+Level: 45
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Knock Off
+- Icicle Crash
+- Ice Shard
+- Swords Dance
+
+Hydreigon @ Life Orb
+Ability: Levitate
+Level: 47
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Dark Pulse
+- Draco Meteor
+- Fire Blast
+- Nasty Plot
 
 /* ----------------------------------------------------------------------------------------------------
    GASTTRAINER aus anderen Regionen

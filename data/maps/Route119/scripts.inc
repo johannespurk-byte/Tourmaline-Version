@@ -476,7 +476,7 @@ Route119_EventScript_ScottWonAtFortreeGymCall::
 	end
 
 Route119_Text_MayIntro:
-	tm_de 4057
+	tm_de 4119
 	.string "{TM_NAME}MAY: {PLAYER}{KUN}!\n"
 	.string "Where were you? I was looking for you!\p"
 	.string "How much stronger have you gotten?\n"
@@ -485,20 +485,20 @@ Route119_Text_MayIntro:
 	.string "Of course you are! Go!$"
 
 Route119_Text_MayDefeat:
-	tm_de 4055
+	tm_de 4117
 	.string "Achah!\n"
 	.string "{PLAYER}{KUN}, you're strong!\p"
 	.string "I was worried that you might be\n"
 	.string "struggling with your training.$"
 
 Route119_Text_MayPresentForYou:
-	tm_de 4058
+	tm_de 4120
 	.string "{TM_NAME}MAY: But I had absolutely nothing to\n"
 	.string "worry about! Keep it up!\p"
 	.string "And, here! I have a present for you.$"
 
 Route119_Text_MayExplainFly:
-	tm_de 4056
+	tm_de 4118
 	.string "{TM_NAME}MAY: Use FLY, and your POKéMON will\n"
 	.string "instantly carry you to any town you've\l"
 	.string "already visited.\p"
@@ -512,7 +512,7 @@ Route119_Text_MayExplainFly:
 	.string "Well, let's meet again somewhere!$"
 
 Route119_Text_BrendanIntro:
-	tm_de 4008
+	tm_de 4070
 	.string "{TM_NAME}BRENDAN: {PLAYER}! So this is where\n"
 	.string "you've been looking for POKéMON?\p"
 	.string "Let me see how good you got.\n"
@@ -521,19 +521,19 @@ Route119_Text_BrendanIntro:
 	.string "It's a battle, so battle!$"
 
 Route119_Text_BrendanDefeat:
-	tm_de 4005
+	tm_de 4067
 	.string "Hmm…\n"
 	.string "You've gotten pretty darn decent.$"
 
 Route119_Text_BrendanIllGiveYouThis:
-	tm_de 4007
+	tm_de 4069
 	.string "{TM_NAME}BRENDAN: I'd say you're good enough\n"
 	.string "to search for POKéMON anywhere.\p"
 	.string "Here, I'll give you this.\n"
 	.string "Try it out.$"
 
 Route119_Text_BrendanExplainFly:
-	tm_de 4006
+	tm_de 4068
 	.string "{TM_NAME}BRENDAN: Use FLY, and your POKéMON\n"
 	.string "instantly carries you to any town\l"
 	.string "you've already visited.\p"
@@ -542,7 +542,7 @@ Route119_Text_BrendanExplainFly:
 	.string "Anyway, I have to move along.$"
 
 Route119_Text_ScottWayToGoBeSeeingYou:
-	tm_de 4066
+	tm_de 4128
 	.string "{TM_NAME}SCOTT: Hahahah!\n"
 	.string "Way to go, {PLAYER}{KUN}!\p"
 	.string "I just passed by a TRAINER riding\n"
@@ -558,7 +558,7 @@ Route119_Text_ScottWayToGoBeSeeingYou:
 
 
 Route119_Text_ScottYouWonAtFortreeGym:
-	tm_de 4067
+	tm_de 4129
 	.string "… … … … … …\n"
 	.string "… … … … … Beep!\p"
 	.string "{TM_NAME}SCOTT: Hiya, {PLAYER}{KUN}, it's me!\p"
@@ -574,19 +574,19 @@ Route119_Text_ScottYouWonAtFortreeGym:
 	.string "… … … … … Click!$"
 
 Route119_Text_StayAwayFromWeatherInstitute:
-	tm_de 4068
+	tm_de 4130
 	.string "We're standing lookout here.\p"
 	.string "Hey, you! Stay away from the WEATHER\n"
 	.string "INSTITUTE. It's not safe.$"
 
 Route119_Text_DontGoNearWeatherInstitute:
-	tm_de 4029
+	tm_de 4091
 	.string "Lookout duty is surprisingly boring.\p"
 	.string "Hey, you! Please don't go near the\n"
 	.string "WEATHER INSTITUTE.$"
 
 Route119_Text_ThoughtFlyByCatchingBirdMons:
-	tm_de 4076
+	tm_de 4138
 	.string "I thought you FLY by catching a whole\n"
 	.string "flock of BIRD POKéMON, and then\l"
 	.string "hanging on to them somehow.\p"
@@ -596,29 +596,29 @@ Route119_Text_ThoughtFlyByCatchingBirdMons:
 	.string "time ago…$"
 
 Route119_Text_TallGrassSnaresBikeTires:
-	tm_de 4072
+	tm_de 4134
 	.string "Tch…\n"
 	.string "It's a no-go…\p"
 	.string "The tall grass snares BIKE tires.\n"
 	.string "There's no way you can cycle here.$"
 
 Route119_Text_CanYourMonMakeSecretBase:
-	tm_de 4012
+	tm_de 4074
 	.string "Can your POKéMON use its SECRET POWER\n"
 	.string "on a big pile of grass and make a\l"
 	.string "SECRET BASE?$"
 
 Route119_Text_RouteSignFortree:
-	tm_de 4065
+	tm_de 4127
 	.string "ROUTE 119\n"
 	.string "{RIGHT_ARROW} FORTREE CITY$"
 
 Route119_Text_WeatherInstitute:
-	tm_de 4078
+	tm_de 4140
 	.string "WEATHER INSTITUTE$"
 
 Route119_Text_TrainerTipsDecoration:
-	tm_de 4077
+	tm_de 4139
 	.string "TRAINER TIPS\p"
 	.string "Up to sixteen decorations and\n"
 	.string "furniture items can be placed in\l"

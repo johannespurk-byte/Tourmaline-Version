@@ -499,6 +499,8 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EternityLea
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Linnea;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Corvin;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Silvan;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Serica;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TmTotemEgg;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Marnie;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TmCampfire;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hop;
@@ -1025,6 +1027,8 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_LINNEA] = &gObjectEventGraphicsInfo_Linnea,
     [OBJ_EVENT_GFX_CORVIN] = &gObjectEventGraphicsInfo_Corvin,
     [OBJ_EVENT_GFX_SILVAN] = &gObjectEventGraphicsInfo_Silvan,
+    [OBJ_EVENT_GFX_SERICA] = &gObjectEventGraphicsInfo_Serica,
+    [OBJ_EVENT_GFX_TM_TOTEM_EGG] = &gObjectEventGraphicsInfo_TmTotemEgg,
     [OBJ_EVENT_GFX_MARNIE] = &gObjectEventGraphicsInfo_Marnie,
     [OBJ_EVENT_GFX_TM_CAMPFIRE] = &gObjectEventGraphicsInfo_TmCampfire,
     [OBJ_EVENT_GFX_HOP] = &gObjectEventGraphicsInfo_Hop,

@@ -1,5 +1,5 @@
 // Totem-Dressella: die erste Totem-Prüfung im BLÜTENWALD (dev_scripts/tourmaline/island/trial.py).
-// Früh im Spiel: mindestens Level 14, nur zwei Helfer. FLUG reißt die Aura auf, denn Vögel gibt es auf der Insel überall.
+// Früh im Spiel: mindestens Level 14, drei Helfer nacheinander, der letzte ist ein TANGELA. FLUG reißt die Aura auf, denn Vögel gibt es auf der Insel überall.
 [TOTEM_LILLIGANT] =
 {
     // ==== 1. WO ES STEHT: am Altar, gerufen vom Skript der Prüfung (keine .places)
@@ -73,7 +73,7 @@
     },
 
     // ==== 6. DIE HELFER
-    .maxCalls = 2,
+    .maxCalls = 3,
     .turnsBetweenCalls = 2,
     .partners =
     {
@@ -89,6 +89,14 @@
             .levelOffset = -4,
             .nature = NATURE_TIMID,
             .moves = { MOVE_FAIRY_WIND, MOVE_STUN_SPORE, MOVE_ABSORB, MOVE_NONE },
+        },
+        {   // der letzte: ein zaeher Beschuetzer
+            .species = SPECIES_TANGELA,
+            .levelOffset = -2,
+            .nature = NATURE_BOLD,
+            .heldItem = ITEM_ORAN_BERRY,
+            .moves = { MOVE_VINE_WHIP, MOVE_BIND, MOVE_STUN_SPORE, MOVE_NONE },
+            CALL_TEXT("{B_OPPONENT_MON1_NAME} calls for its last friend!\nVines creep out of the ground!", "{B_OPPONENT_MON1_NAME} ruft seinen letzten Freund!\nRanken kriechen aus dem Boden!"),
         },
     },
 

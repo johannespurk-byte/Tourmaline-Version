@@ -7012,10 +7012,10 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "{FONT_NARROWER}Angriff mit voller Kraft, der\n"
         "die Offensivkraft des Anw.\n"
         "durch den Rückstoß senkt."),
-    [ITEM_TM51] = COMPOUND_STRING(
-        "Feuert zwei bis fünf\n"
-        "Eiszapfen auf das\n"
-        "Ziel."),
+    [ITEM_TM_SILK_SNARE] = COMPOUND_STRING(
+        "{FONT_NARROWER}Klebrige Seide trifft das\n"
+        "Ziel und senkt immer seine\n"
+        "Initiative."),
     [ITEM_TM52] = COMPOUND_STRING(
         "{FONT_NARROWER}Anw. springt u. landet in der\n"
         "nächsten Runde auf dem Ziel.\n"

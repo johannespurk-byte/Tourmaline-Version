@@ -313,6 +313,20 @@
       "elevation": 0,
       "dest_map": "MAP_MOSSGROVE_HOUSE4",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 20,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_MOSSGROVE_GYM",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 21,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_MOSSGROVE_GYM",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [

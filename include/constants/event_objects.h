@@ -553,6 +553,8 @@ enum
     OBJ_EVENT_GFX_LINNEA, // rival from CORALIA ISLE
     OBJ_EVENT_GFX_CORVIN, // rival from CORALIA ISLE
     OBJ_EVENT_GFX_SILVAN, // leads the first totem trial
+    OBJ_EVENT_GFX_SERICA, // leader of the GYM in MOSSGROVE
+    OBJ_EVENT_GFX_TM_TOTEM_EGG, // what totem LILLIGANT leaves behind
 
     NUM_OBJ_EVENT_GFX,
 };
@@ -814,6 +816,8 @@ enum
 #define OBJ_EVENT_PAL_TAG_LINNEA               0x1241
 #define OBJ_EVENT_PAL_TAG_CORVIN               0x1242
 #define OBJ_EVENT_PAL_TAG_SILVAN               0x1243
+#define OBJ_EVENT_PAL_TAG_SERICA               0x1244
+#define OBJ_EVENT_PAL_TAG_TM_TOTEM_EGG         0x1245
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 

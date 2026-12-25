@@ -44,30 +44,30 @@ VictoryRoad_1F_EventScript_Rolando::
 	end
 
 VictoryRoad_1F_Text_NaomiIntro::
-	tm_de 5689
+	tm_de 5751
 	.string "I wonder if you are good enough\n"
 	.string "for me?$"
 
 VictoryRoad_1F_Text_NaomiDefeat::
-	tm_de 5688
+	tm_de 5750
 	.string "I lost out…$"
 
 VictoryRoad_1F_Text_NaomiPostBattle::
-	tm_de 5690
+	tm_de 5752
 	.string "I never wanted to lose to anybody,\n"
 	.string "especially to a younger kid…$"
 
 VictoryRoad_1F_Text_RolandoIntro::
-	tm_de 5695
+	tm_de 5757
 	.string "I can see you're good.\n"
 	.string "Let me see exactly how good!$"
 
 VictoryRoad_1F_Text_RolandoDefeat::
-	tm_de 5694
+	tm_de 5756
 	.string "I had a chance…$"
 
 VictoryRoad_1F_Text_RolandoPostBattle::
-	tm_de 5696
+	tm_de 5758
 	.string "Tch!\n"
 	.string "I concede, you are better than I!$"
 

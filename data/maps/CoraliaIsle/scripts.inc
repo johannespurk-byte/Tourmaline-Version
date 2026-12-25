@@ -239,10 +239,14 @@ CoraliaIsle_Movement_M15:
 	walk_up
 	step_end
 
-@ VAR_CORALIA_ROUTES  0: saved on the old isle (see Tourmaline_LeaveOldIsland), 1: no POKéMON yet, 2: both routes are open
+@ VAR_CORALIA_ROUTES  0: saved on the old isle (see Tourmaline_LeaveOldIsland), 1: no POKéMON yet, 2: both routes are open,
+@ 3: only the way to the lighthouse is open, LINNEA is waiting there
 CoraliaIsle_EventScript_CheckRoutes::
 	setvar VAR_CORALIA_ROUTES, 1
 	call_if_set FLAG_SYS_POKEMON_GET, CoraliaIsle_EventScript_OpenRoutes
+	goto_if_ne VAR_CORALIA_LAB, 3, Common_EventScript_NopReturn
+	goto_if_defeated TRAINER_ISLE_LINNEA, Common_EventScript_NopReturn
+	setvar VAR_CORALIA_ROUTES, 3
 	return
 
 CoraliaIsle_EventScript_OpenRoutes::
@@ -252,6 +256,15 @@ CoraliaIsle_EventScript_OpenRoutes::
 CoraliaIsle_EventScript_NotNorth::
 	lockall
 	msgbox CoraliaIsle_Text_NoPokemonYet, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, CoraliaIsle_Movement_Down
+	waitmovement 0
+	releaseall
+	end
+
+CoraliaIsle_EventScript_LinneaFirst::
+	lockall
+	msgbox CoraliaIsle_Text_LinneaFirst, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PLAYER, CoraliaIsle_Movement_Down
 	waitmovement 0
@@ -326,7 +339,7 @@ CoraliaIsle_EventScript_Fountain::
 	end
 
 CoraliaIsle_Text_LinneaGreets:
-	tm_de 512
+	tm_de 513
 	.string "{PLAYER}! There you are! I've been\n"
 	.string "standing here since nine!\p"
 	.string "PROF. CEDAR came with the night\n"
@@ -340,37 +353,37 @@ CoraliaIsle_Text_LinneaDream:
 	.string "on, let's go together!$"
 
 CoraliaIsle_Text_LinneaShadow:
-	tm_de 515
+	tm_de 516
 	.string "A giant shadow? And then a king,\n"
 	.string "and everything around him was in\l"
 	.string "bloom?\p"
 	.string "That sounds like an old fairy tale!$"
 
 CoraliaIsle_Text_LinneaWish:
-	tm_de 516
+	tm_de 517
 	.string "You know what? Let's make a wish at\n"
 	.string "the fountain. That helps against\l"
 	.string "bad dreams!$"
 
 CoraliaIsle_Text_LinneaSecret:
-	tm_de 514
+	tm_de 515
 	.string "I won't tell you what I wished for.\n"
 	.string "Otherwise it won't come true!\p"
 	.string "And now quickly to the LAB!$"
 
 CoraliaIsle_Text_LinneaHere:
-	tm_de 513
+	tm_de 514
 	.string "Here we are! CORVIN is surely\n"
 	.string "inside already. He can never wait.\p"
 	.string "Are you ready? I'm so nervous!$"
 
 CoraliaIsle_Text_SignLab:
-	tm_de 520
+	tm_de 521
 	.string "PROF. CEDAR's LAB\p"
 	.string "“Curious? Come in!”$"
 
 CoraliaIsle_Text_NoPokemonYet:
-	tm_de 518
+	tm_de 519
 	.string "Something rustled in the tall grass\n"
 	.string "ahead…\p"
 	.string "It's too dangerous without a\n"
@@ -379,17 +392,26 @@ CoraliaIsle_Text_NoPokemonYet:
 	.string "The LAB is the white house with the\n"
 	.string "dome, south of the fountain.$"
 
+CoraliaIsle_Text_LinneaFirst:
+	tm_de 512
+	.string "Wait! LINNEA is waiting for you at\n"
+	.string "the lighthouse, and you promised to\l"
+	.string "drop by!\p"
+	.string "The way there leads east, along the\n"
+	.string "coast. Afterwards, there's still\l"
+	.string "time for the INLAND PATH.$"
+
 CoraliaIsle_Text_Girl:
 	tm_de 510
 	.string "SKITTY always chases its own tail!\n"
 	.string "It has never caught it, though.$"
 
 CoraliaIsle_Text_Skitty:
-	tm_de 523
+	tm_de 524
 	.string "{TM_NAME}SKITTY: Meeow?$"
 
 CoraliaIsle_Text_Woman:
-	tm_de 524
+	tm_de 525
 	.string "Every house here has flowers at its\n"
 	.string "windows. The whole village smells\l"
 	.string "of them in summer!$"
@@ -411,25 +433,25 @@ CoraliaIsle_Text_Boy:
 	.string "TRAINERS on the way are too strong!$"
 
 CoraliaIsle_Text_SignVillage:
-	tm_de 522
+	tm_de 523
 	.string "CORALIA ISLE\p"
 	.string "“Where the waves sing you to\n"
 	.string "sleep.”$"
 
 CoraliaIsle_Text_SignTrail:
-	tm_de 521
+	tm_de 522
 	.string "NORTH: INLAND PATH to MOSSGROVE\p"
 	.string "Wild POKéMON! Please take one of\n"
 	.string "your own with you.$"
 
 CoraliaIsle_Text_SignCoast:
-	tm_de 519
+	tm_de 520
 	.string "EAST: LIGHTHOUSE WAY\p"
 	.string "Wild POKéMON! Please take one of\n"
 	.string "your own with you.$"
 
 CoraliaIsle_Text_Mailbox:
-	tm_de 517
+	tm_de 518
 	.string "{PLAYER}'s family$"
 
 CoraliaIsle_Text_Fountain:

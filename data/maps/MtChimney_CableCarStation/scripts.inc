@@ -83,15 +83,15 @@ MtChimney_CableCarStation_Movement_ExitCableCar:
 	step_end
 
 MtChimney_CableCarStation_Text_CableCarReadyGetOn:
-	tm_de 2460
+	tm_de 2522
 	.string "The CABLE CAR is ready to go down.\n"
 	.string "Would you like to be on it?$"
 
 MtChimney_CableCarStation_Text_StepThisWay:
-	tm_de 2462
+	tm_de 2524
 	.string "Please step this way.$"
 
 MtChimney_CableCarStation_Text_RideAnotherTime:
-	tm_de 2461
+	tm_de 2523
 	.string "Please ride with us another time.$"
 

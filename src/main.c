@@ -371,6 +371,14 @@ static void VBlankIntr(void)
         {
             // the BIOS has pushed r0-r3, r12 and the address of the interrupted code
             DebugPrintfLevel(MGBA_LOG_WARN, "AP stuck %x lr %x", *(vu32 *)0x03007F9C - 4, 0);
+            if (sSame == 600) // addresses of code on the stack: who called it
+            {
+                for (u32 *p = (u32 *)&p; p < (u32 *)0x03007E40; p++)
+                {
+                    if (*p >> 25 == 4)
+                        DebugPrintfLevel(MGBA_LOG_WARN, "AP stack %x: %x", (u32)p, *p);
+                }
+            }
         }
     }
 #endif

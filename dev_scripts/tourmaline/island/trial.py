@@ -1,6 +1,8 @@
 """Tourmaline: the first totem trial. SILVAN lives in the house in the south east of MOSSGROVE and leads it; the BLOSSOM WOODS
    east of the village are its place. Imported by routes.py, the landscape is in make_world.py (trial_woods).
    VAR_CORALIA_TRIAL  0: the woods are closed, 1: has beaten SILVAN, 2: knows the task, 3: the offering is ready, the totem can be called, 4: has beaten the totem
+   While it is 2 or 3 nobody leaves the woods without being asked: who goes gives the BASKET back and starts again (Tourmaline_ResetTrial in
+   src/tourmaline/trial.c). A lost battle leads back to SILVAN. After the trial the ingredients are gone.
    Six ingredients have to go into the bowl on the altar in the order of the rhyme; NETTLE and ROOT are wrong ones."""
 import make_world as mw
 from mapkit import *
@@ -11,7 +13,7 @@ WOODS = 'Mossgrove_TrialWoods'
 PARTS = (('DEW', 'MORNING DEW', 'MORGENTAU'), ('GLOWCAP', 'GLOWCAP', 'LEUCHTPILZ'), ('HONEY', 'WILD HONEY', 'WALDHONIG'),
          ('RESIN', 'AMBER RESIN', 'GOLDHARZ'), ('MINT', 'DREAM MINT', 'TRAUMMINZE'), ('PETAL', 'SUN PETAL', 'SONNENBLÜTE'),
          ('NETTLE', 'STINGNETTLE', 'BRENNNESSEL'), ('ROOT', 'BITTERROOT', 'BITTERWURZ'))
-S, SA, TOTEM = 'LOCALID_TRIAL_SILVAN', 'LOCALID_TRIAL_SILVAN_ALTAR', 'LOCALID_TRIAL_TOTEM'
+S, SA, TOTEM, EGG = 'LOCALID_TRIAL_SILVAN', 'LOCALID_TRIAL_SILVAN_ALTAR', 'LOCALID_TRIAL_TOTEM', 'LOCALID_TRIAL_EGG'
 
 
 def got(i):
@@ -37,6 +39,7 @@ def gives(name, trainer, part):
 @@_EventScript_%(n)sGives::
 	lock
 	faceplayer
+	goto_if_ge VAR_CORALIA_TRIAL, 4, @@_EventScript_%(n)sAfter
 	goto_if_set FLAG_TRIAL_%(p)s, @@_EventScript_%(n)sAfter
 	msgbox @@_Text_%(n)sGives, MSGBOX_DEFAULT
 	call @@_EventScript_Got%(p)s
@@ -118,7 +121,13 @@ def house(R):
 	end
 
 @@_EventScript_SilvanLater::
-''' + say('SILVAN', 'Later') + HEAL_HERE + '	release\n	end\n' + movements(), [
+	call_if_unset FLAG_RECEIVED_TOTEM_EGG, @@_EventScript_SilvanHasEgg
+''' + say('SILVAN', 'Later') + HEAL_HERE + '	release\n	end\n' + r'''
+@@_EventScript_SilvanHasEgg::
+''' + say('SILVAN', 'KeptEgg') + r'''	closemessage
+	call Mossgrove_TrialWoods_EventScript_GetEgg
+	return
+''' + movements(), [
     ('Welcome', "Quiet… Do you hear that? The moss is growing.\\pAh, a visitor! And your POKéMON smell of sun and salt. I'm SILVAN.",
      "Leise… Hörst du das? Das Moos wächst.\\pAh, Besuch! Und deine POKéMON duften nach Sonne und Salz. Ich bin SILVAN."),
     ('Totems', "Do you know the TOTEM POKéMON?\\pSome POKéMON watch over a whole forest or a whole lake. They are bigger and stronger than the others, and a glowing aura surrounds them.\\pIn battle, they call their friends for help. And no TOTEM lets itself be caught!",
@@ -131,8 +140,9 @@ def house(R):
     ('Defeat', "You've blown away all my leaves!", "Du hast mir alle Blätter weggepustet!"),
     ('Passed', "Wonderful! You and your team have grown together like ivy and oak.\\pLet me take care of your POKéMON.", "Wunderbar! Du und dein Team, ihr seid zusammengewachsen wie Efeu und Eiche.\\pLass mich deine POKéMON versorgen."),
     ('Follow', "The way is open: my two TANGELA are leaving the entrance in the EAST right now.\\pI'll go ahead. Meet me in the BLOSSOM WOODS!", "Der Weg ist frei: Meine beiden TANGELA geben gerade den Eingang im OSTEN frei.\\pIch gehe schon vor. Wir treffen uns im BLÜTENWALD!"),
-    ('Later', "LILLIGANT still dances through the woods at dawn. I think it's thinking of you.\\pThere are more TOTEM POKéMON in ETERNIA. Keep your eyes open! And now hold still, I'll heal your team.",
-     "DRESSELLA tanzt noch immer jeden Morgen durch den Wald. Ich glaube, es denkt an dich.\\pIn ETERNIA gibt es noch mehr TOTEM-POKéMON. Halt die Augen offen! Und jetzt stillhalten, ich heile dein Team."),
+    ('KeptEgg', "Good to see you! I've been looking after something for you: the egg LILLIGANT has left. It belongs to you!", "Schön, dass du da bist! Ich habe auf etwas für dich aufgepasst: das Ei, das DRESSELLA zurückgelassen hat. Es gehört dir!"),
+    ('Later', "LILLIGANT still dances through the woods at dawn. I think it's thinking of you.\\pThe GYM in the village has opened again, by the way. SERICA only lets in who has passed my trial. And now hold still, I'll heal your team.",
+     "DRESSELLA tanzt noch immer jeden Morgen durch den Wald. Ich glaube, es denkt an dich.\\pÜbrigens: Die ARENA im Dorf hat wieder geöffnet. SERICA lässt nur hinein, wer meine Prüfung bestanden hat. Und jetzt stillhalten, ich heile dein Team."),
 ])
 
 
@@ -148,7 +158,8 @@ def woods(R):
     R.outdoor(WOODS, [
         obj('SILVAN', 140, 27, 'FACE_LEFT', '@Silvan', 'FLAG_TEMP_HIDE_SILVAN', S),
         obj('SILVAN', ax + 1, ay + 8, 'FACE_UP', '0x0', 'FLAG_TEMP_HIDE_SILVAN_ALTAR', SA),
-        R.mon('SPECIES_LILLIGANT'[8:], ax + 1, ay - 1, 'FACE_DOWN', '0x0', local=TOTEM, flag='FLAG_TEMP_HIDE_TOTEM')] + [
+        R.mon('SPECIES_LILLIGANT'[8:], ax + 1, ay - 1, 'FACE_DOWN', '0x0', local=TOTEM, flag='FLAG_TEMP_HIDE_TOTEM'),
+        obj('TM_TOTEM_EGG', ax + 1, ay, 'FACE_DOWN', '0x0', 'FLAG_TEMP_HIDE_EGG', EGG)] + [
         R.fighter(g, *F[n][0], face[F[n][1]], '@' + n, F[n][2]) for n, g in (('Flora', 'WOMAN_2'), ('Till', 'BUG_CATCHER'), ('Runa', 'PICNICKER'))] + [
         R.mon('COMBEE', x, y, m, '@Combee', local=l, flag='FLAG_TEMP_HIDE_COMBEE') for (x, y, m), l in zip(((hx - 1, hy + 3, 'FACE_RIGHT'), (hx + 2, hy + 3, 'FACE_LEFT'), (hx + 1, hy + 4, 'WALK_IN_PLACE_DOWN')), combee)] + [
         R.mon('ODDISH', 164, 26, 'LOOK_AROUND', '@Oddish1', local='LOCALID_TRIAL_ODDISH_1', flag='FLAG_TEMP_HIDE_ODDISH_1'),
@@ -160,7 +171,8 @@ def woods(R):
         sign(*mw.FUNGI[0], '@RedFungi'), sign(*mw.FUNGI[1], '@GoldFungi'), sign(*mw.FUNGI[2], '@Glowcap')] +
         R.many([(hx, hy + 1), (hx + 1, hy + 1), (hx, hy + 2), (hx + 1, hy + 2)], '@HoneyTree') +
         [dict(sign(ax + i, ay + 1, '@Altar'), player_facing_dir='BG_EVENT_PLAYER_FACING_NORTH') for i in range(3)],
-        coords=[dict(type='trigger', x=138, y=28 + i, elevation=3, var='VAR_CORALIA_TRIAL', var_value='1', script='@Arrive%d' % i) for i in (0, 1)],
+        coords=[dict(type='trigger', x=138, y=28 + i, elevation=3, var='VAR_CORALIA_TRIAL', var_value='1', script='@Arrive%d' % i) for i in (0, 1)] +
+        [dict(type='trigger', x=137, y=28 + i, elevation=3, var='VAR_CORALIA_TRIAL', var_value=str(v), script='@Leave') for i in (0, 1) for v in (2, 3)],
         section='MAPSEC_BLOSSOM_WOODS', music='MUS_TM_BLOSSOM_WOODS')
     missing = ''.join('\tcall_if_unset FLAG_TRIAL_%s, @@_EventScript_CountMissing\n' % p[0] for p in PARTS[:6])
     pushes = ''.join('\tcall_if_le VAR_0x8009, %d, @@_EventScript_Push%s\n' % (i, p[0]) for i, p in enumerate(PARTS[:6]))
@@ -175,10 +187,18 @@ def woods(R):
 	setflag FLAG_TEMP_HIDE_ODDISH_1
 	setflag FLAG_TEMP_HIDE_ODDISH_2
 	setflag FLAG_TEMP_HIDE_ODDISH_3
+	setflag FLAG_TEMP_HIDE_EGG
 	call_if_unset FLAG_TRIAL_MINT, @@_EventScript_ShowOddish
 	call_if_set FLAG_TRIAL_HONEY, @@_EventScript_HideCombee
-	call_if_ge VAR_CORALIA_TRIAL, 4, @@_EventScript_HideSilvan
+	call_if_eq VAR_CORALIA_TRIAL, 2, @@_EventScript_StayHere
+	call_if_eq VAR_CORALIA_TRIAL, 3, @@_EventScript_StayHere
+	call_if_ge VAR_CORALIA_TRIAL, 4, @@_EventScript_TrialOver
 	end
+
+@ who loses a battle during the trial wakes up next to SILVAN, not in the village
+@@_EventScript_StayHere::
+	setrespawn HEAL_LOCATION_BLOSSOM_WOODS
+	return
 
 @@_EventScript_ShowOddish::
 	clearflag FLAG_TEMP_HIDE_ODDISH_1
@@ -188,8 +208,10 @@ def woods(R):
 	setflag FLAG_TEMP_HIDE_COMBEE
 	return
 
-@@_EventScript_HideSilvan::
+@@_EventScript_TrialOver::
 	setflag FLAG_TEMP_HIDE_SILVAN
+	setflag FLAG_TEMP_HIDE_ODDISH_1
+	setflag FLAG_TEMP_HIDE_COMBEE
 	return
 
 @ ---------------------------------------------------------------- the task
@@ -205,13 +227,19 @@ def woods(R):
 	end
 
 @@_EventScript_Explain::
-''' + move(ME, RIGHT) + WAIT + say('SILVAN', 'Here', 'Task') + r'''	closemessage
+''' + move(ME, RIGHT) + WAIT + '	goto_if_set FLAG_TRIAL_RESTARTED, @@_EventScript_ExplainAgain\n' + say('SILVAN', 'Here', 'Task') + r'''	goto @@_EventScript_Basket
+	end
+
+@@_EventScript_ExplainAgain::
+''' + say('SILVAN', 'Again') + r'''@@_EventScript_Basket::
+	closemessage
 	playfanfare MUS_OBTAIN_ITEM
 	message @@_Text_GotBasket
 	waitmessage
 	waitfanfare
 ''' + say('SILVAN', 'Rhyme0', 'Rhyme', 'Advice') + r'''	closemessage
 	setvar VAR_CORALIA_TRIAL, 2
+	setrespawn HEAL_LOCATION_BLOSSOM_WOODS
 	getplayerxy VAR_0x8004, VAR_0x8005
 	call_if_eq VAR_0x8005, 20, @@_EventScript_SilvanAside0
 	call_if_eq VAR_0x8005, 21, @@_EventScript_SilvanAside1
@@ -220,6 +248,24 @@ def woods(R):
 
 @@_EventScript_SilvanAside0::
 ''' + move(S, 'walk_up', LEFT) + WAIT + '\treturn\n\n@@_EventScript_SilvanAside1::\n' + move(S, 'walk_up', 'walk_up', LEFT) + WAIT + r'''	return
+
+@ ---------------------------------------------------------------- nobody just walks out of the trial
+
+@@_EventScript_Leave::
+	lockall
+''' + move(ME, 'walk_in_place_faster_right') + WAIT + r'''	setspeaker SP_NAME_SILVAN
+	msgbox @@_Text_LeaveAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, @@_EventScript_LeaveNow
+''' + say('SILVAN', 'LeaveNo') + '	closemessage\n' + move(ME, 'walk_right') + WAIT + r'''	releaseall
+	end
+
+@@_EventScript_LeaveNow::
+''' + say('SILVAN', 'LeaveYes') + r'''	closemessage
+	special Tourmaline_ResetTrial
+	warp MAP_MOSSGROVE, 37, 20
+	waitstate
+	releaseall
+	end
 
 @@_EventScript_Silvan::
 	lock
@@ -254,6 +300,7 @@ def woods(R):
 
 @@_EventScript_DewLily::
 	lockall
+	goto_if_ge VAR_CORALIA_TRIAL, 4, @@_EventScript_LilyEmpty
 	goto_if_set FLAG_TRIAL_DEW, @@_EventScript_LilyEmpty
 	msgbox @@_Text_DewLily, MSGBOX_DEFAULT
 	call @@_EventScript_GotDEW
@@ -269,6 +316,7 @@ def woods(R):
 
 @@_EventScript_Glowcap::
 	lockall
+	goto_if_ge VAR_CORALIA_TRIAL, 4, @@_EventScript_GlowcapRest
 	goto_if_set FLAG_TRIAL_GLOWCAP, @@_EventScript_GlowcapRest
 	msgbox @@_Text_Glowcap, MSGBOX_DEFAULT
 	call @@_EventScript_GotGLOWCAP
@@ -282,6 +330,7 @@ def woods(R):
 
 @@_EventScript_Stump::
 	lockall
+	goto_if_ge VAR_CORALIA_TRIAL, 4, @@_EventScript_StumpEmpty
 	goto_if_set FLAG_TRIAL_ROOT, @@_EventScript_StumpEmpty
 	msgbox @@_Text_Stump, MSGBOX_DEFAULT
 	call @@_EventScript_GotROOT
@@ -295,6 +344,7 @@ def woods(R):
 
 @@_EventScript_Nettle::
 	lockall
+	goto_if_ge VAR_CORALIA_TRIAL, 4, @@_EventScript_NettleEmpty
 	goto_if_set FLAG_TRIAL_NETTLE, @@_EventScript_NettleEmpty
 	msgbox @@_Text_Nettle, MSGBOX_DEFAULT
 	call @@_EventScript_GotNETTLE
@@ -311,6 +361,7 @@ def woods(R):
 @@_EventScript_HoneyTree::
 @@_EventScript_Combee::
 	lockall
+	goto_if_ge VAR_CORALIA_TRIAL, 4, @@_EventScript_HoneyTreeEmpty
 	goto_if_set FLAG_TRIAL_HONEY, @@_EventScript_HoneyTreeEmpty
 	playmoncry SPECIES_COMBEE, CRY_MODE_ENCOUNTER
 	msgbox @@_Text_Combee, MSGBOX_YESNO
@@ -488,23 +539,59 @@ def woods(R):
 	goto_if_eq VAR_RESULT, FALSE, @@_EventScript_TotemLost
 	lockall
 	setvar VAR_CORALIA_TRIAL, 4
+	setrespawn HEAL_LOCATION_MOSSGROVE
 	setflag FLAG_TEMP_HIDE_SILVAN
 	removeobject LOCALID_TRIAL_SILVAN
 	playmoncry SPECIES_LILLIGANT, CRY_MODE_NORMAL
 	msgbox @@_Text_TotemBeaten, MSGBOX_DEFAULT
 	waitmoncry
 	closemessage
+	clearflag FLAG_TEMP_HIDE_EGG
+	addobject LOCALID_TRIAL_EGG
 	call @@_EventScript_TotemLeaves
 	clearflag FLAG_TEMP_HIDE_SILVAN_ALTAR
 	addobject LOCALID_TRIAL_SILVAN_ALTAR
 ''' + move(SA, *['walk_up'] * 5) + move(ME, 'delay_16', 'delay_16', 'delay_16', DOWN) + WAIT + say('SILVAN', 'YouDidIt') + r'''	closemessage
 	giveitem ITEM_LEAF_STONE
 	closemessage
-''' + say('SILVAN', 'Farewell') + r'''	closemessage
+''' + say('SILVAN', 'BasketBack') + r'''	closemessage
+	playse SE_RG_BAG_POCKET
+	special Tourmaline_EndTrial
+	msgbox @@_Text_BasketGone, MSGBOX_DEFAULT
+	closemessage
+	applymovement ''' + SA + r''', Common_Movement_ExclamationMark
+	playse SE_PIN
+	waitmovement 0
+''' + move(ME, UP) + WAIT + say('SILVAN', 'AnEgg') + r'''	closemessage
+	playse SE_BIKE_HOP
+''' + move(EGG, 'jump_in_place_down') + WAIT + r'''	msgbox @@_Text_EggMoves, MSGBOX_DEFAULT
+	closemessage
+	removeobject LOCALID_TRIAL_EGG
+	setflag FLAG_TEMP_HIDE_EGG
+	call Mossgrove_TrialWoods_EventScript_GetEgg
+''' + move(ME, DOWN) + WAIT + say('SILVAN', 'EggGift', 'Farewell') + r'''	closemessage
 ''' + move(SA, *['walk_down'] * 6) + WAIT + r'''	removeobject LOCALID_TRIAL_SILVAN_ALTAR
 	setflag FLAG_TEMP_HIDE_SILVAN_ALTAR
 	releaseall
 	end
+
+@ the egg that the totem has left; SILVAN keeps it as long as there is no room for it (also called in his house)
+@@_EventScript_GetEgg::
+	special Tourmaline_GiveTotemEgg
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, @@_EventScript_EggNoRoom
+	setflag FLAG_RECEIVED_TOTEM_EGG
+	playfanfare MUS_OBTAIN_ITEM
+	message @@_Text_GotEgg
+	waitmessage
+	waitfanfare
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Common_EventScript_NopReturn
+	msgbox @@_Text_EggToPC, MSGBOX_DEFAULT
+	return
+
+@@_EventScript_EggNoRoom::
+	setspeaker SP_NAME_SILVAN
+	msgbox @@_Text_EggNoRoom, MSGBOX_DEFAULT
+	return
 
 @@_EventScript_TotemLost::
 	lockall
@@ -538,6 +625,12 @@ TEXTS = [
      "Da bist du ja! Willkommen im BLÜTENWALD. Atme tief ein… Duftet es nicht herrlich?\\pDas TOTEM dieses Waldes ist DRESSELLA, die Königin der Blumen. Aber es ist scheu. Es kommt nur, wenn man es mit dem richtigen Duft ruft."),
     ('Task', "That's your trial: find SIX ingredients and put them into the bowl on the altar in the north, in the right order.\\pSome grow here, some belong to POKéMON, and some are in the pockets of TRAINERS. Take this for them!",
      "Das ist deine Prüfung: Finde SECHS Zutaten und leg sie im Norden in die Schale auf dem ALTAR, und zwar in der richtigen Reihenfolge.\\pManche wachsen hier, manche gehören POKéMON, und manche stecken in den Taschen von TRAINERN. Nimm das hier dafür!"),
+    ('Again', "There you are again! The woods have come to rest, and everything grows in its old place.\\pA new try, a new BASKET. You already know how it works!",
+     "Da bist du ja wieder! Der Wald ist zur Ruhe gekommen, und alles wächst wieder an seinem Platz.\\pNeuer Versuch, neuer KORB. Wie es geht, weißt du ja schon!"),
+    ('LeaveAsk', "Wait! During the trial, nobody may leave the BLOSSOM WOODS.\\pIf you go now, you have to give me back the BASKET with all the ingredients, and the trial starts again from the beginning. Do you really want to leave?",
+     "Halt! Während der Prüfung darf niemand den BLÜTENWALD verlassen.\\pGehst du jetzt, musst du mir den KORB mit allen Zutaten zurückgeben, und die Prüfung beginnt noch mal ganz von vorn. Möchtest du wirklich gehen?"),
+    ('LeaveNo', "Good! LILLIGANT likes people who don't give up.", "Gut so! DRESSELLA mag Leute, die nicht aufgeben."),
+    ('LeaveYes', "All right. I'll take the BASKET and put everything back where it belongs.\\pCome back when you're ready. I'll wait here!", "In Ordnung. Ich nehme den KORB und bringe alles wieder dorthin, wo es hingehört.\\pKomm wieder, wenn du bereit bist. Ich warte hier!"),
     ('GotBasket', "{PLAYER} received the BASKET!", "{PLAYER} erhält den KORB!"),
     ('Rhyme0', "And now listen carefully. This old rhyme tells you what you need, and in which order:", "Und jetzt hör gut zu. Dieser alte Spruch verrät dir, was du brauchst und in welcher Reihenfolge:"),
     ('Rhyme', "“First comes the DEW, so clear and bright, then stir the GLOWCAP's gentle light.\\p“The HONEY's sweet, the RESIN binds, the MINT awakens sleepy minds.\\p“The SUN PETAL goes last of all and lets the TOTEM hear your call.”",
@@ -602,8 +695,16 @@ TEXTS = [
     ('TotemLost', "LILLIGANT turns away and vanishes among the blossoms.\\pBut the scent still hangs in the air…", "DRESSELLA wendet sich ab und verschwindet zwischen den Blüten.\\pDoch der Duft hängt noch in der Luft…"),
     ('YouDidIt', "I saw everything! LILLIGANT hasn't danced like that for years!\\p{PLAYER}, you've passed the TRIAL OF THE GRASS! Please take this. It was lying among the petals.",
      "Ich habe alles gesehen! So hat DRESSELLA seit Jahren nicht mehr getanzt!\\p{PLAYER}, du hast die PFLANZEN-PRÜFUNG bestanden! Nimm das hier. Es lag zwischen den Blütenblättern."),
-    ('Farewell', "This was only the first trial. Other TOTEM POKéMON are waiting out there, and not all of them love flowers!\\pI'm going home now. You're always welcome at my place!",
-     "Das war erst die erste Prüfung. Da draußen warten noch andere TOTEM-POKéMON, und nicht alle mögen Blumen!\\pIch gehe jetzt nach Hause. Bei mir bist du immer willkommen!"),
+    ('BasketBack', "The BASKET and what is left of the ingredients stay here with me. The woods will need them for the next one who comes.", "Den KORB und die restlichen Zutaten bekomme ich zurück. Die braucht der Wald für den Nächsten, der kommt."),
+    ('BasketGone', "{PLAYER} gave back the BASKET with all the ingredients.", "{PLAYER} gibt den KORB mit allen Zutaten zurück."),
+    ('AnEgg', "Wait… There, in the bowl on the ALTAR! That's an EGG!\\pLILLIGANT has left it there. I've never seen it do that before!", "Warte… Da, in der Schale auf dem ALTAR! Das ist ja ein EI!\\pDRESSELLA hat es zurückgelassen. Das hat es noch nie getan!"),
+    ('EggMoves', "The EGG wobbles. It glitters strangely in the light.", "Das EI wackelt. Es glitzert seltsam im Licht."),
+    ('GotEgg', "{PLAYER} received the TOTEM's EGG!", "{PLAYER} erhält das EI des TOTEMS!"),
+    ('EggToPC', "Your team is full. The EGG was sent to a BOX in the PC.", "Dein Team ist voll. Das EI wurde in eine BOX im PC geschickt."),
+    ('EggNoRoom', "Oh, you have no room for it, neither in your team nor in your BOXES. I'll keep the EGG warm at my place. Come and get it!", "Oh, du hast ja gar keinen Platz, weder im Team noch in den BOXEN. Ich halte das EI bei mir zu Hause warm. Hol es dir dort ab!"),
+    ('EggGift', "It has entrusted its child to you. Carry it with you, then it'll hatch some day. Something very special must be in there!", "Es hat dir sein Kind anvertraut. Trag es bei dir, dann schlüpft es eines Tages. Da steckt bestimmt etwas ganz Besonderes drin!"),
+    ('Farewell', "And one more thing: SERICA, the LEADER of the GYM in MOSSGROVE, is back. She only opens her door to those who have passed this trial. So to you!\\pI'm going home now. You're always welcome at my place!",
+     "Und noch etwas: SERICA, die LEITERIN der ARENA von MOOSHAIN, ist zurück. Sie öffnet ihre Tür nur denen, die diese Prüfung bestanden haben. Also dir!\\pIch gehe jetzt nach Hause. Bei mir bist du immer willkommen!"),
     ('AltarDone', "The bowl is empty. A single petal lies in it. It smells of summer.", "Die Schale ist leer. Nur ein einzelnes Blütenblatt liegt darin. Es duftet nach Sommer."),
 ]
 GATE_SCRIPT = r'''
@@ -625,5 +726,5 @@ GATE_TEXTS = [
      "TANGELA: Tang!\\pIhre Ranken sind quer über den ganzen Weg verknotet. Hier kommt niemand durch!\\pEin Zettel hängt daran: “Prüfung gesperrt. Bitte erst zu SILVAN, ins Haus ganz unten rechts im Dorf.”"),
     ('SignWoods', "EAST: BLOSSOM WOODS\\pPlace of the totem trial. Only with SILVAN's permission!", "OSTEN: BLÜTENWALD\\pOrt der Totem-Prüfung. Zutritt nur mit Erlaubnis von SILVAN!"),
     ('Sister', "SILVAN talks to plants. And the plants answer him!\\pHe lives in the house in the SOUTH EAST, right at the edge of the woods.", "SILVAN redet mit Pflanzen. Und die Pflanzen antworten ihm!\\pEr wohnt im Haus ganz unten rechts, direkt am Waldrand."),
-    ('Father', "I look after the GYM's garden until it opens again. The plants are getting a bit… lively.", "Ich kümmere mich um den Garten der ARENA, bis sie wieder öffnet. Die Pflanzen werden langsam etwas… lebhaft."),
+    ('Father', "I look after the GYM's garden. Every morning there are new webs between the flowers. With dew on them, they look like jewellery!", "Ich kümmere mich um den Garten der ARENA. Jeden Morgen hängen neue Netze zwischen den Blumen. Mit Tau darauf sehen sie aus wie Schmuck!"),
 ]

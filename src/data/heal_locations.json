@@ -379,6 +379,12 @@
       "respawn_npc": "LOCALID_MOSSGROVE_NURSE",
       "respawn_x": 7,
       "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_BLOSSOM_WOODS",
+      "map": "MAP_MOSSGROVE_TRIAL_WOODS",
+      "x": 5,
+      "y": 20
     }
   ]
 }

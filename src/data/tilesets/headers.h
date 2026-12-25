@@ -591,6 +591,17 @@ const struct Tileset gTileset_TmGroveMart =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_TmGroveGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmGroveGym,
+    .palettes = gTilesetPalettes_TmGroveGym,
+    .metatiles = gMetatiles_TmGroveGym,
+    .metatileAttributes = gMetatileAttributes_TmGroveGym,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_BrendansMaysHouse =
 {
     .isCompressed = TRUE,

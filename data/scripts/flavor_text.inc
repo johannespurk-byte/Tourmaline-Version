@@ -115,7 +115,7 @@ EventScript_Indigo_HighestAuthority::
 @ Flavor text for interacting with various background objects
 
 Text_Bookshelf::
-	tm_de 5509
+	tm_de 5571
 	.string "It's crammed full of POKéMON\n"
 	.string "books.$"
 
@@ -124,40 +124,40 @@ Text_NothingButPokemonBooks::
 	.string "ポケモンの　ほん　ばかりだ$"
 
 Text_ATownMap::
-	tm_de 5502
+	tm_de 5564
 	.string "A TOWN MAP.$"
 
 Text_PokeMartShelf::
-	tm_de 5554
+	tm_de 5616
 	.string "Wow!\n"
 	.string "Tons of POKéMON stuff!$"
 
 Text_DishesPlatesNeatlyLinedUp::
-	tm_de 5524
+	tm_de 5586
 	.string "Dishes and plates are neatly\n"
 	.string "lined up.$"
 
 Text_Kitchen::
-	tm_de 5540
+	tm_de 5602
 	.string "It smells delicious!\n"
 	.string "Somebody's been cooking here.$"
 
 Text_Dresser::
-	tm_de 5530
+	tm_de 5592
 	.string "It's a nicely made dresser.\n"
 	.string "It will hold a lot of stuff.$"
 
 Text_Snacks::
-	tm_de 5562
+	tm_de 5624
 	.string "There's a pile of snacks here.$"
 
 Text_PokemartSign::
-	tm_de 5556
+	tm_de 5618
 	.string "All your item needs fulfilled!\n"
 	.string "POKéMON MART$"
 
 Text_PokecenterSign::
-	tm_de 5555
+	tm_de 5617
 	.string "Heal Your POKéMON!\n"
 	.string "POKéMON CENTER$"
 
@@ -172,92 +172,92 @@ Text_Indigo_HighestAuthority::
 	.string "POKéMON LEAGUE HQ$"
 
 Text_Food::
-	tm_de 5535
+	tm_de 5597
 	.string "It should be packed with all kinds\n"
 	.string "of delicious things to eat.$"
 
 Text_Blueprints::
-	tm_de 5507
+	tm_de 5569
 	.string "It's a blueprint of some sort.\n"
 	.string "It's filled with diagrams and text.$"
 
 Text_Painting::
-	tm_de 5550
+	tm_de 5612
 	.string "It's a pretty picture of a POKéMON.\n"
 	.string "It looks like it's feeling good.$"
 
 Text_PowerPlantMachine::
-	tm_de 5559
+	tm_de 5621
 	.string "What could this machine be?\n"
 	.string "Better not mess around with it!$"
 
 Text_Telephone::
-	tm_de 5570
+	tm_de 5632
 	.string "It's a telephone.\n"
 	.string "Better not use it.$"
 
 Text_Computer::
-	tm_de 5520
+	tm_de 5582
 	.string "It's all complicated words and\n"
 	.string "numbers that make no sense…$"
 
 Text_AdvertisingPoster::
-	tm_de 5503
+	tm_de 5565
 	.string "It's an advertising poster about\n"
 	.string "all kinds of products.$"
 
 Text_TastyFood::
-	tm_de 5569
+	tm_de 5631
 	.string "Oh, that smells tasty!\n"
 	.string "It might get the stomach growling!$"
 
 Text_TrashBin::
-	tm_de 5575
+	tm_de 5637
 	.string "Inside this…\n"
 	.string "……\p"
 	.string "There's nothing here!$"
 
 Text_Cup::
-	tm_de 5521
+	tm_de 5583
 	.string "It's a cup with a POKéMON mark\n"
 	.string "on it.$"
 
 Text_PolishedWindow::
-	tm_de 5558
+	tm_de 5620
 	.string "The window is very well polished.$"
 
 Text_BeautifulSkyWindow::
-	tm_de 5504
+	tm_de 5566
 	.string "Outside the window…\p"
 	.string "The sky looks fantastically\n"
 	.string "beautiful.$"
 
 Text_BlinkingLights::
-	tm_de 5505
+	tm_de 5567
 	.string "Lights in different colors are\n"
 	.string "flashing on and off.$"
 
 Text_NeatlyLinedUpTools::
-	tm_de 5549
+	tm_de 5611
 	.string "All sorts of tools are lined up\n"
 	.string "neatly.$"
 
 Text_ImpressiveMachine::
-	tm_de 5539
+	tm_de 5601
 	.string "It's a machine of some sort.\n"
 	.string "It sure is impressive.$"
 
 Text_VideoGame::
-	tm_de 5577
+	tm_de 5639
 	.string "It's the latest video game!\n"
 	.string "It sure looks fun!$"
 
 Text_Burglary::
-	tm_de 5511
+	tm_de 5573
 	.string "There are obvious signs of burglary\n"
 	.string "here…$"
 
 Text_PlayerFacingTVScreen::
-	tm_de 5552
+	tm_de 5614
 	.string "There's a POKéMON on TV!\n"
 	.string "It looks like it's having fun.$"

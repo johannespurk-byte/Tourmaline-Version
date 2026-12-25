@@ -15,6 +15,7 @@ def names(path, prefix):
 SPECIES = names('include/constants/species.h', 'SPECIES_')
 MOVES = names('include/constants/moves.h', 'MOVE_')
 TRAINERS = names('include/constants/opponents.h', 'TRAINER_')
+TRAINERS.update(names('include/constants/opponents_tourmaline.h', 'TRAINER_'))
 rows = {}
 for line in open(sys.argv[1], errors='ignore'):
     if 'AP team' in line:

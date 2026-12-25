@@ -174,8 +174,8 @@ def herb_shop():
     return p.im
 
 
-def arena():
-    """8 x 6 cells: the closed gym"""
+def arena(locked=False):
+    """8 x 6 cells: the gym; its door has a padlock until the first totem trial has been passed"""
     p = Pic(128, 96)
     p.r(2, 30, 124, 65, LINE); p.r(3, 31, 122, 63, GREY[0]); p.r(3, 88, 122, 6, GREY[2])
     for y in range(36, 88, 9):
@@ -189,7 +189,12 @@ def arena():
     p.r(46, 54, 36, 41, LINE); p.r(48, 56, 32, 39, WALNUT[2])
     for x in (49, 65):
         p.r(x, 57, 14, 38, WALNUT[1]); p.r(x, 57, 14, 1, WALNUT[0]); p.r(x + 2, 60, 10, 12, WALNUT[2]); p.r(x + 2, 76, 10, 14, WALNUT[2])
-    p.r(60, 72, 8, 10, LINE); p.r(61, 75, 6, 6, GOLD[1]); p.r(62, 73, 4, 2, GOLD[0]); p.r(63, 77, 2, 2, LINE)
+    if locked:
+        p.r(60, 72, 8, 10, LINE); p.r(61, 75, 6, 6, GOLD[1]); p.r(62, 73, 4, 2, GOLD[0]); p.r(63, 77, 2, 2, LINE)
+    else:                                                # both wings stand open
+        p.r(54, 56, 20, 39, LINE); p.r(55, 57, 18, 38, WALNUT[3]); p.r(55, 57, 18, 4, LINE)
+        p.r(58, 82, 12, 13, WALNUT[2]); p.r(60, 82, 8, 13, WALNUT[1])
+        p.r(51, 74, 2, 4, GOLD[1]); p.r(75, 74, 2, 4, GOLD[1])
     p.r(42, 92, 44, 4, GREY[2]); p.r(42, 92, 44, 1, WHITE[0])
     for y in range(4, 34):
         k = max(0, 12 - (y - 4))

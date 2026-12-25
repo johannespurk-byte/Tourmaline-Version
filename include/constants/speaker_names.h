@@ -9,6 +9,7 @@ enum SpeakerNames {
     SP_NAME_LINNEA,
     SP_NAME_CORVIN,
     SP_NAME_SILVAN,
+    SP_NAME_SERICA,
     SP_NAME_COUNT
 };
 

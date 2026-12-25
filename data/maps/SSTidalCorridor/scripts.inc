@@ -250,7 +250,7 @@ SSTidalCorridor_Movement_SailorReturn:
 	step_end
 
 SSTidalCorridor_Text_ScottBattleFrontierInvite:
-	tm_de 4823
+	tm_de 4885
 	.string "{TM_NAME}SCOTT: Well, hi, hi!\n"
 	.string "{PLAYER}{KUN}, {PLAYER}{KUN}!\p"
 	.string "Something's come up, so I have to\n"
@@ -271,29 +271,29 @@ SSTidalCorridor_Text_ScottBattleFrontierInvite:
 	.string "at the BATTLE FRONTIER!$"
 
 SSTidal_Text_FastCurrentsHopeYouEnjoyVoyage:
-	tm_de 4858
+	tm_de 4920
 	.string "This ferry is built to plow through\n"
 	.string "fast-running currents.\p"
 	.string "We hope you enjoy your voyage with us.\n"
 	.string "Feel free to explore the ship.$"
 
 SSTidal_Text_HopeYouEnjoyVoyage:
-	tm_de 4859
+	tm_de 4921
 	.string "We hope you enjoy your voyage on\n"
 	.string "our ferry.$"
 
 SSTidal_Text_MadeLandInSlateport:
-	tm_de 4861
+	tm_de 4923
 	.string "We have made land in SLATEPORT CITY.\n"
 	.string "Thank you for sailing with us.$"
 
 SSTidal_Text_MadeLandInLilycove:
-	tm_de 4860
+	tm_de 4922
 	.string "We have made land in LILYCOVE CITY.\n"
 	.string "Thank you for sailing with us.$"
 
 SSTidalCorridor_Text_CanRestInCabin2:
-	tm_de 4819
+	tm_de 4881
 	.string "It'll be some time before we make land,\n"
 	.string "I reckon.\p"
 	.string "You can rest up in your cabin if you'd\n"
@@ -302,26 +302,26 @@ SSTidalCorridor_Text_CanRestInCabin2:
 	.string "I can attest to how comfy it is!$"
 
 SSTidalCorridor_Text_WeveArrived:
-	tm_de 4825
+	tm_de 4887
 	.string "We've arrived!$"
 
 SSTidalCorridor_Text_VisitOtherCabins:
-	tm_de 4824
+	tm_de 4886
 	.string "Go visit other cabins.\n"
 	.string "TRAINERS bored of the boat trip will\l"
 	.string "be itching to battle.$"
 
 SSTidalCorridor_Text_EnjoyYourCruise:
-	tm_de 4820
+	tm_de 4882
 	.string "Enjoy your cruise!$"
 
 SSTidalCorridor_Text_HorizonSpreadsBeyondPorthole:
-	tm_de 4821
+	tm_de 4883
 	.string "The horizon spreads beyond\n"
 	.string "the porthole.$"
 
 SSTidalCorridor_Text_BrineyWelcomeAboard:
-	tm_de 4814
+	tm_de 4876
 	.string "{TM_NAME}MR. BRINEY: Welcome aboard, {PLAYER}{KUN}!\p"
 	.string "They made me honorary captain of\n"
 	.string "the S.S. TIDAL!\p"
@@ -332,21 +332,21 @@ SSTidalCorridor_Text_BrineyWelcomeAboard:
 	.string "soul as a sailor!$"
 
 SSTidalCorridor_Text_Peeko:
-	tm_de 4822
+	tm_de 4884
 	.string "{TM_NAME}PEEKO: Pihyo pihyohyo…$"
 
 SSTidalCorridor_Text_Cabin1:
-	tm_de 4815
+	tm_de 4877
 	.string "Cabin 1$"
 
 SSTidalCorridor_Text_Cabin2:
-	tm_de 4816
+	tm_de 4878
 	.string "Cabin 2$"
 
 SSTidalCorridor_Text_Cabin3:
-	tm_de 4817
+	tm_de 4879
 	.string "Cabin 3$"
 
 SSTidalCorridor_Text_Cabin4:
-	tm_de 4818
+	tm_de 4880
 	.string "Cabin 4$"

@@ -9,10 +9,12 @@
 #                      (APDEF="AP_SHORT=1": only as far as the pier; AP_LOSE_LAB=1: both battles in the laboratory are lost)
 #                      (APDEF="AP_GROVE=1": only that way, the two rivals at its end and the rooms there; AP_OLD_SAVE=1 with a save: a new game over it)
 #                      (APDEF="AP_DREAM=24": only the nightmare, a picture every 24 frames; AP_OLD_BOAT=1: the boat in old games)
+#                      (APDEF="AP_TRIAL=1": the first totem trial; AP_ALTAR=1: only its end, the EGG and how it hatches, with AP_LOSE_TOTEM=1, AP_PARTNERS=1 or AP_FULL=1;
+#                       AP_LEAVE=1: leaving the trial; AP_GATE=1: LINNEA at the lighthouse comes first; AP_GYM=1: the GYM of MOSSGROVE)
 #   autopilot.sh 26 -> the sights of CORALIA ISLE: camp fire, sand castles, waterfall, shops, visible wild POKéMON
 #   autopilot.sh 27 -> the names of speakers in the name box: dialogue, TV, a call, battles against pairs of trainers
 #   autopilot.sh 25 -> pictures of the menus, the code BEGINNING, flying to, fishing and surfing at CORALIA ISLE
-#   autopilot.sh 28 -> the parties of the rivals for every starter and difficulty; teams.py prints them (APDEF="AP_LEVEL=20": level of the player)
+#   autopilot.sh 28 -> the parties of the rivals for every starter and difficulty; teams.py prints them (APDEF="AP_LEVEL=20": level of the player; AP_BOSSES=1: all who have HARD teams)
 #   autopilot.sh 29 -> the title screen in German, 30 -> in English
 #   autopilot.sh 31 save.sav -> where a save stands: place, story, party
 # Usage from the repo root. The copy lives in ~/tvap (kept for fast rebuilds).
@@ -30,7 +32,7 @@ sed -i "1i #define TOURMALINE_AUTOPILOT $SCEN" include/global.h
 [ "$SCEN" = 27 ] && for l in MossdeepCity_Gym_Text_ExplainCalmMind LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon LilycoveCity_PokemonCenter_1F_Text_Zigzagoon SlateportCity_Text_BigSmileForCamera PetalburgCity_Text_GymSign; do
     grep -rl "^$l:" data --include=*.inc | xargs sed -i "s/^$l:.*/$l::/"
 done
-make -j32 > $LOG.build 2>&1 || { grep -E "error" $LOG.build | head; exit 1; }
+make -j${APJOBS:-4} > $LOG.build 2>&1 || { grep -E "error" $LOG.build | head; exit 1; }
 stdbuf -oL timeout ${LIMIT:-3000} tools/mgba/mgba-rom-test -l15 -ClogLevel.gba.dma=16 -Rr0 pokeemerald.gba 2>&1 | head -c ${LOGMAX:-400000000} > "$LOG" # a crash would fill the disk
 echo "exit=${PIPESTATUS[0]}"
 grep -a -m1 "Illegal opcode" "$LOG"

@@ -9477,6 +9477,17 @@
       "border_filepath": "data/layouts/TmGroveTrial/border.bin",
       "blockdata_filepath": "data/layouts/TmGroveTrial/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_GROVE_GYM",
+      "name": "TmGroveGym_Layout",
+      "width": 22,
+      "height": 27,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmGroveGym",
+      "border_filepath": "data/layouts/TmGroveGym/border.bin",
+      "blockdata_filepath": "data/layouts/TmGroveGym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

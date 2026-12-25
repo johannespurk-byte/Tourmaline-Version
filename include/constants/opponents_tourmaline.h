@@ -22,7 +22,14 @@
 #define TRAINER_ISLE_FLORA                      1012
 #define TRAINER_ISLE_TILL                       1013
 #define TRAINER_ISLE_RUNA                       1014
+#define TRAINER_ISLE_LUIS                       1015
+#define TRAINER_ISLE_ANNI                       1016
+#define TRAINER_ISLE_ROSALIE                    1017
+#define TRAINER_ISLE_KURT                       1018
+#define TRAINER_ISLE_FRIEDA                     1019
+#define TRAINER_ISLE_NADJA                      1020
+#define TRAINER_ISLE_SERICA                     1021
 
-#define TRAINERS_COUNT_TOURMALINE               (TRAINER_TOURMALINE_START + 15)
+#define TRAINERS_COUNT_TOURMALINE               (TRAINER_TOURMALINE_START + 22)
 
 #endif // GUARD_CONSTANTS_OPPONENTS_TOURMALINE_H

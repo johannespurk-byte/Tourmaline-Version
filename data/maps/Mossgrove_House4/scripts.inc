@@ -63,6 +63,7 @@ Mossgrove_House4_EventScript_SilvanWaits::
 	end
 
 Mossgrove_House4_EventScript_SilvanLater::
+	call_if_unset FLAG_RECEIVED_TOTEM_EGG, Mossgrove_House4_EventScript_SilvanHasEgg
 	setspeaker SP_NAME_SILVAN
 	msgbox Mossgrove_House4_Text_Later, MSGBOX_DEFAULT
 	closemessage
@@ -72,15 +73,22 @@ Mossgrove_House4_EventScript_SilvanLater::
 	release
 	end
 
+Mossgrove_House4_EventScript_SilvanHasEgg::
+	setspeaker SP_NAME_SILVAN
+	msgbox Mossgrove_House4_Text_KeptEgg, MSGBOX_DEFAULT
+	closemessage
+	call Mossgrove_TrialWoods_EventScript_GetEgg
+	return
+
 Mossgrove_House4_Text_Welcome:
-	tm_de 2289
+	tm_de 2334
 	.string "Quiet… Do you hear that? The moss\n"
 	.string "is growing.\p"
 	.string "Ah, a visitor! And your POKéMON\n"
 	.string "smell of sun and salt. I'm SILVAN.$"
 
 Mossgrove_House4_Text_Totems:
-	tm_de 2287
+	tm_de 2332
 	.string "Do you know the TOTEM POKéMON?\p"
 	.string "Some POKéMON watch over a whole\n"
 	.string "forest or a whole lake. They are\l"
@@ -92,7 +100,7 @@ Mossgrove_House4_Text_Totems:
 	.string "be caught!$"
 
 Mossgrove_House4_Text_TheTrial:
-	tm_de 2286
+	tm_de 2331
 	.string "A TOTEM only shows itself to those\n"
 	.string "who pass its trial. I'm the keeper\l"
 	.string "of the first one: the TRIAL OF THE\l"
@@ -103,45 +111,52 @@ Mossgrove_House4_Text_TheTrial:
 	.string "TRAINERS in there!$"
 
 Mossgrove_House4_Text_Challenge:
-	tm_de 2281
+	tm_de 2325
 	.string "So first, you'll have to beat me\n"
 	.string "and my GRASS POKéMON. Are you\l"
 	.string "ready?$"
 
 Mossgrove_House4_Text_Begin:
-	tm_de 2280
+	tm_de 2324
 	.string "Then let's see how deep your roots\n"
 	.string "go!$"
 
 Mossgrove_House4_Text_Waits:
-	tm_de 2288
+	tm_de 2333
 	.string "Take your time. A tree isn't in a\n"
 	.string "hurry, either.$"
 
 Mossgrove_House4_Text_Defeat:
-	tm_de 2282
+	tm_de 2326
 	.string "You've blown away all my leaves!$"
 
 Mossgrove_House4_Text_Passed:
-	tm_de 2285
+	tm_de 2330
 	.string "Wonderful! You and your team have\n"
 	.string "grown together like ivy and oak.\p"
 	.string "Let me take care of your POKéMON.$"
 
 Mossgrove_House4_Text_Follow:
-	tm_de 2283
+	tm_de 2327
 	.string "The way is open: my two TANGELA are\n"
 	.string "leaving the entrance in the EAST\l"
 	.string "right now.\p"
 	.string "I'll go ahead. Meet me in the\n"
 	.string "BLOSSOM WOODS!$"
 
+Mossgrove_House4_Text_KeptEgg:
+	tm_de 2328
+	.string "Good to see you! I've been looking\n"
+	.string "after something for you: the egg\l"
+	.string "LILLIGANT has left. It belongs to\l"
+	.string "you!$"
+
 Mossgrove_House4_Text_Later:
-	tm_de 2284
+	tm_de 2329
 	.string "LILLIGANT still dances through the\n"
 	.string "woods at dawn. I think it's\l"
 	.string "thinking of you.\p"
-	.string "There are more TOTEM POKéMON in\n"
-	.string "ETERNIA. Keep your eyes open! And\l"
-	.string "now hold still, I'll heal your\l"
-	.string "team.$"
+	.string "The GYM in the village has opened\n"
+	.string "again, by the way. SERICA only lets\l"
+	.string "in who has passed my trial. And now\l"
+	.string "hold still, I'll heal your team.$"

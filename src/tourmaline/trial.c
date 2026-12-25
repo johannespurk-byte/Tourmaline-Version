@@ -1,14 +1,22 @@
 #include "global.h"
+#include "battle_setup.h"
+#include "daycare.h"
 #include "event_data.h"
+#include "overworld.h"
 #include "palette.h"
+#include "pokemon.h"
 #include "random.h"
 #include "script.h"
 #include "sprite.h"
 #include "string_util.h"
 #include "task.h"
+#include "tourmaline_island.h"
 #include "tourmaline_lang.h"
 #include "trig.h"
 #include "constants/flags.h"
+#include "constants/heal_locations.h"
+#include "constants/maps.h"
+#include "constants/opponents.h"
 #include "constants/rgb.h"
 
 // Tourmaline: the first totem trial in the BLOSSOM WOODS. Everything else about it is in
@@ -47,6 +55,66 @@ void Tourmaline_BufferTrialBasket(void)
         else if (i != ARRAY_COUNT(sParts) - 1)
             str = StringCopy(str, COMPOUND_STRING("\p"));
     }
+}
+
+// ---------------------------------------------------------------- the rules: nobody leaves with the ingredients
+
+static const u16 sTrialTrainers[] = {TRAINER_ISLE_FLORA, TRAINER_ISLE_TILL, TRAINER_ISLE_RUNA};
+
+bool32 Tourmaline_IsTrialRunning(void)
+{
+    u32 state = VarGet(VAR_CORALIA_TRIAL);
+
+    return state == 2 || state == 3;
+}
+
+// special: the ingredients are only for the trial; afterwards the BASKET is empty again
+void Tourmaline_EndTrial(void)
+{
+    u32 flag;
+
+    for (flag = FLAG_TRIAL_DEW; flag <= FLAG_TRIAL_NETTLE; flag++)
+        FlagClear(flag);
+    FlagClear(FLAG_TRIAL_ROOT);
+}
+
+// special: the player gives up. Everything is as it was before SILVAN explained the task
+void Tourmaline_ResetTrial(void)
+{
+    u32 i;
+
+    Tourmaline_EndTrial();
+    for (i = 0; i < ARRAY_COUNT(sTrialTrainers); i++)
+        ClearTrainerFlag(sTrialTrainers[i]);
+    FlagSet(FLAG_TRIAL_RESTARTED);
+    VarSet(VAR_CORALIA_TRIAL, 1);
+    SetLastHealLocationWarp(HEAL_LOCATION_MOSSGROVE);
+}
+
+// Whenever a map is entered: whoever got out of the woods in any other way than past SILVAN has given up, too
+void Tourmaline_CheckTrial(void)
+{
+    u32 map = (gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+
+    if (map == MAP_MOSSGROVE_TRIAL_WOODS)
+        return;
+    if (Tourmaline_IsTrialRunning())
+        Tourmaline_ResetTrial();
+    else if (VarGet(VAR_CORALIA_TRIAL) >= 4 && FlagGet(FLAG_TRIAL_DEW)) // passed when the ingredients could still be kept
+        Tourmaline_EndTrial();
+}
+
+// special: the EGG that totem LILLIGANT leaves behind, a shiny PETILIL. VAR_RESULT = where it went (MON_GIVEN_TO_PARTY, ...)
+void Tourmaline_GiveTotemEgg(void)
+{
+    struct Pokemon mon;
+    bool32 isShiny = TRUE;
+    u32 cycles = 10; // half as long as usual
+
+    CreateEgg(&mon, SPECIES_PETILIL, TRUE);
+    SetMonData(&mon, MON_DATA_IS_SHINY, &isShiny);
+    SetMonData(&mon, MON_DATA_FRIENDSHIP, &cycles);
+    gSpecialVar_Result = GiveCapturedMonToPlayer(&mon);
 }
 
 // ---------------------------------------------------------------- the petals

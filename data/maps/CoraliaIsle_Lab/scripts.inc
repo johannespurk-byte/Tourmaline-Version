@@ -383,7 +383,7 @@ CoraliaIsle_Lab_EventScript_StartAdventure::
 	setvar VAR_BIRCH_LAB_STATE, 5
 	setvar VAR_OLDALE_TOWN_STATE, 1
 	setvar VAR_LITTLEROOT_TOWN_STATE, 4
-	setvar VAR_CORALIA_ROUTES, 2
+	setvar VAR_CORALIA_ROUTES, 3
 	return
 
 CoraliaIsle_Lab_EventScript_Zeder::
@@ -1042,8 +1042,10 @@ CoraliaIsle_Lab_Text_ExplainPokedex:
 
 CoraliaIsle_Lab_Text_GoAndExplore:
 	tm_de 448
-	.string "The ways to the lighthouse and to\n"
-	.string "MOSSGROVE are open to you now.\p"
+	.string "The way to the lighthouse is open\n"
+	.string "to you now. LINNEA will show you\l"
+	.string "around there. After that, take the\l"
+	.string "INLAND PATH to MOSSGROVE.\p"
 	.string "And keep your eyes open. If you see\n"
 	.string "a strange shadow somewhere, come to\l"
 	.string "me at once!$"
@@ -1059,7 +1061,8 @@ CoraliaIsle_Lab_Text_LinneaLeaves:
 	.string "He means it nicely. I think.\p"
 	.string "I'm going to the lighthouse, you\n"
 	.string "can see the whole coast from there.\l"
-	.string "Drop by!\p"
+	.string "Come there first, promise? I want\l"
+	.string "to battle you once more!\p"
 	.string "Oh, and take these with you!$"
 
 CoraliaIsle_Lab_Text_LinneaChoose:

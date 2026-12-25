@@ -533,7 +533,7 @@ Gender: Male
 Music: Aqua
 Items: Super Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Navy
 
 Mightyena
@@ -564,7 +564,7 @@ Pic: Aqua Admin F
 Gender: Female
 Music: Aqua
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Navy
 
 Carvanha
@@ -582,7 +582,7 @@ Pic: Aqua Admin F
 Gender: Female
 Music: Aqua
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Navy
 
 Sharpedo
@@ -601,7 +601,7 @@ Gender: Male
 Music: Aqua
 Items: Super Potion / Super Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Navy
 
 Mightyena
@@ -4561,7 +4561,7 @@ Gender: Male
 Music: Elite Four
 Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer / Force Setup First Turn
+AI: Smart Trainer / Force Setup First Turn
 Mugshot: Black
 
 Mightyena
@@ -4604,6 +4604,139 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Swords Dance
 - Slash
 
+=== TRAINER_SIDNEY ===
+Name: SIDNEY
+Class: Elite Four
+Pic: Elite Four Sidney
+Gender: Male
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Force Setup First Turn
+Mugshot: Black
+Difficulty: Hard
+
+Mightyena
+Ability: Intimidate
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Crunch
+- Play Rough
+- Sucker Punch
+- Taunt
+
+Shiftry
+Ability: Early Bird
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Naive Nature
+- Leaf Blade
+- Knock Off
+- Sucker Punch
+- Fake Out
+
+Cacturne
+Ability: Water Absorb
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Seed Bomb
+- Sucker Punch
+- Drain Punch
+- Spiky Shield
+
+Crawdaunt
+Ability: Adaptability
+Level: 51
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Crabhammer
+- Knock Off
+- Swords Dance
+
+Absol @ Scope Lens
+Ability: Super Luck
+Level: 52
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+- Night Slash
+- Psycho Cut
+- Play Rough
+- Swords Dance
+
+=== TRAINER_SIDNEY ===
+Name: SIDNEY
+Class: Elite Four
+Pic: Elite Four Sidney
+Gender: Male
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Force Setup First Turn
+Mugshot: Black
+Difficulty: Extreme
+
+Grimmsnarl @ Light Clay
+Ability: Prankster
+Level: 52
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+- Reflect
+- Light Screen
+- Spirit Break
+- Thunder Wave
+
+Mightyena @ Life Orb
+Ability: Moxie
+Level: 52
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Crunch
+- Play Rough
+- Sucker Punch
+- Fire Fang
+
+Shiftry @ Focus Sash
+Ability: Chlorophyll
+Level: 52
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Naive Nature
+- Leaf Storm
+- Knock Off
+- Sucker Punch
+- Fake Out
+
+Crawdaunt @ Life Orb
+Ability: Adaptability
+Level: 52
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Crabhammer
+- Knock Off
+- Aqua Jet
+- Swords Dance
+
+Tyranitar @ Assault Vest
+Ability: Sand Stream
+Level: 52
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Stone Edge
+- Crunch
+- Earthquake
+- Ice Punch
+
+Absol @ Scope Lens
+Ability: Super Luck
+Level: 54
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Night Slash
+- Psycho Cut
+- Close Combat
+- Swords Dance
+
 === TRAINER_PHOEBE ===
 Name: PHOEBE
 Class: Elite Four
@@ -4612,7 +4745,7 @@ Gender: Female
 Music: Elite Four
 Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Purple
 
 Dusclops
@@ -4655,6 +4788,140 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rock Slide
 - Earthquake
 
+=== TRAINER_PHOEBE ===
+Name: PHOEBE
+Class: Elite Four
+Pic: Elite Four Phoebe
+Gender: Female
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Purple
+Difficulty: Hard
+
+Dusclops
+Ability: Pressure
+Level: 52
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Careful Nature
+- Shadow Punch
+- Will O Wisp
+- Pain Split
+- Protect
+
+Banette
+Ability: Insomnia
+Level: 52
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Shadow Claw
+- Sucker Punch
+- Knock Off
+- Will O Wisp
+
+Sableye
+Ability: Prankster
+Level: 52
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Careful Nature
+- Foul Play
+- Will O Wisp
+- Recover
+- Knock Off
+
+Froslass
+Ability: Cursed Body
+Level: 53
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Shadow Ball
+- Ice Beam
+- Confuse Ray
+- Destiny Bond
+
+Dusknoir @ Leftovers
+Ability: Pressure
+Level: 54
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Shadow Punch
+- Earthquake
+- Ice Punch
+- Will O Wisp
+
+=== TRAINER_PHOEBE ===
+Name: PHOEBE
+Class: Elite Four
+Pic: Elite Four Phoebe
+Gender: Female
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Purple
+Difficulty: Extreme
+
+Sableye @ Leftovers
+Ability: Prankster
+Level: 54
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+- Foul Play
+- Will O Wisp
+- Recover
+- Taunt
+
+Dusclops @ Eviolite
+Ability: Frisk
+Level: 54
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Relaxed Nature
+- Night Shade
+- Trick Room
+- Will O Wisp
+- Pain Split
+
+Banette @ Focus Sash
+Ability: Cursed Body
+Level: 54
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Shadow Claw
+- Gunk Shot
+- Knock Off
+- Destiny Bond
+
+Chandelure @ Life Orb
+Ability: Flash Fire
+Level: 54
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Shadow Ball
+- Fire Blast
+- Energy Ball
+- Trick Room
+
+Mimikyu @ Life Orb
+Ability: Disguise
+Level: 54
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Play Rough
+- Shadow Claw
+- Shadow Sneak
+- Swords Dance
+
+Dusknoir @ Iron Ball
+Ability: Frisk
+Level: 56
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Brave Nature
+- Poltergeist
+- Earthquake
+- Ice Punch
+- Shadow Sneak
+
 === TRAINER_GLACIA ===
 Name: GLACIA
 Class: Elite Four
@@ -4663,7 +4930,7 @@ Gender: Female
 Music: Elite Four
 Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Light Blue
 
 Sealeo
@@ -4706,6 +4973,140 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Beam
 - Sheer Cold
 
+=== TRAINER_GLACIA ===
+Name: GLACIA
+Class: Elite Four
+Pic: Elite Four Glacia
+Gender: Female
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Light Blue
+Difficulty: Hard
+
+Glalie
+Ability: Inner Focus
+Level: 54
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+- Icicle Crash
+- Crunch
+- Earthquake
+- Spikes
+
+Froslass
+Ability: Cursed Body
+Level: 54
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Ice Beam
+- Shadow Ball
+- Thunderbolt
+- Confuse Ray
+
+Abomasnow
+Ability: Snow Warning
+Level: 54
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Quiet Nature
+- Blizzard
+- Giga Drain
+- Earthquake
+- Ice Shard
+
+Mamoswine
+Ability: Thick Fat
+Level: 55
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Earthquake
+- Icicle Crash
+- Ice Shard
+- Rock Slide
+
+Walrein @ Leftovers
+Ability: Thick Fat
+Level: 56
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Calm Nature
+- Surf
+- Blizzard
+- Sheer Cold
+- Protect
+
+=== TRAINER_GLACIA ===
+Name: GLACIA
+Class: Elite Four
+Pic: Elite Four Glacia
+Gender: Female
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Light Blue
+Difficulty: Extreme
+
+Ninetales-Alola @ Light Clay
+Ability: Snow Warning
+Level: 56
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Aurora Veil
+- Blizzard
+- Moonblast
+- Encore
+
+Froslass @ Focus Sash
+Ability: Cursed Body
+Level: 56
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Blizzard
+- Shadow Ball
+- Spikes
+- Destiny Bond
+
+Glalie @ Life Orb
+Ability: Moody
+Level: 56
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Freeze Dry
+- Protect
+- Substitute
+- Earthquake
+
+Mamoswine @ Choice Band
+Ability: Thick Fat
+Level: 56
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Earthquake
+- Icicle Crash
+- Ice Shard
+- Stone Edge
+
+Weavile @ Life Orb
+Ability: Pressure
+Level: 56
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Triple Axel
+- Knock Off
+- Ice Shard
+- Swords Dance
+
+Walrein @ Leftovers
+Ability: Ice Body
+Level: 58
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Calm Nature
+- Surf
+- Blizzard
+- Sheer Cold
+- Protect
+
 === TRAINER_DRAKE ===
 Name: DRAKE
 Class: Elite Four
@@ -4714,7 +5115,7 @@ Gender: Male
 Music: Elite Four
 Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Dark Green
 
 Shelgon
@@ -4757,6 +5158,140 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rock Slide
 - Crunch
 
+=== TRAINER_DRAKE ===
+Name: DRAKE
+Class: Elite Four
+Pic: Elite Four Drake
+Gender: Male
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Dark Green
+Difficulty: Hard
+
+Altaria
+Ability: Natural Cure
+Level: 56
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Dragon Dance
+- Dragon Claw
+- Earthquake
+- Roost
+
+Flygon
+Ability: Levitate
+Level: 56
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+- Earthquake
+- Dragon Claw
+- Rock Slide
+- U Turn
+
+Shelgon
+Ability: Rock Head
+Level: 56
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Dragon Claw
+- Zen Headbutt
+- Protect
+- Rock Slide
+
+Kingdra
+Ability: Sniper
+Level: 57
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Modest Nature
+- Surf
+- Dragon Pulse
+- Ice Beam
+- Focus Energy
+
+Salamence @ Sitrus Berry
+Ability: Intimidate
+Level: 58
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Naive Nature
+- Dragon Claw
+- Fly
+- Flamethrower
+- Dragon Dance
+
+=== TRAINER_DRAKE ===
+Name: DRAKE
+Class: Elite Four
+Pic: Elite Four Drake
+Gender: Male
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Dark Green
+Difficulty: Extreme
+
+Altaria @ Leftovers
+Ability: Cloud Nine
+Level: 58
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+- Dragon Pulse
+- Will O Wisp
+- Roost
+- Perish Song
+
+Flygon @ Choice Scarf
+Ability: Levitate
+Level: 58
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Earthquake
+- Outrage
+- Stone Edge
+- U Turn
+
+Kingdra @ Scope Lens
+Ability: Sniper
+Level: 58
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Hydro Pump
+- Draco Meteor
+- Ice Beam
+- Focus Energy
+
+Haxorus @ Focus Sash
+Ability: Mold Breaker
+Level: 58
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Outrage
+- Earthquake
+- Poison Jab
+- Dragon Dance
+
+Garchomp @ Rocky Helmet
+Ability: Rough Skin
+Level: 58
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Earthquake
+- Dragon Claw
+- Stone Edge
+- Swords Dance
+
+Salamence @ Life Orb
+Ability: Moxie
+Level: 60
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Dragon Dance
+- Outrage
+- Earthquake
+- Roost
+
 === TRAINER_ROXANNE_1 ===
 Name: ROXANNE
 Class: Leader
@@ -4765,7 +5300,7 @@ Gender: Female
 Music: Female
 Items: Potion / Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Brown
 
 Geodude
@@ -4792,6 +5327,117 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Tackle
 - Rock Tomb
 
+=== TRAINER_ROXANNE_1 ===
+Name: ROXANNE
+Class: Leader
+Pic: Leader Roxanne
+Gender: Female
+Music: Female
+Items: Potion / Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Brown
+Difficulty: Hard
+
+Geodude
+Ability: Sturdy
+Level: 14
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Rock Tomb
+- Bulldoze
+- Defense Curl
+- Rollout
+
+Lileep
+Ability: Storm Drain
+Level: 14
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Calm Nature
+- Mega Drain
+- Rock Tomb
+- Confuse Ray
+
+Anorith
+Ability: Battle Armor
+Level: 14
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+- Metal Claw
+- Bug Bite
+- Rock Tomb
+
+Nosepass @ Sitrus Berry
+Ability: Sturdy
+Level: 16
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Relaxed Nature
+- Rock Tomb
+- Thunder Wave
+- Spark
+- Block
+
+=== TRAINER_ROXANNE_1 ===
+Name: ROXANNE
+Class: Leader
+Pic: Leader Roxanne
+Gender: Female
+Music: Female
+Items: Potion / Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Brown
+Difficulty: Extreme
+
+Geodude @ Berry Juice
+Ability: Sturdy
+Level: 15
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Stealth Rock
+- Rock Tomb
+- Bulldoze
+- Explosion
+
+Lileep @ Eviolite
+Ability: Storm Drain
+Level: 15
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Calm Nature
+- Mega Drain
+- Ancient Power
+- Recover
+- Confuse Ray
+
+Anorith @ Focus Sash
+Ability: Swift Swim
+Level: 15
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Metal Claw
+- Bug Bite
+- Rock Tomb
+- Swords Dance
+
+Bonsly @ Eviolite
+Ability: Rock Head
+Level: 15
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Rock Slide
+- Low Kick
+- Sucker Punch
+
+Nosepass @ Leftovers
+Ability: Magnet Pull
+Level: 17
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Relaxed Nature
+- Rock Slide
+- Thunder Wave
+- Volt Switch
+- Earth Power
+
 === TRAINER_BRAWLY_1 ===
 Name: BRAWLY
 Class: Leader
@@ -4800,7 +5446,7 @@ Gender: Male
 Music: Male
 Items: Super Potion / Super Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Orange
 
 Machop
@@ -4827,6 +5473,116 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Reversal
 - Bulk Up
 
+=== TRAINER_BRAWLY_1 ===
+Name: BRAWLY
+Class: Leader
+Pic: Leader Brawly
+Gender: Male
+Music: Male
+Items: Super Potion / Super Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Orange
+Difficulty: Hard
+
+Machop
+Ability: Guts
+Level: 18
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Karate Chop
+- Bullet Punch
+- Rock Tomb
+
+Meditite
+Ability: Pure Power
+Level: 18
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+- Fake Out
+- Drain Punch
+- Psycho Cut
+
+Croagunk
+Ability: Dry Skin
+Level: 18
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Modest Nature
+- Sludge Bomb
+- Vacuum Wave
+- Mud Slap
+
+Makuhita @ Sitrus Berry
+Ability: Thick Fat
+Level: 20
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Force Palm
+- Bullet Punch
+- Knock Off
+- Bulk Up
+
+=== TRAINER_BRAWLY_1 ===
+Name: BRAWLY
+Class: Leader
+Pic: Leader Brawly
+Gender: Male
+Music: Male
+Items: Super Potion / Super Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Orange
+Difficulty: Extreme
+
+Mienfoo @ Eviolite
+Ability: Regenerator
+Level: 19
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Fake Out
+- Drain Punch
+- Knock Off
+- U Turn
+
+Machoke @ Flame Orb
+Ability: Guts
+Level: 19
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Close Combat
+- Bullet Punch
+- Rock Tomb
+- Facade
+
+Meditite @ Focus Sash
+Ability: Pure Power
+Level: 19
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Fake Out
+- High Jump Kick
+- Zen Headbutt
+- Bullet Punch
+
+Croagunk @ Black Sludge
+Ability: Dry Skin
+Level: 19
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Sludge Bomb
+- Vacuum Wave
+- Nasty Plot
+
+Hariyama @ Sitrus Berry
+Ability: Thick Fat
+Level: 21
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Force Palm
+- Bullet Punch
+- Knock Off
+- Bulk Up
+
 === TRAINER_WATTSON_1 ===
 Name: WATTSON
 Class: Leader
@@ -4835,7 +5591,7 @@ Gender: Male
 Music: Male
 Items: Super Potion / Super Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Yellow
 
 Voltorb
@@ -4870,6 +5626,136 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Shock Wave
 - Howl
 
+=== TRAINER_WATTSON_1 ===
+Name: WATTSON
+Class: Leader
+Pic: Leader Wattson
+Gender: Male
+Music: Male
+Items: Super Potion / Super Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Yellow
+Difficulty: Hard
+
+Voltorb
+Ability: Static
+Level: 24
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Thunderbolt
+- Thunder Wave
+- Self Destruct
+
+Electrike
+Ability: Lightning Rod
+Level: 24
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Thunderbolt
+- Overheat
+- Quick Attack
+
+Magneton
+Ability: Sturdy
+Level: 25
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Modest Nature
+- Thunderbolt
+- Flash Cannon
+- Supersonic
+
+Luxio
+Ability: Intimidate
+Level: 25
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Thunder Fang
+- Crunch
+- Ice Fang
+
+Manectric @ Sitrus Berry
+Ability: Lightning Rod
+Level: 27
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Thunderbolt
+- Overheat
+- Thunder Wave
+- Snarl
+
+=== TRAINER_WATTSON_1 ===
+Name: WATTSON
+Class: Leader
+Pic: Leader Wattson
+Gender: Male
+Music: Male
+Items: Super Potion / Super Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Yellow
+Difficulty: Extreme
+
+Electrode @ Focus Sash
+Ability: Static
+Level: 26
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Thunderbolt
+- Thunder Wave
+- Explosion
+- Light Screen
+
+Rotom @ Sitrus Berry
+Ability: Levitate
+Level: 26
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+- Volt Switch
+- Hex
+- Will O Wisp
+- Pain Split
+
+Magneton @ Eviolite
+Ability: Sturdy
+Level: 26
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Thunder Wave
+
+Lanturn @ Leftovers
+Ability: Volt Absorb
+Level: 26
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Calm Nature
+- Scald
+- Volt Switch
+- Ice Beam
+- Thunder Wave
+
+Luxio @ Eviolite
+Ability: Intimidate
+Level: 26
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Wild Charge
+- Crunch
+- Ice Fang
+- Quick Attack
+
+Manectric @ Life Orb
+Ability: Lightning Rod
+Level: 28
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Thunderbolt
+- Overheat
+- Volt Switch
+- Snarl
+
 === TRAINER_FLANNERY_1 ===
 Name: FLANNERY
 Class: Leader
@@ -4878,7 +5764,7 @@ Gender: Female
 Music: Female
 Items: Hyper Potion / Hyper Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Red
 
 Numel
@@ -4913,6 +5799,136 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Body Slam
 - Attract
 
+=== TRAINER_FLANNERY_1 ===
+Name: FLANNERY
+Class: Leader
+Pic: Leader Flannery
+Gender: Female
+Music: Female
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Red
+Difficulty: Hard
+
+Numel
+Ability: Simple
+Level: 29
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Quiet Nature
+- Lava Plume
+- Earth Power
+- Amnesia
+
+Slugma
+Ability: Flame Body
+Level: 29
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Bold Nature
+- Lava Plume
+- Ancient Power
+- Will O Wisp
+
+Ninetales
+Ability: Drought
+Level: 30
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Flamethrower
+- Extrasensory
+- Will O Wisp
+
+Camerupt
+Ability: Solid Rock
+Level: 30
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Quiet Nature
+- Lava Plume
+- Earth Power
+- Rock Slide
+
+Torkoal @ White Herb
+Ability: Drought
+Level: 32
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Quiet Nature
+- Overheat
+- Solar Beam
+- Yawn
+- Body Press
+
+=== TRAINER_FLANNERY_1 ===
+Name: FLANNERY
+Class: Leader
+Pic: Leader Flannery
+Gender: Female
+Music: Female
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Red
+Difficulty: Extreme
+
+Ninetales @ Heat Rock
+Ability: Drought
+Level: 31
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Flamethrower
+- Solar Beam
+- Will O Wisp
+- Nasty Plot
+
+Magcargo @ Leftovers
+Ability: Flame Body
+Level: 31
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+- Lava Plume
+- Ancient Power
+- Will O Wisp
+- Recover
+
+Camerupt @ Sitrus Berry
+Ability: Solid Rock
+Level: 31
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Quiet Nature
+- Eruption
+- Earth Power
+- Ancient Power
+- Yawn
+
+Rapidash @ Life Orb
+Ability: Flash Fire
+Level: 31
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Flare Blitz
+- High Horsepower
+- Wild Charge
+- Morning Sun
+
+Houndoom @ Focus Sash
+Ability: Solar Power
+Level: 31
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Flamethrower
+- Dark Pulse
+- Solar Beam
+- Nasty Plot
+
+Torkoal @ White Herb
+Ability: Drought
+Level: 33
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Quiet Nature
+- Overheat
+- Solar Beam
+- Rapid Spin
+- Body Press
+
 === TRAINER_NORMAN_1 ===
 Name: NORMAN
 Class: Leader
@@ -4921,7 +5937,7 @@ Gender: Male
 Music: Male
 Items: Hyper Potion / Hyper Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Bronze
 
 Spinda
@@ -4956,6 +5972,137 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Facade
 - Feint Attack
 
+=== TRAINER_NORMAN_1 ===
+Name: NORMAN
+Class: Leader
+Pic: Leader Norman
+Gender: Male
+Music: Male
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Bronze
+Difficulty: Hard
+
+Spinda
+Ability: Contrary
+Level: 31
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Superpower
+- Teeter Dance
+- Sucker Punch
+
+Vigoroth
+Ability: Vital Spirit
+Level: 31
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+- Slash
+- Night Slash
+- Bulk Up
+
+Linoone
+Ability: Quick Feet
+Level: 31
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+- Slash
+- Extreme Speed
+- Belly Drum
+
+Kecleon
+Ability: Protean
+Level: 32
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Shadow Sneak
+- Sucker Punch
+- Drain Punch
+- Fake Out
+
+Slaking @ Sitrus Berry
+Ability: Truant
+Level: 34
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Body Slam
+- Night Slash
+- Bulldoze
+- Slack Off
+
+=== TRAINER_NORMAN_1 ===
+Name: NORMAN
+Class: Leader
+Pic: Leader Norman
+Gender: Male
+Music: Male
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Bronze
+Difficulty: Extreme
+
+Staraptor @ Choice Scarf
+Ability: Reckless
+Level: 33
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Brave Bird
+- Double Edge
+- Close Combat
+- U Turn
+
+Vigoroth @ Eviolite
+Ability: Vital Spirit
+Level: 33
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+- Body Slam
+- Night Slash
+- Bulk Up
+- Slack Off
+
+Linoone @ Sitrus Berry
+Ability: Gluttony
+Level: 33
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Extreme Speed
+- Belly Drum
+- Seed Bomb
+- Shadow Claw
+
+Kecleon @ Life Orb
+Ability: Protean
+Level: 33
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Shadow Sneak
+- Sucker Punch
+- Drain Punch
+- Fake Out
+
+Porygon2 @ Eviolite
+Ability: Download
+Level: 33
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+- Tri Attack
+- Ice Beam
+- Recover
+- Thunder Wave
+
+Slaking @ Choice Band
+Ability: Truant
+Level: 35
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Giga Impact
+- Night Slash
+- Earthquake
+- Gunk Shot
+
 === TRAINER_WINONA_1 ===
 Name: WINONA
 Class: Leader
@@ -4964,7 +6111,7 @@ Gender: Female
 Music: Female
 Items: Hyper Potion / Hyper Potion
 Double Battle: No
-AI: Basic Trainer / Risky
+AI: Smart Trainer / Risky
 Mugshot: White
 
 Swablu
@@ -5007,6 +6154,140 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dragon Dance
 - Aerial Ace
 
+=== TRAINER_WINONA_1 ===
+Name: WINONA
+Class: Leader
+Pic: Leader Winona
+Gender: Female
+Music: Female
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Risky
+Mugshot: White
+Difficulty: Hard
+
+Swellow
+Ability: Guts
+Level: 34
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+- Facade
+- Brave Bird
+- Quick Attack
+- U Turn
+
+Pelipper
+Ability: Drizzle
+Level: 34
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Bold Nature
+- Scald
+- Hurricane
+- Roost
+- U Turn
+
+Tropius
+Ability: Harvest
+Level: 34
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Bold Nature
+- Leaf Storm
+- Air Slash
+- Leech Seed
+- Protect
+
+Skarmory
+Ability: Sturdy
+Level: 35
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Impish Nature
+- Steel Wing
+- Drill Peck
+- Spikes
+- Roost
+
+Altaria @ Sitrus Berry
+Ability: Natural Cure
+Level: 37
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Dragon Dance
+- Dragon Claw
+- Earthquake
+- Roost
+
+=== TRAINER_WINONA_1 ===
+Name: WINONA
+Class: Leader
+Pic: Leader Winona
+Gender: Female
+Music: Female
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Risky
+Mugshot: White
+Difficulty: Extreme
+
+Pelipper @ Damp Rock
+Ability: Drizzle
+Level: 36
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Hydro Pump
+- Hurricane
+- Roost
+- U Turn
+
+Swellow @ Flame Orb
+Ability: Guts
+Level: 36
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Facade
+- Brave Bird
+- Quick Attack
+- U Turn
+
+Skarmory @ Leftovers
+Ability: Sturdy
+Level: 36
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Impish Nature
+- Body Press
+- Brave Bird
+- Spikes
+- Roost
+
+Crobat @ Black Sludge
+Ability: Infiltrator
+Level: 36
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Brave Bird
+- Cross Poison
+- U Turn
+- Roost
+
+Gyarados @ Wacan Berry
+Ability: Moxie
+Level: 36
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Waterfall
+- Bounce
+- Earthquake
+- Dragon Dance
+
+Altaria @ Life Orb
+Ability: Natural Cure
+Level: 38
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Dragon Dance
+- Outrage
+- Earthquake
+- Roost
+
 === TRAINER_TATE_AND_LIZA_1 ===
 Name: TATE&LIZA
 Class: Leader
@@ -5015,7 +6296,7 @@ Gender: Male
 Music: Female
 Items: Hyper Potion / Hyper Potion / Hyper Potion / Hyper Potion
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Pink
 
 Claydol
@@ -5050,6 +6331,140 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Psychic
 - Flamethrower
 
+=== TRAINER_TATE_AND_LIZA_1 ===
+Name: TATE&LIZA
+Class: Leader
+Pic: Leader Tate And Liza
+Gender: Male
+Music: Female
+Items: Hyper Potion / Hyper Potion / Hyper Potion / Hyper Potion
+Double Battle: Yes
+AI: Smart Trainer
+Mugshot: Pink
+Difficulty: Hard
+
+Claydol
+Ability: Levitate
+Level: 43
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Relaxed Nature
+- Earthquake
+- Psychic
+- Reflect
+- Light Screen
+
+Xatu
+Ability: Magic Bounce
+Level: 43
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Psychic
+- Air Slash
+- Tailwind
+- Thunder Wave
+
+Gardevoir
+Ability: Telepathy
+Level: 43
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Modest Nature
+- Psychic
+- Moonblast
+- Will O Wisp
+- Protect
+
+Lunatone @ Sitrus Berry
+Ability: Levitate
+Level: 44
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Modest Nature
+- Psychic
+- Power Gem
+- Hypnosis
+- Calm Mind
+
+Solrock @ Sitrus Berry
+Ability: Levitate
+Level: 44
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Zen Headbutt
+- Rock Slide
+- Flare Blitz
+- Protect
+
+=== TRAINER_TATE_AND_LIZA_1 ===
+Name: TATE&LIZA
+Class: Leader
+Pic: Leader Tate And Liza
+Gender: Male
+Music: Female
+Items: Hyper Potion / Hyper Potion / Hyper Potion / Hyper Potion
+Double Battle: Yes
+AI: Smart Trainer
+Mugshot: Pink
+Difficulty: Extreme
+
+Xatu @ Focus Sash
+Ability: Magic Bounce
+Level: 45
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Psychic
+- Air Slash
+- Tailwind
+- Thunder Wave
+
+Claydol @ Light Clay
+Ability: Levitate
+Level: 45
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Relaxed Nature
+- Earthquake
+- Reflect
+- Light Screen
+- Explosion
+
+Gardevoir @ Life Orb
+Ability: Telepathy
+Level: 45
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Psychic
+- Moonblast
+- Thunderbolt
+- Protect
+
+Metagross @ Weakness Policy
+Ability: Clear Body
+Level: 45
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Protect
+
+Lunatone @ Sitrus Berry
+Ability: Levitate
+Level: 46
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Psychic
+- Power Gem
+- Moonblast
+- Calm Mind
+
+Solrock @ Life Orb
+Ability: Levitate
+Level: 46
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Zen Headbutt
+- Rock Slide
+- Flare Blitz
+- Protect
+
 === TRAINER_JUAN_1 ===
 Name: JUAN
 Class: Leader
@@ -5058,7 +6473,7 @@ Gender: Male
 Music: Male
 Items: Hyper Potion / Hyper Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Blue
 
 Luvdisc
@@ -5100,6 +6515,138 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Double Team
 - Ice Beam
 - Rest
+
+=== TRAINER_JUAN_1 ===
+Name: JUAN
+Class: Leader
+Pic: Leader Juan
+Gender: Male
+Music: Male
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Blue
+Difficulty: Hard
+
+Luvdisc
+Ability: Swift Swim
+Level: 46
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Surf
+- Ice Beam
+- Sweet Kiss
+- Attract
+
+Whiscash
+Ability: Oblivious
+Level: 46
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Earthquake
+- Waterfall
+- Amnesia
+
+Sealeo
+Ability: Thick Fat
+Level: 46
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Calm Nature
+- Surf
+- Ice Beam
+- Encore
+- Yawn
+
+Crawdaunt
+Ability: Adaptability
+Level: 47
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Crabhammer
+- Crunch
+- Swords Dance
+
+Kingdra @ Chesto Berry
+Ability: Swift Swim
+Level: 48
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Modest Nature
+- Surf
+- Dragon Pulse
+- Ice Beam
+- Rest
+
+=== TRAINER_JUAN_1 ===
+Name: JUAN
+Class: Leader
+Pic: Leader Juan
+Gender: Male
+Music: Male
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Blue
+Difficulty: Extreme
+
+Politoed @ Damp Rock
+Ability: Drizzle
+Level: 47
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+- Scald
+- Ice Beam
+- Encore
+- Hypnosis
+
+Whiscash @ Leftovers
+Ability: Oblivious
+Level: 47
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Earthquake
+- Waterfall
+- Dragon Dance
+- Stone Edge
+
+Walrein @ Leftovers
+Ability: Thick Fat
+Level: 47
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Calm Nature
+- Surf
+- Ice Beam
+- Super Fang
+- Protect
+
+Crawdaunt @ Focus Sash
+Ability: Adaptability
+Level: 47
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Crabhammer
+- Knock Off
+- Aqua Jet
+- Swords Dance
+
+Milotic @ Flame Orb
+Ability: Marvel Scale
+Level: 47
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+- Scald
+- Ice Beam
+- Recover
+- Dragon Tail
+
+Kingdra @ Life Orb
+Ability: Swift Swim
+Level: 49
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Hydro Pump
+- Draco Meteor
+- Ice Beam
+- Hurricane
 
 === TRAINER_JERRY_1 ===
 Name: JERRY
@@ -6225,7 +7772,7 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Platinum
 
 Wailord
@@ -6275,6 +7822,150 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Surf
 - Ice Beam
 - Toxic
+
+=== TRAINER_WALLACE ===
+Name: WALLACE
+Class: Champion
+Pic: Champion Wallace
+Gender: Male
+Music: Male
+Items: Full Restore / Full Restore / Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Platinum
+Difficulty: Hard
+
+Wailord
+Ability: Water Veil
+Level: 58
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Modest Nature
+- Water Spout
+- Ice Beam
+- Earthquake
+- Rest
+
+Tentacruel
+Ability: Clear Body
+Level: 58
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Calm Nature
+- Scald
+- Sludge Bomb
+- Ice Beam
+- Toxic Spikes
+
+Ludicolo
+Ability: Swift Swim
+Level: 58
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Modest Nature
+- Surf
+- Giga Drain
+- Ice Beam
+- Fake Out
+
+Whiscash
+Ability: Oblivious
+Level: 58
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Earthquake
+- Waterfall
+- Dragon Dance
+- Stone Edge
+
+Gyarados
+Ability: Intimidate
+Level: 59
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+- Waterfall
+- Ice Fang
+- Earthquake
+- Dragon Dance
+
+Milotic @ Leftovers
+Ability: Marvel Scale
+Level: 60
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Bold Nature
+- Scald
+- Ice Beam
+- Recover
+- Toxic
+
+=== TRAINER_WALLACE ===
+Name: WALLACE
+Class: Champion
+Pic: Champion Wallace
+Gender: Male
+Music: Male
+Items: Full Restore / Full Restore / Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Platinum
+Difficulty: Extreme
+
+Pelipper @ Damp Rock
+Ability: Drizzle
+Level: 60
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+- Scald
+- Hurricane
+- Roost
+- U Turn
+
+Ludicolo @ Life Orb
+Ability: Swift Swim
+Level: 60
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Hydro Pump
+- Giga Drain
+- Ice Beam
+- Fake Out
+
+Tentacruel @ Black Sludge
+Ability: Liquid Ooze
+Level: 60
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Scald
+- Sludge Bomb
+- Knock Off
+- Toxic Spikes
+
+Swampert @ Leftovers
+Ability: Torrent
+Level: 60
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Earthquake
+- Waterfall
+- Ice Punch
+- Stealth Rock
+
+Gyarados @ Lum Berry
+Ability: Moxie
+Level: 60
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Waterfall
+- Bounce
+- Earthquake
+- Dragon Dance
+
+Milotic @ Flame Orb
+Ability: Marvel Scale
+Level: 62
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+- Scald
+- Ice Beam
+- Recover
+- Dragon Tail
 
 === TRAINER_ANDREW ===
 Name: ANDREW
@@ -9291,7 +10982,7 @@ Pic: Magma Admin
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Check Bad Move
+AI: Smart Trainer
 Multi Party: Half
 Mugshot: Crimson
 
@@ -9383,7 +11074,7 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Green
 
 Altaria
@@ -9433,7 +11124,7 @@ Pic: Brendan
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Fernawn
@@ -9447,7 +11138,7 @@ Pic: Brendan
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Slugma
@@ -9469,7 +11160,7 @@ Pic: Brendan
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Slugma
@@ -9491,7 +11182,7 @@ Pic: Brendan
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Force Setup First Turn
+AI: Smart Trainer / Force Setup First Turn
 Mugshot: Gold
 
 Kindlup
@@ -9505,7 +11196,7 @@ Pic: Brendan
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Wingull
@@ -9527,7 +11218,7 @@ Pic: Brendan
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Pelipper
@@ -9549,7 +11240,7 @@ Pic: Brendan
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Gillkin
@@ -9563,7 +11254,7 @@ Pic: Brendan
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Lombre
@@ -9585,7 +11276,7 @@ Pic: Brendan
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Lombre
@@ -9607,7 +11298,7 @@ Pic: May
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Fernawn
@@ -9621,7 +11312,7 @@ Pic: May
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Wingull
@@ -9643,7 +11334,7 @@ Pic: May
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Slugma
@@ -9665,7 +11356,7 @@ Pic: May
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Kindlup
@@ -9679,7 +11370,7 @@ Pic: May
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Wingull
@@ -9701,7 +11392,7 @@ Pic: May
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Pelipper
@@ -9723,7 +11414,7 @@ Pic: May
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Gillkin
@@ -9737,7 +11428,7 @@ Pic: May
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Lombre
@@ -9759,7 +11450,7 @@ Pic: May
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Lombre
@@ -10762,7 +12453,7 @@ Pic: Brendan
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Check Bad Move
+AI: Smart Trainer
 Mugshot: Gold
 
 Lotad
@@ -10780,7 +12471,7 @@ Pic: Brendan
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Check Bad Move
+AI: Smart Trainer
 Mugshot: Gold
 
 Wingull
@@ -10845,7 +12536,7 @@ Pic: Magma Admin
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Crimson
 
 Numel
@@ -10889,7 +12580,7 @@ Pic: Brendan
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Slugma
@@ -10907,7 +12598,7 @@ Pic: May
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Force Setup First Turn
+AI: Smart Trainer / Force Setup First Turn
 Mugshot: Gold
 
 Wingull
@@ -10926,7 +12617,7 @@ Gender: Male
 Music: Magma
 Items: Super Potion / Super Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Crimson
 
 Mightyena
@@ -10949,7 +12640,7 @@ Gender: Male
 Music: Magma
 Items: Super Potion / Super Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Crimson
 
 Mightyena
@@ -11923,7 +13614,7 @@ Pic: Wally
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Green
 
 Ralts
@@ -11938,7 +13629,7 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Green
 
 Altaria
@@ -11989,7 +13680,7 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Green
 
 Altaria
@@ -12040,7 +13731,7 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Green
 
 Altaria
@@ -12091,7 +13782,7 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Green
 
 Altaria
@@ -12141,7 +13832,7 @@ Pic: Brendan
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Tropius
@@ -12167,7 +13858,7 @@ Pic: Brendan
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Tropius
@@ -12193,7 +13884,7 @@ Pic: Brendan
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Tropius
@@ -12219,7 +13910,7 @@ Pic: May
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Tropius
@@ -12245,7 +13936,7 @@ Pic: May
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Tropius
@@ -12271,7 +13962,7 @@ Pic: May
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Tropius
@@ -13385,7 +15076,7 @@ Pic: Magma Admin
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Check Bad Move
+AI: Smart Trainer
 Mugshot: Crimson
 
 Numel
@@ -13429,7 +15120,7 @@ Pic: Magma Leader Maxie
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Multi Party: Half
 Mugshot: Crimson
 
@@ -14026,7 +15717,7 @@ Pic: May
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Lotad
@@ -14044,7 +15735,7 @@ Pic: May
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Gold
 
 Slugma
@@ -14063,7 +15754,7 @@ Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Brown
 
 Golem
@@ -14106,7 +15797,7 @@ Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Brown
 
 Omanyte
@@ -14157,7 +15848,7 @@ Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Brown
 
 Omastar
@@ -14208,7 +15899,7 @@ Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Brown
 
 Aerodactyl
@@ -14267,7 +15958,7 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Orange
 
 Machamp @ Sitrus Berry
@@ -14310,7 +16001,7 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Orange
 
 Machamp @ Sitrus Berry
@@ -14353,7 +16044,7 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Orange
 
 Hitmonchan
@@ -14404,7 +16095,7 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Orange
 
 Hitmonlee
@@ -14463,7 +16154,7 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Yellow
 
 Mareep
@@ -14506,7 +16197,7 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Yellow
 
 Pikachu
@@ -14557,7 +16248,7 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Yellow
 
 Raichu
@@ -14608,7 +16299,7 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Yellow
 
 Electabuzz
@@ -14667,7 +16358,7 @@ Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Red
 
 Magcargo @ White Herb
@@ -14710,7 +16401,7 @@ Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Red
 
 Growlithe
@@ -14761,7 +16452,7 @@ Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Red
 
 Houndour
@@ -14820,7 +16511,7 @@ Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Red
 
 Arcanine
@@ -14879,7 +16570,7 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Bronze
 
 Chansey
@@ -14922,7 +16613,7 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Bronze
 
 Slaking @ Sitrus Berry
@@ -14973,7 +16664,7 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Bronze
 
 Slaking @ Sitrus Berry
@@ -15024,7 +16715,7 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Bronze
 
 Slaking @ Sitrus Berry
@@ -15083,7 +16774,7 @@ Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer / Risky
+AI: Smart Trainer / Risky
 Mugshot: White
 
 Dratini @ Sitrus Berry
@@ -15134,7 +16825,7 @@ Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer / Risky
+AI: Smart Trainer / Risky
 Mugshot: White
 
 Hoothoot
@@ -15193,7 +16884,7 @@ Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer / Risky
+AI: Smart Trainer / Risky
 Mugshot: White
 
 Noctowl
@@ -15252,7 +16943,7 @@ Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer / Risky
+AI: Smart Trainer / Risky
 Mugshot: White
 
 Noctowl
@@ -15311,7 +17002,7 @@ Gender: Male
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Pink
 
 Slowpoke
@@ -15362,7 +17053,7 @@ Gender: Male
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Pink
 
 Drowzee
@@ -15421,7 +17112,7 @@ Gender: Male
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Pink
 
 Hypno
@@ -15480,7 +17171,7 @@ Gender: Male
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Pink
 
 Hypno
@@ -15539,7 +17230,7 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Blue
 
 Poliwag
@@ -15590,7 +17281,7 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Blue
 
 Poliwhirl
@@ -15641,7 +17332,7 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Blue
 
 Lapras
@@ -15700,7 +17391,7 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Blue
 
 Lapras
@@ -15795,7 +17486,8 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
+Mugshot: Silver
 
 Skarmory
 Level: 77
