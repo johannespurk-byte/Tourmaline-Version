@@ -3,48 +3,91 @@ CoraliaIsle_Coast_MapScripts::
 	.byte 0
 
 CoraliaIsle_Coast_OnTransition:
+	setflag FLAG_TEMP_HIDE_LICHT
 	call CoraliaIsle_Coast_EventScript_ShowRivals
 	end
 
 CoraliaIsle_Coast_EventScript_ShowRivals::
 	call CoraliaIsle_Lab_EventScript_SetRivals
-	goto_if_lt VAR_CORALIA_LAB, 3, Common_EventScript_NopReturn
+	call_if_ge VAR_CORALIA_LIGHT, 7, CoraliaIsle_Coast_EventScript_ShowLicht
+	goto_if_ne VAR_CORALIA_LIGHT, 0, Common_EventScript_NopReturn
 	goto_if_unset FLAG_SYS_POKEMON_GET, Common_EventScript_NopReturn
 	clearflag FLAG_TEMP_HIDE_LINNEA
+	return
+
+CoraliaIsle_Coast_EventScript_ShowLicht::
+	clearflag FLAG_TEMP_HIDE_LICHT
 	return
 
 CoraliaIsle_Coast_EventScript_Linnea::
 	lock
 	faceplayer
-	goto_if_set FLAG_RECEIVED_LINNEA_BELL, CoraliaIsle_Coast_EventScript_LinneaAfter
-	goto_if_defeated TRAINER_ISLE_LINNEA, CoraliaIsle_Coast_EventScript_LinneaGift
 	setspeaker SP_NAME_LINNEA
-	msgbox CoraliaIsle_Coast_Text_LinneaAsks, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, CoraliaIsle_Coast_EventScript_LinneaLater
-	setspeaker SP_NAME_LINNEA
-	msgbox CoraliaIsle_Coast_Text_LinneaBegins, MSGBOX_DEFAULT
+	msgbox CoraliaIsle_Coast_Text_LinneaWaits, MSGBOX_DEFAULT
 	closemessage
-	playbgm MUS_ENCOUNTER_MAY, FALSE
-	trainerbattle_no_intro TRAINER_ISLE_LINNEA, CoraliaIsle_Coast_Text_LinneaDefeat
+	applymovement LOCALID_COAST_LINNEA, CoraliaIsle_Coast_Movement_M0
+	waitmovement 0
+	delay 20
+	setspeaker SP_NAME_LINNEA
+	msgbox CoraliaIsle_Coast_Text_LinneaKnocked, MSGBOX_DEFAULT
+	closemessage
+	playse SE_THUNDER
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 1
+	setvar VAR_0x8006, 8
+	setvar VAR_0x8007, 5
+	special ShakeCamera
+	waitstate
+	playmoncry SPECIES_VOLBEAT, CRY_MODE_NORMAL
+	applymovement LOCALID_COAST_LINNEA, Common_Movement_ExclamationMark
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	waitmoncry
+	applymovement LOCALID_COAST_LINNEA, Common_Movement_FacePlayer
+	waitmovement 0
+	setspeaker SP_NAME_LINNEA
+	msgbox CoraliaIsle_Coast_Text_LinneaNoise, MSGBOX_DEFAULT
+	closemessage
+	playse SE_DOOR
+	applymovement LOCALID_COAST_LINNEA, CoraliaIsle_Coast_Movement_M1
+	waitmovement 0
+	playse SE_EXIT
+	removeobject LOCALID_COAST_LINNEA
+	setflag FLAG_TEMP_HIDE_LINNEA
+	setvar VAR_CORALIA_LIGHT, 1
+	releaseall
+	end
+
+CoraliaIsle_Coast_EventScript_Licht::
+	msgbox CoraliaIsle_Coast_Text_Licht, MSGBOX_NPC
+	end
+
+CoraliaIsle_Coast_EventScript_OldMan::
 	lock
 	faceplayer
-	setvar VAR_CORALIA_ROUTES, 2
-CoraliaIsle_Coast_EventScript_LinneaGift::
-	setspeaker SP_NAME_LINNEA
-	msgbox CoraliaIsle_Coast_Text_LinneaThanks, MSGBOX_DEFAULT
-	closemessage
-	giveitem ITEM_SOOTHE_BELL
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_LINNEA_BELL
-CoraliaIsle_Coast_EventScript_LinneaAfter::
-	setspeaker SP_NAME_LINNEA
-	msgbox CoraliaIsle_Coast_Text_LinneaAfter, MSGBOX_DEFAULT
+	goto_if_ge VAR_CORALIA_LIGHT, 7, CoraliaIsle_Coast_EventScript_OldManAfter
+	msgbox CoraliaIsle_Coast_Text_OldMan, MSGBOX_DEFAULT
 	release
 	end
 
-CoraliaIsle_Coast_EventScript_LinneaLater::
-	setspeaker SP_NAME_LINNEA
-	msgbox CoraliaIsle_Coast_Text_LinneaLater, MSGBOX_DEFAULT
+CoraliaIsle_Coast_EventScript_OldManAfter::
+	msgbox CoraliaIsle_Coast_Text_OldManAfter, MSGBOX_DEFAULT
+	release
+	end
+
+CoraliaIsle_Coast_EventScript_Painter::
+	lock
+	faceplayer
+	goto_if_ge VAR_CORALIA_LIGHT, 7, CoraliaIsle_Coast_EventScript_PainterAfter
+	goto_if_eq VAR_CORALIA_LIGHT, 0, CoraliaIsle_Coast_EventScript_PainterBefore
+	goto_if_ge VAR_CORALIA_LIGHT, 5, CoraliaIsle_Coast_EventScript_PainterAfter
+CoraliaIsle_Coast_EventScript_PainterBefore::
+	msgbox CoraliaIsle_Coast_Text_Painter, MSGBOX_DEFAULT
+	release
+	end
+
+CoraliaIsle_Coast_EventScript_PainterAfter::
+	msgbox CoraliaIsle_Coast_Text_PainterAfter, MSGBOX_DEFAULT
 	release
 	end
 
@@ -63,13 +106,13 @@ CoraliaIsle_Coast_EventScript_Kai::
 	msgbox CoraliaIsle_Coast_Text_KaiAfter, MSGBOX_AUTOCLOSE
 	end
 
-CoraliaIsle_Coast_EventScript_OldMan::
-	msgbox CoraliaIsle_Coast_Text_OldMan, MSGBOX_NPC
-	end
+CoraliaIsle_Coast_Movement_M0:
+	walk_in_place_faster_up
+	step_end
 
-CoraliaIsle_Coast_EventScript_Painter::
-	msgbox CoraliaIsle_Coast_Text_Painter, MSGBOX_NPC
-	end
+CoraliaIsle_Coast_Movement_M1:
+	walk_up
+	step_end
 
 CoraliaIsle_Coast_EventScript_SignDunes::
 	msgbox CoraliaIsle_Coast_Text_SignDunes, MSGBOX_SIGN
@@ -77,10 +120,6 @@ CoraliaIsle_Coast_EventScript_SignDunes::
 
 CoraliaIsle_Coast_EventScript_SignLighthouse::
 	msgbox CoraliaIsle_Coast_Text_SignLighthouse, MSGBOX_SIGN
-	end
-
-CoraliaIsle_Coast_EventScript_LighthouseDoor::
-	msgbox CoraliaIsle_Coast_Text_LighthouseDoor, MSGBOX_SIGN
 	end
 
 CoraliaIsle_Coast_EventScript_TidePool::
@@ -91,75 +130,78 @@ CoraliaIsle_Coast_EventScript_Boat::
 	msgbox CoraliaIsle_Coast_Text_Boat, MSGBOX_SIGN
 	end
 
-CoraliaIsle_Coast_Text_LinneaAsks:
-	tm_de 342
-	.string "{PLAYER}! Isn't the view beautiful?\n"
-	.string "At night, the light goes all the\l"
-	.string "way to the horizon.\p"
-	.string "My partner and I have been\n"
-	.string "practising. Do you want to have a\l"
-	.string "battle with us?$"
-
-CoraliaIsle_Coast_Text_LinneaBegins:
+CoraliaIsle_Coast_Text_LinneaWaits:
 	tm_de 343
-	.string "Hooray! Let's go, and no hard\n"
-	.string "feelings!$"
+	.string "{PLAYER}! Finally! I actually\n"
+	.string "wanted to have our battle here,\l"
+	.string "with a view of the sea…\p"
+	.string "But look up there! The light is on.\n"
+	.string "In broad daylight!\p"
+	.string "And it's all violet.$"
 
-CoraliaIsle_Coast_Text_LinneaDefeat:
-	tm_de 344
-	.string "You two really fit together!$"
-
-CoraliaIsle_Coast_Text_LinneaLater:
-	tm_de 345
-	.string "All right! We're staying here and\n"
-	.string "looking at the sea. But don't sneak\l"
-	.string "off to MOSSGROVE without our\l"
-	.string "battle!$"
-
-CoraliaIsle_Coast_Text_LinneaThanks:
-	tm_de 346
-	.string "That was fun! My partner is beaming\n"
-	.string "all over its face.\p"
-	.string "Here, this belongs to you now. If a\n"
-	.string "POKéMON wears it, it feels safe\l"
-	.string "with you.\p"
-	.string "The INLAND PATH starts north of the\n"
-	.string "village. It leads to MOSSGROVE. See\l"
-	.string "you there!$"
-
-CoraliaIsle_Coast_Text_LinneaAfter:
+CoraliaIsle_Coast_Text_LinneaKnocked:
 	tm_de 341
-	.string "I don't want to become CHAMPION. I\n"
-	.string "want to get to know all the POKéMON\l"
-	.string "of ETERNIA!\p"
-	.string "CORVIN laughs about it. But he's\n"
-	.string "always the first to look into my\l"
-	.string "notebook.$"
+	.string "I've knocked three times. OLE, the\n"
+	.string "keeper, doesn't answer. And his\l"
+	.string "door is never locked at this time\l"
+	.string "of day.$"
+
+CoraliaIsle_Coast_Text_LinneaNoise:
+	tm_de 342
+	.string "Did you hear that? It came from\n"
+	.string "inside!\p"
+	.string "The lock has sprung open! Come on,\n"
+	.string "let's have a look. Together, okay?$"
+
+CoraliaIsle_Coast_Text_Licht:
+	tm_de 340
+	.string "What a wonderful light! Pure and\n"
+	.string "golden, just as it should be.\p"
+	.string "You drove the darkness away? Then\n"
+	.string "you're on the right side.\p"
+	.string "Remember our name: TEAM LICHT. One\n"
+	.string "day, there will be no more night at\l"
+	.string "all!$"
+
+CoraliaIsle_Coast_Text_OldManAfter:
+	tm_de 351
+	.string "The shadow was here again, wasn't\n"
+	.string "it? I felt it.\p"
+	.string "But look: this morning, a second\n"
+	.string "blossom lay beside mine. He is\l"
+	.string "still watching over us!$"
+
+CoraliaIsle_Coast_Text_PainterAfter:
+	tm_de 353
+	.string "First violet, then golden! I've\n"
+	.string "used up all my paint!\p"
+	.string "…It's the best picture I've ever\n"
+	.string "painted.$"
 
 CoraliaIsle_Coast_Text_NeleIntro:
-	tm_de 349
+	tm_de 346
 	.string "My swim ring gives me super powers!$"
 
 CoraliaIsle_Coast_Text_NeleDefeat:
-	tm_de 348
+	tm_de 345
 	.string "It's losing air…$"
 
 CoraliaIsle_Coast_Text_NeleAfter:
-	tm_de 347
+	tm_de 344
 	.string "AZURILL and I float everywhere.\n"
 	.string "Even in the bath tub!$"
 
 CoraliaIsle_Coast_Text_OlafIntro:
-	tm_de 352
+	tm_de 349
 	.string "Shhh! You're scaring the… Oh well,\n"
 	.string "then we'll battle!$"
 
 CoraliaIsle_Coast_Text_OlafDefeat:
-	tm_de 351
+	tm_de 348
 	.string "And that was my best catch!$"
 
 CoraliaIsle_Coast_Text_OlafAfter:
-	tm_de 350
+	tm_de 347
 	.string "There's a lake in the woods to the\n"
 	.string "north, with quite different fish.\l"
 	.string "Its waterfall is so loud that you\l"
@@ -181,7 +223,7 @@ CoraliaIsle_Coast_Text_KaiAfter:
 	.string "flowers every year.$"
 
 CoraliaIsle_Coast_Text_OldMan:
-	tm_de 353
+	tm_de 350
 	.string "When I was young, I had a terrible\n"
 	.string "dream here. A giant shadow didn't\l"
 	.string "let me go…\p"
@@ -193,29 +235,24 @@ CoraliaIsle_Coast_Text_OldMan:
 	.string "day.$"
 
 CoraliaIsle_Coast_Text_Painter:
-	tm_de 354
+	tm_de 352
 	.string "I paint the lighthouse every day.\n"
 	.string "It never keeps still!\p"
 	.string "…The clouds, I mean.$"
 
 CoraliaIsle_Coast_Text_SignDunes:
-	tm_de 355
+	tm_de 354
 	.string "LIGHTHOUSE WAY\p"
 	.string "WEST: CORALIA ISLE\p"
 	.string "EAST: LIGHTHOUSE$"
 
 CoraliaIsle_Coast_Text_SignLighthouse:
-	tm_de 356
+	tm_de 355
 	.string "CORALIA LIGHTHOUSE\p"
 	.string "It shows every sailor the way home.$"
 
-CoraliaIsle_Coast_Text_LighthouseDoor:
-	tm_de 340
-	.string "It's locked. The lighthouse keeper\n"
-	.string "sleeps during the day.$"
-
 CoraliaIsle_Coast_Text_TidePool:
-	tm_de 357
+	tm_de 356
 	.string "The tide has left a pool between\n"
 	.string "the rocks. A tiny STARYU waves at\l"
 	.string "you!$"

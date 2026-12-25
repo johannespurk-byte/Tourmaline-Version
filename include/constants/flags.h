@@ -60,6 +60,14 @@
 #define FLAG_TEMP_HIDE_ODDISH_3       FLAG_TEMP_17
 #define FLAG_TEMP_HIDE_TANGELA        FLAG_TEMP_18
 #define FLAG_TEMP_HIDE_EGG            FLAG_TEMP_19
+// Tourmaline: the lighthouse
+#define FLAG_TEMP_HIDE_NYX            FLAG_TEMP_11
+#define FLAG_TEMP_HIDE_OLE            FLAG_TEMP_12
+#define FLAG_TEMP_HIDE_SHARD          FLAG_TEMP_13
+#define FLAG_TEMP_HIDE_LICHT          FLAG_TEMP_14
+#define FLAG_TEMP_PUMP                FLAG_TEMP_15
+#define FLAG_TEMP_BOILER              FLAG_TEMP_16
+#define FLAG_TEMP_GENERATOR           FLAG_TEMP_17 // never set
 #define NUM_TEMP_FLAGS   (TEMP_FLAGS_END - TEMP_FLAGS_START + 1)
 
 #if IS_FRLG
@@ -85,13 +93,13 @@
 #define FLAG_TRIAL_RESTARTED 0x2E // Tourmaline: the player has left the first totem trial before its end
 #define FLAG_RECEIVED_TOTEM_EGG 0x2F // Tourmaline: the shiny PETILIL of totem LILLIGANT
 #define FLAG_RECEIVED_TM_SILK_SNARE 0x30 // Tourmaline: from SERICA
-#define FLAG_UNUSED_0x031    0x31 // Unused Flag
-#define FLAG_UNUSED_0x032    0x32 // Unused Flag
-#define FLAG_UNUSED_0x033    0x33 // Unused Flag
-#define FLAG_UNUSED_0x034    0x34 // Unused Flag
-#define FLAG_UNUSED_0x035    0x35 // Unused Flag
-#define FLAG_UNUSED_0x036    0x36 // Unused Flag
-#define FLAG_UNUSED_0x037    0x37 // Unused Flag
+#define FLAG_RECEIVED_OLE_LENS 0x31 // Tourmaline: the lighthouse
+#define FLAG_LIGHTHOUSE_GASTLY 0x32 // Tourmaline: the lighthouse
+#define FLAG_ITEM_LIGHTHOUSE_SUPER_POTION 0x33 // Tourmaline: the lighthouse
+#define FLAG_ITEM_LIGHTHOUSE_LURE_BALL 0x34 // Tourmaline: the lighthouse
+#define FLAG_ITEM_LIGHTHOUSE_REVIVE 0x35 // Tourmaline: the lighthouse
+#define FLAG_ITEM_LIGHTHOUSE_ETHER 0x36 // Tourmaline: the lighthouse
+#define FLAG_ITEM_LIGHTHOUSE_DUSK_STONE 0x37 // Tourmaline: the lighthouse
 #define FLAG_UNUSED_0x038    0x38 // Unused Flag
 #define FLAG_UNUSED_0x039    0x39 // Unused Flag
 #define FLAG_UNUSED_0x03A    0x3A // Unused Flag

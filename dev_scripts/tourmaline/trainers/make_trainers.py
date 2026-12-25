@@ -263,7 +263,15 @@ def main():
     data = {f: split(f) for f in FILES}
     if not os.path.exists(ORIGINAL):
         json.dump({f: [d[0], [list(b) for b in d[1]]] for f, d in data.items()}, open(ORIGINAL, 'w'), indent=0)
-    data = json.load(open(ORIGINAL))
+    now, data = data, json.load(open(ORIGINAL))
+    for f in FILES:                                  # trainers that were written later: their first teams are kept as well
+        old = {b[0] for b in data[f][1]}
+        for i, b in enumerate(now[f][1]):
+            if b[0] not in old:
+                k = max([j for j, o in enumerate(data[f][1]) if o[0] == now[f][1][i - 1][0]], default=len(data[f][1]) - 1)
+                data[f][1].insert(k + 1, list(b))
+                data[f][1][k][3] = now[f][1][i - 1][3]
+    json.dump(data, open(ORIGINAL, 'w'), indent=0)
     count = collections.Counter()
     for path in FILES:
         intro, blocks = data[path]

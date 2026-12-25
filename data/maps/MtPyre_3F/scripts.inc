@@ -33,33 +33,33 @@ MtPyre_3F_EventScript_RematchGabrielle::
 	end
 
 MtPyre_3F_Text_WilliamIntro:
-	tm_de 2619
+	tm_de 2706
 	.string "The rich atmosphere of the mountain\n"
 	.string "has elevated my psychic power!\p"
 	.string "A mere child like you…\n"
 	.string "You dream of winning?$"
 
 MtPyre_3F_Text_WilliamDefeat:
-	tm_de 2618
+	tm_de 2705
 	.string "I drown in self-pity…$"
 
 MtPyre_3F_Text_WilliamPostBattle:
-	tm_de 2620
+	tm_de 2707
 	.string "My psychic powers have surely\n"
 	.string "grown several times, but…$"
 
 MtPyre_3F_Text_KaylaIntro:
-	tm_de 2616
+	tm_de 2703
 	.string "Ahahahaha!\p"
 	.string "This is no place for children, least\n"
 	.string "of all you!$"
 
 MtPyre_3F_Text_KaylaDefeat:
-	tm_de 2615
+	tm_de 2702
 	.string "I lost that cleanly…$"
 
 MtPyre_3F_Text_KaylaPostBattle:
-	tm_de 2617
+	tm_de 2704
 	.string "This means my training is still not\n"
 	.string "enough…\p"
 	.string "I've got to keep working toward the\n"
@@ -67,16 +67,16 @@ MtPyre_3F_Text_KaylaPostBattle:
 	.string "Go, me!$"
 
 MtPyre_3F_Text_GabrielleIntro:
-	tm_de 2609
+	tm_de 2696
 	.string "Why have you come here?$"
 
 MtPyre_3F_Text_GabrielleDefeat:
-	tm_de 2608
+	tm_de 2695
 	.string "That was amazing!\n"
 	.string "You're a very special TRAINER.$"
 
 MtPyre_3F_Text_GabriellePostBattle:
-	tm_de 2610
+	tm_de 2697
 	.string "POKéMON no longer of this world.\n"
 	.string "POKéMON that are with you now.\p"
 	.string "And the POKéMON that you will meet\n"
@@ -85,24 +85,24 @@ MtPyre_3F_Text_GabriellePostBattle:
 	.string "Please remember that.$"
 
 MtPyre_3F_Text_GabrielleRegister:
-	tm_de 2612
+	tm_de 2699
 	.string "I would like to see your POKéMON\n"
 	.string "when they grow up some more…\p"
 	.string "Please, I need to see your POKéNAV.$"
 
 MtPyre_3F_Text_GabrielleRematchIntro:
-	tm_de 2614
+	tm_de 2701
 	.string "Oh, it's you…\p"
 	.string "Have you come to show me your grown\n"
 	.string "POKéMON?$"
 
 MtPyre_3F_Text_GabrielleRematchDefeat:
-	tm_de 2613
+	tm_de 2700
 	.string "How amazing!\n"
 	.string "You are a special person.$"
 
 MtPyre_3F_Text_GabriellePostRematch:
-	tm_de 2611
+	tm_de 2698
 	.string "POKéMON no longer of this world.\n"
 	.string "POKéMON that are with you now.\p"
 	.string "And the POKéMON that you will meet\n"

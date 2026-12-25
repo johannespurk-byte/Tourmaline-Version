@@ -59,7 +59,7 @@ EverGrandeCity_PhoebesRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_PhoebesRoom_Text_IntroSpeech:
-	tm_de 690
+	tm_de 777
 	.string "Ahahaha!\p"
 	.string "I'm PHOEBE of the ELITE FOUR.\n"
 	.string "I did my training on MT. PYRE.\p"
@@ -71,12 +71,12 @@ EverGrandeCity_PhoebesRoom_Text_IntroSpeech:
 	.string "even inflict damage on my POKéMON!$"
 
 EverGrandeCity_PhoebesRoom_Text_Defeat:
-	tm_de 689
+	tm_de 776
 	.string "Oh, darn.\n"
 	.string "I've gone and lost.$"
 
 EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech:
-	tm_de 691
+	tm_de 778
 	.string "There's a definite bond between you\n"
 	.string "and your POKéMON, too.\p"
 	.string "I didn't recognize it, so it's only\n"

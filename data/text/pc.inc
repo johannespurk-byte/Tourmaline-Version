@@ -1,27 +1,27 @@
 Text_BootUpPC:
-	tm_de 5572
+	tm_de 5659
 	.string "{PLAYER} booted up the PC.$"
 
 gText_WhichPCShouldBeAccessed::
-	tm_de 6143
+	tm_de 6230
 	.string "Which PC should be accessed?$"
 
 gText_AccessedSomeonesPC::
-	tm_de 6061
+	tm_de 6148
 	.string "Accessed SOMEONE'S PC.$"
 
 gText_StorageSystemOpened::
-	tm_de 6127
+	tm_de 6214
 	.string "POKéMON Storage System opened.$"
 
 gText_AccessedPlayersPC::
-	tm_de 6060
+	tm_de 6147
 	.string "Accessed {PLAYER}'s PC.$"
 
 gText_AccessedLanettesPC::
-	tm_de 6059
+	tm_de 6146
 	.string "Accessed LANETTE's PC.$"
 
 gText_AccessedBillsPC::
-	tm_de 6058
+	tm_de 6145
 	.string "Accessed BILL's PC.$"

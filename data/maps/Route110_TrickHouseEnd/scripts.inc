@@ -248,64 +248,64 @@ Route110_TrickHouseEnd_Movement_TrickMasterSurprise:
 	step_end
 
 Route110_TrickHouseEnd_Text_YouveMadeItToMe:
-	tm_de 3416
+	tm_de 3503
 	.string "Aak!\n"
 	.string "You've made it to me?\l"
 	.string "Hmmm… You're sharp!$"
 
 Route110_TrickHouseEnd_Text_AllNightToPlantTrees:
-	tm_de 3405
+	tm_de 3492
 	.string "It took me all night to plant all those\n"
 	.string "trees…\p"
 	.string "You're almost my equal in greatness by\n"
 	.string "one, two, three, four, five, six places!$"
 
 Route110_TrickHouseEnd_Text_AllNightToMakeMaze:
-	tm_de 3403
+	tm_de 3490
 	.string "It took me all night to make the maze…\p"
 	.string "You're almost my equal in greatness by\n"
 	.string "one, two, three, four, five places!$"
 
 Route110_TrickHouseEnd_Text_AllNightToPreparePanels:
-	tm_de 3406
+	tm_de 3493
 	.string "It took me all night to prepare\n"
 	.string "the wall panels…\p"
 	.string "You're almost my equal in greatness by\n"
 	.string "one, two, three, four places!$"
 
 Route110_TrickHouseEnd_Text_AllNightToShoveBoulders:
-	tm_de 3407
+	tm_de 3494
 	.string "It took me all night to shove in those\n"
 	.string "boulders…\p"
 	.string "You're almost my equal in greatness by\n"
 	.string "one, two, three places!$"
 
 Route110_TrickHouseEnd_Text_AllNightToMakeMechadolls:
-	tm_de 3404
+	tm_de 3491
 	.string "It took me all night to make MECHADOLLS\n"
 	.string "and another to think up the quiz…\p"
 	.string "You're almost my equal in greatness by\n"
 	.string "one, two places!$"
 
 Route110_TrickHouseEnd_Text_AllNightToInstallDoors:
-	tm_de 3402
+	tm_de 3489
 	.string "It took me all night to install\n"
 	.string "the doors…\p"
 	.string "You're almost my equal in greatness!$"
 
 Route110_TrickHouseEnd_Text_AllNightSettingUpArrows:
-	tm_de 3401
+	tm_de 3488
 	.string "It took me all night setting up arrows…\p"
 	.string "You're my equal in greatness!$"
 
 Route110_TrickHouseEnd_Text_AllNightPolishingFloors:
-	tm_de 3400
+	tm_de 3487
 	.string "It took me all night polishing floors…\p"
 	.string "You're above me in greatness!\n"
 	.string "Possibly…$"
 
 Route110_TrickHouseEnd_Text_FountainOfIdeasRunDry:
-	tm_de 3409
+	tm_de 3496
 	.string "Wh-what should I do?\n"
 	.string "My fountain of ideas for tricks has\l"
 	.string "run dry…\p"
@@ -313,7 +313,7 @@ Route110_TrickHouseEnd_Text_FountainOfIdeasRunDry:
 	.string "on a quest to devise new tricks…$"
 
 Route110_TrickHouseEnd_Text_DefeatedMePreferWhichTent:
-	tm_de 3408
+	tm_de 3495
 	.string "I hate to admit defeat, but you have\n"
 	.string "bested me!\p"
 	.string "Still, you must have been reeled in by\n"
@@ -330,14 +330,14 @@ Route110_TrickHouseEnd_Text_DefeatedMePreferWhichTent:
 	.string "Which do you prefer?$"
 
 Route110_TrickHouseEnd_Text_NoRoomInPC:
-	tm_de 3413
+	tm_de 3500
 	.string "What? No room in your PC?\n"
 	.string "What am I to make of that?\p"
 	.string "I wish I could say that, but I am much\n"
 	.string "too kind and caring, so come back later!$"
 
 Route110_TrickHouseEnd_Text_LeavingOnJourney:
-	tm_de 3410
+	tm_de 3497
 	.string "… … … … … …\p"
 	.string "I am leaving on a journey of discovery.\n"
 	.string "A quest in search of new tricks.\p"
@@ -346,19 +346,19 @@ Route110_TrickHouseEnd_Text_LeavingOnJourney:
 	.string "And now, farewell!$"
 
 Route110_TrickHouseEnd_Text_YouHaveEarnedThisReward:
-	tm_de 3414
+	tm_de 3501
 	.string "Fine!\n"
 	.string "You have earned this reward!$"
 
 Route110_TrickHouseEnd_Text_NoRoomForThis:
-	tm_de 3412
+	tm_de 3499
 	.string "What? Have you no room for this?\n"
 	.string "What manner of items do you carry?\p"
 	.string "But fine, since you've reached me,\n"
 	.string "your reward will be with me till later.$"
 
 Route110_TrickHouseEnd_Text_MakeNewTricksToStumpYou:
-	tm_de 3411
+	tm_de 3498
 	.string "Scrub that smug smirk from your face!\n"
 	.string "It's much too early to think you've won!\p"
 	.string "I'll make new tricks to stump you, I will.\n"
@@ -367,7 +367,7 @@ Route110_TrickHouseEnd_Text_MakeNewTricksToStumpYou:
 	.string "installment!$"
 
 Route110_TrickHouseEnd_Text_YoureIgnoringMe:
-	tm_de 3415
+	tm_de 3502
 	.string "Now, now! You're ignoring me now?\n"
 	.string "Now that, I consider heartbreaking!$"
 

@@ -32,27 +32,27 @@ SootopolisCity_House6_EventScript_NoRoomForWailmerDoll::
 	end
 
 SootopolisCity_House6_Text_FirstGuestInWhileTakeDoll:
-	tm_de 5408
+	tm_de 5495
 	.string "Hello! You're our first guest in\n"
 	.string "a good while.\p"
 	.string "You've brightened up my day, so I'll\n"
 	.string "give you a big WAILMER DOLL.$"
 
 SootopolisCity_House6_Text_TakeGoodCareOfIt:
-	tm_de 5411
+	tm_de 5498
 	.string "Take good care of it!$"
 
 SootopolisCity_House6_Text_IllHoldItForYou:
-	tm_de 5409
+	tm_de 5496
 	.string "Oh, you want it, but not right now?\n"
 	.string "Okay, then I'll hold it for you.$"
 
 SootopolisCity_House6_Text_DontWantThisDoll:
-	tm_de 5407
+	tm_de 5494
 	.string "Are you sure?\n"
 	.string "You don't want this DOLL?$"
 
 SootopolisCity_House6_Text_LovePlushDolls:
-	tm_de 5410
+	tm_de 5497
 	.string "I love plush DOLLS!$"
 

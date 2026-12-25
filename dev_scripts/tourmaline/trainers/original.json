@@ -39655,7 +39655,7 @@
 "nick": null,
 "gender": null,
 "item": null,
-"level": 8,
+"level": 9,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -39667,7 +39667,7 @@
 "nick": null,
 "gender": null,
 "item": null,
-"level": 9,
+"level": 10,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -39696,7 +39696,7 @@
 "nick": null,
 "gender": null,
 "item": null,
-"level": 9,
+"level": 10,
 "moves": [
 "THUNDER_SHOCK",
 "GROWL",
@@ -39712,7 +39712,7 @@
 "nick": null,
 "gender": null,
 "item": null,
-"level": 9,
+"level": 10,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -39724,7 +39724,7 @@
 "nick": null,
 "gender": null,
 "item": "ORAN_BERRY",
-"level": 10,
+"level": 11,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -39753,7 +39753,7 @@
 "nick": null,
 "gender": null,
 "item": null,
-"level": 10,
+"level": 11,
 "moves": [
 "THUNDER_SHOCK",
 "THUNDER_WAVE",
@@ -39769,7 +39769,7 @@
 "nick": null,
 "gender": null,
 "item": "SILK_SCARF",
-"level": 10,
+"level": 11,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -39781,7 +39781,7 @@
 "nick": null,
 "gender": null,
 "item": "ORAN_BERRY",
-"level": 10,
+"level": 11,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -39793,7 +39793,7 @@
 "nick": null,
 "gender": null,
 "item": "ORAN_BERRY",
-"level": 11,
+"level": 12,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -39821,7 +39821,7 @@
 "nick": null,
 "gender": null,
 "item": null,
-"level": 8,
+"level": 9,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -39833,7 +39833,7 @@
 "nick": null,
 "gender": null,
 "item": null,
-"level": 9,
+"level": 10,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -39862,7 +39862,7 @@
 "nick": null,
 "gender": null,
 "item": null,
-"level": 9,
+"level": 10,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -39874,7 +39874,7 @@
 "nick": null,
 "gender": null,
 "item": null,
-"level": 9,
+"level": 10,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -39886,7 +39886,7 @@
 "nick": null,
 "gender": null,
 "item": "ORAN_BERRY",
-"level": 10,
+"level": 11,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -39915,7 +39915,7 @@
 "nick": null,
 "gender": null,
 "item": "MYSTIC_WATER",
-"level": 10,
+"level": 11,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -39927,7 +39927,7 @@
 "nick": null,
 "gender": null,
 "item": "SILK_SCARF",
-"level": 10,
+"level": 11,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -39939,7 +39939,7 @@
 "nick": null,
 "gender": null,
 "item": null,
-"level": 10,
+"level": 11,
 "moves": [
 "THUNDER_SHOCK",
 "THUNDER_WAVE",
@@ -39955,7 +39955,7 @@
 "nick": null,
 "gender": null,
 "item": "ORAN_BERRY",
-"level": 11,
+"level": 12,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -39983,7 +39983,7 @@
 "nick": null,
 "gender": null,
 "item": null,
-"level": 8,
+"level": 9,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -39995,7 +39995,7 @@
 "nick": null,
 "gender": null,
 "item": null,
-"level": 9,
+"level": 10,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -40024,7 +40024,7 @@
 "nick": null,
 "gender": null,
 "item": null,
-"level": 9,
+"level": 10,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -40036,7 +40036,7 @@
 "nick": null,
 "gender": null,
 "item": null,
-"level": 9,
+"level": 10,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -40048,7 +40048,7 @@
 "nick": null,
 "gender": null,
 "item": "ORAN_BERRY",
-"level": 10,
+"level": 11,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -40077,7 +40077,7 @@
 "nick": null,
 "gender": null,
 "item": "SILK_SCARF",
-"level": 10,
+"level": 11,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -40089,7 +40089,7 @@
 "nick": null,
 "gender": null,
 "item": null,
-"level": 10,
+"level": 11,
 "moves": [
 "THUNDER_SHOCK",
 "THUNDER_WAVE",
@@ -40105,7 +40105,7 @@
 "nick": null,
 "gender": null,
 "item": "ORAN_BERRY",
-"level": 10,
+"level": 11,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -40117,7 +40117,7 @@
 "nick": null,
 "gender": null,
 "item": "ORAN_BERRY",
-"level": 11,
+"level": 12,
 "moves": [],
 "ball": null,
 "shiny": null
@@ -41661,6 +41661,194 @@
 "moves": [],
 "ball": null,
 "shiny": null
+}
+],
+"/* ----------------------------------------------------------------------------------------------------\n   DER LEUCHTTURM: TEAM ETERNITY im Keller, in der Wohnung und bei den Spiegeln, NYX oben an der Lampe\n   ---------------------------------------------------------------------------------------------------- */\n\n"
+],
+[
+"ISLE_NIGHT_1",
+[
+"Name: GRUNT",
+"Class: Team Eternity",
+"Pic: Eternity Grunt M",
+"Gender: Male",
+"Music: Magma",
+"Double Battle: No",
+"AI: Check Bad Move / Try To Faint"
+],
+[
+{
+"species": "PURRLOIN",
+"ability": null,
+"nature": null,
+"nick": null,
+"gender": null,
+"item": null,
+"level": 7,
+"moves": [],
+"ball": null,
+"shiny": null,
+"iv": [],
+"evs": []
+},
+{
+"species": "ZUBAT",
+"ability": null,
+"nature": null,
+"nick": null,
+"gender": null,
+"item": null,
+"level": 8,
+"moves": [],
+"ball": null,
+"shiny": null,
+"iv": [],
+"evs": []
+}
+],
+""
+],
+[
+"ISLE_NIGHT_2",
+[
+"Name: GRUNT",
+"Class: Team Eternity",
+"Pic: Eternity Grunt F",
+"Gender: Female",
+"Music: Magma",
+"Double Battle: No",
+"AI: Check Bad Move / Try To Faint"
+],
+[
+{
+"species": "DROWZEE",
+"ability": null,
+"nature": null,
+"nick": null,
+"gender": null,
+"item": null,
+"level": 7,
+"moves": [],
+"ball": null,
+"shiny": null,
+"iv": [],
+"evs": []
+},
+{
+"species": "IMPIDIMP",
+"ability": null,
+"nature": null,
+"nick": null,
+"gender": null,
+"item": null,
+"level": 8,
+"moves": [],
+"ball": null,
+"shiny": null,
+"iv": [],
+"evs": []
+}
+],
+""
+],
+[
+"ISLE_NIGHT_3",
+[
+"Name: GRUNT",
+"Class: Team Eternity",
+"Pic: Eternity Grunt M",
+"Gender: Male",
+"Music: Magma",
+"Double Battle: No",
+"AI: Check Bad Move / Try To Faint"
+],
+[
+{
+"species": "SNEASEL",
+"ability": null,
+"nature": null,
+"nick": null,
+"gender": null,
+"item": null,
+"level": 8,
+"moves": [],
+"ball": null,
+"shiny": null,
+"iv": [],
+"evs": []
+},
+{
+"species": "DUSKULL",
+"ability": null,
+"nature": null,
+"nick": null,
+"gender": null,
+"item": null,
+"level": 8,
+"moves": [],
+"ball": null,
+"shiny": null,
+"iv": [],
+"evs": []
+}
+],
+""
+],
+[
+"ISLE_NYX",
+[
+"Name: NYX",
+"Class: Eternity Admin",
+"Pic: Eternity Admin",
+"Gender: Female",
+"Music: Magma",
+"Items: Potion",
+"Double Battle: No",
+"AI: Smart Trainer",
+"Mugshot: Violet"
+],
+[
+{
+"species": "NICKIT",
+"ability": null,
+"nature": null,
+"nick": null,
+"gender": null,
+"item": null,
+"level": 9,
+"moves": [],
+"ball": null,
+"shiny": null,
+"iv": [],
+"evs": []
+},
+{
+"species": "GASTLY",
+"ability": null,
+"nature": null,
+"nick": null,
+"gender": null,
+"item": null,
+"level": 9,
+"moves": [],
+"ball": null,
+"shiny": null,
+"iv": [],
+"evs": []
+},
+{
+"species": "ZUBAT",
+"ability": null,
+"nature": null,
+"nick": null,
+"gender": null,
+"item": null,
+"level": 10,
+"moves": [],
+"ball": null,
+"shiny": null,
+"iv": [],
+"evs": []
 }
 ],
 "/* ----------------------------------------------------------------------------------------------------\n   DIE ERSTE TOTEM-PRUEFUNG: SILVAN in MOOSHAIN und die Trainer im BLUETENWALD\n   ---------------------------------------------------------------------------------------------------- */\n\n"

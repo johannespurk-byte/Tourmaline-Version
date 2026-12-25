@@ -9488,6 +9488,72 @@
       "border_filepath": "data/layouts/TmGroveGym/border.bin",
       "blockdata_filepath": "data/layouts/TmGroveGym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_LIGHT_CELLAR",
+      "name": "TmLightCellar_Layout",
+      "width": 19,
+      "height": 12,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmLightCellar",
+      "border_filepath": "data/layouts/TmLightCellar/border.bin",
+      "blockdata_filepath": "data/layouts/TmLightCellar/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_LIGHT_HALL",
+      "name": "TmLightHall_Layout",
+      "width": 17,
+      "height": 14,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmLightHall",
+      "border_filepath": "data/layouts/TmLightHall/border.bin",
+      "blockdata_filepath": "data/layouts/TmLightHall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_LIGHT_HOME",
+      "name": "TmLightHome_Layout",
+      "width": 17,
+      "height": 14,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmLightHome",
+      "border_filepath": "data/layouts/TmLightHome/border.bin",
+      "blockdata_filepath": "data/layouts/TmLightHome/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_LIGHT_LENSES",
+      "name": "TmLightLenses_Layout",
+      "width": 17,
+      "height": 14,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmLightLenses",
+      "border_filepath": "data/layouts/TmLightLenses/border.bin",
+      "blockdata_filepath": "data/layouts/TmLightLenses/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_LIGHT_LAMP",
+      "name": "TmLightLamp_Layout",
+      "width": 17,
+      "height": 14,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmLightLamp",
+      "border_filepath": "data/layouts/TmLightLamp/border.bin",
+      "blockdata_filepath": "data/layouts/TmLightLamp/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_LIGHT_LAMP_DAY",
+      "name": "TmLightLampDay_Layout",
+      "width": 17,
+      "height": 14,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmLightLampDay",
+      "border_filepath": "data/layouts/TmLightLampDay/border.bin",
+      "blockdata_filepath": "data/layouts/TmLightLampDay/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

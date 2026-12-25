@@ -44,7 +44,7 @@ SootopolisCity_PokemonCenter_1F_EventScript_WomanNoLegendaries::
 	end
 
 SootopolisCity_PokemonCenter_1F_Text_WallaceToughestInHoenn:
-	tm_de 5447
+	tm_de 5534
 	.string "WALLACE is rumored to be the toughest\n"
 	.string "TRAINER in the whole ETERNIA region.\p"
 	.string "This town's GYM is led by the TRAINER\n"
@@ -54,21 +54,21 @@ SootopolisCity_PokemonCenter_1F_Text_WallaceToughestInHoenn:
 	.string "How strong could they be?$"
 
 SootopolisCity_PokemonCenter_1F_Text_EveryoneTakenRefuge:
-	tm_de 5446
+	tm_de 5533
 	.string "Everyone in town has taken refuge\n"
 	.string "and won't come out of their homes.\p"
 	.string "Even I would rather not venture\n"
 	.string "outside.$"
 
 SootopolisCity_PokemonCenter_1F_Text_AlwaysBeFriendsWithPokemon:
-	tm_de 5444
+	tm_de 5531
 	.string "Whenever, wherever, and whatever\n"
 	.string "happens, I will always be friends with\l"
 	.string "POKéMON.\p"
 	.string "Because it's fun to be with POKéMON!$"
 
 SootopolisCity_PokemonCenter_1F_Text_ArentPokemonOurFriends:
-	tm_de 5445
+	tm_de 5532
 	.string "Aren't POKéMON our friends?\p"
 	.string "Why are they going wild this way?$"
 

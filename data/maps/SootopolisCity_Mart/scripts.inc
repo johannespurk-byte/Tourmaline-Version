@@ -53,27 +53,27 @@ SootopolisCity_Mart_EventScript_GentlemanNoLegendaries::
 	end
 
 SootopolisCity_Mart_Text_PPUpIsGreat:
-	tm_de 5431
+	tm_de 5518
 	.string "PP UP is great!\p"
 	.string "It raises the POWER POINTS, the PP,\n"
 	.string "of a POKéMON move.$"
 
 SootopolisCity_Mart_Text_TooScaryOutside:
-	tm_de 5432
+	tm_de 5519
 	.string "What…\n"
 	.string "What is happening?\p"
 	.string "I really want to know, but it's too\n"
 	.string "scary to go outside.$"
 
 SootopolisCity_Mart_Text_FullRestoreItemOfDreams:
-	tm_de 5430
+	tm_de 5517
 	.string "Do you know FULL RESTORE?\p"
 	.string "Full restoration of HP!\n"
 	.string "Eradication of all status problems!\p"
 	.string "It's truly an item of your dreams!$"
 
 SootopolisCity_Mart_Text_DidSomethingAwaken:
-	tm_de 5429
+	tm_de 5516
 	.string "This weather…\n"
 	.string "Did something awaken?$"
 

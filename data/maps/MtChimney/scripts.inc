@@ -542,7 +542,7 @@ MtChimney_EventScript_SawyerRematch::
 	end
 
 MtChimney_Text_MeteoriteWillActivateVolcano:
-	tm_de 2551
+	tm_de 2638
 	.string "The power contained in the METEORITE…\p"
 	.string "By amplifying its power with this\n"
 	.string "machine, MT. CHIMNEY's volcanic\l"
@@ -552,7 +552,7 @@ MtChimney_Text_MeteoriteWillActivateVolcano:
 	.string "Fufufu…$"
 
 MtChimney_Text_MaxieIntro:
-	tm_de 2545
+	tm_de 2632
 	.string "{TM_NAME}MAXIE: Hm?\n"
 	.string "Who are you?\p"
 	.string "… … … … … …\n"
@@ -581,12 +581,12 @@ MtChimney_Text_MaxieIntro:
 	.string "meddling in our grand design!$"
 
 MtChimney_Text_MaxieDefeat:
-	tm_de 2544
+	tm_de 2631
 	.string "What?!\p"
 	.string "I, MAXIE, was caught off guard?!$"
 
 MtChimney_Text_MaxieYouHaventSeenLastOfMagma:
-	tm_de 2546
+	tm_de 2633
 	.string "{TM_NAME}MAXIE: But, enough.\n"
 	.string "I will back off this time.\p"
 	.string "But don't think that this is the last\n"
@@ -596,7 +596,7 @@ MtChimney_Text_MaxieYouHaventSeenLastOfMagma:
 	.string "obtain that ORB… Fufufu…$"
 
 MtChimney_Text_TabithaIntro:
-	tm_de 2579
+	tm_de 2666
 	.string "Hehehe!\p"
 	.string "So you've come all the way here!\p"
 	.string "But you're too late!\n"
@@ -604,19 +604,19 @@ MtChimney_Text_TabithaIntro:
 	.string "from METEOR FALLS to the BOSS!$"
 
 MtChimney_Text_TabithaDefeat:
-	tm_de 2578
+	tm_de 2665
 	.string "Hehehe…\p"
 	.string "Even though I've lost, if our leader\n"
 	.string "awakens that thing…$"
 
 MtChimney_Text_TabithaPostBattle:
-	tm_de 2580
+	tm_de 2667
 	.string "BOSS, hurry!\n"
 	.string "Give it the METEORITE's energy!\p"
 	.string "Hehehe…$"
 
 MtChimney_Text_Grunt2Intro:
-	tm_de 2536
+	tm_de 2623
 	.string "We of TEAM MAGMA are working hard for\n"
 	.string "everyone's sake.\p"
 	.string "Like, if that thing's power made more\n"
@@ -624,69 +624,69 @@ MtChimney_Text_Grunt2Intro:
 	.string "Everyone'd be happy!$"
 
 MtChimney_Text_Grunt2Defeat:
-	tm_de 2535
+	tm_de 2622
 	.string "Hunh?\n"
 	.string "What do you mean I lost?$"
 
 MtChimney_Text_Grunt2PostBattle:
-	tm_de 2537
+	tm_de 2624
 	.string "Our BOSS says, “It will make everyone\n"
 	.string "happy.”\p"
 	.string "But why does everyone keep getting\n"
 	.string "in our way?$"
 
 MtChimney_Text_Grunt1Intro:
-	tm_de 2533
+	tm_de 2620
 	.string "If there were more land, I'd be able\n"
 	.string "to get a big house of my own!\p"
 	.string "I'm going to build it on hardened lava!$"
 
 MtChimney_Text_Grunt1Defeat:
-	tm_de 2532
+	tm_de 2619
 	.string "My dream of a big house…$"
 
 MtChimney_Text_Grunt1PostBattle:
-	tm_de 2534
+	tm_de 2621
 	.string "A kid like you, you ought to be\n"
 	.string "splashing about in the waves!$"
 
 MtChimney_Text_TeamAquaAlwaysMessingWithPlans:
-	tm_de 2581
+	tm_de 2668
 	.string "That annoying TEAM AQUA…\n"
 	.string "They always mess with our plans!$"
 
 MtChimney_Text_MeteoritesPackAmazingPower:
-	tm_de 2552
+	tm_de 2639
 	.string "METEORITES pack amazing power!$"
 
 MtChimney_Text_YouBetterNotMessWithUs:
-	tm_de 2583
+	tm_de 2670
 	.string "You'd better not mess with us!\p"
 	.string "We're trying to awaken that thing\n"
 	.string "for the benefit of everyone!$"
 
 MtChimney_Text_AquasNameSimilar:
-	tm_de 2525
+	tm_de 2612
 	.string "We're TEAM MAGMA!\p"
 	.string "They're TEAM AQUA!\p"
 	.string "It totally annoys me that they'd\n"
 	.string "use a name like ours!$"
 
 MtChimney_Text_DouseThemInFire:
-	tm_de 2531
+	tm_de 2618
 	.string "Yeah!\n"
 	.string "Douse them in fire!$"
 
 MtChimney_Text_KeepMakingMoreLand:
-	tm_de 2538
+	tm_de 2625
 	.string "We're going to keep making more land!$"
 
 MtChimney_Text_Bufoh:
-	tm_de 2529
+	tm_de 2616
 	.string "Bufoh!$"
 
 MtChimney_Text_ArchieGoStopTeamMagma:
-	tm_de 2526
+	tm_de 2613
 	.string "{TM_NAME}ARCHIE: Grr, {PLAYER}!\n"
 	.string "I should've guessed you'd show up!\p"
 	.string "See for yourself what the fanatics\n"
@@ -697,7 +697,7 @@ MtChimney_Text_ArchieGoStopTeamMagma:
 	.string "the volcano's eruption!$"
 
 MtChimney_Text_ArchieIHaveMyHandsFull:
-	tm_de 2527
+	tm_de 2614
 	.string "{TM_NAME}ARCHIE: Grrr…\p"
 	.string "I want to stop that MAXIE,\n"
 	.string "but I can't!\p"
@@ -705,7 +705,7 @@ MtChimney_Text_ArchieIHaveMyHandsFull:
 	.string "three opponents at once!$"
 
 MtChimney_Text_ArchieThankYou:
-	tm_de 2528
+	tm_de 2615
 	.string "{TM_NAME}ARCHIE: {PLAYER}!\n"
 	.string "Thank you!\p"
 	.string "With your help, we thwarted TEAM\n"
@@ -718,143 +718,143 @@ MtChimney_Text_ArchieThankYou:
 	.string "{PLAYER}, we shall meet again!$"
 
 MtChimney_Text_MagmaOutnumbersUs:
-	tm_de 2542
+	tm_de 2629
 	.string "Darn… TEAM MAGMA outnumbers us!\n"
 	.string "We can't keep up with them!$"
 
 MtChimney_Text_LessHabitatForWaterPokemon:
-	tm_de 2540
+	tm_de 2627
 	.string "If they expand the land, there'll be\n"
 	.string "less habitats for WATER POKéMON!$"
 
 MtChimney_Text_MagmasNameSimilar:
-	tm_de 2543
+	tm_de 2630
 	.string "We're TEAM AQUA!\p"
 	.string "They're TEAM MAGMA!\p"
 	.string "It burns me up that they'd use such\n"
 	.string "a confusing name!$"
 
 MtChimney_Text_Bushaa:
-	tm_de 2530
+	tm_de 2617
 	.string "Bushaa!$"
 
 MtChimney_Text_LavaCookiesJust200:
-	tm_de 2539
+	tm_de 2626
 	.string "LAVA COOKIES are MT. CHIMNEY's local\n"
 	.string "specialty.\p"
 	.string "Try one. It's just ¥200.$"
 
 MtChimney_Text_ThankYouDear:
-	tm_de 2582
+	tm_de 2669
 	.string "Thank you, dear!$"
 
 MtChimney_Text_YouveNotGotTheMoney:
-	tm_de 2584
+	tm_de 2671
 	.string "Oh, dear. You can't buy a thing if\n"
 	.string "you've not got the money.$"
 
 MtChimney_Text_OhFineThen:
-	tm_de 2553
+	tm_de 2640
 	.string "Oh, fine then.$"
 
 MtChimney_Text_MeteoriteFittedOnMachine:
-	tm_de 2550
+	tm_de 2637
 	.string "A METEORITE is fitted on a mysterious\n"
 	.string "machine…\p"
 	.string "The machine seems to be storing\n"
 	.string "energy in the METEORITE.$"
 
 MtChimney_Text_RemoveTheMeteorite:
-	tm_de 2556
+	tm_de 2643
 	.string "A METEORITE is fitted on a mysterious\n"
 	.string "machine…\p"
 	.string "Do you want to remove the METEORITE?$"
 
 MtChimney_Text_PlayerRemovedMeteorite:
-	tm_de 2555
+	tm_de 2642
 	.string "{PLAYER} removed the METEORITE from\n"
 	.string "the mysterious machine.$"
 
 MtChimney_Text_PlayerLeftMeteorite:
-	tm_de 2554
+	tm_de 2641
 	.string "{PLAYER} left the METEORITE where\n"
 	.string "it was.$"
 
 MtChimney_Text_MachineMakesNoResponse:
-	tm_de 2541
+	tm_de 2628
 	.string "This mysterious machine…\n"
 	.string "It makes no response whatsoever.$"
 
 MtChimney_Text_RouteSign:
-	tm_de 2557
+	tm_de 2644
 	.string "{DOWN_ARROW} JAGGED PATH\n"
 	.string "LAVARIDGE TOWN AHEAD$"
 
 MtChimney_Text_ShelbyIntro:
-	tm_de 2569
+	tm_de 2656
 	.string "I've been to the hot springs and\n"
 	.string "refreshed my tired bones.\l"
 	.string "Right now I'm feeling strong!$"
 
 MtChimney_Text_ShelbyDefeat:
-	tm_de 2568
+	tm_de 2655
 	.string "Oh, my goodness.\n"
 	.string "Now, aren't you something!$"
 
 MtChimney_Text_ShelbyPostBattle:
-	tm_de 2570
+	tm_de 2657
 	.string "Well, well, I've lost. I can't call\n"
 	.string "myself an EXPERT now, can I?$"
 
 MtChimney_Text_ShelbyRegister:
-	tm_de 2572
+	tm_de 2659
 	.string "Thank you, child. It was fun, as if\n"
 	.string "I were battling my own grandchild.\p"
 	.string "Please, come see me again for\n"
 	.string "a rematch.$"
 
 MtChimney_Text_ShelbyRematchIntro:
-	tm_de 2574
+	tm_de 2661
 	.string "If you can mesh your heart with those\n"
 	.string "of your POKéMON, why, you should be\l"
 	.string "able to achieve great things.$"
 
 MtChimney_Text_ShelbyRematchDefeat:
-	tm_de 2573
+	tm_de 2660
 	.string "Oh, my goodness.\n"
 	.string "Now, aren't you something!$"
 
 MtChimney_Text_ShelbyPostRematch:
-	tm_de 2571
+	tm_de 2658
 	.string "Perhaps your heart has become one\n"
 	.string "with the hearts of your POKéMON.$"
 
 MtChimney_Text_MelissaIntro:
-	tm_de 2548
+	tm_de 2635
 	.string "I've got the fire in me, baby.\n"
 	.string "I can't stand it! I have to battle!$"
 
 MtChimney_Text_MelissaDefeat:
-	tm_de 2547
+	tm_de 2634
 	.string "Ooh, that was a scorching-hot match!$"
 
 MtChimney_Text_MelissaPostBattle:
-	tm_de 2549
+	tm_de 2636
 	.string "The heat of MT. CHIMNEY warms\n"
 	.string "me up, baby!$"
 
 MtChimney_Text_SheilaIntro:
-	tm_de 2566
+	tm_de 2653
 	.string "I've finally made it to MT. CHIMNEY.\n"
 	.string "I want to make my POKéMON battle!$"
 
 MtChimney_Text_SheilaDefeat:
-	tm_de 2565
+	tm_de 2652
 	.string "The way you battle…\n"
 	.string "It's like a MT. CHIMNEY eruption!$"
 
 MtChimney_Text_SheilaPostBattle:
-	tm_de 2567
+	tm_de 2654
 	.string "Like I said, I've finally made it to\n"
 	.string "MT. CHIMNEY. It would be a shame if\l"
 	.string "I only do a little sightseeing…\p"
@@ -862,52 +862,52 @@ MtChimney_Text_SheilaPostBattle:
 	.string "COOKIES as souvenirs.$"
 
 MtChimney_Text_ShirleyIntro:
-	tm_de 2576
+	tm_de 2663
 	.string "Since I bathed in the hot springs,\n"
 	.string "I've been feeling great!\l"
 	.string "I'm sure I'm going to win!$"
 
 MtChimney_Text_ShirleyDefeat:
-	tm_de 2575
+	tm_de 2662
 	.string "Yowch!\n"
 	.string "I'm getting a chill out of the water.$"
 
 MtChimney_Text_ShirleyPostBattle:
-	tm_de 2577
+	tm_de 2664
 	.string "I'll have to take another dip in the\n"
 	.string "hot springs. Want to join me?\p"
 	.string "Just joking!$"
 
 MtChimney_Text_SawyerIntro:
-	tm_de 2559
+	tm_de 2646
 	.string "This is one fine mountain! Plenty of\n"
 	.string "hot people around for company!$"
 
 MtChimney_Text_SawyerDefeat:
-	tm_de 2558
+	tm_de 2645
 	.string "Oh, you're a real firebrand, too!$"
 
 MtChimney_Text_SawyerPostBattle:
-	tm_de 2560
+	tm_de 2647
 	.string "I think I need a dip in LAVARIDGE\n"
 	.string "HOT SPRING with the locals!$"
 
 MtChimney_Text_SawyerRegister:
-	tm_de 2562
+	tm_de 2649
 	.string "I like little fireballs like you.\n"
 	.string "Let me register you in my POKéNAV.$"
 
 MtChimney_Text_SawyerRematchIntro:
-	tm_de 2564
+	tm_de 2651
 	.string "I'm happily surrounded by hot people\n"
 	.string "around these parts. I won't lose!$"
 
 MtChimney_Text_SawyerRematchDefeat:
-	tm_de 2563
+	tm_de 2650
 	.string "Gosh, you're still the same\n"
 	.string "firebrand as before!$"
 
 MtChimney_Text_SawyerPostRematch:
-	tm_de 2561
+	tm_de 2648
 	.string "Actually, it really is hot here.\n"
 	.string "I'm overdressed for these parts.$"

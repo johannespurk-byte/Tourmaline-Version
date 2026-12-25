@@ -204,57 +204,57 @@ Route119_WeatherInstitute_2F_EventScript_WeatherScientist::
 	end
 
 Route119_WeatherInstitute_2F_Text_Grunt2Intro:
-	tm_de 4159
+	tm_de 4246
 	.string "The INSTITUTE created a type of\n"
 	.string "POKéMON that has something to do with\l"
 	.string "the weather. We're here to take them!$"
 
 Route119_WeatherInstitute_2F_Text_Grunt2Defeat:
-	tm_de 4158
+	tm_de 4245
 	.string "Our plan's being spoiled by a kid?$"
 
 Route119_WeatherInstitute_2F_Text_Grunt2PostBattle:
-	tm_de 4160
+	tm_de 4247
 	.string "If the POKéMON they made here can\n"
 	.string "control the weather freely, then we of\l"
 	.string "TEAM AQUA definitely need it!$"
 
 Route119_WeatherInstitute_2F_Text_Grunt3Intro:
-	tm_de 4162
+	tm_de 4249
 	.string "We're TEAM AQUA!\n"
 	.string "We appear wherever anything rare is\l"
 	.string "found!$"
 
 Route119_WeatherInstitute_2F_Text_Grunt3Defeat:
-	tm_de 4161
+	tm_de 4248
 	.string "You got me!$"
 
 Route119_WeatherInstitute_2F_Text_Grunt3PostBattle:
-	tm_de 4163
+	tm_de 4250
 	.string "You don't have any idea what we of\n"
 	.string "TEAM AQUA are working towards!\l"
 	.string "You stay out of our way!$"
 
 Route119_WeatherInstitute_2F_Text_Grunt5Intro:
-	tm_de 4165
+	tm_de 4252
 	.string "Don't tell me you're looking for that\n"
 	.string "weather POKéMON, too?\p"
 	.string "That's a no-no!\n"
 	.string "We were here to get it first!$"
 
 Route119_WeatherInstitute_2F_Text_Grunt5Defeat:
-	tm_de 4164
+	tm_de 4251
 	.string "Oh, will you look at my POKéMON?$"
 
 Route119_WeatherInstitute_2F_Text_Grunt5PostBattle:
-	tm_de 4166
+	tm_de 4253
 	.string "Humph, so what?\n"
 	.string "What we want…\p"
 	.string "What we really want isn't here…\n"
 	.string "Ihihihihi…$"
 
 Route119_WeatherInstitute_2F_Text_ShellyIntro:
-	tm_de 4173
+	tm_de 4260
 	.string "Ahahahaha!\p"
 	.string "You're going to meddle in TEAM AQUA's\n"
 	.string "affairs?\p"
@@ -264,19 +264,19 @@ Route119_WeatherInstitute_2F_Text_ShellyIntro:
 	.string "I'll put you down, kiddy!$"
 
 Route119_WeatherInstitute_2F_Text_ShellyDefeat:
-	tm_de 4172
+	tm_de 4259
 	.string "Ahahahaha!\n"
 	.string "You're disgustingly strong!$"
 
 Route119_WeatherInstitute_2F_Text_ShellyPostBattle:
-	tm_de 4174
+	tm_de 4261
 	.string "It's bad enough to have TEAM MAGMA\n"
 	.string "blunder about, but now there's you!\p"
 	.string "What makes you want to sniff around\n"
 	.string "in our business, anyway?$"
 
 Route119_WeatherInstitute_2F_Text_TeamMagmaJustPassedBy:
-	tm_de 4175
+	tm_de 4262
 	.string "We have a situation here!\p"
 	.string "A TEAM MAGMA mob just passed\n"
 	.string "the WEATHER INSTITUTE.\p"
@@ -284,7 +284,7 @@ Route119_WeatherInstitute_2F_Text_TeamMagmaJustPassedBy:
 	.string "MT. PYRE!$"
 
 Route119_WeatherInstitute_2F_Text_WeHaveToHurryToMtPyre:
-	tm_de 4177
+	tm_de 4264
 	.string "What?!\p"
 	.string "We can't waste any more time here!\n"
 	.string "We have to hurry to MT. PYRE, too!\p"
@@ -292,7 +292,7 @@ Route119_WeatherInstitute_2F_Text_WeHaveToHurryToMtPyre:
 	.string "TEAM MAGMA, just you wait!$"
 
 Route119_WeatherInstitute_2F_Text_ThanksPleaseTakePokemon:
-	tm_de 4176
+	tm_de 4263
 	.string "Thanks!\n"
 	.string "Thanks to you, we're safe!\p"
 	.string "It might be an odd way of thanking you,\n"
@@ -300,29 +300,29 @@ Route119_WeatherInstitute_2F_Text_ThanksPleaseTakePokemon:
 
 @ Unused
 Route119_WeatherInstitute_2F_Text_NoRoomForPokemon:
-	tm_de 4169
+	tm_de 4256
 	.string "Hm? You don't seem to have any room\n"
 	.string "for this POKéMON.$"
 
 Route119_WeatherInstitute_2F_Text_PlayerReceivedCastform:
-	tm_de 4170
+	tm_de 4257
 	.string "{PLAYER} received CASTFORM!$"
 
 Route119_WeatherInstitute_2F_Text_PokemonChangesWithWeather:
-	tm_de 4171
+	tm_de 4258
 	.string "That POKéMON changes shape according\n"
 	.string "to the weather conditions.\p"
 	.string "There're plenty of them in the\n"
 	.string "INSTITUTE--go ahead and take it.$"
 
 Route119_WeatherInstitute_2F_Text_ChangingWeatherRidiculous:
-	tm_de 4156
+	tm_de 4243
 	.string "I've been researching rain for many\n"
 	.string "years, but it's ridiculous to think that\l"
 	.string "humans can freely change the weather.$"
 
 Route119_WeatherInstitute_2F_Text_GroudonWeather:
-	tm_de 4157
+	tm_de 4244
 	.string "I track weather patterns over\n"
 	.string "the ETERNIA region.\p"
 	.string "Presently, a drought has been recorded\n"
@@ -331,7 +331,7 @@ Route119_WeatherInstitute_2F_Text_GroudonWeather:
 	.string "{STR_VAR_1}…$"
 
 Route119_WeatherInstitute_2F_Text_KyogreWeather:
-	tm_de 4167
+	tm_de 4254
 	.string "I track weather patterns over\n"
 	.string "the ETERNIA region.\p"
 	.string "Presently, heavy rainfall has been\n"
@@ -340,7 +340,7 @@ Route119_WeatherInstitute_2F_Text_KyogreWeather:
 	.string "{STR_VAR_1}…$"
 
 Route119_WeatherInstitute_2F_Text_NoAbnormalWeather:
-	tm_de 4168
+	tm_de 4255
 	.string "Abnormal weather conditions are\n"
 	.string "no longer being reported.\p"
 	.string "The occasional rainfall is a blessing,\n"

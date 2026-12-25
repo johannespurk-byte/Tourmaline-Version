@@ -447,7 +447,7 @@ TEXTS = [
     ('Computer', "“Dear colleague, the shadow has been seen again…”\\pBetter not read any further.", "“Werter Kollege, der Schatten wurde wieder gesehen…”\\pMan sollte lieber nicht weiterlesen."),
 ]
 
-# ------------------------------------------------------------------ LINNEA at the lighthouse and both rivals in MOSSGROVE
+# ------------------------------------------------------------------ both rivals in MOSSGROVE
 
 SHOW = '''
 @@_EventScript_ShowRivals::
@@ -456,46 +456,6 @@ SHOW = '''
 	goto_if_unset FLAG_SYS_POKEMON_GET, Common_EventScript_NopReturn
 %s	return
 '''
-
-
-def linnea_coast():
-    return SHOW % '\tclearflag FLAG_TEMP_HIDE_LINNEA\n' + r'''
-@@_EventScript_Linnea::
-	lock
-	faceplayer
-	goto_if_set FLAG_RECEIVED_LINNEA_BELL, @@_EventScript_LinneaAfter
-	goto_if_defeated TRAINER_ISLE_LINNEA, @@_EventScript_LinneaGift
-	setspeaker SP_NAME_LINNEA
-	msgbox @@_Text_LinneaAsks, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, @@_EventScript_LinneaLater
-	setspeaker SP_NAME_LINNEA
-	msgbox @@_Text_LinneaBegins, MSGBOX_DEFAULT
-	closemessage
-	playbgm MUS_ENCOUNTER_MAY, FALSE
-	trainerbattle_no_intro TRAINER_ISLE_LINNEA, @@_Text_LinneaDefeat
-	lock
-	faceplayer
-	setvar VAR_CORALIA_ROUTES, 2
-@@_EventScript_LinneaGift::
-''' + say('LINNEA', 'LinneaThanks') + r'''	closemessage
-	giveitem ITEM_SOOTHE_BELL
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_LINNEA_BELL
-@@_EventScript_LinneaAfter::
-''' + say('LINNEA', 'LinneaAfter') + '\trelease\n\tend\n\n@@_EventScript_LinneaLater::\n' + say('LINNEA', 'LinneaLater') + '\trelease\n\tend\n'
-
-
-COAST_TEXTS = [
-    ('LinneaAsks', "{PLAYER}! Isn't the view beautiful? At night, the light goes all the way to the horizon.\\pMy partner and I have been practising. Do you want to have a battle with us?",
-     "{PLAYER}! Ist die Aussicht nicht herrlich? Nachts reicht das Licht bis zum Horizont.\\pMein Partner und ich haben geübt. Habt ihr Lust auf einen Kampf mit uns?"),
-    ('LinneaBegins', "Hooray! Let's go, and no hard feelings!", "Juhu! Dann los, und nicht böse sein, ja?"),
-    ('LinneaDefeat', "You two really fit together!", "Ihr zwei passt richtig gut zusammen!"),
-    ('LinneaLater', "All right! We're staying here and looking at the sea. But don't sneak off to MOSSGROVE without our battle!", "Na gut! Wir bleiben hier und schauen aufs Meer. Aber schleich dich nicht ohne unseren Kampf nach MOOSHAIN!"),
-    ('LinneaThanks', "That was fun! My partner is beaming all over its face.\\pHere, this belongs to you now. If a POKéMON wears it, it feels safe with you.\\pThe INLAND PATH starts north of the village. It leads to MOSSGROVE. See you there!",
-     "Das hat Spaß gemacht! Mein Partner strahlt über das ganze Gesicht.\\pHier, das gehört jetzt dir. Trägt ein POKéMON es, fühlt es sich bei dir geborgen.\\pNördlich vom Dorf beginnt der INSELPFAD. Er führt nach MOOSHAIN. Wir sehen uns dort!"),
-    ('LinneaAfter', "I don't want to become CHAMPION. I want to get to know all the POKéMON of ETERNIA!\\pCORVIN laughs about it. But he's always the first to look into my notebook.",
-     "Ich will gar nicht CHAMP werden. Ich möchte alle POKéMON von ETERNIA kennenlernen!\\pCORVIN lacht darüber. Aber er schaut immer als Erster in mein Notizbuch."),
-]
 
 
 GATE = 6    # the rows of the way into the village, from 24 on; the player and the rivals meet in the third one
@@ -614,7 +574,7 @@ GROVE_TEXTS = [
     ('CorvinDefeat', "That… wasn't part of my plan.", "Das… war in meinem Plan nicht vorgesehen."),
     ('CorvinAfter', "Hmpf. You're getting better. That annoys me.\\pMy grandfather was the LEADER of the GYM here. One day, my name will be on the sign.\\pI'll go and have a look at it now.",
      "Hmpf. Du wirst besser. Das ärgert mich.\\pMein Großvater hat früher die ARENA hier geleitet. Eines Tages steht mein Name auf dem Schild.\\pIch gehe sie mir jetzt ansehen."),
-    ('LinneaVial', "A bet is a bet! And whoever beats us both gets our prize. We found it together, down at the lighthouse!", "Wette ist Wette! Und wer uns beide besiegt, bekommt unseren Preis. Den haben wir zusammen unten am Leuchtturm gefunden!"),
+    ('LinneaVial', "A bet is a bet! And whoever beats us both gets our prize. Remember the little bottle from the lighthouse?", "Wette ist Wette! Und wer uns beide besiegt, bekommt unseren Preis. Erinnerst du dich an das Fläschchen aus dem Leuchtturm?"),
     ('LinneaVialHow', "That's a POKéVIAL! Use it from your BAG, and your whole team is healthy again. Anywhere, and as often as you like!", "Das ist ein POKéVIAL! Benutz es aus deinem BEUTEL, und dein ganzes Team ist wieder fit. Überall und so oft du willst!"),
     ('LinneaTalk', "Now have a good look around MOSSGROVE! You should talk to EVERYBODY here. The people know a lot, and some of them even have presents!", "Schau dich jetzt in Ruhe in MOOSHAIN um! Du solltest hier mit ALLEN Leuten reden. Sie wissen eine Menge, und manche haben sogar Geschenke!"),
     ('CorvinTalk', "Go into the houses, too. Especially into the one in the far SOUTH EAST.\\pSomebody called SILVAN lives there. He knows about POKéMON that are stronger than all the others.", "Geh auch in die Häuser. Vor allem in das ganz unten rechts.\\pDort wohnt ein gewisser SILVAN. Er weiß etwas über POKéMON, die stärker sind als alle anderen."),

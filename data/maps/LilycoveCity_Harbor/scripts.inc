@@ -535,60 +535,60 @@ LilycoveCity_Harbor_Movement_SailorBoardWithBrineyEast:
 	step_end
 
 LilycoveCity_Harbor_Text_FerryUnavailable:
-	tm_de 1126
+	tm_de 1213
 	.string "I beg your pardon?\n"
 	.string "You're looking for a ship?\p"
 	.string "I'm sorry, the ferry service isn't\n"
 	.string "available at present…$"
 
 LilycoveCity_Harbor_Text_MayISeeYourTicket:
-	tm_de 1128
+	tm_de 1215
 	.string "Hello, are you here for the ferry?\n"
 	.string "May I see your TICKET?$"
 
 LilycoveCity_Harbor_Text_NoTicket:
-	tm_de 1129
+	tm_de 1216
 	.string "{PLAYER} doesn't have the TICKET…\p"
 	.string "I'm terribly sorry.\p"
 	.string "You must have a TICKET to board\n"
 	.string "the ferry.$"
 
 LilycoveCity_Harbor_Text_FlashTicketWhereTo:
-	tm_de 1127
+	tm_de 1214
 	.string "{PLAYER} flashed the TICKET.\p"
 	.string "Perfect! That's all you need!\p"
 	.string "And where would you like to go?$"
 
 LilycoveCity_Harbor_Text_SailAnotherTime:
-	tm_de 1131
+	tm_de 1218
 	.string "Please sail with us another time!$"
 
 LilycoveCity_Harbor_Text_SlateportItIs:
-	tm_de 1134
+	tm_de 1221
 	.string "SLATEPORT CITY it is, then!$"
 
 LilycoveCity_Harbor_Text_BattleFrontierItIs:
-	tm_de 1125
+	tm_de 1212
 	.string "BATTLE FRONTIER it is, then!$"
 
 LilycoveCity_Harbor_Text_PleaseBoard:
-	tm_de 1130
+	tm_de 1217
 	.string "Please board the ferry and wait for\n"
 	.string "departure.$"
 
 LilycoveCity_Harbor_Text_WhereWouldYouLikeToGo:
-	tm_de 1135
+	tm_de 1222
 	.string "Then, where would you like to go?$"
 
 LilycoveCity_Harbor_Text_SailorFerryUnavailable:
-	tm_de 1133
+	tm_de 1220
 	.string "Until they finish making the ferry,\n"
 	.string "we sailors have nothing to do…\p"
 	.string "I wish they'd get a move on, the folks\n"
 	.string "at the SHIPYARD in SLATEPORT.$"
 
 LilycoveCity_Harbor_Text_SailorFerryAvailable:
-	tm_de 1132
+	tm_de 1219
 	.string "The ferry S.S. TIDAL is finally in\n"
 	.string "operation.\p"
 	.string "The folks at the SHIPYARD in SLATEPORT\n"

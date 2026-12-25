@@ -736,6 +736,8 @@ gSongTable::
 	song mus_tm_grove_mart, MUSIC_PLAYER_BGM, 0
 	song mus_tm_lab, MUSIC_PLAYER_BGM, 0
 	song mus_tm_blossom_woods, MUSIC_PLAYER_BGM, 0
+	song mus_tm_lighthouse, MUSIC_PLAYER_BGM, 0
+	song mus_tm_lighthouse_day, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

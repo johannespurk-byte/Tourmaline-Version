@@ -5,6 +5,8 @@
   mus_tm_coralia.mid        the island, 76 BPM in F major; a wave breaks every second bar
   mus_tm_coralia_home.mid   the same tune as a lullaby for the house, without waves
   mus_tm_nightmare.mid      a dark drone with a heartbeat
+  mus_tm_lighthouse.mid     the lighthouse under the shadow: glockenspiel, choir, fog horn and clockwork in D minor, 88 BPM
+  mus_tm_lighthouse_day.mid the same tune in F major, once its light is golden again
   mus_tm_coralia_beach.mid  the beaches: marimba and plucked strings in G major, 112 BPM, with waves
   mus_tm_coralia_forest.mid the way inland: flute, harp and soft strings in D dorian, 84 BPM
   mus_tm_mossgrove.mid      MOSSGROVE: a village waltz for oboe, flute and plucked strings in D major, 126 BPM
@@ -24,7 +26,7 @@ from make_music import Track, CHORDS, TPQ, midi_note, tone, chord_tones, tempo_e
 
 RATE = 10512
 SONGS = ['mus_tm_coralia', 'mus_tm_coralia_home', 'mus_tm_nightmare', 'mus_tm_coralia_beach', 'mus_tm_coralia_forest',
-         'mus_tm_mossgrove', 'mus_tm_grove_center', 'mus_tm_grove_mart', 'mus_tm_lab', 'mus_tm_blossom_woods']
+         'mus_tm_mossgrove', 'mus_tm_grove_center', 'mus_tm_grove_mart', 'mus_tm_lab', 'mus_tm_blossom_woods', 'mus_tm_lighthouse', 'mus_tm_lighthouse_day']
 CHORDS.update({'Ddim': ['D', 'F', 'Ab'], 'Ebm': ['Eb', 'Gb', 'Bb'], 'Bm': ['B', 'D', 'F#'], 'Em': ['E', 'G', 'B'], 'G': ['G', 'B', 'D']})
 
 
@@ -459,6 +461,80 @@ def blossom():
     finish('mus_tm_blossom_woods', [bel, flu, cho, hrp, bas, pz, drm], 96, bt(5), bt(len(chords) + 1))
 
 
+# the lighthouse: one tune, by night and by day
+LIGHT = ['D5:3 E5:1 F5:4', 'E5:2 D5:2 A4:4', 'Bb4:3 D5:1 F5:2 A5:2', 'G5:4 E5:4', 'F5:3 G5:1 A5:4', 'G5:2 F5:2 D5:4', 'E5:2 D5:2 C#5:2 E5:2', 'D5:6 r:2',
+         'A5:3 G5:1 F5:2 A5:2', 'Bb5:4 G5:4', 'F5:3 E5:1 D5:2 F5:2', 'E5:6 r:2', 'G5:3 A5:1 Bb5:2 G5:2', 'A5:2 F5:2 D5:4', 'Bb4:2 D5:2 E5:2 C#5:2', 'D5:6 r:2']
+LIGHT_HARM = ['Dm', 'Am', 'Bb', 'C', 'Dm', 'Gm', 'A7', 'Dm', 'F', 'Gm', 'Bb', 'A7', 'Gm', 'Dm', 'A7', 'Dm']
+DAY = ['F5:3 G5:1 A5:4', 'G5:2 F5:2 C5:4', 'D5:3 F5:1 A5:2 D6:2', 'C6:4 G5:4', 'A5:3 Bb5:1 C6:4', 'Bb5:2 A5:2 F5:4', 'G5:2 F5:2 E5:2 G5:2', 'F5:6 r:2',
+       'C6:3 Bb5:1 A5:2 C6:2', 'D6:4 Bb5:4', 'A5:3 G5:1 F5:2 A5:2', 'G5:6 r:2', 'Bb5:3 C6:1 D6:2 Bb5:2', 'C6:2 A5:2 F5:4', 'D5:2 F5:2 G5:2 E5:2', 'F5:6 r:2']
+DAY_HARM = ['F', 'C', 'Dm', 'C', 'F', 'Bb', 'C7', 'F', 'F', 'Bb', 'Dm', 'C', 'Gm', 'F', 'C7', 'F']
+
+
+def lighthouse_night():
+    """the clockwork ticks, a horn far out at sea, waves against the rock"""
+    check(LIGHT, LIGHT_HARM, 8)
+    chords = ['Dm', 'Dm', 'Bb', 'A7'] + LIGHT_HARM * 2
+    bel = Track(0, 'glock', 62, 84, 'glockenspiel')
+    cho = Track(1, 'choir', 58, 60, 'choir')
+    horn = Track(2, 'horn', 62, 34, 'fog horn')
+    tick = Track(3, 'pizz', 58, 92, 'clockwork')
+    bas = Track(4, 'fretless', 82, 64, 'bass')
+    vio = Track(5, 'strings', 60, 74, 'strings')
+    sea = Track(6, 122, 78, 64, 'waves')
+    sea.cc(0, 33, 20)
+    for i, m in enumerate(LIGHT):
+        bel.line(bt(5 + i), m, E, 74, transpose=12, gate=.98)
+        vio.line(bt(21 + i), m, E, 70, gate=.97)
+        if i >= 8:
+            bel.line(bt(21 + i), m, E, 52, transpose=12, gate=.95)
+    for b, c in enumerate(chords, 1):
+        t = bt(b)
+        r = tone(CHORDS[c][0], midi_note('C3'))
+        ct = chord_tones(c, midi_note('D4'), 3)
+        bas.note(t, r, 3 * TPQ - 4, 82); bas.note(t + 3 * TPQ, r + 7 if r + 7 <= midi_note('A3') else r - 5, TPQ - 4, 54)
+        for n in ct[:2]:
+            cho.note(t, n, BAR - 3, 44 if b <= 4 else 56)
+        for k in range(8):                                # tick, tock
+            tick.note(t + k * E, (ct[0], ct[2], ct[1], ct[2])[k % 4] + 12, S, (64, 36, 50, 36)[k % 4])
+        if b % 4 == 1:
+            horn.note(t, midi_note('D3'), 2 * TPQ + E, 74)
+            horn.note(t + 3 * TPQ, midi_note('A2') if c != 'Bb' else midi_note('Bb2'), TPQ - 3, 56)
+        if b % 2 == 1:
+            sea.note(t, 60, 2 * BAR - 2, 88)
+    finish('mus_tm_lighthouse', [bel, cho, horn, tick, bas, vio, sea], 88, bt(5), bt(len(chords) + 1))
+
+
+def lighthouse_day():
+    check(DAY, DAY_HARM, 8)
+    chords = ['F', 'C7'] + DAY_HARM * 2
+    flu = Track(0, 'flute', 80, 58, 'flute')
+    bel = Track(1, 'glock', 56, 86, 'glockenspiel')
+    hrp = Track(2, 'harp', 76, 42, 'harp')
+    stg = Track(3, 'strings', 52, 76, 'strings')
+    bas = Track(4, 'fretless', 82, 64, 'bass')
+    horn = Track(5, 'horn', 52, 40, 'horn')
+    sea = Track(6, 122, 74, 64, 'waves')
+    sea.cc(0, 33, 20)
+    for i, m in enumerate(DAY):
+        flu.line(bt(3 + i), m, E, 80, gate=.95)
+        flu.line(bt(19 + i), m, E, 82, gate=.95)
+        bel.line(bt(19 + i), m, E, 56, transpose=12, gate=.95)
+        if i >= 8:
+            horn.line(bt(19 + i), m, E, 58, transpose=-12, gate=.95)
+    for b, c in enumerate(chords, 1):
+        t = bt(b)
+        r = tone(CHORDS[c][0], midi_note('C3'))
+        ct = chord_tones(c, midi_note('E4'), 3)
+        for k, n in enumerate((ct[0], ct[1], ct[2], ct[0] + 12, ct[2], ct[1], ct[2], ct[1])):
+            hrp.note(t + k * E, n, 2 * E, 60 if k % 4 == 0 else 46)
+        bas.note(t, r, 3 * E, 82); bas.note(t + 3 * E, r, E, 54); bas.note(t + 2 * TPQ, r + 7 if r + 7 <= midi_note('A3') else r - 5, 2 * TPQ - 4, 68)
+        for n in ct[:2]:
+            stg.note(t, n, BAR - 3, 46 if b < 19 else 56)
+        if b % 2 == 1:
+            sea.note(t, 60, 2 * BAR - 2, 80)
+    finish('mus_tm_lighthouse_day', [flu, bel, hrp, stg, bas, horn, sea], 96, bt(3), bt(len(chords) + 1))
+
+
 def register():
     p = 'sound/direct_sound_data.inc'
     t = open(p).read()
@@ -505,6 +581,8 @@ center()
 mart()
 laboratory()
 blossom()
+lighthouse_night()
+lighthouse_day()
 write_voicegroup()
 register()
 print('island music written')

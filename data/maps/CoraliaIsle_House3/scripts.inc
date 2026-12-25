@@ -23,17 +23,17 @@ CoraliaIsle_House3_EventScript_Other::
 	end
 
 CoraliaIsle_House3_Text_Gift:
-	tm_de 417
+	tm_de 416
 	.string "A bad dream? Then take this little\n"
 	.string "bell with you. Its sound calms\l"
 	.string "people and POKéMON alike.$"
 
 CoraliaIsle_House3_Text_After:
-	tm_de 416
+	tm_de 415
 	.string "Whoever is kind to POKéMON has\n"
 	.string "nothing to fear in the dark.$"
 
 CoraliaIsle_House3_Text_Other:
-	tm_de 418
+	tm_de 417
 	.string "Your DAD taught me how to throw a\n"
 	.string "ball! I always hit the lamp.$"

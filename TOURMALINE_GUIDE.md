@@ -11,6 +11,8 @@ Dieser Guide erklärt die eigenen Funktionen von Pokémon Tourmaline:
 - Team Licht und Team Eternity
 - die Kampfhintergründe
 - die überarbeiteten Attacken
+- die Trainer-Teams
+- der Leuchtturm
 
 Die meisten Teile haben einen Abschnitt für Spieler und einen für Entwickler, die selbst etwas anlegen wollen. Nach jeder Änderung am Code wird das Spiel mit `make` neu gebaut.
 
@@ -391,7 +393,7 @@ Jedes Team hat außerdem:
 - Overworld-Figuren (Rüpel männlich und weiblich, Boss) mit eigener Palette: `OBJ_EVENT_GFX_LICHT_GRUNT_M`, `_F`, `OBJ_EVENT_GFX_LICHT_LEADER` und die Gegenstücke mit `ETERNITY`,
 - eigene Rüpel- und Boss-Musik (siehe Abschnitt 8).
 
-Die Trainer sind fertig angelegt, stehen aber **noch auf keiner Karte**. Für einen Kampf setzt man im Skript einer Karte z. B. `trainerbattle_single TRAINER_LICHT_GRUNT_1, Text_Intro, Text_Niederlage` ein.
+Den ersten Auftritt hat Team Eternity im Leuchtturm (Abschnitt 13); davor steht danach auch jemand von Team Licht. Die übrigen Trainer der beiden Teams sind fertig angelegt, stehen aber **noch auf keiner Karte**. Für einen Kampf setzt man im Skript einer Karte z. B. `trainerbattle_single TRAINER_LICHT_GRUNT_1, Text_Intro, Text_Niederlage` ein.
 
 Die Grafiken erzeugt `dev_scripts/tourmaline/make_teams_gfx.py`. Die Trainerbilder und Figuren sind umgefärbte Team-Aqua- und Team-Magma-Figuren. Die Overworld-Figur des Licht-Bosses basiert auf Troy.
 
@@ -529,3 +531,28 @@ Starke Werte-Attacken wie Schwerttanz, Agilität, Ränkeschmied, Drachentanz, Ge
 ### Für Entwickler
 
 Alle Änderungen macht `dev_scripts/tourmaline/patch_move_rework.py` in `src/data/moves_info.h`. Mit `attack(...)` wird eine Status-Attacke zu einer schwachen Attacke mit sicherem Effekt, mit `status(...)` bekommt eine Status-Attacke andere Werte, und mit `secondary(...)` ändert sich der Nebeneffekt einer Angriffsattacke.
+
+## 12. Die Trainer-Teams
+
+Alle Trainer haben neue Teams, die zu ihrer Klasse passen. Jedes Pokémon hat vier Attacken, wenn es so viele lernen kann.
+
+| Modus | Normale Trainer | Bosse (Leiter, Rivalen, Top Vier, Team-Vorstände …) |
+|---|---|---|
+| Normal | ein Team für alle Modi | eigenes Team |
+| Hard | wie Normal | 31 DVs, vier starke Attacken, passende Fähigkeit |
+| Extreme | wie Normal | Turnier-Sets mit bestem Item, 31 DVs und vollen EVs |
+
+**Für Entwickler:** Die Teams stehen in `src/data/trainers.party` und `src/data/trainers_tourmaline.party`. Erzeugt werden sie von `dev_scripts/tourmaline/trainers/make_trainers.py --force`. Das Skript **überschreibt** beide Dateien, auch Änderungen von Hand. Welche Pokémon zu wem passen, steht in `pools.py`. `check_trainers.py` prüft, ob alles erlaubt ist.
+
+## 13. Der Leuchtturm
+
+Der Leuchtturm im Osten der Insel Coralia ist ein Pflicht-Ereignis: Erst nach dem Kampf gegen LINNEA oben an der Lampe öffnet sich der Inselpfad nach Mooshain. (Achtung, ab hier wird alles verraten.)
+
+1. **Vor der Tür:** LINNEA wartet. Das Licht brennt am hellen Tag, und zwar violett.
+2. **Halle:** Der Wärter OLE schläft und wacht nicht auf. LINNEA bleibt bei ihm und heilt dein Team.
+3. **Keller:** Erst die PUMPE, dann der KESSEL, dann der GENERATOR. Bei falscher Reihenfolge geht alles wieder aus. Mit Strom öffnet sich das Gitter in der Halle.
+4. **Wohnung:** OLES Bett heilt. Das Logbuch gibt einen Tipp, und im Hut am Haken steckt ein NEBULAK (Lv. 8).
+5. **Spiegelraum:** Ein Sonnenstrahl muss über die Spiegel auf die Dunkelheit an der rechten Treppe treffen.
+6. **Lampe:** NYX, danach das goldene Licht, OLES Geschenk und der Kampf gegen LINNEA.
+
+**Für Entwickler:** Geschichte und Texte stehen in `dev_scripts/tourmaline/island/lighthouse.py`, die Räume malt `lighthouse_rooms.py`, die Spiegel rechnet `src/tourmaline/lighthouse.c`. Den Stand merkt sich `VAR_CORALIA_LIGHT`. Die Musik (`MUS_TM_LIGHTHOUSE` und ab dem goldenen Licht `MUS_TM_LIGHTHOUSE_DAY`) kommt aus `make_island_music.py`.

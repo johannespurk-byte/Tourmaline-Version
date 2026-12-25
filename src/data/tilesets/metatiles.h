@@ -144,6 +144,24 @@ const u16 gMetatileAttributes_TmGroveMart[] = INCBIN_U16("data/tilesets/secondar
 const u16 gMetatiles_TmGroveGym[] = INCBIN_U16("data/tilesets/secondary/tm_grove_gym/metatiles.bin");
 const u16 gMetatileAttributes_TmGroveGym[] = INCBIN_U16("data/tilesets/secondary/tm_grove_gym/metatile_attributes.bin");
 
+const u16 gMetatiles_TmLightCellar[] = INCBIN_U16("data/tilesets/secondary/tm_light_cellar/metatiles.bin");
+const u16 gMetatileAttributes_TmLightCellar[] = INCBIN_U16("data/tilesets/secondary/tm_light_cellar/metatile_attributes.bin");
+
+const u16 gMetatiles_TmLightHall[] = INCBIN_U16("data/tilesets/secondary/tm_light_hall/metatiles.bin");
+const u16 gMetatileAttributes_TmLightHall[] = INCBIN_U16("data/tilesets/secondary/tm_light_hall/metatile_attributes.bin");
+
+const u16 gMetatiles_TmLightHome[] = INCBIN_U16("data/tilesets/secondary/tm_light_home/metatiles.bin");
+const u16 gMetatileAttributes_TmLightHome[] = INCBIN_U16("data/tilesets/secondary/tm_light_home/metatile_attributes.bin");
+
+const u16 gMetatiles_TmLightLenses[] = INCBIN_U16("data/tilesets/secondary/tm_light_lenses/metatiles.bin");
+const u16 gMetatileAttributes_TmLightLenses[] = INCBIN_U16("data/tilesets/secondary/tm_light_lenses/metatile_attributes.bin");
+
+const u16 gMetatiles_TmLightLamp[] = INCBIN_U16("data/tilesets/secondary/tm_light_lamp/metatiles.bin");
+const u16 gMetatileAttributes_TmLightLamp[] = INCBIN_U16("data/tilesets/secondary/tm_light_lamp/metatile_attributes.bin");
+
+const u16 gMetatiles_TmLightLampDay[] = INCBIN_U16("data/tilesets/secondary/tm_light_lamp_day/metatiles.bin");
+const u16 gMetatileAttributes_TmLightLampDay[] = INCBIN_U16("data/tilesets/secondary/tm_light_lamp_day/metatile_attributes.bin");
+
 const u16 gMetatiles_BrendansMaysHouse[] = INCBIN_U16("data/tilesets/secondary/brendans_mays_house/metatiles.bin");
 const u16 gMetatileAttributes_BrendansMaysHouse[] = INCBIN_U16("data/tilesets/secondary/brendans_mays_house/metatile_attributes.bin");
 

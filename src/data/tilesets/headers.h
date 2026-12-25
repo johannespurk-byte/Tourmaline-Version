@@ -602,6 +602,72 @@ const struct Tileset gTileset_TmGroveGym =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_TmLightCellar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmLightCellar,
+    .palettes = gTilesetPalettes_TmLightCellar,
+    .metatiles = gMetatiles_TmLightCellar,
+    .metatileAttributes = gMetatileAttributes_TmLightCellar,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmLightHall =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmLightHall,
+    .palettes = gTilesetPalettes_TmLightHall,
+    .metatiles = gMetatiles_TmLightHall,
+    .metatileAttributes = gMetatileAttributes_TmLightHall,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmLightHome =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmLightHome,
+    .palettes = gTilesetPalettes_TmLightHome,
+    .metatiles = gMetatiles_TmLightHome,
+    .metatileAttributes = gMetatileAttributes_TmLightHome,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmLightLenses =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmLightLenses,
+    .palettes = gTilesetPalettes_TmLightLenses,
+    .metatiles = gMetatiles_TmLightLenses,
+    .metatileAttributes = gMetatileAttributes_TmLightLenses,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmLightLamp =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmLightLamp,
+    .palettes = gTilesetPalettes_TmLightLamp,
+    .metatiles = gMetatiles_TmLightLamp,
+    .metatileAttributes = gMetatileAttributes_TmLightLamp,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmLightLampDay =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmLightLampDay,
+    .palettes = gTilesetPalettes_TmLightLampDay,
+    .metatiles = gMetatiles_TmLightLampDay,
+    .metatileAttributes = gMetatileAttributes_TmLightLampDay,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_BrendansMaysHouse =
 {
     .isCompressed = TRUE,

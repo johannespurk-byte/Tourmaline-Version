@@ -422,7 +422,7 @@ Mugshot: Pink
 
 Mareep
 Ability: Overcharge
-Level: 8
+Level: 9
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 Mild Nature
 - Thunder Shock
@@ -432,7 +432,7 @@ Mild Nature
 
 Gillkin
 Ability: Regenerator
-Level: 9
+Level: 10
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 Mild Nature
 - Water Gun
@@ -453,27 +453,27 @@ Difficulty: Hard
 
 Mareep @ Magnet
 Ability: Overcharge
-Level: 9
+Level: 10
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Modest Nature
 - Thunder Shock
 - Growl
 - Thunder Wave
-- Sand Attack
+- Swift
 
 Buneary @ Silk Scarf
 Ability: Limber
-Level: 9
+Level: 10
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Jolly Nature
 - Pound
-- Power Up Punch
+- Low Kick
+- Thunder Wave
 - Payback
-- Quick Attack
 
 Gillkin @ Oran Berry
 Ability: Regenerator
-Level: 10
+Level: 11
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Mild Nature
 - Water Gun
@@ -494,7 +494,7 @@ Difficulty: Extreme
 
 Mareep @ Focus Sash
 Ability: Static
-Level: 10
+Level: 11
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
@@ -505,7 +505,7 @@ Modest Nature
 
 Buneary @ Silk Scarf
 Ability: Limber
-Level: 10
+Level: 11
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -516,7 +516,7 @@ Jolly Nature
 
 Eevee @ Eviolite
 Ability: Adaptability
-Level: 10
+Level: 11
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 236 Atk / 36 Def / 236 SpD
 Adamant Nature
@@ -527,12 +527,12 @@ Adamant Nature
 
 Gillkin @ Life Orb
 Ability: Regenerator
-Level: 11
+Level: 12
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
-- Water Gun
-- Venoshock
+- Scald
+- Sludge
 - Recover
 - Icy Wind
 
@@ -548,7 +548,7 @@ Mugshot: Pink
 
 Marill
 Ability: Huge Power
-Level: 8
+Level: 9
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 Brave Nature
 - Tackle
@@ -558,7 +558,7 @@ Brave Nature
 
 Fernawn
 Ability: Magic Bounce
-Level: 9
+Level: 10
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 Mild Nature
 - Absorb
@@ -579,27 +579,27 @@ Difficulty: Hard
 
 Marill @ Mystic Water
 Ability: Huge Power
-Level: 9
+Level: 10
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Adamant Nature
 - Aqua Jet
-- Power Up Punch
-- Tackle
-- Tail Whip
+- Knock Off
+- Sing
+- Bulldoze
 
 Skitty @ Silk Scarf
 Ability: Wonder Skin
-Level: 9
+Level: 10
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-Adamant Nature
+Lonely Nature
 - Tackle
 - Payback
-- Sing
-- Tail Whip
+- Thunder Wave
+- Grass Knot
 
 Fernawn @ Oran Berry
 Ability: Magic Bounce
-Level: 10
+Level: 11
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Modest Nature
 - Absorb
@@ -620,7 +620,7 @@ Difficulty: Extreme
 
 Marill @ Mystic Water
 Ability: Huge Power
-Level: 10
+Level: 11
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
@@ -631,7 +631,7 @@ Adamant Nature
 
 Skitty @ Silk Scarf
 Ability: Wonder Skin
-Level: 10
+Level: 11
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Atk / 4 SpD
 Lonely Nature
@@ -642,7 +642,7 @@ Lonely Nature
 
 Mareep @ Focus Sash
 Ability: Static
-Level: 10
+Level: 11
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
@@ -653,14 +653,14 @@ Modest Nature
 
 Fernawn @ Life Orb
 Ability: Magic Bounce
-Level: 11
+Level: 12
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
-- Magical Leaf
-- Confusion
+- Giga Drain
+- Shadow Ball
 - Thunder Wave
-- Leer
+- Psybeam
 
 === TRAINER_ISLE_LINNEA_WATER ===
 Name: LINNEA
@@ -674,7 +674,7 @@ Mugshot: Pink
 
 Eevee
 Ability: Adaptability
-Level: 8
+Level: 9
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 Lonely Nature
 - Tackle
@@ -684,7 +684,7 @@ Lonely Nature
 
 Kindlup
 Ability: Intimidate
-Level: 9
+Level: 10
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 Lonely Nature
 - Ember
@@ -705,27 +705,27 @@ Difficulty: Hard
 
 Eevee @ Silk Scarf
 Ability: Adaptability
-Level: 9
+Level: 10
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-Lonely Nature
+Adamant Nature
 - Tackle
 - Sand Attack
-- Baby Doll Eyes
-- Growl
+- Yawn
+- Trailblaze
 
 Mareep @ Magnet
 Ability: Static
-Level: 9
+Level: 10
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-Mild Nature
-- Thunder Shock
-- Growl
+Modest Nature
+- Electro Ball
+- Swift
 - Thunder Wave
-- Sand Attack
+- Growl
 
 Kindlup @ Oran Berry
 Ability: Intimidate
-Level: 10
+Level: 11
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Lonely Nature
 - Ember
@@ -746,7 +746,7 @@ Difficulty: Extreme
 
 Eevee @ Silk Scarf
 Ability: Adaptability
-Level: 10
+Level: 11
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 236 Atk / 36 Def / 236 SpD
 Adamant Nature
@@ -757,7 +757,7 @@ Adamant Nature
 
 Mareep @ Focus Sash
 Ability: Static
-Level: 10
+Level: 11
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
@@ -768,7 +768,7 @@ Modest Nature
 
 Buneary @ Eviolite
 Ability: Limber
-Level: 10
+Level: 11
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -779,14 +779,14 @@ Jolly Nature
 
 Kindlup @ Life Orb
 Ability: Intimidate
-Level: 11
+Level: 12
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
-- Fire Fang
-- Ice Shard
+- Fire Lash
+- Crunch
 - Bulk Up
-- Aerial Ace
+- Ice Shard
 
 === TRAINER_ISLE_LINNEA_2 ===
 Name: LINNEA
@@ -1985,6 +1985,257 @@ Naive Nature
 - Confuse Ray
 - Harden
 - Tackle
+
+/* ----------------------------------------------------------------------------------------------------
+   DER LEUCHTTURM: TEAM ETERNITY im Keller, in der Wohnung und bei den Spiegeln, NYX oben an der Lampe
+   ---------------------------------------------------------------------------------------------------- */
+
+=== TRAINER_ISLE_NIGHT_1 ===
+Name: GRUNT
+Class: Team Eternity
+Pic: Eternity Grunt M
+Gender: Male
+Music: Magma
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Purrloin
+Ability: Prankster
+Level: 7
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+Lonely Nature
+- Scratch
+- Sand Attack
+- Growl
+- Fake Out
+
+Zubat
+Ability: Venom Jaws
+Level: 8
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+Naive Nature
+- Poison Sting
+- Astonish
+- Supersonic
+- Absorb
+
+=== TRAINER_ISLE_NIGHT_2 ===
+Name: GRUNT
+Class: Team Eternity
+Pic: Eternity Grunt F
+Gender: Female
+Music: Magma
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Drowzee
+Ability: Insomnia
+Level: 7
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+Brave Nature
+- Stored Power
+- Pound
+- Hypnosis
+- Seismic Toss
+
+Impidimp
+Ability: Prankster
+Level: 8
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+Lonely Nature
+- Bite
+- Fake Out
+- Flatter
+- Baby Doll Eyes
+
+=== TRAINER_ISLE_NIGHT_3 ===
+Name: GRUNT
+Class: Team Eternity
+Pic: Eternity Grunt M
+Gender: Male
+Music: Magma
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Sneasel
+Ability: Inner Focus
+Level: 7
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+Jolly Nature
+- Scratch
+- Reversal
+- Feint
+- Fake Out
+
+Duskull
+Ability: Levitate
+Level: 8
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+Brave Nature
+- Shadow Sneak
+- Astonish
+- Leer
+- Disable
+
+=== TRAINER_ISLE_NYX ===
+Name: NYX
+Class: Eternity Admin
+Pic: Eternity Admin
+Gender: Female
+Music: Magma
+Items: Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Violet
+
+Nickit
+Ability: Stakeout
+Level: 9
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Adamant Nature
+- Quick Attack
+- Tail Whip
+- Hone Claws
+- Shiv
+
+Gastly
+Ability: Levitate
+Level: 9
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Naive Nature
+- Night Shade
+- Hypnosis
+- Confuse Ray
+- Lick
+
+Zubat
+Ability: Venom Jaws
+Level: 10
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Adamant Nature
+- Acrobatics
+- Poison Sting
+- Astonish
+- Quick Attack
+
+=== TRAINER_ISLE_NYX ===
+Name: NYX
+Class: Eternity Admin
+Pic: Eternity Admin
+Gender: Female
+Music: Magma
+Items: Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Violet
+Difficulty: Hard
+
+Nickit @ Black Glasses
+Ability: Stakeout
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Mild Nature
+- Snarl
+- Mud Shot
+- Swift
+- Knock Off
+
+Gastly @ Spell Tag
+Ability: Levitate
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Hex
+- Venoshock
+- Will O Wisp
+- Mega Drain
+
+Sableye @ Lum Berry
+Ability: Prankster
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Knock Off
+- Shadow Sneak
+- Will O Wisp
+- Low Kick
+
+Zubat @ Sitrus Berry
+Ability: Venom Jaws
+Level: 11
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Acrobatics
+- Poison Fang
+- Hypnosis
+- Feint Attack
+
+=== TRAINER_ISLE_NYX ===
+Name: NYX
+Class: Eternity Admin
+Pic: Eternity Admin
+Gender: Female
+Music: Magma
+Items: Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Violet
+Difficulty: Extreme
+
+Nickit @ Eviolite
+Ability: Stakeout
+Level: 11
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Snarl
+- Mud Shot
+- Nasty Plot
+- Swift
+
+Gastly @ Focus Sash
+Ability: Levitate
+Level: 11
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Hex
+- Venoshock
+- Nasty Plot
+- Mega Drain
+
+Sableye @ Leftovers
+Ability: Prankster
+Level: 11
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Recover
+- Will O Wisp
+- Knock Off
+- Encore
+
+Misdreavus @ Life Orb
+Ability: Levitate
+Level: 11
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Hex
+- Grass Knot
+- Nasty Plot
+- Draining Kiss
+
+Zubat @ Expert Belt
+Ability: Inner Focus
+Level: 12
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- U Turn
+- Zen Headbutt
+- Poison Fang
+- Acrobatics
 
 /* ----------------------------------------------------------------------------------------------------
    DIE ERSTE TOTEM-PRUEFUNG: SILVAN in MOOSHAIN und die Trainer im BLUETENWALD

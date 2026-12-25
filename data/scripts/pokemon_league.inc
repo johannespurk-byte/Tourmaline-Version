@@ -64,6 +64,6 @@ PokemonLeague_EventScript_DoLightingEffect::
 	return
 
 Text_VoiceRangOutDontRunAway::
-	tm_de 5640
+	tm_de 5727
 	.string "Someone's voice rang out,\n"
 	.string "“Don't run away!”$"

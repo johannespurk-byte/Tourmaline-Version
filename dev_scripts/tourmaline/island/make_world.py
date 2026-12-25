@@ -52,6 +52,7 @@ SIGNS = dict(village=(47, 62), west=(24, 62), pier=(42, 95), trail=(42, 55), coa
 GROVE_DOORS = dict(center=(110, 34), mart=(120, 34), house1=(107, 19), house2=(129, 27), house3=(104, 40), house4=(127, 40), herbs=(129, 19))
 ARENA = (113, 15)
 ARENA_DOOR = ((116, 20), (117, 20))
+LIGHT_DOOR = (107, 71)
 FIRE = (52, 92)                                          # the flame; the logs lie around it
 PIER = (43, 95, 4, 9)
 PALOSSAND = (13, 66)
@@ -356,6 +357,7 @@ class World:
     def coast(self):
         self.path((74, 60), (82, 66)); self.path((82, 66), (82, 74)); self.path((82, 74), (94, 78)); self.path((94, 78), (104, 73)); self.path((82, 74), (76, 82)); self.path((76, 82), (74, 90))
         self.put(art.lighthouse(), 106, 65, over=2)
+        self.solid[LIGHT_DOOR[1]][LIGHT_DOOR[0]] = False
         self.put(art.bench(), 101, 71); self.put(art.fence(3), 102, 68)
         self.put(beach.tidepool(), 88, 91); self.put(beach.driftwood(), 80, 91); self.put(beach.boat(), 96, 88)
         self.put(art.umbrella(GOLD), 76, 93, over=1); self.put(beach.surfboard(MINT), 79, 93, over=1)
@@ -562,7 +564,7 @@ class World:
                     low = P.picture(m)
             if planks or self.solid[y][x]:
                 beh = 0
-            if (x, y) in ARENA_DOOR:
+            if (x, y) in ARENA_DOOR + (LIGHT_DOOR,):
                 beh = MB_NORTH_DOOR
             n = b.cell(low, mid if high is None else None, high, beh, base=base if low else P.meta[m][:4], merge=mid if high is not None else None)
         return n | (1 if self.solid[y][x] else 0) << 10 | z << 12

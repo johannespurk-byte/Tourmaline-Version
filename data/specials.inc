@@ -654,4 +654,6 @@ gSpecials::
 	def_special Tourmaline_TrialPetals
 	def_special Tourmaline_EndTrial
 	def_special Tourmaline_ResetTrial
+	def_special Tourmaline_TurnMirror
+	def_special Tourmaline_DrawBeam
 	def_special Tourmaline_GiveTotemEgg

@@ -12,33 +12,33 @@ SSTidalLowerDeck_EventScript_Leonard::
 	end
 
 SSTidalLowerDeck_Text_PhillipIntro:
-	tm_de 4892
+	tm_de 4979
 	.string "Arrrgh! I'm fed up and dog-tired of\n"
 	.string "cleaning this huge place!\p"
 	.string "Let's have a quick battle!$"
 
 SSTidalLowerDeck_Text_PhillipDefeat:
-	tm_de 4891
+	tm_de 4978
 	.string "Little bro, I lost!$"
 
 SSTidalLowerDeck_Text_PhillipPostBattle:
-	tm_de 4893
+	tm_de 4980
 	.string "We're the CLEANUP BROTHERS!\p"
 	.string "The old one dumps the detergent,\n"
 	.string "and the young one does the scrubbing!$"
 
 SSTidalLowerDeck_Text_LeonardIntro:
-	tm_de 4889
+	tm_de 4976
 	.string "This is the bottom of the ship's hull.\n"
 	.string "There's plenty of room.\l"
 	.string "It'll be alright for a POKéMON battle.$"
 
 SSTidalLowerDeck_Text_LeonardDefeat:
-	tm_de 4888
+	tm_de 4975
 	.string "Big bro, I lost!$"
 
 SSTidalLowerDeck_Text_LeonardPostBattle:
-	tm_de 4890
+	tm_de 4977
 	.string "We're the CLEANUP BROTHERS!\p"
 	.string "The old one dumps the detergent,\n"
 	.string "and the young one does the scrubbing!$"

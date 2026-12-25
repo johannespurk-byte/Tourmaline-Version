@@ -29,7 +29,11 @@
 #define TRAINER_ISLE_FRIEDA                     1019
 #define TRAINER_ISLE_NADJA                      1020
 #define TRAINER_ISLE_SERICA                     1021
+#define TRAINER_ISLE_NIGHT_1                    1022
+#define TRAINER_ISLE_NIGHT_2                    1023
+#define TRAINER_ISLE_NIGHT_3                    1024
+#define TRAINER_ISLE_NYX                        1025
 
-#define TRAINERS_COUNT_TOURMALINE               (TRAINER_TOURMALINE_START + 22)
+#define TRAINERS_COUNT_TOURMALINE               (TRAINER_TOURMALINE_START + 26)
 
 #endif // GUARD_CONSTANTS_OPPONENTS_TOURMALINE_H

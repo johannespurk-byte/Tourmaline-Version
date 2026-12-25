@@ -1,5 +1,5 @@
 Route111_Text_MakingRoomUseTMToMakeYourOwn:
-	tm_de 3607
+	tm_de 3694
 	.string "What's that?\n"
 	.string "What am I doing?\p"
 	.string "I'm thinking about making my own room\n"
@@ -8,7 +8,7 @@ Route111_Text_MakingRoomUseTMToMakeYourOwn:
 	.string "Will you use it to make your own room?$"
 
 Route111_Text_ExplainSecretPower:
-	tm_de 3595
+	tm_de 3682
 	.string "Find a big tree that looks like it might\n"
 	.string "drop some vines.\p"
 	.string "Use SECRET POWER in front of the tree.\n"
@@ -27,12 +27,12 @@ Route111_Text_ExplainSecretPower:
 	.string "Okay, bye!$"
 
 Route111_Text_DontWantThis:
-	tm_de 3584
+	tm_de 3671
 	.string "Oh, you don't want this?\n"
 	.string "If you change your mind, tell me, okay?$"
 
 Route111_Text_DontHaveAnyRoom:
-	tm_de 3583
+	tm_de 3670
 	.string "Oh, you don't have any room for this.\p"
 	.string "I'll hold on to it, so come back for it\n"
 	.string "another time, okay?$"

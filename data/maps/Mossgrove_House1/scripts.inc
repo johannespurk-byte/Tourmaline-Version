@@ -10,14 +10,14 @@ Mossgrove_House1_EventScript_Boy::
 	end
 
 Mossgrove_House1_Text_Carver:
-	tm_de 2317
+	tm_de 2404
 	.string "I carve POKéMON out of fallen\n"
 	.string "branches. The one over there was\l"
 	.string "supposed to be a TORCHIC.\p"
 	.string "Now it's a chair.$"
 
 Mossgrove_House1_Text_Boy:
-	tm_de 2316
+	tm_de 2403
 	.string "Our door always creaks. Grandpa\n"
 	.string "says that's the wood telling\l"
 	.string "stories.$"

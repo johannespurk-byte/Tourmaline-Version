@@ -4,8 +4,10 @@
 import make_world as mw
 from mapkit import *
 import lab
+from lab import movements
 import trial
 import gym
+import lighthouse
 
 world = mw.main()
 walk, far = world.check()
@@ -17,6 +19,7 @@ IDS.update({WEST: 'MAP_CORALIA_ISLE_WEST_BEACH', SOUTH: 'MAP_CORALIA_ISLE_SOUTH_
             G1: 'MAP_MOSSGROVE_HOUSE1', G2: 'MAP_MOSSGROVE_HOUSE2', G3: 'MAP_MOSSGROVE_HOUSE3', G4: 'MAP_MOSSGROVE_HOUSE4'})
 IDS[trial.WOODS] = 'MAP_MOSSGROVE_TRIAL_WOODS'
 IDS[gym.GYM] = 'MAP_MOSSGROVE_GYM'
+IDS.update({k: 'MAP_CORALIA_ISLE_LIGHTHOUSE_' + v for k, v in lighthouse.NAMES.items()})        # new maps at the end: saved games know the old ones by number
 BEACH_MUSIC, FOREST_MUSIC = 'MUS_TM_CORALIA_BEACH', 'MUS_TM_CORALIA_FOREST'
 problems, taken = [], {}
 
@@ -515,23 +518,25 @@ outdoor(COAST, [
     fighter('SAILOR', 96, 77, 'FACE_LEFT', '@Kai', 5),
     obj('EXPERT_M', 104, 74, 'LOOK_AROUND', '@OldMan'),
     obj('WOMAN_3', 100, 73, 'FACE_RIGHT', '@Painter'),
-    obj('LINNEA', 103, 72, 'FACE_DOWN', '@Linnea', 'FLAG_TEMP_HIDE_LINNEA'),
+    obj('LINNEA', 107, 72, 'FACE_DOWN', '@Linnea', 'FLAG_TEMP_HIDE_LINNEA', 'LOCALID_COAST_LINNEA'),
+    obj('LICHT_GRUNT_F', 103, 72, 'FACE_RIGHT', '@Licht', 'FLAG_TEMP_HIDE_LICHT'),
     ball(70, 86, 'ITEM_NET_BALL', 'FLAG_ITEM_CORALIA_COAST_NET_BALL'),
     ball(103, 64, 'ITEM_RARE_CANDY', 'FLAG_ITEM_CORALIA_ISLE_RARE_CANDY'),
     ball(104, 88, 'ITEM_MYSTIC_WATER', 'FLAG_ITEM_CORALIA_COAST_MYSTIC_WATER')], [
     sign(*S['dunes'], '@SignDunes'), sign(*S['lighthouse'], '@SignLighthouse'), hidden(94, 92, 'ITEM_HEART_SCALE', 'FLAG_HIDDEN_ITEM_CORALIA_COAST_HEART_SCALE')] +
-    many([(107, 71)], '@LighthouseDoor') + many([(x, y) for x in (88, 89, 90) for y in (91, 92)], '@TidePool') + many([(x, y) for x in (96, 97, 98) for y in (88, 89)], '@Boat'),
-    section='MAPSEC_CORALIA_COAST', music=BEACH_MUSIC)
+    many([(x, y) for x in (88, 89, 90) for y in (91, 92)], '@TidePool') + many([(x, y) for x in (96, 97, 98) for y in (88, 89)], '@Boat'),
+    [warp(*mw.LIGHT_DOOR, lighthouse.HALL_, 0)], section='MAPSEC_CORALIA_COAST', music=BEACH_MUSIC)
 write_scripts(COAST, r'''
 @@_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
 	.byte 0
 
 @@_OnTransition:
+	setflag FLAG_TEMP_HIDE_LICHT
 	call @@_EventScript_ShowRivals
 	end
-''' + lab.linnea_coast() + battle('Nele', 'NELE') + battle('Olaf', 'OLAF') + battle('Kai', 'KAI') + talk('OldMan', 'Painter') + read('SignDunes', 'SignLighthouse', 'LighthouseDoor', 'TidePool', 'Boat'), [
-] + lab.COAST_TEXTS + [
+''' + lighthouse.coast() + battle('Nele', 'NELE') + battle('Olaf', 'OLAF') + battle('Kai', 'KAI') + movements() + read('SignDunes', 'SignLighthouse', 'TidePool', 'Boat'), [
+] + lighthouse.COAST_TEXTS + [
     ('NeleIntro', "My swim ring gives me super powers!", "Mein Schwimmring gibt mir Superkräfte!"),
     ('NeleDefeat', "It's losing air…", "Da geht die Luft raus…"),
     ('NeleAfter', "AZURILL and I float everywhere. Even in the bath tub!", "AZURILL und ich treiben überall. Sogar in der Badewanne!"),
@@ -547,7 +552,6 @@ write_scripts(COAST, r'''
     ('Painter', "I paint the lighthouse every day. It never keeps still!\\p…The clouds, I mean.", "Ich male jeden Tag den Leuchtturm. Er hält einfach nie still!\\p…Also, die Wolken."),
     ('SignDunes', "LIGHTHOUSE WAY\\pWEST: CORALIA ISLE\\nEAST: LIGHTHOUSE".replace('\\n', '\\p'), "LEUCHTTURMWEG\\pWESTEN: INSEL CORALIA\\pOSTEN: LEUCHTTURM"),
     ('SignLighthouse', "CORALIA LIGHTHOUSE\\pIt shows every sailor the way home.", "LEUCHTTURM VON CORALIA\\pEr zeigt jedem Seemann den Weg nach Hause."),
-    ('LighthouseDoor', "It's locked. The lighthouse keeper sleeps during the day.", "Abgeschlossen. Der Leuchtturmwärter schläft am Tag."),
     ('TidePool', "The tide has left a pool between the rocks. A tiny STARYU waves at you!", "Die Ebbe hat zwischen den Felsen ein Becken hinterlassen. Ein winziges STERNDU winkt dir zu!"),
     ('Boat', "“SEA FOAM II”\\pWhatever happened to SEA FOAM I?", "“MEERSCHAUM II”\\pWas wohl aus MEERSCHAUM I geworden ist?"),
 ])
@@ -738,6 +742,7 @@ import sys
 trial.house(sys.modules[__name__])
 trial.woods(sys.modules[__name__])
 gym.write(sys.modules[__name__])
+lighthouse.write(sys.modules[__name__])
 lab.write_lab()
 if problems:
     raise SystemExit('\n'.join(problems))

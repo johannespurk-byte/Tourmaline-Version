@@ -10,7 +10,7 @@
 #                      (APDEF="AP_GROVE=1": only that way, the two rivals at its end and the rooms there; AP_OLD_SAVE=1 with a save: a new game over it)
 #                      (APDEF="AP_DREAM=24": only the nightmare, a picture every 24 frames; AP_OLD_BOAT=1: the boat in old games)
 #                      (APDEF="AP_TRIAL=1": the first totem trial; AP_ALTAR=1: only its end, the EGG and how it hatches, with AP_LOSE_TOTEM=1, AP_PARTNERS=1 or AP_FULL=1;
-#                       AP_LEAVE=1: leaving the trial; AP_GATE=1: LINNEA at the lighthouse comes first; AP_GYM=1: the GYM of MOSSGROVE)
+#                       AP_LEAVE=1: leaving the trial; AP_GATE=1: the battle against LINNEA in the lighthouse comes first; AP_LIGHT=1: the whole story of the lighthouse; AP_LOSE_LAMP=1: its two last battles are lost first; AP_LIGHT_OLD=1: in an old game; AP_GYM=1: the GYM of MOSSGROVE)
 #   autopilot.sh 26 -> the sights of CORALIA ISLE: camp fire, sand castles, waterfall, shops, visible wild POKéMON
 #   autopilot.sh 27 -> the names of speakers in the name box: dialogue, TV, a call, battles against pairs of trainers
 #   autopilot.sh 25 -> pictures of the menus, the code BEGINNING, flying to, fishing and surfing at CORALIA ISLE

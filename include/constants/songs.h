@@ -671,6 +671,8 @@
 #define MUS_TM_GROVE_MART           727
 #define MUS_TM_LAB                  728
 #define MUS_TM_BLOSSOM_WOODS        729
+#define MUS_TM_LIGHTHOUSE           730
+#define MUS_TM_LIGHTHOUSE_DAY       731
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 
