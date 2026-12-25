@@ -695,59 +695,59 @@ Route110_TrickHouseEntrance_EventScript_DoHidingSpotSparkle::
 	return
 
 Route110_TrickHouseEntrance_Text_YoureBeingWatched:
-	tm_de 3289
+	tm_de 3375
 	.string "You're being watched…$"
 
 Route110_TrickHouseEntrance_Text_ConcealedBeneathDesk:
-	tm_de 3273
+	tm_de 3359
 	.string "Hah? Grrr…\p"
 	.string "How did you know I concealed myself\n"
 	.string "beneath this desk? You're sharp!$"
 
 Route110_TrickHouseEntrance_Text_ConcealedBehindTree:
-	tm_de 3270
+	tm_de 3356
 	.string "Hah? Grrr…\p"
 	.string "How did you know I concealed myself\n"
 	.string "behind this tree? You're sharp!$"
 
 Route110_TrickHouseEntrance_Text_ConcealedInDresser:
-	tm_de 3275
+	tm_de 3361
 	.string "Hah? Grrr…\p"
 	.string "How did you know I concealed myself\n"
 	.string "in this dresser? You're sharp!$"
 
 Route110_TrickHouseEntrance_Text_ConealedBeyondWindow:
-	tm_de 3277
+	tm_de 3363
 	.string "Hah? Grrr…\p"
 	.string "How did you know I concealed myself\n"
 	.string "beyond this window? You're sharp!$"
 
 Route110_TrickHouseEntrance_Text_ConcealedInPlanter:
-	tm_de 3276
+	tm_de 3362
 	.string "Hah? Grrr…\p"
 	.string "How did you know I concealed myself\n"
 	.string "in this planter? You're sharp!$"
 
 Route110_TrickHouseEntrance_Text_ConcealedInCupboard:
-	tm_de 3274
+	tm_de 3360
 	.string "Hah? Grrr…\p"
 	.string "How did you know I concealed myself\n"
 	.string "in this cupboard? You're sharp!$"
 
 Route110_TrickHouseEntrance_Text_ConcealedBehindWindow:
-	tm_de 3271
+	tm_de 3357
 	.string "Hah? Grrr…\p"
 	.string "How did you know I concealed myself\n"
 	.string "behind this window? You're sharp!$"
 
 Route110_TrickHouseEntrance_Text_ConcealedBeneathCushion:
-	tm_de 3272
+	tm_de 3358
 	.string "Hah? Grrr…\p"
 	.string "How did you know I concealed myself\n"
 	.string "beneath this cushion? You're sharp!$"
 
 Route110_TrickHouseEntrance_Text_TheyCallMeTrickMaster:
-	tm_de 3288
+	tm_de 3374
 	.string "Behold!\p"
 	.string "For I am the greatest living mystery\n"
 	.string "of a man in all of ETERNIA!\l"
@@ -756,7 +756,7 @@ Route110_TrickHouseEntrance_Text_TheyCallMeTrickMaster:
 	.string "Wahahaha! Glad to meet you!$"
 
 Route110_TrickHouseEntrance_Text_ComeToChallengeTrickHouse:
-	tm_de 3269
+	tm_de 3355
 	.string "You, you've come to challenge\n"
 	.string "my TRICK HOUSE, haven't you?\p"
 	.string "That's why you're here, isn't it?\n"
@@ -767,29 +767,29 @@ Route110_TrickHouseEntrance_Text_ComeToChallengeTrickHouse:
 	.string "I shall be waiting in the back!$"
 
 Route110_TrickHouseEntrance_Text_ItsAScroll:
-	tm_de 3282
+	tm_de 3368
 	.string "It's a scroll.$"
 
 Route110_TrickHouseEntrance_Text_GoInHoleBehindScroll:
-	tm_de 3280
+	tm_de 3366
 	.string "There is a big hole behind the scroll!\p"
 	.string "Want to go in?$"
 
 Route110_TrickHouseEntrance_Text_LeavingOnJourneyNote:
-	tm_de 3283
+	tm_de 3369
 	.string "There is a note affixed to the scroll…\p"
 	.string "“I am leaving on a journey.\n"
 	.string "Don't look for me. TRICK MASTER”$"
 
 Route110_TrickHouseEntrance_Text_NextTimeUseThisTrick:
-	tm_de 3285
+	tm_de 3371
 	.string "For the next time, I'll use this trick,\n"
 	.string "and that scheme, and those ruses…\p"
 	.string "Mufufufu… If I may say so, it's\n"
 	.string "brilliantly difficult, even for me!$"
 
 Route110_TrickHouseEntrance_Text_InMidstOfDevisingNewChallenges:
-	tm_de 3281
+	tm_de 3367
 	.string "Hah? What?!\n"
 	.string "Oh, it's you!\p"
 	.string "I'm in the midst of devising new tricky\n"
@@ -800,7 +800,7 @@ Route110_TrickHouseEntrance_Text_InMidstOfDevisingNewChallenges:
 	.string "Come back in a little while!$"
 
 Route110_TrickHouseEntrance_Text_YoureHereToAcceptReward:
-	tm_de 3290
+	tm_de 3376
 	.string "Ah, it's you! You're here to accept the\n"
 	.string "reward from before, isn't that right?\l"
 	.string "Yes, right I am!\p"
@@ -808,12 +808,12 @@ Route110_TrickHouseEntrance_Text_YoureHereToAcceptReward:
 	.string "I'll give it to you now!$"
 
 Route110_TrickHouseEntrance_Text_DidYouNotComeToClaimReward:
-	tm_de 3278
+	tm_de 3364
 	.string "Hah?\n"
 	.string "Did you not come to claim your reward?$"
 
 Route110_TrickHouseEntrance_Text_MechadollWhichTent:
-	tm_de 3284
+	tm_de 3370
 	.string "MECHADOLL 5 I AM!\n"
 	.string "IF REWARD IS NOT TAKEN BY YOU,\l"
 	.string "THEN TRICK MASTER YOU CANNOT FOLLOW.\p"
@@ -821,29 +821,29 @@ Route110_TrickHouseEntrance_Text_MechadollWhichTent:
 	.string "WHICH DO YOU PREFER?$"
 
 Route110_TrickHouseEntrance_Text_ThenFarewell:
-	tm_de 3287
+	tm_de 3373
 	.string "THEN FAREWELL.$"
 
 Route110_TrickHouseEntrance_Text_PCFullAgain:
-	tm_de 3286
+	tm_de 3372
 	.string "YOUR PC STATUS: FULL AGAIN.\n"
 	.string "MEAN, YOU ARE.$"
 
 Route110_TrickHousePuzzle_Text_FoundAScroll:
-	tm_de 3395
+	tm_de 3481
 	.string "{PLAYER} found a scroll.$"
 
 Route110_TrickHousePuzzle_Text_MemorizedSecretCode:
-	tm_de 3396
+	tm_de 3482
 	.string "{PLAYER} memorized the secret code\n"
 	.string "written on the scroll.$"
 
 Route110_TrickHousePuzzle_Text_SecretCodeWrittenOnIt:
-	tm_de 3397
+	tm_de 3483
 	.string "A secret code is written on it.$"
 
 Route110_TrickHouseEntrance_Text_DoorLockedWriteSecretCodeHere:
-	tm_de 3279
+	tm_de 3365
 	.string "The door is locked.\p"
 	.string "…On closer inspection, this is written\n"
 	.string "on it: “Write the secret code here.”$"

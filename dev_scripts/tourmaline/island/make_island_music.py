@@ -11,6 +11,7 @@
   mus_tm_grove_center.mid   its POKeMON CENTER: glockenspiel and piano by the fireplace, F major, 96 BPM
   mus_tm_grove_mart.mid     its POKeMART: a cheerful xylophone in G major, 132 BPM
   mus_tm_lab.mid            the laboratory of PROF. ZEDER: curious and a little mysterious, A minor, 104 BPM
+  mus_tm_blossom_woods.mid  the BLOSSOM WOODS of the first totem trial: glockenspiel, flute, choir and a soft drum in E minor, 96 BPM
 Run from the repository root. The entries in songs.h, song_table.inc, midi.cfg and direct_sound_data.inc are made here, too."""
 import math
 import os
@@ -23,7 +24,7 @@ from make_music import Track, CHORDS, TPQ, midi_note, tone, chord_tones, tempo_e
 
 RATE = 10512
 SONGS = ['mus_tm_coralia', 'mus_tm_coralia_home', 'mus_tm_nightmare', 'mus_tm_coralia_beach', 'mus_tm_coralia_forest',
-         'mus_tm_mossgrove', 'mus_tm_grove_center', 'mus_tm_grove_mart', 'mus_tm_lab']
+         'mus_tm_mossgrove', 'mus_tm_grove_center', 'mus_tm_grove_mart', 'mus_tm_lab', 'mus_tm_blossom_woods']
 CHORDS.update({'Ddim': ['D', 'F', 'Ab'], 'Ebm': ['Eb', 'Gb', 'Bb'], 'Bm': ['B', 'D', 'F#'], 'Em': ['E', 'G', 'B'], 'G': ['G', 'B', 'D']})
 
 
@@ -416,6 +417,48 @@ def laboratory():
     finish('mus_tm_lab', [sq, cel, pz, bas, stg, flu, drm], 104, bt(3), bt(len(chords) + 1))
 
 
+BLOSSOM = ['E5:3 G5:1 B5:4', 'A5:2 G5:2 E5:4', 'G5:3 A5:1 B5:2 D6:2', 'A5:6 r:2', 'E5:3 G5:1 B5:4', 'C6:2 B5:2 G5:4', 'A5:2 F#5:2 D5:2 F#5:2', 'E5:6 r:2',
+           'G5:2 E5:1 G5:1 C6:4', 'B5:2 A5:2 G5:2 D5:2', 'E5:2 G5:2 A5:2 C6:2', 'B5:6 r:2', 'G5:2 E5:1 G5:1 C6:4', 'D6:2 B5:2 G5:4', 'F#5:2 A5:2 G5:2 F#5:2', 'E5:6 r:2']
+BLOSSOM_HARM = ['Em', 'C', 'G', 'D', 'Em', 'C', 'D', 'Em', 'C', 'G', 'C', 'Bm', 'C', 'G', 'D', 'Em']
+
+
+def blossom():
+    check(BLOSSOM, BLOSSOM_HARM, 8)
+    chords = ['Em', 'Em', 'C', 'D'] + BLOSSOM_HARM * 2
+    bel = Track(0, 'glock', 58, 88, 'glockenspiel')
+    flu = Track(1, 'flute', 80, 56, 'flute')
+    cho = Track(2, 'choir', 50, 64, 'choir')
+    hrp = Track(3, 'harp', 74, 42, 'harp')
+    bas = Track(4, 'fretless', 80, 64, 'bass')
+    pz = Track(5, 'pizz', 60, 90, 'pizzicato')
+    drm = Track(6, 'drums', 50, 64, 'soft drum')
+    for i, m in enumerate(BLOSSOM):
+        bel.line(bt(5 + i), m, E, 66, transpose=12 if i < 8 else 0, gate=.95)
+        flu.line(bt(21 + i), m, E, 82, gate=.95)
+        if i >= 8:
+            flu.line(bt(5 + i), m, E, 60, transpose=-12, gate=.95)
+            bel.line(bt(21 + i), m, E, 48, transpose=12, gate=.9)
+    for b, c in enumerate(chords, 1):
+        t = bt(b)
+        r = tone(CHORDS[c][0], midi_note('C3'))
+        ct = chord_tones(c, midi_note('E4'), 3)
+        for k, n in enumerate((ct[0], ct[1], ct[2], ct[0] + 12, ct[1], ct[2], ct[0] + 12, ct[2])):    # 3 + 3 + 2: the harp dances against the bar
+            hrp.note(t + k * E, n, 2 * E, 64 if k in (0, 3, 6) else 46)
+        bas.note(t, r, 3 * E - 3, 84); bas.note(t + 3 * E, r + 7 if r + 7 <= midi_note('B3') else r - 5, 3 * E - 3, 66); bas.note(t + 6 * E, r, 2 * E - 3, 72)
+        for n in ct[:2]:
+            cho.note(t, n, BAR - 3, 40 if b <= 12 else 52)
+        if b > 4:
+            for k in (0, 3, 6):
+                drm.note(t + k * E, KICK, E, 62 if k == 0 else 44)
+            for k in range(8):
+                drm.note(t + k * E, HIHAT, S, 34 if k % 2 else 22)
+        if b > 20:
+            for k in (3, 6):
+                for n in ct[1:]:
+                    pz.note(t + k * E, n, E, 58)
+    finish('mus_tm_blossom_woods', [bel, flu, cho, hrp, bas, pz, drm], 96, bt(5), bt(len(chords) + 1))
+
+
 def register():
     p = 'sound/direct_sound_data.inc'
     t = open(p).read()
@@ -461,6 +504,7 @@ mossgrove()
 center()
 mart()
 laboratory()
+blossom()
 write_voicegroup()
 register()
 print('island music written')

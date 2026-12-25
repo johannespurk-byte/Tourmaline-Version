@@ -11,12 +11,13 @@ import sys
 from PIL import Image
 import beach_art as beach
 import grove_rooms
+import trial_art
 import island_art as art
 from home_art import BLUE, GOLD, GREY, LEAF, LILAC, MINT, OAK, PINK, RED, WALNUT, WHITE
 from make_island import MB_DOOR, SEC, Primary, blend, cobbles, register
 from tsbuild import Builder
 
-W, H = 136, 110
+W, H = 184, 110
 #        x, y, w, h in the world, layout, tileset
 MAPS = {
     'CoraliaIsle': (26, 48, 40, 34, 'TmIsland', 'LAYOUT_TM_ISLAND'),
@@ -25,6 +26,7 @@ MAPS = {
     'CoraliaIsle_Coast': (66, 48, 54, 62, 'TmIslandCoast', 'LAYOUT_TM_ISLAND_COAST'),
     'CoraliaIsle_Trail': (26, 8, 70, 40, 'TmIslandTrail', 'LAYOUT_TM_ISLAND_TRAIL'),
     'Mossgrove': (96, 8, 40, 40, 'TmGrove', 'LAYOUT_TM_GROVE'),
+    'Mossgrove_TrialWoods': (136, 8, 48, 40, 'TmGroveTrial', 'LAYOUT_TM_GROVE_TRIAL'),
 }
 CONNECTIONS = {
     'CoraliaIsle': [('left', 'CoraliaIsle_WestBeach'), ('down', 'CoraliaIsle_SouthBeach'), ('right', 'CoraliaIsle_Coast'), ('up', 'CoraliaIsle_Trail')],
@@ -32,10 +34,12 @@ CONNECTIONS = {
     'CoraliaIsle_SouthBeach': [('up', 'CoraliaIsle_WestBeach'), ('up', 'CoraliaIsle'), ('right', 'CoraliaIsle_Coast')],
     'CoraliaIsle_Coast': [('left', 'CoraliaIsle'), ('left', 'CoraliaIsle_SouthBeach'), ('up', 'CoraliaIsle_Trail')],
     'CoraliaIsle_Trail': [('down', 'CoraliaIsle'), ('down', 'CoraliaIsle_Coast'), ('right', 'Mossgrove')],
-    'Mossgrove': [('left', 'CoraliaIsle_Trail')],
+    'Mossgrove': [('left', 'CoraliaIsle_Trail'), ('right', 'Mossgrove_TrialWoods')],
+    'Mossgrove_TrialWoods': [('left', 'Mossgrove')],
 }
+WOODS = ('CoraliaIsle_Trail', 'Mossgrove', 'Mossgrove_TrialWoods')
 TILESETS = {'TmIsland': 'tm_island', 'TmCoast': 'tm_coast', 'TmGrove': 'tm_grove'}
-TILESET = {n: {'Mossgrove': 'TmGrove', 'CoraliaIsle_Coast': 'TmCoast'}.get(n, 'TmIsland') for n in MAPS}
+TILESET = {n: {'Mossgrove': 'TmGrove', 'Mossgrove_TrialWoods': 'TmGrove', 'CoraliaIsle_Coast': 'TmCoast'}.get(n, 'TmIsland') for n in MAPS}
 SEA, SHALLOW, SAND, GRASS, STONE = range(5)
 M_GRASS, M_TALL, M_SEA, M_SHALLOW, M_SAND, M_ROCK, M_FLOWER = 0x001, 0x00D, 0x170, 0x19E, 0x124, 0x18C, 0x004
 FOREST = (0x1D4, 0x1D5, 0x1DC, 0x1DD)
@@ -43,7 +47,8 @@ FOREST = (0x1D4, 0x1D5, 0x1DC, 0x1DD)
 VX, VY = 13, 38
 DOORS = dict(home=(24 + VX, 18 + VY), blue=(38 + VX, 18 + VY), mint=(19 + VX, 31 + VY), gold=(41 + VX, 32 + VY), lab=(51, 78))
 SIGNS = dict(village=(47, 62), west=(24, 62), pier=(42, 95), trail=(42, 55), coast=(62, 62), lighthouse=(105, 71), lab=(47, 78), dunes=(71, 63),
-             grove=(101, 25), arena=(119, 21), trail_end=(90, 24), sands=(12, 59))
+             grove=(101, 25), arena=(119, 21), trail_end=(90, 24), sands=(12, 59),
+             woods=(132, 30), trial=(145, 27), recipe=(162, 14))
 GROVE_DOORS = dict(center=(110, 34), mart=(120, 34), house1=(107, 19), house2=(129, 27), house3=(104, 40), house4=(127, 40), herbs=(129, 19))
 ARENA_DOOR = ((116, 20), (117, 20))
 FIRE = (52, 92)                                          # the flame; the logs lie around it
@@ -56,6 +61,13 @@ SANDYGAST = ((13, 62), (9, 63), (17, 63), (8, 66), (18, 66), (10, 69), (16, 69))
 TRAINERS = (((43, 42), (1, 0), 4), ((57, 32), (0, 1), 3), ((75, 35), (0, -1), 3), ((83, 31), (0, 1), 2), ((93, 25), (0, 1), 2))
 BYPASS = ((75, 35),)
 # items there: position, only with SURF and WATERFALL
+# the first totem trial, in the woods east of MOSSGROVE (see trial.py)
+ALTAR = (158, 12)                                        # 3 x 2 cells
+WOODS_GATE = ((134, 28), (134, 29))                      # closed until SILVAN has been beaten
+LILIES = ((171, 38), (176, 35), (181, 41))               # the dew is in the last one
+FUNGI = ((140, 42), (143, 45), (147, 44))                # the last one glows
+STUMP, NETTLE, HONEY_TREE = (141, 39), (180, 22), (143, 12)
+TRIAL_FIGHTERS = dict(Flora=((177, 34), (-1, 0), 4), Till=((176, 20), (-1, 0), 3), Runa=((157, 17), (1, 0), 3))
 ITEMS = dict(potion=(39, 29, False), balls=(43, 19, False), repel=(80, 37, False), hidden=(51, 19, False), kingdranite=(76, 11, True))
 
 
@@ -379,6 +391,9 @@ class World:
         self.doors.add((x, y))
         for x, y in GROVE_DOORS.values():
             self.solid[y][x] = False
+        self.path((129, 28), (139, 28))                  # to the woods in the east
+        for y in (26, 30):
+            self.put(trial_art.pole(), 133, y, over=1)
         self.put(beach.arena(), 112, 15, over=1)
         self.put(beach.well(), 116, 29)
         self.put(beach.stump(), 104, 23); self.put(beach.stump(), 122, 40); self.put(beach.stump(), 105, 29)
@@ -393,6 +408,34 @@ class World:
             if self.free(x, y, 1, 1):
                 self.put(beach.mushrooms((RED, LILAC, GOLD)[i % 3]), x, y, solid=False)
         self.flowers(((104, 18, 134, 42),), 24)
+
+    # ------------------------------------------------------------------ the woods of the first totem trial
+
+    def trial_woods(self):
+        self.path((139, 28), (158, 28)); self.path((158, 28), (158, 14)); self.path((142, 28), (142, 16)); self.path((142, 28), (142, 40))
+        self.path((158, 28), (158, 32)); self.path((158, 32), (172, 32)); self.path((172, 32), (172, 36)); self.path((158, 24), (172, 24)); self.path((172, 24), (172, 18))
+        for y in range(34, 46):                          # the pond
+            for x in range(168, 184):
+                d = math.hypot((x + .5 - 176.5) / 4.6, (y + .5 - 40) / 3.6)
+                if d < 1.1 and self.kind[y][x] == GRASS:
+                    self.kind[y][x] = SHALLOW if d < .74 else SAND
+        self.put(trial_art.altar(), *ALTAR, over=0)
+        for x in (155, 163):
+            self.put(trial_art.pole(), x, 11, over=1)
+        self.put(beach.stump(), *STUMP); self.put(art.bush(None), *NETTLE); self.put(art.tree(LEAF, GOLD), *HONEY_TREE, over=1)
+        for c in LILIES:
+            self.put(trial_art.lily(), *c)
+        for c, k in zip(FUNGI, (RED, GOLD, BLUE)):
+            self.put(beach.mushrooms(k), *c)
+        for x, y, c in ((156, 12, PINK), (162, 12, PINK), (154, 14, None), (165, 13, None), (151, 12, PINK), (166, 16, PINK), (148, 27, None), (164, 34, PINK), (139, 18, None), (181, 34, PINK), (174, 15, None)):
+            if self.free(x, y, 1, 1):
+                self.put(art.bush(c), x, y)
+        for i, (x, y) in enumerate(((156, 14), (157, 11), (161, 11), (162, 15), (156, 15), (157, 13), (161, 13), (153, 12), (165, 11), (154, 16), (163, 16))):
+            if self.free(x, y, 1, 1):
+                self.put(art.flowerbed((PINK, GOLD, LILAC)[i % 3], i % 2), x, y, solid=False)
+        for cx, cy, rx, ry in ((154.5, 25, 2.8, 2.4), (154.5, 33, 2.8, 2.2), (163, 30.6, 2.8, 1.6), (146, 17, 2.4, 2.2), (146.5, 41, 2.8, 2.2), (176, 16.6, 4, 2), (178, 25, 3.4, 2.2), (170.6, 42, 2.4, 1.8)):
+            self.meadow(cx, cy, rx, ry)
+        self.flowers(((138, 24, 148, 34), (152, 22, 166, 36), (138, 38, 150, 46), (168, 30, 182, 44), (170, 14, 182, 28), (138, 12, 148, 20)), 42)
 
     # ------------------------------------------------------------------ metatiles
 
@@ -453,7 +496,7 @@ class World:
             b.build(SEC + folder)
             for name in names:
                 x0, y0, w, h, lname, layout = MAPS[name]
-                border = [m | 1 << 10 for m in FOREST] if name in ('CoraliaIsle_Trail', 'Mossgrove') else [M_SEA | 1 << 12] * 4
+                border = [m | 1 << 10 for m in FOREST] if name in WOODS else [M_SEA | 1 << 12] * 4
                 register(lname, folder, layout, 'gTileset_General', w, h, self.out[name], border, tileset)
             if self.doors & {(x, y) for n in names for x, y in self.area(*MAPS[n][:4])}:
                 self.door_art(b, frames, tileset, folder)
@@ -576,7 +619,7 @@ class World:
         for x, y in far:
             here = map_of(x, y)
             shown = {here} | {n for _, n in CONNECTIONS[here]}
-            woods = here in ('CoraliaIsle_Trail', 'Mossgrove')
+            woods = here in WOODS
             for j in range(-5, 6):
                 for i in range(-8, 9):
                     a, b = x + i, y + j
@@ -594,6 +637,9 @@ class World:
             line = {(x + i * k, y + j * k) for k in range(n + 1)}
             if any(self.solid[b][a] for a, b in line) or (GROVE_DOORS['center'] in self.reach((44, 61), closed=line)) != ((x, y) in BYPASS):
                 print('  ! wrong way around the trainer at', x, y, [c for c in line if self.solid[c[1]][c[0]]])
+        for n, ((x, y), (i, j), k) in TRIAL_FIGHTERS.items():
+            if any(self.solid[y + j * t][x + i * t] for t in range(k + 1)):
+                print('  ! something in the way of', n)
         for n, (x, y, only) in ITEMS.items():
             if (x, y) not in far or only != ((x, y) not in walk):
                 print('  ! item', n, (x, y) in walk, (x, y) in far)
@@ -639,7 +685,9 @@ CLEARINGS = (
     (42, 40, 48, 48), (38, 28, 54, 40), (42, 18, 52, 30),            # from the village to the first clearing and the one behind it
     (54, 32, 60, 36), (60, 20, 82, 38), (62, 8 + 2, 80, 20),         # the lake; the cliff above
     (82, 30, 92, 34), (84, 22, 92, 30), (92, 24, 96, 30),
-    (96, 24, 104, 30), (100, 14, 134, 44), (98, 20, 100, 44))
+    (96, 24, 104, 30), (100, 14, 134, 44), (98, 20, 100, 44),
+    (134, 28, 138, 30), (138, 24, 148, 34), (148, 28, 152, 30), (152, 22, 166, 36), (158, 18, 160, 22), (150, 10, 168, 18),      # the woods of the trial
+    (142, 20, 144, 24), (138, 12, 148, 20), (142, 34, 144, 38), (138, 38, 150, 46), (166, 32, 170, 34), (168, 30, 182, 44), (166, 24, 170, 26), (170, 14, 182, 28))
 COPSE = ((26, 62), (30, 78), (26, 80), (58, 80), (62, 78), (64, 56), (62, 70), (64, 72), (64, 66), (58, 62), (66, 64), (70, 64), (72, 80), (58, 74), (70, 72), (26, 66), (26, 70), (68, 88 - 20), (84, 82), (92, 62), (98, 60), (104, 80),
          (80, 58), (86, 58), (66, 76), (66, 80), (110, 60), (108, 62), (110, 76), (108, 78),
          (100, 14), (100, 16), (102, 14), (102, 16), (110, 14), (122, 14), (122, 16), (124, 14), (100, 32), (98, 32), (98, 34), (100, 42), (98, 42), (98, 40), (112, 42), (110, 42), (70, 36), (72, 36), (74, 36), (116, 42), (118, 42), (120, 42), (132, 14), (132, 34), (132, 36), (132, 42), (132, 24), (132, 22), (98, 22), (98, 20), (94, 24), (94, 28), (126, 32), (128, 32), (104, 32), (102, 32), (114, 32), (116, 32), (102, 28), (108, 28), (118, 28), (122, 28))
@@ -650,7 +698,7 @@ def main():
     w.shape()
     w.village()
     w.woods()
-    w.coast(); w.beaches(); w.trail(); w.grove()
+    w.coast(); w.beaches(); w.trail(); w.grove(); w.trial_woods()
     for n, (x, y) in SIGNS.items():
         if not w.used[y][x]:
             if w.seam(x, y):

@@ -3,6 +3,7 @@
 
 bool32 Tourmaline_ShowsWildPokemon(void);
 void Tourmaline_RemoveStabMoves(struct Pokemon *mon);
+u16 Tourmaline_GetRivalTeam(u16 trainerNum);
 enum Species Tourmaline_GetRivalSpecies(u32 trainerPic, enum Species species);
 void Tourmaline_SetCampfire(void);
 void Tourmaline_UpdateCampfire(void);

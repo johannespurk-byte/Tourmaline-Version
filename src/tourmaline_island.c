@@ -13,6 +13,7 @@
 #include "constants/heal_locations.h"
 #include "constants/map_event_ids.h"
 #include "constants/maps.h"
+#include "constants/opponents.h"
 #include "constants/trainers.h"
 #include "constants/vars.h"
 
@@ -34,6 +35,7 @@ bool32 Tourmaline_ShowsWildPokemon(void)
     case MAP_CORALIA_ISLE_COAST:
     case MAP_CORALIA_ISLE_TRAIL:
     case MAP_MOSSGROVE:
+    case MAP_MOSSGROVE_TRIAL_WOODS:
         return TRUE;
     }
     return FALSE;
@@ -116,6 +118,28 @@ void Tourmaline_RemoveStabMoves(struct Pokemon *mon)
         moves[n < MAX_MON_MOVES ? n : MAX_MON_MOVES - 1] = MOVE_TACKLE;
     for (i = 0; i < MAX_MON_MOVES; i++)
         SetMonMoveSlot(mon, moves[i], i);
+}
+
+// The rivals have a team of their own for every starter of the player. In trainers_tourmaline.party, the block without
+// an ending is the one for FERNAWN, _FIRE the one for KINDLUP and _WATER the one for GILLKIN. Defeated is always the first one.
+u16 Tourmaline_GetRivalTeam(u16 trainerNum)
+{
+    static const u16 sTeams[][3] =
+    {
+        {TRAINER_ISLE_LINNEA_LAB, TRAINER_ISLE_LINNEA_LAB_FIRE, TRAINER_ISLE_LINNEA_LAB_WATER},
+        {TRAINER_ISLE_CORVIN_1, TRAINER_ISLE_CORVIN_1_FIRE, TRAINER_ISLE_CORVIN_1_WATER},
+        {TRAINER_ISLE_LINNEA, TRAINER_ISLE_LINNEA_FIRE, TRAINER_ISLE_LINNEA_WATER},
+        {TRAINER_ISLE_LINNEA_2, TRAINER_ISLE_LINNEA_2_FIRE, TRAINER_ISLE_LINNEA_2_WATER},
+        {TRAINER_ISLE_CORVIN_2, TRAINER_ISLE_CORVIN_2_FIRE, TRAINER_ISLE_CORVIN_2_WATER},
+    };
+    u32 i, starter = VarGet(VAR_STARTER_MON);
+
+    for (i = 0; i < ARRAY_COUNT(sTeams); i++)
+    {
+        if (trainerNum == sTeams[i][0] && starter < 3)
+            return sTeams[i][starter];
+    }
+    return trainerNum;
 }
 
 // The rivals from the isle: CORVIN takes the starter that beats the one of the player, LINNEA the last one.

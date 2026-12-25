@@ -10,4 +10,5 @@ static const struct TotemBattle sTotems[TOTEM_COUNT] =
     #include "totems/kingdra.h"
     #include "totems/ampharos.h"
     #include "totems/froslass.h"
+    #include "totems/lilligant.h"
 };

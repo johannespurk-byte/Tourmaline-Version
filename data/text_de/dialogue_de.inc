@@ -2,7 +2,7 @@
 
 	.align 2
 gTourmalineDialogueDeCount::
-	.4byte 6015
+	.4byte 6101
 gTourmalineDialogueDe::
 	.4byte AbandonedShip_CaptainsOffice_Text_NoSuccessFindingScanner_DE
 	.4byte AbandonedShip_CaptainsOffice_Text_OhCanYouDeliverScanner_DE
@@ -2284,8 +2284,16 @@ gTourmalineDialogueDe::
 	.4byte Mossgrove_House3_Text_Granny_DE
 	.4byte Mossgrove_House3_Text_GrannyAfter_DE
 	.4byte Mossgrove_House3_Text_Munchlax_DE
-	.4byte Mossgrove_House4_Text_Father_DE
-	.4byte Mossgrove_House4_Text_Sister_DE
+	.4byte Mossgrove_House4_Text_Begin_DE
+	.4byte Mossgrove_House4_Text_Challenge_DE
+	.4byte Mossgrove_House4_Text_Defeat_DE
+	.4byte Mossgrove_House4_Text_Follow_DE
+	.4byte Mossgrove_House4_Text_Later_DE
+	.4byte Mossgrove_House4_Text_Passed_DE
+	.4byte Mossgrove_House4_Text_TheTrial_DE
+	.4byte Mossgrove_House4_Text_Totems_DE
+	.4byte Mossgrove_House4_Text_Waits_DE
+	.4byte Mossgrove_House4_Text_Welcome_DE
 	.4byte Mossgrove_Mart_Text_Barrel_DE
 	.4byte Mossgrove_Mart_Text_Camper_DE
 	.4byte Mossgrove_Mart_Text_CamperAfter_DE
@@ -2305,7 +2313,10 @@ gTourmalineDialogueDe::
 	.4byte Mossgrove_Text_CorvinDefeat_DE
 	.4byte Mossgrove_Text_CorvinHeals_DE
 	.4byte Mossgrove_Text_CorvinIntro_DE
+	.4byte Mossgrove_Text_CorvinTalk_DE
+	.4byte Mossgrove_Text_CorvinVial_DE
 	.4byte Mossgrove_Text_CorvinWaits_DE
+	.4byte Mossgrove_Text_Father_DE
 	.4byte Mossgrove_Text_Hoothoot_DE
 	.4byte Mossgrove_Text_LinneaAfter_DE
 	.4byte Mossgrove_Text_LinneaDefeat_DE
@@ -2313,12 +2324,87 @@ gTourmalineDialogueDe::
 	.4byte Mossgrove_Text_LinneaHeals_DE
 	.4byte Mossgrove_Text_LinneaIntro_DE
 	.4byte Mossgrove_Text_LinneaReady_DE
+	.4byte Mossgrove_Text_LinneaTalk_DE
+	.4byte Mossgrove_Text_LinneaVial_DE
+	.4byte Mossgrove_Text_LinneaVialHow_DE
 	.4byte Mossgrove_Text_OldMan_DE
 	.4byte Mossgrove_Text_Shroomish_DE
 	.4byte Mossgrove_Text_SignArena_DE
 	.4byte Mossgrove_Text_SignVillage_DE
+	.4byte Mossgrove_Text_SignWoods_DE
+	.4byte Mossgrove_Text_Sister_DE
+	.4byte Mossgrove_Text_Tangela_DE
 	.4byte Mossgrove_Text_Well_DE
 	.4byte Mossgrove_Text_Woman_DE
+	.4byte Mossgrove_TrialWoods_Text_Advice_DE
+	.4byte Mossgrove_TrialWoods_Text_AltarAsk_DE
+	.4byte Mossgrove_TrialWoods_Text_AltarDone_DE
+	.4byte Mossgrove_TrialWoods_Text_AltarMissing_DE
+	.4byte Mossgrove_TrialWoods_Text_Ambush_DE
+	.4byte Mossgrove_TrialWoods_Text_AskRhyme_DE
+	.4byte Mossgrove_TrialWoods_Text_BasketFull_DE
+	.4byte Mossgrove_TrialWoods_Text_CallAgain_DE
+	.4byte Mossgrove_TrialWoods_Text_Combee_DE
+	.4byte Mossgrove_TrialWoods_Text_CombeeBeaten_DE
+	.4byte Mossgrove_TrialWoods_Text_DewLily_DE
+	.4byte Mossgrove_TrialWoods_Text_DryLily_DE
+	.4byte Mossgrove_TrialWoods_Text_Farewell_DE
+	.4byte Mossgrove_TrialWoods_Text_FloraAfter_DE
+	.4byte Mossgrove_TrialWoods_Text_FloraDefeat_DE
+	.4byte Mossgrove_TrialWoods_Text_FloraGives_DE
+	.4byte Mossgrove_TrialWoods_Text_FloraIntro_DE
+	.4byte Mossgrove_TrialWoods_Text_Glowcap_DE
+	.4byte Mossgrove_TrialWoods_Text_GlowcapRest_DE
+	.4byte Mossgrove_TrialWoods_Text_GoldFungi_DE
+	.4byte Mossgrove_TrialWoods_Text_GotBasket_DE
+	.4byte Mossgrove_TrialWoods_Text_GotDEW_DE
+	.4byte Mossgrove_TrialWoods_Text_GotGLOWCAP_DE
+	.4byte Mossgrove_TrialWoods_Text_GotHONEY_DE
+	.4byte Mossgrove_TrialWoods_Text_GotMINT_DE
+	.4byte Mossgrove_TrialWoods_Text_GotNETTLE_DE
+	.4byte Mossgrove_TrialWoods_Text_GotPETAL_DE
+	.4byte Mossgrove_TrialWoods_Text_GotRESIN_DE
+	.4byte Mossgrove_TrialWoods_Text_GotROOT_DE
+	.4byte Mossgrove_TrialWoods_Text_Heals_DE
+	.4byte Mossgrove_TrialWoods_Text_Here_DE
+	.4byte Mossgrove_TrialWoods_Text_Hints_DE
+	.4byte Mossgrove_TrialWoods_Text_HoneyTreeEmpty_DE
+	.4byte Mossgrove_TrialWoods_Text_Nettle_DE
+	.4byte Mossgrove_TrialWoods_Text_NettleEmpty_DE
+	.4byte Mossgrove_TrialWoods_Text_Oddish1_DE
+	.4byte Mossgrove_TrialWoods_Text_Oddish2_DE
+	.4byte Mossgrove_TrialWoods_Text_Oddish3_DE
+	.4byte Mossgrove_TrialWoods_Text_OddishHappy_DE
+	.4byte Mossgrove_TrialWoods_Text_Ready_DE
+	.4byte Mossgrove_TrialWoods_Text_RedFungi_DE
+	.4byte Mossgrove_TrialWoods_Text_Rhyme_DE
+	.4byte Mossgrove_TrialWoods_Text_Rhyme0_DE
+	.4byte Mossgrove_TrialWoods_Text_RunaAfter_DE
+	.4byte Mossgrove_TrialWoods_Text_RunaDefeat_DE
+	.4byte Mossgrove_TrialWoods_Text_RunaIntro_DE
+	.4byte Mossgrove_TrialWoods_Text_Rustling_DE
+	.4byte Mossgrove_TrialWoods_Text_ScentHeals_DE
+	.4byte Mossgrove_TrialWoods_Text_SignRecipe_DE
+	.4byte Mossgrove_TrialWoods_Text_SignTrial_DE
+	.4byte Mossgrove_TrialWoods_Text_Step1_DE
+	.4byte Mossgrove_TrialWoods_Text_Step2_DE
+	.4byte Mossgrove_TrialWoods_Text_Step3_DE
+	.4byte Mossgrove_TrialWoods_Text_Step4_DE
+	.4byte Mossgrove_TrialWoods_Text_Step5_DE
+	.4byte Mossgrove_TrialWoods_Text_Step6_DE
+	.4byte Mossgrove_TrialWoods_Text_Stump_DE
+	.4byte Mossgrove_TrialWoods_Text_StumpEmpty_DE
+	.4byte Mossgrove_TrialWoods_Text_Task_DE
+	.4byte Mossgrove_TrialWoods_Text_TillAfter_DE
+	.4byte Mossgrove_TrialWoods_Text_TillDefeat_DE
+	.4byte Mossgrove_TrialWoods_Text_TillGives_DE
+	.4byte Mossgrove_TrialWoods_Text_TillIntro_DE
+	.4byte Mossgrove_TrialWoods_Text_TotemAppears_DE
+	.4byte Mossgrove_TrialWoods_Text_TotemBeaten_DE
+	.4byte Mossgrove_TrialWoods_Text_TotemLost_DE
+	.4byte Mossgrove_TrialWoods_Text_WhatNext_DE
+	.4byte Mossgrove_TrialWoods_Text_WrongPart_DE
+	.4byte Mossgrove_TrialWoods_Text_YouDidIt_DE
 	.4byte MoveRelearner_Text_AnythingElse_DE
 	.4byte MoveRelearner_Text_CantTeachMoveToEgg_DE
 	.4byte MoveRelearner_Text_CantTeachMoveToPkmn_DE
@@ -19838,17 +19924,65 @@ Mossgrove_House3_Text_Munchlax_DE:
 	.string "{TM_NAME}MAMPFAXO: Mampf, mampf!\p"
 	.string "Es schaut den ÜBERRESTEN traurig nach.$"
 
-Mossgrove_House4_Text_Father_DE:
-	.string "Ich kümmere mich um den Garten der\n"
-	.string "ARENA, bis sie wieder öffnet. Die\l"
-	.string "Pflanzen werden langsam etwas…\l"
-	.string "lebhaft.$"
+Mossgrove_House4_Text_Begin_DE:
+	.string "Dann zeig mir, wie tief eure Wurzeln\n"
+	.string "reichen!$"
 
-Mossgrove_House4_Text_Sister_DE:
-	.string "Die ARENALEITUNG wohnt gleich neben\n"
-	.string "dem Wald. Also, im Wald!\p"
-	.string "Vor der Reise hat sie jede Nacht da\n"
-	.string "draußen trainiert, sogar bei Regen.$"
+Mossgrove_House4_Text_Challenge_DE:
+	.string "Deshalb musst du zuerst mich und\n"
+	.string "meine PFLANZEN-POKéMON besiegen. Bist\l"
+	.string "du bereit?$"
+
+Mossgrove_House4_Text_Defeat_DE:
+	.string "Du hast mir alle Blätter weggepustet!$"
+
+Mossgrove_House4_Text_Follow_DE:
+	.string "Der Weg ist frei: Meine beiden TANGELA\n"
+	.string "geben gerade den Eingang im OSTEN frei.\p"
+	.string "Ich gehe schon vor. Wir treffen uns im\n"
+	.string "BLÜTENWALD!$"
+
+Mossgrove_House4_Text_Later_DE:
+	.string "DRESSELLA tanzt noch immer jeden\n"
+	.string "Morgen durch den Wald. Ich glaube, es\l"
+	.string "denkt an dich.\p"
+	.string "In ETERNIA gibt es noch mehr\n"
+	.string "TOTEM-POKéMON. Halt die Augen offen!\l"
+	.string "Und jetzt stillhalten, ich heile dein\l"
+	.string "Team.$"
+
+Mossgrove_House4_Text_Passed_DE:
+	.string "Wunderbar! Du und dein Team, ihr seid\n"
+	.string "zusammengewachsen wie Efeu und\l"
+	.string "Eiche.\p"
+	.string "Lass mich deine POKéMON versorgen.$"
+
+Mossgrove_House4_Text_TheTrial_DE:
+	.string "Ein TOTEM zeigt sich nur dem, der seine\n"
+	.string "Prüfung besteht. Ich leite die\l"
+	.string "allererste: die PFLANZEN-PRÜFUNG.\p"
+	.string "Sie findet im BLÜTENWALD statt, gleich\n"
+	.string "östlich vom Dorf. Aber dort lasse ich\l"
+	.string "nur starke TRAINER hinein!$"
+
+Mossgrove_House4_Text_Totems_DE:
+	.string "Kennst du die TOTEM-POKéMON?\p"
+	.string "Manche POKéMON wachen über einen\n"
+	.string "ganzen Wald oder einen ganzen See. Sie\l"
+	.string "sind größer und stärker als die anderen,\l"
+	.string "und eine leuchtende Aura umgibt sie.\p"
+	.string "Im Kampf rufen sie ihre Freunde zu\n"
+	.string "Hilfe. Und kein TOTEM lässt sich\l"
+	.string "fangen!$"
+
+Mossgrove_House4_Text_Waits_DE:
+	.string "Lass dir Zeit. Ein Baum hat es auch\n"
+	.string "nicht eilig.$"
+
+Mossgrove_House4_Text_Welcome_DE:
+	.string "Leise… Hörst du das? Das Moos wächst.\p"
+	.string "Ah, Besuch! Und deine POKéMON duften\n"
+	.string "nach Sonne und Salz. Ich bin SILVAN.$"
 
 Mossgrove_Mart_Text_Barrel_DE:
 	.string "Ein Fass voller frischer Beeren. Dir\n"
@@ -19945,9 +20079,28 @@ Mossgrove_Text_CorvinIntro_DE:
 	.string "Zug durchgegangen, {PLAYER}. Diesmal\l"
 	.string "bin ich vorbereitet!$"
 
+Mossgrove_Text_CorvinTalk_DE:
+	.string "Geh auch in die Häuser. Vor allem in das\n"
+	.string "ganz unten rechts.\p"
+	.string "Dort wohnt ein gewisser SILVAN. Er\n"
+	.string "weiß etwas über POKéMON, die stärker\l"
+	.string "sind als alle anderen.$"
+
+Mossgrove_Text_CorvinVial_DE:
+	.string "Du schon wieder. LINNEA hat etwas für\n"
+	.string "dich dagelassen, und ich soll es dir\l"
+	.string "geben: ein POKéVIAL. Es heilt dein\l"
+	.string "ganzes Team, so oft du willst.$"
+
 Mossgrove_Text_CorvinWaits_DE:
 	.string "Ich habe nicht gewettet. Ich habe nur\n"
 	.string "gesagt, dass ich gewinne.$"
+
+Mossgrove_Text_Father_DE:
+	.string "Ich kümmere mich um den Garten der\n"
+	.string "ARENA, bis sie wieder öffnet. Die\l"
+	.string "Pflanzen werden langsam etwas…\l"
+	.string "lebhaft.$"
 
 Mossgrove_Text_Hoothoot_DE:
 	.string "{TM_NAME}HOOTHOOT: Huuu-hu.\p"
@@ -19983,6 +20136,24 @@ Mossgrove_Text_LinneaReady_DE:
 	.string "Alle fit! Jetzt zeigt mal, was ihr\n"
 	.string "gelernt habt!$"
 
+Mossgrove_Text_LinneaTalk_DE:
+	.string "Schau dich jetzt in Ruhe in MOOSHAIN\n"
+	.string "um! Du solltest hier mit ALLEN Leuten\l"
+	.string "reden. Sie wissen eine Menge, und\l"
+	.string "manche haben sogar Geschenke!$"
+
+Mossgrove_Text_LinneaVial_DE:
+	.string "Wette ist Wette! Und wer uns beide\n"
+	.string "besiegt, bekommt unseren Preis. Den\l"
+	.string "haben wir zusammen unten am\l"
+	.string "Leuchtturm gefunden!$"
+
+Mossgrove_Text_LinneaVialHow_DE:
+	.string "Das ist ein POKéVIAL! Benutz es aus\n"
+	.string "deinem BEUTEL, und dein ganzes Team\l"
+	.string "ist wieder fit. Überall und so oft du\l"
+	.string "willst!$"
+
 Mossgrove_Text_OldMan_DE:
 	.string "Unsere Großeltern haben MOOSHAIN\n"
 	.string "gebaut, ohne einen einzigen gesunden\l"
@@ -20003,6 +20174,26 @@ Mossgrove_Text_SignVillage_DE:
 	.string "MOOSHAIN\p"
 	.string "“Das Dorf, über das die Bäume wachen.”$"
 
+Mossgrove_Text_SignWoods_DE:
+	.string "OSTEN: BLÜTENWALD\p"
+	.string "Ort der Totem-Prüfung. Zutritt nur mit\n"
+	.string "Erlaubnis von SILVAN!$"
+
+Mossgrove_Text_Sister_DE:
+	.string "SILVAN redet mit Pflanzen. Und die\n"
+	.string "Pflanzen antworten ihm!\p"
+	.string "Er wohnt im Haus ganz unten rechts,\n"
+	.string "direkt am Waldrand.$"
+
+Mossgrove_Text_Tangela_DE:
+	.string "TANGELA: Tang!\p"
+	.string "Ihre Ranken sind quer über den ganzen\n"
+	.string "Weg verknotet. Hier kommt niemand\l"
+	.string "durch!\p"
+	.string "Ein Zettel hängt daran: “Prüfung\n"
+	.string "gesperrt. Bitte erst zu SILVAN, ins\l"
+	.string "Haus ganz unten rechts im Dorf.”$"
+
 Mossgrove_Text_Well_DE:
 	.string "Kühles, klares Wasser. Das Moos auf den\n"
 	.string "Steinen ist weich wie ein Kissen.$"
@@ -20011,6 +20202,339 @@ Mossgrove_Text_Woman_DE:
 	.string "Warst du schon im Kräuterladen? Der\n"
 	.string "Tee dort ist bitter, aber danach kannst\l"
 	.string "du Bäume ausreißen!$"
+
+Mossgrove_TrialWoods_Text_Advice_DE:
+	.string "Nicht alles, was hier wächst, gehört in\n"
+	.string "die Schale. Also schau genau hin!\p"
+	.string "Ich bleibe hier. Komm zu mir, wenn du\n"
+	.string "den Spruch noch einmal hören willst\l"
+	.string "oder dein Team eine Pause braucht.$"
+
+Mossgrove_TrialWoods_Text_AltarAsk_DE:
+	.string "Die Schale auf dem ALTAR ist leer. Du\n"
+	.string "hast alles, was du brauchst.\p"
+	.string "Möchtest du die Zutaten hineingeben?$"
+
+Mossgrove_TrialWoods_Text_AltarDone_DE:
+	.string "Die Schale ist leer. Nur ein einzelnes\n"
+	.string "Blütenblatt liegt darin. Es duftet nach\l"
+	.string "Sommer.$"
+
+Mossgrove_TrialWoods_Text_AltarMissing_DE:
+	.string "Ein moosbedeckter Altar mit einer\n"
+	.string "leeren Schale.\p"
+	.string "Es fehlt noch etwas…$"
+
+Mossgrove_TrialWoods_Text_Ambush_DE:
+	.string "Das sind gar keine Pilze!$"
+
+Mossgrove_TrialWoods_Text_AskRhyme_DE:
+	.string "Soll ich dir den Spruch noch einmal\n"
+	.string "sagen und wo du suchen kannst?$"
+
+Mossgrove_TrialWoods_Text_BasketFull_DE:
+	.string "Alle sechs Zutaten sind im KORB! Jetzt\n"
+	.string "aber zum ALTAR im Norden!$"
+
+Mossgrove_TrialWoods_Text_CallAgain_DE:
+	.string "Der Duft hängt noch immer in der Luft.\p"
+	.string "Möchtest du das TOTEM-POKéMON\n"
+	.string "rufen?$"
+
+Mossgrove_TrialWoods_Text_Combee_DE:
+	.string "WADRIBIE: Bssssss!\p"
+	.string "Der Schwarm bewacht den Honig im\n"
+	.string "Baum. Möchtest du gegen das stärkste\l"
+	.string "antreten?$"
+
+Mossgrove_TrialWoods_Text_CombeeBeaten_DE:
+	.string "Der Schwarm ist beeindruckt! Er lässt\n"
+	.string "dir ein Stück Honigwabe da.$"
+
+Mossgrove_TrialWoods_Text_DewLily_DE:
+	.string "Diese Lilie steht im Schatten. In ihrer\n"
+	.string "Blüte glitzert noch klarer MORGENTAU!$"
+
+Mossgrove_TrialWoods_Text_DryLily_DE:
+	.string "Eine weiße Lilie. Die Sonne hat sie ganz\n"
+	.string "ausgetrocknet.$"
+
+Mossgrove_TrialWoods_Text_Farewell_DE:
+	.string "Das war erst die erste Prüfung. Da\n"
+	.string "draußen warten noch andere\l"
+	.string "TOTEM-POKéMON, und nicht alle mögen\l"
+	.string "Blumen!\p"
+	.string "Ich gehe jetzt nach Hause. Bei mir bist\n"
+	.string "du immer willkommen!$"
+
+Mossgrove_TrialWoods_Text_FloraAfter_DE:
+	.string "Die Lilien hier trocknen in der Sonne\n"
+	.string "aus. Nur die im Schatten am anderen\l"
+	.string "Ufer hat noch Tau.$"
+
+Mossgrove_TrialWoods_Text_FloraDefeat_DE:
+	.string "Mein Garten welkt dahin!$"
+
+Mossgrove_TrialWoods_Text_FloraGives_DE:
+	.string "Du hast ja einen grünen Daumen fürs\n"
+	.string "Kämpfen! Hier, ein Blatt von meiner\l"
+	.string "schönsten Sonnenblume.$"
+
+Mossgrove_TrialWoods_Text_FloraIntro_DE:
+	.string "Du suchst etwas Gelbes, das leuchtet,\n"
+	.string "nicht wahr? Das musst du dir\l"
+	.string "verdienen!$"
+
+Mossgrove_TrialWoods_Text_Glowcap_DE:
+	.string "Diese Pilze leuchten in sanftem Blau.\n"
+	.string "Das müssen LEUCHTPILZE sein!$"
+
+Mossgrove_TrialWoods_Text_GlowcapRest_DE:
+	.string "Die anderen LEUCHTPILZE sollen hier\n"
+	.string "weiterleuchten.$"
+
+Mossgrove_TrialWoods_Text_GoldFungi_DE:
+	.string "Goldene Pilze! Leuchten sie, oder ist\n"
+	.string "das nur die Sonne? Du streckst die Hand\l"
+	.string "aus…$"
+
+Mossgrove_TrialWoods_Text_GotBasket_DE:
+	.string "{PLAYER} erhält den KORB!$"
+
+Mossgrove_TrialWoods_Text_GotDEW_DE:
+	.string "{PLAYER} legt den MORGENTAU in den\n"
+	.string "KORB!$"
+
+Mossgrove_TrialWoods_Text_GotGLOWCAP_DE:
+	.string "{PLAYER} legt den LEUCHTPILZ in den\n"
+	.string "KORB!$"
+
+Mossgrove_TrialWoods_Text_GotHONEY_DE:
+	.string "{PLAYER} legt den WALDHONIG in den\n"
+	.string "KORB!$"
+
+Mossgrove_TrialWoods_Text_GotMINT_DE:
+	.string "{PLAYER} legt die TRAUMMINZE in den\n"
+	.string "KORB!$"
+
+Mossgrove_TrialWoods_Text_GotNETTLE_DE:
+	.string "{PLAYER} legt die BRENNNESSEL in den\n"
+	.string "KORB!$"
+
+Mossgrove_TrialWoods_Text_GotPETAL_DE:
+	.string "{PLAYER} legt die SONNENBLÜTE in den\n"
+	.string "KORB!$"
+
+Mossgrove_TrialWoods_Text_GotRESIN_DE:
+	.string "{PLAYER} legt das GOLDHARZ in den KORB!$"
+
+Mossgrove_TrialWoods_Text_GotROOT_DE:
+	.string "{PLAYER} legt die BITTERWURZ in den\n"
+	.string "KORB!$"
+
+Mossgrove_TrialWoods_Text_Heals_DE:
+	.string "Und jetzt eine kleine Pause für dein\n"
+	.string "Team!$"
+
+Mossgrove_TrialWoods_Text_Here_DE:
+	.string "Da bist du ja! Willkommen im\n"
+	.string "BLÜTENWALD. Atme tief ein… Duftet es\l"
+	.string "nicht herrlich?\p"
+	.string "Das TOTEM dieses Waldes ist DRESSELLA,\n"
+	.string "die Königin der Blumen. Aber es ist\l"
+	.string "scheu. Es kommt nur, wenn man es mit\l"
+	.string "dem richtigen Duft ruft.$"
+
+Mossgrove_TrialWoods_Text_Hints_DE:
+	.string "Der TAU liegt in einer Lilie am Teich im\n"
+	.string "Südosten. Der LEUCHTPILZ wächst auf\l"
+	.string "der Lichtung im Süden.\p"
+	.string "Der HONIG hängt im Baum im\n"
+	.string "Nordwesten. Die MINZE liebt ein\l"
+	.string "MYRAPLA mitten im Wald.\p"
+	.string "Und FLORA am Teich und TILL im\n"
+	.string "Nordosten geben nur etwas her, wenn du\l"
+	.string "sie besiegst.$"
+
+Mossgrove_TrialWoods_Text_HoneyTreeEmpty_DE:
+	.string "Hier duftet es süß. Die WADRIBIE sind\n"
+	.string "zu den nächsten Blumen\l"
+	.string "weitergeflogen.$"
+
+Mossgrove_TrialWoods_Text_Nettle_DE:
+	.string "Ein Busch voller Brennnesseln. Autsch!\n"
+	.string "Ein Blatt bleibt an deinem Ärmel\l"
+	.string "hängen.$"
+
+Mossgrove_TrialWoods_Text_NettleEmpty_DE:
+	.string "Brennnesseln. Einmal reicht.$"
+
+Mossgrove_TrialWoods_Text_Oddish1_DE:
+	.string "{TM_NAME}MYRAPLA: Myra!\p"
+	.string "Es hat einen Zweig Minze im Mund! Es\n"
+	.string "kichert und rennt nach OSTEN davon.$"
+
+Mossgrove_TrialWoods_Text_Oddish2_DE:
+	.string "{TM_NAME}MYRAPLA: Myra-myra!\p"
+	.string "Es will Fangen spielen! Und schon flitzt\n"
+	.string "es weiter, zum Honigbaum im\l"
+	.string "NORDWESTEN.$"
+
+Mossgrove_TrialWoods_Text_Oddish3_DE:
+	.string "{TM_NAME}MYRAPLA: Myraaa…\p"
+	.string "Es ist völlig außer Atem. Du hast\n"
+	.string "gewonnen! Als Preis gibt es dir seine\l"
+	.string "Minze.$"
+
+Mossgrove_TrialWoods_Text_OddishHappy_DE:
+	.string "MYRAPLA schmiegt sich an dein Bein. Es\n"
+	.string "ist glücklich!$"
+
+Mossgrove_TrialWoods_Text_Ready_DE:
+	.string "Das riecht man ja bis hierher! Der Duft\n"
+	.string "ist perfekt.\p"
+	.string "Geh zum ALTAR und ruf DRESSELLA. Es\n"
+	.string "kämpft mit PFLANZEN-Attacken, und\l"
+	.string "FLUG-Attacken reißen seine Aura auf.\l"
+	.string "Ich heile noch einmal dein Team!$"
+
+Mossgrove_TrialWoods_Text_RedFungi_DE:
+	.string "Rote Pilze. Sie leuchten nicht. Einer\n"
+	.string "davon… blinzelt?$"
+
+Mossgrove_TrialWoods_Text_Rhyme_DE:
+	.string "“Zuerst der MORGENTAU, ganz rein, dann\n"
+	.string "rühr den LEUCHTPILZ mit hinein.\p"
+	.string "“Der HONIG süßt, das HARZ hält fest, die\n"
+	.string "MINZE weckt, was schlafen lässt.\p"
+	.string "“Die SONNENBLÜTE kommt zum Schluss\n"
+	.string "und schickt dem TOTEM einen Gruß.”$"
+
+Mossgrove_TrialWoods_Text_Rhyme0_DE:
+	.string "Und jetzt hör gut zu. Dieser alte Spruch\n"
+	.string "verrät dir, was du brauchst und in\l"
+	.string "welcher Reihenfolge:$"
+
+Mossgrove_TrialWoods_Text_RunaAfter_DE:
+	.string "Der Spruch steht auch auf dem Schild\n"
+	.string "neben dem ALTAR. Wenn du etwas\l"
+	.string "verwechselst, fang einfach noch mal\l"
+	.string "an.$"
+
+Mossgrove_TrialWoods_Text_RunaDefeat_DE:
+	.string "Du meinst es wirklich ernst!$"
+
+Mossgrove_TrialWoods_Text_RunaIntro_DE:
+	.string "Halt! Dort vorn liegt der ALTAR. Ich\n"
+	.string "passe auf, dass niemand das TOTEM nur\l"
+	.string "zum Spaß weckt!$"
+
+Mossgrove_TrialWoods_Text_Rustling_DE:
+	.string "Der Boden bebt… Von überall her fliegen\n"
+	.string "Blüten heran!$"
+
+Mossgrove_TrialWoods_Text_ScentHeals_DE:
+	.string "Der Duft gibt deinen POKéMON neue\n"
+	.string "Kraft!$"
+
+Mossgrove_TrialWoods_Text_SignRecipe_DE:
+	.string "In das Holz ist ein alter Spruch\n"
+	.string "geschnitzt:$"
+
+Mossgrove_TrialWoods_Text_SignTrial_DE:
+	.string "BLÜTENWALD\p"
+	.string "Ort der ersten Totem-Prüfung\p"
+	.string "NORDOSTEN: ALTAR\p"
+	.string "SÜDOSTEN: TEICH$"
+
+Mossgrove_TrialWoods_Text_Step1_DE:
+	.string "Klare Tropfen sammeln sich am Boden\n"
+	.string "der Schale.$"
+
+Mossgrove_TrialWoods_Text_Step2_DE:
+	.string "Das Wasser beginnt zu leuchten!$"
+
+Mossgrove_TrialWoods_Text_Step3_DE:
+	.string "Es duftet süß. Ein paar Blätter fangen\n"
+	.string "an zu rascheln.$"
+
+Mossgrove_TrialWoods_Text_Step4_DE:
+	.string "Der Sud wird dickflüssig und golden.$"
+
+Mossgrove_TrialWoods_Text_Step5_DE:
+	.string "Ein frischer Windhauch weht über die\n"
+	.string "Lichtung.$"
+
+Mossgrove_TrialWoods_Text_Step6_DE:
+	.string "Die Blüte schmilzt wie Sonnenlicht. Der\n"
+	.string "Duft steigt auf und erfüllt den ganzen\l"
+	.string "Wald!$"
+
+Mossgrove_TrialWoods_Text_Stump_DE:
+	.string "Aus dem Baumstumpf wächst eine\n"
+	.string "knorrige Wurzel. Sie riecht furchtbar\l"
+	.string "bitter.$"
+
+Mossgrove_TrialWoods_Text_StumpEmpty_DE:
+	.string "An dem Baumstumpf wächst nur noch\n"
+	.string "Moos.$"
+
+Mossgrove_TrialWoods_Text_Task_DE:
+	.string "Das ist deine Prüfung: Finde SECHS\n"
+	.string "Zutaten und leg sie im Norden in die\l"
+	.string "Schale auf dem ALTAR, und zwar in der\l"
+	.string "richtigen Reihenfolge.\p"
+	.string "Manche wachsen hier, manche gehören\n"
+	.string "POKéMON, und manche stecken in den\l"
+	.string "Taschen von TRAINERN. Nimm das hier\l"
+	.string "dafür!$"
+
+Mossgrove_TrialWoods_Text_TillAfter_DE:
+	.string "Meine Hand klebt immer noch am\n"
+	.string "Kescher. Na ja.$"
+
+Mossgrove_TrialWoods_Text_TillDefeat_DE:
+	.string "Platt gemacht!$"
+
+Mossgrove_TrialWoods_Text_TillGives_DE:
+	.string "Versprochen ist versprochen. Dieses\n"
+	.string "HARZ kommt vom ältesten Baum im Wald.\l"
+	.string "Es klebt an allem!$"
+
+Mossgrove_TrialWoods_Text_TillIntro_DE:
+	.string "Ich habe etwas Goldenes gefunden! Das\n"
+	.string "kriegst du nur, wenn du meine Käfer\l"
+	.string "besiegst!$"
+
+Mossgrove_TrialWoods_Text_TotemAppears_DE:
+	.string "TOTEM-DRESSELLA tanzt aus dem\n"
+	.string "Blütenmeer und fordert dich heraus!$"
+
+Mossgrove_TrialWoods_Text_TotemBeaten_DE:
+	.string "DRESSELLA macht einen Knicks vor dir.\n"
+	.string "Du hast seine Prüfung bestanden!$"
+
+Mossgrove_TrialWoods_Text_TotemLost_DE:
+	.string "DRESSELLA wendet sich ab und\n"
+	.string "verschwindet zwischen den Blüten.\p"
+	.string "Doch der Duft hängt noch in der Luft…$"
+
+Mossgrove_TrialWoods_Text_WhatNext_DE:
+	.string "Was kommt in die Schale?$"
+
+Mossgrove_TrialWoods_Text_WrongPart_DE:
+	.string "Pffft! Der Sud zischt und wird grau.\n"
+	.string "Das war falsch!\p"
+	.string "Zum Glück ist im KORB noch genug übrig.\n"
+	.string "Noch mal von vorn?$"
+
+Mossgrove_TrialWoods_Text_YouDidIt_DE:
+	.string "Ich habe alles gesehen! So hat\n"
+	.string "DRESSELLA seit Jahren nicht mehr\l"
+	.string "getanzt!\p"
+	.string "{PLAYER}, du hast die PFLANZEN-PRÜFUNG\n"
+	.string "bestanden! Nimm das hier. Es lag\l"
+	.string "zwischen den Blütenblättern.$"
 
 MoveRelearner_Text_AnythingElse_DE:
 	.string "Kann ich sonst noch etwas für dich\n"

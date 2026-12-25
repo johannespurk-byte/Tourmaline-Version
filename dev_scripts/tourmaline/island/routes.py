@@ -4,6 +4,7 @@
 import make_world as mw
 from mapkit import *
 import lab
+import trial
 
 world = mw.main()
 walk, far = world.check()
@@ -13,6 +14,7 @@ G1, G2, G3, G4 = ('Mossgrove_House%d' % i for i in (1, 2, 3, 4))
 IDS.update({WEST: 'MAP_CORALIA_ISLE_WEST_BEACH', SOUTH: 'MAP_CORALIA_ISLE_SOUTH_BEACH', COAST: 'MAP_CORALIA_ISLE_COAST', TRAIL: 'MAP_CORALIA_ISLE_TRAIL', GROVE: 'MAP_MOSSGROVE',
             PC1: 'MAP_MOSSGROVE_POKEMON_CENTER_1F', PC2: 'MAP_MOSSGROVE_POKEMON_CENTER_2F', MART: 'MAP_MOSSGROVE_MART', HERBS: 'MAP_MOSSGROVE_HERB_SHOP',
             G1: 'MAP_MOSSGROVE_HOUSE1', G2: 'MAP_MOSSGROVE_HOUSE2', G3: 'MAP_MOSSGROVE_HOUSE3', G4: 'MAP_MOSSGROVE_HOUSE4'})
+IDS[trial.WOODS] = 'MAP_MOSSGROVE_TRIAL_WOODS'
 BEACH_MUSIC, FOREST_MUSIC = 'MUS_TM_CORALIA_BEACH', 'MUS_TM_CORALIA_FOREST'
 problems, taken = [], {}
 
@@ -588,8 +590,10 @@ outdoor(GROVE, [
     obj('WOMAN_2', 115, 37, 'WANDER_LEFT_AND_RIGHT', '@Woman', rx=2),
     mon('SHROOMISH', 107, 32, 'WANDER_AROUND', '@Shroomish', 1, 1),
     mon('HOOTHOOT', 130, 37, 'FACE_DOWN', '@Hoothoot'),
+    obj('GIRL_3', 127, 30, 'LOOK_AROUND', '@Sister'), obj('MAN_3', 111, 22, 'FACE_UP', '@Father')] +
+    [mon('TANGELA', *c, 'FACE_LEFT', '@Tangela', flag='FLAG_TEMP_HIDE_TANGELA') for c in mw.WOODS_GATE] + [
     light(109, 25), light(119, 25), light(109, 39), light(122, 39)], [
-    sign(*S['grove'], '@SignVillage'), sign(*S['arena'], '@SignArena')] + many(mw.ARENA_DOOR, '@ArenaDoor') + many([(116, 30), (117, 30)], '@Well'),
+    sign(*S['grove'], '@SignVillage'), sign(*S['arena'], '@SignArena'), sign(*S['woods'], '@SignWoods')] + many(mw.ARENA_DOOR, '@ArenaDoor') + many([(116, 30), (117, 30)], '@Well'),
     [warp(*D['center'], PC1, 0), warp(*D['mart'], MART, 0), warp(*D['herbs'], HERBS, 0), warp(*D['house1'], G1, 0), warp(*D['house2'], G2, 0), warp(*D['house3'], G3, 0), warp(*D['house4'], G4, 0)],
     section='MAPSEC_MOSSGROVE', music='MUS_TM_MOSSGROVE', kind='TOWN',
     coords=[dict(type='trigger', x=97, y=24 + i, elevation=3, var='VAR_CORALIA_LAB', var_value='3', script='@RivalsTrigger%d' % i) for i in range(lab.GATE)])
@@ -601,8 +605,9 @@ write_scripts(GROVE, r'''
 @@_OnTransition:
 	setflag FLAG_VISITED_MOSSGROVE
 	call @@_EventScript_ShowRivals
+	call_if_ge VAR_CORALIA_TRIAL, 1, @@_EventScript_OpenWoods
 	end
-''' + lab.rivals_grove() + r'''
+''' + lab.rivals_grove() + trial.GATE_SCRIPT + r'''
 @ The inside of the GYM does not exist yet: the doors are only signs
 @@_EventScript_ArenaDoor::
 	lockall
@@ -639,8 +644,8 @@ write_scripts(GROVE, r'''
 @@_EventScript_Leppa::
 	setvar VAR_0x8006, ITEM_LEPPA_BERRY
 	return
-''' + talk('ArenaGuide', 'Boy', 'OldMan', 'Woman') + cry('Shroomish', 'SHROOMISH') + cry('Hoothoot', 'HOOTHOOT') + read('SignVillage', 'SignArena', 'Well'), [
-] + lab.GROVE_TEXTS + [
+''' + talk('ArenaGuide', 'Boy', 'OldMan', 'Woman', 'Sister', 'Father') + cry('Shroomish', 'SHROOMISH') + cry('Hoothoot', 'HOOTHOOT') + read('SignVillage', 'SignArena', 'SignWoods', 'Well'), [
+] + lab.GROVE_TEXTS + trial.GATE_TEXTS + [
     ('ArenaDoor', "The door is locked.\\p“The GYM LEADER is on a journey. The GYM opens when the leaves dance!”", "Die Tür ist abgeschlossen.\\p“ARENALEITUNG auf Reisen. Die ARENA öffnet, wenn die Blätter tanzen!”"),
     ('ArenaGuide', "A GYM in the middle of the woods, isn't it splendid?\\pUnfortunately, it's still closed. The LEADER has gone on a journey to train. Come back later, once you're stronger!",
      "Eine ARENA mitten im Wald, ist das nicht prächtig?\\pLeider ist sie noch geschlossen. Die ARENALEITUNG trainiert auf Reisen. Komm später wieder, wenn du stärker bist!"),
@@ -726,10 +731,9 @@ write_scripts(G3, PLAIN + present('Granny', 'FLAG_RECEIVED_MOSSGROVE_LEFTOVERS',
     ('Granny', "Have you walked all the way from the coast? Oh dear, you must be starving!\\pI've cooked for twelve, as always. Take the rest with you!", "Bist du den ganzen Weg von der Küste hergelaufen? Ach je, du musst ja völlig verhungert sein!\\pIch habe wie immer für zwölf gekocht. Nimm die Reste mit!"),
     ('GrannyAfter', "If a POKéMON holds the LEFTOVERS, it nibbles at them during the whole battle.", "Trägt ein POKéMON die ÜBERRESTE, knabbert es den ganzen Kampf über daran."),
     ('Munchlax', "MUNCHLAX: Munch, munch!\\pIt looks at the LEFTOVERS with sad eyes.", "MAMPFAXO: Mampf, mampf!\\pEs schaut den ÜBERRESTEN traurig nach.")])
-write_map(G4, 'LAYOUT_HOUSE3', [warp(3, 7, GROVE, 6), warp(4, 7, GROVE, 6)], [obj('GIRL_3', 6, 5, 'FACE_LEFT', '@Sister'), obj('MAN_3', 2, 5, 'FACE_RIGHT', '@Father')], **INSIDE)
-write_scripts(G4, PLAIN + talk('Sister', 'Father'), [
-    ('Sister', "The GYM LEADER lives next door to the forest. In the forest, that is!\\pBefore the journey, the LEADER trained out there every night, even in the rain.", "Die ARENALEITUNG wohnt gleich neben dem Wald. Also, im Wald!\\pVor der Reise hat sie jede Nacht da draußen trainiert, sogar bei Regen."),
-    ('Father', "I look after the GYM's garden until it opens again. The plants are getting a bit… lively.", "Ich kümmere mich um den Garten der ARENA, bis sie wieder öffnet. Die Pflanzen werden langsam etwas… lebhaft.")])
+import sys
+trial.house(sys.modules[__name__])
+trial.woods(sys.modules[__name__])
 lab.write_lab()
 if problems:
     raise SystemExit('\n'.join(problems))

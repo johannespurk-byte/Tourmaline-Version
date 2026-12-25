@@ -28,7 +28,7 @@ Route110_TrickHousePuzzle4_EventScript_Paula::
 	end
 
 Route110_TrickHousePuzzle4_Text_WroteSecretCodeLockOpened:
-	tm_de 3327
+	tm_de 3413
 	.string "{PLAYER} wrote down the secret code\n"
 	.string "on the door.\p"
 	.string "“TRICK MASTER is cool.”\n"
@@ -36,45 +36,45 @@ Route110_TrickHousePuzzle4_Text_WroteSecretCodeLockOpened:
 	.string "The lock clicked open!$"
 
 Route110_TrickHousePuzzle4_Text_CoraIntro:
-	tm_de 3322
+	tm_de 3408
 	.string "It's too much bother to think this out.\n"
 	.string "I only wanted to battle!$"
 
 Route110_TrickHousePuzzle4_Text_CoraDefeat:
-	tm_de 3321
+	tm_de 3407
 	.string "Even though I lost, I still like battling\n"
 	.string "the best!$"
 
 Route110_TrickHousePuzzle4_Text_CoraPostBattle:
-	tm_de 3323
+	tm_de 3409
 	.string "Wouldn't you agree? You would go\n"
 	.string "anywhere if TRAINERS were there.$"
 
 Route110_TrickHousePuzzle4_Text_YujiIntro:
-	tm_de 3329
+	tm_de 3415
 	.string "Heh! Boulders like this, I can brush\n"
 	.string "aside with one finger!$"
 
 Route110_TrickHousePuzzle4_Text_YujiDefeat:
-	tm_de 3328
+	tm_de 3414
 	.string "I can push boulders, but I can't solve\n"
 	.string "the puzzle…$"
 
 Route110_TrickHousePuzzle4_Text_YujiPostBattle:
-	tm_de 3330
+	tm_de 3416
 	.string "It's not good enough to be brawny…\n"
 	.string "You have to use your head. Be brainy!$"
 
 Route110_TrickHousePuzzle4_Text_PaulaIntro:
-	tm_de 3325
+	tm_de 3411
 	.string "The TRICK HOUSE is getting trickier,\n"
 	.string "isn't it?$"
 
 Route110_TrickHousePuzzle4_Text_PaulaDefeat:
-	tm_de 3324
+	tm_de 3410
 	.string "Aaak!$"
 
 Route110_TrickHousePuzzle4_Text_PaulaPostBattle:
-	tm_de 3326
+	tm_de 3412
 	.string "Has anyone made it to the end?$"
 

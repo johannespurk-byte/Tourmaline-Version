@@ -10,14 +10,14 @@ PetalburgCity_House2_EventScript_SchoolKid::
 	end
 
 PetalburgCity_House2_Text_NormanBecameGymLeader:
-	tm_de 2651
+	tm_de 2737
 	.string "NORMAN became our town's new\n"
 	.string "GYM LEADER.\p"
 	.string "I think he called his family over from\n"
 	.string "somewhere far away.$"
 
 PetalburgCity_House2_Text_BattledNormanOnce:
-	tm_de 2650
+	tm_de 2736
 	.string "I battled NORMAN once, but, whew,\n"
 	.string "he was way too strong.\p"
 	.string "How would I put it?\p"

@@ -246,18 +246,18 @@ NewMauville_Inside_EventScript_DefeatedVoltorb3::
 	end
 
 NewMauville_Inside_Text_GeneratorRadiatingHeat:
-	tm_de 2520
+	tm_de 2606
 	.string "The generator is radiating heat that\n"
 	.string "can be felt even at a distance.\p"
 	.string "It looks like it should be turned off\n"
 	.string "as soon as possible.$"
 
 NewMauville_Inside_Text_GeneratorQuietedDown:
-	tm_de 2519
+	tm_de 2605
 	.string "The generator quieted down.$"
 
 NewMauville_Inside_Text_SteppedOnSwitchGeneratorStopped:
-	tm_de 2521
+	tm_de 2607
 	.string "{PLAYER} stepped on the switch.\p"
 	.string "Click…\p"
 	.string "… … … … … … … …\n"

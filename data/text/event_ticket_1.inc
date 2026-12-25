@@ -39,11 +39,11 @@ EventTicket_Text_AsYouLike:
 	.string "Aye, right, as you like, then.$"
 
 SouthernIsland_Interior_Text_Sign:
-	tm_de 5356
+	tm_de 5442
 	.string "“All dreams are but another reality.\n"
 	.string "Never forget…”$"
 
 SouthernIsland_Exterior_Text_Sign:
-	tm_de 5355
+	tm_de 5441
 	.string "“Those whose memories fade seek to\n"
 	.string "carve them in their hearts…”$"

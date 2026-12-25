@@ -10,12 +10,12 @@ RustboroCity_Flat2_3F_EventScript_Woman::
 	end
 
 RustboroCity_Flat2_3F_Text_PresidentCollectsRareStones:
-	tm_de 4601
+	tm_de 4687
 	.string "DEVON's PRESIDENT likes to collect\n"
 	.string "rare stones.$"
 
 RustboroCity_Flat2_3F_Text_PresidentsSonAlsoCollectsRareStones:
-	tm_de 4602
+	tm_de 4688
 	.string "I think the PRESIDENT's son also\n"
 	.string "collects rare stones.$"
 

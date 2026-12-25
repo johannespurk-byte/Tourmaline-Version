@@ -1014,6 +1014,7 @@ static void ApPlacesFrame(void)
 // 24: the start of the game: nightmare, house, the way to the laboratory with LINNEA, both battles there, then all five trainers to MOSSGROVE
 // 26: the sights of the isle: camp fire, sand castles, lighthouse, waterfall, shops, a visible wild POKéMON, a save from the old isle
 #include "tourmaline_nightmare.h"
+#include "tourmaline_boss.h"
 #include "field_message_box.h"
 #include "field_name_box.h"
 #include "event_scripts.h"
@@ -1070,12 +1071,27 @@ static const s16 sWay[][3] =
     WARP(MAP_MOSSGROVE_HERB_SHOP, 3, 5), SHOT, WALK(3, 4), KEY(DPAD_UP), KEY(A_BUTTON), SHOT, WARP(MAP_MOSSGROVE_MART, 4, 3), KEY(DPAD_LEFT), SHOT, WALK(3, 3), KEY(DPAD_LEFT), KEY(A_BUTTON),
     WARP(MAP_MOSSGROVE_HOUSE1, 3, 6), SHOT, WARP(MAP_MOSSGROVE_HOUSE2, 3, 6), SHOT, WARP(MAP_MOSSGROVE_HOUSE3, 3, 6), SHOT, WARP(MAP_MOSSGROVE_HOUSE4, 3, 6), SHOT,
     OLDSAVE, WAIT(200), SHOT,
+#elif defined(AP_ALTAR) // only the end of the trial: the altar with all ingredients, twice, because the first battle may be lost (AP_LOSE_TOTEM)
+    GIVE, WARP(MAP_MOSSGROVE_TRIAL_WOODS, 24, 7), WAIT(60), WALK(24, 6), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(200), SHOT,
+    WARP(MAP_MOSSGROVE_TRIAL_WOODS, 23, 7), WAIT(60), WALK(23, 6), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(200), SHOT, HAS(ITEM_LEAF_STONE),
+#elif defined(AP_TRIAL) // SILVAN, the woods of the first totem trial, all ingredients, the altar and the totem
+    GIVE, WARP(MAP_MOSSGROVE, 36, 20), WAIT(60), WALK(37, 20), SHOT, KEY(DPAD_RIGHT), KEY(A_BUTTON), WAIT(30),
+    WARP(MAP_MOSSGROVE_HOUSE4, 3, 6), WAIT(60), WALK(7, 6), WALK(7, 5), SHOT, KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), SHOT, WALK(7, 6), WALK(3, 6), WALK(3, 7), PUSH(DPAD_DOWN),
+    WALK(28, 33), WALK(28, 20), WALK(39, 20), SHOT, PUSH(DPAD_RIGHT), WALK(1, 20), WALK(2, 20), WAIT(60), SHOT, KEY(DPAD_UP), WALK(3, 20), WALK(4, 20), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60),
+    WALK(6, 20), WALK(6, 31), KEY(DPAD_LEFT), KEY(A_BUTTON), WAIT(30), WALK(6, 34), WALK(5, 34), SHOT, KEY(DPAD_LEFT), KEY(A_BUTTON), WAIT(60), WALK(6, 34), WALK(6, 36), WALK(7, 36), KEY(DPAD_DOWN), KEY(A_BUTTON), WAIT(60),
+    WALK(10, 36), KEY(DPAD_RIGHT), KEY(A_BUTTON), WAIT(30), WALK(6, 36), WALK(6, 8), SHOT, KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), SHOT,
+    WALK(6, 20), WALK(22, 20), WALK(22, 17), WALK(28, 17), SHOT, KEY(DPAD_DOWN), KEY(A_BUTTON), WAIT(60), WALK(36, 17), WALK(36, 12), WALK(37, 12), WAIT(60), SHOT, WALK(37, 10), WALK(43, 10), KEY(DPAD_RIGHT), KEY(A_BUTTON), WAIT(60),
+    WALK(43, 14), KEY(DPAD_RIGHT), KEY(A_BUTTON), WAIT(30), WALK(36, 14), WALK(36, 17), WALK(22, 17), WALK(22, 24), WALK(36, 24), WALK(36, 26), WALK(37, 26), WAIT(60), SHOT, WALK(37, 25), WALK(44, 25), WALK(44, 33), SHOT, KEY(DPAD_RIGHT), KEY(A_BUTTON), WAIT(60),
+    WALK(44, 25), WALK(36, 25), WALK(36, 24), WALK(22, 24), WALK(22, 20), WALK(6, 20), WALK(6, 8), WALK(10, 8), WALK(10, 7), SHOT, KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60),
+    WALK(10, 8), WALK(6, 8), WALK(6, 20), WALK(22, 20), WALK(22, 9), WAIT(60), WALK(22, 6), SHOT, KEY(DPAD_UP), KEY(A_BUTTON), WAIT(200), SHOT,
+    WARP(MAP_MOSSGROVE_TRIAL_WOODS, 23, 7), WAIT(60), WALK(23, 6), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(200), SHOT, HAS(ITEM_LEAF_STONE),
+    WARP(MAP_MOSSGROVE_HOUSE4, 7, 6), WAIT(60), WALK(7, 5), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), SHOT,
 #elif defined(AP_GROVE) // the way inland with its trainers and both rivals at the entrance of MOSSGROVE
 #ifdef AP_RETRY
     GIVE, WARP(MAP_CORALIA_ISLE_TRAIL, 66, 19), WAIT(60), PUSH(DPAD_RIGHT), WAIT(60), SHOT, WALK(17, 18), SHOT,
 #endif
     GIVE, WARP(MAP_CORALIA_ISLE_TRAIL, 18, 37), WAIT(60), WALK(18, 36), SHOT, WALK(18, 33), SHOT, WALK(18, 26), WALK(30, 26), SHOT, WALK(38, 26), WALK(38, 25), WALK(48, 25), SHOT,
-    WALK(56, 25), WALK(56, 24), SHOT, WALK(59, 24), WALK(59, 18), WALK(66, 18), SHOT, PUSH(DPAD_RIGHT), WAIT(60), SHOT, WALK(17, 18), SHOT, WALK(17, 28), WALK(14, 28), WALK(14, 27), SHOT, PUSH(DPAD_UP), SHOT,
+    WALK(56, 25), WALK(56, 24), SHOT, WALK(59, 24), WALK(59, 18), WALK(66, 18), SHOT, PUSH(DPAD_RIGHT), WAIT(60), SHOT, WALK(17, 18), SHOT, WALK(17, 28), WALK(14, 28), WALK(14, 27), SHOT, PUSH(DPAD_UP), SHOT, HAS(ITEM_POKE_VIAL),
     WARP(MAP_CORALIA_ISLE_LAB, 6, 8), SHOT, WARP(MAP_CORALIA_ISLE_LAB, 2, 8), KEY(DPAD_LEFT), SHOT,
 #elif defined(AP_OLD_BOAT) // a game that has been to LITTLEROOT TOWN before: the boat is still there
     WAIT(60), WARP(MAP_CORALIA_ISLE_SOUTH_BEACH, 44, 15), WAIT(60), WALK(44, 19), WALK(45, 19), SHOT,
@@ -1146,7 +1162,26 @@ static void ApStartFrame(void)
         if (sLocked % 90 == 89 && (gMain.callback2 != CB2_Overworld || sLocked < 14000))
             ApDumpScreen(10000 + sFrame);
         if (sLocked % (gMain.inBattle ? 20 : 90) == 0)
-            gMain.newKeys = sLocked > 1500 && !gMain.inBattle && map != MAP_CORALIA_ISLE_LAB ? B_BUTTON : A_BUTTON; // B: out of the shops
+            gMain.newKeys = sLocked > 1500 && !gMain.inBattle && map != MAP_CORALIA_ISLE_LAB && map != MAP_MOSSGROVE_TRIAL_WOODS && map != MAP_MOSSGROVE_HOUSE4 ? B_BUTTON : A_BUTTON; // B: out of the shops
+#ifdef AP_WRONG // mix up the ingredients
+        static u8 sWrong;
+        if (map == MAP_MOSSGROVE_TRIAL_WOODS && !gMain.inBattle && gSpecialVar_0x8009 == 2 && sLocked % 90 == 80 && sWrong < 4 && ++sWrong)
+            gMain.newKeys = gMain.newAndRepeatedKeys = DPAD_DOWN;
+#endif
+#ifdef AP_LOSE_TOTEM // lose the first battle against the totem
+        static bool8 sLost;
+        if (gMain.inBattle && Tourmaline_IsTotemActive() && !sLost && gMain.callback2 == BattleMainCB2)
+        {
+            gBattleMons[1].hp = gBattleMons[1].maxHP;
+            if (gBattleMons[0].hp > 1)
+                gBattleMons[0].hp = 1;
+        }
+        else if (!gMain.inBattle && map != MAP_MOSSGROVE_TRIAL_WOODS && VarGet(VAR_CORALIA_TRIAL) == 3)
+            sLost = TRUE;
+        if (gMain.inBattle && Tourmaline_IsTotemActive() && !sLost)
+            ;
+        else
+#endif
 #ifdef AP_LOSE_LAB // lose the battle in the laboratory
         if (gMain.inBattle && map == MAP_CORALIA_ISLE_LAB && gMain.callback2 == BattleMainCB2)
         {
@@ -1158,6 +1193,12 @@ static void ApStartFrame(void)
 #endif
         if (gMain.inBattle && gBattleMons[1].hp > 1 && gMain.callback2 == BattleMainCB2)
             gBattleMons[1].hp = 1;
+#ifdef AP_LOSE_TOTEM
+        if (gMain.inBattle && Tourmaline_IsTotemActive() && sLost && gBattleMons[0].hp != 0)
+#else
+        if (gMain.inBattle && Tourmaline_IsTotemActive() && gBattleMons[0].hp != 0) // the SWAMPERT is weak against LILLIGANT
+#endif
+            gBattleMons[0].hp = gBattleMons[0].maxHP, gBattleMons[0].defense = gBattleMons[0].spDefense = 9999;
 #if TOURMALINE_AUTOPILOT == 27
         if (gMain.inBattle && gMain.callback2 == BattleMainCB2)
         {
@@ -1252,6 +1293,12 @@ static void ApStartFrame(void)
         VarSet(VAR_CORALIA_ROUTES, 2);
 #ifdef AP_GROVE
         VarSet(VAR_CORALIA_LAB, 3);
+#endif
+#ifdef AP_ALTAR
+        VarSet(VAR_CORALIA_TRIAL, 2);
+        for (i = FLAG_TRIAL_DEW; i <= FLAG_TRIAL_NETTLE; i++)
+            FlagSet(i);
+        FlagSet(FLAG_TRIAL_ROOT);
 #endif
 #ifdef AP_RETRY
         SetTrainerFlag(TRAINER_ISLE_LINNEA_2); // lost against CORVIN after beating her

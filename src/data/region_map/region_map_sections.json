@@ -1670,6 +1670,14 @@
       "y": 12,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_BLOSSOM_WOODS",
+      "name": "{TM_DE}BLOSSOM WOODS$BLÜTENWALD",
+      "x": 2,
+      "y": 12,
+      "width": 1,
+      "height": 1
     }
   ]
 }

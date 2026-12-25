@@ -273,7 +273,7 @@ SlateportCity_BattleTentLobby_EventScript_ExitRules::
 	end
 
 SlateportCity_BattleTentLobby_Text_CouldntFindMonForMe:
-	tm_de 4944
+	tm_de 5030
 	.string "So, like, I couldn't find myself any\n"
 	.string "POKéMON that were, like, for me.\p"
 	.string "So, I figured, like, hey, I should file\n"
@@ -284,7 +284,7 @@ SlateportCity_BattleTentLobby_Text_CouldntFindMonForMe:
 	.string "Just, you know, take this!$"
 
 SlateportCity_BattleTentLobby_Text_ExplainTorment:
-	tm_de 4945
+	tm_de 5031
 	.string "That's, like, TM41, you know?\n"
 	.string "Hey, it's TORMENT, you hearing me?\p"
 	.string "Like, it won't let the other guy\n"
@@ -293,7 +293,7 @@ SlateportCity_BattleTentLobby_Text_ExplainTorment:
 	.string "I'm not laying a torment on you!$"
 
 SlateportCity_BattleTentLobby_Text_IllTryUsingBugMons:
-	tm_de 4946
+	tm_de 5032
 	.string "I don't really like BUG POKéMON,\n"
 	.string "but maybe I'll try using some for\l"
 	.string "a change of pace.\p"
@@ -301,12 +301,12 @@ SlateportCity_BattleTentLobby_Text_IllTryUsingBugMons:
 	.string "them!$"
 
 SlateportCity_BattleTentLobby_Text_BattleEvenWithoutToughMons:
-	tm_de 4943
+	tm_de 5029
 	.string "You can battle all you want here even\n"
 	.string "if you don't have any tough POKéMON.$"
 
 SlateportCity_BattleTentLobby_Text_NiceIfMoreSelection:
-	tm_de 4947
+	tm_de 5033
 	.string "Wouldn't it be nice if they had more of\n"
 	.string "a selection?$"
 

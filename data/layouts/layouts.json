@@ -9466,6 +9466,17 @@
       "border_filepath": "data/layouts/TmGroveMart/border.bin",
       "blockdata_filepath": "data/layouts/TmGroveMart/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_GROVE_TRIAL",
+      "name": "TmGroveTrial_Layout",
+      "width": 48,
+      "height": 40,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TmGrove",
+      "border_filepath": "data/layouts/TmGroveTrial/border.bin",
+      "blockdata_filepath": "data/layouts/TmGroveTrial/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

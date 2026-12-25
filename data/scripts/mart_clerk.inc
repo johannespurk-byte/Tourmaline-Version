@@ -1,14 +1,14 @@
 gText_HowMayIServeYou::
-	tm_de 5930
+	tm_de 6016
 	.string "Welcome!\p"
 	.string "How may I serve you?$"
 
 gText_PleaseComeAgain::
-	tm_de 5961
+	tm_de 6047
 	.string "Please come again!$"
 
 gText_PlayerWhatCanIDoForYou::
-	tm_de 5959
+	tm_de 6045
 	.string "{PLAYER}{KUN}, welcome!\p"
 	.string "What can I do for you?$"
 

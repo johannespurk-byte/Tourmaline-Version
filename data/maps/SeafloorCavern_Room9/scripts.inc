@@ -216,16 +216,16 @@ SeafloorCavern_Room9_Movement_Delay32:
 	step_end
 
 SeafloorCavern_Room9_Text_ArchieHoldItRightThere:
-	tm_de 4830
+	tm_de 4916
 	.string "{TM_NAME}ARCHIE: Hold it right there.$"
 
 SeafloorCavern_Room9_Text_ArchieSoItWasYou:
-	tm_de 4831
+	tm_de 4917
 	.string "{TM_NAME}ARCHIE: Fufufu…\n"
 	.string "So it was you, after all.$"
 
 SeafloorCavern_Room9_Text_ArchieBeholdKyogre:
-	tm_de 4827
+	tm_de 4913
 	.string "{TM_NAME}ARCHIE: Behold!\p"
 	.string "See how beautiful it is, the sleeping\n"
 	.string "form of the ancient POKéMON KYOGRE!\p"
@@ -233,7 +233,7 @@ SeafloorCavern_Room9_Text_ArchieBeholdKyogre:
 	.string "come…$"
 
 SeafloorCavern_Room9_Text_ArchieYouMustDisappear:
-	tm_de 4836
+	tm_de 4922
 	.string "{TM_NAME}ARCHIE: It surprises me, how you've\n"
 	.string "managed to chase me here.\p"
 	.string "But that's all over now.\p"
@@ -241,12 +241,12 @@ SeafloorCavern_Room9_Text_ArchieYouMustDisappear:
 	.string "you must disappear now!$"
 
 SeafloorCavern_Room9_Text_ArchieDefeat:
-	tm_de 4828
+	tm_de 4914
 	.string "What?!\n"
 	.string "I lost to a mere child like you?!$"
 
 SeafloorCavern_Room9_Text_ArchieWithThisRedOrb:
-	tm_de 4835
+	tm_de 4921
 	.string "{TM_NAME}ARCHIE: Fufufu…\p"
 	.string "I commend you. I must recognize that\n"
 	.string "you are truly gifted.\p"
@@ -255,24 +255,24 @@ SeafloorCavern_Room9_Text_ArchieWithThisRedOrb:
 	.string "With this RED ORB, I can make KYOGRE…$"
 
 SeafloorCavern_Room9_Text_RedOrbShinesByItself:
-	tm_de 4840
+	tm_de 4926
 	.string "The RED ORB suddenly began shining\n"
 	.string "by itself!$"
 
 SeafloorCavern_Room9_Text_ArchieWhereDidKyogreGo:
-	tm_de 4833
+	tm_de 4919
 	.string "{TM_NAME}ARCHIE: What?!\p"
 	.string "I didn't do anything.\n"
 	.string "Why did the RED ORB…\p"
 	.string "Where did KYOGRE go?$"
 
 SeafloorCavern_Room9_Text_ArchieAMessageFromOutside:
-	tm_de 4826
+	tm_de 4912
 	.string "{TM_NAME}ARCHIE: Hm? It's a message from our\n"
 	.string "members outside…$"
 
 SeafloorCavern_Room9_Text_ArchieWhatRainingTooHard:
-	tm_de 4832
+	tm_de 4918
 	.string "{TM_NAME}ARCHIE: Yes, what is it?\p"
 	.string "Hm…\n"
 	.string "It's raining heavily?\p"
@@ -289,7 +289,7 @@ SeafloorCavern_Room9_Text_ArchieWhatRainingTooHard:
 	.string "the situation!$"
 
 SeafloorCavern_Room9_Text_ArchieWhyDidKyogreDisappear:
-	tm_de 4834
+	tm_de 4920
 	.string "{TM_NAME}ARCHIE: There's something wrong…\p"
 	.string "The RED ORB is supposed to awaken\n"
 	.string "and control KYOGRE…\p"
@@ -298,7 +298,7 @@ SeafloorCavern_Room9_Text_ArchieWhyDidKyogreDisappear:
 	.string "Why?!$"
 
 SeafloorCavern_Room9_Text_MaxieWhatHaveYouWrought:
-	tm_de 4839
+	tm_de 4925
 	.string "{TM_NAME}MAXIE: What have you wrought?\p"
 	.string "ARCHIE… You've finally awoken KYOGRE,\n"
 	.string "haven't you?\p"
@@ -308,7 +308,7 @@ SeafloorCavern_Room9_Text_MaxieWhatHaveYouWrought:
 	.string "the deepening sea…$"
 
 SeafloorCavern_Room9_Text_ArchieDontGetAllHighAndMighty:
-	tm_de 4829
+	tm_de 4915
 	.string "{TM_NAME}ARCHIE: W-what?!\n"
 	.string "Don't get all high and mighty with me!\p"
 	.string "Wasn't it you, TEAM MAGMA, that\n"
@@ -318,7 +318,7 @@ SeafloorCavern_Room9_Text_ArchieDontGetAllHighAndMighty:
 	.string "I should be able to control it…$"
 
 SeafloorCavern_Room9_Text_MaxieWeDontHaveTimeToArgue:
-	tm_de 4838
+	tm_de 4924
 	.string "{TM_NAME}MAXIE: We don't have the time to\n"
 	.string "argue about it here!\p"
 	.string "Get outside and see for yourself!\p"
@@ -326,6 +326,6 @@ SeafloorCavern_Room9_Text_MaxieWeDontHaveTimeToArgue:
 	.string "world that we desired!$"
 
 SeafloorCavern_Room9_Text_MaxieComeOnPlayer:
-	tm_de 4837
+	tm_de 4923
 	.string "{TM_NAME}MAXIE: {PLAYER}, come on, you have\n"
 	.string "to get out of here, too!$"

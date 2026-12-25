@@ -556,9 +556,9 @@ def rivals_grove():
 """ % (GL, GC) + say('CORVIN', 'CorvinHeals') + '\tclosemessage\n' + HEAL + '\tplaybgm MUS_ENCOUNTER_BRENDAN, FALSE\n' + say('CORVIN', 'CorvinIntro') + """	closemessage
 	trainerbattle_no_intro TRAINER_ISLE_CORVIN_2, @@_Text_CorvinDefeat
 	lockall
-""" + say('CORVIN', 'CorvinAfter') + say('LINNEA', 'LinneaGoodbye') + '\tclosemessage\n' + HEAL + """	fadescreen FADE_TO_BLACK
-	removeobject %s
-	removeobject %s
+""" + say('CORVIN', 'CorvinAfter') + '\tcall_if_unset FLAG_RECEIVED_POKE_VIAL, @@_EventScript_GiveVial\n' + say('LINNEA', 'LinneaTalk') + say('CORVIN', 'CorvinTalk') + say('LINNEA', 'LinneaGoodbye') + '\tclosemessage\n' + HEAL + """	fadescreen FADE_TO_BLACK
+	removeobject """ + GL + """
+	removeobject """ + GC + """
 	setflag FLAG_TEMP_HIDE_LINNEA
 	setflag FLAG_TEMP_HIDE_CORVIN
 	clearflag FLAG_TEMP_HIDE_CORVIN_2
@@ -573,10 +573,31 @@ def rivals_grove():
 	setvar VAR_CORALIA_LAB, 4
 	return
 
+@ the prize for the victory
+@@_EventScript_GiveVial::
+	checkitem ITEM_POKE_VIAL
+	goto_if_eq VAR_RESULT, TRUE, @@_EventScript_HasVial
+""" + say('LINNEA', 'LinneaVial') + """	closemessage
+	giveitem ITEM_POKE_VIAL
+	closemessage
+""" + say('LINNEA', 'LinneaVialHow') + """@@_EventScript_HasVial::
+	setflag FLAG_RECEIVED_POKE_VIAL
+	return
+
+@ for games in which the two were beaten before they had the prize
+@@_EventScript_CorvinGivesVial::
+	checkitem ITEM_POKE_VIAL
+	goto_if_eq VAR_RESULT, TRUE, @@_EventScript_HasVial
+""" + say('CORVIN', 'CorvinVial') + """	closemessage
+	giveitem ITEM_POKE_VIAL
+	closemessage
+	setflag FLAG_RECEIVED_POKE_VIAL
+""" + say('CORVIN', 'CorvinTalk') + """	return
+
 @@_EventScript_CorvinArena::
 	lock
 	faceplayer
-""" % (GL, GC) + say('CORVIN', 'CorvinArena') + '\tclosemessage\n\tapplymovement LOCALID_MOSSGROVE_CORVIN_2, Common_Movement_FaceOriginalDirection\n\twaitmovement 0\n\trelease\n\tend\n' + movements()
+""" + '\tcall_if_unset FLAG_RECEIVED_POKE_VIAL, @@_EventScript_CorvinGivesVial\n' + say('CORVIN', 'CorvinArena') + '\tclosemessage\n\tapplymovement LOCALID_MOSSGROVE_CORVIN_2, Common_Movement_FaceOriginalDirection\n\twaitmovement 0\n\trelease\n\tend\n' + movements()
 
 
 GROVE_TEXTS = [
@@ -592,6 +613,11 @@ GROVE_TEXTS = [
     ('CorvinDefeat', "That… wasn't part of my plan.", "Das… war in meinem Plan nicht vorgesehen."),
     ('CorvinAfter', "Hmpf. You're getting better. That annoys me.\\pMy grandfather was the LEADER of the GYM here. One day, my name will be on the sign.\\pI'll go and have a look at it now.",
      "Hmpf. Du wirst besser. Das ärgert mich.\\pMein Großvater hat früher die ARENA hier geleitet. Eines Tages steht mein Name auf dem Schild.\\pIch gehe sie mir jetzt ansehen."),
+    ('LinneaVial', "A bet is a bet! And whoever beats us both gets our prize. We found it together, down at the lighthouse!", "Wette ist Wette! Und wer uns beide besiegt, bekommt unseren Preis. Den haben wir zusammen unten am Leuchtturm gefunden!"),
+    ('LinneaVialHow', "That's a POKéVIAL! Use it from your BAG, and your whole team is healthy again. Anywhere, and as often as you like!", "Das ist ein POKéVIAL! Benutz es aus deinem BEUTEL, und dein ganzes Team ist wieder fit. Überall und so oft du willst!"),
+    ('LinneaTalk', "Now have a good look around MOSSGROVE! You should talk to EVERYBODY here. The people know a lot, and some of them even have presents!", "Schau dich jetzt in Ruhe in MOOSHAIN um! Du solltest hier mit ALLEN Leuten reden. Sie wissen eine Menge, und manche haben sogar Geschenke!"),
+    ('CorvinTalk', "Go into the houses, too. Especially into the one in the far SOUTH EAST.\\pSomebody called SILVAN lives there. He knows about POKéMON that are stronger than all the others.", "Geh auch in die Häuser. Vor allem in das ganz unten rechts.\\pDort wohnt ein gewisser SILVAN. Er weiß etwas über POKéMON, die stärker sind als alle anderen."),
+    ('CorvinVial', "You again. LINNEA left something for you, and I'm supposed to hand it over: a POKéVIAL. It heals your whole team, as often as you like.", "Du schon wieder. LINNEA hat etwas für dich dagelassen, und ich soll es dir geben: ein POKéVIAL. Es heilt dein ganzes Team, so oft du willst."),
     ('LinneaGoodbye', "Then {PLAYER} gets to choose the ice cream!\\pI'll run back to the lighthouse, I want to see the sunset. But first, let me heal your POKéMON once more!",
      "Dann darf {PLAYER} das Eis aussuchen!\\pIch laufe zurück zum Leuchtturm, ich will den Sonnenuntergang sehen. Aber vorher heile ich noch schnell deine POKéMON!"),
     ('CorvinArena', "Closed. Of all days.\\pThen I'll train in the woods until it opens. And you'll still be my first opponent!", "Geschlossen. Ausgerechnet heute.\\pDann trainiere ich eben im Wald, bis sie öffnet. Und du bleibst trotzdem mein erster Gegner!"),

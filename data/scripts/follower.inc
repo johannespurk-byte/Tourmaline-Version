@@ -1,16 +1,16 @@
 gText_FollowerLovesYou::
-	tm_de 5926
+	tm_de 6012
 	.string "{STR_VAR_1} is regarding you with\nadoration!$"
 
 gText_FollowerLostInThought::
-	tm_de 5925
+	tm_de 6011
 	.string "{STR_VAR_1} seems lost in thought.$"
 
 gText_FollowerDefault::
 	.string "ERROR 404: Script not found.$"
 
 gText_WantsToFly::
-	tm_de 5990
+	tm_de 6076
 	.string "{STR_VAR_1} looks up at the\nsky restlessly.\pWould you like to use FLY?$"
 
 EventScript_Follower::

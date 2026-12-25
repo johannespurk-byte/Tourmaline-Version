@@ -21,8 +21,11 @@ FELDER (Pflicht: Name und Pic)
   Darunter eine Leerzeile, dann jedes Pokemon im Showdown-Format, dazwischen je eine Leerzeile.
   Alle Felder erklaert der Kopf von trainers.party.
 
-DIE RIVALEN: Fernawn, Kindlup oder Gillkin steht bei LINNEA und CORVIN fuer den Starter, der zu ihnen gehoert.
-CORVIN hat den, der den Starter des Spielers schlaegt, LINNEA den dritten.
+DIE RIVALEN haben fuer jeden Starter des Spielers ein eigenes Team:
+  ohne Endung = Spieler hat Fernawn,  _FIRE = Spieler hat Kindlup,  _WATER = Spieler hat Gillkin.
+  Welches gilt, sucht das Spiel selbst aus (Tourmaline_GetRivalTeam in src/tourmaline_island.c). Im Skript steht nur der Name ohne Endung.
+  CORVIN hat immer den Starter, der den des Spielers schlaegt, LINNEA den dritten.
+  Im LABOR verlernen ihre Starter alle Attacken vom eigenen Typ.
 */
 
 /* ----------------------------------------------------------------------------------------------------
@@ -38,7 +41,33 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move / Try To Faint
 
+Gillkin
+Level: 5
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_ISLE_LINNEA_LAB_FIRE ===
+Name: LINNEA
+Class: Rival
+Pic: Linnea
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
 Fernawn
+Level: 5
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_ISLE_LINNEA_LAB_WATER ===
+Name: LINNEA
+Class: Rival
+Pic: Linnea
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Kindlup
 Level: 5
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
@@ -47,7 +76,33 @@ Name: CORVIN
 Class: Rival
 Pic: Corvin
 Gender: Male
-Music: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Kindlup
+Level: 5
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_ISLE_CORVIN_1_FIRE ===
+Name: CORVIN
+Class: Rival
+Pic: Corvin
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Gillkin
+Level: 5
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_ISLE_CORVIN_1_WATER ===
+Name: CORVIN
+Class: Rival
+Pic: Corvin
+Gender: Male
+Music: Cool
 Double Battle: No
 AI: Check Bad Move / Try To Faint
 
@@ -68,7 +123,41 @@ Mareep
 Level: 8
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
+Gillkin
+Level: 9
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+
+=== TRAINER_ISLE_LINNEA_FIRE ===
+Name: LINNEA
+Class: Rival
+Pic: Linnea
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Marill
+Level: 8
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+
 Fernawn
+Level: 9
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+
+=== TRAINER_ISLE_LINNEA_WATER ===
+Name: LINNEA
+Class: Rival
+Pic: Linnea
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Eevee
+Level: 8
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+
+Kindlup
 Level: 9
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
@@ -89,7 +178,49 @@ Swablu
 Level: 9
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
+Gillkin
+Level: 10
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_ISLE_LINNEA_2_FIRE ===
+Name: LINNEA
+Class: Rival
+Pic: Linnea
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Marill
+Level: 9
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Skitty
+Level: 9
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
 Fernawn
+Level: 10
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_ISLE_LINNEA_2_WATER ===
+Name: LINNEA
+Class: Rival
+Pic: Linnea
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Eevee
+Level: 9
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Buneary
+Level: 9
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Kindlup
 Level: 10
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -103,6 +234,52 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint
 
 Rookidee
+Level: 10
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Nickit
+Level: 10
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Kindlup
+Level: 11
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_ISLE_CORVIN_2_FIRE ===
+Name: CORVIN
+Class: Rival
+Pic: Corvin
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Murkrow
+Level: 10
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Poochyena
+Level: 10
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Gillkin
+Level: 11
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_ISLE_CORVIN_2_WATER ===
+Name: CORVIN
+Class: Rival
+Pic: Corvin
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Starly
+Level: 10
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Houndour
 Level: 10
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -265,6 +442,87 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 Staryu
 Level: 10
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+/* ----------------------------------------------------------------------------------------------------
+   DIE ERSTE TOTEM-PRUEFUNG: SILVAN in MOOSHAIN und die Trainer im BLUETENWALD
+   ---------------------------------------------------------------------------------------------------- */
+
+=== TRAINER_ISLE_SILVAN ===
+Name: SILVAN
+Class: Grove Warden
+Pic: Silvan
+Gender: Male
+Music: Cool
+Battle Music: MUS_TM_VS_GYM_LEADER
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Skiddo
+Level: 11
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+Morelull
+Level: 12
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+Tangela @ Oran Berry
+Level: 13
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+=== TRAINER_ISLE_FLORA ===
+Name: FLORA
+Class: Aroma Lady
+Pic: Aroma Lady
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Budew
+Level: 10
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+
+Sunkern
+Level: 11
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+
+=== TRAINER_ISLE_TILL ===
+Name: TILL
+Class: Bug Catcher
+Pic: Bug Catcher
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Sewaddle
+Level: 10
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+
+Paras
+Level: 10
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+
+Cutiefly
+Level: 11
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+
+=== TRAINER_ISLE_RUNA ===
+Name: RUNA
+Class: Pkmn Ranger
+Pic: Pokemon Ranger F
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Cherubi
+Level: 11
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+
+Bounsweet
+Level: 12
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 /* ----------------------------------------------------------------------------------------------------
    TEAM LICHT

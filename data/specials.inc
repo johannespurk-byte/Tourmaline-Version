@@ -30,6 +30,7 @@ gSpecials::
 	def_special Tourmaline_BufferWonText
 	def_special Tourmaline_StartRaidBattle, waitstate=1
 	def_special Tourmaline_StartTotemBattle, waitstate=1
+	def_special Tourmaline_FinishTotem
 	def_special SetCableClubWarp
 	def_special DoCableClubWarp, waitstate=1
 	def_special ReturnFromLinkRoom, waitstate=1
@@ -649,3 +650,5 @@ gSpecials::
 	def_special StickerManGetBragFlags
 	def_special CheckAddCoins
 	def_special Tourmaline_SetCampfire
+	def_special Tourmaline_BufferTrialBasket
+	def_special Tourmaline_TrialPetals

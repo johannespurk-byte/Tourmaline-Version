@@ -50,6 +50,15 @@
 #define FLAG_TEMP_1E     (TEMP_FLAGS_START + 0x1E)
 #define FLAG_TEMP_1F     (TEMP_FLAGS_START + 0x1F)
 #define TEMP_FLAGS_END   FLAG_TEMP_1F
+// Tourmaline: who is where in the first totem trial
+#define FLAG_TEMP_HIDE_SILVAN         FLAG_TEMP_11
+#define FLAG_TEMP_HIDE_SILVAN_ALTAR   FLAG_TEMP_12
+#define FLAG_TEMP_HIDE_TOTEM          FLAG_TEMP_13
+#define FLAG_TEMP_HIDE_COMBEE         FLAG_TEMP_14
+#define FLAG_TEMP_HIDE_ODDISH_1       FLAG_TEMP_15
+#define FLAG_TEMP_HIDE_ODDISH_2       FLAG_TEMP_16
+#define FLAG_TEMP_HIDE_ODDISH_3       FLAG_TEMP_17
+#define FLAG_TEMP_HIDE_TANGELA        FLAG_TEMP_18
 #define NUM_TEMP_FLAGS   (TEMP_FLAGS_END - TEMP_FLAGS_START + 1)
 
 #if IS_FRLG
@@ -67,11 +76,11 @@
 #define FLAG_RECEIVED_CORALIA_ISLE_BERRIES 0x26 // Tourmaline
 #define FLAG_RECEIVED_CORALIA_ISLE_POTIONS 0x27 // Tourmaline
 #define FLAG_RECEIVED_CORALIA_ISLE_CHARM 0x28 // Tourmaline
-#define FLAG_UNUSED_0x029    0x29 // Unused Flag
-#define FLAG_UNUSED_0x02A    0x2A // Unused Flag
-#define FLAG_UNUSED_0x02B    0x2B // Unused Flag
-#define FLAG_UNUSED_0x02C    0x2C // Unused Flag
-#define FLAG_UNUSED_0x02D    0x2D // Unused Flag
+#define FLAG_TRIAL_ROOT 0x29 // Tourmaline: a wrong ingredient
+#define FLAG_TRIAL_MET_SILVAN 0x2A // Tourmaline
+#define FLAG_RECEIVED_POKE_VIAL 0x2B // Tourmaline: from the rivals in MOSSGROVE
+#define FLAG_ITEM_TRIAL_SUPER_POTION 0x2C // Tourmaline
+#define FLAG_ITEM_TRIAL_FRIEND_BALL 0x2D // Tourmaline
 #define FLAG_UNUSED_0x02E    0x2E // Unused Flag
 #define FLAG_UNUSED_0x02F    0x2F // Unused Flag
 #define FLAG_UNUSED_0x030    0x30 // Unused Flag
@@ -688,13 +697,13 @@
 #define FLAG_HIDDEN_ITEM_CORALIA_BEACH_BIG_PEARL                (FLAG_HIDDEN_ITEMS_START + 0x7E) // Tourmaline: CORALIA ISLE
 #define FLAG_HIDDEN_ITEM_CORALIA_COAST_HEART_SCALE              (FLAG_HIDDEN_ITEMS_START + 0x7F) // Tourmaline: CORALIA ISLE
 #define FLAG_RECEIVED_LINNEA_BELL                               0x274 // Tourmaline: CORALIA ISLE
-#define FLAG_UNUSED_0x275  0x275 // Unused Flag
-#define FLAG_UNUSED_0x276  0x276 // Unused Flag
-#define FLAG_UNUSED_0x277  0x277 // Unused Flag
-#define FLAG_UNUSED_0x278  0x278 // Unused Flag
-#define FLAG_UNUSED_0x279  0x279 // Unused Flag
-#define FLAG_UNUSED_0x27A  0x27A // Unused Flag
-#define FLAG_UNUSED_0x27B  0x27B // Unused Flag
+#define FLAG_TRIAL_DEW                                          0x275 // Tourmaline: the first totem trial (see trial.py)
+#define FLAG_TRIAL_GLOWCAP                                      0x276 // Tourmaline
+#define FLAG_TRIAL_HONEY                                        0x277 // Tourmaline
+#define FLAG_TRIAL_RESIN                                        0x278 // Tourmaline
+#define FLAG_TRIAL_MINT                                         0x279 // Tourmaline
+#define FLAG_TRIAL_PETAL                                        0x27A // Tourmaline
+#define FLAG_TRIAL_NETTLE                                       0x27B // Tourmaline: a wrong ingredient
 #define FLAG_UNUSED_0x27C  0x27C // Unused Flag
 #define FLAG_UNUSED_0x27D  0x27D // Unused Flag
 #define FLAG_UNUSED_0x27E  0x27E // Unused Flag

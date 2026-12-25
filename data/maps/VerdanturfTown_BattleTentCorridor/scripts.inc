@@ -43,7 +43,7 @@ VerdanturfTown_BattleTentCorridor_Movement_AttendantEnterDoor:
 @ Leftover text from when this was a Contest Hall in R/S
 @ Unused
 VerdanturfTown_ContestHall_Text_WhichContestYouEntering:
-	tm_de 5551
+	tm_de 5637
 	.string "Which CONTEST are you entering?\n"
 	.string "Want a piece of advice?\p"
 	.string "In any CONTEST, for example, a CUTE\n"
@@ -54,7 +54,7 @@ VerdanturfTown_ContestHall_Text_WhichContestYouEntering:
 
 @ Unused
 VerdanturfTown_ContestHall_Text_RaisedMonToBeCute:
-	tm_de 5550
+	tm_de 5636
 	.string "I raised my POKéMON to be cute.\p"
 	.string "I found out you can put POKéMON in\n"
 	.string "a CONTEST for cuteness!\p"
@@ -63,7 +63,7 @@ VerdanturfTown_ContestHall_Text_RaisedMonToBeCute:
 
 @ Unused
 VerdanturfTown_ContestHall_Text_MyMonRules:
-	tm_de 5548
+	tm_de 5634
 	.string "My POKéMON rules!\p"
 	.string "It's cool, tough yet beautiful, cute,\n"
 	.string "and smart. It's complete!\p"
@@ -72,7 +72,7 @@ VerdanturfTown_ContestHall_Text_MyMonRules:
 
 @ Unused
 VerdanturfTown_ContestHall_Text_NormalRankStage:
-	tm_de 5549
+	tm_de 5635
 	.string "POKéMON CONTESTS\n"
 	.string "NORMAL RANK STAGE!$"
 

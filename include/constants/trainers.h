@@ -274,6 +274,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_KAREN,
     TRAINER_PIC_LINNEA, // rival from CORALIA ISLE
     TRAINER_PIC_CORVIN, // rival from CORALIA ISLE
+    TRAINER_PIC_SILVAN, // leads the first totem trial
     TRAINER_PIC_COUNT,
 };
 
@@ -625,6 +626,7 @@ enum TrainerClassID
     TRAINER_CLASS_TEAM_ETERNITY,
     TRAINER_CLASS_ETERNITY_ADMIN,
     TRAINER_CLASS_ETERNITY_LEADER,
+    TRAINER_CLASS_GROVE_WARDEN, // leads a totem trial
 
     TRAINER_CLASS_COUNT,
 };

@@ -552,6 +552,7 @@ enum
     OBJ_EVENT_GFX_TM_CAMPFIRE, // on the beach of CORALIA ISLE
     OBJ_EVENT_GFX_LINNEA, // rival from CORALIA ISLE
     OBJ_EVENT_GFX_CORVIN, // rival from CORALIA ISLE
+    OBJ_EVENT_GFX_SILVAN, // leads the first totem trial
 
     NUM_OBJ_EVENT_GFX,
 };
@@ -812,6 +813,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_RAID_DYNAMAX              0x123E
 #define OBJ_EVENT_PAL_TAG_LINNEA               0x1241
 #define OBJ_EVENT_PAL_TAG_CORVIN               0x1242
+#define OBJ_EVENT_PAL_TAG_SILVAN               0x1243
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 

@@ -1,0 +1,375 @@
+{
+  "id": "MAP_MOSSGROVE_TRIAL_WOODS",
+  "name": "Mossgrove_TrialWoods",
+  "layout": "LAYOUT_TM_GROVE_TRIAL",
+  "music": "MUS_TM_BLOSSOM_WOODS",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_BLOSSOM_WOODS",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_MOSSGROVE",
+      "offset": 0,
+      "direction": "left"
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "LOCALID_TRIAL_SILVAN",
+      "graphics_id": "OBJ_EVENT_GFX_SILVAN",
+      "x": 4,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Mossgrove_TrialWoods_EventScript_Silvan",
+      "flag": "FLAG_TEMP_HIDE_SILVAN"
+    },
+    {
+      "local_id": "LOCALID_TRIAL_SILVAN_ALTAR",
+      "graphics_id": "OBJ_EVENT_GFX_SILVAN",
+      "x": 23,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_HIDE_SILVAN_ALTAR"
+    },
+    {
+      "local_id": "LOCALID_TRIAL_TOTEM",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(LILLIGANT)",
+      "x": 23,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_HIDE_TOTEM"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 41,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Mossgrove_TrialWoods_EventScript_Flora",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+      "x": 40,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Mossgrove_TrialWoods_EventScript_Till",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 21,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Mossgrove_TrialWoods_EventScript_Runa",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_TRIAL_COMBEE_1",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(COMBEE)",
+      "x": 6,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Mossgrove_TrialWoods_EventScript_Combee",
+      "flag": "FLAG_TEMP_HIDE_COMBEE"
+    },
+    {
+      "local_id": "LOCALID_TRIAL_COMBEE_2",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(COMBEE)",
+      "x": 9,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Mossgrove_TrialWoods_EventScript_Combee",
+      "flag": "FLAG_TEMP_HIDE_COMBEE"
+    },
+    {
+      "local_id": "LOCALID_TRIAL_COMBEE_3",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(COMBEE)",
+      "x": 8,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Mossgrove_TrialWoods_EventScript_Combee",
+      "flag": "FLAG_TEMP_HIDE_COMBEE"
+    },
+    {
+      "local_id": "LOCALID_TRIAL_ODDISH_1",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ODDISH)",
+      "x": 28,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Mossgrove_TrialWoods_EventScript_Oddish1",
+      "flag": "FLAG_TEMP_HIDE_ODDISH_1"
+    },
+    {
+      "local_id": "LOCALID_TRIAL_ODDISH_2",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ODDISH)",
+      "x": 44,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Mossgrove_TrialWoods_EventScript_Oddish2",
+      "flag": "FLAG_TEMP_HIDE_ODDISH_2"
+    },
+    {
+      "local_id": "LOCALID_TRIAL_ODDISH_3",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ODDISH)",
+      "x": 10,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Mossgrove_TrialWoods_EventScript_Oddish3",
+      "flag": "FLAG_TEMP_HIDE_ODDISH_3"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 42,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_SUPER_POTION",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_TRIAL_SUPER_POTION"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 34,
+      "y": 35,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_FRIEND_BALL",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_TRIAL_FRIEND_BALL"
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 20,
+      "elevation": 3,
+      "var": "VAR_CORALIA_TRIAL",
+      "var_value": "1",
+      "script": "Mossgrove_TrialWoods_EventScript_Arrive0"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 21,
+      "elevation": 3,
+      "var": "VAR_CORALIA_TRIAL",
+      "var_value": "1",
+      "script": "Mossgrove_TrialWoods_EventScript_Arrive1"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 19,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Mossgrove_TrialWoods_EventScript_SignTrial"
+    },
+    {
+      "type": "sign",
+      "x": 26,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Mossgrove_TrialWoods_EventScript_SignRecipe"
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 31,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Mossgrove_TrialWoods_EventScript_Stump"
+    },
+    {
+      "type": "sign",
+      "x": 44,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Mossgrove_TrialWoods_EventScript_Nettle"
+    },
+    {
+      "type": "sign",
+      "x": 35,
+      "y": 30,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Mossgrove_TrialWoods_EventScript_DryLily"
+    },
+    {
+      "type": "sign",
+      "x": 40,
+      "y": 27,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Mossgrove_TrialWoods_EventScript_DryLily"
+    },
+    {
+      "type": "sign",
+      "x": 45,
+      "y": 33,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Mossgrove_TrialWoods_EventScript_DewLily"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 34,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Mossgrove_TrialWoods_EventScript_RedFungi"
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 37,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Mossgrove_TrialWoods_EventScript_GoldFungi"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 36,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Mossgrove_TrialWoods_EventScript_Glowcap"
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Mossgrove_TrialWoods_EventScript_HoneyTree"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Mossgrove_TrialWoods_EventScript_HoneyTree"
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Mossgrove_TrialWoods_EventScript_HoneyTree"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Mossgrove_TrialWoods_EventScript_HoneyTree"
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Mossgrove_TrialWoods_EventScript_Altar"
+    },
+    {
+      "type": "sign",
+      "x": 23,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Mossgrove_TrialWoods_EventScript_Altar"
+    },
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Mossgrove_TrialWoods_EventScript_Altar"
+    }
+  ]
+}

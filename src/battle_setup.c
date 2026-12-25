@@ -773,6 +773,7 @@ static const struct
 } sTourmalinePlaceEnvironments[] =
 {
     {MAP_PETALBURG_WOODS, BATTLE_ENVIRONMENT_FOREST, FALSE},
+    {MAP_MOSSGROVE_TRIAL_WOODS, BATTLE_ENVIRONMENT_FOREST, FALSE},
     {MAP_ROUTE119, BATTLE_ENVIRONMENT_FOREST, FALSE},
     {MAP_ROUTE113, BATTLE_ENVIRONMENT_ASH, FALSE},
     {MAP_MT_PYRE_1F, BATTLE_ENVIRONMENT_BURIAL_GROUND, FALSE},
@@ -2490,7 +2491,7 @@ void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     }
     if (!GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {
-        CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));
+        CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(Tourmaline_GetRivalTeam(trainerNum)));
         Tourmaline_ScaleTrainerParty(party);
         if (trainerNum == TRAINER_ISLE_LINNEA_LAB || trainerNum == TRAINER_ISLE_CORVIN_1)
             Tourmaline_RemoveStabMoves(&party[0]);
