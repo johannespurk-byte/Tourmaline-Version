@@ -2246,6 +2246,7 @@ const u16 gTitleScreenEmeraldVersionPal[]  = INCGFX_U16("graphics/title_screen/t
 const u32 gTitleScreenCloudsTilemap[]      = INCGFX_U32("graphics/title_screen/clouds.bin", ".smolTM");
 const u32 gTitleScreenPokemonLogoGfx[]     = INCGFX_U32("graphics/title_screen/pokemon_logo.png", ".8bpp.smol");
 const u32 gTitleScreenEmeraldVersionGfx[]  = INCGFX_U32("graphics/title_screen/tourmaline_version.png", ".8bpp.smol", "-mwidth 8 -mheight 4");
+const u32 gTitleScreenEmeraldVersionDeGfx[] = INCGFX_U32("graphics/title_screen/tourmaline_version_de.png", ".8bpp.smol", "-mwidth 8 -mheight 4");
 const u16 gTitleScreenPressStartPal[]      = INCGFX_U16("graphics/title_screen/press_start.png", ".gbapal");
 const u32 gTitleScreenPressStartGfx[]      = INCGFX_U32("graphics/title_screen/press_start.png", ".4bpp.smol", "-mwidth 4 -mheight 1 -num_tiles 48 -Wnum_tiles");
 const u32 gTitleScreenPressStartDeGfx[]    = INCGFX_U32("graphics/title_screen/press_start_de.png", ".4bpp.smol", "-mwidth 4 -mheight 1 -num_tiles 48 -Wnum_tiles");

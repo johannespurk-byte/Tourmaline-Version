@@ -323,6 +323,16 @@ static const struct CompressedSpriteSheet sSpriteSheet_PressStart[] =
     {},
 };
 
+static const struct CompressedSpriteSheet sSpriteSheet_EmeraldVersionDe[] =
+{
+    {
+        .data = gTitleScreenEmeraldVersionDeGfx,
+        .size = 0x1800,
+        .tag = TAG_VERSION
+    },
+    {},
+};
+
 static const struct CompressedSpriteSheet sSpriteSheet_PressStartDe[] =
 {
     {
@@ -644,11 +654,16 @@ void CB2_InitTitleScreen(void)
         ResetSpriteData();
         FreeAllSpritePalettes();
         gReservedSpritePaletteCount = 9;
-        LoadCompressedSpriteSheet(&sSpriteSheet_EmeraldVersion[0]);
         if (Tourmaline_IsGerman())
+        {
+            LoadCompressedSpriteSheet(&sSpriteSheet_EmeraldVersionDe[0]);
             LoadCompressedSpriteSheet(&sSpriteSheet_PressStartDe[0]);
+        }
         else
+        {
+            LoadCompressedSpriteSheet(&sSpriteSheet_EmeraldVersion[0]);
             LoadCompressedSpriteSheet(&sSpriteSheet_PressStart[0]);
+        }
         LoadCompressedSpriteSheet(&sPokemonLogoShineSpriteSheet[0]);
         LoadPalette(sTitleScreenCalyrexCrystalPal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
         LoadPalette(gTitleScreenEmeraldVersionPal, OBJ_PLTT_ID(0), PLTT_SIZE_4BPP);

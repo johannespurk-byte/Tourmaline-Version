@@ -41,6 +41,7 @@
 #include "pokemon.h"
 #include "string_util.h"
 #include "task.h"
+#include "title_screen.h"
 #include "tourmaline_autopilot.h"
 #include "constants/flags.h"
 #include "constants/items.h"
@@ -54,7 +55,7 @@
 extern const u8 Common_EventScript_Raid[];
 extern const u8 Common_EventScript_Totem[];
 
-enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_FUZZ, AP_OPTIONS, AP_DONE, AP_PROF, AP_MONKEY, AP_ANIMS, AP_PLACES, AP_SHOW, AP_ITEMS, AP_START, AP_MENUS };
+enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_FUZZ, AP_OPTIONS, AP_DONE, AP_PROF, AP_MONKEY, AP_ANIMS, AP_PLACES, AP_SHOW, AP_ITEMS, AP_START, AP_MENUS, AP_TITLE };
 
 #if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11 || TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 13 || TOURMALINE_AUTOPILOT == 16
 // the player's save, written into flash before it is loaded (autopilot.sav in the repo root)
@@ -1427,6 +1428,9 @@ void Autopilot_Frame(void)
 #elif TOURMALINE_AUTOPILOT == 14 || TOURMALINE_AUTOPILOT == 15
             gSaveBlock2Ptr->optionsLanguage = (TOURMALINE_AUTOPILOT == 15); // 0 = German, 1 = English
             Autopilot_StartProfessorScene();
+#elif TOURMALINE_AUTOPILOT == 29 || TOURMALINE_AUTOPILOT == 30
+            gSaveBlock2Ptr->optionsLanguage = (TOURMALINE_AUTOPILOT == 30); // 0 = German, 1 = English
+            SetMainCallback2(CB2_InitTitleScreen);
 #elif TOURMALINE_AUTOPILOT == 24
             gSaveBlock2Ptr->optionsLanguage = 0;
             StringCopy(gSaveBlock2Ptr->playerName, COMPOUND_STRING("Mia"));
@@ -1437,7 +1441,7 @@ void Autopilot_Frame(void)
 #else
             SetMainCallback2(CB2_NewGame);
 #endif
-            sState = TOURMALINE_AUTOPILOT == 24 ? AP_START : (TOURMALINE_AUTOPILOT == 14 || TOURMALINE_AUTOPILOT == 15) ? AP_PROF : AP_WAIT_OW;
+            sState = TOURMALINE_AUTOPILOT >= 29 ? AP_TITLE : TOURMALINE_AUTOPILOT == 24 ? AP_START : (TOURMALINE_AUTOPILOT == 14 || TOURMALINE_AUTOPILOT == 15) ? AP_PROF : AP_WAIT_OW;
             sTimer = 0;
         }
         break;
@@ -1456,6 +1460,12 @@ void Autopilot_Frame(void)
         ApMenusFrame();
         break;
 #endif
+    case AP_TITLE: // the title screen in German (29) and English (30)
+        if (++sTimer % 200 == 0)
+            ApDumpScreen(sTimer);
+        if (sTimer == 1000)
+            ApExit(0);
+        break;
     case AP_WAIT_OW:
         if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked())
             sTimer++;
