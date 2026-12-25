@@ -30,3 +30,8 @@ Aus Pokémon Gangster Outbreak übernommen (eigenes Projekt), mit allen Sprites 
 | Neo-Team-Plasma: Rüpel m/w, Achromas, G-Cis, Weiser, Violaceus, Schattentriade (Kampfbilder) | `plasma_*`, `colress`, `ghetsis_bw2`, `zinzolin`, `shadow_triad` | unbekannt (vom User geliefert) |
 
 Die Künstler der als „unbekannt“ markierten Sprites sind nicht bekannt. Wer einen davon gezeichnet hat, meldet sich bitte; der Name wird dann nachgetragen.
+
+## Trainer-Teams
+| Was | Datei | Quelle |
+|---|---|---|
+| Nutzungszahlen von Turnier-Sets (Attacken, Items, Fähigkeiten, EVs) als Grundlage für die Teams im Extreme-Modus | `dev_scripts/tourmaline/trainers/sets.json` | Pokémon Showdown, Paket `@smogon/sets` 2.0.0 (nur der Teil `stats`, MIT-Lizenz, © pkmn contributors) |
