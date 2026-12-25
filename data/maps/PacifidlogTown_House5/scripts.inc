@@ -20,16 +20,16 @@ PacifidlogTown_House5_EventScript_Gentleman::
 	end
 
 PacifidlogTown_House5_Text_CantSeeMirageIslandToday:
-	tm_de 2208
+	tm_de 2287
 	.string "I can't see MIRAGE ISLAND today…$"
 
 PacifidlogTown_House5_Text_CanSeeMirageIslandToday:
-	tm_de 2207
+	tm_de 2286
 	.string "Oh! Oh my!\n"
 	.string "I can see MIRAGE ISLAND today!$"
 
 PacifidlogTown_House5_Text_MirageIslandAppearDependingOnWeather:
-	tm_de 2209
+	tm_de 2288
 	.string "MIRAGE ISLAND…\p"
 	.string "It must become visible and invisible\n"
 	.string "depending on the weather conditions\l"

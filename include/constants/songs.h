@@ -660,6 +660,11 @@
 #define SE_TM_RAID_BLAST            718
 #define SE_TM_RAID_CHEER            719
 
+// Tourmaline: the starting island (dev_scripts/tourmaline/island/make_island_music.py)
+#define MUS_TM_CORALIA              720
+#define MUS_TM_CORALIA_HOME         721
+#define MUS_TM_NIGHTMARE            722
+
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 
 #define MUS_NONE                    0xFFFF

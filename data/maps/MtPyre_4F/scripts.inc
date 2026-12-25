@@ -9,17 +9,17 @@ MtPyre_5F_EventScript_Atsushi::
 	end
 
 MtPyre_5F_Text_AtsushiIntro:
-	tm_de 2118
+	tm_de 2197
 	.string "Teacher…\n"
 	.string "Please watch over my progress!$"
 
 MtPyre_5F_Text_AtsushiDefeat:
-	tm_de 2117
+	tm_de 2196
 	.string "Teacher…\n"
 	.string "Please forgive me!$"
 
 MtPyre_5F_Text_AtsushiPostBattle:
-	tm_de 2119
+	tm_de 2198
 	.string "Until I improve, my teacher, who rests\n"
 	.string "here, will never find true peace…$"
 

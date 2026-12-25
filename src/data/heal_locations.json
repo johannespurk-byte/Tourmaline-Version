@@ -349,6 +349,26 @@
       "y": 12,
       "respawn_map": "MAP_SIX_ISLAND_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_SIX_ISLAND_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_CORALIA_ISLE_HOME",
+      "map": "MAP_CORALIA_ISLE_HOME_ROOM",
+      "x": 3,
+      "y": 3,
+      "respawn_map": "MAP_CORALIA_ISLE_HOME_KITCHEN",
+      "respawn_npc": "LOCALID_CORALIA_MOM",
+      "respawn_x": 3,
+      "respawn_y": 5
+    },
+    {
+      "id": "HEAL_LOCATION_CORALIA_ISLE",
+      "map": "MAP_CORALIA_ISLE",
+      "x": 24,
+      "y": 19,
+      "respawn_map": "MAP_CORALIA_ISLE_HOME_KITCHEN",
+      "respawn_npc": "LOCALID_CORALIA_MOM",
+      "respawn_x": 3,
+      "respawn_y": 5
     }
   ]
 }

@@ -560,82 +560,82 @@ Route111_EventScript_TrainerHillSign::
 	end
 
 Route111_Text_BattleOurFamily:
-	tm_de 3025
+	tm_de 3104
 	.string "Hello! I take it you're a traveler.\p"
 	.string "How's this? What do you say to taking\n"
 	.string "on our family of four in a series of\l"
 	.string "POKéMON battles?$"
 
 Route111_Text_IsThatSo:
-	tm_de 3080
+	tm_de 3159
 	.string "Is that so?\n"
 	.string "Drop in, if you change your mind!$"
 
 Route111_Text_VictorIntro:
-	tm_de 3105
+	tm_de 3184
 	.string "That's the spirit! I like you!$"
 
 Route111_Text_VictorDefeat:
-	tm_de 3104
+	tm_de 3183
 	.string "Aiyah!\n"
 	.string "You're a lot tougher than I expected!$"
 
 Route111_Text_VictorPostBattle:
-	tm_de 3106
+	tm_de 3185
 	.string "Hey, all!\n"
 	.string "I've found a pretty strong TRAINER!$"
 
 Route111_Text_VictoriaIntro:
-	tm_de 3108
+	tm_de 3187
 	.string "Oh, my goodness! Aren't you young?\p"
 	.string "You must be quite the TRAINER to beat\n"
 	.string "my husband, though.\p"
 	.string "It's my turn to battle now!$"
 
 Route111_Text_VictoriaDefeat:
-	tm_de 3107
+	tm_de 3186
 	.string "Oh, gosh!\n"
 	.string "I can't get over how strong you are!$"
 
 Route111_Text_VictoriaPostBattle:
-	tm_de 3109
+	tm_de 3188
 	.string "There's a strong TRAINER here!\n"
 	.string "This one's really strong!$"
 
 Route111_Text_ViviIntro:
-	tm_de 3111
+	tm_de 3190
 	.string "You're stronger than Mommy? Wow!\p"
 	.string "But I'm strong, too!\n"
 	.string "Really! Honestly!$"
 
 Route111_Text_ViviDefeat:
-	tm_de 3110
+	tm_de 3189
 	.string "Huh? Did I just lose?$"
 
 Route111_Text_ViviPostBattle:
-	tm_de 3112
+	tm_de 3191
 	.string "This stinks…\p"
 	.string "…Snivel… Grandma!$"
 
 Route111_Text_VickyIntro:
-	tm_de 3102
+	tm_de 3181
 	.string "How dare you make my granddaughter\n"
 	.string "cry!\p"
 	.string "For that, I'm going to smack you!\n"
 	.string "Prepare to lose!$"
 
 Route111_Text_VickyDefeat:
-	tm_de 3101
+	tm_de 3180
 	.string "Kwah! You are strong…\n"
 	.string "My granddaughter was right…$"
 
 Route111_Text_VickyPostBattle:
-	tm_de 3103
+	tm_de 3182
 	.string "If you're not in any hurry,\n"
 	.string "visit with us awhile.$"
 
 Route111_Text_ToughToKeepWinningUpTheRanks:
-	tm_de 3092
+	tm_de 3171
 	.string "If you don't raise your POKéMON some\n"
 	.string "more, it could be tough to keep winning\l"
 	.string "up through the ranks.\p"
@@ -644,38 +644,38 @@ Route111_Text_ToughToKeepWinningUpTheRanks:
 	.string "any GYM LEADER.$"
 
 Route111_Text_WinstrateFamilyDestroyedMe:
-	tm_de 3122
+	tm_de 3201
 	.string "I challenged the WINSTRATE family,\n"
 	.string "but four matches in a row is tough\l"
 	.string "going… They destroyed me.$"
 
 Route111_Text_RouteSignMauville:
-	tm_de 3089
+	tm_de 3168
 	.string "ROUTE 111\n"
 	.string "{DOWN_ARROW} MAUVILLE CITY$"
 
 Route111_Text_WinstrateHouseSign:
-	tm_de 3123
+	tm_de 3202
 	.string "“Our family's hearts beat as one!”\n"
 	.string "THE WINSTRATE'S HOUSE$"
 
 Route111_Text_RouteSign112:
-	tm_de 3087
+	tm_de 3166
 	.string "ROUTE 111\n"
 	.string "{LEFT_ARROW} ROUTE 112$"
 
 Route111_Text_RouteSign113:
-	tm_de 3088
+	tm_de 3167
 	.string "ROUTE 111\n"
 	.string "{LEFT_ARROW} ROUTE 113$"
 
 Route111_Text_OldLadysRestStopSign:
-	tm_de 3085
+	tm_de 3164
 	.string "OLD LADY'S REST STOP\n"
 	.string "“Come in and rest your tired bones.”$"
 
 Route111_Text_TrainerTipsSpAtkSpDef:
-	tm_de 3094
+	tm_de 3173
 	.string "TRAINER TIPS\p"
 	.string "One of the indicators of a POKéMON's\n"
 	.string "powerfulness is SP. ATK. It stands for\l"
@@ -684,7 +684,7 @@ Route111_Text_TrainerTipsSpAtkSpDef:
 	.string "DEFENSE.”$"
 
 Route111_Text_ShouldBeMirageTowerAroundHere:
-	tm_de 3090
+	tm_de 3169
 	.string "There should be a tower made of sand\n"
 	.string "around here somewhere.\p"
 	.string "But for some reason, it can be seen\n"
@@ -692,7 +692,7 @@ Route111_Text_ShouldBeMirageTowerAroundHere:
 	.string "That's why I call it the MIRAGE TOWER.$"
 
 Route111_Text_MirageTowerClearlyVisible:
-	tm_de 3083
+	tm_de 3162
 	.string "I see it!\n"
 	.string "The tower of sand!\p"
 	.string "The sand tower they called a mirage\n"
@@ -703,7 +703,7 @@ Route111_Text_MirageTowerClearlyVisible:
 	.string "get my courage up for it…$"
 
 Route111_Text_ThatWasShockingSandRainedDown:
-	tm_de 3091
+	tm_de 3170
 	.string "Whoa…\n"
 	.string "That was shocking.\p"
 	.string "Sand rained down in chunks all of\n"
@@ -712,24 +712,24 @@ Route111_Text_ThatWasShockingSandRainedDown:
 	.string "Were there sandy ghosts and such?$"
 
 Route111_Text_MirageTowerHasntBeenSeenSince:
-	tm_de 3084
+	tm_de 3163
 	.string "Since I spoke to you, the tower of sand\n"
 	.string "hasn't been seen.\p"
 	.string "Perhaps it really was\n"
 	.string "the MIRAGE TOWER…$"
 
 Route111_Text_ClawFossilDisappeared:
-	tm_de 3054
+	tm_de 3133
 	.string "The CLAW FOSSIL disappeared into\n"
 	.string "the sand…$"
 
 Route111_Text_RootFossilDisappeared:
-	tm_de 3086
+	tm_de 3165
 	.string "The ROOT FOSSIL disappeared into\n"
 	.string "the sand…$"
 
 Route111_Text_MauvilleUncleToldMeToTakeRockSmash:
-	tm_de 3082
+	tm_de 3161
 	.string "Oh, no!\p"
 	.string "My uncle in MAUVILLE told me to take\n"
 	.string "ROCK SMASH with me if I was going to\l"
@@ -738,7 +738,7 @@ Route111_Text_MauvilleUncleToldMeToTakeRockSmash:
 	.string "the bike shop in MAUVILLE.$"
 
 Route111_Text_TrainerHillSign:
-	tm_de 3093
+	tm_de 3172
 	.string "{RIGHT_ARROW} TRAINER HILL ENTRANCE\p"
 	.string "“Scale the heights, you hot-blooded\n"
 	.string "TRAINERS!”$"

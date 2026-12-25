@@ -102,7 +102,7 @@ Route109_SeashoreHouse_EventScript_TrainersNotCompleted::
 	end
 
 Route109_SeashoreHouse_Text_SeashoreHouseIntro:
-	tm_de 2702
+	tm_de 2781
 	.string "I'm the owner of the SEASHORE HOUSE.\n"
 	.string "But you can call me MR. SEA!\p"
 	.string "What I love above all is to see hot\n"
@@ -112,13 +112,13 @@ Route109_SeashoreHouse_Text_SeashoreHouseIntro:
 	.string "here, I'll reward your efforts.$"
 
 Route109_SeashoreHouse_Text_ShowMeSomeHotMatches:
-	tm_de 2703
+	tm_de 2782
 	.string "Show me some hot matches!\p"
 	.string "I run this SEASHORE HOUSE just for\n"
 	.string "that reason alone!$"
 
 Route109_SeashoreHouse_Text_TakeTheseSodaPopBottles:
-	tm_de 2707
+	tm_de 2786
 	.string "You're scorching hot!\n"
 	.string "Those battles blazed!\l"
 	.string "I'm more than just satisfied!\p"
@@ -127,72 +127,72 @@ Route109_SeashoreHouse_Text_TakeTheseSodaPopBottles:
 	.string "It's half a dozen bottles of SODA POP!$"
 
 Route109_SeashoreHouse_Text_BagFull:
-	tm_de 2693
+	tm_de 2772
 	.string "Oh, but hey, your BAG's jammed full.\n"
 	.string "I'll hang on to these for you.$"
 
 Route109_SeashoreHouse_Text_WantToBuySodaPop:
-	tm_de 2709
+	tm_de 2788
 	.string "Want to buy some SODA POP?\n"
 	.string "POKéMON love it!\p"
 	.string "Just ¥300 a bottle!\n"
 	.string "Buy some!$"
 
 Route109_SeashoreHouse_Text_HereYouGo:
-	tm_de 2697
+	tm_de 2776
 	.string "Here you go!$"
 
 Route109_SeashoreHouse_Text_NotEnoughMoney:
-	tm_de 2701
+	tm_de 2780
 	.string "You don't have the money.$"
 
 Route109_SeashoreHouse_Text_ThatsTooBad:
-	tm_de 2708
+	tm_de 2787
 	.string "No?\n"
 	.string "That's too bad.$"
 
 Route109_SeashoreHouse_Text_DwayneIntro:
-	tm_de 2695
+	tm_de 2774
 	.string "If you're looking for a battle in the\n"
 	.string "SEASHORE HOUSE, you'll find no\l"
 	.string "hotter TRAINER than me, matey!$"
 
 Route109_SeashoreHouse_Text_DwayneDefeated:
-	tm_de 2694
+	tm_de 2773
 	.string "That was a hot battle!\n"
 	.string "I can accept that loss, matey!$"
 
 Route109_SeashoreHouse_Text_DwaynePostBattle:
-	tm_de 2696
+	tm_de 2775
 	.string "Whenever I'm in SLATEPORT, I enjoy\n"
 	.string "hot battles and ice-cold SODA POP!$"
 
 Route109_SeashoreHouse_Text_JohannaIntro:
-	tm_de 2699
+	tm_de 2778
 	.string "Boring battles aren't worth the effort.\p"
 	.string "Fiery hot battles are what toughen up\n"
 	.string "TRAINERS and POKéMON!$"
 
 Route109_SeashoreHouse_Text_JohannaDefeated:
-	tm_de 2698
+	tm_de 2777
 	.string "That's hot!$"
 
 Route109_SeashoreHouse_Text_JohannaPostBattle:
-	tm_de 2700
+	tm_de 2779
 	.string "Whew, I'm all thirsty.\n"
 	.string "Maybe I'll have a SODA POP.$"
 
 Route109_SeashoreHouse_Text_SimonIntro:
-	tm_de 2705
+	tm_de 2784
 	.string "I'm going to show you how great\n"
 	.string "my POKéMON are, but don't cry!$"
 
 Route109_SeashoreHouse_Text_SimonDefeated:
-	tm_de 2704
+	tm_de 2783
 	.string "…I lost, but I won't cry…$"
 
 Route109_SeashoreHouse_Text_SimonPostBattle:
-	tm_de 2706
+	tm_de 2785
 	.string "If one of my POKéMON knew the move\n"
 	.string "for carrying me across water on its\l"
 	.string "back, I could get rid of this inner tube.$"

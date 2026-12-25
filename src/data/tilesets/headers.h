@@ -481,6 +481,61 @@ const struct Tileset gTileset_LilycoveMuseum =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_TmHomeKids =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmHomeKids,
+    .palettes = gTilesetPalettes_TmHomeKids,
+    .metatiles = gMetatiles_TmHomeKids,
+    .metatileAttributes = gMetatileAttributes_TmHomeKids,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmHomeHall =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmHomeHall,
+    .palettes = gTilesetPalettes_TmHomeHall,
+    .metatiles = gMetatiles_TmHomeHall,
+    .metatileAttributes = gMetatileAttributes_TmHomeHall,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmHomeLiving =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmHomeLiving,
+    .palettes = gTilesetPalettes_TmHomeLiving,
+    .metatiles = gMetatiles_TmHomeLiving,
+    .metatileAttributes = gMetatileAttributes_TmHomeLiving,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmHomeParents =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmHomeParents,
+    .palettes = gTilesetPalettes_TmHomeParents,
+    .metatiles = gMetatiles_TmHomeParents,
+    .metatileAttributes = gMetatileAttributes_TmHomeParents,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmIsland =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmIsland,
+    .palettes = gTilesetPalettes_TmIsland,
+    .metatiles = gMetatiles_TmIsland,
+    .metatileAttributes = gMetatileAttributes_TmIsland,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_BrendansMaysHouse =
 {
     .isCompressed = TRUE,

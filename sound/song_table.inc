@@ -726,6 +726,9 @@ gSongTable::
 	song se_tm_raid_charge, MUSIC_PLAYER_SE1, 1
 	song se_tm_raid_blast, MUSIC_PLAYER_SE1, 1
 	song se_tm_raid_cheer, MUSIC_PLAYER_SE1, 1
+	song mus_tm_coralia, MUSIC_PLAYER_BGM, 0
+	song mus_tm_coralia_home, MUSIC_PLAYER_BGM, 0
+	song mus_tm_nightmare, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

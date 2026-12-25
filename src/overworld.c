@@ -1947,10 +1947,7 @@ void CB2_NewGame(void)
     PlayTimeCounter_Start();
     ScriptContext_Init();
     UnlockPlayerFieldControls();
-    if (IS_FRLG)
-        gFieldCallback = FieldCB_WarpExitFadeFromBlack;
-    else
-        gFieldCallback = ExecuteTruckSequence;
+    gFieldCallback = FieldCB_WarpExitFadeFromBlack; // Tourmaline: the game starts in bed, not in the moving truck
 #ifdef TOURMALINE_AUTOPILOT
     gFieldCallback = FieldCB_WarpExitFadeFromBlack;
 #endif

@@ -33,6 +33,7 @@
 #include "item.h"
 #include "tourmaline_difficulty.h"
 #include "random.h"
+#include "rtc.h"
 #include "trainer_util.h"
 #include "battle_gimmick.h"
 #include "constants/opponents.h"
@@ -53,7 +54,7 @@
 extern const u8 Common_EventScript_Raid[];
 extern const u8 Common_EventScript_Totem[];
 
-enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_FUZZ, AP_OPTIONS, AP_DONE, AP_PROF, AP_MONKEY, AP_ANIMS, AP_PLACES, AP_SHOW, AP_ITEMS };
+enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_FUZZ, AP_OPTIONS, AP_DONE, AP_PROF, AP_MONKEY, AP_ANIMS, AP_PLACES, AP_SHOW, AP_ITEMS, AP_START };
 
 #if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11 || TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 13 || TOURMALINE_AUTOPILOT == 16
 // the player's save, written into flash before it is loaded (autopilot.sav in the repo root)
@@ -687,6 +688,129 @@ static void ApPlacesFrame(void)
 #endif
 
 // main.c, every frame after the buttons are read
+#if TOURMALINE_AUTOPILOT == 24
+// the start of the game: nightmare, house, CORALIA ISLE, the boat, LITTLEROOT and back
+#include "tourmaline_nightmare.h"
+#define WALK(x, y) {x, y, 0}
+#define KEY(k)     {-1, -1, k}   // press a key once
+#define SHOT       {-2, 0, 0}
+#define PUSH(k)    {-3, 0, k}    // hold a key until the map changes
+#define GIVE       {-4, 0, 0}
+#define GRASS      {-5, 0, 0}    // walk up and down until a battle begins
+static const s16 sWay[][3] =
+{
+    SHOT, WALK(4, 3), WALK(4, 6), WALK(5, 6), WALK(5, 9), PUSH(DPAD_DOWN),
+    SHOT, WALK(2, 3), WALK(15, 3), WALK(15, 2), KEY(DPAD_UP), KEY(A_BUTTON), WALK(15, 3), WALK(12, 3), WALK(12, 2), KEY(DPAD_UP), KEY(A_BUTTON), WALK(12, 3), WALK(8, 3), WALK(8, 6), PUSH(DPAD_DOWN),
+    SHOT, WALK(8, 11), PUSH(DPAD_DOWN),
+    SHOT, WALK(24, 20), WALK(27, 20), SHOT, WALK(27, 26), SHOT, WALK(27, 32), WALK(32, 32), WALK(32, 41), SHOT, WALK(28, 41), WALK(28, 38), WALK(26, 38), WALK(26, 40), WALK(32, 40), WALK(32, 50), SHOT, KEY(DPAD_DOWN), KEY(A_BUTTON), PUSH(0),
+    SHOT, WALK(5, 11), WALK(5, 9), PUSH(DPAD_UP), SHOT, PUSH(DPAD_DOWN), WALK(5, 10), WALK(14, 10), WALK(14, 9), PUSH(DPAD_UP), SHOT, PUSH(DPAD_DOWN), WALK(14, 11), WALK(14, 12),
+    WALK(10, 12), KEY(DPAD_UP), KEY(A_BUTTON), PUSH(0),
+    SHOT, WALK(32, 32), WALK(27, 32), WALK(27, 20), WALK(24, 20), WALK(24, 19), PUSH(DPAD_UP),
+    SHOT, WALK(8, 9), WALK(7, 9), WALK(7, 8), KEY(DPAD_UP), WALK(8, 8), WALK(8, 6), WALK(7, 6), KEY(DPAD_LEFT), KEY(A_BUTTON), WALK(8, 6), WALK(8, 2), PUSH(DPAD_UP),
+    WALK(8, 3), WALK(15, 3), WALK(15, 2), PUSH(DPAD_UP),
+    SHOT, WALK(6, 7), WALK(11, 7), WALK(11, 6), SHOT, KEY(DPAD_UP), KEY(A_BUTTON), WALK(11, 7), WALK(6, 7), WALK(6, 9), PUSH(DPAD_DOWN),
+    WALK(15, 3), WALK(8, 3), WALK(8, 6), PUSH(DPAD_DOWN), WALK(8, 11), PUSH(DPAD_DOWN),
+    WALK(24, 23), WALK(38, 23), WALK(38, 19), PUSH(DPAD_UP), SHOT, WALK(4, 4), WALK(4, 3), KEY(DPAD_LEFT), KEY(A_BUTTON), WALK(4, 7), PUSH(DPAD_DOWN),
+    WALK(38, 22), WALK(39, 22), SHOT, WALK(39, 33), WALK(43, 33), SHOT, PUSH(DPAD_UP), SHOT, WALK(3, 8), PUSH(DPAD_DOWN),
+    WALK(39, 33), WALK(19, 33), WALK(19, 32), PUSH(DPAD_UP), SHOT, WALK(3, 7), PUSH(DPAD_DOWN),
+    WALK(19, 33), WALK(32, 33), GIVE, WALK(32, 41), WALK(37, 41), WALK(37, 39), GRASS,
+};
+
+static void ApStartFrame(void)
+{
+    static u32 sStep, sWait, sMap, sLocked;
+    static s16 sOldX, sOldY;
+    const s16 *step = sWay[sStep];
+    s16 x = gSaveBlock1Ptr->pos.x, y = gSaveBlock1Ptr->pos.y;
+    u32 map = gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8);
+    u32 v[7] = {sStep, map, x, y, VarGet(VAR_CORALIA_STATE), gLocalTime.hours, gLocalTime.minutes};
+
+    gMain.heldKeys = gMain.newKeys = 0;
+    if (gMain.callback2 != CB2_Overworld || ArePlayerFieldControlsLocked())
+    {
+        // the nightmare, scripts and doors
+        sLocked++;
+        if (sLocked % 90 == 89 && (gMain.callback2 != CB2_Overworld || sLocked < 6000))
+            ApDumpScreen(10000 + sFrame);
+        if (sLocked % 90 == 0)
+            gMain.newKeys = A_BUTTON;
+        if (step[0] == -1 && sWait >= 20)
+            sStep++;
+        sWait = 0;
+        if (step[0] == -5 && sLocked == 600)
+            ApExit(0);
+        if (sLocked > 30000)
+            ApExit(3);
+        return;
+    }
+    sLocked = 0;
+    if (sStep >= ARRAY_COUNT(sWay))
+        ApExit(0);
+    if (++sWait == 1)
+    {
+        if (step[0] != -3) // the map may have changed already
+            sMap = map;
+        {
+            RtcCalcLocalTime();
+            ApLog("step", 7, v);
+        }
+    }
+    switch (step[0])
+    {
+    case -1:
+        gMain.heldKeys = sWait == 20 ? step[2] : 0;
+        gMain.newKeys = gMain.heldKeys;
+        if (sWait > 40)
+            break;
+        return;
+    case -2:
+        if (sWait == 40)
+        {
+            ApDumpScreen(sStep);
+            break;
+        }
+        return;
+    case -3:
+        gMain.heldKeys = step[2];
+        if (map != sMap)
+            break;
+        if (sWait > 600)
+        {
+            ApLog("nowarp", 5, v);
+            ApDumpScreen(sStep);
+            ApExit(2);
+        }
+        return;
+    case -4:
+        ScriptGiveMon(SPECIES_MUDKIP, 5, ITEM_NONE);
+        break;
+    case -5:
+        gMain.heldKeys = sWait / 40 % 2 ? DPAD_UP : DPAD_DOWN;
+        if (sWait > 9000)
+            ApExit(4);
+        return;
+    default:
+        if (x == step[0] && y == step[1])
+            break;
+        gMain.heldKeys = B_BUTTON | (x < step[0] ? DPAD_RIGHT : x > step[0] ? DPAD_LEFT : y < step[1] ? DPAD_DOWN : DPAD_UP);
+        if (x != sOldX || y != sOldY)
+            sTimer = 0;
+        else if (++sTimer > 400)
+        {
+            ApLog("stuck", 5, v);
+            ApDumpScreen(sStep);
+            ApExit(2);
+        }
+        sOldX = x;
+        sOldY = y;
+        return;
+    }
+    sStep++;
+    sWait = 0;
+    sTimer = 0;
+}
+#endif
+
 void Autopilot_Frame(void)
 {
     u32 v[4];
@@ -714,13 +838,25 @@ void Autopilot_Frame(void)
 #elif TOURMALINE_AUTOPILOT == 14 || TOURMALINE_AUTOPILOT == 15
             gSaveBlock2Ptr->optionsLanguage = (TOURMALINE_AUTOPILOT == 15); // 0 = German, 1 = English
             Autopilot_StartProfessorScene();
+#elif TOURMALINE_AUTOPILOT == 24
+            gSaveBlock2Ptr->optionsLanguage = 0;
+            StringCopy(gSaveBlock2Ptr->playerName, COMPOUND_STRING("Mia"));
+#ifdef AP_GIRL
+            gSaveBlock2Ptr->playerGender = FEMALE;
+#endif
+            SetMainCallback2(CB2_Tourmaline_Nightmare);
 #else
             SetMainCallback2(CB2_NewGame);
 #endif
-            sState = (TOURMALINE_AUTOPILOT == 14 || TOURMALINE_AUTOPILOT == 15) ? AP_PROF : AP_WAIT_OW;
+            sState = TOURMALINE_AUTOPILOT == 24 ? AP_START : (TOURMALINE_AUTOPILOT == 14 || TOURMALINE_AUTOPILOT == 15) ? AP_PROF : AP_WAIT_OW;
             sTimer = 0;
         }
         break;
+#if TOURMALINE_AUTOPILOT == 24
+    case AP_START:
+        ApStartFrame();
+        break;
+#endif
 #if TOURMALINE_AUTOPILOT == 14 || TOURMALINE_AUTOPILOT == 15
     case AP_PROF:
         ApProfFrame();
@@ -1481,6 +1617,8 @@ void Autopilot_Frame(void)
 // overworld.c, CB2_NewGame: a party and a start in Littleroot Town instead of the truck
 void Autopilot_NewGame(void)
 {
+    if (TOURMALINE_AUTOPILOT == 24) // the real beginning
+        return;
     gSaveBlock2Ptr->optionsLanguage = 0;
     FlagSet(FLAG_BADGE08_GET);
     StringCopy(gSaveBlock2Ptr->playerName, COMPOUND_STRING("Test"));

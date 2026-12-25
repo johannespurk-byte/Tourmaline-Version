@@ -42,13 +42,13 @@ FortreeCity_House2_EventScript_WrongGuess::
 	end
 
 FortreeCity_House2_Text_HiddenPowersArousedByNature:
-	tm_de 546
+	tm_de 622
 	.string "People… POKéMON…\p"
 	.string "Their hidden powers are aroused by\n"
 	.string "living in natural environments…$"
 
 FortreeCity_House2_Text_CoinInWhichHand:
-	tm_de 543
+	tm_de 619
 	.string "Let this old woman see if your hidden\n"
 	.string "power has awoken…\p"
 	.string "I hold a coin in my hand.\p"
@@ -56,7 +56,7 @@ FortreeCity_House2_Text_CoinInWhichHand:
 	.string "the right hand? Or in the left?$"
 
 FortreeCity_House2_Text_CorrectTryAgainWhichHand:
-	tm_de 544
+	tm_de 620
 	.string "Oh! Yes, correct!\p"
 	.string "We shall try again.\p"
 	.string "In which hand have I palmed the coin?\n"
@@ -69,19 +69,19 @@ FortreeCity_House2_Text_CorrectTryAgainWhichHand2:
 	.string "The right or left?$"
 
 FortreeCity_House2_Text_YourHiddenPowerHasAwoken:
-	tm_de 548
+	tm_de 624
 	.string "Oh! Splendid!\n"
 	.string "Your hidden power has awoken!\p"
 	.string "Here, take this and awaken the hidden\n"
 	.string "power of your POKéMON.$"
 
 FortreeCity_House2_Text_ExplainHiddenPower:
-	tm_de 545
+	tm_de 621
 	.string "HIDDEN POWER is a move that changes\n"
 	.string "with the POKéMON.$"
 
 FortreeCity_House2_Text_YouGuessedWrong:
-	tm_de 547
+	tm_de 623
 	.string "No, too bad.\n"
 	.string "You guessed wrong.$"
 

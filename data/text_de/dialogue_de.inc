@@ -2,7 +2,7 @@
 
 	.align 2
 gTourmalineDialogueDeCount::
-	.4byte 5536
+	.4byte 5615
 gTourmalineDialogueDe::
 	.4byte AbandonedShip_CaptainsOffice_Text_NoSuccessFindingScanner_DE
 	.4byte AbandonedShip_CaptainsOffice_Text_OhCanYouDeliverScanner_DE
@@ -319,6 +319,82 @@ gTourmalineDialogueDe::
 	.4byte ContestLiveUpdates_Text_WasSmart_DE
 	.4byte ContestLiveUpdates_Text_WasTough_DE
 	.4byte ContestLiveUpdates_Text_WonBothRounds_DE
+	.4byte CoraliaIsle_Home_Hall_Text_DoorLocked_DE
+	.4byte CoraliaIsle_Home_Hall_Text_DoorOpen_DE
+	.4byte CoraliaIsle_Home_Hall_Text_Flowers_DE
+	.4byte CoraliaIsle_Home_Hall_Text_PictureGastly_DE
+	.4byte CoraliaIsle_Home_Hall_Text_PictureMareep_DE
+	.4byte CoraliaIsle_Home_Hall_Text_PicturePidgey_DE
+	.4byte CoraliaIsle_Home_Hall_Text_Shoes_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_Books_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_Breakfast_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_Clock_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_DadAsksAboutDream_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_DadRemindsCode_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_DadWhispersCode_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_ExplainShoes_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_Fridge_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_GoodMorning_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_Kitchen_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_MomBigDay_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_MomTakeCare_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_Newspaper_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_Note_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_NothingAtAll_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_PutOnShoes_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_SailorAtThePier_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_Stove_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_TV_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_TakeTheseShoes_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_WhatAreYouWhispering_DE
+	.4byte CoraliaIsle_Home_ParentsRoom_Text_Bed_DE
+	.4byte CoraliaIsle_Home_ParentsRoom_Text_Books_DE
+	.4byte CoraliaIsle_Home_ParentsRoom_Text_Close_DE
+	.4byte CoraliaIsle_Home_ParentsRoom_Text_Marill_DE
+	.4byte CoraliaIsle_Home_ParentsRoom_Text_Photo_DE
+	.4byte CoraliaIsle_Home_ParentsRoom_Text_PlayConsole_DE
+	.4byte CoraliaIsle_Home_ParentsRoom_Text_Record_DE
+	.4byte CoraliaIsle_Home_ParentsRoom_Text_Vanity_DE
+	.4byte CoraliaIsle_Home_ParentsRoom_Text_Wardrobe_DE
+	.4byte CoraliaIsle_Home_Room_Text_Lamp_DE
+	.4byte CoraliaIsle_Home_Room_Text_MailFromProf_DE
+	.4byte CoraliaIsle_Home_Room_Text_OnlyADream_DE
+	.4byte CoraliaIsle_Home_Room_Text_Pikachu_DE
+	.4byte CoraliaIsle_Home_Room_Text_RestABit_DE
+	.4byte CoraliaIsle_Home_Room_Text_Shelf_DE
+	.4byte CoraliaIsle_Home_Room_Text_SmellOfBreakfast_DE
+	.4byte CoraliaIsle_Home_Room_Text_Snorlax_DE
+	.4byte CoraliaIsle_Home_Room_Text_Swablu_DE
+	.4byte CoraliaIsle_Home_Room_Text_TV_DE
+	.4byte CoraliaIsle_Home_Room_Text_WellRested_DE
+	.4byte CoraliaIsle_Home_Room_Text_Window_DE
+	.4byte CoraliaIsle_House1_Text_After_DE
+	.4byte CoraliaIsle_House1_Text_Gift_DE
+	.4byte CoraliaIsle_House1_Text_Other_DE
+	.4byte CoraliaIsle_House2_Text_After_DE
+	.4byte CoraliaIsle_House2_Text_Gift_DE
+	.4byte CoraliaIsle_House2_Text_Mon_DE
+	.4byte CoraliaIsle_House3_Text_After_DE
+	.4byte CoraliaIsle_House3_Text_Gift_DE
+	.4byte CoraliaIsle_House3_Text_Other_DE
+	.4byte CoraliaIsle_Text_AllAboard_DE
+	.4byte CoraliaIsle_Text_FirstTrip_DE
+	.4byte CoraliaIsle_Text_Fisherman_DE
+	.4byte CoraliaIsle_Text_Fountain_DE
+	.4byte CoraliaIsle_Text_Girl_DE
+	.4byte CoraliaIsle_Text_LighthouseDoor_DE
+	.4byte CoraliaIsle_Text_Mailbox_DE
+	.4byte CoraliaIsle_Text_OldMan_DE
+	.4byte CoraliaIsle_Text_SignLighthouse_DE
+	.4byte CoraliaIsle_Text_SignMeadow_DE
+	.4byte CoraliaIsle_Text_SignPier_DE
+	.4byte CoraliaIsle_Text_SignVillage_DE
+	.4byte CoraliaIsle_Text_Skitty_DE
+	.4byte CoraliaIsle_Text_StayHere_DE
+	.4byte CoraliaIsle_Text_Trip_DE
+	.4byte CoraliaIsle_Text_Tuber_DE
+	.4byte CoraliaIsle_Text_Wingull_DE
+	.4byte CoraliaIsle_Text_Woman_DE
 	.4byte DesertUnderpass_Text_FoundClawFossil_DE
 	.4byte DesertUnderpass_Text_FoundRootFossil_DE
 	.4byte DewfordTown_Gym_Text_BrawlyDefeat_DE
@@ -1171,6 +1247,9 @@ gTourmalineDialogueDe::
 	.4byte LittlerootTown_Text_PlayersHouse_DE
 	.4byte LittlerootTown_Text_ProfBirchsHouse_DE
 	.4byte LittlerootTown_Text_ProfBirchsLab_DE
+	.4byte LittlerootTown_Text_SailorAnotherTime_DE
+	.4byte LittlerootTown_Text_SailorBackToIsle_DE
+	.4byte LittlerootTown_Text_SailorWelcome_DE
 	.4byte LittlerootTown_Text_SwitchShoesWithRunningShoes_DE
 	.4byte LittlerootTown_Text_TownSign_DE
 	.4byte LittlerootTown_Text_WaitPlayer_DE
@@ -7220,6 +7299,385 @@ ContestLiveUpdates_Text_WonBothRounds_DE:
 	.string "Dieses {STR_VAR_2} wird weiter\n"
 	.string "gewinnen!$"
 
+CoraliaIsle_Home_Hall_Text_DoorLocked_DE:
+	.string "Das ist das Zimmer von MAMA und PAPA.\p"
+	.string "…Es ist abgeschlossen!$"
+
+CoraliaIsle_Home_Hall_Text_DoorOpen_DE:
+	.string "Das ist das Zimmer von MAMA und PAPA.\p"
+	.string "Der Schlüssel steckt. Es ist offen!$"
+
+CoraliaIsle_Home_Hall_Text_Flowers_DE:
+	.string "Frische Blumen aus dem Garten. MAMA hat\n"
+	.string "sie heute Morgen gepflückt.$"
+
+CoraliaIsle_Home_Hall_Text_PictureGastly_DE:
+	.string "Ein Bild von einem NEBULAK auf dem\n"
+	.string "Friedhof.\p"
+	.string "…Hat es dir gerade zugezwinkert?$"
+
+CoraliaIsle_Home_Hall_Text_PictureMareep_DE:
+	.string "Ein Bild von einem VOLTILAMM auf einer\n"
+	.string "Blumenwiese.\p"
+	.string "Seine Wolle sieht so weich aus, dass man\n"
+	.string "sie streicheln möchte.$"
+
+CoraliaIsle_Home_Hall_Text_PicturePidgey_DE:
+	.string "Ein Bild von einem TAUBSI auf einem\n"
+	.string "Hausdach.\p"
+	.string "Es genießt die letzten Sonnenstrahlen.$"
+
+CoraliaIsle_Home_Hall_Text_Shoes_DE:
+	.string "Die Schuhe der ganzen Familie,\n"
+	.string "ordentlich in einer Reihe.\p"
+	.string "…Na ja, fast.$"
+
+CoraliaIsle_Home_Kitchen_Text_Books_DE:
+	.string "Kochbücher für MAMA und Bücher über\n"
+	.string "Kämpfe für PAPA.$"
+
+CoraliaIsle_Home_Kitchen_Text_Breakfast_DE:
+	.string "Pfannkuchen, Spiegeleier und heißer\n"
+	.string "Kakao. Das beste Frühstück der ganzen\l"
+	.string "Insel!$"
+
+CoraliaIsle_Home_Kitchen_Text_Clock_DE:
+	.string "Die Küchenuhr tickt gemütlich vor sich\n"
+	.string "hin.\p"
+	.string "Es ist {STR_VAR_1} Uhr durch.$"
+
+CoraliaIsle_Home_Kitchen_Text_DadAsksAboutDream_DE:
+	.string "PAPA: Guten Morgen! Du hast heute\n"
+	.string "Nacht ganz schön unruhig geschlafen.\p"
+	.string "Ein dunkler Schatten im Traum? Und ein\n"
+	.string "Licht, das dich zurückgeholt hat?\p"
+	.string "Hm… Auf unserer Insel sagt man, dass\n"
+	.string "CRESSELIA über die Träume der Kinder\l"
+	.string "wacht.\p"
+	.string "Da hat wohl jemand gut auf dich\n"
+	.string "aufgepasst!$"
+
+CoraliaIsle_Home_Kitchen_Text_DadRemindsCode_DE:
+	.string "PAPA: Hast du ihn vergessen? Pssst…\p"
+	.string "MENÜ, dann GEHEIMCODES, dann\n"
+	.string "“BEGINNING”.\p"
+	.string "Kein Wort zu MAMA!$"
+
+CoraliaIsle_Home_Kitchen_Text_DadWhispersCode_DE:
+	.string "PAPA: Pssst! {PLAYER}, komm mal näher…\p"
+	.string "…Ich kenne einen geheimen Code!\p"
+	.string "Öffne das MENÜ, wähle GEHEIMCODES und\n"
+	.string "gib dieses Wort ein:\p"
+	.string "“BEGINNING”\p"
+	.string "Dann bekommst du eine Kleinigkeit für\n"
+	.string "deine Reise. Aber das bleibt unter uns!$"
+
+CoraliaIsle_Home_Kitchen_Text_ExplainShoes_DE:
+	.string "MAMA: Sie passen perfekt! Halte den\n"
+	.string "B-Knopf gedrückt, um zu rennen.\p"
+	.string "Aber nicht im Haus… Na gut, heute\n"
+	.string "darfst du!$"
+
+CoraliaIsle_Home_Kitchen_Text_Fridge_DE:
+	.string "KUHMUH-MILCH, Beeren und ein großer\n"
+	.string "Pudding.\p"
+	.string "Darauf klebt ein Zettel: “PAPAs! Finger\n"
+	.string "weg!”$"
+
+CoraliaIsle_Home_Kitchen_Text_GoodMorning_DE:
+	.string "MAMA: Guten Morgen, {PLAYER}! Es ist\n"
+	.string "schon zehn Uhr, du Schlafmütze!\p"
+	.string "Komm, setz dich zu uns. Es gibt\n"
+	.string "Pfannkuchen!$"
+
+CoraliaIsle_Home_Kitchen_Text_Kitchen_DE:
+	.string "Alles ist blitzblank. Es duftet nach\n"
+	.string "frischen Pfannkuchen.$"
+
+CoraliaIsle_Home_Kitchen_Text_MomBigDay_DE:
+	.string "MAMA: Und das vor deinem großen Tag!\n"
+	.string "PROF. ZEDER wartet in WURZELHEIM auf\l"
+	.string "dich.\p"
+	.string "Dort steht auch unser neues Häuschen.\n"
+	.string "Es ist nicht weit weg von PAPAs ARENA.\p"
+	.string "Aber warte, ich habe da noch etwas für\n"
+	.string "dich!$"
+
+CoraliaIsle_Home_Kitchen_Text_MomTakeCare_DE:
+	.string "MAMA: Pass gut auf dich auf, {PLAYER}.\n"
+	.string "Und ruh dich aus, wenn du müde bist!$"
+
+CoraliaIsle_Home_Kitchen_Text_Newspaper_DE:
+	.string "Der INSELBOTE: “Seltsame Träume auf\n"
+	.string "INSEL CORALIA! Wurde am Leuchtturm ein\l"
+	.string "dunkler Schatten gesehen?”$"
+
+CoraliaIsle_Home_Kitchen_Text_Note_DE:
+	.string "Auf dem Tisch liegt ein Zettel.\p"
+	.string "“{PLAYER}, dieses Haus bleibt immer dein\n"
+	.string "Zuhause. Ruh dich hier aus, wann immer\l"
+	.string "du magst.\p"
+	.string "“Unser Zimmer ist offen. Du darfst an\n"
+	.string "die Spielkonsole, aber wehe, du brichst\l"
+	.string "meinen Rekord!\p"
+	.string "MAMA und PAPA”$"
+
+CoraliaIsle_Home_Kitchen_Text_NothingAtAll_DE:
+	.string "PAPA: Ach, nichts! Gar nichts! Die\n"
+	.string "Pfannkuchen sind wirklich köstlich!$"
+
+CoraliaIsle_Home_Kitchen_Text_PutOnShoes_DE:
+	.string "{PLAYER} zieht die TURBOTRETER an!$"
+
+CoraliaIsle_Home_Kitchen_Text_SailorAtThePier_DE:
+	.string "MAMA: …Aha.\p"
+	.string "Der Matrose am Steg im Süden bringt\n"
+	.string "dich nach WURZELHEIM. Schau dich\l"
+	.string "vorher ruhig noch auf unserer Insel um!\p"
+	.string "Wir nehmen die schnelle Fähre und sind\n"
+	.string "bestimmt vor dir da!$"
+
+CoraliaIsle_Home_Kitchen_Text_Stove_DE:
+	.string "Die Pfanne ist noch warm.$"
+
+CoraliaIsle_Home_Kitchen_Text_TV_DE:
+	.string "Das Wetter für heute: Sonnenschein,\n"
+	.string "eine leichte Brise und sanfte Wellen.$"
+
+CoraliaIsle_Home_Kitchen_Text_TakeTheseShoes_DE:
+	.string "MAMA: Hier, Schatz! Diese TURBOTRETER\n"
+	.string "sind für dich.$"
+
+CoraliaIsle_Home_Kitchen_Text_WhatAreYouWhispering_DE:
+	.string "MAMA: Was flüstert ihr beiden denn da?$"
+
+CoraliaIsle_Home_ParentsRoom_Text_Bed_DE:
+	.string "Das große Bett von MAMA und PAPA. Auf\n"
+	.string "der Decke sind kleine Herzen.$"
+
+CoraliaIsle_Home_ParentsRoom_Text_Books_DE:
+	.string "“ARENALEITER für Anfänger”\p"
+	.string "Es sieht sehr zerlesen aus.$"
+
+CoraliaIsle_Home_ParentsRoom_Text_Close_DE:
+	.string "Hüpf, hüpf… BUMM!\p"
+	.string "So knapp! Nur noch ein paar Punkte bis\n"
+	.string "zu PAPAs Rekord.$"
+
+CoraliaIsle_Home_ParentsRoom_Text_Marill_DE:
+	.string "Eine MARILL-Puppe. PAPA hat sie auf\n"
+	.string "dem Jahrmarkt für MAMA gewonnen.$"
+
+CoraliaIsle_Home_ParentsRoom_Text_Photo_DE:
+	.string "Neben der Lampe steht ein Foto. Das\n"
+	.string "bist du als Baby, mit einem BUMMELZ im\l"
+	.string "Arm!$"
+
+CoraliaIsle_Home_ParentsRoom_Text_PlayConsole_DE:
+	.string "PAPAs Spielkonsole! “VOLTOBAL-HÜPFER”\n"
+	.string "ist eingelegt.\p"
+	.string "Möchtest du eine Runde spielen?$"
+
+CoraliaIsle_Home_ParentsRoom_Text_Record_DE:
+	.string "Hüpf, hüpf, hüpf…\p"
+	.string "NEUER REKORD!\p"
+	.string "Da wird PAPA aber neidisch sein!$"
+
+CoraliaIsle_Home_ParentsRoom_Text_Vanity_DE:
+	.string "MAMAs Schminktisch. Es duftet nach\n"
+	.string "Rosen.$"
+
+CoraliaIsle_Home_ParentsRoom_Text_Wardrobe_DE:
+	.string "Dutzende Kleider und vier genau gleiche\n"
+	.string "rote Jacken.$"
+
+CoraliaIsle_Home_Room_Text_Lamp_DE:
+	.string "Das Nachtlicht brennt noch. Es hat die\n"
+	.string "ganze Nacht auf dich aufgepasst.$"
+
+CoraliaIsle_Home_Room_Text_MailFromProf_DE:
+	.string "{PLAYER} schaltet den Computer ein.\p"
+	.string "Eine Mail von PROF. ZEDER!\p"
+	.string "“Hallo, {PLAYER}! Ich freue mich schon\n"
+	.string "auf dich in WURZELHEIM.\p"
+	.string "“Der Matrose am Steg kennt den Weg!”$"
+
+CoraliaIsle_Home_Room_Text_OnlyADream_DE:
+	.string "…!\p"
+	.string "… … …\p"
+	.string "Es war nur ein Traum…\p"
+	.string "Aber dieser dunkle Schatten… und das\n"
+	.string "warme Licht, das dich gerettet hat…\l"
+	.string "Alles fühlte sich so echt an!$"
+
+CoraliaIsle_Home_Room_Text_Pikachu_DE:
+	.string "Deine PIKACHU-Puppe. Sie quietscht,\n"
+	.string "wenn man sie drückt!$"
+
+CoraliaIsle_Home_Room_Text_RestABit_DE:
+	.string "Dein weiches, warmes Bett.\p"
+	.string "Möchtest du dich ein bisschen\n"
+	.string "ausruhen?$"
+
+CoraliaIsle_Home_Room_Text_Shelf_DE:
+	.string "“Das kleine PLINFA”, “Ein Stern für\n"
+	.string "PII”, “Erste Schritte für TRAINER”…\p"
+	.string "Du hast sie alle mindestens dreimal\n"
+	.string "gelesen.$"
+
+CoraliaIsle_Home_Room_Text_SmellOfBreakfast_DE:
+	.string "Mmmh! Es duftet nach Pfannkuchen. MAMA\n"
+	.string "und PAPA sind bestimmt schon in der\l"
+	.string "Küche.$"
+
+CoraliaIsle_Home_Room_Text_Snorlax_DE:
+	.string "Die große RELAXO-Puppe. Mit nichts\n"
+	.string "lässt es sich besser kuscheln!$"
+
+CoraliaIsle_Home_Room_Text_Swablu_DE:
+	.string "Deine WABLU-Puppe ist flauschig wie\n"
+	.string "eine Wolke.$"
+
+CoraliaIsle_Home_Room_Text_TV_DE:
+	.string "Es läuft ein Zeichentrickfilm! Ein\n"
+	.string "MAMPFAXO sucht seine Brotdose.\p"
+	.string "…Es sitzt drauf!$"
+
+CoraliaIsle_Home_Room_Text_WellRested_DE:
+	.string "Diesmal gab es nur schöne Träume! Du\n"
+	.string "fühlst dich wunderbar.$"
+
+CoraliaIsle_Home_Room_Text_Window_DE:
+	.string "Das Meer glitzert in der Morgensonne.\n"
+	.string "Bis hierher hört man die WINGULL rufen.$"
+
+CoraliaIsle_House1_Text_After_DE:
+	.string "Trägt ein POKéMON eine SINELBEERE,\n"
+	.string "isst es sie, sobald es sich schwach\l"
+	.string "fühlt.$"
+
+CoraliaIsle_House1_Text_Gift_DE:
+	.string "Oh, {PLAYER}! Du ziehst doch heute los,\n"
+	.string "nicht wahr? Die hier habe ich für dich\l"
+	.string "gepflückt.$"
+
+CoraliaIsle_House1_Text_Other_DE:
+	.string "Oma sagt, ich darf von der Insel weg,\n"
+	.string "wenn ich so groß wie der Leuchtturm bin!$"
+
+CoraliaIsle_House2_Text_After_DE:
+	.string "Das Bild bei euch im Flur zeigt mein\n"
+	.string "VOLTILAMM. Deine MAMA hat es selbst\l"
+	.string "gemalt!$"
+
+CoraliaIsle_House2_Text_Gift_DE:
+	.string "Ich stricke Pullover aus der Wolle von\n"
+	.string "meinem VOLTILAMM. Sie sind herrlich\l"
+	.string "warm, knistern aber ein bisschen!\p"
+	.string "Nimm die hier mit. Du brauchst sie\n"
+	.string "dringender als ich.$"
+
+CoraliaIsle_House2_Text_Mon_DE:
+	.string "VOLTILAMM: Mäh-hähäh!$"
+
+CoraliaIsle_House3_Text_After_DE:
+	.string "Wer gut zu POKéMON ist, muss sich auch\n"
+	.string "im Dunkeln nicht fürchten.$"
+
+CoraliaIsle_House3_Text_Gift_DE:
+	.string "Ein schlimmer Traum? Dann nimm dieses\n"
+	.string "Glöckchen mit. Sein Klang beruhigt\l"
+	.string "Menschen und POKéMON.$"
+
+CoraliaIsle_House3_Text_Other_DE:
+	.string "Dein PAPA hat mir das Werfen\n"
+	.string "beigebracht! Ich treffe immer die\l"
+	.string "Lampe.$"
+
+CoraliaIsle_Text_AllAboard_DE:
+	.string "Alle Mann an Bord! Leinen los!$"
+
+CoraliaIsle_Text_FirstTrip_DE:
+	.string "Ahoi, {PLAYER}! Deine Eltern haben\n"
+	.string "erzählt, dass du heute nach WURZELHEIM\l"
+	.string "willst.\p"
+	.string "Die See ist ruhig und mein Boot liegt\n"
+	.string "bereit. Wollen wir ablegen?$"
+
+CoraliaIsle_Text_Fisherman_DE:
+	.string "Hör dir das Rauschen der Wellen an…\n"
+	.string "Schhh…\p"
+	.string "In ganz ETERNIA gibt es keinen\n"
+	.string "schöneren Ort zum Angeln!$"
+
+CoraliaIsle_Text_Fountain_DE:
+	.string "Das Wasser ist glasklar. Am Boden\n"
+	.string "glitzern Münzen.\p"
+	.string "Hier darf man sich etwas wünschen.$"
+
+CoraliaIsle_Text_Girl_DE:
+	.string "ENECO jagt immer seinen eigenen\n"
+	.string "Schwanz! Erwischt hat es ihn aber noch\l"
+	.string "nie.$"
+
+CoraliaIsle_Text_LighthouseDoor_DE:
+	.string "Abgeschlossen. Der Leuchtturmwärter\n"
+	.string "schläft am Tag.$"
+
+CoraliaIsle_Text_Mailbox_DE:
+	.string "Hier wohnt Familie {PLAYER}.$"
+
+CoraliaIsle_Text_OldMan_DE:
+	.string "Als ich jung war, hatte ich hier einen\n"
+	.string "schrecklichen Traum. Ein dunkler\l"
+	.string "Schatten ließ mich nicht los…\p"
+	.string "Dann kam ein Licht wie der Mond übers\n"
+	.string "Meer und nahm mir die Angst.\p"
+	.string "Das war CRESSELIA! Diese Feder hat es\n"
+	.string "verloren, und ich bewahre sie bis heute\l"
+	.string "auf.$"
+
+CoraliaIsle_Text_SignLighthouse_DE:
+	.string "LEUCHTTURM VON CORALIA\p"
+	.string "Er zeigt jedem Seemann den Weg nach\n"
+	.string "Hause.$"
+
+CoraliaIsle_Text_SignMeadow_DE:
+	.string "Im hohen Gras leben wilde POKéMON!\p"
+	.string "Bitte nimm ein eigenes POKéMON mit.$"
+
+CoraliaIsle_Text_SignPier_DE:
+	.string "STEG\p"
+	.string "Boote nach WURZELHEIM$"
+
+CoraliaIsle_Text_SignVillage_DE:
+	.string "INSEL CORALIA\p"
+	.string "“Wo dich die Wellen in den Schlaf\n"
+	.string "singen.”$"
+
+CoraliaIsle_Text_Skitty_DE:
+	.string "ENECO: Miiiau?$"
+
+CoraliaIsle_Text_StayHere_DE:
+	.string "Dann genieß noch ein bisschen die\n"
+	.string "Sonne. Ich laufe dir nicht weg.$"
+
+CoraliaIsle_Text_Trip_DE:
+	.string "Ahoi, {PLAYER}! Soll ich dich nach\n"
+	.string "WURZELHEIM bringen?$"
+
+CoraliaIsle_Text_Tuber_DE:
+	.string "Ich baue eine Burg! Da wohnt ein KRABBY\n"
+	.string "drin. Es ist der König!$"
+
+CoraliaIsle_Text_Wingull_DE:
+	.string "WINGULL: Pihjoh!$"
+
+CoraliaIsle_Text_Woman_DE:
+	.string "Bei uns hat jedes Haus Blumen am\n"
+	.string "Fenster. Im Sommer duftet das ganze\l"
+	.string "Dorf danach!$"
+
 DesertUnderpass_Text_FoundClawFossil_DE:
 	.string "{PLAYER} findet das KLAUENFOSSIL.$"
 
@@ -12306,6 +12764,24 @@ LittlerootTown_Text_ProfBirchsHouse_DE:
 
 LittlerootTown_Text_ProfBirchsLab_DE:
 	.string "PROF. ZEDERS POKéMON-LABOR$"
+
+LittlerootTown_Text_SailorAnotherTime_DE:
+	.string "MATROSE: Alles klar. Ich warte hier.$"
+
+LittlerootTown_Text_SailorBackToIsle_DE:
+	.string "MATROSE: Ahoi, {PLAYER}! Mein Boot liegt\n"
+	.string "unten an der Bucht.\p"
+	.string "Soll ich dich zur INSEL CORALIA\n"
+	.string "bringen?$"
+
+LittlerootTown_Text_SailorWelcome_DE:
+	.string "MATROSE: Land in Sicht! Das ist\n"
+	.string "WURZELHEIM.\p"
+	.string "Dort drüben steht euer neues Häuschen,\n"
+	.string "und gleich nebenan wohnt PROF. ZEDER.\p"
+	.string "Wenn du mal Heimweh hast, komm einfach\n"
+	.string "zu mir. Ich bringe dich jederzeit zurück\l"
+	.string "auf die INSEL CORALIA!$"
 
 LittlerootTown_Text_SwitchShoesWithRunningShoes_DE:
 	.string "{PLAYER} zieht die TURBOTRETER an.$"
@@ -20022,11 +20498,10 @@ RivalsHouse_1F_Text_OhYoureTheNewNeighbor_DE:
 	.string "… … … … … … … … … … … … … … … … … …\p"
 	.string "Oh, du bist {PLAYER}, unser neuer\n"
 	.string "Nachbar! Hallo!\p"
-	.string "Wir haben eine {STR_VAR_1} in deinem\n"
-	.string "Alter.\p"
-	.string "Unsere {STR_VAR_1} hat sich schon auf\n"
-	.string "einen neuen Freund gefreut.\p"
-	.string "Unsere {STR_VAR_1} ist oben, glaube ich.$"
+	.string "Wir haben ein Kind in deinem Alter.\p"
+	.string "Es hat sich schon so auf neue Nachbarn\n"
+	.string "gefreut!\p"
+	.string "Ich glaube, es ist gerade oben.$"
 
 RivalsHouse_1F_Text_ShouldGoHomeEverySoOften_DE:
 	.string "Ich finde es wunderbar, wenn Menschen\n"

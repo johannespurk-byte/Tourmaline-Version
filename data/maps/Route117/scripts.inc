@@ -216,33 +216,33 @@ Route117_EventScript_Aisha::
 	end
 
 Route117_Text_DayCarePokemonHadNewMove:
-	tm_de 3435
+	tm_de 3514
 	.string "I left my POKéMON at the DAY CARE.\p"
 	.string "When I got it back, it had a new move\n"
 	.string "that I didn't teach it.\l"
 	.string "I was really, really surprised.$"
 
 Route117_Text_ArentTheseFlowersPretty:
-	tm_de 3431
+	tm_de 3510
 	.string "What do you think?\n"
 	.string "Aren't these flowers pretty?\p"
 	.string "I planted them all!$"
 
 Route117_Text_AirIsTastyHere:
-	tm_de 3420
+	tm_de 3499
 	.string "The air is tasty here!$"
 
 Route117_Text_RouteSignVerdanturf:
-	tm_de 3483
+	tm_de 3562
 	.string "ROUTE 117\n"
 	.string "{LEFT_ARROW} VERDANTURF TOWN$"
 
 Route117_Text_RouteSignMauville:
-	tm_de 3482
+	tm_de 3561
 	.string "ROUTE 117\n"
 	.string "{RIGHT_ARROW} MAUVILLE CITY$"
 
 Route117_Text_DayCareSign:
-	tm_de 3436
+	tm_de 3515
 	.string "POKéMON DAY CARE\n"
 	.string "“Let us raise your POKéMON.”$"

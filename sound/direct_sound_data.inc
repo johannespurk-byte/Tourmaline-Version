@@ -9889,3 +9889,9 @@ Cry_MetagrossEterniaMega::
 	.if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/metagross_eternia_mega.bin"
 	.endif
+
+	.align 2
+DirectSoundWaveData_tm_waves::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_waves.bin"
+	.endif

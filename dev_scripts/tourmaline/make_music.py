@@ -72,6 +72,8 @@ def write_voicegroup():
             if line.strip() == filler.strip():
                 raise SystemExit('voice %d from %s is empty' % (prog, src))
             out.append(line)
+        elif prog == 122:  # a wave on the beach (island/make_island_music.py)
+            out.append('\tvoice_directsound 60, 0, DirectSoundWaveData_tm_waves, 255, 0, 255, 220')
         else:
             out.append(filler)
     open('sound/voicegroups/tourmaline.inc', 'w').write('\n'.join(out) + '\n')

@@ -26,6 +26,9 @@
 #include "text_window.h"
 #include "window.h"
 #include "constants/songs.h"
+#include "tourmaline_lang.h"
+
+static const u8 sText_YesNo_DE[] = _("JA\nNEIN"); // Tourmaline
 
 struct MenuInfoIcon
 {
@@ -920,7 +923,7 @@ void CreateYesNoMenuAtPos(const struct WindowTemplate *window, u8 fontId, u8 lef
     sYesNoWindowId = AddWindow(window);
     DrawStdFrameWithCustomTileAndPalette(sYesNoWindowId, TRUE, baseTileNum, paletteNum);
 
-    printer.currentChar = gText_YesNo;
+    printer.currentChar = TM_TEXT(gText_YesNo, sText_YesNo_DE);
     printer.type = WINDOW_TEXT_PRINTER;
     printer.windowId = sYesNoWindowId;
     printer.fontId = fontId;
@@ -1361,7 +1364,7 @@ void PrintMenuActionTextsInUpperLeftCorner(u8 windowId, u8 itemCount, const stru
 
 void CreateYesNoMenu(const struct WindowTemplate *window, u16 baseTileNum, u8 paletteNum, u8 initialCursorPos)
 {
-    CreateYesNoMenuWithText(window, baseTileNum, paletteNum, initialCursorPos, gText_YesNo);
+    CreateYesNoMenuWithText(window, baseTileNum, paletteNum, initialCursorPos, TM_TEXT(gText_YesNo, sText_YesNo_DE));
 }
 
 // Tourmaline: the same menu with other words for "YES\nNO" (used for the German texts)

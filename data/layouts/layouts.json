@@ -9323,6 +9323,61 @@
       "border_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_TM_HOME_KIDS",
+      "name": "TmHomeKids_Layout",
+      "width": 12,
+      "height": 10,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmHomeKids",
+      "border_filepath": "data/layouts/TmHomeKids/border.bin",
+      "blockdata_filepath": "data/layouts/TmHomeKids/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_HOME_HALL",
+      "name": "TmHomeHall_Layout",
+      "width": 18,
+      "height": 7,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmHomeHall",
+      "border_filepath": "data/layouts/TmHomeHall/border.bin",
+      "blockdata_filepath": "data/layouts/TmHomeHall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_HOME_LIVING",
+      "name": "TmHomeLiving_Layout",
+      "width": 17,
+      "height": 12,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmHomeLiving",
+      "border_filepath": "data/layouts/TmHomeLiving/border.bin",
+      "blockdata_filepath": "data/layouts/TmHomeLiving/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_HOME_PARENTS",
+      "name": "TmHomeParents_Layout",
+      "width": 14,
+      "height": 10,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmHomeParents",
+      "border_filepath": "data/layouts/TmHomeParents/border.bin",
+      "blockdata_filepath": "data/layouts/TmHomeParents/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_ISLAND",
+      "name": "TmIsland_Layout",
+      "width": 64,
+      "height": 58,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TmIsland",
+      "border_filepath": "data/layouts/TmIsland/border.bin",
+      "blockdata_filepath": "data/layouts/TmIsland/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

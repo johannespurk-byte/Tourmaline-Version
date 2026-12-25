@@ -428,4 +428,16 @@ static const struct SecretCode sSecretCodes[] =
         .message = COMPOUND_STRING("Skorupi of Eternia roars\nas loudly as it can!"),
         .messageDE = COMPOUND_STRING("Eternia-Pionskora brüllt, so laut\nes nur kann!"),
     },
+    // 34: DAD whispers it at the very beginning
+    {
+        .code = COMPOUND_STRING("BEGINNING"),
+        .rewards =
+        {
+            GIFT_ITEM(ITEM_POKE_BALL, 10),
+            GIFT_ITEM(ITEM_POTION, 5),
+            GIFT_ITEM(ITEM_RARE_CANDY, 3),
+        },
+        .message = COMPOUND_STRING("Every journey has a beginning.\nHave fun, says DAD!"),
+        .messageDE = COMPOUND_STRING("Jede Reise hat einen Anfang.\nViel Spaß, sagt PAPA!"),
+    },
 };

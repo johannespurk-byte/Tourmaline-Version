@@ -52,14 +52,14 @@
 #else
 
 #define FLAG_TOURMALINE_ALL_RAIDS 0x20 // Tourmaline: a secret code has opened every raid
-#define FLAG_UNUSED_0x021    0x21 // Unused Flag
-#define FLAG_UNUSED_0x022    0x22 // Unused Flag
-#define FLAG_UNUSED_0x023    0x23 // Unused Flag
-#define FLAG_UNUSED_0x024    0x24 // Unused Flag
-#define FLAG_UNUSED_0x025    0x25 // Unused Flag
-#define FLAG_UNUSED_0x026    0x26 // Unused Flag
-#define FLAG_UNUSED_0x027    0x27 // Unused Flag
-#define FLAG_UNUSED_0x028    0x28 // Unused Flag
+#define FLAG_VISITED_CORALIA_ISLE 0x21 // Tourmaline: the starting island (can be flown to)
+#define FLAG_HIDE_CORALIA_ISLE_PARENTS 0x22 // Tourmaline: MOM and DAD have left the house on the island
+#define FLAG_ITEM_CORALIA_ISLE_POKE_BALL 0x23 // Tourmaline
+#define FLAG_ITEM_CORALIA_ISLE_RARE_CANDY 0x24 // Tourmaline
+#define FLAG_ITEM_CORALIA_ISLE_PEARL 0x25 // Tourmaline
+#define FLAG_RECEIVED_CORALIA_ISLE_BERRIES 0x26 // Tourmaline
+#define FLAG_RECEIVED_CORALIA_ISLE_POTIONS 0x27 // Tourmaline
+#define FLAG_RECEIVED_CORALIA_ISLE_CHARM 0x28 // Tourmaline
 #define FLAG_UNUSED_0x029    0x29 // Unused Flag
 #define FLAG_UNUSED_0x02A    0x2A // Unused Flag
 #define FLAG_UNUSED_0x02B    0x2B // Unused Flag

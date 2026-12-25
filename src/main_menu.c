@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_nightmare.h"
 #include "trainer_pokemon_sprites.h"
 #include "bg.h"
 #include "constants/rgb.h"
@@ -2283,7 +2284,7 @@ static void Task_NewGameBirchSpeech_Cleanup(u8 taskId)
         FreeAllWindowBuffers();
         FreeAndDestroyMonPicSprite(gTasks[taskId].tLotadSpriteId);
         ResetAllPicSprites();
-        SetMainCallback2(CB2_NewGame);
+        SetMainCallback2(CB2_Tourmaline_Nightmare); // then CB2_NewGame
         DestroyTask(taskId);
     }
 }

@@ -111,6 +111,21 @@ const u16 gMetatileAttributes_Contest[] = INCBIN_U16("data/tilesets/secondary/co
 const u16 gMetatiles_LilycoveMuseum[] = INCBIN_U16("data/tilesets/secondary/lilycove_museum/metatiles.bin");
 const u16 gMetatileAttributes_LilycoveMuseum[] = INCBIN_U16("data/tilesets/secondary/lilycove_museum/metatile_attributes.bin");
 
+const u16 gMetatiles_TmHomeKids[] = INCBIN_U16("data/tilesets/secondary/tm_home_kids/metatiles.bin");
+const u16 gMetatileAttributes_TmHomeKids[] = INCBIN_U16("data/tilesets/secondary/tm_home_kids/metatile_attributes.bin");
+
+const u16 gMetatiles_TmHomeHall[] = INCBIN_U16("data/tilesets/secondary/tm_home_hall/metatiles.bin");
+const u16 gMetatileAttributes_TmHomeHall[] = INCBIN_U16("data/tilesets/secondary/tm_home_hall/metatile_attributes.bin");
+
+const u16 gMetatiles_TmHomeLiving[] = INCBIN_U16("data/tilesets/secondary/tm_home_living/metatiles.bin");
+const u16 gMetatileAttributes_TmHomeLiving[] = INCBIN_U16("data/tilesets/secondary/tm_home_living/metatile_attributes.bin");
+
+const u16 gMetatiles_TmHomeParents[] = INCBIN_U16("data/tilesets/secondary/tm_home_parents/metatiles.bin");
+const u16 gMetatileAttributes_TmHomeParents[] = INCBIN_U16("data/tilesets/secondary/tm_home_parents/metatile_attributes.bin");
+
+const u16 gMetatiles_TmIsland[] = INCBIN_U16("data/tilesets/secondary/tm_island/metatiles.bin");
+const u16 gMetatileAttributes_TmIsland[] = INCBIN_U16("data/tilesets/secondary/tm_island/metatile_attributes.bin");
+
 const u16 gMetatiles_BrendansMaysHouse[] = INCBIN_U16("data/tilesets/secondary/brendans_mays_house/metatiles.bin");
 const u16 gMetatileAttributes_BrendansMaysHouse[] = INCBIN_U16("data/tilesets/secondary/brendans_mays_house/metatile_attributes.bin");
 

@@ -1080,4 +1080,7 @@
 #define METATILE_RSMossdeepGym_Switch_Down           0x239
 #define METATILE_RSMossdeepGym_Switch_Up             0x238
 
+// gTileset_TmHomeHall (written by dev_scripts/tourmaline/island/make_maps.py)
+#define METATILE_CoraliaHall_Door 0x20D
+
 #endif // GUARD_METATILE_LABELS_H

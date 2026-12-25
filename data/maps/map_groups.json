@@ -74,7 +74,8 @@
     "gMapGroup_IndoorFiveIslandRoute_Frlg",
     "gMapGroup_IndoorTwoIslandRoute_Frlg",
     "gMapGroup_IndoorSixIslandRoute_Frlg",
-    "gMapGroup_IndoorSevenIslandRoute_Frlg"
+    "gMapGroup_IndoorSevenIslandRoute_Frlg",
+    "gMapGroup_CoraliaIsle"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1160,5 +1161,15 @@
   ],
   "gMapGroup_IndoorSevenIslandRoute_Frlg": [
     "SevenIsland_SevaultCanyon_House_Frlg"
+  ],
+  "gMapGroup_CoraliaIsle": [
+    "CoraliaIsle",
+    "CoraliaIsle_Home_Room",
+    "CoraliaIsle_Home_Hall",
+    "CoraliaIsle_Home_Kitchen",
+    "CoraliaIsle_Home_ParentsRoom",
+    "CoraliaIsle_House1",
+    "CoraliaIsle_House2",
+    "CoraliaIsle_House3"
   ]
 }

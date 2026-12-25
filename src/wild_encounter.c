@@ -660,6 +660,8 @@ bool8 AreLegendariesInSootopolisPreventingEncounters(void)
 
 bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
 {
+    if (CalculatePlayerPartyCount() == 0) // Tourmaline: nothing to fight with yet (CORALIA ISLE)
+        return FALSE;
     u32 headerId;
     enum TimeOfDay timeOfDay;
     struct Roamer *roamer;

@@ -171,12 +171,12 @@ Route123_EventScript_RematchFernando::
 	end
 
 Route123_Text_LoveGrassMonsHaveAny:
-	tm_de 3819
+	tm_de 3898
 	.string "I love GRASS-type POKéMON!\p"
 	.string "Do you have any GRASS-type POKéMON?$"
 
 Route123_Text_YouLikeGrassMonsTooHaveThis:
-	tm_de 3832
+	tm_de 3911
 	.string "Oh?\p"
 	.string "You like GRASS-type POKéMON, too,\n"
 	.string "don't you?\p"
@@ -184,21 +184,21 @@ Route123_Text_YouLikeGrassMonsTooHaveThis:
 	.string "It's a token of our friendship.$"
 
 Route123_Text_CheckTreesWithMyGrassMon:
-	tm_de 3783
+	tm_de 3862
 	.string "I check trees with my GRASS-type\n"
 	.string "POKéMON. I'm like a tree doctor.$"
 
 Route123_Text_RouteSign:
-	tm_de 3824
+	tm_de 3903
 	.string "{RIGHT_ARROW} ROUTE 123\n"
 	.string "{LEFT_ARROW} ROUTE 118$"
 
 Route123_Text_RouteSignMtPyre:
-	tm_de 3825
+	tm_de 3904
 	.string "{UP_ARROW} MT. PYRE\n"
 	.string "“Forbidden to the faint of heart.”$"
 
 Route123_Text_BerryMastersHouse:
-	tm_de 3773
+	tm_de 3852
 	.string "BERRY MASTER'S HOUSE$"
 
