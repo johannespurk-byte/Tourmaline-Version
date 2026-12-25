@@ -1350,6 +1350,56 @@ static void ApStartFrame(void)
 }
 #endif
 
+#if TOURMALINE_AUTOPILOT == 28
+// The parties of the rivals for every starter and difficulty: difficulty, starter of the player, trainer,
+// slot, species, level, moves, and 1 if the name of the Pokemon is the one of its species. See teams.py.
+#include "difficulty.h"
+#include "constants/difficulty.h"
+#include "constants/vars.h"
+#ifndef AP_LEVEL
+#define AP_LEVEL 5
+#endif
+static void ApTeams(void)
+{
+    struct Pokemon *party = gParties[B_TRAINER_OPPONENT_A];
+    u32 diff, starter, trainer, i, j;
+
+    ZeroPlayerPartyMons();
+    ScriptGiveMon(SPECIES_FERNAWN, AP_LEVEL, ITEM_NONE);
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER;
+    for (diff = DIFFICULTY_NORMAL; diff <= DIFFICULTY_EXTREME; diff++)
+    {
+        SetCurrentDifficultyLevel(diff);
+        for (starter = 0; starter < 3; starter++)
+        {
+            VarSet(VAR_STARTER_MON, starter);
+            for (trainer = 1; trainer < TRAINERS_COUNT; trainer++)
+            {
+                if (GetTrainerClassFromId(trainer) != TRAINER_CLASS_RIVAL)
+                    continue;
+                CreateNPCTrainerParty(party, trainer);
+                for (i = 0; i < PARTY_SIZE; i++)
+                {
+                    u32 v[11] = {diff, starter, trainer, i};
+                    u8 name[32];
+
+                    v[4] = GetMonData(&party[i], MON_DATA_SPECIES);
+                    if (v[4] == SPECIES_NONE)
+                        break;
+                    v[5] = GetMonData(&party[i], MON_DATA_LEVEL);
+                    for (j = 0; j < MAX_MON_MOVES; j++)
+                        v[6 + j] = GetMonData(&party[i], MON_DATA_MOVE1 + j);
+                    GetMonData(&party[i], MON_DATA_NICKNAME, name);
+                    v[10] = !StringCompare(name, GetSpeciesName(v[4]));
+                    ApLog("team", 11, v);
+                }
+            }
+        }
+    }
+    ApExit(0);
+}
+#endif
+
 void Autopilot_Frame(void)
 {
     u32 v[4];
@@ -1419,6 +1469,9 @@ void Autopilot_Frame(void)
             sState = AP_START;
             sTimer = 0;
             break;
+#endif
+#if TOURMALINE_AUTOPILOT == 28
+            ApTeams();
 #endif
 #if TOURMALINE_AUTOPILOT == 25
             sState = AP_MENUS;

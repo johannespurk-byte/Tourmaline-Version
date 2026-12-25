@@ -3,6 +3,7 @@
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
 #include "load_save.h"
+#include "move.h"
 #include "overworld.h"
 #include "pokemon.h"
 #include "rtc.h"
@@ -88,6 +89,33 @@ void Tourmaline_LeaveOldIsland(void)
         SetContinueGameWarpToHealLocation(HEAL_LOCATION_CORALIA_ISLE);
         SetContinueGameWarpStatus();
     }
+}
+
+// The very first battle, in the laboratory: the Pokémon of the rival knows no attacks of its own type
+void Tourmaline_RemoveStabMoves(struct Pokemon *mon)
+{
+    bool32 canHit = FALSE;
+    u32 i, n = 0, species = GetMonData(mon, MON_DATA_SPECIES);
+    u16 moves[MAX_MON_MOVES] = {MOVE_NONE};
+
+    if (species == SPECIES_NONE)
+        return;
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        enum Move move = GetMonData(mon, MON_DATA_MOVE1 + i);
+        enum Type type = GetMoveType(move);
+
+        if (move != MOVE_NONE && (GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS || (type != GetSpeciesType(species, 0) && type != GetSpeciesType(species, 1))))
+        {
+            moves[n++] = move;
+            if (GetMoveCategory(move) != DAMAGE_CATEGORY_STATUS)
+                canHit = TRUE;
+        }
+    }
+    if (!canHit)
+        moves[n < MAX_MON_MOVES ? n : MAX_MON_MOVES - 1] = MOVE_TACKLE;
+    for (i = 0; i < MAX_MON_MOVES; i++)
+        SetMonMoveSlot(mon, moves[i], i);
 }
 
 // The rivals from the isle: CORVIN takes the starter that beats the one of the player, LINNEA the last one.

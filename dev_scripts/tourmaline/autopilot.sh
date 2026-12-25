@@ -9,6 +9,7 @@
 #   autopilot.sh 26 -> the sights of CORALIA ISLE: camp fire, sand castles, waterfall, shops, visible wild POKéMON
 #   autopilot.sh 27 -> the names of speakers in the name box: dialogue, TV, a call, battles against pairs of trainers
 #   autopilot.sh 25 -> pictures of the menus, the code BEGINNING, flying to, fishing and surfing at CORALIA ISLE
+#   autopilot.sh 28 -> the parties of the rivals for every starter and difficulty; teams.py prints them (APDEF="AP_LEVEL=20": level of the player)
 # Usage from the repo root. The copy lives in ~/tvap (kept for fast rebuilds).
 # APDIR=~/tvap2 APLOG=/tmp/ap2.log autopilot.sh ...: a second one at the same time
 SCEN=${1:-1}

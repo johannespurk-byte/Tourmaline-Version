@@ -2,6 +2,7 @@
 #define GUARD_TOURMALINE_ISLAND_H
 
 bool32 Tourmaline_ShowsWildPokemon(void);
+void Tourmaline_RemoveStabMoves(struct Pokemon *mon);
 enum Species Tourmaline_GetRivalSpecies(u32 trainerPic, enum Species species);
 void Tourmaline_SetCampfire(void);
 void Tourmaline_UpdateCampfire(void);

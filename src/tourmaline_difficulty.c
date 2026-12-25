@@ -6,6 +6,7 @@
 #include "difficulty.h"
 #include "move.h"
 #include "pokemon.h"
+#include "string_util.h"
 #include "tourmaline_difficulty.h"
 #include "tourmaline_lang.h"
 #include "tourmaline_raid.h"
@@ -124,7 +125,15 @@ void Tourmaline_ScaleTrainerParty(struct Pokemon *party)
         levelUpMoves = HasLevelUpMoves(&party[i]);
         newSpecies = EvolveForLevel(species, level);
         if (newSpecies != species)
+        {
+            u8 name[POKEMON_NAME_BUFFER_SIZE];
+
+            // it takes the name of its new species, unless the trainer has given it one
+            GetMonData(&party[i], MON_DATA_NICKNAME, name);
             SetMonData(&party[i], MON_DATA_SPECIES, &newSpecies);
+            if (!StringCompare(name, GetSpeciesName(species)))
+                SetMonData(&party[i], MON_DATA_NICKNAME, GetSpeciesName(newSpecies));
+        }
         SetMonData(&party[i], MON_DATA_EXP, &gExperienceTables[gSpeciesInfo[newSpecies].growthRate][level]);
         CalculateMonStats(&party[i]);
         if (levelUpMoves)
