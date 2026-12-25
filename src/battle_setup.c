@@ -2455,8 +2455,39 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
     Free(trainerGen);
 }
 
+// MAY and BRENDAN on ROUTE 103 expect a player who comes from CORALIA ISLE. In a game that began
+// in LITTLEROOT, before the isle had its laboratory, it is still the very first battle.
+static bool32 IsFirstRivalBattleOfOldGame(u16 trainerNum)
+{
+    u32 lab = VarGet(VAR_CORALIA_LAB);
+
+    switch (trainerNum)
+    {
+    case TRAINER_MAY_ROUTE_103_TREECKO:
+    case TRAINER_MAY_ROUTE_103_TORCHIC:
+    case TRAINER_MAY_ROUTE_103_MUDKIP:
+    case TRAINER_BRENDAN_ROUTE_103_TREECKO:
+    case TRAINER_BRENDAN_ROUTE_103_TORCHIC:
+    case TRAINER_BRENDAN_ROUTE_103_MUDKIP:
+        return lab != 3 && lab != 4; // has not been through the laboratory
+    }
+    return FALSE;
+}
+
 void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
+    if (IsFirstRivalBattleOfOldGame(trainerNum))
+    {
+        struct Trainer trainer = *GetTrainerStructFromId(trainerNum);
+        struct TrainerMon mon = trainer.party[0];
+
+        mon.lvl = 5;
+        trainer.party = &mon;
+        trainer.partySize = 1;
+        CreateNPCTrainerPartyFromTrainer(party, &trainer);
+        Tourmaline_ScaleTrainerParty(party);
+        return;
+    }
     if (!GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {
         CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));

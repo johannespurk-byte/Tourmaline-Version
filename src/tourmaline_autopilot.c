@@ -43,10 +43,13 @@
 #include "task.h"
 #include "title_screen.h"
 #include "tourmaline_autopilot.h"
+#include "difficulty.h"
+#include "constants/difficulty.h"
 #include "constants/flags.h"
 #include "constants/items.h"
 #include "constants/maps.h"
 #include "constants/species.h"
+#include "constants/vars.h"
 
 #define REG_DEBUG_ENABLE (*(vu16 *)0x4FFF780)
 #define REG_DEBUG_FLAGS  (*(vu16 *)0x4FFF700)
@@ -57,7 +60,7 @@ extern const u8 Common_EventScript_Totem[];
 
 enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_FUZZ, AP_OPTIONS, AP_DONE, AP_PROF, AP_MONKEY, AP_ANIMS, AP_PLACES, AP_SHOW, AP_ITEMS, AP_START, AP_MENUS, AP_TITLE };
 
-#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11 || TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 13 || TOURMALINE_AUTOPILOT == 16
+#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11 || TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 13 || TOURMALINE_AUTOPILOT == 16 || TOURMALINE_AUTOPILOT == 31 || defined(AP_OLD_SAVE)
 // the player's save, written into flash before it is loaded (autopilot.sav in the repo root)
 static const u8 sApSave[] = INCBIN_U8("autopilot.sav");
 #endif
@@ -1360,6 +1363,9 @@ static void ApStartFrame(void)
 #ifndef AP_LEVEL
 #define AP_LEVEL 5
 #endif
+#ifndef AP_LAB
+#define AP_LAB 3 // 0: a game that began before there was a laboratory
+#endif
 static void ApTeams(void)
 {
     struct Pokemon *party = gParties[B_TRAINER_OPPONENT_A];
@@ -1374,6 +1380,7 @@ static void ApTeams(void)
         for (starter = 0; starter < 3; starter++)
         {
             VarSet(VAR_STARTER_MON, starter);
+            VarSet(VAR_CORALIA_LAB, AP_LAB);
             for (trainer = 1; trainer < TRAINERS_COUNT; trainer++)
             {
                 if (GetTrainerClassFromId(trainer) != TRAINER_CLASS_RIVAL)
@@ -1414,7 +1421,7 @@ void Autopilot_Frame(void)
         {
             ResetTasks();
             SetVBlankCallback(NULL);
-#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11 || TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 13 || TOURMALINE_AUTOPILOT == 16
+#if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11 || TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 13 || TOURMALINE_AUTOPILOT == 16 || TOURMALINE_AUTOPILOT == 31
             // the player's own save (pokeemerald.sav next to the ROM): continue it
             {
                 u32 sec;
@@ -1432,6 +1439,18 @@ void Autopilot_Frame(void)
             gSaveBlock2Ptr->optionsLanguage = (TOURMALINE_AUTOPILOT == 30); // 0 = German, 1 = English
             SetMainCallback2(CB2_InitTitleScreen);
 #elif TOURMALINE_AUTOPILOT == 24
+#ifdef AP_OLD_SAVE // a new game although there is a save (autopilot.sav)
+            {
+                u32 sec;
+                for (sec = 0; sec < 32; sec++)
+                    ProgramFlashSector(sec, (u8 *)&sApSave[sec * 4096]);
+            }
+            v[0] = LoadGameSave(SAVE_NORMAL);
+            v[1] = GetMonData(&gPlayerParty[0], MON_DATA_SPECIES);
+            v[2] = GetCurrentDifficultyLevel();
+            ApLog("oldsave", 3, v);
+            SetCurrentDifficultyLevel(DIFFICULTY_NORMAL); // it stays in a new game: the professor asks for it
+#endif
             gSaveBlock2Ptr->optionsLanguage = 0;
             StringCopy(gSaveBlock2Ptr->playerName, COMPOUND_STRING("Mia"));
 #ifdef AP_GIRL
@@ -1441,7 +1460,7 @@ void Autopilot_Frame(void)
 #else
             SetMainCallback2(CB2_NewGame);
 #endif
-            sState = TOURMALINE_AUTOPILOT >= 29 ? AP_TITLE : TOURMALINE_AUTOPILOT == 24 ? AP_START : (TOURMALINE_AUTOPILOT == 14 || TOURMALINE_AUTOPILOT == 15) ? AP_PROF : AP_WAIT_OW;
+            sState = (TOURMALINE_AUTOPILOT == 29 || TOURMALINE_AUTOPILOT == 30) ? AP_TITLE : TOURMALINE_AUTOPILOT == 24 ? AP_START : (TOURMALINE_AUTOPILOT == 14 || TOURMALINE_AUTOPILOT == 15) ? AP_PROF : AP_WAIT_OW;
             sTimer = 0;
         }
         break;
@@ -1482,6 +1501,24 @@ void Autopilot_Frame(void)
 #endif
 #if TOURMALINE_AUTOPILOT == 28
             ApTeams();
+#endif
+#if TOURMALINE_AUTOPILOT == 31 // where does this save stand?
+            {
+                u32 i, w[8] = {gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y,
+                               VarGet(VAR_CORALIA_STATE), VarGet(VAR_CORALIA_LAB), VarGet(VAR_CORALIA_ROUTES), VarGet(VAR_STARTER_MON)};
+                u32 x[8] = {FlagGet(FLAG_SYS_POKEMON_GET), FlagGet(FLAG_ADVENTURE_STARTED), FlagGet(FLAG_SYS_POKEDEX_GET), FlagGet(FLAG_BADGE01_GET),
+                            VarGet(VAR_LITTLEROOT_TOWN_STATE), VarGet(VAR_BIRCH_LAB_STATE), gSaveBlock2Ptr->playTimeHours, gSaveBlock2Ptr->playTimeMinutes};
+
+                ApLog("place", 8, w);
+                ApLog("story", 8, x);
+                for (i = 0; i < PARTY_SIZE; i++)
+                {
+                    u32 m[3] = {i, GetMonData(&gPlayerParty[i], MON_DATA_SPECIES), GetMonData(&gPlayerParty[i], MON_DATA_LEVEL)};
+                    ApLog("party", 3, m);
+                }
+                ApDumpScreen(1);
+                ApExit(0);
+            }
 #endif
 #if TOURMALINE_AUTOPILOT == 25
             sState = AP_MENUS;
