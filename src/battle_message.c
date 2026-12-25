@@ -3902,6 +3902,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
 
             if (toCpy != NULL)
             {
+                toCpy = Tourmaline_Localize(toCpy);
                 while (*toCpy != EOS)
                 {
                     if (*toCpy == CHAR_SPACE)

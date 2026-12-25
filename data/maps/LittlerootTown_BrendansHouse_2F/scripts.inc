@@ -270,12 +270,12 @@ PlayersHouse_2F_EventScript_GameCube::
 	end
 
 PlayersHouse_2F_Text_ClockIsStopped:
-	tm_de 2457
+	tm_de 2545
 	.string "The clock is stopped…\p"
 	.string "Better set it and start it!$"
 
 PlayersHouse_2F_Text_HowDoYouLikeYourRoom:
-	tm_de 2458
+	tm_de 2546
 	.string "MOM: {PLAYER}, how do you like your\n"
 	.string "new room?\p"
 	.string "Good! Everything's put away neatly!\p"
@@ -286,7 +286,7 @@ PlayersHouse_2F_Text_HowDoYouLikeYourRoom:
 	.string "everything's all there on your desk.$"
 
 PlayersHouse_2F_Text_Notebook:
-	tm_de 2460
+	tm_de 2548
 	.string "{PLAYER} flipped open the notebook.\p"
 	.string "ADVENTURE RULE NO. 1\n"
 	.string "Open the MENU with START.\p"
@@ -295,12 +295,12 @@ PlayersHouse_2F_Text_Notebook:
 	.string "The remaining pages are blank…$"
 
 Common_Text_LookCloserAtMap:
-	tm_de 251
+	tm_de 272
 	.string "{PLAYER} took a closer look at the\n"
 	.string "{REGION} region map.$"
 
 PlayersHouse_2F_Text_ItsAGameCube:
-	tm_de 2459
+	tm_de 2547
 	.string "It's a Nintendo GameCube.\p"
 	.string "A Game Boy Advance is connected to\n"
 	.string "serve as the Controller.$"

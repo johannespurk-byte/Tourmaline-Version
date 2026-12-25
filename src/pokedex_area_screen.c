@@ -634,10 +634,10 @@ static void DoAreaGlow(void)
 
 static const u8 *GetTimeOfDayTextWithButton(enum TimeOfDay timeOfDay)
 {
-    static const u8 gText_Morning[] = _("{DPAD_UPDOWN} MORNING");
-    static const u8 gText_Day[] = _("{DPAD_UPDOWN} DAY");
-    static const u8 gText_Evening[] = _("{DPAD_UPDOWN} EVENING");
-    static const u8 gText_Night[] = _("{DPAD_UPDOWN} NIGHT");
+    static const u8 gText_Morning[] = _("{TM_DE}{DPAD_UPDOWN} MORNING${DPAD_UPDOWN} MORGEN");
+    static const u8 gText_Day[] = _("{TM_DE}{DPAD_UPDOWN} DAY${DPAD_UPDOWN} TAG");
+    static const u8 gText_Evening[] = _("{TM_DE}{DPAD_UPDOWN} EVENING${DPAD_UPDOWN} ABEND");
+    static const u8 gText_Night[] = _("{TM_DE}{DPAD_UPDOWN} NIGHT${DPAD_UPDOWN} NACHT");
 
     switch (gAreaTimeOfDay)
     {
@@ -677,7 +677,7 @@ static void ShowEncounterInfoLabel(void)
 
 static void ShowAreaUnknownLabel(void)
 {
-    static const u8 gText_AreaUnknown[] = _("AREA UNKNOWN");
+    static const u8 gText_AreaUnknown[] = _("{TM_DE}AREA UNKNOWN$ORT UNBEKANNT");
     int stringXPos = GetStringCenterAlignXOffset(FONT_NORMAL, gText_AreaUnknown, 80);
 
     PrintAreaLabelText(gText_AreaUnknown, DEX_AREA_LABEL_AREA_UNKNOWN, stringXPos);

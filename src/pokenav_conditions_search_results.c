@@ -22,7 +22,7 @@ enum
     CONDITION_SEARCH_FUNC_SELECT_MON,
 };
 
-static const u8 gText_NumberIndex[] = _("No. {DYNAMIC 0}");
+static const u8 gText_NumberIndex[] = _("{TM_DE}No. {DYNAMIC 0}$Nr. {DYNAMIC 0}");
 
 struct Pokenav_SearchResults
 {

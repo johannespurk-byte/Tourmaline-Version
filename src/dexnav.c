@@ -182,16 +182,16 @@ static const u32 sHiddenMonIconGfx[] = INCGFX_U32("graphics/dexnav/hidden.png", 
 
 // strings
 static const u8 sText_DexNav_NoInfo[] = _("--------");
-static const u8 sText_DexNav_CaptureToSee[] = _("Capture first!");
-static const u8 sText_DexNav_PressRToRegister[] = _("R TO REGISTER!");
-static const u8 sText_DexNav_SearchForRegisteredSpecies[] = _("Search {STR_VAR_1}");
-static const u8 sText_DexNav_NotFoundHere[] = _("This Pokémon cannot be found here!");
+static const u8 sText_DexNav_CaptureToSee[] = _("{TM_DE}Capture first!$Erst fangen!");
+static const u8 sText_DexNav_PressRToRegister[] = _("{TM_DE}R TO REGISTER!$R: MERKEN!");
+static const u8 sText_DexNav_SearchForRegisteredSpecies[] = _("{TM_DE}Search {STR_VAR_1}$Suche {STR_VAR_1}");
+static const u8 sText_DexNav_NotFoundHere[] = _("{TM_DE}This Pokémon cannot be found here!$Dieses Pokémon gibt es hier nicht!");
 static const u8 sText_ThreeQmarks[] = _("???");
-static const u8 sText_SearchLevel[] = _("SEARCH {LV}. {STR_VAR_1}");
+static const u8 sText_SearchLevel[] = _("{TM_DE}SEARCH {LV}. {STR_VAR_1}$SUCHE {LV}. {STR_VAR_1}");
 static const u8 sText_MonLevel[] = _("{LV}. {STR_VAR_1}");
-static const u8 sText_EggMove[] = _("MOVE: {STR_VAR_1}");
+static const u8 sText_EggMove[] = _("{TM_DE}MOVE: {STR_VAR_1}$ATTACKE: {STR_VAR_1}");
 static const u8 sText_HeldItem[] = _("{STR_VAR_1}");
-static const u8 sText_StartExit[] = _("{START_BUTTON} EXIT");
+static const u8 sText_StartExit[] = _("{TM_DE}{START_BUTTON} EXIT${START_BUTTON} ENDE");
 static const u8 sText_DexNavChain[] = _("{NO} {STR_VAR_1}");
 static const u8 sText_DexNavChainLong[] = _("{NO}{STR_VAR_1}");
 

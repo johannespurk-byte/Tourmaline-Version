@@ -67,48 +67,48 @@ LilycoveCity_MoveDeletersHouse_EventScript_LastMonWithSurf::
 	end
 
 LilycoveCity_MoveDeletersHouse_Text_ICanMakeMonForgetMove:
-	tm_de 1021
+	tm_de 1048
 	.string "Uh…\n"
 	.string "Oh, yes, I'm the MOVE DELETER.\p"
 	.string "I can make POKéMON forget their moves.\p"
 	.string "Would you like me to do that?$"
 
 LilycoveCity_MoveDeletersHouse_Text_WhichMonShouldForget:
-	tm_de 1025
+	tm_de 1052
 	.string "Which POKéMON should forget a move?$"
 
 LilycoveCity_MoveDeletersHouse_Text_WhichMoveShouldBeForgotten:
-	tm_de 1026
+	tm_de 1053
 	.string "Which move should be forgotten?$"
 
 LilycoveCity_MoveDeletersHouse_Text_MonOnlyKnowsOneMove:
-	tm_de 1023
+	tm_de 1050
 	.string "{STR_VAR_1} knows only one move\n"
 	.string "so it can't be forgotten…$"
 
 LilycoveCity_MoveDeletersHouse_Text_MonsMoveShouldBeForgotten:
-	tm_de 1024
+	tm_de 1051
 	.string "Hm! {STR_VAR_1}'s {STR_VAR_2}?\n"
 	.string "That move should be forgotten?$"
 
 LilycoveCity_MoveDeletersHouse_Text_MonHasForgottenMove:
-	tm_de 1022
+	tm_de 1049
 	.string "It worked to perfection!\p"
 	.string "{STR_VAR_1} has forgotten\n"
 	.string "{STR_VAR_2} completely.$"
 
 LilycoveCity_MoveDeletersHouse_Text_ComeAgain:
-	tm_de 1019
+	tm_de 1046
 	.string "Come again if there are moves that\n"
 	.string "need to be forgotten.$"
 
 LilycoveCity_MoveDeletersHouse_Text_EggCantForgetMoves:
-	tm_de 1020
+	tm_de 1047
 	.string "What?\n"
 	.string "No EGG should know any moves.$"
 
 LilycoveCity_MoveDeletersHouse_Text_CantForgetSurf:
-	tm_de 1018
+	tm_de 1045
 	.string "Hm!\p"
 	.string "Your {STR_VAR_1} doesn't seem willing\n"
 	.string "to forget SURF.$"

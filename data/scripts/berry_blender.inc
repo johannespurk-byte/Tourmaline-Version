@@ -1,30 +1,30 @@
 .set NUM_OPPONENTS, VAR_0x8009
 
 BerryBlender_Text_WantToMakePokeblocks:
-	tm_de 155
+	tm_de 158
 	.string "Oh? Did you want to make some {POKEBLOCK}S\n"
 	.string "with this old-timer?$"
 
 BerryBlender_Text_Excellent:
-	tm_de 118
+	tm_de 120
 	.string "Excellent!$"
 
 BerryBlender_Text_MadeOldTimerSad:
-	tm_de 132
+	tm_de 135
 	.string "Oh…\n"
 	.string "You've made this old-timer sad…$"
 
 BerryBlender_Text_KnowHowToMakePokeblocks:
-	tm_de 122
+	tm_de 124
 	.string "Do you know how to make a {POKEBLOCK}?$"
 
 BerryBlender_Text_LetsBerryBlender:
-	tm_de 126
+	tm_de 128
 	.string "Let's get started, then!\p"
 	.string "Let's BERRY BLENDER!$"
 
 BerryBlender_Text_ExplainBerryBlending:
-	tm_de 119
+	tm_de 121
 	.string "Okay, a little explanation, then.\p"
 	.string "Oh, don't worry, it's quite simple.\p"
 	.string "When the BLENDER's arrow comes to\n"
@@ -33,14 +33,14 @@ BerryBlender_Text_ExplainBerryBlending:
 	.string "You'll see how easy it is when you try.$"
 
 BerryBlender_Text_DontHaveAnyBerries:
-	tm_de 108
+	tm_de 110
 	.string "Oh?\n"
 	.string "You don't have any BERRIES?\p"
 	.string "If you don't have any BERRIES,\n"
 	.string "you can't make any {POKEBLOCK}S.$"
 
 BerryBlender_Text_CanHaveOneOfMyBerries:
-	tm_de 107
+	tm_de 109
 	.string "Well, that won't do at all now, will it?\p"
 	.string "If you don't mind leftovers, you can\n"
 	.string "have one of my BERRIES.\p"
@@ -48,59 +48,60 @@ BerryBlender_Text_CanHaveOneOfMyBerries:
 	.string "together using the BERRY BLENDER.$"
 
 BerryBlender_Text_DontHaveAnyBerriesToSpare:
-	tm_de 113
+	tm_de 115
 	.string "If I had some BERRIES left over,\n"
 	.string "I'd gladly give you one…\p"
 	.string "But, I don't have any to spare today.\n"
 	.string "We'll have to do this another time.$"
 
 BerryBlender_Text_PokeblockCaseIsFull:
-	tm_de 142
+	tm_de 145
 	.string "But your {POKEBLOCK} CASE is full.\p"
 	.string "You should use some {POKEBLOCK}S before\n"
 	.string "you come see me again.$"
 
 BerryBlender_Text_DontHavePokeblockCase:
-	tm_de 114
+	tm_de 116
 	.string "But you don't have a {POKEBLOCK} CASE.\p"
 	.string "You should get a {POKEBLOCK} CASE and then\n"
 	.string "come see me.$"
 
 BerryBlender_Text_LetsGetBlendingAlready:
-	tm_de 128
+	tm_de 131
 	.string "Let's get blending already!$"
 
 BerryBlender_Text_WhatKindOfPokeblockWillIGet:
-	tm_de 157
+	tm_de 160
 	.string "I wonder what kind of {POKEBLOCK} I'll get?\n"
 	.string "This is so exciting!$"
 
 BerryBlender_Text_WantToBlendPokeblocksWithUs:
-	tm_de 154
+	tm_de 157
 	.string "Hi, there! Did you want to blend some\n"
 	.string "{POKEBLOCK}S with us?$"
 
 BerryBlender_Text_Okay:
-	tm_de 139
+	tm_de 142
 	.string "Okay!$"
 
 BerryBlender_Text_ThatsTooBad:
-	tm_de 151
+	tm_de 154
 	.string "That's too bad…\p"
 	.string "But we'll always be around whenever\n"
 	.string "you get the urge to blend!$"
 
 BerryBlender_Text_KnowHowToMakePokeblocks2:
-	tm_de 123
+	tm_de 125
 	.string "Of course, you do know how to\n"
 	.string "blend {POKEBLOCK}S, don't you?$"
 
 BerryBlender_Text_LetsBerryBlender2:
+	tm_de 129
 	.string "Let's get started, then!\p"
 	.string "Let's BERRY BLENDER!$"
 
 BerryBlender_Text_ExplainBerryBlending2:
-	tm_de 120
+	tm_de 122
 	.string "Okay!\n"
 	.string "Let me explain it to you!\p"
 	.string "When the spinning BLENDER's arrow\n"
@@ -110,7 +111,7 @@ BerryBlender_Text_ExplainBerryBlending2:
 	.string "Pretty easy, don't you think?$"
 
 BerryBlender_Text_DontHaveAnyBerries2:
-	tm_de 109
+	tm_de 111
 	.string "Oh, but wait a second here…\n"
 	.string "You don't have any BERRIES.\p"
 	.string "You can't make any {POKEBLOCK}S without\n"
@@ -119,14 +120,14 @@ BerryBlender_Text_DontHaveAnyBerries2:
 	.string "get hold of some BERRIES to blend.$"
 
 BerryBlender_Text_PokeblockCaseIsFull2:
-	tm_de 143
+	tm_de 146
 	.string "Oh, but wait a second here…\n"
 	.string "Your {POKEBLOCK} CASE is full.\p"
 	.string "You should use some {POKEBLOCK}S and\n"
 	.string "then come back.$"
 
 BerryBlender_Text_DontHavePokeblockCase2:
-	tm_de 115
+	tm_de 117
 	.string "Oh, but wait a second here…\n"
 	.string "You don't have a {POKEBLOCK} CASE.\p"
 	.string "You should get a {POKEBLOCK} CASE and\n"
@@ -134,32 +135,32 @@ BerryBlender_Text_DontHavePokeblockCase2:
 
 @ Unused
 BerryBlender_Text_MakePokeblocksWithOurGroup:
-	tm_de 135
+	tm_de 138
 	.string "Oh, hello! Did you want to make some\n"
 	.string "{POKEBLOCK}S with our little group?$"
 
 BerryBlender_Text_OhDear:
-	tm_de 138
+	tm_de 141
 	.string "Oh, dear!$"
 
 BerryBlender_Text_LeftUsInShock:
-	tm_de 125
+	tm_de 127
 	.string "Oh, dear me…\p"
 	.string "You've left us in shock!$"
 
 BerryBlender_Text_KnowHowToMakePokeblocks3:
-	tm_de 124
+	tm_de 126
 	.string "Naturally, you know how to make\n"
 	.string "{POKEBLOCK}S, don't you?$"
 
 BerryBlender_Text_LetsBerryBlender3:
-	tm_de 127
+	tm_de 130
 	.string "Okay, dear!\n"
 	.string "Let's get started!\p"
 	.string "Let's BERRY BLENDER!$"
 
 BerryBlender_Text_ExplainBerryBlending3:
-	tm_de 121
+	tm_de 123
 	.string "Oh, dear!\p"
 	.string "Then, I'll explain it to you nicely.\p"
 	.string "When the BLENDER's arrow spins to\n"
@@ -168,7 +169,7 @@ BerryBlender_Text_ExplainBerryBlending3:
 	.string "Isn't it simple?$"
 
 BerryBlender_Text_DontHaveAnyBerries3:
-	tm_de 110
+	tm_de 112
 	.string "You don't have any BERRIES,\n"
 	.string "do you?\p"
 	.string "If you don't have any BERRIES,\n"
@@ -178,88 +179,88 @@ BerryBlender_Text_DontHaveAnyBerries3:
 	.string "you get a BERRY or two.$"
 
 BerryBlender_Text_PokeblockCaseIsFull3:
-	tm_de 144
+	tm_de 147
 	.string "Your {POKEBLOCK} CASE is full,\n"
 	.string "it looks like.\p"
 	.string "You should use some {POKEBLOCK}S up\n"
 	.string "and then come back.$"
 
 BerryBlender_Text_DontHavePokeblockCase3:
-	tm_de 116
+	tm_de 118
 	.string "You haven't gotten a {POKEBLOCK} CASE\n"
 	.string "yet, it looks like.\p"
 	.string "You need to get a {POKEBLOCK} CASE before\n"
 	.string "you come back.$"
 
 BerryBlender_Text_SetNewBlenderRecord:
-	tm_de 150
+	tm_de 153
 	.string "Okay! Today's going to be the day that\n"
 	.string "I set a new BLENDER speed record!$"
 
 BerryBlender_Text_LookGoodAtBlendingJoinUs:
-	tm_de 129
+	tm_de 132
 	.string "Oh, dear!\n"
 	.string "You look as if you're good at blending.\l"
 	.string "Would you like to join us?$"
 
 BerryBlender_Text_MakeDeliciousPokeblocks:
-	tm_de 133
+	tm_de 136
 	.string "I'm going to make delicious {POKEBLOCK}S\n"
 	.string "and make my POKéMON cuter.$"
 
 BerryBlender_Text_SaveGameBeforeBerryBlenderLink:
-	tm_de 147
+	tm_de 150
 	.string "{POKEBLOCK}S will be made with your friends \n"
 	.string "from BERRIES in the BERRY BLENDER.\p"
 	.string "Is it okay to save the game before\n"
 	.string "linking with your friends?$"
 
 BerryBlender_Text_SearchingForFriends:
-	tm_de 148
+	tm_de 151
 	.string "Searching for your friends…\n"
 	.string "… … B Button: Cancel$"
 
 BerryBlender_Text_Player1Arrived:
-	tm_de 141
+	tm_de 144
 	.string "{STR_VAR_1} arrived.$"
 
 BerryBlender_Text_Player1And2Arrived:
-	tm_de 140
+	tm_de 143
 	.string "{STR_VAR_1} and {STR_VAR_2} arrived.$"
 
 BerryBlender_Text_AllPlayersArrived:
-	tm_de 99
+	tm_de 101
 	.string "{STR_VAR_1}, {STR_VAR_2}, and\n"
 	.string "{STR_VAR_3} arrived.$"
 
 BerryBlender_Text_NoBerriesLink:
-	tm_de 137
+	tm_de 140
 	.string "You have no BERRIES.\n"
 	.string "The BERRY BLENDER can't be used.$"
 
 BerryBlender_Text_PokeblockCaseIsFullLink:
-	tm_de 145
+	tm_de 148
 	.string "Your {POKEBLOCK} CASE is full.\n"
 	.string "The BERRY BLENDER can't be used.$"
 
 BerryBlender_Text_DontHavePokeblockCaseLink:
-	tm_de 117
+	tm_de 119
 	.string "You don't have a {POKEBLOCK} CASE.\n"
 	.string "The BERRY BLENDER can't be used.$"
 
 BerryBlender_Text_LoveMakingPokeblocks:
-	tm_de 130
+	tm_de 133
 	.string "I love making {POKEBLOCK}S.\p"
 	.string "I always have some BERRIES with me.$"
 
 BerryBlender_Text_MakePokeblocksUsingBerryBlender:
-	tm_de 134
+	tm_de 137
 	.string "If you'd like, we could make some\n"
 	.string "{POKEBLOCK}S together using the\l"
 	.string "BERRY BLENDER.$"
 
 BerryBlender_Text_DontHaveAnyBerriesHaveOne:
-	tm_de 111
+	tm_de 113
 	.string "Oh?\n"
 	.string "You don't have any BERRIES?\p"
 	.string "Well, that won't do at all now, will it?\p"
@@ -267,12 +268,12 @@ BerryBlender_Text_DontHaveAnyBerriesHaveOne:
 	.string "have one of my BERRIES.$"
 
 BerryBlender_Text_UseItToMakePokeblocksTogether:
-	tm_de 153
+	tm_de 156
 	.string "We'll use it to make {POKEBLOCK}S together\n"
 	.string "using the BERRY BLENDER.$"
 
 BerryBlender_Text_DontHaveAnyBerriesNoneToSpare:
-	tm_de 112
+	tm_de 114
 	.string "Oh?\n"
 	.string "You don't have any BERRIES?\p"
 	.string "If I had some left over, I'd gladly\n"

@@ -317,14 +317,14 @@ static const u8 sRegionMapSectionId_To_PopUpThemeIdMapping_BW[] =
     [MAPSEC_CORALIA_ISLE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
 };
 
-static const u8 sText_PyramidFloor1[] = _("PYRAMID FLOOR 1");
-static const u8 sText_PyramidFloor2[] = _("PYRAMID FLOOR 2");
-static const u8 sText_PyramidFloor3[] = _("PYRAMID FLOOR 3");
-static const u8 sText_PyramidFloor4[] = _("PYRAMID FLOOR 4");
-static const u8 sText_PyramidFloor5[] = _("PYRAMID FLOOR 5");
-static const u8 sText_PyramidFloor6[] = _("PYRAMID FLOOR 6");
-static const u8 sText_PyramidFloor7[] = _("PYRAMID FLOOR 7");
-static const u8 sText_Pyramid[] = _("PYRAMID");
+static const u8 sText_PyramidFloor1[] = _("{TM_DE}PYRAMID FLOOR 1$PYRAMIDE EBENE 1");
+static const u8 sText_PyramidFloor2[] = _("{TM_DE}PYRAMID FLOOR 2$PYRAMIDE EBENE 2");
+static const u8 sText_PyramidFloor3[] = _("{TM_DE}PYRAMID FLOOR 3$PYRAMIDE EBENE 3");
+static const u8 sText_PyramidFloor4[] = _("{TM_DE}PYRAMID FLOOR 4$PYRAMIDE EBENE 4");
+static const u8 sText_PyramidFloor5[] = _("{TM_DE}PYRAMID FLOOR 5$PYRAMIDE EBENE 5");
+static const u8 sText_PyramidFloor6[] = _("{TM_DE}PYRAMID FLOOR 6$PYRAMIDE EBENE 6");
+static const u8 sText_PyramidFloor7[] = _("{TM_DE}PYRAMID FLOOR 7$PYRAMIDE EBENE 7");
+static const u8 sText_Pyramid[] = _("{TM_DE}PYRAMID$PYRAMIDE");
 
 static const u8 *const sBattlePyramid_MapHeaderStrings[FRONTIER_STAGES_PER_CHALLENGE + 1] =
 {

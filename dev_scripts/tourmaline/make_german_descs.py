@@ -6,7 +6,8 @@ ability_flavor_text, pokemon_species_flavor_text), newest game first, and keeps 
 fits the space the game gives each kind (lines and pixel width, measured with the game's font).
 Moves the Tourmaline reworks changed get the hand-written texts of german_move_descs.py; Mega
 Stones get a German text made from the Pokémon's German name. Anything that fits nowhere stays
-English. Writes src/tourmaline_descs_de.c.
+English. Writes src/tourmaline_descs_de.c. Texts that are already in that file stay as they are
+(other scripts add some of their own); only what is missing gets filled in.
 
 Usage, from the repository root:  python3 dev_scripts/tourmaline/make_german_descs.py <csv folder>
 """
@@ -51,6 +52,8 @@ def clean(t):
     t = t.replace('\f', ' ').replace('\n', ' ')
     t = ''.join(FIX.get(c, c) for c in t)
     t = re.sub(r'\s+', ' ', t).strip()
+    if t == 'N/A':
+        return None
     t = t.replace('POKéMON', 'Pokémon').replace('POKEMON', 'Pokémon')
     if any(c not in CHARCODE for c in t) or '"' in t or '{' in t:
         return None
@@ -158,6 +161,15 @@ HAND = {'move': {**HAND_MOVES_1, **HAND_MOVES_2}, 'item': HAND_ITEMS, 'ability':
         'species': HAND_SPECIES}
 MEGA = re.compile(r'^This stone enables (.+?) to Mega Evolve in battle\.$')
 
+# what the file already has
+kept, kept_order = {}, {}
+_old = open('src/tourmaline_descs_de.c', encoding='utf-8').read()
+for m in re.finditer(r'\[((MOVE|ITEM|ABILITY|SPECIES)_\w+)\] = COMPOUND_STRING\(((?:\s*"(?:[^"\\]|\\.)*")+)\)', _old):
+    text = ''.join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(3))).replace('\\n', '\n')
+    if text != 'N/A':
+        kept[m.group(1)] = text
+        kept_order.setdefault(m.group(2).lower(), []).append(m.group(1))
+
 out = ['// Tourmaline: German descriptions, made by dev_scripts/tourmaline/make_german_descs.py',
        '// from the PokeAPI flavor texts. Do not edit by hand.',
        '#include "global.h"', '#include "constants/species.h"', '#include "constants/moves.h"',
@@ -206,19 +218,27 @@ for kind, (paths, prefix) in KINDS.items():
                     rows.append((const, done[first]))
                     done[const] = done[first]
                     continue
+        elif kind == 'item' and re.match('ITEM_[TH]M_', const): # what the move does
+            move = const[8:]
+            cands = [REWORKED_MOVES_DE.get('MOVE_' + move)] if 'MOVE_' + move in REWORKED_MOVES_DE else []
+            cands += SOURCES['move'][0].get(move.lower(), [])
+            cands += [HAND['move'][move]] if move in HAND['move'] else []
+            cands = cands or None
         else:
             cands = by_ident.get(key) or by_en.get(norm(names.get(const, '')))
         found = None
+        hkey = const[len(prefix):]
+        if hkey in HAND.get(kind, {}): # written by hand: fits the numbers of this game
+            found = wrap(HAND[kind][hkey], lines, width, FONTS[kind])
+            if not found:
+                failed_hand.append(const)
         for t in cands or []:
+            if found:
+                break
             t = clean(t)
             found = wrap(t, lines, width, FONTS[kind]) if t else None
             if found:
                 break
-        hkey = const[len(prefix):]
-        if not found and hkey in HAND.get(kind, {}):
-            found = wrap(HAND[kind][hkey], lines, width, FONTS[kind])
-            if not found:
-                failed_hand.append(const)
         if found:
             rows.append((const, found))
             done[const] = found
@@ -226,6 +246,7 @@ for kind, (paths, prefix) in KINDS.items():
             missing += 1
         else:
             nofit += 1
+    rows = [(c, kept[c]) for c in kept_order.get(kind, [])] + [(c, w) for c, w in rows if c not in kept]
     arr, count = ARRAYS[kind]
     out.append('const u8 *const %s[%s] =' % (arr, count))
     out.append('{')
@@ -235,6 +256,9 @@ for kind, (paths, prefix) in KINDS.items():
     out.append('};')
     out.append('')
     report.append('%-8s %4d of %4d German, %3d without German text, %3d too long everywhere' % (kind, len(rows), len(entries), missing, nofit))
+    if kind != 'species':
+        have = {c for c, _ in rows}
+        report.append('    English only: ' + ' '.join(c for c, _ in entries if c not in have))
     if failed_hand:
         report.append('    hand-written texts that do not fit: ' + ', '.join(failed_hand))
 open('src/tourmaline_descs_de.c', 'w', encoding='utf-8').write('\n'.join(out))

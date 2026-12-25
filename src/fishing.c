@@ -61,10 +61,10 @@ static u32 CalculateFishingTimeOfDayBoost(void);
     #define FISHING_SUPER_ROD_ODDS 50
 #endif
 
-static const u8 sText_OhABite[] = _("Oh! A bite!");
-static const u8 sText_PokemonOnHook[] = _("A POKéMON's on the hook!{PAUSE_UNTIL_PRESS}");
-static const u8 sText_NotEvenANibble[] = _("Not even a nibble…{PAUSE_UNTIL_PRESS}");
-static const u8 sText_ItGotAway[] = _("It got away…{PAUSE_UNTIL_PRESS}");
+static const u8 sText_OhABite[] = _("{TM_DE}Oh! A bite!$Oh! Da beißt etwas an!");
+static const u8 sText_PokemonOnHook[] = _("{TM_DE}A POKéMON's on the hook!{PAUSE_UNTIL_PRESS}$Ein POKéMON hängt an der Angel!{PAUSE_UNTIL_PRESS}");
+static const u8 sText_NotEvenANibble[] = _("{TM_DE}Not even a nibble…{PAUSE_UNTIL_PRESS}$Nicht einmal ein Zupfen…{PAUSE_UNTIL_PRESS}");
+static const u8 sText_ItGotAway[] = _("{TM_DE}It got away…{PAUSE_UNTIL_PRESS}$Es ist entwischt…{PAUSE_UNTIL_PRESS}");
 
 struct FriendshipHookChanceBoost
 {
@@ -652,3 +652,11 @@ bool32 ShouldUseFishingEnvironmentInBattle()
 {
     return (I_FISHING_ENVIRONMENT >= GEN_4 && gIsFishingEncounter);
 }
+
+#ifdef TOURMALINE_AUTOPILOT
+bool32 Autopilot_IsFishOnHook(void) // tourmaline_autopilot.c: time to press A
+{
+    u32 id = FindTaskIdByFunc(Task_Fishing);
+    return id != TASK_NONE && (gTasks[id].data[0] == FISHING_WAIT_FOR_A || gTasks[id].data[0] >= FISHING_MON_ON_HOOK);
+}
+#endif

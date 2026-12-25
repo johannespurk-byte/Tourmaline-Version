@@ -141,7 +141,7 @@ CoraliaIsle_EventScript_Fountain::
 	end
 
 CoraliaIsle_Text_FirstTrip:
-	tm_de 374
+	tm_de 395
 	.string "Ahoy, {PLAYER}! Your parents told\n"
 	.string "me you're going to LITTLEROOT TOWN\l"
 	.string "today.\p"
@@ -149,39 +149,39 @@ CoraliaIsle_Text_FirstTrip:
 	.string "ready. Shall we set sail?$"
 
 CoraliaIsle_Text_Trip:
-	tm_de 387
+	tm_de 408
 	.string "Ahoy, {PLAYER}! Shall I take you to\n"
 	.string "LITTLEROOT TOWN?$"
 
 CoraliaIsle_Text_AllAboard:
-	tm_de 373
+	tm_de 394
 	.string "All aboard! Cast off!$"
 
 CoraliaIsle_Text_StayHere:
-	tm_de 386
+	tm_de 407
 	.string "Enjoy the sun a bit longer. I'm not\n"
 	.string "going anywhere.$"
 
 CoraliaIsle_Text_Girl:
-	tm_de 377
+	tm_de 398
 	.string "SKITTY always chases its own tail!\n"
 	.string "It has never caught it, though.$"
 
 CoraliaIsle_Text_Skitty:
-	tm_de 385
+	tm_de 406
 	.string "SKITTY: Meeow?$"
 
 CoraliaIsle_Text_Wingull:
-	tm_de 389
+	tm_de 410
 	.string "WINGULL: Pihyoh!$"
 
 CoraliaIsle_Text_Tuber:
-	tm_de 388
+	tm_de 409
 	.string "I'm building a castle! A KRABBY\n"
 	.string "lives in it. It's the king!$"
 
 CoraliaIsle_Text_OldMan:
-	tm_de 380
+	tm_de 401
 	.string "When I was young, I had a terrible\n"
 	.string "dream here. A dark shadow didn't\l"
 	.string "let me go…\p"
@@ -193,51 +193,51 @@ CoraliaIsle_Text_OldMan:
 	.string "since.$"
 
 CoraliaIsle_Text_Fisherman:
-	tm_de 375
+	tm_de 396
 	.string "Listen to the waves… Shhh…\p"
 	.string "There's no better place for fishing\n"
 	.string "in all of ETERNIA!$"
 
 CoraliaIsle_Text_Woman:
-	tm_de 390
+	tm_de 411
 	.string "Every house here has flowers at its\n"
 	.string "windows. The whole village smells\l"
 	.string "of them in summer!$"
 
 CoraliaIsle_Text_SignVillage:
-	tm_de 384
+	tm_de 405
 	.string "CORALIA ISLE\p"
 	.string "“Where the waves sing you to\n"
 	.string "sleep.”$"
 
 CoraliaIsle_Text_SignPier:
-	tm_de 383
+	tm_de 404
 	.string "PIER\p"
 	.string "Boats to LITTLEROOT TOWN$"
 
 CoraliaIsle_Text_SignMeadow:
-	tm_de 382
+	tm_de 403
 	.string "Wild POKéMON live in the tall\n"
 	.string "grass!\p"
 	.string "Please take a POKéMON of your own\n"
 	.string "with you.$"
 
 CoraliaIsle_Text_SignLighthouse:
-	tm_de 381
+	tm_de 402
 	.string "CORALIA LIGHTHOUSE\p"
 	.string "It shows every sailor the way home.$"
 
 CoraliaIsle_Text_LighthouseDoor:
-	tm_de 378
+	tm_de 399
 	.string "It's locked. The lighthouse keeper\n"
 	.string "sleeps during the day.$"
 
 CoraliaIsle_Text_Mailbox:
-	tm_de 379
+	tm_de 400
 	.string "{PLAYER}'s family$"
 
 CoraliaIsle_Text_Fountain:
-	tm_de 376
+	tm_de 397
 	.string "The water is crystal clear. Coins\n"
 	.string "glitter at the bottom.\p"
 	.string "People make a wish here.$"

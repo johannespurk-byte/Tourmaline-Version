@@ -79,6 +79,7 @@ u8 *StringCopy_PlayerName(u8 *dest, const u8 *src)
 
 u8 *StringCopy(u8 *dest, const u8 *src)
 {
+    src = Tourmaline_Localize(src);
     while (*src != EOS)
     {
         *dest = *src;
@@ -102,6 +103,7 @@ u8 *StringCopyN(u8 *dest, const u8 *src, u8 n)
 {
     u32 i;
 
+    src = Tourmaline_Localize(src);
     for (i = 0; i < n; i++)
         dest[i] = src[i];
 
@@ -120,6 +122,7 @@ u16 StringLength(const u8 *str)
 {
     u16 length = 0;
 
+    str = Tourmaline_Localize(str);
     while (str[length] != EOS)
         length++;
 
@@ -355,14 +358,24 @@ const u8 *Tourmaline_ReadLangPointer(const u8 *str)
     return gTourmalineDialogueDe[index];
 }
 
+// The German half of a text written as {TM_DE}English$German. str points behind the code.
+const u8 *Tourmaline_SkipEnglish(const u8 *str)
+{
+    while (*str != EOS)
+        str++;
+    return str + 1;
+}
+
 const u8 *Tourmaline_Localize(const u8 *str)
 {
-    while (str != NULL && str[0] == EXT_CTRL_CODE_BEGIN && str[1] == EXT_CTRL_CODE_TM_LANG)
+    while (str != NULL && str[0] == EXT_CTRL_CODE_BEGIN)
     {
-        if (Tourmaline_IsGerman())
-            str = Tourmaline_ReadLangPointer(str + 2);
+        if (str[1] == EXT_CTRL_CODE_TM_LANG)
+            str = Tourmaline_IsGerman() ? Tourmaline_ReadLangPointer(str + 2) : str + 5;
+        else if (str[1] == EXT_CTRL_CODE_TM_DE)
+            str = Tourmaline_IsGerman() ? Tourmaline_SkipEnglish(str + 2) : str + 2;
         else
-            str += 5;
+            break;
     }
     return str;
 }
@@ -395,6 +408,11 @@ u8 *StringExpandPlaceholders(u8 *dest, const u8 *src)
                 if (Tourmaline_IsGerman())
                     return StringExpandPlaceholders(dest, Tourmaline_ReadLangPointer(src));
                 src += 3;
+                break;
+            case EXT_CTRL_CODE_TM_DE:
+                dest -= 2;
+                if (Tourmaline_IsGerman())
+                    src = Tourmaline_SkipEnglish(src);
                 break;
             case EXT_CTRL_CODE_RESET_FONT:
             case EXT_CTRL_CODE_PAUSE_UNTIL_PRESS:
@@ -596,6 +614,7 @@ u8 *StringFill(u8 *dest, u8 c, u16 n)
 
 u8 *StringCopyPadded(u8 *dest, const u8 *src, u8 c, u16 n)
 {
+    src = Tourmaline_Localize(src);
     while (*src != EOS)
     {
         *dest++ = *src++;
@@ -740,6 +759,7 @@ u8 GetExtCtrlCodeLength(u8 code)
         [EXT_CTRL_CODE_BACKGROUND]             = 2,
         [EXT_CTRL_CODE_TEXT_COLORS]            = 4,
         [EXT_CTRL_CODE_TM_LANG]                = 4,
+        [EXT_CTRL_CODE_TM_DE]                  = 1,
     };
 
     u8 length = 0;
@@ -839,6 +859,7 @@ void StripExtCtrlCodes(u8 *str)
 
 u8 *StringCopyUppercase(u8 *dest, const u8 *src)
 {
+    src = Tourmaline_Localize(src);
     while (*src != EOS)
     {
         if (*src >= CHAR_a && *src <= CHAR_z)

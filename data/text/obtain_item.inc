@@ -1,71 +1,73 @@
 gText_ObtainedTheItem::
-	tm_de 5568
+	tm_de 5737
 	.string "Obtained the {STR_VAR_2}!$"
 
 gText_TheBagIsFull::
-	tm_de 5588
+	tm_de 5758
 	.string "The BAG is full…$"
 
 gText_PutItemInPocket::
-	tm_de 5582
+	tm_de 5751
 	.string "{PLAYER} put away the {STR_VAR_2}\n"
 	.string "in the {STR_VAR_3} POCKET.$"
 
 gText_PlayerFoundOneItem::
-	tm_de 5574
+	tm_de 5743
 	.string "{PLAYER} found one {STR_VAR_2}!$"
 
 gText_TooBadBagIsFull::
-	tm_de 5590
+	tm_de 5760
 	.string "Too bad!\n"
 	.string "The BAG is full…$"
 
 gText_PlayerPutItemInBag::
-	tm_de 5576
+	tm_de 5745
 	.string "{PLAYER} put away the {STR_VAR_2}\n"
 	.string "in the BAG.$"
 
 gText_ObtainedTheDecor::
+	tm_de 5736
 	.string "Obtained the {STR_VAR_2}!$"
 
 gText_NoRoomLeftForAnother::
-	tm_de 5565
+	tm_de 5733
 	.string "Too bad! There's no room left for\n"
 	.string "another {STR_VAR_2}…$"
 
 gText_TheDecorWasTransferredToThePC::
-	tm_de 5589
+	tm_de 5759
 	.string "The {STR_VAR_2} was transferred\n"
 	.string "to the PC.$"
 
 gText_ObtainedTheItems::
-	tm_de 5569
+	tm_de 5738
 	.string "Obtained {STR_VAR_1} {STR_VAR_2}!$"
 
 gText_PlayerFoundItems::
-	tm_de 5573
+	tm_de 5742
 	.string "{PLAYER} found {STR_VAR_1} {STR_VAR_2}!$"
 
 gText_PutCoinsAwayInCoinCase::
-	tm_de 5581
+	tm_de 5750
 	.string "{PLAYER} put the COINS away in\n"
 	.string "the COIN CASE.$"
 
 gText_FoundXCoins::
+	tm_de 5726
 	.string "{PLAYER} found\n"
 	.string "{STR_VAR_1} {STR_VAR_2}!$"
 
 gText_FoundXItems::
-	tm_de 5560
+	tm_de 5727
 	.string "{PLAYER} found\n"
 	.string "{STR_VAR_1} {STR_VAR_2}(s)!$"
 
 gText_CoinCaseIsFull::
-	tm_de 5553
+	tm_de 5719
 	.string "Too bad!\n"
 	.string "The COIN CASE is full…$"
 
 gText_NothingToPutThemIn::
-	tm_de 5566
+	tm_de 5734
 	.string "Too bad!\n"
 	.string "There's nothing to put them in…$"

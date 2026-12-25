@@ -51,6 +51,8 @@ def game_descs(path, prefix):
         end = heads[i + 1].start() if i + 1 < len(heads) else len(text)
         body = text[m.end():end]
         f = re.search(r'\.description\s*=\s*COMPOUND_STRING\(((?:\s*"(?:[^"\\]|\\.)*")+)\s*\)', body)
+        if not f: # the text depends on the configuration (#if) or has a macro inside
+            f = re.search(r'\.description\s*=\s*COMPOUND_STRING\((.*?)(?=\n\s*\.\w+\s*=)', body, re.S)
         if f and m.group(1) not in seen:
             seen.add(m.group(1))
             out.append((m.group(1), c_unescape(re.findall(r'"((?:[^"\\]|\\.)*)"', f.group(1)))))

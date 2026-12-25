@@ -174,16 +174,16 @@ static void DoTVShowSecretBaseSecrets(void);
 static void DoTVShowSafariFanClub(void);
 static void DoTVShowLilycoveContestLady(void);
 
-static const u8 sText_Good[] = _("Good");
-static const u8 sText_VeryGood[] = _("Very good");
-static const u8 sText_Excellent[] = _("Excellent");
-static const u8 sText_SoSo[] = _("So-so");
-static const u8 sText_Bad[] = _("Bad");
-static const u8 sText_TheWorst[] = _("The worst");
+static const u8 sText_Good[] = _("{TM_DE}Good$Gut");
+static const u8 sText_VeryGood[] = _("{TM_DE}Very good$Sehr gut");
+static const u8 sText_Excellent[] = _("{TM_DE}Excellent$Ausgezeichnet");
+static const u8 sText_SoSo[] = _("{TM_DE}So-so$So lala");
+static const u8 sText_Bad[] = _("{TM_DE}Bad$Schlecht");
+static const u8 sText_TheWorst[] = _("{TM_DE}The worst$Ganz schlecht");
 
-static const u8 sText_Slots[] = _("SLOTS");
+static const u8 sText_Slots[] = _("{TM_DE}SLOTS$AUTOMATEN");
 static const u8 sText_Roulette[] = _("ROULETTE");
-static const u8 sText_Jackpot[] = _("jackpot");
+static const u8 sText_Jackpot[] = _("{TM_DE}jackpot$Jackpot");
 
 static const u16 sNumberOneVarsAndThresholds[][2] = {
     {VAR_DAILY_SLOTS, 100},

@@ -49,6 +49,29 @@ def render(s):
         sbase = ((cnt >> 8) & 31) * 0x800
         size = cnt >> 14
         mw, mh = (32, 64, 32, 64)[size], (32, 32, 64, 64)[size]
+        if (dispcnt & 7) == 1 and bg == 3 or (dispcnt & 7) == 2 and bg < 2:
+            continue
+        if bg >= 2 and (dispcnt & 7) in (1, 2): # affine: one byte per tile, always 256 colours
+            s16 = lambda v: v - 0x10000 if v & 0x8000 else v
+            o = 0x20 + (bg - 2) * 16
+            pa, pb_, pc, pd = [s16(reg(o + k * 2)) for k in range(4)]
+            if pa == pb_ == pc == pd == 0:
+                pa = pd = 256
+            rx, ry = [(reg(o + k) | reg(o + k + 2) << 16) & 0xFFFFFFF for k in (8, 12)]
+            rx, ry = [v - (1 << 28) if v & (1 << 27) else v for v in (rx, ry)]
+            n = 128 << size
+            for y in range(H):
+                for x in range(W):
+                    tx, ty = (rx + pa * x + pb_ * y) >> 8, (ry + pc * x + pd * y) >> 8
+                    if cnt & 0x2000:
+                        tx, ty = tx % n, ty % n
+                    elif not (0 <= tx < n and 0 <= ty < n):
+                        continue
+                    a = cbase + vram[sbase + (ty // 8) * (n // 8) + tx // 8] * 64 + (ty % 8) * 8 + tx % 8
+                    c = vram[a] if a < len(vram) else 0
+                    if c:
+                        layers[y][x].append((prio, 1 + bg, colors[c], bg, False))
+            continue
         hofs, vofs = reg(0x10 + bg * 4) & 511, reg(0x12 + bg * 4) & 511
         for y in range(H):
             ty = (y + vofs) % (mh * 8)

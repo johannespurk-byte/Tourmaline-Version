@@ -3,14 +3,12 @@ const struct Decoration gDecorations[] =
     [DECOR_NONE] =
     {
         .id = DECOR_NONE,
-        .name = _("SMALL DESK"),
+        .name = COMPOUND_STRING("{TM_DE}SMALL DESK$KLEINER TISCH"),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DESK,
         .price = 0,
-        .description = COMPOUND_STRING(
-            "A small desk built\n"
-            "for one."),
+        .description = COMPOUND_STRING("{TM_DE}A small desk built\nfor one.$Ein kleiner Tisch\nfür eine Person."),
         .tiles = DecorGfx_SMALL_DESK,
         .icon = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
     },
@@ -18,14 +16,12 @@ const struct Decoration gDecorations[] =
     [DECOR_SMALL_DESK] =
     {
         .id = DECOR_SMALL_DESK,
-        .name = _("SMALL DESK"),
+        .name = COMPOUND_STRING("{TM_DE}SMALL DESK$KLEINER TISCH"),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DESK,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A small desk built\n"
-            "for one."),
+        .description = COMPOUND_STRING("{TM_DE}A small desk built\nfor one.$Ein kleiner Tisch\nfür eine Person."),
         .tiles = DecorGfx_SMALL_DESK,
         .icon = {NULL, NULL},
     },
@@ -33,15 +29,12 @@ const struct Decoration gDecorations[] =
     [DECOR_POKEMON_DESK] =
     {
         .id = DECOR_POKEMON_DESK,
-        .name = _("POKéMON DESK"),
+        .name = COMPOUND_STRING("{TM_DE}POKéMON DESK$POKéMON-TISCH"),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DESK,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A small desk built in\n"
-            "the shape of a POKé\n"
-            "BALL."),
+        .description = COMPOUND_STRING("{TM_DE}A small desk built in\nthe shape of a POKé\nBALL.$Ein kleiner Tisch in\nder Form eines\nPOKéBALLS."),
         .tiles = DecorGfx_POKEMON_DESK,
         .icon = {NULL, NULL},
     },
@@ -49,15 +42,12 @@ const struct Decoration gDecorations[] =
     [DECOR_HEAVY_DESK] =
     {
         .id = DECOR_HEAVY_DESK,
-        .name = _("HEAVY DESK"),
+        .name = COMPOUND_STRING("{TM_DE}HEAVY DESK$EISENTISCH"),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_3x2,
         .category = DECORCAT_DESK,
         .price = 6000,
-        .description = COMPOUND_STRING(
-            "A large desk made\n"
-            "of steel. Put some\n"
-            "decorations on it."),
+        .description = COMPOUND_STRING("{TM_DE}A large desk made\nof steel. Put some\ndecorations on it.$Ein großer Tisch aus\nStahl. Stell etwas\nDeko darauf."),
         .tiles = DecorGfx_HEAVY_DESK,
         .icon = {gDecorIcon_HeavyDesk, gDecorIconPalette_HeavyDesk},
     },
@@ -65,15 +55,12 @@ const struct Decoration gDecorations[] =
     [DECOR_RAGGED_DESK] =
     {
         .id = DECOR_RAGGED_DESK,
-        .name = _("RAGGED DESK"),
+        .name = COMPOUND_STRING("{TM_DE}RAGGED DESK$HOLZTISCH"),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_3x2,
         .category = DECORCAT_DESK,
         .price = 6000,
-        .description = COMPOUND_STRING(
-            "A large desk made\n"
-            "of wood. Put some\n"
-            "decorations on it."),
+        .description = COMPOUND_STRING("{TM_DE}A large desk made\nof wood. Put some\ndecorations on it.$Ein großer Tisch aus\nHolz. Stell etwas\nDeko darauf."),
         .tiles = DecorGfx_RAGGED_DESK,
         .icon = {gDecorIcon_RaggedDesk, gDecorIconPalette_RaggedDesk},
     },
@@ -81,15 +68,12 @@ const struct Decoration gDecorations[] =
     [DECOR_COMFORT_DESK] =
     {
         .id = DECOR_COMFORT_DESK,
-        .name = _("COMFORT DESK"),
+        .name = COMPOUND_STRING("{TM_DE}COMFORT DESK$BLÄTTERTISCH"),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_3x2,
         .category = DECORCAT_DESK,
         .price = 6000,
-        .description = COMPOUND_STRING(
-            "A large desk made\n"
-            "of leaves. Put some\n"
-            "decorations on it."),
+        .description = COMPOUND_STRING("{TM_DE}A large desk made\nof leaves. Put some\ndecorations on it.$Ein großer Tisch aus\nBlättern. Stell etwas\nDeko darauf."),
         .tiles = DecorGfx_COMFORT_DESK,
         .icon = {gDecorIcon_ComfortDesk, gDecorIconPalette_ComfortDesk},
     },
@@ -97,15 +81,12 @@ const struct Decoration gDecorations[] =
     [DECOR_PRETTY_DESK] =
     {
         .id = DECOR_PRETTY_DESK,
-        .name = _("PRETTY DESK"),
+        .name = COMPOUND_STRING("{TM_DE}PRETTY DESK$GLASTISCH"),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_3x3,
         .category = DECORCAT_DESK,
         .price = 9000,
-        .description = COMPOUND_STRING(
-            "A huge desk made\n"
-            "of glass. Holds lots\n"
-            "of decorations."),
+        .description = COMPOUND_STRING("{TM_DE}A huge desk made\nof glass. Holds lots\nof decorations.$Ein riesiger Tisch\naus Glas. Bietet viel\nPlatz für Deko."),
         .tiles = DecorGfx_PRETTY_DESK,
         .icon = {gDecorIcon_PrettyDesk, gDecorIconPalette_PrettyDesk},
     },
@@ -113,15 +94,12 @@ const struct Decoration gDecorations[] =
     [DECOR_BRICK_DESK] =
     {
         .id = DECOR_BRICK_DESK,
-        .name = _("BRICK DESK"),
+        .name = COMPOUND_STRING("{TM_DE}BRICK DESK$ZIEGELTISCH"),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_3x3,
         .category = DECORCAT_DESK,
         .price = 9000,
-        .description = COMPOUND_STRING(
-            "A huge desk made\n"
-            "of brick. Holds lots\n"
-            "of decorations."),
+        .description = COMPOUND_STRING("{TM_DE}A huge desk made\nof brick. Holds lots\nof decorations.$Ein riesiger Tisch\naus Ziegeln. Bietet\nviel Platz für Deko."),
         .tiles = DecorGfx_BRICK_DESK,
         .icon = {gDecorIcon_BrickDesk, gDecorIconPalette_BrickDesk},
     },
@@ -129,15 +107,12 @@ const struct Decoration gDecorations[] =
     [DECOR_CAMP_DESK] =
     {
         .id = DECOR_CAMP_DESK,
-        .name = _("CAMP DESK"),
+        .name = COMPOUND_STRING("{TM_DE}CAMP DESK$CAMPINGTISCH"),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_3x3,
         .category = DECORCAT_DESK,
         .price = 9000,
-        .description = COMPOUND_STRING(
-            "A huge desk made\n"
-            "of logs. Put lots of\n"
-            "decorations on it."),
+        .description = COMPOUND_STRING("{TM_DE}A huge desk made\nof logs. Put lots of\ndecorations on it.$Ein riesiger Tisch\naus Stämmen. Viel\nPlatz für Deko."),
         .tiles = DecorGfx_CAMP_DESK,
         .icon = {gDecorIcon_CampDesk, gDecorIconPalette_CampDesk},
     },
@@ -145,15 +120,12 @@ const struct Decoration gDecorations[] =
     [DECOR_HARD_DESK] =
     {
         .id = DECOR_HARD_DESK,
-        .name = _("HARD DESK"),
+        .name = COMPOUND_STRING("{TM_DE}HARD DESK$FELSTISCH"),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_3x3,
         .category = DECORCAT_DESK,
         .price = 9000,
-        .description = COMPOUND_STRING(
-            "A huge desk made\n"
-            "of rocks. Holds\n"
-            "many decorations."),
+        .description = COMPOUND_STRING("{TM_DE}A huge desk made\nof rocks. Holds\nmany decorations.$Ein riesiger Tisch\naus Fels. Bietet viel\nPlatz für Deko."),
         .tiles = DecorGfx_HARD_DESK,
         .icon = {gDecorIcon_HardDesk, gDecorIconPalette_HardDesk},
     },
@@ -161,14 +133,12 @@ const struct Decoration gDecorations[] =
     [DECOR_SMALL_CHAIR] =
     {
         .id = DECOR_SMALL_CHAIR,
-        .name = _("SMALL CHAIR"),
+        .name = COMPOUND_STRING("{TM_DE}SMALL CHAIR$KLEINER STUHL"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_CHAIR,
         .price = 2000,
-        .description = COMPOUND_STRING(
-            "A small chair made\n"
-            "for one."),
+        .description = COMPOUND_STRING("{TM_DE}A small chair made\nfor one.$Ein kleiner Stuhl\nfür eine Person."),
         .tiles = DecorGfx_SMALL_CHAIR,
         .icon = {NULL, NULL},
     },
@@ -176,15 +146,12 @@ const struct Decoration gDecorations[] =
     [DECOR_POKEMON_CHAIR] =
     {
         .id = DECOR_POKEMON_CHAIR,
-        .name = _("POKéMON CHAIR"),
+        .name = COMPOUND_STRING("{TM_DE}POKéMON CHAIR$POKéMON-STUHL"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_CHAIR,
         .price = 2000,
-        .description = COMPOUND_STRING(
-            "A small chair built\n"
-            "in the shape of a\n"
-            "POKé BALL."),
+        .description = COMPOUND_STRING("{TM_DE}A small chair built\nin the shape of a\nPOKé BALL.$Ein kleiner Stuhl in\nder Form eines\nPOKéBALLS."),
         .tiles = DecorGfx_POKEMON_CHAIR,
         .icon = {NULL, NULL},
     },
@@ -192,14 +159,12 @@ const struct Decoration gDecorations[] =
     [DECOR_HEAVY_CHAIR] =
     {
         .id = DECOR_HEAVY_CHAIR,
-        .name = _("HEAVY CHAIR"),
+        .name = COMPOUND_STRING("{TM_DE}HEAVY CHAIR$EISENSTUHL"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_CHAIR,
         .price = 2000,
-        .description = COMPOUND_STRING(
-            "A small chair made\n"
-            "of steel."),
+        .description = COMPOUND_STRING("{TM_DE}A small chair made\nof steel.$Ein kleiner Stuhl\naus Stahl."),
         .tiles = DecorGfx_HEAVY_CHAIR,
         .icon = {NULL, NULL},
     },
@@ -207,14 +172,12 @@ const struct Decoration gDecorations[] =
     [DECOR_PRETTY_CHAIR] =
     {
         .id = DECOR_PRETTY_CHAIR,
-        .name = _("PRETTY CHAIR"),
+        .name = COMPOUND_STRING("{TM_DE}PRETTY CHAIR$GLASSTUHL"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_CHAIR,
         .price = 2000,
-        .description = COMPOUND_STRING(
-            "A small chair made\n"
-            "of glass."),
+        .description = COMPOUND_STRING("{TM_DE}A small chair made\nof glass.$Ein kleiner Stuhl\naus Glas."),
         .tiles = DecorGfx_PRETTY_CHAIR,
         .icon = {NULL, NULL},
     },
@@ -222,14 +185,12 @@ const struct Decoration gDecorations[] =
     [DECOR_COMFORT_CHAIR] =
     {
         .id = DECOR_COMFORT_CHAIR,
-        .name = _("COMFORT CHAIR"),
+        .name = COMPOUND_STRING("{TM_DE}COMFORT CHAIR$BLÄTTERSTUHL"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_CHAIR,
         .price = 2000,
-        .description = COMPOUND_STRING(
-            "A small chair made\n"
-            "of leaves."),
+        .description = COMPOUND_STRING("{TM_DE}A small chair made\nof leaves.$Ein kleiner Stuhl\naus Blättern."),
         .tiles = DecorGfx_COMFORT_CHAIR,
         .icon = {NULL, NULL},
     },
@@ -237,14 +198,12 @@ const struct Decoration gDecorations[] =
     [DECOR_RAGGED_CHAIR] =
     {
         .id = DECOR_RAGGED_CHAIR,
-        .name = _("RAGGED CHAIR"),
+        .name = COMPOUND_STRING("{TM_DE}RAGGED CHAIR$HOLZSTUHL"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_CHAIR,
         .price = 2000,
-        .description = COMPOUND_STRING(
-            "A small chair made\n"
-            "of wood."),
+        .description = COMPOUND_STRING("{TM_DE}A small chair made\nof wood.$Ein kleiner Stuhl\naus Holz."),
         .tiles = DecorGfx_RAGGED_CHAIR,
         .icon = {NULL, NULL},
     },
@@ -252,14 +211,12 @@ const struct Decoration gDecorations[] =
     [DECOR_BRICK_CHAIR] =
     {
         .id = DECOR_BRICK_CHAIR,
-        .name = _("BRICK CHAIR"),
+        .name = COMPOUND_STRING("{TM_DE}BRICK CHAIR$ZIEGELSTUHL"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_CHAIR,
         .price = 2000,
-        .description = COMPOUND_STRING(
-            "A small chair made\n"
-            "of brick."),
+        .description = COMPOUND_STRING("{TM_DE}A small chair made\nof brick.$Ein kleiner Stuhl\naus Ziegeln."),
         .tiles = DecorGfx_BRICK_CHAIR,
         .icon = {NULL, NULL},
     },
@@ -267,14 +224,12 @@ const struct Decoration gDecorations[] =
     [DECOR_CAMP_CHAIR] =
     {
         .id = DECOR_CAMP_CHAIR,
-        .name = _("CAMP CHAIR"),
+        .name = COMPOUND_STRING("{TM_DE}CAMP CHAIR$CAMPINGSTUHL"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_CHAIR,
         .price = 2000,
-        .description = COMPOUND_STRING(
-            "A small chair made\n"
-            "of logs."),
+        .description = COMPOUND_STRING("{TM_DE}A small chair made\nof logs.$Ein kleiner Stuhl\naus Stämmen."),
         .tiles = DecorGfx_CAMP_CHAIR,
         .icon = {NULL, NULL},
     },
@@ -282,14 +237,12 @@ const struct Decoration gDecorations[] =
     [DECOR_HARD_CHAIR] =
     {
         .id = DECOR_HARD_CHAIR,
-        .name = _("HARD CHAIR"),
+        .name = COMPOUND_STRING("{TM_DE}HARD CHAIR$FELSSTUHL"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_CHAIR,
         .price = 2000,
-        .description = COMPOUND_STRING(
-            "A small chair made\n"
-            "of rock."),
+        .description = COMPOUND_STRING("{TM_DE}A small chair made\nof rock.$Ein kleiner Stuhl\naus Fels."),
         .tiles = DecorGfx_HARD_CHAIR,
         .icon = {NULL, NULL},
     },
@@ -297,14 +250,12 @@ const struct Decoration gDecorations[] =
     [DECOR_RED_PLANT] =
     {
         .id = DECOR_RED_PLANT,
-        .name = _("RED PLANT"),
+        .name = COMPOUND_STRING("{TM_DE}RED PLANT$ROTE PFLANZE"),
         .permission = DECORPERM_BEHIND_FLOOR,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_PLANT,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A vivid red potted\n"
-            "plant."),
+        .description = COMPOUND_STRING("{TM_DE}A vivid red potted\nplant.$Eine leuchtend rote\nTopfpflanze."),
         .tiles = DecorGfx_RED_PLANT,
         .icon = {gDecorIcon_RedPlant, gDecorIconPalette_RedPlant},
     },
@@ -312,14 +263,12 @@ const struct Decoration gDecorations[] =
     [DECOR_TROPICAL_PLANT] =
     {
         .id = DECOR_TROPICAL_PLANT,
-        .name = _("TROPICAL PLANT"),
+        .name = COMPOUND_STRING("{TM_DE}TROPICAL PLANT$TROPENPFLANZE"),
         .permission = DECORPERM_BEHIND_FLOOR,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_PLANT,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A flowering tropical\n"
-            "plant in a pot."),
+        .description = COMPOUND_STRING("{TM_DE}A flowering tropical\nplant in a pot.$Eine blühende\nTropenpflanze im\nTopf."),
         .tiles = DecorGfx_TROPICAL_PLANT,
         .icon = {gDecorIcon_TropicalPlant, gDecorIconPalette_TropicalPlant},
     },
@@ -327,14 +276,12 @@ const struct Decoration gDecorations[] =
     [DECOR_PRETTY_FLOWERS] =
     {
         .id = DECOR_PRETTY_FLOWERS,
-        .name = _("PRETTY FLOWERS"),
+        .name = COMPOUND_STRING("{TM_DE}PRETTY FLOWERS$HÜBSCHE BLUMEN"),
         .permission = DECORPERM_BEHIND_FLOOR,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_PLANT,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A pot of cute\n"
-            "flowers."),
+        .description = COMPOUND_STRING("{TM_DE}A pot of cute\nflowers.$Ein Topf mit\nniedlichen Blumen."),
         .tiles = DecorGfx_PRETTY_FLOWERS,
         .icon = {gDecorIcon_PrettyFlowers, gDecorIconPalette_PrettyFlowers},
     },
@@ -342,15 +289,12 @@ const struct Decoration gDecorations[] =
     [DECOR_COLORFUL_PLANT] =
     {
         .id = DECOR_COLORFUL_PLANT,
-        .name = _("COLORFUL PLANT"),
+        .name = COMPOUND_STRING("{TM_DE}COLORFUL PLANT$BUNTE PFLANZE"),
         .permission = DECORPERM_BEHIND_FLOOR,
         .shape = DECORSHAPE_2x2,
         .category = DECORCAT_PLANT,
         .price = 5000,
-        .description = COMPOUND_STRING(
-            "A large pot with\n"
-            "many colorful\n"
-            "flowers."),
+        .description = COMPOUND_STRING("{TM_DE}A large pot with\nmany colorful\nflowers.$Ein großer Topf mit\nvielen bunten\nBlumen."),
         .tiles = DecorGfx_COLORFUL_PLANT,
         .icon = {gDecorIcon_ColorfulPlant, gDecorIconPalette_ColorfulPlant},
     },
@@ -358,15 +302,12 @@ const struct Decoration gDecorations[] =
     [DECOR_BIG_PLANT] =
     {
         .id = DECOR_BIG_PLANT,
-        .name = _("BIG PLANT"),
+        .name = COMPOUND_STRING("{TM_DE}BIG PLANT$GROSSE PFLANZE"),
         .permission = DECORPERM_BEHIND_FLOOR,
         .shape = DECORSHAPE_2x2,
         .category = DECORCAT_PLANT,
         .price = 5000,
-        .description = COMPOUND_STRING(
-            "A large, umbrella-\n"
-            "shaped plant in a\n"
-            "big pot."),
+        .description = COMPOUND_STRING("{TM_DE}A large, umbrella-\nshaped plant in a\nbig pot.$Eine große Pflanze\nwie ein Schirm in\neinem großen Topf."),
         .tiles = DecorGfx_BIG_PLANT,
         .icon = {gDecorIcon_BigPlant, gDecorIconPalette_BigPlant},
     },
@@ -374,14 +315,12 @@ const struct Decoration gDecorations[] =
     [DECOR_GORGEOUS_PLANT] =
     {
         .id = DECOR_GORGEOUS_PLANT,
-        .name = _("GORGEOUS PLANT"),
+        .name = COMPOUND_STRING("{TM_DE}GORGEOUS PLANT$PRACHTPFLANZE"),
         .permission = DECORPERM_BEHIND_FLOOR,
         .shape = DECORSHAPE_2x2,
         .category = DECORCAT_PLANT,
         .price = 5000,
-        .description = COMPOUND_STRING(
-            "A large, impressive\n"
-            "plant in a big pot."),
+        .description = COMPOUND_STRING("{TM_DE}A large, impressive\nplant in a big pot.$Eine prächtige,\ngroße Pflanze in\neinem großen Topf."),
         .tiles = DecorGfx_GORGEOUS_PLANT,
         .icon = {gDecorIcon_GorgeousPlant, gDecorIconPalette_GorgeousPlant},
     },
@@ -389,15 +328,12 @@ const struct Decoration gDecorations[] =
     [DECOR_RED_BRICK] =
     {
         .id = DECOR_RED_BRICK,
-        .name = _("RED BRICK"),
+        .name = COMPOUND_STRING("{TM_DE}RED BRICK$ROTER ZIEGEL"),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_ORNAMENT,
         .price = 500,
-        .description = COMPOUND_STRING(
-            "A red-colored brick.\n"
-            "Decorations can be\n"
-            "placed on top."),
+        .description = COMPOUND_STRING("{TM_DE}A red-colored brick.\nDecorations can be\nplaced on top.$Ein roter Ziegel.\nDarauf kann man\nDeko stellen."),
         .tiles = DecorGfx_RED_BRICK,
         .icon = {gDecorIcon_RedBrick, gDecorIconPalette_RedBrick},
     },
@@ -405,15 +341,12 @@ const struct Decoration gDecorations[] =
     [DECOR_YELLOW_BRICK] =
     {
         .id = DECOR_YELLOW_BRICK,
-        .name = _("YELLOW BRICK"),
+        .name = COMPOUND_STRING("{TM_DE}YELLOW BRICK$GELBER ZIEGEL"),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_ORNAMENT,
         .price = 500,
-        .description = COMPOUND_STRING(
-            "A yellow-colored\n"
-            "brick. Put some\n"
-            "decorations on top."),
+        .description = COMPOUND_STRING("{TM_DE}A yellow-colored\nbrick. Put some\ndecorations on top.$Ein gelber Ziegel.\nDarauf kann man\nDeko stellen."),
         .tiles = DecorGfx_YELLOW_BRICK,
         .icon = {gDecorIcon_YellowBrick, gDecorIconPalette_YellowBrick},
     },
@@ -421,15 +354,12 @@ const struct Decoration gDecorations[] =
     [DECOR_BLUE_BRICK] =
     {
         .id = DECOR_BLUE_BRICK,
-        .name = _("BLUE BRICK"),
+        .name = COMPOUND_STRING("{TM_DE}BLUE BRICK$BLAUER ZIEGEL"),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_ORNAMENT,
         .price = 500,
-        .description = COMPOUND_STRING(
-            "A blue-colored\n"
-            "brick. Put some\n"
-            "decorations on top."),
+        .description = COMPOUND_STRING("{TM_DE}A blue-colored\nbrick. Put some\ndecorations on top.$Ein blauer Ziegel.\nDarauf kann man\nDeko stellen."),
         .tiles = DecorGfx_BLUE_BRICK,
         .icon = {gDecorIcon_BlueBrick, gDecorIconPalette_BlueBrick},
     },
@@ -437,15 +367,12 @@ const struct Decoration gDecorations[] =
     [DECOR_RED_BALLOON] =
     {
         .id = DECOR_RED_BALLOON,
-        .name = _("RED BALLOON"),
+        .name = COMPOUND_STRING("{TM_DE}RED BALLOON$ROTER BALLON"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_ORNAMENT,
         .price = 500,
-        .description = COMPOUND_STRING(
-            "A red balloon filled\n"
-            "with water. Bursts\n"
-            "if stepped on."),
+        .description = COMPOUND_STRING("{TM_DE}A red balloon filled\nwith water. Bursts\nif stepped on.$Roter Wasserballon.\nPlatzt, wenn man\ndarauftritt."),
         .tiles = DecorGfx_RED_BALLOON,
         .icon = {NULL, NULL},
     },
@@ -453,15 +380,12 @@ const struct Decoration gDecorations[] =
     [DECOR_BLUE_BALLOON] =
     {
         .id = DECOR_BLUE_BALLOON,
-        .name = _("BLUE BALLOON"),
+        .name = COMPOUND_STRING("{TM_DE}BLUE BALLOON$BLAUER BALLON"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_ORNAMENT,
         .price = 500,
-        .description = COMPOUND_STRING(
-            "A blue balloon filled\n"
-            "with water. Bursts\n"
-            "if stepped on."),
+        .description = COMPOUND_STRING("{TM_DE}A blue balloon filled\nwith water. Bursts\nif stepped on.$Blauer Wasserballon.\nPlatzt, wenn man\ndarauftritt."),
         .tiles = DecorGfx_BLUE_BALLOON,
         .icon = {NULL, NULL},
     },
@@ -469,15 +393,12 @@ const struct Decoration gDecorations[] =
     [DECOR_YELLOW_BALLOON] =
     {
         .id = DECOR_YELLOW_BALLOON,
-        .name = _("YELLOW BALLOON"),
+        .name = COMPOUND_STRING("{TM_DE}YELLOW BALLOON$GELBER BALLON"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_ORNAMENT,
         .price = 500,
-        .description = COMPOUND_STRING(
-            "A yellow balloon\n"
-            "filled with water.\n"
-            "Pops if stepped on."),
+        .description = COMPOUND_STRING("{TM_DE}A yellow balloon\nfilled with water.\nPops if stepped on.$Gelber Wasserballon.\nPlatzt, wenn man\ndarauftritt."),
         .tiles = DecorGfx_YELLOW_BALLOON,
         .icon = {NULL, NULL},
     },
@@ -485,15 +406,12 @@ const struct Decoration gDecorations[] =
     [DECOR_RED_TENT] =
     {
         .id = DECOR_RED_TENT,
-        .name = _("RED TENT"),
+        .name = COMPOUND_STRING("{TM_DE}RED TENT$ROTES ZELT"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_3x3,
         .category = DECORCAT_ORNAMENT,
         .price = 10000,
-        .description = COMPOUND_STRING(
-            "A large red tent.\n"
-            "You can hide inside\n"
-            "it."),
+        .description = COMPOUND_STRING("{TM_DE}A large red tent.\nYou can hide inside\nit.$Ein großes, rotes\nZelt. Man kann sich\ndarin verstecken."),
         .tiles = DecorGfx_RED_TENT,
         .icon = {gDecorIcon_RedTent, gDecorIconPalette_RedTent},
     },
@@ -501,15 +419,12 @@ const struct Decoration gDecorations[] =
     [DECOR_BLUE_TENT] =
     {
         .id = DECOR_BLUE_TENT,
-        .name = _("BLUE TENT"),
+        .name = COMPOUND_STRING("{TM_DE}BLUE TENT$BLAUES ZELT"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_3x3,
         .category = DECORCAT_ORNAMENT,
         .price = 10000,
-        .description = COMPOUND_STRING(
-            "A large blue tent.\n"
-            "You can hide inside\n"
-            "it."),
+        .description = COMPOUND_STRING("{TM_DE}A large blue tent.\nYou can hide inside\nit.$Ein großes, blaues\nZelt. Man kann sich\ndarin verstecken."),
         .tiles = DecorGfx_BLUE_TENT,
         .icon = {gDecorIcon_BlueTent, gDecorIconPalette_BlueTent},
     },
@@ -517,15 +432,12 @@ const struct Decoration gDecorations[] =
     [DECOR_SOLID_BOARD] =
     {
         .id = DECOR_SOLID_BOARD,
-        .name = _("SOLID BOARD"),
+        .name = COMPOUND_STRING("{TM_DE}SOLID BOARD$FESTES BRETT"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_ORNAMENT,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "Place over a hole to\n"
-            "cross to the other\n"
-            "side."),
+        .description = COMPOUND_STRING("{TM_DE}Place over a hole to\ncross to the other\nside.$Über ein Loch legen,\num auf die andere\nSeite zu kommen."),
         .tiles = DecorGfx_SOLID_BOARD,
         .icon = {gDecorIcon_SolidBoard, gDecorIconPalette_SolidBoard},
     },
@@ -533,14 +445,12 @@ const struct Decoration gDecorations[] =
     [DECOR_SLIDE] =
     {
         .id = DECOR_SLIDE,
-        .name = _("SLIDE"),
+        .name = COMPOUND_STRING("{TM_DE}SLIDE$RUTSCHE"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_2x4,
         .category = DECORCAT_ORNAMENT,
         .price = 8000,
-        .description = COMPOUND_STRING(
-            "Use to slide down\n"
-            "from the platform."),
+        .description = COMPOUND_STRING("{TM_DE}Use to slide down\nfrom the platform.$Damit rutscht man\nvon der Plattform."),
         .tiles = DecorGfx_SLIDE,
         .icon = {gDecorIcon_Slide, gDecorIconPalette_Slide},
     },
@@ -548,14 +458,12 @@ const struct Decoration gDecorations[] =
     [DECOR_FENCE_LENGTH] =
     {
         .id = DECOR_FENCE_LENGTH,
-        .name = _("FENCE LENGTH"),
+        .name = COMPOUND_STRING("{TM_DE}FENCE LENGTH$ZAUN LÄNGS"),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_ORNAMENT,
         .price = 500,
-        .description = COMPOUND_STRING(
-            "A small fence that\n"
-            "blocks passage."),
+        .description = COMPOUND_STRING("{TM_DE}A small fence that\nblocks passage.$Ein kleiner Zaun,\nder den Weg\nversperrt."),
         .tiles = DecorGfx_FENCE_LENGTH,
         .icon = {NULL, NULL},
     },
@@ -563,14 +471,12 @@ const struct Decoration gDecorations[] =
     [DECOR_FENCE_WIDTH] =
     {
         .id = DECOR_FENCE_WIDTH,
-        .name = _("FENCE WIDTH"),
+        .name = COMPOUND_STRING("{TM_DE}FENCE WIDTH$ZAUN QUER"),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_ORNAMENT,
         .price = 500,
-        .description = COMPOUND_STRING(
-            "A small fence that\n"
-            "blocks passage."),
+        .description = COMPOUND_STRING("{TM_DE}A small fence that\nblocks passage.$Ein kleiner Zaun,\nder den Weg\nversperrt."),
         .tiles = DecorGfx_FENCE_WIDTH,
         .icon = {NULL, NULL},
     },
@@ -578,15 +484,12 @@ const struct Decoration gDecorations[] =
     [DECOR_TIRE] =
     {
         .id = DECOR_TIRE,
-        .name = _("TIRE"),
+        .name = COMPOUND_STRING("{TM_DE}TIRE$REIFEN"),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_2x2,
         .category = DECORCAT_ORNAMENT,
         .price = 800,
-        .description = COMPOUND_STRING(
-            "An old large tire.\n"
-            "Decorations can be\n"
-            "placed on top."),
+        .description = COMPOUND_STRING("{TM_DE}An old large tire.\nDecorations can be\nplaced on top.$Ein alter, großer\nReifen. Darauf kann\nman Deko stellen."),
         .tiles = DecorGfx_TIRE,
         .icon = {gDecorIcon_Tire, gDecorIconPalette_Tire},
     },
@@ -594,14 +497,12 @@ const struct Decoration gDecorations[] =
     [DECOR_STAND] =
     {
         .id = DECOR_STAND,
-        .name = _("STAND"),
+        .name = COMPOUND_STRING("{TM_DE}STAND$PODEST"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_4x2,
         .category = DECORCAT_ORNAMENT,
         .price = 7000,
-        .description = COMPOUND_STRING(
-            "A large pedestal\n"
-            "with steps."),
+        .description = COMPOUND_STRING("{TM_DE}A large pedestal\nwith steps.$Ein großer Sockel\nmit Stufen."),
         .tiles = DecorGfx_STAND,
         .icon = {gDecorIcon_Stand, gDecorIconPalette_Stand},
     },
@@ -609,15 +510,12 @@ const struct Decoration gDecorations[] =
     [DECOR_MUD_BALL] =
     {
         .id = DECOR_MUD_BALL,
-        .name = _("MUD BALL"),
+        .name = COMPOUND_STRING("{TM_DE}MUD BALL$SCHLAMMBALL"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_ORNAMENT,
         .price = 200,
-        .description = COMPOUND_STRING(
-            "A large ball of mud.\n"
-            "Crumbles if stepped\n"
-            "on."),
+        .description = COMPOUND_STRING("{TM_DE}A large ball of mud.\nCrumbles if stepped\non.$Ein großer Ball aus\nSchlamm. Zerfällt,\nwenn man drauftritt."),
         .tiles = DecorGfx_MUD_BALL,
         .icon = {NULL, NULL},
     },
@@ -625,15 +523,12 @@ const struct Decoration gDecorations[] =
     [DECOR_BREAKABLE_DOOR] =
     {
         .id = DECOR_BREAKABLE_DOOR,
-        .name = _("BREAKABLE DOOR"),
+        .name = COMPOUND_STRING("{TM_DE}BREAKABLE DOOR$BRÖSELTÜR"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_ORNAMENT,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A weird door that\n"
-            "people can walk\n"
-            "right through."),
+        .description = COMPOUND_STRING("{TM_DE}A weird door that\npeople can walk\nright through.$Eine seltsame Tür,\ndurch die man\nhindurchgehen kann."),
         .tiles = DecorGfx_BREAKABLE_DOOR,
         .icon = {gDecorIcon_BreakableDoor, gDecorIconPalette_BreakableDoor},
     },
@@ -641,15 +536,12 @@ const struct Decoration gDecorations[] =
     [DECOR_SAND_ORNAMENT] =
     {
         .id = DECOR_SAND_ORNAMENT,
-        .name = _("SAND ORNAMENT"),
+        .name = COMPOUND_STRING("{TM_DE}SAND ORNAMENT$SANDFIGUR"),
         .permission = DECORPERM_BEHIND_FLOOR,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_ORNAMENT,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "An ornament made\n"
-            "of sand. Crumbles if\n"
-            "touched."),
+        .description = COMPOUND_STRING("{TM_DE}An ornament made\nof sand. Crumbles if\ntouched.$Eine Figur aus Sand.\nZerfällt bei\nBerührung."),
         .tiles = DecorGfx_SAND_ORNAMENT,
         .icon = {gDecorIcon_SandOrnament, gDecorIconPalette_SandOrnament},
     },
@@ -657,15 +549,12 @@ const struct Decoration gDecorations[] =
     [DECOR_SILVER_SHIELD] =
     {
         .id = DECOR_SILVER_SHIELD,
-        .name = _("SILVER SHIELD"),
+        .name = COMPOUND_STRING("{TM_DE}SILVER SHIELD$SILBERSCHILD"),
         .permission = DECORPERM_BEHIND_FLOOR,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_ORNAMENT,
         .price = 0,
-        .description = COMPOUND_STRING(
-            "Awarded for 50\n"
-            "straight wins at\n"
-            "the BATTLE TOWER."),
+        .description = COMPOUND_STRING("{TM_DE}Awarded for 50\nstraight wins at\nthe BATTLE TOWER.$Für 50 Siege in\nFolge im\nDUELLTURM."),
         .tiles = DecorGfx_SILVER_SHIELD,
         .icon = {NULL, NULL},
     },
@@ -673,15 +562,12 @@ const struct Decoration gDecorations[] =
     [DECOR_GOLD_SHIELD] =
     {
         .id = DECOR_GOLD_SHIELD,
-        .name = _("GOLD SHIELD"),
+        .name = COMPOUND_STRING("{TM_DE}GOLD SHIELD$GOLDSCHILD"),
         .permission = DECORPERM_BEHIND_FLOOR,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_ORNAMENT,
         .price = 0,
-        .description = COMPOUND_STRING(
-            "Awarded for 100\n"
-            "straight wins at\n"
-            "the BATTLE TOWER."),
+        .description = COMPOUND_STRING("{TM_DE}Awarded for 100\nstraight wins at\nthe BATTLE TOWER.$Für 100 Siege in\nFolge im\nDUELLTURM."),
         .tiles = DecorGfx_GOLD_SHIELD,
         .icon = {NULL, NULL},
     },
@@ -689,15 +575,12 @@ const struct Decoration gDecorations[] =
     [DECOR_GLASS_ORNAMENT] =
     {
         .id = DECOR_GLASS_ORNAMENT,
-        .name = _("GLASS ORNAMENT"),
+        .name = COMPOUND_STRING("{TM_DE}GLASS ORNAMENT$GLASFIGUR"),
         .permission = DECORPERM_BEHIND_FLOOR,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_ORNAMENT,
         .price = 0,
-        .description = COMPOUND_STRING(
-            "A glass replica of\n"
-            "a famous sculpture\n"
-            "at the ART MUSEUM."),
+        .description = COMPOUND_STRING("{TM_DE}A glass replica of\na famous sculpture\nat the ART MUSEUM.$Glaskopie einer\nberühmten Skulptur\nim KUNSTMUSEUM."),
         .tiles = DecorGfx_GLASS_ORNAMENT,
         .icon = {gDecorIcon_GlassOrnament, gDecorIconPalette_GlassOrnament},
     },
@@ -705,14 +588,12 @@ const struct Decoration gDecorations[] =
     [DECOR_TV] =
     {
         .id = DECOR_TV,
-        .name = _("TV"),
+        .name = COMPOUND_STRING("TV"),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_ORNAMENT,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A small, gray-\n"
-            "colored toy TV."),
+        .description = COMPOUND_STRING("{TM_DE}A small, gray-\ncolored toy TV.$Ein kleiner, grauer\nSpielzeugfernseher."),
         .tiles = DecorGfx_TV,
         .icon = {NULL, NULL},
     },
@@ -720,15 +601,12 @@ const struct Decoration gDecorations[] =
     [DECOR_ROUND_TV] =
     {
         .id = DECOR_ROUND_TV,
-        .name = _("ROUND TV"),
+        .name = COMPOUND_STRING("{TM_DE}ROUND TV$RUNDES TV"),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_ORNAMENT,
         .price = 4000,
-        .description = COMPOUND_STRING(
-            "A toy TV modeled\n"
-            "in the image of a\n"
-            "SEEDOT."),
+        .description = COMPOUND_STRING("{TM_DE}A toy TV modeled\nin the image of a\nSEEDOT.$Spielzeugfernseher\nim Aussehen eines\nSAMURZEL."),
         .tiles = DecorGfx_ROUND_TV,
         .icon = {NULL, NULL},
     },
@@ -736,15 +614,12 @@ const struct Decoration gDecorations[] =
     [DECOR_CUTE_TV] =
     {
         .id = DECOR_CUTE_TV,
-        .name = _("CUTE TV"),
+        .name = COMPOUND_STRING("{TM_DE}CUTE TV$NIEDLICHES TV"),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_ORNAMENT,
         .price = 4000,
-        .description = COMPOUND_STRING(
-            "A toy TV modeled\n"
-            "in the image of a\n"
-            "SKITTY."),
+        .description = COMPOUND_STRING("{TM_DE}A toy TV modeled\nin the image of a\nSKITTY.$Spielzeugfernseher\nim Aussehen eines\nENECO."),
         .tiles = DecorGfx_CUTE_TV,
         .icon = {NULL, NULL},
     },
@@ -752,15 +627,12 @@ const struct Decoration gDecorations[] =
     [DECOR_GLITTER_MAT] =
     {
         .id = DECOR_GLITTER_MAT,
-        .name = _("GLITTER MAT"),
+        .name = COMPOUND_STRING("{TM_DE}GLITTER MAT$GLITZERMATTE"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_MAT,
         .price = 2000,
-        .description = COMPOUND_STRING(
-            "An odd mat that\n"
-            "glitters if stepped\n"
-            "on."),
+        .description = COMPOUND_STRING("{TM_DE}An odd mat that\nglitters if stepped\non.$Glitzert, wenn man\ndarauftritt."),
         .tiles = DecorGfx_GLITTER_MAT,
         .icon = {NULL, NULL},
     },
@@ -768,15 +640,12 @@ const struct Decoration gDecorations[] =
     [DECOR_JUMP_MAT] =
     {
         .id = DECOR_JUMP_MAT,
-        .name = _("JUMP MAT"),
+        .name = COMPOUND_STRING("{TM_DE}JUMP MAT$SPRUNGMATTE"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_MAT,
         .price = 2000,
-        .description = COMPOUND_STRING(
-            "A trick mat that\n"
-            "jumps when it is\n"
-            "stepped on."),
+        .description = COMPOUND_STRING("{TM_DE}A trick mat that\njumps when it is\nstepped on.$Springt, wenn man\ndarauftritt."),
         .tiles = DecorGfx_JUMP_MAT,
         .icon = {NULL, NULL},
     },
@@ -784,15 +653,12 @@ const struct Decoration gDecorations[] =
     [DECOR_SPIN_MAT] =
     {
         .id = DECOR_SPIN_MAT,
-        .name = _("SPIN MAT"),
+        .name = COMPOUND_STRING("{TM_DE}SPIN MAT$DREHMATTE"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_MAT,
         .price = 2000,
-        .description = COMPOUND_STRING(
-            "A trick mat that\n"
-            "spins around when\n"
-            "stepped on."),
+        .description = COMPOUND_STRING("{TM_DE}A trick mat that\nspins around when\nstepped on.$Dreht sich, wenn man\ndarauftritt."),
         .tiles = DecorGfx_SPIN_MAT,
         .icon = {NULL, NULL},
     },
@@ -800,15 +666,12 @@ const struct Decoration gDecorations[] =
     [DECOR_C_LOW_NOTE_MAT] =
     {
         .id = DECOR_C_LOW_NOTE_MAT,
-        .name = _("C Low NOTE MAT"),
+        .name = COMPOUND_STRING("{TM_DE}C Low NOTE MAT$MATTE TIEFES C"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_MAT,
         .price = 500,
-        .description = COMPOUND_STRING(
-            "A mat that plays\n"
-            "a low C note when\n"
-            "stepped on."),
+        .description = COMPOUND_STRING("{TM_DE}A mat that plays\na low C note when\nstepped on.$Spielt ein tiefes C,\nwenn man\ndarauftritt."),
         .tiles = DecorGfx_C_LOW_NOTE_MAT,
         .icon = {NULL, NULL},
     },
@@ -816,15 +679,12 @@ const struct Decoration gDecorations[] =
     [DECOR_D_NOTE_MAT] =
     {
         .id = DECOR_D_NOTE_MAT,
-        .name = _("D NOTE MAT"),
+        .name = COMPOUND_STRING("{TM_DE}D NOTE MAT$MATTE NOTE D"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_MAT,
         .price = 500,
-        .description = COMPOUND_STRING(
-            "A mat that plays\n"
-            "a D note when\n"
-            "stepped on."),
+        .description = COMPOUND_STRING("{TM_DE}A mat that plays\na D note when\nstepped on.$Spielt ein D, wenn\nman darauftritt."),
         .tiles = DecorGfx_D_NOTE_MAT,
         .icon = {NULL, NULL},
     },
@@ -832,15 +692,12 @@ const struct Decoration gDecorations[] =
     [DECOR_E_NOTE_MAT] =
     {
         .id = DECOR_E_NOTE_MAT,
-        .name = _("E NOTE MAT"),
+        .name = COMPOUND_STRING("{TM_DE}E NOTE MAT$MATTE NOTE E"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_MAT,
         .price = 500,
-        .description = COMPOUND_STRING(
-            "A mat that plays\n"
-            "an E note when\n"
-            "stepped on."),
+        .description = COMPOUND_STRING("{TM_DE}A mat that plays\nan E note when\nstepped on.$Spielt ein E, wenn\nman darauftritt."),
         .tiles = DecorGfx_E_NOTE_MAT,
         .icon = {NULL, NULL},
     },
@@ -848,15 +705,12 @@ const struct Decoration gDecorations[] =
     [DECOR_F_NOTE_MAT] =
     {
         .id = DECOR_F_NOTE_MAT,
-        .name = _("F NOTE MAT"),
+        .name = COMPOUND_STRING("{TM_DE}F NOTE MAT$MATTE NOTE F"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_MAT,
         .price = 500,
-        .description = COMPOUND_STRING(
-            "A mat that plays\n"
-            "an F note when\n"
-            "stepped on."),
+        .description = COMPOUND_STRING("{TM_DE}A mat that plays\nan F note when\nstepped on.$Spielt ein F, wenn\nman darauftritt."),
         .tiles = DecorGfx_F_NOTE_MAT,
         .icon = {NULL, NULL},
     },
@@ -864,15 +718,12 @@ const struct Decoration gDecorations[] =
     [DECOR_G_NOTE_MAT] =
     {
         .id = DECOR_G_NOTE_MAT,
-        .name = _("G NOTE MAT"),
+        .name = COMPOUND_STRING("{TM_DE}G NOTE MAT$MATTE NOTE G"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_MAT,
         .price = 500,
-        .description = COMPOUND_STRING(
-            "A mat that plays\n"
-            "a G note when\n"
-            "stepped on."),
+        .description = COMPOUND_STRING("{TM_DE}A mat that plays\na G note when\nstepped on.$Spielt ein G, wenn\nman darauftritt."),
         .tiles = DecorGfx_G_NOTE_MAT,
         .icon = {NULL, NULL},
     },
@@ -880,15 +731,12 @@ const struct Decoration gDecorations[] =
     [DECOR_A_NOTE_MAT] =
     {
         .id = DECOR_A_NOTE_MAT,
-        .name = _("A NOTE MAT"),
+        .name = COMPOUND_STRING("{TM_DE}A NOTE MAT$MATTE NOTE A"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_MAT,
         .price = 500,
-        .description = COMPOUND_STRING(
-            "A mat that plays\n"
-            "an A note when\n"
-            "stepped on."),
+        .description = COMPOUND_STRING("{TM_DE}A mat that plays\nan A note when\nstepped on.$Spielt ein A, wenn\nman darauftritt."),
         .tiles = DecorGfx_A_NOTE_MAT,
         .icon = {NULL, NULL},
     },
@@ -896,15 +744,12 @@ const struct Decoration gDecorations[] =
     [DECOR_B_NOTE_MAT] =
     {
         .id = DECOR_B_NOTE_MAT,
-        .name = _("B NOTE MAT"),
+        .name = COMPOUND_STRING("{TM_DE}B NOTE MAT$MATTE NOTE H"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_MAT,
         .price = 500,
-        .description = COMPOUND_STRING(
-            "A mat that plays\n"
-            "a B note when\n"
-            "stepped on."),
+        .description = COMPOUND_STRING("{TM_DE}A mat that plays\na B note when\nstepped on.$Spielt ein H, wenn\nman darauftritt."),
         .tiles = DecorGfx_B_NOTE_MAT,
         .icon = {NULL, NULL},
     },
@@ -912,15 +757,12 @@ const struct Decoration gDecorations[] =
     [DECOR_C_HIGH_NOTE_MAT] =
     {
         .id = DECOR_C_HIGH_NOTE_MAT,
-        .name = _("C High NOTE MAT"),
+        .name = COMPOUND_STRING("{TM_DE}C High NOTE MAT$MATTE HOHES C"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_MAT,
         .price = 500,
-        .description = COMPOUND_STRING(
-            "A mat that plays\n"
-            "a high C note when\n"
-            "stepped on."),
+        .description = COMPOUND_STRING("{TM_DE}A mat that plays\na high C note when\nstepped on.$Spielt ein hohes C,\nwenn man\ndarauftritt."),
         .tiles = DecorGfx_C_HIGH_NOTE_MAT,
         .icon = {NULL, NULL},
     },
@@ -928,15 +770,12 @@ const struct Decoration gDecorations[] =
     [DECOR_SURF_MAT] =
     {
         .id = DECOR_SURF_MAT,
-        .name = _("SURF MAT"),
+        .name = COMPOUND_STRING("{TM_DE}SURF MAT$SURFERMATTE"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_3x3,
         .category = DECORCAT_MAT,
         .price = 4000,
-        .description = COMPOUND_STRING(
-            "A mat designed with\n"
-            "a SURF image.\n"
-            "Put items on top."),
+        .description = COMPOUND_STRING("{TM_DE}A mat designed with\na SURF image.\nPut items on top.$Matte mit einem\nSURFER-Bild. Leg\netwas darauf."),
         .tiles = DecorGfx_SURF_MAT,
         .icon = {gDecorIcon_SurfMat, gDecorIconPalette_SurfMat},
     },
@@ -944,15 +783,12 @@ const struct Decoration gDecorations[] =
     [DECOR_THUNDER_MAT] =
     {
         .id = DECOR_THUNDER_MAT,
-        .name = _("THUNDER MAT"),
+        .name = COMPOUND_STRING("{TM_DE}THUNDER MAT$DONNERMATTE"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_3x3,
         .category = DECORCAT_MAT,
         .price = 4000,
-        .description = COMPOUND_STRING(
-            "A mat designed with\n"
-            "a THUNDER image.\n"
-            "Put items on top."),
+        .description = COMPOUND_STRING("{TM_DE}A mat designed with\na THUNDER image.\nPut items on top.$Matte mit einem\nDONNER-Bild. Leg\netwas darauf."),
         .tiles = DecorGfx_THUNDER_MAT,
         .icon = {gDecorIcon_ThunderMat, gDecorIconPalette_ThunderMat},
     },
@@ -960,15 +796,12 @@ const struct Decoration gDecorations[] =
     [DECOR_FIRE_BLAST_MAT] =
     {
         .id = DECOR_FIRE_BLAST_MAT,
-        .name = _("FIRE BLAST MAT"),
+        .name = COMPOUND_STRING("{TM_DE}FIRE BLAST MAT$FEUERSTURMMATTE"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_3x3,
         .category = DECORCAT_MAT,
         .price = 4000,
-        .description = COMPOUND_STRING(
-            "A mat designed with\n"
-            "a FIRE BLAST image.\n"
-            "Put items on top."),
+        .description = COMPOUND_STRING("{TM_DE}A mat designed with\na FIRE BLAST image.\nPut items on top.$Matte mit einem\nFEUERSTURM-Bild.\nLeg etwas darauf."),
         .tiles = DecorGfx_FIRE_BLAST_MAT,
         .icon = {gDecorIcon_FireBlastMat, gDecorIconPalette_FireBlastMat},
     },
@@ -976,15 +809,12 @@ const struct Decoration gDecorations[] =
     [DECOR_POWDER_SNOW_MAT] =
     {
         .id = DECOR_POWDER_SNOW_MAT,
-        .name = _("POWDER SNOW MAT"),
+        .name = COMPOUND_STRING("{TM_DE}POWDER SNOW MAT$SCHNEEMATTE"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_3x3,
         .category = DECORCAT_MAT,
         .price = 4000,
-        .description = COMPOUND_STRING(
-            "A mat with a POWDER\n"
-            "SNOW image design.\n"
-            "Put items on top."),
+        .description = COMPOUND_STRING("{TM_DE}A mat with a POWDER\nSNOW image design.\nPut items on top.$Matte mit einem\nPULVERSCHNEE-Bild.\nLeg etwas darauf."),
         .tiles = DecorGfx_POWDER_SNOW_MAT,
         .icon = {gDecorIcon_PowderSnowMat, gDecorIconPalette_PowderSnowMat},
     },
@@ -992,15 +822,12 @@ const struct Decoration gDecorations[] =
     [DECOR_ATTRACT_MAT] =
     {
         .id = DECOR_ATTRACT_MAT,
-        .name = _("ATTRACT MAT"),
+        .name = COMPOUND_STRING("{TM_DE}ATTRACT MAT$HERZMATTE"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_3x3,
         .category = DECORCAT_MAT,
         .price = 4000,
-        .description = COMPOUND_STRING(
-            "A mat designed with\n"
-            "an ATTRACT image.\n"
-            "Put items on top."),
+        .description = COMPOUND_STRING("{TM_DE}A mat designed with\nan ATTRACT image.\nPut items on top.$Matte mit einem\nANZIEHUNG-Bild. Leg\netwas darauf."),
         .tiles = DecorGfx_ATTRACT_MAT,
         .icon = {gDecorIcon_AttractMat, gDecorIconPalette_AttractMat},
     },
@@ -1008,15 +835,12 @@ const struct Decoration gDecorations[] =
     [DECOR_FISSURE_MAT] =
     {
         .id = DECOR_FISSURE_MAT,
-        .name = _("FISSURE MAT"),
+        .name = COMPOUND_STRING("{TM_DE}FISSURE MAT$ERDSPALTMATTE"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_3x3,
         .category = DECORCAT_MAT,
         .price = 4000,
-        .description = COMPOUND_STRING(
-            "A mat designed with\n"
-            "a FISSURE image.\n"
-            "Put items on top."),
+        .description = COMPOUND_STRING("{TM_DE}A mat designed with\na FISSURE image.\nPut items on top.$Matte mit einem\nGEOFISSUR-Bild. Leg\netwas darauf."),
         .tiles = DecorGfx_FISSURE_MAT,
         .icon = {gDecorIcon_FissureMat, gDecorIconPalette_FissureMat},
     },
@@ -1024,15 +848,12 @@ const struct Decoration gDecorations[] =
     [DECOR_SPIKES_MAT] =
     {
         .id = DECOR_SPIKES_MAT,
-        .name = _("SPIKES MAT"),
+        .name = COMPOUND_STRING("{TM_DE}SPIKES MAT$STACHLERMATTE"),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_3x3,
         .category = DECORCAT_MAT,
         .price = 4000,
-        .description = COMPOUND_STRING(
-            "A mat designed with\n"
-            "a SPIKES image.\n"
-            "Put items on top."),
+        .description = COMPOUND_STRING("{TM_DE}A mat designed with\na SPIKES image.\nPut items on top.$Matte mit einem\nSTACHLER-Bild. Leg\netwas darauf."),
         .tiles = DecorGfx_SPIKES_MAT,
         .icon = {gDecorIcon_SpikesMat, gDecorIconPalette_SpikesMat},
     },
@@ -1040,15 +861,12 @@ const struct Decoration gDecorations[] =
     [DECOR_BALL_POSTER] =
     {
         .id = DECOR_BALL_POSTER,
-        .name = _("BALL POSTER"),
+        .name = COMPOUND_STRING("{TM_DE}BALL POSTER$BALLPOSTER"),
         .permission = DECORPERM_NA_WALL,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_POSTER,
         .price = 1000,
-        .description = COMPOUND_STRING(
-            "A small poster\n"
-            "printed with POKé\n"
-            "BALLS."),
+        .description = COMPOUND_STRING("{TM_DE}A small poster\nprinted with POKé\nBALLS.$Ein kleines Poster\nmit POKéBÄLLEN."),
         .tiles = DecorGfx_BALL_POSTER,
         .icon = {NULL, NULL},
     },
@@ -1056,14 +874,12 @@ const struct Decoration gDecorations[] =
     [DECOR_GREEN_POSTER] =
     {
         .id = DECOR_GREEN_POSTER,
-        .name = _("GREEN POSTER"),
+        .name = COMPOUND_STRING("{TM_DE}GREEN POSTER$GRÜNES POSTER"),
         .permission = DECORPERM_NA_WALL,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_POSTER,
         .price = 1000,
-        .description = COMPOUND_STRING(
-            "A small poster with\n"
-            "a TREECKO print."),
+        .description = COMPOUND_STRING("{TM_DE}A small poster with\na TREECKO print.$Ein kleines Poster\nmit GECKARBOR."),
         .tiles = DecorGfx_GREEN_POSTER,
         .icon = {NULL, NULL},
     },
@@ -1071,14 +887,12 @@ const struct Decoration gDecorations[] =
     [DECOR_RED_POSTER] =
     {
         .id = DECOR_RED_POSTER,
-        .name = _("RED POSTER"),
+        .name = COMPOUND_STRING("{TM_DE}RED POSTER$ROTES POSTER"),
         .permission = DECORPERM_NA_WALL,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_POSTER,
         .price = 1000,
-        .description = COMPOUND_STRING(
-            "A small poster with\n"
-            "a TORCHIC print."),
+        .description = COMPOUND_STRING("{TM_DE}A small poster with\na TORCHIC print.$Ein kleines Poster\nmit FLEMMLI."),
         .tiles = DecorGfx_RED_POSTER,
         .icon = {NULL, NULL},
     },
@@ -1086,14 +900,12 @@ const struct Decoration gDecorations[] =
     [DECOR_BLUE_POSTER] =
     {
         .id = DECOR_BLUE_POSTER,
-        .name = _("BLUE POSTER"),
+        .name = COMPOUND_STRING("{TM_DE}BLUE POSTER$BLAUES POSTER"),
         .permission = DECORPERM_NA_WALL,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_POSTER,
         .price = 1000,
-        .description = COMPOUND_STRING(
-            "A small poster with\n"
-            "a MUDKIP print."),
+        .description = COMPOUND_STRING("{TM_DE}A small poster with\na MUDKIP print.$Ein kleines Poster\nmit HYDROPI."),
         .tiles = DecorGfx_BLUE_POSTER,
         .icon = {NULL, NULL},
     },
@@ -1101,14 +913,12 @@ const struct Decoration gDecorations[] =
     [DECOR_CUTE_POSTER] =
     {
         .id = DECOR_CUTE_POSTER,
-        .name = _("CUTE POSTER"),
+        .name = COMPOUND_STRING("{TM_DE}CUTE POSTER$SÜSSES POSTER"),
         .permission = DECORPERM_NA_WALL,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_POSTER,
         .price = 1000,
-        .description = COMPOUND_STRING(
-            "A small poster with\n"
-            "an AZURILL print."),
+        .description = COMPOUND_STRING("{TM_DE}A small poster with\nan AZURILL print.$Ein kleines Poster\nmit AZURILL."),
         .tiles = DecorGfx_CUTE_POSTER,
         .icon = {NULL, NULL},
     },
@@ -1116,15 +926,12 @@ const struct Decoration gDecorations[] =
     [DECOR_PIKA_POSTER] =
     {
         .id = DECOR_PIKA_POSTER,
-        .name = _("PIKA POSTER"),
+        .name = COMPOUND_STRING("{TM_DE}PIKA POSTER$PIKA-POSTER"),
         .permission = DECORPERM_NA_WALL,
         .shape = DECORSHAPE_2x1,
         .category = DECORCAT_POSTER,
         .price = 1500,
-        .description = COMPOUND_STRING(
-            "A large poster with\n"
-            "a PIKACHU and\n"
-            "PICHU print."),
+        .description = COMPOUND_STRING("{TM_DE}A large poster with\na PIKACHU and\nPICHU print.$Ein großes Poster\nmit PIKACHU und\nPICHU."),
         .tiles = DecorGfx_PIKA_POSTER,
         .icon = {NULL, NULL},
     },
@@ -1132,14 +939,12 @@ const struct Decoration gDecorations[] =
     [DECOR_LONG_POSTER] =
     {
         .id = DECOR_LONG_POSTER,
-        .name = _("LONG POSTER"),
+        .name = COMPOUND_STRING("{TM_DE}LONG POSTER$LANGES POSTER"),
         .permission = DECORPERM_NA_WALL,
         .shape = DECORSHAPE_2x1,
         .category = DECORCAT_POSTER,
         .price = 1500,
-        .description = COMPOUND_STRING(
-            "A large poster with\n"
-            "a SEVIPER print."),
+        .description = COMPOUND_STRING("{TM_DE}A large poster with\na SEVIPER print.$Ein großes Poster\nmit VIPITIS."),
         .tiles = DecorGfx_LONG_POSTER,
         .icon = {NULL, NULL},
     },
@@ -1147,14 +952,12 @@ const struct Decoration gDecorations[] =
     [DECOR_SEA_POSTER] =
     {
         .id = DECOR_SEA_POSTER,
-        .name = _("SEA POSTER"),
+        .name = COMPOUND_STRING("{TM_DE}SEA POSTER$MEERESPOSTER"),
         .permission = DECORPERM_NA_WALL,
         .shape = DECORSHAPE_2x1,
         .category = DECORCAT_POSTER,
         .price = 1500,
-        .description = COMPOUND_STRING(
-            "A large poster with\n"
-            "a RELICANTH print."),
+        .description = COMPOUND_STRING("{TM_DE}A large poster with\na RELICANTH print.$Ein großes Poster\nmit RELICANTH."),
         .tiles = DecorGfx_SEA_POSTER,
         .icon = {NULL, NULL},
     },
@@ -1162,14 +965,12 @@ const struct Decoration gDecorations[] =
     [DECOR_SKY_POSTER] =
     {
         .id = DECOR_SKY_POSTER,
-        .name = _("SKY POSTER"),
+        .name = COMPOUND_STRING("{TM_DE}SKY POSTER$HIMMELSPOSTER"),
         .permission = DECORPERM_NA_WALL,
         .shape = DECORSHAPE_2x1,
         .category = DECORCAT_POSTER,
         .price = 1500,
-        .description = COMPOUND_STRING(
-            "A large poster with\n"
-            "a WINGULL print."),
+        .description = COMPOUND_STRING("{TM_DE}A large poster with\na WINGULL print.$Ein großes Poster\nmit WINGULL."),
         .tiles = DecorGfx_SKY_POSTER,
         .icon = {NULL, NULL},
     },
@@ -1177,14 +978,12 @@ const struct Decoration gDecorations[] =
     [DECOR_KISS_POSTER] =
     {
         .id = DECOR_KISS_POSTER,
-        .name = _("KISS POSTER"),
+        .name = COMPOUND_STRING("{TM_DE}KISS POSTER$KUSSPOSTER"),
         .permission = DECORPERM_NA_WALL,
         .shape = DECORSHAPE_2x1,
         .category = DECORCAT_POSTER,
         .price = 1500,
-        .description = COMPOUND_STRING(
-            "A large poster with\n"
-            "a SMOOCHUM print."),
+        .description = COMPOUND_STRING("{TM_DE}A large poster with\na SMOOCHUM print.$Ein großes Poster\nmit KUSSILLA."),
         .tiles = DecorGfx_KISS_POSTER,
         .icon = {NULL, NULL},
     },
@@ -1192,15 +991,12 @@ const struct Decoration gDecorations[] =
     [DECOR_PICHU_DOLL] =
     {
         .id = DECOR_PICHU_DOLL,
-        .name = _("PICHU DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}PICHU DOLL$PICHU-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A PICHU doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A PICHU doll.\nPlace it on a mat\nor a desk.$Eine PICHU-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_PICHU_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1208,15 +1004,12 @@ const struct Decoration gDecorations[] =
     [DECOR_PIKACHU_DOLL] =
     {
         .id = DECOR_PIKACHU_DOLL,
-        .name = _("PIKACHU DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}PIKACHU DOLL$PIKACHU-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A PIKACHU doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A PIKACHU doll.\nPlace it on a mat\nor a desk.$Eine PIKACHU-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_PIKACHU_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1224,15 +1017,12 @@ const struct Decoration gDecorations[] =
     [DECOR_MARILL_DOLL] =
     {
         .id = DECOR_MARILL_DOLL,
-        .name = _("MARILL DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}MARILL DOLL$MARILL-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A MARILL doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A MARILL doll.\nPlace it on a mat\nor a desk.$Eine MARILL-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_MARILL_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1240,15 +1030,12 @@ const struct Decoration gDecorations[] =
     [DECOR_TOGEPI_DOLL] =
     {
         .id = DECOR_TOGEPI_DOLL,
-        .name = _("TOGEPI DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}TOGEPI DOLL$TOGEPI-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A TOGEPI doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A TOGEPI doll.\nPlace it on a mat\nor a desk.$Eine TOGEPI-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_TOGEPI_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1256,15 +1043,12 @@ const struct Decoration gDecorations[] =
     [DECOR_CYNDAQUIL_DOLL] =
     {
         .id = DECOR_CYNDAQUIL_DOLL,
-        .name = _("CYNDAQUIL DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}CYNDAQUIL DOLL$FEURIGEL-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A CYNDAQUIL doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A CYNDAQUIL doll.\nPlace it on a mat\nor a desk.$Eine FEURIGEL-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_CYNDAQUIL_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1272,15 +1056,12 @@ const struct Decoration gDecorations[] =
     [DECOR_CHIKORITA_DOLL] =
     {
         .id = DECOR_CHIKORITA_DOLL,
-        .name = _("CHIKORITA DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}CHIKORITA DOLL$ENDIVIE-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A CHIKORITA doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A CHIKORITA doll.\nPlace it on a mat\nor a desk.$Eine ENDIVIE-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_CHIKORITA_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1288,15 +1069,12 @@ const struct Decoration gDecorations[] =
     [DECOR_TOTODILE_DOLL] =
     {
         .id = DECOR_TOTODILE_DOLL,
-        .name = _("TOTODILE DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}TOTODILE DOLL$KARNIMANI-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A TOTODILE doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A TOTODILE doll.\nPlace it on a mat\nor a desk.$Eine KARNIMANI-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_TOTODILE_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1304,15 +1082,12 @@ const struct Decoration gDecorations[] =
     [DECOR_JIGGLYPUFF_DOLL] =
     {
         .id = DECOR_JIGGLYPUFF_DOLL,
-        .name = _("JIGGLYPUFF DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}JIGGLYPUFF DOLL$PUMMELUFF-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A JIGGLYPUFF doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A JIGGLYPUFF doll.\nPlace it on a mat\nor a desk.$Eine PUMMELUFF-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_JIGGLYPUFF_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1320,15 +1095,12 @@ const struct Decoration gDecorations[] =
     [DECOR_MEOWTH_DOLL] =
     {
         .id = DECOR_MEOWTH_DOLL,
-        .name = _("MEOWTH DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}MEOWTH DOLL$MAUZI-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A MEOWTH doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A MEOWTH doll.\nPlace it on a mat\nor a desk.$Eine MAUZI-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_MEOWTH_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1336,15 +1108,12 @@ const struct Decoration gDecorations[] =
     [DECOR_CLEFAIRY_DOLL] =
     {
         .id = DECOR_CLEFAIRY_DOLL,
-        .name = _("CLEFAIRY DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}CLEFAIRY DOLL$PIEPI-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A CLEFAIRY doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A CLEFAIRY doll.\nPlace it on a mat\nor a desk.$Eine PIEPI-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_CLEFAIRY_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1352,15 +1121,12 @@ const struct Decoration gDecorations[] =
     [DECOR_DITTO_DOLL] =
     {
         .id = DECOR_DITTO_DOLL,
-        .name = _("DITTO DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}DITTO DOLL$DITTO-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A DITTO doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A DITTO doll.\nPlace it on a mat\nor a desk.$Eine DITTO-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_DITTO_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1368,15 +1134,12 @@ const struct Decoration gDecorations[] =
     [DECOR_SMOOCHUM_DOLL] =
     {
         .id = DECOR_SMOOCHUM_DOLL,
-        .name = _("SMOOCHUM DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}SMOOCHUM DOLL$KUSSILLA-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A SMOOCHUM doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A SMOOCHUM doll.\nPlace it on a mat\nor a desk.$Eine KUSSILLA-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_SMOOCHUM_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1384,15 +1147,12 @@ const struct Decoration gDecorations[] =
     [DECOR_TREECKO_DOLL] =
     {
         .id = DECOR_TREECKO_DOLL,
-        .name = _("TREECKO DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}TREECKO DOLL$GECKARBOR-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A TREECKO doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A TREECKO doll.\nPlace it on a mat\nor a desk.$Eine GECKARBOR-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_TREECKO_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1400,15 +1160,12 @@ const struct Decoration gDecorations[] =
     [DECOR_TORCHIC_DOLL] =
     {
         .id = DECOR_TORCHIC_DOLL,
-        .name = _("TORCHIC DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}TORCHIC DOLL$FLEMMLI-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A TORCHIC doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A TORCHIC doll.\nPlace it on a mat\nor a desk.$Eine FLEMMLI-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_TORCHIC_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1416,15 +1173,12 @@ const struct Decoration gDecorations[] =
     [DECOR_MUDKIP_DOLL] =
     {
         .id = DECOR_MUDKIP_DOLL,
-        .name = _("MUDKIP DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}MUDKIP DOLL$HYDROPI-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A MUDKIP doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A MUDKIP doll.\nPlace it on a mat\nor a desk.$Eine HYDROPI-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_MUDKIP_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1432,15 +1186,12 @@ const struct Decoration gDecorations[] =
     [DECOR_DUSKULL_DOLL] =
     {
         .id = DECOR_DUSKULL_DOLL,
-        .name = _("DUSKULL DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}DUSKULL DOLL$ZWIRRLICHT-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A DUSKULL doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A DUSKULL doll.\nPlace it on a mat\nor a desk.$Eine ZWIRRLICHT-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_DUSKULL_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1448,15 +1199,12 @@ const struct Decoration gDecorations[] =
     [DECOR_WYNAUT_DOLL] =
     {
         .id = DECOR_WYNAUT_DOLL,
-        .name = _("WYNAUT DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}WYNAUT DOLL$ISSO-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A WYNAUT doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A WYNAUT doll.\nPlace it on a mat\nor a desk.$Eine ISSO-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_WYNAUT_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1464,15 +1212,12 @@ const struct Decoration gDecorations[] =
     [DECOR_BALTOY_DOLL] =
     {
         .id = DECOR_BALTOY_DOLL,
-        .name = _("BALTOY DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}BALTOY DOLL$PUPPANCE-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A BALTOY doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A BALTOY doll.\nPlace it on a mat\nor a desk.$Eine PUPPANCE-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_BALTOY_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1480,15 +1225,12 @@ const struct Decoration gDecorations[] =
     [DECOR_KECLEON_DOLL] =
     {
         .id = DECOR_KECLEON_DOLL,
-        .name = _("KECLEON DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}KECLEON DOLL$KECLEON-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A KECLEON doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A KECLEON doll.\nPlace it on a mat\nor a desk.$Eine KECLEON-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_KECLEON_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1496,15 +1238,12 @@ const struct Decoration gDecorations[] =
     [DECOR_AZURILL_DOLL] =
     {
         .id = DECOR_AZURILL_DOLL,
-        .name = _("AZURILL DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}AZURILL DOLL$AZURILL-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "An AZURILL doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}An AZURILL doll.\nPlace it on a mat\nor a desk.$Eine AZURILL-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_AZURILL_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1512,15 +1251,12 @@ const struct Decoration gDecorations[] =
     [DECOR_SKITTY_DOLL] =
     {
         .id = DECOR_SKITTY_DOLL,
-        .name = _("SKITTY DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}SKITTY DOLL$ENECO-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A SKITTY doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A SKITTY doll.\nPlace it on a mat\nor a desk.$Eine ENECO-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_SKITTY_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1528,15 +1264,12 @@ const struct Decoration gDecorations[] =
     [DECOR_SWABLU_DOLL] =
     {
         .id = DECOR_SWABLU_DOLL,
-        .name = _("SWABLU DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}SWABLU DOLL$WABLU-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A SWABLU doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A SWABLU doll.\nPlace it on a mat\nor a desk.$Eine WABLU-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_SWABLU_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1544,15 +1277,12 @@ const struct Decoration gDecorations[] =
     [DECOR_GULPIN_DOLL] =
     {
         .id = DECOR_GULPIN_DOLL,
-        .name = _("GULPIN DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}GULPIN DOLL$SCHLUPPUCK-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A GULPIN doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A GULPIN doll.\nPlace it on a mat\nor a desk.$Eine SCHLUPPUCK-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_GULPIN_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1560,15 +1290,12 @@ const struct Decoration gDecorations[] =
     [DECOR_LOTAD_DOLL] =
     {
         .id = DECOR_LOTAD_DOLL,
-        .name = _("LOTAD DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}LOTAD DOLL$LOTURZEL-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A LOTAD doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A LOTAD doll.\nPlace it on a mat\nor a desk.$Eine LOTURZEL-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_LOTAD_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1576,15 +1303,12 @@ const struct Decoration gDecorations[] =
     [DECOR_SEEDOT_DOLL] =
     {
         .id = DECOR_SEEDOT_DOLL,
-        .name = _("SEEDOT DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}SEEDOT DOLL$SAMURZEL-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_DOLL,
         .price = 3000,
-        .description = COMPOUND_STRING(
-            "A SEEDOT doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A SEEDOT doll.\nPlace it on a mat\nor a desk.$Eine SAMURZEL-Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_SEEDOT_DOLL,
         .icon = {NULL, NULL},
     },
@@ -1592,15 +1316,12 @@ const struct Decoration gDecorations[] =
     [DECOR_PIKA_CUSHION] =
     {
         .id = DECOR_PIKA_CUSHION,
-        .name = _("PIKA CUSHION"),
+        .name = COMPOUND_STRING("{TM_DE}PIKA CUSHION$PIKA-KISSEN"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_CUSHION,
         .price = 2000,
-        .description = COMPOUND_STRING(
-            "A PIKACHU cushion.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A PIKACHU cushion.\nPlace it on a mat\nor a desk.$Ein PIKACHU-Kissen.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_PIKA_CUSHION,
         .icon = {NULL, NULL},
     },
@@ -1608,15 +1329,12 @@ const struct Decoration gDecorations[] =
     [DECOR_ROUND_CUSHION] =
     {
         .id = DECOR_ROUND_CUSHION,
-        .name = _("ROUND CUSHION"),
+        .name = COMPOUND_STRING("{TM_DE}ROUND CUSHION$RUNDES KISSEN"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_CUSHION,
         .price = 2000,
-        .description = COMPOUND_STRING(
-            "A MARILL cushion.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A MARILL cushion.\nPlace it on a mat\nor a desk.$Ein MARILL-Kissen.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_ROUND_CUSHION,
         .icon = {NULL, NULL},
     },
@@ -1624,15 +1342,12 @@ const struct Decoration gDecorations[] =
     [DECOR_KISS_CUSHION] =
     {
         .id = DECOR_KISS_CUSHION,
-        .name = _("KISS CUSHION"),
+        .name = COMPOUND_STRING("{TM_DE}KISS CUSHION$KUSSKISSEN"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_CUSHION,
         .price = 2000,
-        .description = COMPOUND_STRING(
-            "A SMOOCHUM\n"
-            "cushion. Place it on\n"
-            "a mat or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A SMOOCHUM\ncushion. Place it on\na mat or a desk.$Ein KUSSILLA-Kissen.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_KISS_CUSHION,
         .icon = {NULL, NULL},
     },
@@ -1640,15 +1355,12 @@ const struct Decoration gDecorations[] =
     [DECOR_ZIGZAG_CUSHION] =
     {
         .id = DECOR_ZIGZAG_CUSHION,
-        .name = _("ZIGZAG CUSHION"),
+        .name = COMPOUND_STRING("{TM_DE}ZIGZAG CUSHION$ZICKZACKKISSEN"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_CUSHION,
         .price = 2000,
-        .description = COMPOUND_STRING(
-            "A ZIGZAGOON\n"
-            "cushion. Place it on\n"
-            "a mat or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A ZIGZAGOON\ncushion. Place it on\na mat or a desk.$Ein ZIGZACHS-Kissen.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_ZIGZAG_CUSHION,
         .icon = {NULL, NULL},
     },
@@ -1656,15 +1368,12 @@ const struct Decoration gDecorations[] =
     [DECOR_SPIN_CUSHION] =
     {
         .id = DECOR_SPIN_CUSHION,
-        .name = _("SPIN CUSHION"),
+        .name = COMPOUND_STRING("{TM_DE}SPIN CUSHION$DREHKISSEN"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_CUSHION,
         .price = 2000,
-        .description = COMPOUND_STRING(
-            "A SPINDA cushion.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A SPINDA cushion.\nPlace it on a mat\nor a desk.$Ein PANDIR-Kissen.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_SPIN_CUSHION,
         .icon = {NULL, NULL},
     },
@@ -1672,15 +1381,12 @@ const struct Decoration gDecorations[] =
     [DECOR_DIAMOND_CUSHION] =
     {
         .id = DECOR_DIAMOND_CUSHION,
-        .name = _("DIAMOND CUSHION"),
+        .name = COMPOUND_STRING("{TM_DE}DIAMOND CUSHION$DIAMANTKISSEN"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_CUSHION,
         .price = 2000,
-        .description = COMPOUND_STRING(
-            "A SABLEYE cushion.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A SABLEYE cushion.\nPlace it on a mat\nor a desk.$Ein ZOBIRIS-Kissen.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_DIAMOND_CUSHION,
         .icon = {NULL, NULL},
     },
@@ -1688,15 +1394,12 @@ const struct Decoration gDecorations[] =
     [DECOR_BALL_CUSHION] =
     {
         .id = DECOR_BALL_CUSHION,
-        .name = _("BALL CUSHION"),
+        .name = COMPOUND_STRING("{TM_DE}BALL CUSHION$BALLKISSEN"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_CUSHION,
         .price = 2000,
-        .description = COMPOUND_STRING(
-            "A BALL cushion.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A BALL cushion.\nPlace it on a mat\nor a desk.$Ein BALL-Kissen.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_BALL_CUSHION,
         .icon = {NULL, NULL},
     },
@@ -1704,15 +1407,12 @@ const struct Decoration gDecorations[] =
     [DECOR_GRASS_CUSHION] =
     {
         .id = DECOR_GRASS_CUSHION,
-        .name = _("GRASS CUSHION"),
+        .name = COMPOUND_STRING("{TM_DE}GRASS CUSHION$PFLANZENKISSEN"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_CUSHION,
         .price = 2000,
-        .description = COMPOUND_STRING(
-            "A grass-mark\n"
-            "cushion. Place it on\n"
-            "a mat or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A grass-mark\ncushion. Place it on\na mat or a desk.$Ein Kissen mit\nPflanzenmuster. Für\nMatten oder Tische."),
         .tiles = DecorGfx_GRASS_CUSHION,
         .icon = {NULL, NULL},
     },
@@ -1720,15 +1420,12 @@ const struct Decoration gDecorations[] =
     [DECOR_FIRE_CUSHION] =
     {
         .id = DECOR_FIRE_CUSHION,
-        .name = _("FIRE CUSHION"),
+        .name = COMPOUND_STRING("{TM_DE}FIRE CUSHION$FEUERKISSEN"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_CUSHION,
         .price = 2000,
-        .description = COMPOUND_STRING(
-            "A fire-mark\n"
-            "cushion. Place it on\n"
-            "a mat or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A fire-mark\ncushion. Place it on\na mat or a desk.$Ein Kissen mit\nFeuermuster. Für\nMatten oder Tische."),
         .tiles = DecorGfx_FIRE_CUSHION,
         .icon = {NULL, NULL},
     },
@@ -1736,15 +1433,12 @@ const struct Decoration gDecorations[] =
     [DECOR_WATER_CUSHION] =
     {
         .id = DECOR_WATER_CUSHION,
-        .name = _("WATER CUSHION"),
+        .name = COMPOUND_STRING("{TM_DE}WATER CUSHION$WASSERKISSEN"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
         .category = DECORCAT_CUSHION,
         .price = 2000,
-        .description = COMPOUND_STRING(
-            "A water-mark\n"
-            "cushion. Place it on\n"
-            "a mat or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A water-mark\ncushion. Place it on\na mat or a desk.$Ein Kissen mit\nWassermuster. Für\nMatten oder Tische."),
         .tiles = DecorGfx_WATER_CUSHION,
         .icon = {NULL, NULL},
     },
@@ -1752,15 +1446,12 @@ const struct Decoration gDecorations[] =
     [DECOR_SNORLAX_DOLL] =
     {
         .id = DECOR_SNORLAX_DOLL,
-        .name = _("SNORLAX DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}SNORLAX DOLL$RELAXO-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_DOLL,
         .price = 10000,
-        .description = COMPOUND_STRING(
-            "A large doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A large doll.\nPlace it on a mat\nor a desk.$Eine große Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_SNORLAX_DOLL,
         .icon = {gDecorIcon_SnorlaxDoll, gDecorIconPalette_SnorlaxDoll},
     },
@@ -1768,15 +1459,12 @@ const struct Decoration gDecorations[] =
     [DECOR_RHYDON_DOLL] =
     {
         .id = DECOR_RHYDON_DOLL,
-        .name = _("RHYDON DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}RHYDON DOLL$RIZEROS-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_DOLL,
         .price = 10000,
-        .description = COMPOUND_STRING(
-            "A large doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A large doll.\nPlace it on a mat\nor a desk.$Eine große Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_RHYDON_DOLL,
         .icon = {gDecorIcon_RhydonDoll, gDecorIconPalette_RhydonDoll},
     },
@@ -1784,15 +1472,12 @@ const struct Decoration gDecorations[] =
     [DECOR_LAPRAS_DOLL] =
     {
         .id = DECOR_LAPRAS_DOLL,
-        .name = _("LAPRAS DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}LAPRAS DOLL$LAPRAS-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_DOLL,
         .price = 10000,
-        .description = COMPOUND_STRING(
-            "A large doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A large doll.\nPlace it on a mat\nor a desk.$Eine große Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_LAPRAS_DOLL,
         .icon = {gDecorIcon_LaprasDoll, gDecorIconPalette_LaprasDoll},
     },
@@ -1800,15 +1485,12 @@ const struct Decoration gDecorations[] =
     [DECOR_VENUSAUR_DOLL] =
     {
         .id = DECOR_VENUSAUR_DOLL,
-        .name = _("VENUSAUR DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}VENUSAUR DOLL$BISAFLOR-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_DOLL,
         .price = 10000,
-        .description = COMPOUND_STRING(
-            "A large doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A large doll.\nPlace it on a mat\nor a desk.$Eine große Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_VENUSAUR_DOLL,
         .icon = {gDecorIcon_VenusaurDoll, gDecorIconPalette_VenusaurDoll},
     },
@@ -1816,15 +1498,12 @@ const struct Decoration gDecorations[] =
     [DECOR_CHARIZARD_DOLL] =
     {
         .id = DECOR_CHARIZARD_DOLL,
-        .name = _("CHARIZARD DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}CHARIZARD DOLL$GLURAK-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_DOLL,
         .price = 10000,
-        .description = COMPOUND_STRING(
-            "A large doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A large doll.\nPlace it on a mat\nor a desk.$Eine große Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_CHARIZARD_DOLL,
         .icon = {gDecorIcon_CharizardDoll, gDecorIconPalette_CharizardDoll},
     },
@@ -1832,15 +1511,12 @@ const struct Decoration gDecorations[] =
     [DECOR_BLASTOISE_DOLL] =
     {
         .id = DECOR_BLASTOISE_DOLL,
-        .name = _("BLASTOISE DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}BLASTOISE DOLL$TURTOK-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_DOLL,
         .price = 10000,
-        .description = COMPOUND_STRING(
-            "A large doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A large doll.\nPlace it on a mat\nor a desk.$Eine große Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_BLASTOISE_DOLL,
         .icon = {gDecorIcon_BlastoiseDoll, gDecorIconPalette_BlastoiseDoll},
     },
@@ -1848,15 +1524,12 @@ const struct Decoration gDecorations[] =
     [DECOR_WAILMER_DOLL] =
     {
         .id = DECOR_WAILMER_DOLL,
-        .name = _("WAILMER DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}WAILMER DOLL$WAILMER-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_DOLL,
         .price = 10000,
-        .description = COMPOUND_STRING(
-            "A large doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A large doll.\nPlace it on a mat\nor a desk.$Eine große Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_WAILMER_DOLL,
         .icon = {gDecorIcon_WailmerDoll, gDecorIconPalette_WailmerDoll},
     },
@@ -1864,15 +1537,12 @@ const struct Decoration gDecorations[] =
     [DECOR_REGIROCK_DOLL] =
     {
         .id = DECOR_REGIROCK_DOLL,
-        .name = _("REGIROCK DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}REGIROCK DOLL$REGIROCK-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_DOLL,
         .price = 10000,
-        .description = COMPOUND_STRING(
-            "A large doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A large doll.\nPlace it on a mat\nor a desk.$Eine große Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_REGIROCK_DOLL,
         .icon = {gDecorIcon_RegirockDoll, gDecorIconPalette_RegirockDoll},
     },
@@ -1880,15 +1550,12 @@ const struct Decoration gDecorations[] =
     [DECOR_REGICE_DOLL] =
     {
         .id = DECOR_REGICE_DOLL,
-        .name = _("REGICE DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}REGICE DOLL$REGICE-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_DOLL,
         .price = 10000,
-        .description = COMPOUND_STRING(
-            "A large doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A large doll.\nPlace it on a mat\nor a desk.$Eine große Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_REGICE_DOLL,
         .icon = {gDecorIcon_RegiceDoll, gDecorIconPalette_RegiceDoll},
     },
@@ -1896,15 +1563,12 @@ const struct Decoration gDecorations[] =
     [DECOR_REGISTEEL_DOLL] =
     {
         .id = DECOR_REGISTEEL_DOLL,
-        .name = _("REGISTEEL DOLL"),
+        .name = COMPOUND_STRING("{TM_DE}REGISTEEL DOLL$REGISTEEL-PUPPE"),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_DOLL,
         .price = 10000,
-        .description = COMPOUND_STRING(
-            "A large doll.\n"
-            "Place it on a mat\n"
-            "or a desk."),
+        .description = COMPOUND_STRING("{TM_DE}A large doll.\nPlace it on a mat\nor a desk.$Eine große Puppe.\nFür Matten oder\nTische."),
         .tiles = DecorGfx_REGISTEEL_DOLL,
         .icon = {gDecorIcon_RegisteelDoll, gDecorIconPalette_RegisteelDoll},
     }

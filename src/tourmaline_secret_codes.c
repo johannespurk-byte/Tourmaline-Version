@@ -307,3 +307,14 @@ void Tourmaline_ClearSecretCodeMessage(void)
 {
     sHasCodeMessage = FALSE;
 }
+
+#ifdef TOURMALINE_AUTOPILOT
+// tourmaline_autopilot.c: redeems a code during the game and returns the message
+const u8 *Autopilot_RedeemCode(const u8 *code)
+{
+    StringCopy(sCodeInput, code);
+    sFromField = TRUE;
+    RedeemCode();
+    return sCodeMessage;
+}
+#endif

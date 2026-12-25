@@ -70,28 +70,28 @@ AbandonedShip_Rooms2_1F_Text_DanNotEnoughMons:
 	.string "You can't expect to beat us like that.$"
 
 AbandonedShip_Rooms2_1F_Text_KiraIntro:
-	tm_de 33
+	tm_de 34
 	.string "KIRA: Oh?\n"
 	.string "We were searching for treasures.\l"
 	.string "But we discovered a TRAINER instead!$"
 
 AbandonedShip_Rooms2_1F_Text_KiraDefeat:
-	tm_de 32
+	tm_de 33
 	.string "KIRA: Ooh, so strong!$"
 
 AbandonedShip_Rooms2_1F_Text_KiraPostBattle:
-	tm_de 35
+	tm_de 36
 	.string "KIRA: Where could the treasures be?\p"
 	.string "I've already decided what I'm buying\n"
 	.string "when we find the treasures!$"
 
 AbandonedShip_Rooms2_1F_Text_KiraNotEnoughMons:
-	tm_de 34
+	tm_de 35
 	.string "KIRA: Oh, you don't have two POKéMON?\n"
 	.string "We'll have to battle some other time!$"
 
 AbandonedShip_Rooms2_1F_Text_KiraRegister:
-	tm_de 37
+	tm_de 38
 	.string "KIRA: Oh, you make me so angry!\n"
 	.string "I'm going to register you for that!$"
 
@@ -114,11 +114,12 @@ AbandonedShip_Rooms2_1F_Text_DanPostRematch:
 	.string "she gets all angry with me…$"
 
 AbandonedShip_Rooms2_1F_Text_DanRematchNotEnoughMons:
+	tm_de 26
 	.string "DAN: You don't even have two POKéMON.\n"
 	.string "You can't expect to beat us like that.$"
 
 AbandonedShip_Rooms2_1F_Text_KiraRematchIntro:
-	tm_de 39
+	tm_de 40
 	.string "KIRA: Oh? We meet again!\p"
 	.string "Just like us, you still haven't given up\n"
 	.string "searching for treasures, have you?\p"
@@ -126,45 +127,46 @@ AbandonedShip_Rooms2_1F_Text_KiraRematchIntro:
 	.string "to give up searching?$"
 
 AbandonedShip_Rooms2_1F_Text_KiraRematchDefeat:
-	tm_de 38
+	tm_de 39
 	.string "KIRA: Oh, we lost again…$"
 
 AbandonedShip_Rooms2_1F_Text_KiraPostRematch:
-	tm_de 36
+	tm_de 37
 	.string "KIRA: We're not leaving until we raise\n"
 	.string "our POKéMON some more and we find\l"
 	.string "the treasures here!$"
 
 AbandonedShip_Rooms2_1F_Text_KiraRematchNotEnoughMons:
+	tm_de 41
 	.string "KIRA: Oh, you don't have two POKéMON?\n"
 	.string "We'll have to battle some other time!$"
 
 AbandonedShip_Rooms2_1F_Text_JaniIntro:
-	tm_de 30
+	tm_de 31
 	.string "I'm not good at swimming,\n"
 	.string "but I am good at battles!$"
 
 AbandonedShip_Rooms2_1F_Text_JaniDefeat:
-	tm_de 29
+	tm_de 30
 	.string "Oops.\n"
 	.string "That didn't go very well.$"
 
 AbandonedShip_Rooms2_1F_Text_JaniPostBattle:
-	tm_de 31
+	tm_de 32
 	.string "Walking around barefoot in this ship\n"
 	.string "is kind of gross.$"
 
 AbandonedShip_Rooms2_1F_Text_GarrisonIntro:
-	tm_de 27
+	tm_de 28
 	.string "Strength and compassion…\n"
 	.string "Those are a TRAINER's treasures!$"
 
 AbandonedShip_Rooms2_1F_Text_GarrisonDefeat:
-	tm_de 26
+	tm_de 27
 	.string "Ah, there is something about you\n"
 	.string "that sparkles.$"
 
 AbandonedShip_Rooms2_1F_Text_GarrisonPostBattle:
-	tm_de 28
+	tm_de 29
 	.string "In a cabin somewhere on board,\n"
 	.string "I saw something sparkle.$"

@@ -54,7 +54,7 @@
 extern const u8 Common_EventScript_Raid[];
 extern const u8 Common_EventScript_Totem[];
 
-enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_FUZZ, AP_OPTIONS, AP_DONE, AP_PROF, AP_MONKEY, AP_ANIMS, AP_PLACES, AP_SHOW, AP_ITEMS, AP_START };
+enum { AP_BOOT, AP_WAIT_OW, AP_RAID, AP_WARP, AP_DOOR, AP_FUZZ, AP_OPTIONS, AP_DONE, AP_PROF, AP_MONKEY, AP_ANIMS, AP_PLACES, AP_SHOW, AP_ITEMS, AP_START, AP_MENUS };
 
 #if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 10 || TOURMALINE_AUTOPILOT == 11 || TOURMALINE_AUTOPILOT == 12 || TOURMALINE_AUTOPILOT == 13 || TOURMALINE_AUTOPILOT == 16
 // the player's save, written into flash before it is loaded (autopilot.sav in the repo root)
@@ -312,6 +312,349 @@ static void LogBattleState(void)
     v[8] = gBattleMons[1].hp;
     ApLog("state", 9, v);
 }
+
+#if TOURMALINE_AUTOPILOT == 25
+// Pictures of the menus in German (AP_ENGLISH: in English), then the code BEGINNING, flying to
+// CORALIA ISLE, and fishing and surfing there.
+#include "field_weather.h"
+#include "field_player_avatar.h"
+#include "fieldmap.h"
+#include "item_menu.h"
+#include "metatile_behavior.h"
+#include "party_menu.h"
+#include "pokedex.h"
+#include "pokemon_storage_system.h"
+#include "pokenav.h"
+#include "region_map.h"
+#include "shop.h"
+#include "trainer_card.h"
+#include "tourmaline_start_menu.h"
+#include "constants/songs.h"
+void BedroomPC(void);
+const u8 *Autopilot_RedeemCode(const u8 *code);
+bool32 Autopilot_IsFishOnHook(void);
+
+static void ApKey(u16 key)
+{
+    gMain.newKeys |= key;
+    gMain.newAndRepeatedKeys |= key;
+}
+
+static bool32 ApFree(void)
+{
+    return gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked();
+}
+
+static void ApMart(void)
+{
+    static const u16 items[] = { ITEM_POKE_BALL, ITEM_POTION, ITEM_ANTIDOTE, ITEM_NONE };
+    CreatePokemartMenu(items);
+}
+
+static void ApStorage(void) { ShowPokemonStorageSystemPC(); }
+static void ApRoomPC(void) { BedroomPC(); }
+static void ApCard(void) { ShowPlayerTrainerCard(CB2_ReturnToFieldWithOpenMenu); }
+
+#define SHOT 0xFFFF
+#define L DPAD_LEFT
+#define R DPAD_RIGHT
+#define U DPAD_UP
+#define D DPAD_DOWN
+#define A A_BUTTON
+#define B B_BUTTON
+static const struct { void (*open)(void); bool8 field; u16 keys[26]; } sPages[] =
+{
+    { CB2_BagMenuFromStartMenu, FALSE, { SHOT, A, SHOT, B, R, SHOT, R, SHOT, R, SHOT, R, SHOT, START_BUTTON, SHOT } },
+    { CB2_PartyMenuFromStartMenu, FALSE, { SHOT, A, SHOT, A, 0, SHOT, R, SHOT, R, SHOT, A, 0, SHOT, B, R, SHOT } },
+    { CB2_InitOptionMenu, FALSE, { SHOT } },
+    { ApCard, FALSE, { 0, 0, SHOT, A, 0, SHOT } },
+    { CB2_OpenPokedex, FALSE, { 0, SHOT, SELECT_BUTTON, 0, SHOT, A, SHOT } },
+    { ApStorage, TRUE, { SHOT, D, SHOT, A, 0, 0, 0, SHOT, A, SHOT, B, B, SHOT } },
+    { ApRoomPC, TRUE, { SHOT, A, SHOT, D, SHOT, A, 0, SHOT } },
+    { ApMart, TRUE, { SHOT, A, 0, 0, SHOT, A, SHOT, A, SHOT } },
+    { CB2_InitPokeNav, FALSE, { 0, 0, SHOT, D, SHOT, A, 0, SHOT, B, 0, U, A, 0, 0, SHOT } },
+};
+#undef L
+#undef R
+#undef U
+#undef D
+#undef A
+#undef B
+
+static bool32 ApFindShore(s16 *px, s16 *py, u16 *dir)
+{
+    static const s8 d[4][2] = { {0, 1}, {0, -1}, {-1, 0}, {1, 0} };
+    static const u16 keys[4] = { DPAD_DOWN, DPAD_UP, DPAD_LEFT, DPAD_RIGHT };
+    s32 x, y, i;
+
+    for (y = gMapHeader.mapLayout->height - 3; y > 2; y--)
+    {
+        for (x = 3; x < gMapHeader.mapLayout->width - 3; x++)
+        {
+            s32 mx = x + MAP_OFFSET, my = y + MAP_OFFSET;
+            if (MapGridGetCollisionAt(mx, my) || MapGridGetElevationAt(mx, my) != 3 || MetatileBehavior_IsSurfableWaterOrUnderwater(MapGridGetMetatileBehaviorAt(mx, my)))
+                continue;
+            for (i = 0; i < 4; i++)
+            {
+                if (MetatileBehavior_IsSurfableWaterOrUnderwater(MapGridGetMetatileBehaviorAt(mx + d[i][0], my + d[i][1])) && !MapGridGetCollisionAt(mx + d[i][0], my + d[i][1]))
+                {
+                    *px = x;
+                    *py = y;
+                    *dir = keys[i];
+                    return TRUE;
+                }
+            }
+        }
+    }
+    return FALSE;
+}
+
+static void ApMenusFrame(void)
+{
+    static EWRAM_DATA u32 sPage = 0;
+    static EWRAM_DATA u32 sStep = 0;
+    static EWRAM_DATA u16 sDir = 0;
+    static EWRAM_DATA u32 sTries = 0;
+    static EWRAM_DATA s16 sX = 0;
+    static EWRAM_DATA s16 sY = 0;
+    u32 t = sFrame - sMark, n, v[5] = {0};
+
+    if (sTimer++ == 0)
+    {
+#ifdef AP_ENGLISH
+        gSaveBlock2Ptr->optionsLanguage = 1;
+#endif
+        for (n = 0; n < NUM_BADGES; n++)
+            FlagSet(gBadgeFlags[n]);
+        FlagSet(FLAG_SYS_POKEDEX_GET);
+        FlagSet(FLAG_SYS_POKENAV_GET);
+        FlagSet(FLAG_VISITED_LITTLEROOT_TOWN);
+        FlagSet(FLAG_VISITED_CORALIA_ISLE);
+        EnableNationalPokedex();
+        GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_SWAMPERT), FLAG_SET_SEEN);
+        GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_SWAMPERT), FLAG_SET_CAUGHT);
+        AddBagItem(ITEM_ORAN_BERRY, 5);
+        AddBagItem(ITEM_TM_PROTECT, 1);
+        AddBagItem(ITEM_SUPER_ROD, 1);
+        gSaveBlock1Ptr->registeredItem = ITEM_SUPER_ROD;
+        n = MOVE_SURF;
+        SetMonData(&gPlayerParty[0], MON_DATA_MOVE1, &n);
+        n = 15;
+        SetMonData(&gPlayerParty[0], MON_DATA_PP1, &n);
+        n = MOVE_FLY;
+        SetMonData(&gPlayerParty[1], MON_DATA_MOVE1, &n);
+#ifdef AP_NO_MENUS
+        sStep = 3;
+#endif
+        sMark = sFrame;
+        return;
+    }
+    switch (sStep)
+    {
+    case 0: // open a page
+        if (t < 90)
+            break;
+        v[0] = sPage;
+        ApLog("page", 1, v);
+        if (sPages[sPage].field)
+        {
+            LockPlayerFieldControls();
+            sPages[sPage].open();
+        }
+        else
+        {
+            PlayRainStoppingSoundEffect();
+            CleanupOverworldWindowsAndTilemaps();
+            if (sPages[sPage].open == ApCard)
+            {
+                ApCard();
+            }
+            else
+            {
+                gMain.savedCallback = CB2_ReturnToFieldWithOpenMenu;
+                SetMainCallback2(sPages[sPage].open);
+            }
+        }
+        sStep = 1;
+        sMark = sFrame;
+        break;
+    case 1:
+        if (t < 90 || t % 45 != 0)
+            break;
+        n = (t - 90) / 45;
+        if (n < ARRAY_COUNT(sPages[0].keys) && sPages[sPage].keys[n] == SHOT)
+            ApDumpScreen(sPage * 100 + n);
+        else if (n < ARRAY_COUNT(sPages[0].keys))
+            ApKey(sPages[sPage].keys[n]);
+        else
+        {
+            sStep = 2;
+            sMark = sFrame;
+        }
+        break;
+    case 2: // B until the field is back
+        if (t % 12 == 0)
+            ApKey(B_BUTTON);
+        if (t > 60 && t % 12 == 6 && ApFree())
+        {
+            sMark = sFrame;
+            sStep = 0;
+            if (++sPage == ARRAY_COUNT(sPages))
+                sStep = 3;
+        }
+        if (t > 2400)
+        {
+            ApDumpScreen(sPage * 100 + 99);
+            ApExit(40 + sPage);
+        }
+        break;
+    case 3: // the code
+    {
+        u32 balls = CountTotalItemQuantityInBag(ITEM_POKE_BALL), potions = CountTotalItemQuantityInBag(ITEM_POTION), candies = CountTotalItemQuantityInBag(ITEM_RARE_CANDY);
+        const u8 *msg = Autopilot_RedeemCode(COMPOUND_STRING("Beginning"));
+        v[0] = CountTotalItemQuantityInBag(ITEM_POKE_BALL) - balls;
+        v[1] = CountTotalItemQuantityInBag(ITEM_POTION) - potions;
+        v[2] = CountTotalItemQuantityInBag(ITEM_RARE_CANDY) - candies;
+        v[3] = StringLength(msg);
+        Autopilot_RedeemCode(COMPOUND_STRING("BEGINNING")); // a second time: nothing
+        v[4] = CountTotalItemQuantityInBag(ITEM_POKE_BALL) - balls;
+        ApLog("code", 5, v);
+        sStep = 4;
+        sMark = sFrame;
+        break;
+    }
+    case 4: // fly: the cursor from LITTLEROOT to the island
+        if (t == 30)
+        {
+            gPartyMenu.slotId = 1;
+            CleanupOverworldWindowsAndTilemaps();
+            SetMainCallback2(CB2_OpenFlyMap);
+        }
+        if ((t == 150 || t == 170 || t == 190))
+            gMain.heldKeys |= DPAD_LEFT;
+        if (t == 220)
+            gMain.heldKeys |= DPAD_DOWN;
+        if (t == 260)
+            ApDumpScreen(900);
+        if (t == 270)
+            ApKey(A_BUTTON);
+        if (t > 600 && ApFree())
+        {
+            v[0] = gSaveBlock1Ptr->location.mapGroup;
+            v[1] = gSaveBlock1Ptr->location.mapNum;
+            v[2] = v[0] == MAP_GROUP(MAP_CORALIA_ISLE) && v[1] == MAP_NUM(MAP_CORALIA_ISLE);
+            ApLog("flown", 3, v);
+            ApDumpScreen(901);
+            if (!v[2])
+                ApExit(50);
+            if (!ApFindShore(&sX, &sY, &sDir))
+                ApExit(51);
+            v[0] = sX;
+            v[1] = sY;
+            v[2] = sDir;
+            ApLog("shore", 3, v);
+            SetWarpDestination(MAP_GROUP(MAP_CORALIA_ISLE), MAP_NUM(MAP_CORALIA_ISLE), WARP_ID_NONE, sX, sY);
+            DoWarp();
+            sStep = 5;
+            sMark = sFrame;
+        }
+        if (t > 2000)
+        {
+            ApDumpScreen(998);
+            ApExit(52);
+        }
+        break;
+    case 5: // fish
+        if (t < 150)
+            break;
+        if (t == 150 && ApFree())
+        {
+            ApKey(sDir);
+            gMain.heldKeys |= sDir;
+        }
+        if (t == 190 && !gMain.inBattle)
+            ApKey(SELECT_BUTTON);
+        if (t > 230 && t % 14 == 0 && !gMain.inBattle && !ApFree() && Autopilot_IsFishOnHook())
+            ApKey(A_BUTTON);
+        if (t == 300 && sTries == 0)
+            ApDumpScreen(910);
+        if (gMain.inBattle && gBattleMons[1].species != SPECIES_NONE)
+        {
+            v[0] = gBattleMons[1].species;
+            v[1] = sTries;
+            ApLog("fished", 2, v);
+            sStep = 6;
+            sMark = sFrame;
+        }
+        else if (t > 500 && ApFree())
+        {
+            sMark = sFrame - 160;
+            if (++sTries > 25)
+                ApExit(53);
+        }
+        break;
+    case 6: // win the battle
+    case 9:
+        if (gMain.inBattle && gMain.callback2 == BattleMainCB2 && gBattleMons[1].hp > 1)
+            gBattleMons[1].hp = 1;
+        if (t == 700)
+            ApDumpScreen(920 + sStep);
+        if (t % 10 == 0 && !(t > 640 && t < 720))
+            ApKey(A_BUTTON);
+        if (t > 300 && !gMain.inBattle && ApFree())
+        {
+            if (sStep == 9)
+                ApExit(0);
+            sStep = 7;
+            sMark = sFrame;
+        }
+        if (t > 6000)
+        {
+            ApDumpScreen(997);
+            ApExit(54);
+        }
+        break;
+    case 7: // onto the water
+        if (t == 30)
+        {
+            HealPlayerParty();
+            ApKey(A_BUTTON);
+        }
+        if (t == 110)
+            ApDumpScreen(930);
+        if (t > 120 && t % 20 == 0 && !ApFree())
+            ApKey(A_BUTTON);
+        if (t > 200 && ApFree() && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
+        {
+            ApLog("surfing", 0, v);
+            ApDumpScreen(931);
+            sStep = 8;
+            sMark = sFrame;
+        }
+        if (t > 1500)
+        {
+            ApDumpScreen(996);
+            ApExit(55);
+        }
+        break;
+    case 8: // back and forth until a wild battle starts
+        if (ApFree())
+            gMain.heldKeys |= (t / 32) % 2 ? DPAD_LEFT : DPAD_RIGHT;
+        if (gMain.inBattle && gBattleMons[1].species != SPECIES_NONE)
+        {
+            v[0] = gBattleMons[1].species;
+            v[1] = TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING);
+            v[2] = t;
+            ApLog("surfbattle", 3, v);
+            sStep = 9;
+            sMark = sFrame;
+        }
+        if (t > 9000)
+            ApExit(56);
+        break;
+    }
+}
+#endif
 
 #if TOURMALINE_AUTOPILOT == 22
 // Shows every species from AP_FROM to AP_TO: as a follower, in battle from the back and (the next
@@ -862,6 +1205,11 @@ void Autopilot_Frame(void)
         ApProfFrame();
         break;
 #endif
+#if TOURMALINE_AUTOPILOT == 25
+    case AP_MENUS:
+        ApMenusFrame();
+        break;
+#endif
     case AP_WAIT_OW:
         if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked())
             sTimer++;
@@ -871,6 +1219,11 @@ void Autopilot_Frame(void)
         {
             v[0] = sFrame;
             ApLog("overworld", 1, v);
+#if TOURMALINE_AUTOPILOT == 25
+            sState = AP_MENUS;
+            sTimer = 0;
+            break;
+#endif
 #if TOURMALINE_AUTOPILOT == 8 || TOURMALINE_AUTOPILOT == 9 || TOURMALINE_AUTOPILOT == 10
             {
                 u32 i;
@@ -1607,7 +1960,7 @@ void Autopilot_Frame(void)
         }
         break;
     }
-    if (sFrame > 60 * 60 * (TOURMALINE_AUTOPILOT == 11 ? 200 : TOURMALINE_AUTOPILOT >= 17 && TOURMALINE_AUTOPILOT <= 23 ? 900 : 8))
+    if (sFrame > 60 * 60 * (TOURMALINE_AUTOPILOT == 11 ? 200 : TOURMALINE_AUTOPILOT >= 17 && TOURMALINE_AUTOPILOT <= 25 && TOURMALINE_AUTOPILOT != 24 ? 900 : 8))
     {
         LogBattleState();
         ApExit(99);

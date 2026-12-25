@@ -12,7 +12,7 @@ SeafloorCavern_Room3_EventScript_Grunt5::
 	end
 
 SeafloorCavern_Room3_Text_ShellyIntro:
-	tm_de 4493
+	tm_de 4622
 	.string "Ahahahaha!\p"
 	.string "How did you manage to get here without\n"
 	.string "a submarine?\l"
@@ -25,12 +25,12 @@ SeafloorCavern_Room3_Text_ShellyIntro:
 	.string "of pain! Resign yourself to it!$"
 
 SeafloorCavern_Room3_Text_ShellyDefeat:
-	tm_de 4492
+	tm_de 4621
 	.string "Ahahahaha!\p"
 	.string "Ouch!$"
 
 SeafloorCavern_Room3_Text_ShellyPostBattle:
-	tm_de 4494
+	tm_de 4623
 	.string "Ahahahaha!\n"
 	.string "You're so darn strong.\p"
 	.string "It's terribly disappointing that you're\n"
@@ -40,7 +40,7 @@ SeafloorCavern_Room3_Text_ShellyPostBattle:
 	.string "one of us…$"
 
 SeafloorCavern_Room3_Text_Grunt5Intro:
-	tm_de 4490
+	tm_de 4619
 	.string "For our dream to become real, we need\n"
 	.string "the power of POKéMON.\p"
 	.string "But meddlers like you use the power of\n"
@@ -50,11 +50,11 @@ SeafloorCavern_Room3_Text_Grunt5Intro:
 	.string "need it to!$"
 
 SeafloorCavern_Room3_Text_Grunt5Defeat:
-	tm_de 4489
+	tm_de 4618
 	.string "Gwah!$"
 
 SeafloorCavern_Room3_Text_Grunt5PostBattle:
-	tm_de 4491
+	tm_de 4620
 	.string "You know, we don't dare question\n"
 	.string "the motives of our leader.\p"
 	.string "But here you are, just some punk,\n"

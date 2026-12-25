@@ -1,5 +1,18 @@
 # Tourmaline: short German move descriptions where the official ones do not fit (part 1).
 HAND_MOVES_1 = {
+    'ROCK_WRECKER': 'Starker Angriff. Der Anwender setzt danach eine Runde aus.',
+    'INCINERATE': 'Verbrennt bestimmte Items des Ziels.',
+    'FELL_STINGER': 'Besiegt er das Ziel, steigt der Angriff drastisch.',
+    'KINGS_SHIELD': 'Schützt vor Schaden. Senkt bei Kontakt den Angriff.',
+    'INFESTATION': 'Plagt und schädigt das Ziel vier bis fünf Runden.',
+    'AURORA_VEIL': 'Schwächt alle Angriffe. Geht nur bei Hagel oder Schnee.',
+    'BOUNCY_BUBBLE': 'Blubberblasen, die Schaden machen und KP rauben.',
+    'FREEZING_GLARE': 'Psycho-Kraft aus den Augen. Friert eventuell ein.',
+    'CHILLY_RECEPTION': 'Ein schlechter Witz bringt Schnee. Der Anwender tauscht.',
+    'ICE_FANG': 'Beißt mit eiskalten Zähnen zu. Friert eventuell ein.',
+    'MAX_HAILSTORM': 'Eis-Dynamax-Attacke. Lässt es hageln oder schneien.',
+    'G_MAX_ONE_BLOW': 'G-Dynamax-Attacke von Wulaosu. Ignoriert Dyna-Wall.',
+    'G_MAX_RAPID_FLOW': 'G-Dynamax-Attacke von Wulaosu. Ignoriert Dyna-Wall.',
     'GRAVITY': 'Verstärkt die Schwerkraft. Schweben wirkt nicht mehr.',
     'WAKE_UP_SLAP': 'Stark gegen schlafende Ziele, weckt sie aber auf.',
     'GYRO_BALL': 'Schnelle Drehung. Stärker gegen schnellere Ziele.',

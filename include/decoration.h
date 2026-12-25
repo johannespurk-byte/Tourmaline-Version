@@ -49,7 +49,7 @@ struct DecorItem
 struct Decoration
 {
     u8 id;
-    u8 name[16];
+    const u8 *name;
     u8 permission;
     u8 shape;
     u8 category;

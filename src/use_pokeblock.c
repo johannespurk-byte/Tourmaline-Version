@@ -156,11 +156,11 @@ static void SpriteCB_SelectionIconCancel(struct Sprite *);
 static void SpriteCB_MonPic(struct Sprite *);
 static void SpriteCB_Condition(struct Sprite *);
 
-static const u8 sText_GetsAPokeBlockQuestion[] = _(" gets a {POKEBLOCK}?");
-static const u8 sText_WasEnhanced[] = _("was enhanced!");
-static const u8 sText_NothingChanged[] = _("Nothing changed!");
-static const u8 sText_WontEatAnymore[] = _("It won't eat anymore…");
-static const u8 sText_NatureSlash[] = _("NATURE/");
+static const u8 sText_GetsAPokeBlockQuestion[] = _("{TM_DE} gets a {POKEBLOCK}?$ einen {POKEBLOCK}?");
+static const u8 sText_WasEnhanced[] = _("{TM_DE}was enhanced!$ist gestiegen!");
+static const u8 sText_NothingChanged[] = _("{TM_DE}Nothing changed!$Nichts passiert!");
+static const u8 sText_WontEatAnymore[] = _("{TM_DE}It won't eat anymore…$Es will nichts mehr fressen…");
+static const u8 sText_NatureSlash[] = _("{TM_DE}NATURE/$WESEN/");
 
 extern const u16 gConditionGraphData_Pal[];
 extern const u16 gConditionText_Pal[];

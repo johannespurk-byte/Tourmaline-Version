@@ -422,23 +422,23 @@ MtPyre_Summit_EventScript_Grunt4::
 	end
 
 MtPyre_Summit_Text_Grunt1Intro:
-	tm_de 2214
+	tm_de 2300
 	.string "No! Those TEAM MAGMA goons got\n"
 	.string "here ahead of us!\p"
 	.string "We can't fall behind!$"
 
 MtPyre_Summit_Text_Grunt1Defeat:
-	tm_de 2213
+	tm_de 2299
 	.string "I thought you were one of the MAGMAS\n"
 	.string "who happened to come back…$"
 
 MtPyre_Summit_Text_Grunt1PostBattle:
-	tm_de 2215
+	tm_de 2301
 	.string "Yeah, so you are strong…\n"
 	.string "But there're a lot of us!$"
 
 MtPyre_Summit_Text_Grunt2Intro:
-	tm_de 2217
+	tm_de 2303
 	.string "Hah!\n"
 	.string "Too bad for you!\p"
 	.string "If you came earlier, you only would've\n"
@@ -447,36 +447,36 @@ MtPyre_Summit_Text_Grunt2Intro:
 	.string "to take on us toughies!$"
 
 MtPyre_Summit_Text_Grunt2Defeat:
-	tm_de 2216
+	tm_de 2302
 	.string "Urgh… I should've let you take on\n"
 	.string "TEAM MAGMA first…$"
 
 MtPyre_Summit_Text_Grunt2PostBattle:
-	tm_de 2218
+	tm_de 2304
 	.string "You don't know anything!\n"
 	.string "So why are you messing with us?$"
 
 MtPyre_Summit_Text_Grunt3Intro:
-	tm_de 2220
+	tm_de 2306
 	.string "You…\n"
 	.string "We saw you at MT. CHIMNEY.\p"
 	.string "You don't belong to either TEAM,\n"
 	.string "so why would you be here?$"
 
 MtPyre_Summit_Text_Grunt3Defeat:
-	tm_de 2219
+	tm_de 2305
 	.string "If you're going to mess with anyone,\n"
 	.string "let it be TEAM MAGMA…$"
 
 MtPyre_Summit_Text_Grunt3PostBattle:
-	tm_de 2221
+	tm_de 2307
 	.string "Heh, it doesn't matter!\n"
 	.string "We bought ourselves some time!\p"
 	.string "The BOSS should have snatched what\n"
 	.string "he was after!$"
 
 MtPyre_Summit_Text_Grunt4Intro:
-	tm_de 2223
+	tm_de 2309
 	.string "Oh, I know!\n"
 	.string "You tried to join TEAM MAGMA,\l"
 	.string "but they wouldn't have you!\p"
@@ -484,17 +484,17 @@ MtPyre_Summit_Text_Grunt4Intro:
 	.string "join our TEAM AQUA!$"
 
 MtPyre_Summit_Text_Grunt4Defeat:
-	tm_de 2222
+	tm_de 2308
 	.string "If you want to join TEAM AQUA that\n"
 	.string "badly, we can consider it…$"
 
 MtPyre_Summit_Text_Grunt4PostBattle:
-	tm_de 2224
+	tm_de 2310
 	.string "We have a great combination going\n"
 	.string "with us members and our leader.$"
 
 MtPyre_Summit_Text_ArchieWeGotTheOrbLetsGo:
-	tm_de 2209
+	tm_de 2295
 	.string "ARCHIE: TEAM MAGMA's MAXIE got ahead\n"
 	.string "of us, but we also got what we wanted.\p"
 	.string "The RED ORB preserved at MT. PYRE…\n"
@@ -505,7 +505,7 @@ MtPyre_Summit_Text_ArchieWeGotTheOrbLetsGo:
 	.string "We're pulling out!$"
 
 MtPyre_Summit_Text_BothOrbsTakenMagmaLeftThis:
-	tm_de 2210
+	tm_de 2296
 	.string "Oh, no…\n"
 	.string "This cannot happen…\p"
 	.string "Not only the BLUE ORB, but even\n"
@@ -526,14 +526,14 @@ MtPyre_Summit_Text_BothOrbsTakenMagmaLeftThis:
 	.string "Perhaps it will be useful in some way.$"
 
 MtPyre_Summit_Text_OrbsHaveBeenTaken:
-	tm_de 2228
+	tm_de 2314
 	.string "The BLUE ORB and RED ORB taken by\n"
 	.string "those sinister men…\p"
 	.string "They must never be apart…\n"
 	.string "I fear something terrible will happen…$"
 
 MtPyre_Summit_Text_GroudonKyogreAwakened:
-	tm_de 2211
+	tm_de 2297
 	.string "Oh, my goodness…\p"
 	.string "You say that both GROUDON and KYOGRE\n"
 	.string "have been awakened?\p"
@@ -548,14 +548,14 @@ MtPyre_Summit_Text_GroudonKyogreAwakened:
 	.string "a POKéMON, but no one knows.$"
 
 MtPyre_Summit_Text_ThoseTwoMenReturnedOrbs:
-	tm_de 2230
+	tm_de 2316
 	.string "The two men who took the ORBS came\n"
 	.string "back to return them on their own.\p"
 	.string "Those men…\n"
 	.string "Perhaps they are not so evil after all…$"
 
 MtPyre_Summit_Text_SuperAncientPokemonTaughtUs:
-	tm_de 2229
+	tm_de 2315
 	.string "The embodiments of the land, sea,\n"
 	.string "and the sky…\p"
 	.string "That is said to be the identities of\n"
@@ -567,7 +567,7 @@ MtPyre_Summit_Text_SuperAncientPokemonTaughtUs:
 	.string "taught us that…$"
 
 MtPyre_Summit_Text_WillYouHearOutMyTale:
-	tm_de 2232
+	tm_de 2318
 	.string "MT. PYRE is where we calm the spirits\n"
 	.string "of POKéMON that have passed on…\p"
 	.string "This is a high place where one can\n"
@@ -579,7 +579,7 @@ MtPyre_Summit_Text_WillYouHearOutMyTale:
 	.string "told in the ETERNIA region?$"
 
 MtPyre_Summit_Text_GroudonKyogreTale:
-	tm_de 2212
+	tm_de 2298
 	.string "It happened long, long ago…\p"
 	.string "The world was wracked by a ferocious\n"
 	.string "clash between the POKéMON of the land\l"
@@ -600,18 +600,18 @@ MtPyre_Summit_Text_GroudonKyogreTale:
 	.string "disappeared…$"
 
 MtPyre_Summit_Text_WellThatTooIsFine:
-	tm_de 2231
+	tm_de 2317
 	.string "I see…\n"
 	.string "Well, that, too, is fine…$"
 
 MtPyre_Summit_Text_MaxieSilence:
-	tm_de 2227
+	tm_de 2313
 	.string "MAXIE: {PLAYER}…\p"
 	.string "… … … … … …\n"
 	.string "… … … … … …$"
 
 MtPyre_Summit_Text_HearTheNewLegendOfHoenn:
-	tm_de 2225
+	tm_de 2311
 	.string "It is my role to pass on the legends\n"
 	.string "of ETERNIA to future generations.\p"
 	.string "And the crisis that just ended in\n"
@@ -620,7 +620,7 @@ MtPyre_Summit_Text_HearTheNewLegendOfHoenn:
 	.string "legend of ETERNIA?$"
 
 MtPyre_Summit_Text_HoennTrioTale:
-	tm_de 2226
+	tm_de 2312
 	.string "It happened long, long ago…\p"
 	.string "The world was wracked by a ferocious\n"
 	.string "clash between the POKéMON of the land\l"

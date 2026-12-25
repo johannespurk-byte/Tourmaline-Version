@@ -6,6 +6,7 @@
 #   autopilot.sh 22 -> pictures of the species AP_FROM to AP_TO and the evolution pages of AP_DEX
 #   autopilot.sh 23 -> the nurse with a stop watch, PokeVial, Infinite Repel and Infinite Candy
 #   autopilot.sh 24 -> the start of the game: nightmare, house, CORALIA ISLE, LITTLEROOT and back
+#   autopilot.sh 25 -> pictures of the menus, the code BEGINNING, flying to, fishing and surfing at CORALIA ISLE
 # Usage from the repo root. The copy lives in ~/tvap (kept for fast rebuilds).
 SCEN=${1:-1}
 SRC=$(pwd)

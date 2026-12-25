@@ -130,10 +130,10 @@ static void ReturnToPokeblockCaseOnField(void);
 static void CreateTossPokeblockYesNoMenu(u8);
 static void TossPokeblock(u8);
 
-static const u8 sText_StowCase[] = _("Stow CASE.");
+static const u8 sText_StowCase[] = _("{TM_DE}Stow CASE.$Box wegstecken.");
 static const u8 sText_LvVar1[] = _("{LV}{STR_VAR_1}");
-static const u8 sText_ThrowAwayVar1[] = _("Throw away this\n{STR_VAR_1}?");
-static const u8 sText_Var1ThrownAway[] = _("The {STR_VAR_1}\nwas thrown away.");
+static const u8 sText_ThrowAwayVar1[] = _("{TM_DE}Throw away this\n{STR_VAR_1}?${STR_VAR_1}\nwegwerfen?");
+static const u8 sText_Var1ThrownAway[] = _("{TM_DE}The {STR_VAR_1}\nwas thrown away.${STR_VAR_1}\nweggeworfen.");
 
 EWRAM_DATA static struct PokeblockSavedData sSavedPokeblockData = {0};
 EWRAM_DATA static struct PokeblockMenuStruct *sPokeblockMenu = NULL;
@@ -202,19 +202,19 @@ static const struct BgTemplate sBgTemplatesForPokeblockMenu[] =
 const u8 *const gPokeblockNames[] =
 {
     [PBLOCK_CLR_NONE]      = NULL,
-    [PBLOCK_CLR_RED]       = COMPOUND_STRING("RED {POKEBLOCK}"),
-    [PBLOCK_CLR_BLUE]      = COMPOUND_STRING("BLUE {POKEBLOCK}"),
-    [PBLOCK_CLR_PINK]      = COMPOUND_STRING("PINK {POKEBLOCK}"),
-    [PBLOCK_CLR_GREEN]     = COMPOUND_STRING("GREEN {POKEBLOCK}"),
-    [PBLOCK_CLR_YELLOW]    = COMPOUND_STRING("YELLOW {POKEBLOCK}"),
-    [PBLOCK_CLR_PURPLE]    = COMPOUND_STRING("PURPLE {POKEBLOCK}"),
+    [PBLOCK_CLR_RED]       = COMPOUND_STRING("{TM_DE}RED {POKEBLOCK}$ROTER {POKEBLOCK}"),
+    [PBLOCK_CLR_BLUE]      = COMPOUND_STRING("{TM_DE}BLUE {POKEBLOCK}$BLAUER {POKEBLOCK}"),
+    [PBLOCK_CLR_PINK]      = COMPOUND_STRING("{TM_DE}PINK {POKEBLOCK}$ROSA {POKEBLOCK}"),
+    [PBLOCK_CLR_GREEN]     = COMPOUND_STRING("{TM_DE}GREEN {POKEBLOCK}$GRÜNER {POKEBLOCK}"),
+    [PBLOCK_CLR_YELLOW]    = COMPOUND_STRING("{TM_DE}YELLOW {POKEBLOCK}$GELBER {POKEBLOCK}"),
+    [PBLOCK_CLR_PURPLE]    = COMPOUND_STRING("{TM_DE}PURPLE {POKEBLOCK}$LILA {POKEBLOCK}"),
     [PBLOCK_CLR_INDIGO]    = COMPOUND_STRING("INDIGO {POKEBLOCK}"),
-    [PBLOCK_CLR_BROWN]     = COMPOUND_STRING("BROWN {POKEBLOCK}"),
-    [PBLOCK_CLR_LITE_BLUE] = COMPOUND_STRING("LITEBLUE {POKEBLOCK}"),
-    [PBLOCK_CLR_OLIVE]     = COMPOUND_STRING("OLIVE {POKEBLOCK}"),
-    [PBLOCK_CLR_GRAY]      = COMPOUND_STRING("GRAY {POKEBLOCK}"),
-    [PBLOCK_CLR_BLACK]     = COMPOUND_STRING("BLACK {POKEBLOCK}"),
-    [PBLOCK_CLR_WHITE]     = COMPOUND_STRING("WHITE {POKEBLOCK}"),
+    [PBLOCK_CLR_BROWN]     = COMPOUND_STRING("{TM_DE}BROWN {POKEBLOCK}$BRAUNER {POKEBLOCK}"),
+    [PBLOCK_CLR_LITE_BLUE] = COMPOUND_STRING("{TM_DE}LITEBLUE {POKEBLOCK}$HELLBL. {POKEBLOCK}"),
+    [PBLOCK_CLR_OLIVE]     = COMPOUND_STRING("{TM_DE}OLIVE {POKEBLOCK}$OLIV {POKEBLOCK}"),
+    [PBLOCK_CLR_GRAY]      = COMPOUND_STRING("{TM_DE}GRAY {POKEBLOCK}$GRAUER {POKEBLOCK}"),
+    [PBLOCK_CLR_BLACK]     = COMPOUND_STRING("{TM_DE}BLACK {POKEBLOCK}$SCHWARZER {POKEBLOCK}"),
+    [PBLOCK_CLR_WHITE]     = COMPOUND_STRING("{TM_DE}WHITE {POKEBLOCK}$WEISSER {POKEBLOCK}"),
     [PBLOCK_CLR_GOLD]      = COMPOUND_STRING("GOLD {POKEBLOCK}")
 };
 
@@ -704,11 +704,11 @@ static void DrawPokeblockMenuTitleText(void)
     const u8 *itemName = GetItemName(ITEM_POKEBLOCK_CASE);
     PrintOnPokeblockWindow(WIN_TITLE, itemName, GetStringCenterAlignXOffset(FONT_NORMAL, itemName, 0x48));
 
-    PrintOnPokeblockWindow(WIN_SPICY,  COMPOUND_STRING("SPICY"),  0);
-    PrintOnPokeblockWindow(WIN_DRY,    COMPOUND_STRING("DRY"),    0);
-    PrintOnPokeblockWindow(WIN_SWEET,  COMPOUND_STRING("SWEET"),  0);
+    PrintOnPokeblockWindow(WIN_SPICY,  COMPOUND_STRING("{TM_DE}SPICY$SCHARF"),  0);
+    PrintOnPokeblockWindow(WIN_DRY,    COMPOUND_STRING("{TM_DE}DRY$TROCKEN"),    0);
+    PrintOnPokeblockWindow(WIN_SWEET,  COMPOUND_STRING("{TM_DE}SWEET$SÜSS"),  0);
     PrintOnPokeblockWindow(WIN_BITTER, COMPOUND_STRING("BITTER"), 0);
-    PrintOnPokeblockWindow(WIN_SOUR,   COMPOUND_STRING("SOUR"),   0);
+    PrintOnPokeblockWindow(WIN_SOUR,   COMPOUND_STRING("{TM_DE}SOUR$SAUER"),   0);
 
     for (i = 0; i < WIN_ACTIONS_TALL; i++)
         PutWindowTilemap(i);

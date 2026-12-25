@@ -1,8 +1,8 @@
 // multichoice lists
 static const struct MenuAction MultichoiceList_BrineyOnDewford[] =
 {
-    {COMPOUND_STRING("PETALBURG")},
-    {COMPOUND_STRING("SLATEPORT")},
+    {COMPOUND_STRING("{TM_DE}PETALBURG$BLÜTENBURG")},
+    {COMPOUND_STRING("{TM_DE}SLATEPORT$GRAPHITPORT")},
     {gText_Exit},
 };
 
@@ -10,16 +10,16 @@ const u8 gText_Info2[] = _("INFO");
 
 static const struct MenuAction MultichoiceList_EnterInfo[] =
 {
-    {COMPOUND_STRING("ENTER")},
+    {COMPOUND_STRING("{TM_DE}ENTER$TEILNEHMEN")},
     {gText_Info2},
     {gText_Exit},
 };
 
 static const struct MenuAction MultichoiceList_ContestInfo[] =
 {
-    {COMPOUND_STRING("What's a CONTEST?")},
-    {COMPOUND_STRING("Types of CONTESTS")},
-    {COMPOUND_STRING("Ranks")},
+    {COMPOUND_STRING("{TM_DE}What's a CONTEST?$Was ist ein WETTBEWERB?")},
+    {COMPOUND_STRING("{TM_DE}Types of CONTESTS$WETTBEWERBS-Arten")},
+    {COMPOUND_STRING("{TM_DE}Ranks$Ränge")},
     {gText_Cancel2},
 };
 
@@ -33,9 +33,9 @@ static const struct MenuAction MultichoiceList_ContestType[] =
     {gText_Exit},
 };
 
-const u8 gText_Decoration2[] = _("DECORATION");
-const u8 gText_PackUp[] = _("PACK UP");
-const u8 gText_Registry[] = _("REGISTRY");
+const u8 gText_Decoration2[] = _("{TM_DE}DECORATION$DEKORATION");
+const u8 gText_PackUp[] = _("{TM_DE}PACK UP$EINPACKEN");
+const u8 gText_Registry[] = _("{TM_DE}REGISTRY$REGISTER");
 
 static const struct MenuAction MultichoiceList_BasePCWithRegistry[] =
 {
@@ -62,30 +62,30 @@ static const struct MenuAction MultichoiceList_RegisterMenu[] =
 
 static const struct MenuAction MultichoiceList_Bike[] =
 {
-    {COMPOUND_STRING("MACH")},
-    {COMPOUND_STRING("ACRO")},
+    {COMPOUND_STRING("{TM_DE}MACH$EILRAD")},
+    {COMPOUND_STRING("{TM_DE}ACRO$KUNSTRAD")},
 };
 
 static const struct MenuAction MultichoiceList_StatusInfo[] =
 {
-    {COMPOUND_STRING("PSN")},
+    {COMPOUND_STRING("{TM_DE}PSN$GIF")},
     {COMPOUND_STRING("PAR")},
-    {COMPOUND_STRING("SLP")},
+    {COMPOUND_STRING("{TM_DE}SLP$SLF")},
     {COMPOUND_STRING("BRN")},
-    {COMPOUND_STRING("FRZ")},
+    {COMPOUND_STRING("{TM_DE}FRZ$GFR")},
     {gText_Exit},
 };
 
 static const struct MenuAction MultichoiceList_BrineyOffDewford[] =
 {
-    {COMPOUND_STRING("DEWFORD")},
+    {COMPOUND_STRING("{TM_DE}DEWFORD$FAUSTAUHAVEN")},
     {gText_Exit},
 };
 
 static const struct MenuAction MultichoiceList_ViewedPaintings[] =
 {
-    {COMPOUND_STRING("Saw it")},
-    {COMPOUND_STRING("Not yet")},
+    {COMPOUND_STRING("{TM_DE}Saw it$Gesehen")},
+    {COMPOUND_STRING("{TM_DE}Not yet$Noch nicht")},
 };
 
 static const struct MenuAction MultichoiceList_YesNoInfo2[] =
@@ -97,7 +97,7 @@ static const struct MenuAction MultichoiceList_YesNoInfo2[] =
 
 static const struct MenuAction MultichoiceList_ChallengeInfo[] =
 {
-    {COMPOUND_STRING("CHALLENGE")},
+    {COMPOUND_STRING("{TM_DE}CHALLENGE$HERAUSFORDERN")},
     {COMPOUND_STRING("INFO")},
     {gText_Exit},
 };
@@ -111,84 +111,84 @@ static const struct MenuAction MultichoiceList_LevelMode[] =
 
 static const struct MenuAction MultichoiceList_Mechadoll1_Q1[] =
 {
-    {COMPOUND_STRING("ODDISH")},
-    {COMPOUND_STRING("POOCHYENA")},
-    {COMPOUND_STRING("TAILLOW")},
+    {COMPOUND_STRING("{TM_DE}ODDISH$MYRAPLA")},
+    {COMPOUND_STRING("{TM_DE}POOCHYENA$FIFFYEN")},
+    {COMPOUND_STRING("{TM_DE}TAILLOW$SCHWALBINI")},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll1_Q2[] =
 {
     {COMPOUND_STRING("AZURILL")},
-    {COMPOUND_STRING("LOTAD")},
+    {COMPOUND_STRING("{TM_DE}LOTAD$LOTURZEL")},
     {COMPOUND_STRING("WINGULL")},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll1_Q3[] =
 {
-    {COMPOUND_STRING("DUSTOX")},
+    {COMPOUND_STRING("{TM_DE}DUSTOX$PUDOX")},
     {COMPOUND_STRING("ZUBAT")},
     {COMPOUND_STRING("NINCADA")},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll2_Q1[] =
 {
-    {COMPOUND_STRING("RALTS")},
-    {COMPOUND_STRING("ZIGZAGOON")},
-    {COMPOUND_STRING("SLAKOTH")},
+    {COMPOUND_STRING("{TM_DE}RALTS$TRASLA")},
+    {COMPOUND_STRING("{TM_DE}ZIGZAGOON$ZIGZACHS")},
+    {COMPOUND_STRING("{TM_DE}SLAKOTH$BUMMELZ")},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll2_Q2[] =
 {
-    {COMPOUND_STRING("POOCHYENA")},
-    {COMPOUND_STRING("SHROOMISH")},
-    {COMPOUND_STRING("ZIGZAGOON")},
+    {COMPOUND_STRING("{TM_DE}POOCHYENA$FIFFYEN")},
+    {COMPOUND_STRING("{TM_DE}SHROOMISH$KNILZ")},
+    {COMPOUND_STRING("{TM_DE}ZIGZAGOON$ZIGZACHS")},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll2_Q3[] =
 {
-    {COMPOUND_STRING("POOCHYENA")},
+    {COMPOUND_STRING("{TM_DE}POOCHYENA$FIFFYEN")},
     {COMPOUND_STRING("ZUBAT")},
-    {COMPOUND_STRING("CARVANHA")},
+    {COMPOUND_STRING("{TM_DE}CARVANHA$KANIVANHA")},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll3_Q1[] =
 {
-    {COMPOUND_STRING("BURN HEAL")},
-    {COMPOUND_STRING("HARBOR MAIL")},
-    {COMPOUND_STRING("Same price")},
+    {COMPOUND_STRING("{TM_DE}BURN HEAL$FEUERHEILER")},
+    {COMPOUND_STRING("{TM_DE}HARBOR MAIL$HAFENBRIEF")},
+    {COMPOUND_STRING("{TM_DE}Same price$Gleicher Preis")},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll3_Q2[] =
 {
     {COMPOUND_STRING("¥60")},
     {COMPOUND_STRING("¥55")},
-    {COMPOUND_STRING("Nothing")},
+    {COMPOUND_STRING("{TM_DE}Nothing$Nichts")},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll3_Q3[] =
 {
-    {COMPOUND_STRING("They will cost more.")},
-    {COMPOUND_STRING("They will cost less.")},
-    {COMPOUND_STRING("Same price")},
+    {COMPOUND_STRING("{TM_DE}They will cost more.$Sie kosten mehr.")},
+    {COMPOUND_STRING("{TM_DE}They will cost less.$Sie kosten weniger.")},
+    {COMPOUND_STRING("{TM_DE}Same price$Gleicher Preis")},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll4_Q1[] =
 {
-    {COMPOUND_STRING("Male")},
-    {COMPOUND_STRING("Female")},
-    {COMPOUND_STRING("Neither")},
+    {COMPOUND_STRING("{TM_DE}Male$Männlich")},
+    {COMPOUND_STRING("{TM_DE}Female$Weiblich")},
+    {COMPOUND_STRING("{TM_DE}Neither$Weder noch")},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll4_Q2[] =
 {
-    {COMPOUND_STRING("Elderly men")},
-    {COMPOUND_STRING("Elderly ladies")},
-    {COMPOUND_STRING("Same number")},
+    {COMPOUND_STRING("{TM_DE}Elderly men$Ältere Herren")},
+    {COMPOUND_STRING("{TM_DE}Elderly ladies$Ältere Damen")},
+    {COMPOUND_STRING("{TM_DE}Same number$Gleich viele")},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll4_Q3[] =
 {
-    {COMPOUND_STRING("None")},
+    {COMPOUND_STRING("{TM_DE}None$Keine")},
     {COMPOUND_STRING("1")},
     {COMPOUND_STRING("2")},
 };
@@ -216,17 +216,17 @@ static const struct MenuAction MultichoiceList_Mechadoll5_Q3[] =
 
 static const struct MenuAction MultichoiceList_VendingMachine[] =
 {
-    {COMPOUND_STRING("FRESH WATER{CLEAR_TO 72}¥200")},
-    {COMPOUND_STRING("SODA POP{CLEAR_TO 72}¥300")},
-    {COMPOUND_STRING("LEMONADE{CLEAR_TO 72}¥350")},
+    {COMPOUND_STRING("{TM_DE}FRESH WATER{CLEAR_TO 72}¥200$TAFELWASSER{CLEAR_TO 72}¥200")},
+    {COMPOUND_STRING("{TM_DE}SODA POP{CLEAR_TO 72}¥300$SPRUDEL{CLEAR_TO 72}¥300")},
+    {COMPOUND_STRING("{TM_DE}LEMONADE{CLEAR_TO 72}¥350$LIMONADE{CLEAR_TO 72}¥350")},
     {gText_Exit},
 };
 
 static const struct MenuAction MultichoiceList_MachBikeInfo[] =
 {
-    {COMPOUND_STRING("HOW TO RIDE")},
-    {COMPOUND_STRING("HOW TO TURN")},
-    {COMPOUND_STRING("SANDY SLOPES")},
+    {COMPOUND_STRING("{TM_DE}HOW TO RIDE$FAHREN")},
+    {COMPOUND_STRING("{TM_DE}HOW TO TURN$LENKEN")},
+    {COMPOUND_STRING("{TM_DE}SANDY SLOPES$SANDHÄNGE")},
     {gText_Exit},
 };
 
@@ -234,67 +234,67 @@ static const struct MenuAction MultichoiceList_AcroBikeInfo[] =
 {
     {COMPOUND_STRING("WHEELIES")},
     {COMPOUND_STRING("BUNNY-HOPS")},
-    {COMPOUND_STRING("JUMP")},
+    {COMPOUND_STRING("{TM_DE}JUMP$SPRUNG")},
     {gText_Exit},
 };
 
 static const struct MenuAction MultichoiceList_Satisfaction[] =
 {
-    {COMPOUND_STRING("Satisfied")},
-    {COMPOUND_STRING("Dissatisfied")},
+    {COMPOUND_STRING("{TM_DE}Satisfied$Zufrieden")},
+    {COMPOUND_STRING("{TM_DE}Dissatisfied$Unzufrieden")},
 };
 
 static const struct MenuAction MultichoiceList_SternDeepSea[] =
 {
-    {COMPOUND_STRING("DEEPSEATOOTH")},
-    {COMPOUND_STRING("DEEPSEASCALE")},
+    {COMPOUND_STRING("{TM_DE}DEEPSEATOOTH$ABYSSZAHN")},
+    {COMPOUND_STRING("{TM_DE}DEEPSEASCALE$ABYSSPLATTE")},
     {gText_Exit},
 };
 
 static const struct MenuAction MultichoiceList_UnusedAshVendor[] =
 {
-    {COMPOUND_STRING("BLUE FLUTE")},
-    {COMPOUND_STRING("YELLOW FLUTE")},
-    {COMPOUND_STRING("RED FLUTE")},
-    {COMPOUND_STRING("WHITE FLUTE")},
-    {COMPOUND_STRING("BLACK FLUTE")},
-    {COMPOUND_STRING("GLASS CHAIR")},
-    {COMPOUND_STRING("GLASS DESK")},
+    {COMPOUND_STRING("{TM_DE}BLUE FLUTE$BLAUE FLÖTE")},
+    {COMPOUND_STRING("{TM_DE}YELLOW FLUTE$GELBE FLÖTE")},
+    {COMPOUND_STRING("{TM_DE}RED FLUTE$ROTE FLÖTE")},
+    {COMPOUND_STRING("{TM_DE}WHITE FLUTE$WEISSE FLÖTE")},
+    {COMPOUND_STRING("{TM_DE}BLACK FLUTE$SCHWARZE FLÖTE")},
+    {COMPOUND_STRING("{TM_DE}GLASS CHAIR$GLASSTUHL")},
+    {COMPOUND_STRING("{TM_DE}GLASS DESK$GLASTISCH")},
     {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_GameCornerDolls[] =
 {
-    {COMPOUND_STRING("TREECKO DOLL 1,000 COINS")},
-    {COMPOUND_STRING("TORCHIC DOLL 1,000 COINS")},
-    {COMPOUND_STRING("MUDKIP DOLL   1,000 COINS")},
+    {COMPOUND_STRING("{TM_DE}TREECKO DOLL 1,000 COINS$GECKARBOR-PUPPE 1.000 JETONS")},
+    {COMPOUND_STRING("{TM_DE}TORCHIC DOLL 1,000 COINS$FLEMMLI-PUPPE 1.000 JETONS")},
+    {COMPOUND_STRING("{TM_DE}MUDKIP DOLL   1,000 COINS$HYDROPI-PUPPE 1.000 JETONS")},
     {gText_Exit},
 };
 
 static const struct MenuAction MultichoiceList_GameCornerTMs[] =
 {
-    {COMPOUND_STRING("TM32{CLEAR_TO 72}1,500 COINS")},
-    {COMPOUND_STRING("TM29{CLEAR_TO 72}3,500 COINS")},
-    {COMPOUND_STRING("TM35{CLEAR_TO 72}4,000 COINS")},
-    {COMPOUND_STRING("TM24{CLEAR_TO 72}4,000 COINS")},
-    {COMPOUND_STRING("TM13{CLEAR_TO 72}4,000 COINS")},
+    {COMPOUND_STRING("{TM_DE}TM32{CLEAR_TO 72}1,500 COINS$TM32{CLEAR_TO 72}1.500 JETONS")},
+    {COMPOUND_STRING("{TM_DE}TM29{CLEAR_TO 72}3,500 COINS$TM29{CLEAR_TO 72}3.500 JETONS")},
+    {COMPOUND_STRING("{TM_DE}TM35{CLEAR_TO 72}4,000 COINS$TM35{CLEAR_TO 72}4.000 JETONS")},
+    {COMPOUND_STRING("{TM_DE}TM24{CLEAR_TO 72}4,000 COINS$TM24{CLEAR_TO 72}4.000 JETONS")},
+    {COMPOUND_STRING("{TM_DE}TM13{CLEAR_TO 72}4,000 COINS$TM13{CLEAR_TO 72}4.000 JETONS")},
     {gText_Exit},
 };
 
 static const struct MenuAction MultichoiceList_GameCornerCoins[] =
 {
-    {COMPOUND_STRING("  50 COINS    ¥1,000")},
-    {COMPOUND_STRING("500 COINS  ¥10,000")},
+    {COMPOUND_STRING("{TM_DE}  50 COINS    ¥1,000$  50 JETONS    ¥1.000")},
+    {COMPOUND_STRING("{TM_DE}500 COINS  ¥10,000$500 JETONS  ¥10.000")},
     {gText_Exit},
 };
 
 static const struct MenuAction MultichoiceList_HowsFishing[] =
 {
-    {COMPOUND_STRING("Excellent")},
-    {COMPOUND_STRING("Not so good")},
+    {COMPOUND_STRING("{TM_DE}Excellent$Ausgezeichnet")},
+    {COMPOUND_STRING("{TM_DE}Not so good$Nicht so gut")},
 };
 
-const u8 gText_LilycoveCity[] = _("LILYCOVE CITY");
+const u8 gText_LilycoveCity[] = _("{TM_DE}LILYCOVE CITY$SEEGRASULB CITY");
 
 static const struct MenuAction MultichoiceList_SSTidalSlateportWithBF[] =
 {
@@ -312,8 +312,8 @@ static const struct MenuAction MultichoiceList_SSTidalBattleFrontier[] =
 
 static const struct MenuAction MultichoiceList_RightLeft[] =
 {
-    {COMPOUND_STRING("Right")},
-    {COMPOUND_STRING("Left")},
+    {COMPOUND_STRING("{TM_DE}Right$Rechts")},
+    {COMPOUND_STRING("{TM_DE}Left$Links")},
 };
 
 static const struct MenuAction MultichoiceList_SSTidalSlateportNoBF[] =
@@ -332,10 +332,10 @@ static const struct MenuAction MultichoiceList_Floors[] =
     {gText_Exit},
 };
 
-const u8 gText_RedShard[] = _("RED SHARD");
-const u8 gText_YellowShard[] = _("YELLOW SHARD");
-const u8 gText_BlueShard[] = _("BLUE SHARD");
-const u8 gText_GreenShard[] = _("GREEN SHARD");
+const u8 gText_RedShard[] = _("{TM_DE}RED SHARD$PURPURSTÜCK");
+const u8 gText_YellowShard[] = _("{TM_DE}YELLOW SHARD$GELBSTÜCK");
+const u8 gText_BlueShard[] = _("{TM_DE}BLUE SHARD$INDIGOSTÜCK");
+const u8 gText_GreenShard[] = _("{TM_DE}GREEN SHARD$GRÜNSTÜCK");
 
 static const struct MenuAction MultichoiceList_ShardsR[] =
 {
@@ -444,12 +444,12 @@ static const struct MenuAction MultichoiceList_ShardsRYBG[] =
     {gText_Exit},
 };
 
-const u8 gText_Opponent[] = _("OPPONENT");
-const u8 gText_Tourney_Tree[] = _("TOURNEY TREE");
-const u8 gText_ReadyToStart[] = _("READY TO START");
-const u8 gText_Record2[] = _("RECORD");
-const u8 gText_Rest[] = _("REST");
-const u8 gText_Retire[] = _("RETIRE");
+const u8 gText_Opponent[] = _("{TM_DE}OPPONENT$GEGNER");
+const u8 gText_Tourney_Tree[] = _("{TM_DE}TOURNEY TREE$TURNIERPLAN");
+const u8 gText_ReadyToStart[] = _("{TM_DE}READY TO START$BEREIT");
+const u8 gText_Record2[] = _("{TM_DE}RECORD$REKORD");
+const u8 gText_Rest[] = _("{TM_DE}REST$PAUSE");
+const u8 gText_Retire[] = _("{TM_DE}RETIRE$AUFGEBEN");
 
 static const struct MenuAction MultichoiceList_TourneyWithRecord[] =
 {
@@ -472,13 +472,13 @@ static const struct MenuAction MultichoiceList_TourneyNoRecord[] =
 
 static const struct MenuAction MultichoiceList_Tent[] =
 {
-    {COMPOUND_STRING("RED TENT")},
-    {COMPOUND_STRING("BLUE TENT")},
+    {COMPOUND_STRING("{TM_DE}RED TENT$ROTES ZELT")},
+    {COMPOUND_STRING("{TM_DE}BLUE TENT$BLAUES ZELT")},
 };
 
-const u8 gText_TradeCenter[] = _("TRADE CENTER");
-const u8 gText_Colosseum[] = _("COLOSSEUM");
-const u8 gText_RecordCorner[] = _("RECORD CORNER");
+const u8 gText_TradeCenter[] = _("{TM_DE}TRADE CENTER$TAUSCHCENTER");
+const u8 gText_Colosseum[] = _("{TM_DE}COLOSSEUM$KOLOSSEUM");
+const u8 gText_RecordCorner[] = _("{TM_DE}RECORD CORNER$REKORDECKE");
 
 static const struct MenuAction MultichoiceList_LinkServicesNoBerry[] =
 {
@@ -497,14 +497,14 @@ static const struct MenuAction MultichoiceList_YesNoInfo[] =
 
 static const struct MenuAction MultichoiceList_BattleMode[] =
 {
-    {COMPOUND_STRING("SINGLE BATTLE")},
-    {COMPOUND_STRING("DOUBLE BATTLE")},
-    {COMPOUND_STRING("MULTI BATTLE")},
+    {COMPOUND_STRING("{TM_DE}SINGLE BATTLE$EINZELKAMPF")},
+    {COMPOUND_STRING("{TM_DE}DOUBLE BATTLE$DOPPELKAMPF")},
+    {COMPOUND_STRING("{TM_DE}MULTI BATTLE$MULTIKAMPF")},
     {gText_Info2},
     {gText_Exit},
 };
 
-const u8 gText_BerryCrush3[] = _("BERRY CRUSH");
+const u8 gText_BerryCrush3[] = _("{TM_DE}BERRY CRUSH$BEERENPRESSE");
 
 static const struct MenuAction MultichoiceList_LinkServicesNoRecord[] =
 {
@@ -532,46 +532,46 @@ static const struct MenuAction MultichoiceList_LinkServicesNoRecordBerry[] =
 
 static const struct MenuAction MultichoiceList_WirelessMinigame[] =
 {
-    {COMPOUND_STRING("POKéMON JUMP")},
-    {COMPOUND_STRING("DODRIO BERRY-PICKING")},
+    {COMPOUND_STRING("{TM_DE}POKéMON JUMP$POKéMON-SPRUNG")},
+    {COMPOUND_STRING("{TM_DE}DODRIO BERRY-PICKING$DODRI-BEERENPFLÜCKEN")},
     {gText_Exit},
 };
 
 static const struct MenuAction MultichoiceList_LinkLeader[] =
 {
-    {COMPOUND_STRING("JOIN GROUP")},
-    {COMPOUND_STRING("BECOME LEADER")},
+    {COMPOUND_STRING("{TM_DE}JOIN GROUP$GRUPPE BEITRETEN")},
+    {COMPOUND_STRING("{TM_DE}BECOME LEADER$LEITER WERDEN")},
     {gText_Exit},
 };
 
 static const struct MenuAction MultichoiceList_ContestRank[] =
 {
-    {COMPOUND_STRING("NORMAL RANK")},
-    {COMPOUND_STRING("SUPER RANK")},
-    {COMPOUND_STRING("HYPER RANK")},
-    {COMPOUND_STRING("MASTER RANK")},
+    {COMPOUND_STRING("{TM_DE}NORMAL RANK$NORMALRANG")},
+    {COMPOUND_STRING("{TM_DE}SUPER RANK$SUPERRANG")},
+    {COMPOUND_STRING("{TM_DE}HYPER RANK$HYPERRANG")},
+    {COMPOUND_STRING("{TM_DE}MASTER RANK$MEISTERRANG")},
     {gText_Exit},
 };
 
 static const struct MenuAction MultichoiceList_FrontierItemChoose[] =
 {
-    {COMPOUND_STRING("BATTLE BAG")},
-    {COMPOUND_STRING("HELD ITEM")},
+    {COMPOUND_STRING("{TM_DE}BATTLE BAG$KAMPFBEUTEL")},
+    {COMPOUND_STRING("{TM_DE}HELD ITEM$TRAGE-ITEM")},
     {gText_Exit},
 };
 
 static const struct MenuAction MultichoiceList_LinkContestInfo[] =
 {
-    {COMPOUND_STRING("LINK CONTEST")},
-    {COMPOUND_STRING("ABOUT E-MODE")},
-    {COMPOUND_STRING("ABOUT G-MODE")},
+    {COMPOUND_STRING("{TM_DE}LINK CONTEST$LINK-WETTBEWERB")},
+    {COMPOUND_STRING("{TM_DE}ABOUT E-MODE$ZUM E-MODUS")},
+    {COMPOUND_STRING("{TM_DE}ABOUT G-MODE$ZUM G-MODUS")},
     {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_LinkContestMode[] =
 {
-    {COMPOUND_STRING("E-MODE")},
-    {COMPOUND_STRING("G-MODE")},
+    {COMPOUND_STRING("{TM_DE}E-MODE$E-MODUS")},
+    {COMPOUND_STRING("{TM_DE}G-MODE$G-MODUS")},
     {gText_Exit},
 };
 
@@ -589,9 +589,9 @@ static const struct MenuAction MultichoiceList_ForcedStartMenu[] =
 
 static const struct MenuAction MultichoiceList_FrontierGamblerBet[] =
 {
-    {COMPOUND_STRING("  5BP")},
-    {COMPOUND_STRING("10BP")},
-    {COMPOUND_STRING("15BP")},
+    {COMPOUND_STRING("{TM_DE}  5BP$  5 GP")},
+    {COMPOUND_STRING("{TM_DE}10BP$10 GP")},
+    {COMPOUND_STRING("{TM_DE}15BP$15 GP")},
     {gText_Exit},
 };
 
@@ -626,39 +626,39 @@ static const struct MenuAction MultichoiceList_UnusedSSTidal4[] =
 
 static const struct MenuAction MultichoiceList_Fossil[] =
 {
-    {COMPOUND_STRING("CLAW FOSSIL")},
-    {COMPOUND_STRING("ROOT FOSSIL")},
+    {COMPOUND_STRING("{TM_DE}CLAW FOSSIL$KLAUENFOSSIL")},
+    {COMPOUND_STRING("{TM_DE}ROOT FOSSIL$WURZELFOSSIL")},
     {gText_Exit},
 };
 
 static const struct MenuAction MultichoiceList_YesNo[] =
 {
     {gText_Yes},
-    {COMPOUND_STRING("NO")},
+    {COMPOUND_STRING("{TM_DE}NO$NEIN")},
 };
 
 static const struct MenuAction MultichoiceList_FrontierRules[] =
 {
-    {COMPOUND_STRING("TWO STYLES")},
+    {COMPOUND_STRING("{TM_DE}TWO STYLES$ZWEI STILE")},
     {COMPOUND_STRING("LV. 50")},
-    {COMPOUND_STRING("OPEN LEVEL")},
-    {COMPOUND_STRING("{PKMN} TYPE & NO.")},
-    {COMPOUND_STRING("HOLD ITEMS")},
+    {COMPOUND_STRING("{TM_DE}OPEN LEVEL$OFFENES LEVEL")},
+    {COMPOUND_STRING("{TM_DE}{PKMN} TYPE & NO.${PKMN}-TYP & NR.")},
+    {COMPOUND_STRING("{TM_DE}HOLD ITEMS$TRAGE-ITEMS")},
     {gText_Exit},
 };
 
 static const struct MenuAction MultichoiceList_FrontierPassInfo[] =
 {
-    {COMPOUND_STRING("SYMBOLS")},
-    {COMPOUND_STRING("RECORD")},
-    {COMPOUND_STRING("BATTLE PTS")},
+    {COMPOUND_STRING("{TM_DE}SYMBOLS$SYMBOLE")},
+    {COMPOUND_STRING("{TM_DE}RECORD$REKORD")},
+    {COMPOUND_STRING("{TM_DE}BATTLE PTS$GEWINNPUNKTE")},
     {gText_Exit},
 };
 
-const u8 gText_BattleRules[] = _("BATTLE RULES");
-const u8 gText_JudgeMind[] = _("JUDGE: MIND");
-const u8 gText_JudgeSkill[] = _("JUDGE: SKILL");
-const u8 gText_JudgeBody[] = _("JUDGE: BODY");
+const u8 gText_BattleRules[] = _("{TM_DE}BATTLE RULES$KAMPFREGELN");
+const u8 gText_JudgeMind[] = _("{TM_DE}JUDGE: MIND$WERTUNG: GEIST");
+const u8 gText_JudgeSkill[] = _("{TM_DE}JUDGE: SKILL$WERTUNG: TECHNIK");
+const u8 gText_JudgeBody[] = _("{TM_DE}JUDGE: BODY$WERTUNG: KÖRPER");
 
 static const struct MenuAction MultichoiceList_BattleArenaRules[] =
 {
@@ -671,25 +671,25 @@ static const struct MenuAction MultichoiceList_BattleArenaRules[] =
 
 static const struct MenuAction MultichoiceList_BattleTowerRules[] =
 {
-    {COMPOUND_STRING("TOWER INFO")},
-    {COMPOUND_STRING("BATTLE {PKMN}")},
-    {COMPOUND_STRING("BATTLE SALON")},
+    {COMPOUND_STRING("{TM_DE}TOWER INFO$TURM-INFO")},
+    {COMPOUND_STRING("{TM_DE}BATTLE {PKMN}$KAMPF-{PKMN}")},
+    {COMPOUND_STRING("{TM_DE}BATTLE SALON$KAMPFSALON")},
     {COMPOUND_STRING("MULTI-LINK")},
     {gText_Exit},
 };
 
 static const struct MenuAction MultichoiceList_BattleDomeRules[] =
 {
-    {COMPOUND_STRING("MATCHUP")},
-    {COMPOUND_STRING("TOURNEY TREE")},
-    {COMPOUND_STRING("DOUBLE KO")},
+    {COMPOUND_STRING("{TM_DE}MATCHUP$PAARUNGEN")},
+    {COMPOUND_STRING("{TM_DE}TOURNEY TREE$TURNIERPLAN")},
+    {COMPOUND_STRING("{TM_DE}DOUBLE KO$DOPPEL-K.O.")},
     {gText_Exit},
 };
 
-const u8 gText_BasicRules[] = _("BASIC RULES");
-const u8 gText_SwapPartners[] = _("SWAP: PARTNER");
-const u8 gText_SwapNumber[] = _("SWAP: NUMBER");
-const u8 gText_SwapNotes[] = _("SWAP: NOTES");
+const u8 gText_BasicRules[] = _("{TM_DE}BASIC RULES$GRUNDREGELN");
+const u8 gText_SwapPartners[] = _("{TM_DE}SWAP: PARTNER$TAUSCH: PARTNER");
+const u8 gText_SwapNumber[] = _("{TM_DE}SWAP: NUMBER$TAUSCH: ANZAHL");
+const u8 gText_SwapNotes[] = _("{TM_DE}SWAP: NOTES$TAUSCH: HINWEISE");
 
 static const struct MenuAction MultichoiceList_BattleFactoryRules[] =
 {
@@ -697,7 +697,7 @@ static const struct MenuAction MultichoiceList_BattleFactoryRules[] =
     {gText_SwapPartners},
     {gText_SwapNumber},
     {gText_SwapNotes},
-    {COMPOUND_STRING("OPEN LEVEL")},
+    {COMPOUND_STRING("{TM_DE}OPEN LEVEL$OFFENES LEVEL")},
     {gText_Exit},
 };
 
@@ -713,22 +713,22 @@ static const struct MenuAction MultichoiceList_BattlePalaceRules[] =
 
 static const struct MenuAction MultichoiceList_BattlePyramidRules[] =
 {
-    {COMPOUND_STRING("PYRAMID: POKéMON")},
-    {COMPOUND_STRING("PYRAMID: TRAINERS")},
-    {COMPOUND_STRING("PYRAMID: MAZE")},
-    {COMPOUND_STRING("BATTLE BAG")},
+    {COMPOUND_STRING("{TM_DE}PYRAMID: POKéMON$PYRAMIDE: POKéMON")},
+    {COMPOUND_STRING("{TM_DE}PYRAMID: TRAINERS$PYRAMIDE: TRAINER")},
+    {COMPOUND_STRING("{TM_DE}PYRAMID: MAZE$PYRAMIDE: LABYRINTH")},
+    {COMPOUND_STRING("{TM_DE}BATTLE BAG$KAMPFBEUTEL")},
     {gText_Exit},
 };
 
 static const struct MenuAction MultichoiceList_BattlePikeRules[] =
 {
-    {COMPOUND_STRING("POKéNAV AND BAG")},
-    {COMPOUND_STRING("HELD ITEMS")},
-    {COMPOUND_STRING("POKéMON ORDER")},
+    {COMPOUND_STRING("{TM_DE}POKéNAV AND BAG$POKéNAV UND BEUTEL")},
+    {COMPOUND_STRING("{TM_DE}HELD ITEMS$TRAGE-ITEMS")},
+    {COMPOUND_STRING("{TM_DE}POKéMON ORDER$POKéMON-REIHENFOLGE")},
     {gText_Exit},
 };
 
-const u8 gText_GoOn[] = _("GO ON");
+const u8 gText_GoOn[] = _("{TM_DE}GO ON$WEITER");
 
 static const struct MenuAction MultichoiceList_GoOnRecordRestRetire[] =
 {
@@ -760,24 +760,24 @@ static const struct MenuAction MultichoiceList_GoOnRetire[] =
 
 static const struct MenuAction MultichoiceList_TVLati[] =
 {
-    {COMPOUND_STRING("RED")},
-    {COMPOUND_STRING("BLUE")},
+    {COMPOUND_STRING("{TM_DE}RED$ROT")},
+    {COMPOUND_STRING("{TM_DE}BLUE$BLAU")},
 };
 
 static const struct MenuAction MultichoiceList_BattleTowerFeelings[] =
 {
-    {COMPOUND_STRING("I'll battle now!")},
-    {COMPOUND_STRING("I won!")},
-    {COMPOUND_STRING("I lost!")},
-    {COMPOUND_STRING("I won't tell.")},
+    {COMPOUND_STRING("{TM_DE}I'll battle now!$Ich kämpfe jetzt!")},
+    {COMPOUND_STRING("{TM_DE}I won!$Gewonnen!")},
+    {COMPOUND_STRING("{TM_DE}I lost!$Verloren!")},
+    {COMPOUND_STRING("{TM_DE}I won't tell.$Sage ich nicht.")},
 };
 
 static const struct MenuAction MultichoiceList_WheresRayquaza[] =
 {
-    {COMPOUND_STRING("CAVE OF ORIGIN")},
-    {COMPOUND_STRING("MT. PYRE")},
-    {COMPOUND_STRING("SKY PILLAR")},
-    {COMPOUND_STRING("Don't remember")},
+    {COMPOUND_STRING("{TM_DE}CAVE OF ORIGIN$URZEITHÖHLE")},
+    {COMPOUND_STRING("{TM_DE}MT. PYRE$PYROBERG")},
+    {COMPOUND_STRING("{TM_DE}SKY PILLAR$HIMMELSSÄULE")},
+    {COMPOUND_STRING("{TM_DE}Don't remember$Weiß nicht mehr")},
 };
 
 static const struct MenuAction MultichoiceList_SlateportTentRules[] =
@@ -811,22 +811,22 @@ static const struct MenuAction MultichoiceList_TagMatchType[] =
 
 static const struct MenuAction MultichoiceList_BerryPlot[] =
 {
-    {COMPOUND_STRING("FERTILIZE")},
-    {COMPOUND_STRING("PLANT BERRY")},
+    {COMPOUND_STRING("{TM_DE}FERTILIZE$DÜNGEN")},
+    {COMPOUND_STRING("{TM_DE}PLANT BERRY$BEERE PFLANZEN")},
     {gText_Exit},
 };
 
 static const struct MenuAction sMultichoiceList_BikeShop[] = {
-    {COMPOUND_STRING("BICYCLE{CLEAR_TO 73}{FONT_SMALL}¥1,000,000")},
-    {COMPOUND_STRING("NO THANKS")}
+    {COMPOUND_STRING("{TM_DE}BICYCLE{CLEAR_TO 73}{FONT_SMALL}¥1,000,000$FAHRRAD{CLEAR_TO 73}{FONT_SMALL}¥1.000.000")},
+    {COMPOUND_STRING("{TM_DE}NO THANKS$NEIN, DANKE")}
 };
 
 static const struct MenuAction sMultichoiceList_Eeveelutions[] = {
-    {COMPOUND_STRING("EEVEE")},
-    {COMPOUND_STRING("FLAREON")},
-    {COMPOUND_STRING("JOLTEON")},
-    {COMPOUND_STRING("VAPOREON")},
-    {COMPOUND_STRING("Quit looking.")}
+    {COMPOUND_STRING("{TM_DE}EEVEE$EVOLI")},
+    {COMPOUND_STRING("{TM_DE}FLAREON$FLAMARA")},
+    {COMPOUND_STRING("{TM_DE}JOLTEON$BLITZA")},
+    {COMPOUND_STRING("{TM_DE}VAPOREON$AQUANA")},
+    {COMPOUND_STRING("{TM_DE}Quit looking.$Nicht mehr ansehen.")}
 };
 
 static const u8 gText_SeviiIslands[] = _("SEVII ISLANDS");
@@ -905,7 +905,7 @@ static const struct MenuAction sMultichoiceList_SeagallopVermilion[] = {
     {gText_Exit}
 };
 
-const u8 sText_NoThanks[] = _("NO THANKS");
+const u8 sText_NoThanks[] = _("{TM_DE}NO THANKS$NEIN, DANKE");
 
 static const struct MenuAction sMultichoiceList_GameCornerPokemonPrizes[] = {
 #if defined(FIRERED)
@@ -971,9 +971,9 @@ static const struct MenuAction sMultichoiceList_CeladonVendingMachine[] = {
     {gText_Exit}
 };
 
-const u8 sText_FreshWater[] = _("FRESH WATER");
-const u8 sText_SodaPop[] = _("SODA POP");
-const u8 sText_Lemonade[] = _("LEMONADE");
+const u8 sText_FreshWater[] = _("{TM_DE}FRESH WATER$TAFELWASSER");
+const u8 sText_SodaPop[] = _("{TM_DE}SODA POP$SPRUDEL");
+const u8 sText_Lemonade[] = _("{TM_DE}LEMONADE$LIMONADE");
 
 static const struct MenuAction sMultichoiceList_ThirstyGirlFreshWater[] = {
     {sText_FreshWater},
@@ -1074,13 +1074,13 @@ static const struct MenuAction sMultichoiceList_TrainerTowerMode[] = {
 
 static const struct MenuAction sMultichoiceList_TrainerCardIconTint[] = {
     {gText_Normal},
-    {COMPOUND_STRING("BLACK")},
-    {COMPOUND_STRING("PINK")},
+    {COMPOUND_STRING("{TM_DE}BLACK$SCHWARZ")},
+    {COMPOUND_STRING("{TM_DE}PINK$ROSA")},
     {COMPOUND_STRING("SEPIA")}
 };
 
-static const u8 sText_Eggs[] = _("EGGS");
-static const u8 sText_Victories[] = _("VICTORIES");
+static const u8 sText_Eggs[] = _("{TM_DE}EGGS$EIER");
+static const u8 sText_Victories[] = _("{TM_DE}VICTORIES$SIEGE");
 
 static const struct MenuAction sMultichoiceList_HOF_Quit[] = {
     {gText_HallOfFame},
@@ -1306,19 +1306,19 @@ const u8 *const gStdStrings[] =
     [STDSTRING_NORMAL] = gText_Normal,
     [STDSTRING_SUPER] = COMPOUND_STRING("SUPER"),
     [STDSTRING_HYPER] = COMPOUND_STRING("HYPER"),
-    [STDSTRING_MASTER] = COMPOUND_STRING("MASTER"),
+    [STDSTRING_MASTER] = COMPOUND_STRING("{TM_DE}MASTER$MEISTER"),
     [STDSTRING_COOL2] = COMPOUND_STRING("COOL"),
-    [STDSTRING_BEAUTY2] = COMPOUND_STRING("BEAUTY"),
-    [STDSTRING_CUTE2] = COMPOUND_STRING("CUTE"),
-    [STDSTRING_SMART2] = COMPOUND_STRING("SMART"),
-    [STDSTRING_TOUGH2] = COMPOUND_STRING("TOUGH"),
+    [STDSTRING_BEAUTY2] = COMPOUND_STRING("{TM_DE}BEAUTY$SCHÖNHEIT"),
+    [STDSTRING_CUTE2] = COMPOUND_STRING("{TM_DE}CUTE$SÜSS"),
+    [STDSTRING_SMART2] = COMPOUND_STRING("{TM_DE}SMART$KLUG"),
+    [STDSTRING_TOUGH2] = COMPOUND_STRING("{TM_DE}TOUGH$STARK"),
     [STDSTRING_ITEMS] = COMPOUND_STRING("ITEMS"),
-    [STDSTRING_KEYITEMS] = COMPOUND_STRING("KEY ITEMS"),
-    [STDSTRING_POKEBALLS] = COMPOUND_STRING("POKé BALLS"),
-    [STDSTRING_TMHMS] = COMPOUND_STRING("TMs & HMs"),
-    [STDSTRING_BERRIES] = COMPOUND_STRING("BERRIES"),
-    [STDSTRING_SINGLE] = COMPOUND_STRING("SINGLE"),
-    [STDSTRING_DOUBLE] = COMPOUND_STRING("DOUBLE"),
+    [STDSTRING_KEYITEMS] = COMPOUND_STRING("{TM_DE}KEY ITEMS$BASIS-ITEMS"),
+    [STDSTRING_POKEBALLS] = COMPOUND_STRING("{TM_DE}POKé BALLS$POKéBÄLLE"),
+    [STDSTRING_TMHMS] = COMPOUND_STRING("{TM_DE}TMs & HMs$TMs & VMs"),
+    [STDSTRING_BERRIES] = COMPOUND_STRING("{TM_DE}BERRIES$BEEREN"),
+    [STDSTRING_SINGLE] = COMPOUND_STRING("{TM_DE}SINGLE$EINZEL"),
+    [STDSTRING_DOUBLE] = COMPOUND_STRING("{TM_DE}DOUBLE$DOPPEL"),
     [STDSTRING_MULTI] = COMPOUND_STRING("MULTI"),
     [STDSTRING_MULTI_LINK] = COMPOUND_STRING("MULTI-LINK"),
     [STDSTRING_BATTLE_TOWER] = gText_BattleTower2,
@@ -1336,7 +1336,7 @@ const u8 *const gStdStrings[] =
     [STDSTRING_MARSH_BADGE]   = gText_Marshbadge,
     [STDSTRING_VOLCANO_BADGE] = gText_Volcanobadge,
     [STDSTRING_EARTH_BADGE]   = gText_Earthbadge,
-    [STDSTRING_COINS]         = COMPOUND_STRING("COINS"),
+    [STDSTRING_COINS]         = COMPOUND_STRING("{TM_DE}COINS$JETONS"),
 };
 
 static const u8 sLinkServicesMultichoiceIds[] =

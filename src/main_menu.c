@@ -265,16 +265,16 @@ static const u32 sTourmalinePlatform_Gfx[] = INCGFX_U32("graphics/tourmaline_bir
 static const u32 sTourmalinePlatform_Tilemap[] = INCGFX_U32("graphics/tourmaline_birch/platform.bin", ".smolTM");
 static const u16 sTourmalinePlatform_Pal[] = INCBIN_U16("graphics/tourmaline_birch/platform.gbapal");
 
-static const u8 gText_SaveFileCorrupted[] = _("The save file is corrupted. The\nprevious save file will be loaded.");
-static const u8 gText_SaveFileErased[] = _("The save file has been erased\ndue to corruption or damage.");
+static const u8 gText_SaveFileCorrupted[] = _("{TM_DE}The save file is corrupted. The\nprevious save file will be loaded.$Der Spielstand ist beschädigt. Der\nvorherige Spielstand wird geladen.");
+static const u8 gText_SaveFileErased[] = _("{TM_DE}The save file has been erased\ndue to corruption or damage.$Der Spielstand wurde wegen eines\nFehlers gelöscht.");
 static const u8 gJPText_No1MSubCircuit[] = _("1Mサブきばんが ささっていません！");
-static const u8 gText_BatteryRunDry[] = _("The internal battery has run dry.\nThe game can be played.\pHowever, clock-based events will\nno longer occur.");
+static const u8 gText_BatteryRunDry[] = _("{TM_DE}The internal battery has run dry.\nThe game can be played.\pHowever, clock-based events will\nno longer occur.$Die interne Batterie ist leer.\nDu kannst weiterspielen.\pZeitabhängige Ereignisse finden aber\nnicht mehr statt.");
 
-static const u8 gText_MainMenuNewGame[] = _("NEW GAME");
-static const u8 gText_MainMenuContinue[] = _("CONTINUE");
-static const u8 gText_MainMenuOption[] = _("OPTION");
-static const u8 gText_MainMenuMysteryGift[] = _("MYSTERY GIFT");
-static const u8 gText_WirelessNotConnected[] = _("The Wireless Adapter is not\nconnected.");
+static const u8 gText_MainMenuNewGame[] = _("{TM_DE}NEW GAME$NEUES SPIEL");
+static const u8 gText_MainMenuContinue[] = _("{TM_DE}CONTINUE$WEITER");
+static const u8 gText_MainMenuOption[] = _("{TM_DE}OPTION$OPTIONEN");
+static const u8 gText_MainMenuMysteryGift[] = _("{TM_DE}MYSTERY GIFT$GEHEIMGESCHENK");
+static const u8 gText_WirelessNotConnected[] = _("{TM_DE}The Wireless Adapter is not\nconnected.$Der Wireless Adapter ist nicht\nangeschlossen.");
 
 
 // Tourmaline: language choice at the start of a new game, and the German texts of the scene

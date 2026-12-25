@@ -14,7 +14,7 @@ Aide_EventScript_DeclineCheckMons::
 	end
 
 Aide_Text_HaventCaughtEnoughMonsForItem::
-	tm_de 56
+	tm_de 58
 	.string "Let's see…\n"
 	.string "Uh-oh! You have caught only\l"
 	.string "{STR_VAR_3} kinds of POKéMON!\p"
@@ -22,12 +22,12 @@ Aide_Text_HaventCaughtEnoughMonsForItem::
 	.string "if you want the {STR_VAR_2}.$"
 
 Aide_Text_GetEnoughMonsComeBackForItem::
-	tm_de 55
+	tm_de 57
 	.string "…Oh. I see.\p"
 	.string "When you get {STR_VAR_1} kinds of POKéMON,\n"
 	.string "come back for the {STR_VAR_2}.$"
 
 Aide_Text_DontHaveAnyRoomForItem::
-	tm_de 54
+	tm_de 56
 	.string "Oh! I see you don't have any\n"
 	.string "room for the {STR_VAR_2}.$"

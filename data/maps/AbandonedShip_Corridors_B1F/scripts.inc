@@ -88,6 +88,6 @@ AbandonedShip_Corridors_B1F_Text_InsertedStorageKey:
 	.string "but the door opened.$"
 
 AbandonedShip_Text_TheDoorIsOpen:
-	tm_de 53
+	tm_de 55
 	.string "The door is open.$"
 

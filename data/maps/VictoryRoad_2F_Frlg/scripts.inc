@@ -77,71 +77,71 @@ VictoryRoad_2F_EventScript_Vincent::
 	end
 
 VictoryRoad_2F_Text_DawsonIntro::
-	tm_de 5264
+	tm_de 5424
 	.string "If you can get through here,\n"
 	.string "you can go meet the ELITE FOUR.$"
 
 VictoryRoad_2F_Text_DawsonDefeat::
-	tm_de 5263
+	tm_de 5423
 	.string "No!\n"
 	.string "Unbelievable!$"
 
 VictoryRoad_2F_Text_DawsonPostBattle::
-	tm_de 5265
+	tm_de 5425
 	.string "I can beat you when it comes to\n"
 	.string "knowledge about POKéMON!$"
 
 VictoryRoad_2F_Text_DaisukeIntro::
-	tm_de 5261
+	tm_de 5421
 	.string "This here is VICTORY ROAD.\n"
 	.string "It's the final test for TRAINERS!$"
 
 VictoryRoad_2F_Text_DaisukeDefeat::
-	tm_de 5260
+	tm_de 5420
 	.string "Atcho!$"
 
 VictoryRoad_2F_Text_DaisukePostBattle::
-	tm_de 5262
+	tm_de 5422
 	.string "If you get stuck, try moving some\n"
 	.string "boulders around.$"
 
 VictoryRoad_2F_Text_NelsonIntro::
-	tm_de 5270
+	tm_de 5430
 	.string "Ah, so you wish to challenge the\n"
 	.string "ELITE FOUR?$"
 
 VictoryRoad_2F_Text_NelsonDefeat::
-	tm_de 5269
+	tm_de 5429
 	.string "You got me!$"
 
 VictoryRoad_2F_Text_NelsonPostBattle::
-	tm_de 5271
+	tm_de 5431
 	.string "{RIVAL} also came through here.$"
 
 VictoryRoad_2F_Text_VincentIntro::
-	tm_de 5273
+	tm_de 5433
 	.string "Come on!\n"
 	.string "I'll whip you!$"
 
 VictoryRoad_2F_Text_VincentDefeat::
-	tm_de 5272
+	tm_de 5432
 	.string "I got whipped!$"
 
 VictoryRoad_2F_Text_VincentPostBattle::
-	tm_de 5274
+	tm_de 5434
 	.string "You earned the right to be on\n"
 	.string "VICTORY ROAD…$"
 
 VictoryRoad_2F_Text_GregoryIntro::
-	tm_de 5267
+	tm_de 5427
 	.string "Is VICTORY ROAD too tough?$"
 
 VictoryRoad_2F_Text_GregoryDefeat::
-	tm_de 5266
+	tm_de 5426
 	.string "Well done!$"
 
 VictoryRoad_2F_Text_GregoryPostBattle::
-	tm_de 5268
+	tm_de 5428
 	.string "Many TRAINERS give up their\n"
 	.string "challenge here and go home.$"
 

@@ -22,6 +22,7 @@ void DynamicPlaceholderTextUtil_SetPlaceholderPtr(u8 idx, const u8 *ptr)
 
 u8 *DynamicPlaceholderTextUtil_ExpandPlaceholders(u8 *dest, const u8 *src)
 {
+    src = Tourmaline_Localize(src);
     while (*src != EOS)
     {
         if (*src != CHAR_DYNAMIC)

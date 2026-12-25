@@ -12,22 +12,22 @@ MagmaHideout_3F_1R_EventScript_Grunt16::
 	end
 
 MagmaHideout_3F_1R_Text_Grunt9Intro:
-	tm_de 1285
+	tm_de 1316
 	.string "What did I do to deserve this guard\n"
 	.string "posting?\p"
 	.string "My left ear is burning up!$"
 
 MagmaHideout_3F_1R_Text_Grunt9Defeat:
-	tm_de 1284
+	tm_de 1315
 	.string "I'm getting heat exhaustion…$"
 
 MagmaHideout_3F_1R_Text_Grunt9PostBattle:
-	tm_de 1286
+	tm_de 1317
 	.string "Do you think it's odd that we're wearing\n"
 	.string "hoods in this magma-filled volcano?$"
 
 MagmaHideout_3F_1R_Text_Grunt16Intro:
-	tm_de 1282
+	tm_de 1313
 	.string "We joined so we can help our leader\n"
 	.string "achieve his fantastic vision.\p"
 	.string "I don't care if you're with TEAM AQUA\n"
@@ -36,12 +36,12 @@ MagmaHideout_3F_1R_Text_Grunt16Intro:
 	.string "away with it!$"
 
 MagmaHideout_3F_1R_Text_Grunt16Defeat:
-	tm_de 1281
+	tm_de 1312
 	.string "Oh, no!\n"
 	.string "You're not to be trusted at all!$"
 
 MagmaHideout_3F_1R_Text_Grunt16PostBattle:
-	tm_de 1283
+	tm_de 1314
 	.string "Listen to me.\n"
 	.string "TEAM MAGMA is right!\p"
 	.string "Don't listen to TEAM AQUA.\n"

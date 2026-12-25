@@ -84,15 +84,15 @@ Route112_CableCarStation_Movement_ExitCableCar:
 	step_end
 
 Route112_CableCarStation_Text_CableCarReadyGetOn:
-	tm_de 3209
+	tm_de 3312
 	.string "The CABLE CAR is ready to go up.\n"
 	.string "Would you like to be on it?$"
 
 Route112_CableCarStation_Text_StepThisWay:
-	tm_de 3211
+	tm_de 3314
 	.string "Please step this way.$"
 
 Route112_CableCarStation_Text_RideAnotherTime:
-	tm_de 3210
+	tm_de 3313
 	.string "Please ride with us another time.$"
 

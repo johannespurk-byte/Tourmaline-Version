@@ -44,42 +44,42 @@ CoraliaIsle_Home_Hall_EventScript_Shoes::
 	end
 
 CoraliaIsle_Home_Hall_Text_DoorLocked:
-	tm_de 315
+	tm_de 336
 	.string "This is MOM and DAD's room.\p"
 	.string "…It's locked!$"
 
 CoraliaIsle_Home_Hall_Text_DoorOpen:
-	tm_de 316
+	tm_de 337
 	.string "This is MOM and DAD's room.\p"
 	.string "The key is in the door. It's open!$"
 
 CoraliaIsle_Home_Hall_Text_PictureMareep:
-	tm_de 319
+	tm_de 340
 	.string "A picture of a MAREEP on a flower\n"
 	.string "meadow.\p"
 	.string "Its wool looks so soft that you\n"
 	.string "want to touch it.$"
 
 CoraliaIsle_Home_Hall_Text_PictureGastly:
-	tm_de 318
+	tm_de 339
 	.string "A picture of a GASTLY at the\n"
 	.string "graveyard.\p"
 	.string "…Did it just wink at you?$"
 
 CoraliaIsle_Home_Hall_Text_PicturePidgey:
-	tm_de 320
+	tm_de 341
 	.string "A picture of a PIDGEY on the roof\n"
 	.string "of a house.\p"
 	.string "It's enjoying the last rays of the\n"
 	.string "sun.$"
 
 CoraliaIsle_Home_Hall_Text_Flowers:
-	tm_de 317
+	tm_de 338
 	.string "Fresh flowers from the garden. MOM\n"
 	.string "picked them this morning.$"
 
 CoraliaIsle_Home_Hall_Text_Shoes:
-	tm_de 321
+	tm_de 342
 	.string "The shoes of the whole family,\n"
 	.string "neatly in a row.\p"
 	.string "…Well, almost.$"

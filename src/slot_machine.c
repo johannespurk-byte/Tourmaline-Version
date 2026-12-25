@@ -650,11 +650,11 @@ static void SpriteCB_ReelTimeDuck(struct Sprite *);
 static void SpriteCB_ReelTimeSmoke(struct Sprite *);
 static void SpriteCB_PikaPowerBolt(struct Sprite *);
 
-static const u8 sText_QuitTheGame[] = _("Quit the game?");
-static const u8 sText_YouveGot9999Coins[] = _("You've got 9,999 COINS.");
-static const u8 sText_YouveRunOutOfCoins[] = _("You've run out of COINS.\nGame over!");
-static const u8 sText_YouDontHaveThreeCoins[] = _("You don't have three COINS.");
-static const u8 sText_ReelTimeHelp[] = _("REEL TIME\nHere's your chance to take\naim and nail marks!\nReel Time continues for the\nawarded number of spins.\nIt all ends on a Big Bonus.");
+static const u8 sText_QuitTheGame[] = _("{TM_DE}Quit the game?$Spiel beenden?");
+static const u8 sText_YouveGot9999Coins[] = _("{TM_DE}You've got 9,999 COINS.$Du hast 9.999 JETONS.");
+static const u8 sText_YouveRunOutOfCoins[] = _("{TM_DE}You've run out of COINS.\nGame over!$Du hast keine JETONS mehr.\nDas Spiel ist aus!");
+static const u8 sText_YouDontHaveThreeCoins[] = _("{TM_DE}You don't have three COINS.$Du hast keine drei JETONS.");
+static const u8 sText_ReelTimeHelp[] = _("{TM_DE}REEL TIME\nHere's your chance to take\naim and nail marks!\nReel Time continues for the\nawarded number of spins.\nIt all ends on a Big Bonus.$REEL TIME\nJetzt kannst du genau zielen\nund Treffer landen!\nSie gilt für die gewonnene\nAnzahl an Drehungen.\nEin großer Bonus beendet sie.");
 
 // Ewram variables
 static EWRAM_DATA u16 *sMenuGfx = NULL;

@@ -151,15 +151,15 @@ struct Trainer
 
 struct TrainerClass
 {
-    u8 name[13];
+    const u8 *name;
     u8 money;
     u16 ball;
 };
 
 struct TypeInfo
 {
-    u8 name[TYPE_NAME_LENGTH + 1];
-    u8 generic[17];
+    u8 name[24]; // English and German: {TM_DE}Fire$Feuer
+    const u8 *generic;
     u8 palette;
     u16 zMove;
     u16 maxMove;

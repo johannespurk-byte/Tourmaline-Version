@@ -1,5 +1,7 @@
 # Tourmaline: short German ability descriptions (one line) where the official ones do not fit.
 HAND_ABILITIES = {
+    'OVERCOAT': 'Schützt vor Wetter und Puder.',
+    'ICE_FACE': 'Hagel/Schnee erneuert das Eis.',
     'NONE': 'Keine Fähigkeit.',
     'TANGLED_FEET': 'Mehr Fluchtwert bei Verwirrung.',
     'RIVALRY': 'Stärker gegen gleiches Geschlecht.',

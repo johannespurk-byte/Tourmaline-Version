@@ -32,95 +32,95 @@ VictoryRoad_B2F_EventScript_Dianne::
 	end
 
 VictoryRoad_B2F_Text_VitoIntro:
-	tm_de 5326
+	tm_de 5486
 	.string "I trained together with my whole family,\n"
 	.string "every one of us!\l"
 	.string "I'm not losing to anyone!$"
 
 VictoryRoad_B2F_Text_VitoDefeat:
-	tm_de 5325
+	tm_de 5485
 	.string "Better than my family?!\n"
 	.string "Is that possible?!$"
 
 VictoryRoad_B2F_Text_VitoPostBattle:
-	tm_de 5327
+	tm_de 5487
 	.string "I was better than everyone in my\n"
 	.string "family. I've never lost before…\p"
 	.string "I've lost my confidence…\n"
 	.string "Maybe I'll go home…$"
 
 VictoryRoad_B2F_Text_OwenIntro:
-	tm_de 5323
+	tm_de 5483
 	.string "I'd heard that there was a tough\n"
 	.string "little kid around. Do they mean you?$"
 
 VictoryRoad_B2F_Text_OwenDefeat:
-	tm_de 5322
+	tm_de 5482
 	.string "The little shrimp is tough!$"
 
 VictoryRoad_B2F_Text_OwenPostBattle:
-	tm_de 5324
+	tm_de 5484
 	.string "The rumors I heard, that tough little\n"
 	.string "kid is from PETALBURG CITY.$"
 
 VictoryRoad_B2F_Text_CarolineIntro:
-	tm_de 5311
+	tm_de 5471
 	.string "You must be getting a little tired.$"
 
 VictoryRoad_B2F_Text_CarolineDefeat:
-	tm_de 5310
+	tm_de 5470
 	.string "No signs of tiring at all!$"
 
 VictoryRoad_B2F_Text_CarolinePostBattle:
-	tm_de 5312
+	tm_de 5472
 	.string "VICTORY ROAD and the POKéMON LEAGUE\n"
 	.string "are long and grueling challenges.\l"
 	.string "Beware of fatigue!$"
 
 VictoryRoad_B2F_Text_JulieIntro:
-	tm_de 5320
+	tm_de 5480
 	.string "You shouldn't get complacent just\n"
 	.string "because you have a lot of GYM BADGES.\p"
 	.string "There's always going to be someone\n"
 	.string "who's better than you!$"
 
 VictoryRoad_B2F_Text_JulieDefeat:
-	tm_de 5319
+	tm_de 5479
 	.string "You're better than me!$"
 
 VictoryRoad_B2F_Text_JuliePostBattle:
-	tm_de 5321
+	tm_de 5481
 	.string "Gaze on your collected BADGES and\n"
 	.string "remember the TRAINERS you've faced.$"
 
 VictoryRoad_B2F_Text_FelixIntro:
-	tm_de 5317
+	tm_de 5477
 	.string "I've come this far, but the tension's\n"
 	.string "giving me awful stomach pain…$"
 
 VictoryRoad_B2F_Text_FelixDefeat:
-	tm_de 5316
+	tm_de 5476
 	.string "Ooh…\n"
 	.string "It hurts…$"
 
 VictoryRoad_B2F_Text_FelixPostBattle:
-	tm_de 5318
+	tm_de 5478
 	.string "I can't help getting all tense knowing\n"
 	.string "that I'm nearing the POKéMON LEAGUE.\p"
 	.string "It's all I can do to feign calm.$"
 
 VictoryRoad_B2F_Text_DianneIntro:
-	tm_de 5314
+	tm_de 5474
 	.string "The elite among the elite gather in\n"
 	.string "this cave.\p"
 	.string "How are you finding it?$"
 
 VictoryRoad_B2F_Text_DianneDefeat:
-	tm_de 5313
+	tm_de 5473
 	.string "Not rattled in the least bit!$"
 
 VictoryRoad_B2F_Text_DiannePostBattle:
-	tm_de 5315
+	tm_de 5475
 	.string "You do have guts! I like that!\n"
 	.string "Keep it going!$"
 

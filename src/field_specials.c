@@ -172,21 +172,21 @@ static u16 SampleResortGorgeousReward(void);
 static void Task_ShakeScreen(u8 taskId);
 static void Task_EndScreenShake(u8 taskId);
 
-static const u8 sText_BigGuy[] = _("Big guy");
-static const u8 sText_BigGirl[] = _("Big girl");
-static const u8 sText_Son[] = _("son");
-static const u8 sText_Daughter[] = _("daughter");
-static const u8 sText_99TimesPlus[] = _("99 times +");
-static const u8 sText_1MinutePlus[] = _("1 minute +");
-static const u8 sText_SpaceSeconds[] = _(" seconds");
-static const u8 sText_SpaceTimes[] = _(" time(s)");
+static const u8 sText_BigGuy[] = _("{TM_DE}Big guy$Großer");
+static const u8 sText_BigGirl[] = _("{TM_DE}Big girl$Große");
+static const u8 sText_Son[] = _("{TM_DE}son$Sohn");
+static const u8 sText_Daughter[] = _("{TM_DE}daughter$Tochter");
+static const u8 sText_99TimesPlus[] = _("{TM_DE}99 times +$99-mal +");
+static const u8 sText_1MinutePlus[] = _("{TM_DE}1 minute +$1 Minute +");
+static const u8 sText_SpaceSeconds[] = _("{TM_DE} seconds$ Sekunden");
+static const u8 sText_SpaceTimes[] = _("{TM_DE} time(s)$-mal");
 
-static const u8 sText_Wallace[] = _("WALLACE");
-static const u8 sText_Steven[] = _("STEVEN");
-static const u8 sText_Brawly[] = _("BRAWLY");
-static const u8 sText_Winona[] = _("WINONA");
-static const u8 sText_Phoebe[] = _("PHOEBE");
-static const u8 sText_Glacia[] = _("GLACIA");
+static const u8 sText_Wallace[] = _("{TM_DE}WALLACE$WASSILI");
+static const u8 sText_Steven[] = _("{TM_DE}STEVEN$TROY");
+static const u8 sText_Brawly[] = _("{TM_DE}BRAWLY$KAMILLO");
+static const u8 sText_Winona[] = _("{TM_DE}WINONA$WIBKE");
+static const u8 sText_Phoebe[] = _("{TM_DE}PHOEBE$ANTONIA");
+static const u8 sText_Glacia[] = _("{TM_DE}GLACIA$FROSINA");
 
 void Special_ShowDiploma(void)
 {
@@ -2511,28 +2511,28 @@ static const u8 *const sScrollableMultichoiceOptions[][MAX_SCROLL_MULTI_LENGTH] 
     },
     [SCROLL_MULTI_GLASS_WORKSHOP_VENDOR] =
     {
-        COMPOUND_STRING("BLUE FLUTE"),
-        COMPOUND_STRING("YELLOW FLUTE"),
-        COMPOUND_STRING("RED FLUTE"),
-        COMPOUND_STRING("WHITE FLUTE"),
-        COMPOUND_STRING("BLACK FLUTE"),
-        COMPOUND_STRING("PRETTY CHAIR"),
-        COMPOUND_STRING("PRETTY DESK"),
+        COMPOUND_STRING("{TM_DE}BLUE FLUTE$BLAUE FLÖTE"),
+        COMPOUND_STRING("{TM_DE}YELLOW FLUTE$GELBE FLÖTE"),
+        COMPOUND_STRING("{TM_DE}RED FLUTE$ROTE FLÖTE"),
+        COMPOUND_STRING("{TM_DE}WHITE FLUTE$WEISSE FLÖTE"),
+        COMPOUND_STRING("{TM_DE}BLACK FLUTE$SCHWARZE FLÖTE"),
+        COMPOUND_STRING("{TM_DE}PRETTY CHAIR$GLASSTUHL"),
+        COMPOUND_STRING("{TM_DE}PRETTY DESK$GLASTISCH"),
         gText_Exit
     },
     [SCROLL_MULTI_POKEMON_FAN_CLUB_RATER] =
     {
-        COMPOUND_STRING("0 pts"),
-        COMPOUND_STRING("10 pts"),
-        COMPOUND_STRING("20 pts"),
-        COMPOUND_STRING("30 pts"),
-        COMPOUND_STRING("40 pts"),
-        COMPOUND_STRING("50 pts"),
-        COMPOUND_STRING("60 pts"),
-        COMPOUND_STRING("70 pts"),
-        COMPOUND_STRING("80 pts"),
-        COMPOUND_STRING("90 pts"),
-        COMPOUND_STRING("100 pts"),
+        COMPOUND_STRING("{TM_DE}0 pts$0 Pkt."),
+        COMPOUND_STRING("{TM_DE}10 pts$10 Pkt."),
+        COMPOUND_STRING("{TM_DE}20 pts$20 Pkt."),
+        COMPOUND_STRING("{TM_DE}30 pts$30 Pkt."),
+        COMPOUND_STRING("{TM_DE}40 pts$40 Pkt."),
+        COMPOUND_STRING("{TM_DE}50 pts$50 Pkt."),
+        COMPOUND_STRING("{TM_DE}60 pts$60 Pkt."),
+        COMPOUND_STRING("{TM_DE}70 pts$70 Pkt."),
+        COMPOUND_STRING("{TM_DE}80 pts$80 Pkt."),
+        COMPOUND_STRING("{TM_DE}90 pts$90 Pkt."),
+        COMPOUND_STRING("{TM_DE}100 pts$100 Pkt."),
         COMPOUND_STRING("?")
     },
     [SCROLL_MULTI_BF_EXCHANGE_CORNER_DECOR_VENDOR_1] =
@@ -2583,17 +2583,17 @@ static const u8 *const sScrollableMultichoiceOptions[][MAX_SCROLL_MULTI_LENGTH] 
     },
     [SCROLL_MULTI_BERRY_POWDER_VENDOR] =
     {
-        COMPOUND_STRING("ENERGYPOWDER{CLEAR_TO 114}{FONT_SMALL}50"),
-        COMPOUND_STRING("ENERGY ROOT{CLEAR_TO 114}{FONT_SMALL}80"),
-        COMPOUND_STRING("HEAL POWDER{CLEAR_TO 114}{FONT_SMALL}50"),
-        COMPOUND_STRING("REVIVAL HERB{CLEAR_TO 108}{FONT_SMALL}300"),
-        COMPOUND_STRING("PROTEIN{CLEAR_TO 99}{FONT_SMALL}1,000"),
-        COMPOUND_STRING("IRON{CLEAR_TO 99}{FONT_SMALL}1,000"),
-        COMPOUND_STRING("CARBOS{CLEAR_TO 99}{FONT_SMALL}1,000"),
-        COMPOUND_STRING("CALCIUM{CLEAR_TO 99}{FONT_SMALL}1,000"),
-        COMPOUND_STRING("ZINC{CLEAR_TO 99}{FONT_SMALL}1,000"),
-        COMPOUND_STRING("HP UP{CLEAR_TO 99}{FONT_SMALL}1,000"),
-        COMPOUND_STRING("PP UP{CLEAR_TO 99}{FONT_SMALL}3,000"),
+        COMPOUND_STRING("{TM_DE}ENERGYPOWDER{CLEAR_TO 114}{FONT_SMALL}50$ENERGIESTAUB{CLEAR_TO 114}{FONT_SMALL}50"),
+        COMPOUND_STRING("{TM_DE}ENERGY ROOT{CLEAR_TO 114}{FONT_SMALL}80$KRAFTWURZEL{CLEAR_TO 114}{FONT_SMALL}80"),
+        COMPOUND_STRING("{TM_DE}HEAL POWDER{CLEAR_TO 114}{FONT_SMALL}50$HEILPUDER{CLEAR_TO 114}{FONT_SMALL}50"),
+        COMPOUND_STRING("{TM_DE}REVIVAL HERB{CLEAR_TO 108}{FONT_SMALL}300$VITALKRAUT{CLEAR_TO 108}{FONT_SMALL}300"),
+        COMPOUND_STRING("{TM_DE}PROTEIN{CLEAR_TO 99}{FONT_SMALL}1,000$PROTEIN{CLEAR_TO 99}{FONT_SMALL}1.000"),
+        COMPOUND_STRING("{TM_DE}IRON{CLEAR_TO 99}{FONT_SMALL}1,000$EISEN{CLEAR_TO 99}{FONT_SMALL}1.000"),
+        COMPOUND_STRING("{TM_DE}CARBOS{CLEAR_TO 99}{FONT_SMALL}1,000$CARBON{CLEAR_TO 99}{FONT_SMALL}1.000"),
+        COMPOUND_STRING("{TM_DE}CALCIUM{CLEAR_TO 99}{FONT_SMALL}1,000$KALZIUM{CLEAR_TO 99}{FONT_SMALL}1.000"),
+        COMPOUND_STRING("{TM_DE}ZINC{CLEAR_TO 99}{FONT_SMALL}1,000$ZINK{CLEAR_TO 99}{FONT_SMALL}1.000"),
+        COMPOUND_STRING("{TM_DE}HP UP{CLEAR_TO 99}{FONT_SMALL}1,000$KP-PLUS{CLEAR_TO 99}{FONT_SMALL}1.000"),
+        COMPOUND_STRING("{TM_DE}PP UP{CLEAR_TO 99}{FONT_SMALL}3,000$AP-PLUS{CLEAR_TO 99}{FONT_SMALL}3.000"),
         gText_Exit
     },
     [SCROLL_MULTI_BF_RECEPTIONIST] =

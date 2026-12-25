@@ -238,6 +238,7 @@
 #define EXT_CTRL_CODE_BACKGROUND             0x1B
 #define EXT_CTRL_CODE_TEXT_COLORS            0x1C
 #define EXT_CTRL_CODE_TM_LANG                0x1D // Tourmaline: 3 bytes (7 bits each), index of the German text
+#define EXT_CTRL_CODE_TM_DE                  0x1E // Tourmaline: starts a text with both languages: {TM_DE}English$German
 
 #define TEXT_COLOR_TRANSPARENT  0x0
 #define TEXT_COLOR_WHITE        0x1

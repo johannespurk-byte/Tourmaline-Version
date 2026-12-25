@@ -17,7 +17,7 @@ MagmaHideout_1F_EventScript_Grunt2::
 	end
 
 MagmaHideout_1F_Text_Grunt1Intro:
-	tm_de 1252
+	tm_de 1283
 	.string "When TEAM MAGMA has roll call, we get\n"
 	.string "important guarding assignments in\l"
 	.string "the order that we line up.\p"
@@ -25,18 +25,18 @@ MagmaHideout_1F_Text_Grunt1Intro:
 	.string "I'm always late to roll call!$"
 
 MagmaHideout_1F_Text_Grunt1Defeat:
-	tm_de 1251
+	tm_de 1282
 	.string "I'm always late for training sessions,\n"
 	.string "too!\p"
 	.string "I hate to say it, but I'm wimpy…$"
 
 MagmaHideout_1F_Text_Grunt1PostBattle:
-	tm_de 1253
+	tm_de 1284
 	.string "Okay, I'll try to put a little more\n"
 	.string "effort into things from now on…$"
 
 MagmaHideout_1F_Text_Grunt2Intro:
-	tm_de 1255
+	tm_de 1286
 	.string "Our leader told us to dig into\n"
 	.string "MT. CHIMNEY, so we dug and dug.\p"
 	.string "And in the course of digging, we came\n"
@@ -46,12 +46,12 @@ MagmaHideout_1F_Text_Grunt2Intro:
 	.string "I'll tell you if you beat me!$"
 
 MagmaHideout_1F_Text_Grunt2Defeat:
-	tm_de 1254
+	tm_de 1285
 	.string "Arrgh!\n"
 	.string "Taken down!$"
 
 MagmaHideout_1F_Text_Grunt2PostBattle:
-	tm_de 1256
+	tm_de 1287
 	.string "I won't tell you after all.\n"
 	.string "You'll find out when you get there!\p"
 	.string "It'd be better if you saved surprises\n"

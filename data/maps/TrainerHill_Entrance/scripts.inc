@@ -287,6 +287,7 @@ TrainerHill_Entrance_Pokemart_Expanded:
 	pokemartlistend
 
 TrainerHill_Entrance_Text_StillGettingReady:
+	tm_de 5319
 	.string "This is the TRAINER HILL where\n"
 	.string "you may enjoy tag battles with many\l"
 	.string "TRAINERS.\p"
@@ -294,32 +295,38 @@ TrainerHill_Entrance_Text_StillGettingReady:
 	.string "things ready. Please come back later!$"
 
 TrainerHill_Entrance_Text_WelcomeToTrainerHill:
+	tm_de 5325
 	.string "Welcome!\p"
 	.string "This is the TRAINER HILL where\n"
 	.string "you may enjoy tag battles with many\l"
 	.string "TRAINERS!$"
 
 TrainerHill_Entrance_Text_SaveGameBeforeEnter:
+	tm_de 5318
 	.string "Is this your first visit here?\p"
 	.string "Before you enter, please save\n"
 	.string "your game.$"
 
 TrainerHill_Entrance_Text_TrainersUpToFloorX:
+	tm_de 5324
 	.string "Let's see…\n"
 	.string "The TRAINERS here now are…\p"
 	.string "Up to floor no. {STR_VAR_1}.$"
 
 TrainerHill_Entrance_Text_TrainersInEveryRoom:
+	tm_de 5323
 	.string "Let's see…\n"
 	.string "The TRAINERS here now are…\p"
 	.string "There appear to be TRAINERS gathered\n"
 	.string "in every room.$"
 
 TrainerHill_Entrance_Text_LikeToChallengeTrainers:
+	tm_de 5315
 	.string "Would you like to challenge the\n"
 	.string "waiting TRAINERS?$"
 
 TrainerHill_Entrance_Text_TimeProgessGetSetGo:
+	tm_de 5321
 	.string "I will time your progress.\n"
 	.string "Best of luck!\p"
 	.string "On your marks…\p"
@@ -327,18 +334,22 @@ TrainerHill_Entrance_Text_TimeProgessGetSetGo:
 	.string "Go!$"
 
 TrainerHill_Entrance_Text_PleaseVisitUsAgain:
+	tm_de 5317
 	.string "Please do visit us again!$"
 
 TrainerHill_Entrance_Text_TooBadTremendousEffort:
+	tm_de 5322
 	.string "That was too bad.\p"
 	.string "I think you put in a tremendous\n"
 	.string "effort in your battling.\p"
 	.string "Please come back and try again!$"
 
 TrainerHill_Entrance_Text_HopeYouGiveItYourBest:
+	tm_de 5314
 	.string "I hope you give it your best.$"
 
 TrainerHill_Entrance_Text_MovedReceptionHereForSwitch:
+	tm_de 5316
 	.string "When the TRAINERS switch places,\n"
 	.string "the movement can be hectic.\p"
 	.string "To avoid the stampede, we moved\n"
@@ -346,9 +357,11 @@ TrainerHill_Entrance_Text_MovedReceptionHereForSwitch:
 	.string "I'm sorry for the inconvenience.$"
 
 TrainerHill_Entrance_Text_ThankYouForPlaying:
+	tm_de 5320
 	.string "Thank you for playing!$"
 
 TrainerHill_Entrance_Text_ExplainTrainerHill:
+	tm_de 5312
 	.string "Here at the TRAINER HILL, we conduct\n"
 	.string "an event called the Time Attack.\p"
 	.string "It is a race that measures how long\n"
@@ -369,6 +382,7 @@ TrainerHill_Entrance_Text_NeedAtLeastTwoPokemon:
 	.string "to enter this event.$"
 
 TrainerHill_Roof_Text_YouFinallyCameBravo:
+	tm_de 5331
 	.string "Hm! Hm!\p"
 	.string "You finally came!\n"
 	.string "Yes, you have arrived!\p"
@@ -385,14 +399,17 @@ TrainerHill_Roof_Text_YouFinallyCameBravo:
 	.string "Marvelous battling! Bravo, indeed!$"
 
 TrainerHill_Roof_Text_HaveTheMostMarvelousGift:
+	tm_de 5330
 	.string "For a marvelous someone like you,\n"
 	.string "I have the most marvelous gift!$"
 
 TrainerHill_Roof_Text_FullUpBeBackLaterForThis:
+	tm_de 5328
 	.string "Oh, no, full up with things!\n"
 	.string "You'll be back later for this!$"
 
 TrainerHill_Roof_Text_GotHereMarvelouslyQuickly:
+	tm_de 5329
 	.string "Oh, hold on here! Did you possibly get\n"
 	.string "here marvelously quickly?\p"
 	.string "How splendid! You needn't have\n"
@@ -401,10 +418,12 @@ TrainerHill_Roof_Text_GotHereMarvelouslyQuickly:
 	.string "Board at the reception updated!$"
 
 TrainerHill_Roof_Text_YouWerentVeryQuick:
+	tm_de 5332
 	.string "But, oh…\n"
 	.string "You weren't very quick getting here.$"
 
 TrainerHill_Roof_Text_ArriveZippierNextTime:
+	tm_de 5327
 	.string "Perhaps it would please me more if you\n"
 	.string "arrived zippier next time.\p"
 	.string "Then, I should be pleased to form\n"
@@ -419,15 +438,18 @@ TrainerHill_Roof_Text_BuiltTrainerHillToFindPartner:
 	.string "with whom I may form a tag team!$"
 
 TrainerHill_Entrance_Text_ChallengeTime:
+	tm_de 5310
 	.string "{STR_VAR_1} min. {STR_VAR_2}.{STR_VAR_3} sec.$"
 
 TrainerHill_Entrance_Text_WhatSortOfTrainersAreAhead:
+	tm_de 5326
 	.string "Who knows what sort of TRAINERS\n"
 	.string "and POKéMON combos are ahead?\p"
 	.string "All I know is that I'll knock aside\n"
 	.string "anyone that stands in my way!$"
 
 TrainerHill_Entrance_Text_CantWaitToTestTheWaters:
+	tm_de 5309
 	.string "I heard tough TRAINERS come to this\n"
 	.string "TRAINER HILL from all over.\p"
 	.string "I can't wait to test the waters!\p"
@@ -435,16 +457,19 @@ TrainerHill_Entrance_Text_CantWaitToTestTheWaters:
 	.string "in my way!$"
 
 TrainerHill_Entrance_Text_FriendsTryingToReachTimeBoardTop:
+	tm_de 5313
 	.string "Do you see the Time Board over there?\p"
 	.string "My friends and I are trying to see who\n"
 	.string "can reach the top in the least time.$"
 
 TrainerHill_Entrance_Text_DoYouKnowWhenTheyOpen:
+	tm_de 5311
 	.string "Do you know when they're opening\n"
 	.string "this place up?\p"
 	.string "I'm waiting here to be the first\n"
 	.string "challenger ever!$"
 
 TrainerHill_Elevator_Text_ReturnToReception:
+	tm_de 5308
 	.string "Would you like to return to\n"
 	.string "the reception counter?$"

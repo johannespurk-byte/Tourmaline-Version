@@ -44,17 +44,17 @@ EventScript_CancelCut::
 	end
 
 Text_WantToCut:
-	tm_de 5164
+	tm_de 5296
 	.string "This tree looks like it can be\n"
 	.string "CUT down!\p"
 	.string "Would you like to CUT it?$"
 
 Text_MonUsedFieldMove:
-	tm_de 5130
+	tm_de 5262
 	.string "{STR_VAR_1} used {STR_VAR_2}!$"
 
 Text_CantCut:
-	tm_de 5098
+	tm_de 5230
 	.string "This tree looks like it can be\n"
 	.string "CUT down!$"
 
@@ -232,12 +232,12 @@ EventScript_CancelSmash::
 	end
 
 Text_WantToSmash:
-	tm_de 5167
+	tm_de 5299
 	.string "This rock appears to be breakable.\n"
 	.string "Would you like to use ROCK SMASH?$"
 
 Text_CantSmash:
-	tm_de 5101
+	tm_de 5233
 	.string "It's a rugged rock, but a POKéMON\n"
 	.string "may be able to smash it.$"
 
@@ -284,24 +284,24 @@ EventScript_CancelStrength::
 	end
 
 Text_WantToStrength:
-	tm_de 5168
+	tm_de 5300
 	.string "It's a big boulder, but a POKéMON\n"
 	.string "may be able to push it aside.\p"
 	.string "Would you like to use STRENGTH?$"
 
 Text_MonUsedStrength:
-	tm_de 5132
+	tm_de 5264
 	.string "{STR_VAR_1} used STRENGTH!\p"
 	.string "{STR_VAR_1}'s STRENGTH made it\n"
 	.string "possible to move boulders around!$"
 
 Text_CantStrength:
-	tm_de 5102
+	tm_de 5234
 	.string "It's a big boulder, but a POKéMON\n"
 	.string "may be able to push it aside.$"
 
 Text_StrengthActivated:
-	tm_de 5153
+	tm_de 5285
 	.string "STRENGTH made it possible to move\n"
 	.string "boulders around.$"
 
@@ -330,17 +330,17 @@ EventScript_EndWaterfall::
 	end
 
 Text_CantWaterfall:
-	tm_de 5104
+	tm_de 5236
 	.string "A wall of water is crashing down with\n"
 	.string "a mighty roar.$"
 
 Text_WantToWaterfall:
-	tm_de 5170
+	tm_de 5302
 	.string "It's a large waterfall.\n"
 	.string "Would you like to use WATERFALL?$"
 
 Text_MonUsedWaterfall:
-	tm_de 5133
+	tm_de 5265
 	.string "{STR_VAR_1} used WATERFALL.$"
 
 EventScript_UseDive::
@@ -427,26 +427,26 @@ EventScript_UseCutGrass::
 	goto EventScript_CutGrassCommon
 
 Text_CantDive:
-	tm_de 5099
+	tm_de 5231
 	.string "The sea is deep here. A POKéMON\n"
 	.string "may be able to go underwater.$"
 
 Text_WantToDive:
-	tm_de 5165
+	tm_de 5297
 	.string "The sea is deep here.\n"
 	.string "Would you like to use DIVE?$"
 
 Text_MonUsedDive:
-	tm_de 5129
+	tm_de 5261
 	.string "{STR_VAR_1} used DIVE.$"
 
 Text_CantSurface:
-	tm_de 5103
+	tm_de 5235
 	.string "Light is filtering down from above.\n"
 	.string "A POKéMON may be able to surface.$"
 
 Text_WantToSurface:
-	tm_de 5169
+	tm_de 5301
 	.string "Light is filtering down from above.\n"
 	.string "Would you like to use DIVE?$"
 
@@ -455,7 +455,7 @@ EventScript_FailSweetScent::
 	end
 
 Text_FailSweetScent:
-	tm_de 5120
+	tm_de 5252
 	.string "Looks like there's nothing here…$"
 
 EventScript_UseDefog::
@@ -498,15 +498,15 @@ EventScript_EndRockClimb::
 	end
 
 Text_WantToRockClimb:
-	tm_de 5166
+	tm_de 5298
 	.string "The cliff is steep.\n"
 	.string "Would you like to use Rock Climb?$"
 
 Text_MonUsedRockClimb:
-	tm_de 5131
+	tm_de 5263
 	.string "{STR_VAR_1} used Rock Climb!$"
 
 Text_CantRockClimb:
-	tm_de 5100
+	tm_de 5232
 	.string "The cliff is steep.\n"
 	.string "A Pokémon may be able to climb it.$"

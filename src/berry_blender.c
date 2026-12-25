@@ -252,43 +252,43 @@ static const u16 sBlenderOuter_Pal[] = INCGFX_U16("graphics/berry_blender/outer.
 static const u16 sUnused_Pal[] = INCGFX_U16("graphics/berry_blender/unused.pal", ".gbapal");
 static const u16 sEmpty_Pal[16 * 14] = {0};
 
-static const u8 sText_BerryBlenderStart[] = _("Starting up the BERRY BLENDER.\pPlease select a BERRY from your BAG\nto put in the BERRY BLENDER.\p");
+static const u8 sText_BerryBlenderStart[] = _("{TM_DE}Starting up the BERRY BLENDER.\pPlease select a BERRY from your BAG\nto put in the BERRY BLENDER.\p$Der BEERENMIXER wird gestartet.\pBitte wähle eine BEERE aus deinem\nBEUTEL für den BEERENMIXER.\p");
 static const u8 sText_NewParagraph[] = _("\p");
-static const u8 sText_WasMade[] = _(" was made!");
+static const u8 sText_WasMade[] = _("{TM_DE} was made!$ ist fertig!");
 
 static const u8 *const sBlenderOpponentsNames[] =
 {
-    [BLENDER_MISTER] = COMPOUND_STRING("MISTER"),
-    [BLENDER_LADDIE] = COMPOUND_STRING("LADDIE"),
-    [BLENDER_LASSIE] = COMPOUND_STRING("LASSIE"),
-    [BLENDER_MASTER] = COMPOUND_STRING("MASTER"),
-    [BLENDER_DUDE]   = COMPOUND_STRING("DUDE"),
-    [BLENDER_MISS]   = COMPOUND_STRING("MISS"),
+    [BLENDER_MISTER] = COMPOUND_STRING("{TM_DE}MISTER$MEISTER"),
+    [BLENDER_LADDIE] = COMPOUND_STRING("{TM_DE}LADDIE$KLEINER"),
+    [BLENDER_LASSIE] = COMPOUND_STRING("{TM_DE}LASSIE$KLEINE"),
+    [BLENDER_MASTER] = COMPOUND_STRING("{TM_DE}MASTER$MEISTER"),
+    [BLENDER_DUDE]   = COMPOUND_STRING("{TM_DE}DUDE$KUMPEL"),
+    [BLENDER_MISS]   = COMPOUND_STRING("{TM_DE}MISS$FRÄULEIN"),
 };
 
-static const u8 sText_CommunicationStandby[] = _("Communication standby…");
-static const u8 sText_WouldLikeToBlendAnotherBerry[] = _("Would you like to blend another BERRY?");
-static const u8 sText_RunOutOfBerriesForBlending[] = _("You've run out of BERRIES for\nblending in the BERRY BLENDER.\p");
-static const u8 sText_YourPokeblockCaseIsFull[] = _("Your {POKEBLOCK} CASE is full.\p");
-static const u8 sText_HasNoBerriesToPut[] = _(" has no BERRIES to put in\nthe BERRY BLENDER.");
-static const u8 sText_ApostropheSPokeblockCaseIsFull[] = _("'s {POKEBLOCK} CASE is full.\p");
-static const u8 sText_BlendingResults[] = _("RESULTS OF BLENDING");
-static const u8 sText_SpaceBerry[] = _(" BERRY");
-static const u8 sText_Time[] = _("Time:");
-static const u8 sText_Min[] = _(" min. ");
-static const u8 sText_Sec[] = _(" sec.");
-static const u8 sText_MaximumSpeed[] = _("MAXIMUM SPEED");
-static const u8 sText_RPM[] = _(" RPM");
+static const u8 sText_CommunicationStandby[] = _("{TM_DE}Communication standby…$Kommunikation läuft…");
+static const u8 sText_WouldLikeToBlendAnotherBerry[] = _("{TM_DE}Would you like to blend another BERRY?$Möchtest du noch eine BEERE mixen?");
+static const u8 sText_RunOutOfBerriesForBlending[] = _("{TM_DE}You've run out of BERRIES for\nblending in the BERRY BLENDER.\p$Du hast keine BEEREN mehr für den\nBEERENMIXER.\p");
+static const u8 sText_YourPokeblockCaseIsFull[] = _("{TM_DE}Your {POKEBLOCK} CASE is full.\p$Deine {POKEBLOCK}-BOX ist voll.\p");
+static const u8 sText_HasNoBerriesToPut[] = _("{TM_DE} has no BERRIES to put in\nthe BERRY BLENDER.$ hat keine BEEREN für den\nBEERENMIXER.");
+static const u8 sText_ApostropheSPokeblockCaseIsFull[] = _("{TM_DE}'s {POKEBLOCK} CASE is full.\p$s {POKEBLOCK}-BOX ist voll.\p");
+static const u8 sText_BlendingResults[] = _("{TM_DE}RESULTS OF BLENDING$ERGEBNIS");
+static const u8 sText_SpaceBerry[] = _("{TM_DE} BERRY$");
+static const u8 sText_Time[] = _("{TM_DE}Time:$Zeit:");
+static const u8 sText_Min[] = _("{TM_DE} min. $ Min. ");
+static const u8 sText_Sec[] = _("{TM_DE} sec.$ Sek.");
+static const u8 sText_MaximumSpeed[] = _("{TM_DE}MAXIMUM SPEED$HÖCHSTTEMPO");
+static const u8 sText_RPM[] = _("{TM_DE} RPM$ U/min");
 static const u8 sText_Dot[] = _(".");
 static const u8 sText_NewLine[] = _("\n");
-static const u8 sText_Ranking[] = _("RANKING");
-static const u8 sText_TheLevelIs[] = _("The level is ");
-static const u8 sText_TheFeelIs[] = _(", and the feel is ");
+static const u8 sText_Ranking[] = _("{TM_DE}RANKING$RANGLISTE");
+static const u8 sText_TheLevelIs[] = _("{TM_DE}The level is $Das Level ist ");
+static const u8 sText_TheFeelIs[] = _("{TM_DE}, and the feel is $ und die Glätte ist ");
 static const u8 sText_Dot2[] = _(".");
 
-static const u8 sText_SavingDontTurnOff2[] = _("SAVING…\nDON'T TURN OFF THE POWER.");
-static const u8 sText_BlenderMaxSpeedRecord[] = _("BERRY BLENDER\nMAXIMUM SPEED RECORD!");
-static const u8 sText_234Players[] = _("2 PLAYERS\n3 PLAYERS\n4 PLAYERS");
+static const u8 sText_SavingDontTurnOff2[] = _("{TM_DE}SAVING…\nDON'T TURN OFF THE POWER.$SPEICHERN…\nNICHT AUSSCHALTEN!");
+static const u8 sText_BlenderMaxSpeedRecord[] = _("{TM_DE}BERRY BLENDER\nMAXIMUM SPEED RECORD!$BEERENMIXER\nHÖCHSTTEMPO-REKORD!");
+static const u8 sText_234Players[] = _("{TM_DE}2 PLAYERS\n3 PLAYERS\n4 PLAYERS$2 SPIELER\n3 SPIELER\n4 SPIELER");
 
 static const struct BgTemplate sBgTemplates[3] =
 {

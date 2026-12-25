@@ -59,14 +59,14 @@
 static const u8 sText_TenDashes[] = _("----------");
 ALIGNED(4) static const u8 sExpandedPlaceholder_PokedexDescription[] = _("");
 
-static const u8 sText_Stats_Buttons[] = _("{A_BUTTON}TOGGLE   {DPAD_UPDOWN}MOVES");
-static const u8 sText_Stats_Buttons_Decapped[] = _("{A_BUTTON}Toggle   {DPAD_UPDOWN}Moves");
-static const u8 sText_Stats_HP[] = _("HP");
-static const u8 sText_Stats_Attack[] = _("ATK");
+static const u8 sText_Stats_Buttons[] = _("{TM_DE}{A_BUTTON}TOGGLE   {DPAD_UPDOWN}MOVES${A_BUTTON}WECHSEL  {DPAD_UPDOWN}ATTACKEN");
+static const u8 sText_Stats_Buttons_Decapped[] = _("{TM_DE}{A_BUTTON}Toggle   {DPAD_UPDOWN}Moves${A_BUTTON}Wechsel  {DPAD_UPDOWN}Attacken");
+static const u8 sText_Stats_HP[] = _("{TM_DE}HP$KP");
+static const u8 sText_Stats_Attack[] = _("{TM_DE}ATK$ANG");
 static const u8 sText_Stats_Defense[] = _("DEF");
-static const u8 sText_Stats_Speed[] = _("SPE");
+static const u8 sText_Stats_Speed[] = _("{TM_DE}SPE$INI");
 static const u8 sText_Stats_SpAttack[] = _("SP.A");
-static const u8 sText_Stats_SpDefense[] = _("SP.D");
+static const u8 sText_Stats_SpDefense[] = _("{TM_DE}SP.D$SP.V");
 static const u8 sText_Stats_EV_Plus1[] = _("{UP_ARROW_2}");
 static const u8 sText_Stats_EV_Plus2[] = _("{UP_ARROW_2}{UP_ARROW_2}");
 static const u8 sText_Stats_EV_Plus3[] = _("{UP_ARROW_2}{UP_ARROW_2}{UP_ARROW_2}");
@@ -80,81 +80,81 @@ static const u8 sText_Stats_Gender_50[] = _("♀ 1/1 ♂");     //_("♀ 50 / 50
 static const u8 sText_Stats_Gender_75[] = _("♀ 3/1 ♂");     //_("♀ 75 / 25 ♂");
 static const u8 sText_Stats_Gender_87_5[] = _("♀ 7/1 ♂");
 static const u8 sText_Stats_Gender_100[] = _("♀");
-static const u8 sText_Stats_CatchRate[] = _("CATCH{0x5B}: ");
-static const u8 sText_Stats_CatchRate_Legend[] = _("LEGENDARY");
-static const u8 sText_Stats_CatchRate_VeryHard[] = _("VERY HARD");
-static const u8 sText_Stats_CatchRate_Difficult[] = _("DIFFICULT");
-static const u8 sText_Stats_CatchRate_Medium[] = _("MEDIUM");
-static const u8 sText_Stats_CatchRate_Relaxed[] = _("RELAXED");
-static const u8 sText_Stats_CatchRate_Easy[] = _("EASY");
-static const u8 sText_Stats_ExpYield[] = _("EXP YIELD: ");
-static const u8 sText_Stats_EggCycles[] = _("HATCH STEPS:");
+static const u8 sText_Stats_CatchRate[] = _("{TM_DE}CATCH{0x5B}: $FANG{0x5B}: ");
+static const u8 sText_Stats_CatchRate_Legend[] = _("{TM_DE}LEGENDARY$LEGENDÄR");
+static const u8 sText_Stats_CatchRate_VeryHard[] = _("{TM_DE}VERY HARD$SEHR SCHWER");
+static const u8 sText_Stats_CatchRate_Difficult[] = _("{TM_DE}DIFFICULT$SCHWER");
+static const u8 sText_Stats_CatchRate_Medium[] = _("{TM_DE}MEDIUM$MITTEL");
+static const u8 sText_Stats_CatchRate_Relaxed[] = _("{TM_DE}RELAXED$LEICHT");
+static const u8 sText_Stats_CatchRate_Easy[] = _("{TM_DE}EASY$SEHR LEICHT");
+static const u8 sText_Stats_ExpYield[] = _("{TM_DE}EXP YIELD: $EP-WERT: ");
+static const u8 sText_Stats_EggCycles[] = _("{TM_DE}HATCH STEPS:$SCHRITTE:");
 static const u8 sText_Stats_EggCycles_VeryFast[] = _("{EMOJI_BOLT}{EMOJI_DIZZYEGG}");
 static const u8 sText_Stats_EggCycles_Fast[] = _("{EMOJI_DIZZYEGG}");
 static const u8 sText_Stats_EggCycles_Normal[] = _("{EMOJI_DIZZYEGG}{EMOJI_DIZZYEGG}");
 static const u8 sText_Stats_EggCycles_Slow[] = _("{EMOJI_DIZZYEGG}{EMOJI_DIZZYEGG}{EMOJI_DIZZYEGG}");
-static const u8 sText_Stats_Growthrate[] = _("GROW: ");
-static const u8 sText_Stats_Friendship[] = _("FRIENDSHIP:");
+static const u8 sText_Stats_Growthrate[] = _("{TM_DE}GROW: $EP: ");
+static const u8 sText_Stats_Friendship[] = _("{TM_DE}FRIENDSHIP:$ZUNEIGUNG:");
 static const u8 sText_Stats_Friendship_BigAnger[] = _("{EMOJI_BIGANGER}");
 static const u8 sText_Stats_Friendship_Neutral[] = _("{EMOJI_NEUTRAL}");
 static const u8 sText_Stats_Friendship_Happy[] = _("{EMOJI_HAPPY}");
 static const u8 sText_Stats_Friendship_BigSmile[] = _("{EMOJI_BIGSMILE}");
-static const u8 sText_Stats_MEDIUM_FAST[] = _("MED. FAST");
-static const u8 sText_Stats_ERRATIC[] = _("ERRATIC");
-static const u8 sText_Stats_FLUCTUATING[] = _("FLUCTUATING");
-static const u8 sText_Stats_MEDIUM_SLOW[] = _("MED. SLOW");
-static const u8 sText_Stats_FAST[] = _("FAST");
-static const u8 sText_Stats_SLOW[] = _("SLOW");
+static const u8 sText_Stats_MEDIUM_FAST[] = _("{TM_DE}MED. FAST$MITTEL");
+static const u8 sText_Stats_ERRATIC[] = _("{TM_DE}ERRATIC$SPRUNGHAFT");
+static const u8 sText_Stats_FLUCTUATING[] = _("{TM_DE}FLUCTUATING$SCHWANKEND");
+static const u8 sText_Stats_MEDIUM_SLOW[] = _("{TM_DE}MED. SLOW$MITTEL-LANGS.");
+static const u8 sText_Stats_FAST[] = _("{TM_DE}FAST$SCHNELL");
+static const u8 sText_Stats_SLOW[] = _("{TM_DE}SLOW$LANGSAM");
 static const u8 sText_Stats_ContestHeart[] = _("H");
 static const u8 sText_Stats_Minus[] = _("-");
-static const u8 sText_Stats_eggGroup[] = _("EGG G1:");
+static const u8 sText_Stats_eggGroup[] = _("{TM_DE}EGG G1:$EI-GR. 1:");
 static const u8 sText_Stats_eggGroup_Groups[] = _("{STR_VAR_1}/{STR_VAR_2}");
 static const u8 sText_Stats_eggGroup_MONSTER[] = _("MONSTER");
-static const u8 sText_Stats_eggGroup_WATER_1[] = _("WATER {CIRCLE_1}");
-static const u8 sText_Stats_eggGroup_BUG[] = _("BUG");
-static const u8 sText_Stats_eggGroup_FLYING[] = _("FLYING");
-static const u8 sText_Stats_eggGroup_FIELD[] = _("FIELD");
-static const u8 sText_Stats_eggGroup_FAIRY[] = _("FAIRY");
-static const u8 sText_Stats_eggGroup_GRASS[] = _("GRASS");
-static const u8 sText_Stats_eggGroup_HUMAN_LIKE[] = _("HUMANE");
-static const u8 sText_Stats_eggGroup_WATER_3[] = _("WATER {CIRCLE_3}");
+static const u8 sText_Stats_eggGroup_WATER_1[] = _("{TM_DE}WATER {CIRCLE_1}$WASSER {CIRCLE_1}");
+static const u8 sText_Stats_eggGroup_BUG[] = _("{TM_DE}BUG$KÄFER");
+static const u8 sText_Stats_eggGroup_FLYING[] = _("{TM_DE}FLYING$FLUG");
+static const u8 sText_Stats_eggGroup_FIELD[] = _("{TM_DE}FIELD$FELD");
+static const u8 sText_Stats_eggGroup_FAIRY[] = _("{TM_DE}FAIRY$FEE");
+static const u8 sText_Stats_eggGroup_GRASS[] = _("{TM_DE}GRASS$PFLANZE");
+static const u8 sText_Stats_eggGroup_HUMAN_LIKE[] = _("{TM_DE}HUMANE$HUMANOTYP");
+static const u8 sText_Stats_eggGroup_WATER_3[] = _("{TM_DE}WATER {CIRCLE_3}$WASSER {CIRCLE_3}");
 static const u8 sText_Stats_eggGroup_MINERAL[] = _("MINERAL");
-static const u8 sText_Stats_eggGroup_AMORPHOUS[] = _("AMORPHOUS");
-static const u8 sText_Stats_eggGroup_WATER_2[] = _("WATER {CIRCLE_2}");
+static const u8 sText_Stats_eggGroup_AMORPHOUS[] = _("{TM_DE}AMORPHOUS$AMORPH");
+static const u8 sText_Stats_eggGroup_WATER_2[] = _("{TM_DE}WATER {CIRCLE_2}$WASSER {CIRCLE_2}");
 static const u8 sText_Stats_eggGroup_DITTO[] = _("DITTO");
-static const u8 sText_Stats_eggGroup_DRAGON[] = _("DRAGON");
+static const u8 sText_Stats_eggGroup_DRAGON[] = _("{TM_DE}DRAGON$DRACHE");
 static const u8 sText_Stats_eggGroup_NO_EGGS_DISCOVERED[] = _("---");
 static const u8 sText_Stats_eggGroup_UNKNOWN[] = _("???");
-static const u8 sText_Dex_SEEN[] = _("SEEN");
-static const u8 sText_Dex_OWN[] = _("OWN");
+static const u8 sText_Dex_SEEN[] = _("{TM_DE}SEEN$GES.");
+static const u8 sText_Dex_OWN[] = _("{TM_DE}OWN$GEF.");
 
-static const u8 sText_EVO_Buttons[] = _("{DPAD_UPDOWN}EVOs  {A_BUTTON}CHECK");
-static const u8 sText_EVO_Buttons_Decapped[] = _("{DPAD_UPDOWN}Evos  {A_BUTTON}Check");
-static const u8 sText_EVO_Buttons_PE[] = _("{DPAD_UPDOWN}EVOs  {A_BUTTON}CHECK  {START_BUTTON}FORMs");
-static const u8 sText_EVO_Buttons_Decapped_PE[] = _("{DPAD_UPDOWN}Evos  {A_BUTTON}Check  {START_BUTTON}Forms");
+static const u8 sText_EVO_Buttons[] = _("{TM_DE}{DPAD_UPDOWN}EVOs  {A_BUTTON}CHECK${DPAD_UPDOWN}ENTW.  {A_BUTTON}ANSEHEN");
+static const u8 sText_EVO_Buttons_Decapped[] = _("{TM_DE}{DPAD_UPDOWN}Evos  {A_BUTTON}Check${DPAD_UPDOWN}Entw.  {A_BUTTON}Ansehen");
+static const u8 sText_EVO_Buttons_PE[] = _("{TM_DE}{DPAD_UPDOWN}EVOs  {A_BUTTON}CHECK  {START_BUTTON}FORMs${DPAD_UPDOWN}ENTW.  {A_BUTTON}ANSEHEN  {START_BUTTON}FORMEN");
+static const u8 sText_EVO_Buttons_Decapped_PE[] = _("{TM_DE}{DPAD_UPDOWN}Evos  {A_BUTTON}Check  {START_BUTTON}Forms${DPAD_UPDOWN}Entw.  {A_BUTTON}Ansehen  {START_BUTTON}Formen");
 static const u8 sText_EVO_Name[] = _("{STR_VAR_3}:");
-static const u8 sText_EVO_PreEvo[] = _("{STR_VAR_1} evolves from {STR_VAR_2}");
-static const u8 sText_EVO_PreEvo_PE_Mega[] = _("{STR_VAR_1} Mega Evolves with {STR_VAR_2}");
-static const u8 sText_EVO_LEVEL_SILCOON[] = _("{LV}{UP_ARROW} to {STR_VAR_2}, Silcoon persona");
-static const u8 sText_EVO_LEVEL_CASCOON[] = _("{LV}{UP_ARROW} to {STR_VAR_2}, Cascoon persona");
-static const u8 sText_EVO_MOVE[] = _("{LV}{UP_ARROW}, knows {STR_VAR_2}");
-static const u8 sText_EVO_LEVEL_RAIN[] = _("{LV}{UP_ARROW} to {STR_VAR_2} while raining");
-static const u8 sText_EVO_TRADE_SPECIFIC_MON[] = _("Traded for {STR_VAR_2}");
-static const u8 sText_EVO_CRITICAL_HITS[] = _("Land {STR_VAR_2} critical hits in\nsingle battle");
-static const u8 sText_EVO_SCRIPT_TRIGGER_DMG[] = _("Takes at least {STR_VAR_2} HP in damage");
-static const u8 sText_EVO_DARK_SCROLL[] = _("ScrllOfDrknss is used");
-static const u8 sText_EVO_WATER_SCROLL[] = _("ScrollOfWatrs is used");
-static const u8 sText_EVO_USE_MOVE_TWENTY_TIMES[] = _("{LV}{UP_ARROW} after 20x {STR_VAR_2}");
-static const u8 sText_EVO_RECOIL_DAMAGE_MALE[] = _("{LV}{UP_ARROW} with {STR_VAR_2} recoil, male");
-static const u8 sText_EVO_RECOIL_DAMAGE_FEMALE[] = _("{LV}{UP_ARROW} with {STR_VAR_2} recoil, female");
-static const u8 sText_EVO_DEFEAT_THREE_WITH_ITEM[] = _("{LV}{UP_ARROW} defeating 3 {STR_VAR_3} holding {STR_VAR_2}");
-static const u8 sText_EVO_NONE[] = _("{STR_VAR_1} has no evolution.");
+static const u8 sText_EVO_PreEvo[] = _("{TM_DE}{STR_VAR_1} evolves from {STR_VAR_2}${STR_VAR_1} entwickelt sich aus {STR_VAR_2}");
+static const u8 sText_EVO_PreEvo_PE_Mega[] = _("{TM_DE}{STR_VAR_1} Mega Evolves with {STR_VAR_2}${STR_VAR_1}: Mega-Entwicklung mit {STR_VAR_2}");
+static const u8 sText_EVO_LEVEL_SILCOON[] = _("{TM_DE}{LV}{UP_ARROW} to {STR_VAR_2}, Silcoon persona${LV}{UP_ARROW} bis {STR_VAR_2}, Schaloko-Art");
+static const u8 sText_EVO_LEVEL_CASCOON[] = _("{TM_DE}{LV}{UP_ARROW} to {STR_VAR_2}, Cascoon persona${LV}{UP_ARROW} bis {STR_VAR_2}, Panekon-Art");
+static const u8 sText_EVO_MOVE[] = _("{TM_DE}{LV}{UP_ARROW}, knows {STR_VAR_2}${LV}{UP_ARROW}, kennt {STR_VAR_2}");
+static const u8 sText_EVO_LEVEL_RAIN[] = _("{TM_DE}{LV}{UP_ARROW} to {STR_VAR_2} while raining${LV}{UP_ARROW} bis {STR_VAR_2} bei Regen");
+static const u8 sText_EVO_TRADE_SPECIFIC_MON[] = _("{TM_DE}Traded for {STR_VAR_2}$Tausch gegen {STR_VAR_2}");
+static const u8 sText_EVO_CRITICAL_HITS[] = _("{TM_DE}Land {STR_VAR_2} critical hits in\nsingle battle${STR_VAR_2} Volltreffer in einem\nEinzelkampf landen");
+static const u8 sText_EVO_SCRIPT_TRIGGER_DMG[] = _("{TM_DE}Takes at least {STR_VAR_2} HP in damage$Mindestens {STR_VAR_2} KP Schaden erleiden");
+static const u8 sText_EVO_DARK_SCROLL[] = _("{TM_DE}ScrllOfDrknss is used$Unlichtrolle benutzen");
+static const u8 sText_EVO_WATER_SCROLL[] = _("{TM_DE}ScrollOfWatrs is used$Wasserrolle benutzen");
+static const u8 sText_EVO_USE_MOVE_TWENTY_TIMES[] = _("{TM_DE}{LV}{UP_ARROW} after 20x {STR_VAR_2}${LV}{UP_ARROW} nach 20x {STR_VAR_2}");
+static const u8 sText_EVO_RECOIL_DAMAGE_MALE[] = _("{TM_DE}{LV}{UP_ARROW} with {STR_VAR_2} recoil, male${LV}{UP_ARROW} mit {STR_VAR_2} Rückstoß, männl.");
+static const u8 sText_EVO_RECOIL_DAMAGE_FEMALE[] = _("{TM_DE}{LV}{UP_ARROW} with {STR_VAR_2} recoil, female${LV}{UP_ARROW} mit {STR_VAR_2} Rückstoß, weibl.");
+static const u8 sText_EVO_DEFEAT_THREE_WITH_ITEM[] = _("{TM_DE}{LV}{UP_ARROW} defeating 3 {STR_VAR_3} holding {STR_VAR_2}${LV}{UP_ARROW}, 3 {STR_VAR_3} mit {STR_VAR_2} besiegt");
+static const u8 sText_EVO_NONE[] = _("{TM_DE}{STR_VAR_1} has no evolution.${STR_VAR_1} entwickelt sich nicht.");
 
-static const u8 sText_FORMS_Buttons_PE[] = _("{A_BUTTON}FORM MODE  {START_BUTTON}EVOs");
-static const u8 sText_FORMS_Buttons_Decapped_PE[] = _("{A_BUTTON}Form Mode  {START_BUTTON}Evos");
-static const u8 sText_FORMS_Buttons_Submenu_PE[] = _("{DPAD_NONE}FORMs {A_BUTTON}CHECK {START_BUTTON}EVOs");
-static const u8 sText_FORMS_Buttons_Submenu_Decapped_PE[] = _("{DPAD_NONE}Forms {A_BUTTON}Check {START_BUTTON}Evos");
-static const u8 sText_FORMS_NONE[] = _("{STR_VAR_1} has no alternate forms.");
+static const u8 sText_FORMS_Buttons_PE[] = _("{TM_DE}{A_BUTTON}FORM MODE  {START_BUTTON}EVOs${A_BUTTON}FORMMODUS  {START_BUTTON}ENTW.");
+static const u8 sText_FORMS_Buttons_Decapped_PE[] = _("{TM_DE}{A_BUTTON}Form Mode  {START_BUTTON}Evos${A_BUTTON}Formmodus  {START_BUTTON}Entw.");
+static const u8 sText_FORMS_Buttons_Submenu_PE[] = _("{TM_DE}{DPAD_NONE}FORMs {A_BUTTON}CHECK {START_BUTTON}EVOs${DPAD_NONE}FORMEN {A_BUTTON}ANSEHEN {START_BUTTON}ENTW.");
+static const u8 sText_FORMS_Buttons_Submenu_Decapped_PE[] = _("{TM_DE}{DPAD_NONE}Forms {A_BUTTON}Check {START_BUTTON}Evos${DPAD_NONE}Formen {A_BUTTON}Ansehen {START_BUTTON}Entw.");
+static const u8 sText_FORMS_NONE[] = _("{TM_DE}{STR_VAR_1} has no alternate forms.${STR_VAR_1} hat keine anderen Formen.");
 static const u8 sText_PlusSymbol[] = _("+");
 
 // static .rodata graphics
@@ -3636,7 +3636,7 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
         bool32 caught = GetSetPokedexFlag(SpeciesToNationalPokedexNum(targetSpecies), FLAG_GET_CAUGHT);
         if (HGSS_HIDE_UNOWNED_EVOLUTION_METHODS == TRUE && !caught)
         {
-            StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Unknown"));
+            StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{TM_DE}Unknown$Unbekannt"));
         }
         else
         {
@@ -3644,7 +3644,7 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
             {
             case EVO_SCRIPT_TRIGGER:
             case EVO_NONE:
-                StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Unknown"));
+                StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{TM_DE}Unknown$Unbekannt"));
                 break;
             case EVO_LEVEL:
             case EVO_LEVEL_BATTLE_ONLY:
@@ -3655,34 +3655,34 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
                     StringAppend(gStringVar4, gStringVar2);
                 }
                 if ((enum EvolutionMethods)evolutions[i].method == EVO_LEVEL_BATTLE_ONLY)
-                    StringAppend(gStringVar4, COMPOUND_STRING(", in battle"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}, in battle$, im Kampf"));
                 break;
             case EVO_TRADE:
-                StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Trading"));
+                StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{TM_DE}Trading$Tausch"));
                 break;
             case EVO_ITEM:
                 CopyItemName(evolutions[i].param, gStringVar2);
-                StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{STR_VAR_2} is used"));
+                StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{TM_DE}{STR_VAR_2} is used${STR_VAR_2} benutzen"));
                 break;
             case EVO_SPLIT_FROM_EVO:
-                StringCopy(gStringVar4, COMPOUND_STRING("Splits from "));
+                StringCopy(gStringVar4, COMPOUND_STRING("{TM_DE}Splits from $Entsteht aus "));
                 StringAppend(gStringVar4, GetSpeciesName(evolutions[i].param)); //mon name
                 break;
             case EVO_BATTLE_END:
-                StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("End battle"));
+                StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{TM_DE}End battle$Kampfende"));
                 break;
             case EVO_SPIN:
-                StringCopy(gStringVar4, COMPOUND_STRING("Spin "));
+                StringCopy(gStringVar4, COMPOUND_STRING("{TM_DE}Spin $Drehung "));
                 if (evolutions[i].param == SPIN_CW_SHORT)
-                    StringAppend(gStringVar4, COMPOUND_STRING("CW <5s"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}CW <5s$rechts <5 s"));
                 else if (evolutions[i].param == SPIN_CW_LONG)
-                    StringAppend(gStringVar4, COMPOUND_STRING("CW >5s"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}CW >5s$rechts >5 s"));
                 else if (evolutions[i].param == SPIN_CCW_SHORT)
-                    StringAppend(gStringVar4, COMPOUND_STRING("CCW <5s"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}CCW <5s$links <5 s"));
                 else if (evolutions[i].param == SPIN_CCW_LONG)
-                    StringAppend(gStringVar4, COMPOUND_STRING("CCW >5s"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}CCW >5s$links >5 s"));
                 else
-                    StringAppend(gStringVar4, COMPOUND_STRING("CW/CCW >10s"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}CW/CCW >10s$beliebig >10 s"));
                 break;
             }//Switch end
 
@@ -3701,45 +3701,45 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
                 case IF_GENDER:
                     switch (evolutions[i].params[j].arg1)
                     {
-                    case MON_MALE:   StringAppend(gStringVar4, COMPOUND_STRING("Male"));   break;
-                    case MON_FEMALE: StringAppend(gStringVar4, COMPOUND_STRING("Female")); break;
+                    case MON_MALE:   StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}Male$Männlich"));   break;
+                    case MON_FEMALE: StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}Female$Weiblich")); break;
                     }
                     break;
                 case IF_MIN_FRIENDSHIP:
-                    StringAppend(gStringVar4, COMPOUND_STRING("{UP_ARROW_2}friendship"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}{UP_ARROW_2}friendship${UP_ARROW_2}Freundschaft"));
                     break;
                 case IF_ATK_GT_DEF:
-                    StringAppend(gStringVar4, COMPOUND_STRING("Atk > Def"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}Atk > Def$Ang > Vert"));
                     break;
                 case IF_ATK_EQ_DEF:
-                    StringAppend(gStringVar4, COMPOUND_STRING("Atk = Def"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}Atk = Def$Ang = Vert"));
                     break;
                 case IF_ATK_LT_DEF:
-                    StringAppend(gStringVar4, COMPOUND_STRING("Atk < Def"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}Atk < Def$Ang < Vert"));
                     break;
                 case IF_TIME:
                     switch (evolutions[i].params[j].arg1)
                     {
-                    case TIME_MORNING: StringAppend(gStringVar4, COMPOUND_STRING("Morning")); break;
-                    case TIME_DAY:     StringAppend(gStringVar4, COMPOUND_STRING("Day"));     break;
-                    case TIME_EVENING: StringAppend(gStringVar4, COMPOUND_STRING("Evening")); break;
-                    case TIME_NIGHT:   StringAppend(gStringVar4, COMPOUND_STRING("Night"));   break;
+                    case TIME_MORNING: StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}Morning$Morgen")); break;
+                    case TIME_DAY:     StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}Day$Tag"));     break;
+                    case TIME_EVENING: StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}Evening$Abend")); break;
+                    case TIME_NIGHT:   StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}Night$Nacht"));   break;
                     }
                     break;
                 case IF_NOT_TIME:
                     switch (evolutions[i].params[j].arg1)
                     {
-                    case TIME_MORNING: StringAppend(gStringVar4, COMPOUND_STRING("NOT Morning")); break;
-                    case TIME_DAY:     StringAppend(gStringVar4, COMPOUND_STRING("NOT Day"));     break;
-                    case TIME_EVENING: StringAppend(gStringVar4, COMPOUND_STRING("NOT Evening")); break;
-                    case TIME_NIGHT:   StringAppend(gStringVar4, COMPOUND_STRING("Day"));         break; // More intuitive than "NOT Night"
+                    case TIME_MORNING: StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}NOT Morning$NICHT morgens")); break;
+                    case TIME_DAY:     StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}NOT Day$NICHT tags"));     break;
+                    case TIME_EVENING: StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}NOT Evening$NICHT abends")); break;
+                    case TIME_NIGHT:   StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}Day$Tag"));         break; // More intuitive than "NOT Night"
                     }
                     break;
                 case IF_HOLD_ITEM:
-                    StringAppend(gStringVar4, COMPOUND_STRING("holds "));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}holds $trägt "));
                     if (isAlcremie && IsItemSweet(evolutions[i].params[j].arg1))
                     {
-                        StringAppend(gStringVar4, COMPOUND_STRING("Sweet")); //item
+                        StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}Sweet$Zucker")); //item
                     }
                     else
                     {
@@ -3759,68 +3759,68 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
                              && arg < 10 && arg >= 0)
                             arg = 1;
                     ConvertIntToDecimalStringN(gStringVar2, arg * 10, STR_CONV_MODE_LEFT_ALIGN, 3);
-                    StringAppend(gStringVar4, COMPOUND_STRING("random %"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}random %$zufällig %"));
                     StringAppend(gStringVar4, gStringVar2);
                     break;
                 case IF_MIN_BEAUTY:
-                    StringAppend(gStringVar4, COMPOUND_STRING("{UP_ARROW_2}beauty"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}{UP_ARROW_2}beauty${UP_ARROW_2}Schönheit"));
                     break;
                 case IF_MIN_COOLNESS:
-                    StringAppend(gStringVar4, COMPOUND_STRING("{UP_ARROW_2}coolness"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}{UP_ARROW_2}coolness${UP_ARROW_2}Coolness"));
                     break;
                 case IF_MIN_SMARTNESS:
-                    StringAppend(gStringVar4, COMPOUND_STRING("{UP_ARROW_2}smartness"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}{UP_ARROW_2}smartness${UP_ARROW_2}Klugheit"));
                     break;
                 case IF_MIN_TOUGHNESS:
-                    StringAppend(gStringVar4, COMPOUND_STRING("{UP_ARROW_2}toughness"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}{UP_ARROW_2}toughness${UP_ARROW_2}Stärke"));
                     break;
                 case IF_MIN_CUTENESS:
-                    StringAppend(gStringVar4, COMPOUND_STRING("{UP_ARROW_2}cuteness"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}{UP_ARROW_2}cuteness${UP_ARROW_2}Anmut"));
                     break;
                 // Gen 4
                 case IF_SPECIES_IN_PARTY:
                     StringAppend(gStringVar4, GetSpeciesName(evolutions[i].params[j].arg1)); //mon name
-                    StringAppend(gStringVar4, COMPOUND_STRING(" in party"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE} in party$ im Team"));
                     break;
                 case IF_IN_MAPSEC:
-                    StringAppend(gStringVar4, COMPOUND_STRING("in "));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}in $in "));
                     StringCopy(gStringVar2, gRegionMapEntries[evolutions[i].params[j].arg1].name);
                     StringAppend(gStringVar4, gStringVar2);
                     break;
                 case IF_IN_MAP:
-                    StringAppend(gStringVar4, COMPOUND_STRING("in "));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}in $in "));
                     GetMapName(gStringVar2, Overworld_GetMapHeaderByGroupAndId(evolutions[i].params[j].arg1 >> 8, evolutions[i].params[j].arg1 & 0xFF)->regionMapSectionId, 0);
                     StringAppend(gStringVar4, gStringVar2);
                     break;
                 case IF_KNOWS_MOVE:
-                    StringAppend(gStringVar4, COMPOUND_STRING("knows "));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}knows $kennt "));
                     StringAppend(gStringVar4, GetMoveName(evolutions[i].params[j].arg1));
                     break;
                 // Gen 5
                 case IF_TRADE_PARTNER_SPECIES:
-                    StringAppend(gStringVar4, COMPOUND_STRING("traded with "));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}traded with $Tausch mit "));
                     StringAppend(gStringVar4, GetSpeciesName(evolutions[i].params[j].arg1));
                     break;
                 // Gen 6
                 case IF_TYPE_IN_PARTY:
                     StringAppend(gStringVar4, gTypesInfo[evolutions[i].params[j].arg1].name); //type name
-                    StringAppend(gStringVar4, COMPOUND_STRING("-type in party"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}-type in party$-Typ im Team"));
                     break;
                 case IF_WEATHER:
-                    StringAppend(gStringVar4, COMPOUND_STRING("weather "));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}weather $Wetter "));
                     StringAppend(gStringVar4, GetWeatherName(evolutions[i].params[j].arg1));
                     break;
                 case IF_KNOWS_MOVE_TYPE:
                     StringAppend(gStringVar4, gTypesInfo[evolutions[i].params[j].arg1].name);
-                    StringAppend(gStringVar4, COMPOUND_STRING(" move"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE} move$-Attacke"));
                     break;
                 case IF_REGION:
                 case IF_NOT_REGION:
                 {
                     if (condition == IF_REGION)
-                        StringAppend(gStringVar4, COMPOUND_STRING("in "));
+                        StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}in $in "));
                     else if (condition == IF_NOT_REGION)
-                        StringAppend(gStringVar4, COMPOUND_STRING("out of "));
+                        StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}out of $von "));
 
                     switch ((enum Region)evolutions[i].params[j].arg1)
                     {
@@ -3845,46 +3845,46 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
                 case IF_NATURE:
                     StringCopy(gStringVar2, gNaturesInfo[evolutions[i].params[j].arg1].name);
                     StringAppend(gStringVar4, gStringVar2);
-                    StringAppend(gStringVar4, COMPOUND_STRING(" nature"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE} nature$-Wesen"));
                     break;
                 case IF_AMPED_NATURE:
-                    StringAppend(gStringVar4, COMPOUND_STRING("amped natures"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}amped natures$Hoch-Wesen"));
                     break;
                 case IF_LOW_KEY_NATURE:
-                    StringAppend(gStringVar4, COMPOUND_STRING("low-Key natures"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}low-Key natures$Tief-Wesen"));
                     break;
                 case IF_RECOIL_DAMAGE_GE:
-                    StringAppend(gStringVar4, COMPOUND_STRING("takes >= "));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}takes >= $erleidet >= "));
                     ConvertIntToDecimalStringN(gStringVar2, evolutions[i].params[j].arg1, STR_CONV_MODE_LEFT_ALIGN, 3);
                     StringAppend(gStringVar4, gStringVar2);
-                    StringAppend(gStringVar4, COMPOUND_STRING(" recoil dmg"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE} recoil dmg$ Rückstoß"));
                     break;
                 case IF_CURRENT_DAMAGE_GE:
                     ConvertIntToDecimalStringN(gStringVar2, evolutions[i].params[j].arg1, STR_CONV_MODE_LEFT_ALIGN, 3);
                     StringAppend(gStringVar4, gStringVar2);
-                    StringAppend(gStringVar4, COMPOUND_STRING(" current dmg"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE} current dmg$ Schaden"));
                     break;
                 case IF_CRITICAL_HITS_GE:
                     ConvertIntToDecimalStringN(gStringVar2, evolutions[i].params[j].arg1, STR_CONV_MODE_LEFT_ALIGN, 2);
                     StringAppend(gStringVar4, gStringVar2);
-                    StringAppend(gStringVar4, COMPOUND_STRING(" critical hits"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE} critical hits$ Volltreffer"));
                     break;
                 case IF_USED_MOVE_X_TIMES:
-                    StringAppend(gStringVar4, COMPOUND_STRING("use move "));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}use move $nutzt "));
                     StringAppend(gStringVar4, GetMoveName(evolutions[i].params[j].arg1));
                     StringAppend(gStringVar4, COMPOUND_STRING(" "));
                     ConvertIntToDecimalStringN(gStringVar2, evolutions[i].params[j].arg2, STR_CONV_MODE_LEFT_ALIGN, 3);
                     StringAppend(gStringVar4, gStringVar2);
-                    StringAppend(gStringVar4, COMPOUND_STRING(" times"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE} times$-mal"));
                     break;
                 // Gen 9
                 case IF_DEFEAT_X_WITH_ITEMS:
-                    StringAppend(gStringVar4, COMPOUND_STRING("defeat "));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}defeat $besiegt "));
                     ConvertIntToDecimalStringN(gStringVar2, evolutions[i].params[j].arg3, STR_CONV_MODE_LEFT_ALIGN, 3);
                     StringAppend(gStringVar4, gStringVar2);
                     StringAppend(gStringVar4, COMPOUND_STRING(" "));
                     StringAppend(gStringVar4, GetSpeciesName(evolutions[i].params[j].arg1));
-                    StringAppend(gStringVar4, COMPOUND_STRING(" that hold "));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE} that hold $ mit "));
                     CopyItemName(evolutions[i].params[j].arg2, gStringVar2);
                     StringAppend(gStringVar4, gStringVar2);
                     break;
@@ -3903,10 +3903,10 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
                     StringAppend(gStringVar4, gStringVar2);
                     break;
                 case IF_MIN_OVERWORLD_STEPS:
-                    StringAppend(gStringVar4, COMPOUND_STRING("after "));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE}after $nach "));
                     ConvertIntToDecimalStringN(gStringVar2, evolutions[i].params[j].arg1, STR_CONV_MODE_LEFT_ALIGN, 4);
                     StringAppend(gStringVar4, gStringVar2);
-                    StringAppend(gStringVar4, COMPOUND_STRING(" steps"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE} steps$ Schritten"));
                     break;
                 case IF_BAG_ITEM_COUNT:
                     ConvertIntToDecimalStringN(gStringVar2, evolutions[i].params[j].arg2, STR_CONV_MODE_LEFT_ALIGN, 3);
@@ -3914,7 +3914,7 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
                     StringAppend(gStringVar4, COMPOUND_STRING(" "));
                     CopyItemNameHandlePlural(evolutions[i].params[j].arg1, gStringVar2, evolutions[i].params[j].arg2);
                     StringAppend(gStringVar4, gStringVar2);
-                    StringAppend(gStringVar4, COMPOUND_STRING(" in bag"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{TM_DE} in bag$ im Beutel"));
                     break;
                 case CONDITIONS_END:
                     break;

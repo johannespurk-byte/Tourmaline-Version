@@ -108,7 +108,7 @@ static const u32 sPokenavDeviceBgTilemap[] = INCGFX_U32("graphics/pokenav/device
 static const u16 sMatchCallBlueLightPal[] = INCGFX_U16("graphics/pokenav/blue_light.png", ".gbapal");
 static const u32 sMatchCallBlueLightTiles[] = INCGFX_U32("graphics/pokenav/blue_light.png", ".4bpp.smol");
 
-static const u8 gText_NoRibbonWinners[] = _("There are no RIBBON winners.");
+static const u8 gText_NoRibbonWinners[] = _("{TM_DE}There are no RIBBON winners.$Es gibt keine Gewinner von BÄNDERN.");
 
 static const struct BgTemplate sPokenavMainMenuBgTemplates[] = {
     {
@@ -280,20 +280,20 @@ static const struct WindowTemplate sOptionDescWindowTemplate =
 
 static const u8 *const sPageDescriptions[] =
 {
-    [POKENAV_MENUITEM_MAP]                     = COMPOUND_STRING("Check the map of the ETERNIA region"),
-    [POKENAV_MENUITEM_CONDITION]               = COMPOUND_STRING("Check POKéMON in detail."),
-    [POKENAV_MENUITEM_MATCH_CALL]              = COMPOUND_STRING("Call a registered TRAINER."),
-    [POKENAV_MENUITEM_RIBBONS]                 = COMPOUND_STRING("Check obtained RIBBONS."),
-    [POKENAV_MENUITEM_SWITCH_OFF]              = COMPOUND_STRING("Put away the POKéNAV."),
-    [POKENAV_MENUITEM_CONDITION_PARTY]         = COMPOUND_STRING("Check party POKéMON in detail."),
-    [POKENAV_MENUITEM_CONDITION_SEARCH]        = COMPOUND_STRING("Check all POKéMON in detail."),
-    [POKENAV_MENUITEM_CONDITION_CANCEL]        = COMPOUND_STRING("Return to the POKéNAV menu."),
-    [POKENAV_MENUITEM_CONDITION_SEARCH_COOL]   = COMPOUND_STRING("Find cool POKéMON."),
-    [POKENAV_MENUITEM_CONDITION_SEARCH_BEAUTY] = COMPOUND_STRING("Find beautiful POKéMON."),
-    [POKENAV_MENUITEM_CONDITION_SEARCH_CUTE]   = COMPOUND_STRING("Find cute POKéMON."),
-    [POKENAV_MENUITEM_CONDITION_SEARCH_SMART]  = COMPOUND_STRING("Find smart POKéMON."),
-    [POKENAV_MENUITEM_CONDITION_SEARCH_TOUGH]  = COMPOUND_STRING("Find tough POKéMON."),
-    [POKENAV_MENUITEM_CONDITION_SEARCH_CANCEL] = COMPOUND_STRING("Return to the CONDITION menu.")
+    [POKENAV_MENUITEM_MAP]                     = COMPOUND_STRING("{TM_DE}Check the map of the ETERNIA region$Die Karte von ETERNIA ansehen"),
+    [POKENAV_MENUITEM_CONDITION]               = COMPOUND_STRING("{TM_DE}Check POKéMON in detail.$POKéMON genau ansehen."),
+    [POKENAV_MENUITEM_MATCH_CALL]              = COMPOUND_STRING("{TM_DE}Call a registered TRAINER.$Registrierten TRAINER anrufen."),
+    [POKENAV_MENUITEM_RIBBONS]                 = COMPOUND_STRING("{TM_DE}Check obtained RIBBONS.$Erhaltene BÄNDER ansehen."),
+    [POKENAV_MENUITEM_SWITCH_OFF]              = COMPOUND_STRING("{TM_DE}Put away the POKéNAV.$Den POKéNAV wegstecken."),
+    [POKENAV_MENUITEM_CONDITION_PARTY]         = COMPOUND_STRING("{TM_DE}Check party POKéMON in detail.$POKéMON im Team genau ansehen."),
+    [POKENAV_MENUITEM_CONDITION_SEARCH]        = COMPOUND_STRING("{TM_DE}Check all POKéMON in detail.$Alle POKéMON genau ansehen."),
+    [POKENAV_MENUITEM_CONDITION_CANCEL]        = COMPOUND_STRING("{TM_DE}Return to the POKéNAV menu.$Zurück zum POKéNAV-Menü."),
+    [POKENAV_MENUITEM_CONDITION_SEARCH_COOL]   = COMPOUND_STRING("{TM_DE}Find cool POKéMON.$Coole POKéMON suchen."),
+    [POKENAV_MENUITEM_CONDITION_SEARCH_BEAUTY] = COMPOUND_STRING("{TM_DE}Find beautiful POKéMON.$Schöne POKéMON suchen."),
+    [POKENAV_MENUITEM_CONDITION_SEARCH_CUTE]   = COMPOUND_STRING("{TM_DE}Find cute POKéMON.$Anmutige POKéMON suchen."),
+    [POKENAV_MENUITEM_CONDITION_SEARCH_SMART]  = COMPOUND_STRING("{TM_DE}Find smart POKéMON.$Kluge POKéMON suchen."),
+    [POKENAV_MENUITEM_CONDITION_SEARCH_TOUGH]  = COMPOUND_STRING("{TM_DE}Find tough POKéMON.$Starke POKéMON suchen."),
+    [POKENAV_MENUITEM_CONDITION_SEARCH_CANCEL] = COMPOUND_STRING("{TM_DE}Return to the CONDITION menu.$Zurück zum ZUSTAND-Menü.")
 };
 
 static const u8 sOptionDescTextColors[]  = {TEXT_COLOR_GREEN, TEXT_COLOR_BLUE, TEXT_COLOR_LIGHT_GREEN};

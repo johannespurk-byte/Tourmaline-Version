@@ -4092,8 +4092,8 @@ static void DisplayTrainerInfoOnCard(u8 flags, u8 trainerTourneyId)
     else
         j = GetFrontierOpponentClass(trainerId);
 
-    for (;gTrainerClasses[j].name[i] != EOS; i++)
-        gStringVar1[i] = gTrainerClasses[j].name[i];
+    StringCopy(gStringVar1, gTrainerClasses[j].name);
+    i = StringLength(gStringVar1);
     gStringVar1[i] = CHAR_SPACE;
     gStringVar1[i + 1] = EOS;
 

@@ -87,27 +87,27 @@ static void CB2_OpenPokeblockFromBag(void);
 static void ItemUseOnFieldCB_Honey(u8 taskId);
 static bool32 IsValidLocationForVsSeeker(void);
 
-static const u8 sText_CantDismountBike[] = _("You can't dismount your BIKE here.{PAUSE_UNTIL_PRESS}");
-static const u8 sText_ItemFinderNearby[] = _("Huh?\nThe ITEMFINDER's responding!\pThere's an item buried around here!{PAUSE_UNTIL_PRESS}");
-static const u8 sText_ItemFinderOnTop[] = _("Oh!\nThe ITEMFINDER's shaking wildly!{PAUSE_UNTIL_PRESS}");
-static const u8 sText_ItemFinderNothing[] = _("… … … …Nope!\nThere's no response.{PAUSE_UNTIL_PRESS}");
-static const u8 sText_CoinCase[] = _("Your COINS:\n{STR_VAR_1}{PAUSE_UNTIL_PRESS}");
-static const u8 sText_PowderQty[] = _("POWDER QTY: {STR_VAR_1}{PAUSE_UNTIL_PRESS}");
-static const u8 sText_BootedUpTM[] = _("Booted up a TM.");
-static const u8 sText_BootedUpHM[] = _("Booted up an HM.");
-static const u8 sText_TMHMContainedVar1[] = _("It contained\n{STR_VAR_1}.\pTeach {STR_VAR_1}\nto a POKéMON?");
-static const u8 sText_UsedVar2WildLured[] = _("{PLAYER} used the\n{STR_VAR_2}.\pWild POKéMON will be lured.{PAUSE_UNTIL_PRESS}");
-static const u8 sText_UsedVar2WildRepelled[] = _("{PLAYER} used the\n{STR_VAR_2}.\pWild POKéMON will be repelled.{PAUSE_UNTIL_PRESS}");
-static const u8 sText_PlayedPokeFluteCatchy[] = _("Played the POKé FLUTE.\pNow, that's a catchy tune!{PAUSE_UNTIL_PRESS}");
-static const u8 sText_PlayedPokeFlute[] = _("Played the POKé FLUTE.");
-static const u8 sText_PokeFluteAwakenedMon[] = _("The POKé FLUTE awakened sleeping\nPOKéMON.{PAUSE_UNTIL_PRESS}");
+static const u8 sText_CantDismountBike[] = _("{TM_DE}You can't dismount your BIKE here.{PAUSE_UNTIL_PRESS}$Du kannst hier nicht absteigen!{PAUSE_UNTIL_PRESS}");
+static const u8 sText_ItemFinderNearby[] = _("{TM_DE}Huh?\nThe ITEMFINDER's responding!\pThere's an item buried around here!{PAUSE_UNTIL_PRESS}$Nanu?\nDas ITEMRADAR reagiert!\pHier ist ein Item vergraben!{PAUSE_UNTIL_PRESS}");
+static const u8 sText_ItemFinderOnTop[] = _("{TM_DE}Oh!\nThe ITEMFINDER's shaking wildly!{PAUSE_UNTIL_PRESS}$Oh!\nDas ITEMRADAR wackelt wie wild!{PAUSE_UNTIL_PRESS}");
+static const u8 sText_ItemFinderNothing[] = _("{TM_DE}… … … …Nope!\nThere's no response.{PAUSE_UNTIL_PRESS}$… … … …Nichts!\nKeine Reaktion.{PAUSE_UNTIL_PRESS}");
+static const u8 sText_CoinCase[] = _("{TM_DE}Your COINS:\n{STR_VAR_1}{PAUSE_UNTIL_PRESS}$Deine JETONS:\n{STR_VAR_1}{PAUSE_UNTIL_PRESS}");
+static const u8 sText_PowderQty[] = _("{TM_DE}POWDER QTY: {STR_VAR_1}{PAUSE_UNTIL_PRESS}$PULVERMENGE: {STR_VAR_1}{PAUSE_UNTIL_PRESS}");
+static const u8 sText_BootedUpTM[] = _("{TM_DE}Booted up a TM.$Die TM wurde gestartet.");
+static const u8 sText_BootedUpHM[] = _("{TM_DE}Booted up an HM.$Die VM wurde gestartet.");
+static const u8 sText_TMHMContainedVar1[] = _("{TM_DE}It contained\n{STR_VAR_1}.\pTeach {STR_VAR_1}\nto a POKéMON?$Sie enthält\n{STR_VAR_1}.\pSoll ein POKéMON\n{STR_VAR_1} lernen?");
+static const u8 sText_UsedVar2WildLured[] = _("{TM_DE}{PLAYER} used the\n{STR_VAR_2}.\pWild POKéMON will be lured.{PAUSE_UNTIL_PRESS}${PLAYER} benutzt\n{STR_VAR_2}.\pDas lockt wilde POKéMON an.{PAUSE_UNTIL_PRESS}");
+static const u8 sText_UsedVar2WildRepelled[] = _("{TM_DE}{PLAYER} used the\n{STR_VAR_2}.\pWild POKéMON will be repelled.{PAUSE_UNTIL_PRESS}${PLAYER} benutzt\n{STR_VAR_2}.\pDas hält wilde POKéMON fern.{PAUSE_UNTIL_PRESS}");
+static const u8 sText_PlayedPokeFluteCatchy[] = _("{TM_DE}Played the POKé FLUTE.\pNow, that's a catchy tune!{PAUSE_UNTIL_PRESS}$Die POKéFLÖTE ertönt.\pWas für eine eingängige Melodie!{PAUSE_UNTIL_PRESS}");
+static const u8 sText_PlayedPokeFlute[] = _("{TM_DE}Played the POKé FLUTE.$Die POKéFLÖTE ertönt.");
+static const u8 sText_PokeFluteAwakenedMon[] = _("{TM_DE}The POKé FLUTE awakened sleeping\nPOKéMON.{PAUSE_UNTIL_PRESS}$Die POKéFLÖTE hat die schlafenden\nPOKéMON geweckt.{PAUSE_UNTIL_PRESS}");
 
 // Tourmaline
-static const u8 sText_InfiniteRepelOn[] = _("The Infinite Repel is on.\nWild POKéMON stay away.{PAUSE_UNTIL_PRESS}");
+static const u8 sText_InfiniteRepelOn[] = _("{TM_DE}The Infinite Repel is on.\nWild POKéMON stay away.{PAUSE_UNTIL_PRESS}$Der Unendlich-Schutz ist an.\nWilde POKéMON bleiben fern.{PAUSE_UNTIL_PRESS}");
 static const u8 sText_InfiniteRepelOn_DE[] = _("Der Unendlich-Schutz ist an.\nWilde Pokémon bleiben fern.{PAUSE_UNTIL_PRESS}");
-static const u8 sText_InfiniteRepelOff[] = _("The Infinite Repel is off.\nWild POKéMON can appear again.{PAUSE_UNTIL_PRESS}");
+static const u8 sText_InfiniteRepelOff[] = _("{TM_DE}The Infinite Repel is off.\nWild POKéMON can appear again.{PAUSE_UNTIL_PRESS}$Der Unendlich-Schutz ist aus.\nWilde POKéMON können wieder kommen.{PAUSE_UNTIL_PRESS}");
 static const u8 sText_InfiniteRepelOff_DE[] = _("Der Unendlich-Schutz ist aus.\nWilde Pokémon tauchen wieder auf.{PAUSE_UNTIL_PRESS}");
-static const u8 sText_PokeVial[] = _("The PokéVial restored your team\nto full health.{PAUSE_UNTIL_PRESS}");
+static const u8 sText_PokeVial[] = _("{TM_DE}The PokéVial restored your team\nto full health.{PAUSE_UNTIL_PRESS}$Das PokéVial hat dein Team\nvollständig geheilt.{PAUSE_UNTIL_PRESS}");
 static const u8 sText_PokeVial_DE[] = _("Das PokéVial hat dein Team\nvollständig geheilt.{PAUSE_UNTIL_PRESS}");
 
 // EWRAM variables
@@ -1199,9 +1199,9 @@ bool32 CanThrowBall(void)
     return (GetBallThrowableState() == BALL_THROW_ABLE);
 }
 
-static const u8 sText_CantThrowPokeBall_TwoMons[] = _("Cannot throw a ball!\nThere are two Pokémon out there!\p");
-static const u8 sText_CantThrowPokeBall_SemiInvulnerable[] = _("Cannot throw a ball!\nThere's no Pokémon in sight!\p");
-static const u8 sText_CantThrowPokeBall_Disabled[] = _("POKé BALLS cannot be used\nright now!\p");
+static const u8 sText_CantThrowPokeBall_TwoMons[] = _("{TM_DE}Cannot throw a ball!\nThere are two Pokémon out there!\p$Kein Ballwurf möglich!\nEs sind zwei Pokémon da!\p");
+static const u8 sText_CantThrowPokeBall_SemiInvulnerable[] = _("{TM_DE}Cannot throw a ball!\nThere's no Pokémon in sight!\p$Kein Ballwurf möglich!\nKein Pokémon in Sicht!\p");
+static const u8 sText_CantThrowPokeBall_Disabled[] = _("{TM_DE}POKé BALLS cannot be used\nright now!\p$POKéBÄLLE können gerade nicht\nbenutzt werden!\p");
 
 static void ItemUseInBattle_ShowPartyMenu(u8 taskId)
 {

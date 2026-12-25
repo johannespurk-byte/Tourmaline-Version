@@ -62,11 +62,11 @@ static void UpdateStairsMovement(s16, s16, s16*, s16*, s16*);
 static void Task_StairWarp(u8);
 static void ForceStairsMovement(u32, s16*, s16*);
 
-static const u8 sText_PlayerScurriedFromSafari[] = _("{PLAYER} scurried away,\nprotecting the exhausted and fainted\nPOKéMON from further harm…\p");
-static const u8 sText_PlayerScurriedToCenter[] = _("{PLAYER} scurried to a POKéMON CENTER,\nprotecting the exhausted and fainted\nPOKéMON from further harm…\p");
-static const u8 sText_PlayerScurriedBackHome[] = _("{PLAYER} scurried back home, protecting\nthe exhausted and fainted POKéMON from\nfurther harm…\p");
-static const u8 sText_PlayerRegroupCenter[] = _("{PLAYER} scurried to a POKéMON CENTER,\nto regroup and reconsider the battle\nstrategy…\p");
-static const u8 sText_PlayerRegroupHome[] = _("{PLAYER} scurried back home, to regroup\nand reconsider the battle strategy…\p");
+static const u8 sText_PlayerScurriedFromSafari[] = _("{TM_DE}{PLAYER} scurried away,\nprotecting the exhausted and fainted\nPOKéMON from further harm…\p${PLAYER} eilt davon und schützt die\nerschöpften und besiegten POKéMON\nvor weiterem Schaden…\p");
+static const u8 sText_PlayerScurriedToCenter[] = _("{TM_DE}{PLAYER} scurried to a POKéMON CENTER,\nprotecting the exhausted and fainted\nPOKéMON from further harm…\p${PLAYER} eilt in ein POKéMON-CENTER, um\ndie besiegten POKéMON vor weiterem\nSchaden zu schützen…\p");
+static const u8 sText_PlayerScurriedBackHome[] = _("{TM_DE}{PLAYER} scurried back home, protecting\nthe exhausted and fainted POKéMON from\nfurther harm…\p${PLAYER} eilt nach Hause, um die besiegten\nPOKéMON vor weiterem Schaden zu\nschützen…\p");
+static const u8 sText_PlayerRegroupCenter[] = _("{TM_DE}{PLAYER} scurried to a POKéMON CENTER,\nto regroup and reconsider the battle\nstrategy…\p${PLAYER} eilt in ein POKéMON-CENTER, um\nneue Kräfte zu sammeln und die\nStrategie zu überdenken…\p");
+static const u8 sText_PlayerRegroupHome[] = _("{TM_DE}{PLAYER} scurried back home, to regroup\nand reconsider the battle strategy…\p${PLAYER} eilt nach Hause, um neue Kräfte\nzu sammeln und die Strategie zu\nüberdenken…\p");
 
 // data[0] is used universally by tasks in this file as a state for switches
 #define tState       data[0]
@@ -1479,9 +1479,9 @@ static void Task_RushInjuredPokemonToCenter(u8 taskId)
             if (gTasks[taskId].tIsPlayerHouse)
             {
                 if (IS_FRLG)
-                    StringCopy(gStringVar1, COMPOUND_STRING("PROF. OAK"));
+                    StringCopy(gStringVar1, COMPOUND_STRING("{TM_DE}PROF. OAK$PROF. EICH"));
                 else
-                    StringCopy(gStringVar1, COMPOUND_STRING("PROF. CEDAR"));
+                    StringCopy(gStringVar1, COMPOUND_STRING("{TM_DE}PROF. CEDAR$PROF. ZEDER"));
                 ScriptContext_SetupScript(EventScript_AfterWhiteOutMomHeal);
             }
             else if (IS_FRLG)

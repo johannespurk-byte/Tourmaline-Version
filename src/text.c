@@ -1544,6 +1544,10 @@ static u16 RenderText(struct TextPrinter *textPrinter)
                 else
                     textPrinter->printerTemplate.currentChar += 3;
                 return RENDER_REPEAT;
+            case EXT_CTRL_CODE_TM_DE:
+                if (Tourmaline_IsGerman())
+                    textPrinter->printerTemplate.currentChar = Tourmaline_SkipEnglish(textPrinter->printerTemplate.currentChar);
+                return RENDER_REPEAT;
             case EXT_CTRL_CODE_SKIP:
                 textPrinter->printerTemplate.currentX = *textPrinter->printerTemplate.currentChar + textPrinter->printerTemplate.x;
                 textPrinter->printerTemplate.currentChar++;
@@ -2049,6 +2053,7 @@ s32 GetStringLineWidth(u8 fontId, const u8 *str, s16 letterSpacing, u32 lineNum,
     u32 strWidth = 0, strLen, currLine;
     u8 strCopy[strSize];
 
+    str = Tourmaline_Localize(str);
     for (currLine = 1; currLine <= lineNum; currLine++)
     {
         strWidth = GetStringWidth(fontId, str, letterSpacing);
@@ -2073,6 +2078,7 @@ u8 RenderTextHandleBold(u8 *pixels, u8 fontId, u8 *str)
     int temp;
     int temp2;
 
+    str = (u8 *)Tourmaline_Localize(str);
     union TextColor savedTextColors = SaveTextColors();
 
     union TextColor textColor = {
