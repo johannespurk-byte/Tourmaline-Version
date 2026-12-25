@@ -29,7 +29,7 @@ Mossgrove_House3_EventScript_Munchlax::
 	end
 
 Mossgrove_House3_Text_Granny:
-	tm_de 2200
+	tm_de 2252
 	.string "Have you walked all the way from\n"
 	.string "the coast? Oh dear, you must be\l"
 	.string "starving!\p"
@@ -37,13 +37,13 @@ Mossgrove_House3_Text_Granny:
 	.string "Take the rest with you!$"
 
 Mossgrove_House3_Text_GrannyAfter:
-	tm_de 2201
+	tm_de 2253
 	.string "If a POKéMON holds the LEFTOVERS,\n"
 	.string "it nibbles at them during the whole\l"
 	.string "battle.$"
 
 Mossgrove_House3_Text_Munchlax:
-	tm_de 2202
+	tm_de 2254
 	.string "MUNCHLAX: Munch, munch!\p"
 	.string "It looks at the LEFTOVERS with sad\n"
 	.string "eyes.$"

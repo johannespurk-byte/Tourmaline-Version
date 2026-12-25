@@ -550,6 +550,8 @@ enum
     OBJ_EVENT_GFX_RAID_TERA, // the raid places on the maps
     OBJ_EVENT_GFX_RAID_DYNAMAX, // the raid places on the maps
     OBJ_EVENT_GFX_TM_CAMPFIRE, // on the beach of CORALIA ISLE
+    OBJ_EVENT_GFX_LINNEA, // rival from CORALIA ISLE
+    OBJ_EVENT_GFX_CORVIN, // rival from CORALIA ISLE
 
     NUM_OBJ_EVENT_GFX,
 };
@@ -808,6 +810,8 @@ enum
 #define OBJ_EVENT_PAL_TAG_RAID_MEGA                 0x123C
 #define OBJ_EVENT_PAL_TAG_RAID_TERA                 0x123D
 #define OBJ_EVENT_PAL_TAG_RAID_DYNAMAX              0x123E
+#define OBJ_EVENT_PAL_TAG_LINNEA               0x1241
+#define OBJ_EVENT_PAL_TAG_CORVIN               0x1242
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 

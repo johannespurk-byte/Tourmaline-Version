@@ -22,6 +22,34 @@
   ],
   "object_events": [
     {
+      "local_id": "LOCALID_MOSSGROVE_CORVIN",
+      "graphics_id": "OBJ_EVENT_GFX_CORVIN",
+      "x": 6,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Mossgrove_EventScript_Corvin",
+      "flag": "FLAG_TEMP_HIDE_CORVIN"
+    },
+    {
+      "local_id": "LOCALID_MOSSGROVE_CORVIN_2",
+      "graphics_id": "OBJ_EVENT_GFX_CORVIN",
+      "x": 19,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Mossgrove_EventScript_CorvinArena",
+      "flag": "FLAG_TEMP_HIDE_CORVIN_2"
+    },
+    {
       "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
       "x": 22,
       "y": 14,
@@ -216,7 +244,44 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_CORALIA_LAB",
+      "var_value": "3",
+      "script": "Mossgrove_EventScript_CorvinTrigger0"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_CORALIA_LAB",
+      "var_value": "3",
+      "script": "Mossgrove_EventScript_CorvinTrigger1"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 18,
+      "elevation": 3,
+      "var": "VAR_CORALIA_LAB",
+      "var_value": "3",
+      "script": "Mossgrove_EventScript_CorvinTrigger2"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 19,
+      "elevation": 3,
+      "var": "VAR_CORALIA_LAB",
+      "var_value": "3",
+      "script": "Mossgrove_EventScript_CorvinTrigger3"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

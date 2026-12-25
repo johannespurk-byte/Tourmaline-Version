@@ -52,162 +52,162 @@ SootopolisCity_Gym_B1F_EventScript_Daphne::
 	end
 
 SootopolisCity_Gym_B1F_Text_AndreaIntro:
-	tm_de 5120
+	tm_de 5178
 	.string "I'll show you the sublime techniques\n"
 	.string "I learned from our LEADER JUAN!$"
 
 SootopolisCity_Gym_B1F_Text_AndreaDefeat:
-	tm_de 5119
+	tm_de 5177
 	.string "Please forgive me, JUAN…$"
 
 SootopolisCity_Gym_B1F_Text_AndreaPostBattle:
-	tm_de 5121
+	tm_de 5179
 	.string "Watch what happens if you crack all\n"
 	.string "the floor tiles.$"
 
 SootopolisCity_Gym_B1F_Text_CrissyIntro:
-	tm_de 5138
+	tm_de 5196
 	.string "You came all the way here, but you won't\n"
 	.string "get to see JUAN.\p"
 	.string "Not if you lose to me, you won't!$"
 
 SootopolisCity_Gym_B1F_Text_CrissyDefeat:
-	tm_de 5137
+	tm_de 5195
 	.string "You're strong!\n"
 	.string "I was fooled by your cute looks!$"
 
 SootopolisCity_Gym_B1F_Text_CrissyPostBattle:
-	tm_de 5139
+	tm_de 5197
 	.string "You might be good enough to avoid\n"
 	.string "being wiped out in one hit by JUAN.$"
 
 SootopolisCity_Gym_B1F_Text_DaphneIntro:
-	tm_de 5141
+	tm_de 5199
 	.string "The sight of JUAN conducting\n"
 	.string "a battle…\p"
 	.string "The very beauty of it compelled me to\n"
 	.string "become a TRAINER.$"
 
 SootopolisCity_Gym_B1F_Text_DaphneDefeat:
-	tm_de 5140
+	tm_de 5198
 	.string "You battled with more beauty than\n"
 	.string "I could muster…$"
 
 SootopolisCity_Gym_B1F_Text_DaphnePostBattle:
-	tm_de 5142
+	tm_de 5200
 	.string "The grace you bring to battle is\n"
 	.string "fabulous.\p"
 	.string "Oh… I'm so fortunate to have found\n"
 	.string "POKéMON.$"
 
 SootopolisCity_Gym_B1F_Text_ConnieIntro:
-	tm_de 5135
+	tm_de 5193
 	.string "I should teach you how harsh battles\n"
 	.string "can be.$"
 
 SootopolisCity_Gym_B1F_Text_ConnieDefeat:
-	tm_de 5134
+	tm_de 5192
 	.string "Oh.\n"
 	.string "You're strong.$"
 
 SootopolisCity_Gym_B1F_Text_ConniePostBattle:
-	tm_de 5136
+	tm_de 5194
 	.string "I'll tell you something good.\p"
 	.string "If you want to reach JUAN, you\n"
 	.string "need to walk on each floor tile once.$"
 
 SootopolisCity_Gym_B1F_Text_BridgetIntro:
-	tm_de 5132
+	tm_de 5190
 	.string "The POKéMON GYM of the highest level\n"
 	.string "in the ETERNIA region…\p"
 	.string "That's the SOOTOPOLIS GYM.$"
 
 SootopolisCity_Gym_B1F_Text_BridgetDefeat:
-	tm_de 5131
+	tm_de 5189
 	.string "What a high level you are!$"
 
 SootopolisCity_Gym_B1F_Text_BridgetPostBattle:
-	tm_de 5133
+	tm_de 5191
 	.string "Rather than being satisfied by being\n"
 	.string "in a strong GYM, I imagine training in\l"
 	.string "other places will make you stronger.\l"
 	.string "But above all, it looks more fun.$"
 
 SootopolisCity_Gym_B1F_Text_OliviaIntro:
-	tm_de 5144
+	tm_de 5202
 	.string "I train my POKéMON together with\n"
 	.string "JUAN.\p"
 	.string "Don't think I'm a pushover.$"
 
 SootopolisCity_Gym_B1F_Text_OliviaDefeat:
-	tm_de 5143
+	tm_de 5201
 	.string "I was beaten…$"
 
 SootopolisCity_Gym_B1F_Text_OliviaPostBattle:
-	tm_de 5145
+	tm_de 5203
 	.string "I think you have potential.\n"
 	.string "Why don't you stay and train with us?$"
 
 SootopolisCity_Gym_B1F_Text_TiffanyIntro:
-	tm_de 5147
+	tm_de 5205
 	.string "A graceful glide across the ice while\n"
 	.string "crossing no lines…\p"
 	.string "A TRAINER putting on that performance\n"
 	.string "would be elegantly beautiful!$"
 
 SootopolisCity_Gym_B1F_Text_TiffanyDefeat:
-	tm_de 5146
+	tm_de 5204
 	.string "Well, excuse me?!$"
 
 SootopolisCity_Gym_B1F_Text_TiffanyPostBattle:
-	tm_de 5148
+	tm_de 5206
 	.string "This is really obvious, but how strong\n"
 	.string "you are as a TRAINER has nothing to do\l"
 	.string "with how young or old you are.$"
 
 SootopolisCity_Gym_B1F_Text_BethanyIntro:
-	tm_de 5126
+	tm_de 5184
 	.string "When I'm with my POKéMON, the time\n"
 	.string "flies by before you can say, “Oops!”$"
 
 SootopolisCity_Gym_B1F_Text_BethanyDefeat:
-	tm_de 5125
+	tm_de 5183
 	.string "Oops!$"
 
 SootopolisCity_Gym_B1F_Text_BethanyPostBattle:
-	tm_de 5127
+	tm_de 5185
 	.string "I wish I could forget about lost causes\n"
 	.string "before I can manage an “Oops!”$"
 
 SootopolisCity_Gym_B1F_Text_AnnikaIntro:
-	tm_de 5123
+	tm_de 5181
 	.string "I can battle with really rare POKéMON\n"
 	.string "if you'd like.$"
 
 SootopolisCity_Gym_B1F_Text_AnnikaDefeat:
-	tm_de 5122
+	tm_de 5180
 	.string "Oh, there now! Did you have a good look\n"
 	.string "at my POKéMON?$"
 
 SootopolisCity_Gym_B1F_Text_AnnikaPostBattle:
-	tm_de 5124
+	tm_de 5182
 	.string "I came to this GYM because JUAN\n"
 	.string "praised me for my darling POKéMON.\p"
 	.string "Oh, if only I'd met JUAN years ago\n"
 	.string "when I was younger…$"
 
 SootopolisCity_Gym_B1F_Text_BriannaIntro:
-	tm_de 5129
+	tm_de 5187
 	.string "Giggle…\n"
 	.string "Your grim look is so charming.$"
 
 SootopolisCity_Gym_B1F_Text_BriannaDefeat:
-	tm_de 5128
+	tm_de 5186
 	.string "Oh, dear.\n"
 	.string "I went much too easy on you.$"
 
 SootopolisCity_Gym_B1F_Text_BriannaPostBattle:
-	tm_de 5130
+	tm_de 5188
 	.string "You couldn't lay a finger on JUAN,\n"
 	.string "I'm sure. Giggle…$"
 

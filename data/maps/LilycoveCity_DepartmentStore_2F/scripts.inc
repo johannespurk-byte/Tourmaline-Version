@@ -63,17 +63,17 @@ LilycoveCity_DepartmentStore_2F_Pokemart2:
 	pokemartlistend
 
 LilycoveCity_DepartmentStore_2F_Text_LearnToUseItemsProperly:
-	tm_de 1035
+	tm_de 1087
 	.string "Learn to use items properly.\n"
 	.string "That's basic, really.$"
 
 LilycoveCity_DepartmentStore_2F_Text_GoodGiftForHusband:
-	tm_de 1034
+	tm_de 1086
 	.string "My husband is waiting at home.\n"
 	.string "What would make a good gift for him?$"
 
 LilycoveCity_DepartmentStore_2F_Text_StockUpOnItems:
-	tm_de 1036
+	tm_de 1088
 	.string "I'm leaving on a long journey soon.\n"
 	.string "I need to stock up on items.$"
 

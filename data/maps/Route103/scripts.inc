@@ -89,12 +89,24 @@ Route103_EventScript_StartBrendanBattleMudkip::
 	end
 
 Route103_EventScript_AfterMayBattle::
+	goto_if_eq VAR_BIRCH_LAB_STATE, 5, Route103_EventScript_AfterMayBattleNoLabNeeded
 	msgbox Route103_Text_MayTimeToHeadBack, MSGBOX_DEFAULT
 	goto Route103_EventScript_RivalExit
 	end
 
 Route103_EventScript_AfterBrendanBattle::
+	goto_if_eq VAR_BIRCH_LAB_STATE, 5, Route103_EventScript_AfterBrendanBattleNoLabNeeded
 	msgbox Route103_Text_BrendanTimeToHeadBack, MSGBOX_DEFAULT
+	goto Route103_EventScript_RivalExit
+	end
+
+Route103_EventScript_AfterMayBattleNoLabNeeded::
+	msgbox Route103_Text_MaySeeYou, MSGBOX_DEFAULT
+	goto Route103_EventScript_RivalExit
+	end
+
+Route103_EventScript_AfterBrendanBattleNoLabNeeded::
+	msgbox Route103_Text_BrendanSeeYou, MSGBOX_DEFAULT
 	goto Route103_EventScript_RivalExit
 	end
 
@@ -138,11 +150,23 @@ Route103_EventScript_RivalExitFacingSouth::
 
 Route103_EventScript_RivalEnd::
 	removeobject LOCALID_ROUTE103_RIVAL
+	goto_if_eq VAR_BIRCH_LAB_STATE, 5, Route103_EventScript_RivalEndWithPokedex
 	setvar VAR_BIRCH_LAB_STATE, 4
 	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
 	setflag FLAG_DEFEATED_RIVAL_ROUTE103
 	setvar VAR_OLDALE_RIVAL_STATE, 1
 	clearflag FLAG_HIDE_OLDALE_TOWN_RIVAL
+	savebgm MUS_DUMMY
+	fadedefaultbgm
+	releaseall
+	end
+
+@ Tourmaline: the POKéDEX comes from CORALIA ISLE, so nobody has to go back to the LAB
+Route103_EventScript_RivalEndWithPokedex::
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	setflag FLAG_DEFEATED_RIVAL_ROUTE103
+	setvar VAR_LITTLEROOT_RIVAL_STATE, 3
+	call LittlerootTown_EventScript_SetRivalLeftForRoute103
 	savebgm MUS_DUMMY
 	fadedefaultbgm
 	releaseall
@@ -287,12 +311,12 @@ Route103_EventScript_Isabelle::
 	end
 
 Route103_Text_MayRoute103Pokemon:
-	tm_de 2764
+	tm_de 2821
 	.string "MAY: Let's see… The POKéMON found\n"
 	.string "on ROUTE 103 include…$"
 
 Route103_Text_MayLetsBattle:
-	tm_de 2763
+	tm_de 2820
 	.string "Oh, hi, {PLAYER}{KUN}!\p"
 	.string "…Oh, I see, my dad gave you\n"
 	.string "a POKéMON as a gift.\p"
@@ -302,12 +326,12 @@ Route103_Text_MayLetsBattle:
 	.string "a TRAINER is like.$"
 
 Route103_Text_MayDefeated:
-	tm_de 2762
+	tm_de 2819
 	.string "Wow! That's great!\n"
 	.string "{PLAYER}{KUN}, you're pretty good!$"
 
 Route103_Text_MayTimeToHeadBack:
-	tm_de 2765
+	tm_de 2823
 	.string "MAY: I think I know why my dad has\n"
 	.string "an eye out for you now.\p"
 	.string "I mean, you just got that POKéMON,\n"
@@ -318,12 +342,12 @@ Route103_Text_MayTimeToHeadBack:
 	.string "the LAB.$"
 
 Route103_Text_BrendanRoute103Pokemon:
-	tm_de 2743
+	tm_de 2799
 	.string "BRENDAN: Okay, so it's this one and\n"
 	.string "that one that live on ROUTE 103…$"
 
 Route103_Text_BrendanLetsBattle:
-	tm_de 2742
+	tm_de 2798
 	.string "Hey, it's {PLAYER}!\p"
 	.string "…Oh, yeah, Dad gave you a POKéMON.\p"
 	.string "Since we're here, how about a little\n"
@@ -332,11 +356,11 @@ Route103_Text_BrendanLetsBattle:
 	.string "about!$"
 
 Route103_Text_BrendanDefeated:
-	tm_de 2741
+	tm_de 2797
 	.string "Huh, {PLAYER}, you're not too shabby.$"
 
 Route103_Text_BrendanTimeToHeadBack:
-	tm_de 2744
+	tm_de 2801
 	.string "BRENDAN: I think I get it.\n"
 	.string "I think I know why my dad has his eye\l"
 	.string "out for you now.\p"
@@ -347,18 +371,36 @@ Route103_Text_BrendanTimeToHeadBack:
 	.string "We should head back to the LAB.$"
 
 Route103_Text_ShouldHaveBroughtPotion:
-	tm_de 2781
+	tm_de 2839
 	.string "My POKéMON is staggeringly tired…\n"
 	.string "I should have brought a POTION…$"
 
 Route103_Text_ShortcutToOldale:
-	tm_de 2780
+	tm_de 2838
 	.string "If you cross the sea from here,\n"
 	.string "it'll be a shortcut to OLDALE TOWN.\p"
 	.string "Fufufu, that's useful, isn't it?$"
 
 Route103_Text_RouteSign:
-	tm_de 2779
+	tm_de 2837
 	.string "ROUTE 103\n"
 	.string "{DOWN_ARROW} OLDALE TOWN$"
 
+
+Route103_Text_MaySeeYou:
+	tm_de 2822
+	.string "MAY: I think I know why my dad has\n"
+	.string "an eye out for you now.\p"
+	.string "You've only just got your POKéMON, and\n"
+	.string "it likes you already!\p"
+	.string "I'm going to look in on DAD in his LAB.\n"
+	.string "See you around!$"
+
+Route103_Text_BrendanSeeYou:
+	tm_de 2800
+	.string "BRENDAN: I think I get it now. I know\n"
+	.string "why my dad has his eye on you.\p"
+	.string "You've only just got your POKéMON, and\n"
+	.string "it likes you already!\p"
+	.string "I'm going to look in on DAD in his LAB.\n"
+	.string "See you around!$"

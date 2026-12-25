@@ -40,8 +40,8 @@ M_GRASS, M_TALL, M_SEA, M_SHALLOW, M_SAND, M_ROCK, M_FLOWER = 0x001, 0x00D, 0x17
 FOREST = (0x1D4, 0x1D5, 0x1DC, 0x1DD)
 # the village, moved from its old place in the middle of the isle
 VX, VY = 13, 38
-DOORS = dict(home=(24 + VX, 18 + VY), blue=(38 + VX, 18 + VY), mint=(19 + VX, 31 + VY), gold=(41 + VX, 32 + VY))
-SIGNS = dict(village=(47, 62), west=(24, 62), pier=(42, 95), trail=(42, 55), coast=(62, 62), lighthouse=(105, 71), dunes=(71, 63),
+DOORS = dict(home=(24 + VX, 18 + VY), blue=(38 + VX, 18 + VY), mint=(19 + VX, 31 + VY), gold=(41 + VX, 32 + VY), lab=(51, 78))
+SIGNS = dict(village=(47, 62), west=(24, 62), pier=(42, 95), trail=(42, 55), coast=(62, 62), lighthouse=(105, 71), lab=(47, 78), dunes=(71, 63),
              grove=(101, 25), arena=(119, 21), trail_end=(90, 24), sands=(12, 59))
 GROVE_DOORS = dict(center=(110, 34), mart=(120, 34), house1=(107, 19), house2=(129, 27), house3=(104, 40), house4=(127, 40), herbs=(129, 19))
 ARENA_DOOR = ((116, 20), (117, 20))
@@ -196,11 +196,15 @@ class World:
                     self.kind[y + VY][x + VX] = STONE
         self.path((20, 60), (66, 60)); self.path((66, 60), (74, 60))
         self.path((44, 60), (44, 62)); self.path((44, 70), (44, 96)); self.path((44, 44), (44, 60)); self.path((31, 72), (56, 72))
-        self.path((37, 57), (37, 60)); self.path((51, 57), (51, 60)); self.path((32, 70), (32, 72)); self.path((54, 71), (54, 72))
+        self.path((37, 57), (37, 60)); self.path((51, 57), (51, 60)); self.path((32, 70), (32, 72)); self.path((54, 71), (54, 72)); self.path((44, 79), (51, 79))
         for (n, (x, y)), a in zip(DOORS.items(), ((7, RED, PINK, True), (5, BLUE, PINK, False), (5, MINT, GOLD, False), (5, GOLD, PINK, False))):
             self.put(art.house(a[0], a[1], a[2], gable=a[3]), x - a[0] // 2, y - 4, over=1)
             self.doors.add((x, y))
             self.solid[y][x] = False
+        x, y = DOORS['lab']
+        self.put(beach.lab(), x - 3, y - 4, over=1)
+        self.doors.add((x, y))
+        self.solid[y][x] = False
         self.put(art.fountain(), *v(31, 27))
         for x, y in ((26, 25), (37, 25)):
             self.put(art.lamppost(), *v(x, y), over=1)
@@ -346,7 +350,7 @@ class World:
         for cx, cy, rx, ry in ((77, 68, 3.2, 3), (72, 72, 3, 3), (91, 72, 4, 3), (95, 68, 3, 2.4), (86, 79, 3, 2), (72, 81, 2.6, 2.4), (94, 83, 3, 1.8), (86, 63, 3, 2)):
             self.meadow(cx, cy, rx, ry)
         self.flowers(((66, 58, 82, 86), (84, 58, 108, 84)), 30)
-        for i, (x, y) in enumerate(((36, 78), (52, 76), (60, 66), (60, 78), (28, 64), (29, 74), (33, 64), (58, 54), (40, 76), (50, 79), (28, 79))):   # trees of the village
+        for i, (x, y) in enumerate(((36, 78), (52, 76), (60, 66), (60, 78), (28, 64), (29, 74), (33, 64), (58, 54), (40, 76), (28, 79))):   # trees of the village
             if self.free(x, y, 2, 3):
                 self.put(kinds[i % 2 * 2], x, y, over=1)
         self.flowers(((26, 52, 65, 82), (36, 62, 60, 82)), 26)

@@ -477,57 +477,57 @@ Route109_EventScript_Elijah::
 	end
 
 DewfordTown_Text_BrineyLandedInSlateportDeliverGoods:
-	tm_de 554
+	tm_de 606
 	.string "MR. BRINEY: Ahoy!\n"
 	.string "We've made land in SLATEPORT!\p"
 	.string "I suppose you're going to visit CAPT.\n"
 	.string "STERN and deliver the DEVON GOODS?$"
 
 Route109_Text_BrineySailToDewfordQuestion:
-	tm_de 2994
+	tm_de 3052
 	.string "MR. BRINEY: I thought you're supposed\n"
 	.string "to deliver the DEVON GOODS.\p"
 	.string "Would you like to sail back to\n"
 	.string "DEWFORD, then?$"
 
 Route109_Text_BrineyDewfordItIs:
-	tm_de 2993
+	tm_de 3051
 	.string "MR. BRINEY: DEWFORD it is, then!\p"
 	.string "Anchors aweigh!\n"
 	.string "PEEKO, we're setting sail, my darling!$"
 
 Route109_Text_BrineyDeliverDevonGoods:
-	tm_de 2992
+	tm_de 3050
 	.string "MR. BRINEY: Then you go on and deliver\n"
 	.string "the DEVON GOODS. I'll be waiting.$"
 
 DewfordTown_Text_BrineyLandedInSlateport:
-	tm_de 553
+	tm_de 605
 	.string "MR. BRINEY: Ahoy! We've made land in\n"
 	.string "SLATEPORT!\p"
 	.string "You just go on and tell me whenever\n"
 	.string "you want to set sail again!$"
 
 Route109_Text_BrineyWhereAreWeBound:
-	tm_de 2996
+	tm_de 3054
 	.string "MR. BRINEY: Ahoy!\n"
 	.string "For you, I'll go out to sea anytime!\p"
 	.string "Now, my friend, where are we bound?$"
 
 Route109_Text_BrineyTellMeWhenYouNeedToSail:
-	tm_de 2995
+	tm_de 3053
 	.string "MR. BRINEY: You just tell me whenever\n"
 	.string "you need to set sail again!$"
 
 Route109_Text_ChillAtMyPapasSpot:
-	tm_de 3003
+	tm_de 3061
 	.string "Yo, TRAINERS!\n"
 	.string "Whether you're hot to trot,\l"
 	.string "or cool cat not,\l"
 	.string "chill at my papa's spot!$"
 
 Route109_Text_LittleKidsDartAround:
-	tm_de 3022
+	tm_de 3080
 	.string "Little kids can dart around so quickly…\p"
 	.string "You don't dare take your eyes off them\n"
 	.string "for an instant. It's very taxing.\p"
@@ -535,16 +535,16 @@ Route109_Text_LittleKidsDartAround:
 	.string "should be okay, but…$"
 
 Route109_Text_SandCastleTakingLongTime:
-	tm_de 3045
+	tm_de 3103
 	.string "Our sand castle's taking a long time\n"
 	.string "to make.$"
 
 Route109_Text_YouCanHaveThis:
-	tm_de 3049
+	tm_de 3107
 	.string "You can have this!$"
 
 Route109_Text_WereGoingToMakeBigCastle:
-	tm_de 3048
+	tm_de 3106
 	.string "We're going to get all the sand from\n"
 	.string "the beach and make a big castle!\p"
 	.string "And then we're going to be a king and\n"
@@ -552,7 +552,7 @@ Route109_Text_WereGoingToMakeBigCastle:
 	.string "We'll let you be a servant.$"
 
 Route109_Text_ZigzagoonPicksUpLitter:
-	tm_de 3051
+	tm_de 3109
 	.string "The water around these parts is clean.\p"
 	.string "But, I get my ZIGZAGOON to pick up\n"
 	.string "litter from the shoreline at times.\p"
@@ -562,17 +562,17 @@ Route109_Text_ZigzagoonPicksUpLitter:
 	.string "back to haunt us eventually.$"
 
 Route109_Text_ZigzagoonCry:
-	tm_de 3050
+	tm_de 3108
 	.string "ZIGZAGOON: Guguu?$"
 
 Route109_Text_SeashoreHouseSign:
-	tm_de 3046
+	tm_de 3104
 	.string "SEASHORE HOUSE\p"
 	.string "“May hot battles rage on hot sands!\n"
 	.string "The place for hot TRAINERS!”$"
 
 Route109_Text_TrainerTipsSign:
-	tm_de 3047
+	tm_de 3105
 	.string "TRAINER TIPS\p"
 	.string "POKéMON at the same level may not\n"
 	.string "always have identical stats.\p"

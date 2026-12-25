@@ -28,29 +28,29 @@ PacifidlogTown_House4_EventScript_No::
 	end
 
 PacifidlogTown_House4_Text_PeopleSawHighFlyingPokemon:
-	tm_de 2468
+	tm_de 2524
 	.string "People were saying they saw a POKéMON\n"
 	.string "flying high above ETERNIA.\p"
 	.string "Is it flying around all the time?\n"
 	.string "Doesn't it need to rest somewhere?$"
 
 PacifidlogTown_House4_Text_SkyPokemon:
-	tm_de 2469
+	tm_de 2525
 	.string "A sky POKéMON!\n"
 	.string "A sky POKéMON!$"
 
 PacifidlogTown_House4_Text_WhereDidYouComeFrom:
-	tm_de 2470
+	tm_de 2526
 	.string "Where did you come from?$"
 
 PacifidlogTown_House4_Text_YesTown:
-	tm_de 2471
+	tm_de 2527
 	.string "Yes?\n"
 	.string "YES TOWN?\p"
 	.string "I've never heard of a place like that.$"
 
 PacifidlogTown_House4_Text_YouHaveToComeFromSomewhere:
-	tm_de 2472
+	tm_de 2528
 	.string "No? That doesn't make any sense.\n"
 	.string "You have to come from somewhere.\p"
 	.string "Oh! Wait! You're not going to say you\n"

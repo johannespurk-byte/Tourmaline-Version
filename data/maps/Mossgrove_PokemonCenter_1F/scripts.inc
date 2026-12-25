@@ -24,13 +24,13 @@ Mossgrove_PokemonCenter_1F_EventScript_Twin::
 	end
 
 Mossgrove_PokemonCenter_1F_Text_Hiker:
-	tm_de 2208
+	tm_de 2260
 	.string "The smell of moss and fresh wood… I\n"
 	.string "came for a night and I've been here\l"
 	.string "for a week!$"
 
 Mossgrove_PokemonCenter_1F_Text_Twin:
-	tm_de 2209
+	tm_de 2261
 	.string "My sister lives on the coast. We\n"
 	.string "wave at each other with lamps at\l"
 	.string "night!$"

@@ -1,10 +1,10 @@
 MoveTutor_Text_ThisMoveCanOnlyBeLearnedOnce:
-	tm_de 2280
+	tm_de 2336
 	.string "This move can be learned only\n"
 	.string "once. Is that okay?$"
 
 MoveTutor_Text_SwaggerTeach:
-	tm_de 2278
+	tm_de 2334
 	.string "Heh! My POKéMON totally rules!\n"
 	.string "It's cooler than any POKéMON!\p"
 	.string "I was lipping off with a swagger in\n"
@@ -15,22 +15,22 @@ MoveTutor_Text_SwaggerTeach:
 	.string "SWAGGER to a POKéMON of yours.$"
 
 MoveTutor_Text_SwaggerDeclined:
-	tm_de 2276
+	tm_de 2332
 	.string "What, no? Can't you get into\n"
 	.string "the spirit of things?$"
 
 MoveTutor_Text_SwaggerWhichMon:
-	tm_de 2279
+	tm_de 2335
 	.string "All right, which POKéMON wants to\n"
 	.string "learn how to SWAGGER?$"
 
 MoveTutor_Text_SwaggerTaught:
-	tm_de 2277
+	tm_de 2333
 	.string "I'll just praise my POKéMON from now\n"
 	.string "on without the swagger.$"
 
 MoveTutor_Text_RolloutTeach:
-	tm_de 2266
+	tm_de 2322
 	.string "Did you know that you can go from\n"
 	.string "here a long way in that direction\l"
 	.string "without changing direction?\p"
@@ -42,22 +42,22 @@ MoveTutor_Text_RolloutTeach:
 	.string "if you'd like.$"
 
 MoveTutor_Text_RolloutDeclined:
-	tm_de 2264
+	tm_de 2320
 	.string "You don't need to be shy about it.\n"
 	.string "Let's roll!$"
 
 MoveTutor_Text_RolloutWhichMon:
-	tm_de 2267
+	tm_de 2323
 	.string "Ehehe, sure thing! It'd be great if\n"
 	.string "the POKéMON looked like me.$"
 
 MoveTutor_Text_RolloutTaught:
-	tm_de 2265
+	tm_de 2321
 	.string "Rolling around in the grass makes me\n"
 	.string "happy. Come on, let's roll!$"
 
 MoveTutor_Text_FuryCutterTeach:
-	tm_de 2256
+	tm_de 2312
 	.string "There's a move that gets stronger\n"
 	.string "when you keep using it in a row.\p"
 	.string "It's a BUG-type move, and it is\n"
@@ -66,21 +66,21 @@ MoveTutor_Text_FuryCutterTeach:
 	.string "Want me to teach it to a POKéMON?$"
 
 MoveTutor_Text_FuryCutterDeclined:
-	tm_de 2254
+	tm_de 2310
 	.string "We're not on the same wavelength.$"
 
 MoveTutor_Text_FuryCutterWhichMon:
-	tm_de 2257
+	tm_de 2313
 	.string "Yay!\n"
 	.string "Show me which POKéMON I should teach.$"
 
 MoveTutor_Text_FuryCutterTaught:
-	tm_de 2255
+	tm_de 2311
 	.string "I get a thrill watching to see if\n"
 	.string "the move keeps hitting in succession!$"
 
 MoveTutor_MimicTeach:
-	tm_de 2241
+	tm_de 2297
 	.string "Ah, young one!\p"
 	.string "I am also a young one, but I mimic\n"
 	.string "the styles and speech of the elderly\l"
@@ -90,24 +90,24 @@ MoveTutor_MimicTeach:
 	.string "offer to teach the move MIMIC?$"
 
 MoveTutor_MimicDeclined:
-	tm_de 2240
+	tm_de 2296
 	.string "Oh, boo! I wanted to teach MIMIC\n"
 	.string "to your POKéMON!$"
 
 MoveTutor_Text_MimicWhichMon:
-	tm_de 2263
+	tm_de 2319
 	.string "Fwofwo! And so I shall!\n"
 	.string "Let me see the POKéMON\l"
 	.string "you wish me to teach.$"
 
 MoveTutor_Text_MimicTaught:
-	tm_de 2262
+	tm_de 2318
 	.string "MIMIC is a move of great depth.\p"
 	.string "Could you execute it to perfection\n"
 	.string "as well as me…?$"
 
 MoveTutor_Text_MetronomeTeach:
-	tm_de 2260
+	tm_de 2316
 	.string "I want all sorts of things!\n"
 	.string "But I used up my allowance…\p"
 	.string "Wouldn't it be nice if there were\n"
@@ -119,17 +119,17 @@ MoveTutor_Text_MetronomeTeach:
 	.string "will waggle a finger. Yes?$"
 
 MoveTutor_Text_MetronomeDeclined:
-	tm_de 2258
+	tm_de 2314
 	.string "Okay. I'll be here if you change\n"
 	.string "your mind.$"
 
 MoveTutor_Text_MetronomeWhichMon:
-	tm_de 2261
+	tm_de 2317
 	.string "Okay! I'll teach it!\n"
 	.string "Which POKéMON should I teach?$"
 
 MoveTutor_Text_MetronomeTaught:
-	tm_de 2259
+	tm_de 2315
 	.string "When a POKéMON waggles its finger\n"
 	.string "like a METRONOME, all sorts of nice\l"
 	.string "things happen.\p"
@@ -137,7 +137,7 @@ MoveTutor_Text_MetronomeTaught:
 	.string "use it, too?$"
 
 MoveTutor_Text_SleepTalkTeach:
-	tm_de 2270
+	tm_de 2326
 	.string "Humph! My wife relies on HIDDEN\n"
 	.string "POWER to stay awake.\p"
 	.string "She should just take a nap like I do,\n"
@@ -146,24 +146,24 @@ MoveTutor_Text_SleepTalkTeach:
 	.string "SLEEP TALK instead. Interested?$"
 
 MoveTutor_Text_SleepTalkDeclined:
-	tm_de 2268
+	tm_de 2324
 	.string "Oh, fine, fine. You want to stay awake\n"
 	.string "with HIDDEN POWER, too…$"
 
 MoveTutor_Text_SleepTalkWhichMon:
-	tm_de 2271
+	tm_de 2327
 	.string "Ah, an appreciative child!\n"
 	.string "Which POKéMON should I teach?$"
 
 MoveTutor_Text_SleepTalkTaught:
-	tm_de 2269
+	tm_de 2325
 	.string "I've never once gotten my wife's\n"
 	.string "coin trick right.\p"
 	.string "I would be happy if I got it right\n"
 	.string "even as I SLEEP TALK…$"
 
 MoveTutor_Text_SubstituteTeach:
-	tm_de 2274
+	tm_de 2330
 	.string "When I see the wide world from up\n"
 	.string "here on the roof…\p"
 	.string "I think about how nice it would be\n"
@@ -175,25 +175,25 @@ MoveTutor_Text_SubstituteTeach:
 	.string "having a POKéMON learn SUBSTITUTE?$"
 
 MoveTutor_Text_SubstituteDeclined:
-	tm_de 2272
+	tm_de 2328
 	.string "Oh, no?\p"
 	.string "A POKéMON can make a copy of\n"
 	.string "itself using it, you know.$"
 
 MoveTutor_Text_SubstituteWhichMon:
-	tm_de 2275
+	tm_de 2331
 	.string "Giggle…\n"
 	.string "Which POKéMON do you want me to\l"
 	.string "teach SUBSTITUTE?$"
 
 MoveTutor_Text_SubstituteTaught:
-	tm_de 2273
+	tm_de 2329
 	.string "We human beings should enjoy our\n"
 	.string "own lives to the utmost!\p"
 	.string "I hope you'll get that way, too!$"
 
 MoveTutor_Text_DynamicPunchTeach:
-	tm_de 2248
+	tm_de 2304
 	.string "I can't do this anymore!\p"
 	.string "It's utterly hopeless!\p"
 	.string "I'm a FIGHTING-type TRAINER,\n"
@@ -207,22 +207,22 @@ MoveTutor_Text_DynamicPunchTeach:
 	.string "POKéMON DYNAMICPUNCH?$"
 
 MoveTutor_Text_DynamicPunchDeclined:
-	tm_de 2246
+	tm_de 2302
 	.string "Darn! You're even making fun of me?\n"
 	.string "Punch! Punch! Punch!$"
 
 MoveTutor_Text_DynamicPunchWhichMon:
-	tm_de 2249
+	tm_de 2305
 	.string "What? You do? You're a good person!\n"
 	.string "Which POKéMON should I teach?$"
 
 MoveTutor_Text_DynamicPunchTaught:
-	tm_de 2247
+	tm_de 2303
 	.string "I want you to win at the MOSSDEEP GYM\n"
 	.string "using that DYNAMICPUNCH!$"
 
 MoveTutor_Text_DoubleEdgeTeach:
-	tm_de 2244
+	tm_de 2300
 	.string "Sigh…\p"
 	.string "SOOTOPOLIS's GYM LEADER is really\n"
 	.string "lovably admirable.\p"
@@ -234,22 +234,22 @@ MoveTutor_Text_DoubleEdgeTeach:
 	.string "the move DOUBLE-EDGE!$"
 
 MoveTutor_Text_DoubleEdgeDeclined:
-	tm_de 2242
+	tm_de 2298
 	.string "Oh…\n"
 	.string "Even you rejected me…$"
 
 MoveTutor_Text_DoubleEdgeWhichMon:
-	tm_de 2245
+	tm_de 2301
 	.string "Okay, which POKéMON should I teach\n"
 	.string "DOUBLE-EDGE?$"
 
 MoveTutor_Text_DoubleEdgeTaught:
-	tm_de 2243
+	tm_de 2299
 	.string "I won't live for love anymore!\n"
 	.string "I'll become tough!$"
 
 MoveTutor_Text_ExplosionTeach:
-	tm_de 2252
+	tm_de 2308
 	.string "I don't intend to be going nowhere\n"
 	.string "fast in the sticks like this forever.\p"
 	.string "You watch me, I'll get out to the city\n"
@@ -260,17 +260,17 @@ MoveTutor_Text_ExplosionTeach:
 	.string "teach EXPLOSION to your POKéMON!$"
 
 MoveTutor_Text_ExplosionDeclined:
-	tm_de 2250
+	tm_de 2306
 	.string "Gaah! You're turning me down because\n"
 	.string "I live in the country?$"
 
 MoveTutor_Text_ExplosionWhichMon:
-	tm_de 2253
+	tm_de 2309
 	.string "Fine! An EXPLOSION it is!\n"
 	.string "Which POKéMON wants to blow up?$"
 
 MoveTutor_Text_ExplosionTaught:
-	tm_de 2251
+	tm_de 2307
 	.string "For a long time, I've taught POKéMON\n"
 	.string "how to use EXPLOSION, but I've yet\l"
 	.string "to ignite my own EXPLOSION…\p"

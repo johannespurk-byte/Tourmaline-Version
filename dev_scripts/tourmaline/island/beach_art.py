@@ -230,3 +230,22 @@ def well():
         p.r(x, 26, 1, 3, GREY[3])
     p.outline(LINE)
     return p.im
+
+
+def lab():
+    """7 x 5 cells: the laboratory of the village. Its walls are those of the big house; the roof is flat, with a dome"""
+    p = Pic(112, 80)
+    walls = house(7, RED, PINK, chimney=False)
+    p.im.paste(walls.crop((0, 48, 112, 80)), (0, 48))
+    p.r(0, 32, 112, 18, LINE); p.r(1, 33, 110, 13, WHITE[0]); p.r(1, 38, 110, 2, MINT[2]); p.r(1, 44, 110, 2, WHITE[2])
+    p.r(0, 46, 112, 4, LINE); p.r(1, 46, 110, 3, MINT[2]); p.r(1, 46, 110, 1, MINT[0])
+    p.r(8, 24, 96, 9, LINE); p.r(9, 25, 94, 7, MINT[1]); p.r(9, 25, 94, 1, MINT[0]); p.r(9, 31, 94, 1, MINT[2])
+    p.e(32, 4, 48, 56, LINE); p.e(33, 5, 46, 54, WHITE[0])       # the dome
+    p.r(32, 32, 48, 28, LINE); p.r(33, 32, 46, 14, WHITE[0]); p.r(33, 44, 46, 2, WHITE[2]); p.r(32, 46, 48, 3, MINT[2]); p.r(32, 46, 48, 1, MINT[0]); p.r(32, 49, 48, 1, LINE)
+    p.im.paste(walls.crop((32, 50, 80, 80)), (32, 50))
+    p.r(55, 0, 2, 6, LINE)
+    p.e(44, 14, 24, 24, LINE); p.e(45, 15, 22, 22, MINT[0])       # the leaf of a cedar
+    for y, n in ((18, 1), (20, 3), (22, 2), (24, 5), (26, 3), (28, 7), (30, 5)):
+        p.r(56 - n, y, 2 * n, 2, LEAF[2])
+    p.r(55, 32, 2, 3, WALNUT[2])
+    return p.im

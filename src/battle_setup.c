@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_island.h"
 #include "tourmaline_totem.h"
 #include "data.h"
 #include "main.h"
@@ -1652,7 +1653,7 @@ void BattleSetup_StartTrainerBattle(void)
         }
     }
 
-    if (TRAINER_BATTLE_PARAM.earlyRival && GetRivalBattleFlags() & RIVAL_BATTLE_TUTORIAL)
+    if (TRAINER_BATTLE_PARAM.earlyRival && (GetRivalBattleFlags() & RIVAL_BATTLE_TUTORIAL) == RIVAL_BATTLE_TUTORIAL) // contains RIVAL_BATTLE_HEAL_AFTER
         gBattleTypeFlags |= BATTLE_TYPE_FIRST_BATTLE;
 
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
@@ -2447,7 +2448,10 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
     for (i = 0; i < monsCount; i++)
     {
         u32 monIndex = monIndices[i];
-        GenerateMonFromTrainerMon(&party[i], &trainer->party[monIndex], trainerGen);
+        struct TrainerMon trainerMon = trainer->party[monIndex];
+
+        trainerMon.species = Tourmaline_GetRivalSpecies(trainer->trainerPic, trainerMon.species);
+        GenerateMonFromTrainerMon(&party[i], &trainerMon, trainerGen);
     }
     Free(trainerGen);
 }

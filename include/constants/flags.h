@@ -24,6 +24,12 @@
 #define FLAG_TEMP_B      (TEMP_FLAGS_START + 0xB)  // Unused Flag
 #define FLAG_TEMP_C      (TEMP_FLAGS_START + 0xC)  // Unused Flag
 #define FLAG_TEMP_D      (TEMP_FLAGS_START + 0xD)  // Unused Flag
+// Tourmaline: who is where on CORALIA ISLE
+#define FLAG_TEMP_HIDE_LINNEA    FLAG_TEMP_5
+#define FLAG_TEMP_HIDE_CORVIN    FLAG_TEMP_6
+#define FLAG_TEMP_HIDE_CORVIN_2  FLAG_TEMP_7
+#define FLAG_TEMP_HIDE_ZEDER     FLAG_TEMP_8
+#define FLAG_TEMP_HIDE_BALLS     FLAG_TEMP_9
 #define FLAG_TEMP_E      (TEMP_FLAGS_START + 0xE)  // When set, follower Pokémon won't be spawned
 #define FLAG_TEMP_F      (TEMP_FLAGS_START + 0xF)  // Unused Flag
 #define FLAG_TEMP_10     (TEMP_FLAGS_START + 0x10) // Unused Flag
@@ -680,7 +686,7 @@
 #define FLAG_HIDDEN_ITEM_CORALIA_TRAIL_ETHER                    (FLAG_HIDDEN_ITEMS_START + 0x7D) // Tourmaline: CORALIA ISLE
 #define FLAG_HIDDEN_ITEM_CORALIA_BEACH_BIG_PEARL                (FLAG_HIDDEN_ITEMS_START + 0x7E) // Tourmaline: CORALIA ISLE
 #define FLAG_HIDDEN_ITEM_CORALIA_COAST_HEART_SCALE              (FLAG_HIDDEN_ITEMS_START + 0x7F) // Tourmaline: CORALIA ISLE
-#define FLAG_UNUSED_0x274  0x274 // Unused Flag
+#define FLAG_RECEIVED_LINNEA_BELL                               0x274 // Tourmaline: CORALIA ISLE
 #define FLAG_UNUSED_0x275  0x275 // Unused Flag
 #define FLAG_UNUSED_0x276  0x276 // Unused Flag
 #define FLAG_UNUSED_0x277  0x277 // Unused Flag

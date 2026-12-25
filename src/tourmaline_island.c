@@ -7,10 +7,12 @@
 #include "pokemon.h"
 #include "rtc.h"
 #include "script.h"
+#include "starter_choose.h"
 #include "tourmaline_island.h"
 #include "constants/heal_locations.h"
 #include "constants/map_event_ids.h"
 #include "constants/maps.h"
+#include "constants/trainers.h"
 #include "constants/vars.h"
 
 // CORALIA ISLE: see dev_scripts/tourmaline/island/
@@ -86,4 +88,24 @@ void Tourmaline_LeaveOldIsland(void)
         SetContinueGameWarpToHealLocation(HEAL_LOCATION_CORALIA_ISLE);
         SetContinueGameWarpStatus();
     }
+}
+
+// The rivals from the isle: CORVIN takes the starter that beats the one of the player, LINNEA the last one.
+// In their parties, any of the three starters stands for their own.
+enum Species Tourmaline_GetRivalSpecies(u32 trainerPic, enum Species species)
+{
+    u32 i, own = VarGet(VAR_STARTER_MON);
+
+    if (trainerPic == TRAINER_PIC_CORVIN)
+        own += 1;
+    else if (trainerPic == TRAINER_PIC_LINNEA)
+        own += 2;
+    else
+        return species;
+    for (i = 0; i < 3; i++)
+    {
+        if (species == GetStarterPokemon(i))
+            return GetStarterPokemon(own % 3);
+    }
+    return species;
 }

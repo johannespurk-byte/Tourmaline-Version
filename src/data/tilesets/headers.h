@@ -558,6 +558,17 @@ const struct Tileset gTileset_TmGrove =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_TmIslandLab =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmIslandLab,
+    .palettes = gTilesetPalettes_TmIslandLab,
+    .metatiles = gMetatiles_TmIslandLab,
+    .metatileAttributes = gMetatileAttributes_TmIslandLab,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_BrendansMaysHouse =
 {
     .isCompressed = TRUE,

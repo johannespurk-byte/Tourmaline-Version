@@ -3,6 +3,7 @@
    if somebody would stand in the sea or could not be reached. Imported by make_maps.py."""
 import make_world as mw
 from mapkit import *
+import lab
 
 world = mw.main()
 walk, far = world.check()
@@ -151,25 +152,28 @@ fx, fy = 31 + mw.VX, 27 + mw.VY
 outdoor(ISLE, [
     obj('LITTLE_GIRL', 41, 68, 'WANDER_AROUND', '@Girl', rx=2, ry=1),
     mon('SKITTY', 47, 67, 'WANDER_AROUND', '@Skitty', 2, 1),
-    obj('WOMAN_1', 40, 59, 'WANDER_LEFT_AND_RIGHT', '@Woman', rx=3),
-    obj('OLD_WOMAN', 49, 74, 'WANDER_AROUND', '@Gardener', rx=2, ry=1),
+    obj('WOMAN_1', 34, 62, 'WANDER_LEFT_AND_RIGHT', '@Woman', rx=2),
+    obj('LINNEA', 45, 60, 'FACE_LEFT', '0x0', 'FLAG_TEMP_HIDE_LINNEA', 'LOCALID_CORALIA_LINNEA'),
+    obj('OLD_WOMAN', 38, 75, 'WANDER_AROUND', '@Gardener', rx=2, ry=1),
     obj('BOY_3', 57, 61, 'LOOK_AROUND', '@Boy'),
     light(39, 64), light(50, 64),
     ball(31, 63, 'ITEM_POKE_BALL', 'FLAG_ITEM_CORALIA_ISLE_POKE_BALL')], [
-    sign(*S['village'], '@SignVillage'), sign(*S['trail'], '@SignTrail'), sign(*S['coast'], '@SignCoast'), sign(26 + mw.VX, 19 + mw.VY, '@Mailbox')] +
+    sign(*S['village'], '@SignVillage'), sign(*S['trail'], '@SignTrail'), sign(*S['coast'], '@SignCoast'), sign(*S['lab'], '@SignLab'), sign(26 + mw.VX, 19 + mw.VY, '@Mailbox')] +
     many([(fx + i, fy + j) for i in range(3) for j in range(3) if (i, j) != (1, 1)], '@Fountain'),
-    [warp(*D['home'], KITCHEN, 1), warp(*D['blue'], H1, 0), warp(*D['mint'], H2, 0), warp(*D['gold'], H3, 0)],
+    [warp(*D['home'], KITCHEN, 1), warp(*D['blue'], H1, 0), warp(*D['mint'], H2, 0), warp(*D['gold'], H3, 0), warp(*D['lab'], lab.LAB, 0)],
     gate(ISLE, [(x, 50) for x in range(26, 66)], '@NotNorth') + gate(ISLE, [(64, y) for y in range(51, 82)], '@NotEast'), kind='TOWN')
 write_scripts(ISLE, r'''
 @@_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, @@_OnFrame
 	.byte 0
 
 @@_OnTransition:
 	setflag FLAG_VISITED_CORALIA_ISLE
 	call CoraliaIsle_EventScript_CheckRoutes
+	call CoraliaIsle_Lab_EventScript_SetRivals
 	end
-
+''' + lab.VILLAGE_FRAME + lab.village_scene() + r'''
 @ VAR_CORALIA_ROUTES  0: saved on the old isle (see Tourmaline_LeaveOldIsland), 1: no POKéMON yet, 2: both routes are open
 CoraliaIsle_EventScript_CheckRoutes::
 	setvar VAR_CORALIA_ROUTES, 1
@@ -187,9 +191,10 @@ CoraliaIsle_Movement_Down:
 CoraliaIsle_Movement_Left:
 	walk_left
 	step_end
-''' + talk('Girl', 'Woman', 'Gardener', 'Boy') + cry('Skitty', 'SKITTY') + read('SignVillage', 'SignTrail', 'SignCoast', 'Mailbox', 'Fountain'), [
-    ('NoPokemonYet', "Something rustled in the tall grass ahead…\\pIt's too dangerous without a POKéMON! PROF. BIRCH in LITTLEROOT TOWN has one for you.\\pThe sailor waits at the pier in the south.",
-     "Da vorn hat es im hohen Gras geraschelt…\\pOhne eigenes POKéMON ist das zu gefährlich! PROF. ZEDER in WURZELHEIM hat eins für dich.\\pDer Matrose wartet am Steg im Süden."),
+''' + talk('Girl', 'Woman', 'Gardener', 'Boy') + cry('Skitty', 'SKITTY') + read('SignVillage', 'SignTrail', 'SignCoast', 'SignLab', 'Mailbox', 'Fountain'), lab.VILLAGE_TEXTS + [
+    ('SignLab', "PROF. CEDAR's LAB\\p“Curious? Come in!”", "LABOR VON PROF. ZEDER\\p“Neugierig? Dann herein!”"),
+    ('NoPokemonYet', "Something rustled in the tall grass ahead…\\pIt's too dangerous without a POKéMON! PROF. CEDAR has one for you.\\pThe LAB is the white house with the dome, south of the fountain.",
+     "Da vorn hat es im hohen Gras geraschelt…\\pOhne eigenes POKéMON ist das zu gefährlich! PROF. ZEDER hat eins für dich.\\pDas LABOR ist das weiße Haus mit der Kuppel, südlich vom Brunnen."),
     ('Girl', "SKITTY always chases its own tail! It has never caught it, though.", "ENECO jagt immer seinen eigenen Schwanz! Erwischt hat es ihn aber noch nie."),
     ('Skitty', "SKITTY: Meeow?", "ENECO: Miiiau?"),
     ('Woman', "Every house here has flowers at its windows. The whole village smells of them in summer!", "Bei uns hat jedes Haus Blumen am Fenster. Im Sommer duftet das ganze Dorf danach!"),
@@ -399,6 +404,7 @@ write_scripts(SOUTH, r'''
 @@_EventScript_Sailor::
 	lock
 	faceplayer
+	goto_if_lt VAR_CORALIA_LAB, 3, @@_EventScript_LabFirst
 	call_if_lt VAR_CORALIA_STATE, 3, @@_EventScript_AskFirstTrip
 	call_if_ge VAR_CORALIA_STATE, 3, @@_EventScript_AskTrip
 	goto_if_eq VAR_RESULT, NO, @@_EventScript_StayHere
@@ -408,6 +414,11 @@ write_scripts(SOUTH, r'''
 	call CoraliaIsle_EventScript_ShipSounds
 	warp MAP_LITTLEROOT_TOWN, 9, 11
 	waitstate
+	release
+	end
+
+@@_EventScript_LabFirst::
+	msgbox @@_Text_LabFirst, MSGBOX_DEFAULT
 	release
 	end
 
@@ -434,6 +445,8 @@ CoraliaIsle_EventScript_ShipSounds::
 LEAVEHOME
 ''' .replace('LEAVEHOME\n', LEAVE_HOME) + shop('Stand', ('FRESH_WATER', 'SODA_POP', 'LEMONADE', 'MOOMOO_MILK', 'CASTELIACONE'), False) + BACK % ('NotEast', 'CoraliaIsle_Movement_Left') +
     ''.join(cry('Krabby%d' % i, 'KRABBY') for i in (1, 2, 3)) + cry('Wingull', 'WINGULL') + talk('PlayerOne', 'PlayerTwo', 'Tuber', 'Lifeguard', 'Customer', 'Gentleman') + read('SignPier', 'Castle'), [
+    ('LabFirst', "Ahoy, {PLAYER}! PROF. CEDAR came over with me last night, with three POKé BALLS in the bag.\\pGo and see the PROF in the LAB in the village first! We'll set sail once you have a partner.",
+     "Ahoi, {PLAYER}! PROF. ZEDER ist heute Nacht mit mir herübergefahren, mit drei POKéBÄLLEN im Gepäck.\\pSchau erst im LABOR im Dorf vorbei! Wir legen ab, sobald du einen Partner hast."),
     ('FirstTrip', "Ahoy, {PLAYER}! Your parents told me you're going to LITTLEROOT TOWN today.\\pThe sea is calm and my boat is ready. Shall we set sail?",
      "Ahoi, {PLAYER}! Deine Eltern haben erzählt, dass du heute nach WURZELHEIM willst.\\pDie See ist ruhig und mein Boot liegt bereit. Wollen wir ablegen?"),
     ('Trip', "Ahoy, {PLAYER}! Shall I take you to LITTLEROOT TOWN?", "Ahoi, {PLAYER}! Soll ich dich nach WURZELHEIM bringen?"),
@@ -476,6 +489,7 @@ outdoor(COAST, [
     fighter('SAILOR', 96, 77, 'FACE_LEFT', '@Kai', 5),
     obj('EXPERT_M', 104, 74, 'LOOK_AROUND', '@OldMan'),
     obj('WOMAN_3', 100, 73, 'FACE_RIGHT', '@Painter'),
+    obj('LINNEA', 103, 72, 'FACE_DOWN', '@Linnea', 'FLAG_TEMP_HIDE_LINNEA'),
     ball(70, 86, 'ITEM_NET_BALL', 'FLAG_ITEM_CORALIA_COAST_NET_BALL'),
     ball(103, 64, 'ITEM_RARE_CANDY', 'FLAG_ITEM_CORALIA_ISLE_RARE_CANDY'),
     ball(104, 88, 'ITEM_MYSTIC_WATER', 'FLAG_ITEM_CORALIA_COAST_MYSTIC_WATER')], [
@@ -484,8 +498,14 @@ outdoor(COAST, [
     section='MAPSEC_CORALIA_COAST', music=BEACH_MUSIC)
 write_scripts(COAST, r'''
 @@_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
 	.byte 0
-''' + battle('Nele', 'NELE') + battle('Olaf', 'OLAF') + battle('Kai', 'KAI') + talk('OldMan', 'Painter') + read('SignDunes', 'SignLighthouse', 'LighthouseDoor', 'TidePool', 'Boat'), [
+
+@@_OnTransition:
+	call @@_EventScript_ShowRivals
+	end
+''' + lab.linnea_coast() + battle('Nele', 'NELE') + battle('Olaf', 'OLAF') + battle('Kai', 'KAI') + talk('OldMan', 'Painter') + read('SignDunes', 'SignLighthouse', 'LighthouseDoor', 'TidePool', 'Boat'), [
+] + lab.COAST_TEXTS + [
     ('NeleIntro', "My swim ring gives me super powers!", "Mein Schwimmring gibt mir Superkräfte!"),
     ('NeleDefeat', "It's losing air…", "Da geht die Luft raus…"),
     ('NeleAfter', "AZURILL and I float everywhere. Even in the bath tub!", "AZURILL und ich treiben überall. Sogar in der Badewanne!"),
@@ -546,6 +566,8 @@ write_scripts(TRAIL, r'''
 
 D = mw.GROVE_DOORS
 outdoor(GROVE, [
+    obj('CORVIN', 102, 26, 'FACE_LEFT', '@Corvin', 'FLAG_TEMP_HIDE_CORVIN', 'LOCALID_MOSSGROVE_CORVIN'),
+    obj('CORVIN', 115, 22, 'FACE_UP', '@CorvinArena', 'FLAG_TEMP_HIDE_CORVIN_2', 'LOCALID_MOSSGROVE_CORVIN_2'),
     obj('GENTLEMAN', 118, 22, 'FACE_DOWN', '@ArenaGuide'),
     obj('LITTLE_BOY', 116, 28, 'WANDER_AROUND', '@Boy', rx=1, ry=1),
     obj('OLD_MAN', 104, 27, 'LOOK_AROUND', '@OldMan'),
@@ -556,7 +578,8 @@ outdoor(GROVE, [
     light(109, 25), light(119, 25), light(109, 39), light(122, 39)], [
     sign(*S['grove'], '@SignVillage'), sign(*S['arena'], '@SignArena')] + many(mw.ARENA_DOOR, '@ArenaDoor') + many([(116, 30), (117, 30)], '@Well'),
     [warp(*D['center'], PC1, 0), warp(*D['mart'], MART, 0), warp(*D['herbs'], HERBS, 0), warp(*D['house1'], G1, 0), warp(*D['house2'], G2, 0), warp(*D['house3'], G3, 0), warp(*D['house4'], G4, 0)],
-    section='MAPSEC_MOSSGROVE', music=FOREST_MUSIC, kind='TOWN')
+    section='MAPSEC_MOSSGROVE', music=FOREST_MUSIC, kind='TOWN',
+    coords=[dict(type='trigger', x=99, y=24 + i, elevation=3, var='VAR_CORALIA_LAB', var_value='3', script='@CorvinTrigger%d' % i) for i in range(4)])
 write_scripts(GROVE, r'''
 @@_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
@@ -564,8 +587,9 @@ write_scripts(GROVE, r'''
 
 @@_OnTransition:
 	setflag FLAG_VISITED_MOSSGROVE
+	call @@_EventScript_ShowRivals
 	end
-
+''' + lab.corvin_grove() + r'''
 @ The inside of the GYM does not exist yet: the doors are only signs
 @@_EventScript_ArenaDoor::
 	lockall
@@ -603,6 +627,7 @@ write_scripts(GROVE, r'''
 	setvar VAR_0x8006, ITEM_LEPPA_BERRY
 	return
 ''' + talk('ArenaGuide', 'Boy', 'OldMan', 'Woman') + cry('Shroomish', 'SHROOMISH') + cry('Hoothoot', 'HOOTHOOT') + read('SignVillage', 'SignArena', 'Well'), [
+] + lab.GROVE_TEXTS + [
     ('ArenaDoor', "The door is locked.\\p“The GYM LEADER is on a journey. The GYM opens when the leaves dance!”", "Die Tür ist abgeschlossen.\\p“ARENALEITUNG auf Reisen. Die ARENA öffnet, wenn die Blätter tanzen!”"),
     ('ArenaGuide', "A GYM in the middle of the woods, isn't it splendid?\\pUnfortunately, it's still closed. The LEADER has gone on a journey to train. Come back later, once you're stronger!",
      "Eine ARENA mitten im Wald, ist das nicht prächtig?\\pLeider ist sie noch geschlossen. Die ARENALEITUNG trainiert auf Reisen. Komm später wieder, wenn du stärker bist!"),
@@ -686,6 +711,7 @@ write_map(G4, 'LAYOUT_HOUSE3', [warp(3, 7, GROVE, 6), warp(4, 7, GROVE, 6)], [ob
 write_scripts(G4, PLAIN + talk('Sister', 'Father'), [
     ('Sister', "The GYM LEADER lives next door to the forest. In the forest, that is!\\pBefore the journey, the LEADER trained out there every night, even in the rain.", "Die ARENALEITUNG wohnt gleich neben dem Wald. Also, im Wald!\\pVor der Reise hat sie jede Nacht da draußen trainiert, sogar bei Regen."),
     ('Father', "I look after the GYM's garden until it opens again. The plants are getting a bit… lively.", "Ich kümmere mich um den Garten der ARENA, bis sie wieder öffnet. Die Pflanzen werden langsam etwas… lebhaft.")])
+lab.write_lab()
 if problems:
     raise SystemExit('\n'.join(problems))
 

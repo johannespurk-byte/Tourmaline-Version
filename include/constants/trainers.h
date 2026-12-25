@@ -272,7 +272,8 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_KAHILI,
     TRAINER_PIC_MASKED,
     TRAINER_PIC_KAREN,
-
+    TRAINER_PIC_LINNEA, // rival from CORALIA ISLE
+    TRAINER_PIC_CORVIN, // rival from CORALIA ISLE
     TRAINER_PIC_COUNT,
 };
 

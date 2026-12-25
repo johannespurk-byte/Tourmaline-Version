@@ -48,18 +48,18 @@ Mossgrove_Mart_EventScript_Woman::
 	end
 
 Mossgrove_Mart_Text_Camper:
-	tm_de 2205
+	tm_de 2257
 	.string "I bought far too many of these. You\n"
 	.string "can see the POKéMON on our isle\l"
 	.string "anyway! Here, have some.$"
 
 Mossgrove_Mart_Text_CamperAfter:
-	tm_de 2206
+	tm_de 2258
 	.string "Off the isle, most POKéMON hide in\n"
 	.string "the grass. That's where a REPEL is\l"
 	.string "worth its money.$"
 
 Mossgrove_Mart_Text_Woman:
-	tm_de 2207
+	tm_de 2259
 	.string "NEST BALLS are made for young\n"
 	.string "POKéMON. Just right for our woods!$"

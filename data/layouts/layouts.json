@@ -9433,6 +9433,17 @@
       "border_filepath": "data/layouts/TmGrove/border.bin",
       "blockdata_filepath": "data/layouts/TmGrove/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_ISLAND_LAB",
+      "name": "TmIslandLab_Layout",
+      "width": 13,
+      "height": 11,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmIslandLab",
+      "border_filepath": "data/layouts/TmIslandLab/border.bin",
+      "blockdata_filepath": "data/layouts/TmIslandLab/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

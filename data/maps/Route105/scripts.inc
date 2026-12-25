@@ -77,7 +77,7 @@ Route105_EventScript_AndresRematch::
 	end
 
 Route104_Text_DadPokenavCall:
-	tm_de 2820
+	tm_de 2878
 	.string "… … … … … …\n"
 	.string "… … … … … Beep!\p"
 	.string "DAD: Oh, {PLAYER}?\p"
@@ -94,6 +94,6 @@ Route104_Text_DadPokenavCall:
 	.string "… … … … … Click!$"
 
 Route104_Text_RegisteredDadInPokenav:
-	tm_de 2861
+	tm_de 2919
 	.string "Registered DAD NORMAN\n"
 	.string "in the POKéNAV.$"

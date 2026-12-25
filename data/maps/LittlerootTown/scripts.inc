@@ -58,6 +58,27 @@ LittlerootTown_EventScript_HideMapNamePopup::
 
 LittlerootTown_EventScript_SetRivalLeftForRoute103::
 	setflag FLAG_RIVAL_LEFT_FOR_ROUTE103
+	goto_if_set FLAG_ADVENTURE_STARTED, LittlerootTown_EventScript_RivalLeavesBedroom
+	return
+
+@ Tourmaline: with the POKéMON from the laboratory on CORALIA ISLE, the rival sets off for ROUTE 103 at once
+LittlerootTown_EventScript_RivalLeavesBedroom::
+	setvar VAR_LITTLEROOT_RIVAL_STATE, 4
+	checkplayergender
+	goto_if_eq VAR_RESULT, FEMALE, LittlerootTown_EventScript_BrendanLeavesBedroom
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_BEDROOM
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_2F_POKE_BALL
+	return
+
+LittlerootTown_EventScript_BrendanLeavesBedroom::
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_BEDROOM
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F_POKE_BALL
+	return
+
+@ Tourmaline: VAR_LITTLEROOT_TOWN_STATE 1 sends the player to the rescue of PROF. CEDAR, unless there already is a POKéMON
+LittlerootTown_EventScript_MetRival::
+	goto_if_set FLAG_ADVENTURE_STARTED, Common_EventScript_NopReturn
+	setvar VAR_LITTLEROOT_TOWN_STATE, 1
 	return
 
 LittlerootTown_EventScript_MoveRivalFromOldale::
@@ -939,7 +960,7 @@ LittlerootTown_EventScript_GiveRunningShoes::
 	return
 
 LittlerootTown_Text_OurNewHomeLetsGoInside:
-	tm_de 1340
+	tm_de 1392
 	.string "MOM: {PLAYER}, we're here, honey!\p"
 	.string "It must be tiring riding with our things\n"
 	.string "in the moving truck.\p"
@@ -952,11 +973,11 @@ LittlerootTown_Text_OurNewHomeLetsGoInside:
 	.string "Let's go inside.$"
 
 LittlerootTown_Text_WaitPlayer:
-	tm_de 1349
+	tm_de 1401
 	.string "MOM: Wait, {PLAYER}!$"
 
 LittlerootTown_Text_WearTheseRunningShoes:
-	tm_de 1350
+	tm_de 1402
 	.string "MOM: {PLAYER}! {PLAYER}! Did you\n"
 	.string "introduce yourself to PROF. CEDAR?\p"
 	.string "Oh! What an adorable POKéMON!\n"
@@ -968,12 +989,12 @@ LittlerootTown_Text_WearTheseRunningShoes:
 	.string "They'll put a zip in your step!$"
 
 LittlerootTown_Text_SwitchShoesWithRunningShoes:
-	tm_de 1347
+	tm_de 1399
 	.string "{PLAYER} switched shoes with the\n"
 	.string "RUNNING SHOES.$"
 
 LittlerootTown_Text_ExplainRunningShoes:
-	tm_de 1337
+	tm_de 1389
 	.string "MOM: {PLAYER}, those shoes came with\n"
 	.string "instructions.\p"
 	.string "“Press the B Button while wearing these\n"
@@ -982,7 +1003,7 @@ LittlerootTown_Text_ExplainRunningShoes:
 	.string "in the great outdoors!”$"
 
 LittlerootTown_Text_ComeHomeIfAnythingHappens:
-	tm_de 1335
+	tm_de 1387
 	.string "… … … … … … … …\n"
 	.string "… … … … … … … …\p"
 	.string "To think that you have your very own\n"
@@ -993,13 +1014,13 @@ LittlerootTown_Text_ComeHomeIfAnythingHappens:
 	.string "Go on, go get them, honey!$"
 
 LittlerootTown_Text_CanUsePCToStoreItems:
-	tm_de 1333
+	tm_de 1385
 	.string "If you use a PC, you can store items\n"
 	.string "and POKéMON.\p"
 	.string "The power of science is staggering!$"
 
 LittlerootTown_Text_BirchSpendsDaysInLab:
-	tm_de 1332
+	tm_de 1384
 	.string "PROF. CEDAR spends days in his LAB\n"
 	.string "studying, then he'll suddenly go out in\l"
 	.string "the wild to do more research…\p"
@@ -1007,18 +1028,18 @@ LittlerootTown_Text_BirchSpendsDaysInLab:
 	.string "at home?$"
 
 LittlerootTown_Text_IfYouGoInGrassPokemonWillJumpOut:
-	tm_de 1339
+	tm_de 1391
 	.string "Um, um, um!\p"
 	.string "If you go outside and go in the grass,\n"
 	.string "wild POKéMON will jump out!$"
 
 LittlerootTown_Text_DangerousIfYouDontHavePokemon:
-	tm_de 1336
+	tm_de 1388
 	.string "It's dangerous if you don't have\n"
 	.string "your own POKéMON.$"
 
 LittlerootTown_Text_CanYouGoSeeWhatsHappening:
-	tm_de 1334
+	tm_de 1386
 	.string "Um, hi!\p"
 	.string "There are scary POKéMON outside!\n"
 	.string "I can hear their cries!\p"
@@ -1028,34 +1049,34 @@ LittlerootTown_Text_CanYouGoSeeWhatsHappening:
 	.string "for me?$"
 
 LittlerootTown_Text_YouSavedBirch:
-	tm_de 1351
+	tm_de 1403
 	.string "You saved PROF. CEDAR!\n"
 	.string "I'm so glad!$"
 
 LittlerootTown_Text_GoodLuckCatchingPokemon:
-	tm_de 1338
+	tm_de 1390
 	.string "Are you going to catch POKéMON?\n"
 	.string "Good luck!$"
 
 LittlerootTown_Text_TownSign:
-	tm_de 1348
+	tm_de 1400
 	.string "LITTLEROOT TOWN\n"
 	.string "“A town that can't be shaded any hue.”$"
 
 LittlerootTown_Text_ProfBirchsLab:
-	tm_de 1343
+	tm_de 1395
 	.string "PROF. CEDAR'S POKéMON LAB$"
 
 LittlerootTown_Text_PlayersHouse:
-	tm_de 1341
+	tm_de 1393
 	.string "{PLAYER}'s HOUSE$"
 
 LittlerootTown_Text_ProfBirchsHouse:
-	tm_de 1342
+	tm_de 1394
 	.string "PROF. CEDAR'S HOUSE$"
 
 LittlerootTown_Text_BirchSomethingToShowYouAtLab:
-	tm_de 1331
+	tm_de 1383
 	.string "PROF. CEDAR: Well, well, {PLAYER}{KUN}!\n"
 	.string "That was good work out there!\p"
 	.string "I knew there was something special\n"
@@ -1067,20 +1088,20 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 	.string "Let's go to my LAB.$"
 
 LittlerootTown_Text_SailorWelcome:
-	tm_de 1346
+	tm_de 1398
 	.string "SAILOR: Land ahoy! This is LITTLEROOT.\p"
 	.string "Your new little house is over there,\n"
-	.string "and PROF. BIRCH lives right next door.\p"
+	.string "and PROF. CEDAR lives right next door.\p"
 	.string "Whenever you feel homesick, just come\n"
 	.string "to me. I'll take you back to\l"
 	.string "CORALIA ISLE anytime!$"
 
 LittlerootTown_Text_SailorBackToIsle:
-	tm_de 1345
+	tm_de 1397
 	.string "SAILOR: Ahoy, {PLAYER}! My boat lies\n"
 	.string "down at the bay.\p"
 	.string "Shall I take you to CORALIA ISLE?$"
 
 LittlerootTown_Text_SailorAnotherTime:
-	tm_de 1344
+	tm_de 1396
 	.string "SAILOR: All right. I'll be here.$"

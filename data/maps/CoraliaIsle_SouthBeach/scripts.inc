@@ -104,6 +104,7 @@ CoraliaIsle_SouthBeach_EventScript_FindDiveBall::
 CoraliaIsle_SouthBeach_EventScript_Sailor::
 	lock
 	faceplayer
+	goto_if_lt VAR_CORALIA_LAB, 3, CoraliaIsle_SouthBeach_EventScript_LabFirst
 	call_if_lt VAR_CORALIA_STATE, 3, CoraliaIsle_SouthBeach_EventScript_AskFirstTrip
 	call_if_ge VAR_CORALIA_STATE, 3, CoraliaIsle_SouthBeach_EventScript_AskTrip
 	goto_if_eq VAR_RESULT, NO, CoraliaIsle_SouthBeach_EventScript_StayHere
@@ -113,6 +114,11 @@ CoraliaIsle_SouthBeach_EventScript_Sailor::
 	call CoraliaIsle_EventScript_ShipSounds
 	warp MAP_LITTLEROOT_TOWN, 9, 11
 	waitstate
+	release
+	end
+
+CoraliaIsle_SouthBeach_EventScript_LabFirst::
+	msgbox CoraliaIsle_SouthBeach_Text_LabFirst, MSGBOX_DEFAULT
 	release
 	end
 
@@ -266,8 +272,17 @@ CoraliaIsle_SouthBeach_EventScript_Castle::
 	msgbox CoraliaIsle_SouthBeach_Text_Castle, MSGBOX_SIGN
 	end
 
+CoraliaIsle_SouthBeach_Text_LabFirst:
+	tm_de 469
+	.string "Ahoy, {PLAYER}! PROF. CEDAR came\n"
+	.string "over with me last night, with three\l"
+	.string "POKé BALLS in the bag.\p"
+	.string "Go and see the PROF in the LAB in\n"
+	.string "the village first! We'll set sail\l"
+	.string "once you have a partner.$"
+
 CoraliaIsle_SouthBeach_Text_FirstTrip:
-	tm_de 417
+	tm_de 464
 	.string "Ahoy, {PLAYER}! Your parents told\n"
 	.string "me you're going to LITTLEROOT TOWN\l"
 	.string "today.\p"
@@ -275,21 +290,21 @@ CoraliaIsle_SouthBeach_Text_FirstTrip:
 	.string "ready. Shall we set sail?$"
 
 CoraliaIsle_SouthBeach_Text_Trip:
-	tm_de 434
+	tm_de 482
 	.string "Ahoy, {PLAYER}! Shall I take you to\n"
 	.string "LITTLEROOT TOWN?$"
 
 CoraliaIsle_SouthBeach_Text_AllAboard:
-	tm_de 410
+	tm_de 457
 	.string "All aboard! Cast off!$"
 
 CoraliaIsle_SouthBeach_Text_StayHere:
-	tm_de 430
+	tm_de 478
 	.string "Enjoy the sun a bit longer. I'm not\n"
 	.string "going anywhere.$"
 
 CoraliaIsle_SouthBeach_Text_FireOut:
-	tm_de 416
+	tm_de 463
 	.string "A camp fire, neatly stacked. Only\n"
 	.string "cold ashes are left from last\l"
 	.string "night.\p"
@@ -297,13 +312,13 @@ CoraliaIsle_SouthBeach_Text_FireOut:
 	.string "evening.$"
 
 CoraliaIsle_SouthBeach_Text_FireBurns:
-	tm_de 415
+	tm_de 462
 	.string "The camp fire crackles. It's cosy\n"
 	.string "and warm here.\p"
 	.string "Sparks rise up to the stars.$"
 
 CoraliaIsle_SouthBeach_Text_Story1:
-	tm_de 431
+	tm_de 479
 	.string "…and then the GASTLY said: “I'm not\n"
 	.string "scary at all. I'm only looking for\l"
 	.string "my hat!”\p"
@@ -311,7 +326,7 @@ CoraliaIsle_SouthBeach_Text_Story1:
 	.string "has been hanging in the lighthouse.$"
 
 CoraliaIsle_SouthBeach_Text_Story2:
-	tm_de 432
+	tm_de 480
 	.string "They say a mighty dragon of the sea\n"
 	.string "sleeps in the lake in the woods.\p"
 	.string "It left its stone high above the\n"
@@ -319,7 +334,7 @@ CoraliaIsle_SouthBeach_Text_Story2:
 	.string "water will ever hold it.$"
 
 CoraliaIsle_SouthBeach_Text_Story3:
-	tm_de 433
+	tm_de 481
 	.string "At night, the big PALOSSAND on the\n"
 	.string "west beach tells the little ones a\l"
 	.string "bedtime story.\p"
@@ -327,25 +342,25 @@ CoraliaIsle_SouthBeach_Text_Story3:
 	.string "to the wind!$"
 
 CoraliaIsle_SouthBeach_Text_Listener:
-	tm_de 424
+	tm_de 472
 	.string "My marshmallow is on fire!\p"
 	.string "…I like them best that way.$"
 
 CoraliaIsle_SouthBeach_Text_LieDown:
-	tm_de 422
+	tm_de 470
 	.string "A sun lounger with a soft towel.\p"
 	.string "Do you want to lie down for a\n"
 	.string "while?$"
 
 CoraliaIsle_SouthBeach_Text_Rested:
-	tm_de 427
+	tm_de 475
 	.string "Sun, sea and the sound of the\n"
 	.string "waves…\p"
 	.string "You and your POKéMON feel\n"
 	.string "wonderful!$"
 
 CoraliaIsle_SouthBeach_Text_Beachcomber:
-	tm_de 411
+	tm_de 458
 	.string "Every morning, the sea leaves\n"
 	.string "something new on the beach. My eyes\l"
 	.string "aren't what they used to be, but I\l"
@@ -353,55 +368,55 @@ CoraliaIsle_SouthBeach_Text_Beachcomber:
 	.string "Look what I have today. It's yours!$"
 
 CoraliaIsle_SouthBeach_Text_BeachcomberTomorrow:
-	tm_de 412
+	tm_de 459
 	.string "Come back tomorrow! The sea never\n"
 	.string "sleeps.$"
 
 CoraliaIsle_SouthBeach_Text_Stand:
-	tm_de 429
+	tm_de 477
 	.string "Ice cream and cold drinks! What\n"
 	.string "would you like?$"
 
 CoraliaIsle_SouthBeach_Text_Krabby1:
-	tm_de 419
+	tm_de 466
 	.string "KRABBY: Kookie, kook!\p"
 	.string "It raises its claws and blows\n"
 	.string "bubbles.$"
 
 CoraliaIsle_SouthBeach_Text_Krabby2:
-	tm_de 420
+	tm_de 467
 	.string "KRABBY pinches your shoelace… and\n"
 	.string "runs away sideways!$"
 
 CoraliaIsle_SouthBeach_Text_Krabby3:
-	tm_de 421
+	tm_de 468
 	.string "KRABBY carries a shell. It looks\n"
 	.string "very busy. Better not disturb it!$"
 
 CoraliaIsle_SouthBeach_Text_Wingull:
-	tm_de 436
+	tm_de 484
 	.string "WINGULL: Pihyoh!\p"
 	.string "It's staring at your BAG. Does it\n"
 	.string "smell the ice cream?$"
 
 CoraliaIsle_SouthBeach_Text_PlayerOne:
-	tm_de 425
+	tm_de 473
 	.string "24 to 23 for me! One more point and\n"
 	.string "she has to buy the ice cream!$"
 
 CoraliaIsle_SouthBeach_Text_PlayerTwo:
-	tm_de 426
+	tm_de 474
 	.string "He's been saying that for an hour.\n"
 	.string "A KRABBY keeps running off with our\l"
 	.string "ball!$"
 
 CoraliaIsle_SouthBeach_Text_Tuber:
-	tm_de 435
+	tm_de 483
 	.string "I'm building a castle! A KRABBY\n"
 	.string "lives in it. It's the king!$"
 
 CoraliaIsle_SouthBeach_Text_Lifeguard:
-	tm_de 423
+	tm_de 471
 	.string "I keep an eye on the swimmers. The\n"
 	.string "KRABBY keep an eye on me.\p"
 	.string "They're harmless, by the way.\n"
@@ -409,22 +424,22 @@ CoraliaIsle_SouthBeach_Text_Lifeguard:
 	.string "old custom!$"
 
 CoraliaIsle_SouthBeach_Text_Customer:
-	tm_de 414
+	tm_de 461
 	.string "Lemonade or ice cream? Lemonade or\n"
 	.string "ice cream…\p"
 	.string "Oh, I'll take both!$"
 
 CoraliaIsle_SouthBeach_Text_Gentleman:
-	tm_de 418
+	tm_de 465
 	.string "I came here for a week. That was\n"
 	.string "eleven years ago.$"
 
 CoraliaIsle_SouthBeach_Text_SignPier:
-	tm_de 428
+	tm_de 476
 	.string "PIER\p"
 	.string "Boats to LITTLEROOT TOWN$"
 
 CoraliaIsle_SouthBeach_Text_Castle:
-	tm_de 413
+	tm_de 460
 	.string "There's a tiny crown on the highest\n"
 	.string "tower.$"

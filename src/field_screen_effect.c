@@ -1482,7 +1482,10 @@ static void Task_RushInjuredPokemonToCenter(u8 taskId)
                     StringCopy(gStringVar1, COMPOUND_STRING("{TM_DE}PROF. OAK$PROF. EICH"));
                 else
                     StringCopy(gStringVar1, COMPOUND_STRING("{TM_DE}PROF. CEDAR$PROF. ZEDER"));
-                ScriptContext_SetupScript(EventScript_AfterWhiteOutMomHeal);
+                if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_CORALIA_ISLE) && FlagGet(FLAG_HIDE_CORALIA_ISLE_PARENTS))
+                    ScriptContext_SetupScript(EventScript_AfterWhiteOutEmptyHome); // Tourmaline
+                else
+                    ScriptContext_SetupScript(EventScript_AfterWhiteOutMomHeal);
             }
             else if (IS_FRLG)
             {

@@ -1024,6 +1024,10 @@ static void ApPlacesFrame(void)
 #define WAIT(n)    {-8, 0, n}
 #define OLDSAVE    {-9, 0, 0}
 #define HAS(i)     {-10, 0, i}
+#define LOSE(f)    {-11, 0, f}    // as if the last battle had been lost, with the parents at home or not
+#ifndef AP_STARTER
+#define AP_STARTER 0
+#endif
 static const s16 sWay[][3] =
 {
 #if TOURMALINE_AUTOPILOT == 26
@@ -1043,6 +1047,18 @@ static const s16 sWay[][3] =
     WARP(MAP_MOSSGROVE_HERB_SHOP, 3, 5), SHOT, WALK(3, 4), KEY(DPAD_UP), KEY(A_BUTTON), SHOT, WARP(MAP_MOSSGROVE_MART, 4, 3), KEY(DPAD_LEFT), SHOT, WALK(3, 3), KEY(DPAD_LEFT), KEY(A_BUTTON),
     WARP(MAP_MOSSGROVE_HOUSE1, 3, 6), SHOT, WARP(MAP_MOSSGROVE_HOUSE2, 3, 6), SHOT, WARP(MAP_MOSSGROVE_HOUSE3, 3, 6), SHOT, WARP(MAP_MOSSGROVE_HOUSE4, 3, 6), SHOT,
     OLDSAVE, WAIT(200), SHOT,
+#elif defined(AP_HOENN) // with the POKéMON from the isle: the other rival at home, the laboratory and ROUTE 103
+    WAIT(60), WARP(MAP_CORALIA_ISLE_LAB, 6, 10), WAIT(60), WALK(6, 7), WALK(5 + AP_STARTER, 7), WALK(5 + AP_STARTER, 5), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(100),
+    LOSE(0), WAIT(200), SHOT, LOSE(1), WAIT(200), SHOT,
+    WARP(MAP_LITTLEROOT_TOWN, 12, 14), WAIT(60), SHOT, WARP(MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB, 6, 11), WAIT(60), SHOT,
+#ifdef AP_GIRL
+    WARP(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F, 3, 5), WAIT(60), SHOT,
+#else
+    WARP(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F, 5, 5), WAIT(60), SHOT,
+#endif
+    KEY(DPAD_UP), KEY(A_BUTTON), WAIT(100), SHOT, WARP(MAP_LITTLEROOT_TOWN, 12, 14), WAIT(60), SHOT,
+    WARP(MAP_ROUTE103, 10, 5), WALK(10, 4), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(100), SHOT, WARP(MAP_OLDALE_TOWN, 9, 17), WALK(9, 19), WAIT(60), SHOT,
+    WARP(MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB, 6, 11), WAIT(60), WALK(6, 7), SHOT,
 #else
     SHOT, WALK(4, 3), WALK(4, 6), WALK(5, 6), WALK(5, 9), PUSH(DPAD_DOWN),
     SHOT, WALK(2, 3), WALK(15, 3), WALK(15, 2), KEY(DPAD_UP), KEY(A_BUTTON), WALK(15, 3), WALK(12, 3), WALK(12, 2), KEY(DPAD_UP), KEY(A_BUTTON), WALK(12, 3), WALK(8, 3), WALK(8, 6), PUSH(DPAD_DOWN),
@@ -1050,7 +1066,13 @@ static const s16 sWay[][3] =
     // no POKéMON yet: the ways north and east are closed
     SHOT, WALK(11, 12), WALK(18, 12), WALK(18, 3), KEY(DPAD_UP), SHOT, WALK(18, 12), WALK(37, 12), KEY(DPAD_RIGHT), SHOT,
     WALK(14, 12), WALK(14, 24), SHOT, WALK(18, 24), WALK(18, 33), PUSH(DPAD_DOWN),
-    SHOT, WALK(44, 11), SHOT, WALK(44, 19), WALK(45, 19), SHOT, KEY(DPAD_DOWN), KEY(A_BUTTON), PUSH(0),
+    // the sailor does not leave without a partner, so back to the laboratory
+    SHOT, WALK(44, 11), SHOT, WALK(44, 19), WALK(45, 19), SHOT, KEY(DPAD_DOWN), KEY(A_BUTTON), WAIT(60), WALK(44, 19), WALK(44, 0), PUSH(DPAD_UP),
+    WALK(18, 31), WALK(25, 31), SHOT, PUSH(DPAD_UP),
+    SHOT, WALK(6, 8), KEY(DPAD_DOWN), WAIT(30), WALK(5 + AP_STARTER, 8), WALK(5 + AP_STARTER, 5), KEY(DPAD_UP), SHOT, KEY(A_BUTTON), WAIT(100), SHOT,
+    WALK(9, 6), WALK(9, 3), WALK(7, 3), KEY(DPAD_LEFT), KEY(A_BUTTON), WAIT(60), WALK(9, 3), WALK(9, 6), WALK(6, 6), WALK(6, 9), PUSH(DPAD_DOWN),
+    WALK(18, 31), WALK(18, 33), PUSH(DPAD_DOWN),
+    WALK(44, 11), WALK(44, 19), WALK(45, 19), KEY(DPAD_DOWN), KEY(A_BUTTON), PUSH(0),
     SHOT, WALK(5, 11), WALK(5, 9), PUSH(DPAD_UP), SHOT, PUSH(DPAD_DOWN), WALK(5, 10), WALK(14, 10), WALK(14, 9), PUSH(DPAD_UP), SHOT, PUSH(DPAD_DOWN), WALK(14, 11), WALK(14, 12),
     WALK(10, 12), KEY(DPAD_UP), KEY(A_BUTTON), PUSH(0),
     SHOT, WALK(44, 0), PUSH(DPAD_UP), WALK(18, 24), WALK(14, 24), WALK(14, 12), WALK(11, 12), WALK(11, 9), PUSH(DPAD_UP),
@@ -1067,7 +1089,9 @@ static const s16 sWay[][3] =
     WALK(14, 28), WALK(24, 28), WALK(24, 27), SHOT, PUSH(DPAD_UP), SHOT, WALK(3, 7), PUSH(DPAD_DOWN),
     WALK(24, 28), WALK(28, 28), WALK(28, 14), WALK(33, 14), WALK(33, 12), SHOT, PUSH(DPAD_UP), SHOT, WALK(3, 7), PUSH(DPAD_DOWN),
     WALK(33, 14), WALK(28, 14), WALK(28, 18), WALK(20, 18), WALK(20, 13), KEY(DPAD_UP), KEY(A_BUTTON), SHOT,
-    WALK(20, 18), PUSH(DPAD_LEFT), WALK(62, 18), WALK(62, 22), GRASS,
+    WALK(20, 18), WALK(19, 18), WALK(19, 15), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), // CORVIN and, at the lighthouse, LINNEA
+    WARP(MAP_CORALIA_ISLE_COAST, 37, 27), WALK(37, 25), KEY(DPAD_UP), SHOT, KEY(A_BUTTON), WAIT(60), HAS(ITEM_SOOTHE_BELL), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60),
+    WARP(MAP_MOSSGROVE, 2, 18), WAIT(60), PUSH(DPAD_LEFT), WALK(62, 18), WALK(62, 22), GRASS,
 #endif
 };
 
@@ -1081,21 +1105,36 @@ static void ApStartFrame(void)
     u32 map = gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8);
     u32 v[7] = {sStep, map, x, y, VarGet(VAR_CORALIA_STATE), gLocalTime.hours, gLocalTime.minutes};
     static bool8 sFought;
+#ifdef AP_HOENN
+    v[5] = VarGet(VAR_LITTLEROOT_TOWN_STATE);
+    v[6] = VarGet(VAR_LITTLEROOT_RIVAL_STATE);
+#endif
 
     gMain.heldKeys = gMain.newKeys = 0;
     if (gMain.callback2 != CB2_Overworld || ArePlayerFieldControlsLocked())
     {
         // the nightmare, scripts and doors
         sLocked++;
-        if (sLocked % 90 == 89 && (gMain.callback2 != CB2_Overworld || sLocked < 6000))
+        if (sLocked % 90 == 89 && (gMain.callback2 != CB2_Overworld || sLocked < 14000))
             ApDumpScreen(10000 + sFrame);
         if (sLocked % (gMain.inBattle ? 20 : 90) == 0)
-            gMain.newKeys = sLocked > 1500 && !gMain.inBattle ? B_BUTTON : A_BUTTON; // B: out of the shops
+            gMain.newKeys = sLocked > 1500 && !gMain.inBattle && map != MAP_CORALIA_ISLE_LAB ? B_BUTTON : A_BUTTON; // B: out of the shops
+#ifdef AP_LOSE_LAB // lose the battle in the laboratory
+        if (gMain.inBattle && map == MAP_CORALIA_ISLE_LAB && gMain.callback2 == BattleMainCB2)
+        {
+            gBattleMons[1].hp = gBattleMons[1].maxHP;
+            if (gBattleMons[0].hp > 1)
+                gBattleMons[0].hp = 1;
+        }
+        else
+#endif
         if (gMain.inBattle && gBattleMons[1].hp > 1 && gMain.callback2 == BattleMainCB2)
             gBattleMons[1].hp = 1;
         if (gMain.inBattle && !sFought)
         {
             sFought = TRUE;
+            v[2] = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES);
+            v[3] = GetMonData(&gParties[B_TRAINER_OPPONENT_A][1], MON_DATA_SPECIES);
             v[4] = TRAINER_BATTLE_PARAM.opponentA;
             v[5] = gBattleTypeFlags;
             v[6] = sFrame - sFightEnd; // how long the last battle has been over
@@ -1203,6 +1242,12 @@ static void ApStartFrame(void)
         if (!v[1])
             ApExit(5);
         break;
+    case -11:
+        if (step[2])
+            FlagSet(FLAG_HIDE_CORALIA_ISLE_PARENTS);
+        VarSet(VAR_CORALIA_STATE, 3);
+        SetMainCallback2(CB2_WhiteOut);
+        break;
     case -5:
         gMain.heldKeys = (const u16[]){DPAD_UP, DPAD_LEFT, DPAD_DOWN, DPAD_RIGHT}[sWait / 80 % 4];
         for (u32 i = 0; i < OBJECT_EVENTS_COUNT && sWait % 320 < 240; i++) // towards a visible wild POKéMON
@@ -1228,7 +1273,7 @@ static void ApStartFrame(void)
         gMain.heldKeys = B_BUTTON | (x < step[0] ? DPAD_RIGHT : x > step[0] ? DPAD_LEFT : y < step[1] ? DPAD_DOWN : DPAD_UP);
         if (x != sOldX || y != sOldY)
             sTimer = 0;
-        else if (++sTimer > 400)
+        else if (++sTimer > 2000)
         {
             ApLog("stuck", 5, v);
             ApDumpScreen(sStep);

@@ -1,5 +1,5 @@
 EventTicket_Text_ShowOldSeaMap:
-	tm_de 587
+	tm_de 639
 	.string "The ferry to SLATEPORT is…\p"
 	.string "I beg your pardon?\n"
 	.string "Can we sail to this place on the map?\p"
@@ -7,13 +7,13 @@ EventTicket_Text_ShowOldSeaMap:
 	.string "Please wait.$"
 
 EventTicket_Text_ThatPass:
-	tm_de 589
+	tm_de 641
 	.string "The ferry to SLATEPORT is…\p"
 	.string "Oh?\n"
 	.string "That PASS…$"
 
 EventTicket_Text_ShowEonTicket:
-	tm_de 586
+	tm_de 638
 	.string "Aye, mate, are you the one who brought\n"
 	.string "that mighty odd PASS?\p"
 	.string "I'll tell you, you're trying to reach a\n"
@@ -24,26 +24,26 @@ EventTicket_Text_ShowEonTicket:
 	.string "All aboard!$"
 
 EventTicket_Text_SouthernIslandSailBack:
-	tm_de 588
+	tm_de 640
 	.string "Aye, mate, there's nothing here to\n"
 	.string "see or do on this forgettable island.\p"
 	.string "What say we sail back to LILYCOVE?$"
 
 EventTicket_Text_SailHome:
-	tm_de 585
+	tm_de 637
 	.string "Aye, right, then!\n"
 	.string "Sail home we will!$"
 
 EventTicket_Text_AsYouLike:
-	tm_de 579
+	tm_de 631
 	.string "Aye, right, as you like, then.$"
 
 SouthernIsland_Interior_Text_Sign:
-	tm_de 5261
+	tm_de 5319
 	.string "“All dreams are but another reality.\n"
 	.string "Never forget…”$"
 
 SouthernIsland_Exterior_Text_Sign:
-	tm_de 5260
+	tm_de 5318
 	.string "“Those whose memories fade seek to\n"
 	.string "carve them in their hearts…”$"

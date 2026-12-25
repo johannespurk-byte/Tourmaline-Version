@@ -204,6 +204,7 @@ gStdScripts_End::
 	.include "data/maps/CoraliaIsle_House1/scripts.inc"
 	.include "data/maps/CoraliaIsle_House2/scripts.inc"
 	.include "data/maps/CoraliaIsle_House3/scripts.inc"
+	.include "data/maps/CoraliaIsle_Lab/scripts.inc"
 	.include "data/maps/CoraliaIsle_WestBeach/scripts.inc"
 	.include "data/maps/CoraliaIsle_SouthBeach/scripts.inc"
 	.include "data/maps/CoraliaIsle_Coast/scripts.inc"
@@ -1112,12 +1113,21 @@ EventScript_AfterWhiteOutHealMsg::
 
 EventScript_AfterWhiteOutMomHeal::
 	lockall
+	goto_if_eq VAR_LAST_TALKED, 0, EventScript_AfterWhiteOutEmptyHome
 	textcolor NPC_TEXT_COLOR_FEMALE
-	applymovement LOCALID_PLAYERS_HOUSE_1F_MOM, Common_Movement_WalkInPlaceFasterDown
+	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
 	waitmovement 0
 	msgbox gText_HadQuiteAnExperienceTakeRest
 	call Common_EventScript_OutOfCenterPartyHeal
 	msgbox gText_MomExplainHPGetPotions
+	fadedefaultbgm
+	releaseall
+	end
+
+@ Tourmaline: the house on CORALIA ISLE after the parents have moved to LITTLEROOT
+EventScript_AfterWhiteOutEmptyHome::
+	lockall
+	call Common_EventScript_OutOfCenterPartyHeal
 	fadedefaultbgm
 	releaseall
 	end
@@ -1386,31 +1396,38 @@ Common_EventScript_PlayerHandedOverTheItem::
 
 @ The below and surf.inc could be split into some text/notices.inc
 gText_PokemartSign::
+	tm_de 5926
 	.string "“Selected items for your convenience!”\n"
 	.string "POKéMON MART$"
 
 gText_PokemonCenterSign::
+	tm_de 5927
 	.string "“Rejuvenate your tired partners!”\n"
 	.string "POKéMON CENTER$"
 
 gText_MomOrDadMightLikeThisProgram::
+	tm_de 5898
 	.string "{STR_VAR_1} might like this program.\n"
 	.string "… … … … … … … … … … … … … … … …\p"
 	.string "Better get going!$"
 
 gText_WhichFloorWouldYouLike::
+	tm_de 5957
 	.string "Welcome to LILYCOVE DEPARTMENT STORE.\p"
 	.string "Which floor would you like?$"
 
 gText_SandstormIsVicious::
+	tm_de 5934
 	.string "The sandstorm is vicious.\n"
 	.string "It's impossible to keep going.$"
 
 gText_SelectWithoutRegisteredItem::
+	tm_de 5938
 	.string "An item in the BAG can be\n"
 	.string "registered to SELECT for easy use.$"
 
 gText_PokemonTrainerSchoolEmail::
+	tm_de 5928
 	.string "There's an e-mail from POKéMON TRAINER\n"
 	.string "SCHOOL.\p"
 	.string "… … … … … …\p"
@@ -1420,24 +1437,30 @@ gText_PokemonTrainerSchoolEmail::
 	.string "… … … … … …$"
 
 gText_PlayerHouseBootPC::
+	tm_de 5917
 	.string "{PLAYER} booted up the PC.$"
 
 gText_PokeblockLinkCanceled::
+	tm_de 5925
 	.string "The link was canceled.$"
 
 gText_UnusedNicknameReceivedPokemon::
+	tm_de 5950
 	.string "Want to give a nickname to\n"
 	.string "the {STR_VAR_2} you received?$"
 
 gText_PlayerWhitedOut::
+	tm_de 5923
 	.string "{PLAYER} is out of usable\n"
 	.string "POKéMON!\p{PLAYER} whited out!$"
 
 gText_FirstShouldRestoreMonsHealth::
+	tm_de 5887
 	.string "First, you should restore your\n"
 	.string "POKéMON to full health.$"
 
 gText_MonsHealedShouldBuyPotions::
+	tm_de 5900
 	.string "Your POKéMON have been healed\n"
 	.string "to perfect health.\p"
 	.string "If your POKéMON's energy, HP,\n"
@@ -1448,11 +1471,13 @@ gText_MonsHealedShouldBuyPotions::
 	.string "We hope you excel!$"
 
 gText_MonsHealed::
+	tm_de 5899
 	.string "Your POKéMON have been healed\n"
 	.string "to perfect health.\p"
 	.string "We hope you excel!$"
 
 gText_HadQuiteAnExperienceTakeRest::
+	tm_de 5892
 	.string "MOM: {PLAYER}!\n"
 	.string "Welcome home.\p"
 	.string "It sounds like you had quite\n"
@@ -1461,6 +1486,7 @@ gText_HadQuiteAnExperienceTakeRest::
 	.string "rest.$"
 
 gText_MomExplainHPGetPotions::
+	tm_de 5897
 	.string "MOM: Oh, good! You and your\n"
 	.string "POKéMON are looking great.\p"
 	.string "I just heard from {STR_VAR_1}.\p"
@@ -1476,10 +1502,12 @@ gText_MomExplainHPGetPotions::
 	.string "Take care!$"
 
 gText_RegisteredTrainerinPokeNav::
+	tm_de 5932
 	.string "Registered {STR_VAR_1} {STR_VAR_2}\n"
 	.string "in the POKéNAV.$"
 
 gText_ComeBackWithSecretPower::
+	tm_de 5881
 	.string "Do you know the TM SECRET POWER?\p"
 	.string "Our group, we love the TM SECRET\n"
 	.string "POWER.\p"
@@ -1489,6 +1517,7 @@ gText_ComeBackWithSecretPower::
 	.string "you good stuff in secrecy.$"
 
 gText_PokerusExplanation::
+	tm_de 5929
 	.string "Your POKéMON may be infected with\n"
 	.string "POKéRUS.\p"
 	.string "Little is known about the POKéRUS\n"
@@ -1500,56 +1529,69 @@ gText_PokerusExplanation::
 	.include "data/text/surf.inc"
 
 gText_DoorOpenedFarAway::
+	tm_de 5886
 	.string "It sounded as if a door opened\n"
 	.string "somewhere far away.$"
 
 gText_BigHoleInTheWall::
+	tm_de 5879
 	.string "There is a big hole in the wall.$"
 
 gText_SorryWirelessClubAdjustments::
+	tm_de 5941
 	.string "I'm terribly sorry.\n"
 	.string "The POKéMON WIRELESS CLUB is\l"
 	.string "undergoing adjustments now.$"
 
 gText_UndergoingAdjustments::
+	tm_de 5949
 	.string "It appears to be undergoing\n"
 	.string "adjustments…$"
 
 @ Unused
 gText_SorryTradeCenterInspections::
+	tm_de 5940
 	.string "I'm terribly sorry. The TRADE CENTER\n"
 	.string "is undergoing inspections.$"
 
 @ Unused
 gText_SorryRecordCornerPreparation::
+	tm_de 5939
 	.string "I'm terribly sorry. The RECORD CORNER\n"
 	.string "is under preparation.$"
 
 gText_PlayerHandedOverTheItem::
+	tm_de 5916
 	.string "{PLAYER} handed over the\n"
 	.string "{STR_VAR_1}.$"
 
 gText_ThankYouForAccessingMysteryGift::
+	tm_de 5944
 	.string "Thank you for accessing the\n"
 	.string "MYSTERY GIFT System.$"
 
 gText_PlayerFoundOneTMHM::
+	tm_de 5914
 	.string "{PLAYER} found one {STR_VAR_1}\n"
 	.string "{STR_VAR_2}!$"
 
 gText_PlayerFoundTMHMs::
+	tm_de 5915
 	.string "{PLAYER} found {STR_VAR_3} {STR_VAR_1}\n"
 	.string "{STR_VAR_2}!$"
 
 gText_Sudowoodo_Attacked::
+	tm_de 5943
 	.string "The weird tree doesn't like the\n"
 	.string "WAILMER PAIL!\p"
 	.string "The weird tree attacked!$"
 
 gText_LegendaryFlewAway::
+	tm_de 5896
 	.string "The {STR_VAR_1} flew away!$"
 
 gText_WantWhichFloor::
+	tm_de 5952
 	.string "Which floor do you want?$"
 
 	.include "data/text/pc_transfer.inc"
@@ -1677,6 +1719,7 @@ EventScript_TryDarkenRuins::
 	return
 
 Text_MonFlewAway::
+	tm_de 5420
 	.string "The {STR_VAR_1} flew away!$"
 
 @ Call for legendary bird trio

@@ -583,7 +583,57 @@ def parents_room():
     return m
 
 
-ROOMS = dict(kids=kids_room, hall=hallway, living=living_room, parents=parents_room)
+def lab_room():
+    """the laboratory of PROF. ZEDER: tiles, books, machines, the table with the three POKe BALLS"""
+    m = Room(13, 11)
+    tiles = [(240, 240, 248), (224, 232, 240), (200, 208, 224), (152, 160, 184)]
+    shell(m, (208, 232, 216), (224, 240, 232), lambda x, y: x % 16 in (0, 1), wood=tiles)
+    m.to('low')
+    for y in range(36, m.h * 16, 16):                    # tiles instead of planks
+        m.r(0, y - 4, m.w * 16, 16, tiles[1]); m.r(0, y - 4, m.w * 16, 1, tiles[2])
+    for x in range(0, m.w * 16, 16):
+        m.r(x, 36, 1, m.h * 16 - 36, tiles[2])
+    m.r(0, 32, m.w * 16, 3, tiles[3])
+    m.to('mid')
+    rug(m, 50, 82, 108, 40, MINT, WHITE[0])
+    window(m, 92, 7, 24, MINT)
+    frame(m, 60, 4, 28, 22, pic_isle); frame(m, 120, 4, 28, 22, pic_cedar)
+    shelf(m, 0, 10, 48, 3, seed=2); m.solid(0, 2, 3, 1)
+    m.box(160, 6, 48, 40, GREY[1]); m.r(162, 8, 44, 3, GREY[0]); m.r(161, 42, 46, 3, GREY[2])       # the machine
+    m.r(164, 14, 22, 14, LINE); m.r(165, 15, 20, 12, BLUE[3]); m.r(167, 20, 4, 1, LEAF[0]); m.r(171, 17, 2, 7, LEAF[0]); m.r(173, 22, 3, 1, LEAF[0]); m.r(176, 19, 6, 1, LEAF[0])
+    for i in range(9):
+        m.r(190 + i % 3 * 5, 15 + i // 3 * 5, 3, 3, (RED, GOLD, LEAF)[(i * 2 + i // 3) % 3][1])
+    m.r(164, 32, 40, 7, GREY[3]); m.r(166, 34, 36, 1, GREY[1]); m.r(166, 36, 36, 1, GREY[1]); m.solid(10, 2, 3, 1)
+    m.box(66, 60, 76, 17, WHITE[1], round=2); m.r(68, 61, 72, 9, WHITE[0]); m.r(67, 71, 74, 2, MINT[1]); m.r(67, 73, 74, 3, MINT[2])   # the table
+    for x in (70, 134):
+        m.r(x, 76, 4, 4, LINE)
+    for x in (80, 96, 112):
+        m.r(x + 3, 72, 10, 2, WHITE[3])
+    m.solid(4, 4, 5, 1)
+    m.box(0, 86, 48, 40, WHITE[1], round=2); m.r(3, 89, 42, 26, LINE); m.r(4, 90, 40, 24, BLUE[0])   # a little forest behind glass
+    m.r(4, 107, 40, 7, WALNUT[2]); m.r(4, 107, 40, 2, LEAF[2])
+    for x, h in ((7, 11), (16, 14), (27, 10), (35, 13)):
+        m.d.ellipse((x - 2, 107 - h, x + 7, 109 - h // 2), fill=LEAF[2]); m.d.ellipse((x - 1, 107 - h, x + 4, 106 - h // 2), fill=LEAF[1]); m.r(x + 2, 108 - h // 2, 2, h // 2, WALNUT[1])
+    m.r(8, 91, 2, 10, WHITE[0]); m.r(11, 91, 1, 7, WHITE[0]); m.r(3, 118, 42, 5, MINT[2]); m.r(3, 118, 42, 1, MINT[0]); m.solid(0, 6, 3, 2)
+    desk(m, 162, 86, 44); computer(m, 166, 70); m.r(190, 88, 11, 5, WHITE[1]); m.r(191, 89, 8, 1, WHITE[3]); m.solid(10, 5, 3, 2)
+    plant(m, 0, 144, BLUE); m.solid(0, 9, 1, 2); plant(m, 192, 144, BLUE); m.solid(12, 9, 1, 2)
+    exit_mat(m, 6, MINT)
+    return m
+
+
+def pic_isle(p, w, h):
+    p.r(0, 0, w, h, BLUE[1]); p.d.ellipse((2, 2, w - 4, h - 3), fill=GOLD[1]); p.d.ellipse((4, 3, w - 6, h - 6), fill=LEAF[1])
+    p.r(9, 6, 5, 4, LEAF[2]); p.r(w - 8, 9, 3, 1, RED[2]); p.r(w - 7, 8, 1, 3, RED[2])
+
+
+def pic_cedar(p, w, h):
+    p.r(0, 0, w, h, WHITE[0])
+    for y, n in ((2, 1), (4, 3), (6, 2), (8, 5), (10, 3), (12, 7)):
+        p.r(w // 2 - n, y, 2 * n, 2, LEAF[2])
+    p.r(w // 2 - 1, 14, 2, 3, WALNUT[2])
+
+
+ROOMS = dict(lab=lab_room, kids=kids_room, hall=hallway, living=living_room, parents=parents_room)
 if __name__ == '__main__':
     import sys
     for n, f in ROOMS.items():

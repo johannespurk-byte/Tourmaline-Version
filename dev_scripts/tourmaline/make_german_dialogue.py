@@ -21,7 +21,7 @@ sys.path.insert(0, HERE)
 from desc_common import CHARCODE, text_width as _tw
 text_width = lambda s: _tw(s, "normal")
 
-SCRIPT_FILES = sorted(glob.glob('data/maps/*/scripts.inc') + glob.glob('data/scripts/*.inc') + glob.glob('data/text/*.inc'))
+SCRIPT_FILES = sorted(glob.glob('data/maps/*/scripts.inc') + glob.glob('data/scripts/*.inc') + glob.glob('data/text/*.inc')) + ['data/event_scripts.s']
 OUT = 'data/text_de/dialogue_de.inc'
 WIDTH = 208   # pixels of a message box line
 # rough widths of placeholders

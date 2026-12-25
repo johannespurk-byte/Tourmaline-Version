@@ -2,7 +2,7 @@
 
 	.align 2
 gTourmalineDialogueDeCount::
-	.4byte 5887
+	.4byte 5978
 gTourmalineDialogueDe::
 	.4byte AbandonedShip_CaptainsOffice_Text_NoSuccessFindingScanner_DE
 	.4byte AbandonedShip_CaptainsOffice_Text_OhCanYouDeliverScanner_DE
@@ -345,6 +345,12 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Coast_Text_KaiDefeat_DE
 	.4byte CoraliaIsle_Coast_Text_KaiIntro_DE
 	.4byte CoraliaIsle_Coast_Text_LighthouseDoor_DE
+	.4byte CoraliaIsle_Coast_Text_LinneaAfter_DE
+	.4byte CoraliaIsle_Coast_Text_LinneaAsks_DE
+	.4byte CoraliaIsle_Coast_Text_LinneaBegins_DE
+	.4byte CoraliaIsle_Coast_Text_LinneaDefeat_DE
+	.4byte CoraliaIsle_Coast_Text_LinneaLater_DE
+	.4byte CoraliaIsle_Coast_Text_LinneaThanks_DE
 	.4byte CoraliaIsle_Coast_Text_NeleAfter_DE
 	.4byte CoraliaIsle_Coast_Text_NeleDefeat_DE
 	.4byte CoraliaIsle_Coast_Text_NeleIntro_DE
@@ -414,6 +420,47 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_House3_Text_After_DE
 	.4byte CoraliaIsle_House3_Text_Gift_DE
 	.4byte CoraliaIsle_House3_Text_Other_DE
+	.4byte CoraliaIsle_Lab_Text_AboutYou_DE
+	.4byte CoraliaIsle_Lab_Text_Aide_DE
+	.4byte CoraliaIsle_Lab_Text_AideAlone_DE
+	.4byte CoraliaIsle_Lab_Text_Books_DE
+	.4byte CoraliaIsle_Lab_Text_ChooseFire_DE
+	.4byte CoraliaIsle_Lab_Text_ChooseGrass_DE
+	.4byte CoraliaIsle_Lab_Text_ChooseWater_DE
+	.4byte CoraliaIsle_Lab_Text_Computer_DE
+	.4byte CoraliaIsle_Lab_Text_CorvinChallenge_DE
+	.4byte CoraliaIsle_Lab_Text_CorvinChoose_DE
+	.4byte CoraliaIsle_Lab_Text_CorvinDefeat_DE
+	.4byte CoraliaIsle_Lab_Text_CorvinFine_DE
+	.4byte CoraliaIsle_Lab_Text_CorvinHurry_DE
+	.4byte CoraliaIsle_Lab_Text_CorvinLeaves_DE
+	.4byte CoraliaIsle_Lab_Text_CorvinLost_DE
+	.4byte CoraliaIsle_Lab_Text_CorvinTook_DE
+	.4byte CoraliaIsle_Lab_Text_CorvinVictory_DE
+	.4byte CoraliaIsle_Lab_Text_CorvinWon_DE
+	.4byte CoraliaIsle_Lab_Text_DontLeave_DE
+	.4byte CoraliaIsle_Lab_Text_ExplainPokedex_DE
+	.4byte CoraliaIsle_Lab_Text_FromTheFront_DE
+	.4byte CoraliaIsle_Lab_Text_Glass_DE
+	.4byte CoraliaIsle_Lab_Text_GoAndExplore_DE
+	.4byte CoraliaIsle_Lab_Text_LinneaChoose_DE
+	.4byte CoraliaIsle_Lab_Text_LinneaLeaves_DE
+	.4byte CoraliaIsle_Lab_Text_LinneaPatience_DE
+	.4byte CoraliaIsle_Lab_Text_LinneaThere_DE
+	.4byte CoraliaIsle_Lab_Text_LinneaTook_DE
+	.4byte CoraliaIsle_Lab_Text_LinneaWow_DE
+	.4byte CoraliaIsle_Lab_Text_Machine_DE
+	.4byte CoraliaIsle_Lab_Text_Map_DE
+	.4byte CoraliaIsle_Lab_Text_Partners_DE
+	.4byte CoraliaIsle_Lab_Text_Pokedex_DE
+	.4byte CoraliaIsle_Lab_Text_Received_DE
+	.4byte CoraliaIsle_Lab_Text_ReceivedPokedex_DE
+	.4byte CoraliaIsle_Lab_Text_TakeYourTime_DE
+	.4byte CoraliaIsle_Lab_Text_ThreePokemon_DE
+	.4byte CoraliaIsle_Lab_Text_Welcome_DE
+	.4byte CoraliaIsle_Lab_Text_WhatABattle_DE
+	.4byte CoraliaIsle_Lab_Text_ZederRest_DE
+	.4byte CoraliaIsle_Lab_Text_ZederSeeYou_DE
 	.4byte CoraliaIsle_SouthBeach_Text_AllAboard_DE
 	.4byte CoraliaIsle_SouthBeach_Text_Beachcomber_DE
 	.4byte CoraliaIsle_SouthBeach_Text_BeachcomberTomorrow_DE
@@ -426,6 +473,7 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_SouthBeach_Text_Krabby1_DE
 	.4byte CoraliaIsle_SouthBeach_Text_Krabby2_DE
 	.4byte CoraliaIsle_SouthBeach_Text_Krabby3_DE
+	.4byte CoraliaIsle_SouthBeach_Text_LabFirst_DE
 	.4byte CoraliaIsle_SouthBeach_Text_LieDown_DE
 	.4byte CoraliaIsle_SouthBeach_Text_Lifeguard_DE
 	.4byte CoraliaIsle_SouthBeach_Text_Listener_DE
@@ -445,9 +493,13 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Text_Fountain_DE
 	.4byte CoraliaIsle_Text_Gardener_DE
 	.4byte CoraliaIsle_Text_Girl_DE
+	.4byte CoraliaIsle_Text_LinneaCorvin_DE
+	.4byte CoraliaIsle_Text_LinneaGreets_DE
+	.4byte CoraliaIsle_Text_LinneaWay_DE
 	.4byte CoraliaIsle_Text_Mailbox_DE
 	.4byte CoraliaIsle_Text_NoPokemonYet_DE
 	.4byte CoraliaIsle_Text_SignCoast_DE
+	.4byte CoraliaIsle_Text_SignLab_DE
 	.4byte CoraliaIsle_Text_SignTrail_DE
 	.4byte CoraliaIsle_Text_SignVillage_DE
 	.4byte CoraliaIsle_Text_Skitty_DE
@@ -2219,6 +2271,10 @@ gTourmalineDialogueDe::
 	.4byte Mossgrove_Text_Berries_DE
 	.4byte Mossgrove_Text_BerriesTomorrow_DE
 	.4byte Mossgrove_Text_Boy_DE
+	.4byte Mossgrove_Text_CorvinAfter_DE
+	.4byte Mossgrove_Text_CorvinArena_DE
+	.4byte Mossgrove_Text_CorvinDefeat_DE
+	.4byte Mossgrove_Text_CorvinIntro_DE
 	.4byte Mossgrove_Text_Hoothoot_DE
 	.4byte Mossgrove_Text_OldMan_DE
 	.4byte Mossgrove_Text_Shroomish_DE
@@ -2748,6 +2804,7 @@ gTourmalineDialogueDe::
 	.4byte Route103_Text_BrendanDefeated_DE
 	.4byte Route103_Text_BrendanLetsBattle_DE
 	.4byte Route103_Text_BrendanRoute103Pokemon_DE
+	.4byte Route103_Text_BrendanSeeYou_DE
 	.4byte Route103_Text_BrendanTimeToHeadBack_DE
 	.4byte Route103_Text_DaisyDefeated_DE
 	.4byte Route103_Text_DaisyIntro_DE
@@ -2769,6 +2826,7 @@ gTourmalineDialogueDe::
 	.4byte Route103_Text_MayDefeated_DE
 	.4byte Route103_Text_MayLetsBattle_DE
 	.4byte Route103_Text_MayRoute103Pokemon_DE
+	.4byte Route103_Text_MaySeeYou_DE
 	.4byte Route103_Text_MayTimeToHeadBack_DE
 	.4byte Route103_Text_MiguelDefeated_DE
 	.4byte Route103_Text_MiguelIntro_DE
@@ -5366,6 +5424,7 @@ gTourmalineDialogueDe::
 	.4byte Text_Kitchen_DE
 	.4byte Text_LikeProfileWayItIs_DE
 	.4byte Text_LinkErrorPleaseReset_DE
+	.4byte Text_MonFlewAway_DE
 	.4byte Text_MonUsedDive_DE
 	.4byte Text_MonUsedFieldMove_DE
 	.4byte Text_MonUsedRockClimb_DE
@@ -5824,18 +5883,28 @@ gTourmalineDialogueDe::
 	.4byte gText_AccessedSomeonesPC_DE
 	.4byte gText_AlreadySavedFile_DE
 	.4byte gText_AwaitingLinkup_DE
+	.4byte gText_BigHoleInTheWall_DE
 	.4byte gText_CoinCaseIsFull_DE
+	.4byte gText_ComeBackWithSecretPower_DE
 	.4byte gText_ConfirmLinkWhenPlayersReady_DE
 	.4byte gText_ConfirmSave_DE
 	.4byte gText_ConfirmStartLinkWithXPlayers_DE
 	.4byte gText_DifferentSaveFile_DE
+	.4byte gText_DoorOpenedFarAway_DE
+	.4byte gText_FirstShouldRestoreMonsHealth_DE
 	.4byte gText_FollowerLostInThought_DE
 	.4byte gText_FollowerLovesYou_DE
 	.4byte gText_FoundXCoins_DE
 	.4byte gText_FoundXItems_DE
+	.4byte gText_HadQuiteAnExperienceTakeRest_DE
 	.4byte gText_HowMayIServeYou_DE
 	.4byte gText_IllTakeYourPkmn_DE
 	.4byte gText_IllTakeYourPkmn2_DE
+	.4byte gText_LegendaryFlewAway_DE
+	.4byte gText_MomExplainHPGetPotions_DE
+	.4byte gText_MomOrDadMightLikeThisProgram_DE
+	.4byte gText_MonsHealed_DE
+	.4byte gText_MonsHealedShouldBuyPotions_DE
 	.4byte gText_NicknameThisPokemon_DE
 	.4byte gText_NoMoreRoomForPokemon_DE
 	.4byte gText_NoRoomLeftForAnother_DE
@@ -5849,28 +5918,50 @@ gTourmalineDialogueDe::
 	.4byte gText_PkmnTransferredSomeonesPCBoxFull_DE
 	.4byte gText_PlayerFoundItems_DE
 	.4byte gText_PlayerFoundOneItem_DE
+	.4byte gText_PlayerFoundOneTMHM_DE
+	.4byte gText_PlayerFoundTMHMs_DE
+	.4byte gText_PlayerHandedOverTheItem_DE
+	.4byte gText_PlayerHouseBootPC_DE
 	.4byte gText_PlayerObtainedTheMon_DE
 	.4byte gText_PlayerPutItemInBag_DE
 	.4byte gText_PlayerSavedGame_DE
 	.4byte gText_PlayerUsedSurf_DE
 	.4byte gText_PlayerWhatCanIDoForYou_DE
+	.4byte gText_PlayerWhitedOut_DE
 	.4byte gText_PleaseComeAgain_DE
+	.4byte gText_PokeblockLinkCanceled_DE
+	.4byte gText_PokemartSign_DE
+	.4byte gText_PokemonCenterSign_DE
+	.4byte gText_PokemonTrainerSchoolEmail_DE
+	.4byte gText_PokerusExplanation_DE
 	.4byte gText_PutCoinsAwayInCoinCase_DE
 	.4byte gText_PutItemInPocket_DE
+	.4byte gText_RegisteredTrainerinPokeNav_DE
 	.4byte gText_RestoredPkmnToFullHealth_DE
+	.4byte gText_SandstormIsVicious_DE
 	.4byte gText_SaveError_DE
 	.4byte gText_SavingDontTurnOff_DE
 	.4byte gText_SavingDontTurnOffPower_DE
+	.4byte gText_SelectWithoutRegisteredItem_DE
+	.4byte gText_SorryRecordCornerPreparation_DE
+	.4byte gText_SorryTradeCenterInspections_DE
+	.4byte gText_SorryWirelessClubAdjustments_DE
 	.4byte gText_StorageSystemOpened_DE
+	.4byte gText_Sudowoodo_Attacked_DE
+	.4byte gText_ThankYouForAccessingMysteryGift_DE
 	.4byte gText_ThankYouForWaiting_DE
 	.4byte gText_TheBagIsFull_DE
 	.4byte gText_TheDecorWasTransferredToThePC_DE
 	.4byte gText_TooBadBagIsFull_DE
+	.4byte gText_UndergoingAdjustments_DE
+	.4byte gText_UnusedNicknameReceivedPokemon_DE
 	.4byte gText_WantToUseSurf_DE
+	.4byte gText_WantWhichFloor_DE
 	.4byte gText_WantsToFly_DE
 	.4byte gText_WeHopeToSeeYouAgain_DE
 	.4byte gText_WeHopeToSeeYouAgain2_DE
 	.4byte gText_WelcomeCutShort_DE
+	.4byte gText_WhichFloorWouldYouLike_DE
 	.4byte gText_WhichPCShouldBeAccessed_DE
 	.4byte gText_WouldYouLikeToRestYourPkmn_DE
 	.4byte gText_YouWantTheUsual_DE
@@ -7714,6 +7805,37 @@ CoraliaIsle_Coast_Text_LighthouseDoor_DE:
 	.string "Abgeschlossen. Der Leuchtturmwärter\n"
 	.string "schläft am Tag.$"
 
+CoraliaIsle_Coast_Text_LinneaAfter_DE:
+	.string "Ich will gar nicht CHAMP werden. Ich\n"
+	.string "möchte alle POKéMON von ETERNIA\l"
+	.string "kennenlernen!\p"
+	.string "CORVIN lacht darüber. Aber er schaut\n"
+	.string "immer als Erster in mein Notizbuch.$"
+
+CoraliaIsle_Coast_Text_LinneaAsks_DE:
+	.string "{PLAYER}! Ist die Aussicht nicht\n"
+	.string "herrlich? Nachts reicht das Licht bis\l"
+	.string "zum Horizont.\p"
+	.string "Mein Partner und ich haben geübt. Habt\n"
+	.string "ihr Lust auf einen Kampf mit uns?$"
+
+CoraliaIsle_Coast_Text_LinneaBegins_DE:
+	.string "Juhu! Dann los, und nicht böse sein, ja?$"
+
+CoraliaIsle_Coast_Text_LinneaDefeat_DE:
+	.string "Ihr zwei passt richtig gut zusammen!$"
+
+CoraliaIsle_Coast_Text_LinneaLater_DE:
+	.string "Na gut! Wir bleiben noch ein bisschen\n"
+	.string "hier und schauen aufs Meer.$"
+
+CoraliaIsle_Coast_Text_LinneaThanks_DE:
+	.string "Das hat Spaß gemacht! Mein Partner\n"
+	.string "strahlt über das ganze Gesicht.\p"
+	.string "Hier, das gehört jetzt dir. Trägt ein\n"
+	.string "POKéMON es, fühlt es sich bei dir\l"
+	.string "geborgen.$"
+
 CoraliaIsle_Coast_Text_NeleAfter_DE:
 	.string "AZURILL und ich treiben überall. Sogar\n"
 	.string "in der Badewanne!$"
@@ -7864,10 +7986,11 @@ CoraliaIsle_Home_Kitchen_Text_Kitchen_DE:
 
 CoraliaIsle_Home_Kitchen_Text_MomBigDay_DE:
 	.string "MAMA: Und das vor deinem großen Tag!\n"
-	.string "PROF. ZEDER wartet in WURZELHEIM auf\l"
-	.string "dich.\p"
-	.string "Dort steht auch unser neues Häuschen.\n"
-	.string "Es ist nicht weit weg von PAPAs ARENA.\p"
+	.string "PROF. ZEDER wartet im neuen LABOR im\l"
+	.string "Dorf auf dich. Du bekommst dein erstes\l"
+	.string "POKéMON!\p"
+	.string "Und danach ziehen wir nach WURZELHEIM,\n"
+	.string "nicht weit weg von PAPAs ARENA.\p"
 	.string "Aber warte, ich habe da noch etwas für\n"
 	.string "dich!$"
 
@@ -7899,9 +8022,12 @@ CoraliaIsle_Home_Kitchen_Text_PutOnShoes_DE:
 
 CoraliaIsle_Home_Kitchen_Text_SailorAtThePier_DE:
 	.string "MAMA: …Aha.\p"
+	.string "Geh zuerst ins LABOR, südlich vom\n"
+	.string "Brunnen. Und dann schau dich ruhig noch\l"
+	.string "auf unserer Insel um!\p"
 	.string "Der Matrose am Steg im Süden bringt\n"
-	.string "dich nach WURZELHEIM. Schau dich\l"
-	.string "vorher ruhig noch auf unserer Insel um!\p"
+	.string "dich nach WURZELHEIM, wann immer du\l"
+	.string "willst.\p"
 	.string "Wir nehmen die schnelle Fähre und sind\n"
 	.string "bestimmt vor dir da!$"
 
@@ -7966,9 +8092,11 @@ CoraliaIsle_Home_Room_Text_Lamp_DE:
 CoraliaIsle_Home_Room_Text_MailFromProf_DE:
 	.string "{PLAYER} schaltet den Computer ein.\p"
 	.string "Eine Mail von PROF. ZEDER!\p"
-	.string "“Hallo, {PLAYER}! Ich freue mich schon\n"
-	.string "auf dich in WURZELHEIM.\p"
-	.string "“Der Matrose am Steg kennt den Weg!”$"
+	.string "“Hallo, {PLAYER}! Heute Nacht komme ich\n"
+	.string "auf eure Insel und eröffne mein neues\l"
+	.string "LABOR im Dorf.\p"
+	.string "“Bis morgen! Ich bringe jemanden für\n"
+	.string "dich mit.”$"
 
 CoraliaIsle_Home_Room_Text_OnlyADream_DE:
 	.string "…!\p"
@@ -8062,6 +8190,209 @@ CoraliaIsle_House3_Text_Other_DE:
 	.string "beigebracht! Ich treffe immer die\l"
 	.string "Lampe.$"
 
+CoraliaIsle_Lab_Text_AboutYou_DE:
+	.string "Ihr drei seid auf dieser Insel groß\n"
+	.string "geworden. LINNEA kennt hier jede Blume\l"
+	.string "und CORVIN jede Typentabelle\l"
+	.string "auswendig.\p"
+	.string "Und du, {PLAYER}… Dein PAPA hat mir von\n"
+	.string "deinem Traum erzählt. Ein Licht, das die\l"
+	.string "Dunkelheit vertreibt! Das ist ein gutes\l"
+	.string "Zeichen.$"
+
+CoraliaIsle_Lab_Text_Aide_DE:
+	.string "Der PROFESSOR hat die ganze Nacht\n"
+	.string "nicht geschlafen. Und warum? Vor lauter\l"
+	.string "Vorfreude!$"
+
+CoraliaIsle_Lab_Text_AideAlone_DE:
+	.string "PROF. ZEDER ist wieder in WURZELHEIM.\p"
+	.string "Ich passe hier auf das LABOR auf. Und\n"
+	.string "auf die Kekse.$"
+
+CoraliaIsle_Lab_Text_Books_DE:
+	.string "“Die Legende vom Turmalin”, “Licht und\n"
+	.string "Schatten”, “1000 Arten von Moos”…\p"
+	.string "Zwischen den Seiten steckt ein\n"
+	.string "Zedernzweig.$"
+
+CoraliaIsle_Lab_Text_ChooseFire_DE:
+	.string "Das ist {STR_VAR_1}, das FEUER-POKéMON.\n"
+	.string "Es ist mutig und hat ein warmes Herz.\p"
+	.string "Soll es dein Partner werden?$"
+
+CoraliaIsle_Lab_Text_ChooseGrass_DE:
+	.string "Das ist {STR_VAR_1}, das\n"
+	.string "PFLANZEN-POKéMON. Es ist sanft und\l"
+	.string "gibt niemals auf.\p"
+	.string "Soll es dein Partner werden?$"
+
+CoraliaIsle_Lab_Text_ChooseWater_DE:
+	.string "Das ist {STR_VAR_1}, das\n"
+	.string "WASSER-POKéMON. Es ist fröhlich und\l"
+	.string "immer neugierig.\p"
+	.string "Soll es dein Partner werden?$"
+
+CoraliaIsle_Lab_Text_Computer_DE:
+	.string "“Werter Kollege, der Schatten wurde\n"
+	.string "wieder gesehen…”\p"
+	.string "Man sollte lieber nicht weiterlesen.$"
+
+CoraliaIsle_Lab_Text_CorvinChallenge_DE:
+	.string "Wachsen ist etwas für Blumen. Ich will\n"
+	.string "gewinnen.\p"
+	.string "{PLAYER}! Wir finden jetzt gleich\n"
+	.string "heraus, wer besser gewählt hat!$"
+
+CoraliaIsle_Lab_Text_CorvinChoose_DE:
+	.string "Pflanze schlägt Wasser, Wasser schlägt\n"
+	.string "Feuer, Feuer schlägt Pflanze. Also\l"
+	.string "überleg gut.$"
+
+CoraliaIsle_Lab_Text_CorvinDefeat_DE:
+	.string "Was? Aber ich hatte doch den besseren\n"
+	.string "Typ!$"
+
+CoraliaIsle_Lab_Text_CorvinFine_DE:
+	.string "Hmpf. Von mir aus. Dann nehme ich eben\n"
+	.string "das, das deins besiegt.$"
+
+CoraliaIsle_Lab_Text_CorvinHurry_DE:
+	.string "Ja, ja, ein Traum. Können wir jetzt\n"
+	.string "endlich zu den POKéMON kommen, PROF?$"
+
+CoraliaIsle_Lab_Text_CorvinLeaves_DE:
+	.string "Ich gehe nach MOOSHAIN. Dort gibt es\n"
+	.string "eine ARENA.\p"
+	.string "Versuch mitzuhalten, {PLAYER}.$"
+
+CoraliaIsle_Lab_Text_CorvinLost_DE:
+	.string "Es zählt also mehr als die\n"
+	.string "Typentabelle…\p"
+	.string "Genieß es. Ein zweites Mal passiert mir\n"
+	.string "das nicht.$"
+
+CoraliaIsle_Lab_Text_CorvinTook_DE:
+	.string "{STR_VAR_1}. Genau wie geplant.\p"
+	.string "Du hättest die Typentabelle lernen\n"
+	.string "sollen, {PLAYER}.$"
+
+CoraliaIsle_Lab_Text_CorvinVictory_DE:
+	.string "Genau wie berechnet.$"
+
+CoraliaIsle_Lab_Text_CorvinWon_DE:
+	.string "Siehst du? Vorbereitung ist alles.\p"
+	.string "Aber… du hast nicht aufgegeben. Nicht\n"
+	.string "übel.$"
+
+CoraliaIsle_Lab_Text_DontLeave_DE:
+	.string "Nicht so schnell, {PLAYER}! Auf dem\n"
+	.string "Tisch wartet noch dein Partner.$"
+
+CoraliaIsle_Lab_Text_ExplainPokedex_DE:
+	.string "Er zeichnet jedes POKéMON auf, dem ihr\n"
+	.string "begegnet. Fangt ihr eins, erfährt er\l"
+	.string "noch viel mehr.\p"
+	.string "Und dafür braucht ihr die hier!$"
+
+CoraliaIsle_Lab_Text_FromTheFront_DE:
+	.string "Komm doch bitte nach vorn an den Tisch.$"
+
+CoraliaIsle_Lab_Text_Glass_DE:
+	.string "Ein kleiner Wald hinter Glas. Unter den\n"
+	.string "Blättern schläft etwas.$"
+
+CoraliaIsle_Lab_Text_GoAndExplore_DE:
+	.string "Die Wege zum Leuchtturm und nach\n"
+	.string "MOOSHAIN stehen euch jetzt offen.\p"
+	.string "Wenn ihr genug gesehen habt, nehmt das\n"
+	.string "Boot nach WURZELHEIM. Dort ist mein\l"
+	.string "großes LABOR.$"
+
+CoraliaIsle_Lab_Text_LinneaChoose_DE:
+	.string "Ich mag sie alle drei! Wie soll man sich\n"
+	.string "da entscheiden?$"
+
+CoraliaIsle_Lab_Text_LinneaLeaves_DE:
+	.string "Er meint es nett. Glaube ich.\p"
+	.string "Ich gehe zum Leuchtturm, von da sieht\n"
+	.string "man die ganze Küste. Komm vorbei!\p"
+	.string "Ach, und nimm die hier mit!$"
+
+CoraliaIsle_Lab_Text_LinneaPatience_DE:
+	.string "CORVIN! Sei doch nicht so ungeduldig!$"
+
+CoraliaIsle_Lab_Text_LinneaThere_DE:
+	.string "Da bist du ja! Wir haben schon auf dich\n"
+	.string "gewartet!$"
+
+CoraliaIsle_Lab_Text_LinneaTook_DE:
+	.string "Dann gehörst du zu mir! Hallo,\n"
+	.string "{STR_VAR_1}!\p"
+	.string "Oh, schaut mal! Es hat mir zugezwinkert!$"
+
+CoraliaIsle_Lab_Text_LinneaWow_DE:
+	.string "Wahnsinn! War das spannend! Ich habe\n"
+	.string "das Atmen vergessen!$"
+
+CoraliaIsle_Lab_Text_Machine_DE:
+	.string "Eine Maschine mit vielen kleinen Lampen.\n"
+	.string "Sie summt leise vor sich hin.$"
+
+CoraliaIsle_Lab_Text_Map_DE:
+	.string "Eine Karte der INSEL CORALIA. Jemand\n"
+	.string "hat den Leuchtturm rot angekreuzt.\p"
+	.string "“Nachts seltsames Licht gemessen!”$"
+
+CoraliaIsle_Lab_Text_Partners_DE:
+	.string "Prächtig! Drei TRAINER, drei Partner.\n"
+	.string "Von heute an wachst ihr zusammen.$"
+
+CoraliaIsle_Lab_Text_Pokedex_DE:
+	.string "Nun zu meiner Bitte. ETERNIA ist voller\n"
+	.string "POKéMON, die noch niemand beschrieben\l"
+	.string "hat.\p"
+	.string "Nehmt diesen POKéDEX mit, alle drei!$"
+
+CoraliaIsle_Lab_Text_Received_DE:
+	.string "{PLAYER} erhält {STR_VAR_1} von PROF.\n"
+	.string "ZEDER!$"
+
+CoraliaIsle_Lab_Text_ReceivedPokedex_DE:
+	.string "{PLAYER} erhält den POKéDEX!$"
+
+CoraliaIsle_Lab_Text_TakeYourTime_DE:
+	.string "Lass dir Zeit. So eine Wahl trifft man\n"
+	.string "nur einmal.$"
+
+CoraliaIsle_Lab_Text_ThreePokemon_DE:
+	.string "Ho, ho! So war ich in eurem Alter auch.\p"
+	.string "Auf dem Tisch warten drei POKéMON. Sie\n"
+	.string "stammen alle aus ETERNIA und freuen\l"
+	.string "sich schon auf euch.\p"
+	.string "{PLAYER}, du fängst an. Tritt an den\n"
+	.string "Tisch und lass dir Zeit!$"
+
+CoraliaIsle_Lab_Text_Welcome_DE:
+	.string "Ah, {PLAYER}! Jetzt sind wir vollzählig.\n"
+	.string "Willkommen in meinem LABOR!\p"
+	.string "Ich heiße ZEDER. In ganz ETERNIA nennt\n"
+	.string "man mich den POKéMON-PROFESSOR.$"
+
+CoraliaIsle_Lab_Text_WhatABattle_DE:
+	.string "Was für ein erster Kampf! Keine Sorge,\n"
+	.string "eure POKéMON sind schon wieder fit.$"
+
+CoraliaIsle_Lab_Text_ZederRest_DE:
+	.string "Schon zurück, {PLAYER}? Gönn deinen\n"
+	.string "POKéMON eine kleine Pause.$"
+
+CoraliaIsle_Lab_Text_ZederSeeYou_DE:
+	.string "Alle fit! Sobald du in See stichst, fahre\n"
+	.string "ich auch nach WURZELHEIM.\p"
+	.string "Dort sehen wir uns in meinem großen\n"
+	.string "LABOR!$"
+
 CoraliaIsle_SouthBeach_Text_AllAboard_DE:
 	.string "Alle Mann an Bord! Leinen los!$"
 
@@ -8121,6 +8452,13 @@ CoraliaIsle_SouthBeach_Text_Krabby3_DE:
 	.string "KRABBY schleppt eine Muschel. Es sieht\n"
 	.string "sehr beschäftigt aus. Besser nicht\l"
 	.string "stören!$"
+
+CoraliaIsle_SouthBeach_Text_LabFirst_DE:
+	.string "Ahoi, {PLAYER}! PROF. ZEDER ist heute\n"
+	.string "Nacht mit mir herübergefahren, mit drei\l"
+	.string "POKéBÄLLEN im Gepäck.\p"
+	.string "Schau erst im LABOR im Dorf vorbei! Wir\n"
+	.string "legen ab, sobald du einen Partner hast.$"
 
 CoraliaIsle_SouthBeach_Text_LieDown_DE:
 	.string "Eine Sonnenliege mit einem weichen\n"
@@ -8222,6 +8560,25 @@ CoraliaIsle_Text_Girl_DE:
 	.string "Schwanz! Erwischt hat es ihn aber noch\l"
 	.string "nie.$"
 
+CoraliaIsle_Text_LinneaCorvin_DE:
+	.string "Für jeden von uns ist ein POKéMON dabei:\n"
+	.string "eins für dich, eins für mich… und eins\l"
+	.string "für CORVIN.\p"
+	.string "Der steht bestimmt schon seit\n"
+	.string "Sonnenaufgang vor der Tür!$"
+
+CoraliaIsle_Text_LinneaGreets_DE:
+	.string "{PLAYER}! Da bist du ja! Hast du wieder\n"
+	.string "verschlafen?\p"
+	.string "Heute ist der große Tag! PROF. ZEDER ist\n"
+	.string "mit dem Nachtboot gekommen und hat das\l"
+	.string "LABOR geöffnet!$"
+
+CoraliaIsle_Text_LinneaWay_DE:
+	.string "Das LABOR ist das weiße Haus mit der\n"
+	.string "Kuppel, südlich vom Brunnen.\p"
+	.string "Komm, der Letzte ist ein FLEGMON!$"
+
 CoraliaIsle_Text_Mailbox_DE:
 	.string "Hier wohnt Familie {PLAYER}.$"
 
@@ -8229,14 +8586,19 @@ CoraliaIsle_Text_NoPokemonYet_DE:
 	.string "Da vorn hat es im hohen Gras\n"
 	.string "geraschelt…\p"
 	.string "Ohne eigenes POKéMON ist das zu\n"
-	.string "gefährlich! PROF. ZEDER in WURZELHEIM\l"
-	.string "hat eins für dich.\p"
-	.string "Der Matrose wartet am Steg im Süden.$"
+	.string "gefährlich! PROF. ZEDER hat eins für\l"
+	.string "dich.\p"
+	.string "Das LABOR ist das weiße Haus mit der\n"
+	.string "Kuppel, südlich vom Brunnen.$"
 
 CoraliaIsle_Text_SignCoast_DE:
 	.string "OSTEN: LEUCHTTURMWEG\p"
 	.string "Wilde POKéMON! Bitte nimm ein eigenes\n"
 	.string "mit.$"
+
+CoraliaIsle_Text_SignLab_DE:
+	.string "LABOR VON PROF. ZEDER\p"
+	.string "“Neugierig? Dann herein!”$"
 
 CoraliaIsle_Text_SignTrail_DE:
 	.string "NORDEN: INSELPFAD nach MOOSHAIN\p"
@@ -19144,6 +19506,30 @@ Mossgrove_Text_Boy_DE:
 	.string "jemand!\p"
 	.string "…Er sagt aber immer dasselbe wie ich.$"
 
+Mossgrove_Text_CorvinAfter_DE:
+	.string "Hmpf. Du wirst besser. Das ärgert mich.\p"
+	.string "Mein Großvater hat früher die ARENA\n"
+	.string "hier geleitet. Eines Tages steht mein\l"
+	.string "Name auf dem Schild.\p"
+	.string "Ich gehe sie mir jetzt ansehen.$"
+
+Mossgrove_Text_CorvinArena_DE:
+	.string "Geschlossen. Ausgerechnet heute.\p"
+	.string "Dann trainiere ich eben im Wald, bis sie\n"
+	.string "öffnet. Und du bleibst trotzdem mein\l"
+	.string "erster Gegner!$"
+
+Mossgrove_Text_CorvinDefeat_DE:
+	.string "Das… war in meinem Plan nicht\n"
+	.string "vorgesehen.$"
+
+Mossgrove_Text_CorvinIntro_DE:
+	.string "Da bist du ja, {PLAYER}. Ich habe\n"
+	.string "gewartet.\p"
+	.string "Seit dem LABOR bin ich jeden einzelnen\n"
+	.string "Zug durchgegangen. Diesmal bin ich\l"
+	.string "vorbereitet!$"
+
 Mossgrove_Text_Hoothoot_DE:
 	.string "HOOTHOOT: Huuu-hu.\p"
 	.string "Es steht auf einem Bein. Ob es schläft?$"
@@ -22140,6 +22526,14 @@ Route103_Text_BrendanRoute103Pokemon_DE:
 	.string "BRIX: Okay, also auf ROUTE 103 leben\n"
 	.string "dieses und jenes…$"
 
+Route103_Text_BrendanSeeYou_DE:
+	.string "BRIX: Ich glaube, jetzt verstehe ich,\n"
+	.string "warum mein Vater dich im Auge hat.\p"
+	.string "Du hast dein POKéMON gerade erst\n"
+	.string "bekommen, und es mag dich schon!\p"
+	.string "Ich schaue mal bei PAPA im LABOR vorbei.\n"
+	.string "Bis bald!$"
+
 Route103_Text_BrendanTimeToHeadBack_DE:
 	.string "BRIX: Ich glaube, jetzt verstehe ich,\n"
 	.string "warum mein Vater dich im Auge hat.\p"
@@ -22236,6 +22630,14 @@ Route103_Text_MayLetsBattle_DE:
 Route103_Text_MayRoute103Pokemon_DE:
 	.string "MAIKE: Mal sehen… Auf ROUTE 103 findet\n"
 	.string "man diese POKéMON…$"
+
+Route103_Text_MaySeeYou_DE:
+	.string "MAIKE: Jetzt weiß ich, warum mein Vater\n"
+	.string "dich im Auge hat.\p"
+	.string "Du hast dein POKéMON gerade erst\n"
+	.string "bekommen, und es mag dich schon!\p"
+	.string "Ich schaue mal bei PAPA im LABOR vorbei.\n"
+	.string "Bis bald!$"
 
 Route103_Text_MayTimeToHeadBack_DE:
 	.string "MAIKE: Jetzt weiß ich, warum mein Vater\n"
@@ -35473,6 +35875,9 @@ Text_LinkErrorPleaseReset_DE:
 	.string "Bitte starte neu und versuch es noch\l"
 	.string "einmal.$"
 
+Text_MonFlewAway_DE:
+	.string "{STR_VAR_1} ist weggeflogen!$"
+
 Text_MonUsedDive_DE:
 	.string "{STR_VAR_1} setzt TAUCHER ein.$"
 
@@ -38384,8 +38789,19 @@ gText_AwaitingLinkup_DE:
 	.string "Warte auf Verbindung… … … B-Knopf:\n"
 	.string "Abbrechen$"
 
+gText_BigHoleInTheWall_DE:
+	.string "In der Wand ist ein großes Loch.$"
+
 gText_CoinCaseIsFull_DE:
 	.string "Schade! Der MÜNZKORB ist voll…$"
+
+gText_ComeBackWithSecretPower_DE:
+	.string "Kennst du die TM GEHEIMPOWER?\p"
+	.string "Unsere Gruppe liebt die TM GEHEIMPOWER.\p"
+	.string "Einer von uns gibt sie dir. Komm wieder\n"
+	.string "und zeig sie mir, wenn du sie hast.\p"
+	.string "Dann nehmen wir dich auf und verkaufen\n"
+	.string "dir heimlich tolle Sachen.$"
 
 gText_ConfirmLinkWhenPlayersReady_DE:
 	.string "Wenn alle Spieler bereit sind… A-Knopf:\n"
@@ -38411,6 +38827,14 @@ gText_DifferentSaveFile_DE:
 	.string "und den anderen Spielstand\l"
 	.string "überschreiben?$"
 
+gText_DoorOpenedFarAway_DE:
+	.string "Es klang, als hätte sich weit weg eine\n"
+	.string "Tür geöffnet.$"
+
+gText_FirstShouldRestoreMonsHealth_DE:
+	.string "Zuerst sollten sich deine POKéMON\n"
+	.string "vollständig erholen.$"
+
 gText_FollowerLostInThought_DE:
 	.string "{STR_VAR_1} scheint in Gedanken\n"
 	.string "versunken.$"
@@ -38427,6 +38851,11 @@ gText_FoundXItems_DE:
 	.string "{PLAYER} findet {STR_VAR_1}x\n"
 	.string "{STR_VAR_2}!$"
 
+gText_HadQuiteAnExperienceTakeRest_DE:
+	.string "MAMA: {PLAYER}! Willkommen zu Hause.\p"
+	.string "Du hast ja einiges erlebt.\p"
+	.string "Ruh dich doch ein bisschen aus.$"
+
 gText_HowMayIServeYou_DE:
 	.string "Willkommen!\p"
 	.string "Was darf es sein?$"
@@ -38438,6 +38867,43 @@ gText_IllTakeYourPkmn_DE:
 gText_IllTakeYourPkmn2_DE:
 	.string "Okay, ich nehme deine POKéMON für ein\n"
 	.string "paar Sekunden.$"
+
+gText_LegendaryFlewAway_DE:
+	.string "{STR_VAR_1} ist weggeflogen!$"
+
+gText_MomExplainHPGetPotions_DE:
+	.string "MAMA: Sehr schön! Du und deine POKéMON\n"
+	.string "seht wieder gut aus.\p"
+	.string "Ich habe gerade mit {STR_VAR_1}\n"
+	.string "gesprochen.\p"
+	.string "Die Energie der POKéMON wird in KP\n"
+	.string "gemessen.\p"
+	.string "Verlieren deine POKéMON KP, kannst du\n"
+	.string "sie in jedem POKéMON-CENTER heilen\l"
+	.string "lassen.\p"
+	.string "Für weite Reisen decken sich kluge\n"
+	.string "TRAINER im POKéMON-SUPERMARKT mit\l"
+	.string "TRÄNKEN ein.\p"
+	.string "Mach mich stolz, Schatz!\p"
+	.string "Pass auf dich auf!$"
+
+gText_MomOrDadMightLikeThisProgram_DE:
+	.string "{STR_VAR_1} könnte diese Sendung\n"
+	.string "gefallen. … … … … … … … …\p"
+	.string "Zeit zu gehen!$"
+
+gText_MonsHealed_DE:
+	.string "Deine POKéMON sind wieder topfit.\p"
+	.string "Wir wünschen dir viel Erfolg!$"
+
+gText_MonsHealedShouldBuyPotions_DE:
+	.string "Deine POKéMON sind wieder topfit.\p"
+	.string "Wenn die Energie deiner POKéMON, die KP,\n"
+	.string "niedrig ist, besuche uns bitte.\p"
+	.string "Für weite Reisen solltest du im\n"
+	.string "POKéMON-SUPERMARKT ein paar TRÄNKE\l"
+	.string "kaufen.\p"
+	.string "Wir wünschen dir viel Erfolg!$"
 
 gText_NicknameThisPokemon_DE:
 	.string "Möchtest du {STR_VAR_1} einen\n"
@@ -38498,6 +38964,20 @@ gText_PlayerFoundItems_DE:
 gText_PlayerFoundOneItem_DE:
 	.string "{PLAYER} findet {STR_VAR_2}!$"
 
+gText_PlayerFoundOneTMHM_DE:
+	.string "{PLAYER} findet {STR_VAR_1}\n"
+	.string "{STR_VAR_2}!$"
+
+gText_PlayerFoundTMHMs_DE:
+	.string "{PLAYER} findet {STR_VAR_3} {STR_VAR_1}\n"
+	.string "{STR_VAR_2}!$"
+
+gText_PlayerHandedOverTheItem_DE:
+	.string "{PLAYER} übergibt {STR_VAR_1}.$"
+
+gText_PlayerHouseBootPC_DE:
+	.string "{PLAYER} schaltet den PC ein.$"
+
 gText_PlayerObtainedTheMon_DE:
 	.string "{PLAYER} erhält {STR_VAR_1}!$"
 
@@ -38515,8 +38995,43 @@ gText_PlayerWhatCanIDoForYou_DE:
 	.string "{PLAYER}, willkommen!\p"
 	.string "Was kann ich für dich tun?$"
 
+gText_PlayerWhitedOut_DE:
+	.string "{PLAYER} hat keine kampffähigen\n"
+	.string "POKéMON mehr!\p"
+	.string "{PLAYER} wird schwarz vor Augen!$"
+
 gText_PleaseComeAgain_DE:
 	.string "Beehre uns bald wieder!$"
+
+gText_PokeblockLinkCanceled_DE:
+	.string "Die Verbindung wurde abgebrochen.$"
+
+gText_PokemartSign_DE:
+	.string "“Ausgewählte Artikel für deinen\n"
+	.string "Bedarf!” POKéMON-SUPERMARKT$"
+
+gText_PokemonCenterSign_DE:
+	.string "“Neue Kraft für müde Partner!”\n"
+	.string "POKéMON-CENTER$"
+
+gText_PokemonTrainerSchoolEmail_DE:
+	.string "Eine E-Mail von der\n"
+	.string "POKéMON-TRAINERSCHULE.\p"
+	.string "… … … … … …\p"
+	.string "Ein POKéMON kann bis zu vier Attacken\n"
+	.string "erlernen.\p"
+	.string "An der Auswahl der Attacken erkennt\n"
+	.string "man das Können eines TRAINERS.\p"
+	.string "… … … … … …$"
+
+gText_PokerusExplanation_DE:
+	.string "Deine POKéMON sind vielleicht mit dem\n"
+	.string "POKéRUS infiziert.\p"
+	.string "Man weiß nur wenig über ihn: Es sind\n"
+	.string "winzige Lebensformen, die sich an\l"
+	.string "POKéMON heften.\p"
+	.string "Während der Infektion sollen POKéMON\n"
+	.string "besonders gut wachsen.$"
 
 gText_PutCoinsAwayInCoinCase_DE:
 	.string "{PLAYER} steckt die JETONS in den\n"
@@ -38526,9 +39041,17 @@ gText_PutItemInPocket_DE:
 	.string "{PLAYER} steckt {STR_VAR_2} in die\n"
 	.string "TASCHE {STR_VAR_3}.$"
 
+gText_RegisteredTrainerinPokeNav_DE:
+	.string "{STR_VAR_1} {STR_VAR_2} wurde im\n"
+	.string "POKéNAV registriert.$"
+
 gText_RestoredPkmnToFullHealth_DE:
 	.string "Danke fürs Warten.\p"
 	.string "Deine POKéMON sind wieder topfit.$"
+
+gText_SandstormIsVicious_DE:
+	.string "Der Sandsturm wütet. So geht es nicht\n"
+	.string "weiter.$"
 
 gText_SaveError_DE:
 	.string "Speicherfehler.\p"
@@ -38543,8 +39066,33 @@ gText_SavingDontTurnOffPower_DE:
 	.string "SPEICHERN…\n"
 	.string "NICHT AUSSCHALTEN!$"
 
+gText_SelectWithoutRegisteredItem_DE:
+	.string "Ein Item aus dem BEUTEL kann auf\n"
+	.string "SELECT gelegt werden.$"
+
+gText_SorryRecordCornerPreparation_DE:
+	.string "Es tut mir sehr leid. Die\n"
+	.string "STATISTIK-ECKE wird noch vorbereitet.$"
+
+gText_SorryTradeCenterInspections_DE:
+	.string "Es tut mir sehr leid. Das TAUSCHCENTER\n"
+	.string "wird gerade überprüft.$"
+
+gText_SorryWirelessClubAdjustments_DE:
+	.string "Es tut mir sehr leid. Der KABELLOSE\n"
+	.string "POKéMON-CLUB wird gerade eingestellt.$"
+
 gText_StorageSystemOpened_DE:
 	.string "POKéMON-Lagerungssystem geöffnet.$"
+
+gText_Sudowoodo_Attacked_DE:
+	.string "Der seltsame Baum mag die WAILMERKANNE\n"
+	.string "nicht!\p"
+	.string "Der seltsame Baum greift an!$"
+
+gText_ThankYouForAccessingMysteryGift_DE:
+	.string "Danke, dass du das GEHEIMGESCHEHEN\n"
+	.string "nutzt.$"
 
 gText_ThankYouForWaiting_DE:
 	.string "Danke fürs Warten.$"
@@ -38559,9 +39107,20 @@ gText_TheDecorWasTransferredToThePC_DE:
 gText_TooBadBagIsFull_DE:
 	.string "Schade! Der BEUTEL ist voll…$"
 
+gText_UndergoingAdjustments_DE:
+	.string "Hier wird wohl gerade etwas\n"
+	.string "eingestellt…$"
+
+gText_UnusedNicknameReceivedPokemon_DE:
+	.string "Möchtest du {STR_VAR_2} einen\n"
+	.string "Spitznamen geben?$"
+
 gText_WantToUseSurf_DE:
 	.string "Das Wasser ist tiefblau… Möchtest du\n"
 	.string "SURFER einsetzen?$"
+
+gText_WantWhichFloor_DE:
+	.string "In welches Stockwerk?$"
 
 gText_WantsToFly_DE:
 	.string "{STR_VAR_1} blickt unruhig zum Himmel.\p"
@@ -38578,6 +39137,11 @@ gText_WelcomeCutShort_DE:
 	.string "Wir bringen deine erschöpften POKéMON\n"
 	.string "wieder ganz zu Kräften.\p"
 	.string "Möchtest du…$"
+
+gText_WhichFloorWouldYouLike_DE:
+	.string "Willkommen im KAUFHAUS SEEGRASULB\n"
+	.string "CITY.\p"
+	.string "In welches Stockwerk möchtest du?$"
 
 gText_WhichPCShouldBeAccessed_DE:
 	.string "Auf welchen PC möchtest du zugreifen?$"

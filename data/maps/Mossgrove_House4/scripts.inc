@@ -10,7 +10,7 @@ Mossgrove_House4_EventScript_Father::
 	end
 
 Mossgrove_House4_Text_Sister:
-	tm_de 2204
+	tm_de 2256
 	.string "The GYM LEADER lives next door to\n"
 	.string "the forest. In the forest, that is!\p"
 	.string "Before the journey, the LEADER\n"
@@ -18,7 +18,7 @@ Mossgrove_House4_Text_Sister:
 	.string "in the rain.$"
 
 Mossgrove_House4_Text_Father:
-	tm_de 2203
+	tm_de 2255
 	.string "I look after the GYM's garden until\n"
 	.string "it opens again. The plants are\l"
 	.string "getting a bit… lively.$"

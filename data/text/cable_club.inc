@@ -50,19 +50,19 @@ gText_PleaseWaitForLink::
 	.string "… … B Button: Cancel$"
 
 gText_ConfirmLinkWhenPlayersReady::
-	tm_de 5821
+	tm_de 5882
 	.string "When all players are ready…\n"
 	.string "A Button: Confirm\l"
 	.string "B Button: Cancel$"
 
 gText_ConfirmStartLinkWithXPlayers::
-	tm_de 5823
+	tm_de 5884
 	.string "Start link with {STR_VAR_1} players.\n"
 	.string "A Button: Confirm\l"
 	.string "B Button: Cancel$"
 
 gText_AwaitingLinkup::
-	tm_de 5819
+	tm_de 5878
 	.string "Awaiting linkup…\n"
 	.string "… … B Button: Cancel$"
 
@@ -81,18 +81,18 @@ CableClub_Text_DirectYouToYourRoom:
 	.string "I'll direct you to your room now.$"
 
 Text_SomeoneIsNotReadyToLink:
-	tm_de 5381
+	tm_de 5440
 	.string "Someone is not ready to link.\p"
 	.string "Please come back after everyone\n"
 	.string "has made preparations.$"
 
 Text_LinkErrorPleaseReset:
-	tm_de 5361
+	tm_de 5419
 	.string "Sorry, we have a link error…\n"
 	.string "Please reset and try again.$"
 
 Text_PlayersMadeDifferentSelections:
-	tm_de 5371
+	tm_de 5430
 	.string "The link partners appear to have\n"
 	.string "made different selections.$"
 
@@ -126,12 +126,12 @@ CableClub_Text_PleaseConfirmNumberAndRestart:
 	.string "players and start again.$"
 
 Text_TerminateLinkConfirmation:
-	tm_de 5391
+	tm_de 5450
 	.string "The link will be terminated if you\n"
 	.string "leave the room. Is that okay?$"
 
 Text_TerminateLinkPleaseWait:
-	tm_de 5392
+	tm_de 5451
 	.string "Terminating link…\n"
 	.string "You will be escorted out of\l"
 	.string "the room. Please wait.$"
@@ -158,12 +158,12 @@ BattleColosseum_2P_Text_TakePlaceStartBattle:
 	.string "your battle.$"
 
 TradeCenter_Text_TakeSeatStartTrade:
-	tm_de 5408
+	tm_de 5467
 	.string "Please take your seat and start\n"
 	.string "your trade.$"
 
 RecordCorner_Text_ThanksForComing:
-	tm_de 2680
+	tm_de 2736
 	.string "Thanks for coming.$"
 
 CableClub_Text_TrainerCardDataOverwritten:
@@ -192,11 +192,11 @@ CableClub_Text_YouHaveAMonThatCantBeTaken:
 	.string "that can't be taken.$"
 
 RecordCorner_Text_TakeSeatAndWait:
-	tm_de 2679
+	tm_de 2735
 	.string "Please take your seat and wait.$"
 
 RecordCorner_Text_PlayerSentOverOneX:
-	tm_de 2678
+	tm_de 2734
 	.string "{STR_VAR_1} sent over one\n"
 	.string "{STR_VAR_2}.$"
 
@@ -305,13 +305,13 @@ CableClub_Text_PlayerIsWaiting:
 	.string "Go for it!$"
 
 MossdeepCity_GameCorner_1F_Text_DescribeWhichGame:
-	tm_de 2020
+	tm_de 2072
 	.string "I can explain game rules to you,\n"
 	.string "if you'd like.\p"
 	.string "Which game should I describe?$"
 
 MossdeepCity_GameCorner_1F_Text_PokemonJumpInfo:
-	tm_de 2027
+	tm_de 2079
 	.string "“POKéMON JUMP”\p"
 	.string "Make your POKéMON skip the VINE WHIP\n"
 	.string "rope with the A Button.\p"
@@ -325,7 +325,7 @@ MossdeepCity_GameCorner_1F_Text_PokemonJumpInfo:
 	.string "jumps in time.$"
 
 MossdeepCity_GameCorner_1F_Text_DodrioBerryPickingInfo:
-	tm_de 2021
+	tm_de 2073
 	.string "“DODRIO BERRY-PICKING”\p"
 	.string "Command DODRIO's three heads to\n"
 	.string "catch falling BERRIES.\p"
@@ -335,56 +335,56 @@ MossdeepCity_GameCorner_1F_Text_DodrioBerryPickingInfo:
 	.string "a DODRIO.$"
 
 MossdeepCity_GameCorner_1F_Text_TalkToOldManToPlay:
-	tm_de 2030
+	tm_de 2082
 	.string "If you want to play a game,\n"
 	.string "please tell the old man beside me.$"
 
 MossdeepCity_GameCorner_1F_Text_WelcomeCanYouWait:
-	tm_de 2031
+	tm_de 2083
 	.string "Hi, welcome!\n"
 	.string "Are you here to play games using\l"
 	.string "Wireless Communication?\p"
 	.string "Can you wait just a little bit?$"
 
 MossdeepCity_GameCorner_1F_Text_ComeAgain:
-	tm_de 2019
+	tm_de 2071
 	.string "All right, come again!$"
 
 MossdeepCity_GameCorner_1F_Text_AdapterNotConnected:
-	tm_de 2017
+	tm_de 2069
 	.string "The Wireless Adapter isn't connected.\n"
 	.string "Come back when it's hooked up!$"
 
 MossdeepCity_GameCorner_1F_Text_PlayWhichGame:
-	tm_de 2026
+	tm_de 2078
 	.string "All right, which game did you want\n"
 	.string "to play?$"
 
 MossdeepCity_GameCorner_1F_Text_EnterWhichPokemon:
-	tm_de 2022
+	tm_de 2074
 	.string "Which POKéMON would you like to\n"
 	.string "enter?$"
 
 MossdeepCity_GameCorner_1F_Text_AllGoodToGo:
-	tm_de 2018
+	tm_de 2070
 	.string "Okay, you're all good to go.\n"
 	.string "Don't let the others beat you!$"
 
 @ Unused
 MossdeepCity_GameCorner_1F_Text_LeavingDoComeAgain:
-	tm_de 2024
+	tm_de 2076
 	.string "Are you leaving now?\n"
 	.string "Do come again!$"
 
 MossdeepCity_GameCorner_1F_Text_ExplainRequiredMon:
-	tm_de 2023
+	tm_de 2075
 	.string "It doesn't look like you have any\n"
 	.string "POKéMON that you can enter…\p"
 	.string "Would you like me to explain what\n"
 	.string "kinds of POKéMON can enter?$"
 
 MossdeepCity_GameCorner_1F_Text_ShortJumpingPokemonAllowed:
-	tm_de 2029
+	tm_de 2081
 	.string "“POKéMON JUMP” is open to POKéMON\n"
 	.string "around 28 inches or less.\p"
 	.string "What you can't enter are those\n"
@@ -394,13 +394,13 @@ MossdeepCity_GameCorner_1F_Text_ShortJumpingPokemonAllowed:
 	.string "That's all you need to know.$"
 
 MossdeepCity_GameCorner_1F_Text_OnlyDodrioAllowed:
-	tm_de 2025
+	tm_de 2077
 	.string "DODRIO BERRY-PICKING is a game that \n"
 	.string "only DODRIO may enter.$"
 
 @ Unused
 MossdeepCity_GameCorner_1F_Text_RetryPlease:
-	tm_de 2028
+	tm_de 2080
 	.string "Could you retry this from the start\n"
 	.string "again, please?$"
 

@@ -164,6 +164,7 @@ def main():
     build_room('kids', 'TmHomeKids', 'tm_home_kids', 'LAYOUT_TM_HOME_KIDS')
     build_room('hall', 'TmHomeHall', 'tm_home_hall', 'LAYOUT_TM_HOME_HALL')
     build_room('living', 'TmHomeLiving', 'tm_home_living', 'LAYOUT_TM_HOME_LIVING')
+    build_room('lab', 'TmIslandLab', 'tm_island_lab', 'LAYOUT_TM_ISLAND_LAB')
     build_room('parents', 'TmHomeParents', 'tm_home_parents', 'LAYOUT_TM_HOME_PARENTS')
 
 

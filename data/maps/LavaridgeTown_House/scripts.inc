@@ -16,13 +16,13 @@ LavaridgeTown_House_EventScript_Zigzagoon::
 	end
 
 LavaridgeTown_House_Text_WifeWarmingEggInHotSprings:
-	tm_de 861
+	tm_de 913
 	.string "My wife's warming an EGG in the hot\n"
 	.string "springs. This is what she told me.\p"
 	.string "She left two POKéMON with the DAY CARE.\n"
 	.string "And they discovered that EGG!$"
 
 LavaridgeTown_House_Text_Zigzagoon:
-	tm_de 862
+	tm_de 914
 	.string "ZIGZAGOON: Pshoo!$"
 

@@ -92,19 +92,19 @@ ProfileMan_EventScript_Ret::
 	return
 
 ProfileMan_Text_CollectTrainerProfiles:
-	tm_de 2650
+	tm_de 2706
 	.string "Hello there, TRAINER!\n"
 	.string "You've got a wonderful smile, there.\p"
 	.string "I have a hobby--collecting the profiles\n"
 	.string "of POKéMON TRAINERS.$"
 
 ProfileMan_Text_MayISeeYourProfile:
-	tm_de 2658
+	tm_de 2714
 	.string "So, how about it?\n"
 	.string "May I see your profile?$"
 
 ProfileMan_Text_EasyChatExplanation:
-	tm_de 2651
+	tm_de 2707
 	.string "You make your own profile by putting\n"
 	.string "together four words or phrases.\p"
 	.string "Here, I'll show you an example of a\n"
@@ -124,44 +124,44 @@ ProfileMan_Text_EasyChatExplanation:
 	.string "and you'll have your very own profile.$"
 
 ProfileMan_Text_LetsSeeItThen:
-	tm_de 2655
+	tm_de 2711
 	.string "Yes! Thank you!\n"
 	.string "So, let's see it, then.$"
 
 ProfileMan_Text_ImagineYouWouldHaveWonderfulProfile:
-	tm_de 2654
+	tm_de 2710
 	.string "Oh, no, really?\p"
 	.string "I imagine someone like you would have\n"
 	.string "a wonderful profile…$"
 
 ProfileMan_Text_NotIntoItRightNow:
-	tm_de 2659
+	tm_de 2715
 	.string "Oh? You're not into it right now?\p"
 	.string "Well, anytime is good by me!$"
 
 ProfileMan_Text_YouHaveWonderfulSmile:
-	tm_de 2660
+	tm_de 2716
 	.string "Hello there, TRAINER!\n"
 	.string "You've got a wonderful smile.$"
 
 ProfileMan_Text_MayISeeYourNewProfile:
-	tm_de 2657
+	tm_de 2713
 	.string "May I see your new profile?$"
 
 ProfileMan_Text_EvenBetterThanLastProfile:
-	tm_de 2652
+	tm_de 2708
 	.string "Yes! Thank you!\p"
 	.string "I hope it's even better than the profile\n"
 	.string "you showed me before.$"
 
 ProfileMan_Text_LikeProfileWayItIs:
-	tm_de 2656
+	tm_de 2712
 	.string "Oh, you like your profile the way it is.\p"
 	.string "I don't blame you--it's a wonderful\n"
 	.string "profile the way it is now.$"
 
 ProfileMan_Text_FantasticProfile:
-	tm_de 2653
+	tm_de 2709
 	.string "F-fantastic!\p"
 	.string "Your profile, it's wonderful!\n"
 	.string "It really says what you're about.\p"
@@ -171,7 +171,7 @@ ProfileMan_Text_FantasticProfile:
 
 @ Unused
 ProfileMan_Text_YouKnowSecretSaying:
-	tm_de 2661
+	tm_de 2717
 	.string "Oh?\n"
 	.string "You know the secret saying!\p"
 	.string "That means you're now a fellow member\n"

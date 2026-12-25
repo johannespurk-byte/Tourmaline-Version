@@ -638,7 +638,7 @@
 #define TRAINER_CLARK                       631
 #define TRAINER_ERIC                        632
 #define TRAINER_ISLE_KAI                    633
-#define TRAINER_MIKE_1                      634
+#define TRAINER_ISLE_CORVIN_1               634
 #define TRAINER_MIKE_2                      635
 #define TRAINER_TRENT_2                     636
 #define TRAINER_TRENT_3                     637
@@ -857,8 +857,8 @@
 #define TRAINER_EVERETT                     850
 #define TRAINER_RED                         851
 #define TRAINER_LEAF                        852
-#define TRAINER_BRENDAN_PLACEHOLDER         853
-#define TRAINER_MAY_PLACEHOLDER             854
+#define TRAINER_ISLE_CORVIN_2               853
+#define TRAINER_ISLE_LINNEA                 854
 // Tourmaline: Team Licht and Team Eternity
 #define TRAINER_LICHT_GRUNT_1                   855
 #define TRAINER_LICHT_GRUNT_2                   856
