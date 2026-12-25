@@ -408,7 +408,7 @@ LilycoveCity_EventScript_DontKnowAboutBerryBlender::
 	return
 
 LilycoveCity_Text_MayShoppingLetsBattle:
-	tm_de 1310
+	tm_de 1312
 	.string "{TM_NAME}MAY: Oh, hey?\n"
 	.string "{PLAYER}{KUN}, are you shopping, too?\p"
 	.string "I bought a whole bunch of DOLLS and\n"
@@ -422,24 +422,24 @@ LilycoveCity_Text_MayShoppingLetsBattle:
 	.string "me your POKéMON, {PLAYER}{KUN}.$"
 
 LilycoveCity_Text_MayNotRaisingPokemon:
-	tm_de 1309
+	tm_de 1311
 	.string "{TM_NAME}MAY: Oh, why? {PLAYER}{KUN}, haven't you\n"
 	.string "been raising your POKéMON?\p"
 	.string "That's not a very good showing as a\n"
 	.string "TRAINER…$"
 
 LilycoveCity_Text_MayBattleMe:
-	tm_de 1306
+	tm_de 1308
 	.string "{TM_NAME}MAY: Come on, battle with me, so I can\n"
 	.string "check out your POKéMON!$"
 
 LilycoveCity_Text_MayWontBeBeaten:
-	tm_de 1311
+	tm_de 1313
 	.string "{TM_NAME}MAY: The POKéMON I raised won't be\n"
 	.string "beaten by your POKéMON, {PLAYER}{KUN}!$"
 
 LilycoveCity_Text_MayDefeat:
-	tm_de 1307
+	tm_de 1309
 	.string "… … … … … … … …\p"
 	.string "I remember the battle I had with you,\n"
 	.string "{PLAYER}{KUN}, on ROUTE 103.\p"
@@ -447,7 +447,7 @@ LilycoveCity_Text_MayDefeat:
 	.string "strong, {PLAYER}{KUN}, didn't it?$"
 
 LilycoveCity_Text_MayGoingBackToLittleroot:
-	tm_de 1308
+	tm_de 1310
 	.string "{TM_NAME}MAY: I'm thinking of going back to\n"
 	.string "LITTLEROOT soon.\p"
 	.string "I've caught a decent group of POKéMON,\n"
@@ -455,7 +455,7 @@ LilycoveCity_Text_MayGoingBackToLittleroot:
 	.string "I'm going home to show my dad.$"
 
 LilycoveCity_Text_MayYouGoingToCollectBadges:
-	tm_de 1313
+	tm_de 1315
 	.string "{PLAYER}{KUN}, what are you going to do?\p"
 	.string "Collect all the GYM BADGES and take\n"
 	.string "the POKéMON LEAGUE challenge?\p"
@@ -465,7 +465,7 @@ LilycoveCity_Text_MayYouGoingToCollectBadges:
 	.string "See you!$"
 
 LilycoveCity_Text_MayYouGoingToPokemonLeague:
-	tm_de 1314
+	tm_de 1316
 	.string "{PLAYER}{KUN}, what are you going to do?\p"
 	.string "Are you taking the POKéMON LEAGUE\n"
 	.string "challenge?\p"
@@ -476,7 +476,7 @@ LilycoveCity_Text_MayYouGoingToPokemonLeague:
 	.string "See you!$"
 
 LilycoveCity_Text_MayYouGoingToBattleFrontier:
-	tm_de 1312
+	tm_de 1314
 	.string "{PLAYER}{KUN}, what are you going to do?\p"
 	.string "Are you taking the BATTLE FRONTIER\n"
 	.string "challenge?\p"
@@ -487,7 +487,7 @@ LilycoveCity_Text_MayYouGoingToBattleFrontier:
 	.string "See you!$"
 
 LilycoveCity_Text_BrendanShoppingLetsBattle:
-	tm_de 1282
+	tm_de 1284
 	.string "{TM_NAME}BRENDAN: Oh, hey, it's {PLAYER}.\p"
 	.string "I'm running an errand for my dad.\n"
 	.string "No, I'm not buying any DOLLS.\p"
@@ -496,29 +496,29 @@ LilycoveCity_Text_BrendanShoppingLetsBattle:
 	.string "raising POKéMON better?$"
 
 LilycoveCity_Text_BrendanNoConfidence:
-	tm_de 1281
+	tm_de 1283
 	.string "{TM_NAME}BRENDAN: Oh, what's the matter?\n"
 	.string "Don't have the confidence?$"
 
 LilycoveCity_Text_BrendanBattleMe:
-	tm_de 1278
+	tm_de 1280
 	.string "{TM_NAME}BRENDAN: Want to battle to see who's\n"
 	.string "been raising POKéMON better?$"
 
 LilycoveCity_Text_BrendanWontBeBeaten:
-	tm_de 1283
+	tm_de 1285
 	.string "{TM_NAME}BRENDAN: Aww, but you know I'm not\n"
 	.string "going to lose to no {PLAYER}.$"
 
 LilycoveCity_Text_BrendanDefeat:
-	tm_de 1279
+	tm_de 1281
 	.string "Humph…\n"
 	.string "You've done a lot of raising.\p"
 	.string "That stings a bit--I had a head start\n"
 	.string "on you as a TRAINER…$"
 
 LilycoveCity_Text_BrendanGoingBackToLittleroot:
-	tm_de 1280
+	tm_de 1282
 	.string "{TM_NAME}BRENDAN: I…\n"
 	.string "I plan on going home to LITTLEROOT.\p"
 	.string "You know I'm helping out my dad on his\n"
@@ -526,7 +526,7 @@ LilycoveCity_Text_BrendanGoingBackToLittleroot:
 	.string "decently, so I should go show him.$"
 
 LilycoveCity_Text_BrendanYouGoingToCollectBadges:
-	tm_de 1285
+	tm_de 1287
 	.string "{PLAYER}, what are you going to do?\p"
 	.string "Collect all the GYM BADGES and take\n"
 	.string "the POKéMON LEAGUE challenge?\p"
@@ -534,7 +534,7 @@ LilycoveCity_Text_BrendanYouGoingToCollectBadges:
 	.string "Well, anyway, hang in there!$"
 
 LilycoveCity_Text_BrendanYouGoingToPokemonLeague:
-	tm_de 1286
+	tm_de 1288
 	.string "{PLAYER}, what are you going to do?\p"
 	.string "Since you're that strong, are you\n"
 	.string "taking the POKéMON LEAGUE challenge?\p"
@@ -544,7 +544,7 @@ LilycoveCity_Text_BrendanYouGoingToPokemonLeague:
 	.string "Well, anyway, hang in there!$"
 
 LilycoveCity_Text_BrendanYouGoingToBattleFrontier:
-	tm_de 1284
+	tm_de 1286
 	.string "{PLAYER}, what are you going to do?\p"
 	.string "Are you taking the BATTLE FRONTIER\n"
 	.string "challenge?\p"
@@ -559,7 +559,7 @@ LilycoveCity_Text_BrendanYouGoingToBattleFrontier:
 	.string "Well, anyway, hang in there!$"
 
 LilycoveCity_Text_MovedLootIntoHideoutToday:
-	tm_de 1318
+	tm_de 1320
 	.string "Fufufu…\p"
 	.string "We moved more loot into our secret\n"
 	.string "HIDEOUT today…\p"
@@ -567,7 +567,7 @@ LilycoveCity_Text_MovedLootIntoHideoutToday:
 	.string "I was just talking to myself!$"
 
 LilycoveCity_Text_ChanceToDoBigThings:
-	tm_de 1287
+	tm_de 1289
 	.string "I'm just a GRUNT, so I don't know what\n"
 	.string "the BOSS is thinking…\p"
 	.string "But being on TEAM AQUA, I know I'll get\n"
@@ -576,31 +576,31 @@ LilycoveCity_Text_ChanceToDoBigThings:
 	.string "I was just talking to myself!$"
 
 LilycoveCity_Text_DontGoNearCaveInCove:
-	tm_de 1293
+	tm_de 1295
 	.string "Hey, you!\p"
 	.string "Don't go near the cave in the cove!\p"
 	.string "Why? You don't need a reason why!\n"
 	.string "I'm an adult, so you just listen to me!$"
 
 LilycoveCity_Text_IfWorldBecomesOurs:
-	tm_de 1302
+	tm_de 1304
 	.string "If this whole wide world becomes ours,\n"
 	.string "TEAM AQUA's, it will be a happier\l"
 	.string "place for POKéMON, too.$"
 
 LilycoveCity_Text_WailmerLeapOutOfWater:
-	tm_de 1332
+	tm_de 1334
 	.string "There! WAILMER!\n"
 	.string "Leap out of the water now!$"
 
 LilycoveCity_Text_GetLostMessingUpTraining:
-	tm_de 1296
+	tm_de 1298
 	.string "Hunh? What do you want?\p"
 	.string "You're messing up our training,\n"
 	.string "so can you, like, get lost?$"
 
 LilycoveCity_Text_ContestHallInTown:
-	tm_de 1289
+	tm_de 1291
 	.string "There's a POKéMON CONTEST HALL\n"
 	.string "right in this here town. \p"
 	.string "That means well-raised POKéMON will\n"
@@ -608,19 +608,19 @@ LilycoveCity_Text_ContestHallInTown:
 	.string "My heart swells with excitement!$"
 
 LilycoveCity_Text_StrangeCaveInCove:
-	tm_de 1327
+	tm_de 1329
 	.string "Have you seen that strange cave in\n"
 	.string "the cove at the edge of town?$"
 
 LilycoveCity_Text_GoingToMoveDeleterForHMs:
-	tm_de 1297
+	tm_de 1299
 	.string "I'm going to teach my POKéMON some new\n"
 	.string "moves for entering a CONTEST.\p"
 	.string "So, I'm going to see the MOVE DELETER\n"
 	.string "and make it forget HM moves.$"
 
 LilycoveCity_Text_ImFromKanto:
-	tm_de 1304
+	tm_de 1306
 	.string "I came from KANTO.\p"
 	.string "The ETERNIA region is beautiful with\n"
 	.string "all its water and verdant nature.\p"
@@ -629,14 +629,14 @@ LilycoveCity_Text_ImFromKanto:
 	.string "only in this area?$"
 
 LilycoveCity_Text_TeamAquaBeenTrainingWailmer:
-	tm_de 1328
+	tm_de 1330
 	.string "TEAM AQUA's been training their\n"
 	.string "WAILMER in the cove.\p"
 	.string "We SAILORS can't get our boats out\n"
 	.string "to sea with them in the way!$"
 
 LilycoveCity_Text_SomeonePuntedTeamAquaOut:
-	tm_de 1325
+	tm_de 1327
 	.string "Ahoy, did you know?\p"
 	.string "Someone punted TEAM AQUA out of\n"
 	.string "the way for us!\p"
@@ -644,7 +644,7 @@ LilycoveCity_Text_SomeonePuntedTeamAquaOut:
 	.string "so we can get our boats out again.$"
 
 LilycoveCity_Text_SomeoneStoleMyPokemon:
-	tm_de 1326
+	tm_de 1328
 	.string "I was taking a relaxing snooze at the\n"
 	.string "seaside inn to the sound of waves…\p"
 	.string "When someone stole my POKéMON!\p"
@@ -652,12 +652,12 @@ LilycoveCity_Text_SomeoneStoleMyPokemon:
 	.string "TEAM AQUA? Is it TEAM AQUA?$"
 
 LilycoveCity_Text_MissingPokemonCameBack:
-	tm_de 1315
+	tm_de 1317
 	.string "My missing POKéMON…\n"
 	.string "It came back without me noticing!$"
 
 LilycoveCity_Text_ImArtDealer:
-	tm_de 1303
+	tm_de 1305
 	.string "I'm an ART DEALER.\p"
 	.string "I am a buyer and seller of fine art,\n"
 	.string "especially paintings.\p"
@@ -665,21 +665,21 @@ LilycoveCity_Text_ImArtDealer:
 	.string "magnificent works on exhibit…$"
 
 LilycoveCity_Text_SeaRemainsForeverYoung:
-	tm_de 1323
+	tm_de 1325
 	.string "Even as we grow old and wrinkled,\n"
 	.string "the sea remains forever young with\l"
 	.string "the vivid brilliance of life…\p"
 	.string "Fwohoho fwohohohoho…$"
 
 LilycoveCity_Text_SixtyYearsAgoHusbandProposed:
-	tm_de 1324
+	tm_de 1326
 	.string "It was sixty years ago that my husband\n"
 	.string "proposed to me here.\l"
 	.string "The sea remains as beautiful as ever.\p"
 	.string "Mufufufu mufufufufufu…$"
 
 LilycoveCity_Text_TeamAquaRenovatedCavern:
-	tm_de 1330
+	tm_de 1332
 	.string "Hm, you know of the peculiar cavern\n"
 	.string "in this cove?\p"
 	.string "That had been a natural formation,\n"
@@ -691,7 +691,7 @@ LilycoveCity_Text_TeamAquaRenovatedCavern:
 	.string "don't match at all!$"
 
 LilycoveCity_Text_TeamAquaLotGoneForGood:
-	tm_de 1329
+	tm_de 1331
 	.string "That cave in the cove…\p"
 	.string "I didn't notice it right away,\n"
 	.string "but it's completely empty now.\p"
@@ -699,36 +699,36 @@ LilycoveCity_Text_TeamAquaLotGoneForGood:
 	.string "have gone away for good.$"
 
 LilycoveCity_Text_CitySign:
-	tm_de 1288
+	tm_de 1290
 	.string "LILYCOVE CITY\p"
 	.string "“Where the land ends and the\n"
 	.string "sea begins.”$"
 
 LilycoveCity_Text_ContestHallSign:
-	tm_de 1290
+	tm_de 1292
 	.string "POKéMON CONTEST HALL\n"
 	.string "“The gathering place for TRAINERS!”$"
 
 LilycoveCity_Text_MotelSign:
-	tm_de 1316
+	tm_de 1318
 	.string "COVE LILY MOTEL\p"
 	.string "“Remember us as COVE LILY of\n"
 	.string "LILYCOVE.”$"
 
 LilycoveCity_Text_MuseumSign:
-	tm_de 1319
+	tm_de 1321
 	.string "LILYCOVE MUSEUM\p"
 	.string "“POKéMON Masterpiece Collection\n"
 	.string "on exhibit!”$"
 
 LilycoveCity_Text_MuseumSignPlayersExhibit:
-	tm_de 1320
+	tm_de 1322
 	.string "LILYCOVE MUSEUM\p"
 	.string "“{PLAYER}'s POKéMON Collection\n"
 	.string "on exhibit!”$"
 
 LilycoveCity_Text_HarborSignUnderConstruction:
-	tm_de 1299
+	tm_de 1301
 	.string "LILYCOVE CITY HARBOR\p"
 	.string "“The ferry S.S. TIDAL is under\n"
 	.string "construction in SLATEPORT CITY.\p"
@@ -736,19 +736,19 @@ LilycoveCity_Text_HarborSignUnderConstruction:
 	.string "shortly.”$"
 
 LilycoveCity_Text_HarborSign:
-	tm_de 1298
+	tm_de 1300
 	.string "LILYCOVE CITY HARBOR\p"
 	.string "“Enjoy a delightful cruise on\n"
 	.string "the ferry S.S. TIDAL.”$"
 
 LilycoveCity_Text_TrainerFanClubSign:
-	tm_de 1331
+	tm_de 1333
 	.string "POKéMON TRAINER FAN CLUB\p"
 	.string "The names of TRAINERS are scribbled\n"
 	.string "all over the sign…$"
 
 LilycoveCity_Text_DepartmentStoreSign:
-	tm_de 1291
+	tm_de 1293
 	.string "LILYCOVE DEPARTMENT STORE\p"
 	.string "“Overflowing with great merchandise\n"
 	.string "and excitement!\p"
@@ -756,43 +756,43 @@ LilycoveCity_Text_DepartmentStoreSign:
 	.string "you need!”$"
 
 LilycoveCity_Text_MoveDeletersHouseSign:
-	tm_de 1317
+	tm_de 1319
 	.string "MOVE DELETER'S HOUSE\p"
 	.string "“Unwanted POKéMON moves deleted.”$"
 
 LilycoveCity_Text_DoYouKnowAboutBerryBlender:
-	tm_de 1292
+	tm_de 1294
 	.string "Do you know about the machine\n"
 	.string "BERRY BLENDER?$"
 
 LilycoveCity_Text_FasterSpinBetterPokeblocks:
-	tm_de 1295
+	tm_de 1297
 	.string "People have to work together to get it\n"
 	.string "to spin faster.\p"
 	.string "The faster you can make it spin, the\n"
 	.string "better {POKEBLOCK}S you can get, I've heard.$"
 
 LilycoveCity_Text_ExplainBerryBlender:
-	tm_de 1294
+	tm_de 1296
 	.string "It's used for making a kind of candy\n"
 	.string "called a {POKEBLOCK}.\p"
 	.string "If you give a good {POKEBLOCK} to a POKéMON,\n"
 	.string "its condition will improve by a lot.$"
 
 LilycoveCity_Text_HeardTowerCalledSkyPillar:
-	tm_de 1300
+	tm_de 1302
 	.string "I heard there's a tower somewhere out\n"
 	.string "on the sea routes.\p"
 	.string "It's called the SKY PILLAR, I hear.$"
 
 LilycoveCity_Text_SawTallTowerOnRoute131:
-	tm_de 1322
+	tm_de 1324
 	.string "I saw this tall tower somewhere\n"
 	.string "around ROUTE 131.\p"
 	.string "Could that possibly be…?$"
 
 LilycoveCity_Text_JustArrivedAndSawRarePokemon:
-	tm_de 1305
+	tm_de 1307
 	.string "We just arrived here on our\n"
 	.string "honeymoon vacation.\p"
 	.string "We happened to see a DRAGON-type\n"
@@ -801,7 +801,7 @@ LilycoveCity_Text_JustArrivedAndSawRarePokemon:
 	.string "the ETERNIA region?$"
 
 LilycoveCity_Text_HoneymoonVowToSeeRarePokemon:
-	tm_de 1301
+	tm_de 1303
 	.string "On our honeymoon, we vowed to see as\n"
 	.string "many rare POKéMON as we can.\p"
 	.string "So we were delighted to see a rare\n"

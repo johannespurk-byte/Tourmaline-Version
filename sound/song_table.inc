@@ -731,6 +731,10 @@ gSongTable::
 	song mus_tm_nightmare, MUSIC_PLAYER_BGM, 0
 	song mus_tm_coralia_beach, MUSIC_PLAYER_BGM, 0
 	song mus_tm_coralia_forest, MUSIC_PLAYER_BGM, 0
+	song mus_tm_mossgrove, MUSIC_PLAYER_BGM, 0
+	song mus_tm_grove_center, MUSIC_PLAYER_BGM, 0
+	song mus_tm_grove_mart, MUSIC_PLAYER_BGM, 0
+	song mus_tm_lab, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

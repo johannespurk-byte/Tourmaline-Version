@@ -54,7 +54,7 @@ Route114_FossilManiacsTunnel_EventScript_PlayerRevivedFossil::
 	end
 
 Route114_FossilManiacsTunnel_Text_LookInDesertForFossils:
-	tm_de 3574
+	tm_de 3588
 	.string "I'm the FOSSIL MANIAC…\n"
 	.string "I'm a nice guy who loves FOSSILS…\p"
 	.string "Do you want a FOSSIL?\p"
@@ -66,7 +66,7 @@ Route114_FossilManiacsTunnel_Text_LookInDesertForFossils:
 	.string "FOSSILS…$"
 
 Route114_FossilManiacsTunnel_Text_DevonCorpRevivingFossils:
-	tm_de 3572
+	tm_de 3586
 	.string "You found a FOSSIL, didn't you?\n"
 	.string "That's so nice… It's so dreamy…\p"
 	.string "What are you going to do with that\n"
@@ -78,12 +78,12 @@ Route114_FossilManiacsTunnel_Text_DevonCorpRevivingFossils:
 	.string "do anything like that…$"
 
 Route114_FossilManiacsTunnel_Text_FossilsAreWonderful:
-	tm_de 3573
+	tm_de 3587
 	.string "FOSSILS are so… Wonderful…\n"
 	.string "It's so dreamy…$"
 
 Route114_FossilManiacsTunnel_Text_NotSafeThatWay:
-	tm_de 3575
+	tm_de 3589
 	.string "Oh…\n"
 	.string "It's not safe that way…\p"
 	.string "I was digging away, you see…\n"

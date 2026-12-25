@@ -566,11 +566,12 @@ write_scripts(TRAIL, r'''
 
 D = mw.GROVE_DOORS
 outdoor(GROVE, [
-    obj('CORVIN', 102, 26, 'FACE_LEFT', '@Corvin', 'FLAG_TEMP_HIDE_CORVIN', 'LOCALID_MOSSGROVE_CORVIN'),
+    obj('LINNEA', 102, 26, 'FACE_LEFT', '@Rivals', 'FLAG_TEMP_HIDE_LINNEA', 'LOCALID_MOSSGROVE_LINNEA'),
+    obj('CORVIN', 103, 27, 'FACE_LEFT', '@Rivals', 'FLAG_TEMP_HIDE_CORVIN', 'LOCALID_MOSSGROVE_CORVIN'),
     obj('CORVIN', 115, 22, 'FACE_UP', '@CorvinArena', 'FLAG_TEMP_HIDE_CORVIN_2', 'LOCALID_MOSSGROVE_CORVIN_2'),
     obj('GENTLEMAN', 118, 22, 'FACE_DOWN', '@ArenaGuide'),
     obj('LITTLE_BOY', 116, 28, 'WANDER_AROUND', '@Boy', rx=1, ry=1),
-    obj('OLD_MAN', 104, 27, 'LOOK_AROUND', '@OldMan'),
+    obj('OLD_MAN', 106, 29, 'LOOK_AROUND', '@OldMan'),
     obj('PICNICKER', 126, 20, 'FACE_LEFT', '@Berries'),
     obj('WOMAN_2', 115, 37, 'WANDER_LEFT_AND_RIGHT', '@Woman', rx=2),
     mon('SHROOMISH', 107, 32, 'WANDER_AROUND', '@Shroomish', 1, 1),
@@ -578,8 +579,8 @@ outdoor(GROVE, [
     light(109, 25), light(119, 25), light(109, 39), light(122, 39)], [
     sign(*S['grove'], '@SignVillage'), sign(*S['arena'], '@SignArena')] + many(mw.ARENA_DOOR, '@ArenaDoor') + many([(116, 30), (117, 30)], '@Well'),
     [warp(*D['center'], PC1, 0), warp(*D['mart'], MART, 0), warp(*D['herbs'], HERBS, 0), warp(*D['house1'], G1, 0), warp(*D['house2'], G2, 0), warp(*D['house3'], G3, 0), warp(*D['house4'], G4, 0)],
-    section='MAPSEC_MOSSGROVE', music=FOREST_MUSIC, kind='TOWN',
-    coords=[dict(type='trigger', x=99, y=24 + i, elevation=3, var='VAR_CORALIA_LAB', var_value='3', script='@CorvinTrigger%d' % i) for i in range(4)])
+    section='MAPSEC_MOSSGROVE', music='MUS_TM_MOSSGROVE', kind='TOWN',
+    coords=[dict(type='trigger', x=97, y=24 + i, elevation=3, var='VAR_CORALIA_LAB', var_value='3', script='@RivalsTrigger%d' % i) for i in range(lab.GATE)])
 write_scripts(GROVE, r'''
 @@_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
@@ -589,7 +590,7 @@ write_scripts(GROVE, r'''
 	setflag FLAG_VISITED_MOSSGROVE
 	call @@_EventScript_ShowRivals
 	end
-''' + lab.corvin_grove() + r'''
+''' + lab.rivals_grove() + r'''
 @ The inside of the GYM does not exist yet: the doors are only signs
 @@_EventScript_ArenaDoor::
 	lockall
@@ -643,9 +644,10 @@ write_scripts(GROVE, r'''
     ('Well', "Cool, clear water. The moss on the stones is soft as a pillow.", "Kühles, klares Wasser. Das Moos auf den Steinen ist weich wie ein Kissen."),
 ])
 INSIDE = dict(section='MAPSEC_MOSSGROVE')
-write_map(PC1, 'LAYOUT_POKEMON_CENTER_1F', [warp(7, 8, GROVE, 0), warp(6, 8, GROVE, 0), dict(warp(1, 6, PC2, 0), elevation=4)], [
+write_map(PC1, 'LAYOUT_TM_GROVE_CENTER', [warp(7, 9, GROVE, 0), warp(6, 9, GROVE, 0), warp(12, 1, PC2, 0)], [
     obj('NURSE', 7, 2, 'FACE_DOWN', '@Nurse', local='LOCALID_MOSSGROVE_NURSE'),
-    obj('HIKER', 4, 4, 'FACE_DOWN', '@Hiker'), obj('TWIN', 10, 6, 'FACE_RIGHT', '@Twin')], music='MUS_POKE_CENTER', **INSIDE)
+    obj('HIKER', 2, 3, 'FACE_UP', '@Hiker'), obj('TWIN', 10, 6, 'FACE_RIGHT', '@Twin')],
+          [sign(10, 1, 'EventScript_PC')] + many([(1, 2), (2, 2)], '@Fireplace') + many([(11, 6), (12, 6), (13, 6), (11, 7)], '@Planter'), music='MUS_TM_GROVE_CENTER', **INSIDE)
 write_scripts(PC1, r'''
 @@_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
@@ -663,7 +665,9 @@ write_scripts(PC1, r'''
 	waitbuttonpress
 	release
 	end
-''' + talk('Hiker', 'Twin'), [
+''' + talk('Hiker', 'Twin') + read('Fireplace', 'Planter'), [
+    ('Fireplace', "The fire crackles. It smells of resin and roasted chestnuts.", "Das Feuer knistert. Es duftet nach Harz und gerösteten Maronen."),
+    ('Planter', "Berry bushes. A little sign says: “For hungry POKéMON”", "Beerensträucher. Auf einem Schildchen steht: “Für hungrige POKéMON”"),
     ('Hiker', "The smell of moss and fresh wood… I came for a night and I've been here for a week!", "Dieser Duft nach Moos und frischem Holz… Ich wollte eine Nacht bleiben, jetzt ist es schon eine Woche!"),
     ('Twin', "My sister lives on the coast. We wave at each other with lamps at night!", "Meine Schwester wohnt an der Küste. Nachts winken wir uns mit Lampen zu!")])
 raw = open(M + 'OldaleTown_PokemonCenter_2F/map.json').read().replace('MAP_OLDALE_TOWN_POKEMON_CENTER', 'MAP_MOSSGROVE_POKEMON_CENTER').replace('OldaleTown_', 'Mossgrove_').replace('MAPSEC_OLDALE_TOWN', 'MAPSEC_MOSSGROVE')
@@ -677,10 +681,13 @@ write_scripts(PC2, r'''
 	map_script MAP_SCRIPT_ON_TRANSITION, CableClub_OnTransition
 	.byte 0
 ''', [])
-write_map(MART, 'LAYOUT_MART', [warp(3, 7, GROVE, 1), warp(4, 7, GROVE, 1)], [
-    obj('MART_EMPLOYEE', 1, 3, 'FACE_RIGHT', '@Clerk'), obj('CAMPER', 5, 5, 'FACE_RIGHT', '@Camper'), obj('WOMAN_5', 9, 4, 'WANDER_UP_AND_DOWN', '@Woman', ry=1)], music='MUS_POKE_MART', **INSIDE)
+write_map(MART, 'LAYOUT_TM_GROVE_MART', [warp(3, 8, GROVE, 1), warp(4, 8, GROVE, 1)], [
+    obj('MART_EMPLOYEE', 1, 3, 'FACE_RIGHT', '@Clerk'), obj('CAMPER', 5, 5, 'FACE_RIGHT', '@Camper'), obj('WOMAN_5', 9, 4, 'WANDER_UP_AND_DOWN', '@Woman', ry=1)],
+          many([(x, 2) for x in range(6, 12)] + [(6, 5), (7, 5), (8, 5)], '@Shelf') + many([(11, y) for y in (4, 5, 6)], '@Barrel'), music='MUS_TM_GROVE_MART', **INSIDE)
 write_scripts(MART, '\n@@_MapScripts::\n\t.byte 0\n' + shop('Clerk', ('POKE_BALL', 'GREAT_BALL', 'NEST_BALL', 'POTION', 'SUPER_POTION', 'ANTIDOTE', 'PARALYZE_HEAL', 'AWAKENING', 'BURN_HEAL', 'REPEL', 'ESCAPE_ROPE'))
-              .replace('@@_Text_Clerk', 'gText_HowMayIServeYou') + present('Camper', 'FLAG_RECEIVED_MOSSGROVE_REPEL', 'ITEM_REPEL', 2) + talk('Woman'), [
+              .replace('@@_Text_Clerk', 'gText_HowMayIServeYou') + present('Camper', 'FLAG_RECEIVED_MOSSGROVE_REPEL', 'ITEM_REPEL', 2) + talk('Woman') + read('Shelf', 'Barrel'), [
+    ('Shelf', "POKé BALLS, medicine and berry jam. All the shelves are made of windfallen wood.", "POKéBÄLLE, Medizin und Beerenmarmelade. Alle Regale sind aus Windbruchholz gebaut."),
+    ('Barrel', "A barrel full of fresh berries. Your stomach growls.", "Ein Fass voller frischer Beeren. Dir knurrt der Magen."),
     ('Camper', "I bought far too many of these. You can see the POKéMON on our isle anyway! Here, have some.", "Davon habe ich viel zu viele gekauft. Auf unserer Insel sieht man die POKéMON doch sowieso! Hier, nimm welche."),
     ('CamperAfter', "Off the isle, most POKéMON hide in the grass. That's where a REPEL is worth its money.", "Außerhalb der Insel verstecken sich die meisten POKéMON im Gras. Da lohnt sich ein SCHUTZ."),
     ('Woman', "NEST BALLS are made for young POKéMON. Just right for our woods!", "NESTBÄLLE sind wie gemacht für junge POKéMON. Genau richtig für unseren Wald!")])

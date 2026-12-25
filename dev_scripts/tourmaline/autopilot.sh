@@ -6,6 +6,7 @@
 #   autopilot.sh 22 -> pictures of the species AP_FROM to AP_TO and the evolution pages of AP_DEX
 #   autopilot.sh 23 -> the nurse with a stop watch, PokeVial, Infinite Repel and Infinite Candy
 #   autopilot.sh 24 -> the start of the game: nightmare, house, CORALIA ISLE, LITTLEROOT and back, the way to MOSSGROVE
+#                      (APDEF="AP_GROVE=1": only that way, the two rivals at its end and the rooms there; AP_OLD_SAVE=1 with a save: a new game over it)
 #   autopilot.sh 26 -> the sights of CORALIA ISLE: camp fire, sand castles, waterfall, shops, visible wild POKéMON
 #   autopilot.sh 27 -> the names of speakers in the name box: dialogue, TV, a call, battles against pairs of trainers
 #   autopilot.sh 25 -> pictures of the menus, the code BEGINNING, flying to, fishing and surfing at CORALIA ISLE

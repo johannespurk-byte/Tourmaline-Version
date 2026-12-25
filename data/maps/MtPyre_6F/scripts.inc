@@ -28,51 +28,51 @@ MtPyre_6F_EventScript_Cedric::
 	end
 
 MtPyre_6F_Text_ValerieIntro:
-	tm_de 2446
+	tm_de 2460
 	.string "When I'm here…\n"
 	.string "A curious power flows into me…$"
 
 MtPyre_6F_Text_ValerieDefeat:
-	tm_de 2445
+	tm_de 2459
 	.string "The power is ebbing away…$"
 
 MtPyre_6F_Text_ValeriePostBattle:
-	tm_de 2447
+	tm_de 2461
 	.string "Perhaps the power is from the spirits\n"
 	.string "of POKéMON in fitful sleep here…$"
 
 MtPyre_6F_Text_ValerieRegister:
-	tm_de 2449
+	tm_de 2463
 	.string "Fufufu… I lost the match, but…\n"
 	.string "I have this little ability…\p"
 	.string "Without ever laying my hands on\n"
 	.string "your POKéNAV… Hiyah!$"
 
 MtPyre_6F_Text_ValerieRematchIntro:
-	tm_de 2451
+	tm_de 2465
 	.string "Behind you…\n"
 	.string "What is it…$"
 
 MtPyre_6F_Text_ValerieRematchDefeat:
-	tm_de 2450
+	tm_de 2464
 	.string "Something faded away…$"
 
 MtPyre_6F_Text_ValeriePostRematch:
-	tm_de 2448
+	tm_de 2462
 	.string "The POKéMON at rest here…\n"
 	.string "Sometimes, they play…$"
 
 MtPyre_6F_Text_CedricIntro:
-	tm_de 2443
+	tm_de 2457
 	.string "Have you lost your bearings?\n"
 	.string "Have no fear for I am here!$"
 
 MtPyre_6F_Text_CedricDefeat:
-	tm_de 2442
+	tm_de 2456
 	.string "Weren't you lost?$"
 
 MtPyre_6F_Text_CedricPostBattle:
-	tm_de 2444
+	tm_de 2458
 	.string "I had this feeling that a lost TRAINER\n"
 	.string "would be panicked and easy to beat.\p"
 	.string "It's dirty and I won't try it again…$"

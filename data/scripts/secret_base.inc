@@ -1,31 +1,31 @@
 SecretBase_Text_TreeCanBeClimbed:
-	tm_de 4882
+	tm_de 4896
 	.string "If some vines drop down, this tree can\n"
 	.string "be climbed.$"
 
 SecretBase_Text_TreeUseSecretPower:
-	tm_de 4883
+	tm_de 4897
 	.string "If some vines drop down, this tree can\n"
 	.string "be climbed.\p"
 	.string "Use the SECRET POWER?$"
 
 SecretBase_Text_VineDroppedDown:
-	tm_de 4884
+	tm_de 4898
 	.string "A thick vine dropped down!$"
 
 SecretBase_Text_ClumpOfGrass:
-	tm_de 4808
+	tm_de 4822
 	.string "If this clump of grass can be moved,\n"
 	.string "it might be possible to go inside.$"
 
 SecretBase_Text_ClumpUseSecretPower:
-	tm_de 4809
+	tm_de 4823
 	.string "If this clump of grass can be moved,\n"
 	.string "it might be possible to go inside.\p"
 	.string "Use the SECRET POWER?$"
 
 SecretBase_Text_DiscoveredSmallEntrance:
-	tm_de 4812
+	tm_de 4826
 	.string "Discovered a small entrance!$"
 
 	.include "data/text/secret_base_trainers.inc"
@@ -677,45 +677,45 @@ SecretBase_EventScript_CushionInteract::
 	end
 
 SecretBase_Text_AllDecorationsWillBeReturned:
-	tm_de 4804
+	tm_de 4818
 	.string "All decorations and furniture in your\n"
 	.string "SECRET BASE will be returned to your PC.\p"
 	.string "Is that okay?$"
 
 SecretBase_Text_WantToRegisterSecretBase:
-	tm_de 4886
+	tm_de 4900
 	.string "Do you want to register\n"
 	.string "{STR_VAR_1}'s SECRET BASE?$"
 
 SecretBase_Text_AlreadyRegisteredDelete:
-	tm_de 4805
+	tm_de 4819
 	.string "This data is already registered.\n"
 	.string "Would you like to delete it?$"
 
 SecretBase_Text_TooManyBasesDeleteSome:
-	tm_de 4820
+	tm_de 4834
 	.string "Up to 10 locations can be registered.\p"
 	.string "Delete a location if you want to\n"
 	.string "register another location.$"
 
 SecretBase_Text_RegistrationCompleted:
-	tm_de 4815
+	tm_de 4829
 	.string "Registration completed.$"
 
 SecretBase_Text_DataUnregistered:
-	tm_de 4810
+	tm_de 4824
 	.string "Data has been unregistered.$"
 
 SecretBase_Text_BootUpPC:
-	tm_de 4807
+	tm_de 4821
 	.string "{PLAYER} booted up the PC.$"
 
 SecretBase_Text_WhatWouldYouLikeToDo:
-	tm_de 4887
+	tm_de 4901
 	.string "What would you like to do?$"
 
 SecretBase_Text_RegistryInfo:
-	tm_de 4816
+	tm_de 4830
 	.string "Once registered, a SECRET BASE will not\n"
 	.string "disappear unless the other TRAINER\l"
 	.string "moves it to a different location.\p"
@@ -726,32 +726,32 @@ SecretBase_Text_RegistryInfo:
 	.string "may be registered.$"
 
 SecretBase_Text_BattleTowerShield:
-	tm_de 4806
+	tm_de 4820
 	.string "A shield of {STR_VAR_2} that marks winning\n"
 	.string "{STR_VAR_1} times in a row at the BATTLE TOWER.$"
 
 SecretBase_Text_ToyTV:
-	tm_de 4821
+	tm_de 4835
 	.string "A realistic toy TV. It could be easily\n"
 	.string "mistaken for the real thing.$"
 
 SecretBase_Text_SeedotTV:
-	tm_de 4817
+	tm_de 4831
 	.string "A toy TV shaped like a SEEDOT.\n"
 	.string "It looks ready to roll away on its own…$"
 
 SecretBase_Text_SkittyTV:
-	tm_de 4818
+	tm_de 4832
 	.string "A toy TV shaped like a SKITTY.\n"
 	.string "It looks ready to stroll away…$"
 
 SecretBase_Text_WouldYouLikeToMoveBases:
-	tm_de 4888
+	tm_de 4902
 	.string "You may only make one SECRET BASE.\p"
 	.string "Would you like to move from the SECRET\n"
 	.string "BASE near {STR_VAR_1}?$"
 
 SecretBase_Text_MovingCompletedUseSecretPower:
-	tm_de 4814
+	tm_de 4828
 	.string "Moving completed.\p"
 	.string "Would you like to use the SECRET POWER?$"

@@ -31,41 +31,41 @@ GiddyText_DontYouAgree::
 	.string "Don't you agree?$"
 
 GiddyText_ISoWantToGoOnAVacation::
-	tm_de 824
+	tm_de 826
 	.string "I so want to go on a vacation.\n"
 	.string "Would you happen to know a nice place?$"
 
 GiddyText_IBoughtCrayonsWith120Colors::
-	tm_de 823
+	tm_de 825
 	.string "I bought crayons with 120 colors!\n"
 	.string "Don't you think that's nice?$"
 
 GiddyText_WouldntItBeNiceIfWeCouldFloat::
-	tm_de 830
+	tm_de 832
 	.string "Wouldn't it be nice if we could float\n"
 	.string "away on a cloud of bubbles?$"
 
 GiddyText_WhenYouWriteOnASandyBeach::
-	tm_de 829
+	tm_de 831
 	.string "When you write on a sandy beach,\n"
 	.string "they wash away. It makes me sad.$"
 
 GiddyText_WhatsTheBottomOfTheSeaLike::
-	tm_de 827
+	tm_de 829
 	.string "What's the bottom of the sea like?\n"
 	.string "Just once I would so love to go!$"
 
 GiddyText_WhenYouSeeTheSettingSunDoesIt::
-	tm_de 828
+	tm_de 830
 	.string "When you see the setting sun, does it\n"
 	.string "make you want to go home?$"
 
 GiddyText_LyingBackInTheGreenGrass::
-	tm_de 825
+	tm_de 827
 	.string "Lying back in the green grass…\n"
 	.string "Oh, it's so, so nice!$"
 
 GiddyText_SecretBasesAreSoWonderful::
-	tm_de 826
+	tm_de 828
 	.string "SECRET BASES are so wonderful!\n"
 	.string "Can't you feel the excitement?$"

@@ -311,12 +311,12 @@ Route103_EventScript_Isabelle::
 	end
 
 Route103_Text_MayRoute103Pokemon:
-	tm_de 2821
+	tm_de 2835
 	.string "{TM_NAME}MAY: Let's see… The POKéMON found\n"
 	.string "on ROUTE 103 include…$"
 
 Route103_Text_MayLetsBattle:
-	tm_de 2820
+	tm_de 2834
 	.string "Oh, hi, {PLAYER}{KUN}!\p"
 	.string "…Oh, I see, my dad gave you\n"
 	.string "a POKéMON as a gift.\p"
@@ -326,12 +326,12 @@ Route103_Text_MayLetsBattle:
 	.string "a TRAINER is like.$"
 
 Route103_Text_MayDefeated:
-	tm_de 2819
+	tm_de 2833
 	.string "Wow! That's great!\n"
 	.string "{PLAYER}{KUN}, you're pretty good!$"
 
 Route103_Text_MayTimeToHeadBack:
-	tm_de 2823
+	tm_de 2837
 	.string "{TM_NAME}MAY: I think I know why my dad has\n"
 	.string "an eye out for you now.\p"
 	.string "I mean, you just got that POKéMON,\n"
@@ -342,12 +342,12 @@ Route103_Text_MayTimeToHeadBack:
 	.string "the LAB.$"
 
 Route103_Text_BrendanRoute103Pokemon:
-	tm_de 2799
+	tm_de 2813
 	.string "{TM_NAME}BRENDAN: Okay, so it's this one and\n"
 	.string "that one that live on ROUTE 103…$"
 
 Route103_Text_BrendanLetsBattle:
-	tm_de 2798
+	tm_de 2812
 	.string "Hey, it's {PLAYER}!\p"
 	.string "…Oh, yeah, Dad gave you a POKéMON.\p"
 	.string "Since we're here, how about a little\n"
@@ -356,11 +356,11 @@ Route103_Text_BrendanLetsBattle:
 	.string "about!$"
 
 Route103_Text_BrendanDefeated:
-	tm_de 2797
+	tm_de 2811
 	.string "Huh, {PLAYER}, you're not too shabby.$"
 
 Route103_Text_BrendanTimeToHeadBack:
-	tm_de 2801
+	tm_de 2815
 	.string "{TM_NAME}BRENDAN: I think I get it.\n"
 	.string "I think I know why my dad has his eye\l"
 	.string "out for you now.\p"
@@ -371,24 +371,24 @@ Route103_Text_BrendanTimeToHeadBack:
 	.string "We should head back to the LAB.$"
 
 Route103_Text_ShouldHaveBroughtPotion:
-	tm_de 2839
+	tm_de 2853
 	.string "My POKéMON is staggeringly tired…\n"
 	.string "I should have brought a POTION…$"
 
 Route103_Text_ShortcutToOldale:
-	tm_de 2838
+	tm_de 2852
 	.string "If you cross the sea from here,\n"
 	.string "it'll be a shortcut to OLDALE TOWN.\p"
 	.string "Fufufu, that's useful, isn't it?$"
 
 Route103_Text_RouteSign:
-	tm_de 2837
+	tm_de 2851
 	.string "ROUTE 103\n"
 	.string "{DOWN_ARROW} OLDALE TOWN$"
 
 
 Route103_Text_MaySeeYou:
-	tm_de 2822
+	tm_de 2836
 	.string "{TM_NAME}MAY: I think I know why my dad has\n"
 	.string "an eye out for you now.\p"
 	.string "You've only just got your POKéMON, and\n"
@@ -397,7 +397,7 @@ Route103_Text_MaySeeYou:
 	.string "See you around!$"
 
 Route103_Text_BrendanSeeYou:
-	tm_de 2800
+	tm_de 2814
 	.string "{TM_NAME}BRENDAN: I think I get it now. I know\n"
 	.string "why my dad has his eye on you.\p"
 	.string "You've only just got your POKéMON, and\n"

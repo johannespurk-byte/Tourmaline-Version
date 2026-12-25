@@ -35,7 +35,7 @@ OldSeaMap_Obtained:
 	end
 
 sText_MysteryGiftOldSeaMapForYou:
-	tm_de 5968
+	tm_de 5982
 	.string "Thank you for using the MYSTERY\n"
 	.string "GIFT System.\p"
 	.string "Let me confirm--you are {PLAYER}?\p"
@@ -49,12 +49,12 @@ sText_MysteryGiftOldSeaMapUseAtPort:
 	.string "it is about?$"
 
 sText_MysteryGiftOldSeaMapThankYou:
-	tm_de 5969
+	tm_de 5983
 	.string "Thank you for using the MYSTERY\n"
 	.string "GIFT System.$"
 
 sText_MysteryGiftOldSeaMapBagFull:
-	tm_de 5967
+	tm_de 5981
 	.string "Oh, I'm sorry, {PLAYER}.\n"
 	.string "Your BAG's KEY ITEMS POCKET is full.\p"
 	.string "Please store something on your PC,\n"

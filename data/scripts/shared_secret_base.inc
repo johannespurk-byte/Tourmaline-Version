@@ -202,18 +202,18 @@ SecretBase_EventScript_SkittyTV::
 	end
 
 SecretBase_Text_SmallIndentInWall::
-	tm_de 4819
+	tm_de 4833
 	.string "There's a small indent in the wall.$"
 
 SecretBase_Text_IndentUseSecretPower::
-	tm_de 4813
+	tm_de 4827
 	.string "There's a small indent in the wall.\p"
 	.string "Use the SECRET POWER?$"
 
 SecretBase_Text_DiscoveredSmallCavern::
-	tm_de 4811
+	tm_de 4825
 	.string "Discovered a small cavern!$"
 
 SecretBase_Text_WantToMakeYourSecretBaseHere:
-	tm_de 4885
+	tm_de 4899
 	.string "Want to make your SECRET BASE here?$"

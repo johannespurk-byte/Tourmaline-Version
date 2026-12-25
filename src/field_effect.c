@@ -1916,6 +1916,15 @@ static void WarpAtEndOfEscalator(void)
 
 static void FieldCallback_EscalatorWarpIn(void)
 {
+    s16 x, y;
+
+    PlayerGetDestCoords(&x, &y);
+    if (!MetatileBehavior_IsEscalator(MapGridGetMetatileBehaviorAt(x, y))) // Tourmaline: the POKéMON CENTER of MOSSGROVE has a staircase
+    {
+        FieldCB_DefaultWarpExit();
+        gFieldCallback = NULL;
+        return;
+    }
     Overworld_PlaySpecialMapMusic();
     WarpFadeInScreen();
     LockPlayerFieldControls();

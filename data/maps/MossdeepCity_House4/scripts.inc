@@ -40,27 +40,27 @@ MossdeepCity_House4_EventScript_Skitty::
 	end
 
 MossdeepCity_House4_Text_BrotherLikesToFindBases:
-	tm_de 2148
+	tm_de 2150
 	.string "My little brother says he likes to go\n"
 	.string "find people's SECRET BASES.$"
 
 MossdeepCity_House4_Text_BrotherLikesToVisitBasesAndBattle:
-	tm_de 2149
+	tm_de 2151
 	.string "My little brother says he likes to\n"
 	.string "visit people's SECRET BASES and have\l"
 	.string "POKéMON battles.$"
 
 MossdeepCity_House4_Text_YouMadeSecretBaseNearX:
-	tm_de 2152
+	tm_de 2154
 	.string "Was it you who made a SECRET BASE\n"
 	.string "near {STR_VAR_1}?$"
 
 MossdeepCity_House4_Text_MakeSecretBase:
-	tm_de 2150
+	tm_de 2152
 	.string "You should make a SECRET BASE\n"
 	.string "somewhere. I'll go find it!$"
 
 MossdeepCity_House4_Text_Skitty:
-	tm_de 2151
+	tm_de 2153
 	.string "{TM_NAME}SKITTY: Miyaan?$"
 

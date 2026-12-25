@@ -65,7 +65,7 @@ EverGrandeCity_SidneysRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_SidneysRoom_Text_IntroSpeech:
-	tm_de 673
+	tm_de 675
 	.string "Welcome, challenger!\n"
 	.string "I'm SIDNEY of the ELITE FOUR.\p"
 	.string "I like that look you're giving me.\n"
@@ -76,12 +76,12 @@ EverGrandeCity_SidneysRoom_Text_IntroSpeech:
 	.string "here in the POKéMON LEAGUE!$"
 
 EverGrandeCity_SidneysRoom_Text_Defeat:
-	tm_de 672
+	tm_de 674
 	.string "Well, how do you like that? I lost!\n"
 	.string "Eh, it was fun, so it doesn't matter.$"
 
 EverGrandeCity_SidneysRoom_Text_PostBattleSpeech:
-	tm_de 674
+	tm_de 676
 	.string "Well, listen to what this loser has\n"
 	.string "to say.\p"
 	.string "You've got what it takes to go far.\n"

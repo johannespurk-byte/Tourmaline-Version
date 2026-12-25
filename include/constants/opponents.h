@@ -856,7 +856,7 @@
 #define TRAINER_ALVARO                      849
 #define TRAINER_EVERETT                     850
 #define TRAINER_RED                         851
-#define TRAINER_LEAF                        852
+#define TRAINER_ISLE_LINNEA_2               852
 #define TRAINER_ISLE_CORVIN_2               853
 #define TRAINER_ISLE_LINNEA                 854
 // Tourmaline: Team Licht and Team Eternity

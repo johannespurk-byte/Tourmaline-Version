@@ -2,7 +2,7 @@
 
 	.align 2
 gTourmalineDialogueDeCount::
-	.4byte 5978
+	.4byte 5992
 gTourmalineDialogueDe::
 	.4byte AbandonedShip_CaptainsOffice_Text_NoSuccessFindingScanner_DE
 	.4byte AbandonedShip_CaptainsOffice_Text_OhCanYouDeliverScanner_DE
@@ -442,6 +442,7 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Lab_Text_ExplainPokedex_DE
 	.4byte CoraliaIsle_Lab_Text_FromTheFront_DE
 	.4byte CoraliaIsle_Lab_Text_Glass_DE
+	.4byte CoraliaIsle_Lab_Text_Globe_DE
 	.4byte CoraliaIsle_Lab_Text_GoAndExplore_DE
 	.4byte CoraliaIsle_Lab_Text_LinneaChoose_DE
 	.4byte CoraliaIsle_Lab_Text_LinneaLeaves_DE
@@ -457,6 +458,7 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Lab_Text_ReceivedPokedex_DE
 	.4byte CoraliaIsle_Lab_Text_TakeYourTime_DE
 	.4byte CoraliaIsle_Lab_Text_ThreePokemon_DE
+	.4byte CoraliaIsle_Lab_Text_Tubes_DE
 	.4byte CoraliaIsle_Lab_Text_Welcome_DE
 	.4byte CoraliaIsle_Lab_Text_WhatABattle_DE
 	.4byte CoraliaIsle_Lab_Text_ZederRest_DE
@@ -2261,10 +2263,14 @@ gTourmalineDialogueDe::
 	.4byte Mossgrove_House3_Text_Munchlax_DE
 	.4byte Mossgrove_House4_Text_Father_DE
 	.4byte Mossgrove_House4_Text_Sister_DE
+	.4byte Mossgrove_Mart_Text_Barrel_DE
 	.4byte Mossgrove_Mart_Text_Camper_DE
 	.4byte Mossgrove_Mart_Text_CamperAfter_DE
+	.4byte Mossgrove_Mart_Text_Shelf_DE
 	.4byte Mossgrove_Mart_Text_Woman_DE
+	.4byte Mossgrove_PokemonCenter_1F_Text_Fireplace_DE
 	.4byte Mossgrove_PokemonCenter_1F_Text_Hiker_DE
+	.4byte Mossgrove_PokemonCenter_1F_Text_Planter_DE
 	.4byte Mossgrove_PokemonCenter_1F_Text_Twin_DE
 	.4byte Mossgrove_Text_ArenaDoor_DE
 	.4byte Mossgrove_Text_ArenaGuide_DE
@@ -2274,8 +2280,16 @@ gTourmalineDialogueDe::
 	.4byte Mossgrove_Text_CorvinAfter_DE
 	.4byte Mossgrove_Text_CorvinArena_DE
 	.4byte Mossgrove_Text_CorvinDefeat_DE
+	.4byte Mossgrove_Text_CorvinHeals_DE
 	.4byte Mossgrove_Text_CorvinIntro_DE
+	.4byte Mossgrove_Text_CorvinWaits_DE
 	.4byte Mossgrove_Text_Hoothoot_DE
+	.4byte Mossgrove_Text_LinneaAfter_DE
+	.4byte Mossgrove_Text_LinneaDefeat_DE
+	.4byte Mossgrove_Text_LinneaGoodbye_DE
+	.4byte Mossgrove_Text_LinneaHeals_DE
+	.4byte Mossgrove_Text_LinneaIntro_DE
+	.4byte Mossgrove_Text_LinneaReady_DE
 	.4byte Mossgrove_Text_OldMan_DE
 	.4byte Mossgrove_Text_Shroomish_DE
 	.4byte Mossgrove_Text_SignArena_DE
@@ -8307,6 +8321,10 @@ CoraliaIsle_Lab_Text_Glass_DE:
 	.string "Ein kleiner Wald hinter Glas. Unter den\n"
 	.string "Blättern schläft etwas.$"
 
+CoraliaIsle_Lab_Text_Globe_DE:
+	.string "Ein Globus. ETERNIA ist darauf so klein,\n"
+	.string "dass dein Daumen es ganz verdeckt.$"
+
 CoraliaIsle_Lab_Text_GoAndExplore_DE:
 	.string "Die Wege zum Leuchtturm und nach\n"
 	.string "MOOSHAIN stehen euch jetzt offen.\p"
@@ -8378,6 +8396,11 @@ CoraliaIsle_Lab_Text_ThreePokemon_DE:
 	.string "sich schon auf euch.\p"
 	.string "{PLAYER}, du fängst an. Tritt an den\n"
 	.string "Tisch und lass dir Zeit!$"
+
+CoraliaIsle_Lab_Text_Tubes_DE:
+	.string "In den Glasröhren blubbert etwas. Auf\n"
+	.string "dem Etikett steht: “Mondwasser. Nicht\l"
+	.string "trinken!”$"
 
 CoraliaIsle_Lab_Text_Welcome_DE:
 	.string "Ah, {PLAYER}! Jetzt sind wir vollzählig.\n"
@@ -19693,6 +19716,10 @@ Mossgrove_House4_Text_Sister_DE:
 	.string "Vor der Reise hat sie jede Nacht da\n"
 	.string "draußen trainiert, sogar bei Regen.$"
 
+Mossgrove_Mart_Text_Barrel_DE:
+	.string "Ein Fass voller frischer Beeren. Dir\n"
+	.string "knurrt der Magen.$"
+
 Mossgrove_Mart_Text_Camper_DE:
 	.string "Davon habe ich viel zu viele gekauft.\n"
 	.string "Auf unserer Insel sieht man die\l"
@@ -19704,15 +19731,28 @@ Mossgrove_Mart_Text_CamperAfter_DE:
 	.string "meisten POKéMON im Gras. Da lohnt sich\l"
 	.string "ein SCHUTZ.$"
 
+Mossgrove_Mart_Text_Shelf_DE:
+	.string "POKéBÄLLE, Medizin und\n"
+	.string "Beerenmarmelade. Alle Regale sind aus\l"
+	.string "Windbruchholz gebaut.$"
+
 Mossgrove_Mart_Text_Woman_DE:
 	.string "NESTBÄLLE sind wie gemacht für junge\n"
 	.string "POKéMON. Genau richtig für unseren\l"
 	.string "Wald!$"
 
+Mossgrove_PokemonCenter_1F_Text_Fireplace_DE:
+	.string "Das Feuer knistert. Es duftet nach Harz\n"
+	.string "und gerösteten Maronen.$"
+
 Mossgrove_PokemonCenter_1F_Text_Hiker_DE:
 	.string "Dieser Duft nach Moos und frischem\n"
 	.string "Holz… Ich wollte eine Nacht bleiben,\l"
 	.string "jetzt ist es schon eine Woche!$"
+
+Mossgrove_PokemonCenter_1F_Text_Planter_DE:
+	.string "Beerensträucher. Auf einem Schildchen\n"
+	.string "steht: “Für hungrige POKéMON”$"
 
 Mossgrove_PokemonCenter_1F_Text_Twin_DE:
 	.string "Meine Schwester wohnt an der Küste.\n"
@@ -19761,16 +19801,53 @@ Mossgrove_Text_CorvinDefeat_DE:
 	.string "Das… war in meinem Plan nicht\n"
 	.string "vorgesehen.$"
 
+Mossgrove_Text_CorvinHeals_DE:
+	.string "Warte. Einen Sieg gegen ein müdes Team\n"
+	.string "will ich nicht.\p"
+	.string "Hier, heil erst deine POKéMON.$"
+
 Mossgrove_Text_CorvinIntro_DE:
-	.string "Da bist du ja, {PLAYER}. Ich habe\n"
-	.string "gewartet.\p"
 	.string "Seit dem LABOR bin ich jeden einzelnen\n"
-	.string "Zug durchgegangen. Diesmal bin ich\l"
-	.string "vorbereitet!$"
+	.string "Zug durchgegangen, {PLAYER}. Diesmal\l"
+	.string "bin ich vorbereitet!$"
+
+Mossgrove_Text_CorvinWaits_DE:
+	.string "Ich habe nicht gewettet. Ich habe nur\n"
+	.string "gesagt, dass ich gewinne.$"
 
 Mossgrove_Text_Hoothoot_DE:
 	.string "{TM_NAME}HOOTHOOT: Huuu-hu.\p"
 	.string "Es steht auf einem Bein. Ob es schläft?$"
+
+Mossgrove_Text_LinneaAfter_DE:
+	.string "Mensch, seid ihr stark geworden!\n"
+	.string "CORVIN, du bist dran. Viel Glück!$"
+
+Mossgrove_Text_LinneaDefeat_DE:
+	.string "Oh! Da schmilzt mein Erdbeereis dahin!$"
+
+Mossgrove_Text_LinneaGoodbye_DE:
+	.string "Dann darf {PLAYER} das Eis aussuchen!\p"
+	.string "Ich laufe zurück zum Leuchtturm, ich\n"
+	.string "will den Sonnenuntergang sehen. Aber\l"
+	.string "vorher heile ich noch schnell deine\l"
+	.string "POKéMON!$"
+
+Mossgrove_Text_LinneaHeals_DE:
+	.string "Ich fange an! Aber deine POKéMON sind\n"
+	.string "ja ganz müde von dem langen Weg.\l"
+	.string "Haltet still, ich kümmere mich um sie!$"
+
+Mossgrove_Text_LinneaIntro_DE:
+	.string "{PLAYER}! Du hast es durch den Wald\n"
+	.string "geschafft! Ist es nicht wunderschön\l"
+	.string "hier?\p"
+	.string "CORVIN und ich haben gewettet: Wer\n"
+	.string "dich besiegt, darf das Eis aussuchen!$"
+
+Mossgrove_Text_LinneaReady_DE:
+	.string "Alle fit! Jetzt zeigt mal, was ihr\n"
+	.string "gelernt habt!$"
 
 Mossgrove_Text_OldMan_DE:
 	.string "Unsere Großeltern haben MOOSHAIN\n"

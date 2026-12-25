@@ -2,7 +2,7 @@
   "id": "MAP_MOSSGROVE",
   "name": "Mossgrove",
   "layout": "LAYOUT_TM_GROVE",
-  "music": "MUS_TM_CORALIA_FOREST",
+  "music": "MUS_TM_MOSSGROVE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MOSSGROVE",
   "requires_flash": false,
@@ -22,8 +22,8 @@
   ],
   "object_events": [
     {
-      "local_id": "LOCALID_MOSSGROVE_CORVIN",
-      "graphics_id": "OBJ_EVENT_GFX_CORVIN",
+      "local_id": "LOCALID_MOSSGROVE_LINNEA",
+      "graphics_id": "OBJ_EVENT_GFX_LINNEA",
       "x": 6,
       "y": 18,
       "elevation": 3,
@@ -32,7 +32,21 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Mossgrove_EventScript_Corvin",
+      "script": "Mossgrove_EventScript_Rivals",
+      "flag": "FLAG_TEMP_HIDE_LINNEA"
+    },
+    {
+      "local_id": "LOCALID_MOSSGROVE_CORVIN",
+      "graphics_id": "OBJ_EVENT_GFX_CORVIN",
+      "x": 7,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Mossgrove_EventScript_Rivals",
       "flag": "FLAG_TEMP_HIDE_CORVIN"
     },
     {
@@ -77,8 +91,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
-      "x": 8,
-      "y": 19,
+      "x": 10,
+      "y": 21,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -247,39 +261,57 @@
   "coord_events": [
     {
       "type": "trigger",
-      "x": 3,
+      "x": 1,
       "y": 16,
       "elevation": 3,
       "var": "VAR_CORALIA_LAB",
       "var_value": "3",
-      "script": "Mossgrove_EventScript_CorvinTrigger0"
+      "script": "Mossgrove_EventScript_RivalsTrigger0"
     },
     {
       "type": "trigger",
-      "x": 3,
+      "x": 1,
       "y": 17,
       "elevation": 3,
       "var": "VAR_CORALIA_LAB",
       "var_value": "3",
-      "script": "Mossgrove_EventScript_CorvinTrigger1"
+      "script": "Mossgrove_EventScript_RivalsTrigger1"
     },
     {
       "type": "trigger",
-      "x": 3,
+      "x": 1,
       "y": 18,
       "elevation": 3,
       "var": "VAR_CORALIA_LAB",
       "var_value": "3",
-      "script": "Mossgrove_EventScript_CorvinTrigger2"
+      "script": "Mossgrove_EventScript_RivalsTrigger2"
     },
     {
       "type": "trigger",
-      "x": 3,
+      "x": 1,
       "y": 19,
       "elevation": 3,
       "var": "VAR_CORALIA_LAB",
       "var_value": "3",
-      "script": "Mossgrove_EventScript_CorvinTrigger3"
+      "script": "Mossgrove_EventScript_RivalsTrigger3"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 20,
+      "elevation": 3,
+      "var": "VAR_CORALIA_LAB",
+      "var_value": "3",
+      "script": "Mossgrove_EventScript_RivalsTrigger4"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 21,
+      "elevation": 3,
+      "var": "VAR_CORALIA_LAB",
+      "var_value": "3",
+      "script": "Mossgrove_EventScript_RivalsTrigger5"
     }
   ],
   "bg_events": [

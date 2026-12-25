@@ -1,6 +1,6 @@
 """Tourmaline: the laboratory of PROF. ZEDER in the village and the two rivals from CORALIA ISLE. Imported by routes.py.
    VAR_CORALIA_LAB  0: nothing yet, 1: LINNEA has called the player, 2: may choose a POKéMON, 3: has POKéMON and POKéDEX,
-                    4: has beaten CORVIN in MOSSGROVE,
+                    4: has beaten LINNEA and CORVIN in MOSSGROVE,
                     9: a game from the time before the laboratory that has already left the isle"""
 from mapkit import *
 
@@ -131,9 +131,9 @@ def write_lab():
         obj('CORVIN', 8, 6, 'FACE_UP', '@Corvin', 'FLAG_TEMP_HIDE_CORVIN', C)] +
         [obj('ITEM_BALL', 5 + i, 4, 'FACE_DOWN', '@Ball' + KIND[i], 'FLAG_TEMP_HIDE_BALLS', BALLS[i]) for i in range(3)] +
         [obj('SCIENTIST_1', 10, 8, 'LOOK_AROUND', '@Aide')],
-        [sign(x, 2, '@Books') for x in (0, 1, 2)] + [sign(x, 2, '@Machine') for x in (10, 11, 12)] + [sign(x, 2, '@Map') for x in (4, 5, 7, 8)] + [sign(x, y, '@Glass') for x in (0, 1, 2) for y in (6, 7)] +
+        [sign(x, 2, '@Books') for x in (0, 1, 2)] + [sign(x, 2, '@Machine') for x in (10, 11, 12)] + [sign(x, 2, '@Map') for x in (4, 5, 7, 8)] + [sign(x, y, '@Glass') for x in (0, 1, 2) for y in (6, 7)] + [sign(x, 9, '@Tubes') for x in (0, 1)] + [sign(12, 9, '@Globe')] +
         [sign(x, y, '@Computer') for x in (10, 11, 12) for y in (5, 6)],
-        music='MUS_BIRCH_LAB', coords=[dict(type='trigger', x=x, y=9, elevation=3, var='VAR_CORALIA_LAB', var_value='2', script='@Leave') for x in range(13)])
+        music='MUS_TM_LAB', coords=[dict(type='trigger', x=x, y=9, elevation=3, var='VAR_CORALIA_LAB', var_value='2', script='@Leave') for x in range(13)])
     code = r'''
 @@_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
@@ -299,7 +299,7 @@ def write_lab():
 	msgbox @@_Text_AideAlone, MSGBOX_DEFAULT
 	release
 	end
-''' + ''.join('\n@@_EventScript_%s::\n\tmsgbox @@_Text_%s, MSGBOX_SIGN\n\tend\n' % (n, n) for n in ('Books', 'Machine', 'Map', 'Glass', 'Computer')) + \
+''' + ''.join('\n@@_EventScript_%s::\n\tmsgbox @@_Text_%s, MSGBOX_SIGN\n\tend\n' % (n, n) for n in ('Books', 'Machine', 'Map', 'Glass', 'Computer', 'Tubes', 'Globe')) + \
         ''.join(rival_takes(C, 'Corvin', i, 8) + rival_takes(L, 'Linnea', i, 4) for i in range(3))
     write_scripts(LAB, code + movements(), TEXTS)
 
@@ -349,10 +349,12 @@ TEXTS = [
     ('Machine', "A machine with a lot of little lamps. It hums softly to itself.", "Eine Maschine mit vielen kleinen Lampen. Sie summt leise vor sich hin."),
     ('Map', "A map of CORALIA ISLE. Somebody has marked the lighthouse with a red cross.\\p“Measured strange light at night!”", "Eine Karte der INSEL CORALIA. Jemand hat den Leuchtturm rot angekreuzt.\\p“Nachts seltsames Licht gemessen!”"),
     ('Glass', "A little forest behind glass. Something is asleep under the leaves.", "Ein kleiner Wald hinter Glas. Unter den Blättern schläft etwas."),
+    ('Tubes', "Something bubbles in the glass tubes. The label says: “Moon water. Do not drink!”", "In den Glasröhren blubbert etwas. Auf dem Etikett steht: “Mondwasser. Nicht trinken!”"),
+    ('Globe', "A globe. ETERNIA is so small on it that your thumb covers it completely.", "Ein Globus. ETERNIA ist darauf so klein, dass dein Daumen es ganz verdeckt."),
     ('Computer', "“Dear colleague, the shadow has been seen again…”\\pBetter not read any further.", "“Werter Kollege, der Schatten wurde wieder gesehen…”\\pMan sollte lieber nicht weiterlesen."),
 ]
 
-# ------------------------------------------------------------------ LINNEA at the lighthouse and CORVIN in MOSSGROVE
+# ------------------------------------------------------------------ LINNEA at the lighthouse and both rivals in MOSSGROVE
 
 SHOW = '''
 @@_EventScript_ShowRivals::
@@ -402,97 +404,102 @@ COAST_TEXTS = [
 ]
 
 
-def corvin_grove():
-    return SHOW % '''	call_if_not_defeated TRAINER_ISLE_CORVIN_2, @@_EventScript_CorvinAtEntrance
+GATE = 6    # the rows of the way into the village, from 24 on; the player and the rivals meet in the third one
+GL, GC = 'LOCALID_MOSSGROVE_LINNEA', 'LOCALID_MOSSGROVE_CORVIN'
+HEAL = '\tcall Common_EventScript_OutOfCenterPartyHeal\n'
+
+
+def rivals_grove():
+    """At the entrance of the village: first LINNEA, then CORVIN, and the team is healed before every battle.
+       Who loses against CORVIN only has to face him the next time."""
+    rows = ''.join("""
+@@_EventScript_RivalsTrigger%(r)d::
+	lockall
+	setvar VAR_0x8008, %(r)d
+	goto @@_EventScript_RivalsStop
+	end
+""" % dict(r=r) for r in range(GATE))
+    walk = ''.join('\n@@_EventScript_RivalsRow%d::\n%s\treturn\n' % (r, move(ME, *['walk_down' if r < 2 else 'walk_up'] * abs(r - 2) + ['walk_right'])) for r in range(GATE))
+    return SHOW % """	call_if_not_defeated TRAINER_ISLE_CORVIN_2, @@_EventScript_RivalsAtEntrance
 	call_if_defeated TRAINER_ISLE_CORVIN_2, @@_EventScript_CorvinAtArena
-''' + r'''
-@@_EventScript_CorvinAtEntrance::
+""" + """
+@@_EventScript_RivalsAtEntrance::
 	clearflag FLAG_TEMP_HIDE_CORVIN
+	clearflag FLAG_TEMP_HIDE_LINNEA
 	return
 
 @@_EventScript_CorvinAtArena::
 	clearflag FLAG_TEMP_HIDE_CORVIN_2
 	return
 
-@ The whole width of the way: nobody gets past him
-@@_EventScript_CorvinTrigger0::
-	lockall
-	setvar VAR_0x8008, 0
-	goto @@_EventScript_CorvinStops
-	end
-
-@@_EventScript_CorvinTrigger1::
-	lockall
-	setvar VAR_0x8008, 1
-	goto @@_EventScript_CorvinStops
-	end
-
-@@_EventScript_CorvinTrigger2::
-	lockall
-	setvar VAR_0x8008, 2
-	goto @@_EventScript_CorvinStops
-	end
-
-@@_EventScript_CorvinTrigger3::
-	lockall
-	setvar VAR_0x8008, 3
-	goto @@_EventScript_CorvinStops
-	end
-
-@@_EventScript_CorvinStops::
-	playbgm MUS_ENCOUNTER_BRENDAN, FALSE
-	applymovement LOCALID_MOSSGROVE_CORVIN, Common_Movement_ExclamationMark
+@ The whole width of the way: nobody gets past them
+""" + rows + """
+@@_EventScript_RivalsStop::
+	playse SE_PIN
+	applymovement %s, Common_Movement_ExclamationMark
+	applymovement %s, Common_Movement_ExclamationMark
 	waitmovement 0
-''' + move('LOCALID_MOSSGROVE_CORVIN', 'walk_left', 'walk_left') + WAIT + '''	call_if_eq VAR_0x8008, 0, @@_EventScript_CorvinRow0
-	call_if_eq VAR_0x8008, 1, @@_EventScript_CorvinRow1
-	call_if_eq VAR_0x8008, 3, @@_EventScript_CorvinRow3
-''' + move('LOCALID_MOSSGROVE_CORVIN', LEFT) + move(ME, RIGHT) + WAIT + '''	goto @@_EventScript_CorvinFights
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+""" % (GL, GC) + ''.join('\tcall_if_eq VAR_0x8008, %d, @@_EventScript_RivalsRow%d\n' % (r, r) for r in range(GATE)) + \
+        move(GL, *['walk_left'] * 3) + move(GC, *['walk_left'] * 3) + WAIT + '\tcall_if_not_defeated TRAINER_ISLE_LINNEA_2, @@_EventScript_LinneaFights\n' + \
+        move(GL, 'walk_up', DOWN) + move(GC, 'walk_up', 'walk_left') + WAIT + """	goto @@_EventScript_CorvinFights
 	end
-
-@@_EventScript_CorvinRow0::
-''' + move('LOCALID_MOSSGROVE_CORVIN', 'walk_up', 'walk_up') + WAIT + '''	return
-
-@@_EventScript_CorvinRow1::
-''' + move('LOCALID_MOSSGROVE_CORVIN', 'walk_up') + WAIT + '''	return
-
-@@_EventScript_CorvinRow3::
-''' + move('LOCALID_MOSSGROVE_CORVIN', 'walk_down') + WAIT + r'''	return
-
-@@_EventScript_Corvin::
+""" + walk + """
+@@_EventScript_LinneaFights::
+""" + say('LINNEA', 'LinneaIntro') + say('CORVIN', 'CorvinWaits') + say('LINNEA', 'LinneaHeals') + '\tclosemessage\n' + HEAL + say('LINNEA', 'LinneaReady') + """	closemessage
+	trainerbattle_no_intro TRAINER_ISLE_LINNEA_2, @@_Text_LinneaDefeat
 	lockall
-	applymovement LOCALID_MOSSGROVE_CORVIN, Common_Movement_FacePlayer
+""" + say('LINNEA', 'LinneaAfter') + """	closemessage
+	return
+
+@ In games from the time before the laboratory, the two wait here but do not stop anybody
+@@_EventScript_Rivals::
+	lockall
+	applymovement %s, Common_Movement_FacePlayer
+	applymovement %s, Common_Movement_FacePlayer
 	waitmovement 0
+	call_if_not_defeated TRAINER_ISLE_LINNEA_2, @@_EventScript_LinneaFights
 @@_EventScript_CorvinFights::
-''' + say('CORVIN', 'CorvinIntro') + r'''	closemessage
+""" % (GL, GC) + say('CORVIN', 'CorvinHeals') + '\tclosemessage\n' + HEAL + '\tplaybgm MUS_ENCOUNTER_BRENDAN, FALSE\n' + say('CORVIN', 'CorvinIntro') + """	closemessage
 	trainerbattle_no_intro TRAINER_ISLE_CORVIN_2, @@_Text_CorvinDefeat
 	lockall
-''' + say('CORVIN', 'CorvinAfter') + r'''	closemessage
-	fadescreen FADE_TO_BLACK
-	removeobject LOCALID_MOSSGROVE_CORVIN
+""" + say('CORVIN', 'CorvinAfter') + say('LINNEA', 'LinneaGoodbye') + '\tclosemessage\n' + HEAL + """	fadescreen FADE_TO_BLACK
+	removeobject %s
+	removeobject %s
+	setflag FLAG_TEMP_HIDE_LINNEA
 	setflag FLAG_TEMP_HIDE_CORVIN
 	clearflag FLAG_TEMP_HIDE_CORVIN_2
 	addobject LOCALID_MOSSGROVE_CORVIN_2
-	call_if_eq VAR_CORALIA_LAB, 3, @@_EventScript_CorvinDone
+	call_if_eq VAR_CORALIA_LAB, 3, @@_EventScript_RivalsDone
 	delay 20
 	fadescreen FADE_FROM_BLACK
 	releaseall
 	end
 
-@@_EventScript_CorvinDone::
+@@_EventScript_RivalsDone::
 	setvar VAR_CORALIA_LAB, 4
 	return
 
 @@_EventScript_CorvinArena::
 	lock
 	faceplayer
-''' + say('CORVIN', 'CorvinArena') + '\tclosemessage\n\tapplymovement LOCALID_MOSSGROVE_CORVIN_2, Common_Movement_FaceOriginalDirection\n\twaitmovement 0\n\trelease\n\tend\n' + movements()
+""" % (GL, GC) + say('CORVIN', 'CorvinArena') + '\tclosemessage\n\tapplymovement LOCALID_MOSSGROVE_CORVIN_2, Common_Movement_FaceOriginalDirection\n\twaitmovement 0\n\trelease\n\tend\n' + movements()
 
 
 GROVE_TEXTS = [
-    ('CorvinIntro', "There you are, {PLAYER}. I've been waiting.\\pSince the LAB, I've been thinking about every single move. This time I'm prepared!",
-     "Da bist du ja, {PLAYER}. Ich habe gewartet.\\pSeit dem LABOR bin ich jeden einzelnen Zug durchgegangen. Diesmal bin ich vorbereitet!"),
+    ('LinneaIntro', "{PLAYER}! You've made it through the woods! Isn't it lovely here?\\pCORVIN and I made a bet: whoever beats you may choose the ice cream!",
+     "{PLAYER}! Du hast es durch den Wald geschafft! Ist es nicht wunderschön hier?\\pCORVIN und ich haben gewettet: Wer dich besiegt, darf das Eis aussuchen!"),
+    ('CorvinWaits', "I didn't bet. I only said that I'd win.", "Ich habe nicht gewettet. Ich habe nur gesagt, dass ich gewinne."),
+    ('LinneaHeals', "I'll go first! But your POKéMON look tired from the long way. Hold still, I'll take care of them!", "Ich fange an! Aber deine POKéMON sind ja ganz müde von dem langen Weg. Haltet still, ich kümmere mich um sie!"),
+    ('LinneaReady', "All fit! Now show us what the two of you have learned!", "Alle fit! Jetzt zeigt mal, was ihr gelernt habt!"),
+    ('LinneaDefeat', "Oh! There goes my strawberry ice cream!", "Oh! Da schmilzt mein Erdbeereis dahin!"),
+    ('LinneaAfter', "Wow, you've become so strong! CORVIN, it's your turn. Good luck!", "Mensch, seid ihr stark geworden! CORVIN, du bist dran. Viel Glück!"),
+    ('CorvinHeals', "Wait. I don't want a win against a tired team.\\pHere, heal your POKéMON first.", "Warte. Einen Sieg gegen ein müdes Team will ich nicht.\\pHier, heil erst deine POKéMON."),
+    ('CorvinIntro', "Since the LAB, I've been thinking about every single move, {PLAYER}. This time I'm prepared!", "Seit dem LABOR bin ich jeden einzelnen Zug durchgegangen, {PLAYER}. Diesmal bin ich vorbereitet!"),
     ('CorvinDefeat', "That… wasn't part of my plan.", "Das… war in meinem Plan nicht vorgesehen."),
     ('CorvinAfter', "Hmpf. You're getting better. That annoys me.\\pMy grandfather was the LEADER of the GYM here. One day, my name will be on the sign.\\pI'll go and have a look at it now.",
      "Hmpf. Du wirst besser. Das ärgert mich.\\pMein Großvater hat früher die ARENA hier geleitet. Eines Tages steht mein Name auf dem Schild.\\pIch gehe sie mir jetzt ansehen."),
+    ('LinneaGoodbye', "Then {PLAYER} gets to choose the ice cream!\\pI'll run back to the lighthouse, I want to see the sunset. But first, let me heal your POKéMON once more!",
+     "Dann darf {PLAYER} das Eis aussuchen!\\pIch laufe zurück zum Leuchtturm, ich will den Sonnenuntergang sehen. Aber vorher heile ich noch schnell deine POKéMON!"),
     ('CorvinArena', "Closed. Of all days.\\pThen I'll train in the woods until it opens. And you'll still be my first opponent!", "Geschlossen. Ausgerechnet heute.\\pDann trainiere ich eben im Wald, bis sie öffnet. Und du bleibst trotzdem mein erster Gegner!"),
 ]

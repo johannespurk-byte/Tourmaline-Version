@@ -6,7 +6,11 @@
   mus_tm_coralia_home.mid   the same tune as a lullaby for the house, without waves
   mus_tm_nightmare.mid      a dark drone with a heartbeat
   mus_tm_coralia_beach.mid  the beaches: marimba and plucked strings in G major, 112 BPM, with waves
-  mus_tm_coralia_forest.mid the way inland and MOSSGROVE: flute, harp and soft strings in D dorian, 84 BPM
+  mus_tm_coralia_forest.mid the way inland: flute, harp and soft strings in D dorian, 84 BPM
+  mus_tm_mossgrove.mid      MOSSGROVE: a village waltz for oboe, flute and plucked strings in D major, 126 BPM
+  mus_tm_grove_center.mid   its POKeMON CENTER: glockenspiel and piano by the fireplace, F major, 96 BPM
+  mus_tm_grove_mart.mid     its POKeMART: a cheerful xylophone in G major, 132 BPM
+  mus_tm_lab.mid            the laboratory of PROF. ZEDER: curious and a little mysterious, A minor, 104 BPM
 Run from the repository root. The entries in songs.h, song_table.inc, midi.cfg and direct_sound_data.inc are made here, too."""
 import math
 import os
@@ -18,8 +22,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from make_music import Track, CHORDS, TPQ, midi_note, tone, chord_tones, tempo_ev, timesig_ev, write_midi, write_voicegroup, KICK, HIHAT
 
 RATE = 10512
-SONGS = ['mus_tm_coralia', 'mus_tm_coralia_home', 'mus_tm_nightmare', 'mus_tm_coralia_beach', 'mus_tm_coralia_forest']
-CHORDS.update({'Ddim': ['D', 'F', 'Ab'], 'Ebm': ['Eb', 'Gb', 'Bb']})
+SONGS = ['mus_tm_coralia', 'mus_tm_coralia_home', 'mus_tm_nightmare', 'mus_tm_coralia_beach', 'mus_tm_coralia_forest',
+         'mus_tm_mossgrove', 'mus_tm_grove_center', 'mus_tm_grove_mart', 'mus_tm_lab']
+CHORDS.update({'Ddim': ['D', 'F', 'Ab'], 'Ebm': ['Eb', 'Gb', 'Bb'], 'Bm': ['B', 'D', 'F#'], 'Em': ['E', 'G', 'B'], 'G': ['G', 'B', 'D']})
 
 
 def waves():
@@ -237,6 +242,180 @@ def forest():
                [tempo_ev(0, 84), timesig_ev(0, 4, 2), (bt(3), b'\xff\x06\x01['), (end, b'\xff\x06\x01]')])
 
 
+# ------------------------------------------------------------------ MOSSGROVE and the laboratory
+
+def check(mel, harm, units):
+    assert len(mel) == len(harm)
+    for m in mel:
+        assert sum(int(t.split(':')[1]) for t in m.split()) == units, m
+
+
+def finish(name, tracks, bpm, start, end, num=4):
+    write_midi('sound/songs/midi/%s.mid' % name, tracks, [tempo_ev(0, bpm), timesig_ev(0, num, 2), (start, b'\xff\x06\x01['), (end, b'\xff\x06\x01]')])
+
+
+GROVE = ['F#5:2 A5:2 D6:2', 'C#6:3 B5:1 A5:2', 'B5:2 G5:2 E5:2', 'A5:4 r:2', 'F#5:2 A5:2 F#5:2', 'G5:3 F#5:1 E5:2', 'D5:2 E5:2 F#5:2', 'E5:4 r:2',
+         'F#5:2 A5:2 D6:2', 'C#6:3 D6:1 E6:2', 'D6:2 B5:2 G5:2', 'B5:2 A5:4', 'G5:2 B5:2 A5:2', 'F#5:3 E5:1 D5:2', 'E5:2 F#5:2 E5:2', 'D5:5 r:1',
+         'B5:3 C#6:1 D6:2', 'A5:4 F#5:2', 'G5:3 A5:1 B5:2', 'F#5:5 r:1', 'E5:2 G5:2 B5:2', 'A5:3 G5:1 F#5:2', 'E5:2 D5:2 E5:2', 'A5:5 r:1',
+         'B5:3 C#6:1 D6:2', 'F#6:3 E6:1 D6:2', 'E6:2 C#6:2 A5:2', 'B5:5 r:1', 'G5:2 A5:2 B5:2', 'A5:2 D5:2 F#5:2', 'E5:3 F#5:1 E5:2', 'D5:5 r:1']
+GROVE_HARM = ['D', 'A', 'G', 'D', 'D', 'Em', 'Bm', 'A', 'D', 'A', 'G', 'D', 'G', 'D', 'A', 'D',
+              'G', 'D', 'Em', 'Bm', 'Em', 'D', 'Em', 'A', 'G', 'D', 'A', 'Bm', 'G', 'D', 'A', 'D']
+
+
+def mossgrove():
+    check(GROVE, GROVE_HARM, 6)
+    bar = 3 * TPQ
+    chords = ['D', 'G', 'D', 'A'] + GROVE_HARM * 2
+    obo = Track(0, 'oboe', 66, 58, 'oboe')
+    flu = Track(1, 'flute', 76, 72, 'flute')
+    pz = Track(2, 'pizz', 70, 84, 'pizzicato')
+    hrp = Track(3, 'harp', 70, 44, 'harp')
+    bas = Track(4, 'fretless', 80, 64, 'bass')
+    stg = Track(5, 'strings', 44, 74, 'strings')
+    bel = Track(6, 'glock', 46, 92, 'dewdrops')
+    for i, m in enumerate(GROVE):
+        first, second = (4 + i) * bar, (36 + i) * bar
+        (obo if i < 16 else flu).line(first, m, E, 78, gate=.93)
+        flu.line(second, m, E, 82, gate=.95)
+        if i < 16:                                        # the second time, the oboe sings a third voice below
+            ct = chord_tones(GROVE_HARM[i], midi_note('E4'), 2)
+            obo.note(second, ct[1], bar - 6, 56)
+        else:
+            obo.line(second, m, E, 58, transpose=-12, gate=.93)
+    for b, c in enumerate(chords):
+        t = b * bar
+        r = tone(CHORDS[c][0], midi_note('C3'))
+        ct = chord_tones(c, midi_note('F#4'), 3)
+        bas.note(t, r if b % 2 == 0 or r + 7 > midi_note('E3') + 5 else r + 7, 2 * E, 84)
+        for beat in (1, 2):
+            for n in ct[:2]:
+                pz.note(t + beat * TPQ, n, E, 66 if beat == 1 else 54)
+        if b < 4 or b >= 20:
+            for k, n in enumerate((ct[0], ct[1], ct[2], ct[0] + 12, ct[2], ct[1])):
+                hrp.note(t + k * E, n, 2 * E, 56 if k == 0 else 44)
+        if b >= 20:
+            for n in ct[:2]:
+                stg.note(t, n, bar - 3, 50)
+        if b % 4 == 3:
+            for k, n in enumerate((ct[2], ct[1], ct[0])):
+                bel.note(t + bar - (3 - k) * E, n + 12, TPQ, 58 - 8 * k)
+    finish('mus_tm_mossgrove', [obo, flu, pz, hrp, bas, stg, bel], 126, 4 * bar, len(chords) * bar, 3)
+
+
+CENTER = ['A5:3 G5:1 F5:2 G5:2', 'A5:2 C6:2 A5:4', 'Bb5:3 A5:1 G5:2 F5:2', 'G5:6 r:2', 'A5:3 G5:1 F5:2 G5:2', 'A5:2 D6:2 C6:4', 'Bb5:2 A5:2 G5:2 E5:2', 'F5:6 r:2',
+          'D6:3 C6:1 Bb5:4', 'C6:3 Bb5:1 A5:4', 'G5:2 A5:2 Bb5:2 D6:2', 'C6:6 r:2', 'D6:3 C6:1 Bb5:2 G5:2', 'A5:2 C6:2 F5:4', 'G5:2 Bb5:2 A5:2 G5:2', 'F5:6 r:2']
+CENTER_HARM = ['F', 'Dm', 'Bb', 'C', 'Dm', 'F', 'C7', 'F', 'Bb', 'F', 'Gm', 'C', 'Gm', 'F', 'C7', 'F']
+
+
+def center():
+    check(CENTER, CENTER_HARM, 8)
+    chords = ['F', 'C7'] + CENTER_HARM * 2
+    glo = Track(0, 'glock', 62, 72, 'glockenspiel')
+    pia = Track(1, 'piano', 70, 54, 'piano')
+    bas = Track(2, 'fretless', 80, 64, 'bass')
+    stg = Track(3, 'strings', 44, 78, 'strings')
+    flu = Track(4, 'flute', 70, 60, 'flute')
+    drm = Track(5, 'drums', 30, 64, 'shaker')
+    for i, m in enumerate(CENTER):
+        glo.line(bt(3 + i), m, E, 74, gate=.98)
+        flu.line(bt(19 + i), m, E, 74, gate=.95)
+        if i >= 8:
+            glo.line(bt(19 + i), m, E, 48, gate=.98)
+    for b, c in enumerate(chords, 1):
+        t = bt(b)
+        r = tone(CHORDS[c][0], midi_note('C3'))
+        ct = chord_tones(c, midi_note('C4'), 3)
+        for k, n in enumerate((ct[0], ct[2], ct[1], ct[2]) * 2):        # a rocking left hand
+            pia.note(t + k * E, n, E + 4, 62 if k % 4 == 0 else 48)
+        bas.note(t, r, 3 * E, 80); bas.note(t + 3 * E, r, E, 56); bas.note(t + 2 * TPQ, r + 7 if r + 7 <= midi_note('G3') else r - 5, 2 * TPQ - 4, 70)
+        if b > 10:
+            for n in ct[:2]:
+                stg.note(t, n + 12, BAR - 3, 48)
+        if b > 2:
+            for k in range(8):
+                drm.note(t + k * E, HIHAT, S, 44 if k % 4 == 2 else 26)
+    finish('mus_tm_grove_center', [glo, pia, bas, stg, flu, drm], 96, bt(3), bt(len(chords) + 1))
+
+
+MART = ['D5:1 r:1 G5:1 r:1 B5:2 A5:1 G5:1', 'A5:1 r:1 E5:1 r:1 A5:4', 'C6:1 r:1 B5:1 r:1 A5:2 G5:1 A5:1', 'B5:3 G5:1 D5:4',
+        'D5:1 r:1 G5:1 r:1 B5:2 C6:1 D6:1', 'E6:2 D6:1 C6:1 A5:4', 'B5:1 C6:1 B5:1 A5:1 G5:2 F#5:2', 'G5:4 r:4',
+        'E6:2 r:1 D6:1 C6:2 B5:1 C6:1', 'D6:2 r:1 B5:1 G5:4', 'C6:2 r:1 B5:1 A5:2 G5:1 A5:1', 'B5:2 D6:2 r:4',
+        'E6:2 r:1 D6:1 C6:2 E6:2', 'D6:2 B5:2 G5:2 B5:2', 'A5:1 B5:1 C6:1 B5:1 A5:2 F#5:2', 'G5:4 r:4']
+MART_HARM = ['G', 'Am', 'D7', 'G', 'G', 'Am', 'D7', 'G', 'C', 'G', 'Am', 'G', 'C', 'G', 'D7', 'G']
+
+
+def mart():
+    check(MART, MART_HARM, 8)
+    chords = ['G', 'D7'] + MART_HARM * 2
+    xyl = Track(0, 'xylo', 74, 72, 'xylophone')
+    pz = Track(1, 'pizz', 68, 50, 'pizzicato')
+    pia = Track(2, 'piano', 58, 84, 'piano')
+    bas = Track(3, 'fretless', 84, 64, 'bass')
+    flu = Track(4, 'flute', 64, 58, 'flute')
+    drm = Track(5, 'drums', 46, 64, 'drums')
+    for i, m in enumerate(MART):
+        xyl.line(bt(3 + i), m, E, 86, gate=.8)
+        flu.line(bt(19 + i), m, E, 76, gate=.75)
+        xyl.line(bt(19 + i), m, E, 62, transpose=-12, gate=.8)
+    for b, c in enumerate(chords, 1):
+        t = bt(b)
+        r = tone(CHORDS[c][0], midi_note('C3'))
+        ct = chord_tones(c, midi_note('E4'), 3)
+        for beat, n in enumerate((r, r + 7, r, r + 7) if r + 7 <= midi_note('A3') else (r, r - 5, r, r - 5)):
+            bas.note(t + beat * TPQ, n, E, 86 if beat % 2 == 0 else 72)
+            for q in ct[:3]:
+                pia.note(t + beat * TPQ + E, q, S, 58)
+        if b > 2 and b % 4 == 2:                            # an answer at the end of every phrase
+            for k, n in enumerate((ct[0], ct[1], ct[2], ct[0] + 12)):
+                pz.note(t + 2 * TPQ + k * E, n + 12, S + 2, 74)
+        elif b > 18:
+            for k in (0, 3, 6):
+                pz.note(t + k * E, ct[k // 3] + 12, S + 2, 60)
+        for k in range(8):
+            drm.note(t + k * E, HIHAT, S, 60 if k % 2 else 34)
+        drm.note(t, KICK, E, 70); drm.note(t + 2 * TPQ, KICK, E, 60)
+    finish('mus_tm_grove_mart', [xyl, pz, pia, bas, flu, drm], 132, bt(3), bt(len(chords) + 1))
+
+
+LAB = ['A4:1 C5:1 E5:2 D5:1 C5:1 D5:2', 'E5:3 G5:1 E5:4', 'F5:2 E5:1 D5:1 C5:2 A4:2', 'B4:6 r:2', 'A4:1 C5:1 E5:2 D5:1 E5:1 G5:2', 'A5:3 G5:1 E5:4', 'F5:1 E5:1 D5:1 C5:1 D5:2 B4:2', 'C5:6 r:2',
+       'A5:2 G5:1 A5:1 C6:2 A5:2', 'G5:3 E5:1 G5:4', 'F5:2 E5:1 F5:1 A5:2 F5:2', 'E5:6 r:2', 'F5:2 A5:2 C6:2 B5:1 A5:1', 'G5:2 C6:2 E5:4', 'D5:1 E5:1 F5:1 A5:1 G5:2 B4:2', 'A4:6 r:2']
+LAB_HARM = ['Am', 'C', 'F', 'G', 'Am', 'Am', 'G', 'C', 'F', 'C', 'Dm', 'Am', 'F', 'C', 'G', 'Am']
+
+
+def laboratory():
+    check(LAB, LAB_HARM, 8)
+    chords = ['Am', 'F'] + LAB_HARM * 2
+    sq = Track(0, 'sq2', 34, 40, 'blinking lamps')
+    cel = Track(1, 'glock', 60, 82, 'glockenspiel')
+    pz = Track(2, 'pizz', 72, 56, 'pizzicato')
+    bas = Track(3, 'fretless', 82, 64, 'bass')
+    stg = Track(4, 'strings', 46, 74, 'strings')
+    flu = Track(5, 'flute', 72, 60, 'flute')
+    drm = Track(6, 'drums', 38, 64, 'drums')
+    for i, m in enumerate(LAB):
+        pz.line(bt(3 + i), m, E, 84, gate=.7)
+        cel.line(bt(3 + i), m, E, 56, transpose=12, gate=.9)
+        flu.line(bt(19 + i), m, E, 80, gate=.93)
+        if i >= 8:
+            pz.line(bt(19 + i), m, E, 56, gate=.7)
+    for b, c in enumerate(chords, 1):
+        t = bt(b)
+        r = tone(CHORDS[c][0], midi_note('C3'))
+        ct = chord_tones(c, midi_note('E4'), 3)
+        for k in range(16):
+            if k % 4 != 3:
+                sq.note(t + k * S, ct[(k * 2 + k // 4) % 3] + 12 * (k % 8 == 6), S - 1, 58 if k % 4 == 0 else 42)
+        bas.note(t, r, TPQ - 2, 84); bas.note(t + 3 * E, r, E - 2, 62); bas.note(t + 2 * TPQ, r + 12 if r + 12 < midi_note('C4') else r, E, 66); bas.note(t + 3 * TPQ, r + 7 if r + 7 <= midi_note('A3') else r - 5, TPQ - 4, 72)
+        if b > 10:
+            for n in ct[:2]:
+                stg.note(t, n, BAR - 3, 50)
+        if b > 2:
+            for k in range(8):
+                drm.note(t + k * E, HIHAT, S, 52 if k % 4 == 2 else 28)
+            drm.note(t, KICK, E, 56)
+    finish('mus_tm_lab', [sq, cel, pz, bas, stg, flu, drm], 104, bt(3), bt(len(chords) + 1))
+
+
 def register():
     p = 'sound/direct_sound_data.inc'
     t = open(p).read()
@@ -278,6 +457,10 @@ home()
 nightmare()
 beach()
 forest()
+mossgrove()
+center()
+mart()
+laboratory()
 write_voicegroup()
 register()
 print('island music written')

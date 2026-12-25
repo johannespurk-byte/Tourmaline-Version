@@ -348,6 +348,14 @@ CoraliaIsle_Lab_EventScript_Computer::
 	msgbox CoraliaIsle_Lab_Text_Computer, MSGBOX_SIGN
 	end
 
+CoraliaIsle_Lab_EventScript_Tubes::
+	msgbox CoraliaIsle_Lab_Text_Tubes, MSGBOX_SIGN
+	end
+
+CoraliaIsle_Lab_EventScript_Globe::
+	msgbox CoraliaIsle_Lab_Text_Globe, MSGBOX_SIGN
+	end
+
 CoraliaIsle_Lab_EventScript_CorvinTakesGrass::
 	applymovement LOCALID_CORALIA_LAB_CORVIN, CoraliaIsle_Lab_Movement_M23
 	waitmovement 0
@@ -611,12 +619,12 @@ CoraliaIsle_Lab_Movement_M34:
 	step_end
 
 CoraliaIsle_Lab_Text_LinneaThere:
-	tm_de 442
+	tm_de 443
 	.string "There you are! We've been waiting\n"
 	.string "for you!$"
 
 CoraliaIsle_Lab_Text_Welcome:
-	tm_de 453
+	tm_de 455
 	.string "Ah, {PLAYER}! Now we're all here.\n"
 	.string "Welcome to my LAB!\p"
 	.string "I'm CEDAR. All of ETERNIA calls me\n"
@@ -639,11 +647,11 @@ CoraliaIsle_Lab_Text_CorvinHurry:
 	.string "get to the POKéMON, PROF?$"
 
 CoraliaIsle_Lab_Text_LinneaPatience:
-	tm_de 441
+	tm_de 442
 	.string "CORVIN! Don't be so impatient!$"
 
 CoraliaIsle_Lab_Text_ThreePokemon:
-	tm_de 452
+	tm_de 453
 	.string "Ho, ho! That's how I was at your\n"
 	.string "age.\p"
 	.string "There are three POKéMON on the\n"
@@ -669,7 +677,7 @@ CoraliaIsle_Lab_Text_FromTheFront:
 	.string "table, please.$"
 
 CoraliaIsle_Lab_Text_TakeYourTime:
-	tm_de 451
+	tm_de 452
 	.string "Take your time. A choice like this\n"
 	.string "is only made once.$"
 
@@ -695,7 +703,7 @@ CoraliaIsle_Lab_Text_ChooseWater:
 	.string "Shall it be your partner?$"
 
 CoraliaIsle_Lab_Text_Received:
-	tm_de 449
+	tm_de 450
 	.string "{PLAYER} received {STR_VAR_1} from\n"
 	.string "PROF. CEDAR!$"
 
@@ -706,13 +714,13 @@ CoraliaIsle_Lab_Text_CorvinTook:
 	.string "chart, {PLAYER}.$"
 
 CoraliaIsle_Lab_Text_LinneaTook:
-	tm_de 443
+	tm_de 444
 	.string "Then you belong to me! Hello,\n"
 	.string "{STR_VAR_1}!\p"
 	.string "Oh, look! It winked at me!$"
 
 CoraliaIsle_Lab_Text_Partners:
-	tm_de 447
+	tm_de 448
 	.string "Splendid! Three TRAINERS, three\n"
 	.string "partners. From today on, you'll\l"
 	.string "grow together.$"
@@ -745,17 +753,17 @@ CoraliaIsle_Lab_Text_CorvinLost:
 	.string "second time.$"
 
 CoraliaIsle_Lab_Text_LinneaWow:
-	tm_de 444
+	tm_de 445
 	.string "Wow! That was so exciting! I forgot\n"
 	.string "to breathe!$"
 
 CoraliaIsle_Lab_Text_WhatABattle:
-	tm_de 454
+	tm_de 456
 	.string "What a first battle! Don't worry,\n"
 	.string "your POKéMON are already fit again.$"
 
 CoraliaIsle_Lab_Text_Pokedex:
-	tm_de 448
+	tm_de 449
 	.string "Now for my request. ETERNIA is full\n"
 	.string "of POKéMON nobody has ever\l"
 	.string "described.\p"
@@ -763,7 +771,7 @@ CoraliaIsle_Lab_Text_Pokedex:
 	.string "three of you!$"
 
 CoraliaIsle_Lab_Text_ReceivedPokedex:
-	tm_de 450
+	tm_de 451
 	.string "{PLAYER} received the POKéDEX!$"
 
 CoraliaIsle_Lab_Text_ExplainPokedex:
@@ -774,7 +782,7 @@ CoraliaIsle_Lab_Text_ExplainPokedex:
 	.string "And for that you'll need these!$"
 
 CoraliaIsle_Lab_Text_GoAndExplore:
-	tm_de 438
+	tm_de 439
 	.string "The ways to the lighthouse and to\n"
 	.string "MOSSGROVE are open to you now.\p"
 	.string "When you've seen enough, take the\n"
@@ -788,7 +796,7 @@ CoraliaIsle_Lab_Text_CorvinLeaves:
 	.string "Try to keep up, {PLAYER}.$"
 
 CoraliaIsle_Lab_Text_LinneaLeaves:
-	tm_de 440
+	tm_de 441
 	.string "He means it nicely. I think.\p"
 	.string "I'm going to the lighthouse, you\n"
 	.string "can see the whole coast from there.\l"
@@ -796,7 +804,7 @@ CoraliaIsle_Lab_Text_LinneaLeaves:
 	.string "Oh, and take these with you!$"
 
 CoraliaIsle_Lab_Text_LinneaChoose:
-	tm_de 439
+	tm_de 440
 	.string "I like all three of them! How are\n"
 	.string "you supposed to choose?$"
 
@@ -807,12 +815,12 @@ CoraliaIsle_Lab_Text_CorvinChoose:
 	.string "wisely.$"
 
 CoraliaIsle_Lab_Text_ZederRest:
-	tm_de 455
+	tm_de 457
 	.string "Back already, {PLAYER}? Let your\n"
 	.string "POKéMON rest for a moment.$"
 
 CoraliaIsle_Lab_Text_ZederSeeYou:
-	tm_de 456
+	tm_de 458
 	.string "All fit! As soon as you set sail,\n"
 	.string "I'll go to LITTLEROOT as well.\p"
 	.string "We'll meet there in my big LAB!$"
@@ -839,12 +847,12 @@ CoraliaIsle_Lab_Text_Books:
 	.string "pages.$"
 
 CoraliaIsle_Lab_Text_Machine:
-	tm_de 445
+	tm_de 446
 	.string "A machine with a lot of little\n"
 	.string "lamps. It hums softly to itself.$"
 
 CoraliaIsle_Lab_Text_Map:
-	tm_de 446
+	tm_de 447
 	.string "A map of CORALIA ISLE. Somebody has\n"
 	.string "marked the lighthouse with a red\l"
 	.string "cross.\p"
@@ -855,6 +863,18 @@ CoraliaIsle_Lab_Text_Glass:
 	.string "A little forest behind glass.\n"
 	.string "Something is asleep under the\l"
 	.string "leaves.$"
+
+CoraliaIsle_Lab_Text_Tubes:
+	tm_de 454
+	.string "Something bubbles in the glass\n"
+	.string "tubes. The label says: “Moon water.\l"
+	.string "Do not drink!”$"
+
+CoraliaIsle_Lab_Text_Globe:
+	tm_de 438
+	.string "A globe. ETERNIA is so small on it\n"
+	.string "that your thumb covers it\l"
+	.string "completely.$"
 
 CoraliaIsle_Lab_Text_Computer:
 	tm_de 423

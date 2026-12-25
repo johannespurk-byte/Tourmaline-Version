@@ -182,7 +182,7 @@ CoraliaIsle_EventScript_Fountain::
 	end
 
 CoraliaIsle_Text_LinneaGreets:
-	tm_de 490
+	tm_de 492
 	.string "{PLAYER}! There you are! Did you\n"
 	.string "oversleep again?\p"
 	.string "Today's the big day! PROF. CEDAR\n"
@@ -190,7 +190,7 @@ CoraliaIsle_Text_LinneaGreets:
 	.string "opened the LAB!$"
 
 CoraliaIsle_Text_LinneaCorvin:
-	tm_de 489
+	tm_de 491
 	.string "There's a POKéMON for each of us:\n"
 	.string "one for you, one for me… and one\l"
 	.string "for CORVIN.\p"
@@ -198,19 +198,19 @@ CoraliaIsle_Text_LinneaCorvin:
 	.string "door since sunrise!$"
 
 CoraliaIsle_Text_LinneaWay:
-	tm_de 491
+	tm_de 493
 	.string "The LAB is the white house with the\n"
 	.string "dome, south of the fountain.\p"
 	.string "Come on, the last one there is a\n"
 	.string "SLOWPOKE!$"
 
 CoraliaIsle_Text_SignLab:
-	tm_de 495
+	tm_de 497
 	.string "PROF. CEDAR's LAB\p"
 	.string "“Curious? Come in!”$"
 
 CoraliaIsle_Text_NoPokemonYet:
-	tm_de 493
+	tm_de 495
 	.string "Something rustled in the tall grass\n"
 	.string "ahead…\p"
 	.string "It's too dangerous without a\n"
@@ -220,29 +220,29 @@ CoraliaIsle_Text_NoPokemonYet:
 	.string "dome, south of the fountain.$"
 
 CoraliaIsle_Text_Girl:
-	tm_de 488
+	tm_de 490
 	.string "SKITTY always chases its own tail!\n"
 	.string "It has never caught it, though.$"
 
 CoraliaIsle_Text_Skitty:
-	tm_de 498
+	tm_de 500
 	.string "{TM_NAME}SKITTY: Meeow?$"
 
 CoraliaIsle_Text_Woman:
-	tm_de 499
+	tm_de 501
 	.string "Every house here has flowers at its\n"
 	.string "windows. The whole village smells\l"
 	.string "of them in summer!$"
 
 CoraliaIsle_Text_Gardener:
-	tm_de 487
+	tm_de 489
 	.string "We have a beach to the west and one\n"
 	.string "to the south. At the southern one,\l"
 	.string "they light a camp fire every\l"
 	.string "evening!$"
 
 CoraliaIsle_Text_Boy:
-	tm_de 485
+	tm_de 487
 	.string "To the east, the path follows the\n"
 	.string "coast to the lighthouse. To the\l"
 	.string "north, it leads through the woods\l"
@@ -251,29 +251,29 @@ CoraliaIsle_Text_Boy:
 	.string "TRAINERS on the way are too strong!$"
 
 CoraliaIsle_Text_SignVillage:
-	tm_de 497
+	tm_de 499
 	.string "CORALIA ISLE\p"
 	.string "“Where the waves sing you to\n"
 	.string "sleep.”$"
 
 CoraliaIsle_Text_SignTrail:
-	tm_de 496
+	tm_de 498
 	.string "NORTH: INLAND PATH to MOSSGROVE\p"
 	.string "Wild POKéMON! Please take one of\n"
 	.string "your own with you.$"
 
 CoraliaIsle_Text_SignCoast:
-	tm_de 494
+	tm_de 496
 	.string "EAST: LIGHTHOUSE WAY\p"
 	.string "Wild POKéMON! Please take one of\n"
 	.string "your own with you.$"
 
 CoraliaIsle_Text_Mailbox:
-	tm_de 492
+	tm_de 494
 	.string "{PLAYER}'s family$"
 
 CoraliaIsle_Text_Fountain:
-	tm_de 486
+	tm_de 488
 	.string "The water is crystal clear. Coins\n"
 	.string "glitter at the bottom.\p"
 	.string "People make a wish here.$"

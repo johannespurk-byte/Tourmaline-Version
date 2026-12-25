@@ -10,12 +10,14 @@ import struct
 import sys
 from PIL import Image
 import home_art
+import grove_rooms
 import island_art as art
 from home_art import BLUE, GOLD, GREY, LILAC, LEAF, MINT, OAK, PINK, RED, WALNUT, WHITE
 from tsbuild import Builder, read_pal
 
 SEC = 'data/tilesets/secondary/'
 MB_NONE, MB_TALL, MB_SAND, MB_NORTH_DOOR, MB_EXIT, MB_DOOR = 0, 2, 0x21, 0x60, 0x65, 0x69
+MB_COUNTER = 0x80
 
 
 def put(path, data):
@@ -91,7 +93,7 @@ def build_room(room, name, folder, layout):
                 high = None
             if mid is not None and mid.getbbox() is None:
                 mid = None
-            n = b.cell(low, mid, high, {'N': MB_NORTH_DOOR, 'S': MB_EXIT}.get(ch, 0))
+            n = b.cell(low, mid, high, {'N': MB_NORTH_DOOR, 'S': MB_EXIT, 'C': MB_COUNTER}.get(ch, 0))
             blocks.append(n | (0 if ch in '.NS' else 1) << 10 | 3 << 12)
     b.build(SEC + folder)
     register(name, folder, layout, 'gTileset_Building', m.w, m.h, blocks, [black | 1 << 10] * 4)
@@ -166,6 +168,8 @@ def main():
     build_room('living', 'TmHomeLiving', 'tm_home_living', 'LAYOUT_TM_HOME_LIVING')
     build_room('lab', 'TmIslandLab', 'tm_island_lab', 'LAYOUT_TM_ISLAND_LAB')
     build_room('parents', 'TmHomeParents', 'tm_home_parents', 'LAYOUT_TM_HOME_PARENTS')
+    build_room('center', 'TmGroveCenter', 'tm_grove_center', 'LAYOUT_TM_GROVE_CENTER')
+    build_room('mart', 'TmGroveMart', 'tm_grove_mart', 'LAYOUT_TM_GROVE_MART')
 
 
 if __name__ == '__main__':

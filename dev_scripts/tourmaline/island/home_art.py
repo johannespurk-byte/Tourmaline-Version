@@ -584,39 +584,63 @@ def parents_room():
 
 
 def lab_room():
-    """the laboratory of PROF. ZEDER: tiles, books, machines, the table with the three POKe BALLS"""
+    """the laboratory of PROF. ZEDER: books, machines, a map of the stars and the table with the three POKe BALLS. Nobody may
+       stand in the way of the scene: rows 3 to 10 of columns 3 to 9 stay free (except for the table)"""
     m = Room(13, 11)
     tiles = [(240, 240, 248), (224, 232, 240), (200, 208, 224), (152, 160, 184)]
-    shell(m, (208, 232, 216), (224, 240, 232), lambda x, y: x % 16 in (0, 1), wood=tiles)
+    shell(m, (200, 232, 224), (216, 240, 232), lambda x, y: x % 16 in (0, 1), wood=tiles)
     m.to('low')
-    for y in range(36, m.h * 16, 16):                    # tiles instead of planks
-        m.r(0, y - 4, m.w * 16, 16, tiles[1]); m.r(0, y - 4, m.w * 16, 1, tiles[2])
-    for x in range(0, m.w * 16, 16):
-        m.r(x, 36, 1, m.h * 16 - 36, tiles[2])
-    m.r(0, 32, m.w * 16, 3, tiles[3])
+    for y in range(32, m.h * 16, 16):                    # big tiles, light and dark
+        for x in range(0, m.w * 16, 16):
+            m.r(x, y, 16, 16, tiles[1] if (x + y) // 16 % 2 else (232, 240, 240)); m.r(x, y, 16, 1, tiles[0]); m.r(x, y + 15, 16, 1, tiles[2]); m.r(x + 15, y, 1, 16, tiles[2])
+    m.r(0, 32, m.w * 16, 3, tiles[3]); m.r(0, 21, m.w * 16, 5, WALNUT[1]); m.r(0, 21, m.w * 16, 1, WALNUT[0])          # a wooden rail
+    m.d.ellipse((50, 78, 157, 149), fill=MINT[3]); m.d.ellipse((52, 80, 155, 147), fill=WHITE[0]); m.d.ellipse((55, 83, 152, 144), fill=MINT[2]); m.d.ellipse((58, 86, 149, 141), fill=MINT[1])
+    m.d.ellipse((76, 90, 131, 137), fill=MINT[0])        # the carpet with the cedar
+    for y, n in ((95, 2), (98, 5), (101, 8), (104, 5), (107, 9), (110, 13), (113, 8), (116, 13), (119, 17)):
+        m.r(104 - n, y, 2 * n, 3, MINT[2])
+    m.r(102, 122, 4, 8, WALNUT[1])
     m.to('mid')
-    rug(m, 50, 82, 108, 40, MINT, WHITE[0])
-    window(m, 92, 7, 24, MINT)
-    frame(m, 60, 4, 28, 22, pic_isle); frame(m, 120, 4, 28, 22, pic_cedar)
-    shelf(m, 0, 10, 48, 3, seed=2); m.solid(0, 2, 3, 1)
-    m.box(160, 6, 48, 40, GREY[1]); m.r(162, 8, 44, 3, GREY[0]); m.r(161, 42, 46, 3, GREY[2])       # the machine
-    m.r(164, 14, 22, 14, LINE); m.r(165, 15, 20, 12, BLUE[3]); m.r(167, 20, 4, 1, LEAF[0]); m.r(171, 17, 2, 7, LEAF[0]); m.r(173, 22, 3, 1, LEAF[0]); m.r(176, 19, 6, 1, LEAF[0])
-    for i in range(9):
-        m.r(190 + i % 3 * 5, 15 + i // 3 * 5, 3, 3, (RED, GOLD, LEAF)[(i * 2 + i // 3) % 3][1])
-    m.r(164, 32, 40, 7, GREY[3]); m.r(166, 34, 36, 1, GREY[1]); m.r(166, 36, 36, 1, GREY[1]); m.solid(10, 2, 3, 1)
-    m.box(66, 60, 76, 17, WHITE[1], round=2); m.r(68, 61, 72, 9, WHITE[0]); m.r(67, 71, 74, 2, MINT[1]); m.r(67, 73, 74, 3, MINT[2])   # the table
-    for x in (70, 134):
+    window(m, 92, 5, 24, MINT)
+    frame(m, 60, 2, 28, 22, pic_isle); frame(m, 120, 2, 28, 22, pic_cedar)
+    garland(m, 50, 158, 1)
+    shelf(m, 0, 3, 48, 4, seed=2); m.solid(0, 2, 3, 1)
+    m.box(158, 3, 50, 45, GREY[1], round=2); m.r(160, 5, 46, 3, GREY[0]); m.r(159, 44, 48, 3, GREY[2])       # the big machine with a map of the night sky
+    m.r(162, 10, 28, 20, LINE); m.r(163, 11, 26, 18, BLUE[3])
+    for x, y in ((166, 14), (171, 18), (177, 15), (182, 20), (185, 25), (168, 25), (175, 23)):
+        m.r(x, y, 2, 2, WHITE[0])
+    for x, y in ((169, 16), (174, 17), (180, 18), (184, 23)):
+        m.r(x, y, 2, 1, BLUE[1])
+    m.d.ellipse((179, 11, 187, 17), fill=GOLD[1])
+    for i in range(12):
+        m.r(193 + i % 3 * 4, 11 + i // 3 * 5, 3, 3, (RED, GOLD, LEAF, BLUE)[(i * 5 + i // 3) % 4][1])
+    m.r(162, 33, 42, 8, GREY[3])
+    for x in range(164, 202, 4):
+        m.r(x, 35, 2, 4, LEAF[1] if x % 3 else GOLD[1])
+    m.solid(10, 2, 3, 1)
+    # the table: every ball lies on a cushion of its own colour
+    m.box(64, 58, 80, 19, WHITE[1], round=2); m.r(66, 59, 76, 10, WHITE[0]); m.r(65, 71, 78, 2, MINT[1]); m.r(65, 73, 78, 3, MINT[2])
+    for x in (68, 136):
         m.r(x, 76, 4, 4, LINE)
-    for x in (80, 96, 112):
-        m.r(x + 3, 72, 10, 2, WHITE[3])
+    for x, c in ((80, LEAF), (96, RED), (112, BLUE)):
+        m.box(x + 1, 66, 14, 9, c[1], line=c[3], round=2); m.r(x + 3, 67, 9, 1, c[0]); m.r(x + 3, 72, 10, 1, c[2])
     m.solid(4, 4, 5, 1)
-    m.box(0, 86, 48, 40, WHITE[1], round=2); m.r(3, 89, 42, 26, LINE); m.r(4, 90, 40, 24, BLUE[0])   # a little forest behind glass
-    m.r(4, 107, 40, 7, WALNUT[2]); m.r(4, 107, 40, 2, LEAF[2])
-    for x, h in ((7, 11), (16, 14), (27, 10), (35, 13)):
-        m.d.ellipse((x - 2, 107 - h, x + 7, 109 - h // 2), fill=LEAF[2]); m.d.ellipse((x - 1, 107 - h, x + 4, 106 - h // 2), fill=LEAF[1]); m.r(x + 2, 108 - h // 2, 2, h // 2, WALNUT[1])
-    m.r(8, 91, 2, 10, WHITE[0]); m.r(11, 91, 1, 7, WHITE[0]); m.r(3, 118, 42, 5, MINT[2]); m.r(3, 118, 42, 1, MINT[0]); m.solid(0, 6, 3, 2)
-    desk(m, 162, 86, 44); computer(m, 166, 70); m.r(190, 88, 11, 5, WHITE[1]); m.r(191, 89, 8, 1, WHITE[3]); m.solid(10, 5, 3, 2)
-    plant(m, 0, 144, BLUE); m.solid(0, 9, 1, 2); plant(m, 192, 144, BLUE); m.solid(12, 9, 1, 2)
+    m.box(0, 82, 48, 44, WHITE[1], round=2); m.r(3, 85, 42, 30, LINE); m.r(4, 86, 40, 28, BLUE[0])   # a little forest behind glass
+    m.r(4, 107, 40, 7, WALNUT[2]); m.r(4, 107, 40, 2, LEAF[2]); m.d.ellipse((18, 109, 31, 113), fill=BLUE[1])
+    for x, h in ((7, 13), (17, 17), (28, 12), (36, 16)):
+        m.d.ellipse((x - 3, 107 - h, x + 8, 110 - h // 2), fill=LEAF[2]); m.d.ellipse((x - 2, 107 - h, x + 4, 106 - h // 2), fill=LEAF[1]); m.r(x + 2, 109 - h // 2, 2, h // 2 - 1, WALNUT[1])
+    m.r(7, 88, 2, 12, WHITE[0]); m.r(10, 88, 1, 8, WHITE[0]); m.r(3, 118, 42, 5, MINT[2]); m.r(3, 118, 42, 1, MINT[0]); m.solid(0, 6, 3, 2)
+    for x, c in ((2, LILAC), (18, MINT)):                # two glass tubes with something bubbling in them
+        m.box(x, 136, 14, 5, GREY[1]); m.r(x + 1, 141, 12, 20, LINE); m.r(x + 2, 141, 10, 19, c[1]); m.r(x + 3, 142, 2, 16, c[0]); m.box(x - 1, 160, 16, 14, GREY[1]); m.r(x + 1, 163, 12, 3, GREY[3])
+        for a, b in ((8, 145), (6, 150), (9, 154), (7, 157)):
+            m.r(x + a, b, 2, 2, WHITE[0])
+        m.r(x + 3, 164, 2, 1, LEAF[0]); m.r(x + 7, 164, 2, 1, RED[1])
+    m.solid(0, 9, 2, 2)
+    desk(m, 162, 86, 44); computer(m, 166, 70); m.r(190, 88, 11, 5, WHITE[1]); m.r(191, 89, 8, 1, WHITE[3]); lamp(m, 194, 72); m.solid(10, 5, 3, 2)
+    m.box(192, 136, 16, 38, WALNUT[1], round=1); m.r(193, 137, 14, 2, WALNUT[0]); m.r(194, 150, 12, 1, WALNUT[3]); m.r(194, 162, 12, 1, WALNUT[3])      # a cabinet with a globe
+    m.d.ellipse((193, 124, 206, 137), fill=LINE); m.d.ellipse((194, 125, 205, 136), fill=BLUE[1]); m.r(197, 127, 5, 4, LEAF[1]); m.r(200, 132, 3, 2, LEAF[1]); m.r(195, 128, 1, 4, BLUE[0])
+    for y, c in ((153, RED), (165, BLUE)):
+        m.r(195, y, 4, 8, c[1]); m.r(200, y + 2, 3, 6, GOLD[1]); m.r(204, y + 1, 2, 7, MINT[1])
+    m.solid(12, 9, 1, 2)
     exit_mat(m, 6, MINT)
     return m
 

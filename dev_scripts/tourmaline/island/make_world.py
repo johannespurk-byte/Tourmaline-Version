@@ -10,6 +10,7 @@ import re
 import sys
 from PIL import Image
 import beach_art as beach
+import grove_rooms
 import island_art as art
 from home_art import BLUE, GOLD, GREY, LEAF, LILAC, MINT, OAK, PINK, RED, WALNUT, WHITE
 from make_island import MB_DOOR, SEC, Primary, blend, cobbles, register
@@ -51,8 +52,9 @@ PALOSSAND = (13, 66)
 SANDYGAST = ((13, 62), (9, 63), (17, 63), (8, 66), (18, 66), (10, 69), (16, 69))
 
 
-# the way inland: position, direction and sight of the five trainers nobody gets past
-TRAINERS = (((42, 43), (1, 0), 5), ((57, 32), (0, 1), 3), ((71, 35), (0, -1), 8), ((83, 33), (0, -1), 3), ((93, 29), (0, -1), 5))
+# the way inland: position, direction and sight of the trainers. They stand right beside the path. Nobody gets past them, except the third
+TRAINERS = (((43, 42), (1, 0), 4), ((57, 32), (0, 1), 3), ((75, 35), (0, -1), 3), ((83, 31), (0, 1), 2), ((93, 25), (0, 1), 2))
+BYPASS = ((75, 35),)
 # items there: position, only with SURF and WATERFALL
 ITEMS = dict(potion=(39, 29, False), balls=(43, 19, False), repel=(80, 37, False), hidden=(51, 19, False), kingdranite=(76, 11, True))
 
@@ -316,6 +318,7 @@ class World:
             if self.free(x, y, 1, 1):
                 self.put(beach.mushrooms(RED), x, y, solid=False)
         self.put(beach.stump(), 50, 20); self.put(beach.stump(), 80, 24)
+        self.put(art.bush(PINK), 42, 42); self.put(art.bush(None), 83, 30)      # close the gaps behind two of the trainers
         self.flowers(((38, 28, 54, 40), (60, 24, 82, 38), (42, 18, 52, 30)), 22)
 
     def meadow(self, cx, cy, rx, ry):
@@ -362,9 +365,11 @@ class World:
         self.path((110, 36), (123, 36)); self.path((120, 35), (120, 36)); self.path((110, 35), (113, 35)); self.path((129, 20), (129, 22)); self.path((124, 22), (129, 22)); self.path((124, 22), (124, 36))
         self.path((126, 28), (129, 28)); self.path((108, 36), (112, 36)); self.path((108, 36), (108, 41), (104, 41)); self.path((123, 36), (123, 41), (127, 41))
         x, y = GROVE_DOORS['center']
-        self.block(x - 1, y - 3, ((0x48, 0x49, 0x4A, 0x4B), (0x50, 0x51, 0x52, 0x53), (0x58, 0x59, 0x5A, 0x5B), (0x60, 0x61, 0x62, 0x63)))
+        self.put(grove_rooms.center_house(), x - 2, y - 4, over=1)
+        self.doors.add((x, y))
         x, y = GROVE_DOORS['mart']
-        self.block(x - 1, y - 3, ((0x28, 0x29, 0x29, 0x2B), (0x30, 0x31, 0x32, 0x33), (0x38, 0x39, 0x3A, 0x3B), (0x60, 0x41, 0x42, 0x43)))
+        self.put(grove_rooms.mart_house(), x - 2, y - 4, over=1)
+        self.doors.add((x, y))
         for n, a, b in (('house1', WALNUT, GOLD), ('house2', LEAF, RED), ('house3', LEAF, PINK), ('house4', WALNUT, RED)):
             x, y = GROVE_DOORS[n]
             self.put(art.house(5, a, b), x - 2, y - 4, over=1)
@@ -587,8 +592,8 @@ class World:
             print('  !', k, len(v), sorted(v)[:12])
         for (x, y), (i, j), n in TRAINERS:
             line = {(x + i * k, y + j * k) for k in range(n + 1)}
-            if any(self.solid[b][a] for a, b in line) or GROVE_DOORS['center'] in self.reach((44, 61), closed=line):
-                print('  ! the player can walk around the trainer at', x, y, [c for c in line if self.solid[c[1]][c[0]]])
+            if any(self.solid[b][a] for a, b in line) or (GROVE_DOORS['center'] in self.reach((44, 61), closed=line)) != ((x, y) in BYPASS):
+                print('  ! wrong way around the trainer at', x, y, [c for c in line if self.solid[c[1]][c[0]]])
         for n, (x, y, only) in ITEMS.items():
             if (x, y) not in far or only != ((x, y) not in walk):
                 print('  ! item', n, (x, y) in walk, (x, y) in far)
@@ -637,7 +642,7 @@ CLEARINGS = (
     (96, 24, 104, 30), (100, 14, 134, 44), (98, 20, 100, 44))
 COPSE = ((26, 62), (30, 78), (26, 80), (58, 80), (62, 78), (64, 56), (62, 70), (64, 72), (64, 66), (58, 62), (66, 64), (70, 64), (72, 80), (58, 74), (70, 72), (26, 66), (26, 70), (68, 88 - 20), (84, 82), (92, 62), (98, 60), (104, 80),
          (80, 58), (86, 58), (66, 76), (66, 80), (110, 60), (108, 62), (110, 76), (108, 78),
-         (100, 14), (100, 16), (102, 14), (102, 16), (110, 14), (122, 14), (122, 16), (124, 14), (100, 32), (98, 32), (98, 34), (100, 42), (98, 42), (98, 40), (112, 42), (110, 42), (70, 36), (72, 36), (74, 36), (116, 42), (118, 42), (120, 42), (132, 14), (132, 34), (132, 36), (132, 42), (132, 24), (132, 22), (98, 22), (98, 20), (126, 32), (128, 32), (104, 32), (102, 32), (114, 32), (116, 32), (102, 28), (108, 28), (118, 28), (122, 28))
+         (100, 14), (100, 16), (102, 14), (102, 16), (110, 14), (122, 14), (122, 16), (124, 14), (100, 32), (98, 32), (98, 34), (100, 42), (98, 42), (98, 40), (112, 42), (110, 42), (70, 36), (72, 36), (74, 36), (116, 42), (118, 42), (120, 42), (132, 14), (132, 34), (132, 36), (132, 42), (132, 24), (132, 22), (98, 22), (98, 20), (94, 24), (94, 28), (126, 32), (128, 32), (104, 32), (102, 32), (114, 32), (116, 32), (102, 28), (108, 28), (118, 28), (122, 28))
 
 
 def main():

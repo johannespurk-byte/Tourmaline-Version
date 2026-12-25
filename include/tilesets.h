@@ -17,6 +17,8 @@ extern const struct Tileset gTileset_TmIsland;
 extern const struct Tileset gTileset_TmCoast;
 extern const struct Tileset gTileset_TmGrove;
 extern const struct Tileset gTileset_TmIslandLab;
+extern const struct Tileset gTileset_TmGroveCenter;
+extern const struct Tileset gTileset_TmGroveMart;
 extern const struct Tileset gTileset_BrendansMaysHouse;
 extern const struct Tileset gTileset_GenericBuilding1;
 extern const struct Tileset gTileset_General;

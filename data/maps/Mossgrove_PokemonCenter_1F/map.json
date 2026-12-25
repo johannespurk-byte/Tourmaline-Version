@@ -1,8 +1,8 @@
 {
   "id": "MAP_MOSSGROVE_POKEMON_CENTER_1F",
   "name": "Mossgrove_PokemonCenter_1F",
-  "layout": "LAYOUT_POKEMON_CENTER_1F",
-  "music": "MUS_POKE_CENTER",
+  "layout": "LAYOUT_TM_GROVE_CENTER",
+  "music": "MUS_TM_GROVE_CENTER",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MOSSGROVE",
   "requires_flash": false,
@@ -31,10 +31,10 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 4,
-      "y": 4,
+      "x": 2,
+      "y": 3,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -59,26 +59,83 @@
   "warp_events": [
     {
       "x": 7,
-      "y": 8,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_MOSSGROVE",
       "dest_warp_id": "0"
     },
     {
       "x": 6,
-      "y": 8,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_MOSSGROVE",
       "dest_warp_id": "0"
     },
     {
-      "x": 1,
-      "y": 6,
-      "elevation": 4,
+      "x": 12,
+      "y": 1,
+      "elevation": 0,
       "dest_map": "MAP_MOSSGROVE_POKEMON_CENTER_2F",
       "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 10,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "EventScript_PC"
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Mossgrove_PokemonCenter_1F_EventScript_Fireplace"
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Mossgrove_PokemonCenter_1F_EventScript_Fireplace"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Mossgrove_PokemonCenter_1F_EventScript_Planter"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Mossgrove_PokemonCenter_1F_EventScript_Planter"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Mossgrove_PokemonCenter_1F_EventScript_Planter"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Mossgrove_PokemonCenter_1F_EventScript_Planter"
+    }
+  ]
 }

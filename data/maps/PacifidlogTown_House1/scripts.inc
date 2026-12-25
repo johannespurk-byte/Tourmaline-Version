@@ -10,7 +10,7 @@ PacifidlogTown_House1_EventScript_Woman::
 	end
 
 PacifidlogTown_House1_Text_RegiStory:
-	tm_de 2505
+	tm_de 2519
 	.string "In the ETERNIA region, there are three\n"
 	.string "POKéMON that represent the power of\l"
 	.string "rock, ice, and steel.\p"
@@ -20,7 +20,7 @@ PacifidlogTown_House1_Text_RegiStory:
 	.string "just a little kid.$"
 
 PacifidlogTown_House1_Text_SixDotsOpenThreeDoors:
-	tm_de 2506
+	tm_de 2520
 	.string "“Six dots open three doors.”\p"
 	.string "Grandpa used to say that, but I don't\n"
 	.string "know what he meant.$"
