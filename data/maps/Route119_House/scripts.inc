@@ -25,5 +25,5 @@ Route119_House_Text_RumorAboutCaveOfOrigin:
 
 Route119_House_Text_Wingull:
 	tm_de 3881
-	.string "WINGULL: Pihyoh!$"
+	.string "{TM_NAME}WINGULL: Pihyoh!$"
 

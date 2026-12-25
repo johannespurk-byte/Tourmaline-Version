@@ -1508,7 +1508,7 @@ LilycoveCity_ContestLobby_Text_ComeBackForPrizeLater:
 
 ContestHall_Text_GettingStartedParticipantsAsFollows:
 	tm_de 279
-	.string "MC: Hello! We're just getting started\n"
+	.string "{TM_NAME}MC: Hello! We're just getting started\n"
 	.string "with a {STR_VAR_3} Rank POKéMON\l"
 	.string "{STR_VAR_2}!\p"
 	.string "The participating TRAINERS and their\n"
@@ -1516,7 +1516,7 @@ ContestHall_Text_GettingStartedParticipantsAsFollows:
 
 ContestHall_Text_GettingStartedParticipantsAsFollowsLink:
 	tm_de 280
-	.string "MC: Hello! We're just getting started\n"
+	.string "{TM_NAME}MC: Hello! We're just getting started\n"
 	.string "with a 4-player linked POKéMON\l"
 	.string "{STR_VAR_2}!\p"
 	.string "The participating TRAINERS and their\n"
@@ -1524,12 +1524,12 @@ ContestHall_Text_GettingStartedParticipantsAsFollowsLink:
 
 ContestHall_Text_EntryXTrainersMon:
 	tm_de 278
-	.string "MC: Entry No. {STR_VAR_2}!\n"
+	.string "{TM_NAME}MC: Entry No. {STR_VAR_2}!\n"
 	.string "{STR_VAR_1}'s {STR_VAR_3}!$"
 
 ContestHall_Text_SeenContestantsAudienceWillVote:
 	tm_de 291
-	.string "MC: We've just seen the four POKéMON\n"
+	.string "{TM_NAME}MC: We've just seen the four POKéMON\n"
 	.string "contestants.\p"
 	.string "Now it's time for primary judging!\p"
 	.string "The audience will vote on their\n"
@@ -1555,7 +1555,7 @@ ContestHall_Text_VotingCompleteLetsAppeal:
 
 ContestHall_Text_ThatsItForJudging:
 	tm_de 293
-	.string "MC: That's it for judging!$"
+	.string "{TM_NAME}MC: That's it for judging!$"
 
 ContestHall_Text_ThankYouForAppeals:
 	tm_de 292
@@ -1573,22 +1573,22 @@ ContestHall_Text_JudgeLooksReady:
 
 ContestHall_Text_WeWillNowDeclareWinner:
 	tm_de 297
-	.string "JUDGE: We will now declare the winner!$"
+	.string "{TM_NAME}JUDGE: We will now declare the winner!$"
 
 ContestHall_Text_CongratsTrainerXandMon:
 	tm_de 277
-	.string "MC: Entry No. {STR_VAR_2}!\p"
+	.string "{TM_NAME}MC: Entry No. {STR_VAR_2}!\p"
 	.string "{STR_VAR_3} and {STR_VAR_1},\n"
 	.string "congratulations!$"
 
 ContestHall_Text_CongratsPleaseCompeteAgain:
 	tm_de 276
-	.string "MC: Congratulations!\n"
+	.string "{TM_NAME}MC: Congratulations!\n"
 	.string "Please do compete again!$"
 
 ContestHall_Text_AcceptYourPrize:
 	tm_de 273
-	.string "MC: Here you are!\n"
+	.string "{TM_NAME}MC: Here you are!\n"
 	.string "Please accept your prize!$"
 
 ContestHall_Text_ConferRibbonAsPrize:
@@ -1808,7 +1808,7 @@ LilycoveCity_ContestLobby_Text_WhichContestMode:
 
 ContestHall_Text_GettingStartedWireless:
 	tm_de 281
-	.string "MC: Hello! We're just getting started\n"
+	.string "{TM_NAME}MC: Hello! We're just getting started\n"
 	.string "with a 4-player linked POKéMON\l"
 	.string "{STR_VAR_2}!$"
 
@@ -1819,7 +1819,7 @@ ContestHall_Text_ParticipantsAsFollows:
 
 ContestHall_Text_WeveSeenContestants:
 	tm_de 298
-	.string "MC: We've just seen the four POKéMON\n"
+	.string "{TM_NAME}MC: We've just seen the four POKéMON\n"
 	.string "contestants.\p"
 	.string "Now it's time for primary judging!$"
 

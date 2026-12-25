@@ -342,14 +342,14 @@ LilycoveCity_ContestHall_Text_IsntThisPlaceHumongous:
 
 LilycoveCity_ContestHall_Text_GiveItBestSmartAppeal:
 	tm_de 952
-	.string "MC: Okay, SMART POKéMON and their\n"
+	.string "{TM_NAME}MC: Okay, SMART POKéMON and their\n"
 	.string "TRAINERS, are you ready?!\p"
 	.string "Give it your best showing!\n"
 	.string "Let's appeal!$"
 
 LilycoveCity_ContestHall_Text_AreYouEnjoyingThisContest:
 	tm_de 940
-	.string "JUDGE: Are you enjoying this CONTEST?\p"
+	.string "{TM_NAME}JUDGE: Are you enjoying this CONTEST?\p"
 	.string "Come back with three friends, and\n"
 	.string "all of you may enter a CONTEST!$"
 
@@ -411,12 +411,12 @@ LilycoveCity_ContestHall_Text_StillLoveSmartnessContests:
 
 LilycoveCity_ContestHall_Text_AreYouEnteringBeautyContest:
 	tm_de 941
-	.string "MC: Are you entering the BEAUTY\n"
+	.string "{TM_NAME}MC: Are you entering the BEAUTY\n"
 	.string "CONTEST, too? Good luck!$"
 
 LilycoveCity_ContestHall_Text_EveryPokemonPristineBeauty:
 	tm_de 949
-	.string "JUDGE: Ah, every POKéMON here is\n"
+	.string "{TM_NAME}JUDGE: Ah, every POKéMON here is\n"
 	.string "a model of pristine beauty!\p"
 	.string "Why, I almost forgot to score them!$"
 
@@ -473,14 +473,14 @@ LilycoveCity_ContestHall_Text_CantWinOnBeautyAlone:
 
 LilycoveCity_ContestHall_Text_InTheMiddleOfContest:
 	tm_de 954
-	.string "MC: Uh-oh! Hello!\n"
+	.string "{TM_NAME}MC: Uh-oh! Hello!\n"
 	.string "We're in the middle of a CONTEST!\p"
 	.string "Please enter at our registration\n"
 	.string "counter and come out, okay?$"
 
 LilycoveCity_ContestHall_Text_SuchCharmingCuteAppeals:
 	tm_de 969
-	.string "JUDGE: Oh, such charming and cute\n"
+	.string "{TM_NAME}JUDGE: Oh, such charming and cute\n"
 	.string "appeals!\p"
 	.string "Oh, my goodness! What a perfectly\n"
 	.string "adorable WATER SPORT appeal!$"

@@ -10,7 +10,7 @@ EventTicket_Text_OldSeaMapTooFar:
 
 EventTicket_Text_BrineyHoldOnASecond:
 	tm_de 632
-	.string "BRINEY: Hold on a second!\p"
+	.string "{TM_NAME}BRINEY: Hold on a second!\p"
 	.string "What's the idea of turning down\n"
 	.string "someone that I owe so much to?$"
 

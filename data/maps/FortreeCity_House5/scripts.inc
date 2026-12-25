@@ -34,5 +34,5 @@ FortreeCity_House5_Text_AdaptedToNature:
 
 FortreeCity_House5_Text_Zigzagoon:
 	tm_de 781
-	.string "ZIGZAGOON: Bufuu!$"
+	.string "{TM_NAME}ZIGZAGOON: Bufuu!$"
 

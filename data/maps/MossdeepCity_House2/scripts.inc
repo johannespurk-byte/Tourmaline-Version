@@ -67,5 +67,5 @@ MossdeepCity_House2_Text_PokemonCarriesMailBackAndForth:
 
 MossdeepCity_House2_Text_Wingull:
 	tm_de 2142
-	.string "WINGULL: Pihyoh!$"
+	.string "{TM_NAME}WINGULL: Pihyoh!$"
 

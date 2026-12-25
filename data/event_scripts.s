@@ -1478,7 +1478,7 @@ gText_MonsHealed::
 
 gText_HadQuiteAnExperienceTakeRest::
 	tm_de 5892
-	.string "MOM: {PLAYER}!\n"
+	.string "{TM_NAME}MOM: {PLAYER}!\n"
 	.string "Welcome home.\p"
 	.string "It sounds like you had quite\n"
 	.string "an experience.\p"
@@ -1487,7 +1487,7 @@ gText_HadQuiteAnExperienceTakeRest::
 
 gText_MomExplainHPGetPotions::
 	tm_de 5897
-	.string "MOM: Oh, good! You and your\n"
+	.string "{TM_NAME}MOM: Oh, good! You and your\n"
 	.string "POKéMON are looking great.\p"
 	.string "I just heard from {STR_VAR_1}.\p"
 	.string "He said that POKéMON's energy is\n"

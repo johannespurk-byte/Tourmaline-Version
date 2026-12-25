@@ -33,7 +33,7 @@ ViridianCity_House_Text_MyDaddyLovesMonsToo::
 	.string "My daddy loves POKéMON, too.$"
 
 ViridianCity_House_Text_Speary::
-	.string "SPEARY: Tetweet!$"
+	.string "{TM_NAME}SPEARY: Tetweet!$"
 
 ViridianCity_House_Text_SpearowNameSpeary::
 	.string "SPEAROW\n"

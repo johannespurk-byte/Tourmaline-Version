@@ -193,7 +193,7 @@ MagmaHideout_4F_Text_TabithaPostBattle:
 
 MagmaHideout_4F_Text_MaxieAwakenGroudon:
 	tm_de 1452
-	.string "MAXIE: GROUDON…\p"
+	.string "{TM_NAME}MAXIE: GROUDON…\p"
 	.string "Nothing could awaken you from your\n"
 	.string "sleep bathed in magma…\p"
 	.string "This BLUE ORB is what you sought.\n"
@@ -205,7 +205,7 @@ MagmaHideout_4F_Text_MaxieAwakenGroudon:
 
 MagmaHideout_4F_Text_MaxieGroudonWhatsWrong:
 	tm_de 1454
-	.string "MAXIE: GROUDON!\n"
+	.string "{TM_NAME}MAXIE: GROUDON!\n"
 	.string "What's wrong?\p"
 	.string "Wasn't the BLUE ORB the key?\p"
 	.string "GROUDON!\n"
@@ -213,7 +213,7 @@ MagmaHideout_4F_Text_MaxieGroudonWhatsWrong:
 
 MagmaHideout_4F_Text_MaxieOhItWasYou:
 	tm_de 1456
-	.string "MAXIE: Oh, so it was you?\p"
+	.string "{TM_NAME}MAXIE: Oh, so it was you?\p"
 	.string "I've seen you poking around uninvited\n"
 	.string "here and there…\p"
 	.string "I get it now!\n"
@@ -226,7 +226,7 @@ MagmaHideout_4F_Text_MaxieDefeat:
 
 MagmaHideout_4F_Text_MaxieImGoingAfterGroudon:
 	tm_de 1455
-	.string "MAXIE: There has to be some reason\n"
+	.string "{TM_NAME}MAXIE: There has to be some reason\n"
 	.string "why GROUDON fled…\p"
 	.string "That's what you're trying to say,\n"
 	.string "aren't you?\p"

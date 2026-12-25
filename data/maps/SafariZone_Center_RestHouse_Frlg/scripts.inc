@@ -10,7 +10,7 @@ SafariZone_Center_RestHouse_EventScript_Scientist::
 	end
 
 SafariZone_Center_Text_WhereDidErikGo::
-	.string "SARA: Where did my boyfriend,\n"
+	.string "{TM_NAME}SARA: Where did my boyfriend,\n"
 	.string "ERIK, go?$"
 
 SafariZone_Center_Text_CatchingMonsAsGifts::

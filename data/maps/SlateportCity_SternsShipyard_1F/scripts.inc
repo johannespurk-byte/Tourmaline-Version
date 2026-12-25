@@ -88,14 +88,14 @@ SlateportCity_SternsShipyard_1F_Text_MeetDockDeliverToStern:
 
 SlateportCity_SternsShipyard_1F_Text_CouldYouFindStern:
 	tm_de 5062
-	.string "DOCK: Where could CAPT. STERN have\n"
+	.string "{TM_NAME}DOCK: Where could CAPT. STERN have\n"
 	.string "gone off to?\p"
 	.string "Could you go find CAPT. STERN and\n"
 	.string "deliver that parcel to him?$"
 
 SlateportCity_SternsShipyard_1F_Text_CouldUseAdviceFromVeteran:
 	tm_de 5061
-	.string "DOCK: Shipbuilding is an art.\p"
+	.string "{TM_NAME}DOCK: Shipbuilding is an art.\p"
 	.string "A lot of things can't be figured out\n"
 	.string "just by calculating.\p"
 	.string "I really could use advice from a veteran\n"
@@ -103,14 +103,14 @@ SlateportCity_SternsShipyard_1F_Text_CouldUseAdviceFromVeteran:
 
 SlateportCity_SternsShipyard_1F_Text_BrineyJoinedUs:
 	tm_de 5059
-	.string "DOCK: Hi! MR. BRINEY's joined us to\n"
+	.string "{TM_NAME}DOCK: Hi! MR. BRINEY's joined us to\n"
 	.string "lend us his help.\p"
 	.string "Thanks to the veteran sailor, the\n"
 	.string "ferry is steadily coming together.$"
 
 SlateportCity_SternsShipyard_1F_Text_FerryIsReady:
 	tm_de 5064
-	.string "DOCK: The ferry is finally ready!\p"
+	.string "{TM_NAME}DOCK: The ferry is finally ready!\p"
 	.string "The new S.S. TIDAL is truly a marvel\n"
 	.string "of technology!\p"
 	.string "But, I get the feeling that we can\n"
@@ -120,7 +120,7 @@ SlateportCity_SternsShipyard_1F_Text_FerryIsReady:
 
 SlateportCity_SternsShipyard_1F_Text_DecidedToHelpDock:
 	tm_de 5063
-	.string "MR. BRINEY: Ah, {PLAYER}{KUN}!\n"
+	.string "{TM_NAME}MR. BRINEY: Ah, {PLAYER}{KUN}!\n"
 	.string "It's been too long!\p"
 	.string "Aye, since I met you, this old sea dog's\n"
 	.string "been feeling frisky!\p"

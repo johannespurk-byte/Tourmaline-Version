@@ -1,4 +1,5 @@
 #include "global.h"
+#include "field_name_box.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_bg.h"
@@ -1039,6 +1040,7 @@ void BattleInitBgsAndWindows(void)
         gBattleScripting.windowsType = B_WIN_TYPE_NORMAL;
     }
 
+    Tourmaline_ResetBattleSpeaker();
     InitWindows(gBattleWindowTemplates[gBattleScripting.windowsType]);
     DeactivateAllTextPrinters();
 }

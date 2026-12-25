@@ -142,7 +142,7 @@ ViridianCity_School_Text_TurnThePage::
 	.string "Turn the page?$"
 
 ViridianCity_School_Text_HeyDontLookAtMyNotes::
-	.string "GIRL: Hey!\n"
+	.string "{TM_NAME}GIRL: Hey!\n"
 	.string "Don't look at my notes!$"
 
 ViridianCity_School_Text_BlackboardListsStatusProblems::

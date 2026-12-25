@@ -221,7 +221,7 @@ EverGrandeCity_ChampionsRoom_Movement_BirchArrives:
 
 EverGrandeCity_ChampionsRoom_Text_IntroSpeech:
 	tm_de 648
-	.string "WALLACE: Welcome, {PLAYER}{KUN}.\p"
+	.string "{TM_NAME}WALLACE: Welcome, {PLAYER}{KUN}.\p"
 	.string "That incident in SOOTOPOLIS CITY…\n"
 	.string "That was superb work, putting an end\l"
 	.string "to that crisis all by yourself.\p"
@@ -255,7 +255,7 @@ EverGrandeCity_ChampionsRoom_Text_Defeat:
 
 EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech:
 	tm_de 652
-	.string "WALLACE: The POKéMON you sent into\n"
+	.string "{TM_NAME}WALLACE: The POKéMON you sent into\n"
 	.string "battle…\p"
 	.string "At times they danced like a spring\n"
 	.string "breeze, and at times they struck\l"
@@ -271,13 +271,13 @@ EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech:
 
 EverGrandeCity_ChampionsRoom_Text_MayAdvice:
 	tm_de 649
-	.string "MAY: {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}MAY: {PLAYER}{KUN}!\p"
 	.string "Here's some advice before you challenge\n"
 	.string "the CHAMPION…$"
 
 EverGrandeCity_ChampionsRoom_Text_MayItsAlreadyOver:
 	tm_de 651
-	.string "MAY: Huh?\n"
+	.string "{TM_NAME}MAY: Huh?\n"
 	.string "What, what, what?\p"
 	.string "{PLAYER}{KUN}…\n"
 	.string "Could it be that…\l"
@@ -285,19 +285,19 @@ EverGrandeCity_ChampionsRoom_Text_MayItsAlreadyOver:
 
 EverGrandeCity_ChampionsRoom_Text_BrendanAdvice:
 	tm_de 644
-	.string "BRENDAN: {PLAYER}!\p"
+	.string "{TM_NAME}BRENDAN: {PLAYER}!\p"
 	.string "How would you like some advice before\n"
 	.string "you challenge the CHAMPION?…$"
 
 EverGrandeCity_ChampionsRoom_Text_BrendanYouveWon:
 	tm_de 646
-	.string "BRENDAN: {PLAYER}…\p"
+	.string "{TM_NAME}BRENDAN: {PLAYER}…\p"
 	.string "Are you trying to tell me…\n"
 	.string "You've beaten the CHAMPION?$"
 
 EverGrandeCity_ChampionsRoom_Text_BirchArriveRatePokedex:
 	tm_de 642
-	.string "PROF. CEDAR: See?\n"
+	.string "{TM_NAME}PROF. CEDAR: See?\n"
 	.string "What did I tell you, {RIVAL}?\p"
 	.string "Didn't I tell you that you don't need\n"
 	.string "to worry about {PLAYER}{KUN}?\p"
@@ -314,20 +314,20 @@ EverGrandeCity_ChampionsRoom_Text_BirchArriveRatePokedex:
 
 EverGrandeCity_ChampionsRoom_Text_BirchCongratulations:
 	tm_de 643
-	.string "PROF. CEDAR: Anyways,\n"
+	.string "{TM_NAME}PROF. CEDAR: Anyways,\n"
 	.string "congratulations!\p"
 	.string "Now, go proudly into the final room!$"
 
 EverGrandeCity_ChampionsRoom_Text_WallaceComeWithMe:
 	tm_de 653
-	.string "WALLACE: {PLAYER}{KUN}…\p"
+	.string "{TM_NAME}WALLACE: {PLAYER}{KUN}…\p"
 	.string "No, let me rephrase that properly.\p"
 	.string "The new CHAMPION!\p"
 	.string "Come with me.$"
 
 EverGrandeCity_ChampionsRoom_Text_WallaceWaitOutside:
 	tm_de 654
-	.string "WALLACE: I'm sorry, but…\p"
+	.string "{TM_NAME}WALLACE: I'm sorry, but…\p"
 	.string "From here on, only those TRAINERS who\n"
 	.string "have become CHAMPIONS may enter.\p"
 	.string "You'll have to wait outside with\n"
@@ -335,7 +335,7 @@ EverGrandeCity_ChampionsRoom_Text_WallaceWaitOutside:
 
 EverGrandeCity_ChampionsRoom_Text_MayCongratulations:
 	tm_de 650
-	.string "MAY: Groan…\p"
+	.string "{TM_NAME}MAY: Groan…\p"
 	.string "… … … … … … … …\n"
 	.string "… … … … … … … …\p"
 	.string "I'm just joking! That's okay!\n"
@@ -345,7 +345,7 @@ EverGrandeCity_ChampionsRoom_Text_MayCongratulations:
 
 EverGrandeCity_ChampionsRoom_Text_BrendanCongratulations:
 	tm_de 645
-	.string "BRENDAN: Whaaaat?! … … … … …\n"
+	.string "{TM_NAME}BRENDAN: Whaaaat?! … … … … …\n"
 	.string "… … … … … … … …\p"
 	.string "It can't be helped if that's the rule.\p"
 	.string "{PLAYER}, way to go!\n"

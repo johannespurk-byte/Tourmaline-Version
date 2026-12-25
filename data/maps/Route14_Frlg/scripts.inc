@@ -132,32 +132,32 @@ Route14_Text_RouteSign::
 	.string "West to FUCHSIA CITY$"
 
 Route14_Text_KiriIntro::
-	.string "KIRI: JAN, let's try really,\n"
+	.string "{TM_NAME}KIRI: JAN, let's try really,\n"
 	.string "really hard together.$"
 
 Route14_Text_KiriDefeat::
-	.string "KIRI: Whimper…\n"
+	.string "{TM_NAME}KIRI: Whimper…\n"
 	.string "We lost, didn't we?$"
 
 Route14_Text_KiriPostBattle::
-	.string "KIRI: Did we lose because of me?$"
+	.string "{TM_NAME}KIRI: Did we lose because of me?$"
 
 Route14_Text_KiriNotEnoughMons::
-	.string "KIRI: We can battle if you have\n"
+	.string "{TM_NAME}KIRI: We can battle if you have\n"
 	.string "two POKéMON.$"
 
 Route14_Text_JanIntro::
-	.string "JAN: KIRI, here we go!\n"
+	.string "{TM_NAME}JAN: KIRI, here we go!\n"
 	.string "We have to try hard!$"
 
 Route14_Text_JanDefeat::
-	.string "JAN: Eeeeh!\n"
+	.string "{TM_NAME}JAN: Eeeeh!\n"
 	.string "No fair!$"
 
 Route14_Text_JanPostBattle::
-	.string "JAN: KIRI, don't cry!\n"
+	.string "{TM_NAME}JAN: KIRI, don't cry!\n"
 	.string "We'll just try harder next time.$"
 
 Route14_Text_JanNotEnoughMons::
-	.string "JAN: You want to battle?\n"
+	.string "{TM_NAME}JAN: You want to battle?\n"
 	.string "You don't have enough POKéMON.$"

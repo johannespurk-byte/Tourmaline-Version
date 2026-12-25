@@ -327,7 +327,7 @@ FallarborTown_BattleTentLobby_Text_CameToCampOut:
 
 FallarborTown_BattleTentLobby_Text_ScottLookingForSomeone:
 	tm_de 681
-	.string "SCOTT: Hi, {PLAYER}{KUN}!\n"
+	.string "{TM_NAME}SCOTT: Hi, {PLAYER}{KUN}!\n"
 	.string "So you came out to this BATTLE TENT!\p"
 	.string "The people in these parts tend to be\n"
 	.string "easygoing and laid-back.\p"
@@ -343,7 +343,7 @@ FallarborTown_BattleTentLobby_Text_ScottLookingForSomeone:
 
 FallarborTown_BattleTentLobby_Text_ScottMakeChallenge:
 	tm_de 682
-	.string "SCOTT: Instead of wasting your\n"
+	.string "{TM_NAME}SCOTT: Instead of wasting your\n"
 	.string "time with the likes of me, why not\l"
 	.string "make a challenge?$"
 

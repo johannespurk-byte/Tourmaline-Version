@@ -109,5 +109,5 @@ VerdanturfTown_FriendshipRatersHouse_Text_DetestsYou:
 
 VerdanturfTown_FriendshipRatersHouse_Text_Pikachu:
 	tm_de 5520
-	.string "PIKACHU: Pika pika!$"
+	.string "{TM_NAME}PIKACHU: Pika pika!$"
 

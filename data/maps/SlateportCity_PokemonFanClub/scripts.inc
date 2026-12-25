@@ -410,13 +410,13 @@ SlateportCity_PokemonFanClub_Text_MonEnjoyedProtein:
 
 SlateportCity_PokemonFanClub_Text_Skitty:
 	tm_de 5051
-	.string "SKITTY: Fffnyaaaah…$"
+	.string "{TM_NAME}SKITTY: Fffnyaaaah…$"
 
 SlateportCity_PokemonFanClub_Text_Zigzagoon:
 	tm_de 5058
-	.string "ZIGZAGOON: Kyuuu…$"
+	.string "{TM_NAME}ZIGZAGOON: Kyuuu…$"
 
 SlateportCity_PokemonFanClub_Text_Azumarill:
 	tm_de 5026
-	.string "AZUMARILL: Marimari?$"
+	.string "{TM_NAME}AZUMARILL: Marimari?$"
 

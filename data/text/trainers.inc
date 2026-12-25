@@ -102,94 +102,94 @@ Route103_Text_DaisyPostBattle:
 
 Route103_Text_AmyIntro:
 	tm_de 2786
-	.string "AMY: I'm AMY.\n"
+	.string "{TM_NAME}AMY: I'm AMY.\n"
 	.string "And this is my little sister LIV.\l"
 	.string "We battle together!$"
 
 Route103_Text_AmyDefeated:
 	tm_de 2785
-	.string "AMY: Uh-oh, we lost.$"
+	.string "{TM_NAME}AMY: Uh-oh, we lost.$"
 
 Route103_Text_AmyPostBattle:
 	tm_de 2789
-	.string "AMY: You have to think about all\n"
+	.string "{TM_NAME}AMY: You have to think about all\n"
 	.string "kinds of things when you're battling\l"
 	.string "against two TRAINERS.$"
 
 Route103_Text_AmyNotEnoughPokemon:
 	tm_de 2788
-	.string "AMY: Uh-oh, you have only one\n"
+	.string "{TM_NAME}AMY: Uh-oh, you have only one\n"
 	.string "POKéMON with you.\l"
 	.string "You can't battle us like that.$"
 
 Route103_Text_LivIntro:
 	tm_de 2809
-	.string "LIV: We battle together as one\n"
+	.string "{TM_NAME}LIV: We battle together as one\n"
 	.string "team.$"
 
 Route103_Text_LivDefeated:
 	tm_de 2808
-	.string "LIV: Oh, we lost, big sister…$"
+	.string "{TM_NAME}LIV: Oh, we lost, big sister…$"
 
 Route103_Text_LivPostBattle:
 	tm_de 2811
-	.string "LIV: We work perfectly together,\n"
+	.string "{TM_NAME}LIV: We work perfectly together,\n"
 	.string "me and my big sister…\p"
 	.string "But we still lost…$"
 
 Route103_Text_AmyLivRegister:
 	tm_de 2787
-	.string "LIV: Really, we're a lot better…\n"
+	.string "{TM_NAME}LIV: Really, we're a lot better…\n"
 	.string "It's true! We'll show you next time!$"
 
 Route103_Text_LivNotEnoughPokemon:
 	tm_de 2810
-	.string "LIV: If you want to battle us,\n"
+	.string "{TM_NAME}LIV: If you want to battle us,\n"
 	.string "you have to have two POKéMON!\l"
 	.string "It's not fair if you don't!$"
 
 Route103_Text_AmyRematchIntro:
 	tm_de 2791
-	.string "AMY: I'm AMY.\n"
+	.string "{TM_NAME}AMY: I'm AMY.\n"
 	.string "And this is my little sister LIV.\l"
 	.string "We battle together!$"
 
 Route103_Text_AmyRematchDefeated:
 	tm_de 2790
-	.string "AMY: Aww, boo!\n"
+	.string "{TM_NAME}AMY: Aww, boo!\n"
 	.string "We couldn't win again…$"
 
 Route103_Text_AmyRematchPostBattle:
 	tm_de 2793
-	.string "AMY: You have to think about all\n"
+	.string "{TM_NAME}AMY: You have to think about all\n"
 	.string "kinds of things when you're battling\l"
 	.string "against two TRAINERS.$"
 
 Route103_Text_AmyRematchNotEnoughPokemon:
 	tm_de 2792
-	.string "AMY: Uh-oh, you have only one\n"
+	.string "{TM_NAME}AMY: Uh-oh, you have only one\n"
 	.string "POKéMON with you.\l"
 	.string "You can't battle us like that.$"
 
 Route103_Text_LivRematchIntro:
 	tm_de 2813
-	.string "LIV: We battle together as one\n"
+	.string "{TM_NAME}LIV: We battle together as one\n"
 	.string "team.$"
 
 Route103_Text_LivRematchDefeated:
 	tm_de 2812
-	.string "LIV: Awww, we lost again…\n"
+	.string "{TM_NAME}LIV: Awww, we lost again…\n"
 	.string "Big sister…$"
 
 Route103_Text_LivRematchPostBattle:
 	tm_de 2815
-	.string "LIV: We work perfectly together,\n"
+	.string "{TM_NAME}LIV: We work perfectly together,\n"
 	.string "me and my big sister…\p"
 	.string "But why did we lose again?$"
 
 Route103_Text_LivRematchNotEnoughPokemon:
 	tm_de 2814
-	.string "LIV: If you want to battle us, you\n"
+	.string "{TM_NAME}LIV: If you want to battle us, you\n"
 	.string "have to have two POKéMON!\l"
 	.string "It's not fair if you don't!$"
 
@@ -306,43 +306,43 @@ Route103_Text_MarcosPostBattle:
 
 Route104_Text_GinaIntro:
 	tm_de 2885
-	.string "GINA: Okay, let's battle with our\n"
+	.string "{TM_NAME}GINA: Okay, let's battle with our\n"
 	.string "POKéMON!$"
 
 Route104_Text_GinaDefeat:
 	tm_de 2884
-	.string "GINA: Losing upsets me!$"
+	.string "{TM_NAME}GINA: Losing upsets me!$"
 
 Route104_Text_GinaPostBattle:
 	tm_de 2887
-	.string "GINA: You are strong!\n"
+	.string "{TM_NAME}GINA: You are strong!\n"
 	.string "We have to train lots more!$"
 
 Route104_Text_GinaNotEnoughMons:
 	tm_de 2886
-	.string "GINA: Oh? Only one POKéMON?\n"
+	.string "{TM_NAME}GINA: Oh? Only one POKéMON?\n"
 	.string "Then, we don't battle with you.\p"
 	.string "If there's only one POKéMON, it will\n"
 	.string "be lonesome. That's not nice.$"
 
 Route104_Text_MiaIntro:
 	tm_de 2911
-	.string "MIA: We are twins, so we battle\n"
+	.string "{TM_NAME}MIA: We are twins, so we battle\n"
 	.string "POKéMON together.$"
 
 Route104_Text_MiaDefeat:
 	tm_de 2910
-	.string "MIA: We battled together, but we\n"
+	.string "{TM_NAME}MIA: We battled together, but we\n"
 	.string "both lost…$"
 
 Route104_Text_MiaPostBattle:
 	tm_de 2913
-	.string "MIA: We will train our POKéMON more\n"
+	.string "{TM_NAME}MIA: We will train our POKéMON more\n"
 	.string "and be strong like you.$"
 
 Route104_Text_MiaNotEnoughMons:
 	tm_de 2912
-	.string "MIA: You want to battle with us?\p"
+	.string "{TM_NAME}MIA: You want to battle with us?\p"
 	.string "It's a big no-no if you don't have two\n"
 	.string "POKéMON with you.\l"
 	.string "We're too strong for you!$"
@@ -825,45 +825,45 @@ Route107_Text_BethPostBattle:
 
 Route107_Text_LisaIntro:
 	tm_de 2991
-	.string "LISA: We challenge you as a sister\n"
+	.string "{TM_NAME}LISA: We challenge you as a sister\n"
 	.string "and brother!$"
 
 Route107_Text_LisaDefeated:
 	tm_de 2990
-	.string "LISA: Awesome.\n"
+	.string "{TM_NAME}LISA: Awesome.\n"
 	.string "You're in a different class of tough.$"
 
 Route107_Text_LisaPostBattle:
 	tm_de 2993
-	.string "LISA: Do you have any friends who\n"
+	.string "{TM_NAME}LISA: Do you have any friends who\n"
 	.string "would go to the beach with you?$"
 
 Route107_Text_LisaNotEnoughPokemon:
 	tm_de 2992
-	.string "LISA: If you want to battle with us,\n"
+	.string "{TM_NAME}LISA: If you want to battle with us,\n"
 	.string "bring more POKéMON.$"
 
 Route107_Text_RayIntro:
 	tm_de 2995
-	.string "RAY: We always battle POKéMON,\n"
+	.string "{TM_NAME}RAY: We always battle POKéMON,\n"
 	.string "me and my sister.\p"
 	.string "I always lose, but we can beat you\n"
 	.string "2-on-2!$"
 
 Route107_Text_RayDefeated:
 	tm_de 2994
-	.string "RAY: Wowee, you're at a higher level\n"
+	.string "{TM_NAME}RAY: Wowee, you're at a higher level\n"
 	.string "than us!$"
 
 Route107_Text_RayPostBattle:
 	tm_de 2997
-	.string "RAY: My sister gave me my POKéMON.\n"
+	.string "{TM_NAME}RAY: My sister gave me my POKéMON.\n"
 	.string "I raised it, and now it's my important\l"
 	.string "partner!$"
 
 Route107_Text_RayNotEnoughPokemon:
 	tm_de 2996
-	.string "RAY: If you want to battle us,\n"
+	.string "{TM_NAME}RAY: If you want to battle us,\n"
 	.string "go bring some more POKéMON!$"
 
 Route107_Text_CamronIntro:
@@ -1159,44 +1159,44 @@ Route109_Text_CarterPostBattle:
 
 Route109_Text_PaulIntro:
 	tm_de 3093
-	.string "PAUL: Well, this is a mood-breaker.\p"
+	.string "{TM_NAME}PAUL: Well, this is a mood-breaker.\p"
 	.string "I wish you wouldn't disturb our\n"
 	.string "precious time together.$"
 
 Route109_Text_PaulDefeated:
 	tm_de 3092
-	.string "PAUL: Well, I give up.$"
+	.string "{TM_NAME}PAUL: Well, I give up.$"
 
 Route109_Text_PaulPostBattle:
 	tm_de 3095
-	.string "PAUL: Well, don't tell anyone that\n"
+	.string "{TM_NAME}PAUL: Well, don't tell anyone that\n"
 	.string "we're here.\l"
 	.string "This is just our private world of two!$"
 
 Route109_Text_PaulNotEnoughPokemon:
 	tm_de 3094
-	.string "PAUL: We're totally, deeply in love.\n"
+	.string "{TM_NAME}PAUL: We're totally, deeply in love.\n"
 	.string "That's why we make our POKéMON battle\l"
 	.string "together.$"
 
 Route109_Text_MelIntro:
 	tm_de 3089
-	.string "MEL: We're, like, totally in love.\n"
+	.string "{TM_NAME}MEL: We're, like, totally in love.\n"
 	.string "Our love is heating up all of ETERNIA!$"
 
 Route109_Text_MelDefeated:
 	tm_de 3088
-	.string "MEL: We lost, and it's my fault!\n"
+	.string "{TM_NAME}MEL: We lost, and it's my fault!\n"
 	.string "PAUL will hate me!$"
 
 Route109_Text_MelPostBattle:
 	tm_de 3091
-	.string "MEL: Um, PAUL, are you angry with me?\n"
+	.string "{TM_NAME}MEL: Um, PAUL, are you angry with me?\n"
 	.string "Please don't be angry.$"
 
 Route109_Text_MelNotEnoughPokemon:
 	tm_de 3090
-	.string "MEL: We're, like, deeply and truly in love.\n"
+	.string "{TM_NAME}MEL: We're, like, deeply and truly in love.\n"
 	.string "That's why we make our POKéMON\l"
 	.string "battle together.$"
 
@@ -2115,42 +2115,42 @@ Route113_Text_LungPostBattle:
 
 Route113_Text_ToriIntro:
 	tm_de 3561
-	.string "TORI: Both of us, we collect ashes.\n"
+	.string "{TM_NAME}TORI: Both of us, we collect ashes.\n"
 	.string "We battle POKéMON, too.$"
 
 Route113_Text_ToriDefeat:
 	tm_de 3560
-	.string "TORI: We lost… It's boring, so I'm going\n"
+	.string "{TM_NAME}TORI: We lost… It's boring, so I'm going\n"
 	.string "to get some more ashes.$"
 
 Route113_Text_ToriPostBattle:
 	tm_de 3563
-	.string "TORI: How much ash do we have?\n"
+	.string "{TM_NAME}TORI: How much ash do we have?\n"
 	.string "Enough for a WHITE FLUTE, I hope.$"
 
 Route113_Text_ToriNotEnoughMons:
 	tm_de 3562
-	.string "TORI: We want to battle 2-on-2.\n"
+	.string "{TM_NAME}TORI: We want to battle 2-on-2.\n"
 	.string "If we didn't, we would lose!$"
 
 Route113_Text_TiaIntro:
 	tm_de 3557
-	.string "TIA: Both of us, we collect ashes.\n"
+	.string "{TM_NAME}TIA: Both of us, we collect ashes.\n"
 	.string "We battle POKéMON, too.$"
 
 Route113_Text_TiaDefeat:
 	tm_de 3556
-	.string "TIA: We couldn't win… It's boring,\n"
+	.string "{TM_NAME}TIA: We couldn't win… It's boring,\n"
 	.string "so I'm getting some more ashes.$"
 
 Route113_Text_TiaPostBattle:
 	tm_de 3559
-	.string "TIA: We have a lot of ashes!\n"
+	.string "{TM_NAME}TIA: We have a lot of ashes!\n"
 	.string "I think enough for a WHITE FLUTE!$"
 
 Route113_Text_TiaNotEnoughMons:
 	tm_de 3558
-	.string "TIA: We want to battle 2-on-2.\n"
+	.string "{TM_NAME}TIA: We want to battle 2-on-2.\n"
 	.string "If we don't, we won't win!$"
 
 Route113_Text_CobyIntro:
@@ -2388,42 +2388,42 @@ Route114_Text_NolanPostBattle:
 
 Route114_Text_TyraIntro:
 	tm_de 3638
-	.string "TYRA: Well, sure.\n"
+	.string "{TM_NAME}TYRA: Well, sure.\n"
 	.string "I'm in the mood for it.\l"
 	.string "I'll teach you a little about POKéMON.$"
 
 Route114_Text_TyraDefeat:
 	tm_de 3637
-	.string "TYRA: What an amazing battle style!$"
+	.string "{TM_NAME}TYRA: What an amazing battle style!$"
 
 Route114_Text_TyraPostBattle:
 	tm_de 3640
-	.string "TYRA: I was teaching my junior IVY\n"
+	.string "{TM_NAME}TYRA: I was teaching my junior IVY\n"
 	.string "about POKéMON.$"
 
 Route114_Text_TyraNotEnoughMons:
 	tm_de 3639
-	.string "TYRA: Giggle…\n"
+	.string "{TM_NAME}TYRA: Giggle…\n"
 	.string "If you want to battle with us, just one\l"
 	.string "POKéMON isn't enough!$"
 
 Route114_Text_IvyIntro:
 	tm_de 3604
-	.string "IVY: Who taught you about POKéMON?$"
+	.string "{TM_NAME}IVY: Who taught you about POKéMON?$"
 
 Route114_Text_IvyDefeat:
 	tm_de 3603
-	.string "IVY: What an amazing battle style!$"
+	.string "{TM_NAME}IVY: What an amazing battle style!$"
 
 Route114_Text_IvyPostBattle:
 	tm_de 3606
-	.string "IVY: I started training POKéMON\n"
+	.string "{TM_NAME}IVY: I started training POKéMON\n"
 	.string "because TYRA, my student mentor,\l"
 	.string "taught me!$"
 
 Route114_Text_IvyNotEnoughMons:
 	tm_de 3605
-	.string "IVY: Do you only have one POKéMON?\n"
+	.string "{TM_NAME}IVY: Do you only have one POKéMON?\n"
 	.string "I think it must feel lonesome.$"
 
 Route114_Text_KaiIntro:
@@ -3062,89 +3062,89 @@ Route117_Text_DerekPostBattle:
 
 Route117_Text_AnnaIntro:
 	tm_de 3774
-	.string "ANNA: I'm with my pretty junior student\n"
+	.string "{TM_NAME}ANNA: I'm with my pretty junior student\n"
 	.string "partner. I have to do good!$"
 
 Route117_Text_AnnaDefeat:
 	tm_de 3773
-	.string "ANNA: I'm with my pretty junior student\n"
+	.string "{TM_NAME}ANNA: I'm with my pretty junior student\n"
 	.string "partner! Let me win!$"
 
 Route117_Text_AnnaPostBattle:
 	tm_de 3776
-	.string "ANNA: Your POKéMON have some good\n"
+	.string "{TM_NAME}ANNA: Your POKéMON have some good\n"
 	.string "combinations.\p"
 	.string "I'd say you're second only to us!$"
 
 Route117_Text_AnnaAndMegRegister:
 	tm_de 3772
-	.string "ANNA: We can't take this lying down!\n"
+	.string "{TM_NAME}ANNA: We can't take this lying down!\n"
 	.string "You will come back, won't you?$"
 
 Route117_Text_AnnaNotEnoughMons:
 	tm_de 3775
-	.string "ANNA: If you want to battle us,\n"
+	.string "{TM_NAME}ANNA: If you want to battle us,\n"
 	.string "bring two POKéMON with you.$"
 
 Route117_Text_MegIntro:
 	tm_de 3823
-	.string "MEG: I'm going to tag up with my super\n"
+	.string "{TM_NAME}MEG: I'm going to tag up with my super\n"
 	.string "senior student partner and beat you!$"
 
 Route117_Text_MegDefeat:
 	tm_de 3822
-	.string "MEG: Oh, no!\n"
+	.string "{TM_NAME}MEG: Oh, no!\n"
 	.string "I'm sorry, ANNA! I let you down…$"
 
 Route117_Text_MegPostBattle:
 	tm_de 3825
-	.string "MEG: I dragged ANNA down…\n"
+	.string "{TM_NAME}MEG: I dragged ANNA down…\n"
 	.string "If I didn't, she would have won!$"
 
 Route117_Text_MegNotEnoughMons:
 	tm_de 3824
-	.string "MEG: Do you only have one POKéMON?\n"
+	.string "{TM_NAME}MEG: Do you only have one POKéMON?\n"
 	.string "We can't battle with you, then.\p"
 	.string "We want to have a 2-on-2 battle.$"
 
 Route117_Text_AnnaRematchIntro:
 	tm_de 3779
-	.string "ANNA: I can't keep losing in front of\n"
+	.string "{TM_NAME}ANNA: I can't keep losing in front of\n"
 	.string "my junior partner, right?$"
 
 Route117_Text_AnnaRematchDefeat:
 	tm_de 3778
-	.string "ANNA: I couldn't get into the groove.$"
+	.string "{TM_NAME}ANNA: I couldn't get into the groove.$"
 
 Route117_Text_AnnaPostRematch:
 	tm_de 3777
-	.string "ANNA: Your POKéMON have some good\n"
+	.string "{TM_NAME}ANNA: Your POKéMON have some good\n"
 	.string "combinations.\p"
 	.string "I'd say you're second only to us!$"
 
 Route117_Text_AnnaRematchNotEnoughMons:
 	tm_de 3780
-	.string "ANNA: If you want to battle us,\n"
+	.string "{TM_NAME}ANNA: If you want to battle us,\n"
 	.string "bring two POKéMON with you.$"
 
 Route117_Text_MegRematchIntro:
 	tm_de 3828
-	.string "MEG: I'm going to tag up with my\n"
+	.string "{TM_NAME}MEG: I'm going to tag up with my\n"
 	.string "senior partner and win this time!$"
 
 Route117_Text_MegRematchDefeat:
 	tm_de 3827
-	.string "MEG: Too strong!$"
+	.string "{TM_NAME}MEG: Too strong!$"
 
 Route117_Text_MegPostRematch:
 	tm_de 3826
-	.string "MEG: I battled together with my\n"
+	.string "{TM_NAME}MEG: I battled together with my\n"
 	.string "senior partner, but we lost…\p"
 	.string "That's so discouraging…$"
 
 Route117_Text_MegRematchNotEnoughMons:
 	tm_de 3829
-	.string "MEG: Do you only have one POKéMON?\n"
+	.string "{TM_NAME}MEG: Do you only have one POKéMON?\n"
 	.string "We can't battle with you, then.\p"
 	.string "We want to have a 2-on-2 battle.$"
 
@@ -3959,43 +3959,43 @@ Route121_Text_TammyPostBattle:
 
 Route121_Text_KateIntro:
 	tm_de 4091
-	.string "KATE: Together, we're fearless!\n"
+	.string "{TM_NAME}KATE: Together, we're fearless!\n"
 	.string "We'll demonstrate how tough we are!$"
 
 Route121_Text_KateDefeat:
 	tm_de 4090
-	.string "KATE: I blew it in front of my junior\n"
+	.string "{TM_NAME}KATE: I blew it in front of my junior\n"
 	.string "student partner…$"
 
 Route121_Text_KatePostBattle:
 	tm_de 4093
-	.string "KATE: When someone's relying on me,\n"
+	.string "{TM_NAME}KATE: When someone's relying on me,\n"
 	.string "I get this urge to look cool in front\l"
 	.string "of them…$"
 
 Route121_Text_KateNotEnoughMons:
 	tm_de 4092
-	.string "KATE: If you've only got one POKéMON,\n"
+	.string "{TM_NAME}KATE: If you've only got one POKéMON,\n"
 	.string "we can't battle with you.\p"
 	.string "That would be bullying.$"
 
 Route121_Text_JoyIntro:
 	tm_de 4087
-	.string "JOY: Together, we're fearless!\n"
+	.string "{TM_NAME}JOY: Together, we're fearless!\n"
 	.string "We'll demonstrate how tough we are!$"
 
 Route121_Text_JoyDefeat:
 	tm_de 4086
-	.string "JOY: Please forgive me, KATE!$"
+	.string "{TM_NAME}JOY: Please forgive me, KATE!$"
 
 Route121_Text_JoyPostBattle:
 	tm_de 4089
-	.string "JOY: Ehehe, I'll have to train with KATE,\n"
+	.string "{TM_NAME}JOY: Ehehe, I'll have to train with KATE,\n"
 	.string "my senior student partner, again.$"
 
 Route121_Text_JoyNotEnoughMons:
 	tm_de 4088
-	.string "JOY: You need at least two POKéMON\n"
+	.string "{TM_NAME}JOY: You need at least two POKéMON\n"
 	.string "if you're going to challenge us!$"
 
 Route121_Text_JessicaIntro:
@@ -4253,40 +4253,40 @@ Route123_Text_JackiPostRematch:
 
 Route123_Text_MiuIntro:
 	tm_de 4180
-	.string "MIU: Hello, TRAINER. I hope your\n"
+	.string "{TM_NAME}MIU: Hello, TRAINER. I hope your\n"
 	.string "POKéMON won't cry when they lose.$"
 
 Route123_Text_MiuDefeat:
 	tm_de 4179
-	.string "MIU: Uh-oh, we lost.$"
+	.string "{TM_NAME}MIU: Uh-oh, we lost.$"
 
 Route123_Text_MiuPostBattle:
 	tm_de 4182
-	.string "MIU: TRAINER, your POKéMON are\n"
+	.string "{TM_NAME}MIU: TRAINER, your POKéMON are\n"
 	.string "strong because you are friends.$"
 
 Route123_Text_MiuNotEnoughMons:
 	tm_de 4181
-	.string "MIU: It's no fun to battle if you\n"
+	.string "{TM_NAME}MIU: It's no fun to battle if you\n"
 	.string "don't have two POKéMON.$"
 
 Route123_Text_YukiIntro:
 	tm_de 4193
-	.string "YUKI: Okay!\n"
+	.string "{TM_NAME}YUKI: Okay!\n"
 	.string "We're beating the TRAINER's POKéMON!$"
 
 Route123_Text_YukiDefeat:
 	tm_de 4192
-	.string "YUKI: Uh-oh, we lost.$"
+	.string "{TM_NAME}YUKI: Uh-oh, we lost.$"
 
 Route123_Text_YukiPostBattle:
 	tm_de 4195
-	.string "YUKI: Why are you so strong?\n"
+	.string "{TM_NAME}YUKI: Why are you so strong?\n"
 	.string "We've never lost before.$"
 
 Route123_Text_YukiNotEnoughMons:
 	tm_de 4194
-	.string "YUKI: It's no fun to battle if you\n"
+	.string "{TM_NAME}YUKI: It's no fun to battle if you\n"
 	.string "don't have two POKéMON.$"
 
 Route123_Text_KindraIntro:
@@ -4555,7 +4555,7 @@ Route124_Text_ChadPostBattle:
 
 Route124_Text_LilaIntro:
 	tm_de 4228
-	.string "LILA: Sigh…\p"
+	.string "{TM_NAME}LILA: Sigh…\p"
 	.string "Here I am in the sea, but who's with me?\n"
 	.string "My little brother!\p"
 	.string "Let's battle so I won't have to dwell\n"
@@ -4563,50 +4563,50 @@ Route124_Text_LilaIntro:
 
 Route124_Text_LilaDefeat:
 	tm_de 4227
-	.string "LILA: ROY! It's your fault we lost!\n"
+	.string "{TM_NAME}LILA: ROY! It's your fault we lost!\n"
 	.string "You're in for it later!$"
 
 Route124_Text_LilaPostBattle:
 	tm_de 4230
-	.string "LILA: Sigh…\p"
+	.string "{TM_NAME}LILA: Sigh…\p"
 	.string "If only it wasn't my little brother\n"
 	.string "next to me, but a nice boyfriend…$"
 
 Route124_Text_LilaNotEnoughMons:
 	tm_de 4229
-	.string "LILA: You're planning to battle us?\n"
+	.string "{TM_NAME}LILA: You're planning to battle us?\n"
 	.string "Not unless you have two POKéMON.$"
 
 Route124_Text_RoyIntro:
 	tm_de 4240
-	.string "ROY: My big sister is tough at POKéMON!\p"
+	.string "{TM_NAME}ROY: My big sister is tough at POKéMON!\p"
 	.string "Don't cry when you lose!$"
 
 Route124_Text_RoyDefeat:
 	tm_de 4239
-	.string "ROY: Uh-oh…\n"
+	.string "{TM_NAME}ROY: Uh-oh…\n"
 	.string "My big sister will chew me out…$"
 
 Route124_Text_RoyPostBattle:
 	tm_de 4242
-	.string "ROY: My big sister is really scary\n"
+	.string "{TM_NAME}ROY: My big sister is really scary\n"
 	.string "when she gets angry.\p"
 	.string "That's why she doesn't have a\n"
 	.string "boyfriend.$"
 
 Route124_Text_LilaRoyRegister:
 	tm_de 4235
-	.string "ROY: Will you battle with us again?\n"
+	.string "{TM_NAME}ROY: Will you battle with us again?\n"
 	.string "But take it easy next time, okay?$"
 
 Route124_Text_RoyNotEnoughMons:
 	tm_de 4241
-	.string "ROY: Did you want to battle us?\n"
+	.string "{TM_NAME}ROY: Did you want to battle us?\n"
 	.string "Bring two POKéMON, then.$"
 
 Route124_Text_LilaRematchIntro:
 	tm_de 4233
-	.string "LILA: Sigh…\p"
+	.string "{TM_NAME}LILA: Sigh…\p"
 	.string "Here I am in the sea, but who's with me?\n"
 	.string "My little brother!\p"
 	.string "Oh, hi, it's been a while. Let's battle\n"
@@ -4614,41 +4614,41 @@ Route124_Text_LilaRematchIntro:
 
 Route124_Text_LilaRematchDefeat:
 	tm_de 4232
-	.string "LILA: ROY!\n"
+	.string "{TM_NAME}LILA: ROY!\n"
 	.string "It's your fault we lost again!\p"
 	.string "We're having a training session later!$"
 
 Route124_Text_LilaPostRematch:
 	tm_de 4231
-	.string "LILA: Sigh…\p"
+	.string "{TM_NAME}LILA: Sigh…\p"
 	.string "If I had a nice boyfriend, we'd beat\n"
 	.string "anyone with lovely combinations…$"
 
 Route124_Text_LilaRematchNotEnoughMons:
 	tm_de 4234
-	.string "LILA: You're planning to battle us?\n"
+	.string "{TM_NAME}LILA: You're planning to battle us?\n"
 	.string "Not unless you have two POKéMON.$"
 
 Route124_Text_RoyRematchIntro:
 	tm_de 4245
-	.string "ROY: If we lose, I'll catch heck.\n"
+	.string "{TM_NAME}ROY: If we lose, I'll catch heck.\n"
 	.string "I'm going to go totally all out!$"
 
 Route124_Text_RoyRematchDefeat:
 	tm_de 4244
-	.string "ROY: Uh-oh…\n"
+	.string "{TM_NAME}ROY: Uh-oh…\n"
 	.string "My big sister will chew me out again.$"
 
 Route124_Text_RoyPostRematch:
 	tm_de 4243
-	.string "ROY: My big sister is really scary\n"
+	.string "{TM_NAME}ROY: My big sister is really scary\n"
 	.string "when she gets angry.\p"
 	.string "She's going to make me train really\n"
 	.string "hard with POKéMON later…$"
 
 Route124_Text_RoyRematchNotEnoughMons:
 	tm_de 4246
-	.string "ROY: Did you want to battle us?\n"
+	.string "{TM_NAME}ROY: Did you want to battle us?\n"
 	.string "Bring two POKéMON, then.$"
 
 Route124_Text_DeclanIntro:
@@ -4782,43 +4782,43 @@ Route125_Text_ErnestRematchPostBattle:
 
 Route125_Text_KimIntro:
 	tm_de 4265
-	.string "KIM: A funny old man lives in the\n"
+	.string "{TM_NAME}KIM: A funny old man lives in the\n"
 	.string "SHOAL CAVE. Someone told me.\l"
 	.string "Are you going to see him, too?$"
 
 Route125_Text_KimDefeat:
 	tm_de 4264
-	.string "KIM: I thought we would win.$"
+	.string "{TM_NAME}KIM: I thought we would win.$"
 
 Route125_Text_KimPostBattle:
 	tm_de 4267
-	.string "KIM: A funny old man lives in the\n"
+	.string "{TM_NAME}KIM: A funny old man lives in the\n"
 	.string "SHOAL CAVE, doesn't he?\p"
 	.string "Let's go see him, IRIS!$"
 
 Route125_Text_KimNotEnoughMons:
 	tm_de 4266
-	.string "KIM: No, no, no! You need two POKéMON,\n"
+	.string "{TM_NAME}KIM: No, no, no! You need two POKéMON,\n"
 	.string "or it's just no good!$"
 
 Route125_Text_IrisIntro:
 	tm_de 4261
-	.string "IRIS: KIM, can you tell me what we're\n"
+	.string "{TM_NAME}IRIS: KIM, can you tell me what we're\n"
 	.string "looking for out here?$"
 
 Route125_Text_IrisDefeat:
 	tm_de 4260
-	.string "IRIS: Oh, we came sort of close.$"
+	.string "{TM_NAME}IRIS: Oh, we came sort of close.$"
 
 Route125_Text_IrisPostBattle:
 	tm_de 4263
-	.string "IRIS: KIM, are we really going into\n"
+	.string "{TM_NAME}IRIS: KIM, are we really going into\n"
 	.string "the SHOAL CAVE?\l"
 	.string "We'll get all wet.$"
 
 Route125_Text_IrisNotEnoughMons:
 	tm_de 4262
-	.string "IRIS: Oh, we could never, ever do\n"
+	.string "{TM_NAME}IRIS: Oh, we could never, ever do\n"
 	.string "anything like a 2-on-1 battle.$"
 
 Route125_Text_PresleyIntro:
@@ -5480,45 +5480,45 @@ Route131_Text_KaraPostBattle:
 
 Route131_Text_ReliIntro:
 	tm_de 4414
-	.string "RELI: We'll work together as siblings\n"
+	.string "{TM_NAME}RELI: We'll work together as siblings\n"
 	.string "to take you on!$"
 
 Route131_Text_ReliDefeat:
 	tm_de 4413
-	.string "RELI: We couldn't win even though we\n"
+	.string "{TM_NAME}RELI: We couldn't win even though we\n"
 	.string "worked together…$"
 
 Route131_Text_ReliPostBattle:
 	tm_de 4416
-	.string "RELI: The people of PACIFIDLOG are\n"
+	.string "{TM_NAME}RELI: The people of PACIFIDLOG are\n"
 	.string "together with the sea and POKéMON from\l"
 	.string "the time they are born.$"
 
 Route131_Text_ReliNotEnoughMons:
 	tm_de 4415
-	.string "RELI: You don't have two POKéMON?\n"
+	.string "{TM_NAME}RELI: You don't have two POKéMON?\n"
 	.string "We can't enjoy a battle, then.$"
 
 Route131_Text_IanIntro:
 	tm_de 4404
-	.string "IAN: I'm doing my best together with\n"
+	.string "{TM_NAME}IAN: I'm doing my best together with\n"
 	.string "my sis!$"
 
 Route131_Text_IanDefeat:
 	tm_de 4403
-	.string "IAN: I did my best with my sis,\n"
+	.string "{TM_NAME}IAN: I did my best with my sis,\n"
 	.string "but we still couldn't win…$"
 
 Route131_Text_IanPostBattle:
 	tm_de 4406
-	.string "IAN: You know how PACIFIDLOG is\n"
+	.string "{TM_NAME}IAN: You know how PACIFIDLOG is\n"
 	.string "a floating town?\p"
 	.string "So, wherever there is the sea,\n"
 	.string "that's a part of PACIFIDLOG!$"
 
 Route131_Text_IanNotEnoughMons:
 	tm_de 4405
-	.string "IAN: If you have two POKéMON,\n"
+	.string "{TM_NAME}IAN: If you have two POKéMON,\n"
 	.string "we'll take you on!$"
 
 Route131_Text_TaliaIntro:

@@ -563,15 +563,15 @@ OneIsland_PokemonCenter_1F_Movement_BillExit::
 	step_end
 
 OneIsland_PokemonCenter_1F_Text_BillHeyThereCelio::
-	.string "BILL: Hey, there!\n"
+	.string "{TM_NAME}BILL: Hey, there!\n"
 	.string "CELIO!$"
 
 OneIsland_PokemonCenter_1F_Text_CelioCantBelieveYouCameOut::
-	.string "CELIO: BILL!\n"
+	.string "{TM_NAME}CELIO: BILL!\n"
 	.string "I can't believe you came out here.$"
 
 OneIsland_PokemonCenter_1F_Text_BillHowsYourResearchComing::
-	.string "BILL: Well, absolutely!\n"
+	.string "{TM_NAME}BILL: Well, absolutely!\n"
 	.string "How's your research coming along?\p"
 	.string "…Oh, wait a sec.$"
 
@@ -588,23 +588,23 @@ OneIsland_PokemonCenter_1F_Text_PlayerIsReigningPokemonChamp::
 	.string "reigning POKéMON CHAMP!$"
 
 OneIsland_PokemonCenter_1F_Text_CelioThatsReallyImpressive::
-	.string "CELIO: That's really impressive.\p"
+	.string "{TM_NAME}CELIO: That's really impressive.\p"
 	.string "I hate to say it, but I have zero\n"
 	.string "aptitude for battling.\p"
 	.string "Anyways, I'm glad to meet you.$"
 
 OneIsland_PokemonCenter_1F_Text_BillBringMeUpToSpeed::
-	.string "BILL: So, bring me up to speed.\n"
+	.string "{TM_NAME}BILL: So, bring me up to speed.\n"
 	.string "How's your machine running?$"
 
 OneIsland_PokemonCenter_1F_Text_CelioPCsCantLinkWithYours::
-	.string "CELIO: It's running fine, but we're\n"
+	.string "{TM_NAME}CELIO: It's running fine, but we're\n"
 	.string "too remote out here.\p"
 	.string "The PCs on this island just can't\n"
 	.string "link with your PC, BILL.$"
 
 OneIsland_PokemonCenter_1F_Text_BillLetMeHelpYou::
-	.string "BILL: Oh, yeah?\n"
+	.string "{TM_NAME}BILL: Oh, yeah?\n"
 	.string "Okay, let me take a look-see.\p"
 	.string "…Hang on here…\n"
 	.string "I think we can make it work.\l"
@@ -631,7 +631,7 @@ OneIsland_PokemonCenter_1F_Text_AcceptedMeteoriteFromBill::
 	.string "from BILL.$"
 
 OneIsland_PokemonCenter_1F_Text_CelioPleaseTakeThis::
-	.string "CELIO: {PLAYER}, if you are going\n"
+	.string "{TM_NAME}CELIO: {PLAYER}, if you are going\n"
 	.string "to TWO ISLAND, please take this.$"
 
 OneIsland_PokemonCenter_1F_Text_PassLetsYouTravelBetweenIslands::
@@ -650,7 +650,7 @@ OneIsland_PokemonCenter_1F_Text_ReceivedTownMap::
 	.string "a TOWN MAP!$"
 
 OneIsland_PokemonCenter_1F_Text_BillCatchYouLater::
-	.string "BILL: I'll catch you later!\n"
+	.string "{TM_NAME}BILL: I'll catch you later!\n"
 	.string "Say hi to the guy for me!$"
 
 OneIsland_PokemonCenter_1F_Text_HmmHowAboutLikeThis::
@@ -677,44 +677,44 @@ OneIsland_PokemonCenter_1F_Text_UsualPCServicesUnavailable::
 	.string "available…$"
 
 OneIsland_PokemonCenter_1F_Text_BillOhHeyPlayer::
-	.string "BILL: Oh, hey!\n"
+	.string "{TM_NAME}BILL: Oh, hey!\n"
 	.string "{PLAYER}!$"
 
 OneIsland_PokemonCenter_1F_Text_BillWeGotItDone::
-	.string "BILL: What kept you so long?\n"
+	.string "{TM_NAME}BILL: What kept you so long?\n"
 	.string "Been out having a good time?\p"
 	.string "We got it done.\n"
 	.string "The PCs are up and running!$"
 
 OneIsland_PokemonCenter_1F_Text_CelioJobWentQuick::
-	.string "CELIO: The job went incredibly\n"
+	.string "{TM_NAME}CELIO: The job went incredibly\n"
 	.string "quick.\p"
 	.string "BILL is one amazing guy…$"
 
 OneIsland_PokemonCenter_1F_Text_BillYouveLearnedALot::
-	.string "BILL: No, no! There was almost\n"
+	.string "{TM_NAME}BILL: No, no! There was almost\n"
 	.string "nothing left for me to do.\p"
 	.string "CELIO, I have to hand it to you.\n"
 	.string "You've learned a lot.$"
 
 OneIsland_PokemonCenter_1F_Text_CelioOhReallyEhehe::
-	.string "CELIO: Oh, really?\n"
+	.string "{TM_NAME}CELIO: Oh, really?\n"
 	.string "Ehehe…$"
 
 OneIsland_PokemonCenter_1F_Text_BillWeShouldHeadBackToKanto::
-	.string "BILL: Well, there you have it.\n"
+	.string "{TM_NAME}BILL: Well, there you have it.\n"
 	.string "I'm finished with the job.\l"
 	.string "We should head back to KANTO.\p"
 	.string "CELIO, I'll be seeing you again.$"
 
 OneIsland_PokemonCenter_1F_Text_CelioPromiseIllShowYouAroundSometime::
-	.string "CELIO: {PLAYER}, I'm really sorry\n"
+	.string "{TM_NAME}CELIO: {PLAYER}, I'm really sorry\n"
 	.string "that we sent you off alone today.\p"
 	.string "I promise, I will show you around\n"
 	.string "these islands sometime.$"
 
 OneIsland_PokemonCenter_1F_Text_CelioImModifyingMyNetworkMachine::
-	.string "CELIO: Hello!\n"
+	.string "{TM_NAME}CELIO: Hello!\n"
 	.string "You look awfully busy as always.\p"
 	.string "How am I doing?\p"
 	.string "Well, I'm modifying my Network\n"
@@ -724,7 +724,7 @@ OneIsland_PokemonCenter_1F_Text_CelioImModifyingMyNetworkMachine::
 	.string "{PLAYER}.$"
 
 OneIsland_PokemonCenter_1F_Text_CelioCaughtMoreMonMaybeICanBeUseful::
-	.string "CELIO: {PLAYER}, how have things\n"
+	.string "{TM_NAME}CELIO: {PLAYER}, how have things\n"
 	.string "been for you?\p"
 	.string "Oh, is that right?\n"
 	.string "You've caught more POKéMON.\p"
@@ -809,7 +809,7 @@ OneIsland_PokemonCenter_1F_Text_HandedSapphireToCelio::
 	.string "to CELIO.$"
 
 OneIsland_PokemonCenter_1F_Text_ThankYouGiveMeTime::
-	.string "CELIO: So this is the gem that\n"
+	.string "{TM_NAME}CELIO: So this is the gem that\n"
 	.string "forms a pair with the RUBY…\p"
 	.string "{PLAYER}, you've gone through a lot\n"
 	.string "to get this, didn't you?\p"
@@ -846,7 +846,7 @@ OneIsland_PokemonCenter_1F_Text_WishYouBestOfLuck::
 	.string "I wish you the best of luck!$"
 
 OneIsland_PokemonCenter_1F_Text_CelioHearingRumorsAboutYou::
-	.string "CELIO: Hello!\p"
+	.string "{TM_NAME}CELIO: Hello!\p"
 	.string "{PLAYER}, I've been hearing rumors\n"
 	.string "about you.$"
 

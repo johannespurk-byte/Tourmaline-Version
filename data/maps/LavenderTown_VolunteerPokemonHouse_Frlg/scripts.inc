@@ -104,13 +104,13 @@ LavenderTown_VolunteerPokemonHouse_Text_MonsNiceToHug::
 	.string "POKéMON are so nice to hug.$"
 
 LavenderTown_VolunteerPokemonHouse_Text_Nidorino::
-	.string "NIDORINO: Gaoo!$"
+	.string "{TM_NAME}NIDORINO: Gaoo!$"
 
 LavenderTown_VolunteerPokemonHouse_Text_Psyduck::
-	.string "PSYDUCK: Gwappa!$"
+	.string "{TM_NAME}PSYDUCK: Gwappa!$"
 
 LavenderTown_VolunteerPokemonHouse_Text_IdLikeYouToHaveThis::
-	.string "MR. FUJI: {PLAYER}…\p"
+	.string "{TM_NAME}MR. FUJI: {PLAYER}…\p"
 	.string "Your POKéDEX quest is one that\n"
 	.string "requires strong dedication.\p"
 	.string "Without deep love for POKéMON,\n"
@@ -132,7 +132,7 @@ LavenderTown_VolunteerPokemonHouse_Text_MustMakeRoomForThis::
 	.string "You must make room for this!$"
 
 LavenderTown_VolunteerPokemonHouse_Text_HasPokeFluteHelpedYou::
-	.string "MR. FUJI: Has my POKé FLUTE\n"
+	.string "{TM_NAME}MR. FUJI: Has my POKé FLUTE\n"
 	.string "helped you?$"
 
 LavenderTown_VolunteerPokemonHouse_Text_GrandPrizeDrawingClipped::

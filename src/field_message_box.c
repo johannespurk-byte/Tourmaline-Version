@@ -75,8 +75,8 @@ bool8 ShowFieldMessage(const u8 *str)
 {
     if (sFieldMessageBoxMode != FIELD_MESSAGE_BOX_HIDDEN)
         return FALSE;
+    sFieldMessageBoxMode = FIELD_MESSAGE_BOX_NORMAL; // before the text starts, which may name its speaker
     ExpandStringAndStartDrawFieldMessage(str, TRUE);
-    sFieldMessageBoxMode = FIELD_MESSAGE_BOX_NORMAL;
     return TRUE;
 }
 
@@ -137,6 +137,7 @@ static void ExpandStringAndStartDrawFieldMessage(const u8 *str, bool32 allowSkip
 
 static void StartDrawFieldMessage(void)
 {
+    TrySpawnNamebox(gStringVar4, NAME_BOX_BASE_TILE_NUM);
     AddTextPrinterForMessage(TRUE);
     CreateTask_DrawFieldMessage();
 }

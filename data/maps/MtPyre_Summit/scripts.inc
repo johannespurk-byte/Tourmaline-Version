@@ -495,7 +495,7 @@ MtPyre_Summit_Text_Grunt4PostBattle:
 
 MtPyre_Summit_Text_ArchieWeGotTheOrbLetsGo:
 	tm_de 2452
-	.string "ARCHIE: TEAM MAGMA's MAXIE got ahead\n"
+	.string "{TM_NAME}ARCHIE: TEAM MAGMA's MAXIE got ahead\n"
 	.string "of us, but we also got what we wanted.\p"
 	.string "The RED ORB preserved at MT. PYRE…\n"
 	.string "I, ARCHIE, now have it in my possession!\p"
@@ -606,7 +606,7 @@ MtPyre_Summit_Text_WellThatTooIsFine:
 
 MtPyre_Summit_Text_MaxieSilence:
 	tm_de 2470
-	.string "MAXIE: {PLAYER}…\p"
+	.string "{TM_NAME}MAXIE: {PLAYER}…\p"
 	.string "… … … … … …\n"
 	.string "… … … … … …$"
 

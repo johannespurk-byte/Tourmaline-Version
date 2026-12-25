@@ -813,19 +813,19 @@ LilycoveCity_PokemonCenter_1F_Text_ReadyToEnterContests:
 	.string "I hope you'll cheer for us.$"
 
 LilycoveCity_PokemonCenter_1F_Text_Zigzagoon:
-	.string "{STR_VAR_1}: Guguuh!$"
+	.string "{TM_NAME}{STR_VAR_1}: Guguuh!$"
 
 LilycoveCity_PokemonCenter_1F_Text_Kecleon:
-	.string "{STR_VAR_1}: Igigigiiih!$"
+	.string "{TM_NAME}{STR_VAR_1}: Igigigiiih!$"
 
 LilycoveCity_PokemonCenter_1F_Text_Poochyena:
 	tm_de 1204
-	.string "{STR_VAR_1}: Baaarun…$"
+	.string "{TM_NAME}{STR_VAR_1}: Baaarun…$"
 
 LilycoveCity_PokemonCenter_1F_Text_Pikachu:
 	tm_de 1201
-	.string "{STR_VAR_1}: Pikka!$"
+	.string "{TM_NAME}{STR_VAR_1}: Pikka!$"
 
 LilycoveCity_PokemonCenter_1F_Text_Skitty:
 	tm_de 1210
-	.string "{STR_VAR_1}: Umyaaaan!$"
+	.string "{TM_NAME}{STR_VAR_1}: Umyaaaan!$"

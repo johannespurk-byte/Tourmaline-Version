@@ -70,35 +70,35 @@ ThreeIsland_BondBridge_Text_TishaPostBattle::
 	.string "I can't get out of the water!$"
 
 ThreeIsland_BondBridge_Text_JoyIntro::
-	.string "JOY: We'll teach you what our\n"
+	.string "{TM_NAME}JOY: We'll teach you what our\n"
 	.string "favorite POKéMON is!$"
 
 ThreeIsland_BondBridge_Text_JoyDefeat::
-	.string "JOY: Ohh…\n"
+	.string "{TM_NAME}JOY: Ohh…\n"
 	.string "MEG!$"
 
 ThreeIsland_BondBridge_Text_JoyPostBattle::
-	.string "JOY: Wasn't that fun?\n"
+	.string "{TM_NAME}JOY: Wasn't that fun?\n"
 	.string "I hope we can battle again!$"
 
 ThreeIsland_BondBridge_Text_JoyNotEnoughMons::
-	.string "JOY: I really want to battle with\n"
+	.string "{TM_NAME}JOY: I really want to battle with\n"
 	.string "MEG.\p"
 	.string "One POKéMON isn't enough.$"
 
 ThreeIsland_BondBridge_Text_MegIntro::
-	.string "MEG: We'll show you our favorite\n"
+	.string "{TM_NAME}MEG: We'll show you our favorite\n"
 	.string "POKéMON.$"
 
 ThreeIsland_BondBridge_Text_MegDefeat::
-	.string "MEG: Ohh…\n"
+	.string "{TM_NAME}MEG: Ohh…\n"
 	.string "JOY!$"
 
 ThreeIsland_BondBridge_Text_MegPostBattle::
-	.string "MEG: JOY, wasn't that fun?$"
+	.string "{TM_NAME}MEG: JOY, wasn't that fun?$"
 
 ThreeIsland_BondBridge_Text_MegNotEnoughMons::
-	.string "MEG: I want to battle together\n"
+	.string "{TM_NAME}MEG: I want to battle together\n"
 	.string "with JOY.\p"
 	.string "One POKéMON isn't enough.$"
 

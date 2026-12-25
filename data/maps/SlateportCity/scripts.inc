@@ -1179,22 +1179,22 @@ SlateportCity_Text_CaptainsACelebrity:
 
 SlateportCity_Text_BigSmileForCamera:
 	tm_de 5075
-	.string "TY: Okay, CAPT. STERN, a big smile\n"
+	.string "{TM_NAME}TY: Okay, CAPT. STERN, a big smile\n"
 	.string "for the camera!$"
 
 SlateportCity_Text_MostInvaluableExperience:
 	tm_de 5112
-	.string "GABBY: I see, I see. You've had a most\n"
+	.string "{TM_NAME}GABBY: I see, I see. You've had a most\n"
 	.string "invaluable experience…$"
 
 SlateportCity_Text_SternMoveAheadWithExploration:
 	tm_de 5132
-	.string "CAPT. STERN: Yes, indeed. We intend to\n"
+	.string "{TM_NAME}CAPT. STERN: Yes, indeed. We intend to\n"
 	.string "move ahead with our exploration.$"
 
 SlateportCity_Text_GabbyWonderfulThanksForInterview:
 	tm_de 5098
-	.string "GABBY: That's wonderful, CAPT. STERN!\n"
+	.string "{TM_NAME}GABBY: That's wonderful, CAPT. STERN!\n"
 	.string "Thank you for taking the time from\l"
 	.string "your busy schedule to talk to us.\p"
 	.string "We hope we can interview you again\n"
@@ -1202,7 +1202,7 @@ SlateportCity_Text_GabbyWonderfulThanksForInterview:
 
 SlateportCity_Text_SternWhewFirstInterview:
 	tm_de 5135
-	.string "CAPT. STERN: Whew…\p"
+	.string "{TM_NAME}CAPT. STERN: Whew…\p"
 	.string "That was my first time to be filmed for\n"
 	.string "TV. That was nerve-wracking.$"
 
@@ -1231,7 +1231,7 @@ SlateportCity_Text_AquaWillAssumeControlOfSubmarine:
 
 SlateportCity_Text_SternWhatWasAllThat:
 	tm_de 5134
-	.string "CAPT. STERN: What was that all about?\p"
+	.string "{TM_NAME}CAPT. STERN: What was that all about?\p"
 	.string "It sounded like someone using\n"
 	.string "a megaphone…\p"
 	.string "Where did it come from?$"
@@ -1382,7 +1382,7 @@ SlateportCity_Text_ComeBackToTradeBerryPowder:
 
 SlateportCity_Text_YouDroveTeamAquaAway:
 	tm_de 5147
-	.string "SCOTT: Huh?\n"
+	.string "{TM_NAME}SCOTT: Huh?\n"
 	.string "I'm sure I met you somewhere before.\p"
 	.string "Have I introduced myself to you?\n"
 	.string "If not, my name's SCOTT.\p"
@@ -1392,12 +1392,12 @@ SlateportCity_Text_YouDroveTeamAquaAway:
 
 SlateportCity_Text_MaybeThisTrainer:
 	tm_de 5111
-	.string "SCOTT: Hmm…\n"
+	.string "{TM_NAME}SCOTT: Hmm…\n"
 	.string "Maybe, just maybe, this TRAINER…$"
 
 SlateportCity_Text_LetsRegisterEachOther:
 	tm_de 5109
-	.string "SCOTT: All right! I think you're going\n"
+	.string "{TM_NAME}SCOTT: All right! I think you're going\n"
 	.string "to become a good friend.\p"
 	.string "So, let's register each other in our\n"
 	.string "POKéNAVS.\p"
@@ -1410,7 +1410,7 @@ SlateportCity_Text_RegisteredScott:
 
 SlateportCity_Text_KeepEyeOnTrainersBeSeeingYou:
 	tm_de 5108
-	.string "SCOTT: What I'd like to do is tag along\n"
+	.string "{TM_NAME}SCOTT: What I'd like to do is tag along\n"
 	.string "with you, but I do want to keep an eye\l"
 	.string "on the talents of other people, too.\p"
 	.string "So, I'll be off to roam other towns\n"
@@ -1419,7 +1419,7 @@ SlateportCity_Text_KeepEyeOnTrainersBeSeeingYou:
 
 SlateportCity_Text_TakingBattleTentChallenge:
 	tm_de 5139
-	.string "SCOTT: Oh, hey!\n"
+	.string "{TM_NAME}SCOTT: Oh, hey!\n"
 	.string "If it isn't {PLAYER}{KUN}!\p"
 	.string "{PLAYER}{KUN}, let me guess--you're going\n"
 	.string "to take the BATTLE TENT challenge?\p"

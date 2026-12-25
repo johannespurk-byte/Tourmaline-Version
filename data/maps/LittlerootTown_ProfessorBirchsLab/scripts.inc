@@ -692,7 +692,7 @@ LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo:
 
 LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon:
 	tm_de 1359
-	.string "PROF. CEDAR: So, {PLAYER}{KUN}.\p"
+	.string "{TM_NAME}PROF. CEDAR: So, {PLAYER}{KUN}.\p"
 	.string "I've heard so much about you from\n"
 	.string "your father.\p"
 	.string "I've heard that you don't have your\n"
@@ -704,16 +704,16 @@ LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon:
 	.string "Oh, yes. As thanks for rescuing me,\n"
 	.string "I'd like you to have the POKéMON you\l"
 	.string "used earlier.\p"
-	.string "{PLAYER} received the {STR_VAR_1}!$"
+	.string "{TM_NAME}: {PLAYER} received the {STR_VAR_1}!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_WhyNotGiveNicknameToMon:
 	tm_de 1379
-	.string "PROF. CEDAR: While you're at it, why not\n"
+	.string "{TM_NAME}PROF. CEDAR: While you're at it, why not\n"
 	.string "give a nickname to that {STR_VAR_1}?$"
 
 LittlerootTown_ProfessorBirchsLab_Text_MightBeGoodIdeaToGoSeeRival:
 	tm_de 1366
-	.string "PROF. CEDAR: If you work at POKéMON\n"
+	.string "{TM_NAME}PROF. CEDAR: If you work at POKéMON\n"
 	.string "and gain experience, I think you'll make\l"
 	.string "an extremely good TRAINER.\p"
 	.string "My kid, {RIVAL}, is also studying\n"
@@ -723,19 +723,19 @@ LittlerootTown_ProfessorBirchsLab_Text_MightBeGoodIdeaToGoSeeRival:
 
 LittlerootTown_ProfessorBirchsLab_Text_GetRivalToTeachYou:
 	tm_de 1354
-	.string "PROF. CEDAR: Great!\n"
+	.string "{TM_NAME}PROF. CEDAR: Great!\n"
 	.string "{RIVAL} should be happy, too.\p"
 	.string "Get {RIVAL} to teach you what it\n"
 	.string "means to be a TRAINER.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_DontBeThatWay:
 	tm_de 1351
-	.string "PROF. CEDAR: Oh, don't be that way.\n"
+	.string "{TM_NAME}PROF. CEDAR: Oh, don't be that way.\n"
 	.string "You should go meet my kid.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_BirchRivalGoneHome:
 	tm_de 1337
-	.string "PROF. CEDAR: {RIVAL}?\n"
+	.string "{TM_NAME}PROF. CEDAR: {RIVAL}?\n"
 	.string "Gone home, I think.\p"
 	.string "Or maybe that kid's scrabbling around\n"
 	.string "in tall grass again somewhere…\p"
@@ -744,7 +744,7 @@ LittlerootTown_ProfessorBirchsLab_Text_BirchRivalGoneHome:
 
 LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex:
 	tm_de 1357
-	.string "PROF. CEDAR: Oh, hi, {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}PROF. CEDAR: Oh, hi, {PLAYER}{KUN}!\p"
 	.string "I heard you beat {RIVAL} on\n"
 	.string "your first try. That's excellent!\p"
 	.string "{RIVAL}'s been helping with my research\n"
@@ -761,7 +761,7 @@ LittlerootTown_ProfessorBirchsLab_Text_ReceivedPokedex:
 
 LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex:
 	tm_de 1353
-	.string "PROF. CEDAR: The POKéDEX is a high-tech\n"
+	.string "{TM_NAME}PROF. CEDAR: The POKéDEX is a high-tech\n"
 	.string "tool that automatically makes a record\l"
 	.string "of any POKéMON you meet or catch.\p"
 	.string "My kid, {RIVAL}, goes everywhere\n"
@@ -773,21 +773,21 @@ LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex:
 
 LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait:
 	tm_de 1349
-	.string "PROF. CEDAR: Countless POKéMON\n"
+	.string "{TM_NAME}PROF. CEDAR: Countless POKéMON\n"
 	.string "await you!\p"
 	.string "Argh, I'm getting the itch to get out\n"
 	.string "and do fieldwork again!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_MayGotPokedexTooTakeThese:
 	tm_de 1360
-	.string "MAY: Oh, wow, {PLAYER}{KUN}!\n"
+	.string "{TM_NAME}MAY: Oh, wow, {PLAYER}{KUN}!\n"
 	.string "You got a POKéDEX, too!\p"
 	.string "That's great! Just like me!\n"
 	.string "I've got something for you, too!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_CatchCutePokemonWithPokeBalls:
 	tm_de 1347
-	.string "MAY: It's fun if you can get a lot of\n"
+	.string "{TM_NAME}MAY: It's fun if you can get a lot of\n"
 	.string "POKéMON!\p"
 	.string "I'm going to look all over the place\n"
 	.string "because I want different POKéMON.\p"
@@ -800,19 +800,19 @@ LittlerootTown_ProfessorBirchsLab_Text_OhYourBagsFull:
 
 LittlerootTown_ProfessorBirchsLab_Text_MayWhereShouldIGoNext:
 	tm_de 1365
-	.string "MAY: I wonder where I should go look\n"
+	.string "{TM_NAME}MAY: I wonder where I should go look\n"
 	.string "for POKéMON next?$"
 
 LittlerootTown_ProfessorBirchsLab_Text_BrendanGotPokedexTooTakeThese:
 	tm_de 1339
-	.string "BRENDAN: Huh…\n"
+	.string "{TM_NAME}BRENDAN: Huh…\n"
 	.string "So you got a POKéDEX, too.\p"
 	.string "Well then, here.\n"
 	.string "I'll give you these.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_CatchCoolPokemonWithPokeBalls:
 	tm_de 1346
-	.string "BRENDAN: You know it's more fun to\n"
+	.string "{TM_NAME}BRENDAN: You know it's more fun to\n"
 	.string "have a whole bunch of POKéMON.\p"
 	.string "I'm going to explore all over the place\n"
 	.string "to find different POKéMON.\p"
@@ -825,7 +825,7 @@ LittlerootTown_ProfessorBirchsLab_Text_HeyYourBagsFull:
 
 LittlerootTown_ProfessorBirchsLab_Text_BrendanWhereShouldIGoNext:
 	tm_de 1343
-	.string "BRENDAN: Where should I look for\n"
+	.string "{TM_NAME}BRENDAN: Where should I look for\n"
 	.string "POKéMON next…$"
 
 LittlerootTown_ProfessorBirchsLab_Text_SeriousLookingMachine:
@@ -848,7 +848,7 @@ LittlerootTown_ProfessorBirchsLab_Text_BookTooHardToRead:
 
 LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeToNational:
 	tm_de 1370
-	.string "PROF. CEDAR: Now…\p"
+	.string "{TM_NAME}PROF. CEDAR: Now…\p"
 	.string "{PLAYER}{KUN} and {RIVAL}, I've had the two\n"
 	.string "of you help me study POKéMON.\p"
 	.string "Thanks to your help, new facts\n"
@@ -866,7 +866,7 @@ LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeToNational:
 
 LittlerootTown_ProfessorBirchsLab_Text_MayUpgradeSoCool:
 	tm_de 1363
-	.string "MAY: Eheheh!\p"
+	.string "{TM_NAME}MAY: Eheheh!\p"
 	.string "It's so cool that even my POKéDEX\n"
 	.string "is getting updated!\p"
 	.string "It's because you went out and caught\n"
@@ -874,7 +874,7 @@ LittlerootTown_ProfessorBirchsLab_Text_MayUpgradeSoCool:
 
 LittlerootTown_ProfessorBirchsLab_Text_BrendanYouCanThankMe:
 	tm_de 1344
-	.string "BRENDAN: I went out all over ETERNIA\n"
+	.string "{TM_NAME}BRENDAN: I went out all over ETERNIA\n"
 	.string "and checked out POKéMON.\p"
 	.string "You can thank me for getting\n"
 	.string "the NATIONAL Mode POKéDEX.\p"
@@ -882,7 +882,7 @@ LittlerootTown_ProfessorBirchsLab_Text_BrendanYouCanThankMe:
 
 LittlerootTown_ProfessorBirchsLab_Text_OkayAllDone:
 	tm_de 1369
-	.string "PROF. CEDAR: Okay, all done!$"
+	.string "{TM_NAME}PROF. CEDAR: Okay, all done!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_PokedexUpgradedToNational:
 	tm_de 1373
@@ -891,7 +891,7 @@ LittlerootTown_ProfessorBirchsLab_Text_PokedexUpgradedToNational:
 
 LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting2:
 	tm_de 1356
-	.string "PROF. CEDAR: But listen.\n"
+	.string "{TM_NAME}PROF. CEDAR: But listen.\n"
 	.string "You've become the CHAMPION,\l"
 	.string "but your POKéMON journey isn't over.\p"
 	.string "There is no end to the road\n"
@@ -901,21 +901,21 @@ LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting2:
 
 LittlerootTown_ProfessorBirchsLab_Text_MayTakeBreakFromFieldwork:
 	tm_de 1362
-	.string "MAY: I think I'll take a short break\n"
+	.string "{TM_NAME}MAY: I think I'll take a short break\n"
 	.string "from fieldwork.\p"
 	.string "I think I'll help the PROF here for\n"
 	.string "a while.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_BrendanTakeBreakFromFieldwork:
 	tm_de 1342
-	.string "BRENDAN: For the time being,\n"
+	.string "{TM_NAME}BRENDAN: For the time being,\n"
 	.string "I'm taking a break from fieldwork.\p"
 	.string "I'll be helping out the PROF here\n"
 	.string "for a while.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_CompletedDexChoosePokemon:
 	tm_de 1348
-	.string "PROF. CEDAR: Oh, {PLAYER}{KUN}!\n"
+	.string "{TM_NAME}PROF. CEDAR: Oh, {PLAYER}{KUN}!\n"
 	.string "Let's have a look at your POKéDEX.\p"
 	.string "… … … … … …\n"
 	.string "… … … … … …\p"
@@ -933,42 +933,42 @@ LittlerootTown_ProfessorBirchsLab_Text_CompletedDexChoosePokemon:
 
 LittlerootTown_ProfessorBirchsLab_Text_CanHaveAnyOneOfRarePokemon:
 	tm_de 1345
-	.string "PROF. CEDAR: These are rare POKéMON\n"
+	.string "{TM_NAME}PROF. CEDAR: These are rare POKéMON\n"
 	.string "only found in another region!\p"
 	.string "You can have any one of these\n"
 	.string "three POKéMON!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_YoullTakeCyndaquil:
 	tm_de 1381
-	.string "PROF. CEDAR: The FIRE POKéMON\n"
+	.string "{TM_NAME}PROF. CEDAR: The FIRE POKéMON\n"
 	.string "CYNDAQUIL caught your eye!\p"
 	.string "You're as sharp as ever!\p"
 	.string "So the CYNDAQUIL is your choice?$"
 
 LittlerootTown_ProfessorBirchsLab_Text_YoullTakeTotodile:
 	tm_de 1382
-	.string "PROF. CEDAR: The WATER POKéMON\n"
+	.string "{TM_NAME}PROF. CEDAR: The WATER POKéMON\n"
 	.string "TOTODILE is your choice!\p"
 	.string "You know how to pick a good one.\p"
 	.string "So, you'll take the TOTODILE?$"
 
 LittlerootTown_ProfessorBirchsLab_Text_YoullTakeChikorita:
 	tm_de 1380
-	.string "PROF. CEDAR: The GRASS POKéMON\n"
+	.string "{TM_NAME}PROF. CEDAR: The GRASS POKéMON\n"
 	.string "CHIKORITA is your choice!\p"
 	.string "You sure know what you're doing.\p"
 	.string "So, you'll take the CHIKORITA?$"
 
 LittlerootTown_ProfessorBirchsLab_Text_TakeYourTimeAllInvaluable:
 	tm_de 1378
-	.string "PROF. CEDAR: Take your time before\n"
+	.string "{TM_NAME}PROF. CEDAR: Take your time before\n"
 	.string "you decide.\p"
 	.string "They're all invaluable POKéMON.$"
 
 @ Unused
 LittlerootTown_ProfessorBirchsLab_Text_PickedFinePokemon:
 	tm_de 1372
-	.string "PROF. CEDAR: I see!\n"
+	.string "{TM_NAME}PROF. CEDAR: I see!\n"
 	.string "You picked a fine POKéMON!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_ReceivedJohtoStarter:
@@ -984,7 +984,7 @@ LittlerootTown_ProfessorBirchsLab_Text_NicknameJohtoStarter:
 
 LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting:
 	tm_de 1355
-	.string "PROF. CEDAR: Listen, {PLAYER}{KUN}.\n"
+	.string "{TM_NAME}PROF. CEDAR: Listen, {PLAYER}{KUN}.\n"
 	.string "You've completed the ETERNIA POKéDEX,\l"
 	.string "but your POKéMON journey isn't over.\p"
 	.string "There is no end to the road\n"
@@ -1005,7 +1005,7 @@ LittlerootTown_ProfessorBirchsLab_Text_DontHaveAnyRoomForPokemon:
 
 LittlerootTown_ProfessorBirchsLab_Text_MayWhatNextImStayingHere:
 	tm_de 1364
-	.string "MAY: {PLAYER}{KUN}, after this…\n"
+	.string "{TM_NAME}MAY: {PLAYER}{KUN}, after this…\n"
 	.string "What are you going to do?\p"
 	.string "Are you going to keep battling\n"
 	.string "and sharpening your skills?\p"
@@ -1015,19 +1015,19 @@ LittlerootTown_ProfessorBirchsLab_Text_MayWhatNextImStayingHere:
 
 LittlerootTown_ProfessorBirchsLab_Text_BrendanPreferCollectingSlowly:
 	tm_de 1341
-	.string "BRENDAN: Rather than collecting\n"
+	.string "{TM_NAME}BRENDAN: Rather than collecting\n"
 	.string "POKéMON, I prefer slowly and \l"
 	.string "steadily raising the one I chose.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_MayHaveYouGoneToBattleFrontier:
 	tm_de 1361
-	.string "MAY: Oh, hi, {PLAYER}{KUN}!\n"
+	.string "{TM_NAME}MAY: Oh, hi, {PLAYER}{KUN}!\n"
 	.string "Have you gone to that place,\l"
 	.string "the BATTLE FRONTIER?$"
 
 LittlerootTown_ProfessorBirchsLab_Text_BrendanHaveYouGoneToBattleFrontier:
 	tm_de 1340
-	.string "BRENDAN: Hey, {PLAYER}!\n"
+	.string "{TM_NAME}BRENDAN: Hey, {PLAYER}!\n"
 	.string "Have you gone out to that place,\l"
 	.string "the BATTLE FRONTIER?$"
 
@@ -1035,7 +1035,7 @@ LittlerootTown_ProfessorBirchsLab_Text_ScottAboardSSTidalCall:
 	tm_de 1376
 	.string "… … … … … …\n"
 	.string "… … … … … Beep!\p"
-	.string "SCOTT: Hi, hi, {PLAYER}!\n"
+	.string "{TM_NAME}SCOTT: Hi, hi, {PLAYER}!\n"
 	.string "It's me, SCOTT.\p"
 	.string "I'm aboard the S.S. TIDAL now.\n"
 	.string "It feels great to be on the sea!\p"

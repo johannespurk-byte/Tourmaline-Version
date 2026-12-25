@@ -251,7 +251,7 @@ SSTidalCorridor_Movement_SailorReturn:
 
 SSTidalCorridor_Text_ScottBattleFrontierInvite:
 	tm_de 4700
-	.string "SCOTT: Well, hi, hi!\n"
+	.string "{TM_NAME}SCOTT: Well, hi, hi!\n"
 	.string "{PLAYER}{KUN}, {PLAYER}{KUN}!\p"
 	.string "Something's come up, so I have to\n"
 	.string "disembark, but am I glad to see you!\p"
@@ -322,7 +322,7 @@ SSTidalCorridor_Text_HorizonSpreadsBeyondPorthole:
 
 SSTidalCorridor_Text_BrineyWelcomeAboard:
 	tm_de 4691
-	.string "MR. BRINEY: Welcome aboard, {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}MR. BRINEY: Welcome aboard, {PLAYER}{KUN}!\p"
 	.string "They made me honorary captain of\n"
 	.string "the S.S. TIDAL!\p"
 	.string "You can call me CAPTAIN BRINEY now!\p"
@@ -333,7 +333,7 @@ SSTidalCorridor_Text_BrineyWelcomeAboard:
 
 SSTidalCorridor_Text_Peeko:
 	tm_de 4699
-	.string "PEEKO: Pihyo pihyohyo…$"
+	.string "{TM_NAME}PEEKO: Pihyo pihyohyo…$"
 
 SSTidalCorridor_Text_Cabin1:
 	tm_de 4692

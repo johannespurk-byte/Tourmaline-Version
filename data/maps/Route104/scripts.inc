@@ -1093,7 +1093,7 @@ Route104_Text_TrainerTipsDoubleBattles:
 
 Route104_Text_MayWeShouldRegister:
 	tm_de 2909
-	.string "MAY: Oh, hi, {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}MAY: Oh, hi, {PLAYER}{KUN}!\p"
 	.string "DEVON upgraded your POKéNAV with\n"
 	.string "the MATCH CALL system, huh?\p"
 	.string "We should register each other so we\n"
@@ -1106,7 +1106,7 @@ Route104_Text_RegisteredMay:
 
 Route104_Text_MayHowsYourPokedex:
 	tm_de 2904
-	.string "MAY: Oh, by the way, {PLAYER}{KUN},\n"
+	.string "{TM_NAME}MAY: Oh, by the way, {PLAYER}{KUN},\n"
 	.string "how's your POKéDEX coming along?$"
 
 Route104_Text_MayMinesDecentLetsBattle:
@@ -1117,19 +1117,19 @@ Route104_Text_MayMinesDecentLetsBattle:
 
 Route104_Text_MayHaventRaisedPokemon:
 	tm_de 2903
-	.string "MAY: Oh, what's the matter?\p"
+	.string "{TM_NAME}MAY: Oh, what's the matter?\p"
 	.string "Haven't you caught or raised your\n"
 	.string "POKéMON very much?\p"
 	.string "That's not very good for a TRAINER!$"
 
 Route104_Text_MayLetsBattle:
 	tm_de 2906
-	.string "MAY: So, what do you think?\n"
+	.string "{TM_NAME}MAY: So, what do you think?\n"
 	.string "How about a little battle here?$"
 
 Route104_Text_MayIntro:
 	tm_de 2905
-	.string "MAY: You just became a TRAINER,\n"
+	.string "{TM_NAME}MAY: You just became a TRAINER,\n"
 	.string "{PLAYER}{KUN}. I'm not going to lose!$"
 
 Route104_Text_MayDefeat:
@@ -1139,7 +1139,7 @@ Route104_Text_MayDefeat:
 
 Route104_Text_MayPostBattle:
 	tm_de 2908
-	.string "MAY: I can tell you've gotten pretty\n"
+	.string "{TM_NAME}MAY: I can tell you've gotten pretty\n"
 	.string "good with the way you handle POKéMON.\p"
 	.string "But instead of only making them\n"
 	.string "battle, you should be like MR. BRINEY.\p"
@@ -1148,7 +1148,7 @@ Route104_Text_MayPostBattle:
 
 Route104_Text_BrendanWeShouldRegister:
 	tm_de 2868
-	.string "BRENDAN: Oh, hey, {PLAYER}!\p"
+	.string "{TM_NAME}BRENDAN: Oh, hey, {PLAYER}!\p"
 	.string "Cool, you had DEVON install the MATCH\n"
 	.string "CALL system on your POKéNAV!\p"
 	.string "Let's register each other in our\n"
@@ -1161,7 +1161,7 @@ Route104_Text_RegisteredBrendan:
 
 Route104_Text_BrendanHowsYourPokedex:
 	tm_de 2863
-	.string "BRENDAN: {PLAYER}, how's your POKéDEX?\n"
+	.string "{TM_NAME}BRENDAN: {PLAYER}, how's your POKéDEX?\n"
 	.string "Have you filled in any pages yet?$"
 
 Route104_Text_BrendanDoingGreatLetsBattle:
@@ -1172,17 +1172,17 @@ Route104_Text_BrendanDoingGreatLetsBattle:
 
 Route104_Text_BrendanNoConfidence:
 	tm_de 2866
-	.string "BRENDAN: What's the matter? Don't have\n"
+	.string "{TM_NAME}BRENDAN: What's the matter? Don't have\n"
 	.string "any confidence in your POKéMON?$"
 
 Route104_Text_BrendanLetsBattle:
 	tm_de 2865
-	.string "BRENDAN: What's up?\n"
+	.string "{TM_NAME}BRENDAN: What's up?\n"
 	.string "Want to have a battle with me?$"
 
 Route104_Text_BrendanIntro:
 	tm_de 2864
-	.string "BRENDAN: I know you just became\n"
+	.string "{TM_NAME}BRENDAN: I know you just became\n"
 	.string "a TRAINER, but I won't go easy!$"
 
 Route104_Text_BrendanDefeat:
@@ -1192,7 +1192,7 @@ Route104_Text_BrendanDefeat:
 
 Route104_Text_BrendanPostBattle:
 	tm_de 2867
-	.string "BRENDAN: You've gotten pretty decent\n"
+	.string "{TM_NAME}BRENDAN: You've gotten pretty decent\n"
 	.string "at handling POKéMON.\p"
 	.string "But, you know, you shouldn't just be\n"
 	.string "making POKéMON battle.\p"

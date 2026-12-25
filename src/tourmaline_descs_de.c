@@ -16,8 +16,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Ein Handkantenschlag, der\n"
         "immer ein Volltreffer ist."),
     [MOVE_DOUBLE_SLAP] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ohrfeigt das Ziel zweimal hintereinander\n"
-        "mit beiden Händen."),
+        "{FONT_NARROWER}Ohrfeigt das Ziel zweimal\n"
+        "hintereinander mit beiden Händen."),
     [MOVE_COMET_PUNCH] = COMPOUND_STRING(
         "{FONT_NARROW}Ein kometenschneller Stahlhieb.\n"
         "Hohe Volltrefferquote."),
@@ -25,8 +25,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Ein unglaublich kräftiger\n"
         "Hieb."),
     [MOVE_PAY_DAY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Das Ziel wird mit Münzen beworfen. Das\n"
-        "Geld wird nach dem Kampf aufgesammelt."),
+        "{FONT_NARROWER}Das{ZWS}Ziel{ZWS}wird{ZWS}mit{ZWS}Münzen{ZWS}beworfen.{ZWS}Das\n"
+        "Geld{ZWS}wird{ZWS}nach{ZWS}dem{ZWS}Kampf{ZWS}aufgesammelt."),
     [MOVE_FIRE_PUNCH] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein feuriger Schlag, der dem Ziel\n"
         "eventuell Verbrennungen zufügt."),
@@ -55,8 +55,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Der Anwender greift das Ziel mit\n"
         "prächtigen, ausgebreiteten Flügeln an."),
     [MOVE_WHIRLWIND] = COMPOUND_STRING(
-        "{FONT_NARROWER}Der Anwender erzeugt starken Wind, der\n"
-        "getroffene Gegner weit zurückwirft."),
+        "{FONT_NARROWER}Der{ZWS}Anwender{ZWS}erzeugt{ZWS}starken{ZWS}Wind,{ZWS}der\n"
+        "getroffene{ZWS}Gegner{ZWS}weit{ZWS}zurückwirft."),
     [MOVE_FLY] = COMPOUND_STRING(
         "Steigt in Runde 1 empor und\n"
         "trifft das Ziel in Runde 2."),
@@ -103,14 +103,14 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Trifft das Ziel mit vollem Körpereinsatz\n"
         "und paralysiert es eventuell."),
     [MOVE_TAKE_DOWN] = COMPOUND_STRING(
-        "{FONT_NARROWER}Der Anwender rammt das Ziel mit großer\n"
-        "Wucht. Dabei erleidet er selbst Schaden."),
+        "{FONT_NARROWER}Der{ZWS}Anwender{ZWS}rammt{ZWS}das{ZWS}Ziel{ZWS}mit{ZWS}großer\n"
+        "Wucht.{ZWS}Dabei{ZWS}erleidet{ZWS}er{ZWS}selbst{ZWS}Schaden."),
     [MOVE_THRASH] = COMPOUND_STRING(
         "{FONT_NARROWER}Attacke über zwei bis drei Runden, die\n"
         "den Anwender danach verwirrt."),
     [MOVE_DOUBLE_EDGE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Lebensgefährlicher Angriff, bei dem sich\n"
-        "der Anwender selbst verletzt."),
+        "{FONT_NARROWER}Lebensgefährlicher Angriff, bei dem\n"
+        "sich der Anwender selbst verletzt."),
     [MOVE_TAIL_WHIP] = COMPOUND_STRING(
         "{FONT_NARROW}Peitscht beide Gegner mit dem\n"
         "Schweif und senkt ihre Vert."),
@@ -199,8 +199,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Gegner wird bepflanzt u. verliert jede\n"
         "Runde KP, die wiederum den Anw. heilen."),
     [MOVE_RAZOR_LEAF] = COMPOUND_STRING(
-        "{FONT_NARROWER}Greift gegnerische Pokémon mithilfe von\n"
-        "Blättern an. Hohe Volltrefferquote."),
+        "{FONT_NARROWER}Greift gegnerische Pokémon mithilfe\n"
+        "von Blättern an. Hohe Volltrefferquote."),
     [MOVE_SOLAR_BEAM] = COMPOUND_STRING(
         "{FONT_NARROW}Absorbiert Licht in Runde 1. In\n"
         "Runde 2 erfolgt der Angriff."),
@@ -211,8 +211,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Verstreut lähmenden Puder,\n"
         "der das Ziel paralysiert."),
     [MOVE_SLEEP_POWDER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. verstreut jede Menge Schlafpuder,\n"
-        "der getroffene Gegner schläfrig macht."),
+        "{FONT_NARROWER}Anw.{ZWS}verstreut{ZWS}jede{ZWS}Menge{ZWS}Schlafpuder,\n"
+        "der{ZWS}getroffene{ZWS}Gegner{ZWS}schläfrig{ZWS}macht."),
     [MOVE_PETAL_DANCE] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein Angriff mit Blütenblättern. Danach\n"
         "fixiert sich der Anw. auf diese Att.."),
@@ -229,8 +229,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Eine starke Elektro-Attacke, die das\n"
         "Ziel eventuell paralysiert."),
     [MOVE_THUNDER_WAVE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. sendet einen schwachen Stromstoß\n"
-        "aus, der getroffene Gegner paralysiert."),
+        "{FONT_NARROWER}Anw.{ZWS}sendet{ZWS}einen{ZWS}schwachen{ZWS}Stromstoß\n"
+        "aus,{ZWS}der{ZWS}getroffene{ZWS}Gegner{ZWS}paralysiert."),
     [MOVE_THUNDER] = COMPOUND_STRING(
         "{FONT_NARROWER}Eine verheerende Elektro-Attacke, die\n"
         "das Ziel eventuell paralysiert."),
@@ -238,8 +238,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Der Anwender hebt einen Steinbrocken\n"
         "auf und wirft ihn auf das Ziel."),
     [MOVE_EARTHQUAKE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Der Anwender greift mit einem mächtigen\n"
-        "Beben alles im Umkreis an."),
+        "{FONT_NARROWER}Der Anwender greift mit einem\n"
+        "mächtigen Beben alles im Umkreis an."),
     [MOVE_FISSURE] = COMPOUND_STRING(
         "{FONT_NARROWER}Sofort-K.O., wenn erfolgreich. Gegner\n"
         "wird in Gebirgsspalte geworfen."),
@@ -265,11 +265,11 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Entspannt den Körper, um den\n"
         "Initiative-Wert stark zu erhöhen."),
     [MOVE_QUICK_ATTACK] = COMPOUND_STRING(
-        "Der Anwender stürzt sich\n"
+        "{FONT_NARROW}Der Anwender stürzt sich\n"
         "extrem schnell auf das Ziel."),
     [MOVE_RAGE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Erhöht Angriff des Anwenders bei jedem\n"
-        "gegnerischen Treffer."),
+        "{FONT_NARROWER}Erhöht Angriff des Anwenders bei\n"
+        "jedem gegnerischen Treffer."),
     [MOVE_NIGHT_SHADE] = COMPOUND_STRING(
         "{FONT_NARROWER}Das Ziel sieht eine Illusion. Richtet\n"
         "Schaden gemäß dem Level des Anw. an."),
@@ -277,8 +277,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Anw. kopiert die zuletzt ausgeführte\n"
         "Att. des Zieles u. greift damit an."),
     [MOVE_SCREECH] = COMPOUND_STRING(
-        "{FONT_NARROWER}Stößt einen Schrei aus, um die Vert. des\n"
-        "Zieles stark zu senken."),
+        "{FONT_NARROWER}Stößt einen Schrei aus, um die Vert.\n"
+        "des Zieles stark zu senken."),
     [MOVE_DOUBLE_TEAM] = COMPOUND_STRING(
         "{FONT_NARROW}Schnelle Doppelgänger erhöhen\n"
         "Vert. und Initiative."),
@@ -328,8 +328,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Kopiert die letzte Attacke\n"
         "des Zieles und greift es an."),
     [MOVE_SELF_DESTRUCT] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. greift mit einer Explosion alles im\n"
-        "Umkreis an u. wird danach kampfunfähig."),
+        "{FONT_NARROWER}Anw.{ZWS}greift{ZWS}mit{ZWS}einer{ZWS}Explosion{ZWS}alles{ZWS}im\n"
+        "Umkreis{ZWS}an{ZWS}u.{ZWS}wird{ZWS}danach{ZWS}kampfunfähig."),
     [MOVE_EGG_BOMB] = COMPOUND_STRING(
         "{FONT_NARROW}Ein großes Ei wird auf das Ziel\n"
         "abgefeuert, um ihm zu schaden."),
@@ -370,8 +370,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROW}Verbiegt einen Löffel und senkt\n"
         "Angriff und Vert. des Ziels."),
     [MOVE_SOFT_BOILED] = COMPOUND_STRING(
-        "{FONT_NARROW}KP des Anwenders werden um 50 %\n"
-        "der maximalen KP aufgefüllt."),
+        "{FONT_NARROW}KP des Anwenders werden um 50\n"
+        "% der maximalen KP aufgefüllt."),
     [MOVE_HIGH_JUMP_KICK] = COMPOUND_STRING(
         "{FONT_NARROWER}Sprungtritt mit Knie. Bei Misserfolg\n"
         "verletzt sich der Anwender selbst."),
@@ -388,8 +388,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Die Hälfte des zugefügten Schadens\n"
         "wird dem Anwender gutgeschrieben."),
     [MOVE_LOVELY_KISS] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anwender zwingt dem Ziel einen Kuss auf,\n"
-        "der Schlaf verursacht."),
+        "{FONT_NARROWER}Anwender zwingt dem Ziel einen Kuss\n"
+        "auf, der Schlaf verursacht."),
     [MOVE_SKY_ATTACK] = COMPOUND_STRING(
         "Angriff über 2 Runden mit\n"
         "hoher Volltrefferquote."),
@@ -409,8 +409,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROW}Ein greller Blitz senkt Angriff\n"
         "und Spez.-Angr. des Ziels."),
     [MOVE_PSYWAVE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Heiße Energiewelle mit unterschiedlicher\n"
-        "Intensität wird erzeugt."),
+        "{FONT_NARROWER}Heiße{ZWS}Energiewelle{ZWS}mit{ZWS}unterschiedlicher\n"
+        "Intensität{ZWS}wird{ZWS}erzeugt."),
     [MOVE_SPLASH] = COMPOUND_STRING(
         "Platscht wild herum, trifft\n"
         "und erhöht die eigene Init."),
@@ -430,8 +430,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Ein Bumerang aus Knochen,\n"
         "der zweimal trifft."),
     [MOVE_REST] = COMPOUND_STRING(
-        "{FONT_NARROWER}Die KP des Anwenders werden aufgefüllt.\n"
-        "Dafür wird er allerdings schläfrig."),
+        "{FONT_NARROWER}Die{ZWS}KP{ZWS}des{ZWS}Anwenders{ZWS}werden{ZWS}aufgefüllt.\n"
+        "Dafür{ZWS}wird{ZWS}er{ZWS}allerdings{ZWS}schläfrig."),
     [MOVE_ROCK_SLIDE] = COMPOUND_STRING(
         "{FONT_NARROWER}Schleudert riesige Felsen auf gegn.\n"
         "PKMN, die evtl. zurückschrecken."),
@@ -469,8 +469,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Wickelt das Ziel ein. Flucht\n"
         "oder Tausch unmöglich."),
     [MOVE_MIND_READER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ahnt gegn. Aktion voraus, um zu\n"
-        "gewährleisten, dass nächste Att. trifft."),
+        "{FONT_NARROWER}Ahnt{ZWS}gegn.{ZWS}Aktion{ZWS}voraus,{ZWS}um{ZWS}zu\n"
+        "gewährleisten,{ZWS}dass{ZWS}nächste{ZWS}Att.{ZWS}trifft."),
     [MOVE_NIGHTMARE] = COMPOUND_STRING(
         "{FONT_NARROW}Dem schlafenden Gegner wird in\n"
         "jeder Runde Schaden zugefügt."),
@@ -493,8 +493,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROW}Erzeugt Luftstrudel gegen das\n"
         "Ziel. Hohe Volltrefferquote."),
     [MOVE_REVERSAL] = COMPOUND_STRING(
-        "Richtet mehr Schaden an,\n"
-        "wenn eigene KP niedrig sind."),
+        "{FONT_NARROW}Richtet mehr Schaden an, wenn\n"
+        "eigene KP niedrig sind."),
     [MOVE_PROTECT] = COMPOUND_STRING(
         "{FONT_NARROWER}Anw. verstärkt seine Abwehr u. wird so\n"
         "vor jeder Att. geschützt."),
@@ -544,8 +544,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Anw. verstärkt seine Abwehr u. wird so\n"
         "vor jeder Att. geschützt."),
     [MOVE_BONE_RUSH] = COMPOUND_STRING(
-        "{FONT_NARROWER}Greift Ziel zwei- bis fünfmal in Folge mit\n"
-        "einem harten Knochen an."),
+        "{FONT_NARROWER}Greift Ziel zwei- bis fünfmal in Folge\n"
+        "mit einem harten Knochen an."),
     [MOVE_LOCK_ON] = COMPOUND_STRING(
         "{FONT_NARROWER}Anw. visiert das Ziel an u. trifft in der\n"
         "nächsten Runde garantiert."),
@@ -565,8 +565,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROW}Betört das Ziel und reduziert\n"
         "dessen Angriffs-Wert stark."),
     [MOVE_ROLLOUT] = COMPOUND_STRING(
-        "{FONT_NARROWER}Der Anwender greift an, indem er wie ein\n"
-        "Fels auf das Ziel zurollt."),
+        "{FONT_NARROWER}Der Anwender greift an, indem er wie\n"
+        "ein Fels auf das Ziel zurollt."),
     [MOVE_FALSE_SWIPE] = COMPOUND_STRING(
         "Ein Angriff, der dem Ziel\n"
         "zumindest 1 KP lässt."),
@@ -574,14 +574,14 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROW}Verwirrt das Ziel und erhöht\n"
         "dessen Angriffs-Wert stark."),
     [MOVE_MILK_DRINK] = COMPOUND_STRING(
-        "{FONT_NARROW}KP des Anwenders werden um 50 %\n"
-        "der maximalen KP aufgefüllt."),
+        "{FONT_NARROW}KP des Anwenders werden um 50\n"
+        "% der maximalen KP aufgefüllt."),
     [MOVE_SPARK] = COMPOUND_STRING(
         "Eine Elektro-Attacke, die\n"
         "das Ziel paralysieren kann."),
     [MOVE_FURY_CUTTER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Eine Attacke mit Scheren oder Klauen,\n"
-        "deren Härte bei jedem Treffer zunimmt."),
+        "{FONT_NARROWER}Eine{ZWS}Attacke{ZWS}mit{ZWS}Scheren{ZWS}oder{ZWS}Klauen,\n"
+        "deren{ZWS}Härte{ZWS}bei{ZWS}jedem{ZWS}Treffer{ZWS}zunimmt."),
     [MOVE_STEEL_WING] = COMPOUND_STRING(
         "{FONT_NARROWER}Anw. greift mit harten Flügeln an. Seine\n"
         "Vert. wird evtl. erhöht."),
@@ -625,8 +625,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROW}Brutaler Ramm-Angriff mit\n"
         "spitzem, beeindruckendem Horn."),
     [MOVE_DRAGON_BREATH] = COMPOUND_STRING(
-        "{FONT_NARROWER}Fegt das Ziel mit zerstörerisch heißem\n"
-        "Atem weg. Paralysiert das Ziel eventuell."),
+        "{FONT_NARROWER}Fegt{ZWS}das{ZWS}Ziel{ZWS}mit{ZWS}zerstörerisch{ZWS}heißem\n"
+        "Atem{ZWS}weg.{ZWS}Paralysiert{ZWS}das{ZWS}Ziel{ZWS}eventuell."),
     [MOVE_BATON_PASS] = COMPOUND_STRING(
         "{FONT_NARROWER}Tauscht das eigene Pokémon aus. Alle\n"
         "Statusveränderungen bleiben bestehen."),
@@ -661,8 +661,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Der Typ dieser Attacke ändert sich je\n"
         "nachdem, welches Pokémon sie einsetzt."),
     [MOVE_CROSS_CHOP] = COMPOUND_STRING(
-        "{FONT_NARROWER}Doppelter Hieb mit den Unterarmen. Hohe\n"
-        "Volltrefferquote."),
+        "{FONT_NARROWER}Doppelter Hieb mit den Unterarmen.\n"
+        "Hohe Volltrefferquote."),
     [MOVE_TWISTER] = COMPOUND_STRING(
         "Trifft das Ziel mit einem\n"
         "heftigen Wirbelsturm."),
@@ -679,14 +679,14 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Selbsthypnose des Anw. zur Kopie der\n"
         "Statusveränderungen des Gegners."),
     [MOVE_EXTREME_SPEED] = COMPOUND_STRING(
-        "{FONT_NARROWER}Der Anwender greift an, indem er extrem\n"
-        "schnell auf das Ziel zustürmt."),
+        "{FONT_NARROWER}Der Anwender greift an, indem er\n"
+        "extrem schnell auf das Ziel zustürmt."),
     [MOVE_ANCIENT_POWER] = COMPOUND_STRING(
         "{FONT_NARROW}Angriff mit antiker Kraft, der\n"
         "alle Statuswerte erhöhen kann."),
     [MOVE_SHADOW_BALL] = COMPOUND_STRING(
-        "{FONT_NARROWER}Bewirft das Ziel mit einem gruseligen Ball\n"
-        "u. senkt evtl. dessen Spez.-Vert.."),
+        "{FONT_NARROWER}Bewirft das Ziel mit einem gruseligen\n"
+        "Ball u. senkt evtl. dessen Spez.-Vert.."),
     [MOVE_FUTURE_SIGHT] = COMPOUND_STRING(
         "{FONT_NARROWER}Zwei Runden, nachdem Seher eingesetzt\n"
         "wurde, erfolgt der Angriff."),
@@ -712,8 +712,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Erzürnt das Ziel, um wiederholten\n"
         "Einsatz derselben Att. zu verhindern."),
     [MOVE_FLATTER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Schmeichelt dem Ziel, um es zu verwirren.\n"
-        "Erhöht dessen Spezial-Angriff."),
+        "{FONT_NARROWER}Schmeichelt dem Ziel. Verwirrt es,\n"
+        "erhöht aber dessen Spezial-Angriff."),
     [MOVE_WILL_O_WISP] = COMPOUND_STRING(
         "{FONT_NARROWER}Anw. feuert unheimliche Flammen ab, die\n"
         "beim Ziel Verbrennungen verursachen."),
@@ -811,8 +811,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Angriff mit einem grellen Licht, der die\n"
         "Spez.-Vert. des Zieles evtl. senkt."),
     [MOVE_MIST_BALL] = COMPOUND_STRING(
-        "{FONT_NARROWER}Angriff mit einer Nebelwolke aus Daunen.\n"
-        "Senkt evtl. den Spez.-Angr. des Zieles."),
+        "{FONT_NARROWER}Angriff{ZWS}mit{ZWS}einer{ZWS}Nebelwolke{ZWS}aus{ZWS}Daunen.\n"
+        "Senkt{ZWS}evtl.{ZWS}den{ZWS}Spez.-Angr.{ZWS}des{ZWS}Zieles."),
     [MOVE_FEATHER_DANCE] = COMPOUND_STRING(
         "{FONT_NARROWER}Hüllt das Ziel in Daunen und senkt\n"
         "dessen Angriffs-Wert stark."),
@@ -829,14 +829,14 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROW}Angriff mit dornigen Armen. Das\n"
         "Ziel schreckt eventuell zurück."),
     [MOVE_SLACK_OFF] = COMPOUND_STRING(
-        "{FONT_NARROWER}Durch Müßiggang werden KP des Anw. um\n"
-        "50 % der maximalen KP aufgefüllt."),
+        "{FONT_NARROWER}Durch Müßiggang werden KP des Anw.\n"
+        "um 50 % der maximalen KP aufgefüllt."),
     [MOVE_HYPER_VOICE] = COMPOUND_STRING(
         "{FONT_NARROWER}Der Anwender greift das Ziel mit laut\n"
         "widerhallenden Schallwellen an."),
     [MOVE_POISON_FANG] = COMPOUND_STRING(
-        "{FONT_NARROWER}Angriff mit giftigen Reißzähnen. Das Ziel\n"
-        "wird eventuell schwer vergiftet."),
+        "{FONT_NARROWER}Angriff mit giftigen Reißzähnen. Das\n"
+        "Ziel wird eventuell schwer vergiftet."),
     [MOVE_CRUSH_CLAW] = COMPOUND_STRING(
         "{FONT_NARROWER}Angriff mit scharfen Klauen. Senkt\n"
         "eventuell den Verteidigungs-Wert."),
@@ -880,7 +880,7 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Bringt das Ziel zum Lachen u. senkt\n"
         "dadurch dessen Angriff u. Vert.."),
     [MOVE_COSMIC_POWER] = COMPOUND_STRING(
-        "Erhöht Vert. u. Spez.-Vert.\n"
+        "{FONT_NARROW}Erhöht Vert. u. Spez.-Vert.\n"
         "durch eine mystische Kraft."),
     [MOVE_WATER_SPOUT] = COMPOUND_STRING(
         "{FONT_NARROWER}Wasser-Attacke, die wirkungsvoller ist,\n"
@@ -889,8 +889,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Strahlenattacke, die das\n"
         "Ziel eventuell verwirrt."),
     [MOVE_SHADOW_PUNCH] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. verbirgt sich im Schatten u. greift\n"
-        "mit einem schnellen Faustschlag an."),
+        "{FONT_NARROWER}Anw.{ZWS}verbirgt{ZWS}sich{ZWS}im{ZWS}Schatten{ZWS}u.{ZWS}greift\n"
+        "mit{ZWS}einem{ZWS}schnellen{ZWS}Faustschlag{ZWS}an."),
     [MOVE_EXTRASENSORY] = COMPOUND_STRING(
         "Besonderer Angriff mit\n"
         "einer unsichtbaren Kraft."),
@@ -934,8 +934,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Angriff mit hoher Volltrefferquote. Der\n"
         "Gegner wird evtl. vergiftet."),
     [MOVE_COVET] = COMPOUND_STRING(
-        "{FONT_NARROWER}Bittet charmant um das getragene Item\n"
-        "des Zieles und stiehlt es dann."),
+        "{FONT_NARROWER}Bittet charmant um das getragene\n"
+        "Item des Zieles und stiehlt es dann."),
     [MOVE_VOLT_TACKLE] = COMPOUND_STRING(
         "{FONT_NARROW}Angriff mit Elektro-Tackle. Der\n"
         "Anwender verletzt sich dabei."),
@@ -964,8 +964,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Angriff mit gebündeltem Licht erfolgt\n"
         "zwei Runden nach Attackeneinsatz."),
     [MOVE_PSYCHO_BOOST] = COMPOUND_STRING(
-        "{FONT_NARROWER}Angriff mit voller Kraft. Der Rückstoß\n"
-        "der Att. senkt den Spez.-Angr. des Anw.."),
+        "{FONT_NARROWER}Angriff{ZWS}mit{ZWS}voller{ZWS}Kraft.{ZWS}Der{ZWS}Rückstoß\n"
+        "der{ZWS}Att.{ZWS}senkt{ZWS}den{ZWS}Spez.-Angr.{ZWS}des{ZWS}Anw.."),
     [MOVE_ROOST] = COMPOUND_STRING(
         "{FONT_NARROWER}Anwender landet und ruht sich aus. Die\n"
         "KP des Anwenders werden aufgefüllt."),
@@ -979,8 +979,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Stark gegen schlafende\n"
         "Ziele, weckt sie aber auf."),
     [MOVE_HAMMER_ARM] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anwender trifft mit einem starken Hieb.\n"
-        "Senkt Initiative des Anwenders."),
+        "{FONT_NARROWER}Anwender trifft mit einem starken\n"
+        "Hieb. Senkt Initiative des Anwenders."),
     [MOVE_GYRO_BALL] = COMPOUND_STRING(
         "Schnelle Drehung. Stärker\n"
         "gegen schnellere Ziele."),
@@ -1042,8 +1042,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Magensäfte unterdrücken\n"
         "die Fähigkeit des Ziels."),
     [MOVE_LUCKY_CHANT] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. singt eine Beschwörungsformel, die\n"
-        "Volltreffer gegen sein Team verhindert."),
+        "{FONT_NARROWER}Anw.{ZWS}singt{ZWS}eine{ZWS}Beschwörungsformel,{ZWS}die\n"
+        "Volltreffer{ZWS}gegen{ZWS}sein{ZWS}Team{ZWS}verhindert."),
     [MOVE_ME_FIRST] = COMPOUND_STRING(
         "Führt die Attacke des Ziels\n"
         "zuerst und stärker aus."),
@@ -1081,8 +1081,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Anw. schwebt für fünf Rd. durch\n"
         "elektrisch erzeugten Magnetismus."),
     [MOVE_FLARE_BLITZ] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. hüllt sich in Flammen u. stürmt auf\n"
-        "Gegner. Anw. nimmt dabei auch Schaden."),
+        "{FONT_NARROWER}Anw.{ZWS}hüllt{ZWS}sich{ZWS}in{ZWS}Flammen{ZWS}u.{ZWS}stürmt{ZWS}auf\n"
+        "Gegner.{ZWS}Anw.{ZWS}nimmt{ZWS}dabei{ZWS}auch{ZWS}Schaden."),
     [MOVE_FORCE_PALM] = COMPOUND_STRING(
         "{FONT_NARROWER}Das Ziel wird mit einer Schockwelle\n"
         "angegriffen, die es evtl. paralysiert."),
@@ -1105,8 +1105,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Schwingt den Schweif wie\n"
         "eine Welle."),
     [MOVE_SEED_BOMB] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. lässt eine Menge Samen mit harter\n"
-        "Schale von oben auf das Ziel fallen."),
+        "{FONT_NARROWER}Anw.{ZWS}lässt{ZWS}eine{ZWS}Menge{ZWS}Samen{ZWS}mit{ZWS}harter\n"
+        "Schale{ZWS}von{ZWS}oben{ZWS}auf{ZWS}das{ZWS}Ziel{ZWS}fallen."),
     [MOVE_AIR_SLASH] = COMPOUND_STRING(
         "{FONT_NARROWER}Das Ziel wird mit einer Luftklinge\n"
         "angegriffen. Ziel schreckt evtl. zurück."),
@@ -1168,17 +1168,17 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Anw. beißt mit flammenden Reißzähnen\n"
         "zu. Ziel erleidet evtl. Verbrennungen."),
     [MOVE_SHADOW_SNEAK] = COMPOUND_STRING(
-        "{FONT_NARROWER}Der Anwender erweitert seinen Schatten\n"
-        "und greift das Ziel von hinten an."),
+        "{FONT_NARROWER}Der{ZWS}Anwender{ZWS}erweitert{ZWS}seinen{ZWS}Schatten\n"
+        "und{ZWS}greift{ZWS}das{ZWS}Ziel{ZWS}von{ZWS}hinten{ZWS}an."),
     [MOVE_MUD_BOMB] = COMPOUND_STRING(
-        "Wirft einen Schlammklumpen.\n"
+        "{FONT_NARROW}Wirft einen Schlammklumpen.\n"
         "Senkt evtl. die Initiative."),
     [MOVE_PSYCHO_CUT] = COMPOUND_STRING(
         "Psycho-Klingen. Hohe\n"
         "Volltrefferquote."),
     [MOVE_ZEN_HEADBUTT] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. konzentriert seinen Willen u. rammt\n"
-        "das Ziel. Dieses schreckt evtl. zurück."),
+        "{FONT_NARROWER}Anw.{ZWS}konzentriert{ZWS}seinen{ZWS}Willen{ZWS}u.{ZWS}rammt\n"
+        "das{ZWS}Ziel.{ZWS}Dieses{ZWS}schreckt{ZWS}evtl.{ZWS}zurück."),
     [MOVE_MIRROR_SHOT] = COMPOUND_STRING(
         "{FONT_NARROW}Sendet einen Energieblitz aus.\n"
         "Senkt evtl. die Spez.-Vert."),
@@ -1198,8 +1198,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Kometen werden heraufbeschworen.\n"
         "Senkt die Offensivkraft des Anwenders."),
     [MOVE_DISCHARGE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. greift die PKMN in seiner Umgebung\n"
-        "mit Elektrizität an. Paralysiert evtl.."),
+        "{FONT_NARROWER}Anw.{ZWS}greift{ZWS}die{ZWS}PKMN{ZWS}in{ZWS}seiner{ZWS}Umgebung\n"
+        "mit{ZWS}Elektrizität{ZWS}an.{ZWS}Paralysiert{ZWS}evtl.."),
     [MOVE_LAVA_PLUME] = COMPOUND_STRING(
         "Rote Flammen treffen alle.\n"
         "Evtl. Verbrennung."),
@@ -1219,8 +1219,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROW}Ziel wird durch stahlharten\n"
         "Kopf des Anwenders getroffen."),
     [MOVE_MAGNET_BOMB] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. greift an, indem er eine Stahlbombe\n"
-        "abschießt, die am Ziel haften bleibt."),
+        "{FONT_NARROWER}Anw.{ZWS}greift{ZWS}an,{ZWS}indem{ZWS}er{ZWS}eine{ZWS}Stahlbombe\n"
+        "abschießt,{ZWS}die{ZWS}am{ZWS}Ziel{ZWS}haften{ZWS}bleibt."),
     [MOVE_STONE_EDGE] = COMPOUND_STRING(
         "{FONT_NARROWER}Anw. durchbohrt das Ziel mit scharfen\n"
         "Steinen. Hohe Volltreffer-Rate."),
@@ -1228,8 +1228,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Senkt Spez.-Angr. des\n"
         "anderen Geschlechts stark."),
     [MOVE_STEALTH_ROCK] = COMPOUND_STRING(
-        "{FONT_NARROWER}Falle mit schwebenden Steinen. In Kampf\n"
-        "eingreifende Gegner nehmen Schaden."),
+        "{FONT_NARROWER}Falle{ZWS}mit{ZWS}schwebenden{ZWS}Steinen.{ZWS}In{ZWS}Kampf\n"
+        "eingreifende{ZWS}Gegner{ZWS}nehmen{ZWS}Schaden."),
     [MOVE_GRASS_KNOT] = COMPOUND_STRING(
         "Fallstrick. Stärker gegen\n"
         "schwere Ziele."),
@@ -1249,17 +1249,17 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Wirft sich gegen das Ziel.\n"
         "Anwender nimmt Schaden."),
     [MOVE_AQUA_JET] = COMPOUND_STRING(
-        "Der Anwender stürzt sich\n"
+        "{FONT_NARROW}Der Anwender stürzt sich\n"
         "extrem schnell auf das Ziel."),
     [MOVE_ATTACK_ORDER] = COMPOUND_STRING(
         "{FONT_NARROWER}Anwender ruft seine Untergebenen zum\n"
         "Angriff. Hat eine hohe Volltrefferquote."),
     [MOVE_DEFEND_ORDER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Untergebene bilden einen lebenden Schild\n"
-        "um den Anw.. Erhöht Vert. u. Spez.-Vert.."),
+        "{FONT_NARROWER}Untergebene{ZWS}bilden{ZWS}einen{ZWS}lebenden{ZWS}Schild\n"
+        "um{ZWS}den{ZWS}Anw..{ZWS}Erhöht{ZWS}Vert.{ZWS}u.{ZWS}Spez.-Vert.."),
     [MOVE_HEAL_ORDER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Untergebene heilen den Anw.. KP des Anw.\n"
-        "werden mit 50 % der max. KP aufgefüllt."),
+        "{FONT_NARROWER}Untergebene{ZWS}heilen{ZWS}den{ZWS}Anw..{ZWS}KP{ZWS}des{ZWS}Anw.\n"
+        "werden{ZWS}mit{ZWS}50{ZWS}%{ZWS}der{ZWS}max.{ZWS}KP{ZWS}aufgefüllt."),
     [MOVE_HEAD_SMASH] = COMPOUND_STRING(
         "{FONT_NARROW}Lebensgefährlicher Kopfstoß.\n"
         "Anwender nimmt viel Schaden."),
@@ -1300,11 +1300,11 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROW}Teilt Angriff und Spez.-Angr.\n"
         "gerecht mit dem Ziel."),
     [MOVE_WONDER_ROOM] = COMPOUND_STRING(
-        "{FONT_NARROW}Tauscht 5 Runden Vert./Sp.-Vert.\n"
+        "{FONT_NARROWER}Tauscht 5 Runden Vert./Sp.-Vert.\n"
         "Zusatzeffekte doppelt so oft."),
     [MOVE_PSYSHOCK] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. erzeugt eine seltsame Energiewelle,\n"
-        "die dem Ziel physischen Schaden zufügt."),
+        "{FONT_NARROWER}Anw.{ZWS}erzeugt{ZWS}eine{ZWS}seltsame{ZWS}Energiewelle,\n"
+        "die{ZWS}dem{ZWS}Ziel{ZWS}physischen{ZWS}Schaden{ZWS}zufügt."),
     [MOVE_VENOSHOCK] = COMPOUND_STRING(
         "Doppelter Schaden gegen\n"
         "vergiftete Ziele."),
@@ -1324,8 +1324,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Wirft einen Stein und holt\n"
         "das Ziel auf den Boden."),
     [MOVE_STORM_THROW] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. greift das Ziel mit einem wuchtigen\n"
-        "Schlag an. Volltreffergarantie."),
+        "{FONT_NARROWER}Anw.{ZWS}greift{ZWS}das{ZWS}Ziel{ZWS}mit{ZWS}einem{ZWS}wuchtigen\n"
+        "Schlag{ZWS}an.{ZWS}Volltreffergarantie."),
     [MOVE_FLAME_BURST] = COMPOUND_STRING(
         "Explodierende Flamme, die\n"
         "auch Nachbarn trifft."),
@@ -1339,8 +1339,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Stärker, je schwerer der\n"
         "Anwender als das Ziel ist."),
     [MOVE_SYNCHRONOISE] = COMPOUND_STRING(
-        "Trifft alle Pokémon, die den\n"
-        "Typ des Anwenders teilen."),
+        "{FONT_NARROW}Trifft alle Pokémon, die den Typ\n"
+        "des Anwenders teilen."),
     [MOVE_ELECTRO_BALL] = COMPOUND_STRING(
         "Elektro-Kugel. Stärker\n"
         "gegen langsamere Ziele."),
@@ -1405,8 +1405,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Doppelter Schaden bei\n"
         "Zielen mit Statusproblem."),
     [MOVE_SKY_DROP] = COMPOUND_STRING(
-        "Trägt das Ziel in den Himmel\n"
-        "und lässt es fallen."),
+        "Trägt das Ziel in den\n"
+        "Himmel und lässt es fallen."),
     [MOVE_SHIFT_GEAR] = COMPOUND_STRING(
         "Dreht die Zahnräder. Erhöht\n"
         "Angriff und Initiative."),
@@ -1447,8 +1447,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Der Anwender greift an und eilt danach\n"
         "an die Seite seines Trainers zurück."),
     [MOVE_STRUGGLE_BUG] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. leistet Widerstand u. greift an. Der\n"
-        "Spez.-Angr. der gegn. PKMN sinkt."),
+        "{FONT_NARROWER}Anw. leistet Widerstand u. greift an.\n"
+        "Der Spez.-Angr. der gegn. PKMN sinkt."),
     [MOVE_BULLDOZE] = COMPOUND_STRING(
         "Stampft auf den Boden.\n"
         "Trifft alle, senkt die Init."),
@@ -1462,8 +1462,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Anw. erhält einen Kraftschub, der\n"
         "seinen Angriff u. Spez.-Angr. erhöht."),
     [MOVE_ELECTROWEB] = COMPOUND_STRING(
-        "{FONT_NARROWER}Fängt gegn. PKMN mit einem elektrischen\n"
-        "Netz u. senkt deren Init.."),
+        "{FONT_NARROWER}Fängt gegn. PKMN mit einem\n"
+        "elektrischen Netz u. senkt deren Init.."),
     [MOVE_WILD_CHARGE] = COMPOUND_STRING(
         "{FONT_NARROW}Elektrischer Tackle. Anwender\n"
         "nimmt auch Schaden."),
@@ -1501,14 +1501,14 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Entfesselt eine finstere Druckwelle.\n"
         "Senkt evtl. Spez.-Vert."),
     [MOVE_PSYSTRIKE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. erzeugt eine seltsame Energiewelle,\n"
-        "die dem Ziel physischen Schaden zufügt."),
+        "{FONT_NARROWER}Anw.{ZWS}erzeugt{ZWS}eine{ZWS}seltsame{ZWS}Energiewelle,\n"
+        "die{ZWS}dem{ZWS}Ziel{ZWS}physischen{ZWS}Schaden{ZWS}zufügt."),
     [MOVE_TAIL_SLAP] = COMPOUND_STRING(
         "Schlägt zwei- bis fünfmal\n"
         "mit dem Schweif zu."),
     [MOVE_HURRICANE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anwender greift das Ziel an, indem er es\n"
-        "mit heftigen Windböen umgibt."),
+        "{FONT_NARROWER}Anwender greift das Ziel an, indem er\n"
+        "es mit heftigen Windböen umgibt."),
     [MOVE_HEAD_CHARGE] = COMPOUND_STRING(
         "{FONT_NARROW}Ansturm mit dem Haarschopf.\n"
         "Anwender nimmt Schaden."),
@@ -1609,8 +1609,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Der Anwender invertiert alle\n"
         "Statusveränderungen des Zieles."),
     [MOVE_DRAINING_KISS] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. stiehlt dem Ziel mit einem Kuss KP u.\n"
-        "regeneriert dadurch selbst KP."),
+        "{FONT_NARROWER}Anw. stiehlt dem Ziel mit einem Kuss KP\n"
+        "u. regeneriert dadurch selbst KP."),
     [MOVE_CRAFTY_SHIELD] = COMPOUND_STRING(
         "Schützt eine Runde lang\n"
         "vor Status-Attacken."),
@@ -1657,8 +1657,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Angriff aus einem Dimensionsloch.\n"
         "Durchbricht Schutz."),
     [MOVE_WATER_SHURIKEN] = COMPOUND_STRING(
-        "Wurfsterne treffen 2-5\n"
-        "Mal. Greift immer zuerst an."),
+        "{FONT_NARROW}Wurfsterne treffen 2-5 Mal.\n"
+        "Greift immer zuerst an."),
     [MOVE_MYSTICAL_FIRE] = COMPOUND_STRING(
         "Heißes, magisches Feuer.\n"
         "Senkt den Spez.-Angr."),
@@ -1756,8 +1756,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROW}Singt mit Blasen. Heilt\n"
         "Verbrennungen getroffener."),
     [MOVE_ICE_HAMMER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anwender trifft mit einem starken Hieb.\n"
-        "Senkt Initiative des Anwenders."),
+        "{FONT_NARROWER}Anwender trifft mit einem starken\n"
+        "Hieb. Senkt Initiative des Anwenders."),
     [MOVE_FLORAL_HEALING] = COMPOUND_STRING(
         "Heilt KP des Ziels. Mehr auf\n"
         "einem Grasfeld."),
@@ -1891,8 +1891,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Der Kopf explodiert und\n"
         "trifft alle. Kostet KP."),
     [MOVE_PLASMA_FISTS] = COMPOUND_STRING(
-        "{FONT_NARROWER}Elektro-Fäuste. Normal-Attacken werden\n"
-        "Elektro."),
+        "{FONT_NARROWER}Elektro-Fäuste. Normal-Attacken\n"
+        "werden Elektro."),
     [MOVE_PHOTON_GEYSER] = COMPOUND_STRING(
         "{FONT_NARROW}Kategorie richtet sich nach dem\n"
         "höheren Angriffswert."),
@@ -2017,11 +2017,11 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Ein Apfel fällt von oben.\n"
         "Senkt die Vert. des Ziels."),
     [MOVE_SPIRIT_BREAK] = COMPOUND_STRING(
-        "Bricht den Willen. Senkt den\n"
-        "Spez.-Angr."),
+        "Bricht den Willen. Senkt\n"
+        "den Spez.-Angr."),
     [MOVE_STRANGE_STEAM] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. stößt Dampf aus, mit dem er das\n"
-        "Ziel angreift. Dieses wird evtl. verwirrt."),
+        "{FONT_NARROWER}Anw.{ZWS}stößt{ZWS}Dampf{ZWS}aus,{ZWS}mit{ZWS}dem{ZWS}er{ZWS}das\n"
+        "Ziel{ZWS}angreift.{ZWS}Dieses{ZWS}wird{ZWS}evtl.{ZWS}verwirrt."),
     [MOVE_LIFE_DEW] = COMPOUND_STRING(
         "Wasser heilt die KP von\n"
         "Anwender und Partnern."),
@@ -2116,11 +2116,11 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Blitzschneller Tritt. Senkt\n"
         "die Vert. des Ziels."),
     [MOVE_GLACIAL_LANCE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. wirft eine in einen Blizzard gehüllte\n"
-        "Lanze aus Eis auf gegn. PKMN."),
+        "{FONT_NARROWER}Anw. wirft eine in einen Blizzard\n"
+        "gehüllte Lanze aus Eis auf gegn. PKMN."),
     [MOVE_ASTRAL_BARRAGE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. greift gegn. PKMN mit vielen kleinen\n"
-        "Spukgestalten an."),
+        "{FONT_NARROWER}Anw. greift gegn. PKMN mit vielen\n"
+        "kleinen Spukgestalten an."),
     [MOVE_EERIE_SPELL] = COMPOUND_STRING(
         "{FONT_NARROW}Psycho-Kraft. Letzte Attacke\n"
         "des Ziels verliert 3 AP."),
@@ -2137,14 +2137,14 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Hinterlässt spitze Steine\n"
         "beim Ziel."),
     [MOVE_SPRINGTIDE_STORM] = COMPOUND_STRING(
-        "Heftiger Wind. Wirkt je nach\n"
-        "Form anders."),
+        "Heftiger Wind. Wirkt je\n"
+        "nach Form anders."),
     [MOVE_MYSTICAL_POWER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. greift mit einer wundersamen Kraft\n"
-        "an. Außerdem steigt sein Spez.-Angr.."),
+        "{FONT_NARROWER}Greift mit einer wundersamen Kraft an.\n"
+        "Der Spez.-Angr. des Anw. steigt."),
     [MOVE_RAGING_FURY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. wütet u. speit heftige Flammen aus.\n"
-        "Danach fixiert er sich auf diese Att.."),
+        "{FONT_NARROWER}Anw.{ZWS}wütet{ZWS}u.{ZWS}speit{ZWS}heftige{ZWS}Flammen{ZWS}aus.\n"
+        "Danach{ZWS}fixiert{ZWS}er{ZWS}sich{ZWS}auf{ZWS}diese{ZWS}Att.."),
     [MOVE_WAVE_CRASH] = COMPOUND_STRING(
         "Rammt in Wasser gehüllt.\n"
         "Anwender nimmt Schaden."),
@@ -2170,8 +2170,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Eiskalter Groll. Senkt den\n"
         "Angriff des Ziels."),
     [MOVE_SHELTER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. macht seine Haut so hart wie Eisen\n"
-        "u. erhöht dadurch seine Vert. stark."),
+        "{FONT_NARROWER}Anw.{ZWS}macht{ZWS}seine{ZWS}Haut{ZWS}so{ZWS}hart{ZWS}wie{ZWS}Eisen\n"
+        "u.{ZWS}erhöht{ZWS}dadurch{ZWS}seine{ZWS}Vert.{ZWS}stark."),
     [MOVE_TRIPLE_ARROWS] = COMPOUND_STRING(
         "{FONT_NARROW}Hohe Volltrefferquote. Senkt\n"
         "evtl. Vert. oder schreckt."),
@@ -2233,7 +2233,7 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROW}Danach treffen gegn. Attacken\n"
         "sicher und doppelt."),
     [MOVE_REVIVAL_BLESSING] = COMPOUND_STRING(
-        "Belebt ein besiegtes\n"
+        "{FONT_NARROW}Belebt ein besiegtes\n"
         "Teammitglied mit halben KP."),
     [MOVE_SALT_CURE] = COMPOUND_STRING(
         "{FONT_NARROW}Schadet jede Runde. Doppelt\n"
@@ -2443,8 +2443,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Spießt das Ziel mit dem Schnabel auf.\n"
         "Senkt evtl. die Verteidigung."),
     [MOVE_FEATHER_VOLLEY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Feuert zwei- bis fünfmal hintereinander\n"
-        "scharfe Federn ab."),
+        "{FONT_NARROWER}Feuert zwei- bis fünfmal\n"
+        "hintereinander scharfe Federn ab."),
     [MOVE_DOWNBURST] = COMPOUND_STRING(
         "{FONT_NARROWER}Eine wuchtige Fallbö, die fliegende Ziele\n"
         "zu Boden drückt."),
@@ -2464,8 +2464,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROW}Saugt das Ziel mit Gift aus und\n"
         "füllt die eigenen KP auf."),
     [MOVE_SLUDGE_SLAM] = COMPOUND_STRING(
-        "Schmettert Schlamm auf das\n"
-        "Ziel. Kann es vergiften."),
+        "Schmettert Schlamm auf\n"
+        "das Ziel. Kann es vergiften."),
     [MOVE_STING_BARRAGE] = COMPOUND_STRING(
         "{FONT_NARROWER}Feuert zwei- bis fünfmal Stacheln ab.\n"
         "Diese können vergiften."),
@@ -2521,8 +2521,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROW}Steht fest wie ein Fels. Erhöht\n"
         "Angriff und Verteidigung."),
     [MOVE_ROLLING_BOULDER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Rollt über das Ziel, räumt Fallen weg und\n"
-        "erhöht die Initiative."),
+        "{FONT_NARROWER}Rollt über das Ziel, räumt Fallen weg\n"
+        "und erhöht die Initiative."),
     [MOVE_STINGER_LANCE] = COMPOUND_STRING(
         "{FONT_NARROWER}Durchbohrt das Ziel mit einem riesigen\n"
         "Stachel. Kann vergiften."),
@@ -2560,8 +2560,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Schlägt zu, verblasst und\n"
         "wechselt danach aus."),
     [MOVE_DEATH_GRIP] = COMPOUND_STRING(
-        "Ein eisiger Griff, der das\n"
-        "Ziel nicht entkommen lässt."),
+        "{FONT_NARROW}Ein eisiger Griff, der das Ziel\n"
+        "nicht entkommen lässt."),
     [MOVE_ECTOPLASM] = COMPOUND_STRING(
         "{FONT_NARROW}Schleimiges Ektoplasma. Senkt\n"
         "evtl. die Initiative des Ziels."),
@@ -2602,7 +2602,7 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Heiße Asche trifft beide Gegner. Senkt\n"
         "evtl. ihre Genauigkeit."),
     [MOVE_SEARING_GRIP] = COMPOUND_STRING(
-        "Ein glühender Griff, der das\n"
+        "{FONT_NARROW}Ein glühender Griff, der das\n"
         "Ziel nicht entkommen lässt."),
     [MOVE_FLARE_DASH] = COMPOUND_STRING(
         "{FONT_NARROW}Rast in Flammen durch das Ziel\n"
@@ -2626,7 +2626,7 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROW}Ein Geysir bricht mit großer\n"
         "Kraft unter dem Ziel hervor."),
     [MOVE_UNDERTOW] = COMPOUND_STRING(
-        "Eine Unterströmung, die das\n"
+        "{FONT_NARROW}Eine Unterströmung, die das\n"
         "Ziel nicht entkommen lässt."),
     [MOVE_SHARK_RUSH] = COMPOUND_STRING(
         "Beißt zu wie ein Hai. Hohe\n"
@@ -2647,8 +2647,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROW}Sporen treffen beide Gegner.\n"
         "Sie schlafen evtl. ein."),
     [MOVE_ROOT_CRUSH] = COMPOUND_STRING(
-        "{FONT_NARROWER}Zerquetscht mit riesigen Wurzeln. Senkt\n"
-        "die eigene Initiative."),
+        "{FONT_NARROWER}Zerquetscht mit riesigen Wurzeln.\n"
+        "Senkt die eigene Initiative."),
     [MOVE_PETAL_GALE] = COMPOUND_STRING(
         "Eine Bö aus Blütenblättern\n"
         "trifft beide Gegner."),
@@ -2782,8 +2782,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROW}Ein spitzer Feenstich. Senkt\n"
         "evtl. den Angriff des Ziels."),
     [MOVE_GLIMMER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Schimmer saugt beide Gegner aus und\n"
-        "füllt die eigenen KP auf."),
+        "{FONT_NARROWER}Ein Schimmer saugt beide Gegner aus\n"
+        "und füllt die eigenen KP auf."),
     [MOVE_CHARM_STRIKE] = COMPOUND_STRING(
         "{FONT_NARROW}Ein bezaubernder Schlag. Senkt\n"
         "den Angriff des Ziels."),
@@ -2806,13 +2806,13 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Lässt den Beat auf das Ziel krachen. Es\n"
         "schreckt evtl. zurück."),
     [MOVE_DRUM_ROLL] = COMPOUND_STRING(
-        "{FONT_NARROW}Ein Trommelwirbel, der zwei- bis\n"
+        "{FONT_NARROWER}Ein Trommelwirbel, der zwei- bis\n"
         "fünfmal hintereinander trifft."),
     [MOVE_BASS_SLAM] = COMPOUND_STRING(
         "Ein dröhnender Schlag. Das\n"
         "Ziel wird evtl. benommen."),
     [MOVE_RHYTHM_STRIKE] = COMPOUND_STRING(
-        "Schlägt im Rhythmus zu. Das\n"
+        "{FONT_NARROW}Schlägt im Rhythmus zu. Das\n"
         "Ziel wird evtl. benommen."),
     [MOVE_TEMPO_DASH] = COMPOUND_STRING(
         "Wechselt das Tempo: trifft\n"
@@ -2827,17 +2827,17 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Stampft einen Beat, der beide Gegner\n"
         "trifft. Sie schrecken evtl. zurück."),
     [MOVE_ENCORE_KICK] = COMPOUND_STRING(
-        "Tritt zweimal zu, das zweite\n"
-        "Mal als Zugabe."),
+        "Tritt zweimal zu, das\n"
+        "zweite Mal als Zugabe."),
     [MOVE_SONIC_PUNCH] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Schlag mit Schallgeschwindigkeit. Das\n"
-        "Ziel wird evtl. benommen."),
+        "{FONT_NARROWER}Ein Schlag mit Schallgeschwindigkeit.\n"
+        "Das Ziel wird evtl. benommen."),
     [MOVE_FEEDBACK] = COMPOUND_STRING(
         "{FONT_NARROWER}Doppelt so stark, wenn der Anwender in\n"
         "dieser Runde getroffen wurde."),
     [MOVE_MOSH_PIT] = COMPOUND_STRING(
-        "Wildes Moshen, das auch dem\n"
-        "Anwender schadet."),
+        "Wildes Moshen, das auch\n"
+        "dem Anwender schadet."),
     [MOVE_AMP_SMASH] = COMPOUND_STRING(
         "{FONT_NARROWER}Schmettert eine schwere Box. Nutzt\n"
         "Verteidigung statt Angriff."),
@@ -2845,8 +2845,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Ein ohrenbetäubender Hieb. Erhöht evtl.\n"
         "den eigenen Angriff."),
     [MOVE_TUNING_FORK] = COMPOUND_STRING(
-        "{FONT_NARROWER}Sticht mit einer summenden Stimmgabel.\n"
-        "Hohe Volltrefferquote."),
+        "{FONT_NARROWER}Sticht mit einer summenden\n"
+        "Stimmgabel. Hohe Volltrefferquote."),
     [MOVE_BATON_STRIKE] = COMPOUND_STRING(
         "{FONT_NARROW}Doppelt so stark, wenn der\n"
         "Anwender vor dem Ziel angreift."),
@@ -2920,8 +2920,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROW}Wummernder Bass. Erhöht evtl.\n"
         "den eigenen Spezial-Angriff."),
     [MOVE_CRESCENDO] = COMPOUND_STRING(
-        "{FONT_NARROWER}Schwillt zum Donnern an. Je mehr KP der\n"
-        "Anwender hat, desto stärker."),
+        "{FONT_NARROWER}Schwillt zum Donnern an. Je mehr KP\n"
+        "der Anwender hat, desto stärker."),
     [MOVE_DEATH_METAL] = COMPOUND_STRING(
         "{FONT_NARROW}Schall und Unlicht zugleich. Das\n"
         "Ziel schreckt evtl. zurück."),
@@ -2983,8 +2983,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROW}Ein großes Finale. Senkt den\n"
         "eigenen Spezial-Angriff stark."),
     [MOVE_EARWORM] = COMPOUND_STRING(
-        "Eine eingängige Melodie, die\n"
-        "das Ziel benommen macht."),
+        "{FONT_NARROW}Eine eingängige Melodie, die das\n"
+        "Ziel benommen macht."),
     [MOVE_TINNITUS] = COMPOUND_STRING(
         "{FONT_NARROW}Ein schrilles Klingeln, das\n"
         "beide Gegner benommen macht."),
@@ -3064,7 +3064,7 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROW}Lässt 5 Runden lang ein\n"
         "Polarlicht erstrahlen."),
     [MOVE_AURORA_RAY] = COMPOUND_STRING(
-        "{FONT_NARROW}Strahl aus Polarlicht. Senkt evtl.\n"
+        "{FONT_NARROWER}Strahl aus Polarlicht. Senkt evtl.\n"
         "Sp.-Ang. Im Polarlicht stärker."),
     [MOVE_DARKEN] = COMPOUND_STRING(
         "{FONT_NARROW}Verdeckt die Sonne 5 Runden\n"
@@ -3280,8 +3280,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "G-Max-Mauzi. Verwirrt die\n"
         "Gegner."),
     [MOVE_G_MAX_CHI_STRIKE] = COMPOUND_STRING(
-        "G-Max-Machomei. Erhöht die\n"
-        "Volltrefferquote."),
+        "G-Max-Machomei. Erhöht\n"
+        "die Volltrefferquote."),
     [MOVE_G_MAX_TERROR] = COMPOUND_STRING(
         "G-Max-Gengar. Das Ziel\n"
         "kann nicht fliehen."),
@@ -3322,8 +3322,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "G-Max-Kamalm. Verstreut\n"
         "spitze Steine."),
     [MOVE_G_MAX_VOLCALITH] = COMPOUND_STRING(
-        "G-Max-Montecarbo. Schadet\n"
-        "4 Runden Nicht-Gestein."),
+        "{FONT_NARROW}G-Max-Montecarbo. Schadet 4\n"
+        "Runden Nicht-Gestein."),
     [MOVE_G_MAX_TARTNESS] = COMPOUND_STRING(
         "G-Max-Drapfel. Senkt den\n"
         "Fluchtwert der Gegner."),
@@ -3346,8 +3346,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "G-Max-Olangaar. Schläfert\n"
         "das Ziel evtl. ein."),
     [MOVE_G_MAX_FINALE] = COMPOUND_STRING(
-        "G-Max-Pokusan. Heilt die KP\n"
-        "der Partner."),
+        "G-Max-Pokusan. Heilt die\n"
+        "KP der Partner."),
     [MOVE_G_MAX_STEELSURGE] = COMPOUND_STRING(
         "G-Max-Patinaraja.\n"
         "Verstreut spitze Stacheln."),
@@ -3358,8 +3358,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Anw. greift mit einem eisigen Schlag an,\n"
         "der getroffene Gegner evtl. einfriert."),
     [MOVE_RAZOR_WIND] = COMPOUND_STRING(
-        "{FONT_NARROWER}Eine Attacke, die über zwei Runden geht.\n"
-        "Hohe Volltrefferquote."),
+        "{FONT_NARROWER}Eine Attacke, die über zwei Runden\n"
+        "geht. Hohe Volltrefferquote."),
     [MOVE_BIND] = COMPOUND_STRING(
         "{FONT_NARROW}Umklammert und quetscht das\n"
         "Ziel über vier bis fünf Runden."),
@@ -3376,8 +3376,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Anw. greift mit einem eisigen Strahl an,\n"
         "der getroffene Gegner evtl. einfriert."),
     [MOVE_BLIZZARD] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Schneesturm wütet, der gegnerische\n"
-        "Pokémon einfrieren kann."),
+        "{FONT_NARROWER}Ein Schneesturm wütet, der\n"
+        "gegnerische Pokémon einfrieren kann."),
     [MOVE_HYPER_BEAM] = COMPOUND_STRING(
         "{FONT_NARROWER}Starke Attacke, die den Anwender\n"
         "zwingt, eine Runde auszusetzen."),
@@ -3388,8 +3388,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Der Körper wächst. Dadurch steigen\n"
         "Angriff und Spezial-Angriff."),
     [MOVE_FIRE_SPIN] = COMPOUND_STRING(
-        "{FONT_NARROWER}Das Ziel wird für vier bis fünf Runden in\n"
-        "einem Feuerkreis gefangen."),
+        "{FONT_NARROWER}Das Ziel wird für vier bis fünf Runden\n"
+        "in einem Feuerkreis gefangen."),
     [MOVE_TELEPORT] = COMPOUND_STRING(
         "{FONT_NARROWER}Der Anwender kehrt augenblicklich an\n"
         "die Seite seines Trainers zurück."),
@@ -3406,7 +3406,7 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Wattebäusche heften sich an das Ziel.\n"
         "Der Initiative-Wert sinkt stark."),
     [MOVE_SPITE] = COMPOUND_STRING(
-        "AP der letzten Attacke des\n"
+        "{FONT_NARROW}AP der letzten Attacke des\n"
         "Zieles werden um 4 gesenkt."),
     [MOVE_POWDER_SNOW] = COMPOUND_STRING(
         "{FONT_NARROWER}Angriff mit Schnee, durch den gegn.\n"
@@ -3418,8 +3418,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Beißt mit scharfen Reißzähnen zu und\n"
         "senkt eventuell die Verteidigung."),
     [MOVE_WHIRLPOOL] = COMPOUND_STRING(
-        "{FONT_NARROWER}Das Ziel wird für vier bis fünf Runden in\n"
-        "einer Wasserhose gefangen."),
+        "{FONT_NARROWER}Das Ziel wird für vier bis fünf Runden\n"
+        "in einer Wasserhose gefangen."),
     [MOVE_UPROAR] = COMPOUND_STRING(
         "{FONT_NARROWER}Erzeugt für zwei bis fünf Runden einen\n"
         "Aufruhr. Verhindert Schlaf."),
@@ -3430,8 +3430,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Hagelsturm für fünf Runden. Schadet\n"
         "allen außer Eis-Pokémon."),
     [MOVE_TAUNT] = COMPOUND_STRING(
-        "{FONT_NARROWER}Bringt das Ziel in Rage. Dieses kann\n"
-        "über drei Rd. hinweg nur noch angreifen."),
+        "{FONT_NARROWER}Bringt das Ziel in Rage. Dieses kann über\n"
+        "drei Rd. hinweg nur noch angreifen."),
     [MOVE_KNOCK_OFF] = COMPOUND_STRING(
         "{FONT_NARROWER}Schlägt Gegner Item weg. Vereitelt so\n"
         "den Gebrauch während d. Kampfes."),
@@ -3460,8 +3460,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Schwächt Feuer-Attacken, solang der\n"
         "Anwender am Kampf teilnimmt."),
     [MOVE_TAILWIND] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. erzeugt einen Wirbelwind, der Init.\n"
-        "aller PKMN im Team für vier Rd. steigert."),
+        "{FONT_NARROWER}Anw.{ZWS}erzeugt{ZWS}einen{ZWS}Wirbelwind,{ZWS}der{ZWS}Init.\n"
+        "aller{ZWS}PKMN{ZWS}im{ZWS}Team{ZWS}für{ZWS}vier{ZWS}Rd.{ZWS}steigert."),
     [MOVE_GIGA_IMPACT] = COMPOUND_STRING(
         "{FONT_NARROW}Der Anwender rennt mit seiner\n"
         "ganzen Kraft gegen das Ziel an."),
@@ -3478,8 +3478,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "{FONT_NARROWER}Das Ziel wird in einen Feuersog gezogen,\n"
         "der vier bis fünf Runden aktiv ist."),
     [MOVE_INCINERATE] = COMPOUND_STRING(
-        "Verbrennt bestimmte Items\n"
-        "des Ziels."),
+        "Verbrennt bestimmte\n"
+        "Items des Ziels."),
     [MOVE_FELL_STINGER] = COMPOUND_STRING(
         "Besiegt er das Ziel, steigt\n"
         "der Angriff drastisch."),
@@ -3496,8 +3496,8 @@ const u8 *const gTourmalineMoveDescsDe[MOVES_COUNT_ALL] =
         "Blubberblasen, die Schaden\n"
         "machen und KP rauben."),
     [MOVE_THUNDER_CAGE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Das Ziel wird für vier bis fünf Runden in\n"
-        "einem elektrischen Käfig gefangen."),
+        "{FONT_NARROWER}Das Ziel wird für vier bis fünf Runden\n"
+        "in einem elektrischen Käfig gefangen."),
     [MOVE_FREEZING_GLARE] = COMPOUND_STRING(
         "Psycho-Kraft aus den\n"
         "Augen. Friert eventuell ein."),
@@ -3535,9 +3535,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Erfolgsquote. Dem Superball in\n"
         "allen Punkten überlegen."),
     [ITEM_MASTER_BALL] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein extrem leistungsfähiger\n"
-        "Ball, mit dem sich garantiert\n"
-        "jedes wilde PKMN fangen lässt."),
+        "{FONT_NARROWER}Ein{ZWS}extrem{ZWS}leistungsfähiger\n"
+        "Ball,{ZWS}mit{ZWS}dem{ZWS}sich{ZWS}garantiert\n"
+        "jedes{ZWS}wilde{ZWS}PKMN{ZWS}fangen{ZWS}lässt."),
     [ITEM_PREMIER_BALL] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein eher seltener Ball, der als\n"
         "Reminiszenz an irgendein\n"
@@ -3551,9 +3551,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "und Käfer-Pokémon leichter\n"
         "fangen lassen."),
     [ITEM_NEST_BALL] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein etwas ungewöhnlicher Ball,\n"
-        "mit dem sich Pokémon niedrigen\n"
-        "Levels leichter fangen lassen."),
+        "{FONT_NARROWER}Ein{ZWS}etwas{ZWS}ungewöhnlicher{ZWS}Ball,\n"
+        "mit{ZWS}dem{ZWS}sich{ZWS}Pokémon{ZWS}niedrigen\n"
+        "Levels{ZWS}leichter{ZWS}fangen{ZWS}lassen."),
     [ITEM_DUSK_BALL] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein etwas ungewöhnlicher Ball,\n"
         "mit dem sich Pokémon in der\n"
@@ -3579,9 +3579,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Pokémon mit\n"
         "niedrigerem Level."),
     [ITEM_LURE_BALL] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Ball, mit dem sich Pokémon,\n"
-        "die auf oder im Wasser leben,\n"
-        "leichter fangen lassen."),
+        "{FONT_NARROWER}Ein{ZWS}Ball,{ZWS}mit{ZWS}dem{ZWS}sich{ZWS}Pokémon,\n"
+        "die{ZWS}auf{ZWS}oder{ZWS}im{ZWS}Wasser{ZWS}leben,\n"
+        "leichter{ZWS}fangen{ZWS}lassen."),
     [ITEM_MOON_BALL] = COMPOUND_STRING(
         "{FONT_NARROW}Besser gegen Pokémon,\n"
         "die sich mit Mondstein\n"
@@ -3595,13 +3595,13 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Pokémon des anderen\n"
         "Geschlechts."),
     [ITEM_FAST_BALL] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Ball, mit dem sich Pokémon,\n"
-        "die schnell weglaufen, leichter\n"
-        "fangen lassen."),
+        "{FONT_NARROWER}Ein{ZWS}Ball,{ZWS}mit{ZWS}dem{ZWS}sich{ZWS}Pokémon,\n"
+        "die{ZWS}schnell{ZWS}weglaufen,{ZWS}leichter\n"
+        "fangen{ZWS}lassen."),
     [ITEM_HEAVY_BALL] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Ball, der sich besonders\n"
-        "gut eignet, um PKMN mit hohem\n"
-        "Körpergewicht zu fangen."),
+        "{FONT_NARROWER}Ein{ZWS}Ball,{ZWS}der{ZWS}sich{ZWS}besonders{ZWS}gut\n"
+        "eignet,{ZWS}um{ZWS}PKMN{ZWS}mit{ZWS}hohem\n"
+        "Körpergewicht{ZWS}zu{ZWS}fangen."),
     [ITEM_SAFARI_BALL] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein Ball, der nur im Großmoor\n"
         "eingesetzt wird. Er besticht\n"
@@ -3643,9 +3643,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "füllt die KP vollständig\n"
         "wieder auf."),
     [ITEM_MOOMOO_MILK] = COMPOUND_STRING(
-        "{FONT_NARROWER}Eine äußerst nährstoffreiche\n"
-        "Milch, die die KP eines Pokémon\n"
-        "um 100 Punkte auffüllt."),
+        "{FONT_NARROWER}Eine{ZWS}äußerst{ZWS}nährstoffreiche\n"
+        "Milch,{ZWS}die{ZWS}die{ZWS}KP{ZWS}eines{ZWS}Pokémon\n"
+        "um{ZWS}100{ZWS}Punkte{ZWS}auffüllt."),
     [ITEM_HEAL_POWDER] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein bitteres medizinisches\n"
         "Pulver, das alle Statusprobl.\n"
@@ -3667,7 +3667,7 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Pokémon von\n"
         "Verbrennungen heilt."),
     [ITEM_AWAKENING] = COMPOUND_STRING(
-        "Ein Spray, das ein\n"
+        "{FONT_NARROW}Ein Spray, das ein\n"
         "schläfriges Pokémon\n"
         "wieder munter macht."),
     [ITEM_FULL_HEAL] = COMPOUND_STRING(
@@ -3707,9 +3707,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Pokémon mit allen KP\n"
         "wieder."),
     [ITEM_PEWTER_CRUNCHIES] = COMPOUND_STRING(
-        "{FONT_NARROWER}Eine berühmte Knabberei aus\n"
-        "Marmoria City. Behebt alle\n"
-        "Statusprobleme eines Pokémon."),
+        "{FONT_NARROWER}Eine{ZWS}berühmte{ZWS}Knabberei{ZWS}aus\n"
+        "Marmoria{ZWS}City.{ZWS}Behebt{ZWS}alle\n"
+        "Statusprobleme{ZWS}eines{ZWS}Pokémon."),
     [ITEM_RAGE_CANDY_BAR] = COMPOUND_STRING(
         "{FONT_NARROWER}Eine Spezialität aus Mahagonia\n"
         "City, die alle Statusprobleme\n"
@@ -3719,9 +3719,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Lavastadt, die alle\n"
         "Statusprobl. eines PKMN heilt."),
     [ITEM_OLD_GATEAU] = COMPOUND_STRING(
-        "{FONT_NARROWER}Eine unbekannte Spezialität.\n"
-        "Sie behebt alle Statusprobleme\n"
-        "eines Pokémon."),
+        "{FONT_NARROWER}Eine{ZWS}unbekannte{ZWS}Spezialität.{ZWS}Sie\n"
+        "behebt{ZWS}alle{ZWS}Statusprobleme\n"
+        "eines{ZWS}Pokémon."),
     [ITEM_CASTELIACONE] = COMPOUND_STRING(
         "{FONT_NARROWER}Dieses Eis ist eine Spezialität\n"
         "aus Stratos City. Es behebt\n"
@@ -3779,21 +3779,21 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Angriffs-Basiswert\n"
         "eines Pokémon."),
     [ITEM_RESIST_FEATHER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Schenkt man einem PKMN dieses\n"
-        "Item, wird dessen Vert.s-Wert\n"
-        "dauerhaft erhöht."),
+        "{FONT_NARROWER}Schenkt{ZWS}man{ZWS}einem{ZWS}PKMN{ZWS}dieses\n"
+        "Item,{ZWS}wird{ZWS}dessen{ZWS}Vert.s-Wert\n"
+        "dauerhaft{ZWS}erhöht."),
     [ITEM_GENIUS_FEATHER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Schenkt man einem PKMN dieses\n"
-        "Item, wird dessen Spez.-Angr.\n"
-        "dauerhaft erhöht."),
+        "{FONT_NARROWER}Schenkt man einem PKMN\n"
+        "dieses Item, wird dessen\n"
+        "Spez.-Angr. dauerhaft erhöht."),
     [ITEM_CLEVER_FEATHER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Schenkt man einem PKMN dieses\n"
-        "Item, wird dessen Spez.-Vert.\n"
-        "dauerhaft erhöht."),
+        "{FONT_NARROWER}Schenkt man einem PKMN\n"
+        "dieses Item, wird dessen\n"
+        "Spez.-Vert. dauerhaft erhöht."),
     [ITEM_SWIFT_FEATHER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Schenkt man einem PKMN dieses\n"
-        "Item, wird dessen Init.-Wert\n"
-        "dauerhaft erhöht."),
+        "{FONT_NARROWER}Schenkt man einem PKMN\n"
+        "dieses Item, wird dessen\n"
+        "Init.-Wert dauerhaft erhöht."),
     [ITEM_ABILITY_CAPSULE] = COMPOUND_STRING(
         "Tauscht die\n"
         "Fähigkeit eines\n"
@@ -3941,9 +3941,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "ab. Wirkt länger als das Item\n"
         "Superschutz."),
     [ITEM_LURE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Parfüm, das für kurze Zeit\n"
-        "vermehrt seltene Pokémon\n"
-        "erscheinen lässt."),
+        "{FONT_NARROWER}Ein Parfüm, das für kurze\n"
+        "Zeit vermehrt seltene\n"
+        "Pokémon erscheinen lässt."),
     [ITEM_SUPER_LURE] = COMPOUND_STRING(
         "Lockt 200 Schritte\n"
         "lang mehr Pokémon\n"
@@ -3966,16 +3966,16 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Rd. verhindert."),
     [ITEM_POKE_DOLL] = COMPOUND_STRING(
         "{FONT_NARROWER}Eine hübsche Puppe. Sie\n"
-        "ermöglicht die Flucht im Kampf\n"
-        "gegen wilde Pokémon."),
+        "ermöglicht die Flucht im\n"
+        "Kampf gegen wilde Pokémon."),
     [ITEM_FLUFFY_TAIL] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein hübsches Item. Es\n"
-        "ermöglicht die Flucht im Kampf\n"
-        "gegen wilde Pokémon."),
+        "ermöglicht die Flucht im\n"
+        "Kampf gegen wilde Pokémon."),
     [ITEM_POKE_TOY] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein hübscher Wedel. Er\n"
-        "ermöglicht die Flucht im Kampf\n"
-        "gegen wilde Pokémon."),
+        "ermöglicht die Flucht im\n"
+        "Kampf gegen wilde Pokémon."),
     [ITEM_MAX_MUSHROOMS] = COMPOUND_STRING(
         "Pilze, die in einem\n"
         "Kampf alle Werte\n"
@@ -4041,21 +4041,21 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "die du in der Küstenhöhle\n"
         "gefunden hast."),
     [ITEM_RED_SHARD] = COMPOUND_STRING(
-        "{FONT_NARROWER}Eine rote Scherbe eines\n"
-        "antiken Werkzeugs, das vor\n"
-        "langer Zeit angefertigt wurde."),
+        "{FONT_NARROWER}Eine{ZWS}rote{ZWS}Scherbe{ZWS}eines{ZWS}antiken\n"
+        "Werkzeugs,{ZWS}das{ZWS}vor{ZWS}langer{ZWS}Zeit\n"
+        "angefertigt{ZWS}wurde."),
     [ITEM_BLUE_SHARD] = COMPOUND_STRING(
-        "{FONT_NARROWER}Eine blaue Scherbe eines\n"
-        "antiken Werkzeugs, das vor\n"
-        "langer Zeit angefertigt wurde."),
+        "{FONT_NARROWER}Eine{ZWS}blaue{ZWS}Scherbe{ZWS}eines\n"
+        "antiken{ZWS}Werkzeugs,{ZWS}das{ZWS}vor\n"
+        "langer{ZWS}Zeit{ZWS}angefertigt{ZWS}wurde."),
     [ITEM_YELLOW_SHARD] = COMPOUND_STRING(
-        "{FONT_NARROWER}Eine gelbe Scherbe eines\n"
-        "antiken Werkzeugs, das vor\n"
-        "langer Zeit angefertigt wurde."),
+        "{FONT_NARROWER}Eine{ZWS}gelbe{ZWS}Scherbe{ZWS}eines\n"
+        "antiken{ZWS}Werkzeugs,{ZWS}das{ZWS}vor\n"
+        "langer{ZWS}Zeit{ZWS}angefertigt{ZWS}wurde."),
     [ITEM_GREEN_SHARD] = COMPOUND_STRING(
-        "{FONT_NARROWER}Eine grüne Scherbe eines\n"
-        "antiken Werkzeugs, das vor\n"
-        "langer Zeit angefertigt wurde."),
+        "{FONT_NARROWER}Eine{ZWS}grüne{ZWS}Scherbe{ZWS}eines\n"
+        "antiken{ZWS}Werkzeugs,{ZWS}das{ZWS}vor\n"
+        "langer{ZWS}Zeit{ZWS}angefertigt{ZWS}wurde."),
     [ITEM_HEART_SCALE] = COMPOUND_STRING(
         "Hübsche Schuppe,\n"
         "höchst begehrt bei\n"
@@ -4134,8 +4134,8 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "wie ein Schlüsselbein aus."),
     [ITEM_SKULL_FOSSIL] = COMPOUND_STRING(
         "{FONT_NARROWER}Das Fossil eines uralten\n"
-        "Pokémon, das an Land lebte. Es\n"
-        "sieht wie ein Schädel aus."),
+        "Pokémon, das an Land lebte.\n"
+        "Es sieht wie ein Schädel aus."),
     [ITEM_COVER_FOSSIL] = COMPOUND_STRING(
         "Teil vom Rücken\n"
         "eines uralten\n"
@@ -4150,8 +4150,8 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "wie ein Kieferknochen aus."),
     [ITEM_SAIL_FOSSIL] = COMPOUND_STRING(
         "{FONT_NARROWER}Das Fossil eines uralten\n"
-        "Pokémon, das an Land lebte. Es\n"
-        "sieht wie eine Flosse aus."),
+        "Pokémon, das an Land lebte.\n"
+        "Es sieht wie eine Flosse aus."),
     [ITEM_FOSSILIZED_BIRD] = COMPOUND_STRING(
         "Fossil eines uralten,\n"
         "fliegenden Pokémon."),
@@ -4210,7 +4210,7 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Sie verströmt einen\n"
         "frischen Geruch."),
     [ITEM_GREEN_APRICORN] = COMPOUND_STRING(
-        "{FONT_NARROW}Eine grüne Aprikoko. Sie\n"
+        "{FONT_NARROWER}Eine grüne Aprikoko. Sie\n"
         "verströmt einen seltsam\n"
         "aromatischen Geruch."),
     [ITEM_PINK_APRICORN] = COMPOUND_STRING(
@@ -4277,8 +4277,8 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "BRIEF (Tragen) mit\n"
         "edlem Aufdruck."),
     [ITEM_RETRO_MAIL] = COMPOUND_STRING(
-        "{FONT_NARROWER}BRIEF mit dem Aufdruck dreier\n"
-        "niedlicher, possierlicher\n"
+        "{FONT_NARROWER}BRIEF mit dem Aufdruck\n"
+        "dreier niedlicher, possierlicher\n"
         "Pokémon-Gesichter."),
     [ITEM_FIRE_STONE] = COMPOUND_STRING(
         "Löst bei bestimm-\n"
@@ -4308,9 +4308,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "ten Pokémon die\n"
         "Entwicklung aus."),
     [ITEM_SHINY_STONE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Dieser besondere, hell\n"
-        "leuchtende Stein hilft manchen\n"
-        "Pokémon bei ihrer Entwicklung."),
+        "{FONT_NARROWER}Dieser{ZWS}besondere,{ZWS}hell\n"
+        "leuchtende{ZWS}Stein{ZWS}hilft{ZWS}manchen\n"
+        "Pokémon{ZWS}bei{ZWS}ihrer{ZWS}Entwicklung."),
     [ITEM_DUSK_STONE] = COMPOUND_STRING(
         "{FONT_NARROWER}Dieser besondere, düstere\n"
         "Stein hilft manchen Pokémon\n"
@@ -4352,9 +4352,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "enthält alle möglichen Daten.\n"
         "Hergestellt von Silph Co."),
     [ITEM_PROTECTOR] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein schützendes Item. Steif\n"
-        "und schwer. Das Lieblingsstück\n"
-        "eines bestimmten Pokémon."),
+        "{FONT_NARROWER}Ein{ZWS}schützendes{ZWS}Item.{ZWS}Steif\n"
+        "und{ZWS}schwer.{ZWS}Das{ZWS}Lieblingsstück\n"
+        "eines{ZWS}bestimmten{ZWS}Pokémon."),
     [ITEM_ELECTIRIZER] = COMPOUND_STRING(
         "Eine Kiste voller\n"
         "Elektro-Energie. Ein\n"
@@ -4373,8 +4373,8 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "eines bestimmten Pokémon."),
     [ITEM_PRISM_SCALE] = COMPOUND_STRING(
         "Eine seltsame\n"
-        "Schuppe, die Pokémon\n"
-        "entwickelt."),
+        "Schuppe, die\n"
+        "Pokémon entwickelt."),
     [ITEM_WHIPPED_DREAM] = COMPOUND_STRING(
         "Weiche, süße Sahne.\n"
         "Ein Pokémon mag sie."),
@@ -4407,8 +4407,8 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "mag sie."),
     [ITEM_STAR_SWEET] = COMPOUND_STRING(
         "Eine Süßigkeit in\n"
-        "Sternform. Milza mag\n"
-        "sie."),
+        "Sternform. Milza\n"
+        "mag sie."),
     [ITEM_RIBBON_SWEET] = COMPOUND_STRING(
         "Eine Süßigkeit in\n"
         "Schleifenform. Milza\n"
@@ -4427,12 +4427,12 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "damit seine Form ändern."),
     [ITEM_PINK_NECTAR] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein zartrosa Blütennektar. Ein\n"
-        "bestimmtes Pokémon kann damit\n"
-        "seine Form ändern."),
+        "bestimmtes Pokémon kann\n"
+        "damit seine Form ändern."),
     [ITEM_PURPLE_NECTAR] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein violetter Blütennektar. Ein\n"
-        "bestimmtes Pokémon kann damit\n"
-        "seine Form ändern."),
+        "bestimmtes Pokémon kann\n"
+        "damit seine Form ändern."),
     [ITEM_FLAME_PLATE] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein Item zum Tragen. Diese\n"
         "Steintafel verstärkt\n"
@@ -4512,9 +4512,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Macht Techblaster\n"
         "zur Feuer-Attacke."),
     [ITEM_CHILL_DRIVE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Gibt man es Genesect zum\n"
-        "Tragen, wandelt es den Typ\n"
-        "der Att. Techblaster in Eis um."),
+        "{FONT_NARROWER}Gibt{ZWS}man{ZWS}es{ZWS}Genesect{ZWS}zum\n"
+        "Tragen,{ZWS}wandelt{ZWS}es{ZWS}den{ZWS}Typ{ZWS}der\n"
+        "Att.{ZWS}Techblaster{ZWS}in{ZWS}Eis{ZWS}um."),
     [ITEM_FIRE_MEMORY] = COMPOUND_STRING(
         "{FONT_NARROW}Enthält Feuer-Daten.\n"
         "Ändert den Typ von\n"
@@ -4601,76 +4601,76 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Eternia-Region berichtet wird."),
     [ITEM_VENUSAURITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Bisaflor\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_CHARIZARDITE_X] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Glurak im\n"
-        "Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Glurak\n"
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_CHARIZARDITE_Y] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Glurak im\n"
-        "Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Glurak\n"
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_BLASTOISINITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Turtok\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_BEEDRILLITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Bibor im\n"
-        "Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Bibor\n"
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_PIDGEOTITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Tauboss\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_ALAKAZITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Simsala\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_SLOWBRONITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Lahmus\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_GENGARITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Gengar\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_KANGASKHANITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Kangama\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Kangama im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_PINSIRITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Pinsir im\n"
-        "Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Pinsir\n"
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_GYARADOSITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Garados\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_AERODACTYLITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Aerodactyl im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_MEWTWONITE_X] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Mewtu im\n"
-        "Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Mewtu\n"
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_MEWTWONITE_Y] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Mewtu im\n"
-        "Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Mewtu\n"
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_AMPHAROSITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Ampharos im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_STEELIXITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Stahlos\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_SCIZORITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Scherox\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_HERACRONITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Skaraborn im Kampf die\n"
@@ -4684,61 +4684,61 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Despotar im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_SCEPTILITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Gewaldro\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Gewaldro im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_BLAZIKENITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Lohgock\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_SWAMPERTITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Sumpex\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_GARDEVOIRITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Guardevoir im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_SABLENITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Zobiris\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_MAWILITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Flunkifer im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_AGGRONITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Stolloss\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_MEDICHAMITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Meditalis\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Meditalis im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_MANECTITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Voltenso\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Voltenso im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_SHARPEDONITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Tohaido\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_CAMERUPTITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Camerupt im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_ALTARIANITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Altaria\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_BANETTITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Banette\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_ABSOLITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Absol im\n"
-        "Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Absol\n"
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_GLALITITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Firnontor im Kampf die\n"
@@ -4752,61 +4752,61 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Metagross im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_LATIASITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Latias im\n"
-        "Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Latias\n"
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_LATIOSITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Latios im\n"
-        "Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Latios\n"
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_LOPUNNITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Schlapor\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Schlapor im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_GARCHOMPITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Knakrack im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_LUCARIONITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Lucario\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_ABOMASITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Rexblisar im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_GALLADITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Galagladi\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Galagladi im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_AUDINITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Ohrdoch\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_DIANCITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Diancie\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_CLEFABLITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Pixi im\n"
         "Kampf die Mega-Entwicklung\n"
         "vollziehen."),
     [ITEM_VICTREEBELITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Sarzenia\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Sarzenia im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_STARMINITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Starmie\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_DRAGONINITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Dragoran im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_MEGANIUMITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Meganie\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_FERALIGITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Impergator im Kampf die\n"
@@ -4824,45 +4824,45 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Flambirex im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_EXCADRITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Stalobor\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Stalobor im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_SCOLIPITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Cerapendra im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_SCRAFTINITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Irokex\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_EELEKTROSSITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Zapplarang im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_CHANDELURITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Skelabra\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Skelabra im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_CHESNAUGHTITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Brigaron\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Brigaron im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_DELPHOXITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Fennexis\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Fennexis im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_GRENINJITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Quajutsu im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_PYROARITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Pyroleo\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_FLOETTITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Floette\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_MALAMARITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Calamanero im Kampf die\n"
@@ -4873,52 +4873,52 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Mega-Entwicklung vollziehen."),
     [ITEM_DRAGALGITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Tandrak\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_HAWLUCHANITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Resladero im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_ZYGARDITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Zygarde\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_DRAMPANITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Sen-Long im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_FALINKSITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Legios im\n"
-        "Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Legios\n"
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_HEATRANITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Heatran\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_DARKRANITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Darkrai\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_ZERAORITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Zeraora\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_RAICHUNITE_X] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Raichu im\n"
-        "Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Raichu\n"
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_RAICHUNITE_Y] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Raichu im\n"
-        "Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Raichu\n"
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_CHIMECHITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Palimpalim im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_ABSOLITE_Z] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Absol im\n"
-        "Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Absol\n"
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_STARAPTITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Staraptor im Kampf die\n"
@@ -4929,24 +4929,24 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Mega-Entwicklung vollziehen."),
     [ITEM_LUCARIONITE_Z] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Lucario\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_GOLURKITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Golgantes im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_MEOWSTICITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Psiaugon\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Psiaugon im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_CRABOMINITE] = COMPOUND_STRING(
         "Lässt Krawell im\n"
         "Kampf\n"
         "mega-entwickeln."),
     [ITEM_GOLISOPITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Tectass\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_MAGEARNITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Magearna im Kampf die\n"
@@ -4961,8 +4961,8 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Mega-Entwicklung vollziehen."),
     [ITEM_TATSUGIRINITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Nigiragi\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_GLIMMORANITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Lumiflora im Kampf die\n"
@@ -4991,92 +4991,92 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Spez.-Vert.-Fleißpunkte."),
     [ITEM_VENUSAURITE_Z] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Bisaflor\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_BLASTOISINITE_Z] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Turtok\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_CHARIZARDITE_Z] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Glurak im\n"
-        "Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Glurak\n"
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_BUTTERFREENITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Smettbo\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Smettbo im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_PIKACHUNITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Pikachu\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_MEOWTHITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Mauzi im\n"
-        "Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Mauzi\n"
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_MACHAMPITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Machomei\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Machomei im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_GENGARITE_Z] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Gengar\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_KINGLERITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Kingler\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_LAPRASITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Lapras\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_EEVITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Evoli im\n"
         "Kampf die Mega-Entwicklung\n"
         "vollziehen."),
     [ITEM_SNORLAXITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Relaxo im\n"
-        "Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Relaxo\n"
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_GARBODORITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Deponitox im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_MELMETALITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Melmetal\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Melmetal im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_RILLABOOMITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Gortrom\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Gortrom im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_CINDERACITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Liberlo\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_INTELEONITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Intelleon im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_CORVIKNIGHTITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Krarmor\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Krarmor im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_ORBEETLITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Maritellit im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_DREDNAWITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Kamalm im\n"
-        "Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Kamalm\n"
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_COALOSSALITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Montecarbo im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_FLAPPLITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Drapfel\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_APPLETUNITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Schlapfel im Kampf die\n"
@@ -5086,29 +5086,29 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Sanaconda im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_TOXTRICITITE_X] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Riffex im\n"
-        "Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Riffex\n"
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_TOXTRICITITE_Y] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Riffex im\n"
-        "Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Riffex\n"
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_CENTISKORCHITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Infernopod im Kampf die\n"
         "Mega-Entwicklung vollziehen."),
     [ITEM_HATTERENITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Silembrim\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Silembrim im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_GRIMMSNARLITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann Olangaar\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann\n"
+        "Olangaar im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_ALCREMITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Pokusan\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_COPPERAJITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Patinaraja im Kampf die\n"
@@ -5119,144 +5119,144 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Mega-Entwicklung vollziehen."),
     [ITEM_URSHIFITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann Wulaosu\n"
-        "im Kampf die Mega-Entwicklung\n"
-        "vollziehen."),
+        "im Kampf die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_CALYREXITE_S] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Coronospa (Rappenreiter)\n"
-        "die Mega-Entwicklung vollziehen."),
+        "Coronospa (Rappenreiter) die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_CALYREXITE_I] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
         "Coronospa (Schimmelreiter)\n"
-        "die Mega-Entwicklung vollziehen."),
+        "mega-entwickeln."),
     [ITEM_EXPLOUDITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Krawumms\n"
-        "die Mega-Entwicklung vollziehen."),
+        "Krawumms die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_YVELTALITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Yveltal\n"
-        "die Mega-Entwicklung vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Yveltal\n"
+        "die Mega-Entwicklung\n"
+        "vollziehen."),
     [ITEM_XERNEASITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Xerneas\n"
-        "die Mega-Entwicklung vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Xerneas\n"
+        "die Mega-Entwicklung\n"
+        "vollziehen."),
     [ITEM_FLYGONITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Libelldra\n"
-        "die Mega-Entwicklung vollziehen."),
+        "Libelldra die Mega-Entwicklung\n"
+        "vollziehen."),
     [ITEM_VIVILLONITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Vivillon\n"
-        "die Mega-Entwicklung vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Vivillon\n"
+        "die Mega-Entwicklung\n"
+        "vollziehen."),
     [ITEM_GOGOATITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Chevrumm\n"
-        "die Mega-Entwicklung vollziehen."),
+        "Chevrumm die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_VOLCANIONITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Volcanion\n"
-        "die Mega-Entwicklung vollziehen."),
+        "Volcanion die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_ETERNATUSITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Endynalos\n"
-        "die Mega-Entwicklung vollziehen."),
+        "Endynalos die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_LUNATONITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Lunastein\n"
-        "die Mega-Entwicklung vollziehen."),
+        "Lunastein die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_SOLROCKITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Sonnfel\n"
-        "die Mega-Entwicklung vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Sonnfel\n"
+        "die Mega-Entwicklung\n"
+        "vollziehen."),
     [ITEM_HO_OHNITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Ho-Oh\n"
-        "die Mega-Entwicklung vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Ho-Oh\n"
+        "die Mega-Entwicklung\n"
+        "vollziehen."),
     [ITEM_LUGIANITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Lugia\n"
-        "die Mega-Entwicklung vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Lugia\n"
+        "die Mega-Entwicklung\n"
+        "vollziehen."),
     [ITEM_GROUDONITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Groudon\n"
-        "die Mega-Entwicklung vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Groudon\n"
+        "die Mega-Entwicklung\n"
+        "vollziehen."),
     [ITEM_KYOGRITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Kyogre\n"
-        "die Mega-Entwicklung vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Kyogre\n"
+        "die Mega-Entwicklung\n"
+        "vollziehen."),
     [ITEM_REGIGIGASITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Regigigas\n"
-        "die Mega-Entwicklung vollziehen."),
+        "Regigigas die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_JADE_ORB] = COMPOUND_STRING(
         "{FONT_NARROWER}Eine grün leuchtende Kugel,\n"
         "in der die Kraft des Himmels\n"
         "ruhen soll."),
     [ITEM_ZOROARKITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Zoroark\n"
-        "die Mega-Entwicklung vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Zoroark\n"
+        "die Mega-Entwicklung\n"
+        "vollziehen."),
     [ITEM_HISUI_ZOROARKITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Hisui-Zoroark\n"
-        "die Mega-Entwicklung vollziehen."),
+        "Hisui-Zoroark die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_LUXRAYITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Luxtra\n"
-        "die Mega-Entwicklung vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Luxtra\n"
+        "die Mega-Entwicklung\n"
+        "vollziehen."),
     [ITEM_GALVANTULITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Voltula\n"
-        "die Mega-Entwicklung vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Voltula\n"
+        "die Mega-Entwicklung\n"
+        "vollziehen."),
     [ITEM_TROPIUSITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Tropius\n"
-        "die Mega-Entwicklung vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Tropius\n"
+        "die Mega-Entwicklung\n"
+        "vollziehen."),
     [ITEM_FURRETITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Wiesenior\n"
-        "die Mega-Entwicklung vollziehen."),
+        "Wiesenior die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_FLAMIGONITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Flaminkno\n"
-        "die Mega-Entwicklung vollziehen."),
+        "Flaminkno die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_ORACERVIDITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Orakelch\n"
-        "die Mega-Entwicklung vollziehen."),
+        "Orakelch die Mega-Entwicklung\n"
+        "vollziehen."),
     [ITEM_FENRIGORITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Fenriglut\n"
-        "die Mega-Entwicklung vollziehen."),
+        "Fenriglut die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_TOXOLOTLITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Toxolotl\n"
-        "die Mega-Entwicklung vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Toxolotl\n"
+        "die Mega-Entwicklung\n"
+        "vollziehen."),
     [ITEM_HAXORITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Maxax\n"
-        "die Mega-Entwicklung vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Maxax\n"
+        "die Mega-Entwicklung\n"
+        "vollziehen."),
     [ITEM_DRAGAPULTITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Katapuldra\n"
-        "die Mega-Entwicklung vollziehen."),
+        "Katapuldra die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_HYDREIGONITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Trikephalo\n"
-        "die Mega-Entwicklung vollziehen."),
+        "Trikephalo die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_KINGDRANITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Seedraking\n"
-        "die Mega-Entwicklung vollziehen."),
+        "Seedraking die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_CRESCENDRAKITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Crescendrak\n"
-        "die Mega-Entwicklung vollziehen."),
+        "Crescendrak die\n"
+        "Mega-Entwicklung vollziehen."),
     [ITEM_PLAGUINITE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit diesem Stein kann\n"
-        "Pestuin\n"
-        "die Mega-Entwicklung vollziehen."),
+        "{FONT_NARROWER}Mit diesem Stein kann Pestuin\n"
+        "die Mega-Entwicklung\n"
+        "vollziehen."),
     [ITEM_INFINITE_CANDY] = COMPOUND_STRING(
         "{FONT_NARROWER}Erhöht das Level eines\n"
         "Pokémon um 1. Wird\n"
@@ -5407,8 +5407,8 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Unlicht-Att. zu Z-Att. auf."),
     [ITEM_STEELIUM_Z] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein Kristall, dem Z-Kraft\n"
-        "innewohnt. Er stuft Stahl-Att.\n"
-        "zu Z-Att. auf."),
+        "innewohnt. Er stuft\n"
+        "Stahl-Att. zu Z-Att. auf."),
     [ITEM_FAIRIUM_Z] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein Kristall, dem Z-Kraft\n"
         "innewohnt. Er stuft Feen-Att.\n"
@@ -5544,37 +5544,37 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Stärkt\n"
         "Pflanzen-Attacken."),
     [ITEM_LUCK_INCENSE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Item zum Tragen. Es bringt\n"
-        "doppeltes Preisgeld, wenn der\n"
-        "Träger am Kampf teilnimmt."),
+        "{FONT_NARROWER}Ein{ZWS}Item{ZWS}zum{ZWS}Tragen.{ZWS}Es{ZWS}bringt\n"
+        "doppeltes{ZWS}Preisgeld,{ZWS}wenn{ZWS}der\n"
+        "Träger{ZWS}am{ZWS}Kampf{ZWS}teilnimmt."),
     [ITEM_PURE_INCENSE] = COMPOUND_STRING(
         "Ein Item zum Tragen.\n"
         "Hält wilde Pokémon\n"
         "fern."),
     [ITEM_RED_SCARF] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Item zum Tragen. Trainer\n"
-        "erhöhen damit in Wettbewerben\n"
-        "die Coolness ihres Pokémon."),
+        "{FONT_NARROW}Zum Tragen. Erhöht in\n"
+        "Wettbewerben die\n"
+        "Coolness des Pokémon."),
     [ITEM_BLUE_SCARF] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Item zum Tragen. Trainer\n"
-        "erhöhen damit in Wettbewerben\n"
-        "die Schönheit ihres Pokémon."),
+        "{FONT_NARROW}Zum Tragen. Erhöht in\n"
+        "Wettbewerben die\n"
+        "Schönheit des Pokémon."),
     [ITEM_PINK_SCARF] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Item zum Tragen. Trainer\n"
-        "erhöhen damit in Wettbewerben\n"
-        "die Putzigkeit ihres Pokémon."),
+        "{FONT_NARROW}Zum Tragen. Erhöht in\n"
+        "Wettbewerben die\n"
+        "Putzigkeit des Pokémon."),
     [ITEM_GREEN_SCARF] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Item zum Tragen. Trainer\n"
-        "erhöhen damit in Wettbewerben\n"
-        "die Klugheit ihres Pokémon."),
+        "{FONT_NARROW}Zum Tragen. Erhöht in\n"
+        "Wettbewerben die\n"
+        "Klugheit des Pokémon."),
     [ITEM_YELLOW_SCARF] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Item zum Tragen. Trainer\n"
-        "erhöhen damit in Wettbewerben\n"
-        "die Stärke ihres Pokémon."),
+        "Zum Tragen. Erhöht\n"
+        "in Wettbewerben die\n"
+        "Stärke des Pokémon."),
     [ITEM_MACHO_BRACE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Item, das einem PKMN zum\n"
-        "Tragen gegeben werden kann.\n"
-        "Fördert Wachstum, senkt Init.."),
+        "{FONT_NARROWER}Ein{ZWS}Item,{ZWS}das{ZWS}einem{ZWS}PKMN{ZWS}zum\n"
+        "Tragen{ZWS}gegeben{ZWS}werden{ZWS}kann.\n"
+        "Fördert{ZWS}Wachstum,{ZWS}senkt{ZWS}Init.."),
     [ITEM_POWER_WEIGHT] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein Item zum Tragen. Erhöht\n"
         "nach dem Kampf die maximalen\n"
@@ -5616,13 +5616,13 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "starker Magnet, der Attacken\n"
         "vom Typ Elektro verstärkt."),
     [ITEM_MIRACLE_SEED] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Item zum Tragen. Ein Samen\n"
-        "voller Lebenskraft, der Att.\n"
-        "vom Typ Pflanze verstärkt."),
+        "{FONT_NARROWER}Ein{ZWS}Item{ZWS}zum{ZWS}Tragen.{ZWS}Ein{ZWS}Samen\n"
+        "voller{ZWS}Lebenskraft,{ZWS}der{ZWS}Att.\n"
+        "vom{ZWS}Typ{ZWS}Pflanze{ZWS}verstärkt."),
     [ITEM_NEVER_MELT_ICE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Item zum Tragen. Ein Stück\n"
-        "Eis, das Hitze fernhält u. Att.\n"
-        "vom Typ Eis verstärkt."),
+        "{FONT_NARROWER}Ein Item zum Tragen. Ein\n"
+        "Stück Eis, das Hitze fernhält\n"
+        "u. Att. vom Typ Eis verstärkt."),
     [ITEM_BLACK_BELT] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein Item, das einem PKMN zum\n"
         "Tragen gegeben werden kann.\n"
@@ -5632,9 +5632,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Tragen gegeben werden kann.\n"
         "Es verstärkt GIFT-Att.."),
     [ITEM_SOFT_SAND] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Item zum Tragen. Samtiger\n"
-        "Sand, der Attacken vom Typ\n"
-        "Boden verstärkt."),
+        "{FONT_NARROWER}Ein Item zum Tragen.\n"
+        "Samtiger Sand, der Attacken\n"
+        "vom Typ Boden verstärkt."),
     [ITEM_SHARP_BEAK] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein Item zum Tragen. Ein\n"
         "langer, scharfer Schnabel, der\n"
@@ -5672,9 +5672,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "den Angriff, aber nur eine\n"
         "Attacke ist einsetzbar."),
     [ITEM_CHOICE_SPECS] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Item zum Tragen. Die Brille\n"
-        "erhöht den Spez.-Angr., aber\n"
-        "nur eine Att. ist einsetzbar."),
+        "{FONT_NARROWER}Ein{ZWS}Item{ZWS}zum{ZWS}Tragen.{ZWS}Die{ZWS}Brille\n"
+        "erhöht{ZWS}den{ZWS}Spez.-Angr.,{ZWS}aber\n"
+        "nur{ZWS}eine{ZWS}Att.{ZWS}ist{ZWS}einsetzbar."),
     [ITEM_CHOICE_SCARF] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein Item zum Tragen. Dieser\n"
         "Schal erhöht die Init., aber\n"
@@ -5735,8 +5735,8 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "nach einem\n"
         "Eis-Treffer."),
     [ITEM_BRIGHT_POWDER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Item zum Tragen. Es senkt\n"
-        "die Genauigkeit von\n"
+        "{FONT_NARROWER}Ein Item zum Tragen. Es\n"
+        "senkt die Genauigkeit von\n"
         "gegnerischen Pokémon."),
     [ITEM_WHITE_HERB] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein Item zum Tragen. Es hebt\n"
@@ -5759,9 +5759,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Gegner zurück-\n"
         "weichen lassen."),
     [ITEM_AMULET_COIN] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Item zum Tragen.\n"
-        "Verdoppelt das Preisgeld, wenn\n"
-        "der Träger am Kampf teilnimmt."),
+        "{FONT_NARROW}Zum Tragen. Verdoppelt\n"
+        "das Preisgeld, wenn der\n"
+        "Träger mitkämpft."),
     [ITEM_CLEANSE_TAG] = COMPOUND_STRING(
         "Item (Tragen) kann\n"
         "wilde Pokémon\n"
@@ -5819,9 +5819,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Aufladung wirken\n"
         "sofort. Einmalig."),
     [ITEM_FOCUS_SASH] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Item zum Tragen. Bei vollen\n"
-        "KP reduziert eine K.O.-Attacke\n"
-        "die KP nur auf 1."),
+        "{FONT_NARROWER}Ein Item zum Tragen. Bei\n"
+        "vollen KP reduziert eine\n"
+        "K.O.-Attacke die KP nur auf 1."),
     [ITEM_ZOOM_LENS] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein Item zum Tragen. Agiert\n"
         "das Ziel zuerst, erhöht sich\n"
@@ -5839,9 +5839,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "immens schwer und lässt den\n"
         "Träger langsamer agieren."),
     [ITEM_DESTINY_KNOT] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Item zum Tragen. Wird der\n"
-        "Träger betört, gilt dies auch\n"
-        "für den Angreifer."),
+        "{FONT_NARROWER}Ein Item zum Tragen. Wird\n"
+        "der Träger betört, gilt dies\n"
+        "auch für den Angreifer."),
     [ITEM_BLACK_SLUDGE] = COMPOUND_STRING(
         "Heilt Gift-Pokémon.\n"
         "Schadet allen\n"
@@ -5855,9 +5855,8 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Haftet bei Kontakt\n"
         "am Gegner."),
     [ITEM_SHED_SHELL] = COMPOUND_STRING(
-        "Der Träger kann\n"
-        "immer ausgewechselt\n"
-        "werden."),
+        "{FONT_NARROW}Der Träger kann immer\n"
+        "ausgewechselt werden."),
     [ITEM_BIG_ROOT] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein Item zum Tragen.\n"
         "Verstärkt den Effekt von\n"
@@ -5890,9 +5889,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "trifft, wird\n"
         "ausgewechselt."),
     [ITEM_RING_TARGET] = COMPOUND_STRING(
-        "Typ-Immunitäten des\n"
-        "Trägers wirken nicht\n"
-        "mehr."),
+        "Typ-Immunitäten\n"
+        "des Trägers wirken\n"
+        "nicht mehr."),
     [ITEM_BINDING_BAND] = COMPOUND_STRING(
         "{FONT_NARROW}Ein Band, das die Stärke\n"
         "aller Klammerattacken\n"
@@ -6085,77 +6084,77 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "der Einall-Region ganz\n"
         "besonders selten ist."),
     [ITEM_CHILAN_BERRY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Als getragenes Item schwächt\n"
-        "diese Beere gegnerische\n"
-        "Attacken vom Typ Normal."),
+        "{FONT_NARROWER}Als{ZWS}getragenes{ZWS}Item{ZWS}schwächt\n"
+        "diese{ZWS}Beere{ZWS}gegnerische\n"
+        "Attacken{ZWS}vom{ZWS}Typ{ZWS}Normal."),
     [ITEM_OCCA_BERRY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Als getragenes Item schwächt\n"
-        "diese Beere sehr effektive\n"
-        "gegn. Att. vom Typ Feuer."),
+        "{FONT_NARROWER}Als{ZWS}getragenes{ZWS}Item{ZWS}schwächt\n"
+        "diese{ZWS}Beere{ZWS}sehr{ZWS}effektive\n"
+        "gegn.{ZWS}Att.{ZWS}vom{ZWS}Typ{ZWS}Feuer."),
     [ITEM_PASSHO_BERRY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Als getragenes Item schwächt\n"
-        "diese Beere sehr effektive\n"
-        "gegn. Att. vom Typ Wasser."),
+        "{FONT_NARROWER}Als{ZWS}getragenes{ZWS}Item{ZWS}schwächt\n"
+        "diese{ZWS}Beere{ZWS}sehr{ZWS}effektive\n"
+        "gegn.{ZWS}Att.{ZWS}vom{ZWS}Typ{ZWS}Wasser."),
     [ITEM_WACAN_BERRY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Als getragenes Item schwächt\n"
-        "diese Beere sehr effektive\n"
-        "gegn. Att. vom Typ Elektro."),
+        "{FONT_NARROWER}Als{ZWS}getragenes{ZWS}Item{ZWS}schwächt\n"
+        "diese{ZWS}Beere{ZWS}sehr{ZWS}effektive\n"
+        "gegn.{ZWS}Att.{ZWS}vom{ZWS}Typ{ZWS}Elektro."),
     [ITEM_RINDO_BERRY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Als getragenes Item schwächt\n"
-        "diese Beere sehr effektive\n"
-        "gegn. Att. vom Typ Pflanze."),
+        "{FONT_NARROWER}Als{ZWS}getragenes{ZWS}Item{ZWS}schwächt\n"
+        "diese{ZWS}Beere{ZWS}sehr{ZWS}effektive\n"
+        "gegn.{ZWS}Att.{ZWS}vom{ZWS}Typ{ZWS}Pflanze."),
     [ITEM_YACHE_BERRY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Als getragenes Item schwächt\n"
-        "diese Beere sehr effektive\n"
-        "gegn. Att. vom Typ Eis."),
+        "{FONT_NARROWER}Als{ZWS}getragenes{ZWS}Item{ZWS}schwächt\n"
+        "diese{ZWS}Beere{ZWS}sehr{ZWS}effektive\n"
+        "gegn.{ZWS}Att.{ZWS}vom{ZWS}Typ{ZWS}Eis."),
     [ITEM_CHOPLE_BERRY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Als getragenes Item schwächt\n"
-        "diese Beere sehr effektive\n"
-        "gegn. Att. vom Typ Kampf."),
+        "{FONT_NARROWER}Als{ZWS}getragenes{ZWS}Item{ZWS}schwächt\n"
+        "diese{ZWS}Beere{ZWS}sehr{ZWS}effektive\n"
+        "gegn.{ZWS}Att.{ZWS}vom{ZWS}Typ{ZWS}Kampf."),
     [ITEM_KEBIA_BERRY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Als getragenes Item schwächt\n"
-        "diese Beere sehr effektive\n"
-        "gegn. Att. vom Typ Gift."),
+        "{FONT_NARROWER}Als{ZWS}getragenes{ZWS}Item{ZWS}schwächt\n"
+        "diese{ZWS}Beere{ZWS}sehr{ZWS}effektive\n"
+        "gegn.{ZWS}Att.{ZWS}vom{ZWS}Typ{ZWS}Gift."),
     [ITEM_SHUCA_BERRY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Als getragenes Item schwächt\n"
-        "diese Beere sehr effektive\n"
-        "gegn. Att. vom Typ Boden."),
+        "{FONT_NARROWER}Als{ZWS}getragenes{ZWS}Item{ZWS}schwächt\n"
+        "diese{ZWS}Beere{ZWS}sehr{ZWS}effektive\n"
+        "gegn.{ZWS}Att.{ZWS}vom{ZWS}Typ{ZWS}Boden."),
     [ITEM_COBA_BERRY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Als getragenes Item schwächt\n"
-        "diese Beere sehr effektive\n"
-        "gegn. Att. vom Typ Flug."),
+        "{FONT_NARROWER}Als{ZWS}getragenes{ZWS}Item{ZWS}schwächt\n"
+        "diese{ZWS}Beere{ZWS}sehr{ZWS}effektive\n"
+        "gegn.{ZWS}Att.{ZWS}vom{ZWS}Typ{ZWS}Flug."),
     [ITEM_PAYAPA_BERRY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Als getragenes Item schwächt\n"
-        "diese Beere sehr effektive\n"
-        "gegn. Att. vom Typ Psycho."),
+        "{FONT_NARROWER}Als{ZWS}getragenes{ZWS}Item{ZWS}schwächt\n"
+        "diese{ZWS}Beere{ZWS}sehr{ZWS}effektive\n"
+        "gegn.{ZWS}Att.{ZWS}vom{ZWS}Typ{ZWS}Psycho."),
     [ITEM_TANGA_BERRY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Als getragenes Item schwächt\n"
-        "diese Beere sehr effektive\n"
-        "gegn. Att. vom Typ Käfer."),
+        "{FONT_NARROWER}Als{ZWS}getragenes{ZWS}Item{ZWS}schwächt\n"
+        "diese{ZWS}Beere{ZWS}sehr{ZWS}effektive\n"
+        "gegn.{ZWS}Att.{ZWS}vom{ZWS}Typ{ZWS}Käfer."),
     [ITEM_CHARTI_BERRY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Als getragenes Item schwächt\n"
-        "diese Beere sehr effektive\n"
-        "gegn. Att. vom Typ Gestein."),
+        "{FONT_NARROWER}Als{ZWS}getragenes{ZWS}Item{ZWS}schwächt\n"
+        "diese{ZWS}Beere{ZWS}sehr{ZWS}effektive\n"
+        "gegn.{ZWS}Att.{ZWS}vom{ZWS}Typ{ZWS}Gestein."),
     [ITEM_KASIB_BERRY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Als getragenes Item schwächt\n"
-        "diese Beere sehr effektive\n"
-        "gegn. Att. vom Typ Geist."),
+        "{FONT_NARROWER}Als{ZWS}getragenes{ZWS}Item{ZWS}schwächt\n"
+        "diese{ZWS}Beere{ZWS}sehr{ZWS}effektive\n"
+        "gegn.{ZWS}Att.{ZWS}vom{ZWS}Typ{ZWS}Geist."),
     [ITEM_HABAN_BERRY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Als getragenes Item schwächt\n"
-        "diese Beere sehr effektive\n"
-        "gegn. Att. vom Typ Drache."),
+        "{FONT_NARROWER}Als{ZWS}getragenes{ZWS}Item{ZWS}schwächt\n"
+        "diese{ZWS}Beere{ZWS}sehr{ZWS}effektive\n"
+        "gegn.{ZWS}Att.{ZWS}vom{ZWS}Typ{ZWS}Drache."),
     [ITEM_COLBUR_BERRY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Als getragenes Item schwächt\n"
-        "diese Beere sehr effektive\n"
-        "gegn. Att. vom Typ Unlicht."),
+        "{FONT_NARROWER}Als{ZWS}getragenes{ZWS}Item{ZWS}schwächt\n"
+        "diese{ZWS}Beere{ZWS}sehr{ZWS}effektive\n"
+        "gegn.{ZWS}Att.{ZWS}vom{ZWS}Typ{ZWS}Unlicht."),
     [ITEM_BABIRI_BERRY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Als getragenes Item schwächt\n"
-        "diese Beere sehr effektive\n"
-        "gegn. Att. vom Typ Stahl."),
+        "{FONT_NARROWER}Als{ZWS}getragenes{ZWS}Item{ZWS}schwächt\n"
+        "diese{ZWS}Beere{ZWS}sehr{ZWS}effektive\n"
+        "gegn.{ZWS}Att.{ZWS}vom{ZWS}Typ{ZWS}Stahl."),
     [ITEM_ROSELI_BERRY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Als getragenes Item schwächt\n"
-        "diese Beere sehr effektive\n"
-        "gegn. Att. vom Typ Fee."),
+        "{FONT_NARROWER}Als{ZWS}getragenes{ZWS}Item{ZWS}schwächt\n"
+        "diese{ZWS}Beere{ZWS}sehr{ZWS}effektive\n"
+        "gegn.{ZWS}Att.{ZWS}vom{ZWS}Typ{ZWS}Fee."),
     [ITEM_LIECHI_BERRY] = COMPOUND_STRING(
         "Item (Tragen) hebt\n"
         "ANGR.-Wert in einer\n"
@@ -6193,9 +6192,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Notlage die\n"
         "Genauigkeit."),
     [ITEM_CUSTAP_BERRY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Als gehaltenes Item ermöglicht\n"
-        "die Beere dem Träger in einer\n"
-        "Notlage den Erstschlag."),
+        "{FONT_NARROWER}Als{ZWS}gehaltenes{ZWS}Item{ZWS}ermöglicht\n"
+        "die{ZWS}Beere{ZWS}dem{ZWS}Träger{ZWS}in{ZWS}einer\n"
+        "Notlage{ZWS}den{ZWS}Erstschlag."),
     [ITEM_JABOCA_BERRY] = COMPOUND_STRING(
         "Bei physischem\n"
         "Treffer nimmt auch\n"
@@ -6227,9 +6226,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
     [ITEM_HM_ROCK_SMASH] = COMPOUND_STRING(
         "ー"),
     [ITEM_HM_DIVE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Eine Attacke, die den Gegner\n"
-        "eventuell verwirrt. Mit ihr\n"
-        "kann man Felswände bezwingen."),
+        "{FONT_NARROWER}Eine{ZWS}Attacke,{ZWS}die{ZWS}den{ZWS}Gegner\n"
+        "eventuell{ZWS}verwirrt.{ZWS}Mit{ZWS}ihr\n"
+        "kann{ZWS}man{ZWS}Felswände{ZWS}bezwingen."),
     [ITEM_OVAL_CHARM] = COMPOUND_STRING(
         "Erhöht die Chance,\n"
         "Pokémon-Eier zu\n"
@@ -6258,8 +6257,8 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "in seine\n"
         "ursprüngliche Form."),
     [ITEM_DNA_SPLICERS] = COMPOUND_STRING(
-        "Verschmilzt Kyurem\n"
-        "mit einem bestimmten\n"
+        "{FONT_NARROW}Verschmilzt Kyurem mit\n"
+        "einem bestimmten\n"
         "Pokémon."),
     [ITEM_ZYGARDE_CUBE] = COMPOUND_STRING(
         "Ändert die Form von\n"
@@ -6269,9 +6268,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "einst ein Pokémon\n"
         "versiegelte."),
     [ITEM_N_SOLARIZER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Necrozma, das Licht benötigt,\n"
-        "kann mithilfe dieser Maschine\n"
-        "mit Solgaleo fusioniert werden."),
+        "{FONT_NARROWER}Necrozma,{ZWS}das{ZWS}Licht{ZWS}benötigt,\n"
+        "kann{ZWS}mithilfe{ZWS}dieser{ZWS}Maschine\n"
+        "mit{ZWS}Solgaleo{ZWS}fusioniert{ZWS}werden."),
     [ITEM_N_LUNARIZER] = COMPOUND_STRING(
         "{FONT_NARROWER}Necrozma, das Licht benötigt,\n"
         "kann mithilfe dieser Maschine\n"
@@ -6292,9 +6291,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Erlaubt Dynamax an\n"
         "einem Dyna-Punkt."),
     [ITEM_BICYCLE] = COMPOUND_STRING(
-        "Ein Klapprad, mit dem\n"
-        "man schneller ist als\n"
-        "zu Fuß."),
+        "Ein Klapprad, mit\n"
+        "dem man schneller\n"
+        "ist als zu Fuß."),
     [ITEM_MACH_BIKE] = COMPOUND_STRING(
         "{FONT_NARROW}Klapprad, das doppelt\n"
         "so schnell ist wie ein\n"
@@ -6304,9 +6303,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Kunststücke wie Sprünge oder\n"
         "Wheelies ausführen kannst."),
     [ITEM_OLD_ROD] = COMPOUND_STRING(
-        "{FONT_NARROWER}Eine alte, abgenutzte Angel.\n"
-        "Damit kannst du in jedem\n"
-        "Gewässer nach Pokémon angeln."),
+        "{FONT_NARROWER}Eine{ZWS}alte,{ZWS}abgenutzte{ZWS}Angel.\n"
+        "Damit{ZWS}kannst{ZWS}du{ZWS}in{ZWS}jedem\n"
+        "Gewässer{ZWS}nach{ZWS}Pokémon{ZWS}angeln."),
     [ITEM_GOOD_ROD] = COMPOUND_STRING(
         "{FONT_NARROWER}Eine recht gute Angel. Damit\n"
         "kannst du in jedem Gewässer\n"
@@ -6325,8 +6324,8 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Standort."),
     [ITEM_VS_SEEKER] = COMPOUND_STRING(
         "Gerät, das rück-\n"
-        "kampfwillige TRAINER\n"
-        "anzeigt."),
+        "kampfwillige\n"
+        "TRAINER anzeigt."),
     [ITEM_TM_CASE] = COMPOUND_STRING(
         "ー"),
     [ITEM_BERRY_POUCH] = COMPOUND_STRING(
@@ -6392,8 +6391,8 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "den Weg zu einer\n"
         "Insel."),
     [ITEM_LETTER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein äußerst wichtiger Brief an\n"
-        "TROY, vom PRÄSIDENTEN der\n"
+        "{FONT_NARROWER}Ein äußerst wichtiger Brief\n"
+        "an TROY, vom PRÄSIDENTEN der\n"
         "DEVON CORP."),
     [ITEM_DEVON_PARTS] = COMPOUND_STRING(
         "Ein Paket mit\n"
@@ -6684,17 +6683,17 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Kampf den\n"
         "Feuer-Typ."),
     [ITEM_HEALTH_MOCHI] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein mit Beeren gefüllter Mochi,\n"
-        "der die KP-Basispunkte eines\n"
-        "Pokémon dauerhaft erhöht."),
+        "{FONT_NARROWER}Ein{ZWS}mit{ZWS}Beeren{ZWS}gefüllter{ZWS}Mochi,\n"
+        "der{ZWS}die{ZWS}KP-Basispunkte{ZWS}eines\n"
+        "Pokémon{ZWS}dauerhaft{ZWS}erhöht."),
     [ITEM_MUSCLE_MOCHI] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein mit Beeren gefüllter Mochi,\n"
-        "der die Angriffs- Basispunkte\n"
-        "eines PKMN dauerhaft erhöht."),
+        "{FONT_NARROWER}Ein{ZWS}mit{ZWS}Beeren{ZWS}gefüllter{ZWS}Mochi,\n"
+        "der{ZWS}die{ZWS}Angriffs-{ZWS}Basispunkte\n"
+        "eines{ZWS}PKMN{ZWS}dauerhaft{ZWS}erhöht."),
     [ITEM_RESIST_MOCHI] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein mit Beeren gefüllter Mochi,\n"
-        "der die Vert.s- Basispunkte\n"
-        "eines PKMN dauerhaft erhöht."),
+        "{FONT_NARROWER}Ein{ZWS}mit{ZWS}Beeren{ZWS}gefüllter{ZWS}Mochi,\n"
+        "der{ZWS}die{ZWS}Vert.s-{ZWS}Basispunkte\n"
+        "eines{ZWS}PKMN{ZWS}dauerhaft{ZWS}erhöht."),
     [ITEM_GENIUS_MOCHI] = COMPOUND_STRING(
         "{FONT_NARROW}Erhöht den\n"
         "Spez.-Angr.-Basiswert\n"
@@ -6704,20 +6703,20 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Spez.-Vert.-Basiswert\n"
         "eines Pokémon."),
     [ITEM_SWIFT_MOCHI] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein mit Beeren gefüllter Mochi,\n"
-        "der die Init.- Basispunkte\n"
-        "eines PKMN dauerhaft erhöht."),
+        "{FONT_NARROWER}Ein{ZWS}mit{ZWS}Beeren{ZWS}gefüllter{ZWS}Mochi,\n"
+        "der{ZWS}die{ZWS}Init.-{ZWS}Basispunkte{ZWS}eines\n"
+        "PKMN{ZWS}dauerhaft{ZWS}erhöht."),
     [ITEM_FRESH_START_MOCHI] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein mit Beeren gefüllter Mochi,\n"
-        "der alle Basispunkte eines\n"
-        "Pokémon zurücksetzt."),
+        "{FONT_NARROWER}Ein mit Beeren gefüllter\n"
+        "Mochi, der alle Basispunkte\n"
+        "eines Pokémon zurücksetzt."),
     [ITEM_GLIMMERING_CHARM] = COMPOUND_STRING(
         "Mehr Tera-Stücke\n"
         "aus Raids."),
     [ITEM_METAL_ALLOY] = COMPOUND_STRING(
-        "Ein seltsames Metall,\n"
-        "das bestimmte\n"
-        "Pokémon entwickelt."),
+        "{FONT_NARROW}Ein seltsames Metall,\n"
+        "das bestimmte Pokémon\n"
+        "entwickelt."),
     [ITEM_STELLAR_TERA_SHARD] = COMPOUND_STRING(
         "{FONT_NARROW}Splitter, die entstehen\n"
         "können, wenn ein\n"
@@ -6818,8 +6817,8 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "erfolgt. Der Anwender\n"
         "schreckt evtl. zurück."),
     [ITEM_TM_DRAGON_CLAW] = COMPOUND_STRING(
-        "Der Anwender greift\n"
-        "das Ziel mit riesigen,\n"
+        "{FONT_NARROW}Der Anwender greift das\n"
+        "Ziel mit riesigen,\n"
         "scharfen Klauen an."),
     [ITEM_TM_WATER_PULSE] = COMPOUND_STRING(
         "{FONT_NARROWER}Anw. greift das Ziel mit einer\n"
@@ -6842,9 +6841,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Runden. Schadet allen\n"
         "außer Eis-Pokémon."),
     [ITEM_TM_BULK_UP] = COMPOUND_STRING(
-        "{FONT_NARROWER}Der Anwender spannt seine\n"
-        "Muskeln an, um den Angriff und\n"
-        "die Verteidigung zu erhöhen."),
+        "{FONT_NARROWER}Der{ZWS}Anwender{ZWS}spannt{ZWS}seine\n"
+        "Muskeln{ZWS}an,{ZWS}um{ZWS}den{ZWS}Angriff{ZWS}und\n"
+        "die{ZWS}Verteidigung{ZWS}zu{ZWS}erhöhen."),
     [ITEM_TM_BULLET_SEED] = COMPOUND_STRING(
         "{FONT_NARROWER}Der Anwender feuert fünfmal\n"
         "hintereinander mit großer\n"
@@ -6854,9 +6853,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "ändert sich je nachdem,\n"
         "welches Pokémon sie einsetzt."),
     [ITEM_TM_SUNNY_DAY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Die Sonne brennt unbarmherzig\n"
-        "fünf Rd. lang. Dadurch werden\n"
-        "Att. vom Typ Feuer verstärkt."),
+        "{FONT_NARROWER}Die{ZWS}Sonne{ZWS}brennt{ZWS}unbarmherzig\n"
+        "fünf{ZWS}Rd.{ZWS}lang.{ZWS}Dadurch{ZWS}werden\n"
+        "Att.{ZWS}vom{ZWS}Typ{ZWS}Feuer{ZWS}verstärkt."),
     [ITEM_TM_TAUNT] = COMPOUND_STRING(
         "{FONT_NARROWER}Bringt das Ziel in Rage. Dieses\n"
         "kann über drei Runden hinweg\n"
@@ -6922,9 +6921,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "mehr der Anwender seinen\n"
         "Trainer mag."),
     [ITEM_TM_DIG] = COMPOUND_STRING(
-        "{FONT_NARROWER}Der Anwender gräbt sich ein\n"
-        "und verschwindet. Nach kurzer\n"
-        "Zeit greift er das Ziel an."),
+        "{FONT_NARROWER}Der{ZWS}Anwender{ZWS}gräbt{ZWS}sich{ZWS}ein\n"
+        "und{ZWS}verschwindet.{ZWS}Nach{ZWS}kurzer\n"
+        "Zeit{ZWS}greift{ZWS}er{ZWS}das{ZWS}Ziel{ZWS}an."),
     [ITEM_TM_PSYCHIC] = COMPOUND_STRING(
         "{FONT_NARROW}Starke Psycho-Att., die\n"
         "evtl. die Spez.-Vert.\n"
@@ -6994,7 +6993,7 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "vom anderen Geschlecht\n"
         "wird unwahrscheinlich."),
     [ITEM_TM_THIEF] = COMPOUND_STRING(
-        "{FONT_NARROW}Gegnerisches Item kann\n"
+        "{FONT_NARROWER}Gegnerisches Item kann\n"
         "gestohlen werden, wenn\n"
         "Anwender kein Item hält."),
     [ITEM_TM_STEEL_WING] = COMPOUND_STRING(
@@ -7022,9 +7021,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "nächsten Runde auf dem Ziel.\n"
         "Das Ziel wird evtl. paralysiert."),
     [ITEM_TM53] = COMPOUND_STRING(
-        "Angriff mit Lehm, der\n"
-        "den Initiative-Wert\n"
-        "des Zieles senkt."),
+        "{FONT_NARROW}Angriff mit Lehm, der\n"
+        "den Initiative-Wert des\n"
+        "Zieles senkt."),
     [ITEM_TM54] = COMPOUND_STRING(
         "{FONT_NARROW}Wirft zwei- bis fünfmal\n"
         "in Folge Felsblöcke auf\n"
@@ -7110,9 +7109,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "um die Statusveränderungen\n"
         "des Zieles zu kopieren."),
     [ITEM_TM79] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. greift mit fürchterlicher\n"
-        "Aura schlechter Gedanken an.\n"
-        "Ziel schreckt evtl. zurück."),
+        "{FONT_NARROWER}Anw.{ZWS}greift{ZWS}mit{ZWS}fürchterlicher\n"
+        "Aura{ZWS}schlechter{ZWS}Gedanken{ZWS}an.\n"
+        "Ziel{ZWS}schreckt{ZWS}evtl.{ZWS}zurück."),
     [ITEM_TM80] = COMPOUND_STRING(
         "{FONT_NARROWER}Nach der Att. eilt der Anw.\n"
         "zurück u. tauscht den Platz\n"
@@ -7122,23 +7121,23 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "Attacke aus, die einer\n"
         "Scherenbewegung ähnelt."),
     [ITEM_TM82] = COMPOUND_STRING(
-        "{FONT_NARROWER}Fängt gegnerische Pokémon mit\n"
-        "einem elektrischen Netz und\n"
-        "senkt deren Initiative."),
+        "{FONT_NARROWER}Fängt gegnerische Pokémon\n"
+        "mit einem elektrischen Netz\n"
+        "und senkt deren Initiative."),
     [ITEM_TM83] = COMPOUND_STRING(
         "{FONT_NARROWER}Schneideangriff mit einer\n"
         "scharfen Muschelschale. Senkt\n"
         "evtl. die Vert. des Zieles."),
     [ITEM_TM84] = COMPOUND_STRING(
-        "{FONT_NARROWER}Anw. greift das Ziel mit seiner\n"
-        "schlagfesten Rute zwei- bis\n"
-        "fünfmal hintereinander an."),
+        "{FONT_NARROWER}Anw.{ZWS}greift{ZWS}das{ZWS}Ziel{ZWS}mit{ZWS}seiner\n"
+        "schlagfesten{ZWS}Rute{ZWS}zwei-{ZWS}bis\n"
+        "fünfmal{ZWS}hintereinander{ZWS}an."),
     [ITEM_TM85] = COMPOUND_STRING(
         "{FONT_NARROWER}Wirkt nur auf schlafende\n"
         "Ziele. Angreifer erhält 50 %\n"
         "des Schadens als KP."),
     [ITEM_TM87] = COMPOUND_STRING(
-        "Verwirrt das Ziel und\n"
+        "{FONT_NARROW}Verwirrt das Ziel und\n"
         "erhöht dessen\n"
         "Angriffs-Wert stark."),
     [ITEM_TM88] = COMPOUND_STRING(
@@ -7249,7 +7248,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_INSOMNIA] = COMPOUND_STRING(
         "Verhindert Einschlafen."),
     [ABILITY_COLOR_CHANGE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Typ des Anw. wird zu dem der gegn. Att."),
+        "{FONT_NARROWER}Typ{ZWS}des{ZWS}Anw.{ZWS}wird{ZWS}zu{ZWS}dem{ZWS}der{ZWS}gegn.{ZWS}Att."),
     [ABILITY_IMMUNITY] = COMPOUND_STRING(
         "Verhindert Vergiftungen."),
     [ABILITY_FLASH_FIRE] = COMPOUND_STRING(
@@ -7273,7 +7272,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_EFFECT_SPORE] = COMPOUND_STRING(
         "Gibt bei Kontakt Sporen ab."),
     [ABILITY_SYNCHRONIZE] = COMPOUND_STRING(
-        "Gibt Stat.-Probleme weiter."),
+        "{FONT_NARROW}Gibt Stat.-Probleme weiter."),
     [ABILITY_CLEAR_BODY] = COMPOUND_STRING(
         "{FONT_NARROWER}Verhindert Absenken der Werte evtl."),
     [ABILITY_NATURAL_CURE] = COMPOUND_STRING(
@@ -7397,7 +7396,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_QUICK_FEET] = COMPOUND_STRING(
         "{FONT_NARROWER}Erhöht bei Statusprobl.n die Init.."),
     [ABILITY_NORMALIZE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Alle Att. des PKMN werden zu Normal-Att."),
+        "{FONT_NARROWER}Alle{ZWS}Att.{ZWS}des{ZWS}PKMN{ZWS}werden{ZWS}zu{ZWS}Normal-Att."),
     [ABILITY_SNIPER] = COMPOUND_STRING(
         "{FONT_NARROWER}Steigert den Schaden von Volltreffern."),
     [ABILITY_MAGIC_GUARD] = COMPOUND_STRING(
@@ -7419,7 +7418,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_AFTERMATH] = COMPOUND_STRING(
         "{FONT_NARROW}Schadet dem Gegner beim K.O."),
     [ABILITY_ANTICIPATION] = COMPOUND_STRING(
-        "{FONT_NARROWER}Spürt Gefahren. Sp.-Verteidigung +30 %."),
+        "{FONT_NARROWER}Spürt{ZWS}Gefahren.{ZWS}Sp.-Verteidigung{ZWS}+30{ZWS}%."),
     [ABILITY_FOREWARN] = COMPOUND_STRING(
         "{FONT_NARROWER}Warnt vor Attacken. Bei vollen KP: Sp.-Angriff +30 %."),
     [ABILITY_UNAWARE] = COMPOUND_STRING(
@@ -7457,7 +7456,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_UNNERVE] = COMPOUND_STRING(
         "{FONT_NARROWER}Gegner können keine Beeren essen."),
     [ABILITY_DEFIANT] = COMPOUND_STRING(
-        "{FONT_NARROWER}Sinken Werte, steigt der Angriffs-Wert."),
+        "{FONT_NARROWER}Sinken{ZWS}Werte,{ZWS}steigt{ZWS}der{ZWS}Angriffs-Wert."),
     [ABILITY_DEFEATIST] = COMPOUND_STRING(
         "{FONT_NARROWER}Unter halben KP: Initiative verdoppelt."),
     [ABILITY_CURSED_BODY] = COMPOUND_STRING(
@@ -7465,7 +7464,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_HEALER] = COMPOUND_STRING(
         "{FONT_NARROWER}Heilt jede Runde KP und kann Partner kurieren."),
     [ABILITY_FRIEND_GUARD] = COMPOUND_STRING(
-        "{FONT_NARROWER}Verringert den Schaden an Mitstreitern."),
+        "{FONT_NARROWER}Verringert{ZWS}den{ZWS}Schaden{ZWS}an{ZWS}Mitstreitern."),
     [ABILITY_WEAK_ARMOR] = COMPOUND_STRING(
         "{FONT_NARROWER}Treffer: Vert. sinkt, Init. steigt."),
     [ABILITY_HEAVY_METAL] = COMPOUND_STRING(
@@ -7549,9 +7548,9 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_REFRIGERATE] = COMPOUND_STRING(
         "{FONT_NARROW}Normal-Attacken werden Eis."),
     [ABILITY_SWEET_VEIL] = COMPOUND_STRING(
-        "{FONT_NARROWER}Alle Team-PKMN können nicht einschlafen."),
+        "{FONT_NARROWER}Alle{ZWS}Team-PKMN{ZWS}können{ZWS}nicht{ZWS}einschlafen."),
     [ABILITY_STANCE_CHANGE] = COMPOUND_STRING(
-        "Wechselt im Kampf die Form."),
+        "{FONT_NARROW}Wechselt im Kampf die Form."),
     [ABILITY_GALE_WINGS] = COMPOUND_STRING(
         "{FONT_NARROWER}Flug-Attacken greifen zuerst an."),
     [ABILITY_MEGA_LAUNCHER] = COMPOUND_STRING(
@@ -7663,11 +7662,11 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_EMBER_SOUL] = COMPOUND_STRING(
         "{FONT_NARROWER}Gibt ihm den Typ Feuer als dritten Typ."),
     [ABILITY_TIDE_SOUL] = COMPOUND_STRING(
-        "{FONT_NARROWER}Gibt ihm den Typ Wasser als dritten Typ."),
+        "{FONT_NARROWER}Gibt{ZWS}ihm{ZWS}den{ZWS}Typ{ZWS}Wasser{ZWS}als{ZWS}dritten{ZWS}Typ."),
     [ABILITY_GROVE_SOUL] = COMPOUND_STRING(
-        "{FONT_NARROWER}Gibt ihm den Typ Pflanze als dritten Typ."),
+        "{FONT_NARROWER}Gibt{ZWS}ihm{ZWS}den{ZWS}Typ{ZWS}Pflanze{ZWS}als{ZWS}dritten{ZWS}Typ."),
     [ABILITY_SPARK_SOUL] = COMPOUND_STRING(
-        "{FONT_NARROWER}Gibt ihm den Typ Elektro als dritten Typ."),
+        "{FONT_NARROWER}Gibt{ZWS}ihm{ZWS}den{ZWS}Typ{ZWS}Elektro{ZWS}als{ZWS}dritten{ZWS}Typ."),
     [ABILITY_FROST_SOUL] = COMPOUND_STRING(
         "{FONT_NARROWER}Gibt ihm den Typ Eis als dritten Typ."),
     [ABILITY_WARRIOR_SOUL] = COMPOUND_STRING(
@@ -7683,7 +7682,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_SWARM_SOUL] = COMPOUND_STRING(
         "{FONT_NARROWER}Gibt ihm den Typ Käfer als dritten Typ."),
     [ABILITY_STONE_SOUL] = COMPOUND_STRING(
-        "{FONT_NARROWER}Gibt ihm den Typ Gestein als dritten Typ."),
+        "{FONT_NARROWER}Gibt{ZWS}ihm{ZWS}den{ZWS}Typ{ZWS}Gestein{ZWS}als{ZWS}dritten{ZWS}Typ."),
     [ABILITY_PHANTOM_SOUL] = COMPOUND_STRING(
         "{FONT_NARROWER}Gibt ihm den Typ Geist als dritten Typ."),
     [ABILITY_DRAGON_SOUL] = COMPOUND_STRING(
@@ -7899,7 +7898,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_SUPREME_OVERLORD] = COMPOUND_STRING(
         "{FONT_NARROWER}Besiegte Partner stärken Attacken."),
     [ABILITY_COSTAR] = COMPOUND_STRING(
-        "Kopiert Werte des Partners."),
+        "{FONT_NARROW}Kopiert Werte des Partners."),
     [ABILITY_TOXIC_DEBRIS] = COMPOUND_STRING(
         "{FONT_NARROW}Treffer streuen Giftspitzen."),
     [ABILITY_ARMOR_TAIL] = COMPOUND_STRING(
@@ -7923,7 +7922,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_TOXIC_CHAIN] = COMPOUND_STRING(
         "{FONT_NARROWER}Attacken vergiften evtl. schwer."),
     [ABILITY_SUPERSWEET_SYRUP] = COMPOUND_STRING(
-        "{FONT_NARROWER}Senkt einmal den Fluchtwert der Gegner."),
+        "{FONT_NARROWER}Senkt{ZWS}einmal{ZWS}den{ZWS}Fluchtwert{ZWS}der{ZWS}Gegner."),
     [ABILITY_TERA_SHIFT] = COMPOUND_STRING(
         "{FONT_NARROW}Ändert die Form beim Einsatz."),
     [ABILITY_TERA_SHELL] = COMPOUND_STRING(
@@ -8065,7 +8064,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_SONATE] = COMPOUND_STRING(
         "{FONT_NARROWER}Normal-Attacken werden zu Sound-Attacken (+20 %)."),
     [ABILITY_EMBER_EATER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Feuer-Attacken heilen statt zu schaden."),
+        "{FONT_NARROWER}Feuer-Attacken{ZWS}heilen{ZWS}statt{ZWS}zu{ZWS}schaden."),
     [ABILITY_ICE_EATER] = COMPOUND_STRING(
         "{FONT_NARROWER}Eis-Attacken heilen statt zu schaden."),
     [ABILITY_VENOM_EATER] = COMPOUND_STRING(
@@ -8073,7 +8072,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_MIND_EATER] = COMPOUND_STRING(
         "{FONT_NARROWER}Psycho-Attacken heilen statt zu schaden."),
     [ABILITY_BUG_EATER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Käfer-Attacken heilen statt zu schaden."),
+        "{FONT_NARROWER}Käfer-Attacken{ZWS}heilen{ZWS}statt{ZWS}zu{ZWS}schaden."),
     [ABILITY_ROCK_EATER] = COMPOUND_STRING(
         "{FONT_NARROWER}Gestein-Attacken heilen statt zu schaden."),
     [ABILITY_SOUL_EATER] = COMPOUND_STRING(
@@ -8083,7 +8082,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_FAE_EATER] = COMPOUND_STRING(
         "{FONT_NARROWER}Feen-Attacken heilen statt zu schaden."),
     [ABILITY_ECHO_EATER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Sound-Attacken heilen statt zu schaden."),
+        "{FONT_NARROWER}Sound-Attacken{ZWS}heilen{ZWS}statt{ZWS}zu{ZWS}schaden."),
     [ABILITY_DRAGON_EATER] = COMPOUND_STRING(
         "{FONT_NARROWER}Drachen-Attacken heilen statt zu schaden."),
     [ABILITY_METAL_EATER] = COMPOUND_STRING(
@@ -8109,7 +8108,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_FROST_BODY] = COMPOUND_STRING(
         "{FONT_NARROWER}Kontakt kann den Angreifer Erfrierungen geben."),
     [ABILITY_DROWSY_FUR] = COMPOUND_STRING(
-        "{FONT_NARROWER}Kontakt kann den Angreifer einschläfern."),
+        "{FONT_NARROWER}Kontakt{ZWS}kann{ZWS}den{ZWS}Angreifer{ZWS}einschläfern."),
     [ABILITY_DIZZY_BODY] = COMPOUND_STRING(
         "{FONT_NARROWER}Kontakt kann den Angreifer verwirren."),
     [ABILITY_TOXIN_SPINES] = COMPOUND_STRING(
@@ -8183,13 +8182,13 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_SOLAR_CHARGE] = COMPOUND_STRING(
         "{FONT_NARROWER}Bei Sonne steigt jede Runde der Sp.-Angriff."),
     [ABILITY_STORM_RAGE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Bei Regen steigt jede Runde der Angriff."),
+        "{FONT_NARROWER}Bei{ZWS}Regen{ZWS}steigt{ZWS}jede{ZWS}Runde{ZWS}der{ZWS}Angriff."),
     [ABILITY_INNER_CALM] = COMPOUND_STRING(
         "{FONT_NARROWER}Erhöht jede Runde die Sp.-Verteidigung."),
     [ABILITY_SUN_BATHER] = COMPOUND_STRING(
         "{FONT_NARROWER}Heilt bei Sonne jede Runde etwas KP."),
     [ABILITY_SAND_BATHER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Heilt im Sandsturm jede Runde etwas KP."),
+        "{FONT_NARROWER}Heilt{ZWS}im{ZWS}Sandsturm{ZWS}jede{ZWS}Runde{ZWS}etwas{ZWS}KP."),
     [ABILITY_REGROWTH] = COMPOUND_STRING(
         "Heilt jede Runde etwas KP."),
     [ABILITY_STUBBORN] = COMPOUND_STRING(
@@ -8211,7 +8210,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_OVERTURE] = COMPOUND_STRING(
         "{FONT_NARROWER}Bei vollen KP: Sound-Attacken mit Vorrang."),
     [ABILITY_FAE_STEP] = COMPOUND_STRING(
-        "{FONT_NARROWER}Bei vollen KP: Feen-Attacken mit Vorrang."),
+        "{FONT_NARROWER}Bei{ZWS}vollen{ZWS}KP:{ZWS}Feen-Attacken{ZWS}mit{ZWS}Vorrang."),
     [ABILITY_PHANTOM_STEP] = COMPOUND_STRING(
         "{FONT_NARROWER}Bei vollen KP: Geist-Attacken mit Vorrang."),
     [ABILITY_FIERY_WILL] = COMPOUND_STRING(
@@ -8241,7 +8240,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_LAST_BASTION] = COMPOUND_STRING(
         "{FONT_NARROWER}Unter halben KP: Verteidigung +50 %."),
     [ABILITY_LAST_WARD] = COMPOUND_STRING(
-        "{FONT_NARROWER}Unter halben KP: Sp.-Verteidigung +50 %."),
+        "{FONT_NARROWER}Unter{ZWS}halben{ZWS}KP:{ZWS}Sp.-Verteidigung{ZWS}+50{ZWS}%."),
     [ABILITY_ESCAPE_ARTIST] = COMPOUND_STRING(
         "{FONT_NARROWER}Unter halben KP: Initiative +50 %."),
     [ABILITY_RAGE_MODE] = COMPOUND_STRING(
@@ -8311,9 +8310,9 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_BRUTE_FORCE] = COMPOUND_STRING(
         "{FONT_NARROWER}Stärkt physische Attacken um 20 %."),
     [ABILITY_THERMAL_SKIN] = COMPOUND_STRING(
-        "{FONT_NARROWER}Schützt vor Verbrennung und Erfrierung."),
+        "{FONT_NARROWER}Schützt{ZWS}vor{ZWS}Verbrennung{ZWS}und{ZWS}Erfrierung."),
     [ABILITY_STEADY_NERVES] = COMPOUND_STRING(
-        "{FONT_NARROWER}Schützt vor Paralyse und Benommenheit."),
+        "{FONT_NARROWER}Schützt{ZWS}vor{ZWS}Paralyse{ZWS}und{ZWS}Benommenheit."),
     [ABILITY_CLEAN_BLOOD] = COMPOUND_STRING(
         "{FONT_NARROWER}Schützt vor Vergiftung und Schlaf."),
     [ABILITY_PURE_SPIRIT] = COMPOUND_STRING(
@@ -8358,9 +8357,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "seinem Rücken noch intensiver und zieht\n"
         "mit ihrem Aroma andere Pokémon an."),
     [SPECIES_VENUSAUR_MEGA] = COMPOUND_STRING(
-        "Damit es seine durch die Mega-Entwicklung\n"
-        "gewachsene Blüte tragen kann, sind\n"
-        "Rücken und Beine kräftiger geworden."),
+        "Damit es seine durch die\n"
+        "Mega-Entwicklung gewachsene Blüte\n"
+        "tragen kann, sind Rücken und Beine\n"
+        "kräftiger geworden."),
     [SPECIES_VENUSAUR_GMAX] = COMPOUND_STRING(
         "Stößt Unmengen Pollen aus wie ein Vulkan.\n"
         "Wer zu viel davon einatmet, fällt in\n"
@@ -8441,8 +8441,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_BEEDRILL] = COMPOUND_STRING(
         "Es kann in Schwärmen auftauchen und\n"
         "schwirrt enorm schnell umher. Mit dem\n"
-        "Giftstachel an seinem Hinterteil sticht es\n"
-        "unablässig zu."),
+        "Giftstachel an seinem Hinterteil sticht\n"
+        "es unablässig zu."),
     [SPECIES_BEEDRILL_MEGA] = COMPOUND_STRING(
         "Seine Beine sind zu Giftstacheln\n"
         "geworden. Den letzten Stich setzt es mit\n"
@@ -8674,13 +8674,13 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_BELLOSSOM] = COMPOUND_STRING(
         "Es verlässt den Wald, in dem es\n"
         "aufgewachsen ist, um sich mit anderen\n"
-        "Blubella zusammenzutun. Ist es aufgeregt,\n"
-        "fängt es an zu tanzen."),
+        "Blubella zusammenzutun. Ist es\n"
+        "aufgeregt, fängt es an zu tanzen."),
     [SPECIES_PARAS] = COMPOUND_STRING(
-        "Man findet es vereinzelt an Baumwurzeln in\n"
-        "feuchten Wäldern. Die Tochukaso-Pilze auf\n"
-        "dem Rücken fehlen bei Geburt und wachsen\n"
-        "erst mit der Zeit heran."),
+        "Man findet es vereinzelt an Baumwurzeln\n"
+        "in feuchten Wäldern. Die Tochukaso-Pilze\n"
+        "auf dem Rücken fehlen bei Geburt und\n"
+        "wachsen erst mit der Zeit heran."),
     [SPECIES_PARASECT] = COMPOUND_STRING(
         "Dieses Pokémon wird von einem Pilz\n"
         "kontrolliert, der größer ist als es selbst.\n"
@@ -8702,9 +8702,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "den Gegner plötzlich aus einer\n"
         "unvorhersehbaren Richtung."),
     [SPECIES_DIGLETT_ALOLA] = COMPOUND_STRING(
-        "Der metallreiche Boden ließ ihm Stahlhaare\n"
-        "wachsen. Sie ändern ihre Form je nach\n"
-        "Stimmung."),
+        "Der metallreiche Boden ließ ihm\n"
+        "Stahlhaare wachsen. Sie ändern ihre Form\n"
+        "je nach Stimmung."),
     [SPECIES_DUGTRIO_ALOLA] = COMPOUND_STRING(
         "Seine schönen Metallhaare schützen die\n"
         "Köpfe wie ein Helm und dienen als feine\n"
@@ -8720,9 +8720,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "ein Anzeichen dafür, dass Snobilikat\n"
         "gleich losspringt und zubeißt."),
     [SPECIES_MEOWTH_ALOLA] = COMPOUND_STRING(
-        "Es lebte einst bei Alolas Königsfamilie und\n"
-        "ist Luxus gewohnt. Klug, stolz und schwer\n"
-        "zu zähmen."),
+        "Es lebte einst bei Alolas Königsfamilie\n"
+        "und ist Luxus gewohnt. Klug, stolz und\n"
+        "schwer zu zähmen."),
     [SPECIES_PERSIAN_ALOLA] = COMPOUND_STRING(
         "Es blickt auf alle herab. Trotz seines\n"
         "hübschen Gesichts ist es grausam zu\n"
@@ -8740,8 +8740,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Dynamax-Phänomens sein."),
     [SPECIES_PSYDUCK] = COMPOUND_STRING(
         "Wenn seine chronischen Kopfschmerzen\n"
-        "stärker werden, kann es mysteriöse Kräfte\n"
-        "entfalten. Danach erinnert es sich\n"
+        "stärker werden, kann es mysteriöse\n"
+        "Kräfte entfalten. Danach erinnert es sich\n"
         "anscheinend nicht daran."),
     [SPECIES_GOLDUCK] = COMPOUND_STRING(
         "Entoron mag stille, langsam fließende\n"
@@ -8872,8 +8872,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Berg zu Berg zu springen."),
     [SPECIES_GEODUDE_ALOLA] = COMPOUND_STRING(
         "Sein Körper ist ein Magnetstein. Wer\n"
-        "versehentlich darauf tritt, bekommt einen\n"
-        "Kopfstoß mit Stromschlag."),
+        "versehentlich darauf tritt, bekommt\n"
+        "einen Kopfstoß mit Stromschlag."),
     [SPECIES_GRAVELER_ALOLA] = COMPOUND_STRING(
         "Streiten zwei um ihr Lieblingsfutter,\n"
         "blitzt und knallt es. Man nennt sie das\n"
@@ -8932,9 +8932,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "an den Seiten senden unter anderem\n"
         "elektromagnetische Wellen aus."),
     [SPECIES_MAGNETON] = COMPOUND_STRING(
-        "Mehrere miteinander verbundene Magnetilo\n"
-        "bilden dieses Pokémon. Es heißt, es\n"
-        "erscheine in Massen, wenn vermehrt\n"
+        "Mehrere miteinander verbundene\n"
+        "Magnetilo bilden dieses Pokémon. Es heißt,\n"
+        "es erscheine in Massen, wenn vermehrt\n"
         "Sonnenflecken auftreten."),
     [SPECIES_MAGNEZONE] = COMPOUND_STRING(
         "Ein besonderes Magnetfeld ordnete\n"
@@ -8968,9 +8968,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "treiben."),
     [SPECIES_DEWGONG] = COMPOUND_STRING(
         "Es speichert thermische Energie in seinem\n"
-        "Körper, um der Kälte standzuhalten. Selbst\n"
-        "in eiskalten Meeren schwimmt es acht\n"
-        "Knoten schnell."),
+        "Körper, um der Kälte standzuhalten.\n"
+        "Selbst in eiskalten Meeren schwimmt es\n"
+        "acht Knoten schnell."),
     [SPECIES_GRIMER] = COMPOUND_STRING(
         "Wenn die Körper von zwei Sleima\n"
         "miteinander kombiniert werden, so\n"
@@ -8989,9 +8989,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "es die Möbel."),
     [SPECIES_SHELLDER] = COMPOUND_STRING(
         "Klammert es sich mit seiner Schale an\n"
-        "einen Gegner, so wird sein weiches Inneres\n"
-        "freigelegt. Es tut dies daher nur im\n"
-        "äußersten Notfall."),
+        "einen Gegner, so wird sein weiches\n"
+        "Inneres freigelegt. Es tut dies daher nur\n"
+        "im äußersten Notfall."),
     [SPECIES_CLOYSTER] = COMPOUND_STRING(
         "Niemand weiß, wie Austos ohne Schale\n"
         "aussieht. Wird es angegriffen, schießt es\n"
@@ -9018,9 +9018,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Maul nicht in seinen Körper, sondern\n"
         "direkt ins Jenseits."),
     [SPECIES_ONIX] = COMPOUND_STRING(
-        "Es lebt gewöhnlich unter der Erde. Während\n"
-        "es sich mit 80 km/h durchs Erdreich bohrt,\n"
-        "sucht es nach Nahrung."),
+        "Es lebt gewöhnlich unter der Erde.\n"
+        "Während es sich mit 80 km/h durchs\n"
+        "Erdreich bohrt, sucht es nach Nahrung."),
     [SPECIES_STEELIX] = COMPOUND_STRING(
         "Mit den kräftigen Kiefern beißt es sich\n"
         "seinen Weg durchs Felsgestein. Es kann\n"
@@ -9031,13 +9031,13 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "kristallisiert, härter als jedes Mineral\n"
         "und hitzebeständig."),
     [SPECIES_DROWZEE] = COMPOUND_STRING(
-        "Wenn es mit seiner großen Nase zuckt, kann\n"
-        "es feststellen, wo jemand schläft und was\n"
-        "er gerade träumt."),
+        "Wenn es mit seiner großen Nase zuckt,\n"
+        "kann es feststellen, wo jemand schläft\n"
+        "und was er gerade träumt."),
     [SPECIES_HYPNO] = COMPOUND_STRING(
         "Es hält immer ein Pendel, welches es in\n"
-        "einem gleichmäßigen Rhythmus bewegt. Dies\n"
-        "verursacht bei jedem in seiner Nähe\n"
+        "einem gleichmäßigen Rhythmus bewegt.\n"
+        "Dies verursacht bei jedem in seiner Nähe\n"
         "Müdigkeit."),
     [SPECIES_KRABBY] = COMPOUND_STRING(
         "Es lebt in Löchern, die es am Strand in den\n"
@@ -9047,17 +9047,17 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_KINGLER] = COMPOUND_STRING(
         "Seine größere Schere verfügt zwar über\n"
         "eine außerordentliche Stärke, aber durch\n"
-        "ihr immenses Gewicht ist sie nur schwer zu\n"
-        "handhaben."),
+        "ihr immenses Gewicht ist sie nur schwer\n"
+        "zu handhaben."),
     [SPECIES_KINGLER_GMAX] = COMPOUND_STRING(
         "Gigadynamax-Energie ließ seine linke\n"
         "Schere riesig wachsen. Sie kann alles\n"
         "zermalmen."),
     [SPECIES_VOLTORB] = COMPOUND_STRING(
         "Viele Menschen verwechseln Voltobal mit\n"
-        "einem Pokéball und erhalten beim Anfassen\n"
-        "einen Stromschlag. Es lebt vorwiegend in\n"
-        "Kraftwerken."),
+        "einem Pokéball und erhalten beim\n"
+        "Anfassen einen Stromschlag. Es lebt\n"
+        "vorwiegend in Kraftwerken."),
     [SPECIES_ELECTRODE] = COMPOUND_STRING(
         "Es explodiert schon bei kleinsten Reizen\n"
         "und ist unter dem Spitznamen\n"
@@ -9071,9 +9071,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "entlädt es Strom wie 20 Blitze."),
     [SPECIES_EXEGGCUTE] = COMPOUND_STRING(
         "Die Köpfe nutzen untereinander\n"
-        "Telepathie, die nur sie wahrnehmen können,\n"
-        "um stets eine Gruppe von sechs Exemplaren\n"
-        "zu bilden."),
+        "Telepathie, die nur sie wahrnehmen\n"
+        "können, um stets eine Gruppe von sechs\n"
+        "Exemplaren zu bilden."),
     [SPECIES_EXEGGUTOR] = COMPOUND_STRING(
         "Es heißt, in sehr seltenen Fällen falle\n"
         "einer seiner Köpfe zu Boden und lebe als\n"
@@ -9152,9 +9152,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "und kümmert sich um ihn. Es achtet sehr\n"
         "auf seine Haarlocke."),
     [SPECIES_CHANSEY] = COMPOUND_STRING(
-        "Chaneira bewegt sich behutsam, damit sein\n"
-        "Ei nicht zerbricht. Es kann jedoch sehr\n"
-        "schnell davonlaufen."),
+        "Chaneira bewegt sich behutsam, damit\n"
+        "sein Ei nicht zerbricht. Es kann jedoch\n"
+        "sehr schnell davonlaufen."),
     [SPECIES_BLISSEY] = COMPOUND_STRING(
         "Eier, die es legt, stecken voller\n"
         "Fröhlichkeit. Schon ein Bissen erzeugt ein\n"
@@ -9178,8 +9178,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Kind, denkt sie an den Tag, an dem es sie\n"
         "verlassen wird."),
     [SPECIES_HORSEA] = COMPOUND_STRING(
-        "Es hält mithilfe seines Schwanzes, der wie\n"
-        "eine Spule aufgewickelt ist, das\n"
+        "Es hält mithilfe seines Schwanzes, der\n"
+        "wie eine Spule aufgewickelt ist, das\n"
         "Gleichgewicht. Manchmal spuckt es Tinte\n"
         "aus seinem Mund."),
     [SPECIES_SEADRA] = COMPOUND_STRING(
@@ -9194,8 +9194,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_GOLDEEN] = COMPOUND_STRING(
         "Dieses Pokémon, das mit einer\n"
         "Geschwindigkeit von bis zu fünf Knoten\n"
-        "schwimmt, wehrt sich bei Gefahr mit seinem\n"
-        "spitzen Horn."),
+        "schwimmt, wehrt sich bei Gefahr mit\n"
+        "seinem spitzen Horn."),
     [SPECIES_SEAKING] = COMPOUND_STRING(
         "Dieses Pokémon lebt in ausgehöhlten\n"
         "Felsen im Flussbett und setzt sein\n"
@@ -9207,8 +9207,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "regenerieren, solange sein leuchtender\n"
         "Kern intakt bleibt."),
     [SPECIES_STARMIE] = COMPOUND_STRING(
-        "Der rote Kern in seiner Körpermitte sendet\n"
-        "mysteriöse Radiowellen in den Nachthimmel."),
+        "Der rote Kern in seiner Körpermitte\n"
+        "sendet mysteriöse Radiowellen in den\n"
+        "Nachthimmel."),
     [SPECIES_STARMIE_MEGA] = COMPOUND_STRING(
         "Seine Bewegungen sind menschlicher\n"
         "geworden. Ob es reden oder die Menschheit\n"
@@ -9219,10 +9220,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Kind ahmt es Menschen nach u. beobachtet\n"
         "dann gespannt, wie sie darauf reagieren."),
     [SPECIES_MR_MIME] = COMPOUND_STRING(
-        "Mit Wellen, die es aus seinen Fingerspitzen\n"
-        "ausstößt, verhärtet es die Luft und\n"
-        "erzeugt eine Wand, an der selbst mächtige\n"
-        "Attacken scheitern."),
+        "Mit Wellen, die es aus seinen\n"
+        "Fingerspitzen ausstößt, verhärtet es die\n"
+        "Luft und erzeugt eine Wand, an der selbst\n"
+        "mächtige Attacken scheitern."),
     [SPECIES_MR_MIME_GALAR] = COMPOUND_STRING(
         "Es steppt gern. Mit seinen Füßen erzeugt\n"
         "es einen Eisboden, den es als Barriere\n"
@@ -9247,8 +9248,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "durch."),
     [SPECIES_KLEAVOR] = COMPOUND_STRING(
         "Dieses grobe, ungehobelte und aggressive\n"
-        "Pokémon wirbelt wild mit seinen wuchtigen\n"
-        "Äxten aus Stein, um Beute\n"
+        "Pokémon wirbelt wild mit seinen\n"
+        "wuchtigen Äxten aus Stein, um Beute\n"
         "niederzustrecken."),
     [SPECIES_SMOOCHUM] = COMPOUND_STRING(
         "Dieses Pokémon berührt alles Mögliche\n"
@@ -9270,18 +9271,18 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_ELECTIVIRE] = COMPOUND_STRING(
         "Es berührt Gegner mit seinen\n"
         "Schweifspitzen, um dann augenblicklich\n"
-        "Starkstrom mit einer Spannung von über 20\n"
-        "000 V zu entladen."),
+        "Starkstrom mit einer Spannung von über\n"
+        "20 000 V zu entladen."),
     [SPECIES_MAGBY] = COMPOUND_STRING(
         "Bei jedem Atemzug springen Funken aus\n"
         "seinem Mund und aus seinen Nasenlöchern."),
     [SPECIES_MAGMAR] = COMPOUND_STRING(
         "Auf der Oberfläche seines Körpers\n"
-        "entstehen lodernde Flammen, die an die der\n"
-        "Sonne erinnern."),
+        "entstehen lodernde Flammen, die an die\n"
+        "der Sonne erinnern."),
     [SPECIES_MAGMORTAR] = COMPOUND_STRING(
-        "Es lebt in Vulkankratern. Angeblich gibt\n"
-        "es pro Vulkan immer nur ein Magbrant-Paar."),
+        "Es lebt in Vulkankratern. Angeblich gibt es\n"
+        "pro Vulkan immer nur ein Magbrant-Paar."),
     [SPECIES_PINSIR] = COMPOUND_STRING(
         "Beim Angriff schwingt es seine langen\n"
         "Hörner umher. In Kälteperioden versteckt\n"
@@ -9341,8 +9342,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Entwicklungen in sich trägt."),
     [SPECIES_VAPOREON] = COMPOUND_STRING(
         "Durch die Entwicklung ist sein Körper wie\n"
-        "geschaffen für das Leben unter Wasser. Es\n"
-        "wird eins mit dem Wasser und somit\n"
+        "geschaffen für das Leben unter Wasser.\n"
+        "Es wird eins mit dem Wasser und somit\n"
         "unsichtbar."),
     [SPECIES_JOLTEON] = COMPOUND_STRING(
         "Dieses Pokémon entzieht der Atmosphäre\n"
@@ -9351,8 +9352,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_FLAREON] = COMPOUND_STRING(
         "Es trägt einen Flammensack im Körper und\n"
         "erhöht seine Körpertemperatur\n"
-        "unmittelbar vor einem Kampf auf bis zu 900\n"
-        "ºC."),
+        "unmittelbar vor einem Kampf auf bis zu\n"
+        "900 ºC."),
     [SPECIES_ESPEON] = COMPOUND_STRING(
         "Sein ganzer Körper ist mit feinen Haaren\n"
         "bedeckt, durch die es Luftströme spüren\n"
@@ -9404,8 +9405,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "vor 300 Millionen Jahren die Strände\n"
         "bevölkerte."),
     [SPECIES_KABUTOPS] = COMPOUND_STRING(
-        "Man vermutet, dass dieses Pokémon begann,\n"
-        "an Land zu leben, weil seine Beute\n"
+        "Man vermutet, dass dieses Pokémon\n"
+        "begann, an Land zu leben, weil seine Beute\n"
         "irgendwann ebenfalls seinen Lebensraum\n"
         "dorthin verlagerte."),
     [SPECIES_AERODACTYL] = COMPOUND_STRING(
@@ -9418,10 +9419,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "wiederhergestellt. Die Steine am Körper\n"
         "sind härter als Diamant."),
     [SPECIES_MUNCHLAX] = COMPOUND_STRING(
-        "Wenn es damit beschäftigt ist, sein Futter\n"
-        "hinunterzuschlingen, vergisst es glatt,\n"
-        "dass es auch noch Futter unter seinem\n"
-        "Fell versteckt hat."),
+        "Wenn es damit beschäftigt ist, sein\n"
+        "Futter hinunterzuschlingen, vergisst es\n"
+        "glatt, dass es auch noch Futter unter\n"
+        "seinem Fell versteckt hat."),
     [SPECIES_SNORLAX] = COMPOUND_STRING(
         "Seine Magensäfte können jedes Gift\n"
         "zersetzen. Es macht ihm nichts aus, Dinge\n"
@@ -9435,9 +9436,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Feuchtigkeit in der Luft gefrieren lassen\n"
         "und so Schneestürme erzeugen."),
     [SPECIES_ARTICUNO_GALAR] = COMPOUND_STRING(
-        "Seine Strahlen lähmen Gegner wie gefroren.\n"
-        "Federn aus Psycho-Energie schneiden\n"
-        "Eisenplatten."),
+        "Seine Strahlen lähmen Gegner wie\n"
+        "gefroren. Federn aus Psycho-Energie\n"
+        "schneiden Eisenplatten."),
     [SPECIES_ZAPDOS] = COMPOUND_STRING(
         "Ein Legendäres Vogel-Pokémon. Es soll in\n"
         "Gewitterwolken leben und herrscht frei\n"
@@ -9458,8 +9459,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "wird dadurch größer."),
     [SPECIES_DRAGONAIR] = COMPOUND_STRING(
         "Die kristallenen Bälle an seinem Schweif\n"
-        "scheinen es ihm zu ermöglichen, das Wetter\n"
-        "nach Belieben zu beeinflussen."),
+        "scheinen es ihm zu ermöglichen, das\n"
+        "Wetter nach Belieben zu beeinflussen."),
     [SPECIES_DRAGONITE] = COMPOUND_STRING(
         "Dieses Pokémon lebt angeblich irgendwo in\n"
         "den Weiten des Meeres. Boote, die\n"
@@ -9508,8 +9509,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "schüchtert es seine Feinde ein."),
     [SPECIES_QUILAVA] = COMPOUND_STRING(
         "Das Fell dieses Pokémon ist nicht\n"
-        "entflammbar. Feuer-Angriffe jeglicher Art\n"
-        "machen ihm nichts aus."),
+        "entflammbar. Feuer-Angriffe jeglicher\n"
+        "Art machen ihm nichts aus."),
     [SPECIES_TYPHLOSION] = COMPOUND_STRING(
         "Wenn sein Zorn das Maximum erreicht, wird\n"
         "es so heiß, dass alles, was es berührt,\n"
@@ -9563,8 +9564,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Muster auf seinem Rücken."),
     [SPECIES_SPINARAK] = COMPOUND_STRING(
         "Es spinnt ein Netz aus feinem, aber\n"
-        "reißfestem Faden. Dann wartet es geduldig\n"
-        "auf Beute, die darin hängen bleibt."),
+        "reißfestem Faden. Dann wartet es\n"
+        "geduldig auf Beute, die darin hängen\n"
+        "bleibt."),
     [SPECIES_ARIADOS] = COMPOUND_STRING(
         "Da es Fäden sowohl mit dem Hinterleib als\n"
         "auch mit dem Mund spinnt, ist auf den\n"
@@ -9612,8 +9614,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Haare ab, die sich bei Berührung entladen."),
     [SPECIES_AMPHAROS] = COMPOUND_STRING(
         "Seine Schwanzspitze leuchtet hell. Ihr\n"
-        "Licht ist von Weitem zu sehen und dient all\n"
-        "jenen, die sich verirrt haben, als\n"
+        "Licht ist von Weitem zu sehen und dient\n"
+        "all jenen, die sich verirrt haben, als\n"
         "Orientierungspunkt."),
     [SPECIES_AMPHAROS_MEGA] = COMPOUND_STRING(
         "Gewaltige Energie hat seine Zellen gereizt\n"
@@ -9661,10 +9663,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Dieser ist viel beweglicher als seine\n"
         "Hände."),
     [SPECIES_AMBIPOM] = COMPOUND_STRING(
-        "Sein Schweif hat sich in zwei gespalten. Es\n"
-        "kann so geschickt mit diesen Schweifen\n"
-        "umgehen, dass es seine Hände nur noch\n"
-        "selten gebraucht."),
+        "Sein Schweif hat sich in zwei gespalten.\n"
+        "Es kann so geschickt mit diesen\n"
+        "Schweifen umgehen, dass es seine Hände\n"
+        "nur noch selten gebraucht."),
     [SPECIES_SUNKERN] = COMPOUND_STRING(
         "Es ist sehr schwach und kann sich nur\n"
         "gegen Feinde verteidigen, indem es\n"
@@ -9724,8 +9726,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_WOBBUFFET] = COMPOUND_STRING(
         "Da es um jeden Preis versucht, seinen\n"
         "schwarzen Schweif versteckt zu halten,\n"
-        "vermutet man, dass in diesem ein Geheimnis\n"
-        "verborgen liege."),
+        "vermutet man, dass in diesem ein\n"
+        "Geheimnis verborgen liege."),
     [SPECIES_GIRAFARIG] = COMPOUND_STRING(
         "An seinem Schweif befindet sich ein\n"
         "kleiner Kopf. Dieser beißt instinktiv zu,\n"
@@ -9738,21 +9740,21 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Schweifkopf geschützt."),
     [SPECIES_PINECO] = COMPOUND_STRING(
         "Mit der klebrigen Flüssigkeit, die es über\n"
-        "den Mund ausspeit, befestigt es Baumrinde\n"
-        "an seinem Körper. An der Luft erhärtet\n"
-        "dieser Klebstoff."),
+        "den Mund ausspeit, befestigt es\n"
+        "Baumrinde an seinem Körper. An der Luft\n"
+        "erhärtet dieser Klebstoff."),
     [SPECIES_FORRETRESS] = COMPOUND_STRING(
         "Sein gesamter Körper steckt in einer\n"
         "stahlharten Schale. Ihr Inneres bleibt ein\n"
         "Geheimnis."),
     [SPECIES_DUNSPARCE] = COMPOUND_STRING(
-        "Wird es entdeckt, gräbt es sich mit seinem\n"
-        "Schwanz ins Erdreich, um zu fliehen. Setzt\n"
-        "es seine Flügel ein, kann es ein bisschen\n"
-        "schweben."),
+        "Wird es entdeckt, gräbt es sich mit\n"
+        "seinem Schwanz ins Erdreich, um zu\n"
+        "fliehen. Setzt es seine Flügel ein, kann es\n"
+        "ein bisschen schweben."),
     [SPECIES_DUDUNSPARCE_TWO_SEGMENT] = COMPOUND_STRING(
-        "Es vertreibt Feinde aus seinem Nest, indem\n"
-        "es große Mengen Luft in seine lange,\n"
+        "Es vertreibt Feinde aus seinem Nest,\n"
+        "indem es große Mengen Luft in seine lange,\n"
         "schmale Lunge saugt und eine mächtige\n"
         "Druckwelle ausstößt."),
     [SPECIES_DUDUNSPARCE_THREE_SEGMENT] = COMPOUND_STRING(
@@ -9765,9 +9767,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Giftstachel an."),
     [SPECIES_GLISCOR] = COMPOUND_STRING(
         "Skorgro fliegt lautlos durch die Luft.\n"
-        "Beute fängt es mit seinem langen Schwanz,\n"
-        "ehe es mit seinen Fangzähnen ihre\n"
-        "Schwachstelle attackiert."),
+        "Beute fängt es mit seinem langen\n"
+        "Schwanz, ehe es mit seinen Fangzähnen\n"
+        "ihre Schwachstelle attackiert."),
     [SPECIES_SNUBBULL] = COMPOUND_STRING(
         "Snubbulls Knurren jagt Gegnern Angst ein.\n"
         "Normalerweise geht es die Dinge gemütlich\n"
@@ -9796,19 +9798,19 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Flüssigkeiten mischen und so einen\n"
         "leckeren Saft ergeben."),
     [SPECIES_HERACROSS] = COMPOUND_STRING(
-        "Dieser Kraftprotz rammt sein Horn, auf das\n"
-        "er sehr stolz ist, unter den Rumpf seines\n"
-        "Gegners und schleudert ihn in einem Ruck\n"
-        "hinfort."),
+        "Dieser Kraftprotz rammt sein Horn, auf\n"
+        "das er sehr stolz ist, unter den Rumpf\n"
+        "seines Gegners und schleudert ihn in\n"
+        "einem Ruck hinfort."),
     [SPECIES_HERACROSS_MEGA] = COMPOUND_STRING(
         "Gewaltige Energie stärkt es. Endet die\n"
         "Mega-Entwicklung, plagt es schlimmer\n"
         "Muskelkater."),
     [SPECIES_SNEASEL] = COMPOUND_STRING(
         "Diese raffinierten Pokémon arbeiten\n"
-        "bisweilen zu zweit, um Nester auszurauben.\n"
-        "Während eines die Eltern weglockt, holt\n"
-        "sich das andere die Eier."),
+        "bisweilen zu zweit, um Nester\n"
+        "auszurauben. Während eines die Eltern\n"
+        "weglockt, holt sich das andere die Eier."),
     [SPECIES_WEAVILE] = COMPOUND_STRING(
         "Sie sind immer zu viert oder fünft\n"
         "unterwegs. Bei der Jagd arbeiten sie\n"
@@ -9838,8 +9840,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "stahlhart wurde. Sein linkes Auge kann\n"
         "selbst im Dunkeln sehen."),
     [SPECIES_URSALUNA_BLOODMOON] = COMPOUND_STRING(
-        "Es kam über das Meer in ein neues Land. Das\n"
-        "Überleben dort gab ihm ein besonderes\n"
+        "Es kam über das Meer in ein neues Land.\n"
+        "Das Überleben dort gab ihm ein besonderes\n"
         "Aussehen."),
     [SPECIES_SLUGMA] = COMPOUND_STRING(
         "Vor Urzeiten, als die Vulkane noch aktiver\n"
@@ -9865,8 +9867,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_CORSOLA] = COMPOUND_STRING(
         "Viele Corasonn nennen die sauberen Meere\n"
         "in südlichen Gefilden ihr Zuhause. In\n"
-        "verschmutzten Gewässern können sie nicht\n"
-        "leben."),
+        "verschmutzten Gewässern können sie\n"
+        "nicht leben."),
     [SPECIES_CORSOLA_GALAR] = COMPOUND_STRING(
         "Ein Klimawandel löschte diese alte Form\n"
         "aus. Mit seinen Ästen saugt es anderen\n"
@@ -9894,10 +9896,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "beiden Antennen selbst die leichtesten\n"
         "Strömungen des Meeres wahrnimmt."),
     [SPECIES_MANTINE] = COMPOUND_STRING(
-        "Dieses friedliche PKMN schwimmt anmutig\n"
-        "durchs Meer. Wenn es beschleunigt, kann es\n"
-        "auch kurz über den Wellen gleiten, wodurch\n"
-        "es oft für ein Vogel-PKMN gehalten wird."),
+        "{FONT_NARROW}Dieses friedliche PKMN schwimmt anmutig durchs\n"
+        "Meer. Wenn es beschleunigt, kann es auch kurz\n"
+        "über den Wellen gleiten, wodurch es oft für ein\n"
+        "Vogel-PKMN gehalten wird."),
     [SPECIES_SKARMORY] = COMPOUND_STRING(
         "Da es in dornigem Gestrüpp nistet,\n"
         "wachsen seine Jungen mit häufigen\n"
@@ -9919,8 +9921,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "wird ewig schmerzen."),
     [SPECIES_HOUNDOOM_MEGA] = COMPOUND_STRING(
         "Seine roten Krallen und die Schweifspitze\n"
-        "schmelzen durch die enorme Hitze in seinem\n"
-        "Körper."),
+        "schmelzen durch die enorme Hitze in\n"
+        "seinem Körper."),
     [SPECIES_PHANPY] = COMPOUND_STRING(
         "Es ist viel stärker, als es aussieht. Wenn\n"
         "es seinen Rüssel umherschwingt und einen\n"
@@ -9949,9 +9951,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Erwachsenen heranwachsen."),
     [SPECIES_RAIKOU] = COMPOUND_STRING(
         "Es wird erzählt, dass es mit Blitz und\n"
-        "Donner vom Himmel kam. Aus der Regenwolke\n"
-        "auf seinem Rücken kann es Blitze\n"
-        "schleudern."),
+        "Donner vom Himmel kam. Aus der\n"
+        "Regenwolke auf seinem Rücken kann es\n"
+        "Blitze schleudern."),
     [SPECIES_ENTEI] = COMPOUND_STRING(
         "Es heißt, wenn Entei brüllt, breche\n"
         "irgendwo auf der Welt ein Vulkan aus."),
@@ -10001,19 +10003,21 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "fort."),
     [SPECIES_SCEPTILE] = COMPOUND_STRING(
         "Die Blätter an seinen Armen sind so scharf\n"
-        "wie Schwerter. Es hüpft mühelos von Ast zu\n"
-        "Ast und stürzt sich dann auf seine Feinde."),
+        "wie Schwerter. Es hüpft mühelos von Ast\n"
+        "zu Ast und stürzt sich dann auf seine\n"
+        "Feinde."),
     [SPECIES_SCEPTILE_MEGA] = COMPOUND_STRING(
-        "Mit flinken Beinen ist es im Nu beim Gegner.\n"
-        "Es feuert Teile seines Schweifs wie\n"
-        "Raketen ab."),
+        "Mit flinken Beinen ist es im Nu beim\n"
+        "Gegner. Es feuert Teile seines Schweifs\n"
+        "wie Raketen ab."),
     [SPECIES_TORCHIC] = COMPOUND_STRING(
-        "Flemmli trägt einen Flammensack in seinem\n"
-        "Bauch. Daher fühlt es sich so warm wie eine\n"
-        "Wärmflasche an, wenn man es im Arm hält."),
+        "Flemmli trägt einen Flammensack in\n"
+        "seinem Bauch. Daher fühlt es sich so warm\n"
+        "wie eine Wärmflasche an, wenn man es im\n"
+        "Arm hält."),
     [SPECIES_COMBUSKEN] = COMPOUND_STRING(
-        "Im Kampf lodert das Feuer in seinem Körper\n"
-        "auf. Seine Tritte besitzen eine\n"
+        "Im Kampf lodert das Feuer in seinem\n"
+        "Körper auf. Seine Tritte besitzen eine\n"
         "außergewöhnliche Zerstörungskraft."),
     [SPECIES_BLAZIKEN] = COMPOUND_STRING(
         "Es kann über 30-stöckige Häuser springen.\n"
@@ -10039,9 +10043,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Es baut sein Nest an pittoresken\n"
         "Stränden."),
     [SPECIES_SWAMPERT_MEGA] = COMPOUND_STRING(
-        "Durch die Mega-Entwicklung ist es stärker\n"
-        "geworden und nutzt seine Kraft an Land\n"
-        "wie im Wasser."),
+        "Durch die Mega-Entwicklung ist es\n"
+        "stärker geworden und nutzt seine Kraft\n"
+        "an Land wie im Wasser."),
     [SPECIES_POOCHYENA] = COMPOUND_STRING(
         "Es jagt Beute im Rudel nach. Ist diese\n"
         "erschöpft, bringt es sie zur Strecke.\n"
@@ -10085,9 +10089,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "vor Angriffen."),
     [SPECIES_BEAUTIFLY] = COMPOUND_STRING(
         "Stehen die Blumenbeete in voller Blüte,\n"
-        "fliegt es umher, um Pollen zu sammeln. Sein\n"
-        "Aussehen täuscht, denn es ist äußerst\n"
-        "aggressiv."),
+        "fliegt es umher, um Pollen zu sammeln.\n"
+        "Sein Aussehen täuscht, denn es ist\n"
+        "äußerst aggressiv."),
     [SPECIES_CASCOON] = COMPOUND_STRING(
         "Geschützt durch seinen stabilen Kokon\n"
         "übersteht es die Angriffe seiner Gegner.\n"
@@ -10118,9 +10122,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "reihenweise Samurzel."),
     [SPECIES_NUZLEAF] = COMPOUND_STRING(
         "In seiner spitzen Nase konzentrieren sich\n"
-        "viele Sinnesrezeptoren, mit denen es seine\n"
-        "Umgebung wahrnimmt, doch sie ist auch sein\n"
-        "Schwachpunkt."),
+        "viele Sinnesrezeptoren, mit denen es\n"
+        "seine Umgebung wahrnimmt, doch sie ist\n"
+        "auch sein Schwachpunkt."),
     [SPECIES_SHIFTRY] = COMPOUND_STRING(
         "Laut einer Legende war es ein\n"
         "Vogel-Pokémon, das als göttliche Strafe\n"
@@ -10129,17 +10133,17 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_TAILLOW] = COMPOUND_STRING(
         "Dieses mutige Pokémon schreckt auch vor\n"
         "starken Gegnern nicht zurück. Auf der\n"
-        "Suche nach warmem Klima fliegt es stets an\n"
-        "neue Orte."),
+        "Suche nach warmem Klima fliegt es stets\n"
+        "an neue Orte."),
     [SPECIES_SWELLOW] = COMPOUND_STRING(
         "Auf der Suche nach Beute kreist dieses\n"
-        "Pokémon am Himmel. Wird es fündig, setzt es\n"
-        "zum Sturzflug an und schnappt sie sich."),
+        "Pokémon am Himmel. Wird es fündig, setzt\n"
+        "es zum Sturzflug an und schnappt sie sich."),
     [SPECIES_WINGULL] = COMPOUND_STRING(
         "Es nutzt den Seewind, um wie ein\n"
         "Segelflugzeug durch die Lüfte zu gleiten.\n"
-        "Im Winter versteckt es Nahrung bei seinem\n"
-        "Nest."),
+        "Im Winter versteckt es Nahrung bei\n"
+        "seinem Nest."),
     [SPECIES_PELIPPER] = COMPOUND_STRING(
         "Es trägt seine Jungen zum Schutz vor\n"
         "Feinden im Schnabel. Bei Windstille treibt\n"
@@ -10147,12 +10151,12 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_RALTS] = COMPOUND_STRING(
         "Wenn es mit seinen roten Hörnern\n"
         "freundliche Gefühle von Menschen oder\n"
-        "Pokémon erfasst, erwärmt sich sein ganzer\n"
-        "Körper ein bisschen."),
+        "Pokémon erfasst, erwärmt sich sein\n"
+        "ganzer Körper ein bisschen."),
     [SPECIES_KIRLIA] = COMPOUND_STRING(
-        "Die fröhliche Stimmung seines Trainers ist\n"
-        "die Quelle seiner Psycho-Kräfte. Wenn es\n"
-        "glücklich ist, dreht es sich und tanzt."),
+        "Die fröhliche Stimmung seines Trainers\n"
+        "ist die Quelle seiner Psycho-Kräfte. Wenn\n"
+        "es glücklich ist, dreht es sich und tanzt."),
     [SPECIES_GARDEVOIR] = COMPOUND_STRING(
         "Es kann die Zukunft vorhersagen.\n"
         "Beschützt es seinen Trainer, erreicht\n"
@@ -10177,8 +10181,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "reich an Wasserpflanzen sind."),
     [SPECIES_MASQUERAIN] = COMPOUND_STRING(
         "Die Fühler haben ein unverkennbares\n"
-        "Muster, das Augen ähnelt. Bei Regen werden\n"
-        "sie schwer und es kann nicht fliegen."),
+        "Muster, das Augen ähnelt. Bei Regen\n"
+        "werden sie schwer und es kann nicht\n"
+        "fliegen."),
     [SPECIES_SHROOMISH] = COMPOUND_STRING(
         "Bei Gefahr schützt es sich, indem es\n"
         "giftige Sporen aus seiner Kopfspitze\n"
@@ -10212,12 +10217,12 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_SHEDINJA] = COMPOUND_STRING(
         "Ein abgeworfener Käferpanzer, der zum\n"
         "Leben erwachte. Schaut man in den Spalt\n"
-        "an seinem Rücken, saugt es einem die Seele\n"
-        "aus."),
+        "an seinem Rücken, saugt es einem die\n"
+        "Seele aus."),
     [SPECIES_WHISMUR] = COMPOUND_STRING(
         "Normalerweise klingen seine Rufe wie\n"
-        "Gemurmel. Hat es jedoch Angst, erreicht es\n"
-        "den gleichen Geräuschpegel wie ein\n"
+        "Gemurmel. Hat es jedoch Angst, erreicht\n"
+        "es den gleichen Geräuschpegel wie ein\n"
         "Düsenflugzeug."),
     [SPECIES_LOUDRED] = COMPOUND_STRING(
         "Die Schockwellen, die sein Gebrüll\n"
@@ -10229,9 +10234,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Entfernung. Durch die Löcher an seinem\n"
         "Körper stößt es allerlei Geräusche aus."),
     [SPECIES_MAKUHITA] = COMPOUND_STRING(
-        "Indem es immer wieder große Bäume rammt,\n"
-        "erhält es einen zähen Körper und einen\n"
-        "stahlharten Willen."),
+        "Indem es immer wieder große Bäume\n"
+        "rammt, erhält es einen zähen Körper und\n"
+        "einen stahlharten Willen."),
     [SPECIES_HARIYAMA] = COMPOUND_STRING(
         "Es stampft auf den Boden, um Kraft zu\n"
         "sammeln. Mit einem Schlag seiner\n"
@@ -10248,8 +10253,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_SKITTY] = COMPOUND_STRING(
         "Es kann nicht anders, als Dinge zu jagen,\n"
         "die sich bewegen. So dreht es sich auf der\n"
-        "Jagd nach seinem eigenen Schweif zuweilen\n"
-        "im Kreis."),
+        "Jagd nach seinem eigenen Schweif\n"
+        "zuweilen im Kreis."),
     [SPECIES_DELCATTY] = COMPOUND_STRING(
         "Wegen seines schönen Fells ist es bei\n"
         "vielen Trainern sehr beliebt. Es hat keine\n"
@@ -10259,9 +10264,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Höhlen. Durch den Verzehr von Edelsteinen\n"
         "sind seine Augen zu Edelsteinen geworden."),
     [SPECIES_SABLEYE_MEGA] = COMPOUND_STRING(
-        "Von Mega-Energie durchströmt, wächst der\n"
-        "Edelstein auf seiner Brust, reißt die Haut\n"
-        "auf und fällt ab."),
+        "Von Mega-Energie durchströmt, wächst\n"
+        "der Edelstein auf seiner Brust, reißt die\n"
+        "Haut auf und fällt ab."),
     [SPECIES_MAWILE] = COMPOUND_STRING(
         "Der riesige Kiefer auf seinem Kopf\n"
         "entstand aus Hörnern und ist stark genug,\n"
@@ -10341,13 +10346,13 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "ein anderes Gift aus. Je stärker Roselia\n"
         "duftet, desto gesünder ist es."),
     [SPECIES_ROSERADE] = COMPOUND_STRING(
-        "Es lockt seine Beute mit süßem Duft an und\n"
-        "erledigt sie dann, indem es sie mit den\n"
+        "Es lockt seine Beute mit süßem Duft an\n"
+        "und erledigt sie dann, indem es sie mit den\n"
         "dornigen Giftranken an seinen Armen\n"
         "peitscht und würgt."),
     [SPECIES_GULPIN] = COMPOUND_STRING(
-        "Sein Herz und Hirn sind winzig, während der\n"
-        "Magen den Großteil seines Körpers\n"
+        "Sein Herz und Hirn sind winzig, während\n"
+        "der Magen den Großteil seines Körpers\n"
         "einnimmt. Sein Magensaft ist in der Lage,\n"
         "alles zu verdauen."),
     [SPECIES_SWALOT] = COMPOUND_STRING(
@@ -10361,9 +10366,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Schwarm angegriffen."),
     [SPECIES_SHARPEDO] = COMPOUND_STRING(
         "Dieser Rowdy der Ozeane schwimmt mit\n"
-        "einer Geschwindigkeit von bis zu 120 km/h,\n"
-        "indem er Meerwasser aus seinem Hinterteil\n"
-        "ausstößt."),
+        "einer Geschwindigkeit von bis zu 120\n"
+        "km/h, indem er Meerwasser aus seinem\n"
+        "Hinterteil ausstößt."),
     [SPECIES_SHARPEDO_MEGA] = COMPOUND_STRING(
         "Die gelben Muster sind alte Narben.\n"
         "Mega-Energie fließt hindurch und bereitet\n"
@@ -10375,12 +10380,12 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Wasser aus den Nasenlöchern."),
     [SPECIES_WAILORD] = COMPOUND_STRING(
         "Es ist das größte aller Pokémon und kann\n"
-        "mit nur einem Atemzug in eine Tiefe von bis\n"
-        "zu 3 000 m abtauchen."),
+        "mit nur einem Atemzug in eine Tiefe von\n"
+        "bis zu 3 000 m abtauchen."),
     [SPECIES_NUMEL] = COMPOUND_STRING(
-        "Das heiße Magma in seinem Höcker dient ihm\n"
-        "als Energiereserve und verleiht ihm enorme\n"
-        "Stärke."),
+        "Das heiße Magma in seinem Höcker dient\n"
+        "ihm als Energiereserve und verleiht ihm\n"
+        "enorme Stärke."),
     [SPECIES_CAMERUPT] = COMPOUND_STRING(
         "Alle zehn Jahre kommt es zu einer großen\n"
         "Eruption der Vulkanhöcker auf seinem\n"
@@ -10434,8 +10439,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "sei es ein Hut."),
     [SPECIES_ALTARIA] = COMPOUND_STRING(
         "Es schwebt gemächlich durch den Himmel.\n"
-        "Sein wunderschönes Summen gibt einem das\n"
-        "Gefühl zu träumen."),
+        "Sein wunderschönes Summen gibt einem\n"
+        "das Gefühl zu träumen."),
     [SPECIES_ALTARIA_MEGA] = COMPOUND_STRING(
         "Es singt noch schöner als zuvor. Seine\n"
         "größeren Federn schützen es und\n"
@@ -10460,9 +10465,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Sonnfel strahlt Licht aus, während es sich\n"
         "um die eigene Achse dreht."),
     [SPECIES_BARBOACH] = COMPOUND_STRING(
-        "Es untersucht schlammige Flussbetten mit\n"
-        "seinen beiden langen Barteln. Sein Körper\n"
-        "wird von einem Schleimfilm geschützt."),
+        "Es untersucht schlammige Flussbetten\n"
+        "mit seinen beiden langen Barteln. Sein\n"
+        "Körper wird von einem Schleimfilm\n"
+        "geschützt."),
     [SPECIES_WHISCASH] = COMPOUND_STRING(
         "Man glaubt, der Anblick eines über die\n"
         "Wasseroberfläche springenden\n"
@@ -10480,17 +10486,17 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "sei."),
     [SPECIES_BALTOY] = COMPOUND_STRING(
         "Ein seltenes Pokémon, das in alten Ruinen\n"
-        "entdeckt wurde. Es bewegt sich fort, indem\n"
-        "es sich auf seinem Fuß dreht."),
+        "entdeckt wurde. Es bewegt sich fort,\n"
+        "indem es sich auf seinem Fuß dreht."),
     [SPECIES_CLAYDOL] = COMPOUND_STRING(
         "Dieses Pokémon entstand, als eine antike\n"
         "Lehmstatue durch rätselhafte Strahlen\n"
         "zum Leben erweckt wurde."),
     [SPECIES_LILEEP] = COMPOUND_STRING(
-        "Vor etwa 100 Millionen Jahren lebte dieses\n"
-        "Pokémon am Meeresgrund, doch kürzlich\n"
-        "wurde es mittels moderner Wissenschaft\n"
-        "wiederbelebt."),
+        "Vor etwa 100 Millionen Jahren lebte\n"
+        "dieses Pokémon am Meeresgrund, doch\n"
+        "kürzlich wurde es mittels moderner\n"
+        "Wissenschaft wiederbelebt."),
     [SPECIES_CRADILY] = COMPOUND_STRING(
         "Dieses Pokémon lebt an seichten Stellen\n"
         "warmer Meere. Bei Ebbe gräbt es im Sand\n"
@@ -10506,7 +10512,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_FEEBAS] = COMPOUND_STRING(
         "Das schäbigste Pokémon von allen. Es lebt\n"
         "in großen Gruppen auf dem Grund von\n"
-        "Flüssen, wo viele Wasserpflanzen wachsen."),
+        "Flüssen, wo viele Wasserpflanzen\n"
+        "wachsen."),
     [SPECIES_MILOTIC] = COMPOUND_STRING(
         "Es lebt auf dem Grund von klaren,\n"
         "ungetrübten Seen. Zu Kriegszeiten\n"
@@ -10522,9 +10529,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Vor einer Heizung verwandelte es sich\n"
         "nicht. Es ist warm."),
     [SPECIES_CASTFORM_RAINY] = COMPOUND_STRING(
-        "Diese Form nimmt es bei Regen an. Unter der\n"
-        "Dusche verwandelte es sich nicht. Es ist\n"
-        "weich und feucht."),
+        "Diese Form nimmt es bei Regen an. Unter\n"
+        "der Dusche verwandelte es sich nicht. Es\n"
+        "ist weich und feucht."),
     [SPECIES_CASTFORM_SNOWY] = COMPOUND_STRING(
         "Diese Form nimmt es bei Hagel an. Im\n"
         "Gefrierfach verwandelte es sich nicht.\n"
@@ -10542,9 +10549,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Ein schimmerndes Lichtband umgibt es. Es\n"
         "soll ein Jahr lang Glück bringen."),
     [SPECIES_CASTFORM_ECLIPSE] = COMPOUND_STRING(
-        "Diese Form nimmt es bei Finsternis an. Sein\n"
-        "Gesicht wird dunkel wie die verdeckte\n"
-        "Sonne, nur ein goldener Rand leuchtet."),
+        "Diese Form nimmt es bei Finsternis an.\n"
+        "Sein Gesicht wird dunkel wie die\n"
+        "verdeckte Sonne, nur ein goldener Rand\n"
+        "leuchtet."),
     [SPECIES_KECLEON] = COMPOUND_STRING(
         "Es kann nach Belieben seine Farbe ändern.\n"
         "Das gezackte Muster auf seinem Bauch\n"
@@ -10578,8 +10586,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "davontragen soll."),
     [SPECIES_TROPIUS] = COMPOUND_STRING(
         "Da es immer nur die gleichen Früchte aß,\n"
-        "begannen köstliche Früchte an seinem Hals\n"
-        "zu wachsen."),
+        "begannen köstliche Früchte an seinem\n"
+        "Hals zu wachsen."),
     [SPECIES_CHINGLING] = COMPOUND_STRING(
         "Menschenohren können die hohe Frequenz\n"
         "seines Rufs nicht hören. Fängt es einmal\n"
@@ -10619,8 +10627,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_FROSLASS] = COMPOUND_STRING(
         "Menschen und Pokémon, die ihm gefallen,\n"
         "friert es mit eisiger Luft ein. Dann nimmt\n"
-        "es sie mit in seinen Bau und stellt sie dort\n"
-        "aus."),
+        "es sie mit in seinen Bau und stellt sie\n"
+        "dort aus."),
     [SPECIES_FROSLASS_MEGA] = COMPOUND_STRING(
         "Mit geisterhafter Kälte friert es sogar\n"
         "Dinge ohne Körper ein, wie Flammen oder\n"
@@ -10700,9 +10708,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "eine Explosion."),
     [SPECIES_REGIROCK] = COMPOUND_STRING(
         "Sein Körper besteht aus Felsgestein.\n"
-        "Bricht im Kampf ein Stück ab, heilt es sich,\n"
-        "indem es andere Steine an die Bruchstelle\n"
-        "heftet."),
+        "Bricht im Kampf ein Stück ab, heilt es\n"
+        "sich, indem es andere Steine an die\n"
+        "Bruchstelle heftet."),
     [SPECIES_REGICE] = COMPOUND_STRING(
         "Sein Körper besteht aus eiszeitlichem Eis.\n"
         "Es kontrolliert bis zu -200 ºC kalte Luft."),
@@ -10724,8 +10732,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "seine Flügel nach hinten faltet."),
     [SPECIES_LATIOS_MEGA] = COMPOUND_STRING(
         "Es ist größer und schneller als\n"
-        "Mega-Latias. Im Kampf entfesselt es einen\n"
-        "Hagel von Angriffen."),
+        "Mega-Latias. Im Kampf entfesselt es\n"
+        "einen Hagel von Angriffen."),
     [SPECIES_KYOGRE] = COMPOUND_STRING(
         "Man sagt, es habe die Meere vergrößert,\n"
         "indem es starken Regen heraufbeschwor.\n"
@@ -10746,8 +10754,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "ganze Welt."),
     [SPECIES_RAYQUAZA] = COMPOUND_STRING(
         "Es lebt in der Ozonschicht hoch über den\n"
-        "Wolken und kann daher vom Boden aus nicht\n"
-        "gesehen werden."),
+        "Wolken und kann daher vom Boden aus\n"
+        "nicht gesehen werden."),
     [SPECIES_RAYQUAZA_MEGA] = COMPOUND_STRING(
         "Aus den Fäden an seinem Kiefer strömen\n"
         "Teilchen. Mit ihnen steuert es Luft und\n"
@@ -10774,11 +10782,12 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "ausgelegt."),
     [SPECIES_TURTWIG] = COMPOUND_STRING(
         "Es badet im Sonnenlicht und betreibt\n"
-        "dabei mit dem ganzen Körper Fotosynthese.\n"
-        "Sein Panzer besteht aus hartem Lehm."),
+        "dabei mit dem ganzen Körper\n"
+        "Fotosynthese. Sein Panzer besteht aus\n"
+        "hartem Lehm."),
     [SPECIES_GROTLE] = COMPOUND_STRING(
-        "Es weiß, wo es reinstes Quellwasser finden\n"
-        "kann. Pokémon, mit denen es sich\n"
+        "Es weiß, wo es reinstes Quellwasser\n"
+        "finden kann. Pokémon, mit denen es sich\n"
         "angefreundet hat, trägt es auf seinem\n"
         "Rücken dorthin."),
     [SPECIES_TORTERRA] = COMPOUND_STRING(
@@ -10817,8 +10826,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Schwärme. Werden diese jedoch zu groß,\n"
         "zanken sie sich."),
     [SPECIES_STARAVIA] = COMPOUND_STRING(
-        "Es neigt dazu, sich in großen Schwärmen zu\n"
-        "bewegen. Zwischen diesen kommt es zu\n"
+        "Es neigt dazu, sich in großen Schwärmen\n"
+        "zu bewegen. Zwischen diesen kommt es zu\n"
         "heftigen Kämpfen."),
     [SPECIES_STARAPTOR] = COMPOUND_STRING(
         "Selbst mit einer Verletzung greift es\n"
@@ -10829,10 +10838,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Stahlos, das über 400 kg wiegt, durch die\n"
         "Lüfte."),
     [SPECIES_BIDOOF] = COMPOUND_STRING(
-        "Nichts bringt diese arglos\n"
-        "dreinschauenden Pokémon aus dem Konzept.\n"
-        "Bisweilen spazieren sie seelenruhig ins\n"
-        "Dorf und nagen die dortigen Häuser an."),
+        "{FONT_NARROW}Nichts bringt diese arglos dreinschauenden\n"
+        "Pokémon aus dem Konzept. Bisweilen spazieren\n"
+        "sie seelenruhig ins Dorf und nagen die dortigen\n"
+        "Häuser an."),
     [SPECIES_BIBAREL] = COMPOUND_STRING(
         "Sein Fell ist hochgradig wasserabweisend\n"
         "und eignet sich hervorragend zur\n"
@@ -10888,8 +10897,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "versteckt es sich in Höhlen."),
     [SPECIES_BURMY_TRASH] = COMPOUND_STRING(
         "Fehlt anderes Material, macht es seinen\n"
-        "Umhang aus Staub und Müll. Er ist bequemer\n"
-        "als gedacht."),
+        "Umhang aus Staub und Müll. Er ist\n"
+        "bequemer als gedacht."),
     [SPECIES_WORMADAM_PLANT] = COMPOUND_STRING(
         "Da das umliegende Material Teil seines\n"
         "Körpers wird, hängt sein Aussehen davon\n"
@@ -10902,13 +10911,13 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "in die Umgebung ein. So entgeht es\n"
         "Fressfeinden."),
     [SPECIES_COMBEE] = COMPOUND_STRING(
-        "Dieses Trio ist von Geburt an zusammen. Es\n"
-        "sammelt fleißig Blütennektar, um Honweisel\n"
-        "eine Freude zu bereiten."),
+        "Dieses Trio ist von Geburt an zusammen.\n"
+        "Es sammelt fleißig Blütennektar, um\n"
+        "Honweisel eine Freude zu bereiten."),
     [SPECIES_VESPIQUEN] = COMPOUND_STRING(
-        "In den Hohlräumen seines Rumpfes zieht es\n"
-        "Larven groß. Mithilfe der Pheromone, die es\n"
-        "absondert, kontrolliert es Wadribie."),
+        "In den Hohlräumen seines Rumpfes zieht\n"
+        "es Larven groß. Mithilfe der Pheromone,\n"
+        "die es absondert, kontrolliert es Wadribie."),
     [SPECIES_PACHIRISU] = COMPOUND_STRING(
         "Mitunter kann man beobachten, wie zwei\n"
         "Pachirisu ihre Backentaschen\n"
@@ -10957,10 +10966,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "findet man es manchmal sogar auf Bergen\n"
         "fern vom Meer."),
     [SPECIES_DRIFLOON] = COMPOUND_STRING(
-        "Aufgrund seines ziellosen Herumschwebens\n"
-        "wird es in einer alten Volkssage als\n"
-        "“Wegweiser für umherstreifende Geister“\n"
-        "bezeichnet."),
+        "Aufgrund seines ziellosen\n"
+        "Herumschwebens wird es in einer alten\n"
+        "Volkssage als “Wegweiser für\n"
+        "umherstreifende Geister“ bezeichnet."),
     [SPECIES_DRIFBLIM] = COMPOUND_STRING(
         "Es transportiert Menschen und Pokémon.\n"
         "Wohin sie fliegen, bestimmt jedoch ganz\n"
@@ -10980,12 +10989,13 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "hat es abgeworfen."),
     [SPECIES_GLAMEOW] = COMPOUND_STRING(
         "Mit seinem scharfen Blick versetzt dieses\n"
-        "äußerst launenhafte Pokémon seine Gegner\n"
-        "in einen leicht hypnotischen Zustand."),
+        "äußerst launenhafte Pokémon seine\n"
+        "Gegner in einen leicht hypnotischen\n"
+        "Zustand."),
     [SPECIES_PURUGLY] = COMPOUND_STRING(
-        "Damit es bedrohlicher und größer aussieht,\n"
-        "umschlingt es seine Taille fest mit seinem\n"
-        "gespaltenen Schweif."),
+        "Damit es bedrohlicher und größer\n"
+        "aussieht, umschlingt es seine Taille fest\n"
+        "mit seinem gespaltenen Schweif."),
     [SPECIES_STUNKY] = COMPOUND_STRING(
         "Der Gestank der Flüssigkeit, die es aus\n"
         "seinem Hinterleib versprüht, dreht\n"
@@ -11047,17 +11057,18 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Gefühle anderer Wesen selbst aus 1 km\n"
         "Entfernung."),
     [SPECIES_LUCARIO_MEGA] = COMPOUND_STRING(
-        "Es sammelt seine Geisteskraft gegen seine\n"
-        "Feinde. Sein Kampfstil lässt sich in einem\n"
-        "Wort fassen: gnadenlos."),
+        "Es sammelt seine Geisteskraft gegen\n"
+        "seine Feinde. Sein Kampfstil lässt sich in\n"
+        "einem Wort fassen: gnadenlos."),
     [SPECIES_LUCARIO_MEGA_Z] = COMPOUND_STRING(
         "In seine Aura gehüllt, pariert es jeden\n"
         "Angriff und kämpft, als würde es anmutig\n"
         "tanzen."),
     [SPECIES_HIPPOPOTAS] = COMPOUND_STRING(
         "Es bedeckt seinen gesamten Körper mit\n"
-        "Sand, um sich vor Keimen zu schützen. Nass\n"
-        "zu werden behagt ihm überhaupt nicht."),
+        "Sand, um sich vor Keimen zu schützen.\n"
+        "Nass zu werden behagt ihm überhaupt\n"
+        "nicht."),
     [SPECIES_HIPPOWDON] = COMPOUND_STRING(
         "Es wirbelt den Sand, den es in seinem\n"
         "Körper sammelt, durch die Öffnungen\n"
@@ -11095,14 +11106,14 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "In der Tiefsee funkelt ein Schwarm\n"
         "Lumineon fast so wie der Sternenhimmel."),
     [SPECIES_SNOVER] = COMPOUND_STRING(
-        "Im Frühjahr wachsen um seinen Bauch herum\n"
-        "Beeren, deren Konsistenz an Wassereis\n"
-        "erinnert."),
+        "Im Frühjahr wachsen um seinen Bauch\n"
+        "herum Beeren, deren Konsistenz an\n"
+        "Wassereis erinnert."),
     [SPECIES_ABOMASNOW] = COMPOUND_STRING(
         "Dieses Pokémon wird auch das\n"
         "“Eismonster“ genannt und bedeckt weite\n"
-        "Gebiete mit Schnee, indem es Schneestürme\n"
-        "hervorruft."),
+        "Gebiete mit Schnee, indem es\n"
+        "Schneestürme hervorruft."),
     [SPECIES_ABOMASNOW_MEGA] = COMPOUND_STRING(
         "Die Sprossen auf seinem Rücken werden zu\n"
         "Eissäulen. Es lebt lieber allein tief in den\n"
@@ -11117,8 +11128,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Hitze hoch."),
     [SPECIES_ROTOM_WASH] = COMPOUND_STRING(
         "Es spielt gern Streiche mit Wasser. Seine\n"
-        "Waschmaschine wird nicht mehr gebaut und\n"
-        "ist sehr teuer."),
+        "Waschmaschine wird nicht mehr gebaut\n"
+        "und ist sehr teuer."),
     [SPECIES_ROTOM_FROST] = COMPOUND_STRING(
         "In dieser Form spielt es eiskalte Streiche\n"
         "und verwandelt ein volles Bad in einen\n"
@@ -11141,11 +11152,11 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "zufolge gebietet es über das Wissen."),
     [SPECIES_MESPRIT] = COMPOUND_STRING(
         "Dieses Pokémon ist auch als das “fühlende\n"
-        "Wesen“ bekannt. Den Legenden nach wird es\n"
-        "gefürchtet, da es die Gefühlswelt\n"
+        "Wesen“ bekannt. Den Legenden nach wird\n"
+        "es gefürchtet, da es die Gefühlswelt\n"
         "respektloser Menschen ins Chaos stürzt."),
     [SPECIES_AZELF] = COMPOUND_STRING(
-        "Dieses gefürchtete Pokémon wird auch das\n"
+        "{FONT_NARROW}Dieses gefürchtete Pokémon wird auch das\n"
         "“starke Wesen“ genannt. Legenden zufolge\n"
         "kontrolliert es den Willen von Gegnern und\n"
         "verwandelt diese in seine Marionetten."),
@@ -11167,17 +11178,17 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "aller Dinge gleicht. Vielleicht will es so\n"
         "Arceus’ Kräfte erlangen."),
     [SPECIES_HEATRAN] = COMPOUND_STRING(
-        "Es heißt, dass dieses Pokémon im\n"
-        "brodelnden Magma des Kraterbergs geboren\n"
-        "wurde. Sein Körper aus geschmolzenem\n"
-        "Stahl wirft viele Fragen auf."),
+        "{FONT_NARROW}Es heißt, dass dieses Pokémon im brodelnden\n"
+        "Magma des Kraterbergs geboren wurde. Sein\n"
+        "Körper aus geschmolzenem Stahl wirft viele\n"
+        "Fragen auf."),
     [SPECIES_HEATRAN_MEGA] = COMPOUND_STRING(
         "Gibt es alles, wird sein Körper über eine\n"
         "Million Grad heiß. Diese Hitze hält Feinde\n"
         "fern."),
     [SPECIES_REGIGIGAS] = COMPOUND_STRING(
-        "Der Legende nach erschuf es Hisui, indem\n"
-        "es Kontinente verschob und mit Seilen\n"
+        "{FONT_NARROW}Der Legende nach erschuf es Hisui, indem es\n"
+        "Kontinente verschob und mit Seilen\n"
         "zusammenband. Ich bezweifle dies, doch\n"
         "womöglich steckt ein Stück Wahrheit darin."),
     [SPECIES_GIRATINA_ALTERED] = COMPOUND_STRING(
@@ -11194,10 +11205,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "schimmernde Partikel ab. Man sagt, es\n"
         "verkörpere die Mondsichel."),
     [SPECIES_PHIONE] = COMPOUND_STRING(
-        "Es ist in warmen Meeren zu Hause und bläst\n"
-        "den Schwimmbeutel am Kopf auf, um sich bei\n"
-        "der Nahrungssuche auf den Wellen treiben\n"
-        "zu lassen."),
+        "Es ist in warmen Meeren zu Hause und\n"
+        "bläst den Schwimmbeutel am Kopf auf, um\n"
+        "sich bei der Nahrungssuche auf den Wellen\n"
+        "treiben zu lassen."),
     [SPECIES_MANAPHY] = COMPOUND_STRING(
         "Sein Körper besteht zu 80 % aus Wasser. Es\n"
         "wird leicht von seiner Umgebung\n"
@@ -11219,13 +11230,13 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Kraft zu fliegen."),
     [SPECIES_VICTINI] = COMPOUND_STRING(
         "Jeder, dem Victini seine grenzenlose\n"
-        "Energie zuteilwerden lässt, strotzt nur so\n"
-        "vor Kraft."),
+        "Energie zuteilwerden lässt, strotzt nur\n"
+        "so vor Kraft."),
     [SPECIES_SNIVY] = COMPOUND_STRING(
         "Es schließt sich nicht gern zu Gruppen\n"
         "zusammen. Statt seiner kurzen Arme nutzt\n"
-        "es im Alltag seine Ranken, die es geschickt\n"
-        "kontrollieren kann."),
+        "es im Alltag seine Ranken, die es\n"
+        "geschickt kontrollieren kann."),
     [SPECIES_SERVINE] = COMPOUND_STRING(
         "Sein übermäßiger Stolz ist sein einziger\n"
         "Makel. Es braucht Zeit, bis es mit anderen\n"
@@ -11249,8 +11260,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "beherrscht Kampftechniken, die ebenso\n"
         "wuchtig wie schnell sind."),
     [SPECIES_EMBOAR_MEGA] = COMPOUND_STRING(
-        "Mit einer schlangenförmigen Flammenlanze\n"
-        "eilt es bedrohten Freunden zu Hilfe."),
+        "Mit einer schlangenförmigen\n"
+        "Flammenlanze eilt es bedrohten Freunden\n"
+        "zu Hilfe."),
     [SPECIES_OSHAWOTT] = COMPOUND_STRING(
         "Angeblich fing es an, seine Muschel mit\n"
         "Steinen aus Flüssen in Stand zu halten,\n"
@@ -11313,9 +11325,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Blätter auf seinem Kopf schmecken sehr\n"
         "bitter."),
     [SPECIES_PANSEAR] = COMPOUND_STRING(
-        "Ein sehr intelligentes Pokémon, das Beeren\n"
-        "vor dem Verzehr stets anbrät. Es bietet\n"
-        "den Menschen gerne seine Hilfe an."),
+        "Ein sehr intelligentes Pokémon, das\n"
+        "Beeren vor dem Verzehr stets anbrät. Es\n"
+        "bietet den Menschen gerne seine Hilfe an."),
     [SPECIES_SIMISEAR] = COMPOUND_STRING(
         "Ist es aufgeregt, erhitzt sich sein Körper\n"
         "und aus seinem Kopf und Schweif sprühen\n"
@@ -11336,9 +11348,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "aus. Bei fröhlichen Träumen ist dieser\n"
         "rosafarben, bei Alpträumen schwärzlich."),
     [SPECIES_MUSHARNA] = COMPOUND_STRING(
-        "Es schlummert und träumt immerzu. Wenn es\n"
-        "geweckt wird, bekommt es schlechte Laune.\n"
-        "Deshalb sollte man es lieber in Ruhe\n"
+        "Es schlummert und träumt immerzu. Wenn\n"
+        "es geweckt wird, bekommt es schlechte\n"
+        "Laune. Deshalb sollte man es lieber in Ruhe\n"
         "lassen."),
     [SPECIES_PIDOVE] = COMPOUND_STRING(
         "Sie sind vergesslich und nicht besonders\n"
@@ -11361,13 +11373,14 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Körper zu horten."),
     [SPECIES_ZEBSTRIKA] = COMPOUND_STRING(
         "Hören sie Donnergrollen, jagen sie in der\n"
-        "Herde den Gewitterwolken hinterher, damit\n"
-        "die Elezeba in ihren Reihen daraus Strom\n"
-        "tanken können."),
+        "Herde den Gewitterwolken hinterher,\n"
+        "damit die Elezeba in ihren Reihen daraus\n"
+        "Strom tanken können."),
     [SPECIES_ROGGENROLA] = COMPOUND_STRING(
         "Es bewegt sich stets auf Geräuschquellen\n"
         "zu. Dank seines Energiekerns fühlt es sich\n"
-        "immer leicht warm an, wenn man es berührt."),
+        "immer leicht warm an, wenn man es\n"
+        "berührt."),
     [SPECIES_BOLDORE] = COMPOUND_STRING(
         "Es nimmt die Umgebung über akustische\n"
         "Reize wahr. Ärgerliche Störenfriede kann\n"
@@ -11389,8 +11402,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "bringen soll."),
     [SPECIES_DRILBUR] = COMPOUND_STRING(
         "Es gräbt sich mit 50 km/h schnurstracks\n"
-        "durch das Erdreich, indem es sich rapide um\n"
-        "die eigene Achse dreht."),
+        "durch das Erdreich, indem es sich rapide\n"
+        "um die eigene Achse dreht."),
     [SPECIES_EXCADRILL] = COMPOUND_STRING(
         "Es legt verworrene Baue 100 m unter der\n"
         "Erde an. Gelegentlich gräbt es auch Löcher\n"
@@ -11410,9 +11423,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "tiefen Schlaf."),
     [SPECIES_TIMBURR] = COMPOUND_STRING(
         "Es kämpft, indem es einen Holzbalken\n"
-        "schwingt. Fällt es ihm leicht, den schweren\n"
-        "Balken zu tragen, ist seine Entwicklung\n"
-        "nah."),
+        "schwingt. Fällt es ihm leicht, den\n"
+        "schweren Balken zu tragen, ist seine\n"
+        "Entwicklung nah."),
     [SPECIES_GURDURR] = COMPOUND_STRING(
         "Selbst wenn es von mehreren\n"
         "Profi-Wrestlern auf einmal angegriffen\n"
@@ -11458,18 +11471,19 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Blättern auf seinem Kopf die\n"
         "Luftbewegungen erfasst."),
     [SPECIES_LEAVANNY] = COMPOUND_STRING(
-        "Matrifol schneidert Kleidung aus Blättern.\n"
-        "Es ist friedfertig, doch wenn jemand es\n"
-        "auf jüngere Pokémon abgesehen hat, kennt\n"
-        "es kein Erbarmen."),
+        "Matrifol schneidert Kleidung aus\n"
+        "Blättern. Es ist friedfertig, doch wenn\n"
+        "jemand es auf jüngere Pokémon abgesehen\n"
+        "hat, kennt es kein Erbarmen."),
     [SPECIES_VENIPEDE] = COMPOUND_STRING(
         "Sein Biss injiziert ein starkes Gift, das\n"
         "selbst große Vogel-Pokémon, seine\n"
         "natürlichen Feinde, lähmt."),
     [SPECIES_WHIRLIPEDE] = COMPOUND_STRING(
-        "Es wird von einem harten Panzer geschützt\n"
-        "und greift seine Gegner an, indem es mit\n"
-        "großer Wucht wie ein Rad in sie hineinrollt."),
+        "Es wird von einem harten Panzer\n"
+        "geschützt und greift seine Gegner an,\n"
+        "indem es mit großer Wucht wie ein Rad in\n"
+        "sie hineinrollt."),
     [SPECIES_SCOLIPEDE] = COMPOUND_STRING(
         "Es klemmt seine Beute zwischen den\n"
         "Krallen an seinem Hals ein und macht sie\n"
@@ -11497,8 +11511,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "gewachsen immer schöner als von\n"
         "Menschenhand gezüchtet."),
     [SPECIES_LILLIGANT_HISUI] = COMPOUND_STRING(
-        "Seine kräftigen Beine kommen vom Leben in\n"
-        "verschneiten Bergen. Sein Blütenduft\n"
+        "Seine kräftigen Beine kommen vom Leben\n"
+        "in verschneiten Bergen. Sein Blütenduft\n"
         "macht Mut."),
     [SPECIES_BASCULIN_RED_STRIPED] = COMPOUND_STRING(
         "Es ist so brutal, dass man es “Rowdy des\n"
@@ -11535,8 +11549,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "knackt selbst Karosserien."),
     [SPECIES_DARUMAKA] = COMPOUND_STRING(
         "Während es schläft, lässt es sich nicht\n"
-        "mal mit Gewalt umstoßen. Aus diesem Grund\n"
-        "ist es ein beliebtes Motiv für\n"
+        "mal mit Gewalt umstoßen. Aus diesem\n"
+        "Grund ist es ein beliebtes Motiv für\n"
         "Glücksbringer."),
     [SPECIES_DARMANITAN_STANDARD] = COMPOUND_STRING(
         "Je heißer das Feuer in ihm brennt, desto\n"
@@ -11548,12 +11562,12 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "meditiert, um Geist und Seele zu schärfen."),
     [SPECIES_DARUMAKA_GALAR] = COMPOUND_STRING(
         "Je kälter es ist, desto munterer wird es.\n"
-        "Mit gefrorenem Atem formt es Schneebälle\n"
-        "zum Spielen."),
+        "Mit gefrorenem Atem formt es\n"
+        "Schneebälle zum Spielen."),
     [SPECIES_DARMANITAN_GALAR_STANDARD] = COMPOUND_STRING(
-        "Bei Schneesturm kommt es zu den Menschen.\n"
-        "Im Schneeball auf dem Kopf verstaut es\n"
-        "Futter."),
+        "Bei Schneesturm kommt es zu den\n"
+        "Menschen. Im Schneeball auf dem Kopf\n"
+        "verstaut es Futter."),
     [SPECIES_DARMANITAN_GALAR_ZEN] = COMPOUND_STRING(
         "Diese Form nimmt es im Zorn an. Es speit\n"
         "Flammen, bis seine Wut verraucht, selbst\n"
@@ -11584,9 +11598,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Tritten. Sein Ego entspricht der Größe\n"
         "seines Kamms."),
     [SPECIES_SCRAFTY_MEGA] = COMPOUND_STRING(
-        "Durch die Mega-Entwicklung ist seine Haut\n"
-        "weiß, zäh und geschmeidig. Rauflustig ist\n"
-        "es noch immer."),
+        "Durch die Mega-Entwicklung ist seine\n"
+        "Haut weiß, zäh und geschmeidig.\n"
+        "Rauflustig ist es noch immer."),
     [SPECIES_SIGILYPH] = COMPOUND_STRING(
         "In den Wüsten, in denen man Symvolara\n"
         "fliegen sieht, wurden Ruinen gefunden, die\n"
@@ -11613,9 +11627,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Bild eingraviert wurden."),
     [SPECIES_TIRTOUGA] = COMPOUND_STRING(
         "Man vermutet, Galapaflos sei der Vorfahr\n"
-        "vieler Schildkröten-Pokémon. Es wurde aus\n"
-        "einem urzeitlichen Fossil wieder zum Leben\n"
-        "erweckt."),
+        "vieler Schildkröten-Pokémon. Es wurde\n"
+        "aus einem urzeitlichen Fossil wieder zum\n"
+        "Leben erweckt."),
     [SPECIES_CARRACOSTA] = COMPOUND_STRING(
         "Obwohl es sich außerhalb des Wassers\n"
         "langsamer fortbewegt, kommt es an Land,\n"
@@ -11669,10 +11683,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "unter trockener Haut leiden, von großem\n"
         "Nutzen ist."),
     [SPECIES_GOTHITA] = COMPOUND_STRING(
-        "Die schleifenförmigen Fühler, mit denen es\n"
-        "seine Psycho-Kräfte kontrolliert, sollte\n"
-        "man nicht berühren, da es sonst heftig zu\n"
-        "weinen beginnt."),
+        "Die schleifenförmigen Fühler, mit denen\n"
+        "es seine Psycho-Kräfte kontrolliert,\n"
+        "sollte man nicht berühren, da es sonst\n"
+        "heftig zu weinen beginnt."),
     [SPECIES_GOTHORITA] = COMPOUND_STRING(
         "Mit seinen Psycho-Kräften ordnet es\n"
         "Kieselsteine zu Sternbildern an. Manche\n"
@@ -11698,8 +11712,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "verstärkt."),
     [SPECIES_DUCKLETT] = COMPOUND_STRING(
         "Auf der Suche nach Torfmoos, seiner\n"
-        "Nahrung, schwimmt es tief unten in Teichen\n"
-        "umher und stählt so seinen Körper."),
+        "Nahrung, schwimmt es tief unten in\n"
+        "Teichen umher und stählt so seinen\n"
+        "Körper."),
     [SPECIES_SWANNA] = COMPOUND_STRING(
         "Der bezaubernde Tanz, den dieses Pokémon\n"
         "bei Dämmerung aufführt, soll schon vielen\n"
@@ -11755,8 +11770,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "ihn wieder."),
     [SPECIES_KARRABLAST] = COMPOUND_STRING(
         "Es nutzt die Flüssigkeit aus seinem Mund,\n"
-        "um die Muschel von Schnuthelm aufzulösen.\n"
-        "Dann verspeist es den Inhalt."),
+        "um die Muschel von Schnuthelm\n"
+        "aufzulösen. Dann verspeist es den Inhalt."),
     [SPECIES_ESCAVALIER] = COMPOUND_STRING(
         "Es greift Gegner mit seinen Lanzen an. Auf\n"
         "einem berühmten Gemälde ist ein Duell\n"
@@ -11824,8 +11839,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "indem es an seinen runden Flecken Strom\n"
         "entlädt. Dann beißt es mit Wucht zu."),
     [SPECIES_EELEKTROSS] = COMPOUND_STRING(
-        "Mit seinem Saugnapfmaul heftet es sich an\n"
-        "seiner Beute fest und versetzt ihr über\n"
+        "Mit seinem Saugnapfmaul heftet es sich\n"
+        "an seiner Beute fest und versetzt ihr über\n"
         "seine Fangzähne Stromschläge."),
     [SPECIES_EELEKTROSS_MEGA] = COMPOUND_STRING(
         "Es erzeugt zehnmal mehr Strom als zuvor\n"
@@ -11841,9 +11856,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "beobachtet, wie es über Weizenfelder\n"
         "gleitet."),
     [SPECIES_LITWICK] = COMPOUND_STRING(
-        "Es entfacht eine Flamme, die brennt, indem\n"
-        "sie die Lebensenergie von Menschen und\n"
-        "Pokémon absorbiert."),
+        "Es entfacht eine Flamme, die brennt,\n"
+        "indem sie die Lebensenergie von Menschen\n"
+        "und Pokémon absorbiert."),
     [SPECIES_LAMPENT] = COMPOUND_STRING(
         "Es erscheint im Augenblick des Todes und\n"
         "verschlingt die Seele des Verblichenen,\n"
@@ -11921,8 +11936,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_GOLETT] = COMPOUND_STRING(
         "Es wird seit uralten Zeiten durch eine\n"
         "Energie rätselhaften Ursprungs\n"
-        "angetrieben. Manche gehen davon aus, dass\n"
-        "diese bald erschöpft ist."),
+        "angetrieben. Manche gehen davon aus,\n"
+        "dass diese bald erschöpft ist."),
     [SPECIES_GOLURK] = COMPOUND_STRING(
         "Ein uraltes Volk erschuf es als Hüter von\n"
         "Pokémon und Menschen. Es wird durch eine\n"
@@ -11961,8 +11976,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "seine Kameraden ohne Rücksicht auf\n"
         "eigene Verletzungen immer weiterkämpft."),
     [SPECIES_BRAVIARY_HISUI] = COMPOUND_STRING(
-        "Mit markerschütterndem Kampfschrei geht\n"
-        "dieser riesige, wilde Vogel auf die Jagd."),
+        "Mit markerschütterndem Kampfschrei\n"
+        "geht dieser riesige, wilde Vogel auf die\n"
+        "Jagd."),
     [SPECIES_VULLABY] = COMPOUND_STRING(
         "Durch seinen ständigen Appetit hat\n"
         "Skallyk fortlaufend Wachstumsschübe.\n"
@@ -12009,9 +12025,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Umstand, dass er der Umgebung den\n"
         "Sauerstoff entzieht."),
     [SPECIES_COBALION] = COMPOUND_STRING(
-        "Kobalium ist der geborene Anführer. Selbst\n"
-        "die gefährlichsten Gegner unterwerfen\n"
-        "sich ihm."),
+        "Kobalium ist der geborene Anführer.\n"
+        "Selbst die gefährlichsten Gegner\n"
+        "unterwerfen sich ihm."),
     [SPECIES_TERRAKION] = COMPOUND_STRING(
         "Eine Legende aus der Einall-Region\n"
         "handelt davon, wie sich Terrakium gegen\n"
@@ -12095,8 +12111,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_QUILLADIN] = COMPOUND_STRING(
         "Sie stärken ihren Unterleib, indem sie sich\n"
         "gegenseitig anrempeln. Sie sind sehr\n"
-        "freundlich und würden niemals einen Streit\n"
-        "anfangen."),
+        "freundlich und würden niemals einen\n"
+        "Streit anfangen."),
     [SPECIES_CHESNAUGHT] = COMPOUND_STRING(
         "Es ist so stark, dass es selbst 50 t\n"
         "schwere Panzer umkippen kann. Es schützt\n"
@@ -12111,18 +12127,18 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "auf ihnen herumkaut, fasst es den Mut,\n"
         "sich starken Gegnern entgegenzustellen."),
     [SPECIES_BRAIXEN] = COMPOUND_STRING(
-        "In seinem Schweif steckt ein Zweig, den es\n"
-        "mit der Reibungswärme seiner Schweifhaare\n"
-        "anzündet, um zu kämpfen."),
+        "In seinem Schweif steckt ein Zweig, den\n"
+        "es mit der Reibungswärme seiner\n"
+        "Schweifhaare anzündet, um zu kämpfen."),
     [SPECIES_DELPHOX] = COMPOUND_STRING(
-        "Mit der Flamme an der Spitze seines Stabes\n"
-        "zeichnet es Brandspuren auf den Boden.\n"
-        "Früher haben Menschen daraus\n"
+        "Mit der Flamme an der Spitze seines\n"
+        "Stabes zeichnet es Brandspuren auf den\n"
+        "Boden. Früher haben Menschen daraus\n"
         "Weissagungen gelesen."),
     [SPECIES_DELPHOX_MEGA] = COMPOUND_STRING(
-        "Mit flammenden Zweigen blendet es Gegner,\n"
-        "bevor es sie mit einem riesigen Feuerball\n"
-        "verbrennt."),
+        "Mit flammenden Zweigen blendet es\n"
+        "Gegner, bevor es sie mit einem riesigen\n"
+        "Feuerball verbrennt."),
     [SPECIES_FROAKIE] = COMPOUND_STRING(
         "Es schützt seine Haut mit feinen Blasen,\n"
         "die den Körper umhüllen. Obwohl es sich\n"
@@ -12130,8 +12146,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "aufmerksam im Auge."),
     [SPECIES_FROGADIER] = COMPOUND_STRING(
         "Seine Flinkheit sucht ihresgleichen. Es\n"
-        "kann einen über 600 m hohen Turm innerhalb\n"
-        "einer Minute erklimmen."),
+        "kann einen über 600 m hohen Turm\n"
+        "innerhalb einer Minute erklimmen."),
     [SPECIES_GRENINJA_MEGA] = COMPOUND_STRING(
         "Es stellt Wurfsterne aus komprimiertem\n"
         "Wasser her, die durch ihre hohe\n"
@@ -12160,99 +12176,103 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Kampf, sprüht es im Flug aus den\n"
         "Zwischenräumen seines Gefieders Funken."),
     [SPECIES_VIVILLON_ICY_SNOW] = COMPOUND_STRING(
-        "Sein Muster hängt vom Klima seiner Heimat\n"
-        "ab. Diese Form stammt aus eisigen Ländern.\n"
-        "Im Kampf verstreut es giftige Schuppen."),
+        "Sein Muster hängt vom Klima seiner\n"
+        "Heimat ab. Diese Form stammt aus eisigen\n"
+        "Ländern. Im Kampf verstreut es giftige\n"
+        "Schuppen."),
     [SPECIES_VIVILLON_POLAR] = COMPOUND_STRING(
-        "Sein Muster hängt vom Klima seiner Heimat\n"
-        "ab. Diese Form stammt aus verschneiten\n"
-        "Ländern. Im Kampf verstreut es giftige\n"
-        "Schuppen."),
-    [SPECIES_VIVILLON_TUNDRA] = COMPOUND_STRING(
-        "Sein Muster hängt vom Klima seiner Heimat\n"
-        "ab. Diese Form stammt aus sehr kalten\n"
-        "Ländern. Im Kampf verstreut es giftige\n"
-        "Schuppen."),
-    [SPECIES_VIVILLON_CONTINENTAL] = COMPOUND_STRING(
-        "Sein Muster hängt vom Klima seiner Heimat\n"
-        "ab. Diese Form stammt aus weiten Ländern.\n"
-        "Im Kampf verstreut es giftige Schuppen."),
-    [SPECIES_VIVILLON_GARDEN] = COMPOUND_STRING(
-        "Sein Muster hängt vom Klima seiner Heimat\n"
-        "ab. Diese Form stammt aus grünen Ländern.\n"
-        "Im Kampf verstreut es giftige Schuppen."),
-    [SPECIES_VIVILLON_ELEGANT] = COMPOUND_STRING(
-        "Sein Muster hängt vom Klima seiner Heimat\n"
-        "ab. Diese Form stammt aus Ländern mit\n"
-        "klaren Jahreszeiten. Im Kampf verstreut\n"
+        "Sein Muster hängt vom Klima seiner\n"
+        "Heimat ab. Diese Form stammt aus\n"
+        "verschneiten Ländern. Im Kampf verstreut\n"
         "es giftige Schuppen."),
+    [SPECIES_VIVILLON_TUNDRA] = COMPOUND_STRING(
+        "Sein Muster hängt vom Klima seiner\n"
+        "Heimat ab. Diese Form stammt aus sehr\n"
+        "kalten Ländern. Im Kampf verstreut es\n"
+        "giftige Schuppen."),
+    [SPECIES_VIVILLON_CONTINENTAL] = COMPOUND_STRING(
+        "Sein Muster hängt vom Klima seiner\n"
+        "Heimat ab. Diese Form stammt aus weiten\n"
+        "Ländern. Im Kampf verstreut es giftige\n"
+        "Schuppen."),
+    [SPECIES_VIVILLON_GARDEN] = COMPOUND_STRING(
+        "Sein Muster hängt vom Klima seiner\n"
+        "Heimat ab. Diese Form stammt aus grünen\n"
+        "Ländern. Im Kampf verstreut es giftige\n"
+        "Schuppen."),
+    [SPECIES_VIVILLON_ELEGANT] = COMPOUND_STRING(
+        "Sein Muster hängt vom Klima seiner\n"
+        "Heimat ab. Diese Form stammt aus Ländern\n"
+        "mit klaren Jahreszeiten. Im Kampf\n"
+        "verstreut es giftige Schuppen."),
     [SPECIES_VIVILLON_MEADOW] = COMPOUND_STRING(
-        "Sein Muster hängt vom Klima seiner Heimat\n"
-        "ab. Diese Form stammt aus blühenden\n"
-        "Ländern. Im Kampf verstreut es giftige\n"
-        "Schuppen."),
+        "Sein Muster hängt vom Klima seiner\n"
+        "Heimat ab. Diese Form stammt aus\n"
+        "blühenden Ländern. Im Kampf verstreut es\n"
+        "giftige Schuppen."),
     [SPECIES_VIVILLON_MODERN] = COMPOUND_STRING(
-        "Sein Muster hängt vom Klima seiner Heimat\n"
-        "ab. Diese Form stammt aus sonnigen\n"
-        "Ländern. Im Kampf verstreut es giftige\n"
-        "Schuppen."),
+        "Sein Muster hängt vom Klima seiner\n"
+        "Heimat ab. Diese Form stammt aus\n"
+        "sonnigen Ländern. Im Kampf verstreut es\n"
+        "giftige Schuppen."),
     [SPECIES_VIVILLON_MARINE] = COMPOUND_STRING(
-        "Sein Muster hängt vom Klima seiner Heimat\n"
-        "ab. Diese Form stammt aus Ländern mit\n"
-        "Meeresbrise. Im Kampf verstreut es\n"
+        "Sein Muster hängt vom Klima seiner\n"
+        "Heimat ab. Diese Form stammt aus Ländern\n"
+        "mit Meeresbrise. Im Kampf verstreut es\n"
         "giftige Schuppen."),
     [SPECIES_VIVILLON_ARCHIPELAGO] = COMPOUND_STRING(
-        "Sein Muster hängt vom Klima seiner Heimat\n"
-        "ab. Diese Form stammt aus Gegenden mit\n"
-        "vielen Inseln. Im Kampf verstreut es\n"
-        "giftige Schuppen."),
+        "Sein Muster hängt vom Klima seiner\n"
+        "Heimat ab. Diese Form stammt aus\n"
+        "Gegenden mit vielen Inseln. Im Kampf\n"
+        "verstreut es giftige Schuppen."),
     [SPECIES_VIVILLON_HIGH_PLAINS] = COMPOUND_STRING(
-        "Sein Muster hängt vom Klima seiner Heimat\n"
-        "ab. Diese Form stammt aus regenarmen\n"
-        "Ländern. Im Kampf verstreut es giftige\n"
-        "Schuppen."),
+        "Sein Muster hängt vom Klima seiner\n"
+        "Heimat ab. Diese Form stammt aus\n"
+        "regenarmen Ländern. Im Kampf verstreut\n"
+        "es giftige Schuppen."),
     [SPECIES_VIVILLON_SANDSTORM] = COMPOUND_STRING(
-        "Sein Muster hängt vom Klima seiner Heimat\n"
-        "ab. Diese Form stammt aus trockenen\n"
-        "Ländern. Im Kampf verstreut es giftige\n"
-        "Schuppen."),
-    [SPECIES_VIVILLON_RIVER] = COMPOUND_STRING(
-        "Sein Muster hängt vom Klima seiner Heimat\n"
-        "ab. Diese Form stammt aus Ländern mit\n"
-        "großen Flüssen. Im Kampf verstreut es\n"
+        "Sein Muster hängt vom Klima seiner\n"
+        "Heimat ab. Diese Form stammt aus\n"
+        "trockenen Ländern. Im Kampf verstreut es\n"
         "giftige Schuppen."),
+    [SPECIES_VIVILLON_RIVER] = COMPOUND_STRING(
+        "Sein Muster hängt vom Klima seiner\n"
+        "Heimat ab. Diese Form stammt aus Ländern\n"
+        "mit großen Flüssen. Im Kampf verstreut\n"
+        "es giftige Schuppen."),
     [SPECIES_VIVILLON_MONSOON] = COMPOUND_STRING(
-        "Sein Muster hängt vom Klima seiner Heimat\n"
-        "ab. Diese Form stammt aus Ländern mit\n"
-        "starkem Regen. Im Kampf verstreut es\n"
+        "Sein Muster hängt vom Klima seiner\n"
+        "Heimat ab. Diese Form stammt aus Ländern\n"
+        "mit starkem Regen. Im Kampf verstreut es\n"
         "giftige Schuppen."),
     [SPECIES_VIVILLON_SAVANNA] = COMPOUND_STRING(
-        "Sein Muster hängt vom Klima seiner Heimat\n"
-        "ab. Diese Form stammt aus tropischen\n"
-        "Ländern. Im Kampf verstreut es giftige\n"
-        "Schuppen."),
+        "Sein Muster hängt vom Klima seiner\n"
+        "Heimat ab. Diese Form stammt aus\n"
+        "tropischen Ländern. Im Kampf verstreut\n"
+        "es giftige Schuppen."),
     [SPECIES_VIVILLON_SUN] = COMPOUND_STRING(
-        "Sein Muster hängt vom Klima seiner Heimat\n"
-        "ab. Diese Form stammt aus\n"
+        "Sein Muster hängt vom Klima seiner\n"
+        "Heimat ab. Diese Form stammt aus\n"
         "lichtdurchfluteten Ländern. Im Kampf\n"
         "verstreut es giftige Schuppen."),
     [SPECIES_VIVILLON_OCEAN] = COMPOUND_STRING(
-        "Sein Muster hängt vom Klima seiner Heimat\n"
-        "ab. Diese Form stammt aus Ländern ewigen\n"
-        "Sommers. Im Kampf verstreut es giftige\n"
-        "Schuppen."),
+        "Sein Muster hängt vom Klima seiner\n"
+        "Heimat ab. Diese Form stammt aus Ländern\n"
+        "ewigen Sommers. Im Kampf verstreut es\n"
+        "giftige Schuppen."),
     [SPECIES_VIVILLON_JUNGLE] = COMPOUND_STRING(
-        "Sein Muster hängt vom Klima seiner Heimat\n"
-        "ab. Diese Form stammt aus Regenwäldern. Im\n"
-        "Kampf verstreut es giftige Schuppen."),
+        "Sein Muster hängt vom Klima seiner\n"
+        "Heimat ab. Diese Form stammt aus\n"
+        "Regenwäldern. Im Kampf verstreut es\n"
+        "giftige Schuppen."),
     [SPECIES_VIVILLON_FANCY] = COMPOUND_STRING(
-        "Sein Muster hängt vom Klima seiner Heimat\n"
-        "ab. Diese Form stammt aus einem\n"
+        "Sein Muster hängt vom Klima seiner\n"
+        "Heimat ab. Diese Form stammt aus einem\n"
         "geheimnisvollen Land. Im Kampf verstreut\n"
         "es giftige Schuppen."),
     [SPECIES_VIVILLON_POKEBALL] = COMPOUND_STRING(
-        "Sein Muster hängt vom Klima seiner Heimat\n"
-        "ab. Diese Form stammt aus einem\n"
+        "Sein Muster hängt vom Klima seiner\n"
+        "Heimat ab. Diese Form stammt aus einem\n"
         "besonderen Land. Im Kampf verstreut es\n"
         "giftige Schuppen."),
     [SPECIES_LITLEO] = COMPOUND_STRING(
@@ -12320,8 +12340,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Einst zogen Burgherren es liebevoll auf,\n"
         "damit es die herrlichen Burggärten pflegt."),
     [SPECIES_FLORGES_BLUE] = COMPOUND_STRING(
-        "Blaue Farbe war früher sehr teuer. Gemälde\n"
-        "blauer Florges sind darum sehr wertvoll."),
+        "Blaue Farbe war früher sehr teuer.\n"
+        "Gemälde blauer Florges sind darum sehr\n"
+        "wertvoll."),
     [SPECIES_FLORGES_WHITE] = COMPOUND_STRING(
         "Der Garten eines weißen Florges ist mit\n"
         "Blumen vieler verschiedener Farben\n"
@@ -12342,8 +12363,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "eine ideale Einheit bilden."),
     [SPECIES_PANCHAM] = COMPOUND_STRING(
         "Es starrt den Gegner finster an, um nicht\n"
-        "unterschätzt zu werden, doch wenn es sich\n"
-        "entspannt, muss es unwillkürlich grinsen."),
+        "unterschätzt zu werden, doch wenn es\n"
+        "sich entspannt, muss es unwillkürlich\n"
+        "grinsen."),
     [SPECIES_PANGORO] = COMPOUND_STRING(
         "Es ist sehr grob und streitlustig, lässt es\n"
         "aber nicht zu, dass Schwächere gemobbt\n"
@@ -12391,15 +12413,15 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Durengard. Es raubte ihm die Lebenskraft,\n"
         "und sein Reich zerfiel."),
     [SPECIES_SPRITZEE] = COMPOUND_STRING(
-        "Statt Parfüm zu benutzen, sollen vornehme\n"
-        "Damen früher ein Parfi mit sich geführt\n"
-        "haben, das ihren Lieblingsduft\n"
+        "Statt Parfüm zu benutzen, sollen\n"
+        "vornehme Damen früher ein Parfi mit sich\n"
+        "geführt haben, das ihren Lieblingsduft\n"
         "verströmte."),
     [SPECIES_AROMATISSE] = COMPOUND_STRING(
-        "Weil sein Duft äußerst stark ist, muss sein\n"
-        "Trainer diesen wirklich mögen, da es sich\n"
-        "sonst als sehr unangenehm erweist, es an\n"
-        "seiner Seite zu haben."),
+        "Weil sein Duft äußerst stark ist, muss\n"
+        "sein Trainer diesen wirklich mögen, da es\n"
+        "sich sonst als sehr unangenehm erweist,\n"
+        "es an seiner Seite zu haben."),
     [SPECIES_SWIRLIX] = COMPOUND_STRING(
         "Es stößt weiße Fäden aus, die so süß und\n"
         "klebrig wie Zuckerwatte sind. Mit ihnen\n"
@@ -12407,9 +12429,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "daran, sich zu bewegen."),
     [SPECIES_SLURPUFF] = COMPOUND_STRING(
         "Es verfügt über einen feinen Geruchssinn,\n"
-        "mit dem es selbst die schwächsten Gerüche\n"
-        "erkennen kann. Es hilft deshalb oft in\n"
-        "Konditoreien aus."),
+        "mit dem es selbst die schwächsten\n"
+        "Gerüche erkennen kann. Es hilft deshalb\n"
+        "oft in Konditoreien aus."),
     [SPECIES_INKAY] = COMPOUND_STRING(
         "Nachdem es Angreifern mit seinen\n"
         "blinkenden Punkten den Kampfeswillen\n"
@@ -12426,9 +12448,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "und steuert sie."),
     [SPECIES_BINACLE] = COMPOUND_STRING(
         "Bithora bewohnen jeweils zu zweit einen\n"
-        "Felsen. Entzweien sie sich im Streit, sucht\n"
-        "sich eines der beiden einen neuen Felsen\n"
-        "als Unterkunft."),
+        "Felsen. Entzweien sie sich im Streit,\n"
+        "sucht sich eines der beiden einen neuen\n"
+        "Felsen als Unterkunft."),
     [SPECIES_BARBARACLE] = COMPOUND_STRING(
         "Die Augen auf den Händen überwachen sein\n"
         "gesamtes Umfeld. In Notsituationen\n"
@@ -12451,9 +12473,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "wuchern lässt. Für alle anderen ist sie\n"
         "tödlich."),
     [SPECIES_CLAUNCHER] = COMPOUND_STRING(
-        "Es feuert komprimiertes Wasser aus seiner\n"
-        "großen Schere wie aus einer Pistole ab und\n"
-        "holt damit fliegende Beute aus der Luft."),
+        "Es feuert komprimiertes Wasser aus\n"
+        "seiner großen Schere wie aus einer Pistole\n"
+        "ab und holt damit fliegende Beute aus der\n"
+        "Luft."),
     [SPECIES_CLAWITZER] = COMPOUND_STRING(
         "Die Geschosse aus Meerwasser, die es aus\n"
         "seiner Schere abfeuert, sind stark genug,\n"
@@ -12488,10 +12511,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "entströmt ihm gewaltige Kälte, die seine\n"
         "ganze Umgebung einfriert."),
     [SPECIES_HAWLUCHA] = COMPOUND_STRING(
-        "Es nutzt seine Flügel, um sich am Himmel in\n"
-        "Position zu halten. Gegen seine Angriffe\n"
-        "aus der Luft kann man sich nur schwer zur\n"
-        "Wehr setzen."),
+        "Es nutzt seine Flügel, um sich am Himmel\n"
+        "in Position zu halten. Gegen seine\n"
+        "Angriffe aus der Luft kann man sich nur\n"
+        "schwer zur Wehr setzen."),
     [SPECIES_HAWLUCHA_MEGA] = COMPOUND_STRING(
         "Die Mega-Entwicklung hat alle Muskeln\n"
         "aufgepumpt. Es posiert gern, um seine\n"
@@ -12521,8 +12544,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "einer dicken Schleimschicht zu umhüllen."),
     [SPECIES_SLIGGOO_HISUI] = COMPOUND_STRING(
         "Ein schwermütiges Wesen. Sein\n"
-        "Metallpanzer entstand aus Schleim und dem\n"
-        "Eisen im Wasser Hisuis."),
+        "Metallpanzer entstand aus Schleim und\n"
+        "dem Eisen im Wasser Hisuis."),
     [SPECIES_GOODRA_HISUI] = COMPOUND_STRING(
         "Es hasst die Einsamkeit und ist sehr\n"
         "anhänglich. Verlassen es seine Liebsten,\n"
@@ -12563,9 +12586,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "es in Neumondnächten Städte und Dörfer.\n"
         "Wer dem Gesang lauscht, wird verflucht."),
     [SPECIES_GOURGEIST_SMALL] = COMPOUND_STRING(
-        "Ein kleiner Irrbis entwickelt sich zu einem\n"
-        "kleinen Pumpdjinn. Die Körpergröße wird\n"
-        "auch an Nachkommen vererbt."),
+        "Ein kleiner Irrbis entwickelt sich zu\n"
+        "einem kleinen Pumpdjinn. Die Körpergröße\n"
+        "wird auch an Nachkommen vererbt."),
     [SPECIES_GOURGEIST_LARGE] = COMPOUND_STRING(
         "Ein großer Irrbis entwickelt sich zu einem\n"
         "großen Pumpdjinn. Die Körpergröße wird\n"
@@ -12601,8 +12624,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_YVELTAL] = COMPOUND_STRING(
         "Neigt sich seine Lebensspanne dem Ende\n"
         "zu, entzieht es anderen Lebewesen die\n"
-        "Lebenskraft und verwandelt sich zurück in\n"
-        "einen Kokon."),
+        "Lebenskraft und verwandelt sich zurück\n"
+        "in einen Kokon."),
     [SPECIES_ZYGARDE_COMPLETE] = COMPOUND_STRING(
         "Es wird gemutmaßt, dass es tief in Höhlen\n"
         "lebt und all jene beobachtet, die dem\n"
@@ -12634,10 +12657,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Wasserdampf aus. Seine Kraft reicht aus,\n"
         "um Berge zu versetzen."),
     [SPECIES_ROWLET] = COMPOUND_STRING(
-        "An engen, dunklen Orten fühlt es sich wohl.\n"
-        "Manchmal schlüpft es in die Jacke oder den\n"
-        "Beutel des Trainers und nutzt diese als\n"
-        "Nest."),
+        "An engen, dunklen Orten fühlt es sich\n"
+        "wohl. Manchmal schlüpft es in die Jacke\n"
+        "oder den Beutel des Trainers und nutzt\n"
+        "diese als Nest."),
     [SPECIES_DARTRIX] = COMPOUND_STRING(
         "Es wirft “Flügelklingen“ genannte\n"
         "messerscharfe Federn nach Feind und\n"
@@ -12657,10 +12680,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "seinem Bauch anhäufen. Die Flammen\n"
         "variieren je nach Art des Speiens."),
     [SPECIES_TORRACAT] = COMPOUND_STRING(
-        "Zutrauliche Miezunder schmiegen sich zwar\n"
-        "an ihren Trainer an, da sie aber stark und\n"
-        "ihre Krallen scharf sind, erleidet dieser\n"
-        "überall Kratzwunden."),
+        "Zutrauliche Miezunder schmiegen sich\n"
+        "zwar an ihren Trainer an, da sie aber stark\n"
+        "und ihre Krallen scharf sind, erleidet\n"
+        "dieser überall Kratzwunden."),
     [SPECIES_INCINEROAR] = COMPOUND_STRING(
         "Nach einer Reihe heftiger Schläge und\n"
         "Tritte schießt es Feuer aus seinem\n"
@@ -12676,9 +12699,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Laune hat, versucht es, ihn mit einem\n"
         "Tänzchen aufzuheitern."),
     [SPECIES_PRIMARINA] = COMPOUND_STRING(
-        "Der Anblick, wenn es in mondhellen Nächten\n"
-        "singt und seine Kolonie anführt, ist\n"
-        "magisch. Es wird auch Primadonna genannt."),
+        "Der Anblick, wenn es in mondhellen\n"
+        "Nächten singt und seine Kolonie anführt,\n"
+        "ist magisch. Es wird auch Primadonna\n"
+        "genannt."),
     [SPECIES_PIKIPEK] = COMPOUND_STRING(
         "Selbst wenn sein Kopf heftig\n"
         "durchgerüttelt wird, schadet ihm das dank\n"
@@ -12700,8 +12724,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_GRUBBIN] = COMPOUND_STRING(
         "Es spuckt klebrige Fäden, die es um Äste\n"
         "wickelt, um sich dann mit pendelnden\n"
-        "Bewegungen geschickt von Baum zu Baum zu\n"
-        "schwingen."),
+        "Bewegungen geschickt von Baum zu Baum\n"
+        "zu schwingen."),
     [SPECIES_CHARJABUG] = COMPOUND_STRING(
         "Gefressenes Laub verwandelt Akkup\n"
         "während der Verdauung in Strom, den es\n"
@@ -12714,9 +12738,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "gern für Paella genutzt wird."),
     [SPECIES_CRABOMINABLE] = COMPOUND_STRING(
         "Seine Schläge sind stark, aber es kann\n"
-        "sich nur langsam bewegen. Aus seinem Mund\n"
-        "schießt es eisige Blasen, die seine Gegner\n"
-        "immobilisieren."),
+        "sich nur langsam bewegen. Aus seinem\n"
+        "Mund schießt es eisige Blasen, die seine\n"
+        "Gegner immobilisieren."),
     [SPECIES_CRABOMINABLE_MEGA] = COMPOUND_STRING(
         "Ein leichter Hieb seiner eisbedeckten\n"
         "Fäuste zertrümmert Stahlbeton."),
@@ -12731,7 +12755,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Elektro-Schläge aus."),
     [SPECIES_ORICORIO_PAU] = COMPOUND_STRING(
         "Es hat rosa Nektar getrunken. Mit sanften\n"
-        "Tanzschritten sammelt es Psycho-Energie."),
+        "Tanzschritten sammelt es\n"
+        "Psycho-Energie."),
     [SPECIES_ORICORIO_SENSU] = COMPOUND_STRING(
         "Es betört mit seinem Tanz. Lassen Gegner\n"
         "ihre Deckung fallen, belegt es sie mit\n"
@@ -12747,9 +12772,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "seiner Beute und schlitzt sie mit der\n"
         "scharfen Steinmähne auf."),
     [SPECIES_LYCANROC_MIDNIGHT] = COMPOUND_STRING(
-        "Mit seiner Felsmähne schlägt es jeden, der\n"
-        "sich nähert. Es missachtet sogar Befehle\n"
-        "seines Trainers."),
+        "Mit seiner Felsmähne schlägt es jeden,\n"
+        "der sich nähert. Es missachtet sogar\n"
+        "Befehle seines Trainers."),
     [SPECIES_LYCANROC_DUSK] = COMPOUND_STRING(
         "Es ist ruhig und wild zugleich. Diese Form\n"
         "soll am schwierigsten aufzuziehen sein."),
@@ -12772,10 +12797,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "um Gebiete mit warmer Meeresströmung,\n"
         "doch es ist meist im Nachteil."),
     [SPECIES_MUDBRAY] = COMPOUND_STRING(
-        "Es bewegt sich zwar langsam, ist aber sehr\n"
-        "kräftig. Sein Gang ändert sich auch dann\n"
-        "nicht, wenn es das Fünfzigfache seines\n"
-        "eigenen Gewichts trägt."),
+        "Es bewegt sich zwar langsam, ist aber\n"
+        "sehr kräftig. Sein Gang ändert sich auch\n"
+        "dann nicht, wenn es das Fünfzigfache\n"
+        "seines eigenen Gewichts trägt."),
     [SPECIES_MUDSDALE] = COMPOUND_STRING(
         "Durch Schlamm werden seine Beine härter\n"
         "als Stein. Mit einem einzigen Tritt kann es\n"
@@ -12800,14 +12825,14 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Lamellux in den Schlaf gelullt."),
     [SPECIES_SALANDIT] = COMPOUND_STRING(
         "Die Weibchen produzieren ein\n"
-        "pheromonhaltiges Gas. Kommt ein Männchen\n"
-        "damit in Kontakt, gehorcht es dem\n"
-        "Weibchen aufs Wort."),
+        "pheromonhaltiges Gas. Kommt ein\n"
+        "Männchen damit in Kontakt, gehorcht es\n"
+        "dem Weibchen aufs Wort."),
     [SPECIES_STUFFUL] = COMPOUND_STRING(
         "Strampelt es zum Schutz mit den\n"
         "Vorderbeinen, sieht das zwar niedlich aus,\n"
-        "aber ein Treffer mit ihnen ist stark genug,\n"
-        "um große Bäume zu fällen."),
+        "aber ein Treffer mit ihnen ist stark\n"
+        "genug, um große Bäume zu fällen."),
     [SPECIES_BEWEAR] = COMPOUND_STRING(
         "Es schlägt seine Beute mit Attacken\n"
         "nieder, die Profikampfsportler erblassen\n"
@@ -12838,23 +12863,23 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "wird immer länger, je älter das Pokémon\n"
         "wird."),
     [SPECIES_PASSIMIAN] = COMPOUND_STRING(
-        "Der Anführer wählt zehn Gruppenmitglieder\n"
-        "aus, die auf die Jagd gehen und danach\n"
-        "ihre Beute gerecht mit dem Rest der\n"
-        "Gruppe teilen."),
+        "Der Anführer wählt zehn\n"
+        "Gruppenmitglieder aus, die auf die Jagd\n"
+        "gehen und danach ihre Beute gerecht mit\n"
+        "dem Rest der Gruppe teilen."),
     [SPECIES_WIMPOD] = COMPOUND_STRING(
-        "Sie schließen sich zu Schwärmen zusammen\n"
-        "und halten stets Ausschau nach Gefahr.\n"
-        "Sichten sie einen Feind, nehmen sie in alle\n"
-        "Winde Reißaus."),
+        "Sie schließen sich zu Schwärmen\n"
+        "zusammen und halten stets Ausschau nach\n"
+        "Gefahr. Sichten sie einen Feind, nehmen\n"
+        "sie in alle Winde Reißaus."),
     [SPECIES_GOLISOPOD] = COMPOUND_STRING(
         "Tectass leben in Tiefseehöhlen und\n"
         "versunkenen Schiffswracks. Sie liefern\n"
         "sich Kämpfe mit Kaocto, nach denen der\n"
         "Sieger den Verlierer verspeist."),
     [SPECIES_GOLISOPOD_MEGA] = COMPOUND_STRING(
-        "Es greift mit vier Armen an. Ist der Gegner\n"
-        "am Ende, erledigt es ihn mit den\n"
+        "Es greift mit vier Armen an. Ist der\n"
+        "Gegner am Ende, erledigt es ihn mit den\n"
         "versteckten Armen."),
     [SPECIES_SANDYGAST] = COMPOUND_STRING(
         "Es wirft seiner Beute Sand in die Augen,\n"
@@ -12868,8 +12893,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "hat."),
     [SPECIES_PYUKUMUKU] = COMPOUND_STRING(
         "Seine Schleimschicht hydriert seine Haut\n"
-        "so effizient, dass es mehrere Tage an Land\n"
-        "leben kann, ohne auszutrocknen."),
+        "so effizient, dass es mehrere Tage an\n"
+        "Land leben kann, ohne auszutrocknen."),
     [SPECIES_TYPE_NULL] = COMPOUND_STRING(
         "Typ:Null ist eine künstliche Nachbildung\n"
         "eines Pokémon aus einer alten Sage. Die\n"
@@ -12892,15 +12917,15 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Wasser um es herum blendend hell."),
     [SPECIES_DRAMPA] = COMPOUND_STRING(
         "Es hat ein freundliches Wesen, aber wenn\n"
-        "es zur Weißglut gebracht wird, zerstört es\n"
-        "mit einem heftigen Hauch die gesamte\n"
+        "es zur Weißglut gebracht wird, zerstört\n"
+        "es mit einem heftigen Hauch die gesamte\n"
         "Umgebung."),
     [SPECIES_DRAMPA_MEGA] = COMPOUND_STRING(
         "Seine Zellen wurden verjüngt. Es steuert\n"
         "die Atmosphäre und ruft Stürme herbei."),
     [SPECIES_DHELMISE] = COMPOUND_STRING(
-        "Im Meer wirft es seinen Anker aus und legt\n"
-        "sich auf die Lauer. Es fängt sich\n"
+        "Im Meer wirft es seinen Anker aus und\n"
+        "legt sich auf die Lauer. Es fängt sich\n"
         "möglichst große Beute wie Wailord und\n"
         "saugt ihr die Lebensenergie aus."),
     [SPECIES_JANGMO_O] = COMPOUND_STRING(
@@ -12964,9 +12989,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "gewöhnliches Lebewesen."),
     [SPECIES_XURKITREE] = COMPOUND_STRING(
         "Eine der sogenannten Ultrabestien. Es\n"
-        "gibt auch Exemplare, die ihre Gliedmaßen in\n"
-        "den Boden rammen und regungslos wie Bäume\n"
-        "verharren."),
+        "gibt auch Exemplare, die ihre Gliedmaßen\n"
+        "in den Boden rammen und regungslos wie\n"
+        "Bäume verharren."),
     [SPECIES_CELESTEELA] = COMPOUND_STRING(
         "In dieser Welt wirkt sein Aussehen\n"
         "gefährlich und fremdartig, doch in seiner\n"
@@ -12997,8 +13022,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "riesigen Klauen."),
     [SPECIES_NECROZMA_ULTRA] = COMPOUND_STRING(
         "Das Licht, das aus seinem ganzen Körper\n"
-        "strömt, wirkt auf Lebewesen und Natur auf\n"
-        "viele Arten."),
+        "strömt, wirkt auf Lebewesen und Natur\n"
+        "auf viele Arten."),
     [SPECIES_MAGEARNA] = COMPOUND_STRING(
         "Es wurde vor ungefähr 500 Jahren von\n"
         "einem Wissenschaftler erschaffen. Sein\n"
@@ -13010,8 +13035,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "das Lebewesen."),
     [SPECIES_MAGEARNA_MEGA] = COMPOUND_STRING(
         "Ein verborgener Modus ist aktiv. Seine\n"
-        "neuen Gefühle verstecken sich, während es\n"
-        "Gegner besiegt."),
+        "neuen Gefühle verstecken sich, während\n"
+        "es Gegner besiegt."),
     [SPECIES_MAGEARNA_ORIGINAL_MEGA] = COMPOUND_STRING(
         "Ein Mechanismus, der seine Grenzen\n"
         "aufhebt, lag 500 Jahre in ihm verborgen.\n"
@@ -13064,9 +13089,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "voller Gigadynamax-Energie."),
     [SPECIES_GROOKEY] = COMPOUND_STRING(
         "Wenn es mit seinem Schlägel auf allerhand\n"
-        "Dinge eintrommelt, lässt es sich immer mehr\n"
-        "mitreißen und sein Rhythmus wird immer\n"
-        "schwungvoller."),
+        "Dinge eintrommelt, lässt es sich immer\n"
+        "mehr mitreißen und sein Rhythmus wird\n"
+        "immer schwungvoller."),
     [SPECIES_THWACKEY] = COMPOUND_STRING(
         "Verliert es sich in seinem wilden Beat, so\n"
         "kann es vorkommen, dass es die Befehle\n"
@@ -13122,9 +13147,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Schweif und Backen."),
     [SPECIES_GREEDENT] = COMPOUND_STRING(
         "Sein Schweif ist etwa doppelt so lang wie\n"
-        "sein Körper. Es umwickelt damit von Bäumen\n"
-        "gefallene Beeren und trägt sie mit sich\n"
-        "fort."),
+        "sein Körper. Es umwickelt damit von\n"
+        "Bäumen gefallene Beeren und trägt sie mit\n"
+        "sich fort."),
     [SPECIES_ROOKIDEE] = COMPOUND_STRING(
         "Weibliche Meikro sind deutlich\n"
         "empfindlicher als männliche. Beschmutzt\n"
@@ -13132,9 +13157,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "wutentbrannt mit dem Schnabel nieder."),
     [SPECIES_CORVISQUIRE] = COMPOUND_STRING(
         "Es ist sehr klug und erlernt mit\n"
-        "Leichtigkeit die Handhabung von Werkzeug,\n"
-        "das es mit seinem Schnabel oder den\n"
-        "Krallen bedienen kann."),
+        "Leichtigkeit die Handhabung von\n"
+        "Werkzeug, das es mit seinem Schnabel oder\n"
+        "den Krallen bedienen kann."),
     [SPECIES_CORVIKNIGHT] = COMPOUND_STRING(
         "Obwohl seine Flügel nun deutlich schwerer\n"
         "sind, da sie zum Teil aus Stahl bestehen,\n"
@@ -13144,10 +13169,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Mit Gigadynamax-Energie erzeugen seine\n"
         "Flügel Winde, stärker als jeder Orkan."),
     [SPECIES_BLIPBUG] = COMPOUND_STRING(
-        "Dieses Pokémon trifft man oft auf Feldern\n"
-        "an. Mit den Haaren, die an seinem Körper\n"
-        "wachsen, spürt es, was in der Umgebung vor\n"
-        "sich geht."),
+        "Dieses Pokémon trifft man oft auf\n"
+        "Feldern an. Mit den Haaren, die an seinem\n"
+        "Körper wachsen, spürt es, was in der\n"
+        "Umgebung vor sich geht."),
     [SPECIES_DOTTLER] = COMPOUND_STRING(
         "Im Inneren seines Panzers wächst es.\n"
         "Während es sich auf die Entwicklung\n"
@@ -13173,15 +13198,15 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "überall Futter und Eier zu stehlen.\n"
         "Bellektro ist sein Erzfeind."),
     [SPECIES_GOSSIFLEUR] = COMPOUND_STRING(
-        "Viele Leute werden ihre Trainer, weil sie es\n"
-        "niedlich finden, wie diese Pokémon in\n"
+        "Viele Leute werden ihre Trainer, weil sie\n"
+        "es niedlich finden, wie diese Pokémon in\n"
         "sanften Brisen herumwirbeln und voller\n"
         "Freude singen."),
     [SPECIES_ELDEGOSS] = COMPOUND_STRING(
         "Aus dem Flaum auf seinem Kopf werden\n"
-        "wunderschöne, glänzende Fäden gesponnen.\n"
-        "Die Galar-Region ist bekannt für dieses\n"
-        "Produkt."),
+        "wunderschöne, glänzende Fäden\n"
+        "gesponnen. Die Galar-Region ist bekannt\n"
+        "für dieses Produkt."),
     [SPECIES_WOOLOO] = COMPOUND_STRING(
         "Werden seine Haare zu lang, kann es sich\n"
         "nicht mehr bewegen. Der aus Wollys Wolle\n"
@@ -13193,8 +13218,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_CHEWTLE] = COMPOUND_STRING(
         "Bei einem beliebten Kinderspiel hebt man\n"
         "Äste hoch, in die sich Kamehaps verbissen\n"
-        "haben, und vergleicht, welches am längsten\n"
-        "hängen bleibt."),
+        "haben, und vergleicht, welches am\n"
+        "längsten hängen bleibt."),
     [SPECIES_DREDNAW] = COMPOUND_STRING(
         "Dieses Pokémon liegt an Ufern auf der\n"
         "Lauer. Nähert sich Beute, um Wasser zu\n"
@@ -13222,8 +13247,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_CARKOL] = COMPOUND_STRING(
         "Der Kohlehaufen auf seinem Rücken\n"
         "zerfällt selbst bei sehr schneller\n"
-        "Fortbewegung nicht, was an dem Teer liegt,\n"
-        "den es darin produziert."),
+        "Fortbewegung nicht, was an dem Teer\n"
+        "liegt, den es darin produziert."),
     [SPECIES_COALOSSAL] = COMPOUND_STRING(
         "Es schüttelt seinen Körper kräftig und\n"
         "verstreut so ringsum die Steinkohle von\n"
@@ -13271,8 +13296,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "unterscheiden."),
     [SPECIES_SANDACONDA] = COMPOUND_STRING(
         "Der von ihm ausgespiene Sand enthält\n"
-        "spitzen Kies, bei dem es sich eigentlich um\n"
-        "Sand handelt, der durch seinen Speichel\n"
+        "spitzen Kies, bei dem es sich eigentlich\n"
+        "um Sand handelt, der durch seinen Speichel\n"
         "erhärtet wurde."),
     [SPECIES_SANDACONDA_GMAX] = COMPOUND_STRING(
         "Über eine Million Tonnen Sand wirbeln um\n"
@@ -13296,13 +13321,14 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "seines schlechten Sehvermögens ist die\n"
         "Erfolgsquote jedoch gering."),
     [SPECIES_BARRASKEWDA] = COMPOUND_STRING(
-        "Es schwimmt mit einer Geschwindigkeit von\n"
-        "über 100 Knoten und streitet sich mit\n"
+        "Es schwimmt mit einer Geschwindigkeit\n"
+        "von über 100 Knoten und streitet sich mit\n"
         "Gruppen von Normifin erbittert um Futter."),
     [SPECIES_TOXEL] = COMPOUND_STRING(
         "Dieses selbstsüchtige und verzogene\n"
         "Pokémon speichert Gift und Elektrizität\n"
-        "in zwei separaten Säcken in seinem Körper."),
+        "in zwei separaten Säcken in seinem\n"
+        "Körper."),
     [SPECIES_TOXTRICITY_AMPED] = COMPOUND_STRING(
         "Durch wildes Kratzen an seinem\n"
         "Brustfortsatz erzeugt es Stromstöße, die\n"
@@ -13346,22 +13372,22 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "schwindelig."),
     [SPECIES_POLTEAGEIST_PHONY] = COMPOUND_STRING(
         "Es kriecht in Teekannen und ergießt sich\n"
-        "über nicht ausgetrunkenen Schwarztee, um\n"
-        "sich zu vermehren."),
+        "über nicht ausgetrunkenen Schwarztee,\n"
+        "um sich zu vermehren."),
     [SPECIES_POLTEAGEIST_ANTIQUE] = COMPOUND_STRING(
         "Trainer, denen es vertraut, dürfen ein\n"
         "winziges Schlückchen seines Tees\n"
         "probieren."),
     [SPECIES_HATENNA] = COMPOUND_STRING(
         "Es nimmt die Gefühle anderer Lebewesen\n"
-        "wahr. Man sollte es jedoch nicht allzu lang\n"
-        "starken Emotionen aussetzen, da es sonst\n"
-        "ermattet."),
+        "wahr. Man sollte es jedoch nicht allzu\n"
+        "lang starken Emotionen aussetzen, da es\n"
+        "sonst ermattet."),
     [SPECIES_HATTREM] = COMPOUND_STRING(
         "Entdeckt es jemanden, der starke\n"
         "Emotionen aussendet, bringt es ihn sofort\n"
-        "zum Schweigen, indem es ihn mit den Zöpfen\n"
-        "bewusstlos schlägt."),
+        "zum Schweigen, indem es ihn mit den\n"
+        "Zöpfen bewusstlos schlägt."),
     [SPECIES_HATTERENE] = COMPOUND_STRING(
         "Bei Wäldern ohne Anzeichen von Leben\n"
         "sollte man Vorsicht walten lassen. Es ist\n"
@@ -13410,8 +13436,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_PINCURCHIN] = COMPOUND_STRING(
         "Es ist so furchtsam, dass es schon durch\n"
         "die bloße Berührung mit einer Alge vor\n"
-        "Schreck Strom entlädt. Seine Lippen leiten\n"
-        "keine Elektrizität."),
+        "Schreck Strom entlädt. Seine Lippen\n"
+        "leiten keine Elektrizität."),
     [SPECIES_SNOM] = COMPOUND_STRING(
         "Mit den inneren Organen verstärkt es die\n"
         "Kälte, die es mit dem Schnee aufnimmt.\n"
@@ -13454,10 +13480,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Strom in seinen Backen wird zu\n"
         "Unlicht-Energie."),
     [SPECIES_CUFANT] = COMPOUND_STRING(
-        "Kupfanti kann ein Gewicht von 5 t stemmen.\n"
-        "Morgens macht es sich mit seiner Herde auf\n"
-        "den Weg zu Höhlen, wo es Erz zum Fressen\n"
-        "sucht."),
+        "Kupfanti kann ein Gewicht von 5 t\n"
+        "stemmen. Morgens macht es sich mit\n"
+        "seiner Herde auf den Weg zu Höhlen, wo es\n"
+        "Erz zum Fressen sucht."),
     [SPECIES_COPPERAJAH] = COMPOUND_STRING(
         "Es ist sehr stolz und mürrisch. Exemplare\n"
         "mit leuchtend grüner Haut werden von\n"
@@ -13498,8 +13524,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_ARCHALUDON] = COMPOUND_STRING(
         "Auf der Suche nach Futter gräbt es in den\n"
         "Bergen Löcher. Es ist so robust, dass es\n"
-        "ihm auch nichts ausmacht, wenn diese über\n"
-        "ihm einstürzen."),
+        "ihm auch nichts ausmacht, wenn diese\n"
+        "über ihm einstürzen."),
     [SPECIES_DREEPY] = COMPOUND_STRING(
         "Es beißt sich oft an Scampisto fest, ohne\n"
         "dieses zu fressen. Das hält man für eine\n"
@@ -13511,16 +13537,18 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "um Grolldra, bis dieses ausgewachsen ist."),
     [SPECIES_DRAGAPULT] = COMPOUND_STRING(
         "Das schnellste Exemplar einer Gruppe ist\n"
-        "immer von Grolldra umgeben, die darauf aus\n"
-        "sind, mit Schallgeschwindigkeit zu fliegen."),
+        "immer von Grolldra umgeben, die darauf\n"
+        "aus sind, mit Schallgeschwindigkeit zu\n"
+        "fliegen."),
     [SPECIES_ZACIAN_HERO] = COMPOUND_STRING(
         "Man sagt, es sei wie ein älteres\n"
         "Geschwisterteil, aber auch wie ein Rivale\n"
         "zu Zamazenta, welches in einen langen\n"
         "Schlaf gefallen war."),
     [SPECIES_ZACIAN_CROWNED] = COMPOUND_STRING(
-        "Es kann alles mit einem Hieb zerteilen. Man\n"
-        "nannte es das Schwert des Feenkönigs."),
+        "Es kann alles mit einem Hieb zerteilen.\n"
+        "Man nannte es das Schwert des\n"
+        "Feenkönigs."),
     [SPECIES_ZAMAZENTA_HERO] = COMPOUND_STRING(
         "Dieses Pokémon fiel in Form einer\n"
         "Steinstatue in solch einen langen Schlaf,\n"
@@ -13556,8 +13584,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Schlägen, die unaufhörlich fließen wie ein\n"
         "Fluss."),
     [SPECIES_URSHIFU_RAPID_STRIKE_GMAX] = COMPOUND_STRING(
-        "Es wartet auf einem Bein auf den richtigen\n"
-        "Moment, ohne auch nur zu zucken."),
+        "Es wartet auf einem Bein auf den\n"
+        "richtigen Moment, ohne auch nur zu\n"
+        "zucken."),
     [SPECIES_CALYREX_SHADOW_MEGA] = COMPOUND_STRING(
         "Das Band zu Phantoross leuchtet in\n"
         "zartem Rosa. Der König reitet so\n"
@@ -14146,10 +14175,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Regionen und baut ihre Bewegungen in\n"
         "seine eigenen Tänze ein."),
     [SPECIES_QUAQUAVAL] = COMPOUND_STRING(
-        "Mit seinen ausgefallenen Tänzen betört es\n"
-        "alle, die ihm zuschauen. Es schlitzt Gegner\n"
-        "mit einem Schwung seiner Schmuckfedern\n"
-        "aus Wasser auf."),
+        "Mit seinen ausgefallenen Tänzen betört\n"
+        "es alle, die ihm zuschauen. Es schlitzt\n"
+        "Gegner mit einem Schwung seiner\n"
+        "Schmuckfedern aus Wasser auf."),
     [SPECIES_LECHONK] = COMPOUND_STRING(
         "Es nimmt nur erlesene Kost zu sich. Sein\n"
         "Körper sondert einen kräuterartigen\n"
@@ -14160,8 +14189,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "bezaubernden Duft, der weibliche Pokémon\n"
         "schwach werden lässt."),
     [SPECIES_OINKOLOGNE_F] = COMPOUND_STRING(
-        "Ein ordentliches Pokémon. Sein Blumenduft\n"
-        "beruhigt die Pokémon um es herum."),
+        "Ein ordentliches Pokémon. Sein\n"
+        "Blumenduft beruhigt die Pokémon um es\n"
+        "herum."),
     [SPECIES_TAROUNTULA] = COMPOUND_STRING(
         "Der Faden, den Tarundel über seinen\n"
         "Hinterleib absondert, ist so stark wie\n"
@@ -14210,9 +14240,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Kleinen. Gegen starke Gegner kämpft die\n"
         "ganze Familie."),
     [SPECIES_FIDOUGH] = COMPOUND_STRING(
-        "Seit jeher steht dieses Pokémon unter dem\n"
-        "Schutz der Menschen, da die in seinem Atem\n"
-        "enthaltene Hefe nützlich für die\n"
+        "Seit jeher steht dieses Pokémon unter\n"
+        "dem Schutz der Menschen, da die in seinem\n"
+        "Atem enthaltene Hefe nützlich für die\n"
         "Zubereitung von Speisen ist."),
     [SPECIES_DACHSBUN] = COMPOUND_STRING(
         "Die Oberfläche seiner Haut erhärtet, wenn\n"
@@ -14292,8 +14322,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Textur ein seltsames Knistergefühl im\n"
         "Mund erzeugt."),
     [SPECIES_KILOWATTREL] = COMPOUND_STRING(
-        "Mit den Flügeln erzeugt es Strom, den es in\n"
-        "seinem Kehlsack speichert. Da sein\n"
+        "Mit den Flügeln erzeugt es Strom, den es\n"
+        "in seinem Kehlsack speichert. Da sein\n"
         "Gefieder kaum Öl enthält, kann es nicht\n"
         "gut schwimmen."),
     [SPECIES_MASCHIFF] = COMPOUND_STRING(
@@ -14380,14 +14410,14 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Vorgang wiederholt es so oft, bis es mit\n"
         "dem Ergebnis zufrieden ist."),
     [SPECIES_TINKATUFF] = COMPOUND_STRING(
-        "Sie wohnen in Haufen aus Metallschrott. Um\n"
-        "die Stärke ihrer Hämmer zu testen,\n"
+        "Sie wohnen in Haufen aus Metallschrott.\n"
+        "Um die Stärke ihrer Hämmer zu testen,\n"
         "schlagen sie diese kräftig gegeneinander."),
     [SPECIES_TINKATON] = COMPOUND_STRING(
         "Granforgita schwingt den über 100 kg\n"
         "schweren Hammer mühelos umher. Es\n"
-        "schleppt alles mit sich nach Hause, was ihm\n"
-        "gefällt."),
+        "schleppt alles mit sich nach Hause, was\n"
+        "ihm gefällt."),
     [SPECIES_WIGLETT] = COMPOUND_STRING(
         "Es erinnert an Digda, ist jedoch eine\n"
         "völlig andere Art. Offenbar ist durch die\n"
@@ -14456,14 +14486,14 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "kümmert, läuft es einem auf ewig nach."),
     [SPECIES_HOUNDSTONE] = COMPOUND_STRING(
         "Friedwuff ist die Reinkarnation eines\n"
-        "liebevoll betrauerten Pokémon. Es wird nur\n"
-        "ungern am Fortsatz auf seinem Kopf\n"
+        "liebevoll betrauerten Pokémon. Es wird\n"
+        "nur ungern am Fortsatz auf seinem Kopf\n"
         "berührt."),
     [SPECIES_FLAMIGO] = COMPOUND_STRING(
         "Dank ihres synchronisierten Verhaltens\n"
         "können alle Mitglieder eines Schwarms\n"
-        "perfekt aufeinander abgestimmte Angriffe\n"
-        "ausführen."),
+        "perfekt aufeinander abgestimmte\n"
+        "Angriffe ausführen."),
     [SPECIES_CETODDLE] = COMPOUND_STRING(
         "In Herden aus circa fünf Artgenossen\n"
         "bewohnt es frostige Gebiete. Am liebsten\n"
@@ -14513,10 +14543,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "zufolge seit grauer Vorzeit überdauert\n"
         "haben soll."),
     [SPECIES_SCREAM_TAIL] = COMPOUND_STRING(
-        "Es ähnelt einem rätselhaften Pokémon, das\n"
-        "in einer esoterischen Zeitschrift als ein\n"
-        "Pummeluff von vor einer Milliarde Jahren\n"
-        "vorgestellt wurde."),
+        "Es ähnelt einem rätselhaften Pokémon,\n"
+        "das in einer esoterischen Zeitschrift als\n"
+        "ein Pummeluff von vor einer Milliarde\n"
+        "Jahren vorgestellt wurde."),
     [SPECIES_BRUTE_BONNET] = COMPOUND_STRING(
         "Es weist leichte Ähnlichkeit zu einem\n"
         "Pokémon auf, das in einer fragwürdigen\n"
@@ -14545,8 +14575,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_IRON_BUNDLE] = COMPOUND_STRING(
         "Es ähnelt einem rätselhaften Objekt, von\n"
         "dem in einer alten Schrift die Rede ist.\n"
-        "Bisher wurde dieses Pokémon erst zwei Mal\n"
-        "gesichtet."),
+        "Bisher wurde dieses Pokémon erst zwei\n"
+        "Mal gesichtet."),
     [SPECIES_IRON_HANDS] = COMPOUND_STRING(
         "Dieses Pokémon weist viele Ähnlichkeiten\n"
         "mit einem Objekt namens Eisenhand auf,\n"
@@ -14573,9 +14603,9 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "sein Nest wie eine Gefriertruhe herunter."),
     [SPECIES_ARCTIBAX] = COMPOUND_STRING(
         "Seine starken Beine ermöglichen es ihm,\n"
-        "einen Vorwärtssalto zu machen und mit den\n"
-        "Klingen seiner gefrorenen Rückenflosse\n"
-        "anzugreifen."),
+        "einen Vorwärtssalto zu machen und mit\n"
+        "den Klingen seiner gefrorenen\n"
+        "Rückenflosse anzugreifen."),
     [SPECIES_BAXCALIBUR] = COMPOUND_STRING(
         "Es stürzt sich kopfüber in den Kampf,\n"
         "indem es eisigen Atem aus dem Maul stößt.\n"
@@ -14591,8 +14621,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "in der Ladenecke, da man es nicht als\n"
         "Pokémon erkennt."),
     [SPECIES_GIMMIGHOUL_ROAMING] = COMPOUND_STRING(
-        "Es wandert mit einer alten Münze umher und\n"
-        "saugt Menschen, die sie aufheben,\n"
+        "Es wandert mit einer alten Münze umher\n"
+        "und saugt Menschen, die sie aufheben,\n"
         "Lebenskraft ab."),
     [SPECIES_GHOLDENGO] = COMPOUND_STRING(
         "Sein robuster Körper besteht aus\n"
@@ -14634,8 +14664,8 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
     [SPECIES_MIRAIDON] = COMPOUND_STRING(
         "Offenbar ist dies das Objekt\n"
         "Eisenschlange, das in einer alten Schrift\n"
-        "erwähnt wurde. Es soll das Land mit Blitzen\n"
-        "zu Asche verwandelt haben."),
+        "erwähnt wurde. Es soll das Land mit\n"
+        "Blitzen zu Asche verwandelt haben."),
     [SPECIES_WALKING_WAKE] = COMPOUND_STRING(
         "Es ähnelt einer Illustration aus einer\n"
         "esoterischen Zeitschrift, die ein\n"
@@ -14679,10 +14709,10 @@ const u8 *const gTourmalineSpeciesDescsDe[NUM_SPECIES] =
         "Menschen und Pokémon in seinen Bann\n"
         "zieht."),
     [SPECIES_GOUGING_FIRE] = COMPOUND_STRING(
-        "Es ähnelt einem fragwürdigen Pokémon, das\n"
-        "von einer esoterischen Zeitschrift als ein\n"
-        "aus einem Fossil wiedererwecktes Entei\n"
-        "bezeichnet wurde."),
+        "Es ähnelt einem fragwürdigen Pokémon,\n"
+        "das von einer esoterischen Zeitschrift\n"
+        "als ein aus einem Fossil wiedererwecktes\n"
+        "Entei bezeichnet wurde."),
     [SPECIES_RAGING_BOLT] = COMPOUND_STRING(
         "Es ähnelt einem Vorfahren von Raikou, der\n"
         "kurz Gesprächsthema Nummer eins war,\n"

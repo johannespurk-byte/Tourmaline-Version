@@ -60,7 +60,7 @@ ThreeIsland_BerryForest_EventScript_BewareSign::
 	end
 
 ThreeIsland_BerryForest_Text_HelpScaryPokemon::
-	.string "LOSTELLE: Whimper… Sniff…\n"
+	.string "{TM_NAME}LOSTELLE: Whimper… Sniff…\n"
 	.string "Oh! Please, help!\p"
 	.string "A scary POKéMON appeared there\n"
 	.string "a little while ago.\p"

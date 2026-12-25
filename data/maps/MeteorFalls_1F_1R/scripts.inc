@@ -264,7 +264,7 @@ MeteorFalls_1F_1R_Text_BeSeeingYouTeamAqua:
 
 MeteorFalls_1F_1R_Text_ArchieSeenYouBefore:
 	tm_de 2029
-	.string "ARCHIE: Didn't I see you before?\n"
+	.string "{TM_NAME}ARCHIE: Didn't I see you before?\n"
 	.string "At SLATEPORT's MUSEUM?\p"
 	.string "Ah, so your name is {PLAYER}.\p"
 	.string "At the time, I thought you were one\n"
@@ -285,14 +285,14 @@ MeteorFalls_1F_1R_Text_BossWeShouldChaseMagma:
 
 MeteorFalls_1F_1R_Text_ArchieYesNoTellingWhatMagmaWillDo:
 	tm_de 2030
-	.string "ARCHIE: Yes, yes, we must!\n"
+	.string "{TM_NAME}ARCHIE: Yes, yes, we must!\n"
 	.string "We've got to hurry.\p"
 	.string "There's no telling what TEAM MAGMA\n"
 	.string "will do at MT. CHIMNEY!$"
 
 MeteorFalls_1F_1R_Text_ArchieFarewell:
 	tm_de 2028
-	.string "ARCHIE: {PLAYER}, you should keep\n"
+	.string "{TM_NAME}ARCHIE: {PLAYER}, you should keep\n"
 	.string "an eye out for TEAM MAGMA, too.\p"
 	.string "Farewell!$"
 
@@ -314,6 +314,6 @@ MeteorFalls_1F_1R_Text_MeetProfCozmo:
 
 MeteorFalls_1F_1R_Text_WhatsTeamMagmaDoingAtMtChimney:
 	tm_de 2036
-	.string "PROF. COZMO: But that TEAM MAGMA…\p"
+	.string "{TM_NAME}PROF. COZMO: But that TEAM MAGMA…\p"
 	.string "What are they going to do with that\n"
 	.string "METEORITE at MT. CHIMNEY?$"

@@ -150,7 +150,7 @@ FuchsiaCity_Text_SafariZoneZooInFront::
 	.string "catching POKéMON.$"
 
 FuchsiaCity_Text_WheresSara::
-	.string "ERIK: Where's SARA?\n"
+	.string "{TM_NAME}ERIK: Where's SARA?\n"
 	.string "I said I'd meet her here.$"
 
 FuchsiaCity_Text_ItemBallInThere::

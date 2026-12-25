@@ -113,42 +113,42 @@ SSTidalRooms_Text_ThomasPostBattle:
 
 SSTidalRooms_Text_JedIntro:
 	tm_de 4717
-	.string "JED: I feel a little shy about this, but…\n"
+	.string "{TM_NAME}JED: I feel a little shy about this, but…\n"
 	.string "We'll show you our lovey-dovey power!$"
 
 SSTidalRooms_Text_JedDefeat:
 	tm_de 4716
-	.string "JED: Sigh…$"
+	.string "{TM_NAME}JED: Sigh…$"
 
 SSTidalRooms_Text_JedPostBattle:
 	tm_de 4719
-	.string "JED: It's the first time that our lovey-\n"
+	.string "{TM_NAME}JED: It's the first time that our lovey-\n"
 	.string "dovey power couldn't prevail!\l"
 	.string "You must be an awesome TRAINER!$"
 
 SSTidalRooms_Text_JedNotEnoughMons:
 	tm_de 4718
-	.string "JED: You only have one POKéMON?\n"
+	.string "{TM_NAME}JED: You only have one POKéMON?\n"
 	.string "Isn't that just too lonesome?$"
 
 SSTidalRooms_Text_LeaIntro:
 	tm_de 4721
-	.string "LEA: I feel a little silly, but…\n"
+	.string "{TM_NAME}LEA: I feel a little silly, but…\n"
 	.string "We'll show you our lovey-dovey power!$"
 
 SSTidalRooms_Text_LeaDefeat:
 	tm_de 4720
-	.string "LEA: Oh, boo!$"
+	.string "{TM_NAME}LEA: Oh, boo!$"
 
 SSTidalRooms_Text_LeaPostBattle:
 	tm_de 4723
-	.string "LEA: I can't believe it!\n"
+	.string "{TM_NAME}LEA: I can't believe it!\n"
 	.string "Our lovey-dovey power failed…\l"
 	.string "You must be an awesome TRAINER!$"
 
 SSTidalRooms_Text_LeaNotEnoughMons:
 	tm_de 4722
-	.string "LEA: I wanted to battle…\n"
+	.string "{TM_NAME}LEA: I wanted to battle…\n"
 	.string "But you don't even have two POKéMON…$"
 
 SSTidalRooms_Text_GarretIntro:

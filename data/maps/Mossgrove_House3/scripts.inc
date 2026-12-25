@@ -44,6 +44,6 @@ Mossgrove_House3_Text_GrannyAfter:
 
 Mossgrove_House3_Text_Munchlax:
 	tm_de 2254
-	.string "MUNCHLAX: Munch, munch!\p"
+	.string "{TM_NAME}MUNCHLAX: Munch, munch!\p"
 	.string "It looks at the LEFTOVERS with sad\n"
 	.string "eyes.$"

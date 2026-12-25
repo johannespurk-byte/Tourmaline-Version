@@ -144,42 +144,42 @@ VictoryRoad_3F_Text_ColbyPostBattle::
 
 VictoryRoad_3F_Text_RayIntro::
 	tm_de 5608
-	.string "RAY: Together, the two of us are\n"
+	.string "{TM_NAME}RAY: Together, the two of us are\n"
 	.string "destined for greatness!$"
 
 VictoryRoad_3F_Text_RayDefeat::
 	tm_de 5607
-	.string "RAY: Ludicrous!\n"
+	.string "{TM_NAME}RAY: Ludicrous!\n"
 	.string "This can't be!$"
 
 VictoryRoad_3F_Text_RayPostBattle::
 	tm_de 5610
-	.string "RAY: You've beaten us.\n"
+	.string "{TM_NAME}RAY: You've beaten us.\n"
 	.string "Greatness remains elusive…$"
 
 VictoryRoad_3F_Text_RayNotEnoughMons::
 	tm_de 5609
-	.string "RAY: Together, the two of us are\n"
+	.string "{TM_NAME}RAY: Together, the two of us are\n"
 	.string "striving for the pinnacle.\p"
 	.string "We need you to bring two POKéMON\n"
 	.string "into battle with us.$"
 
 VictoryRoad_3F_Text_TyraIntro::
 	tm_de 5612
-	.string "TYRA: We're trying to become\n"
+	.string "{TM_NAME}TYRA: We're trying to become\n"
 	.string "champions together.$"
 
 VictoryRoad_3F_Text_TyraDefeat::
 	tm_de 5611
-	.string "TYRA: Oh, but…$"
+	.string "{TM_NAME}TYRA: Oh, but…$"
 
 VictoryRoad_3F_Text_TyraPostBattle::
 	tm_de 5614
-	.string "TYRA: You've taught me that power\n"
+	.string "{TM_NAME}TYRA: You've taught me that power\n"
 	.string "can be infinite in shape and form.$"
 
 VictoryRoad_3F_Text_TyraNotEnoughMons::
 	tm_de 5613
-	.string "TYRA: You can't battle with us if\n"
+	.string "{TM_NAME}TYRA: You can't battle with us if\n"
 	.string "you have only one POKéMON.$"
 

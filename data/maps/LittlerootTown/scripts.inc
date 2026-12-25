@@ -961,7 +961,7 @@ LittlerootTown_EventScript_GiveRunningShoes::
 
 LittlerootTown_Text_OurNewHomeLetsGoInside:
 	tm_de 1392
-	.string "MOM: {PLAYER}, we're here, honey!\p"
+	.string "{TM_NAME}MOM: {PLAYER}, we're here, honey!\p"
 	.string "It must be tiring riding with our things\n"
 	.string "in the moving truck.\p"
 	.string "Well, this is LITTLEROOT TOWN.\p"
@@ -974,11 +974,11 @@ LittlerootTown_Text_OurNewHomeLetsGoInside:
 
 LittlerootTown_Text_WaitPlayer:
 	tm_de 1401
-	.string "MOM: Wait, {PLAYER}!$"
+	.string "{TM_NAME}MOM: Wait, {PLAYER}!$"
 
 LittlerootTown_Text_WearTheseRunningShoes:
 	tm_de 1402
-	.string "MOM: {PLAYER}! {PLAYER}! Did you\n"
+	.string "{TM_NAME}MOM: {PLAYER}! {PLAYER}! Did you\n"
 	.string "introduce yourself to PROF. CEDAR?\p"
 	.string "Oh! What an adorable POKéMON!\n"
 	.string "You got it from PROF. CEDAR. How nice!\p"
@@ -995,7 +995,7 @@ LittlerootTown_Text_SwitchShoesWithRunningShoes:
 
 LittlerootTown_Text_ExplainRunningShoes:
 	tm_de 1389
-	.string "MOM: {PLAYER}, those shoes came with\n"
+	.string "{TM_NAME}MOM: {PLAYER}, those shoes came with\n"
 	.string "instructions.\p"
 	.string "“Press the B Button while wearing these\n"
 	.string "RUNNING SHOES to run extra-fast!\p"
@@ -1077,7 +1077,7 @@ LittlerootTown_Text_ProfBirchsHouse:
 
 LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 	tm_de 1383
-	.string "PROF. CEDAR: Well, well, {PLAYER}{KUN}!\n"
+	.string "{TM_NAME}PROF. CEDAR: Well, well, {PLAYER}{KUN}!\n"
 	.string "That was good work out there!\p"
 	.string "I knew there was something special\n"
 	.string "about you when I first saw you,\l"
@@ -1089,7 +1089,7 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 
 LittlerootTown_Text_SailorWelcome:
 	tm_de 1398
-	.string "SAILOR: Land ahoy! This is LITTLEROOT.\p"
+	.string "{TM_NAME}SAILOR: Land ahoy! This is LITTLEROOT.\p"
 	.string "Your new little house is over there,\n"
 	.string "and PROF. CEDAR lives right next door.\p"
 	.string "Whenever you feel homesick, just come\n"
@@ -1098,10 +1098,10 @@ LittlerootTown_Text_SailorWelcome:
 
 LittlerootTown_Text_SailorBackToIsle:
 	tm_de 1397
-	.string "SAILOR: Ahoy, {PLAYER}! My boat lies\n"
+	.string "{TM_NAME}SAILOR: Ahoy, {PLAYER}! My boat lies\n"
 	.string "down at the bay.\p"
 	.string "Shall I take you to CORALIA ISLE?$"
 
 LittlerootTown_Text_SailorAnotherTime:
 	tm_de 1396
-	.string "SAILOR: All right. I'll be here.$"
+	.string "{TM_NAME}SAILOR: All right. I'll be here.$"

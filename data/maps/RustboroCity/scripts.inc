@@ -1147,7 +1147,7 @@ RustboroCity_Text_PleaseComeWithMe:
 
 RustboroCity_Text_MayHiLetsRegister:
 	tm_de 4648
-	.string "MAY: Oh, hi, {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}MAY: Oh, hi, {PLAYER}{KUN}!\p"
 	.string "You had a MATCH CALL feature put\n"
 	.string "on your POKéNAV!\p"
 	.string "Let's register each other so we can\n"
@@ -1161,7 +1161,7 @@ RustboroCity_Text_RegisteredMay:
 
 RustboroCity_Text_MayPassedBrineyWantToBattle:
 	tm_de 4652
-	.string "MAY: Oh, by the way, I passed\n"
+	.string "{TM_NAME}MAY: Oh, by the way, I passed\n"
 	.string "MR. BRINEY in PETALBURG WOODS.\p"
 	.string "I guess he's on his way home to his\n"
 	.string "cottage by the sea.\p"
@@ -1172,19 +1172,19 @@ RustboroCity_Text_MayPassedBrineyWantToBattle:
 
 RustboroCity_Text_MayOhHaventRaisedPokemonEnough:
 	tm_de 4651
-	.string "MAY: Oh, what's the matter?\p"
+	.string "{TM_NAME}MAY: Oh, what's the matter?\p"
 	.string "Haven't you caught or raised your\n"
 	.string "POKéMON very much?\p"
 	.string "That's not very good for a TRAINER!$"
 
 RustboroCity_Text_MayWantToBattle:
 	tm_de 4653
-	.string "MAY: So, what do you think?\n"
+	.string "{TM_NAME}MAY: So, what do you think?\n"
 	.string "How about a little battle here?$"
 
 RustboroCity_Text_MayImNotGoingToLose:
 	tm_de 4649
-	.string "MAY: You just became a TRAINER,\n"
+	.string "{TM_NAME}MAY: You just became a TRAINER,\n"
 	.string "{PLAYER}{KUN}. I'm not going to lose!$"
 
 RustboroCity_Text_MayDefeat:
@@ -1194,7 +1194,7 @@ RustboroCity_Text_MayDefeat:
 
 RustboroCity_Text_MayMrBrineyHint:
 	tm_de 4650
-	.string "MAY: Oh, by the way, MR. BRINEY, who\n"
+	.string "{TM_NAME}MAY: Oh, by the way, MR. BRINEY, who\n"
 	.string "I just passed…\p"
 	.string "{PLAYER}{KUN}, you just moved here so you\n"
 	.string "might not know this, but MR. BRINEY\l"
@@ -1202,7 +1202,7 @@ RustboroCity_Text_MayMrBrineyHint:
 
 RustboroCity_Text_BrendanHiLetsRegister:
 	tm_de 4629
-	.string "BRENDAN: Oh, hey, {PLAYER}!\p"
+	.string "{TM_NAME}BRENDAN: Oh, hey, {PLAYER}!\p"
 	.string "You had a MATCH CALL feature put\n"
 	.string "on your POKéNAV! Cool!\p"
 	.string "Let's register each other so we can\n"
@@ -1216,7 +1216,7 @@ RustboroCity_Text_RegisteredBrendan:
 
 RustboroCity_Text_BrendanPassedBrineyWantToBattle:
 	tm_de 4633
-	.string "BRENDAN: By the way, {PLAYER}, I walked\n"
+	.string "{TM_NAME}BRENDAN: By the way, {PLAYER}, I walked\n"
 	.string "by MR. BRINEY in PETALBURG WOODS.\p"
 	.string "I bet he was on his way home to his\n"
 	.string "cottage by the sea.\p"
@@ -1228,17 +1228,17 @@ RustboroCity_Text_BrendanPassedBrineyWantToBattle:
 
 RustboroCity_Text_BrendanNoConfidenceInPokemon:
 	tm_de 4632
-	.string "BRENDAN: What's the matter? Don't have\n"
+	.string "{TM_NAME}BRENDAN: What's the matter? Don't have\n"
 	.string "any confidence in your POKéMON?$"
 
 RustboroCity_Text_BrendanWantToBattle:
 	tm_de 4634
-	.string "BRENDAN: What's up?\n"
+	.string "{TM_NAME}BRENDAN: What's up?\n"
 	.string "Want to have a battle with me?$"
 
 RustboroCity_Text_BrendanIWontGoEasy:
 	tm_de 4630
-	.string "BRENDAN: I know you just became\n"
+	.string "{TM_NAME}BRENDAN: I know you just became\n"
 	.string "a TRAINER, but I won't go easy!$"
 
 RustboroCity_Text_BrendanDefeat:
@@ -1248,7 +1248,7 @@ RustboroCity_Text_BrendanDefeat:
 
 RustboroCity_Text_BrendanMrBrineyHint:
 	tm_de 4631
-	.string "BRENDAN: By the way, you know\n"
+	.string "{TM_NAME}BRENDAN: By the way, you know\n"
 	.string "MR. BRINEY? The guy I just passed?\p"
 	.string "I bet you didn't know this, since you\n"
 	.string "just moved here, {PLAYER}, but\l"

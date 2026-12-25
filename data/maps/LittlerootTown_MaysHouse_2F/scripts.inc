@@ -370,7 +370,7 @@ RivalsHouse_2F_Text_ItsRivalsPokeBall:
 
 RivalsHouse_2F_Text_MayJustCheckingMyPokedex:
 	tm_de 2751
-	.string "MAY: {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}MAY: {PLAYER}{KUN}!\p"
 	.string "I was just checking my POKéDEX.\p"
 	.string "There's still a lot of POKéMON that\n"
 	.string "I've seen but haven't caught.\p"
@@ -381,14 +381,14 @@ RivalsHouse_2F_Text_MayJustCheckingMyPokedex:
 
 RivalsHouse_2F_Text_MayWhereShouldIGoNext:
 	tm_de 2752
-	.string "MAY: I wonder where I should go catch\n"
+	.string "{TM_NAME}MAY: I wonder where I should go catch\n"
 	.string "some POKéMON next?\p"
 	.string "Wouldn't it be funny if we ran into each\n"
 	.string "other, {PLAYER}{KUN}?$"
 
 RivalsHouse_2F_Text_BrendanJustCheckingMyPokedex:
 	tm_de 2746
-	.string "BRENDAN: Hey, it's {PLAYER}.\p"
+	.string "{TM_NAME}BRENDAN: Hey, it's {PLAYER}.\p"
 	.string "I was just checking out my POKéDEX.\p"
 	.string "There are still many POKéMON that\n"
 	.string "I need to catch, I know, but this\l"
@@ -398,7 +398,7 @@ RivalsHouse_2F_Text_BrendanJustCheckingMyPokedex:
 
 RivalsHouse_2F_Text_BrendanWhereShouldIGoNext:
 	tm_de 2747
-	.string "BRENDAN: I'm having a hard time deciding\n"
+	.string "{TM_NAME}BRENDAN: I'm having a hard time deciding\n"
 	.string "where I should catch POKéMON next.\p"
 	.string "Hey, {PLAYER}, if I see you while I'm out\n"
 	.string "catching POKéMON, I can pitch you a\l"

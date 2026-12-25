@@ -1590,7 +1590,7 @@ SootopolisCity_Text_YouBroughtFlyingMon:
 
 SootopolisCity_Text_GroudonPleaseStop:
 	tm_de 5283
-	.string "MAXIE: G… GROUDON…\n"
+	.string "{TM_NAME}MAXIE: G… GROUDON…\n"
 	.string "Please! Stop what you're doing!\p"
 	.string "I know the extent of your power now!\p"
 	.string "If you keep going, all ETERNIA, not just\n"
@@ -1598,7 +1598,7 @@ SootopolisCity_Text_GroudonPleaseStop:
 
 SootopolisCity_Text_AfterAllOurScheming:
 	tm_de 5263
-	.string "MAXIE: So the super-ancient POKéMON\n"
+	.string "{TM_NAME}MAXIE: So the super-ancient POKéMON\n"
 	.string "weren't only GROUDON and KYOGRE…\p"
 	.string "After all our fruitless scheming and\n"
 	.string "frantic efforts, that one POKéMON's\l"
@@ -1609,7 +1609,7 @@ SootopolisCity_Text_AfterAllOurScheming:
 
 SootopolisCity_Text_KyogreCalmDown:
 	tm_de 5289
-	.string "ARCHIE: KYOGRE! What's wrong?!\n"
+	.string "{TM_NAME}ARCHIE: KYOGRE! What's wrong?!\n"
 	.string "Look over here! It's the RED ORB!\l"
 	.string "Calm down! KYOGRE!\p"
 	.string "… … … … … …\n"
@@ -1619,7 +1619,7 @@ SootopolisCity_Text_KyogreCalmDown:
 
 SootopolisCity_Text_TryingMeaninglessToPokemon:
 	tm_de 5310
-	.string "ARCHIE: KYOGRE and GROUDON both\n"
+	.string "{TM_NAME}ARCHIE: KYOGRE and GROUDON both\n"
 	.string "flew off to who knows where.\p"
 	.string "The weather in ETERNIA has returned\n"
 	.string "to its normal state…\p"
@@ -1631,7 +1631,7 @@ SootopolisCity_Text_TryingMeaninglessToPokemon:
 
 SootopolisCity_Text_InvolvedWithCrisisComeWithMe:
 	tm_de 5287
-	.string "STEVEN: Those POKéMON fighting…\n"
+	.string "{TM_NAME}STEVEN: Those POKéMON fighting…\n"
 	.string "GROUDON… And KYOGRE…\p"
 	.string "The two super-ancient POKéMON\n"
 	.string "were awakened from a long sleep…\p"
@@ -1647,7 +1647,7 @@ SootopolisCity_Text_InvolvedWithCrisisComeWithMe:
 
 SootopolisCity_Text_DoesThisMakeYourFearPokemon:
 	tm_de 5273
-	.string "STEVEN: Listen, {PLAYER}{KUN}.\p"
+	.string "{TM_NAME}STEVEN: Listen, {PLAYER}{KUN}.\p"
 	.string "Does seeing GROUDON and KYOGRE make\n"
 	.string "you think POKéMON are to be feared?\p"
 	.string "But that's not true.\n"
@@ -1657,7 +1657,7 @@ SootopolisCity_Text_DoesThisMakeYourFearPokemon:
 
 SootopolisCity_Text_HereWereAreHelpWallace:
 	tm_de 5286
-	.string "STEVEN: Okay, here we are!\p"
+	.string "{TM_NAME}STEVEN: Okay, here we are!\p"
 	.string "Inside here you'll find someone named\n"
 	.string "WALLACE.\p"
 	.string "I think you have what's needed to\n"
@@ -1665,31 +1665,31 @@ SootopolisCity_Text_HereWereAreHelpWallace:
 
 SootopolisCity_Text_KnowWhatsNeededToHelpHim:
 	tm_de 5288
-	.string "STEVEN: I think you have what's\n"
+	.string "{TM_NAME}STEVEN: I think you have what's\n"
 	.string "needed to help him…$"
 
 SootopolisCity_Text_NeverBeenToSkyPillar:
 	tm_de 5294
-	.string "STEVEN: The SKY PILLAR…\p"
+	.string "{TM_NAME}STEVEN: The SKY PILLAR…\p"
 	.string "I've never been there.\n"
 	.string "I wonder where it could be?$"
 
 SootopolisCity_Text_SoThatsRayquaza:
 	tm_de 5302
-	.string "STEVEN: So that's RAYQUAZA…\p"
+	.string "{TM_NAME}STEVEN: So that's RAYQUAZA…\p"
 	.string "It's incredible how the two rampaging\n"
 	.string "POKéMON would flee from it in fear…$"
 
 SootopolisCity_Text_MaxieArchieLeft:
 	tm_de 5292
-	.string "STEVEN: It looks like both MAXIE and\n"
+	.string "{TM_NAME}STEVEN: It looks like both MAXIE and\n"
 	.string "ARCHIE have gone away somewhere.\p"
 	.string "Perhaps they've gone to MT. PYRE to\n"
 	.string "return those ORBS…$"
 
 SootopolisCity_Text_HaventYouScaledSkyPillar:
 	tm_de 5285
-	.string "WALLACE: Oh?\n"
+	.string "{TM_NAME}WALLACE: Oh?\n"
 	.string "{PLAYER}{KUN}?\p"
 	.string "Haven't you scaled the SKY PILLAR\n"
 	.string "yet?\p"
@@ -1698,7 +1698,7 @@ SootopolisCity_Text_HaventYouScaledSkyPillar:
 
 SootopolisCity_Text_AquaMagmaDidntMeanHarm:
 	tm_de 5264
-	.string "WALLACE: {PLAYER}{KUN}…\p"
+	.string "{TM_NAME}WALLACE: {PLAYER}{KUN}…\p"
 	.string "The leaders of TEAM MAGMA and AQUA,\n"
 	.string "I don't think they meant harm.\p"
 	.string "It wouldn't hurt to hear what they\n"
@@ -1706,7 +1706,7 @@ SootopolisCity_Text_AquaMagmaDidntMeanHarm:
 
 SootopolisCity_Text_ThankYouForHelpAcceptThis:
 	tm_de 5306
-	.string "WALLACE: {PLAYER}{KUN}…\n"
+	.string "{TM_NAME}WALLACE: {PLAYER}{KUN}…\n"
 	.string "My eyes didn't deceive me.\p"
 	.string "Thanks to your help, SOOTOPOLIS…\n"
 	.string "No, all of ETERNIA was saved.\p"
@@ -1730,6 +1730,6 @@ SootopolisCity_Text_ExplainWaterfallGoToGym:
 
 SootopolisCity_Text_DazzledByMentor:
 	tm_de 5271
-	.string "WALLACE: I'm sure that you will be\n"
+	.string "{TM_NAME}WALLACE: I'm sure that you will be\n"
 	.string "dazzled by my mentor's breathtakingly\l"
 	.string "elegant battle style.$"

@@ -19,6 +19,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from desc_common import CHARCODE, text_width as _tw
+from speakers import mark_english, mark_german
 text_width = lambda s: _tw(s, "normal")
 
 SCRIPT_FILES = sorted(glob.glob('data/maps/*/scripts.inc') + glob.glob('data/scripts/*.inc') + glob.glob('data/text/*.inc')) + ['data/event_scripts.s']
@@ -64,6 +65,7 @@ def english_texts(path):
 
 
 def token_width(tok):
+    tok = re.sub(r'\{TM_NAME\}[^:]*: ?', '', tok)   # shown in the name box
     w = 0
     for part in re.split(r'(\{[^}]*\})', tok):
         if part.startswith('{'):
@@ -80,9 +82,26 @@ def check_chars(label, text):
         sys.exit('%s: characters the game cannot show: %r' % (label, bad))
 
 
+CALL_WIDTH = 191   # beside the ringing PokéNav
+_calls = None
+
+
+def is_call(label):
+    global _calls
+    if _calls is None:
+        _calls = set()
+        for path in SCRIPT_FILES:
+            s = open(path, encoding='utf-8').read()
+            _calls.update(re.findall(r'^\s*pokenavcall\s+(\w+)', s, re.M))
+            if path.endswith('text/match_call.inc'):
+                _calls.update(re.findall(r'^(\w+)::?\s*$', s, re.M))
+    return label in _calls or label.startswith('MatchCall_')
+
+
 def wrap(label, text):
     """German text with \\p (and maybe \\n) -> list of .string lines"""
     check_chars(label, text)
+    width = CALL_WIDTH if is_call(label) else WIDTH
     boxes = [b.strip() for b in text.split('\\p')]
     out = []
     for bi, box in enumerate(boxes):
@@ -91,7 +110,7 @@ def wrap(label, text):
             cur = ''
             for word in forced.split():
                 nxt = (cur + ' ' + word) if cur else word
-                if token_width(nxt) <= WIDTH or not cur:
+                if token_width(nxt + ' ') - token_width(' ') <= width or not cur:
                     cur = nxt
                 else:
                     lines.append(cur)
@@ -131,6 +150,7 @@ def build():
     for path in SCRIPT_FILES:
         s = open(path, encoding='utf-8').read()
         lines = [l for l in s.split('\n') if not l.strip().startswith('tm_de ')]
+        mark_english(lines, LABEL_RE)
         out = []
         for line in lines:
             out.append(line)
@@ -150,7 +170,7 @@ def build():
     body.append('')
     for label in labels:
         body.append('%s_DE:' % label)
-        body += ['\t.string "%s"' % l for l in wrap(label, tr[label])]
+        body += ['\t.string "%s"' % l for l in wrap(label, mark_german(tr[label]))]
         body.append('')
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     open(OUT, 'w', encoding='utf-8').write('\n'.join(body))

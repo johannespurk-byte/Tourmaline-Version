@@ -261,7 +261,7 @@ TwoIsland_JoyfulGameCorner_Text_YouRescuedLostelle::
 	.string "and in trouble!$"
 
 TwoIsland_JoyfulGameCorner_Text_LostelleItsOkayDaddy::
-	.string "LOSTELLE: It's okay, Daddy.\n"
+	.string "{TM_NAME}LOSTELLE: It's okay, Daddy.\n"
 	.string "I got to be friends with {PLAYER}!$"
 
 TwoIsland_JoyfulGameCorner_Text_ThisIsForMe::

@@ -423,7 +423,7 @@ RusturfTunnel_Text_ComeAndGetSome:
 
 RusturfTunnel_Text_Peeko:
 	tm_de 4684
-	.string "PEEKO: Pii pihyoh!$"
+	.string "{TM_NAME}PEEKO: Pii pihyoh!$"
 
 RusturfTunnel_Text_GruntIntro:
 	tm_de 4679
@@ -470,7 +470,7 @@ RusturfTunnel_Text_ThankYouLetsGoHomePeeko:
 	.string "by the sea near PETALBURG WOODS.\p"
 	.string "Come, PEEKO, we should make our way\n"
 	.string "home.\p"
-	.string "PEEKO: Pihyoh!$"
+	.string "{TM_NAME}PEEKO: Pihyoh!$"
 
 RusturfTunnel_Text_WhyCantTheyKeepDigging:
 	tm_de 4689
@@ -509,7 +509,7 @@ RusturfTunnel_Text_WandaReunion:
 	tm_de 4688
 	.string "WANDA!\n"
 	.string "Now I can see you anytime!\p"
-	.string "WANDA: That's…wonderful.\p"
+	.string "{TM_NAME}WANDA: That's…wonderful.\p"
 	.string "Please, take some rest at my home.$"
 
 RusturfTunnel_Text_BoyfriendOnOtherSideOfRock:

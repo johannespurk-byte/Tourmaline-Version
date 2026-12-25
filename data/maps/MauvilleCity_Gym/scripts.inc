@@ -418,7 +418,7 @@ MauvilleCity_Gym_Text_GymStatueCertified:
 
 MauvilleCity_Gym_Text_WattsonPreRematch:
 	tm_de 1832
-	.string "WATTSON: Ah-ha! Here at last!\n"
+	.string "{TM_NAME}WATTSON: Ah-ha! Here at last!\n"
 	.string "I know what you want.\l"
 	.string "You want to battle my POKéMON!\p"
 	.string "Wahahahaha!\p"
@@ -432,7 +432,7 @@ MauvilleCity_Gym_Text_WattsonRematchDefeat:
 
 MauvilleCity_Gym_Text_WattsonPostRematch:
 	tm_de 1831
-	.string "WATTSON: We'll have to recharge our\n"
+	.string "{TM_NAME}WATTSON: We'll have to recharge our\n"
 	.string "batteries again.\p"
 	.string "When we're fully charged up, we'll\n"
 	.string "gladly accept your challenge.\p"
@@ -441,7 +441,7 @@ MauvilleCity_Gym_Text_WattsonPostRematch:
 
 MauvilleCity_Gym_Text_WattsonRematchNeedTwoMons:
 	tm_de 1834
-	.string "WATTSON: Ah-ha! Here at last!\n"
+	.string "{TM_NAME}WATTSON: Ah-ha! Here at last!\n"
 	.string "I know what you want.\l"
 	.string "You want to battle my POKéMON!\p"
 	.string "Wahahahaha!\p"

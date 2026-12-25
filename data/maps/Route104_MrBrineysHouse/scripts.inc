@@ -96,7 +96,7 @@ Route104_MrBrineysHouse_EventScript_Peeko::
 
 Route104_MrBrineysHouse_Text_WaitUpPeeko:
 	tm_de 2847
-	.string "MR. BRINEY: Hold on, lass!\n"
+	.string "{TM_NAME}MR. BRINEY: Hold on, lass!\n"
 	.string "Wait up, PEEKO!$"
 
 Route104_MrBrineysHouse_Text_ItsYouLetsSailToDewford:
@@ -117,20 +117,20 @@ Route104_MrBrineysHouse_Text_ItsYouLetsSailToDewford:
 
 Route104_MrBrineysHouse_Text_SetSailForDewford:
 	tm_de 2845
-	.string "MR. BRINEY: DEWFORD it is, then!\p"
+	.string "{TM_NAME}MR. BRINEY: DEWFORD it is, then!\p"
 	.string "Anchors aweigh!\n"
 	.string "PEEKO, we're setting sail, my darling!$"
 
 Route104_MrBrineysHouse_Text_DeclineDeliverySail:
 	tm_de 2840
-	.string "MR. BRINEY: Is that so?\n"
+	.string "{TM_NAME}MR. BRINEY: Is that so?\n"
 	.string "Your deliveries can wait?\p"
 	.string "You just go on and tell me whenever\n"
 	.string "you want to set sail!$"
 
 Route104_MrBrineysHouse_Text_NeedToMakeDeliveriesSailToDewford:
 	tm_de 2843
-	.string "MR. BRINEY: Ahoy!\n"
+	.string "{TM_NAME}MR. BRINEY: Ahoy!\n"
 	.string "I know exactly what you want to say!\p"
 	.string "You're to deliver a LETTER to DEWFORD\n"
 	.string "and a package to SLATEPORT.\p"
@@ -140,7 +140,7 @@ Route104_MrBrineysHouse_Text_NeedToMakeDeliveriesSailToDewford:
 
 Route104_MrBrineysHouse_Text_NeedToDeliverPackageSailToDewford:
 	tm_de 2842
-	.string "MR. BRINEY: Ahoy!\n"
+	.string "{TM_NAME}MR. BRINEY: Ahoy!\n"
 	.string "I know exactly what you want to say!\p"
 	.string "You're to deliver a package to\n"
 	.string "CAPT. STERN in SLATEPORT.\p"
@@ -150,18 +150,18 @@ Route104_MrBrineysHouse_Text_NeedToDeliverPackageSailToDewford:
 
 Route104_MrBrineysHouse_Text_WhereAreWeBound:
 	tm_de 2848
-	.string "MR. BRINEY: Ahoy!\n"
+	.string "{TM_NAME}MR. BRINEY: Ahoy!\n"
 	.string "For you, I'll go out to sea anytime!\p"
 	.string "Now, my friend, where are we bound?$"
 
 Route104_MrBrineysHouse_Text_TellMeWheneverYouWantToSail:
 	tm_de 2846
-	.string "MR. BRINEY: Is that so?\n"
+	.string "{TM_NAME}MR. BRINEY: Is that so?\n"
 	.string "Well, PEEKO owes her life to you.\p"
 	.string "You just go on and tell me whenever\n"
 	.string "you want to set sail!$"
 
 Route104_MrBrineysHouse_Text_Peeko:
 	tm_de 2844
-	.string "PEEKO: Pii piihyoro!$"
+	.string "{TM_NAME}PEEKO: Pii piihyoro!$"
 

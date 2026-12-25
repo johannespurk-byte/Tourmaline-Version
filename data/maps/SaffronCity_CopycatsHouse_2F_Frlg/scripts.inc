@@ -45,23 +45,23 @@ SaffronCity_CopycatsHouse_2F_EventScript_Game::
 	end
 
 SaffronCity_CopycatsHouse_2F_Text_MimickingFavoriteHobbyMale::
-	.string "{PLAYER}: Hi!\n"
+	.string "{TM_NAME}{PLAYER}: Hi!\n"
 	.string "Do you like POKéMON?\p"
-	.string "{PLAYER}: Uh, no, I just asked you.\p"
-	.string "{PLAYER}: Huh?\n"
+	.string "{TM_NAME}{PLAYER}: Uh, no, I just asked you.\p"
+	.string "{TM_NAME}{PLAYER}: Huh?\n"
 	.string "You're strange!\p"
-	.string "COPYCAT: Hmm? Quit mimicking?\n"
+	.string "{TM_NAME}COPYCAT: Hmm? Quit mimicking?\n"
 	.string "But, that's my favorite hobby!$"
 
 SaffronCity_CopycatsHouse_2F_Text_MimickingFavoriteHobbyFemale::
-	.string "{PLAYER}: Hi.\n"
+	.string "{TM_NAME}{PLAYER}: Hi.\n"
 	.string "You must like POKéMON.\p"
-	.string "{PLAYER}: No, not me.\n"
+	.string "{TM_NAME}{PLAYER}: No, not me.\n"
 	.string "I asked you.\p"
-	.string "{PLAYER}: Pardon?\n"
+	.string "{TM_NAME}{PLAYER}: Pardon?\n"
 	.string "You're weird!\l"
-	.string " \l"
-	.string "COPYCAT: Hmm? Quit mimicking?\l"
+	.string " \p"
+	.string "{TM_NAME}COPYCAT: Hmm? Quit mimicking?\n"
 	.string "But that's my favorite hobby!$"
 
 Text_MimicTeach::
@@ -80,25 +80,25 @@ Text_MimicWhichMon::
 	.string "Who's going to learn it?$"
 
 Text_MimicTaughtMale::
-	.string "{PLAYER}: Hi!\n"
+	.string "{TM_NAME}{PLAYER}: Hi!\n"
 	.string "Thanks for earlier!\p"
-	.string "{PLAYER}: Pardon?\p"
-	.string "{PLAYER}: Is it that fun to mimic my\n"
+	.string "{TM_NAME}{PLAYER}: Pardon?\p"
+	.string "{TM_NAME}{PLAYER}: Is it that fun to mimic my\n"
 	.string "every move?\p"
-	.string "COPYCAT: You bet!\n"
+	.string "{TM_NAME}COPYCAT: You bet!\n"
 	.string "It's a scream!$"
 
 Text_MimicTaughtFemale::
-	.string "{PLAYER}: Hi!\n"
+	.string "{TM_NAME}{PLAYER}: Hi!\n"
 	.string "Thanks for what you did for us.\p"
-	.string "{PLAYER}: Pardon?\p"
-	.string "{PLAYER}: Is it really that fun to\n"
+	.string "{TM_NAME}{PLAYER}: Pardon?\p"
+	.string "{TM_NAME}{PLAYER}: Is it really that fun to\n"
 	.string "copy what I say and do?\p"
-	.string "COPYCAT: You bet!\n"
+	.string "{TM_NAME}COPYCAT: You bet!\n"
 	.string "It's a scream!$"
 
 SaffronCity_CopycatsHouse_2F_Text_Doduo::
-	.string "DODUO: Giiih!\p"
+	.string "{TM_NAME}DODUO: Giiih!\p"
 	.string "PRETTY MIRROR LOOK AT ME,\n"
 	.string "SEE HOW PRETTY I CAN BE?$"
 

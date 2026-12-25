@@ -44,4 +44,4 @@ CoraliaIsle_House2_Text_After:
 
 CoraliaIsle_House2_Text_Mon:
 	tm_de 412
-	.string "MAREEP: Baaah!$"
+	.string "{TM_NAME}MAREEP: Baaah!$"

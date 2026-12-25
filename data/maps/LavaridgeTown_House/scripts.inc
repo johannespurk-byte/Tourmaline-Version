@@ -24,5 +24,5 @@ LavaridgeTown_House_Text_WifeWarmingEggInHotSprings:
 
 LavaridgeTown_House_Text_Zigzagoon:
 	tm_de 914
-	.string "ZIGZAGOON: Pshoo!$"
+	.string "{TM_NAME}ZIGZAGOON: Pshoo!$"
 

@@ -461,20 +461,20 @@ MauvilleCity_EventScript_RegisterWallyCall::
 
 MauvilleCity_Text_UncleHesTooPeppy:
 	tm_de 2011
-	.string "UNCLE: It's because of POKéMON that\n"
+	.string "{TM_NAME}UNCLE: It's because of POKéMON that\n"
 	.string "this boy's got more pep, I suppose…\l"
 	.string "But he's become a bit too peppy…$"
 
 MauvilleCity_Text_WallyWantToChallengeGym:
 	tm_de 2021
-	.string "WALLY: Aww, UNCLE, please?\p"
+	.string "{TM_NAME}WALLY: Aww, UNCLE, please?\p"
 	.string "I want to challenge this GYM and see\n"
 	.string "how much better I've become.\p"
 	.string "Please? May I, please?$"
 
 MauvilleCity_Text_UncleYourePushingIt:
 	tm_de 2014
-	.string "UNCLE: Now hold on, WALLY.\p"
+	.string "{TM_NAME}UNCLE: Now hold on, WALLY.\p"
 	.string "Since you started living with POKéMON,\n"
 	.string "you have grown quite a lot stronger.\p"
 	.string "But don't you think you're pushing it\n"
@@ -482,13 +482,13 @@ MauvilleCity_Text_UncleYourePushingIt:
 
 MauvilleCity_Text_WallyWeCanBeatAnyone:
 	tm_de 2022
-	.string "WALLY: I'm not pushing it.\p"
+	.string "{TM_NAME}WALLY: I'm not pushing it.\p"
 	.string "If I combine forces with RALTS,\n"
 	.string "we can beat anyone!$"
 
 MauvilleCity_Text_WallyWillYouBattleMe:
 	tm_de 2023
-	.string "WALLY: Oh! Hi, {PLAYER}!\p"
+	.string "{TM_NAME}WALLY: Oh! Hi, {PLAYER}!\p"
 	.string "I've gotten a lot stronger since\n"
 	.string "we met.\p"
 	.string "{PLAYER}, I want you and my UNCLE to\n"
@@ -498,13 +498,13 @@ MauvilleCity_Text_WallyWillYouBattleMe:
 
 MauvilleCity_Text_WallyMyUncleWontKnowImStrong:
 	tm_de 2018
-	.string "WALLY: Oh… If you won't battle me,\n"
+	.string "{TM_NAME}WALLY: Oh… If you won't battle me,\n"
 	.string "{PLAYER}, my UNCLE won't know that I've\l"
 	.string "become really strong.$"
 
 MauvilleCity_Text_UncleCanYouBattleWally:
 	tm_de 2010
-	.string "UNCLE: {PLAYER}{KUN}, was it?\n"
+	.string "{TM_NAME}UNCLE: {PLAYER}{KUN}, was it?\n"
 	.string "On WALLY's behalf, can I ask you to\l"
 	.string "battle with him just this once?\p"
 	.string "I don't think he's going to listen to\n"
@@ -512,23 +512,23 @@ MauvilleCity_Text_UncleCanYouBattleWally:
 
 MauvilleCity_Text_WallyPleaseBattleMe:
 	tm_de 2019
-	.string "WALLY: {PLAYER}, please!\n"
+	.string "{TM_NAME}WALLY: {PLAYER}, please!\n"
 	.string "Battle with me, please.$"
 
 MauvilleCity_Text_WallyHereICome:
 	tm_de 2016
-	.string "WALLY: {PLAYER}, thank you.\p"
+	.string "{TM_NAME}WALLY: {PLAYER}, thank you.\p"
 	.string "Okay… Here I come!$"
 
 MauvilleCity_Text_WallyDefeat:
 	tm_de 2015
-	.string "WALLY: … … … … … … …\p"
+	.string "{TM_NAME}WALLY: … … … … … … …\p"
 	.string "… … … … … … … …\p"
 	.string "I lost…$"
 
 MauvilleCity_Text_WallyIllGoBackToVerdanturf:
 	tm_de 2017
-	.string "WALLY: UNCLE…\n"
+	.string "{TM_NAME}WALLY: UNCLE…\n"
 	.string "I'll go back to VERDANTURF…$"
 
 MauvilleCity_Text_ThankYouNotEnoughToBattle:
@@ -541,7 +541,7 @@ MauvilleCity_Text_ThankYouNotEnoughToBattle:
 
 MauvilleCity_Text_UncleNoNeedToBeDown:
 	tm_de 2012
-	.string "UNCLE: WALLY, there's no need to be so\n"
+	.string "{TM_NAME}UNCLE: WALLY, there's no need to be so\n"
 	.string "down on yourself.\p"
 	.string "Why, what's keeping you from becoming\n"
 	.string "stronger and stronger?\p"
@@ -550,7 +550,7 @@ MauvilleCity_Text_UncleNoNeedToBeDown:
 
 MauvilleCity_Text_UncleVisitUsSometime:
 	tm_de 2013
-	.string "UNCLE: {PLAYER}{KUN}, it just dawned on me\n"
+	.string "{TM_NAME}UNCLE: {PLAYER}{KUN}, it just dawned on me\n"
 	.string "that you must be the TRAINER who kept\l"
 	.string "an eye out for WALLY when he caught\l"
 	.string "his POKéMON.\p"
@@ -563,7 +563,7 @@ MauvilleCity_Text_WallyPokenavCall:
 	tm_de 2020
 	.string "… … … … … …\n"
 	.string "… … … … … Beep!\p"
-	.string "WALLY: Oh, hello, {PLAYER}!\p"
+	.string "{TM_NAME}WALLY: Oh, hello, {PLAYER}!\p"
 	.string "I just wanted to tell you that\n"
 	.string "my uncle bought me a POKéNAV!\p"
 	.string "Now I can get in touch with you\n"
@@ -578,7 +578,7 @@ MauvilleCity_Text_RegisteredWally:
 
 MauvilleCity_Text_ScottYouDidntHoldBack:
 	tm_de 2008
-	.string "SCOTT: Hehe…\n"
+	.string "{TM_NAME}SCOTT: Hehe…\n"
 	.string "I was watching that match!\p"
 	.string "You're friends with that boy WALLY,\n"
 	.string "aren't you?\p"
@@ -592,7 +592,7 @@ MauvilleCity_Text_ScottYouDidntHoldBack:
 
 MauvilleCity_Text_WattsonNeedFavorTakeKey:
 	tm_de 2024
-	.string "WATTSON: Oh, {PLAYER}{KUN}!\n"
+	.string "{TM_NAME}WATTSON: Oh, {PLAYER}{KUN}!\n"
 	.string "You look like you have a lot of zip!\l"
 	.string "That's a good thing, wahahahaha!\p"
 	.string "Fine! I've decided!\n"
@@ -608,7 +608,7 @@ MauvilleCity_Text_WattsonNeedFavorTakeKey:
 
 MauvilleCity_Text_WattsonWontBeChallenge:
 	tm_de 2026
-	.string "WATTSON: Don't you worry about it.\n"
+	.string "{TM_NAME}WATTSON: Don't you worry about it.\n"
 	.string "It won't be a challenge to you.\p"
 	.string "The entrance to NEW MAUVILLE is just\n"
 	.string "a short SURF away from ROUTE 110.\p"
@@ -617,7 +617,7 @@ MauvilleCity_Text_WattsonWontBeChallenge:
 
 MauvilleCity_Text_WattsonThanksTakeTM:
 	tm_de 2025
-	.string "WATTSON: Wahahahaha!\p"
+	.string "{TM_NAME}WATTSON: Wahahahaha!\p"
 	.string "I knew it, {PLAYER}{KUN}! I knew I'd made\n"
 	.string "the right choice asking you!\p"
 	.string "This is my thanks--a TM containing\n"
@@ -626,7 +626,7 @@ MauvilleCity_Text_WattsonThanksTakeTM:
 
 MauvilleCity_Text_WattsonYoungTakeCharge:
 	tm_de 2027
-	.string "WATTSON: Wahahahaha!\p"
+	.string "{TM_NAME}WATTSON: Wahahahaha!\p"
 	.string "It pleases me to no end to see\n"
 	.string "the young step up and take charge!$"
 

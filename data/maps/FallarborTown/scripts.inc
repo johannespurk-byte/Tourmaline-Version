@@ -73,7 +73,7 @@ FallarborTown_Text_MyPreciousAzurill:
 
 FallarborTown_Text_Azurill:
 	tm_de 710
-	.string "AZURILL: Rooreelooo.$"
+	.string "{TM_NAME}AZURILL: Rooreelooo.$"
 
 FallarborTown_Text_HaveYouChallengedFlannery:
 	tm_de 712

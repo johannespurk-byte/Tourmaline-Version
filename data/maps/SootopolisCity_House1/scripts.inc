@@ -42,5 +42,5 @@ SootopolisCity_House1_Text_ExplainBrickBreak:
 
 SootopolisCity_House1_Text_Kecleon:
 	tm_de 5209
-	.string "KECLEON: Puu puhyaah.$"
+	.string "{TM_NAME}KECLEON: Puu puhyaah.$"
 

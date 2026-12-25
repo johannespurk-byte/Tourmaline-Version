@@ -226,7 +226,7 @@ CoraliaIsle_Text_Girl:
 
 CoraliaIsle_Text_Skitty:
 	tm_de 498
-	.string "SKITTY: Meeow?$"
+	.string "{TM_NAME}SKITTY: Meeow?$"
 
 CoraliaIsle_Text_Woman:
 	tm_de 499

@@ -441,18 +441,18 @@ MossdeepCity_SpaceCenter_2F_Text_WellTakeCareOfYou:
 
 MossdeepCity_SpaceCenter_2F_Text_MaxieDontInterfere:
 	tm_de 2200
-	.string "MAXIE: Clear out of the way!\n"
+	.string "{TM_NAME}MAXIE: Clear out of the way!\n"
 	.string "Don't you dare interfere!$"
 
 MossdeepCity_SpaceCenter_2F_Text_StevenWhyStealRocketFuel:
 	tm_de 2208
-	.string "STEVEN: TEAM MAGMA…\p"
+	.string "{TM_NAME}STEVEN: TEAM MAGMA…\p"
 	.string "What's the point of stealing rocket\n"
 	.string "fuel?$"
 
 MossdeepCity_SpaceCenter_2F_Text_MaxieUseFuelToEruptVolcano:
 	tm_de 2201
-	.string "MAXIE: Fufufu… Since you're so\n"
+	.string "{TM_NAME}MAXIE: Fufufu… Since you're so\n"
 	.string "curious, you deserve an explanation.\p"
 	.string "We're going to jettison the entire\n"
 	.string "load into MT. CHIMNEY!\p"
@@ -464,14 +464,14 @@ MossdeepCity_SpaceCenter_2F_Text_MaxieUseFuelToEruptVolcano:
 
 MossdeepCity_SpaceCenter_2F_Text_StevenAreYouReadyToBattle:
 	tm_de 2205
-	.string "STEVEN: {PLAYER}{KUN}!\n"
+	.string "{TM_NAME}STEVEN: {PLAYER}{KUN}!\n"
 	.string "You're going to help me?\p"
 	.string "Let's go into battle together!\n"
 	.string "Are you ready?$"
 
 MossdeepCity_SpaceCenter_2F_Text_StevenHurryGetReadyQuickly:
 	tm_de 2206
-	.string "STEVEN: Then, hurry!\n"
+	.string "{TM_NAME}STEVEN: Then, hurry!\n"
 	.string "Get ready quickly!$"
 
 MossdeepCity_SpaceCenter_2F_Text_JustWantToExpandLand:
@@ -485,7 +485,7 @@ MossdeepCity_SpaceCenter_Text_TabithaDefeat:
 
 MossdeepCity_SpaceCenter_2F_Text_MaxieWeFailedIsAquaAlsoMisguided:
 	tm_de 2202
-	.string "MAXIE: We failed to make the volcano\n"
+	.string "{TM_NAME}MAXIE: We failed to make the volcano\n"
 	.string "erupt…\p"
 	.string "We failed to control GROUDON after\n"
 	.string "we had awoken it…\p"
@@ -501,14 +501,14 @@ MossdeepCity_SpaceCenter_2F_Text_MaxieWeFailedIsAquaAlsoMisguided:
 
 MossdeepCity_SpaceCenter_2F_Text_MaxieWeWillGiveUp:
 	tm_de 2203
-	.string "MAXIE: All right…\n"
+	.string "{TM_NAME}MAXIE: All right…\n"
 	.string "We will give up on the fuel…\p"
 	.string "There appear to be more important\n"
 	.string "matters that I must examine…$"
 
 MossdeepCity_SpaceCenter_2F_Text_StevenThankYouComeSeeMeAtHome:
 	tm_de 2207
-	.string "STEVEN: Whew, that was too tense.\n"
+	.string "{TM_NAME}STEVEN: Whew, that was too tense.\n"
 	.string "{PLAYER}{KUN}, thank you.\p"
 	.string "I have something to give you as\n"
 	.string "thanks for your support.\p"

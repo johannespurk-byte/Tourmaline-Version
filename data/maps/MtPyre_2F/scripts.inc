@@ -71,7 +71,7 @@ MtPyre_2F_Text_MarkPostBattle:
 
 MtPyre_2F_Text_LukeIntro:
 	tm_de 2412
-	.string "LUKE: We're here on a dare.\p"
+	.string "{TM_NAME}LUKE: We're here on a dare.\p"
 	.string "Heheh, if I show her how cool I am,\n"
 	.string "she'll fall for me. I know it!\p"
 	.string "I know! I'll cream you and show her\n"
@@ -79,24 +79,24 @@ MtPyre_2F_Text_LukeIntro:
 
 MtPyre_2F_Text_LukeDefeat:
 	tm_de 2411
-	.string "LUKE: Whoopsie!$"
+	.string "{TM_NAME}LUKE: Whoopsie!$"
 
 MtPyre_2F_Text_LukePostBattle:
 	tm_de 2414
-	.string "LUKE: Well, we lost but that's okay!\n"
+	.string "{TM_NAME}LUKE: Well, we lost but that's okay!\n"
 	.string "I'm right here by your side.\l"
 	.string "We'll make it through this dare!$"
 
 MtPyre_2F_Text_LukeNotEnoughMons:
 	tm_de 2413
-	.string "LUKE: If you want to take me on,\n"
+	.string "{TM_NAME}LUKE: If you want to take me on,\n"
 	.string "bring some more POKéMON.\p"
 	.string "If you don't, I won't be able to show\n"
 	.string "off to my girl how cool I am!$"
 
 MtPyre_2F_Text_DezIntro:
 	tm_de 2405
-	.string "DEZ: I came here on a dare with my\n"
+	.string "{TM_NAME}DEZ: I came here on a dare with my\n"
 	.string "boyfriend.\p"
 	.string "It's really scary, but I'm with my\n"
 	.string "boyfriend. It's okay.\p"
@@ -105,16 +105,16 @@ MtPyre_2F_Text_DezIntro:
 
 MtPyre_2F_Text_DezDefeat:
 	tm_de 2404
-	.string "DEZ: Waaaah! I'm scared!$"
+	.string "{TM_NAME}DEZ: Waaaah! I'm scared!$"
 
 MtPyre_2F_Text_DezPostBattle:
 	tm_de 2407
-	.string "DEZ: We're lovey-dovey, so we don't\n"
+	.string "{TM_NAME}DEZ: We're lovey-dovey, so we don't\n"
 	.string "care if we lose!$"
 
 MtPyre_2F_Text_DezNotEnoughMons:
 	tm_de 2406
-	.string "DEZ: If you want to challenge us, you\n"
+	.string "{TM_NAME}DEZ: If you want to challenge us, you\n"
 	.string "should bring at least two POKéMON.\p"
 	.string "My boyfriend's strong.\n"
 	.string "Just one POKéMON won't do at all.$"

@@ -358,7 +358,7 @@ CeruleanCity_EventScript_GymSign::
 	end
 
 CeruleanCity_Text_RivalIntro::
-	.string "{RIVAL}: Yo! {PLAYER}!\p"
+	.string "{TM_NAME}{RIVAL}: Yo! {PLAYER}!\p"
 	.string "You're still struggling along back\n"
 	.string "here?\p"
 	.string "I'm doing great! I caught a bunch\n"
@@ -372,7 +372,7 @@ CeruleanCity_Text_RivalDefeat::
 	.string "You won already!$"
 
 CeruleanCity_Text_RivalPostBattle::
-	.string "{RIVAL}: Hey, guess what?\p"
+	.string "{TM_NAME}{RIVAL}: Hey, guess what?\p"
 	.string "I went to BILL's and got him to\n"
 	.string "show me his rare POKéMON.\p"
 	.string "That added a lot of pages to my\n"
@@ -410,7 +410,7 @@ CeruleanCity_Text_GruntIntro::
 	.string "Don't you believe me?{PLAY_BGM}{MUS_RG_ENCOUNTER_ROCKET}$"
 
 CeruleanCity_Text_GruntDefeat::
-	.string "GRUNT: Stop! I give up!\n"
+	.string "{TM_NAME}GRUNT: Stop! I give up!\n"
 	.string "I'll leave quietly!$"
 
 CeruleanCity_Text_OkayIllReturnStolenTM::

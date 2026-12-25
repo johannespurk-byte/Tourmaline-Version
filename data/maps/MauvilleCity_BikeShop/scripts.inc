@@ -185,19 +185,19 @@ MauvilleCity_BikeShop_Text_RydelGreeting:
 
 MauvilleCity_BikeShop_Text_DidYouComeFromFarAway:
 	tm_de 1754
-	.string "RYDEL: Your RUNNING SHOES…\n"
+	.string "{TM_NAME}RYDEL: Your RUNNING SHOES…\n"
 	.string "They're awfully filthy.\p"
 	.string "Did you come from far away?$"
 
 MauvilleCity_BikeShop_Text_GuessYouDontNeedBike:
 	tm_de 1758
-	.string "RYDEL: Is that right?\p"
+	.string "{TM_NAME}RYDEL: Is that right?\p"
 	.string "Then, I guess you have no need for\n"
 	.string "any of my BIKES.$"
 
 MauvilleCity_BikeShop_Text_ExplainBikesChooseWhichOne:
 	tm_de 1757
-	.string "RYDEL: Hm, hm… … … … …\p"
+	.string "{TM_NAME}RYDEL: Hm, hm… … … … …\p"
 	.string "You're saying that you came all this\n"
 	.string "way from LITTLEROOT?\p"
 	.string "My goodness!\n"
@@ -230,17 +230,17 @@ MauvilleCity_BikeShop_Text_ChoseAcroBike:
 
 MauvilleCity_BikeShop_Text_ComeBackToSwitchBikes:
 	tm_de 1753
-	.string "RYDEL: If you get the urge to switch\n"
+	.string "{TM_NAME}RYDEL: If you get the urge to switch\n"
 	.string "BIKES, just come see me!$"
 
 MauvilleCity_BikeShop_Text_WantToSwitchBikes:
 	tm_de 1769
-	.string "RYDEL: Oh? Were you thinking about\n"
+	.string "{TM_NAME}RYDEL: Oh? Were you thinking about\n"
 	.string "switching BIKES?$"
 
 MauvilleCity_BikeShop_Text_IllSwitchBikes:
 	tm_de 1763
-	.string "RYDEL: Okay, no problem!\n"
+	.string "{TM_NAME}RYDEL: Okay, no problem!\n"
 	.string "I'll switch BIKES for you!$"
 
 MauvilleCity_BikeShop_Text_ExchangedMachForAcro:
@@ -255,7 +255,7 @@ MauvilleCity_BikeShop_Text_ExchangedAcroForMach:
 
 MauvilleCity_BikeShop_Text_HappyYouLikeIt:
 	tm_de 1760
-	.string "RYDEL: Good, good!\n"
+	.string "{TM_NAME}RYDEL: Good, good!\n"
 	.string "I'm happy that you like it!$"
 
 MauvilleCity_BikeShop_Text_OhYourBikeIsInPC:

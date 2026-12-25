@@ -379,7 +379,7 @@ CoraliaIsle_SouthBeach_Text_Stand:
 
 CoraliaIsle_SouthBeach_Text_Krabby1:
 	tm_de 466
-	.string "KRABBY: Kookie, kook!\p"
+	.string "{TM_NAME}KRABBY: Kookie, kook!\p"
 	.string "It raises its claws and blows\n"
 	.string "bubbles.$"
 
@@ -395,7 +395,7 @@ CoraliaIsle_SouthBeach_Text_Krabby3:
 
 CoraliaIsle_SouthBeach_Text_Wingull:
 	tm_de 484
-	.string "WINGULL: Pihyoh!\p"
+	.string "{TM_NAME}WINGULL: Pihyoh!\p"
 	.string "It's staring at your BAG. Does it\n"
 	.string "smell the ice cream?$"
 

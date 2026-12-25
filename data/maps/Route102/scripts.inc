@@ -75,7 +75,7 @@ Route102_EventScript_Allen::
 
 Route102_Text_WatchMeCatchPokemon:
 	tm_de 2784
-	.string "WALLY: {PLAYER}…\n"
+	.string "{TM_NAME}WALLY: {PLAYER}…\n"
 	.string "POKéMON hide in tall grass like this,\l"
 	.string "don't they?\p"
 	.string "Please watch me and see if I can\n"
@@ -84,7 +84,7 @@ Route102_Text_WatchMeCatchPokemon:
 
 Route102_Text_WallyIDidIt:
 	tm_de 2783
-	.string "WALLY: I did it… It's my…\n"
+	.string "{TM_NAME}WALLY: I did it… It's my…\n"
 	.string "My POKéMON!$"
 
 Route102_Text_LetsGoBack:

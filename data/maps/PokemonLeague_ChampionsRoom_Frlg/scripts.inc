@@ -225,7 +225,7 @@ PokemonLeague_ChampionsRoom_Movement_RivalWatchOakEnter::
 	step_end
 
 PokemonLeague_ChampionsRoom_Text_Intro::
-	.string "{RIVAL}: Hey, {PLAYER}!\p"
+	.string "{TM_NAME}{RIVAL}: Hey, {PLAYER}!\p"
 	.string "I was looking forward to seeing\n"
 	.string "you, {PLAYER}.\p"
 	.string "My rival should be strong to keep\n"
@@ -243,7 +243,7 @@ PokemonLeague_ChampionsRoom_Text_Intro::
 	.string "the world!$"
 
 PokemonLeague_ChampionsRoom_Text_RematchIntro::
-	.string "{RIVAL}: Hey, {PLAYER}!\p"
+	.string "{TM_NAME}{RIVAL}: Hey, {PLAYER}!\p"
 	.string "You came back, {PLAYER}!\n"
 	.string "Hahah, that is so great!\p"
 	.string "My rival should be strong to keep\n"
@@ -290,10 +290,10 @@ PokemonLeague_ChampionsRoom_Text_PostBattle::
 	.string "Although I don't like to admit it…$"
 
 PokemonLeague_ChampionsRoom_Text_OakPlayer::
-	.string "OAK: {PLAYER}!$"
+	.string "{TM_NAME}OAK: {PLAYER}!$"
 
 PokemonLeague_ChampionsRoom_Text_OakCongratulations::
-	.string "OAK: So, you've won!\n"
+	.string "{TM_NAME}OAK: So, you've won!\n"
 	.string "Sincerely, congratulations!\p"
 	.string "You're the new POKéMON LEAGUE\n"
 	.string "CHAMPION!\p"
@@ -303,7 +303,7 @@ PokemonLeague_ChampionsRoom_Text_OakCongratulations::
 	.string "{PLAYER}, you have come of age!$"
 
 PokemonLeague_ChampionsRoom_Text_OakImDisappointedRival::
-	.string "OAK: {RIVAL}…\n"
+	.string "{TM_NAME}OAK: {RIVAL}…\n"
 	.string "I'm disappointed in you.\p"
 	.string "I came when I heard you'd beaten\n"
 	.string "the ELITE FOUR.\p"
@@ -317,7 +317,7 @@ PokemonLeague_ChampionsRoom_Text_OakImDisappointedRival::
 	.string "become a CHAMP again!$"
 
 PokemonLeague_ChampionsRoom_Text_OakPlayerComeWithMe::
-	.string "OAK: {PLAYER}.\p"
+	.string "{TM_NAME}OAK: {PLAYER}.\p"
 	.string "You understand that your victory\n"
 	.string "was not just your own doing.\p"
 	.string "The bond you share with your\n"

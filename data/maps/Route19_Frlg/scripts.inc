@@ -125,37 +125,37 @@ Route19_Text_RouteSign::
 	.string "FUCHSIA CITY - SEAFOAM ISLANDS$"
 
 Route19_Text_LiaIntro::
-	.string "LIA: I'm looking after my brother.\n"
+	.string "{TM_NAME}LIA: I'm looking after my brother.\n"
 	.string "He just became a TRAINER.$"
 
 Route19_Text_LiaDefeat::
-	.string "LIA: That's no way to treat my\n"
+	.string "{TM_NAME}LIA: That's no way to treat my\n"
 	.string "little brother!$"
 
 Route19_Text_LiaPostBattle::
-	.string "LIA: Do you have a younger\n"
+	.string "{TM_NAME}LIA: Do you have a younger\n"
 	.string "brother?\p"
 	.string "I hope you're teaching him all\n"
 	.string "sorts of things.$"
 
 Route19_Text_LiaNotEnoughMons::
-	.string "LIA: I want to battle together\n"
+	.string "{TM_NAME}LIA: I want to battle together\n"
 	.string "with my little brother.\p"
 	.string "Don't you have two POKéMON?$"
 
 Route19_Text_LucIntro::
-	.string "LUC: My big sis taught me how\n"
+	.string "{TM_NAME}LUC: My big sis taught me how\n"
 	.string "to swim and train POKéMON.$"
 
 Route19_Text_LucDefeat::
-	.string "LUC: Oh, wow!\n"
+	.string "{TM_NAME}LUC: Oh, wow!\n"
 	.string "Someone tougher than my big sis!$"
 
 Route19_Text_LucPostBattle::
-	.string "LUC: My big sis is strong and nice.\n"
+	.string "{TM_NAME}LUC: My big sis is strong and nice.\n"
 	.string "I think she's awesome!$"
 
 Route19_Text_LucNotEnoughMons::
-	.string "LUC: I don't want to if I can't\n"
+	.string "{TM_NAME}LUC: I don't want to if I can't\n"
 	.string "battle you with my big sis.\p"
 	.string "Don't you have two POKéMON?$"

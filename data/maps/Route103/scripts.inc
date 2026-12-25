@@ -312,7 +312,7 @@ Route103_EventScript_Isabelle::
 
 Route103_Text_MayRoute103Pokemon:
 	tm_de 2821
-	.string "MAY: Let's see… The POKéMON found\n"
+	.string "{TM_NAME}MAY: Let's see… The POKéMON found\n"
 	.string "on ROUTE 103 include…$"
 
 Route103_Text_MayLetsBattle:
@@ -332,7 +332,7 @@ Route103_Text_MayDefeated:
 
 Route103_Text_MayTimeToHeadBack:
 	tm_de 2823
-	.string "MAY: I think I know why my dad has\n"
+	.string "{TM_NAME}MAY: I think I know why my dad has\n"
 	.string "an eye out for you now.\p"
 	.string "I mean, you just got that POKéMON,\n"
 	.string "but it already likes you.\p"
@@ -343,7 +343,7 @@ Route103_Text_MayTimeToHeadBack:
 
 Route103_Text_BrendanRoute103Pokemon:
 	tm_de 2799
-	.string "BRENDAN: Okay, so it's this one and\n"
+	.string "{TM_NAME}BRENDAN: Okay, so it's this one and\n"
 	.string "that one that live on ROUTE 103…$"
 
 Route103_Text_BrendanLetsBattle:
@@ -361,7 +361,7 @@ Route103_Text_BrendanDefeated:
 
 Route103_Text_BrendanTimeToHeadBack:
 	tm_de 2801
-	.string "BRENDAN: I think I get it.\n"
+	.string "{TM_NAME}BRENDAN: I think I get it.\n"
 	.string "I think I know why my dad has his eye\l"
 	.string "out for you now.\p"
 	.string "Look, your POKéMON already likes you,\n"
@@ -389,7 +389,7 @@ Route103_Text_RouteSign:
 
 Route103_Text_MaySeeYou:
 	tm_de 2822
-	.string "MAY: I think I know why my dad has\n"
+	.string "{TM_NAME}MAY: I think I know why my dad has\n"
 	.string "an eye out for you now.\p"
 	.string "You've only just got your POKéMON, and\n"
 	.string "it likes you already!\p"
@@ -398,7 +398,7 @@ Route103_Text_MaySeeYou:
 
 Route103_Text_BrendanSeeYou:
 	tm_de 2800
-	.string "BRENDAN: I think I get it now. I know\n"
+	.string "{TM_NAME}BRENDAN: I think I get it now. I know\n"
 	.string "why my dad has his eye on you.\p"
 	.string "You've only just got your POKéMON, and\n"
 	.string "it likes you already!\p"

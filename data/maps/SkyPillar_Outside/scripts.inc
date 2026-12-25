@@ -142,7 +142,7 @@ SkyPillar_Outside_Text_DoorIsClosed:
 
 SkyPillar_Outside_Text_OpenedDoorToSkyPillar:
 	tm_de 4903
-	.string "WALLACE: Oh, my, I'm terribly sorry!\p"
+	.string "{TM_NAME}WALLACE: Oh, my, I'm terribly sorry!\p"
 	.string "In my haste, I didn't notice that\n"
 	.string "I'd left you behind!\p"
 	.string "I've opened the locked door of\n"
@@ -151,18 +151,18 @@ SkyPillar_Outside_Text_OpenedDoorToSkyPillar:
 
 SkyPillar_Outside_Text_EarthquakeNotMomentToWaste:
 	tm_de 4901
-	.string "WALLACE: It's an earthquake!\p"
+	.string "{TM_NAME}WALLACE: It's an earthquake!\p"
 	.string "There's not a moment to waste!\n"
 	.string "We've got to hurry!$"
 
 SkyPillar_Outside_Text_SituationGettingWorse:
 	tm_de 4904
-	.string "WALLACE: Hmm…\n"
+	.string "{TM_NAME}WALLACE: Hmm…\n"
 	.string "The situation is getting worse…$"
 
 SkyPillar_Outside_Text_GotToGoBackForSootopolis:
 	tm_de 4902
-	.string "WALLACE: This isn't good…\p"
+	.string "{TM_NAME}WALLACE: This isn't good…\p"
 	.string "The weather distortion is spreading\n"
 	.string "even here…\p"
 	.string "{PLAYER}{KUN}.\p"

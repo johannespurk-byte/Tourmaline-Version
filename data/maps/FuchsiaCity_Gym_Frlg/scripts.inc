@@ -90,7 +90,7 @@ FuchsiaCity_Gym_EventScript_GymStatuePostVictory::
 	end
 
 FuchsiaCity_Gym_Text_KogaIntro::
-	.string "KOGA: Fwahahaha!\p"
+	.string "{TM_NAME}KOGA: Fwahahaha!\p"
 	.string "A mere child like you dares to\n"
 	.string "challenge me?\p"
 	.string "The very idea makes me shiver\n"

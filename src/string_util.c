@@ -414,6 +414,7 @@ u8 *StringExpandPlaceholders(u8 *dest, const u8 *src)
                 if (Tourmaline_IsGerman())
                     src = Tourmaline_SkipEnglish(src);
                 break;
+            case EXT_CTRL_CODE_TM_NAME:
             case EXT_CTRL_CODE_RESET_FONT:
             case EXT_CTRL_CODE_PAUSE_UNTIL_PRESS:
             case EXT_CTRL_CODE_FILL_WINDOW:
@@ -760,6 +761,7 @@ u8 GetExtCtrlCodeLength(u8 code)
         [EXT_CTRL_CODE_TEXT_COLORS]            = 4,
         [EXT_CTRL_CODE_TM_LANG]                = 4,
         [EXT_CTRL_CODE_TM_DE]                  = 1,
+        [EXT_CTRL_CODE_TM_NAME]                = 1,
     };
 
     u8 length = 0;

@@ -315,7 +315,7 @@ FortreeCity_Gym_Text_GymStatueCertified:
 
 FortreeCity_Gym_Text_WinonaPreRematch:
 	tm_de 754
-	.string "WINONA: We humans can never escape\n"
+	.string "{TM_NAME}WINONA: We humans can never escape\n"
 	.string "gravity's pull on the ground.\p"
 	.string "But by striving for excellence,\n"
 	.string "we have the power to soar!\p"
@@ -330,7 +330,7 @@ FortreeCity_Gym_Text_WinonaRematchDefeat:
 
 FortreeCity_Gym_Text_WinonaPostRematch:
 	tm_de 753
-	.string "WINONA: Even though I have lost,\n"
+	.string "{TM_NAME}WINONA: Even though I have lost,\n"
 	.string "the wings of my heart remain unbroken.\p"
 	.string "I can rise and soar again and\n"
 	.string "yet again.\p"
@@ -338,7 +338,7 @@ FortreeCity_Gym_Text_WinonaPostRematch:
 
 FortreeCity_Gym_Text_WinonaRematchNeedTwoMons:
 	tm_de 756
-	.string "WINONA: We humans can never escape\n"
+	.string "{TM_NAME}WINONA: We humans can never escape\n"
 	.string "gravity's pull on the ground.\p"
 	.string "But by striving for excellence,\n"
 	.string "we have the power to soar!\p"

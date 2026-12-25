@@ -213,7 +213,7 @@ RustboroCity_DevonCorp_3F_Text_MrStoneIHaveFavor:
 
 RustboroCity_DevonCorp_3F_Text_MrStoneWantYouToHaveThis:
 	tm_de 4533
-	.string "MR. STONE: Now, you should know that\n"
+	.string "{TM_NAME}MR. STONE: Now, you should know that\n"
 	.string "I am a great PRESIDENT.\p"
 	.string "So, I'd never be so cheap as to ask\n"
 	.string "a favor for nothing in return.\p"
@@ -225,7 +225,7 @@ RustboroCity_DevonCorp_3F_Text_ReceivedPokenav:
 
 RustboroCity_DevonCorp_3F_Text_MrStoneExplainPokenavRestUp:
 	tm_de 4530
-	.string "MR. STONE: That device…\p"
+	.string "{TM_NAME}MR. STONE: That device…\p"
 	.string "It's a POKéMON NAVIGATOR, or POKéNAV\n"
 	.string "for short.\p"
 	.string "It's an indispensable tool for any\n"
@@ -241,23 +241,23 @@ RustboroCity_DevonCorp_3F_Text_MrStoneExplainPokenavRestUp:
 
 RustboroCity_DevonCorp_3F_Text_MrStoneGoWithCautionAndCare:
 	tm_de 4531
-	.string "MR. STONE: Well, then, {PLAYER}{KUN},\n"
+	.string "{TM_NAME}MR. STONE: Well, then, {PLAYER}{KUN},\n"
 	.string "go with caution and care!$"
 
 RustboroCity_DevonCorp_3F_Text_CountingOnYou:
 	tm_de 4528
-	.string "MR. STONE: I'm counting on you!$"
+	.string "{TM_NAME}MR. STONE: I'm counting on you!$"
 
 RustboroCity_DevonCorp_3F_Text_ThankYouForDeliveringLetter:
 	tm_de 4539
-	.string "MR. STONE: You delivered my LETTER?\n"
+	.string "{TM_NAME}MR. STONE: You delivered my LETTER?\n"
 	.string "Thank you kindly!\p"
 	.string "This is my way of thanking you.\n"
 	.string "It should help you, a TRAINER.$"
 
 RustboroCity_DevonCorp_3F_Text_ExplainExpShare:
 	tm_de 4529
-	.string "MR. STONE: A POKéMON holding that\n"
+	.string "{TM_NAME}MR. STONE: A POKéMON holding that\n"
 	.string "EXP. SHARE will be given some of the\l"
 	.string "EXP Points from battle.\p"
 	.string "It will get EXP Points even if it didn't\n"
@@ -267,7 +267,7 @@ RustboroCity_DevonCorp_3F_Text_ExplainExpShare:
 
 RustboroCity_DevonCorp_3F_Text_NotFamiliarWithTrends:
 	tm_de 4534
-	.string "MR. STONE: Since my youth, I've immersed\n"
+	.string "{TM_NAME}MR. STONE: Since my youth, I've immersed\n"
 	.string "myself in work.\p"
 	.string "Consequently, I'm not familiar with\n"
 	.string "trends and that sort of thing.\p"

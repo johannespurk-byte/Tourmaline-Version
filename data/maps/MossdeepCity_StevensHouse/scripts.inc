@@ -149,7 +149,7 @@ MossdeepCity_StevensHouse_EventScript_DiveItemBall::
 
 MossdeepCity_StevensHouse_Text_YouveEarnedHMDive:
 	tm_de 2223
-	.string "STEVEN: {PLAYER}{KUN}…\p"
+	.string "{TM_NAME}STEVEN: {PLAYER}{KUN}…\p"
 	.string "As you can see, there's not much here,\n"
 	.string "but this is my home.\p"
 	.string "Thank you for all that you've done.\p"
@@ -160,7 +160,7 @@ MossdeepCity_StevensHouse_Text_YouveEarnedHMDive:
 
 MossdeepCity_StevensHouse_Text_ExplainDive:
 	tm_de 2216
-	.string "STEVEN: While you're using SURF, you\n"
+	.string "{TM_NAME}STEVEN: While you're using SURF, you\n"
 	.string "should notice dark patches of water.\p"
 	.string "Use DIVE if you come to deep water\n"
 	.string "like it. You'll drop to the seafloor.\p"
@@ -171,7 +171,7 @@ MossdeepCity_StevensHouse_Text_ExplainDive:
 
 MossdeepCity_StevensHouse_Text_UnderwateCavernBetweenMossdeepSootopolis:
 	tm_de 2222
-	.string "STEVEN: Apparently, there's an\n"
+	.string "{TM_NAME}STEVEN: Apparently, there's an\n"
 	.string "underwater cavern between\l"
 	.string "MOSSDEEP and SOOTOPOLIS.\p"
 	.string "You know, the one that CAPT. STERN\n"

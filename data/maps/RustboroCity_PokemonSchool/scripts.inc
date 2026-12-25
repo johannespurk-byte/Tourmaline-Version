@@ -335,13 +335,13 @@ RustboroCity_PokemonSchool_Text_ScottMetAlreadyCut:
 
 RustboroCity_PokemonSchool_Text_StudentTalentLevelUnknown:
 	tm_de 4623
-	.string "SCOTT: Hmm…\p"
+	.string "{TM_NAME}SCOTT: Hmm…\p"
 	.string "The talent levels of the students here\n"
 	.string "are unknown. The potential's there.$"
 
 RustboroCity_PokemonSchool_Text_ScottStoneBadge:
 	tm_de 4622
-	.string "SCOTT: Oh, what's that?\p"
+	.string "{TM_NAME}SCOTT: Oh, what's that?\p"
 	.string "It's a STONE BADGE, isn't it?\n"
 	.string "That's pretty impressive, I'd say.\p"
 	.string "But, you know, I would've loved to see\n"

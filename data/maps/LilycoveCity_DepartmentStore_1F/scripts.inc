@@ -160,7 +160,7 @@ LilycoveCity_DepartmentStore_1F_Text_BuyingSomethingForAzumarill:
 
 LilycoveCity_DepartmentStore_1F_Text_Azumarill:
 	tm_de 1064
-	.string "AZUMARILL: Maririroo!$"
+	.string "{TM_NAME}AZUMARILL: Maririroo!$"
 
 LilycoveCity_DepartmentStore_1F_Text_FloorNamesSign:
 	tm_de 1067

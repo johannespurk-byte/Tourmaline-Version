@@ -51,76 +51,76 @@ AbandonedShip_Rooms2_1F_EventScript_Garrison::
 
 AbandonedShip_Rooms2_1F_Text_DanIntro:
 	tm_de 20
-	.string "DAN: While searching for treasures,\n"
+	.string "{TM_NAME}DAN: While searching for treasures,\n"
 	.string "we discovered a TRAINER!$"
 
 AbandonedShip_Rooms2_1F_Text_DanDefeat:
 	tm_de 19
-	.string "DAN: We couldn't win even though\n"
+	.string "{TM_NAME}DAN: We couldn't win even though\n"
 	.string "we worked together…$"
 
 AbandonedShip_Rooms2_1F_Text_DanPostBattle:
 	tm_de 22
-	.string "DAN: We can't find any treasures…\n"
+	.string "{TM_NAME}DAN: We can't find any treasures…\n"
 	.string "I wonder if someone got them already?$"
 
 AbandonedShip_Rooms2_1F_Text_DanNotEnoughMons:
 	tm_de 21
-	.string "DAN: You don't even have two POKéMON.\n"
+	.string "{TM_NAME}DAN: You don't even have two POKéMON.\n"
 	.string "You can't expect to beat us like that.$"
 
 AbandonedShip_Rooms2_1F_Text_KiraIntro:
 	tm_de 34
-	.string "KIRA: Oh?\n"
+	.string "{TM_NAME}KIRA: Oh?\n"
 	.string "We were searching for treasures.\l"
 	.string "But we discovered a TRAINER instead!$"
 
 AbandonedShip_Rooms2_1F_Text_KiraDefeat:
 	tm_de 33
-	.string "KIRA: Ooh, so strong!$"
+	.string "{TM_NAME}KIRA: Ooh, so strong!$"
 
 AbandonedShip_Rooms2_1F_Text_KiraPostBattle:
 	tm_de 36
-	.string "KIRA: Where could the treasures be?\p"
+	.string "{TM_NAME}KIRA: Where could the treasures be?\p"
 	.string "I've already decided what I'm buying\n"
 	.string "when we find the treasures!$"
 
 AbandonedShip_Rooms2_1F_Text_KiraNotEnoughMons:
 	tm_de 35
-	.string "KIRA: Oh, you don't have two POKéMON?\n"
+	.string "{TM_NAME}KIRA: Oh, you don't have two POKéMON?\n"
 	.string "We'll have to battle some other time!$"
 
 AbandonedShip_Rooms2_1F_Text_KiraRegister:
 	tm_de 38
-	.string "KIRA: Oh, you make me so angry!\n"
+	.string "{TM_NAME}KIRA: Oh, you make me so angry!\n"
 	.string "I'm going to register you for that!$"
 
 AbandonedShip_Rooms2_1F_Text_DanRematchIntro:
 	tm_de 25
-	.string "DAN: We've been searching for\n"
+	.string "{TM_NAME}DAN: We've been searching for\n"
 	.string "treasures all this time.\p"
 	.string "Our POKéMON have grown stronger, too.\n"
 	.string "Let us show you, okay?$"
 
 AbandonedShip_Rooms2_1F_Text_DanRematchDefeat:
 	tm_de 24
-	.string "DAN: You're strong, as usual!$"
+	.string "{TM_NAME}DAN: You're strong, as usual!$"
 
 AbandonedShip_Rooms2_1F_Text_DanPostRematch:
 	tm_de 23
-	.string "DAN: We can't find any treasures,\n"
+	.string "{TM_NAME}DAN: We can't find any treasures,\n"
 	.string "we lose at POKéMON…\p"
 	.string "I want to go home… But if I say that,\n"
 	.string "she gets all angry with me…$"
 
 AbandonedShip_Rooms2_1F_Text_DanRematchNotEnoughMons:
 	tm_de 26
-	.string "DAN: You don't even have two POKéMON.\n"
+	.string "{TM_NAME}DAN: You don't even have two POKéMON.\n"
 	.string "You can't expect to beat us like that.$"
 
 AbandonedShip_Rooms2_1F_Text_KiraRematchIntro:
 	tm_de 40
-	.string "KIRA: Oh? We meet again!\p"
+	.string "{TM_NAME}KIRA: Oh? We meet again!\p"
 	.string "Just like us, you still haven't given up\n"
 	.string "searching for treasures, have you?\p"
 	.string "Want to make it so the loser has\n"
@@ -128,17 +128,17 @@ AbandonedShip_Rooms2_1F_Text_KiraRematchIntro:
 
 AbandonedShip_Rooms2_1F_Text_KiraRematchDefeat:
 	tm_de 39
-	.string "KIRA: Oh, we lost again…$"
+	.string "{TM_NAME}KIRA: Oh, we lost again…$"
 
 AbandonedShip_Rooms2_1F_Text_KiraPostRematch:
 	tm_de 37
-	.string "KIRA: We're not leaving until we raise\n"
+	.string "{TM_NAME}KIRA: We're not leaving until we raise\n"
 	.string "our POKéMON some more and we find\l"
 	.string "the treasures here!$"
 
 AbandonedShip_Rooms2_1F_Text_KiraRematchNotEnoughMons:
 	tm_de 41
-	.string "KIRA: Oh, you don't have two POKéMON?\n"
+	.string "{TM_NAME}KIRA: Oh, you don't have two POKéMON?\n"
 	.string "We'll have to battle some other time!$"
 
 AbandonedShip_Rooms2_1F_Text_JaniIntro:

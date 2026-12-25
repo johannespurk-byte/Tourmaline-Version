@@ -106,20 +106,20 @@ CoraliaIsle_WestBeach_EventScript_BottleRead::
 
 CoraliaIsle_WestBeach_Text_Palossand:
 	tm_de 527
-	.string "PALOSSAND: Saaaand…\p"
+	.string "{TM_NAME}PALOSSAND: Saaaand…\p"
 	.string "The big castle bows its tower. It\n"
 	.string "seems to be proud of its little\l"
 	.string "ones.$"
 
 CoraliaIsle_WestBeach_Text_Sandygast1:
 	tm_de 528
-	.string "SANDYGAST: Gast?\p"
+	.string "{TM_NAME}SANDYGAST: Gast?\p"
 	.string "The little shovel on its head turns\n"
 	.string "towards you.$"
 
 CoraliaIsle_WestBeach_Text_Sandygast2:
 	tm_de 529
-	.string "SANDYGAST: Sssandy!\p"
+	.string "{TM_NAME}SANDYGAST: Sssandy!\p"
 	.string "Don't put your hand into its mouth…$"
 
 CoraliaIsle_WestBeach_Text_Sandygast3:

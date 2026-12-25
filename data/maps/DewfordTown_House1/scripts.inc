@@ -35,5 +35,5 @@ DewfordTown_House1_Text_LifeGoesSlowlyOnIsland:
 
 DewfordTown_House1_Text_Zigzagoon:
 	tm_de 597
-	.string "ZIGZAGOON: Guguuh!$"
+	.string "{TM_NAME}ZIGZAGOON: Guguuh!$"
 

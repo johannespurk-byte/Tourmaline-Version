@@ -47,7 +47,7 @@ Route114_LanettesHouse_EventScript_PC::
 
 Route114_LanettesHouse_Text_EverythingClutteredKeepThis:
 	tm_de 3578
-	.string "LANETTE: Oh! {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}LANETTE: Oh! {PLAYER}{KUN}!\p"
 	.string "I'm sorry everything is so cluttered…\n"
 	.string "When I get engrossed in research,\l"
 	.string "things end up this way…\p"

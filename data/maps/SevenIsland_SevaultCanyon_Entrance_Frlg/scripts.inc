@@ -58,37 +58,37 @@ SevenIsland_SevaultCanyon_Entrance_Text_MadelinePostBattle::
 	.string "kindness, they'll understand.$"
 
 SevenIsland_SevaultCanyon_Entrance_Text_EveIntro::
-	.string "EVE: I'll team up with JON and\n"
+	.string "{TM_NAME}EVE: I'll team up with JON and\n"
 	.string "battle together.$"
 
 SevenIsland_SevaultCanyon_Entrance_Text_EveDefeat::
-	.string "EVE: Me and JON, we lost.\n"
+	.string "{TM_NAME}EVE: Me and JON, we lost.\n"
 	.string "Ehehe.$"
 
 SevenIsland_SevaultCanyon_Entrance_Text_EvePostBattle::
-	.string "EVE: I'm going to work harder with\n"
+	.string "{TM_NAME}EVE: I'm going to work harder with\n"
 	.string "JON.$"
 
 SevenIsland_SevaultCanyon_Entrance_Text_EveNotEnoughMons::
-	.string "EVE: I want to team up with JON\n"
+	.string "{TM_NAME}EVE: I want to team up with JON\n"
 	.string "when I battle you.\p"
 	.string "Come back with two POKéMON, okay?$"
 
 SevenIsland_SevaultCanyon_Entrance_Text_JonIntro::
-	.string "JON: When I'm with EVE, it feels\n"
+	.string "{TM_NAME}JON: When I'm with EVE, it feels\n"
 	.string "like we could never lose.$"
 
 SevenIsland_SevaultCanyon_Entrance_Text_JonDefeat::
-	.string "JON: When I'm with EVE,\n"
+	.string "{TM_NAME}JON: When I'm with EVE,\n"
 	.string "it doesn't feel like I've lost!$"
 
 SevenIsland_SevaultCanyon_Entrance_Text_JonPostBattle::
-	.string "JON: When I'm with EVE, I feel\n"
+	.string "{TM_NAME}JON: When I'm with EVE, I feel\n"
 	.string "giddy whether I win or lose.\p"
 	.string "It's magical!$"
 
 SevenIsland_SevaultCanyon_Entrance_Text_JonNotEnoughMons::
-	.string "JON: If it's with EVE, I'll be\n"
+	.string "{TM_NAME}JON: If it's with EVE, I'll be\n"
 	.string "happy to battle with you.\p"
 	.string "So, I'd like to make it a\n"
 	.string "two-on-two battle, if I may.$"

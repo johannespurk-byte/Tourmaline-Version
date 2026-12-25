@@ -348,7 +348,7 @@ Route25_SeaCottage_Text_NoPleaseBeautiful::
 	.string "All right!$"
 
 Route25_SeaCottage_Text_ThanksBudTakeThis::
-	.string "BILL: Yeehah!\n"
+	.string "{TM_NAME}BILL: Yeehah!\n"
 	.string "Thanks, bud! I owe you one!\p"
 	.string "So, did you come to see my\n"
 	.string "POKéMON collection?\p"
@@ -358,7 +358,7 @@ Route25_SeaCottage_Text_ThanksBudTakeThis::
 	.string "Oh, here, maybe this'll do.$"
 
 Route25_SeaCottage_Text_ThanksLadyTakeThis::
-	.string "BILL: Yeehah!\n"
+	.string "{TM_NAME}BILL: Yeehah!\n"
 	.string "Thanks, lady! I owe you one!\p"
 	.string "So, did you come to see my\n"
 	.string "POKéMON collection?\p"
@@ -385,7 +385,7 @@ Route25_SeaCottage_Text_SSAnnePartyYouGoInstead::
 	.string "Go on and have a good time.$"
 
 Route25_SeaCottage_Text_CheckOutRareMonsOnPC::
-	.string "BILL: Feel like checking out some\n"
+	.string "{TM_NAME}BILL: Feel like checking out some\n"
 	.string "of my rare POKéMON on my PC?\p"
 	.string "Go on, check out my PC.$"
 

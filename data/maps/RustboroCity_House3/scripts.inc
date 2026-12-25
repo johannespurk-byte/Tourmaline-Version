@@ -36,5 +36,5 @@ RustboroCity_House3_Text_NamingPikachuPekachu:
 
 RustboroCity_House3_Text_Pekachu:
 	tm_de 4601
-	.string "PEKACHU: Peka!$"
+	.string "{TM_NAME}PEKACHU: Peka!$"
 

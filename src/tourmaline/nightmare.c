@@ -1,4 +1,5 @@
 #include "global.h"
+#include "field_name_box.h"
 #include "bg.h"
 #include "decompress.h"
 #include "gpu_regs.h"
@@ -72,7 +73,7 @@ static const struct Line sLines[] =
 {
     {{COMPOUND_STRING("…\nWhere are you? It is so dark here…"), COMPOUND_STRING("…\nWo bist du? Es ist so dunkel hier…")}, ACT_NONE},
     {{COMPOUND_STRING("Something is watching you…"), COMPOUND_STRING("Etwas beobachtet dich…")}, ACT_NONE},
-    {{COMPOUND_STRING("???: You belong to the darkness.\nYou will never wake up again…"), COMPOUND_STRING("???: Du gehörst der Dunkelheit.\nDu wirst nie wieder aufwachen…")}, ACT_APPEAR},
+    {{COMPOUND_STRING("You belong to the darkness.\nYou will never wake up again…"), COMPOUND_STRING("Du gehörst der Dunkelheit.\nDu wirst nie wieder aufwachen…")}, ACT_APPEAR},
     {{COMPOUND_STRING("The shadows are reaching for you!\nYou can't move!"), COMPOUND_STRING("Die Schatten greifen nach dir!\nDu kannst dich nicht bewegen!")}, ACT_GROW},
     {{COMPOUND_STRING("…A warm light…?"), COMPOUND_STRING("…Ein warmes Licht…?")}, ACT_LIGHT},
     {{COMPOUND_STRING("CRESSELIA has come to help you!"), COMPOUND_STRING("CRESSELIA kommt dir zu Hilfe!")}, ACT_RESCUE},
@@ -90,10 +91,11 @@ static const struct BgTemplate sBgTemplates[] =
 static const struct WindowTemplate sWindowTemplates[] =
 {
     {.bg = 0, .tilemapLeft = 1, .tilemapTop = 15, .width = 28, .height = 4, .paletteNum = 15, .baseBlock = 1},
+    {.bg = 0, .tilemapLeft = 1, .tilemapTop = 13, .width = 6, .height = 2, .paletteNum = 15, .baseBlock = 1 + 28 * 4}, // the name of the speaker
     DUMMY_WIN_TEMPLATE,
 };
 
-static const u16 sText_Pal[] = {RGB_BLACK, RGB_WHITE, RGB(9, 6, 14), RGB(24, 20, 30)};
+static const u16 sText_Pal[] = {RGB_BLACK, RGB_WHITE, RGB(9, 6, 14), RGB(24, 20, 30), RGB(7, 3, 12), RGB(17, 9, 25), RGB(11, 5, 18)};
 static const u8 sTextColor[] = {0, 1, 2};
 static const u8 sText_Arrow[] = _("{DOWN_ARROW}");
 
@@ -313,6 +315,16 @@ static void Print(const u8 *str)
     FillWindowPixelBuffer(0, PIXEL_FILL(0));
     AddTextPrinterParameterized4(0, FONT_NORMAL, 4, 1, 0, 0, sTextColor, GetPlayerTextSpeedDelay(), gStringVar4);
     CopyWindowToVram(0, COPYWIN_GFX);
+    if (sLines[sDream->line].act == ACT_APPEAR)
+    {
+        static const u8 sColorMap[16] = {[13] = 5, [14] = 6, [15] = 4};
+        Tourmaline_DrawNameWindow(1, COMPOUND_STRING("???"), sColorMap, sTextColor);
+    }
+    else
+    {
+        ClearWindowTilemap(1);
+        CopyWindowToVram(1, COPYWIN_MAP);
+    }
 }
 
 static void CB2_Nightmare(void)

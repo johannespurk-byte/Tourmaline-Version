@@ -199,7 +199,7 @@ SlateportCity_ContestHall_Text_ExplainTorment:
 @ Unused
 SlateportCity_ContestHall_Text_MCStepUpTakePartInContest:
 	tm_de 4920
-	.string "MC: Oh, my, my!\n"
+	.string "{TM_NAME}MC: Oh, my, my!\n"
 	.string "Now isn't that a dandy of a POKéMON?\p"
 	.string "Please! Do step right up and take\n"
 	.string "part in our splendid CONTESTS!\p"
@@ -209,7 +209,7 @@ SlateportCity_ContestHall_Text_MCStepUpTakePartInContest:
 @ Unused
 SlateportCity_ContestHall_Text_JudgeWouldntDoToMissContest:
 	tm_de 4919
-	.string "JUDGE: Well, hello there!\n"
+	.string "{TM_NAME}JUDGE: Well, hello there!\n"
 	.string "I see that you're a TRAINER!\p"
 	.string "Then, it just wouldn't do for you\n"
 	.string "to miss a POKéMON CONTEST!\p"

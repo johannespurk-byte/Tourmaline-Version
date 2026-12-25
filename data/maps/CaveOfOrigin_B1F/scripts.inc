@@ -86,13 +86,13 @@ CaveOfOrigin_B1F_Text_WallaceStory:
 
 CaveOfOrigin_B1F_Text_WhereIsRayquaza:
 	tm_de 271
-	.string "WALLACE: {PLAYER}{KUN}, do you perhaps\n"
+	.string "{TM_NAME}WALLACE: {PLAYER}{KUN}, do you perhaps\n"
 	.string "know where RAYQUAZA is now?\p"
 	.string "If you do, please tell me.$"
 
 CaveOfOrigin_B1F_Text_ButWereInCaveOfOrigin:
 	tm_de 266
-	.string "WALLACE: The CAVE OF ORIGIN?\p"
+	.string "{TM_NAME}WALLACE: The CAVE OF ORIGIN?\p"
 	.string "But that's right here!\n"
 	.string "I need you to do better than that!\p"
 	.string "Please, I need you to think about\n"
@@ -100,7 +100,7 @@ CaveOfOrigin_B1F_Text_ButWereInCaveOfOrigin:
 
 CaveOfOrigin_B1F_Text_OldLadyDidntMentionThat:
 	tm_de 268
-	.string "WALLACE: MT. PYRE?\p"
+	.string "{TM_NAME}WALLACE: MT. PYRE?\p"
 	.string "But when I met the old lady there\n"
 	.string "earlier, she made no mention of it.\p"
 	.string "I very much doubt that the old lady\n"
@@ -110,13 +110,13 @@ CaveOfOrigin_B1F_Text_OldLadyDidntMentionThat:
 
 CaveOfOrigin_B1F_Text_CantYouRememberSomehow:
 	tm_de 267
-	.string "WALLACE: Huh? You don't remember?\n"
+	.string "{TM_NAME}WALLACE: Huh? You don't remember?\n"
 	.string "Hmm… That's a problem…\p"
 	.string "Can't you remember somehow?$"
 
 CaveOfOrigin_B1F_Text_WellHeadToSkyPillar:
 	tm_de 270
-	.string "WALLACE: The SKY PILLAR?\p"
+	.string "{TM_NAME}WALLACE: The SKY PILLAR?\p"
 	.string "That's it!\n"
 	.string "It must be the SKY PILLAR!\p"
 	.string "{PLAYER}{KUN}, there's not a moment to lose!\n"

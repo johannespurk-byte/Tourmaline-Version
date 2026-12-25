@@ -462,7 +462,7 @@ DewfordTown_Gym_Text_GymStatueCertified:
 
 DewfordTown_Gym_Text_BrawlyPreRematch:
 	tm_de 540
-	.string "BRAWLY: A wave may draw back, but it\n"
+	.string "{TM_NAME}BRAWLY: A wave may draw back, but it\n"
 	.string "always returns to the shore.\p"
 	.string "A giant wave of a talent like you…\n"
 	.string "I knew you would return!\p"
@@ -476,13 +476,13 @@ DewfordTown_Gym_Text_BrawlyRematchDefeat:
 
 DewfordTown_Gym_Text_BrawlyPostRematch:
 	tm_de 539
-	.string "BRAWLY: Battling is vast and it's deep.\n"
+	.string "{TM_NAME}BRAWLY: Battling is vast and it's deep.\n"
 	.string "You can't see the bottom.\l"
 	.string "It's just like the sea of ETERNIA!$"
 
 DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons:
 	tm_de 542
-	.string "BRAWLY: A wave may draw back, but it\n"
+	.string "{TM_NAME}BRAWLY: A wave may draw back, but it\n"
 	.string "always returns to the shore.\p"
 	.string "A giant wave of a talent like you…\n"
 	.string "I knew you would return!\p"

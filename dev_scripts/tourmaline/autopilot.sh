@@ -7,6 +7,7 @@
 #   autopilot.sh 23 -> the nurse with a stop watch, PokeVial, Infinite Repel and Infinite Candy
 #   autopilot.sh 24 -> the start of the game: nightmare, house, CORALIA ISLE, LITTLEROOT and back, the way to MOSSGROVE
 #   autopilot.sh 26 -> the sights of CORALIA ISLE: camp fire, sand castles, waterfall, shops, visible wild POKéMON
+#   autopilot.sh 27 -> the names of speakers in the name box: dialogue, TV, a call, battles against pairs of trainers
 #   autopilot.sh 25 -> pictures of the menus, the code BEGINNING, flying to, fishing and surfing at CORALIA ISLE
 # Usage from the repo root. The copy lives in ~/tvap (kept for fast rebuilds).
 # APDIR=~/tvap2 APLOG=/tmp/ap2.log autopilot.sh ...: a second one at the same time
@@ -20,6 +21,9 @@ cd "$AP"; touch .histignore
 [ -n "$2" ] && head -c 131072 "$2" > autopilot.sav
 sed -i "1i #define TOURMALINE_AUTOPILOT $SCEN" include/global.h
 [ -n "$APDEF" ] && for d in $APDEF; do sed -i "1i #define ${d/=/ }" include/global.h; done
+[ "$SCEN" = 27 ] && for l in MossdeepCity_Gym_Text_ExplainCalmMind LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon LilycoveCity_PokemonCenter_1F_Text_Zigzagoon SlateportCity_Text_BigSmileForCamera PetalburgCity_Text_GymSign; do
+    grep -rl "^$l:" data --include=*.inc | xargs sed -i "s/^$l:.*/$l::/"
+done
 make -j32 > $LOG.build 2>&1 || { grep -E "error" $LOG.build | head; exit 1; }
 stdbuf -oL timeout ${LIMIT:-3000} tools/mgba/mgba-rom-test -l15 -ClogLevel.gba.dma=16 -Rr0 pokeemerald.gba 2>&1 | head -c ${LOGMAX:-400000000} > "$LOG" # a crash would fill the disk
 echo "exit=${PIPESTATUS[0]}"

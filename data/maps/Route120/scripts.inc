@@ -357,7 +357,7 @@ Route120_EventScript_Callie::
 
 Route120_Text_StevenGreeting:
 	tm_de 4048
-	.string "STEVEN: Hm? {PLAYER}{KUN}, hi.\n"
+	.string "{TM_NAME}STEVEN: Hm? {PLAYER}{KUN}, hi.\n"
 	.string "It's been a while.\p"
 	.string "There's something here that you can't\n"
 	.string "see, right?\p"
@@ -371,17 +371,17 @@ Route120_Text_StevenGreeting:
 
 Route120_Text_StevenIllWaitHere:
 	tm_de 4049
-	.string "STEVEN: No?\p"
+	.string "{TM_NAME}STEVEN: No?\p"
 	.string "I'll wait here, so you can get ready.$"
 
 Route120_Text_StevenReadyForBattle:
 	tm_de 4050
-	.string "STEVEN: {PLAYER}{KUN}, are your POKéMON\n"
+	.string "{TM_NAME}STEVEN: {PLAYER}{KUN}, are your POKéMON\n"
 	.string "ready for battle?$"
 
 Route120_Text_StevenShowMeYourPower:
 	tm_de 4051
-	.string "STEVEN: {PLAYER}{KUN}, show me your true\n"
+	.string "{TM_NAME}STEVEN: {PLAYER}{KUN}, show me your true\n"
 	.string "power as a TRAINER!$"
 
 Route120_Text_StevenUsedDevonScope:
@@ -393,7 +393,7 @@ Route120_Text_StevenUsedDevonScope:
 
 Route120_Text_StevenGiveDevonScope:
 	tm_de 4046
-	.string "STEVEN: I see…\n"
+	.string "{TM_NAME}STEVEN: I see…\n"
 	.string "Your battle style is intriguing.\p"
 	.string "Your POKéMON have obviously grown\n"
 	.string "since I first met you in DEWFORD.\p"
@@ -404,7 +404,7 @@ Route120_Text_StevenGiveDevonScope:
 
 Route120_Text_StevenGoodbye:
 	tm_de 4047
-	.string "STEVEN: {PLAYER}{KUN}.\p"
+	.string "{TM_NAME}STEVEN: {PLAYER}{KUN}.\p"
 	.string "I enjoy seeing POKéMON and TRAINERS\n"
 	.string "who strive together.\p"
 	.string "I think you're doing great.\p"

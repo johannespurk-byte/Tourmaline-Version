@@ -140,7 +140,7 @@ PacifidlogTown_House2_Text_GetGoodTMInXDays:
 
 PacifidlogTown_House2_Text_Rurii:
 	tm_de 2514
-	.string "AZURILL: Rurii.$"
+	.string "{TM_NAME}AZURILL: Rurii.$"
 
 PacifidlogTown_House2_Text_VeryFriendlyWithTrainer:
 	tm_de 2516
@@ -149,7 +149,7 @@ PacifidlogTown_House2_Text_VeryFriendlyWithTrainer:
 
 PacifidlogTown_House2_Text_Rururi:
 	tm_de 2515
-	.string "AZURILL: Rururi!$"
+	.string "{TM_NAME}AZURILL: Rururi!$"
 
 PacifidlogTown_House2_Text_DoesntLikeTrainerVeryMuch:
 	tm_de 2510

@@ -128,34 +128,34 @@ Route15_Text_RouteSign::
 	.string "West to FUCHSIA CITY$"
 
 Route15_Text_MyaIntro::
-	.string "MYA: You're perfect.\n"
+	.string "{TM_NAME}MYA: You're perfect.\n"
 	.string "Help me train my little brother?$"
 
 Route15_Text_MyaDefeat::
-	.string "MYA: RON, you have to focus!\n"
+	.string "{TM_NAME}MYA: RON, you have to focus!\n"
 	.string "Concentrate on what you're doing!$"
 
 Route15_Text_MyaPostBattle::
-	.string "MYA: Okay, we'll turn it up.\n"
+	.string "{TM_NAME}MYA: Okay, we'll turn it up.\n"
 	.string "I'll add to our training menu!$"
 
 Route15_Text_MyaNotEnoughMons::
-	.string "MYA: Do you want to challenge us?\n"
+	.string "{TM_NAME}MYA: Do you want to challenge us?\n"
 	.string "You'll need two POKéMON, though.$"
 
 Route15_Text_RonIntro::
-	.string "RON: My sister gets scary when we\n"
+	.string "{TM_NAME}RON: My sister gets scary when we\n"
 	.string "lose.$"
 
 Route15_Text_RonDefeat::
-	.string "RON: Oh, no, no…\n"
+	.string "{TM_NAME}RON: Oh, no, no…\n"
 	.string "Sis, I'm sorry!$"
 
 Route15_Text_RonPostBattle::
-	.string "RON: Oh, bleah…\n"
+	.string "{TM_NAME}RON: Oh, bleah…\n"
 	.string "I wish I had a nice sister…$"
 
 Route15_Text_RonNotEnoughMons::
-	.string "RON: Did you want to battle with\n"
+	.string "{TM_NAME}RON: Did you want to battle with\n"
 	.string "my sister and me?\p"
 	.string "You need two POKéMON, then.$"

@@ -116,34 +116,34 @@ Route8_Text_UndergroundPathSign::
 	.string "CELADON CITY - LAVENDER TOWN$"
 
 Route8_Text_EliIntro::
-	.string "ELI: Twin power is fantastic.\n"
+	.string "{TM_NAME}ELI: Twin power is fantastic.\n"
 	.string "Did you know?$"
 
 Route8_Text_EliDefeat::
-	.string "ELI: But…\n"
+	.string "{TM_NAME}ELI: But…\n"
 	.string "We used our twin power…$"
 
 Route8_Text_EliPostBattle::
-	.string "ELI: I caught my POKéMON with\n"
+	.string "{TM_NAME}ELI: I caught my POKéMON with\n"
 	.string "ANNE!$"
 
 Route8_Text_EliNotEnoughMons::
-	.string "ELI: We can't battle if you don't\n"
+	.string "{TM_NAME}ELI: We can't battle if you don't\n"
 	.string "have two POKéMON.$"
 
 Route8_Text_AnneIntro::
-	.string "ANNE: We'll shock you with our twin\n"
+	.string "{TM_NAME}ANNE: We'll shock you with our twin\n"
 	.string "power!$"
 
 Route8_Text_AnneDefeat::
-	.string "ANNE: Our twin power…$"
+	.string "{TM_NAME}ANNE: Our twin power…$"
 
 Route8_Text_AnnePostBattle::
-	.string "ANNE: I'm raising POKéMON with\n"
+	.string "{TM_NAME}ANNE: I'm raising POKéMON with\n"
 	.string "ELI.$"
 
 Route8_Text_AnneNotEnoughMons::
-	.string "ANNE: Hi, hi! Let's battle!\n"
+	.string "{TM_NAME}ANNE: Hi, hi! Let's battle!\n"
 	.string "But bring two POKéMON.$"
 
 Route8_Text_RicardoIntro::

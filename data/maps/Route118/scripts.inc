@@ -245,7 +245,7 @@ Route118_EventScript_Deandre::
 
 Route118_Text_StevenQuestions:
 	tm_de 3873
-	.string "STEVEN: Hi, {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}STEVEN: Hi, {PLAYER}{KUN}!\p"
 	.string "It's me, STEVEN!\n"
 	.string "We met in the cave near DEWFORD.\p"
 	.string "Have you met many kinds of POKéMON\n"

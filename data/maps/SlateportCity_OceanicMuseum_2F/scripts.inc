@@ -284,7 +284,7 @@ SlateportCity_OceanicMuseum_2F_Text_WellTakeThoseParts:
 
 SlateportCity_OceanicMuseum_2F_Text_SternWhoAreYou:
 	tm_de 5013
-	.string "CAPT. STERN: Wh-what?\n"
+	.string "{TM_NAME}CAPT. STERN: Wh-what?\n"
 	.string "Who are you people?$"
 
 SlateportCity_OceanicMuseum_2F_Text_WereTeamAqua:
@@ -356,7 +356,7 @@ SlateportCity_OceanicMuseum_2F_Text_ArchieWarning:
 
 SlateportCity_OceanicMuseum_2F_Text_SternThankYouForSavingUs:
 	tm_de 5012
-	.string "CAPT. STERN: You're…\n"
+	.string "{TM_NAME}CAPT. STERN: You're…\n"
 	.string "Ah, okay, you're {PLAYER}{KUN}…\p"
 	.string "Anyway, that was a tense situation!\n"
 	.string "Thank you for saving us!\p"
@@ -365,7 +365,7 @@ SlateportCity_OceanicMuseum_2F_Text_SternThankYouForSavingUs:
 
 SlateportCity_OceanicMuseum_2F_Text_SternIveGotToGo:
 	tm_de 5011
-	.string "CAPT. STERN: Whoops!\n"
+	.string "{TM_NAME}CAPT. STERN: Whoops!\n"
 	.string "There's no time to lose!\p"
 	.string "We have to set out on our ocean-floor\n"
 	.string "expedition really soon.\p"

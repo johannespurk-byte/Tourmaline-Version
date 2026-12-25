@@ -651,57 +651,57 @@ DewfordTown_Text_HallSign:
 
 Route104_Text_LandedInDewfordDeliverLetter:
 	tm_de 2900
-	.string "MR. BRINEY: Ahoy!\n"
+	.string "{TM_NAME}MR. BRINEY: Ahoy!\n"
 	.string "We've hit land in DEWFORD.\p"
 	.string "I suppose you're off to deliver that\n"
 	.string "LETTER to, who was it now, STEVEN!$"
 
 DewfordTown_Text_SetSailBackToPetalburg:
 	tm_de 620
-	.string "MR. BRINEY: Have you delivered your\n"
+	.string "{TM_NAME}MR. BRINEY: Have you delivered your\n"
 	.string "LETTER?\p"
 	.string "Or were you meaning to sail back to\n"
 	.string "PETALBURG?$"
 
 DewfordTown_Text_PetalburgWereSettingSail2:
 	tm_de 619
-	.string "MR. BRINEY: PETALBURG it is, then!\p"
+	.string "{TM_NAME}MR. BRINEY: PETALBURG it is, then!\p"
 	.string "Anchors aweigh!\n"
 	.string "PEEKO, we're setting sail, my darling!$"
 
 DewfordTown_Text_GoDeliverIllBeWaiting:
 	tm_de 610
-	.string "MR. BRINEY: Then you go on and deliver\n"
+	.string "{TM_NAME}MR. BRINEY: Then you go on and deliver\n"
 	.string "the LETTER. I'll be waiting.$"
 
 DewfordTown_Text_BrineyLandedInDewford:
 	tm_de 604
-	.string "MR. BRINEY: Ahoy!\n"
+	.string "{TM_NAME}MR. BRINEY: Ahoy!\n"
 	.string "We've hit land in DEWFORD!\p"
 	.string "You just go on and tell me whenever\n"
 	.string "you want to set sail again!$"
 
 DewfordTown_Text_WhereAreWeBound:
 	tm_de 627
-	.string "MR. BRINEY: Ahoy!\n"
+	.string "{TM_NAME}MR. BRINEY: Ahoy!\n"
 	.string "For you, I'll go out to sea anytime!\p"
 	.string "Now, my friend, where are we bound?$"
 
 DewfordTown_Text_PetalburgWereSettingSail:
 	tm_de 618
-	.string "MR. BRINEY: PETALBURG, is it?\p"
+	.string "{TM_NAME}MR. BRINEY: PETALBURG, is it?\p"
 	.string "Anchors aweigh!\n"
 	.string "PEEKO, we're setting sail, my darling!$"
 
 DewfordTown_Text_SlateportWereSettingSail:
 	tm_de 621
-	.string "MR. BRINEY: SLATEPORT, is it?\p"
+	.string "{TM_NAME}MR. BRINEY: SLATEPORT, is it?\p"
 	.string "Anchors aweigh!\n"
 	.string "PEEKO, we're setting sail, my darling!$"
 
 DewfordTown_Text_JustTellMeWhenYouNeedToSetSail:
 	tm_de 616
-	.string "MR. BRINEY: You just tell me whenever\n"
+	.string "{TM_NAME}MR. BRINEY: You just tell me whenever\n"
 	.string "you need to set sail again!$"
 
 DewfordTown_Text_GettingItchToFish:

@@ -274,7 +274,7 @@ Route101_Text_DontLeaveMe:
 
 Route101_Text_YouSavedMe:
 	tm_de 2760
-	.string "PROF. CEDAR: Whew…\p"
+	.string "{TM_NAME}PROF. CEDAR: Whew…\p"
 	.string "I was in the tall grass studying wild\n"
 	.string "POKéMON when I was jumped.\p"
 	.string "You saved me.\n"

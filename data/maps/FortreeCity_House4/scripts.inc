@@ -97,5 +97,5 @@ FortreeCity_House4_Text_FriendsFarAwayThanksToWingull:
 
 FortreeCity_House4_Text_Wingull:
 	tm_de 778
-	.string "WINGULL: Pihyoh!$"
+	.string "{TM_NAME}WINGULL: Pihyoh!$"
 

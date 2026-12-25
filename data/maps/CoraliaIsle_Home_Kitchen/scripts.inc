@@ -170,14 +170,14 @@ CoraliaIsle_Home_Kitchen_EventScript_Newspaper::
 
 CoraliaIsle_Home_Kitchen_Text_GoodMorning:
 	tm_de 373
-	.string "MOM: Good morning, {PLAYER}! It's\n"
+	.string "{TM_NAME}MOM: Good morning, {PLAYER}! It's\n"
 	.string "ten o'clock already, sleepyhead!\p"
 	.string "Come and sit with us. There are\n"
 	.string "pancakes!$"
 
 CoraliaIsle_Home_Kitchen_Text_DadAsksAboutDream:
 	tm_de 368
-	.string "DAD: Good morning! You tossed and\n"
+	.string "{TM_NAME}DAD: Good morning! You tossed and\n"
 	.string "turned a lot last night.\p"
 	.string "A dark shadow in your dream? And a\n"
 	.string "light that brought you back?\p"
@@ -189,7 +189,7 @@ CoraliaIsle_Home_Kitchen_Text_DadAsksAboutDream:
 
 CoraliaIsle_Home_Kitchen_Text_MomBigDay:
 	tm_de 375
-	.string "MOM: And that on your big day!\n"
+	.string "{TM_NAME}MOM: And that on your big day!\n"
 	.string "PROF. CEDAR is waiting for you in\l"
 	.string "the new LAB in the village. You're\l"
 	.string "getting your first POKéMON!\p"
@@ -199,7 +199,7 @@ CoraliaIsle_Home_Kitchen_Text_MomBigDay:
 
 CoraliaIsle_Home_Kitchen_Text_TakeTheseShoes:
 	tm_de 384
-	.string "MOM: Here, honey! These RUNNING\n"
+	.string "{TM_NAME}MOM: Here, honey! These RUNNING\n"
 	.string "SHOES are for you.$"
 
 CoraliaIsle_Home_Kitchen_Text_PutOnShoes:
@@ -208,14 +208,14 @@ CoraliaIsle_Home_Kitchen_Text_PutOnShoes:
 
 CoraliaIsle_Home_Kitchen_Text_ExplainShoes:
 	tm_de 371
-	.string "MOM: They fit perfectly! Hold down\n"
+	.string "{TM_NAME}MOM: They fit perfectly! Hold down\n"
 	.string "the B Button to run.\p"
 	.string "But don't run in the house… Oh\n"
 	.string "well, today you may!$"
 
 CoraliaIsle_Home_Kitchen_Text_DadWhispersCode:
 	tm_de 370
-	.string "DAD: Psst! {PLAYER}, come a bit\n"
+	.string "{TM_NAME}DAD: Psst! {PLAYER}, come a bit\n"
 	.string "closer…\p"
 	.string "…I know a secret code!\p"
 	.string "Open the MENU, choose SECRET CODES\n"
@@ -227,18 +227,18 @@ CoraliaIsle_Home_Kitchen_Text_DadWhispersCode:
 
 CoraliaIsle_Home_Kitchen_Text_WhatAreYouWhispering:
 	tm_de 385
-	.string "MOM: What are you two whispering\n"
+	.string "{TM_NAME}MOM: What are you two whispering\n"
 	.string "about?$"
 
 CoraliaIsle_Home_Kitchen_Text_NothingAtAll:
 	tm_de 379
-	.string "DAD: Oh, nothing! Nothing at all!\n"
+	.string "{TM_NAME}DAD: Oh, nothing! Nothing at all!\n"
 	.string "These pancakes are really\l"
 	.string "delicious!$"
 
 CoraliaIsle_Home_Kitchen_Text_SailorAtThePier:
 	tm_de 381
-	.string "MOM: …I see.\p"
+	.string "{TM_NAME}MOM: …I see.\p"
 	.string "Go to the LAB first, it's south of\n"
 	.string "the fountain. After that, do have a\l"
 	.string "look around our isle!\p"
@@ -250,13 +250,13 @@ CoraliaIsle_Home_Kitchen_Text_SailorAtThePier:
 
 CoraliaIsle_Home_Kitchen_Text_MomTakeCare:
 	tm_de 376
-	.string "MOM: Take good care of yourself,\n"
+	.string "{TM_NAME}MOM: Take good care of yourself,\n"
 	.string "{PLAYER}. And rest whenever you're\l"
 	.string "tired!$"
 
 CoraliaIsle_Home_Kitchen_Text_DadRemindsCode:
 	tm_de 369
-	.string "DAD: Have you forgotten it? Psst…\p"
+	.string "{TM_NAME}DAD: Have you forgotten it? Psst…\p"
 	.string "MENU, then SECRET CODES, then\n"
 	.string "“BEGINNING”.\p"
 	.string "Not a word to MOM!$"

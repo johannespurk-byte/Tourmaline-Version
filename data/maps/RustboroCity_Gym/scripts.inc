@@ -254,7 +254,7 @@ RustboroCity_Gym_Text_RoxanneRegisterCall:
 	tm_de 4584
 	.string "… … … … … …\n"
 	.string "… … … … … Beep!\p"
-	.string "ROXANNE: Oh, hello, {PLAYER}?\n"
+	.string "{TM_NAME}ROXANNE: Oh, hello, {PLAYER}?\n"
 	.string "This is ROXANNE of RUSTBORO CITY.\p"
 	.string "I heard from BRAWLY that you're\n"
 	.string "moving up through the ranks of\l"
@@ -275,7 +275,7 @@ RustboroCity_Gym_Text_RegisteredRoxanne:
 
 RustboroCity_Gym_Text_RoxannePreRematch:
 	tm_de 4583
-	.string "ROXANNE: I'm so glad to see you again.\n"
+	.string "{TM_NAME}ROXANNE: I'm so glad to see you again.\n"
 	.string "I'm ROXANNE, the GYM LEADER here.\p"
 	.string "I'm sure we've both experienced many\n"
 	.string "battles since we last met.\p"
@@ -289,14 +289,14 @@ RustboroCity_Gym_Text_RoxanneRematchDefeat:
 
 RustboroCity_Gym_Text_RoxannePostRematch:
 	tm_de 4582
-	.string "ROXANNE: I still have much to learn\n"
+	.string "{TM_NAME}ROXANNE: I still have much to learn\n"
 	.string "when it comes to battling POKéMON.\p"
 	.string "That awareness makes me love battling\n"
 	.string "all that much more!$"
 
 RustboroCity_Gym_Text_RoxanneRematchNeedTwoMons:
 	tm_de 4586
-	.string "ROXANNE: I'm so glad to see you again.\n"
+	.string "{TM_NAME}ROXANNE: I'm so glad to see you again.\n"
 	.string "I'm ROXANNE, the GYM LEADER here.\p"
 	.string "I'm sure we've both experienced many\n"
 	.string "battles since we last met.\p"

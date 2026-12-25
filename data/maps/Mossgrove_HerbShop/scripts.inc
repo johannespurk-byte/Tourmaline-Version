@@ -73,6 +73,6 @@ Mossgrove_HerbShop_Text_HealerAfter:
 
 Mossgrove_HerbShop_Text_Oddish:
 	tm_de 2246
-	.string "ODDISH: Oddish!\p"
+	.string "{TM_NAME}ODDISH: Oddish!\p"
 	.string "There's a price tag on its leaves.\n"
 	.string "That must be a mistake…$"

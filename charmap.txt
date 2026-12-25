@@ -466,6 +466,7 @@ ACCENT = FC 1A @ same as FC 01. sets accent color
 BACKGROUND = FC 1B @ same as FC 01. sets background color
 TEXT_COLORS = FC 1C @ takes 3 colors: text base color, shadow and accent
 TM_DE = FC 1E @ Tourmaline: only at the start of a text: {TM_DE}English$German
+TM_NAME = FC 1F @ Tourmaline: before the name of a speaker: {TM_NAME}MOM: Hello! The name is shown in the name box; {TM_NAME}: takes the box away
 
 @ Speaker names, the order must be matching with include/constants/speaker_names.h
 NAME_NONE = 00

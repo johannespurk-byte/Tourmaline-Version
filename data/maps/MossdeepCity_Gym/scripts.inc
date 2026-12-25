@@ -590,25 +590,25 @@ MossdeepCity_Gym_Text_NicholasPostBattle:
 
 MossdeepCity_Gym_Text_TateAndLizaIntro:
 	tm_de 2126
-	.string "TATE: Hehehe… Were you surprised?\p"
-	.string "LIZA: Fufufu… Were you surprised?\p"
-	.string "TATE: That there are two GYM LEADERS?\n"
-	.string "LIZA: That there are two GYM LEADERS?\p"
-	.string "TATE: We're twins!\n"
-	.string "LIZA: We're twins!\p"
-	.string "TATE: We don't need to talk because…\n"
-	.string "LIZA: We can each determine what…\p"
-	.string "TATE: The other is thinking…\n"
-	.string "LIZA: All in our minds!\p"
-	.string "TATE: This combination of ours…\n"
-	.string "LIZA: Can you beat it?$"
+	.string "{TM_NAME}TATE: Hehehe… Were you surprised?\p"
+	.string "{TM_NAME}LIZA: Fufufu… Were you surprised?\p"
+	.string "{TM_NAME}TATE: That there are two GYM LEADERS?\p"
+	.string "{TM_NAME}LIZA: That there are two GYM LEADERS?\p"
+	.string "{TM_NAME}TATE: We're twins!\p"
+	.string "{TM_NAME}LIZA: We're twins!\p"
+	.string "{TM_NAME}TATE: We don't need to talk because…\p"
+	.string "{TM_NAME}LIZA: We can each determine what…\p"
+	.string "{TM_NAME}TATE: The other is thinking…\p"
+	.string "{TM_NAME}LIZA: All in our minds!\p"
+	.string "{TM_NAME}TATE: This combination of ours…\p"
+	.string "{TM_NAME}LIZA: Can you beat it?$"
 
 MossdeepCity_Gym_Text_TateAndLizaDefeat:
 	tm_de 2125
-	.string "TATE: What?! Our combination…\n"
-	.string "LIZA: Was shattered!\p"
-	.string "TATE: It can't be helped. You've won…\n"
-	.string "LIZA: So, in recognition, take this.$"
+	.string "{TM_NAME}TATE: What?! Our combination…\p"
+	.string "{TM_NAME}LIZA: Was shattered!\p"
+	.string "{TM_NAME}TATE: It can't be helped. You've won…\p"
+	.string "{TM_NAME}LIZA: So, in recognition, take this.$"
 
 MossdeepCity_Gym_Text_ReceivedMindBadge:
 	tm_de 2117
@@ -617,20 +617,20 @@ MossdeepCity_Gym_Text_ReceivedMindBadge:
 
 MossdeepCity_Gym_Text_ExplainMindBadgeTakeThis:
 	tm_de 2091
-	.string "TATE: The MIND BADGE enhances the\n"
+	.string "{TM_NAME}TATE: The MIND BADGE enhances the\n"
 	.string "SP. ATK and SP. DEF of POKéMON.\p"
-	.string "LIZA: It also lets you use the HM move\n"
+	.string "{TM_NAME}LIZA: It also lets you use the HM move\n"
 	.string "DIVE outside of battle.\p"
-	.string "TATE: You should also take this, too.$"
+	.string "{TM_NAME}TATE: You should also take this, too.$"
 
 MossdeepCity_Gym_Text_ExplainCalmMind:
 	tm_de 2090
-	.string "TATE: That TM04 contains…\n"
-	.string "LIZA: CALM MIND!\p"
-	.string "TATE: It raises SP. ATK and…\n"
-	.string "LIZA: It raises SP. DEF!\p"
-	.string "TATE: It's a move that's perfect…\n"
-	.string "LIZA: For PSYCHIC POKéMON!\p"
+	.string "{TM_NAME}TATE: That TM04 contains…\p"
+	.string "{TM_NAME}LIZA: CALM MIND!\p"
+	.string "{TM_NAME}TATE: It raises SP. ATK and…\p"
+	.string "{TM_NAME}LIZA: It raises SP. DEF!\p"
+	.string "{TM_NAME}TATE: It's a move that's perfect…\p"
+	.string "{TM_NAME}LIZA: For PSYCHIC POKéMON!\p"
 	.string "… … … … … …$"
 
 MossdeepCity_Gym_Text_RegisteredTateAndLiza:
@@ -640,20 +640,20 @@ MossdeepCity_Gym_Text_RegisteredTateAndLiza:
 
 MossdeepCity_Gym_Text_TateAndLizaPostBattle:
 	tm_de 2128
-	.string "TATE: Looks like the bond between you\n"
+	.string "{TM_NAME}TATE: Looks like the bond between you\n"
 	.string "and your POKéMON is far stronger than\l"
 	.string "the bond that we share as twins.\p"
-	.string "LIZA: You will become even stronger!\n"
+	.string "{TM_NAME}LIZA: You will become even stronger!\n"
 	.string "We've battled you, so we know.$"
 
 MossdeepCity_Gym_Text_TateAndLizaNeedTwoMons:
 	tm_de 2127
-	.string "TATE: Hehehe… Were you surprised?\p"
-	.string "LIZA: That there are two GYM LEADERS?\p"
-	.string "TATE: Oops, you have only one…\n"
-	.string "LIZA: POKéMON that can battle.\p"
-	.string "TATE: We can't battle that way!\p"
-	.string "LIZA: If you want to challenge us,\n"
+	.string "{TM_NAME}TATE: Hehehe… Were you surprised?\p"
+	.string "{TM_NAME}LIZA: That there are two GYM LEADERS?\p"
+	.string "{TM_NAME}TATE: Oops, you have only one…\p"
+	.string "{TM_NAME}LIZA: POKéMON that can battle.\p"
+	.string "{TM_NAME}TATE: We can't battle that way!\p"
+	.string "{TM_NAME}LIZA: If you want to challenge us,\n"
 	.string "bring some more POKéMON.$"
 
 MossdeepCity_Gym_Text_GymStatue:
@@ -668,38 +668,38 @@ MossdeepCity_Gym_Text_GymStatueCertified:
 
 MossdeepCity_Gym_Text_TateAndLizaPreRematch:
 	tm_de 2130
-	.string "TATE: POKéMON…\n"
-	.string "LIZA: POKéMON…\p"
-	.string "TATE: By changing the party's mix…\n"
-	.string "LIZA: The battle style changes.\p"
-	.string "TATE: But me…\n"
-	.string "LIZA: But me…\p"
-	.string "TATE: I'll always be with LIZA!\n"
-	.string "LIZA: I'll always be with TATE!\p"
-	.string "TATE: Our combination…\n"
-	.string "LIZA: We'll show you again and again!$"
+	.string "{TM_NAME}TATE: POKéMON…\p"
+	.string "{TM_NAME}LIZA: POKéMON…\p"
+	.string "{TM_NAME}TATE: By changing the party's mix…\p"
+	.string "{TM_NAME}LIZA: The battle style changes.\p"
+	.string "{TM_NAME}TATE: But me…\p"
+	.string "{TM_NAME}LIZA: But me…\p"
+	.string "{TM_NAME}TATE: I'll always be with LIZA!\p"
+	.string "{TM_NAME}LIZA: I'll always be with TATE!\p"
+	.string "{TM_NAME}TATE: Our combination…\p"
+	.string "{TM_NAME}LIZA: We'll show you again and again!$"
 
 MossdeepCity_Gym_Text_TateAndLizaRematchDefeat:
 	tm_de 2131
-	.string "TATE: You and your POKéMON…\n"
-	.string "LIZA: It's as if you were siblings!$"
+	.string "{TM_NAME}TATE: You and your POKéMON…\p"
+	.string "{TM_NAME}LIZA: It's as if you were siblings!$"
 
 MossdeepCity_Gym_Text_TateAndLizaPostRematch:
 	tm_de 2129
-	.string "TATE: You can knock us down,\n"
+	.string "{TM_NAME}TATE: You can knock us down,\n"
 	.string "but we'll never stay down!\p"
-	.string "LIZA: Because the two of us,\n"
+	.string "{TM_NAME}LIZA: Because the two of us,\n"
 	.string "we always support each other!$"
 
 MossdeepCity_Gym_Text_TateAndLizaRematchNeedTwoMons:
 	tm_de 2132
-	.string "TATE: You're back again…\n"
-	.string "LIZA: You're back again…\p"
-	.string "TATE: To give us a rematch.\n"
-	.string "LIZA: To give us a rematch.\p"
-	.string "TATE: But…\n"
-	.string "LIZA: For our match…\p"
-	.string "TATE: You brought just one POKéMON!\n"
-	.string "LIZA: You brought just one POKéMON!\p"
-	.string "TATE: We need you to bring at least…\n"
-	.string "LIZA: Two POKéMON when you come back.$"
+	.string "{TM_NAME}TATE: You're back again…\p"
+	.string "{TM_NAME}LIZA: You're back again…\p"
+	.string "{TM_NAME}TATE: To give us a rematch.\p"
+	.string "{TM_NAME}LIZA: To give us a rematch.\p"
+	.string "{TM_NAME}TATE: But…\p"
+	.string "{TM_NAME}LIZA: For our match…\p"
+	.string "{TM_NAME}TATE: You brought just one POKéMON!\p"
+	.string "{TM_NAME}LIZA: You brought just one POKéMON!\p"
+	.string "{TM_NAME}TATE: We need you to bring at least…\p"
+	.string "{TM_NAME}LIZA: Two POKéMON when you come back.$"

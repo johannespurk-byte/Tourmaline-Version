@@ -81,5 +81,5 @@ FortreeCity_House1_Text_TradingMemoriesWithOthers:
 
 FortreeCity_House1_Text_Zigzagoon:
 	tm_de 763
-	.string "ZIGZAGOON: Gumomoh?$"
+	.string "{TM_NAME}ZIGZAGOON: Gumomoh?$"
 

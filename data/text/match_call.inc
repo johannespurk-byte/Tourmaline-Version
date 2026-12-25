@@ -2193,7 +2193,7 @@ MatchCall_BattlePyramidText14::
 
 MatchCall_Text_Mom1::
 	tm_de 1669
-	.string "MOM: Your father and you…\n"
+	.string "{TM_NAME}MOM: Your father and you…\n"
 	.string "Everyone is captivated by POKéMON.\p"
 	.string "What is the charm of POKéMON?\p"
 	.string "Me?\n"
@@ -2202,7 +2202,7 @@ MatchCall_Text_Mom1::
 
 MatchCall_Text_Mom2::
 	tm_de 1670
-	.string "MOM: Hi, {PLAYER}!\n"
+	.string "{TM_NAME}MOM: Hi, {PLAYER}!\n"
 	.string "Your father keeps himself locked\l"
 	.string "away in the PETALBURG GYM.\p"
 	.string "He comes home every so often.\n"
@@ -2213,14 +2213,14 @@ MatchCall_Text_Mom2::
 
 MatchCall_Text_Mom3::
 	tm_de 1671
-	.string "MOM: {PLAYER}…\n"
+	.string "{TM_NAME}MOM: {PLAYER}…\n"
 	.string "Don't worry about me or the house.\p"
 	.string "Wear those RUNNING SHOES until\n"
 	.string "they fall apart, honey!$"
 
 MatchCall_Text_Roxanne_Preparing::
 	tm_de 1695
-	.string "ROXANNE: Oh, hello, {PLAYER}!\p"
+	.string "{TM_NAME}ROXANNE: Oh, hello, {PLAYER}!\p"
 	.string "I've been hard at work retraining\n"
 	.string "since we met.\p"
 	.string "I will still need some more time\n"
@@ -2230,7 +2230,7 @@ MatchCall_Text_Roxanne_Preparing::
 
 MatchCall_Text_Roxanne_PreparingPostGame::
 	tm_de 1696
-	.string "ROXANNE: Is this {PLAYER}?\n"
+	.string "{TM_NAME}ROXANNE: Is this {PLAYER}?\n"
 	.string "Congratulations!\l"
 	.string "I've been hearing about you!\p"
 	.string "As for me, I need some more time\n"
@@ -2240,20 +2240,20 @@ MatchCall_Text_Roxanne_PreparingPostGame::
 
 MatchCall_Text_Roxanne_RematchReady::
 	tm_de 1697
-	.string "ROXANNE: {PLAYER}!\n"
+	.string "{TM_NAME}ROXANNE: {PLAYER}!\n"
 	.string "My GYM is ready!\p"
 	.string "Please visit RUSTBORO whenever\n"
 	.string "you can!$"
 
 MatchCall_Text_Roxanne_PostRematch::
 	tm_de 1694
-	.string "ROXANNE: At the RUSTBORO GYM,\n"
+	.string "{TM_NAME}ROXANNE: At the RUSTBORO GYM,\n"
 	.string "the fact that we battled, {PLAYER},\l"
 	.string "is a matter of pride.$"
 
 MatchCall_Text_Brawly_Preparing::
 	tm_de 1624
-	.string "BRAWLY: Hey, there, {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}BRAWLY: Hey, there, {PLAYER}{KUN}!\p"
 	.string "I learned a lot from the battle we\n"
 	.string "had together.\p"
 	.string "I intend to do my training over,\n"
@@ -2265,7 +2265,7 @@ MatchCall_Text_Brawly_Preparing::
 
 MatchCall_Text_Brawly_PreparingPostGame::
 	tm_de 1625
-	.string "BRAWLY: Hey, {PLAYER}{KUN}!\n"
+	.string "{TM_NAME}BRAWLY: Hey, {PLAYER}{KUN}!\n"
 	.string "Congratulations!\p"
 	.string "Word about your exploits arrived\n"
 	.string "on tidal winds!\p"
@@ -2278,19 +2278,19 @@ MatchCall_Text_Brawly_PreparingPostGame::
 
 MatchCall_Text_Brawly_RematchReady::
 	tm_de 1626
-	.string "BRAWLY: Hey, {PLAYER}{KUN}!\n"
+	.string "{TM_NAME}BRAWLY: Hey, {PLAYER}{KUN}!\n"
 	.string "My GYM's ready for action!\p"
 	.string "Come back to DEWFORD anytime\n"
 	.string "for another challenge!$"
 
 MatchCall_Text_Brawly_PostRematch::
 	tm_de 1623
-	.string "BRAWLY: {PLAYER}{KUN}, I don't think\n"
+	.string "{TM_NAME}BRAWLY: {PLAYER}{KUN}, I don't think\n"
 	.string "I'll ever get bored of battling you!$"
 
 MatchCall_Text_Wattson_Preparing::
 	tm_de 1727
-	.string "WATTSON: Oh, it's you!\p"
+	.string "{TM_NAME}WATTSON: Oh, it's you!\p"
 	.string "After you left, I've been redoing\n"
 	.string "my training from scratch.\p"
 	.string "I'd say I could use a wee bit more\n"
@@ -2300,7 +2300,7 @@ MatchCall_Text_Wattson_Preparing::
 
 MatchCall_Text_Wattson_PreparingPostGame::
 	tm_de 1728
-	.string "WATTSON: Wahahahaha!\p"
+	.string "{TM_NAME}WATTSON: Wahahahaha!\p"
 	.string "You've really done it, haven't you?\n"
 	.string "I've been getting word about you!\p"
 	.string "It seems I need to retrain some\n"
@@ -2312,20 +2312,20 @@ MatchCall_Text_Wattson_PreparingPostGame::
 
 MatchCall_Text_Wattson_RematchReady::
 	tm_de 1729
-	.string "WATTSON: Oh, it's you!\n"
+	.string "{TM_NAME}WATTSON: Oh, it's you!\n"
 	.string "My GYM's ready!\p"
 	.string "Visit MAUVILLE anytime!\n"
 	.string "Wahahahaha!$"
 
 MatchCall_Text_Wattson_PostRematch::
 	tm_de 1726
-	.string "WATTSON: Wahahaha!\p"
+	.string "{TM_NAME}WATTSON: Wahahaha!\p"
 	.string "A battle with you is always charged\n"
 	.string "with shocking power!$"
 
 MatchCall_Text_Flannery_Preparing::
 	tm_de 1645
-	.string "FLANNERY: {PLAYER}…\p"
+	.string "{TM_NAME}FLANNERY: {PLAYER}…\p"
 	.string "When we battled, I learned exactly\n"
 	.string "how immature I was.\p"
 	.string "But I'm not done yet!\p"
@@ -2336,7 +2336,7 @@ MatchCall_Text_Flannery_Preparing::
 
 MatchCall_Text_Flannery_PreparingPostGame::
 	tm_de 1646
-	.string "FLANNERY: Hello, {PLAYER}?\n"
+	.string "{TM_NAME}FLANNERY: Hello, {PLAYER}?\n"
 	.string "Congratulations!\p"
 	.string "Word of your success has reached\n"
 	.string "us like the heat of a volcano!\p"
@@ -2348,20 +2348,20 @@ MatchCall_Text_Flannery_PreparingPostGame::
 
 MatchCall_Text_Flannery_RematchReady::
 	tm_de 1647
-	.string "FLANNERY: Oh, {PLAYER}?\n"
+	.string "{TM_NAME}FLANNERY: Oh, {PLAYER}?\n"
 	.string "Our GYM's ready!\p"
 	.string "Come to LAVARIDGE for a soak\n"
 	.string "in the hot spring and a challenge!$"
 
 MatchCall_Text_Flannery_PostRematch::
 	tm_de 1644
-	.string "FLANNERY: {PLAYER}…\n"
+	.string "{TM_NAME}FLANNERY: {PLAYER}…\n"
 	.string "I'm positive that you keep getting\l"
 	.string "better at training every time.$"
 
 MatchCall_Text_Winona_Preparing::
 	tm_de 1731
-	.string "WINONA: Hello, {PLAYER}!\p"
+	.string "{TM_NAME}WINONA: Hello, {PLAYER}!\p"
 	.string "Thanks to our battle, I've come\n"
 	.string "to understand my weak points!\p"
 	.string "When I reopen the GYM, I won't go\n"
@@ -2369,7 +2369,7 @@ MatchCall_Text_Winona_Preparing::
 
 MatchCall_Text_Winona_PreparingPostGame::
 	tm_de 1732
-	.string "WINONA: You've done it, {PLAYER}!\p"
+	.string "{TM_NAME}WINONA: You've done it, {PLAYER}!\p"
 	.string "News about the new CHAMPION\n"
 	.string "has reached us in FORTREE!\p"
 	.string "But… The next time we battle,\n"
@@ -2377,13 +2377,13 @@ MatchCall_Text_Winona_PreparingPostGame::
 
 MatchCall_Text_Winona_RematchReady::
 	tm_de 1733
-	.string "WINONA: Is this {PLAYER}?\n"
+	.string "{TM_NAME}WINONA: Is this {PLAYER}?\n"
 	.string "Our GYM is back in operation!\p"
 	.string "We're waiting for you in FORTREE!$"
 
 MatchCall_Text_Winona_PostRematch::
 	tm_de 1730
-	.string "WINONA: {PLAYER}…\n"
+	.string "{TM_NAME}WINONA: {PLAYER}…\n"
 	.string "Though I have lost, my wings will\l"
 	.string "never break.\p"
 	.string "Yes, in exactly the same way that\n"
@@ -2391,45 +2391,45 @@ MatchCall_Text_Winona_PostRematch::
 
 MatchCall_Text_TateLiza_Preparing::
 	tm_de 1714
-	.string "TATE: Oh! You're…\n"
-	.string "LIZA: {PLAYER}!\p"
-	.string "TATE: We're in training again…\n"
-	.string "LIZA: So we can reopen our GYM!\p"
-	.string "TATE: When our GYM is ready…\n"
-	.string "LIZA: When our GYM is ready…\p"
-	.string "TATE: A mark'll appear by our name…\n"
-	.string "LIZA: On the MATCH CALL list.$"
+	.string "{TM_NAME}TATE: Oh! You're…\p"
+	.string "{TM_NAME}LIZA: {PLAYER}!\p"
+	.string "{TM_NAME}TATE: We're in training again…\p"
+	.string "{TM_NAME}LIZA: So we can reopen our GYM!\p"
+	.string "{TM_NAME}TATE: When our GYM is ready…\p"
+	.string "{TM_NAME}LIZA: When our GYM is ready…\p"
+	.string "{TM_NAME}TATE: A mark'll appear by our name…\p"
+	.string "{TM_NAME}LIZA: On the MATCH CALL list.$"
 
 MatchCall_Text_TateLiza_PreparingPostGame::
 	tm_de 1715
-	.string "TATE: {PLAYER}, congratulations!\n"
-	.string "LIZA: {PLAYER}, congratulations!\p"
-	.string "TATE: The two of us are…\n"
-	.string "LIZA: Still in training!\p"
-	.string "TATE: We need some more time, but…\n"
-	.string "LIZA: When our GYM is ready…\p"
-	.string "TATE: A mark'll appear by our name…\n"
-	.string "LIZA: On the MATCH CALL list.$"
+	.string "{TM_NAME}TATE: {PLAYER}, congratulations!\p"
+	.string "{TM_NAME}LIZA: {PLAYER}, congratulations!\p"
+	.string "{TM_NAME}TATE: The two of us are…\p"
+	.string "{TM_NAME}LIZA: Still in training!\p"
+	.string "{TM_NAME}TATE: We need some more time, but…\p"
+	.string "{TM_NAME}LIZA: When our GYM is ready…\p"
+	.string "{TM_NAME}TATE: A mark'll appear by our name…\p"
+	.string "{TM_NAME}LIZA: On the MATCH CALL list.$"
 
 MatchCall_Text_TateLiza_RematchReady::
 	tm_de 1716
-	.string "TATE: {PLAYER}!\n"
-	.string "LIZA: {PLAYER}!\p"
-	.string "TATE: Our GYM is ready!\n"
-	.string "LIZA: Our GYM is ready!\p"
-	.string "TATE: Please come visit…\n"
-	.string "LIZA: MOSSDEEP anytime!$"
+	.string "{TM_NAME}TATE: {PLAYER}!\p"
+	.string "{TM_NAME}LIZA: {PLAYER}!\p"
+	.string "{TM_NAME}TATE: Our GYM is ready!\p"
+	.string "{TM_NAME}LIZA: Our GYM is ready!\p"
+	.string "{TM_NAME}TATE: Please come visit…\p"
+	.string "{TM_NAME}LIZA: MOSSDEEP anytime!$"
 
 MatchCall_Text_TateLiza_PostRematch::
 	tm_de 1713
-	.string "TATE: {PLAYER}, the battle we had…\n"
-	.string "LIZA: Is an invaluable experience.\p"
-	.string "TATE: It would be nice if…\n"
-	.string "LIZA: We could all battle again!$"
+	.string "{TM_NAME}TATE: {PLAYER}, the battle we had…\p"
+	.string "{TM_NAME}LIZA: Is an invaluable experience.\p"
+	.string "{TM_NAME}TATE: It would be nice if…\p"
+	.string "{TM_NAME}LIZA: We could all battle again!$"
 
 MatchCall_Text_Juan_Preparing::
 	tm_de 1650
-	.string "JUAN: Hmm…\n"
+	.string "{TM_NAME}JUAN: Hmm…\n"
 	.string "{PLAYER}{KUN}… Was it?\p"
 	.string "Our battle together--it brought\n"
 	.string "to me memories of when I first\l"
@@ -2439,7 +2439,7 @@ MatchCall_Text_Juan_Preparing::
 
 MatchCall_Text_Juan_PreparingPostGame::
 	tm_de 1651
-	.string "JUAN: Fufu… {PLAYER}{KUN}…\n"
+	.string "{TM_NAME}JUAN: Fufu… {PLAYER}{KUN}…\n"
 	.string "You've finally achieved your goal.\p"
 	.string "My eye for appraising talent wasn't\n"
 	.string "mistaken…\p"
@@ -2449,7 +2449,7 @@ MatchCall_Text_Juan_PreparingPostGame::
 
 MatchCall_Text_Juan_RematchReady::
 	tm_de 1652
-	.string "JUAN: Hoho… {PLAYER}{KUN}…\p"
+	.string "{TM_NAME}JUAN: Hoho… {PLAYER}{KUN}…\p"
 	.string "Our SOOTOPOLIS GYM has finally\n"
 	.string "reopened.\p"
 	.string "If you wish to see me, you are\n"
@@ -2457,7 +2457,7 @@ MatchCall_Text_Juan_RematchReady::
 
 MatchCall_Text_Juan_PostRematch::
 	tm_de 1649
-	.string "JUAN: {PLAYER}{KUN}…\p"
+	.string "{TM_NAME}JUAN: {PLAYER}{KUN}…\p"
 	.string "Like the finest music, the battles\n"
 	.string "we wage together strike chords\l"
 	.string "of inspiration in my heart…\p"
@@ -2466,7 +2466,7 @@ MatchCall_Text_Juan_PostRematch::
 
 MatchCall_Text_Sidney::
 	tm_de 1705
-	.string "SIDNEY: Yo, {PLAYER}!\p"
+	.string "{TM_NAME}SIDNEY: Yo, {PLAYER}!\p"
 	.string "If you want to battle with me\n"
 	.string "again, you come on back whenever\l"
 	.string "you like to the POKéMON LEAGUE.\p"
@@ -2475,7 +2475,7 @@ MatchCall_Text_Sidney::
 
 MatchCall_Text_Phoebe::
 	tm_de 1692
-	.string "PHOEBE: Hi, {PLAYER}!\p"
+	.string "{TM_NAME}PHOEBE: Hi, {PLAYER}!\p"
 	.string "How about coming back here again\n"
 	.string "sometime?\p"
 	.string "I'd like to see how much tighter\n"
@@ -2484,7 +2484,7 @@ MatchCall_Text_Phoebe::
 
 MatchCall_Text_Glacia::
 	tm_de 1648
-	.string "GLACIA: Hello, {PLAYER}.\p"
+	.string "{TM_NAME}GLACIA: Hello, {PLAYER}.\p"
 	.string "I trust you haven't become\n"
 	.string "complacent with your power?\p"
 	.string "If you feel the need to cool your\n"
@@ -2493,7 +2493,7 @@ MatchCall_Text_Glacia::
 
 MatchCall_Text_Drake::
 	tm_de 1643
-	.string "DRAKE: That voice… {PLAYER}, is it?\n"
+	.string "{TM_NAME}DRAKE: That voice… {PLAYER}, is it?\n"
 	.string "You sound well…\p"
 	.string "I understand that there is now\n"
 	.string "a facility called the BATTLE\l"
@@ -2506,7 +2506,7 @@ MatchCall_Text_Drake::
 
 MatchCall_Text_Wallace::
 	tm_de 1718
-	.string "WALLACE: Hello, {PLAYER}{KUN}.\n"
+	.string "{TM_NAME}WALLACE: Hello, {PLAYER}{KUN}.\n"
 	.string "Have you met STEVEN?\p"
 	.string "He is…\n"
 	.string "Actually incredibly skilled.\p"
@@ -2523,7 +2523,7 @@ MatchCall_Text_MayRayquazaCall:
 	tm_de 1668
 	.string "… … … … … …\n"
 	.string "… … … … … Beep!\p"
-	.string "MAY: Hi, {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}MAY: Hi, {PLAYER}{KUN}!\p"
 	.string "I was just in PACIFIDLOG a little\n"
 	.string "while ago.\p"
 	.string "I saw a giant green POKéMON\n"
@@ -2539,7 +2539,7 @@ MatchCall_Text_BrendanRayquazaCall:
 	tm_de 1642
 	.string "… … … … … …\n"
 	.string "… … … … … Beep!\p"
-	.string "BRENDAN: Hey, {PLAYER}!\n"
+	.string "{TM_NAME}BRENDAN: Hey, {PLAYER}!\n"
 	.string "I was in PACIFIDLOG just now.\p"
 	.string "I saw this huge green POKéMON\n"
 	.string "flying across the sky.\p"
@@ -2552,7 +2552,7 @@ MatchCall_Text_BrendanRayquazaCall:
 
 MatchCall_Text_May1::
 	tm_de 1653
-	.string "MAY: Hi, {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}MAY: Hi, {PLAYER}{KUN}!\p"
 	.string "MR. BRINEY retired as a SAILOR,\n"
 	.string "but I still see him out on the sea\l"
 	.string "with his pet PEEKO sometimes.\p"
@@ -2560,7 +2560,7 @@ MatchCall_Text_May1::
 
 MatchCall_Text_May2::
 	tm_de 1660
-	.string "MAY: Hi, {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}MAY: Hi, {PLAYER}{KUN}!\p"
 	.string "You know how little towns like\n"
 	.string "PETALBURG and DEWFORD have GYMS?\p"
 	.string "For some reason, the big port of\n"
@@ -2570,7 +2570,7 @@ MatchCall_Text_May2::
 
 MatchCall_Text_May3::
 	tm_de 1661
-	.string "MAY: Hi, {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}MAY: Hi, {PLAYER}{KUN}!\p"
 	.string "Do you remember a man named\n"
 	.string "the CUTTER in RUSTBORO?\l"
 	.string "He had a house there, remember?\p"
@@ -2583,14 +2583,14 @@ MatchCall_Text_May3::
 
 MatchCall_Text_May4::
 	tm_de 1662
-	.string "MAY: {PLAYER}{KUN}?\p"
+	.string "{TM_NAME}MAY: {PLAYER}{KUN}?\p"
 	.string "RUSTURF TUNNEL…\n"
 	.string "They named it that because it\l"
 	.string "joins RUSTBORO and VERDANTURF.$"
 
 MatchCall_Text_May5::
 	tm_de 1663
-	.string "MAY: {PLAYER}{KUN}, how are you?\p"
+	.string "{TM_NAME}MAY: {PLAYER}{KUN}, how are you?\p"
 	.string "I'm out on ROUTE 111 now.\p"
 	.string "I'm going to get a rest at an old\n"
 	.string "lady's house.\p"
@@ -2599,7 +2599,7 @@ MatchCall_Text_May5::
 
 MatchCall_Text_May6::
 	tm_de 1664
-	.string "MAY: Hi, {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}MAY: Hi, {PLAYER}{KUN}!\p"
 	.string "Did you know about the MIRAGE\n"
 	.string "TOWER in the desert?\p"
 	.string "They say, like a mirage, it seems\n"
@@ -2608,7 +2608,7 @@ MatchCall_Text_May6::
 
 MatchCall_Text_May7::
 	tm_de 1665
-	.string "MAY: {PLAYER}{KUN}, yahoo!\n"
+	.string "{TM_NAME}MAY: {PLAYER}{KUN}, yahoo!\n"
 	.string "I'm on ROUTE 119 now.\p"
 	.string "There's a big river here, and\n"
 	.string "it often rains.\p"
@@ -2616,7 +2616,7 @@ MatchCall_Text_May7::
 
 MatchCall_Text_May8::
 	tm_de 1666
-	.string "MAY: {PLAYER}{KUN}, hi.\p"
+	.string "{TM_NAME}MAY: {PLAYER}{KUN}, hi.\p"
 	.string "MT. PYRE is a memorial to POKéMON\n"
 	.string "whose lives have ended.\p"
 	.string "Maybe as a result, it's infested\n"
@@ -2624,7 +2624,7 @@ MatchCall_Text_May8::
 
 MatchCall_Text_May9::
 	tm_de 1667
-	.string "MAY: Hi, {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}MAY: Hi, {PLAYER}{KUN}!\p"
 	.string "I was thinking of going to the hot\n"
 	.string "spring in LAVARIDGE.\p"
 	.string "But on the way, around JAGGED\n"
@@ -2633,7 +2633,7 @@ MatchCall_Text_May9::
 
 MatchCall_Text_May10::
 	tm_de 1654
-	.string "MAY: Hi, {PLAYER}{KUN}!\n"
+	.string "{TM_NAME}MAY: Hi, {PLAYER}{KUN}!\n"
 	.string "Did you see the news?\p"
 	.string "They say CAPT. STERN discovered\n"
 	.string "the SEAFLOOR CAVERN while on his\l"
@@ -2641,7 +2641,7 @@ MatchCall_Text_May10::
 
 MatchCall_Text_May11::
 	tm_de 1655
-	.string "MAY: Hi, {PLAYER}{KUN}!\n"
+	.string "{TM_NAME}MAY: Hi, {PLAYER}{KUN}!\n"
 	.string "Don't you think it's neat?\p"
 	.string "Even if you don't have a boat,\n"
 	.string "you can cross the sea using\l"
@@ -2652,7 +2652,7 @@ MatchCall_Text_May11::
 
 MatchCall_Text_May12::
 	tm_de 1656
-	.string "MAY: Hi, {PLAYER}{KUN}!\n"
+	.string "{TM_NAME}MAY: Hi, {PLAYER}{KUN}!\n"
 	.string "Hope things are okay!\p"
 	.string "Have you been on the sea and\n"
 	.string "found your way to the other side\l"
@@ -2664,7 +2664,7 @@ MatchCall_Text_May12::
 
 MatchCall_Text_May13::
 	tm_de 1657
-	.string "MAY: Hi, {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}MAY: Hi, {PLAYER}{KUN}!\p"
 	.string "How's it going?\n"
 	.string "Are you filling your POKéDEX?\p"
 	.string "I heard a rumor that there are\n"
@@ -2674,7 +2674,7 @@ MatchCall_Text_May13::
 
 MatchCall_Text_May14::
 	tm_de 1658
-	.string "MAY: {PLAYER}{KUN}!\n"
+	.string "{TM_NAME}MAY: {PLAYER}{KUN}!\n"
 	.string "I heard the rumors!\p"
 	.string "You beat the SOOTOPOLIS GYM\n"
 	.string "LEADER?\p"
@@ -2683,7 +2683,7 @@ MatchCall_Text_May14::
 
 MatchCall_Text_May15::
 	tm_de 1659
-	.string "MAY: There isn't a single TRAINER\n"
+	.string "{TM_NAME}MAY: There isn't a single TRAINER\n"
 	.string "left in ETERNIA who doesn't know who\l"
 	.string "you are, {PLAYER}{KUN}!\p"
 	.string "When I tell people that I'm friends\n"
@@ -2692,7 +2692,7 @@ MatchCall_Text_May15::
 
 MatchCall_Text_Brendan1::
 	tm_de 1627
-	.string "BRENDAN: Hey, {PLAYER}!\p"
+	.string "{TM_NAME}BRENDAN: Hey, {PLAYER}!\p"
 	.string "MR. BRINEY retired as a SAILOR,\n"
 	.string "but I still see him out on the sea\l"
 	.string "with his pet PEEKO sometimes.\p"
@@ -2701,7 +2701,7 @@ MatchCall_Text_Brendan1::
 
 MatchCall_Text_Brendan2::
 	tm_de 1634
-	.string "BRENDAN: Hey, {PLAYER}!\p"
+	.string "{TM_NAME}BRENDAN: Hey, {PLAYER}!\p"
 	.string "I don't get how little towns like\n"
 	.string "PETALBURG and DEWFORD have GYMS.\p"
 	.string "I mean, not when the big port of\n"
@@ -2711,7 +2711,7 @@ MatchCall_Text_Brendan2::
 
 MatchCall_Text_Brendan3::
 	tm_de 1635
-	.string "BRENDAN: Yo, {PLAYER}!\p"
+	.string "{TM_NAME}BRENDAN: Yo, {PLAYER}!\p"
 	.string "Do you remember a guy named\n"
 	.string "the CUTTER in RUSTBORO?\l"
 	.string "He had a house there, right?\p"
@@ -2724,7 +2724,7 @@ MatchCall_Text_Brendan3::
 
 MatchCall_Text_Brendan4::
 	tm_de 1636
-	.string "BRENDAN: This voice… {PLAYER}?\p"
+	.string "{TM_NAME}BRENDAN: This voice… {PLAYER}?\p"
 	.string "They gave RUSTURF TUNNEL its name\n"
 	.string "because it joins RUSTBORO and\l"
 	.string "VERDANTURF.\p"
@@ -2732,7 +2732,7 @@ MatchCall_Text_Brendan4::
 
 MatchCall_Text_Brendan5::
 	tm_de 1637
-	.string "BRENDAN: {PLAYER}, what's up?\p"
+	.string "{TM_NAME}BRENDAN: {PLAYER}, what's up?\p"
 	.string "Hey, I'm out on ROUTE 111 now.\p"
 	.string "I'm going to rest up at an old\n"
 	.string "lady's house north of the desert.\p"
@@ -2741,7 +2741,7 @@ MatchCall_Text_Brendan5::
 
 MatchCall_Text_Brendan6::
 	tm_de 1638
-	.string "BRENDAN: Hey, {PLAYER}!\p"
+	.string "{TM_NAME}BRENDAN: Hey, {PLAYER}!\p"
 	.string "Did you know about the MIRAGE\n"
 	.string "TOWER in the desert?\p"
 	.string "They say, like a mirage, it can be\n"
@@ -2750,7 +2750,7 @@ MatchCall_Text_Brendan6::
 
 MatchCall_Text_Brendan7::
 	tm_de 1639
-	.string "BRENDAN: Who's this? Oh, {PLAYER}?\n"
+	.string "{TM_NAME}BRENDAN: Who's this? Oh, {PLAYER}?\n"
 	.string "Guess what? I'm on ROUTE 119 now.\p"
 	.string "There's a big river here, and\n"
 	.string "it rains all the time.\p"
@@ -2758,7 +2758,7 @@ MatchCall_Text_Brendan7::
 
 MatchCall_Text_Brendan8::
 	tm_de 1640
-	.string "BRENDAN: {PLAYER}!\p"
+	.string "{TM_NAME}BRENDAN: {PLAYER}!\p"
 	.string "MT. PYRE is a memorial to POKéMON\n"
 	.string "whose lives have ended.\p"
 	.string "That's probably why it's infested\n"
@@ -2766,7 +2766,7 @@ MatchCall_Text_Brendan8::
 
 MatchCall_Text_Brendan9::
 	tm_de 1641
-	.string "BRENDAN: Hey there, {PLAYER}.\p"
+	.string "{TM_NAME}BRENDAN: Hey there, {PLAYER}.\p"
 	.string "I was on my way back to the hot\n"
 	.string "spring in LAVARIDGE.\p"
 	.string "But around JAGGED PASS, I ran into\n"
@@ -2776,7 +2776,7 @@ MatchCall_Text_Brendan9::
 
 MatchCall_Text_Brendan10::
 	tm_de 1628
-	.string "BRENDAN: Hi, {PLAYER}!\n"
+	.string "{TM_NAME}BRENDAN: Hi, {PLAYER}!\n"
 	.string "Did you catch the news?\p"
 	.string "They say CAPT. STERN discovered\n"
 	.string "the SEAFLOOR CAVERN while on his\l"
@@ -2784,7 +2784,7 @@ MatchCall_Text_Brendan10::
 
 MatchCall_Text_Brendan11::
 	tm_de 1629
-	.string "BRENDAN: Hey there, {PLAYER}!\n"
+	.string "{TM_NAME}BRENDAN: Hey there, {PLAYER}!\n"
 	.string "Don't you think it's awesome?\p"
 	.string "Even if you don't have a boat,\n"
 	.string "you can cross the sea using\l"
@@ -2795,7 +2795,7 @@ MatchCall_Text_Brendan11::
 
 MatchCall_Text_Brendan12::
 	tm_de 1630
-	.string "BRENDAN: Howdy, {PLAYER}!\n"
+	.string "{TM_NAME}BRENDAN: Howdy, {PLAYER}!\n"
 	.string "How are you holding up?\p"
 	.string "Ever found your way to the other\n"
 	.string "side blocked while on the sea?\p"
@@ -2806,7 +2806,7 @@ MatchCall_Text_Brendan12::
 
 MatchCall_Text_Brendan13::
 	tm_de 1631
-	.string "BRENDAN: Hey there, {PLAYER}!\p"
+	.string "{TM_NAME}BRENDAN: Hey there, {PLAYER}!\p"
 	.string "How's it going? Filling up your\n"
 	.string "POKéDEX successfully?\p"
 	.string "I heard a rumor that there are\n"
@@ -2816,7 +2816,7 @@ MatchCall_Text_Brendan13::
 
 MatchCall_Text_Brendan14::
 	tm_de 1632
-	.string "BRENDAN: {PLAYER}!\n"
+	.string "{TM_NAME}BRENDAN: {PLAYER}!\n"
 	.string "I heard the rumors!\p"
 	.string "You beat the SOOTOPOLIS GYM\n"
 	.string "LEADER? Awesome!\p"
@@ -2824,7 +2824,7 @@ MatchCall_Text_Brendan14::
 
 MatchCall_Text_Brendan15::
 	tm_de 1633
-	.string "BRENDAN: There isn't a TRAINER in\n"
+	.string "{TM_NAME}BRENDAN: There isn't a TRAINER in\n"
 	.string "all of ETERNIA who doesn't know who\l"
 	.string "you are, {PLAYER}!\p"
 	.string "When I tell people that I'm friends\n"
@@ -2833,7 +2833,7 @@ MatchCall_Text_Brendan15::
 
 MatchCall_Text_Wally1::
 	tm_de 1719
-	.string "WALLY: Oh, {PLAYER}!\p"
+	.string "{TM_NAME}WALLY: Oh, {PLAYER}!\p"
 	.string "I've been getting healthier and\n"
 	.string "more physically fit.\p"
 	.string "I hope I can become a TRAINER like\n"
@@ -2841,13 +2841,13 @@ MatchCall_Text_Wally1::
 
 MatchCall_Text_Wally2::
 	tm_de 1720
-	.string "WALLY: {PLAYER}, hello!\p"
+	.string "{TM_NAME}WALLY: {PLAYER}, hello!\p"
 	.string "After RUSTURF TUNNEL went\n"
 	.string "through, WANDA's been very happy!$"
 
 MatchCall_Text_Wally3::
 	tm_de 1721
-	.string "WALLY: Oh, {PLAYER}!\p"
+	.string "{TM_NAME}WALLY: Oh, {PLAYER}!\p"
 	.string "I… I left my uncle's place in\n"
 	.string "VERDANTURF without telling anyone.\p"
 	.string "I wonder if he's furious with me…\p"
@@ -2856,7 +2856,7 @@ MatchCall_Text_Wally3::
 
 MatchCall_Text_Wally4::
 	tm_de 1722
-	.string "WALLY: {PLAYER}?\n"
+	.string "{TM_NAME}WALLY: {PLAYER}?\n"
 	.string "It's me, WALLY!\p"
 	.string "The world of TRAINERS is amazing!\p"
 	.string "When I have my POKéMON with me,\n"
@@ -2866,7 +2866,7 @@ MatchCall_Text_Wally4::
 
 MatchCall_Text_Wally5::
 	tm_de 1723
-	.string "WALLY: {PLAYER}? It's awesome!\n"
+	.string "{TM_NAME}WALLY: {PLAYER}? It's awesome!\n"
 	.string "That RALTS we caught together?\l"
 	.string "It evolved, {PLAYER}!\p"
 	.string "Maybe I'm talented…\p"
@@ -2884,7 +2884,7 @@ MatchCall_Text_Wally6::
 
 MatchCall_Text_Wally7::
 	tm_de 1725
-	.string "WALLY: Oh, {PLAYER}!\p"
+	.string "{TM_NAME}WALLY: Oh, {PLAYER}!\p"
 	.string "Before I met you, I hardly ever\n"
 	.string "left my house…\p"
 	.string "But now, I'm on an adventure with\n"
@@ -2894,7 +2894,7 @@ MatchCall_Text_Wally7::
 
 MatchCall_Text_Scott1::
 	tm_de 1698
-	.string "SCOTT: Howdy, {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}SCOTT: Howdy, {PLAYER}{KUN}!\p"
 	.string "You know how POKéMON can be found\n"
 	.string "everywhere?\p"
 	.string "Like in the mountains, in the sea,\n"
@@ -2906,7 +2906,7 @@ MatchCall_Text_Scott1::
 
 MatchCall_Text_Scott2::
 	tm_de 1699
-	.string "SCOTT: I'm on ROUTE 119 right now.\n"
+	.string "{TM_NAME}SCOTT: I'm on ROUTE 119 right now.\n"
 	.string "It's teeming with TRAINERS!\p"
 	.string "It's also overgrown with tall grass\n"
 	.string "everywhere, it seems.\p"
@@ -2915,7 +2915,7 @@ MatchCall_Text_Scott2::
 
 MatchCall_Text_Scott3::
 	tm_de 1700
-	.string "SCOTT: Hi, hi, {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}SCOTT: Hi, hi, {PLAYER}{KUN}!\p"
 	.string "Have you had the chance to climb\n"
 	.string "MT. PYRE?\p"
 	.string "The place is a memorial to POKéMON\n"
@@ -2925,7 +2925,7 @@ MatchCall_Text_Scott3::
 
 MatchCall_Text_Scott4::
 	tm_de 1701
-	.string "SCOTT: Hi, {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}SCOTT: Hi, {PLAYER}{KUN}!\p"
 	.string "I've been hearing about these odd\n"
 	.string "gangs being a nuisance.\p"
 	.string "TEAM MAGMA and TEAM AQUA,\n"
@@ -2936,7 +2936,7 @@ MatchCall_Text_Scott4::
 
 MatchCall_Text_Scott5::
 	tm_de 1702
-	.string "SCOTT: Oh, hi, {PLAYER}{KUN}.\p"
+	.string "{TM_NAME}SCOTT: Oh, hi, {PLAYER}{KUN}.\p"
 	.string "Might there be tough TRAINERS\n"
 	.string "at the bottom of the sea?\p"
 	.string "I can't go check for myself.\n"
@@ -2945,7 +2945,7 @@ MatchCall_Text_Scott5::
 
 MatchCall_Text_Scott6::
 	tm_de 1703
-	.string "SCOTT: Hi, hi, {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}SCOTT: Hi, hi, {PLAYER}{KUN}!\p"
 	.string "You know that you can challenge\n"
 	.string "the POKéMON LEAGUE when you've\l"
 	.string "collected all the GYM BADGES?\p"
@@ -2970,7 +2970,7 @@ MatchCall_Text_Scott7::
 
 MatchCall_Text_Norman1::
 	tm_de 1683
-	.string "DAD: In RUSTBORO, there's a man\n"
+	.string "{TM_NAME}DAD: In RUSTBORO, there's a man\n"
 	.string "that goes by the odd name of\l"
 	.string "the CUTTER.\p"
 	.string "If you're in the area, you should\n"
@@ -2978,7 +2978,7 @@ MatchCall_Text_Norman1::
 
 MatchCall_Text_Norman2::
 	tm_de 1684
-	.string "DAD: Hm… Little by little, but also\n"
+	.string "{TM_NAME}DAD: Hm… Little by little, but also\n"
 	.string "very surely, you're getting\l"
 	.string "tougher, {PLAYER}.\p"
 	.string "The stronger you get, the farther\n"
@@ -2988,7 +2988,7 @@ MatchCall_Text_Norman2::
 
 MatchCall_Text_Norman3::
 	tm_de 1685
-	.string "DAD: I see…\n"
+	.string "{TM_NAME}DAD: I see…\n"
 	.string "You've collected four GYM BADGES…\p"
 	.string "There's no avoiding it now.\n"
 	.string "We will battle like I promised.\p"
@@ -2997,7 +2997,7 @@ MatchCall_Text_Norman3::
 
 MatchCall_Text_Norman4::
 	tm_de 1686
-	.string "DAD: {PLAYER}! You'd better go visit\n"
+	.string "{TM_NAME}DAD: {PLAYER}! You'd better go visit\n"
 	.string "Mother every so often.\p"
 	.string "I'm going to remain here and\n"
 	.string "redouble my training.\p"
@@ -3006,7 +3006,7 @@ MatchCall_Text_Norman4::
 
 MatchCall_Text_Norman5::
 	tm_de 1687
-	.string "DAD: Oh, hi, {PLAYER}!\p"
+	.string "{TM_NAME}DAD: Oh, hi, {PLAYER}!\p"
 	.string "What's that? MAGMA EMBLEM?\n"
 	.string "I don't know what that's about.\p"
 	.string "But with a name like that, it may\n"
@@ -3014,14 +3014,14 @@ MatchCall_Text_Norman5::
 
 MatchCall_Text_Norman_Preparing::
 	tm_de 1689
-	.string "DAD: Hiyah! Haah! Dwah!\p"
+	.string "{TM_NAME}DAD: Hiyah! Haah! Dwah!\p"
 	.string "…Oh? {PLAYER}!\p"
 	.string "You caught me right in the middle\n"
 	.string "of a POKéMON training session!$"
 
 MatchCall_Text_Norman_PreparingPostGame::
 	tm_de 1690
-	.string "DAD: {PLAYER}!\p"
+	.string "{TM_NAME}DAD: {PLAYER}!\p"
 	.string "Who would've thought you'd become\n"
 	.string "the POKéMON LEAGUE CHAMPION…\p"
 	.string "Okay!\n"
@@ -3029,7 +3029,7 @@ MatchCall_Text_Norman_PreparingPostGame::
 
 MatchCall_Text_Norman_RematchReady::
 	tm_de 1691
-	.string "DAD: Hm? {PLAYER}?\n"
+	.string "{TM_NAME}DAD: Hm? {PLAYER}?\n"
 	.string "What good timing!\p"
 	.string "This time, I'm going to challenge\n"
 	.string "you to battle.\p"
@@ -3038,12 +3038,12 @@ MatchCall_Text_Norman_RematchReady::
 
 MatchCall_Text_Norman_PostRematch::
 	tm_de 1688
-	.string "DAD: …You amaze me, {PLAYER}.\n"
+	.string "{TM_NAME}DAD: …You amaze me, {PLAYER}.\n"
 	.string "How much higher will you soar?$"
 
 MatchCall_Text_Steven1::
 	tm_de 1706
-	.string "STEVEN: Hi, {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}STEVEN: Hi, {PLAYER}{KUN}!\p"
 	.string "Have you been to MAUVILLE\n"
 	.string "already?\p"
 	.string "You should visit the BIKE SHOP\n"
@@ -3055,7 +3055,7 @@ MatchCall_Text_Steven1::
 
 MatchCall_Text_Steven2::
 	tm_de 1707
-	.string "STEVEN: Hi, {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}STEVEN: Hi, {PLAYER}{KUN}!\p"
 	.string "I've met a lot of different\n"
 	.string "TRAINERS so far.\p"
 	.string "But you're one of a kind.\n"
@@ -3063,7 +3063,7 @@ MatchCall_Text_Steven2::
 
 MatchCall_Text_Steven3::
 	tm_de 1708
-	.string "STEVEN: Hi, {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}STEVEN: Hi, {PLAYER}{KUN}!\p"
 	.string "When you're on an adventure with\n"
 	.string "your POKéMON, what do you think?\p"
 	.string "Do you consider them to be strong\n"
@@ -3075,7 +3075,7 @@ MatchCall_Text_Steven3::
 
 MatchCall_Text_Steven4::
 	tm_de 1709
-	.string "STEVEN: Hello?\n"
+	.string "{TM_NAME}STEVEN: Hello?\n"
 	.string "{PLAYER}{KUN}?\p"
 	.string "I'm involved in a spot of trouble\n"
 	.string "at the SPACE CENTER.\p"
@@ -3084,7 +3084,7 @@ MatchCall_Text_Steven4::
 
 MatchCall_Text_Steven5::
 	tm_de 1710
-	.string "STEVEN: Oh!\n"
+	.string "{TM_NAME}STEVEN: Oh!\n"
 	.string "{PLAYER}{KUN}!\p"
 	.string "There's no need to talk.\n"
 	.string "It's past time for talking.\p"
@@ -3099,7 +3099,7 @@ MatchCall_Text_Steven6::
 
 MatchCall_Text_Steven7::
 	tm_de 1712
-	.string "STEVEN: {PLAYER}{KUN}… Congratulations\n"
+	.string "{TM_NAME}STEVEN: {PLAYER}{KUN}… Congratulations\n"
 	.string "for entering the HALL OF FAME.\p"
 	.string "… … … … … …\n"
 	.string "… … … … … …\p"
@@ -3108,7 +3108,7 @@ MatchCall_Text_Steven7::
 
 MatchCall_Text_BirchRegisterCall:
 	tm_de 1622
-	.string "PROF. CEDAR: Oh, {PLAYER}{KUN}!\n"
+	.string "{TM_NAME}PROF. CEDAR: Oh, {PLAYER}{KUN}!\n"
 	.string "I've already heard about you!\p"
 	.string "It seems your POKéNAV's been\n"
 	.string "upgraded with MATCH CALL.\p"
@@ -3125,13 +3125,13 @@ MatchCall_Text_RegisteredBirch:
 
 MatchCall_Text_UnusedProfBirch:
 	tm_de 1717
-	.string "PROF. CEDAR: When one has both\n"
+	.string "{TM_NAME}PROF. CEDAR: When one has both\n"
 	.string "the POKéDEX and POKéNAV, studying\l"
 	.string "POKéMON becomes more fun, eh?$"
 
 MatchCall_Text_MrStone1::
 	tm_de 1672
-	.string "MR. STONE: Oh? {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}MR. STONE: Oh? {PLAYER}{KUN}!\p"
 	.string "Since you called me, the POKéNAV\n"
 	.string "must be working properly!\p"
 	.string "Other people will be registered,\n"
@@ -3147,7 +3147,7 @@ MatchCall_Text_MrStone1::
 
 MatchCall_Text_MrStone2::
 	tm_de 1675
-	.string "MR. STONE: Oh? {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}MR. STONE: Oh? {PLAYER}{KUN}!\p"
 	.string "What's wrong? Have you forgotten\n"
 	.string "about that little errand of mine?\p"
 	.string "I need you to deliver my letter\n"
@@ -3160,7 +3160,7 @@ MatchCall_Text_MrStone2::
 
 MatchCall_Text_MrStone3::
 	tm_de 1676
-	.string "MR. STONE: Oh! {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}MR. STONE: Oh! {PLAYER}{KUN}!\p"
 	.string "Ah, so you've met STEVEN!\n"
 	.string "I'd better reward you, then!\p"
 	.string "When you visit RUSTBORO again,\n"
@@ -3169,7 +3169,7 @@ MatchCall_Text_MrStone3::
 
 MatchCall_Text_MrStone4::
 	tm_de 1677
-	.string "MR. STONE: Oh! {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}MR. STONE: Oh! {PLAYER}{KUN}!\p"
 	.string "Did you know that DEVON was\n"
 	.string "digging the RUSTURF TUNNEL?\p"
 	.string "But we shut down the operation to\n"
@@ -3181,7 +3181,7 @@ MatchCall_Text_MrStone4::
 
 MatchCall_Text_MrStone5::
 	tm_de 1678
-	.string "MR. STONE: Hello, hello, {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}MR. STONE: Hello, hello, {PLAYER}{KUN}!\p"
 	.string "I heard from someone in PETALBURG\n"
 	.string "that you're NORMAN's child!\p"
 	.string "No wonder you're such a capable\n"
@@ -3189,7 +3189,7 @@ MatchCall_Text_MrStone5::
 
 MatchCall_Text_MrStone6::
 	tm_de 1679
-	.string "MR. STONE: What's that?\p"
+	.string "{TM_NAME}MR. STONE: What's that?\p"
 	.string "You battled your own father and\n"
 	.string "defeated him?\p"
 	.string "That's astounding!\p"
@@ -3224,7 +3224,7 @@ MatchCall_Text_MrStone9::
 
 MatchCall_Text_MrStone10::
 	tm_de 1673
-	.string "MR. STONE: {PLAYER}{KUN}! It's me!\p"
+	.string "{TM_NAME}MR. STONE: {PLAYER}{KUN}! It's me!\p"
 	.string "You were apparently involved in all\n"
 	.string "sorts of things, but I, being busy,\l"
 	.string "haven't a clue exactly what!\p"
@@ -3235,7 +3235,7 @@ MatchCall_Text_MrStone10::
 
 MatchCall_Text_MrStone11::
 	tm_de 1674
-	.string "MR. STONE: … … … … … …\n"
+	.string "{TM_NAME}MR. STONE: … … … … … …\n"
 	.string "Is this maybe {PLAYER}{KUN}?\p"
 	.string "Your voice is so full of confidence,\n"
 	.string "I didn't recognize you right off!\p"

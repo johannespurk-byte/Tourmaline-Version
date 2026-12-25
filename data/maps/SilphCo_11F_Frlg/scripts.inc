@@ -133,7 +133,7 @@ SilphCo_11F_EventScript_Grunt2::
 	end
 
 SilphCo_11F_Text_ThanksForSavingMeDearBoy::
-	.string "PRESIDENT: Oh, dear boy!\n"
+	.string "{TM_NAME}PRESIDENT: Oh, dear boy!\n"
 	.string "Thank you for saving SILPH.\p"
 	.string "I will never forget you saved us in\n"
 	.string "our moment of peril.\p"
@@ -143,7 +143,7 @@ SilphCo_11F_Text_ThanksForSavingMeDearBoy::
 	.string "Here, maybe this will do.$"
 
 SilphCo_11F_Text_ThanksForSavingMeDearGirl::
-	.string "PRESIDENT: Oh, dear girl!\n"
+	.string "{TM_NAME}PRESIDENT: Oh, dear girl!\n"
 	.string "Thank you for saving SILPH.\p"
 	.string "I will never forget you saved us in\n"
 	.string "our moment of peril.\p"
@@ -157,7 +157,7 @@ SilphCo_11F_Text_ObtainedMasterBallFromPresident::
 	.string "from the PRESIDENT!$"
 
 SilphCo_11F_Text_ThatsOurSecretPrototype::
-	.string "PRESIDENT: You can't buy that\n"
+	.string "{TM_NAME}PRESIDENT: You can't buy that\n"
 	.string "anywhere.\p"
 	.string "It's our secret prototype MASTER\n"
 	.string "BALL.\p"
@@ -170,7 +170,7 @@ SilphCo_11F_Text_YouHaveNoRoomForThis::
 	.string "You have no room for this.$"
 
 SilphCo_11F_Text_ThanksForRescuingUs::
-	.string "SECRETARY: Thank you for rescuing\n"
+	.string "{TM_NAME}SECRETARY: Thank you for rescuing\n"
 	.string "all of us.\p"
 	.string "We, from the PRESIDENT down,\n"
 	.string "are indebted to you.$"

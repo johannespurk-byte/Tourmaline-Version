@@ -400,7 +400,7 @@ LavaridgeTown_Gym_1F_Text_GymStatueCertified:
 
 LavaridgeTown_Gym_1F_Text_FlanneryPreRematch:
 	tm_de 885
-	.string "FLANNERY: Losing a battle isn't going\n"
+	.string "{TM_NAME}FLANNERY: Losing a battle isn't going\n"
 	.string "to deflate me.\p"
 	.string "I love POKéMON.\n"
 	.string "I love to battle.\l"
@@ -415,7 +415,7 @@ LavaridgeTown_Gym_1F_Text_FlanneryRematchDefeat:
 
 LavaridgeTown_Gym_1F_Text_FlanneryPostRematch:
 	tm_de 884
-	.string "FLANNERY: I lost the match,\n"
+	.string "{TM_NAME}FLANNERY: I lost the match,\n"
 	.string "but I'm completely satisfied.\p"
 	.string "It's not often I get to enjoy a battle\n"
 	.string "this heated.\p"
@@ -424,7 +424,7 @@ LavaridgeTown_Gym_1F_Text_FlanneryPostRematch:
 
 LavaridgeTown_Gym_1F_Text_FlanneryRematchNeedTwoMons:
 	tm_de 887
-	.string "FLANNERY: Losing a battle isn't going\n"
+	.string "{TM_NAME}FLANNERY: Losing a battle isn't going\n"
 	.string "to deflate me.\p"
 	.string "I love POKéMON.\n"
 	.string "I love to battle.\l"

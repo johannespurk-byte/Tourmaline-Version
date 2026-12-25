@@ -1004,10 +1004,12 @@ static void ApPlacesFrame(void)
 #endif
 
 // main.c, every frame after the buttons are read
-#if TOURMALINE_AUTOPILOT == 24 || TOURMALINE_AUTOPILOT == 26
+#if TOURMALINE_AUTOPILOT == 24 || TOURMALINE_AUTOPILOT == 26 || TOURMALINE_AUTOPILOT == 27
 // 24: the start of the game: nightmare, house, CORALIA ISLE, the boat, LITTLEROOT and back, then all five trainers to MOSSGROVE
 // 26: the sights of the isle: camp fire, sand castles, lighthouse, waterfall, shops, a visible wild POKéMON, a save from the old isle
 #include "tourmaline_nightmare.h"
+#include "field_message_box.h"
+#include "field_name_box.h"
 #include "event_scripts.h"
 #include "event_object_movement.h"
 #include "fieldmap.h"
@@ -1025,12 +1027,26 @@ static void ApPlacesFrame(void)
 #define OLDSAVE    {-9, 0, 0}
 #define HAS(i)     {-10, 0, i}
 #define LOSE(f)    {-11, 0, f}    // as if the last battle had been lost, with the parents at home or not
+#define PARTY      {-12, 0, 0}   // two strong POKéMON
+#define TEXT(i)    {-13, i, 0}   // a text with speakers
+#define ENGLISH    {-14, 0, 0}
+#if TOURMALINE_AUTOPILOT == 27 // the names of speakers in the name box
+extern const u8 MossdeepCity_Gym_Text_ExplainCalmMind[], LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon[];
+extern const u8 LilycoveCity_PokemonCenter_1F_Text_Zigzagoon[], SlateportCity_Text_BigSmileForCamera[], gTVPokemonTodayFailedText00[], ContestLiveUpdates_Text_Intro[], MatchCall_Text_TateLiza_Preparing[], PetalburgCity_Text_GymSign[];
+static const u8 *const sApTexts[] = {MossdeepCity_Gym_Text_ExplainCalmMind, LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon, LilycoveCity_PokemonCenter_1F_Text_Zigzagoon,
+    SlateportCity_Text_BigSmileForCamera, gTVPokemonTodayFailedText00, ContestLiveUpdates_Text_Intro, PetalburgCity_Text_GymSign, MatchCall_Text_TateLiza_Preparing};
+#endif
 #ifndef AP_STARTER
 #define AP_STARTER 0
 #endif
 static const s16 sWay[][3] =
 {
-#if TOURMALINE_AUTOPILOT == 26
+#if TOURMALINE_AUTOPILOT == 27
+    WARP(MAP_CORALIA_ISLE_SOUTH_BEACH, 24, 12), WAIT(60), TEXT(0), TEXT(1), TEXT(2), TEXT(3), TEXT(4), TEXT(5), TEXT(6), TEXT(7), 
+    WARP(MAP_MOSSDEEP_CITY_GYM, 23, 8), WAIT(60), PARTY, KEY(DPAD_UP), KEY(A_BUTTON), WAIT(100), SHOT, KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60),
+    WARP(MAP_ROUTE103, 64, 13), WAIT(60), PARTY, KEY(DPAD_UP), KEY(A_BUTTON), WAIT(100), SHOT, KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60),
+    WARP(MAP_CORALIA_ISLE_SOUTH_BEACH, 24, 12), WAIT(60), ENGLISH, TEXT(0), TEXT(3), TEXT(6), SHOT,
+#elif TOURMALINE_AUTOPILOT == 26
 #ifdef TOURMALINE_SOAK // many battles with visible wild POKéMON on the water
     GIVE, TIME(14), WARP(MAP_CORALIA_ISLE_TRAIL, 45, 21), WALK(45, 19), KEY(DPAD_UP), KEY(A_BUTTON), WALK(45, 15),
     GRASS, GRASS, GRASS, GRASS, GRASS, GRASS, GRASS, GRASS, GRASS, GRASS, GRASS, GRASS,
@@ -1130,6 +1146,19 @@ static void ApStartFrame(void)
 #endif
         if (gMain.inBattle && gBattleMons[1].hp > 1 && gMain.callback2 == BattleMainCB2)
             gBattleMons[1].hp = 1;
+#if TOURMALINE_AUTOPILOT == 27
+        if (gMain.inBattle && gMain.callback2 == BattleMainCB2)
+        {
+            if (gBattleMons[3].hp > 1)
+                gBattleMons[3].hp = 1;
+            for (u32 i = 0; i < 4; i += 2)
+            {
+                gBattleMons[i].hp = gBattleMons[i].maxHP;
+                gBattleMons[i].defense = gBattleMons[i].spDefense = 9999;
+                gBattleMons[i].speed = 999;
+            }
+        }
+#endif
         if (gMain.inBattle && !sFought)
         {
             sFought = TRUE;
@@ -1248,6 +1277,36 @@ static void ApStartFrame(void)
         VarSet(VAR_CORALIA_STATE, 3);
         SetMainCallback2(CB2_WhiteOut);
         break;
+#if TOURMALINE_AUTOPILOT == 27
+    case -12:
+        ZeroPlayerPartyMons();
+        ScriptGiveMon(SPECIES_SWAMPERT, 100, ITEM_NONE);
+        ScriptGiveMon(SPECIES_SWELLOW, 100, ITEM_NONE);
+        break;
+    case -13:
+        if (sWait == 1)
+        {
+            StringCopy(gStringVar1, COMPOUND_STRING("ZIGZAGOON"));
+            StringCopy(gStringVar2, COMPOUND_STRING("PIKACHU"));
+            StringCopy(gStringVar3, COMPOUND_STRING("TRANK"));
+            if (step[1] == 7)
+                ShowPokenavFieldMessage(sApTexts[step[1]]);
+            else
+                ShowFieldMessage(sApTexts[step[1]]);
+        }
+        if (sWait % 80 == 79)
+            ApDumpScreen(sStep * 1000 + sWait);
+        if (sWait % 80 == 0)
+            gMain.newKeys = A_BUTTON;
+        if (!IsFieldMessageBoxHidden() || sWait < 80)
+            return;
+        if (step[1] != 7)
+            HideFieldMessageBox();
+        break;
+    case -14:
+        gSaveBlock2Ptr->optionsLanguage = 1;
+        break;
+#endif
     case -5:
         gMain.heldKeys = (const u16[]){DPAD_UP, DPAD_LEFT, DPAD_DOWN, DPAD_RIGHT}[sWait / 80 % 4];
         for (u32 i = 0; i < OBJECT_EVENTS_COUNT && sWait % 320 < 240; i++) // towards a visible wild POKéMON
@@ -1330,7 +1389,7 @@ void Autopilot_Frame(void)
             sTimer = 0;
         }
         break;
-#if TOURMALINE_AUTOPILOT == 24 || TOURMALINE_AUTOPILOT == 26
+#if TOURMALINE_AUTOPILOT == 24 || TOURMALINE_AUTOPILOT == 26 || TOURMALINE_AUTOPILOT == 27
     case AP_START:
         ApStartFrame();
         break;
@@ -1354,7 +1413,7 @@ void Autopilot_Frame(void)
         {
             v[0] = sFrame;
             ApLog("overworld", 1, v);
-#if TOURMALINE_AUTOPILOT == 26
+#if TOURMALINE_AUTOPILOT == 26 || TOURMALINE_AUTOPILOT == 27
             sState = AP_START;
             sTimer = 0;
             break;
@@ -2100,7 +2159,7 @@ void Autopilot_Frame(void)
         }
         break;
     }
-    if (sFrame > 60 * 60 * (TOURMALINE_AUTOPILOT == 11 ? 200 : TOURMALINE_AUTOPILOT >= 17 && TOURMALINE_AUTOPILOT <= 26 ? 900 : 8))
+    if (sFrame > 60 * 60 * (TOURMALINE_AUTOPILOT == 11 ? 200 : TOURMALINE_AUTOPILOT >= 17 && TOURMALINE_AUTOPILOT <= 27 ? 900 : 8))
     {
         LogBattleState();
         ApExit(99);

@@ -22,5 +22,5 @@ RustboroCity_Flat2_1F_Text_DevonWorkersLiveHere:
 
 RustboroCity_Flat2_1F_Text_Skitty:
 	tm_de 4560
-	.string "SKITTY: Gyaaaah!$"
+	.string "{TM_NAME}SKITTY: Gyaaaah!$"
 

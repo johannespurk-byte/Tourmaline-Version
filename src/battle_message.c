@@ -1,4 +1,5 @@
 #include "global.h"
+#include "field_name_box.h"
 #include "tourmaline_totem.h"
 #include "tourmaline_names.h"
 #include "battle.h"
@@ -4128,6 +4129,9 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
         FillWindowPixelBuffer(windowId, textInfo[windowId].fillValue);
         copyToVram = TRUE;
     }
+
+    if (windowId == B_WIN_MSG || windowId == B_WIN_ACTION_PROMPT)
+        Tourmaline_HideBattleSpeaker();
 
     printerTemplate.currentChar = text;
     printerTemplate.type = WINDOW_TEXT_PRINTER;

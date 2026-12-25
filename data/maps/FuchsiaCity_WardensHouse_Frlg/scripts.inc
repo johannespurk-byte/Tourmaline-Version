@@ -59,7 +59,7 @@ FuchsiaCity_WardensHouse_EventScript_DisplaySign2::
 	end
 
 FuchsiaCity_WardensHouse_Text_HifFuffHefifoo::
-	.string "WARDEN: Hif fuff hefifoo!\p"
+	.string "{TM_NAME}WARDEN: Hif fuff hefifoo!\p"
 	.string "Ha lof ha feef ee hafahi ho.\n"
 	.string "Heff hee fwee!$"
 
@@ -79,7 +79,7 @@ FuchsiaCity_WardensHouse_Text_WardenPoppedInHisTeeth::
 	.string "The WARDEN popped in his teeth!$"
 
 FuchsiaCity_WardensHouse_Text_ThanksSonGiveYouSomething::
-	.string "WARDEN: Thanks, son!\n"
+	.string "{TM_NAME}WARDEN: Thanks, son!\n"
 	.string "You're a real lifesaver!\p"
 	.string "No one could understand a word\n"
 	.string "that I said, not a one!\p"
@@ -89,7 +89,7 @@ FuchsiaCity_WardensHouse_Text_ThanksSonGiveYouSomething::
 	.string "trouble.$"
 
 FuchsiaCity_WardensHouse_Text_ThanksLassieGiveYouSomething::
-	.string "WARDEN: Thank you, lassie!\n"
+	.string "{TM_NAME}WARDEN: Thank you, lassie!\n"
 	.string "You're a real lifesaver!\p"
 	.string "No one could understand a word\n"
 	.string "that I said, not a one!\p"
@@ -103,7 +103,7 @@ FuchsiaCity_WardensHouse_Text_ReceivedHM04FromWarden::
 	.string "from the WARDEN.$"
 
 FuchsiaCity_WardensHouse_Text_ExplainStrength::
-	.string "WARDEN: Inside HM04 you'll find\n"
+	.string "{TM_NAME}WARDEN: Inside HM04 you'll find\n"
 	.string "STRENGTH.\p"
 	.string "It lets POKéMON move boulders when\n"
 	.string "you're outside of battle.\p"

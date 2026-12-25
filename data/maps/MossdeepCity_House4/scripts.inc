@@ -62,5 +62,5 @@ MossdeepCity_House4_Text_MakeSecretBase:
 
 MossdeepCity_House4_Text_Skitty:
 	tm_de 2151
-	.string "SKITTY: Miyaan?$"
+	.string "{TM_NAME}SKITTY: Miyaan?$"
 

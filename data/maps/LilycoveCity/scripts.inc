@@ -409,7 +409,7 @@ LilycoveCity_EventScript_DontKnowAboutBerryBlender::
 
 LilycoveCity_Text_MayShoppingLetsBattle:
 	tm_de 1310
-	.string "MAY: Oh, hey?\n"
+	.string "{TM_NAME}MAY: Oh, hey?\n"
 	.string "{PLAYER}{KUN}, are you shopping, too?\p"
 	.string "I bought a whole bunch of DOLLS and\n"
 	.string "POSTERS.\p"
@@ -423,19 +423,19 @@ LilycoveCity_Text_MayShoppingLetsBattle:
 
 LilycoveCity_Text_MayNotRaisingPokemon:
 	tm_de 1309
-	.string "MAY: Oh, why? {PLAYER}{KUN}, haven't you\n"
+	.string "{TM_NAME}MAY: Oh, why? {PLAYER}{KUN}, haven't you\n"
 	.string "been raising your POKéMON?\p"
 	.string "That's not a very good showing as a\n"
 	.string "TRAINER…$"
 
 LilycoveCity_Text_MayBattleMe:
 	tm_de 1306
-	.string "MAY: Come on, battle with me, so I can\n"
+	.string "{TM_NAME}MAY: Come on, battle with me, so I can\n"
 	.string "check out your POKéMON!$"
 
 LilycoveCity_Text_MayWontBeBeaten:
 	tm_de 1311
-	.string "MAY: The POKéMON I raised won't be\n"
+	.string "{TM_NAME}MAY: The POKéMON I raised won't be\n"
 	.string "beaten by your POKéMON, {PLAYER}{KUN}!$"
 
 LilycoveCity_Text_MayDefeat:
@@ -448,7 +448,7 @@ LilycoveCity_Text_MayDefeat:
 
 LilycoveCity_Text_MayGoingBackToLittleroot:
 	tm_de 1308
-	.string "MAY: I'm thinking of going back to\n"
+	.string "{TM_NAME}MAY: I'm thinking of going back to\n"
 	.string "LITTLEROOT soon.\p"
 	.string "I've caught a decent group of POKéMON,\n"
 	.string "and my POKéDEX is coming along, so\l"
@@ -488,7 +488,7 @@ LilycoveCity_Text_MayYouGoingToBattleFrontier:
 
 LilycoveCity_Text_BrendanShoppingLetsBattle:
 	tm_de 1282
-	.string "BRENDAN: Oh, hey, it's {PLAYER}.\p"
+	.string "{TM_NAME}BRENDAN: Oh, hey, it's {PLAYER}.\p"
 	.string "I'm running an errand for my dad.\n"
 	.string "No, I'm not buying any DOLLS.\p"
 	.string "Anyways, it's been a while.\p"
@@ -497,17 +497,17 @@ LilycoveCity_Text_BrendanShoppingLetsBattle:
 
 LilycoveCity_Text_BrendanNoConfidence:
 	tm_de 1281
-	.string "BRENDAN: Oh, what's the matter?\n"
+	.string "{TM_NAME}BRENDAN: Oh, what's the matter?\n"
 	.string "Don't have the confidence?$"
 
 LilycoveCity_Text_BrendanBattleMe:
 	tm_de 1278
-	.string "BRENDAN: Want to battle to see who's\n"
+	.string "{TM_NAME}BRENDAN: Want to battle to see who's\n"
 	.string "been raising POKéMON better?$"
 
 LilycoveCity_Text_BrendanWontBeBeaten:
 	tm_de 1283
-	.string "BRENDAN: Aww, but you know I'm not\n"
+	.string "{TM_NAME}BRENDAN: Aww, but you know I'm not\n"
 	.string "going to lose to no {PLAYER}.$"
 
 LilycoveCity_Text_BrendanDefeat:
@@ -519,7 +519,7 @@ LilycoveCity_Text_BrendanDefeat:
 
 LilycoveCity_Text_BrendanGoingBackToLittleroot:
 	tm_de 1280
-	.string "BRENDAN: I…\n"
+	.string "{TM_NAME}BRENDAN: I…\n"
 	.string "I plan on going home to LITTLEROOT.\p"
 	.string "You know I'm helping out my dad on his\n"
 	.string "POKéDEX. It's coming together pretty\l"

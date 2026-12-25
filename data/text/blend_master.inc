@@ -1,13 +1,13 @@
 BerryBlender_Text_BlendWithTheBlendMaster:
 	tm_de 108
-	.string "BLEND MASTER: Indeed I am!\n"
+	.string "{TM_NAME}BLEND MASTER: Indeed I am!\n"
 	.string "The BLEND MASTER am I!\p"
 	.string "Blend with me, and you shall witness\n"
 	.string "the mastery I bring to blending!$"
 
 BerryBlender_Text_SeeMyMasteryInAction:
 	tm_de 152
-	.string "BLEND MASTER: Hmmm! So, you wish to\n"
+	.string "{TM_NAME}BLEND MASTER: Hmmm! So, you wish to\n"
 	.string "see my mastery in action?$"
 
 BerryBlender_Text_TooBusyNowIsee:

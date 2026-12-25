@@ -38,5 +38,5 @@ SootopolisCity_House4_Text_StrollUnderwaterWithPokemon:
 
 SootopolisCity_House4_Text_Azumarill:
 	tm_de 5218
-	.string "AZUMARILL: Marurii.$"
+	.string "{TM_NAME}AZUMARILL: Marurii.$"
 

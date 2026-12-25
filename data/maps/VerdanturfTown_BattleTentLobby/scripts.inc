@@ -369,7 +369,7 @@ VerdanturfTown_BattleTentLobby_Text_TaughtWhatKindsOfMoves:
 
 VerdanturfTown_BattleTentLobby_Text_ScottCanMeetToughTrainers:
 	tm_de 5508
-	.string "SCOTT: Hey there, {PLAYER}{KUN}!\n"
+	.string "{TM_NAME}SCOTT: Hey there, {PLAYER}{KUN}!\n"
 	.string "I thought I might see you here.\p"
 	.string "A BATTLE TENT's a place where\n"
 	.string "you can meet tough TRAINERS.\p"
@@ -380,6 +380,6 @@ VerdanturfTown_BattleTentLobby_Text_ScottCanMeetToughTrainers:
 
 VerdanturfTown_BattleTentLobby_Text_ScottVisitRegularly:
 	tm_de 5509
-	.string "SCOTT: I visit here regularly in hopes\n"
+	.string "{TM_NAME}SCOTT: I visit here regularly in hopes\n"
 	.string "of seeing tough TRAINERS in action\l"
 	.string "in whatever the situation.$"

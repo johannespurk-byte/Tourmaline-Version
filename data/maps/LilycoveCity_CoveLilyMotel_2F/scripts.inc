@@ -120,7 +120,7 @@ LilycoveCity_CoveLilyMotel_2F_Text_NeverLeaveWithoutGameBoy:
 
 LilycoveCity_CoveLilyMotel_2F_Text_SnoozingPreferBattles:
 	tm_de 1054
-	.string "SCOTT: … … … … …\n"
+	.string "{TM_NAME}SCOTT: … … … … …\n"
 	.string "… … … … … Zzz…\p"
 	.string "… … … … … Huh?!\n"
 	.string "Oh, sorry, sorry! I was snoozing!\p"
@@ -137,7 +137,7 @@ LilycoveCity_CoveLilyMotel_2F_Text_SnoozingPreferBattles:
 
 LilycoveCity_CoveLilyMotel_2F_Text_ContestsDoTakeStrategy:
 	tm_de 1046
-	.string "SCOTT: I think it does take strategy\n"
+	.string "{TM_NAME}SCOTT: I think it does take strategy\n"
 	.string "to win a CONTEST.\p"
 	.string "Devising CONTEST strategies is one way\n"
 	.string "of becoming a better TRAINER, I'd say.$"

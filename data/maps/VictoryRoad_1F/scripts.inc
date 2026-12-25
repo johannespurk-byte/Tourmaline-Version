@@ -120,7 +120,7 @@ VictoryRoad_1F_EventScript_Katelynn::
 
 VictoryRoad_1F_Text_WallyNotGoingToLoseAnymore:
 	tm_de 5577
-	.string "WALLY: Hi! {PLAYER}!\p"
+	.string "{TM_NAME}WALLY: Hi! {PLAYER}!\p"
 	.string "I bet you're surprised to see me here!\p"
 	.string "I made it all the way here, and it's\n"
 	.string "all thanks to you!\p"
@@ -138,13 +138,13 @@ VictoryRoad_1F_Text_WallyEntranceDefeat:
 
 VictoryRoad_1F_Text_WallyPostEntranceBattle:
 	tm_de 5579
-	.string "WALLY: I couldn't beat you today,\n"
+	.string "{TM_NAME}WALLY: I couldn't beat you today,\n"
 	.string "{PLAYER}, but one of these days, I'll\l"
 	.string "catch up to you!$"
 
 VictoryRoad_1F_Text_WallyIntro:
 	tm_de 5576
-	.string "WALLY: Hi! {PLAYER}!\p"
+	.string "{TM_NAME}WALLY: Hi! {PLAYER}!\p"
 	.string "I've gotten stronger since that last\n"
 	.string "time! I wanted to show you, {PLAYER}!\p"
 	.string "Okay… Here I come!$"
@@ -156,7 +156,7 @@ VictoryRoad_1F_Text_WallyDefeat:
 
 VictoryRoad_1F_Text_WallyPostBattle:
 	tm_de 5578
-	.string "WALLY: I couldn't beat you this time,\n"
+	.string "{TM_NAME}WALLY: I couldn't beat you this time,\n"
 	.string "too… But one of these days, {PLAYER},\l"
 	.string "I'm going to catch up to you…\p"
 	.string "And challenge the POKéMON LEAGUE!$"

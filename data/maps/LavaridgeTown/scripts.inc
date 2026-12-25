@@ -275,7 +275,7 @@ LavaridgeTown_EventScript_HerbShopSign::
 
 LavaridgeTown_Text_MayNiceBadgesTakeThis:
 	tm_de 933
-	.string "MAY: {PLAYER}{KUN}! Long time no see!\p"
+	.string "{TM_NAME}MAY: {PLAYER}{KUN}! Long time no see!\p"
 	.string "Oh? While I visited the hot springs,\n"
 	.string "you got the LAVARIDGE GYM BADGE.\p"
 	.string "You must have collected\n"
@@ -286,7 +286,7 @@ LavaridgeTown_Text_MayNiceBadgesTakeThis:
 
 LavaridgeTown_Text_MayExplainGoGogglesChallengeDad:
 	tm_de 932
-	.string "MAY: With those GO-GOGGLES, you'll\n"
+	.string "{TM_NAME}MAY: With those GO-GOGGLES, you'll\n"
 	.string "have no trouble getting through the\l"
 	.string "desert near ROUTE 111.\p"
 	.string "But, wow, {PLAYER}{KUN}…\n"
@@ -299,7 +299,7 @@ LavaridgeTown_Text_MayExplainGoGogglesChallengeDad:
 
 LavaridgeTown_Text_BrendanNiceBadgesTakeThis:
 	tm_de 923
-	.string "BRENDAN: {PLAYER}, hey, it's been a while.\n"
+	.string "{TM_NAME}BRENDAN: {PLAYER}, hey, it's been a while.\n"
 	.string "How's it going?\p"
 	.string "Hmm…\n"
 	.string "That's a decent collection of BADGES.\p"
@@ -308,7 +308,7 @@ LavaridgeTown_Text_BrendanNiceBadgesTakeThis:
 
 LavaridgeTown_Text_BrendanExplainGoGogglesChallengeDad:
 	tm_de 922
-	.string "BRENDAN: Keep those with you if you're\n"
+	.string "{TM_NAME}BRENDAN: Keep those with you if you're\n"
 	.string "planning on going into that desert near\l"
 	.string "ROUTE 111.\p"
 	.string "There should be some POKéMON that\n"

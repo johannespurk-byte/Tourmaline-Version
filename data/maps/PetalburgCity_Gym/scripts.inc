@@ -1139,7 +1139,7 @@ PetalburgCity_Gym_EventScript_GymStatue::
 
 PetalburgCity_Gym_Text_DadYoureHereWithYourPokemon:
 	tm_de 2555
-	.string "DAD: Hm?\p"
+	.string "{TM_NAME}DAD: Hm?\p"
 	.string "Well, if it isn't {PLAYER}!\n"
 	.string "So you're all finished moving in?\p"
 	.string "I'm surprised that you managed to\n"
@@ -1158,12 +1158,12 @@ PetalburgCity_Gym_Text_WallyIdLikeAPokemon:
 
 PetalburgCity_Gym_Text_DadOhYoureWallyRight:
 	tm_de 2552
-	.string "DAD: Hm? You're… Uh… Oh, right.\n"
+	.string "{TM_NAME}DAD: Hm? You're… Uh… Oh, right.\n"
 	.string "You're WALLY, right?$"
 
 PetalburgCity_Gym_Text_WallyIveNeverCaughtAPokemon:
 	tm_de 2605
-	.string "WALLY: I'm going to go stay with my\n"
+	.string "{TM_NAME}WALLY: I'm going to go stay with my\n"
 	.string "relatives in VERDANTURF TOWN.\p"
 	.string "I thought I would be lonely by myself,\n"
 	.string "so I wanted to take a POKéMON along.\p"
@@ -1172,11 +1172,11 @@ PetalburgCity_Gym_Text_WallyIveNeverCaughtAPokemon:
 
 PetalburgCity_Gym_Text_DadHmISee:
 	tm_de 2550
-	.string "DAD: Hm. I see.$"
+	.string "{TM_NAME}DAD: Hm. I see.$"
 
 PetalburgCity_Gym_Text_DadPlayerGoWithWally:
 	tm_de 2553
-	.string "DAD: {PLAYER}, you heard that,\n"
+	.string "{TM_NAME}DAD: {PLAYER}, you heard that,\n"
 	.string "right?\p"
 	.string "Go with WALLY and make sure that he\n"
 	.string "safely catches a POKéMON.$"
@@ -1188,15 +1188,15 @@ PetalburgCity_Gym_Text_IllLoanYouMyZigzagoon:
 
 PetalburgCity_Gym_Text_WallyThankYouAndDadGivesPokeBall:
 	tm_de 2607
-	.string "WALLY: Oh, wow!\n"
+	.string "{TM_NAME}WALLY: Oh, wow!\n"
 	.string "A POKéMON!\p"
-	.string "DAD: Hm. I'll give you a POKé BALL, too.\n"
+	.string "{TM_NAME}DAD: Hm. I'll give you a POKé BALL, too.\n"
 	.string "Go for it!\p"
 	.string "WALLY received a POKé BALL!$"
 
 PetalburgCity_Gym_Text_WallyOhWowThankYou:
 	tm_de 2606
-	.string "WALLY: Oh, wow!\n"
+	.string "{TM_NAME}WALLY: Oh, wow!\n"
 	.string "Thank you!$"
 
 PetalburgCity_Gym_Text_WouldYouReallyComeWithMe:
@@ -1206,11 +1206,11 @@ PetalburgCity_Gym_Text_WouldYouReallyComeWithMe:
 
 PetalburgCity_Gym_Text_DadSoDidItWorkOut:
 	tm_de 2554
-	.string "DAD: So, did it work out?$"
+	.string "{TM_NAME}DAD: So, did it work out?$"
 
 PetalburgCity_Gym_Text_WallyThankYouBye:
 	tm_de 2608
-	.string "WALLY: Thank you, yes, it did.\n"
+	.string "{TM_NAME}WALLY: Thank you, yes, it did.\n"
 	.string "Here's your POKéMON back.\p"
 	.string "{PLAYER}, thank you for coming along\n"
 	.string "with me.\p"
@@ -1224,7 +1224,7 @@ PetalburgCity_Gym_Text_WallyThankYouBye:
 
 PetalburgCity_Gym_Text_DadGoCollectBadges:
 	tm_de 2547
-	.string "DAD: Now…\p"
+	.string "{TM_NAME}DAD: Now…\p"
 	.string "{PLAYER}, if you want to become a\n"
 	.string "strong TRAINER, here's my advice.\p"
 	.string "Head for RUSTBORO CITY beyond this\n"
@@ -1242,7 +1242,7 @@ PetalburgCity_Gym_Text_DadGoCollectBadges:
 
 PetalburgCity_Gym_Text_NormanGoToRustboro:
 	tm_de 2588
-	.string "DAD: Hm? Aren't you going to the\n"
+	.string "{TM_NAME}DAD: Hm? Aren't you going to the\n"
 	.string "POKéMON GYM in RUSTBORO CITY?\p"
 	.string "There's no challenge for me to\n"
 	.string "battle a greenhorn TRAINER.\p"
@@ -1253,7 +1253,7 @@ PetalburgCity_Gym_Text_NormanGoToRustboro:
 
 PetalburgCity_Gym_Text_NormanGoToDewford:
 	tm_de 2587
-	.string "DAD: I see… So, you've beaten\n"
+	.string "{TM_NAME}DAD: I see… So, you've beaten\n"
 	.string "the GYM LEADER in RUSTBORO CITY.\p"
 	.string "But there are many more TRAINERS\n"
 	.string "who are stronger than you, {PLAYER}.\p"
@@ -1263,14 +1263,14 @@ PetalburgCity_Gym_Text_NormanGoToDewford:
 
 PetalburgCity_Gym_Text_YouHaveGottenStronger:
 	tm_de 2610
-	.string "DAD: Hm… {PLAYER}, you have gotten\n"
+	.string "{TM_NAME}DAD: Hm… {PLAYER}, you have gotten\n"
 	.string "stronger.\p"
 	.string "I can tell by the number of BADGES\n"
 	.string "that you've earned.$"
 
 PetalburgCity_Gym_Text_NormanIntro:
 	tm_de 2589
-	.string "DAD: Hm…\n"
+	.string "{TM_NAME}DAD: Hm…\n"
 	.string "So, you did get four GYM BADGES.\p"
 	.string "Fine, as I promised, we will have\n"
 	.string "a POKéMON battle.\p"
@@ -1299,7 +1299,7 @@ PetalburgCity_Gym_Text_ReceivedBalanceBadge:
 
 PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis:
 	tm_de 2565
-	.string "DAD: With that BADGE, the DEFENSE\n"
+	.string "{TM_NAME}DAD: With that BADGE, the DEFENSE\n"
 	.string "of all your POKéMON will increase.\p"
 	.string "POKéMON that know the HM move SURF\n"
 	.string "will be able to travel over water.\p"
@@ -1308,7 +1308,7 @@ PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis:
 
 PetalburgCity_Gym_Text_ExplainFacade:
 	tm_de 2566
-	.string "DAD: TM42 contains FACADE.\p"
+	.string "{TM_NAME}DAD: TM42 contains FACADE.\p"
 	.string "It doubles the power of moves if\n"
 	.string "the POKéMON is poisoned, paralyzed,\l"
 	.string "or burned.\p"
@@ -1317,7 +1317,7 @@ PetalburgCity_Gym_Text_ExplainFacade:
 
 PetalburgCity_Gym_Text_DadHappyAndSad:
 	tm_de 2549
-	.string "DAD: As the GYM LEADER, I can't\n"
+	.string "{TM_NAME}DAD: As the GYM LEADER, I can't\n"
 	.string "express how upset I am…\p"
 	.string "But as a father, it makes me both\n"
 	.string "happy and a little sad. It's odd…$"
@@ -1336,7 +1336,7 @@ PetalburgCity_Gym_Text_LetMeBorrowPlayer:
 
 PetalburgCity_Gym_Text_DadGoingToKeepTraining:
 	tm_de 2548
-	.string "DAD: {PLAYER}, you should go visit\n"
+	.string "{TM_NAME}DAD: {PLAYER}, you should go visit\n"
 	.string "your mother every so often.\p"
 	.string "I'm going to stay here and redouble\n"
 	.string "my training.\p"
@@ -1345,7 +1345,7 @@ PetalburgCity_Gym_Text_DadGoingToKeepTraining:
 
 PetalburgCity_Gym_Text_DadNoAmountOfTrainingIsEnough:
 	tm_de 2551
-	.string "DAD: {PLAYER}, how are things going?\p"
+	.string "{TM_NAME}DAD: {PLAYER}, how are things going?\p"
 	.string "The world of POKéMON is deep.\p"
 	.string "I honestly think that no amount of\n"
 	.string "training would ever be enough.$"
@@ -1621,7 +1621,7 @@ PetalburgCity_Gym_Text_GymStatueCertified:
 
 PetalburgCity_Gym_Text_NormanPreRematch:
 	tm_de 2591
-	.string "DAD: {PLAYER}…\n"
+	.string "{TM_NAME}DAD: {PLAYER}…\n"
 	.string "I had a feeling that you would come.\p"
 	.string "I would never refuse to accept\n"
 	.string "a challenge from you.\p"
@@ -1639,7 +1639,7 @@ PetalburgCity_Gym_Text_NormanRematchDefeat:
 
 PetalburgCity_Gym_Text_NormanPostRematch:
 	tm_de 2590
-	.string "DAD: {PLAYER}…\n"
+	.string "{TM_NAME}DAD: {PLAYER}…\n"
 	.string "What is your dream?\p"
 	.string "My dream…\n"
 	.string "Hahaha…\l"
@@ -1647,7 +1647,7 @@ PetalburgCity_Gym_Text_NormanPostRematch:
 
 PetalburgCity_Gym_Text_NormanRematchNeedTwoMons:
 	tm_de 2593
-	.string "DAD: {PLAYER}…\n"
+	.string "{TM_NAME}DAD: {PLAYER}…\n"
 	.string "I had a feeling that you would come.\p"
 	.string "I would never refuse to accept\n"
 	.string "a challenge from you.\p"

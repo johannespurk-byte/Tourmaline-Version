@@ -760,7 +760,7 @@ Route110_Text_AquaActionsBringSmiles:
 
 Route110_Text_MayLetsBattle:
 	tm_de 3194
-	.string "MAY: Hi, {PLAYER}{KUN}, long time no see!\p"
+	.string "{TM_NAME}MAY: Hi, {PLAYER}{KUN}, long time no see!\p"
 	.string "While I was searching for other\n"
 	.string "POKéMON, my POKéMON grew stronger.\p"
 	.string "So…\n"
@@ -773,14 +773,14 @@ Route110_Text_MayDefeated:
 
 Route110_Text_MayTakeThis:
 	tm_de 3195
-	.string "MAY: {PLAYER}{KUN}, you've been busy\n"
+	.string "{TM_NAME}MAY: {PLAYER}{KUN}, you've been busy\n"
 	.string "training, too, haven't you?\p"
 	.string "I think you deserve a reward!\n"
 	.string "This is from me!$"
 
 Route110_Text_MayExplainItemfinder:
 	tm_de 3193
-	.string "MAY: That's an ITEMFINDER.\p"
+	.string "{TM_NAME}MAY: That's an ITEMFINDER.\p"
 	.string "Try it out. If there is an item that's\n"
 	.string "not visible, it emits a sound.\p"
 	.string "Okay, {PLAYER}{KUN}, let's meet again!\p"
@@ -790,7 +790,7 @@ Route110_Text_MayExplainItemfinder:
 
 Route110_Text_BrendanLetsBattle:
 	tm_de 3142
-	.string "BRENDAN: Hey, {PLAYER}.\n"
+	.string "{TM_NAME}BRENDAN: Hey, {PLAYER}.\n"
 	.string "So this is where you were.\l"
 	.string "How's it going?\p"
 	.string "Have you been raising your POKéMON?\n"
@@ -803,14 +803,14 @@ Route110_Text_BrendanDefeated:
 
 Route110_Text_BrendanTakeThis:
 	tm_de 3143
-	.string "BRENDAN: {PLAYER}, you've trained\n"
+	.string "{TM_NAME}BRENDAN: {PLAYER}, you've trained\n"
 	.string "without me noticing…\p"
 	.string "Good enough!\n"
 	.string "Here, take this.$"
 
 Route110_Text_BrendanExplainItemfinder:
 	tm_de 3141
-	.string "BRENDAN: That's an ITEMFINDER.\p"
+	.string "{TM_NAME}BRENDAN: That's an ITEMFINDER.\p"
 	.string "Use it to root around for items that\n"
 	.string "aren't visible.\p"
 	.string "If it senses something, it emits\n"
@@ -1000,7 +1000,7 @@ Route110_Text_ThereIsNoRecord:
 
 Route110_Text_ImagineSeeingYouHere:
 	tm_de 3166
-	.string "PROF. CEDAR: Oh, {PLAYER}{KUN}!\n"
+	.string "{TM_NAME}PROF. CEDAR: Oh, {PLAYER}{KUN}!\n"
 	.string "Imagine seeing you here!\p"
 	.string "And where might my {RIVAL} be?$"
 
@@ -1024,7 +1024,7 @@ Route110_Text_RegisteredBirchInPokenav:
 
 Route110_Text_KeepAnEyeOutForRival:
 	tm_de 3189
-	.string "PROF. CEDAR: {PLAYER}{KUN}…\p"
+	.string "{TM_NAME}PROF. CEDAR: {PLAYER}{KUN}…\p"
 	.string "Please keep an eye out for my {RIVAL}.\n"
 	.string "… … … … … …\p"
 	.string "Well, I had better get going.\n"

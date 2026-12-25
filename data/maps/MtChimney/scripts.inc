@@ -553,7 +553,7 @@ MtChimney_Text_MeteoriteWillActivateVolcano:
 
 MtChimney_Text_MaxieIntro:
 	tm_de 2360
-	.string "MAXIE: Hm?\n"
+	.string "{TM_NAME}MAXIE: Hm?\n"
 	.string "Who are you?\p"
 	.string "… … … … … …\n"
 	.string "… … … … … …\p"
@@ -587,7 +587,7 @@ MtChimney_Text_MaxieDefeat:
 
 MtChimney_Text_MaxieYouHaventSeenLastOfMagma:
 	tm_de 2361
-	.string "MAXIE: But, enough.\n"
+	.string "{TM_NAME}MAXIE: But, enough.\n"
 	.string "I will back off this time.\p"
 	.string "But don't think that this is the last\n"
 	.string "you've seen of TEAM MAGMA.\p"
@@ -687,7 +687,7 @@ MtChimney_Text_Bufoh:
 
 MtChimney_Text_ArchieGoStopTeamMagma:
 	tm_de 2341
-	.string "ARCHIE: Grr, {PLAYER}!\n"
+	.string "{TM_NAME}ARCHIE: Grr, {PLAYER}!\n"
 	.string "I should've guessed you'd show up!\p"
 	.string "See for yourself what the fanatics\n"
 	.string "of TEAM MAGMA are up to!\p"
@@ -698,7 +698,7 @@ MtChimney_Text_ArchieGoStopTeamMagma:
 
 MtChimney_Text_ArchieIHaveMyHandsFull:
 	tm_de 2342
-	.string "ARCHIE: Grrr…\p"
+	.string "{TM_NAME}ARCHIE: Grrr…\p"
 	.string "I want to stop that MAXIE,\n"
 	.string "but I can't!\p"
 	.string "Not when I have my hands full battling\n"
@@ -706,7 +706,7 @@ MtChimney_Text_ArchieIHaveMyHandsFull:
 
 MtChimney_Text_ArchieThankYou:
 	tm_de 2343
-	.string "ARCHIE: {PLAYER}!\n"
+	.string "{TM_NAME}ARCHIE: {PLAYER}!\n"
 	.string "Thank you!\p"
 	.string "With your help, we thwarted TEAM\n"
 	.string "MAGMA's destructive plan!\p"

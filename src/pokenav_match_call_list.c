@@ -1,4 +1,5 @@
 #include "global.h"
+#include "field_name_box.h"
 #include "battle_setup.h"
 #include "data.h"
 #include "event_data.h"
@@ -365,6 +366,7 @@ const u8 *GetMatchCallMessageText(int index, bool8 *newRematchRequest)
         *newRematchRequest = SelectMatchCallMessage(GetTrainerIdxByRematchIdx(state->matchCallEntries[index].headerId), gStringVar4);
     else
         MatchCall_GetMessage(state->matchCallEntries[index].headerId, gStringVar4);
+    Tourmaline_RemoveSpeaker(gStringVar4); // the list shows who is called
 
     return gStringVar4;
 }

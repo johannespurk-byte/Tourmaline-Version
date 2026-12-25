@@ -24,5 +24,5 @@ LilycoveCity_House1_Text_PokemonPartnersNotTools:
 
 LilycoveCity_House1_Text_Kecleon:
 	tm_de 1110
-	.string "KECLEON: Ruroro?$"
+	.string "{TM_NAME}KECLEON: Ruroro?$"
 

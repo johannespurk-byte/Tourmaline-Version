@@ -57,7 +57,7 @@ FallarborTown_Mart_Text_DecidingSkittyEvolve:
 
 FallarborTown_Mart_Text_Skitty:
 	tm_de 698
-	.string "SKITTY: Miyao?$"
+	.string "{TM_NAME}SKITTY: Miyao?$"
 
 FallarborTown_Mart_Text_SellNuggetIFound:
 	tm_de 697

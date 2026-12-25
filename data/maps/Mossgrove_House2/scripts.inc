@@ -32,4 +32,4 @@ Mossgrove_House2_Text_Child:
 
 Mossgrove_House2_Text_Seedot:
 	tm_de 2251
-	.string "SEEDOT: Doot?$"
+	.string "{TM_NAME}SEEDOT: Doot?$"

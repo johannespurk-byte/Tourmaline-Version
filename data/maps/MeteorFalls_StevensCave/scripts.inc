@@ -28,7 +28,7 @@ MeteorFalls_StevensCave_EventScript_Defeated::
 
 MeteorFalls_StevensCave_Text_ShouldKnowHowGoodIAmExpectWorst:
 	tm_de 2063
-	.string "STEVEN: Oh, wow, {PLAYER}{KUN}.\n"
+	.string "{TM_NAME}STEVEN: Oh, wow, {PLAYER}{KUN}.\n"
 	.string "I'm amazed you knew where to find me.\p"
 	.string "Do you, uh…maybe think of me as\n"
 	.string "just a rock maniac?\p"
@@ -47,7 +47,7 @@ MeteorFalls_StevensCave_Text_StevenDefeat:
 
 MeteorFalls_StevensCave_Text_MyPredictionCameTrue:
 	tm_de 2062
-	.string "STEVEN: Come to think of it, ever since\n"
+	.string "{TM_NAME}STEVEN: Come to think of it, ever since\n"
 	.string "our paths first crossed in GRANITE\l"
 	.string "CAVE in DEWFORD, I had this feeling.\p"
 	.string "I thought that you would eventually\n"

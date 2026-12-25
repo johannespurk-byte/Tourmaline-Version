@@ -422,7 +422,7 @@ MossdeepCity_Text_SpaceCenterSign:
 
 MossdeepCity_Text_ScottSomethingWrongWithTown:
 	tm_de 2231
-	.string "SCOTT: {PLAYER}{KUN}, feeling good?\n"
+	.string "{TM_NAME}SCOTT: {PLAYER}{KUN}, feeling good?\n"
 	.string "I'm doing great!\p"
 	.string "I'd heard MOSSDEEP's GYM LEADER is\n"
 	.string "pretty strong, so I decided to come\l"

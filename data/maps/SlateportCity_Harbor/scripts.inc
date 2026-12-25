@@ -453,13 +453,13 @@ SlateportCity_Harbor_Text_SubTooSmallForMe:
 
 SlateportCity_Harbor_Text_SameThugsTriedToRobAtMuseum:
 	tm_de 4941
-	.string "CAPT. STERN: Those thugs…\p"
+	.string "{TM_NAME}CAPT. STERN: Those thugs…\p"
 	.string "They're the same lot who tried to rob\n"
 	.string "the DEVON GOODS at the MUSEUM.$"
 
 SlateportCity_Harbor_Text_ArchieYouAgainHideoutInLilycove:
 	tm_de 4927
-	.string "ARCHIE: Oh?\n"
+	.string "{TM_NAME}ARCHIE: Oh?\n"
 	.string "Not you again…\p"
 	.string "You are tenacious to track us here,\n"
 	.string "that much I will give you.\p"
@@ -471,7 +471,7 @@ SlateportCity_Harbor_Text_ArchieYouAgainHideoutInLilycove:
 
 SlateportCity_Harbor_Text_CaptSternWhyStealMySubmarine:
 	tm_de 4929
-	.string "CAPT. STERN: Why…\p"
+	.string "{TM_NAME}CAPT. STERN: Why…\p"
 	.string "Why would TEAM AQUA steal my\n"
 	.string "SUBMARINE EXPLORER 1?\p"
 	.string "They can't be after the slumbering\n"
@@ -481,7 +481,7 @@ SlateportCity_Harbor_Text_CaptSternWhyStealMySubmarine:
 
 SlateportCity_Harbor_Text_TeamAquaLeftNeedDive:
 	tm_de 4943
-	.string "CAPT. STERN: Oh, {PLAYER}{KUN}…\p"
+	.string "{TM_NAME}CAPT. STERN: Oh, {PLAYER}{KUN}…\p"
 	.string "Okay… So TEAM AQUA left before you\n"
 	.string "could stop them…\p"
 	.string "Oh, no, don't blame yourself.\n"
@@ -497,7 +497,7 @@ SlateportCity_Harbor_Text_TeamAquaLeftNeedDive:
 
 SlateportCity_Harbor_Text_NeedDiveToCatchSub:
 	tm_de 4938
-	.string "CAPT. STERN: Trying to catch a\n"
+	.string "{TM_NAME}CAPT. STERN: Trying to catch a\n"
 	.string "submarine… It's impossible.\p"
 	.string "You would need a POKéMON that knows\n"
 	.string "how to DIVE…\p"
@@ -508,14 +508,14 @@ SlateportCity_Harbor_Text_NeedDiveToCatchSub:
 
 SlateportCity_Harbor_Text_WontBeLongBeforeWeFinishFerry:
 	tm_de 4949
-	.string "CAPT. STERN: Oh, yes.\n"
+	.string "{TM_NAME}CAPT. STERN: Oh, yes.\n"
 	.string "MR. BRINEY came to our SHIPYARD.\p"
 	.string "It won't be long now before we finish\n"
 	.string "making the ferry!$"
 
 SlateportCity_Harbor_Text_FinishedMakingFerry:
 	tm_de 4931
-	.string "CAPT. STERN: {PLAYER}{KUN}!\p"
+	.string "{TM_NAME}CAPT. STERN: {PLAYER}{KUN}!\p"
 	.string "We finally finished making the ferry\n"
 	.string "S.S. TIDAL!\p"
 	.string "We couldn't have done it without\n"
@@ -524,7 +524,7 @@ SlateportCity_Harbor_Text_FinishedMakingFerry:
 
 SlateportCity_Harbor_Text_WouldYouTradeScanner:
 	tm_de 4950
-	.string "CAPT. STERN: Oh?\n"
+	.string "{TM_NAME}CAPT. STERN: Oh?\n"
 	.string "{PLAYER}{KUN}, that item you have…\p"
 	.string "That's a SCANNER! That would sure\n"
 	.string "help us on our explorations.\p"
@@ -535,24 +535,24 @@ SlateportCity_Harbor_Text_WouldYouTradeScanner:
 
 SlateportCity_Harbor_Text_IfYouWantToTradeLetMeKnow:
 	tm_de 4934
-	.string "CAPT. STERN: Are you certain?\n"
+	.string "{TM_NAME}CAPT. STERN: Are you certain?\n"
 	.string "It's useless to you, {PLAYER}{KUN}…\p"
 	.string "Well, okay, then. If you want to trade\n"
 	.string "your SCANNER, let me know.$"
 
 SlateportCity_Harbor_Text_TradeForDeepSeaTooth:
 	tm_de 4946
-	.string "CAPT. STERN: So you'll trade it for\n"
+	.string "{TM_NAME}CAPT. STERN: So you'll trade it for\n"
 	.string "my DEEPSEATOOTH?$"
 
 SlateportCity_Harbor_Text_TradeForDeepSeaScale:
 	tm_de 4945
-	.string "CAPT. STERN: So you'll trade it for\n"
+	.string "{TM_NAME}CAPT. STERN: So you'll trade it for\n"
 	.string "my DEEPSEASCALE?$"
 
 SlateportCity_Harbor_Text_WhichOneDoYouWant:
 	tm_de 4948
-	.string "CAPT. STERN: Which one do you want?$"
+	.string "{TM_NAME}CAPT. STERN: Which one do you want?$"
 
 SlateportCity_Harbor_Text_HandedScannerToStern:
 	tm_de 4933
@@ -561,5 +561,5 @@ SlateportCity_Harbor_Text_HandedScannerToStern:
 
 SlateportCity_Harbor_Text_ThisWillHelpResearch:
 	tm_de 4944
-	.string "CAPT. STERN: Thanks, {PLAYER}{KUN}!\n"
+	.string "{TM_NAME}CAPT. STERN: Thanks, {PLAYER}{KUN}!\n"
 	.string "This will help our research a lot!$"

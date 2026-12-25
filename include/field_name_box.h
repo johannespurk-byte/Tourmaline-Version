@@ -20,6 +20,12 @@ u32 GetNameboxWidth(void);
 void TrySpawnAndShowNamebox(const u8 *speaker, u32 tileNum);
 bool32 IsSpeakerBuffered(const u8 *str);
 
+const u8 *Tourmaline_PrintSpeaker(u32 windowId, const u8 *str);
+void Tourmaline_RemoveSpeaker(u8 *str);
+void Tourmaline_DrawNameWindow(u32 windowId, const u8 *name, const u8 *colorMap, const u8 *textColors);
+void Tourmaline_ResetBattleSpeaker(void);
+void Tourmaline_HideBattleSpeaker(void);
+
 static inline void TrySpawnNamebox(const u8 *dialogue, u32 tileNum)
 {
     if (IsSpeakerBuffered(dialogue))

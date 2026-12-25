@@ -305,13 +305,13 @@ Mossgrove_Text_BerriesTomorrow:
 
 Mossgrove_Text_Shroomish:
 	tm_de 2273
-	.string "SHROOMISH: Shroo…\p"
+	.string "{TM_NAME}SHROOMISH: Shroo…\p"
 	.string "It's hiding between the mushrooms.\n"
 	.string "It thinks nobody can see it.$"
 
 Mossgrove_Text_Hoothoot:
 	tm_de 2271
-	.string "HOOTHOOT: Hoo-hoot.\p"
+	.string "{TM_NAME}HOOTHOOT: Hoo-hoot.\p"
 	.string "It stands on one leg. Is it asleep?$"
 
 Mossgrove_Text_SignVillage:

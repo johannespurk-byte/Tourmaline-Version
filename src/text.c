@@ -1582,6 +1582,9 @@ static u16 RenderText(struct TextPrinter *textPrinter)
 
                     return RENDER_REPEAT;
                 }
+            case EXT_CTRL_CODE_TM_NAME:
+                textPrinter->printerTemplate.currentChar = Tourmaline_PrintSpeaker(textPrinter->printerTemplate.windowId, textPrinter->printerTemplate.currentChar);
+                return RENDER_REPEAT;
             }
             break;
         case CHAR_PROMPT_CLEAR:

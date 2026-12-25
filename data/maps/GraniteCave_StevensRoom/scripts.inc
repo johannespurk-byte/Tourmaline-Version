@@ -89,7 +89,7 @@ GraniteCave_StevensRoom_Text_ImStevenLetterForMe:
 
 GraniteCave_StevensRoom_Text_ThankYouTakeThis:
 	tm_de 838
-	.string "STEVEN: Okay, thank you.\p"
+	.string "{TM_NAME}STEVEN: Okay, thank you.\p"
 	.string "You went through all this trouble to\n"
 	.string "deliver that. I need to thank you.\p"
 	.string "Let me see…\n"
@@ -99,7 +99,7 @@ GraniteCave_StevensRoom_Text_ThankYouTakeThis:
 
 GraniteCave_StevensRoom_Text_CouldBecomeChampionLetsRegister:
 	tm_de 833
-	.string "STEVEN: Your POKéMON appear quite\n"
+	.string "{TM_NAME}STEVEN: Your POKéMON appear quite\n"
 	.string "capable.\p"
 	.string "If you keep training, you could even\n"
 	.string "become the CHAMPION of the POKéMON\l"

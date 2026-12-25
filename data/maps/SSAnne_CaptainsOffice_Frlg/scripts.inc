@@ -47,7 +47,7 @@ SSAnne_CaptainsOffice_EventScript_Book::
 	end
 
 SSAnne_CaptainsOffice_Text_CaptainIFeelSeasick::
-	.string "CAPTAIN: Ooargh…\n"
+	.string "{TM_NAME}CAPTAIN: Ooargh…\n"
 	.string "I feel hideous…\l"
 	.string "Urrp! Seasick…$"
 
@@ -58,7 +58,7 @@ SSAnne_CaptainsOffice_Text_RubbedCaptainsBack::
 	.string "Rub-rub…$"
 
 SSAnne_CaptainsOffice_Text_ThankYouHaveHMForCut::
-	.string "CAPTAIN: Whew! Thank you!\n"
+	.string "{TM_NAME}CAPTAIN: Whew! Thank you!\n"
 	.string "I'm feeling much better now.\p"
 	.string "You want to see my hidden CUT\n"
 	.string "technique?\p"
@@ -80,7 +80,7 @@ SSAnne_CaptainsOffice_Text_ExplainCut::
 	.string "around VERMILION CITY?$"
 
 SSAnne_CaptainsOffice_Text_SSAnneWillSetSailSoon::
-	.string "CAPTAIN: …Whew!\p"
+	.string "{TM_NAME}CAPTAIN: …Whew!\p"
 	.string "Now that I'm not sick anymore,\n"
 	.string "I guess it's time.\p"
 	.string "The S.S. ANNE will set sail soon!\p"

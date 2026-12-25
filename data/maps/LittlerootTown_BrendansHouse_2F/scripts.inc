@@ -276,7 +276,7 @@ PlayersHouse_2F_Text_ClockIsStopped:
 
 PlayersHouse_2F_Text_HowDoYouLikeYourRoom:
 	tm_de 2703
-	.string "MOM: {PLAYER}, how do you like your\n"
+	.string "{TM_NAME}MOM: {PLAYER}, how do you like your\n"
 	.string "new room?\p"
 	.string "Good! Everything's put away neatly!\p"
 	.string "They finished moving everything in\n"

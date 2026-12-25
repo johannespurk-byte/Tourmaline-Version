@@ -390,13 +390,13 @@ OldaleTown_Text_FinishedSketchingFootprints:
 
 OldaleTown_Text_MayLetsGoBack:
 	tm_de 2499
-	.string "MAY: {PLAYER}{KUN}!\n"
+	.string "{TM_NAME}MAY: {PLAYER}{KUN}!\n"
 	.string "Over here!\l"
 	.string "Let's hurry home!$"
 
 OldaleTown_Text_BrendanLetsGoBack:
 	tm_de 2495
-	.string "BRENDAN: I'm heading back to my dad's\n"
+	.string "{TM_NAME}BRENDAN: I'm heading back to my dad's\n"
 	.string "LAB now.\l"
 	.string "{PLAYER}, you should hustle back, too.$"
 

@@ -478,45 +478,45 @@ Route109_EventScript_Elijah::
 
 DewfordTown_Text_BrineyLandedInSlateportDeliverGoods:
 	tm_de 606
-	.string "MR. BRINEY: Ahoy!\n"
+	.string "{TM_NAME}MR. BRINEY: Ahoy!\n"
 	.string "We've made land in SLATEPORT!\p"
 	.string "I suppose you're going to visit CAPT.\n"
 	.string "STERN and deliver the DEVON GOODS?$"
 
 Route109_Text_BrineySailToDewfordQuestion:
 	tm_de 3052
-	.string "MR. BRINEY: I thought you're supposed\n"
+	.string "{TM_NAME}MR. BRINEY: I thought you're supposed\n"
 	.string "to deliver the DEVON GOODS.\p"
 	.string "Would you like to sail back to\n"
 	.string "DEWFORD, then?$"
 
 Route109_Text_BrineyDewfordItIs:
 	tm_de 3051
-	.string "MR. BRINEY: DEWFORD it is, then!\p"
+	.string "{TM_NAME}MR. BRINEY: DEWFORD it is, then!\p"
 	.string "Anchors aweigh!\n"
 	.string "PEEKO, we're setting sail, my darling!$"
 
 Route109_Text_BrineyDeliverDevonGoods:
 	tm_de 3050
-	.string "MR. BRINEY: Then you go on and deliver\n"
+	.string "{TM_NAME}MR. BRINEY: Then you go on and deliver\n"
 	.string "the DEVON GOODS. I'll be waiting.$"
 
 DewfordTown_Text_BrineyLandedInSlateport:
 	tm_de 605
-	.string "MR. BRINEY: Ahoy! We've made land in\n"
+	.string "{TM_NAME}MR. BRINEY: Ahoy! We've made land in\n"
 	.string "SLATEPORT!\p"
 	.string "You just go on and tell me whenever\n"
 	.string "you want to set sail again!$"
 
 Route109_Text_BrineyWhereAreWeBound:
 	tm_de 3054
-	.string "MR. BRINEY: Ahoy!\n"
+	.string "{TM_NAME}MR. BRINEY: Ahoy!\n"
 	.string "For you, I'll go out to sea anytime!\p"
 	.string "Now, my friend, where are we bound?$"
 
 Route109_Text_BrineyTellMeWhenYouNeedToSail:
 	tm_de 3053
-	.string "MR. BRINEY: You just tell me whenever\n"
+	.string "{TM_NAME}MR. BRINEY: You just tell me whenever\n"
 	.string "you need to set sail again!$"
 
 Route109_Text_ChillAtMyPapasSpot:
@@ -563,7 +563,7 @@ Route109_Text_ZigzagoonPicksUpLitter:
 
 Route109_Text_ZigzagoonCry:
 	tm_de 3108
-	.string "ZIGZAGOON: Guguu?$"
+	.string "{TM_NAME}ZIGZAGOON: Guguu?$"
 
 Route109_Text_SeashoreHouseSign:
 	tm_de 3104
