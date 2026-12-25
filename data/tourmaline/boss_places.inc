@@ -36,13 +36,19 @@ Common_EventScript_BossTouched:
 	waitstate
 	specialvar VAR_RESULT, Tourmaline_FinishPlaceBattle
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BossLost
-	msgbox gStringVar4, MSGBOX_DEFAULT
-	closemessage
+	special Tourmaline_ShowRaidRewards	@ a raid: the screen with the rewards (waits)
+	specialvar VAR_RESULT, Tourmaline_BufferWonText
+	call_if_eq VAR_RESULT, TRUE, Common_EventScript_BossWonText
 	fadescreen FADE_TO_WHITE
 	special Tourmaline_RefreshPlace
 	fadescreen FADE_FROM_WHITE
 	release
 	end
+
+Common_EventScript_BossWonText:
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	closemessage
+	return
 
 Common_EventScript_BossLost:
 	setvar VAR_0x8005, PLACE_TEXT_LOST

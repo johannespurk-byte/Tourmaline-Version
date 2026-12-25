@@ -10,6 +10,7 @@
 #include "constants/abilities.h"
 #include "constants/battle.h"
 #include "constants/battle_anim.h"
+#include "constants/characters.h"
 #include "constants/event_object_movement.h"
 #include "constants/flags.h"
 #include "constants/items.h"
@@ -27,11 +28,8 @@
 STATIC_ASSERT(RAID_COUNT <= TOURMALINE_MAX_RAIDS, TooManyRaids);
 
 TEXT2(sText_Won,     "Amazing! You conquered the raid!", "Wahnsinn! Du hast den Raid\ngemeistert!");
-TEXT2(sText_First,   "\pFor your first win:", "\pFür deinen ersten Sieg:");
-TEXT2(sText_Fast,    "\pA quick win: bonus loot!", "\pSchneller Sieg: Bonus-Beute!");
-TEXT2(sText_NoFaint, "\pNone of your Pokémon fainted:\nbonus loot!", "\pKeins deiner Pokémon wurde besiegt:\nBonus-Beute!");
-TEXT2(sText_Drops,   "\pThe boss left something behind:", "\pDer Boss hat etwas zurückgelassen:");
-TEXT2(sText_NoRoom,  "\pThere is no room for your rewards.\nMake room and try again!", "\pFür deine Belohnung ist kein Platz.\nMach Platz und versuch es noch mal!");
+TEXT2(sText_NoRoom,  "There is no room for your rewards.\nMake room and try again!", "Für deine Belohnung ist kein Platz.\nMach Platz und versuch es noch mal!");
+static const u8 sText_Paragraph[] = _("\p");
 
 const struct RaidBoss *GetRaidData(u32 id)
 {
@@ -158,56 +156,93 @@ static void RollDrops(struct SecretCodeReward *list, const struct RaidBoss *raid
     }
 }
 
-// TRUE if the raid just fought was won. Gives the loot; gStringVar4 tells about it.
+// Hands out a list and writes it down for the screen. FALSE if there is no room; then nothing was given.
+static bool32 GiveLoot(const struct SecretCodeReward *list)
+{
+    struct RaidLoot *loot = &gTmRaidLoot;
+    bool32 partyFull = CalculatePlayerPartyCount() >= PARTY_SIZE;
+    u32 i;
+
+    if (!Tourmaline_HasRoomForRewards(list))
+        return FALSE;
+    gStringVar4[0] = EOS;
+    if (!Tourmaline_GiveRewards(list, gStringVar4))
+        return FALSE;
+    for (i = 0; i < MAX_SECRET_CODE_REWARDS; i++)
+    {
+        if (list[i].type == CODE_REWARD_NONE || list[i].type == CODE_REWARD_FLAG)
+            continue;
+        if (list[i].type == CODE_REWARD_MON && partyFull)
+            loot->toPC |= 1 << loot->count;
+        loot->rewards[loot->count++] = list[i];
+    }
+    return TRUE;
+}
+
+// TRUE if the raid just fought was won. Gives the loot; Tourmaline_ShowRaidRewards shows it.
 bool8 Tourmaline_FinishRaid(void)
 {
     struct SecretCodeReward drops[MAX_SECRET_CODE_REWARDS];
+    struct RaidLoot *loot = &gTmRaidLoot;
     const struct RaidBoss *raid = gTmBoss.raid;
     bool32 won = gTmBoss.finished && gTmBoss.won && raid != NULL;
 
     gTmBoss.finished = FALSE;
     gTmBoss.won = FALSE;
+    memset(loot, 0, sizeof(*loot));
     if (!won)
         return FALSE;
 
-    StringCopy(gStringVar4, PickText(raid->wonText, raid->wonTextDE, T2(sText_Won)));
+    loot->species = gTmBoss.beatenSpecies != SPECIES_NONE ? gTmBoss.beatenSpecies : raid->species;
+    loot->shiny = raid->shiny;
+    loot->name = PickText(raid->name, raid->nameDE, raid->name);
     if (!Tourmaline_IsRaidWon(gTmBoss.id))
     {
-        if (raid->rewards[0].type != CODE_REWARD_NONE)
+        if (raid->rewards[0].type != CODE_REWARD_NONE && !GiveLoot(raid->rewards))
         {
-            if (!Tourmaline_HasRoomForRewards(raid->rewards))
-            {
-                StringAppend(gStringVar4, T2(sText_NoRoom));
-                return TRUE;
-            }
-            StringAppend(gStringVar4, T2(sText_First));
-            if (!Tourmaline_GiveRewards(raid->rewards, gStringVar4))
-            {
-                StringAppend(gStringVar4, T2(sText_NoRoom));
-                return TRUE;
-            }
+            loot->noRoom = TRUE;
+            return TRUE;
         }
+        loot->firstCount = loot->count;
         SetRaidWon(gTmBoss.id);
     }
     RollDrops(drops, raid, GetRolls(raid));
     if (drops[0].type != CODE_REWARD_NONE)
     {
-        if (!Tourmaline_HasRoomForRewards(drops))
+        if (!GiveLoot(drops))
         {
-            StringAppend(gStringVar4, T2(sText_NoRoom));
+            loot->noRoom = TRUE;
             return TRUE;
         }
-        if (WasFast(raid))
-            StringAppend(gStringVar4, T2(sText_Fast));
-        if (WasWithoutFaints(raid))
-            StringAppend(gStringVar4, T2(sText_NoFaint));
-        StringAppend(gStringVar4, T2(sText_Drops));
-        Tourmaline_GiveRewards(drops, gStringVar4);
+        loot->fast = WasFast(raid);
+        loot->noFaint = WasWithoutFaints(raid);
     }
     // only now it is gone: without room for the loot it stays
     if (raid->respawnDays != RAID_NEVER_AGAIN)
         *GetDaysPointer(gTmBoss.id) = raid->respawnDays;
     return TRUE;
+}
+
+// specialvar, after the screen with the rewards: is there something left to say? (gStringVar4)
+bool8 Tourmaline_BufferWonText(void)
+{
+    const struct RaidBoss *raid = gTmBoss.raid;
+    // the screen has said that the raid is won; without rewards there was no screen
+    const u8 *text;
+
+    if (raid == NULL)               // a totem: Tourmaline_FinishTotem has already written it
+        return gStringVar4[0] != EOS;
+    text = PickText(raid->wonText, raid->wonTextDE, gTmRaidLoot.count == 0 ? T2(sText_Won) : NULL);
+    gStringVar4[0] = EOS;
+    if (text != NULL)
+        StringCopy(gStringVar4, text);
+    if (gTmRaidLoot.noRoom)
+    {
+        if (text != NULL)
+            StringAppend(gStringVar4, sText_Paragraph);
+        StringAppend(gStringVar4, T2(sText_NoRoom));
+    }
+    return gStringVar4[0] != EOS;
 }
 
 // ---------------------------------------------------------------- tests
@@ -242,6 +277,11 @@ void Tourmaline_TestFinishRaid(u32 id, bool32 won, u32 turns, u32 faints)
     gTmBoss.won = won;
     gBattleResults.battleTurnCounter = turns - 1;
     gBattleResults.playerFaintCounter = faints;
+}
+
+u32 Tourmaline_TestCountLoot(bool32 firstWin)
+{
+    return firstWin ? gTmRaidLoot.firstCount : gTmRaidLoot.count;
 }
 
 u32 Tourmaline_TestGetRaidRolls(void)

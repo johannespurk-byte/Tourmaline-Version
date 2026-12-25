@@ -90,6 +90,7 @@ void Tourmaline_MoveOldTotemWin(void);
 
 // battle
 bool32 Tourmaline_TotemPlayerSolo(void);
+bool32 Tourmaline_TotemStandsAside(u32 battler);
 void Tourmaline_TotemSyncSolo(void);
 bool32 Tourmaline_TotemHidesBall(u32 battler);
 bool32 Tourmaline_TotemOpponentLost(void);

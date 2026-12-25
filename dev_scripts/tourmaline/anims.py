@@ -55,6 +55,10 @@ def run(start):
         for m in re.finditer(r'AP animleak ([^\n]*)', t):
             w = [int(x, 16) for x in m[1].split()]
             out.append((w[0], 'side %d: ' % w[1] + diff(w[2], w[3])))
+        for m in re.finditer(r'AP animtint ([^\n]*)', t):
+            w = [int(x, 16) for x in m[1].split()]
+            out.append((w[0], 'side %d: COLOUR stays on palettes %s' % (w[1], ' '.join(
+                ('BG%d' % i if i < 16 else 'OBJ%d' % (i - 16)) for i in range(32) if w[2] >> i & 1))))
         m = re.search(r'AP animhang ([^\n]*)', t)
         if m:
             w = [int(x, 16) for x in m[1].split()]

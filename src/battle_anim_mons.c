@@ -13,6 +13,7 @@
 #include "pokemon_icon.h"
 #include "sprite.h"
 #include "task.h"
+#include "tourmaline_totem.h"
 #include "trig.h"
 #include "util.h"
 #include "constants/battle_anim.h"
@@ -94,6 +95,8 @@ u8 GetBattlerSpriteCoord(enum BattlerId battler, u8 coordType)
     case BATTLER_COORD_X:
     case BATTLER_COORD_X_2:
         retVal = sBattlerCoords[GetBattlerCoordsIndex(battler)][GetBattlerPosition(battler)].x;
+        if (Tourmaline_TotemStandsAside(battler)) // Tourmaline: a totem makes room for its partner
+            retVal = sBattlerCoords[BATTLE_COORDS_DOUBLES][GetBattlerPosition(battler)].x;
         break;
     case BATTLER_COORD_Y:
         retVal = sBattlerCoords[GetBattlerCoordsIndex(battler)][GetBattlerPosition(battler)].y;

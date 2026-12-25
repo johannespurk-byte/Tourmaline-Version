@@ -297,11 +297,17 @@ TEST("Tourmaline raids: the first win, the loot and the bonus")
     EXPECT(Tourmaline_FinishRaid());
     EXPECT(CheckBagHasItem(ITEM_ABSOLITE, 1));
     EXPECT_EQ(Tourmaline_GetRaidDaysLeft(RAID_MEGA_ABSOL), raid->respawnDays);
+    // the screen shows it, so there is nothing left for the message box
+    EXPECT(Tourmaline_TestCountLoot(TRUE) > 0);
+    EXPECT(Tourmaline_TestCountLoot(FALSE) > Tourmaline_TestCountLoot(TRUE));
+    EXPECT_EQ(Tourmaline_BufferWonText(), raid->wonText != NULL);
     // the first reward comes only once, the loot every time
     Tourmaline_TestFinishRaid(RAID_MEGA_ABSOL, TRUE, 40, 4);
     EXPECT_EQ(Tourmaline_TestGetRaidRolls(), raid->rolls);
     EXPECT(Tourmaline_FinishRaid());
     EXPECT(!CheckBagHasItem(ITEM_ABSOLITE, 2));
+    EXPECT_EQ(Tourmaline_TestCountLoot(TRUE), 0);
+    EXPECT(Tourmaline_TestCountLoot(FALSE) > 0);
     Tourmaline_RaidsNewDay(255);
     Tourmaline_TestEndBoss();
 }

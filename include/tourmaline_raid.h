@@ -99,6 +99,10 @@ u32 Tourmaline_GetRaidDaysLeft(u32 id);
 void Tourmaline_RaidsNewDay(u32 days);                // clock.c
 void Tourmaline_StartRaidBattle(void);                // VAR_0x8004 = raid id
 bool8 Tourmaline_FinishRaid(void);
+bool8 Tourmaline_BufferWonText(void);
+
+// raid_rewards.c
+void Tourmaline_ShowRaidRewards(void);
 
 #if TESTING
 void Tourmaline_TestStartRaid(u32 id);
@@ -107,6 +111,7 @@ void Tourmaline_TestCreateRaid(u32 id);
 const struct RaidBoss *Tourmaline_TestGetRaid(u32 id);
 void Tourmaline_TestFinishRaid(u32 id, bool32 won, u32 turns, u32 faints);
 u32 Tourmaline_TestGetRaidRolls(void);
+u32 Tourmaline_TestCountLoot(bool32 firstWin);
 bool32 Tourmaline_TestIsRaidStunned(void);
 #endif
 

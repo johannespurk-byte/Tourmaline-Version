@@ -9,6 +9,7 @@
 
 static void AnimConfusionDuck(struct Sprite *);
 static void AnimSimplePaletteBlend(struct Sprite *);
+static void AnimSimplePaletteBlend_Wait(struct Sprite *);
 static void AnimSimplePaletteBlend_Step(struct Sprite *);
 static void AnimComplexPaletteBlend(struct Sprite *);
 static void AnimComplexPaletteBlend_Step1(struct Sprite *);
@@ -348,15 +349,56 @@ static void AnimConfusionDuck_Step(struct Sprite *sprite)
 }
 
 // Performs a simple color blend on a specified sprite.
+#define sBlendSelector data[0]
+#define sBlendDelay    data[1]
+#define sBlendStart    data[2]
+#define sBlendTarget   data[3]
+#define sBlendColor    data[4]
+#define sBlendOrder    data[5]
+
 static void AnimSimplePaletteBlend(struct Sprite *sprite)
 {
+    static EWRAM_DATA u16 sBlendCount = 0;
     CMD_ARGS(selector, delay, initialBlendY, targetBlendY, color);
 
-    u32 selectedPalettes = UnpackSelectedBattlePalettes(cmd->selector);
-    BeginNormalPaletteFade(selectedPalettes, cmd->delay, cmd->initialBlendY, cmd->targetBlendY, cmd->color);
+    sprite->sBlendSelector = cmd->selector;
+    sprite->sBlendDelay = cmd->delay;
+    sprite->sBlendStart = cmd->initialBlendY;
+    sprite->sBlendTarget = cmd->targetBlendY;
+    sprite->sBlendColor = cmd->color;
+    sprite->sBlendOrder = sBlendCount++;
     sprite->invisible = TRUE;
+    sprite->callback = AnimSimplePaletteBlend_Wait;
+    AnimSimplePaletteBlend_Wait(sprite);
+}
+
+// Tourmaline: animations play faster than palette fades. A fade that starts while another one
+// is still running would be dropped, and the Pokémon would keep the colour of the first one.
+// So it waits for its turn; fades start in the order in which they were created.
+static void AnimSimplePaletteBlend_Wait(struct Sprite *sprite)
+{
+    u32 i;
+
+    if (gPaletteFade.active)
+        return;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse && gSprites[i].callback == AnimSimplePaletteBlend_Wait
+         && (s16)(gSprites[i].sBlendOrder - sprite->sBlendOrder) < 0)
+            return;
+    }
+
+    BeginNormalPaletteFade(UnpackSelectedBattlePalettes(sprite->sBlendSelector), sprite->sBlendDelay, sprite->sBlendStart, sprite->sBlendTarget, (u16)sprite->sBlendColor);
     sprite->callback = AnimSimplePaletteBlend_Step;
 }
+
+#undef sBlendSelector
+#undef sBlendDelay
+#undef sBlendStart
+#undef sBlendTarget
+#undef sBlendColor
+#undef sBlendOrder
 
 // Unpacks a bitfield and returns a bitmask of its selected palettes.
 // Bits 0-6 of the selector parameter result in the following palettes being selected:

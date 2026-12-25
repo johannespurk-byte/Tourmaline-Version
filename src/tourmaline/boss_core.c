@@ -679,6 +679,7 @@ bool32 Tourmaline_BossVictoryPending(u32 battler)
     if (!gTmBoss.active || gTmBoss.victoryShown || battler != BossBattler())
         return FALSE;
     gTmBoss.victoryShown = TRUE;
+    gTmBoss.beatenSpecies = gBattleMons[battler].species;
     SaveBattlers();
     return TRUE;
 }

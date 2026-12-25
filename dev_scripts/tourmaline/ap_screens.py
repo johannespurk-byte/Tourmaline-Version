@@ -72,6 +72,7 @@ def render(s):
                     col = pb * 16 + c
                 if c:
                     layers[y][x].append((prio, 1 + bg, colors[col], bg, False))
+    objwin = [[False] * W for _ in range(H)]
     if dispcnt & 0x1000:
         one_d = dispcnt & 0x40
         for i in range(128):  # a lower number is drawn on top
@@ -120,7 +121,9 @@ def render(s):
                         b = vram[0x10000 + (t * 32 + (ty % 8) * 4 + (tx % 8) // 2) % 0x8000]
                         c = (b >> 4) if tx & 1 else (b & 15)
                         col = 256 + pb * 16 + c
-                    if c:
+                    if c and mode == 2:
+                        objwin[sy][sx] = True
+                    elif c:
                         layers[sy][sx].append((prio, 0, colors[col], 4, mode == 1))
     bldcnt, alpha, bldy = reg(0x50), reg(0x52), reg(0x54) & 31
     eva, evb = min(16, alpha & 31), min(16, (alpha >> 8) & 31)
@@ -128,18 +131,35 @@ def render(s):
     img = Image.new('RGB', (W, H))
     px = img.load()
     back = colors[0]
+    # windows: what each pixel may show (bits 0-4: the layers, bit 5: colour effects)
+    wins = dispcnt & 0xE000
+    winin, winout = reg(0x48), reg(0x4A)
+
+    def inside(n, x, y):
+        h, v = reg(0x40 + n * 2), reg(0x44 + n * 2)
+        x1, x2, y1, y2 = h >> 8, h & 255, v >> 8, v & 255
+        ix = x1 <= x < x2 if x1 <= x2 else (x >= x1 or x < x2)
+        iy = y1 <= y < y2 if y1 <= y2 else (y >= y1 or y < y2)
+        return ix and iy
+
     for y in range(H):
         for x in range(W):
-            st = sorted(layers[y][x], key=lambda e: (e[0], e[1]))
+            show = 63
+            if wins:
+                if dispcnt & 0x2000 and inside(0, x, y): show = winin & 63
+                elif dispcnt & 0x4000 and inside(1, x, y): show = (winin >> 8) & 63
+                elif dispcnt & 0x8000 and objwin[y][x]: show = (winout >> 8) & 63
+                else: show = winout & 63
+            st = sorted((e for e in layers[y][x] if show & (1 << e[3])), key=lambda e: (e[0], e[1]))
             top = st[0] if st else (9, 9, back, 5, False)
             below = st[1] if len(st) > 1 else (9, 9, back, 5, False)
             c = top[2]
             first = top[4] or bldcnt & (1 << top[3])
-            if (bmode == 1 or top[4]) and first and bldcnt & (0x100 << below[3]):
+            if ((bmode == 1 and show & 32) or top[4]) and first and bldcnt & (0x100 << below[3]):
                 c = tuple(min(255, (a * eva + b * evb) // 16) for a, b in zip(top[2], below[2]))
-            elif bmode == 2 and bldcnt & (1 << top[3]):
+            elif bmode == 2 and show & 32 and bldcnt & (1 << top[3]):
                 c = tuple(a + (255 - a) * bldy // 16 for a in c)
-            elif bmode == 3 and bldcnt & (1 << top[3]):
+            elif bmode == 3 and show & 32 and bldcnt & (1 << top[3]):
                 c = tuple(a - a * bldy // 16 for a in c)
             px[x, y] = c
     return img

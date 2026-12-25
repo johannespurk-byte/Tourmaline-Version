@@ -672,5 +672,6 @@ extern const u8 BattleScript_TourmalineRaidCharge[];
 extern const u8 BattleScript_TourmalineRaidInterrupt[];
 extern const u8 BattleScript_TourmalineTotemCall[];
 extern const u8 BattleScript_TourmalineTotemCrack[];
+extern const u8 BattleScript_TourmalineTotemStepsBack[];
 
 #endif // GUARD_BATTLE_SCRIPTS_H

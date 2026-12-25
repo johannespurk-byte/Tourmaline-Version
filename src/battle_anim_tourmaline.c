@@ -2,6 +2,7 @@
 #include "battle_anim.h"
 #include "battle_anim_internal.h"
 #include "gpu_regs.h"
+#include "main.h"
 #include "palette.h"
 #include "random.h"
 #include "sprite.h"
@@ -111,6 +112,22 @@ static void SetMatrix(struct Sprite *sprite, s32 width, s32 height, u32 rot, s32
     m->d = ClampS16(cos * sy * squash / 256);
 }
 
+// The large sprites are see-through and fade in and out together: the one that is the most visible
+// decides. strength: 0 (invisible) to 16 (as set with setalpha)
+static void Fade(struct Sprite *sprite, s32 strength)
+{
+    static EWRAM_DATA u32 sFrame = 0;
+    static EWRAM_DATA u8 sStrongest = 0;
+    s32 a = sprite->template->paletteTag == PAL_FIRE ? 13 : 11; // the values of the scripts: 13, 7 and 11, 9
+    s32 b = 20 - a;
+
+    if (sFrame != gMain.vblankCounter2)
+        sStrongest = 0;
+    sFrame = gMain.vblankCounter2;
+    sStrongest = max(sStrongest, min(16, max(0, strength)));
+    SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(a * sStrongest / 16, 16 - (16 - b) * sStrongest / 16));
+}
+
 static void PlaceAtAttacker(struct Sprite *sprite, s32 x, s32 y)
 {
     sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2) + x;
@@ -132,7 +149,8 @@ static void SpriteCB_Ring_Step(struct Sprite *sprite)
     }
     sprite->data[5] += sprite->data[4];
     SetMatrix(sprite, size, size, sprite->data[5] >> 2, sprite->data[6]);
-    sprite->invisible = (n - t < 8) && (t & 1);
+    sprite->invisible = size < 36; // smaller, the pattern is only noise
+    Fade(sprite, sprite->invisible ? 0 : min(t * 3, (n - t) * 2));
 }
 
 static void SpriteCB_Ring(struct Sprite *sprite)
@@ -172,6 +190,7 @@ static void SpriteCB_Orb_Step(struct Sprite *sprite)
     {
         size += (t & 4) ? 5 : -5;                               // it throbs
     }
+    Fade(sprite, min(t * 2, (n - t) * 3));
     SetMatrix(sprite, size, size, t * 5, 1);
 }
 
@@ -220,8 +239,8 @@ static void SpriteCB_Wing_Step(struct Sprite *sprite)
     {
         size = 140 + (t - (n - 16)) * 3;
         angle = 6;
-        sprite->invisible = t & 1;
     }
+    Fade(sprite, min(t * 2, n - t));
     // the root of the wing (29, 18 from the middle of the picture) stays at the body
     cos = gSineTable[(angle & 0xFF) + 64];
     sin = gSineTable[angle & 0xFF];
@@ -258,6 +277,7 @@ static void SpriteCB_Pillar_Step(struct Sprite *sprite)
     else if (n - t < 16)
         width = width * (n - t) / 16;
     width += Sin((t * 40) & 0xFF, max(1, width / 10));
+    Fade(sprite, min(t * 3, (n - t) * 2));
     SetMatrix(sprite, max(4, width), 200, 0, 1);
 }
 
@@ -277,7 +297,7 @@ static void SpriteCB_Pillar(struct Sprite *sprite)
 // args: x, y, frame at which its eyes open, frame at which it bursts, size in percent, shaking
 static void SpriteCB_Face_Step(struct Sprite *sprite)
 {
-    s32 t = ++sprite->data[0], size = sprite->data[4];
+    s32 t = ++sprite->data[0], size = sprite->data[4], strength = t;
 
     if (t < 24)
     {
@@ -287,7 +307,7 @@ static void SpriteCB_Face_Step(struct Sprite *sprite)
     else if (t > sprite->data[2])
     {
         size += (t - sprite->data[2]) * 6;
-        sprite->invisible = t & 1;
+        strength = (195 - size) / 4;
         if (size >= 195)
         {
             DestroyAnimSprite(sprite);
@@ -300,6 +320,7 @@ static void SpriteCB_Face_Step(struct Sprite *sprite)
         size += 12 - 2 * (t - sprite->data[1]);                 // a jolt when the eyes open
     if (t >= sprite->data[1])
         sprite->x2 = (t & 2) ? sprite->data[5] : -sprite->data[5];
+    Fade(sprite, strength);
     SetMatrix(sprite, size, size, 0, 1);
 }
 
@@ -419,7 +440,8 @@ static void Emit(const struct Emitter *e, u32 index, u32 total)
     sprite = &gSprites[id];
     PlaceAtAttacker(sprite, e->x + Vary(e->areaX), e->y + Vary(e->areaY));
     PaintTotemPalette(sprite);
-    sprite->oam.priority = GetBattlerSpriteBGPriority(gBattleAnimAttacker);
+    // as far back as the Pokémon itself: behind the text box and the healthboxes
+    sprite->oam.priority = gSprites[gBattlerSpriteIds[gBattleAnimAttacker]].oam.priority;
     if (e->frames > 1)
         StartSpriteAnim(sprite, index % e->frames);
     sprite->data[0] = 0;

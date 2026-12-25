@@ -6563,6 +6563,11 @@ static bool32 DoFaintedEffectsBlock(void)
             gBattleStruct->eventState.faintedEffects++;
             break;
         case FAINTED_EFFECTS_BLOCK_END_DYNAMAX:
+            if (Tourmaline_BossVictoryPending(gBattlerFainted)) // Tourmaline: a raid boss is still huge at its end
+            {
+                BattleScriptCall(BattleScript_TourmalineBossVictory);
+                return TRUE;
+            }
             if (GetActiveGimmick(gBattlerFainted) == GIMMICK_DYNAMAX)
             {
                 UndoDynamax(gBattlerFainted);
@@ -6574,11 +6579,6 @@ static bool32 DoFaintedEffectsBlock(void)
             gBattleStruct->eventState.faintedEffects++;
             break;
         case FAINTED_EFFECTS_BLOCK_VICTORY_CATCH:
-            if (Tourmaline_BossVictoryPending(gBattlerFainted)) // Tourmaline: runs again after the script
-            {
-                BattleScriptCall(BattleScript_TourmalineBossVictory);
-                return TRUE;
-            }
             if (IsVictoryCatch()
              && gBattleStruct->victoryCatchState != VICTORY_CATCH_FAINTED
              && !IsOnPlayerSide(gBattlerFainted))

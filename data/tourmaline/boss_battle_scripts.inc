@@ -246,6 +246,7 @@ BattleScript_TourmalineTotemCall::
 	bossanim BS_SCRIPTING
 BattleScript_TourmalineTotemCallSendOut:
 	bossstep BOSS_STEP_SEND_OUT, BattleScript_TourmalineTotemCallEffects
+	callnative BS_TourmalineTotemStep
 	getswitchedmondata BS_SCRIPTING
 	switchindataupdate BS_SCRIPTING
 	hpthresholds BS_SCRIPTING
@@ -263,6 +264,11 @@ BattleScript_TourmalineTotemCallEffects:
 	switchinevents
 	bossstep BOSS_STEP_END, BattleScript_TourmalineBossReturn
 	return
+
+@ its partner is gone: the totem returns to the middle
+BattleScript_TourmalineTotemStepsBack::
+	callnative BS_TourmalineTotemStep
+	goto BattleScript_TourmalineBossEnd
 
 @ its weakness: a crack in the aura
 BattleScript_TourmalineTotemCrack::

@@ -1,4 +1,5 @@
 #include "boss_internal.h"
+#include "battle_anim.h"
 #include "battle_message.h"
 #include "battle_scripts.h"
 #include "pokemon.h"
@@ -70,6 +71,26 @@ void Tourmaline_BossOnBattleStart(void)
 bool32 Tourmaline_TotemHidesBall(u32 battler)
 {
     return Tourmaline_IsTotemActive() && gTmBoss.arriving && battler == PartnerBattler();
+}
+
+// battle_anim_mons.c: where the totem stands
+bool32 Tourmaline_TotemStandsAside(u32 battler)
+{
+    return Tourmaline_IsTotemActive() && gTmBoss.aside && battler == BossBattler();
+}
+
+// The battle script waits until the totem has walked to its place.
+void BS_TourmalineTotemStep(void)
+{
+    struct Sprite *sprite = &gSprites[gBattlerSpriteIds[BossBattler()]];
+    s32 x = GetBattlerSpriteCoord(BossBattler(), BATTLER_COORD_X_2);
+
+    if (sprite->x != x && IsBattlerSpritePresent(BossBattler()))
+    {
+        sprite->x += sprite->x < x ? min(2, x - sprite->x) : -min(2, sprite->x - x);
+        return;
+    }
+    gBattlescriptCurrInstr += 5;
 }
 
 // NoAliveMonsForOpponent: once the totem is beaten, its partners flee
@@ -284,6 +305,13 @@ bool32 TotemEndTurnBegin(void)
     }
     if (!IsBattlerAlive(boss))
         return FALSE;
+    if (gTmBoss.aside && !gTmBoss.partnerOut)
+    {
+        gTmBoss.aside = FALSE; // back to the middle
+        SaveBattlers();
+        BattleScriptCall(BattleScript_TourmalineTotemStepsBack);
+        return TRUE;
+    }
     if (gTmBoss.ragePending)
     {
         gTmBoss.ragePending = FALSE;
@@ -316,6 +344,7 @@ static bool32 Step_SendOut(void)
     gBattleStruct->monToSwitchIntoId[battler] = gTmBoss.slot;
     gBattleScripting.battler = battler;
     gTmBoss.arriving = TRUE;
+    gTmBoss.aside = TRUE;
     PREPARE_SPECIES_BUFFER(gBattleTextBuff1, p->species);
     gTmBossMessage = PickText(p->arriveText, p->arriveTextDE, BossText(BT_ARRIVE));
     return TRUE;

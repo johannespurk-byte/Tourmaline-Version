@@ -620,6 +620,9 @@ static const union TextColor sHealthBoxTextColor =
 // The same goes for a 2 vs 1 where opponent has only one Pokémon.
 enum BattleCoordTypes GetBattlerCoordsIndex(enum BattlerId battler)
 {
+    // Tourmaline: in a totem battle the player fights alone: same place and healthbox as in a single battle
+    if (GetBattlerPosition(battler) == B_POSITION_PLAYER_LEFT && Tourmaline_TotemPlayerSolo())
+        return BATTLE_COORDS_SINGLES;
     if (GetBattlerPosition(battler) == B_POSITION_PLAYER_LEFT && gPartiesCount[B_TRAINER_PLAYER] == 1 && !HasAnyBattleFlags(BATTLE_TYPE_MULTI))
         return BATTLE_COORDS_SINGLES;
     else if (GetBattlerPosition(battler) == B_POSITION_OPPONENT_LEFT && gPartiesCount[B_TRAINER_OPPONENT_A] == 1 && !HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS))

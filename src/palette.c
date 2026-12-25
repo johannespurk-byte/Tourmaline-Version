@@ -117,7 +117,7 @@ bool32 BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 targ
 
         if (delay < 0)
         {
-            gPaletteFade.deltaY += (delay * -1);
+            gPaletteFade.deltaY = min(15, 4 - delay); // only 4 bits wide
             delay = 0;
         }
         delay /= 2;
@@ -161,7 +161,7 @@ bool32 BeginTimeOfDayPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 t
 
     if (delay < 0)
     {
-        gPaletteFade.deltaY += (delay * -1);
+        gPaletteFade.deltaY = min(15, 4 - delay); // only 4 bits wide
         delay = 0;
     }
     delay /= 2;

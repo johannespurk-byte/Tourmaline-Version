@@ -90,7 +90,8 @@ def pillar():
     for y in range(64 * Q):
         wob = sum(math.sin(y / Q / 64 * 6.283 * round(k * 2 + 1) + p) for p, k in ph) * 1.4
         for x in range(64 * Q):
-            u = abs(x / Q - 32 + wob * .5) / (25 + wob)
+            foot = max(0, (y / Q - 54) / 10)                        # it ends in a round foot on the ground
+            u = abs(x / Q - 32 + wob * .5) / max(.1, (25 + wob) * math.sqrt(1 - foot * foot))
             if u < 1:
                 px[x, y] = int(255 * (1 - u) ** .75)
     return finish(im, 1.1, 30)

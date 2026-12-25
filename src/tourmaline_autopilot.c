@@ -208,17 +208,28 @@ static void ApDumpScreen(u32 step)
 #ifndef AP_SHOT_EVERY
 #define AP_SHOT_EVERY (TOURMALINE_AUTOPILOT >= 17 ? 90 : TOURMALINE_AUTOPILOT == 16 ? 7 : 14)
 #endif
+#ifndef AP_MOVE
+#define AP_MOVE MOVE_DARK_PULSE
+#endif
+#ifndef AP_ATK
+#define AP_ATK 999
+#endif
+#ifndef AP_MAX_SHOTS
+#define AP_MAX_SHOTS 160
+#endif
 static EWRAM_DATA u32 sShots = 0;
 static EWRAM_DATA UNUSED u32 sAnimFrame = 0;
 static UNUSED void ApAnimShots(void)
 {
     if (!gMain.inBattle || gMain.callback2 != BattleMainCB2)
         return;
+    static EWRAM_DATA u32 sIdle = 0;
     if (gAnimScriptActive)
-        sAnimFrame++;
+        sAnimFrame++, sIdle = 0;
     else
-        sAnimFrame = 0;
-    if (sShots < 160 && ((gAnimScriptActive && sAnimFrame % AP_SHOT_EVERY == 4) || sFrame % 400 == 0))
+        sAnimFrame = 0, sIdle++;
+    // during an animation, and once shortly after it: is anything left over?
+    if (sShots < AP_MAX_SHOTS && ((gAnimScriptActive && sAnimFrame % AP_SHOT_EVERY == 4) || sIdle == 12))
     {
         ApDumpScreen(sAnimFrame);
         sShots++;
@@ -628,12 +639,30 @@ static void ApPlacesFrame(void)
     }
     if (AP_PLAY != 0xFF && sTimer > 300)
     {
+        static EWRAM_DATA u32 sAfter = 0;
+        if (gBattleOutcome != 0 && !gMain.inBattle) // slowly: the screen with the rewards
+        {
+            sAfter++;
+            if (sAfter % 8 == 0 && sAfter < 1600)
+                ApDumpScreen(2000 + sAfter / 8);
+            if (sAfter % 160 == 0)
+                gMain.newKeys = A_BUTTON;
+            if (sAfter < 1600)
+                return;
+        }
         if (sTimer % 16 == 0)
             gMain.newKeys = A_BUTTON;
-        else if (gMain.inBattle && sTimer % 16 == 8) // other moves, and out of a menu again
+        else if (gMain.inBattle && sTimer % 128 == 8) // out of a menu again
+            gMain.newKeys = sTimer % 256 == 8 ? B_BUTTON : DPAD_LEFT;
+        if (gMain.inBattle && gBattleMons[0].hp != 0 && gBattleMons[0].hp < 700) // it must win
+            gBattleMons[0].hp = 999, SetMonData(&gPlayerParty[0], MON_DATA_HP, &gBattleMons[0].hp);
+        if (gMain.inBattle && gBattleMons[0].hp != 0)
+            gBattleMons[0].spAttack = 999;
+        if (gMain.inBattle && sTimer % 600 == 0)
         {
-            static const u16 sKeys[] = { DPAD_RIGHT, DPAD_DOWN, DPAD_UP, DPAD_LEFT, B_BUTTON, B_BUTTON, A_BUTTON, A_BUTTON };
-            gMain.newKeys = sKeys[(sFrame * 2654435761u) >> 29];
+            u32 w[6] = { gBattleTurnCounter, gBattleMons[0].hp, gBattleMons[1].hp, (u32)gBattlescriptCurrInstr, (u32)gBattlerControllerFuncs[0], gBattleControllerExecFlags };
+            ApLog("place battle", 6, w);
+            ApDumpScreen(5000 + sTimer / 600);
         }
         if (sTimer % 120 == 0 && !gMain.inBattle)
             ApDumpScreen(1000 + sTimer / 120);
@@ -793,10 +822,12 @@ void Autopilot_Frame(void)
                 HealPlayerParty();
                 SetMonData(&gPlayerParty[0], MON_DATA_MAX_HP, &val);
                 SetMonData(&gPlayerParty[0], MON_DATA_HP, &val);
-                SetMonData(&gPlayerParty[0], MON_DATA_SPATK, &val);
                 SetMonData(&gPlayerParty[0], MON_DATA_ATK, &val);
+                val = AP_ATK;
+                SetMonData(&gPlayerParty[0], MON_DATA_SPATK, &val);
+                val = 999;
                 SetMonData(&gPlayerParty[0], MON_DATA_SPEED, &val);
-                val = MOVE_DARK_PULSE;
+                val = AP_MOVE;
                 SetMonData(&gPlayerParty[0], MON_DATA_MOVE1, &val);
                 val = 40;
                 SetMonData(&gPlayerParty[0], MON_DATA_PP1, &val);
@@ -848,7 +879,7 @@ void Autopilot_Frame(void)
             ApLog("real", 12, w);
         }
 #endif
-#if TOURMALINE_AUTOPILOT == 12
+#if TOURMALINE_AUTOPILOT == 12 || defined(AP_BOSS)
         gBattleMons[0].volatiles.disabledMove = MOVE_NONE; // Cursed Body: the A button only picks Surf
         // a level-up works out its HP anew: keep it alive
         if (gMain.inBattle && gBattleMons[0].hp != 0 && gBattleMons[0].hp < 500)
@@ -1129,6 +1160,26 @@ void Autopilot_Frame(void)
                 u32 w[4] = { sMove, sSide, sBefore, count };
                 ApLog("animleak", 4, w);
             }
+            // colours that stay on the screen after the animation (a fade that never came back)
+            {
+                u32 tint = 0;
+
+                // only the arena (BG 0-7) and the Pokémon (OBJ 0-7); the rest is loaded anew each time
+                for (i = 0; i < PLTT_BUFFER_SIZE; i++)
+                {
+                    if ((i & 15) != 0 && (i / 16) % 16 < 8 && gPlttBufferFaded[i] != gPlttBufferUnfaded[i])
+                        tint |= 1u << (i / 16);
+                }
+                if (sBefore != 0 && tint != 0)
+                {
+                    u32 w[3] = { sMove, sSide, tint };
+                    ApLog("animtint", 3, w);
+                }
+                if (tint != 0)
+                {
+                    CpuCopy16(gPlttBufferUnfaded, gPlttBufferFaded, PLTT_SIZE);
+                }
+            }
             if (sBefore != 0 && ++sSide == ((seed >> 30) & 1 ? 4 : 2))
             {
                 sSide = 0;
@@ -1367,6 +1418,7 @@ void Autopilot_Frame(void)
         {
             u32 w[5] = { sWarps, gBattleOutcome, gBattleTurnCounter, TRAINER_BATTLE_PARAM.opponentA, sFrame };
             ApLog("battle", 5, w);
+            gBattleTurnCounter = 0; // else the "ghost" check sees the old one in the next intro
             sSeenBattle = FALSE;
             sTimer = 0;
             UnlockPlayerFieldControls();

@@ -27,6 +27,7 @@ struct BossState
     bool8 won;                          // ... and the player won it
     bool8 opening;                      // the opening has not been shown yet
     bool8 victoryShown;
+    u16 beatenSpecies;                  // its form at the end (Mega, Gigantamax ...)
     bool8 catching;                     // it is beaten and the player may throw a ball
     u8 stagesDone;                      // one bit for each turning point
     u8 stagesPending;
@@ -78,6 +79,7 @@ struct BossState
     bool8 called;                       // it has called at least once
     bool8 arriving;                     // the partner is being sent out: its ball stays invisible
     bool8 partnerOut;                   // a partner is on the field
+    bool8 aside;                        // the totem stands further to the right, next to its partner
     u8 partnersDown;                    // partners that were beaten
     bool8 ragePending;
     u16 partnerHealTurn;
@@ -92,6 +94,22 @@ struct BossState
 };
 
 extern struct BossState gTmBoss;
+
+// what the player got for the last raid (raid_loot.c), for the screen in raid_rewards.c
+struct RaidLoot
+{
+    struct SecretCodeReward rewards[2 * MAX_SECRET_CODE_REWARDS]; // first those for the first win
+    u8 count;
+    u8 firstCount;
+    u16 toPC;                           // one bit for each: a Pokémon that had no room in the party
+    u16 species;
+    bool8 shiny;
+    bool8 fast;
+    bool8 noFaint;
+    bool8 noRoom;                       // something is still waiting: the bag is full
+    const u8 *name;
+};
+extern struct RaidLoot gTmRaidLoot;
 extern const u8 *gTmBossMessage;
 
 // ---- texts
