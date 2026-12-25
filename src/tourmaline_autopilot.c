@@ -570,6 +570,8 @@ static void ApMenusFrame(void)
     case 9:
         if (gMain.inBattle && gMain.callback2 == BattleMainCB2 && gBattleMons[1].hp > 1)
             gBattleMons[1].hp = 1;
+        if (gMain.inBattle)
+            gBattleMons[1].ability = ABILITY_NONE; // WATER ABSORB would heal it from SURF forever
         if (t == 700)
             ApDumpScreen(920 + sStep);
         if (t % 10 == 0 && !(t > 640 && t < 720))

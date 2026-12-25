@@ -3113,7 +3113,7 @@ static u8 CreateMugshotPlateHalf(const u8 *gfx, u32 id, s16 targetX, s16 y, bool
 static void Mugshot_CreateExtras(bool32 twoOpponents, bool32 partner)
 {
     u16 pal[16];
-    u8 names[2 * TRAINER_NAME_LENGTH + 8];
+    u8 names[2 * TRAINER_NAME_LENGTH + 16];
     u8 *sheet, *end;
     const u8 *line2;
     enum MugshotColor color = GetTrainerMugshotColorFromId(TRAINER_BATTLE_PARAM.opponentA);

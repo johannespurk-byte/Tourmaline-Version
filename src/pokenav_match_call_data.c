@@ -1087,7 +1087,7 @@ static void MatchCall_GetNameAndDescByRematchIdx(u32 idx, const u8 **desc, const
 {
     const struct Trainer *trainer = GetTrainerStructFromId(GetTrainerIdxByRematchIdx(idx));
     *desc = gTrainerClasses[trainer->trainerClass].name;
-    *name = trainer->trainerName;
+    *name = Tourmaline_TrainerName(trainer->trainerName);
 }
 
 const u8 *MatchCall_GetOverrideFlavorText(u32 idx, u32 offset)

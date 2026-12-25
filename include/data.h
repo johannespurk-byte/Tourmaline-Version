@@ -309,9 +309,11 @@ static inline const u8 *GetTrainerClassNameFromId(u16 trainerId)
     return gTrainerClasses[GetTrainerClassFromId(trainerId)].name;
 }
 
+const u8 *Tourmaline_TrainerName(const u8 *name); // the German name if there is one
+
 static inline const u8 *GetTrainerNameFromId(u16 trainerId)
 {
-    return GetTrainerStructFromId(trainerId)->trainerName;
+    return Tourmaline_TrainerName(GetTrainerStructFromId(trainerId)->trainerName);
 }
 
 static inline const enum TrainerPicID GetTrainerPicFromId(u16 trainerId)

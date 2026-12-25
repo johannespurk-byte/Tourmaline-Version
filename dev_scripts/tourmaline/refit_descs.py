@@ -65,9 +65,7 @@ def fit(m):
 
 s = open(P, encoding='utf-8').read()
 new = re.sub(r'(\[(MOVE|ITEM|ABILITY|SPECIES)_\w+\]\s*=\s*COMPOUND_STRING\()((?:\s*"(?:[^"\\]|\\.)*")+)(\s*\))', fit, s)
-# the one line for abilities is cut off in the summary anyway where it is too long: only counted
 print(len(re.findall(r'\[(?:MOVE|ITEM|ABILITY|SPECIES)_\w+\]', s)), 'texts,', count, 'fitted,', len(bad), 'too long')
 for b in bad:
-    if not b[0].startswith('[ABILITY'):
-        print(*b)
+    print(*b)
 open(P, 'w', encoding='utf-8').write(new)

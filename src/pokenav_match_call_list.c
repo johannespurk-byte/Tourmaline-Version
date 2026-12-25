@@ -414,7 +414,7 @@ void BufferMatchCallNameAndDesc(struct PokenavMatchCallEntry *matchCallEntry, u8
         const struct Trainer *trainer = GetTrainerStructFromId(index);
         enum TrainerClassID class = trainer->trainerClass;
         className = gTrainerClasses[class].name;
-        trainerName = trainer->trainerName;
+        trainerName = Tourmaline_TrainerName(trainer->trainerName);
     }
     else
     {

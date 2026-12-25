@@ -1719,7 +1719,7 @@ static void PopulateTrainerName(int matchCallId, u8 *destStr)
     {
         if (sMultiTrainerMatchCallTexts[i].trainerId == trainerId)
         {
-            StringCopy(destStr, sMultiTrainerMatchCallTexts[i].text);
+            StringCopy(destStr, Tourmaline_TrainerName(sMultiTrainerMatchCallTexts[i].text));
             return;
         }
     }

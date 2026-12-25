@@ -7220,7 +7220,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_NONE] = COMPOUND_STRING(
         "Keine Fähigkeit."),
     [ABILITY_STENCH] = COMPOUND_STRING(
-        "{FONT_NARROWER}Kann Ziele zurückschrecken lassen. Gift-Attacken +30 %."),
+        "{FONT_NARROWER}Lässt{ZWS}evtl.{ZWS}zurückschrecken.{ZWS}Gift{ZWS}+30{ZWS}%."),
     [ABILITY_DRIZZLE] = COMPOUND_STRING(
         "{FONT_NARROWER}Ruft bei Kampfantritt Regen herbei."),
     [ABILITY_SPEED_BOOST] = COMPOUND_STRING(
@@ -7230,7 +7230,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_STURDY] = COMPOUND_STRING(
         "{FONT_NARROWER}Bietet Schutz gegen K.O.-Treffer."),
     [ABILITY_DAMP] = COMPOUND_STRING(
-        "{FONT_NARROWER}Verhindert Explosionen. Halbiert Feuer-Schaden."),
+        "{FONT_NARROWER}Keine Explosionen. Halber Feuer-Schaden."),
     [ABILITY_LIMBER] = COMPOUND_STRING(
         "Verhindert Paralyse."),
     [ABILITY_SAND_VEIL] = COMPOUND_STRING(
@@ -7258,7 +7258,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_OWN_TEMPO] = COMPOUND_STRING(
         "Verhindert Verwirrung."),
     [ABILITY_SUCTION_CUPS] = COMPOUND_STRING(
-        "{FONT_NARROWER}Kann nicht ausgewechselt werden. Verteidigung +20 %."),
+        "{FONT_NARROWER}Bleibt im Kampf. Verteidigung +20 %."),
     [ABILITY_INTIMIDATE] = COMPOUND_STRING(
         "Senkt Angriff des Gegners."),
     [ABILITY_SHADOW_TAG] = COMPOUND_STRING(
@@ -7268,7 +7268,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_WONDER_GUARD] = COMPOUND_STRING(
         "{FONT_NARROWER}Nur sehr effektive Treffer schaden."),
     [ABILITY_LEVITATE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Schwebt: immun gegen Boden, dritter Typ Flug."),
+        "{FONT_NARROWER}Immun gegen Boden, dritter Typ Flug."),
     [ABILITY_EFFECT_SPORE] = COMPOUND_STRING(
         "Gibt bei Kontakt Sporen ab."),
     [ABILITY_SYNCHRONIZE] = COMPOUND_STRING(
@@ -7310,7 +7310,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_FLAME_BODY] = COMPOUND_STRING(
         "Verbrennt bei Berührung."),
     [ABILITY_RUN_AWAY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Flucht klappt immer. Unter halben KP: Initiative +50 %."),
+        "{FONT_NARROWER}Flucht klappt. Halbe KP: Init. +50 %."),
     [ABILITY_KEEN_EYE] = COMPOUND_STRING(
         "{FONT_NARROWER}Verhindert Verlust der Genauigkeit."),
     [ABILITY_HYPER_CUTTER] = COMPOUND_STRING(
@@ -7318,7 +7318,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_PICKUP] = COMPOUND_STRING(
         "{FONT_NARROW}Hebt gelegentlich Items auf."),
     [ABILITY_TRUANT] = COMPOUND_STRING(
-        "{FONT_NARROWER}Faulenzt jede zweite Runde, kann dann aber Tagedieb nutzen."),
+        "{FONT_NARROWER}Jede 2. Runde klappt nur Tagedieb."),
     [ABILITY_HUSTLE] = COMPOUND_STRING(
         "{FONT_NARROWER}Erhöht Angriffs-Wert, senkt Genauigk.."),
     [ABILITY_CUTE_CHARM] = COMPOUND_STRING(
@@ -7336,13 +7336,13 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_LIQUID_OOZE] = COMPOUND_STRING(
         "Saug-Attacken schädigen."),
     [ABILITY_OVERGROW] = COMPOUND_STRING(
-        "{FONT_NARROWER}Pflanzen-Attacken +30 %, unter halben KP +80 %."),
+        "{FONT_NARROWER}Pflanze +30 %, unter halben KP +80 %."),
     [ABILITY_BLAZE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Feuer-Attacken +30 %, unter halben KP +80 %."),
+        "{FONT_NARROWER}Feuer +30 %, unter halben KP +80 %."),
     [ABILITY_TORRENT] = COMPOUND_STRING(
-        "{FONT_NARROWER}Wasser-Attacken +30 %, unter halben KP +80 %."),
+        "{FONT_NARROWER}Wasser +30 %, unter halben KP +80 %."),
     [ABILITY_SWARM] = COMPOUND_STRING(
-        "{FONT_NARROWER}Käfer-Attacken +30 %, unter halben KP +80 %."),
+        "{FONT_NARROWER}Käfer +30 %, unter halben KP +80 %."),
     [ABILITY_ROCK_HEAD] = COMPOUND_STRING(
         "Verh. Rückstoß-Schaden."),
     [ABILITY_DROUGHT] = COMPOUND_STRING(
@@ -7356,15 +7356,15 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_PURE_POWER] = COMPOUND_STRING(
         "Stärkt physische Attacken."),
     [ABILITY_SHELL_ARMOR] = COMPOUND_STRING(
-        "{FONT_NARROWER}Keine Volltreffer. Sp.-Verteidigung +20 %."),
+        "{FONT_NARROWER}Keine Volltreffer. Sp.-Vert. +20 %."),
     [ABILITY_AIR_LOCK] = COMPOUND_STRING(
         "{FONT_NARROWER}Alle Wettereffekte werden aufgehoben."),
     [ABILITY_TANGLED_FEET] = COMPOUND_STRING(
-        "{FONT_NARROWER}Verwirrt: Fluchtwert und Initiative +50 %."),
+        "{FONT_NARROWER}Verwirrt: Fluchtwert und Init. +50 %."),
     [ABILITY_MOTOR_DRIVE] = COMPOUND_STRING(
         "{FONT_NARROWER}Erhöht Init. nach einer Elektro-Att.."),
     [ABILITY_RIVALRY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Gegen gleiches Geschlecht +25 %, sonst kein Nachteil."),
+        "{FONT_NARROWER}Gegen gleiches Geschlecht +25 %."),
     [ABILITY_STEADFAST] = COMPOUND_STRING(
         "{FONT_NARROWER}Zurückschrecken erhöht die Init."),
     [ABILITY_GLUTTONY] = COMPOUND_STRING(
@@ -7404,13 +7404,13 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_NO_GUARD] = COMPOUND_STRING(
         "{FONT_NARROWER}Att. des PKMN u. des Gegners treffen."),
     [ABILITY_STALL] = COMPOUND_STRING(
-        "{FONT_NARROWER}Handelt zuletzt, dafür Vert. und Sp.-Vert. +30 %."),
+        "{FONT_NARROWER}Zuletzt dran. Vert., Sp.-Vert. +30 %."),
     [ABILITY_TECHNICIAN] = COMPOUND_STRING(
         "Stärkt schwache Attacken."),
     [ABILITY_LEAF_GUARD] = COMPOUND_STRING(
-        "{FONT_NARROWER}Bei Sonne: kein Statusproblem und KP-Heilung."),
+        "{FONT_NARROWER}Bei Sonne: Heilung, kein Statusproblem."),
     [ABILITY_KLUTZ] = COMPOUND_STRING(
-        "{FONT_NARROWER}Kann keine Items nutzen, dafür Angriff und Sp.-Angriff +30 %."),
+        "{FONT_NARROWER}Keine Items. Angr. und Sp.-Angr. +30 %."),
     [ABILITY_MOLD_BREAKER] = COMPOUND_STRING(
         "{FONT_NARROWER}Attacken ignorieren Fähigkeiten."),
     [ABILITY_SUPER_LUCK] = COMPOUND_STRING(
@@ -7420,7 +7420,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_ANTICIPATION] = COMPOUND_STRING(
         "{FONT_NARROWER}Spürt{ZWS}Gefahren.{ZWS}Sp.-Verteidigung{ZWS}+30{ZWS}%."),
     [ABILITY_FOREWARN] = COMPOUND_STRING(
-        "{FONT_NARROWER}Warnt vor Attacken. Bei vollen KP: Sp.-Angriff +30 %."),
+        "{FONT_NARROWER}Warnt. Volle KP: Sp.-Angr. +30 %."),
     [ABILITY_UNAWARE] = COMPOUND_STRING(
         "{FONT_NARROWER}Ignoriert Wechsel der Werte des Zieles."),
     [ABILITY_TINTED_LENS] = COMPOUND_STRING(
@@ -7428,7 +7428,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_FILTER] = COMPOUND_STRING(
         "{FONT_NARROWER}Senkt die Stärke sehr effektiver Att.."),
     [ABILITY_SLOW_START] = COMPOUND_STRING(
-        "{FONT_NARROWER}Fünf Runden lang Angriff und Initiative +50 %."),
+        "{FONT_NARROWER}5 Runden lang Angriff und Init. +50 %."),
     [ABILITY_SCRAPPY] = COMPOUND_STRING(
         "{FONT_NARROWER}Normal und Kampf treffen Geister."),
     [ABILITY_SOLID_ROCK] = COMPOUND_STRING(
@@ -7436,7 +7436,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_SNOW_WARNING] = COMPOUND_STRING(
         "{FONT_NARROWER}Löst bei Kampfantritt Hagel aus."),
     [ABILITY_HONEY_GATHER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Nascht Honig: heilt jede Runde KP und sammelt Honig."),
+        "{FONT_NARROWER}Heilt jede Runde KP und sammelt Honig."),
     [ABILITY_FRISK] = COMPOUND_STRING(
         "{FONT_NARROWER}Gibt Auskunft über gegnerische Items."),
     [ABILITY_RECKLESS] = COMPOUND_STRING(
@@ -7452,7 +7452,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_SHEER_FORCE] = COMPOUND_STRING(
         "{FONT_NARROWER}Mehr Kraft statt Zusatzeffekten."),
     [ABILITY_CONTRARY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Statusveränderungen werden umgekehrt."),
+        "{FONT_NARROW}Kehrt Statusveränderungen um."),
     [ABILITY_UNNERVE] = COMPOUND_STRING(
         "{FONT_NARROWER}Gegner können keine Beeren essen."),
     [ABILITY_DEFIANT] = COMPOUND_STRING(
@@ -7462,13 +7462,13 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_CURSED_BODY] = COMPOUND_STRING(
         "{FONT_NARROWER}Blockiert gelegentlich Attacken."),
     [ABILITY_HEALER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Heilt jede Runde KP und kann Partner kurieren."),
+        "{FONT_NARROWER}Heilt jede Runde KP, evtl. auch Partner."),
     [ABILITY_FRIEND_GUARD] = COMPOUND_STRING(
         "{FONT_NARROWER}Verringert{ZWS}den{ZWS}Schaden{ZWS}an{ZWS}Mitstreitern."),
     [ABILITY_WEAK_ARMOR] = COMPOUND_STRING(
         "{FONT_NARROWER}Treffer: Vert. sinkt, Init. steigt."),
     [ABILITY_HEAVY_METAL] = COMPOUND_STRING(
-        "{FONT_NARROWER}Verdoppelt das Gewicht. Verteidigung +30 %."),
+        "{FONT_NARROWER}Doppeltes Gewicht. Verteidigung +30 %."),
     [ABILITY_LIGHT_METAL] = COMPOUND_STRING(
         "{FONT_NARROWER}Halbiert das Gewicht. Initiative +30 %."),
     [ABILITY_MULTISCALE] = COMPOUND_STRING(
@@ -7488,7 +7488,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_REGENERATOR] = COMPOUND_STRING(
         "Heilt KP beim Auswechseln."),
     [ABILITY_BIG_PECKS] = COMPOUND_STRING(
-        "{FONT_NARROWER}Verteidigung kann nicht sinken. Flug-Attacken +30 %."),
+        "{FONT_NARROWER}Vert. kann nicht sinken. Flug +30 %."),
     [ABILITY_SAND_RUSH] = COMPOUND_STRING(
         "{FONT_NARROWER}Erhöht in Sandstürmen die Initiative."),
     [ABILITY_WONDER_SKIN] = COMPOUND_STRING(
@@ -7654,11 +7654,11 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_MAGMA_SURGE] = COMPOUND_STRING(
         "{FONT_NARROWER}Erzeugt bei Kampfantritt ein Glutfeld."),
     [ABILITY_STORM_BRINGER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ruft bei Kampfantritt ein Gewitter herbei."),
+        "{FONT_NARROWER}Ruft{ZWS}beim{ZWS}Eintreten{ZWS}ein{ZWS}Gewitter{ZWS}herbei."),
     [ABILITY_AURORA_GLOW] = COMPOUND_STRING(
-        "{FONT_NARROWER}Lässt bei Kampfantritt ein Polarlicht erstrahlen."),
+        "{FONT_NARROWER}Ruft{ZWS}beim{ZWS}Eintreten{ZWS}ein{ZWS}Polarlicht{ZWS}herbei."),
     [ABILITY_ECLIPSE_CALL] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ruft bei Kampfantritt eine Finsternis herbei."),
+        "{FONT_NARROWER}Bringt beim Eintreten eine Finsternis."),
     [ABILITY_EMBER_SOUL] = COMPOUND_STRING(
         "{FONT_NARROWER}Gibt ihm den Typ Feuer als dritten Typ."),
     [ABILITY_TIDE_SOUL] = COMPOUND_STRING(
@@ -7696,79 +7696,79 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_ECHO_SOUL] = COMPOUND_STRING(
         "{FONT_NARROWER}Gibt ihm den Typ Schall als dritten Typ."),
     [ABILITY_PSI_OVERLORD] = COMPOUND_STRING(
-        "{FONT_NARROWER}Psycho-Attacken und sehr effektive Treffer sind stärker."),
+        "{FONT_NARROWER}Stärkt Psycho und sehr eff. Treffer."),
     [ABILITY_ORIGIN_GENE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Erhöht beim Eintritt Angriff und Spezial-Angriff."),
+        "{FONT_NARROWER}Eintreten erhöht Angriff und Sp.-Angr."),
     [ABILITY_GLACIAL_WINGS] = COMPOUND_STRING(
-        "{FONT_NARROWER}Stärkere Eis-Attacken, nimmt weniger Feuer/Gestein."),
+        "{FONT_NARROWER}Stärkt Eis, schützt vor Feuer/Gestein."),
     [ABILITY_THUNDER_WINGS] = COMPOUND_STRING(
-        "{FONT_NARROWER}Stärkere Elektro-Attacken, Treffer können paralysieren."),
+        "{FONT_NARROWER}Stärkt Elektro. Paralysiert evtl."),
     [ABILITY_PHOENIX_FLAME] = COMPOUND_STRING(
-        "{FONT_NARROWER}Stärkere Feuer-Attacken, heilt sich jede Runde etwas."),
+        "{FONT_NARROWER}Stärkt Feuer. Heilt jede Runde etwas."),
     [ABILITY_STORM_GUARDIAN] = COMPOUND_STRING(
-        "{FONT_NARROWER}Nimmt viel weniger Schaden, vor allem von Spezial-Attacken."),
+        "{FONT_NARROWER}Viel weniger Schaden, vor allem speziell."),
     [ABILITY_HOLY_PHOENIX] = COMPOUND_STRING(
-        "{FONT_NARROWER}Heilt sich jede Runde und bekommt keine Statusprobleme."),
+        "{FONT_NARROWER}Heilt jede Runde. Keine Statusprobleme."),
     [ABILITY_THUNDER_BEAST] = COMPOUND_STRING(
-        "{FONT_NARROWER}Stärkere Elektro-Attacken, bei vollen KP mit Vorrang."),
+        "{FONT_NARROWER}Stärkt Elektro. Volle KP: mit Vorrang."),
     [ABILITY_VOLCANO_BEAST] = COMPOUND_STRING(
-        "{FONT_NARROWER}Stärkere Feuer-Attacken, ein K.O. erhöht den Angriff."),
+        "{FONT_NARROWER}Stärkt Feuer. K.O. erhöht den Angriff."),
     [ABILITY_PURE_SPRING] = COMPOUND_STRING(
-        "{FONT_NARROWER}Stärkere Wasser-Attacken und keine Statusprobleme."),
+        "{FONT_NARROWER}Stärkt Wasser. Keine Statusprobleme."),
     [ABILITY_TIME_BLOOM] = COMPOUND_STRING(
-        "{FONT_NARROWER}Stärkere Pflanzen-Attacken, heilt sich jede Runde."),
+        "{FONT_NARROWER}Stärkt Pflanze. Heilt sich jede Runde."),
     [ABILITY_LIVING_STONE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Stärkere Gestein-Attacken, weniger physischer Schaden."),
+        "{FONT_NARROWER}Stärkt Gestein. Weniger phys. Schaden."),
     [ABILITY_LIVING_ICE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Stärkere Eis-Attacken, weniger Spezial-Schaden."),
+        "{FONT_NARROWER}Stärkt Eis. Weniger Spezial-Schaden."),
     [ABILITY_LIVING_STEEL] = COMPOUND_STRING(
-        "{FONT_NARROWER}Nimmt von jeder Attacke weniger Schaden."),
+        "{FONT_NARROWER}Nimmt von Attacken weniger Schaden."),
     [ABILITY_EON_SHIELD] = COMPOUND_STRING(
-        "{FONT_NARROWER}Weniger Spezial-Schaden, heilt sich jede Runde."),
+        "{FONT_NARROWER}Heilt sich. Weniger Spezial-Schaden."),
     [ABILITY_EON_LANCE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Verstärkt Drachen- und Psycho-Attacken."),
+        "{FONT_NARROWER}Stärkt Drachen- und Psycho-Attacken."),
     [ABILITY_WISH_STAR] = COMPOUND_STRING(
         "{FONT_NARROWER}Verstärkt Stahl- und Psycho-Attacken."),
     [ABILITY_COSMIC_VIRUS] = COMPOUND_STRING(
-        "{FONT_NARROWER}Erhöht beim Eintritt die Initiative, sehr effektive Treffer stärker."),
+        "{FONT_NARROWER}Init. steigt. Stärkt sehr eff. Treffer."),
     [ABILITY_TIME_LORD] = COMPOUND_STRING(
         "{FONT_NARROWER}Verstärkt Drachen- und Stahl-Attacken."),
     [ABILITY_SPACE_LORD] = COMPOUND_STRING(
-        "{FONT_NARROWER}Verstärkt Drachen- und Wasser-Attacken."),
+        "{FONT_NARROWER}Stärkt Drachen- und Wasser-Attacken."),
     [ABILITY_SHADOW_LORD] = COMPOUND_STRING(
         "{FONT_NARROWER}Verstärkt Geist- und Drachen-Attacken."),
     [ABILITY_MAGMA_CORE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Stärkere Feuer-Attacken, weniger Wasser/Boden-Schaden."),
+        "{FONT_NARROWER}Stärkt Feuer. Weniger Wasser/Boden."),
     [ABILITY_LUNAR_VEIL] = COMPOUND_STRING(
-        "{FONT_NARROWER}Weniger Spezial-Schaden, kann nicht einschlafen."),
+        "{FONT_NARROWER}Weniger{ZWS}Spezial-Schaden.{ZWS}Schläft{ZWS}nie{ZWS}ein."),
     [ABILITY_NIGHTMARE_LORD] = COMPOUND_STRING(
-        "{FONT_NARROWER}Stärkere Unlicht-Attacken, Treffer können einschläfern."),
+        "{FONT_NARROWER}Stärkt Unlicht. Schläfert evtl. ein."),
     [ABILITY_MIND_KEEPER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Nimmt von jeder Attacke weniger Schaden."),
+        "{FONT_NARROWER}Nimmt von Attacken weniger Schaden."),
     [ABILITY_HEART_KEEPER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Heilt sich jede Runde und bekommt keine Statusprobleme."),
+        "{FONT_NARROWER}Heilt jede Runde. Keine Statusprobleme."),
     [ABILITY_WILL_KEEPER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Stärkere Psycho-Attacken, erhöht beim Eintritt Initiative."),
+        "{FONT_NARROWER}Stärkt{ZWS}Psycho.{ZWS}Eintreten{ZWS}erhöht{ZWS}die{ZWS}Init."),
     [ABILITY_SWORD_OATH] = COMPOUND_STRING(
-        "{FONT_NARROWER}Stärkere Schneide-Attacken, ein K.O. erhöht den Angriff."),
+        "{FONT_NARROWER}Stärkt Schneiden. K.O.: Angriff steigt."),
     [ABILITY_PHOENIX_ASH] = COMPOUND_STRING(
-        "{FONT_NARROWER}Steht einmal pro Kampf mit vollen KP wieder auf, statt zu fallen."),
+        "{FONT_NARROWER}Steht einmal mit vollen KP wieder auf."),
     [ABILITY_PHANTOM_MIRAGE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Der erste Treffer nach dem Einwechseln geht daneben. Stärkere Geist-Attacken."),
+        "{FONT_NARROWER}1. Treffer geht daneben. Stärkt Geist."),
     [ABILITY_X_RAY_EYES] = COMPOUND_STRING(
-        "{FONT_NARROWER}Sieht die Items der Gegner. Seine Attacken ignorieren ihre Fähigkeiten."),
+        "{FONT_NARROWER}Sieht Items, ignoriert Fähigkeiten."),
     [ABILITY_ENLIGHTEN] = COMPOUND_STRING(
-        "{FONT_NARROWER}Nach einer Status-Attacke trifft die nächste Attacke 1,5-mal so stark."),
+        "{FONT_NARROWER}Nach Status-Att.: nächste Att. +50 %."),
     [ABILITY_FROSTFIRE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Feuer kann einfrieren, Eis verbrennen. Halber Feuer- und Eisschaden."),
+        "{FONT_NARROWER}Feuer{ZWS}friert,{ZWS}Eis{ZWS}brennt.{ZWS}Halber{ZWS}Schaden."),
     [ABILITY_VENOM_GILLS] = COMPOUND_STRING(
-        "{FONT_NARROWER}Kontakt kann schwer vergiften. Wasser-Attacken können vergiften."),
+        "{FONT_NARROWER}Kontakt{ZWS}und{ZWS}Wasser{ZWS}vergiften{ZWS}eventuell."),
     [ABILITY_FROST_PLAGUE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Gift- und Eis-Attacken sind gegen Stahl sehr effektiv."),
+        "{FONT_NARROWER}Gift und Eis sehr effektiv gegen Stahl."),
     [ABILITY_SOUND_CASCADE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Schall-Attacken in Folge werden jedes Mal um 20 % stärker."),
+        "{FONT_NARROWER}Schall{ZWS}in{ZWS}Folge:{ZWS}jedes{ZWS}Mal{ZWS}+20{ZWS}%{ZWS}stärker."),
     [ABILITY_CHARGED_WEB] = COMPOUND_STRING(
-        "{FONT_NARROWER}Legt ein Klebenetz um die Gegner, das niemand entfernen kann."),
+        "{FONT_NARROWER}Legt ein Klebenetz, das immer bleibt."),
     [ABILITY_PSYCHIC_SURGE] = COMPOUND_STRING(
         "Erzeugt ein Psychofeld."),
     [ABILITY_MISTY_SURGE] = COMPOUND_STRING(
@@ -7786,7 +7786,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_LIBERO] = COMPOUND_STRING(
         "{FONT_NARROW}Nimmt den Typ der Attacke an."),
     [ABILITY_BALL_FETCH] = COMPOUND_STRING(
-        "{FONT_NARROWER}Stärkt Ball- und Bomben-Attacken und holt Bälle zurück."),
+        "{FONT_NARROWER}Stärkt{ZWS}Ball{ZWS}und{ZWS}Bombe,{ZWS}holt{ZWS}Bälle{ZWS}zurück."),
     [ABILITY_COTTON_DOWN] = COMPOUND_STRING(
         "{FONT_NARROW}Treffer senken die Init. aller."),
     [ABILITY_PROPELLER_TAIL] = COMPOUND_STRING(
@@ -7952,29 +7952,29 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_SPEARHEAD] = COMPOUND_STRING(
         "{FONT_NARROWER}Stärkt Horn- und Stich-Attacken."),
     [ABILITY_ILLUMINATE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Blendet beim Eintreten: senkt die Genauigkeit der Gegner."),
+        "{FONT_NARROWER}Eintreten senkt Genauigkeit der Gegner."),
     [ABILITY_PLUS] = COMPOUND_STRING(
-        "{FONT_NARROWER}Sp.-Angriff +30 %, mit Plus/Minus-Partner noch mehr."),
+        "{FONT_NARROWER}Sp.-Angr.{ZWS}+30{ZWS}%,{ZWS}mit{ZWS}Partner{ZWS}noch{ZWS}mehr."),
     [ABILITY_MINUS] = COMPOUND_STRING(
-        "{FONT_NARROWER}Sp.-Verteidigung +30 %, mit Partner Sp.-Angriff +50 %."),
+        "{FONT_NARROWER}Sp.-Vert. +30 %. Partner: Sp.-A. +50 %."),
     [ABILITY_MAGMA_ARMOR] = COMPOUND_STRING(
-        "{FONT_NARROWER}Kein Einfrieren. Halbiert Eis- und Wasser-Schaden."),
+        "{FONT_NARROWER}Friert nie. Halber Eis/Wasser-Schaden."),
     [ABILITY_MIND_MENACE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Senkt beim Eintreten den Sp.-Angriff der Gegner."),
+        "{FONT_NARROWER}Eintreten senkt Sp.-Angr. der Gegner."),
     [ABILITY_CHILLING_GAZE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Senkt beim Eintreten die Initiative der Gegner."),
+        "{FONT_NARROWER}Eintreten senkt Initiative der Gegner."),
     [ABILITY_CRUSHING_GLARE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Senkt beim Eintreten die Verteidigung der Gegner."),
+        "{FONT_NARROWER}Eintreten senkt Vert. der Gegner."),
     [ABILITY_HEX_GLARE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Senkt beim Eintreten die Sp.-Verteidigung der Gegner."),
+        "{FONT_NARROWER}Eintreten senkt Sp.-Vert. der Gegner."),
     [ABILITY_DAZZLE_GLOW] = COMPOUND_STRING(
-        "{FONT_NARROWER}Senkt beim Eintreten die Genauigkeit der Gegner."),
+        "{FONT_NARROWER}Eintreten senkt Genauigkeit der Gegner."),
     [ABILITY_DREAD_AURA] = COMPOUND_STRING(
-        "{FONT_NARROWER}Senkt Angriff und Sp.-Angriff der Gegner beim Eintreten."),
+        "{FONT_NARROWER}Senkt{ZWS}beim{ZWS}Eintreten{ZWS}Angr.{ZWS}und{ZWS}Sp.-Angr."),
     [ABILITY_ARCANE_SPARK] = COMPOUND_STRING(
         "{FONT_NARROWER}Erhöht beim Eintreten den Sp.-Angriff."),
     [ABILITY_WARD_SPIRIT] = COMPOUND_STRING(
-        "{FONT_NARROWER}Erhöht beim Eintreten die Sp.-Verteidigung."),
+        "{FONT_NARROWER}Eintreten erhöht die Sp.-Verteidigung."),
     [ABILITY_SPRINT_START] = COMPOUND_STRING(
         "{FONT_NARROWER}Erhöht beim Eintreten die Initiative."),
     [ABILITY_PURE_FORCE] = COMPOUND_STRING(
@@ -8008,61 +8008,61 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_RESONANCE] = COMPOUND_STRING(
         "{FONT_NARROWER}Stärkt Sound-Attacken um 50 %."),
     [ABILITY_LAST_STAND] = COMPOUND_STRING(
-        "{FONT_NARROWER}Normal-Attacken +30 %, unter halben KP +80 %."),
+        "{FONT_NARROWER}Normal +30 %, unter halben KP +80 %."),
     [ABILITY_OVERCHARGE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Elektro-Attacken +30 %, unter halben KP +80 %."),
+        "{FONT_NARROWER}Elektro +30 %, unter halben KP +80 %."),
     [ABILITY_PERMAFROST] = COMPOUND_STRING(
-        "{FONT_NARROWER}Eis-Attacken +30 %, unter halben KP +80 %."),
+        "{FONT_NARROWER}Eis +30 %, unter halben KP +80 %."),
     [ABILITY_IRON_WILL] = COMPOUND_STRING(
-        "{FONT_NARROWER}Kampf-Attacken +30 %, unter halben KP +80 %."),
+        "{FONT_NARROWER}Kampf +30 %, unter halben KP +80 %."),
     [ABILITY_TOXIC_RAGE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Gift-Attacken +30 %, unter halben KP +80 %."),
+        "{FONT_NARROWER}Gift +30 %, unter halben KP +80 %."),
     [ABILITY_LANDSLIDE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Boden-Attacken +30 %, unter halben KP +80 %."),
+        "{FONT_NARROWER}Boden +30 %, unter halben KP +80 %."),
     [ABILITY_UPDRAFT] = COMPOUND_STRING(
-        "{FONT_NARROWER}Flug-Attacken +30 %, unter halben KP +80 %."),
+        "{FONT_NARROWER}Flug +30 %, unter halben KP +80 %."),
     [ABILITY_MIND_SURGE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Psycho-Attacken +30 %, unter halben KP +80 %."),
+        "{FONT_NARROWER}Psycho +30 %, unter halben KP +80 %."),
     [ABILITY_BEDROCK] = COMPOUND_STRING(
-        "{FONT_NARROWER}Gestein-Attacken +30 %, unter halben KP +80 %."),
+        "{FONT_NARROWER}Gestein +30 %, unter halben KP +80 %."),
     [ABILITY_PHANTOM_RAGE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Geist-Attacken +30 %, unter halben KP +80 %."),
+        "{FONT_NARROWER}Geist +30 %, unter halben KP +80 %."),
     [ABILITY_WYRM_FURY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Drachen-Attacken +30 %, unter halben KP +80 %."),
+        "{FONT_NARROWER}Drache +30 %, unter halben KP +80 %."),
     [ABILITY_NIGHT_FURY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Unlicht-Attacken +30 %, unter halben KP +80 %."),
+        "{FONT_NARROWER}Unlicht +30 %, unter halben KP +80 %."),
     [ABILITY_FORGE_HEART] = COMPOUND_STRING(
-        "{FONT_NARROWER}Stahl-Attacken +30 %, unter halben KP +80 %."),
+        "{FONT_NARROWER}Stahl +30 %, unter halben KP +80 %."),
     [ABILITY_FAE_FURY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Feen-Attacken +30 %, unter halben KP +80 %."),
+        "{FONT_NARROWER}Fee +30 %, unter halben KP +80 %."),
     [ABILITY_CRESCENDO] = COMPOUND_STRING(
-        "{FONT_NARROWER}Sound-Attacken +30 %, unter halben KP +80 %."),
+        "{FONT_NARROWER}Sound +30 %, unter halben KP +80 %."),
     [ABILITY_PYROLATE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Normal-Attacken werden zu Feuer-Attacken (+20 %)."),
+        "{FONT_NARROWER}Normal-Att. werden zu Feuer (+20 %)."),
     [ABILITY_HYDROLATE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Normal-Attacken werden zu Wasser-Attacken (+20 %)."),
+        "{FONT_NARROWER}Normal-Att.{ZWS}werden{ZWS}zu{ZWS}Wasser{ZWS}(+20{ZWS}%)."),
     [ABILITY_FLORALATE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Normal-Attacken werden zu Pflanzen-Attacken (+20 %)."),
+        "{FONT_NARROWER}Normal-Att.{ZWS}werden{ZWS}zu{ZWS}Pflanze{ZWS}(+20{ZWS}%)."),
     [ABILITY_BRAWLIZE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Normal-Attacken werden zu Kampf-Attacken (+20 %)."),
+        "{FONT_NARROWER}Normal-Att. werden zu Kampf (+20 %)."),
     [ABILITY_TOXILATE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Normal-Attacken werden zu Gift-Attacken (+20 %)."),
+        "{FONT_NARROWER}Normal-Att. werden zu Gift (+20 %)."),
     [ABILITY_TERRALATE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Normal-Attacken werden zu Boden-Attacken (+20 %)."),
+        "{FONT_NARROWER}Normal-Att. werden zu Boden (+20 %)."),
     [ABILITY_PSYCHILATE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Normal-Attacken werden zu Psycho-Attacken (+20 %)."),
+        "{FONT_NARROWER}Normal-Att. werden zu Psycho (+20 %)."),
     [ABILITY_INSECTIZE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Normal-Attacken werden zu Käfer-Attacken (+20 %)."),
+        "{FONT_NARROWER}Normal-Att. werden zu Käfer (+20 %)."),
     [ABILITY_PETRILATE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Normal-Attacken werden zu Gestein-Attacken (+20 %)."),
+        "{FONT_NARROWER}Normal-Att.{ZWS}werden{ZWS}zu{ZWS}Gestein{ZWS}(+20{ZWS}%)."),
     [ABILITY_SPECTRATE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Normal-Attacken werden zu Geist-Attacken (+20 %)."),
+        "{FONT_NARROWER}Normal-Att. werden zu Geist (+20 %)."),
     [ABILITY_UMBRATE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Normal-Attacken werden zu Unlicht-Attacken (+20 %)."),
+        "{FONT_NARROWER}Normal-Att. werden zu Unlicht (+20 %)."),
     [ABILITY_METALLIZE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Normal-Attacken werden zu Stahl-Attacken (+20 %)."),
+        "{FONT_NARROWER}Normal-Att. werden zu Stahl (+20 %)."),
     [ABILITY_SONATE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Normal-Attacken werden zu Sound-Attacken (+20 %)."),
+        "{FONT_NARROWER}Normal-Att. werden zu Sound (+20 %)."),
     [ABILITY_EMBER_EATER] = COMPOUND_STRING(
         "{FONT_NARROWER}Feuer-Attacken{ZWS}heilen{ZWS}statt{ZWS}zu{ZWS}schaden."),
     [ABILITY_ICE_EATER] = COMPOUND_STRING(
@@ -8070,69 +8070,69 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_VENOM_EATER] = COMPOUND_STRING(
         "{FONT_NARROWER}Gift-Attacken heilen statt zu schaden."),
     [ABILITY_MIND_EATER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Psycho-Attacken heilen statt zu schaden."),
+        "{FONT_NARROWER}Wird von Psycho-Attacken geheilt."),
     [ABILITY_BUG_EATER] = COMPOUND_STRING(
         "{FONT_NARROWER}Käfer-Attacken{ZWS}heilen{ZWS}statt{ZWS}zu{ZWS}schaden."),
     [ABILITY_ROCK_EATER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Gestein-Attacken heilen statt zu schaden."),
+        "{FONT_NARROWER}Wird von Gestein-Attacken geheilt."),
     [ABILITY_SOUL_EATER] = COMPOUND_STRING(
         "{FONT_NARROWER}Geist-Attacken heilen statt zu schaden."),
     [ABILITY_SHADOW_EATER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Unlicht-Attacken heilen statt zu schaden."),
+        "{FONT_NARROWER}Wird von Unlicht-Attacken geheilt."),
     [ABILITY_FAE_EATER] = COMPOUND_STRING(
         "{FONT_NARROWER}Feen-Attacken heilen statt zu schaden."),
     [ABILITY_ECHO_EATER] = COMPOUND_STRING(
         "{FONT_NARROWER}Sound-Attacken{ZWS}heilen{ZWS}statt{ZWS}zu{ZWS}schaden."),
     [ABILITY_DRAGON_EATER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Drachen-Attacken heilen statt zu schaden."),
+        "{FONT_NARROWER}Wird von Drachen-Attacken geheilt."),
     [ABILITY_METAL_EATER] = COMPOUND_STRING(
         "{FONT_NARROWER}Stahl-Attacken heilen statt zu schaden."),
     [ABILITY_FIRE_CATCHER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Feuer-Attacken wirkungslos, erhöhen Sp.-Angriff."),
+        "{FONT_NARROWER}Immun gegen Feuer, Sp.-Angr. steigt."),
     [ABILITY_ICE_CATCHER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Eis-Attacken wirkungslos, erhöhen Sp.-Verteidigung."),
+        "{FONT_NARROWER}Immun gegen Eis, Sp.-Vert. steigt."),
     [ABILITY_COUNTERFORCE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Kampf-Attacken wirkungslos, erhöhen Angriff."),
+        "{FONT_NARROWER}Immun gegen Kampf, Angriff steigt."),
     [ABILITY_VENOM_SIPHON] = COMPOUND_STRING(
-        "{FONT_NARROWER}Gift-Attacken wirkungslos, erhöhen Sp.-Angriff."),
+        "{FONT_NARROWER}Immun gegen Gift, Sp.-Angr. steigt."),
     [ABILITY_WIND_CATCHER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Flug-Attacken wirkungslos, erhöhen Initiative."),
+        "{FONT_NARROWER}Immun gegen Flug, Initiative steigt."),
     [ABILITY_MIND_SHIELD] = COMPOUND_STRING(
-        "{FONT_NARROWER}Psycho-Attacken wirkungslos, erhöhen Sp.-Verteidigung."),
+        "{FONT_NARROWER}Immun gegen Psycho, Sp.-Vert. steigt."),
     [ABILITY_ROCK_CATCHER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Gestein-Attacken wirkungslos, erhöhen Verteidigung."),
+        "{FONT_NARROWER}Immun gegen Gestein, Vert. steigt."),
     [ABILITY_LEAF_CATCHER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Pflanzen-Attacken wirkungslos, erhöhen Sp.-Angriff."),
+        "{FONT_NARROWER}Immun gegen Pflanze, Sp.-Angr. steigt."),
     [ABILITY_RINGING_BODY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Kontakt kann den Angreifer benommen machen."),
+        "{FONT_NARROWER}Kontakt: Angreifer evtl. benommen."),
     [ABILITY_FROST_BODY] = COMPOUND_STRING(
-        "{FONT_NARROWER}Kontakt kann den Angreifer Erfrierungen geben."),
+        "{FONT_NARROW}Kontakt: Angreifer friert evtl."),
     [ABILITY_DROWSY_FUR] = COMPOUND_STRING(
         "{FONT_NARROWER}Kontakt{ZWS}kann{ZWS}den{ZWS}Angreifer{ZWS}einschläfern."),
     [ABILITY_DIZZY_BODY] = COMPOUND_STRING(
         "{FONT_NARROWER}Kontakt kann den Angreifer verwirren."),
     [ABILITY_TOXIN_SPINES] = COMPOUND_STRING(
-        "{FONT_NARROWER}Kontakt kann den Angreifer schwer vergiften."),
+        "{FONT_NARROW}Kontakt vergiftet evtl. schwer."),
     [ABILITY_STICKY_SLIME] = COMPOUND_STRING(
-        "{FONT_NARROWER}Kontakt senkt den Angriff des Angreifers."),
+        "{FONT_NARROWER}Kontakt senkt Angriff des Angreifers."),
     [ABILITY_CORROSIVE_SKIN] = COMPOUND_STRING(
-        "{FONT_NARROWER}Kontakt senkt die Verteidigung des Angreifers."),
+        "{FONT_NARROWER}Kontakt senkt Vert. des Angreifers."),
     [ABILITY_MUDDLE_FUR] = COMPOUND_STRING(
-        "{FONT_NARROWER}Kontakt senkt den Sp.-Angriff des Angreifers."),
+        "{FONT_NARROWER}Kontakt senkt Sp.-Angr. des Angreifers."),
     [ABILITY_EMBER_TOUCH] = COMPOUND_STRING(
         "{FONT_NARROWER}Kontakt-Attacken können verbrennen."),
     [ABILITY_SHOCK_TOUCH] = COMPOUND_STRING(
         "{FONT_NARROWER}Kontakt-Attacken können paralysieren."),
     [ABILITY_FROST_TOUCH] = COMPOUND_STRING(
-        "{FONT_NARROWER}Kontakt-Attacken können Erfrierungen geben."),
+        "{FONT_NARROW}Kontakt-Attacken frieren evtl."),
     [ABILITY_DAZE_TOUCH] = COMPOUND_STRING(
-        "{FONT_NARROWER}Kontakt-Attacken können benommen machen."),
+        "{FONT_NARROWER}Kontakt-Att. machen evtl. benommen."),
     [ABILITY_LULL_TOUCH] = COMPOUND_STRING(
         "{FONT_NARROWER}Kontakt-Attacken können einschläfern."),
     [ABILITY_DIZZY_TOUCH] = COMPOUND_STRING(
         "{FONT_NARROWER}Kontakt-Attacken können verwirren."),
     [ABILITY_DEAFENING] = COMPOUND_STRING(
-        "{FONT_NARROWER}Sound-Attacken können benommen machen."),
+        "{FONT_NARROWER}Sound-Attacken machen evtl. benommen."),
     [ABILITY_VENOM_JAWS] = COMPOUND_STRING(
         "{FONT_NARROWER}Biss-Attacken können vergiften."),
     [ABILITY_SEARING_BLADE] = COMPOUND_STRING(
@@ -8146,15 +8146,15 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_GRUDGE_FURY] = COMPOUND_STRING(
         "{FONT_NARROWER}Physische Treffer erhöhen den Angriff."),
     [ABILITY_SPELL_ECHO] = COMPOUND_STRING(
-        "{FONT_NARROWER}Spezielle Treffer erhöhen den Sp.-Angriff."),
+        "{FONT_NARROWER}Spezielle Treffer erhöhen Sp.-Angr."),
     [ABILITY_FLIGHT_REFLEX] = COMPOUND_STRING(
         "{FONT_NARROWER}Treffer erhöhen die Initiative."),
     [ABILITY_COMEBACK] = COMPOUND_STRING(
-        "{FONT_NARROWER}Sehr effektive Treffer erhöhen Angriff und Sp.-Angriff."),
+        "{FONT_NARROWER}Sehr eff. Treffer: Angr., Sp.-Angr. hoch."),
     [ABILITY_HAUNTED] = COMPOUND_STRING(
         "{FONT_NARROWER}Geist-Treffer erhöhen den Sp.-Angriff."),
     [ABILITY_IRON_HIDE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Kampf-Treffer erhöhen die Verteidigung stark."),
+        "{FONT_NARROWER}Kampf-Treffer erhöhen die Vert. stark."),
     [ABILITY_FAE_SPITE] = COMPOUND_STRING(
         "{FONT_NARROWER}Feen-Treffer erhöhen den Angriff."),
     [ABILITY_HOT_FOOT] = COMPOUND_STRING(
@@ -8162,25 +8162,25 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_FROST_ARMOR] = COMPOUND_STRING(
         "{FONT_NARROWER}Eis-Treffer erhöhen die Verteidigung."),
     [ABILITY_CONDUCTOR] = COMPOUND_STRING(
-        "{FONT_NARROWER}Elektro-Treffer erhöhen den Sp.-Angriff."),
+        "{FONT_NARROWER}Elektro-Treffer erhöhen Sp.-Angr."),
     [ABILITY_SLIPSTREAM] = COMPOUND_STRING(
         "{FONT_NARROWER}Wasser-Treffer erhöhen die Initiative."),
     [ABILITY_ANTIBODIES] = COMPOUND_STRING(
-        "{FONT_NARROWER}Gift-Treffer erhöhen die Sp.-Verteidigung."),
+        "{FONT_NARROW}Gift-Treffer erhöhen Sp.-Vert."),
     [ABILITY_RUBBLE_ARMOR] = COMPOUND_STRING(
-        "{FONT_NARROWER}Gestein-Treffer erhöhen die Verteidigung."),
+        "{FONT_NARROWER}Gestein-Treffer erhöhen die Vert."),
     [ABILITY_MOMENTUM] = COMPOUND_STRING(
         "{FONT_NARROWER}Besiegt es ein Ziel, steigt die Initiative."),
     [ABILITY_CONQUEROR] = COMPOUND_STRING(
-        "{FONT_NARROWER}Besiegt es ein Ziel, steigt die Verteidigung."),
+        "{FONT_NARROWER}Ein K.O. erhöht die Verteidigung."),
     [ABILITY_COMPOSURE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Besiegt es ein Ziel, steigt die Sp.-Verteidigung."),
+        "{FONT_NARROWER}Ein K.O. erhöht die Sp.-Verteidigung."),
     [ABILITY_SAND_FORTRESS] = COMPOUND_STRING(
-        "{FONT_NARROWER}Bei Sandsturm steigt jede Runde die Verteidigung."),
+        "{FONT_NARROWER}Bei Sandsturm: jede Runde Vert. hoch."),
     [ABILITY_SNOW_MANTLE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Bei Schnee steigt jede Runde die Sp.-Verteidigung."),
+        "{FONT_NARROWER}Bei Schnee: jede Runde Sp.-Vert. hoch."),
     [ABILITY_SOLAR_CHARGE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Bei Sonne steigt jede Runde der Sp.-Angriff."),
+        "{FONT_NARROWER}Bei Sonne: jede Runde Sp.-Angr. hoch."),
     [ABILITY_STORM_RAGE] = COMPOUND_STRING(
         "{FONT_NARROWER}Bei{ZWS}Regen{ZWS}steigt{ZWS}jede{ZWS}Runde{ZWS}der{ZWS}Angriff."),
     [ABILITY_INNER_CALM] = COMPOUND_STRING(
@@ -8198,21 +8198,21 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_SECOND_WIND] = COMPOUND_STRING(
         "{FONT_NARROWER}Heilt unter halben KP jede Runde KP."),
     [ABILITY_LIVE_WIRE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Bei vollen KP: Elektro-Attacken mit Vorrang."),
+        "{FONT_NARROWER}Volle KP: Elektro-Attacken mit Vorrang."),
     [ABILITY_RIPTIDE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Bei vollen KP: Wasser-Attacken mit Vorrang."),
+        "{FONT_NARROWER}Volle KP: Wasser-Attacken mit Vorrang."),
     [ABILITY_SKITTER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Bei vollen KP: Käfer-Attacken mit Vorrang."),
+        "{FONT_NARROWER}Volle KP: Käfer-Attacken mit Vorrang."),
     [ABILITY_FIRST_STRIKE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Bei vollen KP: Kampf-Attacken mit Vorrang."),
+        "{FONT_NARROWER}Volle KP: Kampf-Attacken mit Vorrang."),
     [ABILITY_COLD_SNAP] = COMPOUND_STRING(
         "{FONT_NARROWER}Bei vollen KP: Eis-Attacken mit Vorrang."),
     [ABILITY_OVERTURE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Bei vollen KP: Sound-Attacken mit Vorrang."),
+        "{FONT_NARROWER}Volle KP: Sound-Attacken mit Vorrang."),
     [ABILITY_FAE_STEP] = COMPOUND_STRING(
         "{FONT_NARROWER}Bei{ZWS}vollen{ZWS}KP:{ZWS}Feen-Attacken{ZWS}mit{ZWS}Vorrang."),
     [ABILITY_PHANTOM_STEP] = COMPOUND_STRING(
-        "{FONT_NARROWER}Bei vollen KP: Geist-Attacken mit Vorrang."),
+        "{FONT_NARROWER}Volle KP: Geist-Attacken mit Vorrang."),
     [ABILITY_FIERY_WILL] = COMPOUND_STRING(
         "{FONT_NARROWER}Mit Statusproblem: Sp.-Angriff +50 %."),
     [ABILITY_SAND_ARMOR] = COMPOUND_STRING(
@@ -8248,7 +8248,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_DESPERATION] = COMPOUND_STRING(
         "{FONT_NARROWER}Unter halben KP: Sp.-Angriff +50 %."),
     [ABILITY_IRON_MIND] = COMPOUND_STRING(
-        "{FONT_NARROWER}Mit Statusproblem: Sp.-Verteidigung +50 %."),
+        "{FONT_NARROWER}Mit Statusproblem: Sp.-Vert. +50 %."),
     [ABILITY_WEATHER_RIDER] = COMPOUND_STRING(
         "{FONT_NARROWER}Bei jedem Wetter: Initiative +50 %."),
     [ABILITY_FIELD_LORD] = COMPOUND_STRING(
@@ -8264,29 +8264,29 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_BRAWN] = COMPOUND_STRING(
         "{FONT_NARROWER}Angriff und Verteidigung +20 %."),
     [ABILITY_ROCK_HIDE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Halbiert Schaden von Kampf- und Gestein-Attacken."),
+        "{FONT_NARROWER}Halber Schaden von Kampf und Gestein."),
     [ABILITY_GROUNDING] = COMPOUND_STRING(
         "{FONT_NARROWER}Halbiert Schaden von Elektro-Attacken."),
     [ABILITY_SWAMP_HIDE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Halbiert Schaden von Wasser- und Pflanzen-Attacken."),
+        "{FONT_NARROWER}Halber Schaden von Wasser und Pflanze."),
     [ABILITY_ANTIDOTE] = COMPOUND_STRING(
         "{FONT_NARROWER}Halbiert Schaden von Gift-Attacken."),
     [ABILITY_MIND_WARD] = COMPOUND_STRING(
-        "{FONT_NARROWER}Halbiert Schaden von Psycho- und Geist-Attacken."),
+        "{FONT_NARROWER}Halber Schaden von Psycho und Geist."),
     [ABILITY_HOLY_LIGHT] = COMPOUND_STRING(
-        "{FONT_NARROWER}Halbiert Schaden von Unlicht- und Geist-Attacken."),
+        "{FONT_NARROWER}Halber Schaden von Unlicht und Geist."),
     [ABILITY_MYTHIC_HIDE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Halbiert Schaden von Drachen- und Feen-Attacken."),
+        "{FONT_NARROWER}Halber Schaden von Drache und Fee."),
     [ABILITY_WINTER_COAT] = COMPOUND_STRING(
         "{FONT_NARROWER}Halbiert Schaden von Eis-Attacken."),
     [ABILITY_HARD_SHELL] = COMPOUND_STRING(
-        "{FONT_NARROWER}Halbiert Schaden von Käfer- und Flug-Attacken."),
+        "{FONT_NARROWER}Halber Schaden von Käfer und Flug."),
     [ABILITY_SHOCK_ABSORBER] = COMPOUND_STRING(
         "{FONT_NARROWER}Halbiert Schaden von Boden-Attacken."),
     [ABILITY_EARMUFFS] = COMPOUND_STRING(
         "{FONT_NARROWER}Halbiert Schaden von Sound-Attacken."),
     [ABILITY_STEAM_HIDE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Halbiert Schaden von Feuer- und Wasser-Attacken."),
+        "{FONT_NARROWER}Halber Schaden von Feuer und Wasser."),
     [ABILITY_TOUGH_HIDE] = COMPOUND_STRING(
         "Physischer Schaden -25 %."),
     [ABILITY_MYSTIC_WARD] = COMPOUND_STRING(
@@ -8294,7 +8294,7 @@ const u8 *const gTourmalineAbilityDescsDe[ABILITIES_COUNT] =
     [ABILITY_WEAK_SPOT] = COMPOUND_STRING(
         "{FONT_NARROWER}Sehr effektive Treffer +25 % Schaden."),
     [ABILITY_CANNONEER] = COMPOUND_STRING(
-        "{FONT_NARROWER}Stärkt Ball- und Bomben-Attacken um 50 %."),
+        "{FONT_NARROWER}Ball- und Bomben-Attacken +50 %."),
     [ABILITY_DANCE_FEVER] = COMPOUND_STRING(
         "{FONT_NARROWER}Stärkt Tanz-Attacken um 50 %."),
     [ABILITY_GALE_FORCE] = COMPOUND_STRING(
