@@ -11,8 +11,9 @@ Dieser Guide erklärt die eigenen Funktionen von Pokémon Tourmaline:
 - Team Licht und Team Eternity
 - die Kampfhintergründe
 - die überarbeiteten Attacken
-- die Trainer-Teams
-- der Leuchtturm
+- die Trainer-Teams und alle Einstellungen der Trainer-Datei
+- die Geschichte der Insel mit dem Leuchtturm
+- das Festland mit Strand und Dorf
 
 Die meisten Teile haben einen Abschnitt für Spieler und einen für Entwickler, die selbst etwas anlegen wollen. Nach jeder Änderung am Code wird das Spiel mit `make` neu gebaut.
 
@@ -393,7 +394,7 @@ Jedes Team hat außerdem:
 - Overworld-Figuren (Rüpel männlich und weiblich, Boss) mit eigener Palette: `OBJ_EVENT_GFX_LICHT_GRUNT_M`, `_F`, `OBJ_EVENT_GFX_LICHT_LEADER` und die Gegenstücke mit `ETERNITY`,
 - eigene Rüpel- und Boss-Musik (siehe Abschnitt 8).
 
-Den ersten Auftritt hat Team Eternity im Leuchtturm (Abschnitt 13); davor steht danach auch jemand von Team Licht. Die übrigen Trainer der beiden Teams sind fertig angelegt, stehen aber **noch auf keiner Karte**. Für einen Kampf setzt man im Skript einer Karte z. B. `trainerbattle_single TRAINER_LICHT_GRUNT_1, Text_Intro, Text_Niederlage` ein.
+Den ersten Auftritt hat **Team Licht** im Leuchtturm (Abschnitt 13): Rüpel auf den Etagen, Solara und Helio auf dem Dach. Team Eternity ist fertig angelegt, steht aber **noch auf keiner Karte**. Für einen Kampf setzt man im Skript einer Karte z. B. `trainerbattle_single TRAINER_ETERNITY_GRUNT_1, Text_Intro, Text_Niederlage` ein.
 
 Die Grafiken erzeugt `dev_scripts/tourmaline/make_teams_gfx.py`. Die Trainerbilder und Figuren sind umgefärbte Team-Aqua- und Team-Magma-Figuren. Die Overworld-Figur des Licht-Bosses basiert auf Troy.
 
@@ -472,6 +473,7 @@ Groudon, Kyogre und Rayquaza behalten in ihren Story-Kämpfen ihre Original-Hint
 
 - Die Dateien landen in `graphics/battle_environment/tm/<name>/`.
 - Welcher **Ort** welchen Hintergrund bekommt, steht in der Liste `sTourmalinePlaceEnvironments` in `src/battle_setup.c`. Eine neue Zeile wie `{MAP_ROUTE120, BATTLE_ENVIRONMENT_FOREST, FALSE}` genügt. `TRUE` am Ende heißt: auch beim Surfen.
+- Ein **einzelner Trainer** bekommt seinen Hintergrund mit einer Zeile in der Trainer-Datei, z. B. `Environment: Beach` (siehe Abschnitt 12). Sie geht allen anderen Regeln vor.
 - Die Regeln für **Gegner** (Raids, Teams, Arenen, Legendäre) stehen in `Tourmaline_GetOpponentEnvironment` und `Tourmaline_GetLegendEnvironment` in `src/battle_bg.c`.
 
 ## 11. Die überarbeiteten Attacken
@@ -532,27 +534,107 @@ Starke Werte-Attacken wie Schwerttanz, Agilität, Ränkeschmied, Drachentanz, Ge
 
 Alle Änderungen macht `dev_scripts/tourmaline/patch_move_rework.py` in `src/data/moves_info.h`. Mit `attack(...)` wird eine Status-Attacke zu einer schwachen Attacke mit sicherem Effekt, mit `status(...)` bekommt eine Status-Attacke andere Werte, und mit `secondary(...)` ändert sich der Nebeneffekt einer Angriffsattacke.
 
-## 12. Die Trainer-Teams
+## 12. Die Trainer
 
-Alle Trainer haben neue Teams, die zu ihrer Klasse passen. Jedes Pokémon hat vier Attacken, wenn es so viele lernen kann.
+Alle Trainer haben Teams, die zu ihrer Klasse und zum Ort passen. Jedes Pokémon hat vier Attacken (wenn es so viele lernen kann), volle DVs und eine passende Fähigkeit.
 
 | Modus | Normale Trainer | Bosse (Leiter, Rivalen, Top Vier, Team-Vorstände …) |
 |---|---|---|
-| Normal | ein Team für alle Modi | eigenes Team |
-| Hard | wie Normal | 31 DVs, vier starke Attacken, passende Fähigkeit |
-| Extreme | wie Normal | Turnier-Sets mit bestem Item, 31 DVs und vollen EVs |
+| Normal | ein Team für alle Modi | 4 Pokémon vor Arena 1, 5 danach, 6 ab Arenaleiter 2 |
+| Hard | wie Normal | immer 6 Pokémon, volle EVs und DVs, Items, ab Arena 3 ein Mega-Pokémon |
+| Extreme | wie Normal | wie Hard mit noch besseren Pokémon und Attacken, schon ab Arenaleiterin 1 ein Mega-Pokémon |
 
-**Für Entwickler:** Die Teams stehen in `src/data/trainers.party` und `src/data/trainers_tourmaline.party`. Erzeugt werden sie von `dev_scripts/tourmaline/trainers/make_trainers.py --force`. Das Skript **überschreibt** beide Dateien, auch Änderungen von Hand. Welche Pokémon zu wem passen, steht in `pools.py`. `check_trainers.py` prüft, ob alles erlaubt ist.
+Der erste Kampf im LABOR bleibt in jedem Modus klein.
 
-## 13. Der Leuchtturm
+### Für Entwickler: Was in der Trainer-Datei geht
 
-Der Leuchtturm im Osten der Insel Coralia ist ein Pflicht-Ereignis: Erst nach dem Kampf gegen LINNEA oben an der Lampe öffnet sich der Inselpfad nach Mooshain. (Achtung, ab hier wird alles verraten.)
+Die Teams stehen in `src/data/trainers.party` und `src/data/trainers_tourmaline.party`. Neben den bekannten Feldern gibt es:
 
-1. **Vor der Tür:** LINNEA wartet. Das Licht brennt am hellen Tag, und zwar violett.
-2. **Halle:** Der Wärter OLE schläft und wacht nicht auf. LINNEA bleibt bei ihm und heilt dein Team.
-3. **Keller:** Erst die PUMPE, dann der KESSEL, dann der GENERATOR. Bei falscher Reihenfolge geht alles wieder aus. Mit Strom öffnet sich das Gitter in der Halle.
-4. **Wohnung:** OLES Bett heilt. Das Logbuch gibt einen Tipp, und im Hut am Haken steckt ein NEBULAK (Lv. 8).
-5. **Spiegelraum:** Ein Sonnenstrahl muss über die Spiegel auf die Dunkelheit an der rechten Treppe treffen.
-6. **Lampe:** NYX, danach das goldene Licht, OLES Geschenk und der Kampf gegen LINNEA.
+**Beim Trainer** (oben, bei `Name`, `Class` …)
 
-**Für Entwickler:** Geschichte und Texte stehen in `dev_scripts/tourmaline/island/lighthouse.py`, die Räume malt `lighthouse_rooms.py`, die Spiegel rechnet `src/tourmaline/lighthouse.c`. Den Stand merkt sich `VAR_CORALIA_LIGHT`. Die Musik (`MUS_TM_LIGHTHOUSE` und ab dem goldenen Licht `MUS_TM_LIGHTHOUSE_DAY`) kommt aus `make_island_music.py`.
+| Feld | Bedeutung |
+|---|---|
+| `Environment: Beach` | Kampfhintergrund. `Battle BG:` geht auch. Alle Namen: `BATTLE_ENVIRONMENT_…` in `include/constants/battle.h` |
+| `Money: 5000` | Preisgeld |
+| `Level Scaling: No` | Die Level bleiben genau so, wie sie in der Datei stehen |
+| `Text Start: English \| Deutsch` | Was der Trainer zu Beginn sagt. `\n` ist eine neue Zeile |
+
+Weitere Texte: `Text First Critical Hit`, `Text First Super Effective Hit`, `Text First Knock Out`, `Text Takes Critical Hit`, `Text Takes Super Effective Hit`, `Text First Loss`, `Text Last Pokemon`, `Text Last Half HP`, `Text Last Low HP`, `Text Mega`, `Text Z Move`, `Text Dynamax`, `Text Tera`, `Text Player Last Pokemon`, `Text Player Last Low HP`.
+
+**Beim Pokémon** (bei `Ability`, `Level` …)
+
+| Feld | Bedeutung |
+|---|---|
+| `Pre Status: Burn` | Kommt schon mit diesem Status in den Kampf: `Poison`, `Toxic`, `Burn`, `Paralysis`, `Sleep`, `Freeze`, `Frostbite`, `Daze`. Ein Toxik-Orb ist so nicht mehr nötig |
+| `Pre HP: 50` | Beginnt mit so viel Prozent KP |
+| `Stat Boosts: +1 Atk / +2 Spe` | Werte-Boosts beim Einwechseln: `Atk`, `Def`, `SpA`, `SpD`, `Spe`, `Acc`, `Eva` oder `All`, von -6 bis +6 |
+| `Boost Once: Yes` | Nur beim ersten Einwechseln |
+| `Boost Text: English \| Deutsch` | Eigener Text statt „… strotzt vor Kraft!“ |
+
+```
+Swellow @ Choice Scarf
+Ability: Guts
+Level: 40
+Pre Status: Burn
+Stat Boosts: +1 Spe
+- Facade
+- Brave Bird
+```
+
+Tippfehler meldet `make` mit der Zeile. Der Code dazu: `tools/trainerproc/main.c` und `src/tourmaline/trainer_extras.c`.
+
+**Achtung:** Erzeugt werden die Teams von `dev_scripts/tourmaline/trainers/make_trainers.py --force`. Das Skript **überschreibt** beide Dateien, auch Änderungen von Hand. Welche Pokémon zu wem passen, steht in `pools.py`, die eigenen Trainer der Insel und des Festlands in `own.py`. `check_trainers.py` prüft, ob alles erlaubt ist.
+
+## 13. Die Geschichte der Insel
+
+(Achtung, ab hier wird alles verraten.) Alles beginnt **nach der 1. Arena**: LINNEA wartet draußen vor der Tür.
+
+### Der Leuchtturm
+
+| Etage | Was dort passiert |
+|---|---|
+| Vor der Tür | Der Wärter OLE ist nicht da. LINNEA will sofort kämpfen, danach springt das Schloss auf |
+| Erdgeschoss | VOLBEATS Tee heilt das Team. Der Keller ist abgesperrt. LINNEA gibt Tipps zu jedem Rätsel |
+| 1. Maschinen | Erst die PUMPE, dann der KESSEL, dann der GENERATOR |
+| 2. Öl | Auf dem ausgelaufenen Öl von Fass zu Fass rutschen |
+| 3. Wohnung | Vier Flaggen in der Reihenfolge aus OLES Logbuch hissen: Blau, Gelb, Rot, Weiß. OLES Bett heilt, im Hut steckt ein NEBULAK |
+| 4. Spiegel | Den Lichtstrahl über die Spiegel auf den Rollladen lenken |
+| 5. Signale | Die Lampen in derselben Reihenfolge drücken wie das Schiff, drei Runden (jedes Mal zufällig) |
+| 6. Dach | SOLARA und HELIO von Team Licht. Dazwischen heilt LINNEA das Team |
+| Keller | Danach offen: OLE ist frei, und hinter den Kisten liegt der **Starmienit** |
+
+### Danach
+
+1. **LABOR:** Team Licht hat die Seekarte mit allen Leuchttürmen gestohlen.
+2. **Strand im Westen:** CORVIN hat die Diebe gestellt. Einen davon besiegst du.
+3. **LABOR:** Die Karte ist zurück. PROF. ZEDER schickt euch aufs Festland.
+4. **Steg am Südstrand:** Abschied von MAMA und PAPA, danach der Kampf gegen CORVIN.
+5. **Überfahrt:** Das Boot fährt auf der Karte nach unten rechts. Ab dann geht es jederzeit hin und zurück.
+
+**Für Entwickler:** Den Stand merkt sich `VAR_CORALIA_TOWER` (0 bis 16, erklärt in `lighthouse.py` und `finale.py`). Geschichte und Texte stehen in `dev_scripts/tourmaline/island/lighthouse.py` und `finale.py`, die Räume malt `lighthouse_rooms.py`, Spiegel und Signale rechnet `src/tourmaline/lighthouse.c`. Die Musik kommt aus `make_island_music.py`.
+
+## 14. Das Festland: Palmera
+
+- **Palmera-Strand:** fünf Trainer, sichtbare wilde Pokémon, drei Items.
+- **Palmera:** neun Häuser, POKéMON-CENTER, MARKT, TRAINERSCHULE und die 2. Arena. In drei Häusern gibt es Geschenke.
+- **Noch gesperrt:** die Arena, die TRAINERSCHULE und die Ausgänge nach Süden und Osten. Dort geht es später weiter.
+- **Karte:** ETERNIA hat eine eigene Weltkarte, mit der Insel klein oben links. Fliegen geht zwischen der INSEL CORALIA, MOOSHAIN und PALMERA. Zwischen Eternia und Hoenn kann man nicht fliegen.
+
+**Für Entwickler**
+
+| Datei in `dev_scripts/tourmaline/island/` | Inhalt |
+|---|---|
+| `mainland_world.py` | Strand und Dorf als Karte |
+| `mainland.py` | Leute, Texte, Trainer, Items, wilde Pokémon |
+| `palm_art.py`, `palm_rooms.py` | Hütten außen und innen |
+| `make_region_map.py` | die Weltkarte |
+
+Nach einer Änderung:
+
+```
+python3 dev_scripts/tourmaline/island/make_maps.py
+python3 dev_scripts/tourmaline/make_german_dialogue.py
+make
+```
+
+Die Überfahrt steht in `src/tourmaline/crossing.c`. Die Sperren sind Skripte in `mainland.py` (`Gate`, `School`, `South`, `East`).
