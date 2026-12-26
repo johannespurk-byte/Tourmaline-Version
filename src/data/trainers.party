@@ -32,6 +32,8 @@ Optional (but still recommended) fields for trainers:
     - Level Scaling (Tourmaline: No = the levels stay as they are here in every difficulty and with Scale to Cap)
     - Text Start, Text Last Pokemon, ... (Tourmaline: what the trainer says in battle, "English | German";
           all of them are listed at the top of trainers_tourmaline.party)
+    - Start Effects, Start Text, Reward, Exp, Match Level, Heal Before, Heal After
+          (Tourmaline: explained at the top of trainers_tourmaline.party)
     - Multi Party   (Half reduces two-trainer battle sides to 3 Pokemon each)
                     (defaults to Full but requires B_MULTI_HALF_TEAMS to be FALSE)
 
@@ -67,6 +69,9 @@ Optional fields for Pokemon:
     - Stat Boosts (Tourmaline: +1 Atk / +2 Spe / -1 Def ... when it enters the battle; Atk, Def, SpA, SpD, Spe, Acc, Eva or All)
     - Boost Once (Tourmaline: Yes = only the first time it enters the battle)
     - Boost Text (Tourmaline: "English | German", instead of "... is brimming with power!")
+    - Types, Max HP, Entry Effects, Entry Text, Entry Once, Last Stand, Last Stand Text, and up to four phases with
+          Phase HP, Phase Text, Phase Effects, Phase Boosts, Phase Ability, Phase Moves, Phase Music
+          (Tourmaline: explained at the top of trainers_tourmaline.party)
 Moves are defined with a - (dash) followed by a single space, then the move name.
 Either "- Tackle" or "- MOVE_TACKLE" works. One move per line.
 Moves have to be the last lines of a Pokemon.

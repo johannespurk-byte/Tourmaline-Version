@@ -1583,6 +1583,7 @@ BattleScript_LocalBattleWonReward::
 	getmoneyreward
 	printstring STRINGID_PLAYERGOTMONEY
 	waitmessage B_WAIT_TIME_LONG
+	call BattleScript_TourmalineTrainerReward
 BattleScript_PayDayMoneyAndPickUpItems::
 	givepaydaymoney
 	pickup

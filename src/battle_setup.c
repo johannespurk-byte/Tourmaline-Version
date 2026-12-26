@@ -417,6 +417,7 @@ static void DoBattlePikeWildBattle(void)
 
 static void DoTrainerBattle(void)
 {
+    Tourmaline_HealBeforeTrainer(); // Tourmaline: "Heal Before:" in the party files
     CreateNPCTrainerParty(&gParties[B_TRAINER_OPPONENT_A][0], TRAINER_BATTLE_PARAM.opponentA);
     if (HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS) && !IsMultiVsOneOpponentBattle())
         CreateNPCTrainerParty(&gParties[B_TRAINER_OPPONENT_B][0], TRAINER_BATTLE_PARAM.opponentB);
@@ -1627,6 +1628,8 @@ static void HandleBattleVariantEndParty(void)
 
 static void CB2_EndTrainerBattle(void)
 {
+    if (gBattleOutcome == B_OUTCOME_WON)
+        Tourmaline_HealAfterTrainer(); // Tourmaline: "Heal After:" in the party files
     HandleBattleVariantEndParty();
 
     gIsDebugBattle = FALSE;
@@ -2330,7 +2333,7 @@ static bool32 IsFirstRivalBattleOfOldGame(u16 trainerNum)
     return FALSE;
 }
 
-void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
+static void CreateNPCTrainerParty_(struct Pokemon *party, u16 trainerNum)
 {
     if (IsFirstRivalBattleOfOldGame(trainerNum))
     {
@@ -2365,6 +2368,12 @@ void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
         tempTrainer.partySize = origTrainer->partySize;
     CreateNPCTrainerPartyFromTrainer(party, (const struct Trainer *)(&tempTrainer));
     Tourmaline_ScaleTrainerParty(party);
+}
+
+void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
+{
+    CreateNPCTrainerParty_(party, trainerNum);
+    Tourmaline_FinishTrainerParty(party, GetTrainerStructFromId(trainerNum)); // Tourmaline: "Match Level:", "Max HP:"
 }
 
 void CreateTrainerPartyForPlayer(void)

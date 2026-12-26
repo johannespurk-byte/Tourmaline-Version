@@ -21,6 +21,9 @@
 #define MAX_MON_TAGS 32
 #define STARTING_STATUS_COUNT 64
 #define MAX_TRAINER_TEXTS 16
+#define MAX_EVENT_EFFECTS 8
+#define MAX_MON_PHASES 4
+#define MAX_TRAINER_REWARDS 6
 
 struct String
 {
@@ -53,6 +56,35 @@ enum MultiParty
 };
 
 // TODO: Support Hidden Power.
+// Tourmaline: what happens at the start, when a Pokemon enters the battle or in a phase
+struct Event
+{
+    struct String effects[MAX_EVENT_EFFECTS];
+    int effect_values[MAX_EVENT_EFFECTS];
+    int effects_n;
+    int effects_line;
+
+    struct String text;
+    int text_line;
+
+    // only phases
+    int hp;
+    int hp_line;
+
+    int boosts[7];
+    int boosts_line;
+
+    struct String ability;
+    int ability_line;
+
+    struct String music;
+    int music_line;
+
+    struct String moves[MAX_MON_MOVES];
+    int moves_n;
+    int moves_line;
+};
+
 struct Pokemon
 {
     struct String nickname;
@@ -117,6 +149,27 @@ struct Pokemon
 
     struct String boost_text;
     int boost_text_line;
+
+    struct String types[2];
+    int types_n;
+    int types_line;
+
+    int max_hp;
+    int max_hp_line;
+
+    struct Event entry;
+
+    bool entry_once;
+    int entry_once_line;
+
+    bool last_stand;
+    int last_stand_line;
+
+    struct String last_stand_text;
+    int last_stand_text_line;
+
+    struct Event phases[MAX_MON_PHASES];
+    int phases_n;
 };
 
 // Tourmaline: "Text ...:" of a trainer
@@ -210,6 +263,25 @@ struct Trainer
 
     struct TrainerText texts[MAX_TRAINER_TEXTS];
     int texts_n;
+
+    struct Event start;
+
+    struct String rewards[MAX_TRAINER_REWARDS];
+    int reward_counts[MAX_TRAINER_REWARDS];
+    int rewards_n;
+    int rewards_line;
+
+    int exp;
+    int exp_line;
+
+    int match_level;
+    int match_level_line;
+
+    bool heal_before;
+    int heal_before_line;
+
+    bool heal_after;
+    int heal_after_line;
 };
 
 static bool is_empty_string(struct String s)
@@ -1045,9 +1117,11 @@ static bool token_human_identifiers(struct Parser *p, const struct Token *t, str
         .offset = t->begin,
     };
     int n = 0;
-    while (*ids_n < max_ids_n)
+    for (;;)
     {
         skip_whitespace(&p_);
+        if (n == max_ids_n)
+            return set_parse_error(p, p_.location, "too many entries");
         struct Token id;
         if (!match_human_identifier(&p_, &id))
             return set_parse_error(p, p_.location, "expected identifier");
@@ -1115,6 +1189,196 @@ static bool token_stat_boosts(struct Parser *p, const struct Token *t, int *boos
         if (!match_exact(&p_, "/"))
             return set_parse_error(p, p_.location, "expected '/' or newline");
     }
+}
+
+// Tourmaline: the effects of a battle, see 'enum TrainerEffect' in include/data.h
+enum EffectKind { EFFECT_TURNS, EFFECT_PLAIN, EFFECT_SPIKES, EFFECT_TOXIC, EFFECT_PERCENT };
+
+static const struct { const char *name; enum EffectKind kind; } battle_effects[] =
+{
+    { "Rain", EFFECT_TURNS },
+    { "Sun", EFFECT_TURNS },
+    { "Sandstorm", EFFECT_TURNS },
+    { "Hail", EFFECT_TURNS },
+    { "Snow", EFFECT_TURNS },
+    { "Fog", EFFECT_TURNS },
+    { "Thunderstorm", EFFECT_TURNS },
+    { "Aurora", EFFECT_TURNS },
+    { "Eclipse", EFFECT_TURNS },
+    { "Grassy Terrain", EFFECT_TURNS },
+    { "Misty Terrain", EFFECT_TURNS },
+    { "Electric Terrain", EFFECT_TURNS },
+    { "Psychic Terrain", EFFECT_TURNS },
+    { "Toxic Terrain", EFFECT_TURNS },
+    { "Magma Terrain", EFFECT_TURNS },
+    { "Trick Room", EFFECT_TURNS },
+    { "Wonder Room", EFFECT_TURNS },
+    { "Magic Room", EFFECT_TURNS },
+    { "Reflect", EFFECT_TURNS },
+    { "Light Screen", EFFECT_TURNS },
+    { "Aurora Veil", EFFECT_TURNS },
+    { "Tailwind", EFFECT_TURNS },
+    { "Safeguard", EFFECT_TURNS },
+    { "Mist", EFFECT_TURNS },
+    { "Stealth Rock", EFFECT_PLAIN },
+    { "Spikes", EFFECT_SPIKES },
+    { "Toxic Spikes", EFFECT_TOXIC },
+    { "Sticky Web", EFFECT_PLAIN },
+    { "Clear Hazards", EFFECT_PLAIN },
+    { "Haze", EFFECT_PLAIN },
+    { "Heal", EFFECT_PERCENT },
+    { "Heal Team", EFFECT_PERCENT },
+    { "Cure", EFFECT_PLAIN },
+    { "Focus Energy", EFFECT_PLAIN },
+    { "Aqua Ring", EFFECT_PLAIN },
+};
+
+// The next part of a '/'-separated list, without the spaces around it. *offset starts at t->begin.
+static bool next_list_part(const struct Token *t, int *offset, struct Token *part)
+{
+    if (*offset > t->end)
+        return false;
+    *part = *t;
+    part->begin = *offset;
+    part->end = *offset;
+    while (part->end < t->end && t->source->buffer[part->end] != '/')
+        part->end++;
+    *offset = part->end + 1;
+    while (part->begin < part->end && t->source->buffer[part->begin] == ' ')
+        part->begin++;
+    while (part->end > part->begin && t->source->buffer[part->end - 1] == ' ')
+        part->end--;
+    part->location.column += part->begin - t->begin;
+    return true;
+}
+
+// Cuts the last word off a token. false = there is only one word
+static bool split_last_word(struct Token *t, struct Token *word)
+{
+    int i = t->end;
+    while (i > t->begin && t->source->buffer[i - 1] != ' ')
+        i--;
+    if (i == t->begin)
+        return false;
+    *word = *t;
+    word->begin = i;
+    word->location.column += i - t->begin;
+    while (i > t->begin && t->source->buffer[i - 1] == ' ')
+        i--;
+    t->end = i;
+    return true;
+}
+
+static bool is_number_token(const struct Token *t)
+{
+    for (int i = t->begin; i < t->end; i++)
+    {
+        if (t->source->buffer[i] < '0' || t->source->buffer[i] > '9')
+            return false;
+    }
+    return t->end > t->begin && t->end - t->begin < 6;
+}
+
+static bool token_starts_with(const struct Token *t, const char *s)
+{
+    int n = strlen(s);
+    return t->end - t->begin >= n && !strncmp((const char *)&t->source->buffer[t->begin], s, n);
+}
+
+static bool token_int(struct Parser *p, const struct Token *t, int *i);
+
+// 'Rain 5 / Stealth Rock / Heal 25'
+static bool token_effects(struct Parser *p, const struct Token *t, struct Event *event)
+{
+    int offset = t->begin;
+    struct Token part, word;
+
+    while (next_list_part(t, &offset, &part))
+    {
+        int value = 0, i;
+        const int n = sizeof(battle_effects) / sizeof(battle_effects[0]);
+        struct Token name = part;
+
+        if (split_last_word(&name, &word) && (is_number_token(&word) || is_literal_token(&word, "Always")))
+        {
+            if (is_literal_token(&word, "Always"))
+                value = 255;
+            else if (!token_int(p, &word, &value))
+                return false;
+            else if (value == 0)
+                return set_parse_error(p, word.location, "the number must be at least 1");
+        }
+        else
+        {
+            name = part;
+        }
+        for (i = 0; i < n; i++)
+        {
+            if (is_literal_token(&name, battle_effects[i].name))
+                break;
+        }
+        if (i == n)
+            return set_parse_error(p, part.location, "unknown effect, expected 'Rain', 'Sun', 'Sandstorm', 'Hail', 'Snow', 'Fog', 'Thunderstorm', 'Aurora', 'Eclipse', 'Grassy Terrain', 'Misty Terrain', 'Electric Terrain', 'Psychic Terrain', 'Toxic Terrain', 'Magma Terrain', 'Trick Room', 'Wonder Room', 'Magic Room', 'Reflect', 'Light Screen', 'Aurora Veil', 'Tailwind', 'Safeguard', 'Mist', 'Stealth Rock', 'Spikes', 'Toxic Spikes', 'Sticky Web', 'Clear Hazards', 'Haze', 'Heal', 'Heal Team', 'Cure', 'Focus Energy' or 'Aqua Ring'");
+        switch (battle_effects[i].kind)
+        {
+        case EFFECT_TURNS:
+            if (value > 100 && value != 255)
+                return set_parse_error(p, word.location, "expected 1 to 100 turns or 'Always'");
+            break;
+        case EFFECT_PLAIN:
+            if (value != 0)
+                return set_parse_error(p, word.location, "this effect takes no number");
+            break;
+        case EFFECT_SPIKES:
+            if (value > 3)
+                return set_parse_error(p, word.location, "expected 1 to 3 layers");
+            break;
+        case EFFECT_TOXIC:
+            if (value > 2)
+                return set_parse_error(p, word.location, "expected 1 or 2 layers");
+            break;
+        case EFFECT_PERCENT:
+            if (value < 1 || value > 100)
+                return set_parse_error(p, part.location, "expected a percentage, for example 'Heal 25'");
+            break;
+        }
+        if (event->effects_n == MAX_EVENT_EFFECTS)
+            return set_parse_error(p, part.location, "too many effects, at most 8");
+        event->effects[event->effects_n] = token_string(&name);
+        event->effect_values[event->effects_n++] = value;
+    }
+    return true;
+}
+
+// 'Nugget / Rare Candy x3'
+static bool token_rewards(struct Parser *p, const struct Token *t, struct Trainer *trainer)
+{
+    int offset = t->begin;
+    struct Token part, word;
+
+    while (next_list_part(t, &offset, &part))
+    {
+        struct Token name = part;
+        int count = 1;
+
+        if (split_last_word(&name, &word) && t->source->buffer[word.begin] == 'x')
+        {
+            word.begin++;
+            if (!is_number_token(&word) || !token_int(p, &word, &count) || count < 1 || count > 99)
+                return set_parse_error(p, word.location, "expected 'x1' to 'x99'");
+        }
+        else
+        {
+            name = part;
+        }
+        if (is_empty_token(&name))
+            return set_parse_error(p, part.location, "expected an item");
+        if (trainer->rewards_n == MAX_TRAINER_REWARDS)
+            return set_parse_error(p, part.location, "too many rewards, at most 6");
+        trainer->rewards[trainer->rewards_n] = token_string(&name);
+        trainer->reward_counts[trainer->rewards_n++] = count;
+    }
+    return true;
 }
 
 // Tourmaline: the texts a trainer can say in battle, see 'enum TrainerSlideType'
@@ -1520,6 +1784,68 @@ static bool parse_trainer(struct Parser *p, const struct Parsed *parsed, struct 
             if (!token_bool(p, &value, &trainer->level_scaling))
                 any_error = !show_parse_error(p);
         }
+        else if (is_literal_token(&key, "Start Effects"))
+        {
+            if (trainer->start.effects_line)
+                any_error = !set_show_parse_error(p, key.location, "duplicate 'Start Effects'");
+            trainer->start.effects_line = value.location.line;
+            if (!token_effects(p, &value, &trainer->start))
+                any_error = !show_parse_error(p);
+        }
+        else if (is_literal_token(&key, "Start Text"))
+        {
+            if (trainer->start.text_line)
+                any_error = !set_show_parse_error(p, key.location, "duplicate 'Start Text'");
+            trainer->start.text_line = value.location.line;
+            if (!token_text(p, &value, &trainer->start.text))
+                any_error = !show_parse_error(p);
+        }
+        else if (is_literal_token(&key, "Reward"))
+        {
+            if (trainer->rewards_line)
+                any_error = !set_show_parse_error(p, key.location, "duplicate 'Reward'");
+            trainer->rewards_line = value.location.line;
+            if (!token_rewards(p, &value, trainer))
+                any_error = !show_parse_error(p);
+        }
+        else if (is_literal_token(&key, "Exp"))
+        {
+            if (trainer->exp_line)
+                any_error = !set_show_parse_error(p, key.location, "duplicate 'Exp'");
+            trainer->exp_line = value.location.line;
+            if (value.end > value.begin && value.source->buffer[value.end - 1] == '%')
+                value.end--;
+            if (!token_int(p, &value, &trainer->exp))
+                any_error = !show_parse_error(p);
+            else if (trainer->exp < 1 || trainer->exp > 1000)
+                any_error = !set_show_parse_error(p, value.location, "'Exp' must be from 1 to 1000 percent");
+        }
+        else if (is_literal_token(&key, "Match Level"))
+        {
+            if (trainer->match_level_line)
+                any_error = !set_show_parse_error(p, key.location, "duplicate 'Match Level'");
+            trainer->match_level_line = value.location.line;
+            if (!token_int(p, &value, &trainer->match_level))
+                any_error = !show_parse_error(p);
+            else if (trainer->match_level < -50 || trainer->match_level > 50)
+                any_error = !set_show_parse_error(p, value.location, "'Match Level' must be from -50 to +50");
+        }
+        else if (is_literal_token(&key, "Heal Before"))
+        {
+            if (trainer->heal_before_line)
+                any_error = !set_show_parse_error(p, key.location, "duplicate 'Heal Before'");
+            trainer->heal_before_line = value.location.line;
+            if (!token_bool(p, &value, &trainer->heal_before))
+                any_error = !show_parse_error(p);
+        }
+        else if (is_literal_token(&key, "Heal After"))
+        {
+            if (trainer->heal_after_line)
+                any_error = !set_show_parse_error(p, key.location, "duplicate 'Heal After'");
+            trainer->heal_after_line = value.location.line;
+            if (!token_bool(p, &value, &trainer->heal_after))
+                any_error = !show_parse_error(p);
+        }
         else if (trainer_text_slide(&key))
         {
             const char *slide = trainer_text_slide(&key);
@@ -1539,7 +1865,7 @@ static bool parse_trainer(struct Parser *p, const struct Parsed *parsed, struct 
         }
         else
         {
-            any_error = !set_show_parse_error(p, key.location, "expected one of 'Name', 'Class', 'Pic', 'Back Pic', 'Gender', 'Music', 'Battle Music', 'Items', 'Battle Type', 'Difficulty', 'Bag Use', 'Party Size', 'Multi Party', 'Pool Rules', 'Pool Pick Functions', 'Pool Prune', 'Environment', 'Money', 'Level Scaling', 'Text ...' or 'AI'");
+            any_error = !set_show_parse_error(p, key.location, "expected one of 'Name', 'Class', 'Pic', 'Back Pic', 'Gender', 'Music', 'Battle Music', 'Items', 'Battle Type', 'Difficulty', 'Bag Use', 'Party Size', 'Multi Party', 'Pool Rules', 'Pool Pick Functions', 'Pool Prune', 'Environment', 'Money', 'Level Scaling', 'Match Level', 'Start Effects', 'Start Text', 'Reward', 'Exp', 'Heal Before', 'Heal After', 'Text ...' or 'AI'");
         }
     }
     if (!trainer->pic_line && !trainer->macro_line)
@@ -1624,6 +1950,7 @@ static bool parse_trainer(struct Parser *p, const struct Parsed *parsed, struct 
         }
 
         // Parse Pokemon attributes.
+        struct Event *phase = NULL; // Tourmaline: the one that 'Phase ...' belongs to
         while (parse_attribute(p, &key, &value))
         {
             if (is_literal_token(&key, "EVs"))
@@ -1762,9 +2089,139 @@ static bool parse_trainer(struct Parser *p, const struct Parsed *parsed, struct 
                 if (!token_text(p, &value, &pokemon->boost_text))
                     any_error = !show_parse_error(p);
             }
+            else if (is_literal_token(&key, "Types"))
+            {
+                if (pokemon->types_line)
+                    any_error = !set_show_parse_error(p, key.location, "duplicate 'Types'");
+                pokemon->types_line = value.location.line;
+                if (!token_human_identifiers(p, &value, pokemon->types, &pokemon->types_n, 2))
+                    any_error = !show_parse_error(p);
+            }
+            else if (is_literal_token(&key, "Max HP"))
+            {
+                if (pokemon->max_hp_line)
+                    any_error = !set_show_parse_error(p, key.location, "duplicate 'Max HP'");
+                pokemon->max_hp_line = value.location.line;
+                if (value.end > value.begin && value.source->buffer[value.end - 1] == '%')
+                    value.end--;
+                if (!token_int(p, &value, &pokemon->max_hp))
+                    any_error = !show_parse_error(p);
+                else if (pokemon->max_hp < 10 || pokemon->max_hp > 1000)
+                    any_error = !set_show_parse_error(p, value.location, "'Max HP' must be from 10 to 1000 percent");
+            }
+            else if (is_literal_token(&key, "Entry Effects"))
+            {
+                if (pokemon->entry.effects_line)
+                    any_error = !set_show_parse_error(p, key.location, "duplicate 'Entry Effects'");
+                pokemon->entry.effects_line = value.location.line;
+                if (!token_effects(p, &value, &pokemon->entry))
+                    any_error = !show_parse_error(p);
+            }
+            else if (is_literal_token(&key, "Entry Text"))
+            {
+                if (pokemon->entry.text_line)
+                    any_error = !set_show_parse_error(p, key.location, "duplicate 'Entry Text'");
+                pokemon->entry.text_line = value.location.line;
+                if (!token_text(p, &value, &pokemon->entry.text))
+                    any_error = !show_parse_error(p);
+            }
+            else if (is_literal_token(&key, "Entry Once"))
+            {
+                if (pokemon->entry_once_line)
+                    any_error = !set_show_parse_error(p, key.location, "duplicate 'Entry Once'");
+                pokemon->entry_once_line = value.location.line;
+                if (!token_bool(p, &value, &pokemon->entry_once))
+                    any_error = !show_parse_error(p);
+            }
+            else if (is_literal_token(&key, "Last Stand"))
+            {
+                if (pokemon->last_stand_line)
+                    any_error = !set_show_parse_error(p, key.location, "duplicate 'Last Stand'");
+                pokemon->last_stand_line = value.location.line;
+                if (!token_bool(p, &value, &pokemon->last_stand))
+                    any_error = !show_parse_error(p);
+            }
+            else if (is_literal_token(&key, "Last Stand Text"))
+            {
+                if (pokemon->last_stand_text_line)
+                    any_error = !set_show_parse_error(p, key.location, "duplicate 'Last Stand Text'");
+                pokemon->last_stand_text_line = value.location.line;
+                if (!token_text(p, &value, &pokemon->last_stand_text))
+                    any_error = !show_parse_error(p);
+            }
+            else if (is_literal_token(&key, "Phase HP"))
+            {
+                int hp = 0;
+                if (value.end > value.begin && value.source->buffer[value.end - 1] == '%')
+                    value.end--;
+                if (pokemon->phases_n == MAX_MON_PHASES)
+                    any_error = !set_show_parse_error(p, key.location, "a Pokemon can have at most 4 phases");
+                else if (!token_int(p, &value, &hp))
+                    any_error = !show_parse_error(p);
+                else if (hp < 1 || hp > 99)
+                    any_error = !set_show_parse_error(p, value.location, "'Phase HP' must be from 1 to 99 percent");
+                else if (phase && hp >= phase->hp)
+                    any_error = !set_show_parse_error(p, value.location, "'Phase HP' must be lower than in the phase before");
+                else
+                {
+                    phase = &pokemon->phases[pokemon->phases_n++];
+                    phase->hp = hp;
+                    phase->hp_line = value.location.line;
+                }
+            }
+            else if (phase && is_literal_token(&key, "Phase Effects"))
+            {
+                if (phase->effects_line)
+                    any_error = !set_show_parse_error(p, key.location, "duplicate 'Phase Effects'");
+                phase->effects_line = value.location.line;
+                if (!token_effects(p, &value, phase))
+                    any_error = !show_parse_error(p);
+            }
+            else if (phase && is_literal_token(&key, "Phase Boosts"))
+            {
+                if (phase->boosts_line)
+                    any_error = !set_show_parse_error(p, key.location, "duplicate 'Phase Boosts'");
+                phase->boosts_line = value.location.line;
+                if (!token_stat_boosts(p, &value, phase->boosts))
+                    any_error = !show_parse_error(p);
+            }
+            else if (phase && is_literal_token(&key, "Phase Text"))
+            {
+                if (phase->text_line)
+                    any_error = !set_show_parse_error(p, key.location, "duplicate 'Phase Text'");
+                phase->text_line = value.location.line;
+                if (!token_text(p, &value, &phase->text))
+                    any_error = !show_parse_error(p);
+            }
+            else if (phase && is_literal_token(&key, "Phase Ability"))
+            {
+                if (phase->ability_line)
+                    any_error = !set_show_parse_error(p, key.location, "duplicate 'Phase Ability'");
+                phase->ability_line = value.location.line;
+                phase->ability = token_string(&value);
+            }
+            else if (phase && is_literal_token(&key, "Phase Music"))
+            {
+                if (phase->music_line)
+                    any_error = !set_show_parse_error(p, key.location, "duplicate 'Phase Music'");
+                phase->music_line = value.location.line;
+                phase->music = token_string(&value);
+            }
+            else if (phase && is_literal_token(&key, "Phase Moves"))
+            {
+                if (phase->moves_line)
+                    any_error = !set_show_parse_error(p, key.location, "duplicate 'Phase Moves'");
+                phase->moves_line = value.location.line;
+                if (!token_human_identifiers(p, &value, phase->moves, &phase->moves_n, MAX_MON_MOVES))
+                    any_error = !show_parse_error(p);
+            }
+            else if (!phase && token_starts_with(&key, "Phase "))
+            {
+                any_error = !set_show_parse_error(p, key.location, "expected 'Phase HP' first: it begins a phase");
+            }
             else
             {
-                any_error = !set_show_parse_error(p, key.location, "expected one of 'EVs', 'IVs', 'Ability', 'Level', 'Ball', 'Happiness', 'Nature', 'Shiny', 'Dynamax Level', 'Gigantamax', 'Tera Type', 'Tags', 'Pre Status', 'Pre HP', 'Stat Boosts', 'Boost Once' or 'Boost Text'");
+                any_error = !set_show_parse_error(p, key.location, "expected one of 'EVs', 'IVs', 'Ability', 'Level', 'Ball', 'Happiness', 'Nature', 'Shiny', 'Dynamax Level', 'Gigantamax', 'Tera Type', 'Tags', 'Pre Status', 'Pre HP', 'Stat Boosts', 'Boost Once', 'Boost Text', 'Types', 'Max HP', 'Entry Effects', 'Entry Text', 'Entry Once', 'Last Stand', 'Last Stand Text', 'Phase HP', 'Phase Effects', 'Phase Boosts', 'Phase Text', 'Phase Ability', 'Phase Moves' or 'Phase Music'");
             }
         }
 
@@ -2073,6 +2530,155 @@ static void fprint_text(FILE *f, struct String s)
     fprintf(f, "\")");
 }
 
+// "Gladion" -> MUS_TM_VS_GLADION, "MUS_VS_WILD" stays as it is
+static void fprint_music(FILE *f, struct String s)
+{
+    fprint_constant(f, is_constant(s, "MUS") ? "MUS" : "MUS_TM_VS", s);
+}
+
+// Tourmaline: struct TrainerEvent, without a comma behind it
+static void fprint_event(FILE *f, const struct Event *event)
+{
+    fprintf(f, "{\n");
+    if (event->hp_line)
+        fprintf(f, "#line %d\n                .belowHp = %d,\n", event->hp_line, event->hp);
+    if (event->effects_n > 0)
+    {
+        fprintf(f, "#line %d\n                .effectCount = %d, .effects = (const struct TrainerEffectSetting[]) { ", event->effects_line, event->effects_n);
+        for (int i = 0; i < event->effects_n; i++)
+        {
+            fprintf(f, "{ ");
+            fprint_constant(f, "TRAINER_EFFECT", event->effects[i]);
+            fprintf(f, ", %d }, ", event->effect_values[i]);
+        }
+        fprintf(f, "},\n");
+    }
+    if (event->boosts_line)
+    {
+        fprintf(f, "#line %d\n                .stages = { ", event->boosts_line);
+        for (int i = 0; i < 7; i++)
+            fprintf(f, "%d, ", event->boosts[i]);
+        fprintf(f, "},\n");
+    }
+    if (event->text_line)
+    {
+        fprintf(f, "#line %d\n                .text = ", event->text_line);
+        fprint_text(f, event->text);
+        fprintf(f, ",\n");
+    }
+    if (event->ability_line)
+    {
+        fprintf(f, "#line %d\n                .ability = ", event->ability_line);
+        fprint_constant(f, "ABILITY", event->ability);
+        fprintf(f, ",\n");
+    }
+    if (event->music_line)
+    {
+        fprintf(f, "#line %d\n                .music = ", event->music_line);
+        fprint_music(f, event->music);
+        fprintf(f, ",\n");
+    }
+    if (event->moves_n > 0)
+    {
+        fprintf(f, "#line %d\n                .moves = { ", event->moves_line);
+        for (int i = 0; i < event->moves_n; i++)
+        {
+            fprint_constant(f, "MOVE", event->moves[i]);
+            fprintf(f, ", ");
+        }
+        fprintf(f, "},\n");
+    }
+    fprintf(f, "                }");
+}
+
+static bool has_event(const struct Event *event)
+{
+    return event->effects_n > 0 || event->text_line;
+}
+
+static void fprint_trainer_extra(FILE *f, const struct Trainer *trainer)
+{
+    if (!has_event(&trainer->start) && !trainer->rewards_n && !trainer->exp_line && !trainer->match_level_line
+     && !trainer->heal_before && !trainer->heal_after)
+        return;
+    fprintf(f, "        .extra = &(const struct TrainerExtra)\n        {\n");
+    if (has_event(&trainer->start))
+    {
+        fprintf(f, "            .start = &(const struct TrainerEvent) ");
+        fprint_event(f, &trainer->start);
+        fprintf(f, ",\n");
+    }
+    if (trainer->rewards_n > 0)
+    {
+        fprintf(f, "#line %d\n            .rewardCount = %d, .rewards = (const struct TrainerReward[]) { ", trainer->rewards_line, trainer->rewards_n);
+        for (int i = 0; i < trainer->rewards_n; i++)
+        {
+            fprintf(f, "{ ");
+            fprint_constant(f, "ITEM", trainer->rewards[i]);
+            fprintf(f, ", %d }, ", trainer->reward_counts[i]);
+        }
+        fprintf(f, "},\n");
+    }
+    if (trainer->exp_line)
+        fprintf(f, "            .exp = %d,\n", trainer->exp);
+    if (trainer->match_level_line)
+        fprintf(f, "            .matchLevel = TRUE, .levelOffset = %d,\n", trainer->match_level);
+    if (trainer->heal_before)
+        fprintf(f, "            .healBefore = TRUE,\n");
+    if (trainer->heal_after)
+        fprintf(f, "            .healAfter = TRUE,\n");
+    fprintf(f, "        },\n");
+}
+
+static void fprint_pokemon_extra(FILE *f, const struct Pokemon *pokemon)
+{
+    if (!has_event(&pokemon->entry) && !pokemon->phases_n && !pokemon->last_stand && !pokemon->types_n && !pokemon->max_hp_line)
+        return;
+    fprintf(f, "            .extra = &(const struct TrainerMonExtra)\n            {\n");
+    if (pokemon->types_n > 0)
+    {
+        fprintf(f, "#line %d\n                .types = { ", pokemon->types_line);
+        for (int i = 0; i < 2; i++)
+        {
+            fprint_constant(f, "TYPE", pokemon->types[i < pokemon->types_n ? i : 0]);
+            fprintf(f, ", ");
+        }
+        fprintf(f, "},\n");
+    }
+    if (pokemon->max_hp_line)
+        fprintf(f, "                .maxHp = %d,\n", pokemon->max_hp);
+    if (has_event(&pokemon->entry))
+    {
+        fprintf(f, "                .entry = &(const struct TrainerEvent) ");
+        fprint_event(f, &pokemon->entry);
+        fprintf(f, ",\n");
+    }
+    if (pokemon->entry_once)
+        fprintf(f, "                .entryOnce = TRUE,\n");
+    if (pokemon->last_stand)
+    {
+        fprintf(f, "                .lastStand = TRUE,\n");
+        if (pokemon->last_stand_text_line)
+        {
+            fprintf(f, "#line %d\n                .lastStandText = ", pokemon->last_stand_text_line);
+            fprint_text(f, pokemon->last_stand_text);
+            fprintf(f, ",\n");
+        }
+    }
+    if (pokemon->phases_n > 0)
+    {
+        fprintf(f, "                .phaseCount = %d, .phases = (const struct TrainerEvent[])\n                {\n", pokemon->phases_n);
+        for (int i = 0; i < pokemon->phases_n; i++)
+        {
+            fprintf(f, "                ");
+            fprint_event(f, &pokemon->phases[i]);
+            fprintf(f, ",\n");
+        }
+        fprintf(f, "                },\n");
+    }
+    fprintf(f, "            },\n");
+}
+
 static void fprint_trainers(const char *output_path, FILE *f, struct Parsed *parsed)
 {
     fprintf(f, "//\n");
@@ -2185,13 +2791,9 @@ static void fprint_trainers(const char *output_path, FILE *f, struct Parsed *par
 
         if (!is_empty_string(trainer->battle_music))
         {
-            // "Battle Music: Gladion" -> MUS_TM_VS_GLADION, "Battle Music: MUS_VS_WILD" stays as it is
             fprintf(f, "#line %d\n", trainer->battle_music_line);
             fprintf(f, "        .battleMusic = ");
-            if (is_constant(trainer->battle_music, "MUS"))
-                fprint_constant(f, "MUS", trainer->battle_music);
-            else
-                fprint_constant(f, "MUS_TM_VS", trainer->battle_music);
+            fprint_music(f, trainer->battle_music);
             fprintf(f, ",\n");
         }
 
@@ -2214,6 +2816,8 @@ static void fprint_trainers(const char *output_path, FILE *f, struct Parsed *par
             fprintf(f, "#line %d\n", trainer->level_scaling_line);
             fprintf(f, "        .noLevelScaling = TRUE,\n");
         }
+
+        fprint_trainer_extra(f, trainer);
 
         if (trainer->texts_n > 0)
         {
@@ -2502,6 +3106,8 @@ static void fprint_trainers(const char *output_path, FILE *f, struct Parsed *par
                 }
                 fprintf(f, " },\n");
             }
+
+            fprint_pokemon_extra(f, pokemon);
 
             if (pokemon->moves_n > 0)
             {

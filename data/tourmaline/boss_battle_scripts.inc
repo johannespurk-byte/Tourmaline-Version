@@ -144,7 +144,7 @@ BattleScript_TourmalineBossActionPlayerStats:
 
 BattleScript_TourmalineBossEnd:
 	bossstep BOSS_STEP_END, BattleScript_TourmalineBossReturn
-BattleScript_TourmalineBossReturn:
+BattleScript_TourmalineBossReturn::
 	return
 
 @ its shield has taken its last hit; a raid boss is stunned
@@ -173,6 +173,63 @@ BattleScript_TourmalineTrainerBoost::
 	waitanimation
 	bossmessage
 	return
+
+@ "Start ...:", "Entry ...:", "Phase ...:" and "Last Stand:" in a party file. BS_TourmalineTrainerEvent
+@ (src/tourmaline/trainer_extras.c) does the next thing and jumps to the script that shows it.
+BattleScript_TourmalineTrainerEvent::
+	flushtextbox
+BattleScript_TourmalineTrainerEventNext:
+	callnative BS_TourmalineTrainerEvent
+BattleScript_TourmalineTrainerEventAnim::
+	bossanim BS_SCRIPTING
+BattleScript_TourmalineTrainerEventMessage::
+	bossmessage
+	goto BattleScript_TourmalineTrainerEventNext
+BattleScript_TourmalineTrainerEventMove::
+	callnative BS_TourmalineTrainerMoveAnim
+	waitanimation
+	bossmessage
+	goto BattleScript_TourmalineTrainerEventNext
+BattleScript_TourmalineTrainerEventWeather::
+	bossmessage
+	playanimation_var BS_BATTLER_0, sB_ANIM_ARG1
+	call BattleScript_ActivateWeatherAbilities
+	goto BattleScript_TourmalineTrainerEventNext
+BattleScript_TourmalineTrainerEventTerrain::
+	bossmessage
+	playanimation BS_BATTLER_0, B_ANIM_RESTORE_BG
+	call BattleScript_ActivateTerrainEffects
+	goto BattleScript_TourmalineTrainerEventNext
+BattleScript_TourmalineTrainerEventRoom::
+	playanimation_var BS_BATTLER_0, sB_ANIM_ARG1
+	bossmessage
+	goto BattleScript_TourmalineTrainerEventNext
+BattleScript_TourmalineTrainerEventHeal::
+	playanimation BS_SCRIPTING, B_ANIM_SIMPLE_HEAL
+	healthbarupdate BS_SCRIPTING
+	datahpupdate BS_SCRIPTING, ASSURANCE_IGNORE
+	bossmessage
+	goto BattleScript_TourmalineTrainerEventNext
+BattleScript_TourmalineTrainerEventCure::
+	updatestatusicon BS_SCRIPTING
+	bossmessage
+	goto BattleScript_TourmalineTrainerEventNext
+BattleScript_TourmalineTrainerEventStats::
+	playanimation BS_SCRIPTING, B_ANIM_STATS_CHANGE, sB_ANIM_ARG1
+	waitanimation
+	goto BattleScript_TourmalineTrainerEventNext
+BattleScript_TourmalineTrainerEventAbility::
+	call BattleScript_AbilityPopUpScripting
+	bossmessage
+	destroyabilitypopup
+	switchinabilities BS_SCRIPTING
+	goto BattleScript_TourmalineTrainerEventNext
+
+@ "Reward:" and "Heal After:" in a party file; the native jumps to the return when it is done
+BattleScript_TourmalineTrainerReward::
+	callnative BS_TourmalineTrainerReward
+	bossmessage
+	goto BattleScript_TourmalineTrainerReward
 
 @ it is beaten; its fainting follows
 BattleScript_TourmalineBossVictory::

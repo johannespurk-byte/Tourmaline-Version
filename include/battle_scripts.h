@@ -676,5 +676,17 @@ extern const u8 BattleScript_TourmalineTotemStepsBack[];
 
 // Tourmaline: "Stat Boosts:" of a trainer's Pokémon (src/tourmaline/trainer_extras.c)
 extern const u8 BattleScript_TourmalineTrainerBoost[];
+extern const u8 BattleScript_TourmalineTrainerEvent[];
+extern const u8 BattleScript_TourmalineTrainerEventAnim[];
+extern const u8 BattleScript_TourmalineTrainerEventMessage[];
+extern const u8 BattleScript_TourmalineTrainerEventMove[];
+extern const u8 BattleScript_TourmalineTrainerEventWeather[];
+extern const u8 BattleScript_TourmalineTrainerEventTerrain[];
+extern const u8 BattleScript_TourmalineTrainerEventRoom[];
+extern const u8 BattleScript_TourmalineTrainerEventHeal[];
+extern const u8 BattleScript_TourmalineTrainerEventCure[];
+extern const u8 BattleScript_TourmalineTrainerEventStats[];
+extern const u8 BattleScript_TourmalineTrainerEventAbility[];
+extern const u8 BattleScript_TourmalineBossReturn[];
 
 #endif // GUARD_BATTLE_SCRIPTS_H

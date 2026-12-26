@@ -1,5 +1,6 @@
 #include "global.h"
 #include "tourmaline_totem.h"
+#include "tourmaline_trainer.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
 #include "battle_setup.h"
@@ -1643,7 +1644,7 @@ static bool32 HandleEndTurnDynamax(struct BattleCalcValues *cv, enum BattlerId b
 // Tourmaline: turning points of the totem, the pulse of its aura, its rage and its calls
 static bool32 HandleEndTurnTourmalineBoss(struct BattleCalcValues *cv, enum BattlerId battler)
 {
-    if (Tourmaline_BossEndTurn())
+    if (Tourmaline_BossEndTurn() || Tourmaline_TrainerMonEventPending())
         return TRUE; // runs again after the script
     gBattleStruct->eventState.endTurn++;
     return FALSE;

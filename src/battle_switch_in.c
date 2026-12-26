@@ -140,6 +140,19 @@ bool32 DoSwitchInEvents(void)
         gBattleStruct->switchInBattlerCounter = 0;
         gBattleStruct->eventState.switchIn++;
         break;
+    case SWITCH_IN_EVENTS_TOURMALINE_ENTRY:
+        if (Tourmaline_TryTrainerStart())
+            return TRUE;
+        while (gBattleStruct->switchInBattlerCounter < gBattlersCount)
+        {
+            battler = gBattlersByRawSpeed[gBattleStruct->switchInBattlerCounter];
+            if (gBattleStruct->battlerState[battler].switchIn && Tourmaline_TryTrainerMonEntry(battler))
+                return TRUE; // runs again for the same battler
+            gBattleStruct->switchInBattlerCounter++;
+        }
+        gBattleStruct->switchInBattlerCounter = 0;
+        gBattleStruct->eventState.switchIn++;
+        break;
     case SWITCH_IN_EVENTS_WHITE_HERB:
         while (gBattleStruct->switchInBattlerCounter < gBattlersCount)
         {

@@ -3215,6 +3215,7 @@ static void DoBattleIntro(void)
                 gBattleMons[battler].types[0] = GetSpeciesType(gBattleMons[battler].species, 0);
                 gBattleMons[battler].types[1] = GetSpeciesType(gBattleMons[battler].species, 1);
                 gBattleMons[battler].types[2] = TYPE_MYSTERY;
+                Tourmaline_ApplyTrainerMonTypes(battler); // Tourmaline: "Types:" in the party files
                 gBattleMons[battler].ability = GetAbilityBySpecies(gBattleMons[battler].species, gBattleMons[battler].abilityNum);
                 gBattleStruct->battlerState[battler].hpOnSwitchout = gBattleMons[battler].hp;
                 memset(&gBattleMons[battler].volatiles, 0, sizeof(struct Volatiles));
@@ -3522,6 +3523,7 @@ static void TryDoEventsBeforeFirstTurn(void)
                     gAbsentBattlerFlags |= 1u << battler;
             }
             Tourmaline_BossOnBattleStart(); // Tourmaline: the player fights alone in a totem battle
+            Tourmaline_TrainerExtrasReset(); // Tourmaline: phases, Last Stand ... of the party files
             Tourmaline_PhoenixReset();       // Tourmaline: Phoenix Ash works once per battle
             Tourmaline_MegaAbilitiesReset(); // Tourmaline: Phantom Mirage, Charged Web
         }

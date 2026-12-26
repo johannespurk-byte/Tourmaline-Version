@@ -2,6 +2,7 @@
 #include "tourmaline_raid.h"
 #include "tourmaline_totem.h"
 #include "tourmaline_phoenix.h"
+#include "tourmaline_trainer.h"
 #include "tourmaline_mega_abilities.h"
 #include "battle.h"
 #include "battle_arena.h"
@@ -5511,6 +5512,10 @@ static enum MoveEndResult MoveEndFormChange(struct BattleCalcValues *cv)
     // Tourmaline: a raid boss or a totem reaches a turning point, its shield shatters etc.
     // (this step runs again afterwards)
     if (Tourmaline_BossStagePending())
+        return MOVEEND_RESULT_RUN_SCRIPT;
+
+    // Tourmaline: "Phase HP:" and "Last Stand:" in the party files (runs again afterwards)
+    if (Tourmaline_TrainerMonEventPending())
         return MOVEEND_RESULT_RUN_SCRIPT;
 
     if (IsSheerForceAffected(cv->move, cv->abilities[cv->battlerAtk]))

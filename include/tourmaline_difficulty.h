@@ -11,6 +11,7 @@
 struct Pokemon;
 
 void Tourmaline_ScaleTrainerParty(struct Pokemon *party);
+void Tourmaline_SetTrainerMonLevel(struct Pokemon *mon, u32 level);
 bool32 Tourmaline_TrainerBattleAllowsBag(void);
 bool32 Tourmaline_IsMoveBanned(u32 battler, u32 move);
 bool32 Tourmaline_IsAbilityBanned(u32 battler, u32 ability);

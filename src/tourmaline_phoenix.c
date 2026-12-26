@@ -3,6 +3,7 @@
 #include "battle_util.h"
 #include "tourmaline_lang.h"
 #include "tourmaline_phoenix.h"
+#include "tourmaline_trainer.h"
 #include "constants/abilities.h"
 
 // Tourmaline: the ability Phoenix Ash, see include/tourmaline_phoenix.h.
@@ -26,6 +27,7 @@ s32 Tourmaline_PhoenixAdjustDamage(u32 battler, s32 damage)
 {
     u32 side, bit;
 
+    damage = Tourmaline_LastStandAdjustDamage(battler, damage); // "Last Stand:" in the party files
     if (damage <= 0 || damage < (s32)gBattleMons[battler].hp || gBattleMons[battler].hp == 0)
         return damage;
     if (GetBattlerAbility(battler) != ABILITY_PHOENIX_ASH)

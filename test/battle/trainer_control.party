@@ -317,3 +317,41 @@ Music: Female
 
 Wobbuffet
 Level: 5
+
+=== 17 ===
+Name: Extras
+Class: Black Belt
+Pic: Red
+Gender: Male
+Music: Male
+Start Effects: Rain Always / Spikes 2
+Start Text: Storm! | Sturm!
+Reward: Rare Candy x3 / Nugget
+Exp: 150%
+Match Level: +2
+Heal Before: Yes
+Heal After: Yes
+
+Wobbuffet
+Level: 5
+Types: Water / Dragon
+Max HP: 200%
+Entry Effects: Trick Room 3 / Heal Team 25
+Entry Text: Hello | Hallo
+Entry Once: Yes
+Last Stand: Yes
+Last Stand Text: No! | Nein!
+Phase HP: 50%
+Phase Effects: Heal 25 / Cure
+Phase Boosts: +1 Atk / -1 Def
+Phase Text: Now! | Jetzt!
+Phase HP: 20
+Phase Ability: Levitate
+Phase Moves: Tackle / U-turn
+Phase Music: MUS_VS_WILD
+- Celebrate
+
+Wynaut
+Level: 3
+Pre HP: 50
+Types: Fire

@@ -11,6 +11,7 @@
 #include "battle_scripts.h"
 #include "tourmaline_raid.h"
 #include "tourmaline_phoenix.h"
+#include "tourmaline_trainer.h"
 #include "tourmaline_mega_abilities.h"
 #include "battle_switch_in.h"
 #include "battle_environment.h"
@@ -1764,6 +1765,8 @@ static void Cmd_getexp(void)
             if (GetConfig(B_TRAINER_EXP_MULTIPLIER) <= GEN_7 && IsTrainerBattle())
                 calculatedExp = (calculatedExp * 150) / 100;
 
+            calculatedExp = Tourmaline_AdjustTrainerExp(gBattlerFainted, calculatedExp); // Tourmaline: "Exp:" in the party files
+
             if (GetConfig(B_SPLIT_EXP) < GEN_6)
             {
                 if (viaExpShare) // at least one mon is getting exp via exp share
@@ -2795,6 +2798,7 @@ static void Cmd_switchindataupdate(void)
     gBattleMons[battler].types[0] = GetSpeciesType(gBattleMons[battler].species, 0);
     gBattleMons[battler].types[1] = GetSpeciesType(gBattleMons[battler].species, 1);
     gBattleMons[battler].types[2] = TYPE_MYSTERY;
+    Tourmaline_ApplyTrainerMonTypes(battler); // Tourmaline: "Types:" in the party files
     gBattleMons[battler].ability = GetAbilityBySpecies(gBattleMons[battler].species, gBattleMons[battler].abilityNum);
     #if TESTING
     if (gTestRunnerEnabled)

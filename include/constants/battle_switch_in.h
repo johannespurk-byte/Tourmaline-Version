@@ -11,6 +11,7 @@ enum SwitchInEvents
     SWITCH_IN_EVENTS_FORM_CHANGE,
     SWITCH_IN_EVENTS_SECOND_BLOCK,
     SWITCH_IN_EVENTS_TOURMALINE_BOOSTS, // "Stat Boosts:" in the party files
+    SWITCH_IN_EVENTS_TOURMALINE_ENTRY, // "Start Effects:", "Entry Effects:" ... in the party files
     SWITCH_IN_EVENTS_WHITE_HERB,
     SWITCH_IN_EVENTS_OPPORTUNIST,
     SWITCH_IN_EVENTS_MIRROR_HERB,

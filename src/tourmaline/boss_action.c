@@ -129,7 +129,7 @@ void SetStatAnim(s32 sum)
     gBattleScripting.animArg2 = 0;
 }
 
-static void SetStatus(u32 battler, u32 status1)
+void SetStatus(u32 battler, u32 status1)
 {
     gBattleMons[battler].status1 = status1;
     BtlController_EmitSetMonData(battler, B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, 0,
@@ -335,55 +335,58 @@ static bool32 Step_ShieldAnim(void)
 
 // ---------------------------------------------------------------- the field
 
-static bool32 Step_Weather(void)
+// These three are also used by src/tourmaline/trainer_extras.c. turns 0: until something else changes it
+bool32 SetBossWeather(u32 battler, u32 weather, u32 turns)
 {
-    u32 weather = gTmBoss.action->weather;
-
     if (weather == BOSS_WEATHER_KEEP || weather >= ARRAY_COUNT(sWeather))
         return FALSE;
     // the ability only decides which animation and text the engine picks
-    if (TryChangeBattleWeather(BossBattler(), sWeather[weather].id, ABILITY_DRIZZLE) != WEATHER_FAILURE_SUCCESS)
+    if (TryChangeBattleWeather(battler, sWeather[weather].id, ABILITY_DRIZZLE) != WEATHER_FAILURE_SUCCESS)
         return FALSE;
-    gBattleStruct->weatherDuration = gTmBoss.action->weatherTurns; // 0: until something else changes it
-    gBattleStruct->weatherDurationTotal = gTmBoss.action->weatherTurns;
+    gBattleStruct->weatherDuration = turns;
+    gBattleStruct->weatherDurationTotal = turns;
     gTmBossMessage = PickPair(sWeather[weather].text);
+    return TRUE;
+}
+
+static bool32 Step_Weather(void)
+{
+    return SetBossWeather(BossBattler(), gTmBoss.action->weather, gTmBoss.action->weatherTurns);
+}
+
+bool32 SetBossTerrain(u32 battler, u32 terrain, u32 turns)
+{
+    if (terrain == BOSS_TERRAIN_KEEP || terrain >= ARRAY_COUNT(sTerrain)
+     || !TryChangeBattleTerrain(battler, sTerrain[terrain].id))
+        return FALSE;
+    gFieldTimers.terrainTimer = turns;
+    gFieldTimers.terrainTimerTotal = turns;
+    gTmBossMessage = PickPair(sTerrain[terrain].text);
     return TRUE;
 }
 
 static bool32 Step_Terrain(void)
 {
-    u32 terrain = gTmBoss.action->terrain;
-
-    if (terrain == BOSS_TERRAIN_KEEP || terrain >= ARRAY_COUNT(sTerrain)
-     || !TryChangeBattleTerrain(BossBattler(), sTerrain[terrain].id))
-        return FALSE;
-    gFieldTimers.terrainTimer = gTmBoss.action->terrainTurns; // 0: until something else changes it
-    gFieldTimers.terrainTimerTotal = gTmBoss.action->terrainTurns;
-    gTmBossMessage = PickPair(sTerrain[terrain].text);
-    return TRUE;
+    return SetBossTerrain(BossBattler(), gTmBoss.action->terrain, gTmBoss.action->terrainTurns);
 }
 
 // (a timer of 0 never runs out)
-static bool32 Step_Room(void)
+bool32 SetBossRoom(u32 room, u32 turns)
 {
-    u32 room = gTmBoss.action->room;
     u32 status;
 
     switch (room)
     {
     case BOSS_ROOM_TRICK:
         status = STATUS_FIELD_TRICK_ROOM;
-        gFieldTimers.trickRoomTimer = gTmBoss.action->roomTurns;
         gBattleScripting.animArg1 = B_ANIM_TRICK_ROOM;
         break;
     case BOSS_ROOM_WONDER:
         status = STATUS_FIELD_WONDER_ROOM;
-        gFieldTimers.wonderRoomTimer = gTmBoss.action->roomTurns;
         gBattleScripting.animArg1 = B_ANIM_WONDER_ROOM;
         break;
     case BOSS_ROOM_MAGIC:
         status = STATUS_FIELD_MAGIC_ROOM;
-        gFieldTimers.magicRoomTimer = gTmBoss.action->roomTurns;
         gBattleScripting.animArg1 = B_ANIM_MAGIC_ROOM;
         break;
     default:
@@ -392,8 +395,19 @@ static bool32 Step_Room(void)
     if (gFieldStatuses & status)
         return FALSE;
     gFieldStatuses |= status;
+    if (room == BOSS_ROOM_TRICK)
+        gFieldTimers.trickRoomTimer = turns;
+    else if (room == BOSS_ROOM_WONDER)
+        gFieldTimers.wonderRoomTimer = turns;
+    else
+        gFieldTimers.magicRoomTimer = turns;
     gTmBossMessage = PickPair(sText_Room[room]);
     return TRUE;
+}
+
+static bool32 Step_Room(void)
+{
+    return SetBossRoom(gTmBoss.action->room, gTmBoss.action->roomTurns);
 }
 
 // ---------------------------------------------------------------- the player's Pokémon

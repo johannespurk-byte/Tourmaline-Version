@@ -86,6 +86,7 @@ struct TrainerMon
     u8 tags; // enum in trainer_pools.h
     u8 preHp; // Tourmaline: "Pre HP:", percent, 0 = full
     const struct TrainerMonBoosts *boosts; // Tourmaline: "Stat Boosts:", NULL = none
+    const struct TrainerMonExtra *extra;   // Tourmaline: "Entry ...:", "Phase ...:", "Last Stand:", "Types:", "Max HP:"
 };
 
 // Tourmaline: what a Pokémon of a trainer already suffers from when it enters the battle
@@ -108,6 +109,100 @@ struct TrainerMonBoosts
     s8 stages[7]; // Atk, Def, Spe, SpA, SpD, Acc, Eva (STAT_ATK...)
     bool8 once;   // TRUE = only the first time it enters the battle
     const u8 *text; // NULL = the normal text
+};
+
+// Tourmaline: what "Start Effects:", "Entry Effects:" and "Phase Effects:" can do.
+// The names are also in tools/trainerproc/main.c, the first nine are in the order of enum BossWeather,
+// the next six in the order of enum BossTerrain (include/tourmaline_boss.h).
+enum TrainerEffect
+{
+    TRAINER_EFFECT_NONE,
+    TRAINER_EFFECT_RAIN,
+    TRAINER_EFFECT_SUN,
+    TRAINER_EFFECT_SANDSTORM,
+    TRAINER_EFFECT_HAIL,
+    TRAINER_EFFECT_SNOW,
+    TRAINER_EFFECT_FOG,
+    TRAINER_EFFECT_THUNDERSTORM,
+    TRAINER_EFFECT_AURORA,
+    TRAINER_EFFECT_ECLIPSE,
+    TRAINER_EFFECT_GRASSY_TERRAIN,
+    TRAINER_EFFECT_MISTY_TERRAIN,
+    TRAINER_EFFECT_ELECTRIC_TERRAIN,
+    TRAINER_EFFECT_PSYCHIC_TERRAIN,
+    TRAINER_EFFECT_TOXIC_TERRAIN,
+    TRAINER_EFFECT_MAGMA_TERRAIN,
+    TRAINER_EFFECT_TRICK_ROOM,
+    TRAINER_EFFECT_WONDER_ROOM,
+    TRAINER_EFFECT_MAGIC_ROOM,
+    TRAINER_EFFECT_REFLECT,
+    TRAINER_EFFECT_LIGHT_SCREEN,
+    TRAINER_EFFECT_AURORA_VEIL,
+    TRAINER_EFFECT_TAILWIND,
+    TRAINER_EFFECT_SAFEGUARD,
+    TRAINER_EFFECT_MIST,
+    TRAINER_EFFECT_STEALTH_ROCK,
+    TRAINER_EFFECT_SPIKES,
+    TRAINER_EFFECT_TOXIC_SPIKES,
+    TRAINER_EFFECT_STICKY_WEB,
+    TRAINER_EFFECT_CLEAR_HAZARDS,
+    TRAINER_EFFECT_HAZE,
+    TRAINER_EFFECT_HEAL,
+    TRAINER_EFFECT_HEAL_TEAM,
+    TRAINER_EFFECT_CURE,
+    TRAINER_EFFECT_FOCUS_ENERGY,
+    TRAINER_EFFECT_AQUA_RING,
+};
+
+#define TRAINER_EFFECT_ALWAYS 255 // "Rain Always": it never ends on its own
+
+struct TrainerEffectSetting
+{
+    u8 effect; // enum TrainerEffect
+    u8 value;  // turns, layers or percent; 0 = as usual
+};
+
+// one moment of the battle: everything that is left out does not happen
+struct TrainerEvent
+{
+    const struct TrainerEffectSetting *effects;
+    const u8 *text;
+    enum Move moves[MAX_MON_MOVES]; // the first MOVE_NONE = it keeps its moves
+    enum Ability ability;
+    u16 music;
+    u8 effectCount;
+    u8 belowHp;   // phases: percent
+    s8 stages[7]; // like in struct TrainerMonBoosts
+};
+
+struct TrainerMonExtra
+{
+    const struct TrainerEvent *entry;
+    const struct TrainerEvent *phases; // in the order in which they happen
+    const u8 *lastStandText; // NULL = the normal text
+    u16 maxHp;               // percent, 0 = normal
+    u8 phaseCount;
+    bool8 entryOnce;
+    bool8 lastStand;
+    u8 types[2];             // TYPE_NONE = those of its species
+};
+
+struct TrainerReward
+{
+    enum Item item;
+    u16 count;
+};
+
+struct TrainerExtra
+{
+    const struct TrainerEvent *start;
+    const struct TrainerReward *rewards;
+    u16 exp; // percent, 0 = normal
+    u8 rewardCount;
+    bool8 matchLevel;
+    s8 levelOffset;
+    bool8 healBefore;
+    bool8 healAfter;
 };
 
 // Tourmaline: "Text ...:" of a trainer in the party file; the last entry is TRAINER_SLIDE_NONE
@@ -182,6 +277,7 @@ struct Trainer
     u16 money; // Tourmaline: "Money:", 0 = calculated from class and level
     u8 environment; // Tourmaline: "Environment:", BATTLE_ENVIRONMENT_... + 1, 0 = chosen by the game
     const struct TrainerText *texts; // Tourmaline: "Text ...:", NULL = says nothing in battle
+    const struct TrainerExtra *extra; // Tourmaline: "Start ...:", "Reward:", "Exp:", "Match Level:", "Heal Before/After:"
 };
 
 struct TrainerClass

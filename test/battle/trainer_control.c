@@ -9,6 +9,9 @@
 #include "trainer_pools.h"
 #include "trainer_util.h"
 #include "constants/item.h"
+#include "constants/items.h"
+#include "constants/moves.h"
+#include "constants/songs.h"
 #include "constants/abilities.h"
 #include "constants/trainers.h"
 #include "constants/battle.h"
@@ -318,4 +321,47 @@ TEST("CreateNPCTrainerPartyForTrainer generates default moves if no moves are sp
     CreateNPCTrainerPartyFromTrainer(testParty, trainer);
     EXPECT(GetMonData(&testParty[0], MON_DATA_MOVE1) != MOVE_NONE);
     Free(testParty);
+}
+
+TEST("trainerproc supports the additional settings of Tourmaline")
+{
+    const struct Trainer *trainer = GetTrainerStructFromId(17);
+    const struct TrainerExtra *extra = trainer->extra;
+    const struct TrainerMonExtra *mon = trainer->party[0].extra;
+
+    EXPECT_EQ(extra->start->effectCount, 2);
+    EXPECT_EQ(extra->start->effects[0].effect, TRAINER_EFFECT_RAIN);
+    EXPECT_EQ(extra->start->effects[0].value, TRAINER_EFFECT_ALWAYS);
+    EXPECT_EQ(extra->start->effects[1].effect, TRAINER_EFFECT_SPIKES);
+    EXPECT_EQ(extra->start->effects[1].value, 2);
+    EXPECT(extra->start->text != NULL);
+    EXPECT_EQ(extra->rewardCount, 2);
+    EXPECT_EQ(extra->rewards[0].item, ITEM_RARE_CANDY);
+    EXPECT_EQ(extra->rewards[0].count, 3);
+    EXPECT_EQ(extra->rewards[1].item, ITEM_NUGGET);
+    EXPECT_EQ(extra->rewards[1].count, 1);
+    EXPECT_EQ(extra->exp, 150);
+    EXPECT(extra->matchLevel && extra->healBefore && extra->healAfter);
+    EXPECT_EQ(extra->levelOffset, 2);
+
+    EXPECT_EQ(mon->types[0], TYPE_WATER);
+    EXPECT_EQ(mon->types[1], TYPE_DRAGON);
+    EXPECT_EQ(mon->maxHp, 200);
+    EXPECT_EQ(mon->entry->effects[0].effect, TRAINER_EFFECT_TRICK_ROOM);
+    EXPECT_EQ(mon->entry->effects[1].effect, TRAINER_EFFECT_HEAL_TEAM);
+    EXPECT(mon->entryOnce && mon->lastStand && mon->lastStandText != NULL);
+    EXPECT_EQ(mon->phaseCount, 2);
+    EXPECT_EQ(mon->phases[0].belowHp, 50);
+    EXPECT_EQ(mon->phases[0].effectCount, 2);
+    EXPECT_EQ(mon->phases[0].stages[0], 1);
+    EXPECT_EQ(mon->phases[0].stages[1], -1);
+    EXPECT_EQ(mon->phases[1].belowHp, 20);
+    EXPECT_EQ(mon->phases[1].ability, ABILITY_LEVITATE);
+    EXPECT_EQ(mon->phases[1].moves[0], MOVE_TACKLE);
+    EXPECT_EQ(mon->phases[1].moves[1], MOVE_U_TURN);
+    EXPECT_EQ(mon->phases[1].music, MUS_VS_WILD);
+
+    EXPECT_EQ(trainer->party[1].extra->types[0], TYPE_FIRE);
+    EXPECT_EQ(trainer->party[1].extra->types[1], TYPE_FIRE);
+    EXPECT(trainer->party[1].extra->entry == NULL);
 }

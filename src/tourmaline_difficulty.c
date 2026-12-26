@@ -94,12 +94,38 @@ static bool32 HasLevelUpMoves(struct Pokemon *mon)
     return TRUE;
 }
 
+// it evolves and learns moves as it would by levelling up
+void Tourmaline_SetTrainerMonLevel(struct Pokemon *mon, u32 level)
+{
+    u32 species = GetMonData(mon, MON_DATA_SPECIES);
+    u32 newSpecies = EvolveForLevel(species, level);
+    bool32 levelUpMoves = HasLevelUpMoves(mon);
+
+    if (newSpecies != species)
+    {
+        u8 name[POKEMON_NAME_BUFFER_SIZE];
+
+        // it takes the name of its new species, unless the trainer has given it one
+        GetMonData(mon, MON_DATA_NICKNAME, name);
+        SetMonData(mon, MON_DATA_SPECIES, &newSpecies);
+        if (!StringCompare(name, GetSpeciesName(species)))
+            SetMonData(mon, MON_DATA_NICKNAME, GetSpeciesName(newSpecies));
+    }
+    SetMonData(mon, MON_DATA_EXP, &gExperienceTables[gSpeciesInfo[newSpecies].growthRate][level]);
+    CalculateMonStats(mon);
+    if (levelUpMoves)
+    {
+        for (u32 i = 0; i < MAX_MON_MOVES; i++)
+            SetMonData(mon, MON_DATA_MOVE1 + i, &(u16){MOVE_NONE});
+        GiveMonInitialMoveset(mon);
+    }
+}
+
 // HARD: the trainer's Pokémon get the level of the player's strongest Pokémon.
 // EXTREME: one level more (at most 100).
 void Tourmaline_ScaleTrainerParty(struct Pokemon *party)
 {
-    u32 i, level, species, newSpecies;
-    bool32 levelUpMoves;
+    u32 i, level, species;
 
     if (!IsHardOrHarder())
         return;
@@ -122,27 +148,7 @@ void Tourmaline_ScaleTrainerParty(struct Pokemon *party)
         if (GetMonData(&party[i], MON_DATA_LEVEL) == level)
             continue;
 
-        levelUpMoves = HasLevelUpMoves(&party[i]);
-        newSpecies = EvolveForLevel(species, level);
-        if (newSpecies != species)
-        {
-            u8 name[POKEMON_NAME_BUFFER_SIZE];
-
-            // it takes the name of its new species, unless the trainer has given it one
-            GetMonData(&party[i], MON_DATA_NICKNAME, name);
-            SetMonData(&party[i], MON_DATA_SPECIES, &newSpecies);
-            if (!StringCompare(name, GetSpeciesName(species)))
-                SetMonData(&party[i], MON_DATA_NICKNAME, GetSpeciesName(newSpecies));
-        }
-        SetMonData(&party[i], MON_DATA_EXP, &gExperienceTables[gSpeciesInfo[newSpecies].growthRate][level]);
-        CalculateMonStats(&party[i]);
-        if (levelUpMoves)
-        {
-            u32 j;
-            for (j = 0; j < MAX_MON_MOVES; j++)
-                SetMonData(&party[i], MON_DATA_MOVE1 + j, &(u16){MOVE_NONE});
-            GiveMonInitialMoveset(&party[i]);
-        }
+        Tourmaline_SetTrainerMonLevel(&party[i], level);
     }
 }
 

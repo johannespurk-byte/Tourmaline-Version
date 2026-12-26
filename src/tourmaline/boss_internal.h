@@ -151,6 +151,10 @@ u32 GetStatus1(u32 status);
 bool32 AddStages(u32 battler, const s8 *stages);
 void SetStatAnim(s32 sum);
 bool32 PickAnim(u32 own, u32 normal);
+void SetStatus(u32 battler, u32 status1);
+bool32 SetBossWeather(u32 battler, u32 weather, u32 turns);
+bool32 SetBossTerrain(u32 battler, u32 terrain, u32 turns);
+bool32 SetBossRoom(u32 room, u32 turns);
 
 // ---- raid_battle.c
 bool32 RaidEndTurn(void);

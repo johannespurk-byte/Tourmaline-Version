@@ -14,6 +14,7 @@
 #include "battle_setup.h"
 #include "tourmaline_raid.h"
 #include "tourmaline_totem.h"
+#include "tourmaline_trainer.h"
 #include "tourmaline_difficulty.h"
 #include "battle_z_move.h"
 #include "battle_gimmick.h"
@@ -9975,6 +9976,7 @@ void CopyMonAbilityAndTypesToBattleMon(enum BattlerId battler, struct Pokemon *m
     gBattleMons[battler].types[0] = GetSpeciesType(gBattleMons[battler].species, 0);
     gBattleMons[battler].types[1] = GetSpeciesType(gBattleMons[battler].species, 1);
     gBattleMons[battler].types[2] = TYPE_MYSTERY;
+    Tourmaline_ApplyTrainerMonTypes(battler); // Tourmaline: "Types:" in the party files
 }
 
 void RecalcBattlerStats(enum BattlerId battler, struct Pokemon *mon, bool32 isDynamaxing)
@@ -9985,6 +9987,7 @@ void RecalcBattlerStats(enum BattlerId battler, struct Pokemon *mon, bool32 isDy
         CalculateMonStatsCont(mon, FALSE);
     else
         CalculateMonStats(mon);
+    Tourmaline_KeepTrainerMonHp(battler, mon, hp); // Tourmaline: "Max HP:" in the party files
 
     if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX && gChosenActionByBattler[battler] != B_ACTION_SWITCH)
     {

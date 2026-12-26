@@ -49,6 +49,13 @@ MEHR EINSTELLUNGEN FÜR DEN TRAINER (alle freiwillig, oben bei Name, Class ...)
                   Text Takes Critical Hit, Text Takes Super Effective Hit, Text First Loss,
                   Text Last Pokemon, Text Last Half HP, Text Last Low HP, Text Mega, Text Z Move, Text Dynamax, Text Tera,
                   Text Player Last Pokemon, Text Player Last Low HP
+  Start Effects   was zu Beginn des Kampfs gilt:  Rain / Tailwind 6 / Stealth Rock     (siehe EFFEKTE)
+  Start Text      der Satz dazu:  English | Deutsch
+  Reward          Items nach dem Sieg:  Rare Candy x3 / Nugget     (höchstens 6 verschiedene, je bis x99)
+  Exp             Erfahrung in Prozent, 1 bis 1000:  150% = anderthalbmal so viel
+  Match Level     +2 = sein stärkstes Pokémon ist 2 Level über deinem stärksten, die anderen behalten ihren Abstand.
+                  -50 bis +50. Er wird dadurch nie schwächer, als er hier steht.
+  Heal Before     Yes = dein Team wird vor dem Kampf geheilt      Heal After     Yes = und nach dem Kampf
 
 MEHR EINSTELLUNGEN FÜR EIN POKéMON (alle freiwillig, bei Ability, Level ...)
   Pre Status      Poison, Toxic, Burn, Paralysis, Sleep, Freeze, Frostbite oder Daze: So kommt es in den Kampf.
@@ -57,6 +64,20 @@ MEHR EINSTELLUNGEN FÜR EIN POKéMON (alle freiwillig, bei Ability, Level ...)
   Stat Boosts     +1 Atk / +2 Spe / -1 Def    Werte, sobald es in den Kampf kommt (Atk, Def, SpA, SpD, Spe, Acc, Eva oder All)
   Boost Once      Yes = nur beim ersten Mal, nicht nach jedem Einwechseln
   Boost Text      English | Deutsch           statt "... strotzt vor Kraft!"
+  Types           eigene Typen:  Water / Dragon     (höchstens 2, das Spiel sagt sie beim ersten Auftritt an)
+  Max HP          10 bis 1000: 200% = doppelt so viele KP
+  Entry Effects   was passiert, wenn es in den Kampf kommt:  Reflect / Sun     (siehe EFFEKTE)
+  Entry Text      der Satz dazu:  English | Deutsch
+  Entry Once      Yes = nur beim ersten Mal, nicht nach jedem Einwechseln
+  Last Stand      Yes = einmal übersteht es einen Treffer, der es besiegen würde, mit 1 KP (nicht: Abgangsbund, Abgesang)
+  Last Stand Text English | Deutsch
+  Phase HP        50% = ab hier gilt eine neue Phase. Bis zu 4, mit sinkenden Zahlen. Die Felder dahinter gehören zu ihr:
+    Phase Text      English | Deutsch
+    Phase Effects   Heal 25 / Magma Terrain             (siehe EFFEKTE)
+    Phase Boosts    +1 Atk / +1 Spe
+    Phase Ability   neue Fähigkeit, bis es ausgewechselt wird
+    Phase Moves     Outrage / Fire Blast                bis zu 4 neue Attacken, sie ersetzen die ersten Plätze
+    Phase Music     MUS_TM_VS_RAID_FINAL
 
   Beispiel:
     Swellow @ Choice Scarf
@@ -66,6 +87,40 @@ MEHR EINSTELLUNGEN FÜR EIN POKéMON (alle freiwillig, bei Ability, Level ...)
     Stat Boosts: +1 Spe
     - Facade
     - Brave Bird
+
+EFFEKTE (für Start Effects, Entry Effects und Phase Effects, höchstens 8 je Feld, getrennt mit " / ")
+  Mit einer Zahl dahinter: so viele Runden. Mit Always: bis etwas anderes sie ablöst. Ohne Angabe: 5 Runden, Tailwind 4.
+  Wetter          Rain, Sun, Sandstorm, Hail, Snow, Fog, Thunderstorm, Aurora, Eclipse
+  Felder          Grassy Terrain, Misty Terrain, Electric Terrain, Psychic Terrain, Toxic Terrain, Magma Terrain
+  Räume           Trick Room, Wonder Room, Magic Room
+  Eigene Seite    Reflect, Light Screen, Aurora Veil, Tailwind, Safeguard, Mist
+  Deine Seite     Stealth Rock, Spikes 1 bis 3, Toxic Spikes 1 bis 2, Sticky Web
+  Einmalig        Heal 25 (Prozent KP), Heal Team 50 (alle auf der Bank), Cure (Status weg), Haze (alle Werte auf normal),
+                  Clear Hazards (räumt seine eigene Seite auf), Focus Energy, Aqua Ring
+
+  Beispiel für einen Boss:
+    === TRAINER_MEIN_BOSS ===
+    Name: MARIN
+    Class: Swimmer M
+    Pic: Swimmer M
+    AI: Smart Trainer / Ace Pokemon
+    Match Level: +1
+    Start Effects: Rain Always / Stealth Rock
+    Start Text: The storm is mine! | Der Sturm gehört mir!
+    Reward: Rare Candy x3 / Mystic Water
+    Heal After: Yes
+
+    Kingdra @ Kingdranite
+    Ability: Swift Swim
+    Level: 40
+    Max HP: 150%
+    Last Stand: Yes
+    Phase HP: 50%
+    Phase Text: Now it gets serious! | Jetzt wird es ernst!
+    Phase Effects: Tailwind / Heal 20
+    Phase Boosts: +1 SpA
+    - Hydro Pump
+    - Dragon Pulse
 
 DIE RIVALEN haben für jeden Starter des Spielers ein eigenes Team:
   ohne Endung = Spieler hat Fernawn,  _FIRE = Spieler hat Kindlup,  _WATER = Spieler hat Gillkin.

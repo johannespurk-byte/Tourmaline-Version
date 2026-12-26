@@ -15,6 +15,8 @@ Dieser Guide erklärt die eigenen Funktionen von Pokémon Tourmaline:
 - die Geschichte der Insel mit dem Leuchtturm
 - das Festland mit Strand und Dorf
 
+Die ganze Geschichte Schritt für Schritt, mit allen Prüfungen, Raids, Totems, Trainern, Items und wilden Pokémon, steht im **[Story-Guide](STORY_GUIDE.md)**. Seine Tabellen schreibt `python3 dev_scripts/tourmaline/story_guide.py` aus den Spieldaten neu, `--check` prüft nur, ob sie noch stimmen.
+
 Die meisten Teile haben einen Abschnitt für Spieler und einen für Entwickler, die selbst etwas anlegen wollen. Nach jeder Änderung am Code wird das Spiel mit `make` neu gebaut.
 
 ## 1. Geheimcodes – für Spieler
@@ -293,7 +295,7 @@ Das Limit richtet sich nach den Orden:
 
 | Orden | Limit |
 |---|---|
-| keiner | 15 |
+| keiner | 17 |
 | 1 | 19 |
 | 2 | 24 |
 | 3 | 29 |
@@ -568,6 +570,12 @@ Die Teams stehen in `src/data/trainers_tourmaline.party`, in der Reihenfolge der
 | `Money: 5000` | Preisgeld |
 | `Level Scaling: No` | Die Level bleiben genau so, wie sie in der Datei stehen |
 | `Text Start: English \| Deutsch` | Was der Trainer zu Beginn sagt. `\n` ist eine neue Zeile |
+| `Start Effects: Rain Always / Stealth Rock` | Was vom ersten Zug an gilt (siehe Effekte) |
+| `Start Text: English \| Deutsch` | Der Satz dazu |
+| `Reward: Rare Candy x3 / Nugget` | Items nach dem Sieg, höchstens 6 verschiedene. Ist der Beutel voll, landen sie im PC |
+| `Exp: 150%` | Erfahrung, 1 bis 1000 Prozent |
+| `Match Level: +2` | Sein stärkstes Pokémon ist 2 Level über deinem stärksten, die anderen behalten ihren Abstand (-50 bis +50). Er wird nie schwächer, als er in der Datei steht |
+| `Heal Before: Yes` / `Heal After: Yes` | Dein Team wird vor oder nach dem Kampf geheilt |
 
 Weitere Texte: `Text First Critical Hit`, `Text First Super Effective Hit`, `Text First Knock Out`, `Text Takes Critical Hit`, `Text Takes Super Effective Hit`, `Text First Loss`, `Text Last Pokemon`, `Text Last Half HP`, `Text Last Low HP`, `Text Mega`, `Text Z Move`, `Text Dynamax`, `Text Tera`, `Text Player Last Pokemon`, `Text Player Last Low HP`.
 
@@ -580,6 +588,22 @@ Weitere Texte: `Text First Critical Hit`, `Text First Super Effective Hit`, `Tex
 | `Stat Boosts: +1 Atk / +2 Spe` | Werte-Boosts beim Einwechseln: `Atk`, `Def`, `SpA`, `SpD`, `Spe`, `Acc`, `Eva` oder `All`, von -6 bis +6 |
 | `Boost Once: Yes` | Nur beim ersten Einwechseln |
 | `Boost Text: English \| Deutsch` | Eigener Text statt „… strotzt vor Kraft!“ |
+| `Types: Water / Dragon` | Eigene Typen |
+| `Max HP: 200%` | Mehr oder weniger KP, 10 bis 1000 Prozent |
+| `Entry Effects: Reflect / Sun` | Was passiert, wenn es in den Kampf kommt (siehe Effekte). Dazu `Entry Text` und `Entry Once: Yes` |
+| `Last Stand: Yes` | Übersteht einmal einen Treffer, der es besiegen würde, mit 1 KP. Dazu `Last Stand Text` |
+| `Phase HP: 50%` | Ab hier beginnt eine neue Phase, bis zu vier mit sinkenden Zahlen. Danach folgen ihre Felder: `Phase Text`, `Phase Effects`, `Phase Boosts`, `Phase Ability`, `Phase Moves`, `Phase Music` |
+
+**Effekte** (höchstens 8 je Feld, getrennt mit ` / `). Eine Zahl dahinter sind die Runden, `Always` heißt: bis etwas anderes sie ablöst. Ohne Angabe sind es 5 Runden, bei `Tailwind` 4.
+
+| Art | Namen |
+|---|---|
+| Wetter | `Rain`, `Sun`, `Sandstorm`, `Hail`, `Snow`, `Fog`, `Thunderstorm`, `Aurora`, `Eclipse` |
+| Felder | `Grassy Terrain`, `Misty Terrain`, `Electric Terrain`, `Psychic Terrain`, `Toxic Terrain`, `Magma Terrain` |
+| Räume | `Trick Room`, `Wonder Room`, `Magic Room` |
+| Eigene Seite | `Reflect`, `Light Screen`, `Aurora Veil`, `Tailwind`, `Safeguard`, `Mist` |
+| Seite des Spielers | `Stealth Rock`, `Spikes 1` bis `3`, `Toxic Spikes 1` bis `2`, `Sticky Web` |
+| Einmalig | `Heal 25` (Prozent), `Heal Team 50` (die Bank), `Cure`, `Haze`, `Clear Hazards`, `Focus Energy`, `Aqua Ring` |
 
 ```
 Swellow @ Choice Scarf
@@ -589,6 +613,33 @@ Pre Status: Burn
 Stat Boosts: +1 Spe
 - Facade
 - Brave Bird
+```
+
+Ein Boss mit Phasen, einem letzten Aufbäumen und Belohnung:
+
+```
+=== TRAINER_MEIN_BOSS ===
+Name: MARIN
+Class: Swimmer M
+Pic: Swimmer M
+AI: Smart Trainer / Ace Pokemon
+Match Level: +1
+Start Effects: Rain Always / Stealth Rock
+Start Text: The storm is mine! | Der Sturm gehört mir!
+Reward: Rare Candy x3 / Mystic Water
+Heal After: Yes
+
+Kingdra @ Kingdranite
+Ability: Swift Swim
+Level: 40
+Max HP: 150%
+Last Stand: Yes
+Phase HP: 50%
+Phase Text: Now it gets serious! | Jetzt wird es ernst!
+Phase Effects: Tailwind / Heal 20
+Phase Boosts: +1 SpA
+- Hydro Pump
+- Dragon Pulse
 ```
 
 Tippfehler meldet `make` mit der Zeile. Der Code dazu: `tools/trainerproc/main.c` und `src/tourmaline/trainer_extras.c`.
