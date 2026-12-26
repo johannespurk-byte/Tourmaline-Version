@@ -1,3 +1,4 @@
+
 Debug_FlagsAndVarNotSetBattleConfigMessage::
 	lockall
 	message Debug_FlagsAndVarNotSetBattleConfigMessage_Text

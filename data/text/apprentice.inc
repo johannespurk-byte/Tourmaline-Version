@@ -1,3 +1,4 @@
+
 gText_ApprenticeChallenge0::
 	.string "Um, I'm {STR_VAR_1}'s no. {STR_VAR_2} apprentice.\n"
 	.string "Snivel… This tension is getting to me…$"

@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Mega Fenrigore", "Mega-Fenrigore"),
-    .places = { { MAP_ROUTE121, 7, 9 } },
+    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
     .time = BOSS_TIME_NIGHT,      // nur abends und nachts
     .look = BOSS_LOOK_MEGA,
     .minBadges = 5,

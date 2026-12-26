@@ -1,16 +1,12 @@
+
 gText_HowMayIServeYou::
-	tm_de 6326
+	tm_de 1559
 	.string "Welcome!\p"
 	.string "How may I serve you?$"
 
 gText_PleaseComeAgain::
-	tm_de 6357
+	tm_de 1582
 	.string "Please come again!$"
-
-gText_PlayerWhatCanIDoForYou::
-	tm_de 6355
-	.string "{PLAYER}{KUN}, welcome!\p"
-	.string "What can I do for you?$"
 
 Pokemart_DefaultItemList::
 	.2byte ITEM_ULTRA_BALL

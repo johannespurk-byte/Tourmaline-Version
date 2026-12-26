@@ -187,65 +187,65 @@ CoraliaIsle_Lighthouse_Signal_EventScript_Window::
 	end
 
 CoraliaIsle_Lighthouse_Signal_Text_Console:
-	tm_de 612
+	tm_de 408
 	.string "“SIGNAL LAMPS. Out at sea, somebody\n"
 	.string "is asking a question. Watch, and\l"
 	.string "answer in the same order!”\p"
 	.string "Start?$"
 
 CoraliaIsle_Lighthouse_Signal_Text_Longer:
-	tm_de 619
+	tm_de 415
 	.string "Correct! The ship asks a longer\n"
 	.string "question.$"
 
 CoraliaIsle_Lighthouse_Signal_Text_WrongLamp:
-	tm_de 623
+	tm_de 419
 	.string "The ship honks twice. That means:\n"
 	.string "“I beg your pardon?”\p"
 	.string "Start again at the console.$"
 
 CoraliaIsle_Lighthouse_Signal_Text_ShipAnswers:
-	tm_de 621
+	tm_de 417
 	.string "A long, deep tone comes from the\n"
 	.string "sea: “Thank you, lighthouse!”\p"
 	.string "The lock on the stairs has been\n"
 	.string "listening, too.$"
 
 CoraliaIsle_Lighthouse_Signal_Text_Answered:
-	tm_de 611
+	tm_de 407
 	.string "All ships have received their\n"
 	.string "answer.$"
 
 CoraliaIsle_Lighthouse_Signal_Text_GateClosed:
-	tm_de 614
+	tm_de 410
 	.string "A gate with four little lamps: red,\n"
 	.string "blue, green, yellow. They're\l"
 	.string "waiting for a signal.$"
 
 CoraliaIsle_Lighthouse_Signal_Text_GateOpen:
-	tm_de 615
+	tm_de 411
 	.string "The way up is open!$"
 
 CoraliaIsle_Lighthouse_Signal_Text_Shelf:
-	tm_de 620
+	tm_de 416
 	.string "“The Language of Lamps”, “Who Is\n"
 	.string "Honking There?”, “1000 Ships and\l"
 	.string "Their Captains”…$"
 
 CoraliaIsle_Lighthouse_Signal_Text_Crate:
-	tm_de 613
+	tm_de 409
 	.string "Spare bulbs in red, blue, green and\n"
 	.string "yellow. The purple ones are\l"
 	.string "missing.$"
 
 CoraliaIsle_Lighthouse_Signal_Text_Window:
-	tm_de 622
+	tm_de 418
 	.string "Far out, a ship is waiting. It has\n"
 	.string "slowed down, because it can't tell\l"
 	.string "day from night any more.$"
 
 CoraliaIsle_Lighthouse_Signal_Text_GruntIntro:
-	tm_de 618
+	tm_de 414
 	.string "Stop! SOLARA and HELIO are on the\n"
 	.string "roof, and they must not be\l"
 	.string "disturbed while they're making\l"
@@ -254,11 +254,11 @@ CoraliaIsle_Lighthouse_Signal_Text_GruntIntro:
 	.string "stairs. And I never go out!$"
 
 CoraliaIsle_Lighthouse_Signal_Text_GruntDefeat:
-	tm_de 617
+	tm_de 413
 	.string "Flicker… flicker… pop.$"
 
 CoraliaIsle_Lighthouse_Signal_Text_GruntAfter:
-	tm_de 616
+	tm_de 412
 	.string "I haven't slept for three days,\n"
 	.string "because it's always so bright. Tell\l"
 	.string "nobody, but… I miss the night a\l"

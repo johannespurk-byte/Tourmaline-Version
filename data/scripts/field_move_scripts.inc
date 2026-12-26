@@ -1,15 +1,4 @@
-@ Interact with cuttable tree
-EventScript_CutTree::
-	lockall
-	checkfieldmove FIELD_MOVE_CUT, TRUE
-	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CheckTreeCantCut
-	setfieldeffectargument 0, VAR_RESULT
-	bufferpartymonnick STR_VAR_1, VAR_RESULT
-	buffermovename STR_VAR_2, MOVE_CUT
-	msgbox Text_WantToCut, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, EventScript_CancelCut
-	msgbox Text_MonUsedFieldMove, MSGBOX_DEFAULT
-	closemessage
+
 EventScript_CutTreeCommon:
 	isfollowerfieldmoveuser VAR_0x8004
 	setfieldeffectargument 3, VAR_0x8004 @ skip pose if so
@@ -33,49 +22,14 @@ Movement_CutTreeDown:
 	cut_tree
 	step_end
 
-EventScript_CheckTreeCantCut::
-	msgbox Text_CantCut, MSGBOX_DEFAULT
-	releaseall
-	end
-
-EventScript_CancelCut::
-	closemessage
-	releaseall
-	end
-
-Text_WantToCut:
-	tm_de 5889
-	.string "This tree looks like it can be\n"
-	.string "CUT down!\p"
-	.string "Would you like to CUT it?$"
-
 Text_MonUsedFieldMove:
-	tm_de 5855
+	tm_de 1291
 	.string "{STR_VAR_1} used {STR_VAR_2}!$"
-
-Text_CantCut:
-	tm_de 5822
-	.string "This tree looks like it can be\n"
-	.string "CUT down!$"
 
 @ Use rock smash from party menu
 EventScript_UseRockSmash::
 	lockall
 	goto EventScript_RockSmashCommon
-
-@ Interact with smashable rock
-EventScript_RockSmash::
-	lockall
-	checkfieldmove FIELD_MOVE_ROCK_SMASH, TRUE
-	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantSmashRock
-	setfieldeffectargument 0, VAR_RESULT
-	copyvar VAR_0x8006, VAR_RESULT
-	bufferpartymonnick STR_VAR_1, VAR_RESULT
-	buffermovename STR_VAR_2, MOVE_ROCK_SMASH
-	msgbox Text_WantToSmash, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, EventScript_CancelSmash
-	msgbox Text_MonUsedFieldMove, MSGBOX_DEFAULT
-	closemessage
 EventScript_RockSmashCommon:
 	@ check if follower should use the field move
 	isfollowerfieldmoveuser VAR_0x8004
@@ -221,40 +175,6 @@ Movement_SmashRock:
 	rock_smash_break
 	step_end
 
-EventScript_CantSmashRock::
-	msgbox Text_CantSmash, MSGBOX_DEFAULT
-	releaseall
-	end
-
-EventScript_CancelSmash::
-	closemessage
-	releaseall
-	end
-
-Text_WantToSmash:
-	tm_de 5892
-	.string "This rock appears to be breakable.\n"
-	.string "Would you like to use ROCK SMASH?$"
-
-Text_CantSmash:
-	tm_de 5825
-	.string "It's a rugged rock, but a POKéMON\n"
-	.string "may be able to smash it.$"
-
-EventScript_StrengthBoulder::
-	lockall
-	goto_if_set FLAG_SYS_USE_STRENGTH, EventScript_CheckActivatedBoulder
-	checkfieldmove FIELD_MOVE_STRENGTH, TRUE
-	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantStrength
-	setfieldeffectargument 0, VAR_RESULT
-	msgbox Text_WantToStrength, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, EventScript_CancelStrength
-	closemessage
-	dofieldeffect FLDEFF_USE_STRENGTH
-	waitstate
-	goto EventScript_ActivateStrength
-	end
-
 EventScript_UseStrength::
 	lockall
 	dofieldeffect FLDEFF_USE_STRENGTH
@@ -268,42 +188,11 @@ EventScript_ActivateStrength::
 	releaseall
 	end
 
-EventScript_CantStrength::
-	msgbox Text_CantStrength, MSGBOX_DEFAULT
-	releaseall
-	end
-
-EventScript_CheckActivatedBoulder::
-	msgbox Text_StrengthActivated, MSGBOX_DEFAULT
-	releaseall
-	end
-
-EventScript_CancelStrength::
-	closemessage
-	releaseall
-	end
-
-Text_WantToStrength:
-	tm_de 5893
-	.string "It's a big boulder, but a POKéMON\n"
-	.string "may be able to push it aside.\p"
-	.string "Would you like to use STRENGTH?$"
-
 Text_MonUsedStrength:
-	tm_de 5857
+	tm_de 1293
 	.string "{STR_VAR_1} used STRENGTH!\p"
 	.string "{STR_VAR_1}'s STRENGTH made it\n"
 	.string "possible to move boulders around!$"
-
-Text_CantStrength:
-	tm_de 5826
-	.string "It's a big boulder, but a POKéMON\n"
-	.string "may be able to push it aside.$"
-
-Text_StrengthActivated:
-	tm_de 5878
-	.string "STRENGTH made it possible to move\n"
-	.string "boulders around.$"
 
 EventScript_UseWaterfall::
 	lockall
@@ -330,17 +219,17 @@ EventScript_EndWaterfall::
 	end
 
 Text_CantWaterfall:
-	tm_de 5828
+	tm_de 1284
 	.string "A wall of water is crashing down with\n"
 	.string "a mighty roar.$"
 
 Text_WantToWaterfall:
-	tm_de 5895
+	tm_de 1310
 	.string "It's a large waterfall.\n"
 	.string "Would you like to use WATERFALL?$"
 
 Text_MonUsedWaterfall:
-	tm_de 5858
+	tm_de 1294
 	.string "{STR_VAR_1} used WATERFALL.$"
 
 EventScript_UseDive::
@@ -427,26 +316,26 @@ EventScript_UseCutGrass::
 	goto EventScript_CutGrassCommon
 
 Text_CantDive:
-	tm_de 5823
+	tm_de 1281
 	.string "The sea is deep here. A POKéMON\n"
 	.string "may be able to go underwater.$"
 
 Text_WantToDive:
-	tm_de 5890
+	tm_de 1307
 	.string "The sea is deep here.\n"
 	.string "Would you like to use DIVE?$"
 
 Text_MonUsedDive:
-	tm_de 5854
+	tm_de 1290
 	.string "{STR_VAR_1} used DIVE.$"
 
 Text_CantSurface:
-	tm_de 5827
+	tm_de 1283
 	.string "Light is filtering down from above.\n"
 	.string "A POKéMON may be able to surface.$"
 
 Text_WantToSurface:
-	tm_de 5894
+	tm_de 1309
 	.string "Light is filtering down from above.\n"
 	.string "Would you like to use DIVE?$"
 
@@ -455,7 +344,7 @@ EventScript_FailSweetScent::
 	end
 
 Text_FailSweetScent:
-	tm_de 5844
+	tm_de 1288
 	.string "Looks like there's nothing here…$"
 
 EventScript_UseDefog::
@@ -498,15 +387,15 @@ EventScript_EndRockClimb::
 	end
 
 Text_WantToRockClimb:
-	tm_de 5891
+	tm_de 1308
 	.string "The cliff is steep.\n"
 	.string "Would you like to use Rock Climb?$"
 
 Text_MonUsedRockClimb:
-	tm_de 5856
+	tm_de 1292
 	.string "{STR_VAR_1} used Rock Climb!$"
 
 Text_CantRockClimb:
-	tm_de 5824
+	tm_de 1282
 	.string "The cliff is steep.\n"
 	.string "A Pokémon may be able to climb it.$"

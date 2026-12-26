@@ -1,3 +1,4 @@
+
 Std_MsgboxNPC:
 	lock
 	faceplayer
@@ -64,9 +65,6 @@ Std_MsgboxGetPoints:
 Std_MsgboxPokenav:
 	pokenavcall NULL
 	waitmessage
-	return
-
-EventScript_UnusedReturn:
 	return
 
 Common_EventScript_SaveGame::

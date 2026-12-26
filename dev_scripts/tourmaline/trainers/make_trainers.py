@@ -107,7 +107,8 @@ def size(level, cls):
 
 
 # ------------------------------------------------------------------ who else is in the team
-used = collections.Counter()
+# how often each line was used by the trainers of HOENN; they are gone, but the teams of ETERNIA were chosen with these numbers and shall stay
+used = collections.Counter(json.load(open(os.path.join(HERE, 'used_before.json'))))
 MAPS = collections.defaultdict(list)
 import glob
 for f in glob.glob('data/maps/*/scripts.inc'):
@@ -143,8 +144,7 @@ def fillers(base, cls, name, level, core):
     return out
 
 
-GYM_TYPE = {'ROCK': ['RustboroCity_Gym'], 'FIGHTING': ['DewfordTown_Gym'], 'ELECTRIC': ['MauvilleCity_Gym'], 'FIRE': ['LavaridgeTown_Gym'], 'NORMAL': ['PetalburgCity_Gym'], 'FLYING': ['FortreeCity_Gym'],
-            'PSYCHIC': ['MossdeepCity_Gym'], 'WATER': ['SootopolisCity_Gym'], 'BUG': ['Mossgrove_Gym']}
+GYM_TYPE = {'BUG': ['Mossgrove_Gym']}
 RARE = {'isMythical', 'isRestrictedLegendary', 'isSubLegendary', 'isParadox', 'isUltraBeast', 'isMegaEvolution', 'isPrimalReversion', 'isTeraForm', 'isTotem', 'isUltraBurst'}
 STARTERS = set('BULBASAUR CHARMANDER SQUIRTLE CHIKORITA CYNDAQUIL TOTODILE TREECKO TORCHIC MUDKIP TURTWIG CHIMCHAR PIPLUP SNIVY TEPIG OSHAWOTT CHESPIN FENNEKIN FROAKIE ROWLET LITTEN POPPLIO GROOKEY SCORBUNNY SOBBLE SPRIGATITO FUECOCO QUAXLY FERNAWN KINDLUP GILLKIN'.split())
 
@@ -339,7 +339,8 @@ def main():
                 out.append(write(name, *normal(name, base, cls, head, mons, double))); count['trainer'] += 1
             if tail:
                 out.append(tail)
-        open(path, 'w').write(''.join(out).rstrip('\n') + '\n')
+        text = ''.join(out).rstrip('\n') + '\n'
+        open(path, 'w').write(text if blocks[-1][2] else text + '\n') # a TRAINER without POKéMON needs an empty line at the end
     print(dict(count))
 
 

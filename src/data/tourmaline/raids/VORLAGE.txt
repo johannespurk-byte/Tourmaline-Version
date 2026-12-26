@@ -5,7 +5,7 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Mega Absol", "Mega-Absol"),       // Texte immer: erst Englisch, dann Deutsch
-    .places = { { MAP_ROUTE102, 20, 8 }, { MAP_ROUTE103, 30, 10 } }, // Karte, x, y (bis zu 4 Orte)
+    .places = { { MAP_PALMERA_BEACH, 33, 20 }, { MAP_PALMERA_BEACH, 19, 22 } }, // Karte, x, y (bis zu 4 Orte)
     .onePlacePerDay = TRUE,                 // jeden Tag nur an einem der Orte; weglassen = an allen
     .look = BOSS_LOOK_MEGA,                 // _POKEMON (der Boss selbst), _DEN, _MEGA, _TERA, _DYNAMAX
     .movement = MOVEMENT_TYPE_WALK_IN_PLACE_DOWN, // wie er sich auf der Karte bewegt; weglassen = so

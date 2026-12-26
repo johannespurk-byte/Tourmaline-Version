@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ES STEHT
     NAME("Totem Camerupt", "Totem-Camerupt"),
-    .places = { { MAP_FIERY_PATH, 25, 22 } },
+    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
     .look = BOSS_LOOK_POKEMON,
 
     // ==== 2. DAS POKÉMON

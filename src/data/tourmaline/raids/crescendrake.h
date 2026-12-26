@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Mega Crescendrake", "Mega-Crescendrake"),
-    .places = { { MAP_METEOR_FALLS_1F_1R, 10, 21 } },
+    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
     .look = BOSS_LOOK_MEGA,
     .minBadges = 6,
     .showLocked = TRUE,

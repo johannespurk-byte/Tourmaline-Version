@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Mega Absol", "Mega-Absol"),
-    .places = { { MAP_ROUTE113, 56, 10 }, { MAP_ROUTE114, 12, 71 }, { MAP_ROUTE120, 23, 5 } },
+    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
     .onePlacePerDay = TRUE,       // jeden Tag an einem anderen dieser Orte
     .look = BOSS_LOOK_MEGA,
     .minBadges = 4,

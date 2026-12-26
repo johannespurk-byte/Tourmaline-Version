@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Mega Mewtwo", "Mega-Mewtu"),
-    .places = { { MAP_VICTORY_ROAD_1F, 21, 23 } },
+    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
     .look = BOSS_LOOK_POKEMON,
     .minBadges = 8,
     .showLocked = TRUE,

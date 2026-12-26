@@ -1,22 +1,13 @@
+
 Debug_MessageEnd:
 	waitmessage
 	waitbuttonpress
 	releaseall
 	end
 
-Debug_ShowFieldMessageStringVar4::
-	special ShowFieldMessageStringVar4
-	goto Debug_MessageEnd
-
 Debug_CheatStart::
 	setflag FLAG_SYS_POKEMON_GET
-	setflag FLAG_RESCUED_BIRCH
-	setflag FLAG_HIDE_ROUTE_101_BIRCH_ZIGZAGOON_BATTLE
 	setflag FLAG_ADVENTURE_STARTED
-	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH
-	setflag FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG
-	setvar VAR_BIRCH_LAB_STATE, 2
-	setvar VAR_ROUTE101_STATE, 3
 	givemon SPECIES_FERNAWN, 20, ITEM_NONE
 	givemon SPECIES_KINDLUP, 20, ITEM_NONE
 	givemon SPECIES_GILLKIN, 20, ITEM_NONE
@@ -30,16 +21,8 @@ Debug_CheatStart::
 	special EnableNationalPokedex
 	setflag FLAG_RECEIVED_RUNNING_SHOES
 	setflag FLAG_SYS_B_DASH
-	setvar VAR_LITTLEROOT_TOWN_STATE, 4 @ 4: Received Running Shoes
-	setvar VAR_LITTLEROOT_INTRO_STATE, 7 @ 7: Told to go meet rival
-	setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 2 @ 2: Met Rival's Mom (and is corresponding gender)
-	setvar VAR_LITTLEROOT_HOUSES_STATE_MAY, 2 @ 2: Met Rival's Mom (and is corresponding gender)
-	setvar VAR_LITTLEROOT_RIVAL_STATE, 4 @ 4: Received Pokedex
 	setflag FLAG_RECEIVED_BIKE
 	additem ITEM_ACRO_BIKE
-	setvar VAR_BRINEY_HOUSE_STATE, 1
-	setvar VAR_ROUTE116_STATE, 2
-	setflag FLAG_HIDE_ROUTE_116_MR_BRINEY
 	setflag FLAG_BADGE01_GET
 	setflag FLAG_BADGE02_GET
 	setflag FLAG_BADGE03_GET
@@ -48,85 +31,6 @@ Debug_CheatStart::
 	setflag FLAG_BADGE06_GET
 	setflag FLAG_BADGE07_GET
 	setflag FLAG_BADGE08_GET
-	setflag FLAG_VISITED_LITTLEROOT_TOWN
-	setflag FLAG_VISITED_OLDALE_TOWN
-	setflag FLAG_VISITED_DEWFORD_TOWN
-	setflag FLAG_VISITED_LAVARIDGE_TOWN
-	setflag FLAG_VISITED_FALLARBOR_TOWN
-	setflag FLAG_VISITED_VERDANTURF_TOWN
-	setflag FLAG_VISITED_PACIFIDLOG_TOWN
-	setflag FLAG_VISITED_PETALBURG_CITY
-	setflag FLAG_VISITED_SLATEPORT_CITY
-	setflag FLAG_VISITED_MAUVILLE_CITY
-	setflag FLAG_VISITED_RUSTBORO_CITY
-	setflag FLAG_VISITED_FORTREE_CITY
-	setflag FLAG_VISITED_LILYCOVE_CITY
-	setflag FLAG_VISITED_MOSSDEEP_CITY
-	setflag FLAG_VISITED_SOOTOPOLIS_CITY
-	setflag FLAG_VISITED_EVER_GRANDE_CITY
-	setflag FLAG_LANDMARK_POKEMON_LEAGUE
-	setflag FLAG_LANDMARK_BATTLE_FRONTIER
-	clearflag FLAG_HIDE_BRINEYS_HOUSE_MR_BRINEY
-	clearflag FLAG_HIDE_BRINEYS_HOUSE_PEEKO
-	release
-	end
-
-Debug_CheatStartFrlg::
-	setflag FLAG_SYS_POKEMON_GET
-	setflag FLAG_PALLET_LADY_NOT_BLOCKING_SIGN
-	setflag FLAG_OPENED_START_MENU
-	setflag FLAG_VISITED_OAKS_LAB
-	setflag FLAG_BEAT_RIVAL_IN_OAKS_LAB
-	givemon SPECIES_BULBASAUR, 20, ITEM_NONE
-	givemon SPECIES_CHARMANDER, 20, ITEM_NONE
-	givemon SPECIES_SQUIRTLE, 20, ITEM_NONE
-	givemon SPECIES_PSYDUCK, 20, ITEM_NONE, move1 = MOVE_SURF, move2 = MOVE_WATERFALL, move3 = MOVE_STRENGTH, move4 = MOVE_ROCK_SMASH
-	givemon SPECIES_FARFETCHD, 20, ITEM_NONE, move1 = MOVE_FLY, move2 = MOVE_CUT, move3 = MOVE_FLASH, move4 = MOVE_FURY_ATTACK
-	clearflag FLAG_HIDE_OAK_IN_HIS_LAB
-	setflag FLAG_HIDE_RIVAL_IN_LAB
-	setvar VAR_MAP_SCENE_PALLET_TOWN_OAK, 1 @ prevents Oak scene when trying to enter Route 1
-	setflag FLAG_SYS_POKEDEX_GET
-	special SetUnlockedPokedexFlags
-	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 6 @ state after handing in parcel and getting pokedex
-	setvar VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 2
-	setvar VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 1
-	setvar VAR_MAP_SCENE_PALLET_TOWN_RIVALS_HOUSE, 1
-	setvar VAR_MAP_SCENE_ROUTE22, 1
-	setvar VAR_MAP_SCENE_POKEMON_CENTER_TEALA, 1 @ end
-	setflag FLAG_SYS_NATIONAL_DEX
-	special EnableNationalPokedex
-	setflag FLAG_SYS_B_DASH
-	setflag FLAG_BADGE01_GET
-	setflag FLAG_BADGE02_GET
-	setflag FLAG_BADGE03_GET
-	setflag FLAG_BADGE04_GET
-	setflag FLAG_BADGE05_GET
-	setflag FLAG_BADGE06_GET
-	setflag FLAG_BADGE07_GET
-	setflag FLAG_BADGE08_GET
-	setflag FLAG_GOT_BIKE_VOUCHER
-	setflag FLAG_GOT_BICYCLE
-	additem ITEM_BICYCLE
-	setflag FLAG_WORLD_MAP_PALLET_TOWN
-	setflag FLAG_WORLD_MAP_VIRIDIAN_CITY
-	setflag FLAG_WORLD_MAP_PEWTER_CITY
-	setflag FLAG_WORLD_MAP_ROUTE4_POKEMON_CENTER_1F
-	setflag FLAG_WORLD_MAP_CERULEAN_CITY
-	setflag FLAG_WORLD_MAP_VERMILION_CITY
-	setflag FLAG_WORLD_MAP_ROUTE10_POKEMON_CENTER_1F
-	setflag FLAG_WORLD_MAP_LAVENDER_TOWN
-	setflag FLAG_WORLD_MAP_CELADON_CITY
-	setflag FLAG_WORLD_MAP_FUCHSIA_CITY
-	setflag FLAG_WORLD_MAP_SAFFRON_CITY
-	setflag FLAG_WORLD_MAP_CINNABAR_ISLAND
-	setflag FLAG_WORLD_MAP_INDIGO_PLATEAU_EXTERIOR
-	setflag FLAG_WORLD_MAP_ONE_ISLAND
-	setflag FLAG_WORLD_MAP_TWO_ISLAND
-	setflag FLAG_WORLD_MAP_THREE_ISLAND
-	setflag FLAG_WORLD_MAP_FOUR_ISLAND
-	setflag FLAG_WORLD_MAP_FIVE_ISLAND
-	setflag FLAG_WORLD_MAP_SIX_ISLAND
-	setflag FLAG_WORLD_MAP_SEVEN_ISLAND
 	release
 	end
 
@@ -353,11 +257,6 @@ Debug_Follower_NPC_Event_Script::
 
 Debug_Follower_NPC_Test_Message:
 	.string "This is a Follower NPC test.$"
-
-Debug_EventScript_Steven_Multi::
-	call MossdeepCity_SpaceCenter_2F_EventScript_ChoosePartyForMultiBattle
-	release
-	end
 
 Debug_EventScript_WallyTutorial::
 	special SavePlayerParty
@@ -605,9 +504,6 @@ Debug_EventScript_InflictStatus1_Text_Freeze:
 
 Debug_EventScript_InflictStatus1_Text_Frostbite:
 	.string "Frostbite$"
-
-Debug_EventScript_InflictStatus1_Text_KO:
-	.string "KO$"
 
 Debug_EventScript_ChangeNature_Text_Hardy:
 	.string "Hardy$"

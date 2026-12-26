@@ -435,16 +435,7 @@ write_scripts(SOUTH, r'''
 	lock
 	faceplayer
 	call_if_ge VAR_CORALIA_TOWER, 15, @@_EventScript_AskPalmera
-	goto_if_lt VAR_CORALIA_STATE, 3, @@_EventScript_StayHere
-	call @@_EventScript_AskTrip
-	goto_if_eq VAR_RESULT, NO, @@_EventScript_StayHere
-	msgbox @@_Text_AllAboard, MSGBOX_DEFAULT
-	closemessage
-	call CoraliaIsle_EventScript_ShipSounds
-	warp MAP_LITTLEROOT_TOWN, 9, 11
-	waitstate
-	release
-	end
+	goto @@_EventScript_StayHere
 
 @@_EventScript_AskPalmera::
 	msgbox @@_Text_Palmera, MSGBOX_YESNO
@@ -458,16 +449,12 @@ write_scripts(SOUTH, r'''
 	waitstate
 	end
 
-@@_EventScript_AskTrip::
-	msgbox @@_Text_Trip, MSGBOX_YESNO
-	return
-
 @@_EventScript_StayHere::
 	msgbox @@_Text_StayHere, MSGBOX_DEFAULT
 	release
 	end
 
-@ the waves carry the boat away; used by the sailor in LITTLEROOT, too
+@ the waves carry the boat away
 CoraliaIsle_EventScript_ShipSounds::
 	playse SE_SHIP
 	fadescreen FADE_TO_BLACK
@@ -478,7 +465,6 @@ CoraliaIsle_EventScript_ShipSounds::
     ''.join(cry('Krabby%d' % i, 'KRABBY') for i in (1, 2, 3)) + cry('Wingull', 'WINGULL') + talk('PlayerOne', 'PlayerTwo', 'Tuber', 'Lifeguard', 'Customer', 'Gentleman') + read('SignPier', 'Castle'), [
 ] + finale.PIER_TEXTS + [
     ('Palmera', "Ahoy, {PLAYER}! The sea is calm, and the wind is blowing towards the mainland.\\pShall we sail to PALMERA?", "Ahoi, {PLAYER}! Die See ist ruhig, und der Wind weht zum Festland.\\pWollen wir nach PALMERA fahren?"),
-    ('Trip', "Ahoy, {PLAYER}! Shall I take you to LITTLEROOT TOWN?", "Ahoi, {PLAYER}! Soll ich dich nach WURZELHEIM bringen?"),
     ('AllAboard', "All aboard! Cast off!", "Alle Mann an Bord! Leinen los!"),
     ('StayHere', "Enjoy the sun a bit longer. I'm not going anywhere.", "Dann genieß noch ein bisschen die Sonne. Ich laufe dir nicht weg."),
     ('FireOut', "A camp fire, neatly stacked. Only cold ashes are left from last night.\\pIt will be lit again in the evening.", "Eine Feuerstelle, ordentlich aufgeschichtet. Von gestern Nacht ist nur kalte Asche übrig.\\pAm Abend wird sie wieder angezündet."),
@@ -697,7 +683,7 @@ write_scripts(PC1, r'''
     ('Planter', "Berry bushes. A little sign says: “For hungry POKéMON”", "Beerensträucher. Auf einem Schildchen steht: “Für hungrige POKéMON”"),
     ('Hiker', "The smell of moss and fresh wood… I came for a night and I've been here for a week!", "Dieser Duft nach Moos und frischem Holz… Ich wollte eine Nacht bleiben, jetzt ist es schon eine Woche!"),
     ('Twin', "My sister lives on the coast. We wave at each other with lamps at night!", "Meine Schwester wohnt an der Küste. Nachts winken wir uns mit Lampen zu!")])
-raw = open(M + 'OldaleTown_PokemonCenter_2F/map.json').read().replace('MAP_OLDALE_TOWN_POKEMON_CENTER', 'MAP_MOSSGROVE_POKEMON_CENTER').replace('OldaleTown_', 'Mossgrove_').replace('MAPSEC_OLDALE_TOWN', 'MAPSEC_MOSSGROVE')
+raw = open('dev_scripts/tourmaline/island/pokemon_center_2f.json').read().replace('@TOWN@', 'MOSSGROVE').replace('@Town@', 'Mossgrove')
 os.makedirs(M + PC2, exist_ok=True)
 open(M + PC2 + '/map.json', 'w').write(raw)
 write_scripts(PC2, r'''

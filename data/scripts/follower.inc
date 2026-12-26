@@ -1,17 +1,7 @@
+
 gText_FollowerLovesYou::
-	tm_de 6322
+	tm_de 1555
 	.string "{STR_VAR_1} is regarding you with\nadoration!$"
-
-gText_FollowerLostInThought::
-	tm_de 6321
-	.string "{STR_VAR_1} seems lost in thought.$"
-
-gText_FollowerDefault::
-	.string "ERROR 404: Script not found.$"
-
-gText_WantsToFly::
-	tm_de 6386
-	.string "{STR_VAR_1} looks up at the\nsky restlessly.\pWould you like to use FLY?$"
 
 EventScript_Follower::
 	lock
@@ -40,27 +30,8 @@ EventScript_FollowerGenericSkipFace:
 	waitbuttonpress
 	return
 
-EventScript_FollowerJump::
-	faceplayer
-	applymovement OBJ_EVENT_ID_FOLLOWER, FollowerSplashMovement
-	waitmovement OBJ_EVENT_ID_FOLLOWER
-	waitfieldeffect FLDEFF_EMOTE
-	message 0x0
-	waitmessage
-	waitbuttonpress
-	return
-
 EnterPokeballMovement::
 	enter_pokeball
-	step_end
-
-@ Movement scripts below, movements are defined in movement.inc
-
-FollowerSplashMovement::
-	jump_in_place_down
-	delay_4
-	jump_in_place_down
-	face_player
 	step_end
 
 FollowerShiverVerticalMovement:
@@ -99,38 +70,6 @@ FollowerSkippingMovement:
 	jump_in_place_down
 	delay_4
 	jump_in_place_down
-	unlock_facing_direction
-	step_end
-
-FollowerJumpOnPlayerNorth:
-	jump_up
-	delay_4
-	lock_facing_direction
-	walk_fast_down
-	unlock_facing_direction
-	step_end
-
-FollowerJumpOnPlayerSouth:
-	jump_down
-	delay_4
-	lock_facing_direction
-	walk_fast_up
-	unlock_facing_direction
-	step_end
-
-FollowerJumpOnPlayerEast:
-	jump_right
-	delay_4
-	lock_facing_direction
-	walk_fast_left
-	unlock_facing_direction
-	step_end
-
-FollowerJumpOnPlayerWest:
-	jump_left
-	delay_4
-	lock_facing_direction
-	walk_fast_right
 	unlock_facing_direction
 	step_end
 
@@ -210,54 +149,6 @@ FollowerGetCloserWest:
 	unlock_facing_direction
 	step_end
 
-FollowerPokeNorth:
-	walk_faster_up
-	delay_8
-	lock_facing_direction
-	walk_faster_down
-	delay_4
-	walk_faster_up
-	delay_4
-	walk_faster_down
-	unlock_facing_direction
-	step_end
-
-FollowerPokeSouth:
-	walk_faster_down
-	delay_8
-	lock_facing_direction
-	walk_faster_up
-	delay_4
-	walk_faster_down
-	delay_4
-	walk_faster_up
-	unlock_facing_direction
-	step_end
-
-FollowerPokeEast:
-	walk_faster_right
-	delay_8
-	lock_facing_direction
-	walk_faster_left
-	delay_4
-	walk_faster_right
-	delay_4
-	walk_faster_left
-	unlock_facing_direction
-	step_end
-
-FollowerPokeWest:
-	walk_faster_left
-	delay_8
-	lock_facing_direction
-	walk_faster_right
-	delay_4
-	walk_faster_left
-	delay_4
-	walk_faster_right
-	unlock_facing_direction
-	step_end
-
 FollowerLookAround:
 	face_away_player
 	delay_16
@@ -287,29 +178,12 @@ FollowerLookAwayBark:
 	unlock_facing_direction
 	step_end
 
-FollowerLookAwayPokeG:
-	face_away_player
-	lock_facing_direction
-	walk_in_place_down
-	walk_in_place_down
-	walk_in_place_down
-	unlock_facing_direction
-	step_end
-
 FollowerPokeGround:
 	lock_facing_direction
 	walk_in_place_down
 	walk_in_place_down
 	walk_in_place_down
 	unlock_facing_direction
-	step_end
-
-FollowerStartled:
-	face_away_player
-	lock_facing_direction
-	jump_in_place_down
-	unlock_facing_direction
-	face_player
 	step_end
 
 FollowerHopFast:
@@ -327,26 +201,6 @@ FollowerDizzy:
 	walk_in_place_fast_down
 	delay_4
 	face_away_player
-	step_end
-
-FollowerLookAroundScared:
-	face_up
-	delay_16
-	face_down
-	delay_16
-	face_left
-	delay_16
-	face_right
-	delay_16
-	face_up
-	delay_16
-	face_down
-	delay_16
-	face_left
-	delay_16
-	face_right
-	delay_16
-	face_player
 	step_end
 
 FollowerDance:
@@ -402,38 +256,6 @@ EventScript_FollowerHopping::
 	waitmovement OBJ_EVENT_ID_FOLLOWER
 	goto EventScript_FollowerGeneric
 
-JumpOnN:
-	applymovement OBJ_EVENT_ID_FOLLOWER, FollowerJumpOnPlayerNorth
-	waitmovement OBJ_EVENT_ID_FOLLOWER
-	return
-
-JumpOnS:
-	applymovement OBJ_EVENT_ID_FOLLOWER, FollowerJumpOnPlayerSouth
-	waitmovement OBJ_EVENT_ID_FOLLOWER
-	return
-
-JumpOnE:
-	applymovement OBJ_EVENT_ID_FOLLOWER, FollowerJumpOnPlayerEast
-	waitmovement OBJ_EVENT_ID_FOLLOWER
-	return
-
-JumpOnW:
-	applymovement OBJ_EVENT_ID_FOLLOWER, FollowerJumpOnPlayerWest
-	waitmovement OBJ_EVENT_ID_FOLLOWER
-	return
-
-EventScript_FollowerJumpOnPlayer::
-	faceplayer
-	compare VAR_FACING, DIR_NORTH
-	call_if_eq JumpOnS
-	compare VAR_FACING, DIR_SOUTH
-	call_if_eq JumpOnN
-	compare VAR_FACING, DIR_WEST
-	call_if_eq JumpOnE
-	compare VAR_FACING, DIR_EAST
-	call_if_eq JumpOnW
-	goto EventScript_FollowerGeneric
-
 CuddleN:
 	applymovement OBJ_EVENT_ID_FOLLOWER, FollowerCuddlingNorth
 	waitmovement OBJ_EVENT_ID_FOLLOWER
@@ -464,46 +286,6 @@ EventScript_FollowerCuddling:: @ similar to Std_MsgboxDefault
 	call_if_eq CuddleE
 	compare VAR_FACING, DIR_EAST
 	call_if_eq CuddleW
-	goto EventScript_FollowerGeneric
-
-ShCuddleN:
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerShiverVerticalMovement
-	waitmovement OBJ_EVENT_ID_FOLLOWER
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerCuddlingNorth
-	waitmovement OBJ_EVENT_ID_FOLLOWER
-	return
-
-ShCuddleS:
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerShiverVerticalMovement
-	waitmovement OBJ_EVENT_ID_FOLLOWER
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerCuddlingSouth
-	waitmovement OBJ_EVENT_ID_FOLLOWER
-	return
-
-ShCuddleE:
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerShiverHorizontalMovement
-	waitmovement OBJ_EVENT_ID_FOLLOWER
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerCuddlingEast
-	waitmovement OBJ_EVENT_ID_FOLLOWER
-	return
-
-ShCuddleW:
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerShiverHorizontalMovement
-	waitmovement OBJ_EVENT_ID_FOLLOWER
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerCuddlingWest
-	waitmovement OBJ_EVENT_ID_FOLLOWER
-	return
-
-EventScript_FollowerShiverCuddling::
-	faceplayer
-	compare VAR_FACING, DIR_NORTH
-	call_if_eq ShCuddleS
-	compare VAR_FACING, DIR_SOUTH
-	call_if_eq ShCuddleN
-	compare VAR_FACING, DIR_WEST
-	call_if_eq ShCuddleE
-	compare VAR_FACING, DIR_EAST
-	call_if_eq ShCuddleW
 	goto EventScript_FollowerGeneric
 
 CreepCloserN:
@@ -585,21 +367,11 @@ EventScript_FollowerLookAwayBark::
 	waitmovement OBJ_EVENT_ID_FOLLOWER
 	goto EventScript_FollowerGenericSkipFace
 
-EventScript_FollowerLookAwayPoke::
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerLookAwayPokeG
-	waitmovement OBJ_EVENT_ID_FOLLOWER
-	goto EventScript_FollowerGenericSkipFace
-
 EventScript_FollowerPokeGround::
 	faceplayer
 	applymovement OBJ_EVENT_ID_FOLLOWER FollowerPokeGround
 	waitmovement OBJ_EVENT_ID_FOLLOWER
 	goto EventScript_FollowerGeneric
-
-EventScript_FollowerStartled::
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerStartled
-	waitmovement OBJ_EVENT_ID_FOLLOWER
-	goto EventScript_FollowerGenericSkipFace
 
 EventScript_FollowerFastHopping::
 	applymovement OBJ_EVENT_ID_FOLLOWER FollowerHopFast
@@ -610,11 +382,6 @@ EventScript_FollowerDizzy::
 	applymovement OBJ_EVENT_ID_FOLLOWER FollowerDizzy
 	waitmovement 0
 	goto EventScript_FollowerGenericSkipFace
-
-EventScript_FollowerLookAroundScared::
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerLookAroundScared
-	waitmovement OBJ_EVENT_ID_FOLLOWER
-	goto EventScript_FollowerGeneric
 
 EventScript_FollowerDance::
 	faceplayer

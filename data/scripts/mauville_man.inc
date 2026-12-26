@@ -1,323 +1,15 @@
-MauvilleCity_PokemonCenter_1F_EventScript_MauvilleOldMan::
-	special Script_GetCurrentMauvilleMan
-	switch VAR_RESULT
-	case MAUVILLE_MAN_BARD, MauvilleCity_PokemonCenter_1F_EventScript_Bard
-	case MAUVILLE_MAN_HIPSTER, MauvilleCity_PokemonCenter_1F_EventScript_Hipster
-	case MAUVILLE_MAN_TRADER, MauvilleCity_PokemonCenter_1F_EventScript_Trader
-	case MAUVILLE_MAN_STORYTELLER, MauvilleCity_PokemonCenter_1F_EventScript_Storyteller
-	case MAUVILLE_MAN_GIDDY, MauvilleCity_PokemonCenter_1F_EventScript_Giddy
-	end
 
-@ Bard
-MauvilleCity_PokemonCenter_1F_EventScript_Bard::
-	lock
-	faceplayer
-	msgbox MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToHearMySong, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, MauvilleCity_PokemonCenter_1F_EventScript_PlaySong
-	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_DeclineSong
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_PlaySong::
-	setvar VAR_0x8004, FALSE  @ Play his current song
-	special PlayBardSong
-	delay 60
-	special HasBardSongBeenChanged
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_PokemonCenter_1F_EventScript_AskToWriteLyrics
-	msgbox MauvilleCity_PokemonCenter_1F_Text_WishICouldPlaySongForOthers, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_DeclineSong::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues1, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_AskToWriteLyrics::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToWriteSomeLyrics, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, MauvilleCity_PokemonCenter_1F_EventScript_WriteLyrics
-	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_DeclineWritingLyrics
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_WriteLyrics::
-	setvar VAR_0x8004, EASY_CHAT_TYPE_BARD_SONG
-	call Common_ShowEasyChatScreen
-	lock
-	faceplayer
-	goto_if_eq VAR_RESULT, 0, MauvilleCity_PokemonCenter_1F_EventScript_DeclineWritingLyrics
-	msgbox MauvilleCity_PokemonCenter_1F_Text_LetMeSingItForYou, MSGBOX_DEFAULT
-	setvar VAR_0x8004, TRUE  @ Play the new song
-	special PlayBardSong
-	delay 60
-	msgbox MauvilleCity_PokemonCenter_1F_Text_ThatHowYouWantedSongToGo, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_WriteLyrics
-	special SaveBardSongLyrics
-	msgbox MauvilleCity_PokemonCenter_1F_Text_IllSingThisSongForAWhile, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_DeclineWritingLyrics::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues2, MSGBOX_DEFAULT
-	release
-	end
-
-@ Hipster
-MauvilleCity_PokemonCenter_1F_EventScript_Hipster::
-	lock
-	faceplayer
-	setflag FLAG_UNLOCKED_TRENDY_SAYINGS
-	msgbox MauvilleCity_PokemonCenter_1F_Text_TeachWhatsHipAndHappening, MSGBOX_DEFAULT
-	special HasHipsterTaughtWord
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_PokemonCenter_1F_EventScript_TryTeachWord
-	msgbox MauvilleCity_PokemonCenter_1F_Text_IAlreadyTaughtYou, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_TryTeachWord::
-	special HipsterTryTeachWord
-	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_PokemonCenter_1F_EventScript_TeachWord
-	msgbox MauvilleCity_PokemonCenter_1F_Text_IveGotNothingNewToTeach, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_TeachWord::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_HaveYouHeardOfWord, MSGBOX_DEFAULT
-	special SetHipsterTaughtWord
-	release
-	end
-
-@ Trader
-MauvilleCity_PokemonCenter_1F_Text_WantToTradeDecor:
-	tm_de 2170
-	.string "Hi, I'm the TRADER.\n"
-	.string "Want to trade decorations with me?$"
-
-MauvilleCity_PokemonCenter_1F_Text_TraderFeelingTheBlues:
-	tm_de 2142
-	.string "Oh…\n"
-	.string "You've left me feeling the blues…$"
-
-MauvilleCity_PokemonCenter_1F_Text_WeveAlreadyTraded:
-	tm_de 2172
-	.string "But we've traded decorations already,\n"
-	.string "you and I.$"
-
-MauvilleCity_PokemonCenter_1F_Text_PickADecorItem:
-	tm_de 2097
-	.string "If you see any decorative item that\n"
-	.string "you want of mine, speak up.$"
-
-MauvilleCity_PokemonCenter_1F_Text_YouDontWantAnything:
-	tm_de 2186
-	.string "You don't want anything?\n"
-	.string "I feel unwanted…$"
-
-MauvilleCity_PokemonCenter_1F_Text_OnceBelongedToPlayerDoYouWantIt:
-	tm_de 2096
-	.string "That decorative item once belonged\n"
-	.string "to {STR_VAR_1}.\p"
-	.string "Do you want it?$"
-
-MauvilleCity_PokemonCenter_1F_Text_YouDontHaveAnyDecor:
-	tm_de 2185
-	.string "Uh… Wait a second. You don't have a\n"
-	.string "single piece of decoration!$"
-
-MauvilleCity_PokemonCenter_1F_Text_PickTheDecorToTrade:
-	tm_de 2098
-	.string "Okay, pick the decoration that you'll\n"
-	.string "trade to me.$"
-
-MauvilleCity_PokemonCenter_1F_Text_YouDontWantToTrade:
-	tm_de 2187
-	.string "You won't trade with me?\n"
-	.string "I feel unwanted…$"
-
-MauvilleCity_PokemonCenter_1F_Text_YouveNoRoomForThis:
-	tm_de 2188
-	.string "You've got all the {STR_VAR_2}S that can\n"
-	.string "be stored. You've no room for this.$"
-
-MauvilleCity_PokemonCenter_1F_Text_SoWellTradeTheseDecor:
-	tm_de 2128
-	.string "Okay, so we'll trade my {STR_VAR_3}\n"
-	.string "for your {STR_VAR_2}?$"
-
-MauvilleCity_PokemonCenter_1F_Text_ThatDecorIsInUse:
-	tm_de 2134
-	.string "That piece of decoration is in use.\n"
-	.string "You can't trade it.$"
-
-MauvilleCity_PokemonCenter_1F_Text_SendDecorToYourPC:
-	tm_de 2124
-	.string "Then we'll trade!\n"
-	.string "I'll send my decoration to your PC.$"
-
-MauvilleCity_PokemonCenter_1F_Text_CantTradeThatOne:
-	tm_de 2050
-	.string "Oops! Sorry! That's a really rare\n"
-	.string "piece of decoration.\l"
-	.string "I can't trade that one away!\p"
-	.string "Can I interest you in something else?$"
-
-MauvilleCity_PokemonCenter_1F_EventScript_Trader::
-	lock
-	faceplayer
-	msgbox MauvilleCity_PokemonCenter_1F_Text_WantToTradeDecor, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_DeclineTrade
-	special GetTraderTradedFlag
-	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_PokemonCenter_1F_EventScript_AlreadyTraded
-	message MauvilleCity_PokemonCenter_1F_Text_PickADecorItem
-	waitmessage
-	goto MauvilleCity_PokemonCenter_1F_EventScript_PickDecorToReceive
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_DeclineTrade::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_TraderFeelingTheBlues, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_AlreadyTraded::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_WeveAlreadyTraded, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_PickDecorToReceive::
-	special TraderMenuGetDecoration
-	goto_if_eq VAR_0x8004, 0, MauvilleCity_PokemonCenter_1F_EventScript_CancelPickDecor
-	goto_if_eq VAR_0x8004, 0xFFFF, MauvilleCity_PokemonCenter_1F_EventScript_InvalidDecor
-	msgbox MauvilleCity_PokemonCenter_1F_Text_OnceBelongedToPlayerDoYouWantIt, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_PickDifferentDecor
-	special DoesPlayerHaveNoDecorations
-	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_PokemonCenter_1F_EventScript_DontHaveAnyDecor
-	goto MauvilleCity_PokemonCenter_1F_EventScript_PickDecorToGive
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_CancelPickDecor::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_YouDontWantAnything, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_InvalidDecor::
-	message MauvilleCity_PokemonCenter_1F_Text_CantTradeThatOne
-	waitmessage
-	goto MauvilleCity_PokemonCenter_1F_EventScript_PickDecorToReceive
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_PickDifferentDecor::
-	message MauvilleCity_PokemonCenter_1F_Text_PickADecorItem
-	waitmessage
-	goto MauvilleCity_PokemonCenter_1F_EventScript_PickDecorToReceive
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_DontHaveAnyDecor::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_YouDontHaveAnyDecor, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_PickDecorToGive::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_PickTheDecorToTrade, MSGBOX_DEFAULT
-	special TraderShowDecorationMenu
-	goto_if_eq VAR_0x8006, 0, MauvilleCity_PokemonCenter_1F_EventScript_CancelGiveDecor
-	goto_if_eq VAR_0x8006, 0xFFFF, MauvilleCity_PokemonCenter_1F_EventScript_DecorInUse
-	special IsDecorationCategoryFull
-	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_PokemonCenter_1F_EventScript_NoRoomForDecor
-	msgbox MauvilleCity_PokemonCenter_1F_Text_SoWellTradeTheseDecor, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_PickDecorToGive
-	special TraderDoDecorationTrade
-	msgbox MauvilleCity_PokemonCenter_1F_Text_SendDecorToYourPC, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_CancelGiveDecor::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_YouDontWantToTrade, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_DecorInUse::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_ThatDecorIsInUse, MSGBOX_DEFAULT
-	goto MauvilleCity_PokemonCenter_1F_EventScript_PickDecorToGive
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_NoRoomForDecor::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_YouveNoRoomForThis, MSGBOX_DEFAULT
-	release
-	end
-
-@ Storyteller
-MauvilleCity_PokemonCenter_1F_Text_WillYouHearMyTale:
-	tm_de 2174
-	.string "I'm the STORYTELLER.\n"
-	.string "I'll tell you tales of legendary\l"
-	.string "TRAINERS.\p"
-	.string "Will you hear my tale?$"
-
-MauvilleCity_PokemonCenter_1F_Text_StorytellerFeelingTheBlues:
-	tm_de 2129
-	.string "Oh…\n"
-	.string "You've left me feeling the blues…$"
-
-MauvilleCity_PokemonCenter_1F_Text_WhichTaleToTell:
-	tm_de 2173
-	.string "I know of these legends.\n"
-	.string "Which tale will you have me tell?$"
-
-MauvilleCity_PokemonCenter_1F_Text_IKnowNoTales:
-	tm_de 2076
-	.string "But, I know of no legendary TRAINERS.\n"
-	.string "Hence, I know no tales.\p"
-	.string "Where does one find a TRAINER worthy\n"
-	.string "of a legendary tale?$"
-
-MauvilleCity_PokemonCenter_1F_Text_YouDidStatXTimes:
-	tm_de 2184
-	.string "What's that?!\n"
-	.string "You… You…\p"
-	.string "{STR_VAR_2}\n"
-	.string "{STR_VAR_1} time(s)?!\p"
-	.string "That is indeed magnificent!\n"
-	.string "It's the birth of a new legend!$"
-
-MauvilleCity_PokemonCenter_1F_Text_CouldThereBeOtherLegends:
-	tm_de 2057
-	.string "It gets me thinking, could there be\n"
-	.string "other TRAINERS with more impressive\l"
-	.string "legends awaiting discovery?$"
-
-MauvilleCity_PokemonCenter_1F_Text_HaveYouAnyLegendaryTales:
-	tm_de 2068
-	.string "Are you a TRAINER?\p"
-	.string "Then tell me, have you any tales that\n"
-	.string "are even remotely legendary?$"
-
-@ Unused
-MauvilleCity_PokemonCenter_1F_Text_HearAnotherLegendaryTale:
-	tm_de 2070
-	.string "Incidentally… Would you care to hear\n"
-	.string "another legendary tale?$"
-
-MauvilleCity_PokemonCenter_1F_Text_NotWorthyOfLegend:
-	tm_de 2095
-	.string "Hmm…\n"
-	.string "I'm not satisfied…\p"
-	.string "I wish you would bring me news worthy\n"
-	.string "of being called a legend.$"
-
-MauvilleCity_PokemonCenter_1F_Text_IWishMorePeopleWereInterested:
-	tm_de 2077
-	.string "I wish more people would be interested\n"
-	.string "in hearing my epic tales of legendary\l"
-	.string "TRAINERS.$"
 
 MauvilleCity_PokemonCenter_1F_Text_SavedGameTitle::
-	tm_de 2123
+	tm_de 765
 	.string "The Save-Happy TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_SavedGameAction::
-	tm_de 2121
+	tm_de 763
 	.string "Saved the game$"
 
 MauvilleCity_PokemonCenter_1F_Text_SavedGameStory::
-	tm_de 2122
+	tm_de 764
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER saved the game\n"
@@ -326,15 +18,15 @@ MauvilleCity_PokemonCenter_1F_Text_SavedGameStory::
 	.string "{STR_VAR_3} one will never find!$"
 
 MauvilleCity_PokemonCenter_1F_Text_TrendsStartedTitle::
-	tm_de 2148
+	tm_de 783
 	.string "The Trendsetter TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_TrendsStartedAction::
-	tm_de 2146
+	tm_de 781
 	.string "Started trends$"
 
 MauvilleCity_PokemonCenter_1F_Text_TrendsStartedStory::
-	tm_de 2147
+	tm_de 782
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER started new trends\n"
@@ -343,15 +35,15 @@ MauvilleCity_PokemonCenter_1F_Text_TrendsStartedStory::
 	.string "the ETERNIA region!$"
 
 MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedTitle::
-	tm_de 2046
+	tm_de 708
 	.string "The BERRY-Planting TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedAction::
-	tm_de 2044
+	tm_de 706
 	.string "Planted BERRIES$"
 
 MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedStory::
-	tm_de 2045
+	tm_de 707
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER planted BERRIES\n"
@@ -360,15 +52,15 @@ MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedStory::
 	.string "BERRIES!$"
 
 MauvilleCity_PokemonCenter_1F_Text_BikeTradesTitle::
-	tm_de 2049
+	tm_de 711
 	.string "The BIKE-Loving TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_BikeTradesAction::
-	tm_de 2047
+	tm_de 709
 	.string "Traded BIKES$"
 
 MauvilleCity_PokemonCenter_1F_Text_BikeTradesStory::
-	tm_de 2048
+	tm_de 710
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER swapped BIKES\n"
@@ -377,15 +69,15 @@ MauvilleCity_PokemonCenter_1F_Text_BikeTradesStory::
 	.string "and passionately!$"
 
 MauvilleCity_PokemonCenter_1F_Text_InterviewsTitle::
-	tm_de 2081
+	tm_de 732
 	.string "The Interviewed TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_InterviewsAction::
-	tm_de 2079
+	tm_de 730
 	.string "Got interviewed$"
 
 MauvilleCity_PokemonCenter_1F_Text_InterviewsStory::
-	tm_de 2080
+	tm_de 731
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER got interviewed\n"
@@ -394,15 +86,15 @@ MauvilleCity_PokemonCenter_1F_Text_InterviewsStory::
 	.string "attracting much attention!$"
 
 MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesTitle::
-	tm_de 2145
+	tm_de 780
 	.string "The Battle-Happy TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesAction::
-	tm_de 2143
+	tm_de 778
 	.string "Battled$"
 
 MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesStory::
-	tm_de 2144
+	tm_de 779
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER battled {STR_VAR_1} times!\p"
@@ -410,15 +102,15 @@ MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesStory::
 	.string "never refuse a chance to battle!$"
 
 MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtTitle::
-	tm_de 2101
+	tm_de 744
 	.string "The POKéMON-Catching TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtAction::
-	tm_de 2099
+	tm_de 742
 	.string "Caught POKéMON$"
 
 MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtStory::
-	tm_de 2100
+	tm_de 743
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER caught\n"
@@ -427,15 +119,15 @@ MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtStory::
 	.string "wild POKéMON!$"
 
 MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtTitle::
-	tm_de 2066
+	tm_de 726
 	.string "The Fishing TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtAction::
-	tm_de 2064
+	tm_de 724
 	.string "Caught POKéMON with a ROD$"
 
 MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtStory::
-	tm_de 2065
+	tm_de 725
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER caught\n"
@@ -444,15 +136,15 @@ MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtStory::
 	.string "expert!$"
 
 MauvilleCity_PokemonCenter_1F_Text_EggsHatchedTitle::
-	tm_de 2060
+	tm_de 720
 	.string "The EGG-Warming TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_EggsHatchedAction::
-	tm_de 2058
+	tm_de 718
 	.string "Hatched EGGS$"
 
 MauvilleCity_PokemonCenter_1F_Text_EggsHatchedStory::
-	tm_de 2059
+	tm_de 719
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER hatched {STR_VAR_1} POKéMON\n"
@@ -461,15 +153,15 @@ MauvilleCity_PokemonCenter_1F_Text_EggsHatchedStory::
 	.string "of EGGS!$"
 
 MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedTitle::
-	tm_de 2104
+	tm_de 747
 	.string "The Evolver TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedAction::
-	tm_de 2102
+	tm_de 745
 	.string "Evolved POKéMON$"
 
 MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedStory::
-	tm_de 2103
+	tm_de 746
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER made {STR_VAR_1} POKéMON\n"
@@ -478,15 +170,15 @@ MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedStory::
 	.string "of POKéMON!$"
 
 MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterTitle::
-	tm_de 2160
+	tm_de 795
 	.string "The POKéMON CENTER-Loving TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterAction::
-	tm_de 2158
+	tm_de 793
 	.string "Used POKéMON CENTERS$"
 
 MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterStory::
-	tm_de 2159
+	tm_de 794
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER healed POKéMON\n"
@@ -495,15 +187,15 @@ MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterStory::
 	.string "POKéMON CENTERS than {STR_VAR_3}!$"
 
 MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeTitle::
-	tm_de 2111
+	tm_de 753
 	.string "The Homebody TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeAction::
-	tm_de 2109
+	tm_de 751
 	.string "Rested POKéMON at home$"
 
 MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeStory::
-	tm_de 2110
+	tm_de 752
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER healed POKéMON\n"
@@ -512,15 +204,15 @@ MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeStory::
 	.string "than {STR_VAR_3}!$"
 
 MauvilleCity_PokemonCenter_1F_Text_SafariGamesTitle::
-	tm_de 2120
+	tm_de 762
 	.string "The SAFARI-Loving TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_SafariGamesAction::
-	tm_de 2118
+	tm_de 760
 	.string "Entered the SAFARI ZONE$"
 
 MauvilleCity_PokemonCenter_1F_Text_SafariGamesStory::
-	tm_de 2119
+	tm_de 761
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER went into the SAFARI ZONE\n"
@@ -529,15 +221,15 @@ MauvilleCity_PokemonCenter_1F_Text_SafariGamesStory::
 	.string "must come out in the SAFARI ZONE!$"
 
 MauvilleCity_PokemonCenter_1F_Text_UsedCutTitle::
-	tm_de 2151
+	tm_de 786
 	.string "The CUT-Frenzy TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_UsedCutAction::
-	tm_de 2149
+	tm_de 784
 	.string "Used CUT$"
 
 MauvilleCity_PokemonCenter_1F_Text_UsedCutStory::
-	tm_de 2150
+	tm_de 785
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER used CUT\n"
@@ -546,15 +238,15 @@ MauvilleCity_PokemonCenter_1F_Text_UsedCutStory::
 	.string "love to CUT!$"
 
 MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashTitle::
-	tm_de 2163
+	tm_de 798
 	.string "The ROCK-SMASHING TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashAction::
-	tm_de 2161
+	tm_de 796
 	.string "Smashed rocks$"
 
 MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashStory::
-	tm_de 2162
+	tm_de 797
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER used ROCK SMASH\n"
@@ -563,15 +255,15 @@ MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashStory::
 	.string "can't leave a stone unsmashed!$"
 
 MauvilleCity_PokemonCenter_1F_Text_MovedBasesTitle::
-	tm_de 2093
+	tm_de 741
 	.string "The Move-Loving TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_MovedBasesAction::
-	tm_de 2091
+	tm_de 739
 	.string "Moved the SECRET BASE$"
 
 MauvilleCity_PokemonCenter_1F_Text_MovedBasesStory::
-	tm_de 2092
+	tm_de 740
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER moved the SECRET BASE\n"
@@ -580,15 +272,15 @@ MauvilleCity_PokemonCenter_1F_Text_MovedBasesStory::
 	.string "to move houses often!$"
 
 MauvilleCity_PokemonCenter_1F_Text_UsedSplashTitle::
-	tm_de 2166
+	tm_de 801
 	.string "The SPLASH-Happy TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_UsedSplashAction::
-	tm_de 2164
+	tm_de 799
 	.string "Used SPLASH$"
 
 MauvilleCity_PokemonCenter_1F_Text_UsedSplashStory::
-	tm_de 2165
+	tm_de 800
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER used SPLASH\n"
@@ -597,15 +289,15 @@ MauvilleCity_PokemonCenter_1F_Text_UsedSplashStory::
 	.string "SPLASHING around!$"
 
 MauvilleCity_PokemonCenter_1F_Text_UsedStruggleTitle::
-	tm_de 2169
+	tm_de 804
 	.string "The Tenacious TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_UsedStruggleAction::
-	tm_de 2167
+	tm_de 802
 	.string "Resorted to using STRUGGLE$"
 
 MauvilleCity_PokemonCenter_1F_Text_UsedStruggleStory::
-	tm_de 2168
+	tm_de 803
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER had to rely on STRUGGLE\n"
@@ -614,15 +306,15 @@ MauvilleCity_PokemonCenter_1F_Text_UsedStruggleStory::
 	.string "who never gives in to adversity!$"
 
 MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsTitle::
-	tm_de 2127
+	tm_de 768
 	.string "The SLOT Champ$"
 
 MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsAction::
-	tm_de 2125
+	tm_de 766
 	.string "Won the jackpot on the SLOTS$"
 
 MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsStory::
-	tm_de 2126
+	tm_de 767
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER won the jackpot on\n"
@@ -631,15 +323,15 @@ MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsStory::
 	.string "on the SLOTS!$"
 
 MauvilleCity_PokemonCenter_1F_Text_RouletteWinsTitle::
-	tm_de 2117
+	tm_de 759
 	.string "The ROULETTE Champ$"
 
 MauvilleCity_PokemonCenter_1F_Text_RouletteWinsAction::
-	tm_de 2115
+	tm_de 757
 	.string "Had consecutive ROULETTE wins of$"
 
 MauvilleCity_PokemonCenter_1F_Text_RouletteWinsStory::
-	tm_de 2116
+	tm_de 758
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER won in ROULETTE\n"
@@ -648,15 +340,15 @@ MauvilleCity_PokemonCenter_1F_Text_RouletteWinsStory::
 	.string "bounced in ROULETTE!$"
 
 MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesTitle::
-	tm_de 2043
+	tm_de 705
 	.string "The BATTLE TOWER Challenger$"
 
 MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesAction::
-	tm_de 2041
+	tm_de 703
 	.string "Took the BATTLE TOWER challenge$"
 
 MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesStory::
-	tm_de 2042
+	tm_de 704
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER took the BATTLE TOWER\n"
@@ -665,15 +357,15 @@ MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesStory::
 	.string "for excellence in the BATTLE TOWER!$"
 
 MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksTitle::
-	tm_de 2089
+	tm_de 738
 	.string "The Blend-Loving TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksAction::
-	tm_de 2087
+	tm_de 736
 	.string "Made {POKEBLOCK}S$"
 
 MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksStory::
-	tm_de 2088
+	tm_de 737
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER made {POKEBLOCK}S\n"
@@ -682,15 +374,15 @@ MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksStory::
 	.string "BLENDER than {STR_VAR_3}!$"
 
 MauvilleCity_PokemonCenter_1F_Text_EnteredContestsTitle::
-	tm_de 2063
+	tm_de 723
 	.string "The CONTEST-Loving TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_EnteredContestsAction::
-	tm_de 2061
+	tm_de 721
 	.string "Entered CONTESTS$"
 
 MauvilleCity_PokemonCenter_1F_Text_EnteredContestsStory::
-	tm_de 2062
+	tm_de 722
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER entered CONTESTS\n"
@@ -699,15 +391,15 @@ MauvilleCity_PokemonCenter_1F_Text_EnteredContestsStory::
 	.string "POKéMON to others!$"
 
 MauvilleCity_PokemonCenter_1F_Text_WonContestsTitle::
-	tm_de 2178
+	tm_de 807
 	.string "The CONTEST Master$"
 
 MauvilleCity_PokemonCenter_1F_Text_WonContestsAction::
-	tm_de 2176
+	tm_de 805
 	.string "Won CONTESTS$"
 
 MauvilleCity_PokemonCenter_1F_Text_WonContestsStory::
-	tm_de 2177
+	tm_de 806
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER won CONTESTS\n"
@@ -716,15 +408,15 @@ MauvilleCity_PokemonCenter_1F_Text_WonContestsStory::
 	.string "CONTEST master!$"
 
 MauvilleCity_PokemonCenter_1F_Text_TimesShoppedTitle::
-	tm_de 2141
+	tm_de 777
 	.string "The Happy Shopper$"
 
 MauvilleCity_PokemonCenter_1F_Text_TimesShoppedAction::
-	tm_de 2139
+	tm_de 775
 	.string "Shopped$"
 
 MauvilleCity_PokemonCenter_1F_Text_TimesShoppedStory::
-	tm_de 2140
+	tm_de 776
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER bought items in shops\n"
@@ -733,15 +425,15 @@ MauvilleCity_PokemonCenter_1F_Text_TimesShoppedStory::
 	.string "people who are born to shop.$"
 
 MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderTitle::
-	tm_de 2157
+	tm_de 792
 	.string "The Item-Finding TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderAction::
-	tm_de 2155
+	tm_de 790
 	.string "Used an ITEMFINDER$"
 
 MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderStory::
-	tm_de 2156
+	tm_de 791
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER used an ITEMFINDER\n"
@@ -750,15 +442,15 @@ MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderStory::
 	.string "ground for hidden items!$"
 
 MauvilleCity_PokemonCenter_1F_Text_TimesRainedTitle::
-	tm_de 2138
+	tm_de 774
 	.string "The Rain-Soaked TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_TimesRainedAction::
-	tm_de 2136
+	tm_de 772
 	.string "Got rained on$"
 
 MauvilleCity_PokemonCenter_1F_Text_TimesRainedStory::
-	tm_de 2137
+	tm_de 773
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER got soaked by rain\n"
@@ -767,15 +459,15 @@ MauvilleCity_PokemonCenter_1F_Text_TimesRainedStory::
 	.string "attract rain!$"
 
 MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexTitle::
-	tm_de 2056
+	tm_de 717
 	.string "The Avid POKéDEX Reader$"
 
 MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexAction::
-	tm_de 2054
+	tm_de 715
 	.string "Checked a POKéDEX$"
 
 MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexStory::
-	tm_de 2055
+	tm_de 716
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER checked a POKéDEX\n"
@@ -784,15 +476,15 @@ MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexStory::
 	.string "POKéMON in a POKéDEX!$"
 
 MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsTitle::
-	tm_de 2107
+	tm_de 750
 	.string "The RIBBON Collector$"
 
 MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsAction::
-	tm_de 2105
+	tm_de 748
 	.string "Received RIBBONS$"
 
 MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsStory::
-	tm_de 2106
+	tm_de 749
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER received RIBBONS\n"
@@ -801,15 +493,15 @@ MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsStory::
 	.string "loves to collect RIBBONS!$"
 
 MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedTitle::
-	tm_de 2085
+	tm_de 735
 	.string "The Ledge-Jumping TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedAction::
-	tm_de 2083
+	tm_de 733
 	.string "Jumped down ledges$"
 
 MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedStory::
-	tm_de 2084
+	tm_de 734
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER jumped down ledges\n"
@@ -818,15 +510,15 @@ MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedStory::
 	.string "{STR_VAR_3} can't ignore it!$"
 
 MauvilleCity_PokemonCenter_1F_Text_TVWatchedTitle::
-	tm_de 2132
+	tm_de 771
 	.string "The Legendary TV Viewer$"
 
 MauvilleCity_PokemonCenter_1F_Text_TVWatchedAction::
-	tm_de 2130
+	tm_de 769
 	.string "Watched TV$"
 
 MauvilleCity_PokemonCenter_1F_Text_TVWatchedStory::
-	tm_de 2131
+	tm_de 770
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER watched TV\n"
@@ -834,15 +526,15 @@ MauvilleCity_PokemonCenter_1F_Text_TVWatchedStory::
 	.string "{STR_VAR_3} must love watching TV!$"
 
 MauvilleCity_PokemonCenter_1F_Text_CheckedClockTitle::
-	tm_de 2053
+	tm_de 714
 	.string "The Time-Conscious TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_CheckedClockAction::
-	tm_de 2051
+	tm_de 712
 	.string "Checked the time$"
 
 MauvilleCity_PokemonCenter_1F_Text_CheckedClockStory::
-	tm_de 2052
+	tm_de 713
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER checked the time\n"
@@ -851,15 +543,15 @@ MauvilleCity_PokemonCenter_1F_Text_CheckedClockStory::
 	.string "who's conscious of the time.$"
 
 MauvilleCity_PokemonCenter_1F_Text_WonLotteryTitle::
-	tm_de 2181
+	tm_de 810
 	.string "The POKéMON LOTTERY Wizard$"
 
 MauvilleCity_PokemonCenter_1F_Text_WonLotteryAction::
-	tm_de 2179
+	tm_de 808
 	.string "Won POKéMON LOTTERIES$"
 
 MauvilleCity_PokemonCenter_1F_Text_WonLotteryStory::
-	tm_de 2180
+	tm_de 809
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER won POKéMON LOTTERIES\n"
@@ -868,15 +560,15 @@ MauvilleCity_PokemonCenter_1F_Text_WonLotteryStory::
 	.string "to trade POKéMON with!$"
 
 MauvilleCity_PokemonCenter_1F_Text_UsedDaycareTitle::
-	tm_de 2154
+	tm_de 789
 	.string "The DAY CARE-Using Trainer$"
 
 MauvilleCity_PokemonCenter_1F_Text_UsedDaycareAction::
-	tm_de 2152
+	tm_de 787
 	.string "Left POKéMON at the DAY CARE$"
 
 MauvilleCity_PokemonCenter_1F_Text_UsedDaycareStory::
-	tm_de 2153
+	tm_de 788
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER left POKéMON with the\n"
@@ -885,15 +577,15 @@ MauvilleCity_PokemonCenter_1F_Text_UsedDaycareStory::
 	.string "who raises POKéMON aggressively!$"
 
 MauvilleCity_PokemonCenter_1F_Text_RodeCableCarTitle::
-	tm_de 2114
+	tm_de 756
 	.string "The CABLE CAR-Loving TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_RodeCableCarAction::
-	tm_de 2112
+	tm_de 754
 	.string "Rode the CABLE CAR$"
 
 MauvilleCity_PokemonCenter_1F_Text_RodeCableCarStory::
-	tm_de 2113
+	tm_de 755
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER rode the CABLE CAR\n"
@@ -902,220 +594,18 @@ MauvilleCity_PokemonCenter_1F_Text_RodeCableCarStory::
 	.string "who's up and down all the time!$"
 
 MauvilleCity_PokemonCenter_1F_Text_HotSpringsTitle::
-	tm_de 2074
+	tm_de 729
 	.string "The Hot Spring-Loving TRAINER$"
 
 MauvilleCity_PokemonCenter_1F_Text_HotSpringsAction::
-	tm_de 2072
+	tm_de 727
 	.string "Bathed in hot springs$"
 
 MauvilleCity_PokemonCenter_1F_Text_HotSpringsStory::
-	tm_de 2073
+	tm_de 728
 	.string "This is a tale of a TRAINER\n"
 	.string "named {STR_VAR_3}.\p"
 	.string "This TRAINER bathed in hot springs\n"
 	.string "{STR_VAR_1} times!\p"
 	.string "{STR_VAR_3} must be a TRAINER with\n"
 	.string "baby-smooth skin!$"
-
-
-MauvilleCity_PokemonCenter_1F_EventScript_Storyteller::
-	lock
-	faceplayer
-	setvar VAR_0x8008, 0
-	setvar VAR_0x8009, 0
-	setvar VAR_0x800A, 0
-	setvar VAR_0x800B, 0
-	msgbox MauvilleCity_PokemonCenter_1F_Text_WillYouHearMyTale, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_DeclineStoryteller
-	specialvar VAR_RESULT, StorytellerGetFreeStorySlot
-	goto_if_eq VAR_RESULT, 0, MauvilleCity_PokemonCenter_1F_EventScript_KnowNoTales
-	message MauvilleCity_PokemonCenter_1F_Text_WhichTaleToTell
-	waitmessage
-	special StorytellerStoryListMenu
-	goto_if_eq VAR_RESULT, 0, MauvilleCity_PokemonCenter_1F_EventScript_CancelStorySelection
-	setvar VAR_0x8008, 1
-	special Script_StorytellerDisplayStory
-	waitmessage
-	waitbuttonpress
-	specialvar VAR_RESULT, StorytellerUpdateStat
-	goto_if_eq VAR_RESULT, 0, MauvilleCity_PokemonCenter_1F_EventScript_AreThereOtherTales
-	goto MauvilleCity_PokemonCenter_1F_EventScript_TellPlayersTale
-
-MauvilleCity_PokemonCenter_1F_EventScript_CancelStorySelection::
-	goto MauvilleCity_PokemonCenter_1F_EventScript_DeclineStoryteller
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_AreThereOtherTales::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_CouldThereBeOtherLegends, MSGBOX_DEFAULT
-	specialvar VAR_RESULT, HasStorytellerAlreadyRecorded
-	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_PokemonCenter_1F_EventScript_StorytellerEnd
-	goto MauvilleCity_PokemonCenter_1F_EventScript_DoYouHaveAnyTales
-
-MauvilleCity_PokemonCenter_1F_EventScript_KnowNoTales::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_IKnowNoTales, MSGBOX_DEFAULT
-MauvilleCity_PokemonCenter_1F_EventScript_DoYouHaveAnyTales::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_HaveYouAnyLegendaryTales, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_DeclineStoryteller
-	specialvar VAR_RESULT, Script_StorytellerInitializeRandomStat
-	goto_if_eq VAR_RESULT, 1, MauvilleCity_PokemonCenter_1F_EventScript_TellPlayersTale
-	msgbox MauvilleCity_PokemonCenter_1F_Text_NotWorthyOfLegend, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_TellPlayersTale::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_YouDidStatXTimes, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_DeclineStoryteller::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_StorytellerFeelingTheBlues, MSGBOX_DEFAULT
-	release
-	end
-
-@ Unused
-MauvilleCity_PokemonCenter_1F_EventScript_WaitingForRecordMix::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_IWishMorePeopleWereInterested, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_StorytellerEnd::
-	release
-	end
-
-@ Giddy
-MauvilleCity_PokemonCenter_1F_Text_HearMyStory:
-	tm_de 2071
-	.string "I'm GIDDY!\n"
-	.string "I have a scintillating story for you!\p"
-	.string "Would you like to hear my story?$"
-
-MauvilleCity_PokemonCenter_1F_Text_GiddyFeelingTheBlues:
-	tm_de 2067
-	.string "Oh…\n"
-	.string "You've left me feeling the blues…$"
-
-MauvilleCity_PokemonCenter_1F_Text_AlsoIWasThinking:
-	tm_de 2038
-	.string "Also, I was thinking…$"
-
-MauvilleCity_PokemonCenter_1F_Text_WeShouldChatAgain:
-	tm_de 2171
-	.string "That's about it, I think…\p"
-	.string "We should chat again!\n"
-	.string "Bye-bye!$"
-
-MauvilleCity_PokemonCenter_1F_EventScript_Giddy::
-	lock
-	faceplayer
-	msgbox MauvilleCity_PokemonCenter_1F_Text_HearMyStory, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, MauvilleCity_PokemonCenter_1F_EventScript_TryTellTale
-	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_DeclineGiddy
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_TryTellTale::
-	special GiddyShouldTellAnotherTale
-	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_PokemonCenter_1F_EventScript_GiddyTellTale
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_PokemonCenter_1F_EventScript_ToldEnoughTales
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_TryTellNewTale::
-	special GiddyShouldTellAnotherTale
-	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_PokemonCenter_1F_EventScript_GiddyStartNewTale
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_PokemonCenter_1F_EventScript_ToldEnoughTales
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_GiddyStartNewTale::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_AlsoIWasThinking, MSGBOX_DEFAULT
-	goto MauvilleCity_PokemonCenter_1F_EventScript_GiddyTellTale
-	end
-
-@ Giddy will continue to tell stories regardless of whether yes or no is selected below.
-@ Each story there is a 10% chance it will be his last. Otherwise he will stop at 10 stories.
-MauvilleCity_PokemonCenter_1F_EventScript_GiddyTellTale::
-	special GenerateGiddyLine
-	special ShowFieldMessageStringVar4
-	waitmessage
-	yesnobox 20, 8
-	goto_if_eq VAR_RESULT, YES, MauvilleCity_PokemonCenter_1F_EventScript_TryTellNewTale
-	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_TryTellNewTale
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_DeclineGiddy::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_GiddyFeelingTheBlues, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_PokemonCenter_1F_EventScript_ToldEnoughTales::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_WeShouldChatAgain, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToHearMySong:
-	tm_de 2182
-	.string "Hi, I'm the BARD.\n"
-	.string "Would you like to hear my song?$"
-
-MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues1:
-	tm_de 2039
-	.string "Oh…\n"
-	.string "You've left me feeling the blues…$"
-
-MauvilleCity_PokemonCenter_1F_Text_WishICouldPlaySongForOthers:
-	tm_de 2175
-	.string "Oh, what a moving song…\n"
-	.string "I wish I could play it for others…$"
-
-MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToWriteSomeLyrics:
-	tm_de 2183
-	.string "So?\n"
-	.string "How do you like my song?\p"
-	.string "But I'm none too happy about\n"
-	.string "the lyrics.\p"
-	.string "How would you like to write some\n"
-	.string "new lyrics for me?$"
-
-MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues2:
-	tm_de 2040
-	.string "Oh…\n"
-	.string "You've left me feeling the blues…$"
-
-MauvilleCity_PokemonCenter_1F_Text_LetMeSingItForYou:
-	tm_de 2086
-	.string "Thank you kindly!\n"
-	.string "Let me sing it for you.$"
-
-MauvilleCity_PokemonCenter_1F_Text_ThatHowYouWantedSongToGo:
-	tm_de 2135
-	.string "Was that how you wanted your song\n"
-	.string "to go?$"
-
-MauvilleCity_PokemonCenter_1F_Text_IllSingThisSongForAWhile:
-	tm_de 2078
-	.string "Okay! That's it, then.\n"
-	.string "I'll sing this song for a while.$"
-
-MauvilleCity_PokemonCenter_1F_Text_TeachWhatsHipAndHappening:
-	tm_de 2133
-	.string "Hey, yo! They call me the HIPSTER.\n"
-	.string "I'll teach you what's hip and happening.$"
-
-MauvilleCity_PokemonCenter_1F_Text_IAlreadyTaughtYou:
-	tm_de 2075
-	.string "But, hey, I taught you what's hip and\n"
-	.string "happening already.\p"
-	.string "I'd like to spread the good word to\n"
-	.string "other folks.$"
-
-MauvilleCity_PokemonCenter_1F_Text_IveGotNothingNewToTeach:
-	tm_de 2082
-	.string "But, hey, you already know a lot about\n"
-	.string "what's hip and happening.\p"
-	.string "I've got nothing new to teach you!$"
-
-MauvilleCity_PokemonCenter_1F_Text_HaveYouHeardOfWord:
-	tm_de 2069
-	.string "Hey, have you heard about\n"
-	.string "“{STR_VAR_1}”?\p"
-	.string "What's it mean? Well…\n"
-	.string "Ask your daddy or mommy, okay?$"

@@ -232,7 +232,7 @@ def rooms(R):
         ('Swimmer', "A fireplace at the beach? You wouldn't believe how cold you are after three hours in the sea!", "Ein Kamin am Strand? Du glaubst gar nicht, wie kalt einem nach drei Stunden im Meer ist!"),
         ('Fan', "The carpenters came from MOSSGROVE, across the sea. That's why it smells of the forest in here!", "Die Zimmerleute kamen übers Meer aus MOOSHAIN. Darum riecht es hier drin nach Wald!"),
         ('Fireplace', "Wet swimming trunks are drying above the fire.", "Über dem Feuer trocknen nasse Badehosen.")])
-    raw = open(M + 'OldaleTown_PokemonCenter_2F/map.json').read().replace('MAP_OLDALE_TOWN_POKEMON_CENTER', 'MAP_PALMERA_POKEMON_CENTER').replace('OldaleTown_', 'Palmera_').replace('MAPSEC_OLDALE_TOWN', 'MAPSEC_PALMERA')
+    raw = open('dev_scripts/tourmaline/island/pokemon_center_2f.json').read().replace('@TOWN@', 'PALMERA').replace('@Town@', 'Palmera')
     os.makedirs(M + PC2, exist_ok=True)
     open(M + PC2 + '/map.json', 'w').write(raw)
     write_scripts(PC2, open(M + 'Mossgrove_PokemonCenter_2F/scripts.inc').read().replace('Mossgrove_PokemonCenter_2F', '@@'), [])

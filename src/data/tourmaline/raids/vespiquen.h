@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Queen Vespiquen", "Königin Honweisel"),
-    .places = { { MAP_PETALBURG_WOODS, 19, 26 } },
+    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
     .look = BOSS_LOOK_DEN,
     .minBadges = 1,
     .showLocked = TRUE,

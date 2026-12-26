@@ -1,4 +1,5 @@
 #include "global.h"
+#include "heal_location.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
@@ -85,9 +86,52 @@ void Tourmaline_UpdateCampfire(void)
     }
 }
 
+// The maps of ETERNIA were group 75 as long as those of HOENN came first; now they are group 0, in the same order
+static void ConvertOldWarp(struct WarpData *warp)
+{
+    if (warp->mapGroup == 75)
+    {
+        warp->mapGroup = MAP_GROUP(MAP_CORALIA_ISLE);
+    }
+    else if (warp->mapGroup != (s8)MAP_GROUP(MAP_UNDEFINED)) // a place that is gone: in front of the own house
+    {
+        const struct HealLocation *home = GetHealLocation(HEAL_LOCATION_CORALIA_ISLE);
+
+        warp->mapGroup = home->mapGroup;
+        warp->mapNum = home->mapNum;
+        warp->warpId = WARP_ID_NONE;
+        warp->x = home->x;
+        warp->y = home->y;
+    }
+}
+
+static void ConvertOldGame(void)
+{
+    if (FlagGet(FLAG_TOURMALINE_ETERNIA_ONLY))
+        return;
+    FlagSet(FLAG_TOURMALINE_ETERNIA_ONLY);
+
+    // where the player stands is not always where they came in
+    gSaveBlock1Ptr->location.warpId = WARP_ID_NONE;
+    gSaveBlock1Ptr->location.x = gSaveBlock1Ptr->pos.x;
+    gSaveBlock1Ptr->location.y = gSaveBlock1Ptr->pos.y;
+    ConvertOldWarp(&gSaveBlock1Ptr->location);
+    ConvertOldWarp(&gSaveBlock1Ptr->continueGameWarp);
+    ConvertOldWarp(&gSaveBlock1Ptr->dynamicWarp);
+    ConvertOldWarp(&gSaveBlock1Ptr->lastHealLocation);
+    ConvertOldWarp(&gSaveBlock1Ptr->escapeWarp);
+    gSaveBlock1Ptr->mapLayoutId = Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum)->mapLayoutId;
+    if (!UseContinueGameWarp()) // load the map anew, with its people
+    {
+        gSaveBlock1Ptr->continueGameWarp = gSaveBlock1Ptr->location;
+        SetContinueGameWarpStatus();
+    }
+}
+
 // The isle has grown and its village has moved: a game that was saved on the old one goes on in front of the own house
 void Tourmaline_LeaveOldIsland(void)
 {
+    ConvertOldGame();
     if (CurrentMap() == MAP_CORALIA_ISLE && VarGet(VAR_CORALIA_ROUTES) == 0)
     {
         SetContinueGameWarpToHealLocation(HEAL_LOCATION_CORALIA_ISLE);

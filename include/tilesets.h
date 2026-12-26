@@ -34,7 +34,6 @@ extern const struct Tileset gTileset_TmPalmera;
 extern const struct Tileset gTileset_TmPalmHut1;
 extern const struct Tileset gTileset_TmPalmHut2;
 extern const struct Tileset gTileset_TmPalmHut3;
-extern const struct Tileset gTileset_BrendansMaysHouse;
 extern const struct Tileset gTileset_GenericBuilding1;
 extern const struct Tileset gTileset_General;
 extern const struct Tileset gTileset_Petalburg;

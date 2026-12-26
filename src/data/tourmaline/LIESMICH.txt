@@ -38,7 +38,7 @@ im Spielstand.
 
 EINEN GUTEN ORT FINDEN
 ----------------------
-  python3 dev_scripts/tourmaline/orte.py MAP_ROUTE102
+  python3 dev_scripts/tourmaline/orte.py MAP_PALMERA_BEACH
 zeigt freie Stellen auf dieser Karte mit x und y. Die Zahlen sind dieselben wie in Porymap.
 
 

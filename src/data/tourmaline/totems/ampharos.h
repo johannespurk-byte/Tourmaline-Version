@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ES STEHT
     NAME("Totem Ampharos", "Totem-Ampharos"),
-    .places = { { MAP_NEW_MAUVILLE_INSIDE, 29, 35 } },
+    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
     .look = BOSS_LOOK_POKEMON,
 
     // ==== 2. DAS POKÉMON

@@ -1,56 +1,7 @@
-LilycoveCity_ContestLobby_Text_InterviewRequest:
-	tm_de 1192
-	.string "Oh, hello! You were in a POKéMON\n"
-	.string "CONTEST, weren't you?\l"
-	.string "It's easy to tell from your POKéMON.\p"
-	.string "I'm a reporter. I'm working on a story\n"
-	.string "on POKéMON CONTESTS.\p"
-	.string "If I may, would you be willing to answer\n"
-	.string "a few questions?$"
 
-LilycoveCity_ContestLobby_Text_DescribeContest:
-	tm_de 1176
-	.string "Oh, you will?\n"
-	.string "Thank you.\p"
-	.string "Briefly, how would you describe the\n"
-	.string "CONTEST you just entered?$"
-
-LilycoveCity_ContestLobby_Text_WhatImageWhenYouHearX:
-	tm_de 1225
-	.string "Ah, I see.\n"
-	.string "That's a very edifying comment.\p"
-	.string "You get a good feel for what\n"
-	.string "the CONTEST was like.\p"
-	.string "I've got one last question.\p"
-	.string "When you hear the word “{STR_VAR_2},”\n"
-	.string "what image do you get?$"
-
-LilycoveCity_ContestLobby_Text_ThatsAllForInterview:
-	tm_de 1220
-	.string "I see!\p"
-	.string "So that's how you imagine the concept\n"
-	.string "of “{STR_VAR_2}” to be.\p"
-	.string "Thank you!\n"
-	.string "You've given me some good ideas.\p"
-	.string "I think I can write a good story on\n"
-	.string "POKéMON CONTESTS now.\p"
-	.string "Maybe, just maybe, this story will even\n"
-	.string "make it to television.\l"
-	.string "I hope you'll look forward to it!$"
-
-LilycoveCity_ContestLobby_Text_PleaseDoShareStoryWithMe:
-	tm_de 1210
-	.string "Oh, too bad…\p"
-	.string "Well, if you come across a good story,\n"
-	.string "please do share it with me.$"
-
-LilycoveCity_ContestLobby_Text_LookingForwardToNextContest:
-	tm_de 1196
-	.string "I'll be looking forward to your next\n"
-	.string "POKéMON CONTEST.$"
 
 gTVBravoTrainerText00::
-	tm_de 6124
+	tm_de 1361
 	.string "Yeah!\n"
 	.string "It's BRAVO TRAINER time!\p"
 	.string "Today, we're going to profile a POKéMON\n"
@@ -59,7 +10,7 @@ gTVBravoTrainerText00::
 	.string "Rank in the {STR_VAR_2} Category.$"
 
 gTVBravoTrainerText01::
-	tm_de 6125
+	tm_de 1362
 	.string "Introducing {STR_VAR_2} the\n"
 	.string "{STR_VAR_1}!\p"
 	.string "The nickname {STR_VAR_2}…\p"
@@ -67,14 +18,14 @@ gTVBravoTrainerText01::
 	.string "proclaims “{STR_VAR_3}”!$"
 
 gTVBravoTrainerText02::
-	tm_de 6126
+	tm_de 1363
 	.string "Anyway, when the TRAINER {STR_VAR_1}\n"
 	.string "entered the POKéMON in a CONTEST,\l"
 	.string "we managed to get a few impassioned\l"
 	.string "quotes about the trusty partner.$"
 
 gTVBravoTrainerText03::
-	tm_de 6127
+	tm_de 1364
 	.string "Asked about the CONTEST afterwards,\n"
 	.string "{STR_VAR_1} happily replied with a huge\l"
 	.string "grin, “{STR_VAR_2}!”\p"
@@ -84,7 +35,7 @@ gTVBravoTrainerText03::
 	.string "right now, I'd say!$"
 
 gTVBravoTrainerText04::
-	tm_de 6128
+	tm_de 1365
 	.string "Asked about the CONTEST afterwards,\n"
 	.string "{STR_VAR_1} replied with a tinge of\l"
 	.string "bitterness, “{STR_VAR_2}.”\p"
@@ -94,7 +45,7 @@ gTVBravoTrainerText04::
 	.string "loud and clear, I'd say!$"
 
 gTVBravoTrainerText05::
-	tm_de 6129
+	tm_de 1366
 	.string "Wouldn't you also like to know what\n"
 	.string "{STR_VAR_1} imagines {STR_VAR_2} to be?\p"
 	.string "You bet we did!\n"
@@ -105,13 +56,13 @@ gTVBravoTrainerText05::
 	.string "represents to {STR_VAR_1}!$"
 
 gTVBravoTrainerText06::
-	tm_de 6130
+	tm_de 1367
 	.string "The last move {STR_VAR_2} used by\n"
 	.string "the {STR_VAR_1} is entirely about\l"
 	.string "“{STR_VAR_3}”!$"
 
 gTVBravoTrainerText07::
-	tm_de 6131
+	tm_de 1368
 	.string "Bravo, {STR_VAR_1}!\n"
 	.string "Bravo, {STR_VAR_2}!\p"
 	.string "I hope we can count on seeing\n"
@@ -120,69 +71,11 @@ gTVBravoTrainerText07::
 	.string "Until next time, see you!$"
 
 gTVBravoTrainerText08::
-	tm_de 6132
+	tm_de 1369
 	.string "Introducing the TRAINER's {STR_VAR_1}!$"
 
-BattleFrontier_BattleTowerLobby_Text_InterviewRequest::
-	.string "Hello! You're the TRAINER who just had\n"
-	.string "a battle, right?\p"
-	.string "I'm gathering interviews with TRAINERS\n"
-	.string "all over the place.\p"
-	.string "May I get a few words from you about\n"
-	.string "your impressions on battling?$"
-
-BattleFrontier_BattleTowerLobby_Text_HowDidBattleTowerTurnOut::
-	.string "You will? Really?\n"
-	.string "Thank you!\l"
-	.string "Then, uh…\p"
-	.string "How did things turn out in\n"
-	.string "the BATTLE TOWER today?\p"
-	.string "Were you satisfied with the battle?\n"
-	.string "Or are you unhappy?$"
-
-BattleFrontier_BattleTowerLobby_Text_SorryWeDisturbedYou::
-	.string "Oh…\n"
-	.string "Sorry we disturbed you.\p"
-	.string "Please give us an interview the next\n"
-	.string "time you visit the BATTLE TOWER.$"
-
-BattleFrontier_BattleTowerLobby_Text_ObviousYouHadGreatBattle::
-	.string "Well, of course!\p"
-	.string "That unmistakable look of satisfaction\n"
-	.string "on your face…\p"
-	.string "It's obvious that you've had a great\n"
-	.string "battle.$"
-
-BattleFrontier_BattleTowerLobby_Text_DifficultToMakeBattleTurnOutAsPlanned::
-	.string "Oh, I see…\p"
-	.string "Well, it certainly is difficult to make a\n"
-	.string "battle turn out exactly as planned.$"
-
-BattleFrontier_BattleTowerLobby_Text_DescribeYourBattle::
-	.string "Oh, oh, may I ask one more question?\p"
-	.string "If you were to describe your\n"
-	.string "impressions about this battle with\l"
-	.string "one saying, what would it be?$"
-
-BattleFrontier_BattleTowerLobby_Text_ThatsGreatLine::
-	.string "Oh, that is stunningly cool!\p"
-	.string "That's a great line!\n"
-	.string "I hope you'll do great next time, too.\p"
-	.string "I hope to see you again!$"
-
-BattleFrontier_BattleTowerLobby_Text_SilentType::
-	.string "Oh, I see…\p"
-	.string "Still, being the silent type is also\n"
-	.string "cool, isn't it?\p"
-	.string "I hope you'll give me the opportunity\n"
-	.string "to share your thoughts again!$"
-
-BattleFrontier_BattleTowerLobby_Text_LookingForwardToNextBattle::
-	.string "I'll be looking forward to your\n"
-	.string "next battle!$"
-
 BravoTrainerBattleTower_Text_Intro::
-	tm_de 190
+	tm_de 27
 	.string "Yeah!\n"
 	.string "It's BRAVO TRAINER time!\p"
 	.string "Today, we're going to profile {STR_VAR_1},\n"
@@ -191,13 +84,13 @@ BravoTrainerBattleTower_Text_Intro::
 	.string "one wicked {STR_VAR_2}.$"
 
 BravoTrainerBattleTower_Text_NewRecord::
-	tm_de 193
+	tm_de 30
 	.string "The pair set a new record of {STR_VAR_2} wins\n"
 	.string "in a row in {STR_VAR_1} competition!\l"
 	.string "Bravo, TRAINER!$"
 
 BravoTrainerBattleTower_Text_Lost::
-	tm_de 191
+	tm_de 28
 	.string "The twosome finally succumbed to\n"
 	.string "{STR_VAR_1} in match number {STR_VAR_2}.\l"
 	.string "Nice try, TRAINER!\p"
@@ -207,7 +100,7 @@ BravoTrainerBattleTower_Text_Lost::
 	.string "on the match with {STR_VAR_1}.$"
 
 BravoTrainerBattleTower_Text_Won::
-	tm_de 203
+	tm_de 40
 	.string "The twosome won it all by defeating\n"
 	.string "{STR_VAR_1}'s {STR_VAR_2} thoroughly.\l"
 	.string "Bravo, TRAINER!\p"
@@ -217,7 +110,7 @@ BravoTrainerBattleTower_Text_Won::
 	.string "on the moment of glory.$"
 
 BravoTrainerBattleTower_Text_LostFinal::
-	tm_de 192
+	tm_de 29
 	.string "After a string of wins, the pair finally\n"
 	.string "succumbed to {STR_VAR_1}'s {STR_VAR_2},\l"
 	.string "their final hurdle.\p"
@@ -229,7 +122,7 @@ BravoTrainerBattleTower_Text_LostFinal::
 	.string "on battling the celebrity pair.$"
 
 BravoTrainerBattleTower_Text_Satisfied::
-	tm_de 201
+	tm_de 38
 	.string "This is what the TRAINER had to say:\n"
 	.string "“I'm satisfied!”\p"
 	.string "Now isn't that a refreshing reply?\n"
@@ -240,7 +133,7 @@ BravoTrainerBattleTower_Text_Satisfied::
 	.string "when I heard the TRAINER say this:$"
 
 BravoTrainerBattleTower_Text_Unsatisfied::
-	tm_de 202
+	tm_de 39
 	.string "This is what the TRAINER had to say:\n"
 	.string "“I'm not satisfied…”\p"
 	.string "Our TRAINER was obviously a little down\n"
@@ -251,26 +144,26 @@ BravoTrainerBattleTower_Text_Unsatisfied::
 	.string "our TRAINER was when I heard this:$"
 
 BravoTrainerBattleTower_Text_None1::
-	tm_de 194
+	tm_de 31
 	.string "None$"
 
 BravoTrainerBattleTower_Text_None2::
-	tm_de 195
+	tm_de 32
 	.string "None$"
 
 BravoTrainerBattleTower_Text_None3::
-	tm_de 196
+	tm_de 33
 	.string "None$"
 
 BravoTrainerBattleTower_Text_None4::
-	tm_de 197
+	tm_de 34
 	.string "None$"
 
 BravoTrainerBattleTower_Text_Response::
 	.string "“{STR_VAR_1}.”$"
 
 BravoTrainerBattleTower_Text_ResponseSatisfied::
-	tm_de 199
+	tm_de 36
 	.string "“{STR_VAR_1}.”\n"
 	.string "Now isn't that great?\p"
 	.string "It really expresses {STR_VAR_2}'s joy,\n"
@@ -280,7 +173,7 @@ BravoTrainerBattleTower_Text_ResponseSatisfied::
 	.string "“{STR_VAR_1}”!$"
 
 BravoTrainerBattleTower_Text_ResponseUnsatisfied::
-	tm_de 200
+	tm_de 37
 	.string "“{STR_VAR_1}.”\n"
 	.string "Now isn't that fitting?\p"
 	.string "That battle with {STR_VAR_3} at the\n"
@@ -290,7 +183,7 @@ BravoTrainerBattleTower_Text_ResponseUnsatisfied::
 	.string "loud and clear, I'd say!$"
 
 BravoTrainerBattleTower_Text_Outro::
-	tm_de 198
+	tm_de 35
 	.string "Bravo, {STR_VAR_1}!\n"
 	.string "Bravo, {STR_VAR_2}!\p"
 	.string "I hope we can count on seeing\n"
@@ -298,109 +191,8 @@ BravoTrainerBattleTower_Text_Outro::
 	.string "That's all the time we have!\n"
 	.string "Until next time, see you!$"
 
-SlateportCity_PokemonFanClub_Text_InterviewRequestHasName:
-	tm_de 5473
-	.string "Wow!\p"
-	.string "It's plain to see that you lavish your\n"
-	.string "love on your {STR_VAR_1}.\p"
-	.string "Okay, it's named {STR_VAR_2}.\p"
-	.string "Can I ask you a favor?\p"
-	.string "I'm a TV reporter, and I'm running\n"
-	.string "a survey on POKéMON.\p"
-	.string "Would you be willing to answer a few\n"
-	.string "simple questions for me?$"
-
-SlateportCity_PokemonFanClub_Text_HereGoesQuickAnswers:
-	tm_de 5468
-	.string "Great! Thank you!\p"
-	.string "Okay, here goes.\n"
-	.string "I just need quick answers, okay?$"
-
-SlateportCity_PokemonFanClub_Text_DescribeFeelingsFirstMetMon:
-	tm_de 5460
-	.string "When you first met {STR_VAR_1},\n"
-	.string "what did you feel?\p"
-	.string "How would you describe your feelings\n"
-	.string "at the time?$"
-
-SlateportCity_PokemonFanClub_Text_LikenMonToSomethingYouLike:
-	tm_de 5475
-	.string "Your {STR_VAR_1} is cared for lovingly.\p"
-	.string "If you were to liken it to something\n"
-	.string "that you like, what would it be?$"
-
-SlateportCity_PokemonFanClub_Text_WhatAttractedYouAboutMon:
-	tm_de 5489
-	.string "This question also relates to your\n"
-	.string "beloved {STR_VAR_1}.\p"
-	.string "What was it about {STR_VAR_1} that\n"
-	.string "attracted you?$"
-
-SlateportCity_PokemonFanClub_Text_WhatDoPokemonMeanToYou:
-	tm_de 5490
-	.string "Okay, that makes sense.\p"
-	.string "The next question might be a little\n"
-	.string "on the tough side.\p"
-	.string "Here goes…\p"
-	.string "What do POKéMON mean to you?$"
-
-SlateportCity_PokemonFanClub_Text_ThatsAllForInterview:
-	tm_de 5486
-	.string "I see!\p"
-	.string "Hmhm…\p"
-	.string "Okay!\n"
-	.string "Thanks for helping me out.\p"
-	.string "It was fun and enlightening\n"
-	.string "chatting with you.\p"
-	.string "It's possible that our interview will\n"
-	.string "end up on TV. Tune in and check!\p"
-	.string "Okay, that's all.\n"
-	.string "Bye-bye!$"
-
-SlateportCity_PokemonFanClub_Text_HereIfYouGetUrgeToTellMe:
-	tm_de 5469
-	.string "Oh, okay…\p"
-	.string "Well, if you get the urge to tell me\n"
-	.string "about POKéMON, I'll be here!$"
-
-SlateportCity_PokemonFanClub_Text_EnjoyDoingInterviews:
-	tm_de 5461
-	.string "I enjoy this job--you get to learn\n"
-	.string "about POKéMON by doing interviews.$"
-
-SlateportCity_PokemonFanClub_Text_InterviewRequest:
-	tm_de 5472
-	.string "Hi, you seem to be very close to your\n"
-	.string "{STR_VAR_1}.\p"
-	.string "Do you know what?\n"
-	.string "I'm a TV reporter.\p"
-	.string "I travel around interviewing people\n"
-	.string "about POKéMON.\p"
-	.string "I'm wondering if you'd be willing to tell\n"
-	.string "me a little about your {STR_VAR_1}?$"
-
-SlateportCity_PokemonFanClub_Text_TellMeAnythingAboutYourMon:
-	tm_de 5485
-	.string "Wow, thank you!\p"
-	.string "Okay, then, please tell me anything\n"
-	.string "you'd like about your {STR_VAR_1}.$"
-
-SlateportCity_PokemonFanClub_Text_ThatsAllForInterview2:
-	tm_de 5487
-	.string "Wow…\n"
-	.string "That's an interesting account.\p"
-	.string "You really are tight with {STR_VAR_1},\n"
-	.string "aren't you?\p"
-	.string "I get the feeling that your account\n"
-	.string "will make a great TV story.\p"
-	.string "I promise that I'll turn this into\n"
-	.string "an entertaining show.\l"
-	.string "Keep your eyes out for it.\p"
-	.string "Okay, that's all.\n"
-	.string "Bye-bye!$"
-
 gTVFanClubOpinionsText00::
-	tm_de 6146
+	tm_de 1383
 	.string "WE ARE THE POKéMON FAN CLUB!\p"
 	.string "We're on the air!\p"
 	.string "On this program, we get your opinions,\n"
@@ -421,7 +213,7 @@ gTVFanClubOpinionsText00::
 	.string "Let's shout!$"
 
 gTVFanClubOpinionsText01::
-	tm_de 6147
+	tm_de 1384
 	.string "We asked {STR_VAR_1}, “When you first\n"
 	.string "laid eyes on your {STR_VAR_2}, what was\l"
 	.string "your initial thought?”\p"
@@ -431,7 +223,7 @@ gTVFanClubOpinionsText01::
 	.string "days long gone by?$"
 
 gTVFanClubOpinionsText02::
-	tm_de 6148
+	tm_de 1385
 	.string "We asked {STR_VAR_1}, “If you were to\n"
 	.string "liken your {STR_VAR_2} to something,\l"
 	.string "it would be…”\p"
@@ -443,7 +235,7 @@ gTVFanClubOpinionsText02::
 	.string "{STR_VAR_2}.$"
 
 gTVFanClubOpinionsText03::
-	tm_de 6149
+	tm_de 1386
 	.string "And let's see…\n"
 	.string "What was it about that {STR_VAR_2}\l"
 	.string "that so attracted {STR_VAR_1}?\p"
@@ -454,7 +246,7 @@ gTVFanClubOpinionsText03::
 	.string "comes across loud and clear!$"
 
 gTVFanClubOpinionsText04::
-	tm_de 6150
+	tm_de 1387
 	.string "Hm? Oh, there's still more.\n"
 	.string "Let's check it out!\p"
 	.string "Let me see, now…\p"
@@ -474,7 +266,7 @@ gTVFanClubOpinionsText04::
 	.string "“{STR_VAR_3}!”$"
 
 gTVFanClubText00::
-	tm_de 6151
+	tm_de 1388
 	.string "WE ARE THE POKéMON FAN CLUB!\p"
 	.string "We're on the air!\p"
 	.string "Today, we'll get rolling with the\n"
@@ -492,40 +284,40 @@ gTVFanClubText00::
 	.string "Hmhm…$"
 
 gTVFanClubText01::
-	tm_de 6152
+	tm_de 1389
 	.string "Whoah!\n"
 	.string "What an amazing letter!$"
 
 gTVFanClubText02::
-	tm_de 6153
+	tm_de 1390
 	.string "I loved it, so here it is again!$"
 
 gTVFanClubText03::
-	tm_de 6154
+	tm_de 1391
 	.string "A great letter bears reading over\n"
 	.string "and over!$"
 
 gTVFanClubText04::
-	tm_de 6155
+	tm_de 1392
 	.string "The bit “{STR_VAR_3},” that really\n"
 	.string "accentuates emotional impact!\p"
 	.string "It's a great letter that has real\n"
 	.string "heartfelt depth!$"
 
 gTVFanClubText05::
-	tm_de 6156
+	tm_de 1393
 	.string "Especially that “{STR_VAR_3}” bit!\p"
 	.string "I love how “{STR_VAR_3}” is used!$"
 
 gTVFanClubText06::
-	tm_de 6157
+	tm_de 1394
 	.string "By the way, and it's not important,\n"
 	.string "but “{STR_VAR_3}” is a great saying.\p"
 	.string "I've been using “{STR_VAR_3}” a lot\n"
 	.string "in conversations lately.$"
 
 gTVFanClubText07::
-	tm_de 6158
+	tm_de 1395
 	.string "If I had to score this letter,\n"
 	.string "I'd give it {STR_VAR_3} points.\p"
 	.string "Next time, I'll be expecting an even\n"
@@ -533,53 +325,8 @@ gTVFanClubText07::
 	.string "A-whoops, will you look at the time?\n"
 	.string "Time to say good-bye until next time!$"
 
-SlateportCity_OceanicMuseum_1F_Text_InterviewRequest:
-	tm_de 5407
-	.string "Oh?\n"
-	.string "Do you perhaps like POKéMON?\p"
-	.string "I'm on assignment with the TV network.\p"
-	.string "I'm gathering stories on POKéMON and\n"
-	.string "TRAINERS that occurred recently.\p"
-	.string "If you don't mind, could you tell me\n"
-	.string "something about yourself?$"
-
-SlateportCity_OceanicMuseum_1F_Text_InterviewRequestShort:
-	tm_de 5408
-	.string "I'm gathering stories on POKéMON and\n"
-	.string "TRAINERS that occurred recently.\p"
-	.string "If you don't mind, could you tell me\n"
-	.string "something about yourself?$"
-
-SlateportCity_OceanicMuseum_1F_Text_TellMeExperienceInvolvingPokemon:
-	tm_de 5422
-	.string "Oh, you will?\n"
-	.string "Thank you!\p"
-	.string "Then, please, tell me anything of\n"
-	.string "interest that you experienced recently\l"
-	.string "involving POKéMON.$"
-
-SlateportCity_OceanicMuseum_1F_Text_LetMeKnowIfYouHaveStory:
-	tm_de 5410
-	.string "Oh, I see…\p"
-	.string "Well, if you do have an interesting\n"
-	.string "story to tell, please let me know.$"
-
-SlateportCity_OceanicMuseum_1F_Text_ThatsAllForInterview:
-	tm_de 5423
-	.string "Oh, what an uplifting story!\p"
-	.string "I'll be sure to get your story told\n"
-	.string "on television.\p"
-	.string "It should be aired sometime, I think,\n"
-	.string "so please look forward to it.$"
-
-SlateportCity_OceanicMuseum_1F_Text_BetterWriteUpStory:
-	tm_de 5400
-	.string "Hmmm…\n"
-	.string "I've got a good story for a TV program.\p"
-	.string "I'd better write it up in a hurry!$"
-
 gTVRecentHappeningsText00::
-	tm_de 6225
+	tm_de 1462
 	.string "Hello, it's time for RECENT HAPPENINGS.\p"
 	.string "For POKéMON TRAINERS, every day\n"
 	.string "is a storybook tale.\p"
@@ -592,30 +339,30 @@ gTVRecentHappeningsText00::
 	.string "Let's see…$"
 
 gTVRecentHappeningsText01::
-	tm_de 6226
+	tm_de 1463
 	.string "Wasn't that enlightening?\p"
 	.string "The story gives you a clear idea of what\n"
 	.string "{STR_VAR_1} has experienced recently.\l"
 	.string "It's as if we were there as witnesses!$"
 
 gTVRecentHappeningsText02::
-	tm_de 6227
+	tm_de 1464
 	.string "“{STR_VAR_3}.” That\n"
 	.string "accents the tale and gives it depth.$"
 
 gTVRecentHappeningsText03::
-	tm_de 6228
+	tm_de 1465
 	.string "“{STR_VAR_3}.”\n"
 	.string "That gives the tale a sense of place.\l"
 	.string "It lets us envision the tale's setting.$"
 
 gTVRecentHappeningsText04::
-	tm_de 6229
+	tm_de 1466
 	.string "The “{STR_VAR_3}”\n"
 	.string "section of the tale is very expressive.$"
 
 gTVRecentHappeningsText05::
-	tm_de 6230
+	tm_de 1467
 	.string "{STR_VAR_1} has recounted a wonderful\n"
 	.string "tale involving POKéMON.\p"
 	.string "And now {STR_VAR_1}'s tale is indelibly\n"
@@ -624,7 +371,7 @@ gTVRecentHappeningsText05::
 	.string "Please tune in next time.$"
 
 gTVMassOutbreakText00::
-	tm_de 6175
+	tm_de 1412
 	.string "Greetings!\n"
 	.string "It's time for POKéMON NEWS.\p"
 	.string "We've just received word of a very\n"
@@ -641,7 +388,7 @@ gTVMassOutbreakText00::
 	.string "That's the news on POKéMON NEWS.$"
 
 gTV3CheersForPokeblocksText00::
-	tm_de 6118
+	tm_de 1355
 	.string "{TM_NAME}MC: We hope you're in good cheer,\n"
 	.string "“3 CHEERS FOR {POKEBLOCK}S” is here!\p"
 	.string "Today, we examine the {POKEBLOCK} blended\n"
@@ -652,21 +399,21 @@ gTV3CheersForPokeblocksText00::
 	.string "… … … … … …$"
 
 gTV3CheersForPokeblocksText01::
-	tm_de 6119
+	tm_de 1356
 	.string "{TM_NAME}GULPIN: Gubi! Gubii!\p"
 	.string "{TM_NAME}MC: And the verdict is very {STR_VAR_1}!\n"
 	.string "GULPIN says it tastes “{STR_VAR_2}!”\p"
 	.string "Thank you so much, {STR_VAR_3}!$"
 
 gTV3CheersForPokeblocksText02::
-	tm_de 6120
+	tm_de 1357
 	.string "{STR_VAR_1}'s blending performance\n"
 	.string "left something to be desired.\p"
 	.string "If this TRAINER could blend better,\n"
 	.string "the {POKEBLOCK} would be much tastier.$"
 
 gTV3CheersForPokeblocksText03::
-	tm_de 6121
+	tm_de 1358
 	.string "{TM_NAME}GULPIN: Gubi! Gubii!\p"
 	.string "{TM_NAME}MC: Hmm… It's too {STR_VAR_1}.\n"
 	.string "GULPIN says it tastes “{STR_VAR_2}!”\p"
@@ -674,70 +421,19 @@ gTV3CheersForPokeblocksText03::
 	.string "hurt the blending quality…$"
 
 gTV3CheersForPokeblocksText04::
-	tm_de 6122
+	tm_de 1359
 	.string "It's too bad that {STR_VAR_1}'s\n"
 	.string "leading effort went to waste.\p"
 	.string "Let's hope {STR_VAR_2} can turn in\n"
 	.string "a better showing next time!$"
 
 gTV3CheersForPokeblocksText05::
-	tm_de 6123
+	tm_de 1360
 	.string "Tune in next time!\n"
 	.string "Our slogan is “3 CHEERS FOR {POKEBLOCK}S!”$"
 
-LilycoveCity_PokemonTrainerFanClub_Text_WhatsYourOpinionOfTrainer::
-	tm_de 1455
-	.string "Hi, there!\p"
-	.string "I'm a big fan of {STR_VAR_1}.\n"
-	.string "What's your opinion of {STR_VAR_1}?$"
-
-LilycoveCity_PokemonTrainerFanClub_Text_ThatsWhatYouThink::
-	tm_de 1446
-	.string "I see, I see. That's what you think\n"
-	.string "about the TRAINER.$"
-
-LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer::
-	tm_de 1426
-	.string "Have you completely forgotten\n"
-	.string "about {STR_VAR_1}?$"
-
-LilycoveCity_PokemonTrainerFanClub_Text_WhatsYourOpinionOfTrainer2::
-	tm_de 1456
-	.string "I'm a big fan of {STR_VAR_1}.\n"
-	.string "What's your opinion of {STR_VAR_1}?$"
-
-LilycoveCity_PokemonTrainerFanClub_Text_HowStrongRateTrainer::
-	tm_de 1431
-	.string "How strong would you rate {STR_VAR_1}\n"
-	.string "on a scale of one hundred?$"
-
-LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer2::
-	tm_de 1427
-	.string "Have you completely forgotten\n"
-	.string "about {STR_VAR_1}?$"
-
-LilycoveCity_PokemonTrainerFanClub_Text_YouShouldMeetTrainer::
-	tm_de 1462
-	.string "Oh, I see!\n"
-	.string "You should meet {STR_VAR_1} sometime.\l"
-	.string "I'm sure you'll become a fan, too!$"
-
-LilycoveCity_PokemonTrainerFanClub_Text_ThankYouIllShareThisInfo::
-	tm_de 1445
-	.string "I see, I see.\p"
-	.string "Thank you!\n"
-	.string "That's very useful to know.\p"
-	.string "I'll share this information with other\n"
-	.string "{STR_VAR_1} fans and discuss it.$"
-
-LilycoveCity_PokemonTrainerFanClub_HopeYouCatchTVSpecial::
-	tm_de 1422
-	.string "There's going to be a TV special on\n"
-	.string "{STR_VAR_1} very soon.\p"
-	.string "I hope you catch it!$"
-
 gTVTrainerFanClubSpecialText00::
-	tm_de 6274
+	tm_de 1511
 	.string "TRAINER FAN CLUB\n"
 	.string "{STR_VAR_1} SPECIAL!\p"
 	.string "This is a special presentation for\n"
@@ -757,35 +453,35 @@ gTVTrainerFanClubSpecialText00::
 	.string "strength from 0 to 100.$"
 
 gTVTrainerFanClubSpecialText01::
-	tm_de 6275
+	tm_de 1512
 	.string "The score was {STR_VAR_3} points!\n"
 	.string "That is a very high score indeed!\p"
 	.string "{STR_VAR_2} must obviously hold\n"
 	.string "{STR_VAR_1} in very high esteem.$"
 
 gTVTrainerFanClubSpecialText02::
-	tm_de 6276
+	tm_de 1513
 	.string "The score was {STR_VAR_3} points!\n"
 	.string "That is quite a good score.\p"
 	.string "{STR_VAR_2} must consider\n"
 	.string "{STR_VAR_1} to be a rival.$"
 
 gTVTrainerFanClubSpecialText03::
-	tm_de 6277
+	tm_de 1514
 	.string "The score was {STR_VAR_3} points!\n"
 	.string "That's a rather weak score.\p"
 	.string "{STR_VAR_2} must consider\n"
 	.string "{STR_VAR_1} to be a mere sidekick.$"
 
 gTVTrainerFanClubSpecialText04::
-	tm_de 6278
+	tm_de 1515
 	.string "The score was {STR_VAR_3} point(s)!\n"
 	.string "That's a terrible score.\p"
 	.string "{STR_VAR_2} must consider\n"
 	.string "{STR_VAR_1} to be an underling.$"
 
 gTVTrainerFanClubSpecialText05::
-	tm_de 6279
+	tm_de 1516
 	.string "There you have it, folks!\p"
 	.string "I think we all learned something\n"
 	.string "new about {STR_VAR_1}.\p"
@@ -794,7 +490,7 @@ gTVTrainerFanClubSpecialText05::
 	.string "{STR_VAR_3} {STR_VAR_1}!$"
 
 gTVNameRaterText00::
-	tm_de 6176
+	tm_de 1413
 	.string "And now, it's time for…\n"
 	.string "THE NAME RATER SHOW.\p"
 	.string "I tell your POKéMON's fortune from\n"
@@ -809,63 +505,63 @@ gTVNameRaterText00::
 	.string "This nickname is…$"
 
 gTVNameRaterText01::
-	tm_de 6177
+	tm_de 1414
 	.string "A nickname that hints at talent in many\n"
 	.string "different ways.\p"
 	.string "I urge this TRAINER to take courage\n"
 	.string "and take on many challenges.$"
 
 gTVNameRaterText02::
-	tm_de 6178
+	tm_de 1415
 	.string "A nickname that perfectly complements\n"
 	.string "{STR_VAR_1}, the TRAINER's name.\p"
 	.string "It suggests that you will forge a fine\n"
 	.string "partnership with precise timing.$"
 
 gTVNameRaterText03::
-	tm_de 6179
+	tm_de 1416
 	.string "A nickname fit for a unique individual\n"
 	.string "of a POKéMON!\p"
 	.string "If raised properly, this POKéMON's\n"
 	.string "uniqueness will bloom excessively!$"
 
 gTVNameRaterText04::
-	tm_de 6180
+	tm_de 1417
 	.string "A nickname that will nurture the caring\n"
 	.string "and compassionate side of POKéMON.\p"
 	.string "If raised properly, this POKéMON will\n"
 	.string "come to exhibit real warmth!$"
 
 gTVNameRaterText05::
-	tm_de 6181
+	tm_de 1418
 	.string "A very fine nickname that hints at\n"
 	.string "greatness to come.\p"
 	.string "I am intrigued about what the future\n"
 	.string "holds in store for this POKéMON.$"
 
 gTVNameRaterText06::
-	tm_de 6182
+	tm_de 1419
 	.string "A good nickname that should make the\n"
 	.string "POKéMON hale and hearty!\p"
 	.string "That POKéMON should remain fit and\n"
 	.string "robust for a long, long time.$"
 
 gTVNameRaterText07::
-	tm_de 6183
+	tm_de 1420
 	.string "A good nickname that should make the\n"
 	.string "POKéMON very active!\p"
 	.string "I should think that this POKéMON will be\n"
 	.string "a strong performer in battles.$"
 
 gTVNameRaterText08::
-	tm_de 6184
+	tm_de 1421
 	.string "An appealing nickname that should make\n"
 	.string "the POKéMON very charming!\p"
 	.string "I don't doubt that this POKéMON will be\n"
 	.string "quite the charmer in POKéMON CONTESTS.$"
 
 gTVNameRaterText09::
-	tm_de 6185
+	tm_de 1422
 	.string "The nickname {STR_VAR_1} is rooted by\n"
 	.string "the letter “{STR_VAR_3}.”\p"
 	.string "That letter is supported by the first\n"
@@ -873,48 +569,48 @@ gTVNameRaterText09::
 	.string "of presence as a nickname.$"
 
 gTVNameRaterText10::
-	tm_de 6186
+	tm_de 1423
 	.string "The nickname {STR_VAR_1} is very\n"
 	.string "shapely in a pleasing manner.\p"
 	.string "The presence of the letters “{STR_VAR_2}” and\n"
 	.string "“{STR_VAR_3}”--now that is remarkably good!$"
 
 gTVNameRaterText11::
-	tm_de 6187
+	tm_de 1424
 	.string "The nickname {STR_VAR_1}--it has a\n"
 	.string "sublime, flowing feel to it.\p"
 	.string "The flow from the initial letter “{STR_VAR_2}” to\n"
 	.string "“{STR_VAR_3}” is especially wonderful.$"
 
 gTVNameRaterText12::
-	tm_de 6188
+	tm_de 1425
 	.string "Let's examine other examples of fine\n"
 	.string "nicknames, shall we?$"
 
 gTVNameRaterText13::
-	tm_de 6189
+	tm_de 1426
 	.string "Try this example. Take a part of the\n"
 	.string "TRAINER name of {STR_VAR_1}, and end\l"
 	.string "up with the fine nickname {STR_VAR_2}{STR_VAR_3}.$"
 
 gTVNameRaterText14::
-	tm_de 6190
+	tm_de 1427
 	.string "The nickname {STR_VAR_2}{STR_VAR_3} would also work\n"
 	.string "quite well.$"
 
 gTVNameRaterText15::
-	tm_de 6191
+	tm_de 1428
 	.string "The POKéMON's species name of\n"
 	.string "{STR_VAR_2} could be used as the basis\l"
 	.string "for making the nickname {STR_VAR_1}{STR_VAR_3}.$"
 
 gTVNameRaterText16::
-	tm_de 6192
+	tm_de 1429
 	.string "{STR_VAR_1}{STR_VAR_3} would also be an effective\n"
 	.string "nickname.$"
 
 gTVNameRaterText17::
-	tm_de 6193
+	tm_de 1430
 	.string "What should always be avoided is using\n"
 	.string "another POKéMON species name.\p"
 	.string "For instance, avoid taking the name of\n"
@@ -922,7 +618,7 @@ gTVNameRaterText17::
 	.string "That is unacceptable.$"
 
 gTVNameRaterText18::
-	tm_de 6194
+	tm_de 1431
 	.string "I must say that {STR_VAR_1} is quite\n"
 	.string "a good nickname.\p"
 	.string "I hope that the TRAINER will continue\n"
@@ -931,7 +627,7 @@ gTVNameRaterText18::
 	.string "May we meet again.$"
 
 gTVPokemonAnglerText00::
-	tm_de 6195
+	tm_de 1432
 	.string "{STR_VAR_2} ANGLER\p"
 	.string "{TM_NAME}ANNOUNCER: Hello! Today, we'll get tips\n"
 	.string "on fishing for {STR_VAR_2}.\p"
@@ -959,7 +655,7 @@ gTVPokemonAnglerText00::
 	.string "good fishing to you all!$"
 
 gTVPokemonAnglerText01::
-	tm_de 6196
+	tm_de 1433
 	.string "{STR_VAR_2} ANGLER\p"
 	.string "{TM_NAME}ANNOUNCER: Hello! Today, we'll get tips\n"
 	.string "on fishing for {STR_VAR_2}.\p"
@@ -982,7 +678,7 @@ gTVPokemonAnglerText01::
 	.string "good fishing to you all!$"
 
 gTVPokemonTodayFailedText00::
-	tm_de 6206
+	tm_de 1443
 	.string "Hello!\p"
 	.string "It's time for POKéMON TODAY!\p"
 	.string "{TM_NAME}BIG SIS: Hi! Is everyone peachy and\n"
@@ -993,7 +689,7 @@ gTVPokemonTodayFailedText00::
 	.string "to do!$"
 
 gTVPokemonTodayFailedText01::
-	tm_de 6207
+	tm_de 1444
 	.string "Oh!\n"
 	.string "Speaking of {STR_VAR_1}…\p"
 	.string "BIG SIS, I saw the TRAINER with my very\n"
@@ -1006,7 +702,7 @@ gTVPokemonTodayFailedText01::
 	.string "POKéMON {STR_VAR_3}, but…$"
 
 gTVPokemonTodayFailedText02::
-	tm_de 6208
+	tm_de 1445
 	.string "The POKéMON managed to get away!\p"
 	.string "It ended up wasting this many\n"
 	.string "POKé BALLS: {STR_VAR_2}!\p"
@@ -1015,7 +711,7 @@ gTVPokemonTodayFailedText02::
 	.string "the POKéMON took off!$"
 
 gTVPokemonTodayFailedText03::
-	tm_de 6209
+	tm_de 1446
 	.string "But {STR_VAR_1} goofed and made the\n"
 	.string "POKéMON faint!\p"
 	.string "It ended up wasting this many\n"
@@ -1025,7 +721,7 @@ gTVPokemonTodayFailedText03::
 	.string "when the POKéMON fainted!$"
 
 gTVPokemonTodayFailedText04::
-	tm_de 6210
+	tm_de 1447
 	.string "{TM_NAME}BIG SIS: Hey, there!\n"
 	.string "That's not nice!\p"
 	.string "You shouldn't be laughing at other\n"
@@ -1036,7 +732,7 @@ gTVPokemonTodayFailedText04::
 	.string "Sorry for laughing.$"
 
 gTVPokemonTodayFailedText05::
-	tm_de 6211
+	tm_de 1448
 	.string "{TM_NAME}BIG SIS: Bufufu…\p"
 	.string "{TM_NAME}BIG BRO: Hey!\n"
 	.string "You just laughed, too!\p"
@@ -1048,7 +744,7 @@ gTVPokemonTodayFailedText05::
 	.string "{TM_NAME}BIG BRO: …$"
 
 gTVPokemonTodayFailedText06::
-	tm_de 6212
+	tm_de 1449
 	.string "{TM_NAME}BIG SIS: That's enough silliness!\n"
 	.string "Let's look at today's POKéMON…\p"
 	.string "Huh?\n"
@@ -1060,7 +756,7 @@ gTVPokemonTodayFailedText06::
 	.string "without me!$"
 
 gTVPokemonTodaySuccessfulText00::
-	tm_de 6213
+	tm_de 1450
 	.string "Hello!\p"
 	.string "It's time for POKéMON TODAY!\p"
 	.string "{TM_NAME}BIG SIS: Hi! Is everyone peachy and\n"
@@ -1071,34 +767,34 @@ gTVPokemonTodaySuccessfulText00::
 	.string "to do!$"
 
 gTVPokemonTodaySuccessfulText01::
-	tm_de 6214
+	tm_de 1451
 	.string "{TM_NAME}BIG SIS: {STR_VAR_1} gave the nickname\n"
 	.string "{STR_VAR_3} to the {STR_VAR_2}!\p"
 	.string "It sounds like {STR_VAR_3} is getting\n"
 	.string "good, loving care!$"
 
 gTVPokemonTodaySuccessfulText02::
-	tm_de 6215
+	tm_de 1452
 	.string "{TM_NAME}BIG BRO: The TRAINER had to throw this\n"
 	.string "many POKé BALLS to catch it: {STR_VAR_3}!\p"
 	.string "It finally took a single {STR_VAR_2}\n"
 	.string "to catch it!$"
 
 gTVPokemonTodaySuccessfulText03::
-	tm_de 6216
+	tm_de 1453
 	.string "{TM_NAME}BIG SIS: If it was that easy to catch,\n"
 	.string "it must have been destiny that brought\l"
 	.string "{STR_VAR_1} and the {STR_VAR_2} together!$"
 
 gTVPokemonTodaySuccessfulText04::
-	tm_de 6217
+	tm_de 1454
 	.string "{TM_NAME}BIG SIS: Wow! That's so neat!\p"
 	.string "But you know what they say, a POKéMON\n"
 	.string "that takes a lot of effort to catch\l"
 	.string "earns the love of its TRAINER!$"
 
 gTVPokemonTodaySuccessfulText05::
-	tm_de 6218
+	tm_de 1455
 	.string "{TM_NAME}BIG SIS: {STR_VAR_1}'s {STR_VAR_2} is a\n"
 	.string "memorable POKéMON because it took an\l"
 	.string "invaluable MASTER BALL to catch!\p"
@@ -1107,7 +803,7 @@ gTVPokemonTodaySuccessfulText05::
 	.string "wanted that {STR_VAR_2}, for sure!$"
 
 gTVPokemonTodaySuccessfulText06::
-	tm_de 6219
+	tm_de 1456
 	.string "{TM_NAME}BIG BRO: Then to give the nickname\n"
 	.string "{STR_VAR_3} to that {STR_VAR_2}…\p"
 	.string "You really get a good idea about\n"
@@ -1115,14 +811,14 @@ gTVPokemonTodaySuccessfulText06::
 	.string "{TM_NAME}BIG SIS: I second that notion!$"
 
 gTVPokemonTodaySuccessfulText07::
-	tm_de 6220
+	tm_de 1457
 	.string "If it were me, I'd give that nickname\n"
 	.string "to something like this {STR_VAR_3}!\p"
 	.string "{TM_NAME}BIG BRO: Whoa! That could be the start\n"
 	.string "of something new!$"
 
 gTVPokemonTodaySuccessfulText08::
-	tm_de 6221
+	tm_de 1458
 	.string "{STR_VAR_2} the {STR_VAR_1}?\n"
 	.string "Doesn't that sound perfect?\p"
 	.string "The letters and everything--they\n"
@@ -1131,7 +827,7 @@ gTVPokemonTodaySuccessfulText08::
 	.string "{TM_NAME}BIG BRO: Yeah, true, that!$"
 
 gTVPokemonTodaySuccessfulText09::
-	tm_de 6222
+	tm_de 1459
 	.string "As far as I know, no TRAINER has ever\n"
 	.string "given the nickname {STR_VAR_2} to their\l"
 	.string "{STR_VAR_1}!\p"
@@ -1140,14 +836,14 @@ gTVPokemonTodaySuccessfulText09::
 	.string "nicknames!$"
 
 gTVPokemonTodaySuccessfulText10::
-	tm_de 6223
+	tm_de 1460
 	.string "The next time I catch a POKéMON,\n"
 	.string "I should give it the name {STR_VAR_2}.\p"
 	.string "{TM_NAME}BIG BRO: Huh? Me, too!\n"
 	.string "I'll use the nickname {STR_VAR_2}, too!$"
 
 gTVPokemonTodaySuccessfulText11::
-	tm_de 6224
+	tm_de 1461
 	.string "{TM_NAME}BIG SIS: Oh, no!\n"
 	.string "Look at the time!\p"
 	.string "Well, gang, this is it for today.\n"
@@ -1156,7 +852,7 @@ gTVPokemonTodaySuccessfulText11::
 	.string "POKéMON in the spotlight next time!$"
 
 SmartShopper_Text_Intro::
-	tm_de 5584
+	tm_de 1209
 	.string "Hello!\p"
 	.string "It's time for TODAY'S SMART SHOPPER.\p"
 	.string "{TM_NAME}INTERVIEWER: How are you, viewers?\p"
@@ -1166,7 +862,7 @@ SmartShopper_Text_Intro::
 	.string "have been recently.$"
 
 SmartShopper_Text_ClerkNormal::
-	tm_de 5582
+	tm_de 1207
 	.string "Let's interview the clerk to get the\n"
 	.string "lowdown.\p"
 	.string "Hi, how's your business?\p"
@@ -1177,7 +873,7 @@ SmartShopper_Text_ClerkNormal::
 	.string "named {STR_VAR_1} bought {STR_VAR_3}.$"
 
 SmartShopper_Text_RandomComment1::
-	tm_de 5588
+	tm_de 1213
 	.string "{TM_NAME}INTERVIEWER: The TRAINER bought\n"
 	.string "{STR_VAR_3} {STR_VAR_2}S? That's a haul!\p"
 	.string "If I may say so, {STR_VAR_1} must have\n"
@@ -1187,14 +883,14 @@ SmartShopper_Text_RandomComment1::
 	.string "important!$"
 
 SmartShopper_Text_RandomComment2::
-	tm_de 5589
+	tm_de 1214
 	.string "{TM_NAME}INTERVIEWER: Speaking of the item\n"
 	.string "{STR_VAR_2}, I just bought {STR_VAR_3} of\l"
 	.string "them recently.\p"
 	.string "After all, {STR_VAR_2}'s a great item!$"
 
 SmartShopper_Text_RandomComment3::
-	tm_de 5590
+	tm_de 1215
 	.string "{TM_NAME}INTERVIEWER: {STR_VAR_2}?!\n"
 	.string "But {STR_VAR_3} of them?!\p"
 	.string "I didn't think there would be anyone\n"
@@ -1203,7 +899,7 @@ SmartShopper_Text_RandomComment3::
 	.string "two at a time…$"
 
 SmartShopper_Text_RandomComment4::
-	tm_de 5591
+	tm_de 1216
 	.string "{TM_NAME}INTERVIEWER: One time, I bought\n"
 	.string "a whole lot of the item {STR_VAR_2}.\p"
 	.string "But it turned out to be too many.\n"
@@ -1214,24 +910,24 @@ SmartShopper_Text_RandomComment4::
 	.string "There's no point talking about me!$"
 
 SmartShopper_Text_SecondItem::
-	tm_de 5592
+	tm_de 1217
 	.string "{TM_NAME}CLERK: {STR_VAR_1} also bought the item\n"
 	.string "{STR_VAR_2} in bulk, taking {STR_VAR_3}.\p"
 	.string "{TM_NAME}INTERVIEWER: Oh, that's smart.\n"
 	.string "{STR_VAR_2}'s a very good item, too.$"
 
 SmartShopper_Text_ThirdItem::
-	tm_de 5593
+	tm_de 1218
 	.string "{TM_NAME}CLERK: And, the TRAINER also bought\n"
 	.string "{STR_VAR_3} of the item {STR_VAR_2}.$"
 
 SmartShopper_Text_DuringSale::
-	tm_de 5583
+	tm_de 1208
 	.string "{TM_NAME}CLERK: Plus, it was during a big sale.\n"
 	.string "That's smart shopping.$"
 
 SmartShopper_Text_OutroNormal::
-	tm_de 5587
+	tm_de 1212
 	.string "{TM_NAME}INTERVIEWER: Hmm… {STR_VAR_1} sounds like\n"
 	.string "quite the shrewd bargain hunter!\p"
 	.string "In total, {STR_VAR_1}'s purchases came to…\p"
@@ -1241,12 +937,12 @@ SmartShopper_Text_OutroNormal::
 	.string "See you on our next broadcast!$"
 
 SmartShopper_Text_IsVIP::
-	tm_de 5585
+	tm_de 1210
 	.string "{TM_NAME}CLERK: {STR_VAR_1} is a VIP customer,\n"
 	.string "no doubt about it.$"
 
 SmartShopper_Text_ClerkMax::
-	tm_de 5581
+	tm_de 1206
 	.string "Let's interview the clerk to get the\n"
 	.string "lowdown.\p"
 	.string "Hi, how's your business?\p"
@@ -1268,7 +964,7 @@ SmartShopper_Text_ClerkMax::
 	.string "no doubt about it.$"
 
 SmartShopper_Text_OutroMax::
-	tm_de 5586
+	tm_de 1211
 	.string "{TM_NAME}INTERVIEWER: Hmm…\n"
 	.string "That is amazing.\p"
 	.string "But why would the TRAINER need to buy\n"
@@ -1280,7 +976,7 @@ SmartShopper_Text_OutroMax::
 	.string "Still, {STR_VAR_1} is certainly an enigma…$"
 
 gTVWorldOfMastersText00::
-	tm_de 6301
+	tm_de 1538
 	.string "THE WORLD OF MASTERS\p"
 	.string "Hello, viewers.\p"
 	.string "Perhaps you are aware of a TRAINER\n"
@@ -1295,13 +991,13 @@ gTVWorldOfMastersText00::
 	.string "that day reached an impressive {STR_VAR_3}!$"
 
 gTVWorldOfMastersText01::
-	tm_de 6302
+	tm_de 1539
 	.string "That remarkable feat must have been\n"
 	.string "possible because of the trust between\l"
 	.string "the TRAINER and {STR_VAR_1}.$"
 
 gTVWorldOfMastersText02::
-	tm_de 6303
+	tm_de 1540
 	.string "The master caught the day's last\n"
 	.string "{STR_VAR_3} near {STR_VAR_2}.\p"
 	.string "That POKéMON apparently enjoys\n"
@@ -1312,7 +1008,7 @@ gTVWorldOfMastersText02::
 	.string "Please tune in next time.$"
 
 gTVTodaysRivalTrainerText00::
-	tm_de 6263
+	tm_de 1500
 	.string "TODAY'S RIVAL TRAINER!\p"
 	.string "Hello, fellow POKéMON TRAINERS!\n"
 	.string "How are we all doing today?\p"
@@ -1320,27 +1016,27 @@ gTVTodaysRivalTrainerText00::
 	.string "we'll examine one of our rivals!$"
 
 gTVTodaysRivalTrainerText07::
-	tm_de 6270
+	tm_de 1507
 	.string "Today's rival TRAINER is {STR_VAR_1},\n"
 	.string "who's around {STR_VAR_3} now.\p"
 	.string "{STR_VAR_1} has so far registered\n"
 	.string "{STR_VAR_2} POKéMON in the POKéDEX.$"
 
 gTVTodaysRivalTrainerText08::
-	tm_de 6271
+	tm_de 1508
 	.string "Today's rival TRAINER is {STR_VAR_1},\n"
 	.string "who's in a SECRET BASE now.\p"
 	.string "{STR_VAR_1} has so far registered\n"
 	.string "{STR_VAR_2} POKéMON in the POKéDEX.$"
 
 gTVTodaysRivalTrainerText09::
-	tm_de 6272
+	tm_de 1509
 	.string "Today's rival TRAINER is {STR_VAR_1}.\p"
 	.string "So far, {STR_VAR_1} has registered\n"
 	.string "{STR_VAR_2} POKéMON in the POKéDEX.$"
 
 gTVTodaysRivalTrainerText10::
-	tm_de 6273
+	tm_de 1510
 	.string "Today's rival TRAINER is {STR_VAR_1},\n"
 	.string "who's on a ferry now.\p"
 	.string "{STR_VAR_1} has so far registered\n"
@@ -1349,34 +1045,34 @@ gTVTodaysRivalTrainerText10::
 	.string "$"
 
 gTVTodaysRivalTrainerText01::
-	tm_de 6264
+	tm_de 1501
 	.string "And how many BADGES does our rival\n"
 	.string "have? The number is {STR_VAR_1}!$"
 
 gTVTodaysRivalTrainerText02::
-	tm_de 6265
+	tm_de 1502
 	.string "But our rival hasn't obtained\n"
 	.string "a single BADGE yet!$"
 
 gTVTodaysRivalTrainerText03::
-	tm_de 6266
+	tm_de 1503
 	.string "Our rival hasn't obtained a single\n"
 	.string "BATTLE FRONTIER Symbol yet.$"
 
 gTVTodaysRivalTrainerText04::
-	tm_de 6267
+	tm_de 1504
 	.string "Let's see how many BATTLE FRONTIER\n"
 	.string "Symbols our rival has.\p"
 	.string "Gold Symbols: {STR_VAR_1}!\n"
 	.string "Silver Symbols: {STR_VAR_2}!$"
 
 gTVTodaysRivalTrainerText05::
-	tm_de 6268
+	tm_de 1505
 	.string "Our rival has collected {STR_VAR_1} Battle\n"
 	.string "Point(s) at the BATTLE FRONTIER.$"
 
 gTVTodaysRivalTrainerText06::
-	tm_de 6269
+	tm_de 1506
 	.string "So, how did you measure up in\n"
 	.string "comparison to {STR_VAR_1}?\p"
 	.string "The adventure rolls on!\p"
@@ -1385,7 +1081,7 @@ gTVTodaysRivalTrainerText06::
 	.string "and ahead of our rivals!$"
 
 TrendWatcher_Text_Intro::
-	tm_de 5928
+	tm_de 1314
 	.string "DEWFORD TREND-WATCHER NETWORK!\p"
 	.string "{TM_NAME}MC: Wassup?\n"
 	.string "We'll keep it real with the latest on\l"
@@ -1409,19 +1105,19 @@ TrendWatcher_Text_Intro::
 
 @ Identical to below, may have been different in other languages
 TrendWatcher_Text_MaleTaughtMePhrase::
-	tm_de 5929
+	tm_de 1315
 	.string "{TM_NAME}Old man: {STR_VAR_1} {STR_VAR_2}\n"
 	.string "was what {STR_VAR_3} from LITTLEROOT\l"
 	.string "taught me as being trendy…$"
 
 TrendWatcher_Text_FemaleTaughtMePhrase::
-	tm_de 5926
+	tm_de 1312
 	.string "{TM_NAME}Old man: {STR_VAR_1} {STR_VAR_2}\n"
 	.string "was what {STR_VAR_3} from LITTLEROOT\l"
 	.string "taught me as being trendy…$"
 
 TrendWatcher_Text_PhraseWasHopeless::
-	tm_de 5932
+	tm_de 1318
 	.string "But it was utterly hopeless.\p"
 	.string "{STR_VAR_1} {STR_VAR_2} festival!\p"
 	.string "{STR_VAR_1} {STR_VAR_2} contest!\p"
@@ -1434,19 +1130,19 @@ TrendWatcher_Text_PhraseWasHopeless::
 
 @ Identical to below, may have been different in other languages
 TrendWatcher_Text_MaleTellMeBigger::
-	tm_de 5930
+	tm_de 1316
 	.string "{TM_NAME}Old man: {STR_VAR_3}!\n"
 	.string "Please, tell me something bigger than\l"
 	.string "that {STR_VAR_1} {STR_VAR_2}!$"
 
 TrendWatcher_Text_FemaleTellMeBigger::
-	tm_de 5927
+	tm_de 1313
 	.string "{TM_NAME}Old man: {STR_VAR_3}!\n"
 	.string "Please, tell me something bigger than\l"
 	.string "that {STR_VAR_1} {STR_VAR_2}!$"
 
 TrendWatcher_Text_Outro::
-	tm_de 5931
+	tm_de 1317
 	.string "{TM_NAME}MC: …Uh… So, there you have it,\n"
 	.string "all you trendy, hep cats out there!\p"
 	.string "{STR_VAR_1} {STR_VAR_2}…uh…\n"
@@ -1455,7 +1151,7 @@ TrendWatcher_Text_Outro::
 	.string "{TM_NAME}Old man: {STR_VAR_1} {STR_VAR_2}!$"
 
 gTVHoennTreasureInvestigatorsText00::
-	tm_de 6163
+	tm_de 1400
 	.string "ETERNIA TREASURE INVESTIGATORS!\p"
 	.string "Hi, gang!\n"
 	.string "Score any secret items lately?\p"
@@ -1465,7 +1161,7 @@ gTVHoennTreasureInvestigatorsText00::
 	.string "It says, “{STR_VAR_1} discovered!”$"
 
 gTVHoennTreasureInvestigatorsText01::
-	tm_de 6164
+	tm_de 1401
 	.string "Wow, we'd better check this letter\n"
 	.string "out! Let me read it to you.\p"
 	.string "…Dear INVESTIGATORS,\n"
@@ -1481,7 +1177,7 @@ gTVHoennTreasureInvestigatorsText01::
 	.string "from all of you!$"
 
 gTVHoennTreasureInvestigatorsText02::
-	tm_de 6165
+	tm_de 1402
 	.string "Wow, we'd better check this letter\n"
 	.string "out! Let me read it to you.\p"
 	.string "…Dear INVESTIGATORS,\n"
@@ -1496,7 +1192,7 @@ gTVHoennTreasureInvestigatorsText02::
 	.string "from all of you!$"
 
 gTVFindThatGamerText00::
-	tm_de 6159
+	tm_de 1396
 	.string "FIND THAT GAMER!\p"
 	.string "Hey, all you gamers!\n"
 	.string "How's your {STR_VAR_2} spinning?\p"
@@ -1507,7 +1203,7 @@ gTVFindThatGamerText00::
 	.string "{STR_VAR_1}!$"
 
 gTVFindThatGamerText01::
-	tm_de 6160
+	tm_de 1397
 	.string "{STR_VAR_1} played the {STR_VAR_2} game\n"
 	.string "and won a rare {STR_VAR_3} COINS.\p"
 	.string "“When {STR_VAR_1} comes, we need to\n"
@@ -1522,7 +1218,7 @@ gTVFindThatGamerText01::
 	.string "That's all for today!$"
 
 gTVFindThatGamerText02::
-	tm_de 6161
+	tm_de 1398
 	.string "{STR_VAR_1} played the {STR_VAR_2} game\n"
 	.string "and lost {STR_VAR_3} COINS.\p"
 	.string "“When {STR_VAR_1} comes, our COIN\n"
@@ -1531,7 +1227,7 @@ gTVFindThatGamerText02::
 	.string "say when our gamer is in play!$"
 
 gTVFindThatGamerText03::
-	tm_de 6162
+	tm_de 1399
 	.string "Viewers, it's best to watch your COINS\n"
 	.string "like {STR_VAR_1} if you visit the GAME\l"
 	.string "CORNER and play the {STR_VAR_2} game.\p"
@@ -1540,11 +1236,11 @@ gTVFindThatGamerText03::
 	.string "That's all for today!$"
 
 gTVBreakingNewsText00::
-	tm_de 6133
+	tm_de 1370
 	.string "BREAKING NEWS TV!$"
 
 gTVBreakingNewsText01::
-	tm_de 6134
+	tm_de 1371
 	.string "Rare {STR_VAR_2} caught by\n"
 	.string "{STR_VAR_1}!\p"
 	.string "We're live from the vicinity of\n"
@@ -1553,20 +1249,20 @@ gTVBreakingNewsText01::
 	.string "a rare {STR_VAR_2} earlier here!$"
 
 gTVBreakingNewsText02::
-	tm_de 6135
+	tm_de 1372
 	.string "When {STR_VAR_1} encountered the rare\n"
 	.string "{STR_VAR_2}, the TRAINER sent out\l"
 	.string "the POKéMON {STR_VAR_3}.$"
 
 gTVBreakingNewsText03::
-	tm_de 6136
+	tm_de 1373
 	.string "In the battle, the number of POKé\n"
 	.string "BALLS thrown by the TRAINER was {STR_VAR_1}.\p"
 	.string "Ultimately, the rare POKéMON was\n"
 	.string "caught by the {STR_VAR_2} used last.$"
 
 gTVBreakingNewsText04::
-	tm_de 6137
+	tm_de 1374
 	.string "In that instant, {STR_VAR_2}\n"
 	.string "echoed with {STR_VAR_1}'s roars of\l"
 	.string "triumphant joy.\p"
@@ -1576,7 +1272,7 @@ gTVBreakingNewsText04::
 	.string "the happy scene!$"
 
 gTVBreakingNewsText05::
-	tm_de 6138
+	tm_de 1375
 	.string "{STR_VAR_1} fails to capture a rare\n"
 	.string "{STR_VAR_2}!\p"
 	.string "We're live from the vicinity of\n"
@@ -1585,20 +1281,20 @@ gTVBreakingNewsText05::
 	.string "to capture a rare {STR_VAR_2}!$"
 
 gTVBreakingNewsText06::
-	tm_de 6139
+	tm_de 1376
 	.string "When {STR_VAR_1} encountered the rare\n"
 	.string "{STR_VAR_2}, the TRAINER sent out\l"
 	.string "the POKéMON {STR_VAR_3}.$"
 
 gTVBreakingNewsText07::
-	tm_de 6140
+	tm_de 1377
 	.string "The TRAINER made the {STR_VAR_2}\n"
 	.string "use the move {STR_VAR_1}.\p"
 	.string "Without meaning to, the TRAINER\n"
 	.string "made the rare POKéMON faint…$"
 
 gTVBreakingNewsText12::
-	tm_de 6145
+	tm_de 1382
 	.string "However, {STR_VAR_1} panicked at\n"
 	.string "the sight of the rare {STR_VAR_2}.\p"
 	.string "In confusion, the TRAINER ordered\n"
@@ -1607,13 +1303,13 @@ gTVBreakingNewsText12::
 	.string "made the rare POKéMON faint.$"
 
 gTVBreakingNewsText08::
-	tm_de 6141
+	tm_de 1378
 	.string "In that instant, {STR_VAR_2}\n"
 	.string "echoed with {STR_VAR_1}'s shrieks of\l"
 	.string "frustration…$"
 
 gTVBreakingNewsText09::
-	tm_de 6142
+	tm_de 1379
 	.string "However, {STR_VAR_1} seemed to run\n"
 	.string "out of POKé BALLS.\p"
 	.string "The TRAINER had to break off\n"
@@ -1623,7 +1319,7 @@ gTVBreakingNewsText09::
 	.string "frustration…$"
 
 gTVBreakingNewsText10::
-	tm_de 6143
+	tm_de 1380
 	.string "However, the {STR_VAR_2} fled without\n"
 	.string "warning.\p"
 	.string "In that instant, {STR_VAR_3}\n"
@@ -1631,14 +1327,14 @@ gTVBreakingNewsText10::
 	.string "frustration…$"
 
 gTVBreakingNewsText11::
-	tm_de 6144
+	tm_de 1381
 	.string "I must say I feel for {STR_VAR_1}.\n"
 	.string "Why, it makes me want to shriek, too.\p"
 	.string "…That ends the live feed from\n"
 	.string "the melancholy scene!$"
 
 gTVSecretBaseVisitText00::
-	tm_de 6242
+	tm_de 1479
 	.string "Hello, folks!\n"
 	.string "It's time again for\l"
 	.string "a SECRET BASE VISIT.\p"
@@ -1650,7 +1346,7 @@ gTVSecretBaseVisitText00::
 	.string "… … … … … …$"
 
 gTVSecretBaseVisitText01::
-	tm_de 6243
+	tm_de 1480
 	.string "Oh!\n"
 	.string "How marvelous!\p"
 	.string "This {STR_VAR_2}…\n"
@@ -1658,7 +1354,7 @@ gTVSecretBaseVisitText01::
 	.string "find here!$"
 
 gTVSecretBaseVisitText02::
-	tm_de 6244
+	tm_de 1481
 	.string "Oh!\n"
 	.string "How remarkable!\p"
 	.string "There isn't a single piece\n"
@@ -1671,14 +1367,14 @@ gTVSecretBaseVisitText02::
 	.string "It had to be you!$"
 
 gTVSecretBaseVisitText03::
-	tm_de 6245
+	tm_de 1482
 	.string "Oh! I see!\n"
 	.string "With perfect clarity, I see it!\p"
 	.string "This {STR_VAR_2} being here…\n"
 	.string "It sends an effective message!$"
 
 gTVSecretBaseVisitText04::
-	tm_de 6246
+	tm_de 1483
 	.string "Oh! I see!\n"
 	.string "With perfect clarity, I see it!\p"
 	.string "This space is kept deliberately\n"
@@ -1686,7 +1382,7 @@ gTVSecretBaseVisitText04::
 	.string "It sends an effective message!$"
 
 gTVSecretBaseVisitText05::
-	tm_de 6247
+	tm_de 1484
 	.string "Wheeew!\p"
 	.string "The pairing of the {STR_VAR_2}\n"
 	.string "with the {STR_VAR_3}!\p"
@@ -1694,7 +1390,7 @@ gTVSecretBaseVisitText05::
 	.string "ever was one!$"
 
 gTVSecretBaseVisitText06::
-	tm_de 6248
+	tm_de 1485
 	.string "Wheeew!\p"
 	.string "The placement of this {STR_VAR_2}\n"
 	.string "right here…\p"
@@ -1702,14 +1398,14 @@ gTVSecretBaseVisitText06::
 	.string "the entire SECRET BASE!$"
 
 gTVSecretBaseVisitText07::
-	tm_de 6249
+	tm_de 1486
 	.string "Wheeew!\p"
 	.string "There's nothing in place here.\p"
 	.string "This empty space has an effect on\n"
 	.string "the entire SECRET BASE.$"
 
 gTVSecretBaseVisitText08::
-	tm_de 6250
+	tm_de 1487
 	.string "Oh!\n"
 	.string "Here comes {STR_VAR_1}!\l"
 	.string "Let's challenge the TRAINER!\p"
@@ -1717,7 +1413,7 @@ gTVSecretBaseVisitText08::
 	.string "… … … … … …$"
 
 gTVSecretBaseVisitText09::
-	tm_de 6251
+	tm_de 1488
 	.string "Sigh…\n"
 	.string "I've got to hand it to {STR_VAR_1}.\p"
 	.string "The TRAINER's POKéMON were truly\n"
@@ -1731,7 +1427,7 @@ gTVSecretBaseVisitText09::
 	.string "Certainly, it was quite a lesson!$"
 
 gTVSecretBaseVisitText10::
-	tm_de 6252
+	tm_de 1489
 	.string "Aiyeeh!\n"
 	.string "I've got to hand it to {STR_VAR_1}.\p"
 	.string "The TRAINER's POKéMON were\n"
@@ -1745,7 +1441,7 @@ gTVSecretBaseVisitText10::
 	.string "Certainly, it was quite a lesson!$"
 
 gTVSecretBaseVisitText11::
-	tm_de 6253
+	tm_de 1490
 	.string "Wheeew!\n"
 	.string "I've got to hand it to {STR_VAR_1}.\p"
 	.string "The TRAINER's POKéMON were clearly\n"
@@ -1759,7 +1455,7 @@ gTVSecretBaseVisitText11::
 	.string "Certainly, it was quite a lesson!$"
 
 gTVSecretBaseVisitText12::
-	tm_de 6254
+	tm_de 1491
 	.string "Well, well!\n"
 	.string "I've got to hand it to {STR_VAR_1}.\p"
 	.string "The TRAINER's POKéMON showed\n"
@@ -1773,7 +1469,7 @@ gTVSecretBaseVisitText12::
 	.string "Certainly, it was quite a lesson!$"
 
 gTVSecretBaseVisitText13::
-	tm_de 6255
+	tm_de 1492
 	.string "I must say, what a superb SECRET BASE\n"
 	.string "it was!\p"
 	.string "Viewers, if you have the chance,\n"
@@ -1781,7 +1477,7 @@ gTVSecretBaseVisitText13::
 	.string "Until next time, I bid you adieu!$"
 
 gTVPokemonLotteryWinnerFlashReportText00::
-	tm_de 6205
+	tm_de 1442
 	.string "It's exciting!\n"
 	.string "It's dramatic!\p"
 	.string "It's the POKéMON LOTTERY\n"
@@ -1808,7 +1504,7 @@ gTVPokemonLotteryWinnerFlashReportText00::
 	.string "in all ETERNIA!$"
 
 gTVThePokemonBattleSeminarText00::
-	tm_de 6256
+	tm_de 1493
 	.string "THE POKéMON BATTLE SEMINAR!\p"
 	.string "We examine battles to see what\n"
 	.string "lessons we may learn from others.\p"
@@ -1818,33 +1514,33 @@ gTVThePokemonBattleSeminarText00::
 	.string "battling one {STR_VAR_3}…$"
 
 gTVThePokemonBattleSeminarText01::
-	tm_de 6257
+	tm_de 1494
 	.string "And it used the move {STR_VAR_3}\n"
 	.string "on the {STR_VAR_2}…\p"
 	.string "Hmm… {STR_VAR_1}!\n"
 	.string "That's the wrong thing to do!$"
 
 gTVThePokemonBattleSeminarText02::
-	tm_de 6258
+	tm_de 1495
 	.string "In addition to the doomed move,\n"
 	.string "the TRAINER's {STR_VAR_1} also knew$"
 
 gTVThePokemonBattleSeminarText03::
-	tm_de 6259
+	tm_de 1496
 	.string "the moves {STR_VAR_1}, {STR_VAR_2},\n"
 	.string "and {STR_VAR_3}.$"
 
 gTVThePokemonBattleSeminarText04::
-	tm_de 6260
+	tm_de 1497
 	.string "the moves {STR_VAR_1} and\n"
 	.string "{STR_VAR_2}.$"
 
 gTVThePokemonBattleSeminarText05::
-	tm_de 6261
+	tm_de 1498
 	.string "the move {STR_VAR_2}.$"
 
 gTVThePokemonBattleSeminarText06::
-	tm_de 6262
+	tm_de 1499
 	.string "So, in this situation, what should\n"
 	.string "the TRAINER have used?\p"
 	.string "… … … … … …\n"
@@ -1856,7 +1552,7 @@ gTVThePokemonBattleSeminarText06::
 	.string "Until next time, farewell!$"
 
 gTVTrainerFanClubText00::
-	tm_de 6280
+	tm_de 1517
 	.string "All together now!\n"
 	.string "TRAINER FAN CLUB!\p"
 	.string "{TM_NAME}MC: How's everyone groovin'?\n"
@@ -1871,56 +1567,56 @@ gTVTrainerFanClubText00::
 	.string "{STR_VAR_1}?!$"
 
 gTVTrainerFanClubText01::
-	tm_de 6281
+	tm_de 1518
 	.string "{TM_NAME}FANS: Their cool way of throwing\n"
 	.string "POKé BALLS!$"
 
 gTVTrainerFanClubText02::
-	tm_de 6282
+	tm_de 1519
 	.string "{TM_NAME}FANS: Their adorable way of running!$"
 
 gTVTrainerFanClubText03::
-	tm_de 6283
+	tm_de 1520
 	.string "{TM_NAME}FANS: How the TRAINER turns tough\n"
 	.string "when the going gets tough!$"
 
 gTVTrainerFanClubText04::
-	tm_de 6284
+	tm_de 1521
 	.string "{TM_NAME}FANS: The TRAINER's knowledge of\n"
 	.string "POKéMON!$"
 
 gTVTrainerFanClubText05::
-	tm_de 6285
+	tm_de 1522
 	.string "{TM_NAME}FANS: The TRAINER's kindness toward\n"
 	.string "all POKéMON!$"
 
 gTVTrainerFanClubText06::
-	tm_de 6286
+	tm_de 1523
 	.string "{TM_NAME}FANS: The TRAINER's amazing\n"
 	.string "BIKE-riding techniques!$"
 
 gTVTrainerFanClubText07::
-	tm_de 6287
+	tm_de 1524
 	.string "{TM_NAME}FANS: The TRAINER's impressive\n"
 	.string "item-buying style!$"
 
 gTVTrainerFanClubText08::
-	tm_de 6288
+	tm_de 1525
 	.string "{TM_NAME}FANS: The TRAINER's charming way\n"
 	.string "of nicknaming POKéMON!$"
 
 gTVTrainerFanClubText09::
-	tm_de 6289
+	tm_de 1526
 	.string "{TM_NAME}FANS: The TRAINER's nifty style of\n"
 	.string "decorating a SECRET BASE!$"
 
 gTVTrainerFanClubText10::
-	tm_de 6290
+	tm_de 1527
 	.string "{TM_NAME}FANS: The TRAINER's bold ways of\n"
 	.string "using TMs!$"
 
 gTVTrainerFanClubText11::
-	tm_de 6291
+	tm_de 1528
 	.string "{TM_NAME}MC: As you've just seen, {STR_VAR_1}\n"
 	.string "is hot! Like, too hot to touch, yow!\p"
 	.string "Among {STR_VAR_1}'s FANS\n"
@@ -1955,7 +1651,7 @@ gTVTrainerFanClubText11::
 	.string "{TM_NAME}FANS: {STR_VAR_3}!$"
 
 TVSpotTheCuties_Text_Intro::
-	tm_de 5796
+	tm_de 1262
 	.string "SPOT THE CUTIES!\n"
 	.string "POKéMON IN RIBBONS!\p"
 	.string "Hello, my sweet viewers!\p"
@@ -1968,33 +1664,33 @@ TVSpotTheCuties_Text_Intro::
 	.string "is {STR_VAR_1}'s {STR_VAR_2}.$"
 
 TVSpotTheCuties_Text_RibbonsLow::
-	tm_de 5810
+	tm_de 1276
 	.string "The number of RIBBONS that\n"
 	.string "{STR_VAR_2} wears is {STR_VAR_3}.\p"
 	.string "It says a lot about how much\n"
 	.string "{STR_VAR_1} adores the POKéMON.$"
 
 TVSpotTheCuties_Text_RibbonsMid::
-	tm_de 5811
+	tm_de 1277
 	.string "{STR_VAR_2} wears an amazing\n"
 	.string "{STR_VAR_3} RIBBONS!\p"
 	.string "It speaks volumes about {STR_VAR_1}'s\n"
 	.string "commitment to the POKéMON!$"
 
 TVSpotTheCuties_Text_RibbonsHigh::
-	tm_de 5809
+	tm_de 1275
 	.string "{STR_VAR_2} wears an incredible\n"
 	.string "{STR_VAR_3} RIBBONS!\p"
 	.string "It shows you {STR_VAR_1}'s total\n"
 	.string "dedication as a collector!$"
 
 TVSpotTheCuties_Text_RibbonIntro::
-	tm_de 5804
+	tm_de 1270
 	.string "Let us take a closer look at the many\n"
 	.string "RIBBONS worn by {STR_VAR_2}.$"
 
 TVSpotTheCuties_Text_RibbonChampion::
-	tm_de 5800
+	tm_de 1266
 	.string "The CHAMPION RIBBON is especially\n"
 	.string "fetching.\p"
 	.string "{STR_VAR_2} received it upon entering\n"
@@ -2005,7 +1701,7 @@ TVSpotTheCuties_Text_RibbonChampion::
 	.string "The combination is super effective!$"
 
 TVSpotTheCuties_Text_RibbonCool::
-	tm_de 5801
+	tm_de 1267
 	.string "The COOL RIBBON is especially\n"
 	.string "fetching.\p"
 	.string "{STR_VAR_2} received it for winning\n"
@@ -2016,7 +1712,7 @@ TVSpotTheCuties_Text_RibbonCool::
 	.string "The combination is super effective!$"
 
 TVSpotTheCuties_Text_RibbonBeauty::
-	tm_de 5799
+	tm_de 1265
 	.string "The BEAUTY RIBBON is especially\n"
 	.string "fetching.\p"
 	.string "{STR_VAR_2} received it for winning\n"
@@ -2027,7 +1723,7 @@ TVSpotTheCuties_Text_RibbonBeauty::
 	.string "The combination is super effective!$"
 
 TVSpotTheCuties_Text_RibbonCute::
-	tm_de 5802
+	tm_de 1268
 	.string "The CUTE RIBBON is especially\n"
 	.string "fetching.\p"
 	.string "{STR_VAR_2} received it for winning\n"
@@ -2038,7 +1734,7 @@ TVSpotTheCuties_Text_RibbonCute::
 	.string "The combination is super effective!$"
 
 TVSpotTheCuties_Text_RibbonSmart::
-	tm_de 5805
+	tm_de 1271
 	.string "The SMART RIBBON is especially\n"
 	.string "fetching.\p"
 	.string "{STR_VAR_2} received it for winning\n"
@@ -2049,7 +1745,7 @@ TVSpotTheCuties_Text_RibbonSmart::
 	.string "The combination is super effective!$"
 
 TVSpotTheCuties_Text_RibbonTough::
-	tm_de 5806
+	tm_de 1272
 	.string "The TOUGH RIBBON is especially\n"
 	.string "fetching.\p"
 	.string "{STR_VAR_2} received it for winning\n"
@@ -2060,7 +1756,7 @@ TVSpotTheCuties_Text_RibbonTough::
 	.string "The combination is super effective!$"
 
 TVSpotTheCuties_Text_RibbonWinning::
-	tm_de 5808
+	tm_de 1274
 	.string "The WINNING RIBBON is especially\n"
 	.string "fetching.\p"
 	.string "{STR_VAR_2} received it for its feats\n"
@@ -2071,7 +1767,7 @@ TVSpotTheCuties_Text_RibbonWinning::
 	.string "The combination is super effective!$"
 
 TVSpotTheCuties_Text_RibbonVictory::
-	tm_de 5807
+	tm_de 1273
 	.string "The VICTORY RIBBON is especially\n"
 	.string "fetching.\p"
 	.string "{STR_VAR_2} received it for its feats\n"
@@ -2082,7 +1778,7 @@ TVSpotTheCuties_Text_RibbonVictory::
 	.string "The combination is super effective!$"
 
 TVSpotTheCuties_Text_RibbonArtist::
-	tm_de 5798
+	tm_de 1264
 	.string "The ARTIST RIBBON is especially\n"
 	.string "fetching.\p"
 	.string "{STR_VAR_2} received it for being\n"
@@ -2093,7 +1789,7 @@ TVSpotTheCuties_Text_RibbonArtist::
 	.string "The combination is super effective!$"
 
 TVSpotTheCuties_Text_RibbonEffort::
-	tm_de 5803
+	tm_de 1269
 	.string "The Hard Worker RIBBON is\n"
 	.string "especially fetching.\p"
 	.string "{STR_VAR_2} received it for being\n"
@@ -2104,7 +1800,7 @@ TVSpotTheCuties_Text_RibbonEffort::
 	.string "The combination is super effective!$"
 
 TVSpotTheCuties_Text_Outro::
-	tm_de 5797
+	tm_de 1263
 	.string "…Sigh…\p"
 	.string "RIBBONS and POKéMON…\n"
 	.string "They go so wonderfully together!\p"
@@ -2237,7 +1933,7 @@ gTVPokemonNewsBattleFrontierText18::
 	.string "That's the news on POKéMON NEWS!$"
 
 gTVWhatsNo1InHoennTodayText00::
-	tm_de 6292
+	tm_de 1529
 	.string "WHAT'S NO. 1 IN ETERNIA TODAY?\n"
 	.string "Yes, it's that time again!\p"
 	.string "Hello, viewers! Are you giving your\n"
@@ -2248,7 +1944,7 @@ gTVWhatsNo1InHoennTodayText00::
 	.string "than {STR_VAR_1}!$"
 
 gTVWhatsNo1InHoennTodayText01::
-	tm_de 6293
+	tm_de 1530
 	.string "In one day, {STR_VAR_1} spun the SLOTS\n"
 	.string "at the GAME CORNER {STR_VAR_2} times.\p"
 	.string "While playing, {STR_VAR_1} was heard\n"
@@ -2257,7 +1953,7 @@ gTVWhatsNo1InHoennTodayText01::
 	.string "Isn't that interesting?$"
 
 gTVWhatsNo1InHoennTodayText02::
-	tm_de 6294
+	tm_de 1531
 	.string "In one day, {STR_VAR_1} played\n"
 	.string "the ROULETTE game at the GAME\l"
 	.string "CORNER {STR_VAR_2} times.\p"
@@ -2267,7 +1963,7 @@ gTVWhatsNo1InHoennTodayText02::
 	.string "the face showed concentration.$"
 
 gTVWhatsNo1InHoennTodayText03::
-	tm_de 6295
+	tm_de 1532
 	.string "In one day, {STR_VAR_1} battled\n"
 	.string "wild POKéMON {STR_VAR_2} times!\p"
 	.string "Apparently, {STR_VAR_1}'s POKéMON\n"
@@ -2276,7 +1972,7 @@ gTVWhatsNo1InHoennTodayText03::
 	.string "anytime, and anyhow!$"
 
 gTVWhatsNo1InHoennTodayText04::
-	tm_de 6296
+	tm_de 1533
 	.string "In just one day, {STR_VAR_1} spun\n"
 	.string "the BERRY BLENDER {STR_VAR_2} times!\p"
 	.string "Toward the end, even {STR_VAR_1}\n"
@@ -2285,7 +1981,7 @@ gTVWhatsNo1InHoennTodayText04::
 	.string "around like a SPINDA!$"
 
 gTVWhatsNo1InHoennTodayText05::
-	tm_de 6297
+	tm_de 1534
 	.string "In just one day, {STR_VAR_1} planted\n"
 	.string "{STR_VAR_2} BERRIES!\p"
 	.string "As a result, {STR_VAR_1}'s clothes\n"
@@ -2296,7 +1992,7 @@ gTVWhatsNo1InHoennTodayText05::
 	.string "the emotions of people.$"
 
 gTVWhatsNo1InHoennTodayText06::
-	tm_de 6298
+	tm_de 1535
 	.string "In just one day, {STR_VAR_1} picked\n"
 	.string "{STR_VAR_2} BERRIES!\p"
 	.string "{STR_VAR_1}'s BAG became so filled\n"
@@ -2304,7 +2000,7 @@ gTVWhatsNo1InHoennTodayText06::
 	.string "walking afterward!$"
 
 gTVWhatsNo1InHoennTodayText07::
-	tm_de 6299
+	tm_de 1536
 	.string "In just one day, {STR_VAR_1} obtained\n"
 	.string "{STR_VAR_2} Battle Points!\p"
 	.string "{STR_VAR_1} was later seen wrestling\n"
@@ -2315,7 +2011,7 @@ gTVWhatsNo1InHoennTodayText07::
 	.string "while mulling options.$"
 
 gTVWhatsNo1InHoennTodayText08::
-	tm_de 6300
+	tm_de 1537
 	.string "Well, isn't that something!\p"
 	.string "{STR_VAR_1}!\n"
 	.string "You're today's no. 1 TRAINER!\p"
@@ -2323,7 +2019,7 @@ gTVWhatsNo1InHoennTodayText08::
 	.string "You, too, can be no. 1 every day!$"
 
 TVSecretBaseSecrets_Text_Intro::
-	tm_de 5761
+	tm_de 1227
 	.string "SECRET BASE SECRETS!\p"
 	.string "What do TRAINERS do in the secrecy\n"
 	.string "of SECRET BASES?\p"
@@ -2335,59 +2031,59 @@ TVSecretBaseSecrets_Text_Intro::
 	.string "What will {STR_VAR_2} do?$"
 
 TVSecretBaseSecrets_Text_WhatWillPlayerDoNext1::
-	tm_de 5794
+	tm_de 1260
 	.string "What will {STR_VAR_2} do next?$"
 
 TVSecretBaseSecrets_Text_WhatWillPlayerDoNext2::
-	tm_de 5795
+	tm_de 1261
 	.string "And now, what will {STR_VAR_2} do?$"
 
 TVSecretBaseSecrets_Text_TookXStepsBeforeLeaving::
-	tm_de 5767
+	tm_de 1233
 	.string "In the end, {STR_VAR_2} took {STR_VAR_3} steps\n"
 	.string "in {STR_VAR_1}'s SECRET BASE before\l"
 	.string "leaving.$"
 
 TVSecretBaseSecrets_Text_BaseFailedToInterestPlayer::
-	tm_de 5753
+	tm_de 1219
 	.string "Hmm…\p"
 	.string "It appears as if {STR_VAR_1}'s SECRET\n"
 	.string "BASE failed to interest {STR_VAR_2}…$"
 
 TVSecretBaseSecrets_Text_PlayerEnjoyedBase::
-	tm_de 5763
+	tm_de 1229
 	.string "{STR_VAR_2} appears to have enjoyed\n"
 	.string "{STR_VAR_1}'s SECRET BASE thoroughly.$"
 
 TVSecretBaseSecrets_Text_PlayerHugeFanOfBase::
-	tm_de 5764
+	tm_de 1230
 	.string "{STR_VAR_2} appears to have become\n"
 	.string "a huge fan of {STR_VAR_1}'s\l"
 	.string "SECRET BASE.$"
 
 TVSecretBaseSecrets_Text_Outro::
-	tm_de 5762
+	tm_de 1228
 	.string "Viewers may want to check out\n"
 	.string "{STR_VAR_1}'s SECRET BASE, too.\p"
 	.string "Tune in next time as we visit another\n"
 	.string "SECRET BASE! Thanks for joining us!$"
 
 TVSecretBaseSecrets_Text_StoppedMoving1::
-	tm_de 5765
+	tm_de 1231
 	.string "The visitor has stopped!\p"
 	.string "The visitor isn't moving at all!\p"
 	.string "Was {STR_VAR_1}'s SECRET BASE\n"
 	.string "that unimpressive?$"
 
 TVSecretBaseSecrets_Text_StoppedMoving2::
-	tm_de 5766
+	tm_de 1232
 	.string "The visitor has stopped!\p"
 	.string "The visitor isn't moving at all!\p"
 	.string "Is it fatigue?\n"
 	.string "Has the visitor grown weary?$"
 
 TVSecretBaseSecrets_Text_UsedChair::
-	tm_de 5771
+	tm_de 1237
 	.string "The visitor sat down on a chair!\n"
 	.string "The visitor is seated!\p"
 	.string "Look at that look of delight!\p"
@@ -2395,7 +2091,7 @@ TVSecretBaseSecrets_Text_UsedChair::
 	.string "to get that response!$"
 
 TVSecretBaseSecrets_Text_UsedBalloon::
-	tm_de 5769
+	tm_de 1235
 	.string "The visitor charged at a balloon!\p"
 	.string "It burst!\n"
 	.string "Oh, my goodness, it popped!\p"
@@ -2403,7 +2099,7 @@ TVSecretBaseSecrets_Text_UsedBalloon::
 	.string "the sudden noise!$"
 
 TVSecretBaseSecrets_Text_UsedTent::
-	tm_de 5792
+	tm_de 1258
 	.string "The visitor entered a TENT!\p"
 	.string "The visitor is running around!\p"
 	.string "Oh, my, the visitor is frolicking!\p"
@@ -2411,27 +2107,27 @@ TVSecretBaseSecrets_Text_UsedTent::
 	.string "the TENT's size!$"
 
 TVSecretBaseSecrets_Text_UsedPlant::
-	tm_de 5782
+	tm_de 1248
 	.string "The visitor is examining\n"
 	.string "a potted plant!\p"
 	.string "The visitor has surprisingly\n"
 	.string "mature taste!$"
 
 TVSecretBaseSecrets_Text_UsedGoldShield::
-	tm_de 5778
+	tm_de 1244
 	.string "The visitor is examining\n"
 	.string "a GOLD SHIELD!\p"
 	.string "The visitor's eyes appear to be\n"
 	.string "lit up with wonder!$"
 
 TVSecretBaseSecrets_Text_UsedSilverShield::
-	tm_de 5785
+	tm_de 1251
 	.string "The visitor is examining\n"
 	.string "a SILVER SHIELD!\p"
 	.string "The visitor appears to be wide-eyed!$"
 
 TVSecretBaseSecrets_Text_UsedGlassOrnament::
-	tm_de 5776
+	tm_de 1242
 	.string "The visitor is examining\n"
 	.string "a GLASS ORNAMENT!\p"
 	.string "Oh, no!\p"
@@ -2440,17 +2136,17 @@ TVSecretBaseSecrets_Text_UsedGlassOrnament::
 	.string "fingerprints…$"
 
 TVSecretBaseSecrets_Text_UsedTV::
-	tm_de 5791
+	tm_de 1257
 	.string "The visitor is watching television!\p"
 	.string "Looks like we have a big fan of TV!$"
 
 TVSecretBaseSecrets_Text_UsedMudBall::
-	tm_de 5780
+	tm_de 1246
 	.string "The visitor stomped on a MUD BALL!\p"
 	.string "The visitor looks delighted!$"
 
 TVSecretBaseSecrets_Text_UsedBag::
-	tm_de 5768
+	tm_de 1234
 	.string "…Oh?\p"
 	.string "The visitor is reaching for their own\n"
 	.string "BAG and rummaging about in it!\p"
@@ -2461,22 +2157,22 @@ TVSecretBaseSecrets_Text_UsedBag::
 	.string "It's like a TV commercial!$"
 
 TVSecretBaseSecrets_Text_UsedCushion::
-	tm_de 5772
+	tm_de 1238
 	.string "The visitor grabs a cushion and…$"
 
 TVSecretBaseSecrets_Text_HitCushion::
-	tm_de 5759
+	tm_de 1225
 	.string "…begins hitting it!\p"
 	.string "Is the visitor under a lot of stress?$"
 
 TVSecretBaseSecrets_Text_HuggedCushion::
-	tm_de 5760
+	tm_de 1226
 	.string "…hugs it tight!\p"
 	.string "Could the visitor be feeling happy\n"
 	.string "about something?$"
 
 TVSecretBaseSecrets_Text_BattledWon::
-	tm_de 5756
+	tm_de 1222
 	.string "The visitor is chatting with\n"
 	.string "{STR_VAR_1}!\p"
 	.string "It looks like they're going to\n"
@@ -2488,7 +2184,7 @@ TVSecretBaseSecrets_Text_BattledWon::
 	.string "a victory dance!$"
 
 TVSecretBaseSecrets_Text_BattledLost::
-	tm_de 5755
+	tm_de 1221
 	.string "The visitor is chatting with\n"
 	.string "{STR_VAR_1}!\p"
 	.string "It looks like they're going to\n"
@@ -2499,7 +2195,7 @@ TVSecretBaseSecrets_Text_BattledLost::
 	.string "The visitor looks dejected!$"
 
 TVSecretBaseSecrets_Text_DeclinedBattle::
-	tm_de 5758
+	tm_de 1224
 	.string "The visitor is chatting with\n"
 	.string "{STR_VAR_1}!\p"
 	.string "It looks like they're going to\n"
@@ -2511,7 +2207,7 @@ TVSecretBaseSecrets_Text_DeclinedBattle::
 	.string "unappealing?$"
 
 TVSecretBaseSecrets_Text_UsedPoster::
-	tm_de 5783
+	tm_de 1249
 	.string "The visitor is staring intently\n"
 	.string "at a poster!\p"
 	.string "Is the poster to the visitor's\n"
@@ -2520,13 +2216,13 @@ TVSecretBaseSecrets_Text_UsedPoster::
 	.string "about the visitor's stares.$"
 
 TVSecretBaseSecrets_Text_UsedNoteMat::
-	tm_de 5781
+	tm_de 1247
 	.string "The visitor stepped on a NOTE MAT!\p"
 	.string "…Hmm…\n"
 	.string "The visitor composed a funny tune!$"
 
 TVSecretBaseSecrets_Text_BattledDraw::
-	tm_de 5754
+	tm_de 1220
 	.string "The visitor is chatting with\n"
 	.string "{STR_VAR_1}!\p"
 	.string "It looks like they're going to\n"
@@ -2538,7 +2234,7 @@ TVSecretBaseSecrets_Text_BattledDraw::
 	.string "disappointed!$"
 
 TVSecretBaseSecrets_Text_UsedSpinMat::
-	tm_de 5789
+	tm_de 1255
 	.string "The visitor stepped on\n"
 	.string "a SPIN MAT!\p"
 	.string "It looks like the visitor is dizzy!\p"
@@ -2546,7 +2242,7 @@ TVSecretBaseSecrets_Text_UsedSpinMat::
 	.string "Look out!$"
 
 TVSecretBaseSecrets_Text_UsedSandOrnament::
-	tm_de 5784
+	tm_de 1250
 	.string "The visitor is reaching for\n"
 	.string "a SAND ORNAMENT!\p"
 	.string "Oh!\p"
@@ -2556,7 +2252,7 @@ TVSecretBaseSecrets_Text_UsedSandOrnament::
 	.string "and guilty!$"
 
 TVSecretBaseSecrets_Text_UsedDesk::
-	tm_de 5773
+	tm_de 1239
 	.string "The visitor is rubbing a desktop\n"
 	.string "with their finger!\p"
 	.string "Apparently, the visitor disapproves\n"
@@ -2565,13 +2261,13 @@ TVSecretBaseSecrets_Text_UsedDesk::
 	.string "about neatness!$"
 
 TVSecretBaseSecrets_Text_UsedBrick::
-	tm_de 5770
+	tm_de 1236
 	.string "The visitor is staring at a BRICK!\p"
 	.string "Perhaps the visitor is thinking about\n"
 	.string "the object on the BRICK.$"
 
 TVSecretBaseSecrets_Text_UsedSolidBoard::
-	tm_de 5788
+	tm_de 1254
 	.string "The visitor is walking across\n"
 	.string "the SOLID BOARD.\p"
 	.string "The visitor keeps looking down.\p"
@@ -2579,14 +2275,14 @@ TVSecretBaseSecrets_Text_UsedSolidBoard::
 	.string "timid and cautious!$"
 
 TVSecretBaseSecrets_Text_UsedFence::
-	tm_de 5775
+	tm_de 1241
 	.string "The visitor is looking intently\n"
 	.string "at a FENCE!\p"
 	.string "Has a new idea for a trap popped\n"
 	.string "into the visitor's head?$"
 
 TVSecretBaseSecrets_Text_UsedGlitterMat::
-	tm_de 5777
+	tm_de 1243
 	.string "The visitor stepped on\n"
 	.string "a GLITTER MAT!\p"
 	.string "The visitor is striking a variety\n"
@@ -2595,14 +2291,14 @@ TVSecretBaseSecrets_Text_UsedGlitterMat::
 	.string "about being an idol!$"
 
 TVSecretBaseSecrets_Text_UsedTire::
-	tm_de 5793
+	tm_de 1259
 	.string "The visitor is staring intently\n"
 	.string "at a TIRE!\p"
 	.string "Could the visitor be thinking about\n"
 	.string "the kind of car that would use it?$"
 
 TVSecretBaseSecrets_Text_UsedStand::
-	tm_de 5790
+	tm_de 1256
 	.string "The visitor climbed a STAND!\p"
 	.string "The visitor is looking out across\n"
 	.string "{STR_VAR_1}'s BASE from high up!\p"
@@ -2611,18 +2307,18 @@ TVSecretBaseSecrets_Text_UsedStand::
 	.string "The visitor is roaring!$"
 
 TVSecretBaseSecrets_Text_BrokeDoor::
-	tm_de 5757
+	tm_de 1223
 	.string "The visitor charged headlong into\n"
 	.string "a BREAKABLE DOOR!\p"
 	.string "The visitor is laughing uproariously!$"
 
 TVSecretBaseSecrets_Text_UsedDoll::
-	tm_de 5774
+	tm_de 1240
 	.string "The visitor is talking to a DOLL!\p"
 	.string "…It's a little creepy…$"
 
 TVSecretBaseSecrets_Text_UsedSlide::
-	tm_de 5786
+	tm_de 1252
 	.string "The visitor is climbing the ladder\n"
 	.string "on a SLIDE!\p"
 	.string "And…\p"
@@ -2631,7 +2327,7 @@ TVSecretBaseSecrets_Text_UsedSlide::
 	.string "a grand old time!$"
 
 TVSecretBaseSecrets_Text_UsedSlideButDidntGoDown::
-	tm_de 5787
+	tm_de 1253
 	.string "The visitor is climbing the ladder\n"
 	.string "on a SLIDE!\p"
 	.string "And…\p"
@@ -2640,7 +2336,7 @@ TVSecretBaseSecrets_Text_UsedSlideButDidntGoDown::
 	.string "Did the visitor suddenly chicken out?$"
 
 TVSecretBaseSecrets_Text_UsedJumpMat::
-	tm_de 5779
+	tm_de 1245
 	.string "The visitor stepped on\n"
 	.string "a JUMP MAT!\p"
 	.string "The visitor jumped once!\p"
@@ -2650,7 +2346,7 @@ TVSecretBaseSecrets_Text_UsedJumpMat::
 	.string "What a solo performance!$"
 
 gTVSafariFanClubText00::
-	tm_de 6231
+	tm_de 1468
 	.string "SAFARI FAN CLUB!\p"
 	.string "{TM_NAME}REPORTER: All right, mates!\n"
 	.string "Tossing them SAFARI BALLS, are you?\p"
@@ -2662,7 +2358,7 @@ gTVSafariFanClubText00::
 	.string "TRAINERS looking?$"
 
 gTVSafariFanClubText01::
-	tm_de 6232
+	tm_de 1469
 	.string "{TM_NAME}GUIDE: Everyone seems to be going\n"
 	.string "hard at it.\p"
 	.string "{STR_VAR_1} is doing especially well.\p"
@@ -2670,18 +2366,18 @@ gTVSafariFanClubText01::
 	.string "{STR_VAR_2} POKéMON.$"
 
 gTVSafariFanClubText02::
-	tm_de 6233
+	tm_de 1470
 	.string "The TRAINER is clever with {POKEBLOCK}S.\n"
 	.string "Used {STR_VAR_2} that time, I think.$"
 
 gTVSafariFanClubText03::
-	tm_de 6234
+	tm_de 1471
 	.string "The TRAINER didn't use a single\n"
 	.string "{POKEBLOCK}! Not a one!\p"
 	.string "There's an expert for you.$"
 
 gTVSafariFanClubText04::
-	tm_de 6235
+	tm_de 1472
 	.string "{TM_NAME}REPORTER: Is that right, then?\p"
 	.string "Sounds like our mate {STR_VAR_1}\n"
 	.string "is a stout SAFARI master!\p"
@@ -2689,7 +2385,7 @@ gTVSafariFanClubText04::
 	.string "and shows us that great technique.$"
 
 gTVSafariFanClubText05::
-	tm_de 6236
+	tm_de 1473
 	.string "{TM_NAME}GUIDE: No one seems to be doing\n"
 	.string "very well.\p"
 	.string "{STR_VAR_1} had it especially bad.\p"
@@ -2697,7 +2393,7 @@ gTVSafariFanClubText05::
 	.string "managed to catch {STR_VAR_2} POKéMON.$"
 
 gTVSafariFanClubText06::
-	tm_de 6237
+	tm_de 1474
 	.string "{TM_NAME}GUIDE: No one seems to be doing\n"
 	.string "very well.\p"
 	.string "{STR_VAR_1} had it especially bad.\p"
@@ -2705,20 +2401,20 @@ gTVSafariFanClubText06::
 	.string "catch one POKéMON. Not a one!$"
 
 gTVSafariFanClubText07::
-	tm_de 6238
+	tm_de 1475
 	.string "The TRAINER does use {POKEBLOCK}S.\n"
 	.string "Used {STR_VAR_2} that time, I think.\p"
 	.string "But, boy, I wish the TRAINER would\n"
 	.string "get a bit better at this.$"
 
 gTVSafariFanClubText08::
-	tm_de 6239
+	tm_de 1476
 	.string "I think the TRAINER would have better\n"
 	.string "luck using {POKEBLOCK}S, which weren't\l"
 	.string "used at all that time.$"
 
 gTVSafariFanClubText09::
-	tm_de 6240
+	tm_de 1477
 	.string "{TM_NAME}REPORTER: Is that right, then?\p"
 	.string "Sounds like our mate {STR_VAR_1}\n"
 	.string "needs more SAFARI seasoning.\p"
@@ -2726,7 +2422,7 @@ gTVSafariFanClubText09::
 	.string "over and over to get the hang of it.$"
 
 gTVSafariFanClubText10::
-	tm_de 6241
+	tm_de 1478
 	.string "{TM_NAME}REPORTER: Quite right, it is!\n"
 	.string "Facing up to challenges is important!\p"
 	.string "Viewers, come on down to the SAFARI\n"
@@ -2734,7 +2430,7 @@ gTVSafariFanClubText10::
 	.string "Until next time, cheerio!$"
 
 ContestLiveUpdates_Text_Intro::
-	tm_de 310
+	tm_de 106
 	.string "“POKéMON CONTEST LIVE UPDATES!”\p"
 	.string "{TM_NAME}MC: Thanks for joining us!\p"
 	.string "We're live from the just-ended\n"
@@ -2754,13 +2450,13 @@ ContestLiveUpdates_Text_Intro::
 	.string "to say about this CONTEST.$"
 
 ContestLiveUpdates_Text_WonBothRounds::
-	tm_de 335
+	tm_de 131
 	.string "{TM_NAME}Spectator: The {STR_VAR_2} was tops in\n"
 	.string "both primary and secondary judging!\p"
 	.string "That {STR_VAR_2} will keep winning!$"
 
 ContestLiveUpdates_Text_BetterRound2::
-	tm_de 304
+	tm_de 100
 	.string "{TM_NAME}Spectator: The {STR_VAR_2} didn't do\n"
 	.string "well in the primary judging, but it\l"
 	.string "cleaned up in the secondary judging!\p"
@@ -2768,7 +2464,7 @@ ContestLiveUpdates_Text_BetterRound2::
 	.string "for that {STR_VAR_2}. Yippee!$"
 
 ContestLiveUpdates_Text_EqualRounds::
-	tm_de 305
+	tm_de 101
 	.string "{TM_NAME}Spectator: The {STR_VAR_2} remained\n"
 	.string "consistent throughout both primary\l"
 	.string "and secondary judging.\p"
@@ -2776,14 +2472,14 @@ ContestLiveUpdates_Text_EqualRounds::
 	.string "they're no ordinary combo!$"
 
 ContestLiveUpdates_Text_BetterRound1::
-	tm_de 303
+	tm_de 99
 	.string "{TM_NAME}Spectator: In terms of being {STR_VAR_1},\n"
 	.string "that {STR_VAR_2} was outstanding.\p"
 	.string "I hope it makes better appeals\n"
 	.string "next time, though.$"
 
 ContestLiveUpdates_Text_GotNervous::
-	tm_de 308
+	tm_de 104
 	.string "{TM_NAME}Spectator: When the {STR_VAR_2} got\n"
 	.string "nervous, I couldn't stop myself from\l"
 	.string "shouting encouragement.\p"
@@ -2791,86 +2487,86 @@ ContestLiveUpdates_Text_GotNervous::
 	.string "{STR_VAR_2}, “Congratulations!”$"
 
 ContestLiveUpdates_Text_StartledFoes::
-	tm_de 319
+	tm_de 115
 	.string "{TM_NAME}Spectator: That {STR_VAR_2}'s appeal\n"
 	.string "startled even me!\p"
 	.string "{STR_VAR_2}, you were awesome!$"
 
 ContestLiveUpdates_Text_UsedCombo::
-	tm_de 322
+	tm_de 118
 	.string "{TM_NAME}Spectator: That {STR_VAR_2}'s combo\n"
 	.string "appeal was stunning!\p"
 	.string "It's shaken me to the core!$"
 
 ContestLiveUpdates_Text_ExcitingAppeal::
-	tm_de 306
+	tm_de 102
 	.string "{TM_NAME}Spectator: The winning {STR_VAR_2}'s\n"
 	.string "appeal got my heart pounding!$"
 
 ContestLiveUpdates_Text_WasCool::
-	tm_de 331
+	tm_de 127
 	.string "{STR_VAR_2}!\n"
 	.string "You were cool!$"
 
 ContestLiveUpdates_Text_WasBeautiful::
-	tm_de 330
+	tm_de 126
 	.string "{STR_VAR_2}!\n"
 	.string "You were beautiful!$"
 
 ContestLiveUpdates_Text_WasCute::
-	tm_de 332
+	tm_de 128
 	.string "{STR_VAR_2}!\n"
 	.string "You were cute!$"
 
 ContestLiveUpdates_Text_WasSmart::
-	tm_de 333
+	tm_de 129
 	.string "{STR_VAR_2}!\n"
 	.string "You were smart!$"
 
 ContestLiveUpdates_Text_WasTough::
-	tm_de 334
+	tm_de 130
 	.string "{STR_VAR_2}!\n"
 	.string "You were tough!$"
 
 ContestLiveUpdates_Text_VeryExcitingAppeal::
-	tm_de 327
+	tm_de 123
 	.string "{TM_NAME}Spectator: The winning {STR_VAR_2}'s\n"
 	.string "appeal still has my heart pounding!$"
 
 ContestLiveUpdates_Text_VeryCool::
-	tm_de 325
+	tm_de 121
 	.string "{STR_VAR_2}!\n"
 	.string "You're the last word in cool!$"
 
 ContestLiveUpdates_Text_VeryBeautiful::
-	tm_de 324
+	tm_de 120
 	.string "{STR_VAR_2}!\n"
 	.string "You're the most beautiful!$"
 
 ContestLiveUpdates_Text_VeryCute::
-	tm_de 326
+	tm_de 122
 	.string "{STR_VAR_2}!\n"
 	.string "You're simply the cutest!$"
 
 ContestLiveUpdates_Text_VerySmart::
-	tm_de 328
+	tm_de 124
 	.string "{STR_VAR_2}!\n"
 	.string "You're the smartest among the smart!$"
 
 ContestLiveUpdates_Text_VeryTough::
-	tm_de 329
+	tm_de 125
 	.string "{STR_VAR_2}!\n"
 	.string "You're the toughest of the tough!$"
 
 ContestLiveUpdates_Text_TookBreak::
-	tm_de 321
+	tm_de 117
 	.string "{TM_NAME}Spectator: Even when the {STR_VAR_2}\n"
 	.string "took a break from making appeals,\l"
 	.string "I couldn't take my eyes off it.\p"
 	.string "I'm captivated by that {STR_VAR_2}.$"
 
 ContestLiveUpdates_Text_GotStartled::
-	tm_de 309
+	tm_de 105
 	.string "{TM_NAME}Spectator: When the {STR_VAR_2} was\n"
 	.string "startled by another POKéMON's appeal,\l"
 	.string "I was close to tears.\p"
@@ -2878,7 +2574,7 @@ ContestLiveUpdates_Text_GotStartled::
 	.string "Way to go!$"
 
 ContestLiveUpdates_Text_MoveWonderful::
-	tm_de 314
+	tm_de 110
 	.string "{TM_NAME}Spectator: Oh…\n"
 	.string "That {STR_VAR_2}'s {STR_VAR_3}!\l"
 	.string "{STR_VAR_2}'s {STR_VAR_3}!\l"
@@ -2886,7 +2582,7 @@ ContestLiveUpdates_Text_MoveWonderful::
 	.string "How could it be so wonderful?$"
 
 ContestLiveUpdates_Text_TalkAboutAnotherMon::
-	tm_de 320
+	tm_de 116
 	.string "{TM_NAME}MC: Well, there you have it. This place\n"
 	.string "is full of the {STR_VAR_1}'s fans!\p"
 	.string "I should also mention that another\n"
@@ -2895,14 +2591,14 @@ ContestLiveUpdates_Text_TalkAboutAnotherMon::
 	.string "{STR_VAR_2}'s {STR_VAR_3}…$"
 
 ContestLiveUpdates_Text_FailedToAppeal::
-	tm_de 307
+	tm_de 103
 	.string "It failed to make a single appeal during\n"
 	.string "secondary judging out of nervousness.\p"
 	.string "Next time, I would like to see this\n"
 	.string "{STR_VAR_1} make even one appeal.$"
 
 ContestLiveUpdates_Text_LastInBothRounds::
-	tm_de 311
+	tm_de 107
 	.string "It came dead last in both primary\n"
 	.string "and secondary judging.\p"
 	.string "I hope that {STR_VAR_1} will retrain this\n"
@@ -2910,7 +2606,7 @@ ContestLiveUpdates_Text_LastInBothRounds::
 	.string "this undisputed last-place finish.$"
 
 ContestLiveUpdates_Text_NotExcitingEnough::
-	tm_de 316
+	tm_de 112
 	.string "It failed to take advantage of\n"
 	.string "the audience's excitement and make\l"
 	.string "an appropriate appeal.\p"
@@ -2919,7 +2615,7 @@ ContestLiveUpdates_Text_NotExcitingEnough::
 	.string "excitement to a fever pitch next time.$"
 
 ContestLiveUpdates_Text_LostAfterWinningRound1::
-	tm_de 312
+	tm_de 108
 	.string "While finishing first in the primary\n"
 	.string "judging, its appeals in the secondary\l"
 	.string "judging failed to click.\p"
@@ -2929,7 +2625,7 @@ ContestLiveUpdates_Text_LostAfterWinningRound1::
 	.string "make more effective appeals now.$"
 
 ContestLiveUpdates_Text_NeverExciting::
-	tm_de 315
+	tm_de 111
 	.string "The audience never got excited by its\n"
 	.string "appeals during the secondary judging.\p"
 	.string "We hope it will stop worrying about\n"
@@ -2937,7 +2633,7 @@ ContestLiveUpdates_Text_NeverExciting::
 	.string "its appeals to the audience more.$"
 
 ContestLiveUpdates_Text_LostBySmallMargin::
-	tm_de 313
+	tm_de 109
 	.string "It lost to {STR_VAR_1}'s {STR_VAR_2}\n"
 	.string "by only a small margin.\p"
 	.string "It must be heartbreaking to come\n"
@@ -2946,7 +2642,7 @@ ContestLiveUpdates_Text_LostBySmallMargin::
 	.string "were weeping over this outcome.$"
 
 ContestLiveUpdates_Text_RepeatedAppeals::
-	tm_de 318
+	tm_de 114
 	.string "It disappointed the JUDGE by\n"
 	.string "repeating the same appeals.\p"
 	.string "It's an unforgivable error in any\n"
@@ -2955,7 +2651,7 @@ ContestLiveUpdates_Text_RepeatedAppeals::
 	.string "this sorry showing.$"
 
 ContestLiveUpdates_Text_ValiantEffortButLost::
-	tm_de 323
+	tm_de 119
 	.string "{STR_VAR_1} turned in a valiant effort,\n"
 	.string "but…\p"
 	.string "It was all for naught, finishing last.\p"
@@ -2963,7 +2659,7 @@ ContestLiveUpdates_Text_ValiantEffortButLost::
 	.string "and put the knowledge to good use.$"
 
 ContestLiveUpdates_Text_Outro::
-	tm_de 317
+	tm_de 113
 	.string "I'd like to end this program with our\n"
 	.string "usual farewell to the winners.\p"
 	.string "This time, it's {STR_VAR_1} and\n"
@@ -2975,13 +2671,13 @@ ContestLiveUpdates_Text_Outro::
 	.string "You're the CONTEST winner!$"
 
 gTVPokemonBattleUpdateText00::
-	tm_de 6197
+	tm_de 1434
 	.string "“POKéMON BATTLE UPDATE!”\p"
 	.string "Bringing you the results of POKéMON\n"
 	.string "battles as they come in!$"
 
 gTVPokemonBattleUpdateText01::
-	tm_de 6198
+	tm_de 1435
 	.string "The TRAINERS {STR_VAR_1} and\n"
 	.string "{STR_VAR_2} faced each other in\l"
 	.string "a {STR_VAR_3} BATTLE.\p"
@@ -2989,18 +2685,18 @@ gTVPokemonBattleUpdateText01::
 	.string "{STR_VAR_1}!$"
 
 gTVPokemonBattleUpdateText02::
-	tm_de 6199
+	tm_de 1436
 	.string "In the battle, {STR_VAR_1}'s\n"
 	.string "{STR_VAR_2} was a formidable force\l"
 	.string "using {STR_VAR_3}!$"
 
 gTVPokemonBattleUpdateText03::
-	tm_de 6200
+	tm_de 1437
 	.string "{STR_VAR_1}'s {STR_VAR_2} had a weak\n"
 	.string "showing that really hurt.$"
 
 gTVPokemonBattleUpdateText04::
-	tm_de 6201
+	tm_de 1438
 	.string "Congratulations on your victory,\n"
 	.string "{STR_VAR_1}!\p"
 	.string "And for the defeated {STR_VAR_2},\n"
@@ -3009,20 +2705,20 @@ gTVPokemonBattleUpdateText04::
 	.string "“POKéMON BATTLE UPDATE!”$"
 
 gTVPokemonBattleUpdateText05::
-	tm_de 6202
+	tm_de 1439
 	.string "The teams of TRAINERS {STR_VAR_1} and\n"
 	.string "{STR_VAR_2} met in a MULTI BATTLE.\p"
 	.string "This match ended in victory for\n"
 	.string "{STR_VAR_1}'s team.$"
 
 gTVPokemonBattleUpdateText06::
-	tm_de 6203
+	tm_de 1440
 	.string "In the battle, the {STR_VAR_2} on\n"
 	.string "{STR_VAR_1}'s team was a formidable\l"
 	.string "force using {STR_VAR_3}.$"
 
 gTVPokemonBattleUpdateText07::
-	tm_de 6204
+	tm_de 1441
 	.string "The weak showing by the {STR_VAR_3}\n"
 	.string "on {STR_VAR_2}'s team really hurt.\p"
 	.string "Congratulations on your team's\n"
@@ -3032,167 +2728,8 @@ gTVPokemonBattleUpdateText07::
 	.string "This concludes this episode of\n"
 	.string "“POKéMON BATTLE UPDATE!”$"
 
-GabbyAndTy_Text_GabbyPreFirstBattle:
-	tm_de 1000
-	.string "{TM_NAME}GABBY: Oh! We've just spotted a tough-\n"
-	.string "looking TRAINER here of all places!\p"
-	.string "Okay, roll camera!\n"
-	.string "Let's get this interview.$"
-
-GabbyAndTy_Text_GabbyIntro:
-	tm_de 998
-	.string "{TM_NAME}GABBY: Oh! You're {PLAYER}! Hi!\n"
-	.string "Do you remember us from last time?\p"
-	.string "Can you show us how much stronger\n"
-	.string "you've become? Okay, cue interview!$"
-
-GabbyAndTy_Text_GabbyDefeatFirstTime:
-	tm_de 997
-	.string "{TM_NAME}GABBY: My eyes didn't lie!\n"
-	.string "I did discover an astonishing TRAINER!$"
-
-GabbyAndTy_Text_WhoAreYouInterview:
-	tm_de 1013
-	.string "{TM_NAME}GABBY: Awesome! Awesome!\n"
-	.string "Who are you?!\p"
-	.string "I knew we were onto something wild\n"
-	.string "when we spotted you!\p"
-	.string "Oh, please let me explain. We travel\n"
-	.string "around everywhere interviewing all\l"
-	.string "sorts of TRAINERS.\p"
-	.string "So, would you give us a bit of your time\n"
-	.string "for an interview?$"
-
-GabbyAndTy_Text_QuoteFromLastInterview:
-	tm_de 1005
-	.string "{TM_NAME}GABBY: “{STR_VAR_1}!”\p"
-	.string "Remember? That's the quote you gave\n"
-	.string "us as the battle clincher last time.\p"
-	.string "I never, ever forget stuff like that!$"
-
-GabbyAndTy_Text_YouStompedUsInterviewAgain:
-	tm_de 1014
-	.string "The last time we battled, you stomped\n"
-	.string "us before we could brace ourselves…\p"
-	.string "Anyway, what do you think?\n"
-	.string "Do you want to be interviewed again?$"
-
-GabbyAndTy_Text_YouThrewABallAtUsInterviewAgain:
-	tm_de 1015
-	.string "The last time we battled, didn't you\n"
-	.string "throw a POKé BALL at us?\p"
-	.string "We were shocked! So we told everyone,\n"
-	.string "just everyone, about it!\p"
-	.string "Anyway, what do you think?\n"
-	.string "Do you want to be interviewed again?$"
-
-GabbyAndTy_Text_CleverItemSkillsInterviewAgain:
-	tm_de 993
-	.string "The last time we battled, your item\n"
-	.string "skills cleverly did us in.\p"
-	.string "Anyway, what do you think?\n"
-	.string "Do you want to be interviewed again?$"
-
-GabbyAndTy_Text_WeLookedRespectableInterviewAgain:
-	tm_de 1012
-	.string "The last time we battled, we managed\n"
-	.string "to look respectable.\p"
-	.string "Anyway, what do you think?\n"
-	.string "Do you want to be interviewed again?$"
-
-GabbyAndTy_Text_InterviewAgain:
-	tm_de 1002
-	.string "Anyway, what do you think?\n"
-	.string "Do you want to be interviewed again?$"
-
-GabbyAndTy_Text_DescribeYourFeelings:
-	tm_de 994
-	.string "You will?\n"
-	.string "Thank you!\p"
-	.string "Okay, I need you to describe your\n"
-	.string "feelings about our battle, but it\l"
-	.string "has to be short and sweet. Go!$"
-
-GabbyAndTy_Text_PerfectWellBeSeeingYou:
-	tm_de 1004
-	.string "{TM_NAME}GABBY: Mmm, yeah!\n"
-	.string "That's the perfect clincher!\p"
-	.string "I get the feeling that this will make\n"
-	.string "a great TV show.\p"
-	.string "There's a chance that they'll air this\n"
-	.string "on TV, so make sure to look for us!\p"
-	.string "Okay!\n"
-	.string "We'll be seeing you!$"
-
-GabbyAndTy_Text_DontGiveUpKeepingEyeOut:
-	tm_de 995
-	.string "{TM_NAME}GABBY: Oh…\p"
-	.string "Okay, but don't give up!\n"
-	.string "We'll be keeping an eye out for you!$"
-
-GabbyAndTy_Text_KeepingAnEyeOutForYou:
-	tm_de 1003
-	.string "{TM_NAME}GABBY: We'll be keeping an eye out\n"
-	.string "for you!$"
-
-GabbyAndTy_Text_GabbyNotEnoughMons:
-	tm_de 999
-	.string "{TM_NAME}GABBY: Is there a strong TRAINER\n"
-	.string "anywhere with a lot of POKéMON?$"
-
-GabbyAndTy_Text_GiveUsAnInterviewThisTime:
-	tm_de 1001
-	.string "{TM_NAME}GABBY: Wow, you are something!\p"
-	.string "You've gotten a lot stronger--a lot--\n"
-	.string "since we last battled.\p"
-	.string "We were right about you when we\n"
-	.string "spotted you as a hot TRAINER.\p"
-	.string "So, anyway, what do you think?\n"
-	.string "Are you willing to give us an interview\l"
-	.string "this time?$"
-
-GabbyAndTy_Text_GabbyDefeat:
-	tm_de 996
-	.string "{TM_NAME}GABBY: That was an intense battle!\n"
-	.string "Did you get all that on camera?$"
-
-GabbyAndTy_Text_TyPreFirstBattle:
-	tm_de 1011
-	.string "{TM_NAME}TY: Hey, lookie here! A tough-looking\n"
-	.string "TRAINER here, of all places!\l"
-	.string "Camera's rolling!$"
-
-GabbyAndTy_Text_TyIntro:
-	tm_de 1008
-	.string "{TM_NAME}TY: Hey, lookie here!\n"
-	.string "I remember you!\p"
-	.string "I'll get this battle all on this\n"
-	.string "here camera!$"
-
-GabbyAndTy_Text_TyPostBattle:
-	tm_de 1010
-	.string "{TM_NAME}TY: You're a natural!\n"
-	.string "Got me some prime footage right here!$"
-
-GabbyAndTy_Text_TyNotEnoughMons:
-	tm_de 1009
-	.string "{TM_NAME}TY: Do you only have the one POKéMON\n"
-	.string "and that's it?\p"
-	.string "If you had more POKéMON, it'd make for\n"
-	.string "better footage, but…$"
-
-GabbyAndTy_Text_TyDefeatFirstTime:
-	tm_de 1007
-	.string "{TM_NAME}TY: Yep, we sure spotted a hot TRAINER.\n"
-	.string "This is a huge scoop for us!$"
-
-GabbyAndTy_Text_TyDefeat:
-	tm_de 1006
-	.string "{TM_NAME}TY: Yep, I got it all.\n"
-	.string "That whole battle's on camera.$"
-
 gTVInSearchOfTrainersText00::
-	tm_de 6166
+	tm_de 1403
 	.string "IN SEARCH OF TRAINERS…\p"
 	.string "{TM_NAME}GABBY: Hi! Today I'm visiting an area\n"
 	.string "near {STR_VAR_1}.\p"
@@ -3204,7 +2741,7 @@ gTVInSearchOfTrainersText00::
 	.string "that piqued our interest.$"
 
 gTVInSearchOfTrainersText01::
-	tm_de 6167
+	tm_de 1404
 	.string "We've battled {PLAYER} before, but we\n"
 	.string "can attest that the TRAINER has most\l"
 	.string "definitely improved from before.\p"
@@ -3212,7 +2749,7 @@ gTVInSearchOfTrainersText01::
 	.string "when we spotted this TRAINER!$"
 
 gTVInSearchOfTrainersText02::
-	tm_de 6168
+	tm_de 1405
 	.string "The best way to determine how strong\n"
 	.string "a TRAINER is…\p"
 	.string "Well, the fastest way is to battle.\n"
@@ -3227,7 +2764,7 @@ gTVInSearchOfTrainersText02::
 	.string "battled our featured TRAINER.$"
 
 gTVInSearchOfTrainersText03::
-	tm_de 6169
+	tm_de 1406
 	.string "The combination of {STR_VAR_1} and\n"
 	.string "{STR_VAR_3} was divine!\p"
 	.string "The sight of them--{STR_VAR_1} and\n"
@@ -3240,7 +2777,7 @@ gTVInSearchOfTrainersText03::
 	.string "and {STR_VAR_3}'s sign of friendship!$"
 
 gTVInSearchOfTrainersText04::
-	tm_de 6170
+	tm_de 1407
 	.string "…I lost confidence in myself as\n"
 	.string "a result of our encounter.\p"
 	.string "We were beaten before we could launch\n"
@@ -3252,7 +2789,7 @@ gTVInSearchOfTrainersText04::
 	.string "challenge {PLAYER}.$"
 
 gTVInSearchOfTrainersText05::
-	tm_de 6171
+	tm_de 1408
 	.string "There's only one thing to be said.\n"
 	.string "Don't you dare throw a POKé BALL during\l"
 	.string "a TRAINER battle!\p"
@@ -3263,14 +2800,14 @@ gTVInSearchOfTrainersText05::
 	.string "the TRAINER!$"
 
 gTVInSearchOfTrainersText06::
-	tm_de 6172
+	tm_de 1409
 	.string "{PLAYER} is adept at reading the\n"
 	.string "opponent's actions.\p"
 	.string "The timing of item usage was remarkably\n"
 	.string "effective!$"
 
 gTVInSearchOfTrainersText07::
-	tm_de 6173
+	tm_de 1410
 	.string "Honestly speaking, I thought that\n"
 	.string "I might even be pretty good.\p"
 	.string "While we did end up losing, we did have\n"
@@ -3279,7 +2816,7 @@ gTVInSearchOfTrainersText07::
 	.string "you have a ways to go, {PLAYER}!$"
 
 gTVInSearchOfTrainersText08::
-	tm_de 6174
+	tm_de 1411
 	.string "After our battle, we asked {PLAYER} for\n"
 	.string "a succinct summary.\p"
 	.string "The TRAINER replied, “{STR_VAR_1}.”\p"
@@ -3294,7 +2831,7 @@ gTVInSearchOfTrainersText08::
 	.string "See you again on our next broadcast!$"
 
 ContestLadyShow_Text_Intro::
-	tm_de 299
+	tm_de 95
 	.string "“POKéMON CONTEST LIVE UPDATES!”\p"
 	.string "{TM_NAME}MC: Sorry to interrupt the regular\n"
 	.string "programming, and thanks for joining us!\p"
@@ -3310,7 +2847,7 @@ ContestLadyShow_Text_Intro::
 	.string "?!!!!$"
 
 ContestLadyShow_Text_Won::
-	tm_de 302
+	tm_de 98
 	.string "{TM_NAME}MC: Excuse me!\n"
 	.string "Thanks for joining us on live TV!\p"
 	.string "May I congratulate you on your win?\p"
@@ -3330,7 +2867,7 @@ ContestLadyShow_Text_Won::
 	.string "Thank you!$"
 
 ContestLadyShow_Text_Lost::
-	tm_de 300
+	tm_de 96
 	.string "{TM_NAME}MC: Excuse me!\n"
 	.string "Thanks for joining us on live TV!\p"
 	.string "You must be disappointed by that turn\n"
@@ -3351,7 +2888,7 @@ ContestLadyShow_Text_Lost::
 	.string "Thanks for tuning in!$"
 
 ContestLadyShow_Text_LostBadly::
-	tm_de 301
+	tm_de 97
 	.string "{TM_NAME}MC: Excuse me!\n"
 	.string "Thanks for joining us on live TV!\p"
 	.string "How did your CONTEST appearance go?\p"

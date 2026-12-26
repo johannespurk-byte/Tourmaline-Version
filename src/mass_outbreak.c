@@ -9,47 +9,46 @@
 #include "wild_encounter.h"
 
 static const struct MassOutbreak sPokeOutbreakSpeciesList[OUTBREAK_COUNT] = {
-    [OUTBREAK_ID_ROUTE102] = {
-        .species = SPECIES_SEEDOT,
-        .moves = {MOVE_BIDE, MOVE_HARDEN, MOVE_LEECH_SEED},
-        .level = 3,
-        .probability = 100,
-        .duration = 1,
-        .location = MAP_ROUTE102
-
-    },
-    [OUTBREAK_ID_ROUTE114] = {
-        .species = SPECIES_NUZLEAF,
-        .moves = {MOVE_HARDEN, MOVE_GROWTH, MOVE_NATURE_POWER, MOVE_LEECH_SEED},
-        .level = 15,
+    [OUTBREAK_ID_CORALIA_COAST] = {
+        .species = SPECIES_SWABLU,
+        .moves = {MOVE_PECK, MOVE_GROWL, MOVE_DISARMING_VOICE, MOVE_MIST},
+        .level = 7,
         .probability = 50,
         .duration = 1,
-        .location = MAP_ROUTE114,
+        .location = MAP_CORALIA_ISLE_COAST,
     },
-    [OUTBREAK_ID_ROUTE117] = {
+    [OUTBREAK_ID_CORALIA_TRAIL] = {
         .species = SPECIES_SEEDOT,
-        .moves = {MOVE_HARDEN, MOVE_GROWTH, MOVE_NATURE_POWER, MOVE_LEECH_SEED},
-        .level = 13,
-        .probability = 50,
-        .duration = 1,
-        .location = MAP_ROUTE117,
-    },
-    [OUTBREAK_ID_ROUTE120] = {
-        .species = SPECIES_SEEDOT,
-        .moves = {MOVE_GIGA_DRAIN, MOVE_FRUSTRATION, MOVE_SOLAR_BEAM, MOVE_LEECH_SEED},
-        .level = 25,
-        .probability = 50,
-        .duration = 1,
-        .location = MAP_ROUTE120,
-    },
-    [OUTBREAK_ID_ROUTE116] = {
-        .species = SPECIES_SKITTY,
-        .moves = {MOVE_GROWL, MOVE_TACKLE, MOVE_TAIL_WHIP, MOVE_ATTRACT},
+        .moves = {MOVE_ABSORB, MOVE_HARDEN, MOVE_GROWTH, MOVE_ASTONISH},
         .level = 8,
         .probability = 50,
         .duration = 1,
-        .location = MAP_ROUTE116,
-    }
+        .location = MAP_CORALIA_ISLE_TRAIL,
+    },
+    [OUTBREAK_ID_BLOSSOM_WOODS] = {
+        .species = SPECIES_PETILIL,
+        .moves = {MOVE_MEGA_DRAIN, MOVE_GROWTH, MOVE_SLEEP_POWDER, MOVE_LEECH_SEED},
+        .level = 11,
+        .probability = 50,
+        .duration = 1,
+        .location = MAP_MOSSGROVE_TRIAL_WOODS,
+    },
+    [OUTBREAK_ID_PALMERA_BEACH] = {
+        .species = SPECIES_GIBLE,
+        .moves = {MOVE_DRAGON_BREATH, MOVE_SAND_ATTACK, MOVE_TACKLE, MOVE_BULLDOZE},
+        .level = 17,
+        .probability = 50,
+        .duration = 1,
+        .location = MAP_PALMERA_BEACH,
+    },
+    [OUTBREAK_ID_PALMERA_BEACH_2] = {
+        .species = SPECIES_ORICORIO,
+        .moves = {MOVE_AIR_CUTTER, MOVE_HELPING_HAND, MOVE_POUND, MOVE_ROOST},
+        .level = 16,
+        .probability = 50,
+        .duration = 1,
+        .location = MAP_PALMERA_BEACH,
+    },
 };
 
 void ZeroMassOutbreak(void)

@@ -1478,10 +1478,6 @@ const u16 gBattleWindowTextPalette[] = INCGFX_U16("graphics/battle_interface/tex
 const u16 gBattleInfoTextPalette[] = INCBIN_U16("graphics/battle_interface/battle_status_text.gbapal");
 const u16 gPPTextPalette[] = INCGFX_U16("graphics/battle_interface/text_pp.pal", ".gbapal");
 
-const u16 gTilesetAnims_BattleDomePals0_0[] = INCGFX_U16("graphics/battle_frontier/dome_anim1.pal", ".gbapal");
-const u16 gTilesetAnims_BattleDomePals0_1[] = INCGFX_U16("graphics/battle_frontier/dome_anim2.pal", ".gbapal");
-const u16 gTilesetAnims_BattleDomePals0_2[] = INCGFX_U16("graphics/battle_frontier/dome_anim3.pal", ".gbapal");
-const u16 gTilesetAnims_BattleDomePals0_3[] = INCGFX_U16("graphics/battle_frontier/dome_anim4.pal", ".gbapal");
 
 static const u16 sUnused0[] = {0x13F, 0x119, 0x113, 0x10E};
 

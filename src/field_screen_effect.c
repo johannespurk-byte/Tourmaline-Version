@@ -10,7 +10,6 @@
 #include "event_scripts.h"
 #include "field_player_avatar.h"
 #include "field_screen_effect.h"
-#include "field_special_scene.h"
 #include "field_weather.h"
 #include "follower_npc.h"
 #include "gpu_regs.h"
@@ -22,7 +21,6 @@
 #include "main.h"
 #include "map_preview_screen.h"
 #include "menu.h"
-#include "mirage_tower.h"
 #include "metatile_behavior.h"
 #include "palette.h"
 #include "oras_dowse.h"
@@ -618,14 +616,6 @@ void DoMossdeepGymWarp(void)
     gFieldCallback = FieldCB_MossdeepGymWarpExit;
 }
 
-void DoPortholeWarp(void)
-{
-    LockPlayerFieldControls();
-    WarpFadeOutScreen();
-    CreateTask(Task_WarpAndLoadMap, 10);
-    gFieldCallback = FieldCB_ShowPortholeView;
-}
-
 static void Task_DoCableClubWarp(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
@@ -710,7 +700,6 @@ void Task_WarpAndLoadMap(u8 taskId)
         {
             if (task->data[1] == 0)
             {
-                ClearMirageTowerPulseBlendEffect();
                 task->data[1] = 1;
             }
             if (BGMusicStopped())

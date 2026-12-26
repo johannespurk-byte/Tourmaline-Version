@@ -155,85 +155,85 @@ CoraliaIsle_Lighthouse_Engine_EventScript_Crate::
 	end
 
 CoraliaIsle_Lighthouse_Engine_Text_PumpAsk:
-	tm_de 527
+	tm_de 323
 	.string "The PUMP. Its wheel is as big as a\n"
 	.string "dinner plate.\p"
 	.string "Turn it?$"
 
 CoraliaIsle_Lighthouse_Engine_Text_PumpStarts:
-	tm_de 529
+	tm_de 325
 	.string "The PUMP gurgles, coughs… and draws\n"
 	.string "in sea water.\p"
 	.string "The lamp turns green!$"
 
 CoraliaIsle_Lighthouse_Engine_Text_PumpRuns:
-	tm_de 528
+	tm_de 324
 	.string "The PUMP gurgles contentedly.$"
 
 CoraliaIsle_Lighthouse_Engine_Text_BoilerAsk:
-	tm_de 512
+	tm_de 308
 	.string "The BOILER. The coal in it is still\n"
 	.string "glowing.\p"
 	.string "Light the fire?$"
 
 CoraliaIsle_Lighthouse_Engine_Text_BoilerStarts:
-	tm_de 514
+	tm_de 310
 	.string "The fire flares up and the pressure\n"
 	.string "rises.\p"
 	.string "The lamp turns green!$"
 
 CoraliaIsle_Lighthouse_Engine_Text_BoilerRuns:
-	tm_de 513
+	tm_de 309
 	.string "The BOILER hisses. It's nice and\n"
 	.string "warm here.$"
 
 CoraliaIsle_Lighthouse_Engine_Text_TooHot:
-	tm_de 530
+	tm_de 326
 	.string "Hisssss! Hot steam shoots out of\n"
 	.string "the valve!\p"
 	.string "Without cooling water, the BOILER\n"
 	.string "switches itself off.$"
 
 CoraliaIsle_Lighthouse_Engine_Text_GeneratorAsk:
-	tm_de 519
+	tm_de 315
 	.string "The GENERATOR. A big red lever is\n"
 	.string "on the wall.\p"
 	.string "Pull it?$"
 
 CoraliaIsle_Lighthouse_Engine_Text_NoSteam:
-	tm_de 526
+	tm_de 322
 	.string "Clack. Nothing happens. The\n"
 	.string "machines all come to a stop.\p"
 	.string "The note on the wall might help…$"
 
 CoraliaIsle_Lighthouse_Engine_Text_GeneratorStarts:
-	tm_de 521
+	tm_de 317
 	.string "The GENERATOR shakes, rumbles and\n"
 	.string "roars. All the lamps are green!\p"
 	.string "The stairs have power again!$"
 
 CoraliaIsle_Lighthouse_Engine_Text_GateRattles:
-	tm_de 518
+	tm_de 314
 	.string "The gate in front of the stairs\n"
 	.string "rattles open.$"
 
 CoraliaIsle_Lighthouse_Engine_Text_GeneratorRuns:
-	tm_de 520
+	tm_de 316
 	.string "The GENERATOR hums. Better not\n"
 	.string "touch it now!$"
 
 CoraliaIsle_Lighthouse_Engine_Text_GateClosed:
-	tm_de 516
+	tm_de 312
 	.string "A heavy gate. Its electric lock is\n"
 	.string "dead.\p"
 	.string "There's no power.$"
 
 CoraliaIsle_Lighthouse_Engine_Text_GateOpen:
-	tm_de 517
+	tm_de 313
 	.string "The way up is open!$"
 
 CoraliaIsle_Lighthouse_Engine_Text_Manual:
-	tm_de 525
+	tm_de 321
 	.string "OLE's note is covered in soot. You\n"
 	.string "can only read this much:\p"
 	.string "“Without steam, the GENERATOR\n"
@@ -244,11 +244,11 @@ CoraliaIsle_Lighthouse_Engine_Text_Manual:
 	.string "starts from the beginning!”$"
 
 CoraliaIsle_Lighthouse_Engine_Text_Crate:
-	tm_de 515
+	tm_de 311
 	.string "“LIGHT BULBS, 1000 WATTS. FRAGILE!”$"
 
 CoraliaIsle_Lighthouse_Engine_Text_GruntIntro:
-	tm_de 524
+	tm_de 320
 	.string "Oh, a visitor! How nice! I'm sorry,\n"
 	.string "but the stairs are switched off.\l"
 	.string "For your own safety, of course.\p"
@@ -257,11 +257,11 @@ CoraliaIsle_Lighthouse_Engine_Text_GruntIntro:
 	.string "it!$"
 
 CoraliaIsle_Lighthouse_Engine_Text_GruntDefeat:
-	tm_de 523
+	tm_de 319
 	.string "My little light has gone out…$"
 
 CoraliaIsle_Lighthouse_Engine_Text_GruntAfter:
-	tm_de 522
+	tm_de 318
 	.string "Three machines, and only one order\n"
 	.string "is right. We needed the whole\l"
 	.string "morning for that.\p"

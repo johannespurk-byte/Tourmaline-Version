@@ -9,7 +9,7 @@
 {
     // ==== 1. WO ES STEHT
     NAME("Totem Absol", "Totem-Absol"),
-    .places = { { MAP_ROUTE102, 20, 8 } },  // Karte, x, y (bis zu 4 Orte)
+    .places = { { MAP_PALMERA_BEACH, 33, 20 } },  // Karte, x, y (bis zu 4 Orte)
     .onePlacePerDay = FALSE,
     .look = BOSS_LOOK_POKEMON,
     .movement = 0,

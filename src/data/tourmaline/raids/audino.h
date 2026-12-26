@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Mega Audino", "Mega-Ohrdoch"),
-    .places = { { MAP_ROUTE101, 5, 5 } },
+    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
     .look = BOSS_LOOK_MEGA,
     .respawnDays = 1,
 

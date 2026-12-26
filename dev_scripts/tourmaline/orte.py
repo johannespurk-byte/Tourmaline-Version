@@ -2,7 +2,7 @@
 """Tourmaline: die Orte der Raids und Totems auf den Karten.
 
   python3 dev_scripts/tourmaline/orte.py                  prüft alle .places in src/data/tourmaline/
-  python3 dev_scripts/tourmaline/orte.py MAP_ROUTE102     schlägt gute Stellen auf einer Karte vor
+  python3 dev_scripts/tourmaline/orte.py MAP_PALMERA_BEACH     schlägt gute Stellen auf einer Karte vor
 
 Geprüft wird: Gibt es die Karte? Ist das Feld begehbar, frei und erreichbar? Bleibt der Weg offen,
 wenn dort etwas steht? Ist eine Tür oder Treppe zu nah? Sieht ein Trainer den Spieler davor?

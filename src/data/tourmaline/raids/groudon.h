@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Primal Groudon", "Proto-Groudon"),
-    .places = { { MAP_ROUTE111, 34, 61 } },
+    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
     .look = BOSS_LOOK_POKEMON,
     .minBadges = 6,
     .showLocked = TRUE,

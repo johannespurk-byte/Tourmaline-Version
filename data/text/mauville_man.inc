@@ -1,3 +1,4 @@
+
 @ Only contains the text for the Mauville Man named Giddy. The rest is in scripts/mauville_man.inc
 GiddyText_SoPretty::
 	.string " so pretty!$"
@@ -31,41 +32,41 @@ GiddyText_DontYouAgree::
 	.string "Don't you agree?$"
 
 GiddyText_ISoWantToGoOnAVacation::
-	tm_de 1017
+	tm_de 523
 	.string "I so want to go on a vacation.\n"
 	.string "Would you happen to know a nice place?$"
 
 GiddyText_IBoughtCrayonsWith120Colors::
-	tm_de 1016
+	tm_de 522
 	.string "I bought crayons with 120 colors!\n"
 	.string "Don't you think that's nice?$"
 
 GiddyText_WouldntItBeNiceIfWeCouldFloat::
-	tm_de 1023
+	tm_de 529
 	.string "Wouldn't it be nice if we could float\n"
 	.string "away on a cloud of bubbles?$"
 
 GiddyText_WhenYouWriteOnASandyBeach::
-	tm_de 1022
+	tm_de 528
 	.string "When you write on a sandy beach,\n"
 	.string "they wash away. It makes me sad.$"
 
 GiddyText_WhatsTheBottomOfTheSeaLike::
-	tm_de 1020
+	tm_de 526
 	.string "What's the bottom of the sea like?\n"
 	.string "Just once I would so love to go!$"
 
 GiddyText_WhenYouSeeTheSettingSunDoesIt::
-	tm_de 1021
+	tm_de 527
 	.string "When you see the setting sun, does it\n"
 	.string "make you want to go home?$"
 
 GiddyText_LyingBackInTheGreenGrass::
-	tm_de 1018
+	tm_de 524
 	.string "Lying back in the green grass…\n"
 	.string "Oh, it's so, so nice!$"
 
 GiddyText_SecretBasesAreSoWonderful::
-	tm_de 1019
+	tm_de 525
 	.string "SECRET BASES are so wonderful!\n"
 	.string "Can't you feel the excitement?$"

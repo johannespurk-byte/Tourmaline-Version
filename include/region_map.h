@@ -8,11 +8,6 @@
 
 enum RegionMapType
 {
-    REGION_MAP_HOENN,
-    REGION_MAP_KANTO,
-    REGION_MAP_SEVII123,
-    REGION_MAP_SEVII45,
-    REGION_MAP_SEVII67,
     REGION_MAP_ETERNIA, // Tourmaline: CORALIA ISLE and the mainland
 };
 

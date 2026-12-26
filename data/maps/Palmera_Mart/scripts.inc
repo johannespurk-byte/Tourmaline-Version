@@ -47,23 +47,23 @@ Palmera_Mart_EventScript_Barrel::
 	end
 
 Palmera_Mart_Text_Shelf:
-	tm_de 2946
+	tm_de 1081
 	.string "Sun cream, NET BALLS, more sun\n"
 	.string "cream.$"
 
 Palmera_Mart_Text_Barrel:
-	tm_de 2944
+	tm_de 1079
 	.string "A barrel full of fruit. It smells\n"
 	.string "of holidays.$"
 
 Palmera_Mart_Text_Tuber:
-	tm_de 2947
+	tm_de 1082
 	.string "NET BALLS are best for WATER and\n"
 	.string "BUG POKéMON. I tried it on my\l"
 	.string "brother, too. It doesn't work.$"
 
 Palmera_Mart_Text_Girl:
-	tm_de 2945
+	tm_de 1080
 	.string "Everybody is buying supplies for\n"
 	.string "the big journey. And then the roads\l"
 	.string "are closed!$"

@@ -684,8 +684,8 @@ class World:
         if 'sDoorAnimPalettes_%s[]' % tileset in t:
             t = re.sub(r'static const u8 sDoorAnimPalettes_%s\[\] = .*\n' % tileset, s, t)
         else:
-            t = t.replace('static const u8 sDoorAnimTiles_Littleroot[]', 'static const u8 sDoorAnimTiles_%s[] = INCGFX_U8("graphics/door_anims/%s.png", ".4bpp");\nstatic const u8 sDoorAnimTiles_Littleroot[]' % (tileset, file), 1)
-            t = t.replace('static const u8 sDoorAnimPalettes_Littleroot[]', s + 'static const u8 sDoorAnimPalettes_Littleroot[]', 1)
+            t = t.replace('static const u8 sDoorAnimTiles_', 'static const u8 sDoorAnimTiles_%s[] = INCGFX_U8("graphics/door_anims/%s.png", ".4bpp");\nstatic const u8 sDoorAnimTiles_' % (tileset, file), 1)
+            t = t.replace('static const u8 sDoorAnimPalettes_', s + 'static const u8 sDoorAnimPalettes_', 1)
             i = t.index('    {', t.index('sDoorAnimGraphicsTable[] ='))
             t = t[:i] + ('    {   // Tourmaline: the houses on the starting island (the first metatile of their tileset)\n        .metatileNum = NUM_METATILES_IN_PRIMARY,\n'
                          '        .tileset = &gTileset_%s,\n        .sound = DOOR_SOUND_NORMAL,\n        .size = DOOR_SIZE_1x1,\n'

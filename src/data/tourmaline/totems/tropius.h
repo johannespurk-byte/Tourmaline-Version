@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ES STEHT
     NAME("Totem Tropius", "Totem-Tropius"),
-    .places = { { MAP_ROUTE119, 22, 114 } },
+    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
     .look = BOSS_LOOK_POKEMON,
 
     // ==== 2. DAS POKÉMON

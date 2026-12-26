@@ -1,31 +1,32 @@
+
 SecretBase_Text_TreeCanBeClimbed:
-	tm_de 5315
+	tm_de 1200
 	.string "If some vines drop down, this tree can\n"
 	.string "be climbed.$"
 
 SecretBase_Text_TreeUseSecretPower:
-	tm_de 5316
+	tm_de 1201
 	.string "If some vines drop down, this tree can\n"
 	.string "be climbed.\p"
 	.string "Use the SECRET POWER?$"
 
 SecretBase_Text_VineDroppedDown:
-	tm_de 5317
+	tm_de 1202
 	.string "A thick vine dropped down!$"
 
 SecretBase_Text_ClumpOfGrass:
-	tm_de 5241
+	tm_de 1126
 	.string "If this clump of grass can be moved,\n"
 	.string "it might be possible to go inside.$"
 
 SecretBase_Text_ClumpUseSecretPower:
-	tm_de 5242
+	tm_de 1127
 	.string "If this clump of grass can be moved,\n"
 	.string "it might be possible to go inside.\p"
 	.string "Use the SECRET POWER?$"
 
 SecretBase_Text_DiscoveredSmallEntrance:
-	tm_de 5245
+	tm_de 1130
 	.string "Discovered a small entrance!$"
 
 	.include "data/text/secret_base_trainers.inc"
@@ -149,28 +150,6 @@ SecretBase_EventScript_InitSecretBase::
 	waitstate
 	end
 
-SecretBase_EventScript_FirstEntrance::
-	applymovement LOCALID_PLAYER, SecretBase_Movement_EnterBase
-	waitmovement 0
-	setvar VAR_INIT_SECRET_BASE, 1
-	msgbox SecretBase_Text_WantToMakeYourSecretBaseHere, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, SecretBase_EventScript_SetAsBase
-	closemessage
-	playse SE_EXIT
-	special ClearAndLeaveSecretBase
-	end
-
-SecretBase_EventScript_SetAsBase::
-	closemessage
-	setflag FLAG_RECEIVED_SECRET_POWER
-	special EnterNewlyCreatedSecretBase
-	end
-
-SecretBase_Movement_EnterBase:
-	walk_up
-	walk_up
-	step_end
-
 SecretBase_EventScript_Enter::
 	lockall
 	setvar VAR_INIT_SECRET_BASE, 1
@@ -236,23 +215,6 @@ SecretBase_EventScript_CancelOnEntrance::
 	releaseall
 	end
 
-SecretBase_EventScript_SetDecorationFlags::
-	setflag FLAG_DECORATION_1
-	setflag FLAG_DECORATION_2
-	setflag FLAG_DECORATION_3
-	setflag FLAG_DECORATION_4
-	setflag FLAG_DECORATION_5
-	setflag FLAG_DECORATION_6
-	setflag FLAG_DECORATION_7
-	setflag FLAG_DECORATION_8
-	setflag FLAG_DECORATION_9
-	setflag FLAG_DECORATION_10
-	setflag FLAG_DECORATION_11
-	setflag FLAG_DECORATION_12
-	setflag FLAG_DECORATION_13
-	setflag FLAG_DECORATION_14
-	return
-
 SecretBase_EventScript_InitDecorations::
 	setvar VAR_0x8004, 0
 	setvar VAR_0x8005, 0
@@ -287,387 +249,6 @@ SecretBase_EventScript_PutAwayDecorationLoop::
 SecretBase_EventScript_PutAwayDecorationEnd::
 	end
 
-SecretBase_EventScript_RecordMixTrainer::
-	special GetSecretBaseOwnerAndState
-	goto_if_eq VAR_0x8004, 0, SecretBase_EventScript_Trainer0
-	goto_if_eq VAR_0x8004, 1, SecretBase_EventScript_Trainer1
-	goto_if_eq VAR_0x8004, 2, SecretBase_EventScript_Trainer2
-	goto_if_eq VAR_0x8004, 3, SecretBase_EventScript_Trainer3
-	goto_if_eq VAR_0x8004, 4, SecretBase_EventScript_Trainer4
-	goto_if_eq VAR_0x8004, 5, SecretBase_EventScript_Trainer5
-	goto_if_eq VAR_0x8004, 6, SecretBase_EventScript_Trainer6
-	goto_if_eq VAR_0x8004, 7, SecretBase_EventScript_Trainer7
-	goto_if_eq VAR_0x8004, 8, SecretBase_EventScript_Trainer8
-	goto_if_eq VAR_0x8004, 9, SecretBase_EventScript_Trainer9
-	end
-
-@ VAR_RESULT is initially set by GetSecretBaseOwnerAndState
-SecretBase_EventScript_Trainer0::
-	lock
-	faceplayer
-	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer0PreChampion
-	goto_if_eq VAR_RESULT, 1, SecretBase_EventScript_Trainer0PostBattle
-	msgbox SecretBase_Text_Trainer0Intro, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_Trainer0DeclineBattle
-	setvar VAR_RESULT, 1
-	special SetBattledOwnerFromResult
-	call Common_EventScript_SaveGame
-	goto_if_eq VAR_RESULT, 0, SecretBase_EventScript_Trainer0DeclineBattle
-	msgbox SecretBase_Text_Trainer0AcceptBattle, MSGBOX_DEFAULT
-	goto SecretBase_EventScript_BattleTrainer
-	end
-
-SecretBase_EventScript_Trainer0PreChampion::
-	msgbox SecretBase_Text_Trainer0PreChampion, MSGBOX_DEFAULT
-	release
-	end
-
-SecretBase_EventScript_Trainer0DeclineBattle::
-	special DeclinedSecretBaseBattle
-	setvar VAR_RESULT, 0
-	special SetBattledOwnerFromResult
-	msgbox SecretBase_Text_Trainer0DeclineBattle, MSGBOX_DEFAULT
-	release
-	end
-
-SecretBase_EventScript_Trainer0PostBattle::
-	msgbox SecretBase_Text_Trainer0PostBattle, MSGBOX_DEFAULT
-	release
-	end
-
-@ VAR_RESULT is initially set by GetSecretBaseOwnerAndState
-SecretBase_EventScript_Trainer1::
-	lock
-	faceplayer
-	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer1PreChampion
-	goto_if_eq VAR_RESULT, 1, SecretBase_EventScript_Trainer1PostBattle
-	msgbox SecretBase_Text_Trainer1Intro, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_Trainer1DeclineBattle
-	setvar VAR_RESULT, 1
-	special SetBattledOwnerFromResult
-	call Common_EventScript_SaveGame
-	goto_if_eq VAR_RESULT, 0, SecretBase_EventScript_Trainer1DeclineBattle
-	msgbox SecretBase_Text_Trainer1AcceptBattle, MSGBOX_DEFAULT
-	goto SecretBase_EventScript_BattleTrainer
-	end
-
-SecretBase_EventScript_Trainer1PreChampion::
-	msgbox SecretBase_Text_Trainer1PreChampion, MSGBOX_DEFAULT
-	release
-	end
-
-SecretBase_EventScript_Trainer1DeclineBattle::
-	special DeclinedSecretBaseBattle
-	setvar VAR_RESULT, 0
-	special SetBattledOwnerFromResult
-	msgbox SecretBase_Text_Trainer1DeclineBattle, MSGBOX_DEFAULT
-	release
-	end
-
-SecretBase_EventScript_Trainer1PostBattle::
-	msgbox SecretBase_Text_Trainer1PostBattle, MSGBOX_DEFAULT
-	release
-	end
-
-@ VAR_RESULT is initially set by GetSecretBaseOwnerAndState
-SecretBase_EventScript_Trainer2::
-	lock
-	faceplayer
-	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer2PreChampion
-	goto_if_eq VAR_RESULT, 1, SecretBase_EventScript_Trainer2PostBattle
-	msgbox SecretBase_Text_Trainer2Intro, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_Trainer2DeclineBattle
-	setvar VAR_RESULT, 1
-	special SetBattledOwnerFromResult
-	call Common_EventScript_SaveGame
-	goto_if_eq VAR_RESULT, 0, SecretBase_EventScript_Trainer2DeclineBattle
-	msgbox SecretBase_Text_Trainer2AcceptBattle, MSGBOX_DEFAULT
-	goto SecretBase_EventScript_BattleTrainer
-	end
-
-SecretBase_EventScript_Trainer2PreChampion::
-	msgbox SecretBase_Text_Trainer2PreChampion, MSGBOX_DEFAULT
-	release
-	end
-
-SecretBase_EventScript_Trainer2DeclineBattle::
-	special DeclinedSecretBaseBattle
-	setvar VAR_RESULT, 0
-	special SetBattledOwnerFromResult
-	msgbox SecretBase_Text_Trainer2DeclineBattle, MSGBOX_DEFAULT
-	release
-	end
-
-SecretBase_EventScript_Trainer2PostBattle::
-	msgbox SecretBase_Text_Trainer2PostBattle, MSGBOX_DEFAULT
-	release
-	end
-
-@ VAR_RESULT is initially set by GetSecretBaseOwnerAndState
-SecretBase_EventScript_Trainer3::
-	lock
-	faceplayer
-	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer3PreChampion
-	goto_if_eq VAR_RESULT, 1, SecretBase_EventScript_Trainer3PostBattle
-	msgbox SecretBase_Text_Trainer3Intro, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_Trainer3DeclineBattle
-	setvar VAR_RESULT, 1
-	special SetBattledOwnerFromResult
-	call Common_EventScript_SaveGame
-	goto_if_eq VAR_RESULT, 0, SecretBase_EventScript_Trainer3DeclineBattle
-	msgbox SecretBase_Text_Trainer3AcceptBattle, MSGBOX_DEFAULT
-	goto SecretBase_EventScript_BattleTrainer
-	end
-
-SecretBase_EventScript_Trainer3PreChampion::
-	msgbox SecretBase_Text_Trainer3PreChampion, MSGBOX_DEFAULT
-	release
-	end
-
-SecretBase_EventScript_Trainer3DeclineBattle::
-	special DeclinedSecretBaseBattle
-	setvar VAR_RESULT, 0
-	special SetBattledOwnerFromResult
-	msgbox SecretBase_Text_Trainer3DeclineBattle, MSGBOX_DEFAULT
-	release
-	end
-
-SecretBase_EventScript_Trainer3PostBattle::
-	msgbox SecretBase_Text_Trainer3PostBattle, MSGBOX_DEFAULT
-	release
-	end
-
-@ VAR_RESULT is initially set by GetSecretBaseOwnerAndState
-SecretBase_EventScript_Trainer4::
-	lock
-	faceplayer
-	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer4PreChampion
-	goto_if_eq VAR_RESULT, 1, SecretBase_EventScript_Trainer4PostBattle
-	msgbox SecretBase_Text_Trainer4Intro, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_Trainer4DeclineBattle
-	setvar VAR_RESULT, 1
-	special SetBattledOwnerFromResult
-	call Common_EventScript_SaveGame
-	goto_if_eq VAR_RESULT, 0, SecretBase_EventScript_Trainer4DeclineBattle
-	msgbox SecretBase_Text_Trainer4AcceptBattle, MSGBOX_DEFAULT
-	goto SecretBase_EventScript_BattleTrainer
-	end
-
-SecretBase_EventScript_Trainer4PreChampion::
-	msgbox SecretBase_Text_Trainer4PreChampion, MSGBOX_DEFAULT
-	release
-	end
-
-SecretBase_EventScript_Trainer4DeclineBattle::
-	special DeclinedSecretBaseBattle
-	setvar VAR_RESULT, 0
-	special SetBattledOwnerFromResult
-	msgbox SecretBase_Text_Trainer4DeclineBattle, MSGBOX_DEFAULT
-	release
-	end
-
-SecretBase_EventScript_Trainer4PostBattle::
-	msgbox SecretBase_Text_Trainer4PostBattle, MSGBOX_DEFAULT
-	release
-	end
-
-@ VAR_RESULT is initially set by GetSecretBaseOwnerAndState
-SecretBase_EventScript_Trainer5::
-	lock
-	faceplayer
-	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer5PreChampion
-	goto_if_eq VAR_RESULT, 1, SecretBase_EventScript_Trainer5PostBattle
-	msgbox SecretBase_Text_Trainer5Intro, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_Trainer5DeclineBattle
-	setvar VAR_RESULT, 1
-	special SetBattledOwnerFromResult
-	call Common_EventScript_SaveGame
-	goto_if_eq VAR_RESULT, 0, SecretBase_EventScript_Trainer5DeclineBattle
-	msgbox SecretBase_Text_Trainer5AcceptBattle, MSGBOX_DEFAULT
-	goto SecretBase_EventScript_BattleTrainer
-	end
-
-SecretBase_EventScript_Trainer5PreChampion::
-	msgbox SecretBase_Text_Trainer5PreChampion, MSGBOX_DEFAULT
-	release
-	end
-
-SecretBase_EventScript_Trainer5DeclineBattle::
-	special DeclinedSecretBaseBattle
-	setvar VAR_RESULT, 0
-	special SetBattledOwnerFromResult
-	msgbox SecretBase_Text_Trainer5DeclineBattle, MSGBOX_DEFAULT
-	release
-	end
-
-SecretBase_EventScript_Trainer5PostBattle::
-	msgbox SecretBase_Text_Trainer5PostBattle, MSGBOX_DEFAULT
-	release
-	end
-
-@ VAR_RESULT is initially set by GetSecretBaseOwnerAndState
-SecretBase_EventScript_Trainer6::
-	lock
-	faceplayer
-	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer6PreChampion
-	goto_if_eq VAR_RESULT, 1, SecretBase_EventScript_Trainer6PostBattle
-	msgbox SecretBase_Text_Trainer6Intro, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_Trainer6DeclineBattle
-	setvar VAR_RESULT, 1
-	special SetBattledOwnerFromResult
-	call Common_EventScript_SaveGame
-	goto_if_eq VAR_RESULT, 0, SecretBase_EventScript_Trainer6DeclineBattle
-	msgbox SecretBase_Text_Trainer6AcceptBattle, MSGBOX_DEFAULT
-	goto SecretBase_EventScript_BattleTrainer
-	end
-
-SecretBase_EventScript_Trainer6PreChampion::
-	msgbox SecretBase_Text_Trainer6PreChampion, MSGBOX_DEFAULT
-	release
-	end
-
-SecretBase_EventScript_Trainer6DeclineBattle::
-	special DeclinedSecretBaseBattle
-	setvar VAR_RESULT, 0
-	special SetBattledOwnerFromResult
-	msgbox SecretBase_Text_Trainer6DeclineBattle, MSGBOX_DEFAULT
-	release
-	end
-
-SecretBase_EventScript_Trainer6PostBattle::
-	msgbox SecretBase_Text_Trainer6PostBattle, MSGBOX_DEFAULT
-	release
-	end
-
-@ VAR_RESULT is initially set by GetSecretBaseOwnerAndState
-SecretBase_EventScript_Trainer7::
-	lock
-	faceplayer
-	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer7PreChampion
-	goto_if_eq VAR_RESULT, 1, SecretBase_EventScript_Trainer7PostBattle
-	msgbox SecretBase_Text_Trainer7Intro, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_Trainer7DeclineBattle
-	setvar VAR_RESULT, 1
-	special SetBattledOwnerFromResult
-	call Common_EventScript_SaveGame
-	goto_if_eq VAR_RESULT, 0, SecretBase_EventScript_Trainer7DeclineBattle
-	msgbox SecretBase_Text_Trainer7AcceptBattle, MSGBOX_DEFAULT
-	goto SecretBase_EventScript_BattleTrainer
-	end
-
-SecretBase_EventScript_Trainer7PreChampion::
-	msgbox SecretBase_Text_Trainer7PreChampion, MSGBOX_DEFAULT
-	release
-	end
-
-SecretBase_EventScript_Trainer7DeclineBattle::
-	special DeclinedSecretBaseBattle
-	setvar VAR_RESULT, 0
-	special SetBattledOwnerFromResult
-	msgbox SecretBase_Text_Trainer7DeclineBattle, MSGBOX_DEFAULT
-	release
-	end
-
-SecretBase_EventScript_Trainer7PostBattle::
-	msgbox SecretBase_Text_Trainer7PostBattle, MSGBOX_DEFAULT
-	release
-	end
-
-@ VAR_RESULT is initially set by GetSecretBaseOwnerAndState
-SecretBase_EventScript_Trainer8::
-	lock
-	faceplayer
-	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer8PreChampion
-	goto_if_eq VAR_RESULT, 1, SecretBase_EventScript_Trainer8PostBattle
-	msgbox SecretBase_Text_Trainer8Intro, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_Trainer8DeclineBattle
-	setvar VAR_RESULT, 1
-	special SetBattledOwnerFromResult
-	call Common_EventScript_SaveGame
-	goto_if_eq VAR_RESULT, 0, SecretBase_EventScript_Trainer8DeclineBattle
-	msgbox SecretBase_Text_Trainer8AcceptBattle, MSGBOX_DEFAULT
-	goto SecretBase_EventScript_BattleTrainer
-	end
-
-SecretBase_EventScript_Trainer8PreChampion::
-	msgbox SecretBase_Text_Trainer8PreChampion, MSGBOX_DEFAULT
-	release
-	end
-
-SecretBase_EventScript_Trainer8DeclineBattle::
-	special DeclinedSecretBaseBattle
-	setvar VAR_RESULT, 0
-	special SetBattledOwnerFromResult
-	msgbox SecretBase_Text_Trainer8DeclineBattle, MSGBOX_DEFAULT
-	release
-	end
-
-SecretBase_EventScript_Trainer8PostBattle::
-	msgbox SecretBase_Text_Trainer8PostBattle, MSGBOX_DEFAULT
-	release
-	end
-
-@ VAR_RESULT is initially set by GetSecretBaseOwnerAndState
-SecretBase_EventScript_Trainer9::
-	lock
-	faceplayer
-	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer9PreChampion
-	goto_if_eq VAR_RESULT, 1, SecretBase_EventScript_Trainer9PostBattle
-	msgbox SecretBase_Text_Trainer9Intro, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_Trainer9DeclineBattle
-	setvar VAR_RESULT, 1
-	special SetBattledOwnerFromResult
-	call Common_EventScript_SaveGame
-	goto_if_eq VAR_RESULT, 0, SecretBase_EventScript_Trainer9DeclineBattle
-	msgbox SecretBase_Text_Trainer9AcceptBattle, MSGBOX_DEFAULT
-	goto SecretBase_EventScript_BattleTrainer
-	end
-
-SecretBase_EventScript_Trainer9PreChampion::
-	msgbox SecretBase_Text_Trainer9PreChampion, MSGBOX_DEFAULT
-	release
-	end
-
-SecretBase_EventScript_Trainer9DeclineBattle::
-	special DeclinedSecretBaseBattle
-	setvar VAR_RESULT, 0
-	special SetBattledOwnerFromResult
-	msgbox SecretBase_Text_Trainer9DeclineBattle, MSGBOX_DEFAULT
-	release
-	end
-
-SecretBase_EventScript_Trainer9PostBattle::
-	msgbox SecretBase_Text_Trainer9PostBattle, MSGBOX_DEFAULT
-	release
-	end
-
-SecretBase_EventScript_BattleTrainer::
-	special PrepSecretBaseBattleFlags
-	setvar VAR_0x8004, SPECIAL_BATTLE_SECRET_BASE
-	setvar VAR_0x8005, 0
-	special DoSpecialTrainerBattle
-	call_if_eq VAR_RESULT, B_OUTCOME_DREW, SecretBase_EventScript_DrewSecretBaseBattle
-	call_if_eq VAR_RESULT, B_OUTCOME_WON, SecretBase_EventScript_WonSecretBaseBattle
-	call_if_eq VAR_RESULT, B_OUTCOME_LOST, SecretBase_EventScript_LostSecretBaseBattle
-	special HealPlayerParty
-	callnative UpdateFollowingPokemon
-	release
-	end
-
-SecretBase_EventScript_DrewSecretBaseBattle::
-	special DrewSecretBaseBattle
-	return
-
-SecretBase_EventScript_WonSecretBaseBattle::
-	special WonSecretBaseBattle
-	return
-
-SecretBase_EventScript_LostSecretBaseBattle::
-	special LostSecretBaseBattle
-	return
-
-	.include "data/scripts/secret_power_tm.inc"
-
 SecretBase_EventScript_DollInteract::
 	special CheckInteractedWithFriendsDollDecor
 	end
@@ -677,45 +258,45 @@ SecretBase_EventScript_CushionInteract::
 	end
 
 SecretBase_Text_AllDecorationsWillBeReturned:
-	tm_de 5237
+	tm_de 1122
 	.string "All decorations and furniture in your\n"
 	.string "SECRET BASE will be returned to your PC.\p"
 	.string "Is that okay?$"
 
 SecretBase_Text_WantToRegisterSecretBase:
-	tm_de 5319
+	tm_de 1203
 	.string "Do you want to register\n"
 	.string "{STR_VAR_1}'s SECRET BASE?$"
 
 SecretBase_Text_AlreadyRegisteredDelete:
-	tm_de 5238
+	tm_de 1123
 	.string "This data is already registered.\n"
 	.string "Would you like to delete it?$"
 
 SecretBase_Text_TooManyBasesDeleteSome:
-	tm_de 5253
+	tm_de 1138
 	.string "Up to 10 locations can be registered.\p"
 	.string "Delete a location if you want to\n"
 	.string "register another location.$"
 
 SecretBase_Text_RegistrationCompleted:
-	tm_de 5248
+	tm_de 1133
 	.string "Registration completed.$"
 
 SecretBase_Text_DataUnregistered:
-	tm_de 5243
+	tm_de 1128
 	.string "Data has been unregistered.$"
 
 SecretBase_Text_BootUpPC:
-	tm_de 5240
+	tm_de 1125
 	.string "{PLAYER} booted up the PC.$"
 
 SecretBase_Text_WhatWouldYouLikeToDo:
-	tm_de 5320
+	tm_de 1204
 	.string "What would you like to do?$"
 
 SecretBase_Text_RegistryInfo:
-	tm_de 5249
+	tm_de 1134
 	.string "Once registered, a SECRET BASE will not\n"
 	.string "disappear unless the other TRAINER\l"
 	.string "moves it to a different location.\p"
@@ -726,32 +307,32 @@ SecretBase_Text_RegistryInfo:
 	.string "may be registered.$"
 
 SecretBase_Text_BattleTowerShield:
-	tm_de 5239
+	tm_de 1124
 	.string "A shield of {STR_VAR_2} that marks winning\n"
 	.string "{STR_VAR_1} times in a row at the BATTLE TOWER.$"
 
 SecretBase_Text_ToyTV:
-	tm_de 5254
+	tm_de 1139
 	.string "A realistic toy TV. It could be easily\n"
 	.string "mistaken for the real thing.$"
 
 SecretBase_Text_SeedotTV:
-	tm_de 5250
+	tm_de 1135
 	.string "A toy TV shaped like a SEEDOT.\n"
 	.string "It looks ready to roll away on its own…$"
 
 SecretBase_Text_SkittyTV:
-	tm_de 5251
+	tm_de 1136
 	.string "A toy TV shaped like a SKITTY.\n"
 	.string "It looks ready to stroll away…$"
 
 SecretBase_Text_WouldYouLikeToMoveBases:
-	tm_de 5321
+	tm_de 1205
 	.string "You may only make one SECRET BASE.\p"
 	.string "Would you like to move from the SECRET\n"
 	.string "BASE near {STR_VAR_1}?$"
 
 SecretBase_Text_MovingCompletedUseSecretPower:
-	tm_de 5247
+	tm_de 1132
 	.string "Moving completed.\p"
 	.string "Would you like to use the SECRET POWER?$"

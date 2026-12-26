@@ -1,3 +1,4 @@
+
 InteractWithOverworldWildEncounter::
     lock
     overworldwildencounterapproach
@@ -9,4 +10,3 @@ InteractWithOverworldWildEncounter::
     tryoverworldwildencounter
     waitstate
     end
-

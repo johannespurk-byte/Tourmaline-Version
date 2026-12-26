@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ES STEHT
     NAME("Totem Kingdra", "Totem-Seedraking"),
-    .places = { { MAP_ROUTE109, 20, 16 } },
+    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
     .look = BOSS_LOOK_POKEMON,
 
     // ==== 2. DAS POKÉMON

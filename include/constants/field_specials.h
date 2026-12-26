@@ -98,15 +98,6 @@ enum DeptStoreFloorNumber
 #define FANCOUNTER_FINISHED_CONTEST  2
 #define FANCOUNTER_USED_BATTLE_TOWER 3
 
-// Return values for DoDeoxysRockInteraction
-enum DeoxysRockResult
-{
-    DEOXYS_ROCK_FAILED,
-    DEOXYS_ROCK_PROGRESSED,
-    DEOXYS_ROCK_SOLVED,
-    DEOXYS_ROCK_COMPLETE,
-};
-
 enum {
     OPEN_PARTY_SCREEN,
     NO_PARTY_SCREEN

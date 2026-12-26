@@ -106,7 +106,7 @@ Ein Raid ist ein Kampf gegen einen einzelnen, besonders starken **Raid-Boss**, �
 
 ### So läuft ein Raid ab
 
-- Eine **Raid-Führerin** bietet den Raid an. Die erste steht in **Wurzelheim**, rechts unten bei den Bäumen. Sie bietet den **Mega-Audino-Trainingsraid** an.
+- Ein Raid wartet an einem festen **Ort auf der Karte**. In ETERNIA ist noch keiner aufgestellt; die Plätze trägt man bei `.places` ein (siehe Abschnitt 4, Schritt 3).
 - Der Kampf findet in der **Raid-Höhle** statt, einem eigenen Hintergrund mit rosa Lichtsäulen, mit eigener Raid-Musik.
 - Du kannst **nicht fliehen**, und während des Kampfs lassen sich keine Pokébälle werfen (Ausnahme: fangbare Bosse nach der letzten Phase, siehe unten). Der Boss kämpft mit der klugen Kampf-KI und kann **mehr KP** haben als ein normales Pokémon.
 - Manche Bosse beginnen den Kampf mit einem **Auftakt**: Sie errichten z. B. sofort eine Barriere oder rufen Nebel herbei.
@@ -239,24 +239,15 @@ In **`src/data/tourmaline_raids.h`** einen Eintrag anhängen. Dort steht bereits
 | `.clearPlayerBoosts` | `TRUE`: die Steigerungen des Spieler-Pokémon werden gelöscht. |
 | `.messageDE` / `.message` | Eigener Text beim Phasenwechsel. `{B_OPPONENT_MON1_NAME}` steht für den Namen des Bosses. Ohne Angabe gibt es einen Standardtext. |
 
-### Schritt 3: Eine Person bietet den Raid an
+### Schritt 3: Einen Ort geben
 
-Im Skript einer Karte (z. B. `data/maps/…/scripts.inc`) eine Person anlegen. Vorlage ist die Raid-Führerin in **`data/maps/LittlerootTown/scripts.inc`** (`LittlerootTown_EventScript_RaidGuide`):
+In der Datei des Raids (`src/data/tourmaline/raids/…`) steht, wo er wartet:
 
 ```
-LittlerootTown_EventScript_RaidGuide::
-	setvar VAR_0x8004, RAID_TRAINING_AUDINO
-	goto Common_EventScript_RaidGuide
+.places = { { MAP_PALMERA_BEACH, 33, 20 } },
 ```
 
-Für einen neuen Raid kopiert man diese beiden Zeilen und setzt die neue Nummer ein. Das gemeinsame Skript `Common_EventScript_RaidGuide` erledigt den Rest:
-
-- Angebot und Absage,
-- Kampfstart,
-- Belohnung beim ersten Sieg,
-- die Meldung, dass der Raid schon gemeistert ist.
-
-Alle Texte kommen automatisch auf Deutsch oder Englisch.
+Die Zahlen sind die Felder x und y auf der Karte. Totems (`src/data/tourmaline/totems/…`) bekommen ihren Ort genauso. Alle bisherigen Raids und Totems standen in Hoenn und haben deshalb **noch keinen Ort**. `python3 dev_scripts/tourmaline/orte.py` prüft die Plätze und zeigt, was noch nirgends steht. Mehr dazu in `src/data/tourmaline/LIESMICH.txt`.
 
 ### Grenzen
 
@@ -316,26 +307,12 @@ Zu den bisherigen Farben Lila, Grün, Pink, Blau und Gelb kommen elf neue: **Bra
 
 | Trainer | Farbe |
 |---|---|
-| Felizia (Arena 1) | Braun |
-| Kamillo (Arena 2) | Orange |
-| Walter (Arena 3) | Gelb |
-| Flavia (Arena 4) | Rot |
-| Norman (Arena 5) | Bronze |
-| Wibke (Arena 6) | Weiß |
-| Ben & Svenja (Arena 7) | Pink |
-| Juan (Arena 8) | Blau |
-| Ulrich (Top 4) | Schwarz |
-| Antonia (Top 4) | Lila |
-| Frosina (Top 4) | Hellblau |
-| Dragan (Top 4) | Dunkelgrün |
-| Wassili (Champion) | Platin |
-| Rivalen Brix und Maike | Gold |
-| Heiko | Grün |
-| Marc (Team Magma) | Rot |
-| Adrian (Team Aqua) | Silber |
+| SERICA (Arena 1) | Lila |
+| LINNEA | Pink |
+| CORVIN | Navy |
 | Admins und Bosse von Team Licht und Team Eternity | eigene Farben (siehe Abschnitt 9) |
 
-**Für Entwickler:** Einen Mugshot bekommt ein Trainer in `src/data/trainers.party` mit einer Zeile wie `Mugshot: Gold`. Erlaubt sind die Farben oben auf Englisch (`Purple`, `Green`, `Pink`, `Blue`, `Yellow`, `Brown`, `Gold`, `Silver`, `Red`, `Orange`, `White`, `Black`, `Light Blue`, `Dark Green`, `Bronze`, `Platinum`). Das Banner erzeugt `dev_scripts/tourmaline/make_mugshot_gfx.py`.
+**Für Entwickler:** Einen Mugshot bekommt ein Trainer in `src/data/trainers_tourmaline.party` mit einer Zeile wie `Mugshot: Gold`. Erlaubt sind die Farben oben auf Englisch (`Purple`, `Green`, `Pink`, `Blue`, `Yellow`, `Brown`, `Gold`, `Silver`, `Red`, `Orange`, `White`, `Black`, `Light Blue`, `Dark Green`, `Bronze`, `Platinum`). Das Banner erzeugt `dev_scripts/tourmaline/make_mugshot_gfx.py`.
 
 ## 8. Die Kampfmusik
 
@@ -432,17 +409,10 @@ Statt der wenigen Original-Hintergründe gibt es jetzt **31 neue**, die sich nac
 
 | Wo / gegen wen | Hintergrund |
 |---|---|
-| Blütenburgwald, Route 119 | Wald |
-| Route 113, Aschefelder, Aschewetter | Asche |
-| Pyroberg (innen, außen, Gipfel) | Friedhof |
-| Schlotberg, Feuriger Pfad, Steilpfad, Magma-Versteck | Vulkan |
-| Eisraum der Küstenhöhle, Eisfelder | Eishöhle |
-| Himmelssäule innen | Himmelssäule |
-| Himmelssäule außen und Spitze, Baumhausen | Über den Wolken |
-| Raumfahrtzentrum Moosbach City | Weltraum |
-| Jede Arena in Hoenn und Kanto | Arena des passenden Typs |
-| Sand auf Route 111 oder im Sandsturm | Wüste |
-| Anderer Sand | Strand |
+| Prüfungswald von MOOSHAIN | Wald |
+| Jede Arena | Arena des passenden Typs |
+| Sandsturm | Wüste |
+| Sand | Strand |
 | Pfützen, und Regen auf Routen und in Städten | Regen mit Pfützen |
 | Seichtes, fließendes Wasser | Marsch |
 | Nebel auf Routen und in Städten | Sumpf |
@@ -472,7 +442,7 @@ Groudon, Kyogre und Rayquaza behalten in ihren Story-Kämpfen ihre Original-Hint
   ```
 
 - Die Dateien landen in `graphics/battle_environment/tm/<name>/`.
-- Welcher **Ort** welchen Hintergrund bekommt, steht in der Liste `sTourmalinePlaceEnvironments` in `src/battle_setup.c`. Eine neue Zeile wie `{MAP_ROUTE120, BATTLE_ENVIRONMENT_FOREST, FALSE}` genügt. `TRUE` am Ende heißt: auch beim Surfen.
+- Welcher **Ort** welchen Hintergrund bekommt, steht in der Liste `sTourmalinePlaceEnvironments` in `src/battle_setup.c`. Eine neue Zeile wie `{MAP_PALMERA_BEACH, BATTLE_ENVIRONMENT_FOREST, FALSE}` genügt. `TRUE` am Ende heißt: auch beim Surfen.
 - Ein **einzelner Trainer** bekommt seinen Hintergrund mit einer Zeile in der Trainer-Datei, z. B. `Environment: Beach` (siehe Abschnitt 12). Sie geht allen anderen Regeln vor.
 - Die Regeln für **Gegner** (Raids, Teams, Arenen, Legendäre) stehen in `Tourmaline_GetOpponentEnvironment` und `Tourmaline_GetLegendEnvironment` in `src/battle_bg.c`.
 
@@ -548,7 +518,7 @@ Der erste Kampf im LABOR bleibt in jedem Modus klein.
 
 ### Für Entwickler: Was in der Trainer-Datei geht
 
-Die Teams stehen in `src/data/trainers.party` und `src/data/trainers_tourmaline.party`. Neben den bekannten Feldern gibt es:
+Die Teams stehen in `src/data/trainers_tourmaline.party`. `src/data/trainers.party` enthält nur noch den leeren Trainer 0, den das Spiel braucht. Neben den bekannten Feldern gibt es:
 
 **Beim Trainer** (oben, bei `Name`, `Class` …)
 
@@ -618,7 +588,7 @@ Tippfehler meldet `make` mit der Zeile. Der Code dazu: `tools/trainerproc/main.c
 - **Palmera-Strand:** fünf Trainer, sichtbare wilde Pokémon, drei Items.
 - **Palmera:** neun Häuser, POKéMON-CENTER, MARKT, TRAINERSCHULE und die 2. Arena. In drei Häusern gibt es Geschenke.
 - **Noch gesperrt:** die Arena, die TRAINERSCHULE und die Ausgänge nach Süden und Osten. Dort geht es später weiter.
-- **Karte:** ETERNIA hat eine eigene Weltkarte, mit der Insel klein oben links. Fliegen geht zwischen der INSEL CORALIA, MOOSHAIN und PALMERA. Zwischen Eternia und Hoenn kann man nicht fliegen.
+- **Karte:** ETERNIA hat eine eigene Weltkarte, mit der Insel klein oben links. Fliegen geht zwischen der INSEL CORALIA, MOOSHAIN und PALMERA.
 
 **Für Entwickler**
 
@@ -638,3 +608,13 @@ make
 ```
 
 Die Überfahrt steht in `src/tourmaline/crossing.c`. Die Sperren sind Skripte in `mainland.py` (`Gate`, `School`, `South`, `East`).
+
+## 15. Nur noch ETERNIA
+
+Die Karten, Trainer, Dialoge und wilden Pokémon von Hoenn, Kanto und den Sevii Eilanden sind aus dem Projekt entfernt. Übrig sind die 46 Karten von ETERNIA und die 5 Räume für Tausch und Linkkampf.
+
+- **Neue Karten** gehören in `data/maps/map_groups.json` in die Gruppe `gMapGroup_Eternia`. Immer **hinten anhängen**, sonst passen alte Spielstände nicht mehr.
+- **Alte Spielstände** aus ETERNIA laufen weiter: Beim ersten Laden rechnet `ConvertOldGame` in `src/tourmaline_island.c` die Karten-Nummern um. Wer an einem gelöschten Ort gespeichert hat, wacht vor dem eigenen Haus auf.
+- **Nummern** gelöschter Karten, Trainer und Flags bleiben belegt (`MAP_…`, `TRAINER_…`, `FLAG_…`). So verschiebt sich im Spielstand nichts.
+- **Technik ohne Ort** ist noch da, wird aber nirgends benutzt: Kampfzone, Wettbewerbe, Geheimbasen, Safari-Zone, PokéNav.
+- **Alte Skripte** (Pension, Top Vier, Ruhmeshalle, Attacken-Lehrer …) liegen in der Git-Historie im Commit `8bd84ef3`, falls ETERNIA sie später braucht.

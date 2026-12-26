@@ -180,7 +180,7 @@ def write_lab():
 	setobjectxyperm LOCALID_CORALIA_LAB_LINNEA, 7, 10
 	return
 
-@ A game that left the isle before there was a laboratory gets its POKéMON in LITTLEROOT (or has got it already)
+@ A game from before there was a laboratory has got its POKéMON already
 @@_EventScript_CheckOldGame::
 	goto_if_ne VAR_CORALIA_LAB, 0, Common_EventScript_NopReturn
 	goto_if_set FLAG_SYS_POKEMON_GET, @@_EventScript_OldGame
@@ -307,7 +307,7 @@ def write_lab():
 @@_EventScript_CorvinWon::
 ''' + say('CORVIN', 'CorvinWon') + '\treturn\n\n@@_EventScript_CorvinLost::\n' + say('CORVIN', 'CorvinLost') + r'''	return
 
-@ Everything the first POKéMON, the rescue on ROUTE 101 and the POKéDEX in LITTLEROOT changed before
+@ What the engine wants to be set once the adventure has started
 @@_EventScript_StartAdventure::
 	setflag FLAG_RESCUED_BIRCH
 	setflag FLAG_HIDE_ROUTE_101_BIRCH_ZIGZAGOON_BATTLE

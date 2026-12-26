@@ -1,27 +1,4 @@
-SecretBase_MapScripts::
-	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, SecretBase_OnWarp
-	map_script MAP_SCRIPT_ON_TRANSITION, SecretBase_OnTransition
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, SecretBase_OnFrame
-	map_script MAP_SCRIPT_ON_RESUME, SecretBase_OnResume
-	.byte 0
 
-SecretBase_OnWarp:
-	map_script_2 VAR_SECRET_BASE_INITIALIZED, 0, SecretBase_EventScript_InitDecorations
-	.2byte 0
-
-SecretBase_OnTransition:
-	call SecretBase_EventScript_SetDecorationFlags
-	special SetSecretBaseOwnerGfxId
-	special InitSecretBaseVars
-	end
-
-SecretBase_OnFrame:
-	map_script_2 VAR_INIT_SECRET_BASE, 0, SecretBase_EventScript_FirstEntrance
-	.2byte 0
-
-SecretBase_OnResume:
-	setstepcallback STEP_CB_SECRET_BASE
-	end
 
 SecretBase_EventScript_PC::
 	lockall
@@ -151,26 +128,6 @@ SecretBase_EventScript_PCTurnOff::
 	releaseall
 	end
 
-@ Unused
-SecretBase_EventScript_Poster::
-	special CheckInteractedWithFriendsPosterDecor
-	end
-
-@ Unused
-SecretBase_EventScript_FurnitureBottom::
-	special CheckInteractedWithFriendsFurnitureBottom
-	end
-
-@ Unused
-SecretBase_EventScript_FurnitureMiddle::
-	special CheckInteractedWithFriendsFurnitureMiddle
-	end
-
-@ Unused
-SecretBase_EventScript_FurnitureTop::
-	special CheckInteractedWithFriendsFurnitureTop
-	end
-
 SecretBase_EventScript_SandOrnament::
 	special CheckInteractedWithFriendsSandOrnament
 	dofieldeffect FLDEFF_SAND_PILLAR
@@ -202,18 +159,14 @@ SecretBase_EventScript_SkittyTV::
 	end
 
 SecretBase_Text_SmallIndentInWall::
-	tm_de 5252
+	tm_de 1137
 	.string "There's a small indent in the wall.$"
 
 SecretBase_Text_IndentUseSecretPower::
-	tm_de 5246
+	tm_de 1131
 	.string "There's a small indent in the wall.\p"
 	.string "Use the SECRET POWER?$"
 
 SecretBase_Text_DiscoveredSmallCavern::
-	tm_de 5244
+	tm_de 1129
 	.string "Discovered a small cavern!$"
-
-SecretBase_Text_WantToMakeYourSecretBaseHere:
-	tm_de 5318
-	.string "Want to make your SECRET BASE here?$"

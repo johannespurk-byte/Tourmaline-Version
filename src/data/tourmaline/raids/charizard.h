@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Dynamax Charizard", "Dynamax-Glurak"),
-    .places = { { MAP_JAGGED_PASS, 13, 20 } },
+    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
     .look = BOSS_LOOK_DYNAMAX,
     .minBadges = 4,
     .showLocked = TRUE,

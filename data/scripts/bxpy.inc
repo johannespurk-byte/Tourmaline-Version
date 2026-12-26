@@ -1,3 +1,4 @@
+
 BXPY_Script_CheckErrors::
 	setvar VAR_TEMP_0, 0
 	callnative BXPY_OverworldRun_ErrorCheck_BringSizeTooLarge
@@ -57,10 +58,6 @@ BXPY_Script_CheckErrors_14:
 BXPY_Script_CheckErrors_16:
 	release
 	end
-
-
-DebugBXPY_Text_0:
-	.string "yes$"
 
 BXPY_Script_CheckErrors_Text_0:
 	.string "You have too many Pokemon in your\n"

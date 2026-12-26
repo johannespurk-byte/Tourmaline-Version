@@ -15,6 +15,7 @@
 #ifdef TOURMALINE_AUTOPILOT
 #include "gpu_regs.h"
 #include "new_game.h"
+#include "load_save.h"
 #include "main.h"
 #include "battle.h"
 #include "battle_main.h"
@@ -408,7 +409,6 @@ static void ApMenusFrame(void)
             FlagSet(gBadgeFlags[n]);
         FlagSet(FLAG_SYS_POKEDEX_GET);
         FlagSet(FLAG_SYS_POKENAV_GET);
-        FlagSet(FLAG_VISITED_LITTLEROOT_TOWN);
         FlagSet(FLAG_VISITED_CORALIA_ISLE);
         EnableNationalPokedex();
         GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_SWAMPERT), FLAG_SET_SEEN);
@@ -801,12 +801,12 @@ static void ApItemsFrame(void)
         for (t = 0; t < NUM_BADGES; t++) // no level cap
             FlagSet(gBadgeFlags[t]);
         FlagSet(FLAG_IS_CHAMPION);
-        FlagSet(TRAINER_FLAG_ID(TRAINER_MAXIE_MT_CHIMNEY));
+        FlagSet(TRAINER_FLAG_ID(TRAINER_ISLE_SERICA));
         AddBagItem(ITEM_POKE_VIAL, 1);
         AddBagItem(ITEM_INFINITE_REPEL, 1);
         AddBagItem(ITEM_INFINITE_CANDY, 1);
         ApHurt();
-        SetWarpDestination(MAP_GROUP(MAP_OLDALE_TOWN_POKEMON_CENTER_1F), MAP_NUM(MAP_OLDALE_TOWN_POKEMON_CENTER_1F), WARP_ID_NONE, 7, 4);
+        SetWarpDestination(MAP_GROUP(MAP_MOSSGROVE_POKEMON_CENTER_1F), MAP_NUM(MAP_MOSSGROVE_POKEMON_CENTER_1F), WARP_ID_NONE, 7, 4);
         DoWarp();
         sStep = 1;
         sMark = sFrame;
@@ -1053,12 +1053,12 @@ static void ApPlacesFrame(void)
 #define FIGHT(t, d) {-23, d, t}  // a battle against this trainer in this difficulty
 #define FLYMAP     {-24, 0, 0}   // opens the map for flying
 #define SEEN(s)    {-25, 0, s}   // the POKéDEX knows this species
+#define OLDGAME(g, m) {-26, g, m} // goes on as a game that was saved on map m of group g, when ETERNIA was still group 75
 #define TALK(x, y, k) GOTO(x, y), KEY(k), KEY(A_BUTTON), WAIT(60)
 #if TOURMALINE_AUTOPILOT == 27 // the names of speakers in the name box
-extern const u8 MossdeepCity_Gym_Text_ExplainCalmMind[], LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon[];
-extern const u8 LilycoveCity_PokemonCenter_1F_Text_Zigzagoon[], SlateportCity_Text_BigSmileForCamera[], gTVPokemonTodayFailedText00[], ContestLiveUpdates_Text_Intro[], MatchCall_Text_TateLiza_Preparing[], PetalburgCity_Text_GymSign[];
-static const u8 *const sApTexts[] = {MossdeepCity_Gym_Text_ExplainCalmMind, LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon, LilycoveCity_PokemonCenter_1F_Text_Zigzagoon,
-    SlateportCity_Text_BigSmileForCamera, gTVPokemonTodayFailedText00, ContestLiveUpdates_Text_Intro, PetalburgCity_Text_GymSign, MatchCall_Text_TateLiza_Preparing};
+extern const u8 gTVPokemonTodayFailedText00[], ContestLiveUpdates_Text_Intro[], MatchCall_Text_Mom1[],
+    CoraliaIsle_Text_LinneaGreets[], CoraliaIsle_SouthBeach_Text_MomPacked[], CoraliaIsle_SouthBeach_Text_CorvinStop[], CoraliaIsle_Text_Skitty[], CoraliaIsle_Text_SignLab[];
+static const u8 *const sApTexts[] = {CoraliaIsle_Text_LinneaGreets, CoraliaIsle_SouthBeach_Text_MomPacked, CoraliaIsle_SouthBeach_Text_CorvinStop, CoraliaIsle_Text_Skitty, CoraliaIsle_Text_SignLab, gTVPokemonTodayFailedText00, ContestLiveUpdates_Text_Intro, MatchCall_Text_Mom1};
 #endif
 #ifndef AP_STARTER
 #define AP_STARTER 0
@@ -1067,8 +1067,6 @@ static const s16 sWay[][3] =
 {
 #if TOURMALINE_AUTOPILOT == 27
     WARP(MAP_CORALIA_ISLE_SOUTH_BEACH, 24, 12), WAIT(60), TEXT(0), TEXT(1), TEXT(2), TEXT(3), TEXT(4), TEXT(5), TEXT(6), TEXT(7), 
-    WARP(MAP_MOSSDEEP_CITY_GYM, 23, 8), WAIT(60), PARTY, KEY(DPAD_UP), KEY(A_BUTTON), WAIT(100), SHOT, KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60),
-    WARP(MAP_ROUTE103, 64, 13), WAIT(60), PARTY, KEY(DPAD_UP), KEY(A_BUTTON), WAIT(100), SHOT, KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60),
     WARP(MAP_CORALIA_ISLE_SOUTH_BEACH, 24, 12), WAIT(60), ENGLISH, TEXT(0), TEXT(3), TEXT(6), SHOT,
 #elif TOURMALINE_AUTOPILOT == 26
 #ifdef TOURMALINE_SOAK // many battles with visible wild POKéMON on the water
@@ -1116,13 +1114,16 @@ static const s16 sWay[][3] =
     GIVE, SET(VAR_CORALIA_TOWER, 16), WARP(MAP_PALMERA_BEACH, 15, 40), WAIT(60), SHOT, STATE, TALK(12, 20, DPAD_UP), SHOT, GOTO(24, 17), WAIT(60), SHOT, GOTO(33, 29), WAIT(60), SHOT, GOTO(26, 35), WAIT(60), SHOT,
     GOTO(38, 21), WAIT(60), SHOT, GOTO(41, 20), PUSH(DPAD_RIGHT), WAIT(60), SHOT, TALK(28, 20, DPAD_UP), SHOT, TALK(23, 27, DPAD_UP), SHOT, TALK(35, 30, DPAD_UP), SHOT, TALK(42, 31, DPAD_RIGHT), SHOT, TALK(21, 44, DPAD_DOWN), SHOT, STATE,
     WARP(MAP_PALMERA_BEACH, 37, 27), WAIT(60), GRASS, GRASS,
+#elif defined(AP_OLD_GAME) // games from the time when the maps of HOENN came first: at a place of ETERNIA, then at one that is gone
+    GIVE, WARP(MAP_PALMERA, 9, 32), WAIT(60), SHOT, OLDGAME(75, MAP_NUM(MAP_PALMERA)), WAIT(200), SHOT, STATE, GOTO(7, 30), PUSH(DPAD_UP), WAIT(60), SHOT, GOTO(7, 8), PUSH(DPAD_DOWN), WAIT(60),
+    OLDGAME(0, 9), WAIT(200), SHOT, STATE, GOTO(14, 12), LOSE(0), WAIT(300), SHOT, STATE,
 #elif defined(AP_WILD) // the wild POKéMON of the beach
     GIVE, WARP(MAP_PALMERA_BEACH, 37, 27), WAIT(60), GRASS, GRASS,
 #elif defined(AP_EXTRAS) // Pre Status, Stat Boosts, Environment and the texts of the party files, in all difficulties
-    GIVE, WARP(MAP_CORALIA_ISLE_SOUTH_BEACH, 24, 12), WAIT(60), FIGHT(TRAINER_GUEST_CYNTHIA, 3), WAIT(60), FIGHT(TRAINER_BRENDAN_RUSTBORO_MUDKIP, 2), WAIT(60), FIGHT(TRAINER_NORMAN_1, 1), WAIT(60), FIGHT(TRAINER_NORMAN_1, 2), WAIT(60),
-    FIGHT(TRAINER_NORMAN_1, 3), WAIT(60), FIGHT(TRAINER_GUEST_MARSHAL, 3), WAIT(60), FIGHT(TRAINER_ISLE_CORVIN_3, 3), WAIT(60), FIGHT(TRAINER_ISLE_SOLARA, 2), WAIT(60), FIGHT(TRAINER_ISLE_HELIO, 3), WAIT(60),
+    GIVE, WARP(MAP_CORALIA_ISLE_SOUTH_BEACH, 24, 12), WAIT(60), FIGHT(TRAINER_GUEST_CYNTHIA, 3), WAIT(60), FIGHT(TRAINER_ISLE_CORVIN_2, 2), WAIT(60), FIGHT(TRAINER_ISLE_SERICA, 1), WAIT(60), FIGHT(TRAINER_ISLE_SERICA, 2), WAIT(60),
+    FIGHT(TRAINER_ISLE_SERICA, 3), WAIT(60), FIGHT(TRAINER_GUEST_MARSHAL, 3), WAIT(60), FIGHT(TRAINER_ISLE_CORVIN_3, 3), WAIT(60), FIGHT(TRAINER_ISLE_SOLARA, 2), WAIT(60), FIGHT(TRAINER_ISLE_HELIO, 3), WAIT(60),
 #elif defined(AP_MAP) // the map of ETERNIA: flying, and the areas of a wild POKéMON
-    GIVE, SEEN(SPECIES_WINGULL), WARP(MAP_PALMERA, 9, 32), WAIT(60), SHOT, FLYMAP, WAIT(100), SHOT, STATE, WARP(MAP_CORALIA_ISLE, 18, 12), WAIT(60), FLYMAP, WAIT(100), SHOT, KEY(START_BUTTON), KEY(A_BUTTON), WAIT(60),
+    SEEN(SPECIES_WINGULL), WARP(MAP_PALMERA, 9, 32), WAIT(60), SHOT, FLYMAP, WAIT(100), SHOT, STATE, WARP(MAP_CORALIA_ISLE, 18, 12), WAIT(60), FLYMAP, WAIT(100), SHOT, KEY(START_BUTTON), KEY(A_BUTTON), WAIT(60),
 #elif defined(AP_PALMERA) // all the rooms of PALMERA
     GIVE, SET(VAR_CORALIA_TOWER, 16), WARP(MAP_PALMERA, 9, 32), WAIT(60), GOTO(7, 30), PUSH(DPAD_UP), WAIT(60), SHOT, TALK(7, 4, DPAD_UP), SHOT, STATE, GOTO(7, 8), PUSH(DPAD_DOWN), WAIT(60), GOTO(15, 30), PUSH(DPAD_UP), WAIT(60), SHOT,
     GOTO(3, 7), PUSH(DPAD_DOWN), WAIT(60), GOTO(6, 20), PUSH(DPAD_UP), WAIT(60), SHOT, GOTO(3, 6), PUSH(DPAD_DOWN), WAIT(60), GOTO(13, 20), PUSH(DPAD_UP), WAIT(60), SHOT, TALK(4, 5, DPAD_UP), HAS(ITEM_SHELL_BELL),
@@ -1170,20 +1171,6 @@ static const s16 sWay[][3] =
     GIVE, WARP(MAP_CORALIA_ISLE_TRAIL, 18, 37), WAIT(60), WALK(18, 36), SHOT, WALK(18, 33), SHOT, WALK(18, 26), WALK(30, 26), SHOT, WALK(38, 26), WALK(38, 25), WALK(48, 25), SHOT,
     WALK(56, 25), WALK(56, 24), SHOT, WALK(59, 24), WALK(59, 18), WALK(66, 18), SHOT, PUSH(DPAD_RIGHT), WAIT(60), SHOT, WALK(17, 18), SHOT, WALK(17, 28), WALK(14, 28), WALK(14, 27), SHOT, PUSH(DPAD_UP), SHOT, HAS(ITEM_POKE_VIAL),
     WARP(MAP_CORALIA_ISLE_LAB, 6, 8), SHOT, WARP(MAP_CORALIA_ISLE_LAB, 2, 8), KEY(DPAD_LEFT), SHOT,
-#elif defined(AP_OLD_BOAT) // a game that has been to LITTLEROOT TOWN before: the boat is still there
-    WAIT(60), WARP(MAP_CORALIA_ISLE_SOUTH_BEACH, 44, 15), WAIT(60), WALK(44, 19), WALK(45, 19), SHOT,
-#elif defined(AP_HOENN) // with the POKéMON from the isle: the other rival at home, the laboratory and ROUTE 103
-    WAIT(60), WARP(MAP_CORALIA_ISLE_LAB, 6, 10), WAIT(60), WALK(6, 7), WALK(5 + AP_STARTER, 7), WALK(5 + AP_STARTER, 5), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(100),
-    LOSE(0), WAIT(200), SHOT, LOSE(1), WAIT(200), SHOT,
-    WARP(MAP_LITTLEROOT_TOWN, 12, 14), WAIT(60), SHOT, WARP(MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB, 6, 11), WAIT(60), SHOT,
-#ifdef AP_GIRL
-    WARP(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F, 3, 5), WAIT(60), SHOT,
-#else
-    WARP(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F, 5, 5), WAIT(60), SHOT,
-#endif
-    KEY(DPAD_UP), KEY(A_BUTTON), WAIT(100), SHOT, WARP(MAP_LITTLEROOT_TOWN, 12, 14), WAIT(60), SHOT,
-    WARP(MAP_ROUTE103, 10, 5), WALK(10, 4), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(100), SHOT, WARP(MAP_OLDALE_TOWN, 9, 17), WALK(9, 19), WAIT(60), SHOT,
-    WARP(MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB, 6, 11), WAIT(60), WALK(6, 7), SHOT,
 #else
     SHOT, WALK(4, 3), WALK(4, 6), WALK(5, 6), WALK(5, 9), PUSH(DPAD_DOWN),
     SHOT, WALK(2, 3), WALK(15, 3), WALK(15, 2), KEY(DPAD_UP), KEY(A_BUTTON), WALK(15, 3), WALK(12, 3), WALK(12, 2), KEY(DPAD_UP), KEY(A_BUTTON), WALK(12, 3), WALK(8, 3), WALK(8, 6), PUSH(DPAD_DOWN),
@@ -1235,14 +1222,6 @@ static void ApStartFrame(void)
     u32 map = gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8);
     u32 v[7] = {sStep, map, x, y, VarGet(VAR_CORALIA_STATE), gLocalTime.hours, gLocalTime.minutes};
     static bool8 sFought;
-#ifdef AP_HOENN
-    v[5] = VarGet(VAR_LITTLEROOT_TOWN_STATE);
-    v[6] = VarGet(VAR_LITTLEROOT_RIVAL_STATE);
-#endif
-
-#ifdef AP_OLD_BOAT
-    VarSet(VAR_CORALIA_STATE, 3);
-#endif
     gMain.heldKeys = gMain.newKeys = 0;
     if (gMain.callback2 != CB2_Overworld || ArePlayerFieldControlsLocked())
     {
@@ -1566,6 +1545,17 @@ static void ApStartFrame(void)
             SetMainCallback2(CB2_OpenFlyMap);
         }
         return;
+    case -26:
+        FlagClear(FLAG_TOURMALINE_ETERNIA_ONLY);
+        SaveObjectEvents();
+        gSaveBlock1Ptr->location.mapGroup = step[1];
+        gSaveBlock1Ptr->location.mapNum = step[2];
+        gSaveBlock1Ptr->mapLayoutId = 700;
+        gSaveBlock1Ptr->lastHealLocation.mapGroup = 75;
+        gSaveBlock1Ptr->escapeWarp.mapGroup = 1;
+        SetMainCallback1(NULL);
+        SetMainCallback2(CB2_ContinueSavedGame);
+        break;
     case -25:
         FlagSet(FLAG_SYS_POKEDEX_GET);
         EnableNationalPokedex();
@@ -1655,8 +1645,10 @@ static void ApStartFrame(void)
 #endif
     case -5:
         gMain.heldKeys = (const u16[]){DPAD_UP, DPAD_LEFT, DPAD_DOWN, DPAD_RIGHT}[sWait / 80 % 4];
-        for (u32 i = 0; i < OBJECT_EVENTS_COUNT && sWait % 320 < 240; i++) // towards a visible wild POKéMON
+        for (u32 k = 0; k < OBJECT_EVENTS_COUNT && sWait % 320 < 240; k++) // towards a visible wild POKéMON, not always the same: one may be out of reach
         {
+            u32 i = (k + sWait / 320 * 5) % OBJECT_EVENTS_COUNT;
+
             if (gObjectEvents[i].active && IsOverworldWildEncounter(&gObjectEvents[i], OWE_ANY))
             {
                 s32 dx = gObjectEvents[i].currentCoords.x - MAP_OFFSET - x, dy = gObjectEvents[i].currentCoords.y - MAP_OFFSET - y;
@@ -1866,12 +1858,14 @@ void Autopilot_Frame(void)
         ApMenusFrame();
         break;
 #endif
+#if TOURMALINE_AUTOPILOT == 29 || TOURMALINE_AUTOPILOT == 30
     case AP_TITLE: // the title screen in German (29) and English (30)
         if (++sTimer % 200 == 0)
             ApDumpScreen(sTimer);
         if (sTimer == 1000)
             ApExit(0);
         break;
+#endif
     case AP_WAIT_OW:
         if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked())
             sTimer++;
@@ -2278,7 +2272,12 @@ void Autopilot_Frame(void)
                 sTimer = 1;
                 sMove = seed & 0xFFFF;
                 InitTrainerBattleParameter();
-                TRAINER_BATTLE_PARAM.opponentA = (seed >> 31) ? TRAINER_GINA_AND_MIA_1 : TRAINER_SAWYER_1;
+                TRAINER_BATTLE_PARAM.opponentA = TRAINER_ISLE_LEONIE;
+                if (seed >> 31)
+                {
+                    TRAINER_BATTLE_PARAM.opponentB = TRAINER_ISLE_LUIS;
+                    gNoOfApproachingTrainers = 2;
+                }
                 BattleSetup_StartTrainerBattle();
             }
             break;
@@ -2627,13 +2626,13 @@ void Autopilot_Frame(void)
         break;
 #endif
     case AP_WARP:
-        // warps back and forth between Littleroot Town and Route 101, measuring each map change
+        // warps back and forth between CORALIA ISLE and MOSSGROVE, measuring each map change
         if (sTimer == 0)
         {
             if (sWarps & 1)
-                SetWarpDestination(MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN), WARP_ID_NONE, 10, 10);
+                SetWarpDestination(MAP_GROUP(MAP_CORALIA_ISLE), MAP_NUM(MAP_CORALIA_ISLE), WARP_ID_NONE, 18, 14);
             else
-                SetWarpDestination(MAP_GROUP(MAP_ROUTE101), MAP_NUM(MAP_ROUTE101), WARP_ID_NONE, 10, 10);
+                SetWarpDestination(MAP_GROUP(MAP_MOSSGROVE), MAP_NUM(MAP_MOSSGROVE), WARP_ID_NONE, 24, 18);
             DoWarp();
             sMark = sFrame;
             sTimer = 1;
@@ -2711,11 +2710,7 @@ void Autopilot_NewGame(void)
     AddBagItem(ITEM_X_ATTACK, 99);
     AddBagItem(ITEM_POKE_BALL, 99);
 #endif
-#if TOURMALINE_AUTOPILOT == 5
-    SetWarpDestination(MAP_GROUP(MAP_OLDALE_TOWN), MAP_NUM(MAP_OLDALE_TOWN), WARP_ID_NONE, 6, 19);
-#else
-    SetWarpDestination(MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN), WARP_ID_NONE, 16, 15);
-#endif
+    SetWarpDestination(MAP_GROUP(MAP_CORALIA_ISLE), MAP_NUM(MAP_CORALIA_ISLE), WARP_ID_NONE, 18, 14);
     WarpIntoMap();
 }
 #endif // TOURMALINE_AUTOPILOT

@@ -115,7 +115,7 @@
 #define FLAG_RECEIVED_PALMERA_3 0x43 // Tourmaline: PALMERA
 #define FLAG_RECEIVED_CEDAR_MAP 0x44 // Tourmaline: from PROF. CEDAR
 #define FLAG_RECEIVED_MOM_COIN 0x45 // Tourmaline: from MOM at the pier
-#define FLAG_UNUSED_0x046    0x46 // Unused Flag
+#define FLAG_TOURMALINE_ETERNIA_ONLY 0x46 // Tourmaline: this game knows the map numbers since the maps of HOENN are gone
 #define FLAG_UNUSED_0x047    0x47 // Unused Flag
 #define FLAG_UNUSED_0x048    0x48 // Unused Flag
 #define FLAG_UNUSED_0x049    0x49 // Unused Flag

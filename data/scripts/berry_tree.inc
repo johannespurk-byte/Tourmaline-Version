@@ -1,3 +1,4 @@
+
 BerryTreeScript::
 	special ObjectEventInteractionGetBerryTreeData
 	switch VAR_0x8004
@@ -255,16 +256,16 @@ BerryTree_EventScript_PlantBerry::
 	return
 
 BerryTree_Text_ItsSoftLoamySoil:
-	tm_de 173
+	tm_de 11
 	.string "It's soft, loamy soil.$"
 
 BerryTree_Text_WantToPlant:
-	tm_de 185
+	tm_de 23
 	.string "It's soft, loamy soil.\n"
 	.string "Want to plant a BERRY?$"
 
 BerryTree_Text_PlantedOneBerry:
-	tm_de 177
+	tm_de 15
 	.string "{PLAYER} planted one {STR_VAR_1} in\n"
 	.string "the soft, loamy soil.$"
 
@@ -290,11 +291,11 @@ BerryTree_Text_BerryGrowthStage3:
 .endif
 
 BerryTree_Text_BerryGrowthStageTrunk:
-	tm_de 165
+	tm_de 3
 	.string "The {STR_VAR_1}'s trunk is getting bigger!$"
 
 BerryTree_Text_BerryGrowthStageBudding:
-	tm_de 164
+	tm_de 2
 	.string "The {STR_VAR_1} tree has buds!$"
 
 BerryTree_Text_BerryGrowthStage4:
@@ -306,55 +307,55 @@ BerryTree_Text_BerryGrowthStage4:
 .endif
 
 BerryTree_Text_CareAdverbGreat:
-	tm_de 171
+	tm_de 9
 	.string "very beautifully$"
 
 BerryTree_Text_CareAdverbPoor:
-	tm_de 172
+	tm_de 10
 	.string "cutely$"
 
 BerryTree_Text_CareAdverbGood:
-	tm_de 170
+	tm_de 8
 	.string "prettily$"
 
 BerryTree_Text_WantToPick:
-	tm_de 183
+	tm_de 21
 	.string "You found {STR_VAR_2} {STR_VAR_1}!\p"
 	.string "Do you want to pick the\n"
 	.string "{STR_VAR_1}?$"
 
 BerryTree_Text_PickedTheBerry:
-	tm_de 174
+	tm_de 12
 	.string "{PLAYER} picked the {STR_VAR_2} {STR_VAR_1}.$"
 
 BerryTree_Text_PutAwayBerry:
-	tm_de 179
+	tm_de 17
 	.string "{PLAYER} put away the {STR_VAR_1}\n"
 	.string "in the BAG's BERRIES POCKET.\p"
 	.string "The soil returned to its soft and\n"
 	.string "loamy state.$"
 
 BerryTree_Text_BerryPocketFull:
-	tm_de 168
+	tm_de 6
 	.string "The BAG's BERRIES POCKET is full.\p"
 	.string "The {STR_VAR_1} couldn't be taken.$"
 
 BerryTree_Text_BerryLeftUnpicked:
-	tm_de 166
+	tm_de 4
 	.string "{PLAYER} left the {STR_VAR_1}\n"
 	.string "unpicked.$"
 
 BerryTree_Text_WantToWater:
-	tm_de 186
+	tm_de 24
 	.string "Want to water the {STR_VAR_1} with the\n"
 	.string "WAILMER PAIL?$"
 
 BerryTree_Text_WateredTheBerry:
-	tm_de 187
+	tm_de 25
 	.string "{PLAYER} watered the {STR_VAR_1}.$"
 
 BerryTree_Text_PlantIsDelighted:
-	tm_de 176
+	tm_de 14
 	.string "The plant seems to be delighted.$"
 
 BerryTree_Text_ExclamationPoint:
@@ -395,29 +396,29 @@ BerryTree_EventScript_PickBerry_Mutation::
 	end
 
 BerryTree_Text_WantToPick_Mutation:
-	tm_de 184
+	tm_de 22
 	.string "You found {STR_VAR_2} {STR_VAR_1}\n"
 	.string "and 1 {STR_VAR_3}!\p"
 	.string "Do you want to pick them?$"
 
 BerryTree_Text_BerryLeftUnpicked_Mutation:
-	tm_de 167
+	tm_de 5
 	.string "{PLAYER} left the {STR_VAR_1}\n"
 	.string "and the {STR_VAR_3} unpicked.$"
 
 BerryTree_Text_BerryPocketFull_Mutation:
-	tm_de 169
+	tm_de 7
 	.string "The BAG's BERRIES POCKET is full.\p"
 	.string "The {STR_VAR_1} and the\n"
 	.string "{STR_VAR_3} couldn't be taken.$"
 
 BerryTree_Text_PickedTheBerry_Mutation:
-	tm_de 175
+	tm_de 13
 	.string "{PLAYER} picked the {STR_VAR_2} {STR_VAR_1}\n"
 	.string "and the {STR_VAR_3}.$"
 
 BerryTree_Text_PutAwayBerry_Mutation:
-	tm_de 180
+	tm_de 18
 	.string "{PLAYER} put away the {STR_VAR_1}\n"
 	.string "and the {STR_VAR_3} in the BAG's\l"
 	.string "BERRIES POCKET.\p"
@@ -434,12 +435,12 @@ BerryTree_EventScript_UseMulch::
 	return
 
 BerryTree_Text_WantToMulch:
-	tm_de 182
+	tm_de 20
 	.string "It's soft, loamy soil.\n"
 	.string "Put down some fertilizer?$"
 
 BerryTree_Text_ScatteredMulch:
-	tm_de 181
+	tm_de 19
 	.string "{PLAYER} scattered the {STR_VAR_1}\n"
 	.string "on the soft, loamy soil.$"
 .endif
@@ -463,12 +464,12 @@ BerryTree_EventScript_PullOutWeed::
 	return
 
 BerryTree_Text_WeedIsGrowing:
-	tm_de 188
+	tm_de 26
 	.string "A weed is growing here.\n"
 	.string "Do you want to pull it out?$"
 
 BerryTree_Text_PulledOutTheWeed:
-	tm_de 178
+	tm_de 16
 	.string "{PLAYER} pulled out the weed!$"
 .endif
 
@@ -486,6 +487,6 @@ BerryTree_EventScript_EncounterPests::
 	return
 
 BerryTree_Text_APokemonAppeared:
-	tm_de 163
+	tm_de 1
 	.string "A Pokémon appeared!$"
 .endif

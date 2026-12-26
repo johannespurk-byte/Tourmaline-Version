@@ -67,13 +67,8 @@ static bool32 IsLastHealLocation(u32 healLocation)
 
 bool32 IsLastHealLocationPlayerHouse()
 {
-    if (IsLastHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE)
-        || IsLastHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F)
-        || IsLastHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE)
-        || IsLastHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F)
-        || IsLastHealLocation(HEAL_LOCATION_CORALIA_ISLE_HOME) // Tourmaline
-        || IsLastHealLocation(HEAL_LOCATION_CORALIA_ISLE)
-        || IsLastHealLocation(HEAL_LOCATION_PALLET_TOWN))
+    if (IsLastHealLocation(HEAL_LOCATION_CORALIA_ISLE_HOME)
+        || IsLastHealLocation(HEAL_LOCATION_CORALIA_ISLE))
         return TRUE;
 
     return FALSE;

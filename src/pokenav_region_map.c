@@ -23,7 +23,7 @@
 #define GFXTAG_CITY_ZOOM 6
 #define PALTAG_CITY_ZOOM 11
 
-#define NUM_CITY_MAPS 22
+#define NUM_CITY_MAPS 1 // Tourmaline: there are no close-ups of ETERNIA yet
 
 struct Pokenav_RegionMapMenu
 {
@@ -84,7 +84,6 @@ extern const u32 gRegionMapCityZoomText_Gfx[];
 static const u16 sMapSecInfoWindow_Pal[] = INCGFX_U16("graphics/pokenav/region_map/info_window.pal", ".gbapal");
 static const u32 sRegionMapCityZoomTiles_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/zoom_tiles.png", ".4bpp.smol");
 
-#include "data/region_map/city_map_tilemaps.h"
 
 static const struct BgTemplate sRegionMapBgTemplates[3] =
 {
@@ -149,7 +148,14 @@ static const struct WindowTemplate sMapSecInfoWindowTemplate =
     .baseBlock = 0x4C
 };
 
-#include "data/region_map/city_map_entries.h"
+static const struct CityMapEntry sPokenavCityMaps[NUM_CITY_MAPS] =
+{
+    {
+        .mapSecId = MAPSEC_NONE,
+        .index = 0,
+        .tilemap = NULL,
+    },
+};
 
 static const struct OamData sCityZoomTextSprite_OamData =
 {
@@ -654,7 +660,8 @@ static u32 LoopedTask_DecompressCityMaps(s32 taskState)
     struct Pokenav_RegionMapGfx *state = GetSubstructPtr(POKENAV_SUBSTRUCT_REGION_MAP_ZOOM);
     if (taskState < NUM_CITY_MAPS)
     {
-        DecompressDataWithHeaderWram(sPokenavCityMaps[taskState].tilemap, state->cityZoomPics[taskState]);
+        if (sPokenavCityMaps[taskState].tilemap != NULL)
+            DecompressDataWithHeaderWram(sPokenavCityMaps[taskState].tilemap, state->cityZoomPics[taskState]);
         return LT_INC_AND_CONTINUE;
     }
 
@@ -667,7 +674,7 @@ static void DrawCityMap(struct Pokenav_RegionMapGfx *state, mapsec_s32_t mapSecI
     for (i = 0; i < NUM_CITY_MAPS && (sPokenavCityMaps[i].mapSecId != mapSecId || sPokenavCityMaps[i].index != pos); i++)
         ;
 
-    if (i == NUM_CITY_MAPS)
+    if (i == NUM_CITY_MAPS || sPokenavCityMaps[i].tilemap == NULL)
         return;
 
     FillBgTilemapBufferRect_Palette0(1, 0x1041, 17, 6, 12, 11);

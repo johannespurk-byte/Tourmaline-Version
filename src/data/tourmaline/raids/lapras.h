@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Tera Lapras", "Tera-Lapras"),
-    .places = { { MAP_ROUTE106, 56, 14 } },
+    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
     .look = BOSS_LOOK_TERA,
     .minBadges = 2,
     .showLocked = TRUE,

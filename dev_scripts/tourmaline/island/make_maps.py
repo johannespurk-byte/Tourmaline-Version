@@ -593,25 +593,19 @@ write_scripts(H3, gift('FLAG_RECEIVED_CORALIA_ISLE_CHARM', 'ITEM_SOOTHE_BELL', 1
 for n in IDS:
     t = open(M + n + '/map.json').read()
     open(M + n + '/map.json', 'w').write(re.sub(r'"@(\w+)"', r'"%s_EventScript_\1"' % n, t))
-open('dev_scripts/tourmaline/dialogue_de/24_coralia.txt', 'w', encoding='utf-8').write('# Insel Coralia: der neue Anfang des Spiels (von island/make_maps.py)\n' + '\n'.join(DE) + '''
-LittlerootTown_Text_SailorWelcome = MATROSE: Land in Sicht! Das ist WURZELHEIM.\\pDort drüben steht euer neues Häuschen, und gleich nebenan wohnt PROF. ZEDER.\\pWenn du mal Heimweh hast, komm einfach zu mir. Ich bringe dich jederzeit zurück auf die INSEL CORALIA!
-LittlerootTown_Text_SailorBackToIsle = MATROSE: Ahoi, {PLAYER}! Mein Boot liegt unten an der Bucht.\\pSoll ich dich zur INSEL CORALIA bringen?
-LittlerootTown_Text_SailorAnotherTime = MATROSE: Alles klar. Ich warte hier.
-''')
+open('dev_scripts/tourmaline/dialogue_de/24_coralia.txt', 'w', encoding='utf-8').write('# Insel Coralia: der neue Anfang des Spiels (von island/make_maps.py)\n' + '\n'.join(DE) + '\n')
 
 # ------------------------------------------------------------------ lists
 
 raw = open(M + 'map_groups.json').read()
 G = json.loads(raw)
-G['gMapGroup_CoraliaIsle'] = list(IDS)
-if 'gMapGroup_CoraliaIsle' not in G['group_order']:
-    G['group_order'].append('gMapGroup_CoraliaIsle')
+G['gMapGroup_Eternia'] = list(IDS)
 new = json.dumps(G, indent=2) + '\n'
 if new != raw:
     open(M + 'map_groups.json', 'w').write(new)
 t = open('data/event_scripts.s').read()
 t = re.sub(r'\t\.include "data/maps/(CoraliaIsle|Mossgrove|Palmera)\w*/scripts\.inc"\n', '', t)
-i = t.index('\t.include "data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc"\n')
+i = t.index('\t.include "data/maps/BattleColosseum_2P/scripts.inc"\n')   # the rooms for link battles and trades come after ETERNIA
 t = t[:i] + ''.join('\t.include "data/maps/%s/scripts.inc"\n' % n for n in IDS) + t[i:]
 open('data/event_scripts.s', 'w').write(t)
 b = open('data/layouts/TmHomeHall/map.bin', 'rb').read()

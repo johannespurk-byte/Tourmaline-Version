@@ -1,3 +1,4 @@
+
 Common_EventScript_MoveRelearner::
 	lockall
 	faceplayer
@@ -24,18 +25,6 @@ MoveRelearner_EventScript_PleaseComeAgain:
 	msgbox MoveRelearner_Text_ThankYouComeAgain, MSGBOX_DEFAULT
 	releaseall
 	end
-
-MoveRelearner_EventScript_PushEggMoves:
-	dynmultipush MoveRelearner_Text_EggMoves, 1
-	return
-
-MoveRelearner_EventScript_PushTMMoves:
-	dynmultipush MoveRelearner_Text_TMMoves, 2
-	return
-
-MoveRelearner_EventScript_PushTutorMoves:
-	dynmultipush MoveRelearner_Text_TutormoveMoves, 3
-	return
 
 MoveRelearner_EventScript_TeachLevelUpMoves:
 	setmoverelearnerstate MOVE_RELEARNER_LEVEL_UP_MOVES

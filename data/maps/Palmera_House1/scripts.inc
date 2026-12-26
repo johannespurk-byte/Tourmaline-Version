@@ -10,13 +10,13 @@ Palmera_House1_EventScript_Child::
 	end
 
 Palmera_House1_Text_Mother:
-	tm_de 2924
+	tm_de 1059
 	.string "Welcome to PALMERA! Our door is\n"
 	.string "always open. Well… it doesn't have\l"
 	.string "a lock.$"
 
 Palmera_House1_Text_Child:
-	tm_de 2923
+	tm_de 1058
 	.string "When it rains, it drips exactly\n"
 	.string "onto my brother's bed. I chose mine\l"
 	.string "first!$"
