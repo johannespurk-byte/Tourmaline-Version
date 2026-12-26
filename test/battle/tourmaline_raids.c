@@ -335,10 +335,11 @@ TEST("Tourmaline places: a raid disappears after the win and is back some days l
 
 TEST("Tourmaline places: badges, one place per day, totems only once")
 {
-    u32 i, day, seen = 0;
-    s16 days = gLocalTime.days;
+    u32 i, day, seen = 0, absolPlaces = 0;
 
-    (void)days;
+    // the places in the file of the boss; without any, it does not choose one for the day
+    while (absolPlaces < MAX_BOSS_PLACES && Tourmaline_TestGetRaid(RAID_MEGA_ABSOL)->places[absolPlaces].x != 0)
+        absolPlaces++;
     FlagClear(FLAG_TOURMALINE_ALL_RAIDS);
     for (i = 0; i < NUM_BADGES; i++)
         FlagClear(gBadgeFlags[i]);
@@ -351,12 +352,12 @@ TEST("Tourmaline places: badges, one place per day, totems only once")
     for (i = 0; i < NUM_BADGES; i++)
         FlagSet(gBadgeFlags[i]);
     EXPECT_EQ(Tourmaline_GetPlaceState(), PLACE_STATE_OPEN);
-    for (day = 0; day < 40; day++)
+    for (day = 0; day < 40 && absolPlaces != 0; day++)
     {
         u32 places = 0;
 
         gSaveBlock2Ptr->localTimeOffset.days--;
-        for (i = 0; i < 3; i++)
+        for (i = 0; i < absolPlaces; i++)
         {
             if (Tourmaline_TestIsThere(RAID_MEGA_ABSOL, i))
             {
@@ -366,8 +367,8 @@ TEST("Tourmaline places: badges, one place per day, totems only once")
         }
         EXPECT_EQ(places, 1);
     }
-    gSaveBlock2Ptr->localTimeOffset.days += 40;
-    EXPECT_EQ(seen, 7);
+    gSaveBlock2Ptr->localTimeOffset.days += day;
+    EXPECT_EQ(seen, (1 << absolPlaces) - 1);
 
     memset(gSaveBlock1Ptr->tourmalineTotemBits, 0, sizeof(gSaveBlock1Ptr->tourmalineTotemBits));
     gSaveBlock1Ptr->tourmalineRaidBits[0] = 0;

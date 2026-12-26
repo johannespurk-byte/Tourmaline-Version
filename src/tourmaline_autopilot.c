@@ -503,17 +503,13 @@ static void ApMenusFrame(void)
         sMark = sFrame;
         break;
     }
-    case 4: // fly: the cursor from LITTLEROOT to the island
+    case 4: // fly: the cursor is already on the isle
         if (t == 30)
         {
             gPartyMenu.slotId = 1;
             CleanupOverworldWindowsAndTilemaps();
             SetMainCallback2(CB2_OpenFlyMap);
         }
-        if ((t == 150 || t == 170 || t == 190))
-            gMain.heldKeys |= DPAD_LEFT;
-        if (t == 220)
-            gMain.heldKeys |= DPAD_DOWN;
         if (t == 260)
             ApDumpScreen(900);
         if (t == 270)
@@ -1134,6 +1130,14 @@ static const s16 sWay[][3] =
     FIGHT(TRAINER_ISLE_LICHT_1, 1), WAIT(60), FIGHT(TRAINER_ISLE_LICHT_2, 1), WAIT(60), FIGHT(TRAINER_ISLE_LICHT_3, 1), WAIT(60), FIGHT(TRAINER_ISLE_LICHT_4, 1), WAIT(60),
     FIGHT(TRAINER_PALMERA_LENI, 1), WAIT(60), FIGHT(TRAINER_PALMERA_RICO, 1), WAIT(60), FIGHT(TRAINER_PALMERA_MARISOL, 1), WAIT(60), FIGHT(TRAINER_PALMERA_PEDRO, 1), WAIT(60),
     FIGHT(TRAINER_PALMERA_JARO, 1), WAIT(60),
+#elif defined(AP_BOSS_TEAMS_1) // both rivals with their teams for every starter; the value is the difficulty
+    GIVE, WARP(MAP_CORALIA_ISLE_SOUTH_BEACH, 24, 12), WAIT(60),
+    SET(VAR_STARTER_MON, 0), FIGHT(TRAINER_ISLE_LINNEA_LAB, AP_BOSS_TEAMS_1), WAIT(60), FIGHT(TRAINER_ISLE_CORVIN_1, AP_BOSS_TEAMS_1), WAIT(60), FIGHT(TRAINER_ISLE_CORVIN_2, AP_BOSS_TEAMS_1), WAIT(60), FIGHT(TRAINER_ISLE_LINNEA, AP_BOSS_TEAMS_1), WAIT(60), FIGHT(TRAINER_ISLE_CORVIN_3, AP_BOSS_TEAMS_1), WAIT(60),
+    SET(VAR_STARTER_MON, 1), FIGHT(TRAINER_ISLE_LINNEA_LAB, AP_BOSS_TEAMS_1), WAIT(60), FIGHT(TRAINER_ISLE_CORVIN_1, AP_BOSS_TEAMS_1), WAIT(60), FIGHT(TRAINER_ISLE_CORVIN_2, AP_BOSS_TEAMS_1), WAIT(60), FIGHT(TRAINER_ISLE_LINNEA, AP_BOSS_TEAMS_1), WAIT(60), FIGHT(TRAINER_ISLE_CORVIN_3, AP_BOSS_TEAMS_1), WAIT(60),
+    SET(VAR_STARTER_MON, 2), FIGHT(TRAINER_ISLE_LINNEA_LAB, AP_BOSS_TEAMS_1), WAIT(60), FIGHT(TRAINER_ISLE_CORVIN_1, AP_BOSS_TEAMS_1), WAIT(60), FIGHT(TRAINER_ISLE_CORVIN_2, AP_BOSS_TEAMS_1), WAIT(60), FIGHT(TRAINER_ISLE_LINNEA, AP_BOSS_TEAMS_1), WAIT(60), FIGHT(TRAINER_ISLE_CORVIN_3, AP_BOSS_TEAMS_1), WAIT(60),
+#elif defined(AP_BOSS_TEAMS_2) // the other important TRAINERS
+    GIVE, WARP(MAP_CORALIA_ISLE_SOUTH_BEACH, 24, 12), WAIT(60),
+    FIGHT(TRAINER_ISLE_SILVAN, AP_BOSS_TEAMS_2), WAIT(60), FIGHT(TRAINER_ISLE_SERICA, AP_BOSS_TEAMS_2), WAIT(60), FIGHT(TRAINER_ISLE_SOLARA, AP_BOSS_TEAMS_2), WAIT(60), FIGHT(TRAINER_ISLE_HELIO, AP_BOSS_TEAMS_2), WAIT(60),
 #elif defined(AP_MAP) // the map of ETERNIA: flying, and the areas of a wild POKéMON
     SEEN(SPECIES_WINGULL), WARP(MAP_PALMERA, 9, 32), WAIT(60), SHOT, FLYMAP, WAIT(100), SHOT, STATE, WARP(MAP_CORALIA_ISLE, 18, 12), WAIT(60), FLYMAP, WAIT(100), SHOT, KEY(START_BUTTON), KEY(A_BUTTON), WAIT(60),
 #elif defined(AP_PALMERA) // all the rooms of PALMERA
@@ -1242,7 +1246,7 @@ static void ApStartFrame(void)
         if (sLocked % 90 == 89 && (gMain.callback2 != CB2_Overworld || sLocked < 14000))
             ApDumpScreen(10000 + sFrame);
         if (sLocked % (gMain.inBattle ? 20 : 90) == 0)
-            gMain.newKeys = sLocked > 1500 && !gMain.inBattle && map != MAP_CORALIA_ISLE_LAB && map != MAP_MOSSGROVE_TRIAL_WOODS && map != MAP_MOSSGROVE_HOUSE4 && map != MAP_MOSSGROVE_GYM && (map < MAP_CORALIA_ISLE_LIGHTHOUSE_HALL || map > MAP_CORALIA_ISLE_LIGHTHOUSE_LAMP) && map != MAP_CORALIA_ISLE_LIGHTHOUSE_CELLAR && map != MAP_CORALIA_ISLE_WEST_BEACH && map != MAP_CORALIA_ISLE_SOUTH_BEACH && map != MAP_CORALIA_ISLE_COAST && map != MAP_MOSSGROVE && map != MAP_PALMERA_BEACH ? B_BUTTON : sAnswer ? sAnswer : A_BUTTON; // B: out of the shops
+            gMain.newKeys = sLocked > 1500 && !gMain.inBattle && (TOURMALINE_AUTOPILOT == 26 || (map != MAP_CORALIA_ISLE_LAB && map != MAP_MOSSGROVE_TRIAL_WOODS && map != MAP_MOSSGROVE_HOUSE4 && map != MAP_MOSSGROVE_GYM && (map < MAP_CORALIA_ISLE_LIGHTHOUSE_HALL || map > MAP_CORALIA_ISLE_LIGHTHOUSE_LAMP) && map != MAP_CORALIA_ISLE_LIGHTHOUSE_CELLAR && map != MAP_CORALIA_ISLE_WEST_BEACH && map != MAP_CORALIA_ISLE_SOUTH_BEACH && map != MAP_CORALIA_ISLE_COAST && map != MAP_MOSSGROVE && map != MAP_PALMERA_BEACH)) ? B_BUTTON : sAnswer ? sAnswer : A_BUTTON; // B: out of the shops
 #ifdef AP_WRONG // mix up the ingredients
         static u8 sWrong;
         if (map == MAP_MOSSGROVE_TRIAL_WOODS && !gMain.inBattle && gSpecialVar_0x8009 == 2 && sLocked % 90 == 80 && sWrong < 4 && ++sWrong)
@@ -1474,6 +1478,7 @@ static void ApStartFrame(void)
         VarSet(VAR_CORALIA_STATE, 3);
         SetMainCallback2(CB2_WhiteOut);
         break;
+    case -5:
     case -15:
     case -22:
     {
@@ -1497,6 +1502,27 @@ static void ApStartFrame(void)
                     gMain.heldKeys = gMain.newKeys = lamp == 3 ? DPAD_DOWN : DPAD_UP;
                 else if (sWait % 60 == 30)
                     gMain.heldKeys = gMain.newKeys = A_BUTTON;
+                return;
+            }
+        }
+        if (step[0] == -5) // to a visible wild POKéMON, not always the same: one may be out of reach
+        {
+            u32 k;
+
+            if (sWait == 600)
+                ApDumpScreen(sStep);
+            if (sWait > 30000)
+                ApExit(4);
+            for (k = 0; k < OBJECT_EVENTS_COUNT; k++)
+            {
+                i = (k + sWait / 320 * 5) % OBJECT_EVENTS_COUNT;
+                if (gObjectEvents[i].active && IsOverworldWildEncounter(&gObjectEvents[i], OWE_ANY))
+                    break;
+            }
+            tx = gObjectEvents[i].currentCoords.x - MAP_OFFSET, ty = gObjectEvents[i].currentCoords.y - MAP_OFFSET;
+            if (k == OBJECT_EVENTS_COUNT || (x == tx && y == ty) || tx < 0 || ty < 0 || tx >= 64 || ty >= 64) // up and down
+            {
+                gMain.heldKeys = (const u16[]){DPAD_UP, DPAD_LEFT, DPAD_DOWN, DPAD_RIGHT}[sWait / 80 % 4];
                 return;
             }
         }
@@ -1529,13 +1555,13 @@ static void ApStartFrame(void)
         if (sFrom[y][x] == 0)
         {
             sPathKey = 0;
-            if (sWait < 300)
+            if (sWait < 300 || step[0] == -5)
                 return;
             ApLog("noway", 5, v);
             break;
         }
         sPathKey = gMain.heldKeys = sKeys[sFrom[y][x] - 1];
-        if (sWait > 6000)
+        if (sWait > 6000 && step[0] != -5)
         {
             ApLog("stuck", 5, v);
             ApDumpScreen(sStep);
@@ -1655,27 +1681,6 @@ static void ApStartFrame(void)
         gSaveBlock2Ptr->optionsLanguage = 1;
         break;
 #endif
-    case -5:
-        gMain.heldKeys = (const u16[]){DPAD_UP, DPAD_LEFT, DPAD_DOWN, DPAD_RIGHT}[sWait / 80 % 4];
-        for (u32 k = 0; k < OBJECT_EVENTS_COUNT && sWait % 320 < 240; k++) // towards a visible wild POKéMON, not always the same: one may be out of reach
-        {
-            u32 i = (k + sWait / 320 * 5) % OBJECT_EVENTS_COUNT;
-
-            if (gObjectEvents[i].active && IsOverworldWildEncounter(&gObjectEvents[i], OWE_ANY))
-            {
-                s32 dx = gObjectEvents[i].currentCoords.x - MAP_OFFSET - x, dy = gObjectEvents[i].currentCoords.y - MAP_OFFSET - y;
-                if (dx != 0 && (dy == 0 || sWait / 40 % 2))
-                    gMain.heldKeys = dx < 0 ? DPAD_LEFT : DPAD_RIGHT;
-                else
-                    gMain.heldKeys = dy < 0 ? DPAD_UP : DPAD_DOWN;
-                break;
-            }
-        }
-        if (sWait == 600)
-            ApDumpScreen(sStep);
-        if (sWait > 30000)
-            ApExit(4);
-        return;
     default:
         if (x == step[0] && y == step[1])
             break;
