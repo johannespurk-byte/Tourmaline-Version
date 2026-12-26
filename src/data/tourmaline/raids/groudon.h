@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Primal Groudon", "Proto-Groudon"),
-    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
+    .places = { { MAP_CORALIA_ISLE_COAST, 27, 46 } }, // Südküste, wo Land und Meer sich treffen
     .look = BOSS_LOOK_POKEMON,
     .minBadges = 6,
     .showLocked = TRUE,

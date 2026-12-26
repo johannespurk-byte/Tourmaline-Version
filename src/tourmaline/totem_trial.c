@@ -84,7 +84,7 @@ void Tourmaline_StartTotemBattle(void)
 
     if (id >= TOTEM_COUNT || CountPartyAliveNonEggMons() == 0)
     {
-        ScriptContext_Enable();
+        ContinueScriptLater();
         return;
     }
     CreateTotem(id);

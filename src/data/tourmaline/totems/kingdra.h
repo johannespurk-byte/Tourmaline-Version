@@ -3,8 +3,10 @@
 {
     // ==== 1. WO ES STEHT
     NAME("Totem Kingdra", "Totem-Seedraking"),
-    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
+    .places = { { MAP_CORALIA_ISLE_TRAIL, 50, 20 } }, // Ufer des großen Sees
     .look = BOSS_LOOK_POKEMON,
+    .minBadges = 3,
+    .showLocked = TRUE,
 
     // ==== 2. DAS POKÉMON
     .species = SPECIES_KINGDRA,

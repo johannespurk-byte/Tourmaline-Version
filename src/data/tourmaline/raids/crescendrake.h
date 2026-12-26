@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Mega Crescendrake", "Mega-Crescendrake"),
-    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
+    .places = { { MAP_MOSSGROVE, 22, 33 } }, // Lichtung im Süden von MOOSHAIN
     .look = BOSS_LOOK_MEGA,
     .minBadges = 6,
     .showLocked = TRUE,

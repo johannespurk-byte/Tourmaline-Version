@@ -3,8 +3,10 @@
 {
     // ==== 1. WO ES STEHT
     NAME("Totem Gengar", "Totem-Gengar"),
-    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
+    .places = { { MAP_MOSSGROVE_TRIAL_WOODS, 28, 4 } }, // neben dem Altar im BLÜTENWALD
     .look = BOSS_LOOK_POKEMON,
+    .time = BOSS_TIME_NIGHT,      // nur abends und nachts
+    .minBadges = 1,               // erst nach der Prüfung und der ARENA zu sehen
 
     // ==== 2. DAS POKÉMON
     .species = SPECIES_GENGAR,

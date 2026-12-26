@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Mega Fenrigore", "Mega-Fenrigore"),
-    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
+    .places = { { MAP_CORALIA_ISLE_TRAIL, 14, 31 } }, // Waldrand am Inselweg
     .time = BOSS_TIME_NIGHT,      // nur abends und nachts
     .look = BOSS_LOOK_MEGA,
     .minBadges = 5,

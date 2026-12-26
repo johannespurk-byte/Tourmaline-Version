@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Tera Dragonite", "Tera-Dragoran"),
-    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
+    .places = { { MAP_CORALIA_ISLE_SOUTH_BEACH, 8, 5 } }, // einsame Landspitze ganz im Westen
     .look = BOSS_LOOK_TERA,
     .minBadges = 5,
     .showLocked = TRUE,

@@ -106,7 +106,7 @@ Ein Raid ist ein Kampf gegen einen einzelnen, besonders starken **Raid-Boss**, �
 
 ### So läuft ein Raid ab
 
-- Ein Raid wartet an einem festen **Ort auf der Karte**. In ETERNIA ist noch keiner aufgestellt; die Plätze trägt man bei `.places` ein (siehe Abschnitt 4, Schritt 3).
+- Ein Raid wartet an einem festen **Ort auf der Karte**. Wo sie in ETERNIA stehen, zeigt die Tabelle „Wo die Raids und Totems stehen“ weiter unten.
 - Der Kampf findet in der **Raid-Höhle** statt, einem eigenen Hintergrund mit rosa Lichtsäulen, mit eigener Raid-Musik.
 - Du kannst **nicht fliehen**, und während des Kampfs lassen sich keine Pokébälle werfen (Ausnahme: fangbare Bosse nach der letzten Phase, siehe unten). Der Boss kämpft mit der klugen Kampf-KI und kann **mehr KP** haben als ein normales Pokémon.
 - Manche Bosse beginnen den Kampf mit einem **Auftakt**: Sie errichten z. B. sofort eine Barriere oder rufen Nebel herbei.
@@ -126,6 +126,31 @@ Ein Raid ist ein Kampf gegen einen einzelnen, besonders starken **Raid-Boss**, �
 - Manche Raids erlauben Items aus dem Beutel, andere nicht. Pokébälle gehen nur bei fangbaren Bossen, und erst nach der letzten Phase.
 - Für den **ersten Sieg** gibt es Belohnungen. Manche Raids lassen sich danach wiederholen, dann aber ohne Belohnung.
 - Verlierst du, wirst du wie nach jeder Niederlage ins Pokémon-Center bzw. nach Hause gebracht.
+
+### Wo die Raids und Totems stehen
+
+| Boss | Ort | Orden | Besonderheit |
+|---|---|---|---|
+| Mega-Ohrdoch | INSEL CORALIA, Wiese im Südwesten | 0 | sobald du deinen Starter hast; zum Üben |
+| Königin Honweisel | INSELPFAD, Blumenlichtung im Nordwesten | 1 | |
+| Totem-Tropius | BLÜTENWALD, Dickicht im Südwesten | 1 | vorher unsichtbar |
+| Totem-Gengar | BLÜTENWALD, neben dem Altar | 1 | nur abends und nachts, vorher unsichtbar |
+| Gigadynamax-Relaxo | PALMERA, Wiese im Süden | 2 | |
+| Tera-Lapras | PALMERA-STRAND, Bucht im Südosten | 2 | |
+| Totem-Ampharos | LEUCHTTURMWEG, hinter dem Leuchtturm | 2 | |
+| Totem-Seedraking | INSELPFAD, Ufer des großen Sees | 3 | |
+| Mega-Absol | LEUCHTTURMWEG, MOOSHAIN oder PALMERA | 4 | jeden Tag an einem der drei Orte |
+| Dynamax-Glurak | PALMERA-STRAND, am Lagerfeuer | 4 | |
+| Totem-Camerupt | STRAND CORALIA, heißer Sand im Nordwesten, neben dem Boot | 4 | |
+| Tera-Dragoran | STRAND CORALIA, Landspitze im Südwesten | 5 | |
+| Mega-Fenrigore | INSELPFAD, Waldrand im Südwesten | 5 | nur abends und nachts |
+| Totem-Frosdedje | INSELPFAD, neben dem Wasserfall | 5 | |
+| Proto-Groudon | LEUCHTTURMWEG, Strand im Süden | 6 | |
+| Proto-Kyogre | PALMERA-STRAND, Nordufer | 6 | |
+| Mega-Crescendrake | MOOSHAIN, Lichtung im Süden | 6 | |
+| Mega-Mewtu | INSELPFAD, am See über dem Wasserfall | 8 | nur mit SURFER und KASKADE |
+
+Bosse, für die dir noch Orden fehlen, siehst du schon, sie weisen dich aber ab. Raids kommen nach einem Sieg wieder, Totems besiegst du nur einmal. Zum Verschieben genügt die Zeile `.places` in der Datei des Bosses, danach `python3 dev_scripts/tourmaline/orte.py` zum Prüfen.
 
 ### Der Mega-Audino-Trainingsraid
 
@@ -247,7 +272,7 @@ In der Datei des Raids (`src/data/tourmaline/raids/…`) steht, wo er wartet:
 .places = { { MAP_PALMERA_BEACH, 33, 20 } },
 ```
 
-Die Zahlen sind die Felder x und y auf der Karte. Totems (`src/data/tourmaline/totems/…`) bekommen ihren Ort genauso. Alle bisherigen Raids und Totems standen in Hoenn und haben deshalb **noch keinen Ort**. `python3 dev_scripts/tourmaline/orte.py` prüft die Plätze und zeigt, was noch nirgends steht. Mehr dazu in `src/data/tourmaline/LIESMICH.txt`.
+Die Zahlen sind die Felder x und y auf der Karte. Totems (`src/data/tourmaline/totems/…`) bekommen ihren Ort genauso. Wo die vorhandenen Raids und Totems stehen, zeigt die Tabelle in Abschnitt 3. `python3 dev_scripts/tourmaline/orte.py` prüft alle Plätze und meldet, was noch nirgends steht oder nur über das Wasser zu erreichen ist. Mehr dazu in `src/data/tourmaline/LIESMICH.txt`.
 
 ### Grenzen
 

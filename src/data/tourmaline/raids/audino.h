@@ -3,8 +3,9 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Mega Audino", "Mega-Ohrdoch"),
-    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
+    .places = { { MAP_CORALIA_ISLE, 9, 31 } }, // Wiese im Südwesten von CORALIA
     .look = BOSS_LOOK_MEGA,
+    .neededFlag = FLAG_SYS_POKEMON_GET, // erst mit dem Starter aus dem LABOR
     .respawnDays = 1,
 
     // ==== 2. DAS POKÉMON

@@ -3,8 +3,10 @@
 {
     // ==== 1. WO ES STEHT
     NAME("Totem Camerupt", "Totem-Camerupt"),
-    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
+    .places = { { MAP_CORALIA_ISLE_WEST_BEACH, 19, 9 } }, // heißer Sand am Weststrand, neben dem Boot
     .look = BOSS_LOOK_POKEMON,
+    .minBadges = 4,
+    .showLocked = TRUE,
 
     // ==== 2. DAS POKÉMON
     .species = SPECIES_CAMERUPT,

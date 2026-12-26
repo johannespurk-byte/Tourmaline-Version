@@ -78,6 +78,7 @@ class Map:
         self.doors = [(e['x'], e['y']) for e in self.j.get('warp_events') or []]
         self.seen = self.trainer_view()
         self.reached = self.reach()
+        self.surfed = self.reach(surf=True)
 
     def inside(self, x, y):
         return 0 <= x < self.w and 0 <= y < self.h
@@ -94,22 +95,30 @@ class Map:
         h1, h2 = (self.blocks[y * self.w + x] >> 12 for x, y in (a, b))
         return h1 == h2 or 0 in (h1, h2) or 15 in (h1, h2)
 
-    def reach(self):
-        """alles, was man von einem Rand oder Eingang aus erreicht, mit der Entfernung"""
+    def reach(self, surf=False):
+        """alles, was man von einem Rand oder Eingang aus erreicht, mit der Entfernung; surf: auch über das Wasser"""
         dist, todo = {}, deque()
+
+        def way(x, y):
+            return self.walkable(x, y) or (surf and self.inside(x, y) and self.behavior(x, y) in WATER
+                                           and (self.blocks[y * self.w + x] >> 10) & 3 == 0)
+
+        def height(a, b):
+            return self.same_height(a, b) or (surf and any(self.behavior(*p) in WATER for p in (a, b)))
+
         start = [(e['x'], e['y']) for e in self.j.get('warp_events') or []]
         start += [(x + dx, y + dy) for x, y in start for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0))]
         if self.j.get('connections'):
             start += [(x, y) for x in range(self.w) for y in (0, self.h - 1)]
             start += [(x, y) for y in range(self.h) for x in (0, self.w - 1)]
         for p in start:
-            if self.walkable(*p) and p not in dist:
+            if way(*p) and p not in dist:
                 dist[p] = 0
                 todo.append(p)
         while todo:
             x, y = todo.popleft()
             for p in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-                if p not in dist and self.walkable(*p) and self.same_height((x, y), p):
+                if p not in dist and way(*p) and height((x, y), p):
                     dist[p] = dist[(x, y)] + 1
                     todo.append(p)
         return dist
@@ -145,7 +154,7 @@ class Map:
                     todo.append(p)
         return any(p not in seen for p in ring)
 
-    def problem(self, x, y):
+    def problem(self, x, y, surf=False):
         if not self.inside(x, y):
             return f'liegt außerhalb der Karte ({self.w} x {self.h} Felder)'
         if (x, y) in self.used:
@@ -155,7 +164,7 @@ class Map:
         if self.behavior(x, y) not in GROUND:
             names = [k for k, v in MB.items() if v == self.behavior(x, y)]
             return f'kein freier Boden ({names[0] if names else self.behavior(x, y)})'
-        if (x, y) not in self.reached:
+        if (x, y) not in (self.surfed if surf else self.reached):
             return 'das Feld ist nicht zu erreichen'
         if self.blocks_way(x, y):
             return 'es würde den Weg versperren'
@@ -223,7 +232,10 @@ def check():
             elif (map_id, x, y) in taken:
                 why = f'dort steht schon {taken[(map_id, x, y)]}'
             else:
-                why = Map(map_id).problem(x, y)
+                m = Map(map_id)
+                why = m.problem(x, y, surf=True)
+                if not why and (x, y) not in m.reached:
+                    print(f'{path}: {map_id} ({x}, {y}): nur über das Wasser zu erreichen')
             taken[(map_id, x, y)] = os.path.basename(path)
             if why:
                 bad += 1

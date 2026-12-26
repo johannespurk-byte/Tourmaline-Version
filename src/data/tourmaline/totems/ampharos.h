@@ -3,8 +3,10 @@
 {
     // ==== 1. WO ES STEHT
     NAME("Totem Ampharos", "Totem-Ampharos"),
-    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
+    .places = { { MAP_CORALIA_ISLE_COAST, 39, 15 } }, // hinter dem LEUCHTTURM
     .look = BOSS_LOOK_POKEMON,
+    .minBadges = 2,
+    .showLocked = TRUE,
 
     // ==== 2. DAS POKÉMON
     .species = SPECIES_AMPHAROS,

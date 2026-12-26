@@ -3,8 +3,10 @@
 {
     // ==== 1. WO ES STEHT
     NAME("Totem Froslass", "Totem-Frosdedje"),
-    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
+    .places = { { MAP_CORALIA_ISLE_TRAIL, 54, 14 } }, // im kalten Nebel des Wasserfalls
     .look = BOSS_LOOK_POKEMON,
+    .minBadges = 5,
+    .showLocked = TRUE,
 
     // ==== 2. DAS POKÉMON
     .species = SPECIES_FROSLASS,

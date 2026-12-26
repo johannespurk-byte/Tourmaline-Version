@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Queen Vespiquen", "Königin Honweisel"),
-    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
+    .places = { { MAP_CORALIA_ISLE_TRAIL, 22, 10 } }, // Blumenlichtung im Norden des Inselwegs
     .look = BOSS_LOOK_DEN,
     .minBadges = 1,
     .showLocked = TRUE,

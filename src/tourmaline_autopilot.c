@@ -899,6 +899,7 @@ static void ApItemsFrame(void)
 
 #if TOURMALINE_AUTOPILOT == 21
 // Goes to every place of a raid or totem on the maps, takes pictures and touches it.
+// AP_BADGES = n: with n badges and without the code RAIDALARM; AP_HOUR = the time (21); AP_MOVE = its attack.
 // AP_PLAY = n: only place n, fights the battle (with a very strong lead) and looks again.
 #ifndef AP_PLAY
 #define AP_PLAY 0xFF
@@ -980,7 +981,7 @@ static void ApPlacesFrame(void)
         if (gMain.inBattle && gBattleMons[0].hp != 0 && gBattleMons[0].hp < 700) // it must win
             gBattleMons[0].hp = 999, SetMonData(&gPlayerParty[0], MON_DATA_HP, &gBattleMons[0].hp);
         if (gMain.inBattle && gBattleMons[0].hp != 0)
-            gBattleMons[0].spAttack = 999;
+            gBattleMons[0].spAttack = 999, gBattleMons[0].pp[0] = 20;
         if (gMain.inBattle && sTimer % 600 == 0)
         {
             u32 w[6] = { gBattleTurnCounter, gBattleMons[0].hp, gBattleMons[1].hp, (u32)gBattlescriptCurrInstr, (u32)gBattlerControllerFuncs[0], gBattleControllerExecFlags };
@@ -2697,17 +2698,30 @@ void Autopilot_NewGame(void)
     {
         u32 i, val = 999;
 
-        for (i = 0; i < NUM_BADGES; i++)
-            FlagSet(gBadgeFlags[i]);
-#ifndef AP_LOCKED
+#ifndef AP_BADGES
+#define AP_BADGES NUM_BADGES
         FlagSet(FLAG_TOURMALINE_ALL_RAIDS);
 #endif
+#ifndef AP_HOUR
+#define AP_HOUR 21
+#endif
+        for (i = 0; i < NUM_BADGES; i++)
+            FlagClear(gBadgeFlags[i]);
+        for (i = 0; i < AP_BADGES; i++)
+            FlagSet(gBadgeFlags[i]);
+        FlagSet(FLAG_SYS_POKEMON_GET);
+        VarSet(VAR_CORALIA_ROUTES, 2);
+        VarSet(VAR_CORALIA_TRIAL, 4);
+        RtcInitLocalTimeOffset(AP_HOUR, 0);
         ScriptGiveMon(SPECIES_SWAMPERT, 60, ITEM_NONE);
         SetMonData(&gPlayerParty[0], MON_DATA_MAX_HP, &val);
         SetMonData(&gPlayerParty[0], MON_DATA_HP, &val);
         SetMonData(&gPlayerParty[0], MON_DATA_SPATK, &val);
         SetMonData(&gPlayerParty[0], MON_DATA_SPEED, &val);
-        val = MOVE_DARK_PULSE;
+#ifndef AP_MOVE
+#define AP_MOVE MOVE_DARK_PULSE
+#endif
+        val = AP_MOVE;
         SetMonData(&gPlayerParty[0], MON_DATA_MOVE1, &val);
         val = 40;
         SetMonData(&gPlayerParty[0], MON_DATA_PP1, &val);

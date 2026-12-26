@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Gigantamax Snorlax", "Gigadynamax-Relaxo"),
-    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
+    .places = { { MAP_PALMERA, 31, 43 } }, // liegt auf der Wiese im Süden von PALMERA
     .look = BOSS_LOOK_POKEMON,
     .minBadges = 2,
     .showLocked = TRUE,

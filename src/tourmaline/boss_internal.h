@@ -139,6 +139,7 @@ bool32 IsRaid(void);
 bool32 IsTotem(void);
 void SetBossState(const struct RaidBoss *raid, const struct TotemBattle *totem, u32 id);
 void CreateBossMon(void);
+void ContinueScriptLater(void);
 void CreateMonFromData(struct Pokemon *mon, const struct BossMonData *data, s32 level);
 void SaveBattlers(void);
 void StartAction(const struct BossAction *action, u32 text, u32 ownAnim, u32 anim);

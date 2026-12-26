@@ -496,7 +496,7 @@ void Tourmaline_ShowRaidRewards(void)
 {
     if (gTmBoss.raid == NULL || gTmRaidLoot.count == 0)
     {
-        ScriptContext_Enable();
+        ContinueScriptLater();
         return;
     }
     FadeScreen(FADE_TO_BLACK, 0);

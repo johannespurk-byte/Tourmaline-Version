@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Primal Kyogre", "Proto-Kyogre"),
-    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
+    .places = { { MAP_PALMERA_BEACH, 15, 14 } }, // Nordufer des Strands
     .look = BOSS_LOOK_POKEMON,
     .minBadges = 6,
     .showLocked = TRUE,

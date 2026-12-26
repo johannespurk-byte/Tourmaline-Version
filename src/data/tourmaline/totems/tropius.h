@@ -3,8 +3,9 @@
 {
     // ==== 1. WO ES STEHT
     NAME("Totem Tropius", "Totem-Tropius"),
-    // noch ohne Ort in ETERNIA, z. B. .places = { { MAP_PALMERA_BEACH, x, y } },
+    .places = { { MAP_MOSSGROVE_TRIAL_WOODS, 8, 37 } }, // Dickicht im Südwesten des BLÜTENWALDS
     .look = BOSS_LOOK_POKEMON,
+    .minBadges = 1,               // erst nach der Prüfung und der ARENA zu sehen
 
     // ==== 2. DAS POKÉMON
     .species = SPECIES_TROPIUS,

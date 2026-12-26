@@ -84,7 +84,7 @@ void Tourmaline_StartRaidBattle(void)
 
     if (id >= RAID_COUNT || CountPartyAliveNonEggMons() == 0)
     {
-        ScriptContext_Enable();
+        ContinueScriptLater();
         return;
     }
     SetBossState(&sRaids[id], NULL, id);

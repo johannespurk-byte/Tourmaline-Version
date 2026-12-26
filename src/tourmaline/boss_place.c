@@ -1,5 +1,6 @@
 #include "boss_internal.h"
 #include "event_data.h"
+#include "task.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
 #include "rtc.h"
@@ -46,6 +47,21 @@ static const struct BossCommon *GetBoss(u32 boss)
     if (IsRaidNumber(boss))
         return (const struct BossCommon *)GetRaidData(boss);
     return (const struct BossCommon *)GetTotemData(boss - RAID_COUNT);
+}
+
+// ---------------------------------------------------------------- waiting scripts
+
+static void Task_ContinueScript(u8 taskId)
+{
+    DestroyTask(taskId);
+    ScriptContext_Enable();
+}
+
+// For a special with waitstate that has nothing to do: the script begins to wait only after the
+// special, so calling ScriptContext_Enable right away would let it wait forever.
+void ContinueScriptLater(void)
+{
+    CreateTask(Task_ContinueScript, 0);
 }
 
 // ---------------------------------------------------------------- is it there?

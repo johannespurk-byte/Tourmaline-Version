@@ -335,6 +335,7 @@ TEST("Tourmaline places: a raid disappears after the win and is back some days l
 
 TEST("Tourmaline places: badges, one place per day, totems only once")
 {
+    struct Time offset = gSaveBlock2Ptr->localTimeOffset;
     u32 i, day, seen = 0, absolPlaces = 0;
 
     // the places in the file of the boss; without any, it does not choose one for the day
@@ -372,12 +373,21 @@ TEST("Tourmaline places: badges, one place per day, totems only once")
 
     memset(gSaveBlock1Ptr->tourmalineTotemBits, 0, sizeof(gSaveBlock1Ptr->tourmalineTotemBits));
     gSaveBlock1Ptr->tourmalineRaidBits[0] = 0;
+    // only at night, and without its badge it cannot even be seen
+    RtcInitLocalTimeOffset(12, 0);
+    EXPECT(!Tourmaline_TestIsThere(RAID_COUNT + TOTEM_GENGAR, 0));
+    RtcInitLocalTimeOffset(22, 0);
+    for (i = 0; i < NUM_BADGES; i++)
+        FlagClear(gBadgeFlags[i]);
+    EXPECT(!Tourmaline_TestIsThere(RAID_COUNT + TOTEM_GENGAR, 0));
+    FlagSet(gBadgeFlags[0]);
     EXPECT(Tourmaline_TestIsThere(RAID_COUNT + TOTEM_GENGAR, 0));
     Tourmaline_TestFinishTotem(TOTEM_GENGAR, TRUE);
     EXPECT(Tourmaline_FinishTotem());
     EXPECT(!Tourmaline_TestIsThere(RAID_COUNT + TOTEM_GENGAR, 0));
     Tourmaline_RaidsNewDay(255);
     EXPECT(!Tourmaline_TestIsThere(RAID_COUNT + TOTEM_GENGAR, 0));
+    gSaveBlock2Ptr->localTimeOffset = offset;
     Tourmaline_TestEndBoss();
 }
 
