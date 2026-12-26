@@ -1016,8 +1016,7 @@
 
 	@ Draws an image of the winner of the contest. winnerId is any CONTEST_WINNER_* constant.
 	.macro showcontestpainting winnerId:req
-	.byte SCR_OP_SHOWCONTESTPAINTING
-	.byte \winnerId
+	.error "showcontestpainting: Hoenn only, taken out of ETERNIA to save space"
 	.endm
 
 	@ Displays the given string as braille text in a standard message box. The string should use the .braille directive
@@ -1321,8 +1320,7 @@
 
 	@ Starts up the slot machine minigame. id is a SLOT_MACHINE_* value that influences probabilities of certain reel outcomes.
 	.macro playslotmachine id:req
-	.byte SCR_OP_PLAYSLOTMACHINE
-	.2byte \id
+	.error "playslotmachine: Hoenn only, taken out of ETERNIA to save space"
 	.endm
 
 	@ Sets a berry tree's berry and growth stage. treeId is any BERRY_TREE_* constant (an index into berryTrees in SaveBlock1),
@@ -1339,22 +1337,22 @@
 
 	@ Opens the party menu to select a Pokemon for a contest.
 	.macro choosecontestmon
-	.byte SCR_OP_CHOOSECONTESTMON
+	.error "choosecontestmon: Hoenn only, taken out of ETERNIA to save space"
 	.endm
 
 	@ Starts the appeals round of a contest.
 	.macro startcontest
-	.byte SCR_OP_STARTCONTEST
+	.error "startcontest: Hoenn only, taken out of ETERNIA to save space"
 	.endm
 
 	@ Shows the results screen of a contest.
 	.macro showcontestresults
-	.byte SCR_OP_SHOWCONTESTRESULTS
+	.error "showcontestresults: Hoenn only, taken out of ETERNIA to save space"
 	.endm
 
 	@ Starts communication to initialize a link contest.
 	.macro contestlinktransfer
-	.byte SCR_OP_CONTESTLINKTRANSFER
+	.error "contestlinktransfer: Hoenn only, taken out of ETERNIA to save space"
 	.endm
 
 	@ Stores a random integer between 0 and limit (exclusive of limit) in VAR_RESULT.
@@ -1821,26 +1819,24 @@
 	@ For the rotating tile puzzles in Mossdeep Gym / Trick House Room 7. Moves the objects one rotation
 	@ on the colored puzzle specified by puzzleNumber.
 	.macro moverotatingtileobjects puzzleNumber:req
-	.byte SCR_OP_MOVEROTATINGTILEOBJECTS
-	.2byte \puzzleNumber
+	.error "moverotatingtileobjects: Hoenn only, taken out of ETERNIA to save space"
 	.endm
 
 	@ For the rotating tile puzzles in Mossdeep Gym / Trick House Room 7. Updates the facing direction of all objects on the puzzle tiles
 	.macro turnrotatingtileobjects
-	.byte SCR_OP_TURNROTATINGTILEOBJECTS
+	.error "turnrotatingtileobjects: Hoenn only, taken out of ETERNIA to save space"
 	.endm
 
 	@ For the rotating tile puzzles in Mossdeep Gym / Trick House Room 7. Allocates memory for the puzzle objects.
 	@ isTrickHouse is needed to determine which of the two maps the puzzle is on, in order to know where in the tileset
 	@ the puzzle tiles start (TRUE for Trick House Room, FALSE for Mossdeep Gym).
 	.macro initrotatingtilepuzzle isTrickHouse:req
-	.byte SCR_OP_INITROTATINGTILEPUZZLE
-	.2byte \isTrickHouse
+	.error "initrotatingtilepuzzle: Hoenn only, taken out of ETERNIA to save space"
 	.endm
 
 	@ For the rotating tile puzzles in Mossdeep Gym / Trick House Room 7. Frees the memory allocated for the puzzle objects.
 	.macro freerotatingtilepuzzle
-	.byte SCR_OP_FREEROTATINGTILEPUZZLE
+	.error "freerotatingtilepuzzle: Hoenn only, taken out of ETERNIA to save space"
 	.endm
 
 	@ Warp used by the teleport tiles in the Mossdeep Gym. Plays SE_WARP_IN and does a simple fade transition.
@@ -1918,9 +1914,7 @@
 	@ Buffers the name of the contest category to the buffer.
 	@ For example a category of CONTEST_CATEGORY_COOL will buffer the string "COOLNESS CONTEST".
 	.macro buffercontestname stringVarId:req, category:req
-	.byte SCR_OP_BUFFERCONTESTNAME
-	stringvar \stringVarId
-	.2byte \category
+	.error "buffercontestname: Hoenn only, taken out of ETERNIA to save space"
 	.endm
 
 	@ Writes the name of the specified item to the specified buffer. If 'item' is a Berry or ITEM_POKE_BALL

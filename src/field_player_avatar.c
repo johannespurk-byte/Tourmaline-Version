@@ -974,8 +974,6 @@ enum Collision CheckForObjectEventCollision(struct ObjectEvent *objectEvent, s16
 
     if (collision == COLLISION_NONE)
     {
-        if (CheckForRotatingGatePuzzleCollision(direction, x, y))
-            return COLLISION_ROTATING_GATE;
         CheckAcroBikeCollision(x, y, metatileBehavior, &collision);
     }
 
@@ -988,8 +986,6 @@ static enum Collision CheckForObjectEventStaticCollision(struct ObjectEvent *obj
 
     if (collision == COLLISION_NONE)
     {
-        if (CheckForRotatingGatePuzzleCollisionWithoutAnimation(direction, x, y))
-            return COLLISION_ROTATING_GATE;
         CheckAcroBikeCollision(x, y, metatileBehavior, &collision);
     }
     return collision;

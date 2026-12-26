@@ -10,13 +10,13 @@ Palmera_House5_EventScript_Guest::
 	end
 
 Palmera_House5_Text_Cook:
-	tm_de 1068
+	tm_de 781
 	.string "Fried noodles with coconut, the\n"
 	.string "best on the whole coast! A boy with\l"
 	.string "notes has just paid for three\l"
 	.string "portions. He looked rather grumpy.$"
 
 Palmera_House5_Text_Guest:
-	tm_de 1069
+	tm_de 782
 	.string "I only wanted to try them. That was\n"
 	.string "four plates ago.$"

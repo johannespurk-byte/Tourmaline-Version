@@ -10,14 +10,14 @@ Palmera_House9_EventScript_Wife::
 	end
 
 Palmera_House9_Text_Sailor:
-	tm_de 1077
+	tm_de 790
 	.string "To the south, the big rainforest\n"
 	.string "begins. To the east, the hills.\l"
 	.string "ETERNIA is much bigger than you'd\l"
 	.string "think from the sea!$"
 
 Palmera_House9_Text_Wife:
-	tm_de 1078
+	tm_de 791
 	.string "He's been telling every guest about\n"
 	.string "his travels for forty years. I know\l"
 	.string "them all by heart. And I still like\l"

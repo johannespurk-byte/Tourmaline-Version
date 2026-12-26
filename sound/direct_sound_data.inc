@@ -307,8 +307,8 @@ DirectSoundWaveData_sd90_classical_shakuhachi::
 	.incbin "sound/direct_sound_samples/sd90_classical_shakuhachi.bin"
 
 	.align 2
-DirectSoundWaveData_unknown_koto_low::
-	.incbin "sound/direct_sound_samples/unknown_koto_low.bin"
+@ not used: DirectSoundWaveData_unknown_koto_low::
+@ 	.incbin "sound/direct_sound_samples/unknown_koto_low.bin"
 
 	.align 2
 DirectSoundWaveData_sd90_classical_overdrive_guitar::
@@ -339,8 +339,8 @@ DirectSoundWaveData_unknown_female_voice::
 	.incbin "sound/direct_sound_samples/unknown_female_voice.bin"
 
 	.align 2
-DirectSoundWaveData_unused_unknown_male_voice::
-	.incbin "sound/direct_sound_samples/unused_unknown_male_voice.bin"
+@ not used: DirectSoundWaveData_unused_unknown_male_voice::
+@ 	.incbin "sound/direct_sound_samples/unused_unknown_male_voice.bin"
 
 	.align 2
 DirectSoundWaveData_sd90_classical_detuned_ep1_low::
@@ -9158,12 +9158,12 @@ DirectSoundWaveData_Phoneme_51::
 .endif @ PHONEMES_SHARED
 
 	.align 2
-DirectSoundWaveData_sc88pro_accordion_duplicate::
-	.incbin "sound/direct_sound_samples/sc88pro_accordion_duplicate.bin"
+@ not used: DirectSoundWaveData_sc88pro_accordion_duplicate::
+@ 	.incbin "sound/direct_sound_samples/sc88pro_accordion_duplicate.bin"
 
 	.align 2
-DirectSoundWaveData_steinway_b_piano::
-	.incbin "sound/direct_sound_samples/steinway_b_piano.bin"
+@ not used: DirectSoundWaveData_steinway_b_piano::
+@ 	.incbin "sound/direct_sound_samples/steinway_b_piano.bin"
 
 	.align 2
 DirectSoundWaveData_sd90_classical_whistle::

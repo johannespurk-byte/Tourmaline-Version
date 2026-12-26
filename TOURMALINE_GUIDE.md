@@ -656,5 +656,28 @@ Die Karten, Trainer, Dialoge und wilden Pokémon von Hoenn, Kanto und den Sevii 
 - **Neue Karten** gehören in `data/maps/map_groups.json` in die Gruppe `gMapGroup_Eternia`. Immer **hinten anhängen**, sonst passen alte Spielstände nicht mehr.
 - **Alte Spielstände** aus ETERNIA laufen weiter: Beim ersten Laden rechnet `ConvertOldGame` in `src/tourmaline_island.c` die Karten-Nummern um. Wer an einem gelöschten Ort gespeichert hat, wacht vor dem eigenen Haus auf.
 - **Nummern** gelöschter Karten, Trainer und Flags bleiben belegt (`MAP_…`, `TRAINER_…`, `FLAG_…`). So verschiebt sich im Spielstand nichts.
-- **Technik ohne Ort** ist noch da, wird aber nirgends benutzt: Kampfzone, Wettbewerbe, Geheimbasen, Safari-Zone, PokéNav.
+- **Technik ohne Ort** (Kampfzone, Wettbewerbe, Spielhalle, Minispiele …) kommt nicht mehr in die ROM, siehe Abschnitt 16.
 - **Alte Skripte** (Pension, Top Vier, Ruhmeshalle, Attacken-Lehrer …) liegen in der Git-Historie im Commit `8bd84ef3`, falls ETERNIA sie später braucht.
+
+## 16. Die kleine ROM
+
+Die ROM war 32 MB groß und ist jetzt knapp 17 MB groß. Gelöscht ist dafür fast nichts: Was ETERNIA nicht braucht, bleibt im Projekt und wird nur nicht mehr eingebaut. So holst du etwas zurück:
+
+| Ich möchte … | Das ist zu tun |
+|---|---|
+| ein **Pokémon** benutzen, das abgeschaltet ist | In `include/config/species_enabled.h` bei seiner Familie `FALSE` durch `TRUE` ersetzen |
+| ein **Lied** benutzen, das nicht dabei ist | In `sound/song_table.inc` steht es als `not used: NAME`; wie es zurückkommt, steht oben in der Datei. Fehlt danach ein `voicegroup_…`, in `sound/voice_groups.inc` das `@ not used:` vor seiner Zeile entfernen |
+| in einem Skript ein **`special`** benutzen, das fehlt | Die Zeile `def_special Name` in `data/specials.inc` wieder eintragen. Meldet der Bau dann fehlende Texte, liegen sie in der Git-Historie (siehe unten) |
+| eigene **Rufe für Mega-Entwicklungen** | In `include/config/pokemon.h` `P_MODIFIED_MEGA_CRIES` auf `TRUE` (kostet viel Platz). Ohne sie klingt der normale Ruf |
+
+**Nach jedem neuen Pokémon** in Trainern, Raids, Totems oder wilden Begegnungen prüfen, ob seine Familie an ist:
+
+```bash
+python3 dev_scripts/tourmaline/pokemon_check.py
+```
+
+`FEHLT` heißt: Die Familie ist aus und muss auf `TRUE`. `UNNÖTIG` ist nur ein Hinweis.
+
+- **Unbenutzter Code** fällt beim Bauen von selbst weg. Wird eine Funktion oder Tabelle wieder benutzt, ist sie auch wieder dabei.
+- **Aus den Skripten entfernt** sind die Befehle für Wettbewerbe und Spielautomaten, Dialoge der Kampfzone, der Geheimbasen und der alten Leute aus Malvenfroh sowie die Anrufe der Hoenn-Trainer. Sie liegen in der Git-Historie im Commit `3f52d2df`.
+- **Die Datei** wird nicht mehr mit leeren Bytes auf 32 MB aufgefüllt.

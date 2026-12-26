@@ -29,7 +29,7 @@ Palmera_House4_EventScript_Slowpoke::
 	end
 
 Palmera_House4_Text_Sage:
-	tm_de 1065
+	tm_de 778
 	.string "Can you hear that? No? That's just\n"
 	.string "it. Silence!\p"
 	.string "You young people are always in a\n"
@@ -37,12 +37,12 @@ Palmera_House4_Text_Sage:
 	.string "things like this one here. Take it!$"
 
 Palmera_House4_Text_SageAfter:
-	tm_de 1066
+	tm_de 779
 	.string "SLOWPOKE sat on that stone for a\n"
 	.string "whole year. If it wears it while\l"
 	.string "growing, something royal happens.$"
 
 Palmera_House4_Text_Slowpoke:
-	tm_de 1067
+	tm_de 780
 	.string "SLOWPOKE has been about to yawn\n"
 	.string "since this morning.$"

@@ -5,6 +5,8 @@
 
 	.align 2
 
+@ Tourmaline: "not used" = no map and no code plays it, so it takes no space. To use one again, write
+@ its name instead of mus_dummy (song mus_route101, MUSIC_PLAYER_BGM, 0).
 gSongTable::
 	song mus_dummy, MUSIC_PLAYER_BGM, 0
 	song se_use_item, MUSIC_PLAYER_SE1, 1
@@ -357,66 +359,66 @@ gSongTable::
 	song dummy_song_header, MUSIC_PLAYER_BGM, 0
 	song dummy_song_header, MUSIC_PLAYER_BGM, 0
 	song mus_tm_builder, MUSIC_PLAYER_BGM, 0
-	song mus_gsc_route38, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_gsc_route38
 	song mus_caught, MUSIC_PLAYER_BGM, 0
 	song mus_victory_wild, MUSIC_PLAYER_BGM, 0
 	song mus_victory_gym_leader, MUSIC_PLAYER_BGM, 0
 	song mus_victory_league, MUSIC_PLAYER_BGM, 0
-	song mus_c_comm_center, MUSIC_PLAYER_BGM, 0
-	song mus_gsc_pewter, MUSIC_PLAYER_BGM, 0
-	song mus_c_vs_legend_beast, MUSIC_PLAYER_BGM, 0
-	song mus_route101, MUSIC_PLAYER_BGM, 0
-	song mus_route110, MUSIC_PLAYER_BGM, 0
-	song mus_route120, MUSIC_PLAYER_BGM, 0
-	song mus_petalburg, MUSIC_PLAYER_BGM, 0
-	song mus_oldale, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_c_comm_center
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_gsc_pewter
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_c_vs_legend_beast
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_route101
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_route110
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_route120
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_petalburg
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_oldale
 	song mus_gym, MUSIC_PLAYER_BGM, 0
 	song mus_surf, MUSIC_PLAYER_BGM, 0
-	song mus_petalburg_woods, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_petalburg_woods
 	song mus_level_up, MUSIC_PLAYER_SE2, 2
 	song mus_heal, MUSIC_PLAYER_SE2, 2
 	song mus_obtain_badge, MUSIC_PLAYER_SE2, 2
 	song mus_obtain_item, MUSIC_PLAYER_SE2, 2
 	song mus_evolved, MUSIC_PLAYER_SE2, 2
 	song mus_obtain_tmhm, MUSIC_PLAYER_SE2, 2
-	song mus_lilycove_museum, MUSIC_PLAYER_BGM, 0
-	song mus_route122, MUSIC_PLAYER_BGM, 0
-	song mus_oceanic_museum, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_lilycove_museum
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_route122
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_oceanic_museum
 	song mus_evolution_intro, MUSIC_PLAYER_SE2, 2
 	song mus_evolution, MUSIC_PLAYER_BGM, 0
 	song mus_move_deleted, MUSIC_PLAYER_SE2, 2
 	song mus_encounter_girl, MUSIC_PLAYER_BGM, 0
 	song mus_encounter_male, MUSIC_PLAYER_BGM, 0
-	song mus_abandoned_ship, MUSIC_PLAYER_BGM, 0
-	song mus_fortree, MUSIC_PLAYER_BGM, 0
-	song mus_birch_lab, MUSIC_PLAYER_BGM, 0
-	song mus_b_tower_rs, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_abandoned_ship
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_fortree
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_birch_lab
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_b_tower_rs
 	song mus_encounter_swimmer, MUSIC_PLAYER_BGM, 0
-	song mus_cave_of_origin, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_cave_of_origin
 	song mus_obtain_berry, MUSIC_PLAYER_SE2, 2
 	song mus_awaken_legend, MUSIC_PLAYER_SE2, 2
 	song mus_slots_jackpot, MUSIC_PLAYER_SE2, 2
 	song mus_slots_win, MUSIC_PLAYER_SE2, 2
 	song mus_too_bad, MUSIC_PLAYER_SE2, 2
 	song mus_roulette, MUSIC_PLAYER_BGM, 0
-	song mus_link_contest_p1, MUSIC_PLAYER_BGM, 0
-	song mus_link_contest_p2, MUSIC_PLAYER_BGM, 0
-	song mus_link_contest_p3, MUSIC_PLAYER_BGM, 0
-	song mus_link_contest_p4, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_link_contest_p1
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_link_contest_p2
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_link_contest_p3
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_link_contest_p4
 	song mus_encounter_rich, MUSIC_PLAYER_BGM, 0
-	song mus_verdanturf, MUSIC_PLAYER_BGM, 0
-	song mus_rustboro, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_verdanturf
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rustboro
 	song mus_poke_center, MUSIC_PLAYER_BGM, 0
-	song mus_route104, MUSIC_PLAYER_BGM, 0
-	song mus_route119, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_route104
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_route119
 	song mus_cycling, MUSIC_PLAYER_BGM, 0
 	song mus_poke_mart, MUSIC_PLAYER_BGM, 0
 	song mus_littleroot, MUSIC_PLAYER_BGM, 0
-	song mus_mt_chimney, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_mt_chimney
 	song mus_encounter_female, MUSIC_PLAYER_BGM, 0
-	song mus_lilycove, MUSIC_PLAYER_BGM, 0
-	song mus_route111, MUSIC_PLAYER_BGM, 0
-	song mus_help, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_lilycove
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_route111
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_help
 	song mus_underwater, MUSIC_PLAYER_BGM, 0
 	song mus_victory_trainer, MUSIC_PLAYER_BGM, 0
 	song mus_title, MUSIC_PLAYER_BGM, 0
@@ -424,147 +426,147 @@ gSongTable::
 	song mus_encounter_may, MUSIC_PLAYER_BGM, 0
 	song mus_encounter_intense, MUSIC_PLAYER_BGM, 0
 	song mus_encounter_cool, MUSIC_PLAYER_BGM, 0
-	song mus_route113, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_route113
 	song mus_encounter_aqua, MUSIC_PLAYER_BGM, 0
-	song mus_follow_me, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_follow_me
 	song mus_encounter_brendan, MUSIC_PLAYER_BGM, 0
 	song mus_ever_grande, MUSIC_PLAYER_BGM, 0
 	song mus_encounter_suspicious, MUSIC_PLAYER_BGM, 0
 	song mus_victory_aqua_magma, MUSIC_PLAYER_BGM, 0
 	song mus_cable_car, MUSIC_PLAYER_BGM, 0
-	song mus_game_corner, MUSIC_PLAYER_BGM, 0
-	song mus_dewford, MUSIC_PLAYER_BGM, 0
-	song mus_safari_zone, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_game_corner
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_dewford
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_safari_zone
 	song mus_victory_road, MUSIC_PLAYER_BGM, 0
-	song mus_aqua_magma_hideout, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_aqua_magma_hideout
 	song mus_sailing, MUSIC_PLAYER_BGM, 0
 	song mus_mt_pyre, MUSIC_PLAYER_BGM, 0
 	song mus_slateport, MUSIC_PLAYER_BGM, 0
-	song mus_mt_pyre_exterior, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_mt_pyre_exterior
 	song mus_school, MUSIC_PLAYER_BGM, 0
 	song mus_hall_of_fame, MUSIC_PLAYER_BGM, 0
-	song mus_fallarbor, MUSIC_PLAYER_BGM, 0
-	song mus_sealed_chamber, MUSIC_PLAYER_BGM, 0
-	song mus_contest_winner, MUSIC_PLAYER_BGM, 0
-	song mus_contest, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_fallarbor
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_sealed_chamber
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_contest_winner
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_contest
 	song mus_encounter_magma, MUSIC_PLAYER_BGM, 0
 	song mus_intro_battle, MUSIC_PLAYER_BGM, 0
 	song mus_abnormal_weather, MUSIC_PLAYER_BGM, 0
-	song mus_weather_groudon, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_weather_groudon
 	song mus_sootopolis, MUSIC_PLAYER_BGM, 0
 	song mus_contest_results, MUSIC_PLAYER_BGM, 0
-	song mus_hall_of_fame_room, MUSIC_PLAYER_BGM, 0
-	song mus_trick_house, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_hall_of_fame_room
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_trick_house
 	song mus_encounter_twins, MUSIC_PLAYER_BGM, 0
 	song mus_encounter_elite_four, MUSIC_PLAYER_BGM, 0
 	song mus_encounter_hiker, MUSIC_PLAYER_BGM, 0
-	song mus_contest_lobby, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_contest_lobby
 	song mus_encounter_interviewer, MUSIC_PLAYER_BGM, 0
-	song mus_encounter_champion, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_encounter_champion
 	song mus_credits, MUSIC_PLAYER_BGM, 0
 	song mus_end, MUSIC_PLAYER_BGM, 0
-	song mus_b_frontier, MUSIC_PLAYER_BGM, 0
-	song mus_b_arena, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_b_frontier
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_b_arena
 	song mus_obtain_b_points, MUSIC_PLAYER_SE2, 2
 	song mus_register_match_call, MUSIC_PLAYER_SE2, 2
 	song mus_b_pyramid, MUSIC_PLAYER_BGM, 0
 	song mus_b_pyramid_top, MUSIC_PLAYER_BGM, 0
-	song mus_b_palace, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_b_palace
 	song mus_rayquaza_appears, MUSIC_PLAYER_BGM, 0
-	song mus_b_tower, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_b_tower
 	song mus_obtain_symbol, MUSIC_PLAYER_SE2, 2
-	song mus_b_dome, MUSIC_PLAYER_BGM, 0
-	song mus_b_pike, MUSIC_PLAYER_BGM, 0
-	song mus_b_factory, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_b_dome
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_b_pike
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_b_factory
 	song mus_vs_rayquaza, MUSIC_PLAYER_BGM, 0
-	song mus_vs_frontier_brain, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_vs_frontier_brain
 	song mus_vs_mew, MUSIC_PLAYER_BGM, 0
 	song mus_b_dome_lobby, MUSIC_PLAYER_BGM, 0
-	song mus_vs_wild, MUSIC_PLAYER_BGM, 0
-	song mus_vs_aqua_magma, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_vs_wild
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_vs_aqua_magma
 	song mus_vs_trainer, MUSIC_PLAYER_BGM, 0
 	song mus_vs_gym_leader, MUSIC_PLAYER_BGM, 0
-	song mus_vs_champion, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_vs_champion
 	song mus_vs_regi, MUSIC_PLAYER_BGM, 0
 	song mus_vs_kyogre_groudon, MUSIC_PLAYER_BGM, 0
 	song mus_vs_rival, MUSIC_PLAYER_BGM, 0
-	song mus_vs_elite_four, MUSIC_PLAYER_BGM, 0
-	song mus_vs_aqua_magma_leader, MUSIC_PLAYER_BGM, 0
-	song mus_rg_follow_me, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_vs_elite_four
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_vs_aqua_magma_leader
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_follow_me
 	song mus_rg_game_corner, MUSIC_PLAYER_BGM, 0
-	song mus_rg_rocket_hideout, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_rocket_hideout
 	song mus_rg_gym, MUSIC_PLAYER_BGM, 0
-	song mus_rg_jigglypuff, MUSIC_PLAYER_SE2, 2
-	song mus_rg_intro_fight, MUSIC_PLAYER_BGM, 0
-	song mus_rg_title, MUSIC_PLAYER_BGM, 0
-	song mus_rg_cinnabar, MUSIC_PLAYER_BGM, 0
-	song mus_rg_lavender, MUSIC_PLAYER_BGM, 0
-	song mus_rg_heal, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_jigglypuff
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_intro_fight
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_title
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_cinnabar
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_lavender
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_heal
 	song mus_rg_cycling, MUSIC_PLAYER_BGM, 0
 	song mus_rg_encounter_rocket, MUSIC_PLAYER_BGM, 0
 	song mus_rg_encounter_girl, MUSIC_PLAYER_BGM, 0
 	song mus_rg_encounter_boy, MUSIC_PLAYER_BGM, 0
-	song mus_rg_hall_of_fame, MUSIC_PLAYER_BGM, 0
-	song mus_rg_viridian_forest, MUSIC_PLAYER_BGM, 0
-	song mus_rg_mt_moon, MUSIC_PLAYER_BGM, 0
-	song mus_rg_poke_mansion, MUSIC_PLAYER_BGM, 0
-	song mus_rg_credits, MUSIC_PLAYER_BGM, 0
-	song mus_rg_route1, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_hall_of_fame
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_viridian_forest
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_mt_moon
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_poke_mansion
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_credits
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_route1
 	song mus_rg_route24, MUSIC_PLAYER_BGM, 0
-	song mus_rg_route3, MUSIC_PLAYER_BGM, 0
-	song mus_rg_route11, MUSIC_PLAYER_BGM, 0
-	song mus_rg_victory_road, MUSIC_PLAYER_BGM, 0
-	song mus_rg_vs_gym_leader, MUSIC_PLAYER_BGM, 0
-	song mus_rg_vs_trainer, MUSIC_PLAYER_BGM, 0
-	song mus_rg_vs_wild, MUSIC_PLAYER_BGM, 0
-	song mus_rg_vs_champion, MUSIC_PLAYER_BGM, 0
-	song mus_rg_pallet, MUSIC_PLAYER_BGM, 0
-	song mus_rg_oak_lab, MUSIC_PLAYER_BGM, 0
-	song mus_rg_oak, MUSIC_PLAYER_BGM, 0
-	song mus_rg_poke_center, MUSIC_PLAYER_BGM, 0
-	song mus_rg_ss_anne, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_route3
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_route11
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_victory_road
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_vs_gym_leader
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_vs_trainer
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_vs_wild
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_vs_champion
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_pallet
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_oak_lab
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_oak
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_poke_center
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_ss_anne
 	song mus_rg_surf, MUSIC_PLAYER_BGM, 0
-	song mus_rg_poke_tower, MUSIC_PLAYER_BGM, 0
-	song mus_rg_silph, MUSIC_PLAYER_BGM, 0
-	song mus_rg_fuchsia, MUSIC_PLAYER_BGM, 0
-	song mus_rg_celadon, MUSIC_PLAYER_BGM, 0
-	song mus_rg_victory_trainer, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_poke_tower
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_silph
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_fuchsia
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_celadon
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_victory_trainer
 	song mus_rg_victory_wild, MUSIC_PLAYER_BGM, 0
-	song mus_rg_victory_gym_leader, MUSIC_PLAYER_BGM, 0
-	song mus_rg_vermillion, MUSIC_PLAYER_BGM, 0
-	song mus_rg_pewter, MUSIC_PLAYER_BGM, 0
-	song mus_rg_encounter_rival, MUSIC_PLAYER_BGM, 0
-	song mus_rg_rival_exit, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_victory_gym_leader
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_vermillion
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_pewter
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_encounter_rival
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_rival_exit
 	song mus_rg_dex_rating, MUSIC_PLAYER_SE2, 2
 	song mus_rg_obtain_key_item, MUSIC_PLAYER_SE2, 2
 	song mus_rg_caught_intro, MUSIC_PLAYER_SE2, 2
-	song mus_rg_photo, MUSIC_PLAYER_SE2, 2
-	song mus_rg_game_freak, MUSIC_PLAYER_BGM, 0
-	song mus_rg_caught, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_photo
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_game_freak
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_caught
 	song mus_rg_new_game_instruct, MUSIC_PLAYER_BGM, 0
 	song mus_rg_new_game_intro, MUSIC_PLAYER_BGM, 0
 	song mus_rg_new_game_exit, MUSIC_PLAYER_BGM, 0
 	song mus_rg_poke_jump, MUSIC_PLAYER_BGM, 0
-	song mus_rg_union_room, MUSIC_PLAYER_BGM, 0
-	song mus_rg_net_center, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_union_room
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_net_center
 	song mus_rg_mystery_gift, MUSIC_PLAYER_BGM, 0
 	song mus_rg_berry_pick, MUSIC_PLAYER_BGM, 0
-	song mus_rg_sevii_cave, MUSIC_PLAYER_BGM, 0
-	song mus_rg_teachy_tv_show, MUSIC_PLAYER_BGM, 0
-	song mus_rg_sevii_route, MUSIC_PLAYER_BGM, 0
-	song mus_rg_sevii_dungeon, MUSIC_PLAYER_BGM, 0
-	song mus_rg_sevii_123, MUSIC_PLAYER_BGM, 0
-	song mus_rg_sevii_45, MUSIC_PLAYER_BGM, 0
-	song mus_rg_sevii_67, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_sevii_cave
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_teachy_tv_show
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_sevii_route
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_sevii_dungeon
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_sevii_123
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_sevii_45
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_sevii_67
 	song mus_rg_poke_flute, MUSIC_PLAYER_SE2, 2
 	song mus_rg_vs_deoxys, MUSIC_PLAYER_BGM, 0
-	song mus_rg_vs_mewtwo, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_vs_mewtwo
 	song mus_rg_vs_legend, MUSIC_PLAYER_BGM, 0
-	song mus_rg_encounter_gym_leader, MUSIC_PLAYER_BGM, 0
-	song mus_rg_encounter_deoxys, MUSIC_PLAYER_BGM, 0
-	song mus_rg_trainer_tower, MUSIC_PLAYER_BGM, 0
-	song mus_rg_slow_pallet, MUSIC_PLAYER_BGM, 0
-	song mus_rg_teachy_tv_menu, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_encounter_gym_leader
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_encounter_deoxys
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_trainer_tower
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_slow_pallet
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_teachy_tv_menu
 	song mus_tourmaline_prof, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_trainer, MUSIC_PLAYER_BGM, 0
 	song mus_tm_vs_ace, MUSIC_PLAYER_BGM, 0

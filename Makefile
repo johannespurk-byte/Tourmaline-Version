@@ -175,6 +175,10 @@ ifneq ($(LTO),0)
   endif
 endif
 
+# Tourmaline: one section for each function and table, so that the linker leaves out everything the game never uses
+override CFLAGS += -ffunction-sections -fdata-sections
+TESTLDFLAGS += --gc-sections
+
 ifeq ($(ANALYZE),1)
   override CFLAGS += -fanalyzer
 endif
@@ -589,7 +593,8 @@ endif
 # Builds the rom from the elf file
 $(ROM): $(ELF)
 	$(OBJCOPY) -O binary $< $@
-	$(FIX) $@ -p --silent
+# Tourmaline: not filled up to 32 MB (that would be: $(FIX) $@ -p --silent)
+	$(FIX) $@ --silent
 
 emerald: all
 firered: all

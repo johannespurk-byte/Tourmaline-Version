@@ -43,14 +43,13 @@ SECTIONS {
     .iwram.bss (NOLOAD) :
     ALIGN(4)
     {
-        src/*.o(.bss);
-        data/*.o(.bss);
-        test/*.o(.bss);
+        src/*.o(.bss .bss.*);
+        data/*.o(.bss .bss.*);
+        test/*.o(.bss .bss.*);
         *libc.a:*.o(.bss*);
         *libgcc.a:*.o(.bss*);
         *libnosys.a:*.o(.bss*);
 
-        src/m4a.o(.bss.code);
 
         src/*.o(common_data);
         src/*.o(COMMON);
@@ -65,7 +64,7 @@ SECTIONS {
     .iwram.persistent (NOLOAD) :
     ALIGN(4)
     {
-        test/*.o(.persistent);
+        KEEP(test/*.o(.persistent));
     } > IWRAM_PERSISTENT
 
     /* BEGIN ROM DATA */
@@ -78,7 +77,7 @@ SECTIONS {
         KEEP(*.o(.text.header_gf));
         KEEP(*.o(.text.header_rhh));
         KEEP(*.o(.text.consts));
-        src/*.o(.text);
+        src/*.o(.text .text.*);
     } > ROM =0
 
     script_data :
@@ -142,10 +141,10 @@ SECTIONS {
     ALIGN(4)
     {
         __start_tests = .;
-        test/test_test_runner.o(.tests); /* Sanity checks first. */
-        test/*.o(.tests);
+        KEEP(test/test_test_runner.o(.tests)); /* Sanity checks first. */
+        KEEP(test/*.o(.tests));
         __stop_tests = .;
-        test/*.o(.text);
+        test/*.o(.text .text.*);
         test/*.o(.rodata*);
     } > ROM =0
 
@@ -154,7 +153,7 @@ SECTIONS {
     dacs 0x9FFC000 :
     ALIGN(4)
     {
-        test/*.o(.dacs);
+        KEEP(test/*.o(.dacs));
     } > ROM =0
 
     /* DWARF debug sections.

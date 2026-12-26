@@ -29,20 +29,20 @@ Palmera_House2_EventScript_Crab::
 	end
 
 Palmera_House2_Text_Fisher:
-	tm_de 1061
+	tm_de 774
 	.string "You came from CORALIA ISLE, across\n"
 	.string "the open sea? Respect!\p"
 	.string "I made this out of the shells from\n"
 	.string "my nets. It's for you!$"
 
 Palmera_House2_Text_FisherAfter:
-	tm_de 1062
+	tm_de 775
 	.string "If a POKéMON holds the SHELL BELL,\n"
 	.string "it recovers a little whenever it\l"
 	.string "lands a hit.$"
 
 Palmera_House2_Text_Crab:
-	tm_de 1060
+	tm_de 773
 	.string "CRABRAWLER: Krraa!\p"
 	.string "It's shadow-boxing with the barrel.\n"
 	.string "The barrel is winning.$"

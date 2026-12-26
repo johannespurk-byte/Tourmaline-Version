@@ -196,7 +196,8 @@ SINGLE_BATTLE_TEST("Tourmaline Eternia: types, evolutions and signature moves of
     }
 }
 
-SINGLE_BATTLE_TEST("Tourmaline Eternia: every Mega, Gigantamax and Primal form has a cry of its own")
+// The cries of their own take a lot of space, P_MODIFIED_MEGA_CRIES switches them on: then no form may be without one
+SINGLE_BATTLE_TEST("Tourmaline Eternia: every Mega, Gigantamax and Primal form has a cry")
 {
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET);
@@ -210,8 +211,8 @@ SINGLE_BATTLE_TEST("Tourmaline Eternia: every Mega, Gigantamax and Primal form h
             const struct SpeciesInfo *info = &gSpeciesInfo[species];
             if (!info->isMegaEvolution && !info->isGigantamax && !info->isPrimalReversion)
                 continue;
-            if (info->cryId == CRY_NONE || info->cryId == gSpeciesInfo[GetFormSpeciesId(species, 0)].cryId)
-                Test_ExitWithResult(TEST_RESULT_FAIL, __LINE__, ":Lspecies %d has no cry of its own", species);
+            if (info->cryId == CRY_NONE || (P_MODIFIED_MEGA_CRIES && info->cryId == gSpeciesInfo[GetFormSpeciesId(species, 0)].cryId))
+                Test_ExitWithResult(TEST_RESULT_FAIL, __LINE__, ":Lspecies %d has no cry", species);
         }
     }
 }

@@ -23,7 +23,7 @@ Movement_CutTreeDown:
 	step_end
 
 Text_MonUsedFieldMove:
-	tm_de 1291
+	tm_de 944
 	.string "{STR_VAR_1} used {STR_VAR_2}!$"
 
 @ Use rock smash from party menu
@@ -189,7 +189,7 @@ EventScript_ActivateStrength::
 	end
 
 Text_MonUsedStrength:
-	tm_de 1293
+	tm_de 946
 	.string "{STR_VAR_1} used STRENGTH!\p"
 	.string "{STR_VAR_1}'s STRENGTH made it\n"
 	.string "possible to move boulders around!$"
@@ -219,17 +219,17 @@ EventScript_EndWaterfall::
 	end
 
 Text_CantWaterfall:
-	tm_de 1284
+	tm_de 937
 	.string "A wall of water is crashing down with\n"
 	.string "a mighty roar.$"
 
 Text_WantToWaterfall:
-	tm_de 1310
+	tm_de 963
 	.string "It's a large waterfall.\n"
 	.string "Would you like to use WATERFALL?$"
 
 Text_MonUsedWaterfall:
-	tm_de 1294
+	tm_de 947
 	.string "{STR_VAR_1} used WATERFALL.$"
 
 EventScript_UseDive::
@@ -316,26 +316,26 @@ EventScript_UseCutGrass::
 	goto EventScript_CutGrassCommon
 
 Text_CantDive:
-	tm_de 1281
+	tm_de 934
 	.string "The sea is deep here. A POKéMON\n"
 	.string "may be able to go underwater.$"
 
 Text_WantToDive:
-	tm_de 1307
+	tm_de 960
 	.string "The sea is deep here.\n"
 	.string "Would you like to use DIVE?$"
 
 Text_MonUsedDive:
-	tm_de 1290
+	tm_de 943
 	.string "{STR_VAR_1} used DIVE.$"
 
 Text_CantSurface:
-	tm_de 1283
+	tm_de 936
 	.string "Light is filtering down from above.\n"
 	.string "A POKéMON may be able to surface.$"
 
 Text_WantToSurface:
-	tm_de 1309
+	tm_de 962
 	.string "Light is filtering down from above.\n"
 	.string "Would you like to use DIVE?$"
 
@@ -344,7 +344,7 @@ EventScript_FailSweetScent::
 	end
 
 Text_FailSweetScent:
-	tm_de 1288
+	tm_de 941
 	.string "Looks like there's nothing here…$"
 
 EventScript_UseDefog::
@@ -387,15 +387,15 @@ EventScript_EndRockClimb::
 	end
 
 Text_WantToRockClimb:
-	tm_de 1308
+	tm_de 961
 	.string "The cliff is steep.\n"
 	.string "Would you like to use Rock Climb?$"
 
 Text_MonUsedRockClimb:
-	tm_de 1292
+	tm_de 945
 	.string "{STR_VAR_1} used Rock Climb!$"
 
 Text_CantRockClimb:
-	tm_de 1282
+	tm_de 935
 	.string "The cliff is steep.\n"
 	.string "A Pokémon may be able to climb it.$"

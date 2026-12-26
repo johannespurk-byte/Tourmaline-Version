@@ -8,5 +8,5 @@ EventScript_EggHatch::
 	end
 
 Text_EggHatchHuh:
-	tm_de 1286
+	tm_de 939
 	.string "Huh?$"

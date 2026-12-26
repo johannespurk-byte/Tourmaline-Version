@@ -56,29 +56,29 @@ Mossgrove_Mart_EventScript_Barrel::
 	end
 
 Mossgrove_Mart_Text_Shelf:
-	tm_de 880
+	tm_de 593
 	.string "POKé BALLS, medicine and berry jam.\n"
 	.string "All the shelves are made of\l"
 	.string "windfallen wood.$"
 
 Mossgrove_Mart_Text_Barrel:
-	tm_de 877
+	tm_de 590
 	.string "A barrel full of fresh berries.\n"
 	.string "Your stomach growls.$"
 
 Mossgrove_Mart_Text_Camper:
-	tm_de 878
+	tm_de 591
 	.string "I bought far too many of these. You\n"
 	.string "can see the POKéMON on our isle\l"
 	.string "anyway! Here, have some.$"
 
 Mossgrove_Mart_Text_CamperAfter:
-	tm_de 879
+	tm_de 592
 	.string "Off the isle, most POKéMON hide in\n"
 	.string "the grass. That's where a REPEL is\l"
 	.string "worth its money.$"
 
 Mossgrove_Mart_Text_Woman:
-	tm_de 881
+	tm_de 594
 	.string "NEST BALLS are made for young\n"
 	.string "POKéMON. Just right for our woods!$"

@@ -10,7 +10,7 @@ Palmera_House6_EventScript_Twin::
 	end
 
 Palmera_House6_Text_Collector:
-	tm_de 1070
+	tm_de 783
 	.string "I collect stones that react to\n"
 	.string "POKéMON. The day before yesterday,\l"
 	.string "a man wanted to buy all of them.\l"
@@ -18,6 +18,6 @@ Palmera_House6_Text_Collector:
 	.string "I threw him out!$"
 
 Palmera_House6_Text_Twin:
-	tm_de 1071
+	tm_de 784
 	.string "Dad's stones hum at night. I hum\n"
 	.string "along!$"

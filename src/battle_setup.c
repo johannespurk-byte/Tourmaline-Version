@@ -1530,21 +1530,6 @@ void BattleSetup_StartTrainerBattle(void)
         VarSet(VAR_TEMP_PLAYING_PYRAMID_MUSIC, 0);
         gBattleTypeFlags |= BATTLE_TYPE_PYRAMID;
 
-        if (gNoOfApproachingTrainers == 2)
-        {
-            FillFrontierTrainersParties(1);
-            ZeroMonData(&gParties[B_TRAINER_OPPONENT_A][1]);
-            ZeroMonData(&gParties[B_TRAINER_OPPONENT_A][2]);
-            ZeroMonData(&gParties[B_TRAINER_OPPONENT_B][1]);
-            ZeroMonData(&gParties[B_TRAINER_OPPONENT_B][2]);
-        }
-        else
-        {
-            FillFrontierTrainerParty(1);
-            ZeroMonData(&gParties[B_TRAINER_OPPONENT_A][1]);
-            ZeroMonData(&gParties[B_TRAINER_OPPONENT_A][2]);
-        }
-
         MarkApproachingPyramidTrainersAsBattled();
     }
     else if (InTrainerHillChallenge())

@@ -37,9 +37,7 @@ void CloseMainBattleScreen(void)
 
 void AllocateBattleResources(void)
 {
-    if (HasAnyBattleFlags(BATTLE_TYPE_TRAINER_TOWER) && gMapHeader.regionMapSectionId == MAPSEC_TRAINER_TOWER_2)
-        InitTrainerTowerBattleStruct();
-    else if (HasAnyBattleFlags(BATTLE_TYPE_TRAINER_HILL))
+    if (HasAnyBattleFlags(BATTLE_TYPE_TRAINER_HILL))
         InitTrainerHillBattleStruct();
 
     gBattleStruct = AllocZeroed(sizeof(*gBattleStruct));

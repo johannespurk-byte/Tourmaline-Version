@@ -411,8 +411,8 @@ static void ApMenusFrame(void)
         FlagSet(FLAG_SYS_POKENAV_GET);
         FlagSet(FLAG_VISITED_CORALIA_ISLE);
         EnableNationalPokedex();
-        GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_SWAMPERT), FLAG_SET_SEEN);
-        GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_SWAMPERT), FLAG_SET_CAUGHT);
+        GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_KROOKODILE), FLAG_SET_SEEN);
+        GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_KROOKODILE), FLAG_SET_CAUGHT);
         AddBagItem(ITEM_ORAN_BERRY, 5);
         AddBagItem(ITEM_TM_PROTECT, 1);
         AddBagItem(ITEM_SUPER_ROD, 1);
@@ -981,7 +981,7 @@ static void ApPlacesFrame(void)
         if (gMain.inBattle && gBattleMons[0].hp != 0 && gBattleMons[0].hp < 700) // it must win
             gBattleMons[0].hp = 999, SetMonData(&gPlayerParty[0], MON_DATA_HP, &gBattleMons[0].hp);
         if (gMain.inBattle && gBattleMons[0].hp != 0)
-            gBattleMons[0].spAttack = 999, gBattleMons[0].pp[0] = 20;
+            gBattleMons[0].spAttack = 999, gBattleMons[0].pp[0] = 20, gBattleMons[0].volatiles.disabledMove = MOVE_NONE; // it only knows one move
         if (gMain.inBattle && sTimer % 600 == 0)
         {
             u32 w[6] = { gBattleTurnCounter, gBattleMons[0].hp, gBattleMons[1].hp, (u32)gBattlescriptCurrInstr, (u32)gBattlerControllerFuncs[0], gBattleControllerExecFlags };
@@ -1322,7 +1322,7 @@ static void ApStartFrame(void)
 #ifdef AP_LOSE_TOTEM
         if (gMain.inBattle && Tourmaline_IsTotemActive() && sLost && gBattleMons[0].hp != 0)
 #else
-        if (gMain.inBattle && Tourmaline_IsTotemActive() && gBattleMons[0].hp != 0) // the SWAMPERT is weak against LILLIGANT
+        if (gMain.inBattle && Tourmaline_IsTotemActive() && gBattleMons[0].hp != 0) // the KROOKODILE is weak against LILLIGANT
 #endif
             gBattleMons[0].hp = gBattleMons[0].maxHP, gBattleMons[0].defense = gBattleMons[0].spDefense = 9999;
 #if TOURMALINE_AUTOPILOT == 27
@@ -1417,7 +1417,7 @@ static void ApStartFrame(void)
     {
         u32 i, n = 30;
         ZeroPlayerPartyMons();
-        ScriptGiveMon(SPECIES_SWAMPERT, 60, ITEM_NONE);
+        ScriptGiveMon(SPECIES_KROOKODILE, 60, ITEM_NONE);
         i = MOVE_SURF;
         SetMonData(&gPlayerParty[0], MON_DATA_MOVE3, &i);
         SetMonData(&gPlayerParty[0], MON_DATA_PP3, &n);
@@ -1650,13 +1650,13 @@ static void ApStartFrame(void)
         break;
     case -20:
         while (GetMonData(&gPlayerParty[PARTY_SIZE - 1], MON_DATA_SPECIES) == SPECIES_NONE)
-            ScriptGiveMon(SPECIES_ZIGZAGOON, 5, ITEM_NONE);
+            ScriptGiveMon(SPECIES_STARLY, 5, ITEM_NONE);
         break;
 #if TOURMALINE_AUTOPILOT == 27
     case -12:
         ZeroPlayerPartyMons();
-        ScriptGiveMon(SPECIES_SWAMPERT, 100, ITEM_NONE);
-        ScriptGiveMon(SPECIES_SWELLOW, 100, ITEM_NONE);
+        ScriptGiveMon(SPECIES_KROOKODILE, 100, ITEM_NONE);
+        ScriptGiveMon(SPECIES_STARAPTOR, 100, ITEM_NONE);
         break;
     case -13:
         if (sWait == 1)
@@ -1936,7 +1936,7 @@ void Autopilot_Frame(void)
 #ifdef AP_BATTLE_TEXT
             gSaveBlock2Ptr->optionsBattleText = AP_BATTLE_TEXT; // the option BATTLE TEXT to test
 #endif
-            CreateScriptedWildMon(SPECIES_POOCHYENA, 3, ITEM_NONE);
+            CreateScriptedWildMon(SPECIES_HOUNDOUR, 3, ITEM_NONE);
             BattleSetup_StartScriptedWildBattle();
             sState = AP_RAID;
 #elif TOURMALINE_AUTOPILOT == 13
@@ -1966,7 +1966,7 @@ void Autopilot_Frame(void)
             }
             sState = AP_RAID;
 #elif TOURMALINE_AUTOPILOT == 16
-            // Ho-Oh with Phoenix Ash and 1 HP: it faints and rises from the ashes
+            // Ho-Oh with Phoenix Ash and 1 HP: it faints and rises from the ashes (needs P_FAMILY_HO_OH TRUE)
             {
                 u32 val = SPECIES_HO_OH;
                 HealPlayerParty();
@@ -2147,7 +2147,7 @@ void Autopilot_Frame(void)
                 if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked())
                 {
                     HealPlayerParty();
-                    CreateScriptedWildMon(SPECIES_POOCHYENA, 3, ITEM_NONE);
+                    CreateScriptedWildMon(SPECIES_HOUNDOUR, 3, ITEM_NONE);
                     BattleSetup_StartScriptedWildBattle();
                     sTimer = 1;
                     sMark = sFrame;
@@ -2248,7 +2248,7 @@ void Autopilot_Frame(void)
         {
             v[0] = gSaveBlock2Ptr->optionsBattleText;
             ApLog("options", 1, v);
-            CreateScriptedWildMon(SPECIES_POOCHYENA, 3, ITEM_NONE);
+            CreateScriptedWildMon(SPECIES_HOUNDOUR, 3, ITEM_NONE);
             BattleSetup_StartScriptedWildBattle();
             sState = AP_DONE;
         }
@@ -2713,7 +2713,7 @@ void Autopilot_NewGame(void)
         VarSet(VAR_CORALIA_ROUTES, 2);
         VarSet(VAR_CORALIA_TRIAL, 4);
         RtcInitLocalTimeOffset(AP_HOUR, 0);
-        ScriptGiveMon(SPECIES_SWAMPERT, 60, ITEM_NONE);
+        ScriptGiveMon(SPECIES_KROOKODILE, 60, ITEM_NONE);
         SetMonData(&gPlayerParty[0], MON_DATA_MAX_HP, &val);
         SetMonData(&gPlayerParty[0], MON_DATA_HP, &val);
         SetMonData(&gPlayerParty[0], MON_DATA_SPATK, &val);
@@ -2728,9 +2728,9 @@ void Autopilot_NewGame(void)
     }
 #endif
 #if (TOURMALINE_AUTOPILOT >= 17 && TOURMALINE_AUTOPILOT <= 20) || TOURMALINE_AUTOPILOT >= 22
-    ScriptGiveMon(SPECIES_SWAMPERT, 36, ITEM_SWAMPERTITE);
-    ScriptGiveMon(SPECIES_SWELLOW, 34, ITEM_NONE);
-    ScriptGiveMon(SPECIES_MIGHTYENA, 34, ITEM_NONE);
+    ScriptGiveMon(SPECIES_KROOKODILE, 36, ITEM_NONE);
+    ScriptGiveMon(SPECIES_STARAPTOR, 34, ITEM_NONE);
+    ScriptGiveMon(SPECIES_HOUNDOOM, 34, ITEM_NONE);
     ScriptGiveMon(SPECIES_MANECTRIC, 33, ITEM_NONE);
     AddBagItem(ITEM_MEGA_RING, 1);
     AddBagItem(ITEM_TERA_ORB, 1);
