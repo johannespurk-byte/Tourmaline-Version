@@ -808,6 +808,9 @@ Adamant Nature
 Kindlup
 Ability: Intimidate
 Level: 12
+Phase HP: 50%
+Phase Text: CORVIN: Plan B! I always\nhave a plan B! | CORVIN: Plan B! Ich habe\nimmer einen Plan B!
+Phase Effects: Focus Energy
 Lonely Nature
 - Ember
 - Bite
@@ -881,6 +884,10 @@ Level: 13
 EVs: 252 Atk / 4 SpD / 252 Spe
 Stat Boosts: +1 Atk / +1 Def
 Boost Once: Yes
+Phase HP: 50%
+Phase Text: CORVIN: Plan B! I always\nhave a plan B! | CORVIN: Plan B! Ich habe\nimmer einen Plan B!
+Phase Effects: Heal 15 / Focus Energy
+Phase Boosts: +1 Spe
 Lonely Nature
 - Ember
 - Bite
@@ -953,6 +960,10 @@ Ability: Intimidate
 Level: 14
 EVs: 252 Atk / 4 SpD / 252 Spe
 Stat Boosts: +1 Atk / +1 Def / +1 SpD / +1 Spe
+Phase HP: 50%
+Phase Text: CORVIN: Plan B! I always\nhave a plan B! | CORVIN: Plan B! Ich habe\nimmer einen Plan B!
+Phase Effects: Heal 20 / Focus Energy
+Phase Boosts: +1 Spe
 Jolly Nature
 - Fire Lash
 - Ice Shard
@@ -1000,6 +1011,9 @@ Adamant Nature
 Gillkin
 Ability: Regenerator
 Level: 12
+Phase HP: 50%
+Phase Text: CORVIN: Plan B! I always\nhave a plan B! | CORVIN: Plan B! Ich habe\nimmer einen Plan B!
+Phase Effects: Focus Energy
 Mild Nature
 - Water Gun
 - Acid
@@ -1073,6 +1087,10 @@ Level: 13
 EVs: 252 HP / 252 SpA / 4 SpD
 Stat Boosts: +1 SpA / +1 SpD
 Boost Once: Yes
+Phase HP: 50%
+Phase Text: CORVIN: Plan B! I always\nhave a plan B! | CORVIN: Plan B! Ich habe\nimmer einen Plan B!
+Phase Effects: Heal 15 / Focus Energy
+Phase Boosts: +1 Spe
 Mild Nature
 - Water Gun
 - Icy Wind
@@ -1145,6 +1163,10 @@ Ability: Regenerator
 Level: 14
 EVs: 252 HP / 252 SpA / 4 SpD
 Stat Boosts: +1 SpA / +1 Def / +1 SpD / +1 Spe
+Phase HP: 50%
+Phase Text: CORVIN: Plan B! I always\nhave a plan B! | CORVIN: Plan B! Ich habe\nimmer einen Plan B!
+Phase Effects: Heal 20 / Focus Energy
+Phase Boosts: +1 Spe
 Mild Nature
 - Scald
 - Sludge
@@ -1192,6 +1214,9 @@ Adamant Nature
 Fernawn
 Ability: Magic Bounce
 Level: 12
+Phase HP: 50%
+Phase Text: CORVIN: Plan B! I always\nhave a plan B! | CORVIN: Plan B! Ich habe\nimmer einen Plan B!
+Phase Effects: Focus Energy
 Modest Nature
 - Absorb
 - Confusion
@@ -1265,6 +1290,10 @@ Level: 13
 EVs: 252 HP / 252 SpA / 4 SpD
 Stat Boosts: +1 SpA / +1 Def
 Boost Once: Yes
+Phase HP: 50%
+Phase Text: CORVIN: Plan B! I always\nhave a plan B! | CORVIN: Plan B! Ich habe\nimmer einen Plan B!
+Phase Effects: Heal 15 / Focus Energy
+Phase Boosts: +1 Spe
 Modest Nature
 - Absorb
 - Confusion
@@ -1337,6 +1366,10 @@ Ability: Magic Bounce
 Level: 14
 EVs: 252 HP / 252 SpA / 4 SpD
 Stat Boosts: +1 SpA / +1 Def / +1 SpD / +1 Spe
+Phase HP: 50%
+Phase Text: CORVIN: Plan B! I always\nhave a plan B! | CORVIN: Plan B! Ich habe\nimmer einen Plan B!
+Phase Effects: Heal 20 / Focus Energy
+Phase Boosts: +1 Spe
 Modest Nature
 - Giga Drain
 - Psybeam
@@ -1394,6 +1427,9 @@ Ability: Sturdy
 Level: 14
 Stat Boosts: +1 SpD
 Boost Once: Yes
+Phase HP: 50%
+Phase Text: SILVAN: The forest lends you\nits strength, SUDOWOODO! | SILVAN: Der Wald gibt dir\nKraft, MOGELBAUM!
+Phase Effects: Grassy Terrain 4
 Adamant Nature
 - Rock Tomb
 - Razor Leaf
@@ -1468,6 +1504,10 @@ Level: 15
 EVs: 252 HP / 252 Atk / 4 SpD
 Stat Boosts: +1 Atk / +1 SpD
 Boost Once: Yes
+Phase HP: 50%
+Phase Text: SILVAN: The forest lends you\nits strength, SUDOWOODO! | SILVAN: Der Wald gibt dir\nKraft, MOGELBAUM!
+Phase Effects: Grassy Terrain 5 / Heal 15
+Phase Boosts: +1 Def
 Adamant Nature
 - Seed Bomb
 - Rock Blast
@@ -1541,6 +1581,15 @@ Ability: Rock Head
 Level: 16
 EVs: 252 HP / 252 Atk / 4 SpD
 Stat Boosts: +1 Atk / +1 Def / +1 SpD / +1 Spe
+Last Stand: Yes
+Last Stand Text: SUDOWOODO sways like a tree\nin a storm. But it holds! | MOGELBAUM wankt wie ein Baum\nim Sturm. Aber es hält!
+Phase HP: 60%
+Phase Text: SILVAN: The forest lends you\nits strength, SUDOWOODO! | SILVAN: Der Wald gibt dir\nKraft, MOGELBAUM!
+Phase Effects: Grassy Terrain 5 / Heal 15
+Phase Boosts: +1 Def
+Phase HP: 25%
+Phase Text: SILVAN: Deep in the forest\nthe slow ones come first! | SILVAN: Tief im Wald sind\ndie Langsamen die Ersten!
+Phase Effects: Trick Room 4
 Adamant Nature
 - Wood Hammer
 - Rock Slide
@@ -2179,6 +2228,10 @@ Ability: First Strike
 Level: 17
 Stat Boosts: +1 Def
 Boost Once: Yes
+Phase HP: 50%
+Phase Text: LINNEA: Not tired yet!\nWe are just starting! | LINNEA: Noch nicht müde!\nWir fangen gerade erst an!
+Phase Effects: Heal 10
+Phase Boosts: +1 Spe
 Jolly Nature
 - Headbutt
 - Double Kick
@@ -2253,6 +2306,10 @@ Level: 18
 EVs: 252 Atk / 4 SpD / 252 Spe
 Stat Boosts: +1 Atk / +1 Def
 Boost Once: Yes
+Phase HP: 50%
+Phase Text: LINNEA: Not tired yet!\nWe are just starting! | LINNEA: Noch nicht müde!\nWir fangen gerade erst an!
+Phase Effects: Heal 20 / Cure / Tailwind 3
+Phase Boosts: +1 Atk
 Jolly Nature
 - Body Slam
 - Drain Punch
@@ -2326,6 +2383,16 @@ Ability: First Strike
 Level: 19
 EVs: 252 Atk / 4 SpD / 252 Spe
 Stat Boosts: +1 Def / +1 SpD / +1 Spe
+Last Stand: Yes
+Last Stand Text: LOPUNNY does not want to let\nLINNEA down and holds on! | SCHLAPOR will LINNEA nicht\nenttäuschen und hält durch!
+Phase HP: 60%
+Phase Text: LINNEA: Not tired yet!\nWe are just starting! | LINNEA: Noch nicht müde!\nWir fangen gerade erst an!
+Phase Effects: Heal 15 / Cure / Tailwind 3
+Phase Boosts: +1 Atk
+Phase HP: 25%
+Phase Text: LINNEA: All or nothing,\nLOPUNNY! Jump! | LINNEA: Alles oder nichts,\nSCHLAPOR! Spring!
+Phase Effects: Focus Energy
+Phase Boosts: +1 Spe
 Jolly Nature
 - Body Slam
 - Close Combat
@@ -2388,6 +2455,10 @@ Ability: First Strike
 Level: 17
 Stat Boosts: +1 Def
 Boost Once: Yes
+Phase HP: 50%
+Phase Text: LINNEA: Not tired yet!\nWe are just starting! | LINNEA: Noch nicht müde!\nWir fangen gerade erst an!
+Phase Effects: Heal 10
+Phase Boosts: +1 Spe
 Jolly Nature
 - Headbutt
 - Double Kick
@@ -2462,6 +2533,10 @@ Level: 18
 EVs: 252 Atk / 4 SpD / 252 Spe
 Stat Boosts: +1 Atk / +1 Def
 Boost Once: Yes
+Phase HP: 50%
+Phase Text: LINNEA: Not tired yet!\nWe are just starting! | LINNEA: Noch nicht müde!\nWir fangen gerade erst an!
+Phase Effects: Heal 20 / Cure / Tailwind 3
+Phase Boosts: +1 Atk
 Jolly Nature
 - Body Slam
 - Drain Punch
@@ -2535,6 +2610,16 @@ Ability: First Strike
 Level: 19
 EVs: 252 Atk / 4 SpD / 252 Spe
 Stat Boosts: +1 Def / +1 SpD / +1 Spe
+Last Stand: Yes
+Last Stand Text: LOPUNNY does not want to let\nLINNEA down and holds on! | SCHLAPOR will LINNEA nicht\nenttäuschen und hält durch!
+Phase HP: 60%
+Phase Text: LINNEA: Not tired yet!\nWe are just starting! | LINNEA: Noch nicht müde!\nWir fangen gerade erst an!
+Phase Effects: Heal 15 / Cure / Tailwind 3
+Phase Boosts: +1 Atk
+Phase HP: 25%
+Phase Text: LINNEA: All or nothing,\nLOPUNNY! Jump! | LINNEA: Alles oder nichts,\nSCHLAPOR! Spring!
+Phase Effects: Focus Energy
+Phase Boosts: +1 Spe
 Jolly Nature
 - Body Slam
 - Close Combat
@@ -2597,6 +2682,10 @@ Ability: First Strike
 Level: 17
 Stat Boosts: +1 Def
 Boost Once: Yes
+Phase HP: 50%
+Phase Text: LINNEA: Not tired yet!\nWe are just starting! | LINNEA: Noch nicht müde!\nWir fangen gerade erst an!
+Phase Effects: Heal 10
+Phase Boosts: +1 Spe
 Jolly Nature
 - Headbutt
 - Double Kick
@@ -2671,6 +2760,10 @@ Level: 18
 EVs: 252 Atk / 4 SpD / 252 Spe
 Stat Boosts: +1 Atk / +1 Def
 Boost Once: Yes
+Phase HP: 50%
+Phase Text: LINNEA: Not tired yet!\nWe are just starting! | LINNEA: Noch nicht müde!\nWir fangen gerade erst an!
+Phase Effects: Heal 20 / Cure / Tailwind 3
+Phase Boosts: +1 Atk
 Jolly Nature
 - Body Slam
 - Drain Punch
@@ -2744,6 +2837,16 @@ Ability: First Strike
 Level: 19
 EVs: 252 Atk / 4 SpD / 252 Spe
 Stat Boosts: +1 Def / +1 SpD / +1 Spe
+Last Stand: Yes
+Last Stand Text: LOPUNNY does not want to let\nLINNEA down and holds on! | SCHLAPOR will LINNEA nicht\nenttäuschen und hält durch!
+Phase HP: 60%
+Phase Text: LINNEA: Not tired yet!\nWe are just starting! | LINNEA: Noch nicht müde!\nWir fangen gerade erst an!
+Phase Effects: Heal 15 / Cure / Tailwind 3
+Phase Boosts: +1 Atk
+Phase HP: 25%
+Phase Text: LINNEA: All or nothing,\nLOPUNNY! Jump! | LINNEA: Alles oder nichts,\nSCHLAPOR! Spring!
+Phase Effects: Focus Energy
+Phase Boosts: +1 Spe
 Jolly Nature
 - Body Slam
 - Close Combat
@@ -3428,6 +3531,9 @@ Ability: Inner Focus
 Level: 20
 Stat Boosts: +1 Def
 Boost Once: Yes
+Phase HP: 50%
+Phase Text: CORVIN: That is exactly how\nI worked it out! | CORVIN: Genau so habe ich\nes ausgerechnet!
+Phase Effects: Heal 10 / Focus Energy
 Jolly Nature
 - Force Palm
 - Metal Claw
@@ -3503,6 +3609,10 @@ Level: 21
 EVs: 252 SpA / 4 SpD / 252 Spe
 Stat Boosts: +1 SpA / +1 Def
 Boost Once: Yes
+Phase HP: 50%
+Phase Text: CORVIN: That is exactly how\nI worked it out! | CORVIN: Genau so habe ich\nes ausgerechnet!
+Phase Effects: Heal 20 / Focus Energy
+Phase Boosts: +1 Spe
 Timid Nature
 - Aura Sphere
 - Flash Cannon
@@ -3577,6 +3687,15 @@ Ability: Inner Focus
 Level: 22
 EVs: 252 Atk / 4 SpD / 252 Spe
 Stat Boosts: +1 Def / +1 SpD / +1 Spe
+Last Stand: Yes
+Last Stand Text: LUCARIO feels the aura of\nCORVIN and keeps standing! | LUCARIO spürt CORVINS Aura\nund bleibt stehen!
+Phase HP: 60%
+Phase Text: CORVIN: That is exactly how\nI worked it out! | CORVIN: Genau so habe ich\nes ausgerechnet!
+Phase Effects: Haze / Heal 15
+Phase Boosts: +1 Atk / +1 Spe
+Phase HP: 25%
+Phase Text: CORVIN: Forget the plan!\nI trust you, LUCARIO! | CORVIN: Vergiss den Plan!\nIch vertraue dir, LUCARIO!
+Phase Effects: Reflect 3 / Light Screen 3
 Jolly Nature
 - Close Combat
 - Extreme Speed
@@ -3641,6 +3760,9 @@ Ability: Inner Focus
 Level: 20
 Stat Boosts: +1 Def
 Boost Once: Yes
+Phase HP: 50%
+Phase Text: CORVIN: That is exactly how\nI worked it out! | CORVIN: Genau so habe ich\nes ausgerechnet!
+Phase Effects: Heal 10 / Focus Energy
 Jolly Nature
 - Force Palm
 - Metal Claw
@@ -3716,6 +3838,10 @@ Level: 21
 EVs: 252 SpA / 4 SpD / 252 Spe
 Stat Boosts: +1 SpA / +1 Def
 Boost Once: Yes
+Phase HP: 50%
+Phase Text: CORVIN: That is exactly how\nI worked it out! | CORVIN: Genau so habe ich\nes ausgerechnet!
+Phase Effects: Heal 20 / Focus Energy
+Phase Boosts: +1 Spe
 Timid Nature
 - Aura Sphere
 - Flash Cannon
@@ -3790,6 +3916,15 @@ Ability: Inner Focus
 Level: 22
 EVs: 252 Atk / 4 SpD / 252 Spe
 Stat Boosts: +1 Def / +1 SpD / +1 Spe
+Last Stand: Yes
+Last Stand Text: LUCARIO feels the aura of\nCORVIN and keeps standing! | LUCARIO spürt CORVINS Aura\nund bleibt stehen!
+Phase HP: 60%
+Phase Text: CORVIN: That is exactly how\nI worked it out! | CORVIN: Genau so habe ich\nes ausgerechnet!
+Phase Effects: Haze / Heal 15
+Phase Boosts: +1 Atk / +1 Spe
+Phase HP: 25%
+Phase Text: CORVIN: Forget the plan!\nI trust you, LUCARIO! | CORVIN: Vergiss den Plan!\nIch vertraue dir, LUCARIO!
+Phase Effects: Reflect 3 / Light Screen 3
 Jolly Nature
 - Close Combat
 - Extreme Speed
@@ -3854,6 +3989,9 @@ Ability: Inner Focus
 Level: 20
 Stat Boosts: +1 Def
 Boost Once: Yes
+Phase HP: 50%
+Phase Text: CORVIN: That is exactly how\nI worked it out! | CORVIN: Genau so habe ich\nes ausgerechnet!
+Phase Effects: Heal 10 / Focus Energy
 Jolly Nature
 - Force Palm
 - Metal Claw
@@ -3929,6 +4067,10 @@ Level: 21
 EVs: 252 SpA / 4 SpD / 252 Spe
 Stat Boosts: +1 SpA / +1 Def
 Boost Once: Yes
+Phase HP: 50%
+Phase Text: CORVIN: That is exactly how\nI worked it out! | CORVIN: Genau so habe ich\nes ausgerechnet!
+Phase Effects: Heal 20 / Focus Energy
+Phase Boosts: +1 Spe
 Timid Nature
 - Aura Sphere
 - Flash Cannon
@@ -4003,6 +4145,15 @@ Ability: Inner Focus
 Level: 22
 EVs: 252 Atk / 4 SpD / 252 Spe
 Stat Boosts: +1 Def / +1 SpD / +1 Spe
+Last Stand: Yes
+Last Stand Text: LUCARIO feels the aura of\nCORVIN and keeps standing! | LUCARIO spürt CORVINS Aura\nund bleibt stehen!
+Phase HP: 60%
+Phase Text: CORVIN: That is exactly how\nI worked it out! | CORVIN: Genau so habe ich\nes ausgerechnet!
+Phase Effects: Haze / Heal 15
+Phase Boosts: +1 Atk / +1 Spe
+Phase HP: 25%
+Phase Text: CORVIN: Forget the plan!\nI trust you, LUCARIO! | CORVIN: Vergiss den Plan!\nIch vertraue dir, LUCARIO!
+Phase Effects: Reflect 3 / Light Screen 3
 Jolly Nature
 - Close Combat
 - Extreme Speed

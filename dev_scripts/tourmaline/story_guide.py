@@ -168,6 +168,9 @@ EFFECTS = {
 STATS = {'Atk': 'Angriff', 'Def': 'Verteidigung', 'SpA': 'Sp.-Angriff', 'SpD': 'Sp.-Verteidigung', 'Spe': 'Initiative', 'Acc': 'Genauigkeit', 'Eva': 'Fluchtwert', 'All': 'alle Werte'}
 
 
+STARTERS = ('FERNAWN', 'STAGLADE', 'KINDLUP', 'RIMEWULF', 'GILLKIN', 'AXOLURK')
+
+
 def effects(text):
     out = []
     for part in text.split('/'):
@@ -235,7 +238,13 @@ def trainer_tables():
             who = fields.get('Name', name)
             if rival:
                 who += ', wenn du %s hast' % starter[name[len(base):]]
-            special += [(who, {'Normal': 'Normal', 'Hard': 'Schwer', 'Extreme': 'Extrem'}[level], a, b) for a, b in specials(fields, mons)]
+            for a, b in specials(fields, mons):
+                if rival: # one row for all three teams
+                    for x in STARTERS:
+                        a = re.sub(r'^%s\b' % species('SPECIES_' + x), 'sein Starter' if who.startswith('CORVIN') else 'ihr Starter', a)
+                row = (fields.get('Name', name), {'Normal': 'Normal', 'Hard': 'Schwer', 'Extreme': 'Extrem'}[level], a, b)
+                if row not in special:
+                    special.append(row)
             extra = []
             if fields.get('Double Battle') == 'Yes':
                 extra.append('Doppelkampf')

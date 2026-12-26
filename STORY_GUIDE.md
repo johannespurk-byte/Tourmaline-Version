@@ -48,14 +48,14 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 ### Kapitel 3: MOOSHAIN
 
 1. Über den **INSELPFAD** nach Norden und dann nach Osten: fünf Trainer.
-2. In **MOOSHAIN** steht CORVIN vor der geschlossenen ARENA. Er heilt zuerst dein Team, dann kommt der **Kampf gegen CORVIN**.
+2. In **MOOSHAIN** steht CORVIN vor der geschlossenen ARENA. Er heilt zuerst dein Team, dann kommt der **Kampf gegen CORVIN**. Sein Starter hat eine **Phase**: Ist er angeschlagen, kommt „Plan B“, und er landet leichter Volltreffer.
 3. LINNEA hat auf dich gewettet und schenkt dir das **PokéVial**: Es heilt dein Team überall, so oft du willst. Hast du verloren, gibt CORVIN es dir später.
 4. Rede mit allen im Dorf: **Überreste** bei der Oma, Heilpuder im Kräuterladen, Schutz im MARKT, jeden Tag Beeren.
 5. Zu Hause ist ab jetzt das **Zimmer der Eltern** offen, mit PAPAS Spielkonsole.
 
 ### Kapitel 4: Die PFLANZEN-PRÜFUNG
 
-1. Im Haus **ganz unten rechts** im Dorf wohnt **SILVAN**, der HAINWÄCHTER. Er erklärt die TOTEM-POKéMON. **Kampf gegen SILVAN.**
+1. Im Haus **ganz unten rechts** im Dorf wohnt **SILVAN**, der HAINWÄCHTER. Er erklärt die TOTEM-POKéMON. **Kampf gegen SILVAN.** Sein Mogelbaum lässt in seiner Phase überall Gras wachsen, das es jede Runde heilt.
 2. Danach geben seine zwei TANGELA den Weg in den **BLÜTENWALD** frei, östlich vom Dorf.
 3. Dort findest du die sechs Zutaten und rufst das **Totem-Dressella** (Lösung in [Abschnitt 2](#die-pflanzen-prüfung-im-blütenwald)).
 4. Belohnung: ein **Blattstein** und das **EI des TOTEMS**. Daraus schlüpft ein **schillerndes Lilminip**. Ist kein Platz im Team und in den Boxen, hebt SILVAN es zu Hause auf.
@@ -72,7 +72,7 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 ### Kapitel 6: Der Leuchtturm
 
 1. Vor der ARENA wartet LINNEA: Das Licht am Leuchtturm brennt seit gestern am hellen Tag. Die WINGULL fliegen im Kreis.
-2. Am Ende des **LEUCHTTURMWEGS** ist die Tür zu. Der Wärter OLE macht nicht auf, nur sein VOLBEAT ist zu hören. **Kampf gegen LINNEA**, danach schenkt sie dir eine **Sanftglocke**, und ein greller Blitz lässt das Schloss aufspringen.
+2. Am Ende des **LEUCHTTURMWEGS** ist die Tür zu. Der Wärter OLE macht nicht auf, nur sein VOLBEAT ist zu hören. **Kampf gegen LINNEA** (ihr Schlapor heilt sich in seiner Phase und wird schneller oder stärker), danach schenkt sie dir eine **Sanftglocke**, und ein greller Blitz lässt das Schloss aufspringen.
 3. OLE ist im **Keller** eingesperrt, den Schlüssel hat jemand auf dem Dach. Es geht sechs Etagen hinauf (Lösungen in [Abschnitt 2](#der-leuchtturm)). VOLBEATS Tee im Erdgeschoss heilt dein Team, LINNEA gibt dir zu jedem Rätsel einen Tipp.
 4. **Auf dem Dach:** die Vorstände **SOLARA** und **HELIO** von **TEAM LICHT**. Sie wollen die Nacht von der Welt vertreiben, damit es keine Albträume mehr gibt. In der Lampe steckt ihr **SONNENSPLITTER**. **Kampf gegen SOLARA**, dann heilt LINNEA dein Team, dann **Kampf gegen HELIO**. Auch die beiden haben Phasen: SOLARAS Sonnfel ruft die Sonne, HELIOS Raichu setzt das Dach unter Strom.
 5. Der Splitter bekommt einen Riss, die beiden fliehen auf einem TROPIUS. Zurück bleibt ein **Sonnenstein**. SOLARA erwähnt **LUMEN**, der längst weiß, wo die anderen Lampen sind.
@@ -84,7 +84,7 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 1. **LABOR:** zu spät, die Karte mit allen Leuchttürmen ist gestohlen. CORVIN ist den Dieben schon nach.
 2. **Strand im Westen:** CORVIN hat zwei von ihnen gestellt. **Kampf gegen STELLA.** Danach gibt es ein Sternenstück.
 3. **LABOR:** ZEDER zeigt euch die sieben Leuchttürme von ETERNIA. In ihren Lampen stecken Splitter **desselben Kristalls**. Er schickt euch aufs Festland und gibt dir die **Karte** und 5 Hyperbälle.
-4. **Steg am Südstrand:** Abschied von MAMA und PAPA, dann der letzte Kampf auf der Insel: **CORVIN**. Belohnung: **Münzamulett**.
+4. **Steg am Südstrand:** Abschied von MAMA und PAPA, dann der letzte Kampf auf der Insel: **CORVIN**. Sein Lucario hat auch eine Phase, in Extrem löscht es dabei alle Wertänderungen. Belohnung: **Münzamulett**.
 5. Mit dem Boot geht es nach **PALMERA**.
 
 ### Kapitel 8: Das Festland
@@ -219,6 +219,14 @@ In den Etagen 1, 3 und 5 steht je ein Mitglied von TEAM LICHT.
 | **CORVIN, wenn du Kiemling hast** | MOOSHAIN | Schwer | Meikro 12 (Fokusgurt), Hunduster 12 (Evolith), Sheinux 12 (Leben-Orb), Absol 12 (Expertengurt), Riolu 12 (Schwarzgurt), Farnkitz 13 (Wundersaat) |
 | **CORVIN, wenn du Kiemling hast** | MOOSHAIN | Extrem | Kranoviz 13 (Evolith), Hunduster 13 (Leben-Orb), Luxio 13 (Fokusgurt), Absol 13 (Expertengurt), Lucario 13 (Metallmantel), Hainhorn 14 (Wundersaat) |
 
+**Besonderheiten im Kampf**
+
+| Trainer | Stufe | Wann | Was passiert |
+|---|---|---|---|
+| CORVIN | Normal | sein Starter ab 50 % KP | Energiefokus |
+| CORVIN | Schwer | sein Starter ab 50 % KP | heilt sich um 15 %, Energiefokus, Initiative +1 |
+| CORVIN | Extrem | sein Starter ab 50 % KP | heilt sich um 20 %, Energiefokus, Initiative +1 |
+
 #### MOOSHAIN: die PFLANZEN-PRÜFUNG
 
 | Trainer | Ort | Stufe | Team mit Level |
@@ -229,6 +237,16 @@ In den Etagen 1, 3 und 5 steht je ein Mitglied von TEAM LICHT.
 | FLORA | BLÜTENWALD | alle | Flabébé 11, Sonnkern 11, Eternia-Knospi 12 |
 | TILL | BLÜTENWALD | alle | Strawickl 12, Wommel 12, Toxiped 13 |
 | RUNA | BLÜTENWALD | alle | Sesokitz 12, Geronimatz 12, Fukano 13 |
+
+**Besonderheiten im Kampf**
+
+| Trainer | Stufe | Wann | Was passiert |
+|---|---|---|---|
+| SILVAN | Normal | Mogelbaum ab 50 % KP | Grasfeld (4 Runden) |
+| SILVAN | Schwer | Mogelbaum ab 50 % KP | Grasfeld (5 Runden), heilt sich um 15 %, Verteidigung +1 |
+| SILVAN | Extrem | Mogelbaum würde besiegt | hält einmal mit 1 KP stand |
+| SILVAN | Extrem | Mogelbaum ab 60 % KP | Grasfeld (5 Runden), heilt sich um 15 %, Verteidigung +1 |
+| SILVAN | Extrem | Mogelbaum ab 25 % KP | Bizarroraum (4 Runden) |
 
 #### ARENA VON MOOSHAIN (Käfer): SEIDEN-ORDEN
 
@@ -267,6 +285,16 @@ In den Etagen 1, 3 und 5 steht je ein Mitglied von TEAM LICHT.
 | **LINNEA, wenn du Kiemling hast** | LEUCHTTURMWEG | Normal | Wablu 16, Waaty 16, Marill 16, Reifwolf 16, Schlapor 17 (Sinelbeere) |
 | **LINNEA, wenn du Kiemling hast** | LEUCHTTURMWEG | Schwer | Wablu 17 (Evolith), Waaty 17 (Fokusgurt), Marill 17 (Leben-Orb), Togetic 17 (Überreste), Reifwolf 17 (Expertengurt), Schlapor 18 (Seidenschal) |
 | **LINNEA, wenn du Kiemling hast** | LEUCHTTURMWEG | Extrem | Wablu 18 (Evolith), Waaty 18 (Fokusgurt), Azumarill 18 (Tsitrubeere), Togetic 18 (Überreste), Reifwolf 18 (Leben-Orb), Schlapor 19 (Schlapornit) |
+
+**Besonderheiten im Kampf**
+
+| Trainer | Stufe | Wann | Was passiert |
+|---|---|---|---|
+| LINNEA | Normal | Schlapor ab 50 % KP | heilt sich um 10 %, Initiative +1 |
+| LINNEA | Schwer | Schlapor ab 50 % KP | heilt sich um 20 %, heilt seinen Status, Rückenwind (3 Runden), Angriff +1 |
+| LINNEA | Extrem | Schlapor würde besiegt | hält einmal mit 1 KP stand |
+| LINNEA | Extrem | Schlapor ab 60 % KP | heilt sich um 15 %, heilt seinen Status, Rückenwind (3 Runden), Angriff +1 |
+| LINNEA | Extrem | Schlapor ab 25 % KP | Energiefokus, Initiative +1 |
 
 #### LEUCHTTURM: TEAM LICHT
 
@@ -313,6 +341,16 @@ In den Etagen 1, 3 und 5 steht je ein Mitglied von TEAM LICHT.
 | **CORVIN, wenn du Kiemling hast** | STRAND CORALIA, Süden | Normal | Kranoviz 19, Hunduster 19, Luxio 19, Hainhorn 19, Lucario 20 (Tsitrubeere) |
 | **CORVIN, wenn du Kiemling hast** | STRAND CORALIA, Süden | Schwer | Kranoviz 20 (Evolith), Hunduster 20 (Fokusgurt), Luxio 20 (Expertengurt), Absol 20 (Schattenbrille), Hainhorn 20 (Wundersaat), Lucario 21 (Leben-Orb) |
 | **CORVIN, wenn du Kiemling hast** | STRAND CORALIA, Süden | Extrem | Kranoviz 21 (Evolith), Hundemon 21 (Leben-Orb), Luxio 21 (Fokusgurt), Absol 21 (Expertengurt), Hainhorn 21 (Wundersaat), Lucario 22 (Lucarionit) |
+
+**Besonderheiten im Kampf**
+
+| Trainer | Stufe | Wann | Was passiert |
+|---|---|---|---|
+| CORVIN | Normal | Lucario ab 50 % KP | heilt sich um 10 %, Energiefokus |
+| CORVIN | Schwer | Lucario ab 50 % KP | heilt sich um 20 %, Energiefokus, Initiative +1 |
+| CORVIN | Extrem | Lucario würde besiegt | hält einmal mit 1 KP stand |
+| CORVIN | Extrem | Lucario ab 60 % KP | alle Werte wieder normal, heilt sich um 15 %, Angriff +1, Initiative +1 |
+| CORVIN | Extrem | Lucario ab 25 % KP | Reflektor (3 Runden), Lichtschild (3 Runden) |
 
 #### FESTLAND: der Strand von PALMERA
 
