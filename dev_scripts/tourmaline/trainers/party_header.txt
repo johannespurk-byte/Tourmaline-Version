@@ -1,0 +1,68 @@
+/*
+TOURMALINE: ALLE TRAINER DES SPIELS
+===================================
+Hier stehen alle Trainer von ETERNIA, in der Reihenfolge, in der man ihnen in der Geschichte begegnet:
+
+%CONTENTS%
+
+  Vor jedem Trainer steht kurz, wer das ist. Bosse haben drei Blöcke mit gleichem Namen: Normal, dann "Difficulty: Hard", dann "Difficulty: Extreme".
+  Das LETZTE Pokémon eines Bosses ist seine Signature. Es kommt immer zuletzt (AI: Ace Pokemon) und ist das, das sich mega-entwickelt.
+  Trainer, die noch auf keiner Karte stehen, gehören nicht hierher.
+
+EINEN NEUEN TRAINER ANLEGEN
+  1. Einen Block kopieren und in den passenden Abschnitt setzen. Dem Spiel ist die Reihenfolge egal.
+  2. Ihm einen neuen Namen geben:  === TRAINER_MEIN_NAME ===   (nur A-Z, 0-9 und _)
+  3. make starten. Die Nummer vergibt das Spiel selbst (include/constants/opponents_tourmaline.h).
+  4. Im Skript benutzen:  trainerbattle_single TRAINER_MEIN_NAME, Text_Intro, Text_Verloren
+
+  Platz ist für 4000 neue Trainer. Jeder merkt sich im Spielstand, ob er besiegt ist.
+  Eine vergebene Nummer bleibt für immer gleich, auch wenn ein Block verschoben oder gelöscht wird.
+
+FELDER (Pflicht: Name und Pic)
+  Name, Class, Pic, Gender (Male / Female)
+  Music           Musik beim Ansprechen        Battle Music   Kampfmusik (z. B. MUS_TM_VS_ACE)
+  Items           A / B / C                    Double Battle  Yes / No
+  AI              Check Bad Move / Try To Faint / Basic Trainer / Smart Trainer / Ace Pokemon (das letzte kommt zuletzt)
+  Mugshot         VS-Bild mit Farbe            Difficulty     Hard oder Extreme: zweiter Block mit gleichem Namen
+  Darunter eine Leerzeile, dann jedes Pokémon im Showdown-Format, dazwischen je eine Leerzeile.
+  Ohne Angabe: alle DVs (IVs) 31, keine EVs, Level 100. Alle Felder erklärt der Kopf von trainers.party.
+
+MEHR EINSTELLUNGEN FÜR DEN TRAINER (alle freiwillig, oben bei Name, Class ...)
+  Environment     Kampfhintergrund, auch als "Battle BG:" möglich. Zum Beispiel:
+                  Beach, Forest, Desert, Ash, Snow, Volcano, Puddle, Marsh, Swamp, City, Burial Ground, Ice, Cave, Water,
+                  Sky Pillar, Soaring, Distortion World, Space, Ultra Space, Licht, Eternity,
+                  Arena Normal, Arena Rock, Arena Fight, Arena Electric, Arena Fire, Arena Flying, Arena Psychic, Arena Water,
+                  Arena Grass, Arena Poison, Arena Ground (alle: BATTLE_ENVIRONMENT_... in include/constants/battle.h)
+  Money           Preisgeld, 1 bis 65535
+  Level Scaling   No = die Level bleiben genau so, wie sie hier stehen
+  Text ...        was der Trainer im Kampf sagt:  Text Start: English text | Deutscher Text     (\n = neue Zeile)
+                  Text Start, Text First Critical Hit, Text First Super Effective Hit, Text First Knock Out,
+                  Text Takes Critical Hit, Text Takes Super Effective Hit, Text First Loss,
+                  Text Last Pokemon, Text Last Half HP, Text Last Low HP, Text Mega, Text Z Move, Text Dynamax, Text Tera,
+                  Text Player Last Pokemon, Text Player Last Low HP
+
+MEHR EINSTELLUNGEN FÜR EIN POKéMON (alle freiwillig, bei Ability, Level ...)
+  Pre Status      Poison, Toxic, Burn, Paralysis, Sleep, Freeze, Frostbite oder Daze: So kommt es in den Kampf.
+                  Damit braucht es z. B. für Adrenalin oder Fassade keinen Toxik-Orb und hat das Item frei.
+  Pre HP          1 bis 100: mit so viel Prozent KP fängt es an
+  Stat Boosts     +1 Atk / +2 Spe / -1 Def    Werte, sobald es in den Kampf kommt (Atk, Def, SpA, SpD, Spe, Acc, Eva oder All)
+  Boost Once      Yes = nur beim ersten Mal, nicht nach jedem Einwechseln
+  Boost Text      English | Deutsch           statt "... strotzt vor Kraft!"
+
+  Beispiel:
+    Swellow @ Choice Scarf
+    Ability: Guts
+    Level: 40
+    Pre Status: Burn
+    Stat Boosts: +1 Spe
+    - Facade
+    - Brave Bird
+
+DIE RIVALEN haben für jeden Starter des Spielers ein eigenes Team:
+  ohne Endung = Spieler hat Fernawn,  _FIRE = Spieler hat Kindlup,  _WATER = Spieler hat Gillkin.
+  Welches gilt, sucht das Spiel selbst aus (Tourmaline_GetRivalTeam in src/tourmaline_island.c). Im Skript steht nur der Name ohne Endung.
+  CORVIN hat immer den Starter, der den des Spielers schlägt, LINNEA den dritten.
+  Im LABOR verlernen ihre Starter alle Attacken vom eigenen Typ.
+
+ACHTUNG: dev_scripts/tourmaline/trainers/make_trainers.py --force schreibt diese Datei neu (aus own.py). Wer hier von Hand ändert, startet es nicht mehr.
+*/

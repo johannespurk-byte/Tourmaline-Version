@@ -307,10 +307,11 @@ Zu den bisherigen Farben Lila, Grün, Pink, Blau und Gelb kommen elf neue: **Bra
 
 | Trainer | Farbe |
 |---|---|
+| SILVAN (Hainwächter) | Grün |
 | SERICA (Arena 1) | Lila |
 | LINNEA | Pink |
 | CORVIN | Navy |
-| Admins und Bosse von Team Licht und Team Eternity | eigene Farben (siehe Abschnitt 9) |
+| SOLARA und HELIO (Team Licht) | Sand |
 
 **Für Entwickler:** Einen Mugshot bekommt ein Trainer in `src/data/trainers_tourmaline.party` mit einer Zeile wie `Mugshot: Gold`. Erlaubt sind die Farben oben auf Englisch (`Purple`, `Green`, `Pink`, `Blue`, `Yellow`, `Brown`, `Gold`, `Silver`, `Red`, `Orange`, `White`, `Black`, `Light Blue`, `Dark Green`, `Bronze`, `Platinum`). Das Banner erzeugt `dev_scripts/tourmaline/make_mugshot_gfx.py`.
 
@@ -360,9 +361,9 @@ Tourmaline hat zwei eigene Schurken-Teams:
 | Farben | Weiß und Gold | Schwarz und Violett |
 | Logo im Kampfübergang | eine Sonne | ein Unendlich-Zeichen |
 | Trainerklassen | TEAM LICHT, LICHT ADMIN, LICHT BOSS | ETERNITY, ETERN. ADMIN, ETERN. BOSS |
-| Rüpel | `TRAINER_LICHT_GRUNT_1`, `_2` | `TRAINER_ETERNITY_GRUNT_1`, `_2` |
-| Admins | Solara (Mugshot Orange), Helio (Gelb) | Nyx (Lila) |
-| Boss | Lumen (Gold) | Aeon (Schwarz) |
+| Rüpel | Philo, Aurora, Lux, Stella | noch keine |
+| Admins | Solara, Helio (Mugshot Sand) | noch keine |
+| Boss | Lumen (wird bisher nur erwähnt) | noch keiner |
 | Kampfhintergrund | goldene Bühne | violette Bühne |
 
 Jedes Team hat außerdem:
@@ -371,7 +372,7 @@ Jedes Team hat außerdem:
 - Overworld-Figuren (Rüpel männlich und weiblich, Boss) mit eigener Palette: `OBJ_EVENT_GFX_LICHT_GRUNT_M`, `_F`, `OBJ_EVENT_GFX_LICHT_LEADER` und die Gegenstücke mit `ETERNITY`,
 - eigene Rüpel- und Boss-Musik (siehe Abschnitt 8).
 
-Den ersten Auftritt hat **Team Licht** im Leuchtturm (Abschnitt 13): Rüpel auf den Etagen, Solara und Helio auf dem Dach. Team Eternity ist fertig angelegt, steht aber **noch auf keiner Karte**. Für einen Kampf setzt man im Skript einer Karte z. B. `trainerbattle_single TRAINER_ETERNITY_GRUNT_1, Text_Intro, Text_Niederlage` ein.
+Den ersten Auftritt hat **Team Licht** im Leuchtturm (Abschnitt 13): Rüpel auf den Etagen, Solara und Helio auf dem Dach. Von Team Eternity gibt es Grafiken, Klassen und Musik, aber **noch keine Trainer**: In der Trainer-Datei stehen nur Trainer, gegen die man im Spiel wirklich kämpft. Wenn das Team auftreten soll, legt man seine Trainer dort neu an (Abschnitt 12).
 
 Die Grafiken erzeugt `dev_scripts/tourmaline/make_teams_gfx.py`. Die Trainerbilder und Figuren sind umgefärbte Team-Aqua- und Team-Magma-Figuren. Die Overworld-Figur des Licht-Bosses basiert auf Troy.
 
@@ -516,9 +517,23 @@ Alle Trainer haben Teams, die zu ihrer Klasse und zum Ort passen. Jedes Pokémon
 
 Der erste Kampf im LABOR bleibt in jedem Modus klein.
 
+**Die Signature-Pokémon.** Das letzte Pokémon eines Bosses ist seine Signature. Es kommt immer zuletzt, geht mit Werte-Boosts in den Kampf und ist das Pokémon, das sich mega-entwickelt:
+
+| Boss | Signature | In Extreme |
+|---|---|---|
+| Silvan, Hainwächter | Mogelbaum | Mogelbaum (vor Arena 1 gibt es keine Mega-Entwicklung) |
+| Corvin in Mooshain | sein Starter | sein Starter (vor Arena 1) |
+| Serica, 1. Arenaleiterin | Skaraborn | **Mega-Skaraborn** |
+| Linnea am Leuchtturm | Schlapor | **Mega-Schlapor** |
+| Solara | Sonnfel | **Mega-Sonnfel** |
+| Helio | Raichu | **Mega-Raichu X** |
+| Corvin am Südstrand | Lucario | **Mega-Lucario** |
+
+Hard hat erst ab Arena 3 Mega-Entwicklungen, auf der Insel also noch keine.
+
 ### Für Entwickler: Was in der Trainer-Datei geht
 
-Die Teams stehen in `src/data/trainers_tourmaline.party`. `src/data/trainers.party` enthält nur noch den leeren Trainer 0, den das Spiel braucht. Neben den bekannten Feldern gibt es:
+Die Teams stehen in `src/data/trainers_tourmaline.party`, in der Reihenfolge der Geschichte. Oben in der Datei steht ein Inhaltsverzeichnis, vor jedem Trainer ein Satz, wer das ist. `src/data/trainers.party` enthält nur noch den leeren Trainer 0, den das Spiel braucht. Neben den bekannten Feldern gibt es:
 
 **Beim Trainer** (oben, bei `Name`, `Class` …)
 
@@ -553,7 +568,7 @@ Stat Boosts: +1 Spe
 
 Tippfehler meldet `make` mit der Zeile. Der Code dazu: `tools/trainerproc/main.c` und `src/tourmaline/trainer_extras.c`.
 
-**Achtung:** Erzeugt werden die Teams von `dev_scripts/tourmaline/trainers/make_trainers.py --force`. Das Skript **überschreibt** beide Dateien, auch Änderungen von Hand. Welche Pokémon zu wem passen, steht in `pools.py`, die eigenen Trainer der Insel und des Festlands in `own.py`. `check_trainers.py` prüft, ob alles erlaubt ist.
+**Achtung:** Erzeugt wird die Datei von `dev_scripts/tourmaline/trainers/make_trainers.py --force`. Das Skript **überschreibt** sie, auch Änderungen von Hand. Wer welche Pokémon hat, steht in `own.py`: jeder Trainer in einer Zeile, das letzte Pokémon ist die Signature, mit `HERACROSS@HERACRONITE` entwickelt es sich mega. Attacken, Fähigkeiten, EVs und Items sucht das Skript aus; einzelne kann man unter `MOVES` festlegen. `check_trainers.py` prüft, ob alles erlaubt ist.
 
 ## 13. Die Geschichte der Insel
 
