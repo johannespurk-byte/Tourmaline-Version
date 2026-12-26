@@ -8,6 +8,7 @@ from make_trainers import *
 
 bad, uses, moves, items = [], collections.Counter(), collections.Counter(), collections.Counter()
 modes = collections.defaultdict(set)
+normal_top = {}
 for path in FILES:
     for name, head, mons, tail in split(path)[1]:
         text = None
@@ -21,7 +22,20 @@ for path in FILES:
         if len({line(m['species']) for m in mons}) < len(mons) and not name.startswith('ISLE_'):
             bad.append(where + ': one line twice')
         held = [m['item'] for m in mons if m['item']]
-        if mode == 'Extreme' and (len(held) < len(mons) or len(set(held)) < len(held)):
+        boss_, first = is_boss(name, head), max(m['level'] for m in mons) < 8
+        if boss_ and not first and mode != 'Normal':
+            top = normal_top[name]
+            if len(mons) != 6:
+                bad.append(where + ': %d instead of 6 POKeMON' % len(mons))
+            stones = [m for m in mons if m['item'] in STONES]
+            if len(stones) != (third_gym(name, top) if mode == 'Hard' else first_gym(name, top)):
+                bad.append(where + ': Mega Stones %s' % [m['item'] for m in stones])
+            bad += [where + ': %s cannot use %s' % (m['species'], m['item']) for m in stones if m['item'] not in [i for _, i in SPECIES[m['species']]['mega']]]
+        if boss_ and mode == 'Normal':
+            normal_top[name] = max(m['level'] for m in mons)
+            if not first and len(mons) != count_normal(name, normal_top[name]):
+                bad.append(where + ': %d POKeMON' % len(mons))
+        if boss_ and mode != 'Normal' and (len(held) < len(mons) or len(set(held)) < len(held)):
             bad.append(where + ': items %s' % held)
         for m in mons:
             n = m['species']
@@ -41,7 +55,7 @@ for path in FILES:
                 bad.append('%s: %s has not the ability %s' % (where, n, m['ability']))
             if m['item'] and m['item'] not in ITEMS:
                 bad.append('%s: no item %s' % (where, m['item']))
-            if mode != 'Normal' and set(m['iv']) != {31} or mode == 'Extreme' and sum(m['evs']) < 500:
+            if set(m['iv']) != {31} or boss_ and mode != 'Normal' and sum(m['evs']) < 500:
                 bad.append('%s: %s IVs %s EVs %s' % (where, n, m['iv'], m['evs']))
 for (n, b), v in modes.items():
     if b and len(v) != 3:

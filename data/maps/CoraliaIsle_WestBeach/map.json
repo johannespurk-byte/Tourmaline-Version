@@ -32,6 +32,7 @@
   ],
   "object_events": [
     {
+      "local_id": "LOCALID_WEST_PALOSSAND",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(PALOSSAND)",
       "x": 13,
       "y": 18,
@@ -134,6 +135,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "CoraliaIsle_WestBeach_EventScript_Sandygast1",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_WEST_LICHT_M",
+      "graphics_id": "OBJ_EVENT_GFX_LICHT_GRUNT_M",
+      "x": 12,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CoraliaIsle_WestBeach_EventScript_Thieves",
+      "flag": "FLAG_TEMP_HIDE_LICHT"
+    },
+    {
+      "local_id": "LOCALID_WEST_LICHT_F",
+      "graphics_id": "OBJ_EVENT_GFX_LICHT_GRUNT_F",
+      "x": 14,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CoraliaIsle_WestBeach_EventScript_Thieves",
+      "flag": "FLAG_TEMP_HIDE_LICHT"
+    },
+    {
+      "local_id": "LOCALID_WEST_CORVIN",
+      "graphics_id": "OBJ_EVENT_GFX_CORVIN",
+      "x": 13,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CoraliaIsle_WestBeach_EventScript_Thieves",
+      "flag": "FLAG_TEMP_HIDE_CORVIN"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY",

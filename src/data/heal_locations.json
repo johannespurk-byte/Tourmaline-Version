@@ -385,6 +385,16 @@
       "map": "MAP_MOSSGROVE_TRIAL_WOODS",
       "x": 5,
       "y": 20
+    },
+    {
+      "id": "HEAL_LOCATION_PALMERA",
+      "map": "MAP_PALMERA",
+      "x": 7,
+      "y": 30,
+      "respawn_map": "MAP_PALMERA_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_PALMERA_NURSE",
+      "respawn_x": 7,
+      "respawn_y": 4
     }
   ]
 }

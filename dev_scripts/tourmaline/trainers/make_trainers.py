@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 """Tourmaline: works over the teams of ALL trainers in trainers.party and trainers_tourmaline.party.
      python3 dev_scripts/tourmaline/trainers/make_trainers.py --force
-   Normal trainers: one team for all three modes, POKeMON that fit to their class, always four moves.
-   Important trainers (is_boss): three teams. NORMAL: four moves; HARD: all IVs 31, four moves, the best ability;
-   EXTREME: tournament sets with the best item, all IVs 31 and full EVs.
+   Everybody: four moves, all IVs 31, a fitting ability.
+   Normal trainers: one team for all three modes, POKeMON that fit to their class.
+   Important trainers (is_boss): three teams.
+     NORMAL   four POKeMON before the first GYM, five after it, six from the second GYM LEADER on
+     HARD     always six (but not in the laboratory) with full EVs and an item; from the third GYM on one that Mega Evolves
+     EXTREME  the same with better POKeMON, tournament sets and one level more; Mega Evolution from the first GYM LEADER on
+     The strongest one gets raised stats when it enters the battle ("Stat Boosts:"), from NORMAL to EXTREME more of them.
+   POKeMON that only become strong with a status ("GUTS", "POISON HEAL" ...) start with it ("Pre Status:").
+   Teams that are chosen by hand, the Mega Evolutions and which POKeMON come first: own.py. Lists for the classes: pools.py.
    What the teams were before stands in original.json; the script always starts from there. It OVERWRITES both files:
    whoever has changed teams by hand must not run it again (therefore --force)."""
 import collections
@@ -14,6 +20,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from teams import *
 import pools
+from own import NEW, GONE, MEGA, COOL, DULL
 for _d in (pools.CLASS, pools.BOSS):
     for _k in _d:
         _d[_k] = ' '.join(real(p) for p in _d[_k].split())
@@ -23,6 +30,8 @@ ORIGINAL = os.path.join(HERE, 'original.json')
 STAT = ('HP', 'Atk', 'Def', 'SpA', 'SpD', 'Spe')
 BOSS_CLASS = {'Leader', 'Elite Four', 'Champion', 'Rival', 'Aqua Admin', 'Magma Admin', 'Magma Leader', 'Aqua Leader', 'Salon Maiden', 'Dome Ace', 'Palace Maven', 'Arena Tycoon', 'Factory Head', 'Pike Queen',
               'Pyramid King', 'Licht Admin', 'Licht Leader', 'Eternity Admin', 'Eternity Leader', 'Grove Warden', 'Pkmn Trainer 1'}
+STONES = {i for s in SPECIES.values() for _, i in s['mega']}
+PRE_STATUS = dict(GUTS='Burn', FLARE_BOOST='Burn', POISON_HEAL='Toxic', TOXIC_BOOST='Toxic', QUICK_FEET='Paralysis', MARVEL_SCALE='Burn')
 KEEP = ('ISLE_SERICA', 'ISLE_SILVAN')       # their moves were written by hand and only get completed
 NEVER = set('MAGIKARP DITTO WOBBUFFET WYNAUT UNOWN SMEARGLE BELDUM METAPOD KAKUNA SILCOON CASCOON SHEDINJA ABRA COSMOG FEEBAS_ BURMY KRICKETOT_'.split())
 ISLE_SIZE = 3
@@ -124,6 +133,7 @@ def fillers(base, cls, name, level, core):
             v += max(0, bst(e) - limit(level)) * .1 + max(0, .72 * limit(level) - bst(e)) * .03 + pick(base + p, 100) * .015
             if p.endswith('_ETERNIA'):
                 v += .3
+            v += 3 if line(p) in DULL else -.6 if line(p) in COOL else .6
             return v
         p = min(pool, key=value)
         pool = [q for q in pool if line(q) != line(p)]
@@ -191,13 +201,19 @@ def write_mon(m):
     out = [name]
     if m.get('ability'):
         out.append('Ability: ' + nice(m['ability'], 'ABILITY'))
-    out += ['Level: %d' % m['level'], 'IVs: ' + ' / '.join('%d %s' % (m['iv'], s) for s in STAT)]
+    out += ['Level: %d' % m['level'], 'IVs: ' + ' / '.join('31 ' + s for s in STAT)]
     if m.get('evs'):
         out.append('EVs: ' + ' / '.join('%d %s' % (v, s) for v, s in zip(m['evs'], STAT) if v))
     if m.get('ball'):
         out.append('Ball: ' + m['ball'])
     if m.get('shiny'):
         out.append('Shiny: ' + m['shiny'])
+    if m.get('status'):
+        out.append('Pre Status: ' + m['status'])
+    if m.get('boosts'):
+        out.append('Stat Boosts: ' + ' / '.join('+%d %s' % (v, k) for k, v in m['boosts']))
+        if m.get('once'):
+            out.append('Boost Once: Yes')
     out.append(m['nature'] + ' Nature')
     return '\n'.join(out + ['- ' + nice(x, 'MOVE') for x in m['moves']])
 
@@ -206,8 +222,8 @@ def write(name, head, mons):
     return '=== TRAINER_%s ===\n%s\n\n%s' % (name, '\n'.join(head), ''.join(write_mon(m) + '\n\n' for m in mons))
 
 
-def equip(species, levels, mode, iv, doubles, given={}, items='none'):
-    """complete POKeMON for a team"""
+def equip(species, levels, mode, doubles, given={}, items='none', mega=None, status=False):
+    """complete POKeMON for a team. mega: this one Mega Evolves; status: some may start with a status"""
     out, taken, used_items = [], set(), set()
     for i, (n, l) in enumerate(zip(species, levels)):
         g = given.get(n, {})
@@ -216,7 +232,9 @@ def equip(species, levels, mode, iv, doubles, given={}, items='none'):
         if g.get('keep') != 'all':
             learns = {x for k in lineage(n) for x in [y for _, y in SPECIES[k]['level']] + SPECIES[k]['teach'] + SPECIES[k]['egg']}
             own = [x for x in own if x in learns]
-        m = dict(species=n, level=l, iv=iv)
+        m = dict(species=n, level=l)
+        if g.get('item') in STONES:
+            g = dict(g, item=None)
         if mode == 'Extreme':
             t = None if len(own) >= 3 else tournament(n, l)
             if t:
@@ -229,19 +247,24 @@ def equip(species, levels, mode, iv, doubles, given={}, items='none'):
                 moves = select(n, l, mode, a, taken, own)
                 m['nature'], m['evs'], wish = own and g.get('nature') or nature(n, moves, a), evs(n, moves, a), None
             m['item'] = best_item(n, moves, a, used_items, wish, l, g.get('item'))
-            if l < 8:                             # the very first battle
-                m['item'] = 'ORAN_BERRY'
-            used_items.add(m['item'])
         else:
             moves = select(n, l, mode, a, taken, own, doubles)
             m['nature'] = own and g.get('nature') or nature(n, moves, a)
             last = i == len(species) - 1
-            if items == 'hard':
-                w = g.get('item') or ('SITRUS_BERRY' if last else boost(n, moves, a) or 'ORAN_BERRY')
-                m['item'] = next(x for x in (w, boost(n, moves, a), 'LUM_BERRY', 'ORAN_BERRY', 'LEFTOVERS', None) if x not in used_items)
-                used_items.add(m['item'])
+            if mode == 'Hard':
+                m['evs'] = evs(n, moves, a)
+                m['item'] = best_item(n, moves, a, used_items, None, l, g.get('item'))
             elif items == 'ace' and last:
                 m['item'] = g.get('item') or ('SITRUS_BERRY' if l >= 20 else 'ORAN_BERRY')
+        if mode != 'Normal' and l < 8:            # the very first battle
+            m['item'] = 'ORAN_BERRY'
+        if n == mega:
+            m['item'] = stone(n, moves, a)
+        if status and l >= 14 and a in PRE_STATUS and m.get('item') not in STONES:
+            m['status'] = PRE_STATUS[a]
+            if m.get('item') in ('FLAME_ORB', 'TOXIC_ORB'):
+                m['item'] = next(x for x in ('LIFE_ORB', 'LEFTOVERS', 'EXPERT_BELT', 'LUM_BERRY', 'SITRUS_BERRY') if x not in used_items and x != 'LUM_BERRY')
+        used_items.add(m.get('item'))
         if SLEEP & set(moves):
             taken.add('sleep')
         m['ability'], m['moves'] = a, moves
@@ -250,6 +273,24 @@ def equip(species, levels, mode, iv, doubles, given={}, items='none'):
                 m[k] = g[k]
         out.append(m)
     return out
+
+
+def stone(n, moves, a):
+    """the Mega Stone of this POKeMON that fits to its moves"""
+    kind = role(n, moves, a)[0]
+    return max(SPECIES[n]['mega'], key=lambda f: SPECIES[f[0]]['stats'][1 if kind == 'PHYSICAL' else 3] - 50 * f[0].endswith('_Z') if f[0] in SPECIES else 0)[1]
+
+
+def raised(m, mode, first):
+    """"Stat Boosts:" for the strongest POKeMON of an important trainer"""
+    n, moves = m['species'], m['moves']
+    hit = 'Atk' if role(n, moves, m['ability'])[0] == 'PHYSICAL' else 'SpA'
+    _, _, d, _, sd, sp = SPECIES[n]['stats']
+    guard = 'Def' if d <= sd else 'SpD'
+    if first:
+        return
+    m['boosts'] = dict(Normal=[(guard, 1)], Hard=[(hit, 1), (guard, 1)], Extreme=[(hit, 1), ('Def', 1), ('SpD', 1), ('Spe', 1)])[mode]
+    m['once'] = mode != 'Extreme'
 
 
 def set_head(head, key, value):
@@ -265,13 +306,14 @@ def main():
         json.dump({f: [d[0], [list(b) for b in d[1]]] for f, d in data.items()}, open(ORIGINAL, 'w'), indent=0)
     now, data = data, json.load(open(ORIGINAL))
     for f in FILES:                                  # trainers that were written later: their first teams are kept as well
-        old = {b[0] for b in data[f][1]}
+        old = {b[0] for b in data[f][1]} | set(NEW) | set(GONE)
         for i, b in enumerate(now[f][1]):
             if b[0] not in old:
                 k = max([j for j, o in enumerate(data[f][1]) if o[0] == now[f][1][i - 1][0]], default=len(data[f][1]) - 1)
                 data[f][1].insert(k + 1, list(b))
                 data[f][1][k][3] = now[f][1][i - 1][3]
     json.dump(data, open(ORIGINAL, 'w'), indent=0)
+    by_hand(data)
     count = collections.Counter()
     for path in FILES:
         intro, blocks = data[path]
@@ -301,15 +343,39 @@ def main():
     print(dict(count))
 
 
+def by_hand(data):
+    """puts the trainers of own.py into the list and takes out those that are gone"""
+    blocks = data[FILES[1]][1]
+    for name, (head, mons, top) in NEW.items():
+        mons = [m.partition('@') for m in mons.split()]
+        mons = [dict(species=real(m), item=i or None, ability=None, nature=None, nick=None, gender=None, level=top if k == len(mons) - 1 else top - 1, moves=[], ball=None, shiny=None, iv=[], evs=[]) for k, (m, _, i) in enumerate(mons)]
+        at = [i for i, b in enumerate(blocks) if b[0] == name]
+        where = at[0] if at else 1 + max(i for i, b in enumerate(blocks) if b[0].startswith('ISLE_CORVIN' if 'CORVIN' in name else 'ISLE_' if name.startswith('ISLE') else ('ISLE_', 'PALMERA_')))
+        tail = ''.join(blocks[i][3] for i in at)
+        if not at:                                   # the comment behind the last one stays behind the new one
+            tail, blocks[where - 1][3] = blocks[where - 1][3], ''
+        blocks[:] = [b for b in blocks if b[0] != name]
+        blocks.insert(where, [name, list(head), mons, tail])
+    for i in range(len(blocks) - 1, -1, -1):
+        if blocks[i][0] in GONE:
+            if blocks[i][3]:
+                blocks[i - 1][3] += blocks[i][3]
+            del blocks[i]
+
+
 def normal(name, base, cls, head, mons, double):
     top = max(m['level'] for m in mons)
     own = sorted(mons, key=lambda m: m['level'])
-    if not name.startswith('ISLE_'):                 # on the isle the people talk about their POKeMON: all of them stay
+    isle = name.startswith(('ISLE_', 'PALMERA_'))
+    if not isle:                                     # on the isle the people talk about their POKeMON: all of them stay
         own = unique(own)
+        mine = {line(p) for p in pools.CLASS.get(cls, '').split() if p in SPECIES}
+        fits = [m for m in own if line(m['species']) not in DULL and (line(m['species']) in mine or not mine)]
+        own = fits[-2:] or own[-1:]                  # the best two of their old team, the others come from the lists
     own = [m for m in own if enough(evolve(m['species'], top, base), top)]
     team = [evolve(m['species'], m['level'] if m['level'] > top - 6 else top - 1, base) for m in own]
     n = max(size(top, cls), len(team), 2)
-    if name.startswith('ISLE_'):
+    if isle:
         n = max(len(team), 2 if top < 13 else 3)
     team = [m for i, m in enumerate(team) if m not in team[i + 1:]]
     fill = fillers(base, cls, name, top, {line(m) for m in team})
@@ -324,12 +390,11 @@ def normal(name, base, cls, head, mons, double):
             maps[k][line(m)] += 1
     levels = [top if i == len(team) - 1 else max(top - 1 - (i == 0 and len(team) > 3), 2) for i in range(len(team))]
     good = cls in ('Cooltrainer', 'Cooltrainer 2', 'Expert', 'Dragon Tamer', 'Winstrate')
-    iv = (8 if top < 10 else 12 if top < 20 else 16 if top < 30 else 20) + 4 * good
     head = [l if not l.startswith('AI:') else 'AI: ' + ('Smart Trainer' if good or 'Smart' in l else 'Check Bad Move / Try To Faint' if top < 10 else 'Basic Trainer') for l in head]
     info = {}
     for m in own:
         info[evolve(m['species'], top, base)] = dict(nick=m['nick'], ball=m['ball'], shiny=m['shiny'])
-    return head, equip(team, levels, 'Normal', iv, double, info, 'ace' if top >= 25 or good else 'none')
+    return head, equip(team, levels, 'Normal', double, info, 'ace' if top >= 25 or good else 'none', status=good)
 
 
 def boss(name, base, cls, head, modes, double):
@@ -339,7 +404,7 @@ def boss(name, base, cls, head, modes, double):
         head.append('AI: Smart Trainer')
     keep = name.startswith(KEEP)
     top = max(m['level'] for m in modes['Normal'])
-    written = 'Hard' in modes
+    raw = 'Hard' in modes or keep or name.startswith('ISLE_') and name not in NEW   # their species were chosen for this level
     first = top < 8                                  # the battles in the laboratory: one against one in every mode
     prev = None
     for mode in ('Normal', 'Hard', 'Extreme'):
@@ -348,10 +413,10 @@ def boss(name, base, cls, head, modes, double):
         if src:
             l = [m['level'] for m in src]
             own = unique(src) if not keep else src
-            team = [evolve(m['species'], m['level'], base) if not (written or keep or name.startswith('ISLE')) else m['species'] for m in own]
+            team = [evolve(m['species'], m['level'], base) if not raw else m['species'] for m in own]
             order = {m: i for i, m in enumerate(team)}
             team = [m for i, m in enumerate(team) if line(m) not in {line(x) for x in team[i + 1:]}]
-            info = {t: dict(moves=m['moves'], item=m['item'], keep='all' if keep else 'good' if mode != 'Normal' else '', ability=m['ability'], nature=m['nature'], nick=m['nick'], gender=m['gender'], ball=m['ball'], shiny=m['shiny']) for t, m in zip([evolve(m['species'], m['level'], base) if not (written or keep or name.startswith('ISLE')) else m['species'] for m in own], own)}
+            info = {t: dict(moves=m['moves'], item=m['item'], keep='all' if keep else 'good' if mode != 'Normal' else '', ability=m['ability'], nature=m['nature'], nick=m['nick'], gender=m['gender'], ball=m['ball'], shiny=m['shiny']) for t, m in zip([evolve(m['species'], m['level'], base) if not raw else m['species'] for m in own], own)}
             hi = max(l)
             n = len(src)
         else:
@@ -359,16 +424,65 @@ def boss(name, base, cls, head, modes, double):
             team = [evolve(m, hi, base) for m in prev]
             n = len(prev) + (0 if first else 1)
             info = {evolve(m['species'], hi, base): dict(item=m['item'] if (m['item'] or '').endswith('ITE') else None, keep='', nick=m['nick'], gender=m['gender'], ball=m['ball'], shiny=m['shiny']) for m in modes['Normal']}
-        if mode == 'Extreme' and not first:
-            n = max(n, 4 if hi < 15 else 5 if hi < 25 else 6)
-        n = min(n, 6)
-        team = team_boss(base, cls, team, hi, n, base)
+        n = 1 if first else 6 if mode != 'Normal' else count_normal(name, top)
+        if len(team) > n:                            # the strongest ones stay
+            team = team[-n:]
+        better = hi + (4 if mode == 'Extreme' and not first and not keep else 0)
+        team = [evolve(m, better, base) if not keep else m for m in team]
+        info = {**{evolve(k, better, base) if not keep else k: v for k, v in info.items()}, **info}
+        team = team_boss(base, cls, team, better, n, base)
+        mega = None
+        if mode == 'Hard' and third_gym(name, top) or mode == 'Extreme' and first_gym(name, top):
+            team, mega = with_mega(name, team, better)
         prev = team
         k = len(team)
         levels = sorted(l)[-k:] if src and len(src) == k else [hi if i == k - 1 else max(hi - 1 - (i < k - 3 and hi > 30 and mode == 'Normal'), 2) for i in range(k)]
-        iv = dict(Normal=6 if top < 8 else 12 if top < 14 else 20, Hard=31, Extreme=31)[mode]
-        h = head + ([] if mode == 'Normal' else ['Difficulty: ' + mode])
-        yield mode, equip(team, levels, mode, iv, double, info, 'ace' if mode == 'Normal' and top >= 14 else 'hard' if mode == 'Hard' and not first else 'none'), h
+        h = [l for l in head if not l.startswith('Text ')] + ['Difficulty: ' + mode] if mode != 'Normal' else head
+        out = equip(team, levels, mode, double, info, 'ace' if mode == 'Normal' and top >= 14 else 'none', mega, True)
+        raised(out[-1], mode, first or mode == 'Normal' and top < 14)
+        yield mode, out, h
+
+
+def count_normal(name, top):
+    """how many POKeMON an important trainer has in NORMAL"""
+    if name.startswith('ISLE_'):
+        return 5 if first_gym(name, top) else 4
+    return 4 if top < 14 else 6
+
+
+def first_gym(name, top):
+    """from the first GYM LEADER on: SERICA and everybody after her"""
+    return top >= (17 if name.startswith('ISLE_') else 14)
+
+
+def third_gym(name, top):
+    """from the third GYM on (BRAWLY); the isle comes before it"""
+    return top >= 19 and not name.startswith('ISLE_')
+
+
+def with_mega(name, team, level):
+    """a team in which exactly one POKeMON can Mega Evolve: the one of own.py, else one of the team, else one of its types"""
+    can = lambda n: SPECIES[n]['mega'] and '_MEGA' not in n
+    wish = next((MEGA[k] for k in sorted(MEGA, key=len, reverse=True) if name.startswith(k)), None)
+    if wish in team:
+        return team, wish
+    mine = [n for n in team if can(n)]
+    if mine and not wish:
+        return team, mine[-1]
+    reach = lambda n: evolve(line(n), level, n) == n or n in [t for k, p, t in SPECIES[PRE.get(n, n)]['evo'] if k != 'EVO_LEVEL'] or n not in PRE
+    if wish and not reach(wish):
+        if mine:
+            return team, mine[-1]
+        wish = None
+    if not wish:
+        kinds = collections.Counter(t for m in team for t in SPECIES[m]['types'])
+        pool = [n for n in SPECIES if can(n) and plain(n) and reach(n) and line(n) not in {line(m) for m in team}]
+        wish = max(pool, key=lambda n: (sum(min(kinds[t], 3) for t in SPECIES[n]['types']) / len(SPECIES[n]['types']), pick(name + n, 1000)))
+    same = [i for i, m in enumerate(team) if line(m) == line(wish)]
+    i = same[0] if same else min(range(len(team) - 1), key=lambda i: bst(team[i])) if len(team) > 1 else 0
+    team = team[:i] + team[i + 1:]
+    team.insert(len(team) - 1, wish)
+    return team, wish
 
 
 if __name__ == '__main__':

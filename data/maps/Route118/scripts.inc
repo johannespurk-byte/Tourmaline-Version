@@ -244,7 +244,7 @@ Route118_EventScript_Deandre::
 	end
 
 Route118_Text_StevenQuestions:
-	tm_de 4145
+	tm_de 4306
 	.string "{TM_NAME}STEVEN: Hi, {PLAYER}{KUN}!\p"
 	.string "It's me, STEVEN!\n"
 	.string "We met in the cave near DEWFORD.\p"
@@ -263,34 +263,34 @@ Route118_Text_StevenQuestions:
 	.string "again somewhere.$"
 
 Route118_Text_YouAgreeGoodRodIsGood:
-	tm_de 4151
+	tm_de 4312
 	.string "Hmm!\n"
 	.string "A GOOD ROD is really good!\p"
 	.string "Wouldn't you agree?$"
 
 Route118_Text_IdenticalMindsTakeThis:
-	tm_de 4132
+	tm_de 4293
 	.string "Hmm!\n"
 	.string "We're of identical minds!\p"
 	.string "Hmm!\n"
 	.string "Take this GOOD ROD!$"
 
 Route118_Text_TryYourLuckFishing:
-	tm_de 4147
+	tm_de 4308
 	.string "Wherever there's water, try your luck\n"
 	.string "at fishing.$"
 
 Route118_Text_DontYouLikeToFish:
-	tm_de 4131
+	tm_de 4292
 	.string "Don't you like to fish?$"
 
 Route118_Text_TryCatchingMonWithGoodRod:
-	tm_de 4146
+	tm_de 4307
 	.string "Try catching all sorts of POKéMON\n"
 	.string "with your GOOD ROD.$"
 
 Route118_Text_CanCrossRiversWithSurf:
-	tm_de 4117
+	tm_de 4278
 	.string "Even if there isn't a boat, you can\n"
 	.string "cross rivers and the sea if you have\l"
 	.string "a POKéMON that knows SURF.\p"
@@ -298,12 +298,12 @@ Route118_Text_CanCrossRiversWithSurf:
 	.string "much!$"
 
 Route118_Text_RouteSignMauville:
-	tm_de 4144
+	tm_de 4305
 	.string "ROUTE 118\n"
 	.string "{LEFT_ARROW} MAUVILLE CITY$"
 
 Route118_Text_RouteSign119:
-	tm_de 4143
+	tm_de 4304
 	.string "ROUTE 118\n"
 	.string "{UP_ARROW} ROUTE 119$"
 

@@ -555,6 +555,8 @@ enum
     OBJ_EVENT_GFX_SILVAN, // leads the first totem trial
     OBJ_EVENT_GFX_SERICA, // leader of the GYM in MOSSGROVE
     OBJ_EVENT_GFX_TM_TOTEM_EGG, // what totem LILLIGANT leaves behind
+    OBJ_EVENT_GFX_LICHT_ADMIN_M, // HELIO
+    OBJ_EVENT_GFX_LICHT_ADMIN_F, // SOLARA
 
     NUM_OBJ_EVENT_GFX,
 };
@@ -818,6 +820,8 @@ enum
 #define OBJ_EVENT_PAL_TAG_SILVAN               0x1243
 #define OBJ_EVENT_PAL_TAG_SERICA               0x1244
 #define OBJ_EVENT_PAL_TAG_TM_TOTEM_EGG         0x1245
+#define OBJ_EVENT_PAL_TAG_LICHT_ADMIN_M        0x1246
+#define OBJ_EVENT_PAL_TAG_LICHT_ADMIN_F        0x1247
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 

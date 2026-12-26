@@ -20,6 +20,7 @@
 #define MAX_MON_MOVES 4
 #define MAX_MON_TAGS 32
 #define STARTING_STATUS_COUNT 64
+#define MAX_TRAINER_TEXTS 16
 
 struct String
 {
@@ -100,6 +101,30 @@ struct Pokemon
     struct String tags[MAX_MON_TAGS];
     int tags_n;
     int tags_line;
+
+    // Tourmaline
+    struct String pre_status;
+    int pre_status_line;
+
+    int pre_hp;
+    int pre_hp_line;
+
+    int stat_boosts[7]; // Atk, Def, Spe, SpA, SpD, Acc, Eva
+    int stat_boosts_line;
+
+    bool boost_once;
+    int boost_once_line;
+
+    struct String boost_text;
+    int boost_text_line;
+};
+
+// Tourmaline: "Text ...:" of a trainer
+struct TrainerText
+{
+    const char *slide;
+    struct String text;
+    int line;
 };
 
 struct Trainer
@@ -172,6 +197,19 @@ struct Trainer
 
     enum MultiParty multi_team;
     int multi_team_line;
+
+    // Tourmaline
+    struct String environment;
+    int environment_line;
+
+    int money;
+    int money_line;
+
+    bool level_scaling;
+    int level_scaling_line;
+
+    struct TrainerText texts[MAX_TRAINER_TEXTS];
+    int texts_n;
 };
 
 static bool is_empty_string(struct String s)
@@ -1024,6 +1062,105 @@ static bool token_human_identifiers(struct Parser *p, const struct Token *t, str
     return true;
 }
 
+// Tourmaline: '+2 Atk / +1 Spe / -1 Def'
+static bool token_stat_boosts(struct Parser *p, const struct Token *t, int *boosts)
+{
+    static const char *const names[7] = { "Atk", "Def", "Spe", "SpA", "SpD", "Acc", "Eva" };
+    struct Source source = {
+        .path = p->source->path,
+        .buffer = p->source->buffer,
+        .buffer_n = t->end,
+    };
+    struct Parser p_ = {
+        .source = &source,
+        .location = t->location,
+        .offset = t->begin,
+    };
+    for (;;)
+    {
+        int value, stat;
+        bool negative = false;
+        struct Token name;
+
+        skip_whitespace(&p_);
+        if (match_exact(&p_, "-"))
+            negative = true;
+        else if (match_exact(&p_, "+"))
+            ;
+        if (!match_int(&p_, &value) || value < 1 || value > 6)
+            return set_parse_error(p, p_.location, "expected a number of stages from -6 to +6");
+        skip_whitespace(&p_);
+        struct SourceLocation stat_location = p_.location;
+        if (!match_identifier(&p_, &name))
+            return set_parse_error(p, stat_location, "expected 'Atk', 'Def', 'Spe', 'SpA', 'SpD', 'Acc' or 'Eva'");
+        if (is_literal_token(&name, "All"))
+        {
+            for (stat = 0; stat < 5; stat++)
+                boosts[stat] = negative ? -value : value;
+        }
+        else
+        {
+            for (stat = 0; stat < 7; stat++)
+            {
+                if (is_literal_token(&name, names[stat]))
+                    break;
+            }
+            if (stat == 7)
+                return set_parse_error(p, stat_location, "expected 'Atk', 'Def', 'Spe', 'SpA', 'SpD', 'Acc', 'Eva' or 'All'");
+            boosts[stat] = negative ? -value : value;
+        }
+        skip_whitespace(&p_);
+        if (match_eof(&p_))
+            return true;
+        if (!match_exact(&p_, "/"))
+            return set_parse_error(p, p_.location, "expected '/' or newline");
+    }
+}
+
+// Tourmaline: the texts a trainer can say in battle, see 'enum TrainerSlideType'
+static const struct { const char *key; const char *slide; } trainer_texts[] =
+{
+    { "Text Start", "BEFORE_FIRST_TURN" },
+    { "Text First Critical Hit", "ATTACKER_LANDS_FIRST_CRITICAL_HIT" },
+    { "Text First Super Effective Hit", "ATTACKER_LANDS_FIRST_SUPER_EFFECTIVE_HIT" },
+    { "Text First Knock Out", "ATTACKER_FAINTS_FIRST_MON" },
+    { "Text Takes Critical Hit", "DEFENDER_TAKES_FIRST_CRITICAL_HIT" },
+    { "Text Takes Super Effective Hit", "DEFENDER_TAKES_FIRST_SUPER_EFFECTIVE_HIT" },
+    { "Text First Loss", "DEFENDER_LOSES_FIRST_MON" },
+    { "Text Last Pokemon", "SELF_LAST_SWITCHIN" },
+    { "Text Last Half HP", "SELF_LAST_HALF_HP" },
+    { "Text Last Low HP", "SELF_LAST_LOW_HP" },
+    { "Text Mega", "SELF_MEGA_EVOLUTION" },
+    { "Text Z Move", "SELF_Z_MOVE" },
+    { "Text Dynamax", "SELF_DYNAMAX" },
+    { "Text Tera", "SELF_TERA" },
+    { "Text Player Last Pokemon", "OPPONENT_LAST_SWITCHIN" },
+    { "Text Player Last Low HP", "OPPONENT_LAST_LOW_HP" },
+};
+
+static const char *trainer_text_slide(const struct Token *key)
+{
+    for (int i = 0; i < (int)(sizeof(trainer_texts) / sizeof(trainer_texts[0])); i++)
+    {
+        if (is_literal_token(key, trainer_texts[i].key))
+            return trainer_texts[i].slide;
+    }
+    return NULL;
+}
+
+// Tourmaline: 'English | German'
+static bool token_text(struct Parser *p, const struct Token *t, struct String *text)
+{
+    for (int i = t->begin; i < t->end; i++)
+    {
+        unsigned char c = t->source->buffer[i];
+        if (c == '"' || c == '$')
+            return set_parse_error(p, t->location, "'\"' and '$' are not possible in a text");
+    }
+    *text = token_string(t);
+    return true;
+}
+
 static bool token_int(struct Parser *p, const struct Token *t, int *i)
 {
     char *end;
@@ -1358,9 +1495,51 @@ static bool parse_trainer(struct Parser *p, const struct Parsed *parsed, struct 
             if (!token_multi_team_type(p, &value, &trainer->multi_team))
                 any_error = !show_parse_error(p);
         }
+        else if (is_literal_token(&key, "Environment") || is_literal_token(&key, "Battle BG"))
+        {
+            if (trainer->environment_line)
+                any_error = !set_show_parse_error(p, key.location, "duplicate 'Environment'");
+            trainer->environment_line = value.location.line;
+            trainer->environment = token_string(&value);
+        }
+        else if (is_literal_token(&key, "Money"))
+        {
+            if (trainer->money_line)
+                any_error = !set_show_parse_error(p, key.location, "duplicate 'Money'");
+            trainer->money_line = value.location.line;
+            if (!token_int(p, &value, &trainer->money))
+                any_error = !show_parse_error(p);
+            else if (trainer->money < 1 || trainer->money > 65535)
+                any_error = !set_show_parse_error(p, value.location, "'Money' must be from 1 to 65535");
+        }
+        else if (is_literal_token(&key, "Level Scaling"))
+        {
+            if (trainer->level_scaling_line)
+                any_error = !set_show_parse_error(p, key.location, "duplicate 'Level Scaling'");
+            trainer->level_scaling_line = value.location.line;
+            if (!token_bool(p, &value, &trainer->level_scaling))
+                any_error = !show_parse_error(p);
+        }
+        else if (trainer_text_slide(&key))
+        {
+            const char *slide = trainer_text_slide(&key);
+            for (int i = 0; i < trainer->texts_n; i++)
+            {
+                if (trainer->texts[i].slide == slide)
+                    any_error = !set_show_parse_error(p, key.location, "duplicate text");
+            }
+            if (trainer->texts_n < MAX_TRAINER_TEXTS)
+            {
+                struct TrainerText *text = &trainer->texts[trainer->texts_n++];
+                text->slide = slide;
+                text->line = value.location.line;
+                if (!token_text(p, &value, &text->text))
+                    any_error = !show_parse_error(p);
+            }
+        }
         else
         {
-            any_error = !set_show_parse_error(p, key.location, "expected one of 'Name', 'Class', 'Pic', 'Back Pic', 'Gender', 'Music', 'Battle Music', 'Items', 'Battle Type', 'Difficulty', 'Bag Use', 'Party Size', 'Multi Party', 'Pool Rules', 'Pool Pick Functions', 'Pool Prune' or 'AI'");
+            any_error = !set_show_parse_error(p, key.location, "expected one of 'Name', 'Class', 'Pic', 'Back Pic', 'Gender', 'Music', 'Battle Music', 'Items', 'Battle Type', 'Difficulty', 'Bag Use', 'Party Size', 'Multi Party', 'Pool Rules', 'Pool Pick Functions', 'Pool Prune', 'Environment', 'Money', 'Level Scaling', 'Text ...' or 'AI'");
         }
     }
     if (!trainer->pic_line && !trainer->macro_line)
@@ -1540,9 +1719,52 @@ static bool parse_trainer(struct Parser *p, const struct Parsed *parsed, struct 
                 if (!token_human_identifiers(p, &value, pokemon->tags, &pokemon->tags_n, MAX_MON_TAGS))
                     any_error = !show_parse_error(p);
             }
+            else if (is_literal_token(&key, "Pre Status"))
+            {
+                if (pokemon->pre_status_line)
+                    any_error = !set_show_parse_error(p, key.location, "duplicate 'Pre Status'");
+                pokemon->pre_status_line = value.location.line;
+                pokemon->pre_status = token_string(&value);
+            }
+            else if (is_literal_token(&key, "Pre HP"))
+            {
+                if (pokemon->pre_hp_line)
+                    any_error = !set_show_parse_error(p, key.location, "duplicate 'Pre HP'");
+                pokemon->pre_hp_line = value.location.line;
+                if (value.end > value.begin && value.source->buffer[value.end - 1] == '%')
+                    value.end--;
+                if (!token_int(p, &value, &pokemon->pre_hp))
+                    any_error = !show_parse_error(p);
+                else if (pokemon->pre_hp < 1 || pokemon->pre_hp > 100)
+                    any_error = !set_show_parse_error(p, value.location, "'Pre HP' must be from 1 to 100 percent");
+            }
+            else if (is_literal_token(&key, "Stat Boosts"))
+            {
+                if (pokemon->stat_boosts_line)
+                    any_error = !set_show_parse_error(p, key.location, "duplicate 'Stat Boosts'");
+                pokemon->stat_boosts_line = value.location.line;
+                if (!token_stat_boosts(p, &value, pokemon->stat_boosts))
+                    any_error = !show_parse_error(p);
+            }
+            else if (is_literal_token(&key, "Boost Once"))
+            {
+                if (pokemon->boost_once_line)
+                    any_error = !set_show_parse_error(p, key.location, "duplicate 'Boost Once'");
+                pokemon->boost_once_line = value.location.line;
+                if (!token_bool(p, &value, &pokemon->boost_once))
+                    any_error = !show_parse_error(p);
+            }
+            else if (is_literal_token(&key, "Boost Text"))
+            {
+                if (pokemon->boost_text_line)
+                    any_error = !set_show_parse_error(p, key.location, "duplicate 'Boost Text'");
+                pokemon->boost_text_line = value.location.line;
+                if (!token_text(p, &value, &pokemon->boost_text))
+                    any_error = !show_parse_error(p);
+            }
             else
             {
-                any_error = !set_show_parse_error(p, key.location, "expected one of 'EVs', 'IVs', 'Ability', 'Level', 'Ball', 'Happiness', 'Nature', 'Shiny', 'Dynamax Level', 'Gigantamax', or 'Tera Type'");
+                any_error = !set_show_parse_error(p, key.location, "expected one of 'EVs', 'IVs', 'Ability', 'Level', 'Ball', 'Happiness', 'Nature', 'Shiny', 'Dynamax Level', 'Gigantamax', 'Tera Type', 'Tags', 'Pre Status', 'Pre HP', 'Stat Boosts', 'Boost Once' or 'Boost Text'");
             }
         }
 
@@ -1818,6 +2040,39 @@ static void fprint_species(FILE *f, const char *prefix, struct String s)
     }
 }
 
+// Tourmaline: 'English | German' -> COMPOUND_STRING("{TM_DE}English$German")
+static void fprint_text(FILE *f, struct String s)
+{
+    int bar = -1;
+    for (int i = 0; i < s.string_n; i++)
+    {
+        if (s.string[i] == '|')
+            bar = i;
+    }
+    if (bar < 0)
+    {
+        fprintf(f, "COMPOUND_STRING(\"");
+        fprint_string(f, s);
+    }
+    else
+    {
+        struct String en = { s.string, bar };
+        struct String de = { s.string + bar + 1, s.string_n - bar - 1 };
+        while (en.string_n > 0 && en.string[en.string_n - 1] == ' ')
+            en.string_n--;
+        while (de.string_n > 0 && de.string[0] == ' ')
+        {
+            de.string++;
+            de.string_n--;
+        }
+        fprintf(f, "COMPOUND_STRING(\"{TM_DE}");
+        fprint_string(f, en);
+        fprintf(f, "$");
+        fprint_string(f, de);
+    }
+    fprintf(f, "\")");
+}
+
 static void fprint_trainers(const char *output_path, FILE *f, struct Parsed *parsed)
 {
     fprintf(f, "//\n");
@@ -1938,6 +2193,39 @@ static void fprint_trainers(const char *output_path, FILE *f, struct Parsed *par
             else
                 fprint_constant(f, "MUS_TM_VS", trainer->battle_music);
             fprintf(f, ",\n");
+        }
+
+        if (!is_empty_string(trainer->environment))
+        {
+            fprintf(f, "#line %d\n", trainer->environment_line);
+            fprintf(f, "        .environment = 1 + ");
+            fprint_constant(f, "BATTLE_ENVIRONMENT", trainer->environment);
+            fprintf(f, ",\n");
+        }
+
+        if (trainer->money_line)
+        {
+            fprintf(f, "#line %d\n", trainer->money_line);
+            fprintf(f, "        .money = %d,\n", trainer->money);
+        }
+
+        if (trainer->level_scaling_line && !trainer->level_scaling)
+        {
+            fprintf(f, "#line %d\n", trainer->level_scaling_line);
+            fprintf(f, "        .noLevelScaling = TRUE,\n");
+        }
+
+        if (trainer->texts_n > 0)
+        {
+            fprintf(f, "        .texts = (const struct TrainerText[])\n        {\n");
+            for (int i = 0; i < trainer->texts_n; i++)
+            {
+                fprintf(f, "#line %d\n", trainer->texts[i].line);
+                fprintf(f, "            { TRAINER_SLIDE_%s, ", trainer->texts[i].slide);
+                fprint_text(f, trainer->texts[i].text);
+                fprintf(f, " },\n");
+            }
+            fprintf(f, "            { TRAINER_SLIDE_NONE, NULL },\n        },\n");
         }
 
         if (!is_empty_string(trainer->mugshot))
@@ -2184,6 +2472,35 @@ static void fprint_trainers(const char *output_path, FILE *f, struct Parsed *par
                     fprint_constant(f, "MON_POOL_TAG", pokemon->tags[i]);
                 }
                 fprintf(f, ",\n");
+            }
+
+            if (!is_empty_string(pokemon->pre_status))
+            {
+                fprintf(f, "#line %d\n", pokemon->pre_status_line);
+                fprintf(f, "            .preStatus = ");
+                fprint_constant(f, "PRE_STATUS", pokemon->pre_status);
+                fprintf(f, ",\n");
+            }
+
+            if (pokemon->pre_hp_line)
+            {
+                fprintf(f, "#line %d\n", pokemon->pre_hp_line);
+                fprintf(f, "            .preHp = %d,\n", pokemon->pre_hp);
+            }
+
+            if (pokemon->stat_boosts_line)
+            {
+                fprintf(f, "#line %d\n", pokemon->stat_boosts_line);
+                fprintf(f, "            .boosts = &(const struct TrainerMonBoosts) { .stages = { ");
+                for (int i = 0; i < 7; i++)
+                    fprintf(f, "%d, ", pokemon->stat_boosts[i]);
+                fprintf(f, "}, .once = %s", pokemon->boost_once ? "TRUE" : "FALSE");
+                if (pokemon->boost_text_line)
+                {
+                    fprintf(f, ", .text = ");
+                    fprint_text(f, pokemon->boost_text);
+                }
+                fprintf(f, " },\n");
             }
 
             if (pokemon->moves_n > 0)

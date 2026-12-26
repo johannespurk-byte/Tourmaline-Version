@@ -9,18 +9,18 @@ MtPyre_4F_EventScript_Tasha::
 	end
 
 MtPyre_4F_Text_TashaIntro:
-	tm_de 2709
+	tm_de 2788
 	.string "I love all things horrifying…\n"
 	.string "It's like a disease…\p"
 	.string "When I'm here…\n"
 	.string "I shiver with fear…$"
 
 MtPyre_4F_Text_TashaDefeat:
-	tm_de 2708
+	tm_de 2787
 	.string "Losing, I dislike…$"
 
 MtPyre_4F_Text_TashaPostBattle:
-	tm_de 2710
+	tm_de 2789
 	.string "I want to see dreadful things…\n"
 	.string "I can't leave…\p"
 	.string "Stay…\n"

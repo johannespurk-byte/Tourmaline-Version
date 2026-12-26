@@ -162,6 +162,30 @@ const u16 gMetatileAttributes_TmLightLamp[] = INCBIN_U16("data/tilesets/secondar
 const u16 gMetatiles_TmLightLampDay[] = INCBIN_U16("data/tilesets/secondary/tm_light_lamp_day/metatiles.bin");
 const u16 gMetatileAttributes_TmLightLampDay[] = INCBIN_U16("data/tilesets/secondary/tm_light_lamp_day/metatile_attributes.bin");
 
+const u16 gMetatiles_TmLightEngine[] = INCBIN_U16("data/tilesets/secondary/tm_light_engine/metatiles.bin");
+const u16 gMetatileAttributes_TmLightEngine[] = INCBIN_U16("data/tilesets/secondary/tm_light_engine/metatile_attributes.bin");
+
+const u16 gMetatiles_TmLightOil[] = INCBIN_U16("data/tilesets/secondary/tm_light_oil/metatiles.bin");
+const u16 gMetatileAttributes_TmLightOil[] = INCBIN_U16("data/tilesets/secondary/tm_light_oil/metatile_attributes.bin");
+
+const u16 gMetatiles_TmLightSignal[] = INCBIN_U16("data/tilesets/secondary/tm_light_signal/metatiles.bin");
+const u16 gMetatileAttributes_TmLightSignal[] = INCBIN_U16("data/tilesets/secondary/tm_light_signal/metatile_attributes.bin");
+
+const u16 gMetatiles_TmPalmeraBeach[] = INCBIN_U16("data/tilesets/secondary/tm_palmera_beach/metatiles.bin");
+const u16 gMetatileAttributes_TmPalmeraBeach[] = INCBIN_U16("data/tilesets/secondary/tm_palmera_beach/metatile_attributes.bin");
+
+const u16 gMetatiles_TmPalmera[] = INCBIN_U16("data/tilesets/secondary/tm_palmera/metatiles.bin");
+const u16 gMetatileAttributes_TmPalmera[] = INCBIN_U16("data/tilesets/secondary/tm_palmera/metatile_attributes.bin");
+
+const u16 gMetatiles_TmPalmHut1[] = INCBIN_U16("data/tilesets/secondary/tm_palm_hut1/metatiles.bin");
+const u16 gMetatileAttributes_TmPalmHut1[] = INCBIN_U16("data/tilesets/secondary/tm_palm_hut1/metatile_attributes.bin");
+
+const u16 gMetatiles_TmPalmHut2[] = INCBIN_U16("data/tilesets/secondary/tm_palm_hut2/metatiles.bin");
+const u16 gMetatileAttributes_TmPalmHut2[] = INCBIN_U16("data/tilesets/secondary/tm_palm_hut2/metatile_attributes.bin");
+
+const u16 gMetatiles_TmPalmHut3[] = INCBIN_U16("data/tilesets/secondary/tm_palm_hut3/metatiles.bin");
+const u16 gMetatileAttributes_TmPalmHut3[] = INCBIN_U16("data/tilesets/secondary/tm_palm_hut3/metatile_attributes.bin");
+
 const u16 gMetatiles_BrendansMaysHouse[] = INCBIN_U16("data/tilesets/secondary/brendans_mays_house/metatiles.bin");
 const u16 gMetatileAttributes_BrendansMaysHouse[] = INCBIN_U16("data/tilesets/secondary/brendans_mays_house/metatile_attributes.bin");
 

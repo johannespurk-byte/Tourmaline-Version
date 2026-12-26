@@ -167,6 +167,13 @@ BattleScript_TourmalineBossMessage::
 	bossmessage
 	goto BattleScript_TourmalineBossEnd
 
+@ "Stat Boosts:" in a party file: a trainer's Pokémon enters the battle with raised stats
+BattleScript_TourmalineTrainerBoost::
+	playanimation BS_SCRIPTING, B_ANIM_STATS_CHANGE, sB_ANIM_ARG1
+	waitanimation
+	bossmessage
+	return
+
 @ it is beaten; its fainting follows
 BattleScript_TourmalineBossVictory::
 	bossstep BOSS_STEP_VICTORY_ANIM, BattleScript_TourmalineBossVictoryMessage

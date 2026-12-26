@@ -119,7 +119,7 @@ VictoryRoad_1F_EventScript_Katelynn::
 	end
 
 VictoryRoad_1F_Text_WallyNotGoingToLoseAnymore:
-	tm_de 5849
+	tm_de 6010
 	.string "{TM_NAME}WALLY: Hi! {PLAYER}!\p"
 	.string "I bet you're surprised to see me here!\p"
 	.string "I made it all the way here, and it's\n"
@@ -132,92 +132,92 @@ VictoryRoad_1F_Text_WallyNotGoingToLoseAnymore:
 	.string "Okay… Here I come!$"
 
 VictoryRoad_1F_Text_WallyEntranceDefeat:
-	tm_de 5847
+	tm_de 6008
 	.string "Wow!\n"
 	.string "{PLAYER}, you are strong, after all!$"
 
 VictoryRoad_1F_Text_WallyPostEntranceBattle:
-	tm_de 5851
+	tm_de 6012
 	.string "{TM_NAME}WALLY: I couldn't beat you today,\n"
 	.string "{PLAYER}, but one of these days, I'll\l"
 	.string "catch up to you!$"
 
 VictoryRoad_1F_Text_WallyIntro:
-	tm_de 5848
+	tm_de 6009
 	.string "{TM_NAME}WALLY: Hi! {PLAYER}!\p"
 	.string "I've gotten stronger since that last\n"
 	.string "time! I wanted to show you, {PLAYER}!\p"
 	.string "Okay… Here I come!$"
 
 VictoryRoad_1F_Text_WallyDefeat:
-	tm_de 5846
+	tm_de 6007
 	.string "Wow!\n"
 	.string "{PLAYER}, you are strong, after all!$"
 
 VictoryRoad_1F_Text_WallyPostBattle:
-	tm_de 5850
+	tm_de 6011
 	.string "{TM_NAME}WALLY: I couldn't beat you this time,\n"
 	.string "too… But one of these days, {PLAYER},\l"
 	.string "I'm going to catch up to you…\p"
 	.string "And challenge the POKéMON LEAGUE!$"
 
 VictoryRoad_1F_Text_EdgarIntro:
-	tm_de 5829
+	tm_de 5990
 	.string "I've made it this far a couple times,\n"
 	.string "but the last stretch is so long…$"
 
 VictoryRoad_1F_Text_EdgarDefeat:
-	tm_de 5828
+	tm_de 5989
 	.string "My dream ends here again…$"
 
 VictoryRoad_1F_Text_EdgarPostBattle:
-	tm_de 5830
+	tm_de 5991
 	.string "You've made it this far. Keep the\n"
 	.string "momentum going and become the\l"
 	.string "CHAMPION! If anyone can, it's you!$"
 
 VictoryRoad_1F_Text_AlbertIntro:
-	tm_de 5826
+	tm_de 5987
 	.string "I didn't come all this way to lose now.\n"
 	.string "That possibility doesn't exist!$"
 
 VictoryRoad_1F_Text_AlbertDefeat:
-	tm_de 5825
+	tm_de 5986
 	.string "Impossible…\n"
 	.string "I lost?$"
 
 VictoryRoad_1F_Text_AlbertPostBattle:
-	tm_de 5827
+	tm_de 5988
 	.string "I lost here…\p"
 	.string "That means I lack the qualifications\n"
 	.string "to become the CHAMPION…$"
 
 VictoryRoad_1F_Text_HopeIntro:
-	tm_de 5832
+	tm_de 5993
 	.string "This seemingly infinite and harsh road\n"
 	.string "lives up to its name of VICTORY.$"
 
 VictoryRoad_1F_Text_HopeDefeat:
-	tm_de 5831
+	tm_de 5992
 	.string "Your battle style is fantastic…$"
 
 VictoryRoad_1F_Text_HopePostBattle:
-	tm_de 5833
+	tm_de 5994
 	.string "You seem to have the potential for\n"
 	.string "becoming the CHAMPION.$"
 
 VictoryRoad_1F_Text_QuincyIntro:
-	tm_de 5841
+	tm_de 6002
 	.string "What is the VICTORY ROAD?\n"
 	.string "I'll tell you if you win!$"
 
 VictoryRoad_1F_Text_QuincyDefeat:
-	tm_de 5840
+	tm_de 6001
 	.string "Okay!\n"
 	.string "Well done!$"
 
 VictoryRoad_1F_Text_QuincyPostBattle:
-	tm_de 5842
+	tm_de 6003
 	.string "Getting through here safely--that's\n"
 	.string "the final test for any TRAINER aiming\l"
 	.string "to become the POKéMON CHAMPION.\p"
@@ -225,15 +225,15 @@ VictoryRoad_1F_Text_QuincyPostBattle:
 	.string "ROAD.$"
 
 VictoryRoad_1F_Text_KatelynnIntro:
-	tm_de 5835
+	tm_de 5996
 	.string "I have nothing to say to anyone\n"
 	.string "that's come this far. Come on!$"
 
 VictoryRoad_1F_Text_KatelynnDefeat:
-	tm_de 5834
+	tm_de 5995
 	.string "This is a disgrace…$"
 
 VictoryRoad_1F_Text_KatelynnPostBattle:
-	tm_de 5836
+	tm_de 5997
 	.string "Humph, go right on ahead.\n"
 	.string "See if I care.$"

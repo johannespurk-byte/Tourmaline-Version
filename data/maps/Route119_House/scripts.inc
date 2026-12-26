@@ -16,7 +16,7 @@ Route119_House_EventScript_Wingull::
 	end
 
 Route119_House_Text_RumorAboutCaveOfOrigin:
-	tm_de 4152
+	tm_de 4313
 	.string "I heard about a cave called the CAVE\n"
 	.string "OF ORIGIN.\p"
 	.string "People rumor that the spirits of\n"
@@ -24,6 +24,6 @@ Route119_House_Text_RumorAboutCaveOfOrigin:
 	.string "something like that really happen?$"
 
 Route119_House_Text_Wingull:
-	tm_de 4153
+	tm_de 4314
 	.string "{TM_NAME}WINGULL: Pihyoh!$"
 

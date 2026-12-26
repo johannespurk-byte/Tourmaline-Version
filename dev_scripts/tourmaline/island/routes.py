@@ -8,6 +8,8 @@ from lab import movements
 import trial
 import gym
 import lighthouse
+import finale
+import mainland
 
 world = mw.main()
 walk, far = world.check()
@@ -24,25 +26,26 @@ BEACH_MUSIC, FOREST_MUSIC = 'MUS_TM_CORALIA_BEACH', 'MUS_TM_CORALIA_FOREST'
 problems, taken = [], {}
 
 
-def outdoor(name, objects, signs, warps=(), coords=(), section='MAPSEC_CORALIA_ISLE', music=MUSIC, kind='ROUTE'):
+def outdoor(name, objects, signs, warps=(), coords=(), section='MAPSEC_CORALIA_ISLE', music=MUSIC, kind='ROUTE', on=None):
     """objects and signs come with positions in the world"""
-    x0, y0, w, h, _, layout = mw.MAPS[name]
+    land, world_, far_, walk_ = on or (mw, world, far, walk)       # the isle or the mainland
+    x0, y0, w, h, _, layout = land.MAPS[name]
     for o in objects:
         c = o['x'], o['y']
         free = o['script'] in ('0x0', '@Fire', '@Seat')          # lights, the fire and those who sit on the logs
-        if mw.map_of(*c) != name or not free and (c not in far or c in taken):
-            problems.append('%s: %s at %s (solid %s)' % (name, o['graphics_id'], c, world.solid[c[1]][c[0]]))
-        taken[c] = o
+        if land.map_of(*c) != name or not free and (c not in far_ or (land, c) in taken):
+            problems.append('%s: %s at %s (solid %s)' % (name, o['graphics_id'], c, world_.solid[c[1]][c[0]]))
+        taken[land, c] = o
     for o in signs:
         c = o['x'], o['y']
-        if mw.map_of(*c) != name or not {(c[0] + i, c[1] + j) for i, j in ((0, 1), (0, -1), (1, 0), (-1, 0), (0, 0))} & walk:
+        if land.map_of(*c) != name or not {(c[0] + i, c[1] + j) for i, j in ((0, 1), (0, -1), (1, 0), (-1, 0), (0, 0))} & walk_:
             problems.append('%s: sign %s at %s' % (name, o.get('script', o.get('item')), c))
     for o in list(objects) + list(signs) + list(warps) + list(coords):
         o['x'] -= x0
         o['y'] -= y0
     con = []
-    for d, n in mw.CONNECTIONS[name]:
-        r = mw.MAPS[n]
+    for d, n in land.CONNECTIONS[name]:
+        r = land.MAPS[n]
         con.append(dict(map=IDS[n], offset=r[1] - y0 if d in ('left', 'right') else r[0] - x0, direction=d))
     write_map(name, layout, warps, objects, signs, True, music, section, kind, con, coords)
 
@@ -135,7 +138,7 @@ def shop(script, items, face=True):
 
 
 def gate(name, line, script, state=1):
-    """nobody without a POKéMON (state 1) or without having beaten LINNEA at the lighthouse (state 3) gets past these cells"""
+    """nobody without a POKéMON gets past these cells"""
     x0, y0 = mw.MAPS[name][:2]
     return [dict(type='trigger', x=x, y=y, elevation=3, var='VAR_CORALIA_ROUTES', var_value=str(state), script=script) for x, y in line if (x, y) in walk]
 
@@ -153,7 +156,7 @@ BACK = '''
 
 NORTH = [(x, 50) for x in range(26, 66)]                 # the way to the INLAND PATH
 if mw.GROVE_DOORS['center'] in world.reach((44, 61), True, True, closed=NORTH):
-    raise SystemExit('there is a way to MOSSGROVE past LINNEA')
+    raise SystemExit('there is a way to MOSSGROVE without a POKéMON')
 
 # ------------------------------------------------------------------ the village on the shore
 
@@ -172,7 +175,7 @@ outdoor(ISLE, [
     sign(*S['village'], '@SignVillage'), sign(*S['trail'], '@SignTrail'), sign(*S['coast'], '@SignCoast'), sign(*S['lab'], '@SignLab'), sign(26 + mw.VX, 19 + mw.VY, '@Mailbox')] +
     many([(fx + i, fy + j) for i in range(3) for j in range(3) if (i, j) != (1, 1)], '@Fountain'),
     [warp(*D['home'], KITCHEN, 1), warp(*D['blue'], H1, 0), warp(*D['mint'], H2, 0), warp(*D['gold'], H3, 0), warp(*D['lab'], lab.LAB, 0)],
-    gate(ISLE, NORTH, '@NotNorth') + gate(ISLE, NORTH, '@LinneaFirst', 3) + gate(ISLE, [(64, y) for y in range(51, 82)], '@NotEast'), kind='TOWN')
+    gate(ISLE, NORTH, '@NotNorth') + gate(ISLE, [(64, y) for y in range(51, 82)], '@NotEast'), kind='TOWN')
 write_scripts(ISLE, r'''
 @@_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
@@ -191,20 +194,16 @@ write_scripts(ISLE, r'''
 	setobjectmovementtype LOCALID_CORALIA_GIRL, MOVEMENT_TYPE_LOOK_AROUND
 	return
 ''' + lab.VILLAGE_FRAME + lab.village_scene() + r'''
-@ VAR_CORALIA_ROUTES  0: saved on the old isle (see Tourmaline_LeaveOldIsland), 1: no POKéMON yet, 2: both routes are open,
-@ 3: only the way to the lighthouse is open, LINNEA is waiting there
+@ VAR_CORALIA_ROUTES  0: saved on the old isle (see Tourmaline_LeaveOldIsland), 1: no POKéMON yet, 2: both routes are open
 CoraliaIsle_EventScript_CheckRoutes::
 	setvar VAR_CORALIA_ROUTES, 1
 	call_if_set FLAG_SYS_POKEMON_GET, CoraliaIsle_EventScript_OpenRoutes
-	goto_if_ne VAR_CORALIA_LAB, 3, Common_EventScript_NopReturn
-	goto_if_defeated TRAINER_ISLE_LINNEA, Common_EventScript_NopReturn
-	setvar VAR_CORALIA_ROUTES, 3
 	return
 
 CoraliaIsle_EventScript_OpenRoutes::
 	setvar VAR_CORALIA_ROUTES, 2
 	return
-''' + BACK % ('NotNorth', 'NoPokemonYet', 'CoraliaIsle_Movement_Down') + BACK % ('LinneaFirst', 'LinneaFirst', 'CoraliaIsle_Movement_Down') + BACK % ('NotEast', 'NoPokemonYet', 'CoraliaIsle_Movement_Left') + r'''
+''' + BACK % ('NotNorth', 'NoPokemonYet', 'CoraliaIsle_Movement_Down') + BACK % ('NotEast', 'NoPokemonYet', 'CoraliaIsle_Movement_Left') + r'''
 CoraliaIsle_Movement_Down:
 	walk_down
 	step_end
@@ -216,8 +215,6 @@ CoraliaIsle_Movement_Left:
     ('SignLab', "PROF. CEDAR's LAB\\p“Curious? Come in!”", "LABOR VON PROF. ZEDER\\p“Neugierig? Dann herein!”"),
     ('NoPokemonYet', "Something rustled in the tall grass ahead…\\pIt's too dangerous without a POKéMON! PROF. CEDAR has one for you.\\pThe LAB is the white house with the dome, south of the fountain.",
      "Da vorn hat es im hohen Gras geraschelt…\\pOhne eigenes POKéMON ist das zu gefährlich! PROF. ZEDER hat eins für dich.\\pDas LABOR ist das weiße Haus mit der Kuppel, südlich vom Brunnen."),
-    ('LinneaFirst', "Wait! LINNEA is waiting for you at the lighthouse, and you promised to drop by!\\pThe way there leads east, along the coast. Afterwards, there's still time for the INLAND PATH.",
-     "Halt! LINNEA wartet am Leuchtturm auf dich, und du wolltest doch vorbeikommen!\\pDer Weg dorthin führt nach Osten, die Küste entlang. Danach ist immer noch Zeit für den INSELPFAD."),
     ('Girl', "SKITTY always chases its own tail! It has never caught it, though.", "ENECO jagt immer seinen eigenen Schwanz! Erwischt hat es ihn aber noch nie."),
     ('Skitty', "SKITTY: Meeow?", "ENECO: Miiiau?"),
     ('Woman', "Every house here has flowers at its windows. The whole village smells of them in summer!", "Bei uns hat jedes Haus Blumen am Fenster. Im Sommer duftet das ganze Dorf danach!"),
@@ -236,7 +233,7 @@ CoraliaIsle_Movement_Left:
 
 px, py = mw.PALOSSAND
 faces = {c: 'FACE_' + ('RIGHT' if c[0] < px - 1 else 'LEFT' if c[0] > px + 1 else 'DOWN') for c in mw.SANDYGAST}
-outdoor(WEST, [mon('PALOSSAND', px, py, 'FACE_DOWN', '@Palossand')] + [mon('SANDYGAST', *c, faces[c], '@Sandygast%d' % (i % 3 + 1)) for i, c in enumerate(mw.SANDYGAST)] + [
+outdoor(WEST, [mon('PALOSSAND', px, py, 'FACE_DOWN', '@Palossand', local='LOCALID_WEST_PALOSSAND')] + [mon('SANDYGAST', *c, faces[c], '@Sandygast%d' % (i % 3 + 1)) for i, c in enumerate(mw.SANDYGAST)] + finale.west_objects() + [
     obj('LITTLE_BOY', 13, 69, 'FACE_UP', '@Boy'),
     obj('CAMPER', 20, 66, 'LOOK_AROUND', '@Surfer'),
     obj('FISHERMAN', 7, 74, 'FACE_LEFT', '@Fisherman'),
@@ -249,7 +246,9 @@ outdoor(WEST, [mon('PALOSSAND', px, py, 'FACE_DOWN', '@Palossand')] + [mon('SAND
     section='MAPSEC_CORALIA_BEACH', music=BEACH_MUSIC)
 write_scripts(WEST, r'''
 @@_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
 	.byte 0
+''' + finale.west_code() + movements() + r'''
 
 @ Nobody fights here: the POKéMON of the sand castle only want to be admired
 ''' + cry('Palossand', 'PALOSSAND') + ''.join(cry('Sandygast%d' % i, 'SANDYGAST') for i in (1, 2, 3)) + talk('Boy', 'Surfer', 'Fisherman', 'Beauty', 'Tuber') +
@@ -275,6 +274,7 @@ write_scripts(WEST, r'''
 	releaseall
 	end
 ''', [
+] + finale.WEST_TEXTS + [
     ('Palossand', "PALOSSAND: Saaaand…\\pThe big castle bows its tower. It seems to be proud of its little ones.", "KOLOSSAND: Saaaaand…\\pDie große Burg neigt ihren Turm. Sie ist wohl stolz auf ihre Kleinen."),
     ('Sandygast1', "SANDYGAST: Gast?\\pThe little shovel on its head turns towards you.", "SANKABU: Kabu?\\pDas Schäufelchen auf seinem Kopf dreht sich zu dir."),
     ('Sandygast2', "SANDYGAST: Sssandy!\\pDon't put your hand into its mouth…", "SANKABU: Sssanka!\\pSteck lieber nicht die Hand in seinen Mund…"),
@@ -306,7 +306,7 @@ outdoor(SOUTH, [
     obj('TM_CAMPFIRE', fx, fy, 'WALK_IN_PLACE_DOWN', '@Fire', 'FLAG_CORALIA_FIRE_OUT', 'LOCALID_CORALIA_CAMPFIRE'),
     obj('HIKER', fx - 3, fy, 'FACE_RIGHT', '@Seat', 'FLAG_CORALIA_FIRE_OUT', 'LOCALID_CORALIA_STORYTELLER'),
     obj('LITTLE_GIRL', fx + 3, fy, 'FACE_LEFT', '@Seat', 'FLAG_CORALIA_FIRE_OUT', 'LOCALID_CORALIA_LISTENER'),
-    light(fx, fy)] +
+    light(fx, fy)] + finale.pier_objects() +
     [mon('KRABBY', x, y, 'WANDER_AROUND', '@Krabby%d' % (i % 3 + 1), 3, 1) for i, (x, y) in enumerate(KRABBY)] + [
     obj('TUBER_M', 26, 90, 'FACE_DOWN', '@PlayerOne'), obj('TUBER_F', 26, 94, 'FACE_UP', '@PlayerTwo'),
     obj('TUBER_M', 31, 93, 'FACE_RIGHT', '@Tuber'),
@@ -314,12 +314,12 @@ outdoor(SOUTH, [
     obj('EXPERT_F', 48, 90, 'WANDER_AROUND', '@Beachcomber', rx=1, ry=1),
     obj('GIRL_3', 37, 90, 'FACE_UP', '@Customer'),
     obj('GENTLEMAN', 12, 93, 'FACE_DOWN', '@Gentleman'),
-    mon('WINGULL', 44, 97, 'WANDER_AROUND', '@Wingull', 1, 1),
+    mon('WINGULL', 40, 95, 'WANDER_AROUND', '@Wingull', 1, 1),
     ball(63, 92, 'ITEM_STARDUST', 'FLAG_ITEM_CORALIA_BEACH_STARDUST')], [
     sign(*S['pier'], '@SignPier')] +
     many([(x, y) for x in (fx - 1, fx, fx + 1) for y in (fy - 1, fy)], '@Firewood') + many([(x, 88) for x in range(35, 39)], '@Stand') +
     many([(16, 91), (17, 91), (52, 88), (53, 88), (26, 89), (27, 89)], '@Lounger') + many([(32, 92), (33, 92), (32, 93), (33, 93)], '@Castle'),
-    coords=gate(SOUTH, [(64, y) for y in range(82, 110)], '@NotEast'), section='MAPSEC_CORALIA_BEACH', music=BEACH_MUSIC)
+    coords=gate(SOUTH, [(64, y) for y in range(82, 110)], '@NotEast') + finale.pier_triggers(bx), section='MAPSEC_CORALIA_BEACH', music=BEACH_MUSIC)
 write_scripts(SOUTH, r'''
 @@_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
@@ -331,9 +331,10 @@ write_scripts(SOUTH, r'''
 	call CoraliaIsle_EventScript_CheckRoutes
 	special Tourmaline_SetCampfire
 	call_if_lt VAR_CORALIA_STATE, 3, @@_EventScript_NoBoat
+	call @@_EventScript_ShowFarewell
 	end
 
-@ The story stays on the isle: only games that left it with an older version still have the boat
+@ The boat comes at the end of the story (see finale.py); games that left the isle with an older version always have it
 @@_EventScript_NoBoat::
 	setflag FLAG_TEMP_HIDE_BOAT
 	return
@@ -433,27 +434,29 @@ write_scripts(SOUTH, r'''
 @@_EventScript_Sailor::
 	lock
 	faceplayer
-	goto_if_lt VAR_CORALIA_LAB, 3, @@_EventScript_LabFirst
-	call_if_lt VAR_CORALIA_STATE, 3, @@_EventScript_AskFirstTrip
-	call_if_ge VAR_CORALIA_STATE, 3, @@_EventScript_AskTrip
+	call_if_ge VAR_CORALIA_TOWER, 15, @@_EventScript_AskPalmera
+	goto_if_lt VAR_CORALIA_STATE, 3, @@_EventScript_StayHere
+	call @@_EventScript_AskTrip
 	goto_if_eq VAR_RESULT, NO, @@_EventScript_StayHere
 	msgbox @@_Text_AllAboard, MSGBOX_DEFAULT
 	closemessage
-	call_if_lt VAR_CORALIA_STATE, 3, @@_EventScript_LeaveHome
 	call CoraliaIsle_EventScript_ShipSounds
 	warp MAP_LITTLEROOT_TOWN, 9, 11
 	waitstate
 	release
 	end
 
-@@_EventScript_LabFirst::
-	msgbox @@_Text_LabFirst, MSGBOX_DEFAULT
-	release
+@@_EventScript_AskPalmera::
+	msgbox @@_Text_Palmera, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Common_EventScript_NopReturn
+	msgbox @@_Text_AllAboard, MSGBOX_DEFAULT
+	closemessage
+	call CoraliaIsle_EventScript_ShipSounds
+	setvar VAR_0x8004, 0
+	setvar VAR_0x8005, ''' + '%d\n\tsetvar VAR_0x8006, %d' % mainland.LANDING + r'''
+	special Tourmaline_StartCrossing
+	waitstate
 	end
-
-@@_EventScript_AskFirstTrip::
-	msgbox @@_Text_FirstTrip, MSGBOX_YESNO
-	return
 
 @@_EventScript_AskTrip::
 	msgbox @@_Text_Trip, MSGBOX_YESNO
@@ -471,13 +474,10 @@ CoraliaIsle_EventScript_ShipSounds::
 	delay 60
 	return
 
-LEAVEHOME
-''' .replace('LEAVEHOME\n', LEAVE_HOME) + shop('Stand', ('FRESH_WATER', 'SODA_POP', 'LEMONADE', 'MOOMOO_MILK', 'CASTELIACONE'), False) + BACK % ('NotEast', 'NoPokemonYet', 'CoraliaIsle_Movement_Left') +
+''' + finale.pier_code(*mw.MAPS[SOUTH][:2]) + movements() + shop('Stand', ('FRESH_WATER', 'SODA_POP', 'LEMONADE', 'MOOMOO_MILK', 'CASTELIACONE'), False) + BACK % ('NotEast', 'NoPokemonYet', 'CoraliaIsle_Movement_Left') +
     ''.join(cry('Krabby%d' % i, 'KRABBY') for i in (1, 2, 3)) + cry('Wingull', 'WINGULL') + talk('PlayerOne', 'PlayerTwo', 'Tuber', 'Lifeguard', 'Customer', 'Gentleman') + read('SignPier', 'Castle'), [
-    ('LabFirst', "Ahoy, {PLAYER}! PROF. CEDAR came over with me last night, with three POKé BALLS in the bag.\\pGo and see the PROF in the LAB in the village first! We'll set sail once you have a partner.",
-     "Ahoi, {PLAYER}! PROF. ZEDER ist heute Nacht mit mir herübergefahren, mit drei POKéBÄLLEN im Gepäck.\\pSchau erst im LABOR im Dorf vorbei! Wir legen ab, sobald du einen Partner hast."),
-    ('FirstTrip', "Ahoy, {PLAYER}! Your parents told me you're going to LITTLEROOT TOWN today.\\pThe sea is calm and my boat is ready. Shall we set sail?",
-     "Ahoi, {PLAYER}! Deine Eltern haben erzählt, dass du heute nach WURZELHEIM willst.\\pDie See ist ruhig und mein Boot liegt bereit. Wollen wir ablegen?"),
+] + finale.PIER_TEXTS + [
+    ('Palmera', "Ahoy, {PLAYER}! The sea is calm, and the wind is blowing towards the mainland.\\pShall we sail to PALMERA?", "Ahoi, {PLAYER}! Die See ist ruhig, und der Wind weht zum Festland.\\pWollen wir nach PALMERA fahren?"),
     ('Trip', "Ahoy, {PLAYER}! Shall I take you to LITTLEROOT TOWN?", "Ahoi, {PLAYER}! Soll ich dich nach WURZELHEIM bringen?"),
     ('AllAboard', "All aboard! Cast off!", "Alle Mann an Bord! Leinen los!"),
     ('StayHere', "Enjoy the sun a bit longer. I'm not going anywhere.", "Dann genieß noch ein bisschen die Sonne. Ich laufe dir nicht weg."),
@@ -523,19 +523,20 @@ outdoor(COAST, [
     ball(70, 86, 'ITEM_NET_BALL', 'FLAG_ITEM_CORALIA_COAST_NET_BALL'),
     ball(103, 64, 'ITEM_RARE_CANDY', 'FLAG_ITEM_CORALIA_ISLE_RARE_CANDY'),
     ball(104, 88, 'ITEM_MYSTIC_WATER', 'FLAG_ITEM_CORALIA_COAST_MYSTIC_WATER')], [
-    sign(*S['dunes'], '@SignDunes'), sign(*S['lighthouse'], '@SignLighthouse'), hidden(94, 92, 'ITEM_HEART_SCALE', 'FLAG_HIDDEN_ITEM_CORALIA_COAST_HEART_SCALE')] +
+    sign(*mw.LIGHT_DOOR, '@Door'), sign(*S['dunes'], '@SignDunes'), sign(*S['lighthouse'], '@SignLighthouse'), hidden(94, 92, 'ITEM_HEART_SCALE', 'FLAG_HIDDEN_ITEM_CORALIA_COAST_HEART_SCALE')] +
     many([(x, y) for x in (88, 89, 90) for y in (91, 92)], '@TidePool') + many([(x, y) for x in (96, 97, 98) for y in (88, 89)], '@Boat'),
     [warp(*mw.LIGHT_DOOR, lighthouse.HALL_, 0)], section='MAPSEC_CORALIA_COAST', music=BEACH_MUSIC)
 write_scripts(COAST, r'''
 @@_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, @@_OnLoad
 	.byte 0
 
 @@_OnTransition:
 	setflag FLAG_TEMP_HIDE_LICHT
 	call @@_EventScript_ShowRivals
 	end
-''' + lighthouse.coast() + battle('Nele', 'NELE') + battle('Olaf', 'OLAF') + battle('Kai', 'KAI') + movements() + read('SignDunes', 'SignLighthouse', 'TidePool', 'Boat'), [
+''' + lighthouse.coast(world) + battle('Nele', 'NELE') + battle('Olaf', 'OLAF') + battle('Kai', 'KAI') + movements() + read('SignDunes', 'SignLighthouse', 'TidePool', 'Boat'), [
 ] + lighthouse.COAST_TEXTS + [
     ('NeleIntro', "My swim ring gives me super powers!", "Mein Schwimmring gibt mir Superkräfte!"),
     ('NeleDefeat', "It's losing air…", "Da geht die Luft raus…"),
@@ -618,14 +619,16 @@ write_scripts(GROVE, r'''
 @@_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, @@_OnLoad
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, @@_OnFrame
 	.byte 0
 
 @@_OnTransition:
 	setflag FLAG_VISITED_MOSSGROVE
 	call @@_EventScript_ShowRivals
+	call @@_EventScript_LinneaAfterGym
 	call_if_ge VAR_CORALIA_TRIAL, 1, @@_EventScript_OpenWoods
 	end
-''' + lab.rivals_grove() + trial.GATE_SCRIPT + r'''
+''' + lighthouse.grove() + lab.rivals_grove() + trial.GATE_SCRIPT + r'''
 ''' + gym.door_script(world) + r'''
 @@_EventScript_Berries::
 	lock
@@ -656,7 +659,7 @@ write_scripts(GROVE, r'''
 	setvar VAR_0x8006, ITEM_LEPPA_BERRY
 	return
 ''' + talk('Boy', 'OldMan', 'Woman', 'Sister', 'Father') + cry('Shroomish', 'SHROOMISH') + cry('Hoothoot', 'HOOTHOOT') + read('SignVillage', 'SignWoods', 'Well'), [
-] + lab.GROVE_TEXTS + trial.GATE_TEXTS + gym.DOOR_TEXTS + [
+] + lab.GROVE_TEXTS + lighthouse.GROVE_TEXTS + trial.GATE_TEXTS + gym.DOOR_TEXTS + [
     ('Boy', "If you call into the well, somebody answers!\\p…It always says the same as me, though.", "Wenn man in den Brunnen ruft, antwortet jemand!\\p…Er sagt aber immer dasselbe wie ich."),
     ('OldMan', "Our grandparents built MOSSGROVE without cutting down a single healthy tree.\\pThe forest has never forgotten that.", "Unsere Großeltern haben MOOSHAIN gebaut, ohne einen einzigen gesunden Baum zu fällen.\\pDer Wald hat uns das nie vergessen."),
     ('Woman', "Have you been to the herb shop? The tea there is bitter, but you'll be able to climb trees afterwards!", "Warst du schon im Kräuterladen? Der Tee dort ist bitter, aber danach kannst du Bäume ausreißen!"),
@@ -744,13 +747,14 @@ trial.woods(sys.modules[__name__])
 gym.write(sys.modules[__name__])
 lighthouse.write(sys.modules[__name__])
 lab.write_lab()
+mainland.write(sys.modules[__name__])
 if problems:
     raise SystemExit('\n'.join(problems))
 
 # where flying and the boat put the player down
 raw = json.load(open('src/data/heal_locations.json'))
 for h in raw['heal_locations']:
-    for i, n, c in (('CORALIA_ISLE', ISLE, mw.DOORS['home']), ('MOSSGROVE', GROVE, mw.GROVE_DOORS['center'])):
+    for i, n, c, m in (('CORALIA_ISLE', ISLE, mw.DOORS['home'], mw), ('MOSSGROVE', GROVE, mw.GROVE_DOORS['center'], mw), ('PALMERA', mainland.TOWN, mainland.DOORS['center'], mainland.land)):
         if h['id'] == 'HEAL_LOCATION_' + i:
-            h['x'], h['y'] = c[0] - mw.MAPS[n][0], c[1] + 1 - mw.MAPS[n][1]
+            h['x'], h['y'] = c[0] - m.MAPS[n][0], c[1] + 1 - m.MAPS[n][1]
 open('src/data/heal_locations.json', 'w', encoding='utf-8').write(json.dumps(raw, indent=2, ensure_ascii=False) + '\n')

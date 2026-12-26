@@ -656,4 +656,7 @@ gSpecials::
 	def_special Tourmaline_ResetTrial
 	def_special Tourmaline_TurnMirror
 	def_special Tourmaline_DrawBeam
+	def_special Tourmaline_NewSignal
+	def_special Tourmaline_GetSignal
+	def_special Tourmaline_StartCrossing
 	def_special Tourmaline_GiveTotemEgg

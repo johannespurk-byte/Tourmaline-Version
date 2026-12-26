@@ -137,6 +137,7 @@ static const u8 sRegionMapPlayerIcon_LeafGfx[] = INCGFX_U8("graphics/pokenav/reg
 #include "data/region_map/region_map_layout_sevii123.h"
 #include "data/region_map/region_map_layout_sevii45.h"
 #include "data/region_map/region_map_layout_sevii67.h"
+#include "data/region_map/region_map_layout_eternia.h"
 #include "data/region_map/region_map_entries.h"
 
 static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
@@ -325,6 +326,12 @@ static const u16 ALIGNED(4) sRegionMapSevii67_Pal[] = INCGFX_U16("graphics/poken
 static const u32 sRegionMapSevii67_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_sevii_67.png", ".8bpp.smol");
 static const u32 sRegionMapSevii67_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_sevii_67.bin", ".smolTM");
 
+// Tourmaline: painted by dev_scripts/tourmaline/island/make_region_map.py
+static const u16 ALIGNED(4) sRegionMapEternia_Pal[] = INCGFX_U16("graphics/pokenav/region_map/map_eternia.pal", ".gbapal");
+static const u32 sRegionMapEternia_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_eternia.png", ".8bpp.smol");
+static const u32 sRegionMapEternia_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_eternia.bin", ".smolTM");
+static const u32 sPokedexAreaMapEternia_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_eternia_dex.bin", ".smolTM");
+
 const struct RegionMapInfo gRegionMapInfos[] =
 {
     [REGION_MAP_HOENN]    =
@@ -377,6 +384,16 @@ const struct RegionMapInfo gRegionMapInfos[] =
         .regionMapGfx = sRegionMapSevii67_Gfx,
         .regionMapTilemap = sRegionMapSevii67_Tilemap,
     },
+    [REGION_MAP_ETERNIA]  =
+    {
+        .dexMapPalette = sRegionMapEternia_Pal,
+        .dexMapGfx = sRegionMapEternia_Gfx,
+        .dexMapTilemap = sPokedexAreaMapEternia_Tilemap,
+        .dexMapPaletteSize = sizeof(sRegionMapEternia_Pal),
+        .regionMapPalette = sRegionMapEternia_Pal,
+        .regionMapGfx = sRegionMapEternia_Gfx,
+        .regionMapTilemap = sRegionMapEternia_Tilemap,
+    },
 };
 
 static const u8 sMapHealLocations[][3] =
@@ -384,6 +401,7 @@ static const u8 sMapHealLocations[][3] =
     [MAPSEC_LITTLEROOT_TOWN] = {MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN), HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F},
     [MAPSEC_CORALIA_ISLE] = {MAP_GROUP(MAP_CORALIA_ISLE), MAP_NUM(MAP_CORALIA_ISLE), HEAL_LOCATION_CORALIA_ISLE},
     [MAPSEC_MOSSGROVE] = {MAP_GROUP(MAP_MOSSGROVE), MAP_NUM(MAP_MOSSGROVE), HEAL_LOCATION_MOSSGROVE},
+    [MAPSEC_PALMERA] = {MAP_GROUP(MAP_PALMERA), MAP_NUM(MAP_PALMERA), HEAL_LOCATION_PALMERA},
     [MAPSEC_OLDALE_TOWN] = {MAP_GROUP(MAP_OLDALE_TOWN), MAP_NUM(MAP_OLDALE_TOWN), HEAL_LOCATION_OLDALE_TOWN},
     [MAPSEC_DEWFORD_TOWN] = {MAP_GROUP(MAP_DEWFORD_TOWN), MAP_NUM(MAP_DEWFORD_TOWN), HEAL_LOCATION_DEWFORD_TOWN},
     [MAPSEC_LAVARIDGE_TOWN] = {MAP_GROUP(MAP_LAVARIDGE_TOWN), MAP_NUM(MAP_LAVARIDGE_TOWN), HEAL_LOCATION_LAVARIDGE_TOWN},
@@ -625,14 +643,6 @@ static const mapsec_u16_t sRedOutlineFlyDestinations[][2] =
     {
         FLAG_LANDMARK_BATTLE_FRONTIER,
         MAPSEC_BATTLE_FRONTIER
-    },
-    {
-        FLAG_VISITED_CORALIA_ISLE,
-        MAPSEC_CORALIA_ISLE
-    },
-    {
-        FLAG_VISITED_MOSSGROVE,
-        MAPSEC_MOSSGROVE
     },
     {
         -1,
@@ -1172,6 +1182,18 @@ void PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(s16 x, s16 y)
 
 enum RegionMapType GetRegionMapType(u32 mapSecId)
 {
+    switch (mapSecId) // Tourmaline
+    {
+    case MAPSEC_CORALIA_ISLE:
+    case MAPSEC_CORALIA_BEACH:
+    case MAPSEC_CORALIA_TRAIL:
+    case MAPSEC_CORALIA_COAST:
+    case MAPSEC_MOSSGROVE:
+    case MAPSEC_BLOSSOM_WOODS:
+    case MAPSEC_PALMERA_BEACH:
+    case MAPSEC_PALMERA:
+        return REGION_MAP_ETERNIA;
+    }
     switch (GetRegionForSectionId(mapSecId))
     {
     case REGION_KANTO:
@@ -1201,6 +1223,9 @@ static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
     }
     y -= MAPCURSOR_Y_MIN;
     x -= MAPCURSOR_X_MIN;
+
+    if (GetRegionMapType(gMapHeader.regionMapSectionId) == REGION_MAP_ETERNIA)
+        return sRegionMapSections_Eternia[y][x];
 
     switch (GetCurrentRegion())
     {
@@ -1442,6 +1467,8 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
         return FlagGet(FLAG_VISITED_CORALIA_ISLE) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_MOSSGROVE:
         return FlagGet(FLAG_VISITED_MOSSGROVE) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_PALMERA:
+        return FlagGet(FLAG_VISITED_PALMERA) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_OLDALE_TOWN:
         return FlagGet(FLAG_VISITED_OLDALE_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_DEWFORD_TOWN:
@@ -2154,6 +2181,21 @@ struct FlyLocation
 static const struct FlyLocation sFlyLocations[] =
 {
     {
+        .regionMapType = REGION_MAP_ETERNIA,
+        .mapsec = MAPSEC_CORALIA_ISLE,
+        .flag = FLAG_VISITED_CORALIA_ISLE,
+    },
+    {
+        .regionMapType = REGION_MAP_ETERNIA,
+        .mapsec = MAPSEC_MOSSGROVE,
+        .flag = FLAG_VISITED_MOSSGROVE,
+    },
+    {
+        .regionMapType = REGION_MAP_ETERNIA,
+        .mapsec = MAPSEC_PALMERA,
+        .flag = FLAG_VISITED_PALMERA,
+    },
+    {
         .regionMapType = REGION_MAP_HOENN,
         .mapsec = MAPSEC_LITTLEROOT_TOWN,
         .flag = FLAG_VISITED_LITTLEROOT_TOWN,
@@ -2394,6 +2436,9 @@ static void TryCreateRedOutlineFlyDestIcons(void)
     u16 height;
     mapsec_u16_t mapSecId;
     u8 spriteId;
+
+    if (GetRegionMapType(gMapHeader.regionMapSectionId) != REGION_MAP_HOENN)
+        return;
 
     for (i = 0; sRedOutlineFlyDestinations[i][1] != MAPSEC_NONE; i++)
     {

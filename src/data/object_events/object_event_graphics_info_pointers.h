@@ -493,6 +493,8 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Piers;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LichtGruntM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LichtGruntF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LichtLeader;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LichtAdminM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LichtAdminF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EternityGruntM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EternityGruntF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EternityLeader;
@@ -1021,6 +1023,8 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_LICHT_GRUNT_M] = &gObjectEventGraphicsInfo_LichtGruntM,
     [OBJ_EVENT_GFX_LICHT_GRUNT_F] = &gObjectEventGraphicsInfo_LichtGruntF,
     [OBJ_EVENT_GFX_LICHT_LEADER] = &gObjectEventGraphicsInfo_LichtLeader,
+    [OBJ_EVENT_GFX_LICHT_ADMIN_M] = &gObjectEventGraphicsInfo_LichtAdminM,
+    [OBJ_EVENT_GFX_LICHT_ADMIN_F] = &gObjectEventGraphicsInfo_LichtAdminF,
     [OBJ_EVENT_GFX_ETERNITY_GRUNT_M] = &gObjectEventGraphicsInfo_EternityGruntM,
     [OBJ_EVENT_GFX_ETERNITY_GRUNT_F] = &gObjectEventGraphicsInfo_EternityGruntF,
     [OBJ_EVENT_GFX_ETERNITY_LEADER] = &gObjectEventGraphicsInfo_EternityLeader,

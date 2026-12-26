@@ -2,7 +2,7 @@
 
 	.align 2
 gTourmalineDialogueDeCount::
-	.4byte 6250
+	.4byte 6411
 gTourmalineDialogueDe::
 	.4byte AbandonedShip_CaptainsOffice_Text_NoSuccessFindingScanner_DE
 	.4byte AbandonedShip_CaptainsOffice_Text_OhCanYouDeliverScanner_DE
@@ -341,12 +341,20 @@ gTourmalineDialogueDe::
 	.4byte ContestLiveUpdates_Text_WasTough_DE
 	.4byte ContestLiveUpdates_Text_WonBothRounds_DE
 	.4byte CoraliaIsle_Coast_Text_Boat_DE
+	.4byte CoraliaIsle_Coast_Text_DoorClosed_DE
+	.4byte CoraliaIsle_Coast_Text_DoorNote_DE
+	.4byte CoraliaIsle_Coast_Text_DoorOpen_DE
 	.4byte CoraliaIsle_Coast_Text_KaiAfter_DE
 	.4byte CoraliaIsle_Coast_Text_KaiDefeat_DE
 	.4byte CoraliaIsle_Coast_Text_KaiIntro_DE
 	.4byte CoraliaIsle_Coast_Text_Licht_DE
-	.4byte CoraliaIsle_Coast_Text_LinneaKnocked_DE
-	.4byte CoraliaIsle_Coast_Text_LinneaNoise_DE
+	.4byte CoraliaIsle_Coast_Text_LinneaBattle_DE
+	.4byte CoraliaIsle_Coast_Text_LinneaBegins_DE
+	.4byte CoraliaIsle_Coast_Text_LinneaDefeat_DE
+	.4byte CoraliaIsle_Coast_Text_LinneaFlash_DE
+	.4byte CoraliaIsle_Coast_Text_LinneaKeeper_DE
+	.4byte CoraliaIsle_Coast_Text_LinneaOpens_DE
+	.4byte CoraliaIsle_Coast_Text_LinneaThanks_DE
 	.4byte CoraliaIsle_Coast_Text_LinneaWaits_DE
 	.4byte CoraliaIsle_Coast_Text_NeleAfter_DE
 	.4byte CoraliaIsle_Coast_Text_NeleDefeat_DE
@@ -355,9 +363,9 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Coast_Text_OlafDefeat_DE
 	.4byte CoraliaIsle_Coast_Text_OlafIntro_DE
 	.4byte CoraliaIsle_Coast_Text_OldMan_DE
-	.4byte CoraliaIsle_Coast_Text_OldManAfter_DE
 	.4byte CoraliaIsle_Coast_Text_Painter_DE
 	.4byte CoraliaIsle_Coast_Text_PainterAfter_DE
+	.4byte CoraliaIsle_Coast_Text_PainterBlind_DE
 	.4byte CoraliaIsle_Coast_Text_SignDunes_DE
 	.4byte CoraliaIsle_Coast_Text_SignLighthouse_DE
 	.4byte CoraliaIsle_Coast_Text_TidePool_DE
@@ -424,6 +432,15 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_House3_Text_Other_DE
 	.4byte CoraliaIsle_Lab_Text_Aide_DE
 	.4byte CoraliaIsle_Lab_Text_AideAlone_DE
+	.4byte CoraliaIsle_Lab_Text_BackAlone_DE
+	.4byte CoraliaIsle_Lab_Text_BackCedar_DE
+	.4byte CoraliaIsle_Lab_Text_BackCorvin_DE
+	.4byte CoraliaIsle_Lab_Text_BackLights_DE
+	.4byte CoraliaIsle_Lab_Text_BackLinnea_DE
+	.4byte CoraliaIsle_Lab_Text_BackPalmera_DE
+	.4byte CoraliaIsle_Lab_Text_BackPier_DE
+	.4byte CoraliaIsle_Lab_Text_BackShadow_DE
+	.4byte CoraliaIsle_Lab_Text_BackTogether_DE
 	.4byte CoraliaIsle_Lab_Text_Books_DE
 	.4byte CoraliaIsle_Lab_Text_CedarDream_DE
 	.4byte CoraliaIsle_Lab_Text_CedarFlowers_DE
@@ -431,6 +448,7 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Lab_Text_CedarHealsAgain_DE
 	.4byte CoraliaIsle_Lab_Text_CedarMachine_DE
 	.4byte CoraliaIsle_Lab_Text_CedarMeasured_DE
+	.4byte CoraliaIsle_Lab_Text_CedarPier_DE
 	.4byte CoraliaIsle_Lab_Text_ChooseFire_DE
 	.4byte CoraliaIsle_Lab_Text_ChooseGrass_DE
 	.4byte CoraliaIsle_Lab_Text_ChooseWater_DE
@@ -474,6 +492,12 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Lab_Text_PresentWater_DE
 	.4byte CoraliaIsle_Lab_Text_Received_DE
 	.4byte CoraliaIsle_Lab_Text_ReceivedPokedex_DE
+	.4byte CoraliaIsle_Lab_Text_RobbedCedar_DE
+	.4byte CoraliaIsle_Lab_Text_RobbedChart_DE
+	.4byte CoraliaIsle_Lab_Text_RobbedCorvin_DE
+	.4byte CoraliaIsle_Lab_Text_RobbedGo_DE
+	.4byte CoraliaIsle_Lab_Text_RobbedLinnea_DE
+	.4byte CoraliaIsle_Lab_Text_RobbedStay_DE
 	.4byte CoraliaIsle_Lab_Text_TakeYourTime_DE
 	.4byte CoraliaIsle_Lab_Text_ThreePokemon_DE
 	.4byte CoraliaIsle_Lab_Text_Tubes_DE
@@ -483,42 +507,66 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Lab_Text_ZederRest_DE
 	.4byte CoraliaIsle_Lab_Text_ZederSeeYou_DE
 	.4byte CoraliaIsle_Lighthouse_Cellar_Text_Basin_DE
-	.4byte CoraliaIsle_Lighthouse_Cellar_Text_BoilerAsk_DE
-	.4byte CoraliaIsle_Lighthouse_Cellar_Text_BoilerRuns_DE
-	.4byte CoraliaIsle_Lighthouse_Cellar_Text_BoilerStarts_DE
 	.4byte CoraliaIsle_Lighthouse_Cellar_Text_Crate_DE
-	.4byte CoraliaIsle_Lighthouse_Cellar_Text_GateRattles_DE
-	.4byte CoraliaIsle_Lighthouse_Cellar_Text_GeneratorAsk_DE
-	.4byte CoraliaIsle_Lighthouse_Cellar_Text_GeneratorRuns_DE
-	.4byte CoraliaIsle_Lighthouse_Cellar_Text_GeneratorStarts_DE
-	.4byte CoraliaIsle_Lighthouse_Cellar_Text_GruntAfter_DE
-	.4byte CoraliaIsle_Lighthouse_Cellar_Text_GruntDefeat_DE
-	.4byte CoraliaIsle_Lighthouse_Cellar_Text_GruntIntro_DE
-	.4byte CoraliaIsle_Lighthouse_Cellar_Text_NoSteam_DE
-	.4byte CoraliaIsle_Lighthouse_Cellar_Text_PumpAsk_DE
-	.4byte CoraliaIsle_Lighthouse_Cellar_Text_PumpRuns_DE
-	.4byte CoraliaIsle_Lighthouse_Cellar_Text_PumpStarts_DE
-	.4byte CoraliaIsle_Lighthouse_Cellar_Text_TooHot_DE
+	.4byte CoraliaIsle_Lighthouse_Cellar_Text_LinneaChart_DE
+	.4byte CoraliaIsle_Lighthouse_Cellar_Text_LinneaFound_DE
+	.4byte CoraliaIsle_Lighthouse_Cellar_Text_LinneaRuns_DE
+	.4byte CoraliaIsle_Lighthouse_Cellar_Text_OleGives_DE
+	.4byte CoraliaIsle_Lighthouse_Cellar_Text_OleLens_DE
+	.4byte CoraliaIsle_Lighthouse_Cellar_Text_OleStone_DE
+	.4byte CoraliaIsle_Lighthouse_Cellar_Text_OleTells_DE
+	.4byte CoraliaIsle_Lighthouse_Cellar_Text_OleThanks_DE
+	.4byte CoraliaIsle_Lighthouse_Engine_Text_BoilerAsk_DE
+	.4byte CoraliaIsle_Lighthouse_Engine_Text_BoilerRuns_DE
+	.4byte CoraliaIsle_Lighthouse_Engine_Text_BoilerStarts_DE
+	.4byte CoraliaIsle_Lighthouse_Engine_Text_Crate_DE
+	.4byte CoraliaIsle_Lighthouse_Engine_Text_GateClosed_DE
+	.4byte CoraliaIsle_Lighthouse_Engine_Text_GateOpen_DE
+	.4byte CoraliaIsle_Lighthouse_Engine_Text_GateRattles_DE
+	.4byte CoraliaIsle_Lighthouse_Engine_Text_GeneratorAsk_DE
+	.4byte CoraliaIsle_Lighthouse_Engine_Text_GeneratorRuns_DE
+	.4byte CoraliaIsle_Lighthouse_Engine_Text_GeneratorStarts_DE
+	.4byte CoraliaIsle_Lighthouse_Engine_Text_GruntAfter_DE
+	.4byte CoraliaIsle_Lighthouse_Engine_Text_GruntDefeat_DE
+	.4byte CoraliaIsle_Lighthouse_Engine_Text_GruntIntro_DE
+	.4byte CoraliaIsle_Lighthouse_Engine_Text_Manual_DE
+	.4byte CoraliaIsle_Lighthouse_Engine_Text_NoSteam_DE
+	.4byte CoraliaIsle_Lighthouse_Engine_Text_PumpAsk_DE
+	.4byte CoraliaIsle_Lighthouse_Engine_Text_PumpRuns_DE
+	.4byte CoraliaIsle_Lighthouse_Engine_Text_PumpStarts_DE
+	.4byte CoraliaIsle_Lighthouse_Engine_Text_TooHot_DE
 	.4byte CoraliaIsle_Lighthouse_Hall_Text_Barrels_DE
-	.4byte CoraliaIsle_Lighthouse_Hall_Text_GateClosed_DE
-	.4byte CoraliaIsle_Lighthouse_Hall_Text_GateOpen_DE
-	.4byte CoraliaIsle_Lighthouse_Hall_Text_HintCellar_DE
-	.4byte CoraliaIsle_Lighthouse_Hall_Text_HintUp_DE
-	.4byte CoraliaIsle_Lighthouse_Hall_Text_LikeYourDream_DE
-	.4byte CoraliaIsle_Lighthouse_Hall_Text_LinneaHeals_DE
+	.4byte CoraliaIsle_Lighthouse_Hall_Text_CellarClosed_DE
+	.4byte CoraliaIsle_Lighthouse_Hall_Text_CellarLocked_DE
+	.4byte CoraliaIsle_Lighthouse_Hall_Text_CellarOpen_DE
+	.4byte CoraliaIsle_Lighthouse_Hall_Text_EmptyChair_DE
+	.4byte CoraliaIsle_Lighthouse_Hall_Text_Hint4_DE
+	.4byte CoraliaIsle_Lighthouse_Hall_Text_Hint5_DE
+	.4byte CoraliaIsle_Lighthouse_Hall_Text_Hint6_DE
+	.4byte CoraliaIsle_Lighthouse_Hall_Text_Hint7_DE
+	.4byte CoraliaIsle_Lighthouse_Hall_Text_Hint8_DE
+	.4byte CoraliaIsle_Lighthouse_Hall_Text_Knocking_DE
 	.4byte CoraliaIsle_Lighthouse_Hall_Text_LinneaPlan_DE
 	.4byte CoraliaIsle_Lighthouse_Hall_Text_LinneaStays_DE
 	.4byte CoraliaIsle_Lighthouse_Hall_Text_Manual_DE
-	.4byte CoraliaIsle_Lighthouse_Hall_Text_OleAsleep_DE
-	.4byte CoraliaIsle_Lighthouse_Hall_Text_OleDreams_DE
-	.4byte CoraliaIsle_Lighthouse_Hall_Text_OleSleeps_DE
+	.4byte CoraliaIsle_Lighthouse_Hall_Text_OleGoToLab_DE
 	.4byte CoraliaIsle_Lighthouse_Hall_Text_OleTea_DE
+	.4byte CoraliaIsle_Lighthouse_Hall_Text_Rested_DE
 	.4byte CoraliaIsle_Lighthouse_Hall_Text_Ship_DE
 	.4byte CoraliaIsle_Lighthouse_Hall_Text_Stove_DE
 	.4byte CoraliaIsle_Lighthouse_Hall_Text_Table_DE
-	.4byte CoraliaIsle_Lighthouse_Hall_Text_VolbeatHappy_DE
+	.4byte CoraliaIsle_Lighthouse_Hall_Text_VolbeatTea_DE
 	.4byte CoraliaIsle_Lighthouse_Hall_Text_VolbeatWorried_DE
 	.4byte CoraliaIsle_Lighthouse_Home_Text_Bed_DE
+	.4byte CoraliaIsle_Lighthouse_Home_Text_FlagBlue_DE
+	.4byte CoraliaIsle_Lighthouse_Home_Text_FlagGold_DE
+	.4byte CoraliaIsle_Lighthouse_Home_Text_FlagIsUp_DE
+	.4byte CoraliaIsle_Lighthouse_Home_Text_FlagRed_DE
+	.4byte CoraliaIsle_Lighthouse_Home_Text_FlagWhite_DE
+	.4byte CoraliaIsle_Lighthouse_Home_Text_FlagsDone_DE
+	.4byte CoraliaIsle_Lighthouse_Home_Text_FlagsSolved_DE
+	.4byte CoraliaIsle_Lighthouse_Home_Text_GateClosed_DE
+	.4byte CoraliaIsle_Lighthouse_Home_Text_GateOpen_DE
 	.4byte CoraliaIsle_Lighthouse_Home_Text_GruntAfter_DE
 	.4byte CoraliaIsle_Lighthouse_Home_Text_GruntDefeat_DE
 	.4byte CoraliaIsle_Lighthouse_Home_Text_GruntIntro_DE
@@ -529,63 +577,87 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Lighthouse_Home_Text_LogBook_DE
 	.4byte CoraliaIsle_Lighthouse_Home_Text_Rested_DE
 	.4byte CoraliaIsle_Lighthouse_Home_Text_Shelf_DE
-	.4byte CoraliaIsle_Lighthouse_Home_Text_Window_DE
+	.4byte CoraliaIsle_Lighthouse_Home_Text_WrongFlag_DE
 	.4byte CoraliaIsle_Lighthouse_Lamp_Text_CrystalCracks_DE
+	.4byte CoraliaIsle_Lighthouse_Lamp_Text_HelioAfter_DE
+	.4byte CoraliaIsle_Lighthouse_Lamp_Text_HelioAlmost_DE
+	.4byte CoraliaIsle_Lighthouse_Lamp_Text_HelioDefeat_DE
+	.4byte CoraliaIsle_Lighthouse_Lamp_Text_HelioIntro_DE
+	.4byte CoraliaIsle_Lighthouse_Lamp_Text_HelioRun_DE
+	.4byte CoraliaIsle_Lighthouse_Lamp_Text_HelioSees_DE
+	.4byte CoraliaIsle_Lighthouse_Lamp_Text_HelioTurn_DE
+	.4byte CoraliaIsle_Lighthouse_Lamp_Text_LampBright_DE
 	.4byte CoraliaIsle_Lighthouse_Lamp_Text_LampDay_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_LampNight_DE
 	.4byte CoraliaIsle_Lighthouse_Lamp_Text_LightIsBack_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_LinneaAfter_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_LinneaAsks_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_LinneaBegins_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_LinneaDefeat_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_LinneaFinds_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_LinneaGoOn_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_LinneaSame_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_LinneaThanks_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_LinneaUp_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_NyxAfter_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_NyxBack_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_NyxChild_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_NyxDefeat_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_NyxIntroduces_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_NyxLeaves_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_NyxSees_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_OleDream_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_OleGives_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_OleLeaves_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_OleLens_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_OleThanks_DE
-	.4byte CoraliaIsle_Lighthouse_Lamp_Text_Shadow_DE
+	.4byte CoraliaIsle_Lighthouse_Lamp_Text_LinneaCheers_DE
+	.4byte CoraliaIsle_Lighthouse_Lamp_Text_LinneaKey_DE
+	.4byte CoraliaIsle_Lighthouse_Lamp_Text_LinneaTea_DE
+	.4byte CoraliaIsle_Lighthouse_Lamp_Text_LinneaWow_DE
+	.4byte CoraliaIsle_Lighthouse_Lamp_Text_SolaraAfter_DE
+	.4byte CoraliaIsle_Lighthouse_Lamp_Text_SolaraAgain_DE
+	.4byte CoraliaIsle_Lighthouse_Lamp_Text_SolaraChild_DE
+	.4byte CoraliaIsle_Lighthouse_Lamp_Text_SolaraDefeat_DE
+	.4byte CoraliaIsle_Lighthouse_Lamp_Text_SolaraHurry_DE
+	.4byte CoraliaIsle_Lighthouse_Lamp_Text_SolaraIntroduces_DE
+	.4byte CoraliaIsle_Lighthouse_Lamp_Text_SolaraKeeper_DE
+	.4byte CoraliaIsle_Lighthouse_Lamp_Text_SolaraLeaves_DE
 	.4byte CoraliaIsle_Lighthouse_Lamp_Text_Tools_DE
+	.4byte CoraliaIsle_Lighthouse_Lamp_Text_TwoInWhite_DE
 	.4byte CoraliaIsle_Lighthouse_Lamp_Text_View_DE
-	.4byte CoraliaIsle_Lighthouse_Lenses_Text_GruntAfter_DE
-	.4byte CoraliaIsle_Lighthouse_Lenses_Text_GruntDefeat_DE
-	.4byte CoraliaIsle_Lighthouse_Lenses_Text_GruntIntro_DE
-	.4byte CoraliaIsle_Lighthouse_Lenses_Text_HandsOff_DE
+	.4byte CoraliaIsle_Lighthouse_Lenses_Text_GateClosed_DE
+	.4byte CoraliaIsle_Lighthouse_Lenses_Text_GateOpen_DE
 	.4byte CoraliaIsle_Lighthouse_Lenses_Text_Lens_DE
 	.4byte CoraliaIsle_Lighthouse_Lenses_Text_MirrorsDone_DE
+	.4byte CoraliaIsle_Lighthouse_Lenses_Text_ShutterOpens_DE
 	.4byte CoraliaIsle_Lighthouse_Lenses_Text_Source_DE
 	.4byte CoraliaIsle_Lighthouse_Lenses_Text_Tools_DE
-	.4byte CoraliaIsle_Lighthouse_Lenses_Text_Veil_DE
-	.4byte CoraliaIsle_Lighthouse_Lenses_Text_VeilBurns_DE
-	.4byte CoraliaIsle_Lighthouse_Lenses_Text_VeilGone_DE
 	.4byte CoraliaIsle_Lighthouse_Lenses_Text_Wheels_DE
+	.4byte CoraliaIsle_Lighthouse_Oil_Text_Barrel_DE
+	.4byte CoraliaIsle_Lighthouse_Oil_Text_Oil_DE
+	.4byte CoraliaIsle_Lighthouse_Oil_Text_Window_DE
+	.4byte CoraliaIsle_Lighthouse_Signal_Text_Answered_DE
+	.4byte CoraliaIsle_Lighthouse_Signal_Text_Console_DE
+	.4byte CoraliaIsle_Lighthouse_Signal_Text_Crate_DE
+	.4byte CoraliaIsle_Lighthouse_Signal_Text_GateClosed_DE
+	.4byte CoraliaIsle_Lighthouse_Signal_Text_GateOpen_DE
+	.4byte CoraliaIsle_Lighthouse_Signal_Text_GruntAfter_DE
+	.4byte CoraliaIsle_Lighthouse_Signal_Text_GruntDefeat_DE
+	.4byte CoraliaIsle_Lighthouse_Signal_Text_GruntIntro_DE
+	.4byte CoraliaIsle_Lighthouse_Signal_Text_Longer_DE
+	.4byte CoraliaIsle_Lighthouse_Signal_Text_Shelf_DE
+	.4byte CoraliaIsle_Lighthouse_Signal_Text_ShipAnswers_DE
+	.4byte CoraliaIsle_Lighthouse_Signal_Text_Window_DE
+	.4byte CoraliaIsle_Lighthouse_Signal_Text_WrongLamp_DE
 	.4byte CoraliaIsle_SouthBeach_Text_AllAboard_DE
 	.4byte CoraliaIsle_SouthBeach_Text_Beachcomber_DE
 	.4byte CoraliaIsle_SouthBeach_Text_BeachcomberTomorrow_DE
 	.4byte CoraliaIsle_SouthBeach_Text_Castle_DE
+	.4byte CoraliaIsle_SouthBeach_Text_CorvinAfter_DE
+	.4byte CoraliaIsle_SouthBeach_Text_CorvinBoat_DE
+	.4byte CoraliaIsle_SouthBeach_Text_CorvinDefeat_DE
+	.4byte CoraliaIsle_SouthBeach_Text_CorvinGo_DE
+	.4byte CoraliaIsle_SouthBeach_Text_CorvinNoHug_DE
+	.4byte CoraliaIsle_SouthBeach_Text_CorvinStop_DE
+	.4byte CoraliaIsle_SouthBeach_Text_CorvinWhy_DE
 	.4byte CoraliaIsle_SouthBeach_Text_Customer_DE
+	.4byte CoraliaIsle_SouthBeach_Text_DadGoodbye_DE
+	.4byte CoraliaIsle_SouthBeach_Text_DadProud_DE
 	.4byte CoraliaIsle_SouthBeach_Text_FireBurns_DE
 	.4byte CoraliaIsle_SouthBeach_Text_FireOut_DE
-	.4byte CoraliaIsle_SouthBeach_Text_FirstTrip_DE
 	.4byte CoraliaIsle_SouthBeach_Text_Gentleman_DE
 	.4byte CoraliaIsle_SouthBeach_Text_Krabby1_DE
 	.4byte CoraliaIsle_SouthBeach_Text_Krabby2_DE
 	.4byte CoraliaIsle_SouthBeach_Text_Krabby3_DE
-	.4byte CoraliaIsle_SouthBeach_Text_LabFirst_DE
 	.4byte CoraliaIsle_SouthBeach_Text_LieDown_DE
 	.4byte CoraliaIsle_SouthBeach_Text_Lifeguard_DE
+	.4byte CoraliaIsle_SouthBeach_Text_LinneaBoat_DE
+	.4byte CoraliaIsle_SouthBeach_Text_LinneaHug_DE
+	.4byte CoraliaIsle_SouthBeach_Text_LinneaReady_DE
 	.4byte CoraliaIsle_SouthBeach_Text_Listener_DE
+	.4byte CoraliaIsle_SouthBeach_Text_MomGives_DE
+	.4byte CoraliaIsle_SouthBeach_Text_MomGoodbye_DE
+	.4byte CoraliaIsle_SouthBeach_Text_MomPacked_DE
+	.4byte CoraliaIsle_SouthBeach_Text_Palmera_DE
 	.4byte CoraliaIsle_SouthBeach_Text_PlayerOne_DE
 	.4byte CoraliaIsle_SouthBeach_Text_PlayerTwo_DE
 	.4byte CoraliaIsle_SouthBeach_Text_Rested_DE
@@ -603,7 +675,6 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Text_Gardener_DE
 	.4byte CoraliaIsle_Text_Girl_DE
 	.4byte CoraliaIsle_Text_LinneaDream_DE
-	.4byte CoraliaIsle_Text_LinneaFirst_DE
 	.4byte CoraliaIsle_Text_LinneaGreets_DE
 	.4byte CoraliaIsle_Text_LinneaHere_DE
 	.4byte CoraliaIsle_Text_LinneaSecret_DE
@@ -642,6 +713,11 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_WestBeach_Text_BottleLetter_DE
 	.4byte CoraliaIsle_WestBeach_Text_Boy_DE
 	.4byte CoraliaIsle_WestBeach_Text_Castle_DE
+	.4byte CoraliaIsle_WestBeach_Text_CastleGrowls_DE
+	.4byte CoraliaIsle_WestBeach_Text_CorvinChart_DE
+	.4byte CoraliaIsle_WestBeach_Text_CorvinHere_DE
+	.4byte CoraliaIsle_WestBeach_Text_CorvinPlan_DE
+	.4byte CoraliaIsle_WestBeach_Text_CorvinThanks_DE
 	.4byte CoraliaIsle_WestBeach_Text_Driftwood_DE
 	.4byte CoraliaIsle_WestBeach_Text_Fisherman_DE
 	.4byte CoraliaIsle_WestBeach_Text_Palossand_DE
@@ -650,6 +726,10 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_WestBeach_Text_Sandygast3_DE
 	.4byte CoraliaIsle_WestBeach_Text_SignSands_DE
 	.4byte CoraliaIsle_WestBeach_Text_Surfer_DE
+	.4byte CoraliaIsle_WestBeach_Text_ThiefAfter_DE
+	.4byte CoraliaIsle_WestBeach_Text_ThiefDefeat_DE
+	.4byte CoraliaIsle_WestBeach_Text_ThiefIntro_DE
+	.4byte CoraliaIsle_WestBeach_Text_ThiefSand_DE
 	.4byte CoraliaIsle_WestBeach_Text_Tuber_DE
 	.4byte DesertUnderpass_Text_FoundClawFossil_DE
 	.4byte DesertUnderpass_Text_FoundRootFossil_DE
@@ -2454,12 +2534,11 @@ gTourmalineDialogueDe::
 	.4byte Mossgrove_Text_CorvinWaits_DE
 	.4byte Mossgrove_Text_Father_DE
 	.4byte Mossgrove_Text_Hoothoot_DE
-	.4byte Mossgrove_Text_LinneaAfter_DE
-	.4byte Mossgrove_Text_LinneaDefeat_DE
+	.4byte Mossgrove_Text_LinneaBadge_DE
+	.4byte Mossgrove_Text_LinneaComes_DE
 	.4byte Mossgrove_Text_LinneaGoodbye_DE
-	.4byte Mossgrove_Text_LinneaHeals_DE
 	.4byte Mossgrove_Text_LinneaIntro_DE
-	.4byte Mossgrove_Text_LinneaReady_DE
+	.4byte Mossgrove_Text_LinneaLight_DE
 	.4byte Mossgrove_Text_LinneaTalk_DE
 	.4byte Mossgrove_Text_LinneaVial_DE
 	.4byte Mossgrove_Text_LinneaVialHow_DE
@@ -2815,6 +2894,88 @@ gTourmalineDialogueDe::
 	.4byte PacifidlogTown_Text_NeatHousesOnWater_DE
 	.4byte PacifidlogTown_Text_SkyPillarTooScary_DE
 	.4byte PacifidlogTown_Text_TownSign_DE
+	.4byte Palmera_Beach_Text_AllAboard_DE
+	.4byte Palmera_Beach_Text_BackHome_DE
+	.4byte Palmera_Beach_Text_Boy_DE
+	.4byte Palmera_Beach_Text_Canoe_DE
+	.4byte Palmera_Beach_Text_Castle_DE
+	.4byte Palmera_Beach_Text_CorvinArrived_DE
+	.4byte Palmera_Beach_Text_CorvinSighs_DE
+	.4byte Palmera_Beach_Text_Customer_DE
+	.4byte Palmera_Beach_Text_Fire_DE
+	.4byte Palmera_Beach_Text_JaroAfter_DE
+	.4byte Palmera_Beach_Text_JaroDefeat_DE
+	.4byte Palmera_Beach_Text_JaroIntro_DE
+	.4byte Palmera_Beach_Text_LeniAfter_DE
+	.4byte Palmera_Beach_Text_LeniDefeat_DE
+	.4byte Palmera_Beach_Text_LeniIntro_DE
+	.4byte Palmera_Beach_Text_Lifeguard_DE
+	.4byte Palmera_Beach_Text_LinneaArrived_DE
+	.4byte Palmera_Beach_Text_LinneaRace_DE
+	.4byte Palmera_Beach_Text_MarisolAfter_DE
+	.4byte Palmera_Beach_Text_MarisolDefeat_DE
+	.4byte Palmera_Beach_Text_MarisolIntro_DE
+	.4byte Palmera_Beach_Text_PedroAfter_DE
+	.4byte Palmera_Beach_Text_PedroDefeat_DE
+	.4byte Palmera_Beach_Text_PedroIntro_DE
+	.4byte Palmera_Beach_Text_Pelipper_DE
+	.4byte Palmera_Beach_Text_RicoAfter_DE
+	.4byte Palmera_Beach_Text_RicoDefeat_DE
+	.4byte Palmera_Beach_Text_RicoIntro_DE
+	.4byte Palmera_Beach_Text_SignBeach_DE
+	.4byte Palmera_Beach_Text_SignPier_DE
+	.4byte Palmera_Beach_Text_Slowpoke_DE
+	.4byte Palmera_Beach_Text_Stand_DE
+	.4byte Palmera_Beach_Text_StayHere_DE
+	.4byte Palmera_House1_Text_Child_DE
+	.4byte Palmera_House1_Text_Mother_DE
+	.4byte Palmera_House2_Text_Crab_DE
+	.4byte Palmera_House2_Text_Fisher_DE
+	.4byte Palmera_House2_Text_FisherAfter_DE
+	.4byte Palmera_House3_Text_Surfer_DE
+	.4byte Palmera_House3_Text_Waxing_DE
+	.4byte Palmera_House4_Text_Sage_DE
+	.4byte Palmera_House4_Text_SageAfter_DE
+	.4byte Palmera_House4_Text_Slowpoke_DE
+	.4byte Palmera_House5_Text_Cook_DE
+	.4byte Palmera_House5_Text_Guest_DE
+	.4byte Palmera_House6_Text_Collector_DE
+	.4byte Palmera_House6_Text_Twin_DE
+	.4byte Palmera_House7_Text_Roofer_DE
+	.4byte Palmera_House7_Text_Son_DE
+	.4byte Palmera_House8_Text_Belt_DE
+	.4byte Palmera_House8_Text_BeltAfter_DE
+	.4byte Palmera_House8_Text_Buizel_DE
+	.4byte Palmera_House9_Text_Sailor_DE
+	.4byte Palmera_House9_Text_Wife_DE
+	.4byte Palmera_Mart_Text_Barrel_DE
+	.4byte Palmera_Mart_Text_Girl_DE
+	.4byte Palmera_Mart_Text_Shelf_DE
+	.4byte Palmera_Mart_Text_Tuber_DE
+	.4byte Palmera_PokemonCenter_1F_Text_Fan_DE
+	.4byte Palmera_PokemonCenter_1F_Text_Fireplace_DE
+	.4byte Palmera_PokemonCenter_1F_Text_Swimmer_DE
+	.4byte Palmera_Text_Comfey_DE
+	.4byte Palmera_Text_Corvin_DE
+	.4byte Palmera_Text_East_DE
+	.4byte Palmera_Text_EastWorker_DE
+	.4byte Palmera_Text_Fountain_DE
+	.4byte Palmera_Text_Gate_DE
+	.4byte Palmera_Text_Girl_DE
+	.4byte Palmera_Text_Granny_DE
+	.4byte Palmera_Text_Linnea_DE
+	.4byte Palmera_Text_Man_DE
+	.4byte Palmera_Text_Pikipek_DE
+	.4byte Palmera_Text_Pupil_DE
+	.4byte Palmera_Text_School_DE
+	.4byte Palmera_Text_SignArena_DE
+	.4byte Palmera_Text_SignEast_DE
+	.4byte Palmera_Text_SignSchool_DE
+	.4byte Palmera_Text_SignSouth_DE
+	.4byte Palmera_Text_SignVillage_DE
+	.4byte Palmera_Text_South_DE
+	.4byte Palmera_Text_SouthWorker_DE
+	.4byte Palmera_Text_Woman_DE
 	.4byte PetalburgCity_Gym_Text_AlexiaDefeat_DE
 	.4byte PetalburgCity_Gym_Text_AlexiaIntro_DE
 	.4byte PetalburgCity_Gym_Text_AlexiaPostBadge_DE
@@ -8060,6 +8221,22 @@ CoraliaIsle_Coast_Text_Boat_DE:
 	.string "Was wohl aus MEERSCHAUM I geworden\n"
 	.string "ist?$"
 
+CoraliaIsle_Coast_Text_DoorClosed_DE:
+	.string "Die Tür vom Leuchtturm ist\n"
+	.string "abgeschlossen. Niemand macht auf.$"
+
+CoraliaIsle_Coast_Text_DoorNote_DE:
+	.string "Die Tür ist abgeschlossen. Ein Zettel\n"
+	.string "hängt daran:\p"
+	.string "“Ich schlafe! Wer nachts das Licht\n"
+	.string "hütet, muss tagsüber schlafen. Besuch\l"
+	.string "mit einem ORDEN ist herzlich\l"
+	.string "willkommen. OLE”$"
+
+CoraliaIsle_Coast_Text_DoorOpen_DE:
+	.string "Die Tür ist offen. Durch den Spalt fällt\n"
+	.string "warmes Licht.$"
+
 CoraliaIsle_Coast_Text_KaiAfter_DE:
 	.string "Bei Sturm hat mich dieses Licht dreimal\n"
 	.string "nach Hause gebracht. Jedes Jahr bringe\l"
@@ -8074,33 +8251,64 @@ CoraliaIsle_Coast_Text_KaiIntro_DE:
 	.string "so kann!$"
 
 CoraliaIsle_Coast_Text_Licht_DE:
-	.string "Was für ein wunderschönes Licht! Rein\n"
-	.string "und golden, so wie es sein soll.\p"
-	.string "Du hast die Dunkelheit vertrieben?\n"
-	.string "Dann stehst du auf der richtigen Seite.\p"
-	.string "Merk dir unseren Namen: TEAM LICHT.\n"
-	.string "Eines Tages wird es gar keine Nacht\l"
-	.string "mehr geben!$"
+	.string "Alles in Ordnung. Wir machen hier nur\n"
+	.string "eine kleine Wartung.\p"
+	.string "Ist es nicht herrlich, wie hell es ist?\n"
+	.string "Kein Schatten, nirgends! Bald wird es\l"
+	.string "hier überhaupt nie mehr dunkel.\p"
+	.string "…Habe ich das gerade laut gesagt?$"
 
-CoraliaIsle_Coast_Text_LinneaKnocked_DE:
-	.string "Ich habe schon dreimal geklopft. OLE,\n"
-	.string "der Wärter, macht nicht auf. Dabei ist\l"
-	.string "seine Tür um diese Zeit nie\l"
-	.string "abgeschlossen.$"
+CoraliaIsle_Coast_Text_LinneaBattle_DE:
+	.string "Siebenmal habe ich geklopft. Ich kann\n"
+	.string "hier nicht einfach herumstehen und\l"
+	.string "warten, sonst platze ich!\p"
+	.string "Also kämpf mit mir, {PLAYER}! Hier und\n"
+	.string "jetzt! Danach habe ich wieder einen\l"
+	.string "klaren Kopf, und wir finden einen Weg\l"
+	.string "hinein.\p"
+	.string "Aber erst kommen deine POKéMON wieder\n"
+	.string "zu Kräften. Ich will euch in Bestform!$"
 
-CoraliaIsle_Coast_Text_LinneaNoise_DE:
-	.string "Hast du das gehört? Das kam von\n"
-	.string "drinnen!\p"
-	.string "Das Schloss ist aufgesprungen! Komm,\n"
-	.string "wir sehen nach. Zusammen, ja?$"
+CoraliaIsle_Coast_Text_LinneaBegins_DE:
+	.string "Seit dem LABOR haben wir jeden Tag\n"
+	.string "trainiert. Pass gut auf!$"
+
+CoraliaIsle_Coast_Text_LinneaDefeat_DE:
+	.string "Puh… Jetzt kann ich wieder denken!$"
+
+CoraliaIsle_Coast_Text_LinneaFlash_DE:
+	.string "Au, war das hell! Und das war VOLBEAT,\n"
+	.string "da drin! Es ruft um Hilfe!\p"
+	.string "Warte mal… das Schloss! Es ist\n"
+	.string "aufgesprungen!$"
+
+CoraliaIsle_Coast_Text_LinneaKeeper_DE:
+	.string "Die Tür ist zu, und sein VOLBEAT ist\n"
+	.string "ganz allein da drin. OLE geht nie ohne\l"
+	.string "VOLBEAT weg. Niemals!\p"
+	.string "Und die Person in Weiß da drüben sagt\n"
+	.string "nur immer: “Alles in Ordnung.” Das sagt\l"
+	.string "man doch nur, wenn gar nichts in\l"
+	.string "Ordnung ist!$"
+
+CoraliaIsle_Coast_Text_LinneaOpens_DE:
+	.string "OLE? VOLBEAT? Wir kommen jetzt rein!$"
+
+CoraliaIsle_Coast_Text_LinneaThanks_DE:
+	.string "Hast du gesehen, wie mein Partner dich\n"
+	.string "angeschaut hat? Er will so werden wie\l"
+	.string "deiner!\p"
+	.string "Hier, das ist für dich. Trägt ein\n"
+	.string "POKéMON es, fühlt es sich bei dir\l"
+	.string "geborgen.$"
 
 CoraliaIsle_Coast_Text_LinneaWaits_DE:
-	.string "{PLAYER}! Endlich! Eigentlich wollte ich\n"
-	.string "hier mit dir kämpfen, mit Blick aufs\l"
-	.string "Meer…\p"
-	.string "Aber schau mal nach oben! Das Licht\n"
-	.string "brennt. Am helllichten Tag!\p"
-	.string "Und es ist ganz violett.$"
+	.string "{PLAYER}! Da bist du ja! Halt dir die Hand\n"
+	.string "vor die Augen, sonst siehst du\l"
+	.string "Sternchen.\p"
+	.string "Ich wollte OLE fragen, was hier los ist,\n"
+	.string "den Leuchtturmwärter. Aber er ist\l"
+	.string "nicht da!$"
 
 CoraliaIsle_Coast_Text_NeleAfter_DE:
 	.string "AZURILL und ich treiben überall. Sogar\n"
@@ -8137,23 +8345,22 @@ CoraliaIsle_Coast_Text_OldMan_DE:
 	.string "mir dagelassen. Sie ist bis heute nicht\l"
 	.string "verwelkt.$"
 
-CoraliaIsle_Coast_Text_OldManAfter_DE:
-	.string "Der Schatten war wieder da, nicht\n"
-	.string "wahr? Ich habe es gespürt.\p"
-	.string "Aber schau: Heute lag neben meiner\n"
-	.string "Blüte eine zweite. Er wacht noch immer\l"
-	.string "über uns!$"
-
 CoraliaIsle_Coast_Text_Painter_DE:
 	.string "Ich male jeden Tag den Leuchtturm. Er\n"
 	.string "hält einfach nie still!\p"
 	.string "…Also, die Wolken.$"
 
 CoraliaIsle_Coast_Text_PainterAfter_DE:
-	.string "Erst violett, dann golden! Meine ganze\n"
-	.string "Farbe ist alle!\p"
+	.string "Endlich wieder ein richtiges\n"
+	.string "Abendlicht! Golden statt grell.\p"
 	.string "…Es ist das schönste Bild, das ich je\n"
 	.string "gemalt habe.$"
+
+CoraliaIsle_Coast_Text_PainterBlind_DE:
+	.string "Weiß. Weiß. Alles weiß! Wie soll ich das\n"
+	.string "denn malen?\p"
+	.string "Ich brauche neue Augen. Oder eine\n"
+	.string "Sonnenbrille.$"
 
 CoraliaIsle_Coast_Text_SignDunes_DE:
 	.string "LEUCHTTURMWEG\p"
@@ -8500,6 +8707,63 @@ CoraliaIsle_Lab_Text_AideAlone_DE:
 	.string "Ich passe hier auf das LABOR auf. Und\n"
 	.string "auf die Kekse.$"
 
+CoraliaIsle_Lab_Text_BackAlone_DE:
+	.string "Zusammen. Hmpf. Wir nehmen nur\n"
+	.string "zufällig dasselbe Boot.\p"
+	.string "…Ich warte am Steg auf dich, {PLAYER}.\n"
+	.string "Zwischen uns ist noch etwas offen.$"
+
+CoraliaIsle_Lab_Text_BackCedar_DE:
+	.string "Ho, ho! Ihr drei seid unbezahlbar! Die\n"
+	.string "hänge ich gleich wieder auf…$"
+
+CoraliaIsle_Lab_Text_BackCorvin_DE:
+	.string "Hier ist Ihre Karte, PROF. Ein bisschen\n"
+	.string "sandig.\p"
+	.string "{PLAYER} hat geholfen. Ein wenig.$"
+
+CoraliaIsle_Lab_Text_BackLights_DE:
+	.string "Seht her: sieben Leuchttürme, rund um\n"
+	.string "ETERNIA. In ihren Lampen stecken\l"
+	.string "Splitter ein und desselben Kristalls.\p"
+	.string "Den hier haben SOLARA und HELIO Tag\n"
+	.string "und Nacht glühen lassen. Machen sie\l"
+	.string "das überall, wird es nie wieder Nacht.$"
+
+CoraliaIsle_Lab_Text_BackLinnea_DE:
+	.string "Das Festland! PROF, lassen Sie uns\n"
+	.string "gehen! Wir haben SERICA besiegt, und\l"
+	.string "vor Leuten in Weiß haben wir keine\l"
+	.string "Angst!$"
+
+CoraliaIsle_Lab_Text_BackPalmera_DE:
+	.string "Ich hatte gehofft, dass ihr das sagt.\n"
+	.string "Das Boot am SÜDSTRAND fährt nach\l"
+	.string "PALMERA, in ein Dorf am Meer mit einer\l"
+	.string "eigenen ARENA.\p"
+	.string "Nimm das hier mit, {PLAYER}. Damit du\n"
+	.string "immer nach Hause findest!$"
+
+CoraliaIsle_Lab_Text_BackPier_DE:
+	.string "Er freut sich, das sieht man an seinen\n"
+	.string "Ohren!\p"
+	.string "Ich sage deinen Eltern Bescheid! Bis\n"
+	.string "gleich am Steg am SÜDSTRAND!$"
+
+CoraliaIsle_Lab_Text_BackShadow_DE:
+	.string "Kein Schlaf, keine Träume, keine Sterne.\n"
+	.string "Und dann ist da noch dieser Schatten\l"
+	.string "aus deinem Albtraum, {PLAYER}…\p"
+	.string "Licht und Schatten. Ich bin sicher,\n"
+	.string "dass beides zusammengehört. Aber\l"
+	.string "herausfinden kann ich das nur drüben,\l"
+	.string "auf dem Festland.$"
+
+CoraliaIsle_Lab_Text_BackTogether_DE:
+	.string "Wir drei, zusammen, übers Meer! Ich\n"
+	.string "muss packen! Brauche ich ein Kissen?\l"
+	.string "Ich brauche ein Kissen!$"
+
 CoraliaIsle_Lab_Text_Books_DE:
 	.string "“Die Legende vom Turmalin”, “Licht und\n"
 	.string "Schatten”, “1000 Arten von Moos”…\p"
@@ -8535,6 +8799,12 @@ CoraliaIsle_Lab_Text_CedarMeasured_DE:
 	.string "Nacht! Um drei Uhr hat sie dunkle\l"
 	.string "Energie gemessen. Genau hier, über dem\l"
 	.string "Dorf!$"
+
+CoraliaIsle_Lab_Text_CedarPier_DE:
+	.string "Die anderen warten bestimmt schon am\n"
+	.string "Steg am SÜDSTRAND.\p"
+	.string "Ich komme mit dem nächsten Boot nach.\n"
+	.string "Ich muss nur noch meinen Hut finden!$"
 
 CoraliaIsle_Lab_Text_ChooseFire_DE:
 	.string "Das ist {STR_VAR_1}, das\n"
@@ -8631,10 +8901,10 @@ CoraliaIsle_Lab_Text_Globe_DE:
 	.string "dass dein Daumen es ganz verdeckt.$"
 
 CoraliaIsle_Lab_Text_GoAndExplore_DE:
-	.string "Der Weg zum Leuchtturm steht euch\n"
-	.string "jetzt offen. LINNEA zeigt dir dort\l"
-	.string "alles. Danach geht es über den\l"
-	.string "INSELPFAD nach MOOSHAIN.\p"
+	.string "Die Wege der Insel stehen euch jetzt\n"
+	.string "offen. Geht über den INSELPFAD nach\l"
+	.string "Norden bis MOOSHAIN, dort gibt es eine\l"
+	.string "ARENA.\p"
 	.string "Und haltet die Augen auf. Wenn ihr\n"
 	.string "irgendwo einen seltsamen Schatten\l"
 	.string "seht, kommt sofort zu mir!$"
@@ -8663,10 +8933,10 @@ CoraliaIsle_Lab_Text_LinneaLate_DE:
 
 CoraliaIsle_Lab_Text_LinneaLeaves_DE:
 	.string "Er meint es nett. Glaube ich.\p"
-	.string "Ich gehe zum Leuchtturm, von da sieht\n"
-	.string "man die ganze Küste. Komm zuerst\l"
-	.string "dorthin, versprochen? Ich will noch mal\l"
-	.string "gegen dich kämpfen!\p"
+	.string "Ich laufe ihm lieber nach, sonst verirrt\n"
+	.string "er sich. Wir sehen uns in MOOSHAIN!\l"
+	.string "Immer den INSELPFAD entlang, nördlich\l"
+	.string "vom Dorf.\p"
 	.string "Ach, und nimm die hier mit!$"
 
 CoraliaIsle_Lab_Text_LinneaLost_DE:
@@ -8743,6 +9013,42 @@ CoraliaIsle_Lab_Text_Received_DE:
 CoraliaIsle_Lab_Text_ReceivedPokedex_DE:
 	.string "{PLAYER} erhält den POKéDEX!$"
 
+CoraliaIsle_Lab_Text_RobbedCedar_DE:
+	.string "Zwei Leute in Weiß. So höflich! Sie\n"
+	.string "haben meine Kekse gelobt, und dann hat\l"
+	.string "es geblitzt…\p"
+	.string "Als ich wieder sehen konnte, war an der\n"
+	.string "Wand nur noch ein heller Fleck.$"
+
+CoraliaIsle_Lab_Text_RobbedChart_DE:
+	.string "Die Seekarte mit allen Leuchttürmen\n"
+	.string "von ETERNIA! Sie ist älter als dieses\l"
+	.string "Dorf.\p"
+	.string "Wenn TEAM LICHT sie aufs Festland\n"
+	.string "bringt, ist keine einzige Lampe mehr\l"
+	.string "sicher!$"
+
+CoraliaIsle_Lab_Text_RobbedCorvin_DE:
+	.string "CORVIN ist ihnen sofort\n"
+	.string "hinterhergerannt! Ohne ein Wort.\l"
+	.string "Typisch!$"
+
+CoraliaIsle_Lab_Text_RobbedGo_DE:
+	.string "Sie sind zum STRAND IM WESTEN\n"
+	.string "gelaufen. Dort muss ihr Boot liegen!\p"
+	.string "Beeil dich, {PLAYER}! CORVIN ist ganz\n"
+	.string "allein!$"
+
+CoraliaIsle_Lab_Text_RobbedLinnea_DE:
+	.string "{PLAYER}! Wir sind zu spät! Sie waren\n"
+	.string "schon hier!$"
+
+CoraliaIsle_Lab_Text_RobbedStay_DE:
+	.string "Ich passe auf den PROF auf. Er ist\n"
+	.string "schon bei der dritten Kanne Tee.\p"
+	.string "Bitte hilf CORVIN! Der STRAND IM\n"
+	.string "WESTEN!$"
+
 CoraliaIsle_Lab_Text_TakeYourTime_DE:
 	.string "Lass dir Zeit. So eine Wahl trifft man\n"
 	.string "nur einmal.$"
@@ -8790,76 +9096,153 @@ CoraliaIsle_Lighthouse_Cellar_Text_Basin_DE:
 	.string "kleine Lichter.\p"
 	.string "LAMPI: Lampiii!$"
 
-CoraliaIsle_Lighthouse_Cellar_Text_BoilerAsk_DE:
+CoraliaIsle_Lighthouse_Cellar_Text_Crate_DE:
+	.string "“KARTOFFELN. NICHT FÜR VOLBEAT!”\p"
+	.string "An der Ecke hat trotzdem jemand\n"
+	.string "geknabbert.$"
+
+CoraliaIsle_Lighthouse_Cellar_Text_LinneaChart_DE:
+	.string "Die Seekarte? Aber die hängt doch im\n"
+	.string "LABOR von PROF. ZEDER!$"
+
+CoraliaIsle_Lighthouse_Cellar_Text_LinneaFound_DE:
+	.string "{PLAYER}! Ich habe ihn gefunden! Es\n"
+	.string "geht ihm gut. Ein bisschen staubig,\l"
+	.string "aber gut!$"
+
+CoraliaIsle_Lighthouse_Cellar_Text_LinneaRuns_DE:
+	.string "Ich bringe OLE nach oben, und dann\n"
+	.string "laufe ich zum PROF! Komm nach,\l"
+	.string "{PLAYER}!$"
+
+CoraliaIsle_Lighthouse_Cellar_Text_OleGives_DE:
+	.string "Und das hier ist für dich. Ich habe sie\n"
+	.string "selbst geschliffen, aus dem Glas der\l"
+	.string "allerersten Lampe.$"
+
+CoraliaIsle_Lighthouse_Cellar_Text_OleLens_DE:
+	.string "Wenn ein POKéMON hindurchsieht,\n"
+	.string "treffen seine Attacken öfter ihr Ziel.$"
+
+CoraliaIsle_Lighthouse_Cellar_Text_OleStone_DE:
+	.string "Darauf sind alle Leuchttürme von\n"
+	.string "ETERNIA eingezeichnet. Wenn sie die\l"
+	.string "haben wollen, war meine Lampe erst der\l"
+	.string "Anfang.\p"
+	.string "Ach, und schau dich ruhig hier unten um.\n"
+	.string "Hinter den Kisten funkelt seit Jahren\l"
+	.string "etwas, mit dem ich nie etwas anfangen\l"
+	.string "konnte. Ein STARMIE hätte seine Freude\l"
+	.string "daran. Nimm es mit!$"
+
+CoraliaIsle_Lighthouse_Cellar_Text_OleTells_DE:
+	.string "Sie waren so höflich! Sogar Kuchen\n"
+	.string "haben sie mitgebracht. TEAM LICHT will\l"
+	.string "die Dunkelheit aus der Welt vertreiben,\l"
+	.string "haben sie gesagt.\p"
+	.string "Aber ein Leuchtturm braucht die Nacht,\n"
+	.string "habe ich geantwortet. Ohne das Dunkel\l"
+	.string "würde doch niemand nach einem Licht\l"
+	.string "suchen.\p"
+	.string "Das hat ihnen nicht gefallen. Und dann\n"
+	.string "haben sie nach der alten Seekarte\l"
+	.string "gefragt.$"
+
+CoraliaIsle_Lighthouse_Cellar_Text_OleThanks_DE:
+	.string "Du hast also mein Licht wieder sanft\n"
+	.string "gemacht! Das habe ich sogar hier unten\l"
+	.string "gespürt.\p"
+	.string "Dreißig Jahre hüte ich es, und noch nie\n"
+	.string "hat mich ein Gast in meinen eigenen\l"
+	.string "Keller gesperrt. Danke, {PLAYER}!$"
+
+CoraliaIsle_Lighthouse_Engine_Text_BoilerAsk_DE:
 	.string "Der KESSEL. Die Kohle darin glimmt noch.\p"
 	.string "Das Feuer anfachen?$"
 
-CoraliaIsle_Lighthouse_Cellar_Text_BoilerRuns_DE:
+CoraliaIsle_Lighthouse_Engine_Text_BoilerRuns_DE:
 	.string "Der KESSEL zischt. Hier ist es mollig\n"
 	.string "warm.$"
 
-CoraliaIsle_Lighthouse_Cellar_Text_BoilerStarts_DE:
+CoraliaIsle_Lighthouse_Engine_Text_BoilerStarts_DE:
 	.string "Das Feuer lodert auf, und der Druck\n"
 	.string "steigt.\p"
 	.string "Das Lämpchen wird grün!$"
 
-CoraliaIsle_Lighthouse_Cellar_Text_Crate_DE:
+CoraliaIsle_Lighthouse_Engine_Text_Crate_DE:
 	.string "“GLÜHBIRNEN, 1000 WATT.\n"
 	.string "ZERBRECHLICH!”$"
 
-CoraliaIsle_Lighthouse_Cellar_Text_GateRattles_DE:
-	.string "Oben in der Halle rasselt ein Gitter auf.$"
+CoraliaIsle_Lighthouse_Engine_Text_GateClosed_DE:
+	.string "Ein schweres Gitter. Das elektrische\n"
+	.string "Schloss ist tot.\p"
+	.string "Es gibt keinen Strom.$"
 
-CoraliaIsle_Lighthouse_Cellar_Text_GeneratorAsk_DE:
+CoraliaIsle_Lighthouse_Engine_Text_GateOpen_DE:
+	.string "Der Weg nach oben ist frei!$"
+
+CoraliaIsle_Lighthouse_Engine_Text_GateRattles_DE:
+	.string "Das Gitter vor der Treppe rasselt auf.$"
+
+CoraliaIsle_Lighthouse_Engine_Text_GeneratorAsk_DE:
 	.string "Der GENERATOR. An der Wand ist ein\n"
 	.string "großer roter Hebel.\p"
 	.string "Umlegen?$"
 
-CoraliaIsle_Lighthouse_Cellar_Text_GeneratorRuns_DE:
+CoraliaIsle_Lighthouse_Engine_Text_GeneratorRuns_DE:
 	.string "Der GENERATOR brummt. Jetzt lieber\n"
 	.string "nichts mehr anfassen!$"
 
-CoraliaIsle_Lighthouse_Cellar_Text_GeneratorStarts_DE:
+CoraliaIsle_Lighthouse_Engine_Text_GeneratorStarts_DE:
 	.string "Der GENERATOR rüttelt, rumpelt und\n"
 	.string "brummt. Alle Lämpchen sind grün!\p"
-	.string "Der Leuchtturm hat wieder Strom!$"
+	.string "Die Treppe hat wieder Strom!$"
 
-CoraliaIsle_Lighthouse_Cellar_Text_GruntAfter_DE:
-	.string "Mach doch, was du willst. NYX ist\n"
-	.string "längst oben. Gegen sie hilft dir keine\l"
-	.string "Lampe der Welt.$"
+CoraliaIsle_Lighthouse_Engine_Text_GruntAfter_DE:
+	.string "Drei Maschinen, und nur eine\n"
+	.string "Reihenfolge ist richtig. Wir haben den\l"
+	.string "ganzen Vormittag gebraucht.\p"
+	.string "Um sie AUSzuschalten, meine ich.$"
 
-CoraliaIsle_Lighthouse_Cellar_Text_GruntDefeat_DE:
-	.string "Mir ist es hier viel zu hell!$"
+CoraliaIsle_Lighthouse_Engine_Text_GruntDefeat_DE:
+	.string "Mein Lichtlein ist aus…$"
 
-CoraliaIsle_Lighthouse_Cellar_Text_GruntIntro_DE:
-	.string "He! Finger weg vom Hebel! Wir haben den\n"
-	.string "Strom abgestellt, damit uns keiner\l"
-	.string "stört.\p"
-	.string "Wer wir sind? TEAM ETERNITY! Merk dir\n"
-	.string "den Namen, solange du noch wach bist!$"
+CoraliaIsle_Lighthouse_Engine_Text_GruntIntro_DE:
+	.string "Oh, Besuch! Wie schön! Tut mir leid,\n"
+	.string "aber die Treppe ist abgeschaltet.\l"
+	.string "Natürlich nur zu deiner Sicherheit.\p"
+	.string "Wer wir sind? TEAM LICHT! Wir bringen\n"
+	.string "das Licht. Und du stehst mitten darin\l"
+	.string "herum!$"
 
-CoraliaIsle_Lighthouse_Cellar_Text_NoSteam_DE:
+CoraliaIsle_Lighthouse_Engine_Text_Manual_DE:
+	.string "OLES Zettel ist ganz verrußt. Nur das\n"
+	.string "hier kannst du noch lesen:\p"
+	.string "“Ohne Dampf schläft der GENERATOR.”\p"
+	.string "“Ohne Wasser kocht der KESSEL über.”\p"
+	.string "“Wer zu früh am Hebel zieht, fängt von\n"
+	.string "vorn an!”$"
+
+CoraliaIsle_Lighthouse_Engine_Text_NoSteam_DE:
 	.string "Klack. Nichts passiert. Alle Maschinen\n"
 	.string "bleiben stehen.\p"
-	.string "Gab es da nicht irgendwo eine\n"
-	.string "Anleitung…?$"
+	.string "Vielleicht hilft der Zettel an der Wand…$"
 
-CoraliaIsle_Lighthouse_Cellar_Text_PumpAsk_DE:
+CoraliaIsle_Lighthouse_Engine_Text_PumpAsk_DE:
 	.string "Die PUMPE. Ihr Rad ist so groß wie ein\n"
 	.string "Teller.\p"
 	.string "Daran drehen?$"
 
-CoraliaIsle_Lighthouse_Cellar_Text_PumpRuns_DE:
+CoraliaIsle_Lighthouse_Engine_Text_PumpRuns_DE:
 	.string "Die PUMPE gluckst zufrieden vor sich\n"
 	.string "hin.$"
 
-CoraliaIsle_Lighthouse_Cellar_Text_PumpStarts_DE:
+CoraliaIsle_Lighthouse_Engine_Text_PumpStarts_DE:
 	.string "Die PUMPE gluckst, hustet… und saugt\n"
 	.string "Meerwasser an.\p"
 	.string "Das Lämpchen wird grün!$"
 
-CoraliaIsle_Lighthouse_Cellar_Text_TooHot_DE:
+CoraliaIsle_Lighthouse_Engine_Text_TooHot_DE:
 	.string "Zischhh! Heißer Dampf schießt aus dem\n"
 	.string "Ventil!\p"
 	.string "Ohne Kühlwasser schaltet sich der\n"
@@ -8869,67 +9252,94 @@ CoraliaIsle_Lighthouse_Hall_Text_Barrels_DE:
 	.string "Fässer voller Lampenöl. Seit es Strom\n"
 	.string "gibt, braucht sie niemand mehr.$"
 
-CoraliaIsle_Lighthouse_Hall_Text_GateClosed_DE:
-	.string "Ein schweres Gitter. Das elektrische\n"
-	.string "Schloss ist tot.\p"
-	.string "Es gibt keinen Strom.$"
+CoraliaIsle_Lighthouse_Hall_Text_CellarClosed_DE:
+	.string "Ein Gitter mit einem nagelneuen\n"
+	.string "Schloss. Eine weiße Sonne ist darauf\l"
+	.string "geprägt.\p"
+	.string "Poch. Poch. Da unten ist jemand!$"
 
-CoraliaIsle_Lighthouse_Hall_Text_GateOpen_DE:
-	.string "Der Weg nach oben ist frei!$"
+CoraliaIsle_Lighthouse_Hall_Text_CellarLocked_DE:
+	.string "OLE?! Er ist im Keller eingesperrt! Und\n"
+	.string "an diesem Gitter hängt ein nagelneues\l"
+	.string "Schloss…$"
 
-CoraliaIsle_Lighthouse_Hall_Text_HintCellar_DE:
-	.string "Die linke Treppe führt in den Keller. Ich\n"
-	.string "habe da unten Schritte gehört. Pass\l"
-	.string "auf dich auf!$"
+CoraliaIsle_Lighthouse_Hall_Text_CellarOpen_DE:
+	.string "Das Gitter zum Keller steht offen.$"
 
-CoraliaIsle_Lighthouse_Hall_Text_HintUp_DE:
-	.string "Das Gitter ist offen! Das violette\n"
-	.string "Licht kommt von ganz oben. OLE\l"
-	.string "verlässt sich auf dich. Und ich auch!$"
+CoraliaIsle_Lighthouse_Hall_Text_EmptyChair_DE:
+	.string "Niemand da… Sein Sessel ist leer. Aber\n"
+	.string "schau, der Tee ist noch warm! Weit kann\l"
+	.string "er nicht sein.$"
 
-CoraliaIsle_Lighthouse_Hall_Text_LikeYourDream_DE:
-	.string "Ein Schatten? {PLAYER}, das klingt\n"
-	.string "genau wie dein Albtraum!$"
+CoraliaIsle_Lighthouse_Hall_Text_Hint4_DE:
+	.string "OLE ruft durch den Boden: “Erst das\n"
+	.string "Wasser, dann das Feuer, dann der\l"
+	.string "Strom!”\p"
+	.string "Ich glaube, er meint die Maschinen in\n"
+	.string "der 1. Etage.$"
 
-CoraliaIsle_Lighthouse_Hall_Text_LinneaHeals_DE:
-	.string "Da bist du ja! Zeig mal dein Team. Ein\n"
-	.string "bisschen Pflege, und alle sind wieder\l"
-	.string "fit!$"
+CoraliaIsle_Lighthouse_Hall_Text_Hint5_DE:
+	.string "In der 2. Etage ist Öl ausgelaufen?\n"
+	.string "Dann rutsch von Fass zu Fass. Wenn du\l"
+	.string "dich verirrst, geh zurück zur Treppe\l"
+	.string "und fang von vorn an.\p"
+	.string "Und in der 3. Etage steht in OLES\n"
+	.string "Logbuch, wie er die Flaggen hisst.$"
+
+CoraliaIsle_Lighthouse_Hall_Text_Hint6_DE:
+	.string "Die Spiegel in der 4. Etage? Das hat OLE\n"
+	.string "mir mal gezeigt: Fahr mit dem Finger am\l"
+	.string "Strahl entlang und dreh den Spiegel, bei\l"
+	.string "dem er falsch abbiegt.\p"
+	.string "Der Rollladen geht nur auf, wenn Licht\n"
+	.string "darauf fällt.$"
+
+CoraliaIsle_Lighthouse_Hall_Text_Hint7_DE:
+	.string "In der 5. Etage redet OLE mit den\n"
+	.string "Schiffen! Die Lampen leuchten\l"
+	.string "nacheinander auf, und du antwortest in\l"
+	.string "derselben Reihenfolge.\p"
+	.string "Ich sage die Farben immer laut mit. Das\n"
+	.string "hilft!$"
+
+CoraliaIsle_Lighthouse_Hall_Text_Hint8_DE:
+	.string "Jetzt fehlt nur noch das Dach! Trink\n"
+	.string "vorher einen Tee, und dann zeig es\l"
+	.string "denen!\p"
+	.string "Ich komme hoch, sobald ich kann.$"
+
+CoraliaIsle_Lighthouse_Hall_Text_Knocking_DE:
+	.string "Poch. Poch. Poch.\p"
+	.string "Von unten klopft jemand!$"
 
 CoraliaIsle_Lighthouse_Hall_Text_LinneaPlan_DE:
-	.string "Bestimmt ist das violette Licht daran\n"
-	.string "schuld! Jemand muss hinauf und es\l"
-	.string "ausmachen.\p"
-	.string "Aber das Gitter vor der Treppe ist zu,\n"
-	.string "und ohne Strom geht es nicht auf. Der\l"
-	.string "Generator steht unten im Keller.$"
+	.string "Wer das war, ist bestimmt noch oben\n"
+	.string "bei der Lampe. Und hat den Schlüssel!\p"
+	.string "Bis zum Dach sind es sechs Etagen. OLE\n"
+	.string "sagt immer: “Mein Turm lässt nur Leute\l"
+	.string "durch, die ihren Kopf benutzen.”$"
 
 CoraliaIsle_Lighthouse_Hall_Text_LinneaStays_DE:
-	.string "Ich bleibe bei OLE. Wer so schlecht\n"
-	.string "träumt, soll nicht allein sein.\p"
-	.string "Da an der Wand hängt eine Anleitung.\n"
-	.string "Und wenn deine POKéMON müde werden,\l"
-	.string "komm zu mir!$"
+	.string "Ich bleibe hier und rede mit OLE, damit\n"
+	.string "er da unten keine Angst bekommt.\p"
+	.string "Wenn deine POKéMON müde sind, komm\n"
+	.string "zurück: VOLBEAT kocht den besten Tee\l"
+	.string "der Insel. Und wenn du nicht\l"
+	.string "weiterweißt, frag mich!$"
 
 CoraliaIsle_Lighthouse_Hall_Text_Manual_DE:
-	.string "“SO STARTEST DU DIE MASCHINEN”\p"
-	.string "“Zuerst die PUMPE. Ohne Wasser wird\n"
-	.string "alles zu heiß.”\p"
-	.string "“Dann der KESSEL. Ohne Dampf dreht\n"
-	.string "sich nichts.”\p"
-	.string "“Ganz zum Schluss der GENERATOR. Und\n"
-	.string "danach eine Tasse Tee!”$"
+	.string "“MEIN TURM”\p"
+	.string "“KELLER: Kartoffeln. ERDGESCHOSS: Tee.\n"
+	.string "1: Maschinen. 2: Öl. 3: ich. 4: Spiegel. 5:\l"
+	.string "Signale. 6: das Dach.”\p"
+	.string "“Wer hinauf will, benutzt den Kopf. Wer\n"
+	.string "hinunter will, das Geländer!”$"
 
-CoraliaIsle_Lighthouse_Hall_Text_OleAsleep_DE:
-	.string "Der Leuchtturmwärter schläft tief und\n"
-	.string "fest. Schweiß steht ihm auf der Stirn.$"
-
-CoraliaIsle_Lighthouse_Hall_Text_OleDreams_DE:
-	.string "…Nein… der Schatten… lass mich los…$"
-
-CoraliaIsle_Lighthouse_Hall_Text_OleSleeps_DE:
-	.string "Das ist OLE! Er atmet ganz ruhig… aber\n"
-	.string "er wacht einfach nicht auf!$"
+CoraliaIsle_Lighthouse_Hall_Text_OleGoToLab_DE:
+	.string "Jetzt aber schnell zu PROF. ZEDER!\n"
+	.string "Diese Leute in Weiß haben nach der\l"
+	.string "alten Seekarte gefragt, und die hängt\l"
+	.string "im LABOR!$"
 
 CoraliaIsle_Lighthouse_Hall_Text_OleTea_DE:
 	.string "Nur herein! Für dich steht hier immer\n"
@@ -8938,51 +9348,93 @@ CoraliaIsle_Lighthouse_Hall_Text_OleTea_DE:
 	.string "Deine POKéMON bekommen auch etwas\n"
 	.string "ab.$"
 
+CoraliaIsle_Lighthouse_Hall_Text_Rested_DE:
+	.string "Du und deine POKéMON fühlt euch wieder\n"
+	.string "wunderbar!$"
+
 CoraliaIsle_Lighthouse_Hall_Text_Ship_DE:
 	.string "Ein Modell der MEERSCHAUM I. Daran\n"
 	.string "hängt ein kleines Schild:\p"
 	.string "“Sie hat nach Hause gefunden.”$"
 
 CoraliaIsle_Lighthouse_Hall_Text_Stove_DE:
-	.string "Das Feuer ist fast heruntergebrannt.\n"
-	.string "Eine Teekanne ist noch warm.$"
+	.string "Auf dem Ofen dampft eine Teekanne. Es\n"
+	.string "duftet nach Honig.\p"
+	.string "Eine Tasse mit deinen POKéMON trinken?$"
 
 CoraliaIsle_Lighthouse_Hall_Text_Table_DE:
 	.string "Ein halb fertiger Brief: “Liebe Enkelin,\n"
-	.string "letzte Nacht war das Licht so\l"
-	.string "seltsam…”\p"
-	.string "Mitten im Satz bricht er ab.$"
+	.string "gerade haben zwei sehr höfliche Leute\l"
+	.string "in Weiß geklopft…”\p"
+	.string "Mitten auf der Seite bricht er ab.$"
 
-CoraliaIsle_Lighthouse_Hall_Text_VolbeatHappy_DE:
-	.string "VOLBEAT: Volbiii!\p"
-	.string "Sein Schweif leuchtet so golden wie die\n"
-	.string "Lampe dort oben.$"
+CoraliaIsle_Lighthouse_Hall_Text_VolbeatTea_DE:
+	.string "VOLBEAT: Volbii!\p"
+	.string "Mit beiden Armen schleppt es die\n"
+	.string "Teekanne herbei und schenkt allen eine\l"
+	.string "Tasse ein.$"
 
 CoraliaIsle_Lighthouse_Hall_Text_VolbeatWorried_DE:
 	.string "VOLBEAT: Volbii! Volbii!\p"
-	.string "Es flattert um seinen schlafenden\n"
-	.string "Freund und zeigt immer wieder zur\l"
-	.string "Treppe.$"
+	.string "Es schwirrt von einer Treppe zur\n"
+	.string "anderen und weiß nicht, wohin zuerst.$"
 
 CoraliaIsle_Lighthouse_Home_Text_Bed_DE:
 	.string "OLES Bett ist frisch bezogen. Er hat\n"
 	.string "bestimmt nichts dagegen.\p"
 	.string "Ein Weilchen ausruhen?$"
 
+CoraliaIsle_Lighthouse_Home_Text_FlagBlue_DE:
+	.string "Eine Leine mit einer eingerollten\n"
+	.string "BLAUEN Flagge. Hissen?$"
+
+CoraliaIsle_Lighthouse_Home_Text_FlagGold_DE:
+	.string "Eine Leine mit einer eingerollten\n"
+	.string "GELBEN Flagge. Hissen?$"
+
+CoraliaIsle_Lighthouse_Home_Text_FlagIsUp_DE:
+	.string "Diese Flagge ist schon oben.$"
+
+CoraliaIsle_Lighthouse_Home_Text_FlagRed_DE:
+	.string "Eine Leine mit einer eingerollten ROTEN\n"
+	.string "Flagge. Hissen?$"
+
+CoraliaIsle_Lighthouse_Home_Text_FlagWhite_DE:
+	.string "Eine Leine mit einer eingerollten\n"
+	.string "WEISSEN Flagge. Hissen?$"
+
+CoraliaIsle_Lighthouse_Home_Text_FlagsDone_DE:
+	.string "Alle vier Flaggen sind oben. Sie\n"
+	.string "flattern ein wenig im Luftzug.$"
+
+CoraliaIsle_Lighthouse_Home_Text_FlagsSolved_DE:
+	.string "Blau, gelb, rot, weiß. Die Leinen spannen\n"
+	.string "sich, und der Riegel gleitet zurück!\p"
+	.string "Der Weg nach oben ist frei!$"
+
+CoraliaIsle_Lighthouse_Home_Text_GateClosed_DE:
+	.string "Ein Gitter mit einem schweren Riegel.\n"
+	.string "Vier dünne Leinen führen von ihm zur\l"
+	.string "Wand.$"
+
+CoraliaIsle_Lighthouse_Home_Text_GateOpen_DE:
+	.string "Der Weg nach oben ist frei!$"
+
 CoraliaIsle_Lighthouse_Home_Text_GruntAfter_DE:
-	.string "Wenn für immer Nacht ist, muss nie\n"
-	.string "wieder jemand früh aufstehen. Was soll\l"
-	.string "daran schlimm sein?$"
+	.string "Die anderen sind außen am Seil\n"
+	.string "hochgeklettert. Ich habe Höhenangst.\p"
+	.string "Ein Logbuch? Welches Logbuch?$"
 
 CoraliaIsle_Lighthouse_Home_Text_GruntDefeat_DE:
-	.string "Jetzt muss ich selber gähnen…$"
+	.string "Dann bin ich eben die Zweitschlauste…$"
 
 CoraliaIsle_Lighthouse_Home_Text_GruntIntro_DE:
-	.string "Nicht im Regal, nicht unterm Bett… Wo\n"
-	.string "hat der Alte nur die Pläne der Lampe\l"
-	.string "versteckt?\p"
-	.string "Hä? Du schläfst ja gar nicht! Dann\n"
-	.string "singe ich dir eben ein Schlaflied!$"
+	.string "Flaggen! Vier Stück! Man muss sie\n"
+	.string "richtig hissen, und der Alte verrät\l"
+	.string "nicht, wie!\p"
+	.string "Du findest es auch nicht heraus. Ich\n"
+	.string "stehe hier seit drei Stunden, und ich\l"
+	.string "bin die Schlaue von uns!$"
 
 CoraliaIsle_Lighthouse_Home_Text_Hat_DE:
 	.string "An einem Haken hängt ein alter\n"
@@ -9006,18 +9458,16 @@ CoraliaIsle_Lighthouse_Home_Text_Kitchen_DE:
 
 CoraliaIsle_Lighthouse_Home_Text_LogBook_DE:
 	.string "“LOGBUCH DES LEUCHTTURMS”\p"
-	.string "“Montag. Klare Sicht. VOLBEAT hat die\n"
-	.string "Lampe geputzt.”\p"
-	.string "“Dienstag. Eine Dame in Schwarz fragte\n"
-	.string "nach der großen Linse. Habe sie\l"
-	.string "weggeschickt.”\p"
-	.string "“Mittwoch. Nachts war das Licht auf\n"
-	.string "einmal violett. Schlecht geschlafen.”\p"
-	.string "“Donnerstag. Ich bin so müde. Falls das\n"
-	.string "jemand liest: Schick Licht durch die\l"
-	.string "Spiegel, dann kann die Dunkelheit\l"
-	.string "nicht…”\p"
-	.string "Der Rest ist nur noch Gekritzel.$"
+	.string "“Jeden Abend hisse ich meine vier\n"
+	.string "Flaggen. An ihren Leinen hängt der\l"
+	.string "Riegel der Treppe, damit sich keiner\l"
+	.string "hinaufschleicht.”\p"
+	.string "“Zuerst die Farbe vom Meer. Dann die\n"
+	.string "der Sonne, wenn sie hineintaucht. Dann\l"
+	.string "die vom Himmel, wenn er glüht wie ein\l"
+	.string "FLAMARA.”\p"
+	.string "“Und ganz zum Schluss der Schaum, denn\n"
+	.string "der bleibt die ganze Nacht.”$"
 
 CoraliaIsle_Lighthouse_Home_Text_Rested_DE:
 	.string "Du und deine POKéMON habt euch gut\n"
@@ -9030,186 +9480,159 @@ CoraliaIsle_Lighthouse_Home_Text_Shelf_DE:
 	.string "Die Hälfte der Bücher liegt auf dem\n"
 	.string "Boden. Hier hat jemand gesucht.$"
 
-CoraliaIsle_Lighthouse_Home_Text_Window_DE:
-	.string "Von hier aus sieht man den Steg und die\n"
-	.string "Dächer vom Dorf.$"
+CoraliaIsle_Lighthouse_Home_Text_WrongFlag_DE:
+	.string "Hinter der Wand klackt es, und alle\n"
+	.string "Flaggen sausen wieder herunter.\p"
+	.string "Das war die falsche Reihenfolge.$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_CrystalCracks_DE:
 	.string "Knack!\p"
 	.string "Ein gezackter Riss läuft durch den\n"
-	.string "Kristall in der Lampe!$"
+	.string "glühenden Kristall in der Lampe!$"
+
+CoraliaIsle_Lighthouse_Lamp_Text_HelioAfter_DE:
+	.string "Wie kannst du so stark sein und\n"
+	.string "trotzdem keine Angst vor der Nacht\l"
+	.string "haben?$"
+
+CoraliaIsle_Lighthouse_Lamp_Text_HelioAlmost_DE:
+	.string "Der SONNENSPLITTER glüht prächtig.\n"
+	.string "Noch eine Drehung, und die Lampe geht\l"
+	.string "nie wieder aus. Nie, nie wieder.$"
+
+CoraliaIsle_Lighthouse_Lamp_Text_HelioDefeat_DE:
+	.string "Die Sicherung… ist durch!$"
+
+CoraliaIsle_Lighthouse_Lamp_Text_HelioIntro_DE:
+	.string "Freunde, Tee, ein Sonnenuntergang… Du\n"
+	.string "kennst nur die freundliche Dunkelheit.\p"
+	.string "Ich habe die andere gesehen. Darum\n"
+	.string "lasse ich nie wieder ein Licht\l"
+	.string "ausgehen!$"
+
+CoraliaIsle_Lighthouse_Lamp_Text_HelioRun_DE:
+	.string "Der SONNENSPLITTER! Er überhitzt!\n"
+	.string "SOLARA, weg hier!$"
+
+CoraliaIsle_Lighthouse_Lamp_Text_HelioSees_DE:
+	.string "…SOLARA? Das Gitter da unten war doch\n"
+	.string "abgeschlossen, oder?$"
+
+CoraliaIsle_Lighthouse_Lamp_Text_HelioTurn_DE:
+	.string "Tritt zur Seite, SOLARA. Das geht\n"
+	.string "schnell. Die Lampe wird heiß, und ich\l"
+	.string "lasse sie nur ungern allein.$"
+
+CoraliaIsle_Lighthouse_Lamp_Text_LampBright_DE:
+	.string "In der Lampe steckt ein glühender\n"
+	.string "Kristall. Er ist so hell, dass du ihn nur\l"
+	.string "mit geschlossenen Augen siehst.$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_LampDay_DE:
 	.string "Die Lampe leuchtet warm und golden.\n"
 	.string "Sie zeigt jedem Seemann den Weg nach\l"
 	.string "Hause.$"
 
-CoraliaIsle_Lighthouse_Lamp_Text_LampNight_DE:
-	.string "In der Lampe steckt ein schwarzer\n"
-	.string "Kristall. Je länger du in das violette\l"
-	.string "Licht schaust, desto schwerer werden\l"
-	.string "deine Augen…$"
-
 CoraliaIsle_Lighthouse_Lamp_Text_LightIsBack_DE:
-	.string "Das Licht ist wieder golden! Das Meer\n"
-	.string "glitzert bis zum Horizont.\p"
-	.string "Vor der Lampe liegt eine weiße Blüte.$"
+	.string "Das grelle Licht ist fort. Das Meer ist\n"
+	.string "wieder blau, und tief unten lassen sich\l"
+	.string "die WINGULL auf den Felsen nieder.\p"
+	.string "Die Lampe leuchtet sanft, so wie es\n"
+	.string "sein soll.$"
 
-CoraliaIsle_Lighthouse_Lamp_Text_LinneaAfter_DE:
-	.string "Ich will gar nicht CHAMP werden. Ich\n"
-	.string "möchte alle POKéMON von ETERNIA\l"
-	.string "kennenlernen!\p"
-	.string "Aber wenn ihnen jemand den Morgen\n"
-	.string "wegnehmen will… dann kämpfe ich auch.$"
+CoraliaIsle_Lighthouse_Lamp_Text_LinneaCheers_DE:
+	.string "Und jetzt zeig es ihm! OLE und die\n"
+	.string "ganze Insel zählen auf dich!$"
 
-CoraliaIsle_Lighthouse_Lamp_Text_LinneaAsks_DE:
-	.string "Und jetzt schau dir diese Aussicht an!\n"
-	.string "Die wollte ich dir die ganze Zeit zeigen.\p"
-	.string "Ich saß nur da, während du alles allein\n"
-	.string "gemacht hast. Das nächste Mal will ich\l"
-	.string "dir helfen können!\p"
-	.string "Also kämpf mit mir, {PLAYER}! Aber erst\n"
-	.string "heile ich dein Team.$"
+CoraliaIsle_Lighthouse_Lamp_Text_LinneaKey_DE:
+	.string "Nanu? Da ist HELIO etwas aus der\n"
+	.string "Tasche gefallen… Ein Schlüssel mit\l"
+	.string "einer weißen Sonne!\p"
+	.string "Der Keller! OLE! Ich laufe schon mal\n"
+	.string "vor!$"
 
-CoraliaIsle_Lighthouse_Lamp_Text_LinneaBegins_DE:
-	.string "Juhu! Dann los, und nicht böse sein, ja?$"
+CoraliaIsle_Lighthouse_Lamp_Text_LinneaTea_DE:
+	.string "{PLAYER}! Puh, diese Treppen! VOLBEAT\n"
+	.string "schickt dir Tee. Ich habe nur die Hälfte\l"
+	.string "verschüttet!$"
 
-CoraliaIsle_Lighthouse_Lamp_Text_LinneaDefeat_DE:
-	.string "Ihr zwei passt richtig gut zusammen!$"
+CoraliaIsle_Lighthouse_Lamp_Text_LinneaWow_DE:
+	.string "Du hast es geschafft! {PLAYER}, das war\n"
+	.string "unglaublich! Die beiden sind auf ein\l"
+	.string "TROPIUS gesprungen und einfach\l"
+	.string "davongeflogen!\p"
+	.string "Und jetzt schau dir diese Aussicht an.\n"
+	.string "Die wollte ich dir die ganze Zeit zeigen!$"
 
-CoraliaIsle_Lighthouse_Lamp_Text_LinneaFinds_DE:
-	.string "Nanu? Da liegt ein kleines Fläschchen.\n"
-	.string "Das leuchtet ja!\p"
-	.string "Ich zeige es CORVIN. Der kennt sich mit\n"
-	.string "so was aus. Oder er tut zumindest so!$"
+CoraliaIsle_Lighthouse_Lamp_Text_SolaraAfter_DE:
+	.string "Du kämpfst ganz ohne Hass. Warum\n"
+	.string "verstehst du uns dann nicht?$"
 
-CoraliaIsle_Lighthouse_Lamp_Text_LinneaGoOn_DE:
-	.string "Nördlich vom Dorf beginnt der\n"
-	.string "INSELPFAD. Er führt nach MOOSHAIN,\l"
-	.string "CORVIN wartet dort bestimmt schon.\p"
-	.string "Ich genieße noch ein bisschen die\n"
-	.string "Aussicht. Wir sehen uns dort!$"
+CoraliaIsle_Lighthouse_Lamp_Text_SolaraAgain_DE:
+	.string "Du schon wieder? Wie hartnäckig.\n"
+	.string "HELIO, du bist dran!$"
 
-CoraliaIsle_Lighthouse_Lamp_Text_LinneaSame_DE:
-	.string "Aber… das ist ja der Traum von {PLAYER}!\n"
-	.string "Ganz genau derselbe!\p"
-	.string "Das müssen wir PROF. ZEDER erzählen!$"
+CoraliaIsle_Lighthouse_Lamp_Text_SolaraChild_DE:
+	.string "Ein Kind! Mit einem SEIDEN-ORDEN. Und\n"
+	.string "alle fünf Etagen gelöst…\p"
+	.string "Mein Kompliment. Der Alte hat\n"
+	.string "behauptet, ohne ihn schafft das keiner.$"
 
-CoraliaIsle_Lighthouse_Lamp_Text_LinneaThanks_DE:
-	.string "Das hat Spaß gemacht! Mein Partner\n"
-	.string "strahlt über das ganze Gesicht.\p"
-	.string "Hier, das gehört jetzt dir. Trägt ein\n"
-	.string "POKéMON es, fühlt es sich bei dir\l"
-	.string "geborgen.$"
+CoraliaIsle_Lighthouse_Lamp_Text_SolaraDefeat_DE:
+	.string "Eine Wolke… vor meiner Sonne?$"
 
-CoraliaIsle_Lighthouse_Lamp_Text_LinneaUp_DE:
-	.string "{PLAYER}! Du hast es geschafft! OLE ist\n"
-	.string "aufgewacht!$"
+CoraliaIsle_Lighthouse_Lamp_Text_SolaraHurry_DE:
+	.string "Wie lange noch, HELIO? Bis heute Abend\n"
+	.string "muss es so hell sein, dass die Nacht\l"
+	.string "diese Insel nicht mehr findet.$"
 
-CoraliaIsle_Lighthouse_Lamp_Text_NyxAfter_DE:
-	.string "Du kämpfst wie jemand, der etwas zu\n"
-	.string "verlieren hat. Das verstehe ich besser,\l"
-	.string "als du denkst.$"
+CoraliaIsle_Lighthouse_Lamp_Text_SolaraIntroduces_DE:
+	.string "Ich bin SOLARA von TEAM LICHT, und das\n"
+	.string "ist HELIO. Vor uns muss sich niemand\l"
+	.string "fürchten.\p"
+	.string "…Außer, wer uns im Licht steht!$"
 
-CoraliaIsle_Lighthouse_Lamp_Text_NyxBack_DE:
-	.string "Vor der Lampe steht eine Frau in\n"
-	.string "Schwarz. Sie dreht sich nicht um.$"
+CoraliaIsle_Lighthouse_Lamp_Text_SolaraKeeper_DE:
+	.string "Er sitzt im Keller und denkt nach. Er\n"
+	.string "wollte das Licht jeden Morgen\l"
+	.string "ausmachen. Aus! Kannst du dir das\l"
+	.string "vorstellen?\p"
+	.string "Alles Schlimme auf der Welt kommt aus\n"
+	.string "dem Dunkeln. Albträume. Schatten.\l"
+	.string "Abschiede. Wir lassen ihnen einfach\l"
+	.string "keinen Platz mehr.$"
 
-CoraliaIsle_Lighthouse_Lamp_Text_NyxChild_DE:
-	.string "…Ein Kind? Und hellwach? Das Licht\n"
-	.string "hätte dich längst einschläfern müssen.\p"
-	.string "Dann hast du ihn schon gesehen. Den\n"
-	.string "Schatten. Und er hat dich wieder gehen\l"
-	.string "lassen…\p"
-	.string "Interessant.$"
-
-CoraliaIsle_Lighthouse_Lamp_Text_NyxDefeat_DE:
-	.string "Meine Nacht… bekommt Risse?$"
-
-CoraliaIsle_Lighthouse_Lamp_Text_NyxIntroduces_DE:
-	.string "Ich bin NYX von TEAM ETERNITY. Dieser\n"
-	.string "Kristall ist nur ein Splitter von etwas\l"
-	.string "viel Größerem. Bald träumt die ganze\l"
-	.string "Insel davon.\p"
-	.string "Du wirst diese Nacht nicht stören.\n"
-	.string "Schließ die Augen!$"
-
-CoraliaIsle_Lighthouse_Lamp_Text_NyxLeaves_DE:
-	.string "Er ist erwacht. AEON hatte recht. Unser\n"
-	.string "kleines Licht braucht er gar nicht\l"
-	.string "mehr.\p"
-	.string "Genieß den Morgen, {PLAYER}. Solange es\n"
-	.string "noch einen gibt.$"
-
-CoraliaIsle_Lighthouse_Lamp_Text_NyxSees_DE:
-	.string "Siehst du es auch? Wie still alles wird,\n"
-	.string "wenn das richtige Licht brennt.\p"
-	.string "Kein Morgen, kein Abschied. Nur eine\n"
-	.string "Nacht, die nie zu Ende geht.$"
-
-CoraliaIsle_Lighthouse_Lamp_Text_OleDream_DE:
-	.string "Ich habe so seltsam geträumt. Ein\n"
-	.string "Schatten, so groß wie der Himmel. Er\l"
-	.string "ließ mich nicht los.\p"
-	.string "Dann kam ein König auf einem weißen\n"
-	.string "Ross. Und wo er ritt, wurden aus Schnee\l"
-	.string "lauter Blumen.$"
-
-CoraliaIsle_Lighthouse_Lamp_Text_OleGives_DE:
-	.string "Hier, das ist für dich. Ich habe sie\n"
-	.string "selbst geschliffen, aus dem Glas der\l"
-	.string "allerersten Lampe.$"
-
-CoraliaIsle_Lighthouse_Lamp_Text_OleLeaves_DE:
-	.string "Kommt runter, wenn ihr so weit seid.\n"
-	.string "Ich setze Tee auf. VOLBEAT, alter\l"
-	.string "Freund, gehen wir!$"
-
-CoraliaIsle_Lighthouse_Lamp_Text_OleLens_DE:
-	.string "Wenn ein POKéMON hindurchsieht,\n"
-	.string "treffen seine Attacken öfter ihr Ziel.$"
-
-CoraliaIsle_Lighthouse_Lamp_Text_OleThanks_DE:
-	.string "Dreißig Jahre hüte ich dieses Licht. Und\n"
-	.string "dann verschlafe ich ausgerechnet den\l"
-	.string "Tag, an dem es mich braucht!\p"
-	.string "Danke, {PLAYER}. Von mir und von allen da\n"
-	.string "draußen auf See.$"
-
-CoraliaIsle_Lighthouse_Lamp_Text_Shadow_DE:
-	.string "Für einen Herzschlag verschluckt ein\n"
-	.string "gigantischer Schatten das ganze Meer.\p"
-	.string "Dann liegt auf einmal der Duft von\n"
-	.string "Blumen in der Luft…$"
+CoraliaIsle_Lighthouse_Lamp_Text_SolaraLeaves_DE:
+	.string "Eine Lampe mehr oder weniger… Auf dem\n"
+	.string "Festland gibt es viele davon. Und LUMEN\l"
+	.string "weiß längst, wo.\p"
+	.string "Leb wohl, {PLAYER}. Möge es bei dir\n"
+	.string "niemals dunkel werden!$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_Tools_DE:
 	.string "OLES Werkzeug. An der Kiste klebt ein\n"
 	.string "Foto: ein junger Mann mit einem\l"
 	.string "winzigen VOLBEAT auf der Schulter.$"
 
+CoraliaIsle_Lighthouse_Lamp_Text_TwoInWhite_DE:
+	.string "Hier oben ist alles blendend weiß. Zwei\n"
+	.string "Leute in weißen Mänteln stehen an der\l"
+	.string "Lampe.$"
+
 CoraliaIsle_Lighthouse_Lamp_Text_View_DE:
 	.string "Von hier oben siehst du die ganze Insel:\n"
 	.string "das Dorf, den Steg, die Wälder…\p"
 	.string "Und dahinter das endlose Meer.$"
 
-CoraliaIsle_Lighthouse_Lenses_Text_GruntAfter_DE:
-	.string "Ein Tipp? Von mir? Vergiss es!\p"
-	.string "…Na schön: Jeder Spiegel kennt nur zwei\n"
-	.string "Stellungen. Und die Dunkelheit auf der\l"
-	.string "Treppe hasst Licht.$"
+CoraliaIsle_Lighthouse_Lenses_Text_GateClosed_DE:
+	.string "Ein Rollladen aus Stahl. In der Mitte\n"
+	.string "sitzt ein gläsernes Auge und schaut\l"
+	.string "dich schläfrig an.\p"
+	.string "“NUR LICHT WECKT MICH”, steht\n"
+	.string "darunter.$"
 
-CoraliaIsle_Lighthouse_Lenses_Text_GruntDefeat_DE:
-	.string "Eine Stunde Arbeit, für nichts…$"
-
-CoraliaIsle_Lighthouse_Lenses_Text_GruntIntro_DE:
-	.string "Halt! Ich habe eine Stunde gebraucht,\n"
-	.string "um die Spiegel zu verstellen. Eine\l"
-	.string "Stunde!\p"
-	.string "Solange ich hier stehe, kommt kein\n"
-	.string "Lichtstrahl zu NYX!$"
-
-CoraliaIsle_Lighthouse_Lenses_Text_HandsOff_DE:
-	.string "Halt! Finger weg von den Spiegeln!$"
+CoraliaIsle_Lighthouse_Lenses_Text_GateOpen_DE:
+	.string "Der Weg nach oben ist frei!$"
 
 CoraliaIsle_Lighthouse_Lenses_Text_Lens_DE:
 	.string "Eine Ersatzlinse. Dein Gesicht sieht\n"
@@ -9220,6 +9643,13 @@ CoraliaIsle_Lighthouse_Lenses_Text_MirrorsDone_DE:
 	.string "Spiegel zu Spiegel. So sollen sie\l"
 	.string "bleiben!$"
 
+CoraliaIsle_Lighthouse_Lenses_Text_ShutterOpens_DE:
+	.string "Der Strahl trifft genau das gläserne\n"
+	.string "Auge!\p"
+	.string "Es blinzelt, es surrt… und der Rollladen\n"
+	.string "fährt ganz von selbst hoch.\p"
+	.string "Der Weg nach oben ist frei!$"
+
 CoraliaIsle_Lighthouse_Lenses_Text_Source_DE:
 	.string "Durch eine Linse fällt Sonnenlicht. Es\n"
 	.string "wird zu einem pfeilgeraden Strahl.\p"
@@ -9229,26 +9659,85 @@ CoraliaIsle_Lighthouse_Lenses_Text_Tools_DE:
 	.string "Politur, Tücher und ein Staubwedel.\n"
 	.string "Alles liegt ordentlich an seinem Platz.$"
 
-CoraliaIsle_Lighthouse_Lenses_Text_Veil_DE:
-	.string "Lebendige Dunkelheit füllt die Treppe.\n"
-	.string "Zwei rote Augen glimmen darin.\p"
-	.string "Deine Hand wird eiskalt. Hier kommt\n"
-	.string "niemand durch… solange es dunkel ist.$"
-
-CoraliaIsle_Lighthouse_Lenses_Text_VeilBurns_DE:
-	.string "Das Licht trifft auf die Dunkelheit!\p"
-	.string "Sie zischt, sie windet sich… und\n"
-	.string "zerstiebt wie Asche im Wind.\p"
-	.string "Die Treppe zur Lampe ist frei!$"
-
-CoraliaIsle_Lighthouse_Lenses_Text_VeilGone_DE:
-	.string "Von der Dunkelheit ist keine Spur mehr\n"
-	.string "übrig.$"
-
 CoraliaIsle_Lighthouse_Lenses_Text_Wheels_DE:
 	.string "Das Uhrwerk, das die Lampe dreht. Es\n"
 	.string "tickt ganz leise, wie ein schlafendes\l"
 	.string "Herz.$"
+
+CoraliaIsle_Lighthouse_Oil_Text_Barrel_DE:
+	.string "Ein Fass voller Lampenöl. Es steht fest\n"
+	.string "wie ein Fels.$"
+
+CoraliaIsle_Lighthouse_Oil_Text_Oil_DE:
+	.string "Der ganze Boden ist voller Lampenöl.\n"
+	.string "Wer darauf tritt, rutscht, bis etwas im\l"
+	.string "Weg steht!$"
+
+CoraliaIsle_Lighthouse_Oil_Text_Window_DE:
+	.string "Um den Turm kreisen lauter WINGULL.\n"
+	.string "Ihnen ist wohl schwindelig.$"
+
+CoraliaIsle_Lighthouse_Signal_Text_Answered_DE:
+	.string "Alle Schiffe haben ihre Antwort\n"
+	.string "bekommen.$"
+
+CoraliaIsle_Lighthouse_Signal_Text_Console_DE:
+	.string "“SIGNALLAMPEN. Draußen auf See stellt\n"
+	.string "jemand eine Frage. Schau zu und\l"
+	.string "antworte in derselben Reihenfolge!”\p"
+	.string "Anfangen?$"
+
+CoraliaIsle_Lighthouse_Signal_Text_Crate_DE:
+	.string "Ersatzbirnen in Rot, Blau, Grün und Gelb.\n"
+	.string "Nur die violetten fehlen.$"
+
+CoraliaIsle_Lighthouse_Signal_Text_GateClosed_DE:
+	.string "Ein Gitter mit vier Lämpchen: rot, blau,\n"
+	.string "grün, gelb. Sie warten auf ein Signal.$"
+
+CoraliaIsle_Lighthouse_Signal_Text_GateOpen_DE:
+	.string "Der Weg nach oben ist frei!$"
+
+CoraliaIsle_Lighthouse_Signal_Text_GruntAfter_DE:
+	.string "Ich habe seit drei Tagen nicht\n"
+	.string "geschlafen, weil es immer so hell ist.\l"
+	.string "Verrat es keinem, aber… ein bisschen\l"
+	.string "vermisse ich die Nacht.$"
+
+CoraliaIsle_Lighthouse_Signal_Text_GruntDefeat_DE:
+	.string "Flacker… flacker… puff.$"
+
+CoraliaIsle_Lighthouse_Signal_Text_GruntIntro_DE:
+	.string "Halt! SOLARA und HELIO sind auf dem\n"
+	.string "Dach und dürfen nicht gestört werden,\l"
+	.string "solange sie die Ewigkeit machen!\p"
+	.string "Ich bin die letzte Lampe vor der\n"
+	.string "Treppe. Und ich gehe niemals aus!$"
+
+CoraliaIsle_Lighthouse_Signal_Text_Longer_DE:
+	.string "Richtig! Das Schiff stellt eine längere\n"
+	.string "Frage.$"
+
+CoraliaIsle_Lighthouse_Signal_Text_Shelf_DE:
+	.string "“Die Sprache der Lampen”, “Wer hupt\n"
+	.string "denn da?”, “1000 Schiffe und ihre\l"
+	.string "Kapitäne”…$"
+
+CoraliaIsle_Lighthouse_Signal_Text_ShipAnswers_DE:
+	.string "Vom Meer kommt ein langer, tiefer Ton:\n"
+	.string "“Danke, Leuchtturm!”\p"
+	.string "Auch das Schloss an der Treppe hat\n"
+	.string "zugehört.$"
+
+CoraliaIsle_Lighthouse_Signal_Text_Window_DE:
+	.string "Weit draußen wartet ein Schiff. Es\n"
+	.string "fährt ganz langsam, weil es Tag und\l"
+	.string "Nacht nicht mehr unterscheiden kann.$"
+
+CoraliaIsle_Lighthouse_Signal_Text_WrongLamp_DE:
+	.string "Das Schiff hupt zweimal. Das heißt:\n"
+	.string "“Wie bitte?”\p"
+	.string "Fang am Pult noch einmal an.$"
 
 CoraliaIsle_SouthBeach_Text_AllAboard_DE:
 	.string "Alle Mann an Bord! Leinen los!$"
@@ -9269,9 +9758,58 @@ CoraliaIsle_SouthBeach_Text_Castle_DE:
 	.string "Auf dem höchsten Turm steckt eine\n"
 	.string "winzige Krone.$"
 
+CoraliaIsle_SouthBeach_Text_CorvinAfter_DE:
+	.string "Seltsam. Ich habe verloren und bin\n"
+	.string "nicht einmal wütend.\p"
+	.string "Mein Großvater sagte immer: “Ein\n"
+	.string "Rivale ist ein Freund, der dich nicht\l"
+	.string "schlafen lässt.” Ich hielt das für\l"
+	.string "Unsinn.$"
+
+CoraliaIsle_SouthBeach_Text_CorvinBoat_DE:
+	.string "In PALMERA gibt es eine ARENA. Ich gehe\n"
+	.string "als Erster hinein, nur damit du es\l"
+	.string "weißt.$"
+
+CoraliaIsle_SouthBeach_Text_CorvinDefeat_DE:
+	.string "…Und trotzdem war das mein bester\n"
+	.string "Kampf.$"
+
+CoraliaIsle_SouthBeach_Text_CorvinGo_DE:
+	.string "Heute rechne ich nichts aus. Heute\n"
+	.string "kämpfe ich einfach!$"
+
+CoraliaIsle_SouthBeach_Text_CorvinNoHug_DE:
+	.string "Das war ein Zitat! Ich habe nur zitiert!$"
+
+CoraliaIsle_SouthBeach_Text_CorvinStop_DE:
+	.string "Halt. Noch steigt hier niemand ein.$"
+
+CoraliaIsle_SouthBeach_Text_CorvinWhy_DE:
+	.string "Im LABOR habe ich verloren. In\n"
+	.string "MOOSHAIN habe ich verloren. Jede Nacht\l"
+	.string "bin ich es durchgegangen: Mein Team\l"
+	.string "stimmte, meine Züge stimmten.\p"
+	.string "Also liegt es an mir. Und das will ich\n"
+	.string "nicht mit übers Meer nehmen, {PLAYER}!\p"
+	.string "Kämpf noch ein letztes Mal auf dieser\n"
+	.string "Insel gegen mich. Beide in Bestform!$"
+
 CoraliaIsle_SouthBeach_Text_Customer_DE:
 	.string "Limonade oder Eis? Limonade oder Eis…\p"
 	.string "Ach, ich nehme beides!$"
+
+CoraliaIsle_SouthBeach_Text_DadGoodbye_DE:
+	.string "Wenn die See rau wird, schau zurück\n"
+	.string "zum Licht. Es brennt jede Nacht für\l"
+	.string "dich.$"
+
+CoraliaIsle_SouthBeach_Text_DadProud_DE:
+	.string "In deinem Alter stand ich auch auf\n"
+	.string "diesem Steg. Mir haben die Knie\l"
+	.string "geschlottert.\p"
+	.string "Deine schlottern nicht. Ich bin stolz\n"
+	.string "auf dich, {PLAYER}.$"
 
 CoraliaIsle_SouthBeach_Text_FireBurns_DE:
 	.string "Das Lagerfeuer knistert. Hier ist es\n"
@@ -9283,13 +9821,6 @@ CoraliaIsle_SouthBeach_Text_FireOut_DE:
 	.string "aufgeschichtet. Von gestern Nacht ist\l"
 	.string "nur kalte Asche übrig.\p"
 	.string "Am Abend wird sie wieder angezündet.$"
-
-CoraliaIsle_SouthBeach_Text_FirstTrip_DE:
-	.string "Ahoi, {PLAYER}! Deine Eltern haben\n"
-	.string "erzählt, dass du heute nach\l"
-	.string "WURZELHEIM willst.\p"
-	.string "Die See ist ruhig und mein Boot liegt\n"
-	.string "bereit. Wollen wir ablegen?$"
 
 CoraliaIsle_SouthBeach_Text_Gentleman_DE:
 	.string "Ich wollte eine Woche hier bleiben. Das\n"
@@ -9310,13 +9841,6 @@ CoraliaIsle_SouthBeach_Text_Krabby3_DE:
 	.string "sehr beschäftigt aus. Besser nicht\l"
 	.string "stören!$"
 
-CoraliaIsle_SouthBeach_Text_LabFirst_DE:
-	.string "Ahoi, {PLAYER}! PROF. ZEDER ist heute\n"
-	.string "Nacht mit mir herübergefahren, mit\l"
-	.string "drei POKéBÄLLEN im Gepäck.\p"
-	.string "Schau erst im LABOR im Dorf vorbei! Wir\n"
-	.string "legen ab, sobald du einen Partner hast.$"
-
 CoraliaIsle_SouthBeach_Text_LieDown_DE:
 	.string "Eine Sonnenliege mit einem weichen\n"
 	.string "Handtuch.\p"
@@ -9330,9 +9854,46 @@ CoraliaIsle_SouthBeach_Text_Lifeguard_DE:
 	.string "kämpft hier niemand. Das ist alter\l"
 	.string "Brauch!$"
 
+CoraliaIsle_SouthBeach_Text_LinneaBoat_DE:
+	.string "Schau, die WINGULL fliegen schon\n"
+	.string "voraus! Los, {PLAYER}, sprich mit dem\l"
+	.string "Seemann!$"
+
+CoraliaIsle_SouthBeach_Text_LinneaHug_DE:
+	.string "CORVIN! Hast du gerade “Freund”\n"
+	.string "gesagt? Komm her, ich muss dich\l"
+	.string "drücken!$"
+
+CoraliaIsle_SouthBeach_Text_LinneaReady_DE:
+	.string "Ich habe mein Kissen, meinen Badeanzug\n"
+	.string "und elf Sorten Kekse. Wir können los!$"
+
 CoraliaIsle_SouthBeach_Text_Listener_DE:
 	.string "Mein Marshmallow brennt!\p"
 	.string "…So mag ich sie am liebsten.$"
+
+CoraliaIsle_SouthBeach_Text_MomGives_DE:
+	.string "Und das hier bringt unserer Familie seit\n"
+	.string "jeher Glück. Gib es einem POKéMON, dann\l"
+	.string "musst du nie hungern!$"
+
+CoraliaIsle_SouthBeach_Text_MomGoodbye_DE:
+	.string "Schreib uns ab und zu! Und komm nach\n"
+	.string "Hause, wann immer du magst. Dein Bett\l"
+	.string "ist gemacht.\p"
+	.string "Der Seemann wartet am Ende vom Steg!$"
+
+CoraliaIsle_SouthBeach_Text_MomPacked_DE:
+	.string "Da bist du ja, mein Schatz! LINNEA hat\n"
+	.string "uns alles erzählt. Wirklich alles! Der\l"
+	.string "Leuchtturm, die Leute in Weiß…\p"
+	.string "Ich habe dir Brote für drei Tage\n"
+	.string "eingepackt. Und Socken!$"
+
+CoraliaIsle_SouthBeach_Text_Palmera_DE:
+	.string "Ahoi, {PLAYER}! Die See ist ruhig, und der\n"
+	.string "Wind weht zum Festland.\p"
+	.string "Wollen wir nach PALMERA fahren?$"
 
 CoraliaIsle_SouthBeach_Text_PlayerOne_DE:
 	.string "24 zu 23 für mich! Noch ein Punkt, und\n"
@@ -9423,14 +9984,6 @@ CoraliaIsle_Text_LinneaDream_DE:
 	.string "Aber du siehst müde aus… Ein Albtraum?\p"
 	.string "Erzähl mir unterwegs davon. Komm, wir\n"
 	.string "gehen zusammen!$"
-
-CoraliaIsle_Text_LinneaFirst_DE:
-	.string "Halt! LINNEA wartet am Leuchtturm auf\n"
-	.string "dich, und du wolltest doch\l"
-	.string "vorbeikommen!\p"
-	.string "Der Weg dorthin führt nach Osten, die\n"
-	.string "Küste entlang. Danach ist immer noch\l"
-	.string "Zeit für den INSELPFAD.$"
 
 CoraliaIsle_Text_LinneaGreets_DE:
 	.string "{PLAYER}! Da bist du ja! Ich stehe hier\n"
@@ -9617,6 +10170,37 @@ CoraliaIsle_WestBeach_Text_Castle_DE:
 	.string "nicht.\p"
 	.string "…Oder doch?$"
 
+CoraliaIsle_WestBeach_Text_CastleGrowls_DE:
+	.string "{TM_NAME}KOLOSSAND: Saaaaand!\p"
+	.string "Die Burg breitet die Arme aus. An ihr\n"
+	.string "kommt keiner vorbei!$"
+
+CoraliaIsle_WestBeach_Text_CorvinChart_DE:
+	.string "Blitz und weg. Aber die Karte haben sie\n"
+	.string "fallen lassen.\p"
+	.string "Meiner war übrigens nach zwei Zügen\n"
+	.string "fertig.$"
+
+CoraliaIsle_WestBeach_Text_CorvinHere_DE:
+	.string "{PLAYER}. Das hat ja gedauert.\p"
+	.string "Keine Sorge, die zwei kommen nicht\n"
+	.string "weit. Ihr Boot liegt hinter der Burg.\l"
+	.string "Und die Burg hat etwas dagegen.$"
+
+CoraliaIsle_WestBeach_Text_CorvinPlan_DE:
+	.string "Ich nehme den mit der Lampe, du\n"
+	.string "nimmst die andere.\p"
+	.string "Hier, für dein Team. Ich will hinterher\n"
+	.string "keine Ausreden hören.$"
+
+CoraliaIsle_WestBeach_Text_CorvinThanks_DE:
+	.string "…Der Leuchtturm. LINNEA hat mir\n"
+	.string "erzählt, was du da oben gemacht hast.\p"
+	.string "Nicht schlecht. Ich wäre schneller\n"
+	.string "gewesen, aber… nicht schlecht.\p"
+	.string "Ich bringe die Karte ins LABOR. Komm\n"
+	.string "mit!$"
+
 CoraliaIsle_WestBeach_Text_Driftwood_DE:
 	.string "Treibholz, vom Meer glatt geschliffen.\n"
 	.string "Es hat eine weite Reise hinter sich.$"
@@ -9656,6 +10240,24 @@ CoraliaIsle_WestBeach_Text_Surfer_DE:
 	.string "seit drei Jahren.\p"
 	.string "Aber schau dir das Meer an. Es gibt\n"
 	.string "schlechtere Orte zum Warten!$"
+
+CoraliaIsle_WestBeach_Text_ThiefAfter_DE:
+	.string "TEAM LICHT: Dann nehmt euren alten\n"
+	.string "Lappen! LUMEN hat doch längst eine\l"
+	.string "Kopie!\p"
+	.string "…Das sollte ich nicht sagen.$"
+
+CoraliaIsle_WestBeach_Text_ThiefDefeat_DE:
+	.string "Sonnenuntergang…$"
+
+CoraliaIsle_WestBeach_Text_ThiefIntro_DE:
+	.string "Die Karte gehört dem Licht! Und vor die\n"
+	.string "Sonne lassen wir keine Kinder!$"
+
+CoraliaIsle_WestBeach_Text_ThiefSand_DE:
+	.string "TEAM LICHT: Der Strand schaut uns an!\n"
+	.string "STELLA, tu doch was! Ich habe Sand in\l"
+	.string "der Lampe!$"
 
 CoraliaIsle_WestBeach_Text_Tuber_DE:
 	.string "Diese Burg ist nur aus Sand. Ich habe\n"
@@ -21002,35 +21604,40 @@ Mossgrove_Text_Hoothoot_DE:
 	.string "{TM_NAME}HOOTHOOT: Huuu-hu.\p"
 	.string "Es steht auf einem Bein. Ob es schläft?$"
 
-Mossgrove_Text_LinneaAfter_DE:
-	.string "Mensch, seid ihr stark geworden!\n"
-	.string "CORVIN, du bist dran. Viel Glück!$"
+Mossgrove_Text_LinneaBadge_DE:
+	.string "{PLAYER}! Der SEIDEN-ORDEN! Du hast es\n"
+	.string "wirklich geschafft! Ich wusste es!\p"
+	.string "Aber deswegen bin ich nicht durch den\n"
+	.string "ganzen Wald gerannt. Am Leuchtturm\l"
+	.string "stimmt etwas nicht!$"
 
-Mossgrove_Text_LinneaDefeat_DE:
-	.string "Oh! Da schmilzt mein Erdbeereis dahin!$"
+Mossgrove_Text_LinneaComes_DE:
+	.string "Ich laufe schon vor und warte an der\n"
+	.string "Tür auf dich. Der Weg geht östlich von\l"
+	.string "unserem Dorf an der Küste entlang.\p"
+	.string "Beeil dich, ja?$"
 
 Mossgrove_Text_LinneaGoodbye_DE:
-	.string "Dann darf {PLAYER} das Eis aussuchen!\p"
-	.string "Ich laufe zurück zum Leuchtturm, ich\n"
-	.string "will den Sonnenuntergang sehen. Aber\l"
-	.string "vorher heile ich noch schnell deine\l"
+	.string "Und wenn du den ORDEN dieser ARENA\n"
+	.string "hast, bin ich dran! Ich trainiere\l"
+	.string "heimlich. Was, verrate ich nicht!\p"
+	.string "Aber vorher heile ich noch schnell deine\n"
 	.string "POKéMON!$"
-
-Mossgrove_Text_LinneaHeals_DE:
-	.string "Ich fange an! Aber deine POKéMON sind\n"
-	.string "ja ganz müde von dem langen Weg.\l"
-	.string "Haltet still, ich kümmere mich um sie!$"
 
 Mossgrove_Text_LinneaIntro_DE:
 	.string "{PLAYER}! Du hast es durch den Wald\n"
 	.string "geschafft! Ist es nicht wunderschön\l"
 	.string "hier?\p"
-	.string "CORVIN und ich haben gewettet: Wer\n"
-	.string "dich besiegt, darf das Eis aussuchen!$"
+	.string "CORVIN und ich haben gewettet: Besiegt\n"
+	.string "er dich, darf er das Eis aussuchen. Ich\l"
+	.string "habe auf dich gesetzt!$"
 
-Mossgrove_Text_LinneaReady_DE:
-	.string "Alle fit! Jetzt zeigt mal, was ihr\n"
-	.string "gelernt habt!$"
+Mossgrove_Text_LinneaLight_DE:
+	.string "Das Licht brennt seit gestern. Mitten\n"
+	.string "am Tag! Und so hell, dass die WINGULL\l"
+	.string "nur noch im Kreis fliegen.\p"
+	.string "Nicht einmal die HOOTHOOT können mehr\n"
+	.string "schlafen.$"
 
 Mossgrove_Text_LinneaTalk_DE:
 	.string "Schau dich jetzt in Ruhe in MOOSHAIN\n"
@@ -21039,10 +21646,11 @@ Mossgrove_Text_LinneaTalk_DE:
 	.string "manche haben sogar Geschenke!$"
 
 Mossgrove_Text_LinneaVial_DE:
-	.string "Wette ist Wette! Und wer uns beide\n"
-	.string "besiegt, bekommt unseren Preis.\l"
-	.string "Erinnerst du dich an das Fläschchen aus\l"
-	.string "dem Leuchtturm?$"
+	.string "Gewonnen! Das heißt: Erdbeereis!\p"
+	.string "Und wer meine Wette für mich gewinnt,\n"
+	.string "bekommt auch einen Preis. Den hier\l"
+	.string "nimmt meine Oma immer zum Wandern\l"
+	.string "mit.$"
 
 Mossgrove_Text_LinneaVialHow_DE:
 	.string "Das ist ein POKéVIAL! Benutz es aus\n"
@@ -22920,6 +23528,401 @@ PacifidlogTown_Text_TownSign_DE:
 	.string "PACIFIDLOG\p"
 	.string "“Wo die Morgensonne dem Wasser\n"
 	.string "zulächelt.”$"
+
+Palmera_Beach_Text_AllAboard_DE:
+	.string "Alle Mann an Bord! Leinen los!$"
+
+Palmera_Beach_Text_BackHome_DE:
+	.string "Ahoi, {PLAYER}! Hast du Heimweh?\p"
+	.string "Soll ich dich zurück zur INSEL CORALIA\n"
+	.string "bringen?$"
+
+Palmera_Beach_Text_Boy_DE:
+	.string "Ich grabe nach einem Schatz! Bis jetzt\n"
+	.string "habe ich gefunden: einen Löffel, ein\l"
+	.string "KRABBY, noch mal dasselbe KRABBY.$"
+
+Palmera_Beach_Text_Canoe_DE:
+	.string "Ein Kanu, aus einem einzigen Stamm\n"
+	.string "geschnitzt. An der Seite leuchten gelbe\l"
+	.string "Muscheln.$"
+
+Palmera_Beach_Text_Castle_DE:
+	.string "Eine Sandburg mit einer winzigen Fahne.\n"
+	.string "Darauf steht: “LENIS Burg! Finger\l"
+	.string "weg!”$"
+
+Palmera_Beach_Text_CorvinArrived_DE:
+	.string "Das Dorf hinter dem Strand ist\n"
+	.string "PALMERA. Laut meinen Notizen steht\l"
+	.string "dort die zweite ARENA.\p"
+	.string "Und laut meinen Notizen war LINNEA\n"
+	.string "genau vierzig Minuten lang seekrank.$"
+
+Palmera_Beach_Text_CorvinSighs_DE:
+	.string "…Ich mache kein Wettrennen.\p"
+	.string "…Aber die Nudeln zahle ich ganz sicher\n"
+	.string "auch nicht.$"
+
+Palmera_Beach_Text_Customer_DE:
+	.string "Im hohen Gras zwischen den Dünen\n"
+	.string "streifen POKéMON herum, die es auf\l"
+	.string "eurer Insel nicht gibt!$"
+
+Palmera_Beach_Text_Fire_DE:
+	.string "Die Asche ist noch warm. Es riecht nach\n"
+	.string "gegrilltem Fisch.$"
+
+Palmera_Beach_Text_JaroAfter_DE:
+	.string "Macht nichts. Die ARENA hat im Moment\n"
+	.string "sowieso zu. Da bleibt mir Zeit, besser\l"
+	.string "zu werden!$"
+
+Palmera_Beach_Text_JaroDefeat_DE:
+	.string "Wochen! All die Wochen!$"
+
+Palmera_Beach_Text_JaroIntro_DE:
+	.string "Du willst zur ARENA? Dann musst du\n"
+	.string "erst an mir vorbei. Ich trainiere hier\l"
+	.string "seit Wochen!$"
+
+Palmera_Beach_Text_LeniAfter_DE:
+	.string "Na gut, du darfst meinen Strand\n"
+	.string "benutzen. Aber nur die linke Hälfte!$"
+
+Palmera_Beach_Text_LeniDefeat_DE:
+	.string "Buh! Du hast meine Burg zertrampelt!$"
+
+Palmera_Beach_Text_LeniIntro_DE:
+	.string "Das ist mein Strand! Wer drüber will,\n"
+	.string "muss kämpfen!$"
+
+Palmera_Beach_Text_Lifeguard_DE:
+	.string "Nachts sieht man von da oben den\n"
+	.string "Leuchtturm von CORALIA. Seit gestern\l"
+	.string "brennt er wieder richtig hell!$"
+
+Palmera_Beach_Text_LinneaArrived_DE:
+	.string "Land in Sicht! {PLAYER}, das ist es! Das\n"
+	.string "Festland von ETERNIA!\p"
+	.string "Riech mal! Salz, Kokosnuss und…\n"
+	.string "gebratene Nudeln!$"
+
+Palmera_Beach_Text_LinneaRace_DE:
+	.string "Das hast du aufgeschrieben?! Na warte!\p"
+	.string "Wer als Letzter an der ARENA ist, zahlt\n"
+	.string "die Nudeln!$"
+
+Palmera_Beach_Text_MarisolAfter_DE:
+	.string "CHOREOGEL tanzt mit jedem Nektar\n"
+	.string "anders. Meins mag den feurigen am\l"
+	.string "liebsten.$"
+
+Palmera_Beach_Text_MarisolDefeat_DE:
+	.string "Du trittst mir auf die Füße!$"
+
+Palmera_Beach_Text_MarisolIntro_DE:
+	.string "Ich tanze bei jedem Sonnenuntergang\n"
+	.string "mit meinen POKéMON. Du bist etwas früh\l"
+	.string "dran, aber bitte, tanzen wir!$"
+
+Palmera_Beach_Text_PedroAfter_DE:
+	.string "Abends machen wir Feuer, und ich\n"
+	.string "erzähle, wie groß er war. Er wird jeden\l"
+	.string "Abend größer.$"
+
+Palmera_Beach_Text_PedroDefeat_DE:
+	.string "Und du bist auch ein dicker Fisch!$"
+
+Palmera_Beach_Text_PedroIntro_DE:
+	.string "Was hier anbeißt, ist giftig, bewaffnet\n"
+	.string "oder ein Drache. Willst du mal sehen?$"
+
+Palmera_Beach_Text_Pelipper_DE:
+	.string "PELIPPER: Peliii!\p"
+	.string "In seinem Schnabel bewegt sich etwas.$"
+
+Palmera_Beach_Text_RicoAfter_DE:
+	.string "Nächstes Mal nehme ich das Boot.\n"
+	.string "Verrat es bloß keinem!$"
+
+Palmera_Beach_Text_RicoDefeat_DE:
+	.string "…Jetzt ist die Puste weg.$"
+
+Palmera_Beach_Text_RicoIntro_DE:
+	.string "Ich bin von der INSEL CORALIA\n"
+	.string "hergeschwommen! Und für einen Kampf\l"
+	.string "reicht die Puste auch noch!$"
+
+Palmera_Beach_Text_SignBeach_DE:
+	.string "PALMERA-STRAND\p"
+	.string "OSTEN: PALMERA$"
+
+Palmera_Beach_Text_SignPier_DE:
+	.string "STEG VON PALMERA\p"
+	.string "Boote zur INSEL CORALIA$"
+
+Palmera_Beach_Text_Slowpoke_DE:
+	.string "FLEGMON: …\p"
+	.string "…\p"
+	.string "…Fleg?$"
+
+Palmera_Beach_Text_Stand_DE:
+	.string "Eis und kalte Getränke! Was darf es\n"
+	.string "denn sein?$"
+
+Palmera_Beach_Text_StayHere_DE:
+	.string "Alles klar. Das Boot bleibt hier.$"
+
+Palmera_House1_Text_Child_DE:
+	.string "Wenn es regnet, tropft es genau auf\n"
+	.string "das Bett von meinem Bruder. Ich durfte\l"
+	.string "mir meins zuerst aussuchen!$"
+
+Palmera_House1_Text_Mother_DE:
+	.string "Willkommen in PALMERA! Unsere Tür\n"
+	.string "steht immer offen. Na ja… sie hat gar\l"
+	.string "kein Schloss.$"
+
+Palmera_House2_Text_Crab_DE:
+	.string "KRABBOX: Krraa!\p"
+	.string "Es übt Boxen gegen das Fass. Das Fass\n"
+	.string "gewinnt.$"
+
+Palmera_House2_Text_Fisher_DE:
+	.string "Du kommst von der INSEL CORALIA,\n"
+	.string "übers offene Meer? Respekt!\p"
+	.string "Das hier habe ich aus den Muscheln in\n"
+	.string "meinen Netzen gemacht. Für dich!$"
+
+Palmera_House2_Text_FisherAfter_DE:
+	.string "Trägt ein POKéMON die MUSCHELGLOCKE,\n"
+	.string "erholt es sich ein wenig, sobald es\l"
+	.string "einen Treffer landet.$"
+
+Palmera_House3_Text_Surfer_DE:
+	.string "Rot für kleine Wellen, Grün für große.\n"
+	.string "Und Blau für die, von denen wir nur\l"
+	.string "erzählen.$"
+
+Palmera_House3_Text_Waxing_DE:
+	.string "Ich wachse die Bretter. Er “denkt\n"
+	.string "übers Meer nach”. So teilen wir uns die\l"
+	.string "Arbeit.$"
+
+Palmera_House4_Text_Sage_DE:
+	.string "Hörst du das? Nein? Eben. Stille!\p"
+	.string "Ihr jungen Leute habt es immer eilig.\n"
+	.string "Wer langsam geht, findet so etwas wie\l"
+	.string "das hier. Nimm es ruhig!$"
+
+Palmera_House4_Text_SageAfter_DE:
+	.string "Auf dem Stein hat FLEGMON ein ganzes\n"
+	.string "Jahr gesessen. Trägt es ihn beim\l"
+	.string "Trainieren, passiert etwas Königliches.$"
+
+Palmera_House4_Text_Slowpoke_DE:
+	.string "FLEGMON will schon seit heute Morgen\n"
+	.string "gähnen.$"
+
+Palmera_House5_Text_Cook_DE:
+	.string "Gebratene Nudeln mit Kokos, die besten\n"
+	.string "an der ganzen Küste! Gerade hat ein\l"
+	.string "Junge mit Notizen drei Portionen\l"
+	.string "bezahlt. Er sah ziemlich griesgrämig\l"
+	.string "aus.$"
+
+Palmera_House5_Text_Guest_DE:
+	.string "Ich wollte nur mal probieren. Das war\n"
+	.string "vor vier Tellern.$"
+
+Palmera_House6_Text_Collector_DE:
+	.string "Ich sammle Steine, die auf POKéMON\n"
+	.string "reagieren. Vorgestern wollte mir ein\l"
+	.string "Mann alle abkaufen. “Für das ewige\l"
+	.string "Licht”, hat er gesagt.\p"
+	.string "Rausgeworfen habe ich ihn!$"
+
+Palmera_House6_Text_Twin_DE:
+	.string "Papas Steine summen nachts. Ich\n"
+	.string "summe mit!$"
+
+Palmera_House7_Text_Roofer_DE:
+	.string "Achtzig Palmblätter auf den\n"
+	.string "Quadratmeter, mit doppeltem Knoten.\l"
+	.string "Meine Dächer halten jedem Sturm\l"
+	.string "stand!$"
+
+Palmera_House7_Text_Son_DE:
+	.string "Jedem Sturm bis auf den von letzter\n"
+	.string "Nacht. Aber darüber sprechen wir nicht.$"
+
+Palmera_House8_Text_Belt_DE:
+	.string "Hundert Liegestütze auf dem\n"
+	.string "Surfbrett, jeden Morgen! In der\l"
+	.string "Brandung!\p"
+	.string "Du willst die ARENA herausfordern?\n"
+	.string "Dann brauchst du das hier!$"
+
+Palmera_House8_Text_BeltAfter_DE:
+	.string "Selbst habe ich so eins noch nie\n"
+	.string "gegessen. Das wäre ja geschummelt!$"
+
+Palmera_House8_Text_Buizel_DE:
+	.string "BAMELIN: Bam-bam!\p"
+	.string "Seine Schweife drehen sich wie ein\n"
+	.string "Propeller.$"
+
+Palmera_House9_Text_Sailor_DE:
+	.string "Im Süden beginnt der große Regenwald.\n"
+	.string "Im Osten kommen die Hügel. ETERNIA ist\l"
+	.string "viel größer, als man vom Meer aus\l"
+	.string "denkt!$"
+
+Palmera_House9_Text_Wife_DE:
+	.string "Seit vierzig Jahren erzählt er jedem\n"
+	.string "Gast von seinen Reisen. Ich kenne alle\l"
+	.string "auswendig. Und höre trotzdem gern zu.$"
+
+Palmera_Mart_Text_Barrel_DE:
+	.string "Ein Fass voller Früchte. Es duftet nach\n"
+	.string "Ferien.$"
+
+Palmera_Mart_Text_Girl_DE:
+	.string "Alle kaufen Proviant für die große\n"
+	.string "Reise. Und dann sind die Straßen\l"
+	.string "gesperrt!$"
+
+Palmera_Mart_Text_Shelf_DE:
+	.string "Sonnencreme, NETZBÄLLE, noch mehr\n"
+	.string "Sonnencreme.$"
+
+Palmera_Mart_Text_Tuber_DE:
+	.string "NETZBÄLLE sind am besten für WASSER-\n"
+	.string "und KÄFER-POKéMON. Bei meinem Bruder\l"
+	.string "habe ich es auch probiert. Klappt nicht.$"
+
+Palmera_PokemonCenter_1F_Text_Fan_DE:
+	.string "Die Zimmerleute kamen übers Meer aus\n"
+	.string "MOOSHAIN. Darum riecht es hier drin\l"
+	.string "nach Wald!$"
+
+Palmera_PokemonCenter_1F_Text_Fireplace_DE:
+	.string "Über dem Feuer trocknen nasse\n"
+	.string "Badehosen.$"
+
+Palmera_PokemonCenter_1F_Text_Swimmer_DE:
+	.string "Ein Kamin am Strand? Du glaubst gar\n"
+	.string "nicht, wie kalt einem nach drei Stunden\l"
+	.string "im Meer ist!$"
+
+Palmera_Text_Comfey_DE:
+	.string "CURELEI: Leiii!\p"
+	.string "Es steckt dir eine Blüte hinters Ohr.$"
+
+Palmera_Text_Corvin_DE:
+	.string "Geschlossen. Ich hatte alles\n"
+	.string "eingeplant: Taktik, Reihenfolge,\l"
+	.string "Wetter. Nur kein Vorhängeschloss.\p"
+	.string "Ich nutze die Zeit und trainiere am\n"
+	.string "Strand. Das solltest du auch tun.\p"
+	.string "…Und ja, ich habe die Nudeln bezahlt.$"
+
+Palmera_Text_East_DE:
+	.string "Die Straße ist gesperrt.$"
+
+Palmera_Text_EastWorker_DE:
+	.string "Halt! Der Weg nach Osten ist gesperrt.\n"
+	.string "Der Sturm letzte Nacht hat die Bäume\l"
+	.string "umgeknickt wie Streichhölzer.\p"
+	.string "Wir räumen schon auf. Aber das dauert\n"
+	.string "noch!$"
+
+Palmera_Text_Fountain_DE:
+	.string "Frisches Wasser aus den Hügeln. Jemand\n"
+	.string "hat Blüten darin schwimmen lassen.$"
+
+Palmera_Text_Gate_DE:
+	.string "An der Tür hängt ein dickes\n"
+	.string "Vorhängeschloss. Dahinter gluckert es.\p"
+	.string "Die ARENA hat noch nicht geöffnet.$"
+
+Palmera_Text_Girl_DE:
+	.string "Die Leute in Weiß waren auch hier! Sie\n"
+	.string "haben gefragt, wo die Sonne am\l"
+	.string "hellsten aufgeht.\p"
+	.string "Ich habe gesagt: “Im Osten.” Das haben\n"
+	.string "die wirklich aufgeschrieben!$"
+
+Palmera_Text_Granny_DE:
+	.string "Neun Hütten, neun Familien. Jedes\n"
+	.string "Frühjahr decken wir gemeinsam die\l"
+	.string "Dächer neu. Jeden Tag eine Hütte, und\l"
+	.string "am zehnten Tag wird gefeiert!$"
+
+Palmera_Text_Linnea_DE:
+	.string "Ich war Erste! Und was habe ich davon?\n"
+	.string "Eine verschlossene Tür!\p"
+	.string "Die ARENA steht unter Wasser, heißt es.\n"
+	.string "Unter Wasser! Ob das so gehört?\p"
+	.string "Ich schaue mir erst mal jede einzelne\n"
+	.string "Hütte an. Die sind aus Palmblättern,\l"
+	.string "{PLAYER}! Aus Palmblättern!$"
+
+Palmera_Text_Man_DE:
+	.string "Wenn abends die Fackeln brennen,\n"
+	.string "riecht das ganze Dorf nach Kokosöl. Ich\l"
+	.string "möchte nirgendwo sonst wohnen!$"
+
+Palmera_Text_Pikipek_DE:
+	.string "PEPPECK: Peck-peck-peck!\p"
+	.string "Es klopft überall an, als wollte es\n"
+	.string "hereingebeten werden.$"
+
+Palmera_Text_Pupil_DE:
+	.string "Die TRAINERSCHULE hat noch zu. Ferien!\p"
+	.string "…Ich stehe nur hier, um sicherzugehen,\n"
+	.string "dass das so bleibt.$"
+
+Palmera_Text_School_DE:
+	.string "Vor der Tür liegt ein Holzbalken. Durchs\n"
+	.string "Fenster sieht man Stühle auf den\l"
+	.string "Tischen stehen.$"
+
+Palmera_Text_SignArena_DE:
+	.string "POKéMON-ARENA VON PALMERA\p"
+	.string "“Geschlossen! Die Flut war höher als\n"
+	.string "unsere Türschwelle. Wir pumpen noch.”$"
+
+Palmera_Text_SignEast_DE:
+	.string "OSTEN: gesperrt\p"
+	.string "“Sturmschäden”$"
+
+Palmera_Text_SignSchool_DE:
+	.string "TRAINERSCHULE\p"
+	.string "“Ferien! Genießt das Meer!”$"
+
+Palmera_Text_SignSouth_DE:
+	.string "SÜDEN: gesperrt\p"
+	.string "“Brücke weggespült”$"
+
+Palmera_Text_SignVillage_DE:
+	.string "PALMERA\p"
+	.string "“Neun Hütten, ein Meer, keine Sorgen.”$"
+
+Palmera_Text_South_DE:
+	.string "Die Straße ist gesperrt.$"
+
+Palmera_Text_SouthWorker_DE:
+	.string "Nach Süden geht es nicht weiter. Die\n"
+	.string "Brücke ist weggespült!\p"
+	.string "Bis die neue steht, bleiben alle in\n"
+	.string "PALMERA. Es gibt Schlimmeres!$"
+
+Palmera_Text_Woman_DE:
+	.string "In der Hängematte schläft man wie auf\n"
+	.string "den Wellen. Nur umdrehen darf man sich\l"
+	.string "nicht!$"
 
 PetalburgCity_Gym_Text_AlexiaDefeat_DE:
 	.string "Unsere Verteidigung hat nicht\n"

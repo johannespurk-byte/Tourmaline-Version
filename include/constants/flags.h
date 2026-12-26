@@ -61,8 +61,9 @@
 #define FLAG_TEMP_HIDE_TANGELA        FLAG_TEMP_18
 #define FLAG_TEMP_HIDE_EGG            FLAG_TEMP_19
 // Tourmaline: the lighthouse
-#define FLAG_TEMP_HIDE_NYX            FLAG_TEMP_11
+#define FLAG_TEMP_HIDE_ADMINS         FLAG_TEMP_11
 #define FLAG_TEMP_HIDE_OLE            FLAG_TEMP_12
+#define FLAG_TEMP_HIDE_FAREWELL       FLAG_TEMP_12 // at the pier
 #define FLAG_TEMP_HIDE_SHARD          FLAG_TEMP_13
 #define FLAG_TEMP_HIDE_LICHT          FLAG_TEMP_14
 #define FLAG_TEMP_PUMP                FLAG_TEMP_15
@@ -100,20 +101,20 @@
 #define FLAG_ITEM_LIGHTHOUSE_REVIVE 0x35 // Tourmaline: the lighthouse
 #define FLAG_ITEM_LIGHTHOUSE_ETHER 0x36 // Tourmaline: the lighthouse
 #define FLAG_ITEM_LIGHTHOUSE_DUSK_STONE 0x37 // Tourmaline: the lighthouse
-#define FLAG_UNUSED_0x038    0x38 // Unused Flag
-#define FLAG_UNUSED_0x039    0x39 // Unused Flag
-#define FLAG_UNUSED_0x03A    0x3A // Unused Flag
-#define FLAG_UNUSED_0x03B    0x3B // Unused Flag
-#define FLAG_UNUSED_0x03C    0x3C // Unused Flag
-#define FLAG_UNUSED_0x03D    0x3D // Unused Flag
-#define FLAG_UNUSED_0x03E    0x3E // Unused Flag
-#define FLAG_UNUSED_0x03F    0x3F // Unused Flag
-#define FLAG_UNUSED_0x040    0x40 // Unused Flag
-#define FLAG_UNUSED_0x041    0x41 // Unused Flag
-#define FLAG_UNUSED_0x042    0x42 // Unused Flag
-#define FLAG_UNUSED_0x043    0x43 // Unused Flag
-#define FLAG_UNUSED_0x044    0x44 // Unused Flag
-#define FLAG_UNUSED_0x045    0x45 // Unused Flag
+#define FLAG_ITEM_LIGHTHOUSE_STARMINITE 0x38 // Tourmaline: the lighthouse
+#define FLAG_ITEM_LIGHTHOUSE_LIGHT_CLAY 0x39 // Tourmaline: the lighthouse
+#define FLAG_LIGHTHOUSE_OIL_SEEN 0x3A // Tourmaline: the lighthouse
+#define FLAG_VISITED_PALMERA 0x3B // Tourmaline: PALMERA
+#define FLAG_ITEM_PALMERA_BEACH_1 0x3C // Tourmaline: PALMERA
+#define FLAG_ITEM_PALMERA_BEACH_2 0x3D // Tourmaline: PALMERA
+#define FLAG_ITEM_PALMERA_BEACH_3 0x3E // Tourmaline: PALMERA
+#define FLAG_ITEM_PALMERA_1 0x3F // Tourmaline: PALMERA
+#define FLAG_ITEM_PALMERA_2 0x40 // Tourmaline: PALMERA
+#define FLAG_RECEIVED_PALMERA_1 0x41 // Tourmaline: PALMERA
+#define FLAG_RECEIVED_PALMERA_2 0x42 // Tourmaline: PALMERA
+#define FLAG_RECEIVED_PALMERA_3 0x43 // Tourmaline: PALMERA
+#define FLAG_RECEIVED_CEDAR_MAP 0x44 // Tourmaline: from PROF. CEDAR
+#define FLAG_RECEIVED_MOM_COIN 0x45 // Tourmaline: from MOM at the pier
 #define FLAG_UNUSED_0x046    0x46 // Unused Flag
 #define FLAG_UNUSED_0x047    0x47 // Unused Flag
 #define FLAG_UNUSED_0x048    0x48 // Unused Flag

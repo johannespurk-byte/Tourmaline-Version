@@ -109,7 +109,7 @@ EventScript_GiveProfile:
 	end
 
 Text_IdLoveToHearYourProfile:
-	tm_de 5687
+	tm_de 5848
 	.string "Hi, glad to meet you!\p"
 	.string "…That's unfriendly of you.\n"
 	.string "How about saying hi back?\p"
@@ -118,12 +118,12 @@ Text_IdLoveToHearYourProfile:
 	.string "I'd love to hear your profile!$"
 
 Text_TellMeWhatsYourProfile:
-	tm_de 5720
+	tm_de 5881
 	.string "Tell me something good about\n"
 	.string "yourself. What's your profile?$"
 
 Text_ExplainProfile:
-	tm_de 5682
+	tm_de 5843
 	.string "A profile is written using four\n"
 	.string "words or phrases.\p"
 	.string "There're plenty of words to choose\n"
@@ -136,42 +136,42 @@ Text_ExplainProfile:
 	.string "Why don't you try it?$"
 
 Text_WhatsYourProfile:
-	tm_de 5737
+	tm_de 5898
 	.string "What's your profile?$"
 
 Text_DontBeLikeThat:
-	tm_de 5674
+	tm_de 5835
 	.string "Aww… Don't be like that.\n"
 	.string "You can tell me your profile.$"
 
 Text_DecidedNotTo:
-	tm_de 5672
+	tm_de 5833
 	.string "Oh, you've decided not to?\n"
 	.string "You're fickle, aren't you?$"
 
 Text_HiWeMeetAgain:
-	tm_de 5686
+	tm_de 5847
 	.string "Hi!\n"
 	.string "We meet again!$"
 
 Text_ChangeYourProfile:
-	tm_de 5668
+	tm_de 5829
 	.string "Would you like to change your\n"
 	.string "profile?$"
 
 Text_WhatAreYouLikeNow:
-	tm_de 5736
+	tm_de 5897
 	.string "What are you like now?\n"
 	.string "I'd really like to know.$"
 
 Text_LikeProfileWayItIs:
-	tm_de 5690
+	tm_de 5851
 	.string "Okay, you like your profile the\n"
 	.string "way it is.\p"
 	.string "I think so, too.$"
 
 Text_ProfileSaysSomethingAboutYou:
-	tm_de 5709
+	tm_de 5870
 	.string "Hmhm…\p"
 	.string "Your profile really says something\n"
 	.string "about who you are.\p"
@@ -179,12 +179,12 @@ Text_ProfileSaysSomethingAboutYou:
 	.string "makes us better friends than ever!$"
 
 Text_HeardThatBefore:
-	tm_de 5685
+	tm_de 5846
 	.string "Oh, I've heard that before…\p"
 	.string "My cousin, who lives far away,\n"
 	.string "always used to say that, I think.$"
 
 Text_TellMoreNextTime:
-	tm_de 5721
+	tm_de 5882
 	.string "Please tell me more about\n"
 	.string "yourself next time!$"

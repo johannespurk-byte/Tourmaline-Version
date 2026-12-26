@@ -9554,6 +9554,94 @@
       "border_filepath": "data/layouts/TmLightLampDay/border.bin",
       "blockdata_filepath": "data/layouts/TmLightLampDay/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_LIGHT_ENGINE",
+      "name": "TmLightEngine_Layout",
+      "width": 17,
+      "height": 14,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmLightEngine",
+      "border_filepath": "data/layouts/TmLightEngine/border.bin",
+      "blockdata_filepath": "data/layouts/TmLightEngine/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_LIGHT_OIL",
+      "name": "TmLightOil_Layout",
+      "width": 17,
+      "height": 14,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmLightOil",
+      "border_filepath": "data/layouts/TmLightOil/border.bin",
+      "blockdata_filepath": "data/layouts/TmLightOil/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_LIGHT_SIGNAL",
+      "name": "TmLightSignal_Layout",
+      "width": 17,
+      "height": 14,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmLightSignal",
+      "border_filepath": "data/layouts/TmLightSignal/border.bin",
+      "blockdata_filepath": "data/layouts/TmLightSignal/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_PALMERA_BEACH",
+      "name": "TmPalmeraBeach_Layout",
+      "width": 42,
+      "height": 52,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TmPalmeraBeach",
+      "border_filepath": "data/layouts/TmPalmeraBeach/border.bin",
+      "blockdata_filepath": "data/layouts/TmPalmeraBeach/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_PALMERA",
+      "name": "TmPalmera_Layout",
+      "width": 54,
+      "height": 52,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TmPalmera",
+      "border_filepath": "data/layouts/TmPalmera/border.bin",
+      "blockdata_filepath": "data/layouts/TmPalmera/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_PALM_HUT1",
+      "name": "TmPalmHut1_Layout",
+      "width": 10,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmPalmHut1",
+      "border_filepath": "data/layouts/TmPalmHut1/border.bin",
+      "blockdata_filepath": "data/layouts/TmPalmHut1/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_PALM_HUT2",
+      "name": "TmPalmHut2_Layout",
+      "width": 10,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmPalmHut2",
+      "border_filepath": "data/layouts/TmPalmHut2/border.bin",
+      "blockdata_filepath": "data/layouts/TmPalmHut2/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_PALM_HUT3",
+      "name": "TmPalmHut3_Layout",
+      "width": 10,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmPalmHut3",
+      "border_filepath": "data/layouts/TmPalmHut3/border.bin",
+      "blockdata_filepath": "data/layouts/TmPalmHut3/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

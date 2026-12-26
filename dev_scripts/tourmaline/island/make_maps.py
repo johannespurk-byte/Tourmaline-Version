@@ -610,7 +610,7 @@ new = json.dumps(G, indent=2) + '\n'
 if new != raw:
     open(M + 'map_groups.json', 'w').write(new)
 t = open('data/event_scripts.s').read()
-t = re.sub(r'\t\.include "data/maps/(CoraliaIsle|Mossgrove)\w*/scripts\.inc"\n', '', t)
+t = re.sub(r'\t\.include "data/maps/(CoraliaIsle|Mossgrove|Palmera)\w*/scripts\.inc"\n', '', t)
 i = t.index('\t.include "data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc"\n')
 t = t[:i] + ''.join('\t.include "data/maps/%s/scripts.inc"\n' % n for n in IDS) + t[i:]
 open('data/event_scripts.s', 'w').write(t)

@@ -271,8 +271,8 @@
 #define VAR_SCOTT_BF_CALL_STEP_COUNTER                   0x40F5
 #define VAR_RIVAL_RAYQUAZA_CALL_STEP_COUNTER             0x40F6
 #define VAR_CORALIA_TRIAL                                0x40F7 // Tourmaline: the first totem trial (see dev_scripts/tourmaline/island/trial.py)
-#define VAR_CORALIA_LIGHT                                0x40F8 // Tourmaline: the lighthouse (see dev_scripts/tourmaline/island/lighthouse.py)
-#define VAR_UNUSED_0x40F9                                0x40F9 // Unused Var
+#define VAR_CORALIA_LIGHT                                0x40F8 // Tourmaline: no longer used (the lighthouse in older saved games)
+#define VAR_CORALIA_TOWER                                0x40F9 // Tourmaline: the lighthouse after the first GYM and the end of the story on the isle (see dev_scripts/tourmaline/island/lighthouse.py and finale.py)
 #define VAR_UNUSED_0x40FA                                0x40FA // Unused Var
 #define VAR_UNUSED_0x40FB                                0x40FB // Unused Var
 #define VAR_UNUSED_0x40FC                                0x40FC // Unused Var

@@ -3,6 +3,10 @@
 // It starts a new game, warps to a place, runs a scenario with simulated button presses and
 // writes what happens to the mGBA log, then ends the emulator with an exit code.
 #include "global.h"
+#include "metatile_behavior.h"
+#include "difficulty.h"
+#include "region_map.h"
+#include "pokedex.h"
 #include "option_menu.h"
 #include "tourmaline_totem.h"
 #include "constants/abilities.h"
@@ -1044,6 +1048,12 @@ static void ApPlacesFrame(void)
 #define STATE      {-18, 0, 0}   // writes the first totem trial, the badge and the party to the log
 #define HATCH      {-19, 0, 0}   // the EGGS of the party hatch after the next steps
 #define FULL       {-20, 0, 0}   // a full party
+#define SLIDE(k)   {-21, 0, k}   // one step in this direction, then wait until the oil lets go
+#define SIGNALS    {-22, 0, 0}   // answers the signals on the 5th floor of the lighthouse
+#define FIGHT(t, d) {-23, d, t}  // a battle against this trainer in this difficulty
+#define FLYMAP     {-24, 0, 0}   // opens the map for flying
+#define SEEN(s)    {-25, 0, s}   // the POKéDEX knows this species
+#define TALK(x, y, k) GOTO(x, y), KEY(k), KEY(A_BUTTON), WAIT(60)
 #if TOURMALINE_AUTOPILOT == 27 // the names of speakers in the name box
 extern const u8 MossdeepCity_Gym_Text_ExplainCalmMind[], LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon[];
 extern const u8 LilycoveCity_PokemonCenter_1F_Text_Zigzagoon[], SlateportCity_Text_BigSmileForCamera[], gTVPokemonTodayFailedText00[], ContestLiveUpdates_Text_Intro[], MatchCall_Text_TateLiza_Preparing[], PetalburgCity_Text_GymSign[];
@@ -1083,30 +1093,46 @@ static const s16 sWay[][3] =
     GOTO(3, 20), SHOT, ANSWER(B_BUTTON), WALK(1, 20), WAIT(30), SHOT, STATE, LOSE(0), WAIT(300), SHOT, STATE,
     ANSWER(A_BUTTON), GOTO(2, 20), WALK(1, 20), WAIT(60), SHOT, STATE, WALK(39, 20), PUSH(DPAD_RIGHT), WALK(2, 20), WAIT(30), SHOT, STATE,
     WARP(MAP_MOSSGROVE, 20, 14), WAIT(60), STATE, // out in any other way
-#elif defined(AP_LOSE_LAMP) // the top of the lighthouse: both battles are lost first
-    GIVE, SET(VAR_CORALIA_LAB, 3), SET(VAR_CORALIA_LIGHT, 4), WARP(MAP_CORALIA_ISLE_LIGHTHOUSE_LAMP, 3, 9), WAIT(200), SHOT, STATE,
-    WARP(MAP_CORALIA_ISLE_LIGHTHOUSE_LAMP, 3, 9), WAIT(200), SHOT, STATE, WARP(MAP_CORALIA_ISLE_LIGHTHOUSE_LAMP, 3, 9), WAIT(100), SHOT, GOTO(9, 9), KEY(DPAD_RIGHT), KEY(A_BUTTON), WAIT(100), SHOT, STATE, HAS(ITEM_SOOTHE_BELL),
-#elif defined(AP_LIGHT_OLD) // an old game: LINNEA was beaten in front of the lighthouse long ago
-    GIVE, SET(VAR_CORALIA_LAB, 4), SET(VAR_CORALIA_LIGHT, 4), WARP(MAP_CORALIA_ISLE_LIGHTHOUSE_LAMP, 3, 9), WAIT(100), SHOT, STATE,
-    GOTO(4, 9), WALK(3, 9), PUSH(DPAD_UP), WAIT(60), SHOT, GOTO(4, 4), PUSH(DPAD_UP), WAIT(60), GOTO(12, 4), PUSH(DPAD_UP), WAIT(60), SHOT, GOTO(5, 6), KEY(DPAD_LEFT), KEY(A_BUTTON), WAIT(60), SHOT,
-    GOTO(8, 12), WALK(8, 13), PUSH(DPAD_DOWN), WAIT(60), SHOT, GOTO(38, 24), KEY(DPAD_LEFT), KEY(A_BUTTON), WAIT(60), WARP(MAP_CORALIA_ISLE_LIGHTHOUSE_LAMP, 6, 9), WAIT(60), SHOT,
-#elif defined(AP_LIGHT) // the whole story of the lighthouse
-    GIVE, SET(VAR_CORALIA_LAB, 3), WARP(MAP_CORALIA_ISLE_COAST, 41, 27), WAIT(60), WALK(41, 25), SHOT, KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), SHOT, WALK(41, 24), PUSH(DPAD_UP), WAIT(60), SHOT,
-    GOTO(8, 3), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), GOTO(12, 4), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), SHOT, GOTO(5, 7), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), GOTO(4, 4), PUSH(DPAD_UP), WAIT(60), SHOT,
-    GOTO(1, 8), KEY(DPAD_DOWN), KEY(A_BUTTON), WAIT(60), GOTO(4, 5), GOTO(4, 4), WAIT(60), GOTO(2, 4), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), SHOT, // the wrong order
-    GOTO(15, 8), KEY(DPAD_DOWN), KEY(A_BUTTON), WAIT(60), SHOT, GOTO(1, 8), KEY(DPAD_DOWN), KEY(A_BUTTON), WAIT(60), SHOT, GOTO(2, 4), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), SHOT, STATE,
-    GOTO(9, 4), KEY(DPAD_LEFT), KEY(A_BUTTON), WAIT(60), GOTO(15, 3), PUSH(DPAD_UP), WAIT(60), SHOT, GOTO(12, 4), PUSH(DPAD_UP), WAIT(60), SHOT,
-    GOTO(7, 3), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), SHOT, KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), GOTO(8, 8), KEY(DPAD_DOWN), KEY(A_BUTTON), WAIT(60), GOTO(4, 5), WAIT(60), GOTO(4, 8), KEY(DPAD_LEFT), KEY(A_BUTTON), WAIT(60),
-    GOTO(12, 9), KEY(DPAD_RIGHT), KEY(A_BUTTON), WAIT(60), GOTO(4, 4), PUSH(DPAD_UP), WAIT(60), SHOT,
-    GOTO(12, 4), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), SHOT, GOTO(4, 8), KEY(DPAD_RIGHT), KEY(A_BUTTON), WAIT(60), SHOT, GOTO(4, 5), KEY(DPAD_RIGHT), KEY(A_BUTTON), WAIT(60), SHOT, GOTO(8, 5), KEY(DPAD_RIGHT), KEY(A_BUTTON), WAIT(60), SHOT,
-    GOTO(8, 11), KEY(DPAD_RIGHT), KEY(A_BUTTON), WAIT(60), SHOT, GOTO(11, 11), KEY(DPAD_RIGHT), KEY(A_BUTTON), WAIT(60), SHOT, GOTO(12, 5), WAIT(30), SHOT, STATE, GOTO(12, 4), PUSH(DPAD_UP), WAIT(60),
-    SHOT, STATE, HAS(ITEM_WIDE_LENS), HAS(ITEM_SOOTHE_BELL), GOTO(8, 9), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), HAS(ITEM_DUSK_STONE), KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), SHOT,
-    GOTO(4, 9), WALK(3, 9), PUSH(DPAD_UP), WAIT(60), SHOT, GOTO(4, 4), PUSH(DPAD_UP), WAIT(60), GOTO(12, 4), PUSH(DPAD_UP), WAIT(60), SHOT, GOTO(5, 6), KEY(DPAD_LEFT), KEY(A_BUTTON), WAIT(60), SHOT,
-    GOTO(8, 12), WALK(8, 13), PUSH(DPAD_DOWN), WAIT(60), SHOT, GOTO(38, 24), KEY(DPAD_LEFT), KEY(A_BUTTON), WAIT(60), WARP(MAP_CORALIA_ISLE_LIGHTHOUSE_LAMP, 6, 9), WAIT(60), SHOT,
-#elif defined(AP_GATE) // nobody gets to MOSSGROVE before the battle against LINNEA at the lighthouse
-    GIVE, SET(VAR_CORALIA_LAB, 3), WARP(MAP_CORALIA_ISLE, 18, 4), WAIT(60), WALK(18, 2), WAIT(60), SHOT, STATE,
-    SET(VAR_CORALIA_LIGHT, 6), WARP(MAP_CORALIA_ISLE_LIGHTHOUSE_LAMP, 8, 10), WAIT(60), WALK(8, 10), GOTO(9, 9), KEY(DPAD_RIGHT), KEY(A_BUTTON), WAIT(60), SHOT, HAS(ITEM_SOOTHE_BELL),
-    WARP(MAP_CORALIA_ISLE, 18, 4), WAIT(60), WALK(18, 1), PUSH(DPAD_UP), WAIT(60), STATE, SHOT,
+#elif defined(AP_LOSE_LAMP) // the roof of the lighthouse: the battles against SOLARA and HELIO are both lost once
+    GIVE, SET(VAR_CORALIA_TOWER, 8), WARP(MAP_CORALIA_ISLE_LIGHTHOUSE_LAMP, 3, 9), WAIT(200), SHOT, STATE,
+    WARP(MAP_CORALIA_ISLE_LIGHTHOUSE_LAMP, 3, 9), WAIT(200), SHOT, STATE, WARP(MAP_CORALIA_ISLE_LIGHTHOUSE_LAMP, 3, 9), WAIT(200), SHOT, STATE,
+#elif defined(AP_LIGHT) // the story of the lighthouse, from the GYM to the roof and into the cellar
+    GIVE, SET(VAR_CORALIA_TRIAL, 5), SET(VAR_CORALIA_LAB, 4), WARP(MAP_MOSSGROVE_GYM, 10, 24), WAIT(60), GOTO(10, 25), PUSH(DPAD_DOWN), WAIT(60), SHOT, STATE,
+    WARP(MAP_CORALIA_ISLE_COAST, 41, 28), WAIT(60), GOTO(41, 25), SHOT, KEY(DPAD_UP), KEY(A_BUTTON), WAIT(60), SHOT, STATE, GOTO(41, 24), PUSH(DPAD_UP), WAIT(60), SHOT, STATE,
+    TALK(5, 7, DPAD_UP), TALK(4, 4, DPAD_UP), SHOT, GOTO(12, 4), PUSH(DPAD_UP), WAIT(60), SHOT, // 1: the wrong order twice, then the right one
+    TALK(4, 4, DPAD_UP), TALK(4, 10, DPAD_UP), TALK(12, 9, DPAD_UP), TALK(8, 5, DPAD_UP), SHOT, TALK(12, 9, DPAD_UP), TALK(4, 10, DPAD_UP), SHOT, TALK(8, 5, DPAD_UP), SHOT, STATE, GOTO(4, 4), PUSH(DPAD_UP), WAIT(60), SHOT,
+    SLIDE(DPAD_DOWN), SLIDE(DPAD_RIGHT), SLIDE(DPAD_UP), SLIDE(DPAD_LEFT), SLIDE(DPAD_DOWN), SHOT, SLIDE(DPAD_RIGHT), SLIDE(DPAD_UP), SLIDE(DPAD_RIGHT), SLIDE(DPAD_UP), SLIDE(DPAD_RIGHT), SHOT, GOTO(12, 4), PUSH(DPAD_UP), WAIT(60), SHOT,
+    TALK(7, 3, DPAD_UP), SHOT, TALK(8, 10, DPAD_UP), TALK(9, 3, DPAD_UP), SHOT, TALK(10, 4, DPAD_UP), SHOT, TALK(11, 4, DPAD_UP), TALK(9, 3, DPAD_UP), TALK(8, 3, DPAD_UP), SHOT, STATE, GOTO(4, 4), PUSH(DPAD_UP), WAIT(60), SHOT, // 3
+    TALK(5, 9, DPAD_UP), SHOT, TALK(5, 6, DPAD_UP), SHOT, TALK(9, 6, DPAD_UP), SHOT, TALK(9, 10, DPAD_DOWN), SHOT, TALK(12, 10, DPAD_DOWN), SHOT, STATE, GOTO(12, 4), PUSH(DPAD_UP), WAIT(60), SHOT, // 4
+    TALK(8, 9, DPAD_UP), SHOT, SIGNALS, WAIT(60), SHOT, STATE, GOTO(4, 4), PUSH(DPAD_UP), WAIT(60), SHOT, STATE, // 5, 6
+    TALK(8, 9, DPAD_UP), HAS(ITEM_SUN_STONE), SHOT, GOTO(3, 9), PUSH(DPAD_UP), WAIT(60), SHOT,
+    WARP(MAP_CORALIA_ISLE_LIGHTHOUSE_HALL, 8, 11), WAIT(60), SHOT, GOTO(4, 4), PUSH(DPAD_UP), WAIT(60), SHOT, STATE, HAS(ITEM_WIDE_LENS), TALK(2, 7, DPAD_LEFT), SHOT, HAS(ITEM_STARMINITE),
+    GOTO(15, 3), PUSH(DPAD_UP), WAIT(60), SHOT, TALK(4, 8, DPAD_UP), GOTO(8, 12), PUSH(DPAD_DOWN), WAIT(60), SHOT,
+#elif defined(AP_FINALE) // after the lighthouse: the LAB, the thieves, CORVIN, the crossing and the arrival; back and forth again
+    GIVE, SET(VAR_CORALIA_LAB, 4), SET(VAR_CORALIA_TOWER, 11), WARP(MAP_CORALIA_ISLE_LAB, 6, 10), WAIT(60), SHOT, STATE, WARP(MAP_CORALIA_ISLE_WEST_BEACH, 11, 24), WAIT(60), TALK(13, 23, DPAD_UP), SHOT, STATE,
+    WARP(MAP_CORALIA_ISLE_LAB, 6, 10), WAIT(60), SHOT, STATE, HAS(ITEM_TOWN_MAP), WARP(MAP_CORALIA_ISLE_SOUTH_BEACH, 44, 11), WAIT(60), GOTO(43, 13), WAIT(60), SHOT, STATE, HAS(ITEM_AMULET_COIN),
+    TALK(45, 19, DPAD_DOWN), SHOT, STATE, GOTO(16, 38), WAIT(60), SHOT, TALK(15, 41, DPAD_DOWN), SHOT, STATE, TALK(45, 19, DPAD_DOWN), SHOT, STATE,
+#elif defined(AP_BEACH) // the beach of PALMERA with all its TRAINERS, the village and the ways that are still closed
+    GIVE, SET(VAR_CORALIA_TOWER, 16), WARP(MAP_PALMERA_BEACH, 15, 40), WAIT(60), SHOT, STATE, TALK(12, 20, DPAD_UP), SHOT, GOTO(24, 17), WAIT(60), SHOT, GOTO(33, 29), WAIT(60), SHOT, GOTO(26, 35), WAIT(60), SHOT,
+    GOTO(38, 21), WAIT(60), SHOT, GOTO(41, 20), PUSH(DPAD_RIGHT), WAIT(60), SHOT, TALK(28, 20, DPAD_UP), SHOT, TALK(23, 27, DPAD_UP), SHOT, TALK(35, 30, DPAD_UP), SHOT, TALK(42, 31, DPAD_RIGHT), SHOT, TALK(21, 44, DPAD_DOWN), SHOT, STATE,
+    WARP(MAP_PALMERA_BEACH, 37, 27), WAIT(60), GRASS, GRASS,
+#elif defined(AP_WILD) // the wild POKéMON of the beach
+    GIVE, WARP(MAP_PALMERA_BEACH, 37, 27), WAIT(60), GRASS, GRASS,
+#elif defined(AP_EXTRAS) // Pre Status, Stat Boosts, Environment and the texts of the party files, in all difficulties
+    GIVE, WARP(MAP_CORALIA_ISLE_SOUTH_BEACH, 24, 12), WAIT(60), FIGHT(TRAINER_GUEST_CYNTHIA, 3), WAIT(60), FIGHT(TRAINER_BRENDAN_RUSTBORO_MUDKIP, 2), WAIT(60), FIGHT(TRAINER_NORMAN_1, 1), WAIT(60), FIGHT(TRAINER_NORMAN_1, 2), WAIT(60),
+    FIGHT(TRAINER_NORMAN_1, 3), WAIT(60), FIGHT(TRAINER_GUEST_MARSHAL, 3), WAIT(60), FIGHT(TRAINER_ISLE_CORVIN_3, 3), WAIT(60), FIGHT(TRAINER_ISLE_SOLARA, 2), WAIT(60), FIGHT(TRAINER_ISLE_HELIO, 3), WAIT(60),
+#elif defined(AP_MAP) // the map of ETERNIA: flying, and the areas of a wild POKéMON
+    GIVE, SEEN(SPECIES_WINGULL), WARP(MAP_PALMERA, 9, 32), WAIT(60), SHOT, FLYMAP, WAIT(100), SHOT, STATE, WARP(MAP_CORALIA_ISLE, 18, 12), WAIT(60), FLYMAP, WAIT(100), SHOT, KEY(START_BUTTON), KEY(A_BUTTON), WAIT(60),
+#elif defined(AP_PALMERA) // all the rooms of PALMERA
+    GIVE, SET(VAR_CORALIA_TOWER, 16), WARP(MAP_PALMERA, 9, 32), WAIT(60), GOTO(7, 30), PUSH(DPAD_UP), WAIT(60), SHOT, TALK(7, 4, DPAD_UP), SHOT, STATE, GOTO(7, 8), PUSH(DPAD_DOWN), WAIT(60), GOTO(15, 30), PUSH(DPAD_UP), WAIT(60), SHOT,
+    GOTO(3, 7), PUSH(DPAD_DOWN), WAIT(60), GOTO(6, 20), PUSH(DPAD_UP), WAIT(60), SHOT, GOTO(3, 6), PUSH(DPAD_DOWN), WAIT(60), GOTO(13, 20), PUSH(DPAD_UP), WAIT(60), SHOT, TALK(4, 5, DPAD_UP), HAS(ITEM_SHELL_BELL),
+    GOTO(3, 6), PUSH(DPAD_DOWN), WAIT(60), GOTO(20, 20), PUSH(DPAD_UP), WAIT(60), SHOT, GOTO(3, 6), PUSH(DPAD_DOWN), WAIT(60), GOTO(38, 20), PUSH(DPAD_UP), WAIT(60), SHOT, TALK(2, 6, DPAD_UP), HAS(ITEM_KINGS_ROCK),
+    GOTO(3, 6), PUSH(DPAD_DOWN), WAIT(60), GOTO(33, 40), PUSH(DPAD_UP), WAIT(60), SHOT, GOTO(3, 6), PUSH(DPAD_DOWN), WAIT(60), GOTO(6, 40), PUSH(DPAD_UP), WAIT(60), SHOT, GOTO(3, 6), PUSH(DPAD_DOWN), WAIT(60),
+    GOTO(13, 40), PUSH(DPAD_UP), WAIT(60), SHOT, GOTO(3, 6), PUSH(DPAD_DOWN), WAIT(60), GOTO(26, 40), PUSH(DPAD_UP), WAIT(60), SHOT, TALK(2, 6, DPAD_UP), HAS(ITEM_RARE_CANDY), GOTO(3, 6), PUSH(DPAD_DOWN), WAIT(60),
+    GOTO(39, 40), PUSH(DPAD_UP), WAIT(60), SHOT, GOTO(3, 6), PUSH(DPAD_DOWN), WAIT(60), SHOT, LOSE(1), WAIT(300), SHOT, STATE,
+#elif defined(AP_GATE) // nobody gets to MOSSGROVE before the way has been opened
+    GIVE, SET(VAR_CORALIA_ROUTES, 1), WARP(MAP_CORALIA_ISLE, 18, 4), WAIT(60), WALK(18, 2), WAIT(60), SHOT, STATE,
+    SET(VAR_CORALIA_ROUTES, 2), WARP(MAP_CORALIA_ISLE, 18, 4), WAIT(60), WALK(18, 1), PUSH(DPAD_UP), WAIT(60), STATE, SHOT,
 #elif defined(AP_GYM) // the GYM of MOSSGROVE: closed before the trial, then the shortest way through the webs (gym_plan.py), all TRAINERS and SERICA
     GIVE, SET(VAR_CORALIA_TRIAL, 3), SET(VAR_CORALIA_LAB, 4), WARP(MAP_MOSSGROVE, 20, 14), WAIT(60), WALK(20, 13), KEY(DPAD_UP), KEY(DPAD_UP), WAIT(60), KEY(A_BUTTON), WAIT(60), SHOT, STATE,
     SET(VAR_CORALIA_TRIAL, 4), WARP(MAP_MOSSGROVE, 20, 14), WAIT(60), KEY(DPAD_RIGHT), WAIT(30), SHOT, WALK(20, 13), PUSH(DPAD_UP), WAIT(60), SHOT, GOTO(12, 25), KEY(DPAD_RIGHT), KEY(A_BUTTON), WAIT(60),
@@ -1174,7 +1200,6 @@ static const s16 sWay[][3] =
     WALK(25, 12), WALK(14, 12), WALK(14, 24), WALK(6, 24), WALK(6, 22), SHOT, PUSH(DPAD_UP), SHOT, WALK(3, 7), PUSH(DPAD_DOWN),
     WALK(6, 24), WALK(28, 24), WALK(28, 23), PUSH(DPAD_UP), SHOT, WALK(3, 8), PUSH(DPAD_DOWN), WALK(28, 24), WALK(14, 24), WALK(14, 12), GIVE,
     PUSH(DPAD_LEFT), SHOT, WALK(15, 12), WALK(15, 16), SHOT, WALK(15, 12), PUSH(DPAD_RIGHT),
-    SET(VAR_CORALIA_LIGHT, 6), WARP(MAP_CORALIA_ISLE_LIGHTHOUSE_LAMP, 8, 10), WAIT(60), WALK(8, 10), GOTO(9, 9), KEY(DPAD_RIGHT), KEY(A_BUTTON), WAIT(60), HAS(ITEM_SOOTHE_BELL), WARP(MAP_CORALIA_ISLE, 18, 12), WAIT(60), // LINNEA on top of the lighthouse opens the way
     WALK(18, 12), PUSH(DPAD_UP), WALK(18, 27), SHOT, WALK(18, 26), WALK(38, 26), SHOT, WALK(38, 25), WALK(56, 25), WALK(56, 24), WALK(59, 24), WALK(59, 18), SHOT, PUSH(DPAD_RIGHT),
     SHOT, WALK(17, 18), SHOT, WALK(17, 28), WALK(14, 28), WALK(14, 27), PUSH(DPAD_UP), SHOT, WALK(7, 8), PUSH(DPAD_DOWN),
     WALK(14, 28), WALK(24, 28), WALK(24, 27), SHOT, PUSH(DPAD_UP), SHOT, WALK(3, 7), PUSH(DPAD_DOWN),
@@ -1226,7 +1251,7 @@ static void ApStartFrame(void)
         if (sLocked % 90 == 89 && (gMain.callback2 != CB2_Overworld || sLocked < 14000))
             ApDumpScreen(10000 + sFrame);
         if (sLocked % (gMain.inBattle ? 20 : 90) == 0)
-            gMain.newKeys = sLocked > 1500 && !gMain.inBattle && map != MAP_CORALIA_ISLE_LAB && map != MAP_MOSSGROVE_TRIAL_WOODS && map != MAP_MOSSGROVE_HOUSE4 && map != MAP_MOSSGROVE_GYM && (map < MAP_CORALIA_ISLE_LIGHTHOUSE_HALL || map > MAP_CORALIA_ISLE_LIGHTHOUSE_LAMP) ? B_BUTTON : sAnswer ? sAnswer : A_BUTTON; // B: out of the shops
+            gMain.newKeys = sLocked > 1500 && !gMain.inBattle && map != MAP_CORALIA_ISLE_LAB && map != MAP_MOSSGROVE_TRIAL_WOODS && map != MAP_MOSSGROVE_HOUSE4 && map != MAP_MOSSGROVE_GYM && (map < MAP_CORALIA_ISLE_LIGHTHOUSE_HALL || map > MAP_CORALIA_ISLE_LIGHTHOUSE_LAMP) && map != MAP_CORALIA_ISLE_LIGHTHOUSE_CELLAR && map != MAP_CORALIA_ISLE_WEST_BEACH && map != MAP_CORALIA_ISLE_SOUTH_BEACH && map != MAP_CORALIA_ISLE_COAST && map != MAP_MOSSGROVE && map != MAP_PALMERA_BEACH ? B_BUTTON : sAnswer ? sAnswer : A_BUTTON; // B: out of the shops
 #ifdef AP_WRONG // mix up the ingredients
         static u8 sWrong;
         if (map == MAP_MOSSGROVE_TRIAL_WOODS && !gMain.inBattle && gSpecialVar_0x8009 == 2 && sLocked % 90 == 80 && sWrong < 4 && ++sWrong)
@@ -1248,9 +1273,9 @@ static void ApStartFrame(void)
             ;
         else
 #endif
-#ifdef AP_LOSE_LAMP // lose the first battle against NYX and the first one against LINNEA on top of the lighthouse
+#ifdef AP_LOSE_LAMP // lose the first battle against SOLARA and the first one against HELIO
         static bool8 sLostLamp[2];
-        bool32 again = TRAINER_BATTLE_PARAM.opponentA != TRAINER_ISLE_NYX;
+        bool32 again = TRAINER_BATTLE_PARAM.opponentA != TRAINER_ISLE_SOLARA;
         if (gMain.inBattle && gBattleOutcome == B_OUTCOME_LOST)
             sLostLamp[again] = TRUE;
         if (gMain.inBattle && !sLostLamp[again] && gMain.callback2 == BattleMainCB2)
@@ -1292,6 +1317,12 @@ static void ApStartFrame(void)
 #endif
         if (gMain.inBattle && gBattleMons[1].hp > 1 && gMain.callback2 == BattleMainCB2)
             gBattleMons[1].hp = 1;
+        if (gMain.inBattle && gMain.callback2 == BattleMainCB2 && gBattleMons[0].hp != 0)
+            gBattleMons[0].pp[0] = 10;
+#ifdef AP_EXTRAS
+        if (gMain.inBattle && gMain.callback2 == BattleMainCB2 && gBattleMons[0].hp != 0)
+            gBattleMons[0].hp = gBattleMons[0].maxHP, gBattleMons[0].defense = gBattleMons[0].spDefense = 9999;
+#endif
 #ifdef AP_LOSE_TOTEM
         if (gMain.inBattle && Tourmaline_IsTotemActive() && sLost && gBattleMons[0].hp != 0)
 #else
@@ -1311,6 +1342,17 @@ static void ApStartFrame(void)
             }
         }
 #endif
+        if (gMain.inBattle && gMain.callback2 == BattleMainCB2) // status, stat stages, weather, terrain and backdrop, whenever they change
+        {
+            static u32 sOldSum;
+            u32 b[8] = {gBattleMons[1].species, gBattleMons[1].status1, gBattleMons[1].statStages[STAT_ATK] | gBattleMons[1].statStages[STAT_DEF] << 4 | gBattleMons[1].statStages[STAT_SPEED] << 8 | gBattleMons[1].statStages[STAT_SPATK] << 12 | gBattleMons[1].statStages[STAT_SPDEF] << 16, gBattleWeather, gBattleEnvironment, gBattleMons[1].maxHP, gBattleMons[1].level, gBattleMons[1].item};
+            u32 sum = 0;
+            for (u32 i = 0; i < 8; i++)
+                sum = sum * 31 + b[i];
+            if (sum != sOldSum)
+                ApLog("mon", 8, b);
+            sOldSum = sum;
+        }
         if (gMain.inBattle && !sFought)
         {
             sFought = TRUE;
@@ -1381,6 +1423,9 @@ static void ApStartFrame(void)
         ZeroPlayerPartyMons();
         ScriptGiveMon(SPECIES_SWAMPERT, 60, ITEM_NONE);
         i = MOVE_SURF;
+        SetMonData(&gPlayerParty[0], MON_DATA_MOVE3, &i);
+        SetMonData(&gPlayerParty[0], MON_DATA_PP3, &n);
+        i = MOVE_THOUSAND_ARROWS; // hits everybody
         SetMonData(&gPlayerParty[0], MON_DATA_MOVE1, &i);
         SetMonData(&gPlayerParty[0], MON_DATA_PP1, &n);
         i = MOVE_WATERFALL;
@@ -1398,14 +1443,6 @@ static void ApStartFrame(void)
         for (i = FLAG_TRIAL_DEW; i <= FLAG_TRIAL_NETTLE; i++)
             FlagSet(i);
         FlagSet(FLAG_TRIAL_ROOT);
-#endif
-#ifdef AP_LIGHT_OLD
-        SetTrainerFlag(TRAINER_ISLE_LINNEA);
-        FlagSet(FLAG_RECEIVED_LINNEA_BELL);
-        FlagSet(FLAG_RECEIVED_POKE_VIAL);
-#endif
-#ifdef AP_RETRY
-        SetTrainerFlag(TRAINER_ISLE_LINNEA_2); // lost against CORVIN after beating her
 #endif
         break;
     }
@@ -1447,13 +1484,32 @@ static void ApStartFrame(void)
         SetMainCallback2(CB2_WhiteOut);
         break;
     case -15:
+    case -22:
     {
-        static EWRAM_DATA u8 sFrom[48][64] = {0}, sTodo[48 * 64][2] = {0};
+        s32 tx = step[1], ty = step[2];
+        static EWRAM_DATA u8 sFrom[64][64] = {0}, sTodo[64 * 64][2] = {0};
         static const s8 sDirs[4][2] = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
         static const u16 sKeys[4] = {DPAD_UP, DPAD_DOWN, DPAD_LEFT, DPAD_RIGHT}; // from the end back to the player
         u32 i, first = 0, last = 1;
 
-        if (x == step[1] && y == step[2])
+        if (step[0] == -22)
+        {
+            static const u8 sLamps[4][2] = {{5, 9}, {8, 6}, {11, 9}, {8, 10}};
+            u32 lamp = (VarGet(VAR_TEMP_2) >> (2 * VarGet(VAR_TEMP_4))) & 3;
+            if (VarGet(VAR_CORALIA_TOWER) >= 8)
+                break;
+            tx = sLamps[lamp][0], ty = sLamps[lamp][1];
+            if (x == tx && y == ty)
+            {
+                sPathKey = 0;
+                if (sWait % 60 < 8)
+                    gMain.heldKeys = gMain.newKeys = lamp == 3 ? DPAD_DOWN : DPAD_UP;
+                else if (sWait % 60 == 30)
+                    gMain.heldKeys = gMain.newKeys = A_BUTTON;
+                return;
+            }
+        }
+        if (x == tx && y == ty)
             break;
         if (sWait % 4 != 1) // hold the last key
         {
@@ -1461,8 +1517,8 @@ static void ApStartFrame(void)
             return;
         }
         memset(sFrom, 0, sizeof(sFrom));
-        sTodo[0][0] = step[1], sTodo[0][1] = step[2];
-        sFrom[step[2]][step[1]] = 5;
+        sTodo[0][0] = tx, sTodo[0][1] = ty;
+        sFrom[ty][tx] = 5;
         while (first < last && sFrom[y][x] == 0)
         {
             s32 a = sTodo[first][0], b = sTodo[first][1];
@@ -1470,9 +1526,9 @@ static void ApStartFrame(void)
             for (i = 0; i < 4; i++)
             {
                 s32 c = a + sDirs[i][0], d = b + sDirs[i][1];
-                if (c < 0 || d < 0 || c >= 64 || d >= 48 || c >= gMapHeader.mapLayout->width || d >= gMapHeader.mapLayout->height || sFrom[d][c] != 0)
+                if (c < 0 || d < 0 || c >= 64 || d >= 64 || c >= gMapHeader.mapLayout->width || d >= gMapHeader.mapLayout->height || sFrom[d][c] != 0)
                     continue;
-                if ((c != x || d != y) && (MapGridGetCollisionAt(c + MAP_OFFSET, d + MAP_OFFSET) || ApSomeoneAt(c + MAP_OFFSET, d + MAP_OFFSET)))
+                if ((c != x || d != y) && (MapGridGetCollisionAt(c + MAP_OFFSET, d + MAP_OFFSET) || MetatileBehavior_IsSurfableWaterOrUnderwater(MapGridGetMetatileBehaviorAt(c + MAP_OFFSET, d + MAP_OFFSET)) || ApSomeoneAt(c + MAP_OFFSET, d + MAP_OFFSET)))
                     continue;
                 sFrom[d][c] = i + 1;
                 sTodo[last][0] = c, sTodo[last][1] = d;
@@ -1496,6 +1552,42 @@ static void ApStartFrame(void)
         }
         return;
     }
+    case -21:
+        gMain.heldKeys = sWait < 14 ? step[2] : 0;
+        if (sWait < 160)
+            return;
+        break;
+    case -24:
+        if (sWait == 1)
+        {
+            sStep++;
+            sWait = 0;
+            CleanupOverworldWindowsAndTilemaps();
+            SetMainCallback2(CB2_OpenFlyMap);
+        }
+        return;
+    case -25:
+        FlagSet(FLAG_SYS_POKEDEX_GET);
+        EnableNationalPokedex();
+        GetSetPokedexFlag(SpeciesToNationalPokedexNum(step[2]), FLAG_SET_SEEN);
+        GetSetPokedexFlag(SpeciesToNationalPokedexNum(step[2]), FLAG_SET_CAUGHT);
+        for (u32 i = FLAG_VISITED_LITTLEROOT_TOWN; i <= FLAG_VISITED_EVER_GRANDE_CITY; i++)
+            FlagSet(i);
+        break;
+    case -23:
+        if (sWait == 1)
+        {
+            sStep++;
+            sWait = 0;
+            SetCurrentDifficultyLevel(step[1]);
+            HealPlayerParty();
+            LockPlayerFieldControls();
+            InitTrainerBattleParameter();
+            TRAINER_BATTLE_PARAM.opponentA = step[2];
+            gNoOfApproachingTrainers = 0;
+            BattleSetup_StartTrainerBattle();
+        }
+        return;
     case -16:
         VarSet(step[2], step[1]);
         break;
@@ -1509,7 +1601,7 @@ static void ApStartFrame(void)
         for (i = FLAG_TRIAL_DEW; i <= FLAG_TRIAL_NETTLE; i++)
             w[2] += FlagGet(i);
         ApLog("state", 7, w);
-        w[0] = VarGet(VAR_CORALIA_LIGHT);
+        w[0] = VarGet(VAR_CORALIA_TOWER);
         w[1] = GetCurrentMapMusic();
         ApLog("light", 2, w);
         for (i = 0; i < PARTY_SIZE && GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) != SPECIES_NONE; i++)

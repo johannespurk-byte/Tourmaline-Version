@@ -16,8 +16,8 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_ETERNITY_GRUNT_F",
-      "x": 4,
+      "graphics_id": "OBJ_EVENT_GFX_LICHT_GRUNT_F",
+      "x": 10,
       "y": 7,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
@@ -47,8 +47,8 @@
       "x": 12,
       "y": 3,
       "elevation": 0,
-      "dest_map": "MAP_CORALIA_ISLE_LIGHTHOUSE_HALL",
-      "dest_warp_id": "2"
+      "dest_map": "MAP_CORALIA_ISLE_LIGHTHOUSE_OIL",
+      "dest_warp_id": "1"
     },
     {
       "x": 4,
@@ -62,6 +62,78 @@
   "bg_events": [
     {
       "type": "sign",
+      "x": 4,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CoraliaIsle_Lighthouse_Home_EventScript_Gate"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CoraliaIsle_Lighthouse_Home_EventScript_FlagWhite"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CoraliaIsle_Lighthouse_Home_EventScript_FlagWhite"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CoraliaIsle_Lighthouse_Home_EventScript_FlagRed"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CoraliaIsle_Lighthouse_Home_EventScript_FlagRed"
+    },
+    {
+      "type": "sign",
+      "x": 10,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CoraliaIsle_Lighthouse_Home_EventScript_FlagBlue"
+    },
+    {
+      "type": "sign",
+      "x": 10,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CoraliaIsle_Lighthouse_Home_EventScript_FlagBlue"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CoraliaIsle_Lighthouse_Home_EventScript_FlagGold"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CoraliaIsle_Lighthouse_Home_EventScript_FlagGold"
+    },
+    {
+      "type": "sign",
       "x": 7,
       "y": 2,
       "elevation": 0,
@@ -72,6 +144,14 @@
       "type": "sign",
       "x": 6,
       "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CoraliaIsle_Lighthouse_Home_EventScript_Hat"
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 3,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "CoraliaIsle_Lighthouse_Home_EventScript_Hat"
@@ -195,14 +275,6 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "CoraliaIsle_Lighthouse_Home_EventScript_Kitchen"
-    },
-    {
-      "type": "sign",
-      "x": 9,
-      "y": 2,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "CoraliaIsle_Lighthouse_Home_EventScript_Window"
     }
   ]
 }

@@ -16,8 +16,8 @@
   "connections": null,
   "object_events": [
     {
-      "local_id": "LOCALID_LIGHT_NYX",
-      "graphics_id": "OBJ_EVENT_GFX_ETERNITY_GRUNT_F",
+      "local_id": "LOCALID_LAMP_SOLARA",
+      "graphics_id": "OBJ_EVENT_GFX_LICHT_ADMIN_F",
       "x": 8,
       "y": 9,
       "elevation": 3,
@@ -27,7 +27,21 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_TEMP_HIDE_NYX"
+      "flag": "FLAG_TEMP_HIDE_ADMINS"
+    },
+    {
+      "local_id": "LOCALID_LAMP_HELIO",
+      "graphics_id": "OBJ_EVENT_GFX_LICHT_ADMIN_M",
+      "x": 10,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_HIDE_ADMINS"
     },
     {
       "local_id": "LOCALID_LAMP_LINNEA",
@@ -35,41 +49,13 @@
       "x": 3,
       "y": 9,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "CoraliaIsle_Lighthouse_Lamp_EventScript_Linnea",
+      "script": "0x0",
       "flag": "FLAG_TEMP_HIDE_LINNEA"
-    },
-    {
-      "local_id": "LOCALID_LAMP_OLE",
-      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
-      "x": 3,
-      "y": 9,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "0x0",
-      "flag": "FLAG_TEMP_HIDE_OLE"
-    },
-    {
-      "local_id": "LOCALID_LAMP_VOLBEAT",
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(VOLBEAT)",
-      "x": 3,
-      "y": 9,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "0x0",
-      "flag": "FLAG_TEMP_HIDE_OLE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
@@ -80,7 +66,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_DUSK_STONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_SUN_STONE",
       "script": "CoraliaIsle_Lighthouse_Lamp_EventScript_Shard",
       "flag": "FLAG_TEMP_HIDE_SHARD"
     }
@@ -90,7 +76,7 @@
       "x": 3,
       "y": 8,
       "elevation": 0,
-      "dest_map": "MAP_CORALIA_ISLE_LIGHTHOUSE_LENSES",
+      "dest_map": "MAP_CORALIA_ISLE_LIGHTHOUSE_SIGNAL",
       "dest_warp_id": "1"
     }
   ],

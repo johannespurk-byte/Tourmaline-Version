@@ -668,6 +668,94 @@ const struct Tileset gTileset_TmLightLampDay =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_TmLightEngine =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmLightEngine,
+    .palettes = gTilesetPalettes_TmLightEngine,
+    .metatiles = gMetatiles_TmLightEngine,
+    .metatileAttributes = gMetatileAttributes_TmLightEngine,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmLightOil =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmLightOil,
+    .palettes = gTilesetPalettes_TmLightOil,
+    .metatiles = gMetatiles_TmLightOil,
+    .metatileAttributes = gMetatileAttributes_TmLightOil,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmLightSignal =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmLightSignal,
+    .palettes = gTilesetPalettes_TmLightSignal,
+    .metatiles = gMetatiles_TmLightSignal,
+    .metatileAttributes = gMetatileAttributes_TmLightSignal,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmPalmeraBeach =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmPalmeraBeach,
+    .palettes = gTilesetPalettes_TmPalmeraBeach,
+    .metatiles = gMetatiles_TmPalmeraBeach,
+    .metatileAttributes = gMetatileAttributes_TmPalmeraBeach,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmPalmera =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmPalmera,
+    .palettes = gTilesetPalettes_TmPalmera,
+    .metatiles = gMetatiles_TmPalmera,
+    .metatileAttributes = gMetatileAttributes_TmPalmera,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmPalmHut1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmPalmHut1,
+    .palettes = gTilesetPalettes_TmPalmHut1,
+    .metatiles = gMetatiles_TmPalmHut1,
+    .metatileAttributes = gMetatileAttributes_TmPalmHut1,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmPalmHut2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmPalmHut2,
+    .palettes = gTilesetPalettes_TmPalmHut2,
+    .metatiles = gMetatiles_TmPalmHut2,
+    .metatileAttributes = gMetatileAttributes_TmPalmHut2,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmPalmHut3 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmPalmHut3,
+    .palettes = gTilesetPalettes_TmPalmHut3,
+    .metatiles = gMetatiles_TmPalmHut3,
+    .metatileAttributes = gMetatileAttributes_TmPalmHut3,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_BrendansMaysHouse =
 {
     .isCompressed = TRUE,

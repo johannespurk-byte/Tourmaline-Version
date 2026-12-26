@@ -33,7 +33,21 @@
 #define TRAINER_ISLE_NIGHT_2                    1023
 #define TRAINER_ISLE_NIGHT_3                    1024
 #define TRAINER_ISLE_NYX                        1025
+#define TRAINER_ISLE_CORVIN_3                   1026
+#define TRAINER_ISLE_CORVIN_3_FIRE              1027
+#define TRAINER_ISLE_CORVIN_3_WATER             1028
+#define TRAINER_ISLE_SOLARA                     1029
+#define TRAINER_ISLE_HELIO                      1030
+#define TRAINER_PALMERA_LENI                    1031
+#define TRAINER_PALMERA_RICO                    1032
+#define TRAINER_PALMERA_MARISOL                 1033
+#define TRAINER_PALMERA_PEDRO                   1034
+#define TRAINER_PALMERA_JARO                    1035
+#define TRAINER_ISLE_LICHT_1                    1036
+#define TRAINER_ISLE_LICHT_2                    1037
+#define TRAINER_ISLE_LICHT_3                    1038
+#define TRAINER_ISLE_LICHT_4                    1039
 
-#define TRAINERS_COUNT_TOURMALINE               (TRAINER_TOURMALINE_START + 26)
+#define TRAINERS_COUNT_TOURMALINE               (TRAINER_TOURMALINE_START + 40)
 
 #endif // GUARD_CONSTANTS_OPPONENTS_TOURMALINE_H

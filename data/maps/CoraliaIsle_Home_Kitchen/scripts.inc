@@ -192,14 +192,14 @@ CoraliaIsle_Home_Kitchen_EventScript_Newspaper::
 	end
 
 CoraliaIsle_Home_Kitchen_Text_GoodMorning:
-	tm_de 373
+	tm_de 381
 	.string "{TM_NAME}MOM: Good morning, {PLAYER}! It's\n"
 	.string "ten o'clock already, sleepyhead!\p"
 	.string "Come and sit with us. There are\n"
 	.string "pancakes!$"
 
 CoraliaIsle_Home_Kitchen_Text_DadAsksAboutDream:
-	tm_de 367
+	tm_de 375
 	.string "{TM_NAME}DAD: Good morning! You tossed and\n"
 	.string "turned a lot last night.\p"
 	.string "A giant shadow in your dream? And a\n"
@@ -212,7 +212,7 @@ CoraliaIsle_Home_Kitchen_Text_DadAsksAboutDream:
 	.string "care of you!$"
 
 CoraliaIsle_Home_Kitchen_Text_MomBigDay:
-	tm_de 376
+	tm_de 384
 	.string "{TM_NAME}MOM: And that on your big day!\n"
 	.string "PROF. CEDAR arrived last night and\l"
 	.string "has opened his new LAB in the\l"
@@ -222,23 +222,23 @@ CoraliaIsle_Home_Kitchen_Text_MomBigDay:
 	.string "But wait, I have something for you!$"
 
 CoraliaIsle_Home_Kitchen_Text_TakeTheseShoes:
-	tm_de 386
+	tm_de 394
 	.string "{TM_NAME}MOM: Here, honey! These RUNNING\n"
 	.string "SHOES are for you.$"
 
 CoraliaIsle_Home_Kitchen_Text_PutOnShoes:
-	tm_de 383
+	tm_de 391
 	.string "{PLAYER} put on the RUNNING SHOES!$"
 
 CoraliaIsle_Home_Kitchen_Text_ExplainShoes:
-	tm_de 371
+	tm_de 379
 	.string "{TM_NAME}MOM: They fit perfectly! Hold down\n"
 	.string "the B Button to run.\p"
 	.string "But don't run in the house… Oh\n"
 	.string "well, today you may!$"
 
 CoraliaIsle_Home_Kitchen_Text_DadWhispersCode:
-	tm_de 370
+	tm_de 378
 	.string "{TM_NAME}DAD: Psst! {PLAYER}, come a bit\n"
 	.string "closer…\p"
 	.string "…I know a secret code!\p"
@@ -250,18 +250,18 @@ CoraliaIsle_Home_Kitchen_Text_DadWhispersCode:
 	.string "between us!$"
 
 CoraliaIsle_Home_Kitchen_Text_WhatAreYouWhispering:
-	tm_de 387
+	tm_de 395
 	.string "{TM_NAME}MOM: What are you two whispering\n"
 	.string "about?$"
 
 CoraliaIsle_Home_Kitchen_Text_NothingAtAll:
-	tm_de 382
+	tm_de 390
 	.string "{TM_NAME}DAD: Oh, nothing! Nothing at all!\n"
 	.string "These pancakes are really\l"
 	.string "delicious!$"
 
 CoraliaIsle_Home_Kitchen_Text_LinneaIsWaiting:
-	tm_de 375
+	tm_de 383
 	.string "{TM_NAME}MOM: …I see.\p"
 	.string "Off you go, then! LINNEA is already\n"
 	.string "waiting outside. The two of you\l"
@@ -270,13 +270,13 @@ CoraliaIsle_Home_Kitchen_Text_LinneaIsWaiting:
 	.string "want to meet your POKéMON!$"
 
 CoraliaIsle_Home_Kitchen_Text_MomTakeCare:
-	tm_de 379
+	tm_de 387
 	.string "{TM_NAME}MOM: Take good care of yourself,\n"
 	.string "{PLAYER}. And rest whenever you're\l"
 	.string "tired!$"
 
 CoraliaIsle_Home_Kitchen_Text_MomMeetsPokemon:
-	tm_de 377
+	tm_de 385
 	.string "{TM_NAME}MOM: So this is your POKéMON! Oh,\n"
 	.string "isn't it cute! It fits you\l"
 	.string "perfectly.\p"
@@ -284,7 +284,7 @@ CoraliaIsle_Home_Kitchen_Text_MomMeetsPokemon:
 	.string "you!$"
 
 CoraliaIsle_Home_Kitchen_Text_MomRoomOpen:
-	tm_de 378
+	tm_de 386
 	.string "{TM_NAME}MOM: You beat both of them? In\n"
 	.string "MOSSGROVE? I'm so proud of you!\p"
 	.string "By the way, our room is open now.\n"
@@ -292,7 +292,7 @@ CoraliaIsle_Home_Kitchen_Text_MomRoomOpen:
 	.string "don't tell him that I told you!$"
 
 CoraliaIsle_Home_Kitchen_Text_DadBattles:
-	tm_de 368
+	tm_de 376
 	.string "{TM_NAME}DAD: Two battles on your very first\n"
 	.string "day? That's my child!\p"
 	.string "Remember: a good TRAINER knows the\n"
@@ -300,19 +300,19 @@ CoraliaIsle_Home_Kitchen_Text_DadBattles:
 	.string "one knows its favourite food.$"
 
 CoraliaIsle_Home_Kitchen_Text_DadRemindsCode:
-	tm_de 369
+	tm_de 377
 	.string "{TM_NAME}DAD: Have you forgotten it? Psst…\p"
 	.string "MENU, then SECRET CODES, then\n"
 	.string "“BEGINNING”.\p"
 	.string "Not a word to MOM!$"
 
 CoraliaIsle_Home_Kitchen_Text_Breakfast:
-	tm_de 365
+	tm_de 373
 	.string "Pancakes, fried eggs and hot cocoa.\n"
 	.string "The best breakfast on the isle!$"
 
 CoraliaIsle_Home_Kitchen_Text_Note:
-	tm_de 381
+	tm_de 389
 	.string "There's a note on the table.\p"
 	.string "“Dear {PLAYER}, this house will\n"
 	.string "always be your home. Come and rest\l"
@@ -323,37 +323,37 @@ CoraliaIsle_Home_Kitchen_Text_Note:
 	.string "MOM and DAD”$"
 
 CoraliaIsle_Home_Kitchen_Text_Fridge:
-	tm_de 372
+	tm_de 380
 	.string "MOOMOO MILK, berries and a big\n"
 	.string "pudding.\p"
 	.string "A note says: “DAD's! Hands off!”$"
 
 CoraliaIsle_Home_Kitchen_Text_Stove:
-	tm_de 384
+	tm_de 392
 	.string "The pan is still warm.$"
 
 CoraliaIsle_Home_Kitchen_Text_Kitchen:
-	tm_de 374
+	tm_de 382
 	.string "Everything is clean and shiny. It\n"
 	.string "smells of fresh pancakes.$"
 
 CoraliaIsle_Home_Kitchen_Text_Clock:
-	tm_de 366
+	tm_de 374
 	.string "The kitchen clock ticks calmly.\p"
 	.string "It's past {STR_VAR_1} o'clock.$"
 
 CoraliaIsle_Home_Kitchen_Text_Books:
-	tm_de 364
+	tm_de 372
 	.string "Cookbooks for MOM and books about\n"
 	.string "battles for DAD.$"
 
 CoraliaIsle_Home_Kitchen_Text_TV:
-	tm_de 385
+	tm_de 393
 	.string "The weather for today: sunshine, a\n"
 	.string "light breeze and soft waves.$"
 
 CoraliaIsle_Home_Kitchen_Text_Newspaper:
-	tm_de 380
+	tm_de 388
 	.string "The ISLE NEWS: “Strange dreams on\n"
 	.string "CORALIA ISLE! Was a dark shadow\l"
 	.string "seen at the lighthouse?”$"

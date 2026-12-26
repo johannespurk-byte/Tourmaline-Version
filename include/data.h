@@ -82,8 +82,39 @@ struct TrainerMon
     u8 shouldUseDynamax:1;
     u8 padding1:1;
     u8 dynamaxLevel:4;
-    u8 padding2:4;
-    u32 tags;
+    u8 preStatus:4; // Tourmaline: "Pre Status:", enum TrainerMonPreStatus
+    u8 tags; // enum in trainer_pools.h
+    u8 preHp; // Tourmaline: "Pre HP:", percent, 0 = full
+    const struct TrainerMonBoosts *boosts; // Tourmaline: "Stat Boosts:", NULL = none
+};
+
+// Tourmaline: what a Pokémon of a trainer already suffers from when it enters the battle
+enum TrainerMonPreStatus
+{
+    PRE_STATUS_NONE,
+    PRE_STATUS_POISON,
+    PRE_STATUS_TOXIC,
+    PRE_STATUS_BURN,
+    PRE_STATUS_PARALYSIS,
+    PRE_STATUS_SLEEP,
+    PRE_STATUS_FREEZE,
+    PRE_STATUS_FROSTBITE,
+    PRE_STATUS_DAZE,
+};
+
+// Tourmaline: "Stat Boosts:", "Boost Once:" and "Boost Text:" of a Pokémon in the party file
+struct TrainerMonBoosts
+{
+    s8 stages[7]; // Atk, Def, Spe, SpA, SpD, Acc, Eva (STAT_ATK...)
+    bool8 once;   // TRUE = only the first time it enters the battle
+    const u8 *text; // NULL = the normal text
+};
+
+// Tourmaline: "Text ...:" of a trainer in the party file; the last entry is TRAINER_SLIDE_NONE
+struct TrainerText
+{
+    u8 slide; // enum TrainerSlideType
+    const u8 *text;
 };
 
 #define TRAINER_PARTY(partyArray) partyArray, .partySize = ARRAY_COUNT(partyArray)
@@ -138,7 +169,8 @@ struct Trainer
     u16 battleType:2;
     u16 partySize:3;
     u16 noBag:1; // Tourmaline: "Bag Use: No" in the party file
-    u16 padding:2;
+    u16 noLevelScaling:1; // Tourmaline: "Level Scaling: No"
+    u16 padding:1;
     enum TrainerPicID trainerPic;
     u8 trainerName[TRAINER_NAME_LENGTH + 1];
     u8 poolSize;
@@ -147,6 +179,9 @@ struct Trainer
     u8 poolPruneIndex;
     u16 overrideTrainer;
     u16 battleMusic; // Tourmaline: "Battle Music:" in the party file, 0 = chosen by the game
+    u16 money; // Tourmaline: "Money:", 0 = calculated from class and level
+    u8 environment; // Tourmaline: "Environment:", BATTLE_ENVIRONMENT_... + 1, 0 = chosen by the game
+    const struct TrainerText *texts; // Tourmaline: "Text ...:", NULL = says nothing in battle
 };
 
 struct TrainerClass

@@ -3596,6 +3596,8 @@ static u32 GetTrainerMoneyToGive(u16 trainerId)
         const struct TrainerMon *party = GetTrainerPartyFromId(trainerId);
         if (party == NULL)
             return 20;
+        if (GetTrainerStructFromId(trainerId)->money != 0) // Tourmaline: "Money:" in the party file
+            return GetTrainerStructFromId(trainerId)->money * gBattleStruct->moneyMultiplier;
         lastMonLevel = party[GetTrainerPartySizeFromId(trainerId) - 1].lvl;
         trainerMoney = gTrainerClasses[GetTrainerClassFromId(trainerId)].money ?: 5;
 

@@ -21,13 +21,13 @@
       "x": 4,
       "y": 6,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "CoraliaIsle_Lighthouse_Hall_EventScript_Ole",
-      "flag": "0"
+      "flag": "FLAG_TEMP_HIDE_OLE"
     },
     {
       "local_id": "LOCALID_LIGHT_LINNEA",
@@ -35,7 +35,7 @@
       "x": 5,
       "y": 6,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -49,7 +49,7 @@
       "x": 4,
       "y": 7,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -77,7 +77,7 @@
       "x": 12,
       "y": 3,
       "elevation": 0,
-      "dest_map": "MAP_CORALIA_ISLE_LIGHTHOUSE_HOME",
+      "dest_map": "MAP_CORALIA_ISLE_LIGHTHOUSE_ENGINE",
       "dest_warp_id": "0"
     }
   ],
@@ -85,7 +85,7 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 12,
+      "x": 4,
       "y": 3,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",

@@ -72,6 +72,8 @@ def build():
                for n, b in re.findall(r'\b(s\w+LevelUpLearnset)\[\] = \{(.*?)\};', text, re.S)}
     teach = {n: re.findall(r'MOVE_(\w+)', b.replace('MOVE_UNAVAILABLE', '')) for n, b in re.findall(r'\b(s\w+(?:TeachableLearnset|EggMoveLearnset))\[\] = \{(.*?)\};', text, re.S)}
     learnables = json.load(open('src/data/pokemon/all_learnables.json'))
+    forms = {n: [(t, i) for t, i in re.findall(r'MEGA_EVOLUTION_ITEM,\s*SPECIES_(\w+),\s*ITEM_(\w+)', b) if '_MEGA' in t]
+             for n, b in re.findall(r'\b(s\w+FormChangeTable)\[\] =\s*\{(.*?)\n?\};', text, re.S)}
     species = {}
     for name, b in entries(text, r'const struct SpeciesInfo gSpeciesInfo\[\] =', 'SPECIES_'):
         n = name[8:]
@@ -92,6 +94,7 @@ def build():
                           stats=[num(field(b, 'base' + s)) for s in ('HP', 'Attack', 'Defense', 'SpAttack', 'SpDefense', 'Speed')],
                           level=levelup.get(lv.group(1), []) if lv else [], teach=sorted(set((teach.get(t.group(1), []) if t else []) + learn(learnables, n))),
                           egg=teach.get(e.group(1), []) if e else [], evo=evo, gender=field(b, 'genderRatio'),
+                          mega=forms.get((re.search(r'\.formChangeTable = (\w+)', b) or [0, ''])[1], []),
                           flags=re.findall(r'\.(is\w+) = (?:TRUE|1)', b))
     text = pre('src/move.c')
     moves = {}

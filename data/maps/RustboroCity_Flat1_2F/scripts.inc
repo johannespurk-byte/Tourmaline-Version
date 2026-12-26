@@ -76,7 +76,7 @@ RustboroCity_Flat1_2F_EventScript_PokeDoll::
 	end
 
 RustboroCity_Flat1_2F_Text_ComingUpWithMealsIsHard:
-	tm_de 4818
+	tm_de 4979
 	.string "Oh, it's so hard every day…\p"
 	.string "What's hard?\n"
 	.string "You need to ask?\p"
@@ -86,7 +86,7 @@ RustboroCity_Flat1_2F_Text_ComingUpWithMealsIsHard:
 	.string "meals every day.$"
 
 RustboroCity_Flat1_2F_Text_HelloDoYouKnowFunnyPhrase:
-	tm_de 4819
+	tm_de 4980
 	.string "Oh, hello!\n"
 	.string "Welcome to the PEPPER household.\p"
 	.string "I have a question for you.\n"
@@ -101,49 +101,49 @@ RustboroCity_Flat1_2F_Text_HelloDoYouKnowFunnyPhrase:
 	.string "phrase you can tell me?$"
 
 RustboroCity_Flat1_2F_Text_BeenSayingXDoYouKnowBetterPhrase:
-	tm_de 4817
+	tm_de 4978
 	.string "I've been saying “{STR_VAR_1}”\n"
 	.string "to amuse her lately.\p"
 	.string "Do you know of a better word or\n"
 	.string "a phrase that might work?$"
 
 RustboroCity_Flat1_2F_Text_WonderfulLetsHearSuggestion:
-	tm_de 4830
+	tm_de 4991
 	.string "Oh, that's wonderful.\n"
 	.string "So, let's hear it, your suggestion.$"
 
 RustboroCity_Flat1_2F_Text_OhIsThatRight:
-	tm_de 4823
+	tm_de 4984
 	.string "Oh, is that right?\p"
 	.string "Well, if you come up with a good\n"
 	.string "suggestion, I'm all ears.$"
 
 RustboroCity_Flat1_2F_Text_LetsGiveItATry2:
-	tm_de 4822
+	tm_de 4983
 	.string "Ah, I see.\n"
 	.string "Well, let's give it a try, shall we?$"
 
 RustboroCity_Flat1_2F_Text_OhShesLaughing:
-	tm_de 4824
+	tm_de 4985
 	.string "{STR_VAR_1}.\n"
 	.string "{STR_VAR_1}.\p"
 	.string "Oh, yes! She's laughing!\n"
 	.string "Oh, I am as delighted as she!$"
 
 RustboroCity_Flat1_2F_Text_LetsGiveItATry:
-	tm_de 4821
+	tm_de 4982
 	.string "Ah, I see.\n"
 	.string "Well, let's give it a try, shall we?$"
 
 RustboroCity_Flat1_2F_Text_ShesNotSmilingAtAll:
-	tm_de 4826
+	tm_de 4987
 	.string "{STR_VAR_1}.\n"
 	.string "{STR_VAR_1}.\p"
 	.string "Hmmm… She's not smiling at all.\n"
 	.string "Maybe WALDA is one serious child…$"
 
 RustboroCity_Flat1_2F_Text_ThinkOfMyOwnPhrase:
-	tm_de 4829
+	tm_de 4990
 	.string "Oh, so you don't know any good words.\n"
 	.string "I'd better think for myself, then.\p"
 	.string "Hmm…\n"
@@ -151,14 +151,14 @@ RustboroCity_Flat1_2F_Text_ThinkOfMyOwnPhrase:
 	.string "Let's see if that will work.$"
 
 RustboroCity_Flat1_2F_Text_ShesNotSmilingAtAll2:
-	tm_de 4827
+	tm_de 4988
 	.string "{STR_VAR_1}.\n"
 	.string "{STR_VAR_1}.\p"
 	.string "Hmmm… She's not smiling at all.\n"
 	.string "Maybe WALDA is one serious child…$"
 
 RustboroCity_Flat1_2F_Text_OhYouDontKnowAny:
-	tm_de 4825
+	tm_de 4986
 	.string "Oh, so you don't know any good words.\n"
 	.string "I guess I'll try to amuse her with\l"
 	.string "the saying I used before.\p"
@@ -166,7 +166,7 @@ RustboroCity_Flat1_2F_Text_OhYouDontKnowAny:
 	.string "don't hesitate in telling me, okay?$"
 
 RustboroCity_Flat1_2F_Text_ThankYouIllGiveYouWallpaper:
-	tm_de 4828
+	tm_de 4989
 	.string "Thank you!\p"
 	.string "Thanks to you, my darling WALDA\n"
 	.string "laughed for me!\p"
@@ -184,6 +184,6 @@ RustboroCity_Flat1_2F_Text_ThankYouIllGiveYouWallpaper:
 	.string "wallpaper patterns.$"
 
 RustboroCity_Flat1_2F_Text_ItsAPokemonPlushDoll:
-	tm_de 4820
+	tm_de 4981
 	.string "It's a POKéMON plush DOLL!$"
 

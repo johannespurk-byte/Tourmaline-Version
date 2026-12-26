@@ -56,29 +56,18 @@ static bool32 ShouldRunTrainerSlideLastLowHp(u32 lastId, enum BattlerId battler,
 static void SetTrainerSlideParameters(enum BattlerId battler, u32* lastId, u32* trainerId, u32* retValue);
 static bool32 IsSlideInitalizedOrPlayed(enum BattlerId battler, enum TrainerSlideType slideId);
 
-// Partner trainers must be added as TRAINER_PARTNER(PARTNER_XXXX)
-static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINER_PARTNER(PARTNER_COUNT)][TRAINER_SLIDE_COUNT] =
-{
-    [DIFFICULTY_NORMAL] =
-    {
-    },
-};
-
-static const u8* const sFrontierTrainerSlides[DIFFICULTY_COUNT][FRONTIER_TRAINERS_COUNT][TRAINER_SLIDE_COUNT] =
-{
-    [DIFFICULTY_NORMAL] =
-    {
-    },
-};
-
+// Tourmaline: what a trainer says in battle stands in the party files ("Text Start:" and so on).
+// The big tables of the original, one pointer for every trainer and occasion, are gone.
 #define TRAINER_RED_TEST    1
 #define TRAINER_LEAF_TEST   2
 #define PARTNER_STEVEN_TEST 1
 
+#if TESTING
 static const u8* const sTestTrainerSlides[DIFFICULTY_COUNT][MAX_TRAINERS_COUNT_EMERALD + PARTNER_COUNT][TRAINER_SLIDE_COUNT] =
 {
 #include "../test/battle/trainer_slides.h"
 };
+#endif
 
 static u32 BattlerHPPercentage(enum BattlerId battler, enum ComparisonOperators operation, u32 threshold)
 {
@@ -120,54 +109,40 @@ static u32 GetPartyMonCount(u32 lastId, struct Pokemon *party, bool32 onlyAlive)
     return count;
 }
 
-static const u8* const *GetTrainerSlideArray(enum DifficultyLevel difficulty, u32 trainerId, u32 slideId)
+static const u8 *GetTrainerSlideText(enum DifficultyLevel difficulty, u32 trainerId, u32 slideId)
 {
 #if TESTING
-    return (FlagGet(TESTING_FLAG_TRAINER_SLIDES) ? sTestTrainerSlides[difficulty][trainerId] : NULL);
+    const u8 *text;
+
+    if (!FlagGet(TESTING_FLAG_TRAINER_SLIDES) || VarGet(TESTING_VAR_TRAINER_SLIDES) != slideId)
+        return NULL;
+    text = sTestTrainerSlides[difficulty][trainerId][slideId];
+    return text != NULL ? text : sTestTrainerSlides[DIFFICULTY_NORMAL][trainerId][slideId];
 #else
+    const struct TrainerText *texts;
+
     if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER))
-        return sFrontierTrainerSlides[difficulty][trainerId];
-    else if (trainerId >= TRAINER_PARTNER(PARTNER_COUNT)) // Tourmaline: trainers_tourmaline.party
-        return sTrainerSlides[difficulty][TRAINER_NONE];
-    else
-        return sTrainerSlides[difficulty][trainerId];
+        return NULL;
+    texts = GetTrainerStructFromId(trainerId)->texts;
+    if (texts == NULL)
+        texts = GetTrainerData(DIFFICULTY_NORMAL, trainerId)->texts;
+    for (; texts != NULL && texts->slide != TRAINER_SLIDE_NONE; texts++)
+    {
+        if (texts->slide == slideId)
+            return texts->text;
+    }
+    return NULL;
 #endif // TESTING
 }
 
 static bool32 DoesTrainerHaveSlideMessage(enum DifficultyLevel difficulty, u32 trainerId, u32 slideId)
 {
-    const u8* const *trainerSlides = GetTrainerSlideArray(difficulty, trainerId, slideId);
-    const u8* const *trainerSlidesNormal = GetTrainerSlideArray(DIFFICULTY_NORMAL, trainerId, slideId);
-
-#if TESTING
-    if (VarGet(TESTING_VAR_TRAINER_SLIDES) == slideId)
-    {
-        if (trainerSlides[slideId] == NULL)
-            return (trainerSlidesNormal[slideId] != NULL);
-        else
-            return TRUE;
-    }
-    else
-    {
-        return FALSE;
-    }
-#else
-    if (trainerSlides[slideId] == NULL)
-        return (trainerSlidesNormal[slideId] != NULL);
-    else
-        return TRUE;
-#endif // TESTING
+    return GetTrainerSlideText(difficulty, trainerId, slideId) != NULL;
 }
 
 void SetTrainerSlideMessage(enum DifficultyLevel difficulty, u32 trainerId, u32 slideId)
 {
-    const u8* const *trainerSlides = GetTrainerSlideArray(difficulty, trainerId, slideId);
-    const u8* const *trainerSlidesNormal = GetTrainerSlideArray(DIFFICULTY_NORMAL, trainerId, slideId);
-
-    if (trainerSlides[slideId] != NULL)
-        gBattleStruct->trainerSlideMsg = trainerSlides[slideId];
-    else
-        gBattleStruct->trainerSlideMsg = trainerSlidesNormal[slideId];
+    gBattleStruct->trainerSlideMsg = GetTrainerSlideText(difficulty, trainerId, slideId);
 }
 
 static bool32 ShouldRunTrainerSlideFirstCriticalHit(enum BattlerId battler, enum TrainerSlideType slideId)

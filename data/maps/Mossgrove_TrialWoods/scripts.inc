@@ -898,7 +898,7 @@ Mossgrove_TrialWoods_Text_NameROOT:
 	.string "{TM_DE}BITTERROOT$BITTERWURZ$"
 
 Mossgrove_TrialWoods_Text_Here:
-	tm_de 2508
+	tm_de 2587
 	.string "There you are! Welcome to the\n"
 	.string "BLOSSOM WOODS. Take a deep breath…\l"
 	.string "Doesn't it smell wonderful?\p"
@@ -909,7 +909,7 @@ Mossgrove_TrialWoods_Text_Here:
 	.string "right scent.$"
 
 Mossgrove_TrialWoods_Text_Task:
-	tm_de 2539
+	tm_de 2618
 	.string "That's your trial: find SIX\n"
 	.string "ingredients and put them into the\l"
 	.string "bowl on the altar in the north, in\l"
@@ -920,7 +920,7 @@ Mossgrove_TrialWoods_Text_Task:
 	.string "them!$"
 
 Mossgrove_TrialWoods_Text_Again:
-	tm_de 2470
+	tm_de 2549
 	.string "There you are again! The woods have\n"
 	.string "come to rest, and everything grows\l"
 	.string "in its old place.\p"
@@ -928,7 +928,7 @@ Mossgrove_TrialWoods_Text_Again:
 	.string "already know how it works!$"
 
 Mossgrove_TrialWoods_Text_LeaveAsk:
-	tm_de 2511
+	tm_de 2590
 	.string "Wait! During the trial, nobody may\n"
 	.string "leave the BLOSSOM WOODS.\p"
 	.string "If you go now, you have to give me\n"
@@ -938,12 +938,12 @@ Mossgrove_TrialWoods_Text_LeaveAsk:
 	.string "really want to leave?$"
 
 Mossgrove_TrialWoods_Text_LeaveNo:
-	tm_de 2512
+	tm_de 2591
 	.string "Good! LILLIGANT likes people who\n"
 	.string "don't give up.$"
 
 Mossgrove_TrialWoods_Text_LeaveYes:
-	tm_de 2513
+	tm_de 2592
 	.string "All right. I'll take the BASKET and\n"
 	.string "put everything back where it\l"
 	.string "belongs.\p"
@@ -951,17 +951,17 @@ Mossgrove_TrialWoods_Text_LeaveYes:
 	.string "wait here!$"
 
 Mossgrove_TrialWoods_Text_GotBasket:
-	tm_de 2497
+	tm_de 2576
 	.string "{PLAYER} received the BASKET!$"
 
 Mossgrove_TrialWoods_Text_Rhyme0:
-	tm_de 2523
+	tm_de 2602
 	.string "And now listen carefully. This old\n"
 	.string "rhyme tells you what you need, and\l"
 	.string "in which order:$"
 
 Mossgrove_TrialWoods_Text_Rhyme:
-	tm_de 2522
+	tm_de 2601
 	.string "“First comes the DEW, so clear and\n"
 	.string "bright, then stir the GLOWCAP's\l"
 	.string "gentle light.\p"
@@ -972,7 +972,7 @@ Mossgrove_TrialWoods_Text_Rhyme:
 	.string "lets the TOTEM hear your call.”$"
 
 Mossgrove_TrialWoods_Text_Advice:
-	tm_de 2469
+	tm_de 2548
 	.string "Not everything that grows here\n"
 	.string "belongs in the bowl. So look\l"
 	.string "closely!\p"
@@ -981,12 +981,12 @@ Mossgrove_TrialWoods_Text_Advice:
 	.string "your team needs a rest.$"
 
 Mossgrove_TrialWoods_Text_AskRhyme:
-	tm_de 2476
+	tm_de 2555
 	.string "Shall I tell you the rhyme again,\n"
 	.string "and where to look?$"
 
 Mossgrove_TrialWoods_Text_Hints:
-	tm_de 2509
+	tm_de 2588
 	.string "The DEW lies in a lily at the pond\n"
 	.string "in the south east. The GLOWCAP\l"
 	.string "grows in the clearing in the south.\p"
@@ -998,12 +998,12 @@ Mossgrove_TrialWoods_Text_Hints:
 	.string "away if you beat them.$"
 
 Mossgrove_TrialWoods_Text_Heals:
-	tm_de 2507
+	tm_de 2586
 	.string "And now a little rest for your\n"
 	.string "team!$"
 
 Mossgrove_TrialWoods_Text_Ready:
-	tm_de 2520
+	tm_de 2599
 	.string "I can smell it from here! The\n"
 	.string "offering is perfect.\p"
 	.string "Go to the ALTAR and call LILLIGANT.\n"
@@ -1012,308 +1012,308 @@ Mossgrove_TrialWoods_Text_Ready:
 	.string "I'll heal your team once more!$"
 
 Mossgrove_TrialWoods_Text_BasketFull:
-	tm_de 2478
+	tm_de 2557
 	.string "All six ingredients are in the\n"
 	.string "BASKET! Now to the ALTAR in the\l"
 	.string "north!$"
 
 Mossgrove_TrialWoods_Text_GotDEW:
-	tm_de 2498
+	tm_de 2577
 	.string "{PLAYER} put the MORNING DEW into\n"
 	.string "the BASKET!$"
 
 Mossgrove_TrialWoods_Text_GotGLOWCAP:
-	tm_de 2500
+	tm_de 2579
 	.string "{PLAYER} put the GLOWCAP into the\n"
 	.string "BASKET!$"
 
 Mossgrove_TrialWoods_Text_GotHONEY:
-	tm_de 2501
+	tm_de 2580
 	.string "{PLAYER} put the WILD HONEY into\n"
 	.string "the BASKET!$"
 
 Mossgrove_TrialWoods_Text_GotRESIN:
-	tm_de 2505
+	tm_de 2584
 	.string "{PLAYER} put the AMBER RESIN into\n"
 	.string "the BASKET!$"
 
 Mossgrove_TrialWoods_Text_GotMINT:
-	tm_de 2502
+	tm_de 2581
 	.string "{PLAYER} put the DREAM MINT into\n"
 	.string "the BASKET!$"
 
 Mossgrove_TrialWoods_Text_GotPETAL:
-	tm_de 2504
+	tm_de 2583
 	.string "{PLAYER} put the SUN PETAL into the\n"
 	.string "BASKET!$"
 
 Mossgrove_TrialWoods_Text_GotNETTLE:
-	tm_de 2503
+	tm_de 2582
 	.string "{PLAYER} put the STINGNETTLE into\n"
 	.string "the BASKET!$"
 
 Mossgrove_TrialWoods_Text_GotROOT:
-	tm_de 2506
+	tm_de 2585
 	.string "{PLAYER} put the BITTERROOT into\n"
 	.string "the BASKET!$"
 
 Mossgrove_TrialWoods_Text_DewLily:
-	tm_de 2483
+	tm_de 2562
 	.string "This lily stands in the shade.\n"
 	.string "Clear MORNING DEW still sparkles in\l"
 	.string "its blossom!$"
 
 Mossgrove_TrialWoods_Text_DryLily:
-	tm_de 2484
+	tm_de 2563
 	.string "A white lily. The sun has dried it\n"
 	.string "completely.$"
 
 Mossgrove_TrialWoods_Text_Glowcap:
-	tm_de 2494
+	tm_de 2573
 	.string "These mushrooms give off a soft\n"
 	.string "blue light. They must be GLOWCAPS!$"
 
 Mossgrove_TrialWoods_Text_GlowcapRest:
-	tm_de 2495
+	tm_de 2574
 	.string "The other GLOWCAPS should go on\n"
 	.string "glowing here.$"
 
 Mossgrove_TrialWoods_Text_RedFungi:
-	tm_de 2521
+	tm_de 2600
 	.string "Red mushrooms. They don't glow. One\n"
 	.string "of them is… blinking?$"
 
 Mossgrove_TrialWoods_Text_GoldFungi:
-	tm_de 2496
+	tm_de 2575
 	.string "Golden mushrooms! Do they glow, or\n"
 	.string "is that only the sun? You reach out\l"
 	.string "your hand…$"
 
 Mossgrove_TrialWoods_Text_Ambush:
-	tm_de 2474
+	tm_de 2553
 	.string "Those aren't mushrooms at all!$"
 
 Mossgrove_TrialWoods_Text_Stump:
-	tm_de 2537
+	tm_de 2616
 	.string "A gnarled root grows out of the\n"
 	.string "stump. It smells very bitter.$"
 
 Mossgrove_TrialWoods_Text_StumpEmpty:
-	tm_de 2538
+	tm_de 2617
 	.string "There's nothing left on the stump\n"
 	.string "but moss.$"
 
 Mossgrove_TrialWoods_Text_Nettle:
-	tm_de 2514
+	tm_de 2593
 	.string "A bush full of nettles. Ouch! One\n"
 	.string "leaf sticks to your sleeve.$"
 
 Mossgrove_TrialWoods_Text_NettleEmpty:
-	tm_de 2515
+	tm_de 2594
 	.string "Nettles. Once was enough.$"
 
 Mossgrove_TrialWoods_Text_Combee:
-	tm_de 2481
+	tm_de 2560
 	.string "COMBEE: Bzzzz!\p"
 	.string "The swarm is guarding the honey in\n"
 	.string "the tree. Do you want to take on\l"
 	.string "the strongest one?$"
 
 Mossgrove_TrialWoods_Text_CombeeBeaten:
-	tm_de 2482
+	tm_de 2561
 	.string "The swarm is impressed! It leaves a\n"
 	.string "piece of honeycomb for you.$"
 
 Mossgrove_TrialWoods_Text_HoneyTreeEmpty:
-	tm_de 2510
+	tm_de 2589
 	.string "It smells sweet here. The COMBEE\n"
 	.string "have flown on to the next flowers.$"
 
 Mossgrove_TrialWoods_Text_Oddish1:
-	tm_de 2516
+	tm_de 2595
 	.string "{TM_NAME}ODDISH: Oddish!\p"
 	.string "It has a sprig of mint in its\n"
 	.string "mouth! It giggles and runs away to\l"
 	.string "the EAST.$"
 
 Mossgrove_TrialWoods_Text_Oddish2:
-	tm_de 2517
+	tm_de 2596
 	.string "{TM_NAME}ODDISH: Odd-odd-oddish!\p"
 	.string "It wants to play tag! And off it\n"
 	.string "goes, to the honey tree in the\l"
 	.string "NORTH WEST.$"
 
 Mossgrove_TrialWoods_Text_Oddish3:
-	tm_de 2518
+	tm_de 2597
 	.string "{TM_NAME}ODDISH: Oddiii…\p"
 	.string "It's completely out of breath.\n"
 	.string "You've won! It gives you its mint\l"
 	.string "as a prize.$"
 
 Mossgrove_TrialWoods_Text_OddishHappy:
-	tm_de 2519
+	tm_de 2598
 	.string "ODDISH rubs against your leg. It's\n"
 	.string "happy!$"
 
 Mossgrove_TrialWoods_Text_FloraIntro:
-	tm_de 2493
+	tm_de 2572
 	.string "You're looking for something bright\n"
 	.string "and yellow, aren't you? You'll have\l"
 	.string "to earn it!$"
 
 Mossgrove_TrialWoods_Text_FloraDefeat:
-	tm_de 2491
+	tm_de 2570
 	.string "My garden is wilting!$"
 
 Mossgrove_TrialWoods_Text_FloraGives:
-	tm_de 2492
+	tm_de 2571
 	.string "You've got a green thumb for\n"
 	.string "battles! Here, a petal of my most\l"
 	.string "beautiful sunflower.$"
 
 Mossgrove_TrialWoods_Text_FloraAfter:
-	tm_de 2490
+	tm_de 2569
 	.string "The lilies here close when the sun\n"
 	.string "shines on them. Only the one in the\l"
 	.string "shade on the other side of the pond\l"
 	.string "still has dew.$"
 
 Mossgrove_TrialWoods_Text_TillIntro:
-	tm_de 2543
+	tm_de 2622
 	.string "I've found something golden! You'll\n"
 	.string "only get it if you beat my bugs!$"
 
 Mossgrove_TrialWoods_Text_TillDefeat:
-	tm_de 2541
+	tm_de 2620
 	.string "Squashed!$"
 
 Mossgrove_TrialWoods_Text_TillGives:
-	tm_de 2542
+	tm_de 2621
 	.string "A promise is a promise. This RESIN\n"
 	.string "comes from the oldest tree in the\l"
 	.string "woods. It sticks to everything!$"
 
 Mossgrove_TrialWoods_Text_TillAfter:
-	tm_de 2540
+	tm_de 2619
 	.string "My hand is still stuck to my net.\n"
 	.string "Oh well.$"
 
 Mossgrove_TrialWoods_Text_RunaIntro:
-	tm_de 2526
+	tm_de 2605
 	.string "Halt! The ALTAR lies ahead. I make\n"
 	.string "sure that nobody wakes the TOTEM\l"
 	.string "just for fun!$"
 
 Mossgrove_TrialWoods_Text_RunaDefeat:
-	tm_de 2525
+	tm_de 2604
 	.string "You're serious about it!$"
 
 Mossgrove_TrialWoods_Text_RunaAfter:
-	tm_de 2524
+	tm_de 2603
 	.string "The rhyme is carved into the sign\n"
 	.string "next to the ALTAR. If you mix\l"
 	.string "something up, simply start again.$"
 
 Mossgrove_TrialWoods_Text_SignTrial:
-	tm_de 2530
+	tm_de 2609
 	.string "BLOSSOM WOODS\p"
 	.string "Place of the first totem trial\p"
 	.string "NORTH EAST: ALTAR\p"
 	.string "SOUTH EAST: POND$"
 
 Mossgrove_TrialWoods_Text_SignRecipe:
-	tm_de 2529
+	tm_de 2608
 	.string "An old rhyme is carved into the\n"
 	.string "wood:$"
 
 Mossgrove_TrialWoods_Text_AltarMissing:
-	tm_de 2473
+	tm_de 2552
 	.string "An altar covered in moss, with an\n"
 	.string "empty bowl on top.\p"
 	.string "Something is still missing…$"
 
 Mossgrove_TrialWoods_Text_AltarAsk:
-	tm_de 2471
+	tm_de 2550
 	.string "The bowl on the altar is empty. You\n"
 	.string "have everything you need.\p"
 	.string "Do you want to put the ingredients\n"
 	.string "in?$"
 
 Mossgrove_TrialWoods_Text_WhatNext:
-	tm_de 2547
+	tm_de 2626
 	.string "What goes into the bowl?$"
 
 Mossgrove_TrialWoods_Text_Step1:
-	tm_de 2531
+	tm_de 2610
 	.string "Clear drops collect at the bottom\n"
 	.string "of the bowl.$"
 
 Mossgrove_TrialWoods_Text_Step2:
-	tm_de 2532
+	tm_de 2611
 	.string "The water begins to glow!$"
 
 Mossgrove_TrialWoods_Text_Step3:
-	tm_de 2533
+	tm_de 2612
 	.string "It smells sweet. A few leaves start\n"
 	.string "to rustle.$"
 
 Mossgrove_TrialWoods_Text_Step4:
-	tm_de 2534
+	tm_de 2613
 	.string "The brew turns thick and golden.$"
 
 Mossgrove_TrialWoods_Text_Step5:
-	tm_de 2535
+	tm_de 2614
 	.string "A fresh breeze blows through the\n"
 	.string "clearing.$"
 
 Mossgrove_TrialWoods_Text_Step6:
-	tm_de 2536
+	tm_de 2615
 	.string "The petal melts like sunlight. The\n"
 	.string "scent rises and fills the whole\l"
 	.string "forest!$"
 
 Mossgrove_TrialWoods_Text_WrongPart:
-	tm_de 2548
+	tm_de 2627
 	.string "Pffft! The brew hisses and turns\n"
 	.string "grey. That was wrong!\p"
 	.string "Luckily, there's enough left in the\n"
 	.string "BASKET. Start again?$"
 
 Mossgrove_TrialWoods_Text_ScentHeals:
-	tm_de 2528
+	tm_de 2607
 	.string "The scent gives your POKéMON new\n"
 	.string "strength!$"
 
 Mossgrove_TrialWoods_Text_CallAgain:
-	tm_de 2480
+	tm_de 2559
 	.string "The scent still hangs in the air.\p"
 	.string "Do you want to call the TOTEM\n"
 	.string "POKéMON?$"
 
 Mossgrove_TrialWoods_Text_Rustling:
-	tm_de 2527
+	tm_de 2606
 	.string "The ground trembles… Petals are\n"
 	.string "flying in from everywhere!$"
 
 Mossgrove_TrialWoods_Text_TotemAppears:
-	tm_de 2544
+	tm_de 2623
 	.string "TOTEM LILLIGANT dances out of the\n"
 	.string "sea of blossoms and challenges you!$"
 
 Mossgrove_TrialWoods_Text_TotemBeaten:
-	tm_de 2545
+	tm_de 2624
 	.string "LILLIGANT curtsies to you. You have\n"
 	.string "passed its trial!$"
 
 Mossgrove_TrialWoods_Text_TotemLost:
-	tm_de 2546
+	tm_de 2625
 	.string "LILLIGANT turns away and vanishes\n"
 	.string "among the blossoms.\p"
 	.string "But the scent still hangs in the\n"
 	.string "air…$"
 
 Mossgrove_TrialWoods_Text_YouDidIt:
-	tm_de 2549
+	tm_de 2628
 	.string "I saw everything! LILLIGANT hasn't\n"
 	.string "danced like that for years!\p"
 	.string "{PLAYER}, you've passed the TRIAL\n"
@@ -1321,54 +1321,54 @@ Mossgrove_TrialWoods_Text_YouDidIt:
 	.string "was lying among the petals.$"
 
 Mossgrove_TrialWoods_Text_BasketBack:
-	tm_de 2477
+	tm_de 2556
 	.string "The BASKET and what is left of the\n"
 	.string "ingredients stay here with me. The\l"
 	.string "woods will need them for the next\l"
 	.string "one who comes.$"
 
 Mossgrove_TrialWoods_Text_BasketGone:
-	tm_de 2479
+	tm_de 2558
 	.string "{PLAYER} gave back the BASKET with\n"
 	.string "all the ingredients.$"
 
 Mossgrove_TrialWoods_Text_AnEgg:
-	tm_de 2475
+	tm_de 2554
 	.string "Wait… There, in the bowl on the\n"
 	.string "ALTAR! That's an EGG!\p"
 	.string "LILLIGANT has left it there. I've\n"
 	.string "never seen it do that before!$"
 
 Mossgrove_TrialWoods_Text_EggMoves:
-	tm_de 2486
+	tm_de 2565
 	.string "The EGG wobbles. It glitters\n"
 	.string "strangely in the light.$"
 
 Mossgrove_TrialWoods_Text_GotEgg:
-	tm_de 2499
+	tm_de 2578
 	.string "{PLAYER} received the TOTEM's EGG!$"
 
 Mossgrove_TrialWoods_Text_EggToPC:
-	tm_de 2488
+	tm_de 2567
 	.string "Your team is full. The EGG was sent\n"
 	.string "to a BOX in the PC.$"
 
 Mossgrove_TrialWoods_Text_EggNoRoom:
-	tm_de 2487
+	tm_de 2566
 	.string "Oh, you have no room for it,\n"
 	.string "neither in your team nor in your\l"
 	.string "BOXES. I'll keep the EGG warm at my\l"
 	.string "place. Come and get it!$"
 
 Mossgrove_TrialWoods_Text_EggGift:
-	tm_de 2485
+	tm_de 2564
 	.string "It has entrusted its child to you.\n"
 	.string "Carry it with you, then it'll hatch\l"
 	.string "some day. Something very special\l"
 	.string "must be in there!$"
 
 Mossgrove_TrialWoods_Text_Farewell:
-	tm_de 2489
+	tm_de 2568
 	.string "And one more thing: SERICA, the\n"
 	.string "LEADER of the GYM in MOSSGROVE, is\l"
 	.string "back. She only opens her door to\l"
@@ -1378,6 +1378,6 @@ Mossgrove_TrialWoods_Text_Farewell:
 	.string "welcome at my place!$"
 
 Mossgrove_TrialWoods_Text_AltarDone:
-	tm_de 2472
+	tm_de 2551
 	.string "The bowl is empty. A single petal\n"
 	.string "lies in it. It smells of summer.$"

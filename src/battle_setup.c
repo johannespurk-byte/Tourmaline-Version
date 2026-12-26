@@ -65,6 +65,7 @@
 #include "fishing.h"
 #include "bxpy.h"
 #include "tourmaline_difficulty.h"
+#include "tourmaline_trainer.h"
 
 enum TransitionType
 {
@@ -2452,6 +2453,7 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
 
         trainerMon.species = Tourmaline_GetRivalSpecies(trainer->trainerPic, trainerMon.species);
         GenerateMonFromTrainerMon(&party[i], &trainerMon, trainerGen);
+        Tourmaline_SetUpTrainerMon(party, i, &trainerMon);
     }
     Free(trainerGen);
 }
@@ -2492,7 +2494,8 @@ void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     if (!GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {
         CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(Tourmaline_GetRivalTeam(trainerNum)));
-        Tourmaline_ScaleTrainerParty(party);
+        if (!GetTrainerStructFromId(trainerNum)->noLevelScaling)
+            Tourmaline_ScaleTrainerParty(party);
         if (trainerNum == TRAINER_ISLE_LINNEA_LAB || trainerNum == TRAINER_ISLE_CORVIN_1)
             Tourmaline_RemoveStabMoves(&party[0]);
         return;

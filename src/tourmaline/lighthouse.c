@@ -1,9 +1,10 @@
 #include "global.h"
 #include "event_data.h"
 #include "fieldmap.h"
+#include "random.h"
 #include "tourmaline_island.h"
 
-// Tourmaline: the mirrors in the lighthouse of CORALIA ISLE. Everything else about it is in
+// Tourmaline: the mirrors and the signal lamps in the lighthouse of CORALIA ISLE. Everything else about it is in
 // dev_scripts/tourmaline/island/lighthouse.py
 
 #include "../data/tourmaline_lighthouse.h"
@@ -80,4 +81,26 @@ bool16 Tourmaline_DrawBeam(void)
         SetCell(x, y, sBeamCells[i][dx != 0 ? 3 : 4]);
     }
     return FALSE;
+}
+
+#define SIGNAL VAR_TEMP_2 // two bits for every lamp, the first one below
+#define SIGNAL_LENGTH 5
+
+// special: makes up a signal; no lamp comes twice in a row
+void Tourmaline_NewSignal(void)
+{
+    u32 lamp = Random() % 4, signal = lamp;
+
+    for (u32 i = 1; i < SIGNAL_LENGTH; i++)
+    {
+        lamp = (lamp + 1 + Random() % 3) % 4;
+        signal |= lamp << (2 * i);
+    }
+    VarSet(SIGNAL, signal);
+}
+
+// special: which lamp comes at place VAR_0x8004
+u16 Tourmaline_GetSignal(void)
+{
+    return (VarGet(SIGNAL) >> (2 * gSpecialVar_0x8004)) & 3;
 }

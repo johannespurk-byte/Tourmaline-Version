@@ -674,4 +674,7 @@ extern const u8 BattleScript_TourmalineTotemCall[];
 extern const u8 BattleScript_TourmalineTotemCrack[];
 extern const u8 BattleScript_TourmalineTotemStepsBack[];
 
+// Tourmaline: "Stat Boosts:" of a trainer's Pokémon (src/tourmaline/trainer_extras.c)
+extern const u8 BattleScript_TourmalineTrainerBoost[];
+
 #endif // GUARD_BATTLE_SCRIPTS_H

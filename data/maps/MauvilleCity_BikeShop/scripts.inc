@@ -177,26 +177,26 @@ MauvilleCity_BikeShop_EventScript_ExitAcroHandbook::
 	end
 
 MauvilleCity_BikeShop_Text_RydelGreeting:
-	tm_de 1880
+	tm_de 1960
 	.string "Well, well, what have we here?\n"
 	.string "A most energetic customer!\p"
 	.string "Me? You may call me RYDEL.\n"
 	.string "I'm the owner of this cycle shop.$"
 
 MauvilleCity_BikeShop_Text_DidYouComeFromFarAway:
-	tm_de 1867
+	tm_de 1947
 	.string "{TM_NAME}RYDEL: Your RUNNING SHOES…\n"
 	.string "They're awfully filthy.\p"
 	.string "Did you come from far away?$"
 
 MauvilleCity_BikeShop_Text_GuessYouDontNeedBike:
-	tm_de 1871
+	tm_de 1951
 	.string "{TM_NAME}RYDEL: Is that right?\p"
 	.string "Then, I guess you have no need for\n"
 	.string "any of my BIKES.$"
 
 MauvilleCity_BikeShop_Text_ExplainBikesChooseWhichOne:
-	tm_de 1870
+	tm_de 1950
 	.string "{TM_NAME}RYDEL: Hm, hm… … … … …\p"
 	.string "You're saying that you came all this\n"
 	.string "way from LITTLEROOT?\p"
@@ -221,45 +221,45 @@ MauvilleCity_BikeShop_Text_ExplainBikesChooseWhichOne:
 	.string "Which one will you choose?$"
 
 MauvilleCity_BikeShop_Text_ChoseMachBike:
-	tm_de 1865
+	tm_de 1945
 	.string "{PLAYER} chose the MACH BIKE.$"
 
 MauvilleCity_BikeShop_Text_ChoseAcroBike:
-	tm_de 1864
+	tm_de 1944
 	.string "{PLAYER} chose the ACRO BIKE.$"
 
 MauvilleCity_BikeShop_Text_ComeBackToSwitchBikes:
-	tm_de 1866
+	tm_de 1946
 	.string "{TM_NAME}RYDEL: If you get the urge to switch\n"
 	.string "BIKES, just come see me!$"
 
 MauvilleCity_BikeShop_Text_WantToSwitchBikes:
-	tm_de 1882
+	tm_de 1962
 	.string "{TM_NAME}RYDEL: Oh? Were you thinking about\n"
 	.string "switching BIKES?$"
 
 MauvilleCity_BikeShop_Text_IllSwitchBikes:
-	tm_de 1876
+	tm_de 1956
 	.string "{TM_NAME}RYDEL: Okay, no problem!\n"
 	.string "I'll switch BIKES for you!$"
 
 MauvilleCity_BikeShop_Text_ExchangedMachForAcro:
-	tm_de 1869
+	tm_de 1949
 	.string "{PLAYER} got the MACH BIKE exchanged\n"
 	.string "for an ACRO BIKE.$"
 
 MauvilleCity_BikeShop_Text_ExchangedAcroForMach:
-	tm_de 1868
+	tm_de 1948
 	.string "{PLAYER} got the ACRO BIKE exchanged\n"
 	.string "for a MACH BIKE.$"
 
 MauvilleCity_BikeShop_Text_HappyYouLikeIt:
-	tm_de 1873
+	tm_de 1953
 	.string "{TM_NAME}RYDEL: Good, good!\n"
 	.string "I'm happy that you like it!$"
 
 MauvilleCity_BikeShop_Text_OhYourBikeIsInPC:
-	tm_de 1879
+	tm_de 1959
 	.string "Oh? What happened to that BIKE\n"
 	.string "I gave you?\p"
 	.string "Oh, I get it, you stored it using your PC.\p"
@@ -269,7 +269,7 @@ MauvilleCity_BikeShop_Text_OhYourBikeIsInPC:
 	.string "on your adventure!$"
 
 MauvilleCity_BikeShop_Text_HandbooksAreInBack:
-	tm_de 1872
+	tm_de 1952
 	.string "I'm learning about BIKES while\n"
 	.string "I work here.\p"
 	.string "If you need advice on how to ride your\n"
@@ -277,12 +277,12 @@ MauvilleCity_BikeShop_Text_HandbooksAreInBack:
 	.string "the back.$"
 
 MauvilleCity_BikeShop_Text_MachHandbookWhichPage:
-	tm_de 1878
+	tm_de 1958
 	.string "It's a handbook on the MACH BIKE.\p"
 	.string "Which page do you want to read?$"
 
 MauvilleCity_BikeShop_Text_HowToRideMachBike:
-	tm_de 1874
+	tm_de 1954
 	.string "A BIKE moves in the direction that\n"
 	.string "the + Control Pad is pressed.\p"
 	.string "It will speed up once it gets rolling.\p"
@@ -291,7 +291,7 @@ MauvilleCity_BikeShop_Text_HowToRideMachBike:
 	.string "Want to read a different page?$"
 
 MauvilleCity_BikeShop_Text_HowToTurnMachBike:
-	tm_de 1875
+	tm_de 1955
 	.string "A MACH BIKE is speedy, but it can't\n"
 	.string "stop very quickly.\p"
 	.string "It gets a little tricky to get around\n"
@@ -301,7 +301,7 @@ MauvilleCity_BikeShop_Text_HowToTurnMachBike:
 	.string "Want to read a different page?$"
 
 MauvilleCity_BikeShop_Text_SandySlopes:
-	tm_de 1881
+	tm_de 1961
 	.string "There are small sandy slopes\n"
 	.string "throughout the ETERNIA region.\p"
 	.string "The loose, crumbly sand makes it\n"
@@ -311,12 +311,12 @@ MauvilleCity_BikeShop_Text_SandySlopes:
 	.string "Want to read a different page?$"
 
 MauvilleCity_BikeShop_Text_AcroHandbookWhichPage:
-	tm_de 1862
+	tm_de 1942
 	.string "It's a handbook on the ACRO BIKE.\p"
 	.string "Which page do you want to read?$"
 
 MauvilleCity_BikeShop_Text_Wheelies:
-	tm_de 1883
+	tm_de 1963
 	.string "Press the B Button while riding,\n"
 	.string "and the front wheel lifts up.\p"
 	.string "You can zip around with the front\n"
@@ -325,7 +325,7 @@ MauvilleCity_BikeShop_Text_Wheelies:
 	.string "Want to read a different page?$"
 
 MauvilleCity_BikeShop_Text_BunnyHops:
-	tm_de 1863
+	tm_de 1943
 	.string "Keeping the B Button pressed,\n"
 	.string "your BIKE can hop on the spot.\p"
 	.string "This technique is called a bunny hop.\p"
@@ -333,7 +333,7 @@ MauvilleCity_BikeShop_Text_BunnyHops:
 	.string "Want to read a different page?$"
 
 MauvilleCity_BikeShop_Text_Jumps:
-	tm_de 1877
+	tm_de 1957
 	.string "Press the B Button and the + Control\n"
 	.string "Pad at the same time to jump.\p"
 	.string "Press the + Control Pad to the side\n"

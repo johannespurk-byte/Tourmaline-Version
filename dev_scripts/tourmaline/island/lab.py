@@ -1,8 +1,9 @@
 """Tourmaline: the laboratory of PROF. ZEDER in the village and the two rivals from CORALIA ISLE. Imported by routes.py.
    VAR_CORALIA_LAB  0: nothing yet, 1: LINNEA has brought the player to the laboratory, 2: may choose a POKéMON, 3: has POKéMON and POKéDEX,
-                    4: has beaten LINNEA and CORVIN in MOSSGROVE,
+                    4: has beaten CORVIN in MOSSGROVE,
                     9: a game from the time before the laboratory that has already left the isle"""
 from mapkit import *
+import finale
 
 LAB = 'CoraliaIsle_Lab'
 IDS[LAB] = 'MAP_CORALIA_ISLE_LAB'
@@ -167,7 +168,7 @@ def write_lab():
 	call_if_eq VAR_CORALIA_LAB, 0, @@_EventScript_AllHere
 	call_if_eq VAR_CORALIA_LAB, 1, @@_EventScript_AllHere
 	call_if_eq VAR_CORALIA_LAB, 2, @@_EventScript_AllHere
-	end
+''' + finale.lab_transition() + r'''	end
 
 @@_EventScript_AllHere::
 	clearflag FLAG_TEMP_HIDE_LINNEA
@@ -205,7 +206,7 @@ def write_lab():
 @@_OnFrame:
 	map_script_2 VAR_CORALIA_LAB, 0, @@_EventScript_Welcome
 	map_script_2 VAR_CORALIA_LAB, 1, @@_EventScript_Welcome
-	.2byte 0
+''' + finale.LAB_FRAMES + r'''	.2byte 0
 
 @@_EventScript_Welcome::
 	lockall
@@ -324,18 +325,19 @@ def write_lab():
 	setvar VAR_BIRCH_LAB_STATE, 5
 	setvar VAR_OLDALE_TOWN_STATE, 1
 	setvar VAR_LITTLEROOT_TOWN_STATE, 4
-	setvar VAR_CORALIA_ROUTES, 3
+	setvar VAR_CORALIA_ROUTES, 2
 	return
 
 @@_EventScript_Zeder::
 	lock
 	faceplayer
 	goto_if_eq VAR_CORALIA_LAB, 2, @@_EventScript_ZederChoose
+	call @@_EventScript_ZederStory
 ''' + say('CEDAR', 'ZederRest') + HEAL_HERE + say('CEDAR', 'ZederSeeYou') + r'''	release
 	end
 
 @@_EventScript_ZederChoose::
-''' + say('CEDAR', 'TakeYourTime') + '\trelease\n\tend\n\n@@_EventScript_Linnea::\n\tlock\n\tfaceplayer\n' + say('LINNEA', 'LinneaChoose') + '\trelease\n\tend\n\n@@_EventScript_Corvin::\n\tlock\n\tfaceplayer\n' + \
+''' + say('CEDAR', 'TakeYourTime') + '\trelease\n\tend\n\n@@_EventScript_Linnea::\n\tlock\n\tfaceplayer\n\tgoto_if_ge VAR_CORALIA_TOWER, 11, @@_EventScript_LinneaChart\n' + say('LINNEA', 'LinneaChoose') + '\trelease\n\tend\n\n@@_EventScript_Corvin::\n\tlock\n\tfaceplayer\n' + \
         say('CORVIN', 'CorvinChoose') + r'''	release
 	end
 
@@ -353,7 +355,8 @@ def write_lab():
 	end
 ''' + ''.join('\n@@_EventScript_%s::\n\tmsgbox @@_Text_%s, MSGBOX_SIGN\n\tend\n' % (n, n) for n in ('Books', 'Machine', 'Map', 'Glass', 'Computer', 'Tubes', 'Globe')) + \
         ''.join(rival_takes(C, 'Corvin', i, 8) + rival_takes(L, 'Linnea', i, 4) for i in range(3))
-    write_scripts(LAB, code + movements(), TEXTS)
+    code += finale.lab_code()
+    write_scripts(LAB, code + movements(), TEXTS + finale.LAB_TEXTS)
 
 
 TEXTS = [
@@ -426,10 +429,11 @@ TEXTS = [
      "Nun zu meiner Bitte. ETERNIA ist voller POKéMON, die noch niemand beschrieben hat.\\pIhr bekommt alle drei einen POKéDEX von mir. Helft mir, ihn zu füllen!"),
     ('ReceivedPokedex', "{PLAYER} received the POKéDEX!", "{PLAYER} erhält den POKéDEX!"),
     ('ExplainPokedex', "It records every POKéMON you meet. If you catch one, it learns much more.\\pAnd for that you'll need these!", "Er zeichnet jedes POKéMON auf, dem ihr begegnet. Fangt ihr eins, erfährt er noch viel mehr.\\pUnd dafür braucht ihr die hier!"),
-    ('GoAndExplore', "The way to the lighthouse is open to you now. LINNEA will show you around there. After that, take the INLAND PATH to MOSSGROVE.\\pAnd keep your eyes open. If you see a strange shadow somewhere, come to me at once!",
-     "Der Weg zum Leuchtturm steht euch jetzt offen. LINNEA zeigt dir dort alles. Danach geht es über den INSELPFAD nach MOOSHAIN.\\pUnd haltet die Augen auf. Wenn ihr irgendwo einen seltsamen Schatten seht, kommt sofort zu mir!"),
+    ('GoAndExplore', "The paths of the isle are open to you now. Follow the INLAND PATH north to MOSSGROVE, there's a GYM there.\\pAnd keep your eyes open. If you see a strange shadow somewhere, come to me at once!",
+     "Die Wege der Insel stehen euch jetzt offen. Geht über den INSELPFAD nach Norden bis MOOSHAIN, dort gibt es eine ARENA.\\pUnd haltet die Augen auf. Wenn ihr irgendwo einen seltsamen Schatten seht, kommt sofort zu mir!"),
     ('CorvinLeaves', "I'm going to MOSSGROVE. There's a GYM there.\\pTry to keep up, {PLAYER}.", "Ich gehe nach MOOSHAIN. Dort gibt es eine ARENA.\\pVersuch mitzuhalten, {PLAYER}."),
-    ('LinneaLeaves', "He means it nicely. I think.\\pI'm going to the lighthouse, you can see the whole coast from there. Come there first, promise? I want to battle you once more!\\pOh, and take these with you!", "Er meint es nett. Glaube ich.\\pIch gehe zum Leuchtturm, von da sieht man die ganze Küste. Komm zuerst dorthin, versprochen? Ich will noch mal gegen dich kämpfen!\\pAch, und nimm die hier mit!"),
+    ('LinneaLeaves', "He means it nicely. I think.\\pI'll run after him so that he doesn't get lost. See you in MOSSGROVE! Always follow the INLAND PATH, north of the village.\\pOh, and take these with you!",
+     "Er meint es nett. Glaube ich.\\pIch laufe ihm lieber nach, sonst verirrt er sich. Wir sehen uns in MOOSHAIN! Immer den INSELPFAD entlang, nördlich vom Dorf.\\pAch, und nimm die hier mit!"),
     ('LinneaChoose', "I like all three of them! How are you supposed to choose?", "Ich mag sie alle drei! Wie soll man sich da entscheiden?"),
     ('CorvinChoose', "Grass beats water, water beats fire, fire beats grass. So choose wisely.", "Pflanze schlägt Wasser, Wasser schlägt Feuer, Feuer schlägt Pflanze. Also überleg gut."),
     ('ZederRest', "Back already, {PLAYER}? Let your POKéMON rest for a moment.", "Schon zurück, {PLAYER}? Gönn deinen POKéMON eine kleine Pause."),
@@ -464,8 +468,7 @@ HEAL = HEAL_HERE
 
 
 def rivals_grove():
-    """At the entrance of the village: first LINNEA, then CORVIN, and the team is healed before every battle.
-       Who loses against CORVIN only has to face him the next time."""
+    """At the entrance of the village: both wait there, CORVIN battles. LINNEA has her battle at the lighthouse, after the first GYM."""
     rows = ''.join("""
 @@_EventScript_RivalsTrigger%(r)d::
 	lockall
@@ -495,24 +498,16 @@ def rivals_grove():
 	waitmovement 0
 	playbgm MUS_ENCOUNTER_MAY, FALSE
 """ % (GL, GC) + ''.join('\tcall_if_eq VAR_0x8008, %d, @@_EventScript_RivalsRow%d\n' % (r, r) for r in range(GATE)) + \
-        move(GL, *['walk_left'] * 3) + move(GC, *['walk_left'] * 3) + WAIT + '\tcall_if_not_defeated TRAINER_ISLE_LINNEA_2, @@_EventScript_LinneaFights\n' + \
+        move(GL, *['walk_left'] * 3) + move(GC, *['walk_left'] * 3) + WAIT + say('LINNEA', 'LinneaIntro') + say('CORVIN', 'CorvinWaits') + '\tclosemessage\n' + \
         move(GL, 'walk_up', DOWN) + move(GC, 'walk_up', 'walk_left') + WAIT + """	goto @@_EventScript_CorvinFights
 	end
 """ + walk + """
-@@_EventScript_LinneaFights::
-""" + say('LINNEA', 'LinneaIntro') + say('CORVIN', 'CorvinWaits') + say('LINNEA', 'LinneaHeals') + '\tclosemessage\n' + HEAL + say('LINNEA', 'LinneaReady') + """	closemessage
-	trainerbattle_no_intro TRAINER_ISLE_LINNEA_2, @@_Text_LinneaDefeat
-	lockall
-""" + say('LINNEA', 'LinneaAfter') + """	closemessage
-	return
-
 @ In games from the time before the laboratory, the two wait here but do not stop anybody
 @@_EventScript_Rivals::
 	lockall
 	applymovement %s, Common_Movement_FacePlayer
 	applymovement %s, Common_Movement_FacePlayer
 	waitmovement 0
-	call_if_not_defeated TRAINER_ISLE_LINNEA_2, @@_EventScript_LinneaFights
 @@_EventScript_CorvinFights::
 """ % (GL, GC) + say('CORVIN', 'CorvinHeals') + '\tclosemessage\n' + HEAL + '\tplaybgm MUS_ENCOUNTER_BRENDAN, FALSE\n' + say('CORVIN', 'CorvinIntro') + """	closemessage
 	trainerbattle_no_intro TRAINER_ISLE_CORVIN_2, @@_Text_CorvinDefeat
@@ -562,25 +557,22 @@ def rivals_grove():
 
 
 GROVE_TEXTS = [
-    ('LinneaIntro', "{PLAYER}! You've made it through the woods! Isn't it lovely here?\\pCORVIN and I made a bet: whoever beats you may choose the ice cream!",
-     "{PLAYER}! Du hast es durch den Wald geschafft! Ist es nicht wunderschön hier?\\pCORVIN und ich haben gewettet: Wer dich besiegt, darf das Eis aussuchen!"),
+    ('LinneaIntro', "{PLAYER}! You've made it through the woods! Isn't it lovely here?\\pCORVIN and I made a bet: if he beats you, he may choose the ice cream. I bet on you!",
+     "{PLAYER}! Du hast es durch den Wald geschafft! Ist es nicht wunderschön hier?\\pCORVIN und ich haben gewettet: Besiegt er dich, darf er das Eis aussuchen. Ich habe auf dich gesetzt!"),
     ('CorvinWaits', "I didn't bet. I only said that I'd win.", "Ich habe nicht gewettet. Ich habe nur gesagt, dass ich gewinne."),
-    ('LinneaHeals', "I'll go first! But your POKéMON look tired from the long way. Hold still, I'll take care of them!", "Ich fange an! Aber deine POKéMON sind ja ganz müde von dem langen Weg. Haltet still, ich kümmere mich um sie!"),
-    ('LinneaReady', "All fit! Now show us what the two of you have learned!", "Alle fit! Jetzt zeigt mal, was ihr gelernt habt!"),
-    ('LinneaDefeat', "Oh! There goes my strawberry ice cream!", "Oh! Da schmilzt mein Erdbeereis dahin!"),
-    ('LinneaAfter', "Wow, you've become so strong! CORVIN, it's your turn. Good luck!", "Mensch, seid ihr stark geworden! CORVIN, du bist dran. Viel Glück!"),
     ('CorvinHeals', "Wait. I don't want a win against a tired team.\\pHere, heal your POKéMON first.", "Warte. Einen Sieg gegen ein müdes Team will ich nicht.\\pHier, heil erst deine POKéMON."),
     ('CorvinIntro', "Since the LAB, I've been thinking about every single move, {PLAYER}. This time I'm prepared!", "Seit dem LABOR bin ich jeden einzelnen Zug durchgegangen, {PLAYER}. Diesmal bin ich vorbereitet!"),
     ('CorvinDefeat', "That… wasn't part of my plan.", "Das… war in meinem Plan nicht vorgesehen."),
     ('CorvinAfter', "Hmpf. You're getting better. That annoys me.\\pMy grandfather was the LEADER of the GYM here. One day, my name will be on the sign.\\pI'll go and have a look at it now.",
      "Hmpf. Du wirst besser. Das ärgert mich.\\pMein Großvater hat früher die ARENA hier geleitet. Eines Tages steht mein Name auf dem Schild.\\pIch gehe sie mir jetzt ansehen."),
-    ('LinneaVial', "A bet is a bet! And whoever beats us both gets our prize. Remember the little bottle from the lighthouse?", "Wette ist Wette! Und wer uns beide besiegt, bekommt unseren Preis. Erinnerst du dich an das Fläschchen aus dem Leuchtturm?"),
+    ('LinneaVial', "I've won! That means ice cream with strawberries!\\pAnd whoever wins my bet for me gets a prize, too. My grandma always takes this one along on her hikes.",
+     "Gewonnen! Das heißt: Erdbeereis!\\pUnd wer meine Wette für mich gewinnt, bekommt auch einen Preis. Den hier nimmt meine Oma immer zum Wandern mit."),
     ('LinneaVialHow', "That's a POKéVIAL! Use it from your BAG, and your whole team is healthy again. Anywhere, and as often as you like!", "Das ist ein POKéVIAL! Benutz es aus deinem BEUTEL, und dein ganzes Team ist wieder fit. Überall und so oft du willst!"),
     ('LinneaTalk', "Now have a good look around MOSSGROVE! You should talk to EVERYBODY here. The people know a lot, and some of them even have presents!", "Schau dich jetzt in Ruhe in MOOSHAIN um! Du solltest hier mit ALLEN Leuten reden. Sie wissen eine Menge, und manche haben sogar Geschenke!"),
     ('CorvinTalk', "Go into the houses, too. Especially into the one in the far SOUTH EAST.\\pSomebody called SILVAN lives there. He knows about POKéMON that are stronger than all the others.", "Geh auch in die Häuser. Vor allem in das ganz unten rechts.\\pDort wohnt ein gewisser SILVAN. Er weiß etwas über POKéMON, die stärker sind als alle anderen."),
     ('CorvinVial', "You again. LINNEA left something for you, and I'm supposed to hand it over: a POKéVIAL. It heals your whole team, as often as you like.", "Du schon wieder. LINNEA hat etwas für dich dagelassen, und ich soll es dir geben: ein POKéVIAL. Es heilt dein ganzes Team, so oft du willst."),
-    ('LinneaGoodbye', "Then {PLAYER} gets to choose the ice cream!\\pI'll run back to the lighthouse, I want to see the sunset. But first, let me heal your POKéMON once more!",
-     "Dann darf {PLAYER} das Eis aussuchen!\\pIch laufe zurück zum Leuchtturm, ich will den Sonnenuntergang sehen. Aber vorher heile ich noch schnell deine POKéMON!"),
+    ('LinneaGoodbye', "And when you have the BADGE of this GYM, it's my turn! I've been training in secret. I won't tell you what!\\pBut first, let me heal your POKéMON once more!",
+     "Und wenn du den ORDEN dieser ARENA hast, bin ich dran! Ich trainiere heimlich. Was, verrate ich nicht!\\pAber vorher heile ich noch schnell deine POKéMON!"),
     ('CorvinArenaOpen', "SERICA is back. She once learned everything from my grandfather.\\pI'm not going in until my team is perfect. You go first. Then I'll at least know what to look out for!",
      "SERICA ist zurück. Sie hat damals alles von meinem Großvater gelernt.\\pIch gehe erst hinein, wenn mein Team perfekt ist. Geh du zuerst. Dann weiß ich wenigstens, worauf ich achten muss!"),
     ('CorvinArena', "Closed. Of all days.\\pThen I'll train in the woods until it opens. And you'll still be my first opponent!", "Geschlossen. Ausgerechnet heute.\\pDann trainiere ich eben im Wald, bis sie öffnet. Und du bleibst trotzdem mein erster Gegner!"),

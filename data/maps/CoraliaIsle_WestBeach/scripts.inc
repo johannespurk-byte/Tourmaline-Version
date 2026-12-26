@@ -1,5 +1,91 @@
 CoraliaIsle_WestBeach_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, CoraliaIsle_WestBeach_OnTransition
 	.byte 0
+
+CoraliaIsle_WestBeach_OnTransition:
+	call CoraliaIsle_Lab_EventScript_SetRivals
+	setflag FLAG_TEMP_HIDE_LICHT
+	goto_if_ne VAR_CORALIA_TOWER, 12, Common_EventScript_NopReturn
+	clearflag FLAG_TEMP_HIDE_LICHT
+	clearflag FLAG_TEMP_HIDE_CORVIN
+	end
+
+CoraliaIsle_WestBeach_EventScript_Thieves::
+	lockall
+	applymovement LOCALID_WEST_CORVIN, Common_Movement_FacePlayer
+	waitmovement 0
+	setspeaker SP_NAME_CORVIN
+	msgbox CoraliaIsle_WestBeach_Text_CorvinHere, MSGBOX_DEFAULT
+	closemessage
+	waitse
+	playmoncry SPECIES_PALOSSAND, CRY_MODE_NORMAL
+	applymovement LOCALID_WEST_PALOSSAND, CoraliaIsle_WestBeach_Movement_M0
+	waitmovement 0
+	msgbox CoraliaIsle_WestBeach_Text_CastleGrowls, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	applymovement LOCALID_WEST_LICHT_M, CoraliaIsle_WestBeach_Movement_M1
+	applymovement LOCALID_WEST_LICHT_F, CoraliaIsle_WestBeach_Movement_M2
+	waitmovement 0
+	msgbox CoraliaIsle_WestBeach_Text_ThiefSand, MSGBOX_DEFAULT
+	setspeaker SP_NAME_CORVIN
+	msgbox CoraliaIsle_WestBeach_Text_CorvinPlan, MSGBOX_DEFAULT
+	closemessage
+	closemessage
+	playfanfare MUS_HEAL
+	special HealPlayerParty
+	waitfanfare
+	applymovement LOCALID_WEST_LICHT_F, Common_Movement_FacePlayer
+	waitmovement 0
+	playbgm MUS_ENCOUNTER_AQUA, FALSE
+	msgbox CoraliaIsle_WestBeach_Text_ThiefIntro, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_ISLE_LICHT_4, CoraliaIsle_WestBeach_Text_ThiefDefeat
+	lockall
+	msgbox CoraliaIsle_WestBeach_Text_ThiefAfter, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_MORNING_SUN
+	fadescreen FADE_TO_WHITE
+	removeobject LOCALID_WEST_LICHT_M
+	removeobject LOCALID_WEST_LICHT_F
+	setflag FLAG_TEMP_HIDE_LICHT
+	delay 30
+	fadescreen FADE_FROM_WHITE
+	setvar VAR_CORALIA_TOWER, 13
+	savebgm MUS_DUMMY
+	fadedefaultbgm
+	applymovement LOCALID_WEST_CORVIN, Common_Movement_FacePlayer
+	waitmovement 0
+	setspeaker SP_NAME_CORVIN
+	msgbox CoraliaIsle_WestBeach_Text_CorvinChart, MSGBOX_DEFAULT
+	setspeaker SP_NAME_CORVIN
+	msgbox CoraliaIsle_WestBeach_Text_CorvinThanks, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	playse SE_EXIT
+	removeobject LOCALID_WEST_CORVIN
+	setflag FLAG_TEMP_HIDE_CORVIN
+	delay 20
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+CoraliaIsle_WestBeach_Movement_M0:
+	jump_in_place_down
+	step_end
+
+CoraliaIsle_WestBeach_Movement_M1:
+	walk_in_place_faster_right
+	walk_in_place_faster_left
+	walk_in_place_faster_up
+	step_end
+
+CoraliaIsle_WestBeach_Movement_M2:
+	walk_in_place_faster_left
+	walk_in_place_faster_right
+	walk_in_place_faster_up
+	step_end
+
 
 @ Nobody fights here: the POKéMON of the sand castle only want to be admired
 
@@ -104,32 +190,92 @@ CoraliaIsle_WestBeach_EventScript_BottleRead::
 	releaseall
 	end
 
+CoraliaIsle_WestBeach_Text_CorvinHere:
+	tm_de 711
+	.string "{PLAYER}. You took your time.\p"
+	.string "Don't worry, those two aren't going\n"
+	.string "anywhere. Their boat is behind the\l"
+	.string "castle. And the castle has\l"
+	.string "something against it.$"
+
+CoraliaIsle_WestBeach_Text_CastleGrowls:
+	tm_de 709
+	.string "{TM_NAME}PALOSSAND: Saaaand!\p"
+	.string "The castle spreads its arms. Nobody\n"
+	.string "gets past it!$"
+
+CoraliaIsle_WestBeach_Text_ThiefSand:
+	tm_de 725
+	.string "TEAM LICHT: The beach is looking at\n"
+	.string "us! STELLA, do something! There's\l"
+	.string "sand in my light!$"
+
+CoraliaIsle_WestBeach_Text_CorvinPlan:
+	tm_de 712
+	.string "I'll take the one with the lamp,\n"
+	.string "you take the other one.\p"
+	.string "Here, for your team. I don't need\n"
+	.string "any excuses afterwards.$"
+
+CoraliaIsle_WestBeach_Text_ThiefIntro:
+	tm_de 724
+	.string "The chart belongs to the light! And\n"
+	.string "we don't let children in front of\l"
+	.string "the sun!$"
+
+CoraliaIsle_WestBeach_Text_ThiefDefeat:
+	tm_de 723
+	.string "Sunset…$"
+
+CoraliaIsle_WestBeach_Text_ThiefAfter:
+	tm_de 722
+	.string "TEAM LICHT: Then take your old rag!\n"
+	.string "LUMEN has long since had a copy\l"
+	.string "made!\p"
+	.string "…I wasn't supposed to say that.$"
+
+CoraliaIsle_WestBeach_Text_CorvinChart:
+	tm_de 710
+	.string "Flash and gone. But they dropped\n"
+	.string "the chart.\p"
+	.string "Mine was finished after two moves,\n"
+	.string "by the way.$"
+
+CoraliaIsle_WestBeach_Text_CorvinThanks:
+	tm_de 713
+	.string "…The lighthouse. LINNEA told me\n"
+	.string "what you did up there.\p"
+	.string "Not bad. I would have done it\n"
+	.string "faster, but… not bad.\p"
+	.string "I'm bringing the chart to the LAB.\n"
+	.string "Come along!$"
+
 CoraliaIsle_WestBeach_Text_Palossand:
-	tm_de 640
+	tm_de 716
 	.string "{TM_NAME}PALOSSAND: Saaaand…\p"
 	.string "The big castle bows its tower. It\n"
 	.string "seems to be proud of its little\l"
 	.string "ones.$"
 
 CoraliaIsle_WestBeach_Text_Sandygast1:
-	tm_de 641
+	tm_de 717
 	.string "{TM_NAME}SANDYGAST: Gast?\p"
 	.string "The little shovel on its head turns\n"
 	.string "towards you.$"
 
 CoraliaIsle_WestBeach_Text_Sandygast2:
-	tm_de 642
+	tm_de 718
 	.string "{TM_NAME}SANDYGAST: Sssandy!\p"
 	.string "Don't put your hand into its mouth…$"
 
 CoraliaIsle_WestBeach_Text_Sandygast3:
-	tm_de 643
+	tm_de 719
 	.string "SANDYGAST trickles a bit of sand\n"
 	.string "onto your shoes. It seems to like\l"
 	.string "you!$"
 
 CoraliaIsle_WestBeach_Text_Boy:
-	tm_de 636
+	tm_de 707
 	.string "One, two, three… seven SANDYGAST\n"
 	.string "around a huge PALOSSAND!\p"
 	.string "They come every summer and play\n"
@@ -138,65 +284,65 @@ CoraliaIsle_WestBeach_Text_Boy:
 	.string "castle!$"
 
 CoraliaIsle_WestBeach_Text_Surfer:
-	tm_de 645
+	tm_de 721
 	.string "The perfect wave? I've been waiting\n"
 	.string "for it for three years.\p"
 	.string "But look at that sea. There are\n"
 	.string "worse places to wait!$"
 
 CoraliaIsle_WestBeach_Text_Fisherman:
-	tm_de 639
+	tm_de 715
 	.string "Listen to the waves… Shhh…\p"
 	.string "There's no better place for fishing\n"
 	.string "in all of ETERNIA!$"
 
 CoraliaIsle_WestBeach_Text_Beauty:
-	tm_de 631
+	tm_de 702
 	.string "When the sun goes down over this\n"
 	.string "beach, the sea is on fire. You have\l"
 	.string "to see that once!$"
 
 CoraliaIsle_WestBeach_Text_Tuber:
-	tm_de 646
+	tm_de 726
 	.string "This castle is only made of sand. I\n"
 	.string "asked it twice!$"
 
 CoraliaIsle_WestBeach_Text_SignSands:
-	tm_de 644
+	tm_de 720
 	.string "CASTLE BEACH\p"
 	.string "Please don't touch the sand\n"
 	.string "castles. Some of them touch back.$"
 
 CoraliaIsle_WestBeach_Text_Boat:
-	tm_de 633
+	tm_de 704
 	.string "An old rowing boat. A family of\n"
 	.string "KRABBY has moved in underneath.\p"
 	.string "“Do not disturb!”, somebody has\n"
 	.string "carved into the wood.$"
 
 CoraliaIsle_WestBeach_Text_Boards:
-	tm_de 632
+	tm_de 703
 	.string "Two surfboards. They're still warm\n"
 	.string "from the sun.$"
 
 CoraliaIsle_WestBeach_Text_Driftwood:
-	tm_de 638
+	tm_de 714
 	.string "Driftwood, polished smooth by the\n"
 	.string "sea. It has come a long way.$"
 
 CoraliaIsle_WestBeach_Text_Castle:
-	tm_de 637
+	tm_de 708
 	.string "A real sand castle. It doesn't\n"
 	.string "move.\p"
 	.string "…Or does it?$"
 
 CoraliaIsle_WestBeach_Text_BottleFound:
-	tm_de 634
+	tm_de 705
 	.string "A bottle lies in the sand. There's\n"
 	.string "a letter inside!$"
 
 CoraliaIsle_WestBeach_Text_BottleLetter:
-	tm_de 635
+	tm_de 706
 	.string "“To whoever finds this: I'm sailing\n"
 	.string "around the world with my LAPRAS. A\l"
 	.string "star fell into the sea, right next\l"

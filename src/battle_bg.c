@@ -24,6 +24,7 @@
 #include "text_window.h"
 #include "trig.h"
 #include "window.h"
+#include "tourmaline_trainer.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/trainers.h"
@@ -955,6 +956,8 @@ static u32 Tourmaline_GetOpponentEnvironment(void)
 {
     if (Tourmaline_IsBossActive())
         return Tourmaline_GetBossEnvironment();
+    if (Tourmaline_GetTrainerEnvironment() != BATTLE_ENVIRONMENT_COUNT)
+        return Tourmaline_GetTrainerEnvironment();
     if (IsTrainerBattle())
     {
         switch (GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA))

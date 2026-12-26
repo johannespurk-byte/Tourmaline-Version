@@ -81,14 +81,14 @@ Mossgrove_House4_EventScript_SilvanHasEgg::
 	return
 
 Mossgrove_House4_Text_Welcome:
-	tm_de 2421
+	tm_de 2501
 	.string "Quiet… Do you hear that? The moss\n"
 	.string "is growing.\p"
 	.string "Ah, a visitor! And your POKéMON\n"
 	.string "smell of sun and salt. I'm SILVAN.$"
 
 Mossgrove_House4_Text_Totems:
-	tm_de 2419
+	tm_de 2499
 	.string "Do you know the TOTEM POKéMON?\p"
 	.string "Some POKéMON watch over a whole\n"
 	.string "forest or a whole lake. They are\l"
@@ -100,7 +100,7 @@ Mossgrove_House4_Text_Totems:
 	.string "be caught!$"
 
 Mossgrove_House4_Text_TheTrial:
-	tm_de 2418
+	tm_de 2498
 	.string "A TOTEM only shows itself to those\n"
 	.string "who pass its trial. I'm the keeper\l"
 	.string "of the first one: the TRIAL OF THE\l"
@@ -111,33 +111,33 @@ Mossgrove_House4_Text_TheTrial:
 	.string "TRAINERS in there!$"
 
 Mossgrove_House4_Text_Challenge:
-	tm_de 2412
+	tm_de 2492
 	.string "So first, you'll have to beat me\n"
 	.string "and my GRASS POKéMON. Are you\l"
 	.string "ready?$"
 
 Mossgrove_House4_Text_Begin:
-	tm_de 2411
+	tm_de 2491
 	.string "Then let's see how deep your roots\n"
 	.string "go!$"
 
 Mossgrove_House4_Text_Waits:
-	tm_de 2420
+	tm_de 2500
 	.string "Take your time. A tree isn't in a\n"
 	.string "hurry, either.$"
 
 Mossgrove_House4_Text_Defeat:
-	tm_de 2413
+	tm_de 2493
 	.string "You've blown away all my leaves!$"
 
 Mossgrove_House4_Text_Passed:
-	tm_de 2417
+	tm_de 2497
 	.string "Wonderful! You and your team have\n"
 	.string "grown together like ivy and oak.\p"
 	.string "Let me take care of your POKéMON.$"
 
 Mossgrove_House4_Text_Follow:
-	tm_de 2414
+	tm_de 2494
 	.string "The way is open: my two TANGELA are\n"
 	.string "leaving the entrance in the EAST\l"
 	.string "right now.\p"
@@ -145,14 +145,14 @@ Mossgrove_House4_Text_Follow:
 	.string "BLOSSOM WOODS!$"
 
 Mossgrove_House4_Text_KeptEgg:
-	tm_de 2415
+	tm_de 2495
 	.string "Good to see you! I've been looking\n"
 	.string "after something for you: the egg\l"
 	.string "LILLIGANT has left. It belongs to\l"
 	.string "you!$"
 
 Mossgrove_House4_Text_Later:
-	tm_de 2416
+	tm_de 2496
 	.string "LILLIGANT still dances through the\n"
 	.string "woods at dawn. I think it's\l"
 	.string "thinking of you.\p"

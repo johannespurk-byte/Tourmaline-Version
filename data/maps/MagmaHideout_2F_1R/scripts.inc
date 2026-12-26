@@ -22,7 +22,7 @@ MagmaHideout_2F_1R_EventScript_Grunt5::
 	end
 
 MagmaHideout_2F_1R_Text_Grunt14Intro:
-	tm_de 1524
+	tm_de 1604
 	.string "What, what, what?\p"
 	.string "Only TEAM MAGMA members are supposed\n"
 	.string "to be in here!\p"
@@ -32,56 +32,56 @@ MagmaHideout_2F_1R_Text_Grunt14Intro:
 	.string "Battle with me!$"
 
 MagmaHideout_2F_1R_Text_Grunt14Defeat:
-	tm_de 1523
+	tm_de 1603
 	.string "Aiyiyi…\n"
 	.string "My pride as a TEAM MAGMA member…$"
 
 MagmaHideout_2F_1R_Text_Grunt14PostBattle:
-	tm_de 1525
+	tm_de 1605
 	.string "If you suffer from chills, you should\n"
 	.string "join TEAM MAGMA.$"
 
 MagmaHideout_2F_1R_Text_Grunt3Intro:
-	tm_de 1527
+	tm_de 1607
 	.string "Hold it right there!\p"
 	.string "You don't really expect me to keep\n"
 	.string "my trap shut and let you waltz by me?$"
 
 MagmaHideout_2F_1R_Text_Grunt3Defeat:
-	tm_de 1526
+	tm_de 1606
 	.string "Ooh wow!\n"
 	.string "I concede!$"
 
 MagmaHideout_2F_1R_Text_Grunt3PostBattle:
-	tm_de 1528
+	tm_de 1608
 	.string "Maybe it would've been better if I did\n"
 	.string "just let you go unchallenged…$"
 
 MagmaHideout_2F_1R_Text_Grunt4Intro:
-	tm_de 1530
+	tm_de 1610
 	.string "Ahah!\n"
 	.string "An intruder!$"
 
 MagmaHideout_2F_1R_Text_Grunt4Defeat:
-	tm_de 1529
+	tm_de 1609
 	.string "Graaah!$"
 
 MagmaHideout_2F_1R_Text_Grunt4PostBattle:
-	tm_de 1531
+	tm_de 1611
 	.string "I've already lost.\p"
 	.string "Do I really need to keep running\n"
 	.string "around in a circle?$"
 
 MagmaHideout_2F_1R_Text_Grunt5Intro:
-	tm_de 1533
+	tm_de 1613
 	.string "Oh, oh!\n"
 	.string "An intruder!$"
 
 MagmaHideout_2F_1R_Text_Grunt5Defeat:
-	tm_de 1532
+	tm_de 1612
 	.string "Mutter…$"
 
 MagmaHideout_2F_1R_Text_Grunt5PostBattle:
-	tm_de 1534
+	tm_de 1614
 	.string "Actually, I'm no expert at battling…$"
 

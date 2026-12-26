@@ -178,6 +178,6 @@ SkyPillar_Top_Movement_CameraPanDown:
 	step_end
 
 SkyPillar_Top_Text_RayquazaFlewOff:
-	tm_de 5177
+	tm_de 5338
 	.string "The awakened RAYQUAZA flew off…$"
 

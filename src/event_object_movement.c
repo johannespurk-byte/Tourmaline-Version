@@ -532,6 +532,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_LichtGruntM, OBJ_EVENT_PAL_TAG_LICHT_GRUNT_M},
     {gObjectEventPal_LichtGruntF, OBJ_EVENT_PAL_TAG_LICHT_GRUNT_F},
     {gObjectEventPal_LichtLeader, OBJ_EVENT_PAL_TAG_LICHT_LEADER},
+    {gObjectEventPal_LichtAdminM, OBJ_EVENT_PAL_TAG_LICHT_ADMIN_M},
+    {gObjectEventPal_LichtAdminF, OBJ_EVENT_PAL_TAG_LICHT_ADMIN_F},
     {gObjectEventPal_EternityGruntM, OBJ_EVENT_PAL_TAG_ETERNITY_GRUNT_M},
     {gObjectEventPal_EternityGruntF, OBJ_EVENT_PAL_TAG_ETERNITY_GRUNT_F},
     {gObjectEventPal_EternityLeader, OBJ_EVENT_PAL_TAG_ETERNITY_LEADER},

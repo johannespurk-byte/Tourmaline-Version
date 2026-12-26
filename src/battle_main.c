@@ -70,6 +70,7 @@
 #include "util.h"
 #include "wild_encounter.h"
 #include "window.h"
+#include "tourmaline_trainer.h"
 #include "constants/abilities.h"
 #include "constants/battle_ai.h"
 #include "constants/battle_move_effects.h"
@@ -582,6 +583,8 @@ static void CB2_InitBattleInternal(void)
 
     if (!DEBUG_OVERWORLD_MENU || (DEBUG_OVERWORLD_MENU && !gIsDebugBattle))
         gBattleEnvironment = BattleSetup_GetEnvironmentId();
+    if (Tourmaline_GetTrainerEnvironment() != BATTLE_ENVIRONMENT_COUNT) // Tourmaline: "Environment:" in the party file
+        gBattleEnvironment = Tourmaline_GetTrainerEnvironment();
     if (HasAnyBattleFlags(BATTLE_TYPE_RECORDED))
         gBattleEnvironment = BATTLE_ENVIRONMENT_BUILDING;
     if (TestRunner_Battle_GetForcedEnvironment())
