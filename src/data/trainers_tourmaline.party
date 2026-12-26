@@ -76,7 +76,7 @@ MEHR EINSTELLUNGEN FÜR EIN POKéMON (alle freiwillig, bei Ability, Level ...)
     Phase Effects   Heal 25 / Magma Terrain             (siehe EFFEKTE)
     Phase Boosts    +1 Atk / +1 Spe
     Phase Ability   neue Fähigkeit, bis es ausgewechselt wird
-    Phase Moves     Outrage / Fire Blast                bis zu 4 neue Attacken, sie ersetzen die ersten Plätze
+    Phase Moves     Outrage / Fire Blast                bis zu 4 neue Attacken, sie ersetzen die ersten Plätze, die übrigen bleiben
     Phase Music     MUS_TM_VS_RAID_FINAL
 
   Beispiel:
@@ -1943,6 +1943,10 @@ Ability: Moxie
 Level: 17
 Stat Boosts: +1 Def
 Boost Once: Yes
+Phase HP: 50%
+Phase Text: SERICA: My silk holds you,\nHERACROSS! | SERICA: Meine Seide hält dich,\nSKARABORN!
+Phase Effects: Heal 15 / Cure
+Phase Boosts: +1 Def
 Jolly Nature
 - Bug Bite
 - Arm Thrust
@@ -2019,6 +2023,10 @@ Level: 18
 EVs: 252 Atk / 4 SpD / 252 Spe
 Stat Boosts: +1 Atk / +1 Def
 Boost Once: Yes
+Phase HP: 50%
+Phase Text: SERICA: My silk holds you,\nHERACROSS! | SERICA: Meine Seide hält dich,\nSKARABORN!
+Phase Effects: Heal 20 / Cure / Reflect 3
+Phase Boosts: +1 Spe
 Jolly Nature
 - Lunge
 - Brick Break
@@ -2094,6 +2102,15 @@ Ability: Moxie
 Level: 19
 EVs: 252 Atk / 4 SpD / 252 Spe
 Stat Boosts: +1 Def / +1 SpD / +1 Spe
+Last Stand: Yes
+Last Stand Text: HERACROSS hangs by a thread.\nBut the thread holds! | SKARABORN hängt am seidenen\nFaden. Aber der Faden hält!
+Phase HP: 60%
+Phase Text: SERICA: My silk holds you,\nHERACROSS! | SERICA: Meine Seide hält dich,\nSKARABORN!
+Phase Effects: Heal 15 / Cure / Sticky Web
+Phase Boosts: +1 Spe
+Phase HP: 25%
+Phase Text: SERICA: Weave on! Not one\nthread has torn yet! | SERICA: Webe weiter! Noch ist\nkein Faden gerissen!
+Phase Effects: Reflect 3 / Tailwind 3
 Jolly Nature
 - Pin Missile
 - Close Combat
@@ -2909,6 +2926,9 @@ Ability: Levitate
 Level: 18
 Stat Boosts: +1 SpD
 Boost Once: Yes
+Phase HP: 50%
+Phase Text: SOLARA: It is noon!\nNo shadow is left! | SOLARA: Es ist Mittag!\nKein Schatten bleibt übrig!
+Phase Effects: Sun 4 / Heal 10
 Adamant Nature
 - Rock Slide
 - Zen Headbutt
@@ -2983,11 +3003,15 @@ Level: 19
 EVs: 252 Atk / 4 SpD / 252 Spe
 Stat Boosts: +1 Atk / +1 SpD
 Boost Once: Yes
+Phase HP: 50%
+Phase Text: SOLARA: It is noon!\nNo shadow is left! | SOLARA: Es ist Mittag!\nKein Schatten bleibt übrig!
+Phase Effects: Sun 5 / Heal 20
+Phase Moves: Solar Beam
 Adamant Nature
+- Morning Sun
 - Rock Slide
 - Zen Headbutt
 - Flare Blitz
-- Morning Sun
 
 === TRAINER_ISLE_SOLARA ===
 Name: SOLARA
@@ -3056,11 +3080,21 @@ Ability: Levitate
 Level: 20
 EVs: 252 Atk / 4 SpD / 252 Spe
 Stat Boosts: +1 Def / +1 SpD / +1 Spe
+Last Stand: Yes
+Last Stand Text: The sun stands still.\nSOLROCK refuses to set! | Die Sonne steht still.\nSONNFEL will nicht untergehen!
+Phase HP: 60%
+Phase Text: SOLARA: It is noon!\nNo shadow is left! | SOLARA: Es ist Mittag!\nKein Schatten bleibt übrig!
+Phase Effects: Sun 5 / Heal 15
+Phase Moves: Solar Beam
+Phase HP: 25%
+Phase Text: SOLARA: Burn away the night,\nonce and for all! | SOLARA: Brenn die Nacht weg,\nein für alle Mal!
+Phase Effects: Light Screen 3 / Safeguard 3
+Phase Boosts: +1 Atk
 Adamant Nature
+- Morning Sun
 - Flare Blitz
 - Rock Slide
 - Zen Headbutt
-- Morning Sun
 
 /* HELIO an der Lampe. Signature: RAICHU, in Extreme als MEGA-RAICHU */
 === TRAINER_ISLE_HELIO ===
@@ -3118,6 +3152,9 @@ Ability: Lightning Rod
 Level: 19
 Stat Boosts: +1 Def
 Boost Once: Yes
+Phase HP: 50%
+Phase Text: HELIO: More power! The lamp\nmust not go out! | HELIO: Mehr Strom! Die Lampe\ndarf nicht ausgehen!
+Phase Effects: Electric Terrain 4 / Heal 10
 Timid Nature
 - Discharge
 - Swift
@@ -3192,6 +3229,12 @@ Level: 20
 EVs: 252 SpA / 4 SpD / 252 Spe
 Stat Boosts: +1 SpA / +1 Def
 Boost Once: Yes
+Entry Effects: Light Screen 3
+Entry Once: Yes
+Phase HP: 50%
+Phase Text: HELIO: More power! The lamp\nmust not go out! | HELIO: Mehr Strom! Die Lampe\ndarf nicht ausgehen!
+Phase Effects: Electric Terrain 5 / Heal 20
+Phase Boosts: +1 Spe
 Timid Nature
 - Thunderbolt
 - Surf
@@ -3265,6 +3308,18 @@ Ability: Lightning Rod
 Level: 21
 EVs: 252 Atk / 4 SpD / 252 Spe
 Stat Boosts: +1 Def / +1 SpD / +1 Spe
+Entry Effects: Light Screen 3
+Entry Once: Yes
+Last Stand: Yes
+Last Stand Text: The lamp flickers…\nbut RAICHU stays on its feet! | Die Lampe flackert…\naber RAICHU bleibt stehen!
+Phase HP: 60%
+Phase Text: HELIO: More power! The lamp\nmust not go out! | HELIO: Mehr Strom! Die Lampe\ndarf nicht ausgehen!
+Phase Effects: Electric Terrain 5 / Heal 15
+Phase Boosts: +1 Spe
+Phase HP: 25%
+Phase Text: HELIO: Forget the fuses!\nEverything at once! | HELIO: Vergiss die Sicherungen!\nAlles auf einmal!
+Phase Effects: Thunderstorm 3
+Phase Boosts: +1 Atk / -1 Def / -1 SpD
 Jolly Nature
 - Wild Charge
 - Earthquake

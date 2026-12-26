@@ -67,7 +67,7 @@ MEHR EINSTELLUNGEN FÜR EIN POKéMON (alle freiwillig, bei Ability, Level ...)
     Phase Effects   Heal 25 / Magma Terrain             (siehe EFFEKTE)
     Phase Boosts    +1 Atk / +1 Spe
     Phase Ability   neue Fähigkeit, bis es ausgewechselt wird
-    Phase Moves     Outrage / Fire Blast                bis zu 4 neue Attacken, sie ersetzen die ersten Plätze
+    Phase Moves     Outrage / Fire Blast                bis zu 4 neue Attacken, sie ersetzen die ersten Plätze, die übrigen bleiben
     Phase Music     MUS_TM_VS_RAID_FINAL
 
   Beispiel:

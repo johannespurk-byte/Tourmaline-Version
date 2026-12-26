@@ -538,19 +538,41 @@ static bool32 AddEventStages(u32 battler, const s8 *eventStages)
     return TRUE;
 }
 
+// the new moves take the first slots, the others stay; a move it already knows only changes its slot
 static bool32 ChangeMoves(u32 battler, const enum Move *moves)
 {
     struct Pokemon *mon = GetBattlerMon(battler);
+    struct BattlePokemon *battleMon = &gBattleMons[battler];
 
     if (moves[0] == MOVE_NONE)
         return FALSE;
+    for (u32 i = 0; i < MAX_MON_MOVES && moves[i] != MOVE_NONE; i++)
+    {
+        u32 old;
+
+        for (old = 0; old < MAX_MON_MOVES && battleMon->moves[old] != moves[i]; old++)
+            ;
+        if (old < MAX_MON_MOVES)
+        {
+            enum Move move = battleMon->moves[i];
+            u8 pp = battleMon->pp[i];
+
+            battleMon->moves[i] = battleMon->moves[old];
+            battleMon->pp[i] = battleMon->pp[old];
+            battleMon->moves[old] = move;
+            battleMon->pp[old] = pp;
+        }
+        else
+        {
+            battleMon->moves[i] = moves[i];
+            battleMon->pp[i] = GetMovePP(moves[i]);
+        }
+    }
     for (u32 i = 0; i < MAX_MON_MOVES; i++)
     {
-        u16 move = moves[i];
-        u8 pp = move != MOVE_NONE ? GetMovePP(move) : 0;
+        u16 move = battleMon->moves[i];
+        u8 pp = battleMon->pp[i];
 
-        gBattleMons[battler].moves[i] = move;
-        gBattleMons[battler].pp[i] = pp;
         SetMonData(mon, MON_DATA_MOVE1 + i, &move);
         SetMonData(mon, MON_DATA_PP1 + i, &pp);
     }
@@ -856,16 +878,22 @@ u32 Tourmaline_GetTrainerEnvironment(void)
 #if TESTING
 void Tourmaline_TestSetTrainerMonExtra(u32 slot, const struct TrainerMonExtra *extra)
 {
-    if (sTest != 1)
+    if (sTest != 1) // nothing stays from the test before
+    {
         memset(sMons, 0, sizeof(sMons));
+        sTestTrainer = NULL;
+    }
     sTest = 1;
     sMons[B_TRAINER_OPPONENT_A][slot].extra = extra;
 }
 
 void Tourmaline_TestSetTrainerExtra(const struct TrainerExtra *extra)
 {
-    if (sTest != 1)
+    if (sTest != 1) // nothing stays from the test before
+    {
         memset(sMons, 0, sizeof(sMons));
+        sTestTrainer = NULL;
+    }
     sTest = 1;
     sTestTrainer = extra;
 }

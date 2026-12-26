@@ -592,7 +592,7 @@ Weitere Texte: `Text First Critical Hit`, `Text First Super Effective Hit`, `Tex
 | `Max HP: 200%` | Mehr oder weniger KP, 10 bis 1000 Prozent |
 | `Entry Effects: Reflect / Sun` | Was passiert, wenn es in den Kampf kommt (siehe Effekte). Dazu `Entry Text` und `Entry Once: Yes` |
 | `Last Stand: Yes` | Übersteht einmal einen Treffer, der es besiegen würde, mit 1 KP. Dazu `Last Stand Text` |
-| `Phase HP: 50%` | Ab hier beginnt eine neue Phase, bis zu vier mit sinkenden Zahlen. Danach folgen ihre Felder: `Phase Text`, `Phase Effects`, `Phase Boosts`, `Phase Ability`, `Phase Moves`, `Phase Music` |
+| `Phase HP: 50%` | Ab hier beginnt eine neue Phase, bis zu vier mit sinkenden Zahlen. Danach folgen ihre Felder: `Phase Text`, `Phase Effects`, `Phase Boosts`, `Phase Ability`, `Phase Moves` (ersetzen die ersten Plätze, die übrigen Attacken bleiben), `Phase Music`. Fertige Beispiele: SERICA, SOLARA und HELIO |
 
 **Effekte** (höchstens 8 je Feld, getrennt mit ` / `). Eine Zahl dahinter sind die Runden, `Always` heißt: bis etwas anderes sie ablöst. Ohne Angabe sind es 5 Runden, bei `Tailwind` 4.
 

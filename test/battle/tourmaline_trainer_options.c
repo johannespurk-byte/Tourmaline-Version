@@ -350,3 +350,22 @@ DOUBLE_BATTLE_TEST("Tourmaline trainers: phases and entry effects in a double ba
         ANIMATION(ANIM_TYPE_MOVE, MOVE_REFLECT, opponentRight);
     }
 }
+
+static const struct TrainerEvent sPhases_Moves[] = { { .belowHp = 50, .moves = { MOVE_LEER, MOVE_TACKLE } } };
+static const struct TrainerMonExtra sExtra_Moves = { .phases = sPhases_Moves, .phaseCount = 1 };
+
+SINGLE_BATTLE_TEST("Tourmaline trainers: Phase Moves take the first slots and leave the other moves alone")
+{
+    GIVEN {
+        Tourmaline_TestSetTrainerMonExtra(0, &sExtra_Moves);
+        HERO;
+        OPPONENT(SPECIES_WOBBUFFET) { Level(100); HP(500); MaxHP(1000); Speed(1); Moves(MOVE_CELEBRATE, MOVE_SURF, MOVE_TACKLE, MOVE_GROWL); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SEISMIC_TOSS); MOVE(opponent, MOVE_CELEBRATE); } // the first slot, now LEER
+    } THEN {
+        EXPECT_EQ(opponent->moves[0], MOVE_LEER);
+        EXPECT_EQ(opponent->moves[1], MOVE_TACKLE);
+        EXPECT_EQ(opponent->moves[2], MOVE_SURF);
+        EXPECT_EQ(opponent->moves[3], MOVE_GROWL);
+    }
+}

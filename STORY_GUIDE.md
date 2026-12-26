@@ -64,7 +64,7 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 
 1. SERICA ist zurück, die **ARENA VON MOOSHAIN** ist offen (Typ Käfer, Weg in [Abschnitt 2](#die-arena-von-mooshain)).
 2. **Sechs Trainer** halten je einen Faden des Vorhangs. Alle sechs musst du besiegen.
-3. **Kampf gegen SERICA.** Der Kampf beginnt mit einem Klebenetz auf deiner Seite: Eingewechselte Pokémon werden langsamer. Feuer, Flug und Gestein helfen.
+3. **Kampf gegen SERICA.** Der Kampf beginnt mit einem Klebenetz auf deiner Seite: Eingewechselte Pokémon werden langsamer. Feuer, Flug und Gestein helfen. Ihr Skaraborn hat eine eigene **Phase**: Ist es angeschlagen, heilt es sich etwas und wird stärker.
 4. Belohnung: der **SEIDEN-ORDEN** (getauschte Pokémon gehorchen bis Lv. 20, ZERSCHNEIDER geht außerhalb von Kämpfen) und **TM51 Seidenfalle**.
 
 **Neu mit dem 1. Orden:** Königin Honweisel (Raid, INSELPFAD), Totem-Tropius und Totem-Gengar (beide im BLÜTENWALD, Gengar nur abends und nachts).
@@ -74,7 +74,7 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 1. Vor der ARENA wartet LINNEA: Das Licht am Leuchtturm brennt seit gestern am hellen Tag. Die WINGULL fliegen im Kreis.
 2. Am Ende des **LEUCHTTURMWEGS** ist die Tür zu. Der Wärter OLE macht nicht auf, nur sein VOLBEAT ist zu hören. **Kampf gegen LINNEA**, danach schenkt sie dir eine **Sanftglocke**, und ein greller Blitz lässt das Schloss aufspringen.
 3. OLE ist im **Keller** eingesperrt, den Schlüssel hat jemand auf dem Dach. Es geht sechs Etagen hinauf (Lösungen in [Abschnitt 2](#der-leuchtturm)). VOLBEATS Tee im Erdgeschoss heilt dein Team, LINNEA gibt dir zu jedem Rätsel einen Tipp.
-4. **Auf dem Dach:** die Vorstände **SOLARA** und **HELIO** von **TEAM LICHT**. Sie wollen die Nacht von der Welt vertreiben, damit es keine Albträume mehr gibt. In der Lampe steckt ihr **SONNENSPLITTER**. **Kampf gegen SOLARA**, dann heilt LINNEA dein Team, dann **Kampf gegen HELIO**.
+4. **Auf dem Dach:** die Vorstände **SOLARA** und **HELIO** von **TEAM LICHT**. Sie wollen die Nacht von der Welt vertreiben, damit es keine Albträume mehr gibt. In der Lampe steckt ihr **SONNENSPLITTER**. **Kampf gegen SOLARA**, dann heilt LINNEA dein Team, dann **Kampf gegen HELIO**. Auch die beiden haben Phasen: SOLARAS Sonnfel ruft die Sonne, HELIOS Raichu setzt das Dach unter Strom.
 5. Der Splitter bekommt einen Riss, die beiden fliehen auf einem TROPIUS. Zurück bleibt ein **Sonnenstein**. SOLARA erwähnt **LUMEN**, der längst weiß, wo die anderen Lampen sind.
 6. HELIO hat den Kellerschlüssel verloren. Im **Keller** ist OLE frei. Er schenkt dir eine **Großlinse**. Hinter den Kisten liegt der **Starmienit**.
 7. TEAM LICHT hat nach der alten **Seekarte** gefragt. Sie hängt im LABOR.
@@ -161,7 +161,7 @@ In den Etagen 1, 3 und 5 steht je ein Mitglied von TEAM LICHT.
 
 ## 3. Alle Trainer
 
-„Alle“ heißt: Der Trainer hat in jeder Schwierigkeit dasselbe Team. **Fett** gedruckte Trainer haben für Normal, Schwer und Extrem eigene Teams. In Schwer haben Gegner das Level deines stärksten Pokémon, in Extrem eins mehr. Das letzte Pokémon eines Bosses ist seine Signature, in Extrem entwickelt sie sich mega.
+„Alle“ heißt: Der Trainer hat in jeder Schwierigkeit dasselbe Team. **Fett** gedruckte Trainer haben für Normal, Schwer und Extrem eigene Teams. In Schwer haben Gegner das Level deines stärksten Pokémon, in Extrem eins mehr. Das letzte Pokémon eines Bosses ist seine Signature, in Extrem entwickelt sie sich mega. Bosse mit Phasen haben unter ihrer Tabelle eine zweite mit den **Besonderheiten im Kampf**.
 
 <!-- AUTO trainer -->
 #### INSEL CORALIA: das LABOR
@@ -244,6 +244,16 @@ In den Etagen 1, 3 und 5 steht je ein Mitglied von TEAM LICHT.
 | **SERICA** | ARENA VON MOOSHAIN | Schwer | Araqua 17 (Fokusgurt), Wattzapf 17 (Evolith), Wommel 17 (Expertengurt), Spinsidias 17 (Überreste), Matrifol 17 (Prunusbeere), Skaraborn 18 (Leben-Orb) |
 | **SERICA** | ARENA VON MOOSHAIN | Extrem | Aranestro 18 (Überreste), Wattzapf 18 (Evolith), Bandelby 18 (Fokusgurt), Spinsidias 18 (Tsitrubeere), Matrifol 18 (Leben-Orb), Skaraborn 19 (Skarabornit) |
 
+**Besonderheiten im Kampf**
+
+| Trainer | Stufe | Wann | Was passiert |
+|---|---|---|---|
+| SERICA | Normal | Skaraborn ab 50 % KP | heilt sich um 15 %, heilt seinen Status, Verteidigung +1 |
+| SERICA | Schwer | Skaraborn ab 50 % KP | heilt sich um 20 %, heilt seinen Status, Reflektor (3 Runden), Initiative +1 |
+| SERICA | Extrem | Skaraborn würde besiegt | hält einmal mit 1 KP stand |
+| SERICA | Extrem | Skaraborn ab 60 % KP | heilt sich um 15 %, heilt seinen Status, Klebenetz, Initiative +1 |
+| SERICA | Extrem | Skaraborn ab 25 % KP | Reflektor (3 Runden), Rückenwind (3 Runden) |
+
 #### KÜSTE: LINNEA vor dem LEUCHTTURM
 
 | Trainer | Ort | Stufe | Team mit Level |
@@ -272,6 +282,23 @@ In den Etagen 1, 3 und 5 steht je ein Mitglied von TEAM LICHT.
 | **HELIO** | LEUCHTTURM, Dach | Schwer | Lampi 19 (Evolith), Dartignis 19 (Fokusgurt), Magnetilo 19 (Leben-Orb), Togetic 19 (Überreste), Resladero 19 (Spitzer Schnabel), Raichu 20 (Expertengurt) |
 | **HELIO** | LEUCHTTURM, Dach | Extrem | Lampi 20 (Evolith), Dartignis 20 (Fokusgurt), Magnetilo 20 (Leben-Orb), Togetic 20 (Überreste), Resladero 20 (Expertengurt), Raichu 21 (Raichunit X) |
 | STELLA | STRAND CORALIA, Westen | alle | Piepi 17, Sterndu 17, Sonnfel 18 |
+
+**Besonderheiten im Kampf**
+
+| Trainer | Stufe | Wann | Was passiert |
+|---|---|---|---|
+| SOLARA | Normal | Sonnfel ab 50 % KP | Sonne (4 Runden), heilt sich um 10 % |
+| SOLARA | Schwer | Sonnfel ab 50 % KP | Sonne (5 Runden), heilt sich um 20 %, lernt Solarstrahl |
+| SOLARA | Extrem | Sonnfel würde besiegt | hält einmal mit 1 KP stand |
+| SOLARA | Extrem | Sonnfel ab 60 % KP | Sonne (5 Runden), heilt sich um 15 %, lernt Solarstrahl |
+| SOLARA | Extrem | Sonnfel ab 25 % KP | Lichtschild (3 Runden), Bodyguard (3 Runden), Angriff +1 |
+| HELIO | Normal | Raichu ab 50 % KP | Elektrofeld (4 Runden), heilt sich um 10 % |
+| HELIO | Schwer | Raichu kommt in den Kampf | Lichtschild (3 Runden) |
+| HELIO | Schwer | Raichu ab 50 % KP | Elektrofeld (5 Runden), heilt sich um 20 %, Initiative +1 |
+| HELIO | Extrem | Raichu kommt in den Kampf | Lichtschild (3 Runden) |
+| HELIO | Extrem | Raichu würde besiegt | hält einmal mit 1 KP stand |
+| HELIO | Extrem | Raichu ab 60 % KP | Elektrofeld (5 Runden), heilt sich um 15 %, Initiative +1 |
+| HELIO | Extrem | Raichu ab 25 % KP | Gewitter (3 Runden), Angriff +1, Verteidigung -1, Sp.-Verteidigung -1 |
 
 #### SÜDSTRAND: CORVIN vor der Abfahrt
 

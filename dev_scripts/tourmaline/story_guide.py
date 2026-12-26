@@ -156,6 +156,67 @@ def mon(lines):
     return s + (' (%s)' % item(constant('ITEM_', held)) if held.strip() else '')
 
 
+EFFECTS = {
+    'Rain': 'Regen', 'Sun': 'Sonne', 'Sandstorm': 'Sandsturm', 'Hail': 'Hagel', 'Snow': 'Schnee', 'Fog': 'Nebel', 'Thunderstorm': 'Gewitter',
+    'Aurora': 'Polarlicht', 'Eclipse': 'Finsternis', 'Grassy Terrain': 'Grasfeld', 'Misty Terrain': 'Nebelfeld', 'Electric Terrain': 'Elektrofeld',
+    'Psychic Terrain': 'Psychofeld', 'Toxic Terrain': 'Säurefeld', 'Magma Terrain': 'Magmafeld', 'Trick Room': 'Bizarroraum', 'Wonder Room': 'Wunderraum',
+    'Magic Room': 'Magieraum', 'Reflect': 'Reflektor', 'Light Screen': 'Lichtschild', 'Aurora Veil': 'Auroraschleier', 'Tailwind': 'Rückenwind',
+    'Safeguard': 'Bodyguard', 'Mist': 'Weißnebel', 'Stealth Rock': 'Tarnsteine', 'Spikes': 'Stachler', 'Toxic Spikes': 'Giftspitzen',
+    'Sticky Web': 'Klebenetz', 'Clear Hazards': 'räumt Fallen weg', 'Haze': 'alle Werte wieder normal', 'Heal': 'heilt sich', 'Heal Team': 'heilt sein Team',
+    'Cure': 'heilt seinen Status', 'Focus Energy': 'Energiefokus', 'Aqua Ring': 'Wasserring',
+}
+STATS = {'Atk': 'Angriff', 'Def': 'Verteidigung', 'SpA': 'Sp.-Angriff', 'SpD': 'Sp.-Verteidigung', 'Spe': 'Initiative', 'Acc': 'Genauigkeit', 'Eva': 'Fluchtwert', 'All': 'alle Werte'}
+
+
+def effects(text):
+    out = []
+    for part in text.split('/'):
+        m = re.match(r'(.+?)(?:\s+(\d+|Always))?$', part.strip())
+        s = EFFECTS.get(m[1])
+        if s is None:
+            PROBLEMS.append('Effekt "%s" fehlt in EFFECTS' % m[1])
+            s = m[1]
+        if m[2]:
+            s += ' um %s %%' % m[2] if m[1].startswith('Heal') else ' ×%s' % m[2] if m[1].endswith('Spikes') else ' (dauerhaft)' if m[2] == 'Always' else ' (%s Runden)' % m[2]
+        out.append(s)
+    return out
+
+
+def boosts(text):
+    return [STATS.get(p.split()[1], p.split()[1]) + ' ' + p.split()[0] for p in text.split('/')]
+
+
+def specials(fields, mons):
+    """[(wann, was)]: Phasen, Eintritt, letztes Aufbäumen"""
+    out = []
+    if 'Start Effects' in fields:
+        out.append(('zu Beginn', ', '.join(effects(fields['Start Effects']))))
+    for lines in mons:
+        name = mon(lines).rsplit(' (', 1)[0].rsplit(' ', 1)[0]
+        phase = None
+        for l in lines:
+            key, _, v = l.partition(':')
+            v = v.strip()
+            if key == 'Entry Effects':
+                out.append(('%s kommt in den Kampf' % name, ', '.join(effects(v))))
+            elif key == 'Max HP':
+                out.append((name, 'KP %s %%' % v.rstrip('%')))
+            elif key == 'Last Stand' and v == 'Yes':
+                out.append(('%s würde besiegt' % name, 'hält einmal mit 1 KP stand'))
+            elif key == 'Phase HP':
+                phase = []
+                out.append(('%s ab %s %% KP' % (name, v.rstrip('%')), phase))
+            elif key == 'Phase Effects':
+                phase += effects(v)
+            elif key == 'Phase Boosts':
+                phase += boosts(v)
+            elif key == 'Phase Ability':
+                phase.append('neue Fähigkeit')
+            elif key == 'Phase Moves':
+                phase.append('lernt ' + ', '.join(look(MOVES, constant('MOVE_', x)) for x in v.split('/')))
+    return [(a, b if isinstance(b, str) else ', '.join(b)) for a, b in out]
+
+
 def trainer_tables():
     used = {}
     for m, text in SCRIPTS.items():
@@ -164,7 +225,7 @@ def trainer_tables():
     seen, out = set(), []
     starter = {'': species('SPECIES_FERNAWN'), '_FIRE': species('SPECIES_KINDLUP'), '_WATER': species('SPECIES_GILLKIN')}
     for title, found in parties():
-        rows = []
+        rows, special = [], []
         for name, level, fields, mons in found:
             base = re.sub(r'_(FIRE|WATER)$', '', name)
             rival = any(n in (base + '_FIRE', base + '_WATER') for n, *_ in found)
@@ -174,6 +235,7 @@ def trainer_tables():
             who = fields.get('Name', name)
             if rival:
                 who += ', wenn du %s hast' % starter[name[len(base):]]
+            special += [(who, {'Normal': 'Normal', 'Hard': 'Schwer', 'Extreme': 'Extrem'}[level], a, b) for a, b in specials(fields, mons)]
             extra = []
             if fields.get('Double Battle') == 'Yes':
                 extra.append('Doppelkampf')
@@ -184,6 +246,8 @@ def trainer_tables():
         bosses = {r[0] for r in rows if r[2] != 'Normal'}
         rows = [(('**%s**' % r[0]) if r[0] in bosses else r[0], r[1], r[2] if r[0] in bosses else 'alle', r[3]) for r in rows]
         out.append('#### %s\n\n%s' % (title, table(('Trainer', 'Ort', 'Stufe', 'Team mit Level'), rows)))
+        if special:
+            out.append('**Besonderheiten im Kampf**\n\n' + table(('Trainer', 'Stufe', 'Wann', 'Was passiert'), special))
     for t in used:
         if t not in seen:
             PROBLEMS.append('Trainer %s hat kein Team in trainers_tourmaline.party' % t)
