@@ -6,6 +6,7 @@
 #include "decompress.h"
 #include "task.h"
 #include "sound.h"
+#include "tourmaline_evolution.h"
 #include "constants/songs.h"
 #include "palette.h"
 #include "constants/rgb.h"
@@ -29,12 +30,6 @@ static void Task_Sparkles_SprayAndFlash(u8 taskId);
 static void Task_Sparkles_SprayAndFlashTrade_Init(u8 taskId);
 static void Task_Sparkles_SprayAndFlashTrade(u8 taskId);
 static void Task_Sparkles_SprayAndFlash_End(u8 taskId);
-
-static void Task_CycleEvolutionMonSprite_Init(u8 taskId);
-static void Task_CycleEvolutionMonSprite_TryEnd(u8 taskId);
-static void Task_CycleEvolutionMonSprite_UpdateSize(u8 taskId);
-static void EndOnPreEvoMon(u8 taskId);
-static void EndOnPostEvoMon(u8 taskId);
 
 #define TAG_SPARKLE 1001
 
@@ -395,6 +390,8 @@ static void Task_Sparkles_CircleInward(u8 taskId)
             for (i = 0; i < 16; i++)
                 CreateSparkle_CircleInward(i * 16, 8);
         }
+        if (gTasks[taskId].tTimer == 36) // Tourmaline: the light breaks out
+            TmEvoFx_Burst();
         gTasks[taskId].tTimer++;
     }
     else
@@ -441,8 +438,11 @@ static void Task_Sparkles_SprayAndFlash(u8 taskId)
         case 0:
             for (i = 0; i < 8; i++)
                 CreateSparkle_Spray(i);
+            TmEvoFx_StarBurst();
             break;
         case 32:
+            TmEvoFx_EndBurst();
+            TmEvoFx_SetGlow(0);
             BeginNormalPaletteFade(0xFFFF041C, 0x10, 0x10, 0, RGB_WHITE); // was 0xFFF9001C in R/S
             break;
         }
@@ -492,8 +492,11 @@ static void Task_Sparkles_SprayAndFlashTrade(u8 taskId)
         case 0:
             for (i = 0; i < 8; i++)
                 CreateSparkle_Spray(i);
+            TmEvoFx_StarBurst();
             break;
         case 32:
+            TmEvoFx_EndBurst();
+            TmEvoFx_SetGlow(0);
             BeginNormalPaletteFade(0xFFFF0400, 0x10, 0x10, 0, RGB_WHITE); // was 0xFFFF0001 in R/S
             break;
         }
@@ -507,185 +510,3 @@ static void Task_Sparkles_SprayAndFlashTrade(u8 taskId)
 
 #undef tTimer
 #undef tSpecies
-
-static void SpriteCB_EvolutionMonSprite(struct Sprite *sprite)
-{
-
-}
-
-#define tPreEvoSpriteId     data[1]
-#define tPostEvoSpriteId    data[2]
-#define tPreEvoScale        data[3]
-#define tPostEvoScale       data[4]
-#define tShowingPostEvo     data[5]
-#define tScaleSpeed         data[6]
-#define tEvoStopped         data[8]
-
-#define MATRIX_PRE_EVO  30
-#define MATRIX_POST_EVO 31
-
-#define MON_MAX_SCALE 256
-#define MON_MIN_SCALE 16
-
-// Alternately grow/shrink the pre-evolution and post-evolution mon sprites
-u8 CycleEvolutionMonSprite(u8 preEvoSpriteId, u8 postEvoSpriteId)
-{
-    u16 i;
-    u16 monPalette[16];
-    u8 taskId;
-    s32 toDiv;
-
-    for (i = 0; i < ARRAY_COUNT(monPalette); i++)
-        monPalette[i] = RGB_WHITE;
-
-    taskId = CreateTask(Task_CycleEvolutionMonSprite_Init, 0);
-    gTasks[taskId].tPreEvoSpriteId = preEvoSpriteId;
-    gTasks[taskId].tPostEvoSpriteId = postEvoSpriteId;
-    gTasks[taskId].tPreEvoScale = MON_MAX_SCALE;
-    gTasks[taskId].tPostEvoScale = MON_MIN_SCALE;
-
-    toDiv = 65536;
-    SetOamMatrix(MATRIX_PRE_EVO, MON_MAX_SCALE, 0, 0, MON_MAX_SCALE);
-    SetOamMatrix(MATRIX_POST_EVO, toDiv / gTasks[taskId].tPostEvoScale, 0, 0, toDiv / gTasks[taskId].tPostEvoScale);
-
-    gSprites[preEvoSpriteId].callback = SpriteCB_EvolutionMonSprite;
-    gSprites[preEvoSpriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
-    gSprites[preEvoSpriteId].oam.matrixNum = MATRIX_PRE_EVO;
-    gSprites[preEvoSpriteId].invisible = FALSE;
-    CpuSet(monPalette, &gPlttBufferFaded[OBJ_PLTT_ID(gSprites[preEvoSpriteId].oam.paletteNum)], 16);
-
-    gSprites[postEvoSpriteId].callback = SpriteCB_EvolutionMonSprite;
-    gSprites[postEvoSpriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
-    gSprites[postEvoSpriteId].oam.matrixNum = MATRIX_POST_EVO;
-    gSprites[postEvoSpriteId].invisible = FALSE;
-    CpuSet(monPalette, &gPlttBufferFaded[OBJ_PLTT_ID(gSprites[postEvoSpriteId].oam.paletteNum)], 16);
-
-    gTasks[taskId].tEvoStopped = FALSE;
-    return taskId;
-}
-
-static void Task_CycleEvolutionMonSprite_Init(u8 taskId)
-{
-    gTasks[taskId].tShowingPostEvo = FALSE;
-    gTasks[taskId].tScaleSpeed = 8;
-    gTasks[taskId].func = Task_CycleEvolutionMonSprite_TryEnd;
-}
-
-// Try to end sprite cycling
-// If evo hasn't stopped or growth/shrink speed hasn't been maxed out, start another cycle
-static void Task_CycleEvolutionMonSprite_TryEnd(u8 taskId)
-{
-    if (gTasks[taskId].tEvoStopped)
-    {
-        EndOnPreEvoMon(taskId);
-    }
-    else if (gTasks[taskId].tScaleSpeed == 128)
-    {
-        EndOnPostEvoMon(taskId);
-    }
-    else
-    {
-        gTasks[taskId].tScaleSpeed += 2;
-        gTasks[taskId].tShowingPostEvo ^= 1;
-        gTasks[taskId].func = Task_CycleEvolutionMonSprite_UpdateSize;
-    }
-}
-
-static void Task_CycleEvolutionMonSprite_UpdateSize(u8 taskId)
-{
-    if (gTasks[taskId].tEvoStopped)
-    {
-        gTasks[taskId].func = EndOnPreEvoMon;
-    }
-    else
-    {
-        u16 oamMatrixArg;
-        u8 numSpritesFinished = 0;
-        if (!gTasks[taskId].tShowingPostEvo)
-        {
-            // Set pre-evo sprite growth
-            if (gTasks[taskId].tPreEvoScale < MON_MAX_SCALE - gTasks[taskId].tScaleSpeed)
-            {
-                gTasks[taskId].tPreEvoScale += gTasks[taskId].tScaleSpeed;
-            }
-            else
-            {
-                gTasks[taskId].tPreEvoScale = MON_MAX_SCALE;
-                numSpritesFinished++;
-            }
-
-            // Set post-evo sprite shrink
-            if (gTasks[taskId].tPostEvoScale > MON_MIN_SCALE + gTasks[taskId].tScaleSpeed)
-            {
-                gTasks[taskId].tPostEvoScale  -= gTasks[taskId].tScaleSpeed;
-            }
-            else
-            {
-                gTasks[taskId].tPostEvoScale = MON_MIN_SCALE;
-                numSpritesFinished++;
-            }
-        }
-        else
-        {
-            // Set post-evo sprite growth
-            if (gTasks[taskId].tPostEvoScale < MON_MAX_SCALE - gTasks[taskId].tScaleSpeed)
-            {
-                gTasks[taskId].tPostEvoScale += gTasks[taskId].tScaleSpeed;
-            }
-            else
-            {
-                gTasks[taskId].tPostEvoScale = MON_MAX_SCALE;
-                numSpritesFinished++;
-            }
-
-            // Set pre-evo sprite shrink
-            if (gTasks[taskId].tPreEvoScale > MON_MIN_SCALE + gTasks[taskId].tScaleSpeed)
-            {
-                gTasks[taskId].tPreEvoScale  -= gTasks[taskId].tScaleSpeed;
-            }
-            else
-            {
-                gTasks[taskId].tPreEvoScale = MON_MIN_SCALE;
-                numSpritesFinished++;
-            }
-        }
-
-        // Grow/shrink pre-evo sprite
-        oamMatrixArg = 65536 / gTasks[taskId].tPreEvoScale;
-        SetOamMatrix(MATRIX_PRE_EVO, oamMatrixArg, 0, 0, oamMatrixArg);
-
-        // Grow/shrink post-evo sprite
-        oamMatrixArg = 65536 / gTasks[taskId].tPostEvoScale;
-        SetOamMatrix(MATRIX_POST_EVO, oamMatrixArg, 0, 0, oamMatrixArg);
-
-        // Both sprites have reached their size extreme
-        if (numSpritesFinished == 2)
-            gTasks[taskId].func = Task_CycleEvolutionMonSprite_TryEnd;
-    }
-}
-
-static void EndOnPostEvoMon(u8 taskId)
-{
-    gSprites[gTasks[taskId].tPreEvoSpriteId].oam.affineMode = ST_OAM_AFFINE_OFF;
-    gSprites[gTasks[taskId].tPreEvoSpriteId].oam.matrixNum = 0;
-    gSprites[gTasks[taskId].tPreEvoSpriteId].invisible = TRUE;
-
-    gSprites[gTasks[taskId].tPostEvoSpriteId].oam.affineMode = ST_OAM_AFFINE_OFF;
-    gSprites[gTasks[taskId].tPostEvoSpriteId].oam.matrixNum = 0;
-    gSprites[gTasks[taskId].tPostEvoSpriteId].invisible = FALSE;
-
-    DestroyTask(taskId);
-}
-
-static void EndOnPreEvoMon(u8 taskId)
-{
-    gSprites[gTasks[taskId].tPreEvoSpriteId].oam.affineMode = ST_OAM_AFFINE_OFF;
-    gSprites[gTasks[taskId].tPreEvoSpriteId].oam.matrixNum = 0;
-    gSprites[gTasks[taskId].tPreEvoSpriteId].invisible = FALSE;
-
-    gSprites[gTasks[taskId].tPostEvoSpriteId].oam.affineMode = ST_OAM_AFFINE_OFF;
-    gSprites[gTasks[taskId].tPostEvoSpriteId].oam.matrixNum = 0;
-    gSprites[gTasks[taskId].tPostEvoSpriteId].invisible = TRUE;
-
-    DestroyTask(taskId);
-}

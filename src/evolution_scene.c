@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_evolution.h"
 #include "tourmaline_lang.h"
 #include "malloc.h"
 #include "battle.h"
@@ -48,7 +49,6 @@ struct EvoInfo
 };
 
 static EWRAM_DATA struct EvoInfo *sEvoStructPtr = NULL;
-static EWRAM_DATA u16 *sBgAnimPal = NULL;
 
 COMMON_DATA void (*gCB2_AfterEvolution)(void) = NULL;
 
@@ -66,88 +66,9 @@ static void EvoScene_DoMonAnimAndCry(u8 monSpriteId, enum Species speciesId);
 static bool32 EvoScene_IsMonAnimFinished(u8 monSpriteId);
 static void StartBgAnimation(bool8 isLink);
 static void StopBgAnimation(void);
-static void Task_AnimateBg(u8 taskId);
 static void RestoreBgAfterAnim(void);
 
-static const u16 sUnusedPal1[] = INCGFX_U16("graphics/evolution_scene/unused_1.pal", ".gbapal");
-static const u32 sBgAnim_Gfx[] = INCGFX_U32("graphics/evolution_scene/bg.png", ".4bpp.smol");
-static const u32 sBgAnim_Inner_Tilemap[] = INCGFX_U32("graphics/evolution_scene/bg_inner.bin", ".smolTM");
-static const u32 sBgAnim_Outer_Tilemap[] = INCGFX_U32("graphics/evolution_scene/bg_outer.bin", ".smolTM");
-static const u16 sBgAnim_Intro_Pal[] = INCGFX_U16("graphics/evolution_scene/bg_anim_intro.pal", ".gbapal");
-static const u16 sUnusedPal2[] = INCGFX_U16("graphics/evolution_scene/unused_2.pal", ".gbapal");
-static const u16 sUnusedPal3[]  = INCGFX_U16("graphics/evolution_scene/unused_3.pal", ".gbapal");
-static const u16 sUnusedPal4[] = INCGFX_U16("graphics/evolution_scene/unused_4.pal", ".gbapal");
-static const u16 sBgAnim_Pal[] = INCGFX_U16("graphics/evolution_scene/bg_anim.pal", ".gbapal");
-
 static const u8 sText_ShedinjaJapaneseName[] = _("ヌケニン");
-
-// The below table is used by Task_UpdateBgPalette to control the speed at which the bg color updates.
-// The first two values are indexes into sBgAnim_PalIndexes (indirectly, via sBgAnimPal), and are
-// the start and end of the range of colors in sBgAnim_PalIndexes it will move through incrementally
-// before starting over. It will repeat this cycle x number of times, where x = the 3rd value,
-// delaying each increment by y, where y = the 4th value.
-// Once it has cycled x number of times, it will move to the next array in this table.
-static const u8 sBgAnim_PaletteControl[][4] =
-{
-    {  0, 12, 1, 6 },
-    { 13, 36, 5, 2 },
-    { 13, 24, 1, 2 },
-    { 37, 49, 1, 6 },
-};
-
-// Indexes into sBgAnim_Pal, 0 is black, transitioning to a bright light blue (172, 213, 255) at 13
-static const u8 sBgAnim_PalIndexes[][16] = {
-    {  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  0,  0 },
-    {  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  2,  0,  0 },
-    {  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  2,  3,  0,  0 },
-    {  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  2,  3,  4,  0,  0 },
-    {  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  2,  3,  4,  5,  0,  0 },
-    {  0,  0,  0,  0,  0,  0,  0,  0,  1,  2,  3,  4,  5,  6,  0,  0 },
-    {  0,  0,  0,  0,  0,  0,  0,  1,  2,  3,  4,  5,  6,  7,  0,  0 },
-    {  0,  0,  0,  0,  0,  0,  1,  2,  3,  4,  5,  6,  7,  8,  0,  0 },
-    {  0,  0,  0,  0,  0,  1,  2,  3,  4,  5,  6,  7,  8,  9,  0,  0 },
-    {  0,  0,  0,  0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10,  0,  0 },
-    {  0,  0,  0,  1,  2,  3,  4,  5,  6,  7,  8,  9,  0, 11,  0,  0 },
-    {  0,  0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12,  0,  0 },
-    {  0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13,  0,  0 },
-    {  0,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 12,  0,  0 },
-    {  0,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 12, 11,  0,  0 },
-    {  0,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 12, 11, 10,  0,  0 },
-    {  0,  5,  6,  7,  8,  9, 10, 11, 12, 13, 12, 11, 10,  9,  0,  0 },
-    {  0,  6,  7,  8,  9, 10, 11, 12, 13, 12, 11, 10,  9,  8,  0,  0 },
-    {  0,  7,  8,  9, 10, 11, 12, 13, 12, 11, 10,  9,  8,  7,  0,  0 },
-    {  0,  8,  9, 10, 11, 12, 13, 12, 11, 10,  9,  8,  7,  6,  0,  0 },
-    {  0,  9, 10, 11, 12, 13, 12, 11, 10,  9,  8,  7,  6,  5,  0,  0 },
-    {  0, 10, 11, 12, 13, 12, 11, 10,  9,  8,  7,  6,  5,  4,  0,  0 },
-    {  0, 11, 12, 13, 12, 11, 10,  9,  8,  7,  6,  5,  4,  3,  0,  0 },
-    {  0, 12, 13, 12, 11, 10,  9,  8,  7,  6,  5,  4,  3,  2,  0,  0 },
-    {  0, 13, 12, 11, 10,  9,  8,  7,  6,  5,  4,  3,  2,  1,  0,  0 },
-    {  0, 12, 11, 10,  9,  8,  7,  6,  5,  4,  3,  2,  1,  2,  0,  0 },
-    {  0, 11, 10,  9,  8,  7,  6,  5,  4,  3,  2,  1,  2,  3,  0,  0 },
-    {  0, 10,  9,  8,  7,  6,  5,  4,  3,  2,  1,  2,  3,  4,  0,  0 },
-    {  0,  9,  8,  7,  6,  5,  4,  3,  2,  1,  2,  3,  4,  5,  0,  0 },
-    {  0,  8,  7,  6,  5,  4,  3,  2,  1,  2,  3,  4,  5,  6,  0,  0 },
-    {  0,  7,  6,  5,  4,  3,  2,  1,  2,  3,  4,  5,  6,  7,  0,  0 },
-    {  0,  6,  5,  4,  3,  2,  1,  2,  3,  4,  5,  6,  7,  8,  0,  0 },
-    {  0,  5,  4,  3,  2,  1,  2,  3,  4,  5,  6,  7,  8,  9,  0,  0 },
-    {  0,  4,  3,  2,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10,  0,  0 },
-    {  0,  3,  2,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11,  0,  0 },
-    {  0,  2,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12,  0,  0 },
-    {  0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13,  0,  0 },
-    {  0, 12, 11, 10,  9,  8,  7,  6,  5,  4,  3,  2,  1,  0,  0,  0 },
-    {  0, 11, 10,  9,  8,  7,  6,  5,  4,  3,  2,  1,  0,  0,  0,  0 },
-    {  0, 10,  9,  8,  7,  6,  5,  4,  3,  2,  1,  0,  0,  0,  0,  0 },
-    {  0,  9,  8,  7,  6,  5,  4,  3,  2,  1,  0,  0,  0,  0,  0,  0 },
-    {  0,  8,  7,  6,  5,  4,  3,  2,  1,  0,  0,  0,  0,  0,  0,  0 },
-    {  0,  7,  6,  5,  4,  3,  2,  1,  0,  0,  0,  0,  0,  0,  0,  0 },
-    {  0,  6,  5,  4,  3,  2,  1,  0,  0,  0,  0,  0,  0,  0,  0,  0 },
-    {  0,  5,  4,  3,  2,  1,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0 },
-    {  0,  4,  3,  2,  1,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0 },
-    {  0,  3,  2,  1,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0 },
-    {  0,  2,  1,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0 },
-    {  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0 },
-    {  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0 }
-};
 
 static void CB2_BeginEvolutionScene(void)
 {
@@ -290,6 +211,7 @@ void EvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool32 can
     gSprites[id].invisible = TRUE;
 
     LoadEvoSparkleSpriteAndPal();
+    TmEvoFx_LoadColors(postEvoSpecies, isShiny);
 
     sEvoStructPtr->evoTaskId = id = CreateTask(Task_EvolutionScene, 0);
     gTasks[id].tState = 0;
@@ -507,6 +429,7 @@ void TradeEvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, u8 pr
     gSprites[id].invisible = TRUE;
 
     LoadEvoSparkleSpriteAndPal();
+    TmEvoFx_LoadColors(postEvoSpecies, isShiny);
 
     sEvoStructPtr->evoTaskId = id = CreateTask(Task_TradeEvolutionScene, 0);
     gTasks[id].tState = 0;
@@ -648,7 +571,7 @@ enum {
     MVSTATE_RETRY_AFTER_HM,
 };
 
-// Task data from CycleEvolutionMonSprite
+// Task data from TmEvoFx_Spin
 #define tEvoStopped data[8]
 
 static void Task_EvolutionScene(u8 taskId)
@@ -730,7 +653,7 @@ static void Task_EvolutionScene(u8 taskId)
     case EVOSTATE_CYCLE_MON_SPRITE: // launch task that flashes pre evo with post evo sprites
         if (!gTasks[sEvoGraphicsTaskId].isActive)
         {
-            sEvoGraphicsTaskId = CycleEvolutionMonSprite(sEvoStructPtr->preEvoSpriteId, sEvoStructPtr->postEvoSpriteId);
+            sEvoGraphicsTaskId = TmEvoFx_Spin(sEvoStructPtr->preEvoSpriteId, sEvoStructPtr->postEvoSpriteId);
             gTasks[taskId].tState++;
         }
         break;
@@ -784,6 +707,7 @@ static void Task_EvolutionScene(u8 taskId)
             StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_CongratsPkmnEvolved, gText_CongratsPkmnEvolved_De));
             BattlePutTextOnWindow(gStringVar4, B_WIN_MSG);
             PlayBGM(MUS_EVOLVED);
+            TmEvoFx_Glitter();
             gTasks[taskId].tState++;
             SetMonData(mon, MON_DATA_SPECIES, (void *)(&gTasks[taskId].tPostEvoSpecies));
             SetMonData(mon, MON_DATA_EVOLUTION_TRACKER, &zero);
@@ -1165,7 +1089,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
     case T_EVOSTATE_CYCLE_MON_SPRITE:
         if (!gTasks[sEvoGraphicsTaskId].isActive)
         {
-            sEvoGraphicsTaskId = CycleEvolutionMonSprite(sEvoStructPtr->preEvoSpriteId, sEvoStructPtr->postEvoSpriteId);
+            sEvoGraphicsTaskId = TmEvoFx_Spin(sEvoStructPtr->preEvoSpriteId, sEvoStructPtr->postEvoSpriteId);
             gTasks[taskId].tState++;
         }
         break;
@@ -1199,7 +1123,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
         if (IsSEPlaying())
         {
             // Restore bg, do mon anim/cry
-            Free(sBgAnimPal);
+            TmEvoFx_StopVortex();
             EvoScene_DoMonAnimAndCry(sEvoStructPtr->postEvoSpriteId, gTasks[taskId].tPostEvoSpecies);
             memcpy(&gPlttBufferUnfaded[BG_PLTT_ID(2)], sEvoStructPtr->savedPalette, sizeof(sEvoStructPtr->savedPalette));
             gTasks[taskId].tState++;
@@ -1212,6 +1136,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
             StringExpandPlaceholders(gStringVar4, TM_TEXT(gText_CongratsPkmnEvolved, gText_CongratsPkmnEvolved_De));
             DrawTextOnTradeWindow(0, gStringVar4, 1);
             PlayFanfare(MUS_EVOLVED);
+            TmEvoFx_Glitter();
             gTasks[taskId].tState++;
             SetMonData(mon, MON_DATA_SPECIES, (&gTasks[taskId].tPostEvoSpecies));
             SetMonData(mon, MON_DATA_EVOLUTION_TRACKER, &zero);
@@ -1514,203 +1439,32 @@ static void VBlankCB_TradeEvolutionScene(void)
     ScanlineEffect_InitHBlankDmaTransfer();
 }
 
-#define tCycleTimer   data[0]
-#define tPalStage     data[1]
-#define tControlStage data[2]
-#define tNumCycles    data[3]
-#define tStartTimer   data[5]
-#define tPaused       data[6]
-
-// See comments above sBgAnim_PaletteControl
-#define START_PAL sBgAnim_PaletteControl[tControlStage][0]
-#define END_PAL   sBgAnim_PaletteControl[tControlStage][1]
-#define CYCLES    sBgAnim_PaletteControl[tControlStage][2]
-#define DELAY     sBgAnim_PaletteControl[tControlStage][3]
-
-// Cycles the background through a set range of palettes in a series
-// of stages, each stage having a different palette range and timing
-static void Task_UpdateBgPalette(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-
-    if (tPaused)
-        return;
-    if (tStartTimer++ < 20)
-        return;
-
-    if (tCycleTimer++ > DELAY)
-    {
-        if (END_PAL == tPalStage)
-        {
-            // Reached final palette in current stage, completed a 'cycle'
-            // If this is the final cycle for this stage, move to the next stage
-            tNumCycles++;
-            if (tNumCycles == CYCLES)
-            {
-                tNumCycles = 0;
-                tControlStage++;
-            }
-            tPalStage = START_PAL;
-        }
-        else
-        {
-            // Haven't reached final palette in current stage, load the current palette
-            LoadPalette(&sBgAnimPal[tPalStage * 16], BG_PLTT_ID(10), PLTT_SIZE_4BPP);
-            tCycleTimer = 0;
-            tPalStage++;
-        }
-    }
-
-    if (tControlStage == (int)ARRAY_COUNT(sBgAnim_PaletteControl[0]))
-        DestroyTask(taskId);
-}
-
-#undef tCycleTimer
-#undef tPalStage
-#undef tControlStage
-#undef tNumCycles
-#undef tStartTimer
-#undef START_PAL
-#undef END_PAL
-#undef CYCLES
-#undef DELAY
-
-#define tIsLink data[2]
-
-static void CreateBgAnimTask(bool8 isLink)
-{
-    u8 taskId = CreateTask(Task_AnimateBg, 7);
-
-    if (!isLink)
-        gTasks[taskId].tIsLink = FALSE;
-    else
-        gTasks[taskId].tIsLink = TRUE;
-}
-
-static void Task_AnimateBg(u8 taskId)
-{
-    u16 *outer_X, *outer_Y;
-
-    u16 *inner_X = &gBattle_BG1_X;
-    u16 *inner_Y = &gBattle_BG1_Y;
-
-    if (!gTasks[taskId].tIsLink)
-    {
-        outer_X = &gBattle_BG2_X;
-        outer_Y = &gBattle_BG2_Y;
-    }
-    else
-    {
-        outer_X = &gBattle_BG3_X;
-        outer_Y = &gBattle_BG3_Y;
-    }
-
-    gTasks[taskId].data[0] = (gTasks[taskId].data[0] + 5) & 0xFF;
-    gTasks[taskId].data[1] = (gTasks[taskId].data[0] + 0x80) & 0xFF;
-
-    *inner_X = Cos(gTasks[taskId].data[0], 4) + 8;
-    *inner_Y = Sin(gTasks[taskId].data[0], 4) + 16;
-
-    *outer_X = Cos(gTasks[taskId].data[1], 4) + 8;
-    *outer_Y = Sin(gTasks[taskId].data[1], 4) + 16;
-
-    if (!FuncIsActiveTask(Task_UpdateBgPalette))
-    {
-        DestroyTask(taskId);
-
-        *inner_X = 0;
-        *inner_Y = 0;
-
-        *outer_X = 256;
-        *outer_Y = 0;
-    }
-}
-
-#undef tIsLink
-
-static void InitMovingBgPalette(u16 *palette)
-{
-    s32 i, j;
-
-    for (i = 0; i < (int)ARRAY_COUNT(sBgAnim_PalIndexes); i++)
-    {
-        for (j = 0; j < 16; j++)
-        {
-            palette[i * 16 + j] = sBgAnim_Pal[sBgAnim_PalIndexes[i][j]];
-        }
-    }
-}
-
 static void StartBgAnimation(bool8 isLink)
 {
-    u8 innerBgId, outerBgId;
-
-    sBgAnimPal = AllocZeroed(0x640);
-    InitMovingBgPalette(sBgAnimPal);
-
-    if (!isLink)
-        innerBgId = 1, outerBgId = 2;
-    else
-        innerBgId = 1, outerBgId = 3;
-
-    LoadPalette(sBgAnim_Intro_Pal, BG_PLTT_ID(10), PLTT_SIZE_4BPP);
-
-    DecompressAndLoadBgGfxUsingHeap(1, sBgAnim_Gfx, FALSE, 0, 0);
-    CopyToBgTilemapBuffer(innerBgId, sBgAnim_Inner_Tilemap, 0, 0);
-    CopyToBgTilemapBuffer(outerBgId, sBgAnim_Outer_Tilemap, 0, 0);
-    CopyBgTilemapBufferToVram(innerBgId);
-    CopyBgTilemapBufferToVram(outerBgId);
-
+    TmEvoFx_StartVortex(isLink);
     if (!isLink)
     {
-        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG1 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG2);
-        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(8, 8));
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_BG2_ON | DISPCNT_BG1_ON | DISPCNT_BG0_ON | DISPCNT_OBJ_1D_MAP);
-
-        SetBgAttribute(innerBgId, BG_ATTR_PRIORITY, 2);
-        SetBgAttribute(outerBgId, BG_ATTR_PRIORITY, 2);
-
+        SetBgAttribute(1, BG_ATTR_PRIORITY, 2);
+        SetBgAttribute(2, BG_ATTR_PRIORITY, 2);
         ShowBg(1);
         ShowBg(2);
     }
     else
     {
-        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG1 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG3);
-        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(8, 8));
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_BG3_ON | DISPCNT_BG1_ON | DISPCNT_BG0_ON | DISPCNT_OBJ_1D_MAP);
     }
-
-    CreateTask(Task_UpdateBgPalette, 5);
-    CreateBgAnimTask(isLink);
 }
-
-static void UNUSED PauseBgPaletteAnim(void)
-{
-    u8 taskId = FindTaskIdByFunc(Task_UpdateBgPalette);
-
-    if (taskId != TASK_NONE)
-        gTasks[taskId].tPaused = TRUE;
-
-    FillPalette(RGB_BLACK, BG_PLTT_ID(10), PLTT_SIZE_4BPP);
-}
-
-#undef tPaused
 
 static void StopBgAnimation(void)
 {
-    u8 taskId;
-
-    if ((taskId = FindTaskIdByFunc(Task_UpdateBgPalette)) != TASK_NONE)
-        DestroyTask(taskId);
-    if ((taskId = FindTaskIdByFunc(Task_AnimateBg)) != TASK_NONE)
-        DestroyTask(taskId);
-
-    FillPalette(RGB_BLACK, BG_PLTT_ID(10), PLTT_SIZE_4BPP);
+    TmEvoFx_StopVortex();
     RestoreBgAfterAnim();
 }
 
 static void RestoreBgAfterAnim(void)
 {
+    TmEvoFx_StopVortex();
     SetGpuReg(REG_OFFSET_BLDCNT, 0);
     gBattle_BG1_X = 0;
     gBattle_BG1_Y = 0;
@@ -1718,7 +1472,6 @@ static void RestoreBgAfterAnim(void)
     SetBgAttribute(1, BG_ATTR_PRIORITY, GetBattleBgTemplateData(1, 5));
     SetBgAttribute(2, BG_ATTR_PRIORITY, GetBattleBgTemplateData(2, 5));
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_BG3_ON | DISPCNT_BG0_ON | DISPCNT_OBJ_1D_MAP);
-    Free(sBgAnimPal);
 }
 
 static void EvoScene_DoMonAnimAndCry(u8 monSpriteId, enum Species speciesId)
