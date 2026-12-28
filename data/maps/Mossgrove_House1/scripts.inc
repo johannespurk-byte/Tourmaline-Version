@@ -2,22 +2,153 @@ Mossgrove_House1_MapScripts::
 	.byte 0
 
 Mossgrove_House1_EventScript_Carver::
-	msgbox Mossgrove_House1_Text_Carver, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_unset FLAG_BADGE01_GET, Mossgrove_House1_EventScript_CarverCarves
+	goto_if_defeated TRAINER_ISLE_RABAN, Mossgrove_House1_EventScript_RabanBeaten
+	setspeaker SP_NAME_RABAN
+	msgbox Mossgrove_House1_Text_RabanBadge, MSGBOX_DEFAULT
+	setspeaker SP_NAME_RABAN
+	msgbox Mossgrove_House1_Text_RabanSerica, MSGBOX_DEFAULT
+	setspeaker SP_NAME_RABAN
+	msgbox Mossgrove_House1_Text_RabanAsks, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Mossgrove_House1_EventScript_RabanWaits
+	setspeaker SP_NAME_RABAN
+	msgbox Mossgrove_House1_Text_RabanBegins, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_ISLE_RABAN, Mossgrove_House1_Text_RabanDefeat
+	lock
+	setspeaker SP_NAME_RABAN
+	msgbox Mossgrove_House1_Text_RabanSecret, MSGBOX_DEFAULT
+	closemessage
+	playfanfare MUS_HEAL
+	special HealPlayerParty
+	waitfanfare
+Mossgrove_House1_EventScript_RabanBeaten::
+	call_if_unset FLAG_RECEIVED_RABAN_GIFT, Mossgrove_House1_EventScript_RabanGives
+	goto_if_ge VAR_CORALIA_NIGHT, 4, Mossgrove_House1_EventScript_RabanProud
+	setspeaker SP_NAME_RABAN
+	msgbox Mossgrove_House1_Text_RabanAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_House1_EventScript_RabanGives::
+	setspeaker SP_NAME_RABAN
+	msgbox Mossgrove_House1_Text_RabanGives, MSGBOX_DEFAULT
+	giveitem ITEM_SHARP_BEAK
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	setflag FLAG_RECEIVED_RABAN_GIFT
+	return
+
+Mossgrove_House1_EventScript_RabanProud::
+	setspeaker SP_NAME_RABAN
+	msgbox Mossgrove_House1_Text_RabanProud, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_House1_EventScript_RabanWaits::
+	setspeaker SP_NAME_RABAN
+	msgbox Mossgrove_House1_Text_RabanWaits, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_House1_EventScript_CarverCarves::
+	msgbox Mossgrove_House1_Text_Carver, MSGBOX_DEFAULT
+	release
 	end
 
 Mossgrove_House1_EventScript_Boy::
 	msgbox Mossgrove_House1_Text_Boy, MSGBOX_NPC
 	end
 
+Mossgrove_House1_Text_RabanBadge:
+	tm_de 674
+	.string "Is that the SILK BADGE? Let me see…\p"
+	.string "Mine were made of wood. I carved\n"
+	.string "them myself, back when I was still\l"
+	.string "the LEADER of this GYM. I'm RABAN.\l"
+	.string "CORVIN is my grandson.$"
+
+Mossgrove_House1_Text_RabanSerica:
+	tm_de 680
+	.string "SERICA learned from me. She wove\n"
+	.string "her very first net between my chair\l"
+	.string "legs. I was sitting on the chair.\p"
+	.string "ETERNIA has eighteen GYMS, one for\n"
+	.string "each type. I've seen them all. Only\l"
+	.string "this one lies out here in the\l"
+	.string "middle of the sea.$"
+
+Mossgrove_House1_Text_RabanAsks:
+	tm_de 673
+	.string "My old birds haven't flown in\n"
+	.string "years. They keep looking at you,\l"
+	.string "though.\p"
+	.string "Would you do an old man the favour\n"
+	.string "of a battle?$"
+
+Mossgrove_House1_Text_RabanBegins:
+	tm_de 675
+	.string "Then open the window, my child!\n"
+	.string "It's going to get windy in here!$"
+
+Mossgrove_House1_Text_RabanDefeat:
+	tm_de 676
+	.string "Hahaha! I had almost forgotten how\n"
+	.string "good that feels!$"
+
+Mossgrove_House1_Text_RabanSecret:
+	tm_de 679
+	.string "CORVIN believes I never lost a\n"
+	.string "battle. That's why he thinks he\l"
+	.string "mustn't lose, either.\p"
+	.string "The truth is: I lost two hundred\n"
+	.string "and twelve times. I carved a notch\l"
+	.string "for each one. Up there, on the\l"
+	.string "beam!\p"
+	.string "I've never told him. I was too\n"
+	.string "proud. An old fool, that's what I\l"
+	.string "am.$"
+
+Mossgrove_House1_Text_RabanGives:
+	tm_de 677
+	.string "Take this. It belonged to my very\n"
+	.string "first bird. It lost with me two\l"
+	.string "hundred and twelve times and never\l"
+	.string "complained once.$"
+
+Mossgrove_House1_Text_RabanAfter:
+	tm_de 672
+	.string "A rival is a friend who doesn't let\n"
+	.string "you sleep. Look after my grandson,\l"
+	.string "will you?\p"
+	.string "And now I'm going to write him a\n"
+	.string "letter. It'll be a long one.$"
+
+Mossgrove_House1_Text_RabanProud:
+	tm_de 678
+	.string "CORVIN was here before he left. He\n"
+	.string "looked at the beam for a long time\l"
+	.string "and counted all the notches.\p"
+	.string "Then he carved three of his own\n"
+	.string "next to them. And he laughed,\l"
+	.string "{PLAYER}. He laughed!$"
+
+Mossgrove_House1_Text_RabanWaits:
+	tm_de 681
+	.string "Come back when you have time. I'll\n"
+	.string "oil the hinges of my SKARMORY until\l"
+	.string "then.$"
+
 Mossgrove_House1_Text_Carver:
-	tm_de 572
+	tm_de 671
 	.string "I carve POKéMON out of fallen\n"
 	.string "branches. The one over there was\l"
 	.string "supposed to be a TORCHIC.\p"
 	.string "Now it's a chair.$"
 
 Mossgrove_House1_Text_Boy:
-	tm_de 571
+	tm_de 670
 	.string "Our door always creaks. Grandpa\n"
 	.string "says that's the wood telling\l"
 	.string "stories.$"

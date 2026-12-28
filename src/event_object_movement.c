@@ -18,6 +18,7 @@
 #include "field_player_avatar.h"
 #include "field_weather.h"
 #include "fieldmap.h"
+#include "tourmaline_island.h"
 #include "follower_npc.h"
 #include "follower_helper.h"
 #include "gpu_regs.h"
@@ -2802,7 +2803,7 @@ void UpdateLightSprite(struct Sprite *sprite)
         return;
     }
 
-    if (gTimeOfDay != TIME_NIGHT)
+    if (gTimeOfDay != TIME_NIGHT || Tourmaline_IsNightFireOut())
     {
         sprite->invisible = TRUE;
         return;

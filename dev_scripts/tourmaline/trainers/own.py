@@ -152,9 +152,31 @@ STORY = [
         normal('ISLE_LICHT_4', 'STELLA am WESTSTRAND, nach dem LEUCHTTURM: Mond, Stern und Sonne', head('STELLA', 'Team Licht', 'Licht Grunt F', 'Female', 'Licht', 'Environment: Beach'), 'CLEFAIRY STARYU HELIOPTILE', 18),
     ]),
 
-    ('9. SÜDSTRAND: CORVIN vor der Abfahrt', 'Das Finale der Insel. Signature: LUCARIO, in Extreme als MEGA-LUCARIO.', [corvin_beach(end) for end in PARTNER]),
+    ('9. MOOSHAIN: RABAN, der Großvater von CORVIN', 'Freiwillig, ab dem 1. ORDEN. Alte Vögel. Signature: PANZAERON, in Extreme als MEGA-PANZAERON.', [
+        boss('ISLE_RABAN', 'RABAN: war vor SERICA der ARENALEITER',
+             head('RABAN', 'Expert', 'Expert M', 'Male', 'Intense', 'Mugshot: Green', 'Environment: Building',
+                  "Text Start: RABAN: Up into the air, you old\\nfeather dusters! | RABAN: Hoch in die Luft,\\nihr alten Staubwedel!",
+                  "Text Last Pokemon: RABAN: SKARMORY, my old one.\\nOne more time! | RABAN: PANZAERON, mein Alter.\\nEin letztes Mal noch!",
+                  "Text Mega: RABAN: Off with the rust,\\nSKARMORY! | RABAN: Runter mit dem Rost,\\nPANZAERON!", ai=ACE), 19,
+             'HOOTHOOT STARAVIA FLETCHINDER TRUMBEAK SKARMORY',
+             'HOOTHOOT STARAVIA FLETCHINDER TRUMBEAK SWABLU_ETERNIA SKARMORY',
+             'NOCTOWL STARAVIA FLETCHINDER TRUMBEAK ALTARIA SKARMORY@SKARMORITE'),
+    ]),
 
-    ('10. FESTLAND: der Strand von PALMERA', '', [
+    ('10. SÜDSTRAND: die letzte Nacht am Lagerfeuer', 'TEAM ETERNITY zeigt sich zum ersten Mal. Verlieren ist erlaubt. Signature: ZOBIRIS (frisst Edelsteine), in Extreme als MEGA-ZOBIRIS.', [
+        boss('ISLE_NYX', 'NYX, VORSTAND von TEAM ETERNITY: was in der Nacht wach ist',
+             head('NYX', 'Eternity Admin', 'Eternity Admin', 'Female', 'Eternity', 'Mugshot: Purple', 'Environment: Eternity',
+                  "Text Start: NYX: Listen… how quiet\\nit is without light. | NYX: Hör mal… wie still\\nes ist ohne Licht.",
+                  "Text Last Pokemon: NYX: SABLEYE smells the\\nTOURMALINE on you! | NYX: ZOBIRIS riecht den\\nTURMALIN an dir!",
+                  "Text Mega: NYX: Open your gem, SABLEYE.\\nDevour the light! | NYX: Öffne dein Juwel, ZOBIRIS.\\nFriss das Licht!", ai=ACE), 19,
+             'HOUNDOUR MISDREAVUS DUSKULL GASTLY SABLEYE',
+             'HOUNDOUR MISDREAVUS DUSKULL GASTLY UMBREON SABLEYE',
+             'HOUNDOOM MISDREAVUS DUSKULL HAUNTER UMBREON SABLEYE@SABLENITE'),
+    ]),
+
+    ('11. SÜDSTRAND: CORVIN vor der Abfahrt', 'Das Finale der Insel. Signature: LUCARIO, in Extreme als MEGA-LUCARIO.', [corvin_beach(end) for end in PARTNER]),
+
+    ('12. FESTLAND: der Strand von PALMERA', '', [
         normal('PALMERA_LENI', 'LENI: ihre Sandburg', head('LENI', 'Tuber F', 'Tuber F', 'Female', 'Female'), 'SHELLOS_WEST CORPHISH SANDYGAST', 17),
         normal('PALMERA_RICO', 'RICO: ist von der Insel hergeschwommen', head('RICO', 'Swimmer M', 'Swimmer M', 'Male', 'Swimmer'), 'HORSEA WAILMER_ETERNIA BUIZEL', 18),
         normal('PALMERA_MARISOL', 'MARISOL: tanzt. Sie spricht von CHOREOGEL', head('MARISOL', 'Beauty', 'Beauty', 'Female', 'Female'), 'SALANDIT PETILIL ORICORIO', 18),
@@ -218,7 +240,21 @@ CHARGE = "HELIO: The lamp turns once more.\\nCharge up! | HELIO: Die Lampe dreht
 WORKED = "CORVIN: That is exactly how\\nI worked it out! | CORVIN: Genau so habe ich\\nes ausgerechnet!"
 TRUST = "CORVIN: Forget the plan!\\nI trust you, LUCARIO! | CORVIN: Vergiss den Plan!\\nIch vertraue dir, LUCARIO!"
 
+RUST = "RABAN: You rust, you rest!\\nSpread your wings! | RABAN: Wer rastet, der rostet!\\nBreite die Flügel aus!"
+NOTCH = "RABAN: That will not be notch\\ntwo hundred and thirteen! | RABAN: Das wird nicht Kerbe\\nzweihundertdreizehn!"
+DARKER = "NYX: The brighter you burn,\\nthe longer your shadow! | NYX: Je heller du brennst, desto\\nlänger wird dein Schatten!"
+DREAMS = "NYX: HE is dreaming of you.\\nDo you hear HIM? | NYX: ER träumt von dir.\\nHörst du IHN?"
+
 BATTLE = {
+    ('ISLE_RABAN', 'Normal'): {'SIGNATURE': phase(50, RUST, 'Heal 10 / Tailwind 3')},
+    ('ISLE_RABAN', 'Hard'): {'': ['Lead: Best'], 'SIGNATURE': phase(50, RUST, 'Heal 20 / Tailwind 3', '+1 Atk')},
+    ('ISLE_RABAN', 'Extreme'): {'': ['Lead: Best'], 'SIGNATURE': last_stand("SKARMORY creaks in every hinge…\\nand does not fall! | PANZAERON quietscht in allen\\nScharnieren… und fällt nicht!")
+                                + phase(60, RUST, 'Heal 15 / Tailwind 3', '+1 Atk') + phase(25, NOTCH, 'Reflect 3 / Light Screen 3')},
+    ('ISLE_NYX', 'Normal'): {'SIGNATURE': phase(50, DARKER, 'Heal 10', '+1 SpD')},
+    ('ISLE_NYX', 'Hard'): {'': ['Every Turns: 5', 'Every Text: ' + DREAMS, 'Every Effects: Eclipse'], 'SIGNATURE': phase(50, DARKER, 'Heal 20 / Cure', '+1 Def')},
+    ('ISLE_NYX', 'Extreme'): {'': ['Every Turns: 4', 'Every Text: ' + DREAMS, 'Every Effects: Eclipse / Heal 6'],
+                              'SIGNATURE': last_stand("SABLEYE's eyes flash.\\nIt refuses to close them! | ZOBIRIS' Augen blitzen auf.\\nEs will sie nicht schließen!")
+                              + phase(60, DARKER, 'Heal 15 / Cure', '+1 Def / +1 SpD') + phase(25, DREAMS, 'Light Screen 3 / Safeguard 3', '+1 Atk')},
     ('ISLE_CORVIN_2', 'Normal'): {'SIGNATURE': phase(50, PLAN_B, 'Focus Energy')},
     ('ISLE_CORVIN_2', 'Hard'): {'': ['Lead: Best'], 'SIGNATURE': phase(50, PLAN_B, 'Heal 15 / Focus Energy', '+1 Spe')},
     ('ISLE_CORVIN_2', 'Extreme'): {'': ['Lead: Best'], 'SIGNATURE': phase(50, PLAN_B, 'Heal 20 / Focus Energy', '+1 Spe')},

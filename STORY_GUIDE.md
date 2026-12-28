@@ -24,7 +24,7 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 
 ### Kapitel 1: Der Traum
 
-1. **Dein Albtraum:** Ein riesiger dunkler Schatten hält dich fest. Dann rettet dich ein warmes Licht: ein König auf einem weißen Ross, um den herum Blumen blühen (**CORONOSPA**).
+1. **Dein Albtraum:** Ein riesiger dunkler Schatten hält dich fest (**ENDYNALOS**, der Name fällt erst in Kapitel 7). Dann rettet dich ein warmes Licht: ein König auf einem weißen Ross, um den herum Blumen blühen (**CORONOSPA**).
 2. **Dein Zimmer:** Du wachst auf. Auf dem Computer liegt eine Mail von PROF. ZEDER.
 3. **Küche:** Frühstück mit MAMA und PAPA. MAMA schenkt dir die **TURBOTRETER** (rennen mit B). PAPA flüstert dir den Geheimcode `BEGINNING` zu.
 4. **Vor der Tür** holt dich LINNEA ab. Ihr geht zusammen ins **LABOR**.
@@ -45,6 +45,12 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 
 **Lohnt sich jetzt:** die drei Häuser im Dorf (Sinelbeeren, Tränke, Sanftglocke), die Strände im Westen und Süden, der LEUCHTTURMWEG im Osten (drei Trainer; der Turm selbst ist noch zu) und der Trainings-Raid **Mega-Ohrdoch** auf der Wiese im Südwesten.
 
+**Kleine Geschichten nebenbei:**
+
+- **ENECO ist weg:** Sobald die Wege offen sind, fehlt das ENECO aus dem Dorf. Es sitzt zitternd neben dem Baumstumpf auf dem INSELPFAD. Zeig ihm den Weg, dann schenkt dir das Mädchen im Dorf einen **Seidenschal**.
+- **KRABBY-RENNEN:** jeden Tag einmal am Strand im Süden, kostenlos. Tippe auf SCHERO, BLUBBER oder FLITZ. Richtig: 3 EP-Bonbons S, falsch: ein Tafelwasser.
+- **Das LOGBUCH von HEDDA**, der ersten Leuchtturmwärterin. Vier Seiten liegen auf der Insel: im **Treibholz** am Strand im Westen, im **Baumstumpf** auf dem INSELPFAD, im **Brunnen** von MOOSHAIN und im Boot **MEERSCHAUM II** am LEUCHTTURMWEG. Hast du alle vier, schenkt dir OLE nach Kapitel 6 eine **Muschelglocke**.
+
 ### Kapitel 3: MOOSHAIN
 
 1. Über den **INSELPFAD** nach Norden und dann nach Osten: fünf Trainer.
@@ -55,7 +61,7 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 
 ### Kapitel 4: Die PFLANZEN-PRÜFUNG
 
-1. Im Haus **ganz unten rechts** im Dorf wohnt **SILVAN**, der HAINWÄCHTER. Er erklärt die TOTEM-POKéMON. **Kampf gegen SILVAN.** Sein Mogelbaum lässt in seiner Phase überall Gras wachsen, das es jede Runde heilt.
+1. Im Haus **ganz unten rechts** im Dorf wohnt **SILVAN**, der HAINWÄCHTER. Er erklärt die TOTEM-POKéMON: In ETERNIA gibt es **18**, eins für jeden Typ, und dazu 18 Haupt-Prüfungen. Auf der Insel gibt es nur diese eine. **Kampf gegen SILVAN.** Sein Mogelbaum lässt in seiner Phase überall Gras wachsen, das es jede Runde heilt.
 2. Danach geben seine zwei TANGELA den Weg in den **BLÜTENWALD** frei, östlich vom Dorf.
 3. Dort findest du die sechs Zutaten und rufst das **Totem-Dressella** (Lösung in [Abschnitt 2](#die-pflanzen-prüfung-im-blütenwald)).
 4. Belohnung: ein **Blattstein** und das **EI des TOTEMS**. Daraus schlüpft ein **schillerndes Lilminip**. Ist kein Platz im Team und in den Boxen, hebt SILVAN es zu Hause auf.
@@ -64,10 +70,12 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 
 1. SERICA ist zurück, die **ARENA VON MOOSHAIN** ist offen (Typ Käfer, Weg in [Abschnitt 2](#die-arena-von-mooshain)).
 2. **Sechs Trainer** halten je einen Faden des Vorhangs. Alle sechs musst du besiegen.
-3. **Kampf gegen SERICA.** Der Kampf beginnt mit einem Klebenetz auf deiner Seite: Eingewechselte Pokémon werden langsamer. Feuer, Flug und Gestein helfen. Ihr Skaraborn hat eine eigene **Phase**: Ist es angeschlagen, heilt es sich etwas und wird stärker.
+3. **Kampf gegen SERICA.** Der Kampf beginnt mit einem Klebenetz auf deiner Seite: Eingewechselte Pokémon werden langsamer. Feuer, Flug und Gestein helfen. Ihr Vivillon hat eine eigene **Phase**: Ist es angeschlagen, heilt es sich etwas und wird zäher oder schneller. Eine Mega-Entwicklung gibt es nur in Extrem.
 4. Belohnung: der **SEIDEN-ORDEN** (getauschte Pokémon gehorchen bis Lv. 20, ZERSCHNEIDER geht außerhalb von Kämpfen) und **TM51 Seidenfalle**.
 
 **Neu mit dem 1. Orden:** Königin Honweisel (Raid, INSELPFAD), Totem-Tropius und Totem-Gengar (beide im BLÜTENWALD, Gengar nur abends und nachts).
+
+**Freiwilliger Kampf: RABAN.** Der alte Schnitzer in MOOSHAIN ist CORVINS Großvater und hat die ARENA früher geleitet. Mit dem Orden in der Tasche fordert er dich heraus (lauter alte Vögel, Signature Panzaeron). Belohnung: ein **Spitzer Schnabel**.
 
 ### Kapitel 6: Der Leuchtturm
 
@@ -75,17 +83,21 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 2. Am Ende des **LEUCHTTURMWEGS** ist die Tür zu. Der Wärter OLE macht nicht auf, nur sein VOLBEAT ist zu hören. **Kampf gegen LINNEA** (ihr Schlapor heilt sich in seiner Phase und wird schneller oder stärker), danach schenkt sie dir eine **Sanftglocke**, und ein greller Blitz lässt das Schloss aufspringen.
 3. OLE ist im **Keller** eingesperrt, den Schlüssel hat jemand auf dem Dach. Es geht sechs Etagen hinauf (Lösungen in [Abschnitt 2](#der-leuchtturm)). VOLBEATS Tee im Erdgeschoss heilt dein Team, LINNEA gibt dir zu jedem Rätsel einen Tipp.
 4. **Auf dem Dach:** die Vorstände **SOLARA** und **HELIO** von **TEAM LICHT**. Sie wollen die Nacht von der Welt vertreiben, damit es keine Albträume mehr gibt. In der Lampe steckt ihr **SONNENSPLITTER**. **Kampf gegen SOLARA**, dann heilt LINNEA dein Team, dann **Kampf gegen HELIO**. Auch die beiden haben Phasen: SOLARAS Sonnfel ruft die Sonne, HELIOS Raichu setzt das Dach unter Strom.
-5. Der Splitter bekommt einen Riss, die beiden fliehen auf einem TROPIUS. Zurück bleibt ein **Sonnenstein**. SOLARA erwähnt **LUMEN**, der längst weiß, wo die anderen Lampen sind.
+5. Der Splitter bekommt einen Riss, die beiden fliehen auf einem TROPIUS. Zurück bleibt ein **Sonnenstein**. SOLARA erwähnt **LUMEN**: Wer das ist, bleibt offen, aber LUMEN weiß, wie man das große Licht findet.
 6. HELIO hat den Kellerschlüssel verloren. Im **Keller** ist OLE frei. Er schenkt dir eine **Großlinse**. Hinter den Kisten liegt der **Starmienit**.
 7. TEAM LICHT hat nach der alten **Seekarte** gefragt. Sie hängt im LABOR.
 
 ### Kapitel 7: Die gestohlene Karte
 
-1. **LABOR:** zu spät, die Karte mit allen Leuchttürmen ist gestohlen. CORVIN ist den Dieben schon nach.
+1. **LABOR:** zu spät, die alte Seekarte ist gestohlen. Sie zeigt den einzigen Weg aufs Festland und **18 seltsame Zeichen**. CORVIN ist den Dieben schon nach.
 2. **Strand im Westen:** CORVIN hat zwei von ihnen gestellt. **Kampf gegen STELLA.** Danach gibt es ein Sternenstück.
-3. **LABOR:** ZEDER zeigt euch die sieben Leuchttürme von ETERNIA. In ihren Lampen stecken Splitter **desselben Kristalls**. Er schickt euch aufs Festland und gibt dir die **Karte** und 5 Hyperbälle.
-4. **Steg am Südstrand:** Abschied von MAMA und PAPA, dann der letzte Kampf auf der Insel: **CORVIN**. Sein Lucario hat auch eine Phase, in Extrem löscht es dabei alle Wertänderungen. Belohnung: **Münzamulett**.
-5. Mit dem Boot geht es nach **PALMERA**.
+3. **LABOR:** Die Insel liegt ganz allein im Meer, mit ihrem einen kleinen Leuchtturm. ETERNIA ist das Festland dahinter. Die 18 Zeichen stehen für die **18 Typen**: Das Blatt ist der BLÜTENWALD, die anderen 17 sind übers Festland verstreut. ZEDER schickt euch dorthin und gibt dir die **Karte** und 5 Hyperbälle.
+4. **Der letzte Abend:** LINNEA wartet am Lagerfeuer am **Südstrand**. Sag JA, dann wird es Nacht, und die ganze Insel feiert Abschied: ZEDER, OLE, SILVAN, SERICA, MAMA und PAPA. Rede mit allen und dann noch einmal mit LINNEA.
+5. **Der Traum:** Ihr drei bleibt am Feuer sitzen und merkt, dass ihr alle denselben Albtraum habt. Dann geht das Feuer aus, und **TEAM ETERNITY** steht am Strand. **Kampf gegen NYX** (Geist und Unlicht, Signature Zobiris). Verlieren ist erlaubt, die Geschichte geht weiter.
+6. **ENDYNALOS** spricht zu euch: Der Schatten sucht das Licht des **TURMALIN**. Da erscheint **CORONOSPA** und vertreibt ihn. Der Kristall ist in zwei Hälften zersprungen, eine hell, eine dunkel. Die 18 Farben dazwischen leben in den 18 TOTEMS weiter. Ihr sollt die Hälften finden. Zurück bleibt **Blendpuder**.
+7. **Am Morgen** wachst du im eigenen Bett auf, mit dem Blendpuder in der Tasche. Es war also echt.
+8. **Steg am Südstrand:** Abschied von MAMA und PAPA, dann der letzte Kampf auf der Insel: **CORVIN**. Sein Lucario hat auch eine Phase, in Extrem löscht es dabei alle Wertänderungen. Belohnung: **Münzamulett**.
+9. Mit dem Boot geht es nach **PALMERA**.
 
 ### Kapitel 8: Das Festland
 
@@ -339,6 +351,46 @@ In den Etagen 1, 3 und 5 steht je ein Mitglied von TEAM LICHT.
 | HELIO | Extrem | Raichu ab 25 % KP | Gewitter (3 Runden), Angriff +1, Verteidigung -1, Sp.-Verteidigung -1 |
 | HELIO | Extrem | Raichu würde besiegt | hält einmal mit 1 KP stand |
 | STELLA | Normal | vor dem Kampf | der Zufall entscheidet, wer beginnt |
+
+#### MOOSHAIN: RABAN, der Großvater von CORVIN
+
+| Trainer | Ort | Stufe | Team mit Level |
+|---|---|---|---|
+| **RABAN** | MOOSHAIN, Haus des Schnitzers | Normal | Hoothoot 18, Staravia 18, Dartignis 18, Trompeck 18, Panzaeron 19 (Sinelbeere) |
+| **RABAN** | MOOSHAIN, Haus des Schnitzers | Schwer | Hoothoot 19 (Fokusgurt), Staravia 19 (Evolith), Dartignis 19 (Leben-Orb), Trompeck 19 (Expertengurt), Eternia-Wablu 19 (Magnet), Panzaeron 20 (Überreste) |
+| **RABAN** | MOOSHAIN, Haus des Schnitzers | Extrem | Noctuh 20 (Überreste), Staravia 20 (Evolith), Dartignis 20 (Fokusgurt), Trompeck 20 (Leben-Orb), Altaria 20 (Tsitrubeere), Panzaeron 21 (Panzaeronit) |
+
+**Besonderheiten im Kampf**
+
+| Trainer | Stufe | Wann | Was passiert |
+|---|---|---|---|
+| RABAN | Normal | Panzaeron ab 50 % KP | heilt sich um 10 %, Rückenwind (3 Runden) |
+| RABAN | Schwer | vor dem Kampf | beginnt mit dem Pokémon, das am besten gegen dein erstes passt |
+| RABAN | Schwer | Panzaeron ab 50 % KP | heilt sich um 20 %, Rückenwind (3 Runden), Angriff +1 |
+| RABAN | Extrem | vor dem Kampf | beginnt mit dem Pokémon, das am besten gegen dein erstes passt |
+| RABAN | Extrem | Panzaeron ab 60 % KP | heilt sich um 15 %, Rückenwind (3 Runden), Angriff +1 |
+| RABAN | Extrem | Panzaeron ab 25 % KP | Reflektor (3 Runden), Lichtschild (3 Runden) |
+| RABAN | Extrem | Panzaeron würde besiegt | hält einmal mit 1 KP stand |
+
+#### SÜDSTRAND: die letzte Nacht am Lagerfeuer
+
+| Trainer | Ort | Stufe | Team mit Level |
+|---|---|---|---|
+| **NYX** | STRAND CORALIA, der letzte Abend | Normal | Hunduster 18, Traunfugil 18, Zwirrlicht 18, Nebulak 18, Zobiris 19 (Sinelbeere) |
+| **NYX** | STRAND CORALIA, der letzte Abend | Schwer | Hunduster 19 (Fokusgurt), Traunfugil 19 (Evolith), Zwirrlicht 19 (Leben-Orb), Nebulak 19 (Expertengurt), Nachtara 19 (Überreste), Zobiris 20 (Tsitrubeere) |
+| **NYX** | STRAND CORALIA, der letzte Abend | Extrem | Hundemon 20 (Leben-Orb), Traunfugil 20 (Evolith), Zwirrlicht 20 (Fokusgurt), Alpollo 20 (Expertengurt), Nachtara 20 (Überreste), Zobiris 21 (Zobirisnit) |
+
+**Besonderheiten im Kampf**
+
+| Trainer | Stufe | Wann | Was passiert |
+|---|---|---|---|
+| NYX | Normal | Zobiris ab 50 % KP | heilt sich um 10 %, Sp.-Verteidigung +1 |
+| NYX | Schwer | alle 5 Runden | Finsternis |
+| NYX | Schwer | Zobiris ab 50 % KP | heilt sich um 20 %, heilt seinen Status, Verteidigung +1 |
+| NYX | Extrem | alle 4 Runden | Finsternis, heilt sich um 6 % |
+| NYX | Extrem | Zobiris ab 60 % KP | heilt sich um 15 %, heilt seinen Status, Verteidigung +1, Sp.-Verteidigung +1 |
+| NYX | Extrem | Zobiris ab 25 % KP | Lichtschild (3 Runden), Bodyguard (3 Runden), Angriff +1 |
+| NYX | Extrem | Zobiris würde besiegt | hält einmal mit 1 KP stand |
 
 #### SÜDSTRAND: CORVIN vor der Abfahrt
 
@@ -746,6 +798,7 @@ Totem-Frosdedje in der gefrorenen Halle. Trifft hart, hält wenig aus und versch
 | Ort | Item | Wie | Feld x, y |
 |---|---|---|---|
 | INSEL CORALIA | Pokéball | liegt da | 5, 15 |
+| INSEL CORALIA | Seidenschal | Geschenk | – |
 | INSEL CORALIA, Haus 1 | 5× Sinelbeere | Geschenk | – |
 | INSEL CORALIA, Haus 2 | 3× Trank | Geschenk | – |
 | INSEL CORALIA, Haus 3 | Sanftglocke | Geschenk | – |
@@ -758,7 +811,10 @@ Totem-Frosdedje in der gefrorenen Halle. Trifft hart, hält wenig aus und versch
 | STRAND CORALIA, Westen | Sternenstück | Geschenk | – |
 | STRAND CORALIA, Süden | Sternenstaub | liegt da | 63, 10 |
 | STRAND CORALIA, Süden | Münzamulett | Geschenk | – |
+| STRAND CORALIA, Süden | Tafelwasser | Geschenk | – |
+| STRAND CORALIA, Süden | 3× EP-Bonbon S | Geschenk | – |
 | STRAND CORALIA, Süden | Perle oder Sternenstaub oder Küstenschale oder Herzschuppe oder Tauchball | Geschenk, jeden Tag eins | – |
+| STRAND CORALIA, der letzte Abend | Blendpuder | Geschenk | – |
 | INSELPFAD | Supertrank | liegt da | 13, 21 |
 | INSELPFAD | Nestball | liegt da | 17, 11 |
 | INSELPFAD | Wundersaat | liegt da | 54, 29 |
@@ -771,6 +827,7 @@ Totem-Frosdedje in der gefrorenen Halle. Trifft hart, hält wenig aus und versch
 | LEUCHTTURMWEG | Sanftglocke | Geschenk | – |
 | MOOSHAIN | PokéVial | Geschenk | – |
 | MOOSHAIN | Sinelbeere oder Pirsifbeere oder Jonagobeere | Geschenk, jeden Tag eins | – |
+| MOOSHAIN, Haus des Schnitzers | Spitzer Schnabel | Geschenk | – |
 | MOOSHAIN, Haus der Oma | Überreste | Geschenk | – |
 | MOOSHAIN, Kräuterladen | 2× Heilpuder | Geschenk | – |
 | MOOSHAIN, MARKT | 2× Schutz | Geschenk | – |
@@ -778,6 +835,7 @@ Totem-Frosdedje in der gefrorenen Halle. Trifft hart, hält wenig aus und versch
 | BLÜTENWALD | Freundesball | liegt da | 34, 35 |
 | BLÜTENWALD | Blattstein | Geschenk | – |
 | ARENA VON MOOSHAIN | TM Seidenfalle | Geschenk | – |
+| LEUCHTTURM, Erdgeschoss | Muschelglocke | Geschenk | – |
 | LEUCHTTURM, 3. Wohnung | Beleber | liegt da | 13, 9 |
 | LEUCHTTURM, 4. Spiegel | Äther | liegt da | 2, 10 |
 | LEUCHTTURM, 5. Signale | Lichtlehm | liegt da | 14, 9 |
@@ -935,17 +993,22 @@ Attacken außerhalb von Kämpfen: ZERSCHNEIDER ab dem 1. Orden, BLITZ 2, ZERTRÜ
 | CORVIN | Rivale, rechnet alles aus. Sein Großvater hat früher die ARENA VON MOOSHAIN geleitet. Signature: Lucario |
 | PROF. ZEDER | POKéMON-PROFESSOR von ETERNIA, erforscht den Schatten |
 | SILVAN | HAINWÄCHTER, leitet die PFLANZEN-PRÜFUNG. Signature: Mogelbaum |
-| SERICA | 1. ARENALEITERIN (Käfer). Signature: Skaraborn |
+| SERICA | 1. ARENALEITERIN (Käfer). Signature: Vivillon |
 | OLE und VOLBEAT | hüten den LEUCHTTURM |
 | SOLARA und HELIO | Vorstände von TEAM LICHT. Signature: Sonnfel und Raichu |
-| LUMEN | wird nur erwähnt, weiß, wo alle Leuchttürme stehen |
+| LUMEN | gehört zu TEAM LICHT, wird bisher nur erwähnt |
+| NYX | Vorstand von TEAM ETERNITY. Signature: Zobiris |
+| RABAN | CORVINS Großvater, Schnitzer, früher ARENALEITER. Signature: Panzaeron |
+| HEDDA | erste Leuchtturmwärterin, hat das LOGBUCH geschrieben |
+| ENDYNALOS | der Schatten aus dem Albtraum, sucht das Licht des TURMALIN |
+| CORONOSPA | der König aus dem Traum, beschützt euch |
 
 **Was die Geschichte noch offen lässt**
 
-- Wem gehört der Schatten aus dem Albtraum, und was hat CORONOSPA damit zu tun?
-- Sieben Leuchttürme, sieben Splitter: von welchem Kristall?
-- Wer ist LUMEN?
-- Was macht TEAM ETERNITY? Es hat schon Figuren und Musik, kommt aber noch nirgends vor.
+- Wo sind die beiden Hälften des TURMALIN?
+- Wer ist LUMEN, und wer führt TEAM ETERNITY an?
+- Was hat TEAM LICHT mit den Splittern vor?
+- Auf dem Festland warten noch 17 ARENEN und 17 Haupt-Prüfungen.
 
 ## 11. Für Entwickler
 

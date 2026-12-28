@@ -7,6 +7,7 @@
 import lighthouse_rooms as rooms
 import make_world as mw
 from mapkit import *
+import stories
 from lab import say, move, movements, WAIT, HEAL_HERE, ME, LEFT, RIGHT, UP, DOWN
 
 NAMES = {'CoraliaIsle_Lighthouse_' + n: n.upper() for n in ('Hall', 'Cellar', 'Engine', 'Oil', 'Home', 'Lenses', 'Signal', 'Lamp')}
@@ -326,8 +327,10 @@ def hall():
 	faceplayer
 	goto_if_unset FLAG_RECEIVED_OLE_LENS, @@_EventScript_OleGives
 	goto_if_ge VAR_CORALIA_TOWER, 14, @@_EventScript_OleTea
-''' + say('OLE', 'OleGoToLab') + '\trelease\n\tend\n\n@@_EventScript_OleTea::\n' + say('OLE', 'OleTea') + HEAL_HERE + r'''	release
+''' + say('OLE', 'OleGoToLab') + '\trelease\n\tend\n\n@@_EventScript_OleTea::\n' + say('OLE', 'OleTea') + HEAL_HERE + r'''	call @@_EventScript_OlePages
+	release
 	end
+''' + stories.OLE_CODE + r'''
 
 @@_EventScript_OleGives::
 	call CoraliaIsle_Lighthouse_Cellar_EventScript_OleLens
@@ -336,7 +339,7 @@ def hall():
 ''' + gate_sign(10, 'CellarClosed', 'CellarOpen') + read('Manual', 'Table', 'Barrels', 'Ship') + movements()
 
 
-HALL_TEXTS = [
+HALL_TEXTS = stories.OLE_TEXTS + [
     ('EmptyChair', "Nobody here… His chair is empty. But look, the tea is still warm! He can't be far away.", "Niemand da… Sein Sessel ist leer. Aber schau, der Tee ist noch warm! Weit kann er nicht sein."),
     ('VolbeatWorried', "VOLBEAT: Volbee! Volbee!\\pIt flies from one staircase to the other and doesn't know where to go first.", "VOLBEAT: Volbii! Volbii!\\pEs schwirrt von einer Treppe zur anderen und weiß nicht, wohin zuerst."),
     ('Knocking', "Knock. Knock. Knock.\\pSomebody is knocking from below!", "Poch. Poch. Poch.\\pVon unten klopft jemand!"),
@@ -431,8 +434,8 @@ CELLAR_TEXTS = [
     ('OleTells', "They were so polite! They even brought cake. TEAM LICHT, they said, wants to drive the darkness out of the world.\\pBut a lighthouse needs the night, I told them. Without the dark, nobody would look for a light.\\pThey didn't like that. And then they asked about the old sea chart.",
      "Sie waren so höflich! Sogar Kuchen haben sie mitgebracht. TEAM LICHT will die Dunkelheit aus der Welt vertreiben, haben sie gesagt.\\pAber ein Leuchtturm braucht die Nacht, habe ich geantwortet. Ohne das Dunkel würde doch niemand nach einem Licht suchen.\\pDas hat ihnen nicht gefallen. Und dann haben sie nach der alten Seekarte gefragt."),
     ('LinneaChart', "The sea chart? But it's hanging in PROF. CEDAR's LAB!", "Die Seekarte? Aber die hängt doch im LABOR von PROF. ZEDER!"),
-    ('OleStone', "All the lighthouses of ETERNIA are marked on it. If they want that, my lamp was only the beginning.\\pOh, and have a look around down here. For years, something has been sparkling behind the crates that I could never make use of. A STARMIE would love it. Take it!",
-     "Darauf sind alle Leuchttürme von ETERNIA eingezeichnet. Wenn sie die haben wollen, war meine Lampe erst der Anfang.\\pAch, und schau dich ruhig hier unten um. Hinter den Kisten funkelt seit Jahren etwas, mit dem ich nie etwas anfangen konnte. Ein STARMIE hätte seine Freude daran. Nimm es mit!"),
+    ('OleStone', "It shows the way across the sea to ETERNIA, and eighteen signs nobody can read any more. If they want that, my lamp was only the beginning.\\pOh, and have a look around down here. For years, something has been sparkling behind the crates that I could never make use of. A STARMIE would love it. Take it!",
+     "Darauf ist der Weg übers Meer nach ETERNIA eingezeichnet, und achtzehn Zeichen, die keiner mehr lesen kann. Wenn sie die haben wollen, war meine Lampe erst der Anfang.\\pAch, und schau dich ruhig hier unten um. Hinter den Kisten funkelt seit Jahren etwas, mit dem ich nie etwas anfangen konnte. Ein STARMIE hätte seine Freude daran. Nimm es mit!"),
     ('OleGives', "And this is for you. I ground it myself, from the glass of the very first lamp.", "Und das hier ist für dich. Ich habe sie selbst geschliffen, aus dem Glas der allerersten Lampe."),
     ('OleLens', "If a POKéMON looks through it, its moves hit their target more often.", "Wenn ein POKéMON hindurchsieht, treffen seine Attacken öfter ihr Ziel."),
     ('LinneaRuns', "I'll take OLE upstairs and then run to the PROF! Come after me, {PLAYER}!", "Ich bringe OLE nach oben, und dann laufe ich zum PROF! Komm nach, {PLAYER}!"),
@@ -714,7 +717,7 @@ HOME_TEXTS = [
     ('FlagsSolved', "Blue, yellow, red, white. The cords tighten, and the bolt slides back!\\pThe way up is open!", "Blau, gelb, rot, weiß. Die Leinen spannen sich, und der Riegel gleitet zurück!\\pDer Weg nach oben ist frei!"),
     ('GateClosed', "A gate with a heavy bolt. Four thin cords run from it to the wall.", "Ein Gitter mit einem schweren Riegel. Vier dünne Leinen führen von ihm zur Wand."),
     GATE_OPEN,
-    ('Shelf', "“1000 Knots for Beginners”, “The Sea and I”, “Lighthouses of ETERNIA”…\\pHalf of the books lie on the floor. Somebody has been searching here.", "“1000 Knoten für Einsteiger”, “Das Meer und ich”, “Leuchttürme in ETERNIA”…\\pDie Hälfte der Bücher liegt auf dem Boden. Hier hat jemand gesucht."),
+    ('Shelf', "“1000 Knots for Beginners”, “The Sea and I”, “The Loneliest Light in the World”…\\pHalf of the books lie on the floor. Somebody has been searching here.", "“1000 Knoten für Einsteiger”, “Das Meer und ich”, “Das einsamste Licht der Welt”…\\pDie Hälfte der Bücher liegt auf dem Boden. Hier hat jemand gesucht."),
     ('Kitchen', "One plate, one cup… and a tiny bowl that says “VOLBEAT”.", "Ein Teller, eine Tasse… und ein winziger Napf, auf dem “VOLBEAT” steht."),
     ('GruntIntro', "Flags! Four of them! Hoisted in the right order, and the old man is keeping it a secret!\\pYou won't find it out either. I've been standing here for three hours, and I'm the clever one!",
      "Flaggen! Vier Stück! Man muss sie richtig hissen, und der Alte verrät nicht, wie!\\pDu findest es auch nicht heraus. Ich stehe hier seit drei Stunden, und ich bin die Schlaue von uns!"),
@@ -1045,7 +1048,8 @@ LAMP_TEXTS = [
     ('HelioAfter', "How can you be so strong and still not be afraid of the night?", "Wie kannst du so stark sein und trotzdem keine Angst vor der Nacht haben?"),
     ('CrystalCracks', "Crack!\\pA jagged tear runs through the glowing crystal in the lamp!", "Knack!\\pEin gezackter Riss läuft durch den glühenden Kristall in der Lampe!"),
     ('HelioRun', "The SUN SHARD! It's overheating! SOLARA, get away from here!", "Der SONNENSPLITTER! Er überhitzt! SOLARA, weg hier!"),
-    ('SolaraLeaves', "One lamp more or less… On the mainland, there are many of them. And LUMEN already knows where.\\pFarewell, {PLAYER}. May it never get dark where you are!", "Eine Lampe mehr oder weniger… Auf dem Festland gibt es viele davon. Und LUMEN weiß längst, wo.\\pLeb wohl, {PLAYER}. Möge es bei dir niemals dunkel werden!"),
+    ('SolaraLeaves', "It was only a splinter… The great light it broke from is waiting beyond the sea. And LUMEN already knows how to find it.\\pFarewell, {PLAYER}. May it never get dark where you are!",
+     "Es war nur ein Splitter… Das große Licht, von dem er stammt, wartet jenseits des Meeres. Und LUMEN weiß längst, wie man es findet.\\pLeb wohl, {PLAYER}. Möge es bei dir niemals dunkel werden!"),
     ('LightIsBack', "The glare is gone. The sea is blue again, and far below, the WINGULL settle down on the rocks.\\pThe lamp shines gently, just as it should.", "Das grelle Licht ist fort. Das Meer ist wieder blau, und tief unten lassen sich die WINGULL auf den Felsen nieder.\\pDie Lampe leuchtet sanft, so wie es sein soll."),
     ('LinneaWow', "You did it! {PLAYER}, that was unbelievable! They jumped onto a TROPIUS and simply flew off!\\pAnd now look at that view. That's what I wanted to show you the whole time!",
      "Du hast es geschafft! {PLAYER}, das war unglaublich! Die beiden sind auf ein TROPIUS gesprungen und einfach davongeflogen!\\pUnd jetzt schau dir diese Aussicht an. Die wollte ich dir die ganze Zeit zeigen!"),

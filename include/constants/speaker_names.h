@@ -14,6 +14,10 @@ enum SpeakerNames {
     SP_NAME_SOLARA,
     SP_NAME_HELIO,
     SP_NAME_DAD,
+    SP_NAME_RABAN,
+    SP_NAME_NYX,
+    SP_NAME_CALYREX,
+    SP_NAME_ETERNATUS,
     SP_NAME_COUNT
 };
 

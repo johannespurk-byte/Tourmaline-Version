@@ -1586,6 +1586,11 @@ void UpdateTimeOfDay(bool32 updateBlend)
     RtcCalcLocalTime();
     hours = sHoursOverride ? sHoursOverride : gLocalTime.hours;
     minutes = sHoursOverride ? 0 : gLocalTime.minutes;
+    if (Tourmaline_IsAlwaysNight())
+    {
+        hours = 23;
+        minutes = 0;
+    }
 
     if (IsBetweenHours(hours, MORNING_HOUR_BEGIN, MORNING_HOUR_MIDDLE)) // night->morning
     {

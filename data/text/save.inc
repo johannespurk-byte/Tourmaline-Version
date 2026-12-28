@@ -1,25 +1,25 @@
 
 	.align 2
 gText_ConfirmSave::
-	tm_de 1204
+	tm_de 1316
 	.string "Would you like to save the game?$"
 
 gText_AlreadySavedFile::
-	tm_de 1200
+	tm_de 1312
 	.string "There is already a saved file.\n"
 	.string "Is it okay to overwrite it?$"
 
 gText_SavingDontTurnOff::
-	tm_de 1244
+	tm_de 1356
 	.string "SAVING…\n"
 	.string "DON'T TURN OFF THE POWER.$"
 
 gText_PlayerSavedGame::
-	tm_de 1233
+	tm_de 1345
 	.string "{PLAYER} saved the game.$"
 
 gText_DifferentSaveFile::
-	tm_de 1206
+	tm_de 1318
 	.string "WARNING!\p"
 	.string "There is a different game file that\n"
 	.string "is already saved.\p"
@@ -30,12 +30,12 @@ gText_DifferentSaveFile::
 	.string "and overwrite the other save file?$"
 
 gText_SaveError::
-	tm_de 1243
+	tm_de 1355
 	.string "Save error.\p"
 	.string "Please exchange the\n"
 	.string "backup memory.$"
 
 gText_SavingDontTurnOffPower::
-	tm_de 1245
+	tm_de 1357
 	.string "SAVING…\n"
 	.string "DON'T TURN OFF THE POWER.$"

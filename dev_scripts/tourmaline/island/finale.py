@@ -82,7 +82,15 @@ def lab_code():
 	return
 
 @@_EventScript_ZederChart::
-''' + say('CEDAR', 'RobbedGo') + '\treturn\n\n@@_EventScript_ZederPier::\n' + say('CEDAR', 'CedarPier') + r'''	return
+''' + say('CEDAR', 'RobbedGo') + '\treturn\n\n@@_EventScript_ZederPier::\n\tgoto_if_lt VAR_CORALIA_NIGHT, 3, @@_EventScript_ZederParty\n' + say('CEDAR', 'CedarNight', 'CedarPier') + r'''	return
+
+@@_EventScript_ZederParty::
+	goto_if_ge VAR_CORALIA_TOWER, 15, @@_EventScript_ZederOnlyPier
+''' + say('CEDAR', 'CedarParty') + r'''	return
+
+@ games in which CORVIN was beaten before the last night existed
+@@_EventScript_ZederOnlyPier::
+''' + say('CEDAR', 'CedarPier') + r'''	return
 
 @@_EventScript_LinneaChart::
 ''' + say('LINNEA', 'RobbedStay') + '''	release
@@ -94,24 +102,28 @@ LAB_TEXTS = [
     ('RobbedLinnea', "{PLAYER}! We've come too late! They've already been here!", "{PLAYER}! Wir sind zu spät! Sie waren schon hier!"),
     ('RobbedCedar', "Two people in white. So polite! They praised my biscuits, and then there was a flash…\\pWhen I could see again, there was only a pale spot left on the wall.",
      "Zwei Leute in Weiß. So höflich! Sie haben meine Kekse gelobt, und dann hat es geblitzt…\\pAls ich wieder sehen konnte, war an der Wand nur noch ein heller Fleck."),
-    ('RobbedChart', "The sea chart with all the lighthouses of ETERNIA! It's older than this village.\\pIf TEAM LICHT gets it to the mainland, every single lamp is in danger!",
-     "Die Seekarte mit allen Leuchttürmen von ETERNIA! Sie ist älter als dieses Dorf.\\pWenn TEAM LICHT sie aufs Festland bringt, ist keine einzige Lampe mehr sicher!"),
+    ('RobbedChart', "The old sea chart! It shows the only route from our isle to ETERNIA, and eighteen strange signs over there. It's older than this village.\\pWhat does TEAM LICHT want with it? Nothing good, that's for sure!",
+     "Die alte Seekarte! Sie zeigt den einzigen Weg von unserer Insel nach ETERNIA und dazu achtzehn seltsame Zeichen. Sie ist älter als dieses Dorf.\\pWas will TEAM LICHT damit? Nichts Gutes, so viel steht fest!"),
     ('RobbedCorvin', "CORVIN ran after them right away! Without saying a word. As always!", "CORVIN ist ihnen sofort hinterhergerannt! Ohne ein Wort. Typisch!"),
     ('RobbedGo', "They ran towards the BEACH IN THE WEST. That's where they must have their boat!\\pHurry, {PLAYER}! CORVIN is all on his own!",
      "Sie sind zum STRAND IM WESTEN gelaufen. Dort muss ihr Boot liegen!\\pBeeil dich, {PLAYER}! CORVIN ist ganz allein!"),
     ('RobbedStay', "I'm keeping an eye on the PROF. He's already on his third pot of tea.\\pPlease help CORVIN! The BEACH IN THE WEST!", "Ich passe auf den PROF auf. Er ist schon bei der dritten Kanne Tee.\\pBitte hilf CORVIN! Der STRAND IM WESTEN!"),
     ('BackCorvin', "Here's your chart, PROF. A bit sandy.\\p{PLAYER} helped. A little.", "Hier ist Ihre Karte, PROF. Ein bisschen sandig.\\p{PLAYER} hat geholfen. Ein wenig."),
     ('BackCedar', "Ho, ho! You three are priceless! Let me hang it up right away…", "Ho, ho! Ihr drei seid unbezahlbar! Die hänge ich gleich wieder auf…"),
-    ('BackLights', "Look: seven lighthouses, all around ETERNIA. Their lamps contain splinters of one and the same crystal.\\pSOLARA and HELIO made the one here glow day and night. If they do that everywhere, there'll never be a night again.",
-     "Seht her: sieben Leuchttürme, rund um ETERNIA. In ihren Lampen stecken Splitter ein und desselben Kristalls.\\pDen hier haben SOLARA und HELIO Tag und Nacht glühen lassen. Machen sie das überall, wird es nie wieder Nacht."),
-    ('BackShadow', "No sleep, no dreams, no stars. And then there's that shadow from your nightmare, {PLAYER}…\\pLight and shadow. I'm certain that the two belong together. But I'll only find out over there, on the mainland.",
-     "Kein Schlaf, keine Träume, keine Sterne. Und dann ist da noch dieser Schatten aus deinem Albtraum, {PLAYER}…\\pLicht und Schatten. Ich bin sicher, dass beides zusammengehört. Aber herausfinden kann ich das nur drüben, auf dem Festland."),
+    ('BackLights', "Look: our isle lies all alone out here in the sea, with its one little lighthouse. And over there is the mainland, ETERNIA.\\pEighteen signs are drawn on the chart, one for each type. The leaf stands for our BLOSSOM WOODS. The other seventeen are scattered all over the mainland!",
+     "Seht her: Unsere Insel liegt ganz allein hier draußen im Meer, mit ihrem einen kleinen Leuchtturm. Und da drüben ist das Festland, ETERNIA.\\pAuf der Karte sind achtzehn Zeichen, eins für jeden Typ. Das Blatt steht für unseren BLÜTENWALD. Die anderen siebzehn sind übers ganze Festland verstreut!"),
+    ('BackShadow', "And here, in the corner: a crystal, broken into a bright half and a dark one. An old legend calls it the TOURMALINE.\\pTEAM LICHT wants its light. And your nightmare, {PLAYER}, smells of its shadow. I'm certain that the two belong together. But I'll only find out over there, on the mainland.",
+     "Und hier, in der Ecke: ein Kristall, zerbrochen in eine helle und eine dunkle Hälfte. Eine alte Sage nennt ihn den TURMALIN.\\pTEAM LICHT will sein Licht. Und dein Albtraum, {PLAYER}, riecht nach seinem Schatten. Ich bin sicher, dass beides zusammengehört. Aber herausfinden kann ich das nur drüben, auf dem Festland."),
     ('BackLinnea', "The mainland! PROF, let us go! We've beaten SERICA, and we aren't afraid of people in white!", "Das Festland! PROF, lassen Sie uns gehen! Wir haben SERICA besiegt, und vor Leuten in Weiß haben wir keine Angst!"),
     ('BackPalmera', "I was hoping you'd say that. The boat at the SOUTHERN BEACH goes to PALMERA, a village by the sea with a GYM of its own.\\pTake this with you, {PLAYER}. So that you always find your way home!",
      "Ich hatte gehofft, dass ihr das sagt. Das Boot am SÜDSTRAND fährt nach PALMERA, in ein Dorf am Meer mit einer eigenen ARENA.\\pNimm das hier mit, {PLAYER}. Damit du immer nach Hause findest!"),
     ('BackTogether', "All three of us, together, over the sea! I have to pack! Do I need a pillow? I need a pillow!", "Wir drei, zusammen, übers Meer! Ich muss packen! Brauche ich ein Kissen? Ich brauche ein Kissen!"),
-    ('BackAlone', "Together. Hmpf. We merely happen to be taking the same boat.\\p…I'll be waiting at the pier, {PLAYER}. There's something we still have to settle.", "Zusammen. Hmpf. Wir nehmen nur zufällig dasselbe Boot.\\p…Ich warte am Steg auf dich, {PLAYER}. Zwischen uns ist noch etwas offen."),
-    ('BackPier', "He's looking forward to it, you can tell by his ears!\\pI'll tell your parents! See you at the pier on the SOUTHERN BEACH!", "Er freut sich, das sieht man an seinen Ohren!\\pIch sage deinen Eltern Bescheid! Bis gleich am Steg am SÜDSTRAND!"),
+    ('BackAlone', "Together. Hmpf. We merely happen to be taking the same boat.\\p…I'm going to stack the wood for tonight. Otherwise she'll do it.",
+     "Zusammen. Hmpf. Wir nehmen nur zufällig dasselbe Boot.\\p…Ich gehe das Holz für heute Nacht stapeln. Sonst macht sie es."),
+    ('BackPier', "He's looking forward to it, you can tell by his ears!\\pTonight, the whole isle is coming to the camp fire at the SOUTHERN BEACH, to say goodbye to us! I'll be there early. Come and find me!",
+     "Er freut sich, das sieht man an seinen Ohren!\\pHeute Nacht kommt die ganze Insel ans Lagerfeuer am SÜDSTRAND, um uns zu verabschieden! Ich bin schon früher da. Komm einfach zu mir!"),
+    ('CedarParty', "A farewell party at the camp fire on the SOUTHERN BEACH! LINNEA is already collecting wood there.\\pI'm bringing the biscuits. Those TEAM LICHT hasn't eaten.", "Ein Abschiedsfest am Lagerfeuer am SÜDSTRAND! LINNEA sammelt dort schon Holz.\\pIch bringe die Kekse mit. Die, die TEAM LICHT übrig gelassen hat."),
+    ('CedarNight', "All three of you? The same dream? And then CALYREX himself?!\\pEighteen colours in eighteen TOTEMS… That's what the signs on the chart mean! {PLAYER}, you have to go to the mainland, the sooner the better!", "Ihr alle drei? Derselbe Traum? Und dann CORONOSPA persönlich?!\\pAchtzehn Farben in achtzehn TOTEMS… Das bedeuten also die Zeichen auf der Karte! {PLAYER}, ihr müsst aufs Festland, je eher, desto besser!"),
     ('CedarPier', "The others are surely waiting at the pier on the SOUTHERN BEACH already.\\pI'll follow you with the next boat. I still have to find my hat!", "Die anderen warten bestimmt schon am Steg am SÜDSTRAND.\\pIch komme mit dem nächsten Boot nach. Ich muss nur noch meinen Hut finden!"),
 ]
 
@@ -193,7 +205,7 @@ def pier_objects():
 
 
 def pier_triggers(x0):
-    return [dict(type='trigger', x=x, y=FIRST_ROW, elevation=3, var='VAR_CORALIA_TOWER', var_value='14', script='@Farewell%d' % i) for i, x in enumerate(range(x0, x0 + 4))]
+    return [dict(type='trigger', x=x, y=FIRST_ROW, elevation=3, var='VAR_CORALIA_NIGHT', var_value='3', script='@Farewell%d' % i) for i, x in enumerate(range(x0, x0 + 4))]
 
 
 def pier_code(x0, y0):
@@ -209,9 +221,16 @@ def pier_code(x0, y0):
 	goto_if_lt VAR_CORALIA_TOWER, 14, Common_EventScript_NopReturn
 	clearflag FLAG_TEMP_HIDE_BOAT
 	goto_if_ge VAR_CORALIA_TOWER, 16, Common_EventScript_NopReturn
+	goto_if_eq VAR_CORALIA_TOWER, 14, @@_EventScript_BeforeFarewell
 	clearflag FLAG_TEMP_HIDE_FAREWELL
-	goto_if_eq VAR_CORALIA_TOWER, 14, Common_EventScript_NopReturn
-''' + places.replace('%s', 'perm') + turn + '\treturn\n'
+''' + places.replace('%s', 'perm') + turn + '''	return
+
+@ the farewell comes in the morning after the last night (see stories.py)
+@@_EventScript_BeforeFarewell::
+	goto_if_lt VAR_CORALIA_NIGHT, 3, @@_EventScript_ShowParty
+	clearflag FLAG_TEMP_HIDE_FAREWELL
+	return
+'''
     for i in range(4):
         d = 2 - i
         s += '\n@@_EventScript_Farewell%d::\n\tlockall\n' % i + (move(ME, *['walk_right' if d > 0 else 'walk_left'] * abs(d) + [DOWN]) + WAIT if d else '') + '\tgoto @@_EventScript_Farewell\n\tend\n'
@@ -224,6 +243,7 @@ def pier_code(x0, y0):
 ''' + say('CORVIN', 'CorvinAfter') + move(L, RIGHT) + WAIT + say('LINNEA', 'LinneaHug') + move(C, LEFT) + WAIT + say('CORVIN', 'CorvinNoHug') + r'''	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
 	setvar VAR_CORALIA_TOWER, 15
+	setvar VAR_CORALIA_NIGHT, 4
 	fadescreen FADE_TO_BLACK
 ''' + places.replace('%s', '') + ''.join('\tturnobject %s, DIR_%s\n' % (ID[n], {'LEFT': 'WEST', 'RIGHT': 'EAST'}[d]) for n, x, y, g, s_, d, x2, y2 in WHO) + r'''	savebgm MUS_DUMMY
 	fadedefaultbgm
@@ -253,8 +273,8 @@ PIER_TEXTS = [
     ('MomGives', "And this has brought our family luck for ages. Let a POKéMON hold it, then you'll never go hungry!", "Und das hier bringt unserer Familie seit jeher Glück. Gib es einem POKéMON, dann musst du nie hungern!"),
     ('LinneaReady', "I have my pillow, my swimsuit and eleven kinds of biscuits. We can go!", "Ich habe mein Kissen, meinen Badeanzug und elf Sorten Kekse. Wir können los!"),
     ('CorvinStop', "Wait. Nobody boards this boat yet.", "Halt. Noch steigt hier niemand ein."),
-    ('CorvinWhy', "In the LAB, I lost. In MOSSGROVE, I lost. I went through it every single night: my team was right, my moves were right.\\pSo it has to be me. I don't want to take that over the sea with me, {PLAYER}!\\pBattle me one last time on this isle. Both of us at full strength!",
-     "Im LABOR habe ich verloren. In MOOSHAIN habe ich verloren. Jede Nacht bin ich es durchgegangen: Mein Team stimmte, meine Züge stimmten.\\pAlso liegt es an mir. Und das will ich nicht mit übers Meer nehmen, {PLAYER}!\\pKämpf noch ein letztes Mal auf dieser Insel gegen mich. Beide in Bestform!"),
+    ('CorvinWhy', "Last night, you weren't afraid. I was. In the LAB, I lost. In MOSSGROVE, I lost. My team was right, my moves were right.\\pSo it has to be me. I don't want to take that over the sea with me, {PLAYER}!\\pBattle me one last time on this isle. Both of us at full strength!",
+     "Heute Nacht hattest du keine Angst. Ich schon. Im LABOR habe ich verloren. In MOOSHAIN habe ich verloren. Mein Team stimmte, meine Züge stimmten.\\pAlso liegt es an mir. Und das will ich nicht mit übers Meer nehmen, {PLAYER}!\\pKämpf noch ein letztes Mal auf dieser Insel gegen mich. Beide in Bestform!"),
     ('CorvinGo', "No calculations today. Today I'm simply battling!", "Heute rechne ich nichts aus. Heute kämpfe ich einfach!"),
     ('CorvinDefeat', "…And yet that was my best battle.", "…Und trotzdem war das mein bester Kampf."),
     ('CorvinAfter', "Strange. I've lost, and I'm not even angry.\\pMy grandfather always said: “A rival is a friend who doesn't let you sleep.” I thought that was nonsense.",

@@ -32,23 +32,23 @@ Mossgrove_PokemonCenter_1F_EventScript_Planter::
 	end
 
 Mossgrove_PokemonCenter_1F_Text_Fireplace:
-	tm_de 595
+	tm_de 704
 	.string "The fire crackles. It smells of\n"
 	.string "resin and roasted chestnuts.$"
 
 Mossgrove_PokemonCenter_1F_Text_Planter:
-	tm_de 597
+	tm_de 706
 	.string "Berry bushes. A little sign says:\n"
 	.string "“For hungry POKéMON”$"
 
 Mossgrove_PokemonCenter_1F_Text_Hiker:
-	tm_de 596
+	tm_de 705
 	.string "The smell of moss and fresh wood… I\n"
 	.string "came for a night and I've been here\l"
 	.string "for a week!$"
 
 Mossgrove_PokemonCenter_1F_Text_Twin:
-	tm_de 598
+	tm_de 707
 	.string "My sister lives on the coast. We\n"
 	.string "wave at each other with lamps at\l"
 	.string "night!$"

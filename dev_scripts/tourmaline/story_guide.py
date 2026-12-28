@@ -22,7 +22,7 @@ PROBLEMS = []
 PLACES = {
     'CoraliaIsle': 'INSEL CORALIA', 'CoraliaIsle_Home_Room': 'Dein Zimmer', 'CoraliaIsle_Home_Hall': 'Dein Haus, Flur', 'CoraliaIsle_Home_Kitchen': 'Dein Haus, Küche',
     'CoraliaIsle_Home_ParentsRoom': 'Zimmer der Eltern', 'CoraliaIsle_House1': 'INSEL CORALIA, Haus 1', 'CoraliaIsle_House2': 'INSEL CORALIA, Haus 2',
-    'CoraliaIsle_House3': 'INSEL CORALIA, Haus 3', 'CoraliaIsle_Lab': 'LABOR', 'CoraliaIsle_WestBeach': 'STRAND CORALIA, Westen', 'CoraliaIsle_SouthBeach': 'STRAND CORALIA, Süden',
+    'CoraliaIsle_House3': 'INSEL CORALIA, Haus 3', 'CoraliaIsle_Lab': 'LABOR', 'CoraliaIsle_WestBeach': 'STRAND CORALIA, Westen', 'CoraliaIsle_SouthBeach': 'STRAND CORALIA, Süden', 'CoraliaIsle_NightBeach': 'STRAND CORALIA, der letzte Abend',
     'CoraliaIsle_Trail': 'INSELPFAD', 'CoraliaIsle_Coast': 'LEUCHTTURMWEG',
     'Mossgrove': 'MOOSHAIN', 'Mossgrove_House1': 'MOOSHAIN, Haus des Schnitzers', 'Mossgrove_House2': 'MOOSHAIN, Haus mit SAMURZEL', 'Mossgrove_House3': 'MOOSHAIN, Haus der Oma',
     'Mossgrove_House4': 'MOOSHAIN, Haus von SILVAN', 'Mossgrove_HerbShop': 'MOOSHAIN, Kräuterladen', 'Mossgrove_Mart': 'MOOSHAIN, MARKT',

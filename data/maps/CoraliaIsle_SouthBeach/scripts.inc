@@ -6,6 +6,7 @@ CoraliaIsle_SouthBeach_MapScripts::
 CoraliaIsle_SouthBeach_OnTransition:
 	setflag FLAG_VISITED_CORALIA_ISLE
 	call CoraliaIsle_EventScript_CheckRoutes
+	setflag FLAG_TEMP_HIDE_PARTY
 	special Tourmaline_SetCampfire
 	call_if_lt VAR_CORALIA_STATE, 3, CoraliaIsle_SouthBeach_EventScript_NoBoat
 	call CoraliaIsle_SouthBeach_EventScript_ShowFarewell
@@ -145,8 +146,8 @@ CoraliaIsle_SouthBeach_EventScript_ShowFarewell::
 	goto_if_lt VAR_CORALIA_TOWER, 14, Common_EventScript_NopReturn
 	clearflag FLAG_TEMP_HIDE_BOAT
 	goto_if_ge VAR_CORALIA_TOWER, 16, Common_EventScript_NopReturn
+	goto_if_eq VAR_CORALIA_TOWER, 14, CoraliaIsle_SouthBeach_EventScript_BeforeFarewell
 	clearflag FLAG_TEMP_HIDE_FAREWELL
-	goto_if_eq VAR_CORALIA_TOWER, 14, Common_EventScript_NopReturn
 	setobjectxyperm LOCALID_PIER_MOM, 43, 16
 	setobjectxyperm LOCALID_PIER_LINNEA, 46, 16
 	setobjectxyperm LOCALID_PIER_CORVIN, 46, 17
@@ -155,6 +156,12 @@ CoraliaIsle_SouthBeach_EventScript_ShowFarewell::
 	setobjectmovementtype LOCALID_PIER_LINNEA, MOVEMENT_TYPE_FACE_LEFT
 	setobjectmovementtype LOCALID_PIER_CORVIN, MOVEMENT_TYPE_FACE_LEFT
 	setobjectmovementtype LOCALID_PIER_DAD, MOVEMENT_TYPE_FACE_RIGHT
+	return
+
+@ the farewell comes in the morning after the last night (see stories.py)
+CoraliaIsle_SouthBeach_EventScript_BeforeFarewell::
+	goto_if_lt VAR_CORALIA_NIGHT, 3, CoraliaIsle_SouthBeach_EventScript_ShowParty
+	clearflag FLAG_TEMP_HIDE_FAREWELL
 	return
 
 CoraliaIsle_SouthBeach_EventScript_Farewell0::
@@ -224,6 +231,7 @@ CoraliaIsle_SouthBeach_EventScript_Farewell::
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
 	setvar VAR_CORALIA_TOWER, 15
+	setvar VAR_CORALIA_NIGHT, 4
 	fadescreen FADE_TO_BLACK
 	setobjectxy LOCALID_PIER_MOM, 43, 16
 	setobjectxy LOCALID_PIER_LINNEA, 46, 16
@@ -284,6 +292,156 @@ CoraliaIsle_SouthBeach_EventScript_Corvin::
 	release
 	end
 
+CoraliaIsle_SouthBeach_EventScript_ShowParty::
+	clearflag FLAG_TEMP_HIDE_PARTY
+	return
+
+CoraliaIsle_SouthBeach_EventScript_PartyLinnea::
+	lock
+	faceplayer
+	setspeaker SP_NAME_LINNEA
+	msgbox CoraliaIsle_SouthBeach_Text_PartyFire, MSGBOX_DEFAULT
+	setspeaker SP_NAME_LINNEA
+	msgbox CoraliaIsle_SouthBeach_Text_PartyAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, CoraliaIsle_SouthBeach_EventScript_PartyLater
+	setspeaker SP_NAME_LINNEA
+	msgbox CoraliaIsle_SouthBeach_Text_PartyYes, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_CORALIA_NIGHT, 0
+	fadescreen FADE_TO_BLACK
+	delay 60
+	warpsilent MAP_CORALIA_ISLE_NIGHT_BEACH, 45, 11
+	waitstate
+	end
+
+CoraliaIsle_SouthBeach_EventScript_PartyLater::
+	setspeaker SP_NAME_LINNEA
+	msgbox CoraliaIsle_SouthBeach_Text_PartyLater, MSGBOX_DEFAULT
+	release
+	end
+
+CoraliaIsle_SouthBeach_EventScript_Race::
+	lock
+	faceplayer
+	goto_if_set FLAG_DAILY_KRABBY_RACE, CoraliaIsle_SouthBeach_EventScript_RaceTomorrow
+	msgbox CoraliaIsle_SouthBeach_Text_RaceWelcome, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, CoraliaIsle_SouthBeach_EventScript_RaceLater
+CoraliaIsle_SouthBeach_EventScript_RaceChoose::
+	setvar VAR_0x8004, 0
+	msgbox CoraliaIsle_SouthBeach_Text_RaceAsk0, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, CoraliaIsle_SouthBeach_EventScript_RaceStarts
+	setvar VAR_0x8004, 1
+	msgbox CoraliaIsle_SouthBeach_Text_RaceAsk1, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, CoraliaIsle_SouthBeach_EventScript_RaceStarts
+	setvar VAR_0x8004, 2
+	msgbox CoraliaIsle_SouthBeach_Text_RaceAsk2, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, CoraliaIsle_SouthBeach_EventScript_RaceStarts
+	msgbox CoraliaIsle_SouthBeach_Text_RaceAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, CoraliaIsle_SouthBeach_EventScript_RaceChoose
+CoraliaIsle_SouthBeach_EventScript_RaceLater::
+	msgbox CoraliaIsle_SouthBeach_Text_RaceLater, MSGBOX_DEFAULT
+	release
+	end
+
+CoraliaIsle_SouthBeach_EventScript_RaceStarts::
+	setflag FLAG_DAILY_KRABBY_RACE
+	random 3
+	copyvar VAR_0x8005, VAR_RESULT
+	msgbox CoraliaIsle_SouthBeach_Text_RaceReady, MSGBOX_DEFAULT
+	closemessage
+	turnobject LOCALID_RACE_HOST, DIR_SOUTH
+	applymovement LOCALID_PLAYER, CoraliaIsle_SouthBeach_Movement_M7
+	waitmovement 0
+	playse SE_PIN
+	delay 40
+	playmoncry SPECIES_KRABBY, CRY_MODE_NORMAL
+	call_if_eq VAR_0x8005, 0, CoraliaIsle_SouthBeach_EventScript_RaceRun0
+	call_if_eq VAR_0x8005, 1, CoraliaIsle_SouthBeach_EventScript_RaceRun1
+	call_if_eq VAR_0x8005, 2, CoraliaIsle_SouthBeach_EventScript_RaceRun2
+	playse SE_SUCCESS
+	call_if_eq VAR_0x8005, 0, CoraliaIsle_SouthBeach_EventScript_RaceName0
+	call_if_eq VAR_0x8005, 1, CoraliaIsle_SouthBeach_EventScript_RaceName1
+	call_if_eq VAR_0x8005, 2, CoraliaIsle_SouthBeach_EventScript_RaceName2
+	msgbox CoraliaIsle_SouthBeach_Text_RaceWinner, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8004, VAR_0x8005, CoraliaIsle_SouthBeach_EventScript_RaceWon
+	msgbox CoraliaIsle_SouthBeach_Text_RaceLost, MSGBOX_DEFAULT
+	giveitem ITEM_FRESH_WATER
+	goto CoraliaIsle_SouthBeach_EventScript_RaceEnds
+
+CoraliaIsle_SouthBeach_EventScript_RaceWon::
+	msgbox CoraliaIsle_SouthBeach_Text_RaceWon, MSGBOX_DEFAULT
+	giveitem ITEM_EXP_CANDY_S, 3
+CoraliaIsle_SouthBeach_EventScript_RaceEnds::
+	closemessage
+	applymovement LOCALID_RACER_0, CoraliaIsle_SouthBeach_Movement_M8
+	applymovement LOCALID_RACER_1, CoraliaIsle_SouthBeach_Movement_M9
+	applymovement LOCALID_RACER_2, CoraliaIsle_SouthBeach_Movement_M10
+	waitmovement 0
+CoraliaIsle_SouthBeach_EventScript_RaceTomorrow::
+	msgbox CoraliaIsle_SouthBeach_Text_RaceTomorrow, MSGBOX_DEFAULT
+	release
+	end
+
+CoraliaIsle_SouthBeach_EventScript_RaceRun0::
+	applymovement LOCALID_RACER_0, CoraliaIsle_SouthBeach_Movement_M11
+	applymovement LOCALID_RACER_1, CoraliaIsle_SouthBeach_Movement_M12
+	applymovement LOCALID_RACER_2, CoraliaIsle_SouthBeach_Movement_M13
+	waitmovement 0
+	return
+
+CoraliaIsle_SouthBeach_EventScript_RaceName0::
+	bufferstring STR_VAR_1, CoraliaIsle_SouthBeach_Text_RacerName0
+	return
+
+CoraliaIsle_SouthBeach_EventScript_RaceRun1::
+	applymovement LOCALID_RACER_1, CoraliaIsle_SouthBeach_Movement_M14
+	applymovement LOCALID_RACER_2, CoraliaIsle_SouthBeach_Movement_M15
+	applymovement LOCALID_RACER_0, CoraliaIsle_SouthBeach_Movement_M16
+	waitmovement 0
+	return
+
+CoraliaIsle_SouthBeach_EventScript_RaceName1::
+	bufferstring STR_VAR_1, CoraliaIsle_SouthBeach_Text_RacerName1
+	return
+
+CoraliaIsle_SouthBeach_EventScript_RaceRun2::
+	applymovement LOCALID_RACER_2, CoraliaIsle_SouthBeach_Movement_M17
+	applymovement LOCALID_RACER_0, CoraliaIsle_SouthBeach_Movement_M18
+	applymovement LOCALID_RACER_1, CoraliaIsle_SouthBeach_Movement_M19
+	waitmovement 0
+	return
+
+CoraliaIsle_SouthBeach_EventScript_RaceName2::
+	bufferstring STR_VAR_1, CoraliaIsle_SouthBeach_Text_RacerName2
+	return
+
+CoraliaIsle_SouthBeach_EventScript_Racer0::
+	lock
+	waitse
+	playmoncry SPECIES_KRABBY, CRY_MODE_NORMAL
+	msgbox CoraliaIsle_SouthBeach_Text_Racer0, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+CoraliaIsle_SouthBeach_EventScript_Racer1::
+	lock
+	waitse
+	playmoncry SPECIES_KRABBY, CRY_MODE_NORMAL
+	msgbox CoraliaIsle_SouthBeach_Text_Racer1, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+CoraliaIsle_SouthBeach_EventScript_Racer2::
+	lock
+	waitse
+	playmoncry SPECIES_KRABBY, CRY_MODE_NORMAL
+	msgbox CoraliaIsle_SouthBeach_Text_Racer2, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
 CoraliaIsle_SouthBeach_Movement_M0:
 	walk_right
 	walk_right
@@ -316,6 +474,157 @@ CoraliaIsle_SouthBeach_Movement_M5:
 
 CoraliaIsle_SouthBeach_Movement_M6:
 	walk_in_place_faster_left
+	step_end
+
+CoraliaIsle_SouthBeach_Movement_M7:
+	walk_in_place_faster_down
+	step_end
+
+CoraliaIsle_SouthBeach_Movement_M8:
+	face_down
+	lock_facing_direction
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	unlock_facing_direction
+	step_end
+
+CoraliaIsle_SouthBeach_Movement_M9:
+	face_down
+	lock_facing_direction
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	unlock_facing_direction
+	step_end
+
+CoraliaIsle_SouthBeach_Movement_M10:
+	face_down
+	lock_facing_direction
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	unlock_facing_direction
+	step_end
+
+CoraliaIsle_SouthBeach_Movement_M11:
+	face_down
+	lock_facing_direction
+	walk_right
+	walk_slow_right
+	walk_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	unlock_facing_direction
+	jump_in_place_down
+	step_end
+
+CoraliaIsle_SouthBeach_Movement_M12:
+	face_down
+	lock_facing_direction
+	walk_fast_right
+	walk_fast_right
+	walk_right
+	walk_right
+	walk_slow_right
+	walk_right
+	unlock_facing_direction
+	step_end
+
+CoraliaIsle_SouthBeach_Movement_M13:
+	face_down
+	lock_facing_direction
+	walk_fast_right
+	walk_right
+	walk_slow_right
+	walk_right
+	walk_slow_right
+	walk_slow_right
+	unlock_facing_direction
+	step_end
+
+CoraliaIsle_SouthBeach_Movement_M14:
+	face_down
+	lock_facing_direction
+	walk_right
+	walk_slow_right
+	walk_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	unlock_facing_direction
+	jump_in_place_down
+	step_end
+
+CoraliaIsle_SouthBeach_Movement_M15:
+	face_down
+	lock_facing_direction
+	walk_fast_right
+	walk_fast_right
+	walk_right
+	walk_right
+	walk_slow_right
+	walk_right
+	unlock_facing_direction
+	step_end
+
+CoraliaIsle_SouthBeach_Movement_M16:
+	face_down
+	lock_facing_direction
+	walk_fast_right
+	walk_right
+	walk_slow_right
+	walk_right
+	walk_slow_right
+	walk_slow_right
+	unlock_facing_direction
+	step_end
+
+CoraliaIsle_SouthBeach_Movement_M17:
+	face_down
+	lock_facing_direction
+	walk_right
+	walk_slow_right
+	walk_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	unlock_facing_direction
+	jump_in_place_down
+	step_end
+
+CoraliaIsle_SouthBeach_Movement_M18:
+	face_down
+	lock_facing_direction
+	walk_fast_right
+	walk_fast_right
+	walk_right
+	walk_right
+	walk_slow_right
+	walk_right
+	unlock_facing_direction
+	step_end
+
+CoraliaIsle_SouthBeach_Movement_M19:
+	face_down
+	lock_facing_direction
+	walk_fast_right
+	walk_right
+	walk_slow_right
+	walk_right
+	walk_slow_right
+	walk_slow_right
+	unlock_facing_direction
 	step_end
 
 CoraliaIsle_SouthBeach_EventScript_Stand::
@@ -418,7 +727,7 @@ CoraliaIsle_SouthBeach_EventScript_Castle::
 	end
 
 CoraliaIsle_SouthBeach_Text_MomPacked:
-	tm_de 448
+	tm_de 506
 	.string "There you are, my darling! LINNEA\n"
 	.string "has told us everything. All of it!\l"
 	.string "The lighthouse, the people in\l"
@@ -427,7 +736,7 @@ CoraliaIsle_SouthBeach_Text_MomPacked:
 	.string "three days. And socks!$"
 
 CoraliaIsle_SouthBeach_Text_DadProud:
-	tm_de 433
+	tm_de 491
 	.string "When I was your age, I stood on\n"
 	.string "this very pier, too. My knees were\l"
 	.string "shaking.\p"
@@ -435,27 +744,27 @@ CoraliaIsle_SouthBeach_Text_DadProud:
 	.string "{PLAYER}.$"
 
 CoraliaIsle_SouthBeach_Text_MomGives:
-	tm_de 446
+	tm_de 504
 	.string "And this has brought our family\n"
 	.string "luck for ages. Let a POKéMON hold\l"
 	.string "it, then you'll never go hungry!$"
 
 CoraliaIsle_SouthBeach_Text_LinneaReady:
-	tm_de 444
+	tm_de 502
 	.string "I have my pillow, my swimsuit and\n"
 	.string "eleven kinds of biscuits. We can\l"
 	.string "go!$"
 
 CoraliaIsle_SouthBeach_Text_CorvinStop:
-	tm_de 429
+	tm_de 487
 	.string "Wait. Nobody boards this boat yet.$"
 
 CoraliaIsle_SouthBeach_Text_CorvinWhy:
-	tm_de 430
-	.string "In the LAB, I lost. In MOSSGROVE, I\n"
-	.string "lost. I went through it every\l"
-	.string "single night: my team was right, my\l"
-	.string "moves were right.\p"
+	tm_de 488
+	.string "Last night, you weren't afraid. I\n"
+	.string "was. In the LAB, I lost. In\l"
+	.string "MOSSGROVE, I lost. My team was\l"
+	.string "right, my moves were right.\p"
 	.string "So it has to be me. I don't want to\n"
 	.string "take that over the sea with me,\l"
 	.string "{PLAYER}!\p"
@@ -463,16 +772,16 @@ CoraliaIsle_SouthBeach_Text_CorvinWhy:
 	.string "isle. Both of us at full strength!$"
 
 CoraliaIsle_SouthBeach_Text_CorvinGo:
-	tm_de 427
+	tm_de 485
 	.string "No calculations today. Today I'm\n"
 	.string "simply battling!$"
 
 CoraliaIsle_SouthBeach_Text_CorvinDefeat:
-	tm_de 426
+	tm_de 484
 	.string "…And yet that was my best battle.$"
 
 CoraliaIsle_SouthBeach_Text_CorvinAfter:
-	tm_de 424
+	tm_de 482
 	.string "Strange. I've lost, and I'm not\n"
 	.string "even angry.\p"
 	.string "My grandfather always said: “A\n"
@@ -481,17 +790,17 @@ CoraliaIsle_SouthBeach_Text_CorvinAfter:
 	.string "nonsense.$"
 
 CoraliaIsle_SouthBeach_Text_LinneaHug:
-	tm_de 443
+	tm_de 501
 	.string "CORVIN! Did you just say “friend”?\n"
 	.string "Come here, I have to hug you!$"
 
 CoraliaIsle_SouthBeach_Text_CorvinNoHug:
-	tm_de 428
+	tm_de 486
 	.string "I was quoting! That was a\n"
 	.string "quotation!$"
 
 CoraliaIsle_SouthBeach_Text_MomGoodbye:
-	tm_de 447
+	tm_de 505
 	.string "Write to us from time to time! And\n"
 	.string "come home whenever you like. Your\l"
 	.string "bed is always made.\p"
@@ -499,40 +808,157 @@ CoraliaIsle_SouthBeach_Text_MomGoodbye:
 	.string "the pier!$"
 
 CoraliaIsle_SouthBeach_Text_DadGoodbye:
-	tm_de 432
+	tm_de 490
 	.string "If the sea gets rough, look at the\n"
 	.string "light behind you. It'll be burning\l"
 	.string "for you every night.$"
 
 CoraliaIsle_SouthBeach_Text_LinneaBoat:
-	tm_de 442
+	tm_de 500
 	.string "Look, WINGULL are flying ahead of\n"
 	.string "us! Come on, {PLAYER}, talk to the\l"
 	.string "sailor!$"
 
 CoraliaIsle_SouthBeach_Text_CorvinBoat:
-	tm_de 425
+	tm_de 483
 	.string "There's a GYM in PALMERA. I'll be\n"
 	.string "the first one in, just so you know.$"
 
+CoraliaIsle_SouthBeach_Text_PartyFire:
+	tm_de 509
+	.string "{PLAYER}! Look, I've been\n"
+	.string "collecting wood all afternoon! And\l"
+	.string "CORVIN has stacked it. By size.\p"
+	.string "Tonight the whole isle is coming to\n"
+	.string "say goodbye to us!$"
+
+CoraliaIsle_SouthBeach_Text_PartyAsk:
+	tm_de 508
+	.string "Shall we wait here together until\n"
+	.string "it gets dark?$"
+
+CoraliaIsle_SouthBeach_Text_PartyYes:
+	tm_de 511
+	.string "Hurray! I'll light the fire, and\n"
+	.string "you count the stars!$"
+
+CoraliaIsle_SouthBeach_Text_PartyLater:
+	tm_de 510
+	.string "All right, but don't be late! We\n"
+	.string "won't start without you.$"
+
+CoraliaIsle_SouthBeach_Text_RacerName0:
+	tm_de 528
+	.string "SCHERO$"
+
+CoraliaIsle_SouthBeach_Text_RacerName1:
+	tm_de 529
+	.string "BLUBBER$"
+
+CoraliaIsle_SouthBeach_Text_RacerName2:
+	tm_de 530
+	.string "FLITZ$"
+
+CoraliaIsle_SouthBeach_Text_RaceWelcome:
+	tm_de 522
+	.string "Welcome to the great KRABBY RACE of\n"
+	.string "CORALIA! Once a day, three stars\l"
+	.string "run for fame and seaweed.\p"
+	.string "Guess who wins, and you get a\n"
+	.string "prize. It doesn't cost a thing! Are\l"
+	.string "you in?$"
+
+CoraliaIsle_SouthBeach_Text_RaceAsk0:
+	tm_de 515
+	.string "In the top lane: SCHERO! Claws like\n"
+	.string "garden shears, legs like a coffee\l"
+	.string "table.\p"
+	.string "Are you cheering for SCHERO?$"
+
+CoraliaIsle_SouthBeach_Text_RaceAsk1:
+	tm_de 516
+	.string "In the middle: BLUBBER! It breathes\n"
+	.string "bubbles and dreams of the finish\l"
+	.string "line.\p"
+	.string "Are you cheering for BLUBBER?$"
+
+CoraliaIsle_SouthBeach_Text_RaceAsk2:
+	tm_de 517
+	.string "And at the bottom: FLITZ! Its name\n"
+	.string "is its programme. Usually.\p"
+	.string "Are you cheering for FLITZ?$"
+
+CoraliaIsle_SouthBeach_Text_RaceAgain:
+	tm_de 514
+	.string "You're hard to please! Shall I\n"
+	.string "introduce them again?$"
+
+CoraliaIsle_SouthBeach_Text_RaceLater:
+	tm_de 518
+	.string "What a pity! The stars will be here\n"
+	.string "all day.$"
+
+CoraliaIsle_SouthBeach_Text_RaceReady:
+	tm_de 520
+	.string "Claws in the starting position!\n"
+	.string "Ready… set… SIDEWAYS!$"
+
+CoraliaIsle_SouthBeach_Text_RaceWinner:
+	tm_de 523
+	.string "And the winner is… {STR_VAR_1}!$"
+
+CoraliaIsle_SouthBeach_Text_RaceWon:
+	tm_de 524
+	.string "You've got an eye for champions!\n"
+	.string "Here's your prize!$"
+
+CoraliaIsle_SouthBeach_Text_RaceLost:
+	tm_de 519
+	.string "So close! Cheering makes you\n"
+	.string "thirsty, so here's a consolation\l"
+	.string "prize.$"
+
+CoraliaIsle_SouthBeach_Text_RaceTomorrow:
+	tm_de 521
+	.string "Now the stars have to rest and eat\n"
+	.string "seaweed. The next race is tomorrow!$"
+
+CoraliaIsle_SouthBeach_Text_Racer0:
+	tm_de 525
+	.string "SCHERO: Kookie, kook!\p"
+	.string "It snaps its claws. An autograph?$"
+
+CoraliaIsle_SouthBeach_Text_Racer1:
+	tm_de 526
+	.string "BLUBBER: Blub.\p"
+	.string "It's staring at the finish line.\n"
+	.string "It's completely focused. Or asleep.$"
+
+CoraliaIsle_SouthBeach_Text_Racer2:
+	tm_de 527
+	.string "FLITZ: Kook!\p"
+	.string "It's hopping from one leg to the\n"
+	.string "other. That takes a while with so\l"
+	.string "many legs.$"
+
 CoraliaIsle_SouthBeach_Text_Palmera:
-	tm_de 449
+	tm_de 507
 	.string "Ahoy, {PLAYER}! The sea is calm,\n"
 	.string "and the wind is blowing towards the\l"
 	.string "mainland.\p"
 	.string "Shall we sail to PALMERA?$"
 
 CoraliaIsle_SouthBeach_Text_AllAboard:
-	tm_de 420
+	tm_de 478
 	.string "All aboard! Cast off!$"
 
 CoraliaIsle_SouthBeach_Text_StayHere:
-	tm_de 455
+	tm_de 534
 	.string "Enjoy the sun a bit longer. I'm not\n"
 	.string "going anywhere.$"
 
 CoraliaIsle_SouthBeach_Text_FireOut:
-	tm_de 435
+	tm_de 493
 	.string "A camp fire, neatly stacked. Only\n"
 	.string "cold ashes are left from last\l"
 	.string "night.\p"
@@ -540,13 +966,13 @@ CoraliaIsle_SouthBeach_Text_FireOut:
 	.string "evening.$"
 
 CoraliaIsle_SouthBeach_Text_FireBurns:
-	tm_de 434
+	tm_de 492
 	.string "The camp fire crackles. It's cosy\n"
 	.string "and warm here.\p"
 	.string "Sparks rise up to the stars.$"
 
 CoraliaIsle_SouthBeach_Text_Story1:
-	tm_de 456
+	tm_de 535
 	.string "…and then the GASTLY said: “I'm not\n"
 	.string "scary at all. I'm only looking for\l"
 	.string "my hat!”\p"
@@ -554,7 +980,7 @@ CoraliaIsle_SouthBeach_Text_Story1:
 	.string "has been hanging in the lighthouse.$"
 
 CoraliaIsle_SouthBeach_Text_Story2:
-	tm_de 457
+	tm_de 536
 	.string "They say a mighty dragon of the sea\n"
 	.string "sleeps in the lake in the woods.\p"
 	.string "It left its stone high above the\n"
@@ -562,7 +988,7 @@ CoraliaIsle_SouthBeach_Text_Story2:
 	.string "water will ever hold it.$"
 
 CoraliaIsle_SouthBeach_Text_Story3:
-	tm_de 458
+	tm_de 537
 	.string "At night, the big PALOSSAND on the\n"
 	.string "west beach tells the little ones a\l"
 	.string "bedtime story.\p"
@@ -570,25 +996,25 @@ CoraliaIsle_SouthBeach_Text_Story3:
 	.string "to the wind!$"
 
 CoraliaIsle_SouthBeach_Text_Listener:
-	tm_de 445
+	tm_de 503
 	.string "My marshmallow is on fire!\p"
 	.string "…I like them best that way.$"
 
 CoraliaIsle_SouthBeach_Text_LieDown:
-	tm_de 440
+	tm_de 498
 	.string "A sun lounger with a soft towel.\p"
 	.string "Do you want to lie down for a\n"
 	.string "while?$"
 
 CoraliaIsle_SouthBeach_Text_Rested:
-	tm_de 452
+	tm_de 531
 	.string "Sun, sea and the sound of the\n"
 	.string "waves…\p"
 	.string "You and your POKéMON feel\n"
 	.string "wonderful!$"
 
 CoraliaIsle_SouthBeach_Text_Beachcomber:
-	tm_de 421
+	tm_de 479
 	.string "Every morning, the sea leaves\n"
 	.string "something new on the beach. My eyes\l"
 	.string "aren't what they used to be, but I\l"
@@ -596,55 +1022,55 @@ CoraliaIsle_SouthBeach_Text_Beachcomber:
 	.string "Look what I have today. It's yours!$"
 
 CoraliaIsle_SouthBeach_Text_BeachcomberTomorrow:
-	tm_de 422
+	tm_de 480
 	.string "Come back tomorrow! The sea never\n"
 	.string "sleeps.$"
 
 CoraliaIsle_SouthBeach_Text_Stand:
-	tm_de 454
+	tm_de 533
 	.string "Ice cream and cold drinks! What\n"
 	.string "would you like?$"
 
 CoraliaIsle_SouthBeach_Text_Krabby1:
-	tm_de 437
+	tm_de 495
 	.string "{TM_NAME}KRABBY: Kookie, kook!\p"
 	.string "It raises its claws and blows\n"
 	.string "bubbles.$"
 
 CoraliaIsle_SouthBeach_Text_Krabby2:
-	tm_de 438
+	tm_de 496
 	.string "KRABBY pinches your shoelace… and\n"
 	.string "runs away sideways!$"
 
 CoraliaIsle_SouthBeach_Text_Krabby3:
-	tm_de 439
+	tm_de 497
 	.string "KRABBY carries a shell. It looks\n"
 	.string "very busy. Better not disturb it!$"
 
 CoraliaIsle_SouthBeach_Text_Wingull:
-	tm_de 460
+	tm_de 539
 	.string "{TM_NAME}WINGULL: Pihyoh!\p"
 	.string "It's staring at your BAG. Does it\n"
 	.string "smell the ice cream?$"
 
 CoraliaIsle_SouthBeach_Text_PlayerOne:
-	tm_de 450
+	tm_de 512
 	.string "24 to 23 for me! One more point and\n"
 	.string "she has to buy the ice cream!$"
 
 CoraliaIsle_SouthBeach_Text_PlayerTwo:
-	tm_de 451
+	tm_de 513
 	.string "He's been saying that for an hour.\n"
 	.string "A KRABBY keeps running off with our\l"
 	.string "ball!$"
 
 CoraliaIsle_SouthBeach_Text_Tuber:
-	tm_de 459
+	tm_de 538
 	.string "I'm building a castle! A KRABBY\n"
 	.string "lives in it. It's the king!$"
 
 CoraliaIsle_SouthBeach_Text_Lifeguard:
-	tm_de 441
+	tm_de 499
 	.string "I keep an eye on the swimmers. The\n"
 	.string "KRABBY keep an eye on me.\p"
 	.string "They're harmless, by the way.\n"
@@ -652,23 +1078,23 @@ CoraliaIsle_SouthBeach_Text_Lifeguard:
 	.string "old custom!$"
 
 CoraliaIsle_SouthBeach_Text_Customer:
-	tm_de 431
+	tm_de 489
 	.string "Lemonade or ice cream? Lemonade or\n"
 	.string "ice cream…\p"
 	.string "Oh, I'll take both!$"
 
 CoraliaIsle_SouthBeach_Text_Gentleman:
-	tm_de 436
+	tm_de 494
 	.string "I came here for a week. That was\n"
 	.string "eleven years ago.$"
 
 CoraliaIsle_SouthBeach_Text_SignPier:
-	tm_de 453
+	tm_de 532
 	.string "PIER\p"
 	.string "Fishing allowed. No running, the\n"
 	.string "planks are wet!$"
 
 CoraliaIsle_SouthBeach_Text_Castle:
-	tm_de 423
+	tm_de 481
 	.string "There's a tiny crown on the highest\n"
 	.string "tower.$"

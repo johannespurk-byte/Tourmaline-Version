@@ -191,7 +191,21 @@ CoraliaIsle_Coast_EventScript_TidePool::
 	end
 
 CoraliaIsle_Coast_EventScript_Boat::
-	msgbox CoraliaIsle_Coast_Text_Boat, MSGBOX_SIGN
+	lockall
+	goto_if_set FLAG_KEEPER_PAGE_4, CoraliaIsle_Coast_EventScript_BoatEmpty
+	msgbox CoraliaIsle_Coast_Text_Page4Here, MSGBOX_DEFAULT
+	setflag FLAG_KEEPER_PAGE_4
+	playfanfare MUS_OBTAIN_ITEM
+	message CoraliaIsle_Coast_Text_Page4Found
+	waitmessage
+	waitfanfare
+	msgbox CoraliaIsle_Coast_Text_Page4, MSGBOX_DEFAULT
+	releaseall
+	end
+
+CoraliaIsle_Coast_EventScript_BoatEmpty::
+	msgbox CoraliaIsle_Coast_Text_Boat, MSGBOX_DEFAULT
+	releaseall
 	end
 
 CoraliaIsle_Coast_Text_LinneaWaits:
@@ -283,18 +297,42 @@ CoraliaIsle_Coast_Text_Licht:
 	.string "…Did I say that out loud?$"
 
 CoraliaIsle_Coast_Text_PainterBlind:
-	tm_de 157
+	tm_de 160
 	.string "White. White. Everything is white!\n"
 	.string "How am I supposed to paint that?\p"
 	.string "I need a new pair of eyes. Or\n"
 	.string "sunglasses.$"
 
 CoraliaIsle_Coast_Text_PainterAfter:
-	tm_de 156
+	tm_de 159
 	.string "Finally, a proper evening light\n"
 	.string "again! Golden, not glaring.\p"
 	.string "…It's the best picture I've ever\n"
 	.string "painted.$"
+
+CoraliaIsle_Coast_Text_Page4Here:
+	tm_de 157
+	.string "Under the bench of the boat,\n"
+	.string "somebody has nailed down a page!$"
+
+CoraliaIsle_Coast_Text_Page4Found:
+	tm_de 156
+	.string "{PLAYER} found page 4 of an old LOG\n"
+	.string "BOOK!$"
+
+CoraliaIsle_Coast_Text_Page4:
+	tm_de 155
+	.string "“LOG BOOK, hundredth night. I've\n"
+	.string "built a tower and set the splinter\l"
+	.string "in glass. Now its light shines for\l"
+	.string "everybody who is afraid at night.\p"
+	.string "“People saw it and came. They bring\n"
+	.string "children, seeds and SKITTY. I\l"
+	.string "believe this is going to be a\l"
+	.string "village.\p"
+	.string "“Whoever looks after the light\n"
+	.string "after me: never let it burn by day.\l"
+	.string "Even a light has to dream.”$"
 
 CoraliaIsle_Coast_Text_NeleIntro:
 	tm_de 150
@@ -353,24 +391,24 @@ CoraliaIsle_Coast_Text_OldMan:
 	.string "day.$"
 
 CoraliaIsle_Coast_Text_Painter:
-	tm_de 155
+	tm_de 158
 	.string "I paint the lighthouse every day.\n"
 	.string "It never keeps still!\p"
 	.string "…The clouds, I mean.$"
 
 CoraliaIsle_Coast_Text_SignDunes:
-	tm_de 158
+	tm_de 161
 	.string "LIGHTHOUSE WAY\p"
 	.string "WEST: CORALIA ISLE\p"
 	.string "EAST: LIGHTHOUSE$"
 
 CoraliaIsle_Coast_Text_SignLighthouse:
-	tm_de 159
+	tm_de 162
 	.string "CORALIA LIGHTHOUSE\p"
 	.string "It shows every sailor the way home.$"
 
 CoraliaIsle_Coast_Text_TidePool:
-	tm_de 160
+	tm_de 163
 	.string "The tide has left a pool between\n"
 	.string "the rocks. A tiny STARYU waves at\l"
 	.string "you!$"

@@ -1,6 +1,7 @@
 """Tourmaline: everything outdoors on CORALIA ISLE and the houses of MOSSGROVE: people, wild guests, items,
    signs, trainers and what they say. All positions are cells of the world in make_world.py; the script stops
    if somebody would stand in the sea or could not be reached. Imported by make_maps.py."""
+import sys
 import make_world as mw
 from mapkit import *
 import lab
@@ -10,6 +11,7 @@ import gym
 import lighthouse
 import finale
 import mainland
+import stories
 
 world = mw.main()
 walk, far = world.check()
@@ -165,7 +167,7 @@ S = mw.SIGNS
 fx, fy = 31 + mw.VX, 27 + mw.VY
 outdoor(ISLE, [
     obj('LITTLE_GIRL', 41, 68, 'WANDER_AROUND', '@Girl', local='LOCALID_CORALIA_GIRL', rx=2, ry=1),
-    mon('SKITTY', 47, 67, 'WANDER_AROUND', '@Skitty', 2, 1),
+    mon('SKITTY', 47, 67, 'WANDER_AROUND', '@Skitty', 2, 1, flag='FLAG_TEMP_HIDE_SKITTY'),
     obj('WOMAN_1', 34, 62, 'WANDER_LEFT_AND_RIGHT', '@Woman', rx=2),
     obj('LINNEA', 45, 60, 'FACE_LEFT', '0x0', 'FLAG_TEMP_HIDE_LINNEA', 'LOCALID_CORALIA_LINNEA'),
     obj('OLD_WOMAN', 38, 75, 'WANDER_AROUND', '@Gardener', rx=2, ry=1),
@@ -186,7 +188,7 @@ write_scripts(ISLE, r'''
 	setflag FLAG_VISITED_CORALIA_ISLE
 	call CoraliaIsle_EventScript_CheckRoutes
 	call CoraliaIsle_Lab_EventScript_SetRivals
-	call_if_eq VAR_CORALIA_LAB, 0, @@_EventScript_GirlStands
+''' + stories.VILLAGE_TRANSITION + r'''	call_if_eq VAR_CORALIA_LAB, 0, @@_EventScript_GirlStands
 	end
 
 @ out of the way of LINNEA and the player
@@ -211,7 +213,7 @@ CoraliaIsle_Movement_Down:
 CoraliaIsle_Movement_Left:
 	walk_left
 	step_end
-''' + talk('Girl', 'Woman', 'Gardener', 'Boy') + cry('Skitty', 'SKITTY') + read('SignVillage', 'SignTrail', 'SignCoast', 'SignLab', 'Mailbox', 'Fountain'), lab.VILLAGE_TEXTS + [
+''' + stories.VILLAGE_CODE + cry('Skitty', 'SKITTY') + read('SignVillage', 'SignTrail', 'SignCoast', 'SignLab', 'Mailbox', 'Fountain'), lab.VILLAGE_TEXTS + stories.VILLAGE_TEXTS + [
     ('SignLab', "PROF. CEDAR's LAB\\p“Curious? Come in!”", "LABOR VON PROF. ZEDER\\p“Neugierig? Dann herein!”"),
     ('NoPokemonYet', "Something rustled in the tall grass ahead…\\pIt's too dangerous without a POKéMON! PROF. CEDAR has one for you.\\pThe LAB is the white house with the dome, south of the fountain.",
      "Da vorn hat es im hohen Gras geraschelt…\\pOhne eigenes POKéMON ist das zu gefährlich! PROF. ZEDER hat eins für dich.\\pDas LABOR ist das weiße Haus mit der Kuppel, südlich vom Brunnen."),
@@ -241,7 +243,7 @@ outdoor(WEST, [mon('PALOSSAND', px, py, 'FACE_DOWN', '@Palossand', local='LOCALI
     obj('TUBER_F', 20, 76, 'FACE_LEFT', '@Tuber'),
     ball(8, 81, 'ITEM_PEARL', 'FLAG_ITEM_CORALIA_ISLE_PEARL')], [
     sign(*S['sands'], '@SignSands'), sign(7, 71, '@Bottle'), hidden(10, 57, 'ITEM_BIG_PEARL', 'FLAG_HIDDEN_ITEM_CORALIA_BEACH_BIG_PEARL')] +
-    many([(x, y) for x in (15, 16, 17) for y in (57, 58)], '@Boat') + many([(21, 65), (22, 65)], '@Boards') + many([(9, 73), (10, 73), (13, 78), (14, 78)], '@Driftwood') +
+    many([(x, y) for x in (15, 16, 17) for y in (57, 58)], '@Boat') + many([(21, 65), (22, 65)], '@Boards') + many([(13, 78), (14, 78)], '@Driftwood') + many([(9, 73), (10, 73)], '@DriftwoodPage') +
     many([(18, 75), (19, 75), (18, 76), (19, 76)], '@Castle'),
     section='MAPSEC_CORALIA_BEACH', music=BEACH_MUSIC)
 write_scripts(WEST, r'''
@@ -252,7 +254,7 @@ write_scripts(WEST, r'''
 
 @ Nobody fights here: the POKéMON of the sand castle only want to be admired
 ''' + cry('Palossand', 'PALOSSAND') + ''.join(cry('Sandygast%d' % i, 'SANDYGAST') for i in (1, 2, 3)) + talk('Boy', 'Surfer', 'Fisherman', 'Beauty', 'Tuber') +
-    read('SignSands', 'Boat', 'Boards', 'Driftwood', 'Castle') + r'''
+    read('SignSands', 'Boat', 'Boards', 'Driftwood', 'Castle') + stories.page('DriftwoodPage', 1, 'Driftwood') + r'''
 @@_EventScript_Bottle::
 	lockall
 	goto_if_set FLAG_RECEIVED_CORALIA_BOTTLE_POST, @@_EventScript_BottleRead
@@ -274,7 +276,7 @@ write_scripts(WEST, r'''
 	releaseall
 	end
 ''', [
-] + finale.WEST_TEXTS + [
+] + finale.WEST_TEXTS + stories.PAGE_1 + [
     ('Palossand', "PALOSSAND: Saaaand…\\pThe big castle bows its tower. It seems to be proud of its little ones.", "KOLOSSAND: Saaaaand…\\pDie große Burg neigt ihren Turm. Sie ist wohl stolz auf ihre Kleinen."),
     ('Sandygast1', "SANDYGAST: Gast?\\pThe little shovel on its head turns towards you.", "SANKABU: Kabu?\\pDas Schäufelchen auf seinem Kopf dreht sich zu dir."),
     ('Sandygast2', "SANDYGAST: Sssandy!\\pDon't put your hand into its mouth…", "SANKABU: Sssanka!\\pSteck lieber nicht die Hand in seinen Mund…"),
@@ -299,14 +301,14 @@ write_scripts(WEST, r'''
 
 fx, fy = mw.FIRE
 bx, by, bw, bh = mw.PIER
-KRABBY = ((19, 93), (34, 96), (49, 95), (57, 94), (20, 88), (60, 96))
+KRABBY = ((34, 96), (49, 95), (57, 94), (60, 96))
 outdoor(SOUTH, [
     obj('SAILOR', bx + 2, by + 7, 'FACE_UP', '@Sailor', 'FLAG_TEMP_HIDE_BOAT', 'LOCALID_CORALIA_SAILOR'),
     obj('MR_BRINEYS_BOAT', bx + bw, by + 7, 'FACE_LEFT', '0x0', 'FLAG_TEMP_HIDE_BOAT', local='LOCALID_CORALIA_BOAT', z=1),
     obj('TM_CAMPFIRE', fx, fy, 'WALK_IN_PLACE_DOWN', '@Fire', 'FLAG_CORALIA_FIRE_OUT', 'LOCALID_CORALIA_CAMPFIRE'),
     obj('HIKER', fx - 3, fy, 'FACE_RIGHT', '@Seat', 'FLAG_CORALIA_FIRE_OUT', 'LOCALID_CORALIA_STORYTELLER'),
     obj('LITTLE_GIRL', fx + 3, fy, 'FACE_LEFT', '@Seat', 'FLAG_CORALIA_FIRE_OUT', 'LOCALID_CORALIA_LISTENER'),
-    light(fx, fy)] + finale.pier_objects() +
+    light(fx, fy)] + finale.pier_objects() + stories.beach_objects() + stories.race_objects(sys.modules[__name__]) +
     [mon('KRABBY', x, y, 'WANDER_AROUND', '@Krabby%d' % (i % 3 + 1), 3, 1) for i, (x, y) in enumerate(KRABBY)] + [
     obj('TUBER_M', 26, 90, 'FACE_DOWN', '@PlayerOne'), obj('TUBER_F', 26, 94, 'FACE_UP', '@PlayerTwo'),
     obj('TUBER_M', 31, 93, 'FACE_RIGHT', '@Tuber'),
@@ -329,6 +331,7 @@ write_scripts(SOUTH, r'''
 @@_OnTransition:
 	setflag FLAG_VISITED_CORALIA_ISLE
 	call CoraliaIsle_EventScript_CheckRoutes
+	setflag FLAG_TEMP_HIDE_PARTY
 	special Tourmaline_SetCampfire
 	call_if_lt VAR_CORALIA_STATE, 3, @@_EventScript_NoBoat
 	call @@_EventScript_ShowFarewell
@@ -461,9 +464,9 @@ CoraliaIsle_EventScript_ShipSounds::
 	delay 60
 	return
 
-''' + finale.pier_code(*mw.MAPS[SOUTH][:2]) + movements() + shop('Stand', ('FRESH_WATER', 'SODA_POP', 'LEMONADE', 'MOOMOO_MILK', 'CASTELIACONE'), False) + BACK % ('NotEast', 'NoPokemonYet', 'CoraliaIsle_Movement_Left') +
+''' + finale.pier_code(*mw.MAPS[SOUTH][:2]) + stories.beach_code(mw.MAPS[SOUTH][1]) + stories.race_code() + movements() + shop('Stand', ('FRESH_WATER', 'SODA_POP', 'LEMONADE', 'MOOMOO_MILK', 'CASTELIACONE'), False) + BACK % ('NotEast', 'NoPokemonYet', 'CoraliaIsle_Movement_Left') +
     ''.join(cry('Krabby%d' % i, 'KRABBY') for i in (1, 2, 3)) + cry('Wingull', 'WINGULL') + talk('PlayerOne', 'PlayerTwo', 'Tuber', 'Lifeguard', 'Customer', 'Gentleman') + read('SignPier', 'Castle'), [
-] + finale.PIER_TEXTS + [
+] + finale.PIER_TEXTS + stories.BEACH_TEXTS + stories.RACE_TEXTS + [
     ('Palmera', "Ahoy, {PLAYER}! The sea is calm, and the wind is blowing towards the mainland.\\pShall we sail to PALMERA?", "Ahoi, {PLAYER}! Die See ist ruhig, und der Wind weht zum Festland.\\pWollen wir nach PALMERA fahren?"),
     ('AllAboard', "All aboard! Cast off!", "Alle Mann an Bord! Leinen los!"),
     ('StayHere', "Enjoy the sun a bit longer. I'm not going anywhere.", "Dann genieß noch ein bisschen die Sonne. Ich laufe dir nicht weg."),
@@ -522,8 +525,8 @@ write_scripts(COAST, r'''
 	setflag FLAG_TEMP_HIDE_LICHT
 	call @@_EventScript_ShowRivals
 	end
-''' + lighthouse.coast(world) + battle('Nele', 'NELE') + battle('Olaf', 'OLAF') + battle('Kai', 'KAI') + movements() + read('SignDunes', 'SignLighthouse', 'TidePool', 'Boat'), [
-] + lighthouse.COAST_TEXTS + [
+''' + lighthouse.coast(world) + battle('Nele', 'NELE') + battle('Olaf', 'OLAF') + battle('Kai', 'KAI') + movements() + read('SignDunes', 'SignLighthouse', 'TidePool') + stories.page('Boat', 4, 'Boat'), [
+] + lighthouse.COAST_TEXTS + stories.PAGE_4 + [
     ('NeleIntro', "My swim ring gives me super powers!", "Mein Schwimmring gibt mir Superkräfte!"),
     ('NeleDefeat', "It's losing air…", "Da geht die Luft raus…"),
     ('NeleAfter', "AZURILL and I float everywhere. Even in the bath tub!", "AZURILL und ich treiben überall. Sogar in der Badewanne!"),
@@ -549,16 +552,18 @@ T = [t[0] + ('FACE_' + {(1, 0): 'RIGHT', (0, 1): 'DOWN', (0, -1): 'UP'}[t[1]], t
 I = {n: v[:2] for n, v in mw.ITEMS.items()}
 outdoor(TRAIL, [fighter(g, x, y, f, '@' + n, s) for (x, y, f, s), g, n in zip(T, ('YOUNGSTER', 'LASS', 'BUG_CATCHER', 'PICNICKER', 'HIKER'), ('Jonas', 'Mira', 'Benno', 'Leonie', 'Hannes'))] + [
     obj('GIRL_3', 66, 31, 'FACE_UP', '@Girl'),
+    mon('SKITTY', *stories.SKITTY_AT, 'FACE_DOWN', '@Skitty', flag='FLAG_TEMP_HIDE_SKITTY', local='LOCALID_TRAIL_SKITTY'),
     ball(*I['potion'], 'ITEM_SUPER_POTION', 'FLAG_ITEM_CORALIA_TRAIL_SUPER_POTION'),
     ball(*I['balls'], 'ITEM_NEST_BALL', 'FLAG_ITEM_CORALIA_TRAIL_NEST_BALL'),
     ball(*I['repel'], 'ITEM_MIRACLE_SEED', 'FLAG_ITEM_CORALIA_TRAIL_MIRACLE_SEED'),
     ball(*I['kingdranite'], 'ITEM_KINGDRANITE', 'FLAG_ITEM_CORALIA_TRAIL_KINGDRANITE')], [
-    sign(*S['trail_end'], '@SignMossgrove'), hidden(*I['hidden'], 'ITEM_ETHER', 'FLAG_HIDDEN_ITEM_CORALIA_TRAIL_ETHER')] + many([(50, 20), (80, 24)], '@Stump'),
+    sign(*S['trail_end'], '@SignMossgrove'), hidden(*I['hidden'], 'ITEM_ETHER', 'FLAG_HIDDEN_ITEM_CORALIA_TRAIL_ETHER')] + many([(80, 24)], '@Stump') + many([(50, 20)], '@StumpPage'),
     section='MAPSEC_CORALIA_TRAIL', music=FOREST_MUSIC)
 write_scripts(TRAIL, r'''
 @@_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
 	.byte 0
-''' + ''.join(battle(n, n.upper()) for n in ('Jonas', 'Mira', 'Benno', 'Leonie', 'Hannes')) + talk('Girl') + read('SignMossgrove', 'Stump'), [
+''' + stories.TRAIL_CODE + stories.page('StumpPage', 2, 'Stump') + ''.join(battle(n, n.upper()) for n in ('Jonas', 'Mira', 'Benno', 'Leonie', 'Hannes')) + talk('Girl') + read('SignMossgrove', 'Stump'), stories.TRAIL_TEXTS + stories.PAGE_2 + [
     ('JonasIntro', "Stop! This is my forest!\\p…Well, at least up to that tree there.", "Halt! Das ist mein Wald!\\p…Also, wenigstens bis zu dem Baum da."),
     ('JonasDefeat', "Okay, okay. It's your forest, too.", "Schon gut. Es ist auch dein Wald."),
     ('JonasAfter', "You can see the wild POKéMON here! If you don't want to battle, just walk around them.", "Hier kann man die wilden POKéMON sehen! Wenn du nicht kämpfen willst, geh einfach um sie herum."),
@@ -644,7 +649,7 @@ write_scripts(GROVE, r'''
 @@_EventScript_Leppa::
 	setvar VAR_0x8006, ITEM_LEPPA_BERRY
 	return
-''' + talk('Boy', 'OldMan', 'Woman', 'Sister', 'Father') + cry('Shroomish', 'SHROOMISH') + cry('Hoothoot', 'HOOTHOOT') + read('SignVillage', 'SignWoods', 'Well'), [
+''' + talk('Boy', 'OldMan', 'Woman', 'Sister', 'Father') + cry('Shroomish', 'SHROOMISH') + cry('Hoothoot', 'HOOTHOOT') + read('SignVillage', 'SignWoods') + stories.page('Well', 3, 'Well'), stories.PAGE_3 + [
 ] + lab.GROVE_TEXTS + lighthouse.GROVE_TEXTS + trial.GATE_TEXTS + gym.DOOR_TEXTS + [
     ('Boy', "If you call into the well, somebody answers!\\p…It always says the same as me, though.", "Wenn man in den Brunnen ruft, antwortet jemand!\\p…Er sagt aber immer dasselbe wie ich."),
     ('OldMan', "Our grandparents built MOSSGROVE without cutting down a single healthy tree.\\pThe forest has never forgotten that.", "Unsere Großeltern haben MOOSHAIN gebaut, ohne einen einzigen gesunden Baum zu fällen.\\pDer Wald hat uns das nie vergessen."),
@@ -714,7 +719,7 @@ write_scripts(HERBS, '\n@@_MapScripts::\n\t.byte 0\n' + shop('Clerk', ('ENERGY_P
     ('Oddish', "ODDISH: Oddish!\\pThere's a price tag on its leaves. That must be a mistake…", "MYRAPLA: Myra!\\pAn seinen Blättern hängt ein Preisschild. Das muss ein Versehen sein…")])
 PLAIN = '\n@@_MapScripts::\n\t.byte 0\n'
 write_map(G1, 'LAYOUT_HOUSE2', [warp(3, 7, GROVE, 3), warp(4, 7, GROVE, 3)], [obj('OLD_MAN', 3, 3, 'FACE_RIGHT', '@Carver'), obj('BOY_2', 8, 4, 'LOOK_AROUND', '@Boy')], **INSIDE, music='MUS_TM_MOSSGROVE_HOME')
-write_scripts(G1, PLAIN + talk('Carver', 'Boy'), [
+write_scripts(G1, PLAIN + stories.raban_code() + talk('Boy'), stories.RABAN_TEXTS + [
     ('Carver', "I carve POKéMON out of fallen branches. The one over there was supposed to be a TORCHIC.\\pNow it's a chair.", "Ich schnitze POKéMON aus heruntergefallenen Ästen. Das da drüben sollte ein FLEMMLI werden.\\pJetzt ist es ein Stuhl."),
     ('Boy', "Our door always creaks. Grandpa says that's the wood telling stories.", "Unsere Tür knarrt immer. Opa sagt, dann erzählt das Holz Geschichten.")])
 write_map(G2, 'LAYOUT_HOUSE3', [warp(3, 7, GROVE, 4), warp(4, 7, GROVE, 4)], [obj('WOMAN_4', 2, 3, 'FACE_RIGHT', '@Mother'), obj('LITTLE_GIRL', 6, 5, 'LOOK_AROUND', '@Child'), mon('SEEDOT', 7, 3, 'WANDER_AROUND', '@Seedot', 1, 1)], **INSIDE, music='MUS_TM_MOSSGROVE_HOME')
@@ -727,13 +732,14 @@ write_scripts(G3, PLAIN + present('Granny', 'FLAG_RECEIVED_MOSSGROVE_LEFTOVERS',
     ('Granny', "Have you walked all the way from the coast? Oh dear, you must be starving!\\pI've cooked for twelve, as always. Take the rest with you!", "Bist du den ganzen Weg von der Küste hergelaufen? Ach je, du musst ja völlig verhungert sein!\\pIch habe wie immer für zwölf gekocht. Nimm die Reste mit!"),
     ('GrannyAfter', "If a POKéMON holds the LEFTOVERS, it nibbles at them during the whole battle.", "Trägt ein POKéMON die ÜBERRESTE, knabbert es den ganzen Kampf über daran."),
     ('Munchlax', "MUNCHLAX: Munch, munch!\\pIt looks at the LEFTOVERS with sad eyes.", "MAMPFAXO: Mampf, mampf!\\pEs schaut den ÜBERRESTEN traurig nach.")])
-import sys
 trial.house(sys.modules[__name__])
 trial.woods(sys.modules[__name__])
 gym.write(sys.modules[__name__])
 lighthouse.write(sys.modules[__name__])
 lab.write_lab()
 mainland.write(sys.modules[__name__])
+IDS[stories.NIGHT] = stories.IDS_NIGHT                 # new maps at the end
+stories.write_night(sys.modules[__name__])
 if problems:
     raise SystemExit('\n'.join(problems))
 

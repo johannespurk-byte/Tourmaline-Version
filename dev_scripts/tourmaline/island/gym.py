@@ -266,7 +266,8 @@ TEXTS = [t for c, en, de, dem in THREADS for t in (
     ('TakeThis', "And this one is for you, too. I wound it up myself.", "Und das hier ist auch für dich. Ich habe es selbst aufgewickelt."),
     ('ExplainTM', "TM51 contains SILK SNARE. Sticky silk that hurts and always lowers the target's Speed.\\pWhoever is slow has time to think. Remember that on your journey, {PLAYER}!",
      "TM51 enthält SEIDENFALLE. Klebrige Seide, die schadet und immer die Initiative des Zieles senkt.\\pWer langsam ist, hat Zeit zum Nachdenken. Denk auf deiner Reise daran, {PLAYER}!"),
-    ('SericaAfter', "Every journey is a thread. Yours still has many knots in front of it, and I'm looking forward to hearing about each one.", "Jede Reise ist ein Faden. Vor deinem liegen noch viele Knoten, und ich freue mich darauf, von jedem zu hören."),
+    ('SericaAfter', "ETERNIA has eighteen GYMS. Mine is the only one out here in the sea, the other seventeen are waiting on the mainland.\\pEvery journey is a thread. Yours still has many knots in front of it, and I'm looking forward to hearing about each one.",
+     "ETERNIA hat achtzehn ARENEN. Meine ist die einzige hier draußen im Meer, die anderen siebzehn warten auf dem Festland.\\pJede Reise ist ein Faden. Vor deinem liegen noch viele Knoten, und ich freue mich darauf, von jedem zu hören."),
 ]
 
 

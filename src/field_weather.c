@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/rtc.h"
 #include "constants/songs.h"
 #include "constants/weather.h"
 #include "constants/rgb.h"
@@ -790,10 +791,18 @@ void FadeSelectedPals(u8 mode, s8 delay, u32 selectedPalettes)
         // Note: Copying faded -> unfaded like this works fine, except if the screen is faded back in
         // without transitioning to a different screen
         // For cases like that, use fadescreenswapbuffers
-        CpuFastCopy(gPlttBufferFaded, gPlttBufferUnfaded, PLTT_BUFFER_SIZE * 2);
-
+        // Tourmaline: in the evening and at night the tint stays out of the unfaded palettes,
+        // so that a script can fade in again on the same map without getting darker each time
         gPaletteFade.simultaneousFade = TRUE;
-        BeginNormalPaletteFade(selectedPalettes, delay, 0, 16, fadeColor);
+        if (!useWeatherPal && gTimeOfDay != TIME_DAY && MapHasNaturalLight(gMapHeader.mapType))
+        {
+            BeginTimeOfDayPaletteFade(selectedPalettes, delay, 0, 16, &gTimeBlend.startBlend, &gTimeBlend.endBlend, gTimeBlend.weight, fadeColor);
+        }
+        else
+        {
+            CpuFastCopy(gPlttBufferFaded, gPlttBufferUnfaded, PLTT_BUFFER_SIZE * 2);
+            BeginNormalPaletteFade(selectedPalettes, delay, 0, 16, fadeColor);
+        }
         gWeatherPtr->palProcessingState = WEATHER_PAL_STATE_SCREEN_FADING_OUT;
     }
     else

@@ -695,13 +695,18 @@ Tippfehler meldet `make` mit der Zeile. Der Code dazu: `tools/trainerproc/main.c
 
 ### Danach
 
-1. **LABOR:** Team Licht hat die Seekarte mit allen Leuchttürmen gestohlen.
+1. **LABOR:** Team Licht hat die alte Seekarte mit den 18 Zeichen gestohlen.
 2. **Strand im Westen:** CORVIN hat die Diebe gestellt. Einen davon besiegst du.
 3. **LABOR:** Die Karte ist zurück. PROF. ZEDER schickt euch aufs Festland.
-4. **Steg am Südstrand:** Abschied von MAMA und PAPA, danach der Kampf gegen CORVIN.
-5. **Überfahrt:** Das Boot fährt auf der Karte nach unten rechts. Ab dann geht es jederzeit hin und zurück.
+4. **Lagerfeuer am Südstrand:** Abschiedsfest, der gemeinsame Traum, Kampf gegen NYX von Team Eternity, CORONOSPA.
+5. **Steg am Südstrand:** Abschied von MAMA und PAPA, danach der Kampf gegen CORVIN.
+6. **Überfahrt:** Das Boot fährt auf der Karte nach unten rechts. Ab dann geht es jederzeit hin und zurück.
 
 **Für Entwickler:** Den Stand merkt sich `VAR_CORALIA_TOWER` (0 bis 16, erklärt in `lighthouse.py` und `finale.py`). Geschichte und Texte stehen in `dev_scripts/tourmaline/island/lighthouse.py` und `finale.py`, die Räume malt `lighthouse_rooms.py`, Spiegel und Signale rechnet `src/tourmaline/lighthouse.c`. Die Musik kommt aus `make_island_music.py`.
+
+Der letzte Abend steht in `stories.py` und zählt mit `VAR_CORALIA_NIGHT` (0 Fest, 1 Traum, 2 aufgewacht, 3 am Steg, 4 CORVIN besiegt). Er spielt auf einer eigenen Karte, `CoraliaIsle_NightBeach`: dieselbe Landschaft wie der Südstrand, aber dort ist immer Nacht (`Tourmaline_IsAlwaysNight`). In `stories.py` stehen auch das LOGBUCH, ENECO, das KRABBY-RENNEN und RABAN.
+
+**Achtung bei Skripten:** Nach `fadeoutbgm` nie direkt `warp`, sonst bleibt das Bild schwarz. Der Warp blendet die Musik selbst aus.
 
 ## 14. Das Festland: Palmera
 
@@ -731,7 +736,7 @@ Die Überfahrt steht in `src/tourmaline/crossing.c`. Die Sperren sind Skripte in
 
 ## 15. Nur noch ETERNIA
 
-Die Karten, Trainer, Dialoge und wilden Pokémon von Hoenn, Kanto und den Sevii Eilanden sind aus dem Projekt entfernt. Übrig sind die 46 Karten von ETERNIA und die 5 Räume für Tausch und Linkkampf.
+Die Karten, Trainer, Dialoge und wilden Pokémon von Hoenn, Kanto und den Sevii Eilanden sind aus dem Projekt entfernt. Übrig sind die 47 Karten von ETERNIA und die 5 Räume für Tausch und Linkkampf.
 
 - **Neue Karten** gehören in `data/maps/map_groups.json` in die Gruppe `gMapGroup_Eternia`. Immer **hinten anhängen**, sonst passen alte Spielstände nicht mehr.
 - **Alte Spielstände** aus ETERNIA laufen weiter: Beim ersten Laden rechnet `ConvertOldGame` in `src/tourmaline_island.c` die Karten-Nummern um. Wer an einem gelöschten Ort gespeichert hat, wacht vor dem eigenen Haus auf.

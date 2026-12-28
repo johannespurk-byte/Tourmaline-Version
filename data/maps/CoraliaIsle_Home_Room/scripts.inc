@@ -17,6 +17,7 @@ CoraliaIsle_Home_Room_EventScript_NewMorning::
 
 CoraliaIsle_Home_Room_OnFrame:
 	map_script_2 VAR_CORALIA_STATE, 0, CoraliaIsle_Home_Room_EventScript_WakeUp
+	map_script_2 VAR_CORALIA_NIGHT, 2, CoraliaIsle_Home_Room_EventScript_AfterTheNight
 	.2byte 0
 
 CoraliaIsle_Home_Room_EventScript_WakeUp::
@@ -58,6 +59,22 @@ CoraliaIsle_Home_Room_Movement_JumpOutOfBed:
 	face_down
 	delay_16
 	step_end
+
+
+CoraliaIsle_Home_Room_EventScript_AfterTheNight::
+	lockall
+	delay 60
+	msgbox CoraliaIsle_Home_Room_Text_NoDream, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	playse SE_LEDGE
+	applymovement LOCALID_PLAYER, CoraliaIsle_Home_Room_Movement_JumpOutOfBed
+	waitmovement 0
+	msgbox CoraliaIsle_Home_Room_Text_ToThePier, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_CORALIA_NIGHT, 3
+	releaseall
+	end
 
 CoraliaIsle_Home_Room_EventScript_Bed::
 	lockall
@@ -113,8 +130,23 @@ CoraliaIsle_Home_Room_EventScript_Swablu::
 	msgbox CoraliaIsle_Home_Room_Text_Swablu, MSGBOX_SIGN
 	end
 
+CoraliaIsle_Home_Room_Text_NoDream:
+	tm_de 206
+	.string "… … …\p"
+	.string "You slept without a dream. For the\n"
+	.string "first time in ages.\p"
+	.string "Was all that real? The fire, the\n"
+	.string "purple cloaks, the king…\p"
+	.string "There's a petal on your pillow.$"
+
+CoraliaIsle_Home_Room_Text_ToThePier:
+	tm_de 215
+	.string "Today is the day! MOM and DAD must\n"
+	.string "be at the pier on the SOUTHERN\l"
+	.string "BEACH already!$"
+
 CoraliaIsle_Home_Room_Text_OnlyADream:
-	tm_de 203
+	tm_de 207
 	.string "…!\p"
 	.string "… … …\p"
 	.string "It was only a dream…\p"
@@ -123,23 +155,23 @@ CoraliaIsle_Home_Room_Text_OnlyADream:
 	.string "real!$"
 
 CoraliaIsle_Home_Room_Text_SmellOfBreakfast:
-	tm_de 207
+	tm_de 211
 	.string "Mmmh! It smells of pancakes. MOM\n"
 	.string "and DAD must be in the kitchen\l"
 	.string "already.$"
 
 CoraliaIsle_Home_Room_Text_RestABit:
-	tm_de 205
+	tm_de 209
 	.string "It's your soft, warm bed.\p"
 	.string "Do you want to rest a bit?$"
 
 CoraliaIsle_Home_Room_Text_WellRested:
-	tm_de 211
+	tm_de 216
 	.string "Only sweet dreams this time! You\n"
 	.string "feel wonderful.$"
 
 CoraliaIsle_Home_Room_Text_MailFromProf:
-	tm_de 202
+	tm_de 205
 	.string "{PLAYER} booted up the computer.\p"
 	.string "There's a mail from PROF. CEDAR!\p"
 	.string "“Hello, {PLAYER}! I arrive on your\n"
@@ -149,19 +181,19 @@ CoraliaIsle_Home_Room_Text_MailFromProf:
 	.string "somebody for you.”$"
 
 CoraliaIsle_Home_Room_Text_Window:
-	tm_de 212
+	tm_de 217
 	.string "The sea glitters in the morning\n"
 	.string "sun. You can hear the WINGULL from\l"
 	.string "here.$"
 
 CoraliaIsle_Home_Room_Text_TV:
-	tm_de 210
+	tm_de 214
 	.string "A cartoon is on! A MUNCHLAX is\n"
 	.string "looking for its lunch box.\p"
 	.string "…It's sitting on it!$"
 
 CoraliaIsle_Home_Room_Text_Shelf:
-	tm_de 206
+	tm_de 210
 	.string "“The Little PIPLUP”, “A Star for\n"
 	.string "CLEFFA”, “First Steps for\l"
 	.string "TRAINERS”…\p"
@@ -169,21 +201,21 @@ CoraliaIsle_Home_Room_Text_Shelf:
 	.string "times.$"
 
 CoraliaIsle_Home_Room_Text_Lamp:
-	tm_de 201
+	tm_de 204
 	.string "The night-light is still on. It\n"
 	.string "stayed on all night long.$"
 
 CoraliaIsle_Home_Room_Text_Pikachu:
-	tm_de 204
+	tm_de 208
 	.string "Your PIKACHU doll. It squeaks when\n"
 	.string "you squeeze it!$"
 
 CoraliaIsle_Home_Room_Text_Snorlax:
-	tm_de 208
+	tm_de 212
 	.string "The big SNORLAX doll. Nothing is\n"
 	.string "better to cuddle!$"
 
 CoraliaIsle_Home_Room_Text_Swablu:
-	tm_de 209
+	tm_de 213
 	.string "Your SWABLU doll is as fluffy as a\n"
 	.string "cloud.$"

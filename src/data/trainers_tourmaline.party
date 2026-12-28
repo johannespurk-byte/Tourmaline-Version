@@ -11,8 +11,10 @@ Hier stehen alle Trainer von ETERNIA, in der Reihenfolge, in der man ihnen in de
   6. ARENA VON MOOSHAIN (Käfer): SEIDEN-ORDEN
   7. KÜSTE: LINNEA vor dem LEUCHTTURM
   8. LEUCHTTURM: TEAM LICHT
-  9. SÜDSTRAND: CORVIN vor der Abfahrt
-  10. FESTLAND: der Strand von PALMERA
+  9. MOOSHAIN: RABAN, der Großvater von CORVIN
+  10. SÜDSTRAND: die letzte Nacht am Lagerfeuer
+  11. SÜDSTRAND: CORVIN vor der Abfahrt
+  12. FESTLAND: der Strand von PALMERA
 
   Vor jedem Trainer steht kurz, wer das ist. Bosse haben drei Blöcke mit gleichem Namen: Normal, dann "Difficulty: Hard", dann "Difficulty: Extreme".
   Das LETZTE Pokémon eines Bosses ist seine Signature. Es kommt immer zuletzt (AI: Ace Pokemon) und ist das, das sich mega-entwickelt.
@@ -3525,7 +3527,479 @@ Modest Nature
 
 
 /* ====================================================================================================
-   9. SÜDSTRAND: CORVIN vor der Abfahrt
+   9. MOOSHAIN: RABAN, der Großvater von CORVIN
+   Freiwillig, ab dem 1. ORDEN. Alte Vögel. Signature: PANZAERON, in Extreme als MEGA-PANZAERON.
+   ==================================================================================================== */
+
+/* RABAN: war vor SERICA der ARENALEITER */
+=== TRAINER_ISLE_RABAN ===
+Name: RABAN
+Class: Expert
+Pic: Expert M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Green
+Environment: Building
+Text Start: RABAN: Up into the air, you old\nfeather dusters! | RABAN: Hoch in die Luft,\nihr alten Staubwedel!
+Text Last Pokemon: RABAN: SKARMORY, my old one.\nOne more time! | RABAN: PANZAERON, mein Alter.\nEin letztes Mal noch!
+Text Mega: RABAN: Off with the rust,\nSKARMORY! | RABAN: Runter mit dem Rost,\nPANZAERON!
+
+Hoothoot
+Ability: Tinted Lens
+Level: 18
+Modest Nature
+- Psybeam
+- Air Slash
+- Roost
+- Bass Boost
+
+Staravia
+Ability: Intimidate
+Level: 18
+Jolly Nature
+- Tackle
+- Wing Attack
+- Work Up
+- Steel Wing
+
+Fletchinder
+Ability: Gale Wings
+Level: 18
+Jolly Nature
+- Fire Punch
+- Swoop
+- Swords Dance
+- U Turn
+
+Trumbeak
+Ability: Skill Link
+Level: 18
+Adamant Nature
+- Tail Lash
+- Aerial Ace
+- Work Up
+- Bullet Seed
+
+Skarmory @ Oran Berry
+Ability: Sturdy
+Level: 19
+Stat Boosts: +1 SpD
+Boost Once: Yes
+Phase HP: 50%
+Phase Text: RABAN: You rust, you rest!\nSpread your wings! | RABAN: Wer rastet, der rostet!\nBreite die Flügel aus!
+Phase Effects: Heal 10 / Tailwind 3
+Adamant Nature
+- Feather Volley
+- Steel Wing
+- Roost
+- Tuning Fork
+
+=== TRAINER_ISLE_RABAN ===
+Name: RABAN
+Class: Expert
+Pic: Expert M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Green
+Environment: Building
+Lead: Best
+Difficulty: Hard
+
+Hoothoot @ Focus Sash
+Ability: Tinted Lens
+Level: 19
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Extrasensory
+- Air Slash
+- Nasty Plot
+- Shadow Ball
+
+Staravia @ Eviolite
+Ability: Intimidate
+Level: 19
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Acrobatics
+- Hit And Run
+- Work Up
+- Steel Wing
+
+Fletchinder @ Life Orb
+Ability: Gale Wings
+Level: 19
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Acrobatics
+- Fire Punch
+- Roost
+- U Turn
+
+Trumbeak @ Expert Belt
+Ability: Skill Link
+Level: 19
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Feather Volley
+- Tail Lash
+- Work Up
+- Bullet Seed
+
+Swablu Eternia @ Magnet
+Ability: Wind Power
+Level: 19
+EVs: 252 HP / 252 Atk / 4 SpD
+Lonely Nature
+- Shock Wave
+- Aerial Ace
+- Sing
+- Steel Wing
+
+Skarmory @ Leftovers
+Ability: Sturdy
+Level: 20
+EVs: 252 Atk / 4 SpD / 252 Spe
+Stat Boosts: +1 Atk / +1 SpD
+Boost Once: Yes
+Phase HP: 50%
+Phase Text: RABAN: You rust, you rest!\nSpread your wings! | RABAN: Wer rastet, der rostet!\nBreite die Flügel aus!
+Phase Effects: Heal 20 / Tailwind 3
+Phase Boosts: +1 Atk
+Adamant Nature
+- Iron Head
+- Drill Peck
+- Swords Dance
+- Body Press
+
+=== TRAINER_ISLE_RABAN ===
+Name: RABAN
+Class: Expert
+Pic: Expert M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Green
+Environment: Building
+Lead: Best
+Difficulty: Extreme
+
+Noctowl @ Leftovers
+Ability: Insomnia
+Level: 20
+EVs: 252 HP / 4 Def / 252 SpD
+Calm Nature
+- Roost
+- Air Slash
+- Night Shade
+- Psychic
+
+Staravia @ Eviolite
+Ability: Intimidate
+Level: 20
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Double Edge
+- Brave Bird
+- Work Up
+- Crunch
+
+Fletchinder @ Focus Sash
+Ability: Gale Wings
+Level: 20
+EVs: 152 HP / 252 Atk / 76 Def / 28 SpD
+Adamant Nature
+- Acrobatics
+- Roost
+- Swords Dance
+- Will O Wisp
+
+Trumbeak @ Life Orb
+Ability: Skill Link
+Level: 20
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Feather Volley
+- Body Slam
+- Work Up
+- Bullet Seed
+
+Altaria @ Sitrus Berry
+Ability: Natural Cure
+Level: 20
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Roost
+- Dragon Dance
+- Earthquake
+- Dragon Claw
+
+Skarmory @ Skarmorite
+Ability: Sturdy
+Level: 21
+EVs: 252 HP / 252 Def / 4 SpD
+Stat Boosts: +1 Def / +1 SpD / +1 Spe
+Last Stand: Yes
+Last Stand Text: SKARMORY creaks in every hinge…\nand does not fall! | PANZAERON quietscht in allen\nScharnieren… und fällt nicht!
+Phase HP: 60%
+Phase Text: RABAN: You rust, you rest!\nSpread your wings! | RABAN: Wer rastet, der rostet!\nBreite die Flügel aus!
+Phase Effects: Heal 15 / Tailwind 3
+Phase Boosts: +1 Atk
+Phase HP: 25%
+Phase Text: RABAN: That will not be notch\ntwo hundred and thirteen! | RABAN: Das wird nicht Kerbe\nzweihundertdreizehn!
+Phase Effects: Reflect 3 / Light Screen 3
+Impish Nature
+- Roost
+- Iron Defense
+- Body Press
+- Stealth Rock
+
+
+/* ====================================================================================================
+   10. SÜDSTRAND: die letzte Nacht am Lagerfeuer
+   TEAM ETERNITY zeigt sich zum ersten Mal. Verlieren ist erlaubt. Signature: ZOBIRIS (frisst Edelsteine), in Extreme als MEGA-ZOBIRIS.
+   ==================================================================================================== */
+
+/* NYX, VORSTAND von TEAM ETERNITY: was in der Nacht wach ist */
+=== TRAINER_ISLE_NYX ===
+Name: NYX
+Class: Eternity Admin
+Pic: Eternity Admin
+Gender: Female
+Music: Eternity
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Purple
+Environment: Eternity
+Text Start: NYX: Listen… how quiet\nit is without light. | NYX: Hör mal… wie still\nes ist ohne Licht.
+Text Last Pokemon: NYX: SABLEYE smells the\nTOURMALINE on you! | NYX: ZOBIRIS riecht den\nTURMALIN an dir!
+Text Mega: NYX: Open your gem, SABLEYE.\nDevour the light! | NYX: Öffne dein Juwel, ZOBIRIS.\nFriss das Licht!
+
+Houndour
+Ability: Flash Fire
+Level: 18
+Modest Nature
+- Burning Jealousy
+- Snarl
+- Nasty Plot
+- Mud Shot
+
+Misdreavus
+Ability: Levitate
+Level: 18
+Timid Nature
+- Hex
+- Burning Jealousy
+- Nasty Plot
+- Psybeam
+
+Duskull
+Ability: Levitate
+Level: 18
+Adamant Nature
+- Fade Strike
+- Skitter Smack
+- Will O Wisp
+- Sucker Punch
+
+Gastly
+Ability: Levitate
+Level: 18
+Timid Nature
+- Corrode
+- Hex
+- Hypnosis
+- Mega Drain
+
+Sableye @ Oran Berry
+Ability: Prankster
+Level: 19
+Stat Boosts: +1 SpD
+Boost Once: Yes
+Phase HP: 50%
+Phase Text: NYX: The brighter you burn,\nthe longer your shadow! | NYX: Je heller du brennst, desto\nlänger wird dein Schatten!
+Phase Effects: Heal 10
+Phase Boosts: +1 SpD
+Adamant Nature
+- Knock Off
+- Shadow Claw
+- Will O Wisp
+- Brick Break
+
+=== TRAINER_ISLE_NYX ===
+Name: NYX
+Class: Eternity Admin
+Pic: Eternity Admin
+Gender: Female
+Music: Eternity
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Purple
+Environment: Eternity
+Every Turns: 5
+Every Text: NYX: HE is dreaming of you.\nDo you hear HIM? | NYX: ER träumt von dir.\nHörst du IHN?
+Every Effects: Eclipse
+Difficulty: Hard
+
+Houndour @ Focus Sash
+Ability: Flash Fire
+Level: 19
+EVs: 252 SpA / 4 SpD / 252 Spe
+Modest Nature
+- Dark Pulse
+- Kindle
+- Nasty Plot
+- Mud Shot
+
+Misdreavus @ Eviolite
+Ability: Levitate
+Level: 19
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Soul Siphon
+- Power Gem
+- Nasty Plot
+- Dazzling Gleam
+
+Duskull @ Life Orb
+Ability: Levitate
+Level: 19
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Fade Strike
+- Leech Life
+- Will O Wisp
+- Body Slam
+
+Gastly @ Expert Belt
+Ability: Levitate
+Level: 19
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Soul Siphon
+- Corrode
+- Hypnosis
+- Dazzling Gleam
+
+Umbreon @ Leftovers
+Ability: Synchronize
+Level: 19
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Knock Off
+- Double Kick
+- Wish
+- Double Edge
+
+Sableye @ Sitrus Berry
+Ability: Prankster
+Level: 20
+EVs: 252 HP / 252 Atk / 4 SpD
+Stat Boosts: +1 Atk / +1 SpD
+Boost Once: Yes
+Phase HP: 50%
+Phase Text: NYX: The brighter you burn,\nthe longer your shadow! | NYX: Je heller du brennst, desto\nlänger wird dein Schatten!
+Phase Effects: Heal 20 / Cure
+Phase Boosts: +1 Def
+Adamant Nature
+- Knock Off
+- Fade Strike
+- Will O Wisp
+- Brick Break
+
+=== TRAINER_ISLE_NYX ===
+Name: NYX
+Class: Eternity Admin
+Pic: Eternity Admin
+Gender: Female
+Music: Eternity
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Purple
+Environment: Eternity
+Every Turns: 4
+Every Text: NYX: HE is dreaming of you.\nDo you hear HIM? | NYX: ER träumt von dir.\nHörst du IHN?
+Every Effects: Eclipse / Heal 6
+Difficulty: Extreme
+
+Houndoom @ Life Orb
+Ability: Flash Fire
+Level: 20
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Dark Pulse
+- Fire Blast
+- Sucker Punch
+- Nasty Plot
+
+Misdreavus @ Eviolite
+Ability: Levitate
+Level: 20
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Will O Wisp
+- Taunt
+- Shadow Ball
+- Nasty Plot
+
+Duskull @ Focus Sash
+Ability: Levitate
+Level: 20
+EVs: 196 HP / 196 Def / 116 SpD
+Impish Nature
+- Will O Wisp
+- Pain Split
+- Shadow Sneak
+- Double Edge
+
+Haunter @ Expert Belt
+Ability: Levitate
+Level: 20
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Shadow Ball
+- Dazzling Gleam
+- Sludge Bomb
+- Energy Ball
+
+Umbreon @ Leftovers
+Ability: Synchronize
+Level: 20
+EVs: 252 HP / 220 Def / 36 Spe
+Impish Nature
+- Foul Play
+- Moonlight
+- Yawn
+- Protect
+
+Sableye @ Sablenite
+Ability: Prankster
+Level: 21
+EVs: 252 HP / 252 Def / 4 SpD
+Stat Boosts: +1 Def / +1 SpD / +1 Spe
+Last Stand: Yes
+Last Stand Text: SABLEYE's eyes flash.\nIt refuses to close them! | ZOBIRIS' Augen blitzen auf.\nEs will sie nicht schließen!
+Phase HP: 60%
+Phase Text: NYX: The brighter you burn,\nthe longer your shadow! | NYX: Je heller du brennst, desto\nlänger wird dein Schatten!
+Phase Effects: Heal 15 / Cure
+Phase Boosts: +1 Def / +1 SpD
+Phase HP: 25%
+Phase Text: NYX: HE is dreaming of you.\nDo you hear HIM? | NYX: ER träumt von dir.\nHörst du IHN?
+Phase Effects: Light Screen 3 / Safeguard 3
+Phase Boosts: +1 Atk
+Impish Nature
+- Recover
+- Will O Wisp
+- Knock Off
+- Encore
+
+
+/* ====================================================================================================
+   11. SÜDSTRAND: CORVIN vor der Abfahrt
    Das Finale der Insel. Signature: LUCARIO, in Extreme als MEGA-LUCARIO.
    ==================================================================================================== */
 
@@ -4224,7 +4698,7 @@ Jolly Nature
 
 
 /* ====================================================================================================
-   10. FESTLAND: der Strand von PALMERA
+   12. FESTLAND: der Strand von PALMERA
    ==================================================================================================== */
 
 /* LENI: ihre Sandburg */

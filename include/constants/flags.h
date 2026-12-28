@@ -65,6 +65,11 @@
 #define FLAG_TEMP_HIDE_OLE            FLAG_TEMP_12
 #define FLAG_TEMP_HIDE_FAREWELL       FLAG_TEMP_12 // at the pier
 #define FLAG_TEMP_HIDE_SHARD          FLAG_TEMP_13
+#define FLAG_TEMP_HIDE_PARTY          FLAG_TEMP_13 // on the southern beach
+#define FLAG_TEMP_HIDE_ETERNITY       FLAG_TEMP_15 // at night on the beach
+#define FLAG_TEMP_HIDE_CALYREX        FLAG_TEMP_16
+#define FLAG_TEMP_FIRE_OUT            FLAG_TEMP_18
+#define FLAG_TEMP_HIDE_SKITTY         FLAG_TEMP_17
 #define FLAG_TEMP_HIDE_LICHT          FLAG_TEMP_14
 #define FLAG_TEMP_PUMP                FLAG_TEMP_15
 #define FLAG_TEMP_BOILER              FLAG_TEMP_16
@@ -116,15 +121,15 @@
 #define FLAG_RECEIVED_CEDAR_MAP 0x44 // Tourmaline: from PROF. CEDAR
 #define FLAG_RECEIVED_MOM_COIN 0x45 // Tourmaline: from MOM at the pier
 #define FLAG_TOURMALINE_ETERNIA_ONLY 0x46 // Tourmaline: this game knows the map numbers since the maps of HOENN are gone
-#define FLAG_UNUSED_0x047    0x47 // Unused Flag
-#define FLAG_UNUSED_0x048    0x48 // Unused Flag
-#define FLAG_UNUSED_0x049    0x49 // Unused Flag
-#define FLAG_UNUSED_0x04A    0x4A // Unused Flag
-#define FLAG_UNUSED_0x04B    0x4B // Unused Flag
-#define FLAG_UNUSED_0x04C    0x4C // Unused Flag
-#define FLAG_UNUSED_0x04D    0x4D // Unused Flag
-#define FLAG_UNUSED_0x04E    0x4E // Unused Flag
-#define FLAG_UNUSED_0x04F    0x4F // Unused Flag
+#define FLAG_KEEPER_PAGE_1                       0x47
+#define FLAG_KEEPER_PAGE_2                       0x48
+#define FLAG_KEEPER_PAGE_3                       0x49
+#define FLAG_KEEPER_PAGE_4                       0x4A
+#define FLAG_RECEIVED_KEEPER_GIFT                0x4B
+#define FLAG_SKITTY_FOUND                        0x4C
+#define FLAG_RECEIVED_SKITTY_GIFT                0x4D
+#define FLAG_RECEIVED_RABAN_GIFT                 0x4E
+#define FLAG_RECEIVED_NIGHT_GIFT                 0x4F
 
 // Scripts
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50
@@ -1658,7 +1663,7 @@
 #define FLAG_UNUSED_0x94E                           (DAILY_FLAGS_START + 0x2E) // Unused Flag
 #define FLAG_DAILY_CORALIA_BEACHCOMBER             (DAILY_FLAGS_START + 0x2F) // Tourmaline: CORALIA ISLE
 #define FLAG_DAILY_MOSSGROVE_BERRIES               (DAILY_FLAGS_START + 0x30) // Tourmaline: CORALIA ISLE
-#define FLAG_UNUSED_0x951                           (DAILY_FLAGS_START + 0x31) // Unused Flag
+#define FLAG_DAILY_KRABBY_RACE                   (DAILY_FLAGS_START + 0x31)
 #define FLAG_UNUSED_0x952                           (DAILY_FLAGS_START + 0x32) // Unused Flag
 #define FLAG_UNUSED_0x953                           (DAILY_FLAGS_START + 0x33) // Unused Flag
 #define FLAG_UNUSED_0x954                           (DAILY_FLAGS_START + 0x34) // Unused Flag

@@ -5,6 +5,7 @@
    make_german_dialogue.py."""
 import struct
 from mapkit import *
+import stories
 
 # ------------------------------------------------------------------ the bedroom
 
@@ -32,6 +33,7 @@ write_scripts(ROOM, r'''
 
 @@_OnFrame:
 	map_script_2 VAR_CORALIA_STATE, 0, @@_EventScript_WakeUp
+	map_script_2 VAR_CORALIA_NIGHT, 2, @@_EventScript_AfterTheNight
 	.2byte 0
 
 @@_EventScript_WakeUp::
@@ -74,6 +76,7 @@ write_scripts(ROOM, r'''
 	delay_16
 	step_end
 
+''' + stories.ROOM_CODE + r'''
 @@_EventScript_Bed::
 	lockall
 	msgbox @@_Text_RestABit, MSGBOX_YESNO
@@ -127,7 +130,7 @@ write_scripts(ROOM, r'''
 @@_EventScript_Swablu::
 	msgbox @@_Text_Swablu, MSGBOX_SIGN
 	end
-''', [
+''', stories.ROOM_TEXTS + [
     ('OnlyADream', "…!\\p… … …\\pIt was only a dream…\\pBut that dark shadow… and the warm light that saved you… They felt so real!",
      "…!\\p… … …\\pEs war nur ein Traum…\\pAber dieser dunkle Schatten… und das warme Licht, das dich gerettet hat… Alles fühlte sich so echt an!"),
     ('SmellOfBreakfast', "Mmmh! It smells of pancakes. MOM and DAD must be in the kitchen already.",

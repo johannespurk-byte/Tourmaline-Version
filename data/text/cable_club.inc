@@ -41,19 +41,19 @@ gText_PleaseWaitForLink::
 	.string "… … B Button: Cancel$"
 
 gText_ConfirmLinkWhenPlayersReady::
-	tm_de 1203
+	tm_de 1315
 	.string "When all players are ready…\n"
 	.string "A Button: Confirm\l"
 	.string "B Button: Cancel$"
 
 gText_ConfirmStartLinkWithXPlayers::
-	tm_de 1205
+	tm_de 1317
 	.string "Start link with {STR_VAR_1} players.\n"
 	.string "A Button: Confirm\l"
 	.string "B Button: Cancel$"
 
 gText_AwaitingLinkup::
-	tm_de 1201
+	tm_de 1313
 	.string "Awaiting linkup…\n"
 	.string "… … B Button: Cancel$"
 
@@ -66,18 +66,18 @@ CableClub_Text_DirectYouToYourRoom:
 	.string "I'll direct you to your room now.$"
 
 Text_SomeoneIsNotReadyToLink:
-	tm_de 952
+	tm_de 1064
 	.string "Someone is not ready to link.\p"
 	.string "Please come back after everyone\n"
 	.string "has made preparations.$"
 
 Text_LinkErrorPleaseReset:
-	tm_de 942
+	tm_de 1054
 	.string "Sorry, we have a link error…\n"
 	.string "Please reset and try again.$"
 
 Text_PlayersMadeDifferentSelections:
-	tm_de 949
+	tm_de 1061
 	.string "The link partners appear to have\n"
 	.string "made different selections.$"
 
@@ -111,12 +111,12 @@ CableClub_Text_PleaseConfirmNumberAndRestart:
 	.string "players and start again.$"
 
 Text_TerminateLinkConfirmation:
-	tm_de 957
+	tm_de 1069
 	.string "The link will be terminated if you\n"
 	.string "leave the room. Is that okay?$"
 
 Text_TerminateLinkPleaseWait:
-	tm_de 958
+	tm_de 1070
 	.string "Terminating link…\n"
 	.string "You will be escorted out of\l"
 	.string "the room. Please wait.$"
@@ -143,12 +143,12 @@ BattleColosseum_2P_Text_TakePlaceStartBattle:
 	.string "your battle.$"
 
 TradeCenter_Text_TakeSeatStartTrade:
-	tm_de 964
+	tm_de 1076
 	.string "Please take your seat and start\n"
 	.string "your trade.$"
 
 RecordCorner_Text_ThanksForComing:
-	tm_de 828
+	tm_de 940
 	.string "Thanks for coming.$"
 
 CableClub_Text_TrainerCardDataOverwritten:
@@ -177,11 +177,11 @@ CableClub_Text_YouHaveAMonThatCantBeTaken:
 	.string "that can't be taken.$"
 
 RecordCorner_Text_TakeSeatAndWait:
-	tm_de 827
+	tm_de 939
 	.string "Please take your seat and wait.$"
 
 RecordCorner_Text_PlayerSentOverOneX:
-	tm_de 826
+	tm_de 938
 	.string "{STR_VAR_1} sent over one\n"
 	.string "{STR_VAR_2}.$"
 

@@ -7,6 +7,9 @@ CoraliaIsle_OnTransition:
 	setflag FLAG_VISITED_CORALIA_ISLE
 	call CoraliaIsle_EventScript_CheckRoutes
 	call CoraliaIsle_Lab_EventScript_SetRivals
+	setflag FLAG_TEMP_HIDE_SKITTY
+	call_if_lt VAR_CORALIA_LAB, 3, CoraliaIsle_EventScript_SkittyIsHere
+	call_if_set FLAG_SKITTY_FOUND, CoraliaIsle_EventScript_SkittyIsHere
 	call_if_eq VAR_CORALIA_LAB, 0, CoraliaIsle_EventScript_GirlStands
 	end
 
@@ -275,20 +278,108 @@ CoraliaIsle_Movement_Left:
 	walk_left
 	step_end
 
+CoraliaIsle_EventScript_SkittyIsHere::
+	clearflag FLAG_TEMP_HIDE_SKITTY
+	return
+
 CoraliaIsle_EventScript_Girl::
-	msgbox CoraliaIsle_Text_Girl, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_lt VAR_CORALIA_LAB, 3, CoraliaIsle_EventScript_GirlPlays
+	goto_if_unset FLAG_SKITTY_FOUND, CoraliaIsle_EventScript_GirlCries
+	goto_if_set FLAG_RECEIVED_SKITTY_GIFT, CoraliaIsle_EventScript_GirlHappy
+	msgbox CoraliaIsle_Text_GirlThanks, MSGBOX_DEFAULT
+	giveitem ITEM_SILK_SCARF
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_SKITTY_GIFT
+CoraliaIsle_EventScript_GirlHappy::
+	msgbox CoraliaIsle_Text_GirlHappy, MSGBOX_DEFAULT
+	release
+	end
+
+CoraliaIsle_EventScript_GirlPlays::
+	msgbox CoraliaIsle_Text_Girl, MSGBOX_DEFAULT
+	release
+	end
+
+CoraliaIsle_EventScript_GirlCries::
+	msgbox CoraliaIsle_Text_GirlCries, MSGBOX_DEFAULT
+	release
 	end
 
 CoraliaIsle_EventScript_Woman::
-	msgbox CoraliaIsle_Text_Woman, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_ge VAR_CORALIA_NIGHT, 3, CoraliaIsle_EventScript_WomanFarewell
+	goto_if_ge VAR_CORALIA_TOWER, 9, CoraliaIsle_EventScript_WomanDark
+	goto_if_set FLAG_BADGE01_GET, CoraliaIsle_EventScript_WomanBright
+	msgbox CoraliaIsle_Text_Woman, MSGBOX_DEFAULT
+	release
+	end
+
+CoraliaIsle_EventScript_WomanFarewell::
+	msgbox CoraliaIsle_Text_WomanFarewell, MSGBOX_DEFAULT
+	release
+	end
+
+CoraliaIsle_EventScript_WomanDark::
+	msgbox CoraliaIsle_Text_WomanDark, MSGBOX_DEFAULT
+	release
+	end
+
+CoraliaIsle_EventScript_WomanBright::
+	msgbox CoraliaIsle_Text_WomanBright, MSGBOX_DEFAULT
+	release
 	end
 
 CoraliaIsle_EventScript_Gardener::
-	msgbox CoraliaIsle_Text_Gardener, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_ge VAR_CORALIA_NIGHT, 3, CoraliaIsle_EventScript_GardenerFarewell
+	goto_if_ge VAR_CORALIA_TOWER, 14, CoraliaIsle_EventScript_GardenerParty
+	goto_if_set FLAG_BADGE01_GET, CoraliaIsle_EventScript_GardenerBright
+	msgbox CoraliaIsle_Text_Gardener, MSGBOX_DEFAULT
+	release
+	end
+
+CoraliaIsle_EventScript_GardenerFarewell::
+	msgbox CoraliaIsle_Text_GardenerFarewell, MSGBOX_DEFAULT
+	release
+	end
+
+CoraliaIsle_EventScript_GardenerParty::
+	msgbox CoraliaIsle_Text_GardenerParty, MSGBOX_DEFAULT
+	release
+	end
+
+CoraliaIsle_EventScript_GardenerBright::
+	msgbox CoraliaIsle_Text_GardenerBright, MSGBOX_DEFAULT
+	release
 	end
 
 CoraliaIsle_EventScript_Boy::
-	msgbox CoraliaIsle_Text_Boy, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_ge VAR_CORALIA_NIGHT, 3, CoraliaIsle_EventScript_BoyFarewell
+	goto_if_ge VAR_CORALIA_TOWER, 9, CoraliaIsle_EventScript_BoyDark
+	goto_if_set FLAG_BADGE01_GET, CoraliaIsle_EventScript_BoyBright
+	msgbox CoraliaIsle_Text_Boy, MSGBOX_DEFAULT
+	release
+	end
+
+CoraliaIsle_EventScript_BoyFarewell::
+	msgbox CoraliaIsle_Text_BoyFarewell, MSGBOX_DEFAULT
+	release
+	end
+
+CoraliaIsle_EventScript_BoyDark::
+	msgbox CoraliaIsle_Text_BoyDark, MSGBOX_DEFAULT
+	release
+	end
+
+CoraliaIsle_EventScript_BoyBright::
+	msgbox CoraliaIsle_Text_BoyBright, MSGBOX_DEFAULT
+	release
 	end
 
 CoraliaIsle_EventScript_Skitty::
@@ -326,7 +417,7 @@ CoraliaIsle_EventScript_Fountain::
 	end
 
 CoraliaIsle_Text_LinneaGreets:
-	tm_de 466
+	tm_de 554
 	.string "{PLAYER}! There you are! I've been\n"
 	.string "standing here since nine!\p"
 	.string "PROF. CEDAR came with the night\n"
@@ -334,43 +425,132 @@ CoraliaIsle_Text_LinneaGreets:
 	.string "we're getting our first POKéMON!$"
 
 CoraliaIsle_Text_LinneaDream:
-	tm_de 465
+	tm_de 553
 	.string "But you look tired… A nightmare?\p"
 	.string "Tell me about it on the way. Come\n"
 	.string "on, let's go together!$"
 
 CoraliaIsle_Text_LinneaShadow:
-	tm_de 469
+	tm_de 557
 	.string "A giant shadow? And then a king,\n"
 	.string "and everything around him was in\l"
 	.string "bloom?\p"
 	.string "That sounds like an old fairy tale!$"
 
 CoraliaIsle_Text_LinneaWish:
-	tm_de 470
+	tm_de 558
 	.string "You know what? Let's make a wish at\n"
 	.string "the fountain. That helps against\l"
 	.string "bad dreams!$"
 
 CoraliaIsle_Text_LinneaSecret:
-	tm_de 468
+	tm_de 556
 	.string "I won't tell you what I wished for.\n"
 	.string "Otherwise it won't come true!\p"
 	.string "And now quickly to the LAB!$"
 
 CoraliaIsle_Text_LinneaHere:
-	tm_de 467
+	tm_de 555
 	.string "Here we are! CORVIN is surely\n"
 	.string "inside already. He can never wait.\p"
 	.string "Are you ready? I'm so nervous!$"
 
+CoraliaIsle_Text_GirlCries:
+	tm_de 550
+	.string "SKITTY is gone! It was chasing its\n"
+	.string "tail, faster and faster, and then\l"
+	.string "it simply ran away!\p"
+	.string "Up north, to the INLAND PATH. I'm\n"
+	.string "not allowed to go there without a\l"
+	.string "POKéMON…\p"
+	.string "Please, {PLAYER}! It's afraid of\n"
+	.string "big trees!$"
+
+CoraliaIsle_Text_GirlThanks:
+	tm_de 552
+	.string "SKITTY!! It came home all by itself\n"
+	.string "and smells of moss!\p"
+	.string "That was you, right? Thank you,\n"
+	.string "{PLAYER}! This is its favourite\l"
+	.string "scarf. It says you may have it!$"
+
+CoraliaIsle_Text_GirlHappy:
+	tm_de 551
+	.string "SKITTY has caught its tail! And now\n"
+	.string "it doesn't know what to do with it.$"
+
+CoraliaIsle_Text_WomanBright:
+	tm_de 567
+	.string "Three curtains, one on top of the\n"
+	.string "other, and it's still bright in my\l"
+	.string "bedroom! Since yesterday, the\l"
+	.string "lighthouse has been shining right\l"
+	.string "through the wall.\p"
+	.string "Nobody in the village has slept a\n"
+	.string "wink.$"
+
+CoraliaIsle_Text_WomanDark:
+	tm_de 568
+	.string "I slept until noon! How lovely the\n"
+	.string "dark is. You only notice that when\l"
+	.string "it's gone.$"
+
+CoraliaIsle_Text_WomanFarewell:
+	tm_de 569
+	.string "I've put flowers at your window,\n"
+	.string "too. They'll be there until you\l"
+	.string "come back.$"
+
+CoraliaIsle_Text_GardenerBright:
+	tm_de 546
+	.string "My evening primroses won't open any\n"
+	.string "more! They're waiting for the\l"
+	.string "night, and it isn't coming.$"
+
+CoraliaIsle_Text_GardenerParty:
+	tm_de 548
+	.string "Tonight the whole isle meets at the\n"
+	.string "southern beach! I'm bringing potato\l"
+	.string "salad. Eleven kilos of it!$"
+
+CoraliaIsle_Text_GardenerFarewell:
+	tm_de 547
+	.string "At three o'clock, all my evening\n"
+	.string "primroses opened at the same time.\l"
+	.string "In the middle of the storm wind!\p"
+	.string "In sixty years, I've never seen\n"
+	.string "anything like that.$"
+
+CoraliaIsle_Text_BoyBright:
+	tm_de 541
+	.string "The WINGULL are flying in circles,\n"
+	.string "they no longer know where they are!\l"
+	.string "Somebody should go to the\l"
+	.string "lighthouse in the east.\p"
+	.string "Somebody with a BADGE, for example!$"
+
+CoraliaIsle_Text_BoyDark:
+	tm_de 542
+	.string "You were up on the lighthouse?!\n"
+	.string "With real villains?! Tell me\l"
+	.string "everything! No, wait, I'll get my\l"
+	.string "friends first!$"
+
+CoraliaIsle_Text_BoyFarewell:
+	tm_de 543
+	.string "There are eighteen GYMS in ETERNIA.\n"
+	.string "Ours is the only one on the isle,\l"
+	.string "all the others are over there.\p"
+	.string "When you have all the BADGES, will\n"
+	.string "you show them to me?$"
+
 CoraliaIsle_Text_SignLab:
-	tm_de 474
+	tm_de 562
 	.string "PROF. CEDAR's LAB\p"
 	.string "“Curious? Come in!”$"
 
 CoraliaIsle_Text_NoPokemonYet:
-	tm_de 472
+	tm_de 560
 	.string "Something rustled in the tall grass\n"
 	.string "ahead…\p"
 	.string "It's too dangerous without a\n"
@@ -380,29 +560,29 @@ CoraliaIsle_Text_NoPokemonYet:
 	.string "dome, south of the fountain.$"
 
 CoraliaIsle_Text_Girl:
-	tm_de 464
+	tm_de 549
 	.string "SKITTY always chases its own tail!\n"
 	.string "It has never caught it, though.$"
 
 CoraliaIsle_Text_Skitty:
-	tm_de 477
+	tm_de 565
 	.string "{TM_NAME}SKITTY: Meeow?$"
 
 CoraliaIsle_Text_Woman:
-	tm_de 478
+	tm_de 566
 	.string "Every house here has flowers at its\n"
 	.string "windows. The whole village smells\l"
 	.string "of them in summer!$"
 
 CoraliaIsle_Text_Gardener:
-	tm_de 463
+	tm_de 545
 	.string "We have a beach to the west and one\n"
 	.string "to the south. At the southern one,\l"
 	.string "they light a camp fire every\l"
 	.string "evening!$"
 
 CoraliaIsle_Text_Boy:
-	tm_de 461
+	tm_de 540
 	.string "To the east, the path follows the\n"
 	.string "coast to the lighthouse. To the\l"
 	.string "north, it leads through the woods\l"
@@ -411,29 +591,29 @@ CoraliaIsle_Text_Boy:
 	.string "TRAINERS on the way are too strong!$"
 
 CoraliaIsle_Text_SignVillage:
-	tm_de 476
+	tm_de 564
 	.string "CORALIA ISLE\p"
 	.string "“Where the waves sing you to\n"
 	.string "sleep.”$"
 
 CoraliaIsle_Text_SignTrail:
-	tm_de 475
+	tm_de 563
 	.string "NORTH: INLAND PATH to MOSSGROVE\p"
 	.string "Wild POKéMON! Please take one of\n"
 	.string "your own with you.$"
 
 CoraliaIsle_Text_SignCoast:
-	tm_de 473
+	tm_de 561
 	.string "EAST: LIGHTHOUSE WAY\p"
 	.string "Wild POKéMON! Please take one of\n"
 	.string "your own with you.$"
 
 CoraliaIsle_Text_Mailbox:
-	tm_de 471
+	tm_de 559
 	.string "{PLAYER}'s family$"
 
 CoraliaIsle_Text_Fountain:
-	tm_de 462
+	tm_de 544
 	.string "The water is crystal clear. Coins\n"
 	.string "glitter at the bottom.\p"
 	.string "People make a wish here.$"
