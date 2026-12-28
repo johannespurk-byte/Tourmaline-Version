@@ -58,12 +58,36 @@ struct RaidStun
     s8 stats[NUM_BATTLE_STATS]; // stat stages it loses (e.g. -1)
 };
 
+// how hard it is; the player picks it on the screen before the raid. A tier can be picked once the
+// one before it has been beaten.
+enum RaidTier
+{
+    RAID_TIER_NORMAL,       // as written in the file of the boss
+    RAID_TIER_HARD,         // 3 levels more, 30 % more HP, 1 roll more
+    RAID_TIER_EXTREME,      // 6 levels more, 60 % more HP, 2 rolls more
+    RAID_TIER_COUNT,
+};
+#define RAID_TIER_LEVELS 3
+#define RAID_TIER_HP     30
+
+// who stands by the player (raid_helpers.c)
+enum RaidHelper
+{
+    RAID_HELPER_NONE,       // alone: 1 roll more
+    RAID_HELPER_PROF,
+    RAID_HELPER_CORVIN,
+    RAID_HELPER_SERICA,
+    RAID_HELPER_LINNEA,
+    RAID_HELPER_COUNT,
+};
+
 // something the boss may drop, on every win
 struct RaidDrop
 {
     u16 item;
     u8 count;
     u8 chance;                  // % for each roll
+    u8 minTier;                 // only from this tier on (RAID_TIER_*); 0 = always
 };
 
 struct RaidBoss
@@ -78,6 +102,9 @@ struct RaidBoss
     struct RaidStun stun;
 
     // ==== only raids: rules
+    u8 stars;                   // 1-5, for the screen before the raid
+    bool8 noHelpers;            // TRUE: nobody can stand by the player
+    bool8 noTiers;              // TRUE: it has only the normal tier
     bool8 allowBag;             // TRUE: items may be used (no Poké Balls)
     u8 maxFaints;               // the raid is lost after that many faints of the player; 0 = no limit
     u8 respawnDays;             // after a win it is back after that many days; 0 = it stays,
@@ -101,6 +128,9 @@ void Tourmaline_StartRaidBattle(void);                // VAR_0x8004 = raid id
 bool8 Tourmaline_FinishRaid(void);
 bool8 Tourmaline_BufferWonText(void);
 
+// raid_lobby.c
+void Tourmaline_OpenRaidLobby(void);                  // special with waitstate: VAR_RESULT = TRUE: start
+
 // raid_rewards.c
 void Tourmaline_ShowRaidRewards(void);
 
@@ -110,6 +140,8 @@ void Tourmaline_TestStartRaidData(const struct RaidBoss *raid);
 void Tourmaline_TestCreateRaid(u32 id);
 const struct RaidBoss *Tourmaline_TestGetRaid(u32 id);
 void Tourmaline_TestFinishRaid(u32 id, bool32 won, u32 turns, u32 faints);
+void Tourmaline_TestSetRaidChoice(u32 tier, u32 helper);
+void Tourmaline_TestUseRaidChoice(void);
 u32 Tourmaline_TestGetRaidRolls(void);
 u32 Tourmaline_TestCountLoot(bool32 firstWin);
 bool32 Tourmaline_TestIsRaidStunned(void);

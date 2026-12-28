@@ -104,6 +104,7 @@
     },
 
     // ==== 6. REGELN
+    .stars = 3,
     .playerGimmicks = BOSS_GIMMICK_MEGA | BOSS_GIMMICK_Z | BOSS_GIMMICK_ULTRA_BURST,
     .maxFaints = 5,
     .catchMode = BOSS_CATCH_GUARANTEED,
@@ -118,6 +119,8 @@
         { .item = ITEM_RARE_CANDY, .count = 1, .chance = 50 },
         { .item = ITEM_PP_UP, .count = 1, .chance = 20 },
         { .item = ITEM_BOTTLE_CAP, .count = 1, .chance = 10 },
+        { .item = ITEM_ABILITY_CAPSULE, .count = 1, .chance = 40, .minTier = RAID_TIER_HARD },
+        { .item = ITEM_ABILITY_PATCH, .count = 1, .chance = 25, .minTier = RAID_TIER_EXTREME },
     },
     .money = 2000,
     .rolls = 1,

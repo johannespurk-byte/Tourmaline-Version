@@ -77,6 +77,33 @@ void Tourmaline_RaidsNewDay(u32 days)
 
 // ---------------------------------------------------------------- the battle
 
+EWRAM_DATA struct RaidChoice gTmRaidChoice = {0};
+
+// after SetBossState: what was picked on the screen before the raid
+static void UseChoice(void)
+{
+    if (!gTmRaidChoice.used)
+        return;
+    gTmBoss.tier = gTmBoss.raid->noTiers ? 0 : min(gTmRaidChoice.tier, RAID_TIER_COUNT - 1);
+    gTmBoss.helper = gTmBoss.raid->noHelpers ? 0 : gTmRaidChoice.helper;
+    gTmBoss.alone = !gTmBoss.raid->noHelpers && gTmBoss.helper == RAID_HELPER_NONE;
+    gTmBoss.hpPercent = gTmBoss.hpPercent * (100 + RAID_TIER_HP * gTmBoss.tier) / 100;
+    gTmRaidChoice.used = FALSE;
+}
+
+static void SaveRecord(u32 id)
+{
+    typeof(gSaveBlock3Ptr->tourmalineRaidRecords[0]) *record = &gSaveBlock3Ptr->tourmalineRaidRecords[id];
+    u32 turns = min(63, gBattleResults.battleTurnCounter + 1u);
+
+    if (record->wins < 255)
+        record->wins++;
+    if (record->bestTurns == 0 || turns < record->bestTurns)
+        record->bestTurns = turns;
+    if (gTmBoss.tier > record->tier)
+        record->tier = gTmBoss.tier;
+}
+
 // special, VAR_0x8004 = raid id; use with waitstate
 void Tourmaline_StartRaidBattle(void)
 {
@@ -88,6 +115,7 @@ void Tourmaline_StartRaidBattle(void)
         return;
     }
     SetBossState(&sRaids[id], NULL, id);
+    UseChoice();
     CreateBossMon();
     BattleSetup_StartScriptedWildBattle();
 }
@@ -106,7 +134,7 @@ static bool32 WasWithoutFaints(const struct RaidBoss *raid)
 
 static u32 GetRolls(const struct RaidBoss *raid)
 {
-    u32 rolls = raid->rolls;
+    u32 rolls = raid->rolls + gTmBoss.tier + gTmBoss.alone;
 
     if (WasFast(raid))
         rolls += raid->bonusTurnRolls;
@@ -150,7 +178,7 @@ static void RollDrops(struct SecretCodeReward *list, const struct RaidBoss *raid
     {
         for (i = 0; i < MAX_RAID_DROPS && raid->drops[i].item != ITEM_NONE; i++)
         {
-            if (Random() % 100 < raid->drops[i].chance)
+            if (gTmBoss.tier >= raid->drops[i].minTier && Random() % 100 < raid->drops[i].chance)
                 AddDrop(list, raid->drops[i].item, max(1, raid->drops[i].count));
         }
     }
@@ -217,6 +245,7 @@ bool8 Tourmaline_FinishRaid(void)
         loot->fast = WasFast(raid);
         loot->noFaint = WasWithoutFaints(raid);
     }
+    SaveRecord(gTmBoss.id);
     // only now it is gone: without room for the loot it stays
     if (raid->respawnDays != RAID_NEVER_AGAIN)
         *GetDaysPointer(gTmBoss.id) = raid->respawnDays;
@@ -277,6 +306,18 @@ void Tourmaline_TestFinishRaid(u32 id, bool32 won, u32 turns, u32 faints)
     gTmBoss.won = won;
     gBattleResults.battleTurnCounter = turns - 1;
     gBattleResults.playerFaintCounter = faints;
+}
+
+void Tourmaline_TestSetRaidChoice(u32 tier, u32 helper)
+{
+    gTmRaidChoice.tier = tier;
+    gTmRaidChoice.helper = helper;
+    gTmRaidChoice.used = TRUE;
+}
+
+void Tourmaline_TestUseRaidChoice(void)
+{
+    UseChoice();
 }
 
 u32 Tourmaline_TestCountLoot(bool32 firstWin)

@@ -155,6 +155,9 @@
     },
 
     // ==== 6. REGELN
+    .stars = 3,                             // 1-5 Sterne auf dem Bildschirm vor dem Raid
+    .noHelpers = FALSE,                     // TRUE = niemand kann dir helfen
+    .noTiers = FALSE,                       // TRUE = es gibt nur die normale Stufe
     .playerGimmicks = BOSS_GIMMICK_MEGA | BOSS_GIMMICK_Z, // was du darfst: _MEGA _Z _ULTRA_BURST _DYNAMAX _TERA, _ALL
     .allowBag = FALSE,                      // Items erlaubt (keine Bälle)
     .allowRun = FALSE,                      // Flucht erlaubt
@@ -170,6 +173,8 @@
     {
         { .item = ITEM_EXP_CANDY_M, .count = 3, .chance = 100 },
         { .item = ITEM_NUGGET, .count = 1, .chance = 40 },
+        { .item = ITEM_BOTTLE_CAP, .count = 1, .chance = 40, .minTier = RAID_TIER_HARD }, // erst ab Stufe Schwer
+        { .item = ITEM_ABILITY_PATCH, .count = 1, .chance = 25, .minTier = RAID_TIER_EXTREME }, // nur Extrem
     },
     .money = 1000,                          // Geld pro Wurf
     .rolls = 1,                             // so oft wird um die Beute gewürfelt

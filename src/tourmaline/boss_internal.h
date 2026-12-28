@@ -57,6 +57,11 @@ struct BossState
     s32 countedHp;
 
     // ---- raids
+    u8 tier;                            // RAID_TIER_*
+    u8 helper;                          // RAID_HELPER_*
+    bool8 alone;                        // the player has picked nobody: one more roll
+    bool8 helping;                      // the action right now is one of the helper
+    u16 helpTurn;                       // the turn in which the helper has helped last
     u8 chargeState;
     u16 chargeTurn;                     // the turn in which it has started to charge
     s32 chargeDamage;                   // the damage since then
@@ -101,7 +106,7 @@ struct RaidLoot
     struct SecretCodeReward rewards[2 * MAX_SECRET_CODE_REWARDS]; // first those for the first win
     u8 count;
     u8 firstCount;
-    u16 toPC;                           // one bit for each: a Pokémon that had no room in the party
+    u32 toPC;                           // one bit for each: a Pokémon that had no room in the party
     u16 species;
     bool8 shiny;
     bool8 fast;
@@ -110,6 +115,15 @@ struct RaidLoot
     const u8 *name;
 };
 extern struct RaidLoot gTmRaidLoot;
+
+// what the player has picked on the screen before the raid
+struct RaidChoice
+{
+    u8 tier;
+    u8 helper;
+    bool8 used;
+};
+extern struct RaidChoice gTmRaidChoice;
 extern const u8 *gTmBossMessage;
 
 // ---- texts
@@ -139,6 +153,7 @@ bool32 IsRaid(void);
 bool32 IsTotem(void);
 void SetBossState(const struct RaidBoss *raid, const struct TotemBattle *totem, u32 id);
 void CreateBossMon(void);
+s32 GetBossLevel(void);
 void ContinueScriptLater(void);
 void CreateMonFromData(struct Pokemon *mon, const struct BossMonData *data, s32 level);
 void SaveBattlers(void);
@@ -162,6 +177,28 @@ bool32 RaidStartsCharge(void);
 bool32 RaidEventPending(void);
 void RaidStageStarts(void);
 bool32 RunRaidStep(u32 step);
+
+// ---- raid_helpers.c
+const u8 *RaidHelperName(u32 helper);
+const u8 *RaidHelperInfo(u32 helper);
+bool32 IsRaidHelperKnown(u32 helper);
+bool32 RaidHelperActs(void);
+const u8 *RaidHelperText(u32 text);
+
+// ---- raid_screen.c: the look of the screens before and after a raid
+#define RAID_TILE_GLOW 43   // 9x8, only with RaidScreen_DrawGlow
+extern const u8 gRaidTextWhite[], gRaidTextGold[], gRaidTextGrey[];
+u16 RaidScreen_Mix(u16 color, s32 strength, s32 add);
+void RaidScreen_DrawBackground(void);
+void RaidScreen_DrawPanel(u32 left, u32 top, u32 width, u32 height);
+void RaidScreen_DrawTitleBar(void);
+void RaidScreen_DrawFootBar(void);
+void RaidScreen_DrawGlow(u32 left, u32 top);
+void RaidScreen_PrintCentered(u32 window, u32 width, u32 y, u32 font, const u8 *color, const u8 *str);
+void RaidScreen_Reset(void);
+
+// ---- boss_place.c
+u32 GetHereRaid(void);      // the raid whose place was touched, or RAID_COUNT
 
 // ---- raid_loot.c, totem_trial.c: the data of all bosses
 const struct RaidBoss *GetRaidData(u32 id);

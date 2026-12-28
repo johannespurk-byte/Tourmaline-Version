@@ -30,6 +30,11 @@ Common_EventScript_BossTouched:
 	specialvar VAR_RESULT, Tourmaline_BufferPlaceText
 	msgbox gStringVar4, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Common_EventScript_BossDecline
+Common_EventScript_BossReady:
+	closemessage
+	special Tourmaline_OpenRaidLobby	@ a raid: the screen before it (waits). A totem: just TRUE
+	waitstate
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BossDecline
 	setvar VAR_0x8005, PLACE_TEXT_GO
 	call Common_EventScript_BossText
 	closemessage
@@ -53,7 +58,16 @@ Common_EventScript_BossWonText:
 
 Common_EventScript_BossLost:
 	setvar VAR_0x8005, PLACE_TEXT_LOST
-	goto Common_EventScript_BossLastText
+	call Common_EventScript_BossText
+	setvar VAR_0x8005, PLACE_TEXT_AGAIN
+	specialvar VAR_RESULT, Tourmaline_BufferPlaceText
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BossLostEnd
+	msgbox gStringVar4, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Common_EventScript_BossReady
+Common_EventScript_BossLostEnd:
+	closemessage
+	release
+	end
 
 Common_EventScript_BossDecline:
 	setvar VAR_0x8005, PLACE_TEXT_DECLINE

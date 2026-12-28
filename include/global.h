@@ -283,6 +283,8 @@ struct PokeblockFeeder
 #include "constants/items.h"
 #define ITEM_FLAGS_COUNT ((ITEMS_COUNT / 8) + ((ITEMS_COUNT % 8) ? 1 : 0))
 
+#define TOURMALINE_MAX_RAIDS          80
+
 struct SaveBlock3
 {
 #if OW_USE_FAKE_RTC
@@ -312,6 +314,12 @@ struct SaveBlock3
 #endif // !OW_DISABLE_POKEFEEDERS
 #endif // OW_ALLOW_SAFARI_SAVING
     u8 tourmalineTrainerFlags[TRAINER_TOURMALINE_MAX / 8]; // Tourmaline: defeated trainers of trainers_tourmaline.party
+    struct
+    {
+        u8 wins;        // up to 255
+        u8 bestTurns:6; // the fastest win; 0 = none yet
+        u8 tier:2;      // the hardest tier that was beaten, see enum RaidTier (0 = also none)
+    } tourmalineRaidRecords[TOURMALINE_MAX_RAIDS]; // Tourmaline
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;
@@ -1135,7 +1143,6 @@ struct Bag
 // (one bit each) the save has room for. The arrays keep the places they have in older saves.
 #define TOURMALINE_FIRST_SECRET_CODES 1024
 #define TOURMALINE_MAX_SECRET_CODES   1280
-#define TOURMALINE_MAX_RAIDS          80
 #define TOURMALINE_FIRST_RAID_DAYS    48
 #define TOURMALINE_MAX_TOTEMS         256 // the last bit is used by Tourmaline_MoveOldTotemWin
 

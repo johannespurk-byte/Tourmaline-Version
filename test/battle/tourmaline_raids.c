@@ -14,6 +14,9 @@
 #include "constants/tourmaline_boss.h"
 #include "constants/tourmaline_raids.h"
 
+void CreateBossMon(void);
+#define CreateBossMonForTest CreateBossMon
+
 // Tourmaline: every raid must start, change its phases and end without getting stuck.
 WILD_BATTLE_TEST("Tourmaline raids start and change phases without getting stuck")
 {
@@ -310,6 +313,62 @@ TEST("Tourmaline raids: the first win, the loot and the bonus")
     EXPECT(Tourmaline_TestCountLoot(FALSE) > 0);
     Tourmaline_RaidsNewDay(255);
     Tourmaline_TestEndBoss();
+}
+
+TEST("Tourmaline raids: a harder tier gives the boss more HP and levels, and more loot")
+{
+    struct Pokemon *boss = &gParties[B_TRAINER_OPPONENT_A][0];
+    u32 hp, level, days = Tourmaline_TestGetRaid(RAID_MEGA_ABSOL)->respawnDays;
+
+    ClearBag();
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_WOBBUFFET, 30, 0, OTID_STRUCT_PLAYER_ID);
+    memset(gSaveBlock3Ptr->tourmalineRaidRecords, 0, sizeof(gSaveBlock3Ptr->tourmalineRaidRecords));
+    Tourmaline_TestCreateRaid(RAID_MEGA_ABSOL);
+    hp = GetMonData(boss, MON_DATA_MAX_HP);
+    level = GetMonData(boss, MON_DATA_LEVEL);
+    Tourmaline_TestSetRaidChoice(RAID_TIER_EXTREME, RAID_HELPER_NONE);
+    Tourmaline_TestFinishRaid(RAID_MEGA_ABSOL, TRUE, 40, 4);
+    Tourmaline_TestUseRaidChoice();
+    CreateBossMonForTest();
+    EXPECT_EQ(GetMonData(boss, MON_DATA_LEVEL), level + 2 * RAID_TIER_LEVELS);
+    EXPECT_GT(GetMonData(boss, MON_DATA_MAX_HP), hp * 3 / 2);
+    // two rolls for the tier, one for being alone
+    EXPECT_EQ(Tourmaline_TestGetRaidRolls(), Tourmaline_TestGetRaid(RAID_MEGA_ABSOL)->rolls + 3);
+    EXPECT(Tourmaline_FinishRaid());
+    EXPECT_EQ(gSaveBlock3Ptr->tourmalineRaidRecords[RAID_MEGA_ABSOL].wins, 1);
+    EXPECT_EQ(gSaveBlock3Ptr->tourmalineRaidRecords[RAID_MEGA_ABSOL].bestTurns + 0, 40);
+    EXPECT_EQ(gSaveBlock3Ptr->tourmalineRaidRecords[RAID_MEGA_ABSOL].tier + 0, RAID_TIER_EXTREME);
+    EXPECT_EQ(Tourmaline_GetRaidDaysLeft(RAID_MEGA_ABSOL), days);
+    Tourmaline_RaidsNewDay(255);
+    Tourmaline_TestEndBoss();
+}
+
+WILD_BATTLE_TEST("Tourmaline raids: every helper helps without getting stuck")
+{
+    u32 helper = 0;
+
+    for (u32 j = RAID_HELPER_PROF; j < RAID_HELPER_COUNT; j++)
+        PARAMETRIZE { helper = j; }
+    GIVEN {
+        Tourmaline_TestStartRaid(RAID_TRAINING_AUDINO);
+        Tourmaline_TestSetRaidChoice(RAID_TIER_NORMAL, helper);
+        Tourmaline_TestUseRaidChoice();
+        PLAYER(SPECIES_WOBBUFFET) { Level(50); HP(400); MaxHP(500); Speed(400); Status1(STATUS1_BURN); Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_AUDINO) { Level(15); HP(1000); MaxHP(1000); Speed(1); Moves(MOVE_CELEBRATE); }
+    } WHEN {
+        for (u32 t = 0; t < 5; t++)
+            TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_CELEBRATE); }
+    } SCENE {
+    } THEN {
+        if (helper == RAID_HELPER_PROF)
+            EXPECT_EQ(player->status1, STATUS1_NONE);
+        if (helper == RAID_HELPER_CORVIN)
+            EXPECT_GT(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE);
+        if (helper == RAID_HELPER_SERICA)
+            EXPECT_LT(opponent->statStages[STAT_SPEED], DEFAULT_STAT_STAGE); // CELEBRATE raises ATTACK
+        if (helper == RAID_HELPER_LINNEA)
+            EXPECT_GT(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE);
+    }
 }
 
 TEST("Tourmaline places: a raid disappears after the win and is back some days later")

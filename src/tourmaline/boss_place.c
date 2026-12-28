@@ -1,5 +1,7 @@
 #include "boss_internal.h"
+#include "egg_hatch.h"
 #include "event_data.h"
+#include "pokemon.h"
 #include "task.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
@@ -28,6 +30,8 @@ TEXT2(sText_Locked,     "The energy is still too strong!\nBadges you need: ", "D
 TEXT2(sText_Gone,       "There is nothing left here.", "Hier ist nichts mehr.");
 TEXT2(sText_RaidLost,   "The boss was too strong this time.\nTry again!", "Diesmal war der Boss zu stark.\nVersuch es noch einmal!");
 TEXT2(sText_TotemLost,  "The totem was too strong this time.\nIt will wait for you.", "Diesmal war das Totem zu stark.\nEs wird auf dich warten.");
+
+TEXT2(sText_Again,      "Challenge it again right away?", "Gleich noch einmal antreten?");
 
 // the boss whose place was touched
 static EWRAM_DATA struct
@@ -320,11 +324,19 @@ bool8 Tourmaline_BufferPlaceText(void)
     case PLACE_TEXT_LOST:
         text = PickText(data->lostText, data->lostTextDE, raid ? T2(sText_RaidLost) : T2(sText_TotemLost));
         break;
+    case PLACE_TEXT_AGAIN:
+        text = raid && CountPartyAliveNonEggMons() != 0 ? T2(sText_Again) : NULL;
+        break;
     }
     if (text == NULL)
         return FALSE;
     StringCopy(end, text);
     return TRUE;
+}
+
+u32 GetHereRaid(void)
+{
+    return IsRaidNumber(sHere.boss) ? sHere.boss : RAID_COUNT;
 }
 
 // special; use with waitstate

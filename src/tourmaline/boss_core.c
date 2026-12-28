@@ -67,6 +67,8 @@ const u8 *BossText(u32 text)
     const u8 *const *t = sTexts[ByKind(KIND_RAID, KIND_TOTEM)][text];
     const struct BossOwnText *own = gTmBoss.data->ownTexts;
 
+    if (gTmBoss.helping && RaidHelperText(text) != NULL)
+        return RaidHelperText(text);
     for (; own != NULL && own->text != NULL; own++)
     {
         if (own->id == text)
@@ -99,6 +101,7 @@ void SaveBattlers(void)
 // text: BT_*, shown if the action has none of its own; ownAnim: from .anims; anim: the normal one
 void StartAction(const struct BossAction *action, u32 text, u32 ownAnim, u32 anim)
 {
+    gTmBoss.helping = FALSE;
     gTmBoss.action = action;
     gTmBoss.actionText = BossText(text);
     gTmBoss.actionAnim = ownAnim != 0 ? ownAnim : anim;
@@ -180,11 +183,20 @@ void CreateMonFromData(struct Pokemon *mon, const struct BossMonData *data, s32 
 }
 
 // after SetBossState
+s32 GetBossLevel(void)
+{
+    const struct BossCommon *boss = gTmBoss.data;
+    s32 level = boss->level, party = Tourmaline_GetPlayerMaxLevel();
+
+    if (party != 0 && (boss->levelMode == BOSS_LEVEL_PARTY || (boss->levelMode == BOSS_LEVEL_AT_LEAST && party > level)))
+        level = party;
+    return min(MAX_LEVEL, max(1, level + boss->levelOffset + gTmBoss.tier * RAID_TIER_LEVELS));
+}
+
 void CreateBossMon(void)
 {
     const struct BossCommon *boss = gTmBoss.data;
     struct BossMonData data;
-    s32 level = boss->level, party = Tourmaline_GetPlayerMaxLevel();
 
     data.species = boss->species;
     data.heldItem = boss->heldItem;
@@ -197,10 +209,8 @@ void CreateBossMon(void)
     data.moves = boss->moves;
     data.hpPercent = gTmBoss.hpPercent;
 
-    if (party != 0 && (boss->levelMode == BOSS_LEVEL_PARTY || (boss->levelMode == BOSS_LEVEL_AT_LEAST && party > level)))
-        level = party;
     ZeroEnemyPartyMons();
-    CreateMonFromData(&gParties[B_TRAINER_OPPONENT_A][0], &data, level + boss->levelOffset);
+    CreateMonFromData(&gParties[B_TRAINER_OPPONENT_A][0], &data, GetBossLevel());
 }
 
 // battle_setup.c, when a scripted wild battle ends
@@ -656,6 +666,8 @@ static bool32 BossEndTurn(void)
         }
         gTmBoss.skipPulse = FALSE; // the aura was cracked: this pulse fails
     }
+    if (IsRaid() && RaidHelperActs())
+        return TRUE;
     gTmBoss.guarded = 0;
     if (IsRaid())
         return RaidStartsCharge();

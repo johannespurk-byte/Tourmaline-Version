@@ -72,6 +72,7 @@
     },
 
     // ==== 6. REGELN
+    .stars = 2,
     .playerGimmicks = BOSS_GIMMICK_DYNAMAX,
     .catchMode = BOSS_CATCH_RANDOM,
 
@@ -84,6 +85,8 @@
         { .item = ITEM_NUGGET, .count = 1, .chance = 25 },
         { .item = ITEM_RARE_CANDY, .count = 1, .chance = 35 },
         { .item = ITEM_PP_UP, .count = 1, .chance = 15 },
+        { .item = ITEM_BOTTLE_CAP, .count = 1, .chance = 40, .minTier = RAID_TIER_HARD },
+        { .item = ITEM_ABILITY_CAPSULE, .count = 1, .chance = 50, .minTier = RAID_TIER_EXTREME },
     },
     .money = 1500,
     .rolls = 1,

@@ -30,6 +30,7 @@ gSpecials::
 	def_special Tourmaline_FinishPlaceBattle
 	def_special Tourmaline_RefreshPlace
 	def_special Tourmaline_ShowRaidRewards, waitstate=1
+	def_special Tourmaline_OpenRaidLobby, waitstate=1
 	def_special Tourmaline_BufferWonText
 	def_special Tourmaline_StartTotemBattle, waitstate=1
 	def_special Tourmaline_FinishTotem

@@ -42,6 +42,20 @@ EINEN GUTEN ORT FINDEN
 zeigt freie Stellen auf dieser Karte mit x und y. Die Zahlen sind dieselben wie in Porymap.
 
 
+DER BILDSCHIRM VOR DEM RAID
+---------------------------
+  Er zeigt den Boss (bis zum ersten Sieg nur als Schatten), Sterne, Typ, Level, Schwächen, Regeln,
+  Beute und Rekord. Dort wählt man:
+    Stufe    Normal / Schwer (3 Level, 30 % KP und 1 Beutewurf mehr) / Extrem (doppelt so viel davon).
+             Ein Sieg öffnet die nächste Stufe. Beute nur für hohe Stufen: .minTier bei .drops
+    Helfer   greift alle paar Züge ein (PROF. ZEDER, CORVIN, SERICA, LINNEA, sobald man sie kennt).
+             Ohne Helfer gibt es 1 Beutewurf mehr. Einen neuen Helfer anlegen:
+             enum RaidHelper in include/tourmaline_raid.h und ein Eintrag in raid_helpers.c
+    Zuerst   welches Pokémon den Kampf beginnt
+  Werte der Stufen: RAID_TIER_LEVELS und RAID_TIER_HP in include/tourmaline_raid.h
+  Das Aussehen: src/tourmaline/raid_lobby.c, raid_screen.c
+
+
 EINEN BOSS IN EIN EIGENES SKRIPT EINBAUEN (Szene, Altar, Schalter)
 ------------------------------------------------------------------
   setvar VAR_0x8004, RAID_...              setvar VAR_0x8004, TOTEM_...

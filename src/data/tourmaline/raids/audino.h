@@ -56,6 +56,7 @@
     },
 
     // ==== 6. REGELN
+    .stars = 1,
     .playerGimmicks = BOSS_GIMMICK_MEGA | BOSS_GIMMICK_Z | BOSS_GIMMICK_ULTRA_BURST,
     .simpleAi = TRUE,
     .allowBag = TRUE,
@@ -69,6 +70,8 @@
         { .item = ITEM_SUPER_POTION, .count = 1, .chance = 60 },
         { .item = ITEM_REVIVE, .count = 1, .chance = 25 },
         { .item = ITEM_RARE_CANDY, .count = 1, .chance = 10 },
+        { .item = ITEM_NUGGET, .count = 1, .chance = 60, .minTier = RAID_TIER_HARD },
+        { .item = ITEM_BOTTLE_CAP, .count = 1, .chance = 40, .minTier = RAID_TIER_EXTREME },
     },
     .money = 500,
     .rolls = 1,

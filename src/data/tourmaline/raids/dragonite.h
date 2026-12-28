@@ -93,6 +93,7 @@
     },
 
     // ==== 6. REGELN
+    .stars = 4,
     .playerGimmicks = BOSS_GIMMICK_TERA,
     .maxFaints = 5,
     .catchMode = BOSS_CATCH_NONE,
@@ -106,6 +107,8 @@
         { .item = ITEM_RARE_CANDY, .count = 2, .chance = 60 },
         { .item = ITEM_BOTTLE_CAP, .count = 1, .chance = 20 },
         { .item = ITEM_ABILITY_CAPSULE, .count = 1, .chance = 10 },
+        { .item = ITEM_BIG_NUGGET, .count = 1, .chance = 50, .minTier = RAID_TIER_HARD },
+        { .item = ITEM_ABILITY_PATCH, .count = 1, .chance = 40, .minTier = RAID_TIER_EXTREME },
     },
     .money = 2500,
     .rolls = 1,

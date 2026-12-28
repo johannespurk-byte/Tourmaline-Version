@@ -60,5 +60,6 @@
 #define PLACE_TEXT_LOCKED   3
 #define PLACE_TEXT_GONE     4
 #define PLACE_TEXT_LOST     5
+#define PLACE_TEXT_AGAIN    6 // only raids, if a Pokémon can still fight
 
 #endif // GUARD_CONSTANTS_TOURMALINE_BOSS_H

@@ -86,136 +86,14 @@ static const struct WindowTemplate sWindowTemplates[] =
     DUMMY_WIN_TEMPLATE,
 };
 
-static const u16 sText_Pal[] =
-{
-    RGB_BLACK, RGB_WHITE, RGB(7, 7, 11), RGB(31, 26, 9), RGB(13, 8, 3), RGB(21, 24, 28), RGB(5, 6, 10),
-};
-static const u8 sWhite[] = {0, 1, 2};
-static const u8 sGold[] = {0, 3, 4};
-static const u8 sGrey[] = {0, 5, 6};
-
-// ---------------------------------------------------------------- the background
-
-// colours 1-8: from the light top to the dark bottom, 9: crystals, 10-12: the panels
-#define COLOR_CRYSTAL 9
-#define COLOR_PANEL   10
-#define COLOR_BORDER  11
-#define COLOR_TITLE   12
-
-#define TILE_SKY      1             // one for each of the 20 rows
-#define TILE_CRYSTAL  21            // 4x4
-#define TILE_PANEL    37            // inside, top edge, left edge, corner
-#define TILE_TITLE    41            // inside, lower edge
-
-static void SetPixel(u32 tile, u32 x, u32 y, u32 color)
-{
-    u16 *dest = (u16 *)(BG_CHAR_ADDR(2) + tile * TILE_SIZE_4BPP + y * 4 + (x / 4) * 2);
-
-    *dest = (*dest & ~(0xF << (x % 4 * 4))) | (color << (x % 4 * 4));
-}
-
-static u16 Mix(u16 color, s32 strength, s32 add) // strength in 1/32
-{
-    return RGB(min(31, GET_R(color) * strength / 32 + add), min(31, GET_G(color) * strength / 32 + add),
-               min(31, GET_B(color) * strength / 32 + add + 1));
-}
-
-static void DrawBackground(void)
-{
-    static const u8 sDither[4][4] = {{0, 8, 2, 10}, {12, 4, 14, 6}, {3, 11, 1, 9}, {15, 7, 13, 5}};
-    u16 *sky = (u16 *)BG_SCREEN_ADDR(28), *crystals = (u16 *)BG_SCREEN_ADDR(29);
-    u16 aura = Tourmaline_GetBossAuraColor(), pal[16] = {0};
-    u32 i, x, y;
-
-    for (i = 0; i < 8; i++)
-        pal[1 + i] = Mix(aura, 20 - 2 * i, 1);
-    pal[COLOR_CRYSTAL] = Mix(aura, 18, 3);
-    pal[COLOR_PANEL] = Mix(aura, 2, 2);
-    pal[COLOR_BORDER] = Mix(aura, 24, 7);
-    pal[COLOR_TITLE] = Mix(aura, 7, 1);
-    LoadPalette(pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
-    LoadPalette(sText_Pal, BG_PLTT_ID(15), sizeof(sText_Pal));
-
-    for (y = 0; y < DISPLAY_HEIGHT; y++)
-    {
-        u32 shade = y * 7 * 16 / DISPLAY_HEIGHT;
-
-        for (x = 0; x < 8; x++)
-            SetPixel(TILE_SKY + y / 8, x, y % 8, 1 + shade / 16 + (shade % 16 > sDither[y % 4][x % 4]));
-    }
-    for (y = 0; y < 32; y++)
-    {
-        for (x = 0; x < 32; x++)
-        {
-            // a small and a large crystal, twice as high as wide
-            s32 d1 = abs((s32)x - 8) * 2 + abs((s32)y - 11), d2 = abs((s32)x - 25) * 2 + abs((s32)y - 25);
-
-            if (d1 == 9 || d1 == 10 || (x == 8 && d1 < 9) || d2 == 5 || d2 == 6)
-                SetPixel(TILE_CRYSTAL + y / 8 * 4 + x / 8, x % 8, y % 8, COLOR_CRYSTAL);
-        }
-    }
-    for (y = 0; y < 8; y++)
-    {
-        for (x = 0; x < 8; x++)
-        {
-            SetPixel(TILE_PANEL, x, y, COLOR_PANEL);
-            SetPixel(TILE_PANEL + 1, x, y, y == 0 ? COLOR_BORDER : COLOR_PANEL);
-            SetPixel(TILE_PANEL + 2, x, y, x == 0 ? COLOR_BORDER : COLOR_PANEL);
-            // a corner that is cut off
-            SetPixel(TILE_PANEL + 3, x, y, x + y < 4 ? 0 : (x + y == 4 || x == 0 || y == 0) ? COLOR_BORDER : COLOR_PANEL);
-            SetPixel(TILE_TITLE, x, y, COLOR_TITLE);
-            SetPixel(TILE_TITLE + 1, x, y, y >= 6 ? COLOR_BORDER : COLOR_TITLE);
-        }
-    }
-    for (i = 0; i < 32 * 32; i++)
-    {
-        sky[i] = TILE_SKY + min(i / 32, 19);
-        crystals[i] = TILE_CRYSTAL + (i / 32 % 4) * 4 + i % 4;
-    }
-}
-
-static void DrawPanel(u32 left, u32 top, u32 width, u32 height)
-{
-    u16 *map = (u16 *)BG_SCREEN_ADDR(30);
-    u32 x, y;
-
-    for (y = 0; y < height; y++)
-    {
-        for (x = 0; x < width; x++)
-        {
-            bool32 sideX = (x == 0 || x == width - 1), sideY = (y == 0 || y == height - 1);
-            u32 tile = TILE_PANEL + (sideX && sideY ? 3 : sideX ? 2 : sideY ? 1 : 0);
-
-            if (x == width - 1)
-                tile |= BG_TILE_H_FLIP(0);
-            if (y == height - 1)
-                tile |= BG_TILE_V_FLIP(0);
-            map[(top + y) * 32 + left + x] = tile;
-        }
-    }
-}
-
 static void DrawPanels(void)
 {
-    u16 *map = (u16 *)BG_SCREEN_ADDR(30);
-    u32 x;
-
-    for (x = 0; x < 32; x++)
-    {
-        map[x] = map[32 + x] = TILE_TITLE;
-        map[64 + x] = TILE_TITLE + 1;
-    }
-    DrawPanel(1, 4, 11, 15);
-    DrawPanel(13, 4, 16, 13);
+    RaidScreen_DrawTitleBar();
+    RaidScreen_DrawPanel(1, 4, 11, 15);
+    RaidScreen_DrawPanel(13, 4, 16, 13);
 }
 
 // ---------------------------------------------------------------- the words
-
-static void PrintCentered(u32 window, u32 width, u32 y, u32 font, const u8 *color, const u8 *str)
-{
-    font = GetFontIdToFit(str, font, 0, width);
-    AddTextPrinterParameterized4(window, font, (width - min(width, GetStringWidth(font, str, 0))) / 2, y, 0, 0, color, TEXT_SKIP_DRAW, str);
-}
 
 static void AppendNumber(u8 *str, u32 number)
 {
@@ -226,15 +104,15 @@ static void PrintBoss(void)
 {
     u32 y = 14;
 
-    PrintCentered(WIN_TITLE, 240, 3, FONT_NORMAL, sWhite, T2(sText_Title));
-    PrintCentered(WIN_BOSS, 72, 0, FONT_NORMAL, sWhite, gTmRaidLoot.name);
+    RaidScreen_PrintCentered(WIN_TITLE, 240, 3, FONT_NORMAL, gRaidTextWhite, T2(sText_Title));
+    RaidScreen_PrintCentered(WIN_BOSS, 72, 0, FONT_NORMAL, gRaidTextWhite, gTmRaidLoot.name);
     if (gTmRaidLoot.fast)
     {
-        PrintCentered(WIN_BOSS, 72, y, FONT_SMALL, sGold, T2(sText_Fast));
+        RaidScreen_PrintCentered(WIN_BOSS, 72, y, FONT_SMALL, gRaidTextGold, T2(sText_Fast));
         y += 12;
     }
     if (gTmRaidLoot.noFaint)
-        PrintCentered(WIN_BOSS, 72, y, FONT_SMALL, sGold, T2(sText_NoFaint));
+        RaidScreen_PrintCentered(WIN_BOSS, 72, y, FONT_SMALL, gRaidTextGold, T2(sText_NoFaint));
 }
 
 static void SpriteCB_Pop(struct Sprite *sprite) // an icon drops into its row
@@ -295,8 +173,8 @@ static void ShowReward(u32 index)
     }
     sScreen->icons[row] = icon;
 
-    AddTextPrinterParameterized4(WIN_LIST, GetFontIdToFit(name, FONT_NORMAL, 0, 92), 0, y - 2, 0, 0, sWhite, TEXT_SKIP_DRAW, name);
-    AddTextPrinterParameterized4(WIN_LIST, FONT_SMALL, 0, y + 10, 0, 0, sGrey, TEXT_SKIP_DRAW, str);
+    AddTextPrinterParameterized4(WIN_LIST, GetFontIdToFit(name, FONT_NORMAL, 0, 92), 0, y - 2, 0, 0, gRaidTextWhite, TEXT_SKIP_DRAW, name);
+    AddTextPrinterParameterized4(WIN_LIST, FONT_SMALL, 0, y + 10, 0, 0, gRaidTextGrey, TEXT_SKIP_DRAW, str);
     if (index < gTmRaidLoot.firstCount)
     {
         const u8 *first = T2(sText_First);
@@ -304,7 +182,7 @@ static void ShowReward(u32 index)
         StringAppend(str, sText_Gap);
         u32 x = GetStringWidth(FONT_SMALL, str, 0);
 
-        AddTextPrinterParameterized4(WIN_LIST, GetFontIdToFit(first, FONT_SMALL, 0, 90 - x), x, y + 10, 0, 0, sGold, TEXT_SKIP_DRAW, first);
+        AddTextPrinterParameterized4(WIN_LIST, GetFontIdToFit(first, FONT_SMALL, 0, 90 - x), x, y + 10, 0, 0, gRaidTextGold, TEXT_SKIP_DRAW, first);
     }
     CopyWindowToVram(WIN_LIST, COPYWIN_GFX);
 }
@@ -319,7 +197,7 @@ static void PrintFoot(void)
     const u8 *str = PageEnd() < gTmRaidLoot.count ? T2(sText_Next) : T2(sText_Close);
 
     FillWindowPixelBuffer(WIN_FOOT, PIXEL_FILL(0));
-    AddTextPrinterParameterized4(WIN_FOOT, FONT_NORMAL, 132 - GetStringWidth(FONT_NORMAL, str, 0), 0, 0, 0, sWhite, TEXT_SKIP_DRAW, str);
+    AddTextPrinterParameterized4(WIN_FOOT, FONT_NORMAL, 132 - GetStringWidth(FONT_NORMAL, str, 0), 0, 0, 0, gRaidTextWhite, TEXT_SKIP_DRAW, str);
     CopyWindowToVram(WIN_FOOT, COPYWIN_GFX);
 }
 
@@ -433,22 +311,7 @@ static void CB2_OpenRewards(void)
 {
     u32 i;
 
-    SetVBlankCallback(NULL);
-    SetGpuReg(REG_OFFSET_DISPCNT, 0);
-    SetGpuReg(REG_OFFSET_BLDCNT, 0);
-    SetGpuReg(REG_OFFSET_BLDALPHA, 0);
-    SetGpuReg(REG_OFFSET_BLDY, 0);
-    DmaFill16(3, 0, (void *)VRAM, VRAM_SIZE);
-    DmaFill32(3, 0, (void *)OAM, OAM_SIZE);
-    CpuFill16(0, gPlttBufferUnfaded, PLTT_SIZE);
-    CpuFill16(0, gPlttBufferFaded, PLTT_SIZE);
-    ScanlineEffect_Stop();
-    ResetTasks();
-    ResetSpriteData();
-    FreeAllSpritePalettes();
-    ResetPaletteFade();
-    gReservedSpritePaletteCount = 0;
-
+    RaidScreen_Reset();
     sScreen = AllocZeroed(sizeof(*sScreen));
     for (i = 0; i < ROWS_PER_PAGE; i++)
         sScreen->icons[i] = MAX_SPRITES;
@@ -461,7 +324,7 @@ static void CB2_OpenRewards(void)
     }
     InitWindows(sWindowTemplates);
     DeactivateAllTextPrinters();
-    DrawBackground();
+    RaidScreen_DrawBackground();
     DrawPanels();
     for (i = 0; sWindowTemplates[i].bg != 0xFF; i++)
     {
