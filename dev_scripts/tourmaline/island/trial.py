@@ -71,7 +71,7 @@ def ambush(name, species):
 
 def house(R):
     write_map(R.G4, 'LAYOUT_HOUSE3', [warp(3, 7, R.GROVE, 6), warp(4, 7, R.GROVE, 6)],
-              [obj('SILVAN', 7, 4, 'FACE_DOWN', '@Silvan', 'FLAG_TEMP_HIDE_SILVAN', 'LOCALID_MOSSGROVE_SILVAN')], **R.INSIDE)
+              [obj('SILVAN', 7, 4, 'FACE_DOWN', '@Silvan', 'FLAG_TEMP_HIDE_SILVAN', 'LOCALID_MOSSGROVE_SILVAN')], music='MUS_TM_MOSSGROVE_HOME', **R.INSIDE)
     H = 'LOCALID_MOSSGROVE_SILVAN'
     write_scripts(R.G4, r'''
 @@_MapScripts::

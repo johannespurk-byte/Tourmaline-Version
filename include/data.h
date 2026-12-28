@@ -185,6 +185,22 @@ struct TrainerMonExtra
     bool8 entryOnce;
     bool8 lastStand;
     u8 types[2];             // TYPE_NONE = those of its species
+    const struct TrainerEvent *every;  // again and again, every .everyTurns turns
+    const struct TrainerEvent *legacy; // for the Pokémon that comes after it, once it has been beaten
+    const enum Item *items;            // it holds one of them
+    const enum Move *moves;            // its moves are drawn from these and its own
+    u8 everyTurns;
+    u8 damageCap;            // no hit takes more than that percentage of its max HP, 0 = no limit
+    u8 immune;               // BOSS_IMMUNE_*
+    u8 itemCount, moveCount;
+    bool8 noEvolve;          // stays what it is, whatever its level
+};
+
+enum TrainerLead
+{
+    TRAINER_LEAD_FIRST,      // the first one in the party file
+    TRAINER_LEAD_RANDOM,
+    TRAINER_LEAD_BEST,       // the one that fits best against the player's first
 };
 
 struct TrainerReward
@@ -203,6 +219,14 @@ struct TrainerExtra
     s8 levelOffset;
     bool8 healBefore;
     bool8 healAfter;
+    const struct TrainerEvent *every;  // again and again, every .everyTurns turns
+    const struct TrainerEvent *final;  // when the last Pokémon enters the battle
+    u16 victoryMusic;        // 0 = chosen by the game
+    u16 winFlag;             // is set when the player has won
+    u8 everyTurns;
+    u8 lead;                 // enum TrainerLead; the last Pokémon is never the first
+    s8 badgeLevels;          // levels for each badge of the player
+    s8 teamBoosts[7];        // like in struct TrainerMonBoosts, for every Pokémon
 };
 
 // Tourmaline: "Text ...:" of a trainer in the party file; the last entry is TRAINER_SLIDE_NONE

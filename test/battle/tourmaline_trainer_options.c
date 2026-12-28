@@ -4,7 +4,10 @@
 #include "data.h"
 #include "item.h"
 #include "malloc.h"
+#include "event_data.h"
+#include "tourmaline_boss.h"
 #include "tourmaline_trainer.h"
+#include "constants/flags.h"
 
 // Tourmaline: the additional settings of the party files, src/tourmaline/trainer_extras.c.
 // Seismic Toss from level 100 takes off exactly 100 HP.
@@ -368,4 +371,105 @@ SINGLE_BATTLE_TEST("Tourmaline trainers: Phase Moves take the first slots and le
         EXPECT_EQ(opponent->moves[2], MOVE_SURF);
         EXPECT_EQ(opponent->moves[3], MOVE_GROWL);
     }
+}
+
+// CELEBRATE raises ATTACK and SP. ATK in this game: only the other stats tell something
+static const struct TrainerEvent sEvery_13 = { .stages = { 0, 1 } };
+static const struct TrainerExtra sTrainer_13 = { .every = &sEvery_13, .everyTurns = 2, .teamBoosts = { 0, 0, 1 } };
+static const struct TrainerEvent sMonEvery_13 = { EFFECTS({ TRAINER_EFFECT_HEAL, 10 }) };
+static const struct TrainerMonExtra sExtra_13 = { .every = &sMonEvery_13, .everyTurns = 3 };
+
+SINGLE_BATTLE_TEST("Tourmaline trainers: Every happens again and again, Team Boosts at the start")
+{
+    GIVEN {
+        Tourmaline_TestSetTrainerMonExtra(0, &sExtra_13);
+        Tourmaline_TestSetTrainerExtra(&sTrainer_13);
+        HERO; FOE(500, 900);
+    } WHEN {
+        WAIT; WAIT; WAIT; WAIT;
+    } THEN {
+        EXPECT_EQ(opponent->statStages[STAT_DEF], DEFAULT_STAT_STAGE + 2); // after turn 2 and 4
+        EXPECT_EQ(opponent->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 1);
+        EXPECT_EQ(opponent->hp, 590);                                      // after turn 3
+    }
+}
+
+static const struct TrainerEvent sLegacy_14 = { .stages = { 0, 0, 2 } }, sFinal_14 = { EFFECTS({ TRAINER_EFFECT_TAILWIND, 9 }), .text = COMPOUND_STRING("The last one!") };
+static const struct TrainerMonExtra sExtra_14 = { .legacy = &sLegacy_14 };
+static const struct TrainerExtra sTrainer_14 = { .final = &sFinal_14 };
+
+SINGLE_BATTLE_TEST("Tourmaline trainers: a beaten Pokemon leaves its Legacy, Final comes with the last one")
+{
+    GIVEN {
+        Tourmaline_TestSetTrainerMonExtra(0, &sExtra_14);
+        Tourmaline_TestSetTrainerExtra(&sTrainer_14);
+        HERO; FOE(100, 900); FOE(100, 900); FOE(900, 900);
+    } WHEN {
+        TURN { MOVE(player, MOVE_SEISMIC_TOSS); MOVE(opponent, MOVE_CELEBRATE); SEND_OUT(opponent, 1); }
+        TURN { MOVE(player, MOVE_SEISMIC_TOSS); MOVE(opponent, MOVE_CELEBRATE); SEND_OUT(opponent, 2); }
+        WAIT;
+    } SCENE {
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
+        MESSAGE("The last one!");
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_TAILWIND, opponent);
+    } THEN {
+        EXPECT_EQ(opponent->statStages[STAT_SPEED], DEFAULT_STAT_STAGE); // only for the second one
+        EXPECT(gSideStatuses[B_SIDE_OPPONENT] & SIDE_STATUS_TAILWIND);
+    }
+}
+
+static const struct TrainerMonExtra sExtra_15 = { .damageCap = 5, .immune = BOSS_IMMUNE_STATUS | BOSS_IMMUNE_STAT_DROPS };
+
+SINGLE_BATTLE_TEST("Tourmaline trainers: Damage Cap and Immune")
+{
+    GIVEN {
+        Tourmaline_TestSetTrainerMonExtra(0, &sExtra_15);
+        PLAYER(SPECIES_WOBBUFFET) { Level(100); HP(900); MaxHP(900); Speed(100); Moves(MOVE_SEISMIC_TOSS, MOVE_LEER, MOVE_THUNDER_WAVE); }
+        FOE(900, 900);
+    } WHEN {
+        HIT;
+        TURN { MOVE(player, MOVE_LEER); MOVE(opponent, MOVE_CELEBRATE); }
+        TURN { MOVE(player, MOVE_THUNDER_WAVE); MOVE(opponent, MOVE_CELEBRATE); }
+    } SCENE {
+        HP_BAR(opponent, damage: 45);
+    } THEN {
+        EXPECT_GE(opponent->hp, 810); // LEER hits as well in this game
+        EXPECT_EQ(opponent->statStages[STAT_DEF], DEFAULT_STAT_STAGE);
+        EXPECT_EQ(opponent->status1, STATUS1_NONE);
+    }
+}
+
+static const enum Item sItems_16[] = { ITEM_LEFTOVERS, ITEM_LIFE_ORB };
+static const enum Move sMoves_16[] = { MOVE_SURF, MOVE_FLAMETHROWER, MOVE_THUNDERBOLT };
+static const struct TrainerMonExtra sExtra_16 = { .items = sItems_16, .itemCount = 2, .moves = sMoves_16, .moveCount = 3, .noEvolve = TRUE };
+static const struct TrainerExtra sBest_16 = { .lead = TRAINER_LEAD_BEST, .badgeLevels = 2 };
+
+TEST("Tourmaline trainers: Random Item, More Moves, Evolve, Badge Level and Lead")
+{
+    struct Pokemon *party = gParties[B_TRAINER_OPPONENT_A];
+    const struct TrainerMon mons[3] =
+    {
+        { .species = SPECIES_CHARMANDER, .gender = TRAINER_MON_RANDOM_GENDER, .lvl = 40, .moves = { MOVE_EMBER }, .extra = &sExtra_16 },
+        { .species = SPECIES_SQUIRTLE, .gender = TRAINER_MON_RANDOM_GENDER, .lvl = 10, .moves = { MOVE_WATER_GUN } },
+        { .species = SPECIES_BULBASAUR, .gender = TRAINER_MON_RANDOM_GENDER, .lvl = 10, .moves = { MOVE_VINE_WHIP } },
+    };
+    struct Trainer trainer = { .party = mons, .partySize = 3, .extra = &sBest_16 };
+    u32 item, level;
+
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_NUMEL, 10, 0, OTID_STRUCT_PLAYER_ID);
+    FlagSet(FLAG_BADGE01_GET);
+    CreateNPCTrainerPartyFromTrainer(party, &trainer);
+    item = GetMonData(&party[0], MON_DATA_HELD_ITEM);
+    EXPECT(item == ITEM_LEFTOVERS || item == ITEM_LIFE_ORB);
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_MOVE1), MOVE_EMBER);
+    EXPECT_NE(GetMonData(&party[0], MON_DATA_MOVE4), MOVE_NONE);
+    EXPECT_NE(GetMonData(&party[0], MON_DATA_MOVE2), GetMonData(&party[0], MON_DATA_MOVE3));
+    level = GetMonData(&party[1], MON_DATA_LEVEL);
+    Tourmaline_FinishTrainerParty(party, &trainer);
+    FlagClear(FLAG_BADGE01_GET);
+    // water against Numel; BULBASAUR is the ace and stays the last one
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_SPECIES), SPECIES_SQUIRTLE);
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_LEVEL), level + 2);
+    EXPECT_EQ(GetMonData(&party[1], MON_DATA_SPECIES), SPECIES_CHARMANDER);
+    EXPECT_EQ(GetMonData(&party[2], MON_DATA_SPECIES), SPECIES_BULBASAUR);
 }

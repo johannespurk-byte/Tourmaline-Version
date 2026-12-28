@@ -189,35 +189,61 @@ def boosts(text):
     return [STATS.get(p.split()[1], p.split()[1]) + ' ' + p.split()[0] for p in text.split('/')]
 
 
-def specials(fields, mons):
-    """[(wann, was)]: Phasen, Eintritt, letztes Aufbäumen"""
+def event(fields, word):
+    """was die Felder "<word> Effects", "<word> Boosts" ... tun, auf Deutsch"""
     out = []
-    if 'Start Effects' in fields:
-        out.append(('zu Beginn', ', '.join(effects(fields['Start Effects']))))
+    if word + ' Effects' in fields:
+        out += effects(fields[word + ' Effects'])
+    if word + ' Boosts' in fields:
+        out += boosts(fields[word + ' Boosts'])
+    if word + ' Ability' in fields:
+        out.append('neue Fähigkeit')
+    if word + ' Moves' in fields:
+        out.append('lernt ' + ', '.join(look(MOVES, constant('MOVE_', x)) for x in fields[word + ' Moves'].split('/')))
+    return ', '.join(out)
+
+
+def specials(fields, mons):
+    """[(wann, was)]: Phasen, Eintritt, Vermächtnis, letztes Aufbäumen ..."""
+    out = []
+    add = lambda when, what: out.append((when, what)) if what else None
+    add('zu Beginn', event(fields, 'Start'))
+    if 'Every Turns' in fields:
+        add('alle %s Runden' % fields['Every Turns'], event(fields, 'Every'))
+    add('sein letztes Pokémon kommt', event(fields, 'Final'))
+    if 'Team Boosts' in fields:
+        add('jedes Pokémon kommt in den Kampf', ', '.join(boosts(fields['Team Boosts'])))
+    if fields.get('Lead') in ('Random', 'Best'):
+        add('vor dem Kampf', {'Random': 'der Zufall entscheidet, wer beginnt', 'Best': 'beginnt mit dem Pokémon, das am besten gegen dein erstes passt'}[fields['Lead']])
     for lines in mons:
         name = mon(lines).rsplit(' (', 1)[0].rsplit(' ', 1)[0]
-        phase = None
+        parts = [[]]                                    # the fields of the Pokémon, then those of each phase
         for l in lines:
-            key, _, v = l.partition(':')
-            v = v.strip()
-            if key == 'Entry Effects':
-                out.append(('%s kommt in den Kampf' % name, ', '.join(effects(v))))
-            elif key == 'Max HP':
-                out.append((name, 'KP %s %%' % v.rstrip('%')))
-            elif key == 'Last Stand' and v == 'Yes':
-                out.append(('%s würde besiegt' % name, 'hält einmal mit 1 KP stand'))
-            elif key == 'Phase HP':
-                phase = []
-                out.append(('%s ab %s %% KP' % (name, v.rstrip('%')), phase))
-            elif key == 'Phase Effects':
-                phase += effects(v)
-            elif key == 'Phase Boosts':
-                phase += boosts(v)
-            elif key == 'Phase Ability':
-                phase.append('neue Fähigkeit')
-            elif key == 'Phase Moves':
-                phase.append('lernt ' + ', '.join(look(MOVES, constant('MOVE_', x)) for x in v.split('/')))
-    return [(a, b if isinstance(b, str) else ', '.join(b)) for a, b in out]
+            key, colon, v = l.partition(':')
+            if not colon:
+                continue
+            if key == 'Phase HP':
+                parts.append([])
+            parts[-1 if key.startswith('Phase') else 0].append((key, v.strip()))
+        own = dict(parts[0])
+        add('%s kommt in den Kampf' % name, event(own, 'Entry'))
+        if 'Every Turns' in own:
+            add('alle %s Runden mit %s' % (own['Every Turns'], name), event(own, 'Every'))
+        add('%s ist besiegt' % name, event(own, 'Legacy') and 'das Nächste bekommt: ' + event(own, 'Legacy'))
+        if 'Max HP' in own:
+            add(name, 'KP %s %%' % own['Max HP'].rstrip('%'))
+        if 'Damage Cap' in own:
+            add(name, 'kein Treffer nimmt ihm mehr als %s %% KP' % own['Damage Cap'].rstrip('%'))
+        if 'Immune' in own:
+            add(name, 'geschützt vor ' + ' und '.join({'Status': 'Statusproblemen', 'Stat Drops': 'gesenkten Werten'}[x.strip()] for x in own['Immune'].split('/')))
+        if 'Random Item' in own:
+            add(name, 'trägt eins davon: ' + ', '.join(item(constant('ITEM_', x)) for x in own['Random Item'].split('/')))
+        for part in parts[1:]:
+            phase = dict(part)
+            add('%s ab %s %% KP' % (name, phase['Phase HP'].rstrip('%')), event(phase, 'Phase'))
+        if own.get('Last Stand') == 'Yes':
+            add('%s würde besiegt' % name, 'hält einmal mit 1 KP stand')
+    return out
 
 
 def trainer_tables():
@@ -354,12 +380,12 @@ def raid_table():
         if field(t, 'turnLimit'):
             rules.append('höchstens %s Runden' % field(t, 'turnLimit'))
         phases = len(re.findall(r'\.(?:belowHp|lastStand) =', t))
-        drops = [(look(ITEMS, a), int(b), c) for a, b, c in re.findall(r'\{ \.item = (\w+), \.count = (\d+), \.chance = (\d+) \}', t)]
+        drops = [(look(ITEMS, a), int(b), c + (' %, ab ' + {'HARD': 'Schwer', 'EXTREME': 'Extrem'}[d] if d else ' %')) for a, b, c, d in re.findall(r'\{ \.item = (\w+), \.count = (\d+), \.chance = (\d+)(?:, \.minTier = RAID_TIER_(\w+))? \}', t)]
         first = re.search(r'\.rewards = (.*)', t)
-        rows = [('Ort', where(t)), ('Orden', field(t, 'minBadges', '0')), ('Level', boss_level(t)), ('Art', '%s-Raid, %d Phasenwechsel' % (RAID_TYPES[field(t, 'raidType', 'RAID_TYPE_NORMAL')[10:]], phases)),
+        rows = [('Ort', where(t)), ('Sterne', '★' * int(field(t, 'stars', '1'))), ('Orden', field(t, 'minBadges', '0')), ('Level', boss_level(t)), ('Art', '%s-Raid, %d Phasenwechsel' % (RAID_TYPES[field(t, 'raidType', 'RAID_TYPE_NORMAL')[10:]], phases)),
                 ('Attacken', moves(t)), ('Regeln', '; '.join(rules)), ('Fangen', CATCH[field(t, 'catchMode', 'BOSS_CATCH_NONE')[11:]]),
                 ('Erster Sieg', gifts(first[1]) if first else '–'),
-                ('Jeder Sieg', ', '.join(['%s%s (%s %%)' % ('%d× ' % b if b > 1 else '', a, c) for a, b, c in drops] + ([money(field(t, 'money'))] if field(t, 'money') else [])) or '–'),
+                ('Jeder Sieg', ', '.join(['%s%s (%s)' % ('%d× ' % b if b > 1 else '', a, c) for a, b, c in drops] + ([money(field(t, 'money'))] if field(t, 'money') else [])) or '–'),
                 ('Wieder da', 'nie' if 'NEVER' in days else 'nach %s Tag%s' % (days, '' if days == '1' else 'en'))]
         out.append('#### %s\n\n%s\n\n%s' % (title(t), about(t), table(('', ''), rows)))
     return '\n\n'.join(out)

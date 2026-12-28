@@ -17,7 +17,7 @@ import re
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from teams import *
-from own import MOVES as BY_HAND, STORY
+from own import BATTLE, MOVES as BY_HAND, STORY
 
 PARTY = 'src/data/trainers_tourmaline.party'
 STAT = ('HP', 'Atk', 'Def', 'SpA', 'SpD', 'Spe')
@@ -98,6 +98,7 @@ def write_mon(m):
         out.append('Stat Boosts: ' + ' / '.join('+%d %s' % (v, k) for k, v in m['boosts']))
         if m.get('once'):
             out.append('Boost Once: Yes')
+    out += m.get('lines', [])
     out.append(m['nature'] + ' Nature')
     return '\n'.join(out + ['- ' + nice(x, 'MOVE') for x in m['moves']])
 
@@ -209,8 +210,12 @@ def make(t):
                 m['item'] = stones[m['species']]
         if is_big and top >= 8 and (mode != 'Normal' or top >= 14):
             raised(out[-1], mode, mega)
+        lines = {n: l for (who, how), mons in BATTLE.items() if re.fullmatch(who + '(_FIRE|_WATER)?', name) and how == mode for n, l in mons.items()}
+        for m in out:
+            m['lines'] = lines.get('SIGNATURE' if m is out[-1] else m['species'], [])
+        top_lines = lines.get('', [])
         # the texts stand only in the first block: the game takes them from there for the other modes as well
-        yield [l for l in t['head'] if not l.startswith('Text ')] + ['Difficulty: ' + mode] if i else t['head'], out
+        yield [l for l in t['head'] if not l.startswith('Text ')] + top_lines + ['Difficulty: ' + mode] if i else t['head'] + top_lines, out
 
 
 def main():

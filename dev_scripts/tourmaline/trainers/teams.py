@@ -106,6 +106,10 @@ SET_NOT = set('''BATON_PASS SLEEP_TALK REST TRICK SWITCHEROO HEALING_WISH MEMENT
  OUTRAGE BIND POLTERGEIST SOLAR_BEAM BELLY_DRUM TAILWIND ENDEAVOR BUG_BITE_ DEFOG WHIRLWIND ROAR HAZE CLEAR_SMOG STICKY_WEB_ TOXIC_SPIKES_ QUICK_GUARD WIDE_GUARD FOLLOW_ME RAGE_POWDER PSYCHIC_TERRAIN_ BESTOW FLING'''.split())
 
 
+# the moves that only this game has
+NEW = set(re.findall(r"\bM\('([A-Z_0-9]+)', '", open('dev_scripts/tourmaline/moves_v2_data.py', encoding='utf-8').read()))
+
+
 def lineage(n):
     out = [n]
     while out[-1] in PRE:
@@ -127,7 +131,8 @@ def legal(n, level, mode):
     out, c = set(), cap(level, mode)
     for i, k in enumerate(lineage(n)):
         s = SPECIES[k]
-        out |= {m for l, m in s['level'] if l <= level}
+        # the new moves of the game a bit earlier than usual: trainers like to show them
+        out |= {m for l, m in s['level'] if l <= level or m in NEW and l <= level + 12 and m in MOVES and rough(MOVES[m]) <= c + 5}
         extra = set(s['teach']) | set(s['egg'])
         if mode == 'Extreme':
             extra |= {m for l, m in s['level']} if i == 0 else set()
@@ -175,6 +180,18 @@ def worth(n, m, ability=''):
     if v['prio'] > 0:
         r *= 1.25
     return r
+
+
+def fresh(n, moves, can, given, seed, ability):
+    """in every second place one of the new moves of the game, where it is about as good as the old one"""
+    out = list(moves)
+    for i, m in enumerate(out):
+        if m in given or m in NEW or MOVES[m]['cat'] == 'STATUS' or pick(n + m + seed, 3) == 0:
+            continue
+        new = [x for x in sorted(can) if x in NEW and x not in out and MOVES[x]['type'] == MOVES[m]['type'] and worth(n, x, ability) >= .85 * worth(n, m, ability)]
+        if new:
+            out[i] = new[pick(seed + n + m, len(new))]
+    return out
 
 
 def select(n, level, mode, ability, taken=(), given=(), doubles=False):
@@ -226,8 +243,9 @@ def select(n, level, mode, ability, taken=(), given=(), doubles=False):
         order = order[:7] + STATUS.split()[:-1] + order[7:]
     if mode == 'Normal' and pick(n + str(level), 3) == 0:
         order = STATUS.split()[:-1] + order
-    helper = next((m for m in order if m in can and m not in out and not (m in SLEEP and 'sleep' in taken)
-                   and not (m == 'TOXIC' and (level < 20 or bulk < 250)) and not (m == 'CURSE' and 'GHOST' in s['types'])), None)
+    helpers = [m for m in order if m in can and m not in out and not (m in SLEEP and 'sleep' in taken)
+                   and not (m == 'TOXIC' and (level < 20 or bulk < 250)) and not (m == 'CURSE' and 'GHOST' in s['types'])]
+    helper = helpers[pick(n + mode + str(level), min(len(helpers), 3))] if helpers else None      # not always THUNDER WAVE
     if len(out) < 4 and helper and not any(MOVES[m]['cat'] == 'STATUS' for m in out):
         c = cover() if len(have()) < 2 else None
         if c and len(out) < 3:
@@ -251,7 +269,7 @@ def select(n, level, mode, ability, taken=(), given=(), doubles=False):
     for m in sorted(can):
         if len(out) < 4 and m not in out:
             out.append(m)
-    return list(dict.fromkeys(out))[:4]
+    return fresh(n, list(dict.fromkeys(out))[:4], [m for m in can if m not in given], given, str(level) + mode, ability)
 
 
 # ------------------------------------------------------------------ abilities, natures, items

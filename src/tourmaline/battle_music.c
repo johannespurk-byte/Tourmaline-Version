@@ -7,6 +7,7 @@
 #include "pokemon.h"
 #include "tourmaline_boss.h"
 #include "tourmaline_music.h"
+#include "tourmaline_trainer.h"
 #include "constants/songs.h"
 #include "constants/trainers.h"
 
@@ -29,6 +30,8 @@ u16 Tourmaline_GetWildVictoryMusic(void)
 // after a battle with a trainer of trainers.party
 u16 Tourmaline_GetTrainerVictoryMusic(u16 trainerId)
 {
+    if (Tourmaline_GetOwnVictoryMusic(trainerId) != 0)
+        return Tourmaline_GetOwnVictoryMusic(trainerId);
     switch (GetTrainerClassFromId(trainerId))
     {
     case TRAINER_CLASS_ELITE_FOUR:

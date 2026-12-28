@@ -5717,7 +5717,7 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
     }
 
     // Tourmaline: the aura of a totem
-    if (battleScript == NULL && Tourmaline_BossIsImmune(battlerDef, BOSS_IMMUNE_STATUS))
+    if (battleScript == NULL && (Tourmaline_BossIsImmune(battlerDef, BOSS_IMMUNE_STATUS) || Tourmaline_TrainerMonIsImmune(battlerDef, BOSS_IMMUNE_STATUS)))
         battleScript = BattleScript_TourmalineBossProtected;
 
     if (battleScript == NULL && TmAbility_BlocksStatus(abilityDef, effect))

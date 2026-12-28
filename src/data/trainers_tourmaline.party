@@ -56,6 +56,14 @@ MEHR EINSTELLUNGEN FÜR DEN TRAINER (alle freiwillig, oben bei Name, Class ...)
   Match Level     +2 = sein stärkstes Pokémon ist 2 Level über deinem stärksten, die anderen behalten ihren Abstand.
                   -50 bis +50. Er wird dadurch nie schwächer, als er hier steht.
   Heal Before     Yes = dein Team wird vor dem Kampf geheilt      Heal After     Yes = und nach dem Kampf
+  Lead            wer beginnt:  First (normal), Random (Zufall) oder Best (passt am besten gegen dein erstes Pokémon).
+                  Das letzte Pokémon ist das Ass und beginnt nie. Wirkt ab 3 Pokémon.
+  Badge Level     +2 = alle Pokémon sind für jeden deiner Orden 2 Level höher (-10 bis 20; nicht mit den Leveln von Hard/Extreme)
+  Team Boosts     +1 Spe    Werte für jedes Pokémon des Teams, sobald es in den Kampf kommt
+  Every Turns     3 = alle 3 Runden passiert, was dahinter steht (EREIGNIS "Every", siehe unten)
+  Final ...       was passiert, wenn sein letztes Pokémon kommt (EREIGNIS "Final")
+  Victory Music   Musik nach dem Sieg:  Gym  oder  MUS_TM_VICTORY_GYM
+  Win Flag        FLAG_... wird gesetzt, sobald du gewonnen hast (für Skripte und Szenen)
 
 MEHR EINSTELLUNGEN FÜR EIN POKéMON (alle freiwillig, bei Ability, Level ...)
   Pre Status      Poison, Toxic, Burn, Paralysis, Sleep, Freeze, Frostbite oder Daze: So kommt es in den Kampf.
@@ -69,6 +77,14 @@ MEHR EINSTELLUNGEN FÜR EIN POKéMON (alle freiwillig, bei Ability, Level ...)
   Entry Effects   was passiert, wenn es in den Kampf kommt:  Reflect / Sun     (siehe EFFEKTE)
   Entry Text      der Satz dazu:  English | Deutsch
   Entry Once      Yes = nur beim ersten Mal, nicht nach jedem Einwechseln
+  Every Turns     2 = alle 2 Runden passiert, was dahinter steht, solange es kämpft (EREIGNIS "Every")
+  Legacy ...      sein Vermächtnis: was mit dem Pokémon passiert, das nach ihm kommt, wenn es besiegt ist (EREIGNIS "Legacy")
+  Damage Cap      40% = kein Treffer nimmt ihm mehr als 40 % seiner höchsten KP
+  Immune          Status / Stat Drops    keine Statusprobleme, keine gesenkten Werte
+  Random Item     Leftovers / Life Orb / Sitrus Berry    bis zu 8, eins davon trägt es, bei jedem Kampf neu gelost
+  More Moves      Surf / Ice Beam / Protect     bis zu 8: Seine erste Attacke bleibt, die anderen drei werden aus seinen
+                  eigenen und diesen gelost. So kämpft es jedes Mal etwas anders.
+  Evolve          No = es entwickelt sich nicht, auch wenn Hard und Extreme sein Level heben
   Last Stand      Yes = einmal übersteht es einen Treffer, der es besiegen würde, mit 1 KP (nicht: Abgangsbund, Abgesang)
   Last Stand Text English | Deutsch
   Phase HP        50% = ab hier gilt eine neue Phase. Bis zu 4, mit sinkenden Zahlen. Die Felder dahinter gehören zu ihr:
@@ -88,7 +104,19 @@ MEHR EINSTELLUNGEN FÜR EIN POKéMON (alle freiwillig, bei Ability, Level ...)
     - Facade
     - Brave Bird
 
-EFFEKTE (für Start Effects, Entry Effects und Phase Effects, höchstens 8 je Feld, getrennt mit " / ")
+EREIGNISSE: Start, Every und Final beim Trainer, Entry, Every, Legacy und Phase bei einem Pokémon
+  Hinter jedes dieser Wörter passen dieselben sechs Felder, alle freiwillig:
+    ... Text        English | Deutsch                   ... Ability     neue Fähigkeit, bis es ausgewechselt wird
+    ... Effects     Heal 25 / Rain   (siehe EFFEKTE)    ... Moves       bis zu 4 neue Attacken
+    ... Boosts      +1 Atk / +1 Spe                     ... Music       MUS_...
+  Beispiel:   Every Turns: 3
+              Every Text: Feel the storm! | Spür den Sturm!
+              Every Effects: Rain
+              Final Text: You are my last hope! | Du bist meine letzte Hoffnung!
+              Final Boosts: +1 All
+              Final Music: MUS_TM_VS_RAID_FINAL
+
+EFFEKTE (für alle Felder mit Effects: Start Effects, Entry Effects und Phase Effects, höchstens 8 je Feld, getrennt mit " / ")
   Mit einer Zahl dahinter: so viele Runden. Mit Always: bis etwas anderes sie ablöst. Ohne Angabe: 5 Runden, Tailwind 4.
   Wetter          Rain, Sun, Sandstorm, Hail, Snow, Fog, Thunderstorm, Aurora, Eclipse
   Felder          Grassy Terrain, Misty Terrain, Electric Terrain, Psychic Terrain, Toxic Terrain, Magma Terrain
@@ -524,23 +552,23 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move / Try To Faint
 
-Starly
-Ability: Sky Lord
+Hoothoot
+Ability: Tinted Lens
 Level: 7
-Lonely Nature
-- Tackle
-- Quick Attack
+Mild Nature
+- Peck
+- Stored Power
 - Growl
-- Rapid Jab
+- Night Shade
 
-Shinx
-Ability: Intimidate
+Seedot
+Ability: Chlorophyll
 Level: 8
 Lonely Nature
-- Thunder Shock
 - Tackle
-- Leer
-- Baby Doll Eyes
+- Astonish
+- Absorb
+- Harden
 
 /* MIRA: das süßeste Team der Insel. Sie spricht von HASPIROR */
 === TRAINER_ISLE_MIRA ===
@@ -552,23 +580,23 @@ Music: Girl
 Double Battle: No
 AI: Check Bad Move / Try To Faint
 
-Cleffa
-Ability: Magic Guard
+Skitty
+Ability: Wonder Skin
 Level: 8
-Mild Nature
-- Baby Doll Eyes
-- Seismic Toss
+Adamant Nature
+- Tackle
 - Sing
-- Stored Power
+- Tail Whip
+- Fake Out
 
 Buneary
 Ability: Limber
 Level: 9
 Jolly Nature
 - Pound
+- Rapid Jab
 - Flail
 - Fake Out
-- Defense Curl
 
 /* BENNO: Da ist der Wurm drin */
 === TRAINER_ISLE_BENNO ===
@@ -580,14 +608,14 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move / Try To Faint
 
-Combee
-Ability: Wind Catcher
+Tarountula
+Ability: Stakeout
 Level: 8
-Hasty Nature
-- Bug Bite
-- Gust
-- Sweet Scent
-- Protect
+Lonely Nature
+- Struggle Bug
+- Tackle
+- Feint
+- String Shot
 
 Grubbin
 Ability: Live Wire
@@ -608,23 +636,23 @@ Music: Girl
 Double Battle: No
 AI: Basic Trainer
 
-Mareep
-Ability: Overcharge
+Pikipek
+Ability: Skill Link
 Level: 9
-Mild Nature
-- Thunder Shock
+Lonely Nature
+- Peck
+- Rapid Jab
 - Growl
-- Thunder Wave
-- Tackle
+- Protect
 
 Shroomish
 Ability: Poison Heal
 Level: 10
 Mild Nature
-- Absorb
+- Spore Cloud
 - Tackle
 - Stun Spore
-- Leech Seed
+- Absorb
 
 /* HANNES: An ihm und seinen Brocken kommt keiner vorbei */
 === TRAINER_ISLE_HANNES ===
@@ -636,23 +664,23 @@ Music: Hiker
 Double Battle: No
 AI: Basic Trainer
 
-Geodude
+Rolycoly Eternia
 Ability: Sturdy
 Level: 9
-Adamant Nature
+Brave Nature
 - Tackle
-- Seismic Toss
+- Thunder Shock
 - Rollout
-- Flail
+- Charge
 
-Makuhita
-Ability: Sheer Force
+Machop
+Ability: No Guard
 Level: 9
-Adamant Nature
-- Arm Thrust
-- Tackle
-- Sand Attack
+Lonely Nature
+- Low Kick
+- Revenge
 - Reversal
+- Leer
 
 Munchlax
 Ability: Thick Fat
@@ -678,14 +706,14 @@ Music: Girl
 Double Battle: No
 AI: Check Bad Move / Try To Faint
 
-Wooper
-Ability: Water Absorb
+Psyduck
+Ability: Cloud Nine
 Level: 5
-Lonely Nature
+Mild Nature
 - Water Gun
+- Seismic Toss
+- Scratch
 - Tail Whip
-- Rollout
-- Rain Dance
 
 Azurill
 Ability: Huge Power
@@ -706,23 +734,23 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move / Try To Faint
 
-Remoraid
-Ability: Hustle
+Goldeen
+Ability: Lightning Rod
 Level: 6
-Mild Nature
-- Water Pulse
+Adamant Nature
+- Peck
+- Tail Whip
 - Flail
-- Water Gun
-- Helping Hand
+- Supersonic
 
-Corphish
-Ability: Adaptability
+Krabby
+Ability: Sheer Force
 Level: 7
-Mild Nature
-- Water Gun
+Lonely Nature
 - Harden
+- Flail
 - Leer
-- Protect
+- Water Gun
 
 /* KAI: hat jedes Meer befahren */
 === TRAINER_ISLE_KAI ===
@@ -743,23 +771,23 @@ Naive Nature
 - Quick Attack
 - Protect
 
-Machop
-Ability: No Guard
+Crabrawler
+Ability: Iron Fist
 Level: 7
 Lonely Nature
-- Low Kick
 - Reversal
+- Vise Grip
+- Protect
 - Leer
-- Seismic Toss
 
-Staryu
-Ability: Natural Cure
+Tentacool
+Ability: Liquid Ooze
 Level: 8
 Naive Nature
 - Water Gun
-- Confuse Ray
-- Harden
-- Tackle
+- Acid
+- Poison Sting
+- Reflect
 
 
 /* ====================================================================================================
@@ -791,10 +819,10 @@ Sandile
 Ability: Moxie
 Level: 11
 Adamant Nature
-- Sand Attack
+- Tunnel Strike
 - Payback
 - Pursuit
-- Sand Tomb
+- Sand Attack
 
 Riolu
 Ability: Prankster
@@ -826,6 +854,7 @@ Music: Corvin
 Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Navy
+Lead: Best
 Difficulty: Hard
 
 Rookidee @ Focus Sash
@@ -843,32 +872,32 @@ Ability: Moxie
 Level: 12
 EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
-- Bulldoze
+- Tunnel Strike
 - Payback
 - Aerial Ace
 - Thunder Fang
 
-Shinx @ Life Orb
-Ability: Intimidate
+Aron @ Life Orb
+Ability: Sturdy
 Level: 12
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
-- Thunder Fang
-- Ice Fang
-- Thunder Wave
-- Bite
-
-Absol @ Expert Belt
-Ability: Justified
-Level: 12
-EVs: 252 Atk / 4 SpD / 252 Spe
-Jolly Nature
-- Knock Off
-- Aerial Ace
-- Will O Wisp
+- Metal Claw
 - Rock Tomb
+- Bulldoze
+- Aerial Ace
 
-Riolu @ Black Belt
+Sableye @ Leftovers
+Ability: Prankster
+Level: 12
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Knock Off
+- Fade Strike
+- Will O Wisp
+- Low Kick
+
+Riolu @ Expert Belt
 Ability: Prankster
 Level: 12
 EVs: 252 HP / 252 Atk / 4 SpD
@@ -903,6 +932,7 @@ Music: Corvin
 Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Navy
+Lead: Best
 Difficulty: Extreme
 
 Corvisquire @ Eviolite
@@ -912,7 +942,7 @@ EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
 - Drill Peck
 - Sand Attack
-- Roost
+- Work Up
 - U Turn
 
 Sandile @ Focus Sash
@@ -922,30 +952,30 @@ EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
 - Crunch
 - Fire Fang
-- Stomping Tantrum
+- Tremor Stomp
 - Hone Claws
 
-Luxio @ Life Orb
-Ability: Intimidate
+Aron @ Life Orb
+Ability: Sturdy
 Level: 13
-EVs: 252 HP / 252 Atk / 4 SpD
+EVs: 196 Atk / 116 Def / 196 SpD
 Adamant Nature
-- Crunch
-- Spark
-- Thunder Wave
-- Double Kick
-
-Absol @ Expert Belt
-Ability: Super Luck
-Level: 13
-EVs: 252 Atk / 4 SpD / 252 Spe
-Jolly Nature
-- Sucker Punch
-- Swords Dance
-- X Scissor
+- Iron Head
+- Stealth Rock
+- Body Press
 - Rock Slide
 
-Lucario @ Metal Coat
+Sableye @ Leftovers
+Ability: Prankster
+Level: 13
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Recover
+- Will O Wisp
+- Knock Off
+- Encore
+
+Lucario @ Expert Belt
 Ability: Inner Focus
 Level: 13
 EVs: 252 SpA / 4 SpD / 252 Spe
@@ -1029,6 +1059,7 @@ Music: Corvin
 Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Navy
+Lead: Best
 Difficulty: Hard
 
 Rookidee @ Focus Sash
@@ -1051,27 +1082,27 @@ Modest Nature
 - Will O Wisp
 - Mud Shot
 
-Shinx @ Life Orb
-Ability: Intimidate
+Aron @ Life Orb
+Ability: Sturdy
 Level: 12
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
-- Thunder Fang
-- Ice Fang
-- Thunder Wave
-- Bite
-
-Absol @ Expert Belt
-Ability: Justified
-Level: 12
-EVs: 252 Atk / 4 SpD / 252 Spe
-Jolly Nature
-- Knock Off
-- Aerial Ace
-- Will O Wisp
+- Metal Claw
 - Rock Tomb
+- Bulldoze
+- Aerial Ace
 
-Riolu @ Black Belt
+Sableye @ Leftovers
+Ability: Prankster
+Level: 12
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Knock Off
+- Fade Strike
+- Will O Wisp
+- Low Kick
+
+Riolu @ Expert Belt
 Ability: Prankster
 Level: 12
 EVs: 252 HP / 252 Atk / 4 SpD
@@ -1106,6 +1137,7 @@ Music: Corvin
 Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Navy
+Lead: Best
 Difficulty: Extreme
 
 Corvisquire @ Eviolite
@@ -1115,7 +1147,7 @@ EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
 - Drill Peck
 - Sand Attack
-- Roost
+- Work Up
 - U Turn
 
 Houndour @ Life Orb
@@ -1125,30 +1157,30 @@ EVs: 252 SpA / 4 SpD / 252 Spe
 Mild Nature
 - Dark Pulse
 - Sucker Punch
-- Burning Jealousy
-- Nasty Plot
+- Kindle
+- Will O Wisp
 
-Luxio @ Focus Sash
-Ability: Intimidate
+Aron @ Focus Sash
+Ability: Sturdy
 Level: 13
-EVs: 252 HP / 252 Atk / 4 SpD
+EVs: 196 Atk / 116 Def / 196 SpD
 Adamant Nature
-- Crunch
-- Spark
-- Thunder Wave
-- Double Kick
-
-Absol @ Expert Belt
-Ability: Super Luck
-Level: 13
-EVs: 252 Atk / 4 SpD / 252 Spe
-Jolly Nature
-- Sucker Punch
-- Swords Dance
-- X Scissor
+- Iron Head
+- Stealth Rock
+- Body Press
 - Rock Slide
 
-Lucario @ Metal Coat
+Sableye @ Leftovers
+Ability: Prankster
+Level: 13
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Recover
+- Will O Wisp
+- Knock Off
+- Encore
+
+Lucario @ Expert Belt
 Ability: Inner Focus
 Level: 13
 EVs: 252 SpA / 4 SpD / 252 Spe
@@ -1232,6 +1264,7 @@ Music: Corvin
 Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Navy
+Lead: Best
 Difficulty: Hard
 
 Rookidee @ Focus Sash
@@ -1254,27 +1287,27 @@ Modest Nature
 - Will O Wisp
 - Mud Shot
 
-Shinx @ Life Orb
-Ability: Intimidate
+Aron @ Life Orb
+Ability: Sturdy
 Level: 12
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
-- Thunder Fang
-- Ice Fang
-- Thunder Wave
-- Bite
-
-Absol @ Expert Belt
-Ability: Justified
-Level: 12
-EVs: 252 Atk / 4 SpD / 252 Spe
-Jolly Nature
-- Knock Off
-- Aerial Ace
-- Will O Wisp
+- Metal Claw
 - Rock Tomb
+- Bulldoze
+- Aerial Ace
 
-Riolu @ Black Belt
+Sableye @ Leftovers
+Ability: Prankster
+Level: 12
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Knock Off
+- Fade Strike
+- Will O Wisp
+- Low Kick
+
+Riolu @ Expert Belt
 Ability: Prankster
 Level: 12
 EVs: 252 HP / 252 Atk / 4 SpD
@@ -1309,6 +1342,7 @@ Music: Corvin
 Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Navy
+Lead: Best
 Difficulty: Extreme
 
 Corvisquire @ Eviolite
@@ -1318,7 +1352,7 @@ EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
 - Drill Peck
 - Sand Attack
-- Roost
+- Work Up
 - U Turn
 
 Houndour @ Life Orb
@@ -1328,30 +1362,30 @@ EVs: 252 SpA / 4 SpD / 252 Spe
 Mild Nature
 - Dark Pulse
 - Sucker Punch
-- Burning Jealousy
-- Nasty Plot
+- Kindle
+- Will O Wisp
 
-Luxio @ Focus Sash
-Ability: Intimidate
+Aron @ Focus Sash
+Ability: Sturdy
 Level: 13
-EVs: 252 HP / 252 Atk / 4 SpD
+EVs: 196 Atk / 116 Def / 196 SpD
 Adamant Nature
-- Crunch
-- Spark
-- Thunder Wave
-- Double Kick
-
-Absol @ Expert Belt
-Ability: Super Luck
-Level: 13
-EVs: 252 Atk / 4 SpD / 252 Spe
-Jolly Nature
-- Sucker Punch
-- Swords Dance
-- X Scissor
+- Iron Head
+- Stealth Rock
+- Body Press
 - Rock Slide
 
-Lucario @ Metal Coat
+Sableye @ Leftovers
+Ability: Prankster
+Level: 13
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Recover
+- Will O Wisp
+- Knock Off
+- Encore
+
+Lucario @ Expert Belt
 Ability: Inner Focus
 Level: 13
 EVs: 252 SpA / 4 SpD / 252 Spe
@@ -1373,7 +1407,7 @@ Phase Boosts: +1 Spe
 Modest Nature
 - Giga Drain
 - Psybeam
-- Calm Mind
+- Hypnosis
 - Shadow Ball
 
 
@@ -1395,23 +1429,23 @@ Battle Music: MUS_TM_VS_GYM_LEADER
 Mugshot: Green
 Text Last Pokemon: SILVAN: You think that's a tree?\nLook again! | SILVAN: Du hältst das für einen Baum?\nSieh genau hin!
 
-Morelull
-Ability: Effect Spore
+Cottonee
+Ability: Prankster
 Level: 13
 Modest Nature
 - Mega Drain
-- Baby Doll Eyes
-- Absorb
-- Confuse Ray
-
-Tangela
-Ability: Regenerator
-Level: 13
-Modest Nature
-- Mega Drain
-- Acid Spray
+- Fairy Wind
 - Stun Spore
+- Spore Cloud
+
+Exeggcute
+Ability: Harvest
+Level: 13
+Mild Nature
 - Absorb
+- Stored Power
+- Hypnosis
+- Grassy Glide
 
 Phantump
 Ability: Harvest
@@ -1448,25 +1482,25 @@ Battle Music: MUS_TM_VS_GYM_LEADER
 Mugshot: Green
 Difficulty: Hard
 
-Morelull @ Eviolite
-Ability: Effect Spore
+Cottonee @ Eviolite
+Ability: Prankster
 Level: 14
-EVs: 252 HP / 252 SpA / 4 SpD
+EVs: 252 SpA / 4 SpD / 252 Spe
 Modest Nature
-- Grass Knot
-- Disarming Voice
-- Spore
-- Signal Beam
+- Spore Cloud
+- Fairy Wind
+- Stun Spore
+- Swift
 
-Lombre @ Focus Sash
-Ability: Swift Swim
+Nuzleaf @ Focus Sash
+Ability: Chlorophyll
 Level: 14
-EVs: 252 HP / 252 SpA / 4 SpD
-Modest Nature
-- Bubble Beam
-- Grass Knot
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Knock Off
+- Bullet Seed
 - Leech Seed
-- Disarming Voice
+- Brick Break
 
 Ferroseed @ Leftovers
 Ability: Iron Barbs
@@ -1478,15 +1512,15 @@ Adamant Nature
 - Thunder Wave
 - Knock Off
 
-Tangela @ Life Orb
+Foongus @ Life Orb
 Ability: Regenerator
 Level: 14
-EVs: 252 HP / 252 SpA / 4 SpD
-Modest Nature
-- Grass Knot
-- Ancient Power
-- Stun Spore
-- Confusion
+EVs: 252 HP / 252 Atk / 4 SpD
+Brave Nature
+- Bullet Seed
+- Venoshock
+- Spore
+- Astonish
 
 Phantump @ Expert Belt
 Ability: Harvest
@@ -1526,22 +1560,22 @@ Battle Music: MUS_TM_VS_GYM_LEADER
 Mugshot: Green
 Difficulty: Extreme
 
-Shiinotic @ Leftovers
-Ability: Effect Spore
+Whimsicott @ Leftovers
+Ability: Prankster
 Level: 15
-EVs: 252 HP / 252 Def / 4 SpD
+EVs: 252 HP / 252 Def / 4 SpA
 Bold Nature
 - Moonblast
-- Spore
-- Strength Sap
-- Giga Drain
+- Substitute
+- Leech Seed
+- Cotton Guard
 
 Lombre @ Eviolite
 Ability: Swift Swim
 Level: 15
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
-- Surf
+- Geyser
 - Energy Ball
 - Leech Seed
 - Ice Beam
@@ -1556,17 +1590,17 @@ Bold Nature
 - Giga Drain
 - Stealth Rock
 
-Tangela @ Expert Belt
+Foongus @ Focus Sash
 Ability: Regenerator
 Level: 15
-EVs: 252 HP / 252 Def / 4 SpD
+EVs: 252 HP / 252 SpA / 4 SpD
 Bold Nature
-- Knock Off
-- Giga Drain
+- Spore
 - Sludge Bomb
+- Giga Drain
 - Synthesis
 
-Phantump @ Focus Sash
+Phantump @ Expert Belt
 Ability: Harvest
 Level: 15
 EVs: 252 HP / 252 Atk / 4 SpD
@@ -1606,14 +1640,14 @@ Music: Female
 Double Battle: No
 AI: Basic Trainer
 
-Flabebe Red
-Ability: Fae Heart
+Hoppip
+Ability: Infiltrator
 Level: 11
 Mild Nature
-- Fairy Wind
-- Tackle
-- Vine Whip
-- Light Screen
+- Swoop
+- Spore Cloud
+- Stun Spore
+- Growl
 
 Sunkern
 Ability: Chlorophyll
@@ -1643,6 +1677,15 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer
 
+Paras
+Ability: Effect Spore
+Level: 12
+Adamant Nature
+- Fell Stinger
+- Pursuit
+- Stun Spore
+- Scratch
+
 Sewaddle
 Ability: Swarm
 Level: 12
@@ -1652,23 +1695,14 @@ Adamant Nature
 - Tackle
 - Payback
 
-Cutiefly
-Ability: Shield Dust
-Level: 12
-Timid Nature
-- Fairy Wind
-- Absorb
-- Stun Spore
-- Sweet Scent
-
-Venipede
-Ability: Speed Boost
+Beedrill
+Ability: Venom Tip
 Level: 13
-Adamant Nature
-- Poison Tail
-- Fell Stinger
-- Payback
+Jolly Nature
+- Bug Bite
 - Poison Sting
+- Payback
+- Harden
 
 /* RUNA: bewacht den ALTAR */
 === TRAINER_ISLE_RUNA ===
@@ -1680,6 +1714,15 @@ Music: Girl
 Double Battle: No
 AI: Basic Trainer
 
+Misdreavus
+Ability: Levitate
+Level: 12
+Naive Nature
+- Shadow Sneak
+- Confusion
+- Growl
+- Payback
+
 Deerling Spring
 Ability: Serene Grace
 Level: 12
@@ -1689,16 +1732,7 @@ Naive Nature
 - Sand Attack
 - Absorb
 
-Rufflet
-Ability: Sheer Force
-Level: 12
-Adamant Nature
-- Wing Attack
-- Quick Attack
-- Peck
-- Rapid Spin
-
-Growlithe
+Growlithe Hisui
 Ability: Intimidate
 Level: 13
 Lonely Nature
@@ -1729,26 +1763,26 @@ Level: 13
 Timid Nature
 - Confusion
 - Gust
-- Sleep Powder
+- Stun Spore
 - Supersonic
+
+Combee
+Ability: Wind Catcher
+Level: 13
+Hasty Nature
+- Bug Bite
+- Gust
+- Sweet Scent
+- Protect
 
 Yanma
 Ability: Speed Boost
-Level: 13
-Jolly Nature
-- Tackle
-- Pursuit
-- Reversal
-- Quick Attack
-
-Beedrill
-Ability: Venom Tip
 Level: 14
-Jolly Nature
-- Bug Bite
-- Poison Sting
-- Knock Off
-- Aerial Ace
+Timid Nature
+- Silk Snare
+- Air Cutter
+- Hypnosis
+- Ancient Power
 
 /* ANNI: zählt 4218 Fäden */
 === TRAINER_ISLE_ANNI ===
@@ -1769,23 +1803,23 @@ Adamant Nature
 - Roost
 - Knock Off
 
+Surskit
+Ability: Intimidate
+Level: 14
+Modest Nature
+- Water Gun
+- Silk Snare
+- Mud Shot
+- Icy Wind
+
 Cutiefly
 Ability: Shield Dust
-Level: 14
-Timid Nature
-- Silk Snare
-- Draining Kiss
-- Stun Spore
-- Grass Knot
-
-Vivillon Meadow
-Ability: Compound Eyes
 Level: 15
 Timid Nature
 - Silk Snare
-- Gust
-- Sleep Powder
-- Swift
+- Glimmer
+- Stun Spore
+- Grass Knot
 
 /* ROSALIE: tanzende Flügel, erst WAUMPEL, dann Kokon */
 === TRAINER_ISLE_ROSALIE ===
@@ -1824,7 +1858,7 @@ Timid Nature
 - Stun Spore
 - Mega Drain
 
-/* KURT: seine Sammlung mit Panzer und Horn */
+/* KURT: seine Sammlung mit Panzer und Stachel */
 === TRAINER_ISLE_KURT ===
 Name: KURT
 Class: Bug Maniac
@@ -1834,15 +1868,6 @@ Music: Suspicious
 Double Battle: No
 AI: Basic Trainer
 
-Nincada
-Ability: Compound Eyes
-Level: 14
-Adamant Nature
-- Bug Bite
-- Sand Attack
-- Aerial Ace
-- Feint Attack
-
 Dwebble
 Ability: Sturdy
 Level: 14
@@ -1851,6 +1876,15 @@ Adamant Nature
 - Rock Throw
 - Knock Off
 - Bulldoze
+
+Skorupi Eternia
+Ability: Venom Tip
+Level: 14
+Adamant Nature
+- Bug Bite
+- Bite
+- Rock Tomb
+- Aerial Ace
 
 Karrablast
 Ability: Spearhead
@@ -1871,30 +1905,30 @@ Music: Girl
 Double Battle: No
 AI: Basic Trainer
 
-Combee
-Ability: Wind Catcher
+Venipede
+Ability: Speed Boost
 Level: 14
-Hasty Nature
+Adamant Nature
+- Poison Tail
 - Bug Bite
-- Aerial Ace
-- Ominous Wind
-- Swift
+- Rock Tomb
+- Gyro Ball
 
-Surskit
-Ability: Intimidate
+Nincada
+Ability: Compound Eyes
 Level: 14
-Modest Nature
-- Water Gun
-- Silk Snare
-- Mud Shot
-- Icy Wind
+Adamant Nature
+- Bug Bite
+- Tunnel Strike
+- Aerial Ace
+- Feint Attack
 
 Sizzlipede
 Ability: Flash Fire
 Level: 15
 Adamant Nature
 - Spider Drop
-- Flame Wheel
+- Flare Dash
 - Knock Off
 - Aerial Ace
 
@@ -1907,6 +1941,7 @@ Gender: Female
 Music: Cool
 Double Battle: No
 AI: Smart Trainer
+Lead: Best
 
 Spinarak
 Ability: Insomnia
@@ -1917,25 +1952,26 @@ Adamant Nature
 - Knock Off
 - Trailblaze
 
-Joltik
-Ability: Compound Eyes
-Level: 15
-Modest Nature
-- Silk Snare
-- Electro Ball
-- Thunder Wave
-- Swift
-
-Dewpider @ Oran Berry
+Dewpider
 Ability: Water Bubble
-Level: 16
+Level: 15
 Brave Nature
 - Bubble Beam
 - Spider Drop
 - Bite
 - Frost Breath
 
-/* SERICA, die 1. ARENALEITERIN. Signature: SKARABORN, in Extreme als MEGA-SKARABORN */
+Spidops @ Oran Berry
+Ability: Stakeout
+Level: 16
+Random Item: Oran Berry / Silver Powder / Focus Band
+Adamant Nature
+- Spider Drop
+- Knock Off
+- Low Kick
+- Rock Tomb
+
+/* SERICA, die 1. ARENALEITERIN. Signature: VIVILLON, in Extreme als MEGA-VIVILLON */
 === TRAINER_ISLE_SERICA ===
 Name: SERICA
 Class: Leader
@@ -1948,59 +1984,59 @@ Battle Music: MUS_TM_VS_GYM_LEADER
 Items: Super Potion
 Mugshot: Purple
 Starting Status: Sticky Web Player
-Text Last Pokemon: SERICA: My strongest thread\nhas a horn, HERACROSS! | SERICA: Mein stärkster Faden\nträgt ein Horn, SKARABORN!
-Text Mega: SERICA: Break out of your cocoon,\nHERACROSS! | SERICA: Sprenge deinen Kokon,\nSKARABORN!
+Text Last Pokemon: SERICA: My finest thread\nhas wings, VIVILLON! | SERICA: Mein feinster Faden\nhat Flügel, VIVILLON!
+Text Mega: SERICA: Break out of your cocoon,\nVIVILLON! | SERICA: Sprenge deinen Kokon,\nVIVILLON!
 
-Beautifly
-Ability: Dance Fever
-Level: 16
-Timid Nature
-- Silk Snare
-- Air Cutter
-- Quiver Dance
-- Mega Drain
-
-Cutiefly
-Ability: Shield Dust
-Level: 16
-Timid Nature
-- Silk Snare
-- Draining Kiss
-- Stun Spore
-- Grass Knot
-
-Spidops
-Ability: Stakeout
+Larvesta
+Ability: Flame Body
 Level: 16
 Adamant Nature
-- Spider Drop
-- Silk Trap
-- Low Kick
-- Knock Off
+- Bug Bite
+- Flare Dash
+- Will O Wisp
+- Trailblaze
+
+Joltik
+Ability: Compound Eyes
+Level: 16
+Mild Nature
+- Electroweb
+- Bug Bite
+- Absorb
+- Thunder Wave
+
+Butterfree Eternia
+Ability: Compound Eyes
+Level: 16
+Timid Nature
+- Ominous Wind
+- Gust
+- Sleep Powder
+- Swift
 
 Leavanny
 Ability: Swarm
 Level: 16
-Jolly Nature
-- Spider Drop
+Naive Nature
+- Silk Snare
 - Razor Leaf
-- Swords Dance
 - Knock Off
+- Protect
 
-Heracross @ Oran Berry
-Ability: Moxie
+Vivillon Meadow @ Oran Berry
+Ability: Compound Eyes
 Level: 17
 Stat Boosts: +1 Def
 Boost Once: Yes
 Phase HP: 50%
-Phase Text: SERICA: My silk holds you,\nHERACROSS! | SERICA: Meine Seide hält dich,\nSKARABORN!
+Phase Text: SERICA: My silk holds you,\nVIVILLON! | SERICA: Meine Seide hält dich,\nVIVILLON!
 Phase Effects: Heal 15 / Cure
 Phase Boosts: +1 Def
-Jolly Nature
-- Bug Bite
-- Arm Thrust
-- Horn Attack
-- Knock Off
+Timid Nature
+- Struggle Bug
+- Gust
+- Psybeam
+- Stun Spore
 
 === TRAINER_ISLE_SERICA ===
 Name: SERICA
@@ -2022,7 +2058,7 @@ Level: 17
 EVs: 252 HP / 252 SpA / 4 SpD
 Mild Nature
 - Bubble Beam
-- Signal Beam
+- Spider Drop
 - Aurora Beam
 - Bite
 
@@ -2031,56 +2067,58 @@ Ability: Compound Eyes
 Level: 17
 EVs: 252 SpA / 4 SpD / 252 Spe
 Modest Nature
-- Signal Beam
+- Silk Snare
 - Volt Switch
 - Thunder Wave
-- Swift
+- Ultrasound
 
-Cutiefly @ Expert Belt
-Ability: Shield Dust
-Level: 17
-EVs: 252 SpA / 4 SpD / 252 Spe
-Timid Nature
-- Signal Beam
-- Draining Kiss
-- Stun Spore
-- Grass Knot
-
-Spidops @ Leftovers
-Ability: Stakeout
+Larvesta @ Expert Belt
+Ability: Flame Body
 Level: 17
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
-- Spider Drop
-- Silk Trap
-- Brick Break
-- Knock Off
+- U Turn
+- Flare Dash
+- Will O Wisp
+- Trailblaze
 
-Leavanny @ Lum Berry
+Butterfree Eternia @ Lum Berry
+Ability: Compound Eyes
+Level: 17
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Soul Siphon
+- Gust
+- Sleep Powder
+- Swift
+
+Leavanny @ Leftovers
 Ability: Swarm
 Level: 17
 EVs: 252 Atk / 4 SpD / 252 Spe
+Legacy Text: LEAVANNY leaves a coat of silk\nbehind for the next one! | MATRIFOL hinterlässt ein Kleid\naus Seide für das Nächste!
+Legacy Boosts: +1 Def
 Jolly Nature
 - Briar Whip
 - Spider Drop
 - Swords Dance
 - Knock Off
 
-Heracross @ Life Orb
-Ability: Moxie
+Vivillon Meadow @ Life Orb
+Ability: Compound Eyes
 Level: 18
-EVs: 252 Atk / 4 SpD / 252 Spe
-Stat Boosts: +1 Atk / +1 Def
+EVs: 252 SpA / 4 SpD / 252 Spe
+Stat Boosts: +1 SpA / +1 Def
 Boost Once: Yes
 Phase HP: 50%
-Phase Text: SERICA: My silk holds you,\nHERACROSS! | SERICA: Meine Seide hält dich,\nSKARABORN!
+Phase Text: SERICA: My silk holds you,\nVIVILLON! | SERICA: Meine Seide hält dich,\nVIVILLON!
 Phase Effects: Heal 20 / Cure / Reflect 3
 Phase Boosts: +1 Spe
-Jolly Nature
-- Lunge
-- Brick Break
-- Rock Blast
-- Swords Dance
+Timid Nature
+- Bug Buzz
+- Gust
+- Draining Kiss
+- Sleep Powder
 
 === TRAINER_ISLE_SERICA ===
 Name: SERICA
@@ -2116,55 +2154,57 @@ Timid Nature
 - Giga Drain
 - Thunder Wave
 
-Ribombee @ Focus Sash
-Ability: Shield Dust
+Escavalier @ Life Orb
+Ability: Swarm
+Level: 18
+EVs: 132 HP / 252 Atk / 124 Spe
+Adamant Nature
+- Megahorn
+- Iron Head
+- Swords Dance
+- Earthquake
+
+Butterfree Eternia @ Expert Belt
+Ability: Compound Eyes
 Level: 18
 EVs: 252 SpA / 4 SpD / 252 Spe
 Timid Nature
-- Quiver Dance
-- Moonblast
 - Bug Buzz
-- Stun Spore
+- Ectoplasm
+- Quiver Dance
+- Psychic
 
-Spidops @ Sitrus Berry
-Ability: Stakeout
-Level: 18
-EVs: 252 HP / 252 Atk / 4 SpD
-Adamant Nature
-- Mandible Crush
-- Earthquake
-- Knock Off
-- Brick Break
-
-Leavanny @ Life Orb
+Leavanny @ Lum Berry
 Ability: Swarm
 Level: 18
 EVs: 252 Atk / 4 SpD / 252 Spe
+Legacy Text: LEAVANNY leaves a coat of silk\nbehind for the next one! | MATRIFOL hinterlässt ein Kleid\naus Seide für das Nächste!
+Legacy Boosts: +1 Def / +1 SpD
 Jolly Nature
 - Leaf Blade
 - X Scissor
 - Swords Dance
 - Knock Off
 
-Heracross @ Heracronite
-Ability: Moxie
+Vivillon Meadow @ Vivillonite
+Ability: Compound Eyes
 Level: 19
-EVs: 252 Atk / 4 SpD / 252 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
 Stat Boosts: +1 Def / +1 SpD / +1 Spe
 Last Stand: Yes
-Last Stand Text: HERACROSS hangs by a thread.\nBut the thread holds! | SKARABORN hängt am seidenen\nFaden. Aber der Faden hält!
+Last Stand Text: VIVILLON hangs by a thread.\nBut the thread holds! | VIVILLON hängt am seidenen\nFaden. Aber der Faden hält!
 Phase HP: 60%
-Phase Text: SERICA: My silk holds you,\nHERACROSS! | SERICA: Meine Seide hält dich,\nSKARABORN!
+Phase Text: SERICA: My silk holds you,\nVIVILLON! | SERICA: Meine Seide hält dich,\nVIVILLON!
 Phase Effects: Heal 15 / Cure / Sticky Web
 Phase Boosts: +1 Spe
 Phase HP: 25%
 Phase Text: SERICA: Weave on! Not one\nthread has torn yet! | SERICA: Webe weiter! Noch ist\nkein Faden gerissen!
-Phase Effects: Reflect 3 / Tailwind 3
-Jolly Nature
-- Pin Missile
-- Close Combat
-- Rock Blast
-- Swords Dance
+Phase Effects: Light Screen 3 / Tailwind 3
+Timid Nature
+- Hurricane
+- Bug Buzz
+- Quiver Dance
+- Sleep Powder
 
 
 /* ====================================================================================================
@@ -2187,32 +2227,32 @@ Text Start: LINNEA: The keeper can wait.\nYou can't! | LINNEA: Der Wärter kann 
 Text Last Pokemon: LINNEA: One left. That's when\nI get dangerous! | LINNEA: Nur noch eins. Genau dann\nwerde ich gefährlich!
 Text Mega: LINNEA: Ears up, LOPUNNY!\nNow we really hop! | LINNEA: Ohren hoch, SCHLAPOR!\nJetzt wird gehüpft!
 
-Swablu
-Ability: Natural Cure
+Swablu Eternia
+Ability: Wind Power
 Level: 16
-Lonely Nature
-- Swift
+Mild Nature
+- Shock Wave
 - Aerial Ace
 - Sing
-- Trailblaze
-
-Flaaffy
-Ability: Overcharge
-Level: 16
-Modest Nature
-- Electro Ball
-- Swift
-- Thunder Wave
 - Growl
 
-Growlithe
-Ability: Intimidate
+Togetic
+Ability: Serene Grace
 Level: 16
-Adamant Nature
-- Flame Wheel
-- Bite
+Modest Nature
+- Swift
+- Air Cutter
+- Draining Kiss
+- Work Up
+
+Vulpix
+Ability: Drought
+Level: 16
+Modest Nature
+- Kindle
+- Hex
 - Will O Wisp
-- Thunder Fang
+- Baby Doll Eyes
 
 Axolurk
 Ability: Regenerator
@@ -2248,37 +2288,38 @@ Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Pink
 Environment: Beach
+Lead: Random
 Difficulty: Hard
 
-Swablu @ Eviolite
-Ability: Natural Cure
+Swablu Eternia @ Eviolite
+Ability: Wind Power
 Level: 17
 EVs: 252 HP / 252 Atk / 4 SpD
 Lonely Nature
-- Swift
+- Shock Wave
 - Aerial Ace
-- Sing
+- Thunder Wave
 - Steel Wing
 
-Flaaffy @ Focus Sash
-Ability: Overcharge
+Flaaffy Eternia @ Focus Sash
+Ability: Drowsy Fur
 Level: 17
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
-- Volt Switch
-- Signal Beam
-- Thunder Wave
+- Confusion
+- Growl
+- Hypnosis
 - Swift
 
-Growlithe @ Life Orb
-Ability: Intimidate
+Vulpix @ Life Orb
+Ability: Drought
 Level: 17
-EVs: 252 HP / 252 Atk / 4 SpD
-Adamant Nature
-- Temper Flare
-- Bite
-- Will O Wisp
-- Thunder Fang
+EVs: 252 SpA / 4 SpD / 252 Spe
+Modest Nature
+- Kindle
+- Hex
+- Agility
+- Baby Doll Eyes
 
 Togetic @ Leftovers
 Ability: Serene Grace
@@ -2326,37 +2367,38 @@ Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Pink
 Environment: Beach
+Lead: Random
 Difficulty: Extreme
 
-Swablu @ Eviolite
-Ability: Natural Cure
+Swablu Eternia @ Eviolite
+Ability: Wind Power
 Level: 18
-EVs: 252 HP / 252 Atk / 4 SpD
-Lonely Nature
-- Double Edge
-- Brave Bird
-- Sing
+EVs: 252 HP / 252 SpA / 4 SpD
+Mild Nature
+- Thunderbolt
+- Aerial Ace
+- Thunder Wave
 - Hyper Voice
 
-Flaaffy @ Focus Sash
-Ability: Overcharge
+Flaaffy Eternia @ Focus Sash
+Ability: Drowsy Fur
 Level: 18
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
-- Thunderbolt
-- Dazzling Gleam
-- Thunder Wave
-- Power Gem
+- Psychic
+- Dark Pulse
+- Hypnosis
+- Shadow Ball
 
-Growlithe @ Life Orb
-Ability: Intimidate
+Vulpix @ Choice Scarf
+Ability: Drought
 Level: 18
-EVs: 236 Def / 36 SpA / 116 SpD / 116 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
 Timid Nature
-- Morning Sun
-- Flare Blitz
-- Will O Wisp
-- Wild Charge
+- Energy Ball
+- Weather Ball
+- Overheat
+- Extrasensory
 
 Togetic @ Leftovers
 Ability: Serene Grace
@@ -2368,7 +2410,7 @@ Calm Nature
 - Toxic
 - Tri Attack
 
-Axolurk @ Expert Belt
+Axolurk @ Life Orb
 Ability: Regenerator
 Level: 18
 EVs: 252 HP / 252 SpA / 4 SpD
@@ -2414,32 +2456,32 @@ Text Start: LINNEA: The keeper can wait.\nYou can't! | LINNEA: Der Wärter kann 
 Text Last Pokemon: LINNEA: One left. That's when\nI get dangerous! | LINNEA: Nur noch eins. Genau dann\nwerde ich gefährlich!
 Text Mega: LINNEA: Ears up, LOPUNNY!\nNow we really hop! | LINNEA: Ohren hoch, SCHLAPOR!\nJetzt wird gehüpft!
 
-Swablu
-Ability: Natural Cure
+Swablu Eternia
+Ability: Wind Power
 Level: 16
-Lonely Nature
-- Swift
+Mild Nature
+- Shock Wave
 - Aerial Ace
 - Sing
-- Trailblaze
-
-Flaaffy
-Ability: Overcharge
-Level: 16
-Modest Nature
-- Electro Ball
-- Swift
-- Thunder Wave
 - Growl
 
-Growlithe
-Ability: Intimidate
+Togetic
+Ability: Serene Grace
 Level: 16
-Adamant Nature
-- Flame Wheel
-- Bite
+Modest Nature
+- Swift
+- Air Cutter
+- Draining Kiss
+- Work Up
+
+Vulpix
+Ability: Drought
+Level: 16
+Modest Nature
+- Kindle
+- Hex
 - Will O Wisp
-- Thunder Fang
+- Baby Doll Eyes
 
 Staglade
 Ability: Magic Bounce
@@ -2475,37 +2517,38 @@ Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Pink
 Environment: Beach
+Lead: Random
 Difficulty: Hard
 
-Swablu @ Eviolite
-Ability: Natural Cure
+Swablu Eternia @ Eviolite
+Ability: Wind Power
 Level: 17
 EVs: 252 HP / 252 Atk / 4 SpD
 Lonely Nature
-- Swift
+- Shock Wave
 - Aerial Ace
-- Sing
+- Thunder Wave
 - Steel Wing
 
-Flaaffy @ Focus Sash
-Ability: Overcharge
+Flaaffy Eternia @ Focus Sash
+Ability: Drowsy Fur
 Level: 17
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
-- Volt Switch
-- Signal Beam
-- Thunder Wave
+- Confusion
+- Growl
+- Hypnosis
 - Swift
 
-Growlithe @ Life Orb
-Ability: Intimidate
+Vulpix @ Life Orb
+Ability: Drought
 Level: 17
-EVs: 252 HP / 252 Atk / 4 SpD
-Adamant Nature
-- Temper Flare
-- Bite
-- Will O Wisp
-- Thunder Fang
+EVs: 252 SpA / 4 SpD / 252 Spe
+Modest Nature
+- Kindle
+- Hex
+- Agility
+- Baby Doll Eyes
 
 Togetic @ Leftovers
 Ability: Serene Grace
@@ -2553,37 +2596,38 @@ Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Pink
 Environment: Beach
+Lead: Random
 Difficulty: Extreme
 
-Swablu @ Eviolite
-Ability: Natural Cure
+Swablu Eternia @ Eviolite
+Ability: Wind Power
 Level: 18
-EVs: 252 HP / 252 Atk / 4 SpD
-Lonely Nature
-- Double Edge
-- Brave Bird
-- Sing
+EVs: 252 HP / 252 SpA / 4 SpD
+Mild Nature
+- Thunderbolt
+- Aerial Ace
+- Thunder Wave
 - Hyper Voice
 
-Flaaffy @ Focus Sash
-Ability: Overcharge
+Flaaffy Eternia @ Focus Sash
+Ability: Drowsy Fur
 Level: 18
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
-- Thunderbolt
-- Dazzling Gleam
-- Thunder Wave
-- Power Gem
+- Psychic
+- Dark Pulse
+- Hypnosis
+- Shadow Ball
 
-Growlithe @ Life Orb
-Ability: Intimidate
+Vulpix @ Choice Scarf
+Ability: Drought
 Level: 18
-EVs: 236 Def / 36 SpA / 116 SpD / 116 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
 Timid Nature
-- Morning Sun
-- Flare Blitz
-- Will O Wisp
-- Wild Charge
+- Energy Ball
+- Weather Ball
+- Overheat
+- Extrasensory
 
 Togetic @ Leftovers
 Ability: Serene Grace
@@ -2595,7 +2639,7 @@ Calm Nature
 - Toxic
 - Tri Attack
 
-Staglade @ Expert Belt
+Staglade @ Life Orb
 Ability: Magic Bounce
 Level: 18
 EVs: 252 HP / 252 SpA / 4 SpD
@@ -2641,32 +2685,32 @@ Text Start: LINNEA: The keeper can wait.\nYou can't! | LINNEA: Der Wärter kann 
 Text Last Pokemon: LINNEA: One left. That's when\nI get dangerous! | LINNEA: Nur noch eins. Genau dann\nwerde ich gefährlich!
 Text Mega: LINNEA: Ears up, LOPUNNY!\nNow we really hop! | LINNEA: Ohren hoch, SCHLAPOR!\nJetzt wird gehüpft!
 
-Swablu
-Ability: Natural Cure
+Swablu Eternia
+Ability: Wind Power
 Level: 16
-Lonely Nature
-- Swift
+Mild Nature
+- Shock Wave
 - Aerial Ace
 - Sing
-- Trailblaze
+- Growl
 
-Flaaffy
-Ability: Overcharge
+Togetic
+Ability: Serene Grace
 Level: 16
 Modest Nature
-- Electro Ball
 - Swift
-- Thunder Wave
-- Growl
+- Air Cutter
+- Draining Kiss
+- Work Up
 
 Marill
 Ability: Huge Power
 Level: 16
 Adamant Nature
+- Charm Strike
 - Aqua Jet
+- Curse
 - Knock Off
-- Work Up
-- Bulldoze
 
 Rimewulf
 Ability: Intimidate
@@ -2702,26 +2746,27 @@ Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Pink
 Environment: Beach
+Lead: Random
 Difficulty: Hard
 
-Swablu @ Eviolite
-Ability: Natural Cure
+Swablu Eternia @ Eviolite
+Ability: Wind Power
 Level: 17
 EVs: 252 HP / 252 Atk / 4 SpD
 Lonely Nature
-- Swift
+- Shock Wave
 - Aerial Ace
-- Sing
+- Thunder Wave
 - Steel Wing
 
-Flaaffy @ Focus Sash
-Ability: Overcharge
+Flaaffy Eternia @ Focus Sash
+Ability: Drowsy Fur
 Level: 17
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
-- Volt Switch
-- Signal Beam
-- Thunder Wave
+- Confusion
+- Growl
+- Hypnosis
 - Swift
 
 Marill @ Life Orb
@@ -2729,8 +2774,8 @@ Ability: Huge Power
 Level: 17
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
+- Charm Strike
 - Aqua Jet
-- Brick Break
 - Work Up
 - Knock Off
 
@@ -2780,27 +2825,28 @@ Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Pink
 Environment: Beach
+Lead: Random
 Difficulty: Extreme
 
-Swablu @ Eviolite
-Ability: Natural Cure
+Swablu Eternia @ Eviolite
+Ability: Wind Power
 Level: 18
-EVs: 252 HP / 252 Atk / 4 SpD
-Lonely Nature
-- Double Edge
-- Brave Bird
-- Sing
+EVs: 252 HP / 252 SpA / 4 SpD
+Mild Nature
+- Thunderbolt
+- Aerial Ace
+- Thunder Wave
 - Hyper Voice
 
-Flaaffy @ Focus Sash
-Ability: Overcharge
+Flaaffy Eternia @ Focus Sash
+Ability: Drowsy Fur
 Level: 18
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
-- Thunderbolt
-- Dazzling Gleam
-- Thunder Wave
-- Power Gem
+- Psychic
+- Dark Pulse
+- Hypnosis
+- Shadow Ball
 
 Azumarill @ Sitrus Berry
 Ability: Huge Power
@@ -2829,7 +2875,7 @@ EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
 - Flare Blitz
 - Icicle Crash
-- Bulk Up
+- Howl
 - Double Edge
 
 Lopunny @ Lopunnite
@@ -2874,19 +2920,19 @@ Morelull
 Ability: Effect Spore
 Level: 15
 Modest Nature
-- Grass Knot
-- Disarming Voice
-- Spore
+- Spore Cloud
+- Glimmer
+- Sleep Powder
 - Mega Drain
 
-Voltorb
+Voltorb Hisui
 Ability: Static
 Level: 15
 Timid Nature
-- Electro Ball
+- Static Field
+- Grass Knot
+- Leech Seed
 - Swift
-- Thunder Wave
-- Shock Wave
 
 Litwick
 Ability: Flash Fire
@@ -2908,30 +2954,30 @@ Double Battle: No
 AI: Smart Trainer
 Environment: Licht
 
-Flabebe Red
-Ability: Fae Heart
+Spheal Eternia
+Ability: Thick Fat
 Level: 15
 Modest Nature
-- Fairy Wind
-- Swift
-- Light Screen
-- Protect
+- Water Gun
+- Ember
+- Will O Wisp
+- Growl
 
-Chinchou
-Ability: Volt Absorb
+Snorunt
+Ability: Inner Focus
 Level: 15
-Modest Nature
-- Bubble Beam
-- Electro Ball
-- Thunder Wave
-- Icy Wind
+Lonely Nature
+- Ice Skate
+- Hex
+- Headbutt
+- Chilling Water
 
 Amaura
 Ability: Refrigerate
 Level: 16
 Modest Nature
+- Cold Snap
 - Ancient Power
-- Frost Breath
 - Thunder Wave
 - Mud Shot
 
@@ -2946,32 +2992,32 @@ Double Battle: No
 AI: Smart Trainer
 Environment: Licht
 
-Helioptile
-Ability: Dry Skin
+Electrike
+Ability: Lightning Rod
 Level: 16
 Modest Nature
-- Electro Ball
-- Swift
+- Short Circuit
+- Snarl
 - Thunder Wave
-- Grass Knot
+- Swift
+
+Fletchinder
+Ability: Gale Wings
+Level: 16
+Jolly Nature
+- Swoop
+- Flame Charge
+- Swords Dance
+- Quick Attack
 
 Volbeat
 Ability: Prankster
-Level: 16
+Level: 17
 Jolly Nature
 - Bug Bite
 - Nuzzle
 - Thunder Wave
 - Aerial Ace
-
-Luxio
-Ability: Intimidate
-Level: 17
-Adamant Nature
-- Spark
-- Bite
-- Thunder Wave
-- Fire Fang
 
 /* SOLARA, die Sonne. Signature: SONNFEL, in Extreme als MEGA-SONNFEL */
 === TRAINER_ISLE_SOLARA ===
@@ -2988,21 +3034,12 @@ Text Start: SOLARA: Look into the light.\nIt burns every doubt away! | SOLARA: S
 Text Last Pokemon: SOLARA: My sun has not set yet! | SOLARA: Meine Sonne ist noch nicht\nuntergegangen!
 Text Mega: SOLARA: Rise, my sun!\nNever set again! | SOLARA: Geh auf, meine Sonne!\nGeh nie wieder unter!
 
-Helioptile
-Ability: Dry Skin
-Level: 17
-Modest Nature
-- Electro Ball
-- Swift
-- Thunder Wave
-- Grass Knot
-
 Litleo
 Ability: Moxie
 Level: 17
 Modest Nature
+- Kindle
 - Swift
-- Ember
 - Yawn
 - Snarl
 
@@ -3010,10 +3047,19 @@ Ponyta Galar
 Ability: Pastel Veil
 Level: 17
 Naive Nature
-- Confusion
+- Thought Wave
 - Low Kick
 - Agility
 - Tackle
+
+Roselia Eternia
+Ability: Kindling
+Level: 17
+Modest Nature
+- Kindle
+- Fairy Wind
+- Will O Wisp
+- Mega Drain
 
 Sunflora
 Ability: Solar Charge
@@ -3048,55 +3094,58 @@ Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Sand
 Environment: Licht
+Every Turns: 5
+Every Text: SOLARA: Feel how warm\nit gets? | SOLARA: Spürst du, wie\nwarm es wird?
+Every Effects: Sun
 Difficulty: Hard
 
-Helioptile @ Eviolite
-Ability: Dry Skin
-Level: 18
-EVs: 252 SpA / 4 SpD / 252 Spe
-Modest Nature
-- Discharge
-- Tri Attack
-- Thunder Wave
-- Signal Beam
-
-Litleo @ Focus Sash
+Litleo @ Eviolite
 Ability: Moxie
 Level: 18
 EVs: 252 SpA / 4 SpD / 252 Spe
 Modest Nature
 - Tri Attack
-- Ember
-- Yawn
+- Kindle
+- Work Up
 - Dark Pulse
 
-Ponyta Galar @ Life Orb
+Ponyta Galar @ Focus Sash
 Ability: Pastel Veil
 Level: 18
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
 - Psi Fist
 - Double Kick
-- Agility
+- Hypnosis
 - Pixie Pierce
 
-Larvesta @ Expert Belt
-Ability: Flame Body
+Roselia Eternia @ Life Orb
+Ability: Kindling
 Level: 18
-EVs: 252 HP / 252 Atk / 4 SpD
-Adamant Nature
-- Leech Life
-- Flame Wheel
-- Will O Wisp
-- Acrobatics
+EVs: 252 SpA / 4 SpD / 252 Spe
+Modest Nature
+- Dazzling Gleam
+- Kindle
+- Stun Spore
+- Giga Drain
 
-Sunflora @ Lum Berry
+Tropius @ Sitrus Berry
+Ability: Harvest
+Level: 18
+EVs: 252 HP / 252 SpA / 4 SpD
+Mild Nature
+- Leaf Storm
+- Air Slash
+- Leech Seed
+- Body Press
+
+Sunflora @ Expert Belt
 Ability: Solar Charge
 Level: 18
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
 - Giga Drain
-- Ember
+- Steam Blast
 - Growth
 - Dazzling Gleam
 
@@ -3111,10 +3160,10 @@ Phase Text: SOLARA: It is noon!\nNo shadow is left! | SOLARA: Es ist Mittag!\nKe
 Phase Effects: Sun 5 / Heal 20
 Phase Moves: Solar Beam
 Adamant Nature
-- Morning Sun
 - Rock Slide
 - Zen Headbutt
 - Flare Blitz
+- Morning Sun
 
 === TRAINER_ISLE_SOLARA ===
 Name: SOLARA
@@ -3126,27 +3175,30 @@ Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Sand
 Environment: Licht
+Every Turns: 4
+Every Text: SOLARA: Feel how warm\nit gets? | SOLARA: Spürst du, wie\nwarm es wird?
+Every Effects: Sun / Heal 6
 Difficulty: Extreme
 
-Heliolisk @ Focus Sash
-Ability: Dry Skin
+Torkoal @ Leftovers
+Ability: Drought
 Level: 19
-EVs: 252 SpA / 4 SpD / 252 Spe
-Timid Nature
-- Volt Switch
-- Hyper Voice
-- Surf
-- Dark Pulse
+EVs: 252 HP / 252 SpA / 4 SpD
+Mild Nature
+- Lava Plume
+- Earth Power
+- Yawn
+- Rapid Spin
 
-Litleo @ Eviolite
-Ability: Unnerve
+Tropius @ Sitrus Berry
+Ability: Harvest
 Level: 19
-EVs: 252 SpA / 4 SpD / 252 Spe
-Jolly Nature
-- Hyper Voice
-- Dark Pulse
-- Will O Wisp
-- Fire Blast
+EVs: 252 HP / 4 SpA / 252 SpD
+Calm Nature
+- Leech Seed
+- Air Slash
+- Substitute
+- Protect
 
 Espeon @ Life Orb
 Ability: Magic Bounce
@@ -3156,19 +3208,19 @@ Timid Nature
 - Dazzling Gleam
 - Psychic
 - Shadow Ball
-- Yawn
+- Calm Mind
 
-Larvesta @ Expert Belt
-Ability: Flame Body
+Roselia Eternia @ Eviolite
+Ability: Kindling
 Level: 19
-EVs: 76 HP / 236 Def / 156 SpD / 36 Spe
-Impish Nature
-- Flare Blitz
-- U Turn
-- Morning Sun
-- Will O Wisp
+EVs: 252 SpA / 4 SpD / 252 Spe
+Modest Nature
+- Overheat
+- Dazzling Gleam
+- Stun Spore
+- Energy Ball
 
-Sunflora @ Lum Berry
+Sunflora @ Expert Belt
 Ability: Solar Charge
 Level: 19
 EVs: 252 HP / 252 SpA / 4 SpD
@@ -3194,10 +3246,10 @@ Phase Text: SOLARA: Burn away the night,\nonce and for all! | SOLARA: Brenn die 
 Phase Effects: Light Screen 3 / Safeguard 3
 Phase Boosts: +1 Atk
 Adamant Nature
-- Morning Sun
 - Flare Blitz
 - Rock Slide
 - Zen Headbutt
+- Morning Sun
 
 /* HELIO an der Lampe. Signature: RAICHU, in Extreme als MEGA-RAICHU */
 === TRAINER_ISLE_HELIO ===
@@ -3223,31 +3275,31 @@ Modest Nature
 - Thunder Wave
 - Signal Beam
 
-Fletchinder
-Ability: Gale Wings
+Elekid
+Ability: Static
 Level: 18
-Jolly Nature
-- Fire Punch
-- Wing Attack
-- Will O Wisp
-- U Turn
+Naive Nature
+- Short Circuit
+- Signal Beam
+- Thunder Wave
+- Brick Break
 
 Magnemite
 Ability: Sturdy
 Level: 18
 Modest Nature
-- Volt Switch
+- Short Circuit
 - Mirror Shot
-- Thunder Wave
+- Charge
 - Signal Beam
 
 Hawlucha
 Ability: Unburden
 Level: 18
 Jolly Nature
-- Brick Break
+- Nerve Strike
 - Wing Attack
-- Swords Dance
+- Hone Claws
 - Thunder Punch
 
 Raichu @ Oran Berry
@@ -3283,18 +3335,18 @@ EVs: 252 SpA / 4 SpD / 252 Spe
 Modest Nature
 - Scald
 - Discharge
-- Thunder Wave
+- Agility
 - Signal Beam
 
-Fletchinder @ Focus Sash
-Ability: Gale Wings
+Elekid @ Focus Sash
+Ability: Static
 Level: 19
-EVs: 252 Atk / 4 SpD / 252 Spe
-Jolly Nature
-- Acrobatics
-- Fire Punch
-- Will O Wisp
-- U Turn
+EVs: 252 SpA / 4 SpD / 252 Spe
+Naive Nature
+- Discharge
+- Signal Beam
+- Thunder Wave
+- Brick Break
 
 Magnemite @ Life Orb
 Ability: Sturdy
@@ -3306,15 +3358,15 @@ Modest Nature
 - Thunder Wave
 - Signal Beam
 
-Togetic @ Leftovers
-Ability: Serene Grace
+Staryu @ Mystic Water
+Ability: Natural Cure
 Level: 19
-EVs: 252 HP / 252 SpA / 4 SpD
-Modest Nature
-- Dazzling Gleam
-- Tri Attack
-- Air Slash
-- Nasty Plot
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Scald
+- Signal Beam
+- Recover
+- Power Gem
 
 Hawlucha @ Sharp Beak
 Ability: Unburden
@@ -3354,29 +3406,32 @@ Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Sand
 Environment: Licht
+Every Turns: 4
+Every Text: HELIO: The lamp turns once more.\nCharge up! | HELIO: Die Lampe dreht sich.\nLadet euch auf!
+Every Boosts: +1 Spe
 Difficulty: Extreme
 
-Chinchou @ Eviolite
+Lanturn @ Leftovers
 Ability: Volt Absorb
 Level: 20
-EVs: 52 Def / 228 SpA / 228 SpD
+EVs: 172 SpA / 136 SpD / 200 Spe
 Modest Nature
 - Volt Switch
 - Scald
 - Ice Beam
-- Thunder Wave
+- Agility
 
-Fletchinder @ Focus Sash
-Ability: Gale Wings
+Elekid @ Eviolite
+Ability: Static
 Level: 20
-EVs: 152 HP / 252 Atk / 76 Def / 28 SpD
-Adamant Nature
-- Acrobatics
-- Roost
-- Swords Dance
-- Will O Wisp
+EVs: 252 SpA / 4 SpD / 252 Spe
+Jolly Nature
+- Volt Switch
+- Ice Punch
+- Psychic
+- Charge
 
-Magnemite @ Life Orb
+Magnemite @ Focus Sash
 Ability: Sturdy
 Level: 20
 EVs: 252 HP / 252 SpA / 4 SpD
@@ -3386,15 +3441,15 @@ Modest Nature
 - Signal Beam
 - Thunder Wave
 
-Togetic @ Leftovers
-Ability: Serene Grace
+Starmie @ Life Orb
+Ability: Natural Cure
 Level: 20
-EVs: 252 HP / 4 SpA / 252 SpD
-Calm Nature
-- Roost
-- Dazzling Gleam
-- Toxic
-- Tri Attack
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Rapid Spin
+- Ice Beam
+- Hydro Pump
+- Psyshock
 
 Hawlucha @ Expert Belt
 Ability: Unburden
@@ -3439,6 +3494,7 @@ Music: Licht
 Double Battle: No
 AI: Smart Trainer
 Environment: Beach
+Lead: Random
 
 Clefairy
 Ability: Magic Guard
@@ -3446,7 +3502,7 @@ Level: 17
 Modest Nature
 - Disarming Voice
 - Water Gun
-- Thunder Wave
+- Sing
 - Shock Wave
 
 Staryu
@@ -3455,17 +3511,17 @@ Level: 17
 Timid Nature
 - Water Gun
 - Icy Wind
-- Thunder Wave
+- Recover
 - Swift
 
-Solrock
-Ability: Levitate
+Helioptile
+Ability: Dry Skin
 Level: 18
-Adamant Nature
-- Rock Blast
-- Flare Blitz
-- Swords Dance
-- Stomping Tantrum
+Modest Nature
+- Volt Switch
+- Swift
+- Thunder Wave
+- Signal Beam
 
 
 /* ====================================================================================================
@@ -3496,26 +3552,26 @@ Level: 19
 Adamant Nature
 - Aerial Ace
 - Sand Attack
-- Roost
+- Work Up
 - U Turn
 
 Sandile
 Ability: Moxie
 Level: 19
 Adamant Nature
-- Stomping Tantrum
+- Tremor Stomp
 - Bite
 - Hone Claws
 - Brick Break
 
-Luxio
-Ability: Intimidate
+Aron
+Ability: Sturdy
 Level: 19
 Adamant Nature
-- Spark
-- Bite
-- Thunder Wave
-- Fire Fang
+- Heavy Slam
+- Rock Slide
+- Rock Polish
+- Bulldoze
 
 Rimewulf
 Ability: Intimidate
@@ -3551,6 +3607,7 @@ AI: Smart Trainer / Ace Pokemon
 Mugshot: Navy
 Environment: Puddle
 Battle Music: MUS_TM_VS_RIVAL
+Lead: Best
 Difficulty: Hard
 
 Corvisquire @ Eviolite
@@ -3560,7 +3617,7 @@ EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
 - Drill Peck
 - Sand Attack
-- Roost
+- Work Up
 - U Turn
 
 Sandile @ Focus Sash
@@ -3569,29 +3626,29 @@ Level: 20
 EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
 - Crunch
-- Stomping Tantrum
-- Hone Claws
+- Tremor Stomp
+- Curse
 - Brick Break
 
-Luxio @ Expert Belt
-Ability: Intimidate
+Aron @ Expert Belt
+Ability: Sturdy
 Level: 20
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
-- Crunch
-- Spark
-- Thunder Wave
-- Double Kick
-
-Absol @ Black Glasses
-Ability: Justified
-Level: 20
-EVs: 252 Atk / 4 SpD / 252 Spe
-Jolly Nature
-- Knock Off
-- X Scissor
-- Swords Dance
+- Iron Head
 - Rock Slide
+- Hone Claws
+- Body Press
+
+Sableye @ Leftovers
+Ability: Prankster
+Level: 20
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Knock Off
+- Fade Strike
+- Will O Wisp
+- Brick Break
 
 Rimewulf @ Charcoal
 Ability: Intimidate
@@ -3630,6 +3687,7 @@ AI: Smart Trainer / Ace Pokemon
 Mugshot: Navy
 Environment: Puddle
 Battle Music: MUS_TM_VS_RIVAL
+Lead: Best
 Difficulty: Extreme
 
 Corvisquire @ Eviolite
@@ -3639,7 +3697,7 @@ EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
 - Brave Bird
 - Sand Attack
-- Roost
+- Hone Claws
 - U Turn
 
 Krokorok @ Focus Sash
@@ -3652,17 +3710,17 @@ Jolly Nature
 - Stealth Rock
 - Stone Edge
 
-Luxio @ Life Orb
-Ability: Intimidate
+Metang @ Leftovers
+Ability: Clear Body
 Level: 21
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
-- Arc Lance
-- Rend
-- Thunder Wave
+- Meteor Mash
 - Earthquake
+- Stealth Rock
+- Bullet Punch
 
-Absol @ Expert Belt
+Absol @ Life Orb
 Ability: Super Luck
 Level: 21
 EVs: 252 Atk / 4 SpD / 252 Spe
@@ -3672,7 +3730,7 @@ Jolly Nature
 - Close Combat
 - Megahorn
 
-Rimewulf @ Charcoal
+Rimewulf @ Expert Belt
 Ability: Intimidate
 Level: 21
 EVs: 252 Atk / 4 SpD / 252 Spe
@@ -3725,7 +3783,7 @@ Level: 19
 Adamant Nature
 - Aerial Ace
 - Sand Attack
-- Roost
+- Work Up
 - U Turn
 
 Houndour
@@ -3737,14 +3795,14 @@ Modest Nature
 - Nasty Plot
 - Mud Shot
 
-Luxio
-Ability: Intimidate
+Aron
+Ability: Sturdy
 Level: 19
 Adamant Nature
-- Spark
-- Bite
-- Thunder Wave
-- Fire Fang
+- Heavy Slam
+- Rock Slide
+- Rock Polish
+- Bulldoze
 
 Axolurk
 Ability: Regenerator
@@ -3780,6 +3838,7 @@ AI: Smart Trainer / Ace Pokemon
 Mugshot: Navy
 Environment: Puddle
 Battle Music: MUS_TM_VS_RIVAL
+Lead: Best
 Difficulty: Hard
 
 Corvisquire @ Eviolite
@@ -3789,7 +3848,7 @@ EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
 - Drill Peck
 - Sand Attack
-- Roost
+- Work Up
 - U Turn
 
 Houndour @ Focus Sash
@@ -3798,29 +3857,29 @@ Level: 20
 EVs: 252 SpA / 4 SpD / 252 Spe
 Modest Nature
 - Dark Pulse
-- Burning Jealousy
-- Nasty Plot
+- Kindle
+- Will O Wisp
 - Mud Shot
 
-Luxio @ Expert Belt
-Ability: Intimidate
+Aron @ Expert Belt
+Ability: Sturdy
 Level: 20
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
-- Crunch
-- Spark
-- Thunder Wave
-- Double Kick
-
-Absol @ Black Glasses
-Ability: Justified
-Level: 20
-EVs: 252 Atk / 4 SpD / 252 Spe
-Jolly Nature
-- Knock Off
-- X Scissor
-- Swords Dance
+- Iron Head
 - Rock Slide
+- Hone Claws
+- Body Press
+
+Sableye @ Leftovers
+Ability: Prankster
+Level: 20
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Knock Off
+- Fade Strike
+- Will O Wisp
+- Brick Break
 
 Axolurk @ Mystic Water
 Ability: Regenerator
@@ -3859,6 +3918,7 @@ AI: Smart Trainer / Ace Pokemon
 Mugshot: Navy
 Environment: Puddle
 Battle Music: MUS_TM_VS_RIVAL
+Lead: Best
 Difficulty: Extreme
 
 Corvisquire @ Eviolite
@@ -3868,7 +3928,7 @@ EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
 - Brave Bird
 - Sand Attack
-- Roost
+- Hone Claws
 - U Turn
 
 Houndoom @ Life Orb
@@ -3881,17 +3941,17 @@ Timid Nature
 - Sucker Punch
 - Nasty Plot
 
-Luxio @ Focus Sash
-Ability: Intimidate
+Metang @ Leftovers
+Ability: Clear Body
 Level: 21
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
-- Arc Lance
-- Rend
-- Thunder Wave
+- Meteor Mash
 - Earthquake
+- Stealth Rock
+- Bullet Punch
 
-Absol @ Expert Belt
+Absol @ Focus Sash
 Ability: Super Luck
 Level: 21
 EVs: 252 Atk / 4 SpD / 252 Spe
@@ -3901,7 +3961,7 @@ Jolly Nature
 - Close Combat
 - Megahorn
 
-Axolurk @ Mystic Water
+Axolurk @ Expert Belt
 Ability: Regenerator
 Level: 21
 EVs: 252 HP / 252 SpA / 4 SpD
@@ -3954,7 +4014,7 @@ Level: 19
 Adamant Nature
 - Aerial Ace
 - Sand Attack
-- Roost
+- Work Up
 - U Turn
 
 Houndour
@@ -3966,14 +4026,14 @@ Modest Nature
 - Nasty Plot
 - Mud Shot
 
-Luxio
-Ability: Intimidate
+Aron
+Ability: Sturdy
 Level: 19
 Adamant Nature
-- Spark
-- Bite
-- Thunder Wave
-- Fire Fang
+- Heavy Slam
+- Rock Slide
+- Rock Polish
+- Bulldoze
 
 Staglade
 Ability: Magic Bounce
@@ -3981,7 +4041,7 @@ Level: 19
 Modest Nature
 - Magical Leaf
 - Confusion
-- Thunder Wave
+- Hypnosis
 - Leer
 
 Lucario @ Sitrus Berry
@@ -4009,6 +4069,7 @@ AI: Smart Trainer / Ace Pokemon
 Mugshot: Navy
 Environment: Puddle
 Battle Music: MUS_TM_VS_RIVAL
+Lead: Best
 Difficulty: Hard
 
 Corvisquire @ Eviolite
@@ -4018,7 +4079,7 @@ EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
 - Drill Peck
 - Sand Attack
-- Roost
+- Work Up
 - U Turn
 
 Houndour @ Focus Sash
@@ -4027,29 +4088,29 @@ Level: 20
 EVs: 252 SpA / 4 SpD / 252 Spe
 Modest Nature
 - Dark Pulse
-- Burning Jealousy
-- Nasty Plot
+- Kindle
+- Will O Wisp
 - Mud Shot
 
-Luxio @ Expert Belt
-Ability: Intimidate
+Aron @ Expert Belt
+Ability: Sturdy
 Level: 20
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
-- Crunch
-- Spark
-- Thunder Wave
-- Double Kick
-
-Absol @ Black Glasses
-Ability: Justified
-Level: 20
-EVs: 252 Atk / 4 SpD / 252 Spe
-Jolly Nature
-- Knock Off
-- X Scissor
-- Swords Dance
+- Iron Head
 - Rock Slide
+- Hone Claws
+- Body Press
+
+Sableye @ Leftovers
+Ability: Prankster
+Level: 20
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Knock Off
+- Fade Strike
+- Will O Wisp
+- Brick Break
 
 Staglade @ Miracle Seed
 Ability: Magic Bounce
@@ -4058,7 +4119,7 @@ EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
 - Giga Drain
 - Confusion
-- Calm Mind
+- Thunder Wave
 - Shadow Ball
 
 Lucario @ Life Orb
@@ -4088,6 +4149,7 @@ AI: Smart Trainer / Ace Pokemon
 Mugshot: Navy
 Environment: Puddle
 Battle Music: MUS_TM_VS_RIVAL
+Lead: Best
 Difficulty: Extreme
 
 Corvisquire @ Eviolite
@@ -4097,7 +4159,7 @@ EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
 - Brave Bird
 - Sand Attack
-- Roost
+- Hone Claws
 - U Turn
 
 Houndoom @ Life Orb
@@ -4110,17 +4172,17 @@ Timid Nature
 - Sucker Punch
 - Nasty Plot
 
-Luxio @ Focus Sash
-Ability: Intimidate
+Metang @ Leftovers
+Ability: Clear Body
 Level: 21
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
-- Arc Lance
-- Rend
-- Thunder Wave
+- Meteor Mash
 - Earthquake
+- Stealth Rock
+- Bullet Punch
 
-Absol @ Expert Belt
+Absol @ Focus Sash
 Ability: Super Luck
 Level: 21
 EVs: 252 Atk / 4 SpD / 252 Spe
@@ -4130,7 +4192,7 @@ Jolly Nature
 - Close Combat
 - Megahorn
 
-Staglade @ Miracle Seed
+Staglade @ Expert Belt
 Ability: Magic Bounce
 Level: 21
 EVs: 252 HP / 252 SpA / 4 SpD
@@ -4175,23 +4237,23 @@ Music: Female
 Double Battle: No
 AI: Smart Trainer
 
+Shellos West
+Ability: Storm Drain
+Level: 16
+Modest Nature
+- Water Pulse
+- Icy Wind
+- Yawn
+- Clear Smog
+
 Corphish
 Ability: Adaptability
 Level: 16
 Adamant Nature
 - Aqua Jet
 - Knock Off
-- Dragon Dance
+- Hone Claws
 - Aerial Ace
-
-Marill
-Ability: Huge Power
-Level: 16
-Adamant Nature
-- Aqua Jet
-- Knock Off
-- Sing
-- Bulldoze
 
 Sandygast
 Ability: Water Compaction
@@ -4212,15 +4274,6 @@ Music: Swimmer
 Double Battle: No
 AI: Smart Trainer
 
-Carvanha
-Ability: Speed Boost
-Level: 17
-Adamant Nature
-- Bite
-- Aqua Jet
-- Agility
-- Ice Fang
-
 Horsea
 Ability: Sniper
 Level: 17
@@ -4230,11 +4283,20 @@ Modest Nature
 - Agility
 - Leer
 
+Wailmer Eternia
+Ability: Levitate
+Level: 17
+Mild Nature
+- Aerial Ace
+- Confusion
+- Icy Wind
+- Growl
+
 Buizel
 Ability: Water Veil
 Level: 18
-Jolly Nature
-- Aqua Jet
+Hasty Nature
+- Undertow
 - Brick Break
 - Bulk Up
 - Ice Punch
@@ -4253,19 +4315,19 @@ Salandit
 Ability: Corrosion
 Level: 17
 Modest Nature
-- Venoshock
+- Venom Drain
 - Kindle
-- Will O Wisp
+- Thunder Wave
 - Swift
 
-Steenee
-Ability: Oblivious
+Petilil
+Ability: Chlorophyll
 Level: 17
-Lonely Nature
+Modest Nature
 - Grass Knot
-- Knock Off
-- Grass Whistle
-- Low Sweep
+- Baby Doll Eyes
+- Sleep Powder
+- Spore Cloud
 
 Oricorio Baile
 Ability: Dancer
@@ -4286,14 +4348,14 @@ Music: Hiker
 Double Battle: No
 AI: Smart Trainer
 
-Skrelp
-Ability: Adaptability
+Mareanie
+Ability: Regenerator
 Level: 17
-Modest Nature
-- Water Gun
-- Venoshock
-- Shock Wave
-- Mud Shot
+Adamant Nature
+- Aqua Jet
+- Poison Fang
+- Recover
+- Knock Off
 
 Clauncher
 Ability: Mega Launcher
@@ -4322,30 +4384,32 @@ Gender: Male
 Music: Cool
 Double Battle: No
 AI: Smart Trainer
+Lead: Best
 
-Exeggcute
-Ability: Harvest
+Vigoroth
+Ability: Pure Force
 Level: 18
-Modest Nature
-- Prism Ray
-- Grass Knot
-- Sleep Powder
-- Ancient Power
-
-Staryu
-Ability: Natural Cure
-Level: 18
-Timid Nature
-- Bubble Beam
-- Signal Beam
+Jolly Nature
+- Headbutt
+- Stomping Tantrum
 - Thunder Wave
-- Aurora Beam
+- Ice Punch
+
+Carkol
+Ability: Flash Fire
+Level: 18
+Lonely Nature
+- Rock Blast
+- Heat Crash
+- Rock Polish
+- Scorching Sands
 
 Gible @ Oran Berry
 Ability: Rough Skin
 Level: 19
+Random Item: Sitrus Berry / Dragon Fang / Soft Sand
 Adamant Nature
 - Scale Shot
-- Bulldoze
-- Swords Dance
+- Tunnel Strike
+- Hone Claws
 - Rock Slide

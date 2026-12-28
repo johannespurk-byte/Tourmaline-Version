@@ -191,52 +191,54 @@ In den Etagen 1, 3 und 5 steht je ein Mitglied von TEAM LICHT.
 
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
-| JONAS | INSELPFAD | alle | Staralili 7, Sheinux 8 |
-| MIRA | INSELPFAD | alle | Pii 8, Haspiror 9 |
-| BENNO | INSELPFAD | alle | Wadribie 8, Mabula 9 |
-| LEONIE | INSELPFAD | alle | Voltilamm 9, Knilz 10 |
-| HANNES | INSELPFAD | alle | Kleinstein 9, Makuhita 9, Mampfaxo 10 |
+| JONAS | INSELPFAD | alle | Hoothoot 7, Samurzel 8 |
+| MIRA | INSELPFAD | alle | Eneco 8, Haspiror 9 |
+| BENNO | INSELPFAD | alle | Tarundel 8, Mabula 9 |
+| LEONIE | INSELPFAD | alle | Peppeck 9, Knilz 10 |
+| HANNES | INSELPFAD | alle | Eternia-Klonkett 9, Machollo 9, Mampfaxo 10 |
 
 #### KÜSTE: der Weg zum LEUCHTTURM
 
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
-| NELE | LEUCHTTURMWEG | alle | Felino 5, Azurill 6 |
-| OLAF | LEUCHTTURMWEG | alle | Remoraid 6, Krebscorps 7 |
-| KAI | LEUCHTTURMWEG | alle | Wingull 7, Machollo 7, Sterndu 8 |
+| NELE | LEUCHTTURMWEG | alle | Enton 5, Azurill 6 |
+| OLAF | LEUCHTTURMWEG | alle | Goldini 6, Krabby 7 |
+| KAI | LEUCHTTURMWEG | alle | Wingull 7, Krabbox 7, Tentacha 8 |
 
 #### MOOSHAIN: CORVIN vor der ARENA
 
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
 | **CORVIN, wenn du Farnkitz hast** | MOOSHAIN | Normal | Meikro 11, Ganovil 11, Riolu 11, Glimmwelp 12 |
-| **CORVIN, wenn du Farnkitz hast** | MOOSHAIN | Schwer | Meikro 12 (Fokusgurt), Ganovil 12 (Evolith), Sheinux 12 (Leben-Orb), Absol 12 (Expertengurt), Riolu 12 (Schwarzgurt), Glimmwelp 13 (Schattenbrille) |
-| **CORVIN, wenn du Farnkitz hast** | MOOSHAIN | Extrem | Kranoviz 13 (Evolith), Ganovil 13 (Fokusgurt), Luxio 13 (Leben-Orb), Absol 13 (Expertengurt), Lucario 13 (Metallmantel), Reifwolf 14 (Holzkohle) |
+| **CORVIN, wenn du Farnkitz hast** | MOOSHAIN | Schwer | Meikro 12 (Fokusgurt), Ganovil 12 (Evolith), Stollunior 12 (Leben-Orb), Zobiris 12 (Überreste), Riolu 12 (Expertengurt), Glimmwelp 13 (Schattenbrille) |
+| **CORVIN, wenn du Farnkitz hast** | MOOSHAIN | Extrem | Kranoviz 13 (Evolith), Ganovil 13 (Fokusgurt), Stollunior 13 (Leben-Orb), Zobiris 13 (Überreste), Lucario 13 (Expertengurt), Reifwolf 14 (Holzkohle) |
 | **CORVIN, wenn du Glimmwelp hast** | MOOSHAIN | Normal | Meikro 11, Hunduster 11, Riolu 11, Kiemling 12 |
-| **CORVIN, wenn du Glimmwelp hast** | MOOSHAIN | Schwer | Meikro 12 (Fokusgurt), Hunduster 12 (Evolith), Sheinux 12 (Leben-Orb), Absol 12 (Expertengurt), Riolu 12 (Schwarzgurt), Kiemling 13 (Zauberwasser) |
-| **CORVIN, wenn du Glimmwelp hast** | MOOSHAIN | Extrem | Kranoviz 13 (Evolith), Hunduster 13 (Leben-Orb), Luxio 13 (Fokusgurt), Absol 13 (Expertengurt), Lucario 13 (Metallmantel), Axolauer 14 (Zauberwasser) |
+| **CORVIN, wenn du Glimmwelp hast** | MOOSHAIN | Schwer | Meikro 12 (Fokusgurt), Hunduster 12 (Evolith), Stollunior 12 (Leben-Orb), Zobiris 12 (Überreste), Riolu 12 (Expertengurt), Kiemling 13 (Zauberwasser) |
+| **CORVIN, wenn du Glimmwelp hast** | MOOSHAIN | Extrem | Kranoviz 13 (Evolith), Hunduster 13 (Leben-Orb), Stollunior 13 (Fokusgurt), Zobiris 13 (Überreste), Lucario 13 (Expertengurt), Axolauer 14 (Zauberwasser) |
 | **CORVIN, wenn du Kiemling hast** | MOOSHAIN | Normal | Meikro 11, Hunduster 11, Riolu 11, Farnkitz 12 |
-| **CORVIN, wenn du Kiemling hast** | MOOSHAIN | Schwer | Meikro 12 (Fokusgurt), Hunduster 12 (Evolith), Sheinux 12 (Leben-Orb), Absol 12 (Expertengurt), Riolu 12 (Schwarzgurt), Farnkitz 13 (Wundersaat) |
-| **CORVIN, wenn du Kiemling hast** | MOOSHAIN | Extrem | Kranoviz 13 (Evolith), Hunduster 13 (Leben-Orb), Luxio 13 (Fokusgurt), Absol 13 (Expertengurt), Lucario 13 (Metallmantel), Hainhorn 14 (Wundersaat) |
+| **CORVIN, wenn du Kiemling hast** | MOOSHAIN | Schwer | Meikro 12 (Fokusgurt), Hunduster 12 (Evolith), Stollunior 12 (Leben-Orb), Zobiris 12 (Überreste), Riolu 12 (Expertengurt), Farnkitz 13 (Wundersaat) |
+| **CORVIN, wenn du Kiemling hast** | MOOSHAIN | Extrem | Kranoviz 13 (Evolith), Hunduster 13 (Leben-Orb), Stollunior 13 (Fokusgurt), Zobiris 13 (Überreste), Lucario 13 (Expertengurt), Hainhorn 14 (Wundersaat) |
 
 **Besonderheiten im Kampf**
 
 | Trainer | Stufe | Wann | Was passiert |
 |---|---|---|---|
 | CORVIN | Normal | sein Starter ab 50 % KP | Energiefokus |
+| CORVIN | Schwer | vor dem Kampf | beginnt mit dem Pokémon, das am besten gegen dein erstes passt |
 | CORVIN | Schwer | sein Starter ab 50 % KP | heilt sich um 15 %, Energiefokus, Initiative +1 |
+| CORVIN | Extrem | vor dem Kampf | beginnt mit dem Pokémon, das am besten gegen dein erstes passt |
 | CORVIN | Extrem | sein Starter ab 50 % KP | heilt sich um 20 %, Energiefokus, Initiative +1 |
 
 #### MOOSHAIN: die PFLANZEN-PRÜFUNG
 
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
-| **SILVAN** | MOOSHAIN, Haus von SILVAN | Normal | Bubungus 13, Tangela 13, Paragoni 13, Mogelbaum 14 (Sinelbeere) |
-| **SILVAN** | MOOSHAIN, Haus von SILVAN | Schwer | Bubungus 14 (Evolith), Lombrero 14 (Fokusgurt), Kastadur 14 (Überreste), Tangela 14 (Leben-Orb), Paragoni 14 (Expertengurt), Mogelbaum 15 (Tsitrubeere) |
-| **SILVAN** | MOOSHAIN, Haus von SILVAN | Extrem | Lamellux 15 (Überreste), Lombrero 15 (Evolith), Kastadur 15 (Tsitrubeere), Tangela 15 (Expertengurt), Paragoni 15 (Fokusgurt), Mogelbaum 16 (Leben-Orb) |
-| FLORA | BLÜTENWALD | alle | Flabébé 11, Sonnkern 11, Eternia-Knospi 12 |
-| TILL | BLÜTENWALD | alle | Strawickl 12, Wommel 12, Toxiped 13 |
-| RUNA | BLÜTENWALD | alle | Sesokitz 12, Geronimatz 12, Fukano 13 |
+| **SILVAN** | MOOSHAIN, Haus von SILVAN | Normal | Waumboll 13, Owei 13, Paragoni 13, Mogelbaum 14 (Sinelbeere) |
+| **SILVAN** | MOOSHAIN, Haus von SILVAN | Schwer | Waumboll 14 (Evolith), Blanas 14 (Fokusgurt), Kastadur 14 (Überreste), Tarnpignon 14 (Leben-Orb), Paragoni 14 (Expertengurt), Mogelbaum 15 (Tsitrubeere) |
+| **SILVAN** | MOOSHAIN, Haus von SILVAN | Extrem | Elfun 15 (Überreste), Lombrero 15 (Evolith), Kastadur 15 (Tsitrubeere), Tarnpignon 15 (Fokusgurt), Paragoni 15 (Expertengurt), Mogelbaum 16 (Leben-Orb) |
+| FLORA | BLÜTENWALD | alle | Hoppspross 11, Sonnkern 11, Eternia-Knospi 12 |
+| TILL | BLÜTENWALD | alle | Paras 12, Strawickl 12, Bibor 13 |
+| RUNA | BLÜTENWALD | alle | Traunfugil 12, Sesokitz 12, Hisui-Fukano 13 |
 
 **Besonderheiten im Kampf**
 
@@ -244,128 +246,155 @@ In den Etagen 1, 3 und 5 steht je ein Mitglied von TEAM LICHT.
 |---|---|---|---|
 | SILVAN | Normal | Mogelbaum ab 50 % KP | Grasfeld (4 Runden) |
 | SILVAN | Schwer | Mogelbaum ab 50 % KP | Grasfeld (5 Runden), heilt sich um 15 %, Verteidigung +1 |
-| SILVAN | Extrem | Mogelbaum würde besiegt | hält einmal mit 1 KP stand |
 | SILVAN | Extrem | Mogelbaum ab 60 % KP | Grasfeld (5 Runden), heilt sich um 15 %, Verteidigung +1 |
 | SILVAN | Extrem | Mogelbaum ab 25 % KP | Bizarroraum (4 Runden) |
+| SILVAN | Extrem | Mogelbaum würde besiegt | hält einmal mit 1 KP stand |
 
 #### ARENA VON MOOSHAIN (Käfer): SEIDEN-ORDEN
 
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
-| LUIS | ARENA VON MOOSHAIN | alle | Smettbo 13, Yanma 13, Bibor 14 |
-| ANNI | ARENA VON MOOSHAIN | alle | Ledyba 14, Wommel 14, Vivillon 15 |
+| LUIS | ARENA VON MOOSHAIN | alle | Smettbo 13, Wadribie 13, Yanma 14 |
+| ANNI | ARENA VON MOOSHAIN | alle | Ledyba 14, Gehweiher 14, Wommel 15 |
 | ROSALIE | ARENA VON MOOSHAIN | alle | Illumise 14, Pudox 14, Papinella 15 |
-| KURT | ARENA VON MOOSHAIN | alle | Nincada 14, Lithomith 14, Laukaps 15 |
-| FRIEDA | ARENA VON MOOSHAIN | alle | Wadribie 14, Gehweiher 14, Thermopod 15 |
-| NADJA | ARENA VON MOOSHAIN | alle | Webarak 15, Wattzapf 15, Araqua 16 (Sinelbeere) |
-| **SERICA** | ARENA VON MOOSHAIN | Normal | Papinella 16, Wommel 16, Spinsidias 16, Matrifol 16, Skaraborn 17 (Sinelbeere) |
-| **SERICA** | ARENA VON MOOSHAIN | Schwer | Araqua 17 (Fokusgurt), Wattzapf 17 (Evolith), Wommel 17 (Expertengurt), Spinsidias 17 (Überreste), Matrifol 17 (Prunusbeere), Skaraborn 18 (Leben-Orb) |
-| **SERICA** | ARENA VON MOOSHAIN | Extrem | Aranestro 18 (Überreste), Wattzapf 18 (Evolith), Bandelby 18 (Fokusgurt), Spinsidias 18 (Tsitrubeere), Matrifol 18 (Leben-Orb), Skaraborn 19 (Skarabornit) |
+| KURT | ARENA VON MOOSHAIN | alle | Lithomith 14, Eternia-Pionskora 14, Laukaps 15 |
+| FRIEDA | ARENA VON MOOSHAIN | alle | Toxiped 14, Nincada 14, Thermopod 15 |
+| NADJA | ARENA VON MOOSHAIN | alle | Webarak 15, Araqua 15, Spinsidias 16 (Sinelbeere) |
+| **SERICA** | ARENA VON MOOSHAIN | Normal | Ignivor 16, Wattzapf 16, Eternia-Smettbo 16, Matrifol 16, Vivillon 17 (Sinelbeere) |
+| **SERICA** | ARENA VON MOOSHAIN | Schwer | Araqua 17 (Fokusgurt), Wattzapf 17 (Evolith), Ignivor 17 (Expertengurt), Eternia-Smettbo 17 (Prunusbeere), Matrifol 17 (Überreste), Vivillon 18 (Leben-Orb) |
+| **SERICA** | ARENA VON MOOSHAIN | Extrem | Aranestro 18 (Überreste), Wattzapf 18 (Evolith), Cavalanzas 18 (Leben-Orb), Eternia-Smettbo 18 (Expertengurt), Matrifol 18 (Prunusbeere), Vivillon 19 (Vivillonite) |
 
 **Besonderheiten im Kampf**
 
 | Trainer | Stufe | Wann | Was passiert |
 |---|---|---|---|
-| SERICA | Normal | Skaraborn ab 50 % KP | heilt sich um 15 %, heilt seinen Status, Verteidigung +1 |
-| SERICA | Schwer | Skaraborn ab 50 % KP | heilt sich um 20 %, heilt seinen Status, Reflektor (3 Runden), Initiative +1 |
-| SERICA | Extrem | Skaraborn würde besiegt | hält einmal mit 1 KP stand |
-| SERICA | Extrem | Skaraborn ab 60 % KP | heilt sich um 15 %, heilt seinen Status, Klebenetz, Initiative +1 |
-| SERICA | Extrem | Skaraborn ab 25 % KP | Reflektor (3 Runden), Rückenwind (3 Runden) |
+| NADJA | Normal | vor dem Kampf | beginnt mit dem Pokémon, das am besten gegen dein erstes passt |
+| NADJA | Normal | Spinsidias | trägt eins davon: Sinelbeere, Silberstaub, Fokusband |
+| SERICA | Normal | Vivillon ab 50 % KP | heilt sich um 15 %, heilt seinen Status, Verteidigung +1 |
+| SERICA | Schwer | Matrifol ist besiegt | das Nächste bekommt: Verteidigung +1 |
+| SERICA | Schwer | Vivillon ab 50 % KP | heilt sich um 20 %, heilt seinen Status, Reflektor (3 Runden), Initiative +1 |
+| SERICA | Extrem | Matrifol ist besiegt | das Nächste bekommt: Verteidigung +1, Sp.-Verteidigung +1 |
+| SERICA | Extrem | Vivillon ab 60 % KP | heilt sich um 15 %, heilt seinen Status, Klebenetz, Initiative +1 |
+| SERICA | Extrem | Vivillon ab 25 % KP | Lichtschild (3 Runden), Rückenwind (3 Runden) |
+| SERICA | Extrem | Vivillon würde besiegt | hält einmal mit 1 KP stand |
 
 #### KÜSTE: LINNEA vor dem LEUCHTTURM
 
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
-| **LINNEA, wenn du Farnkitz hast** | LEUCHTTURMWEG | Normal | Wablu 16, Waaty 16, Fukano 16, Axolauer 16, Schlapor 17 (Sinelbeere) |
-| **LINNEA, wenn du Farnkitz hast** | LEUCHTTURMWEG | Schwer | Wablu 17 (Evolith), Waaty 17 (Fokusgurt), Fukano 17 (Leben-Orb), Togetic 17 (Überreste), Axolauer 17 (Expertengurt), Schlapor 18 (Seidenschal) |
-| **LINNEA, wenn du Farnkitz hast** | LEUCHTTURMWEG | Extrem | Wablu 18 (Evolith), Waaty 18 (Fokusgurt), Fukano 18 (Leben-Orb), Togetic 18 (Überreste), Axolauer 18 (Expertengurt), Schlapor 19 (Schlapornit) |
-| **LINNEA, wenn du Glimmwelp hast** | LEUCHTTURMWEG | Normal | Wablu 16, Waaty 16, Fukano 16, Hainhorn 16, Schlapor 17 (Sinelbeere) |
-| **LINNEA, wenn du Glimmwelp hast** | LEUCHTTURMWEG | Schwer | Wablu 17 (Evolith), Waaty 17 (Fokusgurt), Fukano 17 (Leben-Orb), Togetic 17 (Überreste), Hainhorn 17 (Expertengurt), Schlapor 18 (Seidenschal) |
-| **LINNEA, wenn du Glimmwelp hast** | LEUCHTTURMWEG | Extrem | Wablu 18 (Evolith), Waaty 18 (Fokusgurt), Fukano 18 (Leben-Orb), Togetic 18 (Überreste), Hainhorn 18 (Expertengurt), Schlapor 19 (Schlapornit) |
-| **LINNEA, wenn du Kiemling hast** | LEUCHTTURMWEG | Normal | Wablu 16, Waaty 16, Marill 16, Reifwolf 16, Schlapor 17 (Sinelbeere) |
-| **LINNEA, wenn du Kiemling hast** | LEUCHTTURMWEG | Schwer | Wablu 17 (Evolith), Waaty 17 (Fokusgurt), Marill 17 (Leben-Orb), Togetic 17 (Überreste), Reifwolf 17 (Expertengurt), Schlapor 18 (Seidenschal) |
-| **LINNEA, wenn du Kiemling hast** | LEUCHTTURMWEG | Extrem | Wablu 18 (Evolith), Waaty 18 (Fokusgurt), Azumarill 18 (Tsitrubeere), Togetic 18 (Überreste), Reifwolf 18 (Leben-Orb), Schlapor 19 (Schlapornit) |
+| **LINNEA, wenn du Farnkitz hast** | LEUCHTTURMWEG | Normal | Eternia-Wablu 16, Togetic 16, Vulpix 16, Axolauer 16, Schlapor 17 (Sinelbeere) |
+| **LINNEA, wenn du Farnkitz hast** | LEUCHTTURMWEG | Schwer | Eternia-Wablu 17 (Evolith), Eternia-Waaty 17 (Fokusgurt), Vulpix 17 (Leben-Orb), Togetic 17 (Überreste), Axolauer 17 (Expertengurt), Schlapor 18 (Seidenschal) |
+| **LINNEA, wenn du Farnkitz hast** | LEUCHTTURMWEG | Extrem | Eternia-Wablu 18 (Evolith), Eternia-Waaty 18 (Fokusgurt), Vulpix 18 (Wahlschal), Togetic 18 (Überreste), Axolauer 18 (Leben-Orb), Schlapor 19 (Schlapornit) |
+| **LINNEA, wenn du Glimmwelp hast** | LEUCHTTURMWEG | Normal | Eternia-Wablu 16, Togetic 16, Vulpix 16, Hainhorn 16, Schlapor 17 (Sinelbeere) |
+| **LINNEA, wenn du Glimmwelp hast** | LEUCHTTURMWEG | Schwer | Eternia-Wablu 17 (Evolith), Eternia-Waaty 17 (Fokusgurt), Vulpix 17 (Leben-Orb), Togetic 17 (Überreste), Hainhorn 17 (Expertengurt), Schlapor 18 (Seidenschal) |
+| **LINNEA, wenn du Glimmwelp hast** | LEUCHTTURMWEG | Extrem | Eternia-Wablu 18 (Evolith), Eternia-Waaty 18 (Fokusgurt), Vulpix 18 (Wahlschal), Togetic 18 (Überreste), Hainhorn 18 (Leben-Orb), Schlapor 19 (Schlapornit) |
+| **LINNEA, wenn du Kiemling hast** | LEUCHTTURMWEG | Normal | Eternia-Wablu 16, Togetic 16, Marill 16, Reifwolf 16, Schlapor 17 (Sinelbeere) |
+| **LINNEA, wenn du Kiemling hast** | LEUCHTTURMWEG | Schwer | Eternia-Wablu 17 (Evolith), Eternia-Waaty 17 (Fokusgurt), Marill 17 (Leben-Orb), Togetic 17 (Überreste), Reifwolf 17 (Expertengurt), Schlapor 18 (Seidenschal) |
+| **LINNEA, wenn du Kiemling hast** | LEUCHTTURMWEG | Extrem | Eternia-Wablu 18 (Evolith), Eternia-Waaty 18 (Fokusgurt), Azumarill 18 (Tsitrubeere), Togetic 18 (Überreste), Reifwolf 18 (Leben-Orb), Schlapor 19 (Schlapornit) |
 
 **Besonderheiten im Kampf**
 
 | Trainer | Stufe | Wann | Was passiert |
 |---|---|---|---|
 | LINNEA | Normal | Schlapor ab 50 % KP | heilt sich um 10 %, Initiative +1 |
+| LINNEA | Schwer | vor dem Kampf | der Zufall entscheidet, wer beginnt |
 | LINNEA | Schwer | Schlapor ab 50 % KP | heilt sich um 20 %, heilt seinen Status, Rückenwind (3 Runden), Angriff +1 |
-| LINNEA | Extrem | Schlapor würde besiegt | hält einmal mit 1 KP stand |
+| LINNEA | Extrem | vor dem Kampf | der Zufall entscheidet, wer beginnt |
 | LINNEA | Extrem | Schlapor ab 60 % KP | heilt sich um 15 %, heilt seinen Status, Rückenwind (3 Runden), Angriff +1 |
 | LINNEA | Extrem | Schlapor ab 25 % KP | Energiefokus, Initiative +1 |
+| LINNEA | Extrem | Schlapor würde besiegt | hält einmal mit 1 KP stand |
 
 #### LEUCHTTURM: TEAM LICHT
 
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
-| PHILO | LEUCHTTURM, 1. Maschinen | alle | Bubungus 15, Voltobal 15, Lichtel 16 |
-| AURORA | LEUCHTTURM, 3. Wohnung | alle | Flabébé 15, Lampi 15, Amarino 16 |
-| LUX | LEUCHTTURM, 5. Signale | alle | Eguana 16, Volbeat 16, Luxio 17 |
-| **SOLARA** | LEUCHTTURM, Dach | Normal | Eguana 17, Leufeo 17, Galar-Ponita 17, Sonnflora 17, Sonnfel 18 (Sinelbeere) |
-| **SOLARA** | LEUCHTTURM, Dach | Schwer | Eguana 18 (Evolith), Leufeo 18 (Fokusgurt), Galar-Ponita 18 (Leben-Orb), Ignivor 18 (Expertengurt), Sonnflora 18 (Prunusbeere), Sonnfel 19 (Überreste) |
-| **SOLARA** | LEUCHTTURM, Dach | Extrem | Elezard 19 (Fokusgurt), Leufeo 19 (Evolith), Psiana 19 (Leben-Orb), Ignivor 19 (Expertengurt), Sonnflora 19 (Prunusbeere), Sonnfel 20 (Solrockite) |
-| **HELIO** | LEUCHTTURM, Dach | Normal | Lampi 18, Dartignis 18, Magnetilo 18, Resladero 18, Raichu 19 (Sinelbeere) |
-| **HELIO** | LEUCHTTURM, Dach | Schwer | Lampi 19 (Evolith), Dartignis 19 (Fokusgurt), Magnetilo 19 (Leben-Orb), Togetic 19 (Überreste), Resladero 19 (Spitzer Schnabel), Raichu 20 (Expertengurt) |
-| **HELIO** | LEUCHTTURM, Dach | Extrem | Lampi 20 (Evolith), Dartignis 20 (Fokusgurt), Magnetilo 20 (Leben-Orb), Togetic 20 (Überreste), Resladero 20 (Expertengurt), Raichu 21 (Raichunit X) |
-| STELLA | STRAND CORALIA, Westen | alle | Piepi 17, Sterndu 17, Sonnfel 18 |
+| PHILO | LEUCHTTURM, 1. Maschinen | alle | Bubungus 15, Hisui-Voltobal 15, Lichtel 16 |
+| AURORA | LEUCHTTURM, 3. Wohnung | alle | Eternia-Seemops 15, Schneppke 15, Amarino 16 |
+| LUX | LEUCHTTURM, 5. Signale | alle | Frizelbliz 16, Dartignis 16, Volbeat 17 |
+| **SOLARA** | LEUCHTTURM, Dach | Normal | Leufeo 17, Galar-Ponita 17, Eternia-Roselia 17, Sonnflora 17, Sonnfel 18 (Sinelbeere) |
+| **SOLARA** | LEUCHTTURM, Dach | Schwer | Leufeo 18 (Evolith), Galar-Ponita 18 (Fokusgurt), Eternia-Roselia 18 (Leben-Orb), Tropius 18 (Tsitrubeere), Sonnflora 18 (Expertengurt), Sonnfel 19 (Überreste) |
+| **SOLARA** | LEUCHTTURM, Dach | Extrem | Qurtel 19 (Überreste), Tropius 19 (Tsitrubeere), Psiana 19 (Leben-Orb), Eternia-Roselia 19 (Evolith), Sonnflora 19 (Expertengurt), Sonnfel 20 (Solrockite) |
+| **HELIO** | LEUCHTTURM, Dach | Normal | Lampi 18, Elekid 18, Magnetilo 18, Resladero 18, Raichu 19 (Sinelbeere) |
+| **HELIO** | LEUCHTTURM, Dach | Schwer | Lampi 19 (Evolith), Elekid 19 (Fokusgurt), Magnetilo 19 (Leben-Orb), Sterndu 19 (Zauberwasser), Resladero 19 (Spitzer Schnabel), Raichu 20 (Expertengurt) |
+| **HELIO** | LEUCHTTURM, Dach | Extrem | Lanturn 20 (Überreste), Elekid 20 (Evolith), Magnetilo 20 (Fokusgurt), Starmie 20 (Leben-Orb), Resladero 20 (Expertengurt), Raichu 21 (Raichunit X) |
+| STELLA | STRAND CORALIA, Westen | alle | Piepi 17, Sterndu 17, Eguana 18 |
 
 **Besonderheiten im Kampf**
 
 | Trainer | Stufe | Wann | Was passiert |
 |---|---|---|---|
 | SOLARA | Normal | Sonnfel ab 50 % KP | Sonne (4 Runden), heilt sich um 10 % |
+| SOLARA | Schwer | alle 5 Runden | Sonne |
 | SOLARA | Schwer | Sonnfel ab 50 % KP | Sonne (5 Runden), heilt sich um 20 %, lernt Solarstrahl |
-| SOLARA | Extrem | Sonnfel würde besiegt | hält einmal mit 1 KP stand |
+| SOLARA | Extrem | alle 4 Runden | Sonne, heilt sich um 6 % |
 | SOLARA | Extrem | Sonnfel ab 60 % KP | Sonne (5 Runden), heilt sich um 15 %, lernt Solarstrahl |
 | SOLARA | Extrem | Sonnfel ab 25 % KP | Lichtschild (3 Runden), Bodyguard (3 Runden), Angriff +1 |
+| SOLARA | Extrem | Sonnfel würde besiegt | hält einmal mit 1 KP stand |
 | HELIO | Normal | Raichu ab 50 % KP | Elektrofeld (4 Runden), heilt sich um 10 % |
 | HELIO | Schwer | Raichu kommt in den Kampf | Lichtschild (3 Runden) |
 | HELIO | Schwer | Raichu ab 50 % KP | Elektrofeld (5 Runden), heilt sich um 20 %, Initiative +1 |
+| HELIO | Extrem | alle 4 Runden | Initiative +1 |
 | HELIO | Extrem | Raichu kommt in den Kampf | Lichtschild (3 Runden) |
-| HELIO | Extrem | Raichu würde besiegt | hält einmal mit 1 KP stand |
 | HELIO | Extrem | Raichu ab 60 % KP | Elektrofeld (5 Runden), heilt sich um 15 %, Initiative +1 |
 | HELIO | Extrem | Raichu ab 25 % KP | Gewitter (3 Runden), Angriff +1, Verteidigung -1, Sp.-Verteidigung -1 |
+| HELIO | Extrem | Raichu würde besiegt | hält einmal mit 1 KP stand |
+| STELLA | Normal | vor dem Kampf | der Zufall entscheidet, wer beginnt |
 
 #### SÜDSTRAND: CORVIN vor der Abfahrt
 
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
-| **CORVIN, wenn du Farnkitz hast** | STRAND CORALIA, Süden | Normal | Kranoviz 19, Ganovil 19, Luxio 19, Reifwolf 19, Lucario 20 (Tsitrubeere) |
-| **CORVIN, wenn du Farnkitz hast** | STRAND CORALIA, Süden | Schwer | Kranoviz 20 (Evolith), Ganovil 20 (Fokusgurt), Luxio 20 (Expertengurt), Absol 20 (Schattenbrille), Reifwolf 20 (Holzkohle), Lucario 21 (Leben-Orb) |
-| **CORVIN, wenn du Farnkitz hast** | STRAND CORALIA, Süden | Extrem | Kranoviz 21 (Evolith), Rokkaiman 21 (Fokusgurt), Luxio 21 (Leben-Orb), Absol 21 (Expertengurt), Reifwolf 21 (Holzkohle), Lucario 22 (Lucarionit) |
-| **CORVIN, wenn du Glimmwelp hast** | STRAND CORALIA, Süden | Normal | Kranoviz 19, Hunduster 19, Luxio 19, Axolauer 19, Lucario 20 (Tsitrubeere) |
-| **CORVIN, wenn du Glimmwelp hast** | STRAND CORALIA, Süden | Schwer | Kranoviz 20 (Evolith), Hunduster 20 (Fokusgurt), Luxio 20 (Expertengurt), Absol 20 (Schattenbrille), Axolauer 20 (Zauberwasser), Lucario 21 (Leben-Orb) |
-| **CORVIN, wenn du Glimmwelp hast** | STRAND CORALIA, Süden | Extrem | Kranoviz 21 (Evolith), Hundemon 21 (Leben-Orb), Luxio 21 (Fokusgurt), Absol 21 (Expertengurt), Axolauer 21 (Zauberwasser), Lucario 22 (Lucarionit) |
-| **CORVIN, wenn du Kiemling hast** | STRAND CORALIA, Süden | Normal | Kranoviz 19, Hunduster 19, Luxio 19, Hainhorn 19, Lucario 20 (Tsitrubeere) |
-| **CORVIN, wenn du Kiemling hast** | STRAND CORALIA, Süden | Schwer | Kranoviz 20 (Evolith), Hunduster 20 (Fokusgurt), Luxio 20 (Expertengurt), Absol 20 (Schattenbrille), Hainhorn 20 (Wundersaat), Lucario 21 (Leben-Orb) |
-| **CORVIN, wenn du Kiemling hast** | STRAND CORALIA, Süden | Extrem | Kranoviz 21 (Evolith), Hundemon 21 (Leben-Orb), Luxio 21 (Fokusgurt), Absol 21 (Expertengurt), Hainhorn 21 (Wundersaat), Lucario 22 (Lucarionit) |
+| **CORVIN, wenn du Farnkitz hast** | STRAND CORALIA, Süden | Normal | Kranoviz 19, Ganovil 19, Stollunior 19, Reifwolf 19, Lucario 20 (Tsitrubeere) |
+| **CORVIN, wenn du Farnkitz hast** | STRAND CORALIA, Süden | Schwer | Kranoviz 20 (Evolith), Ganovil 20 (Fokusgurt), Stollunior 20 (Expertengurt), Zobiris 20 (Überreste), Reifwolf 20 (Holzkohle), Lucario 21 (Leben-Orb) |
+| **CORVIN, wenn du Farnkitz hast** | STRAND CORALIA, Süden | Extrem | Kranoviz 21 (Evolith), Rokkaiman 21 (Fokusgurt), Metang 21 (Überreste), Absol 21 (Leben-Orb), Reifwolf 21 (Expertengurt), Lucario 22 (Lucarionit) |
+| **CORVIN, wenn du Glimmwelp hast** | STRAND CORALIA, Süden | Normal | Kranoviz 19, Hunduster 19, Stollunior 19, Axolauer 19, Lucario 20 (Tsitrubeere) |
+| **CORVIN, wenn du Glimmwelp hast** | STRAND CORALIA, Süden | Schwer | Kranoviz 20 (Evolith), Hunduster 20 (Fokusgurt), Stollunior 20 (Expertengurt), Zobiris 20 (Überreste), Axolauer 20 (Zauberwasser), Lucario 21 (Leben-Orb) |
+| **CORVIN, wenn du Glimmwelp hast** | STRAND CORALIA, Süden | Extrem | Kranoviz 21 (Evolith), Hundemon 21 (Leben-Orb), Metang 21 (Überreste), Absol 21 (Fokusgurt), Axolauer 21 (Expertengurt), Lucario 22 (Lucarionit) |
+| **CORVIN, wenn du Kiemling hast** | STRAND CORALIA, Süden | Normal | Kranoviz 19, Hunduster 19, Stollunior 19, Hainhorn 19, Lucario 20 (Tsitrubeere) |
+| **CORVIN, wenn du Kiemling hast** | STRAND CORALIA, Süden | Schwer | Kranoviz 20 (Evolith), Hunduster 20 (Fokusgurt), Stollunior 20 (Expertengurt), Zobiris 20 (Überreste), Hainhorn 20 (Wundersaat), Lucario 21 (Leben-Orb) |
+| **CORVIN, wenn du Kiemling hast** | STRAND CORALIA, Süden | Extrem | Kranoviz 21 (Evolith), Hundemon 21 (Leben-Orb), Metang 21 (Überreste), Absol 21 (Fokusgurt), Hainhorn 21 (Expertengurt), Lucario 22 (Lucarionit) |
 
 **Besonderheiten im Kampf**
 
 | Trainer | Stufe | Wann | Was passiert |
 |---|---|---|---|
 | CORVIN | Normal | Lucario ab 50 % KP | heilt sich um 10 %, Energiefokus |
+| CORVIN | Schwer | vor dem Kampf | beginnt mit dem Pokémon, das am besten gegen dein erstes passt |
 | CORVIN | Schwer | Lucario ab 50 % KP | heilt sich um 20 %, Energiefokus, Initiative +1 |
-| CORVIN | Extrem | Lucario würde besiegt | hält einmal mit 1 KP stand |
+| CORVIN | Extrem | vor dem Kampf | beginnt mit dem Pokémon, das am besten gegen dein erstes passt |
 | CORVIN | Extrem | Lucario ab 60 % KP | alle Werte wieder normal, heilt sich um 15 %, Angriff +1, Initiative +1 |
 | CORVIN | Extrem | Lucario ab 25 % KP | Reflektor (3 Runden), Lichtschild (3 Runden) |
+| CORVIN | Extrem | Lucario würde besiegt | hält einmal mit 1 KP stand |
 
 #### FESTLAND: der Strand von PALMERA
 
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
-| LENI | PALMERA-STRAND | alle | Krebscorps 16, Marill 16, Sankabuh 17 |
-| RICO | PALMERA-STRAND | alle | Kanivanha 17, Seeper 17, Bamelin 18 |
-| MARISOL | PALMERA-STRAND | alle | Molunk 17, Frubaila 17, Choreogel 18 |
-| PEDRO | PALMERA-STRAND | alle | Algitt 17, Scampisto 17, Dratini 18 |
-| JARO | PALMERA-STRAND | alle | Owei 18, Sterndu 18, Kaumalat 19 (Sinelbeere) |
+| LENI | PALMERA-STRAND | alle | Schalellos 16, Krebscorps 16, Sankabuh 17 |
+| RICO | PALMERA-STRAND | alle | Seeper 17, Eternia-Wailmer 17, Bamelin 18 |
+| MARISOL | PALMERA-STRAND | alle | Molunk 17, Lilminip 17, Choreogel 18 |
+| PEDRO | PALMERA-STRAND | alle | Garstella 17, Scampisto 17, Dratini 18 |
+| JARO | PALMERA-STRAND | alle | Muntier 18, Wagong 18, Kaumalat 19 (Sinelbeere) |
+
+**Besonderheiten im Kampf**
+
+| Trainer | Stufe | Wann | Was passiert |
+|---|---|---|---|
+| JARO | Normal | vor dem Kampf | beginnt mit dem Pokémon, das am besten gegen dein erstes passt |
+| JARO | Normal | Kaumalat | trägt eins davon: Tsitrubeere, Drachenzahn, Pudersand |
 <!-- ENDE trainer -->
 
 ## 4. Raids
 
 Ein Raid-Boss hat mehrere Phasen: Fällt er unter eine Grenze, wird er stärker oder ändert seine Form. **Raids kommen wieder**, wann, steht jeweils dabei. Bosse, für die dir Orden fehlen, siehst du schon, sie weisen dich aber ab. Der Code `RAIDALARM` hebt das auf.
+
+**Vor jedem Raid** erscheint ein Bildschirm mit dem Boss (bis zum ersten Sieg nur als Schatten), Sternen, Typ, Level, Schwächen, Regeln, Beute und deinem Rekord. Dort wählst du:
+
+- **Stufe:** *Normal*, *Schwer* (3 Level und 30 % KP mehr, 1 Beutewurf mehr) oder *Extrem* (6 Level und 60 % KP mehr, 2 Beutewürfe mehr). Ein Sieg öffnet die nächste Stufe. Manche Beute gibt es erst ab Schwer oder Extrem.
+- **Helfer:** PROF. ZEDER (heilt KP und Status, von Anfang an), CORVIN (stärkt deine Angriffe, nach dem ersten Kampf gegen CORVIN), SERICA (schwächt den Boss, mit dem 1. Orden), LINNEA (KP und Abwehr, nach dem Kampf gegen LINNEA). Ohne Helfer gibt es 1 Beutewurf mehr.
+- **Zuerst:** welches Pokémon den Kampf beginnt.
+
+Nach einer Niederlage kannst du es sofort noch einmal versuchen, wenn noch ein Pokémon kämpfen kann.
 
 **Tipps**
 
@@ -381,6 +410,7 @@ Der Trainings-Raid. Hier ist der Beutel erlaubt.
 |  |  |
 |---|---|
 | Ort | INSEL CORALIA: Wiese im Südwesten von CORALIA |
+| Sterne | ★ |
 | Orden | 0 |
 | Level | dein stärkstes Pokémon -2 |
 | Art | Mega-Raid, 1 Phasenwechsel |
@@ -388,7 +418,7 @@ Der Trainings-Raid. Hier ist der Beutel erlaubt.
 | Regeln | Beutel erlaubt |
 | Fangen | nein |
 | Erster Sieg | 2× Sonderbonbon, 3× Supertrank, 1.000 ¥ |
-| Jeder Sieg | 2× EP-Bonbon S (100 %), Supertrank (60 %), Beleber (25 %), Sonderbonbon (10 %), 500 ¥ |
+| Jeder Sieg | 2× EP-Bonbon S (100 %), Supertrank (60 %), Beleber (25 %), Sonderbonbon (10 %), Nugget (60 %, ab Schwer), Silberkronkorken (40 %, ab Extrem), 500 ¥ |
 | Wieder da | nach 1 Tag |
 
 #### Königin Honweisel
@@ -398,6 +428,7 @@ Die Bienenkönigin. Heilt sich an ihrem Schwarm; ihr Stich vergiftet.
 |  |  |
 |---|---|
 | Ort | INSELPFAD: Blumenlichtung im Norden des Inselwegs |
+| Sterne | ★★ |
 | Orden | 1 |
 | Level | dein stärkstes Pokémon |
 | Art | Normal-Raid, 2 Phasenwechsel |
@@ -405,7 +436,7 @@ Die Bienenkönigin. Heilt sich an ihrem Schwarm; ihr Stich vergiftet.
 | Regeln | kein Beutel |
 | Fangen | normale Chance |
 | Erster Sieg | 3× Sonderbonbon, 5× Honig, 3.000 ¥ |
-| Jeder Sieg | 3× EP-Bonbon S (100 %), Hypertrank (50 %), Beleber (35 %), Sonderbonbon (20 %), 1.000 ¥ |
+| Jeder Sieg | 3× EP-Bonbon S (100 %), Hypertrank (50 %), Beleber (35 %), Sonderbonbon (20 %), Nugget (60 %, ab Schwer), Fähigkeiten-Kapsel (40 %, ab Extrem), 1.000 ¥ |
 | Wieder da | nach 1 Tag |
 
 #### Tera-Lapras
@@ -415,6 +446,7 @@ Ein Tera-Raid. Lapras wechselt von Eis zu Wasser und zuletzt zu Fee.
 |  |  |
 |---|---|
 | Ort | PALMERA-STRAND: stille Bucht im Südosten des Strands |
+| Sterne | ★★ |
 | Orden | 2 |
 | Level | dein stärkstes Pokémon |
 | Art | Tera-Raid, 2 Phasenwechsel |
@@ -422,7 +454,7 @@ Ein Tera-Raid. Lapras wechselt von Eis zu Wasser und zuletzt zu Fee.
 | Regeln | kein Beutel |
 | Fangen | normale Chance |
 | Erster Sieg | 4× Sonderbonbon, Zauberwasser, Ewiges Eis, 5.000 ¥ |
-| Jeder Sieg | 2× EP-Bonbon M (100 %), 2× Beleber (50 %), Nugget (25 %), Sonderbonbon (35 %), AP-Plus (15 %), 1.500 ¥ |
+| Jeder Sieg | 2× EP-Bonbon M (100 %), 2× Beleber (50 %), Nugget (25 %), Sonderbonbon (35 %), AP-Plus (15 %), Silberkronkorken (40 %, ab Schwer), Fähigkeiten-Kapsel (50 %, ab Extrem), 1.500 ¥ |
 | Wieder da | nach 1 Tag |
 
 #### Gigadynamax-Relaxo
@@ -432,6 +464,7 @@ Gigadynamax-Relaxo. Langsam, aber nach jedem Bissen kommt es wieder zu Kräften.
 |  |  |
 |---|---|
 | Ort | PALMERA: liegt auf der Wiese im Süden von PALMERA |
+| Sterne | ★★ |
 | Orden | 2 |
 | Level | dein stärkstes Pokémon |
 | Art | Dynamax-Raid, 2 Phasenwechsel |
@@ -439,7 +472,7 @@ Gigadynamax-Relaxo. Langsam, aber nach jedem Bissen kommt es wieder zu Kräften.
 | Regeln | kein Beutel |
 | Fangen | normale Chance |
 | Erster Sieg | 4× Sonderbonbon, Überreste, 5.000 ¥ |
-| Jeder Sieg | 2× EP-Bonbon M (100 %), 2× Beleber (50 %), Nugget (25 %), Sonderbonbon (35 %), AP-Plus (15 %), 1.500 ¥ |
+| Jeder Sieg | 2× EP-Bonbon M (100 %), 2× Beleber (50 %), Nugget (25 %), Sonderbonbon (35 %), AP-Plus (15 %), Silberkronkorken (40 %, ab Schwer), Fähigkeiten-Kapsel (50 %, ab Extrem), 1.500 ¥ |
 | Wieder da | nach 1 Tag |
 
 #### Mega-Absol
@@ -449,6 +482,7 @@ Mega-Absol, der Bote des Unheils. Zeigt fast alles, was ein Raid kann.
 |  |  |
 |---|---|
 | Ort | LEUCHTTURMWEG oder MOOSHAIN oder PALMERA |
+| Sterne | ★★★ |
 | Orden | 4 |
 | Level | dein stärkstes Pokémon +1 |
 | Art | Mega-Raid, 3 Phasenwechsel |
@@ -456,7 +490,7 @@ Mega-Absol, der Bote des Unheils. Zeigt fast alles, was ein Raid kann.
 | Regeln | jeden Tag an einem anderen dieser Orte; kein Beutel; nach 5 besiegten Pokémon ist Schluss |
 | Fangen | sicher |
 | Erster Sieg | Absolnit, 5× Sonderbonbon, 10.000 ¥ |
-| Jeder Sieg | 3× EP-Bonbon M (100 %), Top-Trank (50 %), Nugget (40 %), Sonderbonbon (50 %), AP-Plus (20 %), Silberkronkorken (10 %), 2.000 ¥ |
+| Jeder Sieg | 3× EP-Bonbon M (100 %), Top-Trank (50 %), Nugget (40 %), Sonderbonbon (50 %), AP-Plus (20 %), Silberkronkorken (10 %), Fähigkeiten-Kapsel (40 %, ab Schwer), Fähigkeiten-Pflaster (25 %, ab Extrem), 2.000 ¥ |
 | Wieder da | nach 1 Tag |
 
 #### Dynamax-Glurak
@@ -466,6 +500,7 @@ Dynamax-Glurak. Legt das Stadion in Flammen.
 |  |  |
 |---|---|
 | Ort | PALMERA-STRAND: am Lagerfeuer |
+| Sterne | ★★★ |
 | Orden | 4 |
 | Level | dein stärkstes Pokémon +1 |
 | Art | Dynamax-Raid, 2 Phasenwechsel |
@@ -473,7 +508,7 @@ Dynamax-Glurak. Legt das Stadion in Flammen.
 | Regeln | kein Beutel; nach 5 besiegten Pokémon ist Schluss |
 | Fangen | nein |
 | Erster Sieg | 5× Sonderbonbon, Holzkohle, 15.000 ¥ |
-| Jeder Sieg | 3× EP-Bonbon M (100 %), Top-Trank (50 %), Nugget (40 %), Sonderbonbon (50 %), AP-Plus (20 %), Silberkronkorken (10 %), 2.000 ¥ |
+| Jeder Sieg | 3× EP-Bonbon M (100 %), Top-Trank (50 %), Nugget (40 %), Sonderbonbon (50 %), AP-Plus (20 %), Silberkronkorken (10 %), Fähigkeiten-Kapsel (40 %, ab Schwer), Fähigkeiten-Pflaster (25 %, ab Extrem), 2.000 ¥ |
 | Wieder da | nach 1 Tag |
 
 #### Tera-Dragoran
@@ -483,6 +518,7 @@ Ein Tera-Raid mit drei Tera-Typen, zuletzt Stellar.
 |  |  |
 |---|---|
 | Ort | STRAND CORALIA, Süden: einsame Landspitze ganz im Westen |
+| Sterne | ★★★★ |
 | Orden | 5 |
 | Level | dein stärkstes Pokémon +2 |
 | Art | Tera-Raid, 3 Phasenwechsel |
@@ -490,7 +526,7 @@ Ein Tera-Raid mit drei Tera-Typen, zuletzt Stellar.
 | Regeln | kein Beutel; nach 5 besiegten Pokémon ist Schluss |
 | Fangen | nein |
 | Erster Sieg | 5× Sonderbonbon, Drachenschuppe, 20.000 ¥ |
-| Jeder Sieg | 2× EP-Bonbon L (100 %), Top-Beleber (40 %), 2× Sonderbonbon (60 %), Silberkronkorken (20 %), Fähigkeiten-Kapsel (10 %), 2.500 ¥ |
+| Jeder Sieg | 2× EP-Bonbon L (100 %), Top-Beleber (40 %), 2× Sonderbonbon (60 %), Silberkronkorken (20 %), Fähigkeiten-Kapsel (10 %), Riesennugget (50 %, ab Schwer), Fähigkeiten-Pflaster (40 %, ab Extrem), 2.500 ¥ |
 | Wieder da | nach 1 Tag |
 
 #### Mega-Fenrigore
@@ -500,6 +536,7 @@ Mega-Fenrigore zwischen Feuer und Eis. Das Wetter kippt mit jeder Phase.
 |  |  |
 |---|---|
 | Ort | INSELPFAD: Waldrand am Inselweg |
+| Sterne | ★★★★ |
 | Orden | 5 |
 | Level | dein stärkstes Pokémon +2 |
 | Art | Mega-Raid, 3 Phasenwechsel |
@@ -507,7 +544,7 @@ Mega-Fenrigore zwischen Feuer und Eis. Das Wetter kippt mit jeder Phase.
 | Regeln | nur abends und nachts; kein Beutel; nach 5 besiegten Pokémon ist Schluss |
 | Fangen | normale Chance |
 | Erster Sieg | Fenrigorite, 6× Sonderbonbon, 20.000 ¥ |
-| Jeder Sieg | 2× EP-Bonbon L (100 %), Top-Beleber (40 %), 2× Sonderbonbon (60 %), Silberkronkorken (20 %), Fähigkeiten-Kapsel (10 %), 2.500 ¥ |
+| Jeder Sieg | 2× EP-Bonbon L (100 %), Top-Beleber (40 %), 2× Sonderbonbon (60 %), Silberkronkorken (20 %), Fähigkeiten-Kapsel (10 %), Riesennugget (50 %, ab Schwer), Fähigkeiten-Pflaster (40 %, ab Extrem), 2.500 ¥ |
 | Wieder da | nach 1 Tag |
 
 #### Proto-Groudon
@@ -517,6 +554,7 @@ Groudon kehrt mitten im Kampf zu seiner Urform zurück.
 |  |  |
 |---|---|
 | Ort | LEUCHTTURMWEG: Südküste, wo Land und Meer sich treffen |
+| Sterne | ★★★★★ |
 | Orden | 6 |
 | Level | dein stärkstes Pokémon +3 |
 | Art | Normal-Raid, 3 Phasenwechsel |
@@ -524,7 +562,7 @@ Groudon kehrt mitten im Kampf zu seiner Urform zurück.
 | Regeln | kein Beutel; nach 4 besiegten Pokémon ist Schluss |
 | Fangen | normale Chance |
 | Erster Sieg | Roter Edelstein, 10× Sonderbonbon, 30.000 ¥ |
-| Jeder Sieg | 3× EP-Bonbon L (100 %), Top-Beleber (60 %), 3× Sonderbonbon (60 %), Silberkronkorken (35 %), Fähigkeiten-Kapsel (20 %), Fähigkeiten-Pflaster (5 %), 3.000 ¥ |
+| Jeder Sieg | 3× EP-Bonbon L (100 %), Top-Beleber (60 %), 3× Sonderbonbon (60 %), Silberkronkorken (35 %), Fähigkeiten-Kapsel (20 %), Fähigkeiten-Pflaster (5 %), Riesennugget (60 %, ab Schwer), Goldkronkorken (35 %, ab Extrem), 3.000 ¥ |
 | Wieder da | nach 2 Tagen |
 
 #### Proto-Kyogre
@@ -534,6 +572,7 @@ Kyogre, das Gegenstück. Der Pulsschlag des Meeres trifft alle drei Runden.
 |  |  |
 |---|---|
 | Ort | PALMERA-STRAND: Nordufer des Strands |
+| Sterne | ★★★★★ |
 | Orden | 6 |
 | Level | dein stärkstes Pokémon +3 |
 | Art | Normal-Raid, 3 Phasenwechsel |
@@ -541,7 +580,7 @@ Kyogre, das Gegenstück. Der Pulsschlag des Meeres trifft alle drei Runden.
 | Regeln | kein Beutel; nach 4 besiegten Pokémon ist Schluss |
 | Fangen | normale Chance |
 | Erster Sieg | Blauer Edelstein, 10× Sonderbonbon, 30.000 ¥ |
-| Jeder Sieg | 3× EP-Bonbon L (100 %), Top-Beleber (60 %), 3× Sonderbonbon (60 %), Silberkronkorken (35 %), Fähigkeiten-Kapsel (20 %), Fähigkeiten-Pflaster (5 %), 3.000 ¥ |
+| Jeder Sieg | 3× EP-Bonbon L (100 %), Top-Beleber (60 %), 3× Sonderbonbon (60 %), Silberkronkorken (35 %), Fähigkeiten-Kapsel (20 %), Fähigkeiten-Pflaster (5 %), Riesennugget (60 %, ab Schwer), Goldkronkorken (35 %, ab Extrem), 3.000 ¥ |
 | Wieder da | nach 2 Tagen |
 
 #### Mega-Crescendrake
@@ -551,6 +590,7 @@ Mega-Crescendrake. Sein Lied wird mit jeder Phase lauter.
 |  |  |
 |---|---|
 | Ort | MOOSHAIN: Lichtung im Süden von MOOSHAIN |
+| Sterne | ★★★★★ |
 | Orden | 6 |
 | Level | dein stärkstes Pokémon +3 |
 | Art | Mega-Raid, 4 Phasenwechsel |
@@ -558,7 +598,7 @@ Mega-Crescendrake. Sein Lied wird mit jeder Phase lauter.
 | Regeln | kein Beutel; nach 4 besiegten Pokémon ist Schluss |
 | Fangen | normale Chance |
 | Erster Sieg | Crescendrakite, 10× Sonderbonbon, 30.000 ¥ |
-| Jeder Sieg | 3× EP-Bonbon L (100 %), Top-Beleber (60 %), 3× Sonderbonbon (60 %), Silberkronkorken (35 %), Fähigkeiten-Kapsel (20 %), Fähigkeiten-Pflaster (5 %), 3.000 ¥ |
+| Jeder Sieg | 3× EP-Bonbon L (100 %), Top-Beleber (60 %), 3× Sonderbonbon (60 %), Silberkronkorken (35 %), Fähigkeiten-Kapsel (20 %), Fähigkeiten-Pflaster (5 %), Riesennugget (60 %, ab Schwer), Goldkronkorken (35 %, ab Extrem), 3.000 ¥ |
 | Wieder da | nach 2 Tagen |
 
 #### Mega-Mewtu
@@ -568,6 +608,7 @@ Der schwerste Raid. Mewtu, dann Mega-Mewtu Y in einer verdrehten Welt.
 |  |  |
 |---|---|
 | Ort | INSELPFAD: am See über dem Wasserfall, nur mit SURFER und KASKADE |
+| Sterne | ★★★★★ |
 | Orden | 8 |
 | Level | dein stärkstes Pokémon +4 |
 | Art | Mega-Raid, 4 Phasenwechsel |
@@ -575,7 +616,7 @@ Der schwerste Raid. Mewtu, dann Mega-Mewtu Y in einer verdrehten Welt.
 | Regeln | kein Beutel; nach 4 besiegten Pokémon ist Schluss |
 | Fangen | sicher |
 | Erster Sieg | Mewtunit Y, Mewtunit X, 20× Sonderbonbon, 50.000 ¥ |
-| Jeder Sieg | 2× EP-Bonbon XL (100 %), 2× Top-Beleber (60 %), 5× Sonderbonbon (60 %), 2× Silberkronkorken (50 %), Fähigkeiten-Pflaster (15 %), Goldkronkorken (10 %), 3.500 ¥ |
+| Jeder Sieg | 2× EP-Bonbon XL (100 %), 2× Top-Beleber (60 %), 5× Sonderbonbon (60 %), 2× Silberkronkorken (50 %), Fähigkeiten-Pflaster (15 %), Goldkronkorken (10 %), Riesennugget (80 %, ab Schwer), Meisterball (5 %, ab Extrem), 3.500 ¥ |
 | Wieder da | nach 3 Tagen |
 <!-- ENDE raids -->
 

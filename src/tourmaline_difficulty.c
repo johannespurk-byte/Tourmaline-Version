@@ -11,6 +11,7 @@
 #include "tourmaline_lang.h"
 #include "tourmaline_raid.h"
 #include "tourmaline_totem.h"
+#include "tourmaline_trainer.h"
 #include "constants/trainers.h"
 #include "constants/abilities.h"
 #include "constants/battle.h"
@@ -98,7 +99,7 @@ static bool32 HasLevelUpMoves(struct Pokemon *mon)
 void Tourmaline_SetTrainerMonLevel(struct Pokemon *mon, u32 level)
 {
     u32 species = GetMonData(mon, MON_DATA_SPECIES);
-    u32 newSpecies = EvolveForLevel(species, level);
+    u32 newSpecies = Tourmaline_TrainerMonNeverEvolves(mon) ? species : EvolveForLevel(species, level);
     bool32 levelUpMoves = HasLevelUpMoves(mon);
 
     if (newSpecies != species)

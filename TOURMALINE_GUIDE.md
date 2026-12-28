@@ -110,6 +110,7 @@ Ein Raid ist ein Kampf gegen einen einzelnen, besonders starken **Raid-Boss**, �
 
 - Ein Raid wartet an einem festen **Ort auf der Karte**. Wo sie in ETERNIA stehen, zeigt die Tabelle „Wo die Raids und Totems stehen“ weiter unten.
 - Der Kampf findet in der **Raid-Höhle** statt, einem eigenen Hintergrund mit rosa Lichtsäulen, mit eigener Raid-Musik.
+- Vor dem Kampf öffnet sich der **Raid-Bildschirm** (nächster Abschnitt).
 - Du kannst **nicht fliehen**, und während des Kampfs lassen sich keine Pokébälle werfen (Ausnahme: fangbare Bosse nach der letzten Phase, siehe unten). Der Boss kämpft mit der klugen Kampf-KI und kann **mehr KP** haben als ein normales Pokémon.
 - Manche Bosse beginnen den Kampf mit einem **Auftakt**: Sie errichten z. B. sofort eine Barriere oder rufen Nebel herbei.
 - Wird der Boss besiegt oder sinkt er unter eine bestimmte KP-Grenze, fällt er nicht. Er **wechselt die Phase**. Dabei kann er:
@@ -128,6 +129,18 @@ Ein Raid ist ein Kampf gegen einen einzelnen, besonders starken **Raid-Boss**, �
 - Manche Raids erlauben Items aus dem Beutel, andere nicht. Pokébälle gehen nur bei fangbaren Bossen, und erst nach der letzten Phase.
 - Für den **ersten Sieg** gibt es Belohnungen. Manche Raids lassen sich danach wiederholen, dann aber ohne Belohnung.
 - Verlierst du, wirst du wie nach jeder Niederlage ins Pokémon-Center bzw. nach Hause gebracht.
+
+### Der Bildschirm vor dem Raid
+
+Er zeigt den Boss (bis zum ersten Sieg nur als Schatten), Sterne, Typ, Level, Schwächen, Regeln, Beute und deinen Rekord. Dort wählst du:
+
+| Wahl | Bedeutung |
+|---|---|
+| Stufe | **Normal**, **Schwer** (3 Level, 30 % KP und 1 Beutewurf mehr) oder **Extrem** (6 Level, 60 % KP und 2 Beutewürfe mehr). Ein Sieg öffnet die nächste Stufe. Manche Beute gibt es nur auf hohen Stufen |
+| Helfer | PROF. ZEDER, CORVIN, SERICA oder LINNEA, sobald du sie kennst. Sie greifen alle paar Züge ein. Ohne Helfer gibt es 1 Beutewurf mehr |
+| Zuerst | welches Pokémon den Kampf beginnt |
+
+Für Entwickler: `.stars`, `.noHelpers`, `.noTiers` und bei der Beute `.minTier` in der Datei des Raids (siehe `src/data/tourmaline/raids/VORLAGE.txt`), neue Helfer in `src/tourmaline/raid_helpers.c`.
 
 ### Wo die Raids und Totems stehen
 
@@ -550,7 +563,7 @@ Der erste Kampf im LABOR bleibt in jedem Modus klein.
 |---|---|---|
 | Silvan, Hainwächter | Mogelbaum | Mogelbaum (vor Arena 1 gibt es keine Mega-Entwicklung) |
 | Corvin in Mooshain | sein Starter | sein Starter (vor Arena 1) |
-| Serica, 1. Arenaleiterin | Skaraborn | **Mega-Skaraborn** |
+| Serica, 1. Arenaleiterin | Vivillon | **Mega-Vivillon** |
 | Linnea am Leuchtturm | Schlapor | **Mega-Schlapor** |
 | Solara | Sonnfel | **Mega-Sonnfel** |
 | Helio | Raichu | **Mega-Raichu X** |
@@ -576,6 +589,13 @@ Die Teams stehen in `src/data/trainers_tourmaline.party`, in der Reihenfolge der
 | `Exp: 150%` | Erfahrung, 1 bis 1000 Prozent |
 | `Match Level: +2` | Sein stärkstes Pokémon ist 2 Level über deinem stärksten, die anderen behalten ihren Abstand (-50 bis +50). Er wird nie schwächer, als er in der Datei steht |
 | `Heal Before: Yes` / `Heal After: Yes` | Dein Team wird vor oder nach dem Kampf geheilt |
+| `Lead: Best` | Wer beginnt: `First` (normal), `Random` (Zufall) oder `Best` (passt am besten gegen dein erstes Pokémon). Das letzte Pokémon beginnt nie |
+| `Badge Level: +2` | Alle Pokémon sind für jeden deiner Orden 2 Level höher (-10 bis 20) |
+| `Team Boosts: +1 Spe` | Werte-Boosts für jedes Pokémon des Teams beim Einwechseln |
+| `Every Turns: 3` | Alle 3 Runden passiert, was in den Feldern `Every …` steht (siehe Ereignisse) |
+| `Final Text`, `Final Boosts` … | Was passiert, wenn sein letztes Pokémon kommt (siehe Ereignisse) |
+| `Victory Music: Gym` | Musik nach dem Sieg, auch als `MUS_…` |
+| `Win Flag: FLAG_…` | Wird gesetzt, sobald du gewonnen hast, für Skripte und Szenen |
 
 Weitere Texte: `Text First Critical Hit`, `Text First Super Effective Hit`, `Text First Knock Out`, `Text Takes Critical Hit`, `Text Takes Super Effective Hit`, `Text First Loss`, `Text Last Pokemon`, `Text Last Half HP`, `Text Last Low HP`, `Text Mega`, `Text Z Move`, `Text Dynamax`, `Text Tera`, `Text Player Last Pokemon`, `Text Player Last Low HP`.
 
@@ -593,6 +613,15 @@ Weitere Texte: `Text First Critical Hit`, `Text First Super Effective Hit`, `Tex
 | `Entry Effects: Reflect / Sun` | Was passiert, wenn es in den Kampf kommt (siehe Effekte). Dazu `Entry Text` und `Entry Once: Yes` |
 | `Last Stand: Yes` | Übersteht einmal einen Treffer, der es besiegen würde, mit 1 KP. Dazu `Last Stand Text` |
 | `Phase HP: 50%` | Ab hier beginnt eine neue Phase, bis zu vier mit sinkenden Zahlen. Danach folgen ihre Felder: `Phase Text`, `Phase Effects`, `Phase Boosts`, `Phase Ability`, `Phase Moves` (ersetzen die ersten Plätze, die übrigen Attacken bleiben), `Phase Music`. Fertige Beispiele: SERICA, SOLARA, HELIO, SILVAN und die Rivalen |
+| `Every Turns: 2` | Alle 2 Runden passiert, was in den Feldern `Every …` steht, solange dieses Pokémon kämpft |
+| `Legacy Boosts`, `Legacy Text` … | Sein Vermächtnis: Das passiert mit dem Pokémon, das nach ihm kommt, wenn es besiegt ist |
+| `Damage Cap: 40%` | Kein Treffer nimmt ihm mehr als 40 % seiner höchsten KP |
+| `Immune: Status / Stat Drops` | Keine Statusprobleme, keine gesenkten Werte |
+| `Random Item: Leftovers / Life Orb` | Bis zu 8 Items, eins davon trägt es, bei jedem Kampf neu gelost |
+| `More Moves: Surf / Ice Beam` | Bis zu 8 weitere Attacken. Die erste bleibt, die anderen drei werden aus allen gelost |
+| `Evolve: No` | Entwickelt sich nicht, auch wenn Hard und Extreme sein Level heben |
+
+**Ereignisse.** Hinter `Start`, `Every` und `Final` (beim Trainer) und `Entry`, `Every`, `Legacy` und `Phase` (beim Pokémon) passen immer dieselben Felder: `Text`, `Effects`, `Boosts`, `Ability`, `Moves` und `Music`. Beispiel: `Every Turns: 3`, `Every Text: Feel the storm! | Spür den Sturm!`, `Every Effects: Rain`.
 
 **Effekte** (höchstens 8 je Feld, getrennt mit ` / `). Eine Zahl dahinter sind die Runden, `Always` heißt: bis etwas anderes sie ablöst. Ohne Angabe sind es 5 Runden, bei `Tailwind` 4.
 
@@ -644,7 +673,7 @@ Phase Boosts: +1 SpA
 
 Tippfehler meldet `make` mit der Zeile. Der Code dazu: `tools/trainerproc/main.c` und `src/tourmaline/trainer_extras.c`.
 
-**Achtung:** Erzeugt wird die Datei von `dev_scripts/tourmaline/trainers/make_trainers.py --force`. Das Skript **überschreibt** sie, auch Änderungen von Hand. Wer welche Pokémon hat, steht in `own.py`: jeder Trainer in einer Zeile, das letzte Pokémon ist die Signature, mit `HERACROSS@HERACRONITE` entwickelt es sich mega. Attacken, Fähigkeiten, EVs und Items sucht das Skript aus; einzelne kann man unter `MOVES` festlegen. `check_trainers.py` prüft, ob alles erlaubt ist.
+**Achtung:** Erzeugt wird die Datei von `dev_scripts/tourmaline/trainers/make_trainers.py --force`. Das Skript **überschreibt** sie, auch Änderungen von Hand. Wer welche Pokémon hat, steht in `own.py`: jeder Trainer in einer Zeile, das letzte Pokémon ist die Signature, mit `HERACROSS@HERACRONITE` entwickelt es sich mega. Attacken, Fähigkeiten, EVs und Items sucht das Skript aus; einzelne kann man unter `MOVES` festlegen, Phasen und alle anderen Besonderheiten unter `BATTLE`. `check_trainers.py` prüft, ob alles erlaubt ist.
 
 ## 13. Die Geschichte der Insel
 

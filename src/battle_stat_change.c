@@ -1,4 +1,6 @@
 #include "global.h"
+#include "tourmaline_boss.h"
+#include "tourmaline_trainer.h"
 #include "battle.h"
 #include "battle_scripts.h"
 #include "battle_util.h"
@@ -690,7 +692,7 @@ static bool32 IsAbilityBlocked(struct BattleCalcValues *cv, struct StatChange *s
     if (st->certain)
         return FALSE;
 
-    if (Tourmaline_BossIsImmune(cv->battlerDef, BOSS_IMMUNE_STAT_DROPS)) // Tourmaline: the aura of a totem
+    if (Tourmaline_BossIsImmune(cv->battlerDef, BOSS_IMMUNE_STAT_DROPS) || Tourmaline_TrainerMonIsImmune(cv->battlerDef, BOSS_IMMUNE_STAT_DROPS)) // Tourmaline: the aura of a totem
     {
         if (!st->onlyChecking)
         {

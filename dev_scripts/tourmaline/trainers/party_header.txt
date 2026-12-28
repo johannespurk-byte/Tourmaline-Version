@@ -47,6 +47,14 @@ MEHR EINSTELLUNGEN FÜR DEN TRAINER (alle freiwillig, oben bei Name, Class ...)
   Match Level     +2 = sein stärkstes Pokémon ist 2 Level über deinem stärksten, die anderen behalten ihren Abstand.
                   -50 bis +50. Er wird dadurch nie schwächer, als er hier steht.
   Heal Before     Yes = dein Team wird vor dem Kampf geheilt      Heal After     Yes = und nach dem Kampf
+  Lead            wer beginnt:  First (normal), Random (Zufall) oder Best (passt am besten gegen dein erstes Pokémon).
+                  Das letzte Pokémon ist das Ass und beginnt nie. Wirkt ab 3 Pokémon.
+  Badge Level     +2 = alle Pokémon sind für jeden deiner Orden 2 Level höher (-10 bis 20; nicht mit den Leveln von Hard/Extreme)
+  Team Boosts     +1 Spe    Werte für jedes Pokémon des Teams, sobald es in den Kampf kommt
+  Every Turns     3 = alle 3 Runden passiert, was dahinter steht (EREIGNIS "Every", siehe unten)
+  Final ...       was passiert, wenn sein letztes Pokémon kommt (EREIGNIS "Final")
+  Victory Music   Musik nach dem Sieg:  Gym  oder  MUS_TM_VICTORY_GYM
+  Win Flag        FLAG_... wird gesetzt, sobald du gewonnen hast (für Skripte und Szenen)
 
 MEHR EINSTELLUNGEN FÜR EIN POKéMON (alle freiwillig, bei Ability, Level ...)
   Pre Status      Poison, Toxic, Burn, Paralysis, Sleep, Freeze, Frostbite oder Daze: So kommt es in den Kampf.
@@ -60,6 +68,14 @@ MEHR EINSTELLUNGEN FÜR EIN POKéMON (alle freiwillig, bei Ability, Level ...)
   Entry Effects   was passiert, wenn es in den Kampf kommt:  Reflect / Sun     (siehe EFFEKTE)
   Entry Text      der Satz dazu:  English | Deutsch
   Entry Once      Yes = nur beim ersten Mal, nicht nach jedem Einwechseln
+  Every Turns     2 = alle 2 Runden passiert, was dahinter steht, solange es kämpft (EREIGNIS "Every")
+  Legacy ...      sein Vermächtnis: was mit dem Pokémon passiert, das nach ihm kommt, wenn es besiegt ist (EREIGNIS "Legacy")
+  Damage Cap      40% = kein Treffer nimmt ihm mehr als 40 % seiner höchsten KP
+  Immune          Status / Stat Drops    keine Statusprobleme, keine gesenkten Werte
+  Random Item     Leftovers / Life Orb / Sitrus Berry    bis zu 8, eins davon trägt es, bei jedem Kampf neu gelost
+  More Moves      Surf / Ice Beam / Protect     bis zu 8: Seine erste Attacke bleibt, die anderen drei werden aus seinen
+                  eigenen und diesen gelost. So kämpft es jedes Mal etwas anders.
+  Evolve          No = es entwickelt sich nicht, auch wenn Hard und Extreme sein Level heben
   Last Stand      Yes = einmal übersteht es einen Treffer, der es besiegen würde, mit 1 KP (nicht: Abgangsbund, Abgesang)
   Last Stand Text English | Deutsch
   Phase HP        50% = ab hier gilt eine neue Phase. Bis zu 4, mit sinkenden Zahlen. Die Felder dahinter gehören zu ihr:
@@ -79,7 +95,19 @@ MEHR EINSTELLUNGEN FÜR EIN POKéMON (alle freiwillig, bei Ability, Level ...)
     - Facade
     - Brave Bird
 
-EFFEKTE (für Start Effects, Entry Effects und Phase Effects, höchstens 8 je Feld, getrennt mit " / ")
+EREIGNISSE: Start, Every und Final beim Trainer, Entry, Every, Legacy und Phase bei einem Pokémon
+  Hinter jedes dieser Wörter passen dieselben sechs Felder, alle freiwillig:
+    ... Text        English | Deutsch                   ... Ability     neue Fähigkeit, bis es ausgewechselt wird
+    ... Effects     Heal 25 / Rain   (siehe EFFEKTE)    ... Moves       bis zu 4 neue Attacken
+    ... Boosts      +1 Atk / +1 Spe                     ... Music       MUS_...
+  Beispiel:   Every Turns: 3
+              Every Text: Feel the storm! | Spür den Sturm!
+              Every Effects: Rain
+              Final Text: You are my last hope! | Du bist meine letzte Hoffnung!
+              Final Boosts: +1 All
+              Final Music: MUS_TM_VS_RAID_FINAL
+
+EFFEKTE (für alle Felder mit Effects: Start Effects, Entry Effects und Phase Effects, höchstens 8 je Feld, getrennt mit " / ")
   Mit einer Zahl dahinter: so viele Runden. Mit Always: bis etwas anderes sie ablöst. Ohne Angabe: 5 Runden, Tailwind 4.
   Wetter          Rain, Sun, Sandstorm, Hail, Snow, Fog, Thunderstorm, Aurora, Eclipse
   Felder          Grassy Terrain, Misty Terrain, Electric Terrain, Psychic Terrain, Toxic Terrain, Magma Terrain

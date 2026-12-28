@@ -4,6 +4,11 @@
 #include "battle_scripts.h"
 #include "battle_util.h"
 #include "data.h"
+#include "difficulty.h"
+#include "event_data.h"
+#include "malloc.h"
+#include "move.h"
+#include "random.h"
 #include "item.h"
 #include "pokemon.h"
 #include "script_pokemon_util.h"
@@ -13,6 +18,7 @@
 #include "constants/battle.h"
 #include "constants/battle_anim.h"
 #include "constants/characters.h"
+#include "constants/difficulty.h"
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/songs.h"
@@ -20,8 +26,10 @@
 
 // Tourmaline: what the party files can say about a trainer and their Pokémon besides the usual:
 //   Pokémon  "Pre Status:", "Pre HP:", "Stat Boosts:", "Boost ...:", "Types:", "Max HP:",
-//            "Entry ...:", "Phase ...:", "Last Stand:"
-//   trainer  "Environment:", "Start ...:", "Reward:", "Exp:", "Match Level:", "Heal Before/After:"
+//            "Entry ...:", "Phase ...:", "Last Stand:", "Every ...:", "Legacy ...:", "Damage Cap:",
+//            "Immune:", "Random Item:", "More Moves:", "Evolve:"
+//   trainer  "Environment:", "Start ...:", "Reward:", "Exp:", "Match Level:", "Heal Before/After:",
+//            "Every ...:", "Final ...:", "Lead:", "Badge Level:", "Team Boosts:", "Victory Music:", "Win Flag:"
 // "Text ...:" is in src/trainer_slide.c, "Money:" in Cmd_getmoneyreward, "Level Scaling:" in
 // src/tourmaline_difficulty.c. How to write them: TOURMALINE_GUIDE.md.
 
@@ -38,6 +46,8 @@ struct TrainerMonState
     bool8 typesShown;
     bool8 stood;     // "Last Stand:" has been used
     u8 phasesDone;   // one bit for each phase
+    bool8 legacyDone;
+    u16 everyTurn;   // the turn in which "Every ...:" has happened last
 };
 
 static EWRAM_DATA struct TrainerMonState sMons[MAX_BATTLE_TRAINERS][PARTY_SIZE] = {0};
@@ -59,6 +69,8 @@ static EWRAM_DATA u8 sStart = 0;       // the opponents whose "Start ...:" has b
 static EWRAM_DATA u8 sEntryStep = 0;   // for the battler whose turn it is in Tourmaline_TryTrainerMonEntry
 static EWRAM_DATA u8 sStanding = 0;    // battlers whose Last Stand has not been shown yet, one bit each
 static EWRAM_DATA u8 sReward = 0;
+static EWRAM_DATA u8 sFinal = 0;       // the opponents whose "Final ...:" has happened, one bit each
+static EWRAM_DATA u16 sEveryTurn[2] = {0};
 static EWRAM_DATA u8 sText[160] = {0};
 
 #if TESTING
@@ -81,11 +93,49 @@ static const u32 sPreStatus[] =
     [PRE_STATUS_DAZE]      = STATUS1_DAZE,
 };
 
+// "More Moves:": the first move stays, the other places are drawn from its own moves and the list
+static void DrawMoves(struct Pokemon *mon, const struct TrainerMonExtra *extra)
+{
+    u16 pool[MAX_MON_MOVES + 8];
+    u32 count = 0, i;
+
+    for (i = 1; i < MAX_MON_MOVES; i++)
+    {
+        pool[count] = GetMonData(mon, MON_DATA_MOVE1 + i);
+        if (pool[count] != MOVE_NONE)
+            count++;
+    }
+    for (i = 0; i < extra->moveCount; i++)
+        pool[count++] = extra->moves[i];
+    for (i = 1; i < MAX_MON_MOVES && count != 0; i++)
+    {
+        u32 n = Random() % count;
+        u8 pp = GetMovePP(pool[n]);
+
+        SetMonData(mon, MON_DATA_MOVE1 + i, &pool[n]);
+        SetMonData(mon, MON_DATA_PP1 + i, &pp);
+        pool[n] = pool[--count];
+    }
+}
+
 // CreateNPCTrainerPartyFromTrainer: party[slot] has just been made from trainerMon
 void Tourmaline_SetUpTrainerMon(struct Pokemon *party, u32 slot, const struct TrainerMon *trainerMon)
 {
     struct Pokemon *mon = &party[slot];
 
+    if (trainerMon->extra != NULL)
+    {
+        const struct TrainerMonExtra *extra = trainerMon->extra;
+
+        if (extra->itemCount != 0)
+        {
+            u16 item = extra->items[Random() % extra->itemCount];
+
+            SetMonData(mon, MON_DATA_HELD_ITEM, &item);
+        }
+        if (extra->moveCount != 0)
+            DrawMoves(mon, extra);
+    }
     if (trainerMon->preStatus != PRE_STATUS_NONE && trainerMon->preStatus < ARRAY_COUNT(sPreStatus))
         SetMonData(mon, MON_DATA_STATUS, &sPreStatus[trainerMon->preStatus]);
     if (trainerMon->preHp != 0 && trainerMon->preHp < 100)
@@ -157,12 +207,20 @@ static const struct TrainerExtra *GetTrainerExtra(u32 opponent)
     return GetTrainerStructFromId(trainerId)->extra;
 }
 
+// 0 or 1: which of the opponents it belongs to
+static u32 GetOpponent(u32 battler)
+{
+    return GetBattlerTrainer(battler) == B_TRAINER_OPPONENT_B ? 1 : 0;
+}
+
 void Tourmaline_TrainerExtrasReset(void)
 {
     sStart = 0;
     sEntryStep = 0;
     sStanding = 0;
     sReward = 0;
+    sFinal = 0;
+    memset(sEveryTurn, 0, sizeof(sEveryTurn));
 #if TESTING
     if (sTest == 1)
     {
@@ -179,13 +237,124 @@ void Tourmaline_TrainerExtrasReset(void)
 
 // ---------------------------------------------------------------- before the battle
 
+// "Evolve: No"
+bool32 Tourmaline_TrainerMonNeverEvolves(struct Pokemon *mon)
+{
+    for (u32 trainer = 0; trainer < MAX_BATTLE_TRAINERS; trainer++)
+    {
+        for (u32 slot = 0; trainer != B_TRAINER_PLAYER && slot < PARTY_SIZE; slot++)
+        {
+            if (mon == &gParties[trainer][slot])
+                return sMons[trainer][slot].extra != NULL && sMons[trainer][slot].extra->noEvolve
+                    && sMons[trainer][slot].personality == GetMonData(mon, MON_DATA_PERSONALITY);
+        }
+    }
+    return FALSE;
+}
+
+static u32 GetPlayerLead(void)
+{
+    u32 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+
+        if (GetMonData(mon, MON_DATA_SPECIES_OR_EGG) != SPECIES_NONE && GetMonData(mon, MON_DATA_SPECIES_OR_EGG) != SPECIES_EGG
+         && GetMonData(mon, MON_DATA_HP) != 0)
+            return i;
+    }
+    return 0;
+}
+
+static uq4_12_t GetEffect(enum Type type, u32 species)
+{
+    uq4_12_t effect = GetTypeModifier(type, GetSpeciesType(species, 0));
+
+    if (GetSpeciesType(species, 0) != GetSpeciesType(species, 1))
+        effect = uq4_12_multiply(effect, GetTypeModifier(type, GetSpeciesType(species, 1)));
+    return effect;
+}
+
+// how well it fits against that species: its best move minus the best type of the other one
+static s32 RateAgainst(struct Pokemon *mon, u32 foe)
+{
+    u32 species = GetMonData(mon, MON_DATA_SPECIES), i;
+    s32 best = 0, danger = 0;
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        u32 move = GetMonData(mon, MON_DATA_MOVE1 + i);
+
+        if (move != MOVE_NONE && !IsBattleMoveStatus(move))
+            best = max(best, (s32)GetEffect(GetMoveType(move), foe));
+    }
+    for (i = 0; i < 2; i++)
+        danger = max(danger, (s32)GetEffect(GetSpeciesType(foe, i), species));
+    return best - danger;
+}
+
+// "Lead:": another Pokémon than the first one begins, but never the last one (the ace)
+static void PickLead(struct Pokemon *party, struct TrainerMonState *states, u32 lead)
+{
+    u32 i, pick = 0, count = 0;
+
+    while (count < PARTY_SIZE && GetMonData(&party[count], MON_DATA_SPECIES) != SPECIES_NONE)
+        count++;
+    if (count < 3 || lead == TRAINER_LEAD_FIRST)
+        return;
+    if (lead == TRAINER_LEAD_RANDOM)
+    {
+        pick = Random() % (count - 1);
+    }
+    else
+    {
+        u32 foe = GetMonData(&gParties[B_TRAINER_PLAYER][GetPlayerLead()], MON_DATA_SPECIES);
+
+        if (foe == SPECIES_NONE)
+            return;
+        for (i = 1; i < count - 1; i++)
+        {
+            if (RateAgainst(&party[i], foe) > RateAgainst(&party[pick], foe))
+                pick = i;
+        }
+    }
+    if (pick != 0)
+    {
+        struct Pokemon *mon = Alloc(sizeof(*mon));
+        struct TrainerMonState state;
+
+        *mon = party[0], party[0] = party[pick], party[pick] = *mon;
+        Free(mon);
+        if (states != NULL)
+            state = states[0], states[0] = states[pick], states[pick] = state;
+    }
+}
+
 // CreateNPCTrainerParty: the party is complete and has the levels of the difficulty
 void Tourmaline_FinishTrainerParty(struct Pokemon *party, const struct Trainer *trainer)
 {
     const struct TrainerExtra *extra = trainer->extra;
-    const struct TrainerMonState *states = NULL;
+    struct TrainerMonState *states = NULL;
     u32 i, level;
 
+    // with the levels of the difficulty it has grown with the player already
+    if (extra != NULL && extra->badgeLevels != 0 && (GetCurrentDifficultyLevel() < DIFFICULTY_HARD || trainer->noLevelScaling))
+    {
+        s32 badges = 0;
+
+        for (i = 0; i < NUM_BADGES; i++)
+            badges += FlagGet(gBadgeFlags[i]) != FALSE;
+        for (i = 0; badges != 0 && i < PARTY_SIZE; i++)
+        {
+            s32 newLevel;
+
+            if (GetMonData(&party[i], MON_DATA_SPECIES) == SPECIES_NONE)
+                continue;
+            newLevel = (s32)GetMonData(&party[i], MON_DATA_LEVEL) + badges * extra->badgeLevels;
+            Tourmaline_SetTrainerMonLevel(&party[i], min(MAX_LEVEL, max(1, newLevel)));
+        }
+    }
     if (extra != NULL && extra->matchLevel)
     {
         s32 best = 0, playerLevel = Tourmaline_GetPlayerMaxLevel(), up;
@@ -226,6 +395,16 @@ void Tourmaline_FinishTrainerParty(struct Pokemon *party, const struct Trainer *
         SetMonData(&party[i], MON_DATA_MAX_HP, &maxHp);
         SetMonData(&party[i], MON_DATA_HP, &hp);
     }
+    if (extra != NULL)
+        PickLead(party, states, extra->lead);
+}
+
+// "Victory Music:", 0 = none
+u16 Tourmaline_GetOwnVictoryMusic(u16 trainerId)
+{
+    const struct TrainerExtra *extra = GetTrainerExtra(0);
+
+    return extra != NULL && trainerId == TRAINER_BATTLE_PARAM.opponentA ? extra->victoryMusic : 0;
 }
 
 void Tourmaline_HealBeforeTrainer(void)
@@ -246,6 +425,8 @@ void Tourmaline_HealAfterTrainer(void)
     {
         const struct TrainerExtra *extra = GetTrainerExtra(i);
 
+        if (extra != NULL && extra->winFlag != 0)
+            FlagSet(extra->winFlag);
         if (extra != NULL && extra->healAfter)
             HealPlayerParty();
     }
@@ -280,6 +461,7 @@ void Tourmaline_KeepTrainerMonHp(u32 battler, struct Pokemon *mon, u32 hp)
 // ---------------------------------------------------------------- the texts
 
 static const u8 sText_Boost[] = _("{TM_DE}{B_SCR_NAME_WITH_PREFIX} is brimming\nwith power!${B_SCR_NAME_WITH_PREFIX} strotzt\nvor Kraft!");
+static const u8 sText_Immune[] = _("{TM_DE}It is not impressed\nby that at all!$Davon lässt es sich\nnicht beeindrucken!");
 static const u8 sText_Type[] = _("{TM_DE}{B_SCR_NAME_WITH_PREFIX} is\nof the {B_BUFF1} type!${B_SCR_NAME_WITH_PREFIX} hat\nden Typ {B_BUFF1}!");
 static const u8 sText_Types[] = _("{TM_DE}{B_SCR_NAME_WITH_PREFIX} is of the\n{B_BUFF1} and {B_BUFF2} types!${B_SCR_NAME_WITH_PREFIX} hat die\nTypen {B_BUFF1} und {B_BUFF2}!");
 static const u8 sText_Phase[] = _("{TM_DE}{B_SCR_NAME_WITH_PREFIX} is getting\nserious now!${B_SCR_NAME_WITH_PREFIX} macht\njetzt Ernst!");
@@ -339,7 +521,14 @@ static void UseBossText(u32 battler)
 
 static bool32 HasEvent(const struct TrainerEvent *event)
 {
-    return event != NULL && (event->effectCount != 0 || event->text != NULL);
+    if (event == NULL)
+        return FALSE;
+    for (u32 i = 0; i < ARRAY_COUNT(event->stages); i++)
+    {
+        if (event->stages[i] != 0)
+            return TRUE;
+    }
+    return event->effectCount != 0 || event->text != NULL || event->moves[0] != MOVE_NONE || event->ability != ABILITY_NONE || event->music != 0;
 }
 
 static void StartEvent(u32 battler, const struct TrainerEvent *event, const u8 *text, u32 anim)
@@ -681,18 +870,23 @@ void BS_TourmalineTrainerMoveAnim(void)
 bool32 Tourmaline_TryTrainerMonBoosts(u32 battler)
 {
     struct TrainerMonState *state = GetState(battler);
-    const struct TrainerMonBoosts *boosts;
+    const struct TrainerMonBoosts *boosts = state != NULL ? state->boosts : NULL;
+    const struct TrainerExtra *extra;
+    s8 stages[7] = {0};
 
-    if (state == NULL || !IsBattlerAlive(battler))
+    if (!IsTrainerFight() || BattlerIsPlayer(battler) || IsOnPlayerSide(battler) || !IsBattlerAlive(battler))
         return FALSE;
-    boosts = state->boosts;
-    if (boosts == NULL || (state->boosted && boosts->once))
-        return FALSE;
-    state->boosted = TRUE;
-    if (!AddEventStages(battler, boosts->stages))
+    if (boosts != NULL && state->boosted && boosts->once)
+        boosts = NULL;
+    extra = GetTrainerExtra(GetOpponent(battler));
+    for (u32 i = 0; i < ARRAY_COUNT(stages); i++)
+        stages[i] = (boosts != NULL ? boosts->stages[i] : 0) + (extra != NULL ? extra->teamBoosts[i] : 0);
+    if (boosts != NULL)
+        state->boosted = TRUE;
+    if (!AddEventStages(battler, stages))
         return FALSE;
     gBattleScripting.battler = battler;
-    gTmBossMessage = boosts->text != NULL ? boosts->text : sText_Boost;
+    gTmBossMessage = boosts != NULL && boosts->text != NULL ? boosts->text : sText_Boost;
     BattleScriptCall(BattleScript_TourmalineTrainerBoost);
     return TRUE;
 }
@@ -713,6 +907,44 @@ bool32 Tourmaline_TryTrainerStart(void)
         }
     }
     return FALSE;
+}
+
+// what a beaten Pokémon has left behind for the one that comes after it
+static bool32 StartLegacy(u32 battler)
+{
+    u32 trainer = GetBattlerTrainer(battler);
+
+    for (u32 slot = 0; slot < PARTY_SIZE; slot++)
+    {
+        struct TrainerMonState *state = &sMons[trainer][slot];
+        struct Pokemon *mon = &gParties[trainer][slot];
+
+        if (state->extra == NULL || state->legacyDone || !HasEvent(state->extra->legacy) || slot == gBattlerPartyIndexes[battler]
+         || GetMonData(mon, MON_DATA_HP) != 0 || (!sTest && state->personality != GetMonData(mon, MON_DATA_PERSONALITY)))
+            continue;
+        state->legacyDone = TRUE;
+        StartEvent(battler, state->extra->legacy, state->extra->legacy->text, 0);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+// all others have been beaten (a team of one has no last Pokémon)
+static bool32 IsLastOfTeam(u32 battler)
+{
+    u32 trainer = GetBattlerTrainer(battler), beaten = 0;
+
+    for (u32 slot = 0; slot < PARTY_SIZE; slot++)
+    {
+        struct Pokemon *mon = &gParties[trainer][slot];
+
+        if (slot == gBattlerPartyIndexes[battler] || GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
+            continue;
+        if (GetMonData(mon, MON_DATA_HP) != 0)
+            return FALSE;
+        beaten++;
+    }
+    return beaten != 0;
 }
 
 // DoSwitchInEvents, for the same battler until it returns FALSE
@@ -746,6 +978,33 @@ bool32 Tourmaline_TryTrainerMonEntry(u32 battler)
             }
         }
     }
+    if (IsTrainerFight() && IsBattlerAlive(battler) && !IsOnPlayerSide(battler))
+    {
+        const struct TrainerExtra *trainer = GetTrainerExtra(GetOpponent(battler));
+        u32 opponent = GetOpponent(battler);
+
+        if (sEntryStep < 2)
+            sEntryStep = 2;
+        if (sEntryStep == 2)
+        {
+            sEntryStep++;
+            if (StartLegacy(battler))
+            {
+                sEntryStep--; // there may be another one
+                return TRUE;
+            }
+        }
+        if (sEntryStep == 3)
+        {
+            sEntryStep++;
+            if (trainer != NULL && HasEvent(trainer->final) && !(sFinal & (1u << opponent)) && IsLastOfTeam(battler))
+            {
+                sFinal |= 1u << opponent;
+                StartEvent(battler, trainer->final, trainer->final->text, 0);
+                return TRUE;
+            }
+        }
+    }
     sEntryStep = 0;
     return FALSE;
 }
@@ -757,9 +1016,13 @@ s32 Tourmaline_LastStandAdjustDamage(u32 battler, s32 damage)
     struct TrainerMonState *state;
     s32 hp = gBattleMons[battler].hp;
 
-    if (damage <= 0 || hp == 0 || damage < hp)
+    if (damage <= 0 || hp == 0)
         return damage;
     state = GetState(battler);
+    if (state != NULL && state->extra != NULL && state->extra->damageCap != 0)
+        damage = min(damage, max(1, gBattleMons[battler].maxHP * state->extra->damageCap / 100));
+    if (damage < hp)
+        return damage;
     if (state == NULL || state->extra == NULL || !state->extra->lastStand)
         return damage;
     if (!state->stood)
@@ -805,6 +1068,52 @@ bool32 Tourmaline_TrainerMonEventPending(void)
     return FALSE;
 }
 
+static bool32 IsDue(u32 everyTurns, u16 *lastTurn)
+{
+    if (everyTurns == 0 || *lastTurn == gBattleTurnCounter || gBattleTurnCounter == 0 || gBattleTurnCounter % everyTurns != 0)
+        return FALSE;
+    *lastTurn = gBattleTurnCounter;
+    return TRUE;
+}
+
+// at the end of a turn, until it returns FALSE: "Every ...:" of the trainer and of the Pokémon
+bool32 Tourmaline_TrainerTurnEventPending(void)
+{
+    if (gBattleOutcome != 0 || !IsTrainerFight())
+        return FALSE;
+    for (u32 battler = 0; battler < gBattlersCount; battler++)
+    {
+        struct TrainerMonState *state = GetState(battler);
+        const struct TrainerExtra *trainer;
+
+        if (IsOnPlayerSide(battler) || !IsBattlerAlive(battler))
+            continue;
+        trainer = GetTrainerExtra(GetOpponent(battler));
+        if (trainer != NULL && HasEvent(trainer->every) && IsDue(trainer->everyTurns, &sEveryTurn[GetOpponent(battler)]))
+        {
+            StartEvent(battler, trainer->every, trainer->every->text, 0);
+            return TRUE;
+        }
+        if (state != NULL && state->extra != NULL && HasEvent(state->extra->every) && IsDue(state->extra->everyTurns, &state->everyTurn))
+        {
+            StartEvent(battler, state->extra->every, state->extra->every->text, 0);
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+// "Immune:"
+bool32 Tourmaline_TrainerMonIsImmune(u32 battler, u32 immunity)
+{
+    const struct TrainerMonExtra *extra = GetExtra(battler);
+
+    if (extra == NULL || !(extra->immune & immunity))
+        return FALSE;
+    gTmBossMessage = sText_Immune;
+    return TRUE;
+}
+
 // ---------------------------------------------------------------- after the battle
 
 // "Exp:" of the trainer of the Pokémon that has just been beaten
@@ -814,7 +1123,7 @@ u32 Tourmaline_AdjustTrainerExp(u32 fainted, u32 exp)
 
     if (IsOnPlayerSide(fainted))
         return exp;
-    extra = GetTrainerExtra(GetBattlerTrainer(fainted) == B_TRAINER_OPPONENT_B ? 1 : 0);
+    extra = GetTrainerExtra(GetOpponent(fainted));
     if (extra != NULL && extra->exp != 0)
         exp = max(1, exp * extra->exp / 100);
     return exp;
