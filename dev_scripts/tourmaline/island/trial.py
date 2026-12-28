@@ -122,7 +122,8 @@ def house(R):
 
 @@_EventScript_SilvanLater::
 	call_if_unset FLAG_RECEIVED_TOTEM_EGG, @@_EventScript_SilvanHasEgg
-''' + say('SILVAN', 'Later') + HEAL_HERE + '	release\n	end\n' + r'''
+	goto_if_lt VAR_CORALIA_DREAM, 5, @@_EventScript_SilvanMist
+''' + say('SILVAN', 'Later') + HEAL_HERE + '	release\n	end\n\n@@_EventScript_SilvanMist::\n' + say('SILVAN', 'Mist') + HEAL_HERE + '	release\n	end\n' + r'''
 @@_EventScript_SilvanHasEgg::
 ''' + say('SILVAN', 'KeptEgg') + r'''	closemessage
 	call Mossgrove_TrialWoods_EventScript_GetEgg
@@ -141,6 +142,8 @@ def house(R):
     ('Passed', "Wonderful! You and your team have grown together like ivy and oak.\\pLet me take care of your POKéMON.", "Wunderbar! Du und dein Team, ihr seid zusammengewachsen wie Efeu und Eiche.\\pLass mich deine POKéMON versorgen."),
     ('Follow', "The way is open: my two TANGELA are leaving the entrance in the EAST right now.\\pI'll go ahead. Meet me in the BLOSSOM WOODS!", "Der Weg ist frei: Meine beiden TANGELA geben gerade den Eingang im OSTEN frei.\\pIch gehe schon vor. Wir treffen uns im BLÜTENWALD!"),
     ('KeptEgg', "Good to see you! I've been looking after something for you: the egg LILLIGANT has left. It belongs to you!", "Schön, dass du da bist! Ich habe auf etwas für dich aufgepasst: das Ei, das DRESSELLA zurückgelassen hat. Es gehört dir!"),
+    ('Mist', "Quick, close the door! The mist out there… One of my TANGELA lay down in it and began to snore.\\pBut you're still on your feet! It's the scent of the offering that protects you. Look for SERICA at the WELL. I'll heal your team until then.",
+     "Schnell, Tür zu! Dieser Nebel da draußen… Eins meiner TANGELA hat sich hineingelegt und gleich geschnarcht.\\pAber du bist noch auf den Beinen! Der Duft der Opfergabe schützt dich. Such SERICA am BRUNNEN. Ich heile noch schnell dein Team."),
     ('Later', "LILLIGANT still dances through the woods at dawn. I think it's thinking of you.\\pThe GYM in the village has opened again, by the way. SERICA only lets in who has passed my trial. And now hold still, I'll heal your team.",
      "DRESSELLA tanzt noch immer jeden Morgen durch den Wald. Ich glaube, es denkt an dich.\\pÜbrigens: Die ARENA im Dorf hat wieder geöffnet. SERICA lässt nur hinein, wer meine Prüfung bestanden hat. Und jetzt stillhalten, ich heile dein Team."),
 ])
@@ -597,6 +600,9 @@ def woods(R):
 	lockall
 	msgbox @@_Text_TotemLost, MSGBOX_DEFAULT
 	closemessage
+	playfanfare MUS_HEAL
+	special HealPlayerParty
+	waitfanfare
 	call @@_EventScript_TotemLeaves
 	releaseall
 	end
@@ -692,7 +698,7 @@ TEXTS = [
     ('Rustling', "The ground trembles… Petals are flying in from everywhere!", "Der Boden bebt… Von überall her fliegen Blüten heran!"),
     ('TotemAppears', "TOTEM LILLIGANT dances out of the sea of blossoms and challenges you!", "TOTEM-DRESSELLA tanzt aus dem Blütenmeer und fordert dich heraus!"),
     ('TotemBeaten', "LILLIGANT curtsies to you. You have passed its trial!", "DRESSELLA macht einen Knicks vor dir. Du hast seine Prüfung bestanden!"),
-    ('TotemLost', "LILLIGANT turns away and vanishes among the blossoms.\\pBut the scent still hangs in the air…", "DRESSELLA wendet sich ab und verschwindet zwischen den Blüten.\\pDoch der Duft hängt noch in der Luft…"),
+    ('TotemLost', "LILLIGANT turns away and vanishes among the blossoms.\\pBut the scent still hangs in the air. It wraps your POKéMON and gives them new strength!", "DRESSELLA wendet sich ab und verschwindet zwischen den Blüten.\\pDoch der Duft hängt noch in der Luft. Er hüllt deine POKéMON ein und gibt ihnen neue Kraft!"),
     ('YouDidIt', "I saw everything! LILLIGANT hasn't danced like that for years!\\p{PLAYER}, you've passed the TRIAL OF THE GRASS! Please take this. It was lying among the petals.",
      "Ich habe alles gesehen! So hat DRESSELLA seit Jahren nicht mehr getanzt!\\p{PLAYER}, du hast die PFLANZEN-PRÜFUNG bestanden! Nimm das hier. Es lag zwischen den Blütenblättern."),
     ('BasketBack', "The BASKET and what is left of the ingredients stay here with me. The woods will need them for the next one who comes.", "Den KORB und die restlichen Zutaten bekomme ich zurück. Die braucht der Wald für den Nächsten, der kommt."),
@@ -703,8 +709,8 @@ TEXTS = [
     ('EggToPC', "Your team is full. The EGG was sent to a BOX in the PC.", "Dein Team ist voll. Das EI wurde in eine BOX im PC geschickt."),
     ('EggNoRoom', "Oh, you have no room for it, neither in your team nor in your BOXES. I'll keep the EGG warm at my place. Come and get it!", "Oh, du hast ja gar keinen Platz, weder im Team noch in den BOXEN. Ich halte das EI bei mir zu Hause warm. Hol es dir dort ab!"),
     ('EggGift', "It has entrusted its child to you. Carry it with you, then it'll hatch some day. Something very special must be in there!", "Es hat dir sein Kind anvertraut. Trag es bei dir, dann schlüpft es eines Tages. Da steckt bestimmt etwas ganz Besonderes drin!"),
-    ('Farewell', "And one more thing: SERICA, the LEADER of the GYM in MOSSGROVE, is back. She only opens her door to those who have passed this trial. So to you!\\pI'm going home now. You're always welcome at my place!",
-     "Und noch etwas: SERICA, die LEITERIN der ARENA von MOOSHAIN, ist zurück. Sie öffnet ihre Tür nur denen, die diese Prüfung bestanden haben. Also dir!\\pIch gehe jetzt nach Hause. Bei mir bist du immer willkommen!"),
+    ('Farewell', "And one more thing: SERICA, the LEADER of the GYM in MOSSGROVE, only opens her door to those who have passed this trial. So to you! She must be on her way home by now.\\pHm… Can you feel that? The wind from the village smells of nothing at all. How strange. I'm going home to close my shutters. You're always welcome at my place!",
+     "Und noch etwas: SERICA, die LEITERIN der ARENA von MOOSHAIN, öffnet ihre Tür nur denen, die diese Prüfung bestanden haben. Also dir! Sie müsste schon auf dem Heimweg sein.\\pHm… Merkst du das? Der Wind vom Dorf her riecht nach gar nichts. Wie seltsam. Ich gehe nach Hause und mache die Läden zu. Bei mir bist du immer willkommen!"),
     ('AltarDone', "The bowl is empty. A single petal lies in it. It smells of summer.", "Die Schale ist leer. Nur ein einzelnes Blütenblatt liegt darin. Es duftet nach Sommer."),
 ]
 GATE_SCRIPT = r'''

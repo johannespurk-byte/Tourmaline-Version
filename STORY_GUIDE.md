@@ -24,10 +24,11 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 
 ### Kapitel 1: Der Traum
 
-1. **Dein Albtraum:** Ein riesiger dunkler Schatten hält dich fest (**ENDYNALOS**, der Name fällt erst in Kapitel 7). Dann rettet dich ein warmes Licht: ein König auf einem weißen Ross, um den herum Blumen blühen (**CORONOSPA**).
+1. **Dein Albtraum:** Ein riesiger dunkler Schatten hält dich fest (**ENDYNALOS**, der Name fällt erst in Kapitel 8). Dann rettet dich ein warmes Licht: ein König auf einem weißen Ross, um den herum Blumen blühen (**CORONOSPA**).
 2. **Dein Zimmer:** Du wachst auf. Auf dem Computer liegt eine Mail von PROF. ZEDER.
 3. **Küche:** Frühstück mit MAMA und PAPA. MAMA schenkt dir die **TURBOTRETER** (rennen mit B). PAPA flüstert dir den Geheimcode `BEGINNING` zu.
-4. **Vor der Tür** holt dich LINNEA ab. Ihr geht zusammen ins **LABOR**.
+4. **Vor der Tür** holt dich LINNEA ab. Am Brunnen schenkt sie dir das **Freundschaftsband**: Damit ist ein Pokémon sofort so zutraulich wie möglich. Es wird nicht verbraucht und gilt für alle Pokémon. Wer im Spiel schon weiter ist, bekommt es, sobald er wieder mit LINNEA spricht (MOOSHAIN, Lagerfeuer oder PALMERA).
+5. Ihr geht zusammen ins **LABOR**.
 
 ### Kapitel 2: Dein Partner
 
@@ -49,11 +50,12 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 
 - **ENECO ist weg:** Sobald die Wege offen sind, fehlt das ENECO aus dem Dorf. Es sitzt zitternd neben dem Baumstumpf auf dem INSELPFAD. Zeig ihm den Weg, dann schenkt dir das Mädchen im Dorf einen **Seidenschal**.
 - **KRABBY-RENNEN:** jeden Tag einmal am Strand im Süden, kostenlos. Tippe auf SCHERO, BLUBBER oder FLITZ. Richtig: 3 EP-Bonbons S, falsch: ein Tafelwasser.
-- **Das LOGBUCH von HEDDA**, der ersten Leuchtturmwärterin. Vier Seiten liegen auf der Insel: im **Treibholz** am Strand im Westen, im **Baumstumpf** auf dem INSELPFAD, im **Brunnen** von MOOSHAIN und im Boot **MEERSCHAUM II** am LEUCHTTURMWEG. Hast du alle vier, schenkt dir OLE nach Kapitel 6 eine **Muschelglocke**.
+- **Das LOGBUCH von HEDDA**, der ersten Leuchtturmwärterin. Vier Seiten liegen auf der Insel: im **Treibholz** am Strand im Westen, im **Baumstumpf** auf dem INSELPFAD, im **Brunnen** von MOOSHAIN und im Boot **MEERSCHAUM II** am LEUCHTTURMWEG. Hast du alle vier, schenkt dir OLE nach Kapitel 7 eine **Muschelglocke**.
 
 ### Kapitel 3: MOOSHAIN
 
 1. Über den **INSELPFAD** nach Norden und dann nach Osten: fünf Trainer.
+   - **Der kahle Kreis:** Auf der Wiese in der Mitte ruft dich CORVIN zu sich. In einem kreisrunden Fleck sind alle Blumen verschwunden. Dein Starter geht hinein, und sie blühen wieder, wie bei dem König aus deinem Traum. CORVIN gibt dir **2 Hyperheiler** und will nicht, dass LINNEA davon erfährt.
 2. In **MOOSHAIN** steht CORVIN vor der geschlossenen ARENA. Er heilt zuerst dein Team, dann kommt der **Kampf gegen CORVIN**. Sein Starter hat eine **Phase**: Ist er angeschlagen, kommt „Plan B“, und er landet leichter Volltreffer.
 3. LINNEA hat auf dich gewettet und schenkt dir das **PokéVial**: Es heilt dein Team überall, so oft du willst. Hast du verloren, gibt CORVIN es dir später.
 4. Rede mit allen im Dorf: **Überreste** bei der Oma, Heilpuder im Kräuterladen, Schutz im MARKT, jeden Tag Beeren.
@@ -66,9 +68,17 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 3. Dort findest du die sechs Zutaten und rufst das **Totem-Dressella** (Lösung in [Abschnitt 2](#die-pflanzen-prüfung-im-blütenwald)).
 4. Belohnung: ein **Blattstein** und das **EI des TOTEMS**. Daraus schlüpft ein **schillerndes Lilminip**. Ist kein Platz im Team und in den Boxen, hebt SILVAN es zu Hause auf.
 
-### Kapitel 5: SERICA und der SEIDEN-ORDEN
+### Kapitel 5: Der Traumfänger
 
-1. SERICA ist zurück, die **ARENA VON MOOSHAIN** ist offen (Typ Käfer, Weg in [Abschnitt 2](#die-arena-von-mooshain)).
+1. Kommst du nach dem Totem zurück nach **MOOSHAIN**, liegt dort dichter Nebel, und das ganze Dorf schläft im Stehen. Nur wer bei geschlossenen Läden im Haus saß, ist wach. Dich schützt der Duft der Opfergabe. Du kannst dir von jedem Schläfer anhören, was er träumt.
+2. Am **Brunnen** in der Dorfmitte: LINNEA schläft und murmelt von jemandem, der sie anschaut. CORVIN hält sich mit Zählen wach. **SERICA** ist die ganze Nacht nach Hause gelaufen. Sie will einen **TRAUMFÄNGER** weben und braucht dafür zwei Dinge (Lösung in [Abschnitt 2](#der-traumfänger)): einen **RING** aus altem Holz und eine **FEDER**.
+3. Bring ihr beides. Der TRAUMFÄNGER zeigt auf den Brunnen. Ruf hinein: **Kampf gegen das Albtraum-Traunfugil.** Verlierst du, heilt SERICA dein Team, und du versuchst es noch einmal.
+4. Das Traunfugil ist nicht böse. Es hat nächtelang die Albträume des Dorfs geschluckt, damit die Kinder schlafen können, bis einer zu groß war: Aus seiner Kette fällt eine **schwarze Perle**. SERICA erzählt, dass die Leute auch auf dem Festland um drei Uhr nachts hochschrecken. LINNEA lügt über ihren Traum, die Wahrheit kommt in Kapitel 8 heraus.
+5. Belohnung: **3 Traumbälle**. Der Nebel ist weg, alle sind wach, und SERICA öffnet die ARENA.
+
+### Kapitel 6: SERICA und der SEIDEN-ORDEN
+
+1. Die **ARENA VON MOOSHAIN** ist offen (Typ Käfer, Weg in [Abschnitt 2](#die-arena-von-mooshain)).
 2. **Sechs Trainer** halten je einen Faden des Vorhangs. Alle sechs musst du besiegen.
 3. **Kampf gegen SERICA.** Der Kampf beginnt mit einem Klebenetz auf deiner Seite: Eingewechselte Pokémon werden langsamer. Feuer, Flug und Gestein helfen. Ihr Vivillon hat eine eigene **Phase**: Ist es angeschlagen, heilt es sich etwas und wird zäher oder schneller. Eine Mega-Entwicklung gibt es nur in Extrem.
 4. Belohnung: der **SEIDEN-ORDEN** (getauschte Pokémon gehorchen bis Lv. 20, ZERSCHNEIDER geht außerhalb von Kämpfen) und **TM51 Seidenfalle**.
@@ -77,7 +87,7 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 
 **Freiwilliger Kampf: RABAN.** Der alte Schnitzer in MOOSHAIN ist CORVINS Großvater und hat die ARENA früher geleitet. Mit dem Orden in der Tasche fordert er dich heraus (lauter alte Vögel, Signature Panzaeron). Belohnung: ein **Spitzer Schnabel**.
 
-### Kapitel 6: Der Leuchtturm
+### Kapitel 7: Der Leuchtturm
 
 1. Vor der ARENA wartet LINNEA: Das Licht am Leuchtturm brennt seit gestern am hellen Tag. Die WINGULL fliegen im Kreis.
 2. Am Ende des **LEUCHTTURMWEGS** ist die Tür zu. Der Wärter OLE macht nicht auf, nur sein VOLBEAT ist zu hören. **Kampf gegen LINNEA** (ihr Schlapor heilt sich in seiner Phase und wird schneller oder stärker), danach schenkt sie dir eine **Sanftglocke**, und ein greller Blitz lässt das Schloss aufspringen.
@@ -87,7 +97,7 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 6. HELIO hat den Kellerschlüssel verloren. Im **Keller** ist OLE frei. Er schenkt dir eine **Großlinse**. Hinter den Kisten liegt der **Starmienit**.
 7. TEAM LICHT hat nach der alten **Seekarte** gefragt. Sie hängt im LABOR.
 
-### Kapitel 7: Die gestohlene Karte
+### Kapitel 8: Die gestohlene Karte
 
 1. **LABOR:** zu spät, die alte Seekarte ist gestohlen. Sie zeigt den einzigen Weg aufs Festland und **18 seltsame Zeichen**. CORVIN ist den Dieben schon nach.
 2. **Strand im Westen:** CORVIN hat zwei von ihnen gestellt. **Kampf gegen STELLA.** Danach gibt es ein Sternenstück.
@@ -99,12 +109,12 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 8. **Steg am Südstrand:** Abschied von MAMA und PAPA, dann der letzte Kampf auf der Insel: **CORVIN**. Sein Lucario hat auch eine Phase, in Extrem löscht es dabei alle Wertänderungen. Belohnung: **Münzamulett**.
 9. Mit dem Boot geht es nach **PALMERA**.
 
-### Kapitel 8: Das Festland
+### Kapitel 9: Das Festland
 
 1. **PALMERA-STRAND:** Ankunft mit LINNEA und CORVIN. Fünf Trainer und viele neue Pokémon im hohen Gras. Der Matrose am Steg bringt dich jederzeit zurück zur Insel.
 2. **PALMERA:** neun Hütten, POKéMON-CENTER und MARKT. Geschenke gibt es in den Hütten 2, 4 und 8.
 3. **Noch gesperrt:** die **ARENA** (steht unter Wasser), die **TRAINERSCHULE** (Ferien), der Weg nach **Süden** (Brücke weggespült, dahinter der große Regenwald) und nach **Osten** (Sturmschäden, dahinter die Hügel).
-4. In Hütte 6 erzählt ein Sammler, dass jemand alle seine Steine kaufen wollte: „Für das ewige Licht.“
+4. In Hütte 6 erzählt ein Sammler, dass jemand alle seine Steine kaufen wollte: „Für das ewige Licht.“ Dir verkauft er alles, was Evoli und andere zum Entwickeln brauchen.
 
 **Hier endet die Geschichte im Moment.**
 
@@ -127,7 +137,16 @@ Lege die sechs Zutaten **in dieser Reihenfolge** in die Schale auf dem Altar im 
 - **Verwechselt?** Die Zutaten bleiben im Korb, du fängst an der Schale neu an.
 - **Wald verlassen:** Dann nimmt SILVAN den Korb zurück, und die Prüfung beginnt von vorn.
 - SILVAN am Eingang heilt dein Team und wiederholt den Spruch. Der steht auch auf dem Schild am Altar, das RUNA bewacht.
-- **Totem-Dressella:** Flug-Attacken reißen seine Aura auf. Es ruft nacheinander Lilminip, Wommel und Tangela. Werden sie besiegt, heilt es sich weniger. Items sind verboten. Verlierst du, kannst du es am Altar gleich noch einmal rufen.
+- **Totem-Dressella:** Flug-Attacken reißen seine Aura auf. Es ruft nacheinander Lilminip, Wommel und Tangela. Werden sie besiegt, heilt es sich weniger. Items sind verboten. Verlierst du, bleibst du im Wald, der Duft heilt dein Team, und du kannst es am Altar gleich noch einmal rufen.
+
+### Der TRAUMFÄNGER
+
+| Was | Wo | Wie |
+|---|---|---|
+| RING | der alte Schnitzer im Haus im **Nordwesten** von MOOSHAIN, neben der ARENA | Ansprechen genügt |
+| FEDER | HOOTHOOT im **Südosten** von MOOSHAIN | Seinen Ruf zweimal nachmachen: zuerst „Huu-hu. Huuuu.“ (**zweite** Antwort), dann „Huuuu. Hu. Huu-hu. Hu.“ (**dritte** Antwort). Bei einem Fehler darfst du gleich noch einmal |
+
+**Albtraum-Traunfugil:** mindestens Lv. 15, Typ Geist. Unlicht-Attacken reißen seine Aura auf, Normal- und Kampf-Attacken gehen durch es hindurch, und alle vier Runden trifft dich ein Albtraum. Es ruft Nebulak und Zwirrlicht.
 
 ### Die ARENA VON MOOSHAIN
 
@@ -173,7 +192,7 @@ In den Etagen 1, 3 und 5 steht je ein Mitglied von TEAM LICHT.
 
 ## 3. Alle Trainer
 
-„Alle“ heißt: Der Trainer hat in jeder Schwierigkeit dasselbe Team. **Fett** gedruckte Trainer haben für Normal, Schwer und Extrem eigene Teams. In Schwer haben Gegner das Level deines stärksten Pokémon, in Extrem eins mehr. Das letzte Pokémon eines Bosses ist seine Signature, in Extrem entwickelt sie sich mega. Bosse mit Phasen haben unter ihrer Tabelle eine zweite mit den **Besonderheiten im Kampf**.
+Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team. In Schwer haben Gegner das Level deines stärksten Pokémon, in Extrem eins mehr. Das letzte Pokémon eines Bosses ist seine Signature, in Extrem entwickelt sie sich mega. Bosse mit Phasen haben unter ihrer Tabelle eine zweite mit den **Besonderheiten im Kampf**.
 
 <!-- AUTO trainer -->
 #### INSEL CORALIA: das LABOR
@@ -203,19 +222,35 @@ In den Etagen 1, 3 und 5 steht je ein Mitglied von TEAM LICHT.
 
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
-| JONAS | INSELPFAD | alle | Hoothoot 7, Samurzel 8 |
-| MIRA | INSELPFAD | alle | Eneco 8, Haspiror 9 |
-| BENNO | INSELPFAD | alle | Tarundel 8, Mabula 9 |
-| LEONIE | INSELPFAD | alle | Peppeck 9, Knilz 10 |
-| HANNES | INSELPFAD | alle | Eternia-Klonkett 9, Machollo 9, Mampfaxo 10 |
+| **JONAS** | INSELPFAD | Normal | Hoothoot 7, Samurzel 8 |
+| **JONAS** | INSELPFAD | Schwer | Hoothoot 8, Eneco 8, Samurzel 9 (Sinelbeere) |
+| **JONAS** | INSELPFAD | Extrem | Hoothoot 9 (Krummlöffel), Eneco 9 (Seidenschal), Knilz 9 (Wundersaat), Samurzel 10 (Sinelbeere) |
+| **MIRA** | INSELPFAD | Normal | Eneco 8, Haspiror 9 |
+| **MIRA** | INSELPFAD | Schwer | Eneco 9, Marill 9, Haspiror 10 (Sinelbeere) |
+| **MIRA** | INSELPFAD | Extrem | Eneco 10 (Seidenschal), Marill 10 (Zauberwasser), Evoli 10 (Sinelbeere), Haspiror 11 (Pirsifbeere) |
+| **BENNO** | INSELPFAD | Normal | Tarundel 8, Mabula 9 |
+| **BENNO** | INSELPFAD | Schwer | Tarundel 9, Strawickl 9, Mabula 10 (Sinelbeere) |
+| **BENNO** | INSELPFAD | Extrem | Tarundel 10 (Silberstaub), Purmel 10 (Sinelbeere), Strawickl 10 (Pirsifbeere), Mabula 11 (Amrenabeere) |
+| **LEONIE** | INSELPFAD | Normal | Peppeck 9, Knilz 10 |
+| **LEONIE** | INSELPFAD | Schwer | Peppeck 10, Imantis 10, Knilz 11 (Sinelbeere) |
+| **LEONIE** | INSELPFAD | Extrem | Peppeck 11 (Seidenschal), Imantis 11 (Wundersaat), Bubungus 11 (Sinelbeere), Knilz 12 (Pirsifbeere) |
+| **HANNES** | INSELPFAD | Normal | Eternia-Klonkett 9, Machollo 9, Mampfaxo 10 |
+| **HANNES** | INSELPFAD | Schwer | Eternia-Klonkett 10, Kleinstein 10, Machollo 10, Mampfaxo 11 (Sinelbeere) |
+| **HANNES** | INSELPFAD | Extrem | Eternia-Klonkett 11 (Granitstein), Kleinstein 11 (Sinelbeere), Makuhita 11 (Schwarzgurt), Mampfaxo 12 (Pirsifbeere) |
 
 #### KÜSTE: der Weg zum LEUCHTTURM
 
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
-| NELE | LEUCHTTURMWEG | alle | Enton 5, Azurill 6 |
-| OLAF | LEUCHTTURMWEG | alle | Goldini 6, Krabby 7 |
-| KAI | LEUCHTTURMWEG | alle | Wingull 7, Krabbox 7, Tentacha 8 |
+| **NELE** | LEUCHTTURMWEG | Normal | Enton 5, Azurill 6 |
+| **NELE** | LEUCHTTURMWEG | Schwer | Enton 6, Felino 6, Azurill 7 (Sinelbeere) |
+| **NELE** | LEUCHTTURMWEG | Extrem | Enton 7 (Zauberwasser), Felino 7 (Schwarzgurt), Loturzel 7 (Sinelbeere), Azurill 8 (Pirsifbeere) |
+| **OLAF** | LEUCHTTURMWEG | Normal | Goldini 6, Krabby 7 |
+| **OLAF** | LEUCHTTURMWEG | Schwer | Goldini 7, Remoraid 7, Krabby 8 (Sinelbeere) |
+| **OLAF** | LEUCHTTURMWEG | Extrem | Goldini 8 (Zauberwasser), Remoraid 8 (Sinelbeere), Quapsel 8 (Pirsifbeere), Krabby 9 (Amrenabeere) |
+| **KAI** | LEUCHTTURMWEG | Normal | Wingull 7, Krabbox 7, Tentacha 8 |
+| **KAI** | LEUCHTTURMWEG | Schwer | Wingull 8, Krabbox 8, Machollo 8, Tentacha 9 (Sinelbeere) |
+| **KAI** | LEUCHTTURMWEG | Extrem | Wingull 9 (Zauberwasser), Krabbox 9 (Schattenbrille), Mantirps 9 (Sinelbeere), Tentacha 10 (Pirsifbeere) |
 
 #### MOOSHAIN: CORVIN vor der ARENA
 
@@ -248,9 +283,15 @@ In den Etagen 1, 3 und 5 steht je ein Mitglied von TEAM LICHT.
 | **SILVAN** | MOOSHAIN, Haus von SILVAN | Normal | Waumboll 13, Owei 13, Paragoni 13, Mogelbaum 14 (Sinelbeere) |
 | **SILVAN** | MOOSHAIN, Haus von SILVAN | Schwer | Waumboll 14 (Evolith), Blanas 14 (Fokusgurt), Kastadur 14 (Überreste), Tarnpignon 14 (Leben-Orb), Paragoni 14 (Expertengurt), Mogelbaum 15 (Tsitrubeere) |
 | **SILVAN** | MOOSHAIN, Haus von SILVAN | Extrem | Elfun 15 (Überreste), Lombrero 15 (Evolith), Kastadur 15 (Tsitrubeere), Tarnpignon 15 (Fokusgurt), Paragoni 15 (Expertengurt), Mogelbaum 16 (Leben-Orb) |
-| FLORA | BLÜTENWALD | alle | Hoppspross 11, Sonnkern 11, Eternia-Knospi 12 |
-| TILL | BLÜTENWALD | alle | Paras 12, Strawickl 12, Bibor 13 |
-| RUNA | BLÜTENWALD | alle | Traunfugil 12, Sesokitz 12, Hisui-Fukano 13 |
+| **FLORA** | BLÜTENWALD | Normal | Hoppspross 11, Sonnkern 11, Eternia-Knospi 12 |
+| **FLORA** | BLÜTENWALD | Schwer | Hoppspross 12, Flabébé 12, Sonnkern 12, Eternia-Knospi 13 (Sinelbeere) |
+| **FLORA** | BLÜTENWALD | Extrem | Flabébé 13 (Feendaune), Curelei 13 (Sinelbeere), Sonnflora 13 (Wundersaat), Eternia-Knospi 14 (Pirsifbeere) |
+| **TILL** | BLÜTENWALD | Normal | Paras 12, Strawickl 12, Bibor 13 |
+| **TILL** | BLÜTENWALD | Schwer | Paras 13, Strawickl 13, Nincada 13, Bibor 14 (Sinelbeere) |
+| **TILL** | BLÜTENWALD | Extrem | Paras 14 (Wundersaat), Strawickl 14 (Sinelbeere), Skaraborn 14 (Silberstaub), Bibor 15 (Pirsifbeere) |
+| **RUNA** | BLÜTENWALD | Normal | Traunfugil 12, Sesokitz 12, Hisui-Fukano 13 |
+| **RUNA** | BLÜTENWALD | Schwer | Traunfugil 13, Evoli 13, Sesokitz 13, Hisui-Fukano 14 (Sinelbeere) |
+| **RUNA** | BLÜTENWALD | Extrem | Traunfugil 14 (Bannsticker), Sesokitz 14 (Seidenschal), Absol 14 (Schattenbrille), Hisui-Fukano 15 (Sinelbeere) |
 
 **Besonderheiten im Kampf**
 
@@ -266,12 +307,24 @@ In den Etagen 1, 3 und 5 steht je ein Mitglied von TEAM LICHT.
 
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
-| LUIS | ARENA VON MOOSHAIN | alle | Smettbo 13, Wadribie 13, Yanma 14 |
-| ANNI | ARENA VON MOOSHAIN | alle | Ledyba 14, Gehweiher 14, Wommel 15 |
-| ROSALIE | ARENA VON MOOSHAIN | alle | Illumise 14, Pudox 14, Papinella 15 |
-| KURT | ARENA VON MOOSHAIN | alle | Lithomith 14, Eternia-Pionskora 14, Laukaps 15 |
-| FRIEDA | ARENA VON MOOSHAIN | alle | Toxiped 14, Nincada 14, Thermopod 15 |
-| NADJA | ARENA VON MOOSHAIN | alle | Webarak 15, Araqua 15, Spinsidias 16 (Sinelbeere) |
+| **LUIS** | ARENA VON MOOSHAIN | Normal | Smettbo 13, Wadribie 13, Yanma 14 |
+| **LUIS** | ARENA VON MOOSHAIN | Schwer | Smettbo 14, Wadribie 14, Volbeat 14, Yanma 15 (Fokusgurt) |
+| **LUIS** | ARENA VON MOOSHAIN | Extrem | Smettbo 15 (Fokusgurt), Wadribie 15 (Leben-Orb), Ninjask 15 (Expertengurt), Yanma 16 (Evolith) |
+| **ANNI** | ARENA VON MOOSHAIN | Normal | Ledyba 14, Gehweiher 14, Wommel 15 |
+| **ANNI** | ARENA VON MOOSHAIN | Schwer | Ledyba 15, Gehweiher 15, Wattzapf 15, Wommel 16 (Expertengurt) |
+| **ANNI** | ARENA VON MOOSHAIN | Extrem | Ledian 16 (Leben-Orb), Maskeregen 16 (Fokusgurt), Wattzapf 16 (Evolith), Wommel 17 (Expertengurt) |
+| **ROSALIE** | ARENA VON MOOSHAIN | Normal | Illumise 14, Pudox 14, Papinella 15 |
+| **ROSALIE** | ARENA VON MOOSHAIN | Schwer | Volbeat 15, Illumise 15, Pudox 15, Papinella 16 (Fokusgurt) |
+| **ROSALIE** | ARENA VON MOOSHAIN | Extrem | Volbeat 16 (Überreste), Illumise 16 (Tsitrubeere), Pudox 16 (Beulenhelm), Papinella 17 (Fokusgurt) |
+| **KURT** | ARENA VON MOOSHAIN | Normal | Lithomith 14, Eternia-Pionskora 14, Laukaps 15 |
+| **KURT** | ARENA VON MOOSHAIN | Schwer | Lithomith 15, Toxiped 15, Eternia-Pionskora 15, Laukaps 16 (Expertengurt) |
+| **KURT** | ARENA VON MOOSHAIN | Extrem | Lithomith 16 (Evolith), Ninjatom 16 (Fokusgurt), Eternia-Pionskora 16 (Leben-Orb), Cavalanzas 17 (Expertengurt) |
+| **FRIEDA** | ARENA VON MOOSHAIN | Normal | Toxiped 14, Nincada 14, Thermopod 15 |
+| **FRIEDA** | ARENA VON MOOSHAIN | Schwer | Toxiped 15, Nincada 15, Ledyba 15, Thermopod 16 (Expertengurt) |
+| **FRIEDA** | ARENA VON MOOSHAIN | Extrem | Toxiped 16 (Fokusgurt), Ninjask 16 (Leben-Orb), Ledian 16 (Expertengurt), Parasek 16 (Prunusbeere), Thermopod 17 (Evolith) |
+| **NADJA** | ARENA VON MOOSHAIN | Normal | Webarak 15, Araqua 15, Spinsidias 16 (Sinelbeere) |
+| **NADJA** | ARENA VON MOOSHAIN | Schwer | Webarak 16, Araqua 16, Wattzapf 16, Spinsidias 17 (Überreste) |
+| **NADJA** | ARENA VON MOOSHAIN | Extrem | Ariados 17 (Fokusgurt), Araqua 17 (Leben-Orb), Wattzapf 17 (Evolith), Spinsidias 18 (Überreste) |
 | **SERICA** | ARENA VON MOOSHAIN | Normal | Ignivor 16, Wattzapf 16, Eternia-Smettbo 16, Matrifol 16, Vivillon 17 (Sinelbeere) |
 | **SERICA** | ARENA VON MOOSHAIN | Schwer | Araqua 17 (Fokusgurt), Wattzapf 17 (Evolith), Ignivor 17 (Expertengurt), Eternia-Smettbo 17 (Prunusbeere), Matrifol 17 (Überreste), Vivillon 18 (Leben-Orb) |
 | **SERICA** | ARENA VON MOOSHAIN | Extrem | Aranestro 18 (Überreste), Wattzapf 18 (Evolith), Cavalanzas 18 (Leben-Orb), Eternia-Smettbo 18 (Expertengurt), Matrifol 18 (Prunusbeere), Vivillon 19 (Vivillonite) |
@@ -282,6 +335,8 @@ In den Etagen 1, 3 und 5 steht je ein Mitglied von TEAM LICHT.
 |---|---|---|---|
 | NADJA | Normal | vor dem Kampf | beginnt mit dem Pokémon, das am besten gegen dein erstes passt |
 | NADJA | Normal | Spinsidias | trägt eins davon: Sinelbeere, Silberstaub, Fokusband |
+| NADJA | Schwer | vor dem Kampf | beginnt mit dem Pokémon, das am besten gegen dein erstes passt |
+| NADJA | Extrem | vor dem Kampf | beginnt mit dem Pokémon, das am besten gegen dein erstes passt |
 | SERICA | Normal | Vivillon ab 50 % KP | heilt sich um 15 %, heilt seinen Status, Verteidigung +1 |
 | SERICA | Schwer | Matrifol ist besiegt | das Nächste bekommt: Verteidigung +1 |
 | SERICA | Schwer | Vivillon ab 50 % KP | heilt sich um 20 %, heilt seinen Status, Reflektor (3 Runden), Initiative +1 |
@@ -296,10 +351,10 @@ In den Etagen 1, 3 und 5 steht je ein Mitglied von TEAM LICHT.
 |---|---|---|---|
 | **LINNEA, wenn du Farnkitz hast** | LEUCHTTURMWEG | Normal | Eternia-Wablu 16, Togetic 16, Vulpix 16, Axolauer 16, Schlapor 17 (Sinelbeere) |
 | **LINNEA, wenn du Farnkitz hast** | LEUCHTTURMWEG | Schwer | Eternia-Wablu 17 (Evolith), Eternia-Waaty 17 (Fokusgurt), Vulpix 17 (Leben-Orb), Togetic 17 (Überreste), Axolauer 17 (Expertengurt), Schlapor 18 (Seidenschal) |
-| **LINNEA, wenn du Farnkitz hast** | LEUCHTTURMWEG | Extrem | Eternia-Wablu 18 (Evolith), Eternia-Waaty 18 (Fokusgurt), Vulpix 18 (Wahlschal), Togetic 18 (Überreste), Axolauer 18 (Leben-Orb), Schlapor 19 (Schlapornit) |
+| **LINNEA, wenn du Farnkitz hast** | LEUCHTTURMWEG | Extrem | Eternia-Wablu 18 (Evolith), Eternia-Waaty 18 (Fokusgurt), Vulpix 18 (Heißbrocken), Togetic 18 (Überreste), Axolauer 18 (Leben-Orb), Schlapor 19 (Schlapornit) |
 | **LINNEA, wenn du Glimmwelp hast** | LEUCHTTURMWEG | Normal | Eternia-Wablu 16, Togetic 16, Vulpix 16, Hainhorn 16, Schlapor 17 (Sinelbeere) |
 | **LINNEA, wenn du Glimmwelp hast** | LEUCHTTURMWEG | Schwer | Eternia-Wablu 17 (Evolith), Eternia-Waaty 17 (Fokusgurt), Vulpix 17 (Leben-Orb), Togetic 17 (Überreste), Hainhorn 17 (Expertengurt), Schlapor 18 (Seidenschal) |
-| **LINNEA, wenn du Glimmwelp hast** | LEUCHTTURMWEG | Extrem | Eternia-Wablu 18 (Evolith), Eternia-Waaty 18 (Fokusgurt), Vulpix 18 (Wahlschal), Togetic 18 (Überreste), Hainhorn 18 (Leben-Orb), Schlapor 19 (Schlapornit) |
+| **LINNEA, wenn du Glimmwelp hast** | LEUCHTTURMWEG | Extrem | Eternia-Wablu 18 (Evolith), Eternia-Waaty 18 (Fokusgurt), Vulpix 18 (Heißbrocken), Togetic 18 (Überreste), Hainhorn 18 (Leben-Orb), Schlapor 19 (Schlapornit) |
 | **LINNEA, wenn du Kiemling hast** | LEUCHTTURMWEG | Normal | Eternia-Wablu 16, Togetic 16, Marill 16, Reifwolf 16, Schlapor 17 (Sinelbeere) |
 | **LINNEA, wenn du Kiemling hast** | LEUCHTTURMWEG | Schwer | Eternia-Wablu 17 (Evolith), Eternia-Waaty 17 (Fokusgurt), Marill 17 (Leben-Orb), Togetic 17 (Überreste), Reifwolf 17 (Expertengurt), Schlapor 18 (Seidenschal) |
 | **LINNEA, wenn du Kiemling hast** | LEUCHTTURMWEG | Extrem | Eternia-Wablu 18 (Evolith), Eternia-Waaty 18 (Fokusgurt), Azumarill 18 (Tsitrubeere), Togetic 18 (Überreste), Reifwolf 18 (Leben-Orb), Schlapor 19 (Schlapornit) |
@@ -320,16 +375,24 @@ In den Etagen 1, 3 und 5 steht je ein Mitglied von TEAM LICHT.
 
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
-| PHILO | LEUCHTTURM, 1. Maschinen | alle | Bubungus 15, Hisui-Voltobal 15, Lichtel 16 |
-| AURORA | LEUCHTTURM, 3. Wohnung | alle | Eternia-Seemops 15, Schneppke 15, Amarino 16 |
-| LUX | LEUCHTTURM, 5. Signale | alle | Frizelbliz 16, Dartignis 16, Volbeat 17 |
+| **PHILO** | LEUCHTTURM, 1. Maschinen | Normal | Bubungus 15, Hisui-Voltobal 15, Lichtel 16 |
+| **PHILO** | LEUCHTTURM, 1. Maschinen | Schwer | Bubungus 16, Finneon 16, Hisui-Voltobal 16, Lichtel 17 (Expertengurt) |
+| **PHILO** | LEUCHTTURM, 1. Maschinen | Extrem | Bubungus 17 (Evolith), Lumineon 17 (Überreste), Hisui-Voltobal 17 (Fokusgurt), Lichtel 18 (Leben-Orb) |
+| **AURORA** | LEUCHTTURM, 3. Wohnung | Normal | Eternia-Seemops 15, Schneppke 15, Amarino 16 |
+| **AURORA** | LEUCHTTURM, 3. Wohnung | Schwer | Eternia-Seemops 16, Alola-Vulpix 16, Schneppke 16, Amarino 17 (Expertengurt) |
+| **AURORA** | LEUCHTTURM, 3. Wohnung | Extrem | Eternia-Seemops 17 (Evolith), Alola-Vulpix 17 (Fokusgurt), Frosdedje 17 (Leben-Orb), Amarino 18 (Expertengurt) |
+| **LUX** | LEUCHTTURM, 5. Signale | Normal | Frizelbliz 16, Dartignis 16, Volbeat 17 |
+| **LUX** | LEUCHTTURM, 5. Signale | Schwer | Frizelbliz 17, Dartignis 17, Luxio 17, Volbeat 18 (Überreste) |
+| **LUX** | LEUCHTTURM, 5. Signale | Extrem | Frizelbliz 18 (Evolith), Dartignis 18 (Fokusgurt), Luxio 18 (Leben-Orb), Fukano 18 (Expertengurt), Volbeat 19 (Überreste) |
 | **SOLARA** | LEUCHTTURM, Dach | Normal | Leufeo 17, Galar-Ponita 17, Eternia-Roselia 17, Sonnflora 17, Sonnfel 18 (Sinelbeere) |
 | **SOLARA** | LEUCHTTURM, Dach | Schwer | Leufeo 18 (Evolith), Galar-Ponita 18 (Fokusgurt), Eternia-Roselia 18 (Leben-Orb), Tropius 18 (Tsitrubeere), Sonnflora 18 (Expertengurt), Sonnfel 19 (Überreste) |
 | **SOLARA** | LEUCHTTURM, Dach | Extrem | Qurtel 19 (Überreste), Tropius 19 (Tsitrubeere), Psiana 19 (Leben-Orb), Eternia-Roselia 19 (Evolith), Sonnflora 19 (Expertengurt), Sonnfel 20 (Solrockite) |
 | **HELIO** | LEUCHTTURM, Dach | Normal | Lampi 18, Elekid 18, Magnetilo 18, Resladero 18, Raichu 19 (Sinelbeere) |
 | **HELIO** | LEUCHTTURM, Dach | Schwer | Lampi 19 (Evolith), Elekid 19 (Fokusgurt), Magnetilo 19 (Leben-Orb), Sterndu 19 (Zauberwasser), Resladero 19 (Spitzer Schnabel), Raichu 20 (Expertengurt) |
 | **HELIO** | LEUCHTTURM, Dach | Extrem | Lanturn 20 (Überreste), Elekid 20 (Evolith), Magnetilo 20 (Fokusgurt), Starmie 20 (Leben-Orb), Resladero 20 (Expertengurt), Raichu 21 (Raichunit X) |
-| STELLA | STRAND CORALIA, Westen | alle | Piepi 17, Sterndu 17, Eguana 18 |
+| **STELLA** | STRAND CORALIA, Westen | Normal | Piepi 17, Sterndu 17, Eguana 18 |
+| **STELLA** | STRAND CORALIA, Westen | Schwer | Piepi 18, Sterndu 18, Psiana 18, Eguana 19 (Expertengurt) |
+| **STELLA** | STRAND CORALIA, Westen | Extrem | Piepi 19 (Evolith), Starmie 19 (Leben-Orb), Psiana 19 (Expertengurt), Elezard 20 (Fokusgurt) |
 
 **Besonderheiten im Kampf**
 
@@ -351,6 +414,8 @@ In den Etagen 1, 3 und 5 steht je ein Mitglied von TEAM LICHT.
 | HELIO | Extrem | Raichu ab 25 % KP | Gewitter (3 Runden), Angriff +1, Verteidigung -1, Sp.-Verteidigung -1 |
 | HELIO | Extrem | Raichu würde besiegt | hält einmal mit 1 KP stand |
 | STELLA | Normal | vor dem Kampf | der Zufall entscheidet, wer beginnt |
+| STELLA | Schwer | vor dem Kampf | der Zufall entscheidet, wer beginnt |
+| STELLA | Extrem | vor dem Kampf | der Zufall entscheidet, wer beginnt |
 
 #### MOOSHAIN: RABAN, der Großvater von CORVIN
 
@@ -403,7 +468,7 @@ In den Etagen 1, 3 und 5 steht je ein Mitglied von TEAM LICHT.
 | **CORVIN, wenn du Glimmwelp hast** | STRAND CORALIA, Süden | Schwer | Kranoviz 20 (Evolith), Hunduster 20 (Fokusgurt), Stollunior 20 (Expertengurt), Zobiris 20 (Überreste), Axolauer 20 (Zauberwasser), Lucario 21 (Leben-Orb) |
 | **CORVIN, wenn du Glimmwelp hast** | STRAND CORALIA, Süden | Extrem | Kranoviz 21 (Evolith), Hundemon 21 (Leben-Orb), Metang 21 (Überreste), Absol 21 (Fokusgurt), Axolauer 21 (Expertengurt), Lucario 22 (Lucarionit) |
 | **CORVIN, wenn du Kiemling hast** | STRAND CORALIA, Süden | Normal | Kranoviz 19, Hunduster 19, Stollunior 19, Hainhorn 19, Lucario 20 (Tsitrubeere) |
-| **CORVIN, wenn du Kiemling hast** | STRAND CORALIA, Süden | Schwer | Kranoviz 20 (Evolith), Hunduster 20 (Fokusgurt), Stollunior 20 (Expertengurt), Zobiris 20 (Überreste), Hainhorn 20 (Wundersaat), Lucario 21 (Leben-Orb) |
+| **CORVIN, wenn du Kiemling hast** | STRAND CORALIA, Süden | Schwer | Kranoviz 20 (Evolith), Hunduster 20 (Fokusgurt), Stollunior 20 (Expertengurt), Zobiris 20 (Überreste), Hainhorn 20 (Krummlöffel), Lucario 21 (Leben-Orb) |
 | **CORVIN, wenn du Kiemling hast** | STRAND CORALIA, Süden | Extrem | Kranoviz 21 (Evolith), Hundemon 21 (Leben-Orb), Metang 21 (Überreste), Absol 21 (Fokusgurt), Hainhorn 21 (Expertengurt), Lucario 22 (Lucarionit) |
 
 **Besonderheiten im Kampf**
@@ -422,11 +487,21 @@ In den Etagen 1, 3 und 5 steht je ein Mitglied von TEAM LICHT.
 
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
-| LENI | PALMERA-STRAND | alle | Schalellos 16, Krebscorps 16, Sankabuh 17 |
-| RICO | PALMERA-STRAND | alle | Seeper 17, Eternia-Wailmer 17, Bamelin 18 |
-| MARISOL | PALMERA-STRAND | alle | Molunk 17, Lilminip 17, Choreogel 18 |
-| PEDRO | PALMERA-STRAND | alle | Garstella 17, Scampisto 17, Dratini 18 |
-| JARO | PALMERA-STRAND | alle | Muntier 18, Wagong 18, Kaumalat 19 (Sinelbeere) |
+| **LENI** | PALMERA-STRAND | Normal | Schalellos 16, Krebscorps 16, Sankabuh 17 |
+| **LENI** | PALMERA-STRAND | Schwer | Schalellos 17, Krebscorps 17, Ganovil 17, Sankabuh 18 (Expertengurt) |
+| **LENI** | PALMERA-STRAND | Extrem | Gastrodon 18 (Überreste), Krebutack 18 (Leben-Orb), Ganovil 18 (Evolith), Sankabuh 19 (Fokusgurt) |
+| **RICO** | PALMERA-STRAND | Normal | Seeper 17, Eternia-Wailmer 17, Bamelin 18 |
+| **RICO** | PALMERA-STRAND | Schwer | Seeper 18, Eternia-Wailmer 18, Mantirps 18, Bamelin 19 (Expertengurt) |
+| **RICO** | PALMERA-STRAND | Extrem | Seeper 19 (Evolith), Eternia-Wailmer 19 (Fokusgurt), Mantax 19 (Überreste), Bojelin 20 (Leben-Orb) |
+| **MARISOL** | PALMERA-STRAND | Normal | Molunk 17, Lilminip 17, Choreogel 18 |
+| **MARISOL** | PALMERA-STRAND | Schwer | Lombrero 18, Molunk 18, Lilminip 18, Choreogel 19 (Expertengurt) |
+| **MARISOL** | PALMERA-STRAND | Extrem | Lombrero 19 (Evolith), Piepi 19 (Fokusgurt), Molunk 19 (Leben-Orb), Dressella 19 (Expertengurt), Choreogel 20 (Prunusbeere) |
+| **PEDRO** | PALMERA-STRAND | Normal | Garstella 17, Scampisto 17, Dratini 18 |
+| **PEDRO** | PALMERA-STRAND | Schwer | Garstella 18, Algitt 18, Scampisto 18, Dratini 19 (Expertengurt) |
+| **PEDRO** | PALMERA-STRAND | Extrem | Garstella 19 (Evolith), Octillery 19 (Leben-Orb), Scampisto 19 (Fokusgurt), Dragonir 20 (Expertengurt) |
+| **JARO** | PALMERA-STRAND | Normal | Muntier 18, Wagong 18, Kaumalat 19 (Sinelbeere) |
+| **JARO** | PALMERA-STRAND | Schwer | Muntier 19, Wagong 19, Machollo 19, Kaumalat 20 (Leben-Orb) |
+| **JARO** | PALMERA-STRAND | Extrem | Muntier 20 (Evolith), Wagong 20 (Überreste), Maschock 20 (Fokusgurt), Arpeggon 20 (Leben-Orb), Knarksel 21 (Expertengurt) |
 
 **Besonderheiten im Kampf**
 
@@ -434,6 +509,8 @@ In den Etagen 1, 3 und 5 steht je ein Mitglied von TEAM LICHT.
 |---|---|---|---|
 | JARO | Normal | vor dem Kampf | beginnt mit dem Pokémon, das am besten gegen dein erstes passt |
 | JARO | Normal | Kaumalat | trägt eins davon: Tsitrubeere, Drachenzahn, Pudersand |
+| JARO | Schwer | vor dem Kampf | beginnt mit dem Pokémon, das am besten gegen dein erstes passt |
+| JARO | Extrem | vor dem Kampf | beginnt mit dem Pokémon, das am besten gegen dein erstes passt |
 <!-- ENDE trainer -->
 
 ## 4. Raids
@@ -693,6 +770,22 @@ Totem-Dressella: die erste Totem-Prüfung im BLÜTENWALD.
 | Reißt die Aura auf | Attacken vom Typ Flug |
 | KP | 150 % |
 
+#### Albtraum-Traunfugil
+
+Albtraum-Traunfugil: kein echtes Totem. Es sitzt im Brunnen von MOOSHAIN und hat zu viele Albträume geschluckt.
+
+|  |  |
+|---|---|
+| Ort | nur in der Geschichte |
+| Orden | 0 |
+| Level | wie dein stärkstes Pokémon, mindestens 15 |
+| Wann | immer |
+| Attacken | Bürde, Psystrahl, Konfusstrahl, Erstauner |
+| Trägt | Sinelbeere |
+| Helfer | Nebulak, Zwirrlicht |
+| Reißt die Aura auf | Attacken vom Typ Unlicht |
+| KP | 160 % |
+
 #### Totem-Gengar
 
 Totem-Gengar in der Finsternis. Ruft Alpollo, Traunfugil und Zobiris (mit Strolch). Licht (Fee) reißt seine Aura auf.
@@ -798,6 +891,7 @@ Totem-Frosdedje in der gefrorenen Halle. Trifft hart, hält wenig aus und versch
 | Ort | Item | Wie | Feld x, y |
 |---|---|---|---|
 | INSEL CORALIA | Pokéball | liegt da | 5, 15 |
+| INSEL CORALIA | Friendship Band | Geschenk | – |
 | INSEL CORALIA | Seidenschal | Geschenk | – |
 | INSEL CORALIA, Haus 1 | 5× Sinelbeere | Geschenk | – |
 | INSEL CORALIA, Haus 2 | 3× Trank | Geschenk | – |
@@ -820,12 +914,14 @@ Totem-Frosdedje in der gefrorenen Halle. Trifft hart, hält wenig aus und versch
 | INSELPFAD | Wundersaat | liegt da | 54, 29 |
 | INSELPFAD | Kingdranite | liegt da | 50, 3 |
 | INSELPFAD | Äther | unsichtbar | 25, 11 |
+| INSELPFAD | 2× Hyperheiler | Geschenk | – |
 | LEUCHTTURMWEG | Netzball | liegt da | 4, 38 |
 | LEUCHTTURMWEG | Sonderbonbon | liegt da | 37, 16 |
 | LEUCHTTURMWEG | Zauberwasser | liegt da | 38, 40 |
 | LEUCHTTURMWEG | Herzschuppe | unsichtbar | 28, 44 |
 | LEUCHTTURMWEG | Sanftglocke | Geschenk | – |
 | MOOSHAIN | PokéVial | Geschenk | – |
+| MOOSHAIN | 3× Traumball | Geschenk | – |
 | MOOSHAIN | Sinelbeere oder Pirsifbeere oder Jonagobeere | Geschenk, jeden Tag eins | – |
 | MOOSHAIN, Haus des Schnitzers | Spitzer Schnabel | Geschenk | – |
 | MOOSHAIN, Haus der Oma | Überreste | Geschenk | – |
@@ -865,6 +961,7 @@ Dazu kommen: das PokéVial (MOOSHAIN, Kapitel 3), das Ei mit dem schillernden Li
 | MOOSHAIN, Kräuterladen | Energiestaub, Kraftwurzel, Heilpuder, Vitalkraut, Sinelbeere, Pirsifbeere, Amrenabeere, Fragiabeere, Schlohkraut, Mentalkraut |
 | MOOSHAIN, MARKT | Pokéball, Superball, Nestball, Trank, Supertrank, Gegengift, Para-Heiler, Aufwecker, Feuerheiler, Schutz, Fluchtseil |
 | PALMERA-STRAND | Tafelwasser, Sprudel, Limonade, Kuhmuh-Milch, Stratos-Eis |
+| PALMERA, Hütte 6 | Feuerstein, Wasserstein, Donnerstein, Blattstein, Eisstein, Finsterstein, Metallmantel, Drachenschuppe, Granitstein, Pudersand, Silberstaub, Giftschleim, Halsspray, Spitzer Schnabel |
 | PALMERA, MARKT | Pokéball, Superball, Netzball, Tauchball, Trank, Supertrank, Gegengift, Para-Heiler, Aufwecker, Feuerheiler, Eisheiler, Beleber, Schutz, Superschutz, Fluchtseil |
 <!-- ENDE laeden -->
 
@@ -965,25 +1062,45 @@ Im Hauptmenü unter **GEHEIMCODES** eingeben. Groß- und Kleinschreibung ist ega
 | Schwer | Gegner haben dein höchstes Level, in Trainerkämpfen kein BEUTEL, Wetter-Attacken und Wetter-Fähigkeiten sind für dich verboten |
 | Extrem | alles von Schwer, Gegner sind immer ein Level höher, und Attacken wie SCHWERTTANZ sind verboten |
 
-### Level und Orden
+### Level-Grenze und Orden
 
-Mit **SCALE TO CAP** im Team-Menü bringst du ein Pokémon sofort auf das Level, das zu deinen Orden passt:
+Die Level-Grenze ist immer das Level des stärksten Pokémon im Team des **nächsten Bosses**, je nach Schwierigkeit. Darüber hinaus gibt es keine EP. Mit **SCALE TO CAP** im Team-Menü bringst du ein Pokémon sofort auf diese Grenze. Ist es schon dort und könnte sich entwickeln (zum Beispiel durch Freundschaft), startet SCALE TO CAP die Entwicklung:
 
 <!-- AUTO limits -->
-| Orden | SCALE TO CAP bringt auf |
-|---|---|
-| keiner | 17 |
-| 1 | 19 |
-| 2 | 24 |
-| 3 | 29 |
-| 4 | 31 |
-| 5 | 33 |
-| 6 | 42 |
-| 7 | 46 |
-| 8 | 58 |
+| Bis zum Sieg gegen | Normal | Schwer | Extrem |
+|---|---|---|---|
+| Anfang: LINNEA und CORVIN im LABOR | 5 | 6 | 7 |
+| CORVIN in MOOSHAIN | 12 | 13 | 14 |
+| SILVAN | 14 | 15 | 16 |
+| Totem-Dressella, das Albtraum-Traunfugil und SERICA | 17 | 18 | 19 |
+| LINNEA am LEUCHTTURM | 17 | 18 | 19 |
+| SOLARA und HELIO auf dem Dach | 19 | 20 | 21 |
+| STELLA und NYX | 19 | 20 | 21 |
+| CORVIN am Steg | 20 | 21 | 22 |
+| danach: das Festland | 22 | 23 | 24 |
 <!-- ENDE limits -->
 
 Attacken außerhalb von Kämpfen: ZERSCHNEIDER ab dem 1. Orden, BLITZ 2, ZERTRÜMMERER 3, STÄRKE 4, SURFER 5, FLIEGEN 6, TAUCHER 7, KASKADE 8.
+
+### So entwickelt sich Evoli
+
+Wilde Evoli gibt es auf der Insel (siehe [Abschnitt 7](#7-wilde-pokémon)). Alle Steine und Items verkauft der Sammler in PALMERA, Hütte 6.
+
+| Form | So geht es |
+|---|---|
+| Aquana, Blitza, Flamara | Wasserstein, Donnerstein, Feuerstein |
+| Folipurba, Glaziola | Blattstein, Eisstein |
+| Spektrala, Drakonira, Ferrura | Finsterstein, Drachenschuppe, Metallmantel benutzen |
+| Psiana | hohe Freundschaft, Level-Aufstieg am Tag |
+| Nachtara | hohe Freundschaft, Level-Aufstieg in der Nacht |
+| Feelinara | hohe Freundschaft und eine Feen-Attacke (Evoli lernt Kulleraugen mit Lv. 15), geht vor Psiana und Nachtara |
+| Lithura | trägt beim Level-Aufstieg einen Granitstein |
+| Toxiana | trägt beim Level-Aufstieg Giftschleim |
+| Terrana | trägt beim Level-Aufstieg Pudersand |
+| Chitina | trägt beim Level-Aufstieg Silberstaub |
+| Melodira | trägt beim Level-Aufstieg ein Halsspray |
+| Bravura | drei Volltreffer in einem Kampf |
+| Zephira | trägt einen Spitzen Schnabel, dann mit dir im Kreis drehen |
 
 ## 10. Personen und offene Fragen
 
@@ -993,7 +1110,8 @@ Attacken außerhalb von Kämpfen: ZERSCHNEIDER ab dem 1. Orden, BLITZ 2, ZERTRÜ
 | CORVIN | Rivale, rechnet alles aus. Sein Großvater hat früher die ARENA VON MOOSHAIN geleitet. Signature: Lucario |
 | PROF. ZEDER | POKéMON-PROFESSOR von ETERNIA, erforscht den Schatten |
 | SILVAN | HAINWÄCHTER, leitet die PFLANZEN-PRÜFUNG. Signature: Mogelbaum |
-| SERICA | 1. ARENALEITERIN (Käfer). Signature: Vivillon |
+| SERICA | 1. ARENALEITERIN (Käfer), webt auch gegen Albträume. Signature: Vivillon |
+| Traunfugil | wohnt im Brunnen von MOOSHAIN und schluckt böse Träume |
 | OLE und VOLBEAT | hüten den LEUCHTTURM |
 | SOLARA und HELIO | Vorstände von TEAM LICHT. Signature: Sonnfel und Raichu |
 | LUMEN | gehört zu TEAM LICHT, wird bisher nur erwähnt |

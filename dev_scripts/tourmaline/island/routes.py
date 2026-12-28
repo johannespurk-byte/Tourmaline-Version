@@ -12,6 +12,7 @@ import lighthouse
 import finale
 import mainland
 import stories
+import dream
 
 world = mw.main()
 walk, far = world.check()
@@ -213,7 +214,7 @@ CoraliaIsle_Movement_Down:
 CoraliaIsle_Movement_Left:
 	walk_left
 	step_end
-''' + stories.VILLAGE_CODE + cry('Skitty', 'SKITTY') + read('SignVillage', 'SignTrail', 'SignCoast', 'SignLab', 'Mailbox', 'Fountain'), lab.VILLAGE_TEXTS + stories.VILLAGE_TEXTS + [
+''' + dream.BAND_CODE + stories.VILLAGE_CODE + cry('Skitty', 'SKITTY') + read('SignVillage', 'SignTrail', 'SignCoast', 'SignLab', 'Mailbox', 'Fountain'), lab.VILLAGE_TEXTS + dream.BAND_TEXTS + stories.VILLAGE_TEXTS + [
     ('SignLab', "PROF. CEDAR's LAB\\p“Curious? Come in!”", "LABOR VON PROF. ZEDER\\p“Neugierig? Dann herein!”"),
     ('NoPokemonYet', "Something rustled in the tall grass ahead…\\pIt's too dangerous without a POKéMON! PROF. CEDAR has one for you.\\pThe LAB is the white house with the dome, south of the fountain.",
      "Da vorn hat es im hohen Gras geraschelt…\\pOhne eigenes POKéMON ist das zu gefährlich! PROF. ZEDER hat eins für dich.\\pDas LABOR ist das weiße Haus mit der Kuppel, südlich vom Brunnen."),
@@ -548,22 +549,32 @@ write_scripts(COAST, r'''
 
 # ------------------------------------------------------------------ the way inland
 
+def metatile(name, x, y):
+    x0, y0, w, h, _, layout = mw.MAPS[name]
+    path = next(l['blockdata_filepath'] for l in json.load(open('data/layouts/layouts.json'))['layouts'] if l.get('id') == layout)
+    return struct.unpack_from('<H', open(path, 'rb').read(), 2 * ((y - y0) * w + x - x0))[0] & 1023
+
+
+BEDS = [next(metatile(TRAIL, x, y) for x, y, c in world.beds if c == colour and mw.map_of(x, y) == TRAIL) for colour in (0, 1, 3)]   # pink, gold, lilac
+
 T = [t[0] + ('FACE_' + {(1, 0): 'RIGHT', (0, 1): 'DOWN', (0, -1): 'UP'}[t[1]], t[2]) for t in mw.TRAINERS]
 I = {n: v[:2] for n, v in mw.ITEMS.items()}
 outdoor(TRAIL, [fighter(g, x, y, f, '@' + n, s) for (x, y, f, s), g, n in zip(T, ('YOUNGSTER', 'LASS', 'BUG_CATCHER', 'PICNICKER', 'HIKER'), ('Jonas', 'Mira', 'Benno', 'Leonie', 'Hannes'))] + [
     obj('GIRL_3', 66, 31, 'FACE_UP', '@Girl'),
+    obj('CORVIN', *dream.CORVIN_AT, 'FACE_LEFT', '0x0', 'FLAG_TEMP_HIDE_CORVIN', dream.TC),
     mon('SKITTY', *stories.SKITTY_AT, 'FACE_DOWN', '@Skitty', flag='FLAG_TEMP_HIDE_SKITTY', local='LOCALID_TRAIL_SKITTY'),
     ball(*I['potion'], 'ITEM_SUPER_POTION', 'FLAG_ITEM_CORALIA_TRAIL_SUPER_POTION'),
     ball(*I['balls'], 'ITEM_NEST_BALL', 'FLAG_ITEM_CORALIA_TRAIL_NEST_BALL'),
     ball(*I['repel'], 'ITEM_MIRACLE_SEED', 'FLAG_ITEM_CORALIA_TRAIL_MIRACLE_SEED'),
     ball(*I['kingdranite'], 'ITEM_KINGDRANITE', 'FLAG_ITEM_CORALIA_TRAIL_KINGDRANITE')], [
     sign(*S['trail_end'], '@SignMossgrove'), hidden(*I['hidden'], 'ITEM_ETHER', 'FLAG_HIDDEN_ITEM_CORALIA_TRAIL_ETHER')] + many([(80, 24)], '@Stump') + many([(50, 20)], '@StumpPage'),
-    section='MAPSEC_CORALIA_TRAIL', music=FOREST_MUSIC)
+    coords=dream.circle_triggers(), section='MAPSEC_CORALIA_TRAIL', music=FOREST_MUSIC)
 write_scripts(TRAIL, r'''
 @@_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, @@_OnLoad
 	.byte 0
-''' + stories.TRAIL_CODE + stories.page('StumpPage', 2, 'Stump') + ''.join(battle(n, n.upper()) for n in ('Jonas', 'Mira', 'Benno', 'Leonie', 'Hannes')) + talk('Girl') + read('SignMossgrove', 'Stump'), stories.TRAIL_TEXTS + stories.PAGE_2 + [
+''' + stories.TRAIL_CODE + dream.trail_code(world, BEDS) + stories.page('StumpPage', 2, 'Stump') + ''.join(battle(n, n.upper()) for n in ('Jonas', 'Mira', 'Benno', 'Leonie', 'Hannes')) + talk('Girl') + read('SignMossgrove', 'Stump'), stories.TRAIL_TEXTS + dream.TRAIL_TEXTS + stories.PAGE_2 + [
     ('JonasIntro', "Stop! This is my forest!\\p…Well, at least up to that tree there.", "Halt! Das ist mein Wald!\\p…Also, wenigstens bis zu dem Baum da."),
     ('JonasDefeat', "Okay, okay. It's your forest, too.", "Schon gut. Es ist auch dein Wald."),
     ('JonasAfter', "You can see the wild POKéMON here! If you don't want to battle, just walk around them.", "Hier kann man die wilden POKéMON sehen! Wenn du nicht kämpfen willst, geh einfach um sie herum."),
@@ -588,20 +599,22 @@ write_scripts(TRAIL, r'''
 
 D = mw.GROVE_DOORS
 outdoor(GROVE, [
-    obj('LINNEA', 102, 26, 'FACE_LEFT', '@Rivals', 'FLAG_TEMP_HIDE_LINNEA', 'LOCALID_MOSSGROVE_LINNEA'),
-    obj('CORVIN', 103, 27, 'FACE_LEFT', '@Rivals', 'FLAG_TEMP_HIDE_CORVIN', 'LOCALID_MOSSGROVE_CORVIN'),
+    obj('LINNEA', 102, 26, 'FACE_LEFT', '@AskLinnea', 'FLAG_TEMP_HIDE_LINNEA', 'LOCALID_MOSSGROVE_LINNEA'),
+    obj('CORVIN', 103, 27, 'FACE_LEFT', '@AskCorvin', 'FLAG_TEMP_HIDE_CORVIN', 'LOCALID_MOSSGROVE_CORVIN'),
     obj('CORVIN', 115, 22, 'FACE_UP', '@CorvinArena', 'FLAG_TEMP_HIDE_CORVIN_2', 'LOCALID_MOSSGROVE_CORVIN_2'),
-    obj('GENTLEMAN', 118, 22, 'FACE_DOWN', '@ArenaGuide'),
-    obj('LITTLE_BOY', 116, 28, 'WANDER_AROUND', '@Boy', rx=1, ry=1),
-    obj('OLD_MAN', 106, 29, 'LOOK_AROUND', '@OldMan'),
-    obj('PICNICKER', 126, 20, 'FACE_LEFT', '@Berries'),
-    obj('WOMAN_2', 115, 37, 'WANDER_LEFT_AND_RIGHT', '@Woman', rx=2),
-    mon('SHROOMISH', 107, 32, 'WANDER_AROUND', '@Shroomish', 1, 1),
-    mon('HOOTHOOT', 130, 37, 'FACE_DOWN', '@Hoothoot'),
-    obj('GIRL_3', 127, 30, 'LOOK_AROUND', '@Sister'), obj('MAN_3', 111, 22, 'FACE_UP', '@Father')] +
+    obj('GENTLEMAN', 118, 22, 'FACE_DOWN', '@SleepArenaGuide'),
+    obj('SERICA', *dream.SERICA_AT, 'FACE_LEFT', '@Serica', 'FLAG_TEMP_HIDE_SERICA', dream.SE_),
+    mon('MISDREAVUS', *dream.GHOST_AT, 'FACE_DOWN', '0x0', flag='FLAG_TEMP_HIDE_NIGHTMARE', local=dream.GH),
+    obj('LITTLE_BOY', 116, 28, 'WANDER_AROUND', '@SleepBoy', rx=1, ry=1, local='LOCALID_MOSSGROVE_BOY'),
+    obj('OLD_MAN', 106, 29, 'LOOK_AROUND', '@SleepOldMan', local='LOCALID_MOSSGROVE_OLDMAN'),
+    obj('PICNICKER', 126, 20, 'FACE_LEFT', '@SleepBerries'),
+    obj('WOMAN_2', 115, 37, 'WANDER_LEFT_AND_RIGHT', '@SleepWoman', rx=2, local='LOCALID_MOSSGROVE_WOMAN'),
+    mon('SHROOMISH', 107, 32, 'WANDER_AROUND', '@SleepShroomish', 1, 1, local='LOCALID_MOSSGROVE_SHROOMISH'),
+    mon('HOOTHOOT', 130, 37, 'FACE_DOWN', '@SleepHoothoot'),
+    obj('GIRL_3', 127, 30, 'LOOK_AROUND', '@SleepSister', local='LOCALID_MOSSGROVE_GIRL'), obj('MAN_3', 111, 22, 'FACE_UP', '@SleepFather')] +
     [mon('TANGELA', *c, 'FACE_LEFT', '@Tangela', flag='FLAG_TEMP_HIDE_TANGELA') for c in mw.WOODS_GATE] + [
     light(109, 25), light(119, 25), light(109, 39), light(122, 39)], [
-    sign(*S['grove'], '@SignVillage'), sign(*S['arena'], '@SignArena'), sign(*S['woods'], '@SignWoods')] + many(mw.ARENA_DOOR, '@ArenaDoor') + many([(116, 30), (117, 30)], '@Well'),
+    sign(*S['grove'], '@SignVillage'), sign(*S['arena'], '@SignArena'), sign(*S['woods'], '@SignWoods')] + many(mw.ARENA_DOOR, '@ArenaDoor') + many([(116, 30), (117, 30)], '@DreamWell'),
     [warp(*D['center'], PC1, 0), warp(*D['mart'], MART, 0), warp(*D['herbs'], HERBS, 0), warp(*D['house1'], G1, 0), warp(*D['house2'], G2, 0), warp(*D['house3'], G3, 0), warp(*D['house4'], G4, 0)] +
     [warp(*c, gym.GYM, i) for i, c in enumerate(mw.ARENA_DOOR)],
     section='MAPSEC_MOSSGROVE', music='MUS_TM_MOSSGROVE', kind='TOWN',
@@ -618,8 +631,8 @@ write_scripts(GROVE, r'''
 	call @@_EventScript_ShowRivals
 	call @@_EventScript_LinneaAfterGym
 	call_if_ge VAR_CORALIA_TRIAL, 1, @@_EventScript_OpenWoods
-	end
-''' + lighthouse.grove() + lab.rivals_grove() + trial.GATE_SCRIPT + r'''
+''' + dream.TRANSITION + r'''	end
+''' + lighthouse.grove() + lab.rivals_grove() + dream.grove_code() + trial.GATE_SCRIPT + r'''
 ''' + gym.door_script(world) + r'''
 @@_EventScript_Berries::
 	lock
@@ -649,8 +662,8 @@ write_scripts(GROVE, r'''
 @@_EventScript_Leppa::
 	setvar VAR_0x8006, ITEM_LEPPA_BERRY
 	return
-''' + talk('Boy', 'OldMan', 'Woman', 'Sister', 'Father') + cry('Shroomish', 'SHROOMISH') + cry('Hoothoot', 'HOOTHOOT') + read('SignVillage', 'SignWoods') + stories.page('Well', 3, 'Well'), stories.PAGE_3 + [
-] + lab.GROVE_TEXTS + lighthouse.GROVE_TEXTS + trial.GATE_TEXTS + gym.DOOR_TEXTS + [
+''' + talk('Boy', 'OldMan', 'Woman', 'Sister', 'Father') + cry('Shroomish', 'SHROOMISH') + cry('Hoothoot', 'HOOTHOOT') + read('SignVillage', 'SignWoods') + stories.page('Well', 3, 'Well') + dream.grove_choices(), stories.PAGE_3 + [
+] + lab.GROVE_TEXTS + lighthouse.GROVE_TEXTS + trial.GATE_TEXTS + gym.DOOR_TEXTS + dream.GROVE_TEXTS + [
     ('Boy', "If you call into the well, somebody answers!\\p…It always says the same as me, though.", "Wenn man in den Brunnen ruft, antwortet jemand!\\p…Er sagt aber immer dasselbe wie ich."),
     ('OldMan', "Our grandparents built MOSSGROVE without cutting down a single healthy tree.\\pThe forest has never forgotten that.", "Unsere Großeltern haben MOOSHAIN gebaut, ohne einen einzigen gesunden Baum zu fällen.\\pDer Wald hat uns das nie vergessen."),
     ('Woman', "Have you been to the herb shop? The tea there is bitter, but you'll be able to climb trees afterwards!", "Warst du schon im Kräuterladen? Der Tee dort ist bitter, aber danach kannst du Bäume ausreißen!"),
@@ -719,7 +732,7 @@ write_scripts(HERBS, '\n@@_MapScripts::\n\t.byte 0\n' + shop('Clerk', ('ENERGY_P
     ('Oddish', "ODDISH: Oddish!\\pThere's a price tag on its leaves. That must be a mistake…", "MYRAPLA: Myra!\\pAn seinen Blättern hängt ein Preisschild. Das muss ein Versehen sein…")])
 PLAIN = '\n@@_MapScripts::\n\t.byte 0\n'
 write_map(G1, 'LAYOUT_HOUSE2', [warp(3, 7, GROVE, 3), warp(4, 7, GROVE, 3)], [obj('OLD_MAN', 3, 3, 'FACE_RIGHT', '@Carver'), obj('BOY_2', 8, 4, 'LOOK_AROUND', '@Boy')], **INSIDE, music='MUS_TM_MOSSGROVE_HOME')
-write_scripts(G1, PLAIN + stories.raban_code() + talk('Boy'), stories.RABAN_TEXTS + [
+write_scripts(G1, PLAIN + stories.raban_code() + talk('Boy'), stories.RABAN_TEXTS + dream.CARVER_TEXTS + [
     ('Carver', "I carve POKéMON out of fallen branches. The one over there was supposed to be a TORCHIC.\\pNow it's a chair.", "Ich schnitze POKéMON aus heruntergefallenen Ästen. Das da drüben sollte ein FLEMMLI werden.\\pJetzt ist es ein Stuhl."),
     ('Boy', "Our door always creaks. Grandpa says that's the wood telling stories.", "Unsere Tür knarrt immer. Opa sagt, dann erzählt das Holz Geschichten.")])
 write_map(G2, 'LAYOUT_HOUSE3', [warp(3, 7, GROVE, 4), warp(4, 7, GROVE, 4)], [obj('WOMAN_4', 2, 3, 'FACE_RIGHT', '@Mother'), obj('LITTLE_GIRL', 6, 5, 'LOOK_AROUND', '@Child'), mon('SEEDOT', 7, 3, 'WANDER_AROUND', '@Seedot', 1, 1)], **INSIDE, music='MUS_TM_MOSSGROVE_HOME')

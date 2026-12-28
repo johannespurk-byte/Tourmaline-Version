@@ -11,6 +11,7 @@
 #define TOTEM_AMPHAROS  4
 #define TOTEM_FROSLASS  5
 #define TOTEM_LILLIGANT 6
-#define TOTEM_COUNT     7
+#define TOTEM_NIGHTMARE 7 // no real totem: the MISDREAVUS in the well of MOSSGROVE (see dream.py)
+#define TOTEM_COUNT     8
 
 #endif // GUARD_CONSTANTS_TOURMALINE_TOTEMS_H

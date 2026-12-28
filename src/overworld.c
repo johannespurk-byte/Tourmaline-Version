@@ -1161,6 +1161,8 @@ u16 GetLocationMusic(struct WarpData *warp)
     const struct MapHeader *mapHeader = Overworld_GetMapHeaderByGroupAndId(warp->mapGroup, warp->mapNum);
     if (mapHeader->music == MUS_TM_LIGHTHOUSE && VarGet(VAR_CORALIA_TOWER) >= 9) // Tourmaline: its light is golden again
         return MUS_TM_LIGHTHOUSE_DAY;
+    if (mapHeader->music == MUS_TM_MOSSGROVE && VarGet(VAR_CORALIA_DREAM) >= 1 && VarGet(VAR_CORALIA_DREAM) <= 4) // Tourmaline: the village is asleep
+        return MUS_TM_NIGHTMARE;
     if (mapHeader->nightMusic != MUS_NONE && GetTimeOfDay() == TIME_NIGHT)
         return mapHeader->nightMusic;
     

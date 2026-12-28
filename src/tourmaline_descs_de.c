@@ -5269,6 +5269,10 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "{FONT_NARROWER}Heilt überall das ganze\n"
         "Team, so oft du\n"
         "möchtest."),
+    [ITEM_FRIENDSHIP_BAND] = COMPOUND_STRING(
+        "{FONT_NARROWER}Von LINNEA geflochten. Macht\n"
+        "ein Pokémon sofort zu deinem\n"
+        "besten Freund. Hält ewig."),
     [ITEM_NORMAL_GEM] = COMPOUND_STRING(
         "{FONT_NARROWER}Ein Item zum Tragen. Dieses\n"
         "Juwel verstärkt einmalig eine\n"

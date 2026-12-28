@@ -334,6 +334,7 @@ write_scripts(KITCHEN, r'''
 	call_if_lt VAR_CORALIA_LAB, 3, @@_EventScript_MomWaits
 	call_if_eq VAR_CORALIA_LAB, 3, @@_EventScript_MomMeetsPokemon
 	call_if_ge VAR_CORALIA_LAB, 4, @@_EventScript_MomRoomOpen
+	call_if_ge VAR_CORALIA_DREAM, 5, @@_EventScript_MomDream
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
 	applymovement LOCALID_CORALIA_MOM, Common_Movement_FaceOriginalDirection
@@ -351,6 +352,11 @@ write_scripts(KITCHEN, r'''
 
 @@_EventScript_MomRoomOpen::
 	msgbox @@_Text_MomRoomOpen, MSGBOX_DEFAULT
+	return
+
+@@_EventScript_MomDream::
+	goto_if_ge VAR_CORALIA_TOWER, 1, Common_EventScript_NopReturn
+	msgbox @@_Text_MomDream, MSGBOX_DEFAULT
 	return
 
 @@_EventScript_DadCode::
@@ -434,6 +440,8 @@ write_scripts(KITCHEN, r'''
     ('MomTakeCare', "MOM: Take good care of yourself, {PLAYER}. And rest whenever you're tired!", "MAMA: Pass gut auf dich auf, {PLAYER}. Und ruh dich aus, wenn du müde bist!"),
     ('MomMeetsPokemon', "MOM: So this is your POKéMON! Oh, isn't it cute! It fits you perfectly.\\pCome on, rest for a bit, both of you!",
      "MAMA: Das ist also dein POKéMON! Ach, ist das süß! Es passt perfekt zu dir.\\pKommt, ruht euch beide ein bisschen aus!"),
+    ('MomDream', "MOM: And the whole of MOSSGROVE fell asleep? Oh dear…\\pYou know, I haven't been sleeping well, either. Always at three o'clock. DAD says it's the potato salad.",
+     "MAMA: Und ganz MOOSHAIN ist eingeschlafen? Ach je…\\pWeißt du, ich schlafe auch nicht mehr gut. Immer um drei Uhr. PAPA sagt, das liegt am Kartoffelsalat."),
     ('MomRoomOpen', "MOM: You beat both of them? In MOSSGROVE? I'm so proud of you!\\pBy the way, our room is open now. DAD's game console is in there, but don't tell him that I told you!",
      "MAMA: Du hast beide besiegt? In MOOSHAIN? Ich bin so stolz auf dich!\\pÜbrigens, unser Zimmer ist jetzt offen. Da steht PAPAs Spielkonsole, aber verrat ihm nicht, dass du das von mir hast!"),
     ('DadBattles', "DAD: Two battles on your very first day? That's my child!\\pRemember: a good TRAINER knows the strengths of their POKéMON. A great one knows its favourite food.",

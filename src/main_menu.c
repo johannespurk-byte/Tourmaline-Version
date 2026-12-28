@@ -965,13 +965,13 @@ static void Task_HandleMainMenuInput(u8 taskId)
     }
     else if (JOY_REPEAT(DPAD_UP))
     {
-        PlaySE(SE_SELECT);
+        PlaySE(SE_TM_CURSOR);
         tCurrItem = (tCurrItem == 0) ? tItemCount - 1 : tCurrItem - 1;
         MainMenu_DrawList(taskId);
     }
     else if (JOY_REPEAT(DPAD_DOWN))
     {
-        PlaySE(SE_SELECT);
+        PlaySE(SE_TM_CURSOR);
         tCurrItem = (tCurrItem == tItemCount - 1) ? 0 : tCurrItem + 1;
         MainMenu_DrawList(taskId);
     }
@@ -1854,13 +1854,13 @@ static void Task_NewGameBirchSpeech_Builder(u8 taskId)
     if (JOY_NEW(DPAD_UP))
     {
         sBuilder->cursor = (row == 0) ? BUILDER_ROW_COUNT - 1 : row - 1;
-        PlaySE(SE_SELECT);
+        PlaySE(SE_TM_CURSOR);
         Builder_DrawRows();
     }
     else if (JOY_NEW(DPAD_DOWN))
     {
         sBuilder->cursor = (row + 1) % BUILDER_ROW_COUNT;
-        PlaySE(SE_SELECT);
+        PlaySE(SE_TM_CURSOR);
         Builder_DrawRows();
     }
     else if (row == BUILDER_ROW_RANDOM && JOY_NEW(A_BUTTON | DPAD_LEFT | DPAD_RIGHT))
@@ -1877,7 +1877,7 @@ static void Task_NewGameBirchSpeech_Builder(u8 taskId)
             *value = (*value + 1) % count;
         else
             *value = (*value == 0) ? count - 1 : *value - 1;
-        PlaySE(SE_SELECT);
+        PlaySE(SE_TM_CURSOR);
         Builder_DrawRows();
         Builder_UpdatePreview(taskId);
     }

@@ -5,7 +5,7 @@ Hier stehen alle Trainer von ETERNIA, in der Reihenfolge, in der man ihnen in de
 
 %CONTENTS%
 
-  Vor jedem Trainer steht kurz, wer das ist. Bosse haben drei Blöcke mit gleichem Namen: Normal, dann "Difficulty: Hard", dann "Difficulty: Extreme".
+  Vor jedem Trainer steht kurz, wer das ist. Jeder Trainer hat drei Blöcke mit gleichem Namen: Normal, dann "Difficulty: Hard", dann "Difficulty: Extreme".
   Das LETZTE Pokémon eines Bosses ist seine Signature. Es kommt immer zuletzt (AI: Ace Pokemon) und ist das, das sich mega-entwickelt.
   Trainer, die noch auf keiner Karte stehen, gehören nicht hierher.
 

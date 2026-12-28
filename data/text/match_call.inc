@@ -1,6 +1,6 @@
 
 MatchCall_Text_Mom1::
-	tm_de 621
+	tm_de 634
 	.string "{TM_NAME}MOM: Your father and you…\n"
 	.string "Everyone is captivated by POKéMON.\p"
 	.string "What is the charm of POKéMON?\p"
@@ -9,7 +9,7 @@ MatchCall_Text_Mom1::
 	.string "my everyday chores.$"
 
 MatchCall_Text_Mom3::
-	tm_de 622
+	tm_de 635
 	.string "{TM_NAME}MOM: {PLAYER}…\n"
 	.string "Don't worry about me or the house.\p"
 	.string "Wear those RUNNING SHOES until\n"

@@ -1,5 +1,7 @@
 #include "global.h"
 #include "test/battle.h"
+#include "event_data.h"
+#include "constants/vars.h"
 
 WILD_BATTLE_TEST("Pokemon gain experience after catching a Pokemon (Gen6+)")
 {
@@ -139,6 +141,7 @@ WILD_BATTLE_TEST("Transformed Pokemon gives the experience points of the copied 
     }
 
     GIVEN {
+        VarSet(VAR_CORALIA_TOWER, 15); // Tourmaline: all bosses beaten, else the level cap stops the experience
         WITH_CONFIG(B_SCALED_EXP, GEN_3);
         WITH_CONFIG(B_TRANSFORM_BATTLE_REWARDS, gen);
         PLAYER(SPECIES_BLISSEY) { Level(1); Moves(MOVE_MEMENTO);}
@@ -148,6 +151,7 @@ WILD_BATTLE_TEST("Transformed Pokemon gives the experience points of the copied 
     } SCENE {
         EXPERIENCE_BAR(player, captureGainedExp: &gainedExp);
     } THEN {
+        VarSet(VAR_CORALIA_TOWER, 0);
         EXPECT_EQ(gainedExp, gSpeciesInfo[speciesExp].expYield);
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), 1 + gSpeciesInfo[speciesExp].expYield);
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HP_EV), gSpeciesInfo[speciesExp].evYield_HP);

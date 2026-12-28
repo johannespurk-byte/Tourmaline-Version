@@ -522,7 +522,7 @@ static void MoveCursor(s32 delta)
         pos = 0;
     sMenu->cursor = pos;
     sCursorPos = pos;
-    PlaySE(SE_SELECT);
+    PlaySE(SE_TM_CURSOR);
     DrawMenu();
 }
 

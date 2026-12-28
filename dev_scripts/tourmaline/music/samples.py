@@ -57,6 +57,16 @@ def save(name, x, key=60, loop=None):
 NAMES = []
 
 
+def enter():
+    """the samples that were saved into the list of the game"""
+    p = 'sound/direct_sound_data.inc'
+    s = open(p).read()
+    for name in NAMES:
+        if 'DirectSoundWaveData_%s:' % name not in s:
+            s = s.rstrip('\n') + ('\n\n\t.align 2\nDirectSoundWaveData_%s::\n\t.if TESTING == FALSE\n\t.incbin "sound/direct_sound_samples/%s.bin"\n\t.endif\n' % (name, name))
+    open(p, 'w').write(s)
+
+
 def looped(make, f, attack, loop_s=.6):
     """make(f, time) -> a tone whose partials are all multiples of 1 / loop_s, so the loop is seamless"""
     n = int(round(loop_s * R))
@@ -142,12 +152,7 @@ def main():
     x += rnd.normal(size=len(tt)) * np.exp(-tt * 45) * 1.6
     save('hit', np.tanh(x * .8), 60)
 
-    p = 'sound/direct_sound_data.inc'
-    s = open(p).read()
-    for name in NAMES:
-        if 'DirectSoundWaveData_%s:' % name not in s:
-            s = s.rstrip('\n') + ('\n\n\t.align 2\nDirectSoundWaveData_%s::\n\t.if TESTING == FALSE\n\t.incbin "sound/direct_sound_samples/%s.bin"\n\t.endif\n' % (name, name))
-    open(p, 'w').write(s)
+    enter()
     print('instruments:', ' '.join(NAMES))
 
 

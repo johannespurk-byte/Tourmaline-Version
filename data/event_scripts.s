@@ -347,33 +347,33 @@ Common_EventScript_NameReceivedPartyMon::
 
 @ The below and surf.inc could be split into some text/notices.inc
 gText_PokemartSign::
-	tm_de 1348
+	tm_de 1419
 	.string "“Selected items for your convenience!”\n"
 	.string "POKéMON MART$"
 
 gText_PokemonCenterSign::
-	tm_de 1349
+	tm_de 1420
 	.string "“Rejuvenate your tired partners!”\n"
 	.string "POKéMON CENTER$"
 
 gText_MomOrDadMightLikeThisProgram::
-	tm_de 1328
+	tm_de 1399
 	.string "{STR_VAR_1} might like this program.\n"
 	.string "… … … … … … … … … … … … … … … …\p"
 	.string "Better get going!$"
 
 gText_SelectWithoutRegisteredItem::
-	tm_de 1358
+	tm_de 1429
 	.string "An item in the BAG can be\n"
 	.string "registered to SELECT for easy use.$"
 
 gText_FirstShouldRestoreMonsHealth::
-	tm_de 1319
+	tm_de 1390
 	.string "First, you should restore your\n"
 	.string "POKéMON to full health.$"
 
 gText_MonsHealedShouldBuyPotions::
-	tm_de 1330
+	tm_de 1401
 	.string "Your POKéMON have been healed\n"
 	.string "to perfect health.\p"
 	.string "If your POKéMON's energy, HP,\n"
@@ -384,13 +384,13 @@ gText_MonsHealedShouldBuyPotions::
 	.string "We hope you excel!$"
 
 gText_MonsHealed::
-	tm_de 1329
+	tm_de 1400
 	.string "Your POKéMON have been healed\n"
 	.string "to perfect health.\p"
 	.string "We hope you excel!$"
 
 gText_HadQuiteAnExperienceTakeRest::
-	tm_de 1323
+	tm_de 1394
 	.string "{TM_NAME}MOM: {PLAYER}!\n"
 	.string "Welcome home.\p"
 	.string "It sounds like you had quite\n"
@@ -399,7 +399,7 @@ gText_HadQuiteAnExperienceTakeRest::
 	.string "rest.$"
 
 gText_MomExplainHPGetPotions::
-	tm_de 1327
+	tm_de 1398
 	.string "{TM_NAME}MOM: Oh, good! You and your\n"
 	.string "POKéMON are looking great.\p"
 	.string "I just heard from {STR_VAR_1}.\p"
@@ -415,12 +415,12 @@ gText_MomExplainHPGetPotions::
 	.string "Take care!$"
 
 gText_RegisteredTrainerinPokeNav::
-	tm_de 1353
+	tm_de 1424
 	.string "Registered {STR_VAR_1} {STR_VAR_2}\n"
 	.string "in the POKéNAV.$"
 
 gText_PokerusExplanation::
-	tm_de 1350
+	tm_de 1421
 	.string "Your POKéMON may be infected with\n"
 	.string "POKéRUS.\p"
 	.string "Little is known about the POKéRUS\n"
@@ -432,28 +432,28 @@ gText_PokerusExplanation::
 	.include "data/text/surf.inc"
 
 gText_SorryWirelessClubAdjustments::
-	tm_de 1359
+	tm_de 1430
 	.string "I'm terribly sorry.\n"
 	.string "The POKéMON WIRELESS CLUB is\l"
 	.string "undergoing adjustments now.$"
 
 gText_UndergoingAdjustments::
-	tm_de 1365
+	tm_de 1436
 	.string "It appears to be undergoing\n"
 	.string "adjustments…$"
 
 gText_ThankYouForAccessingMysteryGift::
-	tm_de 1361
+	tm_de 1432
 	.string "Thank you for accessing the\n"
 	.string "MYSTERY GIFT System.$"
 
 gText_PlayerFoundOneTMHM::
-	tm_de 1342
+	tm_de 1413
 	.string "{PLAYER} found one {STR_VAR_1}\n"
 	.string "{STR_VAR_2}!$"
 
 gText_PlayerFoundTMHMs::
-	tm_de 1343
+	tm_de 1414
 	.string "{PLAYER} found {STR_VAR_3} {STR_VAR_1}\n"
 	.string "{STR_VAR_2}!$"
 	.include "data/text/pc_transfer.inc"

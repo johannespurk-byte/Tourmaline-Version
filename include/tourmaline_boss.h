@@ -312,6 +312,7 @@ struct BossCommon { BOSS_COMMON_FIELDS };
 bool32 Tourmaline_IsBossActive(void);        // a raid or a totem battle is running
 bool32 Tourmaline_IsRaidActive(void);
 bool32 Tourmaline_IsTotemActive(void);
+bool32 Tourmaline_CanTryAgain(void); // a totem of the story: no white-out
 
 // rules and looks
 bool32 Tourmaline_BossAllowsBag(void);

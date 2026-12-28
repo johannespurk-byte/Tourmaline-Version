@@ -390,72 +390,72 @@ Mossgrove_Gym_EventScript_Wool::
 	end
 
 Mossgrove_Gym_Text_SpindleBlue:
-	tm_de 654
+	tm_de 667
 	.string "A spindle with blue thread. It\n"
 	.string "moves all the blue webs of the GYM.\p"
 	.string "Turn it?$"
 
 Mossgrove_Gym_Text_WebBlue:
-	tm_de 662
+	tm_de 675
 	.string "A web of blue thread. It's far too\n"
 	.string "sticky to get through.$"
 
 Mossgrove_Gym_Text_SpindleGold:
-	tm_de 655
+	tm_de 668
 	.string "A spindle with golden thread. It\n"
 	.string "moves all the golden webs of the\l"
 	.string "GYM.\p"
 	.string "Turn it?$"
 
 Mossgrove_Gym_Text_WebGold:
-	tm_de 663
+	tm_de 676
 	.string "A web of golden thread. It's far\n"
 	.string "too sticky to get through.$"
 
 Mossgrove_Gym_Text_SpindleRed:
-	tm_de 656
+	tm_de 669
 	.string "A spindle with red thread. It moves\n"
 	.string "all the red webs of the GYM.\p"
 	.string "Turn it?$"
 
 Mossgrove_Gym_Text_WebRed:
-	tm_de 664
+	tm_de 677
 	.string "A web of red thread. It's far too\n"
 	.string "sticky to get through.$"
 
 Mossgrove_Gym_Text_SpindleRests:
-	tm_de 657
+	tm_de 670
 	.string "The spindle is empty. All the webs\n"
 	.string "are open.$"
 
 Mossgrove_Gym_Text_Curtain:
-	tm_de 627
+	tm_de 640
 	.string "A heavy curtain of silk. Threads\n"
 	.string "that still hold it: {STR_VAR_1}.\p"
 	.string "Each of the six TRAINERS of the GYM\n"
 	.string "guards one of them.$"
 
 Mossgrove_Gym_Text_ThreadsLeft:
-	tm_de 661
+	tm_de 674
 	.string "Snip! A thread of the silk curtain\n"
 	.string "has been cut.\p"
 	.string "{STR_VAR_1} more are holding it.$"
 
 Mossgrove_Gym_Text_OneLeft:
-	tm_de 646
+	tm_de 659
 	.string "Snip! A thread of the silk curtain\n"
 	.string "has been cut.\p"
 	.string "Only one is left!$"
 
 Mossgrove_Gym_Text_CurtainOpens:
-	tm_de 628
+	tm_de 641
 	.string "Snip! That was the last thread!\p"
 	.string "In the north, the silk curtain\n"
 	.string "glides open. The way to SERICA is\l"
 	.string "clear!$"
 
 Mossgrove_Gym_Text_Guide:
-	tm_de 634
+	tm_de 647
 	.string "Hey, future CHAMPION! Welcome to\n"
 	.string "the GYM of MOSSGROVE!\p"
 	.string "The webs here are too sticky to\n"
@@ -478,159 +478,159 @@ Mossgrove_Gym_Text_Guide:
 	.string "all hang as before.$"
 
 Mossgrove_Gym_Text_GuideAfter:
-	tm_de 635
+	tm_de 648
 	.string "You untangled every thread! The\n"
 	.string "SILK BADGE looks great on you,\l"
 	.string "future CHAMPION!$"
 
 Mossgrove_Gym_Text_Statue:
-	tm_de 658
+	tm_de 671
 	.string "MOSSGROVE GYM\p"
 	.string "LEADER: SERICA\p"
 	.string "“She who holds the threads.”$"
 
 Mossgrove_Gym_Text_StatueBeaten:
-	tm_de 659
+	tm_de 672
 	.string "MOSSGROVE GYM\p"
 	.string "LEADER: SERICA\p"
 	.string "SERICA'S WINNING\n"
 	.string "TRAINERS:\n{PLAYER}$"
 
 Mossgrove_Gym_Text_Spinarak:
-	tm_de 653
+	tm_de 666
 	.string "SPINARAK: Spiii!\p"
 	.string "It winds up thread, round and\n"
 	.string "round. It seems to be very proud of\l"
 	.string "its work.$"
 
 Mossgrove_Gym_Text_Loom:
-	tm_de 639
+	tm_de 652
 	.string "A half-finished cloth is stretched\n"
 	.string "on the loom. The pattern shows a\l"
 	.string "sleeping LEAVANNY.$"
 
 Mossgrove_Gym_Text_Wool:
-	tm_de 665
+	tm_de 678
 	.string "Balls of silk in all colours. They\n"
 	.string "are still warm from the sun.$"
 
 Mossgrove_Gym_Text_LuisIntro:
-	tm_de 642
+	tm_de 655
 	.string "Got you! You walked right into my\n"
 	.string "web!$"
 
 Mossgrove_Gym_Text_LuisDefeat:
-	tm_de 641
+	tm_de 654
 	.string "Oh no, a hole in the net…$"
 
 Mossgrove_Gym_Text_LuisAfter:
-	tm_de 640
+	tm_de 653
 	.string "I catch them with a net, but I let\n"
 	.string "every second one go again. Fair's\l"
 	.string "fair!$"
 
 Mossgrove_Gym_Text_AnniIntro:
-	tm_de 625
+	tm_de 638
 	.string "I counted all the threads in here.\n"
 	.string "There are exactly 4218! And you're\l"
 	.string "about to tear one?$"
 
 Mossgrove_Gym_Text_AnniDefeat:
-	tm_de 624
+	tm_de 637
 	.string "4217…$"
 
 Mossgrove_Gym_Text_AnniAfter:
-	tm_de 623
+	tm_de 636
 	.string "The blue spindle in the middle does\n"
 	.string "more than you think. Always look at\l"
 	.string "what closes!$"
 
 Mossgrove_Gym_Text_RosalieIntro:
-	tm_de 649
+	tm_de 662
 	.string "Shh! They're drying their wings.\n"
 	.string "…Well, now they're awake. Then\l"
 	.string "let's dance!$"
 
 Mossgrove_Gym_Text_RosalieDefeat:
-	tm_de 648
+	tm_de 661
 	.string "What a graceful defeat!$"
 
 Mossgrove_Gym_Text_RosalieAfter:
-	tm_de 647
+	tm_de 660
 	.string "First they're a WURMPLE, then a\n"
 	.string "cocoon, and only then can they fly.\l"
 	.string "Patience is worth it!$"
 
 Mossgrove_Gym_Text_KurtIntro:
-	tm_de 638
+	tm_de 651
 	.string "Six legs are better than four! Do\n"
 	.string "you want me to prove it?$"
 
 Mossgrove_Gym_Text_KurtDefeat:
-	tm_de 637
+	tm_de 650
 	.string "Fine, it's not only about the legs.$"
 
 Mossgrove_Gym_Text_KurtAfter:
-	tm_de 636
+	tm_de 649
 	.string "SERICA once untangled my whole\n"
 	.string "collection. In the dark! That woman\l"
 	.string "has magic hands.$"
 
 Mossgrove_Gym_Text_FriedaIntro:
-	tm_de 632
+	tm_de 645
 	.string "I actually only wanted to have a\n"
 	.string "picnic. But the bugs were faster!$"
 
 Mossgrove_Gym_Text_FriedaDefeat:
-	tm_de 631
+	tm_de 644
 	.string "There goes my cake.$"
 
 Mossgrove_Gym_Text_FriedaAfter:
-	tm_de 630
+	tm_de 643
 	.string "Since then, I always bring a second\n"
 	.string "piece of cake. Now we're friends!$"
 
 Mossgrove_Gym_Text_NadjaIntro:
-	tm_de 645
+	tm_de 658
 	.string "Nobody gets to SERICA before my\n"
 	.string "thread is cut. And I'm the best\l"
 	.string "TRAINER in this GYM!$"
 
 Mossgrove_Gym_Text_NadjaDefeat:
-	tm_de 644
+	tm_de 657
 	.string "Cut clean through!$"
 
 Mossgrove_Gym_Text_NadjaAfter:
-	tm_de 643
+	tm_de 656
 	.string "Heal your POKéMON before you go to\n"
 	.string "SERICA. Her web is waiting for you\l"
 	.string "before the battle has even begun.$"
 
 Mossgrove_Gym_Text_SericaIntro:
-	tm_de 652
+	tm_de 665
 	.string "I felt every one of your steps. All\n"
 	.string "the threads of this GYM run\l"
 	.string "together in my hands.\p"
-	.string "LILLIGANT danced for you, didn't\n"
-	.string "it? The whole forest is whispering\l"
-	.string "about it. That's why I came back.\p"
-	.string "I'm SERICA. I weave, and I wait. My\n"
-	.string "BUG POKéMON are patient, too.\p"
+	.string "Outside, you're the one who woke up\n"
+	.string "my village. In here, you're a guest\l"
+	.string "in my web like everybody else.\p"
+	.string "I weave, and I wait. My BUG POKéMON\n"
+	.string "are patient, too.\p"
 	.string "You're already standing in my web.\n"
 	.string "Show me whether you can get free!$"
 
 Mossgrove_Gym_Text_SericaDefeat:
-	tm_de 651
+	tm_de 664
 	.string "My finest thread… You didn't tear\n"
 	.string "it. You untangled it!$"
 
 Mossgrove_Gym_Text_GotBadge:
-	tm_de 633
+	tm_de 646
 	.string "{PLAYER} received the SILK BADGE\n"
 	.string "from SERICA.$"
 
 Mossgrove_Gym_Text_BadgeInfo:
-	tm_de 626
+	tm_de 639
 	.string "I've woven it into silver: the SILK\n"
 	.string "BADGE. Even POKéMON you've got from\l"
 	.string "others will obey you now, up to Lv.\l"
@@ -640,12 +640,12 @@ Mossgrove_Gym_Text_BadgeInfo:
 	.string "on my curtain!$"
 
 Mossgrove_Gym_Text_TakeThis:
-	tm_de 660
+	tm_de 673
 	.string "And this one is for you, too. I\n"
 	.string "wound it up myself.$"
 
 Mossgrove_Gym_Text_ExplainTM:
-	tm_de 629
+	tm_de 642
 	.string "TM51 contains SILK SNARE. Sticky\n"
 	.string "silk that hurts and always lowers\l"
 	.string "the target's Speed.\p"
@@ -654,7 +654,7 @@ Mossgrove_Gym_Text_ExplainTM:
 	.string "{PLAYER}!$"
 
 Mossgrove_Gym_Text_SericaAfter:
-	tm_de 650
+	tm_de 663
 	.string "ETERNIA has eighteen GYMS. Mine is\n"
 	.string "the only one out here in the sea,\l"
 	.string "the other seventeen are waiting on\l"

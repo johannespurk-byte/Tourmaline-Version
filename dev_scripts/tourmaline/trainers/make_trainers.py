@@ -3,7 +3,9 @@
      python3 dev_scripts/tourmaline/trainers/make_trainers.py --force
    own.py says who has which POKeMON; moves, abilities, natures, EVs and items are chosen here. The rules:
    Everybody: four moves, all IVs 31, a fitting ability.
-   Normal trainers: one team for all three modes.
+   Normal trainers (normal() in own.py): three teams as well, but without raised stats, tactics and Mega Evolution.
+     NORMAL   two or three POKeMON without EVs        HARD  one more, one level higher, half of the EVs, the last one holds an item
+     EXTREME  four or five, some of them evolved, two levels higher, all EVs, everybody holds an item, tournament moves, the best AI
    Important trainers (boss() in own.py): three teams.
      NORMAL   four POKeMON before the first GYM, five after it, six from the second GYM LEADER on
      HARD     always six (but not in the laboratory) with full EVs and an item; from the third GYM on the signature Mega Evolves
@@ -126,7 +128,8 @@ def equip(species, levels, mode, doubles, given={}, items='none', mega=None, sta
             if t:
                 a, moves = t[0]['ability'], [x for x in t[1] if not (x in SLEEP and 'sleep' in taken)]
                 moves = select(n, l, mode, a, taken, moves)
-                m['nature'] = t[0]['nature'] if moves[:3] == t[1][:3] else nature(n, moves, a)
+                weak = dict(PHYSICAL=('Timid', 'Modest', 'Calm', 'Bold'), SPECIAL=('Jolly', 'Adamant', 'Careful', 'Impish'))[role(n, moves, a)[0]]
+                m['nature'] = t[0]['nature'] if moves[:3] == t[1][:3] and t[0]['nature'] not in weak else nature(n, moves, a)
                 m['evs'] = list(t[0]['evs']) if sum(t[0]['evs']) >= 500 and m['nature'] == t[0]['nature'] else evs(n, moves, a)
                 wish = t[0]['item']
             else:
@@ -195,9 +198,25 @@ def by_hand(text):
     return dict(moves=moves.split(), keep='all', ability=ability or None, item=item or None)
 
 
+def travellers(team, mode, top):
+    """HARD and EXTREME of the normal trainers: less than an important trainer has"""
+    if mode == 'Hard':
+        for m in team[:-1]:
+            m['item'] = None
+        for m in team:
+            m['evs'] = [v // 2 // 4 * 4 for v in m['evs']] if top >= 10 else None
+    if top < 14:                                  # nobody buys a LIFE ORB on the first path
+        used = set()
+        for m in team:
+            if m.get('item') or mode == 'Extreme':
+                want = [boost(m['species'], m['moves'], m['ability']), 'ORAN_BERRY', 'PECHA_BERRY', 'CHERI_BERRY', 'QUICK_CLAW']
+                m['item'] = next(x for x in (want if m is not team[-1] else want[1:]) if x and x not in used)
+                used.add(m['item'])
+
+
 def make(t):
     """[(head, POKeMON)] for every mode of a trainer"""
-    name, top, is_big = t['name'], t['level'], len(t['teams']) > 1
+    name, top, is_big = t['name'], t['level'], t['boss']
     good = field(t['head'], 'Class') == 'Cooltrainer'
     for i, (mode, text) in enumerate(t['teams'].items()):
         team, mega, stones = read_team(text)
@@ -208,6 +227,8 @@ def make(t):
         for m in out:
             if m['species'] in stones:
                 m['item'] = stones[m['species']]
+        if not is_big and i:
+            travellers(out, mode, top)
         if is_big and top >= 8 and (mode != 'Normal' or top >= 14):
             raised(out[-1], mode, mega)
         lines = {n: l for (who, how), mons in BATTLE.items() if re.fullmatch(who + '(_FIRE|_WATER)?', name) and how == mode for n, l in mons.items()}
@@ -215,7 +236,10 @@ def make(t):
             m['lines'] = lines.get('SIGNATURE' if m is out[-1] else m['species'], [])
         top_lines = lines.get('', [])
         # the texts stand only in the first block: the game takes them from there for the other modes as well
-        yield [l for l in t['head'] if not l.startswith('Text ')] + top_lines + ['Difficulty: ' + mode] if i else t['head'] + top_lines, out
+        top_ = [l for l in t['head'] if not l.startswith('Text ')]
+        if not is_big and i:
+            top_ = [('AI: ' + ('Smart Trainer' if i == 2 or 'Smart' in l else 'Basic Trainer')) if l.startswith('AI: ') else l for l in top_]
+        yield top_ + top_lines + ['Difficulty: ' + mode] if i else t['head'] + top_lines, out
 
 
 def main():

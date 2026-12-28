@@ -405,7 +405,7 @@ bool32 RemoveBagItem(enum Item itemId, u16 count)
     if (itemId == ITEM_NONE)
         return FALSE;
     // Tourmaline: never used up
-    if (itemId == ITEM_INFINITE_CANDY || itemId == ITEM_INFINITE_REPEL || itemId == ITEM_POKE_VIAL)
+    if (itemId == ITEM_INFINITE_CANDY || itemId == ITEM_INFINITE_REPEL || itemId == ITEM_POKE_VIAL || itemId == ITEM_FRIENDSHIP_BAND)
         return TRUE;
 
     // check Battle Pyramid Bag
@@ -876,6 +876,7 @@ static const struct { u16 item; const u8 *name; } sTourmalineGermanItemNames[] =
     { ITEM_INFINITE_CANDY, COMPOUND_STRING("Unendlich-Bonbon") },
     { ITEM_INFINITE_REPEL, COMPOUND_STRING("Unendlich-Schutz") },
     { ITEM_POKE_VIAL, COMPOUND_STRING("PokéVial") },
+    { ITEM_FRIENDSHIP_BAND, COMPOUND_STRING("Freundschaftsband") },
     { ITEM_HAXORITE, COMPOUND_STRING("Maxaxnit") },
     { ITEM_DRAGAPULTITE, COMPOUND_STRING("Katapuldranit") },
     { ITEM_HYDREIGONITE, COMPOUND_STRING("Trikephalonit") },

@@ -109,6 +109,7 @@ CoraliaIsle_Home_Kitchen_EventScript_Mom::
 	call_if_lt VAR_CORALIA_LAB, 3, CoraliaIsle_Home_Kitchen_EventScript_MomWaits
 	call_if_eq VAR_CORALIA_LAB, 3, CoraliaIsle_Home_Kitchen_EventScript_MomMeetsPokemon
 	call_if_ge VAR_CORALIA_LAB, 4, CoraliaIsle_Home_Kitchen_EventScript_MomRoomOpen
+	call_if_ge VAR_CORALIA_DREAM, 5, CoraliaIsle_Home_Kitchen_EventScript_MomDream
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
 	applymovement LOCALID_CORALIA_MOM, Common_Movement_FaceOriginalDirection
@@ -126,6 +127,11 @@ CoraliaIsle_Home_Kitchen_EventScript_MomMeetsPokemon::
 
 CoraliaIsle_Home_Kitchen_EventScript_MomRoomOpen::
 	msgbox CoraliaIsle_Home_Kitchen_Text_MomRoomOpen, MSGBOX_DEFAULT
+	return
+
+CoraliaIsle_Home_Kitchen_EventScript_MomDream::
+	goto_if_ge VAR_CORALIA_TOWER, 1, Common_EventScript_NopReturn
+	msgbox CoraliaIsle_Home_Kitchen_Text_MomDream, MSGBOX_DEFAULT
 	return
 
 CoraliaIsle_Home_Kitchen_EventScript_DadCode::
@@ -222,12 +228,12 @@ CoraliaIsle_Home_Kitchen_Text_MomBigDay:
 	.string "But wait, I have something for you!$"
 
 CoraliaIsle_Home_Kitchen_Text_TakeTheseShoes:
-	tm_de 193
+	tm_de 194
 	.string "{TM_NAME}MOM: Here, honey! These RUNNING\n"
 	.string "SHOES are for you.$"
 
 CoraliaIsle_Home_Kitchen_Text_PutOnShoes:
-	tm_de 190
+	tm_de 191
 	.string "{PLAYER} put on the RUNNING SHOES!$"
 
 CoraliaIsle_Home_Kitchen_Text_ExplainShoes:
@@ -250,12 +256,12 @@ CoraliaIsle_Home_Kitchen_Text_DadWhispersCode:
 	.string "between us!$"
 
 CoraliaIsle_Home_Kitchen_Text_WhatAreYouWhispering:
-	tm_de 194
+	tm_de 195
 	.string "{TM_NAME}MOM: What are you two whispering\n"
 	.string "about?$"
 
 CoraliaIsle_Home_Kitchen_Text_NothingAtAll:
-	tm_de 189
+	tm_de 190
 	.string "{TM_NAME}DAD: Oh, nothing! Nothing at all!\n"
 	.string "These pancakes are really\l"
 	.string "delicious!$"
@@ -270,21 +276,30 @@ CoraliaIsle_Home_Kitchen_Text_LinneaIsWaiting:
 	.string "want to meet your POKéMON!$"
 
 CoraliaIsle_Home_Kitchen_Text_MomTakeCare:
-	tm_de 186
+	tm_de 187
 	.string "{TM_NAME}MOM: Take good care of yourself,\n"
 	.string "{PLAYER}. And rest whenever you're\l"
 	.string "tired!$"
 
 CoraliaIsle_Home_Kitchen_Text_MomMeetsPokemon:
-	tm_de 184
+	tm_de 185
 	.string "{TM_NAME}MOM: So this is your POKéMON! Oh,\n"
 	.string "isn't it cute! It fits you\l"
 	.string "perfectly.\p"
 	.string "Come on, rest for a bit, both of\n"
 	.string "you!$"
 
+CoraliaIsle_Home_Kitchen_Text_MomDream:
+	tm_de 184
+	.string "{TM_NAME}MOM: And the whole of MOSSGROVE\n"
+	.string "fell asleep? Oh dear…\p"
+	.string "You know, I haven't been sleeping\n"
+	.string "well, either. Always at three\l"
+	.string "o'clock. DAD says it's the potato\l"
+	.string "salad.$"
+
 CoraliaIsle_Home_Kitchen_Text_MomRoomOpen:
-	tm_de 185
+	tm_de 186
 	.string "{TM_NAME}MOM: You beat both of them? In\n"
 	.string "MOSSGROVE? I'm so proud of you!\p"
 	.string "By the way, our room is open now.\n"
@@ -312,7 +327,7 @@ CoraliaIsle_Home_Kitchen_Text_Breakfast:
 	.string "The best breakfast on the isle!$"
 
 CoraliaIsle_Home_Kitchen_Text_Note:
-	tm_de 188
+	tm_de 189
 	.string "There's a note on the table.\p"
 	.string "“Dear {PLAYER}, this house will\n"
 	.string "always be your home. Come and rest\l"
@@ -329,7 +344,7 @@ CoraliaIsle_Home_Kitchen_Text_Fridge:
 	.string "A note says: “DAD's! Hands off!”$"
 
 CoraliaIsle_Home_Kitchen_Text_Stove:
-	tm_de 191
+	tm_de 192
 	.string "The pan is still warm.$"
 
 CoraliaIsle_Home_Kitchen_Text_Kitchen:
@@ -348,12 +363,12 @@ CoraliaIsle_Home_Kitchen_Text_Books:
 	.string "battles for DAD.$"
 
 CoraliaIsle_Home_Kitchen_Text_TV:
-	tm_de 192
+	tm_de 193
 	.string "The weather for today: sunshine, a\n"
 	.string "light breeze and soft waves.$"
 
 CoraliaIsle_Home_Kitchen_Text_Newspaper:
-	tm_de 187
+	tm_de 188
 	.string "The ISLE NEWS: “Strange dreams on\n"
 	.string "CORALIA ISLE! Was a dark shadow\l"
 	.string "seen at the lighthouse?”$"

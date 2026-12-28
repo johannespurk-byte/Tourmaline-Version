@@ -60,6 +60,8 @@
 #define FLAG_TEMP_HIDE_ODDISH_3       FLAG_TEMP_17
 #define FLAG_TEMP_HIDE_TANGELA        FLAG_TEMP_18
 #define FLAG_TEMP_HIDE_EGG            FLAG_TEMP_19
+#define FLAG_TEMP_HIDE_SERICA         FLAG_TEMP_1A // at the well of the sleeping village
+#define FLAG_TEMP_HIDE_NIGHTMARE      FLAG_TEMP_1B
 // Tourmaline: the lighthouse
 #define FLAG_TEMP_HIDE_ADMINS         FLAG_TEMP_11
 #define FLAG_TEMP_HIDE_OLE            FLAG_TEMP_12
@@ -137,8 +139,8 @@
 #define FLAG_RESCUED_BIRCH                       0x52
 #define FLAG_LEGENDARIES_IN_SOOTOPOLIS           0x53
 
-#define FLAG_UNUSED_0x054                    0x54  // Unused Flag
-#define FLAG_UNUSED_0x055                    0x55  // Unused Flag
+#define FLAG_RECEIVED_FRIENDSHIP_BAND        0x54  // Tourmaline: from LINNEA at the fountain
+#define FLAG_DREAM_FEATHER                   0x55  // Tourmaline: for the dreamcatcher (see dream.py)
 
 #define FLAG_HIDE_CONTEST_POKE_BALL          0x56  // Always set after new game, object it hides is added directly
 #define FLAG_MET_RIVAL_MOM                   0x57
@@ -159,7 +161,7 @@
 #define FLAG_MOSSDEEP_GYM_SWITCH_3           0x66 //
 #define FLAG_MOSSDEEP_GYM_SWITCH_4           0x67 //
 
-#define FLAG_UNUSED_0x068                    0x68  // Unused Flag
+#define FLAG_DREAM_RING                      0x68  // Tourmaline: for the dreamcatcher (see dream.py)
 
 #define FLAG_OCEANIC_MUSEUM_MET_REPORTER     0x69
 #define FLAG_RECEIVED_HM_STRENGTH            0x6A

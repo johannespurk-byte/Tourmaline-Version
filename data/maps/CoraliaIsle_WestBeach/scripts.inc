@@ -209,7 +209,7 @@ CoraliaIsle_WestBeach_EventScript_BottleRead::
 	end
 
 CoraliaIsle_WestBeach_Text_CorvinHere:
-	tm_de 602
+	tm_de 615
 	.string "{PLAYER}. You took your time.\p"
 	.string "Don't worry, those two aren't going\n"
 	.string "anywhere. Their boat is behind the\l"
@@ -217,50 +217,50 @@ CoraliaIsle_WestBeach_Text_CorvinHere:
 	.string "something against it.$"
 
 CoraliaIsle_WestBeach_Text_CastleGrowls:
-	tm_de 600
+	tm_de 613
 	.string "{TM_NAME}PALOSSAND: Saaaand!\p"
 	.string "The castle spreads its arms. Nobody\n"
 	.string "gets past it!$"
 
 CoraliaIsle_WestBeach_Text_ThiefSand:
-	tm_de 619
+	tm_de 632
 	.string "TEAM LICHT: The beach is looking at\n"
 	.string "us! STELLA, do something! There's\l"
 	.string "sand in my light!$"
 
 CoraliaIsle_WestBeach_Text_CorvinPlan:
-	tm_de 603
+	tm_de 616
 	.string "I'll take the one with the lamp,\n"
 	.string "you take the other one.\p"
 	.string "Here, for your team. I don't need\n"
 	.string "any excuses afterwards.$"
 
 CoraliaIsle_WestBeach_Text_ThiefIntro:
-	tm_de 618
+	tm_de 631
 	.string "The chart belongs to the light! And\n"
 	.string "we don't let children in front of\l"
 	.string "the sun!$"
 
 CoraliaIsle_WestBeach_Text_ThiefDefeat:
-	tm_de 617
+	tm_de 630
 	.string "Sunset…$"
 
 CoraliaIsle_WestBeach_Text_ThiefAfter:
-	tm_de 616
+	tm_de 629
 	.string "TEAM LICHT: Then take your old rag!\n"
 	.string "LUMEN has long since had a copy\l"
 	.string "made!\p"
 	.string "…I wasn't supposed to say that.$"
 
 CoraliaIsle_WestBeach_Text_CorvinChart:
-	tm_de 601
+	tm_de 614
 	.string "Flash and gone. But they dropped\n"
 	.string "the chart.\p"
 	.string "Mine was finished after two moves,\n"
 	.string "by the way.$"
 
 CoraliaIsle_WestBeach_Text_CorvinThanks:
-	tm_de 604
+	tm_de 617
 	.string "…The lighthouse. LINNEA told me\n"
 	.string "what you did up there.\p"
 	.string "Not bad. I would have done it\n"
@@ -269,18 +269,18 @@ CoraliaIsle_WestBeach_Text_CorvinThanks:
 	.string "Come along!$"
 
 CoraliaIsle_WestBeach_Text_Page1Here:
-	tm_de 609
+	tm_de 622
 	.string "Something is stuck between the\n"
 	.string "driftwood. A page, wrapped in\l"
 	.string "oilcloth!$"
 
 CoraliaIsle_WestBeach_Text_Page1Found:
-	tm_de 608
+	tm_de 621
 	.string "{PLAYER} found page 1 of an old LOG\n"
 	.string "BOOK!$"
 
 CoraliaIsle_WestBeach_Text_Page1:
-	tm_de 607
+	tm_de 620
 	.string "“LOG BOOK, first night. I'm HEDDA.\n"
 	.string "My boat broke on this isle. It lies\l"
 	.string "all alone in the sea, and nobody\l"
@@ -291,31 +291,31 @@ CoraliaIsle_WestBeach_Text_Page1:
 	.string "other was as black as ink.”$"
 
 CoraliaIsle_WestBeach_Text_Palossand:
-	tm_de 610
+	tm_de 623
 	.string "{TM_NAME}PALOSSAND: Saaaand…\p"
 	.string "The big castle bows its tower. It\n"
 	.string "seems to be proud of its little\l"
 	.string "ones.$"
 
 CoraliaIsle_WestBeach_Text_Sandygast1:
-	tm_de 611
+	tm_de 624
 	.string "{TM_NAME}SANDYGAST: Gast?\p"
 	.string "The little shovel on its head turns\n"
 	.string "towards you.$"
 
 CoraliaIsle_WestBeach_Text_Sandygast2:
-	tm_de 612
+	tm_de 625
 	.string "{TM_NAME}SANDYGAST: Sssandy!\p"
 	.string "Don't put your hand into its mouth…$"
 
 CoraliaIsle_WestBeach_Text_Sandygast3:
-	tm_de 613
+	tm_de 626
 	.string "SANDYGAST trickles a bit of sand\n"
 	.string "onto your shoes. It seems to like\l"
 	.string "you!$"
 
 CoraliaIsle_WestBeach_Text_Boy:
-	tm_de 598
+	tm_de 611
 	.string "One, two, three… seven SANDYGAST\n"
 	.string "around a huge PALOSSAND!\p"
 	.string "They come every summer and play\n"
@@ -324,65 +324,65 @@ CoraliaIsle_WestBeach_Text_Boy:
 	.string "castle!$"
 
 CoraliaIsle_WestBeach_Text_Surfer:
-	tm_de 615
+	tm_de 628
 	.string "The perfect wave? I've been waiting\n"
 	.string "for it for three years.\p"
 	.string "But look at that sea. There are\n"
 	.string "worse places to wait!$"
 
 CoraliaIsle_WestBeach_Text_Fisherman:
-	tm_de 606
+	tm_de 619
 	.string "Listen to the waves… Shhh…\p"
 	.string "There's no better place for fishing\n"
 	.string "in all of ETERNIA!$"
 
 CoraliaIsle_WestBeach_Text_Beauty:
-	tm_de 593
+	tm_de 606
 	.string "When the sun goes down over this\n"
 	.string "beach, the sea is on fire. You have\l"
 	.string "to see that once!$"
 
 CoraliaIsle_WestBeach_Text_Tuber:
-	tm_de 620
+	tm_de 633
 	.string "This castle is only made of sand. I\n"
 	.string "asked it twice!$"
 
 CoraliaIsle_WestBeach_Text_SignSands:
-	tm_de 614
+	tm_de 627
 	.string "CASTLE BEACH\p"
 	.string "Please don't touch the sand\n"
 	.string "castles. Some of them touch back.$"
 
 CoraliaIsle_WestBeach_Text_Boat:
-	tm_de 595
+	tm_de 608
 	.string "An old rowing boat. A family of\n"
 	.string "KRABBY has moved in underneath.\p"
 	.string "“Do not disturb!”, somebody has\n"
 	.string "carved into the wood.$"
 
 CoraliaIsle_WestBeach_Text_Boards:
-	tm_de 594
+	tm_de 607
 	.string "Two surfboards. They're still warm\n"
 	.string "from the sun.$"
 
 CoraliaIsle_WestBeach_Text_Driftwood:
-	tm_de 605
+	tm_de 618
 	.string "Driftwood, polished smooth by the\n"
 	.string "sea. It has come a long way.$"
 
 CoraliaIsle_WestBeach_Text_Castle:
-	tm_de 599
+	tm_de 612
 	.string "A real sand castle. It doesn't\n"
 	.string "move.\p"
 	.string "…Or does it?$"
 
 CoraliaIsle_WestBeach_Text_BottleFound:
-	tm_de 596
+	tm_de 609
 	.string "A bottle lies in the sand. There's\n"
 	.string "a letter inside!$"
 
 CoraliaIsle_WestBeach_Text_BottleLetter:
-	tm_de 597
+	tm_de 610
 	.string "“To whoever finds this: I'm sailing\n"
 	.string "around the world with my LAPRAS. A\l"
 	.string "star fell into the sea, right next\l"

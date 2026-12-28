@@ -6,6 +6,7 @@
    KEEPER'S LOG: four pages of the first keeper lie on the isle, OLE collects them.   SKITTY has run away from the village to the INLAND PATH.
    KRABBY RACE: once a day on the southern beach.   RABAN, the grandfather of CORVIN, carves in MOSSGROVE and battles after the first badge."""
 from mapkit import *
+import dream
 
 NIGHT = 'CoraliaIsle_NightBeach'
 IDS_NIGHT = 'MAP_CORALIA_ISLE_NIGHT_BEACH'
@@ -172,7 +173,7 @@ VILLAGE_TEXTS = [
 ]
 TRAIL_CODE = '''
 @@_OnTransition:
-	setflag FLAG_TEMP_HIDE_SKITTY
+''' + dream.TRAIL_TRANSITION + '''	setflag FLAG_TEMP_HIDE_SKITTY
 	goto_if_lt VAR_CORALIA_LAB, 3, Common_EventScript_NopReturn
 	goto_if_set FLAG_SKITTY_FOUND, Common_EventScript_NopReturn
 	clearflag FLAG_TEMP_HIDE_SKITTY
@@ -344,7 +345,7 @@ def raban_code():
 	end
 
 @@_EventScript_CarverCarves::
-	msgbox @@_Text_Carver, MSGBOX_DEFAULT
+''' + dream.CARVER + '''	msgbox @@_Text_Carver, MSGBOX_DEFAULT
 	release
 	end
 '''
@@ -389,7 +390,7 @@ def beach_code(y0):
 @@_EventScript_PartyLinnea::
 	lock
 	faceplayer
-''' + say('LINNEA', 'PartyFire') + '''	setspeaker SP_NAME_LINNEA
+''' + dream.GIVE_BAND + say('LINNEA', 'PartyFire') + '''	setspeaker SP_NAME_LINNEA
 	msgbox @@_Text_PartyAsk, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, @@_EventScript_PartyLater
 ''' + say('LINNEA', 'PartyYes') + '''	closemessage

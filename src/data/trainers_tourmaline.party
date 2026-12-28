@@ -16,7 +16,7 @@ Hier stehen alle Trainer von ETERNIA, in der Reihenfolge, in der man ihnen in de
   11. SÜDSTRAND: CORVIN vor der Abfahrt
   12. FESTLAND: der Strand von PALMERA
 
-  Vor jedem Trainer steht kurz, wer das ist. Bosse haben drei Blöcke mit gleichem Namen: Normal, dann "Difficulty: Hard", dann "Difficulty: Extreme".
+  Vor jedem Trainer steht kurz, wer das ist. Jeder Trainer hat drei Blöcke mit gleichem Namen: Normal, dann "Difficulty: Hard", dann "Difficulty: Extreme".
   Das LETZTE Pokémon eines Bosses ist seine Signature. Es kommt immer zuletzt (AI: Ace Pokemon) und ist das, das sich mega-entwickelt.
   Trainer, die noch auf keiner Karte stehen, gehören nicht hierher.
 
@@ -557,20 +557,107 @@ AI: Check Bad Move / Try To Faint
 Hoothoot
 Ability: Tinted Lens
 Level: 7
-Mild Nature
+Lonely Nature
 - Peck
-- Stored Power
 - Growl
 - Night Shade
+- Tackle
 
 Seedot
 Ability: Chlorophyll
 Level: 8
-Lonely Nature
+Adamant Nature
+- Grassy Glide
 - Tackle
 - Astonish
-- Absorb
-- Harden
+- Payback
+
+=== TRAINER_ISLE_JONAS ===
+Name: JONAS
+Class: Youngster
+Pic: Youngster
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Hard
+
+Hoothoot
+Ability: Tinted Lens
+Level: 8
+Modest Nature
+- Confusion
+- Air Cutter
+- Silver Wind
+- Ominous Wind
+
+Skitty
+Ability: Wonder Skin
+Level: 8
+Lonely Nature
+- Tackle
+- Payback
+- Sing
+- Grass Knot
+
+Seedot @ Oran Berry
+Ability: Chlorophyll
+Level: 9
+Adamant Nature
+- Trailblaze
+- Tackle
+- Astonish
+- Payback
+
+=== TRAINER_ISLE_JONAS ===
+Name: JONAS
+Class: Youngster
+Pic: Youngster
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Extreme
+
+Hoothoot @ Twisted Spoon
+Ability: Tinted Lens
+Level: 9
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Confusion
+- Air Cutter
+- Bass Boost
+- Silver Wind
+
+Skitty @ Silk Scarf
+Ability: Wonder Skin
+Level: 9
+EVs: 252 HP / 252 Atk / 4 SpD
+Lonely Nature
+- Tackle
+- Payback
+- Sing
+- Grass Knot
+
+Shroomish @ Miracle Seed
+Ability: Poison Heal
+Level: 9
+EVs: 252 HP / 252 Atk / 4 SpD
+Brave Nature
+- Grass Knot
+- Aerial Ace
+- Stun Spore
+- Pounce
+
+Seedot @ Oran Berry
+Ability: Chlorophyll
+Level: 10
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Trailblaze
+- Tackle
+- Leech Seed
+- Astonish
 
 /* MIRA: das süßeste Team der Insel. Sie spricht von HASPIROR */
 === TRAINER_ISLE_MIRA ===
@@ -585,20 +672,107 @@ AI: Check Bad Move / Try To Faint
 Skitty
 Ability: Wonder Skin
 Level: 8
-Adamant Nature
+Lonely Nature
 - Tackle
+- Payback
 - Sing
-- Tail Whip
-- Fake Out
+- Baby Doll Eyes
 
 Buneary
 Ability: Limber
 Level: 9
 Jolly Nature
 - Pound
-- Rapid Jab
-- Flail
+- Power Up Punch
+- Payback
+- Quick Attack
+
+=== TRAINER_ISLE_MIRA ===
+Name: MIRA
+Class: Lass
+Pic: Lass
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Hard
+
+Skitty
+Ability: Wonder Skin
+Level: 9
+Lonely Nature
+- Tackle
+- Payback
+- Sing
+- Grass Knot
+
+Marill
+Ability: Huge Power
+Level: 9
+Adamant Nature
+- Aqua Jet
+- Knock Off
+- Bulldoze
+- Tackle
+
+Buneary @ Oran Berry
+Ability: Limber
+Level: 10
+Jolly Nature
+- Pound
+- Brutal Swing
+- Thunder Wave
+- Low Kick
+
+=== TRAINER_ISLE_MIRA ===
+Name: MIRA
+Class: Lass
+Pic: Lass
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Extreme
+
+Skitty @ Silk Scarf
+Ability: Wonder Skin
+Level: 10
+EVs: 252 HP / 252 Atk / 4 SpD
+Lonely Nature
+- Tackle
+- Payback
+- Sing
+- Grass Knot
+
+Marill @ Mystic Water
+Ability: Huge Power
+Level: 10
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Aqua Jet
+- Sugar Rush
+- Curse
+- Knock Off
+
+Eevee @ Oran Berry
+Ability: Adaptability
+Level: 10
+EVs: 236 Atk / 36 Def / 236 SpD
+Adamant Nature
+- Quick Attack
+- Protect
+- Sand Attack
+- Trailblaze
+
+Buneary @ Pecha Berry
+Ability: Limber
+Level: 11
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
 - Fake Out
+- Quick Attack
+- Low Kick
+- Work Up
 
 /* BENNO: Da ist der Wurm drin */
 === TRAINER_ISLE_BENNO ===
@@ -628,6 +802,93 @@ Lonely Nature
 - Mud Slap
 - String Shot
 
+=== TRAINER_ISLE_BENNO ===
+Name: BENNO
+Class: Bug Catcher
+Pic: Bug Catcher
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Hard
+
+Tarountula
+Ability: Stakeout
+Level: 9
+Adamant Nature
+- Spider Drop
+- Knock Off
+- Trailblaze
+- Tackle
+
+Sewaddle
+Ability: Swarm
+Level: 9
+Adamant Nature
+- Spider Drop
+- Razor Leaf
+- Tackle
+- Payback
+
+Grubbin @ Oran Berry
+Ability: Live Wire
+Level: 10
+Adamant Nature
+- Bug Bite
+- Bite
+- Thunder Wave
+- Aerial Ace
+
+=== TRAINER_ISLE_BENNO ===
+Name: BENNO
+Class: Bug Catcher
+Pic: Bug Catcher
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Extreme
+
+Tarountula @ Silver Powder
+Ability: Stakeout
+Level: 10
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Spider Drop
+- Knock Off
+- Trailblaze
+- Tackle
+
+Scatterbug Meadow @ Oran Berry
+Ability: Compound Eyes
+Level: 10
+EVs: 252 HP / 252 Atk / 4 SpD
+Brave Nature
+- Bug Bite
+- Tackle
+- Stun Spore
+- Silk Snare
+
+Sewaddle @ Pecha Berry
+Ability: Swarm
+Level: 10
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Spider Drop
+- Razor Leaf
+- Synthesis
+- Tackle
+
+Grubbin @ Cheri Berry
+Ability: Live Wire
+Level: 11
+EVs: 252 HP / 252 Atk / 4 SpD
+Lonely Nature
+- Bug Bite
+- Aerial Ace
+- Thunder Wave
+- Mud Shot
+
 /* LEONIE: Picknick mit Pilzen. Sie spricht von KNILZ */
 === TRAINER_ISLE_LEONIE ===
 Name: LEONIE
@@ -650,11 +911,101 @@ Lonely Nature
 Shroomish
 Ability: Poison Heal
 Level: 10
-Mild Nature
+Brave Nature
 - Spore Cloud
-- Tackle
+- Pounce
 - Stun Spore
-- Absorb
+- Tackle
+
+=== TRAINER_ISLE_LEONIE ===
+Name: LEONIE
+Class: Picnicker
+Pic: Picnicker
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Hard
+
+Pikipek
+Ability: Skill Link
+Level: 10
+EVs: 124 Atk / 124 Spe
+Adamant Nature
+- Tail Lash
+- Aerial Ace
+- Knock Off
+- U Turn
+
+Fomantis
+Ability: Leaf Catcher
+Level: 10
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Razor Leaf
+- Aerial Ace
+- Synthesis
+- Bug Bite
+
+Shroomish @ Oran Berry
+Ability: Poison Heal
+Level: 11
+EVs: 124 HP / 124 Atk
+Brave Nature
+- Spore Cloud
+- Wake Up Slap
+- Leech Seed
+- Aerial Ace
+
+=== TRAINER_ISLE_LEONIE ===
+Name: LEONIE
+Class: Picnicker
+Pic: Picnicker
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Extreme
+
+Pikipek @ Silk Scarf
+Ability: Skill Link
+Level: 11
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Tail Lash
+- Aerial Ace
+- Work Up
+- Knock Off
+
+Fomantis @ Miracle Seed
+Ability: Leaf Catcher
+Level: 11
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Leaf Dash
+- Aerial Ace
+- Swords Dance
+- Bug Bite
+
+Morelull @ Oran Berry
+Ability: Effect Spore
+Level: 11
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Spore Cloud
+- Disarming Voice
+- Spore
+- Confuse Ray
+
+Shroomish @ Pecha Berry
+Ability: Poison Heal
+Level: 12
+EVs: 252 HP / 252 Atk / 4 SpD
+Brave Nature
+- Giga Drain
+- Drain Punch
+- Stun Spore
+- Zen Headbutt
 
 /* HANNES: An ihm und seinen Brocken kommt keiner vorbei */
 === TRAINER_ISLE_HANNES ===
@@ -678,20 +1029,120 @@ Brave Nature
 Machop
 Ability: No Guard
 Level: 9
-Lonely Nature
+Adamant Nature
+- Mach Punch
+- Bullet Punch
+- Payback
 - Low Kick
-- Revenge
-- Reversal
-- Leer
 
 Munchlax
 Ability: Thick Fat
 Level: 10
 Adamant Nature
 - Tackle
+- Bulldoze
+- Rock Tomb
 - Lick
-- Power Up Punch
-- Pursuit
+
+=== TRAINER_ISLE_HANNES ===
+Name: HANNES
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Hard
+
+Rolycoly Eternia
+Ability: Sturdy
+Level: 10
+EVs: 124 HP / 124 Atk
+Brave Nature
+- Rock Tomb
+- Shock Wave
+- Thunder Wave
+- Tackle
+
+Geodude
+Ability: Sturdy
+Level: 10
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Magnitude
+- Rolling Boulder
+- Sucker Punch
+- Aerial Ace
+
+Machop
+Ability: No Guard
+Level: 10
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Wake Up Slap
+- Knock Off
+- Aerial Ace
+- Bulldoze
+
+Munchlax @ Oran Berry
+Ability: Thick Fat
+Level: 11
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Tackle
+- Bulldoze
+- Aerial Ace
+- Bite
+
+=== TRAINER_ISLE_HANNES ===
+Name: HANNES
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Extreme
+
+Rolycoly Eternia @ Hard Stone
+Ability: Sturdy
+Level: 11
+EVs: 252 HP / 252 SpA / 4 SpD
+Mild Nature
+- Ancient Power
+- Shock Wave
+- Rock Polish
+- Tackle
+
+Geodude @ Oran Berry
+Ability: Sturdy
+Level: 11
+EVs: 196 Atk / 116 Def / 196 SpD
+Adamant Nature
+- Stealth Rock
+- Gyro Ball
+- Rock Throw
+- Bulldoze
+
+Makuhita @ Black Belt
+Ability: Sheer Force
+Level: 11
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Arm Thrust
+- Knock Off
+- Work Up
+- Bullet Punch
+
+Munchlax @ Pecha Berry
+Ability: Thick Fat
+Level: 12
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Brace Slam
+- Stomping Tantrum
+- Work Up
+- Ice Punch
 
 
 /* ====================================================================================================
@@ -726,6 +1177,93 @@ Brave Nature
 - Water Gun
 - Rollout
 
+=== TRAINER_ISLE_NELE ===
+Name: NELE
+Class: Tuber F
+Pic: Tuber F
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Hard
+
+Psyduck
+Ability: Cloud Nine
+Level: 6
+Mild Nature
+- Water Gun
+- Vacuum Wave
+- Confusion
+- Scratch
+
+Wooper
+Ability: Water Absorb
+Level: 6
+Lonely Nature
+- Water Gun
+- Power Up Punch
+- Tail Whip
+- Acid Spray
+
+Azurill @ Oran Berry
+Ability: Huge Power
+Level: 7
+Brave Nature
+- Tail Whip
+- Aqua Jet
+- Water Gun
+- Bubble Beam
+
+=== TRAINER_ISLE_NELE ===
+Name: NELE
+Class: Tuber F
+Pic: Tuber F
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Extreme
+
+Psyduck @ Mystic Water
+Ability: Cloud Nine
+Level: 7
+EVs: 252 HP / 252 SpA / 4 SpD
+Mild Nature
+- Water Gun
+- Confusion
+- Seismic Toss
+- Scratch
+
+Wooper @ Black Belt
+Ability: Water Absorb
+Level: 7
+EVs: 252 HP / 252 Atk / 4 SpD
+Lonely Nature
+- Water Gun
+- Power Up Punch
+- Tail Whip
+- Acid Spray
+
+Lotad @ Oran Berry
+Ability: Swift Swim
+Level: 7
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Water Gun
+- Absorb
+- Growl
+- Weather Ball
+
+Azurill @ Pecha Berry
+Ability: Huge Power
+Level: 8
+EVs: 196 Atk / 116 Def / 196 SpD
+Adamant Nature
+- Aqua Jet
+- Knock Off
+- Tail Lash
+- Sugar Rush
+
 /* OLAF: sein bester Fang */
 === TRAINER_ISLE_OLAF ===
 Name: OLAF
@@ -739,20 +1277,107 @@ AI: Check Bad Move / Try To Faint
 Goldeen
 Ability: Lightning Rod
 Level: 6
-Adamant Nature
+Lonely Nature
+- Water Gun
 - Peck
 - Tail Whip
-- Flail
 - Supersonic
 
 Krabby
 Ability: Sheer Force
 Level: 7
 Lonely Nature
-- Harden
-- Flail
-- Leer
 - Water Gun
+- Metal Claw
+- Knock Off
+- Leer
+
+=== TRAINER_ISLE_OLAF ===
+Name: OLAF
+Class: Fisherman
+Pic: Fisherman
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Hard
+
+Goldeen
+Ability: Lightning Rod
+Level: 7
+Lonely Nature
+- Quick Attack
+- Peck
+- Fury Cutter
+- Whirlpool
+
+Remoraid
+Ability: Hustle
+Level: 7
+Modest Nature
+- Water Pulse
+- Acid Spray
+- Water Gun
+- Whirlpool
+
+Krabby @ Oran Berry
+Ability: Sheer Force
+Level: 8
+Adamant Nature
+- Knock Off
+- Metal Claw
+- Rock Tomb
+- Harden
+
+=== TRAINER_ISLE_OLAF ===
+Name: OLAF
+Class: Fisherman
+Pic: Fisherman
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Extreme
+
+Goldeen @ Mystic Water
+Ability: Lightning Rod
+Level: 8
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Flip Turn
+- Knock Off
+- Aerial Ace
+- Quick Attack
+
+Remoraid @ Oran Berry
+Ability: Hustle
+Level: 8
+EVs: 252 SpA / 4 SpD / 252 Spe
+Mild Nature
+- Water Pulse
+- Aerial Ace
+- Mud Shot
+- Charge Beam
+
+Poliwag @ Pecha Berry
+Ability: Water Absorb
+Level: 8
+EVs: 252 Atk / 4 SpD / 252 Spe
+Hasty Nature
+- Water Gun
+- Sweep Kick
+- Hypnosis
+- Bulldoze
+
+Krabby @ Cheri Berry
+Ability: Sheer Force
+Level: 9
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Knock Off
+- Metal Claw
+- Rock Tomb
+- Harden
 
 /* KAI: hat jedes Meer befahren */
 === TRAINER_ISLE_KAI ===
@@ -777,9 +1402,9 @@ Crabrawler
 Ability: Iron Fist
 Level: 7
 Lonely Nature
-- Reversal
+- Power Up Punch
 - Vise Grip
-- Protect
+- Pursuit
 - Leer
 
 Tentacool
@@ -788,8 +1413,104 @@ Level: 8
 Naive Nature
 - Water Gun
 - Acid
-- Poison Sting
-- Reflect
+- Payback
+- Rapid Spin
+
+=== TRAINER_ISLE_KAI ===
+Name: KAI
+Class: Sailor
+Pic: Sailor
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Hard
+
+Wingull
+Ability: Hydration
+Level: 8
+Timid Nature
+- Water Gun
+- Air Cutter
+- Shock Wave
+- Ominous Wind
+
+Crabrawler
+Ability: Iron Fist
+Level: 8
+Adamant Nature
+- Power Up Punch
+- Knock Off
+- Ice Fang
+- Bulldoze
+
+Machop
+Ability: No Guard
+Level: 8
+Adamant Nature
+- Mach Punch
+- Knock Off
+- Aerial Ace
+- Bulldoze
+
+Tentacool @ Oran Berry
+Ability: Liquid Ooze
+Level: 9
+Modest Nature
+- Water Gun
+- Venoshock
+- Mud Shot
+- Hex
+
+=== TRAINER_ISLE_KAI ===
+Name: KAI
+Class: Sailor
+Pic: Sailor
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Extreme
+
+Wingull @ Mystic Water
+Ability: Hydration
+Level: 9
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Water Gun
+- Air Cutter
+- Shock Wave
+- Ominous Wind
+
+Crabrawler @ Black Glasses
+Ability: Iron Fist
+Level: 9
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Power Up Punch
+- Knock Off
+- Ice Fang
+- Bulldoze
+
+Mantyke @ Oran Berry
+Ability: Water Absorb
+Level: 9
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Water Gun
+- Air Cutter
+- Icy Wind
+- Swift
+
+Tentacool @ Pecha Berry
+Ability: Liquid Ooze
+Level: 10
+EVs: 252 SpA / 4 SpD / 252 Spe
+Naive Nature
+- Rapid Spin
+- Toxic Spikes
+- Knock Off
+- Water Gun
 
 
 /* ====================================================================================================
@@ -814,8 +1535,8 @@ Level: 11
 Adamant Nature
 - Peck
 - Sand Attack
+- Revenge
 - Payback
-- Reversal
 
 Sandile
 Ability: Moxie
@@ -823,17 +1544,17 @@ Level: 11
 Adamant Nature
 - Tunnel Strike
 - Payback
-- Pursuit
-- Sand Attack
+- Rock Tomb
+- Bulldoze
 
 Riolu
 Ability: Prankster
 Level: 11
 Adamant Nature
 - Power Up Punch
+- Rock Tomb
+- Bulldoze
 - Bullet Punch
-- Payback
-- Quick Attack
 
 Kindlup
 Ability: Intimidate
@@ -867,17 +1588,17 @@ Adamant Nature
 - Aerial Ace
 - Sand Attack
 - Roost
-- Revenge
+- U Turn
 
 Sandile @ Eviolite
 Ability: Moxie
 Level: 12
 EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
+- Bite
 - Tunnel Strike
-- Payback
 - Aerial Ace
-- Thunder Fang
+- Skitter Smack
 
 Aron @ Life Orb
 Ability: Sturdy
@@ -887,7 +1608,7 @@ Adamant Nature
 - Metal Claw
 - Rock Tomb
 - Bulldoze
-- Aerial Ace
+- Shadow Claw
 
 Sableye @ Leftovers
 Ability: Prankster
@@ -895,7 +1616,7 @@ Level: 12
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
 - Knock Off
-- Fade Strike
+- Shadow Claw
 - Will O Wisp
 - Low Kick
 
@@ -905,9 +1626,9 @@ Level: 12
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
 - Counter Jab
+- Bite
 - Aerial Ace
 - Bulldoze
-- Bullet Punch
 
 Kindlup @ Black Glasses
 Ability: Intimidate
@@ -1019,26 +1740,26 @@ Level: 11
 Adamant Nature
 - Peck
 - Sand Attack
+- Revenge
 - Payback
-- Reversal
 
 Houndour
 Ability: Flash Fire
 Level: 11
 Mild Nature
 - Ember
-- Leer
-- Fire Spin
-- Payback
+- Snarl
+- Mud Shot
+- Trailblaze
 
 Riolu
 Ability: Prankster
 Level: 11
 Adamant Nature
 - Power Up Punch
+- Rock Tomb
+- Bulldoze
 - Bullet Punch
-- Payback
-- Quick Attack
 
 Gillkin
 Ability: Regenerator
@@ -1048,9 +1769,9 @@ Phase Text: CORVIN: Plan B! I always\nhave a plan B! | CORVIN: Plan B! Ich habe\
 Phase Effects: Focus Energy
 Mild Nature
 - Water Gun
+- Icy Wind
 - Acid
 - Pound
-- Bubble
 
 === TRAINER_ISLE_CORVIN_2_FIRE ===
 Name: CORVIN
@@ -1072,14 +1793,14 @@ Adamant Nature
 - Aerial Ace
 - Sand Attack
 - Roost
-- Revenge
+- U Turn
 
 Houndour @ Eviolite
 Ability: Flash Fire
 Level: 12
 EVs: 252 SpA / 4 SpD / 252 Spe
 Modest Nature
-- Ember
+- Burning Jealousy
 - Snarl
 - Will O Wisp
 - Mud Shot
@@ -1092,7 +1813,7 @@ Adamant Nature
 - Metal Claw
 - Rock Tomb
 - Bulldoze
-- Aerial Ace
+- Shadow Claw
 
 Sableye @ Leftovers
 Ability: Prankster
@@ -1100,7 +1821,7 @@ Level: 12
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
 - Knock Off
-- Fade Strike
+- Shadow Claw
 - Will O Wisp
 - Low Kick
 
@@ -1110,9 +1831,9 @@ Level: 12
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
 - Counter Jab
+- Bite
 - Aerial Ace
 - Bulldoze
-- Bullet Punch
 
 Gillkin @ Mystic Water
 Ability: Regenerator
@@ -1224,26 +1945,26 @@ Level: 11
 Adamant Nature
 - Peck
 - Sand Attack
+- Revenge
 - Payback
-- Reversal
 
 Houndour
 Ability: Flash Fire
 Level: 11
 Mild Nature
 - Ember
-- Leer
-- Fire Spin
-- Payback
+- Snarl
+- Mud Shot
+- Trailblaze
 
 Riolu
 Ability: Prankster
 Level: 11
 Adamant Nature
 - Power Up Punch
+- Rock Tomb
+- Bulldoze
 - Bullet Punch
-- Payback
-- Quick Attack
 
 Fernawn
 Ability: Magic Bounce
@@ -1277,14 +1998,14 @@ Adamant Nature
 - Aerial Ace
 - Sand Attack
 - Roost
-- Revenge
+- U Turn
 
 Houndour @ Eviolite
 Ability: Flash Fire
 Level: 12
 EVs: 252 SpA / 4 SpD / 252 Spe
 Modest Nature
-- Ember
+- Burning Jealousy
 - Snarl
 - Will O Wisp
 - Mud Shot
@@ -1297,7 +2018,7 @@ Adamant Nature
 - Metal Claw
 - Rock Tomb
 - Bulldoze
-- Aerial Ace
+- Shadow Claw
 
 Sableye @ Leftovers
 Ability: Prankster
@@ -1305,7 +2026,7 @@ Level: 12
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
 - Knock Off
-- Fade Strike
+- Shadow Claw
 - Will O Wisp
 - Low Kick
 
@@ -1315,9 +2036,9 @@ Level: 12
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
 - Counter Jab
+- Bite
 - Aerial Ace
 - Bulldoze
-- Bullet Punch
 
 Fernawn @ Miracle Seed
 Ability: Magic Bounce
@@ -1443,20 +2164,20 @@ Modest Nature
 Exeggcute
 Ability: Harvest
 Level: 13
-Mild Nature
+Modest Nature
+- Mind Shatter
 - Absorb
-- Stored Power
 - Hypnosis
-- Grassy Glide
+- Ancient Power
 
 Phantump
 Ability: Harvest
 Level: 13
 Adamant Nature
+- Lick
 - Branch Poke
-- Astonish
 - Leech Seed
-- Power Up Punch
+- Bulldoze
 
 Sudowoodo @ Oran Berry
 Ability: Sturdy
@@ -1470,7 +2191,7 @@ Adamant Nature
 - Rock Tomb
 - Razor Leaf
 - Low Kick
-- Flail
+- Headbutt
 
 === TRAINER_ISLE_SILVAN ===
 Name: SILVAN
@@ -1489,8 +2210,8 @@ Ability: Prankster
 Level: 14
 EVs: 252 SpA / 4 SpD / 252 Spe
 Modest Nature
-- Spore Cloud
-- Fairy Wind
+- Giga Drain
+- Dazzling Gleam
 - Stun Spore
 - Swift
 
@@ -1500,7 +2221,7 @@ Level: 14
 EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
 - Knock Off
-- Bullet Seed
+- Seed Bomb
 - Leech Seed
 - Brick Break
 
@@ -1509,17 +2230,17 @@ Ability: Iron Barbs
 Level: 14
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
-- Bullet Seed
-- Steel Wing
+- Seed Bomb
+- Iron Head
 - Thunder Wave
 - Knock Off
 
 Foongus @ Life Orb
 Ability: Regenerator
 Level: 14
-EVs: 252 HP / 252 Atk / 4 SpD
-Brave Nature
-- Bullet Seed
+EVs: 252 HP / 252 SpA / 4 SpD
+Mild Nature
+- Giga Drain
 - Venoshock
 - Spore
 - Astonish
@@ -1529,7 +2250,7 @@ Ability: Harvest
 Level: 14
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
-- Briar Whip
+- Seed Bomb
 - Shadow Claw
 - Will O Wisp
 - Rock Slide
@@ -1586,7 +2307,7 @@ Ferroseed @ Sitrus Berry
 Ability: Iron Barbs
 Level: 15
 EVs: 252 HP / 252 Atk / 4 SpD
-Bold Nature
+Lonely Nature
 - Knock Off
 - Thunder Wave
 - Giga Drain
@@ -1649,14 +2370,14 @@ Mild Nature
 - Swoop
 - Spore Cloud
 - Stun Spore
-- Growl
+- Silver Wind
 
 Sunkern
 Ability: Chlorophyll
 Level: 11
 Modest Nature
 - Mega Drain
-- Fire Spin
+- Ember
 - Weather Ball
 - Absorb
 
@@ -1664,10 +2385,110 @@ Budew Eternia
 Ability: Kindling
 Level: 12
 Modest Nature
+- Kindle
 - Mega Drain
-- Ember
 - Stun Spore
-- Absorb
+- Ember
+
+=== TRAINER_ISLE_FLORA ===
+Name: FLORA
+Class: Aroma Lady
+Pic: Aroma Lady
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Hard
+
+Hoppip
+Ability: Infiltrator
+Level: 12
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Bullet Seed
+- Aerial Ace
+- Stun Spore
+- U Turn
+
+Flabebe Red
+Ability: Fae Heart
+Level: 12
+EVs: 124 HP / 124 SpA
+Mild Nature
+- Fairy Wind
+- Swift
+- Vine Whip
+- Light Screen
+
+Sunkern
+Ability: Chlorophyll
+Level: 12
+EVs: 124 HP / 124 SpA
+Modest Nature
+- Grass Knot
+- Ember
+- Leech Seed
+- Weather Ball
+
+Budew Eternia @ Oran Berry
+Ability: Kindling
+Level: 13
+EVs: 124 HP / 124 SpA
+Modest Nature
+- Kindle
+- Mega Drain
+- Stun Spore
+- Swift
+
+=== TRAINER_ISLE_FLORA ===
+Name: FLORA
+Class: Aroma Lady
+Pic: Aroma Lady
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Extreme
+
+Flabebe Red @ Fairy Feather
+Ability: Fae Heart
+Level: 13
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Fairy Wind
+- Giga Drain
+- Calm Mind
+- Swift
+
+Comfey @ Oran Berry
+Ability: Triage
+Level: 13
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Draining Kiss
+- Giga Drain
+- Calm Mind
+- Shadow Ball
+
+Sunflora @ Miracle Seed
+Ability: Solar Charge
+Level: 13
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Petal Gale
+- Steam Blast
+- Leech Seed
+- Dazzling Gleam
+
+Budew Eternia @ Pecha Berry
+Ability: Kindling
+Level: 14
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Giga Drain
+- Kindle
+- Synthesis
+- Dazzling Gleam
 
 /* TILL: Käfer aus dem Wald */
 === TRAINER_ISLE_TILL ===
@@ -1693,7 +2514,7 @@ Ability: Swarm
 Level: 12
 Adamant Nature
 - Spider Drop
-- Grassy Glide
+- Trailblaze
 - Tackle
 - Payback
 
@@ -1703,8 +2524,108 @@ Level: 13
 Jolly Nature
 - Bug Bite
 - Poison Sting
+- Peck
 - Payback
-- Harden
+
+=== TRAINER_ISLE_TILL ===
+Name: TILL
+Class: Bug Catcher
+Pic: Bug Catcher
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Hard
+
+Paras
+Ability: Effect Spore
+Level: 13
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Bug Bite
+- Knock Off
+- Stun Spore
+- Aerial Ace
+
+Sewaddle
+Ability: Swarm
+Level: 13
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Spider Drop
+- Razor Leaf
+- Synthesis
+- Tackle
+
+Nincada
+Ability: Compound Eyes
+Level: 13
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Bug Bite
+- Tunnel Strike
+- Aerial Ace
+- Night Slash
+
+Beedrill @ Oran Berry
+Ability: Venom Tip
+Level: 14
+EVs: 124 Atk / 124 Spe
+Jolly Nature
+- Molting Strike
+- Poison Jab
+- Drill Run
+- Acrobatics
+
+=== TRAINER_ISLE_TILL ===
+Name: TILL
+Class: Bug Catcher
+Pic: Bug Catcher
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Extreme
+
+Paras @ Miracle Seed
+Ability: Effect Spore
+Level: 14
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Molting Strike
+- Seed Bomb
+- Spore
+- Knock Off
+
+Sewaddle @ Oran Berry
+Ability: Swarm
+Level: 14
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Spider Drop
+- Briar Whip
+- Agility
+- Tackle
+
+Heracross @ Silver Powder
+Ability: Moxie
+Level: 14
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Lunge
+- Brick Break
+- Knock Off
+- Aerial Ace
+
+Beedrill @ Pecha Berry
+Ability: Swarm
+Level: 15
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Poison Jab
+- Drill Run
+- U Turn
+- Swords Dance
 
 /* RUNA: bewacht den ALTAR */
 === TRAINER_ISLE_RUNA ===
@@ -1719,11 +2640,11 @@ AI: Basic Trainer
 Misdreavus
 Ability: Levitate
 Level: 12
-Naive Nature
-- Shadow Sneak
+Timid Nature
+- Ominous Wind
+- Draining Kiss
+- Charge Beam
 - Confusion
-- Growl
-- Payback
 
 Deerling Spring
 Ability: Serene Grace
@@ -1737,11 +2658,111 @@ Naive Nature
 Growlithe Hisui
 Ability: Intimidate
 Level: 13
-Lonely Nature
+Adamant Nature
 - Flame Wheel
+- Rock Tomb
 - Bite
-- Reversal
-- Ember
+- Flame Charge
+
+=== TRAINER_ISLE_RUNA ===
+Name: RUNA
+Class: Pkmn Ranger
+Pic: Pokemon Ranger F
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Hard
+
+Misdreavus
+Ability: Levitate
+Level: 13
+EVs: 124 SpA / 124 Spe
+Timid Nature
+- Hex
+- Burning Jealousy
+- Hypnosis
+- Grass Knot
+
+Eevee
+Ability: Adaptability
+Level: 13
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Tackle
+- Bite
+- Wish
+- Trailblaze
+
+Deerling Spring
+Ability: Serene Grace
+Level: 13
+EVs: 124 Atk / 124 Spe
+Adamant Nature
+- Tackle
+- Double Kick
+- Leech Seed
+- Sand Attack
+
+Growlithe Hisui @ Oran Berry
+Ability: Intimidate
+Level: 14
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Fire Punch
+- Rock Blast
+- Will O Wisp
+- Crunch
+
+=== TRAINER_ISLE_RUNA ===
+Name: RUNA
+Class: Pkmn Ranger
+Pic: Pokemon Ranger F
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Extreme
+
+Misdreavus @ Spell Tag
+Ability: Levitate
+Level: 14
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Will O Wisp
+- Taunt
+- Shadow Ball
+- Nasty Plot
+
+Deerling Spring @ Silk Scarf
+Ability: Serene Grace
+Level: 14
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Headbutt
+- Briar Whip
+- Thunder Wave
+- Double Kick
+
+Absol @ Black Glasses
+Ability: Super Luck
+Level: 14
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Sucker Punch
+- Swords Dance
+- X Scissor
+- Rock Slide
+
+Growlithe Hisui @ Oran Berry
+Ability: Intimidate
+Level: 15
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Flare Blitz
+- Fossil Fang
+- Agility
+- Close Combat
 
 
 /* ====================================================================================================
@@ -1763,19 +2784,19 @@ Butterfree
 Ability: Compound Eyes
 Level: 13
 Timid Nature
+- Silk Snare
 - Confusion
-- Gust
 - Stun Spore
-- Supersonic
+- Electroweb
 
 Combee
 Ability: Wind Catcher
 Level: 13
-Hasty Nature
+Naive Nature
 - Bug Bite
 - Gust
+- Ominous Wind
 - Sweet Scent
-- Protect
 
 Yanma
 Ability: Speed Boost
@@ -1785,6 +2806,106 @@ Timid Nature
 - Air Cutter
 - Hypnosis
 - Ancient Power
+
+=== TRAINER_ISLE_LUIS ===
+Name: LUIS
+Class: Bug Catcher
+Pic: Bug Catcher
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Hard
+
+Butterfree
+Ability: Compound Eyes
+Level: 14
+EVs: 124 SpA / 124 Spe
+Timid Nature
+- Pollen Burst
+- Psybeam
+- Stun Spore
+- Giga Drain
+
+Combee
+Ability: Wind Catcher
+Level: 14
+EVs: 124 Atk / 124 Spe
+Hasty Nature
+- Lunge
+- Dual Wingbeat
+- Ominous Wind
+- Swift
+
+Volbeat
+Ability: Prankster
+Level: 14
+EVs: 124 Atk / 124 Spe
+Jolly Nature
+- Lunge
+- Thunder Kick
+- Thunder Wave
+- Brick Break
+
+Yanma @ Focus Sash
+Ability: Speed Boost
+Level: 15
+EVs: 124 SpA / 124 Spe
+Timid Nature
+- Silk Snare
+- Air Slash
+- Hypnosis
+- Giga Drain
+
+=== TRAINER_ISLE_LUIS ===
+Name: LUIS
+Class: Bug Catcher
+Pic: Bug Catcher
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Extreme
+
+Butterfree @ Focus Sash
+Ability: Compound Eyes
+Level: 15
+EVs: 252 SpA / 4 SpD / 252 Spe
+Modest Nature
+- Sleep Powder
+- Quiver Dance
+- Hurricane
+- Bug Buzz
+
+Combee @ Life Orb
+Ability: Wind Catcher
+Level: 15
+EVs: 252 Atk / 4 SpD / 252 Spe
+Hasty Nature
+- Brave Bird
+- Mandible Crush
+- Bite
+- Swift
+
+Ninjask @ Expert Belt
+Ability: Speed Boost
+Level: 15
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Swords Dance
+- U Turn
+- Protect
+- Acrobatics
+
+Yanma @ Eviolite
+Ability: Speed Boost
+Level: 16
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Bug Buzz
+- Air Slash
+- Earth Power
+- Flamethrower
 
 /* ANNI: zählt 4218 Fäden */
 === TRAINER_ISLE_ANNI ===
@@ -1801,7 +2922,7 @@ Ability: Iron Fist
 Level: 14
 Adamant Nature
 - Double Kick
-- Bug Bite
+- U Turn
 - Roost
 - Knock Off
 
@@ -1822,6 +2943,106 @@ Timid Nature
 - Glimmer
 - Stun Spore
 - Grass Knot
+
+=== TRAINER_ISLE_ANNI ===
+Name: ANNI
+Class: Lass
+Pic: Lass
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Hard
+
+Ledyba
+Ability: Iron Fist
+Level: 15
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Double Kick
+- U Turn
+- Roost
+- Ice Punch
+
+Surskit
+Ability: Intimidate
+Level: 15
+EVs: 124 SpA / 124 Spe
+Modest Nature
+- Scald
+- Silk Snare
+- Psybeam
+- Giga Drain
+
+Joltik
+Ability: Compound Eyes
+Level: 15
+EVs: 124 SpA / 124 Spe
+Modest Nature
+- Discharge
+- Silk Snare
+- Thunder Wave
+- Giga Drain
+
+Cutiefly @ Expert Belt
+Ability: Shield Dust
+Level: 16
+EVs: 124 SpA / 124 Spe
+Timid Nature
+- Dazzling Gleam
+- Signal Beam
+- Quiver Dance
+- Ultrasound
+
+=== TRAINER_ISLE_ANNI ===
+Name: ANNI
+Class: Lass
+Pic: Lass
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Extreme
+
+Ledian @ Life Orb
+Ability: Iron Fist
+Level: 16
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Lunge
+- Double Kick
+- Curse
+- Ice Punch
+
+Masquerain @ Focus Sash
+Ability: Intimidate
+Level: 16
+EVs: 252 SpA / 4 SpD / 252 Spe
+Modest Nature
+- Air Slash
+- Bug Buzz
+- Quiver Dance
+- Sticky Web
+
+Joltik @ Eviolite
+Ability: Swarm
+Level: 16
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Bug Buzz
+- Volt Switch
+- Giga Drain
+- Agility
+
+Cutiefly @ Expert Belt
+Ability: Shield Dust
+Level: 17
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Moonblast
+- Bug Buzz
+- Stun Spore
+- Energy Ball
 
 /* ROSALIE: tanzende Flügel, erst WAUMPEL, dann Kokon */
 === TRAINER_ISLE_ROSALIE ===
@@ -1860,6 +3081,106 @@ Timid Nature
 - Stun Spore
 - Mega Drain
 
+=== TRAINER_ISLE_ROSALIE ===
+Name: ROSALIE
+Class: Aroma Lady
+Pic: Aroma Lady
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Hard
+
+Volbeat
+Ability: Prankster
+Level: 15
+EVs: 124 Atk / 124 Spe
+Jolly Nature
+- Lunge
+- Thunder Kick
+- Thunder Wave
+- Brick Break
+
+Illumise
+Ability: Prankster
+Level: 15
+EVs: 124 SpA / 124 Spe
+Timid Nature
+- Dazzling Gleam
+- Silk Snare
+- Thunder Wave
+- Water Pulse
+
+Dustox
+Ability: Shield Dust
+Level: 15
+EVs: 124 SpA / 124 Spe
+Modest Nature
+- Silk Snare
+- Venoshock
+- Roost
+- Giga Drain
+
+Beautifly @ Focus Sash
+Ability: Dance Fever
+Level: 16
+EVs: 124 SpA / 124 Spe
+Timid Nature
+- Pollen Burst
+- Air Slash
+- Calm Mind
+- Giga Drain
+
+=== TRAINER_ISLE_ROSALIE ===
+Name: ROSALIE
+Class: Aroma Lady
+Pic: Aroma Lady
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Extreme
+
+Volbeat @ Leftovers
+Ability: Prankster
+Level: 16
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Lunge
+- Thunder Kick
+- Thunder Wave
+- Encore
+
+Illumise @ Sitrus Berry
+Ability: Prankster
+Level: 16
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Moonblast
+- Pollen Burst
+- Quiver Dance
+- Thunderbolt
+
+Dustox @ Rocky Helmet
+Ability: Shield Dust
+Level: 16
+EVs: 252 SpA / 4 SpD / 252 Spe
+Modest Nature
+- Quiver Dance
+- Bug Buzz
+- Sludge Bomb
+- Roost
+
+Beautifly @ Focus Sash
+Ability: Dance Fever
+Level: 17
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Bug Buzz
+- Gale Lash
+- Quiver Dance
+- Energy Ball
+
 /* KURT: seine Sammlung mit Panzer und Stachel */
 === TRAINER_ISLE_KURT ===
 Name: KURT
@@ -1874,7 +3195,7 @@ Dwebble
 Ability: Sturdy
 Level: 14
 Adamant Nature
-- Bug Bite
+- U Turn
 - Rock Throw
 - Knock Off
 - Bulldoze
@@ -1895,7 +3216,107 @@ Adamant Nature
 - Bug Bite
 - Knock Off
 - Aerial Ace
-- Flail
+- Slash
+
+=== TRAINER_ISLE_KURT ===
+Name: KURT
+Class: Bug Maniac
+Pic: Bug Maniac
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Hard
+
+Dwebble
+Ability: Sturdy
+Level: 15
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- X Scissor
+- Rock Blast
+- Knock Off
+- Bulldoze
+
+Venipede
+Ability: Speed Boost
+Level: 15
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Twineedle
+- Poison Jab
+- Bite
+- Rock Tomb
+
+Skorupi Eternia
+Ability: Venom Tip
+Level: 15
+EVs: 124 Atk / 124 Spe
+Adamant Nature
+- X Scissor
+- Dragon Claw
+- Bite
+- Rock Tomb
+
+Karrablast @ Expert Belt
+Ability: Spearhead
+Level: 16
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Molting Strike
+- Drill Run
+- Swords Dance
+- Knock Off
+
+=== TRAINER_ISLE_KURT ===
+Name: KURT
+Class: Bug Maniac
+Pic: Bug Maniac
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Extreme
+
+Dwebble @ Eviolite
+Ability: Sturdy
+Level: 16
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Shell Smash
+- Earthquake
+- Rock Blast
+- X Scissor
+
+Shedinja @ Focus Sash
+Ability: Wonder Guard
+Level: 16
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Shadow Sneak
+- X Scissor
+- Will O Wisp
+- Earthquake
+
+Skorupi Eternia @ Life Orb
+Ability: Venom Tip
+Level: 16
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Stinger Lance
+- Dragon Claw
+- Swords Dance
+- Double Edge
+
+Escavalier @ Expert Belt
+Ability: Swarm
+Level: 17
+EVs: 132 HP / 252 Atk / 124 Spe
+Adamant Nature
+- Megahorn
+- Iron Head
+- Swords Dance
+- Earthquake
 
 /* FRIEDA: Die Käfer waren schneller beim Kuchen */
 === TRAINER_ISLE_FRIEDA ===
@@ -1913,8 +3334,8 @@ Level: 14
 Adamant Nature
 - Poison Tail
 - Bug Bite
+- Bite
 - Rock Tomb
-- Gyro Ball
 
 Nincada
 Ability: Compound Eyes
@@ -1923,7 +3344,7 @@ Adamant Nature
 - Bug Bite
 - Tunnel Strike
 - Aerial Ace
-- Feint Attack
+- Night Slash
 
 Sizzlipede
 Ability: Flash Fire
@@ -1933,6 +3354,116 @@ Adamant Nature
 - Flare Dash
 - Knock Off
 - Aerial Ace
+
+=== TRAINER_ISLE_FRIEDA ===
+Name: FRIEDA
+Class: Picnicker
+Pic: Picnicker
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Hard
+
+Venipede
+Ability: Speed Boost
+Level: 15
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Twineedle
+- Poison Jab
+- Bite
+- Rock Tomb
+
+Nincada
+Ability: Compound Eyes
+Level: 15
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Leech Life
+- Tunnel Strike
+- Aerial Ace
+- Night Slash
+
+Ledyba
+Ability: Iron Fist
+Level: 15
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Double Kick
+- U Turn
+- Roost
+- Ice Punch
+
+Sizzlipede @ Expert Belt
+Ability: Flash Fire
+Level: 16
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Fire Lash
+- Leech Life
+- Coil
+- Knock Off
+
+=== TRAINER_ISLE_FRIEDA ===
+Name: FRIEDA
+Class: Picnicker
+Pic: Picnicker
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Extreme
+
+Venipede @ Focus Sash
+Ability: Speed Boost
+Level: 16
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Venom Lance
+- Mandible Crush
+- Agility
+- Rock Climb
+
+Ninjask @ Life Orb
+Ability: Speed Boost
+Level: 16
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Swords Dance
+- U Turn
+- Protect
+- Acrobatics
+
+Ledian @ Expert Belt
+Ability: Iron Fist
+Level: 16
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Lunge
+- Double Kick
+- Curse
+- Ice Punch
+
+Parasect @ Lum Berry
+Ability: Effect Spore
+Level: 16
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Briar Whip
+- Mandible Crush
+- Sleep Powder
+- Earthquake
+
+Sizzlipede @ Eviolite
+Ability: Flash Fire
+Level: 17
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Flame Lance
+- Mandible Crush
+- Coil
+- Power Whip
 
 /* NADJA: die Beste vor SERICA, nur Spinnen */
 === TRAINER_ISLE_NADJA ===
@@ -1949,8 +3480,8 @@ Spinarak
 Ability: Insomnia
 Level: 15
 Adamant Nature
+- Cross Poison
 - Bug Bite
-- Poison Fang
 - Knock Off
 - Trailblaze
 
@@ -1973,6 +3504,108 @@ Adamant Nature
 - Low Kick
 - Rock Tomb
 
+=== TRAINER_ISLE_NADJA ===
+Name: NADJA
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+Lead: Best
+Difficulty: Hard
+
+Spinarak
+Ability: Insomnia
+Level: 16
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Leech Life
+- Poison Jab
+- Curse
+- Knock Off
+
+Dewpider
+Ability: Water Bubble
+Level: 16
+EVs: 124 HP / 124 SpA
+Mild Nature
+- Scald
+- Spider Drop
+- Crunch
+- Aurora Beam
+
+Joltik
+Ability: Compound Eyes
+Level: 16
+EVs: 124 SpA / 124 Spe
+Modest Nature
+- Discharge
+- Signal Beam
+- Thunder Wave
+- Giga Drain
+
+Spidops @ Leftovers
+Ability: Stakeout
+Level: 17
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Spider Drop
+- Knock Off
+- Brick Break
+- Bullet Seed
+
+=== TRAINER_ISLE_NADJA ===
+Name: NADJA
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+Lead: Best
+Difficulty: Extreme
+
+Ariados @ Focus Sash
+Ability: Insomnia
+Level: 17
+EVs: 248 HP / 252 Atk / 8 SpD
+Adamant Nature
+- Sticky Web
+- Toxic Spikes
+- Poison Jab
+- Sucker Punch
+
+Dewpider @ Life Orb
+Ability: Water Bubble
+Level: 17
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Liquidation
+- Leech Life
+- Crunch
+- Toxic
+
+Joltik @ Eviolite
+Ability: Swarm
+Level: 17
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Bug Buzz
+- Volt Switch
+- Giga Drain
+- Agility
+
+Spidops @ Leftovers
+Ability: Stakeout
+Level: 18
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Mandible Crush
+- Earthquake
+- Knock Off
+- Brick Break
+
 /* SERICA, die 1. ARENALEITERIN. Signature: VIVILLON, in Extreme als MEGA-VIVILLON */
 === TRAINER_ISLE_SERICA ===
 Name: SERICA
@@ -1993,7 +3626,7 @@ Larvesta
 Ability: Flame Body
 Level: 16
 Adamant Nature
-- Bug Bite
+- U Turn
 - Flare Dash
 - Will O Wisp
 - Trailblaze
@@ -2011,7 +3644,7 @@ Butterfree Eternia
 Ability: Compound Eyes
 Level: 16
 Timid Nature
-- Ominous Wind
+- Soul Siphon
 - Gust
 - Sleep Powder
 - Swift
@@ -2059,30 +3692,30 @@ Ability: Water Bubble
 Level: 17
 EVs: 252 HP / 252 SpA / 4 SpD
 Mild Nature
-- Bubble Beam
+- Scald
 - Spider Drop
+- Crunch
 - Aurora Beam
-- Bite
 
 Joltik @ Eviolite
 Ability: Compound Eyes
 Level: 17
 EVs: 252 SpA / 4 SpD / 252 Spe
 Modest Nature
+- Discharge
 - Silk Snare
-- Volt Switch
 - Thunder Wave
-- Ultrasound
+- Giga Drain
 
 Larvesta @ Expert Belt
 Ability: Flame Body
 Level: 17
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
-- U Turn
+- Leech Life
 - Flare Dash
 - Will O Wisp
-- Trailblaze
+- Acrobatics
 
 Butterfree Eternia @ Lum Berry
 Ability: Compound Eyes
@@ -2090,9 +3723,9 @@ Level: 17
 EVs: 252 SpA / 4 SpD / 252 Spe
 Timid Nature
 - Soul Siphon
-- Gust
+- Giga Drain
 - Sleep Powder
-- Swift
+- Gust
 
 Leavanny @ Leftovers
 Ability: Swarm
@@ -2101,8 +3734,8 @@ EVs: 252 Atk / 4 SpD / 252 Spe
 Legacy Text: LEAVANNY leaves a coat of silk\nbehind for the next one! | MATRIFOL hinterlässt ein Kleid\naus Seide für das Nächste!
 Legacy Boosts: +1 Def
 Jolly Nature
+- Lunge
 - Briar Whip
-- Spider Drop
 - Swords Dance
 - Knock Off
 
@@ -2308,10 +3941,10 @@ Ability: Drowsy Fur
 Level: 17
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
+- Dark Pulse
 - Confusion
-- Growl
 - Hypnosis
-- Swift
+- Shadow Ball
 
 Vulpix @ Life Orb
 Ability: Drought
@@ -2319,18 +3952,18 @@ Level: 17
 EVs: 252 SpA / 4 SpD / 252 Spe
 Modest Nature
 - Kindle
-- Hex
+- Dark Pulse
 - Agility
-- Baby Doll Eyes
+- Extrasensory
 
 Togetic @ Leftovers
 Ability: Serene Grace
 Level: 17
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
+- Dazzling Gleam
+- Tri Attack
 - Air Slash
-- Swift
-- Draining Kiss
 - Nasty Plot
 
 Axolurk @ Expert Belt
@@ -2338,7 +3971,7 @@ Ability: Regenerator
 Level: 17
 EVs: 252 HP / 252 SpA / 4 SpD
 Mild Nature
-- Bubble Beam
+- Water Pulse
 - Acid
 - Icy Wind
 - Brick Break
@@ -2392,15 +4025,15 @@ Modest Nature
 - Hypnosis
 - Shadow Ball
 
-Vulpix @ Choice Scarf
+Vulpix @ Heat Rock
 Ability: Drought
 Level: 18
 EVs: 252 SpA / 4 SpD / 252 Spe
-Timid Nature
+Modest Nature
+- Flamethrower
 - Energy Ball
-- Weather Ball
-- Overheat
-- Extrasensory
+- Will O Wisp
+- Dark Pulse
 
 Togetic @ Leftovers
 Ability: Serene Grace
@@ -2537,10 +4170,10 @@ Ability: Drowsy Fur
 Level: 17
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
+- Dark Pulse
 - Confusion
-- Growl
 - Hypnosis
-- Swift
+- Shadow Ball
 
 Vulpix @ Life Orb
 Ability: Drought
@@ -2548,18 +4181,18 @@ Level: 17
 EVs: 252 SpA / 4 SpD / 252 Spe
 Modest Nature
 - Kindle
-- Hex
+- Dark Pulse
 - Agility
-- Baby Doll Eyes
+- Extrasensory
 
 Togetic @ Leftovers
 Ability: Serene Grace
 Level: 17
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
+- Dazzling Gleam
+- Tri Attack
 - Air Slash
-- Swift
-- Draining Kiss
 - Nasty Plot
 
 Staglade @ Expert Belt
@@ -2567,10 +4200,10 @@ Ability: Magic Bounce
 Level: 17
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
-- Mega Drain
+- Giga Drain
 - Confusion
 - Calm Mind
-- Leer
+- Shadow Ball
 
 Lopunny @ Silk Scarf
 Ability: First Strike
@@ -2621,15 +4254,15 @@ Modest Nature
 - Hypnosis
 - Shadow Ball
 
-Vulpix @ Choice Scarf
+Vulpix @ Heat Rock
 Ability: Drought
 Level: 18
 EVs: 252 SpA / 4 SpD / 252 Spe
-Timid Nature
+Modest Nature
+- Flamethrower
 - Energy Ball
-- Weather Ball
-- Overheat
-- Extrasensory
+- Will O Wisp
+- Dark Pulse
 
 Togetic @ Leftovers
 Ability: Serene Grace
@@ -2766,18 +4399,18 @@ Ability: Drowsy Fur
 Level: 17
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
+- Dark Pulse
 - Confusion
-- Growl
 - Hypnosis
-- Swift
+- Shadow Ball
 
 Marill @ Life Orb
 Ability: Huge Power
 Level: 17
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
+- Waterfall
 - Charm Strike
-- Aqua Jet
 - Work Up
 - Knock Off
 
@@ -2786,9 +4419,9 @@ Ability: Serene Grace
 Level: 17
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
+- Dazzling Gleam
+- Tri Attack
 - Air Slash
-- Swift
-- Draining Kiss
 - Nasty Plot
 
 Rimewulf @ Expert Belt
@@ -2925,13 +4558,13 @@ Modest Nature
 - Spore Cloud
 - Glimmer
 - Sleep Powder
-- Mega Drain
+- Confuse Ray
 
 Voltorb Hisui
 Ability: Static
 Level: 15
 Timid Nature
-- Static Field
+- Volt Switch
 - Grass Knot
 - Leech Seed
 - Swift
@@ -2940,10 +4573,112 @@ Litwick
 Ability: Flash Fire
 Level: 16
 Modest Nature
+- Burning Jealousy
 - Hex
-- Ember
 - Will O Wisp
 - Shock Wave
+
+=== TRAINER_ISLE_LICHT_1 ===
+Name: PHILO
+Class: Team Licht
+Pic: Licht Grunt M
+Gender: Male
+Music: Licht
+Double Battle: No
+AI: Smart Trainer
+Environment: Licht
+Difficulty: Hard
+
+Morelull
+Ability: Effect Spore
+Level: 16
+EVs: 124 HP / 124 SpA
+Modest Nature
+- Petal Gale
+- Dazzling Gleam
+- Spore
+- Signal Beam
+
+Finneon
+Ability: Storm Drain
+Level: 16
+EVs: 124 SpA / 124 Spe
+Mild Nature
+- Scald
+- Signal Beam
+- Roost
+- Acrobatics
+
+Voltorb Hisui
+Ability: Static
+Level: 16
+EVs: 124 SpA / 124 Spe
+Timid Nature
+- Discharge
+- Giga Drain
+- Stun Spore
+- Swift
+
+Litwick @ Expert Belt
+Ability: Flash Fire
+Level: 17
+EVs: 124 HP / 124 SpA
+Modest Nature
+- Shadow Ball
+- Mystical Fire
+- Calm Mind
+- Dark Pulse
+
+=== TRAINER_ISLE_LICHT_1 ===
+Name: PHILO
+Class: Team Licht
+Pic: Licht Grunt M
+Gender: Male
+Music: Licht
+Double Battle: No
+AI: Smart Trainer
+Environment: Licht
+Difficulty: Extreme
+
+Morelull @ Eviolite
+Ability: Effect Spore
+Level: 17
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Starfall
+- Petal Gale
+- Sleep Powder
+- Pollen Puff
+
+Lumineon @ Leftovers
+Ability: Storm Drain
+Level: 17
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+- Scald
+- U Turn
+- Toxic
+- Ice Beam
+
+Voltorb Hisui @ Focus Sash
+Ability: Static
+Level: 17
+EVs: 252 SpA / 4 SpD / 252 Spe
+Naive Nature
+- Leaf Storm
+- Thunderbolt
+- Thunder Wave
+- Foul Play
+
+Litwick @ Life Orb
+Ability: Flash Fire
+Level: 18
+EVs: 116 HP / 76 Def / 236 SpA / 76 SpD
+Quiet Nature
+- Shadow Ball
+- Energy Ball
+- Flamethrower
+- Calm Mind
 
 /* AURORA bei den Flaggen: Polarlicht */
 === TRAINER_ISLE_LICHT_2 ===
@@ -2970,7 +4705,7 @@ Ability: Inner Focus
 Level: 15
 Lonely Nature
 - Ice Skate
-- Hex
+- Bite
 - Headbutt
 - Chilling Water
 
@@ -2982,6 +4717,108 @@ Modest Nature
 - Ancient Power
 - Thunder Wave
 - Mud Shot
+
+=== TRAINER_ISLE_LICHT_2 ===
+Name: AURORA
+Class: Team Licht
+Pic: Licht Grunt F
+Gender: Female
+Music: Licht
+Double Battle: No
+AI: Smart Trainer
+Environment: Licht
+Difficulty: Hard
+
+Spheal Eternia
+Ability: Thick Fat
+Level: 16
+EVs: 124 HP / 124 SpA
+Mild Nature
+- Scald
+- Ember
+- Will O Wisp
+- Body Slam
+
+Vulpix Alola
+Ability: Snow Warning
+Level: 16
+EVs: 124 SpA / 124 Spe
+Modest Nature
+- Aurora Beam
+- Dark Pulse
+- Nasty Plot
+- Dazzling Gleam
+
+Snorunt
+Ability: Inner Focus
+Level: 16
+EVs: 124 HP / 124 SpA
+Mild Nature
+- Cold Snap
+- Crunch
+- Water Pulse
+- Headbutt
+
+Amaura @ Expert Belt
+Ability: Refrigerate
+Level: 17
+EVs: 124 HP / 124 SpA
+Modest Nature
+- Gem Flash
+- Cold Snap
+- Calm Mind
+- Dark Pulse
+
+=== TRAINER_ISLE_LICHT_2 ===
+Name: AURORA
+Class: Team Licht
+Pic: Licht Grunt F
+Gender: Female
+Music: Licht
+Double Battle: No
+AI: Smart Trainer
+Environment: Licht
+Difficulty: Extreme
+
+Spheal Eternia @ Eviolite
+Ability: Thick Fat
+Level: 17
+EVs: 252 HP / 252 SpA / 4 SpD
+Mild Nature
+- Surf
+- Steam Blast
+- Will O Wisp
+- Earthquake
+
+Vulpix Alola @ Focus Sash
+Ability: Snow Warning
+Level: 17
+EVs: 252 Atk / 4 SpD / 252 Spe
+Naive Nature
+- Aurora Veil
+- Blizzard
+- Moonblast
+- Foul Play
+
+Froslass @ Life Orb
+Ability: Cursed Body
+Level: 17
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Ice Beam
+- Shadow Ball
+- Spikes
+- Psychic
+
+Amaura @ Expert Belt
+Ability: Snow Warning
+Level: 18
+EVs: 60 HP / 220 SpA / 228 Spe
+Timid Nature
+- Blizzard
+- Aurora Veil
+- Earth Power
+- Thunderbolt
 
 /* LUX vor der Treppe: die letzte Lampe */
 === TRAINER_ISLE_LICHT_3 ===
@@ -2999,27 +4836,139 @@ Ability: Lightning Rod
 Level: 16
 Modest Nature
 - Short Circuit
-- Snarl
+- Flame Burst
 - Thunder Wave
-- Swift
+- Snarl
 
 Fletchinder
 Ability: Gale Wings
 Level: 16
 Jolly Nature
-- Swoop
-- Flame Charge
+- Flame Wheel
+- Wing Attack
 - Swords Dance
-- Quick Attack
+- U Turn
 
 Volbeat
 Ability: Prankster
 Level: 17
 Jolly Nature
-- Bug Bite
-- Nuzzle
+- U Turn
+- Thunder Kick
 - Thunder Wave
 - Aerial Ace
+
+=== TRAINER_ISLE_LICHT_3 ===
+Name: LUX
+Class: Team Licht
+Pic: Licht Grunt M
+Gender: Male
+Music: Licht
+Double Battle: No
+AI: Smart Trainer
+Environment: Licht
+Difficulty: Hard
+
+Electrike
+Ability: Lightning Rod
+Level: 17
+EVs: 124 SpA / 124 Spe
+Modest Nature
+- Discharge
+- Signal Beam
+- Agility
+- Flame Burst
+
+Fletchinder
+Ability: Gale Wings
+Level: 17
+EVs: 124 Atk / 124 Spe
+Jolly Nature
+- Acrobatics
+- Fire Punch
+- Swords Dance
+- U Turn
+
+Luxio
+Ability: Intimidate
+Level: 17
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Crunch
+- Spark
+- Thunder Wave
+- Double Kick
+
+Volbeat @ Leftovers
+Ability: Prankster
+Level: 18
+EVs: 124 Atk / 124 Spe
+Jolly Nature
+- Lunge
+- Thunder Kick
+- Thunder Wave
+- Brick Break
+
+=== TRAINER_ISLE_LICHT_3 ===
+Name: LUX
+Class: Team Licht
+Pic: Licht Grunt M
+Gender: Male
+Music: Licht
+Double Battle: No
+AI: Smart Trainer
+Environment: Licht
+Difficulty: Extreme
+
+Electrike @ Eviolite
+Ability: Lightning Rod
+Level: 18
+EVs: 252 SpA / 4 SpD / 252 Spe
+Modest Nature
+- Thunderbolt
+- Flamethrower
+- Thunder Wave
+- Signal Beam
+
+Fletchinder @ Focus Sash
+Ability: Gale Wings
+Level: 18
+EVs: 152 HP / 252 Atk / 76 Def / 28 SpD
+Adamant Nature
+- Acrobatics
+- Roost
+- Swords Dance
+- Will O Wisp
+
+Luxio @ Life Orb
+Ability: Intimidate
+Level: 18
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Arc Lance
+- Rend
+- Howl
+- Earthquake
+
+Growlithe @ Expert Belt
+Ability: Intimidate
+Level: 18
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Morning Sun
+- Flare Blitz
+- Will O Wisp
+- Wild Charge
+
+Volbeat @ Leftovers
+Ability: Prankster
+Level: 19
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Lunge
+- Thunder Kick
+- Thunder Wave
+- Encore
 
 /* SOLARA, die Sonne. Signature: SONNFEL, in Extreme als MEGA-SONNFEL */
 === TRAINER_ISLE_SOLARA ===
@@ -3050,9 +4999,9 @@ Ability: Pastel Veil
 Level: 17
 Naive Nature
 - Thought Wave
-- Low Kick
+- Flame Wheel
 - Agility
-- Tackle
+- Low Kick
 
 Roselia Eternia
 Ability: Kindling
@@ -3106,10 +5055,10 @@ Ability: Moxie
 Level: 18
 EVs: 252 SpA / 4 SpD / 252 Spe
 Modest Nature
+- Flamethrower
 - Tri Attack
-- Kindle
 - Work Up
-- Dark Pulse
+- Earth Power
 
 Ponyta Galar @ Focus Sash
 Ability: Pastel Veil
@@ -3119,17 +5068,17 @@ Jolly Nature
 - Psi Fist
 - Double Kick
 - Hypnosis
-- Pixie Pierce
+- Wild Charge
 
 Roselia Eternia @ Life Orb
 Ability: Kindling
 Level: 18
 EVs: 252 SpA / 4 SpD / 252 Spe
 Modest Nature
+- Flamethrower
 - Dazzling Gleam
-- Kindle
 - Stun Spore
-- Giga Drain
+- Energy Ball
 
 Tropius @ Sitrus Berry
 Ability: Harvest
@@ -3146,10 +5095,10 @@ Ability: Solar Charge
 Level: 18
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
-- Giga Drain
-- Steam Blast
+- Energy Ball
+- Flamethrower
 - Growth
-- Dazzling Gleam
+- Earth Power
 
 Solrock @ Leftovers
 Ability: Levitate
@@ -3272,8 +5221,8 @@ Chinchou
 Ability: Volt Absorb
 Level: 18
 Modest Nature
-- Bubble Beam
-- Volt Switch
+- Scald
+- Discharge
 - Thunder Wave
 - Signal Beam
 
@@ -3281,7 +5230,7 @@ Elekid
 Ability: Static
 Level: 18
 Naive Nature
-- Short Circuit
+- Discharge
 - Signal Beam
 - Thunder Wave
 - Brick Break
@@ -3290,8 +5239,8 @@ Magnemite
 Ability: Sturdy
 Level: 18
 Modest Nature
-- Short Circuit
-- Mirror Shot
+- Discharge
+- Flash Cannon
 - Charge
 - Signal Beam
 
@@ -3299,10 +5248,10 @@ Hawlucha
 Ability: Unburden
 Level: 18
 Jolly Nature
+- Acrobatics
 - Nerve Strike
-- Wing Attack
 - Hone Claws
-- Thunder Punch
+- Throat Chop
 
 Raichu @ Oran Berry
 Ability: Lightning Rod
@@ -3335,18 +5284,18 @@ Ability: Volt Absorb
 Level: 19
 EVs: 252 SpA / 4 SpD / 252 Spe
 Modest Nature
-- Scald
-- Discharge
+- Surf
+- Thunderbolt
 - Agility
-- Signal Beam
+- Ice Beam
 
 Elekid @ Focus Sash
 Ability: Static
 Level: 19
 EVs: 252 SpA / 4 SpD / 252 Spe
 Naive Nature
-- Discharge
-- Signal Beam
+- Thunderbolt
+- Psychic
 - Thunder Wave
 - Brick Break
 
@@ -3355,7 +5304,7 @@ Ability: Sturdy
 Level: 19
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
-- Discharge
+- Thunderbolt
 - Flash Cannon
 - Thunder Wave
 - Signal Beam
@@ -3365,10 +5314,10 @@ Ability: Natural Cure
 Level: 19
 EVs: 252 SpA / 4 SpD / 252 Spe
 Timid Nature
-- Scald
-- Signal Beam
+- Surf
+- Ice Beam
 - Recover
-- Power Gem
+- Psychic
 
 Hawlucha @ Sharp Beak
 Ability: Unburden
@@ -3427,7 +5376,7 @@ Elekid @ Eviolite
 Ability: Static
 Level: 20
 EVs: 252 SpA / 4 SpD / 252 Spe
-Jolly Nature
+Naive Nature
 - Volt Switch
 - Ice Punch
 - Psychic
@@ -3520,10 +5469,114 @@ Helioptile
 Ability: Dry Skin
 Level: 18
 Modest Nature
-- Volt Switch
-- Swift
+- Discharge
+- Tri Attack
 - Thunder Wave
 - Signal Beam
+
+=== TRAINER_ISLE_LICHT_4 ===
+Name: STELLA
+Class: Team Licht
+Pic: Licht Grunt F
+Gender: Female
+Music: Licht
+Double Battle: No
+AI: Smart Trainer
+Environment: Beach
+Lead: Random
+Difficulty: Hard
+
+Clefairy
+Ability: Magic Guard
+Level: 18
+EVs: 124 HP / 124 SpA
+Modest Nature
+- Purify Pulse
+- Flamethrower
+- Thunder Wave
+- Thunderbolt
+
+Staryu
+Ability: Natural Cure
+Level: 18
+EVs: 124 SpA / 124 Spe
+Timid Nature
+- Surf
+- Ice Beam
+- Recover
+- Psychic
+
+Espeon
+Ability: Magic Bounce
+Level: 18
+EVs: 124 SpA / 124 Spe
+Timid Nature
+- Psychic
+- Hyper Voice
+- Calm Mind
+- Power Gem
+
+Helioptile @ Expert Belt
+Ability: Dry Skin
+Level: 19
+EVs: 124 SpA / 124 Spe
+Modest Nature
+- Thunderbolt
+- Tri Attack
+- Thunder Wave
+- Surf
+
+=== TRAINER_ISLE_LICHT_4 ===
+Name: STELLA
+Class: Team Licht
+Pic: Licht Grunt F
+Gender: Female
+Music: Licht
+Double Battle: No
+AI: Smart Trainer
+Environment: Beach
+Lead: Random
+Difficulty: Extreme
+
+Clefairy @ Eviolite
+Ability: Magic Guard
+Level: 19
+EVs: 252 HP / 4 Def / 252 SpD
+Calm Nature
+- Soft Boiled
+- Moonblast
+- Stealth Rock
+- Toxic
+
+Starmie @ Life Orb
+Ability: Natural Cure
+Level: 19
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Rapid Spin
+- Ice Beam
+- Hydro Pump
+- Psyshock
+
+Espeon @ Expert Belt
+Ability: Magic Bounce
+Level: 19
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Dazzling Gleam
+- Psychic
+- Shadow Ball
+- Yawn
+
+Heliolisk @ Focus Sash
+Ability: Dry Skin
+Level: 20
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Volt Switch
+- Hyper Voice
+- Surf
+- Tri Attack
 
 
 /* ====================================================================================================
@@ -3550,17 +5603,17 @@ Hoothoot
 Ability: Tinted Lens
 Level: 18
 Modest Nature
-- Psybeam
+- Extrasensory
 - Air Slash
 - Roost
-- Bass Boost
+- Shadow Ball
 
 Staravia
 Ability: Intimidate
 Level: 18
 Jolly Nature
+- Acrobatics
 - Tackle
-- Wing Attack
 - Work Up
 - Steel Wing
 
@@ -3568,8 +5621,8 @@ Fletchinder
 Ability: Gale Wings
 Level: 18
 Jolly Nature
+- Acrobatics
 - Fire Punch
-- Swoop
 - Swords Dance
 - U Turn
 
@@ -3577,8 +5630,8 @@ Trumbeak
 Ability: Skill Link
 Level: 18
 Adamant Nature
+- Acrobatics
 - Tail Lash
-- Aerial Ace
 - Work Up
 - Bullet Seed
 
@@ -3591,10 +5644,10 @@ Phase HP: 50%
 Phase Text: RABAN: You rust, you rest!\nSpread your wings! | RABAN: Wer rastet, der rostet!\nBreite die Flügel aus!
 Phase Effects: Heal 10 / Tailwind 3
 Adamant Nature
-- Feather Volley
-- Steel Wing
+- Iron Head
+- Drill Peck
 - Roost
-- Tuning Fork
+- Body Press
 
 === TRAINER_ISLE_RABAN ===
 Name: RABAN
@@ -3614,10 +5667,10 @@ Ability: Tinted Lens
 Level: 19
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
-- Extrasensory
+- Psychic
 - Air Slash
 - Nasty Plot
-- Shadow Ball
+- Hyper Voice
 
 Staravia @ Eviolite
 Ability: Intimidate
@@ -3652,12 +5705,12 @@ Adamant Nature
 Swablu Eternia @ Magnet
 Ability: Wind Power
 Level: 19
-EVs: 252 HP / 252 Atk / 4 SpD
-Lonely Nature
-- Shock Wave
+EVs: 252 HP / 252 SpA / 4 SpD
+Mild Nature
+- Thunderbolt
 - Aerial Ace
-- Sing
-- Steel Wing
+- Charge
+- Hyper Voice
 
 Skarmory @ Leftovers
 Ability: Sturdy
@@ -3783,8 +5836,8 @@ Houndour
 Ability: Flash Fire
 Level: 18
 Modest Nature
+- Dark Pulse
 - Burning Jealousy
-- Snarl
 - Nasty Plot
 - Mud Shot
 
@@ -3792,17 +5845,17 @@ Misdreavus
 Ability: Levitate
 Level: 18
 Timid Nature
-- Hex
-- Burning Jealousy
+- Shadow Ball
+- Power Gem
 - Nasty Plot
-- Psybeam
+- Dazzling Gleam
 
 Duskull
 Ability: Levitate
 Level: 18
 Adamant Nature
 - Fade Strike
-- Skitter Smack
+- Leech Life
 - Will O Wisp
 - Sucker Punch
 
@@ -3810,10 +5863,10 @@ Gastly
 Ability: Levitate
 Level: 18
 Timid Nature
+- Shadow Ball
 - Corrode
-- Hex
 - Hypnosis
-- Mega Drain
+- Dazzling Gleam
 
 Sableye @ Oran Berry
 Ability: Prankster
@@ -3850,10 +5903,10 @@ Ability: Flash Fire
 Level: 19
 EVs: 252 SpA / 4 SpD / 252 Spe
 Modest Nature
+- Flamethrower
 - Dark Pulse
-- Kindle
 - Nasty Plot
-- Mud Shot
+- Sludge Bomb
 
 Misdreavus @ Eviolite
 Ability: Levitate
@@ -3861,9 +5914,9 @@ Level: 19
 EVs: 252 SpA / 4 SpD / 252 Spe
 Timid Nature
 - Soul Siphon
-- Power Gem
+- Energy Ball
 - Nasty Plot
-- Dazzling Gleam
+- Power Gem
 
 Duskull @ Life Orb
 Ability: Levitate
@@ -3880,10 +5933,10 @@ Ability: Levitate
 Level: 19
 EVs: 252 SpA / 4 SpD / 252 Spe
 Timid Nature
+- Sludge Bomb
 - Soul Siphon
-- Corrode
 - Hypnosis
-- Dazzling Gleam
+- Energy Ball
 
 Umbreon @ Leftovers
 Ability: Synchronize
@@ -3891,9 +5944,9 @@ Level: 19
 EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
 - Knock Off
-- Double Kick
+- Confuse Ray
 - Wish
-- Double Edge
+- Protect
 
 Sableye @ Sitrus Berry
 Ability: Prankster
@@ -4024,7 +6077,7 @@ Corvisquire
 Ability: Keen Eye
 Level: 19
 Adamant Nature
-- Aerial Ace
+- Drill Peck
 - Sand Attack
 - Work Up
 - U Turn
@@ -4033,8 +6086,8 @@ Sandile
 Ability: Moxie
 Level: 19
 Adamant Nature
+- Crunch
 - Tremor Stomp
-- Bite
 - Hone Claws
 - Brick Break
 
@@ -4042,10 +6095,10 @@ Aron
 Ability: Sturdy
 Level: 19
 Adamant Nature
-- Heavy Slam
+- Iron Head
 - Rock Slide
 - Rock Polish
-- Bulldoze
+- Body Press
 
 Rimewulf
 Ability: Intimidate
@@ -4102,7 +6155,7 @@ Adamant Nature
 - Crunch
 - Tremor Stomp
 - Curse
-- Brick Break
+- Rock Climb
 
 Aron @ Expert Belt
 Ability: Sturdy
@@ -4255,7 +6308,7 @@ Corvisquire
 Ability: Keen Eye
 Level: 19
 Adamant Nature
-- Aerial Ace
+- Drill Peck
 - Sand Attack
 - Work Up
 - U Turn
@@ -4264,8 +6317,8 @@ Houndour
 Ability: Flash Fire
 Level: 19
 Modest Nature
+- Dark Pulse
 - Burning Jealousy
-- Snarl
 - Nasty Plot
 - Mud Shot
 
@@ -4273,10 +6326,10 @@ Aron
 Ability: Sturdy
 Level: 19
 Adamant Nature
-- Heavy Slam
+- Iron Head
 - Rock Slide
 - Rock Polish
-- Bulldoze
+- Body Press
 
 Axolurk
 Ability: Regenerator
@@ -4330,10 +6383,10 @@ Ability: Flash Fire
 Level: 20
 EVs: 252 SpA / 4 SpD / 252 Spe
 Modest Nature
+- Flamethrower
 - Dark Pulse
-- Kindle
 - Will O Wisp
-- Mud Shot
+- Sludge Bomb
 
 Aron @ Expert Belt
 Ability: Sturdy
@@ -4360,9 +6413,9 @@ Ability: Regenerator
 Level: 20
 EVs: 252 HP / 252 SpA / 4 SpD
 Mild Nature
-- Water Pulse
-- Acid
-- Icy Wind
+- Surf
+- Sludge Bomb
+- Ice Beam
 - Brick Break
 
 Lucario @ Life Orb
@@ -4486,7 +6539,7 @@ Corvisquire
 Ability: Keen Eye
 Level: 19
 Adamant Nature
-- Aerial Ace
+- Drill Peck
 - Sand Attack
 - Work Up
 - U Turn
@@ -4495,8 +6548,8 @@ Houndour
 Ability: Flash Fire
 Level: 19
 Modest Nature
+- Dark Pulse
 - Burning Jealousy
-- Snarl
 - Nasty Plot
 - Mud Shot
 
@@ -4504,19 +6557,19 @@ Aron
 Ability: Sturdy
 Level: 19
 Adamant Nature
-- Heavy Slam
+- Iron Head
 - Rock Slide
 - Rock Polish
-- Bulldoze
+- Body Press
 
 Staglade
 Ability: Magic Bounce
 Level: 19
 Modest Nature
-- Magical Leaf
+- Giga Drain
 - Confusion
 - Hypnosis
-- Leer
+- Shadow Ball
 
 Lucario @ Sitrus Berry
 Ability: Inner Focus
@@ -4561,10 +6614,10 @@ Ability: Flash Fire
 Level: 20
 EVs: 252 SpA / 4 SpD / 252 Spe
 Modest Nature
+- Flamethrower
 - Dark Pulse
-- Kindle
 - Will O Wisp
-- Mud Shot
+- Sludge Bomb
 
 Aron @ Expert Belt
 Ability: Sturdy
@@ -4586,13 +6639,13 @@ Adamant Nature
 - Will O Wisp
 - Brick Break
 
-Staglade @ Miracle Seed
+Staglade @ Twisted Spoon
 Ability: Magic Bounce
 Level: 20
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
+- Psychic
 - Giga Drain
-- Confusion
 - Thunder Wave
 - Shadow Ball
 
@@ -4716,7 +6769,7 @@ Ability: Storm Drain
 Level: 16
 Modest Nature
 - Water Pulse
-- Icy Wind
+- Quicksand
 - Yawn
 - Clear Smog
 
@@ -4733,10 +6786,110 @@ Sandygast
 Ability: Water Compaction
 Level: 17
 Modest Nature
-- Hex
-- Mud Shot
+- Soul Siphon
+- Quicksand
 - Shore Up
 - Ancient Power
+
+=== TRAINER_PALMERA_LENI ===
+Name: LENI
+Class: Tuber F
+Pic: Tuber F
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Hard
+
+Shellos West
+Ability: Storm Drain
+Level: 17
+EVs: 124 HP / 124 SpA
+Modest Nature
+- Water Pulse
+- Sludge
+- Yawn
+- Quicksand
+
+Corphish
+Ability: Adaptability
+Level: 17
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Waterfall
+- X Scissor
+- Dragon Dance
+- Brick Break
+
+Sandile
+Ability: Moxie
+Level: 17
+EVs: 124 Atk / 124 Spe
+Adamant Nature
+- Crunch
+- Tremor Stomp
+- Curse
+- Brick Break
+
+Sandygast @ Expert Belt
+Ability: Water Compaction
+Level: 18
+EVs: 124 HP / 124 SpA
+Modest Nature
+- Earth Power
+- Grave Chill
+- Shore Up
+- Energy Ball
+
+=== TRAINER_PALMERA_LENI ===
+Name: LENI
+Class: Tuber F
+Pic: Tuber F
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Extreme
+
+Gastrodon West @ Leftovers
+Ability: Storm Drain
+Level: 18
+EVs: 252 HP / 4 Def / 252 SpD
+Sassy Nature
+- Recover
+- Toxic
+- Earth Power
+- Surf
+
+Crawdaunt @ Life Orb
+Ability: Adaptability
+Level: 18
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Crabhammer
+- Aqua Jet
+- Knock Off
+- Swords Dance
+
+Sandile @ Eviolite
+Ability: Moxie
+Level: 18
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Earthquake
+- Crunch
+- Stone Edge
+- Fire Fang
+
+Sandygast @ Focus Sash
+Ability: Water Compaction
+Level: 19
+EVs: 252 HP / 252 SpA / 4 SpD
+Mild Nature
+- Bedrock Press
+- Soul Siphon
+- Shore Up
+- Energy Ball
 
 /* RICO: ist von der Insel hergeschwommen */
 === TRAINER_PALMERA_RICO ===
@@ -4753,9 +6906,9 @@ Ability: Sniper
 Level: 17
 Modest Nature
 - Water Gun
-- Icy Wind
+- Dragon Breath
 - Agility
-- Leer
+- Clear Smog
 
 Wailmer Eternia
 Ability: Levitate
@@ -4769,11 +6922,111 @@ Mild Nature
 Buizel
 Ability: Water Veil
 Level: 18
-Hasty Nature
-- Undertow
+Jolly Nature
+- Waterfall
 - Brick Break
 - Bulk Up
+- Crunch
+
+=== TRAINER_PALMERA_RICO ===
+Name: RICO
+Class: Swimmer M
+Pic: Swimmer M
+Gender: Male
+Music: Swimmer
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Hard
+
+Horsea
+Ability: Sniper
+Level: 18
+EVs: 124 HP / 124 SpA
+Modest Nature
+- Surf
+- Ice Beam
+- Agility
+- Flash Cannon
+
+Wailmer Eternia
+Ability: Levitate
+Level: 18
+EVs: 124 HP / 124 SpA
+Mild Nature
+- Psychic
+- Aerial Ace
+- Calm Mind
+- Surf
+
+Mantyke
+Ability: Water Absorb
+Level: 18
+EVs: 124 HP / 124 SpA
+Modest Nature
+- Surf
+- Air Slash
+- Roost
+- Ice Beam
+
+Buizel @ Expert Belt
+Ability: Water Veil
+Level: 19
+EVs: 124 Atk / 124 Spe
+Jolly Nature
+- Liquidation
+- Brick Break
+- Agility
+- Crunch
+
+=== TRAINER_PALMERA_RICO ===
+Name: RICO
+Class: Swimmer M
+Pic: Swimmer M
+Gender: Male
+Music: Swimmer
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Extreme
+
+Horsea @ Eviolite
+Ability: Sniper
+Level: 19
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Geyser
+- Ice Beam
+- Agility
+- Flash Cannon
+
+Wailmer Eternia @ Focus Sash
+Ability: Levitate
+Level: 19
+EVs: 252 HP / 252 SpA / 4 SpD
+Mild Nature
+- Psychic
+- Air Slash
+- Calm Mind
+- Earthquake
+
+Mantine @ Leftovers
+Ability: Water Absorb
+Level: 19
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Scald
+- Roost
+- Air Slash
+- Ice Beam
+
+Floatzel @ Life Orb
+Ability: Water Veil
+Level: 20
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
 - Ice Punch
+- Aqua Jet
+- Crunch
+- Agility
 
 /* MARISOL: tanzt. Sie spricht von CHOREOGEL */
 === TRAINER_PALMERA_MARISOL ===
@@ -4801,7 +7054,7 @@ Modest Nature
 - Grass Knot
 - Baby Doll Eyes
 - Sleep Powder
-- Spore Cloud
+- Encore
 
 Oricorio Baile
 Ability: Dancer
@@ -4810,7 +7063,117 @@ Timid Nature
 - Kindle
 - Air Cutter
 - Calm Mind
-- Short Circuit
+- Ectoplasm
+
+=== TRAINER_PALMERA_MARISOL ===
+Name: MARISOL
+Class: Beauty
+Pic: Beauty
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Hard
+
+Lombre
+Ability: Swift Swim
+Level: 18
+EVs: 124 HP / 124 SpA
+Modest Nature
+- Surf
+- Energy Ball
+- Leech Seed
+- Ice Beam
+
+Salandit
+Ability: Corrosion
+Level: 18
+EVs: 124 SpA / 124 Spe
+Modest Nature
+- Sludge Bomb
+- Flamethrower
+- Nasty Plot
+- Dragon Pulse
+
+Petilil
+Ability: Chlorophyll
+Level: 18
+EVs: 124 HP / 124 SpA
+Modest Nature
+- Energy Ball
+- Pollen Puff
+- Leech Seed
+- Shadow Ball
+
+Oricorio Baile @ Expert Belt
+Ability: Dancer
+Level: 19
+EVs: 124 SpA / 124 Spe
+Timid Nature
+- Gale Lash
+- Kindle
+- Calm Mind
+- Ectoplasm
+
+=== TRAINER_PALMERA_MARISOL ===
+Name: MARISOL
+Class: Beauty
+Pic: Beauty
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Extreme
+
+Lombre @ Eviolite
+Ability: Swift Swim
+Level: 19
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Geyser
+- Energy Ball
+- Synthesis
+- Ice Beam
+
+Clefairy @ Focus Sash
+Ability: Magic Guard
+Level: 19
+EVs: 252 HP / 4 Def / 252 SpD
+Calm Nature
+- Soft Boiled
+- Moonblast
+- Stealth Rock
+- Toxic
+
+Salandit @ Life Orb
+Ability: Corrosion
+Level: 19
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Fire Blast
+- Sludge Wave
+- Nasty Plot
+- Substitute
+
+Lilligant @ Expert Belt
+Ability: Own Tempo
+Level: 19
+EVs: 252 SpA / 4 SpD / 252 Spe
+Modest Nature
+- Quiver Dance
+- Pollen Puff
+- Giga Drain
+- Dark Pulse
+
+Oricorio Baile @ Lum Berry
+Ability: Dancer
+Level: 20
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Flamethrower
+- Gale Lash
+- Agility
+- Thunderbolt
 
 /* PEDRO: giftig, bewaffnet oder ein Drache */
 === TRAINER_PALMERA_PEDRO ===
@@ -4834,9 +7197,9 @@ Adamant Nature
 Clauncher
 Ability: Mega Launcher
 Level: 17
-Modest Nature
+Mild Nature
 - Water Gun
-- Venoshock
+- U Turn
 - Mud Shot
 - Icy Wind
 
@@ -4844,10 +7207,110 @@ Dratini
 Ability: Shed Skin
 Level: 18
 Adamant Nature
-- Scale Shot
-- Aqua Jet
+- Dragon Claw
+- Waterfall
 - Thunder Wave
-- Brutal Swing
+- Iron Head
+
+=== TRAINER_PALMERA_PEDRO ===
+Name: PEDRO
+Class: Fisherman
+Pic: Fisherman
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Hard
+
+Mareanie
+Ability: Regenerator
+Level: 18
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Liquidation
+- Poison Jab
+- Recover
+- Knock Off
+
+Skrelp
+Ability: Adaptability
+Level: 18
+EVs: 124 HP / 124 SpA
+Mild Nature
+- Sludge Bomb
+- Surf
+- Thunderbolt
+- Play Rough
+
+Clauncher
+Ability: Mega Launcher
+Level: 18
+EVs: 124 HP / 124 SpA
+Modest Nature
+- Surf
+- Ice Beam
+- Aura Sphere
+- Dark Pulse
+
+Dratini @ Expert Belt
+Ability: Shed Skin
+Level: 19
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Dragon Claw
+- Aqua Tail
+- Thunder Wave
+- Iron Head
+
+=== TRAINER_PALMERA_PEDRO ===
+Name: PEDRO
+Class: Fisherman
+Pic: Fisherman
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Extreme
+
+Mareanie @ Eviolite
+Ability: Regenerator
+Level: 19
+EVs: 116 HP / 12 Atk / 180 Def / 12 SpA / 180 SpD
+Bold Nature
+- Recover
+- Scald
+- Sludge Bomb
+- Knock Off
+
+Octillery @ Life Orb
+Ability: Sniper
+Level: 19
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Ice Beam
+- Energy Ball
+- Flamethrower
+- Surf
+
+Clauncher @ Focus Sash
+Ability: Mega Launcher
+Level: 19
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Dragon Pulse
+- Water Pulse
+- Aura Sphere
+- Ice Beam
+
+Dragonair @ Expert Belt
+Ability: Shed Skin
+Level: 20
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Dragon Claw
+- Waterfall
+- Extreme Speed
 
 /* JARO: trainiert seit Wochen für die ARENA */
 === TRAINER_PALMERA_JARO ===
@@ -4864,26 +7327,138 @@ Vigoroth
 Ability: Pure Force
 Level: 18
 Jolly Nature
-- Headbutt
+- Brace Slam
 - Stomping Tantrum
 - Thunder Wave
-- Ice Punch
+- X Scissor
 
 Carkol
 Ability: Flash Fire
 Level: 18
 Lonely Nature
-- Rock Blast
+- Power Gem
 - Heat Crash
 - Rock Polish
-- Scorching Sands
+- Body Press
 
 Gible @ Oran Berry
 Ability: Rough Skin
 Level: 19
 Random Item: Sitrus Berry / Dragon Fang / Soft Sand
 Adamant Nature
-- Scale Shot
+- Dragon Claw
 - Tunnel Strike
 - Hone Claws
-- Rock Slide
+- Iron Head
+
+=== TRAINER_PALMERA_JARO ===
+Name: JARO
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+Lead: Best
+Difficulty: Hard
+
+Vigoroth
+Ability: Pure Force
+Level: 19
+EVs: 124 Atk / 124 Spe
+Jolly Nature
+- Body Slam
+- Stomping Tantrum
+- Bulk Up
+- X Scissor
+
+Carkol
+Ability: Flash Fire
+Level: 19
+EVs: 124 HP / 124 SpA
+Mild Nature
+- Flamethrower
+- Power Gem
+- Rock Polish
+- Body Press
+
+Machop
+Ability: No Guard
+Level: 19
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Brick Break
+- Crystal Lance
+- Curse
+- Knock Off
+
+Gible @ Life Orb
+Ability: Rough Skin
+Level: 20
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Dragon Claw
+- Tunnel Strike
+- Hone Claws
+- Rock Climb
+
+=== TRAINER_PALMERA_JARO ===
+Name: JARO
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+Lead: Best
+Difficulty: Extreme
+
+Vigoroth @ Eviolite
+Ability: Vital Spirit
+Level: 20
+EVs: 252 HP / 164 SpD / 92 Spe
+Jolly Nature
+- Slack Off
+- Bulk Up
+- Taunt
+- Facade
+
+Carkol @ Leftovers
+Ability: Flash Fire
+Level: 20
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Flare Blitz
+- Boulder Toss
+- Curse
+- Body Press
+
+Machoke @ Focus Sash
+Ability: No Guard
+Level: 20
+EVs: 252 HP / 252 Atk / 4 Def
+Adamant Nature
+- Knock Off
+- Dynamic Punch
+- Bullet Punch
+- Earthquake
+
+Arpeggon @ Life Orb
+Ability: Punk Rock
+Level: 20
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Boomburst
+- Clanging Scales
+- Ice Beam
+- Thunderbolt
+
+Gabite @ Expert Belt
+Ability: Rough Skin
+Level: 21
+EVs: 248 HP / 76 Atk / 104 Def / 80 Spe
+Adamant Nature
+- Earthquake
+- Stealth Rock
+- Dragon Claw
+- Toxic

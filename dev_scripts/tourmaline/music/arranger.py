@@ -27,7 +27,8 @@ MINOR = ('dorian', 'aeolian', 'phrygian', 'harmonic', 'hungarian', 'locrian')
 # chords that may be found for a tune: (semitones above the tonic, 'm' / 'M', how gladly)
 CH_MINOR = [(0, 'm', .5), (8, 'M', .45), (10, 'M', .45), (5, 'm', .3), (7, 'M', .2), (3, 'M', .3), (7, 'm', .1), (1, 'M', -.15), (2, 'd', -.4)]
 CH_MAJOR = [(0, 'M', .5), (5, 'M', .45), (7, 'M', .4), (9, 'm', .4), (2, 'm', .3), (4, 'm', .2), (10, 'M', .0), (8, 'M', -.1)]
-PRIORITY = dict(lead=60, bass=55, drums=50, guitar=45, second=40, hits=35, answer=30, pad=10, sq1=20, sq2=10)
+# who keeps playing when all 12 voices are in use. Never above 1: the sound effects begin at 2, and what is lower than the music is swallowed
+PRIORITY = dict(lead=1, bass=1, drums=1, guitar=0, second=0, hits=0, answer=0, pad=0, sq1=0, sq2=0)
 IV = {'m': (0, 3, 7), 'M': (0, 4, 7), 'd': (0, 3, 6)}
 
 # ------------------------------------------------------------------ instruments (voice group tourmaline_v5)

@@ -2592,6 +2592,17 @@ static void fprint_species(FILE *f, const char *prefix, struct String s)
     }
 }
 
+// Tourmaline: "LINNEA: Hello!" -> "{TM_NAME}LINNEA: Hello!", so that the name stands in the name box
+static void fprint_speech(FILE *f, struct String s)
+{
+    int i = 0;
+    while (i < s.string_n && ((s.string[i] >= 'A' && s.string[i] <= 'Z') || s.string[i] == '.' || s.string[i] == ' ' || s.string[i] == '?' || (s.string[i] & 0x80)))
+        i++;
+    if (i >= 2 && i < 24 && i + 1 < s.string_n && s.string[i] == ':' && s.string[i + 1] == ' ')
+        fprintf(f, "{TM_NAME}");
+    fprint_string(f, s);
+}
+
 // Tourmaline: 'English | German' -> COMPOUND_STRING("{TM_DE}English$German")
 static void fprint_text(FILE *f, struct String s)
 {
@@ -2604,7 +2615,7 @@ static void fprint_text(FILE *f, struct String s)
     if (bar < 0)
     {
         fprintf(f, "COMPOUND_STRING(\"");
-        fprint_string(f, s);
+        fprint_speech(f, s);
     }
     else
     {
@@ -2618,9 +2629,9 @@ static void fprint_text(FILE *f, struct String s)
             de.string_n--;
         }
         fprintf(f, "COMPOUND_STRING(\"{TM_DE}");
-        fprint_string(f, en);
+        fprint_speech(f, en);
         fprintf(f, "$");
-        fprint_string(f, de);
+        fprint_speech(f, de);
     }
     fprintf(f, "\")");
 }

@@ -9,6 +9,7 @@ Mossgrove_OnTransition:
 	call Mossgrove_EventScript_ShowRivals
 	call Mossgrove_EventScript_LinneaAfterGym
 	call_if_ge VAR_CORALIA_TRIAL, 1, Mossgrove_EventScript_OpenWoods
+	call Mossgrove_EventScript_CheckDream
 	end
 
 Mossgrove_EventScript_LinneaAfterGym::
@@ -26,6 +27,7 @@ Mossgrove_EventScript_LinneaAfterGym::
 	return
 
 Mossgrove_OnFrame:
+	map_script_2 VAR_CORALIA_DREAM, 1, Mossgrove_EventScript_VillageSleeps
 	map_script_2 VAR_CORALIA_TOWER, 1, Mossgrove_EventScript_LinneaRuns
 	.2byte 0
 
@@ -183,6 +185,7 @@ Mossgrove_EventScript_CorvinFights::
 	setspeaker SP_NAME_CORVIN
 	msgbox Mossgrove_Text_CorvinAfter, MSGBOX_DEFAULT
 	call_if_unset FLAG_RECEIVED_POKE_VIAL, Mossgrove_EventScript_GiveVial
+	call_if_unset FLAG_RECEIVED_FRIENDSHIP_BAND, CoraliaIsle_EventScript_LinneaBand
 	setspeaker SP_NAME_LINNEA
 	msgbox Mossgrove_Text_LinneaTalk, MSGBOX_DEFAULT
 	setspeaker SP_NAME_CORVIN
@@ -244,7 +247,7 @@ Mossgrove_EventScript_CorvinArena::
 	lock
 	faceplayer
 	call_if_unset FLAG_RECEIVED_POKE_VIAL, Mossgrove_EventScript_CorvinGivesVial
-	goto_if_ge VAR_CORALIA_TRIAL, 4, Mossgrove_EventScript_CorvinArenaOpen
+	goto_if_ge VAR_CORALIA_DREAM, 5, Mossgrove_EventScript_CorvinArenaOpen
 	setspeaker SP_NAME_CORVIN
 	msgbox Mossgrove_Text_CorvinArena, MSGBOX_DEFAULT
 	closemessage
@@ -336,6 +339,448 @@ Mossgrove_Movement_M12:
 	walk_left
 	step_end
 
+Mossgrove_EventScript_CheckDream::
+	setflag FLAG_TEMP_HIDE_SERICA
+	setflag FLAG_TEMP_HIDE_NIGHTMARE
+	goto_if_set FLAG_BADGE01_GET, Mossgrove_EventScript_DreamIsOver
+	goto_if_ge VAR_CORALIA_DREAM, 5, Common_EventScript_NopReturn
+	goto_if_lt VAR_CORALIA_TRIAL, 4, Common_EventScript_NopReturn
+	call_if_eq VAR_CORALIA_DREAM, 0, Mossgrove_EventScript_DreamBegins
+	setweather WEATHER_FOG_HORIZONTAL
+	setflag FLAG_TEMP_HIDE_CORVIN_2
+	clearflag FLAG_TEMP_HIDE_CORVIN
+	clearflag FLAG_TEMP_HIDE_LINNEA
+	clearflag FLAG_TEMP_HIDE_SERICA
+	setobjectxyperm LOCALID_MOSSGROVE_CORVIN, 17, 20
+	setobjectxyperm LOCALID_MOSSGROVE_LINNEA, 15, 20
+	setobjectmovementtype LOCALID_MOSSGROVE_CORVIN, MOVEMENT_TYPE_FACE_DOWN
+	setobjectmovementtype LOCALID_MOSSGROVE_LINNEA, MOVEMENT_TYPE_FACE_DOWN
+	setobjectmovementtype LOCALID_MOSSGROVE_GIRL, MOVEMENT_TYPE_FACE_DOWN
+	setobjectmovementtype LOCALID_MOSSGROVE_BOY, MOVEMENT_TYPE_FACE_DOWN
+	setobjectmovementtype LOCALID_MOSSGROVE_OLDMAN, MOVEMENT_TYPE_FACE_DOWN
+	setobjectmovementtype LOCALID_MOSSGROVE_WOMAN, MOVEMENT_TYPE_FACE_DOWN
+	setobjectmovementtype LOCALID_MOSSGROVE_SHROOMISH, MOVEMENT_TYPE_FACE_DOWN
+	return
+
+Mossgrove_EventScript_DreamBegins::
+	setvar VAR_CORALIA_DREAM, 1
+	return
+
+Mossgrove_EventScript_DreamIsOver::
+	setvar VAR_CORALIA_DREAM, 5
+	return
+
+Mossgrove_EventScript_VillageSleeps::
+	lockall
+	fadedefaultbgm
+	delay 30
+	msgbox Mossgrove_Text_VillageQuiet, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Mossgrove_Movement_Dream0
+	waitmovement 0
+	setspeaker SP_NAME_CORVIN
+	msgbox Mossgrove_Text_CorvinShouts, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_CORALIA_DREAM, 2
+	releaseall
+	end
+
+@ LINNEA and CORVIN also stand here before and after this chapter (see lab.py)
+Mossgrove_EventScript_AskLinnea::
+	goto_if_eq VAR_CORALIA_DREAM, 0, Mossgrove_EventScript_Rivals
+	goto_if_ge VAR_CORALIA_DREAM, 5, Mossgrove_EventScript_Rivals
+	lock
+	setspeaker SP_NAME_LINNEA
+	msgbox Mossgrove_Text_LinneaSleeps, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_EventScript_AskCorvin::
+	goto_if_eq VAR_CORALIA_DREAM, 0, Mossgrove_EventScript_Rivals
+	goto_if_ge VAR_CORALIA_DREAM, 5, Mossgrove_EventScript_Rivals
+	lock
+	goto_if_eq VAR_CORALIA_DREAM, 4, Mossgrove_EventScript_CorvinSleeps
+	faceplayer
+	setspeaker SP_NAME_CORVIN
+	msgbox Mossgrove_Text_CorvinCounts, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_EventScript_CorvinSleeps::
+	setspeaker SP_NAME_CORVIN
+	msgbox Mossgrove_Text_CorvinAsleep, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_EventScript_Serica::
+	lock
+	faceplayer
+	goto_if_eq VAR_CORALIA_DREAM, 4, Mossgrove_EventScript_SericaWell
+	goto_if_eq VAR_CORALIA_DREAM, 3, Mossgrove_EventScript_SericaWaits
+	setspeaker SP_NAME_SERICA
+	msgbox Mossgrove_Text_SericaHello, MSGBOX_DEFAULT
+	setspeaker SP_NAME_SERICA
+	msgbox Mossgrove_Text_SericaMist, MSGBOX_DEFAULT
+	setspeaker SP_NAME_SERICA
+	msgbox Mossgrove_Text_SericaMint, MSGBOX_DEFAULT
+	applymovement LOCALID_MOSSGROVE_CORVIN, Common_Movement_ExclamationMark
+	waitmovement 0
+	setspeaker SP_NAME_CORVIN
+	msgbox Mossgrove_Text_CorvinHelp, MSGBOX_DEFAULT
+	setspeaker SP_NAME_SERICA
+	msgbox Mossgrove_Text_SericaTask, MSGBOX_DEFAULT
+	setvar VAR_CORALIA_DREAM, 3
+	closemessage
+	playfanfare MUS_HEAL
+	special HealPlayerParty
+	waitfanfare
+	setspeaker SP_NAME_SERICA
+	msgbox Mossgrove_Text_SericaHurry, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_EventScript_SericaWaits::
+	goto_if_unset FLAG_DREAM_FEATHER, Mossgrove_EventScript_SericaMissing
+	goto_if_unset FLAG_DREAM_RING, Mossgrove_EventScript_SericaMissing
+	setspeaker SP_NAME_SERICA
+	msgbox Mossgrove_Text_SericaWeaves, MSGBOX_DEFAULT
+	closemessage
+	lockall
+	fadescreen FADE_TO_BLACK
+	playse SE_M_STRING_SHOT
+	delay 50
+	playse SE_M_STRING_SHOT2
+	delay 50
+	fadescreen FADE_FROM_BLACK
+	playfanfare MUS_OBTAIN_ITEM
+	message Mossgrove_Text_Dreamcatcher
+	waitmessage
+	waitfanfare
+	setspeaker SP_NAME_SERICA
+	msgbox Mossgrove_Text_SericaThreads, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_GROVE_SERICA, Mossgrove_Movement_Dream1
+	waitmovement 0
+	setspeaker SP_NAME_SERICA
+	msgbox Mossgrove_Text_SericaBoy, MSGBOX_DEFAULT
+	applymovement LOCALID_MOSSGROVE_CORVIN, Common_Movement_ExclamationMark
+	waitmovement 0
+	setspeaker SP_NAME_CORVIN
+	msgbox Mossgrove_Text_CorvinGoes, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_CORALIA_DREAM, 4
+	releaseall
+	end
+
+Mossgrove_EventScript_SericaMissing::
+	call_if_unset FLAG_DREAM_RING, Mossgrove_EventScript_SericaRing
+	call_if_unset FLAG_DREAM_FEATHER, Mossgrove_EventScript_SericaFeather
+	closemessage
+	playfanfare MUS_HEAL
+	special HealPlayerParty
+	waitfanfare
+	release
+	end
+
+Mossgrove_EventScript_SericaRing::
+	setspeaker SP_NAME_SERICA
+	msgbox Mossgrove_Text_SericaRing, MSGBOX_DEFAULT
+	return
+
+Mossgrove_EventScript_SericaFeather::
+	setspeaker SP_NAME_SERICA
+	msgbox Mossgrove_Text_SericaFeather, MSGBOX_DEFAULT
+	return
+
+Mossgrove_EventScript_SericaWell::
+	setspeaker SP_NAME_SERICA
+	msgbox Mossgrove_Text_SericaWell, MSGBOX_DEFAULT
+	closemessage
+	playfanfare MUS_HEAL
+	special HealPlayerParty
+	waitfanfare
+	release
+	end
+
+@ ------------------------------ the voice in the well
+Mossgrove_EventScript_DreamWell::
+	goto_if_eq VAR_CORALIA_DREAM, 0, Mossgrove_EventScript_Well
+	goto_if_ge VAR_CORALIA_DREAM, 5, Mossgrove_EventScript_Well
+	lockall
+	goto_if_eq VAR_CORALIA_DREAM, 4, Mossgrove_EventScript_CallIntoWell
+	msgbox Mossgrove_Text_WellSobs, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Mossgrove_EventScript_CallIntoWell::
+	msgbox Mossgrove_Text_WellAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Mossgrove_EventScript_WellLater
+	msgbox Mossgrove_Text_WellAnswers, MSGBOX_DEFAULT
+	closemessage
+	fadeoutbgm 1
+	delay 20
+	playse SE_M_EARTHQUAKE
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 2
+	setvar VAR_0x8006, 10
+	setvar VAR_0x8007, 4
+	special ShakeCamera
+	waitstate
+	playse SE_M_NIGHTMARE
+	fadescreen FADE_TO_BLACK
+	clearflag FLAG_TEMP_HIDE_NIGHTMARE
+	addobject LOCALID_GROVE_NIGHTMARE
+	delay 20
+	fadescreen FADE_FROM_BLACK
+	playmoncry SPECIES_MISDREAVUS, CRY_MODE_ENCOUNTER
+	message Mossgrove_Text_Nightmare
+	waitmessage
+	waitmoncry
+	waitbuttonpress
+	closemessage
+	setvar VAR_0x8004, TOTEM_NIGHTMARE
+	special Tourmaline_StartTotemBattle
+	waitstate
+	specialvar VAR_RESULT, Tourmaline_FinishTotem
+	goto_if_eq VAR_RESULT, FALSE, Mossgrove_EventScript_NightmareWins
+	lockall
+	setvar VAR_CORALIA_DREAM, 5
+	playmoncry SPECIES_MISDREAVUS, CRY_MODE_NORMAL
+	msgbox Mossgrove_Text_Calm, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	playmoncry SPECIES_ETERNATUS, CRY_MODE_FAINT
+	delay 30
+	msgbox Mossgrove_Text_BlackPearl, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	setweather WEATHER_SUNNY
+	doweather
+	fadedefaultbgm
+	delay 60
+	applymovement LOCALID_MOSSGROVE_LINNEA, Common_Movement_ExclamationMark
+	applymovement LOCALID_MOSSGROVE_CORVIN, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_GROVE_SERICA, Mossgrove_Movement_Dream2
+	applymovement LOCALID_MOSSGROVE_CORVIN, Mossgrove_Movement_Dream3
+	applymovement LOCALID_MOSSGROVE_LINNEA, Mossgrove_Movement_Dream4
+	waitmovement 0
+	setspeaker SP_NAME_LINNEA
+	msgbox Mossgrove_Text_LinneaWakes, MSGBOX_DEFAULT
+	setspeaker SP_NAME_CORVIN
+	msgbox Mossgrove_Text_CorvinWakes, MSGBOX_DEFAULT
+	setspeaker SP_NAME_SERICA
+	msgbox Mossgrove_Text_SericaPearl, MSGBOX_DEFAULT
+	setspeaker SP_NAME_SERICA
+	msgbox Mossgrove_Text_SericaJourney, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_MOSSGROVE_CORVIN, Mossgrove_Movement_Dream5
+	waitmovement 0
+	setspeaker SP_NAME_CORVIN
+	msgbox Mossgrove_Text_CorvinAsks, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_MOSSGROVE_LINNEA, Mossgrove_Movement_Dream6
+	waitmovement 0
+	setspeaker SP_NAME_LINNEA
+	msgbox Mossgrove_Text_LinneaLies, MSGBOX_DEFAULT
+	setspeaker SP_NAME_SERICA
+	msgbox Mossgrove_Text_SericaThanks, MSGBOX_DEFAULT
+	closemessage
+	giveitem ITEM_DREAM_BALL, 3
+	closemessage
+	setspeaker SP_NAME_SERICA
+	msgbox Mossgrove_Text_SericaOpens, MSGBOX_DEFAULT
+	setspeaker SP_NAME_CORVIN
+	msgbox Mossgrove_Text_CorvinAfterYou, MSGBOX_DEFAULT
+	setspeaker SP_NAME_LINNEA
+	msgbox Mossgrove_Text_LinneaTrains, MSGBOX_DEFAULT
+	closemessage
+	closemessage
+	playfanfare MUS_HEAL
+	special HealPlayerParty
+	waitfanfare
+	getplayerxy VAR_0x8006, VAR_0x8007
+	fadescreen FADE_TO_BLACK
+	playse SE_EXIT
+	delay 40
+	warpsilent MAP_MOSSGROVE, VAR_0x8006, VAR_0x8007
+	waitstate
+	end
+
+Mossgrove_EventScript_NightmareWins::
+	lockall
+	playse SE_M_NIGHTMARE
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_GROVE_NIGHTMARE
+	setflag FLAG_TEMP_HIDE_NIGHTMARE
+	delay 20
+	fadescreen FADE_FROM_BLACK
+	fadedefaultbgm
+	setspeaker SP_NAME_SERICA
+	msgbox Mossgrove_Text_NightmareLost, MSGBOX_DEFAULT
+	closemessage
+	playfanfare MUS_HEAL
+	special HealPlayerParty
+	waitfanfare
+Mossgrove_EventScript_WellLater::
+	closemessage
+	releaseall
+	end
+
+Mossgrove_EventScript_SleepHoothoot::
+	lock
+	goto_if_eq VAR_CORALIA_DREAM, 0, Mossgrove_EventScript_Hoothoot
+	goto_if_ge VAR_CORALIA_DREAM, 5, Mossgrove_EventScript_Hoothoot
+	faceplayer
+	goto_if_ne VAR_CORALIA_DREAM, 3, Mossgrove_EventScript_OwlStares
+	goto_if_set FLAG_DREAM_FEATHER, Mossgrove_EventScript_OwlStares
+	playmoncry SPECIES_HOOTHOOT, CRY_MODE_NORMAL
+	msgbox Mossgrove_Text_OwlAwake, MSGBOX_YESNO
+	waitmoncry
+	goto_if_eq VAR_RESULT, NO, Mossgrove_EventScript_OwlLater
+Mossgrove_EventScript_OwlRound0::
+	playmoncry SPECIES_HOOTHOOT, CRY_MODE_NORMAL
+	message Mossgrove_Text_OwlCall0
+	waitmessage
+	waitmoncry
+	dynmultipush Mossgrove_Text_Owl0_0, 0
+	dynmultipush Mossgrove_Text_Owl0_1, 1
+	dynmultipush Mossgrove_Text_Owl0_2, 2
+	dynmultistack 0, 0, FALSE, 3, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Mossgrove_EventScript_OwlLater
+	goto_if_ne VAR_RESULT, 1, Mossgrove_EventScript_OwlWrong
+	playse SE_SUCCESS
+Mossgrove_EventScript_OwlRound1::
+	playmoncry SPECIES_HOOTHOOT, CRY_MODE_NORMAL
+	message Mossgrove_Text_OwlCall1
+	waitmessage
+	waitmoncry
+	dynmultipush Mossgrove_Text_Owl1_0, 0
+	dynmultipush Mossgrove_Text_Owl1_1, 1
+	dynmultipush Mossgrove_Text_Owl1_2, 2
+	dynmultistack 0, 0, FALSE, 3, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Mossgrove_EventScript_OwlLater
+	goto_if_ne VAR_RESULT, 2, Mossgrove_EventScript_OwlWrong
+	playse SE_SUCCESS
+	playmoncry SPECIES_HOOTHOOT, CRY_MODE_NORMAL
+	msgbox Mossgrove_Text_OwlFeather, MSGBOX_DEFAULT
+	waitmoncry
+	playfanfare MUS_OBTAIN_ITEM
+	message Mossgrove_Text_GotFeather
+	waitmessage
+	waitfanfare
+	setflag FLAG_DREAM_FEATHER
+Mossgrove_EventScript_OwlLater::
+	closemessage
+	release
+	end
+
+Mossgrove_EventScript_OwlWrong::
+	playse SE_FAILURE
+	msgbox Mossgrove_Text_OwlWrong, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Mossgrove_EventScript_OwlRound0
+	goto Mossgrove_EventScript_OwlLater
+
+Mossgrove_EventScript_OwlStares::
+	msgbox Mossgrove_Text_OwlStares, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_EventScript_SleepBoy::
+	lock
+	goto_if_eq VAR_CORALIA_DREAM, 0, Mossgrove_EventScript_Boy
+	goto_if_ge VAR_CORALIA_DREAM, 5, Mossgrove_EventScript_Boy
+	msgbox Mossgrove_Text_SleepBoy, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_EventScript_SleepOldMan::
+	lock
+	goto_if_eq VAR_CORALIA_DREAM, 0, Mossgrove_EventScript_OldMan
+	goto_if_ge VAR_CORALIA_DREAM, 5, Mossgrove_EventScript_OldMan
+	msgbox Mossgrove_Text_SleepOldMan, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_EventScript_SleepWoman::
+	lock
+	goto_if_eq VAR_CORALIA_DREAM, 0, Mossgrove_EventScript_Woman
+	goto_if_ge VAR_CORALIA_DREAM, 5, Mossgrove_EventScript_Woman
+	msgbox Mossgrove_Text_SleepWoman, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_EventScript_SleepSister::
+	lock
+	goto_if_eq VAR_CORALIA_DREAM, 0, Mossgrove_EventScript_Sister
+	goto_if_ge VAR_CORALIA_DREAM, 5, Mossgrove_EventScript_Sister
+	msgbox Mossgrove_Text_SleepSister, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_EventScript_SleepFather::
+	lock
+	goto_if_eq VAR_CORALIA_DREAM, 0, Mossgrove_EventScript_Father
+	goto_if_ge VAR_CORALIA_DREAM, 5, Mossgrove_EventScript_Father
+	msgbox Mossgrove_Text_SleepFather, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_EventScript_SleepArenaGuide::
+	lock
+	goto_if_eq VAR_CORALIA_DREAM, 0, Mossgrove_EventScript_ArenaGuide
+	goto_if_ge VAR_CORALIA_DREAM, 5, Mossgrove_EventScript_ArenaGuide
+	msgbox Mossgrove_Text_SleepArenaGuide, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_EventScript_SleepBerries::
+	lock
+	goto_if_eq VAR_CORALIA_DREAM, 0, Mossgrove_EventScript_Berries
+	goto_if_ge VAR_CORALIA_DREAM, 5, Mossgrove_EventScript_Berries
+	msgbox Mossgrove_Text_SleepBerries, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_EventScript_SleepShroomish::
+	lock
+	goto_if_eq VAR_CORALIA_DREAM, 0, Mossgrove_EventScript_Shroomish
+	goto_if_ge VAR_CORALIA_DREAM, 5, Mossgrove_EventScript_Shroomish
+	msgbox Mossgrove_Text_SleepShroomish, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_Movement_Dream0:
+	emote_question_mark
+	step_end
+
+Mossgrove_Movement_Dream1:
+	walk_in_place_faster_right
+	step_end
+
+Mossgrove_Movement_Dream2:
+	walk_in_place_faster_right
+	step_end
+
+Mossgrove_Movement_Dream3:
+	walk_in_place_faster_right
+	step_end
+
+Mossgrove_Movement_Dream4:
+	walk_in_place_faster_right
+	step_end
+
+Mossgrove_Movement_Dream5:
+	delay_16
+	walk_in_place_faster_left
+	step_end
+
+Mossgrove_Movement_Dream6:
+	walk_in_place_faster_down
+	delay_16
+	delay_16
+	step_end
+
 @ The woods in the east: two TANGELA of SILVAN block the way until he has been beaten
 Mossgrove_EventScript_Tangela::
 	lockall
@@ -350,9 +795,9 @@ Mossgrove_EventScript_OpenWoods::
 	return
 
 
-@ The GYM opens after the first totem trial: before, the two cells of its door cannot be entered
+@ The GYM opens after the first totem trial and the mist (see dream.py): before, the two cells of its door cannot be entered
 Mossgrove_OnLoad:
-	call_if_lt VAR_CORALIA_TRIAL, 4, Mossgrove_EventScript_LockArena
+	call_if_lt VAR_CORALIA_DREAM, 5, Mossgrove_EventScript_LockArena
 	end
 
 Mossgrove_EventScript_LockArena::
@@ -364,7 +809,7 @@ Mossgrove_EventScript_LockArena::
 
 Mossgrove_EventScript_ArenaDoor::
 	lockall
-	goto_if_ge VAR_CORALIA_TRIAL, 4, Mossgrove_EventScript_ArenaDoorOpen
+	goto_if_ge VAR_CORALIA_DREAM, 5, Mossgrove_EventScript_ArenaDoorOpen
 	playse SE_PIN
 	msgbox Mossgrove_Text_ArenaDoor, MSGBOX_DEFAULT
 	releaseall
@@ -377,7 +822,7 @@ Mossgrove_EventScript_ArenaDoorOpen::
 
 Mossgrove_EventScript_SignArena::
 	lockall
-	goto_if_ge VAR_CORALIA_TRIAL, 4, Mossgrove_EventScript_SignArenaOpen
+	goto_if_ge VAR_CORALIA_DREAM, 5, Mossgrove_EventScript_SignArenaOpen
 	msgbox Mossgrove_Text_SignArena, MSGBOX_DEFAULT
 	releaseall
 	end
@@ -391,7 +836,7 @@ Mossgrove_EventScript_ArenaGuide::
 	lock
 	faceplayer
 	goto_if_defeated TRAINER_ISLE_SERICA, Mossgrove_EventScript_ArenaGuideBeaten
-	goto_if_ge VAR_CORALIA_TRIAL, 4, Mossgrove_EventScript_ArenaGuideOpen
+	goto_if_ge VAR_CORALIA_DREAM, 5, Mossgrove_EventScript_ArenaGuideOpen
 	msgbox Mossgrove_Text_ArenaGuide, MSGBOX_DEFAULT
 	release
 	end
@@ -501,18 +946,36 @@ Mossgrove_EventScript_WellEmpty::
 	releaseall
 	end
 
+Mossgrove_Text_Owl0_0:
+	.string "{TM_DE}Hoooo. Hoo-hoot.$Huuuu. Huu-hu.$"
+
+Mossgrove_Text_Owl0_1:
+	.string "{TM_DE}Hoo-hoot. Hoooo.$Huu-hu. Huuuu.$"
+
+Mossgrove_Text_Owl0_2:
+	.string "{TM_DE}Hoo-hoot. Hoo-hoot.$Huu-hu. Huu-hu.$"
+
+Mossgrove_Text_Owl1_0:
+	.string "{TM_DE}Hoooo. Hoo-hoot. Hoo. Hoo.$Huuuu. Huu-hu. Hu. Hu.$"
+
+Mossgrove_Text_Owl1_1:
+	.string "{TM_DE}Hoo. Hoooo. Hoo-hoot. Hoo.$Hu. Huuuu. Huu-hu. Hu.$"
+
+Mossgrove_Text_Owl1_2:
+	.string "{TM_DE}Hoooo. Hoo. Hoo-hoot. Hoo.$Huuuu. Hu. Huu-hu. Hu.$"
+
 Mossgrove_Text_Page3Here:
-	tm_de 738
+	tm_de 781
 	.string "A little bottle hangs on a string\n"
 	.string "in the well. There's a page inside!$"
 
 Mossgrove_Text_Page3Found:
-	tm_de 737
+	tm_de 780
 	.string "{PLAYER} found page 3 of an old LOG\n"
 	.string "BOOK!$"
 
 Mossgrove_Text_Page3:
-	tm_de 736
+	tm_de 779
 	.string "“LOG BOOK, tenth night. I no longer\n"
 	.string "dare to sleep. As soon as I close\l"
 	.string "my eyes, a shadow looks at me. It's\l"
@@ -523,7 +986,7 @@ Mossgrove_Text_Page3:
 	.string "me.”$"
 
 Mossgrove_Text_LinneaIntro:
-	tm_de 730
+	tm_de 761
 	.string "{PLAYER}! You've made it through\n"
 	.string "the woods! Isn't it lovely here?\p"
 	.string "CORVIN and I made a bet: if he\n"
@@ -531,28 +994,28 @@ Mossgrove_Text_LinneaIntro:
 	.string "cream. I bet on you!$"
 
 Mossgrove_Text_CorvinWaits:
-	tm_de 724
+	tm_de 752
 	.string "I didn't bet. I only said that I'd\n"
 	.string "win.$"
 
 Mossgrove_Text_CorvinHeals:
-	tm_de 720
+	tm_de 746
 	.string "Wait. I don't want a win against a\n"
 	.string "tired team.\p"
 	.string "Here, heal your POKéMON first.$"
 
 Mossgrove_Text_CorvinIntro:
-	tm_de 721
+	tm_de 748
 	.string "Since the LAB, I've been thinking\n"
 	.string "about every single move, {PLAYER}.\l"
 	.string "This time I'm prepared!$"
 
 Mossgrove_Text_CorvinDefeat:
-	tm_de 719
+	tm_de 744
 	.string "That… wasn't part of my plan.$"
 
 Mossgrove_Text_CorvinAfter:
-	tm_de 716
+	tm_de 737
 	.string "Hmpf. You're getting better. That\n"
 	.string "annoys me.\p"
 	.string "My grandfather was the LEADER of\n"
@@ -561,7 +1024,7 @@ Mossgrove_Text_CorvinAfter:
 	.string "I'll go and have a look at it now.$"
 
 Mossgrove_Text_LinneaVial:
-	tm_de 733
+	tm_de 767
 	.string "I've won! That means ice cream with\n"
 	.string "strawberries!\p"
 	.string "And whoever wins my bet for me gets\n"
@@ -569,14 +1032,14 @@ Mossgrove_Text_LinneaVial:
 	.string "takes this one along on her hikes.$"
 
 Mossgrove_Text_LinneaVialHow:
-	tm_de 734
+	tm_de 768
 	.string "That's a POKéVIAL! Use it from your\n"
 	.string "BAG, and your whole team is healthy\l"
 	.string "again. Anywhere, and as often as\l"
 	.string "you like!$"
 
 Mossgrove_Text_LinneaTalk:
-	tm_de 732
+	tm_de 765
 	.string "Now have a good look around\n"
 	.string "MOSSGROVE! You should talk to\l"
 	.string "EVERYBODY here. The people know a\l"
@@ -584,7 +1047,7 @@ Mossgrove_Text_LinneaTalk:
 	.string "presents!$"
 
 Mossgrove_Text_CorvinTalk:
-	tm_de 722
+	tm_de 750
 	.string "Go into the houses, too. Especially\n"
 	.string "into the one in the far SOUTH EAST.\p"
 	.string "Somebody called SILVAN lives there.\n"
@@ -592,14 +1055,14 @@ Mossgrove_Text_CorvinTalk:
 	.string "stronger than all the others.$"
 
 Mossgrove_Text_CorvinVial:
-	tm_de 723
+	tm_de 751
 	.string "You again. LINNEA left something\n"
 	.string "for you, and I'm supposed to hand\l"
 	.string "it over: a POKéVIAL. It heals your\l"
 	.string "whole team, as often as you like.$"
 
 Mossgrove_Text_LinneaGoodbye:
-	tm_de 729
+	tm_de 760
 	.string "And when you have the BADGE of this\n"
 	.string "GYM, it's my turn! I've been\l"
 	.string "training in secret. I won't tell\l"
@@ -608,7 +1071,7 @@ Mossgrove_Text_LinneaGoodbye:
 	.string "once more!$"
 
 Mossgrove_Text_CorvinArenaOpen:
-	tm_de 718
+	tm_de 740
 	.string "SERICA is back. She once learned\n"
 	.string "everything from my grandfather.\p"
 	.string "I'm not going in until my team is\n"
@@ -616,14 +1079,14 @@ Mossgrove_Text_CorvinArenaOpen:
 	.string "least know what to look out for!$"
 
 Mossgrove_Text_CorvinArena:
-	tm_de 717
+	tm_de 739
 	.string "Closed. Of all days.\p"
 	.string "Then I'll train in the woods until\n"
 	.string "it opens. And you'll still be my\l"
 	.string "first opponent!$"
 
 Mossgrove_Text_LinneaBadge:
-	tm_de 727
+	tm_de 758
 	.string "{PLAYER}! The SILK BADGE! You've\n"
 	.string "really done it! I knew it!\p"
 	.string "Oh, but I didn't run all the way\n"
@@ -632,7 +1095,7 @@ Mossgrove_Text_LinneaBadge:
 	.string "lighthouse!$"
 
 Mossgrove_Text_LinneaLight:
-	tm_de 731
+	tm_de 763
 	.string "The light has been burning since\n"
 	.string "yesterday. In the middle of the\l"
 	.string "day! And so bright that the WINGULL\l"
@@ -641,14 +1104,14 @@ Mossgrove_Text_LinneaLight:
 	.string "more.$"
 
 Mossgrove_Text_LinneaComes:
-	tm_de 728
+	tm_de 759
 	.string "I'm running ahead and I'll wait for\n"
 	.string "you at the door. The way is east of\l"
 	.string "our village, along the coast.\p"
 	.string "Hurry up, okay?$"
 
 Mossgrove_Text_Tangela:
-	tm_de 745
+	tm_de 811
 	.string "TANGELA: Tangel!\p"
 	.string "Their vines are knotted across the\n"
 	.string "whole way. Nobody gets through\l"
@@ -658,13 +1121,13 @@ Mossgrove_Text_Tangela:
 	.string "the house in the SOUTH EAST.”$"
 
 Mossgrove_Text_SignWoods:
-	tm_de 743
+	tm_de 801
 	.string "EAST: BLOSSOM WOODS\p"
 	.string "Place of the totem trial. Only with\n"
 	.string "SILVAN's permission!$"
 
 Mossgrove_Text_Sister:
-	tm_de 744
+	tm_de 802
 	.string "SILVAN talks to plants. And the\n"
 	.string "plants answer him!\p"
 	.string "He lives in the house in the SOUTH\n"
@@ -672,25 +1135,25 @@ Mossgrove_Text_Sister:
 	.string "woods.$"
 
 Mossgrove_Text_Father:
-	tm_de 725
+	tm_de 755
 	.string "I look after the GYM's garden.\n"
 	.string "Every morning there are new webs\l"
 	.string "between the flowers. With dew on\l"
 	.string "them, they look like jewellery!$"
 
 Mossgrove_Text_ArenaDoor:
-	tm_de 708
+	tm_de 727
 	.string "The door is locked. Fine threads of\n"
 	.string "silk hang across it.\p"
 	.string "“SERICA is on a journey. The GYM\n"
 	.string "opens when LILLIGANT dances again!”$"
 
 Mossgrove_Text_ArenaDoorOpen:
-	tm_de 709
+	tm_de 728
 	.string "The door is open!$"
 
 Mossgrove_Text_SignArena:
-	tm_de 740
+	tm_de 798
 	.string "MOSSGROVE GYM\p"
 	.string "LEADER: SERICA\p"
 	.string "…There's a note on it:\p"
@@ -698,13 +1161,13 @@ Mossgrove_Text_SignArena:
 	.string "GRASS has been passed.”$"
 
 Mossgrove_Text_SignArenaOpen:
-	tm_de 741
+	tm_de 799
 	.string "MOSSGROVE GYM\p"
 	.string "LEADER: SERICA\p"
 	.string "“She who holds the threads.”$"
 
 Mossgrove_Text_ArenaGuide:
-	tm_de 710
+	tm_de 729
 	.string "A GYM in the middle of the woods,\n"
 	.string "isn't it splendid?\p"
 	.string "Unfortunately, it's still closed.\n"
@@ -715,27 +1178,373 @@ Mossgrove_Text_ArenaGuide:
 	.string "in the south east.$"
 
 Mossgrove_Text_ArenaGuideOpen:
-	tm_de 712
-	.string "She's back! SERICA came home this\n"
-	.string "morning, and the first thing she\l"
-	.string "did was to hang up new webs.\p"
+	tm_de 731
+	.string "She's back! And I must have nodded\n"
+	.string "off for a moment, standing up. At\l"
+	.string "my age! SERICA has already hung up\l"
+	.string "new webs.\p"
 	.string "Go in, the GYM is open!$"
 
 Mossgrove_Text_ArenaGuideBeaten:
-	tm_de 711
+	tm_de 730
 	.string "You're wearing the SILK BADGE!\n"
 	.string "You're the first one in years.\l"
 	.string "MOSSGROVE is proud of you!$"
 
+Mossgrove_Text_VillageQuiet:
+	tm_de 812
+	.string "Mist lies over MOSSGROVE. No voice,\n"
+	.string "no birdsong…\p"
+	.string "The people are standing around as\n"
+	.string "always. But their eyes are closed.\l"
+	.string "The whole village is asleep, in\l"
+	.string "broad daylight!$"
+
+Mossgrove_Text_CorvinShouts:
+	tm_de 749
+	.string "{PLAYER}?! You're awake! Over here,\n"
+	.string "at the well! Quick!$"
+
+Mossgrove_Text_LinneaSleeps:
+	tm_de 764
+	.string "Zzz… No, CORVIN, strawberry… the\n"
+	.string "BIG one… Zzz…\p"
+	.string "…Go away… Stop looking at me like\n"
+	.string "that… Zzz…$"
+
+Mossgrove_Text_CorvinCounts:
+	tm_de 743
+	.string "LINNEA fell asleep in the middle of\n"
+	.string "a word. I'm staying awake because\l"
+	.string "I'm counting. Four hundred and\l"
+	.string "twelve. Four hundred and thirteen…\p"
+	.string "Please hurry. I'm running out of\n"
+	.string "numbers I like.$"
+
+Mossgrove_Text_CorvinAsleep:
+	tm_de 742
+	.string "Zzz… I'm not asleep… I'm only\n"
+	.string "thinking… with my eyes closed… Zzz…$"
+
+Mossgrove_Text_SericaHello:
+	tm_de 784
+	.string "You're awake, and you smell of dew\n"
+	.string "and dream mint. So it was you\l"
+	.string "LILLIGANT danced for.\p"
+	.string "I'm SERICA. I lead the GYM here. I\n"
+	.string "felt all the threads of my village\l"
+	.string "go slack at once, so I walked\l"
+	.string "through the night to get home.$"
+
+Mossgrove_Text_SericaMist:
+	tm_de 788
+	.string "This is no ordinary mist. It's made\n"
+	.string "of dreams. Bad ones.\p"
+	.string "Those who sat behind closed\n"
+	.string "shutters are awake. All the others\l"
+	.string "are caught in it, and nobody can\l"
+	.string "wake them.$"
+
+Mossgrove_Text_SericaMint:
+	tm_de 787
+	.string "“The MINT awakens sleepy minds.”\n"
+	.string "Isn't that how SILVAN's rhyme goes?\l"
+	.string "The scent of the offering is still\l"
+	.string "on you. That's why the mist can't\l"
+	.string "harm you.$"
+
+Mossgrove_Text_CorvinHelp:
+	tm_de 747
+	.string "Five hundred and three… What do you\n"
+	.string "need? {PLAYER} will get it. I'd go\l"
+	.string "myself, but I can no longer feel my\l"
+	.string "feet.$"
+
+Mossgrove_Text_SericaTask:
+	tm_de 792
+	.string "I'll weave a DREAMCATCHER. The silk\n"
+	.string "I have. But I need two more things.\p"
+	.string "A RING of wood that has seen many\n"
+	.string "stories: ask the old carver in the\l"
+	.string "house in the NORTH WEST, next to my\l"
+	.string "GYM.\p"
+	.string "And the FEATHER of somebody whom no\n"
+	.string "dream can catch.$"
+
+Mossgrove_Text_SericaHurry:
+	tm_de 785
+	.string "There's still one in the village\n"
+	.string "who is wide awake by nature. Listen\l"
+	.string "for it in the SOUTH EAST!$"
+
+Mossgrove_Text_SericaRing:
+	tm_de 791
+	.string "I still need the RING. The old\n"
+	.string "carver lives in the NORTH WEST,\l"
+	.string "next to the GYM. His shutters were\l"
+	.string "closed, so he should be awake.$"
+
+Mossgrove_Text_SericaFeather:
+	tm_de 783
+	.string "I still need the FEATHER. HOOTHOOT\n"
+	.string "never sleeps when it doesn't want\l"
+	.string "to. It's sitting in the SOUTH EAST\l"
+	.string "of the village.$"
+
+Mossgrove_Text_SericaWeaves:
+	tm_de 795
+	.string "The RING… I know this wood. It's\n"
+	.string "from the chair between whose legs I\l"
+	.string "wove my very first net.\p"
+	.string "And a FEATHER that has never missed\n"
+	.string "a night. Hold the mist off me for a\l"
+	.string "moment!$"
+
+Mossgrove_Text_Dreamcatcher:
+	tm_de 754
+	.string "SERICA has woven a DREAMCATCHER!$"
+
+Mossgrove_Text_SericaThreads:
+	tm_de 794
+	.string "Look, the threads are moving! Every\n"
+	.string "nightmare has a beginning. And\l"
+	.string "they're all pointing the same way…$"
+
+Mossgrove_Text_SericaBoy:
+	tm_de 782
+	.string "…to the WELL. The boy next to it is\n"
+	.string "talking in his sleep: “It says\l"
+	.string "something different today…”\p"
+	.string "Somebody is sitting down there. And\n"
+	.string "it's crying.$"
+
+Mossgrove_Text_CorvinGoes:
+	tm_de 745
+	.string "Nine hundred and ninety-nine… one\n"
+	.string "thousand. Finished.\p"
+	.string "Your turn, {PLAYER}. I'm just…\n"
+	.string "going to close… one eye…$"
+
+Mossgrove_Text_SericaWell:
+	tm_de 796
+	.string "Call into the WELL. I'll hold the\n"
+	.string "DREAMCATCHER so that it can't slip\l"
+	.string "away.\p"
+	.string "NORMAL attacks go right through a\n"
+	.string "ghost. DARK ones tear its aura\l"
+	.string "open. Let me strengthen your team!$"
+
+Mossgrove_Text_WellSobs:
+	tm_de 816
+	.string "Black mist creeps over the edge of\n"
+	.string "the well. Somebody is sobbing, deep\l"
+	.string "down below.$"
+
+Mossgrove_Text_WellAsk:
+	tm_de 815
+	.string "The mist comes from here! Call into\n"
+	.string "the well?$"
+
+Mossgrove_Text_WellAnswers:
+	tm_de 814
+	.string "“Hello?”\p"
+	.string "…\p"
+	.string "“…so full… so many… can't swallow\n"
+	.string "any more…”$"
+
+Mossgrove_Text_Nightmare:
+	tm_de 770
+	.string "A MISDREAVUS, bloated with\n"
+	.string "nightmares, rises from the well!$"
+
+Mossgrove_Text_NightmareLost:
+	tm_de 771
+	.string "It has slipped back into the well.\n"
+	.string "Breathe deeply, {PLAYER}! It isn't\l"
+	.string "evil, it's only frightened.\p"
+	.string "I'll heal your team. Then try\n"
+	.string "again!$"
+
+Mossgrove_Text_Calm:
+	tm_de 736
+	.string "MISDREAVUS: Dreeea…\p"
+	.string "It looks at you with wet eyes. The\n"
+	.string "DREAMCATCHER glows, and one\l"
+	.string "nightmare after another gets caught\l"
+	.string "in its threads.$"
+
+Mossgrove_Text_BlackPearl:
+	tm_de 734
+	.string "The last one falls out of its\n"
+	.string "necklace: a pearl as black as ink.\l"
+	.string "It bursts. For a heartbeat, a giant\l"
+	.string "shadow looks at you…\p"
+	.string "…and is gone.$"
+
+Mossgrove_Text_LinneaWakes:
+	tm_de 769
+	.string "…and THAT's why strawberry is\n"
+	.string "better! …Huh? Why are you all\l"
+	.string "looking at me like that?$"
+
+Mossgrove_Text_CorvinWakes:
+	tm_de 753
+	.string "I wasn't asleep.$"
+
+Mossgrove_Text_SericaPearl:
+	tm_de 790
+	.string "MISDREAVUS lives on frights. For\n"
+	.string "nights, it has been swallowing the\l"
+	.string "nightmares of the village so that\l"
+	.string "the children could sleep.\p"
+	.string "Until one came that was too big for\n"
+	.string "it. Nobody dreams something like\l"
+	.string "that by accident. Somebody SENDS\l"
+	.string "it.$"
+
+Mossgrove_Text_SericaJourney:
+	tm_de 786
+	.string "That's why I was away. I was on the\n"
+	.string "mainland, with other LEADERS. It's\l"
+	.string "the same everywhere: at three\l"
+	.string "o'clock at night, people start up\l"
+	.string "from their sleep.\p"
+	.string "And none of them wants to talk\n"
+	.string "about it.$"
+
+Mossgrove_Text_CorvinAsks:
+	tm_de 741
+	.string "LINNEA. You talked in your sleep.\n"
+	.string "Somebody was looking at you.\p"
+	.string "Who?$"
+
+Mossgrove_Text_LinneaLies:
+	tm_de 762
+	.string "Me? Oh, that… That was just SKITTY!\n"
+	.string "Because of the ice cream! Hahaha!\p"
+	.string "…Haha.$"
+
+Mossgrove_Text_SericaThanks:
+	tm_de 793
+	.string "{PLAYER}, you've untangled a whole\n"
+	.string "village today. MISDREAVUS may stay\l"
+	.string "in the well, and the DREAMCATCHER\l"
+	.string "will hang above it. That way, it\l"
+	.string "never has to swallow alone again.\p"
+	.string "These are for you. They're made for\n"
+	.string "gentle dreams.$"
+
+Mossgrove_Text_SericaOpens:
+	tm_de 789
+	.string "And now I'll open my GYM.\n"
+	.string "LILLIGANT's dance, and now this:\l"
+	.string "you've earned a real battle.\p"
+	.string "But don't expect any gratitude in\n"
+	.string "there. In my web, everybody is only\l"
+	.string "a guest!$"
+
+Mossgrove_Text_CorvinAfterYou:
+	tm_de 738
+	.string "You go first. I have to look for\n"
+	.string "something in my notes. A circle.\l"
+	.string "And a time of day.$"
+
+Mossgrove_Text_LinneaTrains:
+	tm_de 766
+	.string "And I'll go and train! I'm so well\n"
+	.string "rested, I could uproot a tree! But\l"
+	.string "wait, first your POKéMON!$"
+
+Mossgrove_Text_OwlAwake:
+	tm_de 773
+	.string "{TM_NAME}HOOTHOOT: HOOT!\p"
+	.string "It's wide awake. It tilts its head\n"
+	.string "and waits. Does it want you to\l"
+	.string "answer? Listen closely?$"
+
+Mossgrove_Text_OwlCall0:
+	tm_de 774
+	.string "“Hoo-hoot. Hoooo.”\p"
+	.string "How do you answer?$"
+
+Mossgrove_Text_OwlCall1:
+	tm_de 775
+	.string "It hops from one leg to the other.\n"
+	.string "Once more!\p"
+	.string "“Hoooo. Hoo. Hoo-hoot. Hoo.”$"
+
+Mossgrove_Text_OwlWrong:
+	tm_de 778
+	.string "HOOTHOOT turns its head all the way\n"
+	.string "round. That wasn't it…\p"
+	.string "Try again?$"
+
+Mossgrove_Text_OwlFeather:
+	tm_de 776
+	.string "{TM_NAME}HOOTHOOT: Hoo-hoo-hoot!\p"
+	.string "It flaps its wings with joy.\n"
+	.string "Finally somebody it can talk to! A\l"
+	.string "single feather sails down.$"
+
+Mossgrove_Text_GotFeather:
+	tm_de 756
+	.string "{PLAYER} received the FEATHER of\n"
+	.string "HOOTHOOT!$"
+
+Mossgrove_Text_OwlStares:
+	tm_de 777
+	.string "{TM_NAME}HOOTHOOT: Hoot.\p"
+	.string "It stares into the mist with huge\n"
+	.string "eyes. It alone isn't asleep.$"
+
+Mossgrove_Text_SleepBoy:
+	tm_de 805
+	.string "Zzz… It says… something different\n"
+	.string "today… Zzz…$"
+
+Mossgrove_Text_SleepOldMan:
+	tm_de 807
+	.string "Zzz… Don't fell it… it's still\n"
+	.string "telling stories… Zzz…$"
+
+Mossgrove_Text_SleepWoman:
+	tm_de 810
+	.string "Zzz… Bitter… more honey… MORE\n"
+	.string "honey… Zzz…$"
+
+Mossgrove_Text_SleepSister:
+	tm_de 809
+	.string "Zzz… The lamp… she isn't waving\n"
+	.string "back… Zzz…$"
+
+Mossgrove_Text_SleepFather:
+	tm_de 806
+	.string "Zzz… Just five more minutes… Zzz…$"
+
+Mossgrove_Text_SleepArenaGuide:
+	tm_de 803
+	.string "Zzz… A splendid GYM… why is it so\n"
+	.string "dark in there… Zzz…$"
+
+Mossgrove_Text_SleepBerries:
+	tm_de 804
+	.string "Zzz… The berries have eyes… Zzz…\p"
+	.string "Now is probably not the time to\n"
+	.string "take any.$"
+
+Mossgrove_Text_SleepShroomish:
+	tm_de 808
+	.string "{TM_NAME}SHROOMISH: Shroooom… Zzz…$"
+
 Mossgrove_Text_Boy:
-	tm_de 715
+	tm_de 735
 	.string "If you call into the well, somebody\n"
 	.string "answers!\p"
 	.string "…It always says the same as me,\n"
 	.string "though.$"
 
 Mossgrove_Text_OldMan:
-	tm_de 735
+	tm_de 772
 	.string "Our grandparents built MOSSGROVE\n"
 	.string "without cutting down a single\l"
 	.string "healthy tree.\p"
@@ -743,39 +1552,39 @@ Mossgrove_Text_OldMan:
 	.string "that.$"
 
 Mossgrove_Text_Woman:
-	tm_de 747
+	tm_de 817
 	.string "Have you been to the herb shop? The\n"
 	.string "tea there is bitter, but you'll be\l"
 	.string "able to climb trees afterwards!$"
 
 Mossgrove_Text_Berries:
-	tm_de 713
+	tm_de 732
 	.string "The forest gives us more berries\n"
 	.string "than we can eat. Take some!$"
 
 Mossgrove_Text_BerriesTomorrow:
-	tm_de 714
+	tm_de 733
 	.string "New ones will be ripe tomorrow.\n"
 	.string "Drop by again!$"
 
 Mossgrove_Text_Shroomish:
-	tm_de 739
+	tm_de 797
 	.string "{TM_NAME}SHROOMISH: Shroo…\p"
 	.string "It's hiding between the mushrooms.\n"
 	.string "It thinks nobody can see it.$"
 
 Mossgrove_Text_Hoothoot:
-	tm_de 726
+	tm_de 757
 	.string "{TM_NAME}HOOTHOOT: Hoo-hoot.\p"
 	.string "It stands on one leg. Is it asleep?$"
 
 Mossgrove_Text_SignVillage:
-	tm_de 742
+	tm_de 800
 	.string "MOSSGROVE\p"
 	.string "“The village the trees keep watch\n"
 	.string "over.”$"
 
 Mossgrove_Text_Well:
-	tm_de 746
+	tm_de 813
 	.string "Cool, clear water. The moss on the\n"
 	.string "stones is soft as a pillow.$"

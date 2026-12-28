@@ -279,7 +279,7 @@ def trainer_tables():
             rows.append((who, PLACES[used[base]] if base in used else '?', {'Normal': 'Normal', 'Hard': 'Schwer', 'Extreme': 'Extrem'}[level],
                          ', '.join(mon(x) for x in mons) + (' – ' + '; '.join(extra) if extra else '')))
         bosses = {r[0] for r in rows if r[2] != 'Normal'}
-        rows = [(('**%s**' % r[0]) if r[0] in bosses else r[0], r[1], r[2] if r[0] in bosses else 'alle', r[3]) for r in rows]
+        rows = [('**%s**' % r[0] if r[0] in bosses else r[0], r[1], r[2] if r[0] in bosses else 'alle', r[3]) for r in rows]
         out.append('#### %s\n\n%s' % (title, table(('Trainer', 'Ort', 'Stufe', 'Team mit Level'), rows)))
         if special:
             out.append('**Besonderheiten im Kampf**\n\n' + table(('Trainer', 'Stufe', 'Wann', 'Was passiert'), special))
@@ -468,15 +468,27 @@ def code_table():
     return table(('Code', 'Belohnung'), rows)
 
 
+WHERE = {'CORVIN_1': 'Anfang: LINNEA und CORVIN im LABOR', 'CORVIN_2': 'CORVIN in MOOSHAIN', 'SILVAN': 'SILVAN', 'SERICA': 'Totem-Dressella, das Albtraum-Traunfugil und SERICA',
+         'LINNEA': 'LINNEA am LEUCHTTURM', 'HELIO': 'SOLARA und HELIO auf dem Dach', 'NYX': 'STELLA und NYX', 'CORVIN_3': 'CORVIN am Steg'}
+
+
 def cap_table():
+    """die Grenze ist immer das staerkste Pokemon des naechsten Bosses"""
     text = read('src/caps.c')
-    text = text[text.index('sLevelCapFlagMap[][2] ='):]
-    pairs = re.findall(r'\{(FLAG_BADGE0(\d)_GET|FLAG_IS_CHAMPION),\s*(\d+)\}', text[:text.index('};')])
+    party = re.split(r'^=== (TRAINER_\w+) ===$', read('src/data/trainers_tourmaline.party'), flags=re.M)
+    top = {}
+    for name, block in zip(party[1::2], party[2::2]):
+        m = re.search(r'^Difficulty: (\w+)', block, re.M)
+        top.setdefault((name, m[1] if m else 'Normal'), max(int(x) for x in re.findall(r'^Level: (\d+)', block, re.M)))
     rows = []
-    # eine Grenze gilt, bis der Meilenstein erreicht ist
-    for i, (flag, badge, cap) in enumerate(pairs):
-        rows.append((i if i else 'keiner', cap))
-    return table(('Orden', 'SCALE TO CAP bringt auf'), rows)
+    for name in re.findall(r'\{\w+,\s*\d+, TRAINER_ISLE_(\w+)\}', text):
+        levels = [top.get(('TRAINER_ISLE_' + name, d)) for d in ('Normal', 'Hard', 'Extreme')]
+        if None in levels or name not in WHERE:
+            PROBLEMS.append('Level-Grenze: %s hat nicht drei Teams oder fehlt in WHERE' % name)
+            continue
+        rows.append([WHERE[name]] + levels)
+    last = int(re.search(r'LEVEL_CAP_AFTER_LAST_BOSS (\d+)', text)[1])
+    return table(('Bis zum Sieg gegen', 'Normal', 'Schwer', 'Extrem'), [[str(c) for c in r] for r in rows + [['danach: das Festland', last, last + 1, last + 2]]])
 
 
 AUTO = {'trainer': trainer_tables, 'raids': raid_table, 'totems': totem_table, 'items': item_table, 'laeden': shop_table, 'wild': wild_table, 'codes': code_table, 'limits': cap_table}

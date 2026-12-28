@@ -126,6 +126,7 @@
 
     // ==== 7. REGELN
     .playerGimmicks = BOSS_GIMMICK_MEGA | BOSS_GIMMICK_Z,
+    .tryAgain = FALSE,                      // TRUE = nach einer Niederlage geht das Skript weiter (es muss das Team heilen)
     .playerDouble = FALSE,                  // TRUE = du kämpfst mit zwei Pokémon
     .allowRun = FALSE,
     .simpleAi = FALSE,

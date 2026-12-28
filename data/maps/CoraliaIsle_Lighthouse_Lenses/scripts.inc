@@ -117,20 +117,20 @@ CoraliaIsle_Lighthouse_Lenses_EventScript_Tools::
 	end
 
 CoraliaIsle_Lighthouse_Lenses_Text_MirrorsDone:
-	tm_de 410
+	tm_de 413
 	.string "The light runs straight from mirror\n"
 	.string "to mirror. Better leave them like\l"
 	.string "this!$"
 
 CoraliaIsle_Lighthouse_Lenses_Text_ShutterOpens:
-	tm_de 411
+	tm_de 414
 	.string "The beam hits the eye of glass!\p"
 	.string "It blinks, it hums… and the shutter\n"
 	.string "rolls up all by itself.\p"
 	.string "The way up is open!$"
 
 CoraliaIsle_Lighthouse_Lenses_Text_GateClosed:
-	tm_de 407
+	tm_de 410
 	.string "A shutter of steel. In its middle\n"
 	.string "sits an eye of glass that looks at\l"
 	.string "you sleepily.\p"
@@ -138,11 +138,11 @@ CoraliaIsle_Lighthouse_Lenses_Text_GateClosed:
 	.string "below.$"
 
 CoraliaIsle_Lighthouse_Lenses_Text_GateOpen:
-	tm_de 408
+	tm_de 411
 	.string "The way up is open!$"
 
 CoraliaIsle_Lighthouse_Lenses_Text_Source:
-	tm_de 412
+	tm_de 415
 	.string "Sunlight falls in through a lens.\n"
 	.string "It becomes a beam as straight as an\l"
 	.string "arrow.\p"
@@ -150,18 +150,18 @@ CoraliaIsle_Lighthouse_Lenses_Text_Source:
 	.string "turned.$"
 
 CoraliaIsle_Lighthouse_Lenses_Text_Wheels:
-	tm_de 414
+	tm_de 417
 	.string "The clockwork that turns the lamp.\n"
 	.string "It ticks very quietly, like a\l"
 	.string "sleeping heart.$"
 
 CoraliaIsle_Lighthouse_Lenses_Text_Lens:
-	tm_de 409
+	tm_de 412
 	.string "A spare lens. Your face looks huge\n"
 	.string "in it!$"
 
 CoraliaIsle_Lighthouse_Lenses_Text_Tools:
-	tm_de 413
+	tm_de 416
 	.string "Polish, cloths and a feather\n"
 	.string "duster. Everything is neatly in its\l"
 	.string "place.$"

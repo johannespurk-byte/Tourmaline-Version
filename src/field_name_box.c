@@ -220,6 +220,7 @@ void TrySpawnAndShowNamebox(const u8 *speaker, u32 tileNum)
 #define SPEAKER_LENGTH 24
 static EWRAM_DATA u8 sTextSpeaker[SPEAKER_LENGTH] = {0};
 static EWRAM_INIT u8 sBattleSpeakerWindowId = WINDOW_NONE;
+static EWRAM_DATA u16 sTilesUnderSpeaker[2][2 + OW_NAME_BOX_DEFAULT_WIDTH] = {0}; // the frame of the battle's text is on the same BG
 
 static const u8 *ReadSpeaker(const u8 *str, u8 *name)
 {
@@ -308,11 +309,26 @@ void Tourmaline_ResetBattleSpeaker(void)
     sBattleSpeakerWindowId = WINDOW_NONE;
 }
 
+static void CopyTilesUnderSpeaker(const struct WindowTemplate *window, bool32 restore)
+{
+    u16 *tilemap = GetBgTilemapBuffer(window->bg);
+
+    for (u32 y = 0; y < window->height; y++)
+    {
+        u16 *row = &tilemap[(window->tilemapTop + y) * 32 + window->tilemapLeft];
+
+        if (restore)
+            CpuCopy16(sTilesUnderSpeaker[y], row, window->width * sizeof(u16));
+        else
+            CpuCopy16(row, sTilesUnderSpeaker[y], window->width * sizeof(u16));
+    }
+}
+
 void Tourmaline_HideBattleSpeaker(void)
 {
     if (sBattleSpeakerWindowId == WINDOW_NONE)
         return;
-    ClearWindowTilemap(sBattleSpeakerWindowId);
+    CopyTilesUnderSpeaker(&gWindows[sBattleSpeakerWindowId].window, TRUE);
     CopyWindowToVram(sBattleSpeakerWindowId, COPYWIN_MAP);
     RemoveWindow(sBattleSpeakerWindowId);
     sBattleSpeakerWindowId = WINDOW_NONE;
@@ -320,16 +336,16 @@ void Tourmaline_HideBattleSpeaker(void)
 
 static void ShowBattleSpeaker(const u8 *name)
 {
-    // colors of gBattleTextboxPalette
-    static const u8 sColorMap[16] = {[1] = 15, [11] = 10, [13] = 13, [14] = 12, [15] = 3};
-    static const u8 sTextColors[] = {TEXT_COLOR_TRANSPARENT, 1, 6};
+    // colors of the second half of gBattleTextboxPalette
+    static const u8 sColorMap[16] = {[1] = 5, [2] = 12, [5] = 2, [10] = 15, [11] = 6, [13] = 13, [14] = 14, [15] = 3};
+    static const u8 sTextColors[] = {TEXT_COLOR_TRANSPARENT, 12, 1};
     struct WindowTemplate template =
     {
         .bg = 0,
         .tilemapLeft = 1,
         .tilemapTop = 13,
         .height = 2,
-        .paletteNum = 0,
+        .paletteNum = 1,
         .baseBlock = 0x1C0, // the tiles of B_WIN_ACTION_PROMPT, which is drawn anew each time
     };
 
@@ -338,8 +354,10 @@ static void ShowBattleSpeaker(const u8 *name)
         return;
     template.width = 2 + min(OW_NAME_BOX_DEFAULT_WIDTH, ConvertPixelWidthToTileWidth(GetStringWidth(FONT_SMALL, name, 0)));
     sBattleSpeakerWindowId = AddWindow(&template);
-    if (sBattleSpeakerWindowId != WINDOW_NONE)
-        Tourmaline_DrawNameWindow(sBattleSpeakerWindowId, name, sColorMap, sTextColors);
+    if (sBattleSpeakerWindowId == WINDOW_NONE)
+        return;
+    CopyTilesUnderSpeaker(&template, FALSE);
+    Tourmaline_DrawNameWindow(sBattleSpeakerWindowId, name, sColorMap, sTextColors);
 }
 
 // Tourmaline: the text printer has met {TM_NAME}; str: the name. Returns where the text goes on.

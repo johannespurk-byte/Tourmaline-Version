@@ -7,6 +7,7 @@ import mainland_world as land
 from mainland_world import BEACH, TOWN, DOORS, SIGNS, FIGHTERS
 from mapkit import *
 import lab
+import dream
 
 HOUSES = ['Palmera_House%d' % i for i in range(1, 10)]
 PC1, PC2, MART = 'Palmera_PokemonCenter_1F', 'Palmera_PokemonCenter_2F', 'Palmera_Mart'
@@ -176,7 +177,7 @@ def town(R, on):
 @@_OnTransition:
 	setflag FLAG_VISITED_PALMERA
 	end
-''' + ''.join('\n@@_EventScript_%s::\n\tlock\n\tfaceplayer\n' % n.title() + say(n, n.title()) + '\tclosemessage\n\tapplymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection\n\twaitmovement 0\n\trelease\n\tend\n' for n in ('LINNEA', 'CORVIN')) +
+''' + ''.join('\n@@_EventScript_%s::\n\tlock\n\tfaceplayer\n' % n.title() + (dream.GIVE_BAND if n == 'LINNEA' else '') + say(n, n.title()) + '\tclosemessage\n\tapplymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection\n\twaitmovement 0\n\trelease\n\tend\n' for n in ('LINNEA', 'CORVIN')) +
         R.talk('EastWorker', 'SouthWorker', 'Granny', 'Girl', 'Pupil', 'Woman', 'Man') + R.cry('Comfey', 'COMFEY') + R.cry('Pikipek', 'PIKIPEK') +
         R.read('SignVillage', 'SignArena', 'SignSchool', 'SignSouth', 'SignEast', 'School', 'Gate', 'Fountain', 'South', 'East'), [
         ('Linnea', "I was first! And what do I get for it? A closed door!\\pThe GYM is under water, it says. Under water! Do you think that's part of it?\\pI'm going to look at every single hut first. They're made of palm leaves, {PLAYER}! Palm leaves!",
@@ -202,6 +203,19 @@ def town(R, on):
         ('Fountain', "Fresh water from the hills. Somebody has let flowers float in it.", "Frisches Wasser aus den Hügeln. Jemand hat Blüten darin schwimmen lassen."),
         ('South', "The road is closed.", "Die Straße ist gesperrt."), ('East', "The road is closed.", "Die Straße ist gesperrt."),
     ])
+
+
+# whatever EEVEE and others need to evolve
+STONES = ('FIRE_STONE', 'WATER_STONE', 'THUNDER_STONE', 'LEAF_STONE', 'ICE_STONE', 'DUSK_STONE', 'METAL_COAT', 'DRAGON_SCALE',
+          'HARD_STONE', 'SOFT_SAND', 'SILVER_POWDER', 'BLACK_SLUDGE', 'THROAT_SPRAY', 'SHARP_BEAK')
+COLLECTOR = '''
+@@_EventScript_Collector::
+	lock
+	faceplayer
+	msgbox @@_Text_Collector, MSGBOX_DEFAULT
+	goto @@_EventScript_Stones
+	end
+'''
 
 
 def rooms(R):
@@ -267,7 +281,8 @@ def rooms(R):
     house(5, 2, [obj('COOK', 4, 5, 'LOOK_AROUND', '@Cook'), obj('FAT_MAN', 7, 5, 'FACE_LEFT', '@Guest')], talk('Cook', 'Guest'), [
         ('Cook', "Fried noodles with coconut, the best on the whole coast! A boy with notes has just paid for three portions. He looked rather grumpy.", "Gebratene Nudeln mit Kokos, die besten an der ganzen Küste! Gerade hat ein Junge mit Notizen drei Portionen bezahlt. Er sah ziemlich griesgrämig aus."),
         ('Guest', "I only wanted to try them. That was four plates ago.", "Ich wollte nur mal probieren. Das war vor vier Tellern.")])
-    house(6, 3, [obj('MANIAC', 5, 6, 'FACE_RIGHT', '@Collector'), obj('TWIN', 2, 4, 'LOOK_AROUND', '@Twin')], talk('Collector', 'Twin'), [
+    house(6, 3, [obj('MANIAC', 5, 6, 'FACE_RIGHT', '@Collector'), obj('TWIN', 2, 4, 'LOOK_AROUND', '@Twin')], COLLECTOR + R.shop('Stones', STONES).replace('@@_Text_Stones', '@@_Text_CollectorOffer') + talk('Twin'), [
+        ('CollectorOffer', "But I'll sell some to a real TRAINER. Even an EEVEE could make eighteen different things out of them!", "Aber einem richtigen TRAINER verkaufe ich welche. Allein ein EVOLI könnte achtzehn verschiedene Sachen daraus machen!"),
         ('Collector', "I collect stones that react to POKéMON. The day before yesterday, a man wanted to buy all of them. “For the eternal light”, he said.\\pI threw him out!", "Ich sammle Steine, die auf POKéMON reagieren. Vorgestern wollte mir ein Mann alle abkaufen. “Für das ewige Licht”, hat er gesagt.\\pRausgeworfen habe ich ihn!"),
         ('Twin', "Dad's stones hum at night. I hum along!", "Papas Steine summen nachts. Ich summe mit!")])
     house(7, 1, [obj('OLD_MAN', 2, 4, 'FACE_RIGHT', '@Roofer'), obj('MAN_1', 6, 6, 'FACE_UP', '@Son')], talk('Roofer', 'Son'), [

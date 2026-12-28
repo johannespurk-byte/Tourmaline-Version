@@ -1789,12 +1789,12 @@ static u8 HandleChooseBoxMenuInput(void)
     }
     if (JOY_NEW(DPAD_LEFT))
     {
-        PlaySE(SE_SELECT);
+        PlaySE(SE_TM_CURSOR);
         ChooseBoxMenu_MoveLeft();
     }
     else if (JOY_NEW(DPAD_RIGHT))
     {
-        PlaySE(SE_SELECT);
+        PlaySE(SE_TM_CURSOR);
         ChooseBoxMenu_MoveRight();
     }
     return BOXID_NONE_CHOSEN;
@@ -8177,12 +8177,12 @@ static s16 HandleMenuInput(void)
 
         if (JOY_NEW(DPAD_UP))
         {
-            PlaySE(SE_SELECT);
+            PlaySE(SE_TM_CURSOR);
             Menu_MoveCursor(-1);
         }
         else if (JOY_NEW(DPAD_DOWN))
         {
-            PlaySE(SE_SELECT);
+            PlaySE(SE_TM_CURSOR);
             Menu_MoveCursor(1);
         }
     } while (0);

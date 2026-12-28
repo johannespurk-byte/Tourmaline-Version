@@ -2,7 +2,7 @@
 
 	.align 2
 gTourmalineDialogueDeCount::
-	.4byte 1390
+	.4byte 1461
 gTourmalineDialogueDe::
 	.4byte BattleColosseum_2P_Text_TakePlaceStartBattle_DE
 	.4byte BerryTree_Text_APokemonAppeared_DE
@@ -188,6 +188,7 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Home_Kitchen_Text_Kitchen_DE
 	.4byte CoraliaIsle_Home_Kitchen_Text_LinneaIsWaiting_DE
 	.4byte CoraliaIsle_Home_Kitchen_Text_MomBigDay_DE
+	.4byte CoraliaIsle_Home_Kitchen_Text_MomDream_DE
 	.4byte CoraliaIsle_Home_Kitchen_Text_MomMeetsPokemon_DE
 	.4byte CoraliaIsle_Home_Kitchen_Text_MomRoomOpen_DE
 	.4byte CoraliaIsle_Home_Kitchen_Text_MomTakeCare_DE
@@ -243,12 +244,14 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Lab_Text_BackShadow_DE
 	.4byte CoraliaIsle_Lab_Text_BackTogether_DE
 	.4byte CoraliaIsle_Lab_Text_Books_DE
+	.4byte CoraliaIsle_Lab_Text_CedarCircle_DE
 	.4byte CoraliaIsle_Lab_Text_CedarDream_DE
 	.4byte CoraliaIsle_Lab_Text_CedarFlowers_DE
 	.4byte CoraliaIsle_Lab_Text_CedarHeals_DE
 	.4byte CoraliaIsle_Lab_Text_CedarHealsAgain_DE
 	.4byte CoraliaIsle_Lab_Text_CedarMachine_DE
 	.4byte CoraliaIsle_Lab_Text_CedarMeasured_DE
+	.4byte CoraliaIsle_Lab_Text_CedarMist_DE
 	.4byte CoraliaIsle_Lab_Text_CedarNight_DE
 	.4byte CoraliaIsle_Lab_Text_CedarParty_DE
 	.4byte CoraliaIsle_Lab_Text_CedarPier_DE
@@ -557,11 +560,14 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Text_GirlCries_DE
 	.4byte CoraliaIsle_Text_GirlHappy_DE
 	.4byte CoraliaIsle_Text_GirlThanks_DE
+	.4byte CoraliaIsle_Text_LinneaBand_DE
+	.4byte CoraliaIsle_Text_LinneaBandHow_DE
 	.4byte CoraliaIsle_Text_LinneaDream_DE
 	.4byte CoraliaIsle_Text_LinneaGreets_DE
 	.4byte CoraliaIsle_Text_LinneaHere_DE
 	.4byte CoraliaIsle_Text_LinneaSecret_DE
 	.4byte CoraliaIsle_Text_LinneaShadow_DE
+	.4byte CoraliaIsle_Text_LinneaToLab_DE
 	.4byte CoraliaIsle_Text_LinneaWish_DE
 	.4byte CoraliaIsle_Text_Mailbox_DE
 	.4byte CoraliaIsle_Text_NoPokemonYet_DE
@@ -577,6 +583,13 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Trail_Text_BennoAfter_DE
 	.4byte CoraliaIsle_Trail_Text_BennoDefeat_DE
 	.4byte CoraliaIsle_Trail_Text_BennoIntro_DE
+	.4byte CoraliaIsle_Trail_Text_CircleBloom_DE
+	.4byte CoraliaIsle_Trail_Text_CircleGrey_DE
+	.4byte CoraliaIsle_Trail_Text_CircleHere_DE
+	.4byte CoraliaIsle_Trail_Text_CircleKing_DE
+	.4byte CoraliaIsle_Trail_Text_CircleMeasure_DE
+	.4byte CoraliaIsle_Trail_Text_CircleSecret_DE
+	.4byte CoraliaIsle_Trail_Text_CircleStarter_DE
 	.4byte CoraliaIsle_Trail_Text_Girl_DE
 	.4byte CoraliaIsle_Trail_Text_HannesAfter_DE
 	.4byte CoraliaIsle_Trail_Text_HannesDefeat_DE
@@ -676,6 +689,11 @@ gTourmalineDialogueDe::
 	.4byte Mossgrove_HerbShop_Text_Oddish_DE
 	.4byte Mossgrove_House1_Text_Boy_DE
 	.4byte Mossgrove_House1_Text_Carver_DE
+	.4byte Mossgrove_House1_Text_CarverChair_DE
+	.4byte Mossgrove_House1_Text_CarverHurry_DE
+	.4byte Mossgrove_House1_Text_CarverRing_DE
+	.4byte Mossgrove_House1_Text_CarverShutters_DE
+	.4byte Mossgrove_House1_Text_GotRing_DE
 	.4byte Mossgrove_House1_Text_RabanAfter_DE
 	.4byte Mossgrove_House1_Text_RabanAsks_DE
 	.4byte Mossgrove_House1_Text_RabanBadge_DE
@@ -698,6 +716,7 @@ gTourmalineDialogueDe::
 	.4byte Mossgrove_House4_Text_Follow_DE
 	.4byte Mossgrove_House4_Text_KeptEgg_DE
 	.4byte Mossgrove_House4_Text_Later_DE
+	.4byte Mossgrove_House4_Text_Mist_DE
 	.4byte Mossgrove_House4_Text_Passed_DE
 	.4byte Mossgrove_House4_Text_TheTrial_DE
 	.4byte Mossgrove_House4_Text_Totems_DE
@@ -719,38 +738,89 @@ gTourmalineDialogueDe::
 	.4byte Mossgrove_Text_ArenaGuideOpen_DE
 	.4byte Mossgrove_Text_Berries_DE
 	.4byte Mossgrove_Text_BerriesTomorrow_DE
+	.4byte Mossgrove_Text_BlackPearl_DE
 	.4byte Mossgrove_Text_Boy_DE
+	.4byte Mossgrove_Text_Calm_DE
 	.4byte Mossgrove_Text_CorvinAfter_DE
+	.4byte Mossgrove_Text_CorvinAfterYou_DE
 	.4byte Mossgrove_Text_CorvinArena_DE
 	.4byte Mossgrove_Text_CorvinArenaOpen_DE
+	.4byte Mossgrove_Text_CorvinAsks_DE
+	.4byte Mossgrove_Text_CorvinAsleep_DE
+	.4byte Mossgrove_Text_CorvinCounts_DE
 	.4byte Mossgrove_Text_CorvinDefeat_DE
+	.4byte Mossgrove_Text_CorvinGoes_DE
 	.4byte Mossgrove_Text_CorvinHeals_DE
+	.4byte Mossgrove_Text_CorvinHelp_DE
 	.4byte Mossgrove_Text_CorvinIntro_DE
+	.4byte Mossgrove_Text_CorvinShouts_DE
 	.4byte Mossgrove_Text_CorvinTalk_DE
 	.4byte Mossgrove_Text_CorvinVial_DE
 	.4byte Mossgrove_Text_CorvinWaits_DE
+	.4byte Mossgrove_Text_CorvinWakes_DE
+	.4byte Mossgrove_Text_Dreamcatcher_DE
 	.4byte Mossgrove_Text_Father_DE
+	.4byte Mossgrove_Text_GotFeather_DE
 	.4byte Mossgrove_Text_Hoothoot_DE
 	.4byte Mossgrove_Text_LinneaBadge_DE
 	.4byte Mossgrove_Text_LinneaComes_DE
 	.4byte Mossgrove_Text_LinneaGoodbye_DE
 	.4byte Mossgrove_Text_LinneaIntro_DE
+	.4byte Mossgrove_Text_LinneaLies_DE
 	.4byte Mossgrove_Text_LinneaLight_DE
+	.4byte Mossgrove_Text_LinneaSleeps_DE
 	.4byte Mossgrove_Text_LinneaTalk_DE
+	.4byte Mossgrove_Text_LinneaTrains_DE
 	.4byte Mossgrove_Text_LinneaVial_DE
 	.4byte Mossgrove_Text_LinneaVialHow_DE
+	.4byte Mossgrove_Text_LinneaWakes_DE
+	.4byte Mossgrove_Text_Nightmare_DE
+	.4byte Mossgrove_Text_NightmareLost_DE
 	.4byte Mossgrove_Text_OldMan_DE
+	.4byte Mossgrove_Text_OwlAwake_DE
+	.4byte Mossgrove_Text_OwlCall0_DE
+	.4byte Mossgrove_Text_OwlCall1_DE
+	.4byte Mossgrove_Text_OwlFeather_DE
+	.4byte Mossgrove_Text_OwlStares_DE
+	.4byte Mossgrove_Text_OwlWrong_DE
 	.4byte Mossgrove_Text_Page3_DE
 	.4byte Mossgrove_Text_Page3Found_DE
 	.4byte Mossgrove_Text_Page3Here_DE
+	.4byte Mossgrove_Text_SericaBoy_DE
+	.4byte Mossgrove_Text_SericaFeather_DE
+	.4byte Mossgrove_Text_SericaHello_DE
+	.4byte Mossgrove_Text_SericaHurry_DE
+	.4byte Mossgrove_Text_SericaJourney_DE
+	.4byte Mossgrove_Text_SericaMint_DE
+	.4byte Mossgrove_Text_SericaMist_DE
+	.4byte Mossgrove_Text_SericaOpens_DE
+	.4byte Mossgrove_Text_SericaPearl_DE
+	.4byte Mossgrove_Text_SericaRing_DE
+	.4byte Mossgrove_Text_SericaTask_DE
+	.4byte Mossgrove_Text_SericaThanks_DE
+	.4byte Mossgrove_Text_SericaThreads_DE
+	.4byte Mossgrove_Text_SericaWeaves_DE
+	.4byte Mossgrove_Text_SericaWell_DE
 	.4byte Mossgrove_Text_Shroomish_DE
 	.4byte Mossgrove_Text_SignArena_DE
 	.4byte Mossgrove_Text_SignArenaOpen_DE
 	.4byte Mossgrove_Text_SignVillage_DE
 	.4byte Mossgrove_Text_SignWoods_DE
 	.4byte Mossgrove_Text_Sister_DE
+	.4byte Mossgrove_Text_SleepArenaGuide_DE
+	.4byte Mossgrove_Text_SleepBerries_DE
+	.4byte Mossgrove_Text_SleepBoy_DE
+	.4byte Mossgrove_Text_SleepFather_DE
+	.4byte Mossgrove_Text_SleepOldMan_DE
+	.4byte Mossgrove_Text_SleepShroomish_DE
+	.4byte Mossgrove_Text_SleepSister_DE
+	.4byte Mossgrove_Text_SleepWoman_DE
 	.4byte Mossgrove_Text_Tangela_DE
+	.4byte Mossgrove_Text_VillageQuiet_DE
 	.4byte Mossgrove_Text_Well_DE
+	.4byte Mossgrove_Text_WellAnswers_DE
+	.4byte Mossgrove_Text_WellAsk_DE
+	.4byte Mossgrove_Text_WellSobs_DE
 	.4byte Mossgrove_Text_Woman_DE
 	.4byte Mossgrove_TrialWoods_Text_Advice_DE
 	.4byte Mossgrove_TrialWoods_Text_Again_DE
@@ -900,6 +970,7 @@ gTourmalineDialogueDe::
 	.4byte Palmera_House5_Text_Cook_DE
 	.4byte Palmera_House5_Text_Guest_DE
 	.4byte Palmera_House6_Text_Collector_DE
+	.4byte Palmera_House6_Text_CollectorOffer_DE
 	.4byte Palmera_House6_Text_Twin_DE
 	.4byte Palmera_House7_Text_Roofer_DE
 	.4byte Palmera_House7_Text_Son_DE
@@ -2480,6 +2551,13 @@ CoraliaIsle_Home_Kitchen_Text_MomBigDay_DE:
 	.string "Aber warte, ich habe da noch etwas für\n"
 	.string "dich!$"
 
+CoraliaIsle_Home_Kitchen_Text_MomDream_DE:
+	.string "{TM_NAME}MAMA: Und ganz MOOSHAIN ist eingeschlafen?\n"
+	.string "Ach je…\p"
+	.string "Weißt du, ich schlafe auch nicht mehr\n"
+	.string "gut. Immer um drei Uhr. PAPA sagt, das\l"
+	.string "liegt am Kartoffelsalat.$"
+
 CoraliaIsle_Home_Kitchen_Text_MomMeetsPokemon_DE:
 	.string "{TM_NAME}MAMA: Das ist also dein POKéMON! Ach, ist das\n"
 	.string "süß! Es passt perfekt zu dir.\p"
@@ -2774,6 +2852,14 @@ CoraliaIsle_Lab_Text_Books_DE:
 	.string "Zwischen den Seiten steckt ein\n"
 	.string "Zedernzweig.$"
 
+CoraliaIsle_Lab_Text_CedarCircle_DE:
+	.string "Ein kahler Kreis auf dem INSELPFAD?\n"
+	.string "Und Blumen, die zurückkommen, wenn\l"
+	.string "dein POKéMON sie berührt?\p"
+	.string "Mein Messstab zittert. Nein, halt, das\n"
+	.string "ist meine Hand. Erzähl mir alles\l"
+	.string "Seltsame, das du siehst, {PLAYER}!$"
+
 CoraliaIsle_Lab_Text_CedarDream_DE:
 	.string "Ein Schatten? {PLAYER}, ist das wahr?\p"
 	.string "Und dann kam ein Licht, sagst du? Und\n"
@@ -2803,6 +2889,16 @@ CoraliaIsle_Lab_Text_CedarMeasured_DE:
 	.string "Nacht! Um drei Uhr hat sie dunkle\l"
 	.string "Energie gemessen. Genau hier, über dem\l"
 	.string "Dorf!$"
+
+CoraliaIsle_Lab_Text_CedarMist_DE:
+	.string "Ein Nebel aus Albträumen und eine\n"
+	.string "schwarze Perle?! Genau in dem Moment\l"
+	.string "ist mir die Maschine vom Tisch\l"
+	.string "gehüpft!\p"
+	.string "Es war derselbe Ausschlag wie in der\n"
+	.string "Nacht deines Traums, {PLAYER}.\l"
+	.string "Irgendetwas sucht nach uns. Oder…\l"
+	.string "nach etwas, das hier ist.$"
 
 CoraliaIsle_Lab_Text_CedarNight_DE:
 	.string "Ihr alle drei? Derselbe Traum? Und dann\n"
@@ -4467,6 +4563,22 @@ CoraliaIsle_Text_GirlThanks_DE:
 	.string "ist sein Lieblingsschal. Es sagt, du\l"
 	.string "darfst ihn haben!$"
 
+CoraliaIsle_Text_LinneaBand_DE:
+	.string "Ach ja, und halt mal deine Hand auf! Ich\n"
+	.string "habe etwas für dich geflochten. Drei\l"
+	.string "Abende lang, und das erste hat ENECO\l"
+	.string "gefressen.\p"
+	.string "Es ist ein FREUNDSCHAFTSBAND!$"
+
+CoraliaIsle_Text_LinneaBandHow_DE:
+	.string "Bind es einem POKéMON kurz um, dann\n"
+	.string "hat es dich von ganzem Herzen lieb. So\l"
+	.string "oft du willst und bei so vielen du\l"
+	.string "willst!\p"
+	.string "Meine Oma sagt, manche POKéMON\n"
+	.string "entwickeln sich nur, wenn sie richtig\l"
+	.string "glücklich sind.$"
+
 CoraliaIsle_Text_LinneaDream_DE:
 	.string "Aber du siehst müde aus… Ein Albtraum?\p"
 	.string "Erzähl mir unterwegs davon. Komm, wir\n"
@@ -4488,14 +4600,17 @@ CoraliaIsle_Text_LinneaHere_DE:
 CoraliaIsle_Text_LinneaSecret_DE:
 	.string "Was ich mir gewünscht habe, verrate\n"
 	.string "ich nicht. Sonst geht es nicht in\l"
-	.string "Erfüllung!\p"
-	.string "Und jetzt schnell zum LABOR!$"
+	.string "Erfüllung!$"
 
 CoraliaIsle_Text_LinneaShadow_DE:
 	.string "Ein riesiger Schatten? Und dann ein\n"
 	.string "König, um den herum alles geblüht hat?\p"
 	.string "Das klingt ja wie aus einem alten\n"
 	.string "Märchen!$"
+
+CoraliaIsle_Text_LinneaToLab_DE:
+	.string "Und jetzt schnell zum LABOR, bevor\n"
+	.string "CORVIN sich das beste aussucht!$"
 
 CoraliaIsle_Text_LinneaWish_DE:
 	.string "Weißt du was? Wir wünschen uns etwas\n"
@@ -4571,6 +4686,46 @@ CoraliaIsle_Trail_Text_BennoIntro_DE:
 	.string "Nicht bewegen! Du hast einen Käfer auf\n"
 	.string "der Schulter!\p"
 	.string "Ha! War nur Spaß. Kampf!$"
+
+CoraliaIsle_Trail_Text_CircleBloom_DE:
+	.string "…Was?\p"
+	.string "Sie blühen. Alle. Auf einmal.$"
+
+CoraliaIsle_Trail_Text_CircleGrey_DE:
+	.string "Schau dir das Gras an. In diesem Kreis\n"
+	.string "ist keine Blume mehr übrig. Kein Käfer,\l"
+	.string "keine Blüte, nicht einmal der Wind geht\l"
+	.string "hinein.\p"
+	.string "Das Mädchen aus dem Dorf sagt,\n"
+	.string "gestern standen hier noch Blumen.$"
+
+CoraliaIsle_Trail_Text_CircleHere_DE:
+	.string "{PLAYER}! Komm her. Und pass auf, wo du\n"
+	.string "hintrittst.$"
+
+CoraliaIsle_Trail_Text_CircleKing_DE:
+	.string "Ein König mit Blumen um sich herum,\n"
+	.string "hast du im LABOR gesagt. Ich dachte,\l"
+	.string "das hättest du dir ausgedacht.\p"
+	.string "Jetzt denke ich das nicht mehr.$"
+
+CoraliaIsle_Trail_Text_CircleMeasure_DE:
+	.string "Drei Schritte breit, kreisrund. Als\n"
+	.string "hätte hier etwas gestanden und auf\l"
+	.string "das Dorf hinuntergeschaut.\p"
+	.string "Um drei Uhr nachts, wette ich.$"
+
+CoraliaIsle_Trail_Text_CircleSecret_DE:
+	.string "Sag LINNEA nichts davon, ja? Sie\n"
+	.string "bekäme Angst, und dann würde sie so\l"
+	.string "tun, als hätte sie keine.\p"
+	.string "Nimm die hier. Falls das, was hier stand,\n"
+	.string "zurückkommt, sollst du hellwach sein.$"
+
+CoraliaIsle_Trail_Text_CircleStarter_DE:
+	.string "Dein POKéMON schnuppert am kahlen\n"
+	.string "Gras, zittert… und geht dann mitten\l"
+	.string "hinein!$"
 
 CoraliaIsle_Trail_Text_Girl_DE:
 	.string "Da oben über dem Wasserfall glitzert\n"
@@ -4996,12 +5151,11 @@ Mossgrove_Gym_Text_SericaIntro_DE:
 	.string "Ich habe jeden deiner Schritte gespürt.\n"
 	.string "Alle Fäden dieser ARENA laufen in\l"
 	.string "meinen Händen zusammen.\p"
-	.string "DRESSELLA hat für dich getanzt, nicht\n"
-	.string "wahr? Der ganze Wald flüstert davon.\l"
-	.string "Deshalb bin ich zurückgekommen.\p"
-	.string "Ich bin SERICA. Ich webe, und ich\n"
-	.string "warte. Auch meine KÄFER-POKéMON\l"
-	.string "haben Geduld.\p"
+	.string "Da draußen hast du mein Dorf geweckt.\n"
+	.string "Hier drin bist du ein Gast in meinem\l"
+	.string "Netz wie jeder andere.\p"
+	.string "Ich webe, und ich warte. Auch meine\n"
+	.string "KÄFER-POKéMON haben Geduld.\p"
 	.string "Du stehst schon mitten in meinem Netz.\n"
 	.string "Zeig mir, ob du dich daraus befreien\l"
 	.string "kannst!$"
@@ -5099,6 +5253,42 @@ Mossgrove_House1_Text_Carver_DE:
 	.string "heruntergefallenen Ästen. Das da\l"
 	.string "drüben sollte ein FLEMMLI werden.\p"
 	.string "Jetzt ist es ein Stuhl.$"
+
+Mossgrove_House1_Text_CarverChair_DE:
+	.string "Ich schnitze einen neuen Stuhl. Das da\n"
+	.string "drüben sollte ein FLEMMLI werden, aber\l"
+	.string "es sitzt sich ganz gut darauf.\p"
+	.string "Nachts summt es jetzt aus dem\n"
+	.string "Brunnen. Ein Schlaflied. Ich habe noch\l"
+	.string "nie so gut geschlafen.$"
+
+Mossgrove_House1_Text_CarverHurry_DE:
+	.string "Sag mal… steht da draußen ein Junge,\n"
+	.string "der schaut, als hätte er in eine Zitrone\l"
+	.string "gebissen? Hält er sich noch auf den\l"
+	.string "Beinen?\p"
+	.string "Natürlich tut er das. Er ist genauso\n"
+	.string "stur wie ich. Beeil dich!$"
+
+Mossgrove_House1_Text_CarverRing_DE:
+	.string "Ein Ring aus Holz, das viele Geschichten\n"
+	.string "kennt? Für SERICA?\p"
+	.string "Dann muss es der hier sein. Zwischen\n"
+	.string "den Beinen dieses Stuhls hat sie ihr\l"
+	.string "allererstes Netz gewebt, weißt du. Ich\l"
+	.string "saß drauf.\p"
+	.string "Hm. Ich kann auch stehen.$"
+
+Mossgrove_House1_Text_CarverShutters_DE:
+	.string "Tür zu, schnell! Der Nebel darf nicht\n"
+	.string "herein!\p"
+	.string "Meine Knochen haben es mir heute früh\n"
+	.string "gesagt: Mach die Läden zu. Ich höre\l"
+	.string "immer auf meine Knochen.$"
+
+Mossgrove_House1_Text_GotRing_DE:
+	.string "{PLAYER} erhält einen RING aus altem\n"
+	.string "Holz!$"
 
 Mossgrove_House1_Text_RabanAfter_DE:
 	.string "Ein Rivale ist ein Freund, der dich nicht\n"
@@ -5231,6 +5421,15 @@ Mossgrove_House4_Text_Later_DE:
 	.string "meine Prüfung bestanden hat. Und jetzt\l"
 	.string "stillhalten, ich heile dein Team.$"
 
+Mossgrove_House4_Text_Mist_DE:
+	.string "Schnell, Tür zu! Dieser Nebel da\n"
+	.string "draußen… Eins meiner TANGELA hat sich\l"
+	.string "hineingelegt und gleich geschnarcht.\p"
+	.string "Aber du bist noch auf den Beinen! Der\n"
+	.string "Duft der Opfergabe schützt dich. Such\l"
+	.string "SERICA am BRUNNEN. Ich heile noch\l"
+	.string "schnell dein Team.$"
+
 Mossgrove_House4_Text_Passed_DE:
 	.string "Wunderbar! Du und dein Team, ihr seid\n"
 	.string "zusammengewachsen wie Efeu und\l"
@@ -5333,9 +5532,10 @@ Mossgrove_Text_ArenaGuideBeaten_DE:
 	.string "MOOSHAIN ist stolz auf dich!$"
 
 Mossgrove_Text_ArenaGuideOpen_DE:
-	.string "Sie ist wieder da! SERICA kam heute\n"
-	.string "früh nach Hause, und als Erstes hat sie\l"
-	.string "neue Netze aufgehängt.\p"
+	.string "Sie ist wieder da! Und ich muss kurz im\n"
+	.string "Stehen eingenickt sein. In meinem\l"
+	.string "Alter! SERICA hat schon neue Netze\l"
+	.string "aufgehängt.\p"
 	.string "Nur hinein, die ARENA ist offen!$"
 
 Mossgrove_Text_Berries_DE:
@@ -5346,10 +5546,24 @@ Mossgrove_Text_BerriesTomorrow_DE:
 	.string "Morgen sind wieder neue reif. Schau\n"
 	.string "ruhig vorbei!$"
 
+Mossgrove_Text_BlackPearl_DE:
+	.string "Der letzte fällt aus seiner Kette: eine\n"
+	.string "Perle, schwarz wie Tinte. Sie\l"
+	.string "zerspringt. Einen Herzschlag lang\l"
+	.string "schaut dich ein riesiger Schatten an…\p"
+	.string "…dann ist er weg.$"
+
 Mossgrove_Text_Boy_DE:
 	.string "Wenn man in den Brunnen ruft,\n"
 	.string "antwortet jemand!\p"
 	.string "…Er sagt aber immer dasselbe wie ich.$"
+
+Mossgrove_Text_Calm_DE:
+	.string "TRAUNFUGIL: Trauuun…\p"
+	.string "Es schaut dich mit nassen Augen an. Der\n"
+	.string "TRAUMFÄNGER leuchtet, und ein\l"
+	.string "Albtraum nach dem anderen bleibt in\l"
+	.string "den Fäden hängen.$"
 
 Mossgrove_Text_CorvinAfter_DE:
 	.string "Hmpf. Du wirst besser. Das ärgert mich.\p"
@@ -5357,6 +5571,11 @@ Mossgrove_Text_CorvinAfter_DE:
 	.string "hier geleitet. Eines Tages steht mein\l"
 	.string "Name auf dem Schild.\p"
 	.string "Ich gehe sie mir jetzt ansehen.$"
+
+Mossgrove_Text_CorvinAfterYou_DE:
+	.string "Geh du zuerst. Ich muss etwas in\n"
+	.string "meinen Notizen nachsehen. Einen Kreis.\l"
+	.string "Und eine Uhrzeit.$"
 
 Mossgrove_Text_CorvinArena_DE:
 	.string "Geschlossen. Ausgerechnet heute.\p"
@@ -5372,19 +5591,52 @@ Mossgrove_Text_CorvinArenaOpen_DE:
 	.string "ich wenigstens, worauf ich achten\l"
 	.string "muss!$"
 
+Mossgrove_Text_CorvinAsks_DE:
+	.string "LINNEA. Du hast im Schlaf geredet.\n"
+	.string "Jemand hat dich angeschaut.\p"
+	.string "Wer?$"
+
+Mossgrove_Text_CorvinAsleep_DE:
+	.string "Zzz… Ich schlafe nicht… Ich denke nur\n"
+	.string "nach… mit geschlossenen Augen… Zzz…$"
+
+Mossgrove_Text_CorvinCounts_DE:
+	.string "LINNEA ist mitten im Wort\n"
+	.string "eingeschlafen. Ich bleibe wach, weil\l"
+	.string "ich zähle. Vierhundertzwölf.\l"
+	.string "Vierhundertdreizehn…\p"
+	.string "Beeil dich bitte. Mir gehen die Zahlen\n"
+	.string "aus, die ich mag.$"
+
 Mossgrove_Text_CorvinDefeat_DE:
 	.string "Das… war in meinem Plan nicht\n"
 	.string "vorgesehen.$"
+
+Mossgrove_Text_CorvinGoes_DE:
+	.string "Neunhundertneunundneunzig…\n"
+	.string "eintausend. Fertig.\p"
+	.string "Du bist dran, {PLAYER}. Ich mache nur\n"
+	.string "mal kurz… ein Auge… zu…$"
 
 Mossgrove_Text_CorvinHeals_DE:
 	.string "Warte. Einen Sieg gegen ein müdes Team\n"
 	.string "will ich nicht.\p"
 	.string "Hier, heil erst deine POKéMON.$"
 
+Mossgrove_Text_CorvinHelp_DE:
+	.string "Fünfhundertdrei… Was brauchst du?\n"
+	.string "{PLAYER} holt es. Ich würde ja selbst\l"
+	.string "gehen, aber ich spüre meine Füße nicht\l"
+	.string "mehr.$"
+
 Mossgrove_Text_CorvinIntro_DE:
 	.string "Seit dem LABOR bin ich jeden einzelnen\n"
 	.string "Zug durchgegangen, {PLAYER}. Diesmal\l"
 	.string "bin ich vorbereitet!$"
+
+Mossgrove_Text_CorvinShouts_DE:
+	.string "{PLAYER}?! Du bist wach! Hierher, zum\n"
+	.string "Brunnen! Schnell!$"
 
 Mossgrove_Text_CorvinTalk_DE:
 	.string "Geh auch in die Häuser. Vor allem in das\n"
@@ -5403,11 +5655,20 @@ Mossgrove_Text_CorvinWaits_DE:
 	.string "Ich habe nicht gewettet. Ich habe nur\n"
 	.string "gesagt, dass ich gewinne.$"
 
+Mossgrove_Text_CorvinWakes_DE:
+	.string "Ich habe nicht geschlafen.$"
+
+Mossgrove_Text_Dreamcatcher_DE:
+	.string "SERICA hat einen TRAUMFÄNGER gewebt!$"
+
 Mossgrove_Text_Father_DE:
 	.string "Ich kümmere mich um den Garten der\n"
 	.string "ARENA. Jeden Morgen hängen neue Netze\l"
 	.string "zwischen den Blumen. Mit Tau darauf\l"
 	.string "sehen sie aus wie Schmuck!$"
+
+Mossgrove_Text_GotFeather_DE:
+	.string "{PLAYER} erhält die FEDER von HOOTHOOT!$"
 
 Mossgrove_Text_Hoothoot_DE:
 	.string "{TM_NAME}HOOTHOOT: Huuu-hu.\p"
@@ -5441,6 +5702,11 @@ Mossgrove_Text_LinneaIntro_DE:
 	.string "er dich, darf er das Eis aussuchen. Ich\l"
 	.string "habe auf dich gesetzt!$"
 
+Mossgrove_Text_LinneaLies_DE:
+	.string "Mich? Ach, das… Das war nur ENECO!\n"
+	.string "Wegen dem Eis! Hahaha!\p"
+	.string "…Haha.$"
+
 Mossgrove_Text_LinneaLight_DE:
 	.string "Das Licht brennt seit gestern. Mitten\n"
 	.string "am Tag! Und so hell, dass die WINGULL\l"
@@ -5448,11 +5714,22 @@ Mossgrove_Text_LinneaLight_DE:
 	.string "Nicht einmal die HOOTHOOT können mehr\n"
 	.string "schlafen.$"
 
+Mossgrove_Text_LinneaSleeps_DE:
+	.string "Zzz… Nein, CORVIN, Erdbeere… die\n"
+	.string "GROSSE… Zzz…\p"
+	.string "…Geh weg… Schau mich nicht so an… Zzz…$"
+
 Mossgrove_Text_LinneaTalk_DE:
 	.string "Schau dich jetzt in Ruhe in MOOSHAIN\n"
 	.string "um! Du solltest hier mit ALLEN Leuten\l"
 	.string "reden. Sie wissen eine Menge, und\l"
 	.string "manche haben sogar Geschenke!$"
+
+Mossgrove_Text_LinneaTrains_DE:
+	.string "Und ich gehe trainieren! Ich bin so\n"
+	.string "ausgeschlafen, ich könnte einen Baum\l"
+	.string "ausreißen! Aber warte, erst noch deine\l"
+	.string "POKéMON!$"
 
 Mossgrove_Text_LinneaVial_DE:
 	.string "Gewonnen! Das heißt: Erdbeereis!\p"
@@ -5467,11 +5744,57 @@ Mossgrove_Text_LinneaVialHow_DE:
 	.string "ist wieder fit. Überall und so oft du\l"
 	.string "willst!$"
 
+Mossgrove_Text_LinneaWakes_DE:
+	.string "…und DARUM ist Erdbeere besser! …Hä?\n"
+	.string "Warum schaut ihr mich alle so an?$"
+
+Mossgrove_Text_Nightmare_DE:
+	.string "Ein TRAUNFUGIL steigt aus dem Brunnen,\n"
+	.string "ganz aufgebläht von Albträumen!$"
+
+Mossgrove_Text_NightmareLost_DE:
+	.string "Es ist zurück in den Brunnen\n"
+	.string "geschlüpft. Tief durchatmen, {PLAYER}!\l"
+	.string "Es ist nicht böse, es hat nur Angst.\p"
+	.string "Ich heile dein Team. Dann versuch es\n"
+	.string "noch einmal!$"
+
 Mossgrove_Text_OldMan_DE:
 	.string "Unsere Großeltern haben MOOSHAIN\n"
 	.string "gebaut, ohne einen einzigen gesunden\l"
 	.string "Baum zu fällen.\p"
 	.string "Der Wald hat uns das nie vergessen.$"
+
+Mossgrove_Text_OwlAwake_DE:
+	.string "{TM_NAME}HOOTHOOT: HUUU!\p"
+	.string "Es ist hellwach. Es legt den Kopf schief\n"
+	.string "und wartet. Will es, dass du\l"
+	.string "antwortest? Genau hinhören?$"
+
+Mossgrove_Text_OwlCall0_DE:
+	.string "“Huu-hu. Huuuu.”\p"
+	.string "Wie antwortest du?$"
+
+Mossgrove_Text_OwlCall1_DE:
+	.string "Es hüpft von einem Bein aufs andere.\n"
+	.string "Noch einmal!\p"
+	.string "“Huuuu. Hu. Huu-hu. Hu.”$"
+
+Mossgrove_Text_OwlFeather_DE:
+	.string "{TM_NAME}HOOTHOOT: Huu-hu-huuu!\p"
+	.string "Es flattert vor Freude. Endlich jemand,\n"
+	.string "mit dem man reden kann! Eine einzelne\l"
+	.string "Feder segelt herunter.$"
+
+Mossgrove_Text_OwlStares_DE:
+	.string "{TM_NAME}HOOTHOOT: Huuu.\p"
+	.string "Es starrt mit riesigen Augen in den\n"
+	.string "Nebel. Als Einziges schläft es nicht.$"
+
+Mossgrove_Text_OwlWrong_DE:
+	.string "HOOTHOOT dreht den Kopf einmal ganz\n"
+	.string "herum. Das war es nicht…\p"
+	.string "Noch einmal versuchen?$"
 
 Mossgrove_Text_Page3_DE:
 	.string "“LOGBUCH, zehnte Nacht. Ich wage nicht\n"
@@ -5490,6 +5813,115 @@ Mossgrove_Text_Page3Found_DE:
 Mossgrove_Text_Page3Here_DE:
 	.string "Im Brunnen hängt an einer Schnur ein\n"
 	.string "Fläschchen. Darin steckt eine Seite!$"
+
+Mossgrove_Text_SericaBoy_DE:
+	.string "…zum BRUNNEN. Der Junge daneben redet\n"
+	.string "im Schlaf: “Heute sagt er etwas\l"
+	.string "anderes…”\p"
+	.string "Da unten sitzt jemand. Und es weint.$"
+
+Mossgrove_Text_SericaFeather_DE:
+	.string "Mir fehlt noch die FEDER. Ein HOOTHOOT\n"
+	.string "schläft nie, wenn es nicht will. Es\l"
+	.string "sitzt im SÜDOSTEN des Dorfs.$"
+
+Mossgrove_Text_SericaHello_DE:
+	.string "Du bist wach, und du duftest nach Tau\n"
+	.string "und Traumminze. Für dich hat DRESSELLA\l"
+	.string "also getanzt.\p"
+	.string "Ich bin SERICA. Mir gehört die ARENA\n"
+	.string "hier. Ich habe gespürt, wie alle Fäden\l"
+	.string "meines Dorfs auf einmal schlaff\l"
+	.string "wurden. Da bin ich die ganze Nacht nach\l"
+	.string "Hause gelaufen.$"
+
+Mossgrove_Text_SericaHurry_DE:
+	.string "Es gibt noch jemanden im Dorf, der von\n"
+	.string "Natur aus hellwach ist. Hör dich im\l"
+	.string "SÜDOSTEN um!$"
+
+Mossgrove_Text_SericaJourney_DE:
+	.string "Deshalb war ich fort. Ich war auf dem\n"
+	.string "Festland, bei anderen ARENALEITERN. Es\l"
+	.string "ist überall dasselbe: Um drei Uhr nachts\l"
+	.string "schrecken die Leute hoch.\p"
+	.string "Und niemand will darüber reden.$"
+
+Mossgrove_Text_SericaMint_DE:
+	.string "“Die MINZE weckt, was schlafen lässt.”\n"
+	.string "So geht doch SILVANS Spruch? Der Duft\l"
+	.string "der Opfergabe hängt noch an dir. Darum\l"
+	.string "kann dir der Nebel nichts anhaben.$"
+
+Mossgrove_Text_SericaMist_DE:
+	.string "Das ist kein gewöhnlicher Nebel. Er\n"
+	.string "besteht aus Träumen. Aus schlechten.\p"
+	.string "Wer hinter geschlossenen Fensterläden\n"
+	.string "saß, ist wach. Alle anderen hängen darin\l"
+	.string "fest, und niemand kann sie wecken.$"
+
+Mossgrove_Text_SericaOpens_DE:
+	.string "Und jetzt öffne ich meine ARENA. Erst\n"
+	.string "der Tanz mit DRESSELLA und nun das: Du\l"
+	.string "hast dir einen richtigen Kampf\l"
+	.string "verdient.\p"
+	.string "Aber erwarte da drin keine Dankbarkeit.\n"
+	.string "In meinem Netz ist jeder nur ein Gast!$"
+
+Mossgrove_Text_SericaPearl_DE:
+	.string "TRAUNFUGIL ernährt sich vom\n"
+	.string "Erschrecken. Nächtelang hat es die\l"
+	.string "Albträume des Dorfs geschluckt, damit\l"
+	.string "die Kinder schlafen können.\p"
+	.string "Bis einer kam, der ihm zu groß war. So\n"
+	.string "etwas träumt niemand aus Versehen.\l"
+	.string "Jemand SCHICKT es.$"
+
+Mossgrove_Text_SericaRing_DE:
+	.string "Mir fehlt noch der RING. Der alte\n"
+	.string "Schnitzer wohnt im NORDWESTEN, neben\l"
+	.string "der ARENA. Seine Läden waren zu, er\l"
+	.string "müsste also wach sein.$"
+
+Mossgrove_Text_SericaTask_DE:
+	.string "Ich webe einen TRAUMFÄNGER. Seide\n"
+	.string "habe ich. Aber zwei Dinge fehlen mir.\p"
+	.string "Ein RING aus Holz, das viele\n"
+	.string "Geschichten kennt: Frag den alten\l"
+	.string "Schnitzer im Haus im NORDWESTEN,\l"
+	.string "neben meiner ARENA.\p"
+	.string "Und die FEDER von jemandem, den kein\n"
+	.string "Traum fangen kann.$"
+
+Mossgrove_Text_SericaThanks_DE:
+	.string "{PLAYER}, du hast heute ein ganzes Dorf\n"
+	.string "entwirrt. TRAUNFUGIL darf im Brunnen\l"
+	.string "bleiben, und der TRAUMFÄNGER hängt\l"
+	.string "darüber. So muss es nie wieder allein\l"
+	.string "schlucken.\p"
+	.string "Die hier sind für dich. Sie sind für\n"
+	.string "sanfte Träume gemacht.$"
+
+Mossgrove_Text_SericaThreads_DE:
+	.string "Schau, die Fäden bewegen sich! Jeder\n"
+	.string "Albtraum hat einen Anfang. Und sie\l"
+	.string "zeigen alle in dieselbe Richtung…$"
+
+Mossgrove_Text_SericaWeaves_DE:
+	.string "Der RING… Dieses Holz kenne ich. Es ist\n"
+	.string "von dem Stuhl, zwischen dessen Beinen\l"
+	.string "ich mein allererstes Netz gewebt habe.\p"
+	.string "Und eine FEDER, die noch keine Nacht\n"
+	.string "verpasst hat. Halt mir einen Moment\l"
+	.string "den Nebel vom Leib!$"
+
+Mossgrove_Text_SericaWell_DE:
+	.string "Ruf in den BRUNNEN. Ich halte den\n"
+	.string "TRAUMFÄNGER, damit es nicht\l"
+	.string "entwischt.\p"
+	.string "NORMALE Attacken gehen durch einen\n"
+	.string "Geist hindurch. UNLICHT reißt seine\l"
+	.string "Aura auf. Komm, ich stärke dein Team!$"
 
 Mossgrove_Text_Shroomish_DE:
 	.string "{TM_NAME}KNILZ: Knillll…\p"
@@ -5524,6 +5956,37 @@ Mossgrove_Text_Sister_DE:
 	.string "Er wohnt im Haus ganz unten rechts,\n"
 	.string "direkt am Waldrand.$"
 
+Mossgrove_Text_SleepArenaGuide_DE:
+	.string "Zzz… Prächtige ARENA… warum ist es so\n"
+	.string "dunkel da drin… Zzz…$"
+
+Mossgrove_Text_SleepBerries_DE:
+	.string "Zzz… Die Beeren haben Augen… Zzz…\p"
+	.string "Jetzt ist wohl nicht der Moment, sich\n"
+	.string "welche zu nehmen.$"
+
+Mossgrove_Text_SleepBoy_DE:
+	.string "Zzz… Heute sagt er… etwas anderes…\n"
+	.string "Zzz…$"
+
+Mossgrove_Text_SleepFather_DE:
+	.string "Zzz… Nur noch fünf Minuten… Zzz…$"
+
+Mossgrove_Text_SleepOldMan_DE:
+	.string "Zzz… Nicht fällen… er erzählt doch\n"
+	.string "noch… Zzz…$"
+
+Mossgrove_Text_SleepShroomish_DE:
+	.string "{TM_NAME}KNILZ: Knillllz… Zzz…$"
+
+Mossgrove_Text_SleepSister_DE:
+	.string "Zzz… Die Lampe… sie winkt nicht\n"
+	.string "zurück… Zzz…$"
+
+Mossgrove_Text_SleepWoman_DE:
+	.string "Zzz… Bitter… mehr Honig… MEHR Honig…\n"
+	.string "Zzz…$"
+
 Mossgrove_Text_Tangela_DE:
 	.string "TANGELA: Tang!\p"
 	.string "Ihre Ranken sind quer über den ganzen\n"
@@ -5533,9 +5996,31 @@ Mossgrove_Text_Tangela_DE:
 	.string "gesperrt. Bitte erst zu SILVAN, ins\l"
 	.string "Haus ganz unten rechts im Dorf.”$"
 
+Mossgrove_Text_VillageQuiet_DE:
+	.string "Nebel liegt über MOOSHAIN. Keine\n"
+	.string "Stimme, kein Vogel…\p"
+	.string "Die Leute stehen da wie immer. Aber\n"
+	.string "ihre Augen sind zu. Das ganze Dorf\l"
+	.string "schläft, am helllichten Tag!$"
+
 Mossgrove_Text_Well_DE:
 	.string "Kühles, klares Wasser. Das Moos auf den\n"
 	.string "Steinen ist weich wie ein Kissen.$"
+
+Mossgrove_Text_WellAnswers_DE:
+	.string "“Hallo?”\p"
+	.string "…\p"
+	.string "“…so voll… so viele… kann nicht mehr\n"
+	.string "schlucken…”$"
+
+Mossgrove_Text_WellAsk_DE:
+	.string "Hier kommt der Nebel her! In den\n"
+	.string "Brunnen rufen?$"
+
+Mossgrove_Text_WellSobs_DE:
+	.string "Schwarzer Nebel kriecht über den\n"
+	.string "Brunnenrand. Tief unten schluchzt\l"
+	.string "jemand.$"
 
 Mossgrove_Text_Woman_DE:
 	.string "Warst du schon im Kräuterladen? Der\n"
@@ -5642,11 +6127,15 @@ Mossgrove_TrialWoods_Text_EggToPC_DE:
 
 Mossgrove_TrialWoods_Text_Farewell_DE:
 	.string "Und noch etwas: SERICA, die LEITERIN\n"
-	.string "der ARENA von MOOSHAIN, ist zurück. Sie\l"
-	.string "öffnet ihre Tür nur denen, die diese\l"
-	.string "Prüfung bestanden haben. Also dir!\p"
-	.string "Ich gehe jetzt nach Hause. Bei mir bist\n"
-	.string "du immer willkommen!$"
+	.string "der ARENA von MOOSHAIN, öffnet ihre\l"
+	.string "Tür nur denen, die diese Prüfung\l"
+	.string "bestanden haben. Also dir! Sie müsste\l"
+	.string "schon auf dem Heimweg sein.\p"
+	.string "Hm… Merkst du das? Der Wind vom Dorf\n"
+	.string "her riecht nach gar nichts. Wie\l"
+	.string "seltsam. Ich gehe nach Hause und\l"
+	.string "mache die Läden zu. Bei mir bist du\l"
+	.string "immer willkommen!$"
 
 Mossgrove_TrialWoods_Text_FloraAfter_DE:
 	.string "Die Lilien hier trocknen in der Sonne\n"
@@ -5920,7 +6409,9 @@ Mossgrove_TrialWoods_Text_TotemBeaten_DE:
 Mossgrove_TrialWoods_Text_TotemLost_DE:
 	.string "DRESSELLA wendet sich ab und\n"
 	.string "verschwindet zwischen den Blüten.\p"
-	.string "Doch der Duft hängt noch in der Luft…$"
+	.string "Doch der Duft hängt noch in der Luft. Er\n"
+	.string "hüllt deine POKéMON ein und gibt ihnen\l"
+	.string "neue Kraft!$"
 
 Mossgrove_TrialWoods_Text_WhatNext_DE:
 	.string "Was kommt in die Schale?$"
@@ -6229,6 +6720,12 @@ Palmera_House6_Text_Collector_DE:
 	.string "Mann alle abkaufen. “Für das ewige\l"
 	.string "Licht”, hat er gesagt.\p"
 	.string "Rausgeworfen habe ich ihn!$"
+
+Palmera_House6_Text_CollectorOffer_DE:
+	.string "Aber einem richtigen TRAINER verkaufe\n"
+	.string "ich welche. Allein ein EVOLI könnte\l"
+	.string "achtzehn verschiedene Sachen daraus\l"
+	.string "machen!$"
 
 Palmera_House6_Text_Twin_DE:
 	.string "Papas Steine summen nachts. Ich\n"

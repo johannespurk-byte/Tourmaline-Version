@@ -9967,3 +9967,177 @@ DirectSoundWaveData_tm_i_hit::
 	.if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/tm_i_hit.bin"
 	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_tm_text::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_tm_text.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_tm_cursor::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_tm_cursor.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_select::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_select.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_win_open::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_win_open.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_failure::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_failure.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_boo::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_boo.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_success::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_success.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_pin::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_pin.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_exit::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_exit.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_use_item::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_use_item.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_dex_page::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_dex_page.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_dex_scroll::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_dex_scroll.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_dex_search::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_dex_search.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_pc_on::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_pc_on.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_pc_off::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_pc_off.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_pc_login::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_pc_login.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_save::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_save.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_shop::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_shop.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_rg_bag_cursor::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_rg_bag_cursor.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_rg_bag_pocket::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_rg_bag_pocket.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_rg_card_open::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_rg_card_open.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_rg_card_flip::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_rg_card_flip.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_rg_card_flipping::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_rg_card_flipping.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_pokenav_on::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_pokenav_on.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_pokenav_off::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_pokenav_off.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_click::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_click.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_card::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_card.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_switch::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_switch.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_ding_dong::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_ding_dong.bin"
+	.endif

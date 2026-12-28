@@ -242,6 +242,11 @@ bool32 Tourmaline_IsTotemActive(void)
     return gTmBoss.active && IsTotem();
 }
 
+bool32 Tourmaline_CanTryAgain(void)
+{
+    return Tourmaline_IsTotemActive() && gTmBoss.totem->tryAgain;
+}
+
 // Totems: never. Raids: only if the raid says so.
 bool32 Tourmaline_BossAllowsBag(void)
 {

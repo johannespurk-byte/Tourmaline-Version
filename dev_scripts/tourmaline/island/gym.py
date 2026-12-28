@@ -1,4 +1,4 @@
-"""Tourmaline: the GYM of MOSSGROVE, where SERICA leads. It opens after the first totem trial (VAR_CORALIA_TRIAL 4).
+"""Tourmaline: the GYM of MOSSGROVE, where SERICA leads. It opens after the first totem trial and the sleeping village (VAR_CORALIA_DREAM 5, see dream.py).
    Imported by routes.py; the plan of the puzzle and its proof: gym_plan.py, the pictures: gym_room.py.
    The state of the webs is only kept while the player is inside: VAR_TEMP_1 to VAR_TEMP_3, one for each colour (1: turned)."""
 import json
@@ -257,8 +257,8 @@ TEXTS = [t for c, en, de, dem in THREADS for t in (
     ('NadjaIntro', "Nobody gets to SERICA before my thread is cut. And I'm the best TRAINER in this GYM!", "Zu SERICA kommt niemand, bevor mein Faden durchgeschnitten ist. Und ich bin die Beste in dieser ARENA!"),
     ('NadjaDefeat', "Cut clean through!", "Glatt durchgeschnitten!"),
     ('NadjaAfter', "Heal your POKéMON before you go to SERICA. Her web is waiting for you before the battle has even begun.", "Heil deine POKéMON, bevor du zu SERICA gehst. Ihr Netz wartet schon auf dich, bevor der Kampf überhaupt begonnen hat."),
-    ('SericaIntro', "I felt every one of your steps. All the threads of this GYM run together in my hands.\\pLILLIGANT danced for you, didn't it? The whole forest is whispering about it. That's why I came back.\\pI'm SERICA. I weave, and I wait. My BUG POKéMON are patient, too.\\pYou're already standing in my web. Show me whether you can get free!",
-     "Ich habe jeden deiner Schritte gespürt. Alle Fäden dieser ARENA laufen in meinen Händen zusammen.\\pDRESSELLA hat für dich getanzt, nicht wahr? Der ganze Wald flüstert davon. Deshalb bin ich zurückgekommen.\\pIch bin SERICA. Ich webe, und ich warte. Auch meine KÄFER-POKéMON haben Geduld.\\pDu stehst schon mitten in meinem Netz. Zeig mir, ob du dich daraus befreien kannst!"),
+    ('SericaIntro', "I felt every one of your steps. All the threads of this GYM run together in my hands.\\pOutside, you're the one who woke up my village. In here, you're a guest in my web like everybody else.\\pI weave, and I wait. My BUG POKéMON are patient, too.\\pYou're already standing in my web. Show me whether you can get free!",
+     "Ich habe jeden deiner Schritte gespürt. Alle Fäden dieser ARENA laufen in meinen Händen zusammen.\\pDa draußen hast du mein Dorf geweckt. Hier drin bist du ein Gast in meinem Netz wie jeder andere.\\pIch webe, und ich warte. Auch meine KÄFER-POKéMON haben Geduld.\\pDu stehst schon mitten in meinem Netz. Zeig mir, ob du dich daraus befreien kannst!"),
     ('SericaDefeat', "My finest thread… You didn't tear it. You untangled it!", "Mein feinster Faden… Du hast ihn nicht zerrissen. Du hast ihn entwirrt!"),
     ('GotBadge', "{PLAYER} received the SILK BADGE from SERICA.", "{PLAYER} erhält von SERICA den SEIDEN-ORDEN."),
     ('BadgeInfo', "I've woven it into silver: the SILK BADGE. Even POKéMON you've got from others will obey you now, up to Lv. 20.\\pAnd you may use the move CUT outside of battle. But please not on my curtain!",
@@ -291,9 +291,9 @@ def write(R):
 def door_script(world):
     x0, y0 = mw.MAPS['Mossgrove'][:2]
     return r'''
-@ The GYM opens after the first totem trial: before, the two cells of its door cannot be entered
+@ The GYM opens after the first totem trial and the mist (see dream.py): before, the two cells of its door cannot be entered
 @@_OnLoad:
-	call_if_lt VAR_CORALIA_TRIAL, 4, @@_EventScript_LockArena
+	call_if_lt VAR_CORALIA_DREAM, 5, @@_EventScript_LockArena
 	end
 
 @@_EventScript_LockArena::
@@ -301,7 +301,7 @@ def door_script(world):
 
 @@_EventScript_ArenaDoor::
 	lockall
-	goto_if_ge VAR_CORALIA_TRIAL, 4, @@_EventScript_ArenaDoorOpen
+	goto_if_ge VAR_CORALIA_DREAM, 5, @@_EventScript_ArenaDoorOpen
 	playse SE_PIN
 	msgbox @@_Text_ArenaDoor, MSGBOX_DEFAULT
 	releaseall
@@ -314,7 +314,7 @@ def door_script(world):
 
 @@_EventScript_SignArena::
 	lockall
-	goto_if_ge VAR_CORALIA_TRIAL, 4, @@_EventScript_SignArenaOpen
+	goto_if_ge VAR_CORALIA_DREAM, 5, @@_EventScript_SignArenaOpen
 	msgbox @@_Text_SignArena, MSGBOX_DEFAULT
 	releaseall
 	end
@@ -328,7 +328,7 @@ def door_script(world):
 	lock
 	faceplayer
 	goto_if_defeated TRAINER_ISLE_SERICA, @@_EventScript_ArenaGuideBeaten
-	goto_if_ge VAR_CORALIA_TRIAL, 4, @@_EventScript_ArenaGuideOpen
+	goto_if_ge VAR_CORALIA_DREAM, 5, @@_EventScript_ArenaGuideOpen
 	msgbox @@_Text_ArenaGuide, MSGBOX_DEFAULT
 	release
 	end
@@ -352,6 +352,6 @@ DOOR_TEXTS = [
     ('SignArenaOpen', "MOSSGROVE GYM\\pLEADER: SERICA\\p“She who holds the threads.”", "ARENA VON MOOSHAIN\\pLEITUNG: SERICA\\p“Die, bei der alle Fäden zusammenlaufen.”"),
     ('ArenaGuide', "A GYM in the middle of the woods, isn't it splendid?\\pUnfortunately, it's still closed. SERICA, the LEADER, will only be back when somebody has passed the trial in the BLOSSOM WOODS. SILVAN knows more about it, his house is in the south east.",
      "Eine ARENA mitten im Wald, ist das nicht prächtig?\\pLeider ist sie noch geschlossen. SERICA, die ARENALEITERIN, kommt erst zurück, wenn jemand die Prüfung im BLÜTENWALD bestanden hat. SILVAN weiß mehr darüber, er wohnt im Südosten."),
-    ('ArenaGuideOpen', "She's back! SERICA came home this morning, and the first thing she did was to hang up new webs.\\pGo in, the GYM is open!", "Sie ist wieder da! SERICA kam heute früh nach Hause, und als Erstes hat sie neue Netze aufgehängt.\\pNur hinein, die ARENA ist offen!"),
+    ('ArenaGuideOpen', "She's back! And I must have nodded off for a moment, standing up. At my age! SERICA has already hung up new webs.\\pGo in, the GYM is open!", "Sie ist wieder da! Und ich muss kurz im Stehen eingenickt sein. In meinem Alter! SERICA hat schon neue Netze aufgehängt.\\pNur hinein, die ARENA ist offen!"),
     ('ArenaGuideBeaten', "You're wearing the SILK BADGE! You're the first one in years. MOSSGROVE is proud of you!", "Du trägst ja den SEIDEN-ORDEN! Den hat seit Jahren niemand bekommen. MOOSHAIN ist stolz auf dich!"),
 ]

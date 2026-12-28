@@ -1124,10 +1124,11 @@ enum __attribute__((packed)) Item
     ITEM_KINGDRANITE = 944,
     ITEM_CRESCENDRAKITE = 945,
     ITEM_PLAGUINITE = 946,
-    // Tourmaline: these three are never used up
+    // Tourmaline: these four are never used up
     ITEM_INFINITE_CANDY = 947,
     ITEM_INFINITE_REPEL = 948,
     ITEM_POKE_VIAL = 949,
+    ITEM_FRIENDSHIP_BAND = 950,
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

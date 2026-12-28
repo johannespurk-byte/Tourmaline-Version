@@ -86,7 +86,7 @@ def line(n):
 # ------------------------------------------------------------------ moves
 BAD = set('''MAX_MOVE OHKO SNORE DREAM_EATER FOCUS_PUNCH LAST_RESORT HIDDEN_POWER PSYWAVE BIDE PRESENT FUTURE_SIGHT BEAT_UP SPIT_UP BELCH FLING NATURAL_GIFT SYNCHRONOISE FINAL_GAMBIT PLEDGE
  SKY_DROP SHELL_TRAP STEEL_ROLLER ENDEAVOR TRUMP_CARD PUNISHMENT FALSE_SWIPE FRUSTRATION RETURN SECRET_POWER ROUND ECHOED_VOICE REFLECT_DAMAGE STRUGGLE FAIL_IF_NOT_ARG_TYPE MAX_HP_50_RECOIL HYPERSPACE_FURY
- AURA_WHEEL TERRAIN_PULSE FIXED_PERCENT_DAMAGE UPPER_HAND LASH_OUT RETALIATE ASSURANCE DYNAMAX_DOUBLE_DMG POLTERGEIST BRINE LAST_RESPECTS STEAL_ITEM SMACK_DOWN BEAK_BLAST SPECIES_POWER_OVERRIDE'''.split())
+ AURA_WHEEL TERRAIN_PULSE FIXED_PERCENT_DAMAGE UPPER_HAND STORED_POWER REVERSAL FLAIL LASH_OUT RETALIATE ASSURANCE DYNAMAX_DOUBLE_DMG POLTERGEIST BRINE LAST_RESPECTS STEAL_ITEM SMACK_DOWN BEAK_BLAST SPECIES_POWER_OVERRIDE'''.split())
 WEAK = dict(TWO_TURNS_ATTACK=.3, SOLAR_BEAM=.3, SEMI_INVULNERABLE=.6, ROLLOUT=.6, FURY_CUTTER=.8, FIRST_TURN_ONLY=.7, SUCKER_PUNCH=.85, RECOIL=.92, RECOIL_IF_MISS=.85, REVENGE=.8, FELL_STINGER=.8,
             POWER_BASED_ON_USER_HP=.7, CHLOROBLAST=.6, DOUBLE_POWER_ON_ARG_STATUS=1.02, HIT_ESCAPE=1.02, KNOCK_OFF=1.25, FOUL_PLAY=1., RAGING_BULL=1., FACADE=.9, HIT_SWITCH_TARGET=.8)
 POWER = dict(LOW_KICK=65, GYRO_BALL=65, ELECTRO_BALL=65, HEAT_CRASH=75, FLAIL=40, MAGNITUDE=70, LEVEL_DAMAGE=45, ACROBATICS=80, STORED_POWER=35, RAGE_FIST=60, TRIPLE_KICK=60, WEATHER_BALL=50,
@@ -100,6 +100,7 @@ SETUP = {'PHYSICAL': 'SHELL_SMASH DRAGON_DANCE SHIFT_GEAR VICTORY_DANCE TIDY_UP 
 STATUS = 'SPORE SLEEP_POWDER YAWN WILL_O_WISP THUNDER_WAVE STUN_SPORE LEECH_SEED HYPNOSIS SING GRASS_WHISTLE LOVELY_KISS GLARE TOXIC'
 HEAL = 'ROOST RECOVER SLACK_OFF SOFT_BOILED MILK_DRINK STRENGTH_SAP SHORE_UP SYNTHESIS MOONLIGHT MORNING_SUN HEAL_ORDER WISH'
 EXTRA = 'REFLECT LIGHT_SCREEN TAILWIND_ PROTECT TAUNT ENCORE CONFUSE_RAY CHARM SCREECH FAKE_TEARS SCARY_FACE SUPERSONIC SWEET_KISS LEER GROWL TAIL_WHIP DEFENSE_CURL HARDEN DISABLE SAND_ATTACK SMOKESCREEN STRING_SHOT'
+USEFUL = 'ENCORE TAUNT CONFUSE_RAY REFLECT LIGHT_SCREEN CHARM SCREECH FAKE_TEARS METAL_SOUND SCARY_FACE SWEET_KISS SUPERSONIC'
 SLEEP = set('SPORE SLEEP_POWDER YAWN HYPNOSIS SING GRASS_WHISTLE LOVELY_KISS DARK_VOID'.split())
 SET_NOT = set('''BATON_PASS SLEEP_TALK REST TRICK SWITCHEROO HEALING_WISH MEMENTO EXPLOSION SELF_DESTRUCT PERISH_SONG TELEPORT HEAL_BELL AROMATHERAPY HIDDEN_POWER NATURAL_GIFT DESTINY_BOND ENDURE COUNTER MIRROR_COAT
  HEALING_WISH LUNAR_DANCE WISH FINAL_GAMBIT COPYCAT TRICK_ROOM METRONOME FOCUS_PUNCH FUTURE_SIGHT STEEL_BEAM PURSUIT RAIN_DANCE SUNNY_DAY HAIL SANDSTORM GRAVITY MAGIC_COAT PSYCH_UP SKILL_SWAP HELPING_HAND ALLY_SWITCH AFTER_YOU
@@ -121,7 +122,7 @@ def cap(level, mode):
     """how strong the moves may be that do not come from the level; EXTREME only holds back in the very first battles"""
     if mode == 'Extreme':
         return 50 if level < 8 else 65 if level < 12 else 80 if level < 15 else 999
-    for l, p in ((10, 45), (14, 55), (18, 65), (24, 75), (32, 85), (40, 95)):
+    for l, p in ((8, 45), (10, 55), (14, 60), (18, 70), (24, 80), (32, 90), (40, 95)):
         if level < l:
             return p + (10 if mode == 'Hard' else 0)
     return 999
@@ -256,11 +257,27 @@ def select(n, level, mode, ability, taken=(), given=(), doubles=False):
         if not c:
             break
         out.append(c)
-    for m in [m for m in hits if worth(n, m, ability) > .45 * best] + EXTRA.split() + STATUS.split() + hits + sorted(can):
-        if len(out) >= 4:
-            break
-        if m in can and m not in out and not (m in SLEEP and ('sleep' in taken or SLEEP & set(out))):
-            if MOVES[m]['cat'] == 'STATUS' and m not in EXTRA and m not in STATUS and len(can) > 5 and m not in order:
+    # what is left: a new type, then one more helping move, then something of a type it already has, last LEER and the like
+    kinds = lambda: {MOVES[m]['type'] for m in out if MOVES[m]['cat'] != 'STATUS'}
+    solid = [m for m in hits if rough(MOVES[m]) >= 35 and worth(n, m, ability) > .2 * best]
+    helping = [m for m in USEFUL.split() + STATUS.split() if m in can]
+    if role(n, out, ability)[0] == 'SPECIAL':
+        helping = [m for m in helping if m != 'SCREECH']
+    else:
+        helping = [m for m in helping if m not in ('FAKE_TEARS', 'METAL_SOUND')]
+    for group in ('new', 'help', 'strong', 'prio', 'rest'):
+        for m in dict(new=solid, help=helping, strong=[m for m in hits if worth(n, m, ability) > .45 * best], prio=[m for m in hits if MOVES[m]['prio'] > 0],
+                      rest=EXTRA.split() + STATUS.split() + hits + sorted(can))[group]:
+            if len(out) >= 4 or m not in can or m in out:
+                continue
+            if m in SLEEP and ('sleep' in taken or SLEEP & set(out)) or m == 'TOXIC' and level < 20:
+                continue
+            status = [x for x in out if MOVES[x]['cat'] == 'STATUS']
+            if group == 'new' and MOVES[m]['type'] in kinds() or group == 'help' and len(status) >= 2 or group == 'help' and MOVES[m]['effect'] in [MOVES[x]['effect'] for x in status]:
+                continue
+            if group == 'help' and MOVES[m]['effect'] == 'NON_VOLATILE_STATUS' and any(MOVES[x]['effect'] == 'NON_VOLATILE_STATUS' for x in status):
+                continue
+            if group == 'rest' and MOVES[m]['cat'] == 'STATUS' and m not in EXTRA and m not in STATUS and len(can) > 5 and m not in order:
                 continue
             out.append(m)
     if len(out) < 4:                              # very low levels: weak moves the line learns at some time or from somebody

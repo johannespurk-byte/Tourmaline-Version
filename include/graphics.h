@@ -723,6 +723,8 @@ extern const u32 gItemIcon_InfiniteRepel[];
 extern const u16 gItemIconPalette_InfiniteRepel[];
 extern const u32 gItemIcon_PokeVial[];
 extern const u16 gItemIconPalette_PokeVial[];
+extern const u32 gItemIcon_FriendshipBand[];
+extern const u16 gItemIconPalette_FriendshipBand[];
 extern const u16 gItemIconPalette_Plaguinite[];
 extern const u16 gItemIconPalette_Haxorite[];
 extern const u16 gItemIconPalette_Dragapultite[];

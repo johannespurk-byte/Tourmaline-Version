@@ -74,7 +74,7 @@ def village_scene():
 ''' + move(OUT, *['walk_fast_left'] * 8 + ['walk_fast_up'] * 2) + WAIT + move(ME, DOWN) + WAIT + say('LINNEA', 'LinneaGreets', 'LinneaDream') + '\tclosemessage\n' + \
         together('dddrrrddddrrrd') + move(OUT, RIGHT) + move(ME, RIGHT) + WAIT + '\tdelay 20\n' + say('LINNEA', 'LinneaShadow') + \
         move(OUT, UP) + move(ME, DOWN) + WAIT + say('LINNEA', 'LinneaWish') + '\tclosemessage\n' + move(OUT, RIGHT) + move(ME, RIGHT) + WAIT + '\tdelay 30\n\tplayse SE_PUDDLE\n\tdelay 50\n' + \
-        move(OUT, 'emote_heart', 'delay_16', 'delay_16') + WAIT + say('LINNEA', 'LinneaSecret') + '\tclosemessage\n' + together('d' * 14 + 'r' * 8, True) + \
+        move(OUT, 'emote_heart', 'delay_16', 'delay_16') + WAIT + say('LINNEA', 'LinneaSecret') + dream.GIVE_BAND + say('LINNEA', 'LinneaToLab') + '\tclosemessage\n' + together('d' * 14 + 'r' * 8, True) + \
         move(OUT, 'delay_16', LEFT) + WAIT + say('LINNEA', 'LinneaHere') + '''	closemessage
 	opendoor 25, 30
 	waitdooranim
@@ -103,7 +103,8 @@ VILLAGE_TEXTS = [
      "Aber du siehst müde aus… Ein Albtraum?\\pErzähl mir unterwegs davon. Komm, wir gehen zusammen!"),
     ('LinneaShadow', "A giant shadow? And then a king, and everything around him was in bloom?\\pThat sounds like an old fairy tale!", "Ein riesiger Schatten? Und dann ein König, um den herum alles geblüht hat?\\pDas klingt ja wie aus einem alten Märchen!"),
     ('LinneaWish', "You know what? Let's make a wish at the fountain. That helps against bad dreams!", "Weißt du was? Wir wünschen uns etwas am Brunnen. Das hilft gegen böse Träume!"),
-    ('LinneaSecret', "I won't tell you what I wished for. Otherwise it won't come true!\\pAnd now quickly to the LAB!", "Was ich mir gewünscht habe, verrate ich nicht. Sonst geht es nicht in Erfüllung!\\pUnd jetzt schnell zum LABOR!"),
+    ('LinneaSecret', "I won't tell you what I wished for. Otherwise it won't come true!", "Was ich mir gewünscht habe, verrate ich nicht. Sonst geht es nicht in Erfüllung!"),
+    ('LinneaToLab', "And now quickly to the LAB, before CORVIN picks the best one!", "Und jetzt schnell zum LABOR, bevor CORVIN sich das beste aussucht!"),
     ('LinneaHere', "Here we are! CORVIN is surely inside already. He can never wait.\\pAre you ready? I'm so nervous!", "Da sind wir! CORVIN ist bestimmt schon drin. Der kann es ja nie erwarten.\\pBist du bereit? Ich bin so aufgeregt!"),
 ]
 
@@ -512,7 +513,7 @@ def rivals_grove():
 """ % (GL, GC) + say('CORVIN', 'CorvinHeals') + '\tclosemessage\n' + HEAL + '\tplaybgm MUS_TM_ENC_CORVIN, FALSE\n' + say('CORVIN', 'CorvinIntro') + """	closemessage
 	trainerbattle_no_intro TRAINER_ISLE_CORVIN_2, @@_Text_CorvinDefeat
 	lockall
-""" + say('CORVIN', 'CorvinAfter') + '\tcall_if_unset FLAG_RECEIVED_POKE_VIAL, @@_EventScript_GiveVial\n' + say('LINNEA', 'LinneaTalk') + say('CORVIN', 'CorvinTalk') + say('LINNEA', 'LinneaGoodbye') + '\tclosemessage\n' + HEAL + """	fadescreen FADE_TO_BLACK
+""" + say('CORVIN', 'CorvinAfter') + '\tcall_if_unset FLAG_RECEIVED_POKE_VIAL, @@_EventScript_GiveVial\n' + dream.GIVE_BAND + say('LINNEA', 'LinneaTalk') + say('CORVIN', 'CorvinTalk') + say('LINNEA', 'LinneaGoodbye') + '\tclosemessage\n' + HEAL + """	fadescreen FADE_TO_BLACK
 	removeobject """ + GL + """
 	removeobject """ + GC + """
 	setflag FLAG_TEMP_HIDE_LINNEA
@@ -553,7 +554,7 @@ def rivals_grove():
 @@_EventScript_CorvinArena::
 	lock
 	faceplayer
-""" + '\tcall_if_unset FLAG_RECEIVED_POKE_VIAL, @@_EventScript_CorvinGivesVial\n\tgoto_if_ge VAR_CORALIA_TRIAL, 4, @@_EventScript_CorvinArenaOpen\n' + say('CORVIN', 'CorvinArena') + '\tclosemessage\n\tapplymovement LOCALID_MOSSGROVE_CORVIN_2, Common_Movement_FaceOriginalDirection\n\twaitmovement 0\n\trelease\n\tend\n\n@@_EventScript_CorvinArenaOpen::\n' + say('CORVIN', 'CorvinArenaOpen') + '\trelease\n\tend\n' + movements()
+""" + '\tcall_if_unset FLAG_RECEIVED_POKE_VIAL, @@_EventScript_CorvinGivesVial\n\tgoto_if_ge VAR_CORALIA_DREAM, 5, @@_EventScript_CorvinArenaOpen\n' + say('CORVIN', 'CorvinArena') + '\tclosemessage\n\tapplymovement LOCALID_MOSSGROVE_CORVIN_2, Common_Movement_FaceOriginalDirection\n\twaitmovement 0\n\trelease\n\tend\n\n@@_EventScript_CorvinArenaOpen::\n' + say('CORVIN', 'CorvinArenaOpen') + '\trelease\n\tend\n' + movements()
 
 
 GROVE_TEXTS = [
@@ -577,3 +578,6 @@ GROVE_TEXTS = [
      "SERICA ist zurück. Sie hat damals alles von meinem Großvater gelernt.\\pIch gehe erst hinein, wenn mein Team perfekt ist. Geh du zuerst. Dann weiß ich wenigstens, worauf ich achten muss!"),
     ('CorvinArena', "Closed. Of all days.\\pThen I'll train in the woods until it opens. And you'll still be my first opponent!", "Geschlossen. Ausgerechnet heute.\\pDann trainiere ich eben im Wald, bis sie öffnet. Und du bleibst trotzdem mein erster Gegner!"),
 ]
+
+
+import dream  # at the end: it needs the helpers above

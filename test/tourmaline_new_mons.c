@@ -29,7 +29,8 @@ TEST("Tourmaline: Eevee's evolution stones")
 {
     static const u16 pairs[][2] = {
         {ITEM_DUSK_STONE, SPECIES_PHANTEON}, {ITEM_DRAGON_SCALE, SPECIES_DRACEON}, {ITEM_METAL_COAT, SPECIES_FERREON},
-        {ITEM_FIRE_STONE, SPECIES_FLAREON}, {ITEM_LEAF_STONE, SPECIES_LEAFEON},
+        {ITEM_FIRE_STONE, SPECIES_FLAREON}, {ITEM_LEAF_STONE, SPECIES_LEAFEON}, {ITEM_WATER_STONE, SPECIES_VAPOREON},
+        {ITEM_THUNDER_STONE, SPECIES_JOLTEON}, {ITEM_ICE_STONE, SPECIES_GLACEON},
     };
     bool32 canStop;
     CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_EEVEE, 20, 1, OTID_STRUCT_PLAYER_ID);
@@ -48,7 +49,11 @@ TEST("Tourmaline: Eevee's evolutions by level, crits and spinning")
     PARAMETRIZE { expected = SPECIES_NONE; }
     PARAMETRIZE { item = ITEM_HARD_STONE; expected = SPECIES_LITHOREON; }
     PARAMETRIZE { item = ITEM_BLACK_SLUDGE; friendship = 255; expected = SPECIES_TOXEON; }
-    PARAMETRIZE { friendship = 255; move = MOVE_GROWL; expected = SPECIES_SONEON; }
+    PARAMETRIZE { item = ITEM_SOFT_SAND; expected = SPECIES_TERREON; }
+    PARAMETRIZE { item = ITEM_SILVER_POWDER; expected = SPECIES_CHITINEON; }
+    PARAMETRIZE { item = ITEM_THROAT_SPRAY; friendship = 255; expected = SPECIES_SONEON; }
+    PARAMETRIZE { move = MOVE_GROWL; expected = SPECIES_NONE; } // every EEVEE knows it, and it is a SOUND move
+    PARAMETRIZE { friendship = 255; move = MOVE_GROWL; expected = SPECIES_ESPEON; }
     PARAMETRIZE { friendship = 255; move = MOVE_FAIRY_WIND; expected = SPECIES_SYLVEON; }
     PARAMETRIZE { mode = EVO_MODE_BATTLE_SPECIAL; arg = 0; expected = SPECIES_VALOREON; }
     PARAMETRIZE { mode = EVO_MODE_OVERWORLD_SPECIAL; item = ITEM_SHARP_BEAK; expected = SPECIES_ZEPHYREON; }

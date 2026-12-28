@@ -304,22 +304,11 @@ Im Team-Menü gibt es bei jedem Pokémon den neuen Punkt **SCALE TO CAP**. Er br
 
 Danach steht z. B. „Dartiri wurde auf Lv. 15 gebracht!“. Ist das Pokémon schon auf oder über dem Limit, passiert nichts. Für Eier gibt es den Punkt nicht.
 
-Das Limit richtet sich nach den Orden:
+Kann sich das Pokémon entwickeln, obwohl es schon auf dem Limit ist (etwa durch Freundschaft oder ein getragenes Item), startet hier die Entwicklung.
 
-| Orden | Limit |
-|---|---|
-| keiner | 17 |
-| 1 | 19 |
-| 2 | 24 |
-| 3 | 29 |
-| 4 | 31 |
-| 5 | 33 |
-| 6 | 42 |
-| 7 | 46 |
-| 8 | 58 |
-| Champion | 100 |
+Das Limit ist immer das **Level des stärksten Pokémon im Team des nächsten Bosses**, je nach Schwierigkeit. Über dem Limit gibt es keine EP. Alle Werte stehen in `STORY_GUIDE.md` unter „Level-Grenze und Orden“.
 
-**Für Entwickler:** Die Tabelle steht in `sLevelCapFlagMap` in `src/caps.c`. Wird in `include/config/caps.h` ein echtes Level-Limit eingeschaltet (`B_LEVEL_CAP_TYPE`), nimmt Scale to Cap stattdessen dieses Limit.
+**Für Entwickler:** Die Reihenfolge der Bosse steht in `sLevelCaps` in `src/caps.c`: eine Variable oder Flag, der Wert, ab dem der Boss besiegt ist, und der Trainer. Das Level liest das Spiel selbst aus dem Team in `src/data/trainers_tourmaline.party`. `LEVEL_CAP_AFTER_LAST_BOSS` gilt nach dem letzten Boss.
 
 ## 6. Dunkle Menüs
 

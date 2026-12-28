@@ -79,6 +79,7 @@ struct TotemBattle
     struct TotemPartner partners[MAX_TOTEM_PARTNERS];
 
     // ==== only totems: rules
+    bool8 tryAgain;             // TRUE: who loses stays where they are and the script goes on (it has to heal the party)
     bool8 playerDouble;         // TRUE: the player fights with two Pokémon instead of one
 };
 

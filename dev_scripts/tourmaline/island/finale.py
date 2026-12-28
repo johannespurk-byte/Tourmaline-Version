@@ -76,10 +76,22 @@ def lab_code():
 	return
 
 @@_EventScript_ZederStory::
+	call_if_eq VAR_CORALIA_TOWER, 0, @@_EventScript_ZederDream
 	call_if_eq VAR_CORALIA_TOWER, 12, @@_EventScript_ZederChart
 	call_if_eq VAR_CORALIA_TOWER, 14, @@_EventScript_ZederPier
 	call_if_eq VAR_CORALIA_TOWER, 15, @@_EventScript_ZederPier
 	return
+
+@@_EventScript_ZederDream::
+	goto_if_ge VAR_CORALIA_DREAM, 5, @@_EventScript_ZederMist
+	goto_if_ge VAR_CORALIA_CIRCLE, 1, @@_EventScript_ZederCircle
+	return
+
+@@_EventScript_ZederMist::
+''' + say('CEDAR', 'CedarMist') + '''	return
+
+@@_EventScript_ZederCircle::
+''' + say('CEDAR', 'CedarCircle') + '''	return
 
 @@_EventScript_ZederChart::
 ''' + say('CEDAR', 'RobbedGo') + '\treturn\n\n@@_EventScript_ZederPier::\n\tgoto_if_lt VAR_CORALIA_NIGHT, 3, @@_EventScript_ZederParty\n' + say('CEDAR', 'CedarNight', 'CedarPier') + r'''	return
@@ -99,6 +111,10 @@ def lab_code():
 
 
 LAB_TEXTS = [
+    ('CedarMist', "A mist made of nightmares, and a black pearl?! My machine jumped off the table at that very moment!\\pThe reading was the same as on the night of your dream, {PLAYER}. Something is searching for us. Or… for something that is here.",
+     "Ein Nebel aus Albträumen und eine schwarze Perle?! Genau in dem Moment ist mir die Maschine vom Tisch gehüpft!\\pEs war derselbe Ausschlag wie in der Nacht deines Traums, {PLAYER}. Irgendetwas sucht nach uns. Oder… nach etwas, das hier ist."),
+    ('CedarCircle', "A bare circle on the INLAND PATH? And flowers that come back when your POKéMON touches them?\\pMy measuring stick is shaking. No, wait, that's my hand. Tell me about everything strange you see, {PLAYER}!",
+     "Ein kahler Kreis auf dem INSELPFAD? Und Blumen, die zurückkommen, wenn dein POKéMON sie berührt?\\pMein Messstab zittert. Nein, halt, das ist meine Hand. Erzähl mir alles Seltsame, das du siehst, {PLAYER}!"),
     ('RobbedLinnea', "{PLAYER}! We've come too late! They've already been here!", "{PLAYER}! Wir sind zu spät! Sie waren schon hier!"),
     ('RobbedCedar', "Two people in white. So polite! They praised my biscuits, and then there was a flash…\\pWhen I could see again, there was only a pale spot left on the wall.",
      "Zwei Leute in Weiß. So höflich! Sie haben meine Kekse gelobt, und dann hat es geblitzt…\\pAls ich wieder sehen konnte, war an der Wand nur noch ein heller Fleck."),

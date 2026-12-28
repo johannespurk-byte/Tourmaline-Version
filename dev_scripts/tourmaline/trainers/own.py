@@ -1,7 +1,8 @@
 """Tourmaline: ALL trainers of the game in the order of the story, their teams chosen by hand (used by make_trainers.py).
    STORY is a list of (heading, note under it, trainers). A trainer is one of
-     normal(NAME, who that is, head, 'POKeMON ...', level)                     one team for all three modes
-     boss(NAME, who that is, head, level, 'NORMAL', 'HARD', 'EXTREME')         HARD is one level higher, EXTREME two
+     normal(NAME, who that is, head, level, 'NORMAL', 'HARD', 'EXTREME')       everybody on the way
+     boss(NAME, who that is, head, level, 'NORMAL', 'HARD', 'EXTREME')         the important ones: raised stats, tactics, Mega Evolution
+   Both have an own team for every mode; HARD is one level higher, EXTREME two
    The last POKeMON is the strongest one: the SIGNATURE. It has the given level, the others one less.
    With a Mega Stone behind it (HERACROSS@HERACRONITE) it Mega Evolves; the other items are chosen by the generator.
    MOVES: moves that are chosen by hand, (trainer, mode) -> POKeMON -> 'ABILITY@ITEM: four moves' (or only the moves).
@@ -13,12 +14,12 @@ def head(name, cls, pic, gender, music, *more, ai='Smart Trainer'):
     return ['Name: ' + name, 'Class: ' + cls, 'Pic: ' + pic, 'Gender: ' + gender, 'Music: ' + music, 'Double Battle: No', 'AI: ' + ai, *more]
 
 
-def normal(name, note, head_, team, level):
-    return dict(name=name, note=note, head=head_, level=level, teams={'Normal': team})
+def normal(name, note, head_, level, *teams):
+    return dict(name=name, note=note, head=head_, level=level, boss=False, teams=dict(zip(('Normal', 'Hard', 'Extreme'), teams)))
 
 
 def boss(name, note, head_, level, *teams):
-    return dict(name=name, note=note, head=head_, level=level, teams=dict(zip(('Normal', 'Hard', 'Extreme'), teams)))
+    return dict(name=name, note=note, head=head_, level=level, boss=True, teams=dict(zip(('Normal', 'Hard', 'Extreme'), teams)))
 
 
 EASY, BASIC, SMART, ACE = 'Check Bad Move / Try To Faint', 'Basic Trainer', 'Smart Trainer', 'Smart Trainer / Ace Pokemon'
@@ -84,17 +85,41 @@ STORY = [
      [t for end in PARTNER for t in lab(end)]),
 
     ('2. INSELPFAD: der Weg nach MOOSHAIN', '', [
-        normal('ISLE_JONAS', 'JONAS: Hier ist sein Wald, jedenfalls bis zu dem Baum da', head('JONAS', 'Youngster', 'Youngster', 'Male', 'Male', ai=EASY), 'HOOTHOOT SEEDOT', 8),
-        normal('ISLE_MIRA', 'MIRA: das süßeste Team der Insel. Sie spricht von HASPIROR', head('MIRA', 'Lass', 'Lass', 'Female', 'Girl', ai=EASY), 'SKITTY BUNEARY', 9),
-        normal('ISLE_BENNO', 'BENNO: Da ist der Wurm drin', head('BENNO', 'Bug Catcher', 'Bug Catcher', 'Male', 'Male', ai=EASY), 'TAROUNTULA GRUBBIN', 9),
-        normal('ISLE_LEONIE', 'LEONIE: Picknick mit Pilzen. Sie spricht von KNILZ', head('LEONIE', 'Picnicker', 'Picnicker', 'Female', 'Girl', ai=BASIC), 'PIKIPEK SHROOMISH', 10),
-        normal('ISLE_HANNES', 'HANNES: An ihm und seinen Brocken kommt keiner vorbei', head('HANNES', 'Hiker', 'Hiker', 'Male', 'Hiker', ai=BASIC), 'ROLYCOLY_ETERNIA MACHOP MUNCHLAX', 10),
+        normal('ISLE_JONAS', 'JONAS: Hier ist sein Wald, jedenfalls bis zu dem Baum da', head('JONAS', 'Youngster', 'Youngster', 'Male', 'Male', ai=EASY), 8,
+               'HOOTHOOT SEEDOT',
+               'HOOTHOOT SKITTY SEEDOT',
+               'HOOTHOOT SKITTY SHROOMISH SEEDOT'),
+        normal('ISLE_MIRA', 'MIRA: das süßeste Team der Insel. Sie spricht von HASPIROR', head('MIRA', 'Lass', 'Lass', 'Female', 'Girl', ai=EASY), 9,
+               'SKITTY BUNEARY',
+               'SKITTY MARILL BUNEARY',
+               'SKITTY MARILL EEVEE BUNEARY'),
+        normal('ISLE_BENNO', 'BENNO: Da ist der Wurm drin', head('BENNO', 'Bug Catcher', 'Bug Catcher', 'Male', 'Male', ai=EASY), 9,
+               'TAROUNTULA GRUBBIN',
+               'TAROUNTULA SEWADDLE GRUBBIN',
+               'TAROUNTULA SCATTERBUG_MEADOW SEWADDLE GRUBBIN'),
+        normal('ISLE_LEONIE', 'LEONIE: Picknick mit Pilzen. Sie spricht von KNILZ', head('LEONIE', 'Picnicker', 'Picnicker', 'Female', 'Girl', ai=BASIC), 10,
+               'PIKIPEK SHROOMISH',
+               'PIKIPEK FOMANTIS SHROOMISH',
+               'PIKIPEK FOMANTIS MORELULL SHROOMISH'),
+        normal('ISLE_HANNES', 'HANNES: An ihm und seinen Brocken kommt keiner vorbei', head('HANNES', 'Hiker', 'Hiker', 'Male', 'Hiker', ai=BASIC), 10,
+               'ROLYCOLY_ETERNIA MACHOP MUNCHLAX',
+               'ROLYCOLY_ETERNIA GEODUDE MACHOP MUNCHLAX',
+               'ROLYCOLY_ETERNIA GEODUDE MAKUHITA MUNCHLAX'),
     ]),
 
     ('3. KÜSTE: der Weg zum LEUCHTTURM', '', [
-        normal('ISLE_NELE', 'NELE: treibt mit AZURILL im Schwimmring', head('NELE', 'Tuber F', 'Tuber F', 'Female', 'Girl', ai=EASY), 'PSYDUCK AZURILL', 6),
-        normal('ISLE_OLAF', 'OLAF: sein bester Fang', head('OLAF', 'Fisherman', 'Fisherman', 'Male', 'Hiker', ai=EASY), 'GOLDEEN KRABBY', 7),
-        normal('ISLE_KAI', 'KAI: hat jedes Meer befahren', head('KAI', 'Sailor', 'Sailor', 'Male', 'Male', ai=EASY), 'WINGULL CRABRAWLER TENTACOOL', 8),
+        normal('ISLE_NELE', 'NELE: treibt mit AZURILL im Schwimmring', head('NELE', 'Tuber F', 'Tuber F', 'Female', 'Girl', ai=EASY), 6,
+               'PSYDUCK AZURILL',
+               'PSYDUCK WOOPER AZURILL',
+               'PSYDUCK WOOPER LOTAD AZURILL'),
+        normal('ISLE_OLAF', 'OLAF: sein bester Fang', head('OLAF', 'Fisherman', 'Fisherman', 'Male', 'Hiker', ai=EASY), 7,
+               'GOLDEEN KRABBY',
+               'GOLDEEN REMORAID KRABBY',
+               'GOLDEEN REMORAID POLIWAG KRABBY'),
+        normal('ISLE_KAI', 'KAI: hat jedes Meer befahren', head('KAI', 'Sailor', 'Sailor', 'Male', 'Male', ai=EASY), 8,
+               'WINGULL CRABRAWLER TENTACOOL',
+               'WINGULL CRABRAWLER MACHOP TENTACOOL',
+               'WINGULL CRABRAWLER MANTYKE TENTACOOL'),
     ]),
 
     ('4. MOOSHAIN: CORVIN vor der ARENA', 'Vor der Prüfung. Sein Rabe und RIOLU sind immer dabei.', [corvin_village(end) for end in PARTNER]),
@@ -106,18 +131,45 @@ STORY = [
              'COTTONEE EXEGGCUTE PHANTUMP SUDOWOODO',
              'COTTONEE NUZLEAF FERROSEED FOONGUS PHANTUMP SUDOWOODO',
              'WHIMSICOTT LOMBRE FERROSEED FOONGUS PHANTUMP SUDOWOODO'),
-        normal('ISLE_FLORA', 'FLORA: Blumen, dazu ihre SONNENBLUME', head('FLORA', 'Aroma Lady', 'Aroma Lady', 'Female', 'Female', ai=BASIC), 'HOPPIP SUNKERN BUDEW_ETERNIA', 12),
-        normal('ISLE_TILL', 'TILL: Käfer aus dem Wald', head('TILL', 'Bug Catcher', 'Bug Catcher', 'Male', 'Male', ai=BASIC), 'PARAS SEWADDLE BEEDRILL', 13),
-        normal('ISLE_RUNA', 'RUNA: bewacht den ALTAR', head('RUNA', 'Pkmn Ranger', 'Pokemon Ranger F', 'Female', 'Girl', ai=BASIC), 'MISDREAVUS DEERLING GROWLITHE_HISUI', 13),
+        normal('ISLE_FLORA', 'FLORA: Blumen, dazu ihre SONNENBLUME', head('FLORA', 'Aroma Lady', 'Aroma Lady', 'Female', 'Female', ai=BASIC), 12,
+               'HOPPIP SUNKERN BUDEW_ETERNIA',
+               'HOPPIP FLABEBE SUNKERN BUDEW_ETERNIA',
+               'FLABEBE COMFEY SUNFLORA BUDEW_ETERNIA'),
+        normal('ISLE_TILL', 'TILL: Käfer aus dem Wald', head('TILL', 'Bug Catcher', 'Bug Catcher', 'Male', 'Male', ai=BASIC), 13,
+               'PARAS SEWADDLE BEEDRILL',
+               'PARAS SEWADDLE NINCADA BEEDRILL',
+               'PARAS SEWADDLE HERACROSS BEEDRILL'),
+        normal('ISLE_RUNA', 'RUNA: bewacht den ALTAR', head('RUNA', 'Pkmn Ranger', 'Pokemon Ranger F', 'Female', 'Girl', ai=BASIC), 13,
+               'MISDREAVUS DEERLING GROWLITHE_HISUI',
+               'MISDREAVUS EEVEE DEERLING GROWLITHE_HISUI',
+               'MISDREAVUS DEERLING ABSOL GROWLITHE_HISUI'),
     ]),
 
     ('6. ARENA VON MOOSHAIN (Käfer): SEIDEN-ORDEN', 'Alle haben Käfer. Beim Kampf gegen SERICA liegt von Anfang an ein Klebenetz.', [
-        normal('ISLE_LUIS', 'LUIS: fängt sie mit dem Netz im Flug', head('LUIS', 'Bug Catcher', 'Bug Catcher', 'Male', 'Male', ai=BASIC), 'BUTTERFREE COMBEE YANMA', 14),
-        normal('ISLE_ANNI', 'ANNI: zählt 4218 Fäden', head('ANNI', 'Lass', 'Lass', 'Female', 'Girl', ai=BASIC), 'LEDYBA SURSKIT CUTIEFLY', 15),
-        normal('ISLE_ROSALIE', 'ROSALIE: tanzende Flügel, erst WAUMPEL, dann Kokon', head('ROSALIE', 'Aroma Lady', 'Aroma Lady', 'Female', 'Female', ai=BASIC), 'ILLUMISE DUSTOX BEAUTIFLY', 15),
-        normal('ISLE_KURT', 'KURT: seine Sammlung mit Panzer und Stachel', head('KURT', 'Bug Maniac', 'Bug Maniac', 'Male', 'Suspicious', ai=BASIC), 'DWEBBLE SKORUPI_ETERNIA KARRABLAST', 15),
-        normal('ISLE_FRIEDA', 'FRIEDA: Die Käfer waren schneller beim Kuchen', head('FRIEDA', 'Picnicker', 'Picnicker', 'Female', 'Girl', ai=BASIC), 'VENIPEDE NINCADA SIZZLIPEDE', 15),
-        normal('ISLE_NADJA', 'NADJA: die Beste vor SERICA, nur Spinnen', head('NADJA', 'Cooltrainer', 'Cooltrainer F', 'Female', 'Cool'), 'SPINARAK DEWPIDER SPIDOPS', 16),
+        normal('ISLE_LUIS', 'LUIS: fängt sie mit dem Netz im Flug', head('LUIS', 'Bug Catcher', 'Bug Catcher', 'Male', 'Male', ai=BASIC), 14,
+               'BUTTERFREE COMBEE YANMA',
+               'BUTTERFREE COMBEE VOLBEAT YANMA',
+               'BUTTERFREE COMBEE NINJASK YANMA'),
+        normal('ISLE_ANNI', 'ANNI: zählt 4218 Fäden', head('ANNI', 'Lass', 'Lass', 'Female', 'Girl', ai=BASIC), 15,
+               'LEDYBA SURSKIT CUTIEFLY',
+               'LEDYBA SURSKIT JOLTIK CUTIEFLY',
+               'LEDIAN MASQUERAIN JOLTIK CUTIEFLY'),
+        normal('ISLE_ROSALIE', 'ROSALIE: tanzende Flügel, erst WAUMPEL, dann Kokon', head('ROSALIE', 'Aroma Lady', 'Aroma Lady', 'Female', 'Female', ai=BASIC), 15,
+               'ILLUMISE DUSTOX BEAUTIFLY',
+               'VOLBEAT ILLUMISE DUSTOX BEAUTIFLY',
+               'VOLBEAT ILLUMISE DUSTOX BEAUTIFLY'),
+        normal('ISLE_KURT', 'KURT: seine Sammlung mit Panzer und Stachel', head('KURT', 'Bug Maniac', 'Bug Maniac', 'Male', 'Suspicious', ai=BASIC), 15,
+               'DWEBBLE SKORUPI_ETERNIA KARRABLAST',
+               'DWEBBLE VENIPEDE SKORUPI_ETERNIA KARRABLAST',
+               'DWEBBLE SHEDINJA SKORUPI_ETERNIA ESCAVALIER'),
+        normal('ISLE_FRIEDA', 'FRIEDA: Die Käfer waren schneller beim Kuchen', head('FRIEDA', 'Picnicker', 'Picnicker', 'Female', 'Girl', ai=BASIC), 15,
+               'VENIPEDE NINCADA SIZZLIPEDE',
+               'VENIPEDE NINCADA LEDYBA SIZZLIPEDE',
+               'VENIPEDE NINJASK LEDIAN PARASECT SIZZLIPEDE'),
+        normal('ISLE_NADJA', 'NADJA: die Beste vor SERICA, nur Spinnen', head('NADJA', 'Cooltrainer', 'Cooltrainer F', 'Female', 'Cool'), 16,
+               'SPINARAK DEWPIDER SPIDOPS',
+               'SPINARAK DEWPIDER JOLTIK SPIDOPS',
+               'ARIADOS DEWPIDER JOLTIK SPIDOPS'),
         boss('ISLE_SERICA', 'SERICA, die 1. ARENALEITERIN. Signature: VIVILLON, in Extreme als MEGA-VIVILLON',
              head('SERICA', 'Leader', 'Serica', 'Female', 'Female', GYM, 'Items: Super Potion', 'Mugshot: Purple', 'Starting Status: Sticky Web Player',
                   "Text Last Pokemon: SERICA: My finest thread\\nhas wings, VIVILLON! | SERICA: Mein feinster Faden\\nhat Flügel, VIVILLON!",
@@ -130,9 +182,18 @@ STORY = [
     ('7. KÜSTE: LINNEA vor dem LEUCHTTURM', 'Nach dem 1. ORDEN. Signature: SCHLAPOR, in Extreme als MEGA-SCHLAPOR.', [linnea_tower(end) for end in PARTNER]),
 
     ('8. LEUCHTTURM: TEAM LICHT', 'Alles, was leuchtet: Etage für Etage nach oben, auf dem Dach die beiden VORSTÄNDE.', [
-        normal('ISLE_LICHT_1', 'PHILO bei den Maschinen: Sein Lichtlein geht aus', head('PHILO', 'Team Licht', 'Licht Grunt M', 'Male', 'Licht', 'Environment: Licht'), 'MORELULL VOLTORB_HISUI LITWICK', 16),
-        normal('ISLE_LICHT_2', 'AURORA bei den Flaggen: Polarlicht', head('AURORA', 'Team Licht', 'Licht Grunt F', 'Female', 'Licht', 'Environment: Licht'), 'SPHEAL_ETERNIA SNORUNT AMAURA', 16),
-        normal('ISLE_LICHT_3', 'LUX vor der Treppe: die letzte Lampe', head('LUX', 'Team Licht', 'Licht Grunt M', 'Male', 'Licht', 'Environment: Licht'), 'ELECTRIKE FLETCHINDER VOLBEAT', 17),
+        normal('ISLE_LICHT_1', 'PHILO bei den Maschinen: Sein Lichtlein geht aus', head('PHILO', 'Team Licht', 'Licht Grunt M', 'Male', 'Licht', 'Environment: Licht'), 16,
+               'MORELULL VOLTORB_HISUI LITWICK',
+               'MORELULL FINNEON VOLTORB_HISUI LITWICK',
+               'MORELULL LUMINEON VOLTORB_HISUI LITWICK'),
+        normal('ISLE_LICHT_2', 'AURORA bei den Flaggen: Polarlicht', head('AURORA', 'Team Licht', 'Licht Grunt F', 'Female', 'Licht', 'Environment: Licht'), 16,
+               'SPHEAL_ETERNIA SNORUNT AMAURA',
+               'SPHEAL_ETERNIA VULPIX_ALOLA SNORUNT AMAURA',
+               'SPHEAL_ETERNIA VULPIX_ALOLA FROSLASS AMAURA'),
+        normal('ISLE_LICHT_3', 'LUX vor der Treppe: die letzte Lampe', head('LUX', 'Team Licht', 'Licht Grunt M', 'Male', 'Licht', 'Environment: Licht'), 17,
+               'ELECTRIKE FLETCHINDER VOLBEAT',
+               'ELECTRIKE FLETCHINDER LUXIO VOLBEAT',
+               'ELECTRIKE FLETCHINDER LUXIO GROWLITHE VOLBEAT'),
         boss('ISLE_SOLARA', 'SOLARA, die Sonne. Signature: SONNFEL, in Extreme als MEGA-SONNFEL',
              head('SOLARA', 'Licht Admin', 'Licht Admin F', 'Female', 'Licht', 'Mugshot: Sand', 'Environment: Licht',
                   "Text Start: SOLARA: Look into the light.\\nIt burns every doubt away! | SOLARA: Sieh in das Licht.\\nEs brennt jeden Zweifel fort!",
@@ -149,7 +210,10 @@ STORY = [
              'CHINCHOU ELEKID MAGNEMITE HAWLUCHA RAICHU',
              'CHINCHOU ELEKID MAGNEMITE STARYU HAWLUCHA RAICHU',
              'LANTURN ELEKID MAGNEMITE STARMIE HAWLUCHA RAICHU@RAICHUNITE_X'),
-        normal('ISLE_LICHT_4', 'STELLA am WESTSTRAND, nach dem LEUCHTTURM: Mond, Stern und Sonne', head('STELLA', 'Team Licht', 'Licht Grunt F', 'Female', 'Licht', 'Environment: Beach'), 'CLEFAIRY STARYU HELIOPTILE', 18),
+        normal('ISLE_LICHT_4', 'STELLA am WESTSTRAND, nach dem LEUCHTTURM: Mond, Stern und Sonne', head('STELLA', 'Team Licht', 'Licht Grunt F', 'Female', 'Licht', 'Environment: Beach'), 18,
+               'CLEFAIRY STARYU HELIOPTILE',
+               'CLEFAIRY STARYU ESPEON HELIOPTILE',
+               'CLEFAIRY STARMIE ESPEON HELIOLISK'),
     ]),
 
     ('9. MOOSHAIN: RABAN, der Großvater von CORVIN', 'Freiwillig, ab dem 1. ORDEN. Alte Vögel. Signature: PANZAERON, in Extreme als MEGA-PANZAERON.', [
@@ -177,17 +241,32 @@ STORY = [
     ('11. SÜDSTRAND: CORVIN vor der Abfahrt', 'Das Finale der Insel. Signature: LUCARIO, in Extreme als MEGA-LUCARIO.', [corvin_beach(end) for end in PARTNER]),
 
     ('12. FESTLAND: der Strand von PALMERA', '', [
-        normal('PALMERA_LENI', 'LENI: ihre Sandburg', head('LENI', 'Tuber F', 'Tuber F', 'Female', 'Female'), 'SHELLOS_WEST CORPHISH SANDYGAST', 17),
-        normal('PALMERA_RICO', 'RICO: ist von der Insel hergeschwommen', head('RICO', 'Swimmer M', 'Swimmer M', 'Male', 'Swimmer'), 'HORSEA WAILMER_ETERNIA BUIZEL', 18),
-        normal('PALMERA_MARISOL', 'MARISOL: tanzt. Sie spricht von CHOREOGEL', head('MARISOL', 'Beauty', 'Beauty', 'Female', 'Female'), 'SALANDIT PETILIL ORICORIO', 18),
-        normal('PALMERA_PEDRO', 'PEDRO: giftig, bewaffnet oder ein Drache', head('PEDRO', 'Fisherman', 'Fisherman', 'Male', 'Hiker'), 'MAREANIE CLAUNCHER DRATINI', 18),
-        normal('PALMERA_JARO', 'JARO: trainiert seit Wochen für die ARENA', head('JARO', 'Cooltrainer', 'Cooltrainer M', 'Male', 'Cool'), 'VIGOROTH CARKOL GIBLE', 19),
+        normal('PALMERA_LENI', 'LENI: ihre Sandburg', head('LENI', 'Tuber F', 'Tuber F', 'Female', 'Female'), 17,
+               'SHELLOS_WEST CORPHISH SANDYGAST',
+               'SHELLOS_WEST CORPHISH SANDILE SANDYGAST',
+               'GASTRODON_WEST CRAWDAUNT SANDILE SANDYGAST'),
+        normal('PALMERA_RICO', 'RICO: ist von der Insel hergeschwommen', head('RICO', 'Swimmer M', 'Swimmer M', 'Male', 'Swimmer'), 18,
+               'HORSEA WAILMER_ETERNIA BUIZEL',
+               'HORSEA WAILMER_ETERNIA MANTYKE BUIZEL',
+               'HORSEA WAILMER_ETERNIA MANTINE FLOATZEL'),
+        normal('PALMERA_MARISOL', 'MARISOL: tanzt. Sie spricht von CHOREOGEL', head('MARISOL', 'Beauty', 'Beauty', 'Female', 'Female'), 18,
+               'SALANDIT PETILIL ORICORIO',
+               'LOMBRE SALANDIT PETILIL ORICORIO',
+               'LOMBRE CLEFAIRY SALANDIT LILLIGANT ORICORIO'),
+        normal('PALMERA_PEDRO', 'PEDRO: giftig, bewaffnet oder ein Drache', head('PEDRO', 'Fisherman', 'Fisherman', 'Male', 'Hiker'), 18,
+               'MAREANIE CLAUNCHER DRATINI',
+               'MAREANIE SKRELP CLAUNCHER DRATINI',
+               'MAREANIE OCTILLERY CLAUNCHER DRAGONAIR'),
+        normal('PALMERA_JARO', 'JARO: trainiert seit Wochen für die ARENA', head('JARO', 'Cooltrainer', 'Cooltrainer M', 'Male', 'Cool'), 19,
+               'VIGOROTH CARKOL GIBLE',
+               'VIGOROTH CARKOL MACHOP GIBLE',
+               'VIGOROTH CARKOL MACHOKE ARPEGGON GABITE'),
     ]),
 ]
 
 MOVES = {
     # the signatures
-    ('ISLE_SILVAN', 'Normal'): {'SUDOWOODO': 'ROCK_TOMB RAZOR_LEAF LOW_KICK FLAIL'},
+    ('ISLE_SILVAN', 'Normal'): {'SUDOWOODO': 'ROCK_TOMB RAZOR_LEAF LOW_KICK HEADBUTT'},
     ('ISLE_SILVAN', 'Hard'): {'SUDOWOODO': 'STURDY@SITRUS_BERRY: SEED_BOMB ROCK_BLAST HAMMER_ARM SUCKER_PUNCH'},
     ('ISLE_SILVAN', 'Extreme'): {'SUDOWOODO': 'ROCK_HEAD@LIFE_ORB: WOOD_HAMMER ROCK_SLIDE SUCKER_PUNCH EARTHQUAKE', 'PHANTUMP': 'HORN_LEECH SHADOW_CLAW WILL_O_WISP SUCKER_PUNCH'},
     # the web already lies there, nobody has to lay it. MEGA VIVILLON has MULTISCALE: QUIVER DANCE behind it is the danger
@@ -198,7 +277,7 @@ MOVES = {
                                  'LEAVANNY': 'LEAF_BLADE X_SCISSOR SWORDS_DANCE KNOCK_OFF'},
     ('ISLE_LINNEA', 'Normal'): {'LOPUNNY': 'HEADBUTT DOUBLE_KICK FAKE_OUT CHARM'},
     ('ISLE_LINNEA', 'Hard'): {'LOPUNNY': 'FIRST_STRIKE@SILK_SCARF: BODY_SLAM DRAIN_PUNCH ICE_PUNCH FAKE_OUT'},
-    ('ISLE_LINNEA', 'Extreme'): {'LOPUNNY': 'BODY_SLAM CLOSE_COMBAT TRIPLE_AXEL FAKE_OUT'},
+    ('ISLE_LINNEA', 'Extreme'): {'LOPUNNY': 'BODY_SLAM CLOSE_COMBAT TRIPLE_AXEL FAKE_OUT', 'VULPIX': 'DROUGHT@HEAT_ROCK: FLAMETHROWER ENERGY_BALL WILL_O_WISP DARK_PULSE'},
     ('ISLE_CORVIN_3', 'Normal'): {'LUCARIO': 'FORCE_PALM METAL_CLAW BONE_RUSH WORK_UP'},
     ('ISLE_CORVIN_3', 'Hard'): {'LUCARIO': 'INNER_FOCUS@LIFE_ORB: AURA_SPHERE FLASH_CANNON DARK_PULSE NASTY_PLOT'},
     ('ISLE_SOLARA', 'Normal'): {'SOLROCK': 'ROCK_SLIDE ZEN_HEADBUTT WILL_O_WISP MORNING_SUN'},
@@ -209,7 +288,18 @@ MOVES = {
     ('ISLE_HELIO', 'Hard'): {'RAICHU': 'LIGHTNING_ROD@EXPERT_BELT: THUNDERBOLT SURF SIGNAL_BEAM NASTY_PLOT'},
     # MEGA RAICHU X hits with ATTACK and puts the whole field under power
     ('ISLE_HELIO', 'Extreme'): {'RAICHU': 'WILD_CHARGE EARTHQUAKE KNOCK_OFF PLAY_ROUGH', 'MAGNEMITE': 'FLASH_CANNON VOLT_SWITCH SIGNAL_BEAM THUNDER_WAVE'},
-    # the others
+    ('ISLE_NYX', 'Hard'): {'UMBREON': 'KNOCK_OFF CONFUSE_RAY WISH PROTECT'},
+    # everybody on the way: only what the generator would not choose well
+    ('ISLE_OLAF', 'Normal'): {'GOLDEEN': 'WATER_GUN PECK TAIL_WHIP SUPERSONIC', 'KRABBY': 'WATER_GUN METAL_CLAW KNOCK_OFF LEER'},
+    ('ISLE_KAI', 'Normal'): {'CRABRAWLER': 'POWER_UP_PUNCH VISE_GRIP PURSUIT LEER'},
+    ('ISLE_LUIS', 'Normal'): {'YANMA': 'SILK_SNARE AIR_CUTTER HYPNOSIS ANCIENT_POWER'},
+    ('ISLE_TILL', 'Extreme'): {'HERACROSS': 'MOXIE: LUNGE BRICK_BREAK KNOCK_OFF AERIAL_ACE'},
+    ('ISLE_NADJA', 'Extreme'): {'DEWPIDER': 'LIQUIDATION LEECH_LIFE CRUNCH TOXIC'},
+    ('ISLE_ROSALIE', 'Extreme'): {'VOLBEAT': 'LUNGE THUNDER_KICK THUNDER_WAVE ENCORE'},
+    ('ISLE_LICHT_2', 'Hard'): {'SPHEAL_ETERNIA': 'SCALD EMBER WILL_O_WISP BODY_SLAM'},
+    ('ISLE_LICHT_3', 'Normal'): {'VOLBEAT': 'U_TURN THUNDER_KICK THUNDER_WAVE AERIAL_ACE'},
+    ('ISLE_LICHT_3', 'Extreme'): {'VOLBEAT': 'LUNGE THUNDER_KICK THUNDER_WAVE ENCORE'},
+    ('PALMERA_PEDRO', 'Extreme'): {'DRAGONAIR': 'DRAGON_DANCE DRAGON_CLAW WATERFALL EXTREME_SPEED'},
     ('ISLE_BENNO', 'Normal'): {'TAROUNTULA': 'STRUGGLE_BUG TACKLE FEINT STRING_SHOT', 'GRUBBIN': 'BUG_BITE VISE_GRIP MUD_SLAP STRING_SHOT'},
 }
 
@@ -287,6 +377,12 @@ BATTLE = {
                                    + phase(60, WORKED, 'Haze / Heal 15', '+1 Atk / +1 Spe') + phase(25, TRUST, 'Reflect 3 / Light Screen 3')},
     # the others
     ('ISLE_LICHT_4', 'Normal'): {'': ['Lead: Random']},
+    ('ISLE_LICHT_4', 'Hard'): {'': ['Lead: Random']},
+    ('ISLE_LICHT_4', 'Extreme'): {'': ['Lead: Random']},
     ('ISLE_NADJA', 'Normal'): {'': ['Lead: Best'], 'SIGNATURE': ['Random Item: Oran Berry / Silver Powder / Focus Band']},
+    ('ISLE_NADJA', 'Hard'): {'': ['Lead: Best']},
+    ('ISLE_NADJA', 'Extreme'): {'': ['Lead: Best']},
     ('PALMERA_JARO', 'Normal'): {'': ['Lead: Best'], 'SIGNATURE': ['Random Item: Sitrus Berry / Dragon Fang / Soft Sand']},
+    ('PALMERA_JARO', 'Hard'): {'': ['Lead: Best']},
+    ('PALMERA_JARO', 'Extreme'): {'': ['Lead: Best']},
 }

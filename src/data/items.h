@@ -8384,6 +8384,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_PokeVial,
     },
 
+    [ITEM_FRIENDSHIP_BAND] =
+    {
+        .name = ITEM_NAME("Friendship Band"),
+        .price = 0,
+        .importance = 1,
+        .description = COMPOUND_STRING(
+            "Braided by Linnea.\n"
+            "Makes a Pokémon your\n"
+            "best friend at once."),
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_FriendshipBand,
+        .iconPic = gItemIcon_FriendshipBand,
+        .iconPalette = gItemIconPalette_FriendshipBand,
+    },
+
     [ITEM_PLAGUINITE] =
     {
         .name = ITEM_NAME("Plaguinite"),

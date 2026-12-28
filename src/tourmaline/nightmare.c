@@ -147,7 +147,7 @@ static const struct WindowTemplate sWindowTemplates[] =
     DUMMY_WIN_TEMPLATE,
 };
 
-static const u16 sText_Pal[] = {RGB_BLACK, RGB_WHITE, RGB(9, 6, 14), RGB(24, 20, 30), RGB(7, 3, 12), RGB(17, 9, 25), RGB(11, 5, 18)};
+static const u16 sText_Pal[] = {RGB_BLACK, RGB_WHITE, RGB(9, 6, 14), RGB(24, 20, 30), RGB(7, 3, 12), RGB(17, 9, 25), RGB(11, 5, 18), RGB(27, 11, 23), RGB(15, 5, 14)};
 static const u8 sTextColor[] = {0, 1, 2};
 static const u8 sText_Arrow[] = _("{DOWN_ARROW}");
 
@@ -870,7 +870,7 @@ static void Print(const u8 *str)
     CopyWindowToVram(0, COPYWIN_GFX);
     if (sLines[sDream->line].name != NAME_NONE)
     {
-        static const u8 sColorMap[16] = {[13] = 5, [14] = 6, [15] = 4};
+        static const u8 sColorMap[16] = {[2] = 1, [5] = 8, [10] = 4, [13] = 5, [14] = 6, [15] = 7};
         static const u8 *const sNames[][2] =
         {
             [NAME_UNKNOWN] = {COMPOUND_STRING("???"), COMPOUND_STRING("???")},

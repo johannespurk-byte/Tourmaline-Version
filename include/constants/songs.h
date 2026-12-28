@@ -693,6 +693,8 @@
 #define MUS_TM_VICTORY_RAID         749
 #define MUS_TM_VICTORY_TOTEM        750
 #define MUS_TM_VICTORY_CHAMPION     751
+#define SE_TM_TEXT                  752 // goes on with the text
+#define SE_TM_CURSOR                753 // the cursor of a menu moves
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

@@ -8,6 +8,7 @@ Alles aus dem Hauptordner des Spiels starten.
   scene_themes.py        Melodien für Orte, Siege und Fanfaren
   make_scene_music.py    schreibt sie, dazu die Musik der Entwicklung; trägt die Länge der Fanfaren in src/sound.c ein
   make_remixes.py        Remixe der Musik aus Smaragd; die unveränderten Vorlagen liegen in emerald/
+  ui_sounds.py           Töne für Text, Cursor, Menüs, PC und Laden, berechnet, nicht aufgenommen
   render.py              macht aus jedem Lied eine mp3 zum Anhören:  render.py ORDNER mus_tm_vs_trainer
 
 Welches Thema wann spielt: src/tourmaline/battle_music.c und GetBattleBGM in src/pokemon.c.

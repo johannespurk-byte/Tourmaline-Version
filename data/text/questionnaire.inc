@@ -1,18 +1,18 @@
 
 Questionnaire_Text_FillOut::
-	tm_de 932
+	tm_de 1003
 	.string "There is a questionnaire.\n"
 	.string "Would you like to fill it out?$"
 
 Questionnaire_Text_ThankYou::
-	tm_de 933
+	tm_de 1004
 	.string "Thank you for taking the time to\n"
 	.string "fill out our questionnaire.\p"
 	.string "Your feedback will be used for\n"
 	.string "future reference.$"
 
 Questionnaire_Text_YouKnowThoseWordsGift::
-	tm_de 937
+	tm_de 1008
 	.string "Oh, hello!\n"
 	.string "You know those words?\p"
 	.string "That means you must know about\n"
@@ -21,31 +21,31 @@ Questionnaire_Text_YouKnowThoseWordsGift::
 	.string "receiving MYSTERY GIFTS!$"
 
 Questionnaire_Text_YouCanAccessMysteryGift::
-	tm_de 935
+	tm_de 1006
 	.string "Once you save your game, you can\n"
 	.string "access the MYSTERY GIFT.$"
 
 Questionnaire_Text_YouKnowThoseWordsEvent::
-	tm_de 936
+	tm_de 1007
 	.string "Oh, hello!\n"
 	.string "You know those words?\p"
 	.string "That means you must know about\n"
 	.string "the MYSTERY EVENT.$"
 
 Questionnaire_Text_YouCanAccessMysteryEvent::
-	tm_de 934
+	tm_de 1005
 	.string "Once you save your game, you can\n"
 	.string "access the MYSTERY EVENT.$"
 
 MysteryGift_Text_TheresATicketForYou::
-	tm_de 848
+	tm_de 918
 	.string "Thank you for using the MYSTERY\n"
 	.string "EVENT System.\p"
 	.string "You must be {PLAYER}.\n"
 	.string "There is a ticket here for you.$"
 
 MysteryGift_Text_TryUsingItAtLilycovePort::
-	tm_de 849
+	tm_de 919
 	.string "It appears to be for use at\n"
 	.string "the LILYCOVE CITY port.\p"
 	.string "Why not give it a try and see what\n"

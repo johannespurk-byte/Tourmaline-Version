@@ -4985,6 +4985,37 @@ void ItemUseCB_Medicine(u8 taskId, TaskFunc task)
     }
 }
 
+// Tourmaline: the FRIENDSHIP BAND from LINNEA. It is never used up, so the menu stays open for the next Pokémon
+void ItemUseCB_FriendshipBand(u8 taskId, TaskFunc task)
+{
+    static const u8 sText_Band_EN[] = _("{STR_VAR_1} loves you with all\nits heart now!{PAUSE_UNTIL_PRESS}");
+    static const u8 sText_Band_DE[] = _("{STR_VAR_1} hat dich jetzt von\nganzem Herzen lieb!{PAUSE_UNTIL_PRESS}");
+    static const u8 sText_BandFull_EN[] = _("{STR_VAR_1} couldn't love you\nany more than this!{PAUSE_UNTIL_PRESS}");
+    static const u8 sText_BandFull_DE[] = _("Mehr kann {STR_VAR_1} dich\ngar nicht mögen!{PAUSE_UNTIL_PRESS}");
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
+    u8 friendship = MAX_FRIENDSHIP;
+
+    gPartyMenuUseExitCallback = FALSE;
+    GetMonNickname(mon, gStringVar1);
+    if (GetMonData(mon, MON_DATA_FRIENDSHIP) >= MAX_FRIENDSHIP)
+    {
+        PlaySE(SE_SELECT);
+        StringExpandPlaceholders(gStringVar4, TM_TEXT(sText_BandFull_EN, sText_BandFull_DE));
+    }
+    else
+    {
+        SetMonData(mon, MON_DATA_FRIENDSHIP, &friendship);
+        PlaySE(SE_USE_ITEM);
+        StringExpandPlaceholders(gStringVar4, TM_TEXT(sText_Band_EN, sText_Band_DE));
+    }
+    DisplayPartyMenuMessage(gStringVar4, TRUE);
+    ScheduleBgCopyTilemapToVram(2);
+    if (gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD)
+        gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+    else
+        gTasks[taskId].func = task;
+}
+
 #define tState      data[0]
 #define tSpecies    data[1]
 #define tAbilityNum data[2]
@@ -7039,6 +7070,15 @@ static void CursorCb_ScaleToCap(u8 taskId)
     sInitialLevel = GetMonData(mon, MON_DATA_LEVEL);
     if (sInitialLevel >= cap)
     {
+        bool32 canStopEvo = TRUE;
+
+        // at the cap, nobody gains levels any more: whoever only evolves with friendship or an item does it here
+        if (GetEvolutionTargetSpecies(mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStopEvo, CHECK_EVO) != SPECIES_NONE)
+        {
+            gSpecialVar_ItemId = ITEM_NONE;
+            PartyMenuTryEvolution(taskId);
+            return;
+        }
         sInitialLevel = 0;
         sFinalLevel = 0;
         StringExpandPlaceholders(gStringVar4, TM_TEXT(sText_AlreadyAtCap_EN, sText_AlreadyAtCap_DE));

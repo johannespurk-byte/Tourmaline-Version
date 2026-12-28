@@ -842,6 +842,13 @@ void ItemUseOutOfBattle_AbilityCapsule(u8 taskId)
     SetUpItemUseCallback(taskId);
 }
 
+// Tourmaline
+void ItemUseOutOfBattle_FriendshipBand(u8 taskId)
+{
+    gItemUseCB = ItemUseCB_FriendshipBand;
+    SetUpItemUseCallback(taskId);
+}
+
 void ItemUseOutOfBattle_AbilityPatch(u8 taskId)
 {
     gItemUseCB = ItemUseCB_AbilityPatch;

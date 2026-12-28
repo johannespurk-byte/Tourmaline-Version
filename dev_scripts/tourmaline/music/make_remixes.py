@@ -155,7 +155,7 @@ def remix(song, o):
     # ---- the guitar (or synthesiser) plays what the bass plays, two octaves of power chords
     if o['chords'] and room > 0:
         room -= 1
-        out += [(0, 1, ch, 11, 7, {'power': 62, 'chug': 84, 'saw': 58, 'epiano': 76}[o['chords']]), (0, 1, ch, 11, 10, 92), (0, 1, ch, 11, 33, 20), (0, 1, ch, 12, slot[o['chords']], 0)]
+        out += [(0, 1, ch, 11, 7, {'power': 62, 'chug': 84, 'saw': 58, 'epiano': 76}[o['chords']]), (0, 1, ch, 11, 10, 92), (0, 1, ch, 11, 33, 0), (0, 1, ch, 12, slot[o['chords']], 0)]
         last = -99
         for n in bass:
             if n[0] - last < S * 2 - 1:
@@ -176,7 +176,7 @@ def remix(song, o):
         ch += 1
     # ---- a second voice: the melody an octave lower (or higher, if it is deep)
     if o['second'] and room > 0 and mel_tr is not None:
-        out += [(0, 1, ch, 11, 7, 74), (0, 1, ch, 11, 10, 40), (0, 1, ch, 11, 33, 25), (0, 1, ch, 12, slot[o['second']], 0)]
+        out += [(0, 1, ch, 11, 7, 74), (0, 1, ch, 11, 10, 40), (0, 1, ch, 11, 33, 0), (0, 1, ch, 12, slot[o['second']], 0)]
         tune = of(mel_tr)
         up = -12 if sum(n[4] for n in tune) / len(tune) > 66 else 12
         for n in tune:

@@ -2,49 +2,67 @@
 #include "battle.h"
 #include "event_data.h"
 #include "caps.h"
+#include "data.h"
+#include "difficulty.h"
 #include "pokemon.h"
 #include "constants/opponents.h"
 
 
-// Tourmaline: the level caps. The first milestone not yet reached gives the cap: its
-// strongest Pokémon's level. A milestone is a badge or a beaten trainer (TRAINER_FLAG).
-#define TRAINER_FLAG(trainer) TRAINER_FLAG_ID(trainer)
-static const u32 sLevelCapFlagMap[][2] =
+// Tourmaline: the level cap is the strongest Pokémon of the next boss trainer, on the difficulty that is being played.
+// The levels come from the teams themselves (dev_scripts/tourmaline/trainers/own.py), so a changed team changes its cap.
+// A boss is done as soon as the variable (or, below VARS_START, the flag) has reached the value. In order of the story:
+struct LevelCap
 {
-    {FLAG_BADGE01_GET,                        17}, // Serica (Mossgrove) or Roxanne
-    {FLAG_BADGE02_GET,                        19}, // Brawly
-    {FLAG_BADGE03_GET,                        24}, // Wattson
-    {TRAINER_FLAG(TRAINER_MAXIE_MT_CHIMNEY),  25}, // the villain team on Mt. Chimney
-    {FLAG_BADGE04_GET,                        29}, // Flannery
-    {FLAG_BADGE05_GET,                        31}, // Norman
-    {FLAG_BADGE06_GET,                        33}, // Winona
-    {TRAINER_FLAG(TRAINER_MAXIE_MAGMA_HIDEOUT), 39}, // the villain team's hideout
-    {FLAG_BADGE07_GET,                        42}, // Tate and Liza
-    {TRAINER_FLAG(TRAINER_MAXIE_MOSSDEEP),    44}, // the space center
-    {FLAG_BADGE08_GET,                        46}, // Juan
-    {TRAINER_FLAG(TRAINER_SIDNEY),            49}, // Elite Four
-    {TRAINER_FLAG(TRAINER_PHOEBE),            51},
-    {TRAINER_FLAG(TRAINER_GLACIA),            53},
-    {TRAINER_FLAG(TRAINER_DRAKE),             55},
-    {FLAG_IS_CHAMPION,                        58}, // the Champion
+    u16 doneId;
+    u16 doneValue;
+    u16 trainer;
 };
+
+static const struct LevelCap sLevelCaps[] =
+{
+    {VAR_CORALIA_LAB,    3, TRAINER_ISLE_CORVIN_1},   // both rivals in the LAB
+    {VAR_CORALIA_LAB,    4, TRAINER_ISLE_CORVIN_2},   // CORVIN in MOSSGROVE
+    {VAR_CORALIA_TRIAL,  1, TRAINER_ISLE_SILVAN},     // SILVAN, before the totem trial
+    {FLAG_BADGE01_GET,   1, TRAINER_ISLE_SERICA},     // the GYM of MOSSGROVE
+    {VAR_CORALIA_TOWER,  3, TRAINER_ISLE_LINNEA},     // LINNEA at the lighthouse
+    {VAR_CORALIA_TOWER,  9, TRAINER_ISLE_HELIO},      // SOLARA and HELIO on its roof
+    {VAR_CORALIA_NIGHT,  2, TRAINER_ISLE_NYX},        // NYX on the beach
+    {VAR_CORALIA_TOWER, 15, TRAINER_ISLE_CORVIN_3},   // CORVIN at the pier
+};
+
+// after the last boss there is so far; grows with the difficulty like the teams do
+#define LEVEL_CAP_AFTER_LAST_BOSS 22
+
+static bool32 IsLevelCapPassed(const struct LevelCap *cap)
+{
+    if (cap->doneId >= VARS_START)
+        return VarGet(cap->doneId) >= cap->doneValue;
+    return FlagGet(cap->doneId);
+}
+
+static u32 GetStoryLevelCap(void)
+{
+    u32 i, level = 0;
+    const struct Trainer *trainer;
+
+    // from the end: who has passed a later boss has passed the earlier ones, too (saved games from older versions)
+    for (i = ARRAY_COUNT(sLevelCaps); i > 0 && !IsLevelCapPassed(&sLevelCaps[i - 1]); i--)
+        ;
+    if (i == ARRAY_COUNT(sLevelCaps))
+        return LEVEL_CAP_AFTER_LAST_BOSS + (GetCurrentDifficultyLevel() == DIFFICULTY_HARD ? 1 : GetCurrentDifficultyLevel() > DIFFICULTY_HARD ? 2 : 0);
+
+    trainer = GetTrainerStructFromId(sLevelCaps[i].trainer);
+    for (i = 0; i < trainer->partySize; i++)
+        level = max(level, trainer->party[i].lvl);
+    return level;
+}
 
 u32 GetCurrentLevelCap(void)
 {
-    u32 i;
-
     if (B_LEVEL_CAP_TYPE == LEVEL_CAP_FLAG_LIST)
-    {
-        for (i = 0; i < ARRAY_COUNT(sLevelCapFlagMap); i++)
-        {
-            if (!FlagGet(sLevelCapFlagMap[i][0]))
-                return sLevelCapFlagMap[i][1];
-        }
-    }
+        return GetStoryLevelCap();
     else if (B_LEVEL_CAP_TYPE == LEVEL_CAP_VARIABLE)
-    {
         return VarGet(B_LEVEL_CAP_VARIABLE);
-    }
 
     return MAX_LEVEL;
 }
@@ -128,18 +146,10 @@ u32 GetCurrentEVCap(void)
     return MAX_TOTAL_EVS;
 }
 
-// Tourmaline: the level "SCALE TO CAP" in the party menu raises a Pokémon to. Without a level
-// cap in the config (B_LEVEL_CAP_TYPE), it is taken from the badges in sLevelCapFlagMap.
+// Tourmaline: the level "SCALE TO CAP" in the party menu raises a Pokémon to, also without a level cap in the config
 u32 Tourmaline_GetScaleLevelCap(void)
 {
-    u32 i;
-
     if (B_LEVEL_CAP_TYPE != LEVEL_CAP_NONE)
         return GetCurrentLevelCap();
-    for (i = 0; i < ARRAY_COUNT(sLevelCapFlagMap); i++)
-    {
-        if (!FlagGet(sLevelCapFlagMap[i][0]))
-            return sLevelCapFlagMap[i][1];
-    }
-    return MAX_LEVEL;
+    return GetStoryLevelCap();
 }

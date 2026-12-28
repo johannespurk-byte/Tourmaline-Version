@@ -37,7 +37,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Mossgrove_EventScript_Rivals",
+      "script": "Mossgrove_EventScript_AskLinnea",
       "flag": "FLAG_TEMP_HIDE_LINNEA"
     },
     {
@@ -51,7 +51,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Mossgrove_EventScript_Rivals",
+      "script": "Mossgrove_EventScript_AskCorvin",
       "flag": "FLAG_TEMP_HIDE_CORVIN"
     },
     {
@@ -78,10 +78,39 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Mossgrove_EventScript_ArenaGuide",
+      "script": "Mossgrove_EventScript_SleepArenaGuide",
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_GROVE_SERICA",
+      "graphics_id": "OBJ_EVENT_GFX_SERICA",
+      "x": 19,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Mossgrove_EventScript_Serica",
+      "flag": "FLAG_TEMP_HIDE_SERICA"
+    },
+    {
+      "local_id": "LOCALID_GROVE_NIGHTMARE",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(MISDREAVUS)",
+      "x": 20,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_HIDE_NIGHTMARE"
+    },
+    {
+      "local_id": "LOCALID_MOSSGROVE_BOY",
       "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY",
       "x": 20,
       "y": 20,
@@ -91,10 +120,11 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Mossgrove_EventScript_Boy",
+      "script": "Mossgrove_EventScript_SleepBoy",
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_MOSSGROVE_OLDMAN",
       "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
       "x": 10,
       "y": 21,
@@ -104,7 +134,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Mossgrove_EventScript_OldMan",
+      "script": "Mossgrove_EventScript_SleepOldMan",
       "flag": "0"
     },
     {
@@ -117,10 +147,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Mossgrove_EventScript_Berries",
+      "script": "Mossgrove_EventScript_SleepBerries",
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_MOSSGROVE_WOMAN",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
       "x": 19,
       "y": 29,
@@ -130,10 +161,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Mossgrove_EventScript_Woman",
+      "script": "Mossgrove_EventScript_SleepWoman",
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_MOSSGROVE_SHROOMISH",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(SHROOMISH)",
       "x": 11,
       "y": 24,
@@ -143,7 +175,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Mossgrove_EventScript_Shroomish",
+      "script": "Mossgrove_EventScript_SleepShroomish",
       "flag": "0"
     },
     {
@@ -156,10 +188,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Mossgrove_EventScript_Hoothoot",
+      "script": "Mossgrove_EventScript_SleepHoothoot",
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_MOSSGROVE_GIRL",
       "graphics_id": "OBJ_EVENT_GFX_GIRL_3",
       "x": 31,
       "y": 22,
@@ -169,7 +202,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Mossgrove_EventScript_Sister",
+      "script": "Mossgrove_EventScript_SleepSister",
       "flag": "0"
     },
     {
@@ -182,7 +215,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Mossgrove_EventScript_Father",
+      "script": "Mossgrove_EventScript_SleepFather",
       "flag": "0"
     },
     {
@@ -432,7 +465,7 @@
       "y": 22,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Mossgrove_EventScript_Well"
+      "script": "Mossgrove_EventScript_DreamWell"
     },
     {
       "type": "sign",
@@ -440,7 +473,7 @@
       "y": 22,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Mossgrove_EventScript_Well"
+      "script": "Mossgrove_EventScript_DreamWell"
     }
   ]
 }

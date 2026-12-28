@@ -8,6 +8,7 @@
 
     // ==== 2. DAS POKÉMON
     .species = SPECIES_LILLIGANT,
+    .tryAgain = TRUE, // wer verliert, bleibt hier und darf es gleich noch einmal versuchen
     .levelMode = BOSS_LEVEL_AT_LEAST,
     .level = 14,
     .nature = NATURE_CALM,

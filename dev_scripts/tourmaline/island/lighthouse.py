@@ -8,6 +8,7 @@ import lighthouse_rooms as rooms
 import make_world as mw
 from mapkit import *
 import stories
+import dream
 from lab import say, move, movements, WAIT, HEAL_HERE, ME, LEFT, RIGHT, UP, DOWN
 
 NAMES = {'CoraliaIsle_Lighthouse_' + n: n.upper() for n in ('Hall', 'Cellar', 'Engine', 'Oil', 'Home', 'Lenses', 'Signal', 'Lamp')}
@@ -100,14 +101,14 @@ def grove():
 	return
 
 @@_OnFrame:
-	map_script_2 VAR_CORALIA_TOWER, 1, @@_EventScript_LinneaRuns
+%(frame)s	map_script_2 VAR_CORALIA_TOWER, 1, @@_EventScript_LinneaRuns
 	.2byte 0
 
 @@_EventScript_LinneaRuns::
 	lockall
 	delay 20
 	playbgm MUS_TM_ENC_LINNEA, FALSE
-''' % dict(y=mw.ARENA_DOOR[0][1] + 1 - y0, d=mw.ARENA_DOOR[0][1] - y0, a=a, b=b, g=G, s=27 - y0) + move(G, *['walk_fast_up'] * 5) + move(ME, DOWN) + WAIT + '\tapplymovement %s, Common_Movement_ExclamationMark\n' % G + WAIT + \
+''' % dict(frame=dream.FRAME, y=mw.ARENA_DOOR[0][1] + 1 - y0, d=mw.ARENA_DOOR[0][1] - y0, a=a, b=b, g=G, s=27 - y0) + move(G, *['walk_fast_up'] * 5) + move(ME, DOWN) + WAIT + '\tapplymovement %s, Common_Movement_ExclamationMark\n' % G + WAIT + \
         say('LINNEA', 'LinneaBadge', 'LinneaLight', 'LinneaComes') + '\tclosemessage\n' + move(G, *['walk_fast_down'] * 7) + WAIT + '''	removeobject %s
 	setflag FLAG_TEMP_HIDE_LINNEA
 	setvar VAR_CORALIA_TOWER, 2

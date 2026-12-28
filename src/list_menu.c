@@ -837,7 +837,7 @@ static void ListMenuCallSelectionChangedCallback(struct ListMenu *list, u8 onIni
 void ListMenuDefaultCursorMoveFunc(s32 itemIndex, bool8 onInit, struct ListMenu *list)
 {
     if (!onInit)
-        PlaySE(SE_SELECT);
+        PlaySE(SE_TM_CURSOR);
 }
 
 void ListMenuSetTemplateField(u8 taskId, u8 field, s32 value)

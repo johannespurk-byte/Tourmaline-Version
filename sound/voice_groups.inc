@@ -250,3 +250,4 @@
 .include "sound/voicegroups/remix_sailing.inc"
 .include "sound/voicegroups/remix_surf.inc"
 .include "sound/voicegroups/remix_cycling.inc"
+.include "sound/voicegroups/tourmaline_ui.inc"

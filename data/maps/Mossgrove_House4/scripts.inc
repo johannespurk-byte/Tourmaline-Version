@@ -64,8 +64,19 @@ Mossgrove_House4_EventScript_SilvanWaits::
 
 Mossgrove_House4_EventScript_SilvanLater::
 	call_if_unset FLAG_RECEIVED_TOTEM_EGG, Mossgrove_House4_EventScript_SilvanHasEgg
+	goto_if_lt VAR_CORALIA_DREAM, 5, Mossgrove_House4_EventScript_SilvanMist
 	setspeaker SP_NAME_SILVAN
 	msgbox Mossgrove_House4_Text_Later, MSGBOX_DEFAULT
+	closemessage
+	playfanfare MUS_HEAL
+	special HealPlayerParty
+	waitfanfare
+	release
+	end
+
+Mossgrove_House4_EventScript_SilvanMist::
+	setspeaker SP_NAME_SILVAN
+	msgbox Mossgrove_House4_Text_Mist, MSGBOX_DEFAULT
 	closemessage
 	playfanfare MUS_HEAL
 	special HealPlayerParty
@@ -81,14 +92,14 @@ Mossgrove_House4_EventScript_SilvanHasEgg::
 	return
 
 Mossgrove_House4_Text_Welcome:
-	tm_de 698
+	tm_de 717
 	.string "Quiet… Do you hear that? The moss\n"
 	.string "is growing.\p"
 	.string "Ah, a visitor! And your POKéMON\n"
 	.string "smell of sun and salt. I'm SILVAN.$"
 
 Mossgrove_House4_Text_Totems:
-	tm_de 696
+	tm_de 715
 	.string "Do you know the TOTEM POKéMON?\p"
 	.string "Some POKéMON watch over a whole\n"
 	.string "forest or a whole lake. They are\l"
@@ -100,7 +111,7 @@ Mossgrove_House4_Text_Totems:
 	.string "be caught!$"
 
 Mossgrove_House4_Text_TheTrial:
-	tm_de 695
+	tm_de 714
 	.string "There are eighteen great TOTEMS in\n"
 	.string "ETERNIA, one for each type, and\l"
 	.string "each one has its own trial. Only\l"
@@ -112,33 +123,33 @@ Mossgrove_House4_Text_TheTrial:
 	.string "TRAINERS in there!$"
 
 Mossgrove_House4_Text_Challenge:
-	tm_de 689
+	tm_de 707
 	.string "So first, you'll have to beat me\n"
 	.string "and my GRASS POKéMON. Are you\l"
 	.string "ready?$"
 
 Mossgrove_House4_Text_Begin:
-	tm_de 688
+	tm_de 706
 	.string "Then let's see how deep your roots\n"
 	.string "go!$"
 
 Mossgrove_House4_Text_Waits:
-	tm_de 697
+	tm_de 716
 	.string "Take your time. A tree isn't in a\n"
 	.string "hurry, either.$"
 
 Mossgrove_House4_Text_Defeat:
-	tm_de 690
+	tm_de 708
 	.string "You've blown away all my leaves!$"
 
 Mossgrove_House4_Text_Passed:
-	tm_de 694
+	tm_de 713
 	.string "Wonderful! You and your team have\n"
 	.string "grown together like ivy and oak.\p"
 	.string "Let me take care of your POKéMON.$"
 
 Mossgrove_House4_Text_Follow:
-	tm_de 691
+	tm_de 709
 	.string "The way is open: my two TANGELA are\n"
 	.string "leaving the entrance in the EAST\l"
 	.string "right now.\p"
@@ -146,14 +157,25 @@ Mossgrove_House4_Text_Follow:
 	.string "BLOSSOM WOODS!$"
 
 Mossgrove_House4_Text_KeptEgg:
-	tm_de 692
+	tm_de 710
 	.string "Good to see you! I've been looking\n"
 	.string "after something for you: the egg\l"
 	.string "LILLIGANT has left. It belongs to\l"
 	.string "you!$"
 
+Mossgrove_House4_Text_Mist:
+	tm_de 712
+	.string "Quick, close the door! The mist out\n"
+	.string "there… One of my TANGELA lay down\l"
+	.string "in it and began to snore.\p"
+	.string "But you're still on your feet! It's\n"
+	.string "the scent of the offering that\l"
+	.string "protects you. Look for SERICA at\l"
+	.string "the WELL. I'll heal your team until\l"
+	.string "then.$"
+
 Mossgrove_House4_Text_Later:
-	tm_de 693
+	tm_de 711
 	.string "LILLIGANT still dances through the\n"
 	.string "woods at dawn. I think it's\l"
 	.string "thinking of you.\p"

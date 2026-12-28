@@ -18612,16 +18612,17 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sEeveeFormSpeciesIdTable,
         .formChangeTable = sEeveeFormChangeTable,
-        // Tourmaline: the ten new ones come first, so that Leafeon, Espeon and Umbreon do not get in their way
+        // Tourmaline: the ten new ones come first, so that Sylveon, Espeon and Umbreon do not get in their way. No way may depend on a move EEVEE
+        // knows from the start (GROWL is a SOUND move) or on a map of HOENN (they are gone)
         .evolutions = EVOLUTION({EVO_BATTLE_END, 0, SPECIES_VALOREON, CONDITIONS({IF_CRITICAL_HITS_GE, 3})},
                                 {EVO_ITEM, ITEM_DUSK_STONE, SPECIES_PHANTEON},
                                 {EVO_ITEM, ITEM_DRAGON_SCALE, SPECIES_DRACEON},
                                 {EVO_ITEM, ITEM_METAL_COAT, SPECIES_FERREON},
                                 {EVO_LEVEL, 0, SPECIES_LITHOREON, CONDITIONS({IF_HOLD_ITEM, ITEM_HARD_STONE})},
                                 {EVO_LEVEL, 0, SPECIES_TOXEON, CONDITIONS({IF_HOLD_ITEM, ITEM_BLACK_SLUDGE})},
-                                {EVO_LEVEL, 0, SPECIES_TERREON, CONDITIONS({IF_WEATHER, WEATHER_SANDSTORM})},
-                                {EVO_LEVEL, 0, SPECIES_CHITINEON, CONDITIONS({IF_IN_MAP, MAP_PETALBURG_WOODS}, {IF_TIME, TIME_NIGHT})},
-                                {EVO_LEVEL, 0, SPECIES_SONEON, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD}, {IF_KNOWS_MOVE_TYPE, TYPE_SOUND})},
+                                {EVO_LEVEL, 0, SPECIES_TERREON, CONDITIONS({IF_HOLD_ITEM, ITEM_SOFT_SAND})},
+                                {EVO_LEVEL, 0, SPECIES_CHITINEON, CONDITIONS({IF_HOLD_ITEM, ITEM_SILVER_POWDER})},
+                                {EVO_LEVEL, 0, SPECIES_SONEON, CONDITIONS({IF_HOLD_ITEM, ITEM_THROAT_SPRAY})},
                                 {EVO_SPIN, SPIN_ANY, SPECIES_ZEPHYREON, CONDITIONS({IF_HOLD_ITEM, ITEM_SHARP_BEAK})},
                                 {EVO_ITEM, ITEM_THUNDER_STONE, SPECIES_JOLTEON},
                                 {EVO_ITEM, ITEM_WATER_STONE, SPECIES_VAPOREON},
@@ -18634,9 +18635,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
                                 {EVO_LEVEL, 0, SPECIES_UMBREON, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD}, {IF_TIME, TIME_NIGHT})}
                             #endif
                             #if P_GEN_4_CROSS_EVOS
-                                ,{EVO_LEVEL, 0, SPECIES_LEAFEON, CONDITIONS({IF_IN_MAP, MAP_PETALBURG_WOODS})},
-                                {EVO_ITEM, ITEM_LEAF_STONE, SPECIES_LEAFEON},
-                                {EVO_LEVEL, 0, SPECIES_GLACEON, CONDITIONS({IF_IN_MAP, MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM})},
+                                ,{EVO_ITEM, ITEM_LEAF_STONE, SPECIES_LEAFEON},
                                 {EVO_ITEM, ITEM_ICE_STONE, SPECIES_GLACEON}
                             #endif
                             ),

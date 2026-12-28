@@ -91,6 +91,7 @@ class World:
         self.doors = set()
         self.lane = set()                                # keep these cells free
         self.rnd = random.Random(11)
+        self.beds = []                                   # flowers in the grass: x, y, colour
 
     def area(self, x, y, w=1, h=1):
         return [(i, j) for j in range(y, y + h) for i in range(x, x + w)]
@@ -350,6 +351,7 @@ class World:
             x, y = self.rnd.randrange(b[0], b[2]), self.rnd.randrange(b[1], b[3])
             if self.free(x, y, 1, 1) and self.kind[y][x] == GRASS:
                 self.put(art.flowerbed((PINK, GOLD, RED, LILAC)[n % 4], self.rnd.randrange(2)), x, y, solid=False)
+                self.beds.append((x, y, n % 4))
                 n += 1
 
     # ------------------------------------------------------------------ the coast with the lighthouse
