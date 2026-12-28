@@ -64,7 +64,7 @@ CoraliaIsle_Lighthouse_Lamp_EventScript_Admins::
 	setspeaker SP_NAME_SOLARA
 	msgbox CoraliaIsle_Lighthouse_Lamp_Text_SolaraIntroduces, MSGBOX_DEFAULT
 	closemessage
-	playbgm MUS_ENCOUNTER_AQUA, FALSE
+	playbgm MUS_TM_ENC_LICHT, FALSE
 	trainerbattle_no_intro TRAINER_ISLE_SOLARA, CoraliaIsle_Lighthouse_Lamp_Text_SolaraDefeat
 	lockall
 	setspeaker SP_NAME_SOLARA
@@ -105,7 +105,7 @@ CoraliaIsle_Lighthouse_Lamp_EventScript_HelioComes::
 	setspeaker SP_NAME_HELIO
 	msgbox CoraliaIsle_Lighthouse_Lamp_Text_HelioIntro, MSGBOX_DEFAULT
 	closemessage
-	playbgm MUS_ENCOUNTER_AQUA, FALSE
+	playbgm MUS_TM_ENC_LICHT, FALSE
 	trainerbattle_no_intro TRAINER_ISLE_HELIO, CoraliaIsle_Lighthouse_Lamp_Text_HelioDefeat
 	lockall
 	setspeaker SP_NAME_HELIO

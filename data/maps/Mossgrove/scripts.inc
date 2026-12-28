@@ -32,7 +32,7 @@ Mossgrove_OnFrame:
 Mossgrove_EventScript_LinneaRuns::
 	lockall
 	delay 20
-	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playbgm MUS_TM_ENC_LINNEA, FALSE
 	applymovement LOCALID_MOSSGROVE_LINNEA, Mossgrove_Movement_M0
 	applymovement LOCALID_PLAYER, Mossgrove_Movement_M1
 	waitmovement 0
@@ -115,7 +115,7 @@ Mossgrove_EventScript_RivalsStop::
 	applymovement LOCALID_MOSSGROVE_LINNEA, Common_Movement_ExclamationMark
 	applymovement LOCALID_MOSSGROVE_CORVIN, Common_Movement_ExclamationMark
 	waitmovement 0
-	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playbgm MUS_TM_ENC_LINNEA, FALSE
 	call_if_eq VAR_0x8008, 0, Mossgrove_EventScript_RivalsRow0
 	call_if_eq VAR_0x8008, 1, Mossgrove_EventScript_RivalsRow1
 	call_if_eq VAR_0x8008, 2, Mossgrove_EventScript_RivalsRow2
@@ -174,7 +174,7 @@ Mossgrove_EventScript_CorvinFights::
 	playfanfare MUS_HEAL
 	special HealPlayerParty
 	waitfanfare
-	playbgm MUS_ENCOUNTER_BRENDAN, FALSE
+	playbgm MUS_TM_ENC_CORVIN, FALSE
 	setspeaker SP_NAME_CORVIN
 	msgbox Mossgrove_Text_CorvinIntro, MSGBOX_DEFAULT
 	closemessage

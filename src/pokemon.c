@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_music.h"
 #include "tourmaline_totem.h"
 #include "player_custom.h"
 #include "malloc.h"
@@ -5211,6 +5212,10 @@ static u16 Tourmaline_GetTrainerBattleMusic(u16 trainerId)
         return MUS_TM_VS_ETERNITY_ADMIN;
     case TRAINER_PIC_ETERNITY_LEADER:
         return MUS_TM_VS_ETERNITY_BOSS;
+    case TRAINER_PIC_CORVIN:
+        return MUS_TM_VS_CORVIN;
+    case TRAINER_PIC_LINNEA:
+        return MUS_TM_VS_LINNEA;
     case TRAINER_PIC_WALLY:
     case TRAINER_PIC_WALLY_ORAS:
         return MUS_TM_VS_WALLY;
@@ -5364,7 +5369,7 @@ u16 GetBattleBGM(void)
         default:
             if (HasAnyBattleFlags(BATTLE_TYPE_DOUBLE))
                 return MUS_TM_VS_DOUBLE;
-            return MUS_TM_VS_TRAINER;
+            return Tourmaline_PlaysRemix() ? MUS_VS_TRAINER : MUS_TM_VS_TRAINER;
         }
     }
     else
@@ -5372,7 +5377,7 @@ u16 GetBattleBGM(void)
         struct Pokemon *wild = &gParties[B_TRAINER_OPPONENT_A][0];
         // a shiny wild Pokémon has its own theme
         return Tourmaline_GetLegendMusic(GetMonData(wild, MON_DATA_SPECIES),
-                                         IsMonShiny(wild) ? MUS_TM_VS_SHINY : MUS_TM_VS_WILD);
+                                         IsMonShiny(wild) ? MUS_TM_VS_SHINY : Tourmaline_PlaysRemix() ? MUS_VS_WILD : MUS_TM_VS_WILD);
     }
 }
 

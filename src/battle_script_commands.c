@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_music.h"
 #include "tourmaline_totem.h"
 #include "tourmaline_lang.h"
 #include "battle.h"
@@ -1830,7 +1831,7 @@ static void Cmd_getexp(void)
                     && !gBattleStruct->wildVictorySong)
                 {
                     BattleStopLowHpSound();
-                    PlayBGM(MUS_VICTORY_WILD);
+                    PlayBGM(Tourmaline_GetWildVictoryMusic());
                     gBattleStruct->wildVictorySong++;
                 }
 
@@ -8193,7 +8194,7 @@ void BS_SetTeleportOutcome(void)
 void BS_PlayTrainerDefeatedMusic(void)
 {
     NATIVE_ARGS();
-    BtlController_EmitPlayFanfareOrBGM(gBattlerAttacker, B_COMM_TO_CONTROLLER, MUS_VICTORY_TRAINER, TRUE);
+    BtlController_EmitPlayFanfareOrBGM(gBattlerAttacker, B_COMM_TO_CONTROLLER, Tourmaline_GetTrainerVictoryMusic(TRAINER_BATTLE_PARAM.opponentA), TRUE);
     MarkBattlerForControllerExec(gBattlerAttacker);
     gBattlescriptCurrInstr = cmd->nextInstr;
 }

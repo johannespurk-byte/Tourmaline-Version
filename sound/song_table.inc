@@ -740,6 +740,26 @@ gSongTable::
 	song mus_tm_blossom_woods, MUSIC_PLAYER_BGM, 0
 	song mus_tm_lighthouse, MUSIC_PLAYER_BGM, 0
 	song mus_tm_lighthouse_day, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_corvin, MUSIC_PLAYER_BGM, 0
+	song mus_tm_vs_linnea, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_corvin, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_linnea, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_licht, MUSIC_PLAYER_BGM, 0
+	song mus_tm_enc_eternity, MUSIC_PLAYER_BGM, 0
+	song mus_tm_mossgrove_home, MUSIC_PLAYER_BGM, 0
+	song mus_tm_palmera, MUSIC_PLAYER_BGM, 0
+	song mus_tm_palmera_home, MUSIC_PLAYER_BGM, 0
+	song mus_tm_gym, MUSIC_PLAYER_BGM, 0
+	song mus_tm_raid_lobby, MUSIC_PLAYER_BGM, 0
+	song mus_tm_victory_wild, MUSIC_PLAYER_BGM, 0
+	song mus_tm_victory_trainer, MUSIC_PLAYER_BGM, 0
+	song mus_tm_victory_gym, MUSIC_PLAYER_BGM, 0
+	song mus_tm_victory_rival, MUSIC_PLAYER_BGM, 0
+	song mus_tm_victory_licht, MUSIC_PLAYER_BGM, 0
+	song mus_tm_victory_eternity, MUSIC_PLAYER_BGM, 0
+	song mus_tm_victory_raid, MUSIC_PLAYER_BGM, 0
+	song mus_tm_victory_totem, MUSIC_PLAYER_BGM, 0
+	song mus_tm_victory_champion, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

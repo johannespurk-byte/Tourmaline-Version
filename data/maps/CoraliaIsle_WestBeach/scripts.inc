@@ -37,7 +37,7 @@ CoraliaIsle_WestBeach_EventScript_Thieves::
 	waitfanfare
 	applymovement LOCALID_WEST_LICHT_F, Common_Movement_FacePlayer
 	waitmovement 0
-	playbgm MUS_ENCOUNTER_AQUA, FALSE
+	playbgm MUS_TM_ENC_LICHT, FALSE
 	msgbox CoraliaIsle_WestBeach_Text_ThiefIntro, MSGBOX_DEFAULT
 	closemessage
 	trainerbattle_no_intro TRAINER_ISLE_LICHT_4, CoraliaIsle_WestBeach_Text_ThiefDefeat

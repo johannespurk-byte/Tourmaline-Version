@@ -9895,3 +9895,75 @@ DirectSoundWaveData_tm_waves::
 	.if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/tm_waves.bin"
 	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_kick::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_kick.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_snare::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_snare.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_crash::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_crash.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_hat::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_hat.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_ohat::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_ohat.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_tom::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_tom.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_power::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_power.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_chug::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_chug.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_bass::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_bass.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_saw::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_saw.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_brass::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_brass.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_hit::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_hit.bin"
+	.endif

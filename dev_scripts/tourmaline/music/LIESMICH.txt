@@ -1,0 +1,14 @@
+DIE MUSIK VON POKéMON TURMALIN
+Alles aus dem Hauptordner des Spiels starten.
+
+  samples.py             eigene Instrumente (Schlagzeug, E-Gitarre, Bass, Blech, Synthesizer), berechnet, nicht aufgenommen
+  themes.py              Melodien aller Kampf- und Begegnungs-Themen (Kopf der Datei: so schreibt man eine Melodie)
+  arranger.py            macht aus einer Melodie ein ganzes Stück: Akkorde, Intro, Bass, Gitarre, Schlagzeug, Gegenstimmen
+  make_battle_music.py   schreibt die Kampf- und Begegnungs-Themen; nur eines: make_battle_music.py trainer
+  scene_themes.py        Melodien für Orte, Siege und Fanfaren
+  make_scene_music.py    schreibt sie, dazu die Musik der Entwicklung; trägt die Länge der Fanfaren in src/sound.c ein
+  make_remixes.py        Remixe der Musik aus Smaragd; die unveränderten Vorlagen liegen in emerald/
+  render.py              macht aus jedem Lied eine mp3 zum Anhören:  render.py ORDNER mus_tm_vs_trainer
+
+Welches Thema wann spielt: src/tourmaline/battle_music.c und GetBattleBGM in src/pokemon.c.
+Ein Trainer bekommt mit "Battle Music:" in der Trainer-Datei jedes beliebige Kampf-Thema.

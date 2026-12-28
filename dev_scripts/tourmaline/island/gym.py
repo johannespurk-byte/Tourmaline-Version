@@ -281,7 +281,7 @@ def write(R):
         signs += [sign(x, y, '@Web%s%d' % (c, 0 if shut else 1)) for x, y, _, _, shut in WEBS[c]]
     signs += R.many(plan.CURTAIN, '@Curtain') + R.many([(8, 23), (13, 23)], '@Statue') + R.many([(1, 3), (2, 3), (18, 3), (19, 3), (1, 24), (2, 24), (19, 24), (20, 24)], '@Loom') + \
         R.many([(4, 23), (6, 23), (15, 23), (17, 23)], '@Wool')
-    write_map(GYM, 'LAYOUT_TM_GROVE_GYM', [warp(10, 26, R.GROVE, 7), warp(11, 26, R.GROVE, 8)], people, signs, music='MUS_GYM', section='MAPSEC_MOSSGROVE')
+    write_map(GYM, 'LAYOUT_TM_GROVE_GYM', [warp(10, 26, R.GROVE, 7), warp(11, 26, R.GROVE, 8)], people, signs, music='MUS_TM_GYM', section='MAPSEC_MOSSGROVE')
     write_scripts(GYM, scripts(), TEXTS)
 
 

@@ -2,7 +2,7 @@
   "id": "MAP_PALMERA",
   "name": "Palmera",
   "layout": "LAYOUT_TM_PALMERA",
-  "music": "MUS_SLATEPORT",
+  "music": "MUS_TM_PALMERA",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_PALMERA",
   "requires_flash": false,

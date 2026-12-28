@@ -105,7 +105,7 @@ def grove():
 @@_EventScript_LinneaRuns::
 	lockall
 	delay 20
-	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playbgm MUS_TM_ENC_LINNEA, FALSE
 ''' % dict(y=mw.ARENA_DOOR[0][1] + 1 - y0, d=mw.ARENA_DOOR[0][1] - y0, a=a, b=b, g=G, s=27 - y0) + move(G, *['walk_fast_up'] * 5) + move(ME, DOWN) + WAIT + '\tapplymovement %s, Common_Movement_ExclamationMark\n' % G + WAIT + \
         say('LINNEA', 'LinneaBadge', 'LinneaLight', 'LinneaComes') + '\tclosemessage\n' + move(G, *['walk_fast_down'] * 7) + WAIT + '''	removeobject %s
 	setflag FLAG_TEMP_HIDE_LINNEA
@@ -188,7 +188,7 @@ def coast(world):
     n = world.out['CoraliaIsle_Coast'][y * w + x] & 1023
     return COAST_SCRIPT % dict(shut=metatile(x, y, n, True)) + say('LINNEA', 'LinneaWaits', 'LinneaKeeper') + '\tclosemessage\n' + move(L, UP) + WAIT + '\tdelay 30\n\tplayse SE_DOOR\n\tdelay 30\n' + move(L, DOWN) + WAIT + \
         '\tapplymovement %s, Common_Movement_FacePlayer\n' % L + WAIT + say('LINNEA', 'LinneaBattle') + HEAL_HERE + say('LINNEA', 'LinneaBegins') + r'''	closemessage
-	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playbgm MUS_TM_ENC_LINNEA, FALSE
 	trainerbattle_no_intro TRAINER_ISLE_LINNEA, @@_Text_LinneaDefeat
 	lock
 	setvar VAR_CORALIA_TOWER, 3
@@ -967,7 +967,7 @@ def lamp():
 	msgbox @@_Text_TwoInWhite, MSGBOX_DEFAULT
 ''' + say('SOLARA', 'SolaraHurry') + say('HELIO', 'HelioAlmost') + '\tclosemessage\n\tapplymovement %s, Common_Movement_ExclamationMark\n' % HE + WAIT + move(HE, LEFT) + WAIT + say('HELIO', 'HelioSees') + '\tclosemessage\n' + move(SO, 'delay_16', LEFT) + WAIT + \
         say('SOLARA', 'SolaraChild', 'SolaraKeeper', 'SolaraIntroduces') + r'''	closemessage
-	playbgm MUS_ENCOUNTER_AQUA, FALSE
+	playbgm MUS_TM_ENC_LICHT, FALSE
 	trainerbattle_no_intro TRAINER_ISLE_SOLARA, @@_Text_SolaraDefeat
 	lockall
 ''' + say('SOLARA', 'SolaraAfter') + '\tclosemessage\n' + move(SO, 'walk_down', LEFT) + WAIT + '''	goto @@_EventScript_HelioComes
@@ -976,7 +976,7 @@ def lamp():
 @@_EventScript_HelioAgain::
 ''' + say('SOLARA', 'SolaraAgain') + '\tclosemessage\n@@_EventScript_HelioComes::\n' + move(HE, *['walk_left'] * 3) + WAIT + say('HELIO', 'HelioTurn') + '\tclosemessage\n\tplayse SE_EXIT\n\tclearflag FLAG_TEMP_HIDE_LINNEA\n\taddobject %s\n' % LI2 + \
         move(LI2, 'walk_fast_right', 'walk_fast_right') + move(ME, 'delay_16', LEFT) + WAIT + say('LINNEA', 'LinneaTea') + HEAL_HERE + say('LINNEA', 'LinneaCheers') + '\tclosemessage\n' + move(ME, RIGHT) + WAIT + say('HELIO', 'HelioIntro') + r'''	closemessage
-	playbgm MUS_ENCOUNTER_AQUA, FALSE
+	playbgm MUS_TM_ENC_LICHT, FALSE
 	trainerbattle_no_intro TRAINER_ISLE_HELIO, @@_Text_HelioDefeat
 	lockall
 ''' + say('HELIO', 'HelioAfter') + '\tclosemessage\n\tplayse SE_ICE_BREAK\n' + move(HE, UP) + move(SO, UP) + move(ME, UP) + WAIT + '\tmsgbox @@_Text_CrystalCracks, MSGBOX_DEFAULT\n' + say('HELIO', 'HelioRun') + '\tclosemessage\n' + move(HE, RIGHT) + move(SO, LEFT) + WAIT + say('SOLARA', 'SolaraLeaves') + r'''	closemessage

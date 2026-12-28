@@ -141,7 +141,7 @@ def west_code():
 	waitmovement 0
 ''' % C + say('CORVIN', 'CorvinHere') + '\tclosemessage\n\twaitse\n\tplaymoncry SPECIES_PALOSSAND, CRY_MODE_NORMAL\n' + move('LOCALID_WEST_PALOSSAND', 'jump_in_place_down') + WAIT + \
         '\tmsgbox @@_Text_CastleGrowls, MSGBOX_DEFAULT\n\twaitmoncry\n\tclosemessage\n' + move(M_, 'walk_in_place_faster_right', 'walk_in_place_faster_left', UP) + move(F_, 'walk_in_place_faster_left', 'walk_in_place_faster_right', UP) + WAIT + '\tmsgbox @@_Text_ThiefSand, MSGBOX_DEFAULT\n' + \
-        say('CORVIN', 'CorvinPlan') + '\tclosemessage\n' + lab.HEAL + '\tapplymovement %s, Common_Movement_FacePlayer\n' % F_ + WAIT + r'''	playbgm MUS_ENCOUNTER_AQUA, FALSE
+        say('CORVIN', 'CorvinPlan') + '\tclosemessage\n' + lab.HEAL + '\tapplymovement %s, Common_Movement_FacePlayer\n' % F_ + WAIT + r'''	playbgm MUS_TM_ENC_LICHT, FALSE
 	msgbox @@_Text_ThiefIntro, MSGBOX_DEFAULT
 	closemessage
 	trainerbattle_no_intro TRAINER_ISLE_LICHT_4, @@_Text_ThiefDefeat
@@ -218,7 +218,7 @@ def pier_code(x0, y0):
     return s + '''
 @@_EventScript_Farewell::
 ''' + move(ME, DOWN) + WAIT + say('MOM', 'MomPacked') + say('DAD', 'DadProud') + r'''	call @@_EventScript_MomGives
-''' + say('LINNEA', 'LinneaReady') + '\tclosemessage\n\tplaybgm MUS_ENCOUNTER_BRENDAN, FALSE\n' + move(C, 'walk_in_place_faster_down', 'delay_16', UP) + WAIT + say('CORVIN', 'CorvinStop', 'CorvinWhy') + '\tclosemessage\n' + lab.HEAL + say('CORVIN', 'CorvinGo') + r'''	closemessage
+''' + say('LINNEA', 'LinneaReady') + '\tclosemessage\n\tplaybgm MUS_TM_ENC_CORVIN, FALSE\n' + move(C, 'walk_in_place_faster_down', 'delay_16', UP) + WAIT + say('CORVIN', 'CorvinStop', 'CorvinWhy') + '\tclosemessage\n' + lab.HEAL + say('CORVIN', 'CorvinGo') + r'''	closemessage
 	trainerbattle_no_intro TRAINER_ISLE_CORVIN_3, @@_Text_CorvinDefeat
 	lockall
 ''' + say('CORVIN', 'CorvinAfter') + move(L, RIGHT) + WAIT + say('LINNEA', 'LinneaHug') + move(C, LEFT) + WAIT + say('CORVIN', 'CorvinNoHug') + r'''	closemessage

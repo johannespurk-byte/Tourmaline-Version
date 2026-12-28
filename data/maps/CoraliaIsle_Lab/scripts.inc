@@ -263,7 +263,7 @@ CoraliaIsle_Lab_EventScript_RivalsChoose::
 	setspeaker SP_NAME_CEDAR
 	msgbox CoraliaIsle_Lab_Text_Partners, MSGBOX_DEFAULT
 	closemessage
-	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playbgm MUS_TM_ENC_LINNEA, FALSE
 	applymovement LOCALID_CORALIA_LAB_LINNEA, Common_Movement_ExclamationMark
 	waitmovement 0
 	applymovement LOCALID_CORALIA_LAB_LINNEA, CoraliaIsle_Lab_Movement_M19
@@ -284,7 +284,7 @@ CoraliaIsle_Lab_EventScript_RivalsChoose::
 	playfanfare MUS_HEAL
 	special HealPlayerParty
 	waitfanfare
-	playbgm MUS_ENCOUNTER_BRENDAN, FALSE
+	playbgm MUS_TM_ENC_CORVIN, FALSE
 	applymovement LOCALID_CORALIA_LAB_CORVIN, Common_Movement_ExclamationMark
 	waitmovement 0
 	applymovement LOCALID_PLAYER, CoraliaIsle_Lab_Movement_M23

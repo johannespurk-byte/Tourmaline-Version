@@ -705,7 +705,7 @@ write_scripts(MART, '\n@@_MapScripts::\n\t.byte 0\n' + shop('Clerk', ('POKE_BALL
     ('CamperAfter', "Off the isle, most POKéMON hide in the grass. That's where a REPEL is worth its money.", "Außerhalb der Insel verstecken sich die meisten POKéMON im Gras. Da lohnt sich ein SCHUTZ."),
     ('Woman', "NEST BALLS are made for young POKéMON. Just right for our woods!", "NESTBÄLLE sind wie gemacht für junge POKéMON. Genau richtig für unseren Wald!")])
 write_map(HERBS, 'LAYOUT_LAVARIDGE_TOWN_HERB_SHOP', [warp(3, 7, GROVE, 2), warp(4, 7, GROVE, 2)], [
-    obj('WOMAN_2', 3, 2, 'FACE_DOWN', '@Clerk'), obj('EXPERT_M', 8, 4, 'WANDER_LEFT_AND_RIGHT', '@Healer', rx=1), mon('ODDISH', 6, 6, 'LOOK_AROUND', '@Oddish')], **INSIDE)
+    obj('WOMAN_2', 3, 2, 'FACE_DOWN', '@Clerk'), obj('EXPERT_M', 8, 4, 'WANDER_LEFT_AND_RIGHT', '@Healer', rx=1), mon('ODDISH', 6, 6, 'LOOK_AROUND', '@Oddish')], **INSIDE, music='MUS_TM_MOSSGROVE_HOME')
 write_scripts(HERBS, '\n@@_MapScripts::\n\t.byte 0\n' + shop('Clerk', ('ENERGY_POWDER', 'ENERGY_ROOT', 'HEAL_POWDER', 'REVIVAL_HERB', 'ORAN_BERRY', 'PECHA_BERRY', 'CHERI_BERRY', 'RAWST_BERRY', 'WHITE_HERB', 'MENTAL_HERB')) +
               present('Healer', 'FLAG_RECEIVED_MOSSGROVE_HERB', 'ITEM_HEAL_POWDER', 2) + cry('Oddish', 'ODDISH'), [
     ('Clerk', "Welcome to the HERB SHOP. Everything here grows in our woods.\\pIt tastes bitter, but it works!", "Willkommen im KRÄUTERLADEN. Alles hier wächst in unserem Wald.\\pEs schmeckt bitter, aber es wirkt!"),
@@ -713,16 +713,16 @@ write_scripts(HERBS, '\n@@_MapScripts::\n\t.byte 0\n' + shop('Clerk', ('ENERGY_P
     ('HealerAfter', "Use it too often and your POKéMON will like you less. Give them a treat afterwards!", "Gibst du sie zu oft, mag dich dein POKéMON weniger. Gib ihm danach etwas Leckeres!"),
     ('Oddish', "ODDISH: Oddish!\\pThere's a price tag on its leaves. That must be a mistake…", "MYRAPLA: Myra!\\pAn seinen Blättern hängt ein Preisschild. Das muss ein Versehen sein…")])
 PLAIN = '\n@@_MapScripts::\n\t.byte 0\n'
-write_map(G1, 'LAYOUT_HOUSE2', [warp(3, 7, GROVE, 3), warp(4, 7, GROVE, 3)], [obj('OLD_MAN', 3, 3, 'FACE_RIGHT', '@Carver'), obj('BOY_2', 8, 4, 'LOOK_AROUND', '@Boy')], **INSIDE)
+write_map(G1, 'LAYOUT_HOUSE2', [warp(3, 7, GROVE, 3), warp(4, 7, GROVE, 3)], [obj('OLD_MAN', 3, 3, 'FACE_RIGHT', '@Carver'), obj('BOY_2', 8, 4, 'LOOK_AROUND', '@Boy')], **INSIDE, music='MUS_TM_MOSSGROVE_HOME')
 write_scripts(G1, PLAIN + talk('Carver', 'Boy'), [
     ('Carver', "I carve POKéMON out of fallen branches. The one over there was supposed to be a TORCHIC.\\pNow it's a chair.", "Ich schnitze POKéMON aus heruntergefallenen Ästen. Das da drüben sollte ein FLEMMLI werden.\\pJetzt ist es ein Stuhl."),
     ('Boy', "Our door always creaks. Grandpa says that's the wood telling stories.", "Unsere Tür knarrt immer. Opa sagt, dann erzählt das Holz Geschichten.")])
-write_map(G2, 'LAYOUT_HOUSE3', [warp(3, 7, GROVE, 4), warp(4, 7, GROVE, 4)], [obj('WOMAN_4', 2, 3, 'FACE_RIGHT', '@Mother'), obj('LITTLE_GIRL', 6, 5, 'LOOK_AROUND', '@Child'), mon('SEEDOT', 7, 3, 'WANDER_AROUND', '@Seedot', 1, 1)], **INSIDE)
+write_map(G2, 'LAYOUT_HOUSE3', [warp(3, 7, GROVE, 4), warp(4, 7, GROVE, 4)], [obj('WOMAN_4', 2, 3, 'FACE_RIGHT', '@Mother'), obj('LITTLE_GIRL', 6, 5, 'LOOK_AROUND', '@Child'), mon('SEEDOT', 7, 3, 'WANDER_AROUND', '@Seedot', 1, 1)], **INSIDE, music='MUS_TM_MOSSGROVE_HOME')
 write_scripts(G2, PLAIN + talk('Mother', 'Child') + cry('Seedot', 'SEEDOT'), [
     ('Mother', "We have to count our nuts every evening. One of them is always a SEEDOT!", "Wir müssen jeden Abend unsere Nüsse zählen. Eine davon ist immer ein SAMURZEL!"),
     ('Child', "I nearly cracked it! It was not happy…", "Ich hätte es fast geknackt! Das fand es gar nicht gut…"),
     ('Seedot', "SEEDOT: Doot?", "SAMURZEL: Samu?")])
-write_map(G3, 'LAYOUT_HOUSE4', [warp(3, 8, GROVE, 5), warp(4, 8, GROVE, 5)], [obj('OLD_WOMAN', 2, 4, 'FACE_RIGHT', '@Granny'), mon('MUNCHLAX', 6, 3, 'FACE_LEFT', '@Munchlax')], **INSIDE)
+write_map(G3, 'LAYOUT_HOUSE4', [warp(3, 8, GROVE, 5), warp(4, 8, GROVE, 5)], [obj('OLD_WOMAN', 2, 4, 'FACE_RIGHT', '@Granny'), mon('MUNCHLAX', 6, 3, 'FACE_LEFT', '@Munchlax')], **INSIDE, music='MUS_TM_MOSSGROVE_HOME')
 write_scripts(G3, PLAIN + present('Granny', 'FLAG_RECEIVED_MOSSGROVE_LEFTOVERS', 'ITEM_LEFTOVERS', 1) + cry('Munchlax', 'MUNCHLAX'), [
     ('Granny', "Have you walked all the way from the coast? Oh dear, you must be starving!\\pI've cooked for twelve, as always. Take the rest with you!", "Bist du den ganzen Weg von der Küste hergelaufen? Ach je, du musst ja völlig verhungert sein!\\pIch habe wie immer für zwölf gekocht. Nimm die Reste mit!"),
     ('GrannyAfter', "If a POKéMON holds the LEFTOVERS, it nibbles at them during the whole battle.", "Trägt ein POKéMON die ÜBERRESTE, knabbert es den ganzen Kampf über daran."),

@@ -81,7 +81,7 @@ CoraliaIsle_Coast_EventScript_Linnea::
 	setspeaker SP_NAME_LINNEA
 	msgbox CoraliaIsle_Coast_Text_LinneaBegins, MSGBOX_DEFAULT
 	closemessage
-	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playbgm MUS_TM_ENC_LINNEA, FALSE
 	trainerbattle_no_intro TRAINER_ISLE_LINNEA, CoraliaIsle_Coast_Text_LinneaDefeat
 	lock
 	setvar VAR_CORALIA_TOWER, 3

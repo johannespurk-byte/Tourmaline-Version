@@ -70,7 +70,7 @@ def village_scene():
 	playse SE_PIN
 	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
 	waitmovement 0
-	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playbgm MUS_TM_ENC_LINNEA, FALSE
 ''' + move(OUT, *['walk_fast_left'] * 8 + ['walk_fast_up'] * 2) + WAIT + move(ME, DOWN) + WAIT + say('LINNEA', 'LinneaGreets', 'LinneaDream') + '\tclosemessage\n' + \
         together('dddrrrddddrrrd') + move(OUT, RIGHT) + move(ME, RIGHT) + WAIT + '\tdelay 20\n' + say('LINNEA', 'LinneaShadow') + \
         move(OUT, UP) + move(ME, DOWN) + WAIT + say('LINNEA', 'LinneaWish') + '\tclosemessage\n' + move(OUT, RIGHT) + move(ME, RIGHT) + WAIT + '\tdelay 30\n\tplayse SE_PUDDLE\n\tdelay 50\n' + \
@@ -275,11 +275,11 @@ def write_lab():
 	call_if_eq VAR_STARTER_MON, 1, @@_EventScript_LinneaTakesGrass
 	call_if_eq VAR_STARTER_MON, 2, @@_EventScript_LinneaTakesFire
 ''' + say('LINNEA', 'LinneaTook') + say('CEDAR', 'Partners') + '\tclosemessage\n' + \
-        '\tplaybgm MUS_ENCOUNTER_MAY, FALSE\n\tapplymovement %s, Common_Movement_ExclamationMark\n' % L + WAIT + move(L, RIGHT) + move(ME, 'walk_down', LEFT) + move(C, LEFT) + WAIT + say('LINNEA', 'LinneaChallenge') + r'''	closemessage
+        '\tplaybgm MUS_TM_ENC_LINNEA, FALSE\n\tapplymovement %s, Common_Movement_ExclamationMark\n' % L + WAIT + move(L, RIGHT) + move(ME, 'walk_down', LEFT) + move(C, LEFT) + WAIT + say('LINNEA', 'LinneaChallenge') + r'''	closemessage
 	trainerbattle_earlyrival TRAINER_ISLE_LINNEA_LAB, RIVAL_BATTLE_HEAL_AFTER, @@_Text_LinneaDefeat, @@_Text_LinneaVictory
 	call_if_eq VAR_RESULT, TRUE, @@_EventScript_LinneaWon
 	call_if_eq VAR_RESULT, FALSE, @@_EventScript_LinneaLost
-''' + move(ME, UP) + WAIT + say('CEDAR', 'CedarHeals') + HEAL_HERE + '\tplaybgm MUS_ENCOUNTER_BRENDAN, FALSE\n\tapplymovement %s, Common_Movement_ExclamationMark\n' % C + WAIT + move(ME, RIGHT) + WAIT + \
+''' + move(ME, UP) + WAIT + say('CEDAR', 'CedarHeals') + HEAL_HERE + '\tplaybgm MUS_TM_ENC_CORVIN, FALSE\n\tapplymovement %s, Common_Movement_ExclamationMark\n' % C + WAIT + move(ME, RIGHT) + WAIT + \
         say('CORVIN', 'CorvinChallenge') + r'''	closemessage
 	trainerbattle_earlyrival TRAINER_ISLE_CORVIN_1, RIVAL_BATTLE_HEAL_AFTER, @@_Text_CorvinDefeat, @@_Text_CorvinVictory
 	call_if_eq VAR_RESULT, TRUE, @@_EventScript_CorvinWon
@@ -496,7 +496,7 @@ def rivals_grove():
 	applymovement %s, Common_Movement_ExclamationMark
 	applymovement %s, Common_Movement_ExclamationMark
 	waitmovement 0
-	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playbgm MUS_TM_ENC_LINNEA, FALSE
 """ % (GL, GC) + ''.join('\tcall_if_eq VAR_0x8008, %d, @@_EventScript_RivalsRow%d\n' % (r, r) for r in range(GATE)) + \
         move(GL, *['walk_left'] * 3) + move(GC, *['walk_left'] * 3) + WAIT + say('LINNEA', 'LinneaIntro') + say('CORVIN', 'CorvinWaits') + '\tclosemessage\n' + \
         move(GL, 'walk_up', DOWN) + move(GC, 'walk_up', 'walk_left') + WAIT + """	goto @@_EventScript_CorvinFights
@@ -509,7 +509,7 @@ def rivals_grove():
 	applymovement %s, Common_Movement_FacePlayer
 	waitmovement 0
 @@_EventScript_CorvinFights::
-""" % (GL, GC) + say('CORVIN', 'CorvinHeals') + '\tclosemessage\n' + HEAL + '\tplaybgm MUS_ENCOUNTER_BRENDAN, FALSE\n' + say('CORVIN', 'CorvinIntro') + """	closemessage
+""" % (GL, GC) + say('CORVIN', 'CorvinHeals') + '\tclosemessage\n' + HEAL + '\tplaybgm MUS_TM_ENC_CORVIN, FALSE\n' + say('CORVIN', 'CorvinIntro') + """	closemessage
 	trainerbattle_no_intro TRAINER_ISLE_CORVIN_2, @@_Text_CorvinDefeat
 	lockall
 """ + say('CORVIN', 'CorvinAfter') + '\tcall_if_unset FLAG_RECEIVED_POKE_VIAL, @@_EventScript_GiveVial\n' + say('LINNEA', 'LinneaTalk') + say('CORVIN', 'CorvinTalk') + say('LINNEA', 'LinneaGoodbye') + '\tclosemessage\n' + HEAL + """	fadescreen FADE_TO_BLACK

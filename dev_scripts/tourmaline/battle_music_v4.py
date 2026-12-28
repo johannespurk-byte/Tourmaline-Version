@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Tourmaline: battle and encounter music, version 4 (all themes newly composed, battle_themes_v4.py).
+"""OLD: the battle music now comes from dev_scripts/tourmaline/music/make_battle_music.py, which still uses the lists
+of instruments (VOICES) here and the motifs of the guests in battle_themes_v4.py. Do not run this file any more.
+
+Tourmaline: battle and encounter music, version 4 (all themes newly composed, battle_themes_v4.py).
 
 Version 4 adds a solo / bridge section D (its own progression, motif, lead and groove) and an
 octave doubling of the melody in the last chorus.

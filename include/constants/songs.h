@@ -673,6 +673,26 @@
 #define MUS_TM_BLOSSOM_WOODS        729
 #define MUS_TM_LIGHTHOUSE           730
 #define MUS_TM_LIGHTHOUSE_DAY       731
+#define MUS_TM_VS_CORVIN            732
+#define MUS_TM_VS_LINNEA            733
+#define MUS_TM_ENC_CORVIN           734
+#define MUS_TM_ENC_LINNEA           735
+#define MUS_TM_ENC_LICHT            736
+#define MUS_TM_ENC_ETERNITY         737
+#define MUS_TM_MOSSGROVE_HOME       738
+#define MUS_TM_PALMERA              739
+#define MUS_TM_PALMERA_HOME         740
+#define MUS_TM_GYM                  741
+#define MUS_TM_RAID_LOBBY           742
+#define MUS_TM_VICTORY_WILD         743
+#define MUS_TM_VICTORY_TRAINER      744
+#define MUS_TM_VICTORY_GYM          745
+#define MUS_TM_VICTORY_RIVAL        746
+#define MUS_TM_VICTORY_LICHT        747
+#define MUS_TM_VICTORY_ETERNITY     748
+#define MUS_TM_VICTORY_RAID         749
+#define MUS_TM_VICTORY_TOTEM        750
+#define MUS_TM_VICTORY_CHAMPION     751
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

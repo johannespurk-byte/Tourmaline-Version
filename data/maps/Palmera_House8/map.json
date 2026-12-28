@@ -2,7 +2,7 @@
   "id": "MAP_PALMERA_HOUSE8",
   "name": "Palmera_House8",
   "layout": "LAYOUT_TM_PALM_HUT3",
-  "music": "MUS_SLATEPORT",
+  "music": "MUS_TM_PALMERA_HOME",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_PALMERA",
   "requires_flash": false,

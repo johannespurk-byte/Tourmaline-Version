@@ -194,7 +194,7 @@ CoraliaIsle_SouthBeach_EventScript_Farewell::
 	setspeaker SP_NAME_LINNEA
 	msgbox CoraliaIsle_SouthBeach_Text_LinneaReady, MSGBOX_DEFAULT
 	closemessage
-	playbgm MUS_ENCOUNTER_BRENDAN, FALSE
+	playbgm MUS_TM_ENC_CORVIN, FALSE
 	applymovement LOCALID_PIER_CORVIN, CoraliaIsle_SouthBeach_Movement_M4
 	waitmovement 0
 	setspeaker SP_NAME_CORVIN

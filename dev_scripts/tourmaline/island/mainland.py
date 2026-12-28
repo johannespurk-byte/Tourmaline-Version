@@ -13,7 +13,7 @@ PC1, PC2, MART = 'Palmera_PokemonCenter_1F', 'Palmera_PokemonCenter_2F', 'Palmer
 IDS.update({BEACH: 'MAP_PALMERA_BEACH', TOWN: 'MAP_PALMERA'})
 IDS.update({n: 'MAP_PALMERA_HOUSE%d' % (i + 1) for i, n in enumerate(HOUSES)})
 IDS.update({PC1: 'MAP_PALMERA_POKEMON_CENTER_1F', PC2: 'MAP_PALMERA_POKEMON_CENTER_2F', MART: 'MAP_PALMERA_MART'})
-MUSIC_BEACH, MUSIC_TOWN = 'MUS_TM_CORALIA_BEACH', 'MUS_SLATEPORT'
+MUSIC_BEACH, MUSIC_TOWN = 'MUS_TM_CORALIA_BEACH', 'MUS_TM_PALMERA'
 px, py = land.PIER[:2]
 LANDING = (px + 1, py + 6)                              # where the boat puts the player down
 L, C = 'LOCALID_PALMERA_BEACH_LINNEA', 'LOCALID_PALMERA_BEACH_CORVIN'
@@ -248,7 +248,7 @@ def rooms(R):
 
     def house(i, room, objects, code, texts):
         n = HOUSES[i - 1]
-        write_map(n, 'LAYOUT_TM_PALM_HUT%d' % room, [warp(3, 7, TOWN, i + 1), warp(4, 7, TOWN, i + 1)], objects, **INSIDE, music=MUSIC_TOWN)
+        write_map(n, 'LAYOUT_TM_PALM_HUT%d' % room, [warp(3, 7, TOWN, i + 1), warp(4, 7, TOWN, i + 1)], objects, **INSIDE, music='MUS_TM_PALMERA_HOME')
         write_scripts(n, '\n@@_MapScripts::\n\t.byte 0\n' + code, texts)
     house(1, 1, [obj('WOMAN_4', 2, 4, 'FACE_RIGHT', '@Mother'), obj('LITTLE_BOY', 6, 6, 'LOOK_AROUND', '@Child')], talk('Mother', 'Child'), [
         ('Mother', "Welcome to PALMERA! Our door is always open. Well… it doesn't have a lock.", "Willkommen in PALMERA! Unsere Tür steht immer offen. Na ja… sie hat gar kein Schloss."),

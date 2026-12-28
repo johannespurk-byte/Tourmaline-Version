@@ -2,7 +2,7 @@
   "id": "MAP_MOSSGROVE_HERB_SHOP",
   "name": "Mossgrove_HerbShop",
   "layout": "LAYOUT_LAVARIDGE_TOWN_HERB_SHOP",
-  "music": "MUS_TM_CORALIA_HOME",
+  "music": "MUS_TM_MOSSGROVE_HOME",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MOSSGROVE",
   "requires_flash": false,

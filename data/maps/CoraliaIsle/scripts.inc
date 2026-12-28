@@ -31,7 +31,7 @@ CoraliaIsle_EventScript_LinneaCalls::
 	playse SE_PIN
 	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
 	waitmovement 0
-	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playbgm MUS_TM_ENC_LINNEA, FALSE
 	applymovement LOCALID_CORALIA_LINNEA, CoraliaIsle_Movement_M0
 	waitmovement 0
 	applymovement LOCALID_PLAYER, CoraliaIsle_Movement_M1
