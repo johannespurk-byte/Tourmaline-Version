@@ -10,6 +10,7 @@
 #include "malloc.h"
 #include "secret_base.h"
 #include "item_menu.h"
+#include "script.h"
 #include "party_menu.h"
 #include "strings.h"
 #include "load_save.h"
@@ -97,17 +98,11 @@ struct ItemSlot NONNULL BagPocket_GetSlotData(struct BagPocket *pocket, u32 pock
 {
     switch (pocket->id)
     {
-    case POCKET_ITEMS:
-    case POCKET_KEY_ITEMS:
-    case POCKET_POKE_BALLS:
-    case POCKET_TM_HM:
-    case POCKET_BERRIES:
-        return BagPocket_GetSlotDataGeneric(pocket, pocketPos);
     case POCKET_DUMMY:
         return BagPocket_GetSlotDataPC(pocket, pocketPos);
+    default:
+        return BagPocket_GetSlotDataGeneric(pocket, pocketPos);
     }
-
-    return (struct ItemSlot) {0}; // Because compiler complains
 }
 
 void NONNULL BagPocket_SetSlotData(struct BagPocket *pocket, u32 pocketPos, struct ItemSlot newSlot)
@@ -120,15 +115,11 @@ void NONNULL BagPocket_SetSlotData(struct BagPocket *pocket, u32 pocketPos, stru
 
     switch (pocket->id)
     {
-    case POCKET_ITEMS:
-    case POCKET_KEY_ITEMS:
-    case POCKET_POKE_BALLS:
-    case POCKET_TM_HM:
-    case POCKET_BERRIES:
-        BagPocket_SetSlotDataGeneric(pocket, pocketPos, newSlot);
-        break;
     case POCKET_DUMMY:
         BagPocket_SetSlotDataPC(pocket, pocketPos, newSlot);
+        break;
+    default:
+        BagPocket_SetSlotDataGeneric(pocket, pocketPos, newSlot);
         break;
     }
 }
@@ -154,10 +145,17 @@ void InitializeBagPocket(enum Pocket pocket, enum BagCounts count, struct ItemSl
 void SetBagItemsPointers(void)
 {
     InitializeBagPocket(POCKET_ITEMS, BAG_ITEMS_COUNT, gSaveBlock1Ptr->bag.items);
-    InitializeBagPocket(POCKET_KEY_ITEMS, BAG_KEYITEMS_COUNT, gSaveBlock1Ptr->bag.keyItems);
-    InitializeBagPocket(POCKET_POKE_BALLS, BAG_POKEBALLS_COUNT, gSaveBlock1Ptr->bag.pokeBalls);
+    InitializeBagPocket(POCKET_MEDICINE, BAG_MEDICINE_COUNT, gSaveBlock1Ptr->bag.medicine);
     InitializeBagPocket(POCKET_TM_HM, BAG_TMHM_COUNT, gSaveBlock1Ptr->bag.TMsHMs);
-    InitializeBagPocket(POCKET_BERRIES, BAG_BERRIES_COUNT, gSaveBlock1Ptr->bag.berries);
+    InitializeBagPocket(POCKET_POKE_BALLS, BAG_POKEBALLS_COUNT, gSaveBlock1Ptr->bagMore.pokeBalls);
+    InitializeBagPocket(POCKET_BATTLE, BAG_BATTLE_COUNT, gSaveBlock1Ptr->bagMore.battle);
+    InitializeBagPocket(POCKET_TRAINING, BAG_TRAINING_COUNT, gSaveBlock1Ptr->bagMore.training);
+    InitializeBagPocket(POCKET_HELD, BAG_HELD_COUNT, gSaveBlock1Ptr->bagMore.held);
+    InitializeBagPocket(POCKET_EVOLUTION, BAG_EVOLUTION_COUNT, gSaveBlock1Ptr->bagMore.evolution);
+    InitializeBagPocket(POCKET_MEGA, BAG_MEGA_COUNT, gSaveBlock1Ptr->bagMore.mega);
+    InitializeBagPocket(POCKET_TREASURES, BAG_TREASURES_COUNT, gSaveBlock1Ptr->bagMore.treasures);
+    InitializeBagPocket(POCKET_BERRIES, BAG_BERRIES_COUNT, gSaveBlock1Ptr->bagMore.berries);
+    InitializeBagPocket(POCKET_KEY_ITEMS, BAG_KEYITEMS_COUNT, gSaveBlock1Ptr->bagMore.keyItems);
 }
 
 u8 *CopyItemName(enum Item itemId, u8 *dst)
@@ -558,6 +556,38 @@ void MoveItemSlotInPC(struct ItemSlot *itemSlots, u32 from, u32 to)
 void ClearBag(void)
 {
     CpuFastFill(0, &gSaveBlock1Ptr->bag, sizeof(struct Bag));
+    CpuFastFill(0, &gSaveBlock1Ptr->bagMore, sizeof(struct BagMore));
+    FlagSet(FLAG_TOURMALINE_BIG_BAG);
+}
+
+// Tourmaline: for the message after an item was found; VAR_RESULT is the pocket
+void Tourmaline_BufferPocketName(struct ScriptContext *ctx)
+{
+    if (gSpecialVar_Result < POCKETS_COUNT)
+        StringCopy(gStringVar3, gPocketNamesStringsTable[gSpecialVar_Result]);
+}
+
+// Tourmaline: a game from the time of five pockets. Its bag was one row of 186 places, and behind it,
+// where the new pockets are, were secret bases.
+STATIC_ASSERT(sizeof(struct Bag) == 186 * sizeof(struct ItemSlot), OldBagKeepsItsSize);
+STATIC_ASSERT(sizeof(struct BagMore) == 18 * sizeof(struct SecretBase), BagMoreFillsTheSecretBases);
+
+void Tourmaline_ConvertOldBag(void)
+{
+    struct ItemSlot *old;
+    u32 i, count = sizeof(struct Bag) / sizeof(struct ItemSlot);
+
+    if (FlagGet(FLAG_TOURMALINE_BIG_BAG))
+        return;
+    old = Alloc(sizeof(struct Bag));
+    memcpy(old, &gSaveBlock1Ptr->bag, sizeof(struct Bag));
+    ClearBag();
+    for (i = 0; i < count; i++)
+    {
+        if (old[i].itemId != ITEM_NONE)
+            AddBagItem(old[i].itemId, old[i].quantity ^ gSaveBlock2Ptr->encryptionKey);
+    }
+    Free(old);
 }
 
 static inline u16 NONNULL BagPocket_CountTotalItemQuantity(struct BagPocket *pocket, enum Item itemId)

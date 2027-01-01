@@ -130,7 +130,7 @@ write_jasc(D + 'text.pal', [gba(c) for c in TEXT])
 
 # ------------------------------------------------------------------ icons (16x16 each)
 # order = enum in src/tourmaline_start_menu.c
-ICONS = ['pokedex', 'dexnav', 'pokemon', 'bag', 'pokenav', 'player', 'save', 'options', 'codes', 'debug']
+ICONS = ['pokedex', 'dexnav', 'pokemon', 'bag', 'pokenav', 'player', 'save', 'options', 'codes', 'debug', 'quests']
 ic = indexed((16, 16 * len(ICONS)), TEXT)
 q = ic.load()
 
@@ -223,6 +223,12 @@ disc(k, 8, 9, 3.2, 14)
 box(k, 8, 6, 8, 12, 15)
 for x, y in ((3, 7), (3, 10), (12, 7), (12, 10), (6, 3), (10, 3)):
     px(k, x, y, 15)
+
+k = ICONS.index('quests')             # a scroll with a list
+box(k, 3, 2, 12, 13, 11, 15)
+for i, c in enumerate((9, 9, 8)):
+    box(k, 5, 4 + 3 * i, 6, 5 + 3 * i, c)
+    box(k, 8, 4 + 3 * i, 11, 4 + 3 * i, 15)
 
 ic.save(D + 'icons.png', bits=4)
 print('icons:', len(ICONS))

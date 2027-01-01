@@ -93,7 +93,7 @@ Mossgrove_House1_EventScript_Boy::
 	end
 
 Mossgrove_House1_Text_RabanBadge:
-	tm_de 692
+	tm_de 748
 	.string "Is that the SILK BADGE? Let me see…\p"
 	.string "Mine were made of wood. I carved\n"
 	.string "them myself, back when I was still\l"
@@ -101,7 +101,7 @@ Mossgrove_House1_Text_RabanBadge:
 	.string "CORVIN is my grandson.$"
 
 Mossgrove_House1_Text_RabanSerica:
-	tm_de 698
+	tm_de 754
 	.string "SERICA learned from me. She wove\n"
 	.string "her very first net between my chair\l"
 	.string "legs. I was sitting on the chair.\p"
@@ -111,7 +111,7 @@ Mossgrove_House1_Text_RabanSerica:
 	.string "middle of the sea.$"
 
 Mossgrove_House1_Text_RabanAsks:
-	tm_de 691
+	tm_de 747
 	.string "My old birds haven't flown in\n"
 	.string "years. They keep looking at you,\l"
 	.string "though.\p"
@@ -119,17 +119,17 @@ Mossgrove_House1_Text_RabanAsks:
 	.string "of a battle?$"
 
 Mossgrove_House1_Text_RabanBegins:
-	tm_de 693
+	tm_de 749
 	.string "Then open the window, my child!\n"
 	.string "It's going to get windy in here!$"
 
 Mossgrove_House1_Text_RabanDefeat:
-	tm_de 694
+	tm_de 750
 	.string "Hahaha! I had almost forgotten how\n"
 	.string "good that feels!$"
 
 Mossgrove_House1_Text_RabanSecret:
-	tm_de 697
+	tm_de 753
 	.string "CORVIN believes I never lost a\n"
 	.string "battle. That's why he thinks he\l"
 	.string "mustn't lose, either.\p"
@@ -142,14 +142,14 @@ Mossgrove_House1_Text_RabanSecret:
 	.string "am.$"
 
 Mossgrove_House1_Text_RabanGives:
-	tm_de 695
+	tm_de 751
 	.string "Take this. It belonged to my very\n"
 	.string "first bird. It lost with me two\l"
 	.string "hundred and twelve times and never\l"
 	.string "complained once.$"
 
 Mossgrove_House1_Text_RabanAfter:
-	tm_de 690
+	tm_de 746
 	.string "A rival is a friend who doesn't let\n"
 	.string "you sleep. Look after my grandson,\l"
 	.string "will you?\p"
@@ -157,7 +157,7 @@ Mossgrove_House1_Text_RabanAfter:
 	.string "letter. It'll be a long one.$"
 
 Mossgrove_House1_Text_RabanProud:
-	tm_de 696
+	tm_de 752
 	.string "CORVIN was here before he left. He\n"
 	.string "looked at the beam for a long time\l"
 	.string "and counted all the notches.\p"
@@ -166,13 +166,13 @@ Mossgrove_House1_Text_RabanProud:
 	.string "{PLAYER}. He laughed!$"
 
 Mossgrove_House1_Text_RabanWaits:
-	tm_de 699
+	tm_de 755
 	.string "Come back when you have time. I'll\n"
 	.string "oil the hinges of my SKARMORY until\l"
 	.string "then.$"
 
 Mossgrove_House1_Text_CarverShutters:
-	tm_de 688
+	tm_de 744
 	.string "Close the door, quickly! The mist\n"
 	.string "mustn't get in!\p"
 	.string "My bones told me this morning:\n"
@@ -180,7 +180,7 @@ Mossgrove_House1_Text_CarverShutters:
 	.string "to my bones.$"
 
 Mossgrove_House1_Text_CarverRing:
-	tm_de 687
+	tm_de 743
 	.string "A ring of wood that knows many\n"
 	.string "stories? For SERICA?\p"
 	.string "Then it has to be this one. She\n"
@@ -190,12 +190,12 @@ Mossgrove_House1_Text_CarverRing:
 	.string "Hm. I can stand, too.$"
 
 Mossgrove_House1_Text_GotRing:
-	tm_de 689
+	tm_de 745
 	.string "{PLAYER} received a RING of old\n"
 	.string "wood!$"
 
 Mossgrove_House1_Text_CarverHurry:
-	tm_de 686
+	tm_de 742
 	.string "Tell me… is there a boy out there\n"
 	.string "with a face as if he'd bitten into\l"
 	.string "a lemon? Is he still standing?\p"
@@ -203,7 +203,7 @@ Mossgrove_House1_Text_CarverHurry:
 	.string "as I am. Hurry!$"
 
 Mossgrove_House1_Text_CarverChair:
-	tm_de 685
+	tm_de 741
 	.string "I'm carving a new chair. The one\n"
 	.string "over there was supposed to be a\l"
 	.string "TORCHIC, but it's quite\l"
@@ -213,14 +213,14 @@ Mossgrove_House1_Text_CarverChair:
 	.string "slept so well.$"
 
 Mossgrove_House1_Text_Carver:
-	tm_de 684
+	tm_de 740
 	.string "I carve POKéMON out of fallen\n"
 	.string "branches. The one over there was\l"
 	.string "supposed to be a TORCHIC.\p"
 	.string "Now it's a chair.$"
 
 Mossgrove_House1_Text_Boy:
-	tm_de 683
+	tm_de 739
 	.string "Our door always creaks. Grandpa\n"
 	.string "says that's the wood telling\l"
 	.string "stories.$"

@@ -73,6 +73,7 @@
 #define FLAG_TEMP_FIRE_OUT            FLAG_TEMP_18
 #define FLAG_TEMP_HIDE_SKITTY         FLAG_TEMP_17
 #define FLAG_TEMP_HIDE_LICHT          FLAG_TEMP_14
+#define FLAG_TEMP_HIDE_GULL           FLAG_TEMP_18 // the thief of the shovel, on two beaches
 #define FLAG_TEMP_PUMP                FLAG_TEMP_15
 #define FLAG_TEMP_BOILER              FLAG_TEMP_16
 #define FLAG_TEMP_GENERATOR           FLAG_TEMP_17 // never set
@@ -296,7 +297,7 @@
 #define FLAG_RECEIVED_TM_ROAR                0xE7
 #define FLAG_RECEIVED_TM_GIGA_DRAIN          0xE8
 
-#define FLAG_UNUSED_0x0E9                    0xE9 // Unused Flag
+#define FLAG_TOURMALINE_BIG_BAG              0xE9 // Tourmaline: this game has the bag with twelve pockets
 
 #define FLAG_RECEIVED_TM_REST                0xEA
 #define FLAG_RECEIVED_TM_ATTRACT             0xEB
@@ -721,14 +722,14 @@
 #define FLAG_TRIAL_MINT                                         0x279 // Tourmaline
 #define FLAG_TRIAL_PETAL                                        0x27A // Tourmaline
 #define FLAG_TRIAL_NETTLE                                       0x27B // Tourmaline: a wrong ingredient
-#define FLAG_UNUSED_0x27C  0x27C // Unused Flag
-#define FLAG_UNUSED_0x27D  0x27D // Unused Flag
-#define FLAG_UNUSED_0x27E  0x27E // Unused Flag
-#define FLAG_UNUSED_0x27F  0x27F // Unused Flag
-#define FLAG_UNUSED_0x280  0x280 // Unused Flag
-#define FLAG_UNUSED_0x281  0x281 // Unused Flag
-#define FLAG_UNUSED_0x282  0x282 // Unused Flag
-#define FLAG_UNUSED_0x283  0x283 // Unused Flag
+#define FLAG_QUEST_LETTER_1  0x27C // Tourmaline: the side stories of the isle
+#define FLAG_QUEST_LETTER_2  0x27D // Tourmaline: the side stories of the isle
+#define FLAG_QUEST_LETTER_3  0x27E // Tourmaline: the side stories of the isle
+#define FLAG_QUEST_LETTER_4  0x27F // Tourmaline: the side stories of the isle
+#define FLAG_QUEST_TRACE_1  0x280 // Tourmaline: the side stories of the isle
+#define FLAG_QUEST_TRACE_2  0x281 // Tourmaline: the side stories of the isle
+#define FLAG_QUEST_TRACE_3  0x282 // Tourmaline: the side stories of the isle
+#define FLAG_QUEST_ALL_DONE  0x283 // Tourmaline: the side stories of the isle
 #define FLAG_UNUSED_0x284  0x284 // Unused Flag
 #define FLAG_UNUSED_0x285  0x285 // Unused Flag
 #define FLAG_UNUSED_0x286  0x286 // Unused Flag

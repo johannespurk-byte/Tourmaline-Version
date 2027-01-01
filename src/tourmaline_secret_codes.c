@@ -226,7 +226,6 @@ static bool32 GiveRewards(const struct SecretCode *code)
     return TRUE;
 }
 
-static EWRAM_DATA bool8 sFromField = FALSE; // typed in from the start menu during the game
 
 static void RedeemCode(void)
 {
@@ -247,7 +246,6 @@ static void RedeemCode(void)
 
     // the party and the objects of the map live outside the save blocks until the game is
     // continued; bring them in, so the save below keeps them (in the game they are live)
-    if (!sFromField)
         CopyPartyAndObjectsFromSave();
     if (!Tourmaline_HasRoomForRewards(code->rewards))
     {
@@ -277,23 +275,12 @@ static void CB2_Tourmaline_SecretCodeEntered(void)
         RedeemCode();
         sHasCodeMessage = TRUE;
     }
-    if (sFromField)
-        SetMainCallback2(CB2_Tourmaline_OpenStartMenu);
-    else
-        SetMainCallback2(CB2_ReinitMainMenu);
-}
-
-void CB2_Tourmaline_StartSecretCodeEntry(void)
-{
-    sFromField = FALSE;
-    sCodeInput[0] = EOS;
-    DoNamingScreen(NAMING_SCREEN_CODE, sCodeInput, 0, 0, 0, CB2_Tourmaline_SecretCodeEntered);
+    SetMainCallback2(CB2_Tourmaline_OpenStartMenu);
 }
 
 // from the start menu during the game
 void CB2_Tourmaline_StartSecretCodeEntryFromField(void)
 {
-    sFromField = TRUE;
     sCodeInput[0] = EOS;
     DoNamingScreen(NAMING_SCREEN_CODE, sCodeInput, 0, 0, 0, CB2_Tourmaline_SecretCodeEntered);
 }
@@ -313,7 +300,6 @@ void Tourmaline_ClearSecretCodeMessage(void)
 const u8 *Autopilot_RedeemCode(const u8 *code)
 {
     StringCopy(sCodeInput, code);
-    sFromField = TRUE;
     RedeemCode();
     return sCodeMessage;
 }

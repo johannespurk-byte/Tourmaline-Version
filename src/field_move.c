@@ -1,4 +1,6 @@
 #include "global.h"
+#include "item.h"
+#include "pokemon.h"
 #include "event_data.h"
 #include "field_move.h"
 #include "fldeff.h"
@@ -191,3 +193,15 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
         .hideIfLocked = TRUE,
     },
 };
+
+bool32 Tourmaline_CanUseFieldMove(struct Pokemon *mon, enum FieldMove fieldMove)
+{
+    enum Move move = FieldMove_GetMoveId(fieldMove);
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+
+    if (species == SPECIES_NONE || species == SPECIES_EGG)
+        return FALSE;
+    if (MonKnowsMove(mon, move))
+        return TRUE;
+    return IsMoveHM(move) && CheckBagHasItem(GetTMHMItemIdFromMoveId(move), 1) && CanLearnTeachableMove(species, move);
+}

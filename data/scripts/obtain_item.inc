@@ -23,10 +23,22 @@ EventScript_BufferPocketNameAndTryFanfare::
 	case POCKET_POKE_BALLS, EventScript_BufferPokeballsPocket
 	case POCKET_TM_HM,      EventScript_BufferTMHMsPocket
 	case POCKET_BERRIES,    EventScript_BufferBerriesPocket
+	case POCKET_MEDICINE, EventScript_BufferOtherPocket
+	case POCKET_BATTLE, EventScript_BufferOtherPocket
+	case POCKET_TRAINING, EventScript_BufferOtherPocket
+	case POCKET_HELD, EventScript_BufferOtherPocket
+	case POCKET_EVOLUTION, EventScript_BufferOtherPocket
+	case POCKET_MEGA, EventScript_BufferOtherPocket
+	case POCKET_TREASURES, EventScript_BufferOtherPocket
 	end
 
 EventScript_BufferItemsPocket::
 	bufferstdstring STR_VAR_3, STDSTRING_ITEMS
+	call_if_eq VAR_0x8007, TRUE, EventScript_PlayFanfareObtainedItem
+	return
+
+EventScript_BufferOtherPocket::
+	callnative Tourmaline_BufferPocketName
 	call_if_eq VAR_0x8007, TRUE, EventScript_PlayFanfareObtainedItem
 	return
 
@@ -256,7 +268,18 @@ EventScript_BufferPutAwayPocketName::
 	case POCKET_POKE_BALLS,  EventScript_BufferPutAwayPocketPokeBalls
 	case POCKET_TM_HM,     EventScript_BufferPutAwayPocketTMCase
 	case POCKET_BERRIES, EventScript_BufferPutAwayPocketBerryPouch
+	case POCKET_MEDICINE, EventScript_BufferPutAwayPocketOther
+	case POCKET_BATTLE, EventScript_BufferPutAwayPocketOther
+	case POCKET_TRAINING, EventScript_BufferPutAwayPocketOther
+	case POCKET_HELD, EventScript_BufferPutAwayPocketOther
+	case POCKET_EVOLUTION, EventScript_BufferPutAwayPocketOther
+	case POCKET_MEGA, EventScript_BufferPutAwayPocketOther
+	case POCKET_TREASURES, EventScript_BufferPutAwayPocketOther
 	end
+
+EventScript_BufferPutAwayPocketOther::
+	callnative Tourmaline_BufferPocketName
+	return
 
 EventScript_BufferPutAwayPocketItems::
 	bufferstdstring STR_VAR_3, STDSTRING_ITEMS

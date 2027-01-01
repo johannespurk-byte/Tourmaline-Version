@@ -3,10 +3,9 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Tera Dragonite", "Tera-Dragoran"),
-    .places = { { MAP_CORALIA_ISLE_SOUTH_BEACH, 8, 5 } }, // einsame Landspitze ganz im Westen
+    .places = { { MAP_PALMERA_BEACH, 39, 29 } }, // ganz im Osten des Strands
     .look = BOSS_LOOK_TERA,
     .minBadges = 5,
-    .showLocked = TRUE,
     .respawnDays = 1,
 
     // ==== 2. DAS POKÉMON

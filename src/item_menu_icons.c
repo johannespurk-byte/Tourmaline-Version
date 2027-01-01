@@ -354,6 +354,18 @@ static const struct SpriteTemplate sBerryCheckCircleSpriteTemplate =
     .anims = sBerryCheckCircleSpriteAnimTable,
 };
 
+static const union AffineAnimCmd sAffineAnim_BigItem[] =
+{
+    AFFINEANIMCMD_FRAME(0x140, 0x140, 0, 0), // 0x200: twice as big
+    AFFINEANIMCMD_FRAME(0x30, 0x30, 0, 4),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd *const sSpriteAffineAnims_BigItem[] =
+{
+    sAffineAnim_BigItem,
+};
+
 // code
 void RemoveBagSprite(u8 id)
 {
@@ -480,8 +492,14 @@ void AddBagItemIconSprite(enum Item itemId, u8 id)
         if (iconSpriteId != MAX_SPRITES)
         {
             *spriteId = iconSpriteId;
-            gSprites[iconSpriteId].x2 = 24;
-            gSprites[iconSpriteId].y2 = 88;
+            // Tourmaline: twice as big, in the middle of the gem
+            struct Sprite *sprite = &gSprites[iconSpriteId];
+            sprite->x = 60;
+            sprite->y = 70;
+            sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
+            sprite->affineAnims = sSpriteAffineAnims_BigItem;
+            CalcCenterToCornerVec(sprite, sprite->oam.shape, sprite->oam.size, sprite->oam.affineMode);
+            InitSpriteAffineAnim(sprite);
         }
     }
 }
@@ -498,6 +516,7 @@ void RemoveBagItemIconSprite(u8 id)
 
     if (spriteId[id] != SPRITE_NONE)
     {
+        FreeSpriteOamMatrix(&gSprites[spriteId[id]]);
         DestroySpriteAndFreeResources(&gSprites[spriteId[id]]);
         spriteId[id] = SPRITE_NONE;
     }

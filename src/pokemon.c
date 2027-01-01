@@ -2920,9 +2920,28 @@ void CopyMon(void *dest, void *src, size_t size)
     memcpy(dest, src, size);
 }
 
+// Tourmaline: 31 IVs everywhere; damage it has taken stays
+void Tourmaline_MakeIVsPerfect(struct Pokemon *mon)
+{
+    u32 iv = MAX_PER_STAT_IVS, hp = GetMonData(mon, MON_DATA_HP), lost = GetMonData(mon, MON_DATA_MAX_HP) - hp;
+
+    if (!TM_PERFECT_IVS)
+        return;
+    for (enum Stat stat = STAT_HP; stat < NUM_STATS; stat++)
+        SetMonData(mon, MON_DATA_HP_IV + stat, &iv);
+    if (GetMonData(mon, MON_DATA_IS_EGG))
+        return;
+    CalculateMonStats(mon);
+    if (hp != 0)
+        hp = GetMonData(mon, MON_DATA_MAX_HP) - lost;
+    SetMonData(mon, MON_DATA_HP, &hp);
+}
+
 u8 GiveCapturedMonToPlayer(struct Pokemon *mon)
 {
     s32 i;
+
+    Tourmaline_MakeIVsPerfect(mon);
 
     SetMonData(mon, MON_DATA_OT_NAME, gSaveBlock2Ptr->playerName);
     SetMonData(mon, MON_DATA_OT_GENDER, &gSaveBlock2Ptr->playerGender);
@@ -6935,6 +6954,8 @@ u32 GiveScriptedMonToPlayer(struct Pokemon *mon, u8 slot)
 {
     u32 sentToPc;
     u32 i = 0;
+
+    Tourmaline_MakeIVsPerfect(mon);
     if (slot < PARTY_SIZE)
     {
         CopyMon(&gParties[B_TRAINER_PLAYER][slot], mon, sizeof(struct Pokemon));

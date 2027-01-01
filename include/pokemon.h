@@ -912,6 +912,7 @@ const u16 *GetMonSpritePalFromSpeciesAndPersonalityIsEgg(enum Species species, b
 const u16 *GetMonSpritePalFromSpecies(enum Species species, bool32 isShiny, bool32 isFemale);
 const u16 *GetMonSpritePalFromSpeciesIsEgg(enum Species species, bool32 isShiny, bool32 isFemale, bool32 isEgg);
 bool32 IsMoveHM(enum Move move);
+void Tourmaline_MakeIVsPerfect(struct Pokemon *mon);
 bool32 CannotForgetMove(enum Move move);
 bool8 IsMonSpriteNotFlipped(enum Species species);
 s8 GetMonFlavorRelation(struct Pokemon *mon, enum Flavor flavor);

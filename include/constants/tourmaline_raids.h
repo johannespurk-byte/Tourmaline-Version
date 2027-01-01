@@ -16,6 +16,9 @@
 #define RAID_PRIMAL_KYOGRE      9
 #define RAID_MEGA_CRESCENDRAKE  10
 #define RAID_MEGA_MEWTWO        11
-#define RAID_COUNT              12
+#define RAID_TERA_RALTS         12
+#define RAID_DYNAMAX_STARYU     13
+#define RAID_TEMPLE_LAIRON      14
+#define RAID_COUNT              15
 
 #endif // GUARD_CONSTANTS_TOURMALINE_RAIDS_H

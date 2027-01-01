@@ -10,12 +10,12 @@ Palmera_House7_EventScript_Son::
 	end
 
 Palmera_House7_Text_Roofer:
-	tm_de 968
+	tm_de 1043
 	.string "Eighty palm leaves to a square,\n"
 	.string "tied with a double knot. My roofs\l"
 	.string "withstand every storm!$"
 
 Palmera_House7_Text_Son:
-	tm_de 969
+	tm_de 1044
 	.string "Every storm except last night's.\n"
 	.string "But we don't mention that.$"

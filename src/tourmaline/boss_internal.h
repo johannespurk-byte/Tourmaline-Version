@@ -112,6 +112,10 @@ struct RaidLoot
     bool8 fast;
     bool8 noFaint;
     bool8 noRoom;                       // something is still waiting: the bag is full
+    bool8 alone;                        // without a helper
+    u8 tier;
+    u8 turns;
+    u8 faints;
     const u8 *name;
 };
 extern struct RaidLoot gTmRaidLoot;
@@ -186,16 +190,14 @@ bool32 RaidHelperActs(void);
 const u8 *RaidHelperText(u32 text);
 
 // ---- raid_screen.c: the look of the screens before and after a raid
-#define RAID_TILE_GLOW 43   // 9x8, only with RaidScreen_DrawGlow
-extern const u8 gRaidTextWhite[], gRaidTextGold[], gRaidTextGrey[];
-u16 RaidScreen_Mix(u16 color, s32 strength, s32 add);
-void RaidScreen_DrawBackground(void);
-void RaidScreen_DrawPanel(u32 left, u32 top, u32 width, u32 height);
-void RaidScreen_DrawTitleBar(void);
-void RaidScreen_DrawFootBar(void);
-void RaidScreen_DrawGlow(u32 left, u32 top);
-void RaidScreen_PrintCentered(u32 window, u32 width, u32 y, u32 font, const u8 *color, const u8 *str);
-void RaidScreen_Reset(void);
+#define RAID_PIC_X 58   // the boss is in the middle of the picture behind it
+#define RAID_PIC_Y 72
+void RaidScreen_Open(void);             // UiKit_Open in the colours of the boss, with the picture of its arena
+void RaidScreen_Spin(u32 speed);        // every frame: turns the colours; 0 = not, 1 = calm ... 6 = wild
+void RaidScreen_ShowPic(u16 species, bool32 shiny, bool32 known); // the boss; unknown = only its shape
+void RaidScreen_ShowStars(u32 count);   // little stars that fly out from behind the boss
+const u8 *RaidScreen_TypeName(void);    // "Tera raid"
+const u8 *RaidScreen_TierName(u32 tier);
 
 // ---- boss_place.c
 u32 GetHereRaid(void);      // the raid whose place was touched, or RAID_COUNT

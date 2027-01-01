@@ -122,7 +122,7 @@ enum PartyBattleOrder
 #define POKEBLOCKS_COUNT 40
 #define OBJECT_EVENTS_COUNT 16
 #define MAIL_COUNT (10 + PARTY_SIZE)
-#define SECRET_BASES_COUNT 20
+#define SECRET_BASES_COUNT 2 // Tourmaline: nobody uses them; the room of the other 18 belongs to the bag
 #define POKE_NEWS_COUNT 16
 #define PC_ITEMS_COUNT 50
 #define OBJECT_EVENT_TEMPLATES_COUNT 64
@@ -139,11 +139,20 @@ enum PartyBattleOrder
 
 enum BagCounts
 {
-    BAG_ITEMS_COUNT = 30,
-    BAG_KEYITEMS_COUNT = 30,
-    BAG_POKEBALLS_COUNT = 16,
+    // Tourmaline: in struct Bag; together 186, like in older saves
+    BAG_ITEMS_COUNT = 72,
+    BAG_MEDICINE_COUNT = 50,
     BAG_TMHM_COUNT = 64,
-    BAG_BERRIES_COUNT = 46,
+    // in struct BagMore; together 720
+    BAG_POKEBALLS_COUNT = 30,
+    BAG_BATTLE_COUNT = 24,
+    BAG_TRAINING_COUNT = 62,
+    BAG_HELD_COUNT = 194,
+    BAG_EVOLUTION_COUNT = 58,
+    BAG_MEGA_COUNT = 120,
+    BAG_TREASURES_COUNT = 72,
+    BAG_BERRIES_COUNT = 70,
+    BAG_KEYITEMS_COUNT = 90,
 };
 
 // Number of facilities for Ranking Hall.

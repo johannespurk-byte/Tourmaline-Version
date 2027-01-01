@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Mega Audino", "Mega-Ohrdoch"),
-    .places = { { MAP_CORALIA_ISLE, 9, 31 } }, // Wiese im Südwesten von CORALIA
+    .places = { { MAP_PALMERA, 39, 33 } }, // Wiese hinter den Hütten von PALMERA
     .look = BOSS_LOOK_MEGA,
     .neededFlag = FLAG_SYS_POKEMON_GET, // erst mit dem Starter aus dem LABOR
     .respawnDays = 1,

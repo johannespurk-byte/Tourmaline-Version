@@ -384,6 +384,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_CORALIA_GULL",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(WINGULL)",
       "x": 40,
       "y": 13,
@@ -394,7 +395,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "CoraliaIsle_SouthBeach_EventScript_Wingull",
-      "flag": "0"
+      "flag": "FLAG_TEMP_HIDE_GULL"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",

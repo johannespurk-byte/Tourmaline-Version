@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Mega Absol", "Mega-Absol"),
-    .places = { { MAP_CORALIA_ISLE_COAST, 34, 12 }, { MAP_MOSSGROVE, 8, 13 }, { MAP_PALMERA, 40, 14 } }, // Küste, MOOSHAIN oder PALMERA
+    .places = { { MAP_PALMERA, 40, 14 }, { MAP_PALMERA_BEACH, 33, 20 } }, // jeden Tag in PALMERA oder am Strand
     .onePlacePerDay = TRUE,       // jeden Tag an einem anderen dieser Orte
     .look = BOSS_LOOK_MEGA,
     .minBadges = 4,

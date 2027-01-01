@@ -203,7 +203,7 @@ def west_code():
 WEST_TEXTS = [
     ('CorvinHere', "{PLAYER}. You took your time.\\pDon't worry, those two aren't going anywhere. Their boat is behind the castle. And the castle has something against it.",
      "{PLAYER}. Das hat ja gedauert.\\pKeine Sorge, die zwei kommen nicht weit. Ihr Boot liegt hinter der Burg. Und die Burg hat etwas dagegen."),
-    ('CastleGrowls', "PALOSSAND: Saaaand!\\pThe castle spreads its arms. Nobody gets past it!", "KOLOSSAND: Saaaaand!\\pDie Burg breitet die Arme aus. An ihr kommt keiner vorbei!"),
+    ('CastleGrowls', "PALOSSAND: Saaaand!\\pThe castle spreads its arms. Nobody gets past it!", "COLOSSAND: Saaaaand!\\pDie Burg breitet die Arme aus. An ihr kommt keiner vorbei!"),
     ('ThiefSand', "TEAM LICHT: The beach is looking at us! STELLA, do something! There's sand in my light!", "TEAM LICHT: Der Strand schaut uns an! STELLA, tu doch was! Ich habe Sand in der Lampe!"),
     ('CorvinPlan', "I'll take the one with the lamp, you take the other one.\\pHere, for your team. I don't need any excuses afterwards.", "Ich nehme den mit der Lampe, du nimmst die andere.\\pHier, für dein Team. Ich will hinterher keine Ausreden hören."),
     ('ThiefIntro', "The chart belongs to the light! And we don't let children in front of the sun!", "Die Karte gehört dem Licht! Und vor die Sonne lassen wir keine Kinder!"),

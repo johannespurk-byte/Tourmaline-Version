@@ -7,6 +7,7 @@
    KRABBY RACE: once a day on the southern beach.   RABAN, the grandfather of CORVIN, carves in MOSSGROVE and battles after the first badge."""
 from mapkit import *
 import dream
+import quests
 
 NIGHT = 'CoraliaIsle_NightBeach'
 IDS_NIGHT = 'MAP_CORALIA_ISLE_NIGHT_BEACH'
@@ -141,10 +142,10 @@ VILLAGE_CODE = '''
 @@_EventScript_%(n)s::
 	lock
 	faceplayer
-%(c)s	msgbox @@_Text_%(n)s, MSGBOX_DEFAULT
+%(q)s%(c)s	msgbox @@_Text_%(n)s, MSGBOX_DEFAULT
 	release
 	end
-''' % dict(n=n, c=''.join('\tgoto_if_ge %s, @@_EventScript_%s%s\n' % (v, n, k) for v, k in stages) + ''.join('\tgoto_if_set %s, @@_EventScript_%s%s\n' % (v, n, k) for v, k in flags)) +
+''' % dict(n=n, q=quests.letter(1) if n == 'Gardener' else '', c=''.join('\tgoto_if_ge %s, @@_EventScript_%s%s\n' % (v, n, k) for v, k in stages) + ''.join('\tgoto_if_set %s, @@_EventScript_%s%s\n' % (v, n, k) for v, k in flags)) +
     ''.join('''
 @@_EventScript_%(n)s%(k)s::
 	msgbox @@_Text_%(n)s%(k)s, MSGBOX_DEFAULT

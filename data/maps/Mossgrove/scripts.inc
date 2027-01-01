@@ -504,6 +504,7 @@ Mossgrove_EventScript_SericaWell::
 
 @ ------------------------------ the voice in the well
 Mossgrove_EventScript_DreamWell::
+	goto_if_eq VAR_QUEST_HIDE, 4, Mossgrove_EventScript_WellGame
 	goto_if_eq VAR_CORALIA_DREAM, 0, Mossgrove_EventScript_Well
 	goto_if_ge VAR_CORALIA_DREAM, 5, Mossgrove_EventScript_Well
 	lockall
@@ -881,7 +882,104 @@ Mossgrove_EventScript_Leppa::
 	return
 
 Mossgrove_EventScript_Boy::
-	msgbox Mossgrove_Text_Boy, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_lt VAR_CORALIA_DREAM, 5, Mossgrove_EventScript_BoyEcho
+	goto_if_eq VAR_QUEST_HIDE, 0, Mossgrove_EventScript_BoyPlays
+	goto_if_eq VAR_QUEST_HIDE, 1, Mossgrove_EventScript_Rhyme1
+	goto_if_eq VAR_QUEST_HIDE, 2, Mossgrove_EventScript_Rhyme2
+	goto_if_eq VAR_QUEST_HIDE, 3, Mossgrove_EventScript_Rhyme3
+	goto_if_eq VAR_QUEST_HIDE, 4, Mossgrove_EventScript_BoyWell
+	msgbox Mossgrove_Text_BoyAfterGame, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_EventScript_BoyEcho::
+	msgbox Mossgrove_Text_Boy, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_EventScript_BoyWell::
+	msgbox Mossgrove_Text_BoyWell, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_EventScript_BoyPlays::
+	msgbox Mossgrove_Text_BoyPlays, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Mossgrove_EventScript_BoyPity
+	setvar VAR_QUEST_HIDE, 1
+	playmoncry SPECIES_MISDREAVUS, CRY_MODE_NORMAL
+	msgbox Mossgrove_Text_BoyCounts, MSGBOX_DEFAULT
+	waitmoncry
+Mossgrove_EventScript_Rhyme1::
+	msgbox Mossgrove_Text_Rhyme1, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_EventScript_Rhyme2::
+	msgbox Mossgrove_Text_Rhyme2, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_EventScript_Rhyme3::
+	msgbox Mossgrove_Text_Rhyme3, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_EventScript_BoyPity::
+	msgbox Mossgrove_Text_BoyPity, MSGBOX_DEFAULT
+	release
+	end
+
+Mossgrove_EventScript_SignWoods::
+	lockall
+	goto_if_eq VAR_QUEST_HIDE, 3, Mossgrove_EventScript_Found
+	msgbox Mossgrove_Text_SignWoods, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Mossgrove_EventScript_Found::
+	msgbox Mossgrove_Text_Giggles, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_MISDREAVUS, CRY_MODE_ENCOUNTER
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox Mossgrove_Text_Found, MSGBOX_DEFAULT
+	waitmoncry
+	playse SE_SUCCESS
+	setvar VAR_QUEST_HIDE, 4
+	msgbox Mossgrove_Text_NextRound, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ the last hiding place is the first one
+Mossgrove_EventScript_WellGame::
+	lockall
+	playse SE_M_NIGHTMARE
+	fadescreen FADE_TO_BLACK
+	clearflag FLAG_TEMP_HIDE_NIGHTMARE
+	addobject LOCALID_GROVE_NIGHTMARE
+	delay 20
+	fadescreen FADE_FROM_BLACK
+	playmoncry SPECIES_MISDREAVUS, CRY_MODE_NORMAL
+	msgbox Mossgrove_Text_GameOver, MSGBOX_DEFAULT
+	waitmoncry
+	giveitem ITEM_SPELL_TAG
+	goto_if_eq VAR_RESULT, FALSE, Mossgrove_EventScript_GameBagFull
+	setvar VAR_QUEST_HIDE, 5
+	msgbox Mossgrove_Text_GameThanks, MSGBOX_DEFAULT
+	goto Mossgrove_EventScript_GhostLeaves
+
+Mossgrove_EventScript_GameBagFull::
+	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
+Mossgrove_EventScript_GhostLeaves::
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_GROVE_NIGHTMARE
+	setflag FLAG_TEMP_HIDE_NIGHTMARE
+	delay 20
+	fadescreen FADE_FROM_BLACK
+	releaseall
 	end
 
 Mossgrove_EventScript_OldMan::
@@ -924,10 +1022,6 @@ Mossgrove_EventScript_SignVillage::
 	msgbox Mossgrove_Text_SignVillage, MSGBOX_SIGN
 	end
 
-Mossgrove_EventScript_SignWoods::
-	msgbox Mossgrove_Text_SignWoods, MSGBOX_SIGN
-	end
-
 Mossgrove_EventScript_Well::
 	lockall
 	goto_if_set FLAG_KEEPER_PAGE_3, Mossgrove_EventScript_WellEmpty
@@ -964,18 +1058,113 @@ Mossgrove_Text_Owl1_1:
 Mossgrove_Text_Owl1_2:
 	.string "{TM_DE}Hoooo. Hoo. Hoo-hoot. Hoo.$Huuuu. Hu. Huu-hu. Hu.$"
 
+Mossgrove_Text_BoyPlays:
+	tm_de 801
+	.string "The one in the well isn't an echo\n"
+	.string "at all, it's MISDREAVUS! It wants\l"
+	.string "to play hide-and-seek. But all the\l"
+	.string "others run away as soon as it says\l"
+	.string "boo.\p"
+	.string "I'm not allowed to go into the\n"
+	.string "forest alone. Will you play with\l"
+	.string "it?$"
+
+Mossgrove_Text_BoyCounts:
+	tm_de 799
+	.string "Hurray! Close your eyes! Eighteen,\n"
+	.string "seventeen… Don't peek! …two, one!\p"
+	.string "It has left us a rhyme for every\n"
+	.string "hiding place. I've learned them by\l"
+	.string "heart!$"
+
+Mossgrove_Text_BoyPity:
+	tm_de 800
+	.string "Pity. It's humming so sadly again…$"
+
+Mossgrove_Text_Rhyme1:
+	tm_de 854
+	.string "Hiding place number 1! The rhyme\n"
+	.string "goes like this:\p"
+	.string "“Round and brown, and full to the\n"
+	.string "brim, where berries sleep, I'm\l"
+	.string "hiding therein!”$"
+
+Mossgrove_Text_Rhyme2:
+	tm_de 855
+	.string "Hiding place number 2! The rhyme\n"
+	.string "goes like this:\p"
+	.string "“Where the tired are made fit\n"
+	.string "again, there's something green, and\l"
+	.string "I'm sitting right in!”$"
+
+Mossgrove_Text_Rhyme3:
+	tm_de 856
+	.string "Hiding place number 3! The rhyme\n"
+	.string "goes like this:\p"
+	.string "“Where the village comes to an end,\n"
+	.string "look at the board, my clever\l"
+	.string "friend!”$"
+
+Mossgrove_Text_BoyWell:
+	tm_de 802
+	.string "Three times found! It said:\n"
+	.string "“Whoever finds me three times may\l"
+	.string "come and visit me.”\p"
+	.string "It has to be sitting in its WELL!$"
+
+Mossgrove_Text_BoyAfterGame:
+	tm_de 798
+	.string "Now we play every evening! When it\n"
+	.string "says boo, I say boo back. Then it\l"
+	.string "gets a fright and laughs.$"
+
+Mossgrove_Text_Giggles:
+	tm_de 826
+	.string "EAST: BLOSSOM WOODS\p"
+	.string "…The sign is giggling.$"
+
+Mossgrove_Text_Found:
+	tm_de 823
+	.string "MISDREAVUS: Dreee-BOO!!\p"
+	.string "You've got it! It was hiding flat\n"
+	.string "behind the board.$"
+
+Mossgrove_Text_NextRound:
+	tm_de 841
+	.string "It turns a somersault for joy and\n"
+	.string "floats off, towards the middle of\l"
+	.string "the village.$"
+
+Mossgrove_Text_GameOver:
+	tm_de 824
+	.string "MISDREAVUS: Dreeea!\p"
+	.string "It spins around you, and this time\n"
+	.string "nobody runs away. You laugh\l"
+	.string "together until the well echoes.\p"
+	.string "It takes something out of its\n"
+	.string "necklace.$"
+
+Mossgrove_Text_GameThanks:
+	tm_de 825
+	.string "A slip of paper with a crooked\n"
+	.string "drawing: the two of you, hand in\l"
+	.string "ribbon.\p"
+	.string "Below it, there's something small\n"
+	.string "and black. A shadow with one eye.\l"
+	.string "It's crossed out, seven times.$"
+
 Mossgrove_Text_Page3Here:
-	tm_de 781
+	tm_de 853
 	.string "A little bottle hangs on a string\n"
 	.string "in the well. There's a page inside!$"
 
 Mossgrove_Text_Page3Found:
-	tm_de 780
+	tm_de 852
 	.string "{PLAYER} found page 3 of an old LOG\n"
 	.string "BOOK!$"
 
 Mossgrove_Text_Page3:
-	tm_de 779
+	tm_de 851
 	.string "“LOG BOOK, tenth night. I no longer\n"
 	.string "dare to sleep. As soon as I close\l"
 	.string "my eyes, a shadow looks at me. It's\l"
@@ -986,7 +1175,7 @@ Mossgrove_Text_Page3:
 	.string "me.”$"
 
 Mossgrove_Text_LinneaIntro:
-	tm_de 761
+	tm_de 832
 	.string "{PLAYER}! You've made it through\n"
 	.string "the woods! Isn't it lovely here?\p"
 	.string "CORVIN and I made a bet: if he\n"
@@ -994,28 +1183,28 @@ Mossgrove_Text_LinneaIntro:
 	.string "cream. I bet on you!$"
 
 Mossgrove_Text_CorvinWaits:
-	tm_de 752
+	tm_de 819
 	.string "I didn't bet. I only said that I'd\n"
 	.string "win.$"
 
 Mossgrove_Text_CorvinHeals:
-	tm_de 746
+	tm_de 813
 	.string "Wait. I don't want a win against a\n"
 	.string "tired team.\p"
 	.string "Here, heal your POKéMON first.$"
 
 Mossgrove_Text_CorvinIntro:
-	tm_de 748
+	tm_de 815
 	.string "Since the LAB, I've been thinking\n"
 	.string "about every single move, {PLAYER}.\l"
 	.string "This time I'm prepared!$"
 
 Mossgrove_Text_CorvinDefeat:
-	tm_de 744
+	tm_de 811
 	.string "That… wasn't part of my plan.$"
 
 Mossgrove_Text_CorvinAfter:
-	tm_de 737
+	tm_de 804
 	.string "Hmpf. You're getting better. That\n"
 	.string "annoys me.\p"
 	.string "My grandfather was the LEADER of\n"
@@ -1024,7 +1213,7 @@ Mossgrove_Text_CorvinAfter:
 	.string "I'll go and have a look at it now.$"
 
 Mossgrove_Text_LinneaVial:
-	tm_de 767
+	tm_de 838
 	.string "I've won! That means ice cream with\n"
 	.string "strawberries!\p"
 	.string "And whoever wins my bet for me gets\n"
@@ -1032,14 +1221,14 @@ Mossgrove_Text_LinneaVial:
 	.string "takes this one along on her hikes.$"
 
 Mossgrove_Text_LinneaVialHow:
-	tm_de 768
+	tm_de 839
 	.string "That's a POKéVIAL! Use it from your\n"
 	.string "BAG, and your whole team is healthy\l"
 	.string "again. Anywhere, and as often as\l"
 	.string "you like!$"
 
 Mossgrove_Text_LinneaTalk:
-	tm_de 765
+	tm_de 836
 	.string "Now have a good look around\n"
 	.string "MOSSGROVE! You should talk to\l"
 	.string "EVERYBODY here. The people know a\l"
@@ -1047,7 +1236,7 @@ Mossgrove_Text_LinneaTalk:
 	.string "presents!$"
 
 Mossgrove_Text_CorvinTalk:
-	tm_de 750
+	tm_de 817
 	.string "Go into the houses, too. Especially\n"
 	.string "into the one in the far SOUTH EAST.\p"
 	.string "Somebody called SILVAN lives there.\n"
@@ -1055,14 +1244,14 @@ Mossgrove_Text_CorvinTalk:
 	.string "stronger than all the others.$"
 
 Mossgrove_Text_CorvinVial:
-	tm_de 751
+	tm_de 818
 	.string "You again. LINNEA left something\n"
 	.string "for you, and I'm supposed to hand\l"
 	.string "it over: a POKéVIAL. It heals your\l"
 	.string "whole team, as often as you like.$"
 
 Mossgrove_Text_LinneaGoodbye:
-	tm_de 760
+	tm_de 831
 	.string "And when you have the BADGE of this\n"
 	.string "GYM, it's my turn! I've been\l"
 	.string "training in secret. I won't tell\l"
@@ -1071,7 +1260,7 @@ Mossgrove_Text_LinneaGoodbye:
 	.string "once more!$"
 
 Mossgrove_Text_CorvinArenaOpen:
-	tm_de 740
+	tm_de 807
 	.string "SERICA is back. She once learned\n"
 	.string "everything from my grandfather.\p"
 	.string "I'm not going in until my team is\n"
@@ -1079,14 +1268,14 @@ Mossgrove_Text_CorvinArenaOpen:
 	.string "least know what to look out for!$"
 
 Mossgrove_Text_CorvinArena:
-	tm_de 739
+	tm_de 806
 	.string "Closed. Of all days.\p"
 	.string "Then I'll train in the woods until\n"
 	.string "it opens. And you'll still be my\l"
 	.string "first opponent!$"
 
 Mossgrove_Text_LinneaBadge:
-	tm_de 758
+	tm_de 829
 	.string "{PLAYER}! The SILK BADGE! You've\n"
 	.string "really done it! I knew it!\p"
 	.string "Oh, but I didn't run all the way\n"
@@ -1095,7 +1284,7 @@ Mossgrove_Text_LinneaBadge:
 	.string "lighthouse!$"
 
 Mossgrove_Text_LinneaLight:
-	tm_de 763
+	tm_de 834
 	.string "The light has been burning since\n"
 	.string "yesterday. In the middle of the\l"
 	.string "day! And so bright that the WINGULL\l"
@@ -1104,14 +1293,14 @@ Mossgrove_Text_LinneaLight:
 	.string "more.$"
 
 Mossgrove_Text_LinneaComes:
-	tm_de 759
+	tm_de 830
 	.string "I'm running ahead and I'll wait for\n"
 	.string "you at the door. The way is east of\l"
 	.string "our village, along the coast.\p"
 	.string "Hurry up, okay?$"
 
 Mossgrove_Text_Tangela:
-	tm_de 811
+	tm_de 886
 	.string "TANGELA: Tangel!\p"
 	.string "Their vines are knotted across the\n"
 	.string "whole way. Nobody gets through\l"
@@ -1121,13 +1310,13 @@ Mossgrove_Text_Tangela:
 	.string "the house in the SOUTH EAST.”$"
 
 Mossgrove_Text_SignWoods:
-	tm_de 801
+	tm_de 876
 	.string "EAST: BLOSSOM WOODS\p"
 	.string "Place of the totem trial. Only with\n"
 	.string "SILVAN's permission!$"
 
 Mossgrove_Text_Sister:
-	tm_de 802
+	tm_de 877
 	.string "SILVAN talks to plants. And the\n"
 	.string "plants answer him!\p"
 	.string "He lives in the house in the SOUTH\n"
@@ -1135,25 +1324,25 @@ Mossgrove_Text_Sister:
 	.string "woods.$"
 
 Mossgrove_Text_Father:
-	tm_de 755
+	tm_de 822
 	.string "I look after the GYM's garden.\n"
 	.string "Every morning there are new webs\l"
 	.string "between the flowers. With dew on\l"
 	.string "them, they look like jewellery!$"
 
 Mossgrove_Text_ArenaDoor:
-	tm_de 727
+	tm_de 789
 	.string "The door is locked. Fine threads of\n"
 	.string "silk hang across it.\p"
 	.string "“SERICA is on a journey. The GYM\n"
 	.string "opens when LILLIGANT dances again!”$"
 
 Mossgrove_Text_ArenaDoorOpen:
-	tm_de 728
+	tm_de 790
 	.string "The door is open!$"
 
 Mossgrove_Text_SignArena:
-	tm_de 798
+	tm_de 873
 	.string "MOSSGROVE GYM\p"
 	.string "LEADER: SERICA\p"
 	.string "…There's a note on it:\p"
@@ -1161,13 +1350,13 @@ Mossgrove_Text_SignArena:
 	.string "GRASS has been passed.”$"
 
 Mossgrove_Text_SignArenaOpen:
-	tm_de 799
+	tm_de 874
 	.string "MOSSGROVE GYM\p"
 	.string "LEADER: SERICA\p"
 	.string "“She who holds the threads.”$"
 
 Mossgrove_Text_ArenaGuide:
-	tm_de 729
+	tm_de 791
 	.string "A GYM in the middle of the woods,\n"
 	.string "isn't it splendid?\p"
 	.string "Unfortunately, it's still closed.\n"
@@ -1178,7 +1367,7 @@ Mossgrove_Text_ArenaGuide:
 	.string "in the south east.$"
 
 Mossgrove_Text_ArenaGuideOpen:
-	tm_de 731
+	tm_de 793
 	.string "She's back! And I must have nodded\n"
 	.string "off for a moment, standing up. At\l"
 	.string "my age! SERICA has already hung up\l"
@@ -1186,13 +1375,13 @@ Mossgrove_Text_ArenaGuideOpen:
 	.string "Go in, the GYM is open!$"
 
 Mossgrove_Text_ArenaGuideBeaten:
-	tm_de 730
+	tm_de 792
 	.string "You're wearing the SILK BADGE!\n"
 	.string "You're the first one in years.\l"
 	.string "MOSSGROVE is proud of you!$"
 
 Mossgrove_Text_VillageQuiet:
-	tm_de 812
+	tm_de 887
 	.string "Mist lies over MOSSGROVE. No voice,\n"
 	.string "no birdsong…\p"
 	.string "The people are standing around as\n"
@@ -1201,19 +1390,19 @@ Mossgrove_Text_VillageQuiet:
 	.string "broad daylight!$"
 
 Mossgrove_Text_CorvinShouts:
-	tm_de 749
+	tm_de 816
 	.string "{PLAYER}?! You're awake! Over here,\n"
 	.string "at the well! Quick!$"
 
 Mossgrove_Text_LinneaSleeps:
-	tm_de 764
+	tm_de 835
 	.string "Zzz… No, CORVIN, strawberry… the\n"
 	.string "BIG one… Zzz…\p"
 	.string "…Go away… Stop looking at me like\n"
 	.string "that… Zzz…$"
 
 Mossgrove_Text_CorvinCounts:
-	tm_de 743
+	tm_de 810
 	.string "LINNEA fell asleep in the middle of\n"
 	.string "a word. I'm staying awake because\l"
 	.string "I'm counting. Four hundred and\l"
@@ -1222,12 +1411,12 @@ Mossgrove_Text_CorvinCounts:
 	.string "numbers I like.$"
 
 Mossgrove_Text_CorvinAsleep:
-	tm_de 742
+	tm_de 809
 	.string "Zzz… I'm not asleep… I'm only\n"
 	.string "thinking… with my eyes closed… Zzz…$"
 
 Mossgrove_Text_SericaHello:
-	tm_de 784
+	tm_de 859
 	.string "You're awake, and you smell of dew\n"
 	.string "and dream mint. So it was you\l"
 	.string "LILLIGANT danced for.\p"
@@ -1237,7 +1426,7 @@ Mossgrove_Text_SericaHello:
 	.string "through the night to get home.$"
 
 Mossgrove_Text_SericaMist:
-	tm_de 788
+	tm_de 863
 	.string "This is no ordinary mist. It's made\n"
 	.string "of dreams. Bad ones.\p"
 	.string "Those who sat behind closed\n"
@@ -1246,7 +1435,7 @@ Mossgrove_Text_SericaMist:
 	.string "wake them.$"
 
 Mossgrove_Text_SericaMint:
-	tm_de 787
+	tm_de 862
 	.string "“The MINT awakens sleepy minds.”\n"
 	.string "Isn't that how SILVAN's rhyme goes?\l"
 	.string "The scent of the offering is still\l"
@@ -1254,14 +1443,14 @@ Mossgrove_Text_SericaMint:
 	.string "harm you.$"
 
 Mossgrove_Text_CorvinHelp:
-	tm_de 747
+	tm_de 814
 	.string "Five hundred and three… What do you\n"
 	.string "need? {PLAYER} will get it. I'd go\l"
 	.string "myself, but I can no longer feel my\l"
 	.string "feet.$"
 
 Mossgrove_Text_SericaTask:
-	tm_de 792
+	tm_de 867
 	.string "I'll weave a DREAMCATCHER. The silk\n"
 	.string "I have. But I need two more things.\p"
 	.string "A RING of wood that has seen many\n"
@@ -1272,27 +1461,27 @@ Mossgrove_Text_SericaTask:
 	.string "dream can catch.$"
 
 Mossgrove_Text_SericaHurry:
-	tm_de 785
+	tm_de 860
 	.string "There's still one in the village\n"
 	.string "who is wide awake by nature. Listen\l"
 	.string "for it in the SOUTH EAST!$"
 
 Mossgrove_Text_SericaRing:
-	tm_de 791
+	tm_de 866
 	.string "I still need the RING. The old\n"
 	.string "carver lives in the NORTH WEST,\l"
 	.string "next to the GYM. His shutters were\l"
 	.string "closed, so he should be awake.$"
 
 Mossgrove_Text_SericaFeather:
-	tm_de 783
+	tm_de 858
 	.string "I still need the FEATHER. HOOTHOOT\n"
 	.string "never sleeps when it doesn't want\l"
 	.string "to. It's sitting in the SOUTH EAST\l"
 	.string "of the village.$"
 
 Mossgrove_Text_SericaWeaves:
-	tm_de 795
+	tm_de 870
 	.string "The RING… I know this wood. It's\n"
 	.string "from the chair between whose legs I\l"
 	.string "wove my very first net.\p"
@@ -1301,17 +1490,17 @@ Mossgrove_Text_SericaWeaves:
 	.string "moment!$"
 
 Mossgrove_Text_Dreamcatcher:
-	tm_de 754
+	tm_de 821
 	.string "SERICA has woven a DREAMCATCHER!$"
 
 Mossgrove_Text_SericaThreads:
-	tm_de 794
+	tm_de 869
 	.string "Look, the threads are moving! Every\n"
 	.string "nightmare has a beginning. And\l"
 	.string "they're all pointing the same way…$"
 
 Mossgrove_Text_SericaBoy:
-	tm_de 782
+	tm_de 857
 	.string "…to the WELL. The boy next to it is\n"
 	.string "talking in his sleep: “It says\l"
 	.string "something different today…”\p"
@@ -1319,14 +1508,14 @@ Mossgrove_Text_SericaBoy:
 	.string "it's crying.$"
 
 Mossgrove_Text_CorvinGoes:
-	tm_de 745
+	tm_de 812
 	.string "Nine hundred and ninety-nine… one\n"
 	.string "thousand. Finished.\p"
 	.string "Your turn, {PLAYER}. I'm just…\n"
 	.string "going to close… one eye…$"
 
 Mossgrove_Text_SericaWell:
-	tm_de 796
+	tm_de 871
 	.string "Call into the WELL. I'll hold the\n"
 	.string "DREAMCATCHER so that it can't slip\l"
 	.string "away.\p"
@@ -1335,30 +1524,30 @@ Mossgrove_Text_SericaWell:
 	.string "open. Let me strengthen your team!$"
 
 Mossgrove_Text_WellSobs:
-	tm_de 816
+	tm_de 891
 	.string "Black mist creeps over the edge of\n"
 	.string "the well. Somebody is sobbing, deep\l"
 	.string "down below.$"
 
 Mossgrove_Text_WellAsk:
-	tm_de 815
+	tm_de 890
 	.string "The mist comes from here! Call into\n"
 	.string "the well?$"
 
 Mossgrove_Text_WellAnswers:
-	tm_de 814
+	tm_de 889
 	.string "“Hello?”\p"
 	.string "…\p"
 	.string "“…so full… so many… can't swallow\n"
 	.string "any more…”$"
 
 Mossgrove_Text_Nightmare:
-	tm_de 770
+	tm_de 842
 	.string "A MISDREAVUS, bloated with\n"
 	.string "nightmares, rises from the well!$"
 
 Mossgrove_Text_NightmareLost:
-	tm_de 771
+	tm_de 843
 	.string "It has slipped back into the well.\n"
 	.string "Breathe deeply, {PLAYER}! It isn't\l"
 	.string "evil, it's only frightened.\p"
@@ -1366,7 +1555,7 @@ Mossgrove_Text_NightmareLost:
 	.string "again!$"
 
 Mossgrove_Text_Calm:
-	tm_de 736
+	tm_de 803
 	.string "MISDREAVUS: Dreeea…\p"
 	.string "It looks at you with wet eyes. The\n"
 	.string "DREAMCATCHER glows, and one\l"
@@ -1374,7 +1563,7 @@ Mossgrove_Text_Calm:
 	.string "in its threads.$"
 
 Mossgrove_Text_BlackPearl:
-	tm_de 734
+	tm_de 796
 	.string "The last one falls out of its\n"
 	.string "necklace: a pearl as black as ink.\l"
 	.string "It bursts. For a heartbeat, a giant\l"
@@ -1382,17 +1571,17 @@ Mossgrove_Text_BlackPearl:
 	.string "…and is gone.$"
 
 Mossgrove_Text_LinneaWakes:
-	tm_de 769
+	tm_de 840
 	.string "…and THAT's why strawberry is\n"
 	.string "better! …Huh? Why are you all\l"
 	.string "looking at me like that?$"
 
 Mossgrove_Text_CorvinWakes:
-	tm_de 753
+	tm_de 820
 	.string "I wasn't asleep.$"
 
 Mossgrove_Text_SericaPearl:
-	tm_de 790
+	tm_de 865
 	.string "MISDREAVUS lives on frights. For\n"
 	.string "nights, it has been swallowing the\l"
 	.string "nightmares of the village so that\l"
@@ -1403,7 +1592,7 @@ Mossgrove_Text_SericaPearl:
 	.string "it.$"
 
 Mossgrove_Text_SericaJourney:
-	tm_de 786
+	tm_de 861
 	.string "That's why I was away. I was on the\n"
 	.string "mainland, with other LEADERS. It's\l"
 	.string "the same everywhere: at three\l"
@@ -1413,19 +1602,19 @@ Mossgrove_Text_SericaJourney:
 	.string "about it.$"
 
 Mossgrove_Text_CorvinAsks:
-	tm_de 741
+	tm_de 808
 	.string "LINNEA. You talked in your sleep.\n"
 	.string "Somebody was looking at you.\p"
 	.string "Who?$"
 
 Mossgrove_Text_LinneaLies:
-	tm_de 762
+	tm_de 833
 	.string "Me? Oh, that… That was just SKITTY!\n"
 	.string "Because of the ice cream! Hahaha!\p"
 	.string "…Haha.$"
 
 Mossgrove_Text_SericaThanks:
-	tm_de 793
+	tm_de 868
 	.string "{PLAYER}, you've untangled a whole\n"
 	.string "village today. MISDREAVUS may stay\l"
 	.string "in the well, and the DREAMCATCHER\l"
@@ -1435,7 +1624,7 @@ Mossgrove_Text_SericaThanks:
 	.string "gentle dreams.$"
 
 Mossgrove_Text_SericaOpens:
-	tm_de 789
+	tm_de 864
 	.string "And now I'll open my GYM.\n"
 	.string "LILLIGANT's dance, and now this:\l"
 	.string "you've earned a real battle.\p"
@@ -1444,107 +1633,107 @@ Mossgrove_Text_SericaOpens:
 	.string "a guest!$"
 
 Mossgrove_Text_CorvinAfterYou:
-	tm_de 738
+	tm_de 805
 	.string "You go first. I have to look for\n"
 	.string "something in my notes. A circle.\l"
 	.string "And a time of day.$"
 
 Mossgrove_Text_LinneaTrains:
-	tm_de 766
+	tm_de 837
 	.string "And I'll go and train! I'm so well\n"
 	.string "rested, I could uproot a tree! But\l"
 	.string "wait, first your POKéMON!$"
 
 Mossgrove_Text_OwlAwake:
-	tm_de 773
+	tm_de 845
 	.string "{TM_NAME}HOOTHOOT: HOOT!\p"
 	.string "It's wide awake. It tilts its head\n"
 	.string "and waits. Does it want you to\l"
 	.string "answer? Listen closely?$"
 
 Mossgrove_Text_OwlCall0:
-	tm_de 774
+	tm_de 846
 	.string "“Hoo-hoot. Hoooo.”\p"
 	.string "How do you answer?$"
 
 Mossgrove_Text_OwlCall1:
-	tm_de 775
+	tm_de 847
 	.string "It hops from one leg to the other.\n"
 	.string "Once more!\p"
 	.string "“Hoooo. Hoo. Hoo-hoot. Hoo.”$"
 
 Mossgrove_Text_OwlWrong:
-	tm_de 778
+	tm_de 850
 	.string "HOOTHOOT turns its head all the way\n"
 	.string "round. That wasn't it…\p"
 	.string "Try again?$"
 
 Mossgrove_Text_OwlFeather:
-	tm_de 776
+	tm_de 848
 	.string "{TM_NAME}HOOTHOOT: Hoo-hoo-hoot!\p"
 	.string "It flaps its wings with joy.\n"
 	.string "Finally somebody it can talk to! A\l"
 	.string "single feather sails down.$"
 
 Mossgrove_Text_GotFeather:
-	tm_de 756
+	tm_de 827
 	.string "{PLAYER} received the FEATHER of\n"
 	.string "HOOTHOOT!$"
 
 Mossgrove_Text_OwlStares:
-	tm_de 777
+	tm_de 849
 	.string "{TM_NAME}HOOTHOOT: Hoot.\p"
 	.string "It stares into the mist with huge\n"
 	.string "eyes. It alone isn't asleep.$"
 
 Mossgrove_Text_SleepBoy:
-	tm_de 805
+	tm_de 880
 	.string "Zzz… It says… something different\n"
 	.string "today… Zzz…$"
 
 Mossgrove_Text_SleepOldMan:
-	tm_de 807
+	tm_de 882
 	.string "Zzz… Don't fell it… it's still\n"
 	.string "telling stories… Zzz…$"
 
 Mossgrove_Text_SleepWoman:
-	tm_de 810
+	tm_de 885
 	.string "Zzz… Bitter… more honey… MORE\n"
 	.string "honey… Zzz…$"
 
 Mossgrove_Text_SleepSister:
-	tm_de 809
+	tm_de 884
 	.string "Zzz… The lamp… she isn't waving\n"
 	.string "back… Zzz…$"
 
 Mossgrove_Text_SleepFather:
-	tm_de 806
+	tm_de 881
 	.string "Zzz… Just five more minutes… Zzz…$"
 
 Mossgrove_Text_SleepArenaGuide:
-	tm_de 803
+	tm_de 878
 	.string "Zzz… A splendid GYM… why is it so\n"
 	.string "dark in there… Zzz…$"
 
 Mossgrove_Text_SleepBerries:
-	tm_de 804
+	tm_de 879
 	.string "Zzz… The berries have eyes… Zzz…\p"
 	.string "Now is probably not the time to\n"
 	.string "take any.$"
 
 Mossgrove_Text_SleepShroomish:
-	tm_de 808
+	tm_de 883
 	.string "{TM_NAME}SHROOMISH: Shroooom… Zzz…$"
 
 Mossgrove_Text_Boy:
-	tm_de 735
+	tm_de 797
 	.string "If you call into the well, somebody\n"
 	.string "answers!\p"
 	.string "…It always says the same as me,\n"
 	.string "though.$"
 
 Mossgrove_Text_OldMan:
-	tm_de 772
+	tm_de 844
 	.string "Our grandparents built MOSSGROVE\n"
 	.string "without cutting down a single\l"
 	.string "healthy tree.\p"
@@ -1552,39 +1741,39 @@ Mossgrove_Text_OldMan:
 	.string "that.$"
 
 Mossgrove_Text_Woman:
-	tm_de 817
+	tm_de 892
 	.string "Have you been to the herb shop? The\n"
 	.string "tea there is bitter, but you'll be\l"
 	.string "able to climb trees afterwards!$"
 
 Mossgrove_Text_Berries:
-	tm_de 732
+	tm_de 794
 	.string "The forest gives us more berries\n"
 	.string "than we can eat. Take some!$"
 
 Mossgrove_Text_BerriesTomorrow:
-	tm_de 733
+	tm_de 795
 	.string "New ones will be ripe tomorrow.\n"
 	.string "Drop by again!$"
 
 Mossgrove_Text_Shroomish:
-	tm_de 797
+	tm_de 872
 	.string "{TM_NAME}SHROOMISH: Shroo…\p"
 	.string "It's hiding between the mushrooms.\n"
 	.string "It thinks nobody can see it.$"
 
 Mossgrove_Text_Hoothoot:
-	tm_de 757
+	tm_de 828
 	.string "{TM_NAME}HOOTHOOT: Hoo-hoot.\p"
 	.string "It stands on one leg. Is it asleep?$"
 
 Mossgrove_Text_SignVillage:
-	tm_de 800
+	tm_de 875
 	.string "MOSSGROVE\p"
 	.string "“The village the trees keep watch\n"
 	.string "over.”$"
 
 Mossgrove_Text_Well:
-	tm_de 813
+	tm_de 888
 	.string "Cool, clear water. The moss on the\n"
 	.string "stones is soft as a pillow.$"

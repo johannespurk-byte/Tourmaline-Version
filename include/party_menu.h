@@ -149,7 +149,7 @@ bool32 SetUpFieldMove_Dive(void);
 bool32 SetUpFieldMove_RockClimb(void);
 
 #if TESTING
-s8 Test_UpdatePartySelectionSingleLayout(s8 slotId, s8 movementDir, bool8 chooseNumber, u8 lastSelectedSlot);
+s8 Test_UpdatePartySelection(s8 slotId, s8 movementDir, bool8 chooseNumber);
 #endif
 
 #endif // GUARD_PARTY_MENU_H

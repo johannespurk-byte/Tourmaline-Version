@@ -62,4 +62,7 @@ static inline bool32 FieldMove_IsVisible(enum FieldMove fieldMove)
     return !gFieldMoveInfo[fieldMove].hideIfLocked || IsFieldMoveUnlocked(fieldMove);
 }
 
+// Tourmaline: knows the move, or could learn it from an HM that is in the bag. So no Pokémon has to keep an HM move.
+bool32 Tourmaline_CanUseFieldMove(struct Pokemon *mon, enum FieldMove fieldMove);
+
 #endif //GUARD_FIELD_MOVE_H

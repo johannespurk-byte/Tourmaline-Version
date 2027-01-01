@@ -4,8 +4,13 @@
 
 static const struct RaidBoss sRaids[RAID_COUNT] =
 {
-    #include "raids/audino.h"
+    // die vier Raids der Insel: zwei ohne Orden, zwei ab dem 1. Orden
+    #include "raids/ralts.h"
+    #include "raids/staryu.h"
     #include "raids/vespiquen.h"
+    #include "raids/lairon.h"
+    // das Festland
+    #include "raids/audino.h"
     #include "raids/lapras.h"
     #include "raids/snorlax.h"
     #include "raids/absol.h"

@@ -1,197 +1,170 @@
 #include "boss_internal.h"
-#include "gpu_regs.h"
+#include "ui_kit.h"
+#include "data.h"
+#include "decompress.h"
 #include "palette.h"
-#include "menu.h"
-#include "scanline_effect.h"
+#include "random.h"
 #include "sprite.h"
-#include "string_util.h"
-#include "task.h"
-#include "text.h"
+#include "trig.h"
 #include "constants/rgb.h"
 
 // Tourmaline: what the screens before (raid_lobby.c) and after a raid (raid_rewards.c) have in
-// common. The background is made here, in the aura colour of the boss (.auraColor), so it needs
-// no graphics. Backgrounds: 0 text, 1 panels, 2 crystals that drift by, 3 the colour behind them.
+// common: behind the boss turns a picture that belongs to its arena, in the colours of its aura.
+// The pictures: dev_scripts/tourmaline/make_raid_screens.py. Colours 1-12 are a circle that is
+// turned by one in RaidScreen_Spin, so a picture moves without being drawn again.
 
-static const u16 sText_Pal[] =
+#define PAL_PICTURE   1     // BG palette
+#define PAL_PIC       12    // OBJ palette of the boss, as in ui_kit.c
+#define CIRCLE        12
+#define TAG_STAR      0x6A20
+
+static const u32 sPic_Den[] = INCGFX_U32("graphics/tourmaline_raid/den.png", ".4bpp.smol");
+static const u32 sPic_Mega[] = INCGFX_U32("graphics/tourmaline_raid/mega.png", ".4bpp.smol");
+static const u32 sPic_Tera[] = INCGFX_U32("graphics/tourmaline_raid/tera.png", ".4bpp.smol");
+static const u32 sPic_Dynamax[] = INCGFX_U32("graphics/tourmaline_raid/dynamax.png", ".4bpp.smol");
+static const u32 sPic_Primal[] = INCGFX_U32("graphics/tourmaline_raid/primal.png", ".4bpp.smol");
+
+// the picture of each arena and the two colours that join the one of the aura
+static const struct { const u32 *gfx; u16 second, third; } sPictures[RAID_ARENA_COUNT] =
 {
-    RGB_BLACK, RGB_WHITE, RGB(7, 7, 11), RGB(31, 26, 9), RGB(13, 8, 3), RGB(21, 24, 28), RGB(5, 6, 10),
+    [RAID_ARENA_DEN]     = { sPic_Den,     RGB(31, 25, 6),  RGB(27, 6, 14) },
+    [RAID_ARENA_MEGA]    = { sPic_Mega,    RGB(31, 10, 22), RGB(6, 26, 29) },
+    [RAID_ARENA_TERA]    = { sPic_Tera,    RGB(8, 28, 30),  RGB(31, 27, 12) },
+    [RAID_ARENA_DYNAMAX] = { sPic_Dynamax, RGB(29, 4, 14),  RGB(19, 7, 30) },
+    [RAID_ARENA_PRIMAL]  = { sPic_Primal,  RGB(31, 14, 3),  RGB(3, 12, 29) },
+    [RAID_ARENA_MAP]     = { sPic_Den,     RGB(31, 25, 6),  RGB(27, 6, 14) },
 };
-const u8 gRaidTextWhite[] = {0, 1, 2};
-const u8 gRaidTextGold[] = {0, 3, 4};
-const u8 gRaidTextGrey[] = {0, 5, 6};
 
-// ---------------------------------------------------------------- the background
-
-// colours 1-8: from the light top to the dark bottom, 9: crystals, 10-12: the panels
-#define COLOR_CRYSTAL 9
-#define COLOR_PANEL   10
-#define COLOR_BORDER  11
-#define COLOR_TITLE   12
-
-#define TILE_SKY      1             // one for each of the 20 rows
-#define TILE_CRYSTAL  21            // 4x4
-#define TILE_PANEL    37            // inside, top edge, left edge, corner
-#define TILE_TITLE    41            // inside, lower edge
-
-static void SetPixel(u32 tile, u32 x, u32 y, u32 color)
+static const u32 sStarGfx[] = INCGFX_U32("graphics/tourmaline_raid/star.png", ".4bpp.smol");
+static const u16 sStarPal[] = INCGFX_U16("graphics/tourmaline_raid/star.png", ".gbapal");
+static const struct CompressedSpriteSheet sStarSheet = {sStarGfx, 2 * 0x80, TAG_STAR};
+static const struct SpritePalette sStarPalette = {sStarPal, TAG_STAR};
+static const struct OamData sStarOam = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 0};
+static const union AnimCmd sStarLit[] = {ANIMCMD_FRAME(0, 1), ANIMCMD_END};
+static const union AnimCmd *const sStarAnims[] = {sStarLit};
+static const struct SpriteTemplate sFlyingStar =
 {
-    u16 *dest = (u16 *)(BG_CHAR_ADDR(2) + tile * TILE_SIZE_4BPP + y * 4 + (x / 4) * 2);
+    .tileTag = TAG_STAR,
+    .paletteTag = TAG_STAR,
+    .oam = &sStarOam,
+    .anims = sStarAnims,
+    .callback = SpriteCallbackDummy,
+};
 
-    *dest = (*dest & ~(0xF << (x % 4 * 4))) | (color << (x % 4 * 4));
+static const u8 *const sTypeNames[RAID_TYPE_COUNT][2] =
+{
+    [RAID_TYPE_NORMAL]  = { COMPOUND_STRING("RAID"), COMPOUND_STRING("RAID") },
+    [RAID_TYPE_MEGA]    = { COMPOUND_STRING("MEGA RAID"), COMPOUND_STRING("MEGA-RAID") },
+    [RAID_TYPE_TERA]    = { COMPOUND_STRING("TERA RAID"), COMPOUND_STRING("TERA-RAID") },
+    [RAID_TYPE_DYNAMAX] = { COMPOUND_STRING("DYNAMAX RAID"), COMPOUND_STRING("DYNAMAX-RAID") },
+};
+static const u8 *const sTierNames[RAID_TIER_COUNT][2] =
+{
+    [RAID_TIER_NORMAL]  = { COMPOUND_STRING("Normal"), COMPOUND_STRING("Normal") },
+    [RAID_TIER_HARD]    = { COMPOUND_STRING("Hard"), COMPOUND_STRING("Schwer") },
+    [RAID_TIER_EXTREME] = { COMPOUND_STRING("Extreme"), COMPOUND_STRING("Extrem") },
+};
+
+static EWRAM_DATA u16 sCircle[CIRCLE] = {0};
+static EWRAM_DATA u16 sTurn = 0;            // in 1/8 of a colour
+static EWRAM_DATA bool8 sIsShape = FALSE;
+
+const u8 *RaidScreen_TypeName(void)
+{
+    return TM_TEXT(sTypeNames[gTmBoss.raid->raidType][0], sTypeNames[gTmBoss.raid->raidType][1]);
 }
 
-u16 RaidScreen_Mix(u16 color, s32 strength, s32 add) // strength in 1/32
+const u8 *RaidScreen_TierName(u32 tier)
 {
-    return RGB(min(31, GET_R(color) * strength / 32 + add), min(31, GET_G(color) * strength / 32 + add),
-               min(31, GET_B(color) * strength / 32 + add + 1));
+    return TM_TEXT(sTierNames[tier][0], sTierNames[tier][1]);
 }
 
-void RaidScreen_DrawBackground(void)
+// the colour circle, turned by sTurn; between two steps the colours are mixed, so it flows
+static void PutCircle(u16 *dest)
 {
-    static const u8 sDither[4][4] = {{0, 8, 2, 10}, {12, 4, 14, 6}, {3, 11, 1, 9}, {15, 7, 13, 5}};
-    u16 *sky = (u16 *)BG_SCREEN_ADDR(28), *crystals = (u16 *)BG_SCREEN_ADDR(29);
+    u32 i;
+
+    for (i = 0; i < CIRCLE; i++)
+    {
+        u32 place = i + CIRCLE - sTurn / 8;
+
+        dest[1 + i] = UiKit_Mix(sCircle[place % CIRCLE], sCircle[(place + CIRCLE - 1) % CIRCLE], sTurn % 8 * 4);
+    }
+}
+
+void RaidScreen_Open(void)
+{
+    u32 i, arena = min(gTmBoss.data->arena, RAID_ARENA_COUNT - 1);
     u16 aura = Tourmaline_GetBossAuraColor(), pal[16] = {0};
-    u32 i, x, y;
+    u16 stops[4];
+    struct UiTheme theme;
 
-    for (i = 0; i < 8; i++)
-        pal[1 + i] = RaidScreen_Mix(aura, 20 - 2 * i, 1);
-    pal[COLOR_CRYSTAL] = RaidScreen_Mix(aura, 18, 3);
-    pal[COLOR_PANEL] = RaidScreen_Mix(aura, 2, 2);
-    pal[COLOR_BORDER] = RaidScreen_Mix(aura, 24, 7);
-    pal[COLOR_TITLE] = RaidScreen_Mix(aura, 7, 1);
-    LoadPalette(pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
-    LoadPalette(sText_Pal, BG_PLTT_ID(15), sizeof(sText_Pal));
-
-    for (y = 0; y < DISPLAY_HEIGHT; y++)
-    {
-        u32 shade = y * 7 * 16 / DISPLAY_HEIGHT;
-
-        for (x = 0; x < 8; x++)
-            SetPixel(TILE_SKY + y / 8, x, y % 8, 1 + shade / 16 + (shade % 16 > sDither[y % 4][x % 4]));
-    }
-    for (y = 0; y < 32; y++)
-    {
-        for (x = 0; x < 32; x++)
-        {
-            // a small and a large crystal, twice as high as wide
-            s32 d1 = abs((s32)x - 8) * 2 + abs((s32)y - 11), d2 = abs((s32)x - 25) * 2 + abs((s32)y - 25);
-
-            if (d1 == 9 || d1 == 10 || (x == 8 && d1 < 9) || d2 == 5 || d2 == 6)
-                SetPixel(TILE_CRYSTAL + y / 8 * 4 + x / 8, x % 8, y % 8, COLOR_CRYSTAL);
-        }
-    }
-    for (y = 0; y < 8; y++)
-    {
-        for (x = 0; x < 8; x++)
-        {
-            SetPixel(TILE_PANEL, x, y, COLOR_PANEL);
-            SetPixel(TILE_PANEL + 1, x, y, y == 0 ? COLOR_BORDER : COLOR_PANEL);
-            SetPixel(TILE_PANEL + 2, x, y, x == 0 ? COLOR_BORDER : COLOR_PANEL);
-            // a corner that is cut off
-            SetPixel(TILE_PANEL + 3, x, y, x + y < 4 ? 0 : (x + y == 4 || x == 0 || y == 0) ? COLOR_BORDER : COLOR_PANEL);
-            SetPixel(TILE_TITLE, x, y, COLOR_TITLE);
-            SetPixel(TILE_TITLE + 1, x, y, y >= 6 ? COLOR_BORDER : COLOR_TITLE);
-        }
-    }
-    for (i = 0; i < 32 * 32; i++)
-    {
-        sky[i] = TILE_SKY + min(i / 32, 19);
-        crystals[i] = TILE_CRYSTAL + (i / 32 % 4) * 4 + i % 4;
-    }
+    // the words and cards have the colour of the aura; too dark ones are made lighter
+    theme.accent = UiKit_Mix(aura, RGB_WHITE, 9);
+    theme.accent2 = UiKit_Mix(aura, RGB(4, 3, 12), 15);
+    UiKit_Open(&theme);
+    UiKit_Backdrop(sPictures[arena].gfx, PAL_PICTURE);
+    stops[0] = UiKit_Mix(aura, RGB(3, 1, 10), 14);
+    stops[1] = aura;
+    stops[2] = sPictures[arena].second;
+    stops[3] = UiKit_Mix(sPictures[arena].third, RGB(3, 1, 10), 6);
+    for (i = 0; i < CIRCLE; i++)
+        sCircle[i] = UiKit_Mix(stops[i / 3], stops[(i / 3 + 1) % 4], i % 3 * 32 / 3);
+    sTurn = 0;
+    PutCircle(pal);
+    pal[13] = RGB(2, 2, 6);
+    pal[14] = aura;
+    pal[15] = UiKit_Mix(aura, RGB_WHITE, 22);
+    LoadPalette(pal, BG_PLTT_ID(PAL_PICTURE), PLTT_SIZE_4BPP);
+    LoadCompressedSpriteSheetUsingHeap(&sStarSheet);
+    LoadSpritePalette(&sStarPalette);
+    sIsShape = FALSE;
 }
 
-void RaidScreen_DrawPanel(u32 left, u32 top, u32 width, u32 height)
+void RaidScreen_Spin(u32 speed)
 {
-    u16 *map = (u16 *)BG_SCREEN_ADDR(30);
-    u32 x, y;
-
-    for (y = 0; y < height; y++)
-    {
-        for (x = 0; x < width; x++)
-        {
-            bool32 sideX = (x == 0 || x == width - 1), sideY = (y == 0 || y == height - 1);
-            u32 tile = TILE_PANEL + (sideX && sideY ? 3 : sideX ? 2 : sideY ? 1 : 0);
-
-            if (x == width - 1)
-                tile |= BG_TILE_H_FLIP(0);
-            if (y == height - 1)
-                tile |= BG_TILE_V_FLIP(0);
-            map[(top + y) * 32 + left + x] = tile;
-        }
-    }
+    if (gPaletteFade.active)
+        return;
+    sTurn = (sTurn + speed) % (CIRCLE * 8);
+    PutCircle(&gPlttBufferFaded[BG_PLTT_ID(PAL_PICTURE)]);
+    PutCircle(&gPlttBufferUnfaded[BG_PLTT_ID(PAL_PICTURE)]); // a fade begins with the same colours
+    if (sIsShape) // it glows
+        CpuFill16(UiKit_Mix(RGB(1, 1, 4), gPlttBufferFaded[BG_PLTT_ID(PAL_PICTURE) + 14], 3 + abs(Sin(sTurn * 256 / (CIRCLE * 8), 6))),
+                  &gPlttBufferFaded[OBJ_PLTT_ID(PAL_PIC) + 1], 30);
 }
 
-void RaidScreen_DrawTitleBar(void)
+void RaidScreen_ShowPic(u16 species, bool32 shiny, bool32 known)
 {
-    u16 *map = (u16 *)BG_SCREEN_ADDR(30);
-    u32 x;
-
-    for (x = 0; x < 32; x++)
-    {
-        map[x] = map[32 + x] = TILE_TITLE;
-        map[64 + x] = TILE_TITLE + 1;
-    }
+    UiKit_MonPic(species, shiny, 0, RAID_PIC_X, RAID_PIC_Y);
+    sIsShape = !known;
+    if (!known)
+        FillPalette(RGB(1, 1, 4), OBJ_PLTT_ID(PAL_PIC), PLTT_SIZE_4BPP);
 }
 
-void RaidScreen_DrawFootBar(void)
+static void SpriteCB_FlyingStar(struct Sprite *sprite)
 {
-    u16 *map = (u16 *)BG_SCREEN_ADDR(30);
-    u32 x;
+    u32 way = ++sprite->data[1] * 5 / 2;
 
-    for (x = 0; x < 32; x++)
-    {
-        map[17 * 32 + x] = (TILE_TITLE + 1) | BG_TILE_V_FLIP(0);
-        map[18 * 32 + x] = map[19 * 32 + x] = TILE_TITLE;
-    }
+    sprite->x2 = Cos(sprite->data[0], way);
+    sprite->y2 = Sin(sprite->data[0], way) + way * way / 220;
+    sprite->invisible = way > 50 && (sprite->data[1] & 1);
+    if (sprite->data[1] >= sprite->data[2])
+        DestroySprite(sprite);
 }
 
-// a disc of light, 9x8 tiles, inside of a panel
-void RaidScreen_DrawGlow(u32 left, u32 top)
+void RaidScreen_ShowStars(u32 count)
 {
-    static const u8 sDither[2][2] = {{0, 2}, {3, 1}};
-    u16 *map = (u16 *)BG_SCREEN_ADDR(30);
-    s32 x, y;
+    u32 i, first = Random();
 
-    for (y = 0; y < 64; y++)
+    for (i = 0; i < count; i++)
     {
-        for (x = 0; x < 72; x++)
-        {
-            // 0 in the middle, 32 at the edge
-            u32 d = ((x - 36) * (x - 36) * 4 / 5 + (y - 32) * (y - 32)) / 32;
-            u32 shade = (d * 5 / 4 + sDither[y & 1][x & 1]) / 4;
+        u32 id = CreateSprite(&sFlyingStar, RAID_PIC_X, RAID_PIC_Y, 20);
 
-            SetPixel(RAID_TILE_GLOW + y / 8 * 9 + x / 8, x % 8, y % 8, shade < 8 ? 1 + shade : COLOR_PANEL);
-        }
+        if (id == MAX_SPRITES)
+            return;
+        gSprites[id].callback = SpriteCB_FlyingStar;
+        gSprites[id].oam.priority = 0;
+        gSprites[id].data[0] = (first + i * 256 / count) & 0xFF;
+        gSprites[id].data[2] = 22 + Random() % 12;
     }
-    for (y = 0; y < 8; y++)
-    {
-        for (x = 0; x < 9; x++)
-            map[(top + y) * 32 + left + x] = RAID_TILE_GLOW + y * 9 + x;
-    }
-}
-
-void RaidScreen_PrintCentered(u32 window, u32 width, u32 y, u32 font, const u8 *color, const u8 *str)
-{
-    font = GetFontIdToFit(str, font, 0, width);
-    AddTextPrinterParameterized4(window, font, (width - min(width, GetStringWidth(font, str, 0))) / 2, y, 0, 0, color, TEXT_SKIP_DRAW, str);
-}
-
-void RaidScreen_Reset(void)
-{
-    SetVBlankCallback(NULL);
-    SetGpuReg(REG_OFFSET_DISPCNT, 0);
-    SetGpuReg(REG_OFFSET_BLDCNT, 0);
-    SetGpuReg(REG_OFFSET_BLDALPHA, 0);
-    SetGpuReg(REG_OFFSET_BLDY, 0);
-    DmaFill16(3, 0, (void *)VRAM, VRAM_SIZE);
-    DmaFill32(3, 0, (void *)OAM, OAM_SIZE);
-    CpuFill16(0, gPlttBufferUnfaded, PLTT_SIZE);
-    CpuFill16(0, gPlttBufferFaded, PLTT_SIZE);
-    ScanlineEffect_Stop();
-    ResetTasks();
-    ResetSpriteData();
-    FreeAllSpritePalettes();
-    ResetPaletteFade();
-    gReservedSpritePaletteCount = 0;
 }

@@ -3,10 +3,9 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Primal Groudon", "Proto-Groudon"),
-    .places = { { MAP_CORALIA_ISLE_COAST, 27, 46 } }, // Südküste, wo Land und Meer sich treffen
+    .places = { { MAP_PALMERA_BEACH, 25, 24 } }, // mitten am Strand, wo Land und Meer sich treffen
     .look = BOSS_LOOK_POKEMON,
     .minBadges = 6,
-    .showLocked = TRUE,
     .respawnDays = 2,
 
     // ==== 2. DAS POKÉMON

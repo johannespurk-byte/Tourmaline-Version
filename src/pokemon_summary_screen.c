@@ -1207,8 +1207,19 @@ u32 GetAdjustedIvData(struct Pokemon *mon, u32 stat)
     return GetMonData(mon, MON_DATA_HP_IV + stat);
 }
 
+// Tourmaline: the new summary screen, src/tourmaline/report.c
+void Tourmaline_SetMoveSlotToReplace(u32 slot)
+{
+    sMoveSlotToReplace = slot;
+}
+
 void ShowPokemonSummaryScreen(u8 mode, void *mons, u8 monIndex, u8 maxMonIndex, void (*callback)(void))
 {
+    if (mode != SUMMARY_MODE_BXPY)
+    {
+        Tourmaline_ShowReport(mode, mons, monIndex, maxMonIndex, callback, MOVE_NONE);
+        return;
+    }
     sMonSummaryScreen = AllocZeroed(sizeof(*sMonSummaryScreen));
     sMonSummaryScreen->mode = mode;
     if (monIndex == PC_MON_CHOSEN)
@@ -1281,8 +1292,7 @@ void ShowPokemonSummaryScreen(u8 mode, void *mons, u8 monIndex, u8 maxMonIndex, 
 
 void ShowSelectMovePokemonSummaryScreen(struct Pokemon *mons, u8 monIndex, void (*callback)(void), u16 newMove)
 {
-    ShowPokemonSummaryScreen(SUMMARY_MODE_SELECT_MOVE, mons, monIndex, gPartiesCount[B_TRAINER_PLAYER] - 1, callback);
-    sMonSummaryScreen->newMove = newMove;
+    Tourmaline_ShowReport(SUMMARY_MODE_SELECT_MOVE, mons, monIndex, gPartiesCount[B_TRAINER_PLAYER] - 1, callback, newMove);
 }
 
 static void MainCB2(void)

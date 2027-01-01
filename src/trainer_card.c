@@ -1824,6 +1824,11 @@ static bool8 Task_EndCardFlip(struct Task *task)
 
 void ShowPlayerTrainerCard(void (*callback)(void))
 {
+    if (InUnionRoom() != TRUE) // Tourmaline: the player's own card has a new design
+    {
+        Tourmaline_ShowTrainerPass(callback);
+        return;
+    }
     sData = AllocZeroed(sizeof(*sData));
     sData->callback2 = callback;
     if (callback == CB2_ReshowFrontierPass)

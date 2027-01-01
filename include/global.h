@@ -1133,10 +1133,22 @@ struct ExternalEventFlags
 struct Bag
 {
     struct ItemSlot items[BAG_ITEMS_COUNT];
-    struct ItemSlot keyItems[BAG_KEYITEMS_COUNT];
-    struct ItemSlot pokeBalls[BAG_POKEBALLS_COUNT];
+    struct ItemSlot medicine[BAG_MEDICINE_COUNT];
     struct ItemSlot TMsHMs[BAG_TMHM_COUNT];
+};
+
+// Tourmaline: the other pockets, where older saves kept 18 secret bases
+struct BagMore
+{
+    struct ItemSlot pokeBalls[BAG_POKEBALLS_COUNT];
+    struct ItemSlot battle[BAG_BATTLE_COUNT];
+    struct ItemSlot training[BAG_TRAINING_COUNT];
+    struct ItemSlot held[BAG_HELD_COUNT];
+    struct ItemSlot evolution[BAG_EVOLUTION_COUNT];
+    struct ItemSlot mega[BAG_MEGA_COUNT];
+    struct ItemSlot treasures[BAG_TREASURES_COUNT];
     struct ItemSlot berries[BAG_BERRIES_COUNT];
+    struct ItemSlot keyItems[BAG_KEYITEMS_COUNT];
 };
 
 // Tourmaline: how many secret codes (one bit each), raids (one bit and one byte each) and totems
@@ -1189,6 +1201,7 @@ struct SaveBlock1
     /*0x159C*/ u32 gameStats[NUM_GAME_STATS];
     /*0x169C*/ struct BerryTree berryTrees[BERRY_TREES_COUNT];
     /*0x1A9C*/ struct SecretBase secretBases[SECRET_BASES_COUNT];
+    /*0x1BDC*/ struct BagMore bagMore;
     /*0x271C*/ u8 playerRoomDecorations[DECOR_MAX_PLAYERS_HOUSE];
     /*0x2728*/ u8 playerRoomDecorationPositions[DECOR_MAX_PLAYERS_HOUSE];
     /*0x2734*/ u8 decorationDesks[10];

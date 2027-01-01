@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Mega Mewtwo", "Mega-Mewtu"),
-    .places = { { MAP_CORALIA_ISLE_TRAIL, 37, 5 } }, // am See über dem Wasserfall, nur mit SURFER und KASKADE
+    .places = { { MAP_PALMERA, 41, 43 } }, // das letzte Feld im Südosten von PALMERA
     .look = BOSS_LOOK_POKEMON,
     .minBadges = 8,
     .showLocked = TRUE,

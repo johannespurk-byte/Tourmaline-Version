@@ -23,7 +23,7 @@ Die meisten Teile haben einen Abschnitt für Spieler und einen für Entwickler, 
 
 ### Wo gebe ich einen Code ein?
 
-1. Starte das Spiel. Im Hauptmenü steht der Eintrag **GEHEIMCODES** (englisch: SECRET CODES). Er erscheint, sobald ein Spielstand existiert.
+1. Öffne im laufenden Spiel mit **START** das Menü. Dort steht der Eintrag **GEHEIMCODES** (englisch: SECRET CODES). Im Hauptmenü gibt es ihn nicht mehr.
 2. Wähle GEHEIMCODES. Es öffnet sich die Tastatur mit der Überschrift „Code eingeben:“.
 3. Tippe den Code ein. Groß- und Kleinschreibung spielen keine Rolle: `tourmaline`, `TOURMALINE` und `Tourmaline` sind derselbe Code.
 4. Drücke **START**, um zu **OK** zu springen, und bestätige mit **A**.

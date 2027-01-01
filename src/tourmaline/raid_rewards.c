@@ -1,8 +1,7 @@
 #include "boss_internal.h"
-#include "bg.h"
+#include "ui_kit.h"
 #include "field_screen_effect.h"
 #include "field_weather.h"
-#include "gpu_regs.h"
 #include "item.h"
 #include "item_icon.h"
 #include "main.h"
@@ -12,278 +11,380 @@
 #include "palette.h"
 #include "pokemon.h"
 #include "pokemon_icon.h"
-#include "scanline_effect.h"
 #include "script.h"
 #include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
-#include "strings.h"
 #include "task.h"
 #include "text.h"
-#include "trainer_pokemon_sprites.h"
-#include "window.h"
-#include "constants/characters.h"
 #include "constants/items.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
 // Tourmaline: the screen with the rewards after a raid. raid_loot.c hands them out and writes them
-// down in gTmRaidLoot, this screen only shows them. The background is made here, in the aura
-// colour of the boss (.auraColor), so it needs no graphics.
+// down in gTmRaidLoot, this screen only shows them: the boss in front of its moving picture, a card
+// for each reward (the frame shows how rare it is), what the chosen one is, and a rank for the
+// battle. It is painted with the UI kit (ui_kit.h).
 
 EWRAM_DATA struct RaidLoot gTmRaidLoot = {0};
 
-#define ROWS_PER_PAGE   4
-#define ROW_HEIGHT      24
-#define FRAMES_PER_ROW  14
+#define COLUMNS         4
+#define PAGE            (2 * COLUMNS)
+#define CARD_X(i)       (116 + (i) % COLUMNS * 30)
+#define CARD_Y(i)       (21 + (i) / COLUMNS * 39)
+#define CARD_WIDTH      29
+#define CARD_HEIGHT     38
+#define FRAMES_PER_CARD 11
 #define TAG_ICON        0x6A00
-#define PIC_PALETTE     15
 
-enum { WIN_TITLE, WIN_BOSS, WIN_LIST, WIN_FOOT };
+enum { RARE_NORMAL, RARE_GOOD, RARE_VERY, RARE_FIRST };
+enum { RANK_C, RANK_B, RANK_A, RANK_S };
+enum { STATE_FADE_IN, STATE_REVEAL, STATE_RANK, STATE_WAIT, STATE_FADE_OUT };
 
 struct RewardScreen
 {
     u8 state;
     u8 timer;
-    u8 shown;                       // rewards that have already appeared
+    u8 shown;               // rewards that have already appeared
     u8 page;
-    u16 scroll;
-    u16 picSprite;
-    u8 icons[ROWS_PER_PAGE];        // sprite ids
+    u8 cursor;              // the chosen reward
+    bool8 ranked;           // the rank has been shown
+    u8 icons[PAGE];         // sprite ids
 };
-
-enum { STATE_FADE_IN, STATE_REVEAL, STATE_WAIT, STATE_FADE_OUT };
 
 static EWRAM_DATA struct RewardScreen *sScreen = NULL;
 
 TEXT2(sText_Title,   "RAID CONQUERED!", "RAID GEMEISTERT!");
-TEXT2(sText_First,   "First win!", "Erster Sieg!");
-TEXT2(sText_Fast,    "Quick win!", "Schneller Sieg!");
-TEXT2(sText_NoFaint, "No faints!", "Ohne K. O.!");
+TEXT2(sText_Turns,   "Turns", "Züge");
+TEXT2(sText_Faints,  "K. O.", "K. O.");
+TEXT2(sText_Tier,    "Tier", "Stufe");
 TEXT2(sText_Money,   "Money", "Geld");
-TEXT2(sText_ToPC,    " (in the PC)", " (im PC)");
-TEXT2(sText_Next,    "{A_BUTTON} More", "{A_BUTTON} Mehr");
-TEXT2(sText_Close,   "{A_BUTTON} Continue", "{A_BUTTON} Weiter");
-static const u8 sText_Level[] = _("Lv. ");
+TEXT2(sText_MoneyInfo, "Prize money. It goes straight into your purse.", "Preisgeld. Es landet direkt in deinem Geldbeutel.");
+TEXT2(sText_MonParty, "It travels with you from now on.", "Es reist ab jetzt mit dir.");
+TEXT2(sText_MonPC,   "It is waiting in the PC.", "Es wartet im PC auf dich.");
+TEXT2(sText_Next,    "{DPAD_NONE} Look   {A_BUTTON} More", "{DPAD_NONE} Ansehen   {A_BUTTON} Mehr");
+TEXT2(sText_Close,   "{DPAD_NONE} Look   {A_BUTTON} Continue", "{DPAD_NONE} Ansehen   {A_BUTTON} Weiter");
+static const u8 sText_Level[] = _("{LV}");
 static const u8 sText_Times[] = _("×");
 static const u8 sText_Yen[] = _("¥");
-static const u8 sText_Gap[] = _("  ");
 
-static const struct BgTemplate sBgTemplates[] =
+static const u8 *const sRareNames[][2] =
 {
-    {.bg = 0, .charBaseIndex = 0, .mapBaseIndex = 31, .priority = 0}, // text
-    {.bg = 1, .charBaseIndex = 2, .mapBaseIndex = 30, .priority = 1}, // the panels
-    {.bg = 2, .charBaseIndex = 2, .mapBaseIndex = 29, .priority = 2}, // crystals that drift by
-    {.bg = 3, .charBaseIndex = 2, .mapBaseIndex = 28, .priority = 3}, // the colour behind them
+    [RARE_NORMAL] = { COMPOUND_STRING("Loot"), COMPOUND_STRING("Beute") },
+    [RARE_GOOD]   = { COMPOUND_STRING("Rare!"), COMPOUND_STRING("Selten!") },
+    [RARE_VERY]   = { COMPOUND_STRING("Very rare!"), COMPOUND_STRING("Sehr selten!") },
+    [RARE_FIRST]  = { COMPOUND_STRING("First win"), COMPOUND_STRING("Erster Sieg") },
 };
+static const u8 sRareColors[] = { UC_GREEN, UC_BLUE, UC_GOLD, UC_PINK };
 
-static const struct WindowTemplate sWindowTemplates[] =
-{
-    [WIN_TITLE] = {.bg = 0, .tilemapLeft = 0,  .tilemapTop = 0,  .width = 30, .height = 3,  .paletteNum = 15, .baseBlock = 1},
-    [WIN_BOSS]  = {.bg = 0, .tilemapLeft = 2,  .tilemapTop = 13, .width = 9,  .height = 5,  .paletteNum = 15, .baseBlock = 91},
-    [WIN_LIST]  = {.bg = 0, .tilemapLeft = 17, .tilemapTop = 4,  .width = 12, .height = 13, .paletteNum = 15, .baseBlock = 136},
-    [WIN_FOOT]  = {.bg = 0, .tilemapLeft = 12, .tilemapTop = 17, .width = 17, .height = 2,  .paletteNum = 15, .baseBlock = 305},
-    DUMMY_WIN_TEMPLATE,
-};
+// ---------------------------------------------------------------- how rare, how good
 
-static void DrawPanels(void)
-{
-    RaidScreen_DrawTitleBar();
-    RaidScreen_DrawPanel(1, 4, 11, 15);
-    RaidScreen_DrawPanel(13, 4, 16, 13);
-}
-
-// ---------------------------------------------------------------- the words
-
-static void AppendNumber(u8 *str, u32 number)
-{
-    ConvertIntToDecimalStringN(str + StringLength(str), number, STR_CONV_MODE_LEFT_ALIGN, 7);
-}
-
-static void PrintBoss(void)
-{
-    u32 y = 14;
-
-    RaidScreen_PrintCentered(WIN_TITLE, 240, 3, FONT_NORMAL, gRaidTextWhite, T2(sText_Title));
-    RaidScreen_PrintCentered(WIN_BOSS, 72, 0, FONT_NORMAL, gRaidTextWhite, gTmRaidLoot.name);
-    if (gTmRaidLoot.fast)
-    {
-        RaidScreen_PrintCentered(WIN_BOSS, 72, y, FONT_SMALL, gRaidTextGold, T2(sText_Fast));
-        y += 12;
-    }
-    if (gTmRaidLoot.noFaint)
-        RaidScreen_PrintCentered(WIN_BOSS, 72, y, FONT_SMALL, gRaidTextGold, T2(sText_NoFaint));
-}
-
-static void SpriteCB_Pop(struct Sprite *sprite) // an icon drops into its row
-{
-    if (sprite->data[0] != 0)
-        sprite->data[0]--;
-    sprite->y2 = -sprite->data[0];
-}
-
-static void ShowReward(u32 index)
+static u32 GetRarity(u32 index)
 {
     const struct SecretCodeReward *reward = &gTmRaidLoot.rewards[index];
-    u32 row = index % ROWS_PER_PAGE, y = 4 + row * ROW_HEIGHT, icon = MAX_SPRITES;
-    s32 iconX = 120, iconY = 32 + y + ROW_HEIGHT / 2;
-    const u8 *name = gText_EmptyString3;
-    u8 str[48];
+    const struct RaidDrop *drops = gTmBoss.raid->drops;
+    u32 i, rarity = RARE_NORMAL;
 
-    str[0] = EOS;
+    if (index < gTmRaidLoot.firstCount)
+        return RARE_FIRST;
+    if (reward->type != CODE_REWARD_ITEM)
+        return RARE_NORMAL;
+    for (i = 0; i < MAX_RAID_DROPS && drops[i].item != ITEM_NONE; i++)
+    {
+        if (drops[i].item != reward->id)
+            continue;
+        if (drops[i].chance <= 15 || drops[i].minTier == RAID_TIER_EXTREME)
+            return RARE_VERY;
+        if (drops[i].chance <= 40 || drops[i].minTier != RAID_TIER_NORMAL)
+            rarity = RARE_GOOD;
+    }
+    return rarity;
+}
+
+// quick, without faints, alone and on a hard tier
+static u32 GetRank(void)
+{
+    u32 points = 2 * gTmRaidLoot.fast + 2 * (gTmRaidLoot.faints == 0) + gTmRaidLoot.alone + gTmRaidLoot.tier;
+
+    return points >= 4 ? RANK_S : points >= 2 ? RANK_A : points == 1 ? RANK_B : RANK_C;
+}
+
+// ---------------------------------------------------------------- painting
+
+static u8 *AppendNumber(u8 *end, u32 number)
+{
+    return ConvertIntToDecimalStringN(end, number, STR_CONV_MODE_LEFT_ALIGN, 7);
+}
+
+static void DrawRank(void)
+{
+    // 5x7, twice as big; bit 4 is on the left
+    static const u8 sLetters[][7] =
+    {
+        [RANK_C] = {0x0E, 0x11, 0x10, 0x10, 0x10, 0x11, 0x0E},
+        [RANK_B] = {0x1E, 0x11, 0x11, 0x1E, 0x11, 0x11, 0x1E},
+        [RANK_A] = {0x0E, 0x11, 0x11, 0x1F, 0x11, 0x11, 0x11},
+        [RANK_S] = {0x0F, 0x10, 0x10, 0x0E, 0x01, 0x01, 0x1E},
+    };
+    static const u8 sColors[] = { [RANK_C] = UC_GREY, [RANK_B] = UC_GREEN, [RANK_A] = UC_BLUE, [RANK_S] = UC_GOLD };
+    u32 rank = GetRank(), x, y;
+
+    UiKit_Gem(4, 107, 36, sColors[rank], UC_WHITE);
+    for (y = 0; y < 7; y++)
+    {
+        for (x = 0; x < 5; x++)
+        {
+            if (sLetters[rank][y] & (0x10 >> x))
+                UiKit_Rect(17 + x * 2, 118 + y * 2, 2, 2, UC_DEEP);
+        }
+    }
+}
+
+static void DrawFact(u32 y, const u8 *label, const u8 *value, const u8 *color)
+{
+    UiKit_TextFit(45, y, FONT_SMALL, gUiGrey, label, 28);
+    UiKit_TextRight(108, y, FONT_SMALL, color, value);
+}
+
+static void DrawBattle(void)
+{
+    u8 number[8];
+
+    UiKit_Card(18, 107, 94, 37, UC_CARD, UC_BORDER);
+    AppendNumber(number, gTmRaidLoot.turns);
+    DrawFact(107, T2(sText_Turns), number, gTmRaidLoot.fast ? gUiGold : gUiWhite);
+    AppendNumber(number, gTmRaidLoot.faints);
+    DrawFact(118, T2(sText_Faints), number, gTmRaidLoot.faints == 0 ? gUiGold : gUiWhite);
+    DrawFact(129, T2(sText_Tier), RaidScreen_TierName(gTmRaidLoot.tier), gTmRaidLoot.tier != 0 ? gUiGold : gUiWhite);
+    if (sScreen->ranked)
+        DrawRank();
+    else
+        UiKit_Gem(4, 107, 36, UC_CARD2, UC_BORDER);
+}
+
+static void DrawCard(u32 index)
+{
+    const struct SecretCodeReward *reward = &gTmRaidLoot.rewards[index];
+    u32 place = index % PAGE;
+    s32 x = CARD_X(place), y = CARD_Y(place);
+    u8 str[16];
+
+    if (index >= sScreen->shown) // still closed
+    {
+        UiKit_Card(x, y, CARD_WIDTH, CARD_HEIGHT, UC_DEEP, UC_BORDER);
+        return;
+    }
+    if (index == sScreen->cursor)
+        UiKit_Card(x - 1, y - 1, CARD_WIDTH + 2, CARD_HEIGHT + 2, UC_WHITE, UC_WHITE);
+    UiKit_Card(x, y, CARD_WIDTH, CARD_HEIGHT, index == sScreen->cursor ? UC_CARD2 : UC_CARD, sRareColors[GetRarity(index)]);
+    UiKit_Rect(x + 1, y + 27, CARD_WIDTH - 2, 1, sRareColors[GetRarity(index)]);
+    AppendNumber(StringCopy(str, reward->type == CODE_REWARD_MON ? sText_Level : reward->type == CODE_REWARD_MONEY ? sText_Yen : sText_Times), reward->amount);
+    UiKit_TextCenter(x + CARD_WIDTH / 2, y + 25, FONT_SMALL, gUiWhite, str, 25);
+}
+
+static void DrawInfo(void)
+{
+    u32 index = sScreen->cursor, rarity = GetRarity(index);
+    const struct SecretCodeReward *reward = &gTmRaidLoot.rewards[index];
+    const u8 *name, *info, *rare = TM_TEXT(sRareNames[rarity][0], sRareNames[rarity][1]);
+    s32 width = GetStringWidth(FONT_SMALL_NARROW, rare, 0) + 8;
+
+    UiKit_Card(115, 100, 121, 46, UC_CARD, sRareColors[rarity]);
+    if (index >= sScreen->shown)
+        return;
     switch (reward->type)
     {
-    case CODE_REWARD_ITEM:
-        name = GetItemName(reward->id);
-        StringCopy(str, sText_Times);
-        AppendNumber(str, reward->amount);
-        break;
     case CODE_REWARD_MONEY:
         name = T2(sText_Money);
-        StringCopy(str, sText_Yen);
-        AppendNumber(str, reward->amount);
+        info = T2(sText_MoneyInfo);
         break;
     case CODE_REWARD_MON:
         name = GetSpeciesName(reward->id);
-        StringCopy(str, sText_Level);
-        AppendNumber(str, reward->amount);
-        if (gTmRaidLoot.toPC & (1u << index))
-            StringAppend(str, T2(sText_ToPC));
+        info = gTmRaidLoot.toPC & (1u << index) ? T2(sText_MonPC) : T2(sText_MonParty);
+        break;
+    default:
+        name = GetItemName(reward->id);
+        info = GetItemDescription(reward->id);
         break;
     }
-    if (reward->type == CODE_REWARD_MON)
+    if (GetStringWidth(FONT_NARROWER, name, 0) > 103 - width) // a long name takes the whole line, the frame still shows how rare it is
     {
-        LoadMonIconPalette(reward->id);
-        icon = CreateMonIconNoPersonality(reward->id, SpriteCB_Pop, iconX, iconY - 2, 0);
+        UiKit_TextFit(122, 100, FONT_NORMAL, gUiWhite, name, 111);
     }
     else
     {
-        icon = AddItemIconSprite(TAG_ICON + row, TAG_ICON + row, reward->type == CODE_REWARD_MONEY ? ITEM_AMULET_COIN : reward->id);
+        UiKit_TextFit(122, 100, FONT_NORMAL, gUiWhite, name, 103 - width);
+        UiKit_Chip(233 - width, 103, width, 10, sRareColors[rarity]);
+        UiKit_Text(237 - width, 100, FONT_SMALL_NARROW, gUiChip, rare);
+    }
+    UiKit_TextBlock(120, 113, FONT_SMALL_NARROWER, gUiGrey, info, 112, 3, 9);
+}
+
+static u32 PageEnd(void)
+{
+    return min(gTmRaidLoot.count, (sScreen->page + 1) * PAGE);
+}
+
+static void Draw(void)
+{
+    u32 i;
+
+    UiKit_Clear();
+    UiKit_Header(T2(sText_Title), NULL);
+    UiKit_TextRight(235, 2, FONT_SMALL, gUiAccent, gTmRaidLoot.name);
+    for (i = sScreen->page * PAGE; i < PageEnd(); i++)
+        DrawCard(i);
+    DrawInfo();
+    DrawBattle();
+    if (sScreen->state >= STATE_WAIT)
+        UiKit_Footer(PageEnd() < gTmRaidLoot.count ? T2(sText_Next) : T2(sText_Close));
+    UiKit_Copy();
+}
+
+// ---------------------------------------------------------------- the cards open
+
+static void SpriteCB_Pop(struct Sprite *sprite) // an icon jumps up and falls onto its card
+{
+    static const s8 sHeights[] = {0, 2, 4, 4, 3, 0, -4, -8, -10, -9, -6, 0};
+
+    if (sprite->data[0] != 0)
+        sprite->data[0]--;
+    sprite->y2 = sHeights[sprite->data[0]];
+}
+
+static void ShowReward(void)
+{
+    u32 index = sScreen->shown++, place = index % PAGE, icon;
+    const struct SecretCodeReward *reward = &gTmRaidLoot.rewards[index];
+    s32 x = CARD_X(place) + CARD_WIDTH / 2, y = CARD_Y(place) + 14;
+
+    if (reward->type == CODE_REWARD_MON)
+    {
+        LoadMonIconPalette(reward->id);
+        icon = CreateMonIconNoPersonality(reward->id, SpriteCB_Pop, x, y - 4, 0);
+    }
+    else
+    {
+        icon = AddItemIconSprite(TAG_ICON + place, TAG_ICON + place, reward->type == CODE_REWARD_MONEY ? ITEM_AMULET_COIN : reward->id);
         if (icon != MAX_SPRITES)
         {
-            gSprites[icon].x = iconX + 4; // the picture is at the top left of the sprite
-            gSprites[icon].y = iconY + 4;
+            gSprites[icon].x = x + 4; // the picture is at the top left of the sprite
+            gSprites[icon].y = y + 4;
             gSprites[icon].callback = SpriteCB_Pop;
         }
     }
     if (icon != MAX_SPRITES)
     {
-        gSprites[icon].data[0] = 6;
+        gSprites[icon].data[0] = 11;
         gSprites[icon].oam.priority = 0;
     }
-    sScreen->icons[row] = icon;
-
-    AddTextPrinterParameterized4(WIN_LIST, GetFontIdToFit(name, FONT_NORMAL, 0, 92), 0, y - 2, 0, 0, gRaidTextWhite, TEXT_SKIP_DRAW, name);
-    AddTextPrinterParameterized4(WIN_LIST, FONT_SMALL, 0, y + 10, 0, 0, gRaidTextGrey, TEXT_SKIP_DRAW, str);
-    if (index < gTmRaidLoot.firstCount)
-    {
-        const u8 *first = T2(sText_First);
-
-        StringAppend(str, sText_Gap);
-        u32 x = GetStringWidth(FONT_SMALL, str, 0);
-
-        AddTextPrinterParameterized4(WIN_LIST, GetFontIdToFit(first, FONT_SMALL, 0, 90 - x), x, y + 10, 0, 0, gRaidTextGold, TEXT_SKIP_DRAW, first);
-    }
-    CopyWindowToVram(WIN_LIST, COPYWIN_GFX);
-}
-
-static u32 PageEnd(void)
-{
-    return min(gTmRaidLoot.count, (sScreen->page + 1) * ROWS_PER_PAGE);
-}
-
-static void PrintFoot(void)
-{
-    const u8 *str = PageEnd() < gTmRaidLoot.count ? T2(sText_Next) : T2(sText_Close);
-
-    FillWindowPixelBuffer(WIN_FOOT, PIXEL_FILL(0));
-    AddTextPrinterParameterized4(WIN_FOOT, FONT_NORMAL, 132 - GetStringWidth(FONT_NORMAL, str, 0), 0, 0, 0, gRaidTextWhite, TEXT_SKIP_DRAW, str);
-    CopyWindowToVram(WIN_FOOT, COPYWIN_GFX);
+    sScreen->icons[place] = icon;
+    sScreen->cursor = index;
 }
 
 static void ClearPage(void)
 {
     u32 i;
 
-    for (i = 0; i < ROWS_PER_PAGE; i++)
+    for (i = 0; i < PAGE; i++)
     {
-        if (sScreen->icons[i] != MAX_SPRITES)
-        {
-            // item icons have their own tiles and colours; the tiles of Pokémon icons are not tagged
-            FreeSpriteTilesByTag(TAG_ICON + i);
-            FreeSpritePaletteByTag(TAG_ICON + i);
-            DestroySprite(&gSprites[sScreen->icons[i]]);
-            sScreen->icons[i] = MAX_SPRITES;
-        }
+        if (sScreen->icons[i] == MAX_SPRITES)
+            continue;
+        // item icons have their own tiles and colours; the tiles of Pokémon icons are not tagged
+        FreeSpriteTilesByTag(TAG_ICON + i);
+        FreeSpritePaletteByTag(TAG_ICON + i);
+        DestroySprite(&gSprites[sScreen->icons[i]]);
+        sScreen->icons[i] = MAX_SPRITES;
     }
-    FillWindowPixelBuffer(WIN_LIST, PIXEL_FILL(0));
-    CopyWindowToVram(WIN_LIST, COPYWIN_GFX);
-    FillWindowPixelBuffer(WIN_FOOT, PIXEL_FILL(0));
-    CopyWindowToVram(WIN_FOOT, COPYWIN_GFX);
 }
 
 // ---------------------------------------------------------------- the screen
 
-static void VBlankCB_Rewards(void)
-{
-    LoadOam();
-    ProcessSpriteCopyRequests();
-    TransferPlttBuffer();
-    if (sScreen != NULL)
-    {
-        SetGpuReg(REG_OFFSET_BG2HOFS, sScreen->scroll / 4);
-        SetGpuReg(REG_OFFSET_BG2VOFS, sScreen->scroll / 2);
-    }
-}
-
 static void Close(void)
 {
-    SetVBlankCallback(NULL);
-    if (sScreen->picSprite != 0xFFFF)
-        FreeAndDestroyMonPicSpriteNoPalette(sScreen->picSprite);
-    FreeMonIconPalettes();
-    FreeAllWindowBuffers();
+    UiKit_Close();
     TRY_FREE_AND_SET_NULL(sScreen);
     SetMainCallback2(CB2_ReturnToFieldContinueScript);
 }
 
+static void Reveal(void)
+{
+    bool32 all = JOY_NEW(A_BUTTON | B_BUTTON) != 0;
+
+    if (sScreen->shown < PageEnd() && (all || sScreen->timer++ % FRAMES_PER_CARD == 0))
+    {
+        do
+            ShowReward();
+        while (all && sScreen->shown < PageEnd());
+        switch (GetRarity(sScreen->cursor))
+        {
+        case RARE_VERY:
+            PlaySE(SE_SHINY);
+            RaidScreen_ShowStars(8);
+            break;
+        case RARE_GOOD:
+            PlaySE(SE_SUCCESS);
+            break;
+        default:
+            PlaySE(SE_CONTEST_PLACE);
+            break;
+        }
+        if (sScreen->shown >= PageEnd())
+        {
+            sScreen->timer = 0;
+            sScreen->state = sScreen->ranked ? STATE_WAIT : STATE_RANK;
+        }
+        Draw(); // only once in a frame: the canvas is copied after it
+    }
+}
+
+static void Choose(void)
+{
+    u32 first = sScreen->page * PAGE, place = sScreen->cursor - first, count = PageEnd() - first;
+
+    if (JOY_NEW(DPAD_LEFT) && place % COLUMNS != 0)
+        place--;
+    else if (JOY_NEW(DPAD_RIGHT) && place % COLUMNS != COLUMNS - 1 && place + 1 < count)
+        place++;
+    else if (JOY_NEW(DPAD_UP) && place >= COLUMNS)
+        place -= COLUMNS;
+    else if (JOY_NEW(DPAD_DOWN) && place + COLUMNS < count)
+        place += COLUMNS;
+    else
+        return;
+    PlaySE(SE_SELECT);
+    sScreen->cursor = first + place;
+    Draw();
+}
+
 static void CB2_Rewards(void)
 {
-    RunTasks();
-    AnimateSprites();
-    BuildOamBuffer();
-    DoScheduledBgTilemapCopiesToVram();
-    UpdatePaletteFade();
-    sScreen->scroll++;
+    UiKit_Frame();
+    RaidScreen_Spin(sScreen->state == STATE_REVEAL ? 3 : 1);
 
     switch (sScreen->state)
     {
     case STATE_FADE_IN:
-        if (!gPaletteFade.active)
-        {
-            PlayFanfare(MUS_OBTAIN_ITEM);
-            sScreen->state = STATE_REVEAL;
-        }
+        if (gPaletteFade.active)
+            break;
+        PlayFanfare(MUS_OBTAIN_ITEM);
+        RaidScreen_ShowStars(10);
+        sScreen->state = STATE_REVEAL;
         break;
     case STATE_REVEAL:
-        // A or B: all at once
-        if (JOY_NEW(A_BUTTON | B_BUTTON))
-        {
-            while (sScreen->shown < PageEnd())
-                ShowReward(sScreen->shown++);
-        }
-        else if (sScreen->timer++ % FRAMES_PER_ROW == 0 && sScreen->shown < PageEnd())
-        {
-            ShowReward(sScreen->shown++);
-            PlaySE(SE_PIN);
-        }
-        if (sScreen->shown >= PageEnd())
-        {
-            PrintFoot();
-            sScreen->state = STATE_WAIT;
-        }
+        Reveal();
+        break;
+    case STATE_RANK:
+        if (++sScreen->timer < 20)
+            break;
+        sScreen->ranked = TRUE;
+        sScreen->state = STATE_WAIT;
+        PlaySE(GetRank() >= RANK_A ? SE_TM_RAID_CHEER : SE_SUCCESS);
+        RaidScreen_ShowStars(4 + 3 * GetRank());
+        Draw();
         break;
     case STATE_WAIT:
+        Choose();
         if (!JOY_NEW(A_BUTTON | B_BUTTON))
             break;
         PlaySE(SE_SELECT);
@@ -291,12 +392,14 @@ static void CB2_Rewards(void)
         {
             ClearPage();
             sScreen->page++;
+            sScreen->cursor = sScreen->page * PAGE;
             sScreen->timer = 0;
             sScreen->state = STATE_REVEAL;
+            Draw();
         }
         else
         {
-            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+            UiKit_FadeOut();
             sScreen->state = STATE_FADE_OUT;
         }
         break;
@@ -309,39 +412,12 @@ static void CB2_Rewards(void)
 
 static void CB2_OpenRewards(void)
 {
-    u32 i;
-
-    RaidScreen_Reset();
+    RaidScreen_Open();
     sScreen = AllocZeroed(sizeof(*sScreen));
-    for (i = 0; i < ROWS_PER_PAGE; i++)
-        sScreen->icons[i] = MAX_SPRITES;
-    ResetBgsAndClearDma3BusyFlags(0);
-    InitBgsFromTemplates(0, sBgTemplates, ARRAY_COUNT(sBgTemplates));
-    for (i = 0; i < ARRAY_COUNT(sBgTemplates); i++)
-    {
-        ChangeBgX(i, 0, BG_COORD_SET);
-        ChangeBgY(i, 0, BG_COORD_SET);
-    }
-    InitWindows(sWindowTemplates);
-    DeactivateAllTextPrinters();
-    RaidScreen_DrawBackground();
-    DrawPanels();
-    for (i = 0; sWindowTemplates[i].bg != 0xFF; i++)
-    {
-        FillWindowPixelBuffer(i, PIXEL_FILL(0));
-        PutWindowTilemap(i);
-    }
-    PrintBoss();
-    for (i = 0; sWindowTemplates[i].bg != 0xFF; i++)
-        CopyWindowToVram(i, COPYWIN_GFX);
-    CopyBgTilemapBufferToVram(0);
-    sScreen->picSprite = CreateMonPicSprite(gTmRaidLoot.species, gTmRaidLoot.shiny, 0, TRUE, 52, 70, PIC_PALETTE, TAG_NONE);
-
-    for (i = 0; i < ARRAY_COUNT(sBgTemplates); i++)
-        ShowBg(i);
-    SetGpuReg(REG_OFFSET_DISPCNT, GetGpuReg(REG_OFFSET_DISPCNT) | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
-    SetVBlankCallback(VBlankCB_Rewards);
+    memset(sScreen->icons, MAX_SPRITES, sizeof(sScreen->icons));
+    RaidScreen_ShowPic(gTmRaidLoot.species, gTmRaidLoot.shiny, TRUE);
+    Draw();
+    UiKit_Show();
     SetMainCallback2(CB2_Rewards);
 }
 

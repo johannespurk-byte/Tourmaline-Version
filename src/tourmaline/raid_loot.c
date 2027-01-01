@@ -223,6 +223,10 @@ bool8 Tourmaline_FinishRaid(void)
 
     loot->species = gTmBoss.beatenSpecies != SPECIES_NONE ? gTmBoss.beatenSpecies : raid->species;
     loot->shiny = raid->shiny;
+    loot->alone = gTmBoss.alone;
+    loot->tier = gTmBoss.tier;
+    loot->turns = min(99, gBattleResults.battleTurnCounter + 1u);
+    loot->faints = min(99, gBattleResults.playerFaintCounter);
     loot->name = PickText(raid->name, raid->nameDE, raid->name);
     if (!Tourmaline_IsRaidWon(gTmBoss.id))
     {

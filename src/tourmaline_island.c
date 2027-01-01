@@ -1,4 +1,5 @@
 #include "global.h"
+#include "item.h"
 #include "heal_location.h"
 #include "event_data.h"
 #include "event_object_movement.h"
@@ -144,6 +145,7 @@ static void ConvertOldGame(void)
 void Tourmaline_LeaveOldIsland(void)
 {
     ConvertOldGame();
+    Tourmaline_ConvertOldBag();
     if (CurrentMap() == MAP_CORALIA_ISLE && VarGet(VAR_CORALIA_ROUTES) == 0)
     {
         SetContinueGameWarpToHealLocation(HEAL_LOCATION_CORALIA_ISLE);

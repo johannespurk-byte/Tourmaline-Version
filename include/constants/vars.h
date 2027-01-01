@@ -101,7 +101,7 @@
 #define VAR_POKELOT_RND1                                 0x404B // Unused if OW_USE_DAILY_SEED_FOR_VANILLA_VARIABLES is TRUE
 #define VAR_POKELOT_RND2                                 0x404C // Unused if OW_USE_DAILY_SEED_FOR_VANILLA_VARIABLES is TRUE
 #define VAR_POKELOT_PRIZE_PLACE                          0x404D
-#define VAR_UNUSED_0x404E                                0x404E // Unused Var
+#define VAR_QUEST_TRACES                                 0x404E // Tourmaline: the black traces
 #define VAR_LOTAD_SIZE_RECORD                            0x404F
 #define VAR_LITTLEROOT_TOWN_STATE                        0x4050
 #define VAR_OLDALE_TOWN_STATE                            0x4051
@@ -276,9 +276,9 @@
 #define VAR_CORALIA_NIGHT                        0x40FA
 #define VAR_CORALIA_DREAM                                0x40FB // Tourmaline: the sleeping village between the totem and the GYM (see dev_scripts/tourmaline/island/dream.py)
 #define VAR_CORALIA_CIRCLE                               0x40FC // Tourmaline: the bare circle on the INLAND PATH (see dev_scripts/tourmaline/island/dream.py)
-#define VAR_UNUSED_0x40FD                                0x40FD // Unused Var
-#define VAR_UNUSED_0x40FE                                0x40FE // Unused Var
-#define VAR_UNUSED_0x40FF                                0x40FF // Unused Var
+#define VAR_QUEST_MAIL                                   0x40FD // Tourmaline: the side stories of the isle (see dev_scripts/tourmaline/island/quests.py)
+#define VAR_QUEST_SHOVEL                                 0x40FE // Tourmaline: the shovel of the SANDYGAST
+#define VAR_QUEST_HIDE                                   0x40FF // Tourmaline: hide-and-seek with MISDREAVUS
 
 #define VARS_END                                         0x40FF
 #define VARS_COUNT                                       (VARS_END - VARS_START + 1)

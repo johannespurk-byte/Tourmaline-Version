@@ -3,10 +3,9 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Mega Crescendrake", "Mega-Crescendrake"),
-    .places = { { MAP_MOSSGROVE, 22, 33 } }, // Lichtung im Süden von MOOSHAIN
+    .places = { { MAP_PALMERA, 22, 13 } }, // am Nordufer von PALMERA
     .look = BOSS_LOOK_MEGA,
     .minBadges = 6,
-    .showLocked = TRUE,
     .respawnDays = 2,
 
     // ==== 2. DAS POKÉMON

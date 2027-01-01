@@ -46,6 +46,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_WEST_SANDYGAST_1",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(SANDYGAST)",
       "x": 13,
       "y": 14,
@@ -59,6 +60,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_WEST_SANDYGAST_2",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(SANDYGAST)",
       "x": 9,
       "y": 15,
@@ -72,6 +74,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_WEST_SANDYGAST_3",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(SANDYGAST)",
       "x": 17,
       "y": 15,
@@ -85,6 +88,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_WEST_SANDYGAST_4",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(SANDYGAST)",
       "x": 8,
       "y": 18,
@@ -98,6 +102,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_WEST_SANDYGAST_5",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(SANDYGAST)",
       "x": 18,
       "y": 18,
@@ -111,6 +116,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_WEST_SANDYGAST_6",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(SANDYGAST)",
       "x": 10,
       "y": 21,
@@ -124,6 +130,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_WEST_SANDYGAST_7",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(SANDYGAST)",
       "x": 16,
       "y": 21,

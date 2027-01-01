@@ -67,6 +67,8 @@ enum
 void ShowPokemonSummaryScreen(u8 mode, void *mons, u8 monIndex, u8 maxMonIndex, void (*callback)(void));
 void ShowSelectMovePokemonSummaryScreen(struct Pokemon *mons, u8 monIndex, void (*callback)(void), u16 newMove);
 u8 GetMoveSlotToReplace(void);
+void Tourmaline_SetMoveSlotToReplace(u32 slot);
+void Tourmaline_ShowReport(u32 mode, void *mons, u32 index, u32 last, MainCallback back, u32 newMove);
 void SummaryScreen_SetAnimDelayTaskId(u8 taskId);
 
 #endif // GUARD_POKEMON_SUMMARY_SCREEN_H

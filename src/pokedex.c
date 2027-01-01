@@ -1446,7 +1446,15 @@ void ResetPokedexView(struct PokedexView *pokedexView)
     pokedexView->originalSearchSelectionNum = 0;
 }
 
+void CB2_Tourmaline_OpenDex(void); // Tourmaline: src/tourmaline/dex.c
+
 void CB2_OpenPokedex(void)
+{
+    SetMainCallback2(CB2_Tourmaline_OpenDex);
+}
+
+// the old one
+static void UNUSED CB2_OpenOldPokedex(void)
 {
     switch (gMain.state)
     {
@@ -2030,17 +2038,37 @@ static bool8 LoadPokedexListPage(u8 page)
     return FALSE;
 }
 
+// Tourmaline: the page after a catch is dark, too: light greys become dark, dark ones light, and red
+// becomes the mint of the new Pokédex
+static void LoadDarkPalette(const u16 *src, u32 offset, u32 size)
+{
+    u32 i;
+
+    for (i = 0; i < size / 2; i++)
+    {
+        s32 r = GET_R(src[i]), g = GET_G(src[i]), b = GET_B(src[i]);
+        s32 light = max(r, max(g, b)), dark = min(r, min(g, b)), level = 31 - light;
+        u16 color = src[i];
+
+        if (light - dark <= 8)
+            color = RGB(2 + level * 27 / 31, 5 + level * 26 / 31, 8 + level * 23 / 31);
+        else if (r > g + 6)
+            color = RGB(dark / 3, light * 5 / 6, light * 5 / 8);
+        LoadPalette(&color, offset + i, sizeof(color));
+    }
+}
+
 void LoadPokedexBgPalette(bool8 isSearchResults)
 {
     if (TryLoadPokedexBgPalette_HGSS(isSearchResults))
         return;
 
     if (isSearchResults == TRUE)
-        LoadPalette(gPokedexSearchResults_Pal + 1, BG_PLTT_ID(0) + 1, PLTT_SIZEOF(6 * 16 - 1));
+        LoadDarkPalette(gPokedexSearchResults_Pal + 1, BG_PLTT_ID(0) + 1, PLTT_SIZEOF(6 * 16 - 1));
     else if (!IsNationalPokedexEnabled())
-        LoadPalette(gPokedexBgHoenn_Pal + 1, BG_PLTT_ID(0) + 1, PLTT_SIZEOF(6 * 16 - 1));
+        LoadDarkPalette(gPokedexBgHoenn_Pal + 1, BG_PLTT_ID(0) + 1, PLTT_SIZEOF(6 * 16 - 1));
     else
-        LoadPalette(gPokedexBgNational_Pal + 1, BG_PLTT_ID(0) + 1, PLTT_SIZEOF(6 * 16 - 1));
+        LoadDarkPalette(gPokedexBgNational_Pal + 1, BG_PLTT_ID(0) + 1, PLTT_SIZEOF(6 * 16 - 1));
     LoadPalette(GetOverworldTextboxPalettePtr(), BG_PLTT_ID(15), PLTT_SIZE_4BPP);
 }
 
@@ -4157,11 +4185,11 @@ void Task_HandleCaughtMonPageInput(u8 taskId)
     // Flicker caught screen color
     else if (++gTasks[taskId].tPalTimer & 16)
     {
-        LoadPalette(gPokedexBgHoenn_Pal + 1, BG_PLTT_ID(3) + 1, PLTT_SIZEOF(7));
+        LoadDarkPalette(gPokedexBgHoenn_Pal + 1, BG_PLTT_ID(3) + 1, PLTT_SIZEOF(7));
     }
     else
     {
-        LoadPalette(gPokedexBgHoenn_Pal + 49, BG_PLTT_ID(3) + 1, PLTT_SIZEOF(7));
+        LoadDarkPalette(gPokedexBgHoenn_Pal + 49, BG_PLTT_ID(3) + 1, PLTT_SIZEOF(7));
     }
 }
 

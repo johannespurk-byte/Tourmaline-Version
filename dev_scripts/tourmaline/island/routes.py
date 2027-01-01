@@ -13,6 +13,7 @@ import finale
 import mainland
 import stories
 import dream
+import quests
 
 world = mw.main()
 walk, far = world.check()
@@ -173,6 +174,7 @@ outdoor(ISLE, [
     obj('LINNEA', 45, 60, 'FACE_LEFT', '0x0', 'FLAG_TEMP_HIDE_LINNEA', 'LOCALID_CORALIA_LINNEA'),
     obj('OLD_WOMAN', 38, 75, 'WANDER_AROUND', '@Gardener', rx=2, ry=1),
     obj('BOY_3', 57, 61, 'LOOK_AROUND', '@Boy'),
+    obj('MYSTERY_GIFT_MAN', *quests.POSTMAN, 'FACE_DOWN', '@Tristan'), mon('PELIPPER', quests.POSTMAN[0] + 1, quests.POSTMAN[1], 'FACE_DOWN', '@PostBird'),
     light(39, 64), light(50, 64),
     ball(31, 63, 'ITEM_POKE_BALL', 'FLAG_ITEM_CORALIA_ISLE_POKE_BALL')], [
     sign(*S['village'], '@SignVillage'), sign(*S['trail'], '@SignTrail'), sign(*S['coast'], '@SignCoast'), sign(*S['lab'], '@SignLab'), sign(26 + mw.VX, 19 + mw.VY, '@Mailbox')] +
@@ -214,7 +216,7 @@ CoraliaIsle_Movement_Down:
 CoraliaIsle_Movement_Left:
 	walk_left
 	step_end
-''' + dream.BAND_CODE + stories.VILLAGE_CODE + cry('Skitty', 'SKITTY') + read('SignVillage', 'SignTrail', 'SignCoast', 'SignLab', 'Mailbox', 'Fountain'), lab.VILLAGE_TEXTS + dream.BAND_TEXTS + stories.VILLAGE_TEXTS + [
+''' + dream.BAND_CODE + stories.VILLAGE_CODE + cry('Skitty', 'SKITTY') + read('SignVillage', 'SignTrail', 'SignCoast', 'SignLab', 'Mailbox') + quests.FOUNTAIN_CODE + quests.MAIL_CODE + quests.letter_code(1), quests.MAIL_TEXTS + quests.VILLAGE_LETTER + quests.FOUNTAIN_TEXTS + lab.VILLAGE_TEXTS + dream.BAND_TEXTS + stories.VILLAGE_TEXTS + [
     ('SignLab', "PROF. CEDAR's LAB\\p“Curious? Come in!”", "LABOR VON PROF. ZEDER\\p“Neugierig? Dann herein!”"),
     ('NoPokemonYet', "Something rustled in the tall grass ahead…\\pIt's too dangerous without a POKéMON! PROF. CEDAR has one for you.\\pThe LAB is the white house with the dome, south of the fountain.",
      "Da vorn hat es im hohen Gras geraschelt…\\pOhne eigenes POKéMON ist das zu gefährlich! PROF. ZEDER hat eins für dich.\\pDas LABOR ist das weiße Haus mit der Kuppel, südlich vom Brunnen."),
@@ -236,7 +238,7 @@ CoraliaIsle_Movement_Left:
 
 px, py = mw.PALOSSAND
 faces = {c: 'FACE_' + ('RIGHT' if c[0] < px - 1 else 'LEFT' if c[0] > px + 1 else 'DOWN') for c in mw.SANDYGAST}
-outdoor(WEST, [mon('PALOSSAND', px, py, 'FACE_DOWN', '@Palossand', local='LOCALID_WEST_PALOSSAND')] + [mon('SANDYGAST', *c, faces[c], '@Sandygast%d' % (i % 3 + 1)) for i, c in enumerate(mw.SANDYGAST)] + finale.west_objects() + [
+outdoor(WEST, [mon('PALOSSAND', px, py, 'FACE_DOWN', '@Palossand', local='LOCALID_WEST_PALOSSAND')] + [mon('SANDYGAST', *c, faces[c], '@Sandygast%d' % (i % 3 + 1), local='LOCALID_WEST_SANDYGAST_%d' % (i + 1)) for i, c in enumerate(mw.SANDYGAST)] + finale.west_objects() + [
     obj('LITTLE_BOY', 13, 69, 'FACE_UP', '@Boy'),
     obj('CAMPER', 20, 66, 'LOOK_AROUND', '@Surfer'),
     obj('FISHERMAN', 7, 74, 'FACE_LEFT', '@Fisherman'),
@@ -251,10 +253,10 @@ write_scripts(WEST, r'''
 @@_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
 	.byte 0
-''' + finale.west_code() + movements() + r'''
+''' + finale.west_code() + quests.shovel_west() + movements() + quests.with_letter('Surfer', 2) + r'''
 
 @ Nobody fights here: the POKéMON of the sand castle only want to be admired
-''' + cry('Palossand', 'PALOSSAND') + ''.join(cry('Sandygast%d' % i, 'SANDYGAST') for i in (1, 2, 3)) + talk('Boy', 'Surfer', 'Fisherman', 'Beauty', 'Tuber') +
+''' + cry('Palossand', 'PALOSSAND') + ''.join(cry('Sandygast%d' % i, 'SANDYGAST') for i in (1, 2, 3)) + talk('Fisherman', 'Beauty', 'Tuber') +
     read('SignSands', 'Boat', 'Boards', 'Driftwood', 'Castle') + stories.page('DriftwoodPage', 1, 'Driftwood') + r'''
 @@_EventScript_Bottle::
 	lockall
@@ -277,13 +279,13 @@ write_scripts(WEST, r'''
 	releaseall
 	end
 ''', [
-] + finale.WEST_TEXTS + stories.PAGE_1 + [
-    ('Palossand', "PALOSSAND: Saaaand…\\pThe big castle bows its tower. It seems to be proud of its little ones.", "KOLOSSAND: Saaaaand…\\pDie große Burg neigt ihren Turm. Sie ist wohl stolz auf ihre Kleinen."),
-    ('Sandygast1', "SANDYGAST: Gast?\\pThe little shovel on its head turns towards you.", "SANKABU: Kabu?\\pDas Schäufelchen auf seinem Kopf dreht sich zu dir."),
-    ('Sandygast2', "SANDYGAST: Sssandy!\\pDon't put your hand into its mouth…", "SANKABU: Sssanka!\\pSteck lieber nicht die Hand in seinen Mund…"),
-    ('Sandygast3', "SANDYGAST trickles a bit of sand onto your shoes. It seems to like you!", "SANKABU rieselt dir etwas Sand auf die Schuhe. Es scheint dich zu mögen!"),
+] + finale.WEST_TEXTS + stories.PAGE_1 + quests.WEST_TEXTS + quests.WEST_LETTER + [
+    ('Palossand', "PALOSSAND: Saaaand…\\pThe big castle bows its tower. It seems to be proud of its little ones.", "COLOSSAND: Saaaaand…\\pDie große Burg neigt ihren Turm. Sie ist wohl stolz auf ihre Kleinen."),
+    ('Sandygast1', "SANDYGAST: Gast?\\pThe little shovel on its head turns towards you.", "SANKABUH: Kabu?\\pDas Schäufelchen auf seinem Kopf dreht sich zu dir."),
+    ('Sandygast2', "SANDYGAST: Sssandy!\\pDon't put your hand into its mouth…", "SANKABUH: Sssanka!\\pSteck lieber nicht die Hand in seinen Mund…"),
+    ('Sandygast3', "SANDYGAST trickles a bit of sand onto your shoes. It seems to like you!", "SANKABUH rieselt dir etwas Sand auf die Schuhe. Es scheint dich zu mögen!"),
     ('Boy', "One, two, three… seven SANDYGAST around a huge PALOSSAND!\\pThey come every summer and play “King of the Beach”. They never fight anyone. They're guarding the castle!",
-     "Eins, zwei, drei… sieben SANKABU um ein riesiges KOLOSSAND!\\pSie kommen jeden Sommer und spielen “König vom Strand”. Sie kämpfen mit niemandem. Sie bewachen die Burg!"),
+     "Eins, zwei, drei… sieben SANKABUH um ein riesiges COLOSSAND!\\pSie kommen jeden Sommer und spielen “König vom Strand”. Sie kämpfen mit niemandem. Sie bewachen die Burg!"),
     ('Surfer', "The perfect wave? I've been waiting for it for three years.\\pBut look at that sea. There are worse places to wait!", "Die perfekte Welle? Auf die warte ich seit drei Jahren.\\pAber schau dir das Meer an. Es gibt schlechtere Orte zum Warten!"),
     ('Fisherman', "Listen to the waves… Shhh…\\pThere's no better place for fishing in all of ETERNIA!", "Hör dir das Rauschen der Wellen an… Schhh…\\pIn ganz ETERNIA gibt es keinen schöneren Ort zum Angeln!"),
     ('Beauty', "When the sun goes down over this beach, the sea is on fire. You have to see that once!", "Wenn die Sonne hier untergeht, steht das ganze Meer in Flammen. Das musst du einmal gesehen haben!"),
@@ -317,7 +319,7 @@ outdoor(SOUTH, [
     obj('EXPERT_F', 48, 90, 'WANDER_AROUND', '@Beachcomber', rx=1, ry=1),
     obj('GIRL_3', 37, 90, 'FACE_UP', '@Customer'),
     obj('GENTLEMAN', 12, 93, 'FACE_DOWN', '@Gentleman'),
-    mon('WINGULL', 40, 95, 'WANDER_AROUND', '@Wingull', 1, 1),
+    mon('WINGULL', 40, 95, 'WANDER_AROUND', '@Wingull', 1, 1, flag='FLAG_TEMP_HIDE_GULL', local='LOCALID_CORALIA_GULL'),
     ball(63, 92, 'ITEM_STARDUST', 'FLAG_ITEM_CORALIA_BEACH_STARDUST')], [
     sign(*S['pier'], '@SignPier')] +
     many([(x, y) for x in (fx - 1, fx, fx + 1) for y in (fy - 1, fy)], '@Firewood') + many([(x, 88) for x in range(35, 39)], '@Stand') +
@@ -333,7 +335,7 @@ write_scripts(SOUTH, r'''
 	setflag FLAG_VISITED_CORALIA_ISLE
 	call CoraliaIsle_EventScript_CheckRoutes
 	setflag FLAG_TEMP_HIDE_PARTY
-	special Tourmaline_SetCampfire
+''' + quests.SOUTH_TRANSITION + r'''	special Tourmaline_SetCampfire
 	call_if_lt VAR_CORALIA_STATE, 3, @@_EventScript_NoBoat
 	call @@_EventScript_ShowFarewell
 	end
@@ -466,8 +468,8 @@ CoraliaIsle_EventScript_ShipSounds::
 	return
 
 ''' + finale.pier_code(*mw.MAPS[SOUTH][:2]) + stories.beach_code(mw.MAPS[SOUTH][1]) + stories.race_code() + movements() + shop('Stand', ('FRESH_WATER', 'SODA_POP', 'LEMONADE', 'MOOMOO_MILK', 'CASTELIACONE'), False) + BACK % ('NotEast', 'NoPokemonYet', 'CoraliaIsle_Movement_Left') +
-    ''.join(cry('Krabby%d' % i, 'KRABBY') for i in (1, 2, 3)) + cry('Wingull', 'WINGULL') + talk('PlayerOne', 'PlayerTwo', 'Tuber', 'Lifeguard', 'Customer', 'Gentleman') + read('SignPier', 'Castle'), [
-] + finale.PIER_TEXTS + stories.BEACH_TEXTS + stories.RACE_TEXTS + [
+    ''.join(cry('Krabby%d' % i, 'KRABBY') for i in (1, 2, 3)) + quests.SOUTH_CODE + talk('PlayerOne', 'PlayerTwo', 'Tuber', 'Lifeguard', 'Customer', 'Gentleman') + read('SignPier', 'Castle'), [
+] + finale.PIER_TEXTS + stories.BEACH_TEXTS + stories.RACE_TEXTS + quests.SOUTH_TEXTS + [
     ('Palmera', "Ahoy, {PLAYER}! The sea is calm, and the wind is blowing towards the mainland.\\pShall we sail to PALMERA?", "Ahoi, {PLAYER}! Die See ist ruhig, und der Wind weht zum Festland.\\pWollen wir nach PALMERA fahren?"),
     ('AllAboard', "All aboard! Cast off!", "Alle Mann an Bord! Leinen los!"),
     ('StayHere', "Enjoy the sun a bit longer. I'm not going anywhere.", "Dann genieß noch ein bisschen die Sonne. Ich laufe dir nicht weg."),
@@ -477,7 +479,7 @@ CoraliaIsle_EventScript_ShipSounds::
      "…und da sagte das NEBULAK: “Ich bin gar nicht gruselig. Ich suche nur meinen Hut!”\\pHahaha! Und seit dieser Nacht hängt im Leuchtturm ein Hut."),
     ('Story2', "They say a mighty dragon of the sea sleeps in the lake in the woods.\\pIt left its stone high above the waterfall. Only those who climb the water will ever hold it.",
      "Im See im Wald, sagt man, schläft ein mächtiger Drache des Meeres.\\pSeinen Stein hat er hoch über dem Wasserfall gelassen. Nur wer das Wasser hinaufsteigt, wird ihn je in Händen halten."),
-    ('Story3', "At night, the big PALOSSAND on the west beach tells the little ones a bedtime story.\\pYou don't believe me? Then listen to the wind!", "Nachts erzählt das große KOLOSSAND am Weststrand den Kleinen eine Gutenachtgeschichte.\\pDu glaubst mir nicht? Dann hör mal auf den Wind!"),
+    ('Story3', "At night, the big PALOSSAND on the west beach tells the little ones a bedtime story.\\pYou don't believe me? Then listen to the wind!", "Nachts erzählt das große COLOSSAND am Weststrand den Kleinen eine Gutenachtgeschichte.\\pDu glaubst mir nicht? Dann hör mal auf den Wind!"),
     ('Listener', "My marshmallow is on fire!\\p…I like them best that way.", "Mein Marshmallow brennt!\\p…So mag ich sie am liebsten."),
     ('LieDown', "A sun lounger with a soft towel.\\pDo you want to lie down for a while?", "Eine Sonnenliege mit einem weichen Handtuch.\\pMöchtest du dich ein Weilchen hinlegen?"),
     ('Rested', "Sun, sea and the sound of the waves…\\pYou and your POKéMON feel wonderful!", "Sonne, Meer und das Rauschen der Wellen…\\pDu und deine POKéMON fühlt euch wunderbar!"),
@@ -508,6 +510,7 @@ outdoor(COAST, [
     fighter('SAILOR', 96, 77, 'FACE_LEFT', '@Kai', 5),
     obj('EXPERT_M', 104, 74, 'LOOK_AROUND', '@OldMan'),
     obj('WOMAN_3', 100, 73, 'FACE_RIGHT', '@Painter'),
+    mon('WINGULL', *quests.GULL_COAST, 'LOOK_AROUND', '@Gull', flag='FLAG_TEMP_HIDE_GULL', local='LOCALID_COAST_GULL'),
     obj('LINNEA', 107, 72, 'FACE_DOWN', '@Linnea', 'FLAG_TEMP_HIDE_LINNEA', 'LOCALID_COAST_LINNEA'),
     obj('LICHT_GRUNT_F', 103, 72, 'FACE_RIGHT', '@Licht', 'FLAG_TEMP_HIDE_LICHT'),
     ball(70, 86, 'ITEM_NET_BALL', 'FLAG_ITEM_CORALIA_COAST_NET_BALL'),
@@ -525,9 +528,9 @@ write_scripts(COAST, r'''
 @@_OnTransition:
 	setflag FLAG_TEMP_HIDE_LICHT
 	call @@_EventScript_ShowRivals
-	end
-''' + lighthouse.coast(world) + battle('Nele', 'NELE') + battle('Olaf', 'OLAF') + battle('Kai', 'KAI') + movements() + read('SignDunes', 'SignLighthouse', 'TidePool') + stories.page('Boat', 4, 'Boat'), [
-] + lighthouse.COAST_TEXTS + stories.PAGE_4 + [
+''' + quests.COAST_TRANSITION + r'''	end
+''' + quests.COAST_CODE + quests.letter_code(3) + quests.trace('TidePool', 3) + lighthouse.coast(world) + battle('Nele', 'NELE') + battle('Olaf', 'OLAF') + battle('Kai', 'KAI') + movements() + read('SignDunes', 'SignLighthouse') + stories.page('Boat', 4, 'Boat'), [
+] + lighthouse.COAST_TEXTS + stories.PAGE_4 + quests.COAST_TEXTS + quests.COAST_LETTER + quests.POOL_TEXTS + [
     ('NeleIntro', "My swim ring gives me super powers!", "Mein Schwimmring gibt mir Superkräfte!"),
     ('NeleDefeat', "It's losing air…", "Da geht die Luft raus…"),
     ('NeleAfter', "AZURILL and I float everywhere. Even in the bath tub!", "AZURILL und ich treiben überall. Sogar in der Badewanne!"),
@@ -574,7 +577,7 @@ write_scripts(TRAIL, r'''
 	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, @@_OnLoad
 	.byte 0
-''' + stories.TRAIL_CODE + dream.trail_code(world, BEDS) + stories.page('StumpPage', 2, 'Stump') + ''.join(battle(n, n.upper()) for n in ('Jonas', 'Mira', 'Benno', 'Leonie', 'Hannes')) + talk('Girl') + read('SignMossgrove', 'Stump'), stories.TRAIL_TEXTS + dream.TRAIL_TEXTS + stories.PAGE_2 + [
+''' + stories.TRAIL_CODE + dream.trail_code(world, BEDS) + stories.page('StumpPage', 2, 'Stump') + ''.join(battle(n, n.upper()) for n in ('Jonas', 'Mira', 'Benno', 'Leonie', 'Hannes')) + talk('Girl') + read('SignMossgrove') + quests.trace('Stump', 2), quests.STUMP_TEXTS + stories.TRAIL_TEXTS + dream.TRAIL_TEXTS + stories.PAGE_2 + [
     ('JonasIntro', "Stop! This is my forest!\\p…Well, at least up to that tree there.", "Halt! Das ist mein Wald!\\p…Also, wenigstens bis zu dem Baum da."),
     ('JonasDefeat', "Okay, okay. It's your forest, too.", "Schon gut. Es ist auch dein Wald."),
     ('JonasAfter', "You can see the wild POKéMON here! If you don't want to battle, just walk around them.", "Hier kann man die wilden POKéMON sehen! Wenn du nicht kämpfen willst, geh einfach um sie herum."),
@@ -662,7 +665,7 @@ write_scripts(GROVE, r'''
 @@_EventScript_Leppa::
 	setvar VAR_0x8006, ITEM_LEPPA_BERRY
 	return
-''' + talk('Boy', 'OldMan', 'Woman', 'Sister', 'Father') + cry('Shroomish', 'SHROOMISH') + cry('Hoothoot', 'HOOTHOOT') + read('SignVillage', 'SignWoods') + stories.page('Well', 3, 'Well') + dream.grove_choices(), stories.PAGE_3 + [
+''' + quests.hide_grove() + talk('OldMan', 'Woman', 'Sister', 'Father') + cry('Shroomish', 'SHROOMISH') + cry('Hoothoot', 'HOOTHOOT') + read('SignVillage') + stories.page('Well', 3, 'Well') + dream.grove_choices(), quests.HIDE_TEXTS + stories.PAGE_3 + [
 ] + lab.GROVE_TEXTS + lighthouse.GROVE_TEXTS + trial.GATE_TEXTS + gym.DOOR_TEXTS + dream.GROVE_TEXTS + [
     ('Boy', "If you call into the well, somebody answers!\\p…It always says the same as me, though.", "Wenn man in den Brunnen ruft, antwortet jemand!\\p…Er sagt aber immer dasselbe wie ich."),
     ('OldMan', "Our grandparents built MOSSGROVE without cutting down a single healthy tree.\\pThe forest has never forgotten that.", "Unsere Großeltern haben MOOSHAIN gebaut, ohne einen einzigen gesunden Baum zu fällen.\\pDer Wald hat uns das nie vergessen."),
@@ -696,7 +699,7 @@ write_scripts(PC1, r'''
 	waitbuttonpress
 	release
 	end
-''' + talk('Hiker', 'Twin') + read('Fireplace', 'Planter'), [
+''' + talk('Hiker', 'Twin') + read('Fireplace') + quests.found('Planter', 2), quests.CENTER_TEXTS + [
     ('Fireplace', "The fire crackles. It smells of resin and roasted chestnuts.", "Das Feuer knistert. Es duftet nach Harz und gerösteten Maronen."),
     ('Planter', "Berry bushes. A little sign says: “For hungry POKéMON”", "Beerensträucher. Auf einem Schildchen steht: “Für hungrige POKéMON”"),
     ('Hiker', "The smell of moss and fresh wood… I came for a night and I've been here for a week!", "Dieser Duft nach Moos und frischem Holz… Ich wollte eine Nacht bleiben, jetzt ist es schon eine Woche!"),
@@ -716,7 +719,7 @@ write_map(MART, 'LAYOUT_TM_GROVE_MART', [warp(3, 8, GROVE, 1), warp(4, 8, GROVE,
     obj('MART_EMPLOYEE', 1, 3, 'FACE_RIGHT', '@Clerk'), obj('CAMPER', 5, 5, 'FACE_RIGHT', '@Camper'), obj('WOMAN_5', 9, 4, 'WANDER_UP_AND_DOWN', '@Woman', ry=1)],
           many([(x, 2) for x in range(6, 12)] + [(6, 5), (7, 5), (8, 5)], '@Shelf') + many([(11, y) for y in (4, 5, 6)], '@Barrel'), music='MUS_TM_GROVE_MART', **INSIDE)
 write_scripts(MART, '\n@@_MapScripts::\n\t.byte 0\n' + shop('Clerk', ('POKE_BALL', 'GREAT_BALL', 'NEST_BALL', 'POTION', 'SUPER_POTION', 'ANTIDOTE', 'PARALYZE_HEAL', 'AWAKENING', 'BURN_HEAL', 'REPEL', 'ESCAPE_ROPE'))
-              .replace('@@_Text_Clerk', 'gText_HowMayIServeYou') + present('Camper', 'FLAG_RECEIVED_MOSSGROVE_REPEL', 'ITEM_REPEL', 2) + talk('Woman') + read('Shelf', 'Barrel'), [
+              .replace('@@_Text_Clerk', 'gText_HowMayIServeYou') + present('Camper', 'FLAG_RECEIVED_MOSSGROVE_REPEL', 'ITEM_REPEL', 2) + talk('Woman') + read('Shelf') + quests.found('Barrel', 1), quests.MART_TEXTS + [
     ('Shelf', "POKé BALLS, medicine and berry jam. All the shelves are made of windfallen wood.", "POKéBÄLLE, Medizin und Beerenmarmelade. Alle Regale sind aus Windbruchholz gebaut."),
     ('Barrel', "A barrel full of fresh berries. Your stomach growls.", "Ein Fass voller frischer Beeren. Dir knurrt der Magen."),
     ('Camper', "I bought far too many of these. You can see the POKéMON on our isle anyway! Here, have some.", "Davon habe ich viel zu viele gekauft. Auf unserer Insel sieht man die POKéMON doch sowieso! Hier, nimm welche."),
@@ -725,7 +728,7 @@ write_scripts(MART, '\n@@_MapScripts::\n\t.byte 0\n' + shop('Clerk', ('POKE_BALL
 write_map(HERBS, 'LAYOUT_LAVARIDGE_TOWN_HERB_SHOP', [warp(3, 7, GROVE, 2), warp(4, 7, GROVE, 2)], [
     obj('WOMAN_2', 3, 2, 'FACE_DOWN', '@Clerk'), obj('EXPERT_M', 8, 4, 'WANDER_LEFT_AND_RIGHT', '@Healer', rx=1), mon('ODDISH', 6, 6, 'LOOK_AROUND', '@Oddish')], **INSIDE, music='MUS_TM_MOSSGROVE_HOME')
 write_scripts(HERBS, '\n@@_MapScripts::\n\t.byte 0\n' + shop('Clerk', ('ENERGY_POWDER', 'ENERGY_ROOT', 'HEAL_POWDER', 'REVIVAL_HERB', 'ORAN_BERRY', 'PECHA_BERRY', 'CHERI_BERRY', 'RAWST_BERRY', 'WHITE_HERB', 'MENTAL_HERB')) +
-              present('Healer', 'FLAG_RECEIVED_MOSSGROVE_HERB', 'ITEM_HEAL_POWDER', 2) + cry('Oddish', 'ODDISH'), [
+              present('Healer', 'FLAG_RECEIVED_MOSSGROVE_HERB', 'ITEM_HEAL_POWDER', 2).replace('\tfaceplayer\n', '\tfaceplayer\n' + quests.letter(4), 1) + quests.letter_code(4) + cry('Oddish', 'ODDISH'), quests.HERB_LETTER + [
     ('Clerk', "Welcome to the HERB SHOP. Everything here grows in our woods.\\pIt tastes bitter, but it works!", "Willkommen im KRÄUTERLADEN. Alles hier wächst in unserem Wald.\\pEs schmeckt bitter, aber es wirkt!"),
     ('Healer', "Herbal medicine is cheap and strong, but POKéMON hate the taste.\\pTry it. The first dose is on the house!", "Kräutermedizin ist günstig und stark, aber POKéMON hassen den Geschmack.\\pProbier sie aus. Die erste Portion geht aufs Haus!"),
     ('HealerAfter', "Use it too often and your POKéMON will like you less. Give them a treat afterwards!", "Gibst du sie zu oft, mag dich dein POKéMON weniger. Gib ihm danach etwas Leckeres!"),

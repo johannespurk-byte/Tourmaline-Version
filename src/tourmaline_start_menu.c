@@ -39,6 +39,7 @@
 #include "task.h"
 #include "text.h"
 #include "tourmaline_lang.h"
+#include "tourmaline_quest_log.h"
 #include "tourmaline_secret_codes.h"
 #include "tourmaline_start_menu.h"
 #include "trainer_card.h"
@@ -65,6 +66,7 @@ enum
     ITEM_OPTIONS,
     ITEM_CODES,
     ITEM_DEBUG,
+    ITEM_QUESTS,
     ITEM_COUNT,
 };
 
@@ -103,7 +105,7 @@ enum
 #define C_GOLD    11
 #define C_GREEN   14
 
-#define ROW_HEIGHT 14
+#define ROW_HEIGHT (sMenu->count > 9 ? 13 : 14)
 #define MENU_TOP   4
 
 struct TourmalineStartMenu
@@ -156,6 +158,8 @@ static const u8 sText_Options_EN[] = _("OPTIONS");
 static const u8 sText_Options_DE[] = _("OPTIONEN");
 static const u8 sText_Codes_EN[]   = _("SECRET CODES");
 static const u8 sText_Codes_DE[]   = _("GEHEIMCODES");
+static const u8 sText_Quests_EN[]  = _("QUESTS");
+static const u8 sText_Quests_DE[]  = _("AUFGABEN");
 static const u8 sText_Debug[]      = _("DEBUG");
 static const u8 sText_Egg_EN[]     = _("EGG");
 static const u8 sText_Egg_DE[]     = _("EI");
@@ -200,6 +204,7 @@ static const u8 *GetMenuItemName(u32 item)
     case ITEM_SAVE:    return TM_TEXT(sText_Save_EN, sText_Save_DE);
     case ITEM_OPTIONS: return TM_TEXT(sText_Options_EN, sText_Options_DE);
     case ITEM_CODES:   return TM_TEXT(sText_Codes_EN, sText_Codes_DE);
+    case ITEM_QUESTS:  return TM_TEXT(sText_Quests_EN, sText_Quests_DE);
     default:           return sText_Debug;
     }
 }
@@ -215,6 +220,7 @@ static void BuildItems(void)
     if (FlagGet(FLAG_SYS_POKEMON_GET))
         sMenu->items[n++] = ITEM_POKEMON;
     sMenu->items[n++] = ITEM_BAG;
+    sMenu->items[n++] = ITEM_QUESTS;
     if (FlagGet(FLAG_SYS_POKENAV_GET))
         sMenu->items[n++] = ITEM_POKENAV;
     sMenu->items[n++] = ITEM_PLAYER;
@@ -612,6 +618,9 @@ static void GoToAction(u8 action)
         break;
     case ITEM_CODES:
         SetMainCallback2(CB2_Tourmaline_StartSecretCodeEntryFromField);
+        break;
+    case ITEM_QUESTS:
+        Tourmaline_ShowQuestLog(CB2_ReturnToFieldWithOpenMenu);
         break;
     case ITEM_DEBUG:
         sReturnToMenu = FALSE;

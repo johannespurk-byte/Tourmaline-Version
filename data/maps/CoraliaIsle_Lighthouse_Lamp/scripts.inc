@@ -290,31 +290,31 @@ CoraliaIsle_Lighthouse_Lamp_EventScript_Shard::
 	end
 
 CoraliaIsle_Lighthouse_Lamp_Text_TwoInWhite:
-	tm_de 408
+	tm_de 427
 	.string "Up here, everything is blindingly\n"
 	.string "white. Two people in white coats\l"
 	.string "stand at the lamp.$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_SolaraHurry:
-	tm_de 403
+	tm_de 422
 	.string "How much longer, HELIO? By this\n"
 	.string "evening, it has to be so bright\l"
 	.string "that the night can't find this isle\l"
 	.string "any more.$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_HelioAlmost:
-	tm_de 386
+	tm_de 405
 	.string "The SUN SHARD is glowing nicely.\n"
 	.string "One more turn, and the lamp will\l"
 	.string "never go out again. Never ever.$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_HelioSees:
-	tm_de 390
+	tm_de 409
 	.string "…SOLARA? The gate down there was\n"
 	.string "locked, wasn't it?$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_SolaraChild:
-	tm_de 401
+	tm_de 420
 	.string "A child! With a SILK BADGE. And\n"
 	.string "solved all five floors…\p"
 	.string "My compliments. The old man told us\n"
@@ -322,7 +322,7 @@ CoraliaIsle_Lighthouse_Lamp_Text_SolaraChild:
 	.string "him.$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_SolaraKeeper:
-	tm_de 405
+	tm_de 424
 	.string "He's sitting in the cellar and\n"
 	.string "thinking things over. He wanted to\l"
 	.string "switch the light off every morning.\l"
@@ -333,7 +333,7 @@ CoraliaIsle_Lighthouse_Lamp_Text_SolaraKeeper:
 	.string "them no room any more.$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_SolaraIntroduces:
-	tm_de 404
+	tm_de 423
 	.string "I'm SOLARA of TEAM LICHT, and this\n"
 	.string "is HELIO. Nobody has to be afraid\l"
 	.string "of us.\p"
@@ -341,38 +341,38 @@ CoraliaIsle_Lighthouse_Lamp_Text_SolaraIntroduces:
 	.string "light!$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_SolaraDefeat:
-	tm_de 402
+	tm_de 421
 	.string "A cloud… in front of my sun?$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_SolaraAfter:
-	tm_de 399
+	tm_de 418
 	.string "You battle without hate. Then why\n"
 	.string "don't you understand us?$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_SolaraAgain:
-	tm_de 400
+	tm_de 419
 	.string "You again? How stubborn. HELIO,\n"
 	.string "it's your turn!$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_HelioTurn:
-	tm_de 391
+	tm_de 410
 	.string "Step aside, SOLARA. I'll be quick.\n"
 	.string "The lamp is getting hot, and I\l"
 	.string "don't like leaving it alone.$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_LinneaTea:
-	tm_de 397
+	tm_de 416
 	.string "{PLAYER}! Phew, those stairs!\n"
 	.string "VOLBEAT sends you tea. I spilled\l"
 	.string "only half of it!$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_LinneaCheers:
-	tm_de 395
+	tm_de 414
 	.string "And now show him! OLE and the whole\n"
 	.string "isle are counting on you!$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_HelioIntro:
-	tm_de 388
+	tm_de 407
 	.string "Friends, tea, a sunset… You only\n"
 	.string "know the friendly kind of darkness.\p"
 	.string "I've seen the other one. That's why\n"
@@ -380,27 +380,27 @@ CoraliaIsle_Lighthouse_Lamp_Text_HelioIntro:
 	.string "again!$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_HelioDefeat:
-	tm_de 387
+	tm_de 406
 	.string "The fuse… has blown!$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_HelioAfter:
-	tm_de 385
+	tm_de 404
 	.string "How can you be so strong and still\n"
 	.string "not be afraid of the night?$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_CrystalCracks:
-	tm_de 384
+	tm_de 403
 	.string "Crack!\p"
 	.string "A jagged tear runs through the\n"
 	.string "glowing crystal in the lamp!$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_HelioRun:
-	tm_de 389
+	tm_de 408
 	.string "The SUN SHARD! It's overheating!\n"
 	.string "SOLARA, get away from here!$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_SolaraLeaves:
-	tm_de 406
+	tm_de 425
 	.string "It was only a splinter… The great\n"
 	.string "light it broke from is waiting\l"
 	.string "beyond the sea. And LUMEN already\l"
@@ -409,7 +409,7 @@ CoraliaIsle_Lighthouse_Lamp_Text_SolaraLeaves:
 	.string "get dark where you are!$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_LightIsBack:
-	tm_de 394
+	tm_de 413
 	.string "The glare is gone. The sea is blue\n"
 	.string "again, and far below, the WINGULL\l"
 	.string "settle down on the rocks.\p"
@@ -417,7 +417,7 @@ CoraliaIsle_Lighthouse_Lamp_Text_LightIsBack:
 	.string "should.$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_LinneaWow:
-	tm_de 398
+	tm_de 417
 	.string "You did it! {PLAYER}, that was\n"
 	.string "unbelievable! They jumped onto a\l"
 	.string "TROPIUS and simply flew off!\p"
@@ -426,32 +426,32 @@ CoraliaIsle_Lighthouse_Lamp_Text_LinneaWow:
 	.string "time!$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_LinneaKey:
-	tm_de 396
+	tm_de 415
 	.string "Huh? Something fell out of HELIO's\n"
 	.string "pocket… A key with a white sun on\l"
 	.string "it!\p"
 	.string "The cellar! OLE! I'll run ahead!$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_LampBright:
-	tm_de 392
+	tm_de 411
 	.string "A glowing crystal is stuck in the\n"
 	.string "lamp. It's so bright that you can\l"
 	.string "only see it with your eyes closed.$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_LampDay:
-	tm_de 393
+	tm_de 412
 	.string "The lamp shines warm and golden. It\n"
 	.string "shows every sailor the way home.$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_View:
-	tm_de 409
+	tm_de 428
 	.string "You can see the whole isle from up\n"
 	.string "here: the village, the pier, the\l"
 	.string "woods…\p"
 	.string "And behind it all, the endless sea.$"
 
 CoraliaIsle_Lighthouse_Lamp_Text_Tools:
-	tm_de 407
+	tm_de 426
 	.string "OLE's tools. A photo is stuck to\n"
 	.string "the box: a young man with a tiny\l"
 	.string "VOLBEAT on his shoulder.$"

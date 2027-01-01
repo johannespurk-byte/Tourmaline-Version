@@ -3,8 +3,16 @@
 
 enum Pocket
 {
+    // Tourmaline: twelve pockets, in the order of the tabs
     POCKET_ITEMS,
+    POCKET_MEDICINE,
     POCKET_POKE_BALLS,
+    POCKET_BATTLE,
+    POCKET_TRAINING,
+    POCKET_HELD,
+    POCKET_EVOLUTION,
+    POCKET_MEGA,
+    POCKET_TREASURES,
     POCKET_TM_HM,
     POCKET_BERRIES,
     POCKET_KEY_ITEMS,

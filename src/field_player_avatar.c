@@ -1,4 +1,5 @@
 #include "global.h"
+#include "field_move.h"
 #include "player_custom.h"
 #include "main.h"
 #include "bike.h"
@@ -1575,7 +1576,7 @@ bool8 PartyHasMonWithSurf(void)
         {
             if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) == SPECIES_NONE)
                 break;
-            if (MonKnowsMove(&gParties[B_TRAINER_PLAYER][i], MOVE_SURF))
+            if (Tourmaline_CanUseFieldMove(&gParties[B_TRAINER_PLAYER][i], FIELD_MOVE_SURF))
                 return TRUE;
         }
     }

@@ -145,7 +145,14 @@ const u8 *const gPocketNamesStringsTable[] =
     [POCKET_POKE_BALLS] = COMPOUND_STRING("{TM_DE}POKé BALLS$POKéBÄLLE"),
     [POCKET_TM_HM]      = COMPOUND_STRING("{TM_DE}TMs & HMs$TMs & VMs"),
     [POCKET_BERRIES]    = COMPOUND_STRING("{TM_DE}BERRIES$BEEREN"),
-    [POCKET_KEY_ITEMS]  = COMPOUND_STRING("{TM_DE}KEY ITEMS$BASIS-ITEMS")
+    [POCKET_KEY_ITEMS]  = COMPOUND_STRING("{TM_DE}KEY ITEMS$BASIS-ITEMS"),
+    [POCKET_MEDICINE]   = COMPOUND_STRING("{TM_DE}MEDICINE$MEDIZIN"),
+    [POCKET_BATTLE]     = COMPOUND_STRING("{TM_DE}BATTLE$KAMPF"),
+    [POCKET_TRAINING]   = COMPOUND_STRING("TRAINING"),
+    [POCKET_HELD]       = COMPOUND_STRING("{TM_DE}HELD ITEMS$TRAGE-ITEMS"),
+    [POCKET_EVOLUTION]  = COMPOUND_STRING("{TM_DE}EVOLUTION$ENTWICKLUNG"),
+    [POCKET_MEGA]       = COMPOUND_STRING("{TM_DE}MEGA STONES$MEGA-STEINE"),
+    [POCKET_TREASURES]  = COMPOUND_STRING("{TM_DE}TREASURES$SCHÄTZE"),
 };
 
 const u8 gText_NumberItem_TMBerry[] = _("{NO}{STR_VAR_1}{CLEAR 3}{STR_VAR_2}");
@@ -245,7 +252,7 @@ const u8 gText_TeachWhichPokemon[] = _("{TM_DE}Teach which POKéMON?$Welchem POK
 const u8 gText_UseOnWhichPokemon[] = _("{TM_DE}Use on which POKéMON?$Bei welchem POKéMON?");
 const u8 gText_GiveToWhichPokemon[] = _("{TM_DE}Give to which POKéMON?$Welchem POKéMON geben?");
 const u8 gText_DoWhatWithPokemon[] = _("{TM_DE}Do what with this {PKMN}?$Was tun mit diesem {PKMN}?");
-const u8 gText_NothingToCut[] = _("{TM_DE}There's nothing to CUT.$Hier gibt es nichts zu ZERSCHNEIDEN.");
+const u8 gText_NothingToCut[] = _("{TM_DE}There's nothing to CUT.$Nichts zum ZERSCHNEIDEN da.");
 const u8 gText_CantSurfHere[] = _("{TM_DE}You can't SURF here.$Hier kann man nicht SURFEN.");
 const u8 gText_AlreadySurfing[] = _("{TM_DE}You're already SURFING.$Du SURFST bereits.");
 const u8 gText_CantUseHere[] = _("{TM_DE}Can't use that here.$Das geht hier nicht.");

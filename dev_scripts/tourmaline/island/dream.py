@@ -304,6 +304,7 @@ def grove_code():
 
 @ ------------------------------ the voice in the well
 @@_EventScript_DreamWell::
+	goto_if_eq VAR_QUEST_HIDE, 4, @@_EventScript_WellGame
 	goto_if_eq VAR_CORALIA_DREAM, 0, @@_EventScript_Well
 	goto_if_ge VAR_CORALIA_DREAM, 5, @@_EventScript_Well
 	lockall

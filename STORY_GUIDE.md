@@ -13,7 +13,7 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 | Totem-Pokémon | [5. Totems](#5-totems) |
 | Items, Geschenke, Läden | [6. Items und Läden](#6-items-und-läden) |
 | Wo lebt welches Pokémon? | [7. Wilde Pokémon](#7-wilde-pokémon) |
-| Codes für das Hauptmenü | [8. Geheimcodes](#8-geheimcodes) |
+| Codes für das Startmenü | [8. Geheimcodes](#8-geheimcodes) |
 | Schwierigkeit, Level, Orden | [9. Gut zu wissen](#9-gut-zu-wissen) |
 | Wer ist wer? | [10. Personen und offene Fragen](#10-personen-und-offene-fragen) |
 | Den Guide aktuell halten | [11. Für Entwickler](#11-für-entwickler) |
@@ -44,13 +44,9 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 3. **Kampf gegen LINNEA**, danach heilt ZEDER dein Team. **Kampf gegen CORVIN.** Verlieren ist bei beiden erlaubt, die Geschichte geht weiter.
 4. Du bekommst den **POKéDEX**, 10 Pokébälle und von LINNEA 3 Tränke. Jetzt sind die Wege der Insel offen.
 
-**Lohnt sich jetzt:** die drei Häuser im Dorf (Sinelbeeren, Tränke, Sanftglocke), die Strände im Westen und Süden, der LEUCHTTURMWEG im Osten (drei Trainer; der Turm selbst ist noch zu) und der Trainings-Raid **Mega-Ohrdoch** auf der Wiese im Südwesten.
+**Lohnt sich jetzt:** die drei Häuser im Dorf (Sinelbeeren, Tränke, Sanftglocke), die Strände im Westen und Süden, der LEUCHTTURMWEG im Osten (drei Trainer; der Turm selbst ist noch zu) und die zwei ersten Raids: **Tera-Trasla** auf der Wiese im Südwesten von CORALIA und **Dynamax-Sterndu** am Strand im Westen, ganz im Norden am Wasser. Beide gehen ganz ohne Orden.
 
-**Kleine Geschichten nebenbei:**
-
-- **ENECO ist weg:** Sobald die Wege offen sind, fehlt das ENECO aus dem Dorf. Es sitzt zitternd neben dem Baumstumpf auf dem INSELPFAD. Zeig ihm den Weg, dann schenkt dir das Mädchen im Dorf einen **Seidenschal**.
-- **KRABBY-RENNEN:** jeden Tag einmal am Strand im Süden, kostenlos. Tippe auf SCHERO, BLUBBER oder FLITZ. Richtig: 3 EP-Bonbons S, falsch: ein Tafelwasser.
-- **Das LOGBUCH von HEDDA**, der ersten Leuchtturmwärterin. Vier Seiten liegen auf der Insel: im **Treibholz** am Strand im Westen, im **Baumstumpf** auf dem INSELPFAD, im **Brunnen** von MOOSHAIN und im Boot **MEERSCHAUM II** am LEUCHTTURMWEG. Hast du alle vier, schenkt dir OLE nach Kapitel 7 eine **Muschelglocke**.
+**Nebenbei:** Auf der Insel gibt es **sieben Nebenquests**, alle mit Lösung in [Die sieben Nebenquests](#die-sieben-nebenquests). Im Startmenü zeigt dir **AUFGABEN** jederzeit, was als Nächstes kommt, welche Quests laufen und was es dafür gibt.
 
 ### Kapitel 3: MOOSHAIN
 
@@ -81,11 +77,11 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 1. Die **ARENA VON MOOSHAIN** ist offen (Typ Käfer, Weg in [Abschnitt 2](#die-arena-von-mooshain)).
 2. **Sechs Trainer** halten je einen Faden des Vorhangs. Alle sechs musst du besiegen.
 3. **Kampf gegen SERICA.** Der Kampf beginnt mit einem Klebenetz auf deiner Seite: Eingewechselte Pokémon werden langsamer. Feuer, Flug und Gestein helfen. Ihr Vivillon hat eine eigene **Phase**: Ist es angeschlagen, heilt es sich etwas und wird zäher oder schneller. Eine Mega-Entwicklung gibt es nur in Extrem.
-4. Belohnung: der **SEIDEN-ORDEN** (getauschte Pokémon gehorchen bis Lv. 20, ZERSCHNEIDER geht außerhalb von Kämpfen) und **TM51 Seidenfalle**.
+4. Belohnung: der **SEIDEN-ORDEN** (ZERSCHNEIDER geht außerhalb von Kämpfen) und **TM51 Seidenfalle**.
 
-**Neu mit dem 1. Orden:** Königin Honweisel (Raid, INSELPFAD), Totem-Tropius und Totem-Gengar (beide im BLÜTENWALD, Gengar nur abends und nachts).
+**Neu mit dem 1. Orden:** die Raids Königin Honweisel (INSELPFAD) und Eternia-Stollrak (Lichtung im Süden von MOOSHAIN), Totem-Tropius und Totem-Gengar (beide im BLÜTENWALD, Gengar nur abends und nachts).
 
-**Freiwilliger Kampf: RABAN.** Der alte Schnitzer in MOOSHAIN ist CORVINS Großvater und hat die ARENA früher geleitet. Mit dem Orden in der Tasche fordert er dich heraus (lauter alte Vögel, Signature Panzaeron). Belohnung: ein **Spitzer Schnabel**.
+**Freiwilliger Kampf: RABAN** (Nebenquest 3). Der alte Schnitzer in MOOSHAIN ist CORVINS Großvater und hat die ARENA früher geleitet. Mit dem Orden in der Tasche fordert er dich heraus (lauter alte Vögel, Signature Panzaeron). Belohnung: ein **Spitzer Schnabel**.
 
 ### Kapitel 7: Der Leuchtturm
 
@@ -117,6 +113,47 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 4. In Hütte 6 erzählt ein Sammler, dass jemand alle seine Steine kaufen wollte: „Für das ewige Licht.“ Dir verkauft er alles, was Evoli und andere zum Entwickeln brauchen.
 
 **Hier endet die Geschichte im Moment.**
+
+### Die sieben Nebenquests
+
+Alle sieben spielen auf der Insel. Im Startmenü unter **AUFGABEN** steht zu jeder, ob sie neu ist, läuft oder erledigt ist, dazu ein Tipp und die Belohnung.
+
+| Nr. | Quest | Beginnt | Ab wann | Belohnung |
+|---|---|---|---|---|
+| 1 | HEDDAS Logbuch | eine der vier Seiten finden | nach Kapitel 2, Ende nach Kapitel 7 | Muschelglocke |
+| 2 | ENECO ist weg | Mädchen in CORALIA | nach Kapitel 2 | Seidenschal |
+| 3 | Der alte Schnitzer | RABAN in MOOSHAIN | mit dem 1. Orden | Spitzer Schnabel |
+| 4 | Post vom Kapitän | TRISTAN in CORALIA, südlich der Häuser | nach Kapitel 2 | Ewiges Eis, Sonderbonbon |
+| 5 | König vom Strand | Junge am Strand im Westen | nach Kapitel 2 | Pudersand, dazu auf Wunsch ein SANKABUH (Lv. 10) |
+| 6 | Versteckspiel | Junge am Brunnen von MOOSHAIN | nach Kapitel 5 | Bannsticker |
+| 7 | Schwarze Spuren | Gehilfe im LABOR | nach Kapitel 2 | Scope-Linse |
+
+**1. HEDDAS Logbuch.** HEDDA war die erste Leuchtturmwärterin. Die vier Seiten liegen im **Treibholz** am Strand im Westen, im **Baumstumpf** auf dem INSELPFAD, im **Brunnen** von MOOSHAIN und im Boot **MEERSCHAUM II** am LEUCHTTURMWEG. Mit allen vier gehst du nach Kapitel 7 zu OLE.
+
+**2. ENECO ist weg.** Das ENECO sitzt zitternd neben dem Baumstumpf auf dem INSELPFAD. Zeig ihm den Weg und sprich dann mit dem Mädchen im Dorf.
+
+**3. Der alte Schnitzer.** RABAN, CORVINS Großvater, hat die ARENA früher geleitet. Mit dem Orden kämpft er gegen dich (lauter alte Vögel, siehe [Abschnitt 3](#3-alle-trainer)).
+
+**4. Post vom Kapitän.** Den Postboten TRISTAN hat der Sturm mit seinem PELIPPER in den Brunnen geweht, und die Namen auf vier Briefen sind verlaufen. Nur die Rückseiten kann man noch lesen:
+
+| Auf der Rückseite | Empfänger |
+|---|---|
+| Blumen, die erst nachts blühen | die Gärtnerin in CORALIA |
+| seit drei Jahren dieselbe Welle | der Surfer am Strand im Westen |
+| ein Turm, der nie stillhält | die Malerin am LEUCHTTURMWEG |
+| bittere Medizin, süßes Lachen | der Heiler im Kräuterladen von MOOSHAIN |
+
+Zurück bei TRISTAN findet sich ein fünfter Brief, für dich. Kapitän JONTE hat gesehen, wie ein schwarzer Stern ins Meer fiel, und sein LAPRAS hat ihn eingefroren.
+
+**5. König vom Strand.** Dem Jungen mit den Sandburgen fehlt die rote Schaufel. Ein WINGULL hat sie: Erst sitzt es am **Strand im Süden** und fliegt weg, dann findest du sein Nest am **LEUCHTTURMWEG**. Dort musst du es besiegen (Lv. 9). Bring die Schaufel zurück.
+
+**6. Versteckspiel.** Das Echo im Brunnen von MOOSHAIN ist TRAUNFUGIL, und es will spielen. Der Junge sagt dir zu jedem Versteck einen Reim: erst das **Beerenfass** im MARKT, dann der **Pflanzkübel** im POKéMON-CENTER, dann das **Schild** am Weg zum BLÜTENWALD. Zum Schluss wartet es wieder am **Brunnen**.
+
+**7. Schwarze Spuren.** Der Gehilfe hat ein MESSGERÄT gebaut. Halte es an den **Brunnen** in CORALIA, an den **Baumstumpf** auf dem INSELPFAD kurz vor MOOSHAIN und an das **Gezeitenbecken** am LEUCHTTURMWEG. Danach zeigt die Nadel ins LABOR: Hinter der Vitrine frisst ein **ZOBIRIS** (Lv. 11) die Proben. Wem es gehört, ahnst du in Kapitel 8.
+
+**Alle sieben geschafft?** Geh zum **Brunnen in CORALIA**: Er schenkt dir ein **Glücks-Ei**.
+
+**Kein Quest, aber jeden Tag:** das **KRABBY-RENNEN** am Strand im Süden, kostenlos. Tippe auf SCHERO, BLUBBER oder FLITZ. Richtig: 3 EP-Bonbons S, falsch: ein Tafelwasser.
 
 ## 2. Prüfung, Arena und Leuchtturm
 
@@ -532,13 +569,49 @@ Nach einer Niederlage kannst du es sofort noch einmal versuchen, wenn noch ein P
 - Die Belohnung „Erster Sieg“ gibt es nur einmal, „Jeder Sieg“ immer.
 
 <!-- AUTO raids -->
+#### Tera-Trasla
+
+Der erste Raid der Insel. Trasla spürt, was du fühlst, und wechselt den Tera-Typ von Fee zu Psycho.
+
+|  |  |
+|---|---|
+| Ort | INSEL CORALIA: Wiese im Südwesten von CORALIA |
+| Sterne | ★ |
+| Orden | 0 |
+| Level | dein stärkstes Pokémon -1 |
+| Art | Tera-Raid, 2 Phasenwechsel |
+| Attacken | Säuselstimme, Konfusion, Heuler |
+| Regeln | Beutel erlaubt |
+| Fangen | sicher |
+| Erster Sieg | 2× Sonderbonbon, 3× Supertrank, Feendaune, 1.000 ¥ |
+| Jeder Sieg | 2× EP-Bonbon S (100 %), Supertrank (60 %), Beleber (25 %), Sonderbonbon (10 %), Krummlöffel (8 %), Nugget (60 %, ab Schwer), Funkelstein (30 %, ab Schwer), Silberkronkorken (40 %, ab Extrem), 500 ¥ |
+| Wieder da | nach 1 Tag |
+
+#### Dynamax-Sterndu
+
+Ein Sterndu, groß wie ein Haus. Wächst seine Zacken nach und ruft die Flut.
+
+|  |  |
+|---|---|
+| Ort | STRAND CORALIA, Westen: am Wasser im Norden des Weststrands |
+| Sterne | ★ |
+| Orden | 0 |
+| Level | dein stärkstes Pokémon -1 |
+| Art | Dynamax-Raid, 1 Phasenwechsel |
+| Attacken | Aquaknarre, Sternschauer, Konfusstrahl |
+| Regeln | Beutel erlaubt |
+| Fangen | normale Chance |
+| Erster Sieg | 2× Sonderbonbon, 3× Sternenstaub, Wasserstein, 1.500 ¥ |
+| Jeder Sieg | 2× EP-Bonbon S (100 %), Sternenstaub (70 %), 2× Perle (50 %), Sternenstück (15 %), Sonderbonbon (10 %), Zauberwasser (8 %), Kometstück (35 %, ab Schwer), Silberkronkorken (40 %, ab Extrem), 600 ¥ |
+| Wieder da | nach 1 Tag |
+
 #### Mega-Ohrdoch
 
 Der Trainings-Raid. Hier ist der Beutel erlaubt.
 
 |  |  |
 |---|---|
-| Ort | INSEL CORALIA: Wiese im Südwesten von CORALIA |
+| Ort | PALMERA: Wiese hinter den Hütten von PALMERA |
 | Sterne | ★ |
 | Orden | 0 |
 | Level | dein stärkstes Pokémon -2 |
@@ -566,6 +639,24 @@ Die Bienenkönigin. Heilt sich an ihrem Schwarm; ihr Stich vergiftet.
 | Fangen | normale Chance |
 | Erster Sieg | 3× Sonderbonbon, 5× Honig, 3.000 ¥ |
 | Jeder Sieg | 3× EP-Bonbon S (100 %), Hypertrank (50 %), Beleber (35 %), Sonderbonbon (20 %), Nugget (60 %, ab Schwer), Fähigkeiten-Kapsel (40 %, ab Extrem), 1.000 ¥ |
+| Wieder da | nach 1 Tag |
+
+#### Eternia-Stollrak
+
+Der bemooste Tempelwächter. Hinter seinem Panzer ist fast nichts zu machen: erst den Panzer brechen!
+
+|  |  |
+|---|---|
+| Ort | MOOSHAIN: Lichtung im Süden von MOOSHAIN |
+| Sterne | ★★ |
+| Orden | 1 |
+| Level | dein stärkstes Pokémon |
+| Art | Normal-Raid, 2 Phasenwechsel |
+| Attacken | Felsgrab, Rasierblatt, Kopfnuss, Eisenabwehr |
+| Regeln | kein Beutel |
+| Fangen | normale Chance |
+| Erster Sieg | 3× Sonderbonbon, Granitstein, Wundersaat, 3.000 ¥ |
+| Jeder Sieg | 3× EP-Bonbon S (100 %), Hypertrank (50 %), Riesenpilz (40 %), Sonderbonbon (20 %), Blattstein (15 %), Evolith (25 %, ab Schwer), Beulenhelm (25 %, ab Schwer), Fähigkeiten-Kapsel (40 %, ab Extrem), 1.000 ¥ |
 | Wieder da | nach 1 Tag |
 
 #### Tera-Lapras
@@ -610,7 +701,7 @@ Mega-Absol, der Bote des Unheils. Zeigt fast alles, was ein Raid kann.
 
 |  |  |
 |---|---|
-| Ort | LEUCHTTURMWEG oder MOOSHAIN oder PALMERA |
+| Ort | PALMERA oder PALMERA-STRAND |
 | Sterne | ★★★ |
 | Orden | 4 |
 | Level | dein stärkstes Pokémon +1 |
@@ -646,7 +737,7 @@ Ein Tera-Raid mit drei Tera-Typen, zuletzt Stellar.
 
 |  |  |
 |---|---|
-| Ort | STRAND CORALIA, Süden: einsame Landspitze ganz im Westen |
+| Ort | PALMERA-STRAND: ganz im Osten des Strands |
 | Sterne | ★★★★ |
 | Orden | 5 |
 | Level | dein stärkstes Pokémon +2 |
@@ -664,7 +755,7 @@ Mega-Fenrigore zwischen Feuer und Eis. Das Wetter kippt mit jeder Phase.
 
 |  |  |
 |---|---|
-| Ort | INSELPFAD: Waldrand am Inselweg |
+| Ort | PALMERA: zwischen den Hütten im Süden von PALMERA |
 | Sterne | ★★★★ |
 | Orden | 5 |
 | Level | dein stärkstes Pokémon +2 |
@@ -682,7 +773,7 @@ Groudon kehrt mitten im Kampf zu seiner Urform zurück.
 
 |  |  |
 |---|---|
-| Ort | LEUCHTTURMWEG: Südküste, wo Land und Meer sich treffen |
+| Ort | PALMERA-STRAND: mitten am Strand, wo Land und Meer sich treffen |
 | Sterne | ★★★★★ |
 | Orden | 6 |
 | Level | dein stärkstes Pokémon +3 |
@@ -718,7 +809,7 @@ Mega-Crescendrake. Sein Lied wird mit jeder Phase lauter.
 
 |  |  |
 |---|---|
-| Ort | MOOSHAIN: Lichtung im Süden von MOOSHAIN |
+| Ort | PALMERA: am Nordufer von PALMERA |
 | Sterne | ★★★★★ |
 | Orden | 6 |
 | Level | dein stärkstes Pokémon +3 |
@@ -736,7 +827,7 @@ Der schwerste Raid. Mewtu, dann Mega-Mewtu Y in einer verdrehten Welt.
 
 |  |  |
 |---|---|
-| Ort | INSELPFAD: am See über dem Wasserfall, nur mit SURFER und KASKADE |
+| Ort | PALMERA: das letzte Feld im Südosten von PALMERA |
 | Sterne | ★★★★★ |
 | Orden | 8 |
 | Level | dein stärkstes Pokémon +4 |
@@ -893,6 +984,9 @@ Totem-Frosdedje in der gefrorenen Halle. Trifft hart, hält wenig aus und versch
 | INSEL CORALIA | Pokéball | liegt da | 5, 15 |
 | INSEL CORALIA | Friendship Band | Geschenk | – |
 | INSEL CORALIA | Seidenschal | Geschenk | – |
+| INSEL CORALIA | Glücks-Ei | Geschenk | – |
+| INSEL CORALIA | Ewiges Eis | Geschenk | – |
+| INSEL CORALIA | Sonderbonbon | Geschenk | – |
 | INSEL CORALIA, Haus 1 | 5× Sinelbeere | Geschenk | – |
 | INSEL CORALIA, Haus 2 | 3× Trank | Geschenk | – |
 | INSEL CORALIA, Haus 3 | Sanftglocke | Geschenk | – |
@@ -900,8 +994,10 @@ Totem-Frosdedje in der gefrorenen Halle. Trifft hart, hält wenig aus und versch
 | LABOR | 3× Trank | Geschenk | – |
 | LABOR | 5× Hyperball | Geschenk | – |
 | LABOR | Karte | Geschenk | – |
+| LABOR | Scope-Linse | Geschenk | – |
 | STRAND CORALIA, Westen | Perle | liegt da | 8, 33 |
 | STRAND CORALIA, Westen | Riesenperle | unsichtbar | 10, 9 |
+| STRAND CORALIA, Westen | Pudersand | Geschenk | – |
 | STRAND CORALIA, Westen | Sternenstück | Geschenk | – |
 | STRAND CORALIA, Süden | Sternenstaub | liegt da | 63, 10 |
 | STRAND CORALIA, Süden | Münzamulett | Geschenk | – |
@@ -922,6 +1018,7 @@ Totem-Frosdedje in der gefrorenen Halle. Trifft hart, hält wenig aus und versch
 | LEUCHTTURMWEG | Sanftglocke | Geschenk | – |
 | MOOSHAIN | PokéVial | Geschenk | – |
 | MOOSHAIN | 3× Traumball | Geschenk | – |
+| MOOSHAIN | Bannsticker | Geschenk | – |
 | MOOSHAIN | Sinelbeere oder Pirsifbeere oder Jonagobeere | Geschenk, jeden Tag eins | – |
 | MOOSHAIN, Haus des Schnitzers | Spitzer Schnabel | Geschenk | – |
 | MOOSHAIN, Haus der Oma | Überreste | Geschenk | – |
@@ -1010,7 +1107,7 @@ Einmalig: KNILZ, TARNPIGNON und WADRIBIE in der PFLANZEN-PRÜFUNG, NEBULAK im LE
 
 ## 8. Geheimcodes
 
-Im Hauptmenü unter **GEHEIMCODES** eingeben. Groß- und Kleinschreibung ist egal, jeder Code gilt einmal.
+Im Startmenü (START im Spiel) unter **GEHEIMCODES** eingeben. Das Hauptmenü hat diesen Punkt nicht mehr. Groß- und Kleinschreibung ist egal, jeder Code gilt einmal.
 
 <!-- AUTO codes -->
 | Code | Belohnung |
@@ -1053,6 +1150,15 @@ Im Hauptmenü unter **GEHEIMCODES** eingeben. Groß- und Kleinschreibung ist ega
 <!-- ENDE codes -->
 
 ## 9. Gut zu wissen
+
+### Regeln, die anders sind als sonst
+
+- **Perfekte DVs:** Jedes Pokémon, das du fängst, hat in allen Werten 31 DV.
+- **Pokémon gehorchen immer**, egal welches Level und wie viele Orden.
+- **Zuneigung hat keine Wirkung im Kampf:** kein Überleben mit 1 KP, keine Extra-Volltreffer, keine Extra-EP.
+- **TMs** gehen nie verloren, **VMs** kann man wie jede Attacke verlernen.
+- **BERICHT:** Wesen, Attacken und Fähigkeit änderst du dort direkt.
+- **BEUTEL:** hat mehr Taschen und mehr Platz, die Items sind nach Art sortiert.
 
 ### Schwierigkeit
 
@@ -1118,6 +1224,8 @@ Wilde Evoli gibt es auf der Insel (siehe [Abschnitt 7](#7-wilde-pokémon)). Alle
 | NYX | Vorstand von TEAM ETERNITY. Signature: Zobiris |
 | RABAN | CORVINS Großvater, Schnitzer, früher ARENALEITER. Signature: Panzaeron |
 | HEDDA | erste Leuchtturmwärterin, hat das LOGBUCH geschrieben |
+| TRISTAN | Postbote mit PELIPPER, gestrandet in CORALIA |
+| JONTE | Kapitän auf dem Meer, hat den schwarzen Stern fallen sehen. Reist mit einem LAPRAS |
 | ENDYNALOS | der Schatten aus dem Albtraum, sucht das Licht des TURMALIN |
 | CORONOSPA | der König aus dem Traum, beschützt euch |
 
@@ -1125,6 +1233,7 @@ Wilde Evoli gibt es auf der Insel (siehe [Abschnitt 7](#7-wilde-pokémon)). Alle
 
 - Wo sind die beiden Hälften des TURMALIN?
 - Wer ist LUMEN, und wer führt TEAM ETERNITY an?
+- Was ist der schwarze Stern, den Kapitän JONTE im Eis zurückgelassen hat?
 - Was hat TEAM LICHT mit den Splittern vor?
 - Auf dem Festland warten noch 17 ARENEN und 17 Haupt-Prüfungen.
 

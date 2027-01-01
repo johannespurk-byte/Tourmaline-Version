@@ -200,7 +200,6 @@ static void Task_HandleMainMenuAPressed(u8);
 static void Task_HandleMainMenuBPressed(u8);
 static void Task_MainMenuPulse(u8);
 static u16 LerpColor16(u16 a, u16 b, s32 num, s32 den);
-static void Task_MainMenuShowCodeMessage(u8);
 static void Tourmaline_StartMainMenuScene(void);
 static void Task_NewGameBirchSpeech_Init(u8);
 static void Task_DisplayMainMenuInvalidActionError(u8);
@@ -614,7 +613,6 @@ enum
 {
     MM_CONTINUE,
     MM_NEW_GAME,
-    MM_SECRET_CODES,
     MM_MYSTERY_GIFT,
     MM_OPTION,
 };
@@ -624,8 +622,6 @@ enum
 
 static const u8 sText_MM_Continue_DE[]    = _("FORTSETZEN");
 static const u8 sText_MM_NewGame_DE[]     = _("NEUES SPIEL");
-static const u8 sText_MM_Codes_EN[]       = _("SECRET CODES");
-static const u8 sText_MM_Codes_DE[]       = _("GEHEIMCODES");
 static const u8 sText_MM_MysteryGift_DE[] = _("GEHEIMGESCHENK");
 static const u8 sText_MM_Option_DE[]      = _("OPTIONEN");
 static const u8 sText_MM_Pokedex[]        = _("POKéDEX");
@@ -649,8 +645,6 @@ static const u8 *MainMenu_ItemName(u32 item)
         return TM_TEXT(gText_MainMenuContinue, sText_MM_Continue_DE);
     case MM_NEW_GAME:
         return TM_TEXT(gText_MainMenuNewGame, sText_MM_NewGame_DE);
-    case MM_SECRET_CODES:
-        return TM_TEXT(sText_MM_Codes_EN, sText_MM_Codes_DE);
     case MM_MYSTERY_GIFT:
         return TM_TEXT(gText_MainMenuMysteryGift, sText_MM_MysteryGift_DE);
     default:
@@ -696,8 +690,6 @@ static void MainMenu_BuildItems(u8 taskId)
     if (tMenuType)
         tItems(n++) = MM_CONTINUE;
     tItems(n++) = MM_NEW_GAME;
-    if (tMenuType)
-        tItems(n++) = MM_SECRET_CODES;
     if (tMenuType && IsMysteryGiftEnabled())
         tItems(n++) = MM_MYSTERY_GIFT;
     tItems(n++) = MM_OPTION;
@@ -902,48 +894,9 @@ static void Task_DisplayMainMenu(u8 taskId)
     if (FindTaskIdByFunc(Task_MainMenuPulse) == TASK_NONE)
         CreateTask(Task_MainMenuPulse, 2);
 
-    if (Tourmaline_GetSecretCodeMessage() != NULL)
-    {
-        tMsgState = 0;
-        gTasks[taskId].func = Task_MainMenuShowCodeMessage;
-    }
-    else
-    {
-        if (tMenuType)
-            MainMenu_DrawSaveCard();
-        gTasks[taskId].func = Task_HandleMainMenuInput;
-    }
-}
-
-// what came of the code just entered, in the place of the save card
-static void Task_MainMenuShowCodeMessage(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-
-    switch (tMsgState)
-    {
-    case 0:
-        gTextFlags.canABSpeedUpPrint = TRUE;
-        CreateMainMenuErrorWindow(Tourmaline_GetSecretCodeMessage());
-        tMsgState++;
-        break;
-    case 1:
-        RunTextPrinters();
-        if (!IsTextPrinterActiveOnWindow(MM_WIN_MESSAGE))
-            tMsgState++;
-        break;
-    case 2:
-        if (JOY_NEW(A_BUTTON | B_BUTTON))
-        {
-            PlaySE(SE_SELECT);
-            Tourmaline_ClearSecretCodeMessage();
-            MainMenu_ClearFramedWindow(MM_WIN_MESSAGE);
-            if (tMenuType)
-                MainMenu_DrawSaveCard();
-            gTasks[taskId].func = Task_HandleMainMenuInput;
-        }
-        break;
-    }
+    if (tMenuType)
+        MainMenu_DrawSaveCard();
+    gTasks[taskId].func = Task_HandleMainMenuInput;
 }
 
 static void Task_HandleMainMenuInput(u8 taskId)
@@ -1022,10 +975,6 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
         gPlttBufferUnfaded[0] = RGB_BLACK;
         gPlttBufferFaded[0] = RGB_BLACK;
         SetMainCallback2(CB2_ContinueSavedGame);
-        DestroyTask(taskId);
-        break;
-    case MM_SECRET_CODES:
-        SetMainCallback2(CB2_Tourmaline_StartSecretCodeEntry);
         DestroyTask(taskId);
         break;
     case MM_MYSTERY_GIFT:

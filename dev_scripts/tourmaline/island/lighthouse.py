@@ -221,6 +221,7 @@ def coast(world):
 @@_EventScript_Painter::
 	lock
 	faceplayer
+	call_if_eq VAR_QUEST_MAIL, 1, @@_EventScript_Letter3
 	goto_if_ge VAR_CORALIA_TOWER, 9, @@_EventScript_PainterAfter
 	goto_if_set FLAG_BADGE01_GET, @@_EventScript_PainterBlind
 	msgbox @@_Text_Painter, MSGBOX_DEFAULT

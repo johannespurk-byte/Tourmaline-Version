@@ -28,27 +28,63 @@ Mossgrove_PokemonCenter_1F_EventScript_Fireplace::
 	end
 
 Mossgrove_PokemonCenter_1F_EventScript_Planter::
-	msgbox Mossgrove_PokemonCenter_1F_Text_Planter, MSGBOX_SIGN
+	lockall
+	goto_if_eq VAR_QUEST_HIDE, 2, Mossgrove_PokemonCenter_1F_EventScript_Found
+	msgbox Mossgrove_PokemonCenter_1F_Text_Planter, MSGBOX_DEFAULT
+	releaseall
 	end
 
+Mossgrove_PokemonCenter_1F_EventScript_Found::
+	msgbox Mossgrove_PokemonCenter_1F_Text_Giggles, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_MISDREAVUS, CRY_MODE_ENCOUNTER
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox Mossgrove_PokemonCenter_1F_Text_Found, MSGBOX_DEFAULT
+	waitmoncry
+	playse SE_SUCCESS
+	setvar VAR_QUEST_HIDE, 3
+	msgbox Mossgrove_PokemonCenter_1F_Text_NextRound, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Mossgrove_PokemonCenter_1F_Text_Giggles:
+	tm_de 784
+	.string "Berry bushes. A little sign says:\n"
+	.string "“For hungry POKéMON”\p"
+	.string "…Somebody has written “AND GHOSTS”\n"
+	.string "underneath.$"
+
+Mossgrove_PokemonCenter_1F_Text_Found:
+	tm_de 783
+	.string "MISDREAVUS: Dreee-BOO!!\p"
+	.string "The NURSE drops a tray. Found!$"
+
+Mossgrove_PokemonCenter_1F_Text_NextRound:
+	tm_de 786
+	.string "It bows to the NURSE as an apology\n"
+	.string "and floats through the ceiling.\p"
+	.string "The boy at the well knows the last\n"
+	.string "rhyme!$"
+
 Mossgrove_PokemonCenter_1F_Text_Fireplace:
-	tm_de 723
+	tm_de 782
 	.string "The fire crackles. It smells of\n"
 	.string "resin and roasted chestnuts.$"
 
 Mossgrove_PokemonCenter_1F_Text_Planter:
-	tm_de 725
+	tm_de 787
 	.string "Berry bushes. A little sign says:\n"
 	.string "“For hungry POKéMON”$"
 
 Mossgrove_PokemonCenter_1F_Text_Hiker:
-	tm_de 724
+	tm_de 785
 	.string "The smell of moss and fresh wood… I\n"
 	.string "came for a night and I've been here\l"
 	.string "for a week!$"
 
 Mossgrove_PokemonCenter_1F_Text_Twin:
-	tm_de 726
+	tm_de 788
 	.string "My sister lives on the coast. We\n"
 	.string "wave at each other with lamps at\l"
 	.string "night!$"

@@ -4,6 +4,7 @@
                     9: a game from the time before the laboratory that has already left the isle"""
 from mapkit import *
 import finale
+import quests
 
 LAB = 'CoraliaIsle_Lab'
 IDS[LAB] = 'MAP_CORALIA_ISLE_LAB'
@@ -345,6 +346,7 @@ def write_lab():
 @@_EventScript_Aide::
 	lock
 	faceplayer
+	call @@_EventScript_AideQuest
 	goto_if_ge VAR_CORALIA_STATE, 3, @@_EventScript_AideAlone
 	msgbox @@_Text_Aide, MSGBOX_DEFAULT
 	release
@@ -356,8 +358,8 @@ def write_lab():
 	end
 ''' + ''.join('\n@@_EventScript_%s::\n\tmsgbox @@_Text_%s, MSGBOX_SIGN\n\tend\n' % (n, n) for n in ('Books', 'Machine', 'Map', 'Glass', 'Computer', 'Tubes', 'Globe')) + \
         ''.join(rival_takes(C, 'Corvin', i, 8) + rival_takes(L, 'Linnea', i, 4) for i in range(3))
-    code += finale.lab_code()
-    write_scripts(LAB, code + movements(), TEXTS + finale.LAB_TEXTS)
+    code += finale.lab_code() + quests.LAB_CODE
+    write_scripts(LAB, code + movements(), TEXTS + finale.LAB_TEXTS + quests.LAB_TEXTS)
 
 
 TEXTS = [

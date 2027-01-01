@@ -3,11 +3,10 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Mega Fenrigore", "Mega-Fenrigore"),
-    .places = { { MAP_CORALIA_ISLE_TRAIL, 14, 31 } }, // Waldrand am Inselweg
+    .places = { { MAP_PALMERA, 21, 38 } }, // zwischen den Hütten im Süden von PALMERA
     .time = BOSS_TIME_NIGHT,      // nur abends und nachts
     .look = BOSS_LOOK_MEGA,
     .minBadges = 5,
-    .showLocked = TRUE,
     .respawnDays = 1,
 
     // ==== 2. DAS POKÉMON
