@@ -462,7 +462,7 @@ gSongTable::
 	song mus_encounter_hiker, MUSIC_PLAYER_BGM, 0
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_contest_lobby
 	song mus_encounter_interviewer, MUSIC_PLAYER_BGM, 0
-	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_encounter_champion
+	song mus_encounter_champion, MUSIC_PLAYER_BGM, 0
 	song mus_credits, MUSIC_PLAYER_BGM, 0
 	song mus_end, MUSIC_PLAYER_BGM, 0
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_b_frontier
@@ -479,19 +479,19 @@ gSongTable::
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_b_pike
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_b_factory
 	song mus_vs_rayquaza, MUSIC_PLAYER_BGM, 0
-	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_vs_frontier_brain
+	song mus_vs_frontier_brain, MUSIC_PLAYER_BGM, 0
 	song mus_vs_mew, MUSIC_PLAYER_BGM, 0
 	song mus_b_dome_lobby, MUSIC_PLAYER_BGM, 0
-	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_vs_wild
-	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_vs_aqua_magma
+	song mus_vs_wild, MUSIC_PLAYER_BGM, 0
+	song mus_vs_aqua_magma, MUSIC_PLAYER_BGM, 0
 	song mus_vs_trainer, MUSIC_PLAYER_BGM, 0
 	song mus_vs_gym_leader, MUSIC_PLAYER_BGM, 0
-	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_vs_champion
+	song mus_vs_champion, MUSIC_PLAYER_BGM, 0
 	song mus_vs_regi, MUSIC_PLAYER_BGM, 0
 	song mus_vs_kyogre_groudon, MUSIC_PLAYER_BGM, 0
 	song mus_vs_rival, MUSIC_PLAYER_BGM, 0
-	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_vs_elite_four
-	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_vs_aqua_magma_leader
+	song mus_vs_elite_four, MUSIC_PLAYER_BGM, 0
+	song mus_vs_aqua_magma_leader, MUSIC_PLAYER_BGM, 0
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_follow_me
 	song mus_rg_game_corner, MUSIC_PLAYER_BGM, 0
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_rg_rocket_hideout

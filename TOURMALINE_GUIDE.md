@@ -108,8 +108,8 @@ Ein Raid ist ein Kampf gegen einen einzelnen, besonders starken **Raid-Boss**, �
 
 ### So läuft ein Raid ab
 
-- Ein Raid wartet an einem festen **Ort auf der Karte**. Wo sie in ETERNIA stehen, zeigt die Tabelle „Wo die Raids und Totems stehen“ weiter unten.
-- Der Kampf findet in der **Raid-Höhle** statt, einem eigenen Hintergrund mit rosa Lichtsäulen, mit eigener Raid-Musik.
+- Ein Raid wartet an einem festen **Ort auf der Karte**. Wo sie in ETERNIA stehen, zeigt der Story-Guide.
+- Jede Raid-Art hat ihre eigene **Arena** und Musik: den Bau, den Mega-Tempel, die Tera-Höhle, das Dynamax-Stadion und den Riss der Proto-Pokémon.
 - Vor dem Kampf öffnet sich der **Raid-Bildschirm** (nächster Abschnitt).
 - Du kannst **nicht fliehen**, und während des Kampfs lassen sich keine Pokébälle werfen (Ausnahme: fangbare Bosse nach der letzten Phase, siehe unten). Der Boss kämpft mit der klugen Kampf-KI und kann **mehr KP** haben als ein normales Pokémon.
 - Manche Bosse beginnen den Kampf mit einem **Auftakt**: Sie errichten z. B. sofort eine Barriere oder rufen Nebel herbei.
@@ -123,11 +123,11 @@ Ein Raid ist ein Kampf gegen einen einzelnen, besonders starken **Raid-Boss**, �
   - **Wetter** (Regen, Sonne, Sandsturm, Hagel, Schnee, Nebel) oder ein **Feld** (Gras, Nebel, Elektro, Psycho) herbeirufen,
   - dein Pokémon **vergiften, verbrennen, lähmen, einschläfern oder einfrieren**,
   - die Werte deines Pokémon senken oder seine Steigerungen löschen.
-- Jeder Phasenwechsel hat eine eigene Animation: Der Bildschirm wird dunkel, der Boden bebt, eine rosa Aura und Funken sammeln sich um den Boss, dann folgen ein Lichtblitz und Lichtsäulen. Eine neue Barriere leuchtet auf, eine zerbrechende Barriere zersplittert, und wenn die Aura dein Pokémon trifft, flackert es rosa. Bekommt der Boss eine neue Fähigkeit, erscheint ihr Name in einem Fenster.
+- Jeder Phasenwechsel hat eine eigene Animation: Der Bildschirm wird dunkel, der Boden bebt, eine Aura in der Farbe des Bosses und Funken sammeln sich um den Boss, dann folgen ein Lichtblitz und Lichtsäulen. Eine neue Barriere leuchtet auf, eine zerbrechende Barriere zersplittert, und wenn die Aura dein Pokémon trifft, flackert es in dieser Farbe. Bekommt der Boss eine neue Fähigkeit, erscheint ihr Name in einem Fenster.
 - Ein Boss kann bis zu **8 Phasenwechsel** haben. Erst in der letzten Phase kann er wirklich besiegt werden.
 - **Fangbare Bosse:** Bei manchen Raids fällt der Boss nach der letzten Phase nicht einfach um. Stattdessen fragt das Spiel „Fangen / Nicht fangen“, und du darfst **einen** Ball werfen. Je nach Raid fängt der Ball sicher oder mit der normalen Fangchance. Das gefangene Pokémon hat wieder seine normalen Werte, ohne die Raid-KP. Die Belohnungen bekommst du trotzdem.
 - Manche Raids erlauben Items aus dem Beutel, andere nicht. Pokébälle gehen nur bei fangbaren Bossen, und erst nach der letzten Phase.
-- Für den **ersten Sieg** gibt es Belohnungen. Manche Raids lassen sich danach wiederholen, dann aber ohne Belohnung.
+- Für den **ersten Sieg** gibt es besondere Belohnungen, für **jeden** Sieg Beute. Die meisten Raids kommen am nächsten Tag wieder.
 - Verlierst du, wirst du wie nach jeder Niederlage ins Pokémon-Center bzw. nach Hause gebracht.
 
 ### Der Bildschirm vor dem Raid
@@ -142,157 +142,146 @@ Er zeigt den Boss (bis zum ersten Sieg nur als Schatten), Sterne, Typ, Level, Sc
 
 Für Entwickler: `.stars`, `.noHelpers`, `.noTiers` und bei der Beute `.minTier` in der Datei des Raids (siehe `src/data/tourmaline/raids/VORLAGE.txt`), neue Helfer in `src/tourmaline/raid_helpers.c`.
 
+Nach dem Sieg zeigt der **Belohnungs-Bildschirm** den Boss, deine Züge, K.O.s, die Stufe und eine Note von C bis S. Dann decken sich die Beutekarten eine nach der anderen auf. Die Farbe des Rahmens sagt, wie selten etwas ist.
+
 ### Wo die Raids und Totems stehen
 
-| Boss | Ort | Orden | Besonderheit |
-|---|---|---|---|
-| Mega-Ohrdoch | INSEL CORALIA, Wiese im Südwesten | 0 | sobald du deinen Starter hast; zum Üben |
-| Königin Honweisel | INSELPFAD, Blumenlichtung im Nordwesten | 1 | |
-| Totem-Tropius | BLÜTENWALD, Dickicht im Südwesten | 1 | vorher unsichtbar |
-| Totem-Gengar | BLÜTENWALD, neben dem Altar | 1 | nur abends und nachts, vorher unsichtbar |
-| Gigadynamax-Relaxo | PALMERA, Wiese im Süden | 2 | |
-| Tera-Lapras | PALMERA-STRAND, Bucht im Südosten | 2 | |
-| Totem-Ampharos | LEUCHTTURMWEG, hinter dem Leuchtturm | 2 | |
-| Totem-Seedraking | INSELPFAD, Ufer des großen Sees | 3 | |
-| Mega-Absol | LEUCHTTURMWEG, MOOSHAIN oder PALMERA | 4 | jeden Tag an einem der drei Orte |
-| Dynamax-Glurak | PALMERA-STRAND, am Lagerfeuer | 4 | |
-| Totem-Camerupt | STRAND CORALIA, heißer Sand im Nordwesten, neben dem Boot | 4 | |
-| Tera-Dragoran | STRAND CORALIA, Landspitze im Südwesten | 5 | |
-| Mega-Fenrigore | INSELPFAD, Waldrand im Südwesten | 5 | nur abends und nachts |
-| Totem-Frosdedje | INSELPFAD, neben dem Wasserfall | 5 | |
-| Proto-Groudon | LEUCHTTURMWEG, Strand im Süden | 6 | |
-| Proto-Kyogre | PALMERA-STRAND, Nordufer | 6 | |
-| Mega-Crescendrake | MOOSHAIN, Lichtung im Süden | 6 | |
-| Mega-Mewtu | INSELPFAD, am See über dem Wasserfall | 8 | nur mit SURFER und KASKADE |
+Ort, Orden, Attacken und Beute **jedes** Raids und Totems stehen immer aktuell im [Story-Guide](STORY_GUIDE.md#4-raids). Auf der Insel gibt es vier Raids: **Tera-Trasla** und **Dynamax-Sterndu** schon vor dem ersten Orden, **Königin Honweisel** und **Eternia-Stollrak** danach.
 
-Bosse, für die dir noch Orden fehlen, siehst du schon, sie weisen dich aber ab. Raids kommen nach einem Sieg wieder, Totems besiegst du nur einmal. Zum Verschieben genügt die Zeile `.places` in der Datei des Bosses, danach `python3 dev_scripts/tourmaline/orte.py` zum Prüfen.
-
-### Der Mega-Audino-Trainingsraid
-
-| | |
-|---|---|
-| Boss | Audino, Level 2, trägt den Mega-Stein Audinite |
-| Phasen | 2 Lebensbalken. Beim Phasenwechsel: Mega-Entwicklung, 50 % KP zurück, Sp.-Angriff +1, lernt Säuselstimme |
-| Items | erlaubt |
-| Belohnung | 2 Sonderbonbons, 3 Supertränke, 1000 ¥ |
-| Wiederholbar | ja |
+Bosse, für die dir noch Orden fehlen, siehst du schon, sie weisen dich aber ab. Raids kommen nach einem Sieg wieder, Totems besiegst du nur einmal.
 
 ## 4. Raids – einen neuen Raid anlegen
 
-Ein Raid besteht aus drei Teilen: einer Nummer, dem Eintrag mit Boss und Phasen und einer Person auf einer Karte, die ihn anbietet.
+Ein Raid ist **eine einzige Datei**. Die Person auf der Karte, den Bildschirm davor, den Kampf und die Belohnungen macht das Spiel daraus von selbst. In Porymap ist nichts einzutragen.
 
-### Schritt 1: Nummer vergeben
+### In vier Schritten
 
-In **`include/constants/tourmaline_raids.h`** eine neue Nummer anlegen und `RAID_COUNT` um eins erhöhen:
+**1. Nummer vergeben.** In `include/constants/tourmaline_raids.h` hinten eine Nummer anhängen und `RAID_COUNT` um eins erhöhen:
 
 ```c
-#define RAID_TRAINING_AUDINO  0
-#define RAID_MEGA_ABSOL       1
-#define RAID_MEGA_GARDEVOIR   2   // neu
-#define RAID_COUNT            3   // war 2
+#define RAID_MEGA_GARDEVOIR     15  // neu
+#define RAID_COUNT              16  // war 15
 ```
 
-### Schritt 2: Boss und Phasen eintragen
-
-In **`src/data/tourmaline_raids.h`** einen Eintrag anhängen. Dort steht bereits `RAID_MEGA_ABSOL` als vollständige Vorlage mit Auftakt und vier Phasenwechseln, die fast alle Einstellungen benutzt.
+**2. Datei anlegen.** `src/data/tourmaline/raids/VORLAGE.txt` enthält **jede** Einstellung mit Erklärung. Für den Anfang reicht das hier, zum Beispiel als `raids/gardevoir.h`:
 
 ```c
 [RAID_MEGA_GARDEVOIR] =
 {
-    .name = COMPOUND_STRING("Mega Gardevoir Raid"),
-    .nameDE = COMPOUND_STRING("Mega-Guardevoir-Raid"),
+    // ==== 1. WO ER STEHT
+    NAME("Mega Gardevoir", "Mega-Guardevoir"),
+    .places = { { MAP_PALMERA_BEACH, 31, 32 } },   // Karte, x, y
+    .look = BOSS_LOOK_MEGA,
+    .minBadges = 2,
+    .showLocked = TRUE,
+    .respawnDays = 1,
+
+    // ==== 2. DAS POKÉMON
     .species = SPECIES_GARDEVOIR,
-    .level = 35,
+    .levelMode = BOSS_LEVEL_PARTY,                 // so stark wie dein stärkstes Pokémon
     .nature = NATURE_MODEST,
-    .heldItem = ITEM_GARDEVOIRITE,
-    .ivs = { 31, 31, 31, 31, 31, 31 },
-    .evs = { 252, 0, 0, 252, 252, 0 },
+    .heldItem = ITEM_GARDEVOIRITE,                 // für die Mega-Entwicklung nötig
     .moves = { MOVE_MOONBLAST, MOVE_PSYCHIC, MOVE_CALM_MIND, MOVE_THUNDERBOLT },
-    .hpPercent = 250,                  // 2,5-fache KP
-    .hasOpening = TRUE,
-    .opening =
+
+    // ==== 3. STÄRKE UND SCHUTZ
+    .hpPercent = 200,
+
+    // ==== 4. ARENA, MUSIK UND TEXTE
+    .arena = RAID_ARENA_MEGA,
+    .music = MUS_TM_VS_RAID_MEGA,
+    .auraColor = RGB(31, 12, 24),                  // färbt Kampf und Bildschirme
+
+    // ==== 5. DER KAMPF
+    .raidType = RAID_TYPE_MEGA,
+    .stages =
     {
-        .terrain = RAID_TERRAIN_MISTY,
-        .shield = 30,                  // 30 % weniger Schaden
-    },
-    .numPhases = 2,
-    .phases =
-    {
-        {   // bei 50 % KP
-            .hpThreshold = 50,
-            .shield = RAID_SHIELD_OFF, // Barriere fällt
-            .boosts = { [STAT_SPATK] = 1 },
-            .playerStats = { [STAT_SPDEF] = -1 },
-        },
-        {   // wenn sie besiegt wäre
-            .healPercent = 100,
-            .megaEvolve = TRUE,
-            .cureStatus = TRUE,
-            .ability = ABILITY_PIXILATE,
-            .weather = RAID_WEATHER_SUN,
-            .playerStatus = RAID_STATUS_BURN,
-            .moves = { MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_HYPER_VOICE },
+        {   // bei 50 % KP: Mega-Entwicklung und ein Schild, der 3 Treffer hält
+            .belowHp = 50,
+            .holdAtHp = TRUE,
+            .action = { .megaEvolve = TRUE, .shield = 50, .shieldHits = 3 },
         },
     },
-    .rewards = { GIFT_ITEM(ITEM_GARDEVOIRITE, 1), GIFT_MONEY(8000) },
+
+    // ==== 6. REGELN
+    .stars = 3,
+    .playerGimmicks = BOSS_GIMMICK_ALL,
+    .catchMode = BOSS_CATCH_RANDOM,
+
+    // ==== 7. BEUTE
+    .rewards = { GIFT_ITEM(ITEM_GARDEVOIRITE, 1), GIFT_MONEY(5000) },   // nur beim ersten Sieg
+    .drops =                                                            // bei jedem Sieg
+    {
+        { .item = ITEM_EXP_CANDY_M, .count = 2, .chance = 100 },
+        { .item = ITEM_ABILITY_PATCH, .count = 1, .chance = 25, .minTier = RAID_TIER_EXTREME },
+    },
+    .money = 1000,
+    .rolls = 1,
 },
 ```
 
-#### Die Felder des Bosses
+**3. Datei einhängen.** In `src/data/tourmaline/raids.h` eine Zeile bei den anderen, vor `};`: `#include "raids/gardevoir.h"`
 
-| Feld | Bedeutung |
-|---|---|
-| `.name` / `.nameDE` | Name des Raids, englisch und deutsch. Die Raid-Führerin nennt ihn im Angebot. |
-| `.species`, `.level` | Pokémon und Level |
-| `.nature` | Wesen, z. B. `NATURE_ADAMANT`. Ohne Angabe: Robust (`NATURE_HARDY`). |
-| `.heldItem` | Getragenes Item. **Soll der Boss mega-entwickeln, muss es sein Mega-Stein sein.** |
-| `.abilityNum` | Fähigkeit 0, 1 oder 2 (2 = versteckte Fähigkeit) |
-| `.shiny` | `TRUE` = schillernd |
-| `.ivs`, `.evs` | Reihenfolge: KP, Angriff, Verteidigung, Initiative, Sp.-Angriff, Sp.-Verteidigung. IVs bis 31, EVs bis 252 je Wert, **ohne Obergrenze für die Summe**. |
-| `.moves` | Vier Attacken. Ohne Angabe lernt der Boss die Attacken seines Levels. |
-| `.hpPercent` | KP in Prozent des Normalwerts, z. B. `300` = dreifache KP. Ohne Angabe: normal. |
-| `.music` | Eigenes Kampflied, z. B. `MUS_TM_VS_LEGENDARY`. Ohne Angabe: die Raid-Musik. |
-| `.allowBag` | `TRUE`: der Spieler darf Items benutzen. Ohne Angabe: kein Beutel. |
-| `.hasOpening`, `.opening` | Mit `.hasOpening = TRUE` passiert `.opening` gleich zu Kampfbeginn. `.opening` hat dieselben Felder wie eine Phase. Nur `.hpThreshold` und `.healPercent` gelten dort nicht. |
-| `.numPhases` | Wie viele Phasenwechsel (0 bis 8). Der Boss hat `numPhases + 1` Lebensbalken. |
-| `.rewards` | Bis zu 8 Belohnungen für den ersten Sieg, genau wie bei den Geheimcodes. |
-| `.repeatable` | `TRUE`: der Raid kann nach dem ersten Sieg erneut gekämpft werden (ohne Belohnung). |
-| `.catchMode` | Darf der Boss nach der letzten Phase gefangen werden? `RAID_CATCH_NONE` (oder ohne Angabe): nein, er fällt. `RAID_CATCH_GUARANTEED`: ein Ball fängt ihn sicher. `RAID_CATCH_RANDOM`: ein Ball mit normaler Fangchance. Der Mega-Absol-Raid ist als Beispiel auf `RAID_CATCH_GUARANTEED` gestellt. |
+**4. Prüfen und bauen:**
 
-#### Die Felder einer Phase
-
-| Feld | Bedeutung |
-|---|---|
-| `.hpThreshold` | Bei wie viel Prozent KP die Phase beginnt. `0` = erst, wenn der Boss besiegt wäre. Mehrere Phasen der Reihe nach mit **sinkenden** Werten angeben. |
-| `.healPercent` | Wie viel Prozent seiner KP der Boss zurückbekommt (100 = alle). |
-| `.megaEvolve` | `TRUE`: der Boss mega-entwickelt sich. Im Raid gibt es Mega-Entwicklung **nur** über diese Einstellung. |
-| `.cureStatus` | `TRUE`: Zustandsprobleme des Bosses verschwinden. |
-| `.clearDrops` | `TRUE`: gesenkte Werte des Bosses gehen auf normal zurück. |
-| `.boosts` | Statuswerte des Bosses, die steigen (oder mit negativen Zahlen sinken): `STAT_ATK`, `STAT_DEF`, `STAT_SPEED`, `STAT_SPATK`, `STAT_SPDEF`, `STAT_ACC`, `STAT_EVASION`. |
-| `.moves` | Neue Attacken für die vier Plätze. `MOVE_NONE` behält die Attacke auf diesem Platz. |
-| `.ability` | Neue Fähigkeit, z. B. `ABILITY_INTIMIDATE`. Ohne Angabe bleibt die alte. |
-| `.shield` | Barriere: so viel Prozent weniger Schaden nimmt der Boss ab jetzt (höchstens 90). `RAID_SHIELD_OFF` nimmt die Barriere weg. Ohne Angabe: keine Änderung. |
-| `.weather` | `RAID_WEATHER_RAIN`, `_SUN`, `_SANDSTORM`, `_HAIL`, `_SNOW` oder `_FOG`. Hält, bis etwas anderes es ändert. |
-| `.terrain` | `RAID_TERRAIN_GRASSY`, `_MISTY`, `_ELECTRIC` oder `_PSYCHIC`. |
-| `.playerStatus` | Zustand für das Pokémon des Spielers: `RAID_STATUS_POISON`, `_TOXIC` (schwer vergiftet), `_BURN`, `_PARALYSIS`, `_SLEEP`, `_FREEZE`, `_FROSTBITE`. |
-| `.playerStats` | Werte des Spieler-Pokémon, die sich ändern, z. B. `{ [STAT_ATK] = -1 }`. |
-| `.clearPlayerBoosts` | `TRUE`: die Steigerungen des Spieler-Pokémon werden gelöscht. |
-| `.messageDE` / `.message` | Eigener Text beim Phasenwechsel. `{B_OPPONENT_MON1_NAME}` steht für den Namen des Bosses. Ohne Angabe gibt es einen Standardtext. |
-
-### Schritt 3: Einen Ort geben
-
-In der Datei des Raids (`src/data/tourmaline/raids/…`) steht, wo er wartet:
-
-```
-.places = { { MAP_PALMERA_BEACH, 33, 20 } },
+```bash
+python3 dev_scripts/tourmaline/orte.py
+python3 dev_scripts/tourmaline/pokemon_check.py
+python3 dev_scripts/tourmaline/story_guide.py
+make
 ```
 
-Die Zahlen sind die Felder x und y auf der Karte. Totems (`src/data/tourmaline/totems/…`) bekommen ihren Ort genauso. Wo die vorhandenen Raids und Totems stehen, zeigt die Tabelle in Abschnitt 3. `python3 dev_scripts/tourmaline/orte.py` prüft alle Plätze und meldet, was noch nirgends steht oder nur über das Wasser zu erreichen ist. Mehr dazu in `src/data/tourmaline/LIESMICH.txt`.
+`orte.py` sagt, ob der Boss an seinem Platz stehen kann. `orte.py MAP_PALMERA_BEACH` zeigt freie Stellen. `pokemon_check.py` sagt, ob das Pokémon im Spiel eingeschaltet ist.
+
+### Die Regel, die alles erklärt
+
+**Was in der Datei steht, gilt. Was nicht darin steht, gibt es nicht.** Ohne `.pulse` gibt es keinen Puls, ohne `.stages` keine Phasen.
+
+### Die Bausteine des Kampfs
+
+| Baustein | Wann er passiert | Gut für |
+|---|---|---|
+| `.opening` | gleich am Anfang | Schild, Wetter, ein Auftritt |
+| `.pulse` | alle paar Runden | ständiger Druck, etwas Schaden |
+| `.charge` | angekündigt, eine Runde später schlägt es ein | „Unterbrich ihn!“: genug Schaden (`.breakPercent`) stoppt den Angriff |
+| `.stun` | wenn der Schild bricht oder die Ladung unterbrochen wird | die Belohnung für gutes Spiel: Der Boss verliert einen Zug und nimmt mehr Schaden |
+| `.stages` | bei einer KP-Grenze (`.belowHp`), in einer Runde (`.atTurn`) oder kurz vor der Niederlage (`.lastStand`) | neue Form, neue Attacken, das große Finale |
+
+In jedem Baustein steckt eine **Aktion** mit denselben Feldern: heilen, Schild, Wetter, Feld, Statuswerte, neue Attacken, Schaden am Spieler, neue Musik und mehr. Alle stehen in der Vorlage bei `.opening`.
+
+**Damit ein Raid Spaß macht:**
+
+- Ein Schild mit `.shieldHits` ist besser als einer ohne: Der Spieler sieht, dass er vorankommt.
+- Zu jeder `.charge` gehört `.stun` mit `.onInterrupt = TRUE`.
+- `.holdAtHp = TRUE` verhindert, dass ein starker Treffer eine Phase überspringt.
+- Vor dem ersten Orden reichen `.hpPercent` um 100 bis 130 und zwei Phasen.
+
+### Die Bildschirme
+
+| Was | Wo |
+|---|---|
+| Farben | `.auraColor` des Bosses. Mehr ist nicht nötig, alles andere wird daraus gemischt |
+| bewegte Hintergründe je Arena | `dev_scripts/tourmaline/make_raid_screens.py` (eine kleine Formel je Muster) nach `graphics/tourmaline_raid/` |
+| Bewegung, gemeinsame Teile | `src/tourmaline/raid_screen.c` |
+| Auswahl vor dem Kampf | `src/tourmaline/raid_lobby.c` |
+| Belohnungen, Note, Seltenheit | `src/tourmaline/raid_rewards.c`, die Beute selbst in `raid_loot.c` |
+| Helfer | `src/tourmaline/raid_helpers.c` und `enum RaidHelper` in `include/tourmaline_raid.h` |
+| Stufen | `RAID_TIER_LEVELS` und `RAID_TIER_HP` in `include/tourmaline_raid.h` |
+
+### Ein Raid mitten in einer Szene
+
+Ohne `.places` steht der Boss auf keiner Karte. Ein Skript startet ihn dann so:
+
+```
+setvar VAR_0x8004, RAID_MEGA_GARDEVOIR
+goto Common_EventScript_Raid
+```
 
 ### Grenzen
 
-- Platz ist für **512 Raids** (`TOURMALINE_MAX_RAIDS` in `include/global.h`). Ob ein Raid gewonnen ist, steht im Spielstand unter seiner Nummer. Nummern bestehender Raids deshalb nie ändern.
+- Platz ist für **80 Raids** und **255 Totems**. Ob ein Raid gewonnen ist, steht im Spielstand unter seiner Nummer. Nummern deshalb nie ändern oder neu vergeben.
+- Totems funktionieren genauso, mit `tourmaline_totems.h`, dem Ordner `totems/` und `totems.h`.
 - Raids sind Einzelkämpfe gegen einen Boss.
+- Die Tests der Bosse: `make check TESTS="Tourmaline raids"`.
 
 ## 5. Scale to Cap
 
@@ -312,13 +301,98 @@ Das Limit ist immer das **Level des stärksten Pokémon im Team des nächsten Bo
 
 ## 6. Dunkle Menüs
 
-Beutel, Team-Menü und alle Seiten des Pokémon-Berichts haben jetzt ein **dunkles Design**:
+| Bildschirm | Was er kann | Datei |
+|---|---|---|
+| Pokédex | Liste, Werte, Entwicklungen mit Bedingung, Attacken, Fundorte | `src/tourmaline/dex.c` |
+| Beutel | zwölf Taschen | `src/item_menu.c`, Grafik `make_bag.py` |
+| Team | Aufbau wie in Schwarz und Weiß | `src/party_menu.c`, Grafik `make_party_menu.py` |
+| Bericht | Wesen, Attacken und Fähigkeit direkt ändern | `src/tourmaline/report.c` |
+| Trainerkarte | Orden, Spielzeit, Fortschritt | `src/tourmaline/trainer_pass.c` |
+| Aufgaben | nächster Schritt der Geschichte und die Nebenquests | `src/tourmaline/quest_log.c` |
+| Raids | siehe Abschnitt 4 | `src/tourmaline/raid_*.c` |
 
-- dunkle Flächen mit hellem Text,
-- gedämpfte Farben bei den Team-Feldern,
-- violette Kanten im Bericht.
+Die Grafik-Skripte liegen in `dev_scripts/tourmaline/`.
 
-Die Farben werden aus den Original-Grafiken erzeugt. Das Skript dafür ist `dev_scripts/tourmaline/patch_dark_menus.py`.
+### Ein eigenes Menü bauen
+
+Alle neuen Bildschirme benutzen denselben Baukasten, `src/tourmaline/ui_kit.h`. Der ganze Bildschirm ist eine Leinwand, auf die man Karten, Balken und Texte malt. So sieht ein kleines Menü aus:
+
+```c
+#include "ui_kit.h"
+#include "main.h"
+#include "overworld.h"
+#include "palette.h"
+
+TEXT2(sText_Title, "MY MENU", "MEIN MENÜ");
+TEXT2(sText_Hello, "Hello!", "Hallo!");
+TEXT2(sText_Help, "{B_BUTTON} Back", "{B_BUTTON} Zurück");
+
+static void CB2_Leave(void)
+{
+    UiKit_Frame();
+    if (!gPaletteFade.active)
+    {
+        UiKit_Close();
+        SetMainCallback2(CB2_ReturnToFieldWithOpenMenu);
+    }
+}
+
+static void CB2_MyMenu(void)
+{
+    UiKit_Frame();
+    if (!gPaletteFade.active && JOY_NEW(B_BUTTON))
+    {
+        UiKit_FadeOut();
+        SetMainCallback2(CB2_Leave);
+    }
+}
+
+void CB2_OpenMyMenu(void)
+{
+    UiKit_Open(&gUiTheme_Mint);                 // auch _Plum und _Gold
+    UiKit_Header(T2(sText_Title), NULL);
+    UiKit_Card(12, 30, 216, 40, UC_CARD, UC_BORDER);
+    UiKit_TextFit(20, 40, FONT_NORMAL, gUiWhite, T2(sText_Hello), 200);
+    UiKit_Footer(T2(sText_Help));
+    UiKit_Show();
+    SetMainCallback2(CB2_MyMenu);
+}
+```
+
+- `TEXT2(name, englisch, deutsch)` legt einen Text in beiden Sprachen an, `T2(name)` nimmt den richtigen.
+- `UiKit_TextFit` nimmt eine schmalere Schrift, wenn der Text nicht passt. `UiKit_TextBlock` bricht lange Texte selbst um.
+- Ändert sich etwas: `UiKit_Clear()`, alles neu malen, **einmal** `UiKit_Copy()`. Nicht öfter als einmal pro Bild.
+
+### Eine neue Aufgabe im Aufgabenbuch
+
+Das Buch speichert nichts Eigenes, es liest Flags und Variablen der Skripte. In `src/tourmaline/quest_log.c`:
+
+1. Texte mit `TEXT2` schreiben, einen für jeden Stand der Quest.
+2. Eine Funktion `Step_MeineQuest`, die je nach Flag oder Variable `STEP(QUEST_NEW, …)`, `STEP(QUEST_OPEN, …)` oder `STEP(QUEST_DONE, …)` liefert.
+3. Eine Zeile in `sQuests`: Namen, Pokémon als Bild, Belohnung, Funktion.
+
+Die Quests der Insel selbst (Personen, Dialoge, Kämpfe) stehen in `dev_scripts/tourmaline/island/quests.py` und `stories.py`. Ist jede Quest erledigt, schenkt der Brunnen in CORALIA ein Glücks-Ei. Kommt eine achte dazu, muss sie auch in die Abfrage am Brunnen in `quests.py`.
+
+### Die Taschen des Beutels
+
+In welche Tasche ein Item kommt, sagt `.pocket` in `src/data/items.h`:
+
+| Tasche | Konstante | Plätze |
+|---|---|---|
+| Items | `POCKET_ITEMS` | 72 |
+| Medizin | `POCKET_MEDICINE` | 50 |
+| Bälle | `POCKET_POKE_BALLS` | 30 |
+| Kampf | `POCKET_BATTLE` | 24 |
+| Training | `POCKET_TRAINING` | 62 |
+| Trage-Items | `POCKET_HELD` | 194 |
+| Entwicklung | `POCKET_EVOLUTION` | 58 |
+| Mega-Steine | `POCKET_MEGA` | 120 |
+| Schätze | `POCKET_TREASURES` | 72 |
+| TMs und VMs | `POCKET_TM_HM` | 64 |
+| Beeren | `POCKET_BERRIES` | 70 |
+| Basis-Items | `POCKET_KEY_ITEMS` | 90 |
+
+Die Plätze stehen in `include/constants/global.h` (`BAG_…_COUNT`). Wer sie ändert, macht alte Spielstände unbrauchbar. Der Test `make check TESTS="Items are"` meldet Items ohne passende Tasche.
 
 ## 7. Mugshots
 
@@ -344,42 +418,105 @@ Zu den bisherigen Farben Lila, Grün, Pink, Blau und Gelb kommen elf neue: **Bra
 
 **Für Entwickler:** Einen Mugshot bekommt ein Trainer in `src/data/trainers_tourmaline.party` mit einer Zeile wie `Mugshot: Gold`. Erlaubt sind die Farben oben auf Englisch (`Purple`, `Green`, `Pink`, `Blue`, `Yellow`, `Brown`, `Gold`, `Silver`, `Red`, `Orange`, `White`, `Black`, `Light Blue`, `Dark Green`, `Bronze`, `Platinum`). Das Banner erzeugt `dev_scripts/tourmaline/make_mugshot_gfx.py`.
 
-## 8. Die Kampfmusik
+## 8. Die Musik
 
-Tourmaline hat **16 eigene Kampfthemen**:
+Alle Werkzeuge liegen in `dev_scripts/tourmaline/music/`. Jedes wird **aus dem Hauptordner** des Spiels gestartet, danach kommt `make`.
 
-| Kampf | Lied | Stil |
-|---|---|---|
-| Normale Trainer | `MUS_TM_VS_TRAINER` | d-Moll, 152 BPM, Trompete, treibend |
-| Ass-Trainer und Veteranen, Heiko | `MUS_TM_VS_ACE` | e-Moll, 162 BPM, Streicher, galoppierender Bass |
-| Wilde Pokémon | `MUS_TM_VS_WILD` | a-Moll, 158 BPM, Rechteckwelle und Xylophon |
-| Raid-Bosse | `MUS_TM_VS_RAID` | c-Moll, 138 BPM, Chor, Pauken, Röhrenglocken |
-| Arenaleiter | `MUS_TM_VS_GYM_LEADER` | g-Moll, 164 BPM, Blechbläser-Fanfare |
-| Top 4 | `MUS_TM_VS_ELITE_FOUR` | f-Moll, 150 BPM, Streicher, Klavier, Chor |
-| Champion | `MUS_TM_VS_CHAMPION` | D-Dur, 172 BPM, Trompeten und Chor |
-| Rivale | `MUS_TM_VS_RIVAL` | h-Moll, 170 BPM, Trompete, galoppierender Bass |
-| Legendäre Pokémon | `MUS_TM_VS_LEGENDARY` | 140 BPM, Streicher und Horn, Pauken |
-| Mysteriöse Pokémon | `MUS_TM_VS_MYTHICAL` | 152 BPM, Flöte und Pizzicato |
-| Endynalos | `MUS_TM_VS_ETERNATUS` | 146 BPM, Horn und Streicher, episch |
-| Zacian und Zamazenta | `MUS_TM_VS_HEROES` | 158 BPM, Trompete und Horn |
-| Team-Licht-Rüpel | `MUS_TM_VS_LICHT` | 160 BPM, Rechteckwelle, Rock-Schlagzeug |
-| Team-Licht-Admins und -Boss | `MUS_TM_VS_LICHT_BOSS` | 144 BPM, Trompete, Horn und Tuba |
-| Team-Eternity-Rüpel | `MUS_TM_VS_ETERNITY` | fis-Moll, 166 BPM, Trompete und Streicher |
-| Team-Eternity-Admins und -Boss | `MUS_TM_VS_ETERNITY_BOSS` | cis-Moll, 150 BPM, Streicher und Trompete |
+| Ich möchte … | Werkzeug |
+|---|---|
+| ein altes Lied remixen | `make_remixes.py` |
+| ein eigenes Kampflied schreiben | `themes.py`, dann `make_battle_music.py` |
+| Musik für einen Ort, einen Sieg oder eine Fanfare | `scene_themes.py`, dann `make_scene_music.py` |
+| ein Lied anhören, ohne zu spielen | `render.py` |
+| eigene Instrumente | `samples.py` |
+| Töne für Cursor, Text und Menüs | `ui_sounds.py` |
 
-Welcher Kampf welches Lied spielt, steht in `GetBattleBGM` in `src/pokemon.c`. Für wilde Pokémon wählt `Tourmaline_GetLegendMusic` das Lied:
+### Ein Lied benutzen
 
-- Endynalos bekommt sein eigenes Thema.
-- Zacian und Zamazenta bekommen das Helden-Thema.
-- Mysteriöse Pokémon bekommen das Mysteriös-Thema.
-- Alle anderen Legendären bekommen das Legenden-Thema.
+Jedes Lied hat einen Namen wie `MUS_TM_VS_ACE` oder `MUS_VS_RIVAL`. Alle stehen in `include/constants/songs.h`. Die Lieder mit `TM` sind neu geschrieben, `MUS_VS_…`, `MUS_ENCOUNTER_…` und `MUS_VICTORY_…` ohne `TM` sind die Remixe.
 
-Die Lieder entstehen aus dem Skript `dev_scripts/tourmaline/make_music.py` (Abschnitt `BATTLE_THEMES`). Wer eine Melodie ändern will, ändert dort die Noten und führt das Skript erneut aus:
+| Wo soll es spielen? | So geht es |
+|---|---|
+| im Kampf gegen einen Trainer | in `src/data/trainers_tourmaline.party`: `Battle Music: MUS_VS_RIVAL` |
+| wenn ein Trainer dich anspricht | dort die Zeile `Music: …` |
+| in einem Raid oder Totem-Kampf | in der Datei des Bosses: `.music = MUS_VS_RAYQUAZA,` |
+| ab einer bestimmten Phase | in der Aktion der Phase: `.music = MUS_TM_VS_RAID_FINAL` |
+| auf einer Karte | in Porymap bei der Karte unter „Song“ |
+| in einer Szene | im Skript `playbgm MUS_TM_NIGHTMARE, FALSE`, danach `fadedefaultbgm` |
 
+Ohne eigene Angabe entscheidet `GetBattleBGM` in `src/pokemon.c`. Remix und neues Thema wechseln sich bei normalen Trainern und wilden Pokémon ab (`Tourmaline_PlaysRemix` in `src/tourmaline/battle_music.c`): Ein Trainer hat immer dasselbe Lied, bei wilden Pokémon entscheidet der Zufall.
+
+### Die Remixe
+
+Ein Remix nimmt das Original unverändert aus `music/emerald/` und baut daraus ein längeres Stück:
+
+1. **Intro und erste Runde:** das Original mit neuem Schlagzeug, neuem Bass, Gitarre oder Synthesizer und einer zweiten Stimme.
+2. **Ruhiger Teil:** kein Schlagzeug, lange Bassnoten, gebrochene Akkorde, die Melodie steht allein.
+3. **Trommelwirbel**, der immer dichter wird.
+4. **Der Drop:** ein anderer Rhythmus, neue Akkorde, die Melodie zweistimmig, in Kämpfen außerdem höher als vorher.
+5. Ein Lauf über die Trommeln, dann beginnt es wieder bei 1.
+
+**Einen Remix ändern.** In `make_remixes.py` hat jedes Lied eine Zeile in `SONGS`:
+
+```python
+'vs_rival': dict(ROCK, groove='punk', drop='metal', riff='sync', lift=3),
 ```
-python3 dev_scripts/tourmaline/make_music.py
+
+| Einstellung | Bedeutung | Werte |
+|---|---|---|
+| erstes Wort | der Grundklang | `ROCK` (Gitarre und Blech), `DANCE` (Synthesizer), `SOFT` (E-Piano) |
+| `groove` | Schlagzeug der ersten Runde | `drive`, `rush`, `gallop`, `metal`, `punk`, `half`, `march`, `dance`, `dnb`, `funk`, `tribal`, `soft`, `none` |
+| `drop` | Schlagzeug im Drop | dieselben |
+| `riff` | Rhythmus der Akkorde im Drop | `chug`, `gallop`, `stabs`, `sync`, `long`, `eighth`, `off`, `tresillo` |
+| `lift` | so viele Halbtöne höher ist der Drop | 0 bis 3 klingt gut |
+| `breaks` | höchstens so viele Takte ruhiger Teil | 0 = keiner |
+| `chords` | wer den Bass begleitet | `power`, `chug`, `saw`, `epiano`, `None` |
+| `second` | wer die zweite Stimme spielt | `brass`, `saw`, `None` |
+| `tempo` | Geschwindigkeit | 1.05 = 5 % schneller |
+| `vol` | Lautstärke | ROCK 66, SOFT 74, höchstens 127 |
+
+Dann nur dieses Lied neu machen, anhören und bauen:
+
+```bash
+python3 dev_scripts/tourmaline/music/make_remixes.py vs_rival
+python3 dev_scripts/tourmaline/music/render.py hoerprobe mus_vs_rival
 make
 ```
+
+**Nach jeder Änderung an der Musik** einmal prüfen, ob das Spiel ein Lied verlangt, das gar nicht in der ROM ist. So ein Lied wäre stumm:
+
+```bash
+python3 dev_scripts/tourmaline/music/check_songs.py
+```
+
+Die Hörprobe liegt dann als `hoerprobe/mus_vs_rival.mp3` im Hauptordner (braucht `ffmpeg` und `numpy`). Sie klingt fast wie im Spiel, aber nicht ganz genau gleich.
+
+**Ein weiteres Lied remixen:**
+
+1. Die unveränderte Datei `mus_NAME.mid` nach `dev_scripts/tourmaline/music/emerald/` kopieren. Gut geeignet sind Lieder mit eigener Bass-Stimme und höchstens 9 Spuren. Die Schleife muss mit den Marken `[` und `]` markiert sein, sonst gibt es keinen Drop.
+2. Eine Zeile in `SONGS` eintragen. Bei Liedern, die nicht aus Smaragd sind, gehört die Instrumenten-Gruppe dazu, sie heißt wie die Datei in `sound/voicegroups/`: `instruments='rg_route1'`.
+3. `make_remixes.py NAME` starten. Steht das Lied in `sound/song_table.inc` als `not used`, muss es dort wieder eingetragen werden. Wie das geht, steht oben in der Datei. Meldet der Bau danach ein fehlendes `DirectSoundWaveData_…`, in `sound/direct_sound_data.inc` bei diesem Namen das `@ not used:` und in der Zeile darunter das `@` entfernen.
+
+### Ein eigenes Kampflied schreiben
+
+In `themes.py` ist ein Lied ein Steckbrief und eine Melodie. Ein Eintrag pro Takt, `Ton:Länge`, die Länge in Achteln:
+
+```python
+'trainer': dict(NORMAL, key='A', mode='aeolian', bpm=184, lead='trumpet',
+    A=['5:3 8:3 7:2', '8:1 7:1 5:4 3:1 4:1', …],   # Strophe
+    B=['10:6 9:1 8:1', '7:4 5:4', …],              # Refrain
+    C=['1:1 1:1 r:1 3:1 r:1 4:1 5:2', …]),         # ruhiger Teil
+```
+
+- Die Töne sind Stufen der Tonleiter: `1` Grundton, `5` Quinte, `8` Grundton eine Oktave höher. `r` ist eine Pause, `-` hält den Ton davor, `#7` und `b2` verändern ihn um einen Halbton.
+- `mode`: `aeolian` klingt traurig oder kämpferisch, `major` fröhlich, `phrygian` bedrohlich, `mixolydian` heldenhaft.
+- Akkorde, Bass, Gitarre, Schlagzeug und Intro findet `arranger.py` selbst.
+- `python3 dev_scripts/tourmaline/music/make_battle_music.py trainer` schreibt das Lied und trägt es überall ein. Aus dem Namen `mein_lied` wird `MUS_TM_VS_MEIN_LIED`.
+
+### Was die Hardware vorgibt
+
+- Höchstens **10 Spuren** pro Lied, höchstens **12 Instrumente** klingen gleichzeitig. Ist alles belegt, behalten Melodie, Bass und Schlagzeug ihren Platz.
+- Soundeffekte haben immer Vorrang vor der Musik.
 
 ## 9. Team Licht und Team Eternity
 
@@ -691,9 +828,11 @@ Tippfehler meldet `make` mit der Zeile. Der Code dazu: `tools/trainerproc/main.c
 5. **Steg am Südstrand:** Abschied von MAMA und PAPA, danach der Kampf gegen CORVIN.
 6. **Überfahrt:** Das Boot fährt auf der Karte nach unten rechts. Ab dann geht es jederzeit hin und zurück.
 
-**Für Entwickler:** Den Stand merkt sich `VAR_CORALIA_TOWER` (0 bis 16, erklärt in `lighthouse.py` und `finale.py`). Geschichte und Texte stehen in `dev_scripts/tourmaline/island/lighthouse.py` und `finale.py`, die Räume malt `lighthouse_rooms.py`, Spiegel und Signale rechnet `src/tourmaline/lighthouse.c`. Die Musik kommt aus `make_island_music.py`.
+**Für Entwickler:** Den Stand merkt sich `VAR_CORALIA_TOWER` (0 bis 16, erklärt in `lighthouse.py` und `finale.py`). Geschichte und Texte stehen in `dev_scripts/tourmaline/island/lighthouse.py` und `finale.py`, die Räume malt `lighthouse_rooms.py`, Spiegel und Signale rechnet `src/tourmaline/lighthouse.c`. Die Musik kommt aus `dev_scripts/tourmaline/music/scene_themes.py`.
 
 Der letzte Abend steht in `stories.py` und zählt mit `VAR_CORALIA_NIGHT` (0 Fest, 1 Traum, 2 aufgewacht, 3 am Steg, 4 CORVIN besiegt). Er spielt auf einer eigenen Karte, `CoraliaIsle_NightBeach`: dieselbe Landschaft wie der Südstrand, aber dort ist immer Nacht (`Tourmaline_IsAlwaysNight`). In `stories.py` stehen auch das LOGBUCH, ENECO, das KRABBY-RENNEN und RABAN.
+
+**Die sieben Nebenquests** stehen mit allen Schritten und Belohnungen im [Story-Guide](STORY_GUIDE.md). Ihre Skripte sind in `quests.py` und `stories.py`, der Eintrag im Aufgabenbuch in `src/tourmaline/quest_log.c` (siehe Abschnitt 6).
 
 **Achtung bei Skripten:** Nach `fadeoutbgm` nie direkt `warp`, sonst bleibt das Bild schwarz. Der Warp blendet die Musik selbst aus.
 
@@ -755,3 +894,17 @@ python3 dev_scripts/tourmaline/pokemon_check.py
 - **Unbenutzter Code** fällt beim Bauen von selbst weg. Wird eine Funktion oder Tabelle wieder benutzt, ist sie auch wieder dabei.
 - **Aus den Skripten entfernt** sind die Befehle für Wettbewerbe und Spielautomaten, Dialoge der Kampfzone, der Geheimbasen und der alten Leute aus Malvenfroh sowie die Anrufe der Hoenn-Trainer. Sie liegen in der Git-Historie im Commit `3f52d2df`.
 - **Die Datei** wird nicht mehr mit leeren Bytes auf 32 MB aufgefüllt.
+
+## 17. Die Spielregeln
+
+Diese Regeln sind einzelne Schalter. `TRUE` heißt an, `FALSE` aus. Nach einer Änderung `make`.
+
+| Regel | Schalter | Datei in `include/config/` | Jetzt |
+|---|---|---|---|
+| Jedes Pokémon gehorcht, egal welches Level | `TM_ALWAYS_OBEY` | `battle.h` | `TRUE` |
+| Zuneigung wirkt im Kampf (Treffer überstehen, Status abschütteln …) | `B_AFFECTION_MECHANICS` | `battle.h` | `FALSE` |
+| Gefangene, geschlüpfte und geschenkte Pokémon haben überall 31 DVs | `TM_PERFECT_IVS` | `pokemon.h` | `TRUE` |
+| VM-Attacken lassen sich verlernen | `P_CAN_FORGET_HIDDEN_MOVE` | `pokemon.h` | `TRUE` |
+| TMs werden nicht verbraucht | `I_REUSABLE_TMS` | `item.h` | `TRUE` |
+
+Wesen, Attacken und Fähigkeit ändert der Spieler im Bericht (`src/tourmaline/report.c`).

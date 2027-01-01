@@ -7,9 +7,13 @@ Alles aus dem Hauptordner des Spiels starten.
   make_battle_music.py   schreibt die Kampf- und Begegnungs-Themen; nur eines: make_battle_music.py trainer
   scene_themes.py        Melodien für Orte, Siege und Fanfaren
   make_scene_music.py    schreibt sie, dazu die Musik der Entwicklung; trägt die Länge der Fanfaren in src/sound.c ein
-  make_remixes.py        Remixe der Musik aus Smaragd; die unveränderten Vorlagen liegen in emerald/
+  make_remixes.py        Remixe; die unveränderten Vorlagen liegen in emerald/. Aufbau: erste Runde, ruhiger Teil, Trommelwirbel, Drop.
+                         Nur einen neu machen: make_remixes.py vs_rival. Alle Einstellungen stehen oben in der Datei
+  check_songs.py         findet Lieder, die das Spiel spielen will, die aber nicht in der ROM sind (sie wären stumm)
   ui_sounds.py           Töne für Text, Cursor, Menüs, PC und Laden, berechnet, nicht aufgenommen
   render.py              macht aus jedem Lied eine mp3 zum Anhören:  render.py ORDNER mus_tm_vs_trainer
 
 Welches Thema wann spielt: src/tourmaline/battle_music.c und GetBattleBGM in src/pokemon.c.
 Ein Trainer bekommt mit "Battle Music:" in der Trainer-Datei jedes beliebige Kampf-Thema.
+
+Ausführlich, mit Beispielen: TOURMALINE_GUIDE.md, Abschnitt 8.

@@ -26,7 +26,7 @@ EIN NEUER RAID IN 4 SCHRITTEN
 -----------------------------
   1. include/constants/tourmaline_raids.h: hinten eine neue Nummer RAID_... und RAID_COUNT + 1
   2. raids/VORLAGE.txt nach raids/mein_boss.h kopieren und ändern
-  3. raids.h: eine Zeile  #include "raids/mein_boss.h"
+  3. raids.h: vor dem }; eine Zeile  #include "raids/mein_boss.h"
   4. python3 dev_scripts/tourmaline/orte.py      (prüft, ob der Boss an seinem Ort stehen kann)
 Fertig. In Porymap musst du nichts eintragen: Der Boss erscheint von selbst auf der Karte.
 
@@ -53,7 +53,16 @@ DER BILDSCHIRM VOR DEM RAID
              enum RaidHelper in include/tourmaline_raid.h und ein Eintrag in raid_helpers.c
     Zuerst   welches Pokémon den Kampf beginnt
   Werte der Stufen: RAID_TIER_LEVELS und RAID_TIER_HP in include/tourmaline_raid.h
-  Das Aussehen: src/tourmaline/raid_lobby.c, raid_screen.c
+  Das Aussehen: src/tourmaline/raid_lobby.c, raid_screen.c. Die Farben kommen aus .auraColor des Bosses.
+  Die bewegten Hintergründe malt dev_scripts/tourmaline/make_raid_screens.py
+
+
+DER BILDSCHIRM NACH DEM SIEG
+----------------------------
+  src/tourmaline/raid_rewards.c zeigt Züge, K.O.s, eine Note (C, B, A, S) und deckt die Beute Karte für
+  Karte auf. Was es gibt, steht bei .rewards (erster Sieg) und .drops (jeder Sieg).
+
+Ausführlich, mit einem fertigen Beispiel: TOURMALINE_GUIDE.md, Abschnitt 4.
 
 
 EINEN BOSS IN EIN EIGENES SKRIPT EINBAUEN (Szene, Altar, Schalter)
