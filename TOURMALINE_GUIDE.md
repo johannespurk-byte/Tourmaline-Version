@@ -148,7 +148,9 @@ Nach dem Sieg zeigt der **Belohnungs-Bildschirm** den Boss, deine Züge, K.O.s, 
 
 Ort, Orden, Attacken und Beute **jedes** Raids und Totems stehen immer aktuell im [Story-Guide](STORY_GUIDE.md#4-raids). Auf der Insel gibt es vier Raids: **Tera-Trasla** und **Dynamax-Sterndu** schon vor dem ersten Orden, **Königin Honweisel** und **Eternia-Stollrak** danach.
 
-Bosse, für die dir noch Orden fehlen, siehst du schon, sie weisen dich aber ab. Raids kommen nach einem Sieg wieder, Totems besiegst du nur einmal.
+Auf der Insel gibt es nur **ein Totem**, das Haupt-Totem Dressella. Sechs weitere sind fertig gebaut, stehen aber auf keiner Karte (Gengar, Tropius, Ampharos, Seedraking, Camerupt und Frosdedje). Für eine Prüfung auf dem Festland trägst du in ihrer Datei unter `src/data/tourmaline/totems/` nur den Ort bei `.places` ein.
+
+Raids kommen nach einem Sieg wieder, Totems besiegst du nur einmal.
 
 ## 4. Raids – einen neuen Raid anlegen
 
@@ -677,9 +679,9 @@ Alle Trainer haben Teams, die zu ihrer Klasse und zum Ort passen. Jedes Pokémon
 
 | Modus | Normale Trainer | Bosse (Leiter, Rivalen, Top Vier, Team-Vorstände …) |
 |---|---|---|
-| Normal | ein Team für alle Modi | 4 Pokémon vor Arena 1, 5 danach, 6 ab Arenaleiter 2 |
-| Hard | wie Normal | immer 6 Pokémon, volle EVs und DVs, Items, ab Arena 3 ein Mega-Pokémon |
-| Extreme | wie Normal | wie Hard mit noch besseren Pokémon und Attacken, schon ab Arenaleiterin 1 ein Mega-Pokémon |
+| Normal | 2 bis 3 Pokémon, jede Attacke und Fähigkeit von Hand gewählt | 4 Pokémon vor Arena 1, 5 danach, 6 ab Arenaleiter 2, alle Attacken von Hand, ein bis zwei Items |
+| Hard | eigenes Team: ein Pokémon und ein Level mehr, halbe EVs, das letzte trägt ein Item | immer 6 Pokémon, volle EVs und DVs, Items, ab Arena 3 ein Mega-Pokémon |
+| Extreme | eigenes Team: 4 bis 5 Pokémon, zwei Level mehr, volle EVs, alle mit Item | wie Hard mit noch besseren Pokémon und Attacken, schon ab Arenaleiterin 1 ein Mega-Pokémon |
 
 Der erste Kampf im LABOR bleibt in jedem Modus klein.
 
@@ -848,7 +850,8 @@ Der letzte Abend steht in `stories.py` und zählt mit `VAR_CORALIA_NIGHT` (0 Fes
 | Datei in `dev_scripts/tourmaline/island/` | Inhalt |
 |---|---|
 | `mainland_world.py` | Strand und Dorf als Karte |
-| `mainland.py` | Leute, Texte, Trainer, Items, wilde Pokémon |
+| `mainland.py` | Leute, Texte, Trainer, Items |
+| `wild.py` | **alle** wilden Pokémon der Insel und des Festlands, für Tag und Nacht getrennt. Zeile ändern, dann `make_maps.py` oder nur `python3 dev_scripts/tourmaline/island/wild.py` starten. Die Datei `src/data/wild_encounters.json` nie von Hand ändern |
 | `palm_art.py`, `palm_rooms.py` | Hütten außen und innen |
 | `make_region_map.py` | die Weltkarte |
 

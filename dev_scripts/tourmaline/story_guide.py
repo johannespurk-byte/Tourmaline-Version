@@ -394,6 +394,8 @@ def raid_table():
 def totem_table():
     out = []
     for n, t in bosses('totem'):
+        if 'Zurzeit auf keiner Karte' in t:        # fertig gebaut, wartet auf eine Prüfung auf dem Festland
+            continue
         main, _, help_ = t.partition('.partners =')
         helpers = [species(a) for a in re.findall(r'\.species = (SPECIES_\w+)', help_)]
         weak = field(t, 'weakness')
@@ -441,16 +443,22 @@ def wild_table():
     fields = {f['type']: f for f in group['fields']}
     kinds = [('land_mons', None, 'Gras'), ('water_mons', None, 'Surfen'), ('rock_smash_mons', None, 'Zertrümmerer'), ('fishing_mons', 'old_rod', 'Angel'), ('fishing_mons', 'good_rod', 'Profiangel'),
              ('fishing_mons', 'super_rod', 'Superangel')]
-    rows = []
-    for e in sorted(group['encounters'], key=lambda e: list(PLACES).index(MAP_ID[e['map']])):
+    rows, where_ = [], {}
+    for e in group['encounters']:
+        m = re.search('_(Evening|Night)$', e['base_label'])
+        where_.setdefault(MAP_ID[e['map']], {})[m[1] if m else 'Day'] = e
+    for place in sorted(where_, key=list(PLACES).index):
         for kind, rod, name in kinds:
-            if kind not in e:
-                continue
-            rates, chance = fields[kind]['encounter_rates'], {}
-            for i, x in enumerate(e[kind]['mons']):
-                if rod is None or i in fields[kind]['groups'][rod]:
-                    chance[x['species']] = chance.get(x['species'], 0) + rates[i]
-            rows.append((PLACES[MAP_ID[e['map']]], name, ', '.join('%s %d %%' % (species(s), c) for s, c in sorted(chance.items(), key=lambda c: -c[1]))))
+            for time, when_ in (('Day', ', am Tag'), ('Night', ', abends und nachts')):
+                e = where_[place].get(time, {})
+                if kind not in e:
+                    continue
+                rates, chance = fields[kind]['encounter_rates'], {}
+                for i, x in enumerate(e[kind]['mons']):
+                    if rod is None or i in fields[kind]['groups'][rod]:
+                        chance[x['species']] = chance.get(x['species'], 0) + rates[i]
+                both = time == 'Day' and kind not in where_[place].get('Night', {})
+                rows.append((PLACES[place], name + ('' if both else when_), ', '.join('%s %d %%' % (species(s), c) for s, c in sorted(chance.items(), key=lambda c: -c[1]))))
     return table(('Ort', 'Wo', 'Pokémon'), rows)
 
 

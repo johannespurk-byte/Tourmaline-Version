@@ -3,7 +3,8 @@
 {
     // ==== 1. WO ES STEHT
     NAME("Totem Kingdra", "Totem-Seedraking"),
-    .places = { { MAP_CORALIA_ISLE_TRAIL, 50, 20 } }, // Ufer des großen Sees
+    // Zurzeit auf keiner Karte: Auf der Insel gibt es nur das Haupt-Totem. Für eine spätere Prüfung hier den Ort eintragen:
+    // .places = { { MAP_..., x, y } },
     .look = BOSS_LOOK_POKEMON,
     .minBadges = 3,
     .showLocked = TRUE,

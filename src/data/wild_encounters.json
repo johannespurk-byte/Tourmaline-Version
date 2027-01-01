@@ -77,338 +77,6 @@
       ],
       "encounters": [
         {
-          "map": "MAP_CORALIA_ISLE_WEST_BEACH",
-          "base_label": "gCoraliaIsle_WestBeach",
-          "water_mons": {
-            "encounter_rate": 4,
-            "mons": [
-              {
-                "min_level": 10,
-                "max_level": 20,
-                "species": "SPECIES_WINGULL"
-              },
-              {
-                "min_level": 10,
-                "max_level": 20,
-                "species": "SPECIES_TENTACOOL"
-              },
-              {
-                "min_level": 15,
-                "max_level": 20,
-                "species": "SPECIES_MANTYKE"
-              },
-              {
-                "min_level": 10,
-                "max_level": 20,
-                "species": "SPECIES_AZURILL"
-              },
-              {
-                "min_level": 20,
-                "max_level": 25,
-                "species": "SPECIES_LAPRAS"
-              }
-            ]
-          },
-          "fishing_mons": {
-            "encounter_rate": 30,
-            "mons": [
-              {
-                "min_level": 5,
-                "max_level": 8,
-                "species": "SPECIES_MAGIKARP"
-              },
-              {
-                "min_level": 5,
-                "max_level": 8,
-                "species": "SPECIES_KRABBY"
-              },
-              {
-                "min_level": 10,
-                "max_level": 18,
-                "species": "SPECIES_MAGIKARP"
-              },
-              {
-                "min_level": 10,
-                "max_level": 18,
-                "species": "SPECIES_KRABBY"
-              },
-              {
-                "min_level": 12,
-                "max_level": 18,
-                "species": "SPECIES_STARYU"
-              },
-              {
-                "min_level": 22,
-                "max_level": 28,
-                "species": "SPECIES_KRABBY"
-              },
-              {
-                "min_level": 22,
-                "max_level": 28,
-                "species": "SPECIES_STARYU"
-              },
-              {
-                "min_level": 22,
-                "max_level": 28,
-                "species": "SPECIES_CORSOLA"
-              },
-              {
-                "min_level": 22,
-                "max_level": 28,
-                "species": "SPECIES_LUVDISC"
-              },
-              {
-                "min_level": 22,
-                "max_level": 28,
-                "species": "SPECIES_FEEBAS"
-              }
-            ]
-          }
-        },
-        {
-          "map": "MAP_CORALIA_ISLE_SOUTH_BEACH",
-          "base_label": "gCoraliaIsle_SouthBeach",
-          "water_mons": {
-            "encounter_rate": 4,
-            "mons": [
-              {
-                "min_level": 10,
-                "max_level": 20,
-                "species": "SPECIES_WINGULL"
-              },
-              {
-                "min_level": 10,
-                "max_level": 20,
-                "species": "SPECIES_TENTACOOL"
-              },
-              {
-                "min_level": 15,
-                "max_level": 20,
-                "species": "SPECIES_MANTYKE"
-              },
-              {
-                "min_level": 10,
-                "max_level": 20,
-                "species": "SPECIES_AZURILL"
-              },
-              {
-                "min_level": 20,
-                "max_level": 25,
-                "species": "SPECIES_LAPRAS"
-              }
-            ]
-          },
-          "fishing_mons": {
-            "encounter_rate": 30,
-            "mons": [
-              {
-                "min_level": 5,
-                "max_level": 8,
-                "species": "SPECIES_MAGIKARP"
-              },
-              {
-                "min_level": 5,
-                "max_level": 8,
-                "species": "SPECIES_KRABBY"
-              },
-              {
-                "min_level": 10,
-                "max_level": 18,
-                "species": "SPECIES_MAGIKARP"
-              },
-              {
-                "min_level": 10,
-                "max_level": 18,
-                "species": "SPECIES_KRABBY"
-              },
-              {
-                "min_level": 12,
-                "max_level": 18,
-                "species": "SPECIES_STARYU"
-              },
-              {
-                "min_level": 22,
-                "max_level": 28,
-                "species": "SPECIES_KRABBY"
-              },
-              {
-                "min_level": 22,
-                "max_level": 28,
-                "species": "SPECIES_STARYU"
-              },
-              {
-                "min_level": 22,
-                "max_level": 28,
-                "species": "SPECIES_CORSOLA"
-              },
-              {
-                "min_level": 22,
-                "max_level": 28,
-                "species": "SPECIES_LUVDISC"
-              },
-              {
-                "min_level": 22,
-                "max_level": 28,
-                "species": "SPECIES_FEEBAS"
-              }
-            ]
-          }
-        },
-        {
-          "map": "MAP_CORALIA_ISLE_COAST",
-          "base_label": "gCoraliaIsle_Coast",
-          "land_mons": {
-            "encounter_rate": 15,
-            "mons": [
-              {
-                "min_level": 4,
-                "max_level": 6,
-                "species": "SPECIES_WINGULL"
-              },
-              {
-                "min_level": 4,
-                "max_level": 6,
-                "species": "SPECIES_MAREEP"
-              },
-              {
-                "min_level": 4,
-                "max_level": 6,
-                "species": "SPECIES_SKITTY"
-              },
-              {
-                "min_level": 4,
-                "max_level": 6,
-                "species": "SPECIES_SWABLU"
-              },
-              {
-                "min_level": 5,
-                "max_level": 7,
-                "species": "SPECIES_BUNEARY"
-              },
-              {
-                "min_level": 5,
-                "max_level": 7,
-                "species": "SPECIES_PIDGEY"
-              },
-              {
-                "min_level": 5,
-                "max_level": 7,
-                "species": "SPECIES_PICHU"
-              },
-              {
-                "min_level": 5,
-                "max_level": 7,
-                "species": "SPECIES_AZURILL"
-              },
-              {
-                "min_level": 6,
-                "max_level": 8,
-                "species": "SPECIES_GASTLY"
-              },
-              {
-                "min_level": 6,
-                "max_level": 8,
-                "species": "SPECIES_CLEFFA"
-              },
-              {
-                "min_level": 7,
-                "max_level": 7,
-                "species": "SPECIES_EEVEE"
-              },
-              {
-                "min_level": 8,
-                "max_level": 8,
-                "species": "SPECIES_MUNCHLAX"
-              }
-            ]
-          },
-          "water_mons": {
-            "encounter_rate": 4,
-            "mons": [
-              {
-                "min_level": 10,
-                "max_level": 20,
-                "species": "SPECIES_WINGULL"
-              },
-              {
-                "min_level": 10,
-                "max_level": 20,
-                "species": "SPECIES_TENTACOOL"
-              },
-              {
-                "min_level": 15,
-                "max_level": 20,
-                "species": "SPECIES_MANTYKE"
-              },
-              {
-                "min_level": 10,
-                "max_level": 20,
-                "species": "SPECIES_AZURILL"
-              },
-              {
-                "min_level": 20,
-                "max_level": 25,
-                "species": "SPECIES_LAPRAS"
-              }
-            ]
-          },
-          "fishing_mons": {
-            "encounter_rate": 30,
-            "mons": [
-              {
-                "min_level": 5,
-                "max_level": 8,
-                "species": "SPECIES_MAGIKARP"
-              },
-              {
-                "min_level": 5,
-                "max_level": 8,
-                "species": "SPECIES_KRABBY"
-              },
-              {
-                "min_level": 10,
-                "max_level": 18,
-                "species": "SPECIES_MAGIKARP"
-              },
-              {
-                "min_level": 10,
-                "max_level": 18,
-                "species": "SPECIES_KRABBY"
-              },
-              {
-                "min_level": 12,
-                "max_level": 18,
-                "species": "SPECIES_STARYU"
-              },
-              {
-                "min_level": 22,
-                "max_level": 28,
-                "species": "SPECIES_KRABBY"
-              },
-              {
-                "min_level": 22,
-                "max_level": 28,
-                "species": "SPECIES_STARYU"
-              },
-              {
-                "min_level": 22,
-                "max_level": 28,
-                "species": "SPECIES_CORSOLA"
-              },
-              {
-                "min_level": 22,
-                "max_level": 28,
-                "species": "SPECIES_LUVDISC"
-              },
-              {
-                "min_level": 22,
-                "max_level": 28,
-                "species": "SPECIES_FEEBAS"
-              }
-            ]
-          }
-        },
-        {
           "map": "MAP_CORALIA_ISLE_TRAIL",
           "base_label": "gCoraliaIsle_Trail",
           "land_mons": {
@@ -416,61 +84,61 @@
             "mons": [
               {
                 "min_level": 5,
-                "max_level": 7,
-                "species": "SPECIES_PIDGEY"
+                "max_level": 8,
+                "species": "SPECIES_FLETCHLING"
               },
               {
                 "min_level": 5,
-                "max_level": 7,
+                "max_level": 8,
                 "species": "SPECIES_BUNEARY"
               },
               {
                 "min_level": 5,
-                "max_level": 7,
-                "species": "SPECIES_COMBEE"
-              },
-              {
-                "min_level": 5,
-                "max_level": 7,
+                "max_level": 8,
                 "species": "SPECIES_SHROOMISH"
               },
               {
                 "min_level": 5,
-                "max_level": 7,
-                "species": "SPECIES_HOOTHOOT"
-              },
-              {
-                "min_level": 6,
-                "max_level": 8,
-                "species": "SPECIES_ODDISH"
-              },
-              {
-                "min_level": 6,
-                "max_level": 8,
-                "species": "SPECIES_PICHU"
-              },
-              {
-                "min_level": 6,
                 "max_level": 8,
                 "species": "SPECIES_SEEDOT"
               },
               {
-                "min_level": 6,
+                "min_level": 5,
                 "max_level": 8,
-                "species": "SPECIES_GASTLY"
+                "species": "SPECIES_COMBEE"
               },
               {
-                "min_level": 6,
+                "min_level": 5,
                 "max_level": 8,
-                "species": "SPECIES_CLEFFA"
+                "species": "SPECIES_CATERPIE_ETERNIA"
               },
               {
-                "min_level": 8,
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_MACHOP"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_PICHU"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_ARON_ETERNIA"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_VULPIX"
+              },
+              {
+                "min_level": 5,
                 "max_level": 8,
                 "species": "SPECIES_EEVEE"
               },
               {
-                "min_level": 8,
+                "min_level": 5,
                 "max_level": 8,
                 "species": "SPECIES_MUNCHLAX"
               }
@@ -485,23 +153,23 @@
                 "species": "SPECIES_PSYDUCK"
               },
               {
-                "min_level": 10,
-                "max_level": 18,
-                "species": "SPECIES_AZURILL"
-              },
-              {
-                "min_level": 14,
-                "max_level": 20,
+                "min_level": 8,
+                "max_level": 16,
                 "species": "SPECIES_MARILL"
               },
               {
-                "min_level": 16,
-                "max_level": 22,
-                "species": "SPECIES_HORSEA"
+                "min_level": 8,
+                "max_level": 16,
+                "species": "SPECIES_LOTAD"
               },
               {
-                "min_level": 20,
-                "max_level": 25,
+                "min_level": 8,
+                "max_level": 16,
+                "species": "SPECIES_WOOPER"
+              },
+              {
+                "min_level": 8,
+                "max_level": 16,
                 "species": "SPECIES_DRATINI"
               }
             ]
@@ -510,54 +178,662 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 8,
+                "min_level": 8,
+                "max_level": 16,
                 "species": "SPECIES_MAGIKARP"
               },
               {
-                "min_level": 5,
-                "max_level": 8,
+                "min_level": 8,
+                "max_level": 16,
                 "species": "SPECIES_GOLDEEN"
               },
               {
-                "min_level": 10,
-                "max_level": 18,
-                "species": "SPECIES_MAGIKARP"
-              },
-              {
-                "min_level": 10,
-                "max_level": 18,
-                "species": "SPECIES_GOLDEEN"
-              },
-              {
-                "min_level": 12,
-                "max_level": 18,
+                "min_level": 8,
+                "max_level": 16,
                 "species": "SPECIES_POLIWAG"
               },
               {
-                "min_level": 22,
-                "max_level": 28,
+                "min_level": 8,
+                "max_level": 16,
                 "species": "SPECIES_GOLDEEN"
               },
               {
-                "min_level": 22,
-                "max_level": 28,
+                "min_level": 8,
+                "max_level": 16,
+                "species": "SPECIES_WOOPER"
+              },
+              {
+                "min_level": 8,
+                "max_level": 16,
                 "species": "SPECIES_POLIWHIRL"
               },
               {
-                "min_level": 22,
-                "max_level": 28,
+                "min_level": 8,
+                "max_level": 16,
+                "species": "SPECIES_SEAKING"
+              },
+              {
+                "min_level": 8,
+                "max_level": 16,
                 "species": "SPECIES_HORSEA"
               },
               {
-                "min_level": 24,
-                "max_level": 28,
-                "species": "SPECIES_HORSEA"
+                "min_level": 8,
+                "max_level": 16,
+                "species": "SPECIES_FEEBAS"
               },
               {
-                "min_level": 24,
-                "max_level": 28,
+                "min_level": 8,
+                "max_level": 16,
                 "species": "SPECIES_DRATINI"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_CORALIA_ISLE_TRAIL",
+          "base_label": "gCoraliaIsle_Trail_Evening",
+          "land_mons": {
+            "encounter_rate": 15,
+            "mons": [
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_HOOTHOOT"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_ODDISH"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_SHROOMISH"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_SPINARAK"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_GASTLY_ETERNIA"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_CATERPIE_ETERNIA"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_MACHOP"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_CLEFFA"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_HOUNDOUR"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_VULPIX"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_EEVEE"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_MUNCHLAX"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_CORALIA_ISLE_TRAIL",
+          "base_label": "gCoraliaIsle_Trail_Night",
+          "land_mons": {
+            "encounter_rate": 15,
+            "mons": [
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_HOOTHOOT"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_ODDISH"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_SHROOMISH"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_SPINARAK"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_GASTLY_ETERNIA"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_CATERPIE_ETERNIA"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_MACHOP"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_CLEFFA"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_HOUNDOUR"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_VULPIX"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_EEVEE"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_MUNCHLAX"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_CORALIA_ISLE_COAST",
+          "base_label": "gCoraliaIsle_Coast",
+          "land_mons": {
+            "encounter_rate": 15,
+            "mons": [
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_WINGULL"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_SWABLU_ETERNIA"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_SKITTY"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_MAREEP"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_ROLYCOLY_ETERNIA"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_GROWLITHE"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_AZURILL"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_HELIOPTILE"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_TOGEPI"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_RIOLU"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_CASTFORM"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_WINGULL"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_MANTYKE"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_WAILMER_ETERNIA"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_LAPRAS"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_STARYU"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_SPHEAL_ETERNIA"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_REMORAID"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_LUVDISC"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_FEEBAS"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_LAPRAS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_CORALIA_ISLE_COAST",
+          "base_label": "gCoraliaIsle_Coast_Evening",
+          "land_mons": {
+            "encounter_rate": 15,
+            "mons": [
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_SHINX"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_MAREEP_ETERNIA"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_VOLBEAT"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_ILLUMISE"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_ROLYCOLY_ETERNIA"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_GROWLITHE"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_ELECTRIKE"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_LITWICK"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_CLEFAIRY"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_RIOLU"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_CASTFORM"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_CORALIA_ISLE_COAST",
+          "base_label": "gCoraliaIsle_Coast_Night",
+          "land_mons": {
+            "encounter_rate": 15,
+            "mons": [
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_SHINX"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_MAREEP_ETERNIA"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_VOLBEAT"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_ILLUMISE"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_ROLYCOLY_ETERNIA"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_GROWLITHE"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_ELECTRIKE"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_LITWICK"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_CLEFAIRY"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_RIOLU"
+              },
+              {
+                "min_level": 4,
+                "max_level": 7,
+                "species": "SPECIES_CASTFORM"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_CORALIA_ISLE_WEST_BEACH",
+          "base_label": "gCoraliaIsle_WestBeach",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_WINGULL"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_MANTYKE"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_WAILMER_ETERNIA"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_LAPRAS"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_STARYU"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_SPHEAL_ETERNIA"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_REMORAID"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_LUVDISC"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_FEEBAS"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_LAPRAS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_CORALIA_ISLE_SOUTH_BEACH",
+          "base_label": "gCoraliaIsle_SouthBeach",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_WINGULL"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_MANTYKE"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_WAILMER_ETERNIA"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_LAPRAS"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_STARYU"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_SPHEAL_ETERNIA"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_REMORAID"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_LUVDISC"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_FEEBAS"
+              },
+              {
+                "min_level": 12,
+                "max_level": 20,
+                "species": "SPECIES_LAPRAS"
               }
             ]
           }
@@ -569,64 +845,202 @@
             "encounter_rate": 15,
             "mons": [
               {
-                "min_level": 8,
-                "max_level": 10,
-                "species": "SPECIES_PETILIL"
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_BUDEW_ETERNIA"
               },
               {
-                "min_level": 8,
-                "max_level": 10,
+                "min_level": 9,
+                "max_level": 12,
                 "species": "SPECIES_COTTONEE"
               },
               {
-                "min_level": 8,
-                "max_level": 10,
-                "species": "SPECIES_ODDISH"
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_PETILIL"
               },
               {
-                "min_level": 8,
-                "max_level": 10,
+                "min_level": 9,
+                "max_level": 12,
                 "species": "SPECIES_HOPPIP"
               },
               {
-                "min_level": 8,
-                "max_level": 10,
-                "species": "SPECIES_CUTIEFLY"
-              },
-              {
-                "min_level": 8,
-                "max_level": 10,
-                "species": "SPECIES_SHROOMISH"
-              },
-              {
-                "min_level": 8,
-                "max_level": 10,
-                "species": "SPECIES_BUDEW"
-              },
-              {
                 "min_level": 9,
-                "max_level": 11,
-                "species": "SPECIES_PARAS"
-              },
-              {
-                "min_level": 9,
-                "max_level": 11,
-                "species": "SPECIES_MORELULL"
-              },
-              {
-                "min_level": 9,
-                "max_level": 11,
-                "species": "SPECIES_FOMANTIS"
-              },
-              {
-                "min_level": 9,
-                "max_level": 11,
+                "max_level": 12,
                 "species": "SPECIES_SEWADDLE"
               },
               {
                 "min_level": 9,
-                "max_level": 11,
-                "species": "SPECIES_ROOKIDEE"
+                "max_level": 12,
+                "species": "SPECIES_CUTIEFLY"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_DEERLING"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_FLABEBE"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_FOMANTIS"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_RALTS"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_TANGELA"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_HERACROSS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MOSSGROVE_TRIAL_WOODS",
+          "base_label": "gMossgrove_TrialWoods_Evening",
+          "land_mons": {
+            "encounter_rate": 15,
+            "mons": [
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_MORELULL"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_PARAS"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_FOONGUS"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_NINCADA"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_JOLTIK"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_PHANTUMP"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_VENIPEDE"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_SKORUPI_ETERNIA"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_RALTS"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_TANGELA"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_LARVESTA"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MOSSGROVE_TRIAL_WOODS",
+          "base_label": "gMossgrove_TrialWoods_Night",
+          "land_mons": {
+            "encounter_rate": 15,
+            "mons": [
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_MORELULL"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_PARAS"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_FOONGUS"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_NINCADA"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_JOLTIK"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_PHANTUMP"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_VENIPEDE"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_SKORUPI_ETERNIA"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_RALTS"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_TANGELA"
+              },
+              {
+                "min_level": 9,
+                "max_level": 12,
+                "species": "SPECIES_LARVESTA"
               }
             ]
           }
@@ -639,61 +1053,61 @@
             "mons": [
               {
                 "min_level": 14,
-                "max_level": 16,
+                "max_level": 18,
                 "species": "SPECIES_SANDYGAST"
               },
               {
                 "min_level": 14,
-                "max_level": 16,
-                "species": "SPECIES_CRABRAWLER"
-              },
-              {
-                "min_level": 14,
-                "max_level": 16,
+                "max_level": 18,
                 "species": "SPECIES_PIKIPEK"
               },
               {
                 "min_level": 14,
-                "max_level": 16,
+                "max_level": 18,
+                "species": "SPECIES_CRABRAWLER"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
                 "species": "SPECIES_EXEGGCUTE"
               },
               {
                 "min_level": 14,
-                "max_level": 16,
+                "max_level": 18,
                 "species": "SPECIES_BOUNSWEET"
               },
               {
                 "min_level": 14,
-                "max_level": 16,
+                "max_level": 18,
                 "species": "SPECIES_SANDILE"
               },
               {
-                "min_level": 15,
-                "max_level": 17,
-                "species": "SPECIES_SLOWPOKE"
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_CARVANHA_ETERNIA"
               },
               {
-                "min_level": 15,
-                "max_level": 17,
-                "species": "SPECIES_SHELLOS"
-              },
-              {
-                "min_level": 15,
-                "max_level": 17,
-                "species": "SPECIES_ORICORIO"
-              },
-              {
-                "min_level": 16,
+                "min_level": 14,
                 "max_level": 18,
                 "species": "SPECIES_COMFEY"
               },
               {
-                "min_level": 16,
+                "min_level": 14,
                 "max_level": 18,
-                "species": "SPECIES_ELEKID"
+                "species": "SPECIES_ORICORIO"
               },
               {
-                "min_level": 17,
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_SNIVY_ETERNIA"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_TROPIUS"
+              },
+              {
+                "min_level": 14,
                 "max_level": 18,
                 "species": "SPECIES_GIBLE"
               }
@@ -704,27 +1118,27 @@
             "mons": [
               {
                 "min_level": 15,
-                "max_level": 20,
-                "species": "SPECIES_WINGULL"
-              },
-              {
-                "min_level": 15,
-                "max_level": 20,
+                "max_level": 22,
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 16,
-                "max_level": 21,
+                "min_level": 15,
+                "max_level": 22,
                 "species": "SPECIES_FINNEON"
               },
               {
-                "min_level": 18,
+                "min_level": 15,
                 "max_level": 22,
                 "species": "SPECIES_MAREANIE"
               },
               {
-                "min_level": 22,
-                "max_level": 26,
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_WAILMER_ETERNIA"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
                 "species": "SPECIES_LAPRAS"
               }
             ]
@@ -733,54 +1147,192 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 8,
-                "max_level": 12,
+                "min_level": 15,
+                "max_level": 22,
                 "species": "SPECIES_MAGIKARP"
               },
               {
-                "min_level": 8,
-                "max_level": 12,
-                "species": "SPECIES_KRABBY"
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_FINNEON"
               },
               {
-                "min_level": 14,
-                "max_level": 20,
-                "species": "SPECIES_MAGIKARP"
-              },
-              {
-                "min_level": 14,
-                "max_level": 20,
+                "min_level": 15,
+                "max_level": 22,
                 "species": "SPECIES_CORPHISH"
               },
               {
-                "min_level": 14,
-                "max_level": 20,
+                "min_level": 15,
+                "max_level": 22,
                 "species": "SPECIES_SHELLDER"
               },
               {
-                "min_level": 24,
-                "max_level": 30,
-                "species": "SPECIES_CARVANHA"
-              },
-              {
-                "min_level": 24,
-                "max_level": 30,
+                "min_level": 15,
+                "max_level": 22,
                 "species": "SPECIES_HORSEA"
               },
               {
-                "min_level": 24,
-                "max_level": 30,
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_CARVANHA"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
                 "species": "SPECIES_CLAUNCHER"
               },
               {
-                "min_level": 24,
-                "max_level": 30,
+                "min_level": 15,
+                "max_level": 22,
                 "species": "SPECIES_SKRELP"
               },
               {
-                "min_level": 26,
-                "max_level": 30,
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_MAREANIE"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
                 "species": "SPECIES_DRATINI"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_PALMERA_BEACH",
+          "base_label": "gPalmera_Beach_Evening",
+          "land_mons": {
+            "encounter_rate": 15,
+            "mons": [
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_SALANDIT"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_SANDYGAST"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_SANDILE"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_SLOWPOKE"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_STARYU"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_CRABRAWLER"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_CARVANHA_ETERNIA"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_ELEKID"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_CHIMCHAR_ETERNIA"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_BELDUM_ETERNIA"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_GIBLE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_PALMERA_BEACH",
+          "base_label": "gPalmera_Beach_Night",
+          "land_mons": {
+            "encounter_rate": 15,
+            "mons": [
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_SALANDIT"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_SANDYGAST"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_SANDILE"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_SLOWPOKE"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_STARYU"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_CRABRAWLER"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_CARVANHA_ETERNIA"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_ELEKID"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_CHIMCHAR_ETERNIA"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_BELDUM_ETERNIA"
+              },
+              {
+                "min_level": 14,
+                "max_level": 18,
+                "species": "SPECIES_GIBLE"
               }
             ]
           }
@@ -793,27 +1345,27 @@
             "mons": [
               {
                 "min_level": 15,
-                "max_level": 20,
-                "species": "SPECIES_WINGULL"
-              },
-              {
-                "min_level": 15,
-                "max_level": 20,
+                "max_level": 22,
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 16,
-                "max_level": 21,
+                "min_level": 15,
+                "max_level": 22,
                 "species": "SPECIES_FINNEON"
               },
               {
-                "min_level": 18,
+                "min_level": 15,
                 "max_level": 22,
                 "species": "SPECIES_MAREANIE"
               },
               {
-                "min_level": 22,
-                "max_level": 26,
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_WAILMER_ETERNIA"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
                 "species": "SPECIES_LAPRAS"
               }
             ]
@@ -822,53 +1374,53 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 8,
-                "max_level": 12,
+                "min_level": 15,
+                "max_level": 22,
                 "species": "SPECIES_MAGIKARP"
               },
               {
-                "min_level": 8,
-                "max_level": 12,
-                "species": "SPECIES_KRABBY"
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_FINNEON"
               },
               {
-                "min_level": 14,
-                "max_level": 20,
-                "species": "SPECIES_MAGIKARP"
-              },
-              {
-                "min_level": 14,
-                "max_level": 20,
+                "min_level": 15,
+                "max_level": 22,
                 "species": "SPECIES_CORPHISH"
               },
               {
-                "min_level": 14,
-                "max_level": 20,
+                "min_level": 15,
+                "max_level": 22,
                 "species": "SPECIES_SHELLDER"
               },
               {
-                "min_level": 24,
-                "max_level": 30,
-                "species": "SPECIES_CARVANHA"
-              },
-              {
-                "min_level": 24,
-                "max_level": 30,
+                "min_level": 15,
+                "max_level": 22,
                 "species": "SPECIES_HORSEA"
               },
               {
-                "min_level": 24,
-                "max_level": 30,
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_CARVANHA"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
                 "species": "SPECIES_CLAUNCHER"
               },
               {
-                "min_level": 24,
-                "max_level": 30,
+                "min_level": 15,
+                "max_level": 22,
                 "species": "SPECIES_SKRELP"
               },
               {
-                "min_level": 26,
-                "max_level": 30,
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_MAREANIE"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
                 "species": "SPECIES_DRATINI"
               }
             ]

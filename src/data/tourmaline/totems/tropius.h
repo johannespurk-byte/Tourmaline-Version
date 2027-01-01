@@ -3,9 +3,10 @@
 {
     // ==== 1. WO ES STEHT
     NAME("Totem Tropius", "Totem-Tropius"),
-    .places = { { MAP_MOSSGROVE_TRIAL_WOODS, 8, 37 } }, // Dickicht im Südwesten des BLÜTENWALDS
+    // Zurzeit auf keiner Karte: Auf der Insel gibt es nur das Haupt-Totem. Für eine spätere Prüfung hier den Ort eintragen:
+    // .places = { { MAP_..., x, y } },
     .look = BOSS_LOOK_POKEMON,
-    .minBadges = 1,               // erst nach der Prüfung und der ARENA zu sehen
+    .minBadges = 1,
 
     // ==== 2. DAS POKÉMON
     .species = SPECIES_TROPIUS,

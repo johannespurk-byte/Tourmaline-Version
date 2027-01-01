@@ -2,7 +2,7 @@
 
 	.align 2
 gTourmalineDialogueDeCount::
-	.4byte 1536
+	.4byte 1538
 gTourmalineDialogueDe::
 	.4byte BattleColosseum_2P_Text_TakePlaceStartBattle_DE
 	.4byte BerryTree_Text_APokemonAppeared_DE
@@ -164,6 +164,7 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Coast_Text_OlafAfter_DE
 	.4byte CoraliaIsle_Coast_Text_OlafDefeat_DE
 	.4byte CoraliaIsle_Coast_Text_OlafIntro_DE
+	.4byte CoraliaIsle_Coast_Text_OlafRod_DE
 	.4byte CoraliaIsle_Coast_Text_OldMan_DE
 	.4byte CoraliaIsle_Coast_Text_Page4_DE
 	.4byte CoraliaIsle_Coast_Text_Page4Found_DE
@@ -1023,6 +1024,7 @@ gTourmalineDialogueDe::
 	.4byte Palmera_Beach_Text_PedroAfter_DE
 	.4byte Palmera_Beach_Text_PedroDefeat_DE
 	.4byte Palmera_Beach_Text_PedroIntro_DE
+	.4byte Palmera_Beach_Text_PedroRod_DE
 	.4byte Palmera_Beach_Text_Pelipper_DE
 	.4byte Palmera_Beach_Text_RicoAfter_DE
 	.4byte Palmera_Beach_Text_RicoDefeat_DE
@@ -2475,6 +2477,14 @@ CoraliaIsle_Coast_Text_OlafDefeat_DE:
 CoraliaIsle_Coast_Text_OlafIntro_DE:
 	.string "Pssst! Du verscheuchst mir die… Na gut,\n"
 	.string "dann kämpfen wir eben!$"
+
+CoraliaIsle_Coast_Text_OlafRod_DE:
+	.string "Du hast eine ruhige Hand! Meine erste\n"
+	.string "ANGEL habe ich noch. Nimm sie, sie\l"
+	.string "braucht jemanden mit Geduld.\p"
+	.string "Halt sie einfach ins Wasser. Im Meer\n"
+	.string "beißt etwas anderes an als in einem\l"
+	.string "See.$"
 
 CoraliaIsle_Coast_Text_OldMan_DE:
 	.string "Als ich jung war, hatte ich hier einen\n"
@@ -7150,6 +7160,12 @@ Palmera_Beach_Text_PedroDefeat_DE:
 Palmera_Beach_Text_PedroIntro_DE:
 	.string "Was hier anbeißt, ist giftig, bewaffnet\n"
 	.string "oder ein Drache. Willst du mal sehen?$"
+
+Palmera_Beach_Text_PedroRod_DE:
+	.string "Wer MICH an Land zieht, hat etwas\n"
+	.string "Besseres verdient als einen Stock mit\l"
+	.string "Schnur. Hier, meine gute! Damit kommst\l"
+	.string "du tiefer.$"
 
 Palmera_Beach_Text_Pelipper_DE:
 	.string "PELIPPER: Peliii!\p"

@@ -70,31 +70,31 @@ SafariZone_EventScript_PokeblockPresent::
 	end
 
 SafariZone_Text_WouldYouLikeToExit:
-	tm_de 1092
+	tm_de 1094
 	.string "Would you like to exit the SAFARI\n"
 	.string "ZONE right now?$"
 
 SafariZone_Text_TimesUp:
-	tm_de 1091
+	tm_de 1093
 	.string "Ding-dong! Time's up!\n"
 	.string "Your SAFARI Game is over.$"
 
 SafariZone_Text_OutOfBalls:
-	tm_de 1087
+	tm_de 1089
 	.string "You've run out of SAFARI BALLS.\n"
 	.string "Your SAFARI Game is over.$"
 
 SafariZone_Text_PlacePokeblockOnFeeder:
-	tm_de 1088
+	tm_de 1090
 	.string "Would you like to place a {POKEBLOCK}\n"
 	.string "on the {POKEBLOCK} FEEDER?$"
 
 SafariZone_Text_PokeblockStillHere:
-	tm_de 1089
+	tm_de 1091
 	.string "The {STR_VAR_1} you left\n"
 	.string "before is still here.$"
 
 SafariZone_Text_PokeblockWasPlaced:
-	tm_de 1090
+	tm_de 1092
 	.string "The {STR_VAR_1} was placed\n"
 	.string "on the {POKEBLOCK} FEEDER.$"

@@ -3,7 +3,8 @@
 {
     // ==== 1. WO ES STEHT
     NAME("Totem Ampharos", "Totem-Ampharos"),
-    .places = { { MAP_CORALIA_ISLE_COAST, 39, 15 } }, // hinter dem LEUCHTTURM
+    // Zurzeit auf keiner Karte: Auf der Insel gibt es nur das Haupt-Totem. Für eine spätere Prüfung hier den Ort eintragen:
+    // .places = { { MAP_..., x, y } },
     .look = BOSS_LOOK_POKEMON,
     .minBadges = 2,
     .showLocked = TRUE,

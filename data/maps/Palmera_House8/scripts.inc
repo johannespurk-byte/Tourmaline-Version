@@ -29,7 +29,7 @@ Palmera_House8_EventScript_Buizel::
 	end
 
 Palmera_House8_Text_Belt:
-	tm_de 1045
+	tm_de 1047
 	.string "A hundred push-ups on the\n"
 	.string "surfboard, every morning! In the\l"
 	.string "surf!\p"
@@ -37,11 +37,11 @@ Palmera_House8_Text_Belt:
 	.string "you'll need this!$"
 
 Palmera_House8_Text_BeltAfter:
-	tm_de 1046
+	tm_de 1048
 	.string "I've never eaten one of those\n"
 	.string "myself. That would be cheating!$"
 
 Palmera_House8_Text_Buizel:
-	tm_de 1047
+	tm_de 1049
 	.string "BUIZEL: Bui-bui!\p"
 	.string "Its tails spin like a propeller.$"

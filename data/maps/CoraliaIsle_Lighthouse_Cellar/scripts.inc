@@ -87,12 +87,12 @@ CoraliaIsle_Lighthouse_Cellar_Movement_M2:
 	step_end
 
 CoraliaIsle_Lighthouse_Cellar_Text_LinneaFound:
-	tm_de 330
+	tm_de 331
 	.string "{PLAYER}! I've found him! He's\n"
 	.string "fine. A little dusty, but fine!$"
 
 CoraliaIsle_Lighthouse_Cellar_Text_OleThanks:
-	tm_de 336
+	tm_de 337
 	.string "So you're the one who made my light\n"
 	.string "gentle again! I felt it, even down\l"
 	.string "here.\p"
@@ -102,7 +102,7 @@ CoraliaIsle_Lighthouse_Cellar_Text_OleThanks:
 	.string "you, {PLAYER}!$"
 
 CoraliaIsle_Lighthouse_Cellar_Text_OleTells:
-	tm_de 335
+	tm_de 336
 	.string "They were so polite! They even\n"
 	.string "brought cake. TEAM LICHT, they\l"
 	.string "said, wants to drive the darkness\l"
@@ -114,12 +114,12 @@ CoraliaIsle_Lighthouse_Cellar_Text_OleTells:
 	.string "they asked about the old sea chart.$"
 
 CoraliaIsle_Lighthouse_Cellar_Text_LinneaChart:
-	tm_de 329
+	tm_de 330
 	.string "The sea chart? But it's hanging in\n"
 	.string "PROF. CEDAR's LAB!$"
 
 CoraliaIsle_Lighthouse_Cellar_Text_OleStone:
-	tm_de 334
+	tm_de 335
 	.string "It shows the way across the sea to\n"
 	.string "ETERNIA, and eighteen signs nobody\l"
 	.string "can read any more. If they want\l"
@@ -132,30 +132,30 @@ CoraliaIsle_Lighthouse_Cellar_Text_OleStone:
 	.string "would love it. Take it!$"
 
 CoraliaIsle_Lighthouse_Cellar_Text_OleGives:
-	tm_de 332
+	tm_de 333
 	.string "And this is for you. I ground it\n"
 	.string "myself, from the glass of the very\l"
 	.string "first lamp.$"
 
 CoraliaIsle_Lighthouse_Cellar_Text_OleLens:
-	tm_de 333
+	tm_de 334
 	.string "If a POKéMON looks through it, its\n"
 	.string "moves hit their target more often.$"
 
 CoraliaIsle_Lighthouse_Cellar_Text_LinneaRuns:
-	tm_de 331
+	tm_de 332
 	.string "I'll take OLE upstairs and then run\n"
 	.string "to the PROF! Come after me,\l"
 	.string "{PLAYER}!$"
 
 CoraliaIsle_Lighthouse_Cellar_Text_Basin:
-	tm_de 327
+	tm_de 328
 	.string "Two little lights are glowing deep\n"
 	.string "down in the water.\p"
 	.string "CHINCHOU: Chinchooou!$"
 
 CoraliaIsle_Lighthouse_Cellar_Text_Crate:
-	tm_de 328
+	tm_de 329
 	.string "“POTATOES. NOT FOR VOLBEAT!”\p"
 	.string "Somebody has nibbled at the corner\n"
 	.string "anyway.$"

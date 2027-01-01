@@ -116,14 +116,23 @@ Palmera_Beach_EventScript_Marisol::
 	msgbox Palmera_Beach_Text_MarisolAfter, MSGBOX_AUTOCLOSE
 	end
 
-Palmera_Beach_EventScript_Pedro::
-	trainerbattle_single TRAINER_PALMERA_PEDRO, Palmera_Beach_Text_PedroIntro, Palmera_Beach_Text_PedroDefeat
-	msgbox Palmera_Beach_Text_PedroAfter, MSGBOX_AUTOCLOSE
-	end
-
 Palmera_Beach_EventScript_Jaro::
 	trainerbattle_single TRAINER_PALMERA_JARO, Palmera_Beach_Text_JaroIntro, Palmera_Beach_Text_JaroDefeat
 	msgbox Palmera_Beach_Text_JaroAfter, MSGBOX_AUTOCLOSE
+	end
+
+Palmera_Beach_EventScript_Pedro::
+	trainerbattle_single TRAINER_PALMERA_PEDRO, Palmera_Beach_Text_PedroIntro, Palmera_Beach_Text_PedroDefeat
+	goto_if_set FLAG_RECEIVED_GOOD_ROD, Palmera_Beach_EventScript_PedroAfter
+	lock
+	faceplayer
+	msgbox Palmera_Beach_Text_PedroRod, MSGBOX_DEFAULT
+	giveitem ITEM_GOOD_ROD
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_GOOD_ROD
+Palmera_Beach_EventScript_PedroAfter::
+	msgbox Palmera_Beach_Text_PedroAfter, MSGBOX_AUTOCLOSE
+	release
 	end
 
 Palmera_Beach_EventScript_Stand::
@@ -197,14 +206,14 @@ Palmera_Beach_EventScript_Fire::
 	end
 
 Palmera_Beach_Text_LinneaArrived:
-	tm_de 1011
+	tm_de 1012
 	.string "Land ho! {PLAYER}, that's it! The\n"
 	.string "mainland of ETERNIA!\p"
 	.string "Smell that! Salt, coconut and…\n"
 	.string "fried noodles!$"
 
 Palmera_Beach_Text_CorvinArrived:
-	tm_de 1000
+	tm_de 1001
 	.string "The village behind the beach is\n"
 	.string "PALMERA. According to my notes, it\l"
 	.string "has the second GYM.\p"
@@ -213,167 +222,174 @@ Palmera_Beach_Text_CorvinArrived:
 	.string "minutes.$"
 
 Palmera_Beach_Text_LinneaRace:
-	tm_de 1012
+	tm_de 1013
 	.string "You wrote that down?! Just you\n"
 	.string "wait!\p"
 	.string "The last one at the GYM pays for\n"
 	.string "the noodles!$"
 
 Palmera_Beach_Text_CorvinSighs:
-	tm_de 1001
+	tm_de 1002
 	.string "…I don't race.\p"
 	.string "…But I'm certainly not paying for\n"
 	.string "the noodles, either.$"
 
 Palmera_Beach_Text_BackHome:
-	tm_de 996
+	tm_de 997
 	.string "Ahoy, {PLAYER}! Are you homesick?\p"
 	.string "Shall I take you back to CORALIA\n"
 	.string "ISLE?$"
 
 Palmera_Beach_Text_AllAboard:
-	tm_de 995
+	tm_de 996
 	.string "All aboard! Cast off!$"
 
 Palmera_Beach_Text_StayHere:
-	tm_de 1027
+	tm_de 1029
 	.string "All right. The boat stays here.$"
 
 Palmera_Beach_Text_LeniIntro:
-	tm_de 1009
+	tm_de 1010
 	.string "This is my beach! Whoever wants to\n"
 	.string "cross it has to battle!$"
 
 Palmera_Beach_Text_LeniDefeat:
-	tm_de 1008
+	tm_de 1009
 	.string "Boo! You trampled my castle!$"
 
 Palmera_Beach_Text_LeniAfter:
-	tm_de 1007
+	tm_de 1008
 	.string "Okay, you may use my beach. But\n"
 	.string "only the left half!$"
 
 Palmera_Beach_Text_RicoIntro:
-	tm_de 1022
+	tm_de 1024
 	.string "I swam here from CORALIA ISLE! And\n"
 	.string "I still have breath for a battle!$"
 
 Palmera_Beach_Text_RicoDefeat:
-	tm_de 1021
+	tm_de 1023
 	.string "…Now I'm out of breath.$"
 
 Palmera_Beach_Text_RicoAfter:
-	tm_de 1020
+	tm_de 1022
 	.string "Next time I'll take the boat. Don't\n"
 	.string "tell anyone!$"
 
 Palmera_Beach_Text_MarisolIntro:
-	tm_de 1015
+	tm_de 1016
 	.string "I dance with my POKéMON at every\n"
 	.string "sunset. You're a bit early, but\l"
 	.string "let's dance!$"
 
 Palmera_Beach_Text_MarisolDefeat:
-	tm_de 1014
+	tm_de 1015
 	.string "You're stepping on my toes!$"
 
 Palmera_Beach_Text_MarisolAfter:
-	tm_de 1013
+	tm_de 1014
 	.string "ORICORIO changes its dance with\n"
 	.string "every nectar. Mine likes the fiery\l"
 	.string "one best.$"
 
 Palmera_Beach_Text_PedroIntro:
-	tm_de 1018
+	tm_de 1019
 	.string "Everything that bites here is\n"
 	.string "poisonous, armed or a dragon. Want\l"
 	.string "to see?$"
 
 Palmera_Beach_Text_PedroDefeat:
-	tm_de 1017
+	tm_de 1018
 	.string "And you're a big fish, too!$"
 
+Palmera_Beach_Text_PedroRod:
+	tm_de 1020
+	.string "Whoever reels ME in has earned\n"
+	.string "something better than a stick with\l"
+	.string "a string. Here, my good one! It\l"
+	.string "gets deeper down.$"
+
 Palmera_Beach_Text_PedroAfter:
-	tm_de 1016
+	tm_de 1017
 	.string "In the evening we light the fire\n"
 	.string "and I tell them how big it was. It\l"
 	.string "gets bigger every evening.$"
 
 Palmera_Beach_Text_JaroIntro:
-	tm_de 1006
+	tm_de 1007
 	.string "On your way to the GYM? Then you\n"
 	.string "have to get past me first. I've\l"
 	.string "been training here for weeks!$"
 
 Palmera_Beach_Text_JaroDefeat:
-	tm_de 1005
+	tm_de 1006
 	.string "Weeks! All those weeks!$"
 
 Palmera_Beach_Text_JaroAfter:
-	tm_de 1004
+	tm_de 1005
 	.string "Doesn't matter. The GYM is closed\n"
 	.string "at the moment, anyway. I have time\l"
 	.string "to get better!$"
 
 Palmera_Beach_Text_Lifeguard:
-	tm_de 1010
+	tm_de 1011
 	.string "You can see the lighthouse of\n"
 	.string "CORALIA from up there at night.\l"
 	.string "It's been burning brightly again\l"
 	.string "since yesterday!$"
 
 Palmera_Beach_Text_Boy:
-	tm_de 997
+	tm_de 998
 	.string "I'm digging for a treasure! So far\n"
 	.string "I've found: a spoon, a KRABBY, the\l"
 	.string "same KRABBY again.$"
 
 Palmera_Beach_Text_Customer:
-	tm_de 1002
+	tm_de 1003
 	.string "In the tall grass between the\n"
 	.string "dunes, POKéMON are roaming that you\l"
 	.string "won't find on your isle!$"
 
 Palmera_Beach_Text_Slowpoke:
-	tm_de 1025
+	tm_de 1027
 	.string "SLOWPOKE: …\p"
 	.string "…\p"
 	.string "…Slow?$"
 
 Palmera_Beach_Text_Pelipper:
-	tm_de 1019
+	tm_de 1021
 	.string "PELIPPER: Peliii!\p"
 	.string "Something is moving inside its\n"
 	.string "beak.$"
 
 Palmera_Beach_Text_Stand:
-	tm_de 1026
+	tm_de 1028
 	.string "Ice cream and cold drinks! What\n"
 	.string "would you like?$"
 
 Palmera_Beach_Text_SignPier:
-	tm_de 1024
+	tm_de 1026
 	.string "PIER OF PALMERA\p"
 	.string "Boats to CORALIA ISLE$"
 
 Palmera_Beach_Text_SignBeach:
-	tm_de 1023
+	tm_de 1025
 	.string "PALMERA BEACH\p"
 	.string "EAST: PALMERA$"
 
 Palmera_Beach_Text_Castle:
-	tm_de 999
+	tm_de 1000
 	.string "A sand castle with a tiny flag. On\n"
 	.string "it, it says: “LENI's castle! Hands\l"
 	.string "off!”$"
 
 Palmera_Beach_Text_Canoe:
-	tm_de 998
+	tm_de 999
 	.string "A canoe, carved from a single\n"
 	.string "trunk. Yellow shells shine along\l"
 	.string "its side.$"
 
 Palmera_Beach_Text_Fire:
-	tm_de 1003
+	tm_de 1004
 	.string "The ashes are still warm. It smells\n"
 	.string "of grilled fish.$"

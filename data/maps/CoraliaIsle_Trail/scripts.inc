@@ -398,7 +398,7 @@ CoraliaIsle_Trail_EventScript_StumpText::
 	end
 
 CoraliaIsle_Trail_Text_Trace:
-	tm_de 647
+	tm_de 648
 	.string "The METER beeps! The rings of the\n"
 	.string "tree are all light. Only the\l"
 	.string "outermost one is black as coal.\p"
@@ -407,7 +407,7 @@ CoraliaIsle_Trail_Text_Trace:
 	.string "stopped within one night.”$"
 
 CoraliaIsle_Trail_Text_SkittyLost:
-	tm_de 645
+	tm_de 646
 	.string "{TM_NAME}SKITTY: Meeeow…\p"
 	.string "It's pressing itself against the\n"
 	.string "stump and trembling. All around it,\l"
@@ -415,7 +415,7 @@ CoraliaIsle_Trail_Text_SkittyLost:
 	.string "Show it the way home?$"
 
 CoraliaIsle_Trail_Text_SkittyGoes:
-	tm_de 644
+	tm_de 645
 	.string "{TM_NAME}SKITTY: Meow!\p"
 	.string "Your POKéMON sniffs at it and shows\n"
 	.string "it the path. SKITTY dashes off\l"
@@ -423,12 +423,12 @@ CoraliaIsle_Trail_Text_SkittyGoes:
 	.string "tail!$"
 
 CoraliaIsle_Trail_Text_CircleHere:
-	tm_de 622
+	tm_de 623
 	.string "{PLAYER}! Come here. And watch\n"
 	.string "where you step.$"
 
 CoraliaIsle_Trail_Text_CircleGrey:
-	tm_de 621
+	tm_de 622
 	.string "Look at the grass. In this circle,\n"
 	.string "not a single flower is left. No\l"
 	.string "beetle, no blossom, not even the\l"
@@ -437,7 +437,7 @@ CoraliaIsle_Trail_Text_CircleGrey:
 	.string "there were flowers here yesterday.$"
 
 CoraliaIsle_Trail_Text_CircleMeasure:
-	tm_de 624
+	tm_de 625
 	.string "Three steps across, perfectly\n"
 	.string "round. As if something had stood\l"
 	.string "here and looked down at the\l"
@@ -445,26 +445,26 @@ CoraliaIsle_Trail_Text_CircleMeasure:
 	.string "At three o'clock, I bet.$"
 
 CoraliaIsle_Trail_Text_CircleStarter:
-	tm_de 626
+	tm_de 627
 	.string "Your POKéMON sniffs at the bare\n"
 	.string "grass, trembles… and then steps\l"
 	.string "right into the middle!$"
 
 CoraliaIsle_Trail_Text_CircleBloom:
-	tm_de 620
+	tm_de 621
 	.string "…What?\p"
 	.string "They're blooming. All of them. At\n"
 	.string "once.$"
 
 CoraliaIsle_Trail_Text_CircleKing:
-	tm_de 623
+	tm_de 624
 	.string "A king with flowers around him, you\n"
 	.string "said in the LAB. I thought you had\l"
 	.string "made that up.\p"
 	.string "I don't think so any more.$"
 
 CoraliaIsle_Trail_Text_CircleSecret:
-	tm_de 625
+	tm_de 626
 	.string "Don't tell LINNEA, all right? She'd\n"
 	.string "be frightened, and then she'd\l"
 	.string "pretend she wasn't.\p"
@@ -472,18 +472,18 @@ CoraliaIsle_Trail_Text_CircleSecret:
 	.string "comes back, I want you to be awake.$"
 
 CoraliaIsle_Trail_Text_Page2Here:
-	tm_de 642
+	tm_de 643
 	.string "There's a hole between the roots of\n"
 	.string "the stump. And in the hole, there's\l"
 	.string "a page!$"
 
 CoraliaIsle_Trail_Text_Page2Found:
-	tm_de 641
+	tm_de 642
 	.string "{PLAYER} found page 2 of an old LOG\n"
 	.string "BOOK!$"
 
 CoraliaIsle_Trail_Text_Page2:
-	tm_de 640
+	tm_de 641
 	.string "“LOG BOOK, third night. From the\n"
 	.string "crack between the halves, colours\l"
 	.string "came flying. I counted eighteen of\l"
@@ -496,96 +496,96 @@ CoraliaIsle_Trail_Text_Page2:
 	.string "the sea.”$"
 
 CoraliaIsle_Trail_Text_JonasIntro:
-	tm_de 633
+	tm_de 634
 	.string "Stop! This is my forest!\p"
 	.string "…Well, at least up to that tree\n"
 	.string "there.$"
 
 CoraliaIsle_Trail_Text_JonasDefeat:
-	tm_de 632
+	tm_de 633
 	.string "Okay, okay. It's your forest, too.$"
 
 CoraliaIsle_Trail_Text_JonasAfter:
-	tm_de 631
+	tm_de 632
 	.string "You can see the wild POKéMON here!\n"
 	.string "If you don't want to battle, just\l"
 	.string "walk around them.$"
 
 CoraliaIsle_Trail_Text_MiraIntro:
-	tm_de 639
+	tm_de 640
 	.string "BUNEARY and I are the cutest team\n"
 	.string "on the isle. Prove me wrong!$"
 
 CoraliaIsle_Trail_Text_MiraDefeat:
-	tm_de 638
+	tm_de 639
 	.string "Your team is pretty cute, too!$"
 
 CoraliaIsle_Trail_Text_MiraAfter:
-	tm_de 637
+	tm_de 638
 	.string "BUNEARY rolls up one ear when it's\n"
 	.string "sad. Oh no, it's rolling up both!$"
 
 CoraliaIsle_Trail_Text_BennoIntro:
-	tm_de 619
+	tm_de 620
 	.string "Don't move! There's a bug on your\n"
 	.string "shoulder!\p"
 	.string "Ha! Just kidding. Battle!$"
 
 CoraliaIsle_Trail_Text_BennoDefeat:
-	tm_de 618
+	tm_de 619
 	.string "That really bugs me!$"
 
 CoraliaIsle_Trail_Text_BennoAfter:
-	tm_de 617
+	tm_de 618
 	.string "COMBEE love the flowers here. In\n"
 	.string "the evening, you can hear them\l"
 	.string "humming all the way to MOSSGROVE.$"
 
 CoraliaIsle_Trail_Text_LeonieIntro:
-	tm_de 636
+	tm_de 637
 	.string "I've got sandwiches, a blanket and\n"
 	.string "time for a battle!$"
 
 CoraliaIsle_Trail_Text_LeonieDefeat:
-	tm_de 635
+	tm_de 636
 	.string "And now I'm hungry!$"
 
 CoraliaIsle_Trail_Text_LeonieAfter:
-	tm_de 634
+	tm_de 635
 	.string "Never eat mushrooms you don't know!\n"
 	.string "Mine was a SHROOMISH. It was not\l"
 	.string "amused.$"
 
 CoraliaIsle_Trail_Text_HannesIntro:
-	tm_de 630
+	tm_de 631
 	.string "Nobody gets to MOSSGROVE without\n"
 	.string "passing me! Ho, ho!$"
 
 CoraliaIsle_Trail_Text_HannesDefeat:
-	tm_de 629
+	tm_de 630
 	.string "You're solid as a rock!$"
 
 CoraliaIsle_Trail_Text_HannesAfter:
-	tm_de 628
+	tm_de 629
 	.string "Follow the path, then you're there.\n"
 	.string "Have a look at the herb shop. It\l"
 	.string "works wonders for sore feet!$"
 
 CoraliaIsle_Trail_Text_Girl:
-	tm_de 627
+	tm_de 628
 	.string "Something glitters up there, above\n"
 	.string "the waterfall!\p"
 	.string "You'd have to swim across the lake\n"
 	.string "and climb up the waterfall…$"
 
 CoraliaIsle_Trail_Text_SignMossgrove:
-	tm_de 643
+	tm_de 644
 	.string "INLAND PATH\p"
 	.string "EAST: MOSSGROVE\p"
 	.string "SOUTH: CORALIA ISLE$"
 
 CoraliaIsle_Trail_Text_Stump:
-	tm_de 646
+	tm_de 647
 	.string "A tree stump. You count the rings…\n"
 	.string "38, 39…\p"
 	.string "And you've lost count.$"

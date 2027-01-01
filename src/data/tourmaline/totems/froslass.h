@@ -3,7 +3,8 @@
 {
     // ==== 1. WO ES STEHT
     NAME("Totem Froslass", "Totem-Frosdedje"),
-    .places = { { MAP_CORALIA_ISLE_TRAIL, 54, 14 } }, // im kalten Nebel des Wasserfalls
+    // Zurzeit auf keiner Karte: Auf der Insel gibt es nur das Haupt-Totem. Für eine spätere Prüfung hier den Ort eintragen:
+    // .places = { { MAP_..., x, y } },
     .look = BOSS_LOOK_POKEMON,
     .minBadges = 5,
     .showLocked = TRUE,

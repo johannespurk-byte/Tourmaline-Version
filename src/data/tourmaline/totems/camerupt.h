@@ -3,7 +3,8 @@
 {
     // ==== 1. WO ES STEHT
     NAME("Totem Camerupt", "Totem-Camerupt"),
-    .places = { { MAP_CORALIA_ISLE_WEST_BEACH, 19, 9 } }, // heißer Sand am Weststrand, neben dem Boot
+    // Zurzeit auf keiner Karte: Auf der Insel gibt es nur das Haupt-Totem. Für eine spätere Prüfung hier den Ort eintragen:
+    // .places = { { MAP_..., x, y } },
     .look = BOSS_LOOK_POKEMON,
     .minBadges = 4,
     .showLocked = TRUE,

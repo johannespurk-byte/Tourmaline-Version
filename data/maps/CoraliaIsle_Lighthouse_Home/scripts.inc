@@ -220,37 +220,37 @@ CoraliaIsle_Lighthouse_Home_EventScript_Kitchen::
 	end
 
 CoraliaIsle_Lighthouse_Home_Text_Hat:
-	tm_de 395
+	tm_de 396
 	.string "An old top hat hangs on a hook. A\n"
 	.string "little card is stuck to it: “Found\l"
 	.string "on the beach. Whose is it?”\p"
 	.string "…Did it just move?$"
 
 CoraliaIsle_Lighthouse_Home_Text_HatMoves:
-	tm_de 397
+	tm_de 398
 	.string "GASTLY: Gaaastly!\p"
 	.string "It's finally found its hat, and\n"
 	.string "it's not going to share it!$"
 
 CoraliaIsle_Lighthouse_Home_Text_HatEmpty:
-	tm_de 396
+	tm_de 397
 	.string "The hat hangs on its hook. Without\n"
 	.string "its ghost, it looks a little\l"
 	.string "lonely.$"
 
 CoraliaIsle_Lighthouse_Home_Text_Bed:
-	tm_de 382
+	tm_de 383
 	.string "OLE's bed is freshly made. He\n"
 	.string "surely won't mind.\p"
 	.string "Rest for a while?$"
 
 CoraliaIsle_Lighthouse_Home_Text_Rested:
-	tm_de 400
+	tm_de 401
 	.string "You and your POKéMON have had a\n"
 	.string "good rest!$"
 
 CoraliaIsle_Lighthouse_Home_Text_LogBook:
-	tm_de 399
+	tm_de 400
 	.string "“LOG BOOK OF THE LIGHTHOUSE”\p"
 	.string "“Every evening, I hoist my four\n"
 	.string "flags. The bolt of the stairs hangs\l"
@@ -264,57 +264,57 @@ CoraliaIsle_Lighthouse_Home_Text_LogBook:
 	.string "it stays the whole night.”$"
 
 CoraliaIsle_Lighthouse_Home_Text_FlagBlue:
-	tm_de 383
+	tm_de 384
 	.string "A cord with a rolled-up BLUE flag.\n"
 	.string "Hoist it?$"
 
 CoraliaIsle_Lighthouse_Home_Text_FlagGold:
-	tm_de 384
+	tm_de 385
 	.string "A cord with a rolled-up YELLOW\n"
 	.string "flag. Hoist it?$"
 
 CoraliaIsle_Lighthouse_Home_Text_FlagRed:
-	tm_de 386
+	tm_de 387
 	.string "A cord with a rolled-up RED flag.\n"
 	.string "Hoist it?$"
 
 CoraliaIsle_Lighthouse_Home_Text_FlagWhite:
-	tm_de 387
+	tm_de 388
 	.string "A cord with a rolled-up WHITE flag.\n"
 	.string "Hoist it?$"
 
 CoraliaIsle_Lighthouse_Home_Text_WrongFlag:
-	tm_de 402
+	tm_de 403
 	.string "Something clacks behind the wall,\n"
 	.string "and all the flags come down again.\p"
 	.string "That was the wrong order.$"
 
 CoraliaIsle_Lighthouse_Home_Text_FlagIsUp:
-	tm_de 385
+	tm_de 386
 	.string "This flag is already up.$"
 
 CoraliaIsle_Lighthouse_Home_Text_FlagsDone:
-	tm_de 388
+	tm_de 389
 	.string "All four flags are up. They flutter\n"
 	.string "a little in the draught.$"
 
 CoraliaIsle_Lighthouse_Home_Text_FlagsSolved:
-	tm_de 389
+	tm_de 390
 	.string "Blue, yellow, red, white. The cords\n"
 	.string "tighten, and the bolt slides back!\p"
 	.string "The way up is open!$"
 
 CoraliaIsle_Lighthouse_Home_Text_GateClosed:
-	tm_de 390
+	tm_de 391
 	.string "A gate with a heavy bolt. Four thin\n"
 	.string "cords run from it to the wall.$"
 
 CoraliaIsle_Lighthouse_Home_Text_GateOpen:
-	tm_de 391
+	tm_de 392
 	.string "The way up is open!$"
 
 CoraliaIsle_Lighthouse_Home_Text_Shelf:
-	tm_de 401
+	tm_de 402
 	.string "“1000 Knots for Beginners”, “The\n"
 	.string "Sea and I”, “The Loneliest Light in\l"
 	.string "the World”…\p"
@@ -322,12 +322,12 @@ CoraliaIsle_Lighthouse_Home_Text_Shelf:
 	.string "Somebody has been searching here.$"
 
 CoraliaIsle_Lighthouse_Home_Text_Kitchen:
-	tm_de 398
+	tm_de 399
 	.string "One plate, one cup… and a tiny bowl\n"
 	.string "that says “VOLBEAT”.$"
 
 CoraliaIsle_Lighthouse_Home_Text_GruntIntro:
-	tm_de 394
+	tm_de 395
 	.string "Flags! Four of them! Hoisted in the\n"
 	.string "right order, and the old man is\l"
 	.string "keeping it a secret!\p"
@@ -336,11 +336,11 @@ CoraliaIsle_Lighthouse_Home_Text_GruntIntro:
 	.string "and I'm the clever one!$"
 
 CoraliaIsle_Lighthouse_Home_Text_GruntDefeat:
-	tm_de 393
+	tm_de 394
 	.string "Then I'm the second cleverest…$"
 
 CoraliaIsle_Lighthouse_Home_Text_GruntAfter:
-	tm_de 392
+	tm_de 393
 	.string "The others climbed up outside, with\n"
 	.string "a rope. I'm afraid of heights.\p"
 	.string "A log book? Which log book?$"

@@ -103,6 +103,25 @@ def battle(name, trainer):
 ''' % (name, trainer, name, name, name)
 
 
+def angler(name, trainer, rod):
+    """a fisherman who gives one of his rods to whoever has beaten him"""
+    return '''
+@@_EventScript_%(n)s::
+	trainerbattle_single TRAINER_ISLE_%(t)s, @@_Text_%(n)sIntro, @@_Text_%(n)sDefeat
+	goto_if_set FLAG_RECEIVED_%(r)s_ROD, @@_EventScript_%(n)sAfter
+	lock
+	faceplayer
+	msgbox @@_Text_%(n)sRod, MSGBOX_DEFAULT
+	giveitem ITEM_%(r)s_ROD
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_%(r)s_ROD
+@@_EventScript_%(n)sAfter::
+	msgbox @@_Text_%(n)sAfter, MSGBOX_AUTOCLOSE
+	release
+	end
+''' % dict(n=name, t=trainer, r=rod)
+
+
 def present(script, flag, item, n):
     return '''
 @@_EventScript_%(s)s::
@@ -529,13 +548,15 @@ write_scripts(COAST, r'''
 	setflag FLAG_TEMP_HIDE_LICHT
 	call @@_EventScript_ShowRivals
 ''' + quests.COAST_TRANSITION + r'''	end
-''' + quests.COAST_CODE + quests.letter_code(3) + quests.trace('TidePool', 3) + lighthouse.coast(world) + battle('Nele', 'NELE') + battle('Olaf', 'OLAF') + battle('Kai', 'KAI') + movements() + read('SignDunes', 'SignLighthouse') + stories.page('Boat', 4, 'Boat'), [
+''' + quests.COAST_CODE + quests.letter_code(3) + quests.trace('TidePool', 3) + lighthouse.coast(world) + battle('Nele', 'NELE') + angler('Olaf', 'OLAF', 'OLD') + battle('Kai', 'KAI') + movements() + read('SignDunes', 'SignLighthouse') + stories.page('Boat', 4, 'Boat'), [
 ] + lighthouse.COAST_TEXTS + stories.PAGE_4 + quests.COAST_TEXTS + quests.COAST_LETTER + quests.POOL_TEXTS + [
     ('NeleIntro', "My swim ring gives me super powers!", "Mein Schwimmring gibt mir Superkräfte!"),
     ('NeleDefeat', "It's losing air…", "Da geht die Luft raus…"),
     ('NeleAfter', "AZURILL and I float everywhere. Even in the bath tub!", "AZURILL und ich treiben überall. Sogar in der Badewanne!"),
     ('OlafIntro', "Shhh! You're scaring the… Oh well, then we'll battle!", "Pssst! Du verscheuchst mir die… Na gut, dann kämpfen wir eben!"),
     ('OlafDefeat', "And that was my best catch!", "Und das war mein bester Fang!"),
+    ('OlafRod', "You've got a calm hand! I still have my first ROD here. Take it, it needs somebody with patience.\\pJust hold it into the water. What bites here in the sea is different from what bites in a lake.",
+     "Du hast eine ruhige Hand! Meine erste ANGEL habe ich noch. Nimm sie, sie braucht jemanden mit Geduld.\\pHalt sie einfach ins Wasser. Im Meer beißt etwas anderes an als in einem See."),
     ('OlafAfter', "There's a lake in the woods to the north, with quite different fish. Its waterfall is so loud that you can't hear your rod!",
      "Im Wald im Norden gibt es einen See mit ganz anderen Fischen. Der Wasserfall dort ist so laut, dass man die Angel nicht hört!"),
     ('KaiIntro', "I've crossed every sea of ETERNIA! Show me what a landlubber can do!", "Ich habe jedes Meer von ETERNIA befahren! Zeig mal, was eine Landratte so kann!"),

@@ -18,7 +18,7 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 | Wer ist wer? | [10. Personen und offene Fragen](#10-personen-und-offene-fragen) |
 | Den Guide aktuell halten | [11. Für Entwickler](#11-für-entwickler) |
 
-**So weit geht das Spiel gerade:** Anfang bis PALMERA auf dem Festland, mit **einem Orden**. Alles, was mehr Orden braucht (siehe Raids und Totems), steht schon auf den Karten und wird mit den nächsten Arenen erreichbar.
+**So weit geht das Spiel gerade:** Anfang bis PALMERA auf dem Festland, mit **einem Orden**. Auf der Insel gibt es genau **ein Totem**, das Haupt-Totem im BLÜTENWALD. Die anderen 17 warten auf dem Festland.
 
 ## 1. Die Geschichte
 
@@ -79,7 +79,7 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 3. **Kampf gegen SERICA.** Der Kampf beginnt mit einem Klebenetz auf deiner Seite: Eingewechselte Pokémon werden langsamer. Feuer, Flug und Gestein helfen. Ihr Vivillon hat eine eigene **Phase**: Ist es angeschlagen, heilt es sich etwas und wird zäher oder schneller. Eine Mega-Entwicklung gibt es nur in Extrem.
 4. Belohnung: der **SEIDEN-ORDEN** (ZERSCHNEIDER geht außerhalb von Kämpfen) und **TM51 Seidenfalle**.
 
-**Neu mit dem 1. Orden:** die Raids Königin Honweisel (INSELPFAD) und Eternia-Stollrak (Lichtung im Süden von MOOSHAIN), Totem-Tropius und Totem-Gengar (beide im BLÜTENWALD, Gengar nur abends und nachts).
+**Neu mit dem 1. Orden:** die Raids Königin Honweisel (INSELPFAD) und Eternia-Stollrak (Lichtung im Süden von MOOSHAIN).
 
 **Freiwilliger Kampf: RABAN** (Nebenquest 3). Der alte Schnitzer in MOOSHAIN ist CORVINS Großvater und hat die ARENA früher geleitet. Mit dem Orden in der Tasche fordert er dich heraus (lauter alte Vögel, Signature Panzaeron). Belohnung: ein **Spitzer Schnabel**.
 
@@ -229,7 +229,7 @@ In den Etagen 1, 3 und 5 steht je ein Mitglied von TEAM LICHT.
 
 ## 3. Alle Trainer
 
-Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team. In Schwer haben Gegner das Level deines stärksten Pokémon, in Extrem eins mehr. Das letzte Pokémon eines Bosses ist seine Signature, in Extrem entwickelt sie sich mega. Bosse mit Phasen haben unter ihrer Tabelle eine zweite mit den **Besonderheiten im Kampf**.
+Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team, immer mit demselben Thema. Auch in **Normal** ist jede Attacke von Hand gewählt: Jedes Pokémon hat eine Aufgabe (zuschlagen, bremsen, heilen oder sich stärken). In Schwer haben Gegner das Level deines stärksten Pokémon, in Extrem eins mehr. Das letzte Pokémon eines Bosses ist seine Signature, in Extrem entwickelt sie sich mega. Bosse mit Phasen haben unter ihrer Tabelle eine zweite mit den **Besonderheiten im Kampf**.
 
 <!-- AUTO trainer -->
 #### INSEL CORALIA: das LABOR
@@ -259,21 +259,21 @@ Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team. In Schwer hab
 
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
-| **JONAS** | INSELPFAD | Normal | Hoothoot 7, Samurzel 8 |
-| **JONAS** | INSELPFAD | Schwer | Hoothoot 8, Eneco 8, Samurzel 9 (Sinelbeere) |
-| **JONAS** | INSELPFAD | Extrem | Hoothoot 9 (Krummlöffel), Eneco 9 (Seidenschal), Knilz 9 (Wundersaat), Samurzel 10 (Sinelbeere) |
-| **MIRA** | INSELPFAD | Normal | Eneco 8, Haspiror 9 |
-| **MIRA** | INSELPFAD | Schwer | Eneco 9, Marill 9, Haspiror 10 (Sinelbeere) |
-| **MIRA** | INSELPFAD | Extrem | Eneco 10 (Seidenschal), Marill 10 (Zauberwasser), Evoli 10 (Sinelbeere), Haspiror 11 (Pirsifbeere) |
-| **BENNO** | INSELPFAD | Normal | Tarundel 8, Mabula 9 |
-| **BENNO** | INSELPFAD | Schwer | Tarundel 9, Strawickl 9, Mabula 10 (Sinelbeere) |
-| **BENNO** | INSELPFAD | Extrem | Tarundel 10 (Silberstaub), Purmel 10 (Sinelbeere), Strawickl 10 (Pirsifbeere), Mabula 11 (Amrenabeere) |
-| **LEONIE** | INSELPFAD | Normal | Peppeck 9, Knilz 10 |
-| **LEONIE** | INSELPFAD | Schwer | Peppeck 10, Imantis 10, Knilz 11 (Sinelbeere) |
-| **LEONIE** | INSELPFAD | Extrem | Peppeck 11 (Seidenschal), Imantis 11 (Wundersaat), Bubungus 11 (Sinelbeere), Knilz 12 (Pirsifbeere) |
-| **HANNES** | INSELPFAD | Normal | Eternia-Klonkett 9, Machollo 9, Mampfaxo 10 |
-| **HANNES** | INSELPFAD | Schwer | Eternia-Klonkett 10, Kleinstein 10, Machollo 10, Mampfaxo 11 (Sinelbeere) |
-| **HANNES** | INSELPFAD | Extrem | Eternia-Klonkett 11 (Granitstein), Kleinstein 11 (Sinelbeere), Makuhita 11 (Schwarzgurt), Mampfaxo 12 (Pirsifbeere) |
+| **JONAS** | INSELPFAD | Normal | Dartiri 7, Samurzel 8 |
+| **JONAS** | INSELPFAD | Schwer | Dartiri 8, Webarak 8, Samurzel 9 (Sinelbeere) |
+| **JONAS** | INSELPFAD | Extrem | Dartiri 9 (Spitzer Schnabel), Webarak 9 (Silberstaub), Myrapla 9 (Wundersaat), Samurzel 10 (Sinelbeere) |
+| **MIRA** | INSELPFAD | Normal | Pichu 8, Haspiror 9 |
+| **MIRA** | INSELPFAD | Schwer | Pichu 9, Marill 9, Haspiror 10 (Sinelbeere) |
+| **MIRA** | INSELPFAD | Extrem | Pichu 10 (Magnet), Marill 10 (Zauberwasser), Pii 10 (Feendaune), Haspiror 11 (Sinelbeere) |
+| **BENNO** | INSELPFAD | Normal | Eternia-Raupy 8, Mabula 9 |
+| **BENNO** | INSELPFAD | Schwer | Eternia-Raupy 9, Strawickl 9, Mabula 10 (Sinelbeere) |
+| **BENNO** | INSELPFAD | Extrem | Eternia-Safcon 10 (Bannsticker), Toxiped 10 (Silberstaub), Strawickl 10 (Sinelbeere), Mabula 11 (Pirsifbeere) |
+| **LEONIE** | INSELPFAD | Normal | Paras 9, Knilz 10 |
+| **LEONIE** | INSELPFAD | Schwer | Paras 10, Bubungus 10, Knilz 11 (Sinelbeere) |
+| **LEONIE** | INSELPFAD | Extrem | Paras 11 (Silberstaub), Tarnpignon 11 (Giftstich), Bubungus 11 (Wundersaat), Knilz 12 (Sinelbeere) |
+| **HANNES** | INSELPFAD | Normal | Eternia-Stollunior 9, Machollo 9, Eternia-Klonkett 10 |
+| **HANNES** | INSELPFAD | Schwer | Eternia-Stollunior 10, Machollo 10, Mampfaxo 10, Eternia-Klonkett 11 (Sinelbeere) |
+| **HANNES** | INSELPFAD | Extrem | Kleinstein 11 (Granitstein), Makuhita 11 (Schwarzgurt), Mampfaxo 11 (Seidenschal), Eternia-Klonkett 12 (Sinelbeere) |
 
 #### KÜSTE: der Weg zum LEUCHTTURM
 
@@ -282,26 +282,26 @@ Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team. In Schwer hab
 | **NELE** | LEUCHTTURMWEG | Normal | Enton 5, Azurill 6 |
 | **NELE** | LEUCHTTURMWEG | Schwer | Enton 6, Felino 6, Azurill 7 (Sinelbeere) |
 | **NELE** | LEUCHTTURMWEG | Extrem | Enton 7 (Zauberwasser), Felino 7 (Schwarzgurt), Loturzel 7 (Sinelbeere), Azurill 8 (Pirsifbeere) |
-| **OLAF** | LEUCHTTURMWEG | Normal | Goldini 6, Krabby 7 |
-| **OLAF** | LEUCHTTURMWEG | Schwer | Goldini 7, Remoraid 7, Krabby 8 (Sinelbeere) |
-| **OLAF** | LEUCHTTURMWEG | Extrem | Goldini 8 (Zauberwasser), Remoraid 8 (Sinelbeere), Quapsel 8 (Pirsifbeere), Krabby 9 (Amrenabeere) |
-| **KAI** | LEUCHTTURMWEG | Normal | Wingull 7, Krabbox 7, Tentacha 8 |
-| **KAI** | LEUCHTTURMWEG | Schwer | Wingull 8, Krabbox 8, Machollo 8, Tentacha 9 (Sinelbeere) |
-| **KAI** | LEUCHTTURMWEG | Extrem | Wingull 9 (Zauberwasser), Krabbox 9 (Schattenbrille), Mantirps 9 (Sinelbeere), Tentacha 10 (Pirsifbeere) |
+| **OLAF** | LEUCHTTURMWEG | Normal | Remoraid 6, Krabby 7 |
+| **OLAF** | LEUCHTTURMWEG | Schwer | Remoraid 7, Sterndu 7, Krabby 8 (Sinelbeere) |
+| **OLAF** | LEUCHTTURMWEG | Extrem | Remoraid 8 (Zauberwasser), Lampi 8 (Sinelbeere), Sterndu 8 (Pirsifbeere), Krabby 9 (Amrenabeere) |
+| **KAI** | LEUCHTTURMWEG | Normal | Wingull 7, Machollo 7, Tentacha 8 |
+| **KAI** | LEUCHTTURMWEG | Schwer | Wingull 8, Machollo 8, Eternia-Seemops 8, Tentacha 9 (Sinelbeere) |
+| **KAI** | LEUCHTTURMWEG | Extrem | Wingull 9 (Zauberwasser), Machollo 9 (Schwarzgurt), Lampi 9 (Sinelbeere), Tentacha 10 (Pirsifbeere) |
 
 #### MOOSHAIN: CORVIN vor der ARENA
 
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
 | **CORVIN, wenn du Farnkitz hast** | MOOSHAIN | Normal | Meikro 11, Ganovil 11, Riolu 11, Glimmwelp 12 |
-| **CORVIN, wenn du Farnkitz hast** | MOOSHAIN | Schwer | Meikro 12 (Fokusgurt), Ganovil 12 (Evolith), Stollunior 12 (Leben-Orb), Zobiris 12 (Überreste), Riolu 12 (Expertengurt), Glimmwelp 13 (Schattenbrille) |
-| **CORVIN, wenn du Farnkitz hast** | MOOSHAIN | Extrem | Kranoviz 13 (Evolith), Ganovil 13 (Fokusgurt), Stollunior 13 (Leben-Orb), Zobiris 13 (Überreste), Lucario 13 (Expertengurt), Reifwolf 14 (Holzkohle) |
+| **CORVIN, wenn du Farnkitz hast** | MOOSHAIN | Schwer | Meikro 12 (Fokusgurt), Ganovil 12 (Evolith), Stollunior 12 (Leben-Orb), Pionskora 12 (Expertengurt), Riolu 12 (Schwarzgurt), Glimmwelp 13 (Schattenbrille) |
+| **CORVIN, wenn du Farnkitz hast** | MOOSHAIN | Extrem | Kranoviz 13 (Evolith), Ganovil 13 (Fokusgurt), Stollunior 13 (Leben-Orb), Absol 13 (Expertengurt), Lucario 13 (Metallmantel), Reifwolf 14 (Holzkohle) |
 | **CORVIN, wenn du Glimmwelp hast** | MOOSHAIN | Normal | Meikro 11, Hunduster 11, Riolu 11, Kiemling 12 |
-| **CORVIN, wenn du Glimmwelp hast** | MOOSHAIN | Schwer | Meikro 12 (Fokusgurt), Hunduster 12 (Evolith), Stollunior 12 (Leben-Orb), Zobiris 12 (Überreste), Riolu 12 (Expertengurt), Kiemling 13 (Zauberwasser) |
-| **CORVIN, wenn du Glimmwelp hast** | MOOSHAIN | Extrem | Kranoviz 13 (Evolith), Hunduster 13 (Leben-Orb), Stollunior 13 (Fokusgurt), Zobiris 13 (Überreste), Lucario 13 (Expertengurt), Axolauer 14 (Zauberwasser) |
+| **CORVIN, wenn du Glimmwelp hast** | MOOSHAIN | Schwer | Meikro 12 (Fokusgurt), Hunduster 12 (Evolith), Stollunior 12 (Leben-Orb), Pionskora 12 (Expertengurt), Riolu 12 (Schwarzgurt), Kiemling 13 (Zauberwasser) |
+| **CORVIN, wenn du Glimmwelp hast** | MOOSHAIN | Extrem | Kranoviz 13 (Evolith), Hunduster 13 (Leben-Orb), Stollunior 13 (Fokusgurt), Absol 13 (Expertengurt), Lucario 13 (Metallmantel), Axolauer 14 (Zauberwasser) |
 | **CORVIN, wenn du Kiemling hast** | MOOSHAIN | Normal | Meikro 11, Hunduster 11, Riolu 11, Farnkitz 12 |
-| **CORVIN, wenn du Kiemling hast** | MOOSHAIN | Schwer | Meikro 12 (Fokusgurt), Hunduster 12 (Evolith), Stollunior 12 (Leben-Orb), Zobiris 12 (Überreste), Riolu 12 (Expertengurt), Farnkitz 13 (Wundersaat) |
-| **CORVIN, wenn du Kiemling hast** | MOOSHAIN | Extrem | Kranoviz 13 (Evolith), Hunduster 13 (Leben-Orb), Stollunior 13 (Fokusgurt), Zobiris 13 (Überreste), Lucario 13 (Expertengurt), Hainhorn 14 (Wundersaat) |
+| **CORVIN, wenn du Kiemling hast** | MOOSHAIN | Schwer | Meikro 12 (Fokusgurt), Hunduster 12 (Evolith), Stollunior 12 (Leben-Orb), Pionskora 12 (Expertengurt), Riolu 12 (Schwarzgurt), Farnkitz 13 (Wundersaat) |
+| **CORVIN, wenn du Kiemling hast** | MOOSHAIN | Extrem | Kranoviz 13 (Evolith), Hunduster 13 (Leben-Orb), Stollunior 13 (Fokusgurt), Absol 13 (Expertengurt), Lucario 13 (Metallmantel), Hainhorn 14 (Wundersaat) |
 
 **Besonderheiten im Kampf**
 
@@ -317,10 +317,10 @@ Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team. In Schwer hab
 
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
-| **SILVAN** | MOOSHAIN, Haus von SILVAN | Normal | Waumboll 13, Owei 13, Paragoni 13, Mogelbaum 14 (Sinelbeere) |
+| **SILVAN** | MOOSHAIN, Haus von SILVAN | Normal | Waumboll 13, Owei 13, Paragoni 13 (Wundersaat), Mogelbaum 14 (Sinelbeere) |
 | **SILVAN** | MOOSHAIN, Haus von SILVAN | Schwer | Waumboll 14 (Evolith), Blanas 14 (Fokusgurt), Kastadur 14 (Überreste), Tarnpignon 14 (Leben-Orb), Paragoni 14 (Expertengurt), Mogelbaum 15 (Tsitrubeere) |
 | **SILVAN** | MOOSHAIN, Haus von SILVAN | Extrem | Elfun 15 (Überreste), Lombrero 15 (Evolith), Kastadur 15 (Tsitrubeere), Tarnpignon 15 (Fokusgurt), Paragoni 15 (Expertengurt), Mogelbaum 16 (Leben-Orb) |
-| **FLORA** | BLÜTENWALD | Normal | Hoppspross 11, Sonnkern 11, Eternia-Knospi 12 |
+| **FLORA** | BLÜTENWALD | Normal | Flabébé 11, Sonnkern 11, Eternia-Knospi 12 |
 | **FLORA** | BLÜTENWALD | Schwer | Hoppspross 12, Flabébé 12, Sonnkern 12, Eternia-Knospi 13 (Sinelbeere) |
 | **FLORA** | BLÜTENWALD | Extrem | Flabébé 13 (Feendaune), Curelei 13 (Sinelbeere), Sonnflora 13 (Wundersaat), Eternia-Knospi 14 (Pirsifbeere) |
 | **TILL** | BLÜTENWALD | Normal | Paras 12, Strawickl 12, Bibor 13 |
@@ -347,22 +347,22 @@ Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team. In Schwer hab
 | **LUIS** | ARENA VON MOOSHAIN | Normal | Smettbo 13, Wadribie 13, Yanma 14 |
 | **LUIS** | ARENA VON MOOSHAIN | Schwer | Smettbo 14, Wadribie 14, Volbeat 14, Yanma 15 (Fokusgurt) |
 | **LUIS** | ARENA VON MOOSHAIN | Extrem | Smettbo 15 (Fokusgurt), Wadribie 15 (Leben-Orb), Ninjask 15 (Expertengurt), Yanma 16 (Evolith) |
-| **ANNI** | ARENA VON MOOSHAIN | Normal | Ledyba 14, Gehweiher 14, Wommel 15 |
-| **ANNI** | ARENA VON MOOSHAIN | Schwer | Ledyba 15, Gehweiher 15, Wattzapf 15, Wommel 16 (Expertengurt) |
-| **ANNI** | ARENA VON MOOSHAIN | Extrem | Ledian 16 (Leben-Orb), Maskeregen 16 (Fokusgurt), Wattzapf 16 (Evolith), Wommel 17 (Expertengurt) |
+| **ANNI** | ARENA VON MOOSHAIN | Normal | Gehweiher 14, Wattzapf 14, Wommel 15 |
+| **ANNI** | ARENA VON MOOSHAIN | Schwer | Gehweiher 15, Wattzapf 15, Ledyba 15, Wommel 16 (Expertengurt) |
+| **ANNI** | ARENA VON MOOSHAIN | Extrem | Maskeregen 16 (Fokusgurt), Wattzapf 16 (Evolith), Ledian 16 (Leben-Orb), Wommel 17 (Expertengurt) |
 | **ROSALIE** | ARENA VON MOOSHAIN | Normal | Illumise 14, Pudox 14, Papinella 15 |
 | **ROSALIE** | ARENA VON MOOSHAIN | Schwer | Volbeat 15, Illumise 15, Pudox 15, Papinella 16 (Fokusgurt) |
-| **ROSALIE** | ARENA VON MOOSHAIN | Extrem | Volbeat 16 (Überreste), Illumise 16 (Tsitrubeere), Pudox 16 (Beulenhelm), Papinella 17 (Fokusgurt) |
+| **ROSALIE** | ARENA VON MOOSHAIN | Extrem | Volbeat 16 (Überreste), Illumise 16 (Tsitrubeere), Smettbo 16 (Fokusgurt), Pudox 16 (Beulenhelm), Papinella 17 (Leben-Orb) |
 | **KURT** | ARENA VON MOOSHAIN | Normal | Lithomith 14, Eternia-Pionskora 14, Laukaps 15 |
 | **KURT** | ARENA VON MOOSHAIN | Schwer | Lithomith 15, Toxiped 15, Eternia-Pionskora 15, Laukaps 16 (Expertengurt) |
 | **KURT** | ARENA VON MOOSHAIN | Extrem | Lithomith 16 (Evolith), Ninjatom 16 (Fokusgurt), Eternia-Pionskora 16 (Leben-Orb), Cavalanzas 17 (Expertengurt) |
 | **FRIEDA** | ARENA VON MOOSHAIN | Normal | Toxiped 14, Nincada 14, Thermopod 15 |
-| **FRIEDA** | ARENA VON MOOSHAIN | Schwer | Toxiped 15, Nincada 15, Ledyba 15, Thermopod 16 (Expertengurt) |
-| **FRIEDA** | ARENA VON MOOSHAIN | Extrem | Toxiped 16 (Fokusgurt), Ninjask 16 (Leben-Orb), Ledian 16 (Expertengurt), Parasek 16 (Prunusbeere), Thermopod 17 (Evolith) |
+| **FRIEDA** | ARENA VON MOOSHAIN | Schwer | Toxiped 15, Nincada 15, Paras 15, Thermopod 16 (Expertengurt) |
+| **FRIEDA** | ARENA VON MOOSHAIN | Extrem | Toxiped 16 (Fokusgurt), Ninjask 16 (Leben-Orb), Ledian 16 (Expertengurt), Paras 16 (Evolith), Thermopod 17 (Holzkohle) |
 | **NADJA** | ARENA VON MOOSHAIN | Normal | Webarak 15, Araqua 15, Spinsidias 16 (Sinelbeere) |
 | **NADJA** | ARENA VON MOOSHAIN | Schwer | Webarak 16, Araqua 16, Wattzapf 16, Spinsidias 17 (Überreste) |
 | **NADJA** | ARENA VON MOOSHAIN | Extrem | Ariados 17 (Fokusgurt), Araqua 17 (Leben-Orb), Wattzapf 17 (Evolith), Spinsidias 18 (Überreste) |
-| **SERICA** | ARENA VON MOOSHAIN | Normal | Ignivor 16, Wattzapf 16, Eternia-Smettbo 16, Matrifol 16, Vivillon 17 (Sinelbeere) |
+| **SERICA** | ARENA VON MOOSHAIN | Normal | Ignivor 16, Wattzapf 16, Eternia-Smettbo 16, Matrifol 16 (Silberstaub), Vivillon 17 (Sinelbeere) |
 | **SERICA** | ARENA VON MOOSHAIN | Schwer | Araqua 17 (Fokusgurt), Wattzapf 17 (Evolith), Ignivor 17 (Expertengurt), Eternia-Smettbo 17 (Prunusbeere), Matrifol 17 (Überreste), Vivillon 18 (Leben-Orb) |
 | **SERICA** | ARENA VON MOOSHAIN | Extrem | Aranestro 18 (Überreste), Wattzapf 18 (Evolith), Cavalanzas 18 (Leben-Orb), Eternia-Smettbo 18 (Expertengurt), Matrifol 18 (Prunusbeere), Vivillon 19 (Vivillonite) |
 
@@ -386,13 +386,13 @@ Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team. In Schwer hab
 
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
-| **LINNEA, wenn du Farnkitz hast** | LEUCHTTURMWEG | Normal | Eternia-Wablu 16, Togetic 16, Vulpix 16, Axolauer 16, Schlapor 17 (Sinelbeere) |
-| **LINNEA, wenn du Farnkitz hast** | LEUCHTTURMWEG | Schwer | Eternia-Wablu 17 (Evolith), Eternia-Waaty 17 (Fokusgurt), Vulpix 17 (Leben-Orb), Togetic 17 (Überreste), Axolauer 17 (Expertengurt), Schlapor 18 (Seidenschal) |
+| **LINNEA, wenn du Farnkitz hast** | LEUCHTTURMWEG | Normal | Eternia-Wablu 16, Togetic 16 (Feendaune), Vulpix 16, Axolauer 16, Schlapor 17 (Sinelbeere) |
+| **LINNEA, wenn du Farnkitz hast** | LEUCHTTURMWEG | Schwer | Eternia-Wablu 17 (Evolith), Eternia-Waaty 17 (Fokusgurt), Vulpix 17 (Heißbrocken), Togetic 17 (Überreste), Axolauer 17 (Leben-Orb), Schlapor 18 (Seidenschal) |
 | **LINNEA, wenn du Farnkitz hast** | LEUCHTTURMWEG | Extrem | Eternia-Wablu 18 (Evolith), Eternia-Waaty 18 (Fokusgurt), Vulpix 18 (Heißbrocken), Togetic 18 (Überreste), Axolauer 18 (Leben-Orb), Schlapor 19 (Schlapornit) |
-| **LINNEA, wenn du Glimmwelp hast** | LEUCHTTURMWEG | Normal | Eternia-Wablu 16, Togetic 16, Vulpix 16, Hainhorn 16, Schlapor 17 (Sinelbeere) |
-| **LINNEA, wenn du Glimmwelp hast** | LEUCHTTURMWEG | Schwer | Eternia-Wablu 17 (Evolith), Eternia-Waaty 17 (Fokusgurt), Vulpix 17 (Leben-Orb), Togetic 17 (Überreste), Hainhorn 17 (Expertengurt), Schlapor 18 (Seidenschal) |
+| **LINNEA, wenn du Glimmwelp hast** | LEUCHTTURMWEG | Normal | Eternia-Wablu 16, Togetic 16 (Feendaune), Vulpix 16, Hainhorn 16, Schlapor 17 (Sinelbeere) |
+| **LINNEA, wenn du Glimmwelp hast** | LEUCHTTURMWEG | Schwer | Eternia-Wablu 17 (Evolith), Eternia-Waaty 17 (Fokusgurt), Vulpix 17 (Heißbrocken), Togetic 17 (Überreste), Hainhorn 17 (Leben-Orb), Schlapor 18 (Seidenschal) |
 | **LINNEA, wenn du Glimmwelp hast** | LEUCHTTURMWEG | Extrem | Eternia-Wablu 18 (Evolith), Eternia-Waaty 18 (Fokusgurt), Vulpix 18 (Heißbrocken), Togetic 18 (Überreste), Hainhorn 18 (Leben-Orb), Schlapor 19 (Schlapornit) |
-| **LINNEA, wenn du Kiemling hast** | LEUCHTTURMWEG | Normal | Eternia-Wablu 16, Togetic 16, Marill 16, Reifwolf 16, Schlapor 17 (Sinelbeere) |
+| **LINNEA, wenn du Kiemling hast** | LEUCHTTURMWEG | Normal | Eternia-Wablu 16, Togetic 16 (Feendaune), Marill 16, Reifwolf 16, Schlapor 17 (Sinelbeere) |
 | **LINNEA, wenn du Kiemling hast** | LEUCHTTURMWEG | Schwer | Eternia-Wablu 17 (Evolith), Eternia-Waaty 17 (Fokusgurt), Marill 17 (Leben-Orb), Togetic 17 (Überreste), Reifwolf 17 (Expertengurt), Schlapor 18 (Seidenschal) |
 | **LINNEA, wenn du Kiemling hast** | LEUCHTTURMWEG | Extrem | Eternia-Wablu 18 (Evolith), Eternia-Waaty 18 (Fokusgurt), Azumarill 18 (Tsitrubeere), Togetic 18 (Überreste), Reifwolf 18 (Leben-Orb), Schlapor 19 (Schlapornit) |
 
@@ -414,17 +414,17 @@ Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team. In Schwer hab
 |---|---|---|---|
 | **PHILO** | LEUCHTTURM, 1. Maschinen | Normal | Bubungus 15, Hisui-Voltobal 15, Lichtel 16 |
 | **PHILO** | LEUCHTTURM, 1. Maschinen | Schwer | Bubungus 16, Finneon 16, Hisui-Voltobal 16, Lichtel 17 (Expertengurt) |
-| **PHILO** | LEUCHTTURM, 1. Maschinen | Extrem | Bubungus 17 (Evolith), Lumineon 17 (Überreste), Hisui-Voltobal 17 (Fokusgurt), Lichtel 18 (Leben-Orb) |
+| **PHILO** | LEUCHTTURM, 1. Maschinen | Extrem | Bubungus 17 (Evolith), Lampi 17 (Fokusgurt), Hisui-Voltobal 17 (Leben-Orb), Lichtel 18 (Expertengurt) |
 | **AURORA** | LEUCHTTURM, 3. Wohnung | Normal | Eternia-Seemops 15, Schneppke 15, Amarino 16 |
 | **AURORA** | LEUCHTTURM, 3. Wohnung | Schwer | Eternia-Seemops 16, Alola-Vulpix 16, Schneppke 16, Amarino 17 (Expertengurt) |
 | **AURORA** | LEUCHTTURM, 3. Wohnung | Extrem | Eternia-Seemops 17 (Evolith), Alola-Vulpix 17 (Fokusgurt), Frosdedje 17 (Leben-Orb), Amarino 18 (Expertengurt) |
-| **LUX** | LEUCHTTURM, 5. Signale | Normal | Frizelbliz 16, Dartignis 16, Volbeat 17 |
-| **LUX** | LEUCHTTURM, 5. Signale | Schwer | Frizelbliz 17, Dartignis 17, Luxio 17, Volbeat 18 (Überreste) |
-| **LUX** | LEUCHTTURM, 5. Signale | Extrem | Frizelbliz 18 (Evolith), Dartignis 18 (Fokusgurt), Luxio 18 (Leben-Orb), Fukano 18 (Expertengurt), Volbeat 19 (Überreste) |
-| **SOLARA** | LEUCHTTURM, Dach | Normal | Leufeo 17, Galar-Ponita 17, Eternia-Roselia 17, Sonnflora 17, Sonnfel 18 (Sinelbeere) |
-| **SOLARA** | LEUCHTTURM, Dach | Schwer | Leufeo 18 (Evolith), Galar-Ponita 18 (Fokusgurt), Eternia-Roselia 18 (Leben-Orb), Tropius 18 (Tsitrubeere), Sonnflora 18 (Expertengurt), Sonnfel 19 (Überreste) |
+| **LUX** | LEUCHTTURM, 5. Signale | Normal | Luxio 16, Fukano 16, Volbeat 17 |
+| **LUX** | LEUCHTTURM, 5. Signale | Schwer | Luxio 17, Fukano 17, Illumise 17, Volbeat 18 (Tsitrubeere) |
+| **LUX** | LEUCHTTURM, 5. Signale | Extrem | Luxio 18 (Evolith), Fukano 18 (Fokusgurt), Dartignis 18 (Leben-Orb), Illumise 18 (Überreste), Volbeat 19 (Tsitrubeere) |
+| **SOLARA** | LEUCHTTURM, Dach | Normal | Formeo 17 (Heißbrocken), Leufeo 17, Eternia-Roselia 17, Sonnflora 17, Sonnfel 18 (Sinelbeere) |
+| **SOLARA** | LEUCHTTURM, Dach | Schwer | Formeo 18 (Heißbrocken), Ponita 18 (Evolith), Eternia-Roselia 18 (Fokusgurt), Tropius 18 (Tsitrubeere), Sonnflora 18 (Leben-Orb), Sonnfel 19 (Überreste) |
 | **SOLARA** | LEUCHTTURM, Dach | Extrem | Qurtel 19 (Überreste), Tropius 19 (Tsitrubeere), Psiana 19 (Leben-Orb), Eternia-Roselia 19 (Evolith), Sonnflora 19 (Expertengurt), Sonnfel 20 (Solrockite) |
-| **HELIO** | LEUCHTTURM, Dach | Normal | Lampi 18, Elekid 18, Magnetilo 18, Resladero 18, Raichu 19 (Sinelbeere) |
+| **HELIO** | LEUCHTTURM, Dach | Normal | Lampi 18, Elekid 18, Magnetilo 18 (Magnet), Resladero 18, Raichu 19 (Sinelbeere) |
 | **HELIO** | LEUCHTTURM, Dach | Schwer | Lampi 19 (Evolith), Elekid 19 (Fokusgurt), Magnetilo 19 (Leben-Orb), Sterndu 19 (Zauberwasser), Resladero 19 (Spitzer Schnabel), Raichu 20 (Expertengurt) |
 | **HELIO** | LEUCHTTURM, Dach | Extrem | Lanturn 20 (Überreste), Elekid 20 (Evolith), Magnetilo 20 (Fokusgurt), Starmie 20 (Leben-Orb), Resladero 20 (Expertengurt), Raichu 21 (Raichunit X) |
 | **STELLA** | STRAND CORALIA, Westen | Normal | Piepi 17, Sterndu 17, Eguana 18 |
@@ -458,9 +458,9 @@ Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team. In Schwer hab
 
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
-| **RABAN** | MOOSHAIN, Haus des Schnitzers | Normal | Hoothoot 18, Staravia 18, Dartignis 18, Trompeck 18, Panzaeron 19 (Sinelbeere) |
-| **RABAN** | MOOSHAIN, Haus des Schnitzers | Schwer | Hoothoot 19 (Fokusgurt), Staravia 19 (Evolith), Dartignis 19 (Leben-Orb), Trompeck 19 (Expertengurt), Eternia-Wablu 19 (Magnet), Panzaeron 20 (Überreste) |
-| **RABAN** | MOOSHAIN, Haus des Schnitzers | Extrem | Noctuh 20 (Überreste), Staravia 20 (Evolith), Dartignis 20 (Fokusgurt), Trompeck 20 (Leben-Orb), Altaria 20 (Tsitrubeere), Panzaeron 21 (Panzaeronit) |
+| **RABAN** | MOOSHAIN, Haus des Schnitzers | Normal | Hoothoot 18, Staravia 18 (Spitzer Schnabel), Dartignis 18, Eternia-Wablu 18, Panzaeron 19 (Sinelbeere) |
+| **RABAN** | MOOSHAIN, Haus des Schnitzers | Schwer | Hoothoot 19 (Fokusgurt), Staravia 19 (Evolith), Dartignis 19 (Leben-Orb), Kranoviz 19 (Expertengurt), Eternia-Wablu 19 (Magnet), Panzaeron 20 (Überreste) |
+| **RABAN** | MOOSHAIN, Haus des Schnitzers | Extrem | Noctuh 20 (Überreste), Staravia 20 (Evolith), Dartignis 20 (Fokusgurt), Kranoviz 20 (Leben-Orb), Resladero 20 (Expertengurt), Panzaeron 21 (Panzaeronit) |
 
 **Besonderheiten im Kampf**
 
@@ -478,9 +478,9 @@ Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team. In Schwer hab
 
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
-| **NYX** | STRAND CORALIA, der letzte Abend | Normal | Hunduster 18, Traunfugil 18, Zwirrlicht 18, Nebulak 18, Zobiris 19 (Sinelbeere) |
-| **NYX** | STRAND CORALIA, der letzte Abend | Schwer | Hunduster 19 (Fokusgurt), Traunfugil 19 (Evolith), Zwirrlicht 19 (Leben-Orb), Nebulak 19 (Expertengurt), Nachtara 19 (Überreste), Zobiris 20 (Tsitrubeere) |
-| **NYX** | STRAND CORALIA, der letzte Abend | Extrem | Hundemon 20 (Leben-Orb), Traunfugil 20 (Evolith), Zwirrlicht 20 (Fokusgurt), Alpollo 20 (Expertengurt), Nachtara 20 (Überreste), Zobiris 21 (Zobirisnit) |
+| **NYX** | STRAND CORALIA, der letzte Abend | Normal | Hunduster 18, Paragoni 18, Traunfugil 18 (Bannsticker), Nebulak 18, Zobiris 19 (Sinelbeere) |
+| **NYX** | STRAND CORALIA, der letzte Abend | Schwer | Hunduster 19 (Fokusgurt), Paragoni 19 (Evolith), Traunfugil 19 (Leben-Orb), Nebulak 19 (Expertengurt), Nachtara 19 (Überreste), Zobiris 20 (Tsitrubeere) |
+| **NYX** | STRAND CORALIA, der letzte Abend | Extrem | Hundemon 20 (Leben-Orb), Paragoni 20 (Tsitrubeere), Traunfugil 20 (Evolith), Alpollo 20 (Fokusgurt), Nachtara 20 (Überreste), Zobiris 21 (Zobirisnit) |
 
 **Besonderheiten im Kampf**
 
@@ -498,14 +498,14 @@ Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team. In Schwer hab
 
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
-| **CORVIN, wenn du Farnkitz hast** | STRAND CORALIA, Süden | Normal | Kranoviz 19, Ganovil 19, Stollunior 19, Reifwolf 19, Lucario 20 (Tsitrubeere) |
-| **CORVIN, wenn du Farnkitz hast** | STRAND CORALIA, Süden | Schwer | Kranoviz 20 (Evolith), Ganovil 20 (Fokusgurt), Stollunior 20 (Expertengurt), Zobiris 20 (Überreste), Reifwolf 20 (Holzkohle), Lucario 21 (Leben-Orb) |
+| **CORVIN, wenn du Farnkitz hast** | STRAND CORALIA, Süden | Normal | Kranoviz 19 (Spitzer Schnabel), Ganovil 19, Stollunior 19, Reifwolf 19, Lucario 20 (Tsitrubeere) |
+| **CORVIN, wenn du Farnkitz hast** | STRAND CORALIA, Süden | Schwer | Kranoviz 20 (Evolith), Ganovil 20 (Fokusgurt), Stollunior 20 (Expertengurt), Pionskora 20 (Giftstich), Reifwolf 20 (Holzkohle), Lucario 21 (Leben-Orb) |
 | **CORVIN, wenn du Farnkitz hast** | STRAND CORALIA, Süden | Extrem | Kranoviz 21 (Evolith), Rokkaiman 21 (Fokusgurt), Metang 21 (Überreste), Absol 21 (Leben-Orb), Reifwolf 21 (Expertengurt), Lucario 22 (Lucarionit) |
-| **CORVIN, wenn du Glimmwelp hast** | STRAND CORALIA, Süden | Normal | Kranoviz 19, Hunduster 19, Stollunior 19, Axolauer 19, Lucario 20 (Tsitrubeere) |
-| **CORVIN, wenn du Glimmwelp hast** | STRAND CORALIA, Süden | Schwer | Kranoviz 20 (Evolith), Hunduster 20 (Fokusgurt), Stollunior 20 (Expertengurt), Zobiris 20 (Überreste), Axolauer 20 (Zauberwasser), Lucario 21 (Leben-Orb) |
+| **CORVIN, wenn du Glimmwelp hast** | STRAND CORALIA, Süden | Normal | Kranoviz 19 (Spitzer Schnabel), Hunduster 19, Stollunior 19, Axolauer 19, Lucario 20 (Tsitrubeere) |
+| **CORVIN, wenn du Glimmwelp hast** | STRAND CORALIA, Süden | Schwer | Kranoviz 20 (Evolith), Hunduster 20 (Fokusgurt), Stollunior 20 (Expertengurt), Pionskora 20 (Giftstich), Axolauer 20 (Zauberwasser), Lucario 21 (Leben-Orb) |
 | **CORVIN, wenn du Glimmwelp hast** | STRAND CORALIA, Süden | Extrem | Kranoviz 21 (Evolith), Hundemon 21 (Leben-Orb), Metang 21 (Überreste), Absol 21 (Fokusgurt), Axolauer 21 (Expertengurt), Lucario 22 (Lucarionit) |
-| **CORVIN, wenn du Kiemling hast** | STRAND CORALIA, Süden | Normal | Kranoviz 19, Hunduster 19, Stollunior 19, Hainhorn 19, Lucario 20 (Tsitrubeere) |
-| **CORVIN, wenn du Kiemling hast** | STRAND CORALIA, Süden | Schwer | Kranoviz 20 (Evolith), Hunduster 20 (Fokusgurt), Stollunior 20 (Expertengurt), Zobiris 20 (Überreste), Hainhorn 20 (Krummlöffel), Lucario 21 (Leben-Orb) |
+| **CORVIN, wenn du Kiemling hast** | STRAND CORALIA, Süden | Normal | Kranoviz 19 (Spitzer Schnabel), Hunduster 19, Stollunior 19, Hainhorn 19, Lucario 20 (Tsitrubeere) |
+| **CORVIN, wenn du Kiemling hast** | STRAND CORALIA, Süden | Schwer | Kranoviz 20 (Evolith), Hunduster 20 (Fokusgurt), Stollunior 20 (Expertengurt), Pionskora 20 (Giftstich), Hainhorn 20 (Krummlöffel), Lucario 21 (Leben-Orb) |
 | **CORVIN, wenn du Kiemling hast** | STRAND CORALIA, Süden | Extrem | Kranoviz 21 (Evolith), Hundemon 21 (Leben-Orb), Metang 21 (Überreste), Absol 21 (Fokusgurt), Hainhorn 21 (Expertengurt), Lucario 22 (Lucarionit) |
 
 **Besonderheiten im Kampf**
@@ -525,20 +525,20 @@ Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team. In Schwer hab
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
 | **LENI** | PALMERA-STRAND | Normal | Schalellos 16, Krebscorps 16, Sankabuh 17 |
-| **LENI** | PALMERA-STRAND | Schwer | Schalellos 17, Krebscorps 17, Ganovil 17, Sankabuh 18 (Expertengurt) |
-| **LENI** | PALMERA-STRAND | Extrem | Gastrodon 18 (Überreste), Krebutack 18 (Leben-Orb), Ganovil 18 (Evolith), Sankabuh 19 (Fokusgurt) |
+| **LENI** | PALMERA-STRAND | Schwer | Schalellos 17, Krebscorps 17, Eternia-Kanivanha 17, Sankabuh 18 (Expertengurt) |
+| **LENI** | PALMERA-STRAND | Extrem | Schalellos 18 (Evolith), Krebscorps 18 (Fokusgurt), Eternia-Kanivanha 18 (Leben-Orb), Ganovil 18 (Wahlschal), Sankabuh 19 (Expertengurt) |
 | **RICO** | PALMERA-STRAND | Normal | Seeper 17, Eternia-Wailmer 17, Bamelin 18 |
-| **RICO** | PALMERA-STRAND | Schwer | Seeper 18, Eternia-Wailmer 18, Mantirps 18, Bamelin 19 (Expertengurt) |
-| **RICO** | PALMERA-STRAND | Extrem | Seeper 19 (Evolith), Eternia-Wailmer 19 (Fokusgurt), Mantax 19 (Überreste), Bojelin 20 (Leben-Orb) |
+| **RICO** | PALMERA-STRAND | Schwer | Seeper 18, Eternia-Wailmer 18, Lampi 18, Bamelin 19 (Expertengurt) |
+| **RICO** | PALMERA-STRAND | Extrem | Seeper 19 (Evolith), Eternia-Wailmer 19 (Fokusgurt), Lampi 19 (Leben-Orb), Mantax 19 (Überreste), Bamelin 20 (Expertengurt) |
 | **MARISOL** | PALMERA-STRAND | Normal | Molunk 17, Lilminip 17, Choreogel 18 |
 | **MARISOL** | PALMERA-STRAND | Schwer | Lombrero 18, Molunk 18, Lilminip 18, Choreogel 19 (Expertengurt) |
 | **MARISOL** | PALMERA-STRAND | Extrem | Lombrero 19 (Evolith), Piepi 19 (Fokusgurt), Molunk 19 (Leben-Orb), Dressella 19 (Expertengurt), Choreogel 20 (Prunusbeere) |
 | **PEDRO** | PALMERA-STRAND | Normal | Garstella 17, Scampisto 17, Dratini 18 |
 | **PEDRO** | PALMERA-STRAND | Schwer | Garstella 18, Algitt 18, Scampisto 18, Dratini 19 (Expertengurt) |
-| **PEDRO** | PALMERA-STRAND | Extrem | Garstella 19 (Evolith), Octillery 19 (Leben-Orb), Scampisto 19 (Fokusgurt), Dragonir 20 (Expertengurt) |
+| **PEDRO** | PALMERA-STRAND | Extrem | Garstella 19 (Evolith), Algitt 19 (Fokusgurt), Scampisto 19 (Leben-Orb), Kanivanha 19 (Expertengurt), Dratini 20 (Drachenzahn) |
 | **JARO** | PALMERA-STRAND | Normal | Muntier 18, Wagong 18, Kaumalat 19 (Sinelbeere) |
-| **JARO** | PALMERA-STRAND | Schwer | Muntier 19, Wagong 19, Machollo 19, Kaumalat 20 (Leben-Orb) |
-| **JARO** | PALMERA-STRAND | Extrem | Muntier 20 (Evolith), Wagong 20 (Überreste), Maschock 20 (Fokusgurt), Arpeggon 20 (Leben-Orb), Knarksel 21 (Expertengurt) |
+| **JARO** | PALMERA-STRAND | Schwer | Muntier 19, Wagong 19, Resladero 19, Kaumalat 20 (Leben-Orb) |
+| **JARO** | PALMERA-STRAND | Extrem | Muntier 20 (Evolith), Wagong 20 (Überreste), Resladero 20 (Fokusgurt), Arpeggon 20 (Leben-Orb), Kaumalat 21 (Expertengurt) |
 
 **Besonderheiten im Kampf**
 
@@ -842,7 +842,7 @@ Der schwerste Raid. Mewtu, dann Mega-Mewtu Y in einer verdrehten Welt.
 
 ## 5. Totems
 
-Totems sind größer, haben eine Aura und rufen Helfer. **Items sind verboten**, fangen geht nicht, und jedes Totem besiegst du nur **einmal**. Der Typ unter „Reißt die Aura auf“ schwächt seine Aura.
+Auf der Insel steht nur das **Haupt-Totem Dressella**, dazu kommt das Albtraum-Traunfugil aus der Geschichte. Totems sind größer, haben eine Aura und rufen Helfer. **Items sind verboten**, fangen geht nicht, und jedes Totem besiegst du nur **einmal**. Der Typ unter „Reißt die Aura auf“ schwächt seine Aura.
 
 <!-- AUTO totems -->
 #### Totem-Dressella
@@ -876,102 +876,6 @@ Albtraum-Traunfugil: kein echtes Totem. Es sitzt im Brunnen von MOOSHAIN und hat
 | Helfer | Nebulak, Zwirrlicht |
 | Reißt die Aura auf | Attacken vom Typ Unlicht |
 | KP | 160 % |
-
-#### Totem-Gengar
-
-Totem-Gengar in der Finsternis. Ruft Alpollo, Traunfugil und Zobiris (mit Strolch). Licht (Fee) reißt seine Aura auf.
-
-|  |  |
-|---|---|
-| Ort | BLÜTENWALD: neben dem Altar im BLÜTENWALD |
-| Orden | 1 |
-| Level | dein stärkstes Pokémon |
-| Wann | nur abends und nachts |
-| Attacken | Spukball, Matschbombe, Hypnose, Traumfresser |
-| Trägt | Gengarnit |
-| Helfer | Alpollo, Traunfugil, Zobiris |
-| Reißt die Aura auf | Attacken vom Typ Fee |
-| KP | 200 % |
-
-#### Totem-Tropius
-
-Totem-Tropius im Dschungel. Seine Helfer schenken ihm KP: erst sie besiegen! Eis reißt die Aura auf.
-
-|  |  |
-|---|---|
-| Ort | BLÜTENWALD: Dickicht im Südwesten des BLÜTENWALDS |
-| Orden | 1 |
-| Level | dein stärkstes Pokémon |
-| Wann | immer |
-| Attacken | Gigasauger, Luftschnitt, Egelsamen, Schutzschild |
-| Trägt | Tropiusite |
-| Helfer | Kapilz, Muntier, Formeo |
-| Reißt die Aura auf | Attacken vom Typ Eis |
-| KP | 180 % |
-
-#### Totem-Ampharos
-
-Totem-Ampharos im Gewitter. Seine Helfer laden es auf, und es lähmt. Boden reißt die Aura auf.
-
-|  |  |
-|---|---|
-| Ort | LEUCHTTURMWEG: hinter dem LEUCHTTURM |
-| Orden | 2 |
-| Level | dein stärkstes Pokémon |
-| Wann | immer |
-| Attacken | Ladungsstoß, Juwelenkraft, Ampelleuchte, Watteschild |
-| Trägt | Ampharosnit |
-| Helfer | Plusle, Minun, Voltenso |
-| Reißt die Aura auf | Attacken vom Typ Boden |
-| KP | 190 % |
-
-#### Totem-Seedraking
-
-Totem-Seedraking im versunkenen Tempel. Schnell im Regen. Feen-Attacken reißen die Aura auf.
-
-|  |  |
-|---|---|
-| Ort | INSELPFAD: Ufer des großen Sees |
-| Orden | 3 |
-| Level | dein stärkstes Pokémon |
-| Wann | immer |
-| Attacken | Surfer, Drachenpuls, Eisstrahl, Energiefokus |
-| Trägt | Kingdranite |
-| Helfer | Seemon, Lanturn, Pelipper |
-| Reißt die Aura auf | Attacken vom Typ Fee |
-| KP | 180 % |
-
-#### Totem-Camerupt
-
-Totem-Camerupt im Flammenmeer. Langsam, aber jede Runde wird es heißer. Wasser reißt die Aura auf.
-
-|  |  |
-|---|---|
-| Ort | STRAND CORALIA, Westen: heißer Sand am Weststrand, neben dem Boot |
-| Orden | 4 |
-| Level | dein stärkstes Pokémon |
-| Wann | immer |
-| Attacken | Flammensturm, Erdkräfte, Steinhagel, Gähner |
-| Trägt | Cameruptnit |
-| Helfer | Qurtel, Magcargo, Vulnona |
-| Reißt die Aura auf | Attacken vom Typ Wasser |
-| KP | 190 % |
-
-#### Totem-Frosdedje
-
-Totem-Frosdedje in der gefrorenen Halle. Trifft hart, hält wenig aus und verschwindet im Schnee. Feuer reißt die Aura auf.
-
-|  |  |
-|---|---|
-| Ort | INSELPFAD: im kalten Nebel des Wasserfalls |
-| Orden | 5 |
-| Level | dein stärkstes Pokémon |
-| Wann | immer |
-| Attacken | Eisstrahl, Spukball, Irrlicht, Konfusstrahl |
-| Trägt | Frosdedjenit |
-| Helfer | Firnontor, Zwirrklop, Seejong |
-| Reißt die Aura auf | Attacken vom Typ Feuer |
-| KP | 220 % |
 <!-- ENDE totems -->
 
 ## 6. Items und Läden
@@ -1016,6 +920,7 @@ Totem-Frosdedje in der gefrorenen Halle. Trifft hart, hält wenig aus und versch
 | LEUCHTTURMWEG | Zauberwasser | liegt da | 38, 40 |
 | LEUCHTTURMWEG | Herzschuppe | unsichtbar | 28, 44 |
 | LEUCHTTURMWEG | Sanftglocke | Geschenk | – |
+| LEUCHTTURMWEG | Angel | Geschenk | – |
 | MOOSHAIN | PokéVial | Geschenk | – |
 | MOOSHAIN | 3× Traumball | Geschenk | – |
 | MOOSHAIN | Bannsticker | Geschenk | – |
@@ -1040,6 +945,7 @@ Totem-Frosdedje in der gefrorenen Halle. Trifft hart, hält wenig aus und versch
 | PALMERA-STRAND | Riesenperle | liegt da | 10, 28 |
 | PALMERA-STRAND | Netzball | liegt da | 37, 40 |
 | PALMERA-STRAND | Zauberwasser | liegt da | 36, 13 |
+| PALMERA-STRAND | Profiangel | Geschenk | – |
 | PALMERA | Herzschuppe | liegt da | 42, 14 |
 | PALMERA | Supertrank | liegt da | 5, 43 |
 | PALMERA, Hütte 2 | Muschelglocke | Geschenk | – |
@@ -1068,39 +974,45 @@ Zu Hause (Bett und MAMA), PROF. ZEDER, SILVAN, die Liegen an den Stränden, OLE 
 
 ## 7. Wilde Pokémon
 
-Die Zahlen sagen, wie oft ein Pokémon dort vorkommt. **Das Level** richtet sich nach dir: immer 2 unter deinem stärksten Pokémon. SURFER geht erst ab dem 5. Orden, eine Angel gibt es im Spiel noch nicht.
+Die Zahlen sagen, wie oft ein Pokémon dort vorkommt. **Das Level** richtet sich nach dir: immer 2 unter deinem stärksten Pokémon. Im Gras leben **am Tag** andere Pokémon als **abends und nachts**. Die Formen von Eternia sind hier zu Hause und deshalb nicht selten. SURFER geht erst ab dem 5. Orden.
+
+**Angeln:** Die **Angel** schenkt dir OLAF auf dem LEUCHTTURMWEG, die **Profiangel** PEDRO am Strand von PALMERA, jeweils wenn du sie besiegt hast. Warst du schon bei ihnen, sprich sie einfach noch einmal an. Eine Superangel gibt es noch nicht.
 
 <!-- AUTO wild -->
 | Ort | Wo | Pokémon |
 |---|---|---|
-| STRAND CORALIA, Westen | Surfen | Wingull 60 %, Tentacha 30 %, Mantirps 5 %, Azurill 4 %, Lapras 1 % |
+| STRAND CORALIA, Westen | Surfen | Tentacha 60 %, Wingull 30 %, Mantirps 5 %, Eternia-Wailmer 4 %, Lapras 1 % |
 | STRAND CORALIA, Westen | Angel | Karpador 70 %, Krabby 30 % |
-| STRAND CORALIA, Westen | Profiangel | Karpador 60 %, Krabby 20 %, Sterndu 20 % |
-| STRAND CORALIA, Westen | Superangel | Krabby 40 %, Sterndu 40 %, Corasonn 15 %, Liebiskus 4 %, Barschwa 1 % |
-| STRAND CORALIA, Süden | Surfen | Wingull 60 %, Tentacha 30 %, Mantirps 5 %, Azurill 4 %, Lapras 1 % |
+| STRAND CORALIA, Westen | Profiangel | Sterndu 60 %, Eternia-Seemops 20 %, Remoraid 20 % |
+| STRAND CORALIA, Westen | Superangel | Lampi 40 %, Corasonn 40 %, Liebiskus 15 %, Barschwa 4 %, Lapras 1 % |
+| STRAND CORALIA, Süden | Surfen | Tentacha 60 %, Wingull 30 %, Mantirps 5 %, Eternia-Wailmer 4 %, Lapras 1 % |
 | STRAND CORALIA, Süden | Angel | Karpador 70 %, Krabby 30 % |
-| STRAND CORALIA, Süden | Profiangel | Karpador 60 %, Krabby 20 %, Sterndu 20 % |
-| STRAND CORALIA, Süden | Superangel | Krabby 40 %, Sterndu 40 %, Corasonn 15 %, Liebiskus 4 %, Barschwa 1 % |
-| INSELPFAD | Gras | Taubsi 20 %, Haspiror 20 %, Wadribie 10 %, Knilz 10 %, Hoothoot 10 %, Myrapla 10 %, Pichu 5 %, Samurzel 5 %, Nebulak 4 %, Pii 4 %, Evoli 1 %, Mampfaxo 1 % |
-| INSELPFAD | Surfen | Enton 60 %, Azurill 30 %, Marill 5 %, Seeper 4 %, Dratini 1 % |
+| STRAND CORALIA, Süden | Profiangel | Sterndu 60 %, Eternia-Seemops 20 %, Remoraid 20 % |
+| STRAND CORALIA, Süden | Superangel | Lampi 40 %, Corasonn 40 %, Liebiskus 15 %, Barschwa 4 %, Lapras 1 % |
+| INSELPFAD | Gras, am Tag | Dartiri 20 %, Haspiror 20 %, Knilz 10 %, Samurzel 10 %, Wadribie 10 %, Eternia-Raupy 10 %, Machollo 5 %, Pichu 5 %, Eternia-Stollunior 4 %, Vulpix 4 %, Evoli 1 %, Mampfaxo 1 % |
+| INSELPFAD | Gras, abends und nachts | Hoothoot 20 %, Myrapla 20 %, Knilz 10 %, Webarak 10 %, Eternia-Nebulak 10 %, Eternia-Raupy 10 %, Machollo 5 %, Pii 5 %, Hunduster 4 %, Vulpix 4 %, Evoli 1 %, Mampfaxo 1 % |
+| INSELPFAD | Surfen | Enton 60 %, Marill 30 %, Loturzel 5 %, Felino 4 %, Dratini 1 % |
 | INSELPFAD | Angel | Karpador 70 %, Goldini 30 % |
-| INSELPFAD | Profiangel | Karpador 60 %, Goldini 20 %, Quapsel 20 % |
-| INSELPFAD | Superangel | Goldini 40 %, Quaputzi 40 %, Seeper 19 %, Dratini 1 % |
-| LEUCHTTURMWEG | Gras | Wingull 20 %, Voltilamm 20 %, Eneco 10 %, Wablu 10 %, Haspiror 10 %, Taubsi 10 %, Pichu 5 %, Azurill 5 %, Nebulak 4 %, Pii 4 %, Evoli 1 %, Mampfaxo 1 % |
-| LEUCHTTURMWEG | Surfen | Wingull 60 %, Tentacha 30 %, Mantirps 5 %, Azurill 4 %, Lapras 1 % |
+| INSELPFAD | Profiangel | Quapsel 60 %, Goldini 20 %, Felino 20 % |
+| INSELPFAD | Superangel | Quaputzi 40 %, Golking 40 %, Seeper 15 %, Barschwa 4 %, Dratini 1 % |
+| LEUCHTTURMWEG | Gras, am Tag | Wingull 20 %, Eternia-Wablu 20 %, Eneco 10 %, Voltilamm 10 %, Eternia-Klonkett 10 %, Krabby 10 %, Fukano 5 %, Azurill 5 %, Eguana 4 %, Togepi 4 %, Riolu 1 %, Formeo 1 % |
+| LEUCHTTURMWEG | Gras, abends und nachts | Sheinux 20 %, Eternia-Voltilamm 20 %, Volbeat 10 %, Illumise 10 %, Eternia-Klonkett 10 %, Krabby 10 %, Fukano 5 %, Frizelbliz 5 %, Lichtel 4 %, Piepi 4 %, Riolu 1 %, Formeo 1 % |
+| LEUCHTTURMWEG | Surfen | Tentacha 60 %, Wingull 30 %, Mantirps 5 %, Eternia-Wailmer 4 %, Lapras 1 % |
 | LEUCHTTURMWEG | Angel | Karpador 70 %, Krabby 30 % |
-| LEUCHTTURMWEG | Profiangel | Karpador 60 %, Krabby 20 %, Sterndu 20 % |
-| LEUCHTTURMWEG | Superangel | Krabby 40 %, Sterndu 40 %, Corasonn 15 %, Liebiskus 4 %, Barschwa 1 % |
-| BLÜTENWALD | Gras | Lilminip 20 %, Waumboll 20 %, Myrapla 10 %, Hoppspross 10 %, Wommel 10 %, Knilz 10 %, Knospi 5 %, Paras 5 %, Bubungus 4 %, Imantis 4 %, Strawickl 1 %, Meikro 1 % |
-| PALMERA-STRAND | Gras | Sankabuh 20 %, Krabbox 20 %, Peppeck 10 %, Owei 10 %, Frubberl 10 %, Ganovil 10 %, Flegmon 5 %, Schalellos 5 %, Choreogel 4 %, Curelei 4 %, Elekid 1 %, Kaumalat 1 % |
-| PALMERA-STRAND | Surfen | Wingull 60 %, Tentacha 30 %, Finneon 5 %, Garstella 4 %, Lapras 1 % |
-| PALMERA-STRAND | Angel | Karpador 70 %, Krabby 30 % |
-| PALMERA-STRAND | Profiangel | Karpador 60 %, Krebscorps 20 %, Muschas 20 % |
-| PALMERA-STRAND | Superangel | Kanivanha 40 %, Seeper 40 %, Scampisto 15 %, Algitt 4 %, Dratini 1 % |
-| PALMERA | Surfen | Wingull 60 %, Tentacha 30 %, Finneon 5 %, Garstella 4 %, Lapras 1 % |
-| PALMERA | Angel | Karpador 70 %, Krabby 30 % |
-| PALMERA | Profiangel | Karpador 60 %, Krebscorps 20 %, Muschas 20 % |
-| PALMERA | Superangel | Kanivanha 40 %, Seeper 40 %, Scampisto 15 %, Algitt 4 %, Dratini 1 % |
+| LEUCHTTURMWEG | Profiangel | Sterndu 60 %, Eternia-Seemops 20 %, Remoraid 20 % |
+| LEUCHTTURMWEG | Superangel | Lampi 40 %, Corasonn 40 %, Liebiskus 15 %, Barschwa 4 %, Lapras 1 % |
+| BLÜTENWALD | Gras, am Tag | Eternia-Knospi 20 %, Waumboll 20 %, Lilminip 10 %, Hoppspross 10 %, Strawickl 10 %, Wommel 10 %, Sesokitz 5 %, Flabébé 5 %, Imantis 4 %, Trasla 4 %, Tangela 1 %, Skaraborn 1 % |
+| BLÜTENWALD | Gras, abends und nachts | Bubungus 20 %, Paras 20 %, Tarnpignon 10 %, Nincada 10 %, Wattzapf 10 %, Paragoni 10 %, Toxiped 5 %, Traunfugil 5 %, Eternia-Pionskora 4 %, Trasla 4 %, Tangela 1 %, Ignivor 1 % |
+| PALMERA-STRAND | Gras, am Tag | Sankabuh 20 %, Peppeck 20 %, Krabbox 10 %, Owei 10 %, Frubberl 10 %, Ganovil 10 %, Eternia-Kanivanha 5 %, Curelei 5 %, Choreogel 4 %, Eternia-Serpifeu 4 %, Tropius 1 %, Kaumalat 1 % |
+| PALMERA-STRAND | Gras, abends und nachts | Molunk 20 %, Sankabuh 20 %, Ganovil 10 %, Flegmon 10 %, Sterndu 10 %, Krabbox 10 %, Eternia-Kanivanha 5 %, Elekid 5 %, Zobiris 4 %, Eternia-Panflam 4 %, Eternia-Tanhel 1 %, Kaumalat 1 % |
+| PALMERA-STRAND | Surfen | Tentacha 60 %, Finneon 30 %, Garstella 5 %, Eternia-Wailmer 4 %, Lapras 1 % |
+| PALMERA-STRAND | Angel | Karpador 70 %, Finneon 30 % |
+| PALMERA-STRAND | Profiangel | Krebscorps 60 %, Muschas 20 %, Seeper 20 % |
+| PALMERA-STRAND | Superangel | Kanivanha 40 %, Scampisto 40 %, Algitt 15 %, Garstella 4 %, Dratini 1 % |
+| PALMERA | Surfen | Tentacha 60 %, Finneon 30 %, Garstella 5 %, Eternia-Wailmer 4 %, Lapras 1 % |
+| PALMERA | Angel | Karpador 70 %, Finneon 30 % |
+| PALMERA | Profiangel | Krebscorps 60 %, Muschas 20 %, Seeper 20 % |
+| PALMERA | Superangel | Kanivanha 40 %, Scampisto 40 %, Algitt 15 %, Garstella 4 %, Dratini 1 % |
 <!-- ENDE wild -->
 
 Einmalig: KNILZ, TARNPIGNON und WADRIBIE in der PFLANZEN-PRÜFUNG, NEBULAK im LEUCHTTURM.

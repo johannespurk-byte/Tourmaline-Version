@@ -63,13 +63,15 @@ struct DexMove
     u16 level;
 };
 
+#define SPOT_DAY   (1 << 0)
+#define SPOT_NIGHT (1 << 1)
+
 struct DexSpot
 {
     u16 mapsec;
     u8 way;
-    u8 minLevel;
-    u8 maxLevel;
     u8 chance;
+    u8 when; // SPOT_DAY, SPOT_NIGHT (the level is not shown: it follows the party of the player)
 };
 
 struct Dex
@@ -412,22 +414,22 @@ static const u8 sLandChances[] = {20, 20, 10, 10, 10, 10, 5, 5, 4, 4, 1, 1};
 static const u8 sWaterChances[] = {60, 30, 5, 4, 1};
 static const u8 sFishingChances[] = {70, 30, 60, 20, 20, 40, 40, 15, 4, 1}; // old, good and super rod
 
-static void LookAt(const struct WildPokemonInfo *info, u32 mapsec, u32 way, const u8 *chances, u32 count)
+static void LookAt(const struct WildPokemonInfo *info, u32 mapsec, u32 way, u32 when, const u8 *chances, u32 count)
 {
-    struct DexSpot spot = {.mapsec = mapsec, .way = way, .minLevel = 255};
+    struct DexSpot spot = {.mapsec = mapsec, .way = way};
     u32 i;
 
     if (info == NULL)
         return;
     for (i = 0; i < count; i++)
     {
-        if (info->wildPokemon[i].species != sDex->species)
+        // any form counts: here on the isle most live in the form of ETERNIA
+        if (SpeciesToNationalPokedexNum(info->wildPokemon[i].species) != SpeciesToNationalPokedexNum(sDex->species))
             continue;
-        spot.minLevel = min(spot.minLevel, info->wildPokemon[i].minLevel);
-        spot.maxLevel = max(spot.maxLevel, info->wildPokemon[i].maxLevel);
+        spot.when = when;
         spot.chance = min(100, spot.chance + chances[i]);
     }
-    if (spot.minLevel == 255)
+    if (spot.when == 0)
         return;
     for (i = 0; i < sDex->spotCount; i++) // the same place at another time of the day or on another floor
     {
@@ -435,8 +437,7 @@ static void LookAt(const struct WildPokemonInfo *info, u32 mapsec, u32 way, cons
 
         if (old->mapsec == mapsec && old->way == way)
         {
-            old->minLevel = min(old->minLevel, spot.minLevel);
-            old->maxLevel = max(old->maxLevel, spot.maxLevel);
+            old->when |= spot.when;
             old->chance = max(old->chance, spot.chance);
             return;
         }
@@ -457,11 +458,12 @@ static void FindSpots(void)
         for (time = 0; time < TIMES_OF_DAY_COUNT; time++)
         {
             const struct WildEncounterTypes *types = &gWildMonHeaders[i].encounterTypes[time];
+            u32 when = (time == TIME_EVENING || time == TIME_NIGHT) ? SPOT_NIGHT : SPOT_DAY;
 
-            LookAt(types->landMonsInfo, mapsec, WILD_AREA_LAND, sLandChances, ARRAY_COUNT(sLandChances));
-            LookAt(types->waterMonsInfo, mapsec, WILD_AREA_WATER, sWaterChances, ARRAY_COUNT(sWaterChances));
-            LookAt(types->rockSmashMonsInfo, mapsec, WILD_AREA_ROCKS, sWaterChances, ARRAY_COUNT(sWaterChances));
-            LookAt(types->fishingMonsInfo, mapsec, WILD_AREA_FISHING, sFishingChances, ARRAY_COUNT(sFishingChances));
+            LookAt(types->landMonsInfo, mapsec, WILD_AREA_LAND, when, sLandChances, ARRAY_COUNT(sLandChances));
+            LookAt(types->waterMonsInfo, mapsec, WILD_AREA_WATER, when, sWaterChances, ARRAY_COUNT(sWaterChances));
+            LookAt(types->rockSmashMonsInfo, mapsec, WILD_AREA_ROCKS, when, sWaterChances, ARRAY_COUNT(sWaterChances));
+            LookAt(types->fishingMonsInfo, mapsec, WILD_AREA_FISHING, when, sFishingChances, ARRAY_COUNT(sFishingChances));
         }
     }
     for (i = 0; i < RAID_COUNT; i++)
@@ -843,7 +845,7 @@ static void DrawMoves(void)
 static void DrawSpots(void)
 {
     u32 i;
-    u8 str[40], *end;
+    u8 str[40];
 
     FindSpots();
     if (sDex->spotCount == 0)
@@ -862,20 +864,18 @@ static void DrawSpots(void)
         UiKit_TextFit(13, y + 1, FONT_NORMAL, gUiWhite, str, 96);
         switch (spot->way)
         {
-        case WILD_AREA_LAND:    end = StringCopy(str, T2(sText_Grass)); break;
-        case WILD_AREA_WATER:   end = StringCopy(str, T2(sText_Water)); break;
-        case WILD_AREA_ROCKS:   end = StringCopy(str, T2(sText_Rocks)); break;
-        case WILD_AREA_FISHING: end = StringCopy(str, T2(sText_Fishing)); break;
-        case WILD_AREA_HIDDEN:  end = StringCopy(str, T2(sText_Hidden)); break;
-        default:                end = StringCopy(str, T2(sText_Raid)); break;
+        case WILD_AREA_LAND:    StringCopy(str, T2(sText_Grass)); break;
+        case WILD_AREA_WATER:   StringCopy(str, T2(sText_Water)); break;
+        case WILD_AREA_ROCKS:   StringCopy(str, T2(sText_Rocks)); break;
+        case WILD_AREA_FISHING: StringCopy(str, T2(sText_Fishing)); break;
+        case WILD_AREA_HIDDEN:  StringCopy(str, T2(sText_Hidden)); break;
+        default:                StringCopy(str, T2(sText_Raid)); break;
         }
         UiKit_Text(113, y + 3, FONT_SMALL, spot->way > WILD_AREA_HIDDEN ? gUiPink : gUiAccent, str);
         if (spot->way > WILD_AREA_HIDDEN)
             continue;
-        end = Number(StringCopy(str, sText_LevelSign), spot->minLevel);
-        if (spot->maxLevel != spot->minLevel)
-            end = Number(StringCopy(end, sText_Dash), spot->maxLevel);
-        UiKit_TextRight(196, y + 3, FONT_SMALL, gUiWhite, str);
+        if (spot->way == WILD_AREA_LAND && spot->when != (SPOT_DAY | SPOT_NIGHT))
+            UiKit_TextRight(196, y + 3, FONT_SMALL, spot->when == SPOT_NIGHT ? gUiAccent : gUiWhite, spot->when == SPOT_NIGHT ? T2(sText_Night) : T2(sText_Day));
         StringCopy(Number(str, spot->chance), sText_Percent);
         UiKit_TextRight(226, y + 3, FONT_SMALL, gUiGrey, str);
     }

@@ -4,10 +4,11 @@
    own.py says who has which POKeMON; moves, abilities, natures, EVs and items are chosen here. The rules:
    Everybody: four moves, all IVs 31, a fitting ability.
    Normal trainers (normal() in own.py): three teams as well, but without raised stats, tactics and Mega Evolution.
-     NORMAL   two or three POKeMON without EVs        HARD  one more, one level higher, half of the EVs, the last one holds an item
+     NORMAL   two or three POKeMON without EVs, but every move and ability is chosen by hand (MOVES in own.py)
+     HARD     one more, one level higher, half of the EVs, the last one holds an item
      EXTREME  four or five, some of them evolved, two levels higher, all EVs, everybody holds an item, tournament moves, the best AI
    Important trainers (boss() in own.py): three teams.
-     NORMAL   four POKeMON before the first GYM, five after it, six from the second GYM LEADER on
+     NORMAL   four POKeMON before the first GYM, five after it, six from the second GYM LEADER on; moves by hand, one or two items
      HARD     always six (but not in the laboratory) with full EVs and an item; from the third GYM on the signature Mega Evolves
      EXTREME  the same with better POKeMON, tournament sets and one level more; the signature Mega Evolves from the first GYM LEADER on
      The signature is the last POKeMON. It gets raised stats when it enters the battle ("Stat Boosts:"), from NORMAL to EXTREME more of them.
@@ -143,8 +144,9 @@ def equip(species, levels, mode, doubles, given={}, items='none', mega=None, sta
             if mode == 'Hard':
                 m['evs'] = evs(n, moves, a)
                 m['item'] = best_item(n, moves, a, used_items, None, l, g.get('item'))
-            elif items == 'ace' and last:
-                m['item'] = g.get('item') or ('SITRUS_BERRY' if l >= 20 else 'ORAN_BERRY')
+            else:                                 # NORMAL: a berry for the last one and what is chosen by hand
+                m['item'] = g.get('item') or ('SITRUS_BERRY' if l >= 20 else 'ORAN_BERRY') if items == 'ace' and last else g.get('item')
+                m['nature'] = plain_nature(n, moves, a)
         if mode != 'Normal' and l < 8:            # the very first battle
             m['item'] = 'ORAN_BERRY'
         if n == mega:
@@ -162,6 +164,18 @@ def equip(species, levels, mode, doubles, given={}, items='none', mega=None, sta
                 m[k] = g[k]
         out.append(m)
     return out
+
+
+def plain_nature(n, moves, a):
+    """NORMAL: one that helps what the POKeMON does, and never at the cost of its defence"""
+    kind, _, none = role(n, moves, a)
+    fast = SPECIES[n]['stats'][5] >= 80
+    if none:
+        return 'Bold'
+    both = {MOVES[m]['cat'] for m in moves} >= {'PHYSICAL', 'SPECIAL'} and abs(SPECIES[n]['stats'][1] - SPECIES[n]['stats'][3]) <= 15
+    if both:
+        return 'Hardy'
+    return {'PHYSICAL': ('Adamant', 'Jolly'), 'SPECIAL': ('Modest', 'Timid')}[kind][fast]
 
 
 def stone(n, moves, a):

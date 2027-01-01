@@ -63,13 +63,13 @@ Mossgrove_HerbShop_EventScript_Oddish::
 	end
 
 Mossgrove_HerbShop_Text_LetterHere:
-	tm_de 736
+	tm_de 737
 	.string "Bitter medicine, sweet laugh?\n"
 	.string "Hahaha! That can only be me! Give\l"
 	.string "me that letter!$"
 
 Mossgrove_HerbShop_Text_Letter:
-	tm_de 735
+	tm_de 736
 	.string "“Old friend! LAPRAS had a cough. I\n"
 	.string "gave it your powder. It hasn't\l"
 	.string "coughed since. It hasn't looked at\l"
@@ -77,31 +77,31 @@ Mossgrove_HerbShop_Text_Letter:
 	.string "“Please send another kilo. JONTE.”$"
 
 Mossgrove_HerbShop_Text_LetterThanks:
-	tm_de 737
+	tm_de 738
 	.string "Hahaha! That's how it has to be! If\n"
 	.string "they're offended, they're healthy!$"
 
 Mossgrove_HerbShop_Text_Clerk:
-	tm_de 732
+	tm_de 733
 	.string "Welcome to the HERB SHOP.\n"
 	.string "Everything here grows in our woods.\p"
 	.string "It tastes bitter, but it works!$"
 
 Mossgrove_HerbShop_Text_Healer:
-	tm_de 733
+	tm_de 734
 	.string "Herbal medicine is cheap and\n"
 	.string "strong, but POKéMON hate the taste.\p"
 	.string "Try it. The first dose is on the\n"
 	.string "house!$"
 
 Mossgrove_HerbShop_Text_HealerAfter:
-	tm_de 734
+	tm_de 735
 	.string "Use it too often and your POKéMON\n"
 	.string "will like you less. Give them a\l"
 	.string "treat afterwards!$"
 
 Mossgrove_HerbShop_Text_Oddish:
-	tm_de 738
+	tm_de 739
 	.string "{TM_NAME}ODDISH: Oddish!\p"
 	.string "There's a price tag on its leaves.\n"
 	.string "That must be a mistake…$"

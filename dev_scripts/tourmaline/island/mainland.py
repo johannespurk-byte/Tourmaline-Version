@@ -1,13 +1,13 @@
 """Tourmaline: who lives on the north western corner of the mainland: the beach where the boat arrives and PALMERA with its nine huts. The world itself is in
    mainland_world.py. The GYM, the TRAINERS' SCHOOL and the roads to the south and to the east are still closed: see the signs and the barriers.
    Imported by routes.py. VAR_CORALIA_TOWER 15: on the way over the sea, 16: arrived"""
-import json
 import os
 import mainland_world as land
 from mainland_world import BEACH, TOWN, DOORS, SIGNS, FIGHTERS
 from mapkit import *
 import lab
 import dream
+import wild
 
 HOUSES = ['Palmera_House%d' % i for i in range(1, 10)]
 PC1, PC2, MART = 'Palmera_PokemonCenter_1F', 'Palmera_PokemonCenter_2F', 'Palmera_Mart'
@@ -106,7 +106,7 @@ def beach(R, on):
 @@_EventScript_NoRest::
 	releaseall
 	end
-''' % (R.mw.PIER[0] + 1 - x0, R.mw.PIER[1] + 6 - y0) + ''.join(battle(R, n) for n in FIGHTERS) + R.shop('Stand', ('FRESH_WATER', 'SODA_POP', 'LEMONADE', 'MOOMOO_MILK', 'CASTELIACONE'), False) +
+''' % (R.mw.PIER[0] + 1 - x0, R.mw.PIER[1] + 6 - y0) + ''.join(battle(R, n) for n in FIGHTERS if n != 'Pedro') + R.angler('Pedro', 'PEDRO', 'GOOD').replace('TRAINER_ISLE_', 'TRAINER_PALMERA_') + R.shop('Stand', ('FRESH_WATER', 'SODA_POP', 'LEMONADE', 'MOOMOO_MILK', 'CASTELIACONE'), False) +
         R.talk('Lifeguard', 'Boy', 'Customer') + R.cry('Slowpoke', 'SLOWPOKE') + R.cry('Pelipper', 'PELIPPER') + R.read('SignPier', 'SignBeach', 'Castle', 'Canoe', 'Fire'), [
         ('LinneaArrived', "Land ho! {PLAYER}, that's it! The mainland of ETERNIA!\\pSmell that! Salt, coconut and… fried noodles!", "Land in Sicht! {PLAYER}, das ist es! Das Festland von ETERNIA!\\pRiech mal! Salz, Kokosnuss und… gebratene Nudeln!"),
         ('CorvinArrived', "The village behind the beach is PALMERA. According to my notes, it has the second GYM.\\pAnd according to my notes, LINNEA was seasick for exactly forty minutes.",
@@ -127,6 +127,7 @@ def beach(R, on):
         ('MarisolAfter', "ORICORIO changes its dance with every nectar. Mine likes the fiery one best.", "CHOREOGEL tanzt mit jedem Nektar anders. Meins mag den feurigen am liebsten."),
         ('PedroIntro', "Everything that bites here is poisonous, armed or a dragon. Want to see?", "Was hier anbeißt, ist giftig, bewaffnet oder ein Drache. Willst du mal sehen?"),
         ('PedroDefeat', "And you're a big fish, too!", "Und du bist auch ein dicker Fisch!"),
+        ('PedroRod', "Whoever reels ME in has earned something better than a stick with a string. Here, my good one! It gets deeper down.", "Wer MICH an Land zieht, hat etwas Besseres verdient als einen Stock mit Schnur. Hier, meine gute! Damit kommst du tiefer."),
         ('PedroAfter', "In the evening we light the fire and I tell them how big it was. It gets bigger every evening.", "Abends machen wir Feuer, und ich erzähle, wie groß er war. Er wird jeden Abend größer."),
         ('JaroIntro', "On your way to the GYM? Then you have to get past me first. I've been training here for weeks!", "Du willst zur ARENA? Dann musst du erst an mir vorbei. Ich trainiere hier seit Wochen!"),
         ('JaroDefeat', "Weeks! All those weeks!", "Wochen! All die Wochen!"),
@@ -297,22 +298,6 @@ def rooms(R):
         ('Wife', "He's been telling every guest about his travels for forty years. I know them all by heart. And I still like listening.", "Seit vierzig Jahren erzählt er jedem Gast von seinen Reisen. Ich kenne alle auswendig. Und höre trotzdem gern zu.")])
 
 
-def wild():
-    """what roams the dunes and the sea"""
-    f = 'src/data/wild_encounters.json'
-    d = json.load(open(f))
-    m = lambda s, a, b: dict(min_level=a, max_level=b, species='SPECIES_' + s)
-    sea = dict(encounter_rate=4, mons=[m('WINGULL', 15, 20), m('TENTACOOL', 15, 20), m('FINNEON', 16, 21), m('MAREANIE', 18, 22), m('LAPRAS', 22, 26)])
-    rod = dict(encounter_rate=30, mons=[m('MAGIKARP', 8, 12), m('KRABBY', 8, 12), m('MAGIKARP', 14, 20), m('CORPHISH', 14, 20), m('SHELLDER', 14, 20), m('CARVANHA', 24, 30), m('HORSEA', 24, 30),
-                                        m('CLAUNCHER', 24, 30), m('SKRELP', 24, 30), m('DRATINI', 26, 30)])
-    land_ = dict(encounter_rate=15, mons=[m(*v) for v in (('SANDYGAST', 14, 16), ('CRABRAWLER', 14, 16), ('PIKIPEK', 14, 16), ('EXEGGCUTE', 14, 16), ('BOUNSWEET', 14, 16), ('SANDILE', 14, 16), ('SLOWPOKE', 15, 17),
-                                                          ('SHELLOS', 15, 17), ('ORICORIO', 15, 17), ('COMFEY', 16, 18), ('ELEKID', 16, 18), ('GIBLE', 17, 18))])
-    g = next(g for g in d['wild_encounter_groups'] if g['label'] == 'gWildMonHeaders')
-    g['encounters'] = [e for e in g['encounters'] if not e.get('map', '').startswith('MAP_PALMERA')] + [
-        dict(map='MAP_PALMERA_BEACH', base_label='gPalmera_Beach', land_mons=land_, water_mons=sea, fishing_mons=rod), dict(map='MAP_PALMERA', base_label='gPalmera', water_mons=sea, fishing_mons=rod)]
-    open(f, 'w', encoding='utf-8').write(json.dumps(d, indent=2, ensure_ascii=False) + '\n')
-
-
 def write(R):
     w = land.main()
     walk, far = w.check()
@@ -320,4 +305,4 @@ def write(R):
     beach(R, on)
     town(R, on)
     rooms(R)
-    wild()
+    wild.write()

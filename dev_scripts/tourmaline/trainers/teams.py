@@ -334,10 +334,8 @@ def nature(n, moves, abil=''):
     fast = sp >= 70
     if none:
         return 'Bold' if d <= sd else 'Calm'
-    if mixed and max(a, sa) < 1.35 * min(a, sa):
-        return ('Hasty' if fast else 'Brave' if sp < 45 else 'Lonely') if kind == 'PHYSICAL' else ('Timid' if fast and False else 'Naive' if fast else 'Mild')
-    if mixed:
-        return ('Naive' if fast else 'Lonely') if kind == 'PHYSICAL' else ('Naive' if fast else 'Mild')
+    if mixed and fast:                            # the slow ones only lower what they do not need
+        return 'Hasty' if kind == 'PHYSICAL' else 'Naive'
     if kind == 'PHYSICAL':
         return 'Jolly' if fast and sp >= 80 else 'Adamant'
     return 'Timid' if fast and sp >= 80 else 'Modest'
