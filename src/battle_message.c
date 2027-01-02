@@ -2652,6 +2652,21 @@ static const struct BattleWindowText *const sBattleTextOnWindowsInfo[] =
 
 static const u8 sRecordedBattleTextSpeeds[] = {8, 4, 1, 0};
 
+// Tourmaline: what a trainer says has to stay until the player has read it. Without this the trainer
+// slid out again at once and the next message wiped the sentence away.
+static void WaitForPlayerAfterText(u8 *text, u32 size)
+{
+    u32 len = StringLength(text);
+
+    if (len == 0 || len + 3 > size || text[len - 1] == CHAR_PROMPT_CLEAR || text[len - 1] == CHAR_PROMPT_SCROLL)
+        return;
+    if (len >= 2 && text[len - 2] == EXT_CTRL_CODE_BEGIN && text[len - 1] == EXT_CTRL_CODE_PAUSE_UNTIL_PRESS)
+        return;
+    text[len] = EXT_CTRL_CODE_BEGIN;
+    text[len + 1] = EXT_CTRL_CODE_PAUSE_UNTIL_PRESS;
+    text[len + 2] = EOS;
+}
+
 void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
 {
     s32 i;
@@ -3060,6 +3075,8 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
     }
 
     BattleStringExpandPlaceholdersToDisplayedString(stringPtr);
+    if (stringID == STRINGID_TRAINERSLIDE)
+        WaitForPlayerAfterText(gDisplayedStringBattle, sizeof(gDisplayedStringBattle));
 }
 
 u32 BattleStringExpandPlaceholdersToDisplayedString(const u8 *src)
@@ -4093,25 +4110,6 @@ void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
     }
 }
 
-// Tourmaline: BATTLE TEXT = PRESS A: a battle message gets a wait for A or B at its end, unless it
-// already waits (\\p) or asks a question (then a Yes/No box follows)
-static EWRAM_DATA u8 sTourmalineWaitText[400] = {0};
-
-static const u8 *Tourmaline_AddBattleTextWait(const u8 *text)
-{
-    u32 len = StringLength(text);
-
-    if (len == 0 || len + 3 > sizeof(sTourmalineWaitText))
-        return text;
-    if (text[len - 1] == CHAR_PROMPT_CLEAR || text[len - 1] == CHAR_PROMPT_SCROLL || text[len - 1] == CHAR_QUESTION_MARK)
-        return text;
-    memcpy(sTourmalineWaitText, text, len);
-    sTourmalineWaitText[len] = EXT_CTRL_CODE_BEGIN;
-    sTourmalineWaitText[len + 1] = EXT_CTRL_CODE_PAUSE_UNTIL_PRESS;
-    sTourmalineWaitText[len + 2] = EOS;
-    return sTourmalineWaitText;
-}
-
 void BattlePutTextOnWindow(const u8 *text, u8 windowId)
 {
     const struct BattleWindowText *textInfo = sBattleTextOnWindowsInfo[gBattleScripting.windowsType];
@@ -4172,9 +4170,6 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
         gTextFlags.autoScroll = TRUE;
     else
         gTextFlags.autoScroll = FALSE;
-
-    if (windowId == B_WIN_MSG && !gTextFlags.autoScroll && Tourmaline_GetBattleTextMode() == OPTIONS_BATTLE_TEXT_BUTTON)
-        printerTemplate.currentChar = Tourmaline_AddBattleTextWait(printerTemplate.currentChar);
 
     if (windowId == B_WIN_MSG || windowId == ARENA_WIN_JUDGMENT_TEXT || windowId == B_WIN_OAK_OLD_MAN)
     {

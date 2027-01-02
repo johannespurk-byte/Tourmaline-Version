@@ -653,7 +653,7 @@ struct SaveBlock2
              u16 optionsLanguage:1; // Tourmaline: TOURMALINE_LANG_DE or TOURMALINE_LANG_EN
              u16 optionsFollowersOff:1; // Tourmaline: TRUE hides the follower Pokémon
              u16 tourmalineDifficulty:2; // Tourmaline: TM_DIFFICULTY_NORMAL/HARD/EXTREME
-    /*0x16*/ u16 optionsBattleText:2; // Tourmaline: OPTIONS_BATTLE_TEXT_[NORMAL/FAST/BUTTON]
+    /*0x16*/ u16 unusedBattleText:2; // Tourmaline: was the option BATTLE TEXT
              u16 optionsAutoRun:1; // Tourmaline: TRUE runs without B, B walks
              u16 optionsNoNicknames:1; // Tourmaline: TRUE does not ask for a name after a catch
              u16 optionsMenuColor:3; // Tourmaline: place in sMenuColors (src/tourmaline_start_menu.c)

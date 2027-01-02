@@ -11,6 +11,7 @@ Alles aus dem Hauptordner des Spiels starten.
                          Nur einen neu machen: make_remixes.py vs_rival. Alle Einstellungen stehen oben in der Datei
   check_songs.py         findet Lieder, die das Spiel spielen will, die aber nicht in der ROM sind (sie wären stumm)
   ui_sounds.py           Töne für Text, Cursor, Menüs, PC und Laden, berechnet, nicht aufgenommen
+  world_sounds.py        Töne für Türen, Wände, Warps, Bälle, EP, Treffer und Ohnmacht, ebenfalls berechnet
   render.py              macht aus jedem Lied eine mp3 zum Anhören:  render.py ORDNER mus_tm_vs_trainer
 
 Welches Thema wann spielt: src/tourmaline/battle_music.c und GetBattleBGM in src/pokemon.c.

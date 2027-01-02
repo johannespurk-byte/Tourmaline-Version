@@ -447,6 +447,7 @@ Alle Werkzeuge liegen in `dev_scripts/tourmaline/music/`. Jedes wird **aus dem H
 | ein Lied anhören, ohne zu spielen | `render.py` |
 | eigene Instrumente | `samples.py` |
 | Töne für Cursor, Text und Menüs | `ui_sounds.py` |
+| Töne für Türen, Wände, Bälle, Treffer, Ohnmacht und alles andere in der Spielwelt | `world_sounds.py` |
 
 ### Ein Lied benutzen
 
@@ -728,7 +729,8 @@ Alle normalen Attacken haben eine neue Animation im selben Stil, bis auf eine Ha
 | eine alte Attacke anders aussehen lassen | `dev_scripts/tourmaline/moves_fx/classic1.txt` bis `classic4.txt` |
 | eine eigene Attacke von Turmalin ändern | `dev_scripts/tourmaline/moves_fx/choreo.py` |
 | ein neues Bild malen | `dev_scripts/tourmaline/moves_fx/art.py` |
-| die Töne ändern | `dev_scripts/tourmaline/music/battle_sounds.py` |
+| die Töne der Attacken ändern | `dev_scripts/tourmaline/music/battle_sounds.py` |
+| die Töne für Bälle, Trainer-Einzug, EP und Ohnmacht ändern | `dev_scripts/tourmaline/music/world_sounds.py` |
 
 In den `classic`-Dateien ist jede Attacke **eine Zeile**: Name, Farbe, dann die Schritte der Reihe nach.
 

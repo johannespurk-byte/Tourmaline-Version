@@ -59,43 +59,61 @@ def run(notes, step, sec=.22, decay=16, make=glass, last=None):
     return mix(*[(i * step, 1 if i else .8, make(n, last if last and i == len(notes) - 1 else sec, decay if not (last and i == len(notes) - 1) else decay * .5)) for i, n in enumerate(notes)])
 
 
-# name: (sample, volume of the song, player)
+def pop(n, sec, decay=30, snap=7.):
+    """a round, short mallet: starts a little too high and snaps to its tone"""
+    x, f = t(sec), hz(n)
+    p = 2 * np.pi * np.cumsum(f * 2 ** (snap * np.exp(-x * 220) / 12)) / R
+    return (np.sin(p) + .22 * np.sin(3.93 * p) * np.exp(-x * 90) * (3.93 * f < 6000) + .12 * np.sin(2 * p)) * np.exp(-x * decay) * (1 - np.exp(-x * 2600))
+
+
+def bell(n, sec, decay=7):
+    """a soft electric piano: two tones, one bends the other"""
+    x, f = t(sec), hz(n)
+    m = 1.5 * np.exp(-x * 14) * np.sin(2 * np.pi * 2 * f * x)
+    return (np.sin(2 * np.pi * f * x + m) + .25 * np.sin(2 * np.pi * f * 1.003 * x)) * np.exp(-x * decay) * (1 - np.exp(-x * 1200))
+
+
+def chord(notes, step, sec, decay=7, make=bell):
+    return mix(*[(i * step, .8 + .05 * i, make(n, sec, decay)) for i, n in enumerate(notes)])
+
+
+# name: (sample, volume of the song)
 SOUNDS = {
-    'se_tm_text': (lambda: mix((0, 1, glass('E6', .07, 55, .2)), (.022, .8, glass('B6', .08, 48, .1))), 58),
-    'se_tm_cursor': (lambda: mix((0, 1, wood(980, .04, 95)), (0, .5, glass('A5', .045, 80))), 62),
-    'se_select': (lambda: mix((0, 1, glass('A5', .09, 45)), (.035, 1, glass('E6', .13, 30))), 70),
-    'se_win_open': (lambda: mix((0, .5, paper(.09, 900, 4200)), (0, .8, glass('A5', .1, 30)), (.035, .8, glass('Db6', .1, 28)), (.07, 1, glass('E6', .18, 20))), 74),
-    'se_failure': (lambda: mix((0, 1, soft('Eb4', .11, 14)), (.1, 1, soft('B3', .2, 11))), 66),
-    'se_boo': (lambda: mix((0, 1, soft('E4', .09, 12)), (.09, 1, soft('Eb4', .22, 11, -1.5))), 64),
-    'se_success': (lambda: run(['A5', 'Db6', 'E6', 'A6'], .06, .2, 16, last=.45), 66),
-    'se_pin': (lambda: mix((0, .9, glass('B5', .07, 30, .5)), (.055, 1, glass('Gb6', .3, 13, .4)), (0, .3, wood(1500, .03, 120))), 66),
-    'se_exit': (lambda: mix((0, .9, wood(150, .12, 34)), (.03, .8, paper(.2, 300, 1800, .6)), (.17, .5, wood(110, .1, 40))), 72),
-    'se_use_item': (lambda: mix((0, .6, paper(.06, 1500, 5000)), (.03, .8, glass('D6', .12, 24)), (.09, .8, glass('A6', .14, 20)), (.15, 1, glass('Gb6', .3, 13))), 78),
-    'se_dex_page': (lambda: mix((0, 1, paper(.12, 1400, 5000, .7)), (.075, .35, wood(420, .04, 90))), 54),
-    'se_dex_scroll': (lambda: mix((0, 1, glass('E6', .05, 70, .15)), (0, .35, paper(.04, 2000, 5000))), 56),
-    'se_dex_search': (lambda: run(['E5', 'B5', 'E6', 'B5', 'E6', 'B6'], .055, .11, 26, last=.3), 70),
-    'se_pc_on': (lambda: mix((0, .5, soft('A3', .3, 7, 12)), (.12, .8, glass('A5', .14, 20)), (.2, 1, glass('E6', .3, 13))), 82),
-    'se_pc_off': (lambda: mix((0, .9, glass('E6', .12, 22)), (.07, .9, glass('A5', .16, 18)), (.1, .5, soft('A4', .24, 9, -12))), 80),
-    'se_pc_login': (lambda: run(['A5', 'E6', 'Db6', 'A6'], .075, .16, 18, last=.36), 76),
-    'se_save': (lambda: mix((0, .7, glass('A5', .5, 8)), (.09, .8, glass('Db6', .5, 8)), (.18, .9, glass('E6', .5, 7)), (.27, 1, glass('B6', .75, 5.5)), (.27, .5, soft('A4', .7, 5))), 84),
-    'se_shop': (lambda: mix((0, .5, wood(700, .04, 90)), (.03, .8, glass('B6', .07, 40, .6)), (.09, 1, glass('E7', .4, 11, .3)), (.09, .4, glass('B6', .3, 14))), 80),
-    'se_rg_bag_cursor': (lambda: mix((0, 1, wood(880, .04, 95)), (0, .5, glass('B5', .045, 75))), 64),
-    'se_rg_bag_pocket': (lambda: mix((0, .9, paper(.1, 700, 3600)), (.05, .8, wood(520, .06, 70)), (.06, .4, glass('A5', .07, 40))), 66),
-    'se_rg_card_open': (lambda: mix((0, .9, paper(.14, 800, 4600)), (.08, .8, glass('A5', .1, 25)), (.14, 1, glass('E6', .22, 16))), 66),
-    'se_rg_card_flip': (lambda: mix((0, 1, paper(.09, 1200, 5000)), (.06, .5, wood(640, .05, 80))), 56),
-    'se_rg_card_flipping': (lambda: mix((0, 1, paper(.06, 1200, 5000)), (.05, .9, paper(.06, 1500, 5000))), 46),
-    'se_pokenav_on': (lambda: mix((0, .4, paper(.08, 900, 4000)), (.02, .8, glass('E5', .1, 24)), (.08, .8, glass('A5', .1, 24)), (.14, 1, glass('E6', .26, 14))), 80),
-    'se_pokenav_off': (lambda: mix((0, .9, glass('E6', .1, 24)), (.06, .9, glass('A5', .1, 24)), (.12, 1, glass('E5', .2, 17))), 78),
-    'se_click': (lambda: mix((0, 1, wood(1250, .035, 110)), (.03, .5, wood(900, .03, 120))), 84),
-    'se_card': (lambda: mix((0, 1, paper(.08, 1300, 5000)), (.05, .6, wood(700, .05, 80))), 82),
-    'se_switch': (lambda: mix((0, 1, wood(420, .07, 60)), (.05, .9, wood(760, .06, 70)), (.06, .5, glass('E6', .16, 24))), 88),
-    'se_ding_dong': (lambda: mix((0, 1, glass('E6', .7, 6)), (.32, 1, glass('C6', 1., 4.5))), 82),
-    'se_tm_tab': (lambda: mix((0, .8, paper(.08, 1100, 4600)), (.02, .7, glass('E5', .08, 34)), (.05, .9, glass('B5', .14, 24))), 62),
-    'se_tm_open': (lambda: mix((0, .5, paper(.16, 500, 3600, 1.6)), (.02, .6, glass('D5', .12, 20)), (.07, .8, glass('A5', .14, 18)), (.12, 1, glass('E6', .3, 12))), 72),
-    'se_tm_back': (lambda: mix((0, .8, glass('B5', .08, 34)), (.045, .9, glass('E5', .14, 24)), (.02, .35, paper(.1, 500, 2600, .6))), 66),
-    'se_tm_plus': (lambda: mix((0, .5, wood(1400, .025, 130)), (.005, 1, glass('B5', .06, 55, .25))), 58),
-    'se_tm_minus': (lambda: mix((0, .5, wood(800, .03, 120)), (.005, 1, glass('E5', .06, 55, .25))), 60),
-    'se_tm_accept': (lambda: mix((0, .8, glass('A5', .16, 18)), (.06, .9, glass('E6', .18, 16)), (.12, 1, glass('Db7', .4, 10, .2)), (.12, .35, soft('A4', .3, 9))), 74),
+    'se_tm_text': (lambda: mix((0, 1, pop('G5', .05, 62)), (.028, .8, pop('D6', .07, 48))), 56),
+    'se_tm_cursor': (lambda: mix((0, 1, pop('D5', .05, 70, 4)), (0, .2, wood(1700, .02, 190))), 60),
+    'se_select': (lambda: mix((0, .9, pop('G5', .07, 46)), (.03, 1, pop('D6', .15, 26)), (.03, .25, bell('G6', .16, 20))), 70),
+    'se_win_open': (lambda: mix((0, .4, paper(.11, 700, 3200)), (0, .8, pop('D5', .09, 34)), (.032, .9, pop('G5', .1, 30)), (.064, 1, pop('B5', .18, 20))), 74),
+    'se_failure': (lambda: mix((0, 1, pop('D4', .1, 20, -3)), (.09, 1, pop('Ab3', .2, 14, -3)), (0, .25, wood(240, .05, 70))), 72),
+    'se_boo': (lambda: mix((0, 1, pop('Eb4', .09, 20, -3)), (.085, 1, pop('A3', .22, 12, -4))), 70),
+    'se_success': (lambda: mix((0, .9, run(['G5', 'B5', 'D6'], .055, .16, 20, pop)), (.165, 1, chord(('G5', 'D6', 'G6'), .0, .5, 7))), 66),
+    'se_pin': (lambda: mix((0, .9, pop('D6', .07, 34)), (.05, 1, pop('A6', .1, 26)), (.05, .6, bell('A5', .32, 10))), 66),
+    'se_exit': (lambda: mix((0, .9, wood(130, .12, 30)), (.02, .9, paper(.24, 260, 1500, .6)), (.17, .6, wood(96, .12, 34))), 72),
+    'se_use_item': (lambda: mix((0, .4, paper(.07, 1200, 4200)), (.02, .8, run(['G5', 'D6', 'B6'], .05, .12, 26, pop)), (.15, 1, chord(('D6', 'G6'), .0, .4, 9))), 78),
+    'se_dex_page': (lambda: mix((0, 1, paper(.13, 1000, 4200, .7)), (.08, .5, wood(330, .05, 80))), 54),
+    'se_dex_scroll': (lambda: mix((0, 1, pop('A5', .045, 75, 3)), (0, .25, paper(.03, 2000, 5000))), 56),
+    'se_dex_search': (lambda: mix((0, .8, run(['D5', 'A5', 'D6', 'A5', 'D6', 'A6'], .055, .1, 32, pop)), (.3, 1, bell('A6', .3, 10))), 70),
+    'se_pc_on': (lambda: mix((0, .5, soft('D3', .32, 6, 12)), (.1, .9, pop('D5', .12, 24)), (.18, 1, chord(('A5', 'D6'), .0, .34, 9))), 82),
+    'se_pc_off': (lambda: mix((0, .9, pop('D6', .1, 26)), (.06, .9, pop('A5', .12, 22)), (.08, .6, soft('D4', .26, 8, -12))), 80),
+    'se_pc_login': (lambda: mix((0, .8, run(['D5', 'A5', 'Gb5'], .07, .12, 24, pop)), (.21, 1, chord(('D6', 'A6'), .0, .4, 9))), 76),
+    'se_save': (lambda: mix((0, .8, chord(('G4', 'D5', 'G5', 'B5', 'D6'), .075, .8, 5)), (.38, 1, chord(('G5', 'B5', 'G6'), .0, .9, 4))), 84),
+    'se_shop': (lambda: mix((0, .5, wood(620, .04, 90)), (.03, .8, pop('B6', .06, 40)), (.085, 1, bell('E7', .42, 9)), (.085, .4, glass('B6', .3, 14))), 80),
+    'se_rg_bag_cursor': (lambda: mix((0, 1, pop('E5', .05, 68, 4)), (0, .2, wood(1500, .02, 190))), 62),
+    'se_rg_bag_pocket': (lambda: mix((0, .8, paper(.11, 600, 3000)), (.045, .9, wood(430, .07, 62)), (.06, .5, pop('G5', .08, 38))), 68),
+    'se_rg_card_open': (lambda: mix((0, .8, paper(.15, 700, 3800)), (.07, .9, pop('G5', .1, 28)), (.12, 1, bell('D6', .28, 12))), 66),
+    'se_rg_card_flip': (lambda: mix((0, 1, paper(.1, 900, 4200)), (.06, .7, wood(520, .06, 74))), 56),
+    'se_rg_card_flipping': (lambda: mix((0, 1, paper(.06, 900, 4200)), (.05, .9, paper(.06, 1200, 4600))), 46),
+    'se_pokenav_on': (lambda: mix((0, .8, run(['D5', 'G5', 'A5'], .05, .1, 28, pop)), (.15, 1, bell('D6', .34, 10))), 80),
+    'se_pokenav_off': (lambda: mix((0, .8, run(['D6', 'A5', 'G5'], .05, .1, 28, pop)), (.15, 1, bell('D5', .28, 12))), 78),
+    'se_click': (lambda: mix((0, 1, wood(1050, .035, 110)), (.028, .7, wood(700, .035, 110))), 84),
+    'se_card': (lambda: mix((0, 1, paper(.09, 1000, 4200)), (.05, .7, wood(560, .06, 74))), 82),
+    'se_switch': (lambda: mix((0, 1, wood(340, .07, 56)), (.05, 1, wood(620, .06, 66)), (.06, .5, pop('D6', .14, 24))), 88),
+    'se_ding_dong': (lambda: mix((0, 1, bell('E6', .7, 5)), (.32, 1, bell('C6', 1., 4))), 82),
+    'se_tm_tab': (lambda: mix((0, .6, paper(.09, 900, 3600)), (.015, .8, pop('D5', .07, 40)), (.045, 1, pop('A5', .13, 26))), 62),
+    'se_tm_open': (lambda: mix((0, .4, paper(.17, 400, 2800, 1.6)), (.02, .7, pop('G4', .12, 24)), (.06, .9, pop('D5', .13, 22)), (.1, 1, chord(('G5', 'D6'), .0, .32, 10))), 72),
+    'se_tm_back': (lambda: mix((0, .8, pop('D6', .06, 44)), (.035, 1, pop('G5', .14, 26, -2)), (.02, .25, paper(.1, 400, 2000, .6))), 66),
+    'se_tm_plus': (lambda: mix((0, .3, wood(1400, .02, 150)), (.0, 1, pop('B5', .07, 50))), 58),
+    'se_tm_minus': (lambda: mix((0, .3, wood(700, .03, 130)), (.0, 1, pop('E5', .07, 50, -3))), 62),
+    'se_tm_accept': (lambda: mix((0, .8, pop('G5', .1, 26)), (.05, .9, pop('D6', .12, 22)), (.1, 1, chord(('G5', 'B5', 'G6'), .0, .45, 8))), 74),
 }
 NEW = ('se_tm_text', 'se_tm_cursor', 'se_tm_tab', 'se_tm_open', 'se_tm_back', 'se_tm_plus', 'se_tm_minus', 'se_tm_accept')      # songs that EMERALD does not have
 

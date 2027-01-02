@@ -251,3 +251,4 @@
 .include "sound/voicegroups/remix_surf.inc"
 .include "sound/voicegroups/remix_cycling.inc"
 .include "sound/voicegroups/tourmaline_ui.inc"
+.include "sound/voicegroups/tourmaline_world.inc"

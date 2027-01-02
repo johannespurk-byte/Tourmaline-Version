@@ -16,7 +16,7 @@ SINGLE_BATTLE_TEST("Tourmaline: Frost Plague makes Poison and Ice moves strong a
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         HP_BAR(opponent);
-        MESSAGE("Das ist sehr effektiv!"); // the tests run in German, the language of an empty save
+        MESSAGE("It's super effective!"); // the tests run in German, the language of an empty save
     }
 }
 

@@ -172,6 +172,7 @@ STORY = [
                'ARIADOS DEWPIDER JOLTIK SPIDOPS'),
         boss('ISLE_SERICA', 'SERICA, die 1. ARENALEITERIN. Signature: VIVILLON, in Extreme als MEGA-VIVILLON',
              head('SERICA', 'Leader', 'Serica', 'Female', 'Female', GYM, 'Items: Super Potion', 'Mugshot: Purple', 'Starting Status: Sticky Web Player',
+                  "Text Start: SERICA: You are already\\nstanding in my web! | SERICA: Du stehst längst\\nin meinem Netz!",
                   "Text Last Pokemon: SERICA: My finest thread\\nhas wings, VIVILLON! | SERICA: Mein feinster Faden\\nhat Flügel, VIVILLON!",
                   "Text Mega: SERICA: Break out of your cocoon,\\nVIVILLON! | SERICA: Sprenge deinen Kokon,\\nVIVILLON!", ai=ACE), 17,
              'LARVESTA JOLTIK BUTTERFREE_ETERNIA LEAVANNY VIVILLON_MEADOW',

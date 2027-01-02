@@ -2639,9 +2639,21 @@ static void PrintBattlerOnAbilityPopUp(enum BattlerId battler, u8 spriteId1, u8 
         totalChar++;
 
     lastChar = gStringVar1[totalChar - 1];
-    StringAppend(gStringVar1, COMPOUND_STRING("'"));
-    if (lastChar != CHAR_S && lastChar != CHAR_s)
-        StringAppend(gStringVar1, COMPOUND_STRING("s"));
+    if (Tourmaline_IsGerman())
+    {
+        // "Togetics", but "Glurax'"
+        if (lastChar == CHAR_S || lastChar == CHAR_s || lastChar == CHAR_x || lastChar == CHAR_z
+         || lastChar == CHAR_X || lastChar == CHAR_Z || lastChar == CHAR_ESZETT)
+            StringAppend(gStringVar1, COMPOUND_STRING("'"));
+        else
+            StringAppend(gStringVar1, COMPOUND_STRING("s"));
+    }
+    else
+    {
+        StringAppend(gStringVar1, COMPOUND_STRING("'"));
+        if (lastChar != CHAR_S && lastChar != CHAR_s)
+            StringAppend(gStringVar1, COMPOUND_STRING("s"));
+    }
 
     u32 x;
     u32 y = 0;

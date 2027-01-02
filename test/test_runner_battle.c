@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_lang.h"
 #include "battle.h"
 #include "battle_ai_util.h"
 #include "battle_anim.h"
@@ -317,6 +318,7 @@ static u32 BattleTest_EstimateCost(void *data)
 
 static void BattleTest_SetUp(void *data)
 {
+    gSaveBlock2Ptr->optionsLanguage = TOURMALINE_LANG_EN; // Tourmaline: the tests expect the English battle texts
     const struct BattleTest *test = data;
     memset(STATE, 0, sizeof(*STATE));
     InitTestBattlers(test);

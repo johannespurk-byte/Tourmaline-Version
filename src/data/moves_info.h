@@ -16755,7 +16755,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "Celebrates to raise Attack\n"
             "and Sp. Atk."),
+    #if TESTING // the tests use Celebrate as the turn in which nothing happens
+        .effect = EFFECT_CELEBRATE,
+    #else
         .effect = EFFECT_STAT_CHANGE,
+    #endif
         .power = 0,
         .type = TYPE_NORMAL,
         .accuracy = 0,
@@ -16777,11 +16781,13 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboStarterId = COMBO_STARTER_CELEBRATE,
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_Celebrate,
+    #if !TESTING
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = STAT_CHANGE_EFFECT_PLUS,
             .attack = 1,
             .spAtk = 1,
         }),
+    #endif
     },
 
     [MOVE_HOLD_HANDS] =

@@ -10297,3 +10297,219 @@ DirectSoundWaveData_tm_i_b_a_laugh::
 	.if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/tm_i_b_a_laugh.bin"
 	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_door::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_door.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_sliding_door::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_sliding_door.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_rg_door::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_rg_door.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_breakable_door::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_breakable_door.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_unlock::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_unlock.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_wall_hit::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_wall_hit.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_ledge::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_ledge.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_warp_in::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_warp_in.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_warp_out::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_warp_out.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_fall::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_fall.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_flee::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_flee.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_repel::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_repel.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_puddle::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_puddle.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_bike_hop::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_bike_hop.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_bike_bell::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_bike_bell.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_ball_tray_enter::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_ball_tray_enter.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_ball_tray_ball::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_ball_tray_ball.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_ball_tray_exit::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_ball_tray_exit.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_ball_throw::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_ball_throw.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_ball_open::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_ball_open.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_ball_trade::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_ball_trade.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_ball::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_ball.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_ball_bounce_1::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_ball_bounce_1.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_ball_bounce_2::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_ball_bounce_2.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_ball_bounce_3::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_ball_bounce_3.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_ball_bounce_4::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_ball_bounce_4.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_rg_ball_click::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_rg_ball_click.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_shiny::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_shiny.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_exp::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_exp.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_exp_max::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_exp_max.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_faint::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_faint.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_not_effective::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_not_effective.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_effective::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_effective.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_super_effective::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_super_effective.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_mugshot::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_mugshot.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_w_intro_blast::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_w_intro_blast.bin"
+	.endif

@@ -28,7 +28,6 @@ enum
     OPT_FOLLOWERS,
     OPT_LANGUAGE,
     OPT_ANIMATIONS,
-    OPT_BATTLE_TEXT,
     OPT_NICKNAMES,
     OPT_MENU_COLOR,
     OPT_FRAME,
@@ -104,12 +103,6 @@ static const struct Option sOptions[] =
         TEXTS("Without them, battles are over faster.", "Ohne sie gehen Kämpfe schneller vorbei."),
         {}, 2, KIND_SWITCH,
     },
-    [OPT_BATTLE_TEXT] =
-    {
-        TEXTS("Battle text", "Kampftext"),
-        TEXTS("Does the text go on by itself, or with a button?", "Läuft der Text von selbst weiter oder mit A?"),
-        {TEXTS("Fast", "Schnell"), TEXTS("Normal", "Normal"), TEXTS("With A", "Mit A")}, 3, KIND_CHOICE,
-    },
     [OPT_NICKNAMES] =
     {
         TEXTS("Nicknames", "Spitznamen"),
@@ -139,7 +132,7 @@ static const struct Option sOptions[] =
 static const struct { const u8 *name[2]; u8 options[GROUP_ROWS]; } sGroups[] =
 {
     {TEXTS("GAME", "SPIEL"), {OPT_TEXT_SPEED, OPT_AUTO_RUN, OPT_FOLLOWERS, OPT_BUTTONS, OPT_LANGUAGE}},
-    {TEXTS("BATTLE", "KAMPF"), {OPT_ANIMATIONS, OPT_BATTLE_TEXT, OPT_NICKNAMES, OPT_NONE, OPT_NONE}},
+    {TEXTS("BATTLE", "KAMPF"), {OPT_ANIMATIONS, OPT_NICKNAMES, OPT_NONE, OPT_NONE, OPT_NONE}},
     {TEXTS("LOOKS", "AUSSEHEN"), {OPT_MENU_COLOR, OPT_FRAME, OPT_SOUND, OPT_NONE, OPT_NONE}},
 };
 
@@ -152,13 +145,8 @@ static const u8 sText_L[] = _("{L_BUTTON}");
 static const u8 sText_R[] = _("{R_BUTTON}");
 static const u8 sText_Slash[] = _(" / ");
 
-// BATTLE TEXT, from left to right
-static const u8 sBattleTexts[] = {OPTIONS_BATTLE_TEXT_FAST, OPTIONS_BATTLE_TEXT_NORMAL, OPTIONS_BATTLE_TEXT_BUTTON};
-
 static u32 Get(u32 option)
 {
-    u32 i;
-
     switch (option)
     {
     case OPT_TEXT_SPEED:  return gSaveBlock2Ptr->optionsTextSpeed;
@@ -171,13 +159,6 @@ static u32 Get(u32 option)
     case OPT_MENU_COLOR:  return gSaveBlock2Ptr->optionsMenuColor;
     case OPT_FRAME:       return gSaveBlock2Ptr->optionsWindowFrameType;
     case OPT_SOUND:       return gSaveBlock2Ptr->optionsSound;
-    case OPT_BATTLE_TEXT:
-        for (i = 0; i < ARRAY_COUNT(sBattleTexts); i++)
-        {
-            if (sBattleTexts[i] == Tourmaline_GetBattleTextMode())
-                return i;
-        }
-        break;
     }
     return 0;
 }
@@ -200,7 +181,6 @@ static void Set(u32 option, u32 value)
     case OPT_FOLLOWERS:   gSaveBlock2Ptr->optionsFollowersOff = !value; break;
     case OPT_LANGUAGE:    gSaveBlock2Ptr->optionsLanguage = value ? TOURMALINE_LANG_EN : TOURMALINE_LANG_DE; break;
     case OPT_ANIMATIONS:  gSaveBlock2Ptr->optionsBattleSceneOff = !value; break;
-    case OPT_BATTLE_TEXT: gSaveBlock2Ptr->optionsBattleText = sBattleTexts[value]; break;
     case OPT_NICKNAMES:   gSaveBlock2Ptr->optionsNoNicknames = !value; break;
     case OPT_MENU_COLOR:
         gSaveBlock2Ptr->optionsMenuColor = value;

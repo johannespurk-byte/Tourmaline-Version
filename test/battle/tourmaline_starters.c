@@ -234,7 +234,7 @@ SINGLE_BATTLE_TEST("Tourmaline Eternia: the two-typed signature moves count both
         HP_BAR(opponent);
         // the tests run in German, the language of an empty save
         if (move != MOVE_RAGNAROK_FANG)
-            MESSAGE("Das ist sehr effektiv!");
+            MESSAGE("It's super effective!");
         else
             NOT MESSAGE("Das ist nicht sehr effektiv…");
     }

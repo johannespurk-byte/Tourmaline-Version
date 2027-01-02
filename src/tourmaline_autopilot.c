@@ -1933,9 +1933,6 @@ void Autopilot_Frame(void)
                     ApLog("party", 3, w);
                 }
             }
-#ifdef AP_BATTLE_TEXT
-            gSaveBlock2Ptr->optionsBattleText = AP_BATTLE_TEXT; // the option BATTLE TEXT to test
-#endif
             CreateScriptedWildMon(SPECIES_HOUNDOUR, 3, ITEM_NONE);
             BattleSetup_StartScriptedWildBattle();
             sState = AP_RAID;
@@ -2092,9 +2089,9 @@ void Autopilot_Frame(void)
         {
             if (sFrame % 30 == 0)
             {
-                u32 w[8] = { sFrame, (u32)gBattleMainFunc, (u32)gBattlerControllerFuncs[0], (u32)gBattlescriptCurrInstr, gBattleControllerExecFlags, gBattleCommunication[0],
-                             Tourmaline_IsChoosingAction(), gSaveBlock2Ptr->optionsBattleText };
-                ApLog("idle", 8, w);
+                u32 w[7] = { sFrame, (u32)gBattleMainFunc, (u32)gBattlerControllerFuncs[0], (u32)gBattlescriptCurrInstr, gBattleControllerExecFlags, gBattleCommunication[0],
+                             Tourmaline_IsChoosingAction() };
+                ApLog("idle", 7, w);
             }
             break;
         }
@@ -2246,7 +2243,7 @@ void Autopilot_Frame(void)
     case AP_OPTIONS:
         if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && sFrame > sMark + 60)
         {
-            v[0] = gSaveBlock2Ptr->optionsBattleText;
+            v[0] = gSaveBlock2Ptr->optionsTextSpeed;
             ApLog("options", 1, v);
             CreateScriptedWildMon(SPECIES_HOUNDOUR, 3, ITEM_NONE);
             BattleSetup_StartScriptedWildBattle();

@@ -322,18 +322,15 @@ static void SetFontsPointer(const struct FontInfo *fonts)
     gFonts = fonts;
 }
 
-// Tourmaline: the option BATTLE TEXT
-u32 Tourmaline_GetBattleTextMode(void)
-{
-    if (gSaveBlock2Ptr->optionsBattleText > OPTIONS_BATTLE_TEXT_BUTTON)
-        gSaveBlock2Ptr->optionsBattleText = OPTIONS_BATTLE_TEXT_NORMAL;
-    return gSaveBlock2Ptr->optionsBattleText;
-}
+// Tourmaline: set as soon as the player has closed a sentence of a trainer; nothing has to wait after that
+static EWRAM_DATA bool8 sBattleTextConfirmed = FALSE;
 
-// Tourmaline: TRUE while battle text moves on by itself (not with BATTLE TEXT = PRESS A)
-static bool32 BattleTextMovesOn(void)
+bool32 Tourmaline_TakeBattleTextConfirmed(void)
 {
-    return gMain.inBattle && Tourmaline_GetBattleTextMode() != OPTIONS_BATTLE_TEXT_BUTTON;
+    bool32 confirmed = sBattleTextConfirmed;
+
+    sBattleTextConfirmed = FALSE;
+    return confirmed;
 }
 
 u32 GetPlayerTextSpeed(void)
@@ -1259,10 +1256,7 @@ void TextPrinterClearDownArrow(struct TextPrinter *textPrinter)
 
 bool32 TextPrinterWaitAutoMode(struct TextPrinter *textPrinter)
 {
-    // Tourmaline: battle text scrolls on after the time of the option BATTLE TEXT
-    u32 delay = NUM_FRAMES_AUTO_SCROLL_DELAY;
-    if (gMain.inBattle)
-        delay = (Tourmaline_GetBattleTextMode() == OPTIONS_BATTLE_TEXT_FAST) ? 30 : 60;
+    u32 delay = gMain.inBattle ? 60 : NUM_FRAMES_AUTO_SCROLL_DELAY;
     if (textPrinter->autoScrollDelay >= delay)
     {
         textPrinter->autoScrollDelay = 0;
@@ -1287,13 +1281,12 @@ void SetResultWithButtonPress(bool32 *result)
 bool32 TextPrinterWaitWithDownArrow(struct TextPrinter *textPrinter)
 {
     bool32 result = FALSE;
-    // Tourmaline: in battles, text that runs past the box scrolls on by itself
-    // (unless the option BATTLE TEXT is PRESS A)
-    if (gTextFlags.autoScroll != 0 || AUTO_SCROLL_TEXT || BattleTextMovesOn())
+    // Tourmaline: in battles, text that runs past the box scrolls on by itself, or at once with A or B
+    if (gTextFlags.autoScroll != 0 || AUTO_SCROLL_TEXT || gMain.inBattle)
     {
         result = TextPrinterWaitAutoMode(textPrinter);
 
-        if (AUTO_SCROLL_TEXT || BattleTextMovesOn())
+        if (AUTO_SCROLL_TEXT || gMain.inBattle)
             SetResultWithButtonPress(&result);
     }
     else
@@ -1307,21 +1300,24 @@ bool32 TextPrinterWaitWithDownArrow(struct TextPrinter *textPrinter)
 bool32 TextPrinterWait(struct TextPrinter *textPrinter)
 {
     bool32 result = FALSE;
-    // Tourmaline: in battles, text that runs past the box scrolls on by itself
-    if (gTextFlags.autoScroll != 0 || AUTO_SCROLL_TEXT || BattleTextMovesOn())
+
+    if (gTextFlags.autoScroll != 0 || AUTO_SCROLL_TEXT)
     {
         result = TextPrinterWaitAutoMode(textPrinter);
 
-        if (AUTO_SCROLL_TEXT || BattleTextMovesOn())
+        if (AUTO_SCROLL_TEXT)
             SetResultWithButtonPress(&result);
     }
     else if (gMain.inBattle && textPrinter->printerTemplate.type == WINDOW_TEXT_PRINTER)
     {
-        // Tourmaline: BATTLE TEXT = PRESS A: the message stays with a down arrow until A or B
+        // Tourmaline: what a trainer says stays with a down arrow until A or B
         TextPrinterDrawDownArrow(textPrinter);
         SetResultWithButtonPress(&result);
         if (result)
+        {
             TextPrinterClearDownArrow(textPrinter);
+            sBattleTextConfirmed = TRUE;
+        }
     }
     else
     {

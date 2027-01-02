@@ -1214,9 +1214,15 @@ static void Cmd_waitmessage(void)
         else
         {
             u16 toWait = cmd->time;
-            // Tourmaline: BATTLE TEXT = NORMAL waits as long as the original game
-            if (Tourmaline_GetBattleTextMode() == OPTIONS_BATTLE_TEXT_NORMAL && !HasAnyBattleFlags(BATTLE_TYPE_LINK))
+            // Tourmaline: as long as in the original game, but A or B goes on at once
+            if (!HasAnyBattleFlags(BATTLE_TYPE_LINK))
+            {
+                bool32 confirmed = Tourmaline_TakeBattleTextConfirmed();
+
                 toWait *= 2;
+                if (confirmed || (JOY_NEW(A_BUTTON | B_BUTTON) && !HasAnyBattleFlags(BATTLE_TYPE_RECORDED)))
+                    gPauseCounterBattle = toWait;
+            }
             if (gTestRunnerHeadless)
                 gPauseCounterBattle = toWait;
             if (++gPauseCounterBattle >= toWait)

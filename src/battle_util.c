@@ -10193,6 +10193,11 @@ void GetBattlerTypes(enum BattlerId battler, bool32 ignoreTera, enum Type types[
     types[1] = gBattleMons[battler].types[1];
     types[2] = gBattleMons[battler].types[2];
 
+    // Tourmaline: a third Flying type only comes from Levitate, so it goes when Levitate is
+    // suppressed, replaced or broken through (Gastro Acid, Core Enforcer, Mold Breaker)
+    if (types[2] == TYPE_FLYING && GetBattlerAbility(battler) != ABILITY_LEVITATE)
+        types[2] = TYPE_MYSTERY;
+
     // Roost.
     if (!isTera && gBattleMons[battler].volatiles.roostActive)
     {
