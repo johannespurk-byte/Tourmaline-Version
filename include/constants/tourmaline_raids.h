@@ -29,6 +29,16 @@
 #define RAID_NEST_PALMERA       20
 #define RAID_NEST_PALMERA_BAY   21
 #define RAID_NEST_PALMERA_DUNES 22
-#define RAID_COUNT              23
+// on the FROSTHORN
+#define RAID_TERA_BEARTIC       23
+#define RAID_MEGA_ABOMASNOW     24
+#define RAID_DYNAMAX_MAMOSWINE  25
+#define RAID_NEST_FROSTHORN     26
+#define RAID_NEST_SNOWFIELD     27
+#define RAID_NEST_SUMMIT        28
+#define RAID_COUNT              29
+
+#define IS_RAID_NEST(id) (((id) >= RAID_FIRST_NEST && (id) <= RAID_NEST_PALMERA_DUNES) || ((id) >= RAID_NEST_FROSTHORN && (id) <= RAID_NEST_SUMMIT))
+#define NUM_FIXED_RAIDS  18 // all that are no nest
 
 #endif // GUARD_CONSTANTS_TOURMALINE_RAIDS_H

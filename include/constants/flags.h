@@ -62,6 +62,17 @@
 #define FLAG_TEMP_HIDE_EGG            FLAG_TEMP_19
 #define FLAG_TEMP_HIDE_SERICA         FLAG_TEMP_1A // at the well of the sleeping village
 #define FLAG_TEMP_HIDE_NIGHTMARE      FLAG_TEMP_1B
+// Tourmaline: on the FROSTHORN
+#define FLAG_TEMP_HIDE_EIRA           FLAG_TEMP_11
+#define FLAG_TEMP_HIDE_FROST_LICHT    FLAG_TEMP_12 // TEAM LICHT at the sun catcher
+#define FLAG_TEMP_HIDE_FROST_TOTEM    FLAG_TEMP_13
+#define FLAG_TEMP_HIDE_FROST_WALL     FLAG_TEMP_14 // what stands before the closed village
+#define FLAG_TEMP_HIDE_SPHEAL         FLAG_TEMP_15
+#define FLAG_TEMP_HIDE_FROSLASS       FLAG_TEMP_16
+#define FLAG_TEMP_HIDE_JOST           FLAG_TEMP_17
+#define FLAG_TEMP_HIDE_FROST_RIVALS   FLAG_TEMP_18
+#define FLAG_TEMP_HIDE_FROST_FLAG_1   FLAG_TEMP_19
+#define FLAG_TEMP_HIDE_FROST_FLOES    FLAG_TEMP_1C // the drift ice before the southern pier
 // Tourmaline: the lighthouse
 #define FLAG_TEMP_HIDE_ADMINS         FLAG_TEMP_11
 #define FLAG_TEMP_HIDE_OLE            FLAG_TEMP_12
@@ -716,6 +727,14 @@
 #define FLAG_HIDDEN_ITEM_CORALIA_TRAIL_ETHER                    (FLAG_HIDDEN_ITEMS_START + 0x7D) // Tourmaline: CORALIA ISLE
 #define FLAG_HIDDEN_ITEM_CORALIA_BEACH_BIG_PEARL                (FLAG_HIDDEN_ITEMS_START + 0x7E) // Tourmaline: CORALIA ISLE
 #define FLAG_HIDDEN_ITEM_CORALIA_COAST_HEART_SCALE              (FLAG_HIDDEN_ITEMS_START + 0x7F) // Tourmaline: CORALIA ISLE
+#define FLAG_HIDDEN_ITEM_FROST_1                                (FLAG_HIDDEN_ITEMS_START + 0x10) // Tourmaline: FROSTHORN (a place of the old Hoenn that is not used any more)
+#define FLAG_HIDDEN_ITEM_FROST_2                                (FLAG_HIDDEN_ITEMS_START + 0x11) // Tourmaline: FROSTHORN (a place of the old Hoenn that is not used any more)
+#define FLAG_HIDDEN_ITEM_FROST_3                                (FLAG_HIDDEN_ITEMS_START + 0x12) // Tourmaline: FROSTHORN (a place of the old Hoenn that is not used any more)
+#define FLAG_HIDDEN_ITEM_FROST_4                                (FLAG_HIDDEN_ITEMS_START + 0x13) // Tourmaline: FROSTHORN (a place of the old Hoenn that is not used any more)
+#define FLAG_HIDDEN_ITEM_FROST_5                                (FLAG_HIDDEN_ITEMS_START + 0x14) // Tourmaline: FROSTHORN (a place of the old Hoenn that is not used any more)
+#define FLAG_HIDDEN_ITEM_FROST_6                                (FLAG_HIDDEN_ITEMS_START + 0x15) // Tourmaline: FROSTHORN (a place of the old Hoenn that is not used any more)
+#define FLAG_HIDDEN_ITEM_FROST_7                                (FLAG_HIDDEN_ITEMS_START + 0x16) // Tourmaline: FROSTHORN (a place of the old Hoenn that is not used any more)
+#define FLAG_HIDDEN_ITEM_FROST_8                                (FLAG_HIDDEN_ITEMS_START + 0x17) // Tourmaline: FROSTHORN (a place of the old Hoenn that is not used any more)
 #define FLAG_RECEIVED_LINNEA_BELL                               0x274 // Tourmaline: CORALIA ISLE
 #define FLAG_TRIAL_DEW                                          0x275 // Tourmaline: the first totem trial (see trial.py)
 #define FLAG_TRIAL_GLOWCAP                                      0x276 // Tourmaline
@@ -1258,69 +1277,69 @@
 #define FLAG_ITEM_SAFARI_ZONE_NORTH_EAST_NUGGET                     0x491
 #define FLAG_ITEM_SAFARI_ZONE_SOUTH_EAST_BIG_PEARL                  0x492
 
-#define FLAG_UNUSED_0x493                                           0x493 // Unused Flag
-#define FLAG_UNUSED_0x494                                           0x494 // Unused Flag
-#define FLAG_UNUSED_0x495                                           0x495 // Unused Flag
-#define FLAG_UNUSED_0x496                                           0x496 // Unused Flag
-#define FLAG_UNUSED_0x497                                           0x497 // Unused Flag
-#define FLAG_UNUSED_0x498                                           0x498 // Unused Flag
-#define FLAG_UNUSED_0x499                                           0x499 // Unused Flag
-#define FLAG_UNUSED_0x49A                                           0x49A // Unused Flag
-#define FLAG_UNUSED_0x49B                                           0x49B // Unused Flag
-#define FLAG_UNUSED_0x49C                                           0x49C // Unused Flag
-#define FLAG_UNUSED_0x49D                                           0x49D // Unused Flag
-#define FLAG_UNUSED_0x49E                                           0x49E // Unused Flag
-#define FLAG_UNUSED_0x49F                                           0x49F // Unused Flag
-#define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
-#define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
-#define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag
-#define FLAG_UNUSED_0x4A3                                           0x4A3 // Unused Flag
-#define FLAG_UNUSED_0x4A4                                           0x4A4 // Unused Flag
-#define FLAG_UNUSED_0x4A5                                           0x4A5 // Unused Flag
-#define FLAG_UNUSED_0x4A6                                           0x4A6 // Unused Flag
-#define FLAG_UNUSED_0x4A7                                           0x4A7 // Unused Flag
-#define FLAG_UNUSED_0x4A8                                           0x4A8 // Unused Flag
-#define FLAG_UNUSED_0x4A9                                           0x4A9 // Unused Flag
-#define FLAG_UNUSED_0x4AA                                           0x4AA // Unused Flag
-#define FLAG_UNUSED_0x4AB                                           0x4AB // Unused Flag
-#define FLAG_UNUSED_0x4AC                                           0x4AC // Unused Flag
-#define FLAG_UNUSED_0x4AD                                           0x4AD // Unused Flag
-#define FLAG_UNUSED_0x4AE                                           0x4AE // Unused Flag
-#define FLAG_UNUSED_0x4AF                                           0x4AF // Unused Flag
-#define FLAG_UNUSED_0x4B0                                           0x4B0 // Unused Flag
-#define FLAG_UNUSED_0x4B1                                           0x4B1 // Unused Flag
-#define FLAG_UNUSED_0x4B2                                           0x4B2 // Unused Flag
-#define FLAG_UNUSED_0x4B3                                           0x4B3 // Unused Flag
-#define FLAG_UNUSED_0x4B4                                           0x4B4 // Unused Flag
-#define FLAG_UNUSED_0x4B5                                           0x4B5 // Unused Flag
-#define FLAG_UNUSED_0x4B6                                           0x4B6 // Unused Flag
-#define FLAG_UNUSED_0x4B7                                           0x4B7 // Unused Flag
-#define FLAG_UNUSED_0x4B8                                           0x4B8 // Unused Flag
-#define FLAG_UNUSED_0x4B9                                           0x4B9 // Unused Flag
-#define FLAG_UNUSED_0x4BA                                           0x4BA // Unused Flag
-#define FLAG_UNUSED_0x4BB                                           0x4BB // Unused Flag
-#define FLAG_UNUSED_0x4BC                                           0x4BC // Unused Flag
-#define FLAG_UNUSED_0x4BD                                           0x4BD // Unused Flag
-#define FLAG_UNUSED_0x4BE                                           0x4BE // Unused Flag
-#define FLAG_UNUSED_0x4BF                                           0x4BF // Unused Flag
-#define FLAG_UNUSED_0x4C0                                           0x4C0 // Unused Flag
-#define FLAG_UNUSED_0x4C1                                           0x4C1 // Unused Flag
-#define FLAG_UNUSED_0x4C2                                           0x4C2 // Unused Flag
-#define FLAG_UNUSED_0x4C3                                           0x4C3 // Unused Flag
-#define FLAG_UNUSED_0x4C4                                           0x4C4 // Unused Flag
-#define FLAG_UNUSED_0x4C5                                           0x4C5 // Unused Flag
-#define FLAG_UNUSED_0x4C6                                           0x4C6 // Unused Flag
-#define FLAG_UNUSED_0x4C7                                           0x4C7 // Unused Flag
-#define FLAG_UNUSED_0x4C8                                           0x4C8 // Unused Flag
-#define FLAG_UNUSED_0x4C9                                           0x4C9 // Unused Flag
-#define FLAG_UNUSED_0x4CA                                           0x4CA // Unused Flag
-#define FLAG_UNUSED_0x4CB                                           0x4CB // Unused Flag
-#define FLAG_UNUSED_0x4CC                                           0x4CC // Unused Flag
-#define FLAG_UNUSED_0x4CD                                           0x4CD // Unused Flag
-#define FLAG_UNUSED_0x4CE                                           0x4CE // Unused Flag
-#define FLAG_UNUSED_0x4CF                                           0x4CF // Unused Flag
-#define FLAG_UNUSED_0x4D0                                           0x4D0 // Unused Flag
-#define FLAG_UNUSED_0x4D1                                           0x4D1 // Unused Flag
+#define FLAG_VISITED_FIRNHEIM                                       0x493 // Tourmaline: FROSTHORN
+#define FLAG_FROST_MET_EIRA                                         0x494 // Tourmaline: FROSTHORN
+#define FLAG_FROST_GUARD_1                                          0x495 // Tourmaline: FROSTHORN
+#define FLAG_FROST_GUARD_2                                          0x496 // Tourmaline: FROSTHORN
+#define FLAG_FROST_Q1_OPEN                                          0x497 // Tourmaline: FROSTHORN
+#define FLAG_FROST_Q1_DONE                                          0x498 // Tourmaline: FROSTHORN
+#define FLAG_FROST_Q2_OPEN                                          0x499 // Tourmaline: FROSTHORN
+#define FLAG_FROST_Q2_DONE                                          0x49A // Tourmaline: FROSTHORN
+#define FLAG_FROST_Q3_OPEN                                          0x49B // Tourmaline: FROSTHORN
+#define FLAG_FROST_Q3_DONE                                          0x49C // Tourmaline: FROSTHORN
+#define FLAG_FROST_Q4_OPEN                                          0x49D // Tourmaline: FROSTHORN
+#define FLAG_FROST_Q4_DONE                                          0x49E // Tourmaline: FROSTHORN
+#define FLAG_FROST_Q5_OPEN                                          0x49F // Tourmaline: FROSTHORN
+#define FLAG_FROST_Q5_DONE                                          0x4A0 // Tourmaline: FROSTHORN
+#define FLAG_FROST_Q6_OPEN                                          0x4A1 // Tourmaline: FROSTHORN
+#define FLAG_FROST_Q6_DONE                                          0x4A2 // Tourmaline: FROSTHORN
+#define FLAG_FROST_Q7_OPEN                                          0x4A3 // Tourmaline: FROSTHORN
+#define FLAG_FROST_Q7_DONE                                          0x4A4 // Tourmaline: FROSTHORN
+#define FLAG_FROST_Q8_OPEN                                          0x4A5 // Tourmaline: FROSTHORN
+#define FLAG_FROST_Q8_DONE                                          0x4A6 // Tourmaline: FROSTHORN
+#define FLAG_FROST_Q9_OPEN                                          0x4A7 // Tourmaline: FROSTHORN
+#define FLAG_FROST_Q9_DONE                                          0x4A8 // Tourmaline: FROSTHORN
+#define FLAG_FROST_BELL_1                                           0x4A9 // Tourmaline: FROSTHORN
+#define FLAG_FROST_BELL_2                                           0x4AA // Tourmaline: FROSTHORN
+#define FLAG_FROST_BELL_3                                           0x4AB // Tourmaline: FROSTHORN
+#define FLAG_FROST_BELL_4                                           0x4AC // Tourmaline: FROSTHORN
+#define FLAG_FROST_SNOWMAN_1                                        0x4AD // Tourmaline: FROSTHORN
+#define FLAG_FROST_SNOWMAN_2                                        0x4AE // Tourmaline: FROSTHORN
+#define FLAG_FROST_SNOWMAN_3                                        0x4AF // Tourmaline: FROSTHORN
+#define FLAG_FROST_POLE_1                                           0x4B0 // Tourmaline: FROSTHORN
+#define FLAG_FROST_POLE_2                                           0x4B1 // Tourmaline: FROSTHORN
+#define FLAG_FROST_POLE_3                                           0x4B2 // Tourmaline: FROSTHORN
+#define FLAG_FROST_SOUP_1                                           0x4B3 // Tourmaline: FROSTHORN
+#define FLAG_FROST_SOUP_2                                           0x4B4 // Tourmaline: FROSTHORN
+#define FLAG_FROST_SOUP_3                                           0x4B5 // Tourmaline: FROSTHORN
+#define FLAG_FROST_GIFT_1                                           0x4B6 // Tourmaline: FROSTHORN
+#define FLAG_FROST_GIFT_2                                           0x4B7 // Tourmaline: FROSTHORN
+#define FLAG_FROST_GIFT_3                                           0x4B8 // Tourmaline: FROSTHORN
+#define FLAG_FROST_GIFT_4                                           0x4B9 // Tourmaline: FROSTHORN
+#define FLAG_FROST_GIFT_5                                           0x4BA // Tourmaline: FROSTHORN
+#define FLAG_FROST_GIFT_6                                           0x4BB // Tourmaline: FROSTHORN
+#define FLAG_RECEIVED_TM_WILD_CHARGE                                0x4BC // Tourmaline: FROSTHORN
+#define FLAG_FROST_INTRO_TOWN                                       0x4BD // Tourmaline: FROSTHORN
+#define FLAG_ITEM_FROST_1                                           0x4BE // Tourmaline: FROSTHORN
+#define FLAG_ITEM_FROST_2                                           0x4BF // Tourmaline: FROSTHORN
+#define FLAG_ITEM_FROST_3                                           0x4C0 // Tourmaline: FROSTHORN
+#define FLAG_ITEM_FROST_4                                           0x4C1 // Tourmaline: FROSTHORN
+#define FLAG_ITEM_FROST_5                                           0x4C2 // Tourmaline: FROSTHORN
+#define FLAG_ITEM_FROST_6                                           0x4C3 // Tourmaline: FROSTHORN
+#define FLAG_ITEM_FROST_7                                           0x4C4 // Tourmaline: FROSTHORN
+#define FLAG_ITEM_FROST_8                                           0x4C5 // Tourmaline: FROSTHORN
+#define FLAG_ITEM_FROST_9                                           0x4C6 // Tourmaline: FROSTHORN
+#define FLAG_ITEM_FROST_10                                          0x4C7 // Tourmaline: FROSTHORN
+#define FLAG_ITEM_FROST_11                                          0x4C8 // Tourmaline: FROSTHORN
+#define FLAG_ITEM_FROST_12                                          0x4C9 // Tourmaline: FROSTHORN
+#define FLAG_ITEM_FROST_13                                          0x4CA // Tourmaline: FROSTHORN
+#define FLAG_ITEM_FROST_14                                          0x4CB // Tourmaline: FROSTHORN
+#define FLAG_ITEM_FROST_15                                          0x4CC // Tourmaline: FROSTHORN
+#define FLAG_ITEM_FROST_16                                          0x4CD // Tourmaline: FROSTHORN
+#define FLAG_ITEM_FROST_17                                          0x4CE // Tourmaline: FROSTHORN
+#define FLAG_ITEM_FROST_18                                          0x4CF // Tourmaline: FROSTHORN
+#define FLAG_ITEM_FROST_19                                          0x4D0 // Tourmaline: FROSTHORN
+#define FLAG_ITEM_FROST_20                                          0x4D1 // Tourmaline: FROSTHORN
 #define FLAG_UNUSED_0x4D2                                           0x4D2 // Unused Flag
 #define FLAG_UNUSED_0x4D3                                           0x4D3 // Unused Flag
 #define FLAG_UNUSED_0x4D4                                           0x4D4 // Unused Flag

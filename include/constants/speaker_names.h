@@ -19,6 +19,9 @@ enum SpeakerNames {
     SP_NAME_CALYREX,
     SP_NAME_ETERNATUS,
     SP_NAME_KAIA,
+    SP_NAME_EIRA,
+    SP_NAME_EINAR,
+    SP_NAME_JOST,
     SP_NAME_COUNT
 };
 

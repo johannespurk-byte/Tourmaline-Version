@@ -46,6 +46,8 @@ struct DoorSizeInfo
 
 static bool8 ShouldUseMultiCorridorDoor(void);
 
+static const u8 sDoorAnimTiles_TmFirnheim[] = INCGFX_U8("graphics/door_anims/tm_firnheim.png", ".4bpp");
+static const u8 sDoorAnimTiles_TmFrosthorn[] = INCGFX_U8("graphics/door_anims/tm_frosthorn.png", ".4bpp");
 static const u8 sDoorAnimTiles_TmIsland[] = INCGFX_U8("graphics/door_anims/tm_island.png", ".4bpp");
 static const u8 sDoorAnimTiles_TmGrove[] = INCGFX_U8("graphics/door_anims/tm_grove.png", ".4bpp");
 static const u8 sDoorAnimTiles_TmPalmera[] = INCGFX_U8("graphics/door_anims/tm_palmera.png", ".4bpp");
@@ -181,6 +183,8 @@ static const struct DoorSizeInfo sDoorSizeInfo[DOOR_SIZE_COUNT] =
     },
 };
 
+static const u8 sDoorAnimPalettes_TmFirnheim[] = {9, 9, 9, 9, 9, 9, 9, 9};
+static const u8 sDoorAnimPalettes_TmFrosthorn[] = {6, 6, 6, 6, 6, 6, 6, 6};
 static const u8 sDoorAnimPalettes_General[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_PokeCenter[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_Gym[] = {5, 5, 5, 5, 5, 5, 5, 5};
@@ -195,6 +199,22 @@ static const u8 sDoorAnimPalettes_LilycoveDeptStoreElevator[] = {6, 6, 7, 7, 7, 
 
 static const struct DoorGraphics sDoorAnimGraphicsTable[] =
 {
+    {   // Tourmaline: the houses on the starting island (the first metatile of their tileset)
+        .metatileNum = NUM_METATILES_IN_PRIMARY,
+        .tileset = &gTileset_TmFirnheim,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_TmFirnheim,
+        .palettes = sDoorAnimPalettes_TmFirnheim
+    },
+    {   // Tourmaline: the houses on the starting island (the first metatile of their tileset)
+        .metatileNum = NUM_METATILES_IN_PRIMARY,
+        .tileset = &gTileset_TmFrosthorn,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_TmFrosthorn,
+        .palettes = sDoorAnimPalettes_TmFrosthorn
+    },
     {   // Tourmaline: the houses on the starting island (the first metatile of their tileset)
         .metatileNum = NUM_METATILES_IN_PRIMARY,
         .tileset = &gTileset_TmPalmera,

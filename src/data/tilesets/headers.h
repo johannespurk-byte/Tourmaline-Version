@@ -386,3 +386,91 @@ const struct Tileset gTileset_UnionRoom =
 
 // FRLG tilesets
 #endif // IS_FRLG
+
+const struct Tileset gTileset_TmFrost =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_TmFrost,
+    .palettes = gTilesetPalettes_TmFrost,
+    .metatiles = gMetatiles_TmFrost,
+    .metatileAttributes = gMetatileAttributes_TmFrost,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmFrosthorn =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmFrosthorn,
+    .palettes = gTilesetPalettes_TmFrosthorn,
+    .metatiles = gMetatiles_TmFrosthorn,
+    .metatileAttributes = gMetatileAttributes_TmFrosthorn,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmFirnheim =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmFirnheim,
+    .palettes = gTilesetPalettes_TmFirnheim,
+    .metatiles = gMetatiles_TmFirnheim,
+    .metatileAttributes = gMetatileAttributes_TmFirnheim,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmFrostHall =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmFrostHall,
+    .palettes = gTilesetPalettes_TmFrostHall,
+    .metatiles = gMetatiles_TmFrostHall,
+    .metatileAttributes = gMetatileAttributes_TmFrostHall,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmFrostGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmFrostGym,
+    .palettes = gTilesetPalettes_TmFrostGym,
+    .metatiles = gMetatiles_TmFrostGym,
+    .metatileAttributes = gMetatileAttributes_TmFrostGym,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmFrostChalet1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmFrostChalet1,
+    .palettes = gTilesetPalettes_TmFrostChalet1,
+    .metatiles = gMetatiles_TmFrostChalet1,
+    .metatileAttributes = gMetatileAttributes_TmFrostChalet1,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmFrostChalet2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmFrostChalet2,
+    .palettes = gTilesetPalettes_TmFrostChalet2,
+    .metatiles = gMetatiles_TmFrostChalet2,
+    .metatileAttributes = gMetatileAttributes_TmFrostChalet2,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TmFrostBath =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TmFrostBath,
+    .palettes = gTilesetPalettes_TmFrostBath,
+    .metatiles = gMetatiles_TmFrostBath,
+    .metatileAttributes = gMetatileAttributes_TmFrostBath,
+    .callback = NULL,
+};

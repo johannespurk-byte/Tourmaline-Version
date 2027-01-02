@@ -85,4 +85,12 @@ extern const struct Tileset gTileset_SSAnne;
 extern const struct Tileset gTileset_SeaCottage;
 extern const struct Tileset gTileset_TrainerTower;
 
+extern const struct Tileset gTileset_TmFrost;
+extern const struct Tileset gTileset_TmFrosthorn;
+extern const struct Tileset gTileset_TmFirnheim;
+extern const struct Tileset gTileset_TmFrostHall;
+extern const struct Tileset gTileset_TmFrostGym;
+extern const struct Tileset gTileset_TmFrostChalet1;
+extern const struct Tileset gTileset_TmFrostChalet2;
+extern const struct Tileset gTileset_TmFrostBath;
 #endif //GUARD_tilesets_H

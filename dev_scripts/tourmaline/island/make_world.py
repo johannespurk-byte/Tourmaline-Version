@@ -13,6 +13,7 @@ import beach_art as beach
 import grove_rooms
 import trial_art
 import island_art as art
+import frost_art
 from home_art import BLUE, GOLD, GREY, LEAF, LILAC, MINT, OAK, PINK, RED, WALNUT, WHITE
 from make_island import MB_DOOR, MB_NORTH_DOOR, SEC, Primary, blend, cobbles, register
 from tsbuild import Builder
@@ -53,6 +54,8 @@ GROVE_DOORS = dict(center=(110, 34), mart=(120, 34), house1=(107, 19), house2=(1
 ARENA = (113, 15)
 ARENA_DOOR = ((116, 20), (117, 20))
 LIGHT_DOOR = (107, 71)
+MOUNTAIN_GATE = (44, 14)                                # 6 x 4 cells: the tunnel to the FROSTHORN (see frost_world.py), its way in: + 2 and + 3, row + 3
+MOUNTAIN_DOOR = ((46, 17), (47, 17))
 FIRE = (52, 92)                                          # the flame; the logs lie around it
 PIER = (43, 95, 4, 9)
 PALOSSAND = (13, 66)
@@ -332,6 +335,15 @@ class World:
         for x, y, c in ((41, 30, RED), (52, 38, LILAC), (68, 34, RED), (82, 30, GOLD), (86, 33, RED), (45, 21, LILAC)):
             if self.free(x, y, 1, 1):
                 self.put(beach.mushrooms(RED), x, y, solid=False)
+        x0, y0 = MOUNTAIN_GATE
+        for x in range(x0, x0 + 6):
+            for y, m in ((y0 + 1, 0x87), (y0 + 2, 0xA9), (y0 + 3, 0xA9)):
+                self.ground[x, y] = m
+                self.solid[y][x] = True
+        self.put(frost_art.tunnel_mouth(), x0 + 2, y0 + 2)
+        for x, y in MOUNTAIN_DOOR:
+            self.solid[y][x] = False
+        self.path((46, 18), (46, 24)); self.path((46, 24), (44, 30))
         self.put(beach.stump(), 50, 20); self.put(beach.stump(), 80, 24)
         self.put(art.bush(PINK), 42, 42); self.put(art.bush(None), 83, 30)      # close the gaps behind two of the trainers
         self.flowers(((38, 28, 54, 40), (60, 24, 82, 38), (42, 18, 52, 30)), 22)
@@ -566,7 +578,7 @@ class World:
                     low = P.picture(m)
             if planks or self.solid[y][x]:
                 beh = 0
-            if (x, y) in ARENA_DOOR + (LIGHT_DOOR,):
+            if (x, y) in ARENA_DOOR + (LIGHT_DOOR,) + MOUNTAIN_DOOR:
                 beh = MB_NORTH_DOOR
             n = b.cell(low, mid if high is None else None, high, beh, base=base if low else P.meta[m][:4], merge=mid if high is not None else None)
         return n | (1 if self.solid[y][x] else 0) << 10 | z << 12
@@ -696,7 +708,7 @@ class World:
 
 
 CLEARINGS = (
-    (42, 40, 48, 48), (38, 28, 54, 40), (42, 18, 52, 30),            # from the village to the first clearing and the one behind it
+    (42, 40, 48, 48), (38, 28, 54, 40), (42, 18, 52, 30), (44, 14, 50, 18),            # from the village to the first clearing and the one behind it
     (54, 32, 60, 36), (60, 20, 82, 38), (62, 8 + 2, 80, 20),         # the lake; the cliff above
     (82, 30, 92, 34), (84, 22, 92, 30), (92, 24, 96, 30),
     (96, 24, 104, 30), (100, 14, 134, 44), (98, 20, 100, 44),

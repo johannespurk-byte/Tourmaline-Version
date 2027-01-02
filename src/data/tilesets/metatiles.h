@@ -105,3 +105,27 @@ const u16 gMetatileAttributes_UnionRoom[] = INCBIN_U16("data/tilesets/secondary/
 #else
 
 #endif // IS_FRLG
+
+const u16 gMetatiles_TmFrost[] = INCBIN_U16("data/tilesets/primary/tm_frost/metatiles.bin");
+const u16 gMetatileAttributes_TmFrost[] = INCBIN_U16("data/tilesets/primary/tm_frost/metatile_attributes.bin");
+
+const u16 gMetatiles_TmFrosthorn[] = INCBIN_U16("data/tilesets/secondary/tm_frosthorn/metatiles.bin");
+const u16 gMetatileAttributes_TmFrosthorn[] = INCBIN_U16("data/tilesets/secondary/tm_frosthorn/metatile_attributes.bin");
+
+const u16 gMetatiles_TmFirnheim[] = INCBIN_U16("data/tilesets/secondary/tm_firnheim/metatiles.bin");
+const u16 gMetatileAttributes_TmFirnheim[] = INCBIN_U16("data/tilesets/secondary/tm_firnheim/metatile_attributes.bin");
+
+const u16 gMetatiles_TmFrostHall[] = INCBIN_U16("data/tilesets/secondary/tm_frost_hall/metatiles.bin");
+const u16 gMetatileAttributes_TmFrostHall[] = INCBIN_U16("data/tilesets/secondary/tm_frost_hall/metatile_attributes.bin");
+
+const u16 gMetatiles_TmFrostGym[] = INCBIN_U16("data/tilesets/secondary/tm_frost_gym/metatiles.bin");
+const u16 gMetatileAttributes_TmFrostGym[] = INCBIN_U16("data/tilesets/secondary/tm_frost_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_TmFrostChalet1[] = INCBIN_U16("data/tilesets/secondary/tm_frost_chalet1/metatiles.bin");
+const u16 gMetatileAttributes_TmFrostChalet1[] = INCBIN_U16("data/tilesets/secondary/tm_frost_chalet1/metatile_attributes.bin");
+
+const u16 gMetatiles_TmFrostChalet2[] = INCBIN_U16("data/tilesets/secondary/tm_frost_chalet2/metatiles.bin");
+const u16 gMetatileAttributes_TmFrostChalet2[] = INCBIN_U16("data/tilesets/secondary/tm_frost_chalet2/metatile_attributes.bin");
+
+const u16 gMetatiles_TmFrostBath[] = INCBIN_U16("data/tilesets/secondary/tm_frost_bath/metatiles.bin");
+const u16 gMetatileAttributes_TmFrostBath[] = INCBIN_U16("data/tilesets/secondary/tm_frost_bath/metatile_attributes.bin");

@@ -218,6 +218,7 @@ static const u8 sMapHealLocations[][3] =
     [MAPSEC_CORALIA_ISLE] = {MAP_GROUP(MAP_CORALIA_ISLE), MAP_NUM(MAP_CORALIA_ISLE), HEAL_LOCATION_CORALIA_ISLE},
     [MAPSEC_MOSSGROVE] = {MAP_GROUP(MAP_MOSSGROVE), MAP_NUM(MAP_MOSSGROVE), HEAL_LOCATION_MOSSGROVE},
     [MAPSEC_PALMERA] = {MAP_GROUP(MAP_PALMERA), MAP_NUM(MAP_PALMERA), HEAL_LOCATION_PALMERA},
+    [MAPSEC_FIRNHEIM] = {MAP_GROUP(MAP_FIRNHEIM), MAP_NUM(MAP_FIRNHEIM), HEAL_LOCATION_FIRNHEIM},
 };
 
 static const struct BgTemplate sFlyMapBgTemplates[] =
@@ -951,6 +952,8 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
         return FlagGet(FLAG_VISITED_MOSSGROVE) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_PALMERA:
         return FlagGet(FLAG_VISITED_PALMERA) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_FIRNHEIM:
+        return FlagGet(FLAG_VISITED_FIRNHEIM) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     default:
         return MAPSECTYPE_ROUTE;
     }
@@ -1508,6 +1511,11 @@ static const struct FlyLocation sFlyLocations[] =
         .regionMapType = REGION_MAP_ETERNIA,
         .mapsec = MAPSEC_PALMERA,
         .flag = FLAG_VISITED_PALMERA,
+    },
+    {
+        .regionMapType = REGION_MAP_ETERNIA,
+        .mapsec = MAPSEC_FIRNHEIM,
+        .flag = FLAG_VISITED_FIRNHEIM,
     },
 };
 

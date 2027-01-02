@@ -40,6 +40,10 @@ bool32 Tourmaline_ShowsWildPokemon(void)
     case MAP_MOSSGROVE_TRIAL_WOODS:
     case MAP_PALMERA_BEACH:
     case MAP_PALMERA:
+    case MAP_FROSTHORN:
+    case MAP_FROSTHORN_SNOWFIELD:
+    case MAP_FROSTHORN_SUMMIT:
+    case MAP_FIRNHEIM:
         return TRUE;
     }
     return FALSE;

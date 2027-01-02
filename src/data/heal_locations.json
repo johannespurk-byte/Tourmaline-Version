@@ -45,6 +45,28 @@
       "respawn_npc": "LOCALID_PALMERA_NURSE",
       "respawn_x": 7,
       "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_FIRNHEIM",
+      "map": "MAP_FIRNHEIM",
+      "x": 10,
+      "y": 29,
+      "respawn_map": "MAP_FIRNHEIM_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_FIRNHEIM_NURSE",
+      "respawn_x": 7,
+      "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_FROST_HALL",
+      "map": "MAP_FROSTHORN_ICE_HALL",
+      "x": 14,
+      "y": 27
+    },
+    {
+      "id": "HEAL_LOCATION_FROST_HUT",
+      "map": "MAP_FROSTHORN_HUT",
+      "x": 4,
+      "y": 5
     }
   ]
 }

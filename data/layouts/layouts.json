@@ -429,6 +429,105 @@
       "border_filepath": "data/layouts/TmPalmHut3/border.bin",
       "blockdata_filepath": "data/layouts/TmPalmHut3/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_FROSTHORN",
+      "name": "TmFrosthorn_Layout",
+      "width": 60,
+      "height": 50,
+      "primary_tileset": "gTileset_TmFrost",
+      "secondary_tileset": "gTileset_TmFrosthorn",
+      "border_filepath": "data/layouts/TmFrosthorn/border.bin",
+      "blockdata_filepath": "data/layouts/TmFrosthorn/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_FROSTHORN_SNOWFIELD",
+      "name": "TmFrosthornSnowfield_Layout",
+      "width": 66,
+      "height": 46,
+      "primary_tileset": "gTileset_TmFrost",
+      "secondary_tileset": "gTileset_TmFrosthorn",
+      "border_filepath": "data/layouts/TmFrosthornSnowfield/border.bin",
+      "blockdata_filepath": "data/layouts/TmFrosthornSnowfield/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_FROSTHORN_SUMMIT",
+      "name": "TmFrosthornSummit_Layout",
+      "width": 50,
+      "height": 30,
+      "primary_tileset": "gTileset_TmFrost",
+      "secondary_tileset": "gTileset_TmFrosthorn",
+      "border_filepath": "data/layouts/TmFrosthornSummit/border.bin",
+      "blockdata_filepath": "data/layouts/TmFrosthornSummit/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_FIRNHEIM",
+      "name": "TmFirnheim_Layout",
+      "width": 46,
+      "height": 42,
+      "primary_tileset": "gTileset_TmFrost",
+      "secondary_tileset": "gTileset_TmFirnheim",
+      "border_filepath": "data/layouts/TmFirnheim/border.bin",
+      "blockdata_filepath": "data/layouts/TmFirnheim/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_FROST_HALL",
+      "name": "TmFrostHall_Layout",
+      "width": 30,
+      "height": 30,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmFrostHall",
+      "border_filepath": "data/layouts/TmFrostHall/border.bin",
+      "blockdata_filepath": "data/layouts/TmFrostHall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_FROST_GYM",
+      "name": "TmFrostGym_Layout",
+      "width": 13,
+      "height": 34,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmFrostGym",
+      "border_filepath": "data/layouts/TmFrostGym/border.bin",
+      "blockdata_filepath": "data/layouts/TmFrostGym/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_FROST_CHALET1",
+      "name": "TmFrostChalet1_Layout",
+      "width": 9,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmFrostChalet1",
+      "border_filepath": "data/layouts/TmFrostChalet1/border.bin",
+      "blockdata_filepath": "data/layouts/TmFrostChalet1/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_FROST_CHALET2",
+      "name": "TmFrostChalet2_Layout",
+      "width": 9,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmFrostChalet2",
+      "border_filepath": "data/layouts/TmFrostChalet2/border.bin",
+      "blockdata_filepath": "data/layouts/TmFrostChalet2/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TM_FROST_BATH",
+      "name": "TmFrostBath_Layout",
+      "width": 13,
+      "height": 10,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TmFrostBath",
+      "border_filepath": "data/layouts/TmFrostBath/border.bin",
+      "blockdata_filepath": "data/layouts/TmFrostBath/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

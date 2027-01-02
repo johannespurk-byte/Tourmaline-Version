@@ -540,6 +540,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Linnea, OBJ_EVENT_PAL_TAG_LINNEA},
     {gObjectEventPal_Corvin, OBJ_EVENT_PAL_TAG_CORVIN},
     {gObjectEventPal_Silvan, OBJ_EVENT_PAL_TAG_SILVAN},
+    {gObjectEventPal_Eira, OBJ_EVENT_PAL_TAG_EIRA},
+    {gObjectEventPal_Einar, OBJ_EVENT_PAL_TAG_EINAR},
     {gObjectEventPal_Serica, OBJ_EVENT_PAL_TAG_SERICA},
     {gObjectEventPal_TmTotemEgg, OBJ_EVENT_PAL_TAG_TM_TOTEM_EGG},
     {gObjectEventPal_Marnie, OBJ_EVENT_PAL_TAG_MARNIE},
@@ -2710,7 +2712,10 @@ void GetFollowerAction(struct ScriptContext *ctx) // Essentially a big switch fo
         switch (gMapHeader.regionMapSectionId)
         {
         case MAPSEC_MOSSGROVE:
-            multi = TYPE_GRASS;
+            multi = TYPE_BUG;
+            break;
+        case MAPSEC_FIRNHEIM:
+            multi = TYPE_ELECTRIC;
             break;
         default:
             multi = NUMBER_OF_MON_TYPES;

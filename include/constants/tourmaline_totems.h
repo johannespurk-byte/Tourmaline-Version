@@ -14,6 +14,7 @@
 #define TOTEM_NIGHTMARE 7 // no real totem: the MISDREAVUS in the well of MOSSGROVE (see dream.py)
 #define TOTEM_ANCHOR    8 // no real totem: the DHELMISE in the tide pool (see voyage.py)
 #define TOTEM_TIDE      9 // no real totem: the JELLICENT of PALMERA BEACH (see tide.py)
-#define TOTEM_COUNT     10
+#define TOTEM_GLALIE    10 // the second trial: the ICE HALL of the FROSTHORN (see frost.py)
+#define TOTEM_COUNT     11
 
 #endif // GUARD_CONSTANTS_TOURMALINE_TOTEMS_H

@@ -32,32 +32,34 @@ def words(v):
 
 # ------------------------------------------------------------------ registration
 
+def register_tileset(name, path, secondary=True):
+    """enters a tileset in the lists of the game"""
+    T = 'src/data/tilesets/'
+    t = open(T + 'graphics.h').read()
+    if 'gTilesetTiles_%s[]' % name in t:
+        return
+    s = '\nconst u32 gTilesetTiles_%s[] = INCGFX_U32("%s/tiles.png", ".4bpp.fastSmol");\n\n' % (name, path)
+    s += 'const u16 gTilesetPalettes_%s[][16] =\n{\n' % name
+    s += ''.join('    INCGFX_U16("%s/palettes/%02d.pal", ".gbapal"),\n' % (path, i) for i in range(16)) + '};\n'
+    open(T + 'graphics.h', 'w').write(t.rstrip('\n') + '\n' + s)
+    t = open(T + 'metatiles.h').read()
+    s = 'const u16 gMetatiles_%s[] = INCBIN_U16("%s/metatiles.bin");\n' % (name, path)
+    s += 'const u16 gMetatileAttributes_%s[] = INCBIN_U16("%s/metatile_attributes.bin");\n\n' % (name, path)
+    open(T + 'metatiles.h', 'w').write(t.rstrip('\n') + '\n\n' + s.rstrip('\n') + '\n')
+    t = open(T + 'headers.h').read()
+    s = ('const struct Tileset gTileset_%s =\n{\n    .isCompressed = TRUE,\n    .isSecondary = ' + str(secondary).upper() + ',\n    .tiles = gTilesetTiles_%s,\n'
+         '    .palettes = gTilesetPalettes_%s,\n    .metatiles = gMetatiles_%s,\n    .metatileAttributes = gMetatileAttributes_%s,\n'
+         '    .callback = NULL,\n};\n\n') % ((name,) * 5)
+    open(T + 'headers.h', 'w').write(t.rstrip('\n') + '\n\n' + s.rstrip('\n') + '\n')
+    t = open('include/tilesets.h').read()
+    i = t.rindex('#endif')
+    open('include/tilesets.h', 'w').write(t[:i] + 'extern const struct Tileset gTileset_%s;\n' % name + t[i:])
+
+
 def register(name, folder, layout, primary, w, h, blocks, border, tileset=None):
     """name: TmHomeKids, folder: tm_home_kids, layout: LAYOUT_TM_..., tileset: if several layouts share one"""
     lname, name = name, tileset or name
-    T = 'src/data/tilesets/'
-    path = SEC + folder
-    t = open(T + 'graphics.h').read()
-    if 'gTilesetTiles_%s[]' % name not in t:
-        s = '\nconst u32 gTilesetTiles_%s[] = INCGFX_U32("%s/tiles.png", ".4bpp.fastSmol");\n\n' % (name, path)
-        s += 'const u16 gTilesetPalettes_%s[][16] =\n{\n' % name
-        s += ''.join('    INCGFX_U16("%s/palettes/%02d.pal", ".gbapal"),\n' % (path, i) for i in range(16)) + '};\n'
-        i = t.index('const u32 gTilesetTiles_BrendansMaysHouse[]')
-        open(T + 'graphics.h', 'w').write(t[:i] + s.lstrip('\n') + '\n' + t[i:])
-        t = open(T + 'metatiles.h').read()
-        s = 'const u16 gMetatiles_%s[] = INCBIN_U16("%s/metatiles.bin");\n' % (name, path)
-        s += 'const u16 gMetatileAttributes_%s[] = INCBIN_U16("%s/metatile_attributes.bin");\n\n' % (name, path)
-        i = t.index('const u16 gMetatiles_BrendansMaysHouse[]')
-        open(T + 'metatiles.h', 'w').write(t[:i] + s + t[i:])
-        t = open(T + 'headers.h').read()
-        s = ('const struct Tileset gTileset_%s =\n{\n    .isCompressed = TRUE,\n    .isSecondary = TRUE,\n    .tiles = gTilesetTiles_%s,\n'
-             '    .palettes = gTilesetPalettes_%s,\n    .metatiles = gMetatiles_%s,\n    .metatileAttributes = gMetatileAttributes_%s,\n'
-             '    .callback = NULL,\n};\n\n') % ((name,) * 5)
-        i = t.index('const struct Tileset gTileset_BrendansMaysHouse =')
-        open(T + 'headers.h', 'w').write(t[:i] + s + t[i:])
-        t = open('include/tilesets.h').read()
-        i = t.index('extern const struct Tileset gTileset_BrendansMaysHouse;')
-        open('include/tilesets.h', 'w').write(t[:i] + 'extern const struct Tileset gTileset_%s;\n' % name + t[i:])
+    register_tileset(name, SEC + folder)
     d = 'data/layouts/%s' % lname
     put(d + '/map.bin', words(blocks))
     put(d + '/border.bin', words(border))

@@ -571,11 +571,11 @@ static void FindSpots(void)
             LookAt(types->fishingMonsInfo, mapsec, WILD_AREA_FISHING, when, sFishingChances, ARRAY_COUNT(sFishingChances));
         }
     }
-    for (i = 0; i < RAID_FIRST_NEST; i++)
+    for (i = 0; i < RAID_COUNT; i++)
     {
         const struct RaidBoss *raid = GetRaidData(i);
 
-        if (raid == NULL || SpeciesToNationalPokedexNum(raid->species) != SpeciesToNationalPokedexNum(sDex->species) || raid->places[0].map == 0 || sDex->spotCount >= MAX_SPOTS)
+        if (raid == NULL || IS_RAID_NEST(i) || SpeciesToNationalPokedexNum(raid->species) != SpeciesToNationalPokedexNum(sDex->species) || raid->places[0].map == 0 || sDex->spotCount >= MAX_SPOTS)
             continue;
         sDex->spots[sDex->spotCount++] = (struct DexSpot){.mapsec = Overworld_GetMapHeaderByGroupAndId(raid->places[0].map >> 8, raid->places[0].map & 0xFF)->regionMapSectionId, .way = WILD_AREA_HIDDEN + 1};
     }

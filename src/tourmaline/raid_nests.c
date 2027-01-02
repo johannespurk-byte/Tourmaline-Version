@@ -302,7 +302,7 @@ static void MakeRaid(struct RaidBoss *raid, u32 id, u32 badges)
 
 bool32 IsRaidNest(u32 id)
 {
-    return id >= RAID_FIRST_NEST && id < RAID_COUNT;
+    return IS_RAID_NEST(id);
 }
 
 bool32 IsNestEmpty(u32 id)

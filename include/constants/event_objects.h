@@ -560,6 +560,8 @@ enum
     OBJ_EVENT_GFX_RAID_NEST, // raid_nests.c
     OBJ_EVENT_GFX_RAID_NEST_RARE,
     OBJ_EVENT_GFX_RAID_NEST_EMPTY,
+    OBJ_EVENT_GFX_EIRA, // the keeper of the second totem
+    OBJ_EVENT_GFX_EINAR, // leads the GYM of FIRNHEIM
 
     NUM_OBJ_EVENT_GFX,
 };
@@ -829,6 +831,8 @@ enum
 #define OBJ_EVENT_PAL_TAG_RAID_NEST            0x1248
 #define OBJ_EVENT_PAL_TAG_RAID_NEST_RARE       0x1249
 #define OBJ_EVENT_PAL_TAG_RAID_NEST_EMPTY      0x124A
+#define OBJ_EVENT_PAL_TAG_EIRA                 0x124B
+#define OBJ_EVENT_PAL_TAG_EINAR                0x124C
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 // This + localId is used as the tileTag

@@ -277,6 +277,8 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_SILVAN, // leads the first totem trial
     TRAINER_PIC_SERICA, // leader of the GYM in MOSSGROVE
     TRAINER_PIC_TM_ZEDER, // only from behind: a helper in raids
+    TRAINER_PIC_EIRA, // the keeper of the second totem
+    TRAINER_PIC_EINAR, // leads the GYM of FIRNHEIM
     TRAINER_PIC_COUNT,
 };
 

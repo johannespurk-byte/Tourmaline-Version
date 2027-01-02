@@ -3052,6 +3052,12 @@ static const struct SpriteFrameImage sPicTable_Corvin[] = {
 static const struct SpriteFrameImage sPicTable_Silvan[] = {
     overworld_ascending_frames(gObjectEventPic_Silvan, 2, 4),
 };
+static const struct SpriteFrameImage sPicTable_Eira[] = {
+    overworld_ascending_frames(gObjectEventPic_Eira, 2, 4),
+};
+static const struct SpriteFrameImage sPicTable_Einar[] = {
+    overworld_ascending_frames(gObjectEventPic_Einar, 2, 4),
+};
 
 static const struct SpriteFrameImage sPicTable_Serica[] = {
     overworld_ascending_frames(gObjectEventPic_Serica, 2, 4),

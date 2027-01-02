@@ -23,7 +23,9 @@ def read_pal(p):
 
 class Builder:
     def __init__(self, primary):
-        self.ppals = [read_pal('%s/palettes/%02d.pal' % (primary, i)) for i in range(6)]
+        """primary: the folder of the primary tileset that it stands on; None: this becomes a primary tileset itself"""
+        self.ppals = [read_pal('%s/palettes/%02d.pal' % (primary, i)) for i in range(6)] if primary else []
+        self.first, self.pal0 = (512, 6) if primary else (0, 0)
         self.meta, self.index, self.joints, self.alias = [], {}, [], {}
         self.squeeze = False
 
@@ -60,7 +62,7 @@ class Builder:
         if key not in self.index:
             self.index[key] = len(self.meta)
             self.meta.append(key)
-        return 512 + self.index[key]
+        return self.first + self.index[key]
 
     def build(self, out, npals=7, verbose=True):
         """if the colours do not fit, the most similar ones become the same"""
@@ -200,10 +202,10 @@ class Builder:
                 print('   ', len(pals), 'palettes', [len(p) for p in pals])
             return False
         for s in rest:
-            sets[s] = 6 + (place[s] if place else next(i for i, p in enumerate(pals) if s <= p))
+            sets[s] = self.pal0 + (place[s] if place else next(i for i, p in enumerate(pals) if s <= p))
         lists = {i: p for i, p in enumerate(self.ppals)}
         self.sets, self.lists = sets, lists
-        lists.update({6 + i: [(0, 0, 0)] + sorted(p) for i, p in enumerate(pals)})
+        lists.update({self.pal0 + i: [(0, 0, 0)] + sorted(p) for i, p in enumerate(pals)})
         tiles, known, meta, attr = [[0] * 64], {(0,) * 64: (0, 0)}, [], []
 
         def entry(t):
@@ -224,7 +226,7 @@ class Builder:
                     r = [q[(7 - i // 8 if f & 2 else i // 8) * 8 + (7 - i % 8 if f & 1 else i % 8)] for i in range(64)]
                     known[tuple(r)] = (n, f)
             n, f = known[q]
-            return (512 + n) | f << 10 | p << 12
+            return (self.first + n) | f << 10 | p << 12
         for a, b, at in self.meta:
             meta += [entry(t) for t in a] + [entry(t) for t in b]
             attr.append(at)
