@@ -4243,8 +4243,8 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "unbeschreiblichen Geruch."),
     [ITEM_WISHING_PIECE] = COMPOUND_STRING(
         "{FONT_NARROWER}Wirft man ihn in ein\n"
-        "Pokémon-Nest, taucht ein\n"
-        "Dynamax-Pokémon auf."),
+        "leeres Raid-Nest, kommt\n"
+        "sofort ein Pokémon."),
     [ITEM_GALARICA_TWIG] = COMPOUND_STRING(
         "Ein Zweig des\n"
         "Galarnuss-Baums aus\n"

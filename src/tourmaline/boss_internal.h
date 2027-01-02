@@ -204,6 +204,15 @@ const u8 *RaidScreen_TypeName(void);    // "Tera raid"
 const u8 *RaidScreen_TierName(u32 tier);
 
 // ---- boss_place.c
+// raid_nests.c
+bool32 IsRaidNest(u32 id);
+bool32 IsNestEmpty(u32 id);
+void PrepareNest(u32 id);                       // rolls what waits in it
+const struct RaidBoss *GetRaidForBattle(u32 id); // a nest: what waits in it; otherwise the boss from its file
+u16 GetNestGraphics(u32 id);
+void EmptyRaidDays(u32 id);                     // raid_loot.c
+void FillNest(u32 id);                          // a Wishing Piece: a new Pokémon comes at once
+
 u32 GetHereRaid(void);      // the raid whose place was touched, or RAID_COUNT
 
 // ---- raid_loot.c, totem_trial.c: the data of all bosses

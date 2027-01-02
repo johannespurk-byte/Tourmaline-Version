@@ -159,6 +159,8 @@ void RaidScreen_ShowPic(u16 species, bool32 shiny, bool32 known, bool32 giant)
         CalcCenterToCornerVec(sprite, sprite->oam.shape, sprite->oam.size, sprite->oam.affineMode);
         sprite->y = RAID_PIC_Y - 5;
     }
+    if (id < MAX_SPRITES)
+        gSprites[id].subpriority = 10; // behind the stars
     sIsShape = !known;
     if (!known)
         FillPalette(RGB(1, 1, 4), OBJ_PLTT_ID(PAL_PIC), PLTT_SIZE_4BPP);

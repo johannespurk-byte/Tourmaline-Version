@@ -103,13 +103,13 @@ static u32 CountStars(void)
 {
     u32 i, raids = 0, totems = 0, badges = 0;
 
-    for (i = 0; i < RAID_COUNT; i++)
+    for (i = 0; i < RAID_FIRST_NEST; i++)
         raids += Tourmaline_IsRaidWon(i);
     for (i = 0; i < TOTEM_COUNT; i++)
         totems += Tourmaline_IsTotemBeaten(i);
     for (i = 0; i < NUM_BADGES; i++)
         badges += FlagGet(FLAG_BADGE01_GET + i);
-    return (raids == RAID_COUNT) + (totems != 0) + (badges == NUM_BADGES) + (GetNationalPokedexCount(FLAG_GET_CAUGHT) >= 150) + (gSaveBlock2Ptr->tourmalineDifficulty == 2);
+    return (raids == RAID_FIRST_NEST) + (totems != 0) + (badges == NUM_BADGES) + (GetNationalPokedexCount(FLAG_GET_CAUGHT) >= 150) + (gSaveBlock2Ptr->tourmalineDifficulty == 2);
 }
 
 static void DrawStar(s32 x, s32 y, u32 color)
@@ -215,13 +215,13 @@ static void DrawDeeds(void)
 {
     u32 i, raids = 0, totems = 0;
 
-    for (i = 0; i < RAID_COUNT; i++)
+    for (i = 0; i < RAID_FIRST_NEST; i++)
         raids += Tourmaline_IsRaidWon(i);
     for (i = 0; i < TOTEM_COUNT; i++)
         totems += Tourmaline_IsTotemBeaten(i);
 
     UiKit_Header(T2(sText_Deeds), gSaveBlock2Ptr->playerName);
-    Deed(0, T2(sText_Raids), raids, RAID_COUNT);
+    Deed(0, T2(sText_Raids), raids, RAID_FIRST_NEST);
     Deed(1, T2(sText_Totems), totems, TOTEM_COUNT);
     Deed(2, T2(sText_Battles), GetGameStat(GAME_STAT_TRAINER_BATTLES), 0);
     Deed(3, T2(sText_Wild), GetGameStat(GAME_STAT_WILD_BATTLES), 0);

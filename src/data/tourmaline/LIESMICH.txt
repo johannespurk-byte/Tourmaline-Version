@@ -48,13 +48,23 @@ DER BILDSCHIRM VOR DEM RAID
   Beute und Rekord. Dort wählt man:
     Stufe    Normal / Schwer (3 Level, 30 % KP und 1 Beutewurf mehr) / Extrem (doppelt so viel davon).
              Ein Sieg öffnet die nächste Stufe. Beute nur für hohe Stufen: .minTier bei .drops
-    Helfer   greift alle paar Züge ein (PROF. ZEDER, CORVIN, SERICA, LINNEA, sobald man sie kennt).
+    Helfer   kämpft mit drei eigenen Pokémon an deiner Seite (PROF. ZEDER, CORVIN, SERICA, LINNEA,
+             sobald man sie kennt). Der Boss hat dann 45 % mehr KP (RAID_ALLY_HP).
              Ohne Helfer gibt es 1 Beutewurf mehr. Einen neuen Helfer anlegen:
              enum RaidHelper in include/tourmaline_raid.h und ein Eintrag in raid_helpers.c
     Zuerst   welches Pokémon den Kampf beginnt
   Werte der Stufen: RAID_TIER_LEVELS und RAID_TIER_HP in include/tourmaline_raid.h
   Das Aussehen: src/tourmaline/raid_lobby.c, raid_screen.c. Die Farben kommen aus .auraColor des Bosses.
-  Die bewegten Hintergründe malt dev_scripts/tourmaline/make_raid_screens.py
+  Die Bühnen (Nest, Mega, Tera, Dynamax, Ur) malt dev_scripts/tourmaline/make_raid_screens.py
+
+
+DIE RAID-NESTER (jeden Tag ein anderes Pokémon)
+-----------------------------------------------
+  Wo sie stehen:   raids/nests.h. Ein neues Nest: eine Zeile dort und eine Nummer in
+                   include/constants/tourmaline_raids.h (ganz hinten, RAID_COUNT um 1 höher)
+  Was darin ist:   src/tourmaline/raid_nests.c. Oben die Listen der Pokémon nach Sternen und der Megas,
+                   darunter die Beute, dann Phasen, Schild und Werte
+  Leere Nester:    füllt ein Wunschbrocken. Das Skript: data/tourmaline/boss_places.inc
 
 
 DER BILDSCHIRM NACH DEM SIEG

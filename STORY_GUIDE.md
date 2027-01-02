@@ -44,7 +44,7 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 3. **Kampf gegen LINNEA**, danach heilt ZEDER dein Team. **Kampf gegen CORVIN.** Verlieren ist bei beiden erlaubt, die Geschichte geht weiter.
 4. Du bekommst den **POKéDEX**, 10 Pokébälle und von LINNEA 3 Tränke. Jetzt sind die Wege der Insel offen.
 
-**Lohnt sich jetzt:** die drei Häuser im Dorf (Sinelbeeren, Tränke, Sanftglocke), die Strände im Westen und Süden, der LEUCHTTURMWEG im Osten (drei Trainer; der Turm selbst ist noch zu) und die zwei ersten Raids: **Tera-Trasla** auf der Wiese im Südwesten von CORALIA und **Dynamax-Sterndu** am Strand im Westen, ganz im Norden am Wasser. Beide gehen ganz ohne Orden.
+**Lohnt sich jetzt:** die drei Häuser im Dorf (Sinelbeeren, Tränke, Sanftglocke), die Strände im Westen und Süden, der LEUCHTTURMWEG im Osten (drei Trainer; der Turm selbst ist noch zu) und die zwei ersten Raids: **Tera-Trasla** auf der Wiese im Südwesten von CORALIA und **Dynamax-Sterndu** am Strand im Westen, ganz im Norden am Wasser. Beide gehen ganz ohne Orden. Dazu kommen die [Raid-Nester](#raid-nester-und-wunschbrocken): vier auf der Insel, jeden Tag mit einem anderen Pokémon.
 
 **Nebenbei:** Auf der Insel gibt es **sieben Nebenquests**, alle mit Lösung in [Die sieben Nebenquests](#die-sieben-nebenquests). Im Startmenü zeigt dir **AUFGABEN** jederzeit, was als Nächstes kommt, welche Quests laufen und was es dafür gibt.
 
@@ -557,7 +557,7 @@ Ein Raid-Boss hat mehrere Phasen: Fällt er unter eine Grenze, wird er stärker 
 **Vor jedem Raid** erscheint ein Bildschirm mit dem Boss (bis zum ersten Sieg nur als Schatten), Sternen, Typ, Level, Schwächen, Regeln, Beute und deinem Rekord. Dort wählst du:
 
 - **Stufe:** *Normal*, *Schwer* (3 Level und 30 % KP mehr, 1 Beutewurf mehr) oder *Extrem* (6 Level und 60 % KP mehr, 2 Beutewürfe mehr). Ein Sieg öffnet die nächste Stufe. Manche Beute gibt es erst ab Schwer oder Extrem.
-- **Helfer:** PROF. ZEDER (heilt KP und Status, von Anfang an), CORVIN (stärkt deine Angriffe, nach dem ersten Kampf gegen CORVIN), SERICA (schwächt den Boss, mit dem 1. Orden), LINNEA (KP und Abwehr, nach dem Kampf gegen LINNEA). Ohne Helfer gibt es 1 Beutewurf mehr.
+- **Helfer:** PROF. ZEDER (von Anfang an, zähe Pokémon), CORVIN (nach dem ersten Kampf gegen CORVIN), LINNEA (nach dem Kampf gegen LINNEA) und SERICA (mit dem 1. Orden). Helfer **kämpfen mit drei eigenen Pokémon an deiner Seite**, der Raid wird zum Doppelkampf. Ihre Pokémon sind so stark wie deine. Dafür hat der Boss 45 % mehr KP. Ohne Helfer gibt es 1 Beutewurf mehr.
 - **Zuerst:** welches Pokémon den Kampf beginnt.
 
 Nach einer Niederlage kannst du es sofort noch einmal versuchen, wenn noch ein Pokémon kämpfen kann.
@@ -566,6 +566,7 @@ Nach einer Niederlage kannst du es sofort noch einmal versuchen, wenn noch ein P
 
 - Fliehen geht nicht, und Bälle gehen erst nach der letzten Phase, wenn der Boss fangbar ist.
 - Beim Phasenwechsel kann der Boss KP zurückbekommen, seine Werte steigern, neue Attacken lernen, Wetter rufen oder eine Barriere errichten, die Schaden verringert.
+- Unter der KP-Anzeige des Bosses siehst du, wie viele Phasen noch kommen, wie viele Treffer sein Schild aushält und ob er gerade Energie für einen großen Angriff sammelt.
 - Die Belohnung „Erster Sieg“ gibt es nur einmal, „Jeder Sieg“ immer.
 
 <!-- AUTO raids -->
@@ -840,6 +841,41 @@ Der schwerste Raid. Mewtu, dann Mega-Mewtu Y in einer verdrehten Welt.
 | Wieder da | nach 3 Tagen |
 <!-- ENDE raids -->
 
+### Raid-Nester und Wunschbrocken
+
+Mit deinem Starter erscheinen auf der Insel und auf dem Festland **acht Raid-Nester**. Darin wartet **jeden Tag ein anderes Pokémon**. Welches, siehst du vorher nur als Schatten.
+
+- **Sterne:** Je mehr Orden, desto stärker. Ohne Orden gibt es 1 oder 2 Sterne, ab 6 Orden bis zu 5.
+- **Art:** Tera-Raid mit zufälligem Tera-Typ, Dynamax-Raid (ab 4 Sternen auch Gigadynamax), Normal-Raid oder ab 4 Sternen Mega-Raid.
+- **Violette Lichtsäule:** ein seltener Raid mit einem Stern mehr. Das Pokémon hat seine Versteckte Fähigkeit und lässt sich sicher fangen.
+- Mit etwas Glück ist das Pokémon **schillernd**.
+- **Fangen:** bis 3 Sterne sicher, darüber mit Glück. Bis 2 Sterne ist der Beutel erlaubt.
+- **Beute:** EP-Bonbons, Heilmittel, Schätze, Entwicklungssteine, Nährstoffe, ab 3 Sternen Kampf-Items, ab 4 Sternen Kronkorken und mehr. Mega-Raids geben manchmal den Mega-Stein.
+- Nach einem Sieg ist das Nest **bis zum nächsten Tag leer**. Wirf einen **Wunschbrocken** hinein, und sofort kommt ein neues Pokémon.
+- **Wunschbrocken** liegen neben dem ersten Nest, das du findest (3 Stück), stecken oft in der Beute der Nester und kosten in den Märkten von MOOSHAIN und PALMERA 1.500 ¥.
+
+<!-- AUTO nester -->
+| Nest | Genau |
+|---|---|
+| INSELPFAD | im Osten des INSELPFADS |
+| LEUCHTTURMWEG | Wiese am LEUCHTTURMWEG |
+| STRAND CORALIA, Süden | oben in der Mitte des Südstrands |
+| STRAND CORALIA, Westen | am Ostrand des Weststrands |
+| MOOSHAIN | im Nordosten von MOOSHAIN |
+| PALMERA | am Nordufer von PALMERA |
+| PALMERA-STRAND | Bucht im Südosten des PALMERA-STRANDS |
+| PALMERA-STRAND | zwischen den Dünen am PALMERA-STRAND |
+
+| Sterne | Mögliche Pokémon |
+|---|---|
+| ★ | Abra, Bauz, Bisasam, Brimova, Bronzel, Bähmon, Chelast, Dartiri, Endivie, Evoli, Felori, Feurigel, Flemmli, Floink, Frizelbliz, Froxy, Fukano, Ganovil, Geckarbor, Glibunkel, Glumanda, Gramokles, Hopplo, Hydropi, Karnimani, Knilz, Lichtel, Machollo, Makuhita, Meikro, Nebulak, Ottaro, Panflam, Pikachu, Plinfa, Quiekel, Rotomurf, Sandan, Schiggy, Schneppke, Seemops, Serpifeu, Sheinux, Voldi, Voltilamm, Vulpix, Wattzapf, Wuffels |
+| ★★ | Alola-Sandan, Alola-Vulpix, Alpollo, Bisaknosp, Dratini, Elektek, Galar-Ponita, Glutexo, Grolldra, Hisui-Fukano, Igelavar, Jungglut, Kadabra, Kapuno, Kaumalat, Kindwurm, Kirlia, Kramurx, Larvitar, Luxio, Magmar, Maschock, Milza, Miniras, Moorabbel, Panpyro, Pliprin, Reptain, Rizeros, Roselia, Schillok, Sichlor, Sniebel, Stollrak, Tanhel, Traunfugil, Tyracroc, Viscora, Waaty, Zwirrklop |
+| ★★★ | Absol, Altaria, Ampharos, Aquana, Arkani, Blitza, Dragonir, Durengard, Feelinara, Fiaro, Flamara, Folipurba, Gengar, Glaziola, Hundemon, Kapilz, Krarmor, Lapras, Luxtra, Machomei, Milotic, Mimigma, Nachtara, Panzaeron, Psiana, Rabigator, Riffex, Roserade, Simsala, Skaraborn, Skelabra, Snibunna, Staraptor, Starmie, Togekiss, Voltenso, Voltula, Vulnona, Wolwerock, Zoroark |
+| ★★★★ | Admurai, Alola-Vulnona, Bisaflor, Chelterrar, Elevoltek, Flambirex, Galagladi, Garados, Gewaldro, Glurak, Guardevoir, Hisui-Arkani, Impergator, Impoleon, Liberlo, Lohgock, Lucario, Magbrant, Mamutel, Maskagato, Meganie, Meistagrif, Olangaar, Panferno, Quajutsu, Relaxo, Rihornior, Scherox, Serpiroyal, Silembrim, Silvarro, Skorgro, Stalobor, Stolloss, Sumpex, Tornupto, Turtok |
+| ★★★★★ | Brutalanda, Despotar, Dragoran, Espinodon, Gengar, Gladimperio, Glurak, Grandiras, Katapuldra, Knakrack, Letarking, Maxax, Metagross, Milotic, Ramoth, Relaxo, Togekiss, Trikephalo, Ursaluna, Viscogon |
+| Mega (ab ★★★★) | Altaria, Ampharos, Bisaflor, Brutalanda, Despotar, Garados, Gengar, Gewaldro, Glurak, Guardevoir, Hundemon, Knakrack, Lohgock, Lucario, Metagross, Scherox, Simsala, Skaraborn, Stolloss, Sumpex, Turtok, Voltenso |
+<!-- ENDE nester -->
+
 ## 5. Totems
 
 Auf der Insel steht nur das **Haupt-Totem Dressella**, dazu kommt das Albtraum-Traunfugil aus der Geschichte. Totems sind größer, haben eine Aura und rufen Helfer. **Items sind verboten**, fangen geht nicht, und jedes Totem besiegst du nur **einmal**. Der Typ unter „Reißt die Aura auf“ schwächt seine Aura.
@@ -962,10 +998,10 @@ Dazu kommen: das PokéVial (MOOSHAIN, Kapitel 3), das Ei mit dem schillernden Li
 |---|---|
 | STRAND CORALIA, Süden | Tafelwasser, Sprudel, Limonade, Kuhmuh-Milch, Stratos-Eis |
 | MOOSHAIN, Kräuterladen | Energiestaub, Kraftwurzel, Heilpuder, Vitalkraut, Sinelbeere, Pirsifbeere, Amrenabeere, Fragiabeere, Schlohkraut, Mentalkraut |
-| MOOSHAIN, MARKT | Pokéball, Superball, Nestball, Trank, Supertrank, Gegengift, Para-Heiler, Aufwecker, Feuerheiler, Schutz, Fluchtseil, TM Aquawelle, TM Brüller, TM Schneelandschaft, TM Kugelsaat, TM Sonnentag, TM Verhöhner, TM Lichtschild, TM Schutzschild, TM Regentanz, TM Schaufler, TM Durchbruch, TM Delegator, TM Reflektor, TM Sandsturm, TM Felsgrab, TM Aero-Ass, TM Fassade, TM Erholung, TM Kehrtwende, TM Trugschlag, TM Voltwechsel, TM Donnerwelle, TM Irrlicht, TM Frostlicht, TM Akrobatik, TM Dunkelklaue, TM Agilität, TM Bürde, TM Strauchler, TM Rollwende, TM Toxin, TM Bodyslam |
+| MOOSHAIN, MARKT | Pokéball, Superball, Nestball, Trank, Supertrank, Gegengift, Para-Heiler, Aufwecker, Feuerheiler, Schutz, Fluchtseil, Wunschbrocken, TM Aquawelle, TM Brüller, TM Schneelandschaft, TM Kugelsaat, TM Sonnentag, TM Verhöhner, TM Lichtschild, TM Schutzschild, TM Regentanz, TM Schaufler, TM Durchbruch, TM Delegator, TM Reflektor, TM Sandsturm, TM Felsgrab, TM Aero-Ass, TM Fassade, TM Erholung, TM Kehrtwende, TM Trugschlag, TM Voltwechsel, TM Donnerwelle, TM Irrlicht, TM Frostlicht, TM Akrobatik, TM Dunkelklaue, TM Agilität, TM Bürde, TM Strauchler, TM Rollwende, TM Toxin, TM Bodyslam |
 | PALMERA-STRAND | Tafelwasser, Sprudel, Limonade, Kuhmuh-Milch, Stratos-Eis |
 | PALMERA, Hütte 6 | Feuerstein, Wasserstein, Donnerstein, Blattstein, Eisstein, Finsterstein, Metallmantel, Drachenschuppe, Granitstein, Pudersand, Silberstaub, Giftschleim, Halsspray, Spitzer Schnabel |
-| PALMERA, MARKT | Pokéball, Superball, Netzball, Tauchball, Trank, Supertrank, Gegengift, Para-Heiler, Aufwecker, Feuerheiler, Eisheiler, Beleber, Schutz, Superschutz, Fluchtseil, TM Ableithieb, TM Drachenklaue, TM Knuddler, TM Eisenschädel, TM Erdbeben, TM Stromstoß, TM Flammenblitz, TM Abschlag, TM Steinhagel, TM Steinkante, TM Gifthieb, TM Kreuzschere, TM Gigastoß, TM Knirscher, TM Gyroball, TM Eishieb, TM Feuerschlag, TM Donnerschlag, TM Blutsauger, TM Schmarotzer, TM Zen-Kopfstoß, TM Samenbomben, TM Kraftkoloss, TM Gedankengut, TM Protzer, TM Schwerttanz, TM Eisstrahl, TM TM14, TM Hyperstrahl, TM Gigasauger, TM Ränkeschmied, TM Solarstrahl, TM Donnerblitz, TM Donner, TM Psychokinese, TM Spukball, TM Flammenwurf, TM Matschbombe, TM Feuersturm, TM Mondgewalt, TM Drachenpuls, TM Lichtkanone, TM Psychoschock, TM Hitzekoller, TM Fokusstoß, TM Energieball, TM Siedewasser, TM Schallwelle, TM Käfergebrumm, TM Auroraschleier, TM Zauberschein, TM Finsteraura, TM Erdkräfte, TM Tarnsteine, TM Stachler, TM Giftspitzen, TM Drachentanz, TM Bizarroraum, TM Luftschnitt, TM Orkan, TM Hydropumpe, TM Aurasphäre, TM TM96, TM Elektrofeld, TM Grasfeld, TM Psychofeld, TM Nebelfeld |
+| PALMERA, MARKT | Pokéball, Superball, Netzball, Tauchball, Trank, Supertrank, Gegengift, Para-Heiler, Aufwecker, Feuerheiler, Eisheiler, Beleber, Schutz, Superschutz, Fluchtseil, Wunschbrocken, TM Ableithieb, TM Drachenklaue, TM Knuddler, TM Eisenschädel, TM Erdbeben, TM Stromstoß, TM Flammenblitz, TM Abschlag, TM Steinhagel, TM Steinkante, TM Gifthieb, TM Kreuzschere, TM Gigastoß, TM Knirscher, TM Gyroball, TM Eishieb, TM Feuerschlag, TM Donnerschlag, TM Blutsauger, TM Schmarotzer, TM Zen-Kopfstoß, TM Samenbomben, TM Kraftkoloss, TM Gedankengut, TM Protzer, TM Schwerttanz, TM Eisstrahl, TM TM14, TM Hyperstrahl, TM Gigasauger, TM Ränkeschmied, TM Solarstrahl, TM Donnerblitz, TM Donner, TM Psychokinese, TM Spukball, TM Flammenwurf, TM Matschbombe, TM Feuersturm, TM Mondgewalt, TM Drachenpuls, TM Lichtkanone, TM Psychoschock, TM Hitzekoller, TM Fokusstoß, TM Energieball, TM Siedewasser, TM Schallwelle, TM Käfergebrumm, TM Auroraschleier, TM Zauberschein, TM Finsteraura, TM Erdkräfte, TM Tarnsteine, TM Stachler, TM Giftspitzen, TM Drachentanz, TM Bizarroraum, TM Luftschnitt, TM Orkan, TM Hydropumpe, TM Aurasphäre, TM TM96, TM Elektrofeld, TM Grasfeld, TM Psychofeld, TM Nebelfeld |
 <!-- ENDE laeden -->
 
 ### Umsonst heilen

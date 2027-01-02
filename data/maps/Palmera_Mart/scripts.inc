@@ -28,6 +28,7 @@ Palmera_Mart_Clerk_Items:
 	.2byte ITEM_REPEL
 	.2byte ITEM_SUPER_REPEL
 	.2byte ITEM_ESCAPE_ROPE
+	.2byte ITEM_WISHING_PIECE
 	pokemartlistend
 
 Palmera_Mart_EventScript_TmFists::

@@ -52,6 +52,7 @@
 #define PLACE_STATE_OPEN    0
 #define PLACE_STATE_LOCKED  1 // not enough badges yet
 #define PLACE_STATE_GONE    2 // beaten and not back yet
+#define PLACE_STATE_EMPTY   3 // a raid nest without a Pokémon: it takes a Wishing Piece
 
 // what Tourmaline_BufferPlaceText puts into gStringVar4 (VAR_0x8005)
 #define PLACE_TEXT_OFFER    0
@@ -61,5 +62,9 @@
 #define PLACE_TEXT_GONE     4
 #define PLACE_TEXT_LOST     5
 #define PLACE_TEXT_AGAIN    6 // only raids, if a Pokémon can still fight
+#define PLACE_TEXT_NEST_FIRST  7 // the raid nests
+#define PLACE_TEXT_NEST_FIRST2 8
+#define PLACE_TEXT_NEST_THROW  9
+#define PLACE_TEXT_NEST_EMPTY  10
 
 #endif // GUARD_CONSTANTS_TOURMALINE_BOSS_H

@@ -24,6 +24,7 @@ Mossgrove_Mart_Clerk_Items:
 	.2byte ITEM_BURN_HEAL
 	.2byte ITEM_REPEL
 	.2byte ITEM_ESCAPE_ROPE
+	.2byte ITEM_WISHING_PIECE
 	pokemartlistend
 
 Mossgrove_Mart_EventScript_TmSeller::

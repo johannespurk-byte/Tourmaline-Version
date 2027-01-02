@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tourmaline: zeichnet die Raid-Orte der Karten (4 Bilder zu je 64x64, untereinander).
-   -> graphics/object_events/pics/raids/{den,mega,tera,dynamax}.png"""
+   -> graphics/object_events/pics/raids/{den,mega,tera,dynamax,nest,nest_rare,nest_empty}.png"""
 import math, os, random
 from PIL import Image
 
@@ -234,7 +234,69 @@ def dynamax(t):
     return p
 
 
-for name, draw in (('den', den), ('mega', mega), ('tera', tera), ('dynamax', dynamax)):
+def nest_base(p, lit):
+    """ein Hügel aus bemoosten Steinen mit einem Krater"""
+    rnd = random.Random(7)
+    for y in range(36, 62):
+        for x in range(64):
+            d = math.hypot((x + .5 - 32) / 25, (y + .5 - 50) / 11.5)
+            if d <= 1:
+                p.dot(x, y, 2 if y > 54 + (x % 7) / 3 else 3)
+    for i in range(26):                                     # Steine im Kranz
+        a = i / 26 * math.tau
+        x, y = 32 + math.cos(a) * 20.5, 49.5 + math.sin(a) * 9
+        r = rnd.uniform(2.6, 4)
+        for yy in range(-4, 5):
+            for xx in range(-4, 5):
+                d = math.hypot(xx, yy * 1.2)
+                if d <= r:
+                    p.dot(x + xx, y + yy, 1 if d > r - .8 and yy > 0 else 4 if yy < -r * .25 and xx < r * .3 else 3 if yy < r * .4 else 2)
+        if i % 3 == 0 and y < 56:                           # Moos
+            for xx in range(-2, 3):
+                p.dot(x + xx, y - 2 + abs(xx) // 2, 12 if xx % 2 else 13)
+    for y in range(40, 58):
+        for x in range(10, 55):
+            d = math.hypot((x + .5 - 32) / 15.5, (y + .5 - 48.5) / 6.2)
+            if d <= 1:
+                p.dot(x, y, lit(d, y))
+
+
+def nest(t, rare=False):
+    # 1 Umriss 2-4 Stein 5-10 Energie 11 weiß 12/13 Moos
+    glow = [(70, 20, 120), (112, 40, 190), (166, 78, 244), (208, 138, 255), (236, 196, 255)] if rare else [(14, 62, 110), (20, 110, 160), (40, 170, 206), (110, 222, 230), (190, 250, 244)]
+    p = Pic([(34, 30, 46), (78, 76, 88), (118, 116, 124), (164, 162, 164)] + glow + [(246, 130, 184) if not rare else (255, 220, 110), (255, 255, 255), (58, 122, 62), (104, 176, 84)])
+    pillar(p, 32, 50, 0, 11, [5, 6, 7, 8, 9], t)
+    under = [r[:] for r in p.px]
+    nest_base(p, lambda d, y: 11 if d < .3 + .06 * (t % 2) else 9 if d < .5 else 8 if d < .7 else 7 if d < .87 else 6)
+    for y in range(30, 50):                                 # die Säule steigt aus dem Krater
+        for x in range(22, 43):
+            if under[y][x] in (7, 8, 9) and (y < 43 or p.px[y][x] in (6, 7)):
+                p.px[y][x] = under[y][x]
+    p.outline({2, 3, 4}, 1)
+    for k in range(3):                                      # Ringe aus Licht steigen auf
+        y = 40 - (k * 13 + t * 3.25) % 39
+        w = 12 - y / 9
+        for a in range(0, 360, 6):
+            p.dot(32 + math.cos(math.radians(a)) * w, y + math.sin(math.radians(a)) * w * .28, 9 if a < 180 else 7)
+    motes(p, 6, t, (17, 2, 47, 44), [9, 10, 11])
+    return p
+
+
+def nest_rare(t):
+    return nest(t, True)
+
+
+def nest_empty(t):
+    p = Pic([(34, 30, 46), (78, 76, 88), (118, 116, 124), (164, 162, 164), (20, 18, 30), (38, 36, 54), (58, 56, 76), (110, 222, 230),
+             (190, 250, 244), (246, 130, 184), (255, 255, 255), (58, 122, 62), (104, 176, 84)])
+    nest_base(p, lambda d, y: 5 if d < .68 else 6 if d < .88 else 7)
+    p.outline({2, 3, 4}, 1)
+    if t % 2:                                               # ein letzter Funke
+        p.dot(27 + t * 3, 48, 8); p.dot(27 + t * 3, 46, 9)
+    return p
+
+
+for name, draw in (('den', den), ('mega', mega), ('tera', tera), ('dynamax', dynamax), ('nest', nest), ('nest_rare', nest_rare), ('nest_empty', nest_empty)):
     pics = [draw(t) for t in range(4)]
     img = Image.new('P', (64, 256))
     pal = pics[0].pal + [(0, 0, 0)] * (16 - len(pics[0].pal))

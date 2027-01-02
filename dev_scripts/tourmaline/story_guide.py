@@ -330,9 +330,9 @@ def boss_level(text):
 
 
 def bosses(kind):
-    order = re.findall(r'#include "%ss/(\w+)\.h"' % kind, read('src/data/tourmaline/%ss.h' % kind))
+    order = [n for n in re.findall(r'#include "%ss/(\w+)\.h"' % kind, read('src/data/tourmaline/%ss.h' % kind)) if n != 'nests']
     data = [(n, read('src/data/tourmaline/%ss/%s.h' % (kind, n))) for n in order]
-    if len(data) != len(glob.glob('src/data/tourmaline/%ss/*.h' % kind)):
+    if len(data) != len([f for f in glob.glob('src/data/tourmaline/%ss/*.h' % kind) if not f.endswith('/nests.h')]):
         PROBLEMS.append('src/data/tourmaline/%ss.h bindet nicht alle Dateien ein' % kind)
     return sorted(data, key=lambda d: int(field(d[1], 'minBadges', '0')))
 
@@ -388,6 +388,20 @@ def raid_table():
                 ('Jeder Sieg', ', '.join(['%s%s (%s)' % ('%d× ' % b if b > 1 else '', a, c) for a, b, c in drops] + ([money(field(t, 'money'))] if field(t, 'money') else [])) or '–'),
                 ('Wieder da', 'nie' if 'NEVER' in days else 'nach %s Tag%s' % (days, '' if days == '1' else 'en'))]
         out.append('#### %s\n\n%s\n\n%s' % (title(t), about(t), table(('', ''), rows)))
+    return '\n\n'.join(out)
+
+
+def nest_table():
+    spots = re.findall(r'= NEST\((MAP_\w+), (\d+), (\d+)\), // (.*)', read('src/data/tourmaline/raids/nests.h'))
+    code = read('src/tourmaline/raid_nests.c')
+    out = [table(('Nest', 'Genau'), [(PLACES[MAP_ID[m]], where_) for m, x, y, where_ in spots])]
+    rows = []
+    for stars, name in enumerate(('One', 'Two', 'Three', 'Four', 'Five'), 1):
+        names = re.findall(r'S\((\w+)\)', re.search(r's%sStars?\[\] =\n\{(.*?)\n\};' % name, code, re.S)[1])
+        rows.append(('★' * stars, ', '.join(sorted(set(species('SPECIES_' + n) for n in names)))))
+    megas = re.findall(r'\{S\((\w+)\), ITEM_\w+\}', code)
+    rows.append(('Mega (ab ★★★★)', ', '.join(sorted(set(species('SPECIES_' + n) for n in megas)))))
+    out.append(table(('Sterne', 'Mögliche Pokémon'), rows))
     return '\n\n'.join(out)
 
 
@@ -499,7 +513,7 @@ def cap_table():
     return table(('Bis zum Sieg gegen', 'Normal', 'Schwer', 'Extrem'), [[str(c) for c in r] for r in rows + [['danach: das Festland', last, last + 1, last + 2]]])
 
 
-AUTO = {'trainer': trainer_tables, 'raids': raid_table, 'totems': totem_table, 'items': item_table, 'laeden': shop_table, 'wild': wild_table, 'codes': code_table, 'limits': cap_table}
+AUTO = {'trainer': trainer_tables, 'raids': raid_table, 'nester': nest_table, 'totems': totem_table, 'items': item_table, 'laeden': shop_table, 'wild': wild_table, 'codes': code_table, 'limits': cap_table}
 
 
 def main():

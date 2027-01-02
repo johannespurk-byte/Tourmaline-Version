@@ -262,12 +262,25 @@ In jedem Baustein steckt eine **Aktion** mit denselben Feldern: heilen, Schild, 
 | Was | Wo |
 |---|---|
 | Farben | `.auraColor` des Bosses. Mehr ist nicht nötig, alles andere wird daraus gemischt |
-| bewegte Hintergründe je Arena | `dev_scripts/tourmaline/make_raid_screens.py` (eine kleine Formel je Muster) nach `graphics/tourmaline_raid/` |
+| gemalte Bühnen je Arena | `dev_scripts/tourmaline/make_raid_screens.py` nach `graphics/tourmaline_raid/` |
 | Bewegung, gemeinsame Teile | `src/tourmaline/raid_screen.c` |
 | Auswahl vor dem Kampf | `src/tourmaline/raid_lobby.c` |
 | Belohnungen, Note, Seltenheit | `src/tourmaline/raid_rewards.c`, die Beute selbst in `raid_loot.c` |
-| Helfer | `src/tourmaline/raid_helpers.c` und `enum RaidHelper` in `include/tourmaline_raid.h` |
+| Anzeige im Kampf: Phasen, Schild, Ladung | `src/tourmaline/raid_hud.c` |
+| Sounds der Raids | `dev_scripts/tourmaline/music/raid_sounds.py` |
+| Helfer: Teams, Texte | `src/tourmaline/raid_helpers.c`, Rückenbild und KI in `src/data/battle_partners.party`, `enum RaidHelper` in `include/tourmaline_raid.h` |
 | Stufen | `RAID_TIER_LEVELS` und `RAID_TIER_HP` in `include/tourmaline_raid.h` |
+
+### Die Raid-Nester
+
+Nester haben keinen festen Boss. `src/data/tourmaline/raids/nests.h` sagt nur, wo sie stehen. `src/tourmaline/raid_nests.c` würfelt den Rest aus Tag, Nest und Zahl der Siege: Pokémon, Art, Sterne, Werte, Phasen und Beute. Derselbe Tag ergibt also immer denselben Raid, auch nach dem Neuladen.
+
+| Was | Wo in `raid_nests.c` |
+|---|---|
+| welche Pokémon bei welchen Sternen | `sOneStar` bis `sFiveStars`, `sMegas` |
+| Beute | `sCandy`, `sTreasures`, `sStones`, `sBattleItems`, `MakeDrops` |
+| Schild, Phasen, großer Angriff | `MakeStages` |
+| Chancen auf selten und schillernd | `RARE_CHANCE`, `SHINY_ONE_IN` |
 
 ### Ein Raid mitten in einer Szene
 
@@ -282,7 +295,7 @@ goto Common_EventScript_Raid
 
 - Platz ist für **80 Raids** und **255 Totems**. Ob ein Raid gewonnen ist, steht im Spielstand unter seiner Nummer. Nummern deshalb nie ändern oder neu vergeben.
 - Totems funktionieren genauso, mit `tourmaline_totems.h`, dem Ordner `totems/` und `totems.h`.
-- Raids sind Einzelkämpfe gegen einen Boss.
+- Raids sind Einzelkämpfe gegen einen Boss. Mit Helfer werden sie zum Doppelkampf: zwei gegen einen.
 - Die Tests der Bosse: `make check TESTS="Tourmaline raids"`.
 
 ## 5. Scale to Cap

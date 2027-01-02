@@ -143,6 +143,7 @@ const struct RaidBoss *Tourmaline_TestGetRaid(u32 id);
 void Tourmaline_TestFinishRaid(u32 id, bool32 won, u32 turns, u32 faints);
 void Tourmaline_TestSetRaidChoice(u32 tier, u32 helper);
 void Tourmaline_TestUseRaidChoice(void);
+const struct RaidBoss *Tourmaline_TestMakeNest(u32 seed, u32 badges);
 void Tourmaline_TestCreateHelper(u32 helper);
 u32 Tourmaline_TestGetRaidRolls(void);
 u32 Tourmaline_TestCountLoot(bool32 firstWin);

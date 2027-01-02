@@ -3169,6 +3169,27 @@ static const struct SpriteFrameImage sPicTable_RaidDynamax[] = {
     overworld_frame(gObjectEventPic_RaidDynamax, 8, 8, 3),
 };
 
+static const struct SpriteFrameImage sPicTable_RaidNest[] = {
+    overworld_frame(gObjectEventPic_RaidNest, 8, 8, 0),
+    overworld_frame(gObjectEventPic_RaidNest, 8, 8, 1),
+    overworld_frame(gObjectEventPic_RaidNest, 8, 8, 2),
+    overworld_frame(gObjectEventPic_RaidNest, 8, 8, 3),
+};
+
+static const struct SpriteFrameImage sPicTable_RaidNestRare[] = {
+    overworld_frame(gObjectEventPic_RaidNestRare, 8, 8, 0),
+    overworld_frame(gObjectEventPic_RaidNestRare, 8, 8, 1),
+    overworld_frame(gObjectEventPic_RaidNestRare, 8, 8, 2),
+    overworld_frame(gObjectEventPic_RaidNestRare, 8, 8, 3),
+};
+
+static const struct SpriteFrameImage sPicTable_RaidNestEmpty[] = {
+    overworld_frame(gObjectEventPic_RaidNestEmpty, 8, 8, 0),
+    overworld_frame(gObjectEventPic_RaidNestEmpty, 8, 8, 1),
+    overworld_frame(gObjectEventPic_RaidNestEmpty, 8, 8, 2),
+    overworld_frame(gObjectEventPic_RaidNestEmpty, 8, 8, 3),
+};
+
 static const struct SpriteFrameImage sPicTable_Acerola[] = {
     overworld_ascending_frames(gObjectEventPic_Acerola, 4, 4),
 };

@@ -30,7 +30,7 @@ WILD_BATTLE_TEST("Tourmaline raids start and change phases without getting stuck
         [RAID_TERA_RALTS] = 2, [RAID_DYNAMAX_STARYU] = 1, [RAID_TEMPLE_LAIRON] = 3,
     };
 
-    for (u32 j = 0; j < RAID_COUNT; j++)
+    for (u32 j = 0; j < RAID_FIRST_NEST; j++)
         PARAMETRIZE { raid = j; }
 
     // no status move: it would become Max Guard
@@ -82,7 +82,7 @@ WILD_BATTLE_TEST("Tourmaline raids survive the player's switch-in abilities")
         ABILITY_COMATOSE, ABILITY_ILLUSION, ABILITY_SLOW_START, ABILITY_DELTA_STREAM, ABILITY_PRIMORDIAL_SEA,
     };
 
-    for (u32 j = 0; j < RAID_COUNT; j++)
+    for (u32 j = 0; j < RAID_FIRST_NEST; j++)
         for (u32 k = 0; k < ARRAY_COUNT(sAbilities); k++)
             PARAMETRIZE { raid = j; ability = sAbilities[k]; }
 
@@ -99,7 +99,7 @@ WILD_BATTLE_TEST("Tourmaline raids survive the player's switch-in abilities")
 WILD_BATTLE_TEST("Tourmaline raids survive switching the player's Pokemon")
 {
     u32 raid = 0;
-    for (u32 j = 0; j < RAID_COUNT; j++)
+    for (u32 j = 0; j < RAID_FIRST_NEST; j++)
         PARAMETRIZE { raid = j; }
     GIVEN {
         Tourmaline_TestStartRaid(raid);
@@ -366,6 +366,43 @@ TEST("Tourmaline raids: every helper comes with a team as strong as the player's
         }
     }
     ZeroPartyMons(gParties[B_TRAINER_PARTNER]);
+}
+
+TEST("Tourmaline raid nests: whatever the dice say, it is a whole raid")
+{
+    for (u32 seed = 0; seed < 300; seed++)
+    {
+        u32 badges = seed % (NUM_BADGES + 1);
+        const struct RaidBoss *raid = Tourmaline_TestMakeNest(seed * 7919, badges);
+
+        EXPECT(IsSpeciesEnabled(raid->species));
+        EXPECT(raid->stars >= 1 && raid->stars <= min(5, 3 + badges / 2));
+        EXPECT_NE(raid->auraColor, 0);
+        EXPECT_NE(raid->drops[0].item, ITEM_NONE);
+        EXPECT_EQ(raid->stages[0].belowHp, 60);
+        EXPECT_EQ(raid->respawnDays, 1);
+    }
+}
+
+WILD_BATTLE_TEST("Tourmaline raid nests: the battle runs through its phases")
+{
+    u32 seed = 0;
+
+    for (u32 j = 0; j < 40; j++)
+        PARAMETRIZE { seed = j * 7919; }
+    GIVEN {
+        const struct RaidBoss *raid = Tourmaline_TestMakeNest(seed, 18);
+
+        Tourmaline_TestStartRaidData(raid);
+        PLAYER(SPECIES_RAYQUAZA) { Level(100); HP(9000); MaxHP(9000); SpAttack(4000); Speed(400); Moves(MOVE_MOONBLAST, MOVE_DAZZLING_GLEAM, MOVE_ENERGY_BALL); }
+        OPPONENT(raid->species) { Level(15); HP(1000); MaxHP(1000); Speed(1); Item(raid->heldItem); Moves(MOVE_POUND); }
+    } WHEN {
+        // three different moves: Cursed Body may disable one
+        TURN { MOVE(player, MOVE_MOONBLAST); MOVE(opponent, MOVE_POUND); }
+        TURN { MOVE(player, MOVE_DAZZLING_GLEAM); MOVE(opponent, MOVE_POUND); }
+        TURN { MOVE(player, MOVE_ENERGY_BALL); MOVE(opponent, MOVE_POUND); }
+    } SCENE {
+    }
 }
 
 TEST("Tourmaline places: a raid disappears after the win and is back some days later")

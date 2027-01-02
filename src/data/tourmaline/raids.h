@@ -21,4 +21,6 @@ static const struct RaidBoss sRaids[RAID_COUNT] =
     #include "raids/kyogre.h"
     #include "raids/crescendrake.h"
     #include "raids/mewtwo.h"
+    // die Nester: jeden Tag ein anderes Pokémon
+    #include "raids/nests.h"
 };

@@ -3804,15 +3804,15 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_WISHING_PIECE] =
     {
         .name = ITEM_NAME("Wishing Piece"),
-        .price = 20,
+        .price = 1500,
         .description = COMPOUND_STRING(
-            "Throw one into a\n"
-            "den to attract a\n"
-            "Dynamax Pokémon."),
+            "Throw one into an\n"
+            "empty raid nest to\n"
+            "call a Pokémon."),
         .pocket = POCKET_TREASURES,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse, // Todo
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 50,
         .iconPic = gItemIcon_WishingPiece,
         .iconPalette = gItemIconPalette_WishingPiece,

@@ -363,6 +363,8 @@ bool8 Tourmaline_BufferPlaceText(void);
 void Tourmaline_StartPlaceBattle(void);
 bool8 Tourmaline_FinishPlaceBattle(void);
 void Tourmaline_RefreshPlace(void);
+void Tourmaline_FillNest(void);
+bool8 Tourmaline_IsHereNest(void);
 
 // for the autopilot and the tests
 bool32 Tourmaline_GetPlaceNumber(u32 number, struct BossPlace *place);

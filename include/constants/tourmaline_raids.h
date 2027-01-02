@@ -19,6 +19,16 @@
 #define RAID_TERA_RALTS         12
 #define RAID_DYNAMAX_STARYU     13
 #define RAID_TEMPLE_LAIRON      14
-#define RAID_COUNT              15
+// the raid nests: another Pokémon every day (src/tourmaline/raid_nests.c, src/data/tourmaline/raids/nests.h)
+#define RAID_FIRST_NEST         15
+#define RAID_NEST_TRAIL         15
+#define RAID_NEST_COAST         16
+#define RAID_NEST_SOUTH_BEACH   17
+#define RAID_NEST_WEST_BEACH    18
+#define RAID_NEST_MOSSGROVE     19
+#define RAID_NEST_PALMERA       20
+#define RAID_NEST_PALMERA_BAY   21
+#define RAID_NEST_PALMERA_DUNES 22
+#define RAID_COUNT              23
 
 #endif // GUARD_CONSTANTS_TOURMALINE_RAIDS_H

@@ -557,6 +557,9 @@ enum
     OBJ_EVENT_GFX_TM_TOTEM_EGG, // what totem LILLIGANT leaves behind
     OBJ_EVENT_GFX_LICHT_ADMIN_M, // HELIO
     OBJ_EVENT_GFX_LICHT_ADMIN_F, // SOLARA
+    OBJ_EVENT_GFX_RAID_NEST, // raid_nests.c
+    OBJ_EVENT_GFX_RAID_NEST_RARE,
+    OBJ_EVENT_GFX_RAID_NEST_EMPTY,
 
     NUM_OBJ_EVENT_GFX,
 };
@@ -823,6 +826,9 @@ enum
 #define OBJ_EVENT_PAL_TAG_LICHT_ADMIN_M        0x1246
 #define OBJ_EVENT_PAL_TAG_LICHT_ADMIN_F        0x1247
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
+#define OBJ_EVENT_PAL_TAG_RAID_NEST            0x1248
+#define OBJ_EVENT_PAL_TAG_RAID_NEST_RARE       0x1249
+#define OBJ_EVENT_PAL_TAG_RAID_NEST_EMPTY      0x124A
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 // This + localId is used as the tileTag

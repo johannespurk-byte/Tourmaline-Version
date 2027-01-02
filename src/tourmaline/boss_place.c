@@ -31,6 +31,10 @@ TEXT2(sText_Gone,       "There is nothing left here.", "Hier ist nichts mehr.");
 TEXT2(sText_RaidLost,   "The boss was too strong this time.\nTry again!", "Diesmal war der Boss zu stark.\nVersuch es noch einmal!");
 TEXT2(sText_TotemLost,  "The totem was too strong this time.\nIt will wait for you.", "Diesmal war das Totem zu stark.\nEs wird auf dich warten.");
 
+TEXT2(sText_NestFirst,  "A raid nest! Strong Pokémon gather\nwhere the energy comes up.\pSomething glitters next to it...", "Ein Raid-Nest! Wo die Energie aus der\nErde kommt, sammeln sich starke\lPokémon.\pDaneben glitzert etwas...");
+TEXT2(sText_NestFirst2, "Every day another Pokémon waits in a\nnest. After a win it is empty.\pThrow a WISHING PIECE into an empty\nnest, and a new one comes at once!", "Jeden Tag wartet ein anderes Pokémon\nim Nest. Nach einem Sieg ist es leer.\pWirf einen WUNSCHBROCKEN in ein leeres\nNest, und sofort kommt ein neues!");
+TEXT2(sText_NestThrow,  "The nest is empty.\nThrow in a WISHING PIECE?", "Das Nest ist leer.\nEinen WUNSCHBROCKEN hineinwerfen?");
+TEXT2(sText_NestEmpty,  "The nest is empty. Tomorrow another\nPokémon will be here.\pA WISHING PIECE would call one\nright away...", "Das Nest ist leer. Morgen wartet hier\nein anderes Pokémon.\pEin WUNSCHBROCKEN würde sofort eines\nanlocken...");
 TEXT2(sText_Again,      "Challenge it again right away?", "Gleich noch einmal antreten?");
 
 // the boss whose place was touched
@@ -130,6 +134,8 @@ static bool32 IsThere(u32 boss, u32 placeId)
     const struct BossCommon *data = GetBoss(boss);
     u32 i, places = 0;
 
+    if (IsRaidNumber(boss) && IsRaidNest(boss)) // an empty nest stays
+        return FlagGet(data->neededFlag);
     if (IsBeaten(boss) || (IsLocked(boss) && !data->showLocked))
         return FALSE;
     if (IsAlarm(boss))
@@ -190,7 +196,9 @@ static bool32 FillTemplate(struct ObjectEventTemplate *template, u32 localId, u3
     memset(template, 0, sizeof(*template));
     template->localId = localId;
     template->kind = OBJ_KIND_NORMAL;
-    if (data->look == BOSS_LOOK_POKEMON || data->look >= BOSS_LOOK_COUNT)
+    if (IsRaidNumber(boss) && IsRaidNest(boss))
+        template->graphicsId = GetNestGraphics(boss);
+    else if (data->look == BOSS_LOOK_POKEMON || data->look >= BOSS_LOOK_COUNT)
         template->graphicsId = data->species | OBJ_EVENT_MON | (data->shiny ? OBJ_EVENT_MON_SHINY : 0);
     else
         template->graphicsId = sLooks[data->look];
@@ -246,6 +254,19 @@ const struct ObjectEventTemplate *Tourmaline_GetPlaceTemplate(u32 localId, u32 m
 
 // ---------------------------------------------------------------- the script
 
+static void SetHereSpecies(void)
+{
+    if (IsRaidNumber(sHere.boss) && IsRaidNest(sHere.boss))
+        PrepareNest(sHere.boss);
+    gSpecialVar_0x8007 = IsRaidNumber(sHere.boss) ? GetRaidForBattle(sHere.boss)->species : GetBoss(sHere.boss)->species;
+}
+
+// specialvar
+bool8 Tourmaline_IsHereNest(void)
+{
+    return IsRaidNumber(sHere.boss) && IsRaidNest(sHere.boss);
+}
+
 // special: finds out whose place was touched. VAR_0x8007 = its species, for the cry
 void Tourmaline_TouchPlace(void)
 {
@@ -258,7 +279,7 @@ void Tourmaline_TouchPlace(void)
     sHere.localId = object->localId;
     sHere.mapNum = object->mapNum;
     sHere.mapGroup = object->mapGroup;
-    gSpecialVar_0x8007 = GetBoss(boss)->species;
+    SetHereSpecies();
 }
 
 // special, for other scripts: VAR_0x8004 = raid id
@@ -266,7 +287,7 @@ void Tourmaline_ChooseRaid(void)
 {
     sHere.boss = gSpecialVar_0x8004 < RAID_COUNT ? gSpecialVar_0x8004 : 0;
     sHere.localId = 0;
-    gSpecialVar_0x8007 = GetBoss(sHere.boss)->species;
+    SetHereSpecies();
 }
 
 // special, for other scripts: VAR_0x8004 = totem id
@@ -280,6 +301,8 @@ void Tourmaline_ChooseTotem(void)
 // specialvar: PLACE_STATE_*
 u16 Tourmaline_GetPlaceState(void)
 {
+    if (IsRaidNumber(sHere.boss) && IsRaidNest(sHere.boss))
+        return IsNestEmpty(sHere.boss) ? PLACE_STATE_EMPTY : PLACE_STATE_OPEN;
     if (IsBeaten(sHere.boss))
         return PLACE_STATE_GONE;
     return IsLocked(sHere.boss) ? PLACE_STATE_LOCKED : PLACE_STATE_OPEN;
@@ -328,6 +351,12 @@ bool8 Tourmaline_BufferPlaceText(void)
         text = raid && CountPartyAliveNonEggMons() != 0 ? T2(sText_Again) : NULL;
         break;
     }
+    if (gSpecialVar_0x8005 >= PLACE_TEXT_NEST_FIRST && gSpecialVar_0x8005 <= PLACE_TEXT_NEST_EMPTY)
+    {
+        const u8 *const texts[] = { T2(sText_NestFirst), T2(sText_NestFirst2), T2(sText_NestThrow), T2(sText_NestEmpty) };
+
+        text = texts[gSpecialVar_0x8005 - PLACE_TEXT_NEST_FIRST];
+    }
     if (text == NULL)
         return FALSE;
     StringCopy(end, text);
@@ -360,9 +389,43 @@ bool8 Tourmaline_FinishPlaceBattle(void)
     return IsRaidNumber(sHere.boss) ? Tourmaline_FinishRaid() : Tourmaline_FinishTotem();
 }
 
+// a nest stays where it is and only looks different
+static void RefreshNest(void)
+{
+    u8 objectId;
+    u32 i, graphics = GetNestGraphics(sHere.boss);
+
+    for (i = gMapHeader.events->objectEventCount; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
+    {
+        if (gSaveBlock1Ptr->objectEventTemplates[i].localId == sHere.localId)
+            gSaveBlock1Ptr->objectEventTemplates[i].graphicsId = graphics;
+    }
+    if (!TryGetObjectEventIdByLocalIdAndMap(sHere.localId, sHere.mapNum, sHere.mapGroup, &objectId))
+    {
+        ObjectEventSetGraphicsId(&gObjectEvents[objectId], graphics);
+        StartSpriteAnim(&gSprites[gObjectEvents[objectId].spriteId], 0); // also while the script has it frozen
+    }
+}
+
+// special, after a Wishing Piece has been thrown into the nest
+void Tourmaline_FillNest(void)
+{
+    if (!IsRaidNumber(sHere.boss) || !IsRaidNest(sHere.boss))
+        return;
+    FillNest(sHere.boss);
+    SetHereSpecies();
+    if (sHere.localId != 0)
+        RefreshNest();
+}
+
 // special: takes the object away if the boss is gone now
 void Tourmaline_RefreshPlace(void)
 {
+    if (sHere.localId != 0 && IsRaidNumber(sHere.boss) && IsRaidNest(sHere.boss))
+    {
+        RefreshNest();
+        return;
+    }
     if (sHere.localId != 0 && IsBeaten(sHere.boss))
         RemoveObjectEventByLocalIdAndMap(sHere.localId, sHere.mapNum, sHere.mapGroup);
 }

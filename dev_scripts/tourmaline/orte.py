@@ -222,7 +222,7 @@ def check():
     taken = {}
     for path in sorted(glob.glob('src/data/tourmaline/raids/*.h') + glob.glob('src/data/tourmaline/totems/*.h')):
         text = re.sub(r'//.*', '', read(path))
-        places = re.findall(r'\{\s*(MAP_\w+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)\s*\}', text)
+        places = re.findall(r'\{\s*(MAP_\w+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)\s*\}', text) + re.findall(r'= NEST\((MAP_\w+), (\d+), (\d+)\)', text)
         if not places:
             print(f'{path}: steht auf keiner Karte')
         for map_id, x, y in places:

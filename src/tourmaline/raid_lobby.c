@@ -84,6 +84,7 @@ TEXT2(sText_Tier,    "Tier", "Stufe");
 TEXT2(sText_Helper,  "Helper", "Helfer");
 TEXT2(sText_First,   "First", "Zuerst");
 TEXT2(sText_Info,    "Rules and loot", "Regeln und Beute");
+TEXT2(sText_Nest,    "Raid nest: ???", "Raid-Nest: ???");
 TEXT2(sText_NoTeam,  "You fight alone.", "Du kämpfst allein.");
 TEXT2(sText_Back,    "Back", "Zurück");
 TEXT2(sText_StartInfo, "Are you ready?", "Bist du bereit?");
@@ -357,7 +358,7 @@ static void PrintHeader(void)
     for (i = 0; i < 28; i++)
         UiKit_Rect(112 - i / 3, i, 2, 1, UC_ACCENT);
     UiKit_Rect(0, 28, 103, 1, UC_ACCENT);
-    UiKit_TextFit(6, 0, FONT_NORMAL, gUiWhite, PickText(gTmBoss.data->name, gTmBoss.data->nameDE, gTmBoss.data->name), 98);
+    UiKit_TextFit(6, 0, FONT_NORMAL, gUiWhite, IsRaidNest(sLobby->raid) ? T2(sText_Nest) : PickText(gTmBoss.data->name, gTmBoss.data->nameDE, gTmBoss.data->name), 98);
     AppendNumber(StringCopy(StringCopy(str, RaidScreen_TypeName()), sText_Level), GetBossLevel());
     UiKit_TextFit(6, 14, FONT_SMALL, gUiAccent, str, 94);
 }
@@ -764,7 +765,7 @@ static void CB2_OpenLobby(void)
     memset(sLobby->weak, MAX_SPRITES, sizeof(sLobby->weak));
     memset(sLobby->loot, MAX_SPRITES, sizeof(sLobby->loot));
     sLobby->raid = gTmBoss.id;
-    sLobby->known = Tourmaline_IsRaidWon(sLobby->raid);
+    sLobby->known = Tourmaline_IsRaidWon(sLobby->raid) && !IsRaidNest(sLobby->raid); // in a nest it is a surprise
     while (sLobby->first < PARTY_SIZE - 1 && !CanFight(sLobby->first))
         sLobby->first++;
     // what was picked the last time, if it is still possible
@@ -807,7 +808,7 @@ void Tourmaline_OpenRaidLobby(void)
         ContinueScriptLater();
         return;
     }
-    SetBossState(GetRaidData(raid), NULL, raid);
+    SetBossState(GetRaidForBattle(raid), NULL, raid);
     gTmBoss.active = FALSE; // not yet: this is only for the screen
     FadeScreen(FADE_TO_BLACK, 0);
     CreateTask(Task_OpenLobby, 0x50);

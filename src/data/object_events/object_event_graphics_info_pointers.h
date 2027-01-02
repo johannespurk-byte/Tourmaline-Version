@@ -529,6 +529,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RaidDen;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RaidMega;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RaidTera;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RaidDynamax;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RaidNest;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RaidNestRare;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RaidNestEmpty;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_YellGrunt;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Guzma;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lysandre;
@@ -1059,6 +1062,9 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_RAID_MEGA] = &gObjectEventGraphicsInfo_RaidMega,
     [OBJ_EVENT_GFX_RAID_TERA] = &gObjectEventGraphicsInfo_RaidTera,
     [OBJ_EVENT_GFX_RAID_DYNAMAX] = &gObjectEventGraphicsInfo_RaidDynamax,
+    [OBJ_EVENT_GFX_RAID_NEST] = &gObjectEventGraphicsInfo_RaidNest,
+    [OBJ_EVENT_GFX_RAID_NEST_RARE] = &gObjectEventGraphicsInfo_RaidNestRare,
+    [OBJ_EVENT_GFX_RAID_NEST_EMPTY] = &gObjectEventGraphicsInfo_RaidNestEmpty,
     [OBJ_EVENT_GFX_MAGMA_GRUNT_ORAS] = &gObjectEventGraphicsInfo_MagmaGruntOras,
     [OBJ_EVENT_GFX_PLAYER_CUSTOM_NORMAL]     = &gPlayerCustomGraphicsInfo[0],
     [OBJ_EVENT_GFX_PLAYER_CUSTOM_BIKE]       = &gPlayerCustomGraphicsInfo[1],

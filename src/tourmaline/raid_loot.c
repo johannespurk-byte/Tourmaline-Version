@@ -62,6 +62,11 @@ u32 Tourmaline_GetRaidDaysLeft(u32 id)
     return *GetDaysPointer(id);
 }
 
+void EmptyRaidDays(u32 id) // a nest: it is full again
+{
+    *GetDaysPointer(id) = 0;
+}
+
 // clock.c, when a new day begins
 void Tourmaline_RaidsNewDay(u32 days)
 {
@@ -97,7 +102,9 @@ static void SaveRecord(u32 id)
     typeof(gSaveBlock3Ptr->tourmalineRaidRecords[0]) *record = &gSaveBlock3Ptr->tourmalineRaidRecords[id];
     u32 turns = min(63, gBattleResults.battleTurnCounter + 1u);
 
-    if (record->wins < 255)
+    if (IsRaidNest(id))
+        record->wins = (record->wins + 1) % 256; // the next Pokémon depends on it: raid_nests.c
+    else if (record->wins < 255)
         record->wins++;
     if (record->bestTurns == 0 || turns < record->bestTurns)
         record->bestTurns = turns;
@@ -115,7 +122,7 @@ void Tourmaline_StartRaidBattle(void)
         ContinueScriptLater();
         return;
     }
-    SetBossState(&sRaids[id], NULL, id);
+    SetBossState(GetRaidForBattle(id), NULL, id);
     UseChoice();
     CreateBossMon();
     if (RaidHasAlly())

@@ -571,7 +571,7 @@ static void FindSpots(void)
             LookAt(types->fishingMonsInfo, mapsec, WILD_AREA_FISHING, when, sFishingChances, ARRAY_COUNT(sFishingChances));
         }
     }
-    for (i = 0; i < RAID_COUNT; i++)
+    for (i = 0; i < RAID_FIRST_NEST; i++)
     {
         const struct RaidBoss *raid = GetRaidData(i);
 
