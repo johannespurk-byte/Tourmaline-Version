@@ -595,7 +595,7 @@ Die Grafiken erzeugt `dev_scripts/tourmaline/make_teams_gfx.py`. Die Trainerbild
 
 ## 10. Kampfhintergründe
 
-Statt der wenigen Original-Hintergründe gibt es jetzt **31 neue**, die sich nach Ort, Boden, Wetter und Gegner richten.
+Es gibt **58 eigene Hintergründe** und keinen Original-Hintergrund mehr. Alle sind neu gemalt: mit Licht, Tiefe und einer passenden Plattform (Grasbüschel, Steinplatte, Wolke, Wasserringe, leuchtende Arena-Scheibe). Sie sich nach Ort, Boden, Wetter und Gegner richten.
 
 ### Die Hintergründe
 
@@ -648,21 +648,23 @@ Statt der wenigen Original-Hintergründe gibt es jetzt **31 neue**, die sich nac
 | Mew, Celebi, Shaymin, Viridium, Zarude | Wald |
 | Marshadow, Phantoross | Friedhof |
 
-Groudon, Kyogre und Rayquaza behalten in ihren Story-Kämpfen ihre Original-Hintergründe. Wo nichts davon zutrifft, bleiben die bekannten Hintergründe (Gras, Höhle, Wasser, Gebäude usw.). Die Hintergründe beeinflussen auch Naturkraft, Geheimpower und Tarnung.
+Groudon und Kyogre kämpfen zwischen Lava und Meer, Rayquaza auf der Himmelssäule. Wo nichts davon zutrifft, kommen die neuen Bilder für Gras, Höhle, Wasser, Gebäude und so weiter. Die Hintergründe beeinflussen auch Naturkraft, Geheimpower und Tarnung.
 
 ### Für Entwickler
 
-- Die Bilder zeichnet `dev_scripts/tourmaline/make_battle_bgs.py`. Jeder Hintergrund ist dort ein Eintrag in `THEMES` bzw. `ARENAS` mit seinen Farben und Ebenen (Himmel-Deko, ferne und nahe Silhouette, Boden, Plattform). Nach einer Änderung:
+- Die Bilder malt `dev_scripts/tourmaline/battle_bgs/paint.py`. Was auf einem Bild zu sehen ist, steht in `scenes.py` (eine Funktion je Ort, die Plattform steht in der Zeile darüber), die Pinsel stehen in `kit.py`, die Symbole der Bildschirme in `symbols.py`. Nach einer Änderung:
 
   ```
-  python3 dev_scripts/tourmaline/make_battle_bgs.py .
-  make
+  python3 dev_scripts/tourmaline/battle_bgs/paint.py                              # alle
+  python3 dev_scripts/tourmaline/battle_bgs/paint.py beach,cave --sheet bild.png  # nur zwei, dazu ein Übersichtsbild
   ```
 
+- Jedes Bild hat zwei Paletten mit je 15 Farben, jede Kachel nimmt die bessere. Die dritte Palette gehört zur Animation am Kampfanfang und kommt aus dem Ordner der Animation, die in `src/data/battle_environment.h` bei `ENVIRONMENT_ENTRY` steht.
 - Die Dateien landen in `graphics/battle_environment/tm/<name>/`.
 - Welcher **Ort** welchen Hintergrund bekommt, steht in der Liste `sTourmalinePlaceEnvironments` in `src/battle_setup.c`. Eine neue Zeile wie `{MAP_PALMERA_BEACH, BATTLE_ENVIRONMENT_FOREST, FALSE}` genügt. `TRUE` am Ende heißt: auch beim Surfen.
 - Ein **einzelner Trainer** bekommt seinen Hintergrund mit einer Zeile in der Trainer-Datei, z. B. `Environment: Beach` (siehe Abschnitt 12). Sie geht allen anderen Regeln vor.
 - Die Regeln für **Gegner** (Raids, Teams, Arenen, Legendäre) stehen in `Tourmaline_GetOpponentEnvironment` und `Tourmaline_GetLegendEnvironment` in `src/battle_bg.c`.
+- Einen neuen Hintergrund trägt man in `src/data/graphics/battle_environment.h`, `include/graphics.h`, `include/constants/battle.h` und `src/data/battle_environment.h` ein, nach dem Muster der anderen `Tm…`-Einträge.
 
 ## 11. Die überarbeiteten Attacken
 
