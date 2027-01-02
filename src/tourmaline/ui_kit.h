@@ -91,7 +91,6 @@ void UiKit_TypeTheme(struct UiTheme *theme, u32 type);  // the colours of a type
 void UiKit_SetTheme(const struct UiTheme *theme);   // while it is open; not during a fade
 void UiKit_SetArt(const struct UiArt *art);          // before _Open; for this one screen
 void UiKit_SetColor(u32 color, u16 value);            // another colour for the canvas; after _Open
-void UiKit_Backdrop(const u32 *gfx, u32 palette);     // a picture of 240x160 (.4bpp.smol) instead of the gradient; before _Show
 void UiKit_Show(void);
 void UiKit_VBlank(void);                             // for a VBlank callback that does more
 void UiKit_Frame(void);
@@ -103,6 +102,7 @@ void UiKit_Copy(void);
 void UiKit_Rect(s32 x, s32 y, s32 width, s32 height, u32 color);
 void UiKit_Card(s32 x, s32 y, s32 width, s32 height, u32 fill, u32 border); // cut like a gem
 void UiKit_Chip(s32 x, s32 y, s32 width, s32 height, u32 fill);             // a small label
+void UiKit_Slant(s32 x, s32 y, s32 width, s32 height, u32 fill, u32 edge);    // a slanted button, as in battle
 void UiKit_Gem(s32 x, s32 y, s32 size, u32 fill, u32 border);               // a diamond
 void UiKit_Bar(s32 x, s32 y, s32 width, s32 height, u32 value, u32 max, u32 color);
 void UiKit_Line(s32 x0, s32 y0, s32 x1, s32 y1, u32 color);

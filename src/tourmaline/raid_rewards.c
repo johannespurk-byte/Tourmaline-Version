@@ -22,7 +22,7 @@
 #include "constants/songs.h"
 
 // Tourmaline: the screen with the rewards after a raid. raid_loot.c hands them out and writes them
-// down in gTmRaidLoot, this screen only shows them: the boss in front of its moving picture, a card
+// down in gTmRaidLoot, this screen only shows them: the boss on its stage, a card that turns over
 // for each reward (the frame shows how rare it is), what the chosen one is, and a rank for the
 // battle. It is painted with the UI kit (ui_kit.h).
 
@@ -30,10 +30,12 @@ EWRAM_DATA struct RaidLoot gTmRaidLoot = {0};
 
 #define COLUMNS         4
 #define PAGE            (2 * COLUMNS)
-#define CARD_X(i)       (116 + (i) % COLUMNS * 30)
-#define CARD_Y(i)       (21 + (i) / COLUMNS * 39)
+#define CARD_X(i)       (115 + (i) % COLUMNS * 31)
+#define CARD_Y(i)       (5 + (i) / COLUMNS * 43)
 #define CARD_WIDTH      29
-#define CARD_HEIGHT     38
+#define CARD_HEIGHT     41
+#define FACTS_Y         93
+#define INFO_Y          112
 #define FRAMES_PER_CARD 11
 #define TAG_ICON        0x6A00
 
@@ -57,7 +59,6 @@ static EWRAM_DATA struct RewardScreen *sScreen = NULL;
 TEXT2(sText_Title,   "RAID CONQUERED!", "RAID GEMEISTERT!");
 TEXT2(sText_Turns,   "Turns", "Züge");
 TEXT2(sText_Faints,  "K. O.", "K. O.");
-TEXT2(sText_Tier,    "Tier", "Stufe");
 TEXT2(sText_Money,   "Money", "Geld");
 TEXT2(sText_MoneyInfo, "Prize money. It goes straight into your purse.", "Preisgeld. Es landet direkt in deinem Geldbeutel.");
 TEXT2(sText_MonParty, "It travels with you from now on.", "Es reist ab jetzt mit dir.");
@@ -67,6 +68,7 @@ TEXT2(sText_Close,   "{DPAD_NONE} Look   {A_BUTTON} Continue", "{DPAD_NONE} Anse
 static const u8 sText_Level[] = _("{LV}");
 static const u8 sText_Times[] = _("×");
 static const u8 sText_Yen[] = _("¥");
+static const u8 sText_Space[] = _(" ");
 
 static const u8 *const sRareNames[][2] =
 {
@@ -116,7 +118,7 @@ static u8 *AppendNumber(u8 *end, u32 number)
     return ConvertIntToDecimalStringN(end, number, STR_CONV_MODE_LEFT_ALIGN, 7);
 }
 
-static void DrawRank(void)
+static void DrawRank(void) // a seal on the stage
 {
     // 5x7, twice as big; bit 4 is on the left
     static const u8 sLetters[][7] =
@@ -129,37 +131,58 @@ static void DrawRank(void)
     static const u8 sColors[] = { [RANK_C] = UC_GREY, [RANK_B] = UC_GREEN, [RANK_A] = UC_BLUE, [RANK_S] = UC_GOLD };
     u32 rank = GetRank(), x, y;
 
-    UiKit_Gem(4, 107, 36, sColors[rank], UC_WHITE);
+    UiKit_Gem(0, 70, 40, UC_DEEP, UC_DEEP);
+    UiKit_Gem(2, 72, 36, sColors[rank], UC_WHITE);
+    UiKit_Gem(6, 76, 28, UC_DEEP, sColors[rank]);
     for (y = 0; y < 7; y++)
     {
         for (x = 0; x < 5; x++)
         {
             if (sLetters[rank][y] & (0x10 >> x))
-                UiKit_Rect(17 + x * 2, 118 + y * 2, 2, 2, UC_DEEP);
+                UiKit_Rect(15 + x * 2, 83 + y * 2, 2, 2, rank == RANK_S ? UC_GOLD : UC_WHITE);
         }
     }
 }
 
-static void DrawFact(u32 y, const u8 *label, const u8 *value, const u8 *color)
+static void DrawFact(s32 x, s32 width, const u8 *label, const u8 *value, bool32 good)
 {
-    UiKit_TextFit(45, y, FONT_SMALL, gUiGrey, label, 28);
-    UiKit_TextRight(108, y, FONT_SMALL, color, value);
+    u8 str[24];
+
+    UiKit_Slant(x, FACTS_Y, width, 15, UC_DEEP, good ? UC_GOLD : UC_BORDER);
+    if (label == NULL)
+    {
+        UiKit_TextCenter(x + width / 2 + 3, FACTS_Y + 1, FONT_SMALL, good ? gUiGold : gUiWhite, value, width - 8);
+        return;
+    }
+    StringCopy(StringCopy(StringCopy(str, label), sText_Space), value);
+    UiKit_TextCenter(x + width / 2 + 3, FACTS_Y + 1, FONT_SMALL, good ? gUiGold : gUiWhite, str, width - 8);
 }
 
 static void DrawBattle(void)
 {
     u8 number[8];
 
-    UiKit_Card(18, 107, 94, 37, UC_CARD, UC_BORDER);
     AppendNumber(number, gTmRaidLoot.turns);
-    DrawFact(107, T2(sText_Turns), number, gTmRaidLoot.fast ? gUiGold : gUiWhite);
+    DrawFact(112, 41, T2(sText_Turns), number, gTmRaidLoot.fast);
     AppendNumber(number, gTmRaidLoot.faints);
-    DrawFact(118, T2(sText_Faints), number, gTmRaidLoot.faints == 0 ? gUiGold : gUiWhite);
-    DrawFact(129, T2(sText_Tier), RaidScreen_TierName(gTmRaidLoot.tier), gTmRaidLoot.tier != 0 ? gUiGold : gUiWhite);
+    DrawFact(155, 36, T2(sText_Faints), number, gTmRaidLoot.faints == 0);
+    DrawFact(193, 42, NULL, RaidScreen_TierName(gTmRaidLoot.tier), gTmRaidLoot.tier != 0);
     if (sScreen->ranked)
         DrawRank();
-    else
-        UiKit_Gem(4, 107, 36, UC_CARD2, UC_BORDER);
+}
+
+static void DrawTitle(void)
+{
+    s32 i;
+
+    for (i = 0; i < 28; i++) // a flag in the corner, as in the lobby
+    {
+        UiKit_Rect(0, i, 112 - i / 3, 1, UC_DEEP);
+        UiKit_Rect(112 - i / 3, i, 2, 1, UC_GOLD);
+    }
+    UiKit_Rect(0, 28, 103, 1, UC_GOLD);
+    UiKit_TextFit(6, 0, FONT_NORMAL, gUiGold, T2(sText_Title), 100);
+    UiKit_TextFit(6, 14, FONT_SMALL, gUiWhite, gTmRaidLoot.name, 94);
 }
 
 static void DrawCard(u32 index)
@@ -169,17 +192,19 @@ static void DrawCard(u32 index)
     s32 x = CARD_X(place), y = CARD_Y(place);
     u8 str[16];
 
-    if (index >= sScreen->shown) // still closed
+    if (index >= sScreen->shown) // its back
     {
-        UiKit_Card(x, y, CARD_WIDTH, CARD_HEIGHT, UC_DEEP, UC_BORDER);
+        UiKit_Card(x, y, CARD_WIDTH, CARD_HEIGHT, UC_ACCENT2, UC_BORDER);
+        UiKit_Gem(x + 6, y + 12, 17, UC_CARD, UC_ACCENT);
         return;
     }
     if (index == sScreen->cursor)
-        UiKit_Card(x - 1, y - 1, CARD_WIDTH + 2, CARD_HEIGHT + 2, UC_WHITE, UC_WHITE);
+        UiKit_Card(x - 2, y - 2, CARD_WIDTH + 4, CARD_HEIGHT + 4, UC_WHITE, UC_WHITE);
     UiKit_Card(x, y, CARD_WIDTH, CARD_HEIGHT, index == sScreen->cursor ? UC_CARD2 : UC_CARD, sRareColors[GetRarity(index)]);
-    UiKit_Rect(x + 1, y + 27, CARD_WIDTH - 2, 1, sRareColors[GetRarity(index)]);
+    UiKit_Rect(x + 1, y + CARD_HEIGHT - 12, CARD_WIDTH - 2, 11, UC_DEEP);
+    UiKit_Rect(x + 1, y + CARD_HEIGHT - 13, CARD_WIDTH - 2, 1, sRareColors[GetRarity(index)]);
     AppendNumber(StringCopy(str, reward->type == CODE_REWARD_MON ? sText_Level : reward->type == CODE_REWARD_MONEY ? sText_Yen : sText_Times), reward->amount);
-    UiKit_TextCenter(x + CARD_WIDTH / 2, y + 25, FONT_SMALL, gUiWhite, str, 25);
+    UiKit_TextCenter(x + CARD_WIDTH / 2, y + CARD_HEIGHT - 13, FONT_SMALL, gUiWhite, str, 25);
 }
 
 static void DrawInfo(void)
@@ -189,7 +214,8 @@ static void DrawInfo(void)
     const u8 *name, *info, *rare = TM_TEXT(sRareNames[rarity][0], sRareNames[rarity][1]);
     s32 width = GetStringWidth(FONT_SMALL_NARROW, rare, 0) + 8;
 
-    UiKit_Card(115, 100, 121, 46, UC_CARD, sRareColors[rarity]);
+    UiKit_Rect(0, INFO_Y, DISPLAY_WIDTH, DISPLAY_HEIGHT - INFO_Y, UC_DEEP);
+    UiKit_Rect(0, INFO_Y, DISPLAY_WIDTH, 1, index < sScreen->shown ? sRareColors[rarity] : UC_BORDER);
     if (index >= sScreen->shown)
         return;
     switch (reward->type)
@@ -207,17 +233,11 @@ static void DrawInfo(void)
         info = GetItemDescription(reward->id);
         break;
     }
-    if (GetStringWidth(FONT_NARROWER, name, 0) > 103 - width) // a long name takes the whole line, the frame still shows how rare it is
-    {
-        UiKit_TextFit(122, 100, FONT_NORMAL, gUiWhite, name, 111);
-    }
-    else
-    {
-        UiKit_TextFit(122, 100, FONT_NORMAL, gUiWhite, name, 103 - width);
-        UiKit_Chip(233 - width, 103, width, 10, sRareColors[rarity]);
-        UiKit_Text(237 - width, 100, FONT_SMALL_NARROW, gUiChip, rare);
-    }
-    UiKit_TextBlock(120, 113, FONT_SMALL_NARROWER, gUiGrey, info, 112, 3, 9);
+    UiKit_Gem(6, INFO_Y + 4, 11, sRareColors[rarity], UC_WHITE);
+    UiKit_TextFit(22, INFO_Y + 2, FONT_NORMAL, gUiWhite, name, 206 - width);
+    UiKit_Chip(234 - width, INFO_Y + 5, width, 10, sRareColors[rarity]);
+    UiKit_Text(238 - width, INFO_Y + 2, FONT_SMALL_NARROW, gUiChip, rare);
+    UiKit_TextBlock(8, INFO_Y + 16, FONT_SMALL, gUiGrey, info, 226, 2, 10);
 }
 
 static u32 PageEnd(void)
@@ -230,14 +250,13 @@ static void Draw(void)
     u32 i;
 
     UiKit_Clear();
-    UiKit_Header(T2(sText_Title), NULL);
-    UiKit_TextRight(235, 2, FONT_SMALL, gUiAccent, gTmRaidLoot.name);
+    DrawTitle();
     for (i = sScreen->page * PAGE; i < PageEnd(); i++)
         DrawCard(i);
     DrawInfo();
     DrawBattle();
     if (sScreen->state >= STATE_WAIT)
-        UiKit_Footer(PageEnd() < gTmRaidLoot.count ? T2(sText_Next) : T2(sText_Close));
+        UiKit_TextRight(234, 148, FONT_SMALL, gUiAccent, PageEnd() < gTmRaidLoot.count ? T2(sText_Next) : T2(sText_Close));
     UiKit_Copy();
 }
 
@@ -319,14 +338,14 @@ static void Reveal(void)
         switch (GetRarity(sScreen->cursor))
         {
         case RARE_VERY:
-            PlaySE(SE_SHINY);
+            PlaySE(SE_TM_RAID_RARE);
             RaidScreen_ShowStars(8);
             break;
         case RARE_GOOD:
-            PlaySE(SE_SUCCESS);
+            PlaySE(SE_TM_RAID_SET);
             break;
         default:
-            PlaySE(SE_CONTEST_PLACE);
+            PlaySE(SE_TM_RAID_CARD);
             break;
         }
         if (sScreen->shown >= PageEnd())
@@ -352,7 +371,7 @@ static void Choose(void)
         place += COLUMNS;
     else
         return;
-    PlaySE(SE_SELECT);
+    PlaySE(SE_TM_RAID_MOVE);
     sScreen->cursor = first + place;
     Draw();
 }
@@ -379,7 +398,7 @@ static void CB2_Rewards(void)
             break;
         sScreen->ranked = TRUE;
         sScreen->state = STATE_WAIT;
-        PlaySE(GetRank() >= RANK_A ? SE_TM_RAID_CHEER : SE_SUCCESS);
+        PlaySE(SE_TM_RAID_RANK);
         RaidScreen_ShowStars(4 + 3 * GetRank());
         Draw();
         break;
@@ -387,7 +406,7 @@ static void CB2_Rewards(void)
         Choose();
         if (!JOY_NEW(A_BUTTON | B_BUTTON))
             break;
-        PlaySE(SE_SELECT);
+        PlaySE(SE_TM_RAID_SET);
         if (sScreen->shown < gTmRaidLoot.count)
         {
             ClearPage();
@@ -415,7 +434,7 @@ static void CB2_OpenRewards(void)
     RaidScreen_Open();
     sScreen = AllocZeroed(sizeof(*sScreen));
     memset(sScreen->icons, MAX_SPRITES, sizeof(sScreen->icons));
-    RaidScreen_ShowPic(gTmRaidLoot.species, gTmRaidLoot.shiny, TRUE);
+    RaidScreen_ShowPic(gTmRaidLoot.species, gTmRaidLoot.shiny, TRUE, FALSE);
     Draw();
     UiKit_Show();
     SetMainCallback2(CB2_Rewards);

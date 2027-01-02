@@ -36,16 +36,19 @@
 
 // Tourmaline: the screen before a raid. It shows the boss (only its shape until it has been
 // beaten), its stars, types and level, what is allowed, what it may drop, and the player picks the
-// tier, a helper and the Pokémon that fights first. It is painted with the UI kit (ui_kit.h); the
-// moving picture behind the boss: raid_screen.c
+// tier, a helper and the Pokémon that fights first; both teams are shown below. It is painted with
+// the UI kit (ui_kit.h); the stage with the portal behind the boss: raid_screen.c
 
 #define TAG_ICON      0x6A00
 #define TAG_STAR      0x6A20    // loaded by RaidScreen_Open
 #define MAX_TYPE_ICONS 6
 #define LOOT_ROWS     4
 #define PAGE_X        118       // the pages on the right side
-#define PAGE_Y        21
+#define PAGE_Y        6
 #define PAGE_WIDTH    114
+#define TEAM_Y        131       // the strip with the teams
+#define HELPER_X      150
+#define HELPER_TEAM   3
 #define LAUNCH_TIME   56
 
 enum { ROW_START, ROW_TIER, ROW_HELPER, ROW_FIRST, ROW_INFO, ROW_BACK, ROW_COUNT };
@@ -65,8 +68,11 @@ struct Lobby
     bool8 start;
     bool8 known;                        // it has been beaten: it shows itself
     u8 timer;
+    u16 music;                          // what was playing before
     u8 stars[5 + RAID_TIER_COUNT - 1];
     u8 party[PARTY_SIZE];
+    u8 helperMons[HELPER_TEAM];
+    u8 shownHelper;                     // whose Pokémon helperMons are
     u8 weak[MAX_TYPE_ICONS];
     u8 loot[LOOT_ROWS];
 };
@@ -78,6 +84,7 @@ TEXT2(sText_Tier,    "Tier", "Stufe");
 TEXT2(sText_Helper,  "Helper", "Helfer");
 TEXT2(sText_First,   "First", "Zuerst");
 TEXT2(sText_Info,    "Rules and loot", "Regeln und Beute");
+TEXT2(sText_NoTeam,  "You fight alone.", "Du kämpfst allein.");
 TEXT2(sText_Back,    "Back", "Zurück");
 TEXT2(sText_StartInfo, "Are you ready?", "Bist du bereit?");
 TEXT2(sText_FirstInfo, "It begins the battle.", "Es beginnt den Kampf.");
@@ -225,7 +232,7 @@ static void ShowStars(void)
 
         if (sLobby->stars[i] == MAX_SPRITES)
         {
-            sLobby->stars[i] = CreateSprite(&sStarTemplate, RAID_PIC_X - (best - 1) * 13 / 2 + i * 13, 29 + abs((s32)(2 * i) - (s32)best + 1), 1);
+            sLobby->stars[i] = CreateSprite(&sStarTemplate, RAID_PIC_X - (best - 1) * 13 / 2 + i * 13, 36 + abs((s32)(2 * i) - (s32)best + 1) * 3 / 2, 1);
             if (sLobby->stars[i] == MAX_SPRITES)
                 return;
             star = &gSprites[sLobby->stars[i]];
@@ -263,7 +270,7 @@ static void ShowParty(void)
         if (species == SPECIES_NONE)
             continue;
         LoadMonIconPalette(species);
-        id = CreateMonIcon(species, SpriteCB_PartyMon, 24 + i * 38, 147, 1, GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_PERSONALITY));
+        id = CreateMonIcon(species, SpriteCB_PartyMon, 16 + i * 23, TEAM_Y + 12, 1, GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_PERSONALITY));
         sLobby->party[i] = id;
         if (id == MAX_SPRITES)
             continue;
@@ -271,6 +278,39 @@ static void ShowParty(void)
         gSprites[id].oam.priority = 0;
         if (!CanFight(i)) // it can only watch
             gSprites[id].oam.objMode = ST_OAM_OBJ_BLEND;
+    }
+}
+
+static void SpriteCB_HelperMon(struct Sprite *sprite)
+{
+    UpdateMonIconFrame(sprite);
+    if (sprite->data[1] != 0) // it comes from the right
+        sprite->data[1] -= 4;
+    sprite->x2 = sprite->data[1];
+}
+
+static void ShowHelperTeam(void)
+{
+    u32 i;
+
+    if (sLobby->shownHelper == sLobby->helper)
+        return;
+    sLobby->shownHelper = sLobby->helper;
+    for (i = 0; i < HELPER_TEAM; i++)
+    {
+        u32 species = RaidHelperSpecies(sLobby->helper, i);
+
+        if (sLobby->helperMons[i] != MAX_SPRITES)
+            FreeAndDestroyMonIconSprite(&gSprites[sLobby->helperMons[i]]);
+        sLobby->helperMons[i] = MAX_SPRITES;
+        if (species == SPECIES_NONE)
+            continue;
+        LoadMonIconPalette(species);
+        sLobby->helperMons[i] = CreateMonIconNoPersonality(species, SpriteCB_HelperMon, HELPER_X + 20 + i * 26, TEAM_Y + 12, 1);
+        if (sLobby->helperMons[i] == MAX_SPRITES)
+            continue;
+        gSprites[sLobby->helperMons[i]].oam.priority = 0;
+        gSprites[sLobby->helperMons[i]].data[1] = 24 + i * 12;
     }
 }
 
@@ -310,10 +350,16 @@ static u8 *AppendNumber(u8 *end, u32 number)
 static void PrintHeader(void)
 {
     u8 str[40];
+    s32 i;
 
+    for (i = 0; i < 28; i++) // a flag in the corner
+        UiKit_Rect(0, i, 112 - i / 3, 1, UC_DEEP);
+    for (i = 0; i < 28; i++)
+        UiKit_Rect(112 - i / 3, i, 2, 1, UC_ACCENT);
+    UiKit_Rect(0, 28, 103, 1, UC_ACCENT);
+    UiKit_TextFit(6, 0, FONT_NORMAL, gUiWhite, PickText(gTmBoss.data->name, gTmBoss.data->nameDE, gTmBoss.data->name), 98);
     AppendNumber(StringCopy(StringCopy(str, RaidScreen_TypeName()), sText_Level), GetBossLevel());
-    UiKit_Header(PickText(gTmBoss.data->name, gTmBoss.data->nameDE, gTmBoss.data->name), NULL);
-    UiKit_TextRight(235, 2, FONT_SMALL, gUiAccent, str);
+    UiKit_TextFit(6, 14, FONT_SMALL, gUiAccent, str, 94);
 }
 
 static const u8 *GetRowValue(u32 row)
@@ -361,38 +407,40 @@ static void PrintMenu(void)
 
     for (i = 0; i < ROW_COUNT; i++)
     {
-        bool32 chosen = i == sLobby->row;
-        const u8 *color = chosen ? gUiDark : i == ROW_START ? gUiGold : gUiWhite, *value = GetRowValue(i);
-        s32 y = i == ROW_START ? 20 : 25 + i * 16, height = i == ROW_START ? 19 : 15, x = chosen ? 111 : 115;
+        bool32 chosen = i == sLobby->row, big = i == ROW_START;
+        const u8 *color = chosen ? gUiDark : big ? gUiGold : gUiWhite, *value = GetRowValue(i);
+        s32 y = big ? 4 : 13 + i * 17, height = big ? 22 : 16, x = chosen ? 110 : 116;
         u32 font;
 
-        UiKit_Card(x, y, 236 - x, height, chosen ? UC_ACCENT : i == ROW_START ? UC_CARD2 : UC_CARD, chosen ? UC_WHITE : i == ROW_START ? UC_GOLD : UC_BORDER);
-        UiKit_Gem(x + 5, y + height / 2 - 4, 9, sGems[i], chosen ? UC_DEEP : UC_WHITE);
-        if (i == ROW_START)
+        UiKit_Slant(x, y, DISPLAY_WIDTH - x, height, chosen ? UC_ACCENT : big ? UC_CARD2 : UC_CARD, chosen ? UC_WHITE : sGems[i]);
+        if (big)
         {
-            UiKit_TextCenter(180, y + 2, FONT_NORMAL, color, names[i], 100);
+            UiKit_Gem(x + 14, y + 6, 11, UC_GOLD, chosen ? UC_DEEP : UC_WHITE);
+            UiKit_TextCenter(186, y + 3, FONT_NORMAL, color, names[i], 92);
             continue;
         }
-        UiKit_TextFit(x + 18, y, FONT_NORMAL, color, names[i], value != NULL ? 34 : 96);
+        UiKit_TextFit(x + 12, y, FONT_NORMAL, color, names[i], value != NULL ? 38 : 100);
         if (value == NULL)
             continue;
-        font = GetFontIdToFit(value, FONT_NORMAL, 0, 48);
-        UiKit_Text(224 - min(48, GetStringWidth(font, value, 0)), y, font, color, value);
+        if (!chosen) // what has been picked lies in a darker field
+            UiKit_Rect(169, y + 2, 66, height - 4, UC_DEEP);
+        font = GetFontIdToFit(value, FONT_NORMAL, 0, 50);
+        UiKit_TextCenter(202, y, font, chosen ? gUiDark : i == ROW_TIER && sLobby->tier != 0 ? gUiRed : gUiAccent, value, 50);
         if (chosen)
         {
-            UiKit_Text(165, y, FONT_NORMAL, color, sText_ArrowL);
-            UiKit_Text(226, y, FONT_NORMAL, color, sText_ArrowR);
+            UiKit_Text(168, y, FONT_NORMAL, color, sText_ArrowL);
+            UiKit_Text(229, y, FONT_NORMAL, color, sText_ArrowR);
         }
     }
 }
 
 static void PrintPageHead(const u8 *title)
 {
-    UiKit_Card(114, 20, 123, 103, UC_CARD, UC_ACCENT);
-    UiKit_Rect(120, 21, 116, 12, UC_ACCENT2);
+    UiKit_Card(114, 5, 123, 110, UC_CARD, UC_ACCENT);
+    UiKit_Rect(120, 6, 116, 12, UC_ACCENT2);
     Print(5, 0, FONT_SMALL, gUiWhite, sText_L, 20);
-    UiKit_TextCenter(176, 20, FONT_SMALL, gUiGold, title, 80);
-    UiKit_TextRight(233, 21, FONT_SMALL, gUiWhite, sText_R);
+    UiKit_TextCenter(176, 5, FONT_SMALL, gUiGold, title, 80);
+    UiKit_TextRight(233, 6, FONT_SMALL, gUiWhite, sText_R);
 }
 
 static u32 GetShownType(u32 slot)
@@ -553,11 +601,17 @@ static void Draw(void)
         PrintInfo();
     else
         PrintLoot();
-    // what the chosen row means, and the party
-    UiKit_Rect(0, 124, DISPLAY_WIDTH, 36, UC_DEEP);
-    UiKit_Rect(0, 124, DISPLAY_WIDTH, 1, UC_ACCENT);
-    UiKit_TextCenter(120, 125, FONT_SMALL, gUiWhite, sLobby->page == PAGE_MENU ? GetRowInfo(sLobby->row) : T2(sText_PageHelp), 230);
-    UiKit_Card(6 + sLobby->first * 38, 139, 36, 20, UC_CARD2, UC_ACCENT);
+    // what the chosen row means
+    UiKit_Slant(112, 117, DISPLAY_WIDTH - 112, 13, UC_DEEP, UC_ACCENT);
+    UiKit_TextCenter(178, 117, FONT_SMALL, gUiWhite, sLobby->page == PAGE_MENU ? GetRowInfo(sLobby->row) : T2(sText_PageHelp), 112);
+    // the two teams
+    UiKit_Rect(0, TEAM_Y, DISPLAY_WIDTH, DISPLAY_HEIGHT - TEAM_Y, UC_DEEP);
+    UiKit_Rect(0, TEAM_Y, HELPER_X - 4, 1, UC_ACCENT);
+    UiKit_Slant(4 + sLobby->first * 23, TEAM_Y + 3, 20, 25, UC_CARD2, UC_ACCENT);
+    UiKit_Slant(HELPER_X - 6, TEAM_Y, DISPLAY_WIDTH, DISPLAY_HEIGHT - TEAM_Y, sLobby->helper != RAID_HELPER_NONE ? UC_CARD2 : UC_CARD, sLobby->helper != RAID_HELPER_NONE ? UC_GREEN : UC_BORDER);
+    if (sLobby->helper == RAID_HELPER_NONE)
+        UiKit_TextCenter(198, TEAM_Y + 8, FONT_SMALL, gUiGrey, T2(sText_NoTeam), 78);
+    ShowHelperTeam();
     UiKit_Copy();
 }
 
@@ -571,6 +625,8 @@ static void Close(void)
     gTmRaidChoice.helper = sLobby->helper;
     if (sLobby->start)
         PutFirstToFront();
+    else
+        PlayBGM(sLobby->music); // back in the map: its music again
     UiKit_Close();
     TRY_FREE_AND_SET_NULL(sLobby);
     SetMainCallback2(CB2_ReturnToFieldContinueScript);
@@ -585,7 +641,8 @@ static void Leave(bool32 start)
         sLobby->state = STATE_LAUNCH;
         return;
     }
-    PlaySE(SE_SELECT);
+    PlaySE(SE_TM_RAID_LEAVE);
+    FadeOutBGM(2);
     UiKit_FadeOut();
     sLobby->state = STATE_FADE_OUT;
 }
@@ -599,7 +656,7 @@ static void Launch(void)
         RaidScreen_ShowStars(6);
     if (time == 14)
     {
-        RaidScreen_ShowPic(gTmBoss.data->species, gTmBoss.data->shiny, TRUE);
+        RaidScreen_ShowPic(gTmBoss.data->species, gTmBoss.data->shiny, TRUE, gTmBoss.raid->raidType == RAID_TYPE_DYNAMAX);
         PlayCry_Normal(gTmBoss.data->species, 0);
     }
     if (time == LAUNCH_TIME)
@@ -619,7 +676,7 @@ static void HandlePageInput(void)
         sLobby->page = sLobby->page + 1 == CountPages() ? PAGE_MENU : sLobby->page + 1;
     else
         return;
-    PlaySE(SE_RG_BAG_POCKET);
+    PlaySE(SE_TM_RAID_CARD);
     Draw();
 }
 
@@ -639,13 +696,15 @@ static void HandleMenuInput(void)
     }
     if (JOY_NEW(R_BUTTON | L_BUTTON) || (JOY_NEW(A_BUTTON) && sLobby->row == ROW_INFO))
     {
-        PlaySE(SE_RG_BAG_POCKET);
+        PlaySE(SE_TM_RAID_CARD);
         sLobby->page = PAGE_INFO;
         Draw();
         return;
     }
     if (JOY_NEW(A_BUTTON))
         step = 1;
+    if (JOY_NEW(DPAD_UP | DPAD_DOWN))
+        step = 0;
     if (JOY_NEW(DPAD_UP))
         sLobby->row = (sLobby->row + ROW_COUNT - 1) % ROW_COUNT;
     else if (JOY_NEW(DPAD_DOWN))
@@ -659,7 +718,7 @@ static void HandleMenuInput(void)
         PlaySE(SE_FAILURE);
         return;
     }
-    PlaySE(SE_SELECT);
+    PlaySE(step != 0 ? SE_TM_RAID_SET : SE_TM_RAID_MOVE);
     if (sLobby->row == ROW_TIER && step != 0)
         ShowStars();
     Draw();
@@ -700,6 +759,8 @@ static void CB2_OpenLobby(void)
     sLobby = AllocZeroed(sizeof(*sLobby));
     memset(sLobby->stars, MAX_SPRITES, sizeof(sLobby->stars));
     memset(sLobby->party, MAX_SPRITES, sizeof(sLobby->party));
+    memset(sLobby->helperMons, MAX_SPRITES, sizeof(sLobby->helperMons));
+    sLobby->shownHelper = RAID_HELPER_NONE;
     memset(sLobby->weak, MAX_SPRITES, sizeof(sLobby->weak));
     memset(sLobby->loot, MAX_SPRITES, sizeof(sLobby->loot));
     sLobby->raid = gTmBoss.id;
@@ -710,15 +771,16 @@ static void CB2_OpenLobby(void)
     if (!gTmBoss.raid->noHelpers && IsRaidHelperKnown(gTmRaidChoice.helper))
         sLobby->helper = gTmRaidChoice.helper;
 
-    RaidScreen_ShowPic(gTmBoss.data->species, gTmBoss.data->shiny, sLobby->known);
+    RaidScreen_ShowPic(gTmBoss.data->species, gTmBoss.data->shiny, sLobby->known, gTmBoss.raid->raidType == RAID_TYPE_DYNAMAX);
     t1 = GetShownType(0);
     t2 = GetShownType(1);
-    UiKit_TypeIcon(t1, t1 == t2 ? RAID_PIC_X + 1 : RAID_PIC_X - 17, 115);
+    UiKit_TypeIcon(t1, t1 == t2 ? RAID_PIC_X + 1 : RAID_PIC_X - 17, 122);
     if (t1 != t2)
-        UiKit_TypeIcon(t2, RAID_PIC_X + 19, 115);
+        UiKit_TypeIcon(t2, RAID_PIC_X + 19, 122);
     ShowStars();
     ShowParty();
     Draw();
+    sLobby->music = GetCurrentMapMusic();
     PlayBGM(MUS_TM_RAID_LOBBY);
     UiKit_Show();
     SetMainCallback2(CB2_Lobby);

@@ -87,7 +87,8 @@ static void UseChoice(void)
     gTmBoss.tier = gTmBoss.raid->noTiers ? 0 : min(gTmRaidChoice.tier, RAID_TIER_COUNT - 1);
     gTmBoss.helper = gTmBoss.raid->noHelpers ? 0 : gTmRaidChoice.helper;
     gTmBoss.alone = !gTmBoss.raid->noHelpers && gTmBoss.helper == RAID_HELPER_NONE;
-    gTmBoss.hpPercent = gTmBoss.hpPercent * (100 + RAID_TIER_HP * gTmBoss.tier) / 100;
+    gTmBoss.ally = (gTmBoss.helper != RAID_HELPER_NONE);
+    gTmBoss.hpPercent = gTmBoss.hpPercent * (100 + RAID_TIER_HP * gTmBoss.tier + RAID_ALLY_HP * gTmBoss.ally) / 100;
     gTmRaidChoice.used = FALSE;
 }
 
@@ -117,6 +118,13 @@ void Tourmaline_StartRaidBattle(void)
     SetBossState(&sRaids[id], NULL, id);
     UseChoice();
     CreateBossMon();
+    if (RaidHasAlly())
+    {
+        CreateRaidHelperParty(gTmBoss.helper);
+        gPartnerTrainerId = TRAINER_PARTNER(RaidHelperPartner(gTmBoss.helper));
+        BattleSetup_StartScriptedMultiWildBattle();
+        return;
+    }
     BattleSetup_StartScriptedWildBattle();
 }
 

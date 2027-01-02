@@ -6598,6 +6598,9 @@ static bool32 DoFaintedEffectsBlock(void)
             {
                 u8 hp = 1;
                 Tourmaline_BossPrepareCatch(gBattlerFainted);
+                // Tourmaline: always the player throws the ball, also if a helper's Pokémon or poison has beaten it
+                gBattlerAttacker = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
+                gBattlerTarget = gBattlerFainted;
                 SetMonData(GetBattlerMon(gBattlerFainted), MON_DATA_HP, &hp);
                 BattleScriptCall(BattleScript_WildBattleVictory);
                 gBattleStruct->eventState.faintedEffects++;
@@ -9147,6 +9150,10 @@ void BS_CatchAfterVictory(void)
     }
     else // no item selected, do faint sequence
     {
+        u8 hp = 0; // Tourmaline: otherwise it would fight on with the 1 HP it got for the catch
+        gBattleMons[gBattlerTarget].hp = hp;
+        SetMonData(GetBattlerMon(gBattlerTarget), MON_DATA_HP, &hp);
+        gBattleOutcome |= B_OUTCOME_WON;
         gBattleStruct->victoryCatchState = VICTORY_CATCH_FAINTED;
         gBattlescriptCurrInstr = cmd->nextInstr;
     }

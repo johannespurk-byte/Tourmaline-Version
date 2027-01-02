@@ -35570,12 +35570,11 @@ gBattleAnimGeneral_TmRaidBlast::
 
 @ it is stunned: it staggers, stars circle over its head
 gBattleAnimGeneral_TmRaidStun::
-	playsewithpan SE_M_DIZZY_PUNCH, SOUND_PAN_ATTACKER
+	playsewithpan SE_TM_RAID_STUN, 0
 	createvisualtask AnimTask_TmEmit, 5, TM_EMIT_STARS, 5, 0
 	createvisualtask AnimTask_TmMonGlow, 5, RGB(12, 12, 14), 0, 8, 2
 	createvisualtask AnimTask_SwayMon, 5, 0, 6, 2048, 3, ANIM_ATTACKER
 	delay 40
-	playsewithpan SE_M_DIZZY_PUNCH, SOUND_PAN_ATTACKER
 	delay 34
 	createvisualtask AnimTask_TmMonGlow, 5, RGB(12, 12, 14), 8, 0, 2
 	waitforvisualfinish

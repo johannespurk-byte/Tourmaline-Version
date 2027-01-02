@@ -36,7 +36,6 @@ static EWRAM_DATA u16 sScroll = 0;
 static EWRAM_DATA bool8 sTypesLoaded = FALSE;
 static EWRAM_DATA bool8 sKeepTasks = FALSE;
 static EWRAM_DATA bool8 sHoldSprites = FALSE; // the old picture stays until the new one is complete
-static EWRAM_DATA bool8 sBackdrop = FALSE; // a picture instead of the gradient and the gems
 static EWRAM_DATA bool8 sPicIsPlayer = FALSE;
 static EWRAM_DATA u16 sPic = 0; // its sprite + 1; 0 = none
 
@@ -209,7 +208,6 @@ static void OpenScreen(const struct UiTheme *theme)
     sTypesLoaded = FALSE;
     sPic = 0;
     sScroll = 0;
-    sBackdrop = FALSE;
 
     ResetBgsAndClearDma3BusyFlags(0);
     InitBgsFromTemplates(0, sBgTemplates, ARRAY_COUNT(sBgTemplates));
@@ -248,26 +246,12 @@ void UiKit_TypeTheme(struct UiTheme *theme, u32 type)
     theme->accent2 = UiKit_Mix(color, RGB(5, 3, 12), 14);
 }
 
-void UiKit_Backdrop(const u32 *gfx, u32 palette)
-{
-    u16 *map = (u16 *)BG_SCREEN_ADDR(29);
-    u32 x, y;
-
-    DecompressDataWithHeaderVram(gfx, (void *)BG_CHAR_ADDR(2));
-    for (y = 0; y < 20; y++)
-    {
-        for (x = 0; x < 30; x++)
-            map[y * 32 + x] = (y * 30 + x) | (palette << 12);
-    }
-    sBackdrop = TRUE;
-}
-
 void UiKit_Show(void)
 {
     CopyBgTilemapBufferToVram(0);
     UiKit_Copy();
     ShowBg(0);
-    if (!sBackdrop && (sArt == NULL || sArt->gems))
+    if (sArt == NULL || sArt->gems)
         ShowBg(2);
     ShowBg(3);
     SetGpuReg(REG_OFFSET_DISPCNT, GetGpuReg(REG_OFFSET_DISPCNT) | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
@@ -363,6 +347,20 @@ void UiKit_Card(s32 x, s32 y, s32 width, s32 height, u32 fill, u32 border)
 void UiKit_Chip(s32 x, s32 y, s32 width, s32 height, u32 fill)
 {
     RoundShape(x, y, width, height, 3, fill);
+}
+
+void UiKit_Slant(s32 x, s32 y, s32 width, s32 height, u32 fill, u32 edge)
+{
+    s32 i;
+
+    for (i = 0; i < height; i++)
+    {
+        s32 left = x + (height - 1 - i) / 3;
+
+        UiKit_Rect(left, y + i, width, 1, i == 0 || i == height - 1 ? UC_DEEP : fill);
+        UiKit_Rect(left, y + i, 3, 1, edge);
+    }
+    UiKit_Rect(x + (height - 2) / 3 + 3, y + 1, width - 3, 1, edge == UC_WHITE ? UC_WHITE : UC_BORDER);
 }
 
 void UiKit_Gem(s32 x, s32 y, s32 size, u32 fill, u32 border)

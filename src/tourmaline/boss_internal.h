@@ -60,8 +60,9 @@ struct BossState
     u8 tier;                            // RAID_TIER_*
     u8 helper;                          // RAID_HELPER_*
     bool8 alone;                        // the player has picked nobody: one more roll
-    bool8 helping;                      // the action right now is one of the helper
-    u16 helpTurn;                       // the turn in which the helper has helped last
+    bool8 ally;                         // the helper fights along: a double battle
+    bool8 saidHello;                    // the helper has spoken
+    bool8 saidFinale;
     u8 chargeState;
     u16 chargeTurn;                     // the turn in which it has started to charge
     s32 chargeDamage;                   // the damage since then
@@ -186,15 +187,18 @@ bool32 RunRaidStep(u32 step);
 const u8 *RaidHelperName(u32 helper);
 const u8 *RaidHelperInfo(u32 helper);
 bool32 IsRaidHelperKnown(u32 helper);
-bool32 RaidHelperActs(void);
-const u8 *RaidHelperText(u32 text);
+u32 RaidHelperSpecies(u32 helper, u32 slot);
+u32 RaidHelperPartner(u32 helper);
+void CreateRaidHelperParty(u32 helper);
+bool32 RaidHasAlly(void);              // the helper fights along
+bool32 RaidHelperSpeaks(void);
 
 // ---- raid_screen.c: the look of the screens before and after a raid
-#define RAID_PIC_X 58   // the boss is in the middle of the picture behind it
-#define RAID_PIC_Y 72
+#define RAID_PIC_X 56   // the boss stands in front of the portal (make_raid_screens.py: CX, CY)
+#define RAID_PIC_Y 78
 void RaidScreen_Open(void);             // UiKit_Open in the colours of the boss, with the picture of its arena
 void RaidScreen_Spin(u32 speed);        // every frame: turns the colours; 0 = not, 1 = calm ... 6 = wild
-void RaidScreen_ShowPic(u16 species, bool32 shiny, bool32 known); // the boss; unknown = only its shape
+void RaidScreen_ShowPic(u16 species, bool32 shiny, bool32 known, bool32 giant); // the boss; unknown = only its shape
 void RaidScreen_ShowStars(u32 count);   // little stars that fly out from behind the boss
 const u8 *RaidScreen_TypeName(void);    // "Tera raid"
 const u8 *RaidScreen_TierName(u32 tier);

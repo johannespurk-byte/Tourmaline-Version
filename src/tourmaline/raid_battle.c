@@ -90,7 +90,8 @@ bool32 RaidStartsCharge(void)
         return FALSE;
     if (charge->onlyBelowHp != 0 && !IsBossBelowHp(charge->onlyBelowHp))
         return FALSE;
-    if (!IsBattlerAlive(GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)))
+    if (!IsBattlerAlive(GetBattlerAtPosition(B_POSITION_PLAYER_LEFT))
+     && !(RaidHasAlly() && IsBattlerAlive(GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT))))
         return FALSE;
     gTmBoss.chargeState = CHARGE_GATHERING;
     gTmBoss.charged = TRUE;

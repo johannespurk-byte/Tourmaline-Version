@@ -276,6 +276,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_CORVIN, // rival from CORALIA ISLE
     TRAINER_PIC_SILVAN, // leads the first totem trial
     TRAINER_PIC_SERICA, // leader of the GYM in MOSSGROVE
+    TRAINER_PIC_TM_ZEDER, // only from behind: a helper in raids
     TRAINER_PIC_COUNT,
 };
 

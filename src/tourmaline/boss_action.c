@@ -583,7 +583,6 @@ static bool32 Step_End(void)
     gBattlerAttacker = gTmBoss.savedAttacker;
     gBattlerTarget = gTmBoss.savedTarget;
     gTmBossMessage = NULL;
-    gTmBoss.helping = FALSE;
     if (gTmBoss.chargeState == CHARGE_BLASTING)
         gTmBoss.chargeState = CHARGE_NONE;
     RedrawBossHpBar();

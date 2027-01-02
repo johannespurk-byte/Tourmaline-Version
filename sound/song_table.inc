@@ -831,6 +831,14 @@ gSongTable::
 	song se_tm_a_swallow, MUSIC_PLAYER_SE2, 2
 	song se_tm_a_yawn, MUSIC_PLAYER_SE2, 2
 	song se_tm_a_laugh, MUSIC_PLAYER_SE2, 2
+	song se_tm_raid_crystal, MUSIC_PLAYER_SE1, 1
+	song se_tm_raid_stun, MUSIC_PLAYER_SE1, 1
+	song se_tm_raid_move, MUSIC_PLAYER_SE1, 1
+	song se_tm_raid_set, MUSIC_PLAYER_SE1, 1
+	song se_tm_raid_leave, MUSIC_PLAYER_SE1, 1
+	song se_tm_raid_card, MUSIC_PLAYER_SE1, 1
+	song se_tm_raid_rare, MUSIC_PLAYER_SE1, 1
+	song se_tm_raid_rank, MUSIC_PLAYER_SE1, 1
 
 	.align 2
 dummy_song_header:

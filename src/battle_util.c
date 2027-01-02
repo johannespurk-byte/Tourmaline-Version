@@ -11713,7 +11713,7 @@ void SetValuesOnFaint(enum BattlerId battler)
     if (IsOnPlayerSide(battler))
     {
         gHitMarker |= HITMARKER_PLAYER_FAINTED;
-        if (gBattleResults.playerFaintCounter < 255)
+        if (gBattleResults.playerFaintCounter < 255 && !Tourmaline_IsRaidAlly(battler))
             gBattleResults.playerFaintCounter++;
         AdjustFriendshipOnBattleFaint(battler);
         gSideTimers[B_SIDE_PLAYER].retaliateTimer = 2;

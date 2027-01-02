@@ -344,32 +344,28 @@ TEST("Tourmaline raids: a harder tier gives the boss more HP and levels, and mor
     Tourmaline_TestEndBoss();
 }
 
-WILD_BATTLE_TEST("Tourmaline raids: every helper helps without getting stuck")
+TEST("Tourmaline raids: every helper comes with a team as strong as the player's")
 {
-    u32 helper = 0;
+    static const u8 sLevels[] = { 8, 30, 70 };
 
-    for (u32 j = RAID_HELPER_PROF; j < RAID_HELPER_COUNT; j++)
-        PARAMETRIZE { helper = j; }
-    GIVEN {
-        Tourmaline_TestStartRaid(RAID_TRAINING_AUDINO);
-        Tourmaline_TestSetRaidChoice(RAID_TIER_NORMAL, helper);
-        Tourmaline_TestUseRaidChoice();
-        PLAYER(SPECIES_WOBBUFFET) { Level(50); HP(400); MaxHP(500); Speed(400); Status1(STATUS1_BURN); Moves(MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_AUDINO) { Level(15); HP(1000); MaxHP(1000); Speed(1); Moves(MOVE_CELEBRATE); }
-    } WHEN {
-        for (u32 t = 0; t < 5; t++)
-            TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_CELEBRATE); }
-    } SCENE {
-    } THEN {
-        if (helper == RAID_HELPER_PROF)
-            EXPECT_EQ(player->status1, STATUS1_NONE);
-        if (helper == RAID_HELPER_CORVIN)
-            EXPECT_GT(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE);
-        if (helper == RAID_HELPER_SERICA)
-            EXPECT_LT(opponent->statStages[STAT_SPEED], DEFAULT_STAT_STAGE); // CELEBRATE raises ATTACK
-        if (helper == RAID_HELPER_LINNEA)
-            EXPECT_GT(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE);
+    for (u32 helper = RAID_HELPER_PROF; helper < RAID_HELPER_COUNT; helper++)
+    {
+        for (u32 k = 0; k < ARRAY_COUNT(sLevels); k++)
+        {
+            CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_WOBBUFFET, sLevels[k], 0, OTID_STRUCT_PLAYER_ID);
+            Tourmaline_TestCreateHelper(helper);
+            for (u32 slot = 0; slot < 3; slot++)
+            {
+                struct Pokemon *mon = &gParties[B_TRAINER_PARTNER][slot];
+
+                EXPECT_NE(GetMonData(mon, MON_DATA_SPECIES), SPECIES_NONE);
+                EXPECT_EQ(GetMonData(mon, MON_DATA_LEVEL), sLevels[k]);
+                EXPECT_NE(GetMonData(mon, MON_DATA_MOVE3), MOVE_NONE);
+                EXPECT_NE(GetMonData(mon, MON_DATA_HP), 0);
+            }
+        }
     }
+    ZeroPartyMons(gParties[B_TRAINER_PARTNER]);
 }
 
 TEST("Tourmaline places: a raid disappears after the win and is back some days later")

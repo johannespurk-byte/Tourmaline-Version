@@ -764,6 +764,14 @@
 #define SE_TM_A_SWALLOW             820
 #define SE_TM_A_YAWN                821
 #define SE_TM_A_LAUGH               822
+#define SE_TM_RAID_CRYSTAL          823
+#define SE_TM_RAID_STUN             824
+#define SE_TM_RAID_MOVE             825
+#define SE_TM_RAID_SET              826
+#define SE_TM_RAID_LEAVE            827
+#define SE_TM_RAID_CARD             828
+#define SE_TM_RAID_RARE             829
+#define SE_TM_RAID_RANK             830
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

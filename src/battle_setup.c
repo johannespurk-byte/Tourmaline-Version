@@ -482,6 +482,13 @@ void BattleSetup_StartScriptedDoubleWildBattle(void)
     TryUpdateGymLeaderRematchFromWild();
 }
 
+// Tourmaline: a raid with a helper. gPartnerTrainerId and the party of the partner are already set.
+void BattleSetup_StartScriptedMultiWildBattle(void)
+{
+    BattleSetup_StartScriptedDoubleWildBattle();
+    gBattleTypeFlags = BATTLE_TYPE_DOUBLE | BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER;
+}
+
 void StartMarowakBattle(void)
 {
     LockPlayerFieldControls();

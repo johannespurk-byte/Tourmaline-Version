@@ -3771,6 +3771,11 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                 toCpy = BattleStringGetPlayerName(text, GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT));
                 break;
             case B_TXT_PARTNER_NAME_WITH_CLASS:
+                if (Tourmaline_IsBossActive()) // Tourmaline: a helper in a raid is a friend: only the name
+                {
+                    toCpy = BattleStringGetPlayerName(text, GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT));
+                    break;
+                }
                 toCpy = textStart;
                 classString = Tourmaline_Localize(gTrainerClasses[GetFrontierOpponentClass(gPartnerTrainerId)].name);
                 while (classString[classLength] != EOS)

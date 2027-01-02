@@ -42,3 +42,47 @@ EVs: 252 Atk / 252 SpA / 6 SpD
 - Protect
 - Solar Beam
 - Dragon Claw
+
+=== PARTNER_TM_PROF ===
+Name: PROF.ZEDER
+Class: Pkmn Trainer 1
+Pic: Tm Zeder
+Gender: Male
+Music: Male
+AI: Smart Trainer
+
+Seedot
+Level: 10
+
+=== PARTNER_TM_CORVIN ===
+Name: CORVIN
+Class: Rival
+Pic: Corvin
+Gender: Male
+Music: Male
+AI: Smart Trainer
+
+Riolu
+Level: 10
+
+=== PARTNER_TM_SERICA ===
+Name: SERICA
+Class: Leader
+Pic: Serica
+Gender: Female
+Music: Female
+AI: Smart Trainer
+
+Spinarak
+Level: 10
+
+=== PARTNER_TM_LINNEA ===
+Name: LINNEA
+Class: Rival
+Pic: Linnea
+Gender: Female
+Music: Female
+AI: Smart Trainer
+
+Buneary
+Level: 10

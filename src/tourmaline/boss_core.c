@@ -67,8 +67,6 @@ const u8 *BossText(u32 text)
     const u8 *const *t = sTexts[ByKind(KIND_RAID, KIND_TOTEM)][text];
     const struct BossOwnText *own = gTmBoss.data->ownTexts;
 
-    if (gTmBoss.helping && RaidHelperText(text) != NULL)
-        return RaidHelperText(text);
     for (; own != NULL && own->text != NULL; own++)
     {
         if (own->id == text)
@@ -101,7 +99,6 @@ void SaveBattlers(void)
 // text: BT_*, shown if the action has none of its own; ownAnim: from .anims; anim: the normal one
 void StartAction(const struct BossAction *action, u32 text, u32 ownAnim, u32 anim)
 {
-    gTmBoss.helping = FALSE;
     gTmBoss.action = action;
     gTmBoss.actionText = BossText(text);
     gTmBoss.actionAnim = ownAnim != 0 ? ownAnim : anim;
@@ -381,8 +378,8 @@ static void SetTilePixel(u8 *tile, u32 x, u32 y, u32 color)
 }
 
 // battle_interface.c: tile is one of the 6 tiles of the HP bar (48 pixels), 8x8 pixels at 4 bits
-// each. Yellow marks show where the next turning points are. While its shield is up, a line lies
-// on the bar: one piece for every hit that the shield still takes.
+// each. Yellow marks show where the next turning points are. While the shield of a totem is
+// up, a line lies on the bar: one piece for every hit that the shield still takes.
 #define MARK_COLOR   12
 #define SHIELD_COLOR 1
 void Tourmaline_BossMarkHpBar(u32 battler, u32 tileId, u8 *tile)
@@ -405,7 +402,7 @@ void Tourmaline_BossMarkHpBar(u32 battler, u32 tileId, u8 *tile)
         for (y = 1; y <= 6; y++)
             SetTilePixel(tile, px % 8, y, MARK_COLOR);
     }
-    if (gTmBoss.shield == 0)
+    if (gTmBoss.shield == 0 || IsRaid()) // a raid has its own display: raid_hud.c
         return;
     for (x = 0; x < 8; x++)
     {
@@ -671,7 +668,7 @@ static bool32 BossEndTurn(void)
         }
         gTmBoss.skipPulse = FALSE; // the aura was cracked: this pulse fails
     }
-    if (IsRaid() && RaidHelperActs())
+    if (IsRaid() && RaidHelperSpeaks())
         return TRUE;
     gTmBoss.guarded = 0;
     if (IsRaid())

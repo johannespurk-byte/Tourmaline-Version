@@ -1,40 +1,4 @@
 	.align 2
-DirectSoundWaveData_tm_fx_raid_awaken::
-	.if TESTING == FALSE
-	.incbin "sound/direct_sound_samples/tm_fx_raid_awaken.bin"
-	.endif
-
-	.align 2
-DirectSoundWaveData_tm_fx_raid_shield::
-	.if TESTING == FALSE
-	.incbin "sound/direct_sound_samples/tm_fx_raid_shield.bin"
-	.endif
-
-	.align 2
-DirectSoundWaveData_tm_fx_raid_break::
-	.if TESTING == FALSE
-	.incbin "sound/direct_sound_samples/tm_fx_raid_break.bin"
-	.endif
-
-	.align 2
-DirectSoundWaveData_tm_fx_raid_charge::
-	.if TESTING == FALSE
-	.incbin "sound/direct_sound_samples/tm_fx_raid_charge.bin"
-	.endif
-
-	.align 2
-DirectSoundWaveData_tm_fx_raid_blast::
-	.if TESTING == FALSE
-	.incbin "sound/direct_sound_samples/tm_fx_raid_blast.bin"
-	.endif
-
-	.align 2
-DirectSoundWaveData_tm_fx_raid_cheer::
-	.if TESTING == FALSE
-	.incbin "sound/direct_sound_samples/tm_fx_raid_cheer.bin"
-	.endif
-
-	.align 2
 DirectSoundWaveData_tm_fx_phoenix::
 	.if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/tm_fx_phoenix.bin"
@@ -10512,4 +10476,88 @@ DirectSoundWaveData_tm_i_w_mugshot::
 DirectSoundWaveData_tm_i_w_intro_blast::
 	.if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/tm_i_w_intro_blast.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_raid_awaken::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_raid_awaken.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_raid_shield::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_raid_shield.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_raid_crystal::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_raid_crystal.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_raid_break::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_raid_break.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_raid_charge::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_raid_charge.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_raid_blast::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_raid_blast.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_raid_stun::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_raid_stun.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_raid_cheer::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_raid_cheer.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_raid_move::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_raid_move.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_raid_set::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_raid_set.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_raid_leave::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_raid_leave.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_raid_card::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_raid_card.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_raid_rare::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_raid_rare.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_raid_rank::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_raid_rank.bin"
 	.endif

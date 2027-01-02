@@ -4,8 +4,8 @@
 #include "tourmaline_boss.h"
 #include "constants/tourmaline_raids.h"
 
-// Tourmaline: raid battles. One boss against one Pokémon of the player. The player finds the boss
-// on a map. It passes through phases, hides behind a barrier, charges devastating attacks, drops
+// Tourmaline: raid battles. One boss against one Pokémon of the player and, if the player wants
+// it, one of a helper. The player finds the boss on a map. It passes through phases, hides behind a barrier, charges devastating attacks, drops
 // loot on every win and comes back after some days.
 // How to make a raid: src/data/tourmaline/LIESMICH.txt
 
@@ -69,8 +69,9 @@ enum RaidTier
 };
 #define RAID_TIER_LEVELS 3
 #define RAID_TIER_HP     30
+#define RAID_ALLY_HP     45  // % more HP of the boss if a helper fights along
 
-// who stands by the player (raid_helpers.c)
+// who fights at the player's side (raid_helpers.c)
 enum RaidHelper
 {
     RAID_HELPER_NONE,       // alone: 1 roll more
@@ -103,7 +104,7 @@ struct RaidBoss
 
     // ==== only raids: rules
     u8 stars;                   // 1-5, for the screen before the raid
-    bool8 noHelpers;            // TRUE: nobody can stand by the player
+    bool8 noHelpers;            // TRUE: nobody can fight along
     bool8 noTiers;              // TRUE: it has only the normal tier
     bool8 allowBag;             // TRUE: items may be used (no Poké Balls)
     u8 maxFaints;               // the raid is lost after that many faints of the player; 0 = no limit
@@ -142,6 +143,7 @@ const struct RaidBoss *Tourmaline_TestGetRaid(u32 id);
 void Tourmaline_TestFinishRaid(u32 id, bool32 won, u32 turns, u32 faints);
 void Tourmaline_TestSetRaidChoice(u32 tier, u32 helper);
 void Tourmaline_TestUseRaidChoice(void);
+void Tourmaline_TestCreateHelper(u32 helper);
 u32 Tourmaline_TestGetRaidRolls(void);
 u32 Tourmaline_TestCountLoot(bool32 firstWin);
 bool32 Tourmaline_TestIsRaidStunned(void);

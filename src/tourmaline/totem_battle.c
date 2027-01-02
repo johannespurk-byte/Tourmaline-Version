@@ -54,14 +54,17 @@ void Tourmaline_BossOnBattleStart(void)
             gAbsentBattlerFlags |= 1u << battler;
             gBattleMons[battler].hp = 0;
         }
+        if (gTmBoss.partnerOut && IsPartnerAlive() && gTmBoss.totem->partners[gTmBoss.partner].ability != ABILITY_NONE)
+            gBattleMons[PartnerBattler()].ability = gTmBoss.totem->partners[gTmBoss.partner].ability;
+    }
+    if (IsDoubleBattle())
+    {
         // an empty place is not on the field: nothing may hit it or make it faint
         for (battler = 0; battler < gBattlersCount; battler++)
         {
             if (gAbsentBattlerFlags & (1u << battler))
                 gBattleStruct->battlerState[battler].notOnField = TRUE;
         }
-        if (gTmBoss.partnerOut && IsPartnerAlive() && gTmBoss.totem->partners[gTmBoss.partner].ability != ABILITY_NONE)
-            gBattleMons[PartnerBattler()].ability = gTmBoss.totem->partners[gTmBoss.partner].ability;
     }
     if (gTmBoss.data->ability != ABILITY_NONE)
         gBattleMons[BossBattler()].ability = gTmBoss.data->ability;
