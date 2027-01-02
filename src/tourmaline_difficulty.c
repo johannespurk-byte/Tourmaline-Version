@@ -20,7 +20,7 @@
 #include "constants/moves.h"
 #include "constants/opponents.h"
 
-// Tourmaline: the rules of the difficulty modes HARD and EXTREME (see patch_difficulty.py)
+// Tourmaline: the rules of the difficulty modes HARD and EXTREME
 
 static bool32 IsHardOrHarder(void)
 {

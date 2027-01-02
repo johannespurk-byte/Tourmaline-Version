@@ -24,8 +24,6 @@ const u8 gNotDoneYetDescription[] = _(
     "This move can't be used.\n"
     "Its effect is in development.");
 
-// Tourmaline move rework 2: see dev_scripts/tourmaline/patch_move_rework2.py
-// Tourmaline move rework 3: see dev_scripts/tourmaline/patch_move_rework3.py
 const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 {
     [MOVE_NONE] =

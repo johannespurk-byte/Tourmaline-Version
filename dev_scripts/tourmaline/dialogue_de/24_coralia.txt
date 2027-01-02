@@ -782,6 +782,7 @@ CoraliaIsle_Lab_Text_WhatABattle = Zwei Kämpfe direkt hintereinander, und das g
 CoraliaIsle_Lab_Text_Pokedex = Nun zu meiner Bitte. ETERNIA ist voller POKéMON, die noch niemand beschrieben hat.\pIhr bekommt alle drei einen POKéDEX von mir. Helft mir, ihn zu füllen!
 CoraliaIsle_Lab_Text_ReceivedPokedex = {PLAYER} erhält den POKéDEX!
 CoraliaIsle_Lab_Text_ExplainPokedex = Er zeichnet jedes POKéMON auf, dem ihr begegnet. Fangt ihr eins, erfährt er noch viel mehr.\pUnd dafür braucht ihr die hier!
+CoraliaIsle_Lab_Text_ExpShare = Und nimm diesen EP-TEILER. Damit lernt dein ganzes Team aus jedem Kampf.\pZu leicht für dich? Dann schalte ihn in deinem BEUTEL bei den BASIS-ITEMS aus.
 CoraliaIsle_Lab_Text_GoAndExplore = Die Wege der Insel stehen euch jetzt offen. Geht über den INSELPFAD nach Norden bis MOOSHAIN, dort gibt es eine ARENA.\pUnd haltet die Augen auf. Wenn ihr irgendwo einen seltsamen Schatten seht, kommt sofort zu mir!
 CoraliaIsle_Lab_Text_CorvinLeaves = Ich gehe nach MOOSHAIN. Dort gibt es eine ARENA.\pVersuch mitzuhalten, {PLAYER}.
 CoraliaIsle_Lab_Text_LinneaLeaves = Er meint es nett. Glaube ich.\pIch laufe ihm lieber nach, sonst verirrt er sich. Wir sehen uns in MOOSHAIN! Immer den INSELPFAD entlang, nördlich vom Dorf.\pAch, und nimm die hier mit!

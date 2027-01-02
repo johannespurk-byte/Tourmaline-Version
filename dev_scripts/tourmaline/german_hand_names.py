@@ -37,7 +37,7 @@ HAND_NAMES.update({
 })
 
 
-# patch_move_rework4.py
+# the fourth move rework
 HAND_NAMES.update({
     'ABILITY_SPEARHEAD': 'Speerspitze',
 })

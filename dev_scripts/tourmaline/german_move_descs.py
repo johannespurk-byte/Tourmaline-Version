@@ -47,7 +47,7 @@ REWORKED_MOVES_DE = {
     'MOVE_ZIPPY_ZAP': 'Greift zuerst an, immer ein Volltreffer. Erhöht die Init.',
 }
 
-# patch_move_rework3.py
+# the third move rework
 REWORKED_MOVES_DE.update({
     'MOVE_COMET_PUNCH': 'Ein kometenschneller Stahlhieb. Hohe Volltrefferquote.',
     'MOVE_DOUBLE_SLAP': 'Ohrfeigt das Ziel zweimal hintereinander mit beiden Händen.',

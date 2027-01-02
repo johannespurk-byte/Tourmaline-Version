@@ -254,4 +254,5 @@ HAND_ITEMS = {
     'JUBILIFE_MUFFIN': 'Spezialität aus Jubeldorf. Heilt alle Statusprobleme.',
     'REMEDY': 'Bitteres Pulver. Füllt 20 KP auf.',
     'POKESHI_DOLL': 'Ein Holzspielzeug in Pokémon-Form. Verkäuflich.',
+    'EXP_SHARE': 'Gibt dem ganzen Team Erfahrung aus Kämpfen. Benutzen: an oder aus.',
 }

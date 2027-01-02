@@ -42,7 +42,7 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 | rechts | Kiemling | Wasser | Farnkitz | Glimmwelp |
 
 3. **Kampf gegen LINNEA**, danach heilt ZEDER dein Team. **Kampf gegen CORVIN.** Verlieren ist bei beiden erlaubt, die Geschichte geht weiter.
-4. Du bekommst den **POKéDEX**, 10 Pokébälle und von LINNEA 3 Tränke. Jetzt sind die Wege der Insel offen.
+4. Du bekommst den **POKéDEX**, 10 Pokébälle, den **EP-TEILER** (dein ganzes Team bekommt Erfahrung; in den BASIS-ITEMS an- und ausschaltbar) und von LINNEA 3 Tränke. Jetzt sind die Wege der Insel offen. Mit einem älteren Spielstand gibt dir PROF. ZEDER den EP-TEILER, wenn du im Labor mit dem PROF. sprichst.
 
 **Lohnt sich jetzt:** die drei Häuser im Dorf (Sinelbeeren, Tränke, Sanftglocke), die Strände im Westen und Süden, der LEUCHTTURMWEG im Osten (drei Trainer; der Turm selbst ist noch zu) und die zwei ersten Raids: **Tera-Trasla** auf der Wiese im Südwesten von CORALIA und **Dynamax-Sterndu** am Strand im Westen, ganz im Norden am Wasser. Beide gehen ganz ohne Orden. Dazu kommen die [Raid-Nester](#raid-nester-und-wunschbrocken): vier auf der Insel, jeden Tag mit einem anderen Pokémon.
 
@@ -988,6 +988,7 @@ Gezeiten-Apoquallyp: kein echtes Totem. Ein böser Traum treibt es um drei Uhr n
 | INSEL CORALIA, Haus 3 | Sanftglocke | Geschenk | – |
 | LABOR | 10× Pokéball | Geschenk | – |
 | LABOR | 3× Trank | Geschenk | – |
+| LABOR | EP-Teiler | Geschenk | – |
 | LABOR | 5× Hyperball | Geschenk | – |
 | LABOR | Karte | Geschenk | – |
 | LABOR | Scope-Linse | Geschenk | – |

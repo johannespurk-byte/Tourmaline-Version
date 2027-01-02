@@ -82,7 +82,7 @@
 #define UNITS_METRIC                 1       // meters, kilograms
 
 #define UNITS                        UNITS_METRIC
-#define CHAR_DEC_SEPARATOR           CHAR_PERIOD // CHAR_PERIOD is used as a decimal separator only in the UK and the US. The rest of the world uses CHAR_COMMA.
+#define CHAR_DEC_SEPARATOR           (Tourmaline_IsGerman() ? CHAR_COMMA : CHAR_PERIOD) // Tourmaline: 1.5 in English, 1,5 in German
 
 // Naming Screen
 #define AUTO_LOWERCASE_KEYBOARD      GEN_LATEST  // Starting in GEN_6, after entering the first uppercase character, the keyboard switches to lowercase letters.

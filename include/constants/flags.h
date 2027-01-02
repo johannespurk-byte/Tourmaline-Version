@@ -781,11 +781,11 @@
 #define FLAG_UNUSED_0x2B2  0x2B2 // Unused Flag
 #define FLAG_UNUSED_0x2B3  0x2B3 // Unused Flag
 #define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag
-#define FLAG_BOAT_SAIL  0x2B5 // Unused Flag
-#define FLAG_BOAT_ANCHOR  0x2B6 // Unused Flag
-#define FLAG_BOAT_COMPASS  0x2B7 // Unused Flag
-#define FLAG_TIDE_TRIED  0x2B8 // Unused Flag
-#define FLAG_UNUSED_0x2B9  0x2B9 // Unused Flag
+#define FLAG_BOAT_SAIL  0x2B5 // the sail for the boat
+#define FLAG_BOAT_ANCHOR  0x2B6 // the anchor for the boat
+#define FLAG_BOAT_COMPASS  0x2B7 // the compass for the boat
+#define FLAG_TIDE_TRIED  0x2B8 // lost against the boss at PALMERA BEACH once
+#define FLAG_EXP_SHARE  0x2B9 // the Exp. Share is switched on
 #define FLAG_UNUSED_0x2BA  0x2BA // Unused Flag
 #define FLAG_UNUSED_0x2BB  0x2BB // Unused Flag
 

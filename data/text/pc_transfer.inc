@@ -1,6 +1,6 @@
 
 gText_PkmnTransferredSomeonesPC::
-	tm_de 1583
+	tm_de 1584
 	.string "{STR_VAR_2} was transferred to\n"
 	.string "SOMEONE'S PC.\p"
 	.string "It was placed in \n"
@@ -17,7 +17,7 @@ gText_PkmnTransferredLanettesPC::
 	.string "BOX “{STR_VAR_1}.”$"
 
 gText_PkmnTransferredSomeonesPCBoxFull::
-	tm_de 1584
+	tm_de 1585
 	.string "BOX “{STR_VAR_3}” on\n"
 	.string "SOMEONE'S PC was full.\p"
 	.string "{STR_VAR_2} was transferred to\n"
@@ -34,13 +34,13 @@ gText_PkmnTransferredLanettesPCBoxFull::
 	.string "BOX “{STR_VAR_1}.”$"
 
 gText_PkmnSentToPCAfterCatch::
-	tm_de 1582
+	tm_de 1583
 	.string "{STR_VAR_2} was sent to\n"
 	.string "{B_PC_CREATOR_NAME} PC.\p"
 	.string "It was placed in \n"
 	.string "BOX “{STR_VAR_1}”.$"
 
 gText_NicknameThisPokemon::
-	tm_de 1576
+	tm_de 1577
 	.string "Do you want to give a nickname to\n"
 	.string "this {STR_VAR_1}?$"

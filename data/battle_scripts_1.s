@@ -2870,7 +2870,7 @@ BattleScript_FrostbiteTurnDmg::
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_DoStatusTurnDmg
 
-@ Tourmaline: daze (patch_battle_rules.py)
+@ Tourmaline: daze
 BattleScript_DazeTurnDmg::
 	printstring STRINGID_PKMNHURTBYDAZE
 	waitmessage B_WAIT_TIME_LONG

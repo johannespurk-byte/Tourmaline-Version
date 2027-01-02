@@ -798,7 +798,7 @@ Bei einer neuen Attacke kommt `--moves` dazu, bei einem neuen Bild `--setup`. Da
 
 ### Für Entwickler
 
-Alle Änderungen macht `dev_scripts/tourmaline/patch_move_rework.py` in `src/data/moves_info.h`. Mit `attack(...)` wird eine Status-Attacke zu einer schwachen Attacke mit sicherem Effekt, mit `status(...)` bekommt eine Status-Attacke andere Werte, und mit `secondary(...)` ändert sich der Nebeneffekt einer Angriffsattacke.
+Alle Attacken stehen in `src/data/moves_info.h`: Stärke, Genauigkeit, AP und Effekte lassen sich dort direkt ändern. Danach `make`.
 
 ## 12. Die Trainer
 
@@ -1032,5 +1032,23 @@ Diese Regeln sind einzelne Schalter. `TRUE` heißt an, `FALSE` aus. Nach einer �
 | Gefangene, geschlüpfte und geschenkte Pokémon haben überall 31 DVs | `TM_PERFECT_IVS` | `pokemon.h` | `TRUE` |
 | VM-Attacken lassen sich verlernen | `P_CAN_FORGET_HIDDEN_MOVE` | `pokemon.h` | `TRUE` |
 | TMs werden nicht verbraucht | `I_REUSABLE_TMS` | `item.h` | `TRUE` |
+| Der EP-Teiler gibt dem ganzen Team Erfahrung und lässt sich im Beutel an- und ausschalten | `I_EXP_SHARE_ITEM` | `item.h` | `GEN_LATEST` |
+| Items wie Stromisierer oder Metallmantel entwickeln Pokémon direkt aus dem Beutel | `I_USE_EVO_HELD_ITEMS_FROM_BAG` | `item.h` | `TRUE` |
+| Lässt ein Schutz nach, fragt das Spiel, ob du das zuletzt benutzte Item noch einmal einsetzt | `VAR_LAST_REPEL_LURE_USED` | `item.h` | `VAR_LAST_REPEL` |
+| Die L-Taste zeigt im Kampf alle aktiven Effekte | `B_INFO_ENABLED` | `battle_info.h` | `TRUE` |
+| Dabei sieht man auch Fähigkeit und Item des Gegners | `B_INFO_OPPOSING_INFORMATION` | `battle_info.h` | `FALSE` |
+| Die B-Taste springt in wilden Kämpfen auf FLUCHT | `B_QUICK_MOVE_CURSOR_TO_RUN` | `battle.h` | `TRUE` |
+| Attacken mit wechselndem Typ zeigen ihren jetzigen Typ | `P_SHOW_DYNAMIC_TYPES` | `pokemon.h` | `TRUE` |
+| Gefundene Items zeigen Bild und Beschreibung | `OW_SHOW_ITEM_DESCRIPTIONS` | `overworld.h` | `OW_ITEM_DESCRIPTIONS_ALWAYS` |
+| Der Ortsname erscheint nur, wenn sich der Ort ändert | `OW_HIDE_REPEAT_MAP_POPUP` | `overworld.h` | `TRUE` |
+| Formeo und Kinoso ändern auch auf der Karte ihre Form mit dem Wetter | `OW_FOLLOWERS_WEATHER_FORMS` | `overworld.h` | `TRUE` |
+| Trainer, die dich ansprechen, haben ein Namensschild | `OW_NAME_BOX_NPC_TRAINER` | `name_box.h` | `TRUE` |
+| Beim Angeln helfen Freundschaft, Tageszeit und enge Stellen, und Fang-Ketten bringen öfter schillernde Pokémon | `I_FISHING_FOLLOWER_BOOST`, `…TIME_OF_DAY_BOOST`, `…PROXIMITY`, `…CHAIN` | `fishing.h` | `TRUE` |
+| Schillernde Pokémon auf der Karte funkeln und verschwinden nicht so leicht | `WE_OWE_SHINY_SPARKLE`, `WE_OWE_PREVENT_SHINY_DESPAWN` | `wild_encounter.h` | `TRUE` |
+| Das letzte Pokémon eines Trainers opfert sich nicht unnötig | `LAST_MON_PREFERS_NOT_SACRIFICE` | `ai.h` | `TRUE` |
+
+**Nicht ändern:** die Schalter in `save.h` und `OW_ITEM_DESCRIPTIONS_FIRST_TIME`. Sie verschieben den Spielstand, und alte Spielstände gehen dann kaputt.
+
+Die Texte der L-Taste (deutsch und englisch nebeneinander) stehen in `src/battle_info.c`, die Farben in `graphics/battle_interface/battle_status_menu.pal`.
 
 Wesen, Attacken, Fähigkeit, FP und DV ändert der Spieler im Bericht (`src/tourmaline/report.c`).

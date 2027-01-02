@@ -2538,7 +2538,7 @@ static void VBlankCB_Wave(void)
 #define tPartnerSpriteId    data[13]
 #define tHoldTimer          data[5]
 
-// Tourmaline: the new mugshot screen (patch_mugshots_v2.py)
+// Tourmaline: the new mugshot screen
 #define MUGSHOT_OPPONENT_X      176
 #define MUGSHOT_OPPONENT_B_X     92
 #define MUGSHOT_OPPONENT_Y       44

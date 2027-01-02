@@ -941,7 +941,7 @@ enum BattleTransition GetTrainerBattleTransition(void)
         || trainerClass == TRAINER_CLASS_AQUA_ADMIN)
         return B_TRANSITION_AQUA;
 
-    // Tourmaline: the logos of the other teams (patch_mugshots_v2.py)
+    // Tourmaline: the logos of the other teams
     if (trainerClass == TRAINER_CLASS_TEAM_ROCKET_FRLG || trainerClass == TRAINER_CLASS_BOSS_FRLG)
         return B_TRANSITION_ROCKET;
     switch (GetTrainerPicFromId(TRAINER_BATTLE_PARAM.opponentA))

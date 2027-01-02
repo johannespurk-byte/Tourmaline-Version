@@ -297,7 +297,7 @@ CoraliaIsle_Lighthouse_Hall_Movement_M8:
 	step_end
 
 CoraliaIsle_Lighthouse_Hall_Text_OleNoPages:
-	tm_de 382
+	tm_de 383
 	.string "By the way, the first pages of my\n"
 	.string "log book are missing. HEDDA wrote\l"
 	.string "them, the very first keeper. She\l"
@@ -310,7 +310,7 @@ CoraliaIsle_Lighthouse_Hall_Text_OleNoPages:
 	.string "find them, I'd love to read them!$"
 
 CoraliaIsle_Lighthouse_Hall_Text_OleSomePages:
-	tm_de 384
+	tm_de 385
 	.string "Is that HEDDA's handwriting?!\n"
 	.string "You've already found {STR_VAR_1} of\l"
 	.string "the four pages!\p"
@@ -319,7 +319,7 @@ CoraliaIsle_Lighthouse_Hall_Text_OleSomePages:
 	.string "tea.$"
 
 CoraliaIsle_Lighthouse_Hall_Text_OleAllPages:
-	tm_de 377
+	tm_de 378
 	.string "All four! Let's see… A light that\n"
 	.string "broke in two. Eighteen colours. And\l"
 	.string "a shadow that was looking for it…\p"
@@ -332,12 +332,12 @@ CoraliaIsle_Lighthouse_Hall_Text_OleAllPages:
 	.string "on her boat.$"
 
 CoraliaIsle_Lighthouse_Hall_Text_OlePagesDone:
-	tm_de 383
+	tm_de 384
 	.string "“Even a light has to dream.” I'm\n"
 	.string "going to write that above the door!$"
 
 CoraliaIsle_Lighthouse_Hall_Text_OleAnchor:
-	tm_de 378
+	tm_de 379
 	.string "An anchor for your boat? There is\n"
 	.string "one! It belonged to HEDDA, the\l"
 	.string "first keeper. When SEA FOAM I went\l"
@@ -347,7 +347,7 @@ CoraliaIsle_Lighthouse_Hall_Text_OleAnchor:
 	.string "LIGHTHOUSE WAY, south of here.$"
 
 CoraliaIsle_Lighthouse_Hall_Text_OleAnchorWalks:
-	tm_de 380
+	tm_de 381
 	.string "Nobody has ever been able to lift\n"
 	.string "it, though. And some nights, it\l"
 	.string "lies in a different place than the\l"
@@ -357,37 +357,37 @@ CoraliaIsle_Lighthouse_Hall_Text_OleAnchorWalks:
 	.string "memories.”$"
 
 CoraliaIsle_Lighthouse_Hall_Text_OleAnchorFound:
-	tm_de 379
+	tm_de 380
 	.string "You've got HEDDA's anchor?! Then it\n"
 	.string "may finally go to sea again. She'd\l"
 	.string "have liked you, {PLAYER}!$"
 
 CoraliaIsle_Lighthouse_Hall_Text_EmptyChair:
-	tm_de 367
+	tm_de 368
 	.string "Nobody here… His chair is empty.\n"
 	.string "But look, the tea is still warm! He\l"
 	.string "can't be far away.$"
 
 CoraliaIsle_Lighthouse_Hall_Text_VolbeatWorried:
-	tm_de 391
+	tm_de 392
 	.string "VOLBEAT: Volbee! Volbee!\p"
 	.string "It flies from one staircase to the\n"
 	.string "other and doesn't know where to go\l"
 	.string "first.$"
 
 CoraliaIsle_Lighthouse_Hall_Text_Knocking:
-	tm_de 373
+	tm_de 374
 	.string "Knock. Knock. Knock.\p"
 	.string "Somebody is knocking from below!$"
 
 CoraliaIsle_Lighthouse_Hall_Text_CellarLocked:
-	tm_de 365
+	tm_de 366
 	.string "OLE?! He's locked in the cellar!\n"
 	.string "And this gate has a brand new lock\l"
 	.string "on it…$"
 
 CoraliaIsle_Lighthouse_Hall_Text_LinneaPlan:
-	tm_de 374
+	tm_de 375
 	.string "Whoever did this is still up there\n"
 	.string "with the lamp. And they have the\l"
 	.string "key!\p"
@@ -397,7 +397,7 @@ CoraliaIsle_Lighthouse_Hall_Text_LinneaPlan:
 	.string "heads.”$"
 
 CoraliaIsle_Lighthouse_Hall_Text_LinneaStays:
-	tm_de 375
+	tm_de 376
 	.string "I'll stay here and keep talking to\n"
 	.string "OLE, so that he isn't afraid down\l"
 	.string "there.\p"
@@ -407,7 +407,7 @@ CoraliaIsle_Lighthouse_Hall_Text_LinneaStays:
 	.string "me!$"
 
 CoraliaIsle_Lighthouse_Hall_Text_Hint4:
-	tm_de 368
+	tm_de 369
 	.string "OLE shouts through the floor:\n"
 	.string "“First the water, then the fire,\l"
 	.string "then the power!”\p"
@@ -415,7 +415,7 @@ CoraliaIsle_Lighthouse_Hall_Text_Hint4:
 	.string "the 1st floor.$"
 
 CoraliaIsle_Lighthouse_Hall_Text_Hint5:
-	tm_de 369
+	tm_de 370
 	.string "On the 2nd floor, oil has been\n"
 	.string "spilled? Then slide from barrel to\l"
 	.string "barrel. If you're lost, go back to\l"
@@ -425,7 +425,7 @@ CoraliaIsle_Lighthouse_Hall_Text_Hint5:
 	.string "the flags.$"
 
 CoraliaIsle_Lighthouse_Hall_Text_Hint6:
-	tm_de 370
+	tm_de 371
 	.string "The mirrors on the 4th floor? OLE\n"
 	.string "once showed me: follow the beam\l"
 	.string "with your finger, then turn the\l"
@@ -434,7 +434,7 @@ CoraliaIsle_Lighthouse_Hall_Text_Hint6:
 	.string "falls on it.$"
 
 CoraliaIsle_Lighthouse_Hall_Text_Hint7:
-	tm_de 371
+	tm_de 372
 	.string "On the 5th floor, OLE talks to the\n"
 	.string "ships! The lamps light up one after\l"
 	.string "the other, and you answer in the\l"
@@ -443,50 +443,50 @@ CoraliaIsle_Lighthouse_Hall_Text_Hint7:
 	.string "That helps!$"
 
 CoraliaIsle_Lighthouse_Hall_Text_Hint8:
-	tm_de 372
+	tm_de 373
 	.string "Only the roof is left! Have some\n"
 	.string "tea first, and then show them!\p"
 	.string "I'll come up as soon as I can.$"
 
 CoraliaIsle_Lighthouse_Hall_Text_VolbeatTea:
-	tm_de 390
+	tm_de 391
 	.string "VOLBEAT: Volbee!\p"
 	.string "It carries the tea pot over with\n"
 	.string "both arms and fills a cup for\l"
 	.string "everybody.$"
 
 CoraliaIsle_Lighthouse_Hall_Text_Rested:
-	tm_de 386
+	tm_de 387
 	.string "You and your POKéMON feel wonderful\n"
 	.string "again!$"
 
 CoraliaIsle_Lighthouse_Hall_Text_CellarClosed:
-	tm_de 364
+	tm_de 365
 	.string "A gate with a brand new lock. A\n"
 	.string "white sun is stamped on it.\p"
 	.string "Knock. Knock. Somebody is down\n"
 	.string "there!$"
 
 CoraliaIsle_Lighthouse_Hall_Text_CellarOpen:
-	tm_de 366
+	tm_de 367
 	.string "The gate to the cellar is open.$"
 
 CoraliaIsle_Lighthouse_Hall_Text_OleGoToLab:
-	tm_de 381
+	tm_de 382
 	.string "Now off to PROF. CEDAR, quickly!\n"
 	.string "Those people in white asked about\l"
 	.string "the old sea chart, and it's hanging\l"
 	.string "in the LAB!$"
 
 CoraliaIsle_Lighthouse_Hall_Text_OleTea:
-	tm_de 385
+	tm_de 386
 	.string "Come in, come in! For you, there's\n"
 	.string "always a cup of tea here. Drink it\l"
 	.string "while it's hot!\p"
 	.string "Your POKéMON get some, too.$"
 
 CoraliaIsle_Lighthouse_Hall_Text_Manual:
-	tm_de 376
+	tm_de 377
 	.string "“MY TOWER”\p"
 	.string "“CELLAR: potatoes. GROUND FLOOR:\n"
 	.string "tea. 1: machines. 2: oil. 3: me. 4:\l"
@@ -496,13 +496,13 @@ CoraliaIsle_Lighthouse_Hall_Text_Manual:
 	.string "the handrail!”$"
 
 CoraliaIsle_Lighthouse_Hall_Text_Stove:
-	tm_de 388
+	tm_de 389
 	.string "A tea pot is steaming on the stove.\n"
 	.string "It smells of honey.\p"
 	.string "Have a cup with your POKéMON?$"
 
 CoraliaIsle_Lighthouse_Hall_Text_Table:
-	tm_de 389
+	tm_de 390
 	.string "A half-written letter: “Dear\n"
 	.string "granddaughter, two very polite\l"
 	.string "people in white have just knocked\l"
@@ -511,13 +511,13 @@ CoraliaIsle_Lighthouse_Hall_Text_Table:
 	.string "page.$"
 
 CoraliaIsle_Lighthouse_Hall_Text_Barrels:
-	tm_de 363
+	tm_de 364
 	.string "Barrels full of lamp oil. They\n"
 	.string "haven't been needed since there's\l"
 	.string "been electricity.$"
 
 CoraliaIsle_Lighthouse_Hall_Text_Ship:
-	tm_de 387
+	tm_de 388
 	.string "A model of the SEA FOAM I. There's\n"
 	.string "a little sign on it:\p"
 	.string "“She found her way home.”$"

@@ -4,7 +4,7 @@
 #define X UQ_4_12
 #define ______ X(1.0) // Regular effectiveness.
 
-// Tourmaline changes (patch_sound_type.py): a Sound column and row; Ground and Water are resisted by Ice;
+// Tourmaline changes: a Sound column and row; Ground and Water are resisted by Ice;
 // Bug hits Fairy hard and is no longer resisted by Fighting and Poison; Grass hits Bug, Poison hits
 // Ground and Ice hits Water normally.
 // Type matchup updates.                                                Attacker      Defender

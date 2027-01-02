@@ -294,6 +294,7 @@ def write_lab():
 	call @@_EventScript_StartAdventure
 ''' + say('CEDAR', 'ExplainPokedex') + r'''	closemessage
 	giveitem ITEM_POKE_BALL, 10
+	call @@_EventScript_ExpShare
 ''' + say('CEDAR', 'GoAndExplore') + move(C, LEFT) + WAIT + say('CORVIN', 'CorvinLeaves') + '\tclosemessage\n' + move(
         C, 'walk_down', 'walk_down', 'walk_down', 'walk_left', 'walk_down') + move(ME, 'delay_16', RIGHT, 'delay_16', 'delay_16', DOWN) + WAIT + '\tplayse SE_EXIT\n\tremoveobject %s\n\tdelay 20\n' % C + \
         move(L, RIGHT) + move(ME, LEFT) + WAIT + say('LINNEA', 'LinneaLeaves') + r'''	closemessage
@@ -330,10 +331,23 @@ def write_lab():
 	setvar VAR_CORALIA_ROUTES, 2
 	return
 
+@ with the Pokedex; games from before get it when they talk to PROF. ZEDER
+@@_EventScript_ExpShare::
+	checkitem ITEM_EXP_SHARE
+	goto_if_eq VAR_RESULT, TRUE, @@_EventScript_HasExpShare
+''' + say('CEDAR', 'ExpShare') + r'''	closemessage
+	giveitem ITEM_EXP_SHARE
+	goto_if_eq VAR_RESULT, FALSE, @@_EventScript_HasExpShare
+	setflag FLAG_EXP_SHARE
+	closemessage
+@@_EventScript_HasExpShare::
+	return
+
 @@_EventScript_Zeder::
 	lock
 	faceplayer
 	goto_if_eq VAR_CORALIA_LAB, 2, @@_EventScript_ZederChoose
+	call @@_EventScript_ExpShare
 	call @@_EventScript_ZederStory
 ''' + say('CEDAR', 'ZederRest') + HEAL_HERE + say('CEDAR', 'ZederSeeYou') + r'''	release
 	end
@@ -432,6 +446,7 @@ TEXTS = [
      "Nun zu meiner Bitte. ETERNIA ist voller POKéMON, die noch niemand beschrieben hat.\\pIhr bekommt alle drei einen POKéDEX von mir. Helft mir, ihn zu füllen!"),
     ('ReceivedPokedex', "{PLAYER} received the POKéDEX!", "{PLAYER} erhält den POKéDEX!"),
     ('ExplainPokedex', "It records every POKéMON you meet. If you catch one, it learns much more.\\pAnd for that you'll need these!", "Er zeichnet jedes POKéMON auf, dem ihr begegnet. Fangt ihr eins, erfährt er noch viel mehr.\\pUnd dafür braucht ihr die hier!"),
+    ('ExpShare', "And take this EXP. SHARE. With it, your whole team learns from every battle.\\pToo easy for you? Then switch it off in the KEY ITEMS of your BAG.", "Und nimm diesen EP-TEILER. Damit lernt dein ganzes Team aus jedem Kampf.\\pZu leicht für dich? Dann schalte ihn in deinem BEUTEL bei den BASIS-ITEMS aus."),
     ('GoAndExplore', "The paths of the isle are open to you now. Follow the INLAND PATH north to MOSSGROVE, there's a GYM there.\\pAnd keep your eyes open. If you see a strange shadow somewhere, come to me at once!",
      "Die Wege der Insel stehen euch jetzt offen. Geht über den INSELPFAD nach Norden bis MOOSHAIN, dort gibt es eine ARENA.\\pUnd haltet die Augen auf. Wenn ihr irgendwo einen seltsamen Schatten seht, kommt sofort zu mir!"),
     ('CorvinLeaves', "I'm going to MOSSGROVE. There's a GYM there.\\pTry to keep up, {PLAYER}.", "Ich gehe nach MOOSHAIN. Dort gibt es eine ARENA.\\pVersuch mitzuhalten, {PLAYER}."),

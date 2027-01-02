@@ -2,7 +2,7 @@
 
 	.align 2
 gTourmalineDialogueDeCount::
-	.4byte 1635
+	.4byte 1636
 gTourmalineDialogueDe::
 	.4byte BattleColosseum_2P_Text_TakePlaceStartBattle_DE
 	.4byte BerryTree_Text_APokemonAppeared_DE
@@ -296,6 +296,7 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Lab_Text_EaterFound_DE
 	.4byte CoraliaIsle_Lab_Text_EaterGoes_DE
 	.4byte CoraliaIsle_Lab_Text_EaterMark_DE
+	.4byte CoraliaIsle_Lab_Text_ExpShare_DE
 	.4byte CoraliaIsle_Lab_Text_ExplainPokedex_DE
 	.4byte CoraliaIsle_Lab_Text_FromTheFront_DE
 	.4byte CoraliaIsle_Lab_Text_Glass_DE
@@ -3331,6 +3332,13 @@ CoraliaIsle_Lab_Text_EaterMark_DE:
 	.string "schwarz wie die Nacht, mit einem\l"
 	.string "Zeichen darauf. Ein Kreis, der sich\l"
 	.string "selbst in den Schwanz beißt.$"
+
+CoraliaIsle_Lab_Text_ExpShare_DE:
+	.string "Und nimm diesen EP-TEILER. Damit lernt\n"
+	.string "dein ganzes Team aus jedem Kampf.\p"
+	.string "Zu leicht für dich? Dann schalte ihn in\n"
+	.string "deinem BEUTEL bei den BASIS-ITEMS\l"
+	.string "aus.$"
 
 CoraliaIsle_Lab_Text_ExplainPokedex_DE:
 	.string "Er zeichnet jedes POKéMON auf, dem ihr\n"

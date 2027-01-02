@@ -5148,7 +5148,7 @@ static u16 GetTrainerBattleMusicFromId(u16 trainerOpponentId)
     return GetTrainerData(difficulty, sanitizedTrainerId)->battleMusic;
 }
 
-// Tourmaline: the battle theme of a trainer (patch_music_v4.py). In this order: the "Battle Music:"
+// Tourmaline: the battle theme of a trainer. In this order: the "Battle Music:"
 // field of trainers.party; the trainer's picture (team grunts, admins and bosses, the rivals); its
 // class (Aqua, Magma, Rocket, Licht, Eternity); its encounter music ("Music: Gladion"). 0 = none.
 static u16 Tourmaline_GetTrainerBattleMusic(u16 trainerId)

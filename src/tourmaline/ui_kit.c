@@ -568,13 +568,19 @@ void UiKit_PlayerPic(s32 x, s32 y)
     sPic = CreateTrainerPicSprite(GetPlayerTrainerPic(gSaveBlock2Ptr->playerGender, GAME_VERSION), TRUE, x, y, PIC_PALETTE, TAG_NONE) + 1;
 }
 
+// only the pictures; the palettes are gMoveTypes_Pal
+void UiKit_LoadTypeIcons(void)
+{
+    LoadCompressedSpriteSheet(Tourmaline_IsGerman() ? &sTypesDe_Sheet : &gSpriteSheet_MoveTypes);
+}
+
 u32 UiKit_TypeIcon(u32 type, s32 x, s32 y)
 {
     u32 id;
 
     if (!sTypesLoaded)
     {
-        LoadCompressedSpriteSheet(Tourmaline_IsGerman() ? &sTypesDe_Sheet : &gSpriteSheet_MoveTypes);
+        UiKit_LoadTypeIcons();
         LoadPalette(gMoveTypes_Pal, OBJ_PLTT_ID(TYPE_PALETTE), 3 * PLTT_SIZE_4BPP);
         sTypesLoaded = TRUE;
     }

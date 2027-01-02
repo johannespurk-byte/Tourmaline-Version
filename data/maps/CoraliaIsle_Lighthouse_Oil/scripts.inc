@@ -26,17 +26,17 @@ CoraliaIsle_Lighthouse_Oil_EventScript_Window::
 	end
 
 CoraliaIsle_Lighthouse_Oil_Text_Barrel:
-	tm_de 447
+	tm_de 448
 	.string "A barrel full of lamp oil. It\n"
 	.string "stands as firm as a rock.$"
 
 CoraliaIsle_Lighthouse_Oil_Text_Window:
-	tm_de 449
+	tm_de 450
 	.string "A lot of WINGULL are circling\n"
 	.string "around the tower. They look dizzy.$"
 
 CoraliaIsle_Lighthouse_Oil_Text_Oil:
-	tm_de 448
+	tm_de 449
 	.string "Lamp oil has been spilled all over\n"
 	.string "the floor. Whoever steps on it\l"
 	.string "slides until something is in the\l"

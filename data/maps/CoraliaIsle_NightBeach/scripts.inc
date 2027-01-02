@@ -366,7 +366,7 @@ CoraliaIsle_NightBeach_Movement_M14:
 	step_end
 
 CoraliaIsle_NightBeach_Text_WelcomeLinnea:
-	tm_de 507
+	tm_de 508
 	.string "There you are! The whole isle is\n"
 	.string "here! Well, all those who aren't\l"
 	.string "asleep yet.\p"
@@ -374,19 +374,19 @@ CoraliaIsle_NightBeach_Text_WelcomeLinnea:
 	.string "then come back to me, okay?$"
 
 CoraliaIsle_NightBeach_Text_WelcomeCorvin:
-	tm_de 506
+	tm_de 507
 	.string "The fire burns for four hours and\n"
 	.string "ten minutes. I calculated it.$"
 
 CoraliaIsle_NightBeach_Text_NightCorvin:
-	tm_de 482
+	tm_de 483
 	.string "You can see seventeen lights over\n"
 	.string "there, on the horizon. If you know\l"
 	.string "where to look.\p"
 	.string "I know where to look.$"
 
 CoraliaIsle_NightBeach_Text_NightCedar:
-	tm_de 481
+	tm_de 482
 	.string "Ho, ho! I've studied the chart\n"
 	.string "again. Eighteen signs, eighteen\l"
 	.string "types!\p"
@@ -397,7 +397,7 @@ CoraliaIsle_NightBeach_Text_NightCedar:
 	.string "them!$"
 
 CoraliaIsle_NightBeach_Text_NightOle:
-	tm_de 485
+	tm_de 486
 	.string "Look over there: my light! It turns\n"
 	.string "gently, just as it should. The only\l"
 	.string "one far and wide.\p"
@@ -406,7 +406,7 @@ CoraliaIsle_NightBeach_Text_NightOle:
 	.string "it has to burn.$"
 
 CoraliaIsle_NightBeach_Text_NightSilvan:
-	tm_de 487
+	tm_de 488
 	.string "The egg LILLIGANT gave you… At\n"
 	.string "night, it glowed green. I didn't\l"
 	.string "tell anybody.\p"
@@ -415,7 +415,7 @@ CoraliaIsle_NightBeach_Text_NightSilvan:
 	.string "Each one has its own colour.$"
 
 CoraliaIsle_NightBeach_Text_NightSerica:
-	tm_de 486
+	tm_de 487
 	.string "Over there, seventeen GYM LEADERS\n"
 	.string "are waiting for you. None of them\l"
 	.string "is as patient as I am.\p"
@@ -424,27 +424,27 @@ CoraliaIsle_NightBeach_Text_NightSerica:
 	.string "way back.$"
 
 CoraliaIsle_NightBeach_Text_NightMom:
-	tm_de 484
+	tm_de 485
 	.string "Not too close to the fire, my\n"
 	.string "darling! And have you eaten?\l"
 	.string "There's potato salad. There's an\l"
 	.string "awful lot of potato salad.$"
 
 CoraliaIsle_NightBeach_Text_NightDad:
-	tm_de 483
+	tm_de 484
 	.string "I asked your MOM to marry me at\n"
 	.string "this very fire. A KRABBY pinched me\l"
 	.string "while I was on my knees. She\l"
 	.string "thought I was crying with joy.$"
 
 CoraliaIsle_NightBeach_Text_Fire:
-	tm_de 470
+	tm_de 471
 	.string "The camp fire crackles. Sparks rise\n"
 	.string "up to the stars, and somebody hums\l"
 	.string "a song everybody on the isle knows.$"
 
 CoraliaIsle_NightBeach_Text_SitDown:
-	tm_de 504
+	tm_de 505
 	.string "It's getting late… The three of us\n"
 	.string "could stay a bit longer, though.\l"
 	.string "Just us and the fire.\p"
@@ -452,80 +452,80 @@ CoraliaIsle_NightBeach_Text_SitDown:
 	.string "Have you said hello to everybody?$"
 
 CoraliaIsle_NightBeach_Text_NotYet:
-	tm_de 489
+	tm_de 490
 	.string "Take your time! I'll guard the last\n"
 	.string "marshmallow for you.$"
 
 CoraliaIsle_NightBeach_Text_GoodNight:
-	tm_de 473
+	tm_de 474
 	.string "Good night, everybody! We'll put\n"
 	.string "the fire out later. Promise!$"
 
 CoraliaIsle_NightBeach_Text_DreamQuiet:
-	tm_de 465
+	tm_de 466
 	.string "Now they're all in bed. Only the\n"
 	.string "sea is still awake.\p"
 	.string "… … …$"
 
 CoraliaIsle_NightBeach_Text_DreamShadow:
-	tm_de 466
+	tm_de 467
 	.string "I haven't slept well lately. I keep\n"
 	.string "having the same dream. I'm falling,\l"
 	.string "and something is there. It's so big\l"
 	.string "that I can't see where it ends.$"
 
 CoraliaIsle_NightBeach_Text_DreamEyes:
-	tm_de 463
+	tm_de 464
 	.string "…And it has eyes. Everywhere.$"
 
 CoraliaIsle_NightBeach_Text_DreamYouToo:
-	tm_de 468
+	tm_de 469
 	.string "CORVIN! You, too?!$"
 
 CoraliaIsle_NightBeach_Text_DreamThree:
-	tm_de 467
+	tm_de 468
 	.string "Every night, at three o'clock on\n"
 	.string "the dot. I made a table of it. I\l"
 	.string "didn't tell you because… because\l"
 	.string "there's no formula for it.$"
 
 CoraliaIsle_NightBeach_Text_DreamPlayer:
-	tm_de 464
+	tm_de 465
 	.string "But that's {PLAYER}'s nightmare!\n"
 	.string "All three of us have the same\l"
 	.string "dream!\p"
 	.string "…What time is it now?$"
 
 CoraliaIsle_NightBeach_Text_FireOut:
-	tm_de 471
+	tm_de 472
 	.string "The fire has gone out. From one\n"
 	.string "moment to the next, without the\l"
 	.string "slightest breeze.\p"
 	.string "Even the lighthouse is dark.$"
 
 CoraliaIsle_NightBeach_Text_WhatWasThat:
-	tm_de 508
+	tm_de 509
 	.string "That was… that was no WAILORD, was\n"
 	.string "it?$"
 
 CoraliaIsle_NightBeach_Text_NyxNoLight:
-	tm_de 495
+	tm_de 496
 	.string "No light, please. It's finally\n"
 	.string "beautiful here.$"
 
 CoraliaIsle_NightBeach_Text_NyxMorning:
-	tm_de 494
+	tm_de 495
 	.string "TEAM LICHT wants a world without a\n"
 	.string "night. How loud. How tiring.\p"
 	.string "We want one without a morning.$"
 
 CoraliaIsle_NightBeach_Text_WhoAreYou:
-	tm_de 509
+	tm_de 510
 	.string "Who are you? And how did you get\n"
 	.string "here? There's no boat at the pier.$"
 
 CoraliaIsle_NightBeach_Text_NyxEternity:
-	tm_de 493
+	tm_de 494
 	.string "We are TEAM ETERNITY. We don't need\n"
 	.string "a boat, only a shadow. My name is\l"
 	.string "NYX.\p"
@@ -535,7 +535,7 @@ CoraliaIsle_NightBeach_Text_NyxEternity:
 	.string "three of you.$"
 
 CoraliaIsle_NightBeach_Text_NyxTourmaline:
-	tm_de 496
+	tm_de 497
 	.string "When HE wakes up, the night will\n"
 	.string "never end. All HE needs for that is\l"
 	.string "the TOURMALINE.\p"
@@ -545,40 +545,40 @@ CoraliaIsle_NightBeach_Text_NyxTourmaline:
 	.string "sleep on in peace.$"
 
 CoraliaIsle_NightBeach_Text_NotPlayer:
-	tm_de 488
+	tm_de 489
 	.string "You won't get anything from\n"
 	.string "{PLAYER}! And you put out our fire!\l"
 	.string "Do you know how long I collected\l"
 	.string "wood for that?!$"
 
 CoraliaIsle_NightBeach_Text_TwoAreOurs:
-	tm_de 505
+	tm_de 506
 	.string "LINNEA, you take the left one, I'll\n"
 	.string "take the right one. {PLAYER}…\p"
 	.string "The one in the middle is yours.$"
 
 CoraliaIsle_NightBeach_Text_NyxBegins:
-	tm_de 491
+	tm_de 492
 	.string "Brave children. Then close your\n"
 	.string "eyes!$"
 
 CoraliaIsle_NightBeach_Text_NyxDefeat:
-	tm_de 492
+	tm_de 493
 	.string "How bright you are…$"
 
 CoraliaIsle_NightBeach_Text_NyxVictory:
-	tm_de 497
+	tm_de 498
 	.string "Shhh… Go to sleep.$"
 
 CoraliaIsle_NightBeach_Text_NyxWon:
-	tm_de 498
+	tm_de 499
 	.string "So little light. Hardly worth the\n"
 	.string "trip.\p"
 	.string "But HE wants to see you for\n"
 	.string "HIMSELF.$"
 
 CoraliaIsle_NightBeach_Text_NyxBeaten:
-	tm_de 490
+	tm_de 491
 	.string "So it's true. The light doesn't\n"
 	.string "just cling to you. It protects you.\p"
 	.string "AEON won't like that. But it no\n"
@@ -586,21 +586,21 @@ CoraliaIsle_NightBeach_Text_NyxBeaten:
 	.string "Just for a moment. Just for you.$"
 
 CoraliaIsle_NightBeach_Text_SeaIsBlack:
-	tm_de 503
+	tm_de 504
 	.string "The sea has turned black as ink. No\n"
 	.string "star is reflected in it any more.\p"
 	.string "And then, down in the deep, eyes\n"
 	.string "open. Hundreds of them.$"
 
 CoraliaIsle_NightBeach_Text_HeSpeaks:
-	tm_de 474
+	tm_de 475
 	.string "Child of the isle… You've brought\n"
 	.string "friends.\p"
 	.string "Then I'll take three lights\n"
 	.string "tonight!$"
 
 CoraliaIsle_NightBeach_Text_Flowers:
-	tm_de 472
+	tm_de 473
 	.string "The fire is burning again! And all\n"
 	.string "around it, flowers are blooming in\l"
 	.string "the middle of the sand.\p"
@@ -609,13 +609,13 @@ CoraliaIsle_NightBeach_Text_Flowers:
 	.string "on his white steed!$"
 
 CoraliaIsle_NightBeach_Text_KingFear:
-	tm_de 477
+	tm_de 478
 	.string "Don't be afraid, children of the\n"
 	.string "isle. Where three friends share a\l"
 	.string "fire, he has no power tonight.$"
 
 CoraliaIsle_NightBeach_Text_KingColours:
-	tm_de 475
+	tm_de 476
 	.string "Listen well. The TOURMALINE once\n"
 	.string "shone in eighteen colours, one for\l"
 	.string "each type of POKéMON.\p"
@@ -625,7 +625,7 @@ CoraliaIsle_NightBeach_Text_KingColours:
 	.string "colours fled.$"
 
 CoraliaIsle_NightBeach_Text_KingTotems:
-	tm_de 480
+	tm_de 481
 	.string "Eighteen mighty POKéMON took them\n"
 	.string "in. You call them the great TOTEMS.\p"
 	.string "The first colour, that of the\n"
@@ -635,7 +635,7 @@ CoraliaIsle_NightBeach_Text_KingTotems:
 	.string "the sea.$"
 
 CoraliaIsle_NightBeach_Text_KingGyms:
-	tm_de 478
+	tm_de 479
 	.string "And so that no weak heart breaks\n"
 	.string "under them, eighteen people test\l"
 	.string "the strength of all who come.\p"
@@ -643,14 +643,14 @@ CoraliaIsle_NightBeach_Text_KingGyms:
 	.string "BADGES open the way to the trials.$"
 
 CoraliaIsle_NightBeach_Text_EighteenTimesTwo:
-	tm_de 469
+	tm_de 470
 	.string "Eighteen GYMS and eighteen trials.\n"
 	.string "Two are done.\p"
 	.string "…Thirty-four to go. I need a bigger\n"
 	.string "notebook.$"
 
 CoraliaIsle_NightBeach_Text_KingHalves:
-	tm_de 479
+	tm_de 480
 	.string "Those in white are looking for the\n"
 	.string "half of light. Those in purple\l"
 	.string "serve the shadow. Neither may ever\l"
@@ -661,7 +661,7 @@ CoraliaIsle_NightBeach_Text_KingHalves:
 	.string "become one again.$"
 
 CoraliaIsle_NightBeach_Text_KingFarewell:
-	tm_de 476
+	tm_de 477
 	.string "I'm holding his dream shut for as\n"
 	.string "long as I can. But I'm growing\l"
 	.string "tired…\p"
@@ -669,12 +669,12 @@ CoraliaIsle_NightBeach_Text_KingFarewell:
 	.string "alone.$"
 
 CoraliaIsle_NightBeach_Text_Pollen:
-	tm_de 499
+	tm_de 500
 	.string "Where the king stood, golden pollen\n"
 	.string "glitters in the sand.$"
 
 CoraliaIsle_NightBeach_Text_PromiseLinnea:
-	tm_de 501
+	tm_de 502
 	.string "Did you… did you see that, too?\n"
 	.string "Please say you saw that, too!\p"
 	.string "I'm trembling all over. But I'm not\n"
@@ -682,7 +682,7 @@ CoraliaIsle_NightBeach_Text_PromiseLinnea:
 	.string "strange?$"
 
 CoraliaIsle_NightBeach_Text_PromiseCorvin:
-	tm_de 500
+	tm_de 501
 	.string "I have no formula for that, either.\p"
 	.string "…Good. Then we'll do it without\n"
 	.string "one. We won't tell our parents.\l"
@@ -690,7 +690,7 @@ CoraliaIsle_NightBeach_Text_PromiseCorvin:
 	.string "alone. Agreed?$"
 
 CoraliaIsle_NightBeach_Text_PromiseThree:
-	tm_de 502
+	tm_de 503
 	.string "Agreed! All three of us. No matter\n"
 	.string "how dark it gets!\p"
 	.string "And now off to bed. Tomorrow, we're\n"

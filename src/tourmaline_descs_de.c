@@ -5763,9 +5763,9 @@ const u8 *const gTourmalineItemDescsDe[ITEMS_COUNT] =
         "einmalig jede negative\n"
         "Statusveränderung auf."),
     [ITEM_EXP_SHARE] = COMPOUND_STRING(
-        "{FONT_NARROWER}Ein Item, das einem PKMN zum\n"
-        "Tragen gegeben werden kann.\n"
-        "Es teilt die Kampf-E.-Punkte."),
+        "{FONT_NARROW}Gibt dem ganzen Team\n"
+        "Erfahrung aus Kämpfen.\n"
+        "Benutzen: an oder aus."),
     [ITEM_QUICK_CLAW] = COMPOUND_STRING(
         "{FONT_NARROW}Ein Item zum Tragen. Es\n"
         "ermöglicht gelegentlich\n"

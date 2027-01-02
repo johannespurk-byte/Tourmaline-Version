@@ -123,5 +123,6 @@ void UiKit_ResetSprites(void);                  // all of them, with their graph
 u32 UiKit_MonPic(enum Species species, bool32 shiny, u32 personality, s32 x, s32 y); // one at a time; middle at x/y
 void UiKit_PlayerPic(s32 x, s32 y);             // the same place as the one above
 u32 UiKit_TypeIcon(u32 type, s32 x, s32 y);     // a sprite, middle at x/y; the first call loads the graphics
+void UiKit_LoadTypeIcons(void);                   // only the pictures, in the language of the game
 
 #endif // GUARD_TOURMALINE_UI_KIT_H
