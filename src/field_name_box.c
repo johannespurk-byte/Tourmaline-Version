@@ -346,7 +346,7 @@ static void ShowBattleSpeaker(const u8 *name)
         .tilemapTop = 13,
         .height = 2,
         .paletteNum = 1,
-        .baseBlock = 0x1C0, // the tiles of B_WIN_ACTION_PROMPT, which is drawn anew each time
+        .baseBlock = 0x1C0, // tiles of the action menu (battle_bg.c), which is drawn anew each time
     };
 
     Tourmaline_HideBattleSpeaker();

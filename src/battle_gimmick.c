@@ -107,18 +107,9 @@ void SetGimmickAsActivated(enum BattlerId battler, enum Gimmick gimmick)
         gBattleStruct->gimmick.activated[GetPartnerBattler(battler)][gimmick] = TRUE;
 }
 
-#define SINGLES_GIMMICK_TRIGGER_POS_X_OPTIMAL (30)
-#define SINGLES_GIMMICK_TRIGGER_POS_X_PRIORITY (31)
-#define SINGLES_GIMMICK_TRIGGER_POS_X_SLIDE (15)
-#define SINGLES_GIMMICK_TRIGGER_POS_Y_DIFF (-5)
-
-#define DOUBLES_GIMMICK_TRIGGER_POS_X_OPTIMAL (30)
-#define DOUBLES_GIMMICK_TRIGGER_POS_X_PRIORITY (31)
-#define DOUBLES_GIMMICK_TRIGGER_POS_X_SLIDE (15)
-#define DOUBLES_GIMMICK_TRIGGER_POS_Y_DIFF (-2)
-
 #define tBattler    data[0]
 #define tHide       data[1]
+#define tRise       data[2]
 
 void ChangeGimmickTriggerSprite(u32 spriteId, u32 animId)
 {
@@ -144,14 +135,7 @@ void CreateGimmickTriggerSprite(enum BattlerId battler)
 
     if (gBattleStruct->gimmick.triggerSpriteId == 0xFF)
     {
-        if (GetBattlerCoordsIndex(battler) == BATTLE_COORDS_DOUBLES)
-            gBattleStruct->gimmick.triggerSpriteId = CreateSprite(gimmick->triggerTemplate,
-                                                                  gSprites[gHealthboxSpriteIds[battler]].x - DOUBLES_GIMMICK_TRIGGER_POS_X_SLIDE,
-                                                                  gSprites[gHealthboxSpriteIds[battler]].y - DOUBLES_GIMMICK_TRIGGER_POS_Y_DIFF, 0);
-        else
-            gBattleStruct->gimmick.triggerSpriteId = CreateSprite(gimmick->triggerTemplate,
-                                                                  gSprites[gHealthboxSpriteIds[battler]].x - SINGLES_GIMMICK_TRIGGER_POS_X_SLIDE,
-                                                                  gSprites[gHealthboxSpriteIds[battler]].y - SINGLES_GIMMICK_TRIGGER_POS_Y_DIFF, 0);
+        gBattleStruct->gimmick.triggerSpriteId = CreateSprite(gimmick->triggerTemplate, -32, -32, 0);
     }
 
     gSprites[gBattleStruct->gimmick.triggerSpriteId].tBattler = battler;
@@ -197,63 +181,36 @@ void DestroyGimmickTriggerSprite(void)
     gBattleStruct->gimmick.triggerSpriteId = 0xFF;
 }
 
+// Tourmaline: the symbol rises from behind the HP box, which stands on the left side below the menu.
+#define TRIGGER_X       104
+#define TRIGGER_RISE    22
+
 static void SpriteCb_GimmickTrigger(struct Sprite *sprite)
 {
-    s32 xSlide, xPriority, xOptimal;
-    s32 yDiff;
-    s32 xHealthbox = gSprites[gHealthboxSpriteIds[sprite->tBattler]].x;
-
-    if (GetBattlerCoordsIndex(sprite->tBattler) == BATTLE_COORDS_DOUBLES)
-    {
-        xSlide = DOUBLES_GIMMICK_TRIGGER_POS_X_SLIDE;
-        xPriority = DOUBLES_GIMMICK_TRIGGER_POS_X_PRIORITY;
-        xOptimal = DOUBLES_GIMMICK_TRIGGER_POS_X_OPTIMAL;
-        yDiff = DOUBLES_GIMMICK_TRIGGER_POS_Y_DIFF;
-    }
-    else
-    {
-        xSlide = SINGLES_GIMMICK_TRIGGER_POS_X_SLIDE;
-        xPriority = SINGLES_GIMMICK_TRIGGER_POS_X_PRIORITY;
-        xOptimal = SINGLES_GIMMICK_TRIGGER_POS_X_OPTIMAL;
-        yDiff = SINGLES_GIMMICK_TRIGGER_POS_Y_DIFF;
-    }
+    s32 top = GetBattlerCoordsIndex(sprite->tBattler) == BATTLE_COORDS_DOUBLES ? 110 : 112;
 
     if (sprite->tHide)
     {
-        if (sprite->x < xHealthbox - xSlide)
-            sprite->x++;
-
-        if (sprite->x >= xHealthbox - xPriority)
-            sprite->oam.priority = 2;
-        else
-            sprite->oam.priority = 1;
-
-        sprite->y = gSprites[gHealthboxSpriteIds[sprite->tBattler]].y - yDiff;
-        sprite->y2 = gSprites[gHealthboxSpriteIds[sprite->tBattler]].y2 - yDiff;
-        if (sprite->x == xHealthbox - xSlide)
+        if (sprite->tRise == 0)
+        {
             DestroyGimmickTriggerSprite();
+            return;
+        }
+        sprite->tRise -= min(sprite->tRise, 4);
     }
-    else
+    else if (sprite->tRise < TRIGGER_RISE)
     {
-        // Edge case: in doubles, if selecting move and next mon's action too fast, the second battler's gimmick icon uses the x from the first battler's gimmick icon
-        if (sprite->y != gSprites[gHealthboxSpriteIds[sprite->tBattler]].y - yDiff)
-            sprite->x = xHealthbox - xSlide;
-
-        if (sprite->x > xHealthbox - xOptimal)
-            sprite->x--;
-
-        if (sprite->x >= xHealthbox - xPriority)
-            sprite->oam.priority = 2;
-        else
-            sprite->oam.priority = 1;
-
-        sprite->y = gSprites[gHealthboxSpriteIds[sprite->tBattler]].y - yDiff;
-        sprite->y2 = gSprites[gHealthboxSpriteIds[sprite->tBattler]].y2 - yDiff;
+        sprite->tRise += max(1, (TRIGGER_RISE - sprite->tRise) / 3);
     }
+    sprite->x = TRIGGER_X;
+    sprite->y = top + 16 - sprite->tRise;
+    sprite->x2 = sprite->y2 = 0;
+    sprite->oam.priority = 2;
 }
 
 #undef tBattler
 #undef tHide
+#undef tRise
 
 // for sprite data fields
 #define tBattler        data[0]

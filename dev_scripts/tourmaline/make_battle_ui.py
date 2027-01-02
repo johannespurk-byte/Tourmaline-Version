@@ -72,49 +72,45 @@ def width(text):
 
 
 # ---------------------------------------------------------------------------- health boxes
-def box_player(h, top, bottom, height, exp):
-    """A slab that grows out of the right edge of the screen. Its left edge is slanted."""
+def box(height, top, bottom, x0, x1, slant, accent, under):
+    """A leaning dark slab that floats over the battle, with a coloured end on the left side.
+
+    x0, x1 = its left and right end at the bottom, slant = how far it leans to the right at the top."""
     im = image(128, height, BOX)
     for y in range(top, bottom + 1):
-        left = 13 - (y - top) * 9 // (bottom - top)
-        for x in range(left, 128):
-            k = x - left
-            c = DARK if k == 0 else CYAN if k < 3 else CYAN_D if k == 3 else SLAB
-            if y == top:
+        k = (bottom - y) * slant // (bottom - top)
+        left, right = x0 + k, x1 + k
+        for x in range(left, right + 1):
+            if (y in (top, bottom) and x in (left, right)):
+                continue
+            u, v = x - left, right - x
+            c = SLAB
+            if u == 0 or v == 0 or y in (top, bottom):
                 c = DARK
-            elif y == top + 1 and k > 3:
+            elif u < 5:
+                c = accent[0] if y < (top + bottom) // 2 else accent[1]
+            elif u == 5:
+                c = DARK
+            elif y == top + 1 or v == 1:
                 c = TRACK
-            elif y == bottom:
-                c = DARK
-            elif y == bottom - 1 and k > 3:
-                c = CYAN_D
-            im.putpixel((x, y), c)
+            elif y == bottom - 1 and under:
+                c = accent[1]
+            if 0 <= x < 128:
+                im.putpixel((x, y), c)
     return im
+
+
+def box_player(h, top, bottom, height, exp):
+    return box(height, top, bottom, 4, 114, 9, (CYAN, CYAN_D), exp)
 
 
 def box_foe(top, bottom, height):
-    """The same from the left edge, in the colour of the foes."""
-    im = image(128, height, BOX)
-    for y in range(top, bottom + 1):
-        right = 104 - (y - top) * 9 // (bottom - top)
-        for x in range(0, right + 1):
-            k = right - x
-            c = DARK if k == 0 else CORAL if k < 3 else DARK if k == 3 else SLAB
-            if y == top:
-                c = DARK
-            elif y == top + 1 and k > 3:
-                c = TRACK
-            elif y == bottom:
-                c = DARK
-            elif y == bottom - 1 and k > 3:
-                c = TRACK
-            im.putpixel((x, y), c)
-    return im
+    return box(height, top, bottom, -3, 103, 7, (CORAL, CORAL), False)
 
 
 def cap(im, x, y):
     """The right end of a bar: the bar itself is a sprite in front of the box"""
-    for v in range(2, 6):
+    for v in range(1, 7):
         im.putpixel((x, y + v), DARK)
     return im
 
@@ -127,7 +123,7 @@ def boxes():
     p = box_player(40, 3, 39, 64, True)
     cap(p, 96, 16)
     for x in (31, 96):  # the ends of the EXP bar
-        for v in (2, 3, 4):
+        for v in (1, 2, 3, 4):
             p.putpixel((x, 32 + v), DARK)
     save(p, 'healthbox_singles_player')
     save(cap(box_foe(3, 26, 32), 88, 16), 'healthbox_singles_opponent')
@@ -141,38 +137,28 @@ def boxes():
     save(tile(od, 88, 16), 'healthbox_doubles_opponent_frameend_bar')
     save(pd, 'healthbox_doubles_player')
     save(od, 'healthbox_doubles_opponent')
-    save(box_player(40, 3, 36, 64, False), 'healthbox_safari')
+    save(box_player(40, 3, 36, 64, True), 'healthbox_safari')
 
 
-HEART = ('.66.66.', '6786876', '6888886', '6888896', '.68896.', '..696..', '...6...')
-
-
-def hp_tile(im, x, filled, light, dark):
+def hp_tile(im, x, filled, glow, light, dark):
+    """six rows: dark line, a bright top, two of the colour, a dark foot, dark line"""
     for u in range(8):
         on = u < filled
-        for y, (a, b) in enumerate(((0, 0), (6, 6), (light, 5), (light, 5), (dark, 5), (dark, 5), (6, 6), (0, 0))):
+        for y, (a, b) in enumerate(((0, 0), (6, 6), (glow, 5), (light, 5), (light, 5), (dark, 5), (6, 6), (0, 0))):
             im.putpixel((x + u, y), a if on else b)
 
 
 def bars():
-    im = image(96, 8, BAR)
-    for y, row in enumerate(HEART):
-        for x, c in enumerate(row):
-            if c != '.':
-                im.putpixel((14 + x, y), int(c, 16))
-    for y in range(2, 6):
-        im.putpixel((23, y), 6)
+    im = image(96, 8, BAR)  # the first three tiles are not in use any more: the bar begins where they stood
     for i in range(9):
-        hp_tile(im, 24 + i * 8, i, 10, 11)
+        hp_tile(im, 24 + i * 8, i, 1, 10, 11)
     save(im, 'hpbar')
     im = image(144, 8, BAR)
     for i in range(9):
-        hp_tile(im, i * 8, i, 12, 13)
-        hp_tile(im, 72 + i * 8, i, 14, 15)
+        hp_tile(im, i * 8, i, 2, 12, 13)
+        hp_tile(im, 72 + i * 8, i, 7, 14, 15)
     save(im, 'hpbar_anim')
     im = image(8, 8, BAR)
-    for y in range(2, 6):
-        im.putpixel((7, y), 6)
     save(im, 'misc_frameend')
     im = image(72, 8, BOX)
     for i in range(9):
@@ -244,14 +230,21 @@ def panel():
         for x in range(k + 2):
             arrow[3 + y][1 + x] = 3 if x < k + 1 else 2
     put(1, arrow[:8]), put(2, arrow[8:])
-    # 3-11: the top edge, from turquoise over blue to violet
+    # The panel floats: dark line, a bright line in it, round ends. 3-11: the top edge, from turquoise to violet
     for i, c in enumerate((9, 9, 10, 10, 11, 11, 12, 12, 13)):
         nxt = (9, 9, 10, 10, 11, 11, 12, 12, 13)[min(i + 1, 8)]
-        rows = [[6] * 8, [c if c == nxt or (x + y) % 2 == 0 or x < 4 else nxt for x in range(8) for y in (0,)],
-                [c if c == nxt or x < 4 or x % 2 else nxt for x in range(8)], [6] * 8, [14] * 8, [S] * 8, [S] * 8, [S] * 8]
-        put(3 + i, rows)
+        put(3 + i, [[0] * 8, [6] * 8, [c if c == nxt or x < 4 or x % 2 == 0 else nxt for x in range(8)], [6] * 8, [14] * 8, [S] * 8, [S] * 8, [S] * 8])
     put(12, [[S] * 8] * 8)                                              # the panel
-    put(13, [[S] * 8] * 5 + [[14] * 8, [6] * 8, [6] * 8])               # its bottom
+    put(13, [[S] * 8] * 2 + [[S] * 8, [6] * 8, [8] * 8, [6] * 8, [0] * 8, [0] * 8])      # its bottom
+
+    def corner(line, rows):
+        return [[{'.': 0, 'k': 6, 'c': line, 's': S, 'e': 14}[ch] for ch in r] for r in rows]
+    tl = ('........', '.....kkk', '....kccc', '...kckkk', '...kckee', '..kckess', '..kckess', '..kckess')
+    lft = ('..kckess',) * 8
+    low = ('..kckess', '..kckess', '...kckss', '...kckkk', '....kccc', '.....kkk', '........', '........')
+    for n, line, rows, mirror in ((0x0E, 9, tl, 0), (0x0F, 9, lft, 0), (0x10, 9, low, 0), (0x11, 13, tl, 1), (0x1B, 13, lft, 1), (0x1C, 13, low, 1)):
+        g = corner(line, rows)
+        put(n, [list(reversed(r)) for r in g] if mirror else g)
     # 0x12-0x1A: a small menu, in the colours of MENU
     B, L, W = 1, 3, 5
     tl = [[0] * 8, [0, 0] + [B] * 6, [0, B, B] + [L] * 5] + [[0, B, L] + [W] * 5] * 5
@@ -269,14 +262,17 @@ def panel():
 
     m = [[0] * 32 for _ in range(64)]
 
-    def slab(y0, w):
-        for x in range(w):
-            m[y0][x] = 3 + min(8, x * 9 // 30)
-            for y in range(1, 5):
-                m[y0 + y][x] = 12
-            m[y0 + 5][x] = 13
+    # Only the message has a panel. Under the menus the battle goes on.
+    for x in range(2, 28):
+        m[14][x] = 3 + min(8, (x - 2) * 9 // 26)
+        for y in range(1, 5):
+            m[14 + y][x] = 12
+        m[19][x] = 13
+    for x, (a, b, c) in ((1, (0x0E, 0x0F, 0x10)), (28, (0x11, 0x1B, 0x1C))):
+        m[14][x], m[19][x] = a, c
+        for y in range(1, 5):
+            m[14 + y][x] = b
 
-    slab(14, 32), slab(34, 32), slab(54, 32)
     open(D + 'textbox_map.bin', 'wb').write(struct.pack('<2048H', *[v for r in m for v in r]))
 
 

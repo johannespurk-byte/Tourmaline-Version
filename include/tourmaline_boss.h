@@ -311,7 +311,8 @@ struct BossCommon { BOSS_COMMON_FIELDS };
 
 bool32 Tourmaline_IsBossActive(void);        // a raid or a totem battle is running
 bool32 Tourmaline_IsRaidActive(void);
-void Tourmaline_CreateRaidHud(u32 battler, u32 healthboxSpriteId); // raid_hud.c: phases, barrier, energy
+void Tourmaline_CreateRaidHud(u32 battler, u32 healthboxSpriteId); // raid_hud.c: in place of its HP box
+void Tourmaline_MoveRaidHpBar(u32 battler, s32 hp, s32 maxHp);
 bool32 Tourmaline_IsRaidAlly(u32 battler);   // the Pokémon of a raid helper, next to the player's
 bool32 Tourmaline_IsTotemActive(void);
 bool32 Tourmaline_CanTryAgain(void); // a totem of the story: no white-out

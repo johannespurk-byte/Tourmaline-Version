@@ -158,6 +158,10 @@ def write(name):
             m[1024 + ty * 32 + tx] = i | hf << 10 | vf << 11 | (2 + int(picks[1][ty, tx])) << 12
         else:
             m[1024 + ty * 32 + tx] = m[best[1] * 32 + best[2]]
+    for blk in (0, 1):  # behind the menus the ground goes on: the same tiles, upside down
+        for ty in range(14, 20):
+            for tx in range(32):
+                m[blk * 1024 + ty * 32 + tx] = m[blk * 1024 + (27 - ty) * 32 + tx] ^ 1 << 11
     for blk in (0, 1):
         for ty in (30, 31):
             m[blk * 1024 + ty * 32:blk * 1024 + ty * 32 + 32] = m[blk * 1024:blk * 1024 + 32]

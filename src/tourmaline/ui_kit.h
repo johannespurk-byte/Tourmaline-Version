@@ -95,6 +95,7 @@ void UiKit_Show(void);
 void UiKit_VBlank(void);                             // for a VBlank callback that does more
 void UiKit_Frame(void);
 void UiKit_FadeOut(void);
+void UiKit_Shake(u32 frames);                         // the canvas trembles
 void UiKit_Close(void);
 
 void UiKit_Clear(void);

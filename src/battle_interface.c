@@ -41,6 +41,9 @@
 #include "caps.h"
 
 #define HEALTHBOX_BG_INDEX 2
+#define B_EXPBAR_PIXELS 64
+#define B_HEALTHBAR_PIXELS 80 // Tourmaline: as wide as the box
+#define STATUS_PILL_PIXELS 24
 
 enum
 {   // Corresponds to gHealthboxElementsGfxTable (and the tables after it) in graphics.c
@@ -342,6 +345,14 @@ static const struct Subsprite sHealthBar_Subsprites_Player[] =
         .size = SPRITE_SIZE(32x8),
         .tileOffset = 4,
         .priority = 1
+    },
+    {
+        .x = -32,
+        .y = 0,
+        .shape = SPRITE_SHAPE(16x8),
+        .size = SPRITE_SIZE(16x8),
+        .tileOffset = 8,
+        .priority = 1
     }
 };
 
@@ -370,9 +381,17 @@ static const struct Subsprite sHealthBar_Subsprites_Opponent[] =
     {
         .x = -32,
         .y = 0,
+        .shape = SPRITE_SHAPE(16x8),
+        .size = SPRITE_SIZE(16x8),
+        .tileOffset = 8,
+        .priority = 1
+    },
+    {
+        .x = 48,
+        .y = -10,
         .shape = SPRITE_SHAPE(8x8),
         .size = SPRITE_SIZE(8x8),
-        .tileOffset = 8,
+        .tileOffset = 10,
         .priority = 1
     }
 };
@@ -709,9 +728,6 @@ u8 CreateBattlerHealthboxSprites(enum BattlerId battler)
     healthBarSpritePtr->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
     healthBarSpritePtr->oam.priority = 1;
 
-    if (ShouldShowHealthbar(battler))
-        CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_1), (void *)(OBJ_VRAM0 + healthBarSpritePtr->oam.tileNum * TILE_SIZE_4BPP), 64);
-
     gSprites[healthboxLeftSpriteId].hMain_HealthBarSpriteId = healthbarSpriteId;
     gSprites[healthboxLeftSpriteId].hMain_Battler = battler;
     gSprites[healthboxLeftSpriteId].invisible = TRUE;
@@ -784,10 +800,46 @@ static void SpriteCB_HealthBar(struct Sprite *sprite)
     sprite->y2 = gSprites[healthboxSpriteId].y2;
 }
 
+// Tourmaline: while the player chooses, the menu stands on the right side and the HP box of the player below it
+// on the left. It glides there and back.
+#define MENU_SLIDE_FRAMES 8
+
+static void MoveHealthboxBesideMenu(u32 spriteId)
+{
+    static EWRAM_DATA u8 sFrames[MAX_BATTLERS_COUNT] = {0};
+    struct Sprite *box = &gSprites[spriteId];
+    enum BattlerId battler = box->hMain_Battler;
+    bool32 small = GetBattlerCoordsIndex(battler) != BATTLE_COORDS_SINGLES;
+    s16 x, y;
+    s32 part, toX = 36, toY = 125;
+
+    if (!IsOnPlayerSide(battler))
+        return;
+    if (gBattle_BG0_Y == 0)
+    {
+        if (sFrames[battler] == 0)
+            return;
+        sFrames[battler]--;
+    }
+    else if (sFrames[battler] < MENU_SLIDE_FRAMES)
+    {
+        sFrames[battler]++;
+    }
+    if (small)
+        toY = GetBattlerPosition(battler) == B_POSITION_PLAYER_LEFT ? 123 : 148;
+    GetBattlerHealthboxCoords(battler, &x, &y);
+    part = MENU_SLIDE_FRAMES - sFrames[battler];
+    part = MENU_SLIDE_FRAMES * MENU_SLIDE_FRAMES - part * part; // fast at first, then slower
+    box->x = x + (toX - x) * part / (MENU_SLIDE_FRAMES * MENU_SLIDE_FRAMES);
+    box->y = y + (toY - y) * part / (MENU_SLIDE_FRAMES * MENU_SLIDE_FRAMES);
+    SpriteCB_HealthBar(&gSprites[box->hMain_HealthBarSpriteId]); // in the same frame
+}
+
 static void SpriteCB_HealthBoxOther(struct Sprite *sprite)
 {
     u8 healthboxMainSpriteId = sprite->hOther_HealthBoxSpriteId;
 
+    MoveHealthboxBesideMenu(healthboxMainSpriteId);
     sprite->x = gSprites[healthboxMainSpriteId].x + 64;
     sprite->y = gSprites[healthboxMainSpriteId].y;
 
@@ -870,13 +922,13 @@ static const s16 sBattlerHealthboxCoords[BATTLE_COORDS_COUNT][MAX_BATTLERS_COUNT
 {
     [BATTLE_COORDS_SINGLES] =
     {
-        [B_POSITION_PLAYER_LEFT]   = { 158, 88 },
+        [B_POSITION_PLAYER_LEFT]   = { 154, 88 },
         [B_POSITION_OPPONENT_LEFT] = { 32,  (B_HP_PERCENTAGE_DISPLAY ? 22 : 24)},
     },
     [BATTLE_COORDS_DOUBLES] =
     {
-        [B_POSITION_PLAYER_LEFT]    = { 158, 76 },
-        [B_POSITION_PLAYER_RIGHT]   = { 158, 101 },
+        [B_POSITION_PLAYER_LEFT]    = { 154, 74 },
+        [B_POSITION_PLAYER_RIGHT]   = { 154, 99 },
         [B_POSITION_OPPONENT_LEFT]  = { 32,  19 },
         [B_POSITION_OPPONENT_RIGHT] = { 32,  44 },
     },
@@ -893,6 +945,8 @@ void GetBattlerHealthboxCoords(enum BattlerId battler, s16 *x, s16 *y)
 
     *x = sBattlerHealthboxCoords[index][position][0];
     *y = sBattlerHealthboxCoords[index][position][1];
+    if (Tourmaline_IsRaidActive() && !IsOnPlayerSide(battler)) // Tourmaline: a raid has its own display (raid_hud.c)
+        *y = -64;
 }
 
 void InitBattlerHealthboxCoords(enum BattlerId battler)
@@ -1137,7 +1191,7 @@ void UpdateHpTextInHealthbox(u32 healthboxSpriteId, u32 maxOrCurrent, s16 currHp
                           TILE_SIZE_4BPP);
 
                 // Erases HP bar leftover.
-                FillHealthboxObject((void *)(OBJ_VRAM0) + (gSprites[barSpriteId].oam.tileNum * TILE_SIZE_4BPP), 0, 2);
+                FillHealthboxObject((void *)(OBJ_VRAM0) + (gSprites[barSpriteId].oam.tileNum * TILE_SIZE_4BPP), 0, 10);
                 PrintHpOnHealthbox(healthboxSpriteId, currHp, maxHp, HEALTHBOX_BG_INDEX, -8, 8); // debug only
             }
         }
@@ -1161,7 +1215,7 @@ static void UpdateHpTextInHealthboxInDoubles(u32 healthboxSpriteId, u32 maxOrCur
                           (void *)(OBJ_VRAM0 + 0x680) + (gSprites[healthboxSpriteId].oam.tileNum * TILE_SIZE_4BPP),
                            0x20);
             // Erases HP bar leftover.
-            FillHealthboxObject((void *)(OBJ_VRAM0) + (gSprites[barSpriteId].oam.tileNum * TILE_SIZE_4BPP), 0, 2);
+            FillHealthboxObject((void *)(OBJ_VRAM0) + (gSprites[barSpriteId].oam.tileNum * TILE_SIZE_4BPP), 0, 10);
         }
     }
     else // Opponent
@@ -1178,7 +1232,7 @@ static void UpdateHpTextInHealthboxInDoubles(u32 healthboxSpriteId, u32 maxOrCur
                         (void *)(OBJ_VRAM0 + 0x660) + (gSprites[healthboxSpriteId].oam.tileNum * TILE_SIZE_4BPP),
                         0x20);
             // Erases HP bar leftover.
-            FillHealthboxObject((void *)(OBJ_VRAM0) + (gSprites[barSpriteId].oam.tileNum * TILE_SIZE_4BPP), 0, 2);
+            FillHealthboxObject((void *)(OBJ_VRAM0) + (gSprites[barSpriteId].oam.tileNum * TILE_SIZE_4BPP), 0, 10);
 
         }
     }
@@ -1277,7 +1331,7 @@ void SwapHpBarsWithHpText(void)
                 {
                     healthBarSpriteId = gSprites[gHealthboxSpriteIds[i]].hMain_HealthBarSpriteId;
 
-                    CpuFill32(0, (void *)(OBJ_VRAM0 + gSprites[healthBarSpriteId].oam.tileNum * TILE_SIZE_4BPP), 0x100);
+                    CpuFill32(0, (void *)(OBJ_VRAM0 + gSprites[healthBarSpriteId].oam.tileNum * TILE_SIZE_4BPP), 10 * TILE_SIZE_4BPP);
                     UpdateHpTextInHealthboxInDoubles(gHealthboxSpriteIds[i], HP_BOTH, currHp, maxHp);
                 }
                 else // text to bars
@@ -1300,7 +1354,7 @@ void SwapHpBarsWithHpText(void)
                 {
                     healthBarSpriteId = gSprites[gHealthboxSpriteIds[i]].hMain_HealthBarSpriteId;
 
-                    CpuFill32(0, (void *)(OBJ_VRAM0 + gSprites[healthBarSpriteId].oam.tileNum * 32), 0x100);
+                    CpuFill32(0, (void *)(OBJ_VRAM0 + gSprites[healthBarSpriteId].oam.tileNum * 32), 10 * TILE_SIZE_4BPP);
                     UpdateHpTextInHealthboxInDoubles(gHealthboxSpriteIds[i], HP_BOTH, currHp, maxHp);
                 }
                 else // text to bars
@@ -1850,17 +1904,17 @@ void UpdateNickInHealthbox(u8 healthboxSpriteId, struct Pokemon *mon)
     gSprites[healthboxSpriteId].data[1] = healthboxSpriteId2;
     gSprites[healthboxSpriteId2].data[1] = SPRITE_NONE;
 
-    u32 fontId = GetFontIdToFit(gDisplayedStringBattle, FONT_SMALL, 0, 53);
+    u32 fontId = GetFontIdToFit(gDisplayedStringBattle, FONT_SMALL, 0, 51);
 
     if (IsOnPlayerSide(gSprites[healthboxSpriteId].data[6]))
     {
-        FillSpriteRectColor(healthboxSpriteId, 17, 5, 54, 11, HEALTHBOX_BG_INDEX);
-        AddSpriteTextPrinterParameterized6(healthboxSpriteId, fontId, 18, 3, 0, 0, sHealthBoxTextColor, 0, gDisplayedStringBattle);
+        FillSpriteRectColor(healthboxSpriteId, 20, 5, 51, 11, HEALTHBOX_BG_INDEX);
+        AddSpriteTextPrinterParameterized6(healthboxSpriteId, fontId, 20, 3, 0, 0, sHealthBoxTextColor, 0, gDisplayedStringBattle);
     }
     else
     {
-        FillSpriteRectColor(healthboxSpriteId, 8, 5, 55, 11, HEALTHBOX_BG_INDEX);
-        AddSpriteTextPrinterParameterized6(healthboxSpriteId, fontId, 8, 3, 0, 0, sHealthBoxTextColor, 0, gDisplayedStringBattle);
+        FillSpriteRectColor(healthboxSpriteId, 10, 5, 53, 11, HEALTHBOX_BG_INDEX);
+        AddSpriteTextPrinterParameterized6(healthboxSpriteId, fontId, 10, 3, 0, 0, sHealthBoxTextColor, 0, gDisplayedStringBattle);
     }
 
     gSprites[healthboxSpriteId].data[1] = savedValue1;
@@ -1888,9 +1942,9 @@ void TryAddPokeballIconToHealthbox(u8 healthboxSpriteId, bool8 noStatus)
     healthBarSpriteId = gSprites[healthboxSpriteId].hMain_HealthBarSpriteId;
 
     if (noStatus)
-        CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_STATUS_BALL_CAUGHT), (void *)(OBJ_VRAM0 + (gSprites[healthBarSpriteId].oam.tileNum + 8) * TILE_SIZE_4BPP), 32);
+        CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_STATUS_BALL_CAUGHT), (void *)(OBJ_VRAM0 + (gSprites[healthBarSpriteId].oam.tileNum + 10) * TILE_SIZE_4BPP), 32);
     else
-        CpuFill32(0, (void *)(OBJ_VRAM0 + (gSprites[healthBarSpriteId].oam.tileNum + 8) * TILE_SIZE_4BPP), 32);
+        CpuFill32(0, (void *)(OBJ_VRAM0 + (gSprites[healthBarSpriteId].oam.tileNum + 10) * TILE_SIZE_4BPP), 32);
 }
 
 // Tourmaline: the pictures use colour 12. Each battler has a colour of its own for its status (12-15).
@@ -1907,19 +1961,38 @@ static void CopyStatusPill(u32 *dest, u32 pill, enum BattlerId battler)
     }
 }
 
+// In a low box the status stands where the bar begins, so the bar becomes shorter.
+u32 Tourmaline_GetHpBarPixels(u32 battler)
+{
+    bool32 high = IsOnPlayerSide(battler) && GetBattlerCoordsIndex(battler) == BATTLE_COORDS_SINGLES;
+
+    if (!high && (GetMonData(GetBattlerMon(battler), MON_DATA_STATUS) & STATUS1_ANY))
+        return B_HEALTHBAR_PIXELS - STATUS_PILL_PIXELS;
+    return B_HEALTHBAR_PIXELS;
+}
+
+static void RedrawHpBarForStatus(u32 battler, u32 healthboxSpriteId)
+{
+    struct Pokemon *mon = GetBattlerMon(battler);
+    bool32 high = IsOnPlayerSide(battler) && GetBattlerCoordsIndex(battler) == BATTLE_COORDS_SINGLES;
+
+    if (high || gBattleSpritesDataPtr->battlerData[battler].hpNumbersNoBars)
+        return;
+    SetBattleBarStruct(battler, healthboxSpriteId, GetMonData(mon, MON_DATA_MAX_HP), GetMonData(mon, MON_DATA_HP), 0);
+    MoveBattleBar(battler, healthboxSpriteId, HEALTH_BAR, 0);
+}
+
 static void UpdateStatusIconInHealthbox(u8 healthboxSpriteId)
 {
     s32 i;
     u32 pill;
     enum BattlerId battler;
-    u8 healthBarSpriteId;
     u32 status, pltAdder;
     const u8 *statusGfxPtr;
     s16 tileNumAdder;
     u8 statusPalId;
 
     battler = gSprites[healthboxSpriteId].hMain_Battler;
-    healthBarSpriteId = gSprites[healthboxSpriteId].hMain_HealthBarSpriteId;
     status = GetMonData(GetBattlerMon(battler), MON_DATA_STATUS);
     if (IsOnPlayerSide(battler))
     {
@@ -1983,10 +2056,8 @@ static void UpdateStatusIconInHealthbox(u8 healthboxSpriteId)
         for (i = 0; i < 3; i++)
             CpuCopy32(statusGfxPtr, (void *)(OBJ_VRAM0 + (gSprites[healthboxSpriteId].oam.tileNum + tileNumAdder + i) * TILE_SIZE_4BPP), 32);
 
-        if (ShouldShowHealthbar(battler))
-            CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_1), (void *)(OBJ_VRAM0 + gSprites[healthBarSpriteId].oam.tileNum * TILE_SIZE_4BPP), 64);
-
         TryAddPokeballIconToHealthbox(healthboxSpriteId, TRUE);
+        RedrawHpBarForStatus(battler, healthboxSpriteId);
         return;
     }
 
@@ -1996,15 +2067,8 @@ static void UpdateStatusIconInHealthbox(u8 healthboxSpriteId)
     FillPalette(sStatusIconColors[statusPalId], OBJ_PLTT_OFFSET + pltAdder, PLTT_SIZEOF(1));
     CpuCopy16(&gPlttBufferUnfaded[OBJ_PLTT_OFFSET + pltAdder], (u16 *)OBJ_PLTT + pltAdder, PLTT_SIZEOF(1));
     CopyStatusPill((void *)(OBJ_VRAM0 + (gSprites[healthboxSpriteId].oam.tileNum + tileNumAdder) * TILE_SIZE_4BPP), pill, battler);
-    if ((!B_HP_PERCENTAGE_DISPLAY && !IsOnPlayerSide(battler)) || GetBattlerCoordsIndex(battler) == BATTLE_COORDS_DOUBLES)
-    {
-        if (!gBattleSpritesDataPtr->battlerData[battler].hpNumbersNoBars)
-        {
-            CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_0), (void *)(OBJ_VRAM0 + gSprites[healthBarSpriteId].oam.tileNum * TILE_SIZE_4BPP), 32);
-            CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_65), (void *)(OBJ_VRAM0 + (gSprites[healthBarSpriteId].oam.tileNum + 1) * TILE_SIZE_4BPP), 32);
-        }
-    }
-    TryAddPokeballIconToHealthbox(healthboxSpriteId, (B_HP_PERCENTAGE_DISPLAY && GetBattlerCoordsIndex(battler) == BATTLE_COORDS_SINGLES));
+    TryAddPokeballIconToHealthbox(healthboxSpriteId, TRUE);
+    RedrawHpBarForStatus(battler, healthboxSpriteId);
 }
 
 static void UpdateSafariBallsTextOnHealthbox(u8 healthboxSpriteId)
@@ -2123,8 +2187,6 @@ void UpdateHealthboxAttribute(u8 healthboxSpriteId, struct Pokemon *mon, u8 elem
     }
 }
 
-#define B_EXPBAR_PIXELS 64
-#define B_HEALTHBAR_PIXELS 48
 
 s32 MoveBattleBar(enum BattlerId battler, u8 healthboxSpriteId, u8 whichBar, u8 unused)
 {
@@ -2137,7 +2199,7 @@ s32 MoveBattleBar(enum BattlerId battler, u8 healthboxSpriteId, u8 whichBar, u8 
                     gBattleSpritesDataPtr->battleBars[battler].oldValue,
                     gBattleSpritesDataPtr->battleBars[battler].receivedValue,
                     &gBattleSpritesDataPtr->battleBars[battler].currValue,
-                    B_HEALTHBAR_PIXELS / 8, hpFraction);
+                    Tourmaline_GetHpBarPixels(battler) / 8, hpFraction);
     }
     else // exp bar
     {
@@ -2166,7 +2228,8 @@ s32 MoveBattleBar(enum BattlerId battler, u8 healthboxSpriteId, u8 whichBar, u8 
 
 static void MoveBattleBarGraphically(enum BattlerId battler, u8 whichBar)
 {
-    u8 array[8];
+    u8 array[B_HEALTHBAR_PIXELS / 8];
+    u32 barPixels = Tourmaline_GetHpBarPixels(battler);
     u8 level;
     u8 barElementId;
     u8 i;
@@ -2177,12 +2240,12 @@ static void MoveBattleBarGraphically(enum BattlerId battler, u8 whichBar)
     case HEALTH_BAR:
         if (B_HPBAR_COLOR_THRESHOLD < GEN_5)
         {
-            maxValue = B_HEALTHBAR_PIXELS;
+            maxValue = barPixels;
             currValue = CalcBarFilledPixels(gBattleSpritesDataPtr->battleBars[battler].maxValue,
                                 gBattleSpritesDataPtr->battleBars[battler].oldValue,
                                 gBattleSpritesDataPtr->battleBars[battler].receivedValue,
                                 &gBattleSpritesDataPtr->battleBars[battler].currValue,
-                                array, B_HEALTHBAR_PIXELS / 8);
+                                array, barPixels / 8);
         }
         else
         {
@@ -2190,15 +2253,16 @@ static void MoveBattleBarGraphically(enum BattlerId battler, u8 whichBar)
                                 gBattleSpritesDataPtr->battleBars[battler].oldValue,
                                 gBattleSpritesDataPtr->battleBars[battler].receivedValue,
                                 &gBattleSpritesDataPtr->battleBars[battler].currValue,
-                                array, B_HEALTHBAR_PIXELS / 8);
+                                array, barPixels / 8);
 
             maxValue = gBattleSpritesDataPtr->battleBars[battler].maxValue;
             currValue = gBattleSpritesDataPtr->battleBars[battler].currValue;
 
-            if (maxValue < B_HEALTHBAR_PIXELS)
+            if (maxValue < barPixels)
                 currValue = Q_24_8_TO_INT(currValue);
         }
 
+        Tourmaline_MoveRaidHpBar(battler, currValue, maxValue);
         switch (GetHPBarLevel(currValue, maxValue))
         {
         case HP_BAR_FULL:
@@ -2217,17 +2281,17 @@ static void MoveBattleBarGraphically(enum BattlerId battler, u8 whichBar)
             break;
         }
 
-        for (i = 0; i < 6; i++)
+        for (i = 0; i < (B_HEALTHBAR_PIXELS - barPixels) / 8; i++) // the place of the status
+            CpuFill32(0, (void *)(OBJ_VRAM0 + (gSprites[gSprites[gBattleSpritesDataPtr->battleBars[battler].healthboxSpriteId].hMain_HealthBarSpriteId].oam.tileNum + (i + 8) % 10) * TILE_SIZE_4BPP), 32);
+        for (i = 0; i < barPixels / 8; i++)
         {
             u8 healthbarSpriteId = gSprites[gBattleSpritesDataPtr->battleBars[battler].healthboxSpriteId].hMain_HealthBarSpriteId;
             u32 tile[8]; // Tourmaline: drawn here first, so a raid boss can get its phase marks
 
             CpuCopy32(GetHealthboxElementGfxPtr(barElementId) + array[i] * 32, tile, 32);
             Tourmaline_BossMarkHpBar(battler, i, (u8 *)tile);
-            if (i < 2)
-                CpuCopy32(tile, (void *)(OBJ_VRAM0 + (gSprites[healthbarSpriteId].oam.tileNum + 2 + i) * TILE_SIZE_4BPP), 32);
-            else
-                CpuCopy32(tile, (void *)(OBJ_VRAM0 + 64 + (i + gSprites[healthbarSpriteId].oam.tileNum) * TILE_SIZE_4BPP), 32);
+            // the last two tiles of the sprite are the first two of the bar
+            CpuCopy32(tile, (void *)(OBJ_VRAM0 + (gSprites[healthbarSpriteId].oam.tileNum + (i + (B_HEALTHBAR_PIXELS - barPixels) / 8 + 8) % 10) * TILE_SIZE_4BPP), 32);
         }
         break;
     case EXP_BAR:
@@ -2980,16 +3044,16 @@ static const struct SpriteSheet sSpriteSheet_MoveInfoWindow =
 
 #define LAST_USED_BALL_X_F    14
 #define LAST_USED_BALL_X_0    -14
-#define LAST_USED_BALL_Y      (IsDoubleBattle() ? 78 : 68)
-#define LAST_USED_BALL_Y_BNC  (IsDoubleBattle() ? 76 : 66)
+#define LAST_USED_BALL_Y      64
+#define LAST_USED_BALL_Y_BNC  62
 
 #define LAST_BALL_WIN_X_F       (LAST_USED_BALL_X_F - 0)
 #define LAST_BALL_WIN_X_0       (LAST_USED_BALL_X_0 - 0)
 #define LAST_USED_WIN_Y         (LAST_USED_BALL_Y - 8)
 #define BATTLE_SPRITE_HINT_X_F  LAST_BALL_WIN_X_F
 #define BATTLE_SPRITE_HINT_X_0  LAST_BALL_WIN_X_0
-#define BATTLE_SPRITE_HINT_Y_SINGLE 92
-#define BATTLE_SPRITE_HINT_Y_DOUBLE 102
+#define BATTLE_SPRITE_HINT_Y_SINGLE 88
+#define BATTLE_SPRITE_HINT_Y_DOUBLE 94
 
 #define sHide  data[0]
 #define sTimer  data[1]
@@ -3496,7 +3560,7 @@ static void Task_WeatherIndicatorHandler(u8 taskId)
     case INDICATOR_STATE_DRAW_SPRITE:
         LoadCompressedSpriteSheet(&sSpriteSheet_WeatherIndicator);
         LoadSpritePalette(&sSpritePalette_WeatherIndicator);
-        gTasks[taskId].tSpriteId = CreateSprite(&sSpriteTemplate_WeatherIndicator, 120, -8, 0);
+        gTasks[taskId].tSpriteId = CreateSprite(&sSpriteTemplate_WeatherIndicator, Tourmaline_IsRaidActive() ? 218 : 120, -8, 0); // Tourmaline: beside the display of a raid
         gTasks[taskId].tState++;
         if (gTasks[taskId].tSpriteId >= MAX_SPRITES)
             break;

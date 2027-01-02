@@ -28,34 +28,42 @@ enum
 // the colours of a button
 enum
 {
-    C_NONE,
-    C_PANEL,        // around the button
+    C_NONE,         // free: the battle shows through
+    C_LINE,         // the dark line around it
     C_EDGE,         // glows while the button is chosen
     C_LIGHT,
     C_BODY,
     C_LOW,
     C_TAB,          // behind the icon
+    C_TAB_LOW,
     C_TEXT,
     C_SHADOW,
     C_PP,
     C_SIGN,         // how well it works
-    C_SIGN_SHADOW,
     C_ICON,
     C_DETAIL,
 };
 
-#define PANEL_COLOR RGB(2, 3, 6)
+#define PANEL_COLOR RGB(3, 4, 8)
+#define BODY_COLOR  RGB(4, 5, 10)
 
 #define MOVE_WIN        B_WIN_MOVE_NAME_1
-#define CARD_TILES      15
+#define CARD_TILES      14
 #define CARD_WIDTH      (CARD_TILES * 8)
-#define MOVE_MAP_TOP    54
-#define ACTION_MAP_LEFT 14
-#define ACTION_MAP_TOP  34
+#define CARD_HEIGHT     24
+#define SLANT           6
+#define MENU_RIGHT      29  // the first free column behind the buttons. The chosen one stands one further to the left.
+#define MOVE_MAP_TOP    48
+#define ACTION_TILES    11
+#define ACTION_WIDTH    (ACTION_TILES * 8)
+#define ACTION_MAP_TOP  28
 
 // the palettes of the action menu. They are only used for other things when it is off the screen.
 static const u8 sActionPalettes[] = {6, 7, 14, 15};
 #define MOVE_PALETTE(slot) (10 + (slot))
+
+// Fight, Pokémon, Bag, Run from top to bottom. The cursor counts Fight, Bag, Pokémon, Run.
+static const u8 sActionRows[] = {0, 2, 1, 3};
 
 static const u16 sTypeColors[NUMBER_OF_MON_TYPES] =
 {
@@ -153,31 +161,26 @@ static void LoadButtonPalette(u32 palette, const struct ButtonLook *look, bool32
     static const u16 sPpColors[] = {RGB(28, 29, 31), RGB(31, 28, 9), RGB(31, 20, 8), RGB(31, 11, 10)};
     u16 pal[16] = {0};
     u32 color = look->color;
+    u32 body;
 
     if (look->off)
-        color = RGB(9, 10, 14);
-    if (!chosen)
-        color = Mix(color, PANEL_COLOR, 7);
+        color = RGB(10, 11, 15);
+    // dark buttons with a coloured tab. The chosen one takes the colour altogether.
+    body = chosen ? color : Mix(BODY_COLOR, color, 2);
 
-    pal[C_PANEL] = PANEL_COLOR;
-    pal[C_EDGE] = chosen ? RGB_WHITE : Mix(color, PANEL_COLOR, 9);
-    pal[C_LIGHT] = Mix(color, RGB_WHITE, chosen ? 5 : 2);
-    pal[C_BODY] = color;
-    pal[C_LOW] = Mix(color, RGB_BLACK, 3);
-    pal[C_TAB] = Mix(color, RGB_BLACK, chosen ? 7 : 6);
-    pal[C_SHADOW] = Mix(color, RGB_BLACK, 10);
-    pal[C_SIGN_SHADOW] = pal[C_SHADOW];
-    pal[C_TEXT] = look->off ? RGB(20, 21, 24) : RGB_WHITE;
-    pal[C_ICON] = chosen ? RGB_WHITE : Mix(RGB_WHITE, color, 4);
-    pal[C_DETAIL] = Mix(RGB_WHITE, color, chosen ? 2 : 4);
+    pal[C_LINE] = PANEL_COLOR;
+    pal[C_EDGE] = chosen ? RGB_WHITE : Mix(color, PANEL_COLOR, 8);
+    pal[C_LIGHT] = Mix(body, RGB_WHITE, chosen ? 5 : 2);
+    pal[C_BODY] = body;
+    pal[C_LOW] = Mix(body, RGB_BLACK, chosen ? 3 : 6);
+    pal[C_TAB] = chosen ? Mix(color, RGB_BLACK, 8) : color;
+    pal[C_TAB_LOW] = Mix(pal[C_TAB], RGB_BLACK, 4);
+    pal[C_SHADOW] = Mix(body, RGB_BLACK, 11);
+    pal[C_TEXT] = look->off ? RGB(19, 20, 23) : chosen ? RGB_WHITE : RGB(28, 29, 31);
+    pal[C_ICON] = RGB_WHITE;
+    pal[C_DETAIL] = chosen ? Mix(RGB_WHITE, color, 3) : RGB(19, 21, 26);
     pal[C_PP] = sPpColors[look->ppState];
-    pal[C_SIGN] = look->sign;
-    if (!chosen)
-    {
-        pal[C_TEXT] = Mix(pal[C_TEXT], color, 2);
-        pal[C_PP] = Mix(pal[C_PP], color, 2);
-        pal[C_SIGN] = Mix(pal[C_SIGN], color, 1);
-    }
+    pal[C_SIGN] = chosen ? Mix(look->sign, RGB_WHITE, 6) : look->sign;
     LoadPalette(pal, BG_PLTT_ID(palette), PLTT_SIZE_4BPP);
 }
 
@@ -198,30 +201,39 @@ static void DrawBits(u32 window, const u16 *rows, u32 size, u32 x, u32 y, u32 co
     }
 }
 
-static void DrawButton(u32 window, u32 x, u32 y, u32 w, u32 icon)
+static void Row(u32 window, u32 x, u32 end, u32 y, u32 color)
 {
-    const u32 h = 24, tab = 17;
+    if (end > x)
+        FillWindowPixelRect(window, PIXEL_FILL(color), x, y, end - x, 1);
+}
 
-    FillWindowPixelRect(window, PIXEL_FILL(C_PANEL), x, y, w, h);
-    x += 1, w -= 2;
-    // the edge, with round corners
-    FillWindowPixelRect(window, PIXEL_FILL(C_EDGE), x + 2, y + 1, w - 4, h - 2);
-    FillWindowPixelRect(window, PIXEL_FILL(C_EDGE), x + 1, y + 2, w - 2, h - 4);
-    FillWindowPixelRect(window, PIXEL_FILL(C_EDGE), x, y + 3, w, h - 6);
-    // the body
-    FillWindowPixelRect(window, PIXEL_FILL(C_BODY), x + 2, y + 2, w - 4, h - 4);
-    FillWindowPixelRect(window, PIXEL_FILL(C_BODY), x + 1, y + 3, w - 2, h - 6);
-    FillWindowPixelRect(window, PIXEL_FILL(C_LIGHT), x + 2, y + 2, w - 4, 1);
-    FillWindowPixelRect(window, PIXEL_FILL(C_LOW), x + 1, y + 13, w - 2, h - 16);
-    FillWindowPixelRect(window, PIXEL_FILL(C_LOW), x + 2, y + h - 3, w - 4, 1);
-    // the icon stands on a slanted tab
-    for (u32 v = 2; v < h - 2; v++)
+// A leaning button: its left and right ends go from top right to bottom left.
+static void DrawButton(u32 window, u32 y, u32 w, u32 icon)
+{
+    const u32 h = CARD_HEIGHT - 1, tab = 20;
+
+    FillWindowPixelRect(window, PIXEL_FILL(C_NONE), 0, y, w, CARD_HEIGHT);
+    for (u32 v = 0; v < h; v++)
     {
-        u32 left = (v == 2 || v == h - 3) ? 2 : 1;
-        FillWindowPixelRect(window, PIXEL_FILL(C_TAB), x + left, y + v, tab + 3 - v / 4 - left, 1);
+        u32 left = (h - 1 - v) * SLANT / (h - 1);
+        u32 right = left + w - SLANT;
+        bool32 rim = (v == 1 || v == h - 2);
+
+        if (v == 0 || v == h - 1)
+        {
+            Row(window, left + 1, right - 1, y + v, C_LINE);
+            continue;
+        }
+        Row(window, left, right, y + v, C_LINE);
+        Row(window, left + 1, right - 1, y + v, C_EDGE);
+        if (rim)
+            continue;
+        Row(window, left + 2, left + tab, y + v, v < h / 2 ? C_TAB : C_TAB_LOW);
+        Row(window, left + tab, left + tab + 1, y + v, C_EDGE);
+        Row(window, left + tab + 1, right - 2, y + v, v == 2 ? C_LIGHT : v < h / 2 + 1 ? C_BODY : C_LOW);
     }
-    DrawBits(window, sBattleIcons[icon], 12, x + 3, y + 7, C_SHADOW);
-    DrawBits(window, sBattleIcons[icon], 12, x + 3, y + 6, C_ICON);
+    DrawBits(window, sBattleIcons[icon], 12, 8, y + 7, C_SHADOW);
+    DrawBits(window, sBattleIcons[icon], 12, 8, y + 6, C_ICON);
 }
 
 static void Print(u32 window, u32 font, u32 x, u32 y, u32 color, const u8 *text)
@@ -233,46 +245,56 @@ static void Print(u32 window, u32 font, u32 x, u32 y, u32 color, const u8 *text)
 
 // ---------------------------------------------------------------------------- fight, bag, ...
 
+static void PlaceButton(u32 window, u32 row, u32 tiles, u32 top, u32 palette, bool32 chosen)
+{
+    u32 tile = GetWindowAttribute(window, WINDOW_BASE_BLOCK) + row * 3 * tiles;
+    u32 left = MENU_RIGHT - tiles;
+
+    FillBgTilemapBufferRect_Palette0(0, 0, left - 1, top + row * 3, tiles + 1, 3);
+    for (u32 i = 0; i < 3; i++)
+        WriteSequenceToBgTilemapBuffer(0, tile + i * tiles, chosen ? left - 1 : left, top + row * 3 + i, tiles, 1, palette, 1);
+    CopyBgTilemapBufferToVram(0);
+}
+
+u32 Tourmaline_MoveActionCursor(u32 slot, s32 step)
+{
+    u32 row = (sActionRows[slot] + 4 + step) % 4;
+
+    return sActionRows[row]; // the table is its own inverse
+}
+
+u32 Tourmaline_MoveMoveCursor(u32 slot, s32 step, u32 count)
+{
+    return count == 0 ? 0 : (slot + count + step) % count;
+}
+
 void Tourmaline_SetActionCursor(u32 slot, bool32 chosen)
 {
     struct ButtonLook look = {.color = sActionButtons[sActionSet][slot].color};
 
     LoadButtonPalette(sActionPalettes[slot], &look, chosen);
+    PlaceButton(B_WIN_ACTION_MENU, sActionRows[slot], ACTION_TILES, ACTION_MAP_TOP, sActionPalettes[slot], chosen);
 }
 
 void Tourmaline_DrawActionMenu(enum TmActionSet set)
 {
-    u32 tile = GetWindowAttribute(B_WIN_ACTION_MENU, WINDOW_BASE_BLOCK);
-
     sActionSet = set;
+    ClearWindowTilemap(B_WIN_ACTION_PROMPT);
     for (u32 i = 0; i < 4; i++)
     {
         const struct ActionButton *button = &sActionButtons[set][i];
         const u8 *name = TM_TEXT(button->en, button->de);
-        u32 x = (i & 1) * 64, y = (i >> 1) * 24;
-        u32 font = GetFontIdToFit(name, FONT_NARROW, 0, 41);
+        u32 y = sActionRows[i] * CARD_HEIGHT;
+        u32 font = GetFontIdToFit(name, FONT_NORMAL, 0, 52);
 
-        DrawButton(B_WIN_ACTION_MENU, x, y, 64, button->icon);
-        Print(B_WIN_ACTION_MENU, font, x + 21, y + 4, C_TEXT, name);
-        for (u32 row = 0; row < 3; row++)
-            WriteSequenceToBgTilemapBuffer(0, tile + (i & 1) * 8 + ((i >> 1) * 3 + row) * 16,
-                                           ACTION_MAP_LEFT + (i & 1) * 8, ACTION_MAP_TOP + (i >> 1) * 3 + row, 8, 1, sActionPalettes[i], 1);
+        DrawButton(B_WIN_ACTION_MENU, y, ACTION_WIDTH, button->icon);
+        Print(B_WIN_ACTION_MENU, font, 29, y + 4, C_TEXT, name);
         Tourmaline_SetActionCursor(i, FALSE);
     }
     CopyWindowToVram(B_WIN_ACTION_MENU, COPYWIN_GFX);
-    CopyBgTilemapBufferToVram(0);
 }
 
 // ------------------------------------------------------------------------------------- moves
-
-static void ShowCard(u32 slot, u32 width)
-{
-    u32 tile = GetWindowAttribute(MOVE_WIN, WINDOW_BASE_BLOCK);
-
-    for (u32 row = 0; row < 3; row++)
-        WriteSequenceToBgTilemapBuffer(0, tile + (slot & 1) * CARD_TILES + ((slot >> 1) * 3 + row) * CARD_TILES * 2,
-                                       (slot & 1) * CARD_TILES, MOVE_MAP_TOP + (slot >> 1) * 3 + row, width, 1, MOVE_PALETTE(slot), 1);
-}
 
 static void SetLook(u32 slot, const struct TmMoveCard *card)
 {
@@ -291,68 +313,81 @@ static void SetLook(u32 slot, const struct TmMoveCard *card)
         look->ppState = 0;
 }
 
-static void DrawCard(u32 x, u32 y, u32 w, const struct TmMoveCard *card)
+static const u8 *const sSignTexts[][2] =
+{
+    [EFFECTIVENESS_CANNOT_VIEW]         = {COMPOUND_STRING("Unknown"), COMPOUND_STRING("Unbekannt")},
+    [EFFECTIVENESS_NO_EFFECT]           = {COMPOUND_STRING("No effect"), COMPOUND_STRING("Wirkungslos")},
+    [EFFECTIVENESS_MOSTLY_INEFFECTIVE]  = {COMPOUND_STRING("Very weak"), COMPOUND_STRING("Sehr schwach")},
+    [EFFECTIVENESS_NOT_VERY_EFFECTIVE]  = {COMPOUND_STRING("Weak"), COMPOUND_STRING("Schwach")},
+    [EFFECTIVENESS_NORMAL]              = {COMPOUND_STRING("Effective"), COMPOUND_STRING("Effektiv")},
+    [EFFECTIVENESS_SUPER_EFFECTIVE]     = {COMPOUND_STRING("Strong"), COMPOUND_STRING("Sehr effektiv")},
+    [EFFECTIVENESS_EXTREMELY_EFFECTIVE] = {COMPOUND_STRING("Very strong"), COMPOUND_STRING("Extrem effektiv")},
+};
+
+static void DrawCard(u32 y, const struct TmMoveCard *card)
 {
     u8 text[16];
-    u32 right = x + w - 6;
+    static const u8 sText_Status[] = _("Status");
+    const u8 *sign = card->status ? sText_Status : TM_TEXT(sSignTexts[card->effect][0], sSignTexts[card->effect][1]);
 
-    DrawButton(MOVE_WIN, x, y, w, card->type);
-    if (card->effect != EFFECTIVENESS_CANNOT_VIEW)
-    {
-        const u16 *sign = sEffectSigns[card->effect - EFFECTIVENESS_NO_EFFECT];
-        DrawBits(MOVE_WIN, sign, 10, right - 9, y + 4, C_SIGN_SHADOW);
-        DrawBits(MOVE_WIN, sign, 10, right - 9, y + 3, C_SIGN);
-    }
-    Print(MOVE_WIN, GetFontIdToFit(card->name, FONT_NARROW, 0, w - 38), x + 21, y, C_TEXT, card->name);
-    Print(MOVE_WIN, FONT_SMALL, x + 21, y + 10, C_DETAIL, gTypesInfo[card->type].name);
+    DrawButton(MOVE_WIN, y, CARD_WIDTH, card->type);
+    Print(MOVE_WIN, GetFontIdToFit(card->name, FONT_NARROW, 0, CARD_WIDTH - 32), 29, y, C_TEXT, card->name);
+    Print(MOVE_WIN, GetFontIdToFit(sign, FONT_SMALL, 0, 48), 27, y + 9, C_SIGN, sign);
     if (!card->hidePp)
     {
         u8 *end = ConvertIntToDecimalStringN(text, card->pp, STR_CONV_MODE_LEFT_ALIGN, 2);
 
         *end++ = CHAR_SLASH;
         ConvertIntToDecimalStringN(end, card->maxPp, STR_CONV_MODE_LEFT_ALIGN, 2);
-        Print(MOVE_WIN, FONT_SMALL, right - GetStringWidth(FONT_SMALL, text, 0), y + 10, C_PP, text);
+        Print(MOVE_WIN, FONT_SMALL, CARD_WIDTH - 8 - GetStringWidth(FONT_SMALL, text, 0), y + 9, C_PP, text);
     }
 }
 
 void Tourmaline_DrawMoveCard(u32 slot, const struct TmMoveCard *card)
 {
-    u32 x = (slot & 1) * CARD_WIDTH, y = (slot >> 1) * 24;
+    u32 y = slot * CARD_HEIGHT;
 
     if (card != NULL)
     {
         SetLook(slot, card);
-        DrawCard(x, y, CARD_WIDTH, card);
+        DrawCard(y, card);
     }
     else
     {
-        // an empty place: only the outline
+        // an empty place: only a thin dark strip
         memset(&sMoveLooks[slot], 0, sizeof(sMoveLooks[slot]));
         sMoveLooks[slot].off = TRUE;
-        FillWindowPixelRect(MOVE_WIN, PIXEL_FILL(C_PANEL), x, y, CARD_WIDTH, 24);
-        FillWindowPixelRect(MOVE_WIN, PIXEL_FILL(C_TAB), x + 2, y + 2, CARD_WIDTH - 4, 20);
-        FillWindowPixelRect(MOVE_WIN, PIXEL_FILL(C_PANEL), x + 3, y + 3, CARD_WIDTH - 6, 18);
-        FillWindowPixelRect(MOVE_WIN, PIXEL_FILL(C_TAB), x + CARD_WIDTH / 2 - 4, y + 11, 8, 2);
+        FillWindowPixelRect(MOVE_WIN, PIXEL_FILL(C_NONE), 0, y, CARD_WIDTH, CARD_HEIGHT);
+        for (u32 v = 1; v < CARD_HEIGHT - 2; v++)
+        {
+            u32 left = (CARD_HEIGHT - 2 - v) * SLANT / (CARD_HEIGHT - 2);
+            Row(MOVE_WIN, left, left + CARD_WIDTH - SLANT, y + v, C_LINE);
+        }
+        FillWindowPixelRect(MOVE_WIN, PIXEL_FILL(C_TAB), CARD_WIDTH / 2 - 4, y + 11, 8, 1);
     }
     Tourmaline_SetMoveCursor(slot, FALSE);
-    ShowCard(slot, CARD_TILES);
 }
 
-// one big button for a Z-Move, what it does stands below
+// one button for a Z-Move, what it does stands below
 void Tourmaline_DrawWideMoveCard(const struct TmMoveCard *card, const u8 *info)
 {
-    struct ButtonLook below = {.color = RGB(7, 9, 15)};
+    struct TmMoveCard below = {.name = info, .type = card->type, .hidePp = TRUE};
 
+    for (u32 i = 0; i < 4; i++)
+        FillBgTilemapBufferRect_Palette0(0, 0, MENU_RIGHT - CARD_TILES - 1, MOVE_MAP_TOP + i * 3, CARD_TILES + 1, 3);
     SetLook(0, card);
-    DrawCard(0, 0, CARD_WIDTH * 2, card);
-    LoadButtonPalette(MOVE_PALETTE(0), &sMoveLooks[0], TRUE);
-    ShowCard(0, CARD_TILES * 2);
+    DrawCard(0, card);
+    Tourmaline_SetMoveCursor(0, TRUE);
 
-    sMoveLooks[2] = below;
-    LoadButtonPalette(MOVE_PALETTE(2), &below, FALSE);
-    FillWindowPixelRect(MOVE_WIN, PIXEL_FILL(C_PANEL), 0, 24, CARD_WIDTH * 2, 24);
-    Print(MOVE_WIN, GetFontIdToFit(info, FONT_NORMAL, 0, 216), 12, 28, C_TEXT, info);
-    ShowCard(2, CARD_TILES * 2);
+    SetLook(1, &below);
+    FillWindowPixelRect(MOVE_WIN, PIXEL_FILL(C_NONE), 0, CARD_HEIGHT, CARD_WIDTH, CARD_HEIGHT);
+    for (u32 v = 1; v < CARD_HEIGHT - 2; v++)
+    {
+        u32 left = (CARD_HEIGHT - 2 - v) * SLANT / (CARD_HEIGHT - 2);
+        Row(MOVE_WIN, left, left + CARD_WIDTH - SLANT, CARD_HEIGHT + v, C_LINE);
+    }
+    Print(MOVE_WIN, GetFontIdToFit(info, FONT_NARROW, 0, CARD_WIDTH - 20), 10, CARD_HEIGHT + 4, C_TEXT, info);
+    Tourmaline_SetMoveCursor(1, FALSE);
     Tourmaline_ShowMoveCards();
 }
 
@@ -365,6 +400,7 @@ void Tourmaline_ShowMoveCards(void)
 void Tourmaline_SetMoveCursor(u32 slot, bool32 chosen)
 {
     LoadButtonPalette(MOVE_PALETTE(slot), &sMoveLooks[slot], chosen);
+    PlaceButton(MOVE_WIN, slot, CARD_TILES, MOVE_MAP_TOP, MOVE_PALETTE(slot), chosen);
 }
 
 // The edge of the chosen button swings between white and the colour of the button.

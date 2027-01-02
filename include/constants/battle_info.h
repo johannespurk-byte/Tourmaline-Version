@@ -154,8 +154,8 @@ enum CursorDirection
 #define TAG_STATUS_ICONS                1202
 
 #define HEALTHBOX_GFX_HP_BAR_GREEN      3
-#define HEALTHBOX_GFX_HP_BAR_YELLOW     50
-#define HEALTHBOX_GFX_HP_BAR_RED        59
+#define HEALTHBOX_GFX_HP_BAR_YELLOW     53
+#define HEALTHBOX_GFX_HP_BAR_RED        62
 
 enum
 {

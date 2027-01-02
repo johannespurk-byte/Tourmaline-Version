@@ -36,7 +36,9 @@ EWRAM_DATA struct RaidLoot gTmRaidLoot = {0};
 #define CARD_HEIGHT     41
 #define FACTS_Y         93
 #define INFO_Y          112
-#define FRAMES_PER_CARD 11
+#define FRAMES_PER_CARD 13
+#define FLIP_FRAMES     8
+#define STAMP_FRAMES    8
 #define TAG_ICON        0x6A00
 
 enum { RARE_NORMAL, RARE_GOOD, RARE_VERY, RARE_FIRST };
@@ -50,6 +52,8 @@ struct RewardScreen
     u8 shown;               // rewards that have already appeared
     u8 page;
     u8 cursor;              // the chosen reward
+    u8 flip;                // frames until the newest card has turned over
+    u8 stamp;               // frames until the seal has landed
     bool8 ranked;           // the rank has been shown
     u8 icons[PAGE];         // sprite ids
 };
@@ -131,6 +135,14 @@ static void DrawRank(void) // a seal on the stage
     static const u8 sColors[] = { [RANK_C] = UC_GREY, [RANK_B] = UC_GREEN, [RANK_A] = UC_BLUE, [RANK_S] = UC_GOLD };
     u32 rank = GetRank(), x, y;
 
+    if (sScreen->stamp != 0) // it comes down onto the stage
+    {
+        s32 size = 40 + sScreen->stamp * 7;
+
+        UiKit_Gem(20 - size / 2, 90 - size / 2, size, UC_CLEAR, sColors[rank]);
+        UiKit_Gem(22 - size / 2, 92 - size / 2, size - 4, UC_CLEAR, UC_WHITE);
+        return;
+    }
     UiKit_Gem(0, 70, 40, UC_DEEP, UC_DEEP);
     UiKit_Gem(2, 72, 36, sColors[rank], UC_WHITE);
     UiKit_Gem(6, 76, 28, UC_DEEP, sColors[rank]);
@@ -192,6 +204,14 @@ static void DrawCard(u32 index)
     s32 x = CARD_X(place), y = CARD_Y(place);
     u8 str[16];
 
+    if (index + 1 == sScreen->shown && sScreen->flip != 0) // it turns over: first the back becomes narrow, then the front wide
+    {
+        s32 half = FLIP_FRAMES / 2, width = max(5, abs(sScreen->flip - half) * CARD_WIDTH / half);
+        bool32 back = sScreen->flip > half;
+
+        UiKit_Card(x + (CARD_WIDTH - width) / 2, y - 1, width, CARD_HEIGHT + 2, back ? UC_ACCENT2 : UC_CARD2, back ? UC_BORDER : UC_WHITE);
+        return;
+    }
     if (index >= sScreen->shown) // its back
     {
         UiKit_Card(x, y, CARD_WIDTH, CARD_HEIGHT, UC_ACCENT2, UC_BORDER);
@@ -266,6 +286,12 @@ static void SpriteCB_Pop(struct Sprite *sprite) // an icon jumps up and falls on
 {
     static const s8 sHeights[] = {0, 2, 4, 4, 3, 0, -4, -8, -10, -9, -6, 0};
 
+    if (sprite->data[1] != 0) // the card is still turning
+    {
+        sprite->data[1]--;
+        return;
+    }
+    sprite->invisible = FALSE;
     if (sprite->data[0] != 0)
         sprite->data[0]--;
     sprite->y2 = sHeights[sprite->data[0]];
@@ -295,6 +321,8 @@ static void ShowReward(void)
     if (icon != MAX_SPRITES)
     {
         gSprites[icon].data[0] = 11;
+        gSprites[icon].data[1] = FLIP_FRAMES;
+        gSprites[icon].invisible = TRUE;
         gSprites[icon].oam.priority = 0;
     }
     sScreen->icons[place] = icon;
@@ -330,11 +358,18 @@ static void Reveal(void)
 {
     bool32 all = JOY_NEW(A_BUTTON | B_BUTTON) != 0;
 
+    if (sScreen->flip != 0)
+    {
+        sScreen->flip--;
+        Draw();
+    }
+
     if (sScreen->shown < PageEnd() && (all || sScreen->timer++ % FRAMES_PER_CARD == 0))
     {
         do
             ShowReward();
         while (all && sScreen->shown < PageEnd());
+        sScreen->flip = all ? 0 : FLIP_FRAMES;
         switch (GetRarity(sScreen->cursor))
         {
         case RARE_VERY:
@@ -394,15 +429,35 @@ static void CB2_Rewards(void)
         Reveal();
         break;
     case STATE_RANK:
+        if (sScreen->flip != 0)
+        {
+            sScreen->flip--;
+            Draw();
+        }
         if (++sScreen->timer < 20)
             break;
-        sScreen->ranked = TRUE;
+        if (!sScreen->ranked)
+        {
+            sScreen->ranked = TRUE;
+            sScreen->stamp = STAMP_FRAMES;
+        }
+        if (--sScreen->stamp != 0)
+        {
+            Draw();
+            break;
+        }
+        UiKit_Shake(12);
         sScreen->state = STATE_WAIT;
         PlaySE(SE_TM_RAID_RANK);
         RaidScreen_ShowStars(4 + 3 * GetRank());
         Draw();
         break;
     case STATE_WAIT:
+        if (sScreen->flip != 0)
+        {
+            sScreen->flip--;
+            Draw();
+        }
         Choose();
         if (!JOY_NEW(A_BUTTON | B_BUTTON))
             break;

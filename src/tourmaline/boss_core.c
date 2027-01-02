@@ -340,14 +340,24 @@ u16 Tourmaline_GetBossAuraColor(void)
     return IsTotem() ? RGB(31, 22, 6) : RGB(31, 10, 22);
 }
 
-// battle_bg.c: the text box and the menus take on the colour of the aura
+// battle_bg.c: the edges of the text box (palette 0) and of the menus (1) take on the colour of the aura
 void Tourmaline_BossTintPalettes(u32 firstPalette, u32 numPalettes)
 {
+    static const u16 sEdges[2] = {0x3F00, 0x260C}; // one bit for each colour
+    u32 i, palette;
+
     if (!gTmBoss.active)
         return;
-    BlendPalette(BG_PLTT_ID(firstPalette), numPalettes * 16, 5, Tourmaline_GetBossAuraColor());
-    CpuCopy16(&gPlttBufferFaded[BG_PLTT_ID(firstPalette)], &gPlttBufferUnfaded[BG_PLTT_ID(firstPalette)],
-              PLTT_SIZEOF(numPalettes * 16));
+    for (palette = firstPalette; palette < firstPalette + numPalettes; palette++)
+    {
+        for (i = 0; i < 16; i++)
+        {
+            if (!(sEdges[palette] & (1 << i)))
+                continue;
+            BlendPalette(BG_PLTT_ID(palette) + i, 1, 11, Tourmaline_GetBossAuraColor());
+            gPlttBufferUnfaded[BG_PLTT_ID(palette) + i] = gPlttBufferFaded[BG_PLTT_ID(palette) + i];
+        }
+    }
 }
 
 // battle_bg.c: a terrain colours the arena instead of replacing it
@@ -384,14 +394,14 @@ static void SetTilePixel(u8 *tile, u32 x, u32 y, u32 color)
 #define SHIELD_COLOR 1
 void Tourmaline_BossMarkHpBar(u32 battler, u32 tileId, u8 *tile)
 {
-    u32 i, x, y;
+    u32 i, x, y, width = Tourmaline_GetHpBarPixels(battler);
 
     if (!gTmBoss.active || gTmBoss.catching || battler != BossBattler())
         return;
     for (i = 0; i < MAX_BOSS_STAGES; i++)
     {
         const struct BossStage *stage = &gTmBoss.data->stages[i];
-        u32 px = stage->belowHp * 48 / 100;
+        u32 px = stage->belowHp * width / 100;
 
         if (gTmBoss.stagesDone & (1 << i))
             continue;
@@ -408,9 +418,9 @@ void Tourmaline_BossMarkHpBar(u32 battler, u32 tileId, u8 *tile)
     {
         u32 px = tileId * 8 + x;
         u32 hits = max(1, gTmBoss.shieldMaxHits);
-        u32 piece = px * hits / 48;
+        u32 piece = px * hits / width;
 
-        if (gTmBoss.shieldMaxHits != 0 && (piece >= gTmBoss.shieldHits || (px + 1) * hits / 48 != piece))
+        if (gTmBoss.shieldMaxHits != 0 && (piece >= gTmBoss.shieldHits || (px + 1) * hits / width != piece))
             continue;
         SetTilePixel(tile, x, 2, SHIELD_COLOR);
         SetTilePixel(tile, x, 3, SHIELD_COLOR);

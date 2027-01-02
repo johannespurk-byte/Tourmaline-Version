@@ -37,6 +37,8 @@ static EWRAM_DATA bool8 sTypesLoaded = FALSE;
 static EWRAM_DATA bool8 sKeepTasks = FALSE;
 static EWRAM_DATA bool8 sHoldSprites = FALSE; // the old picture stays until the new one is complete
 static EWRAM_DATA bool8 sPicIsPlayer = FALSE;
+static EWRAM_DATA u8 sFly = 0;      // the canvas flies in, its lines one after the other; 0 = it is there
+static EWRAM_DATA u8 sShake = 0;
 static EWRAM_DATA u16 sPic = 0; // its sprite + 1; 0 = none
 
 const struct UiTheme gUiTheme_Mint = {RGB(6, 30, 20), RGB(0, 17, 17)};
@@ -173,6 +175,59 @@ void UiKit_SetColor(u32 color, u16 value)
     LoadPalette(&value, BG_PLTT_ID(15) + color, sizeof(value));
 }
 
+// ---------------------------------------------------------------- the canvas flies in
+
+#define FLY_FRAMES 22
+#define FLY_WAY    72
+
+// every line has its own place, written by a DMA in each HBlank. The upper lines arrive first.
+static s32 GetFlyPlace(s32 y)
+{
+    s32 rest = sFly - 1 - 7 + max(0, min(y, DISPLAY_HEIGHT - 1)) / 8 * 8 * 7 / DISPLAY_HEIGHT;
+
+    rest = max(0, min(14, rest));
+    return rest * rest * FLY_WAY / (14 * 14);
+}
+
+static void PrepareFly(void)
+{
+    u32 y;
+    u16 *lines = gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer];
+
+    for (y = 0; y < DISPLAY_HEIGHT; y++)
+        lines[y] = -GetFlyPlace(y);
+}
+
+// the sprites come along with the lines they stand on
+static void MoveSprites(s32 way)
+{
+    u32 i;
+
+    for (i = 0; sFly != 0 && i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse)
+            gSprites[i].x2 += way * GetFlyPlace(gSprites[i].y);
+    }
+}
+
+static void StartFly(void)
+{
+    static const struct ScanlineEffectParams sParams = {&REG_BG0HOFS, SCANLINE_EFFECT_DMACNT_16BIT, 1, 0};
+
+    sFly = FLY_FRAMES;
+    ScanlineEffect_Clear();
+    PrepareFly();
+    gScanlineEffect.srcBuffer = 1;
+    PrepareFly();
+    gScanlineEffect.srcBuffer = 0;
+    ScanlineEffect_SetParams(sParams);
+}
+
+void UiKit_Shake(u32 frames)
+{
+    sShake = frames;
+}
+
 // ---------------------------------------------------------------- opening and closing
 
 void UiKit_VBlank(void)
@@ -183,6 +238,11 @@ void UiKit_VBlank(void)
         ProcessSpriteCopyRequests();
         TransferPlttBuffer();
     }
+    if (sFly != 0)
+        ScanlineEffect_InitHBlankDmaTransfer();
+    else
+        SetGpuReg(REG_OFFSET_BG0HOFS, 0);
+    SetGpuReg(REG_OFFSET_BG0VOFS, sShake == 0 ? 0 : (sShake & 2 ? sShake / 3 + 1 : 512 - sShake / 3 - 1) % 512);
     SetGpuReg(REG_OFFSET_BG2HOFS, sScroll / 4);
     SetGpuReg(REG_OFFSET_BG2VOFS, (512 - sScroll / 6 % 512) % 512);
 }
@@ -208,6 +268,7 @@ static void OpenScreen(const struct UiTheme *theme)
     sTypesLoaded = FALSE;
     sPic = 0;
     sScroll = 0;
+    sFly = sShake = 0;
 
     ResetBgsAndClearDma3BusyFlags(0);
     InitBgsFromTemplates(0, sBgTemplates, ARRAY_COUNT(sBgTemplates));
@@ -258,16 +319,28 @@ void UiKit_Show(void)
     SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG2 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG0 | BLDCNT_TGT2_BG2 | BLDCNT_TGT2_BG3);
     SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(3, 14));
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+    StartFly();
     SetVBlankCallback(UiKit_VBlank);
 }
 
 void UiKit_Frame(void)
 {
     sScroll++;
+    if (sShake != 0)
+        sShake--;
+    if (sFly != 0)
+    {
+        if (--sFly == 0)
+            ScanlineEffect_Stop();
+        else
+            PrepareFly();
+    }
     RunTasks();
     RunTextPrinters();
     AnimateSprites();
+    MoveSprites(1);
     BuildOamBuffer();
+    MoveSprites(-1);
     sHoldSprites = FALSE;
     DoScheduledBgTilemapCopiesToVram();
     UpdatePaletteFade();
@@ -281,6 +354,8 @@ void UiKit_FadeOut(void)
 void UiKit_Close(void)
 {
     SetVBlankCallback(NULL);
+    ScanlineEffect_Stop();
+    sFly = 0;
     if (!sKeepTasks)
         ResetTasks();
     UiKit_ResetSprites();

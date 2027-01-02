@@ -54,7 +54,7 @@
 #include "pokedex.h"
 #include "test/battle.h"
 
-#define MOVE_DESCRIPTION_X_Y 0, 46, 29, 53 // the frame around B_WIN_MOVE_DESCRIPTION
+#define MOVE_DESCRIPTION_X_Y 0, 41, 14, 53 // the frame around B_WIN_MOVE_DESCRIPTION
 
 static void PlayerHandleLoadMonSprite(enum BattlerId battler);
 static void PlayerHandleDrawTrainerPic(enum BattlerId battler);
@@ -348,45 +348,12 @@ static void HandleInputChooseAction(enum BattlerId battler)
         }
         BtlController_Complete(battler);
     }
-    else if (JOY_NEW(DPAD_LEFT))
+    else if (JOY_NEW(DPAD_UP) || JOY_NEW(DPAD_DOWN))
     {
-        if (gActionSelectionCursor[battler] & 1) // if is B_ACTION_USE_ITEM or B_ACTION_RUN
-        {
-            PlaySE(SE_TM_CURSOR);
-            ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
-            gActionSelectionCursor[battler] ^= 1;
-            ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
-        }
-    }
-    else if (JOY_NEW(DPAD_RIGHT))
-    {
-        if (!(gActionSelectionCursor[battler] & 1)) // if is B_ACTION_USE_MOVE or B_ACTION_SWITCH
-        {
-            PlaySE(SE_TM_CURSOR);
-            ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
-            gActionSelectionCursor[battler] ^= 1;
-            ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
-        }
-    }
-    else if (JOY_NEW(DPAD_UP))
-    {
-        if (gActionSelectionCursor[battler] & 2) // if is B_ACTION_SWITCH or B_ACTION_RUN
-        {
-            PlaySE(SE_TM_CURSOR);
-            ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
-            gActionSelectionCursor[battler] ^= 2;
-            ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
-        }
-    }
-    else if (JOY_NEW(DPAD_DOWN))
-    {
-        if (!(gActionSelectionCursor[battler] & 2)) // if is B_ACTION_USE_MOVE or B_ACTION_USE_ITEM
-        {
-            PlaySE(SE_TM_CURSOR);
-            ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
-            gActionSelectionCursor[battler] ^= 2;
-            ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
-        }
+        PlaySE(SE_TM_CURSOR);
+        ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
+        gActionSelectionCursor[battler] = Tourmaline_MoveActionCursor(gActionSelectionCursor[battler], JOY_NEW(DPAD_UP) ? -1 : 1);
+        ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
     }
     else if (JOY_NEW(B_BUTTON) || gPlayerDpadHoldFrames > 59)
     {
@@ -841,55 +808,14 @@ void HandleInputChooseMove(enum BattlerId battler)
             TryToHideMoveInfoWindow();
         }
     }
-    else if (JOY_NEW(DPAD_LEFT) && !gBattleStruct->zmove.viewing)
+    else if ((JOY_NEW(DPAD_UP) || JOY_NEW(DPAD_DOWN)) && !gBattleStruct->zmove.viewing && gNumberOfMovesToChoose > 1)
     {
-        if (gMoveSelectionCursor[battler] & 1)
-        {
-            MoveSelectionDestroyCursorAt(gMoveSelectionCursor[battler]);
-            gMoveSelectionCursor[battler] ^= 1;
-            PlaySE(SE_TM_CURSOR);
-            MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 0);
-            TryMoveSelectionDisplayMoveDescription(battler);
-            TryChangeZTrigger(battler, gMoveSelectionCursor[battler]);
-        }
-    }
-    else if (JOY_NEW(DPAD_RIGHT) && !gBattleStruct->zmove.viewing)
-    {
-        if (!(gMoveSelectionCursor[battler] & 1)
-         && (gMoveSelectionCursor[battler] ^ 1) < gNumberOfMovesToChoose)
-        {
-            MoveSelectionDestroyCursorAt(gMoveSelectionCursor[battler]);
-            gMoveSelectionCursor[battler] ^= 1;
-            PlaySE(SE_TM_CURSOR);
-            MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 0);
-            TryMoveSelectionDisplayMoveDescription(battler);
-            TryChangeZTrigger(battler, gMoveSelectionCursor[battler]);
-        }
-    }
-    else if (JOY_NEW(DPAD_UP) && !gBattleStruct->zmove.viewing)
-    {
-        if (gMoveSelectionCursor[battler] & 2)
-        {
-            MoveSelectionDestroyCursorAt(gMoveSelectionCursor[battler]);
-            gMoveSelectionCursor[battler] ^= 2;
-            PlaySE(SE_TM_CURSOR);
-            MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 0);
-            TryMoveSelectionDisplayMoveDescription(battler);
-            TryChangeZTrigger(battler, gMoveSelectionCursor[battler]);
-        }
-    }
-    else if (JOY_NEW(DPAD_DOWN) && !gBattleStruct->zmove.viewing)
-    {
-        if (!(gMoveSelectionCursor[battler] & 2)
-         && (gMoveSelectionCursor[battler] ^ 2) < gNumberOfMovesToChoose)
-        {
-            MoveSelectionDestroyCursorAt(gMoveSelectionCursor[battler]);
-            gMoveSelectionCursor[battler] ^= 2;
-            PlaySE(SE_TM_CURSOR);
-            MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 0);
-            TryMoveSelectionDisplayMoveDescription(battler);
-            TryChangeZTrigger(battler, gMoveSelectionCursor[battler]);
-        }
+        MoveSelectionDestroyCursorAt(gMoveSelectionCursor[battler]);
+        gMoveSelectionCursor[battler] = Tourmaline_MoveMoveCursor(gMoveSelectionCursor[battler], JOY_NEW(DPAD_UP) ? -1 : 1, gNumberOfMovesToChoose);
+        PlaySE(SE_TM_CURSOR);
+        MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 0);
+        TryMoveSelectionDisplayMoveDescription(battler);
+        TryChangeZTrigger(battler, gMoveSelectionCursor[battler]);
     }
     else if (B_MOVE_REARRANGEMENT_IN_BATTLE < GEN_4 && JOY_NEW(SELECT_BUTTON) && !gBattleStruct->zmove.viewing && !gBattleStruct->descriptionSubmenu)
     {
@@ -959,56 +885,6 @@ static void ReloadMoveNames(enum BattlerId battler)
         MoveSelectionDisplayMoveNames(battler);
         MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 0);
     }
-}
-
-static u32 UNUSED HandleMoveInputUnused(enum BattlerId battler)
-{
-    u32 var = 0;
-
-    if (JOY_NEW(A_BUTTON))
-    {
-        PlaySE(SE_SELECT);
-        var = 1;
-    }
-    if (JOY_NEW(B_BUTTON))
-    {
-        PlaySE(SE_SELECT);
-        gBattle_BG0_X = 0;
-        gBattle_BG0_Y = DISPLAY_HEIGHT * 2;
-        var = 0xFF;
-    }
-    if (JOY_NEW(DPAD_LEFT) && gMoveSelectionCursor[battler] & 1)
-    {
-        MoveSelectionDestroyCursorAt(gMoveSelectionCursor[battler]);
-        gMoveSelectionCursor[battler] ^= 1;
-        PlaySE(SE_TM_CURSOR);
-        MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 0);
-    }
-    if (JOY_NEW(DPAD_RIGHT) && !(gMoveSelectionCursor[battler] & 1)
-        && (gMoveSelectionCursor[battler] ^ 1) < gNumberOfMovesToChoose)
-    {
-        MoveSelectionDestroyCursorAt(gMoveSelectionCursor[battler]);
-        gMoveSelectionCursor[battler] ^= 1;
-        PlaySE(SE_TM_CURSOR);
-        MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 0);
-    }
-    if (JOY_NEW(DPAD_UP) && gMoveSelectionCursor[battler] & 2)
-    {
-        MoveSelectionDestroyCursorAt(gMoveSelectionCursor[battler]);
-        gMoveSelectionCursor[battler] ^= 2;
-        PlaySE(SE_TM_CURSOR);
-        MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 0);
-    }
-    if (JOY_NEW(DPAD_DOWN) && !(gMoveSelectionCursor[battler] & 2)
-        && (gMoveSelectionCursor[battler] ^ 2) < gNumberOfMovesToChoose)
-    {
-        MoveSelectionDestroyCursorAt(gMoveSelectionCursor[battler]);
-        gMoveSelectionCursor[battler] ^= 2;
-        PlaySE(SE_TM_CURSOR);
-        MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 0);
-    }
-
-    return var;
 }
 
 void HandleMoveSwitching(enum BattlerId battler)
@@ -1125,77 +1001,13 @@ void HandleMoveSwitching(enum BattlerId battler)
             gBattlerControllerFuncs[battler] = HandleInputChooseMove;
 
     }
-    else if (JOY_NEW(DPAD_LEFT))
+    else if (JOY_NEW(DPAD_UP) || JOY_NEW(DPAD_DOWN))
     {
-        if (gMultiUsePlayerCursor & 1)
-        {
-            if (gMultiUsePlayerCursor == gMoveSelectionCursor[battler])
-                MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 29);
-            else
-                MoveSelectionDestroyCursorAt(gMultiUsePlayerCursor);
-
-            gMultiUsePlayerCursor ^= 1;
-            PlaySE(SE_TM_CURSOR);
-
-            if (gMultiUsePlayerCursor == gMoveSelectionCursor[battler])
-                MoveSelectionCreateCursorAt(gMultiUsePlayerCursor, 0);
-            else
-                MoveSelectionCreateCursorAt(gMultiUsePlayerCursor, 27);
-        }
-    }
-    else if (JOY_NEW(DPAD_RIGHT))
-    {
-        if (!(gMultiUsePlayerCursor & 1) && (gMultiUsePlayerCursor ^ 1) < gNumberOfMovesToChoose)
-        {
-            if (gMultiUsePlayerCursor == gMoveSelectionCursor[battler])
-                MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 29);
-            else
-                MoveSelectionDestroyCursorAt(gMultiUsePlayerCursor);
-
-            gMultiUsePlayerCursor ^= 1;
-            PlaySE(SE_TM_CURSOR);
-
-            if (gMultiUsePlayerCursor == gMoveSelectionCursor[battler])
-                MoveSelectionCreateCursorAt(gMultiUsePlayerCursor, 0);
-            else
-                MoveSelectionCreateCursorAt(gMultiUsePlayerCursor, 27);
-        }
-    }
-    else if (JOY_NEW(DPAD_UP))
-    {
-        if (gMultiUsePlayerCursor & 2)
-        {
-            if (gMultiUsePlayerCursor == gMoveSelectionCursor[battler])
-                MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 29);
-            else
-                MoveSelectionDestroyCursorAt(gMultiUsePlayerCursor);
-
-            gMultiUsePlayerCursor ^= 2;
-            PlaySE(SE_TM_CURSOR);
-
-            if (gMultiUsePlayerCursor == gMoveSelectionCursor[battler])
-                MoveSelectionCreateCursorAt(gMultiUsePlayerCursor, 0);
-            else
-                MoveSelectionCreateCursorAt(gMultiUsePlayerCursor, 27);
-        }
-    }
-    else if (JOY_NEW(DPAD_DOWN))
-    {
-        if (!(gMultiUsePlayerCursor & 2) && (gMultiUsePlayerCursor ^ 2) < gNumberOfMovesToChoose)
-        {
-            if (gMultiUsePlayerCursor == gMoveSelectionCursor[battler])
-                MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 29);
-            else
-                MoveSelectionDestroyCursorAt(gMultiUsePlayerCursor);
-
-            gMultiUsePlayerCursor ^= 2;
-            PlaySE(SE_TM_CURSOR);
-
-            if (gMultiUsePlayerCursor == gMoveSelectionCursor[battler])
-                MoveSelectionCreateCursorAt(gMultiUsePlayerCursor, 0);
-            else
-                MoveSelectionCreateCursorAt(gMultiUsePlayerCursor, 27);
-        }
+        if (gMultiUsePlayerCursor != gMoveSelectionCursor[battler])
+            MoveSelectionDestroyCursorAt(gMultiUsePlayerCursor);
+        gMultiUsePlayerCursor = Tourmaline_MoveMoveCursor(gMultiUsePlayerCursor, JOY_NEW(DPAD_UP) ? -1 : 1, gNumberOfMovesToChoose);
+        PlaySE(SE_TM_CURSOR);
+        MoveSelectionCreateCursorAt(gMultiUsePlayerCursor, 27);
     }
 }
 
@@ -1681,7 +1493,8 @@ static void DrawMoveCard(enum BattlerId battler, enum MoveSlot slot, u32 effecti
     card.pp = moveInfo->currentPP[slot];
     card.maxPp = moveInfo->maxPP[slot];
     card.hidePp = (gBattleResources->bufferA[battler][2] == TRUE);
-    card.effect = IsBattleMoveStatus(move) ? EFFECTIVENESS_CANNOT_VIEW : effectiveness;
+    card.status = IsBattleMoveStatus(move);
+    card.effect = card.status ? EFFECTIVENESS_CANNOT_VIEW : effectiveness;
     card.unusable = (CheckMoveLimitations(battler, 0, MOVE_LIMITATIONS_ALL) & (1u << slot)) != 0;
     Tourmaline_DrawMoveCard(slot, &card);
 }
@@ -1764,12 +1577,10 @@ static void MoveSelectionDisplayMoveDescription(enum BattlerId battler)
     }
 
     u8 pwr_num[3], acc_num[3];
-    u8 cat_desc[] = _("{TM_DE}CAT: $KAT: ");
     u8 pwr_desc[] = _("{TM_DE}PWR: $STK: ");
     u8 acc_desc[] = _("{TM_DE}ACC: $GEN: ");
-    u8 cat_start[] = _("{CLEAR_TO 3}");
-    u8 pwr_start[] = _("{CLEAR_TO 72}");
-    u8 acc_start[] = _("{CLEAR_TO 148}");
+    u8 pwr_start[] = _("{CLEAR_TO 19}"); // behind the icon of the category
+    u8 acc_start[] = _("{CLEAR_TO 62}");
     HandleBattleWindow(MOVE_DESCRIPTION_X_Y, 0);
     if (pwr < 2)
         StringCopy(pwr_num, gText_BattleSwitchWhich5);
@@ -1779,9 +1590,7 @@ static void MoveSelectionDisplayMoveDescription(enum BattlerId battler)
         StringCopy(acc_num, gText_BattleSwitchWhich5);
     else
         ConvertIntToDecimalStringN(acc_num, acc, STR_CONV_MODE_LEFT_ALIGN, 3);
-    StringCopy(gDisplayedStringBattle, cat_start);
-    StringAppend(gDisplayedStringBattle, cat_desc);
-    StringAppend(gDisplayedStringBattle, pwr_start);
+    StringCopy(gDisplayedStringBattle, pwr_start);
     StringAppend(gDisplayedStringBattle, pwr_desc);
     StringAppend(gDisplayedStringBattle, pwr_num);
     StringAppend(gDisplayedStringBattle, acc_start);
@@ -1789,12 +1598,12 @@ static void MoveSelectionDisplayMoveDescription(enum BattlerId battler)
     StringAppend(gDisplayedStringBattle, acc_num);
     u8 *descStart = StringAppend(gDisplayedStringBattle, gText_NewLine);
     StringAppend(gDisplayedStringBattle, GetMoveDescription(move));
-    StripLineBreaks(descStart); // Tourmaline: the window is as wide as the screen
-    BreakStringNaive(descStart, WindowWidthPx(B_WIN_MOVE_DESCRIPTION) - 4, 4, FONT_NARROW, HIDE_SCROLL_PROMPT);
+    StripLineBreaks(descStart);
+    BreakStringNaive(descStart, WindowWidthPx(B_WIN_MOVE_DESCRIPTION) - 4, 6, FONT_NARROW, HIDE_SCROLL_PROMPT);
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_DESCRIPTION);
 
     if (gCategoryIconSpriteId == 0xFF)
-        gCategoryIconSpriteId = CreateSprite(&gSpriteTemplate_CategoryIcons, 38, 64, 1);
+        gCategoryIconSpriteId = CreateSprite(&gSpriteTemplate_CategoryIcons, 17, 24, 1);
 
     StartSpriteAnim(&gSprites[gCategoryIconSpriteId], cat);
 
@@ -1991,8 +1800,6 @@ static void PlayerHandleChooseAction(enum BattlerId battler)
     TryRestoreLastUsedBall();
     TryToAddBattleStatusHint();
     ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
-    PREPARE_MON_NICK_BUFFER(gBattleTextBuff1, battler, gBattlerPartyIndexes[battler]);
-    BattleStringExpandPlaceholdersToDisplayedString(TM_TEXT(gText_WhatWillPkmnDo, gText_WhatWillPkmnDo_De));
 
     enum BattlerId partner = GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT);
     if (B_SHOW_PARTNER_TARGET && HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER) && IsBattlerAlive(partner))
@@ -2029,10 +1836,6 @@ static void PlayerHandleChooseAction(enum BattlerId battler)
             StringAppend(gStringVar1, COMPOUND_STRING(" {V_D_ARROW}{V_D_ARROW}"));
         }
         BattlePutTextOnWindow(gStringVar1, B_WIN_ACTION_PROMPT);
-    }
-    else
-    {
-        BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_ACTION_PROMPT);
     }
 }
 
