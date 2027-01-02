@@ -22,7 +22,7 @@
 #else
     #define CAVE_NATURE_POWER MOVE_SHADOW_BALL
 #endif
-#define CAVE_SECRET_POWER_ANIMATION B_SECRET_POWER_ANIMATION >= GEN_4 ? gBattleAnimMove_RockThrow : gBattleAnimMove_Bite
+#define CAVE_SECRET_POWER_ANIMATION B_SECRET_POWER_ANIMATION >= GEN_4 ? gBattleAnimMove_TmRockThrow : gBattleAnimMove_TmBite
 #define CAVE_SECRET_POWER_EFFECT    MOVE_EFFECT_FLINCH
 #define CAVE_CAMOUFLAGE_TYPE        TYPE_ROCK
 #define CAVE_CAMOUFLAGE_BLEND       RGB(14, 9, 3)
@@ -31,11 +31,11 @@
 // Building values. Used for BATTLE_ENVIRONMENT_BUILDING as well as the environments that come from the vanilla MAP_BATTLE_SCENEs: BATTLE_ENVIRONMENT_PLAIN, BATTLE_ENVIRONMENT_FRONTIER, BATTLE_ENVIRONMENT_GYM, BATTLE_ENVIRONMENT_LEADER, BATTLE_ENVIRONMENT_MAGMA, BATTLE_ENVIRONMENT_AQUA, BATTLE_ENVIRONMENT_SIDNEY, BATTLE_ENVIRONMENT_PHOEBE, BATTLE_ENVIRONMENT_GLACIA, BATTLE_ENVIRONMENT_DRAKE, BATTLE_ENVIRONMENT_CHAMPION
 #define BUILDING_NATURE_POWER        B_NATURE_POWER_MOVES >= GEN_4 ? MOVE_TRI_ATTACK : MOVE_SWIFT
 #if B_SECRET_POWER_ANIMATION >= GEN_7
-    #define BUILDING_SECRET_POWER_ANIMATION gBattleAnimMove_SpitUp
+    #define BUILDING_SECRET_POWER_ANIMATION gBattleAnimMove_TmSpitUp
 #elif B_SECRET_POWER_ANIMATION >= GEN_4
-    #define BUILDING_SECRET_POWER_ANIMATION gBattleAnimMove_BodySlam
+    #define BUILDING_SECRET_POWER_ANIMATION gBattleAnimMove_TmBodySlam
 #else
-    #define BUILDING_SECRET_POWER_ANIMATION gBattleAnimMove_Strength
+    #define BUILDING_SECRET_POWER_ANIMATION gBattleAnimMove_TmStrength
 #endif
 #define BUILDING_SECRET_POWER_EFFECT MOVE_EFFECT_PARALYSIS
 #define BUILDING_CAMOUFLAGE_TYPE     TYPE_NORMAL
@@ -52,13 +52,13 @@
     #define PLAIN_NATURE_POWER MOVE_SWIFT
 #endif
 #if B_SECRET_POWER_ANIMATION >= GEN_7
-    #define PLAIN_SECRET_POWER_ANIMATION gBattleAnimMove_SpitUp
+    #define PLAIN_SECRET_POWER_ANIMATION gBattleAnimMove_TmSpitUp
 #elif B_SECRET_POWER_ANIMATION == GEN_6
-    #define PLAIN_SECRET_POWER_ANIMATION gBattleAnimMove_BodySlam
+    #define PLAIN_SECRET_POWER_ANIMATION gBattleAnimMove_TmBodySlam
 #elif B_SECRET_POWER_ANIMATION >= GEN_4
-    #define PLAIN_SECRET_POWER_ANIMATION gBattleAnimMove_MudSlap
+    #define PLAIN_SECRET_POWER_ANIMATION gBattleAnimMove_TmMudSlap
 #else
-    #define PLAIN_SECRET_POWER_ANIMATION gBattleAnimMove_Slam
+    #define PLAIN_SECRET_POWER_ANIMATION gBattleAnimMove_TmSlam
 #endif
 #define PLAIN_SECRET_POWER_EFFECT (B_SECRET_POWER_EFFECT == GEN_4 || B_SECRET_POWER_EFFECT == GEN_5) ? SECRET_POWER_ACC_MINUS_1 : MOVE_EFFECT_PARALYSIS
 #define PLAIN_CAMOUFLAGE_TYPE     (B_CAMOUFLAGE_TYPES == GEN_4 || B_CAMOUFLAGE_TYPES == GEN_5) ? TYPE_GROUND : TYPE_NORMAL
@@ -77,7 +77,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     #else
         .naturePower = MOVE_STUN_SPORE,
     #endif
-        .secretPowerAnimation = gBattleAnimMove_NeedleArm,
+        .secretPowerAnimation = gBattleAnimMove_TmNeedleArm,
         .secretPowerEffect = B_SECRET_POWER_EFFECT >= GEN_4 ? MOVE_EFFECT_SLEEP : MOVE_EFFECT_POISON,
         .camouflageType = TYPE_GRASS,
         .camouflageBlend = RGB(12, 24, 2),
@@ -97,7 +97,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     #else
         .naturePower = MOVE_RAZOR_LEAF,
     #endif
-        .secretPowerAnimation = B_SECRET_POWER_ANIMATION >= GEN_4 ? gBattleAnimMove_NeedleArm : gBattleAnimMove_MagicalLeaf,
+        .secretPowerAnimation = B_SECRET_POWER_ANIMATION >= GEN_4 ? gBattleAnimMove_TmNeedleArm : gBattleAnimMove_TmMagicalLeaf,
         .secretPowerEffect = MOVE_EFFECT_SLEEP,
         .camouflageType = TYPE_GRASS,
         .camouflageBlend = RGB(0, 15, 2),
@@ -111,7 +111,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     {
         .name = _("Sand"),
         .naturePower = B_NATURE_POWER_MOVES >= GEN_6 ? MOVE_EARTH_POWER : MOVE_EARTHQUAKE,
-        .secretPowerAnimation = B_SECRET_POWER_ANIMATION >= GEN_4 ? gBattleAnimMove_MudSlap : gBattleAnimMove_MudShot,
+        .secretPowerAnimation = B_SECRET_POWER_ANIMATION >= GEN_4 ? gBattleAnimMove_TmMudSlap : gBattleAnimMove_TmMudShot,
         .secretPowerEffect = SECRET_POWER_ACC_MINUS_1,
         .camouflageType = TYPE_GROUND,
         .camouflageBlend = RGB(30, 24, 11),
@@ -125,7 +125,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     {
         .name = _("Underwater"),
         .naturePower = MOVE_HYDRO_PUMP,
-        .secretPowerAnimation = B_SECRET_POWER_ANIMATION >= GEN_6 ? gBattleAnimMove_WaterPulse : gBattleAnimMove_Waterfall,
+        .secretPowerAnimation = B_SECRET_POWER_ANIMATION >= GEN_6 ? gBattleAnimMove_TmWaterPulse : gBattleAnimMove_TmWaterfall,
         .secretPowerEffect = B_SECRET_POWER_EFFECT >= GEN_6 ? SECRET_POWER_ATK_MINUS_1 : SECRET_POWER_DEF_MINUS_1,
         .camouflageType = TYPE_WATER,
         .camouflageBlend = RGB(0, 0, 18),
@@ -139,7 +139,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     {
         .name = _("Water"),
         .naturePower = B_NATURE_POWER_MOVES >= GEN_4 ? MOVE_HYDRO_PUMP : MOVE_SURF,
-        .secretPowerAnimation = B_SECRET_POWER_ANIMATION >= GEN_4 ? gBattleAnimMove_WaterPulse : gBattleAnimMove_Surf,
+        .secretPowerAnimation = B_SECRET_POWER_ANIMATION >= GEN_4 ? gBattleAnimMove_TmWaterPulse : gBattleAnimMove_TmSurf,
         .secretPowerEffect = SECRET_POWER_ATK_MINUS_1,
         .camouflageType = TYPE_WATER,
         .camouflageBlend = RGB(11, 22, 31),
@@ -153,7 +153,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     {
         .name = _("Pond"),
         .naturePower = B_NATURE_POWER_MOVES >= GEN_4 ? MOVE_HYDRO_PUMP : MOVE_BUBBLE_BEAM,
-        .secretPowerAnimation = B_SECRET_POWER_ANIMATION >= GEN_4 ? gBattleAnimMove_WaterPulse : gBattleAnimMove_BubbleBeam,
+        .secretPowerAnimation = B_SECRET_POWER_ANIMATION >= GEN_4 ? gBattleAnimMove_TmWaterPulse : gBattleAnimMove_TmBubbleBeam,
         .secretPowerEffect = B_SECRET_POWER_EFFECT >= GEN_4 ? SECRET_POWER_ATK_MINUS_1 : SECRET_POWER_SPD_MINUS_1,
         .camouflageType = TYPE_WATER,
         .camouflageBlend = RGB(11, 22, 31),
@@ -173,7 +173,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     #else
         .naturePower = MOVE_ROCK_SLIDE,
     #endif
-        .secretPowerAnimation = B_SECRET_POWER_ANIMATION >= GEN_5 ? gBattleAnimMove_MudSlap : gBattleAnimMove_RockThrow,
+        .secretPowerAnimation = B_SECRET_POWER_ANIMATION >= GEN_5 ? gBattleAnimMove_TmMudSlap : gBattleAnimMove_TmRockThrow,
     #if B_SECRET_POWER_EFFECT >= GEN_5
         .secretPowerEffect = SECRET_POWER_ACC_MINUS_1,
     #elif B_SECRET_POWER_EFFECT == GEN_4
@@ -407,7 +407,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     {
         .name = _("Soaring"),
         .naturePower = MOVE_AIR_SLASH,
-        .secretPowerAnimation = gBattleAnimMove_Gust,
+        .secretPowerAnimation = gBattleAnimMove_TmGust,
         .secretPowerEffect = SECRET_POWER_SPD_MINUS_1,
         .camouflageType = TYPE_FLYING,
         .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
@@ -421,7 +421,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     {
         .name = _("Sky Pillar"),
         .naturePower = MOVE_AIR_SLASH,
-        .secretPowerAnimation = gBattleAnimMove_Gust,
+        .secretPowerAnimation = gBattleAnimMove_TmGust,
         .secretPowerEffect = SECRET_POWER_SPD_MINUS_1,
         .camouflageType = TYPE_FLYING,
         .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
@@ -435,7 +435,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     {
         .name = _("Burial Ground"),
         .naturePower = MOVE_SHADOW_BALL,
-        .secretPowerAnimation = gBattleAnimMove_ShadowSneak,
+        .secretPowerAnimation = gBattleAnimMove_TmShadowSneak,
         .secretPowerEffect = MOVE_EFFECT_FLINCH,
         .camouflageType = TYPE_GHOST,
         .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
@@ -449,7 +449,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     {
         .name = _("Puddle"),
         .naturePower = MOVE_MUD_BOMB,
-        .secretPowerAnimation = B_SECRET_POWER_ANIMATION >= GEN_5 ? gBattleAnimMove_MudShot : gBattleAnimMove_MudSlap,
+        .secretPowerAnimation = B_SECRET_POWER_ANIMATION >= GEN_5 ? gBattleAnimMove_TmMudShot : gBattleAnimMove_TmMudSlap,
         .secretPowerEffect = B_SECRET_POWER_EFFECT >= GEN_5 ? SECRET_POWER_SPD_MINUS_1 : SECRET_POWER_ACC_MINUS_1,
         .camouflageType = TYPE_GROUND,
         .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
@@ -463,7 +463,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     {
         .name = _("Marsh"),
         .naturePower = MOVE_MUD_BOMB,
-        .secretPowerAnimation = gBattleAnimMove_MudShot,
+        .secretPowerAnimation = gBattleAnimMove_TmMudShot,
         .secretPowerEffect = SECRET_POWER_SPD_MINUS_1,
         .camouflageType = TYPE_GROUND,
         .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
@@ -477,7 +477,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     {
         .name = _("Swamp"),
         .naturePower = MOVE_MUD_BOMB,
-        .secretPowerAnimation = gBattleAnimMove_MudShot,
+        .secretPowerAnimation = gBattleAnimMove_TmMudShot,
         .secretPowerEffect = SECRET_POWER_SPD_MINUS_1,
         .camouflageType = TYPE_GROUND,
         .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
@@ -497,7 +497,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     #else
         .naturePower = MOVE_BLIZZARD,
     #endif
-        .secretPowerAnimation = B_SECRET_POWER_ANIMATION >= GEN_7 ? gBattleAnimMove_IceShard : gBattleAnimMove_Avalanche,
+        .secretPowerAnimation = B_SECRET_POWER_ANIMATION >= GEN_7 ? gBattleAnimMove_TmIceShard : gBattleAnimMove_TmAvalanche,
         .secretPowerEffect = MOVE_EFFECT_FREEZE_OR_FROSTBITE,
         .camouflageType = TYPE_ICE,
         .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
@@ -511,7 +511,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     {
         .name = _("Ice"),
         .naturePower = MOVE_ICE_BEAM,
-        .secretPowerAnimation = gBattleAnimMove_IceShard,
+        .secretPowerAnimation = gBattleAnimMove_TmIceShard,
         .secretPowerEffect = MOVE_EFFECT_FREEZE_OR_FROSTBITE,
         .camouflageType = TYPE_ICE,
         .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
@@ -525,7 +525,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     {
         .name = _("Volcano"),
         .naturePower = MOVE_LAVA_PLUME,
-        .secretPowerAnimation = gBattleAnimMove_Incinerate,
+        .secretPowerAnimation = gBattleAnimMove_TmIncinerate,
         .secretPowerEffect = MOVE_EFFECT_BURN,
         .camouflageType = TYPE_FIRE,
         .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
@@ -539,7 +539,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     {
         .name = _("Distortion World"),
         .naturePower = MOVE_TRI_ATTACK,
-        .secretPowerAnimation = gBattleAnimMove_Pound,
+        .secretPowerAnimation = gBattleAnimMove_TmPound,
         .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
         .camouflageType = TYPE_NORMAL,
         .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
@@ -553,7 +553,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     {
         .name = _("Space"),
         .naturePower = MOVE_DRACO_METEOR,
-        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerAnimation = gBattleAnimMove_TmSwift,
         .secretPowerEffect = MOVE_EFFECT_FLINCH,
         .camouflageType = TYPE_DRAGON,
         .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
@@ -567,7 +567,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     {
         .name = _("Ultra Space"),
         .naturePower = MOVE_PSYSHOCK,
-        .secretPowerAnimation = gBattleAnimMove_Psywave,
+        .secretPowerAnimation = gBattleAnimMove_TmPsywave,
         .secretPowerEffect = SECRET_POWER_DEF_MINUS_1,
         .camouflageType = TYPE_PSYCHIC,
         .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
@@ -580,7 +580,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     {
         .name = _("Forest"),
         .naturePower = MOVE_ENERGY_BALL,
-        .secretPowerAnimation = gBattleAnimMove_NeedleArm,
+        .secretPowerAnimation = gBattleAnimMove_TmNeedleArm,
         .secretPowerEffect = MOVE_EFFECT_SLEEP,
         .camouflageType = TYPE_GRASS,
         .camouflageBlend = RGB(12, 24, 2),
@@ -608,7 +608,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     {
         .name = _("Beach"),
         .naturePower = MOVE_EARTH_POWER,
-        .secretPowerAnimation = gBattleAnimMove_MudSlap,
+        .secretPowerAnimation = gBattleAnimMove_TmMudSlap,
         .secretPowerEffect = SECRET_POWER_ACC_MINUS_1,
         .camouflageType = TYPE_GROUND,
         .camouflageBlend = RGB(30, 24, 11),
@@ -622,7 +622,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     {
         .name = _("Desert"),
         .naturePower = MOVE_EARTH_POWER,
-        .secretPowerAnimation = gBattleAnimMove_MudSlap,
+        .secretPowerAnimation = gBattleAnimMove_TmMudSlap,
         .secretPowerEffect = SECRET_POWER_ACC_MINUS_1,
         .camouflageType = TYPE_GROUND,
         .camouflageBlend = RGB(30, 24, 11),
@@ -636,7 +636,7 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     {
         .name = _("Volcanic Ash"),
         .naturePower = MOVE_EARTH_POWER,
-        .secretPowerAnimation = gBattleAnimMove_MudSlap,
+        .secretPowerAnimation = gBattleAnimMove_TmMudSlap,
         .secretPowerEffect = SECRET_POWER_ACC_MINUS_1,
         .camouflageType = TYPE_GROUND,
         .camouflageBlend = RGB(20, 20, 20),

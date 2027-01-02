@@ -400,6 +400,7 @@ void LaunchBattleAnimation(u32 animType, u32 animId)
         }
     }
 
+    TmHit_Reset();
     sAnimHideHpBoxes = !(animType == ANIM_TYPE_MOVE && animId == MOVE_TRANSFORM);
     if (animType != ANIM_TYPE_MOVE)
     {
@@ -606,6 +607,18 @@ bool32 TryLoadGfx(u32 tag)
     {
         return TRUE;
     }
+}
+
+// Tourmaline: is there room for count more pictures and palettes in this animation?
+bool32 HasFreeAnimTags(u32 count)
+{
+    u32 gfx = 0, pal = 0;
+
+    for (u32 i = 0; i < ANIM_SPRITE_GFX_COUNT; i++)
+        gfx += sAnimSpriteGfxTags[i] == 0xFFFF;
+    for (u32 i = 0; i < ANIM_SPRITE_PAL_COUNT; i++)
+        pal += sAnimSpritePalTags[i] == 0xFFFF;
+    return gfx >= count && pal >= count;
 }
 
 bool32 TryLoadPal(u32 tag)
@@ -1818,6 +1831,9 @@ void LoadMoveBg(u16 bgId)
     else
     {
         DecompressDataWithHeaderVram(gBattleAnimBackgroundTable[bgId].tilemap, (void *)BG_SCREEN_ADDR(26));
+        // Tourmaline: the layer is two screens wide; without this a shake shows the arena at the edge
+        if (GetDecompressedDataSize(gBattleAnimBackgroundTable[bgId].tilemap) <= BG_SCREEN_SIZE)
+            CpuCopy16((void *)BG_SCREEN_ADDR(26), (void *)BG_SCREEN_ADDR(27), BG_SCREEN_SIZE);
         DecompressDataWithHeaderVram(gBattleAnimBackgroundTable[bgId].image, (void *)BG_CHAR_ADDR(2));
         LoadPalette(gBattleAnimBackgroundTable[bgId].palette, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
     }

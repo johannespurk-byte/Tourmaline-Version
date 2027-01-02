@@ -1,0 +1,180 @@
+# ================================ STEEL
+COMET_PUNCH STEEL: warp 34 at=.4; punch STEEL 120 1 stars 8; bur stars 5 34 p=GOLD; w 14
+STEEL_WING STEEL: shine; go 50 28; side wing 130 x=-44; side wing 130 x=44 flip=1; hit 1; bur feathers 9 50; w 18
+IRON_TAIL STEEL: shine; me SPIN 1 30; w 18; cut 64 195 life=22; hit 2; it SQUASH 160 24; quake 4 18; bur shards 10 56 30; w 18
+METAL_CLAW STEEL: go 48 26; claw 120; hit 1; w 4; claw 110 flip=1 p=WHITE; bur sparks 8 46 p=GOLD; w 18
+METEOR_MASH STEEL: back COSMIC; up stars 8 A p=GOLD; go 60 32; punch STEEL 160 2 stars 12; meteors 1 90 STEEL bigstar tail=stars tp=GOLD; shock p=GOLD; quake 5 22; bur stars 10 60 p=GOLD; w 20
+METAL_SOUND STEEL: se cut A; rings 7 130 sound=buzz; it SHAKE 3 40; worse notes p=SOUND; w 6
+IRON_DEFENSE STEEL: wall STEEL shield 160; shine; better bars p=STEEL; w 8
+GYRO_BALL STEEL: me SPIN 5 60; ring A 60 130 40; se gear A; w 30; go 60 30; hit 2; ring T 20 160; bur sparks 10 54 p=GOLD; w 20
+METAL_BURST STEEL: glow RED 30; wall STEEL shield 130; w 8; spill shards 14 A 70; vol shards 14 1 20 28 sound=beam; hit 2; blast GOLD; w 20
+MIRROR_SHOT STEEL: wall STEEL mirror 140; flash WHITE; beam 60 6 WHITE WHITE sound=ray; hit 1; bur shards 9 52; worse dots p=WHITE; w 4
+FLASH_CANNON STEEL: shine; core orb 110 40 p=WHITE; se charge A; w 28; beam 120 10 STEEL WHITE; flash WHITE; hit 2; bur sparks 10 58 p=WHITE; w 20
+BULLET_PUNCH STEEL: th fist 70 y=-10 w=5; hit 0; th fist 70 y=10 w=5; hit 1; cut 0 150 p=WHITE sound=dash h=40; bur sparks 7 44 p=GOLD; w 18
+IRON_HEAD STEEL: shine; rush shards 8 70 34; pop skull 110; hit 2; ring T 20 150; bur sparks 9 52 p=GOLD; w 20
+MAGNET_BOMB STEEL: orbit orb 4 34 A 34 s=40; se zap A; w 20; vol orb 4 4 24 18 s=50 sound=swing spin=20; blast ELECTRIC s=130; hit 1; bur sparks 9 50 p=ELECTRIC; w 18
+AUTOTOMIZE STEEL: me SHAKE 3 24; spill shards 14 A 70; se gear A; w 18; better sparks p=GOLD; w 8
+HEAVY_SLAM STEEL: shine; jump 100 56; hit 3; it SQUASH 245 34; ground s=195; quake 7 30; bur rocks 11 62 40 p=ROCK; w 22
+SHIFT_GEAR STEEL: orbit gear 3 34 A 54 s=60 spin=16; se gear A; w 22; se gear A; w 10; better bars p=GOLD n=8; w 8
+GEAR_GRIND STEEL: side gear 120 x=-50; side gear 120 x=50; it SHAKE 4 20; hit 1; bur sparks 8 46 p=GOLD; w 14
+KINGS_SHIELD GOLD: wall STEEL shield 190; seal sigil 140; ring A 30 190 n=2; w 24
+GEAR_UP STEEL: orbit gear 3 30 A 44 s=50; se gear A; w 20; up gear 1 A; better bars; w 8
+ANCHOR_SHOT STEEL: lob anvil; hit 2; chain; it SINK 12 30; ground; bur drops 8 50 p=WATER; w 20
+SMART_STRIKE STEEL: aim GOLD; go 50 26; th lance 130; hit 1; cut 0 160 p=WHITE h=50; bur sparks 8 48 p=GOLD; w 18
+SUNSTEEL_STRIKE FIRE: back COSMIC; pop sun 150 at=A y=-30 life=50 spin=8 p=GOLD; glow GOLD 40; w 26; rush flames 18 98 42; flash GOLD; hit 3 GOLD; blast FIRE s=195; quake 7 34; bur stars 14 70 p=GOLD; w 26
+DOUBLE_IRON_BASH STEEL: me SPIN 3 30; w 10; go 54 26; side gear 130 x=-50 w=8; hit 1; side fist 130 x=50 flip=1; hit 1; bur sparks 9 52 p=ELECTRIC; w 16
+SNAP_TRAP STEEL: rise quake 90 p=GROUND; w 6; bite 150; hit 1; it SQUASH 120 30; ring T 130 50 26; se chain; bur leaves 7 44 p=GRASS; w 20
+BEHEMOTH_BLADE STEEL: back COSMIC; core sword 170 36 p=GOLD; glow GOLD 36; se power A; w 28; jump 60 34; cut 40 195 p=GOLD life=24; w 3; cut 40 170 p=WHITE; hit 3 GOLD; flash GOLD; blast GOLD; quake 7 30; bur stars 13 68 p=GOLD; w 24
+BEHEMOTH_BASH STEEL: back COSMIC; wall GOLD shield 180; glow GOLD 36; w 10; rush sparks 16 92 40 p=GOLD; pop shield 170 p=GOLD; hit 3 GOLD; shock s=195; quake 7 32; bur shards 14 68 p=GOLD; w 24
+STEEL_BEAM STEEL: back STEEL_BEAM; shine; aura shards 14 74; core orb 120 44 p=WHITE; w 30; beam 170 13 STEEL WHITE; flash WHITE; hit 3; me KNOCK -16 30; quake 7 34; bur shards 14 68; w 24
+STEEL_ROLLER STEEL: pop gear 190 at=SCR life=54 spin=30; se gear A; se rumble; w 20; it SQUASH 220 30; hit 3; bur shards 13 66; spill leaves 9 T 70 p=GRASS; quake 7 30; w 24
+SHELTER STEEL: wall STEEL cocoon 160 x=0; me SQUASH 80 40; se shield A; better bars n=8; w 8
+SPIN_OUT STEEL: back HIGHSPEED 2304 0; me SPIN 5 50; rush puffs 16 90 44; hit 3; ring T 30 180 n=2; bur sparks 12 62 p=GOLD; quake 5 22; w 22
+MAKE_IT_RAIN GOLD: back COSMIC; se coin A; fall dots 24 44 sound=coin iv=2; fall stars 10 40 sound=coin; hit 2 GOLD; se coin; bur stars 12 60; quake 4 24; w 24
+GIGATON_HAMMER STEEL: glow RED 30; me SPIN 2 44; se whoosh A; w 24; drop anvil 180 y=-110; hit 3; flash WHITE; it SQUASH 250 36; ground s=195; quake 9 40; bur rocks 14 74 46 p=ROCK; bur stars 8 50 p=GOLD; w 28
+TACHYON_CUTTER TEAL: send slash; cut 32 180; hit 1; w 5; send slash; cut 96 180; hit 1; bur glyphs 9 54; w 16
+HARD_PRESS STEEL: back STEEL_BEAM; side panel 150 x=-80; side panel 150 x=80 flip=1; it SQUASH -120 36; hit 3; ring T 170 30 26; bur sparks 12 62 p=GOLD; quake 5 24; w 22
+# ================================ FIRE
+FIRE_PUNCH FIRE: glow FIRE 24; up flames 5 A; go 50 30; punch FIRE 120 1 flames 10; tower 60; w 18
+EMBER FIRE: vol flames 7 3 22 12; hit 0; bur flames 6 36; w 16
+FLAMETHROWER FIRE: dark FIRE 6; aura flames 9 54 sound=flame; vol flames 20 1 20 20 w=10; beam 70 9 FIRE GOLD sound=flame iv=3; hit 2; tower 80; bur flames 10 54; w 20
+FIRE_SPIN FIRE: vol flames 6 3 22 10 w=16; wind 160 life=60 sound=flame; orbit flames 8 36 T 60 spin=22; hit 0; w 34
+FIRE_BLAST FIRE: dark FIRE 8; aura flames 12 64 sound=flame; core orb 90 36; w 24; orb 90 140 24 trail=flames; flash GOLD; pop bigstar 190 life=44 p=GOLD; burst5; hit 3; blast FIRE; quake 6 30; w 26
+FLAME_WHEEL FIRE: me SPIN 4 44; orbit flames 8 34 A 36 spin=26; se flame A; w 22; rush flames 12 76 34; ring T 20 150 n=2; hit 1; bur flames 10 54; w 20
+SACRED_FIRE FIRE: back FIRE; seal sigil 160 p=GOLD; aura flames 12 64 p=GOLD sound=moon; w 18; vol flames 12 2 24 24; tower 130 p=GOLD sound=flame; hit 2; bur flames 13 62; bur feathers 6 44 p=GOLD; w 24
+HEAT_WAVE FIRE: back FIRE; se flame A; slide wave 180 36 y=0; vol flames 16 1 26 40; hit 2; it SHAKE 3 34; bur flames 10 60; w 20
+WILL_O_WISP GHOST: orbit flames 6 34 A 44; se hex A; w 24; vol flames 6 4 32 20 wave=12 sound=flame; orbit flames 6 32 T 40; mark FIRE 40 12; w 26
+ERUPTION FIRE: back MAGMA_STORM; me SQUASH 120 36; se rumble A; quake 5 50; w 20; geyser; se boom; meteors 3 90; hit 3; blast FIRE; quake 8 36; bur flames 14 68; w 26
+BLAZE_KICK FIRE: glow FIRE 24; jump 50 36; kick FIRE 130 2 x=-60 y=-40 rot=24; bur flames 11 56; cut 32 160; w 20
+BLAST_BURN FIRE: back FIRE; aura flames 16 76 sound=power; w 30; slide surge 170 30 sound=flame; tower 140 p=GOLD; flash GOLD; hit 3; blast FIRE s=195; quake 8 38; bur flames 16 76; w 28
+OVERHEAT FIRE: dark RED 9; glow RED 50 14; aura flames 14 70 sound=power; spill flames 12 A 60; w 28; beam 140 13 FIRE WHITE sound=flame; hit 3; tower 130; blast; quake 6 32; bur flames 14 66; w 24
+FLARE_BLITZ FIRE: back IMPACT; glow FIRE 40 13; orbit flames 8 30 A 30 spin=28; se flame A; w 20; rush flames 20 98 42; flash GOLD; hit 3 GOLD; blast FIRE s=190; tower 110; me KNOCK -14 26; quake 6 30; bur flames 14 70; w 24
+FIRE_FANG FIRE: go 50 28; bite 120; hit 1; bur flames 10 50; tower 60; w 18
+LAVA_PLUME FIRE: back MAGMA_STORM; me STOMP 24 30; spill flames 16 A 80; se boom A; w 14; tower 120 sound=flame; hit 2; bur rocks 9 58 40 p=ROCK; bur flames 12 62; quake 4 24; w 22
+MAGMA_STORM FIRE: back MAGMA_STORM; wind 195 life=70 sound=flame; orbit flames 10 46 T 60 spin=24; hit 3; fall rocks 8 36 p=ROCK; bur flames 13 66; quake 6 40; w 28
+FLAME_BURST FIRE: orb 60 100 24 trail=flames; blast FIRE s=150; hit 1; bur flames 14 70; ring T 20 160 p=GOLD; w 20
+FLAME_CHARGE FIRE: me STOMP 16 24; orbit flames 8 32 A 30 spin=26; se flame A; w 16; rush flames 12 74 32; hit 1; bur flames 9 50; better sparks p=RED n=4; w 2
+INCINERATE FIRE: vol flames 10 2 22 14; hit 0; tower 70; spill puffs 7 T 40 p=DARK; w 18
+INFERNO FIRE: back IMPACT; se flame A; orb 70 120 26 trail=flames; tower 140 p=GOLD; wind 170 life=44 sound=flame; hit 3; flash GOLD; bur flames 15 70; quake 6 28; w 24
+FIRE_PLEDGE FIRE: seal sigil 140 at=T y=24; se flame A; w 14; tower 130; hit 1; orbit flames 7 40 T 40; w 22
+HEAT_CRASH FIRE: glow FIRE 30; jump 90 54; hit 3; it SQUASH 235 32; ground s=195; tower 90; bur flames 12 64; quake 6 26; w 22
+SEARING_SHOT FIRE: back FIRE; aura flames 14 70 p=GOLD; core orb 120 40; w 28; orb 120 150 24 trail=flames sound=star; blast GOLD s=195; flash GOLD; hit 3; bur flames 15 72; quake 6 30; w 24
+BLUE_FLARE WATER: back FIRE_2; aura flames 16 76 sound=flame; core orb 130 42; w 30; tower 150 p=WATER sound=flame; tower 90 p=WHITE; hit 3; blast WATER s=195; bur flames 16 72; quake 7 34; w 26
+FIERY_DANCE FIRE: me SWAY 16 50; orbit flames 8 40 A 50 spin=18; se flame A; w 30; vol flames 12 2 24 26 wave=10; hit 2; bur flames 11 58; w 20
+V_CREATE FIRE: back FIRE; glow GOLD 40 14; pop bigstar 170 at=A life=36 p=GOLD; se power A; w 26; rush flames 20 100 42; cut 24 195 p=GOLD life=24; cut 104 195 p=GOLD life=24; hit 3 GOLD; flash GOLD; blast FIRE s=195; tower 140; quake 9 40; bur flames 16 76; w 28
+FUSION_FLARE FIRE: back FIRE; core orb 150 46; aura flames 16 74; w 30; lobbig orb 150; blast GOLD s=195; tower 130; hit 3; bur flames 15 72; quake 7 34; w 24
+MYSTICAL_FIRE FIRE: seal sigil 140 p=PSYCHIC; orbit flames 6 38 A 36 p=PSYCHIC; se mind A; w 20; vol flames 12 2 26 22 wave=8 w=14; wind 110 p=PSYCHIC life=34 sound=flame; hit 1; worse flames p=PSYCHIC; w 4
+FIRE_LASH FIRE: go 40 26; cut 20 190 life=22; hit 1; w 6; cut 118 180 life=22; hit 1; bur flames 10 54; worse shards p=STEEL; w 4
+BURN_UP FIRE: back FIRE; glow GOLD 50 14; spill flames 16 A 80; se flame A; w 22; spill flames 16 A 90 p=GOLD; slide surge 180 30; tower 140; hit 3; blast FIRE s=195; quake 6 32; w 26
+SHELL_TRAP FIRE: pop cocoon 130 at=A life=40 p=ROCK; spill flames 14 A 76; se boom A; w 16; tower 120; hit 3; blast; bur flames 14 66; quake 6 28; w 22
+MIND_BLOWN FIRE: me SHAKE 4 30; pop skull 150 at=A y=-30 p=WHITE life=36; se laugh A; w 24; spill stars 9 A 80 p=GOLD; se boom A; flash WHITE; w 8; blast FIRE s=195; hit 3; spill stars 9 T 80 p=PSYCHIC; bur flames 14 70; quake 8 36; w 26
+SIZZLY_SLIDE FIRE: glow FIRE 24; rush flames 16 84 38; hit 2; tower 100; orbit flames 8 36 T 36; bur flames 10 54; quake 4 20; w 20
+PYRO_BALL FIRE: core orb 60 30; up flames 6 A; w 14; swingfoot; orb 80 120 22 pic=boulder trail=flames spin=30 sound=flame; blast FIRE; hit 3; bur flames 14 66; bur rocks 6 46 40 p=ROCK; quake 5 26; w 22
+BURNING_JEALOUSY FIRE: eyes GHOST; glow GHOST 30; up flames 8 A p=GHOST; se hex A; w 20; slide surge 150 30 sound=flame; hit 1; bur flames 12 60 p=GHOST; bur flames 8 44; w 20
+RAGING_FURY FIRE: glow RED 50 13; me SHAKE 5 30; spill flames 12 A 64; se roar A; w 20; vol flames 18 1 20 36; tower 110; hit 2 RED; bur flames 13 64; quake 5 26; w 22
+TORCH_SONG FIRE: cry HIGH; staff FIRE; vol flames 12 2 28 20 wave=14 sound=flame; rings 4 110 p=GOLD; hit 1; bur flames 9 54; better notes p=FIRE n=5; w 2
+ARMOR_CANNON FIRE: back FIRE; wall STEEL shield 110 x=10; spill shards 10 A 60 p=STEEL; se charge A; w 14; orb 110 150 24 trail=flames; blast GOLD s=195; hit 3; bur flames 15 70; me KNOCK -12 24; quake 6 30; w 24
+BITTER_BLADE FIRE: core sword 140 30 p=GHOST; up flames 7 A p=GHOST; se hex A; w 20; go 54 28; cut 32 195; cut 40 160 p=GHOST; hit 2; bur flames 11 58; steal dots 10 p=FIRE; heal FIRE; w 2
+BLAZING_TORQUE FIRE: se gear A; up flames 8 A; me SHAKE 2 24; w 16; back FIRE; rush flames 18 92 38; th gear 140; hit 3; tower 90; bur flames 12 64; quake 5 22; w 18
+BURNING_BULWARK FIRE: wall FIRE cocoon 160 x=0; orbit flames 10 46 A 44 spin=16; se flame A; ring A 40 180; w 28
+TEMPER_FLARE FIRE: glow RED 40 12; me STOMP 30 26; se stomp A; spill flames 10 A 56; w 20; go 56 28; th fist 140; hit 2; tower 90; bur flames 11 58; w 20
+RAGNAROK_FANG FIRE: dark RED 10; glow RED 40; eyes GOLD; se roar A; w 20; rush flames 14 84 36 p=DRAGON; bite 180 life=30; hit 3 RED; tower 120; flash RED; quake 6 28; bur flames 14 68; bur flames 8 48 p=DRAGON; w 24
+# ================================ WATER
+WATER_GUN WATER: vol drops 12 1 20 6; hit 0; bur drops 8 42 30; w 18
+HYDRO_PUMP WATER: dark WATER 7; aura drops 12 66 sound=splash; w 10; beam 140 12 WATER WHITE sound=splash; hit 3; bur drops 14 66 40; ring T 20 170; quake 6 28; w 22
+BUBBLE_BEAM WATER: vol bubbles 20 2 26 24 wave=6 sound=goo; hit 1; bur bubbles 9 48; w 18
+CLAMP WATER: bite 130 p=FAIRY life=34; hit 1; it SQUASH 120 30; bur bubbles 8 46; w 8; ring T 130 40 24; w 18
+BUBBLE WATER: vol bubbles 9 3 32 20 wave=8 sound=goo; hit 0; bur bubbles 6 34; w 16
+WITHDRAW WATER: me SQUASH 120 40; wall NORMAL cocoon 130 x=0; better drops n=5; w 8
+WATERFALL WATER: rush drops 12 66 34; tower 120; geyser; se splash; hit 2; it HOP 30 30; bur drops 13 60 40; w 20
+SPLASH WATER: me HOP 34 20; se splash A; spill drops 9 A 44 g=30; w 16; me HOP 34 20; slide surge 110 26; hit 0; bur drops 6 40 30; w 16
+CRABHAMMER WATER: jump 54 40; side claw 160 y=-60; hit 2; ground; bur drops 13 60 40; quake 4 18; w 20
+OCTAZOOKA DARK: orb 60 110 22 pic=boulder trail=drops sound=splash; hit 1; spill drops 12 T 56; cloud DARK n=2 s=80; w 16
+WHIRLPOOL WATER: wind 190 life=70 sound=splash; orbit drops 10 44 T 60 spin=24; it SPIN 1 50; hit 0; bur drops 7 46; w 36
+WATER_SPOUT WATER: back WATER_2; me SQUASH 120 36; se rumble A; w 18; geyser; fall drops 24 46 iv=2; tower 140; hit 3; bur drops 15 70 40; quake 6 34; w 24
+MUDDY_WATER GROUND: back WATER_2; slide surge 190 38; slide surge 160 34 p=WATER; hit 2; bur drops 13 64 36; quake 3 24; w 22
+WATER_SPORT WATER: me HOP 16 24; spill drops 14 A 64 g=30; se splash A; w 14; shower drops; w 26
+WATER_PULSE WATER: back WATER_PULSE; core orb 80 30; w 18; rings 6 140 pic=ring sound=splash; hit 1; ring T 20 170 n=3; bur drops 9 52; w 22
+HYDRO_CANNON WATER: back HYDRO_CANNON; aura drops 16 76 sound=power; core orb 130 44; w 30; beam 190 14 WATER WHITE sound=splash; hit 3; blast WATER s=195; bur drops 16 76 40; me KNOCK -12 26; quake 8 38; w 26
+BRINE WATER: orb 60 100 24 trail=bubbles; slide surge 130 26; hit 1; bur drops 10 52 34; spill stars 5 T 30 p=WHITE; w 18
+AQUA_RING WATER: ring A 60 140 44 n=3; orbit drops 8 38 A 54; se splash A; w 30; heal WATER drops; w 4
+AQUA_TAIL WATER: me SPIN 1 32; w 18; slide surge 130 24 w=8; cut 20 195 life=22; hit 2; bur drops 13 60 36; w 20
+AQUA_JET WATER: glow WATER 20; warp 40 at=.42 sound=splash; cut 0 195 h=80 sound=dash; hit 1; bur drops 11 54 30; w 18
+SOAK WATER: fall drops 24 34 iv=2; tower 110; mark WATER 40 12; sink drops 6 T; w 24
+SCALD WATER: beam 80 9 WATER FIRE sound=splash; hit 2; up puffs 10 T p=WHITE; bur drops 10 54 30; mark FIRE; w 20
+WATER_PLEDGE WATER: seal sigil 140 at=T y=24; se splash A; w 14; tower 130; hit 1; orbit drops 8 42 T 40; w 22
+RAZOR_SHELL WATER: core claw 100 22 p=WATER; go 48 26; cut 32 180; hit 1; cut 96 150 p=WHITE; bur drops 9 50; w 18
+STEAM_ERUPTION WATER: back FIRE; aura puffs 12 66 p=WHITE sound=power; w 12; beam 150 12 WATER FIRE sound=splash; hit 3; tower 130 p=WHITE; up puffs 12 T p=WHITE; quake 6 30; w 22
+WATER_SHURIKEN WATER: nail flower 1 1 16 60 p=WATER sound=swing; hit 0; bur drops 5 34; w 10
+ORIGIN_PULSE WATER: back WATER; seal sigil 180; aura drops 8 70 sound=moon; w 24; vol orb 12 2 24 34 s=60 sound=beam w=10; beam 120 8 WATER WHITE; hit 3; blast WATER s=195; bur drops 16 72; quake 7 36; w 26
+SPARKLING_ARIA WATER: cry HIGH; staff WATER; vol bubbles 18 2 30 30 wave=10 sound=sparkle; hit 2; bur bubbles 13 62; bur stars 8 48 p=WHITE; w 22
+LIQUIDATION WATER: glow WATER 24; rush drops 14 78 34; hit 2; slide surge 120 20 w=4; shock; bur drops 13 60 30; it SHAKE 4 26; w 18
+SPLISHY_SPLASH WATER: back WATER_2; slide surge 190 36; slide surge 150 30 p=TEAL; hit 2; bolts 1 110 p=ELECTRIC; bur drops 14 66 34; w 20
+BOUNCY_BUBBLE WATER: core orb 90 34; se goo A; w 20; lobbig orb 120; hit 1; bur bubbles 14 62; w 6; steal bubbles 10; heal WATER bubbles; w 2
+SNIPE_SHOT WATER: aim WATER 80; beam 50 5 WATER WHITE sound=ray life=14; hit 1; ring T 20 150; bur drops 11 56; w 18
+FISHIOUS_REND WATER: back WATER_2; rush drops 14 80 34; th shark 180 life=34; bite 170; hit 3; bur drops 14 64 30; quake 5 22; w 22
+LIFE_DEW WATER: dewdrop; se sparkle A; ring A 30 150 n=3 y=20; w 20; heal WATER drops; w 6
+FLIP_TURN WATER: me SPIN 2 30; warp 46 at=.44 sound=splash; cut 200 180 h=70; hit 1; bur drops 11 54; retreat drops; w 18
+SURGING_STRIKES WATER: th fist 90; hit 1; bur drops 7 44 20; cut 0 130 h=50 sound=splash; w 10
+WAVE_CRASH WATER: back WATER_2; rush drops 18 92 40; slide surge 190 26 w=6; hit 3; bur drops 15 70 34; me KNOCK -14 26; quake 5 26; w 22
+TRIPLE_DIVE WATER: me HOP 50 22; w 12; drop orb 80; hit 0; bur drops 7 44 30; w 10
+JET_PUNCH WATER: glow WATER 18; warp 34 at=.4 sound=splash; punch WATER 120 1 drops 10; cut 0 170 h=60 sound=dash; w 16
+AQUA_STEP WATER: me SWAY 16 34; spill drops 8 A 44; se splash A; w 20; kick WATER 90 1 x=-56; w 4; kick WATER 90 1 x=50 y=-10; bur drops 10 52; w 18
+CHILLING_WATER WATER: spray drops 14 2 22 16; hit 0; bur flakes 7 42 p=ICE; worse drops; w 4
+AQUA_CUTTER WATER: send slash; beam 24 4 WATER WHITE sound=cut life=14; cut 32 185; hit 1; bur drops 9 50; w 18
+HYDRO_STEAM WATER: pop sun 120 at=A y=-46 life=40 p=GOLD; aura drops 10 60 sound=splash; w 12; beam 120 11 WATER GOLD sound=splash; hit 2; up puffs 12 T p=WHITE; bur drops 11 56; w 20
+TIDAL_DANCE WATER: me SWAY 18 60; orbit drops 9 42 A 56 spin=14; surge_a; se splash A; w 36; better drops n=8 pic2=surge; w 8
+# ================================ GRASS
+VINE_WHIP GRASS: me TILT 14 24; w 10; cut 20 170 sound=swing; hit 0; w 5; cut 118 150 sound=swing; hit 1; bur leaves 7 44; w 18
+ABSORB GRASS: ring T 130 40 26; hit 0; steal dots 8; heal GRASS dots; w 2
+MEGA_DRAIN GRASS: ring T 150 40 26 n=2; hit 1; bur dots 8 44; steal dots 14; heal GRASS; w 2
+LEECH_SEED GRASS: vol dots 4 5 28 12 arc=50 p=GOLD sound=swing; rise flower 60 x=-18; rise flower 60 x=18; w 4; steal dots 6; w 8
+GROWTH GRASS: pop sun 110 at=A y=-50 life=44 p=GOLD; me GROW 70 44; up leaves 8 A; se heal A; w 24; better leaves; w 6
+RAZOR_LEAF GRASS: se leaf A; vol leaves 14 1 20 30 sound=leaf; cut 20 110; cut 60 110; hit 1; bur leaves 8 48; w 18
+SOLAR_BEAM GRASS: dark GOLD 7; sunlight; aura dots 14 72 p=GOLD; core orb 90 50 p=GOLD; w 34; turn; back SOLAR_BEAM; core orb 120 20 p=GOLD; w 10; beam 160 14 GRASS GOLD; flash GOLD; hit 3; blast GRASS; quake 6 34; bur leaves 13 66; w 24
+STUN_SPORE ELECTRIC: fall dots 18 32 sound=gas; cloud ELECTRIC n=2 s=80; bolts 1 60; w 10
+SLEEP_POWDER GRASS: fall dots 18 32 sound=gas; cloud GRASS n=2 s=80; zzz; w 10
+PETAL_DANCE FAIRY: me SWAY 16 50; orbit petals 9 42 A 50 spin=18; se leaf A; w 26; vol petals 18 1 26 36 sound=leaf; wind 130 life=34 p=FAIRY; hit 3; bur petals 14 66; w 22
+SPORE GRASS: rise flower 90 p=RED; fall dots 20 34 sound=gas; cloud GRASS n=3; zzz GRASS; w 12
+COTTON_SPORE WHITE: vol puffs 14 2 36 34 sound=wind wave=8; orbit puffs 8 30 T 44; worse puffs; w 4
+GIGA_DRAIN GRASS: dark GRASS 9; ring T 190 40 28 n=3; hit 2; it SQUASH 90 34; bur dots 10 50; steal dots 18 s=40; heal GRASS stars n=12; w 4
+SYNTHESIS GRASS: sunlight; up leaves 8 A; se heal A; w 18; heal GRASS leaves; w 6
+INGRAIN GRASS: roots; se rumble A; up dots 8 A; w 20; heal GRASS dots; w 4
+NEEDLE_ARM GRASS: go 50 28; side fist 120 x=-50; hit 1; bur spike 6 46; nail spike 2 3 14 36; bur leaves 6 40; w 16
+AROMATHERAPY FAIRY: se sparkle A; shower petals; cloud FAIRY n=2 s=90 at=A; w 10; heal FAIRY petals; w 6
+GRASS_WHISTLE GRASS: sing 10 GRASS; vol leaves 6 4 34 20 wave=10; zzz GRASS; w 10
+BULLET_SEED GRASS: nail drill 2 3 14 24 p=GOLD sound=swing; hit 0; bur leaves 4 32; w 8
+FRENZY_PLANT GRASS: back LEAF_STORM; se rumble A; quake 6 50; rise spike 150 x=-40; rise spike 170 x=36; rise spike 195; hit 3; it HOP 30 30; bur leaves 15 74; bur rocks 10 60 46 p=GROUND; quake 8 36; w 28
+MAGICAL_LEAF GRASS: vol leaves 12 2 26 30 wave=12 p=PSYCHIC sound=sparkle; vol leaves 6 2 22 20 w=4; hit 1; bur leaves 8 48 p=PSYCHIC; w 18
+LEAF_BLADE GRASS: core sword 110 20; go 50 26; cut 32 190; w 3; cut 96 170 p=GOLD; hit 2; bur leaves 10 54; w 18
+WORRY_SEED GRASS: vol dots 3 6 28 8 arc=50 p=GOLD sound=swing; rise flower 80; it SHAKE 3 36; worse leaves; w 4
+SEED_BOMB GRASS: orb 50 80 24 pic=cocoon arc=60 spin=24 trail=leaves sound=swing; blast GRASS; hit 2; bur leaves 9 54; bur dots 9 44 30 p=GOLD; quake 3 16; w 20
+ENERGY_BALL GRASS: aura leaves 12 62; core orb 90 36; w 24; orb 90 120 24 trail=leaves sound=ray; blast GRASS; hit 2; bur dots 11 58; w 20
+LEAF_STORM GRASS: back LEAF_STORM; se wind A; vol leaves 24 1 24 44 sound=leaf w=12; wind 190 life=50; cut 20 150; cut 70 150; hit 3; bur leaves 16 74; quake 6 32; w 26
+POWER_WHIP GRASS: back IMPACT; me TILT 20 26; w 14; cut 40 195 life=26 sound=swing; hit 3; shock; cut 110 180 life=20; bur leaves 13 64; quake 5 24; w 22
+GRASS_KNOT GRASS: rise web 90 y=30; it TILT 30 40; hit 1; ground; bur leaves 9 50; w 20
+WOOD_HAMMER GRASS: jump 60 42; drop drum 160; hit 3; it SQUASH 220 30; shock; bur leaves 11 60; bur shards 9 52 40 p=GROUND; me KNOCK -12 24; quake 5 24; w 20
+SEED_FLARE GRASS: back GRASSY_TERRAIN; glow GRASS 40; aura dots 16 74 p=GOLD; w 26; flash GRASS; shock A 195; slide wave 190 28 sound=beam; hit 3; blast GRASS s=195; bur petals 16 72 p=FAIRY; quake 6 32; w 24
+GRASS_PLEDGE GRASS: seal sigil 140 at=T y=24; se leaf A; w 14; tower 130; hit 1; orbit leaves 8 42 T 40; w 22
+HORN_LEECH GRASS: rush leaves 9 64 30; th lance 120; hit 1; steal dots 12; heal GRASS; w 2
+LEAF_TORNADO GRASS: slide vortex 120 30 sound=wind w=12; wind 180 life=50; orbit leaves 10 40 T 50 spin=24; hit 1; bur leaves 9 54; w 24
+COTTON_GUARD WHITE: orbit puffs 10 30 A 54; se wind A; w 20; wall WHITE cloud 170 x=0; better puffs n=9; w 4
+FORESTS_CURSE GRASS: dark GRASS 10; rise spike 90 x=-34; rise spike 90 x=34; seal sigil 140 at=T; se hex; up leaves 8 T; w 26
+PETAL_BLIZZARD FAIRY: wind 150 at=T life=60; se leaf A; vol petals 22 1 30 50 sound=leaf; spill petals 12 A 80; hit 2; bur petals 14 70; quake 3 20; w 24
+SPIKY_SHIELD GRASS: wall GRASS shield 180; spill spike 8 A 50; ring A 30 180; w 24
+SAPPY_SEED GRASS: lobbig cocoon 120; blast GRASS; hit 2; rise flower 90 x=-24; rise flower 90 x=24; steal dots 8; w 6
+SOLAR_BLADE GRASS: dark GOLD 7; sunlight; aura dots 14 72 p=GOLD; core sword 130 50 p=GOLD; w 34; turn; back SOLAR_BEAM; go 56 30; cut 40 195 p=GOLD life=26; cut 40 170 p=WHITE; flash GOLD; hit 3; tower 120 p=GOLD; bur leaves 14 68; quake 5 26; w 22
+LEAFAGE GRASS: vol leaves 10 2 22 20; hit 0; bur leaves 7 42; w 18
+STRENGTH_SAP GRASS: ring T 130 40 26 n=2 p=RED; worse bars p=RED; steal dots 12 p=GOLD; heal GRASS; w 4
+TROP_KICK GRASS: me SPIN 2 30; w 12; kick GRASS 110 1; bur petals 9 52 p=FAIRY; bur stars 5 38 p=GOLD; worse petals p=RED; w 2
+DRUM_BEATING GRASS: pop drum 120 at=A x=20 y=10 life=50; old BELLY_DRUM A; w 10; old BELLY_DRUM A; rise spike 110 x=-26; rise spike 130 x=22; hit 2; bur leaves 9 54; quake 4 20; w 20
+BRANCH_POKE GRASS: go 42 26; th lance 90; hit 0; bur leaves 6 40; w 18
+APPLE_ACID ACID: lob boulder RED; hit 1; spill drops 16 T 60; se goo; up bubbles 7 T; worse drops; w 4
+GRAV_APPLE RED: drop boulder 110 y=-110; hit 2; it SQUASH 180 26; ground; bur leaves 9 52 p=GRASS; worse shards p=STEEL; w 4
+GRASSY_GLIDE GRASS: ground A 170; warp 42 at=.42 sound=leaf; cut 0 180 h=60; hit 1; bur leaves 11 56; w 18
+JUNGLE_HEALING GRASS: back GRASSY_TERRAIN; se moon A; shower leaves; orbit leaves 8 40 A 44; w 20; heal GRASS leaves n=12; w 8
+CHLOROBLAST GRASS: back CHLOROBLAST; glow GRASS 40 14; aura leaves 16 74; core orb 120 42; w 28; beam 150 13 GRASS GOLD; hit 3; blast GRASS s=195; me KNOCK -16 28; bur leaves 14 68; quake 7 32; w 24
+SPICY_EXTRACT RED: spray drops 16 1 24 22; mark RED 40 12; up flames 7 T p=FIRE; raise RED; w 12
+FLOWER_TRICK FAIRY: orb 40 60 26 pic=flower arc=50 trail=petals sound=laugh; w 2; blast FAIRY; flash GOLD; hit 2; spill petals 16 T 72; spill stars 8 T 50 p=GOLD; w 20
+TRAILBLAZE GRASS: rush leaves 12 74 32; hit 1; bur leaves 9 50; better leaves n=4; w 2
+MATCHA_GOTCHA GRASS: core orb 80 30; se swallow A; w 14; spray bubbles 18 1 24 28 sound=splash; hit 2; up puffs 8 T p=WHITE; steal dots 10; heal GRASS; w 2

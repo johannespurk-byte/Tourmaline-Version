@@ -17,11 +17,14 @@ warnings = []
 TIME = 2            # steps per step of the choreography; larger = slower
 SONGS = set(re.findall(r'\b(SE_\w+)', open('include/constants/songs.h').read()))
 cur = None
+TYPE = {n: t.lower() for n, t in re.findall(r'\n    \[MOVE_(\w+)\] =\n(?:(?!\n    \},)[\s\S])*?\.type = [^,]*?TYPE_(\w+),', open('src/data/moves_info.h').read())}
+MANY = {n for n, b in re.findall(r'\n    \[MOVE_(\w+)\] =\n    \{([\s\S]*?)\n    \},', open('src/data/moves_info.h').read()) if 'strikeCount' in b or 'EFFECT_MULTI_HIT' in b}
 
 
 class Move:
     def __init__(s, name, pal):
         s.name, s.pal, s.lines, s.now, s.bg, s.mon, s.live, s.pics, s.pals, s.count = name, pal, [], 0, None, {}, [], set(), set(), 0
+        s.scene = s.cry = s.hide = False; s.first = None
 
 
 def warn(t): warnings.append('%s: %s' % (cur.name, t))
@@ -38,6 +41,9 @@ def finish():
     if cur is None: return
     c = cur
     c.lines.append('waitforvisualfinish')
+    if c.hide: c.lines.append('invisible ANIM_ATTACKER')
+    if c.cry: c.lines += ['createvisualtask SoundTask_WaitForCry, 5', 'waitforvisualfinish']
+    if c.scene: c.lines += ['restorebg', 'waitbgfadeout', 'setarg 7, -1', 'waitbgfadein']
     if c.bg:
         c.lines.append('createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, %d, 0, %s' % (c.bg[1], c.bg[0]))
         c.lines.append('waitforvisualfinish')
@@ -48,8 +54,37 @@ def finish():
     for t in range(0, c.now + 60, 4):
         n = sum(1 for a, b, k in c.live if a <= t < b); m = sum(1 for a, b, k in c.live if a <= t < b and k)
         if n > 38 or m > 20: warn('%d sprites, %d of them big, at step %d' % (n, m, t)); break
-    if c.now < 90: warn('only %d steps' % c.now)
+    if c.now < (30 if c.name in MANY else 70): warn('only %d steps' % c.now)
+    if c.first is not None:
+        n = ''.join(x.capitalize() for x in c.name.split('_'))
+        c.lines = ['choosetwoturnanim Tm%s_Turn1, Tm%s_Turn2' % (n, n), 'end', 'Tm%s_Turn1:' % n] + c.first + ['Tm%s_Turn2:' % n] + c.lines
     moves.append((c.name, c.lines))
+
+
+def second_turn():
+    """what came so far is the first turn of an attack that takes two"""
+    global cur
+    c = cur
+    lines = len(moves); finish(); first = moves.pop()[1]
+    assert lines == len(moves)
+    cur = Move(c.name, c.pal); cur.lines.append('setalpha 12, 8'); cur.first = first
+
+
+def scene(name, dx, dy):
+    sides = ['BG_%s_OPPONENT' % name, 'BG_%s_PLAYER' % name]
+    cur.lines.append('fadetobgfromset %s, %s, %s' % (sides[0], sides[1], sides[0]) if sides[0] in BGS else 'fadetobg BG_' + name)
+    cur.lines.append('waitbgfadeout')
+    if dx or dy: cur.lines.append('createvisualtask AnimTask_StartSlidingBg, 5, %d, %d, 1, -1' % (dx, dy))
+    cur.lines.append('waitbgfadein'); cur.scene = True
+
+
+def cry_(kind):
+    cur.cry = True
+    cur.lines.append({'GROWL': 'createvisualtask SoundTask_PlayDoubleCry, 2, ANIM_ATTACKER, DOUBLE_CRY_GROWL', 'ROAR': 'createvisualtask SoundTask_PlayDoubleCry, 2, ANIM_ATTACKER, DOUBLE_CRY_ROAR',
+                      'HIGH': 'createvisualtask SoundTask_PlayCryHighPitch, 2, ANIM_ATTACKER, 2', 'ECHO': 'createvisualtask SoundTask_PlayCryWithEcho, 2, FALSE'}[kind])
+
+
+BGS = set(re.findall(r'\b(BG_\w+)', open('include/constants/battle_anim.h').read()))
 
 
 def w(n):
@@ -58,7 +93,9 @@ def w(n):
 
 
 def rgb(c): return 'RGB(%d, %d, %d)' % tuple(v >> 3 for v in c)
-def main(p): return rgb(art.PALETTES[p][1])
+def main(p):
+    if p not in art.PALETTES: raise SystemExit('%s: no palette %s' % (cur.name, p))
+    return rgb(art.PALETTES[p][1])
 
 
 def se(name, at=T):
@@ -72,7 +109,8 @@ def two(v): return v if isinstance(v, tuple) else (v, v)
 
 def fx(pic, a=T, b=None, path='move', x0=0, y0=0, x1=0, y1=0, x=0, var=(0, 0), n=1, iv=0, life=30, arc=0, wave=0, s=100, h=None, rot=0, spin=0,
        ease='lin', p=None, aim=0, blend=0, solid=0, behind=0, flat=0, cycle=0, at='both', flip=0):
-    p = p or cur.pal
+    p = p or cur.pal; rot = (rot + 128) % 256 - 128
+    if p not in art.PALETTES: raise SystemExit('%s: no palette %s' % (cur.name, p))
     if pic not in BIG and pic not in SMALL: raise SystemExit('%s: no picture %s' % (cur.name, pic))
     b = b or a
     s = two(s); h = s if h is None else two(h)
@@ -151,7 +189,11 @@ def jaws(at, life, size, p=None, turn=0, blend=0):
         fx('jaw', a=at, b=at, y0=o, y1=e, rot=127, s=size, life=life, ease='hit', p=p, blend=blend)
 
 
+def hit_sound(): se('TM_HIT_' + TYPE.get(cur.name, 'normal').replace('mystery', 'normal').upper())
+
+
 def hit(k, p='WHITE'):
-    se(('DOUBLE_SLAP', 'COMET_PUNCH', 'MEGA_KICK2', 'MEGA_KICK2')[k])
+    hit_sound()
+    if k >= 3: se('TM_A_STOMP')
     fx('impact', s=(30, 70 + 35 * k), life=14 + 2 * k, ease='out', p=p)
     mon(T, 'KNOCK', 6 + 5 * k, 20 + 4 * k)

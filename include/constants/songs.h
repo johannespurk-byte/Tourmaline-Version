@@ -701,6 +701,69 @@
 #define SE_TM_PLUS                  757 // a value goes up
 #define SE_TM_MINUS                 758 // a value goes down
 #define SE_TM_ACCEPT                759 // something has been settled
+#define SE_TM_HIT_NORMAL            760
+#define SE_TM_HIT_FIGHTING          761
+#define SE_TM_HIT_FLYING            762
+#define SE_TM_HIT_POISON            763
+#define SE_TM_HIT_GROUND            764
+#define SE_TM_HIT_ROCK              765
+#define SE_TM_HIT_BUG               766
+#define SE_TM_HIT_GHOST             767
+#define SE_TM_HIT_STEEL             768
+#define SE_TM_HIT_FIRE              769
+#define SE_TM_HIT_WATER             770
+#define SE_TM_HIT_GRASS             771
+#define SE_TM_HIT_ELECTRIC          772
+#define SE_TM_HIT_PSYCHIC           773
+#define SE_TM_HIT_ICE               774
+#define SE_TM_HIT_DRAGON            775
+#define SE_TM_HIT_DARK              776
+#define SE_TM_HIT_FAIRY             777
+#define SE_TM_HIT_SOUND             778
+#define SE_TM_A_WHOOSH              779
+#define SE_TM_A_SWING               780
+#define SE_TM_A_DASH                781
+#define SE_TM_A_CUT                 782
+#define SE_TM_A_BITE                783
+#define SE_TM_A_CHARGE              784
+#define SE_TM_A_POWER               785
+#define SE_TM_A_BEAM                786
+#define SE_TM_A_RAY                 787
+#define SE_TM_A_FLAME               788
+#define SE_TM_A_SPLASH              789
+#define SE_TM_A_ZAP                 790
+#define SE_TM_A_FREEZE              791
+#define SE_TM_A_WIND                792
+#define SE_TM_A_LEAF                793
+#define SE_TM_A_BOOM                794
+#define SE_TM_A_RUMBLE              795
+#define SE_TM_A_STOMP               796
+#define SE_TM_A_ROCKS               797
+#define SE_TM_A_GOO                 798
+#define SE_TM_A_GAS                 799
+#define SE_TM_A_HEX                 800
+#define SE_TM_A_MIND                801
+#define SE_TM_A_DRAIN               802
+#define SE_TM_A_HEAL                803
+#define SE_TM_A_UP                  804
+#define SE_TM_A_DOWN                805
+#define SE_TM_A_SHIELD              806
+#define SE_TM_A_SPARKLE             807
+#define SE_TM_A_KISS                808
+#define SE_TM_A_LOCK                809
+#define SE_TM_A_CHAIN               810
+#define SE_TM_A_GEAR                811
+#define SE_TM_A_WEB                 812
+#define SE_TM_A_BUZZ                813
+#define SE_TM_A_ROAR                814
+#define SE_TM_A_TIME                815
+#define SE_TM_A_STAR                816
+#define SE_TM_A_MOON                817
+#define SE_TM_A_FLASH               818
+#define SE_TM_A_COIN                819
+#define SE_TM_A_SWALLOW             820
+#define SE_TM_A_YAWN                821
+#define SE_TM_A_LAUGH               822
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

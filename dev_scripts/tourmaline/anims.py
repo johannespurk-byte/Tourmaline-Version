@@ -17,16 +17,19 @@ pos = rom.index(struct.pack('<II', 0x5EED1234, 1)) + 4
 flags = (1 << 31 if 'double' in sys.argv else 0) | (1 << 30 if 'turn2' in sys.argv else 0)
 nums = [int(a) for a in sys.argv[1:] if a.isdigit()]
 names = {}
+src = subprocess.run(['cpp', '-P', '-I', 'include', 'include/constants/moves.h'], capture_output=True, text=True).stdout
 n = -1
-for line in open('include/constants/moves.h'):  # only for the names
-    m = re.match(r'\s+(MOVE_\w+)(?:\s*=\s*(\w+))?,', line)
-    if m:
-        n = int(m[2]) if m[2] and m[2].isdigit() else names.get(m[2], n) if m[2] else n + 1
-        names[m[1]] = n
+for e in src[src.index('{') + 1:src.index('}')].split(','):
+    k, _, v = (x.strip() for x in e.partition('='))
+    if k:
+        n = (names[v] if v in names else eval(v, {}, names)) if v else n + 1
+        names[k] = n
+last_move = names['MOVES_COUNT_ALL'] - 1
+names = {k: v for k, v in names.items() if k.startswith('MOVE_')}
 label = {}
 for k, v in names.items():
     label.setdefault(v, k)
-first, last = nums if len(nums) == 2 else (1, max(names.values()))
+first, last = nums if len(nums) == 2 else (1, last_move)
 STEP = 40
 
 

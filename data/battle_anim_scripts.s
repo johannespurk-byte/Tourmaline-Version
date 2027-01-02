@@ -5297,7 +5297,7 @@ gBattleAnimMove_StruggleBug::
 gBattleAnimMove_Bulldoze::
 	createvisualtask AnimTask_Splash, 2, ANIM_ATTACKER, 3
 	delay 8
-	goto gBattleAnimMove_Earthquake
+	goto gBattleAnimMove_TmEarthquake
 
 gBattleAnimMove_FrostBreath::
 	fadetobg BG_ICE
@@ -7763,7 +7763,7 @@ gBattleAnimMove_FairyLock::
 
 gBattleAnimMove_KingsShield::
 	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_PROTECT, 0, 12, 12, RGB(12, 12, 12)   @Gray
-	goto gBattleAnimMove_Protect
+	goto gBattleAnimMove_TmProtect
 
 gBattleAnimMove_PlayNice::
 	loopsewithpan SE_M_SANDSTORM, SOUND_PAN_ATTACKER, 12, 3
@@ -11783,10 +11783,10 @@ gBattleAnimMove_FloatyFall::
 gBattleAnimMove_PikaPapow::
 	createvisualtask AnimTask_GetReturnPowerLevel, 2
 	delay 2
-	jumpreteq 0, gBattleAnimMove_ThunderShock
-	jumpreteq 1, gBattleAnimMove_ShockWave
-	jumpreteq 2, gBattleAnimMove_Thunderbolt
-	jumpreteq 3, gBattleAnimMove_Thunder
+	jumpreteq 0, gBattleAnimMove_TmThunderShock
+	jumpreteq 1, gBattleAnimMove_TmShockWave
+	jumpreteq 2, gBattleAnimMove_TmThunderbolt
+	jumpreteq 3, gBattleAnimMove_TmThunder
 
 gBattleAnimMove_BouncyBubble::
 	monbg ANIM_TARGET
@@ -11914,7 +11914,7 @@ gBattleAnimMove_GlitzyGlow::
 	unloadspritegfx ANIM_TAG_CIRCLE_OF_LIGHT
 	unloadspritepal ANIM_TAG_CIRCLE_OF_LIGHT
 	waitforvisualfinish
-	goto gBattleAnimMove_LightScreen
+	goto gBattleAnimMove_TmLightScreen
 
 gBattleAnimMove_BaddyBad::
 	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_STRAIGHT_BEAM, 0, 14, 14, RGB_BLACK
@@ -11942,7 +11942,7 @@ gBattleAnimMove_BaddyBad::
 	unloadspritegfx ANIM_TAG_STRAIGHT_BEAM
 	unloadspritepal ANIM_TAG_STRAIGHT_BEAM
 	waitforvisualfinish
-	goto gBattleAnimMove_Reflect
+	goto gBattleAnimMove_TmReflect
 
 gBattleAnimMove_SappySeed::
 	playsewithpan SE_M_TAKE_DOWN, SOUND_PAN_TARGET
@@ -12082,10 +12082,10 @@ PinkPetalVortex:
 gBattleAnimMove_VeeveeVolley::
 	createvisualtask AnimTask_GetReturnPowerLevel, 2
 	delay 2
-	jumpreteq 0, gBattleAnimMove_Tackle
-	jumpreteq 1, gBattleAnimMove_Headbutt
-	jumpreteq 2, gBattleAnimMove_TakeDown
-	jumpreteq 3, gBattleAnimMove_DoubleEdge
+	jumpreteq 0, gBattleAnimMove_TmTackle
+	jumpreteq 1, gBattleAnimMove_TmHeadbutt
+	jumpreteq 2, gBattleAnimMove_TmTakeDown
+	jumpreteq 3, gBattleAnimMove_TmDoubleEdge
 
 gBattleAnimMove_DoubleIronBash::
 	loopsewithpan SE_M_HARDEN, SOUND_PAN_ATTACKER, 28, 2
@@ -12413,7 +12413,7 @@ FishousRendBubbles:
 	return
 
 gBattleAnimMove_CourtChange::
-	goto gBattleAnimMove_TrickRoom
+	goto gBattleAnimMove_TmTrickRoom
 
 gBattleAnimMove_ClangorousSoul::
 	createvisualtask AnimTask_RockMonBackAndForth, 5, ANIM_ATTACKER, 2, 0
@@ -12464,7 +12464,7 @@ gBattleAnimMove_BodyPress::
 	end
 
 gBattleAnimMove_Decorate::
-	goto gBattleAnimMove_FlowerShield
+	goto gBattleAnimMove_TmFlowerShield
 
 gBattleAnimMove_DrumBeating::
 	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_MUSIC_NOTES, 0, 13, 13, RGB(12, 29, 0)   @Green
@@ -16838,7 +16838,7 @@ PopulationBombContinue:
 	end
 
 gBattleAnimMove_RevivalBlessing::
-	goto gBattleAnimMove_LunarBlessing
+	goto gBattleAnimMove_TmLunarBlessing
 
 gBattleAnimMove_TeraStarstorm::
 	fadetobg BG_COSMIC
@@ -28609,10 +28609,10 @@ Status_Clamp:
 
 Status_Thunder_Cage:
 	@ TODO
-	goto gBattleAnimMove_ThunderCage
+	goto gBattleAnimMove_TmThunderCage
 
 Status_Snap_Trap:
-	goto gBattleAnimMove_SnapTrap
+	goto gBattleAnimMove_TmSnapTrap
 
 Status_SandTomb:
 	simple_palette_blend unused_subpriority_offset=0, selector=F_PAL_TARGET, delay=2, initial_blend_y=0, target_blend_y=7, color=RGB(19, 17, 0)
@@ -28725,10 +28725,10 @@ RainDrops:
 	return
 
 gBattleAnimGeneral_Sun::
-	goto gBattleAnimMove_SunnyDay
+	goto gBattleAnimMove_TmSunnyDay
 
 gBattleAnimGeneral_Sandstorm::
-	goto gBattleAnimMove_Sandstorm
+	goto gBattleAnimMove_TmSandstorm
 
 gBattleAnimGeneral_Hail::
 	goto gBattleAnimMove_Hail
@@ -28737,12 +28737,12 @@ gBattleAnimGeneral_Snow::
 	goto gBattleAnimMove_Snowscape
 
 gBattleAnimGeneral_Fog::
-	goto gBattleAnimMove_Haze
+	goto gBattleAnimMove_TmHaze
 
 gBattleAnimGeneral_LeechSeedDrain::
 	createvisualtask AnimTask_GetBattlersFromArg, 5
 	delay 0
-	goto gBattleAnimMove_Absorb
+	goto gBattleAnimMove_TmAbsorb
 
 gBattleAnimGeneral_MonHit::
 	monbg ANIM_TARGET
@@ -34916,28 +34916,28 @@ gBattleAnimGeneral_SetWeather::
 gBattleAnimMove_MaxGuard::
 	createvisualtask AnimTask_DynamaxGrowth, 5, 1, 1
 	waitforvisualfinish
-	goto gBattleAnimMove_Protect
+	goto gBattleAnimMove_TmProtect
 	end
 
 gBattleAnimMove_MaxStrike::
 gBattleAnimMove_GMaxReplenish::
 	createvisualtask AnimTask_DynamaxGrowth, 5, 1, 1
 	waitforvisualfinish
-	goto gBattleAnimMove_GigaImpact
+	goto gBattleAnimMove_TmGigaImpact
 	end
 
 gBattleAnimMove_MaxAirstream::
 gBattleAnimMove_GMaxWindRage::
 	createvisualtask AnimTask_DynamaxGrowth, 5, 1, 1
 	waitforvisualfinish
-	goto gBattleAnimMove_Aeroblast
+	goto gBattleAnimMove_TmAeroblast
 	end
 
 gBattleAnimMove_MaxOoze::
 gBattleAnimMove_GMaxMalodor::
 	createvisualtask AnimTask_DynamaxGrowth, 5, 1, 1
 	waitforvisualfinish
-	goto gBattleAnimMove_GunkShot
+	goto gBattleAnimMove_TmGunkShot
 	end
 
 gBattleAnimMove_GMaxWildfire::
@@ -34946,7 +34946,7 @@ gBattleAnimMove_GMaxCentiferno::
 gBattleAnimMove_MaxFlare::
 	createvisualtask AnimTask_DynamaxGrowth, 5, 1, 1
 	waitforvisualfinish
-	goto gBattleAnimMove_BlastBurn
+	goto gBattleAnimMove_TmBlastBurn
 	end
 
 gBattleAnimMove_GMaxCannonade::
@@ -34955,7 +34955,7 @@ gBattleAnimMove_GMaxFoamBurst::
 gBattleAnimMove_MaxGeyser::
 	createvisualtask AnimTask_DynamaxGrowth, 5, 1, 1
 	waitforvisualfinish
-	goto gBattleAnimMove_HydroCannon
+	goto gBattleAnimMove_TmHydroCannon
 	end
 
 gBattleAnimMove_GMaxVineLash::
@@ -34965,14 +34965,14 @@ gBattleAnimMove_GMaxSweetness::
 gBattleAnimMove_MaxOvergrowth::
 	createvisualtask AnimTask_DynamaxGrowth, 5, 1, 1
 	waitforvisualfinish
-	goto gBattleAnimMove_FrenzyPlant
+	goto gBattleAnimMove_TmFrenzyPlant
 	end
 
 gBattleAnimMove_MaxLightning::
 gBattleAnimMove_GMaxStunShock::
 	createvisualtask AnimTask_DynamaxGrowth, 5, 1, 1
 	waitforvisualfinish
-	goto gBattleAnimMove_ZapCannon
+	goto gBattleAnimMove_TmZapCannon
 	end
 
 gBattleAnimMove_GMaxChiStrike::
@@ -34981,28 +34981,28 @@ gBattleAnimMove_GMaxRapidFlow::
 gBattleAnimMove_MaxKnuckle::
 	createvisualtask AnimTask_DynamaxGrowth, 5, 1, 1
 	waitforvisualfinish
-	goto gBattleAnimMove_CloseCombat
+	goto gBattleAnimMove_TmCloseCombat
 	end
 
 gBattleAnimMove_GMaxResonance::
 gBattleAnimMove_MaxHailstorm::
 	createvisualtask AnimTask_DynamaxGrowth, 5, 1, 1
 	waitforvisualfinish
-	goto gBattleAnimMove_SheerCold
+	goto gBattleAnimMove_TmSheerCold
 	end
 
 gBattleAnimMove_GMaxSandblast::
 gBattleAnimMove_MaxQuake::
 	createvisualtask AnimTask_DynamaxGrowth, 5, 1, 1
 	waitforvisualfinish
-	goto gBattleAnimMove_Fissure
+	goto gBattleAnimMove_TmFissure
 	end
 
 gBattleAnimMove_GMaxBefuddle::
 gBattleAnimMove_MaxFlutterby::
 	createvisualtask AnimTask_DynamaxGrowth, 5, 1, 1
 	waitforvisualfinish
-	goto gBattleAnimMove_BugBuzz
+	goto gBattleAnimMove_TmBugBuzz
 	end
 
 gBattleAnimMove_GMaxSteelsurge::
@@ -35010,21 +35010,21 @@ gBattleAnimMove_GMaxMeltdown::
 gBattleAnimMove_MaxSteelspike::
 	createvisualtask AnimTask_DynamaxGrowth, 5, 1, 1
 	waitforvisualfinish
-	goto gBattleAnimMove_HeavySlam
+	goto gBattleAnimMove_TmHeavySlam
 	end
 
 gBattleAnimMove_GMaxTerror::
 gBattleAnimMove_MaxPhantasm::
 	createvisualtask AnimTask_DynamaxGrowth, 5, 1, 1
 	waitforvisualfinish
-	goto gBattleAnimMove_ShadowBall
+	goto gBattleAnimMove_TmShadowBall
 	end
 
 gBattleAnimMove_GMaxGravitas::
 gBattleAnimMove_MaxMindstorm::
 	createvisualtask AnimTask_DynamaxGrowth, 5, 1, 1
 	waitforvisualfinish
-	goto gBattleAnimMove_PsychoBoost
+	goto gBattleAnimMove_TmPsychoBoost
 	end
 
 gBattleAnimMove_GMaxSmite::
@@ -35032,7 +35032,7 @@ gBattleAnimMove_GMaxFinale::
 gBattleAnimMove_MaxStarfall::
 	createvisualtask AnimTask_DynamaxGrowth, 5, 1, 1
 	waitforvisualfinish
-	goto gBattleAnimMove_Moonblast
+	goto gBattleAnimMove_TmMoonblast
 	end
 
 gBattleAnimMove_GMaxStonesurge::
@@ -35040,39 +35040,39 @@ gBattleAnimMove_GMaxVolcalith::
 gBattleAnimMove_MaxRockfall::
 	createvisualtask AnimTask_DynamaxGrowth, 5, 1, 1
 	waitforvisualfinish
-	goto gBattleAnimMove_RockWrecker
+	goto gBattleAnimMove_TmRockWrecker
 	end
 
 gBattleAnimMove_GMaxDepletion::
 gBattleAnimMove_MaxWyrmwind::
 	createvisualtask AnimTask_DynamaxGrowth, 5, 1, 1
 	waitforvisualfinish
-	goto gBattleAnimMove_SpacialRend
+	goto gBattleAnimMove_TmSpacialRend
 	end
 
 gBattleAnimMove_GMaxSnooze::
 gBattleAnimMove_MaxDarkness::
 	createvisualtask AnimTask_DynamaxGrowth, 5, 1, 1
 	waitforvisualfinish
-	goto gBattleAnimMove_DarkPulse
+	goto gBattleAnimMove_TmDarkPulse
 	end
 
 gBattleAnimMove_GMaxCuddle::
 	createvisualtask AnimTask_DynamaxGrowth, 5, 1, 1
 	waitforvisualfinish
-	goto gBattleAnimMove_Covet
+	goto gBattleAnimMove_TmCovet
 	end
 
 gBattleAnimMove_GMaxVoltCrash::
 	createvisualtask AnimTask_DynamaxGrowth, 5, 1, 1
 	waitforvisualfinish
-	goto gBattleAnimMove_VoltTackle
+	goto gBattleAnimMove_TmVoltTackle
 	end
 
 gBattleAnimMove_GMaxGoldRush::
 	createvisualtask AnimTask_DynamaxGrowth, 5, 1, 1
 	waitforvisualfinish
-	goto gBattleAnimMove_PayDay
+	goto gBattleAnimMove_TmPayDay
 	end
 
 @@@ DYNAMAX AND MAX RAIDS

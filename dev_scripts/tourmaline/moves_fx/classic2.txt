@@ -1,0 +1,217 @@
+# ================================ FIGHTING
+KARATE_CHOP FIGHT: go 46 28; side hand 100 x=0 y=-60 rot=64; hit 1; cut 64 140 p=GOLD; bur dots 8 42 p=GOLD; w 18
+DOUBLE_KICK FIGHT: kick s=80 k=1 y=-16; w 4; kick s=90 k=1 y=18; bur sparks 6 40; w 12
+JUMP_KICK FIGHT: jump 60 40; kick s=120 k=2 x=-50 y=-50 rot=30; bur sparks 9 54; shock s=150; w 18
+ROLLING_KICK FIGHT: me SPIN 2 36; se whoosh A; w 22; cut 20 180 h=60; kick s=100 k=1 x=-60; bur puffs 7 46; w 16
+SUBMISSION FIGHT: go 52 50; side hand 90 x=-44 rot=40; side hand 90 x=44 rot=-40 flip=1; it SPIN 1 40; se rumble; w 18; hit 2; ground; me KNOCK -10 20; w 18
+LOW_KICK FIGHT: kick s=80 k=1 x=-60 y=26; it TILT 26 34; cut 64 130 y=22 sound=swing h=50; bur puffs 6 44 y=20; w 18
+COUNTER FIGHT: pop shield 110 at=A x=18 p=RED life=26; se shield A; glow RED 30; w 20; go 56 28; th fist 130 p=RED; hit 2 RED; cut 64 170; bur sparks 9 54; w 18
+SEISMIC_TOSS FIGHT: back IN_AIR; go 50 30; it HOP 90 60; se whoosh; w 44; hit 3; it SQUASH 230 30; ground s=190; quake 7 30; bur rocks 10 60 p=ROCK; w 24
+HIGH_JUMP_KICK FIGHT: jump 100 50; back HIGHSPEED 2304 0; kick s=150 k=3 x=-60 y=-60 rot=32; shock s=190; bur sparks 12 66 p=GOLD; quake 5 22; w 20
+REVERSAL FIGHT: me SHAKE 3 40; glow RED 40 12; up sparks 8 A; se power A; w 24; go 56 28; flurry fist 3 80 1 p=RED; hit 3 RED; bur sparks 12 60 p=RED; w 16
+MACH_PUNCH FIGHT: warp 36 at=.4; th fist 100; hit 1; cut 0 180 p=WHITE sound=dash h=50; bur dots 8 46 p=WHITE; w 16
+DYNAMIC_PUNCH FIGHT: aura sparks 14 70 sound=power p=GOLD; core fist 110 30; w 20; punch RED 170 3 flames 12; blast FIRE; orbit stars 6 30 T 44 y=-30 p=GOLD; quake 6 28; w 24
+CROSS_CHOP FIGHT: go 54 30; cut 32 180 p=GOLD; cut 96 180 p=GOLD; w 4; hit 2; pop cross 150 p=WHITE; bur sparks 10 58; w 20
+VITAL_THROW FIGHT: side hand 90 x=-46 rot=50; side hand 90 x=46 rot=-50 flip=1; w 6; it HOP 60 36; se whoosh; w 24; hit 2; ground; bur puffs 8 48 y=20; w 16
+ROCK_SMASH FIGHT: go 48 28; th fist 100; hit 1; bur rocks 12 60 50 p=ROCK; se rocks; w 20
+FOCUS_PUNCH FIGHT: eyes GOLD; aura dots 16 76 p=GOLD; core orb 80 40 p=GOLD; w 46; back IMPACT; punch GOLD 180 3 sparks 14; flash GOLD; shock s=195 p=GOLD; quake 7 32; w 26
+SUPERPOWER FIGHT: glow RED 60 14; me GROW 60 50; aura sparks 14 70 p=RED sound=power; w 30; go 62 32; th fist 170 p=RED; hit 3 RED; blast RED; quake 7 30; bur rocks 10 64 40 p=ROCK; w 24
+REVENGE FIGHT: glow RED 40 12; up sparks 7 A p=RED; se power A; w 20; go 54 30; side fist 110 x=50 flip=1 p=RED; hit 1 RED; side fist 120 x=-50 p=RED; hit 2 RED; bur sparks 9 54 p=RED; w 16
+BRICK_BREAK FIGHT: go 50 30; side hand 120 x=0 y=-70 rot=64; hit 1; cut 64 170 p=GOLD; bur shards 12 64 46 p=STEEL; se rocks; quake 3 14; w 18
+ARM_THRUST FIGHT: th hand 90 rot=64; hit 0; ring T 20 90 16; w 10
+SKY_UPPERCUT FIGHT: back IN_AIR 0 2048; go 46 26; upper; hit 2; it HOP 80 40; tower 70 p=GOLD sound=whoosh; bur stars 9 56 p=GOLD; w 24
+BULK_UP FIGHT: me GROW 70 44; glow RED 44; se power A; up sparks 8 A p=RED; w 24; better bars p=RED pic2=fist; w 8
+WAKE_UP_SLAP FIGHT: side hand 120 x=-56 rot=64; hit 1; spill bubbles 7 T 50 p=PSYCHIC; bur stars 7 44 p=GOLD; w 18
+HAMMER_ARM FIGHT: jump 50 40; drop fist 170 rot=64; hit 3; it SQUASH 220 30; ground s=180; quake 5 22; bur rocks 8 52 40 p=ROCK; w 20
+CLOSE_COMBAT FIGHT: back HIGHSPEED 2304 0; go 60 60; flurry fist 5 80 2 8; th foot 130; hit 3 GOLD; shock s=190 p=GOLD; quake 6 26; bur sparks 12 64 p=RED; w 20
+FORCE_PALM FIGHT: go 48 28; th hand 110 rot=64 p=GOLD; hit 1; ring T 20 170 n=3 p=GOLD; bur sparks 8 50 p=ELECTRIC; w 20
+AURA_SPHERE TEAL: back AURA_SPHERE; aura dots 14 68; core orb 90 44; w 28; orb 90 110 24 trail=dots spin=0 sound=ray; hit 2; blast TEAL; bur glyphs 9 56; w 22
+DRAIN_PUNCH FIGHT: go 48 28; th fist 110 p=GRASS; hit 1; bur dots 8 40 p=GRASS; w 8; steal dots 10 p=GRASS; heal GRASS; w 4
+VACUUM_WAVE FIGHT: th fist 60 p=WHITE w=4; rings 4 120 p=WHITE sound=wind iv=4 life=20; hit 1; bur dots 8 46 p=WHITE; w 16
+FOCUS_BLAST FIGHT: back FOCUS_BLAST; aura sparks 14 72 p=GOLD; core orb 110 44 p=GOLD; w 30; orb 110 130 26 p=GOLD trail=sparks sound=beam; blast RED; hit 3 GOLD; quake 6 28; bur sparks 12 66; w 24
+STORM_THROW FIGHT: go 50 30; it SPIN 2 34; wind 120 p=WHITE life=36; w 14; hit 2 GOLD; ground; bur sparks 8 52 p=GOLD; w 18
+LOW_SWEEP FIGHT: me SQUASH 80 24; side foot 110 x=-70 y=26; hit 1; cut 64 170 y=24 sound=swing h=60; it TILT 30 34; w 20
+QUICK_GUARD FIGHT: warp 30 at=.4; wall FIGHT shield 150; cut 0 130 p=WHITE sound=dash h=40; w 18
+CIRCLE_THROW FIGHT: side hand 90 x=-46 rot=50; w 4; it SPIN 2 40; ring T 40 170 30 n=2; se whoosh; w 24; hit 1; it KNOCK 70 30; bur puffs 8 50; w 18
+FINAL_GAMBIT FIGHT: dark RED 9; glow GOLD 60 14; aura flames 16 76 p=GOLD sound=power; w 30; rush flames 16 92 40 p=GOLD; flash GOLD; hit 3 GOLD; blast GOLD s=195; quake 8 36; bur stars 14 70 p=GOLD; w 26
+SECRET_SWORD FIGHT: seal sigil 130 p=TEAL; core sword 120 30 p=TEAL; se charge A; w 24; send sword; hit 2; cut 32 180 p=TEAL; bur glyphs 10 56 p=TEAL; w 20
+SACRED_SWORD FIGHT: core sword 140 30 p=GOLD; se flash A; w 20; go 54 30; cut 32 190 p=GOLD; w 4; cut 96 190 p=WHITE; hit 2 GOLD; pop cross 140 p=GOLD; bur stars 9 54 p=GOLD; w 20
+FLYING_PRESS FIGHT: jump 110 56; drop wing 120 p=WHITE; hit 3; it SQUASH 230 32; ground s=195; quake 5 22; bur feathers 10 60 p=FLYING; w 22
+MAT_BLOCK NORMAL: se stomp A; grow crystal; wall NORMAL panel 160; up puffs 7 A; w 22
+POWER_UP_PUNCH FIGHT: go 46 28; th fist 90 p=RED; hit 1; bur sparks 7 42; w 8; better bars p=RED; w 6
+NO_RETREAT FIGHT: glow RED 50 13; seal sigil 150 p=RED; se roar A; w 20; better flames p=RED n=10; ring A 30 190 n=2; w 14
+OCTOLOCK FIGHT: side hand 90 x=-50 rot=40; side hand 90 x=50 rot=-40 flip=1; side hand 80 x=0 y=-60 rot=64; side hand 80 x=0 y=50 rot=192; it SQUASH 130 36; ring T 160 40 26 n=2; se chain; w 26
+BODY_PRESS FIGHT: wall STEEL cocoon 130 x=0; w 4; jump 80 44; hit 3; it SQUASH 240 30; ground s=190; quake 5 22; bur shards 10 58 p=STEEL; w 20
+COACHING FIGHT: pop hand 80 at=A x=24 rot=20 life=36; se lock A; w 12; up notes 4 A p=WHITE; w 12; raise RED; w 16
+METEOR_ASSAULT FIGHT: back COSMIC; aura stars 14 72 p=GOLD; core lance 150 40 p=GOLD; w 28; rush flames 16 90 40; th lance 190 p=GOLD; hit 3 GOLD; flash WHITE; blast FIRE s=195; quake 7 32; w 26
+THUNDEROUS_KICK FIGHT: jump 90 46; bolts 1 190 p=ELECTRIC; kick ELECTRIC 150 3 x=-50 y=-56 rot=30; shock p=ELECTRIC; bur sparks 12 64 p=ELECTRIC; quake 5 22; w 20
+VICTORY_DANCE FIGHT: me SPIN 2 50; orbit flames 7 38 A 54 p=FIRE; se sparkle A; w 34; better stars p=GOLD pic2=bigstar; w 10
+TRIPLE_ARROWS FIGHT: kick s=90 k=1; nail lance 3 5 18 70 p=GRASS; hit 2; bur leaves 9 54 p=GRASS; w 18
+AXE_KICK FIGHT: jump 60 44; drop foot 160 rot=20; cut 64 190 p=RED; hit 3; it SQUASH 200 26; ground; bur sparks 10 58; w 20
+COLLISION_COURSE FIGHT: back IMPACT; rush flames 18 96 44 p=FIRE; hit 3 GOLD; blast FIRE s=195; it SQUASH 200 30; quake 7 32; bur rocks 12 70 40 p=ROCK; w 26
+COMBAT_TORQUE FIGHT: se gear A; me SHAKE 2 24; up puffs 6 A p=DARK; w 16; back IN_AIR; rush sparks 16 92 38; hit 3; th gear 140 p=RED; bur sparks 12 62 p=GOLD; quake 5 22; w 20
+UPPER_HAND FIGHT: me VANISH 0 20; w 10; upper; hit 1; it HOP 30 24; bur dots 8 42 p=GOLD; w 18
+# ================================ FLYING
+GUST FLYING: me SWAY 8 24; se wind A; slide vortex 90 30 sound=whoosh; hit 0; wind 120 life=34; bur leaves 6 46 p=GRASS; w 16
+RAZOR_WIND FLYING: me SWAY 10 50; se wind A; orbit slash 4 36 A 50 s=60; better dots; turn; send slash; hit 2; cut 32 150; cut 96 150; bur dots 10 56; w 20
+WING_ATTACK FLYING: go 50 30; side wing 120 x=-40 y=-14; side wing 120 x=40 y=-14 flip=1; hit 1; bur feathers 8 48; w 18
+PECK FLYING: go 40 24; th drill 60 p=GOLD; hit 0; bur feathers 4 34; w 16
+DRILL_PECK FLYING: go 54 46; th drill 110 p=GOLD life=44 w=8; hit 1; w 7; hit 1; w 7; hit 2; bur feathers 10 54; w 18
+MIRROR_MOVE WHITE: wall WHITE mirror 140; eyes TEAL; w 10; steal feathers 8 p=FLYING sound=laugh; w 8
+AEROBLAST FLYING: back AEROBLAST; aura feathers 12 70 sound=wind; core orb 90 36 p=WHITE; w 24; beam 130 12 FLYING WHITE sound=wind; wind 180 life=46 p=WHITE; hit 3; bur feathers 14 66; quake 5 24; w 24
+FEATHER_DANCE WHITE: me SWAY 12 40; se leaf A; fall feathers 16 34 sound=leaf; worse feathers n=8; w 10
+AIR_CUTTER FLYING: se cut A; send slash; cut 20 130; cut 50 130; hit 1; bur dots 8 46 p=WHITE; w 18
+AERIAL_ACE FLYING: warp 44 at=.45; cut 24 190 p=WHITE; w 5; cut 104 170; hit 1; bur feathers 8 50 p=WHITE; w 18
+ROOST FLYING: wings; up feathers 8 A p=WHITE; w 20; heal GOLD feathers; w 8
+PLUCK FLYING: go 44 28; th drill 80 p=GOLD; hit 1; w 4; th drill 70 p=GOLD y=10; hit 0; steal dots 5 p=RED sound=bite; w 4
+TAILWIND FLYING: back HIGHSPEED 2304 0; se wind A; vol feathers 14 2 26 34 p=WHITE sound=wind; rings 4 120 p=WHITE sound=wind; raise FLYING; w 10
+AIR_SLASH FLYING: back SKY; se cut A; send slash; cut 32 190; w 5; cut 90 170 p=WHITE; hit 2; bur dots 10 56 p=WHITE; w 20
+BRAVE_BIRD FLYING: back SKY -2304 0; glow FIRE 30; me HOP 40 30; se wind A; w 20; rush flames 18 96 40 p=FLYING; flash WHITE; hit 3; shock s=190; bur feathers 14 68; me KNOCK -14 24; quake 6 26; w 24
+DEFOG WHITE: wings; se wind A; slide cloud 160 40 p=WHITE sound=wind; spill puffs 14 T 90 p=WHITE; worse puffs p=FLYING; w 8
+CHATTER FLYING: cry GROWL; vol notes 12 2 26 24 p=SOUND sound=laugh; rings 4 90 p=SOUND sound=buzz; hit 1; orbit stars 5 30 T 40 p=GOLD y=-30; w 20
+ACROBATICS FLYING: me HOP 50 24; se whoosh A; w 12; warp 40 at=.4; cut 30 140 p=WHITE; hit 1; w 5; cut 200 150; hit 1; bur feathers 9 52; w 18
+HURRICANE FLYING: back HURRICANE; se wind A; slide vortex 150 34; wind 195 life=70; it SPIN 1 50; bolts 1 150 p=ELECTRIC; w 12; hit 3; bur leaves 12 70 p=GRASS; quake 5 30; w 26
+OBLIVION_WING DARK: dark RED 9; aura feathers 12 70 p=RED sound=hex; beam 110 10 RED DARK; hit 2 RED; w 4; steal dots 12 p=RED; heal RED feathers; w 6
+DRAGON_ASCENT FLYING: back COSMIC 0 2048; glow GRASS 40; me DIVE 0 80; se roar A; w 46; crash; flash GRASS; hit 3 GOLD; blast GRASS s=195; quake 8 34; bur sparks 14 70 p=GOLD; w 26
+BEAK_BLAST FIRE: core drill 110 40 x=16; aura flames 12 60; w 26; go 60 32; th drill 150; hit 2; blast; bur flames 12 62; bur feathers 8 50 p=FLYING; w 20
+FLOATY_FALL FLYING: me HOP 90 50; up puffs 6 A p=WHITE; se whoosh A; w 34; go 50 26; hit 2; it SQUASH 180 28; bur puffs 10 56 p=WHITE; bur stars 6 40 p=GOLD; w 18
+DUAL_WINGBEAT FLYING: side wing 130 x=-44 y=-16; hit 1; bur feathers 6 42; w 12
+ESPER_WING PSYCHIC: glow PSYCHIC 30; wings; se mind A; w 14; send slash; hit 2; side wing 120 x=-40; bur feathers 10 54 p=PSYCHIC; seal sigil 120 at=T; w 20
+BLEAKWIND_STORM ICE: back HURRICANE; se wind A; wind 190 life=60; fall flakes 16 40 sound=freeze; hit 2; bur flakes 12 64; bur feathers 8 50 p=FLYING; quake 4 22; w 24
+# ================================ POISON
+POISON_STING POISON: nail spike 1 1 20 40; hit 0; bur bubbles 4 28; w 20
+ACID ACID: spray * 12 2 22 20; hit 0; bur bubbles 7 40 30; up bubbles 5 T; w 18
+POISON_POWDER POISON: se gas A; fall dots 16 32 sound=gas; cloud POISON n=2 s=80; w 10
+TOXIC POISON: dark POISON 9; se goo A; fall drops 10 26 sound=goo; up bubbles 12 T; pop skull 120 y=-10 life=40; mark POISON 50 12; w 32
+SMOG POISON: cloud DARK n=4; cloud POISON n=3 s=90; hit 0; up bubbles 5 T; w 16
+SLUDGE POISON: orb 50 90 24 pic=boulder arc=40 trail=bubbles; hit 1; bur bubbles 9 48 30; sink drops 6 T; w 18
+POISON_GAS POISON: se gas A; cloud POISON n=5 s=130; mark POISON; up bubbles 8 T; w 18
+ACID_ARMOR ACID: me SQUASH 200 50; se goo A; up bubbles 9 A; w 30; wall ACID cocoon 130 x=0; better drops; w 8
+SLUDGE_BOMB POISON: me GROW 40 24; orb 80 130 26 pic=boulder arc=60 trail=bubbles; blast POISON; hit 2; bur bubbles 14 62 30; quake 4 20; w 22
+POISON_FANG POISON: go 50 28; bite 120; hit 1; bur bubbles 8 46; mark POISON; w 18
+POISON_TAIL POISON: me SPIN 1 34; w 20; cut 20 180; hit 1; bur drops 9 50; cut 120 130; w 18
+GASTRO_ACID ACID: fall drops 16 28 sound=goo; tower 80 p=ACID; worse bubbles; pop mute 80 life=30; w 12
+TOXIC_SPIKES POISON: vol spike 4 5 28 6 arc=50 sound=swing s=40; ground T 180; up bubbles 8 T; rise spike 60 x=-20; rise spike 60 x=20; w 18
+POISON_JAB POISON: go 50 28; th hand 110 rot=64; hit 2; nail spike 2 3 14 40; bur bubbles 9 50; w 16
+CROSS_POISON POISON: go 52 28; cut 32 180; cut 96 180; w 3; hit 1; bur bubbles 10 54; pop cross 110; w 18
+GUNK_SHOT POISON: back GUNK_SHOT; aura bubbles 12 66 sound=goo; orb 90 150 26 pic=boulder trail=bubbles spin=20; blast POISON; hit 3; bur rocks 10 64 40; bur bubbles 8 46; quake 6 28; w 24
+VENOSHOCK POISON: vol drops 12 2 22 16 sound=goo; hit 1; bolts 1 120; bur bubbles 9 50; mark POISON; w 18
+SLUDGE_WAVE POISON: back WATER_2; slide surge 180 40; slide surge 150 34; hit 2; bur bubbles 14 66 20; quake 4 24; w 22
+COIL POISON: me SPIN 1 40; ring A 130 50 30; se web A; ring A 120 40 30; w 20; better bars; w 8
+ACID_SPRAY ACID: spray drops 18 1 22 26; hit 0; bur bubbles 9 50 30; worse drops; w 6
+CLEAR_SMOG WHITE: cloud WHITE n=4; hit 0; spill dots 10 T 56; se sparkle; w 20
+BELCH POISON: me SQUASH 180 36; se swallow A; w 20; old UPROAR A; rings 6 150 sound=roar; vol bubbles 12 2 24 30; hit 3; cloud POISON n=2; quake 4 20; w 20
+VENOM_DRENCH POISON: fall drops 18 34 sound=goo; slide surge 120 30; worse bubbles n=9; w 8
+BANEFUL_BUNKER POISON: grow spike; wall POISON cocoon 150 x=0; spill spike 8 A 50; up bubbles 6 A; w 20
+TOXIC_THREAD POISON: vol dots 12 1 22 8 sound=web; pop web 140 life=40; up bubbles 6 T; worse drops; w 8
+PURIFY POISON: mark WHITE; up bubbles 8 T; spill stars 8 T 50 p=WHITE; se sparkle; w 20; heal GRASS; w 6
+CORROSIVE_GAS ACID: cloud ACID n=5 s=140; sink drops 8 T; worse shards p=STEEL; w 10
+DIRE_CLAW POISON: glow POISON 24; go 54 28; claw 160; hit 1; w 5; claw 150 flip=1 p=DARK; bur bubbles 10 54; w 20
+BARB_BARRAGE POISON: nail spike 10 2 18 40; hit 1; rise spike 90 x=-16; rise spike 110 x=14; bur bubbles 9 52; w 16
+MORTAL_SPIN POISON: me SPIN 4 50; spill bubbles 10 A 56; se whoosh A; w 22; go 52 26; hit 1; wind 120 life=34; bur bubbles 8 50; w 16
+NOXIOUS_TORQUE POISON: se gear A; up bubbles 8 A; me SHAKE 2 24; w 16; rush bubbles 16 92 38; th gear 140; hit 3; cloud POISON n=2; bur bubbles 12 62; quake 5 22; w 18
+MALIGNANT_CHAIN POISON: dark POISON 9; se chain A; chain; hit 2; it SQUASH 130 34; ring T 170 40 30 n=2; pop skull 110 y=-10; bur bubbles 12 60; w 22
+# ================================ GROUND
+SAND_ATTACK GROUND: me KNOCK -10 20; spray dots 18 1 20 20 sound=gas; hit 0; cloud GROUND n=2 s=80; worse dots; w 4
+EARTHQUAKE GROUND: back FISSURE; jump 40 34; quake 9 54; se boom; shock A 190; rise quake 150 x=0; rise spike 110 p=ROCK x=-26; rise spike 120 p=ROCK x=24; hit 3; bur rocks 14 70 50 p=ROCK; w 30
+FISSURE GROUND: back FISSURE; quake 9 64; se rumble; rise quake 180; cut 64 190 p=DARK life=30 y=10; it SINK 80 60; w 24; hit 3; bur rocks 14 72 50 p=ROCK; tower 90 p=RED sound=boom; w 30
+BONE_CLUB WHITE: go 46 28; side baton 130 x=-30 y=-60 rot=60; hit 1; bur dots 7 44; w 18
+BONEMERANG WHITE: orb 100 110 24 pic=baton arc=40 spin=60 sound=swing; hit 1; bur dots 6 38; w 12
+BONE_RUSH WHITE: side baton 110 x=-50 y=-30 rot=40; hit 0; bur dots 5 34; w 12
+MUD_SLAP GROUND: spray rocks 10 2 20 18; hit 0; bur drops 7 42 30; w 18
+SPIKES GROUND: vol spike 6 4 28 4 arc=50 p=STEEL sound=swing s=36; rise spike 50 p=STEEL x=-28; rise spike 56 p=STEEL; rise spike 50 p=STEEL x=28; se chain; w 22
+MAGNITUDE GROUND: back FISSURE; quake 7 44; se rumble; ground T 190 n=3; rise quake 150; hit 2; bur rocks 11 62 46 p=ROCK; w 26
+MUD_SPORT GROUND: me HOP 16 24; spill drops 12 A 54 g=30; se goo A; w 14; shower drops p=GROUND; w 26
+SAND_TOMB GROUND: se rumble; wind 170 life=60 p=GROUND; it SINK 20 50; fall dots 16 32 sound=gas; hit 0; bur rocks 7 46; w 20
+MUD_SHOT GROUND: vol drops 12 2 20 12 sound=goo; hit 1; bur drops 10 48 34; worse dots; w 4
+EARTH_POWER GROUND: back FISSURE; quake 5 40; se rumble; rise quake 140; w 8; tower 130 p=FIRE sound=boom; hit 2; bur flames 9 56 p=FIRE; bur rocks 10 66 50; w 24
+MUD_BOMB GROUND: orb 70 110 26 pic=boulder arc=60 trail=drops sound=goo; hit 2; blast GROUND; bur drops 12 58 36; w 20
+BULLDOZE GROUND: jump 34 34; se stomp A; ground A 190; slide quake 150 30 sound=rumble; hit 1; quake 5 30; bur rocks 9 56 40; w 18
+DRILL_RUN GROUND: back FISSURE; me SPIN 3 30; rush rocks 12 84 42; th drill 160 life=46 w=8; hit 2; w 8; hit 2; bur rocks 12 64 40; w 20
+ROTOTILLER GROUND: se gear A; rise quake 120; up rocks 8 T; raise GRASS; up leaves 6 A p=GRASS; w 14
+THOUSAND_ARROWS GROUND: back COSMIC; se charge A; vol lance 6 2 26 30 p=GRASS s=70 sound=star; fall spike 12 40 p=GRASS s=50; hit 2; quake 5 26; bur shards 12 64; w 22
+THOUSAND_WAVES GRASS: back COSMIC; se rumble A; slide surge 180 40; slide surge 150 34; hit 2; ring T 180 50 30 n=2; bur shards 12 62; quake 5 26; w 20
+LANDS_WRATH GROUND: back FISSURE; seal sigil 150 p=GRASS; se rumble A; w 14; rise quake 170; tower 130 p=GRASS; hit 2; bur rocks 14 68 50; quake 6 34; w 24
+PRECIPICE_BLADES GROUND: back MAGMA_STORM; se boom; quake 9 50; rise spike 150 p=FIRE x=-34; rise spike 190 p=FIRE; rise spike 160 p=FIRE x=32; hit 3; tower 130 p=RED; bur rocks 14 72 50; w 30
+SHORE_UP GROUND: se rumble A; grow quake; up dots 12 A; w 14; heal GOLD dots; w 6
+HIGH_HORSEPOWER GROUND: back IMPACT; rush rocks 14 86 40; drop foot 150; hit 3; quake 6 26; ground; bur rocks 11 62 40; w 20
+STOMPING_TANTRUM GROUND: glow RED 50; me STOMP 30 24; se stomp A; w 14; me STOMP 30 24; se stomp A; w 14; jump 50 34; hit 2; it SQUASH 200 26; quake 6 28; bur rocks 10 58 40; w 20
+SHADOW_BONE GHOST: back NIGHTMARE; core baton 130 30 p=GHOST; up flames 8 A; w 18; side baton 150 x=-40 y=-60 rot=60; hit 2; bur flames 11 58; w 22
+SCORCHING_SANDS FIRE: se flame A; slide cloud 150 34 p=GROUND sound=flame; vol dots 14 2 22 26 p=GROUND; hit 1; bur flames 9 54; cloud GROUND n=2; w 16
+HEADLONG_RUSH GROUND: back ROCK_WRECKER; glow RED 24; rush rocks 18 96 44; hit 3; shock s=195 p=GROUND; quake 7 32; bur rocks 14 70 50; w 24
+SANDSEAR_STORM GROUND: back FIRE; wind 190 life=60; se flame; fall flames 12 40 p=FIRE; hit 2; bur rocks 11 62; quake 4 24; w 24
+# ================================ ROCK
+ROCK_THROW ROCK: orb 60 80 22 pic=boulder arc=50 spin=24 sound=swing; hit 1; bur rocks 8 48 40; w 18
+ROCK_SLIDE ROCK: se rumble; meteors 1 90 tail=puffs tp=ROCK; fall boulder 5 38 s=80 sound=rocks iv=5; hit 2; quake 5 30; bur rocks 12 64 40; w 22
+ANCIENT_POWER ROCK: seal sigil 140 p=GOLD; up rocks 9 A; se power A; w 22; vol boulder 4 4 24 20 s=60 sound=rocks; hit 1; bur rocks 9 54 30; bur glyphs 6 40 p=GOLD; w 18
+ROLLOUT ROCK: me SPIN 3 40; se rumble A; rush puffs 8 70 30; hit 1; bur rocks 7 46 30; w 12
+ROCK_TOMB ROCK: drop boulder 110; hit 1; rise spike 110 x=-30; rise spike 110 x=30; it SINK 14 36; quake 3 20; bur rocks 8 50 40; w 20
+ROCK_BLAST ROCK: orb 60 70 18 pic=boulder spin=30 sound=rocks; hit 0; bur rocks 6 40 30; w 10
+ROCK_POLISH ROCK: me SHAKE 2 20; shine; se gear A; w 20; better stars p=WHITE; w 8
+POWER_GEM ROCK: core crystal 110 34 p=FAIRY; se shield A; w 20; vol shards 12 2 22 20 p=FAIRY sound=ray w=0; beam 60 6 GOLD WHITE; hit 1; bur shards 12 58 p=FAIRY; w 20
+ROCK_WRECKER ROCK: back ROCK_WRECKER; up rocks 12 A; core boulder 150 40; se rumble A; w 30; orb 150 190 26 pic=boulder trail=rocks spin=16 sound=boom; hit 3; blast ROCK s=195; quake 8 36; bur rocks 16 76 50; w 26
+STONE_EDGE ROCK: se rumble; quake 4 30; rise spike 130 x=-30; w 2; rise spike 190; hit 2; rise spike 140 x=30; bur shards 12 64 40; w 22
+STEALTH_ROCK ROCK: vol rocks 8 3 30 30 arc=60 sound=swing; orbit rocks 8 50 T 50 spin=6; rise spike 60 x=-34; rise spike 60 x=34; se rocks; w 24
+HEAD_SMASH ROCK: back IMPACT; aura rocks 12 70 sound=power; rush rocks 18 98 42; flash WHITE; hit 3; blast ROCK s=195; me KNOCK -20 30; quake 8 36; bur rocks 16 76 40; w 26
+WIDE_GUARD ROCK: wall ROCK shield 190; ring A 30 195 n=2 p=GOLD; grow spike; w 20
+SMACK_DOWN ROCK: se whoosh A; lob; hit 1; it SQUASH 180 26; ground; bur rocks 8 52 40; w 18
+DIAMOND_STORM ICE: back COSMIC; aura crystal 5 60 p=WHITE sound=shield s=40; wind 170 life=50 p=WHITE; vol shards 16 1 22 30 p=WHITE sound=star; hit 2; bur shards 14 66 p=FAIRY; flash WHITE; w 24
+ACCELEROCK ROCK: glow ROCK 20; warp 38 at=.4; cut 0 170 h=50 p=GOLD sound=dash; hit 1; bur rocks 9 52; w 18
+TAR_SHOT DARK: spray drops 16 1 22 22 sound=goo; cloud DARK n=2 s=80; sink drops 10 T; worse drops; w 6
+METEOR_BEAM ROCK: back COSMIC; aura rocks 14 74 p=GOLD sound=power; up stars 8 A p=GOLD; better bars p=GOLD; turn; back COSMIC; beam 130 12 ROCK GOLD; hit 3; meteors 2 70; bur rocks 14 70; quake 5 26; w 24
+SALT_CURE WHITE: se whoosh A; fall shards 18 30 sound=sparkle; hit 0; spill shards 10 T 46; mark WHITE; ring T 30 130 n=2; w 22
+MIGHTY_CLEAVE ROCK: back ROCK_WRECKER; core sword 150 30 p=ROCK; se power A; w 20; go 58 30; cut 40 195 p=GOLD; w 3; rise spike 170; hit 3; bur rocks 12 64 40; quake 5 24; w 22
+# ================================ BUG
+TWINEEDLE BUG: nail spike 1 1 18 50; hit 0; bur dots 5 32; w 12
+PIN_MISSILE BUG: nail spike 2 4 18 40; hit 0; bur dots 5 32; w 8
+STRING_SHOT WHITE: vol dots 16 1 24 10 sound=web; hit 0; pop web 120 life=30; worse dots; w 4
+SPIDER_WEB WHITE: orb 30 100 26 pic=web sound=web; pop web 190 life=60; it SHAKE 2 24; ring T 150 60 30; w 30
+LEECH_LIFE BUG: go 46 28; bite 90; hit 1 RED; w 4; steal dots 12 p=RED; heal GRASS; w 4
+FURY_CUTTER BUG: go 44 24; cut 30 150; cut 100 120; hit 1; bur dots 8 44; w 18
+MEGAHORN BUG: back DRILL -2304 768; glow GOLD 24; rush dots 16 92 40; th lance 180 p=GOLD; hit 3; shock s=190; bur shards 12 64; quake 5 24; w 22
+TAIL_GLOW BUG: dark DARK 9; core orb 110 50 x=-20 y=10 p=GOLD; se charge A; w 30; flash GOLD; better dots p=GOLD n=10 pic2=cross; w 8
+SILVER_WIND WHITE: back BUG; se wind A; vol dots 18 1 26 30 sound=wind; slide vortex 110 30 p=WHITE; hit 1; bur stars 9 54; w 18
+SIGNAL_BEAM BUG: beam 70 8 BUG FAIRY sound=ray iv=3; rings 4 90 pic=ring p=PSYCHIC sound=ray; hit 1; orbit stars 5 28 T 36 y=-30 p=GOLD; bur dots 9 50; w 18
+U_TURN BUG: warp 48 at=.45; cut 0 170 h=60 sound=dash; hit 1; bur dots 9 50; w 4; retreat leaves; w 18
+X_SCISSOR BUG: go 54 28; cut 32 185; cut 96 185; w 3; hit 2; pop cross 140 p=GOLD; bur dots 10 54; w 20
+BUG_BUZZ BUG: back BUG; cry HIGH; rings 7 170; it SHAKE 4 40; hit 2; bur dots 12 62; quake 3 24; w 22
+BUG_BITE BUG: go 48 28; bite 110; hit 1; w 5; bite 80; hit 0; steal dots 5 p=GOLD sound=swallow; w 6
+ATTACK_ORDER BUG: se buzz A; vol dots 18 1 24 30 sound=buzz; hit 1; orbit dots 10 40 T 40 spin=24 p=GOLD; flurry spike 3 36; bur dots 12 56; w 18
+DEFEND_ORDER BUG: se buzz A; orbit dots 12 44 A 54 spin=20 p=GOLD; w 24; wall BUG cocoon 140 x=0; better dots; w 6
+HEAL_ORDER BUG: se buzz A; orbit dots 12 40 A 50 spin=-20 p=GOLD; w 26; heal GRASS dots; w 8
+RAGE_POWDER RED: me SWAY 10 34; cloud RED n=3 at=A; spill dots 12 A 60; se gas A; w 24; ring A 30 160 n=2; w 16
+QUIVER_DANCE BUG: back BUG; me SPIN 1 50; orbit petals 8 40 A 54 p=FAIRY; se sparkle A; w 30; better dots p=GOLD n=10 pic2=wing; w 8
+STRUGGLE_BUG BUG: me TILT 30 34; up dots 8 A; w 12; vol dots 12 2 22 26; hit 0; bur dots 9 50; w 18
+STEAMROLLER BUG: me SPIN 4 50; se rumble A; rush puffs 12 82 44; hit 2; it SQUASH 230 36; bur dots 9 54; quake 4 22; w 20
+STICKY_WEB WHITE: vol web 3 6 28 12 s=60 sound=web arc=40; pop web 195 y=24 life=50; ground T 180; w 30
+FELL_STINGER BUG: go 46 26; th lance 110; hit 1; bur dots 8 44; glow RED 30; w 18
+POWDER RED: cloud RED n=3 s=90; fall dots 16 30 p=FIRE sound=gas; w 14
+INFESTATION BUG: se buzz; orbit dots 14 36 T 60 spin=22; it SHAKE 3 50; w 20; hit 0; bur dots 8 40; w 22
+LUNGE BUG: jump 60 42; side claw 130 y=-40; hit 2; bur dots 8 50; worse bars p=RED; w 4
+FIRST_IMPRESSION BUG: back HIGHSPEED 2304 0; warp 36 at=.38; cut 32 195; hit 2; cut 96 170 p=GOLD; flash WHITE; bur dots 12 58; w 20
+SKITTER_SMACK BUG: me SWAY 14 30; se buzz A; w 14; warp 36 at=.4; side claw 120 x=40 flip=1; hit 1; bur dots 8 46; worse dots; w 4
+POUNCE BUG: jump 50 38; hit 1; it SQUASH 150 24; bur leaves 7 46; pop cross 90; w 18
+SILK_TRAP WHITE: wall WHITE web 190 x=0; se web A; ring A 160 50 30 n=2; w 30
+# ================================ GHOST
+NIGHT_SHADE GHOST: dark DARK 12; eyes RED s=110 y=-24; me GROW 90 50; se hex A; w 24; beam 100 9 GHOST DARK; hit 1; bur flames 10 56; w 20
+CONFUSE_RAY GHOST: dark GHOST 8; orb 30 60 40 p=GOLD arc=30 trail=dots; orbit orb 3 34 T 50 s=35 p=GOLD; it SWAY 8 40; w 34
+LICK FAIRY: go 42 30; side hand 110 x=-30 y=30 rot=200; hit 0; spill drops 8 T 40 p=WATER; it SHAKE 4 30; w 20
+NIGHTMARE GHOST: back NIGHTMARE; se hex; pop skull 170 y=-10 life=60; eyes RED at=T s=100; it SHAKE 3 50; up flames 10 T; w 40
+DESTINY_BOND GHOST: dark GHOST 10; seal sigil 130; seal sigil 130 at=T; chain; se hex A; up flames 8 A; w 36
+ASTONISH GHOST: me VANISH 0 30; se laugh A; w 20; pop hand 160 life=20 rot=0; flash WHITE; hit 1; it HOP 24 20; bur stars 6 42 p=GOLD; w 18
+GRUDGE GHOST: dark GHOST 10; aura flames 12 64 sound=hex; eyes RED; up flames 10 A p=RED; w 36
+SHADOW_BALL GHOST: dark GHOST 8; aura dots 14 64 sound=hex; core orb 90 40; w 26; orb 90 120 26 trail=flames sound=ray; blast GHOST; hit 2; bur flames 12 58; w 22
+SHADOW_PUNCH GHOST: dark GHOST 7; me VANISH 0 30; w 14; punch GHOST 140 1 flames 9; w 20
+SHADOW_CLAW GHOST: back NIGHTMARE; go 50 28; claw 170; hit 1; w 5; claw 150 flip=1 p=DARK; bur flames 10 54; w 20
+SHADOW_SNEAK DARK: me SINK 60 50; se hex A; slide puffs 60 28 y=26 sound=dash; rise hand 120; hit 1; bur flames 7 46 p=GHOST; w 20
+OMINOUS_WIND GHOST: back NIGHTMARE; se wind A; vol flames 14 2 28 32 wave=8 sound=wind; slide vortex 120 34; hit 1; bur flames 9 54; w 18
+HEX GHOST: seal sigil 150 at=T; se hex; eyes RED at=T s=80; w 14; orbit flames 8 40 T 40; hit 1; bur glyphs 9 52; w 22
+TRICK_OR_TREAT GHOST: back NIGHTMARE; pop skull 120 at=A y=-20 p=FIRE; se laugh A; vol glyphs 9 3 28 20 wave=10; mark GHOST; up flames 7 T; w 24
+SPIRIT_SHACKLE GHOST: se swing A; th lance 130 life=26; hit 2; chain; ring T 150 40 26 n=2; bur flames 9 52; w 20
+MOONGEIST_BEAM GHOST: back COSMIC; pop moon 140 at=A y=-40 life=60 p=WHITE; aura dots 14 70; w 24; beam 140 13 GHOST WHITE; hit 3; blast PSYCHIC; bur glyphs 12 64; quake 5 28; w 24
+POLTERGEIST GHOST: back NIGHTMARE; orbit anvil 4 50 T 40 s=40 p=STEEL spin=24; se hex; it SHAKE 3 30; w 20; flurry orb 3 50 1 p=GHOST; hit 3; bur shards 12 62 p=STEEL; w 20
+ASTRAL_BARRAGE GHOST: back NIGHTMARE; seal sigil 170; se hex A; w 16; vol flames 16 1 24 34 sound=star; vol skull 4 4 24 20 s=60; hit 3; blast GHOST s=195; quake 6 30; w 24
+BITTER_MALICE GHOST: aura flakes 10 60 p=ICE sound=hex; vol flames 10 2 24 20 p=GHOST; hit 1; bur flakes 9 52 p=ICE; worse flames; w 6
+INFERNAL_PARADE GHOST: back NIGHTMARE; orbit flames 8 40 A 40; se hex A; w 20; vol flames 12 2 26 28 wave=10; hit 1; orbit flames 8 36 T 36 p=FIRE; w 22
+LAST_RESPECTS GHOST: back NIGHTMARE; up flames 10 A; se moon A; w 18; rise skull 140; hit 2; bur flames 12 60; fall flower 4 30 s=40 p=WHITE sound=hex; w 20
+RAGE_FIST GHOST: back NIGHTMARE; glow RED 40 13; up flames 10 A p=RED; se power A; w 22; go 56 28; flurry fist 2 90 1; punch RED 150 2 flames 12; w 18

@@ -104,6 +104,7 @@ void AnimTask_ShakeMon(u8 taskId)
         DestroyAnimVisualTask(taskId);
         return;
     }
+    TmHit_OnShake(spriteId);
     gSprites[spriteId].x2 = gBattleAnimArgs[1];
     gSprites[spriteId].y2 = gBattleAnimArgs[2];
     gTasks[taskId].data[0] = spriteId;
@@ -206,6 +207,7 @@ void AnimTask_ShakeMon2(u8 taskId)
         return;
     }
 
+    TmHit_OnShake(spriteId);
     gSprites[spriteId].x2 = gBattleAnimArgs[1];
     gSprites[spriteId].y2 = gBattleAnimArgs[2];
     gTasks[taskId].data[0] = spriteId;
@@ -265,6 +267,7 @@ void AnimTask_ShakeMonInPlace(u8 taskId)
         return;
     }
 
+    TmHit_OnShake(spriteId);
     gSprites[spriteId].x2 += gBattleAnimArgs[1];
     gSprites[spriteId].y2 += gBattleAnimArgs[2];
     gTasks[taskId].data[0] = spriteId;
@@ -1169,6 +1172,7 @@ void AnimTask_ShakeTargetPartnerBasedOnMovePowerOrDmg(u8 taskId)
 
 void AnimTask_ShakeTargetBasedOnMovePowerOrDmg(u8 taskId)
 {
+    TmHit_OnShake(gBattlerSpriteIds[gBattleAnimTarget]);
     SetupShakeBattlerBasedOnMovePowerOrDmg(taskId, ANIM_TARGET);
     gTasks[taskId].func = AnimTask_ShakeTargetBasedOnMovePowerOrDmg_Step;
 }

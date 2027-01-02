@@ -1,0 +1,156 @@
+# ================================ NORMAL: blows
+POUND NORMAL: go 44 30; th hand 90 rot=64; hit 1; bur * 7 40; w 16
+DOUBLE_SLAP NORMAL: side hand 80 x=-46 rot=40; hit 0; w 6; side hand 80 x=46 rot=-40 flip=1; hit 0; bur * 4 30; w 12
+MEGA_PUNCH NORMAL: aura sparks 10 p=GOLD sound=power; back IMPACT; punch GOLD 150 3 stars 10; shock s=190 p=GOLD; w 20
+PAY_DAY GOLD: se coin A; vol dots 9 2 22 18 sound=whoosh p=GOLD; hit 1 GOLD; bur stars 8 46 34; se coin; fall dots 8 24 sound=coin; w 14
+SCRATCH NORMAL: go 40 28; claw 100; hit 0; bur dots 6 34; w 16
+VISE_GRIP NORMAL: go 40 40; bite 90 turn=1 p=STEEL; it SQUASH 120 30; hit 1; w 6; bite 110 turn=1 p=STEEL; hit 1; bur sparks 8 40 p=GOLD; w 18
+GUILLOTINE RED: back GUILLOTINE; aim; bite 150 turn=1 p=STEEL life=34; flash WHITE; hit 3 RED; cut 64 190 p=RED; quake 7 30; bur shards 12 64 p=STEEL; w 30
+BIND NORMAL: go 50 70 sound=whoosh; orbit puffs 8 34 T 60; ring T 150 40 22; it SQUASH 100 30; hit 0; w 14; ring T 150 40 22; it SQUASH 130 30; hit 1; w 20
+SLAM NORMAL: jump 40 40; cut 64 180 sound=swing life=22; hit 2; ground; bur puffs 9 52; w 20
+STOMP NORMAL: jump 54 44; drop foot 130; hit 3; it SQUASH 200 30; ground; bur rocks 8 54 40 p=ROCK; w 22
+MEGA_KICK NORMAL: aura sparks 12 p=RED sound=power; back IMPACT; kick RED 140 3; shock s=190 p=GOLD; bur stars 10 60 p=GOLD; quake 6 26; w 22
+HEADBUTT NORMAL: me TILT 20 24; w 16; go 58 30; hit 2; pop impact 110 p=GOLD; bur stars 7 42 p=GOLD; w 20
+HORN_ATTACK NORMAL: go 50 32; th lance 90 p=WHITE; hit 2; bur dots 7 40 p=WHITE; w 18
+FURY_ATTACK NORMAL: th lance 70 x=-8 y=-12 p=WHITE; hit 0; w 5; th lance 70 x=6 y=10 p=WHITE; hit 0; bur dots 5 30; w 10
+HORN_DRILL NORMAL: back DRILL -2304 768; go 60 60; th drill 170 life=60 w=8; hit 2; w 8; hit 2; w 8; hit 3; flash WHITE; bur rocks 12 64 p=ROCK; quake 6 24; w 24
+TACKLE NORMAL: rush puffs 6 58 32; hit 1; bur puffs 6 42; w 18
+BODY_SLAM NORMAL: jump 70 50; it SQUASH 240 34; hit 3; ground s=190; quake 5 20; bur puffs 10 60 -6; w 22
+WRAP NORMAL: se web A; orbit puffs 10 36 T 64 spin=18; ring T 140 50 26; w 16; it SQUASH 90 36; hit 0; ring T 130 40 24; w 22
+TAKE_DOWN NORMAL: glow RED 30; rush puffs 10 70 38; hit 3; quake 4 20; bur stars 8 54 p=GOLD; me KNOCK -12 24; w 20
+THRASH NORMAL: glow RED 50 12; me TILT 30 30; w 14; go 52 28; side fist 90 x=-50; hit 2 RED; w 6; side foot 90 x=40 flip=1; hit 2 RED; quake 5 22; bur rocks 9 58 p=ROCK; w 18
+DOUBLE_EDGE NORMAL: aura sparks 10 p=WHITE sound=power; rush stars 12 76 40 p=WHITE; flash WHITE; hit 3; shock s=180 p=WHITE; quake 6 26; me KNOCK -16 26; bur sparks 8 60 p=RED; w 24
+TAIL_WHIP NORMAL: me SPIN 1 36; w 20; cut 20 130 sound=swing; hit 0; worse bars p=FLYING n=5; w 12
+LEER DARK: stare RED 100; flash RED; hit 0 RED; worse bars p=RED n=5; w 8
+ROCK_CLIMB ROCK: rise spike 120 p=ROCK x=-18; jump 60 44; side claw 110 y=-50; hit 2; fall rocks 9 30; quake 5 24; w 16
+STRENGTH NORMAL: glow RED 40; me SQUASH 110 34; se power A; w 30; go 54 34; th fist 120; hit 3; it HOP 26 30; ground; w 22
+CUT STEEL: go 46 28; cut 20 160; cut 236 130; hit 1; bur leaves 8 46 26 p=GRASS; w 18
+SLASH NORMAL: go 46 26; cut 32 180 p=RED; w 4; cut 40 150 p=WHITE; hit 2 RED; bur dots 8 46 p=RED; w 18
+FALSE_SWIPE NORMAL: go 46 28; cut 20 150 p=WHITE; hit 0; w 8; cut 108 110 p=STEEL sound=swing; pop cross 90 x=10 y=-12 p=GOLD; w 16
+FURY_SWIPES NORMAL: claw 90; hit 0; w 6; claw 90 flip=1; hit 0; bur dots 5 32; w 12
+CRUSH_CLAW NORMAL: aura sparks 8 p=RED sound=power; go 48 28; claw 150 p=RED; w 8; hit 2; claw 130 flip=1 p=WHITE; bur shards 10 54 30 p=ROCK; w 20
+DIZZY_PUNCH NORMAL: side fist 80 x=-44; hit 1; side fist 80 x=40 flip=1; hit 1; orbit stars 6 30 T 50 p=GOLD y=-30; w 26
+SKULL_BASH STEEL: wall STEEL; better bars p=STEEL; turn; rush puffs 10 78 38; pop skull 130 p=WHITE; hit 3; shock s=180; quake 5 22; bur stars 8 54 p=GOLD; w 20
+SPIKE_CANNON NORMAL: nail spike 3 5 20 50 p=STEEL; hit 1; bur shards 6 36 p=STEEL; w 14
+CONSTRICT NORMAL: se web A; side hand 70 x=-50 rot=64; side hand 70 x=50 rot=192 flip=1; it SQUASH 120 30; ring T 130 40 24; hit 0; w 18
+BARRAGE NORMAL: orb 50 70 20 arc=46 spin=30 p=GOLD sound=whoosh; hit 1; bur puffs 6 36; w 12
+EGG_BOMB NORMAL: orb 60 90 28 arc=70 spin=20 p=WHITE trail=puffs sound=whoosh; blast FIRE; hit 2; bur shards 9 56 30 p=WHITE; quake 4 18; w 18
+HYPER_FANG NORMAL: go 50 30; bite 150 p=WHITE; hit 2; cut 64 120 p=RED; bur shards 7 46 p=WHITE; w 18
+SUPER_FANG RED: glow RED 36; go 50 30; bite 170 p=RED; hit 2 RED; dark RED 8; it SQUASH 160 30; bur dots 10 50 p=RED; w 20
+STRUGGLE NORMAL: me SHAKE 4 30; up drops 5 A p=WATER; w 18; rush puffs 6 52 32; hit 1; me KNOCK -10 24; bur stars 5 36 p=GOLD; w 18
+FLAIL NORMAL: me TILT 34 40; up puffs 6; w 20; go 40 26; flurry hand 3 60; bur stars 6 40 p=GOLD; w 16
+RETURN NORMAL: up hearts 6 A p=FAIRY; se kiss A; w 14; rush hearts 10 66 34 p=FAIRY; hit 2; bur hearts 9 54 p=FAIRY; shock p=GOLD; w 20
+FRUSTRATION NORMAL: glow RED 40 12; up puffs 6 A p=DARK; se power A; w 20; go 56 30; flurry fist 2 80 2; quake 5 20; hit 3 RED; bur sparks 10 54 p=RED; w 18
+RAGE NORMAL: glow RED 40 12; up puffs 7 A p=RED; me SHAKE 3 30; w 18; go 50 28; th fist 110 p=RED; hit 2 RED; bur sparks 8 46 p=RED; w 18
+QUICK_ATTACK NORMAL: warp 44 at=.45; cut 0 180 p=WHITE sound=dash h=40; hit 1; bur dots 8 50 p=WHITE; w 20
+EXTREME_SPEED NORMAL: back HIGHSPEED 2304 0; warp 40 at=.4; cut 0 190 p=WHITE sound=dash h=60; hit 2; w 4; cut 128 170 p=GOLD sound=dash h=50; hit 1 GOLD; shock s=180 p=WHITE; bur sparks 10 62 p=GOLD; w 20
+RAPID_SPIN NORMAL: me SPIN 4 60; se whoosh A; ring A 50 120 30; w 20; go 54 34; hit 1; spill puffs 10 T 56; wind 90 p=WHITE life=34; w 20
+COVET NORMAL: up hearts 5 A p=FAIRY; se kiss A; sway 8 30; w 14; go 46 30; th hand 80 rot=64; hit 1; steal stars 5 p=GOLD sound=coin; w 6
+FACADE NORMAL: me SHAKE 3 34; up drops 5 A p=WATER; w 16; glow RED 30 12; go 56 30; th fist 130 p=RED; hit 3 RED; bur sparks 9 54 p=RED; w 20
+SMELLING_SALTS NORMAL: side hand 100 x=-50 rot=64; side hand 100 x=50 rot=192 flip=1; hit 1; spill puffs 10 T 50 p=WHITE; se flash; it SHAKE 4 26; w 20
+ENDEAVOR NORMAL: up drops 6 A p=WATER; me SHAKE 2 36; se power A; w 24; rush puffs 8 64 34; hit 2; ring T 20 140; bur stars 6 44 p=GOLD; w 18
+LAST_RESORT NORMAL: back COSMIC; aura stars 14 70 p=GOLD; up stars 6 A p=GOLD; w 20; rush stars 14 80 40 p=GOLD; flash GOLD; hit 3; shock s=190 p=GOLD; bur bigstar 1 1 p=GOLD; quake 6 28; bur stars 12 66 p=GOLD; w 24
+FEINT NORMAL: me VANISH 0 26; se whoosh A; w 16; pop shield 90 p=STEEL life=16; w 6; side fist 90 x=40 flip=1; hit 1; bur shards 9 50 30 p=STEEL; w 18
+FAKE_OUT NORMAL: se flash A; pop hand 90 at=A x=26 rot=64 life=16; w 8; go 52 24; th hand 130 rot=64; flash WHITE; hit 1; bur stars 8 50 p=GOLD; it SHAKE 5 30; w 16
+TRIPLE_KICK FIGHT: kick s=80 k=1 y=14; bur * 6 36; w 12
+DOUBLE_HIT NORMAL: go 44 26; cut 30 130 sound=swing; hit 1; w 6; cut 100 130 sound=swing; hit 1; bur puffs 6 40; w 14
+CRUSH_GRIP NORMAL: dark RED 7; side hand 140 x=-60 rot=64; side hand 140 x=60 rot=192 flip=1; it SQUASH 220 40; hit 2; ring T 180 30 26 p=RED; w 12; hit 3 RED; shock p=RED; bur sparks 10 60 p=RED; w 20
+WRING_OUT NORMAL: side hand 110 x=-50 rot=64; side hand 110 x=50 rot=192 flip=1; it SPIN 1 40; se web; w 16; hit 2; it SQUASH 200 24; spill drops 12 T 60 p=WATER; w 20
+GIGA_IMPACT NORMAL: back GIGA_IMPACT -2304 0; aura sparks 14 76 p=GOLD sound=power; rush flames 16 88 44 p=GOLD; flash WHITE; hit 3 GOLD; shock s=195 p=GOLD; blast GOLD; quake 7 34; bur rocks 12 70 40 p=ROCK; w 28
+CHIP_AWAY NORMAL: go 44 26; flurry fist 2 70 1; cut 30 140 sound=swing; hit 1; bur shards 8 46 30 p=ROCK; w 18
+RETALIATE NORMAL: eyes GOLD; glow RED 40; se power A; w 20; rush sparks 10 66 32 p=RED; punch RED 130 3 sparks; quake 5 20; w 18
+TAIL_SLAP NORMAL: cut 24 140 p=NORMAL sound=swing; hit 1; bur puffs 5 34; w 12
+HEAD_CHARGE NORMAL: me STOMP 12 30; up puffs 6 A; se roar A; w 20; rush puffs 14 82 40; hit 3; back GIGA_IMPACT; shock s=190; bur puffs 12 64; quake 6 26; me KNOCK -14 24; w 20
+SPIT_UP NORMAL: se swallow A; me SQUASH 130 30; w 20; vol bubbles 12 2 22 20 p=ACID sound=goo; hit 2; bur bubbles 9 52 p=ACID; w 18
+HOLD_BACK NORMAL: go 36 30; th fist 70; hit 0; up dots 5 T p=GOLD; w 18
+MULTI_ATTACK NORMAL: aura glyphs 10 60 p=WHITE; rush stars 10 64 32 p=WHITE; claw 150 p=STEEL; hit 2; claw 130 flip=1 p=GOLD; shock p=WHITE; bur glyphs 10 56 p=GOLD; w 20
+VEEVEE_VOLLEY GOLD: up hearts 8 A p=FAIRY; se kiss A; aura stars 10; rush stars 14 74 36; hit 2 GOLD; bur stars 12 62; w 6; hit 3; bur hearts 8 46 p=FAIRY; flash GOLD; w 20
+POPULATION_BOMB NORMAL: claw 70; hit 0; w 3; claw 70 flip=1; hit 0; bur puffs 4 30; w 9
+HYPER_DRILL NORMAL: back DRILL -2304 768; go 62 60; th drill 180 life=60 w=8; hit 2; w 7; hit 2; w 7; hit 3; bur shards 12 64 p=STEEL; quake 5 22; w 24
+SELF_DESTRUCT FIRE: me SHAKE 4 50; glow RED 50 14; aura sparks 12 p=RED sound=power; w 24; flash WHITE; se boom A; shock A 190; ring A 20 190 p=GOLD; spill flames 14 A 80; spill rocks 10 A 70 p=ROCK; quake 8 44; blast; hit 3; w 34
+EXPLOSION FIRE: me SHAKE 5 60; glow GOLD 60 14; aura flames 14 80 sound=power; w 34; flash WHITE; se boom A; shock A 195; ring A 20 195 n=2; tower 130 sound=boom; spill flames 16 A 90; spill puffs 10 A 76 p=DARK; quake 9 54; w 14; flash GOLD; blast s=195; hit 3; w 36
+DECORATE FAIRY: se sparkle A; fall petals 14 30 sound=sparkle; ring T 30 140 p=GOLD; better stars p=GOLD; w 10
+# ================================ NORMAL: from far
+HYPER_BEAM GOLD: back HYPER_BEAM; aura sparks 16 76; core orb 100 50; w 26; beam 150 14 GOLD WHITE; flash WHITE; hit 3; blast; quake 7 36; w 30
+SWIFT GOLD: se star A; vol stars 14 2 26 26 wave=8; hit 1 GOLD; bur stars 10 50; w 16
+TRI_ATTACK WHITE: seal s=100 p=GOLD; vol flames 4 3 24 8 p=FIRE sound=flame w=0; vol sparks 4 3 26 20 p=ELECTRIC sound=zap w=0; vol flakes 4 3 28 30 p=ICE sound=freeze w=28; hit 2; ring T 20 170 p=GOLD; bur stars 8 56; w 20
+HIDDEN_POWER TEAL: orbit orb 5 30 A 40 s=40; se charge A; w 30; vol orb 5 4 24 20 sound=ray s=40; hit 1; spill glyphs 10 T 50; w 18
+JUDGMENT GOLD: back COSMIC; seal sigil 140; se moon A; fall bigstar 6 34 s=60 sound=star; tower 120 p=GOLD sound=beam; flash WHITE; hit 3; blast GOLD; bur stars 14 66; quake 6 28; w 26
+REVELATION_DANCE GOLD: me SWAY 16 40; orbit feathers 6 36 A 44; se sparkle A; w 28; vol orb 6 3 24 16 sound=ray s=50; hit 2; ring T 20 170; bur feathers 9 54; w 20
+BLOOD_MOON RED: dark RED 12; pop moon 150 at=A y=-40 life=70 p=RED; se moon A; glow RED 40; w 34; beam 140 12 RED WHITE; hit 3 RED; blast RED; quake 6 30; bur sparks 10 62 p=RED; w 24
+# ================================ NORMAL: status
+SWORDS_DANCE STEEL: orbit sword 4 40 A 50 s=70 spin=16; se cut A; w 20; se cut A; w 16; better sparks p=RED pic2=cross; w 12
+WHIRLWIND FLYING: me SWAY 6 30; se wind A; slide vortex 130 40 sound=wind; spill leaves 9 T 60 p=GRASS; wind 150 life=40; it KNOCK 60 40; w 26
+DISABLE PSYCHIC: eyes; se lock A; w 14; seal ring 120 at=T p=RED; pop mute 110 p=RED life=40; se down; it SHAKE 3 30; w 30
+MIMIC WHITE: eyes TEAL; se mind A; w 14; steal orb 3 p=WHITE s=50; ring A 20 120; w 14
+DOUBLE_TEAM WHITE: me VANISH 0 60; ring A 30 150 30 n=3; orbit puffs 6 44 A 54; se whoosh A; w 20; se whoosh A; w 20; better dots p=FLYING; w 8
+RECOVER GOLD: aura dots 14 60 sound=heal; w 16; heal GOLD stars; w 10
+SOFT_BOILED WHITE: pop cocoon 100 at=A y=-20 life=44; se sparkle A; w 30; spill shards 8 A 44; heal GOLD; w 10
+MILK_DRINK WHITE: se swallow A; up bubbles 8 A; w 12; se swallow A; w 12; heal FAIRY hearts; w 10
+SLACK_OFF NORMAL: zzz PSYCHIC; me SQUASH 60 50; up puffs 5 A; w 14; heal GOLD; w 10
+HARDEN STEEL: me SHAKE 1 20; wall STEEL cocoon 120 x=0; hit 0; better shards p=STEEL n=5; w 10
+MINIMIZE WHITE: me GROW -120 50; se down A; ring A 160 30 34 n=2; w 30; better dots p=FLYING; w 8
+SMOKESCREEN DARK: cloud DARK n=4; spill puffs 12 T 54; cloud DARK n=3; worse puffs; w 12
+DEFENSE_CURL NORMAL: me SPIN 2 44; se whoosh A; ring A 140 50 34; w 30; wall NORMAL shield; better bars p=STEEL; w 8
+FOCUS_ENERGY RED: dark RED 6; aura sparks 14 66 sound=power; eyes GOLD; w 18; ring A 30 160 p=GOLD n=2; better flames p=RED; w 10
+METRONOME WHITE: pop hand 80 at=A y=-30 life=50; me SWAY 6 50; se lock A; w 16; se lock A; w 16; up stars 7 A p=GOLD; se sparkle A; w 20
+AMNESIA PSYCHIC: pop cloud 110 at=A y=-36 life=46; up glyphs 6 A; se yawn A; me TILT 16 40; w 30; better bars p=PSYCHIC n=8; w 8
+LOVELY_KISS DARK: pop hearts 1 at=A; se kiss A; orb 30 90 30 pic=flower p=FAIRY trail=hearts sound=kiss; spill hearts 9 T 40 p=FAIRY; zzz; w 16
+FLASH WHITE: core cross 160 30 x=0 p=GOLD; se flash A; w 14; flash WHITE; spill stars 12 A 70; it SHAKE 3 24; worse dots; w 8
+CONVERSION TEAL: orbit glyphs 8 36 A 50; se gear A; w 24; seal sigil 130; flash TEAL; better glyphs; w 8
+CONVERSION_2 TEAL: orbit glyphs 8 36 T 50; steal glyphs 8 p=TEAL sound=gear; seal sigil 130; se shield A; w 20
+SKETCH WHITE: pop baton 110 at=A x=24 rot=-40 life=44 p=GOLD; cut 20 110 sound=swing p=RED; w 8; cut 90 110 sound=swing p=GOLD; w 8; cut 160 110 sound=swing p=TEAL; w 10; steal glyphs 8 p=WHITE; w 8
+MIND_READER PSYCHIC: eyes PSYCHIC s=100; se mind A; rings 4 90 pic=ring sound=mind; aim PSYCHIC; w 14
+LOCK_ON RED: eyes; aim RED 100; w 10; aim RED 60; flash RED; w 10
+SPITE GHOST: dark GHOST 8; pop skull 110 at=A y=-20; se laugh A; vol flames 7 3 28 16 wave=8; worse glyphs; w 12
+PROTECT GOLD: wall GRASS shield 170; ring A 30 180 p=GRASS n=2; spill stars 8 A 56; w 16
+DETECT WHITE: eyes WHITE s=100; se flash A; w 12; ring A 180 40 24 n=2; pop cross 130 at=A p=WHITE; w 24
+SCARY_FACE DARK: dark DARK 10; pop skull 180 at=A y=-20 life=50 p=GHOST; eyes RED; se laugh A; w 26; it SHAKE 4 36; worse dots p=GHOST n=8; w 8
+BELLY_DRUM GOLD: pop drum 110 at=A x=16 y=10 life=70; old BELLY_DRUM A; me SQUASH 60 16; w 16; old BELLY_DRUM A; me SQUASH 60 16; w 16; old BELLY_DRUM A; shock A p=RED; better sparks p=RED n=10; w 10
+ENDURE RED: glow RED 60 12; me SHAKE 2 50; aura sparks 10 50 sound=power; w 20; ring A 130 40 30 n=3; w 24
+SWAGGER RED: me GROW 90 50; se laugh A; up puffs 6 A p=RED; w 24; it TILT 24 40; mark RED; orbit dots 6 30 T 44 p=GOLD y=-30; raise; w 20
+MEAN_LOOK DARK: dark DARK 11; pop eye 180 at=T y=-10 life=60 p=RED; se hex; w 34; seal ring 150 at=T p=DARK; it SHAKE 2 24; w 20
+ATTRACT FAIRY: se kiss A; up hearts 5 A; w 12; vol hearts 10 3 30 20 wave=10 sound=kiss; mark FAIRY; spill hearts 8 T 40; w 18
+SLEEP_TALK PSYCHIC: up bubbles 6 A; se yawn A; w 20; up notes 6 A p=SOUND; se laugh A; w 26
+SAFEGUARD WHITE: se shield A; wall WHITE shield 160; orbit stars 8 44 A 50 p=GOLD; ring A 30 190 n=2; w 24
+PAIN_SPLIT RED: pop impact 90 at=A life=30; pop impact 90 at=T life=30; me SHAKE 3 30; it SHAKE 3 30; se down; w 16; steal dots 8 p=RED; vol dots 8 2 24 14 p=GOLD sound=heal; w 10
+BATON_PASS GOLD: pop baton 120 at=A y=-20 life=40 spin=20; se whoosh A; w 24; spill stars 10 A 50; me HOP 20 24; se sparkle A; w 20
+ENCORE GOLD: pop hand 70 at=A x=-16 rot=20 life=40; pop hand 70 at=A x=20 rot=-20 life=40; old ENCORE A; w 20; sink stars 12 T p=GOLD; spill notes 8 T 44 p=SOUND; w 24
+SWEET_SCENT FAIRY: se sparkle A; vol petals 14 3 34 26 wave=8 sound=leaf; mark FAIRY; worse petals p=FAIRY; w 10
+MORNING_SUN GOLD: dark GOLD 5; pop sun 150 at=A y=-50 life=60 spin=8; se moon A; shower; w 20; heal GOLD; w 12
+PSYCH_UP PSYCHIC: eyes PSYCHIC; steal glyphs 9 p=GOLD sound=mind; me SPIN 1 40; better glyphs; w 8
+STOCKPILE NORMAL: se swallow A; aura puffs sound=swallow; me GROW 50 40; w 24; better bars p=STEEL; w 8
+FOLLOW_ME RED: pop hand 80 at=A y=-34 life=50 p=WHITE; se lock A; w 14; ring A 30 160 n=3; se lock A; w 24
+HELPING_HAND GOLD: pop hand 80 at=A x=-20 rot=20 life=40; pop hand 80 at=A x=20 rot=-20 life=40; se kiss A; w 20; better stars; w 8
+WISH GOLD: dark PSYCHIC 9; se star A; orb 30 60 34 pic=bigstar arc=90 trail=stars sound=star; se sparkle; sink stars 8 A; w 24
+ASSIST FAIRY: seal sigil 120; se sparkle A; orbit puffs 6 36 A 44 p=WHITE; w 20; pop hand 80 at=A y=-20 life=24 p=FAIRY; w 20
+RECYCLE GRASS: ring A 140 60 40; orbit leaves 8 34 A 50 spin=20; se gear A; w 26; se sparkle A; up stars 5 A p=GOLD; w 20
+YAWN WHITE: se yawn A; me SQUASH 60 40; orb 30 100 40 pic=cloud p=FAIRY sound=yawn; zzz; w 14
+REFRESH TEAL: shower; spill drops 9 A 50 p=WATER; se splash A; w 16; heal TEAL stars; w 8
+CAMOUFLAGE GRASS: me VANISH 0 50; orbit leaves 8 36 A 50; se leaf A; w 26; flash GRASS; w 20
+TEETER_DANCE GOLD: me SWAY 20 60; up notes 8 A p=SOUND; old TEETER_DANCE A; w 30; orbit stars 7 32 T 44 y=-30; it TILT 20 40; w 30
+ODOR_SLEUTH NORMAL: eyes RED; me HOP 8 20; se lock A; w 14; go 40 26; hit 1; aim RED 100; w 14
+TICKLE FAIRY: side feathers 80 x=-40; it TILT 14 40; se laugh; w 12; side hand 60 x=40 rot=-50; w 10; worse feathers p=FLYING; w 8
+BLOCK RED: se shield A; pop hand 180 at=T x=-20 rot=0 life=46; pop cross 110 life=40; it SHAKE 2 20; w 34
+ACUPRESSURE RED: pop dots 1 at=A x=-10 y=-16; se lock A; w 9; pop dots 1 at=A x=12 y=-4; se lock A; w 9; pop dots 1 at=A x=-4 y=14; se lock A; w 12; better sparks p=GOLD; w 8
+LUCKY_CHANT GOLD: se sparkle A; sink leaves 10 A p=GRASS; seal bigstar 120; ring A 30 150 n=2; w 36
+ME_FIRST RED: warp 36 at=.4; cut 0 150 p=WHITE sound=dash h=40; pop cross 110; w 24
+COPYCAT WHITE: me TILT 20 30; eyes TEAL; steal orb 3 s=50 p=TEAL sound=laugh; spill glyphs 8 A 44; w 16
+AFTER_YOU FAIRY: me SQUASH 60 30; pop hand 80 at=A x=24 rot=30 life=36 p=WHITE; se kiss A; w 20; up stars 6 T p=GOLD; w 22
+SIMPLE_BEAM WHITE: rings 6 80 pic=ring sound=ray p=PSYCHIC; mark PSYCHIC; worse glyphs p=PSYCHIC; w 8
+ENTRAINMENT FAIRY: me SWAY 14 50; se kiss A; up notes 6 A; w 20; it SWAY 14 50; up notes 6 T; spill hearts 6 T 36; w 30
+SHELL_SMASH RED: pop cocoon 130 at=A life=30 p=NORMAL; me SHAKE 4 24; w 20; se boom A; spill shards 16 A 74 p=NORMAL g=30; flash RED; better flames p=RED n=8; w 10
+REFLECT_TYPE WHITE: wall TEAL mirror 130; steal orb 4 s=40 p=PSYCHIC; seal sigil 120 p=TEAL; w 20
+BESTOW FAIRY: orb 30 50 30 pic=orb p=GOLD arc=50 trail=stars sound=whoosh; se coin; up stars 6 T p=GOLD; w 20
+WORK_UP RED: me STOMP 10 24; up puffs 5 A p=RED; w 12; me STOMP 10 24; glow RED 36; se power A; w 14; better sparks p=RED pic2=cross; w 8
+TEATIME GRASS: pop cup 90 at=SCR life=40 p=WHITE; up puffs 8 A p=WHITE; up puffs 8 T p=WHITE; se heal A; w 40
+COURT_CHANGE WHITE: se whoosh A; swap; w 20; se whoosh; w 24; flash WHITE; w 12
+HAPPY_HOUR GOLD: se coin A; fall stars 12 60 sound=coin; shower; up stars 8 A; w 34
+TEARFUL_LOOK WATER: eyes WATER; up drops 8 A; sink drops 6 A; se yawn A; w 24; worse drops p=WATER; w 8
+SPOTLIGHT GOLD: dark DARK 9; tower 110 p=GOLD sound=flash; ground T 130 p=GOLD; up dots 8 T; w 34
+LASER_FOCUS RED: eyes RED s=110; aim RED 60; ring A 130 30 n=2; w 20
+POWER_SHIFT WHITE: orbit orb 4 36 A 50 s=40 p=RED; orbit orb 4 30 A 50 s=40 p=WATER spin=-12; se mind A; w 34; ring A 30 150; w 18
+REVIVAL_BLESSING GOLD: dark GOLD 7; se moon A; beamup; up feathers 12 A p=WHITE; w 20; heal GOLD stars n=12; w 14
+DOODLE WHITE: pop baton 100 at=A x=20 rot=-30 life=40 p=RED; cut 30 120 sound=swing p=TEAL; w 8; cut 120 120 sound=swing p=RED; w 8; spill glyphs 10 A 46 p=GOLD; se sparkle A; w 20
+FILLET_AWAY RED: selfcut; w 8; selfcut; spill dots 8 A 50; glow RED 30; w 10; better sparks p=RED n=9; w 8
+TIDY_UP WHITE: se whoosh A; me SWAY 12 40; orbit puffs 8 40 A 46; w 24; se sparkle A; better stars p=WHITE; w 8

@@ -2946,7 +2946,7 @@ static enum CancelerResult CancelerMoveAnimation(struct BattleCalcValues *cv)
     }
 
     // handle special move animations.
-    if (GetMoveAnimationScript(cv->move) == gBattleAnimMove_ExpandingForce
+    if (GetMoveAnimationScript(cv->move) == gBattleAnimMove_TmExpandingForce
      && gBattleStruct->numSpreadTargets > 1)
         gBattleScripting.animTurn = 1;
 

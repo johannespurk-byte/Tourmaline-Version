@@ -2380,7 +2380,7 @@ void Autopilot_Frame(void)
                 sMove++;
             }
             sBefore = count;
-            if (sMove >= MOVES_COUNT || sMove >= (seed & 0xFFFF) + ((seed >> 16) & 0x3FFF))
+            if (sMove >= MOVES_COUNT_ALL || sMove >= (seed & 0xFFFF) + ((seed >> 16) & 0x3FFF))
                 ApExit(0);
             else
             {

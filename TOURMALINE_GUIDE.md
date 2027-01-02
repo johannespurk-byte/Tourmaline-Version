@@ -719,6 +719,33 @@ Die Listen mit allen neuen Attacken, TMs, Fähigkeiten, Typen, Basiswerten und E
 - **TM01 bis TM100** stehen in `include/constants/tms_hms.h`. Welche TM wo verkauft wird, steht in `dev_scripts/tourmaline/island/tm_shops.py`. In alten Spielständen bleibt die Nummer im Beutel, die TM lehrt aber die neue Attacke.
 - Gemacht hat das alles `dev_scripts/tourmaline/rebalance4.py` (einmalig) mit den Tabellen in `rebalance4_data.py`. Wer danach einzelne Werte ändern will, ändert sie direkt in `src/data/`.
 
+### Die Animationen und Kampf-Töne
+
+Alle normalen Attacken haben eine neue Animation im selben Stil, bis auf eine Handvoll mit besonderer Technik (Wandler, Delegator, Tera-Ausbruch, Z- und Dynamax-Attacken). Diese behalten ihren Ablauf, zeigen beim Treffer aber ebenfalls den neuen Einschlag und den Ton ihres Typs.
+
+| Ich möchte … | Datei |
+|---|---|
+| eine alte Attacke anders aussehen lassen | `dev_scripts/tourmaline/moves_fx/classic1.txt` bis `classic4.txt` |
+| eine eigene Attacke von Turmalin ändern | `dev_scripts/tourmaline/moves_fx/choreo.py` |
+| ein neues Bild malen | `dev_scripts/tourmaline/moves_fx/art.py` |
+| die Töne ändern | `dev_scripts/tourmaline/music/battle_sounds.py` |
+
+In den `classic`-Dateien ist jede Attacke **eine Zeile**: Name, Farbe, dann die Schritte der Reihe nach.
+
+```
+FIRE_PUNCH FIRE: glow FIRE 24; up flames 5 A; go 50 30; punch FIRE 120 1 flames 10; tower 60; w 18
+```
+
+Das heißt: Der Angreifer glüht, Flammen steigen auf, er stürmt los, eine Feuerfaust trifft, eine Feuersäule schießt hoch, kurze Pause. `A` ist der Angreifer, `T` das Ziel, `w` eine Pause. Alle Wörter stehen mit ihren Werten in `ops.py`.
+
+Nach jeder Änderung:
+
+```bash
+python3 dev_scripts/tourmaline/moves_fx/make_moves_fx.py
+```
+
+Bei einer neuen Attacke kommt `--moves` dazu, bei einem neuen Bild `--setup`. Danach `make`. Ob eine Animation hängen bleibt, prüft `dev_scripts/tourmaline/anims.py` für alle Attacken auf einmal (`double` für Doppelkämpfe, `turn2` für die zweite Runde).
+
 ### Für Entwickler
 
 Alle Änderungen macht `dev_scripts/tourmaline/patch_move_rework.py` in `src/data/moves_info.h`. Mit `attack(...)` wird eine Status-Attacke zu einer schwachen Attacke mit sicherem Effekt, mit `status(...)` bekommt eine Status-Attacke andere Werte, und mit `secondary(...)` ändert sich der Nebeneffekt einer Angriffsattacke.

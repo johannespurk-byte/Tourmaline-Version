@@ -1,129 +1,64 @@
 voice_group tourmaline_battle
-	voice_keysplit_all voicegroup_rs_drumset
-	voice_keysplit voicegroup_piano_keysplit, keysplit_piano
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 65, DirectSoundWaveData_sd90_classical_detuned_ep1_high, 255, 204, 77, 246
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_glockenspiel, 255, 165, 51, 242
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_xylophone, 255, 235, 0, 204
-	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_tubular_bell, 255, 165, 90, 216
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_organ2, 255, 0, 255, 165
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_church_organ3_high, 255, 76, 154, 188
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_accordion, 255, 0, 255, 165
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_nylon_str_guitar, 255, 249, 25, 76
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_overdrive_guitar, 255, 0, 255, 226
-	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_high, 255, 0, 255, 195
-	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_low, 255, 0, 255, 195
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_fretless_bass, 255, 253, 0, 188
-	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_slap_bass, 255, 235, 128, 99
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_synth_bass, 255, 252, 0, 115
-	voice_directsound 60, 0, DirectSoundWaveData_trinity_30303_mega_bass, 255, 0, 255, 127
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_pizzicato_strings, 128, 226, 0, 38
-	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_harp, 255, 242, 51, 242
-	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_timpani, 255, 0, 180, 246
-	voice_keysplit voicegroup_strings_keysplit, keysplit_strings
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 0, DirectSoundWaveData_classical_choir_voice_ahhs, 255, 0, 255, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 0, DirectSoundWaveData_unknown_female_voice, 128, 165, 128, 204
-	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_tr909_hand_clap, 255, 255, 255, 127
-	voice_keysplit voicegroup_trumpet_keysplit, keysplit_trumpet
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_keysplit voicegroup_tuba_keysplit, keysplit_tuba
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_keysplit voicegroup_french_horn_keysplit, keysplit_french_horn
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_open_low_conga, 255, 0, 255, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_oboe, 43, 188, 103, 165
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_flute, 255, 0, 255, 127
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_shakuhachi, 255, 0, 255, 204
-	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_whistle, 255, 0, 255, 127
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_2_alt 60, 0, 1, 1, 1, 6, 1
-	voice_square_1_alt 60, 0, 0, 1, 0, 4, 4, 1
-	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_2, 0, 7, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 0, DirectSoundWaveData_unknown_koto_high, 255, 0, 206, 242
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 0, DirectSoundWaveData_heart_of_asia_gamelan, 255, 188, 139, 239
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_taiko, 255, 0, 255, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_directsound 60, 0, DirectSoundWaveData_dance_drums_ride_bell, 255, 165, 103, 231
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_noise_alt 60, 0, 0, 0, 1, 0, 0
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_hit_normal, 255, 0, 255, 200 @ 0
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_hit_fighting, 255, 0, 255, 200 @ 1
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_hit_flying, 255, 0, 255, 200 @ 2
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_hit_poison, 255, 0, 255, 200 @ 3
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_hit_ground, 255, 0, 255, 200 @ 4
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_hit_rock, 255, 0, 255, 200 @ 5
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_hit_bug, 255, 0, 255, 200 @ 6
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_hit_ghost, 255, 0, 255, 200 @ 7
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_hit_steel, 255, 0, 255, 200 @ 8
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_hit_fire, 255, 0, 255, 200 @ 9
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_hit_water, 255, 0, 255, 200 @ 10
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_hit_grass, 255, 0, 255, 200 @ 11
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_hit_electric, 255, 0, 255, 200 @ 12
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_hit_psychic, 255, 0, 255, 200 @ 13
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_hit_ice, 255, 0, 255, 200 @ 14
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_hit_dragon, 255, 0, 255, 200 @ 15
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_hit_dark, 255, 0, 255, 200 @ 16
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_hit_fairy, 255, 0, 255, 200 @ 17
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_hit_sound, 255, 0, 255, 200 @ 18
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_whoosh, 255, 0, 255, 200 @ 19
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_swing, 255, 0, 255, 200 @ 20
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_dash, 255, 0, 255, 200 @ 21
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_cut, 255, 0, 255, 200 @ 22
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_bite, 255, 0, 255, 200 @ 23
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_charge, 255, 0, 255, 200 @ 24
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_power, 255, 0, 255, 200 @ 25
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_beam, 255, 0, 255, 200 @ 26
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_ray, 255, 0, 255, 200 @ 27
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_flame, 255, 0, 255, 200 @ 28
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_splash, 255, 0, 255, 200 @ 29
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_zap, 255, 0, 255, 200 @ 30
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_freeze, 255, 0, 255, 200 @ 31
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_wind, 255, 0, 255, 200 @ 32
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_leaf, 255, 0, 255, 200 @ 33
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_boom, 255, 0, 255, 200 @ 34
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_rumble, 255, 0, 255, 200 @ 35
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_stomp, 255, 0, 255, 200 @ 36
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_rocks, 255, 0, 255, 200 @ 37
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_goo, 255, 0, 255, 200 @ 38
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_gas, 255, 0, 255, 200 @ 39
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_hex, 255, 0, 255, 200 @ 40
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_mind, 255, 0, 255, 200 @ 41
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_drain, 255, 0, 255, 200 @ 42
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_heal, 255, 0, 255, 200 @ 43
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_up, 255, 0, 255, 200 @ 44
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_down, 255, 0, 255, 200 @ 45
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_shield, 255, 0, 255, 200 @ 46
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_sparkle, 255, 0, 255, 200 @ 47
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_kiss, 255, 0, 255, 200 @ 48
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_lock, 255, 0, 255, 200 @ 49
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_chain, 255, 0, 255, 200 @ 50
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_gear, 255, 0, 255, 200 @ 51
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_web, 255, 0, 255, 200 @ 52
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_buzz, 255, 0, 255, 200 @ 53
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_roar, 255, 0, 255, 200 @ 54
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_time, 255, 0, 255, 200 @ 55
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_star, 255, 0, 255, 200 @ 56
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_moon, 255, 0, 255, 200 @ 57
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_flash, 255, 0, 255, 200 @ 58
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_coin, 255, 0, 255, 200 @ 59
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_swallow, 255, 0, 255, 200 @ 60
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_yawn, 255, 0, 255, 200 @ 61
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_a_laugh, 255, 0, 255, 200 @ 62

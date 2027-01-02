@@ -309,6 +309,42 @@ def shield():
     p.poly([(32, 7), (51, 13), (50, 35), (43, 49), (32, 57), (21, 49), (14, 35), (13, 13)], 180).poly([(32, 7), (32, 57), (21, 49), (14, 35), (13, 13)], 235)
     return p.poly(star(C, 4, 12, 4), 255).out()
 
+def panel():
+    """a pane of light: a wall of six-cornered cells"""
+    p = Pic()
+    p.rect(6, 2, 58, 62, 90, 5).rect(8, 4, 56, 60, 140, 4)
+    for j in range(-1, 5):
+        for i in range(-1, 4):
+            c = (12 + i * 18 + (j % 2) * 9, 9 + j * 15.5); h = [polar(c, 8.6, k * T / 6 + T / 12) for k in range(6)]
+            h = [(min(56, max(8, x)), min(60, max(4, y))) for x, y in h]
+            if 4 < c[0] < 60: p.poly(h, 165 + 22 * ((i * 2 + j) % 3)).line(h + h[:1], 235, 1)
+    return p.line([(14, 34), (34, 8)], 255, 3).line([(22, 36), (38, 16)], 255, 1.4).rect(6, 2, 58, 4, 245, 1).rect(6, 60, 58, 62, 200, 1).out()
+
+def mirror():
+    p = Pic()
+    p.rect(29, 44, 35, 63, 110, 2).rect(30, 46, 32, 62, 200)
+    p.ell(32, 25, 21, 110, 25).ell(32, 25, 18.5, 190, 22.5).ell(32, 25, 15.5, 90, 19.5).ell(32, 25, 14, 215, 18)
+    for x in (24, 30): p.line([(x, 34), (x + 11, 13)], 255, 2.4 if x == 24 else 1.2)
+    return p.poly(star((32, 4), 4, 6, 2), 255).out()
+
+def clock():
+    p = Pic()
+    p.ball(32, 32, 30, 90, 190).ell(32, 32, 25, 245)
+    for i in range(12): p.line([polar(C, 23, i * T / 12), polar(C, 23 - (6 if i % 3 == 0 else 3), i * T / 12)], 70, 2 if i % 3 == 0 else 1.2)
+    return p.line([C, polar(C, 18, -T / 4)], 60, 2.4).line([C, polar(C, 12, T / 12)], 60, 3).ell(32, 32, 3, 120).out()
+
+def card():
+    p = Pic()
+    p.rect(12, 3, 52, 61, 110, 5).rect(14, 5, 50, 59, 245, 4).rect(17, 8, 47, 56, 170, 3)
+    return p.poly(star(C, 4, 16, 6), 255).ringe(32, 32, 17, 90, 1.4).poly(star((20, 12), 4, 4, 2), 80).poly(star((44, 52), 4, 4, 2), 80).out()
+
+def cup():
+    p = Pic()
+    p.ringe(50, 34, 9, 170, 4)
+    p.poly([(10, 24), (50, 24), (46, 50), (38, 57), (22, 57), (14, 50)], 180).poly([(13, 28), (26, 28), (26, 56), (22, 56), (16, 49)], 240)
+    p.ell(30, 24, 20, 250, 6).ell(30, 24.5, 17, 110, 4)
+    return p.ell(30, 59, 22, 150, 3.4).out()
+
 def sigil():
     p = Pic()
     p.ringe(32, 32, 31, 230, 1.8).ringe(32, 32, 26, 150, 1)
@@ -620,7 +656,7 @@ def dots(): return four(lambda i: Pic(8, 8).ball(4, 4, (3.6, 2.9, 2.1, 1.3)[i], 
 
 BIG = [lance, drill, ring, shock, wave, beam, pillar, bolt, cloud, vortex, surge, claw, slash, jaw, fist, foot, drum, speaker, guitar, mic, fork, horn, gong,
        bell, cymbal, anvil, boulder, gear, shield, sigil, hand, eye, skull, dragon, shark, flower, crystal, spike, moon, bigstar, sun, wing, web, cocoon,
-       impact, cross, mute, phones, baton, disc, sword, orb, quake, staff]
+       impact, cross, mute, phones, baton, disc, sword, orb, quake, staff, panel, mirror, clock, card, cup]
 SMALL = [notes, shards, leaves, petals, flakes, drops, stars, feathers, rocks, sparks, hearts, flames, bubbles, puffs, glyphs, bars, dots]
 
 

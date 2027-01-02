@@ -348,7 +348,7 @@ enum BattleWeather GetBattleWeather(u32 weather)
 const struct TerrainInfo gBattleTerrainInfo[B_TERRAIN_COUNT] = {
     [B_TERRAIN_GRASSY] = {
         .type = TYPE_GRASS,
-        .secretPowerAnimation = gBattleAnimMove_NeedleArm,
+        .secretPowerAnimation = gBattleAnimMove_TmNeedleArm,
         .secretPowerEffect = MOVE_EFFECT_SLEEP,
         .naturePowerMove = MOVE_ENERGY_BALL,
         .battleBackground = BG_GRASSY_TERRAIN,
@@ -360,7 +360,7 @@ const struct TerrainInfo gBattleTerrainInfo[B_TERRAIN_COUNT] = {
 
     [B_TERRAIN_MISTY] = {
         .type = TYPE_FAIRY,
-        .secretPowerAnimation = gBattleAnimMove_FairyWind,
+        .secretPowerAnimation = gBattleAnimMove_TmFairyWind,
         .secretPowerEffect = SECRET_POWER_SP_ATK_MINUS_1,
         .naturePowerMove = MOVE_MOONBLAST,
         .battleBackground = BG_MISTY_TERRAIN,
@@ -372,7 +372,7 @@ const struct TerrainInfo gBattleTerrainInfo[B_TERRAIN_COUNT] = {
 
     [B_TERRAIN_ELECTRIC] = {
         .type = TYPE_ELECTRIC,
-        .secretPowerAnimation = gBattleAnimMove_ThunderShock,
+        .secretPowerAnimation = gBattleAnimMove_TmThunderShock,
         .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
         .naturePowerMove = MOVE_THUNDERBOLT,
         .battleBackground = BG_ELECTRIC_TERRAIN,
@@ -384,7 +384,7 @@ const struct TerrainInfo gBattleTerrainInfo[B_TERRAIN_COUNT] = {
 
     [B_TERRAIN_PSYCHIC] = {
         .type = TYPE_PSYCHIC,
-        .secretPowerAnimation = gBattleAnimMove_Confusion,
+        .secretPowerAnimation = gBattleAnimMove_TmConfusion,
         .secretPowerEffect = SECRET_POWER_SPD_MINUS_1,
         .naturePowerMove = MOVE_PSYCHIC,
         .battleBackground = BG_PSYCHIC_TERRAIN,
@@ -396,7 +396,7 @@ const struct TerrainInfo gBattleTerrainInfo[B_TERRAIN_COUNT] = {
 
     [B_TERRAIN_TOXIC] = { // Tourmaline
         .type = TYPE_POISON,
-        .secretPowerAnimation = gBattleAnimMove_Sludge,
+        .secretPowerAnimation = gBattleAnimMove_TmSludge,
         .secretPowerEffect = MOVE_EFFECT_POISON,
         .naturePowerMove = MOVE_SLUDGE_BOMB,
         .battleBackground = BG_TOXIC_TERRAIN,
@@ -408,7 +408,7 @@ const struct TerrainInfo gBattleTerrainInfo[B_TERRAIN_COUNT] = {
 
     [B_TERRAIN_MAGMA] = { // Tourmaline
         .type = TYPE_FIRE,
-        .secretPowerAnimation = gBattleAnimMove_Ember,
+        .secretPowerAnimation = gBattleAnimMove_TmEmber,
         .secretPowerEffect = MOVE_EFFECT_BURN,
         .naturePowerMove = MOVE_FLAMETHROWER,
         .battleBackground = BG_MAGMA_TERRAIN,

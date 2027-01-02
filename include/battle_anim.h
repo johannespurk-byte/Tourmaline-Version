@@ -607,4 +607,10 @@ void AnimTranslateStinger(struct Sprite *sprite);
 
 extern const struct BattleAnimBackground gBattleAnimBackgroundTable[];
 
+bool32 HasFreeAnimTags(u32 count);
+
+// battle_anim_tourmaline_moves.c
+void TmHit_Reset(void);
+void TmHit_OnShake(u32 spriteId);
+
 #endif // GUARD_BATTLE_ANIM_H

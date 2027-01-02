@@ -742,24 +742,15 @@ static u32 UpdateHardwarePaletteFade(void)
 
     gPaletteFade.delayCounter = 0;
 
-    if (!gPaletteFade.yDec)
-    {
-        gPaletteFade.y++;
-        if (gPaletteFade.y > gPaletteFade.targetY)
-        {
-            gPaletteFade.hardwareFadeFinishing++;
-            gPaletteFade.y--;
-        }
-    }
+    // Tourmaline: a fade without a delay takes 4 frames instead of 16
+    u32 step = gPaletteFadeDelay == 0 ? 4 : 1;
+
+    if (gPaletteFade.y == gPaletteFade.targetY)
+        gPaletteFade.hardwareFadeFinishing++;
+    else if (!gPaletteFade.yDec)
+        gPaletteFade.y = min(gPaletteFade.y + step, gPaletteFade.targetY);
     else
-    {
-        s32 y = gPaletteFade.y--;
-        if (y - 1 < gPaletteFade.targetY)
-        {
-            gPaletteFade.hardwareFadeFinishing++;
-            gPaletteFade.y++;
-        }
-    }
+        gPaletteFade.y = max((s32)gPaletteFade.y - (s32)step, (s32)gPaletteFade.targetY);
 
     if (gPaletteFade.hardwareFadeFinishing)
     {

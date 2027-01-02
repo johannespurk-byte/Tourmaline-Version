@@ -4,11 +4,14 @@
 #include "battle_anim_internal.h"
 #include "move.h"
 #include "random.h"
+#include "sound.h"
 #include "sprite.h"
 #include "task.h"
 #include "trig.h"
 #include "util.h"
+#include "constants/moves.h"
 #include "constants/rgb.h"
+#include "constants/songs.h"
 
 // Tourmaline: the engine behind the animations of the new moves.
 // dev_scripts/tourmaline/moves_fx/choreo.py describes every move; make_moves_fx.py turns that into the scripts
@@ -43,6 +46,12 @@ struct TmFx
     s8 rot, spin;           // 256 = full circle; spin in 1/8 per step (POLAR: turns the circle)
     u8 layer;               // smaller = further in front
     u16 flags;
+};
+
+struct TmHit
+{
+    u16 fx[2];
+    u16 sound;
 };
 
 static void SpriteCB_TmFx(struct Sprite *sprite);
@@ -336,6 +345,41 @@ void AnimTask_TmFx(u8 taskId)
         DestroyAnimVisualTask(taskId);
 }
 
+// ---------------------------------------------------------------- the hit of the animations that kept their old script
+// (Z-moves, G-Max moves, attacks that change their look): when the target shakes for the first time, it gets the
+// burst and the sound of the attack's type
+static EWRAM_DATA bool8 sHitShown = FALSE;
+
+void TmHit_Reset(void)
+{
+    sHitShown = FALSE;
+}
+
+void TmHit_OnShake(u32 spriteId)
+{
+    enum Type type;
+
+    if (sHitShown || !gAnimScriptActive || gAnimMoveIndex == MOVE_NONE || gAnimMoveIndex >= MOVES_COUNT_ALL
+     || GetMoveCategory(gAnimMoveIndex) == DAMAGE_CATEGORY_STATUS
+     || gBattleAnimTarget == gBattleAnimAttacker || spriteId != gBattlerSpriteIds[gBattleAnimTarget])
+        return;
+    sHitShown = TRUE;
+    type = GetMoveType(gAnimMoveIndex);
+    if (gBattleStruct != NULL && gBattleStruct->dynamicMoveType != 0)
+        type = gBattleStruct->dynamicMoveType & 0x3F;
+    if (type >= NUMBER_OF_MON_TYPES || sTmHits[type].sound == 0)
+        type = TYPE_NORMAL;
+    for (u32 i = 0; i < 2 && HasFreeAnimTags(4); i++) // the script may still need two itself
+    {
+        u32 taskId = CreateTask(AnimTask_TmFx, 5);
+
+        gTasks[taskId].data[0] = 1;
+        gTasks[taskId].data[1] = sTmHits[type].fx[i];
+        gAnimVisualTaskCount++;
+    }
+    PlaySE12WithPanning(sTmHits[type].sound, BattleAnimAdjustPanning(SOUND_PAN_TARGET));
+}
+
 // ---------------------------------------------------------------- the Pokémon
 static void MoveMon(u32 battler, u32 motion, s32 strength, s32 t, s32 n)
 {
@@ -427,6 +471,8 @@ static void MoveMon(u32 battler, u32 motion, s32 strength, s32 t, s32 n)
     sprite->invisible = invisible || x < -48 || x > 288 || y < -48 || y > 176;  // coordinates wrap around further out
 }
 
+#define TM_MON_STAYS_AWAY 0x1000 // added to the frames: invisible afterwards (first turn of Fly, Dig...)
+
 static bool32 NeedsMatrix(u32 motion)
 {
     return motion == TM_MON_SPIN || motion == TM_MON_GROW || motion == TM_MON_SQUASH || motion == TM_MON_TILT || motion == TM_MON_STOMP;
@@ -444,7 +490,8 @@ void AnimTask_TmMon(u8 taskId)
 
         task->data[1] = gBattleAnimArgs[1];
         task->data[2] = gBattleAnimArgs[2];
-        task->data[3] = max(1, gBattleAnimArgs[3]);
+        task->data[3] = max(1, gBattleAnimArgs[3] & ~TM_MON_STAYS_AWAY);
+        task->data[4] = gBattleAnimArgs[3] & TM_MON_STAYS_AWAY;
         task->data[5] = battler;
         task->data[6] = (gBattleAnimArgs[0] && HitsBothFoes()) ? GetPartnerBattler(battler) : MAX_BATTLERS_COUNT;
         for (i = 5; i <= 6; i++)
@@ -477,7 +524,7 @@ void AnimTask_TmMon(u8 taskId)
                 ResetSpriteRotScale(spriteId);
             gSprites[spriteId].x2 = 0;
             gSprites[spriteId].y2 = 0;
-            gSprites[spriteId].invisible = FALSE;
+            gSprites[spriteId].invisible = task->data[4] != 0;
         }
     }
     if (task->data[0]++ >= task->data[3])
