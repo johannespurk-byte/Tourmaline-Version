@@ -328,7 +328,7 @@ Das Limit ist immer das **Level des stärksten Pokémon im Team des nächsten Bo
 | Team | Aufbau wie in Schwert und Schild: links die Liste, rechts eine Tafel mit Bild, Typen, Fähigkeit, Item und Attacken; links/rechts springt an den Anfang und das Ende | `src/party_menu.c`, Grafik `make_party_menu.py` |
 | Bericht | Name, Wesen, Fähigkeit, Attacken, FP und DV direkt ändern | `src/tourmaline/report.c` |
 | Trainerpass | Orden, Spielzeit, Fortschritt, bis zu fünf Sterne, lässt sich umdrehen | `src/tourmaline/trainer_pass.c` |
-| Aufgaben | ein Buch: links die Liste, rechts der nächste Schritt und die Belohnung | `src/tourmaline/quest_log.c` |
+| Aufgaben | Seite 1: die Geschichte in Kapiteln, danach je Gebiet die Nebenquests; rechts der nächste Schritt und die Belohnung | `src/tourmaline/quest_log.c` |
 | Optionen | vier Gruppen (Spiel, Kampf, Menü, Ton), neu: Tempo der Animationen, Lautstärke der Musik, KP-Alarm, Wirkungs-Hinweis, Ortsnamen, Bewegung in Menüs, Uhr mit 12 oder 24 Stunden | `src/option_menu.c` |
 | Raids | siehe Abschnitt 4 | `src/tourmaline/raid_*.c` |
 

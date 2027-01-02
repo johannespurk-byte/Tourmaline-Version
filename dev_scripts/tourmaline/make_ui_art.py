@@ -151,32 +151,30 @@ def passport():
 
 
 def journal():
-    """the quest book: two pages on a desk of dark wood"""
+    """the quests: a chart of the night sky over the isle, with lines of height and stars"""
     x, y = grid()
-    rnd = np.random.default_rng(3)
-    grain = np.sin(y * 1.3 + np.sin(x / 31) * 3 + np.sin(x / 7 + y) * .4) * 5
-    a = np.array([64, 40, 34]) + grain[..., None] * np.array([1, .8, .6]) - (np.abs(x - 120) / 9)[..., None]
-    a[(np.floor(y) % 40) == 0] -= 16
+    rnd = random.Random(8)
+    a = grad([(0, (26, 44, 84)), (.55, (14, 22, 54)), (1, (7, 9, 28))], (y * .9 + np.abs(x - 190) * .35) / 170)
+    aurora = np.exp(-((y - 34 - 13 * np.sin(x / 31)) / 15) ** 2) * (.6 + .4 * np.sin(x / 9 + np.sin(x / 23) * 2))
+    a = a + aurora[..., None] * np.array([10, 58, 54])
+    aurora = np.exp(-((y - 62 - 10 * np.sin(x / 24 + 2)) / 11) ** 2) * (.6 + .4 * np.sin(x / 7))
+    a = a + aurora[..., None] * np.array([44, 18, 62])
+    height = np.sin(x / 27 + 1) * 8 + np.sin(x / 11 + y / 19) * 4 + np.hypot(x - 64, (y - 150) * 1.3)
+    line = np.abs((height / 11) % 1 - .5) > .47
+    a[line & (y > 70)] += np.array([8, 22, 32])
     im = img(a)
-    l = Layer(im); l.r(7, 9, 240, 158, (0, 0, 0, 200), 4); im = l.done(2.5)
     l = Layer(im)
-    l.r(3, 3, 237, 156, (78, 26, 46, 255), 5); l.r(3, 3, 237, 156, None, 5, (132, 54, 74, 255), 1)
-    for px in ((6, 7), (234, 7), (6, 152), (234, 152)):
-        l.p(((px[0] - 3, px[1] - 3), (px[0] + 3, px[1] - 3), (px[0] + 3, px[1] + 3), (px[0] - 3, px[1] + 3)), (226, 184, 92, 255))
-    im = l.done()
-    pa = np.array([240, 226, 196]) + rnd.normal(0, 1, (H, W)).repeat(S, 0).repeat(S, 1)[..., None] * 2.2
-    spine = np.exp(-((x - 96) / 5.5) ** 2)
-    pa = pa - spine[..., None] * np.array([64, 66, 66]) - (np.clip((np.abs(x - 120) - 100) / 14, 0, 1) ** 2)[..., None] * np.array([22, 28, 34])
-    lines = ((np.floor(y) - 29) % 13 == 0) & (x > 102) & (y > 50)
-    pa[lines] -= np.array([22, 18, 8])
-    page = img(pa)
-    mask = Image.new('L', page.size, 0)
-    d = ImageDraw.Draw(mask)
-    d.rounded_rectangle([7 * S, 6 * S, 96 * S, 153 * S], 3 * S, 255); d.rounded_rectangle([96 * S, 6 * S, 233 * S, 153 * S], 3 * S, 255)
-    im.paste(page, (0, 0), mask)
-    l = Layer(im)
-    l.l(((96, 6), (96, 153)), (146, 118, 96, 255), .8)
-    l.p(((218, 3), (227, 3), (227, 30), (222.5, 25), (218, 30)), (40, 176, 146, 255)); l.l(((219.2, 3), (219.2, 27)), (130, 240, 206, 255), .8)
+    for pts, c in ((((0, 160), (0, 126), (24, 104), (40, 116), (66, 84), (92, 118), (112, 108), (150, 134), (200, 118), (240, 138), (240, 160)), (9, 15, 38)),
+                   (((0, 160), (0, 142), (40, 130), (90, 146), (140, 138), (190, 148), (240, 142), (240, 160)), (5, 8, 22))):
+        l.p(pts, c + (235,))
+    l.p(((66, 84), (57, 97), (63, 94), (67, 99), (72, 94), (78, 99)), (126, 168, 200, 200))
+    for _ in range(80):
+        px, py = rnd.randrange(240), rnd.randrange(112)
+        l.e(px, py, rnd.choice((.4, .5, .8)), (206, 232, 255, rnd.choice((120, 190, 250))))
+    for stars in (((116, 26), (134, 20), (150, 31), (168, 25), (176, 40)), ((20, 30), (34, 42), (50, 34), (60, 48))):
+        l.l(stars, (110, 220, 214, 90), .6)
+        for px, py in stars:
+            l.e(px, py, 1.5, (190, 255, 240, 255))
     return l.done(), 4
 
 

@@ -16,16 +16,20 @@
 #include "constants/songs.h"
 #include "constants/vars.h"
 
-// Tourmaline: the quest book in the start menu. The first line is the main story with the next
-// step, below it stand the seven side stories of CORALIA ISLE. Everything is read from the flags
-// and variables of the scripts (dev_scripts/tourmaline/island/stories.py and quests.py), nothing
-// of its own is saved.
+// Tourmaline: the quests in the start menu. The first page tells the main story, chapter by chapter,
+// every other page has the side stories of one region. L and R (or left and right) turn the pages.
+// Everything is read from the flags and variables of the scripts (dev_scripts/tourmaline/island),
+// nothing of its own is saved.
 //
-// A new story: write its texts, a Step_... function and one line in sQuests.
+// A new story: write its texts, a Step_... function and one line in the list of its region.
+// A new chapter: one line in sChapters and a case in GetChapter().
 
-#define ROW_COUNT       (1 + ARRAY_COUNT(sQuests))
-#define ROW_Y       25
-#define ROW_HEIGHT  13
+#define ROWS        8       // rows on the screen
+#define ROW_Y       24
+#define ROW_HEIGHT  15
+#define LIST_RIGHT  102
+#define BOX_X       108
+#define BOX_WIDTH   128
 #define TAG_REWARD  0x6B10
 
 enum { STATE_FADE_IN, STATE_INPUT, STATE_LEAVE };
@@ -49,16 +53,19 @@ struct Log
 {
     MainCallback back;
     u8 state;
+    u8 page;
     u8 cursor;
+    u8 top;
     u8 icon;
     u8 reward;
+    u8 pulse;
 };
 
 static EWRAM_DATA struct Log *sLog = NULL;
 
-TEXT2(sText_Title, "QUESTS", "AUFGABEN");
-TEXT2(sText_Help, "{DPAD_UPDOWN} Choose   {B_BUTTON} Back", "{DPAD_UPDOWN} Wählen   {B_BUTTON} Zurück");
-TEXT2(sText_Story, "Main story", "Geschichte");
+TEXT2(sText_Help, "{DPAD_UPDOWN} Choose  {L_BUTTON} {R_BUTTON} Page  {B_BUTTON} Back", "{DPAD_UPDOWN} Wählen  {L_BUTTON} {R_BUTTON} Seite  {B_BUTTON} Zurück");
+TEXT2(sText_Story, "Story", "Geschichte");
+TEXT2(sText_Isle, "Isle", "Insel");
 TEXT2(sText_New, "New", "Neu");
 TEXT2(sText_Open, "Under way", "Läuft");
 TEXT2(sText_Done, "Done", "Erledigt");
@@ -112,6 +119,9 @@ static const u8 *GetBoatStep(void)
     StringExpandPlaceholders(gStringVar4, T2(sMain_Parts));
     return gStringVar4;
 }
+
+static bool32 IsFountainWaiting(void);
+TEXT2(sAll_Done, "All side stories of the isle are done!\nThrow a coin into the fountain of CORALIA.", "Alle Nebenquests der Insel sind geschafft!\nWirf eine Münze in den Brunnen von CORALIA.");
 
 static const u8 *GetMainStep(void)
 {
@@ -311,7 +321,7 @@ static struct Step Step_Traces(void)
     }
 }
 
-static const struct Quest sQuests[] =
+static const struct Quest sQuestsIsle[] =
 {
     {{COMPOUND_STRING("HEDDA's log book"), COMPOUND_STRING("HEDDAS Logbuch")}, SPECIES_VOLBEAT, ITEM_SHELL_BELL, Step_LogBook},
     {{COMPOUND_STRING("SKITTY is gone"), COMPOUND_STRING("ENECO ist weg")}, SPECIES_SKITTY, ITEM_SILK_SCARF, Step_Skitty},
@@ -322,71 +332,224 @@ static const struct Quest sQuests[] =
     {{COMPOUND_STRING("Black traces"), COMPOUND_STRING("Schwarze Spuren")}, SPECIES_SABLEYE, ITEM_SCOPE_LENS, Step_Traces},
 };
 
-TEXT2(sAll_Done, "All seven side stories are done!\nThrow a coin into the fountain of CORALIA.", "Alle sieben Nebenquests sind geschafft!\nWirf eine Münze in den Brunnen von CORALIA.");
+// the pages after the story
+struct QuestRegion
+{
+    const u8 *names[2];
+    const struct Quest *quests;
+    u32 count;
+};
 
-static u32 CountDone(void)
+static const struct QuestRegion sRegions[] =
+{
+    {{sText_Isle_EN, sText_Isle_DE}, sQuestsIsle, ARRAY_COUNT(sQuestsIsle)},
+};
+
+#define PAGES (1 + ARRAY_COUNT(sRegions))
+
+static u32 CountDone(u32 region)
 {
     u32 i, n = 0;
 
-    for (i = 0; i < ARRAY_COUNT(sQuests); i++)
-        n += sQuests[i].step().state == QUEST_DONE;
+    for (i = 0; i < sRegions[region].count; i++)
+        n += sRegions[region].quests[i].step().state == QUEST_DONE;
     return n;
+}
+
+static bool32 IsFountainWaiting(void)
+{
+    return CountDone(0) == ARRAY_COUNT(sQuestsIsle) && !FlagGet(FLAG_QUEST_ALL_DONE);
 }
 
 u32 Tourmaline_CountQuestsDone(u32 *count)
 {
-    *count = ARRAY_COUNT(sQuests);
-    return CountDone();
+    u32 i, n = 0;
+
+    *count = 0;
+    for (i = 0; i < ARRAY_COUNT(sRegions); i++)
+    {
+        n += CountDone(i);
+        *count += sRegions[i].count;
+    }
+    return n;
+}
+
+// ---------------------------------------------------------------- the chapters of the story
+
+struct Chapter
+{
+    const u8 *names[2];
+    const u8 *ends[2];      // what has happened
+    u16 species;
+};
+
+enum
+{
+    CHAPTER_HOME,
+    CHAPTER_TRIAL,
+    CHAPTER_DREAM,
+    CHAPTER_TOWER,
+    CHAPTER_CHART,
+    CHAPTER_BOAT,
+    CHAPTER_PALMERA,
+    CHAPTER_COUNT
+};
+
+#define CHAPTER(_en, _de, _endEn, _endDe, _species) \
+    {{COMPOUND_STRING(_en), COMPOUND_STRING(_de)}, {COMPOUND_STRING(_endEn), COMPOUND_STRING(_endDe)}, _species}
+
+static const struct Chapter sChapters[CHAPTER_COUNT] =
+{
+    [CHAPTER_HOME] = CHAPTER("The dream", "Der Traum",
+        "A dream of a black crystal woke you up. PROF. CEDAR gave you your first partner, and with LINNEA and CORVIN you left for MOSSGROVE.",
+        "Ein Traum von einem schwarzen Kristall hat dich geweckt. PROF. ZEDER gab dir deinen ersten Partner, und mit LINNEA und CORVIN ging es nach MOOSHAIN.", SPECIES_MUNNA),
+    [CHAPTER_TRIAL] = CHAPTER("The first totem", "Das erste Totem",
+        "Six ingredients, one rhyme, one altar: in the BLOSSOM WOODS you passed the first trial of the isle.",
+        "Sechs Zutaten, ein Spruch, ein Altar: Im BLÜTENWALD hast du die erste Prüfung der Insel bestanden.", SPECIES_COMFEY),
+    [CHAPTER_DREAM] = CHAPTER("The long sleep", "Der lange Schlaf",
+        "MOSSGROVE would not wake up. With SERICA you went into the nightmare in the well, and then you won the SILK BADGE.",
+        "MOOSHAIN wollte nicht mehr aufwachen. Mit SERICA bist du in den Albtraum im Brunnen gestiegen, und danach hast du den SEIDEN-ORDEN gewonnen.", SPECIES_DARKRAI),
+    [CHAPTER_TOWER] = CHAPTER("Light at noon", "Licht am Mittag",
+        "TEAM LICHT had taken the lighthouse. You drove them from the roof, and OLE out of the cellar is free again.",
+        "TEAM LICHT hatte den Leuchtturm besetzt. Du hast sie vom Dach verjagt und OLE aus dem Keller befreit.", SPECIES_STARMIE),
+    [CHAPTER_CHART] = CHAPTER("The old chart", "Die alte Karte",
+        "The thieves did not get far. The sea chart hangs in the LAB again, and now you know what it shows.",
+        "Weit sind die Diebe nicht gekommen. Die Seekarte hängt wieder im LABOR, und jetzt weißt du, was sie zeigt.", SPECIES_MURKROW),
+    [CHAPTER_BOAT] = CHAPTER("A boat for three", "Ein Boot für drei",
+        "A sail, an anchor, a compass and one last evening at the fire. Then you put out to sea.",
+        "Ein Segel, ein Anker, ein Kompass und ein letzter Abend am Feuer. Dann seid ihr losgefahren.", SPECIES_WINGULL),
+    [CHAPTER_PALMERA] = CHAPTER("PALMERA", "PALMERA", "", "", SPECIES_LUVDISC),
+};
+
+static u32 GetChapter(void)
+{
+    u32 tower = VarGet(VAR_CORALIA_TOWER);
+
+    if (tower >= 16)
+        return CHAPTER_PALMERA;
+    if (tower >= 14)
+        return CHAPTER_BOAT;
+    if (tower >= 11)
+        return CHAPTER_CHART;
+    if (tower >= 2 || FlagGet(FLAG_BADGE01_GET))
+        return CHAPTER_TOWER;
+    if (VarGet(VAR_CORALIA_DREAM) >= 2)
+        return CHAPTER_DREAM;
+    if (VarGet(VAR_CORALIA_LAB) >= 4)
+        return CHAPTER_TRIAL;
+    return CHAPTER_HOME;
 }
 
 // ---------------------------------------------------------------- the screen
 
-static const u8 *GetQuestName(u32 id)
+static const u8 sChipText[3] = {0, UC_DEEP, UC_CLEAR};
+
+static u32 CountRows(void)
 {
-    return TM_TEXT(sQuests[id].names[0], sQuests[id].names[1]);
+    return sLog->page == 0 ? min(CHAPTER_COUNT, GetChapter() + 2) : sRegions[sLog->page - 1].count;
 }
 
-static const u8 sPaperText[3] = {0, UC_FREE, UC_CLEAR}; // on a coloured stamp
-
-static void DrawList(void) // the left page
+// What a row shows; its text stands in gStringVar4
+static u32 GetRow(u32 row, const u8 **name, u32 *species, enum Item *reward)
 {
-    u32 i, done = CountDone();
-    u8 str[12];
-
-    UiKit_Text(13, 7, FONT_NORMAL, gUiAccent, T2(sText_Title));
-    UiKit_Rect(13, 21, 76, 1, UC_ACCENT);
-    for (i = 0; i < ROW_COUNT; i++)
+    *reward = ITEM_NONE;
+    if (sLog->page == 0)
     {
-        s32 y = ROW_Y + i * ROW_HEIGHT;
-        struct Step step = {QUEST_OPEN, NULL};
+        const struct Chapter *chapter = &sChapters[row];
+        u32 now = GetChapter();
 
-        if (i != 0)
-            step = sQuests[i - 1].step();
-        if (i == sLog->cursor) // marked with a highlighter
-        {
-            UiKit_Rect(12, y + 2, 79, ROW_HEIGHT - 3, UC_ACCENT2);
-            UiKit_Rect(10, y + 4, 83, ROW_HEIGHT - 7, UC_ACCENT2);
-        }
-        if (step.state == QUEST_DONE) // a tick
-        {
-            UiKit_Line(13, y + 7, 15, y + 9, UC_GREEN);
-            UiKit_Line(13, y + 8, 15, y + 10, UC_GREEN);
-            UiKit_Line(15, y + 9, 19, y + 5, UC_GREEN);
-            UiKit_Line(15, y + 10, 19, y + 6, UC_GREEN);
-        }
+        *name = row > now ? sText_Unknown : TM_TEXT(chapter->names[0], chapter->names[1]);
+        *species = row > now ? SPECIES_UNOWN : chapter->species;
+        if (row < now)
+            StringExpandPlaceholders(gStringVar4, TM_TEXT(chapter->ends[0], chapter->ends[1]));
         else
-        {
-            UiKit_Gem(13, y + 4, 7, i == 0 ? UC_GOLD : step.state == QUEST_OPEN ? UC_ACCENT : UC_CARD, i == 0 ? UC_RED : step.state == QUEST_OPEN ? UC_DEEP : UC_GREY);
-        }
-        UiKit_TextFit(23, y, FONT_SMALL, i == 0 ? gUiGold : step.state == QUEST_NEW || step.state == QUEST_DONE ? gUiGrey : gUiWhite,
-                      i == 0 ? T2(sText_Story) : GetQuestName(i - 1), 69);
+            StringExpandPlaceholders(gStringVar4, row > now ? sText_Unknown : IsFountainWaiting() ? T2(sAll_Done) : GetMainStep());
+        return row < now ? QUEST_DONE : row == now ? QUEST_OPEN : QUEST_NEW;
     }
-    // how far the book is filled
-    UiKit_Bar(13, 137, 50, 7, done, ARRAY_COUNT(sQuests), UC_GREEN);
-    ConvertIntToDecimalStringN(gStringVar1, done, STR_CONV_MODE_LEFT_ALIGN, 1);
-    ConvertIntToDecimalStringN(gStringVar2, ARRAY_COUNT(sQuests), STR_CONV_MODE_LEFT_ALIGN, 1);
-    StringExpandPlaceholders(str, sText_Count);
-    UiKit_TextRight(90, 133, FONT_SMALL, gUiGrey, str);
+    else
+    {
+        const struct Quest *quest = &sRegions[sLog->page - 1].quests[row];
+        struct Step step = quest->step();
+
+        *name = TM_TEXT(quest->names[0], quest->names[1]);
+        *species = quest->species;
+        *reward = quest->reward;
+        StringExpandPlaceholders(gStringVar4, step.text);
+        return step.state;
+    }
+}
+
+static void DrawTabs(void)
+{
+    u32 i, x = 4;
+
+    UiKit_Rect(0, 0, 240, 19, UC_DEEP);
+    UiKit_Rect(0, 19, 240, 1, UC_ACCENT2);
+    for (i = 0; i < PAGES; i++)
+    {
+        const u8 *name = i == 0 ? T2(sText_Story) : TM_TEXT(sRegions[i - 1].names[0], sRegions[i - 1].names[1]);
+        u32 width = GetStringWidth(FONT_NORMAL, name, 0) + 16;
+
+        if (i == sLog->page)
+            UiKit_Slant(x, 2, width, 16, UC_ACCENT, UC_WHITE);
+        UiKit_TextCenter(x + width / 2, 2, FONT_NORMAL, i == sLog->page ? sChipText : gUiGrey, name, width);
+        x += width + 2;
+    }
+    if (sLog->page != 0) // how much of the region is done
+    {
+        u8 str[12];
+        u32 done = CountDone(sLog->page - 1), count = sRegions[sLog->page - 1].count;
+
+        ConvertIntToDecimalStringN(gStringVar1, done, STR_CONV_MODE_LEFT_ALIGN, 2);
+        ConvertIntToDecimalStringN(gStringVar2, count, STR_CONV_MODE_LEFT_ALIGN, 2);
+        StringExpandPlaceholders(str, sText_Count);
+        UiKit_TextRight(234, 3, FONT_SMALL, done == count ? gUiGold : gUiWhite, str);
+        UiKit_Rect(171, 6, 38, 8, UC_BORDER);
+        UiKit_Bar(172, 7, 36, 6, done, count, UC_GREEN);
+    }
+}
+
+static void DrawMark(s32 x, s32 y, u32 state, bool32 chosen)
+{
+    if (state == QUEST_DONE) // a tick
+    {
+        u32 color = chosen ? UC_DEEP : UC_GREEN;
+
+        UiKit_Line(x, y + 4, x + 2, y + 6, color);
+        UiKit_Line(x, y + 5, x + 2, y + 7, color);
+        UiKit_Line(x + 2, y + 6, x + 6, y + 2, color);
+        UiKit_Line(x + 2, y + 7, x + 6, y + 3, color);
+    }
+    else
+    {
+        UiKit_Gem(x, y + 1, 7, state == QUEST_OPEN ? UC_GOLD : UC_CARD, chosen ? UC_DEEP : state == QUEST_OPEN ? UC_WHITE : UC_GREY);
+    }
+}
+
+static void DrawList(void)
+{
+    u32 i, rows = CountRows();
+
+    for (i = 0; i < ROWS && sLog->top + i < rows; i++)
+    {
+        u32 row = sLog->top + i, species, state;
+        s32 y = ROW_Y + i * ROW_HEIGHT;
+        bool32 chosen = row == sLog->cursor;
+        const u8 *name;
+        enum Item reward;
+
+        state = GetRow(row, &name, &species, &reward);
+        UiKit_Slant(3, y, LIST_RIGHT - 3, ROW_HEIGHT - 1, chosen ? UC_ACCENT : UC_CARD, chosen ? UC_FREE : UC_BORDER);
+        if (sLog->page == 0 && row + 1 < rows && i + 1 < ROWS) // the chapters hang together
+            UiKit_Rect(14, y + ROW_HEIGHT - 2, 2, 3, state == QUEST_DONE ? UC_GREEN : UC_BORDER);
+        DrawMark(11, y + 2, state, chosen);
+        UiKit_TextFit(22, y, FONT_SMALL, chosen ? sChipText : state == QUEST_OPEN ? gUiWhite : gUiGrey, name, LIST_RIGHT - 30);
+    }
+    if (rows > ROWS)
+    {
+        UiKit_Rect(104, ROW_Y, 2, ROWS * ROW_HEIGHT - 1, UC_DEEP);
+        UiKit_Rect(104, ROW_Y + sLog->top * (ROWS * ROW_HEIGHT - 31) / (rows - ROWS), 2, 30, UC_ACCENT);
+    }
 }
 
 static void FreeReward(void)
@@ -399,60 +562,43 @@ static void FreeReward(void)
     sLog->reward = MAX_SPRITES;
 }
 
-static void DrawDetail(void) // the right page
+static void DrawDetail(void)
 {
-    struct Step step = {QUEST_OPEN, NULL};
-    u32 species = SPECIES_CALYREX;
-    const u8 *name = T2(sText_Story), *state;
+    u32 species, state;
+    enum Item reward;
+    const u8 *name, *stamp;
 
-    if (sLog->cursor != 0)
-    {
-        const struct Quest *quest = &sQuests[sLog->cursor - 1];
-
-        step = quest->step();
-        species = quest->species;
-        name = GetQuestName(sLog->cursor - 1);
-    }
-    else
-    {
-        step.text = CountDone() == ARRAY_COUNT(sQuests) && !FlagGet(FLAG_QUEST_ALL_DONE) ? T2(sAll_Done) : GetMainStep();
-    }
-
-    UiKit_TextFit(103, 7, FONT_NORMAL, sLog->cursor == 0 ? gUiGold : gUiWhite, name, 74);
-    UiKit_Rect(103, 21, 76, 1, UC_BORDER);
-    // a stamp
-    state = step.state == QUEST_DONE ? T2(sText_Done) : step.state == QUEST_OPEN ? T2(sText_Open) : T2(sText_New);
-    UiKit_Chip(103, 27, 62, 15, step.state == QUEST_DONE ? UC_GREEN : step.state == QUEST_OPEN ? UC_ACCENT : UC_RED);
-    UiKit_Rect(106, 29, 56, 1, UC_FREE);
-    UiKit_Rect(106, 39, 56, 1, UC_FREE);
-    UiKit_TextCenter(134, 28, FONT_SMALL, sPaperText, state, 54);
-    // a photo, held by a strip of tape
-    UiKit_Rect(183, 11, 32, 36, UC_BORDER);
-    UiKit_Rect(182, 10, 32, 36, UC_FREE);
-    UiKit_Rect(184, 12, 28, 27, UC_ACCENT2);
-    UiKit_Rect(190, 8, 16, 5, UC_CARD2);
+    state = GetRow(sLog->cursor, &name, &species, &reward);
+    UiKit_Card(BOX_X, ROW_Y, BOX_WIDTH, 120, UC_CARD, UC_ACCENT2);
+    // the head: a face in a gem, the name and the stamp
+    UiKit_Rect(BOX_X + 2, ROW_Y + 2, BOX_WIDTH - 4, 33, UC_CARD2);
+    UiKit_Gem(BOX_X + 4, ROW_Y + 2, 33, UC_DEEP, state == QUEST_DONE ? UC_GREEN : state == QUEST_OPEN ? UC_ACCENT : UC_BORDER);
+    UiKit_TextFit(BOX_X + 42, ROW_Y + 3, FONT_NORMAL, sLog->page == 0 ? gUiGold : gUiWhite, name, BOX_WIDTH - 46);
+    stamp = state == QUEST_DONE ? T2(sText_Done) : state == QUEST_OPEN ? T2(sText_Open) : T2(sText_New);
+    UiKit_Chip(BOX_X + 42, ROW_Y + 20, 46, 12, state == QUEST_DONE ? UC_GREEN : state == QUEST_OPEN ? UC_GOLD : UC_GREY);
+    UiKit_TextCenter(BOX_X + 65, ROW_Y + 19, FONT_SMALL, sChipText, stamp, 42);
+    UiKit_Rect(BOX_X + 2, ROW_Y + 35, BOX_WIDTH - 4, 1, UC_ACCENT2);
     if (sLog->icon != MAX_SPRITES)
         FreeAndDestroyMonIconSprite(&gSprites[sLog->icon]);
-    sLog->icon = CreateMonIcon(species, SpriteCB_MonIcon, 198, 21, 1, 0);
+    sLog->icon = CreateMonIcon(species, SpriteCB_MonIcon, BOX_X + 20, ROW_Y + 14, 1, 0);
 
-    StringExpandPlaceholders(gStringVar4, step.text);
-    UiKit_TextBlock(103, 56, FONT_SMALL_NARROW, gUiWhite, gStringVar4, 124, 6, 13);
+    UiKit_TextBlock(BOX_X + 6, ROW_Y + 37, FONT_SMALL_NARROW, gUiWhite, gStringVar4, BOX_WIDTH - 12, reward == ITEM_NONE ? 7 : 5, reward == ITEM_NONE ? 11 : 12);
 
     FreeReward();
-    if (sLog->cursor != 0)
+    if (reward != ITEM_NONE)
     {
-        u8 str[48];
-        enum Item item = sQuests[sLog->cursor - 1].reward;
+        u8 str[64];
 
-        StringCopy(StringCopy(str, T2(sText_Reward)), step.state == QUEST_NEW ? sText_Unknown : GetItemName(item));
-        UiKit_TextFit(103, 135, FONT_SMALL_NARROW, gUiGold, str, 100);
-        if (step.state != QUEST_NEW)
+        UiKit_Rect(BOX_X + 2, ROW_Y + 99, BOX_WIDTH - 4, 19, UC_DEEP);
+        StringCopy(StringCopy(str, T2(sText_Reward)), state == QUEST_NEW ? sText_Unknown : GetItemName(reward));
+        UiKit_TextFit(BOX_X + 6, ROW_Y + 101, FONT_SMALL_NARROW, gUiGold, str, BOX_WIDTH - 36);
+        if (state != QUEST_NEW)
         {
-            sLog->reward = AddItemIconSprite(TAG_REWARD, TAG_REWARD, item);
+            sLog->reward = AddItemIconSprite(TAG_REWARD, TAG_REWARD, reward);
             if (sLog->reward != MAX_SPRITES)
             {
-                gSprites[sLog->reward].x = 220;
-                gSprites[sLog->reward].y = 141;
+                gSprites[sLog->reward].x = BOX_X + BOX_WIDTH - 12;
+                gSprites[sLog->reward].y = ROW_Y + 111;
             }
         }
     }
@@ -461,8 +607,46 @@ static void DrawDetail(void) // the right page
 static void Draw(void)
 {
     UiKit_Clear();
+    DrawTabs();
     DrawList();
     DrawDetail();
+    UiKit_Footer(T2(sText_Help));
+}
+
+static void SetCursor(u32 row)
+{
+    u32 rows = CountRows();
+
+    sLog->cursor = row;
+    if (rows <= ROWS)
+        sLog->top = 0;
+    else
+        sLog->top = min(rows - ROWS, row < 3 ? 0 : row - 3);
+}
+
+static void OpenPage(u32 page)
+{
+    sLog->page = page;
+    SetCursor(page == 0 ? GetChapter() : 0);
+}
+
+static void HandleInput(void)
+{
+    u32 rows = CountRows();
+
+    if (JOY_REPEAT(DPAD_UP))
+        SetCursor((sLog->cursor + rows - 1) % rows);
+    else if (JOY_REPEAT(DPAD_DOWN))
+        SetCursor((sLog->cursor + 1) % rows);
+    else if (JOY_NEW(DPAD_LEFT | L_BUTTON))
+        OpenPage((sLog->page + PAGES - 1) % PAGES);
+    else if (JOY_NEW(DPAD_RIGHT | R_BUTTON))
+        OpenPage((sLog->page + 1) % PAGES);
+    else
+        return;
+    PlaySE(JOY_NEW(DPAD_LEFT | DPAD_RIGHT | L_BUTTON | R_BUTTON) ? SE_DEX_PAGE : SE_SELECT);
+    Draw();
+    UiKit_Copy();
 }
 
 static void CB2_Log(void)
@@ -475,21 +659,17 @@ static void CB2_Log(void)
             sLog->state = STATE_INPUT;
         break;
     case STATE_INPUT:
-        if (JOY_REPEAT(DPAD_UP | DPAD_DOWN))
-        {
-            PlaySE(SE_DEX_PAGE);
-            if (JOY_REPEAT(DPAD_UP))
-                sLog->cursor = (sLog->cursor + ROW_COUNT - 1) % ROW_COUNT;
-            else
-                sLog->cursor = (sLog->cursor + 1) % ROW_COUNT;
-            Draw();
-            UiKit_Copy();
-        }
-        else if (JOY_NEW(B_BUTTON | START_BUTTON))
+        if (++sLog->pulse % 4 == 0) // the frame of the chosen row breathes
+            UiKit_SetColor(UC_FREE, UiKit_Mix(RGB_WHITE, RGB(6, 30, 20), sLog->pulse % 64 < 32 ? sLog->pulse % 32 : 32 - sLog->pulse % 32));
+        if (JOY_NEW(B_BUTTON | START_BUTTON))
         {
             PlaySE(SE_TM_BACK);
             UiKit_FadeOut();
             sLog->state = STATE_LEAVE;
+        }
+        else
+        {
+            HandleInput();
         }
         break;
     case STATE_LEAVE:
@@ -508,21 +688,13 @@ static void CB2_Log(void)
 
 static void CB2_OpenLog(void)
 {
-    u32 i;
-    static const u16 sInk[][2] = // the canvas is paper here
-    {
-        {UC_WHITE, RGB(7, 4, 6)}, {UC_SHADOW, RGB(27, 24, 19)}, {UC_GREY, RGB(16, 13, 12)}, {UC_DEEP, RGB(11, 9, 9)}, {UC_CARD, RGB(28, 26, 21)},
-        {UC_CARD2, RGB(25, 21, 13)}, {UC_BORDER, RGB(20, 16, 12)}, {UC_ACCENT, RGB(2, 17, 14)}, {UC_ACCENT2, RGB(19, 27, 20)}, {UC_GOLD, RGB(22, 10, 2)},
-        {UC_GREEN, RGB(4, 18, 6)}, {UC_RED, RGB(25, 5, 7)}, {UC_FREE, RGB(31, 30, 26)},
-    };
-
     UiKit_SetArt(&gUiArt_Journal);
     UiKit_Open(&gUiTheme_Mint);
-    for (i = 0; i < ARRAY_COUNT(sInk); i++)
-        UiKit_SetColor(sInk[i][0], sInk[i][1]);
+    UiKit_SetColor(UC_FREE, RGB_WHITE);
     LoadMonIconPalettes();
     sLog->icon = MAX_SPRITES;
     sLog->reward = MAX_SPRITES;
+    OpenPage(0);
     Draw();
     UiKit_Show();
     SetMainCallback2(CB2_Log);
