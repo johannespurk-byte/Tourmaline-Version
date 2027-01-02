@@ -30,24 +30,24 @@ EventScript_TooDark::
 	end
 
 sText_NotFoundNearby:
-	tm_de 1534
+	tm_de 1537
 	.string "It couldn't be found nearby.\n"
 	.string "Try looking in a different area!$"
 
 sText_TryMovingSlower:
-	tm_de 1537
+	tm_de 1540
 	.string "The Pokémon got away!\n"
 	.string "Try moving more slowly.$"
 
 sText_PokemonGotAway:
-	tm_de 1535
+	tm_de 1538
 	.string "The Pokémon got away!$"
 
 sText_LostSignal:
-	tm_de 1522
+	tm_de 1525
 	.string "There is no reaction.\n"
 	.string "The signal was lost!$"
 
 sText_TooDark:
-	tm_de 1536
+	tm_de 1539
 	.string "It's too dark to search\nfor a Pokémon!$"

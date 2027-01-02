@@ -669,6 +669,15 @@ Attacken, die die Genauigkeit des Gegners senkten oder den eigenen Ausweichwert 
 
 Starke Werte-Attacken wie Schwerttanz, Agilität, Ränkeschmied, Drachentanz, Gedankengut oder Charme bleiben, wie sie sind. Sie ändern Werte um zwei Stufen oder mehrere Werte auf einmal und sind schon sinnvoll.
 
+### Paket 4: 16 neue Attacken, 100 TMs, Frostbeulen
+
+Die Listen mit allen neuen Attacken, TMs, Fähigkeiten, Typen, Basiswerten und Entwicklungen stehen in [Balance, Paket 4](docs/tourmaline/Balance_Paket_4.md).
+
+- **Frostbeulen** ersetzen das Einfrieren (`B_USE_FROSTBITE` in `include/config/battle.h`): halbierter Spezial-Angriff und Schaden jede Runde. **Frostlicht** löst sie gezielt aus.
+- Rund 90 **unsinnige Attacken** lernt niemand mehr, und Metronom wählt sie nicht.
+- **TM01 bis TM100** stehen in `include/constants/tms_hms.h`. Welche TM wo verkauft wird, steht in `dev_scripts/tourmaline/island/tm_shops.py`. In alten Spielständen bleibt die Nummer im Beutel, die TM lehrt aber die neue Attacke.
+- Gemacht hat das alles `dev_scripts/tourmaline/rebalance4.py` (einmalig) mit den Tabellen in `rebalance4_data.py`. Wer danach einzelne Werte ändern will, ändert sie direkt in `src/data/`.
+
 ### Für Entwickler
 
 Alle Änderungen macht `dev_scripts/tourmaline/patch_move_rework.py` in `src/data/moves_info.h`. Mit `attack(...)` wird eine Status-Attacke zu einer schwachen Attacke mit sicherem Effekt, mit `status(...)` bekommt eine Status-Attacke andere Werte, und mit `secondary(...)` ändert sich der Nebeneffekt einer Angriffsattacke.

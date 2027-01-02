@@ -137,20 +137,20 @@ EventScript_UseSpray::
 
 
 Text_SprayWoreOff::
-	tm_de 1213
+	tm_de 1216
 	.string "{STR_VAR_1}'s effect wore off…$"
 
 Text_SprayWoreOffAskUseAnother::
-	tm_de 1214
+	tm_de 1217
 	.string "{STR_VAR_1}'s effect wore off!\n"
 	.string "Use another?$"
 
 Text_SprayWoreOffAskUseX::
-	tm_de 1215
+	tm_de 1218
 	.string "{STR_VAR_1}'s effect wore off…\n"
 	.string "Use a {STR_VAR_2}?$"
 
 Text_SprayWoreOffUseX::
-	tm_de 1216
+	tm_de 1219
 	.string "{PLAYER} used the\n"
 	.string "{STR_VAR_2}.$"

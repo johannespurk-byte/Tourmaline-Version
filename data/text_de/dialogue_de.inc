@@ -2,7 +2,7 @@
 
 	.align 2
 gTourmalineDialogueDeCount::
-	.4byte 1538
+	.4byte 1541
 gTourmalineDialogueDe::
 	.4byte BattleColosseum_2P_Text_TakePlaceStartBattle_DE
 	.4byte BerryTree_Text_APokemonAppeared_DE
@@ -786,6 +786,7 @@ gTourmalineDialogueDe::
 	.4byte Mossgrove_Mart_Text_Giggles_DE
 	.4byte Mossgrove_Mart_Text_NextRound_DE
 	.4byte Mossgrove_Mart_Text_Shelf_DE
+	.4byte Mossgrove_Mart_Text_TmSeller_DE
 	.4byte Mossgrove_Mart_Text_Woman_DE
 	.4byte Mossgrove_PokemonCenter_1F_Text_Fireplace_DE
 	.4byte Mossgrove_PokemonCenter_1F_Text_Found_DE
@@ -1059,6 +1060,8 @@ gTourmalineDialogueDe::
 	.4byte Palmera_Mart_Text_Barrel_DE
 	.4byte Palmera_Mart_Text_Girl_DE
 	.4byte Palmera_Mart_Text_Shelf_DE
+	.4byte Palmera_Mart_Text_TmFists_DE
+	.4byte Palmera_Mart_Text_TmMinds_DE
 	.4byte Palmera_Mart_Text_Tuber_DE
 	.4byte Palmera_PokemonCenter_1F_Text_Fan_DE
 	.4byte Palmera_PokemonCenter_1F_Text_Fireplace_DE
@@ -5939,6 +5942,11 @@ Mossgrove_Mart_Text_Shelf_DE:
 	.string "Beerenmarmelade. Alle Regale sind aus\l"
 	.string "Windbruchholz gebaut.$"
 
+Mossgrove_Mart_Text_TmSeller_DE:
+	.string "TMs! Eine Scheibe, und dein ganzes\n"
+	.string "Team lernt den Trick. Kaputt gehen sie\l"
+	.string "auch nie!$"
+
 Mossgrove_Mart_Text_Woman_DE:
 	.string "NESTBÄLLE sind wie gemacht für junge\n"
 	.string "POKéMON. Genau richtig für unseren\l"
@@ -7331,6 +7339,16 @@ Palmera_Mart_Text_Girl_DE:
 Palmera_Mart_Text_Shelf_DE:
 	.string "Sonnencreme, NETZBÄLLE, noch mehr\n"
 	.string "Sonnencreme.$"
+
+Palmera_Mart_Text_TmFists_DE:
+	.string "Krallen, Fäuste, Zähne! Ich verkaufe\n"
+	.string "TMs für POKéMON, die gern nah\l"
+	.string "rangehen.$"
+
+Palmera_Mart_Text_TmMinds_DE:
+	.string "Strahlen, Explosionen und schlaue\n"
+	.string "Tricks: Meine TMs sind für POKéMON mit\l"
+	.string "Köpfchen.$"
 
 Palmera_Mart_Text_Tuber_DE:
 	.string "NETZBÄLLE sind am besten für WASSER-\n"

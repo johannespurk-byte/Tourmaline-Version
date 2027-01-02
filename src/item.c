@@ -569,13 +569,15 @@ void Tourmaline_BufferPocketName(struct ScriptContext *ctx)
 
 // Tourmaline: a game from the time of five pockets. Its bag was one row of 186 places, and behind it,
 // where the new pockets are, were secret bases.
-STATIC_ASSERT(sizeof(struct Bag) == 186 * sizeof(struct ItemSlot), OldBagKeepsItsSize);
+// Since then 44 more places for TMs took the space of 22 Pokéblocks.
+#define OLD_BAG_COUNT 186
+STATIC_ASSERT(sizeof(struct Bag) + sizeof(((struct SaveBlock1 *)0)->pokeblocks) == (OLD_BAG_COUNT + 80) * sizeof(struct ItemSlot), OldBagKeepsItsSize);
 STATIC_ASSERT(sizeof(struct BagMore) == 18 * sizeof(struct SecretBase), BagMoreFillsTheSecretBases);
 
 void Tourmaline_ConvertOldBag(void)
 {
     struct ItemSlot *old;
-    u32 i, count = sizeof(struct Bag) / sizeof(struct ItemSlot);
+    u32 i, count = OLD_BAG_COUNT;
 
     if (FlagGet(FLAG_TOURMALINE_BIG_BAG))
         return;

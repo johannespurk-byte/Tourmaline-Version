@@ -3,6 +3,9 @@ import glob
 import re
 
 SPECIES_GLOB = 'src/data/pokemon/species_info/gen_*_families.h'
+NEW_MONS = ['src/data/pokemon/species_info/tourmaline_starters.h', 'src/data/pokemon/species_info/tourmaline_new_mons.h']
+# their level-up and TM lists (used with Data(new=True))
+NEW_LISTS = ['src/data/pokemon/tourmaline_starters_data.h', 'src/data/pokemon/tourmaline_new_mons_data.h']
 LEVELUP = 'src/data/pokemon/level_up_learnsets/gen_9.h'
 TEACHABLE = 'src/data/pokemon/teachable_learnsets.h'
 MOVES = 'src/data/moves_info.h'
@@ -76,7 +79,14 @@ class Species:
              or re.search(r'\{\s*([^}]*)\}', self._field('types') or ''))
         if not m:
             return None
-        return [t.strip() for t in m.group(1).split(',')]
+        out = []
+        for t in m.group(1).split(','):
+            t = t.strip()
+            if not t.startswith('TYPE_'):   # a macro like RALTS_FAMILY_TYPE2
+                x = re.search(r'TYPE_\w+', MACROS.get(t, ''))
+                t = x.group(0) if x else t
+            out.append(t)
+        return out
 
     def set_types(self, types):
         new = 'MON_TYPES(%s)' % ', '.join(types)
@@ -131,10 +141,10 @@ class Species:
 
 
 class Data:
-    def __init__(self):
+    def __init__(self, new=False):
         self.files = {}
         self.species = {}
-        for path in sorted(glob.glob(SPECIES_GLOB)):
+        for path in sorted(glob.glob(SPECIES_GLOB)) + (NEW_MONS if new else []):
             s = open(path, encoding='utf-8').read()
             self.files[path] = s
             for m in DEFINE_RE.finditer(s):
@@ -151,6 +161,14 @@ class Data:
             self.levelup[m.group(1)] = [(int(a), b) for a, b in re.findall(r'LEVEL_UP_MOVE\(\s*(\d+),\s*(MOVE_\w+)\)', m.group(2))]
         self.levelup_add = {}
         tt = open(TEACHABLE, encoding='utf-8').read()
+        self.list_file = {k: LEVELUP for k in self.levelup}
+        if new:
+            for path in NEW_LISTS:
+                x = open(path, encoding='utf-8').read()
+                tt += x
+                for m in re.finditer(r'static const struct LevelUpMove (s\w+LevelUpLearnset)\[\] = \{(.*?)\n\};', x, re.S):
+                    self.levelup[m.group(1)] = [(int(a), b) for a, b in re.findall(r'LEVEL_UP_MOVE\(\s*(\d+),\s*(MOVE_\w+)\)', m.group(2))]
+                    self.list_file[m.group(1)] = path
         self.teach = {m.group(1): set(re.findall(r'MOVE_\w+', m.group(2)))
                       for m in re.finditer(r'static const u16 (s\w+TeachableLearnset)\[\] = \{(.*?)\};', tt, re.S)}
         self.moves = {}

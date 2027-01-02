@@ -1,6 +1,6 @@
 
 gText_FollowerLovesYou::
-	tm_de 1468
+	tm_de 1471
 	.string "{STR_VAR_1} is regarding you with\nadoration!$"
 
 EventScript_Follower::

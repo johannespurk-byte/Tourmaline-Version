@@ -20,7 +20,7 @@ SINGLE_BATTLE_TEST("Tourmaline: Kindling boosts Fire moves by 50%", s16 damage)
 {
     enum Ability ability;
     PARAMETRIZE { ability = ABILITY_KINDLING; }
-    PARAMETRIZE { ability = ABILITY_TELEPATHY; }
+    PARAMETRIZE { ability = ABILITY_SHADOW_TAG; }
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET) { Ability(ability); }
         OPPONENT(SPECIES_WOBBUFFET);

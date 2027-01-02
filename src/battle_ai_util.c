@@ -4407,6 +4407,7 @@ bool32 PartnerMoveEffectIsStatusSameTarget(enum BattlerId battlerAtkPartner, enu
        || nonVolatileStatus == MOVE_EFFECT_SLEEP
        || nonVolatileStatus == MOVE_EFFECT_PARALYSIS
        || nonVolatileStatus == MOVE_EFFECT_BURN
+       || nonVolatileStatus == MOVE_EFFECT_FROSTBITE
        || partnerEffect == EFFECT_YAWN))
         return TRUE;
     return FALSE;

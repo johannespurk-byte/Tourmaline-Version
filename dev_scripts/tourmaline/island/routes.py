@@ -14,6 +14,7 @@ import mainland
 import stories
 import dream
 import quests
+import tm_shops
 
 world = mw.main()
 walk, far = world.check()
@@ -737,10 +738,11 @@ write_scripts(PC2, r'''
 	.byte 0
 ''', [])
 write_map(MART, 'LAYOUT_TM_GROVE_MART', [warp(3, 8, GROVE, 1), warp(4, 8, GROVE, 1)], [
-    obj('MART_EMPLOYEE', 1, 3, 'FACE_RIGHT', '@Clerk'), obj('CAMPER', 5, 5, 'FACE_RIGHT', '@Camper'), obj('WOMAN_5', 9, 4, 'WANDER_UP_AND_DOWN', '@Woman', ry=1)],
+    obj('MART_EMPLOYEE', 1, 3, 'FACE_RIGHT', '@Clerk'), obj('CAMPER', 5, 5, 'FACE_RIGHT', '@Camper'), obj('WOMAN_5', 9, 4, 'WANDER_UP_AND_DOWN', '@Woman', ry=1), obj('SCIENTIST_1', 8, 7, 'FACE_UP', '@TmSeller')],
           many([(x, 2) for x in range(6, 12)] + [(6, 5), (7, 5), (8, 5)], '@Shelf') + many([(11, y) for y in (4, 5, 6)], '@Barrel'), music='MUS_TM_GROVE_MART', **INSIDE)
 write_scripts(MART, '\n@@_MapScripts::\n\t.byte 0\n' + shop('Clerk', ('POKE_BALL', 'GREAT_BALL', 'NEST_BALL', 'POTION', 'SUPER_POTION', 'ANTIDOTE', 'PARALYZE_HEAL', 'AWAKENING', 'BURN_HEAL', 'REPEL', 'ESCAPE_ROPE'))
-              .replace('@@_Text_Clerk', 'gText_HowMayIServeYou') + present('Camper', 'FLAG_RECEIVED_MOSSGROVE_REPEL', 'ITEM_REPEL', 2) + talk('Woman') + read('Shelf') + quests.found('Barrel', 1), quests.MART_TEXTS + [
+              .replace('@@_Text_Clerk', 'gText_HowMayIServeYou') + shop('TmSeller', tm_shops.items(tm_shops.MOSSGROVE)) + present('Camper', 'FLAG_RECEIVED_MOSSGROVE_REPEL', 'ITEM_REPEL', 2) + talk('Woman') + read('Shelf') + quests.found('Barrel', 1), quests.MART_TEXTS + [
+    ('TmSeller', "TMs! One disc, and your whole team learns the trick. They never break, either!", "TMs! Eine Scheibe, und dein ganzes Team lernt den Trick. Kaputt gehen sie auch nie!"),
     ('Shelf', "POKé BALLS, medicine and berry jam. All the shelves are made of windfallen wood.", "POKéBÄLLE, Medizin und Beerenmarmelade. Alle Regale sind aus Windbruchholz gebaut."),
     ('Barrel', "A barrel full of fresh berries. Your stomach growls.", "Ein Fass voller frischer Beeren. Dir knurrt der Magen."),
     ('Camper', "I bought far too many of these. You can see the POKéMON on our isle anyway! Here, have some.", "Davon habe ich viel zu viele gekauft. Auf unserer Insel sieht man die POKéMON doch sowieso! Hier, nimm welche."),

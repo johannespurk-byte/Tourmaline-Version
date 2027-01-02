@@ -26,6 +26,52 @@ Mossgrove_Mart_Clerk_Items:
 	.2byte ITEM_ESCAPE_ROPE
 	pokemartlistend
 
+Mossgrove_Mart_EventScript_TmSeller::
+	lock
+	faceplayer
+	message Mossgrove_Mart_Text_TmSeller
+	waitmessage
+	pokemart Mossgrove_Mart_TmSeller_Items
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+Mossgrove_Mart_TmSeller_Items:
+	.2byte ITEM_TM_WATER_PULSE
+	.2byte ITEM_TM_ROAR
+	.2byte ITEM_TM_SNOWSCAPE
+	.2byte ITEM_TM_BULLET_SEED
+	.2byte ITEM_TM_SUNNY_DAY
+	.2byte ITEM_TM_TAUNT
+	.2byte ITEM_TM_LIGHT_SCREEN
+	.2byte ITEM_TM_PROTECT
+	.2byte ITEM_TM_RAIN_DANCE
+	.2byte ITEM_TM_DIG
+	.2byte ITEM_TM_BRICK_BREAK
+	.2byte ITEM_TM_SUBSTITUTE
+	.2byte ITEM_TM_REFLECT
+	.2byte ITEM_TM_SANDSTORM
+	.2byte ITEM_TM_ROCK_TOMB
+	.2byte ITEM_TM_AERIAL_ACE
+	.2byte ITEM_TM_FACADE
+	.2byte ITEM_TM_REST
+	.2byte ITEM_TM_U_TURN
+	.2byte ITEM_TM_FALSE_SWIPE
+	.2byte ITEM_TM_VOLT_SWITCH
+	.2byte ITEM_TM_THUNDER_WAVE
+	.2byte ITEM_TM_WILL_O_WISP
+	.2byte ITEM_TM_FROST_WISP
+	.2byte ITEM_TM_ACROBATICS
+	.2byte ITEM_TM_SHADOW_CLAW
+	.2byte ITEM_TM_AGILITY
+	.2byte ITEM_TM_HEX
+	.2byte ITEM_TM_GRASS_KNOT
+	.2byte ITEM_TM_FLIP_TURN
+	.2byte ITEM_TM_TOXIC
+	.2byte ITEM_TM_BODY_SLAM
+	pokemartlistend
+
 Mossgrove_Mart_EventScript_Camper::
 	lock
 	faceplayer
@@ -92,6 +138,12 @@ Mossgrove_Mart_Text_NextRound:
 	.string "The boy at the well knows the next\n"
 	.string "rhyme!$"
 
+Mossgrove_Mart_Text_TmSeller:
+	tm_de 782
+	.string "TMs! One disc, and your whole team\n"
+	.string "learns the trick. They never break,\l"
+	.string "either!$"
+
 Mossgrove_Mart_Text_Shelf:
 	tm_de 781
 	.string "POKé BALLS, medicine and berry jam.\n"
@@ -116,6 +168,6 @@ Mossgrove_Mart_Text_CamperAfter:
 	.string "worth its money.$"
 
 Mossgrove_Mart_Text_Woman:
-	tm_de 782
+	tm_de 783
 	.string "NEST BALLS are made for young\n"
 	.string "POKéMON. Just right for our woods!$"

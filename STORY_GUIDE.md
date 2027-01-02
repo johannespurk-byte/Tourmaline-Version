@@ -273,7 +273,7 @@ Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team, immer mit dem
 | **LEONIE** | INSELPFAD | Extrem | Paras 11 (Silberstaub), Tarnpignon 11 (Giftstich), Bubungus 11 (Wundersaat), Knilz 12 (Sinelbeere) |
 | **HANNES** | INSELPFAD | Normal | Eternia-Stollunior 9, Machollo 9, Eternia-Klonkett 10 |
 | **HANNES** | INSELPFAD | Schwer | Eternia-Stollunior 10, Machollo 10, Mampfaxo 10, Eternia-Klonkett 11 (Sinelbeere) |
-| **HANNES** | INSELPFAD | Extrem | Kleinstein 11 (Granitstein), Makuhita 11 (Schwarzgurt), Mampfaxo 11 (Seidenschal), Eternia-Klonkett 12 (Sinelbeere) |
+| **HANNES** | INSELPFAD | Extrem | Kleinstein 11 (Pudersand), Makuhita 11 (Schwarzgurt), Mampfaxo 11 (Seidenschal), Eternia-Klonkett 12 (Sinelbeere) |
 
 #### KÜSTE: der Weg zum LEUCHTTURM
 
@@ -281,7 +281,7 @@ Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team, immer mit dem
 |---|---|---|---|
 | **NELE** | LEUCHTTURMWEG | Normal | Enton 5, Azurill 6 |
 | **NELE** | LEUCHTTURMWEG | Schwer | Enton 6, Felino 6, Azurill 7 (Sinelbeere) |
-| **NELE** | LEUCHTTURMWEG | Extrem | Enton 7 (Zauberwasser), Felino 7 (Schwarzgurt), Loturzel 7 (Sinelbeere), Azurill 8 (Pirsifbeere) |
+| **NELE** | LEUCHTTURMWEG | Extrem | Enton 7 (Zauberwasser), Felino 7 (Pudersand), Loturzel 7 (Sinelbeere), Azurill 8 (Pirsifbeere) |
 | **OLAF** | LEUCHTTURMWEG | Normal | Remoraid 6, Krabby 7 |
 | **OLAF** | LEUCHTTURMWEG | Schwer | Remoraid 7, Sterndu 7, Krabby 8 (Sinelbeere) |
 | **OLAF** | LEUCHTTURMWEG | Extrem | Remoraid 8 (Zauberwasser), Lampi 8 (Sinelbeere), Sterndu 8 (Pirsifbeere), Krabby 9 (Amrenabeere) |
@@ -294,7 +294,7 @@ Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team, immer mit dem
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
 | **CORVIN, wenn du Farnkitz hast** | MOOSHAIN | Normal | Meikro 11, Ganovil 11, Riolu 11, Glimmwelp 12 |
-| **CORVIN, wenn du Farnkitz hast** | MOOSHAIN | Schwer | Meikro 12 (Fokusgurt), Ganovil 12 (Evolith), Stollunior 12 (Leben-Orb), Pionskora 12 (Expertengurt), Riolu 12 (Schwarzgurt), Glimmwelp 13 (Schattenbrille) |
+| **CORVIN, wenn du Farnkitz hast** | MOOSHAIN | Schwer | Meikro 12 (Fokusgurt), Ganovil 12 (Evolith), Stollunior 12 (Leben-Orb), Pionskora 12 (Expertengurt), Riolu 12 (Schwarzgurt), Glimmwelp 13 (Holzkohle) |
 | **CORVIN, wenn du Farnkitz hast** | MOOSHAIN | Extrem | Kranoviz 13 (Evolith), Ganovil 13 (Fokusgurt), Stollunior 13 (Leben-Orb), Absol 13 (Expertengurt), Lucario 13 (Metallmantel), Reifwolf 14 (Holzkohle) |
 | **CORVIN, wenn du Glimmwelp hast** | MOOSHAIN | Normal | Meikro 11, Hunduster 11, Riolu 11, Kiemling 12 |
 | **CORVIN, wenn du Glimmwelp hast** | MOOSHAIN | Schwer | Meikro 12 (Fokusgurt), Hunduster 12 (Evolith), Stollunior 12 (Leben-Orb), Pionskora 12 (Expertengurt), Riolu 12 (Schwarzgurt), Kiemling 13 (Zauberwasser) |
@@ -328,7 +328,7 @@ Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team, immer mit dem
 | **TILL** | BLÜTENWALD | Extrem | Paras 14 (Wundersaat), Strawickl 14 (Sinelbeere), Skaraborn 14 (Silberstaub), Bibor 15 (Pirsifbeere) |
 | **RUNA** | BLÜTENWALD | Normal | Traunfugil 12, Sesokitz 12, Hisui-Fukano 13 |
 | **RUNA** | BLÜTENWALD | Schwer | Traunfugil 13, Evoli 13, Sesokitz 13, Hisui-Fukano 14 (Sinelbeere) |
-| **RUNA** | BLÜTENWALD | Extrem | Traunfugil 14 (Bannsticker), Sesokitz 14 (Seidenschal), Absol 14 (Schattenbrille), Hisui-Fukano 15 (Sinelbeere) |
+| **RUNA** | BLÜTENWALD | Extrem | Traunfugil 14 (Bannsticker), Sesokitz 14 (Wundersaat), Absol 14 (Schattenbrille), Hisui-Fukano 15 (Sinelbeere) |
 
 **Besonderheiten im Kampf**
 
@@ -352,7 +352,7 @@ Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team, immer mit dem
 | **ANNI** | ARENA VON MOOSHAIN | Extrem | Maskeregen 16 (Fokusgurt), Wattzapf 16 (Evolith), Ledian 16 (Leben-Orb), Wommel 17 (Expertengurt) |
 | **ROSALIE** | ARENA VON MOOSHAIN | Normal | Illumise 14, Pudox 14, Papinella 15 |
 | **ROSALIE** | ARENA VON MOOSHAIN | Schwer | Volbeat 15, Illumise 15, Pudox 15, Papinella 16 (Fokusgurt) |
-| **ROSALIE** | ARENA VON MOOSHAIN | Extrem | Volbeat 16 (Überreste), Illumise 16 (Tsitrubeere), Smettbo 16 (Fokusgurt), Pudox 16 (Beulenhelm), Papinella 17 (Leben-Orb) |
+| **ROSALIE** | ARENA VON MOOSHAIN | Extrem | Volbeat 16 (Überreste), Illumise 16 (Leben-Orb), Smettbo 16 (Fokusgurt), Pudox 16 (Tsitrubeere), Papinella 17 (Expertengurt) |
 | **KURT** | ARENA VON MOOSHAIN | Normal | Lithomith 14, Eternia-Pionskora 14, Laukaps 15 |
 | **KURT** | ARENA VON MOOSHAIN | Schwer | Lithomith 15, Toxiped 15, Eternia-Pionskora 15, Laukaps 16 (Expertengurt) |
 | **KURT** | ARENA VON MOOSHAIN | Extrem | Lithomith 16 (Evolith), Ninjatom 16 (Fokusgurt), Eternia-Pionskora 16 (Leben-Orb), Cavalanzas 17 (Expertengurt) |
@@ -419,8 +419,8 @@ Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team, immer mit dem
 | **AURORA** | LEUCHTTURM, 3. Wohnung | Schwer | Eternia-Seemops 16, Alola-Vulpix 16, Schneppke 16, Amarino 17 (Expertengurt) |
 | **AURORA** | LEUCHTTURM, 3. Wohnung | Extrem | Eternia-Seemops 17 (Evolith), Alola-Vulpix 17 (Fokusgurt), Frosdedje 17 (Leben-Orb), Amarino 18 (Expertengurt) |
 | **LUX** | LEUCHTTURM, 5. Signale | Normal | Luxio 16, Fukano 16, Volbeat 17 |
-| **LUX** | LEUCHTTURM, 5. Signale | Schwer | Luxio 17, Fukano 17, Illumise 17, Volbeat 18 (Tsitrubeere) |
-| **LUX** | LEUCHTTURM, 5. Signale | Extrem | Luxio 18 (Evolith), Fukano 18 (Fokusgurt), Dartignis 18 (Leben-Orb), Illumise 18 (Überreste), Volbeat 19 (Tsitrubeere) |
+| **LUX** | LEUCHTTURM, 5. Signale | Schwer | Luxio 17, Fukano 17, Illumise 17, Volbeat 18 (Überreste) |
+| **LUX** | LEUCHTTURM, 5. Signale | Extrem | Luxio 18 (Evolith), Fukano 18 (Fokusgurt), Dartignis 18 (Leben-Orb), Illumise 18 (Expertengurt), Volbeat 19 (Überreste) |
 | **SOLARA** | LEUCHTTURM, Dach | Normal | Formeo 17 (Heißbrocken), Leufeo 17, Eternia-Roselia 17, Sonnflora 17, Sonnfel 18 (Sinelbeere) |
 | **SOLARA** | LEUCHTTURM, Dach | Schwer | Formeo 18 (Heißbrocken), Ponita 18 (Evolith), Eternia-Roselia 18 (Fokusgurt), Tropius 18 (Tsitrubeere), Sonnflora 18 (Leben-Orb), Sonnfel 19 (Überreste) |
 | **SOLARA** | LEUCHTTURM, Dach | Extrem | Qurtel 19 (Überreste), Tropius 19 (Tsitrubeere), Psiana 19 (Leben-Orb), Eternia-Roselia 19 (Evolith), Sonnflora 19 (Expertengurt), Sonnfel 20 (Solrockite) |
@@ -479,7 +479,7 @@ Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team, immer mit dem
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
 | **NYX** | STRAND CORALIA, der letzte Abend | Normal | Hunduster 18, Paragoni 18, Traunfugil 18 (Bannsticker), Nebulak 18, Zobiris 19 (Sinelbeere) |
-| **NYX** | STRAND CORALIA, der letzte Abend | Schwer | Hunduster 19 (Fokusgurt), Paragoni 19 (Evolith), Traunfugil 19 (Leben-Orb), Nebulak 19 (Expertengurt), Nachtara 19 (Überreste), Zobiris 20 (Tsitrubeere) |
+| **NYX** | STRAND CORALIA, der letzte Abend | Schwer | Hunduster 19 (Fokusgurt), Paragoni 19 (Evolith), Traunfugil 19 (Leben-Orb), Nebulak 19 (Expertengurt), Nachtara 19 (Überreste), Zobiris 20 (Prunusbeere) |
 | **NYX** | STRAND CORALIA, der letzte Abend | Extrem | Hundemon 20 (Leben-Orb), Paragoni 20 (Tsitrubeere), Traunfugil 20 (Evolith), Alpollo 20 (Fokusgurt), Nachtara 20 (Überreste), Zobiris 21 (Zobirisnit) |
 
 **Besonderheiten im Kampf**
@@ -505,7 +505,7 @@ Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team, immer mit dem
 | **CORVIN, wenn du Glimmwelp hast** | STRAND CORALIA, Süden | Schwer | Kranoviz 20 (Evolith), Hunduster 20 (Fokusgurt), Stollunior 20 (Expertengurt), Pionskora 20 (Giftstich), Axolauer 20 (Zauberwasser), Lucario 21 (Leben-Orb) |
 | **CORVIN, wenn du Glimmwelp hast** | STRAND CORALIA, Süden | Extrem | Kranoviz 21 (Evolith), Hundemon 21 (Leben-Orb), Metang 21 (Überreste), Absol 21 (Fokusgurt), Axolauer 21 (Expertengurt), Lucario 22 (Lucarionit) |
 | **CORVIN, wenn du Kiemling hast** | STRAND CORALIA, Süden | Normal | Kranoviz 19 (Spitzer Schnabel), Hunduster 19, Stollunior 19, Hainhorn 19, Lucario 20 (Tsitrubeere) |
-| **CORVIN, wenn du Kiemling hast** | STRAND CORALIA, Süden | Schwer | Kranoviz 20 (Evolith), Hunduster 20 (Fokusgurt), Stollunior 20 (Expertengurt), Pionskora 20 (Giftstich), Hainhorn 20 (Krummlöffel), Lucario 21 (Leben-Orb) |
+| **CORVIN, wenn du Kiemling hast** | STRAND CORALIA, Süden | Schwer | Kranoviz 20 (Evolith), Hunduster 20 (Fokusgurt), Stollunior 20 (Expertengurt), Pionskora 20 (Giftstich), Hainhorn 20 (Wundersaat), Lucario 21 (Leben-Orb) |
 | **CORVIN, wenn du Kiemling hast** | STRAND CORALIA, Süden | Extrem | Kranoviz 21 (Evolith), Hundemon 21 (Leben-Orb), Metang 21 (Überreste), Absol 21 (Fokusgurt), Hainhorn 21 (Expertengurt), Lucario 22 (Lucarionit) |
 
 **Besonderheiten im Kampf**
@@ -962,10 +962,10 @@ Dazu kommen: das PokéVial (MOOSHAIN, Kapitel 3), das Ei mit dem schillernden Li
 |---|---|
 | STRAND CORALIA, Süden | Tafelwasser, Sprudel, Limonade, Kuhmuh-Milch, Stratos-Eis |
 | MOOSHAIN, Kräuterladen | Energiestaub, Kraftwurzel, Heilpuder, Vitalkraut, Sinelbeere, Pirsifbeere, Amrenabeere, Fragiabeere, Schlohkraut, Mentalkraut |
-| MOOSHAIN, MARKT | Pokéball, Superball, Nestball, Trank, Supertrank, Gegengift, Para-Heiler, Aufwecker, Feuerheiler, Schutz, Fluchtseil |
+| MOOSHAIN, MARKT | Pokéball, Superball, Nestball, Trank, Supertrank, Gegengift, Para-Heiler, Aufwecker, Feuerheiler, Schutz, Fluchtseil, TM Aquawelle, TM Brüller, TM Schneelandschaft, TM Kugelsaat, TM Sonnentag, TM Verhöhner, TM Lichtschild, TM Schutzschild, TM Regentanz, TM Schaufler, TM Durchbruch, TM Delegator, TM Reflektor, TM Sandsturm, TM Felsgrab, TM Aero-Ass, TM Fassade, TM Erholung, TM Kehrtwende, TM Trugschlag, TM Voltwechsel, TM Donnerwelle, TM Irrlicht, TM Frostlicht, TM Akrobatik, TM Dunkelklaue, TM Agilität, TM Bürde, TM Strauchler, TM Rollwende, TM Toxin, TM Bodyslam |
 | PALMERA-STRAND | Tafelwasser, Sprudel, Limonade, Kuhmuh-Milch, Stratos-Eis |
 | PALMERA, Hütte 6 | Feuerstein, Wasserstein, Donnerstein, Blattstein, Eisstein, Finsterstein, Metallmantel, Drachenschuppe, Granitstein, Pudersand, Silberstaub, Giftschleim, Halsspray, Spitzer Schnabel |
-| PALMERA, MARKT | Pokéball, Superball, Netzball, Tauchball, Trank, Supertrank, Gegengift, Para-Heiler, Aufwecker, Feuerheiler, Eisheiler, Beleber, Schutz, Superschutz, Fluchtseil |
+| PALMERA, MARKT | Pokéball, Superball, Netzball, Tauchball, Trank, Supertrank, Gegengift, Para-Heiler, Aufwecker, Feuerheiler, Eisheiler, Beleber, Schutz, Superschutz, Fluchtseil, TM Ableithieb, TM Drachenklaue, TM Knuddler, TM Eisenschädel, TM Erdbeben, TM Stromstoß, TM Flammenblitz, TM Abschlag, TM Steinhagel, TM Steinkante, TM Gifthieb, TM Kreuzschere, TM Gigastoß, TM Knirscher, TM Gyroball, TM Eishieb, TM Feuerschlag, TM Donnerschlag, TM Blutsauger, TM Schmarotzer, TM Zen-Kopfstoß, TM Samenbomben, TM Kraftkoloss, TM Gedankengut, TM Protzer, TM Schwerttanz, TM Eisstrahl, TM TM14, TM Hyperstrahl, TM Gigasauger, TM Ränkeschmied, TM Solarstrahl, TM Donnerblitz, TM Donner, TM Psychokinese, TM Spukball, TM Flammenwurf, TM Matschbombe, TM Feuersturm, TM Mondgewalt, TM Drachenpuls, TM Lichtkanone, TM Psychoschock, TM Hitzekoller, TM Fokusstoß, TM Energieball, TM Siedewasser, TM Schallwelle, TM Käfergebrumm, TM Auroraschleier, TM Zauberschein, TM Finsteraura, TM Erdkräfte, TM Tarnsteine, TM Stachler, TM Giftspitzen, TM Drachentanz, TM Bizarroraum, TM Luftschnitt, TM Orkan, TM Hydropumpe, TM Aurasphäre, TM TM96, TM Elektrofeld, TM Grasfeld, TM Psychofeld, TM Nebelfeld |
 <!-- ENDE laeden -->
 
 ### Umsonst heilen
@@ -1069,6 +1069,10 @@ Im Startmenü (START im Spiel) unter **GEHEIMCODES** eingeben. Das Hauptmenü ha
 - **Pokémon gehorchen immer**, egal welches Level und wie viele Orden.
 - **Zuneigung hat keine Wirkung im Kampf:** kein Überleben mit 1 KP, keine Extra-Volltreffer, keine Extra-EP.
 - **TMs** gehen nie verloren, **VMs** kann man wie jede Attacke verlernen.
+- **100 TMs:** SERICA schenkt dir TM51, alle anderen gibt es zu kaufen: die einfachen beim TM-Händler im MARKT von MOOSHAIN, die starken bei den beiden Händlern im MARKT von PALMERA.
+- **Frostbeulen statt Einfrieren:** Ein Pokémon mit Frostbeulen kann weiter angreifen, sein Spezial-Angriff ist aber halbiert, und es verliert jede Runde KP. Die Attacke **Frostlicht** (TM62) löst das gezielt aus, so wie Irrlicht Verbrennungen.
+- **Entwicklungen ohne Rätsel:** Wer früher eine bestimmte Attacke, einen Schrittzähler oder einen Tausch brauchte, entwickelt sich jetzt einfach ab einem festen Level.
+- **Regionalformen:** Pokémon wie PIKACHU, TRAGOSSO oder SMOGON entwickeln sich **nachts** zur Alola-, Galar- oder Hisui-Form, sonst zur normalen.
 - **BERICHT:** Wesen, Attacken und Fähigkeit änderst du dort direkt.
 - **BEUTEL:** hat mehr Taschen und mehr Platz, die Items sind nach Art sortiert.
 

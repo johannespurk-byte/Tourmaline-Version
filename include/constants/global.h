@@ -119,7 +119,7 @@ enum PartyBattleOrder
 
 // capacities of various saveblock objects
 #define DAYCARE_MON_COUNT 2
-#define POKEBLOCKS_COUNT 40
+#define POKEBLOCKS_COUNT 18 // 22 less: their space holds 44 more TMs (same save layout)
 #define OBJECT_EVENTS_COUNT 16
 #define MAIL_COUNT (10 + PARTY_SIZE)
 #define SECRET_BASES_COUNT 2 // Tourmaline: nobody uses them; the room of the other 18 belongs to the bag
@@ -139,10 +139,10 @@ enum PartyBattleOrder
 
 enum BagCounts
 {
-    // Tourmaline: in struct Bag; together 186, like in older saves
+    // Tourmaline: in struct Bag; together 230 (186 in older saves)
     BAG_ITEMS_COUNT = 72,
     BAG_MEDICINE_COUNT = 50,
-    BAG_TMHM_COUNT = 64,
+    BAG_TMHM_COUNT = 108,
     // in struct BagMore; together 720
     BAG_POKEBALLS_COUNT = 30,
     BAG_BATTLE_COUNT = 24,

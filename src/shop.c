@@ -22,6 +22,7 @@
 #include "menu_helpers.h"
 #include "money.h"
 #include "move.h"
+#include "tourmaline_lang.h"
 #include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
@@ -334,10 +335,13 @@ static const struct WindowTemplate sShopBuyMenuYesNoWindowTemplates =
     .baseBlock = 0x020E,
 };
 
+static const u8 sText_Owned_EN[] = _("owned"); // Tourmaline: short, next to the name of a move
+static const u8 sText_Owned_DE[] = _("hast du");
+
 static const u8 sShopBuyMenuTextColors[][3] =
 {
     [COLORID_NORMAL]      = {1, 2, 3},
-    [COLORID_ITEM_LIST]   = {0, 1, 2}, // Tourmaline: dark on the light list
+    [COLORID_ITEM_LIST]   = {0, 2, 3}, // Tourmaline: light on the dark list
     [COLORID_GRAY_CURSOR] = {0, 11, 2},
 };
 
@@ -596,6 +600,19 @@ static void BuyMenuBuildListMenuTemplate(void)
 
 static void BuyMenuSetListEntry(struct ListMenuItem *menuItem, enum Item item, u8 *name)
 {
+    u8 *start = name;
+
+    if (sMartInfo.martType == MART_TYPE_NORMAL && GetItemPocket(item) == POCKET_TM_HM && item != ITEM_TM_CASE && GetItemTMHMMoveId(item) != MOVE_NONE)
+    {
+        // Tourmaline: the number and the move ("62 Frostlicht")
+        name = ConvertIntToDecimalStringN(name, GetItemTMHMIndex(item), STR_CONV_MODE_LEADING_ZEROS, 2);
+        *name++ = CHAR_SPACE;
+        StringCopyN(name, GetMoveName(GetItemTMHMMoveId(item)), ITEM_NAME_LENGTH - 2);
+        name[ITEM_NAME_LENGTH - 2] = EOS;
+        menuItem->name = start;
+        menuItem->id = item;
+        return;
+    }
     if (sMartInfo.martType == MART_TYPE_NORMAL)
         CopyItemName(item, name);
     else
@@ -658,7 +675,7 @@ static void BuyMenuPrintPriceInList(u8 windowId, u32 itemId, u8 y)
         }
 
         if (GetItemImportance(itemId) && (CheckBagHasItem(itemId, 1) || CheckPCHasItem(itemId, 1)))
-            StringCopy(gStringVar4, gText_SoldOut);
+            StringCopy(gStringVar4, TM_TEXT(sText_Owned_EN, sText_Owned_DE));
         else
             StringExpandPlaceholders(gStringVar4, gText_PokedollarVar1);
         x = GetStringRightAlignXOffset(FONT_NARROW, gStringVar4, 120);

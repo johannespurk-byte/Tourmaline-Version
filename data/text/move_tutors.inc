@@ -1,5 +1,5 @@
 
 MoveTutor_Text_ThisMoveCanOnlyBeLearnedOnce:
-	tm_de 993
+	tm_de 994
 	.string "This move can be learned only\n"
 	.string "once. Is that okay?$"

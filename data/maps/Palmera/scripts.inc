@@ -118,7 +118,7 @@ Palmera_EventScript_East::
 	end
 
 Palmera_Text_Linnea:
-	tm_de 1067
+	tm_de 1070
 	.string "I was first! And what do I get for\n"
 	.string "it? A closed door!\p"
 	.string "The GYM is under water, it says.\n"
@@ -129,7 +129,7 @@ Palmera_Text_Linnea:
 	.string "leaves, {PLAYER}! Palm leaves!$"
 
 Palmera_Text_Corvin:
-	tm_de 1060
+	tm_de 1063
 	.string "Closed. I planned for everything:\n"
 	.string "tactics, order, weather. Not for a\l"
 	.string "padlock.\p"
@@ -138,7 +138,7 @@ Palmera_Text_Corvin:
 	.string "…And yes, I paid for the noodles.$"
 
 Palmera_Text_EastWorker:
-	tm_de 1062
+	tm_de 1065
 	.string "Stop! The road to the east is\n"
 	.string "closed. Last night's storm has\l"
 	.string "knocked the trees over like\l"
@@ -147,7 +147,7 @@ Palmera_Text_EastWorker:
 	.string "take a while yet!$"
 
 Palmera_Text_SouthWorker:
-	tm_de 1078
+	tm_de 1081
 	.string "No way through to the south. The\n"
 	.string "bridge has been washed away!\p"
 	.string "Until the new one is finished,\n"
@@ -155,14 +155,14 @@ Palmera_Text_SouthWorker:
 	.string "are worse things!$"
 
 Palmera_Text_Granny:
-	tm_de 1066
+	tm_de 1069
 	.string "Nine huts, nine families. We\n"
 	.string "rethatch the roofs together every\l"
 	.string "spring. One hut a day, and on the\l"
 	.string "tenth day we have a feast!$"
 
 Palmera_Text_Girl:
-	tm_de 1065
+	tm_de 1068
 	.string "The people in white were here, too!\n"
 	.string "They asked where the sun rises the\l"
 	.string "brightest.\p"
@@ -170,84 +170,84 @@ Palmera_Text_Girl:
 	.string "wrote that down!$"
 
 Palmera_Text_Pupil:
-	tm_de 1070
+	tm_de 1073
 	.string "The TRAINERS' SCHOOL is still\n"
 	.string "closed. Holidays!\p"
 	.string "…I'm only standing here to make\n"
 	.string "sure it stays that way.$"
 
 Palmera_Text_Woman:
-	tm_de 1079
+	tm_de 1082
 	.string "In a hammock, you sleep like on the\n"
 	.string "waves. You just mustn't turn over!$"
 
 Palmera_Text_Man:
-	tm_de 1068
+	tm_de 1071
 	.string "When the torches burn in the\n"
 	.string "evening, the whole village smells\l"
 	.string "of coconut oil. I wouldn't want to\l"
 	.string "live anywhere else!$"
 
 Palmera_Text_Comfey:
-	tm_de 1059
+	tm_de 1062
 	.string "COMFEY: Fiii!\p"
 	.string "It puts a flower behind your ear.$"
 
 Palmera_Text_Pikipek:
-	tm_de 1069
+	tm_de 1072
 	.string "PIKIPEK: Pek-pek-pek!\p"
 	.string "It's knocking on the barrier as if\n"
 	.string "it wanted to come in.$"
 
 Palmera_Text_SignVillage:
-	tm_de 1076
+	tm_de 1079
 	.string "PALMERA\p"
 	.string "“Nine huts, one sea, no worries.”$"
 
 Palmera_Text_SignArena:
-	tm_de 1072
+	tm_de 1075
 	.string "POKéMON GYM OF PALMERA\p"
 	.string "“Closed! The tide was higher than\n"
 	.string "our doorstep. We're still pumping.”$"
 
 Palmera_Text_SignSchool:
-	tm_de 1074
+	tm_de 1077
 	.string "TRAINERS' SCHOOL\p"
 	.string "“Closed for the holidays. Enjoy the\n"
 	.string "sea!”$"
 
 Palmera_Text_SignSouth:
-	tm_de 1075
+	tm_de 1078
 	.string "SOUTH: closed\p"
 	.string "“Bridge washed away”$"
 
 Palmera_Text_SignEast:
-	tm_de 1073
+	tm_de 1076
 	.string "EAST: closed\p"
 	.string "“Storm damage”$"
 
 Palmera_Text_School:
-	tm_de 1071
+	tm_de 1074
 	.string "A wooden bar lies across the door.\n"
 	.string "Through the window, you can see\l"
 	.string "chairs on the tables.$"
 
 Palmera_Text_Gate:
-	tm_de 1064
+	tm_de 1067
 	.string "A big padlock hangs on the door.\n"
 	.string "Something gurgles behind it.\p"
 	.string "The GYM isn't open yet.$"
 
 Palmera_Text_Fountain:
-	tm_de 1063
+	tm_de 1066
 	.string "Fresh water from the hills.\n"
 	.string "Somebody has let flowers float in\l"
 	.string "it.$"
 
 Palmera_Text_South:
-	tm_de 1077
+	tm_de 1080
 	.string "The road is closed.$"
 
 Palmera_Text_East:
-	tm_de 1061
+	tm_de 1064
 	.string "The road is closed.$"

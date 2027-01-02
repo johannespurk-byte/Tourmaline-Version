@@ -2,6 +2,8 @@
 
 Diese Doku beschreibt die 180 neuen Fähigkeiten, die überarbeiteten alten Fähigkeiten und den Balance-Durchgang über alle Pokémon: Statuswerte, Typen, Fähigkeiten, Attacken und Entwicklungen.
 
+> **Neuerer Stand:** Paket 4 hat vieles davon weiter verändert, 46 Fähigkeiten ohne Pokémon gelöscht und 22 neue hinzugefügt. Was jetzt gilt, steht in [Balance, Paket 4](Balance_Paket_4.md).
+
 ## Auf einen Blick
 
 | Bereich | Änderungen |

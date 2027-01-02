@@ -1,11 +1,11 @@
 
 gText_HowMayIServeYou::
-	tm_de 1472
+	tm_de 1475
 	.string "Welcome!\p"
 	.string "How may I serve you?$"
 
 gText_PleaseComeAgain::
-	tm_de 1495
+	tm_de 1498
 	.string "Please come again!$"
 
 Pokemart_DefaultItemList::

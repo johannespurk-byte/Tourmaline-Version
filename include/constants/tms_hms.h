@@ -2,16 +2,16 @@
 #define GUARD_CONSTANTS_TMS_HMS_H
 
 #define FOREACH_TM(F) \
-    F(FOCUS_PUNCH) \
+    F(DRAIN_PUNCH) \
     F(DRAGON_CLAW) \
     F(WATER_PULSE) \
     F(CALM_MIND) \
     F(ROAR) \
     F(TOXIC) \
-    F(HAIL) \
+    F(SNOWSCAPE) \
     F(BULK_UP) \
     F(BULLET_SEED) \
-    F(HIDDEN_POWER) \
+    F(SWORDS_DANCE) \
     F(SUNNY_DAY) \
     F(TAUNT) \
     F(ICE_BEAM) \
@@ -21,38 +21,87 @@
     F(PROTECT) \
     F(RAIN_DANCE) \
     F(GIGA_DRAIN) \
-    F(SAFEGUARD) \
-    F(FRUSTRATION) \
+    F(NASTY_PLOT) \
+    F(PLAY_ROUGH) \
     F(SOLAR_BEAM) \
-    F(IRON_TAIL) \
+    F(IRON_HEAD) \
     F(THUNDERBOLT) \
     F(THUNDER) \
     F(EARTHQUAKE) \
-    F(RETURN) \
+    F(BODY_SLAM) \
     F(DIG) \
     F(PSYCHIC) \
     F(SHADOW_BALL) \
     F(BRICK_BREAK) \
-    F(DOUBLE_TEAM) \
+    F(SUBSTITUTE) \
     F(REFLECT) \
-    F(SHOCK_WAVE) \
+    F(WILD_CHARGE) \
     F(FLAMETHROWER) \
     F(SLUDGE_BOMB) \
     F(SANDSTORM) \
     F(FIRE_BLAST) \
     F(ROCK_TOMB) \
     F(AERIAL_ACE) \
-    F(TORMENT) \
+    F(FLARE_BLITZ) \
     F(FACADE) \
-    F(SECRET_POWER) \
+    F(MOONBLAST) \
     F(REST) \
-    F(ATTRACT) \
-    F(THIEF) \
-    F(STEEL_WING) \
-    F(SKILL_SWAP) \
-    F(SNATCH) \
+    F(DRAGON_PULSE) \
+    F(KNOCK_OFF) \
+    F(FLASH_CANNON) \
+    F(PSYSHOCK) \
+    F(U_TURN) \
     F(OVERHEAT) \
-    F(SILK_SNARE) // from SERICA in MOSSGROVE
+    F(SILK_SNARE) \
+    F(FOCUS_BLAST) \
+    F(ENERGY_BALL) \
+    F(FALSE_SWIPE) \
+    F(SCALD) \
+    F(VOLT_SWITCH) \
+    F(THUNDER_WAVE) \
+    F(ROCK_SLIDE) \
+    F(STONE_EDGE) \
+    F(POISON_JAB) \
+    F(WILL_O_WISP) \
+    F(FROST_WISP) \
+    F(ACROBATICS) \
+    F(HYPER_VOICE) \
+    F(SHADOW_CLAW) \
+    F(X_SCISSOR) \
+    F(BUG_BUZZ) \
+    F(GIGA_IMPACT) \
+    F(AGILITY) \
+    F(AURORA_VEIL) \
+    F(DAZZLING_GLEAM) \
+    F(DARK_PULSE) \
+    F(CRUNCH) \
+    F(GYRO_BALL) \
+    F(EARTH_POWER) \
+    F(STEALTH_ROCK) \
+    F(SPIKES) \
+    F(TOXIC_SPIKES) \
+    F(ICE_PUNCH) \
+    F(FIRE_PUNCH) \
+    F(THUNDER_PUNCH) \
+    F(DRAGON_DANCE) \
+    F(LEECH_LIFE) \
+    F(HEX) \
+    F(TRICK_ROOM) \
+    F(GRASS_KNOT) \
+    F(FOUL_PLAY) \
+    F(ZEN_HEADBUTT) \
+    F(AIR_SLASH) \
+    F(HURRICANE) \
+    F(HYDRO_PUMP) \
+    F(SEED_BOMB) \
+    F(FLIP_TURN) \
+    F(AURA_SPHERE) \
+    F(SUPERPOWER) \
+    F(DRACO_METEOR) \
+    F(ELECTRIC_TERRAIN) \
+    F(GRASSY_TERRAIN) \
+    F(PSYCHIC_TERRAIN) \
+    F(MISTY_TERRAIN)
 
 #define FOREACH_HM(F) \
     F(CUT) \
