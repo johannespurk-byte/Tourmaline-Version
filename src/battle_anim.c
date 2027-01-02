@@ -401,6 +401,8 @@ void LaunchBattleAnimation(u32 animType, u32 animId)
     }
 
     TmHit_Reset();
+    if (animType == ANIM_TYPE_MOVE)
+        TmCast_Play(animId);
     sAnimHideHpBoxes = !(animType == ANIM_TYPE_MOVE && animId == MOVE_TRANSFORM);
     if (animType != ANIM_TYPE_MOVE)
     {

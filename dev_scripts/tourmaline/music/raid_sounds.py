@@ -84,7 +84,7 @@ SOUNDS = {
 def main():
     lines, cfg = [], open('sound/songs/midi/midi.cfg').read()
     for i, (n, (make, vol)) in enumerate(SOUNDS.items()):
-        x = make(); x = np.tanh(x / abs(x).max() * 1.7)
+        x = samples.polish(make(), .2, .5)
         k = int(.03 * R); x[-k:] *= np.linspace(1, 0, k)
         samples.save(n, x)
         lines.append('\tvoice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_%s, 255, 0, 255, 200 @ %d\n' % (n, i))

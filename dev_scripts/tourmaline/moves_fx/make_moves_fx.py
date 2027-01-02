@@ -42,7 +42,7 @@ with open('src/data/tourmaline_move_fx.h', 'w') as f:
     for i, (row, pic, pal, n) in enumerate(fxlib.effects):
         f.write('    [%d] = %s, // %s\n' % (i, row, n))
     f.write('};\n\nstatic const struct TmHit sTmHits[NUMBER_OF_MON_TYPES] =\n{\n')
-    for t, (a, b) in hits: f.write('    [TYPE_%s] = { { %d, %d }, SE_TM_HIT_%s },\n' % (t.upper(), a, b, t.upper()))
+    for t, (a, b) in hits: f.write('    [TYPE_%s] = { { %d, %d }, SE_TM_HIT_%s, SE_TM_CAST_%s },\n' % (t.upper(), a, b, t.upper(), t.upper()))
     f.write('};\n')
 print(len(names), 'moves,', len(fxlib.effects), 'effects,', len(fxlib.templates), 'templates')
 print('\n'.join(fxlib.warnings))

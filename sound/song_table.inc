@@ -843,6 +843,25 @@ gSongTable::
 	song mus_tm_coralia_coast, MUSIC_PLAYER_BGM, 0
 	song mus_tm_palmera_beach, MUSIC_PLAYER_BGM, 0
 	song mus_tm_link, MUSIC_PLAYER_BGM, 0
+	song se_tm_cast_normal, MUSIC_PLAYER_SE1, 1
+	song se_tm_cast_fighting, MUSIC_PLAYER_SE1, 1
+	song se_tm_cast_flying, MUSIC_PLAYER_SE1, 1
+	song se_tm_cast_poison, MUSIC_PLAYER_SE1, 1
+	song se_tm_cast_ground, MUSIC_PLAYER_SE1, 1
+	song se_tm_cast_rock, MUSIC_PLAYER_SE1, 1
+	song se_tm_cast_bug, MUSIC_PLAYER_SE1, 1
+	song se_tm_cast_ghost, MUSIC_PLAYER_SE1, 1
+	song se_tm_cast_steel, MUSIC_PLAYER_SE1, 1
+	song se_tm_cast_fire, MUSIC_PLAYER_SE1, 1
+	song se_tm_cast_water, MUSIC_PLAYER_SE1, 1
+	song se_tm_cast_grass, MUSIC_PLAYER_SE1, 1
+	song se_tm_cast_electric, MUSIC_PLAYER_SE1, 1
+	song se_tm_cast_psychic, MUSIC_PLAYER_SE1, 1
+	song se_tm_cast_ice, MUSIC_PLAYER_SE1, 1
+	song se_tm_cast_dragon, MUSIC_PLAYER_SE1, 1
+	song se_tm_cast_dark, MUSIC_PLAYER_SE1, 1
+	song se_tm_cast_fairy, MUSIC_PLAYER_SE1, 1
+	song se_tm_cast_sound, MUSIC_PLAYER_SE1, 1
 
 	.align 2
 dummy_song_header:

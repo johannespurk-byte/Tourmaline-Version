@@ -776,6 +776,25 @@
 #define MUS_TM_CORALIA_COAST        832
 #define MUS_TM_PALMERA_BEACH        833
 #define MUS_TM_LINK                 834
+#define SE_TM_CAST_NORMAL           835
+#define SE_TM_CAST_FIGHTING         836
+#define SE_TM_CAST_FLYING           837
+#define SE_TM_CAST_POISON           838
+#define SE_TM_CAST_GROUND           839
+#define SE_TM_CAST_ROCK             840
+#define SE_TM_CAST_BUG              841
+#define SE_TM_CAST_GHOST            842
+#define SE_TM_CAST_STEEL            843
+#define SE_TM_CAST_FIRE             844
+#define SE_TM_CAST_WATER            845
+#define SE_TM_CAST_GRASS            846
+#define SE_TM_CAST_ELECTRIC         847
+#define SE_TM_CAST_PSYCHIC          848
+#define SE_TM_CAST_ICE              849
+#define SE_TM_CAST_DRAGON           850
+#define SE_TM_CAST_DARK             851
+#define SE_TM_CAST_FAIRY            852
+#define SE_TM_CAST_SOUND            853
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Tourmaline: the sounds of the attacks, all computed here: one hit for every type and the sounds of what happens before it (swing, charge,
-   beam ...). Writes the samples, the voice group tourmaline_battle, the songs and their lines in the lists of the game.
+"""Tourmaline: the sounds of the attacks, all computed here: for every type the call when the attack begins and the hit, and the sounds of what
+   happens in between (swing, charge, beam ...). Writes the samples, the voice group tourmaline_battle, the songs and their lines in the lists of the game.
    python3 dev_scripts/tourmaline/music/battle_sounds.py"""
 import os
 import re
@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import samples
 from samples import R, hp, lp, rnd, saw, t
 from arranger import Track, write_midi, tempo_ev, timesig_ev, TPQ
-from ui_sounds import glass, hz, mix, soft
+from ui_sounds import bell, chord, glass, hz, mix, pop, soft
 
 TAU = 2 * np.pi
 
@@ -98,6 +98,40 @@ HITS = {
     'fairy': lambda: mix((0, .6, thump(210, .1, 32)), *[(i * .024, .75, glass(n, .26, 13, .25)) for i, n in enumerate(('E6', 'A6', 'Db7', 'E7', 'A7'))]),
     'sound': lambda: mix((0, 1, thump(130, .2, 16)), (0, .8, buzz(220, .28, 9)), (.0, .6, buzz(330, .28, 9)), (.03, .5, ringmod(1320, 55, .26, 10))),
 }
+
+def swell(y, curve=1.6):
+    """grows until shortly before its end"""
+    n = len(y); k = int(n * .8)
+    return y * np.concatenate([np.linspace(.05, 1, k) ** curve, np.linspace(1, 0, n - k) ** .7])
+
+
+def ring(partials, sec, decay):
+    x = t(sec)
+    return sum(g * np.sin(TAU * f * x) * np.exp(-x * decay * (1 + i * .25)) for i, (f, g) in enumerate(partials))
+
+
+# ------------------------------------------------------------------ the calls, one for every type: when its attack begins (player SE1)
+CASTS = {
+    'normal': lambda: mix((0, .9, swell(air(.3, 500, 1900, .5, .8))), (.2, .7, pop('G4', .14, 24)), (.24, .6, pop('D5', .16, 20))),
+    'fighting': lambda: mix((0, .8, thump(92, .16, 22)), (.13, 1, thump(104, .2, 18)), (.13, .7, air(.18, 700, 2400, .35, .5)), (0, .5, buzz(82, .3, 6, .2))),
+    'flying': lambda: mix((0, .8, air(.16, 500, 2200, .3, .5)), (.13, .9, air(.17, 600, 2600, .28, .5)), (.27, 1, air(.2, 800, 2800, .25, .4)), (.05, .3, glass('A6', .3, 12))),
+    'poison': lambda: mix((0, 1, bubbles(.44, 16, 130, 760)), (0, .6, sweep(210, 330, .42, 3, 1, .5)), (.1, .4, noise(.34, 900, 3600, 6, .08))),
+    'ground': lambda: mix((0, 1, swell(noise(.46, 30, 380, 1.5, .05))), (0, .8, swell(buzz(46, .46, 1.5, .5))), (.12, .5, crackle(.34, 220, 300, 5))),
+    'rock': lambda: mix(*[(i * .085, .6 + .13 * i, mix((0, 1, thump(150 - 12 * i, .1, 30)), (0, .7, noise(.06, 600, 3400, 52)))) for i in range(4)], (0, .4, swell(noise(.4, 60, 600, 2)))),
+    'bug': lambda: mix((0, .9, swell(buzz(196, .36, 1.2, .25))), (.02, .6, swell(buzz(262, .34, 1.2, .3))), *[(.04 + i * .05, .4, noise(.03, 2600, 6000, 90)) for i in range(6)]),
+    'ghost': lambda: mix((0, .9, swell(sweep(330, 247, .52, 1.2))), (0, .8, swell(sweep(349, 262, .52, 1.2))), (.05, .5, swell(air(.46, 400, 1300, .25, .7))), (.1, .4, ringmod(622, 9, .42, 4))),
+    'steel': lambda: mix((0, .9, ring(((698, 1), (1174, .8), (1975, .7), (3322, .4)), .46, 7)), (.1, .9, ring(((1046, 1), (1760, .8), (2960, .6)), .36, 8)), (0, .5, air(.2, 1200, 2800, .2, .4))),
+    'fire': lambda: mix((0, 1, swell(noise(.46, 160, 2400, 1.2, .05), 1.2)), (.05, .6, crackle(.4, 420, 1100, 3.5)), (0, .6, swell(sweep(90, 210, .44, 1, 1, .5)))),
+    'water': lambda: mix((0, .9, swell(noise(.42, 300, 2600, 1.4, .05))), (0, .9, bubbles(.38, 12, 300, 1300)), (.06, .5, sweep(330, 760, .3, 6))),
+    'grass': lambda: mix(*[(i * .045, .5 + .08 * i, air(.11, 1500 + 200 * i, 2800, .35, .4)) for i in range(6)], (.06, .5, chord(('A5', 'E6'), .07, .34, 9))),
+    'electric': lambda: mix((0, .9, swell(crackle(.42, 700, 1500, .8))), (0, .9, swell(buzz(104, .42, .8, .6))), (.1, .5, swell(sweep(420, 1900, .32, .8, 1.5, .5)))),
+    'psychic': lambda: mix((0, .8, swell(ringmod(587, 6, .5, 1))), (0, .7, swell(sweep(294, 880, .5, 1, 1.3))), (.14, .6, swell(sweep(880, 1760, .36, 1.5, 1.3))), (.2, .4, glass('D7', .3, 12))),
+    'ice': lambda: mix(*[(i * .055, .55 + .06 * i, glass(n, .32, 12, .3)) for i, n in enumerate(('B5', 'E6', 'Gb6', 'B6', 'E7'))], (0, .6, swell(air(.4, 1800, 2800, .2, .7))), (.24, .5, shatter(.16, 7))),
+    'dragon': lambda: mix((0, 1, swell(buzz(62, .5, 1, .5))), (0, .8, swell(noise(.5, 120, 1400, 1.5, .05))), (.05, .7, swell(sweep(130, 260, .44, 1, 1.2, .8))), (.05, .5, swell(sweep(196, 392, .44, 1, 1.2, .6)))),
+    'dark': lambda: mix((0, 1, swell(sweep(150, 72, .48, .8, 1, .7))), (0, .7, swell(ringmod(233, 17, .48, 1))), (.02, .6, swell(air(.46, 1700, 300, .35, .75)))),
+    'fairy': lambda: mix(*[(i * .042, .45 + .07 * i, glass(n, .34, 11, .25)) for i, n in enumerate(('A5', 'Db6', 'E6', 'Ab6', 'B6', 'E7'))], (.1, .35, bell('A5', .4, 7))),
+    'sound': lambda: mix((0, .9, swell(buzz(147, .4, 1, .1))), (0, .7, swell(buzz(220, .4, 1, .1))), (0, .6, swell(buzz(294, .4, 1, .1))), (.2, .5, ringmod(1175, 40, .22, 7))),
+}
 # ------------------------------------------------------------------ what happens before and after (player SE2)
 ACTS = {
     'whoosh': lambda: air(.26, 420, 2300, .45, .6),
@@ -165,10 +199,10 @@ def register(names):
 
 def main():
     lines, cfg, names = [], open('sound/songs/midi/midi.cfg').read(), []
-    todo = [('hit_' + n, f, 104, 'SE1') for n, f in HITS.items()] + [('a_' + n, f, VOL.get(n, 90), 'SE2') for n, f in ACTS.items()]
+    todo = [('hit_' + n, f, 104, 'SE1') for n, f in HITS.items()] + [('cast_' + n, f, 80, 'SE1') for n, f in CASTS.items()] + [('a_' + n, f, VOL.get(n, 90), 'SE2') for n, f in ACTS.items()]
     for i, (n, make, vol, player) in enumerate(todo):
         x = make()
-        x = np.tanh(x / abs(x).max() * 1.9)
+        x = samples.polish(x, .2 if n[:4] in ('hit_', 'cast') else .14, .6 if n.startswith('hit_') else .35, drive=2.)
         samples.save('b_' + n, x)
         lines.append('\tvoice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_b_%s, 255, 0, 255, 200 @ %d\n' % (n, i))
         name = 'se_tm_' + n

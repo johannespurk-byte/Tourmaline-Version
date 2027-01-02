@@ -54,6 +54,29 @@ def save(name, x, key=60, loop=None):
     NAMES.append('tm_i_' + name)
 
 
+def polish(x, room=.16, body=.5, air_=.35, drive=1.5):
+    """gives a computed sound weight and a place: a little room behind it, more depth and brightness, and an even loudness
+       room: how loud the echo of the walls is; body: more below 180 Hz; air_: more above 2500 Hz"""
+    x = x / (abs(x).max() + 1e-9)
+    x = x + body * lp(x, 180, 2) + air_ * hp(x, 2500)
+    if room:
+        tail = int(.11 * R)
+        y = np.concatenate([x, np.zeros(tail)])
+        far = lp(x, 2600)
+        for ms, g in ((11, .9), (17, -.75), (23, .7), (31, -.55), (43, .45), (59, -.35), (83, .25), (107, .16)):
+            i = int(ms * R / 1000)
+            y[i:i + len(x)] += room * g * far
+        y[-tail:] *= np.linspace(1, 0, tail) ** 1.5
+        x = y
+    # what is quiet comes up, what is loud stays: the envelope is pressed together
+    env = np.sqrt(np.convolve(x * x, np.ones(90) / 90, 'same')) + 1e-4
+    x = x * (env / env.max() + .03) ** -.22
+    x = np.tanh(x / abs(x).max() * drive)
+    e = min(len(x), 60)
+    x[-e:] *= np.linspace(1, 0, e)
+    return x
+
+
 NAMES = []
 
 

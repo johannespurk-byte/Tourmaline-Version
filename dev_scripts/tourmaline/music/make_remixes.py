@@ -43,6 +43,7 @@ BASS = DS % ('tm_i_bass', '255, 250, 190, 120')
 #   kit     other drums for the whole remix: {SNARE: 39} claps instead of the snare
 #   instruments  the voice group of the original (sound/voicegroups/), only needed for songs that are not from Emerald
 #   tempo   1.05 = 5 % faster                               vol: loudness of the song, at most 127
+#   of      the name of the original, when the remix has another name (the villains and the rivals: one original, several remixes)
 ROCK = dict(chords='power', second='brass', groove='drive', drop='gallop', riff='stabs', lift=2, breaks=8, vol=66)
 DANCE = dict(chords='saw', second='saw', groove='dance', drop='dnb', riff='off', lift=2, breaks=8, vol=66)
 SOFT = dict(chords='epiano', second=None, groove='funk', drop='dance', riff='off', lift=0, breaks=4, vol=74)
@@ -85,6 +86,36 @@ SONGS = {
     'victory_league': dict(ROCK, groove='march', drop='gallop', riff='long', bass='gallop', lead='strings', chords='power', second='choir', lift=2),
     'victory_aqua_magma': dict(ROCK, groove='funk', drop='latin', riff='clave', bass='funk', chords='nylon', lead='accordion', second='brass', lift=0),
     'caught': dict(ROCK, groove='drive', drop='house', riff='off', bass='octave', chords='epiano', lead='glock', second='brass', lift=2),
+    # ---------------------------------------------------------------- the villains: the themes of the teams from the main games
+    # TEAM LICHT: the theme of TEAM AQUA and TEAM MAGMA in cold white light, synthesisers and a choir
+    'tm_vs_licht': dict(ROCK, of='vs_aqua_magma', groove='house', drop='dnb', riff='off', bass='acid', lead='saw', chords='saw', second='choir', lift=3, breaks=8, tempo=1.03),
+    'tm_vs_licht_admin': dict(ROCK, of='vs_aqua_magma', groove='metal', drop='half', riff='long', bass='pulse', lead='church', chords='power', second='choir', lift=5, breaks=8, tempo=1.06),
+    'tm_vs_licht_boss': dict(ROCK, of='vs_aqua_magma_leader', groove='gallop', drop='blast', riff='tremolo', bass='gallop', lead='choir', chords='power', second='church', lift=3, breaks=8, tempo=1.05),
+    'tm_enc_licht': dict(DANCE, of='encounter_magma', groove='house', drop='electro', riff='off', bass='acid', chords='saw', lead='sqs', second='choir', lift=3),
+    # TEAM ETERNITY: the theme of TEAM ROCKET, slow and black, then twice as fast
+    'tm_vs_eternity': dict(ROCK, of='rg_rocket_hideout', groove='trap', drop='metal', riff='chop', bass='pulse', lead='overdrive', chords='chug', second='brass', lift=1, breaks=8, tempo=1.3),
+    'tm_vs_eternity_admin': dict(ROCK, of='rg_rocket_hideout', groove='electro', drop='dnb', riff='sixt', bass='acid', lead='sqs', chords='saw', second='strings', lift=3, breaks=8, tempo=1.38),
+    'tm_vs_eternity_boss': dict(ROCK, of='rg_vs_gym_leader', groove='metal', drop='blast', riff='gallop', bass='pulse', lead='church', chords='power', second='choir', lift=1, breaks=8),
+    'tm_enc_eternity': dict(ROCK, of='rg_encounter_rocket', groove='trap', drop='stomp', riff='stomp', bass='sub', chords='chug', lead='tuba', second='strings', lift=0),
+    # the teams of HOENN and KANTO themselves
+    'tm_vs_aqua': dict(ROCK, of='vs_aqua_magma', groove='surf', drop='latin', riff='clave', bass='latin', lead='accordion', chords='nylon', second='brass', lift=0, breaks=8),
+    'tm_vs_aqua_admin': dict(ROCK, of='vs_aqua_magma', groove='garage', drop='ska', riff='skank', bass='walk', lead='horn', chords='overdrive', second='accordion', lift=2, breaks=8, tempo=1.04),
+    'tm_vs_aqua_boss': dict(ROCK, of='vs_aqua_magma_leader', groove='tribal', drop='gallop', riff='long', bass='gallop', lead='horn', chords='power', second='strings', lift=0, breaks=8),
+    'tm_vs_magma': dict(ROCK, of='vs_aqua_magma', groove='punk', drop='metal', riff='gallop', bass='pulse', lead='overdrive', chords='power', second='brass', lift=1, breaks=8, tempo=1.04),
+    'tm_vs_magma_admin': dict(ROCK, of='vs_aqua_magma', groove='stomp', drop='rush', riff='sync', bass='stomp', lead='brass', chords='chug', second='tuba', lift=4, breaks=8, tempo=1.02),
+    'tm_vs_magma_boss': dict(ROCK, of='vs_aqua_magma_leader', groove='metal', drop='stomp', riff='stabs', bass='pulse', lead='overdrive', chords='power', second='church', lift=2, breaks=8, tempo=1.03),
+    'tm_vs_rocket': dict(ROCK, of='rg_rocket_hideout', groove='funk', drop='punk', riff='late', bass='funk', lead='trumpet', chords='power', second='brass', lift=2, breaks=8, tempo=1.34),
+    'tm_vs_rocket_admin': dict(ROCK, of='rg_rocket_hideout', groove='break', drop='garage', riff='sync', bass='synco', lead='saw', chords='epiano', second='trumpet', lift=4, breaks=8, tempo=1.36),
+    'tm_vs_rocket_boss': dict(ROCK, of='rg_vs_gym_leader', groove='stomp', drop='half', riff='push', bass='stomp', lead='brass', chords='chug', second='church', lift=3, breaks=8, tempo=.97),
+    # ---------------------------------------------------------------- the rivals: the rival themes of the main games
+    # CORVIN: the last battle against the rival of KANTO, proud and exact
+    'tm_vs_corvin': dict(ROCK, of='rg_vs_champion', groove='drive', drop='metal', riff='gallop', bass='run', lead='brass', chords='power', second='strings', lift=2, breaks=8),
+    # LINNEA: the rival of HOENN with open arms, flute and trumpet
+    'tm_vs_linnea': dict(ROCK, of='vs_rival', groove='surf', drop='house', riff='off', bass='octave', lead='flute', chords='epiano', second='trumpet', lift=3, breaks=8, kit=CLAPS),
+    'tm_vs_rival': dict(ROCK, of='vs_rival', groove='break', drop='rush', riff='tresillo', bass='jump', lead='trumpet', chords='overdrive', second='saw', lift=1, breaks=8, tempo=1.02),
+    'tm_vs_wally': dict(ROCK, of='vs_rival', groove='half', drop='gallop', riff='sync', bass='walk', lead='strings', chords='piano', second='horn', lift=4, breaks=8, tempo=.98),
+    'tm_enc_corvin': dict(ROCK, of='rg_encounter_rival', groove='punk', drop='metal', riff='eighth', bass='drive', lead='brass', chords='power', second='trumpet', lift=2),
+    'tm_enc_linnea': dict(DANCE, of='encounter_may', groove='surf', drop='house', riff='off', bass='octave', lead='flute', chords='epiano', second='trumpet', lift=3, kit=CLAPS),
     # the three that everybody knows from HOENN. The gym: a stadium, hands and feet, the trumpet takes over
     'gym': dict(ROCK, groove='stomp', drop='garage', riff='push', bass='synco', chords='organ', lead='trumpet', second='brass', lift=2, kit=CLAPS, tempo=1.04, vol=66),
     # the Pokémon Center: a lazy Sunday with an electric piano, then sunshine
@@ -302,8 +333,9 @@ def second_round(o, out, tpq, bar, marks, who, lines, drums, slot):
 
 
 def remix(song, o):
-    tpq, ev = parse('%s/emerald/mus_%s.mid' % (HERE, song))
-    vg = o.get('instruments') or original_cfg(song)[0]
+    source = o.get('of', song)
+    tpq, ev = parse('%s/emerald/mus_%s.mid' % (HERE, source))
+    vg = o.get('instruments') or original_cfg(source)[0]
     lines = [l.rstrip() for l in open('sound/voicegroups/%s.inc' % vg).read().split('\n')[1:] if 'voice_' in l]
     lines += ['\t' + FILLER] * (128 - len(lines))
     used = {e[4] for e in ev if e[3] == 12}
@@ -443,7 +475,7 @@ def remix(song, o):
                 add(ch, n[0], key, n[1] - n[0], n[5] * .8)
     if len(marks) == 2:
         out = second_round(o, out, tpq, bar, marks, who, lines, drums, slot)
-    kit = o.get('kit', {})
+    kit = {**({35: 36, 80: 54, 81: 46, 82: 54} if source.startswith('rg_') else {}), **o.get('kit', {})}    # the drums of KANTO lie on other keys
     if kit and drum_tr is not None:
         out = [e[:4] + (kit.get(e[4], e[4]),) + e[5:] if e[2] == drum_tr and e[3] in (8, 9) else e for e in out]
     # ---- write
@@ -469,7 +501,7 @@ def remix(song, o):
         trk += b'MTrk' + struct.pack('>I', len(d)) + d
     open('sound/songs/midi/mus_%s.mid' % song, 'wb').write(b'MThd' + struct.pack('>IHHH', 6, 1, len(chans), tpq) + trk)
     open('sound/voicegroups/remix_%s.inc' % song, 'w').write('voice_group remix_%s\n' % song + '\n'.join(lines[:128]) + '\n')
-    register(['mus_' + song], '-E -R50 -G_remix_%s -V%03d%s' % (song, o['vol'], ' -P1' if song.startswith('vs_') else ''))
+    register(['mus_' + song], '-E -R50 -G_remix_%s -V%03d%s' % (song, o['vol'], ' -P1' if song.startswith(('vs_', 'tm_vs_')) else ''))
 
 
 def main():

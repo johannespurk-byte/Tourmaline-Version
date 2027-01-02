@@ -10561,3 +10561,117 @@ DirectSoundWaveData_tm_i_raid_rank::
 	.if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/tm_i_raid_rank.bin"
 	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_b_cast_normal::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_b_cast_normal.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_b_cast_fighting::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_b_cast_fighting.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_b_cast_flying::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_b_cast_flying.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_b_cast_poison::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_b_cast_poison.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_b_cast_ground::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_b_cast_ground.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_b_cast_rock::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_b_cast_rock.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_b_cast_bug::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_b_cast_bug.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_b_cast_ghost::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_b_cast_ghost.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_b_cast_steel::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_b_cast_steel.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_b_cast_fire::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_b_cast_fire.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_b_cast_water::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_b_cast_water.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_b_cast_grass::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_b_cast_grass.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_b_cast_electric::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_b_cast_electric.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_b_cast_psychic::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_b_cast_psychic.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_b_cast_ice::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_b_cast_ice.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_b_cast_dragon::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_b_cast_dragon.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_b_cast_dark::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_b_cast_dark.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_b_cast_fairy::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_b_cast_fairy.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_b_cast_sound::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_b_cast_sound.bin"
+	.endif

@@ -115,13 +115,14 @@ SOUNDS = {
     'se_tm_minus': (lambda: mix((0, .3, wood(700, .03, 130)), (.0, 1, pop('E5', .07, 50, -3))), 62),
     'se_tm_accept': (lambda: mix((0, .8, pop('G5', .1, 26)), (.05, .9, pop('D6', .12, 22)), (.1, 1, chord(('G5', 'B5', 'G6'), .0, .45, 8))), 74),
 }
+DRY = ('se_tm_text', 'se_tm_cursor', 'se_rg_bag_cursor', 'se_dex_scroll', 'se_tm_plus', 'se_tm_minus')     # they come many times a second: no room
 NEW = ('se_tm_text', 'se_tm_cursor', 'se_tm_tab', 'se_tm_open', 'se_tm_back', 'se_tm_plus', 'se_tm_minus', 'se_tm_accept')      # songs that EMERALD does not have
 
 
 def main():
     lines, cfg = [], open('sound/songs/midi/midi.cfg').read()
     for i, (name, (make, vol)) in enumerate(SOUNDS.items()):
-        x = np.tanh(make() * .9)
+        x = samples.polish(make(), .0 if name in DRY else .07, .3, .25, 1.15)
         samples.save('u_' + name[3:], x)
         lines.append('\tvoice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_u_%s, 255, 0, 255, 200 @ %d\n' % (name[3:], i))
         tr = Track(0, i, 127, 64, name)

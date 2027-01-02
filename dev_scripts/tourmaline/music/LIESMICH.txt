@@ -11,6 +11,10 @@ Alles aus dem Hauptordner des Spiels starten.
   make_scene_music.py    schreibt sie; trägt die Länge der Fanfaren in src/sound.c ein (nur die Fanfaren: make_scene_music.py fanfares)
   make_remixes.py        Remixe; die unveränderten Vorlagen liegen in emerald/. Aufbau: erste Runde, ruhiger Teil, Trommelwirbel, Drop.
                          Nur einen neu machen: make_remixes.py vs_rival. Alle Einstellungen stehen oben in der Datei
+                         "of" nennt das Original: TEAM LICHT (Aqua/Magma), ETERNITY (Team Rocket), CORVIN (Kanto-Rivale) und LINNEA (Hoenn-Rivalen)
+                         spielen so Remixe der Themen aus den Hauptspielen, obwohl sie mus_tm_... heissen
+  battle_sounds.py       Kampf-Töne: je Typ ein Treffer (se_tm_hit_TYP) und ein Ruf beim Beginn der Attacke (CASTS, se_tm_cast_TYP)
+  raid_sounds.py         Töne der Raids
   check_songs.py         findet Lieder, die das Spiel spielen will, die aber nicht in der ROM sind (sie wären stumm)
   ui_sounds.py           Töne für Text, Cursor, Menüs, PC und Laden, berechnet, nicht aufgenommen
   world_sounds.py        Töne für Türen, Wände, Warps, Bälle, EP, Treffer und Ohnmacht, ebenfalls berechnet

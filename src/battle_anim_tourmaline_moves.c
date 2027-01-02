@@ -52,6 +52,7 @@ struct TmHit
 {
     u16 fx[2];
     u16 sound;
+    u16 cast;
 };
 
 static void SpriteCB_TmFx(struct Sprite *sprite);
@@ -355,6 +356,25 @@ void TmHit_Reset(void)
     sHitShown = FALSE;
 }
 
+static enum Type GetAnimType(enum Move move)
+{
+    enum Type type = GetMoveType(move);
+
+    if (gBattleStruct != NULL && gBattleStruct->dynamicMoveType != 0)
+        type = gBattleStruct->dynamicMoveType & 0x3F;
+    if (type >= NUMBER_OF_MON_TYPES || sTmHits[type].sound == 0)
+        type = TYPE_NORMAL;
+    return type;
+}
+
+// Every attack that does damage begins with the call of its type
+void TmCast_Play(enum Move move)
+{
+    if (move == MOVE_NONE || move >= MOVES_COUNT_ALL || GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS || IsContest())
+        return;
+    PlaySE1WithPanning(sTmHits[GetAnimType(move)].cast, BattleAnimAdjustPanning(SOUND_PAN_ATTACKER));
+}
+
 void TmHit_OnShake(u32 spriteId)
 {
     enum Type type;
@@ -364,11 +384,7 @@ void TmHit_OnShake(u32 spriteId)
      || gBattleAnimTarget == gBattleAnimAttacker || spriteId != gBattlerSpriteIds[gBattleAnimTarget])
         return;
     sHitShown = TRUE;
-    type = GetMoveType(gAnimMoveIndex);
-    if (gBattleStruct != NULL && gBattleStruct->dynamicMoveType != 0)
-        type = gBattleStruct->dynamicMoveType & 0x3F;
-    if (type >= NUMBER_OF_MON_TYPES || sTmHits[type].sound == 0)
-        type = TYPE_NORMAL;
+    type = GetAnimType(gAnimMoveIndex);
     for (u32 i = 0; i < 2 && HasFreeAnimTags(4); i++) // the script may still need two itself
     {
         u32 taskId = CreateTask(AnimTask_TmFx, 5);

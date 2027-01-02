@@ -71,7 +71,7 @@ def main():
     lines, cfg, names = [], open('sound/songs/midi/midi.cfg').read(), []
     for i, (name, (make, vol)) in enumerate(SOUNDS.items()):
         x = make()
-        x = np.tanh(x / abs(x).max() * 1.5)
+        x = samples.polish(x, .18, .45)
         samples.save('w_' + name[3:], x)
         lines.append('\tvoice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_w_%s, 255, 0, 255, 200 @ %d\n' % (name[3:], i))
         tr = Track(0, i, 127, 64, name)
