@@ -59,6 +59,15 @@ static const u16 sFiveStars[] =
     S(DRAGONITE), S(TYRANITAR), S(SALAMENCE), S(METAGROSS), S(GARCHOMP), S(HYDREIGON), S(GOODRA), S(KOMMO_O), S(DRAGAPULT), S(HAXORUS),
     S(VOLCARONA), S(SLAKING), S(MILOTIC), S(TOGEKISS), S(CHARIZARD), S(GENGAR), S(SNORLAX), S(URSALUNA), S(KINGAMBIT), S(BAXCALIBUR),
 };
+// the nests of the FROSTHORN: two out of three times one of these
+static const u16 sFrost[MAX_STARS][8] =
+{
+    {S(SWINUB), S(SNORUNT), S(SNOVER), S(BERGMITE), S(CUBCHOO), S(SPHEAL_ETERNIA), S(VANILLITE), S(DARUMAKA_GALAR)},
+    {S(PILOSWINE), S(SNEASEL), S(VULPIX_ALOLA), S(SANDSHREW_ALOLA), S(AMAURA), S(CETODDLE), S(JYNX), S(CRYOGONAL)},
+    {S(LAPRAS), S(GLACEON), S(FROSLASS), S(GLALIE), S(BEARTIC), S(ABOMASNOW), S(CLOYSTER), S(FROSMOTH)},
+    {S(MAMOSWINE), S(WEAVILE), S(NINETALES_ALOLA), S(AURORUS), S(AVALUGG), S(CETITAN), S(WALREIN), S(DARMANITAN_GALAR)},
+    {S(BAXCALIBUR), S(MAMOSWINE), S(AURORUS), S(CETITAN), S(WALREIN), S(NINETALES_ALOLA), S(AVALUGG), S(WEAVILE)},
+};
 // with the stone they hold; they Mega Evolve in the middle of the battle
 static const struct { u16 species, stone; } sMegas[] =
 {
@@ -265,7 +274,10 @@ static void MakeRaid(struct RaidBoss *raid, u32 id, u32 badges)
     }
     else
     {
-        raid->species = sLists[stars - 1].species[Roll(sLists[stars - 1].count)];
+        if (id >= RAID_NEST_FROSTHORN && id <= RAID_NEST_SUMMIT && Roll(3))
+            raid->species = PICK(sFrost[stars - 1]);
+        else
+            raid->species = sLists[stars - 1].species[Roll(sLists[stars - 1].count)];
         raid->heldItem = stars >= 4 ? ITEM_LEFTOVERS : stars >= 2 ? ITEM_SITRUS_BERRY : ITEM_ORAN_BERRY;
     }
     if (type == RAID_TYPE_TERA)

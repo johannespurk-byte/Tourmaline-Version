@@ -2,7 +2,7 @@
 
 	.align 2
 gTourmalineDialogueDeCount::
-	.4byte 1636
+	.4byte 1924
 gTourmalineDialogueDe::
 	.4byte BattleColosseum_2P_Text_TakePlaceStartBattle_DE
 	.4byte BerryTree_Text_APokemonAppeared_DE
@@ -550,6 +550,10 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_SouthBeach_Text_Gentleman_DE
 	.4byte CoraliaIsle_SouthBeach_Text_GullFlees_DE
 	.4byte CoraliaIsle_SouthBeach_Text_GullGone_DE
+	.4byte CoraliaIsle_SouthBeach_Text_Ice_DE
+	.4byte CoraliaIsle_SouthBeach_Text_IceGone_DE
+	.4byte CoraliaIsle_SouthBeach_Text_IceMelts_DE
+	.4byte CoraliaIsle_SouthBeach_Text_IceStill_DE
 	.4byte CoraliaIsle_SouthBeach_Text_Krabby1_DE
 	.4byte CoraliaIsle_SouthBeach_Text_Krabby2_DE
 	.4byte CoraliaIsle_SouthBeach_Text_Krabby3_DE
@@ -672,6 +676,9 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Trail_Text_JonasAfter_DE
 	.4byte CoraliaIsle_Trail_Text_JonasDefeat_DE
 	.4byte CoraliaIsle_Trail_Text_JonasIntro_DE
+	.4byte CoraliaIsle_Trail_Text_Jost_DE
+	.4byte CoraliaIsle_Trail_Text_JostMachop_DE
+	.4byte CoraliaIsle_Trail_Text_JostOpens_DE
 	.4byte CoraliaIsle_Trail_Text_LeonieAfter_DE
 	.4byte CoraliaIsle_Trail_Text_LeonieDefeat_DE
 	.4byte CoraliaIsle_Trail_Text_LeonieIntro_DE
@@ -687,6 +694,7 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Trail_Text_PharusLost_DE
 	.4byte CoraliaIsle_Trail_Text_PharusTells_DE
 	.4byte CoraliaIsle_Trail_Text_SignMossgrove_DE
+	.4byte CoraliaIsle_Trail_Text_SignTunnel_DE
 	.4byte CoraliaIsle_Trail_Text_SkittyGoes_DE
 	.4byte CoraliaIsle_Trail_Text_SkittyLost_DE
 	.4byte CoraliaIsle_Trail_Text_Stump_DE
@@ -730,6 +738,286 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_WestBeach_Text_ThiefIntro_DE
 	.4byte CoraliaIsle_WestBeach_Text_ThiefSand_DE
 	.4byte CoraliaIsle_WestBeach_Text_Tuber_DE
+	.4byte Firnheim_BathHouse_Text_Bench_DE
+	.4byte Firnheim_BathHouse_Text_BertholdAfter_DE
+	.4byte Firnheim_BathHouse_Text_BertholdAsk_DE
+	.4byte Firnheim_BathHouse_Text_BertholdBegin_DE
+	.4byte Firnheim_BathHouse_Text_BertholdDefeat_DE
+	.4byte Firnheim_BathHouse_Text_BertholdNo_DE
+	.4byte Firnheim_BathHouse_Text_BertholdNotYet_DE
+	.4byte Firnheim_BathHouse_Text_BertholdPrize_DE
+	.4byte Firnheim_BathHouse_Text_GotScarf_DE
+	.4byte Firnheim_BathHouse_Text_Old_DE
+	.4byte Firnheim_BathHouse_Text_ScarfGive_DE
+	.4byte Firnheim_BathHouse_Text_ScarfTalk_DE
+	.4byte Firnheim_BathHouse_Text_Slowpoke_DE
+	.4byte Firnheim_BathHouse_Text_Swimmer_DE
+	.4byte Firnheim_BathHouse_Text_Water_DE
+	.4byte Firnheim_BathHouse_Text_WaterRested_DE
+	.4byte Firnheim_Gym_Text_BadgeInfo_DE
+	.4byte Firnheim_Gym_Text_Crystal_DE
+	.4byte Firnheim_Gym_Text_EinarAfter_DE
+	.4byte Firnheim_Gym_Text_EinarDefeat_DE
+	.4byte Firnheim_Gym_Text_EinarIntro_DE
+	.4byte Firnheim_Gym_Text_EmilAfter_DE
+	.4byte Firnheim_Gym_Text_EmilDefeat_DE
+	.4byte Firnheim_Gym_Text_EmilIntro_DE
+	.4byte Firnheim_Gym_Text_ExplainTM_DE
+	.4byte Firnheim_Gym_Text_FalkAfter_DE
+	.4byte Firnheim_Gym_Text_FalkDefeat_DE
+	.4byte Firnheim_Gym_Text_FalkIntro_DE
+	.4byte Firnheim_Gym_Text_GotBadge_DE
+	.4byte Firnheim_Gym_Text_Guide_DE
+	.4byte Firnheim_Gym_Text_GuideAfter_DE
+	.4byte Firnheim_Gym_Text_JuleAfter_DE
+	.4byte Firnheim_Gym_Text_JuleDefeat_DE
+	.4byte Firnheim_Gym_Text_JuleIntro_DE
+	.4byte Firnheim_Gym_Text_SmillaAfter_DE
+	.4byte Firnheim_Gym_Text_SmillaDefeat_DE
+	.4byte Firnheim_Gym_Text_SmillaIntro_DE
+	.4byte Firnheim_Gym_Text_Statue_DE
+	.4byte Firnheim_Gym_Text_StatueBeaten_DE
+	.4byte Firnheim_Gym_Text_Switch_DE
+	.4byte Firnheim_Gym_Text_SwitchRests_DE
+	.4byte Firnheim_Gym_Text_TakeThis_DE
+	.4byte Firnheim_House1_Text_Fire_DE
+	.4byte Firnheim_House1_Text_Granny_DE
+	.4byte Firnheim_House1_Text_GrannyAfter_DE
+	.4byte Firnheim_House1_Text_GrannyDone_DE
+	.4byte Firnheim_House1_Text_GrannyNo_DE
+	.4byte Firnheim_House1_Text_GrannyThanks_DE
+	.4byte Firnheim_House1_Text_GrannyWaits_DE
+	.4byte Firnheim_House1_Text_Swinub_DE
+	.4byte Firnheim_House2_Text_Books_DE
+	.4byte Firnheim_House2_Text_Father_DE
+	.4byte Firnheim_House2_Text_Girl_DE
+	.4byte Firnheim_House2_Text_GirlAfter_DE
+	.4byte Firnheim_House2_Text_GirlDone_DE
+	.4byte Firnheim_House2_Text_GirlNo_DE
+	.4byte Firnheim_House2_Text_GirlThanks_DE
+	.4byte Firnheim_House2_Text_GirlWaits_DE
+	.4byte Firnheim_House3_Text_Fire_DE
+	.4byte Firnheim_House3_Text_Grandson_DE
+	.4byte Firnheim_House3_Text_Hunter_DE
+	.4byte Firnheim_House3_Text_HunterAfter_DE
+	.4byte Firnheim_House3_Text_HunterDone_DE
+	.4byte Firnheim_House3_Text_HunterNo_DE
+	.4byte Firnheim_House3_Text_HunterThanks_DE
+	.4byte Firnheim_House3_Text_HunterWaits_DE
+	.4byte Firnheim_House4_Text_Books_DE
+	.4byte Firnheim_House4_Text_Eira_DE
+	.4byte Firnheim_House4_Text_EiraBadge_DE
+	.4byte Firnheim_House4_Text_Weaver_DE
+	.4byte Firnheim_Mart_Text_Barrel_DE
+	.4byte Firnheim_Mart_Text_Beauty_DE
+	.4byte Firnheim_Mart_Text_Camper_DE
+	.4byte Firnheim_Mart_Text_Shelf_DE
+	.4byte Firnheim_Mart_Text_TmSeller_DE
+	.4byte Firnheim_PokemonCenter_1F_Text_Fireplace_DE
+	.4byte Firnheim_PokemonCenter_1F_Text_Knitter_DE
+	.4byte Firnheim_PokemonCenter_1F_Text_Warmer_DE
+	.4byte Firnheim_Text_ArenaGuide_DE
+	.4byte Firnheim_Text_ArenaGuideAfter_DE
+	.4byte Firnheim_Text_Bather_DE
+	.4byte Firnheim_Text_Elder_DE
+	.4byte Firnheim_Text_ElderAfter_DE
+	.4byte Firnheim_Text_LinneaAfter_DE
+	.4byte Firnheim_Text_LinneaBattle_DE
+	.4byte Firnheim_Text_LinneaBye_DE
+	.4byte Firnheim_Text_LinneaCold_DE
+	.4byte Firnheim_Text_LinneaCorvin_DE
+	.4byte Firnheim_Text_LinneaDefeat_DE
+	.4byte Firnheim_Text_LinneaHey_DE
+	.4byte Firnheim_Text_Shoveler_DE
+	.4byte Firnheim_Text_SignArena_DE
+	.4byte Firnheim_Text_SignBath_DE
+	.4byte Firnheim_Text_SignTown_DE
+	.4byte Firnheim_Text_Skater_DE
+	.4byte Firnheim_Text_Snom_DE
+	.4byte Firnheim_Text_Snover_DE
+	.4byte Firnheim_Text_SnowBoy_DE
+	.4byte Firnheim_Text_SnowBoyAfter_DE
+	.4byte Firnheim_Text_SnowBoyDone_DE
+	.4byte Firnheim_Text_SnowBoyNo_DE
+	.4byte Firnheim_Text_SnowBoyThanks_DE
+	.4byte Firnheim_Text_SnowBoyWaits_DE
+	.4byte Firnheim_Text_Snowman_DE
+	.4byte Firnheim_Text_Snowman2_DE
+	.4byte Firnheim_Text_SnowmanDone_DE
+	.4byte Firnheim_Text_Spring_DE
+	.4byte Firnheim_Text_SpringRested_DE
+	.4byte Firnheim_Text_Walker_DE
+	.4byte Frosthorn_Hut_Text_Carrot_DE
+	.4byte Frosthorn_Hut_Text_EiraAsk_DE
+	.4byte Frosthorn_Hut_Text_EiraBegin_DE
+	.4byte Frosthorn_Hut_Text_EiraDefeat_DE
+	.4byte Frosthorn_Hut_Text_EiraHello_DE
+	.4byte Frosthorn_Hut_Text_EiraNo_DE
+	.4byte Frosthorn_Hut_Text_EiraPassed_DE
+	.4byte Frosthorn_Hut_Text_EiraSummit_DE
+	.4byte Frosthorn_Hut_Text_EiraTotem_DE
+	.4byte Frosthorn_Hut_Text_EiraWaits_DE
+	.4byte Frosthorn_Hut_Text_EiraWhy_DE
+	.4byte Frosthorn_Hut_Text_Fire_DE
+	.4byte Frosthorn_Hut_Text_GotCarrot_DE
+	.4byte Frosthorn_Hut_Text_Jost_DE
+	.4byte Frosthorn_Hut_Text_JostAfter_DE
+	.4byte Frosthorn_Hut_Text_JostDone_DE
+	.4byte Frosthorn_Hut_Text_JostLight_DE
+	.4byte Frosthorn_Hut_Text_JostNo_DE
+	.4byte Frosthorn_Hut_Text_JostThanks_DE
+	.4byte Frosthorn_Hut_Text_JostWaits_DE
+	.4byte Frosthorn_Hut_Text_Machop_DE
+	.4byte Frosthorn_Hut_Text_Soup_DE
+	.4byte Frosthorn_Hut_Text_SoupAfter_DE
+	.4byte Frosthorn_Hut_Text_SoupDone_DE
+	.4byte Frosthorn_Hut_Text_SoupNo_DE
+	.4byte Frosthorn_Hut_Text_SoupThanks_DE
+	.4byte Frosthorn_Hut_Text_SoupWaits_DE
+	.4byte Frosthorn_Hut_Text_Table_DE
+	.4byte Frosthorn_IceHall_Text_Advice_DE
+	.4byte Frosthorn_IceHall_Text_AllBurn_DE
+	.4byte Frosthorn_IceHall_Text_Altar_DE
+	.4byte Frosthorn_IceHall_Text_AltarAfter_DE
+	.4byte Frosthorn_IceHall_Text_AskRhyme_DE
+	.4byte Frosthorn_IceHall_Text_Bear_DE
+	.4byte Frosthorn_IceHall_Text_BowlAsk_DE
+	.4byte Frosthorn_IceHall_Text_BowlBurns_DE
+	.4byte Frosthorn_IceHall_Text_BowlNotYet_DE
+	.4byte Frosthorn_IceHall_Text_CallAsk_DE
+	.4byte Frosthorn_IceHall_Text_Goodbye_DE
+	.4byte Frosthorn_IceHall_Text_GuardStar_DE
+	.4byte Frosthorn_IceHall_Text_GuardWhale_DE
+	.4byte Frosthorn_IceHall_Text_Hare_DE
+	.4byte Frosthorn_IceHall_Text_Quiet_DE
+	.4byte Frosthorn_IceHall_Text_Ready_DE
+	.4byte Frosthorn_IceHall_Text_Rhyme_DE
+	.4byte Frosthorn_IceHall_Text_RightFire_DE
+	.4byte Frosthorn_IceHall_Text_Rumbling_DE
+	.4byte Frosthorn_IceHall_Text_Snorunt_DE
+	.4byte Frosthorn_IceHall_Text_Star_DE
+	.4byte Frosthorn_IceHall_Text_Stone_DE
+	.4byte Frosthorn_IceHall_Text_StoneInfo_DE
+	.4byte Frosthorn_IceHall_Text_Task_DE
+	.4byte Frosthorn_IceHall_Text_TotemAppears_DE
+	.4byte Frosthorn_IceHall_Text_TotemBeaten_DE
+	.4byte Frosthorn_IceHall_Text_TotemLost_DE
+	.4byte Frosthorn_IceHall_Text_Village_DE
+	.4byte Frosthorn_IceHall_Text_Warm_DE
+	.4byte Frosthorn_IceHall_Text_Welcome_DE
+	.4byte Frosthorn_IceHall_Text_Whale_DE
+	.4byte Frosthorn_IceHall_Text_WrongFire_DE
+	.4byte Frosthorn_Snowfield_Text_Bell2_DE
+	.4byte Frosthorn_Snowfield_Text_Bell3_DE
+	.4byte Frosthorn_Snowfield_Text_Delibird_DE
+	.4byte Frosthorn_Snowfield_Text_Fisher_DE
+	.4byte Frosthorn_Snowfield_Text_FisherAfter_DE
+	.4byte Frosthorn_Snowfield_Text_FisherAsk_DE
+	.4byte Frosthorn_Snowfield_Text_FisherDone_DE
+	.4byte Frosthorn_Snowfield_Text_FisherGiant_DE
+	.4byte Frosthorn_Snowfield_Text_FisherNo_DE
+	.4byte Frosthorn_Snowfield_Text_FisherSoup_DE
+	.4byte Frosthorn_Snowfield_Text_FisherWaits_DE
+	.4byte Frosthorn_Snowfield_Text_GretaAfter_DE
+	.4byte Frosthorn_Snowfield_Text_GretaDefeat_DE
+	.4byte Frosthorn_Snowfield_Text_GretaIntro_DE
+	.4byte Frosthorn_Snowfield_Text_Hole_DE
+	.4byte Frosthorn_Snowfield_Text_IvoAfter_DE
+	.4byte Frosthorn_Snowfield_Text_IvoDefeat_DE
+	.4byte Frosthorn_Snowfield_Text_IvoIntro_DE
+	.4byte Frosthorn_Snowfield_Text_LasseAfter_DE
+	.4byte Frosthorn_Snowfield_Text_LasseDefeat_DE
+	.4byte Frosthorn_Snowfield_Text_LasseIntro_DE
+	.4byte Frosthorn_Snowfield_Text_NilsAfter_DE
+	.4byte Frosthorn_Snowfield_Text_NilsDefeat_DE
+	.4byte Frosthorn_Snowfield_Text_NilsIntro_DE
+	.4byte Frosthorn_Snowfield_Text_PoleNew_DE
+	.4byte Frosthorn_Snowfield_Text_PoleOld_DE
+	.4byte Frosthorn_Snowfield_Text_PoleTied_DE
+	.4byte Frosthorn_Snowfield_Text_SignField_DE
+	.4byte Frosthorn_Snowfield_Text_SignFork_DE
+	.4byte Frosthorn_Snowfield_Text_SignLake_DE
+	.4byte Frosthorn_Snowfield_Text_Snorunt_DE
+	.4byte Frosthorn_Snowfield_Text_Spheal_DE
+	.4byte Frosthorn_Snowfield_Text_SphealAway_DE
+	.4byte Frosthorn_Snowfield_Text_SveaAfter_DE
+	.4byte Frosthorn_Snowfield_Text_SveaDefeat_DE
+	.4byte Frosthorn_Snowfield_Text_SveaIntro_DE
+	.4byte Frosthorn_Snowfield_Text_Wall_DE
+	.4byte Frosthorn_Snowfield_Text_WallKnown_DE
+	.4byte Frosthorn_Summit_Text_AlmaAfter_DE
+	.4byte Frosthorn_Summit_Text_AlmaDefeat_DE
+	.4byte Frosthorn_Summit_Text_AlmaIntro_DE
+	.4byte Frosthorn_Summit_Text_Astronomer_DE
+	.4byte Frosthorn_Summit_Text_AstronomerAfter_DE
+	.4byte Frosthorn_Summit_Text_AstronomerDay_DE
+	.4byte Frosthorn_Summit_Text_AstronomerDone_DE
+	.4byte Frosthorn_Summit_Text_AstronomerNight_DE
+	.4byte Frosthorn_Summit_Text_Aurora_DE
+	.4byte Frosthorn_Summit_Text_Bell4_DE
+	.4byte Frosthorn_Summit_Text_Closed_DE
+	.4byte Frosthorn_Summit_Text_Cryogonal_DE
+	.4byte Frosthorn_Summit_Text_EiraGoes_DE
+	.4byte Frosthorn_Summit_Text_EiraHall_DE
+	.4byte Frosthorn_Summit_Text_EiraHere_DE
+	.4byte Frosthorn_Summit_Text_Gate_DE
+	.4byte Frosthorn_Summit_Text_Grunt1After_DE
+	.4byte Frosthorn_Summit_Text_Grunt1Defeat_DE
+	.4byte Frosthorn_Summit_Text_Grunt1Intro_DE
+	.4byte Frosthorn_Summit_Text_Grunt2After_DE
+	.4byte Frosthorn_Summit_Text_Grunt2Defeat_DE
+	.4byte Frosthorn_Summit_Text_Grunt2Intro_DE
+	.4byte Frosthorn_Summit_Text_Machine_DE
+	.4byte Frosthorn_Summit_Text_MachineOff_DE
+	.4byte Frosthorn_Summit_Text_MachineRests_DE
+	.4byte Frosthorn_Summit_Text_Photographer_DE
+	.4byte Frosthorn_Summit_Text_PhotographerAfter_DE
+	.4byte Frosthorn_Summit_Text_PhotographerSoup_DE
+	.4byte Frosthorn_Summit_Text_PoleNew_DE
+	.4byte Frosthorn_Summit_Text_PoleOld_DE
+	.4byte Frosthorn_Summit_Text_PoleTied_DE
+	.4byte Frosthorn_Summit_Text_RunarAfter_DE
+	.4byte Frosthorn_Summit_Text_RunarDefeat_DE
+	.4byte Frosthorn_Summit_Text_RunarIntro_DE
+	.4byte Frosthorn_Summit_Text_SignSummit_DE
+	.4byte Frosthorn_Summit_Text_SolaraAfter_DE
+	.4byte Frosthorn_Summit_Text_SolaraBusy_DE
+	.4byte Frosthorn_Summit_Text_SolaraDefeat_DE
+	.4byte Frosthorn_Summit_Text_SolaraPlan_DE
+	.4byte Frosthorn_Summit_Text_SolaraSees_DE
+	.4byte Frosthorn_Summit_Text_Spheal_DE
+	.4byte Frosthorn_Summit_Text_SphealAway_DE
+	.4byte Frosthorn_Text_AntonAfter_DE
+	.4byte Frosthorn_Text_AntonDefeat_DE
+	.4byte Frosthorn_Text_AntonIntro_DE
+	.4byte Frosthorn_Text_Bell1_DE
+	.4byte Frosthorn_Text_BertaAfter_DE
+	.4byte Frosthorn_Text_BertaDefeat_DE
+	.4byte Frosthorn_Text_BertaIntro_DE
+	.4byte Frosthorn_Text_Coal_DE
+	.4byte Frosthorn_Text_GernotAfter_DE
+	.4byte Frosthorn_Text_GernotDefeat_DE
+	.4byte Frosthorn_Text_GernotIntro_DE
+	.4byte Frosthorn_Text_JetteAfter_DE
+	.4byte Frosthorn_Text_JetteDefeat_DE
+	.4byte Frosthorn_Text_JetteIntro_DE
+	.4byte Frosthorn_Text_Lady_DE
+	.4byte Frosthorn_Text_LadyGone_DE
+	.4byte Frosthorn_Text_LadyTurns_DE
+	.4byte Frosthorn_Text_Logs_DE
+	.4byte Frosthorn_Text_MiloAfter_DE
+	.4byte Frosthorn_Text_MiloDefeat_DE
+	.4byte Frosthorn_Text_MiloIntro_DE
+	.4byte Frosthorn_Text_Runner_DE
+	.4byte Frosthorn_Text_RunnerAfter_DE
+	.4byte Frosthorn_Text_RunnerSoup_DE
+	.4byte Frosthorn_Text_SignFoot_DE
+	.4byte Frosthorn_Text_SignHut_DE
+	.4byte Frosthorn_Text_Sled_DE
+	.4byte Frosthorn_Text_Spheal_DE
+	.4byte Frosthorn_Text_SphealCaught_DE
+	.4byte Frosthorn_Text_Stantler_DE
+	.4byte Frosthorn_Text_Swinub_DE
 	.4byte MatchCall_Text_Mom1_DE
 	.4byte MatchCall_Text_Mom3_DE
 	.4byte Mossgrove_Gym_Text_AnniAfter_DE
@@ -4732,6 +5020,49 @@ CoraliaIsle_SouthBeach_Text_GullGone_DE:
 	.string "Weg ist es! Nach OSTEN, Richtung\n"
 	.string "Leuchtturm, samt Schaufel.$"
 
+CoraliaIsle_SouthBeach_Text_Ice_DE:
+	.string "Fünfunddreißig Jahre auf See, und so\n"
+	.string "etwas habe ich noch nie gesehen. Schau\l"
+	.string "dir das Wasser an! Eis! Mitten im\l"
+	.string "Sommer!\p"
+	.string "Da treiben ARKTIP an meinem Steg\n"
+	.string "vorbei, als hätten sie Urlaub. So kriege\l"
+	.string "ich kein Boot hinaus, das wird\l"
+	.string "zerdrückt wie eine Nuss.\p"
+	.string "Das Eis kommt vom FROSTHORN, dem Berg\n"
+	.string "im Norden der Insel. Am INSELPFAD gibt\l"
+	.string "es einen Tunnel, den JOST von der\l"
+	.string "Bergwacht bewacht. Wenn jemand\l"
+	.string "herausfindet, was da oben los ist,\l"
+	.string "können wir wieder ans Auslaufen\l"
+	.string "denken.$"
+
+CoraliaIsle_SouthBeach_Text_IceGone_DE:
+	.string "{PLAYER}! Es ist weg! Heute Morgen hat\n"
+	.string "es einmal geknackt, dann kam die Sonne\l"
+	.string "heraus, und jede einzelne Scholle ist\l"
+	.string "geschmolzen!\p"
+	.string "Das letzte ARKTIP hat mir sogar\n"
+	.string "gewinkt. Das warst also du, da oben auf\l"
+	.string "dem FROSTHORN? Na dann. Jetzt können\l"
+	.string "wir über deine große Reise reden!$"
+
+CoraliaIsle_SouthBeach_Text_IceMelts_DE:
+	.string "Die Schollen werden kleiner! Da oben\n"
+	.string "hat sich wohl etwas beruhigt, was?\l"
+	.string "Aber es dauert noch, bis die letzte\l"
+	.string "geschmolzen ist.\p"
+	.string "Schau dir bis dahin FIRNHEIM an. Dort\n"
+	.string "gibt es eine ARENA und das beste Bad\l"
+	.string "der Insel. Mein Rücken kann ein Lied\l"
+	.string "davon singen.$"
+
+CoraliaIsle_SouthBeach_Text_IceStill_DE:
+	.string "Eis, Eis, nichts als Eis. Warst du schon\n"
+	.string "auf dem FROSTHORN? Der Tunnel ist am\l"
+	.string "INSELPFAD, im Norden der großen\l"
+	.string "Lichtung.$"
+
 CoraliaIsle_SouthBeach_Text_Krabby1_DE:
 	.string "{TM_NAME}KRABBY: Kuki, kuki!\p"
 	.string "Es hebt die Scheren und macht\n"
@@ -5395,6 +5726,38 @@ CoraliaIsle_Trail_Text_JonasIntro_DE:
 	.string "Halt! Das ist mein Wald!\p"
 	.string "…Also, wenigstens bis zu dem Baum da.$"
 
+CoraliaIsle_Trail_Text_Jost_DE:
+	.string "Halt, keinen Schritt weiter! Hinter\n"
+	.string "diesem Tunnel liegt das FROSTHORN, und\l"
+	.string "da oben tobt seit Tagen ein\l"
+	.string "Schneesturm.\p"
+	.string "Ich bin JOST von der Bergwacht.\n"
+	.string "Solange ich nicht weiß, was mit dem\l"
+	.string "Wetter los ist, kommt hier niemand\l"
+	.string "durch. Komm wieder, wenn der\l"
+	.string "Leuchtturm unten an der Küste wieder\l"
+	.string "richtig leuchtet. Ohne sein Licht finde\l"
+	.string "ich da oben nicht mal meine eigenen\l"
+	.string "Füße.$"
+
+CoraliaIsle_Trail_Text_JostMachop_DE:
+	.string "MACHOLLO: Ma-chollo!\p"
+	.string "Es trägt ein rotes Kreuz auf der Brust\n"
+	.string "und macht ein sehr ernstes Gesicht.$"
+
+CoraliaIsle_Trail_Text_JostOpens_DE:
+	.string "Du hast den Leuchtturm von TEAM LICHT\n"
+	.string "zurückgeholt? Dann bist du genau die\l"
+	.string "Hilfe, die ich brauche!\p"
+	.string "Erst spielt das Licht im Turm verrückt,\n"
+	.string "dann das FROSTHORN. Das ist kein Zufall.\l"
+	.string "Da oben bricht Eis ab und treibt bis\l"
+	.string "hinunter zum Steg!\p"
+	.string "EIRA wartet auf halber Höhe in der\n"
+	.string "BERGHÜTTE. Ich gehe schon vor und\l"
+	.string "halte das Feuer am Brennen. Zieh dir\l"
+	.string "was Warmes an!$"
+
 CoraliaIsle_Trail_Text_LeonieAfter_DE:
 	.string "Iss nie Pilze, die du nicht kennst!\n"
 	.string "Meiner war ein KNILZ. Es fand das gar\l"
@@ -5477,6 +5840,13 @@ CoraliaIsle_Trail_Text_SignMossgrove_DE:
 	.string "INSELPFAD\p"
 	.string "OSTEN: MOOSHAIN\p"
 	.string "SÜDEN: INSEL CORALIA$"
+
+CoraliaIsle_Trail_Text_SignTunnel_DE:
+	.string "FROSTHORN-TUNNEL\p"
+	.string "NORDEN: FROSTHORN, BERGHÜTTE,\n"
+	.string "FIRNHEIM\p"
+	.string "Auf dem Rückweg bitte den Schnee von\n"
+	.string "den Stiefeln klopfen.$"
 
 CoraliaIsle_Trail_Text_SkittyGoes_DE:
 	.string "{TM_NAME}ENECO: Miau!\p"
@@ -5720,6 +6090,1499 @@ CoraliaIsle_WestBeach_Text_ThiefSand_DE:
 CoraliaIsle_WestBeach_Text_Tuber_DE:
 	.string "Diese Burg ist nur aus Sand. Ich habe\n"
 	.string "sie zweimal gefragt!$"
+
+Firnheim_BathHouse_Text_Bench_DE:
+	.string "Warme Handtücher, zu kleinen SEEMOPS\n"
+	.string "gefaltet.$"
+
+Firnheim_BathHouse_Text_BertholdAfter_DE:
+	.string "Ab heute badest du hier umsonst. Ein\n"
+	.string "Leben lang! So ist es Brauch.$"
+
+Firnheim_BathHouse_Text_BertholdAsk_DE:
+	.string "Du trägst den NORDLICHT-ORDEN!\n"
+	.string "Endlich jemand, der Hitze verträgt!\p"
+	.string "Seit elf Jahren hat mich am Rand dieses\n"
+	.string "Beckens niemand besiegt. Traust du\l"
+	.string "dich?$"
+
+Firnheim_BathHouse_Text_BertholdBegin_DE:
+	.string "Dann Handtücher weg und Dampf an!$"
+
+Firnheim_BathHouse_Text_BertholdDefeat_DE:
+	.string "Du hast mich ausgespült!$"
+
+Firnheim_BathHouse_Text_BertholdNo_DE:
+	.string "Keine Eile. Das Wasser wird ja nicht\n"
+	.string "kalt.$"
+
+Firnheim_BathHouse_Text_BertholdNotYet_DE:
+	.string "Willkommen im WARMEN FUSS! Ich bin\n"
+	.string "BERTHOLD, der Bademeister. Das Wasser\l"
+	.string "hat 41 Grad, und ich auch.\p"
+	.string "Ich kämpfe übrigens. Aber nur gegen\n"
+	.string "Leute, die EINAR besiegt haben.\l"
+	.string "Umsonst heize ich nicht ein.$"
+
+Firnheim_BathHouse_Text_BertholdPrize_DE:
+	.string "Elf Jahre! Und dann kommst du und\n"
+	.string "ziehst mir einfach den Stöpsel.\l"
+	.string "Wunderbar!\p"
+	.string "Das ist meine Weste aus der Zeit, als\n"
+	.string "ich noch gerungen habe. Mir passt sie\l"
+	.string "nicht mehr. Zu viel Suppe.$"
+
+Firnheim_BathHouse_Text_GotScarf_DE:
+	.string "{PLAYER} erhält einen roten SCHAL!$"
+
+Firnheim_BathHouse_Text_Old_DE:
+	.string "Komm rein, das Wasser ist herrlich! Ich\n"
+	.string "bin im Frühling hineingegangen. Welchen\l"
+	.string "Monat haben wir jetzt?$"
+
+Firnheim_BathHouse_Text_ScarfGive_DE:
+	.string "Ein Schal für einen Schneemann? Aber\n"
+	.string "sicher! Der rote hier hängt seit drei\l"
+	.string "Jahren am Haken. Es wird Zeit, dass er\l"
+	.string "mal an die frische Luft kommt.$"
+
+Firnheim_BathHouse_Text_ScarfTalk_DE:
+	.string "Jeden Tag lässt hier jemand etwas\n"
+	.string "liegen. Socken, Mützen, einmal sogar\l"
+	.string "einen Ehemann.$"
+
+Firnheim_BathHouse_Text_Slowpoke_DE:
+	.string "FLEGMON ist seit gestern im Wasser. Es\n"
+	.string "hat es noch nicht gemerkt.$"
+
+Firnheim_BathHouse_Text_Swimmer_DE:
+	.string "Ich trainiere fürs\n"
+	.string "Festland-Schwimmen. Hier. Immer hin\l"
+	.string "und her. Ist viel wärmer.$"
+
+Firnheim_BathHouse_Text_Water_DE:
+	.string "Das Wasser dampft. Es duftet nach\n"
+	.string "Fichtennadeln. Willst du mit deinem\l"
+	.string "ganzen Team baden?$"
+
+Firnheim_BathHouse_Text_WaterRested_DE:
+	.string "Alle sind sauber, warm und wieder\n"
+	.string "topfit!$"
+
+Firnheim_Gym_Text_BadgeInfo_DE:
+	.string "Der NORDLICHT-ORDEN. Im Dunkeln\n"
+	.string "leuchtet er in allen Farben, die ich da\l"
+	.string "oben gesehen habe.\p"
+	.string "Mit ihm darfst du außerhalb von\n"
+	.string "Kämpfen BLITZ einsetzen. Das bringt\l"
+	.string "Licht in jede Höhle. Und jetzt muss\l"
+	.string "auch niemand mehr Angst vor meinem\l"
+	.string "Boden haben.$"
+
+Firnheim_Gym_Text_Crystal_DE:
+	.string "Ein mannshoher Kristall. Er knistert,\n"
+	.string "wenn man ihm nahe kommt.$"
+
+Firnheim_Gym_Text_EinarAfter_DE:
+	.string "Zwei Orden von unserer Insel. Der\n"
+	.string "nächste wartet auf dem Festland, weit\l"
+	.string "weg von hier.\p"
+	.string "Aber wenn du nachts nach oben schaust,\n"
+	.string "egal, wo du bist: Es ist derselbe\l"
+	.string "Himmel. Grüß ihn von mir.$"
+
+Firnheim_Gym_Text_EinarDefeat_DE:
+	.string "So hell… und so still. Genau wie da oben!$"
+
+Firnheim_Gym_Text_EinarIntro_DE:
+	.string "…Hast du es letzte Nacht gesehen? Grün\n"
+	.string "mit einem violetten Rand. Da wusste\l"
+	.string "ich sofort, dass jemand kommt.\p"
+	.string "Meine Schwester sagt, du hast vor\n"
+	.string "FIRNONTOR gestanden und nicht\l"
+	.string "gewackelt. Sie sagt, ich soll mich in\l"
+	.string "Acht nehmen. Das hat sie noch nie\l"
+	.string "gesagt.\p"
+	.string "Ich bin EINAR. Das Nordlicht ist nur ein\n"
+	.string "Blitz, der sich Zeit lässt. Meine\l"
+	.string "POKéMON sind von der anderen Sorte.\l"
+	.string "Schau genau hin, sonst verpasst du es!$"
+
+Firnheim_Gym_Text_EmilAfter_DE:
+	.string "Immer erst den ganzen Weg anschauen\n"
+	.string "und dann losgehen. Ich gehe immer erst\l"
+	.string "los.$"
+
+Firnheim_Gym_Text_EmilDefeat_DE:
+	.string "Achtmal.$"
+
+Firnheim_Gym_Text_EmilIntro_DE:
+	.string "Bzzt! Hast du auch eine gewischt\n"
+	.string "bekommen? Ich schon! Heute siebenmal!$"
+
+Firnheim_Gym_Text_ExplainTM_DE:
+	.string "TM34 enthält STROMSTOSS. Dein\n"
+	.string "POKéMON hüllt sich in Blitze und rennt\l"
+	.string "los. Ein bisschen tut es auch dem weh,\l"
+	.string "der rennt.\p"
+	.string "Mut kostet immer etwas. Aber das\n"
+	.string "weißt du ja längst.$"
+
+Firnheim_Gym_Text_FalkAfter_DE:
+	.string "Das ganze Dorf bekommt seinen Strom\n"
+	.string "aus dieser ARENA. Wenn EINAR niest,\l"
+	.string "flackern die Lampen.$"
+
+Firnheim_Gym_Text_FalkDefeat_DE:
+	.string "Kurzschluss…$"
+
+Firnheim_Gym_Text_FalkIntro_DE:
+	.string "Ich prüfe hier die Leitungen. Deine\n"
+	.string "scheint etwas locker zu sein. Machen\l"
+	.string "wir mal einen Test!$"
+
+Firnheim_Gym_Text_GotBadge_DE:
+	.string "{PLAYER} erhält von EINAR den\n"
+	.string "NORDLICHT-ORDEN.$"
+
+Firnheim_Gym_Text_Guide_DE:
+	.string "He, zukünftiger CHAMP! Willkommen in\n"
+	.string "der ARENA von FIRNHEIM! Vorsicht mit\l"
+	.string "dem Boden!\p"
+	.string "Unter den Glasplatten fließt Strom. Leg\n"
+	.string "vor jedem Feld den Schalter um, dann\l"
+	.string "leuchtet kurz der sichere Weg auf.\l"
+	.string "Merk ihn dir und lauf los!\p"
+	.string "EINAR setzt auf ELEKTRO-POKéMON.\n"
+	.string "BODEN ist dagegen immun, und nichts\l"
+	.string "ist schneller als sein VOLTENSO.$"
+
+Firnheim_Gym_Text_GuideAfter_DE:
+	.string "Dir stehen immer noch die Haare zu\n"
+	.string "Berge, zukünftiger CHAMP! Aber der\l"
+	.string "NORDLICHT-ORDEN steht dir gut!$"
+
+Firnheim_Gym_Text_JuleAfter_DE:
+	.string "Mal den Weg mit dem Finger in die Luft,\n"
+	.string "solange er leuchtet. Das hilft!$"
+
+Firnheim_Gym_Text_JuleDefeat_DE:
+	.string "Peng!$"
+
+Firnheim_Gym_Text_JuleIntro_DE:
+	.string "Reibt man einen Ballon an den Haaren,\n"
+	.string "klebt er an der Decke. Reibt man sich an\l"
+	.string "mir, klebt man selbst dort!$"
+
+Firnheim_Gym_Text_SmillaAfter_DE:
+	.string "EINARS VOLTENSO ist schnell. Wenn du\n"
+	.string "den Donner hörst, ist es schon vorbei.$"
+
+Firnheim_Gym_Text_SmillaDefeat_DE:
+	.string "Jetzt gehen bei mir die Lichter aus…$"
+
+Firnheim_Gym_Text_SmillaIntro_DE:
+	.string "Das ist das letzte Feld vor EINAR, und\n"
+	.string "ich bin der letzte Kampf davor. Ich\l"
+	.string "stehe hier nicht zur Dekoration!$"
+
+Firnheim_Gym_Text_Statue_DE:
+	.string "ARENA VON FIRNHEIM\p"
+	.string "LEITUNG: EINAR\p"
+	.string "“Der Blitz im Schnee.”$"
+
+Firnheim_Gym_Text_StatueBeaten_DE:
+	.string "ARENA VON FIRNHEIM\p"
+	.string "LEITUNG: EINAR\p"
+	.string "SIEGREICHE TRAINER:\n"
+	.string "{PLAYER}$"
+
+Firnheim_Gym_Text_Switch_DE:
+	.string "Ein großer Schalter. “SCHAUEN. MERKEN.\n"
+	.string "GEHEN.”, steht darüber.\p"
+	.string "Umlegen?$"
+
+Firnheim_Gym_Text_SwitchRests_DE:
+	.string "Der Strom ist aus. Alle Platten\n"
+	.string "leuchten friedlich.$"
+
+Firnheim_Gym_Text_TakeThis_DE:
+	.string "Nimm das auch noch. Es ist laut. Aber\n"
+	.string "manchmal muss man laut sein.$"
+
+Firnheim_House1_Text_Fire_DE:
+	.string "Über dem Feuer hängt ein Eisentopf.\n"
+	.string "Darin blubbert etwas, das nach Zimt\l"
+	.string "duftet.$"
+
+Firnheim_House1_Text_Granny_DE:
+	.string "Seit dem Sturm ist mein Schlitten\n"
+	.string "stumm. Alle vier Glöckchen sind\l"
+	.string "abgerissen, und der Wind hat sie über\l"
+	.string "den ganzen Berg verstreut!\p"
+	.string "Ohne Glöckchen keine Schlittenfahrt.\n"
+	.string "Ohne Schlittenfahrt kein Winterfest.\l"
+	.string "Würdest du sie suchen?$"
+
+Firnheim_House1_Text_GrannyAfter_DE:
+	.string "Am Abend des Winterfests fahren wir\n"
+	.string "einmal ums ganze Dorf. Du sitzt vorn!$"
+
+Firnheim_House1_Text_GrannyDone_DE:
+	.string "Kling, klang, kling, klong! Alle vier! Das\n"
+	.string "letzte war schon immer ein bisschen\l"
+	.string "verstimmt. Daran erkenne ich es!\p"
+	.string "Diese Klaue hat mein Mann auf unserer\n"
+	.string "allerersten Schlittenfahrt gefunden.\l"
+	.string "Sie soll noch mal die Welt sehen, mit\l"
+	.string "dir.$"
+
+Firnheim_House1_Text_GrannyNo_DE:
+	.string "Na, dann klingle ich eben mit zwei\n"
+	.string "Löffeln.$"
+
+Firnheim_House1_Text_GrannyThanks_DE:
+	.string "Du bist ein Schatz! Eins am HANG, zwei\n"
+	.string "auf dem SCHNEEFELD und eins auf dem\l"
+	.string "GIPFEL. Ich höre sie, wenn der Wind\l"
+	.string "richtig steht.$"
+
+Firnheim_House1_Text_GrannyWaits_DE:
+	.string "Glöckchen, die noch fehlen: {STR_VAR_1}.\p"
+	.string "Eins war am HANG, zwei auf dem\n"
+	.string "SCHNEEFELD, eins auf dem GIPFEL.$"
+
+Firnheim_House1_Text_Swinub_DE:
+	.string "QUIEKEL: Quiek!\p"
+	.string "Es zieht den Schlitten. Zumindest\n"
+	.string "glaubt es das.$"
+
+Firnheim_House2_Text_Books_DE:
+	.string "“SEEMOPS von A bis Z”. Nur die Seite mit\n"
+	.string "“R wie ROLLEN” wurde gelesen. Sehr oft.$"
+
+Firnheim_House2_Text_Father_DE:
+	.string "Ich habe einen Zaun gebaut, ein Tor und\n"
+	.string "eine Mauer. Es rollt über alles drüber.\l"
+	.string "Ich habe aufgegeben.$"
+
+Firnheim_House2_Text_Girl_DE:
+	.string "KUGEL ist weg! Mein SEEMOPS! Ich\n"
+	.string "wollte ihm nur den GIPFEL zeigen. Dann\l"
+	.string "hat es gesehen, wie steil es da ist…\p"
+	.string "Es liebt das Rollen! Kannst du es mir\n"
+	.string "zurückbringen?$"
+
+Firnheim_House2_Text_GirlAfter_DE:
+	.string "KUGEL schläft jetzt unter meinem Bett.\n"
+	.string "Wenn es schnarcht, brummt das ganze\l"
+	.string "Haus.$"
+
+Firnheim_House2_Text_GirlDone_DE:
+	.string "KUGEL! Da bist du ja! Und immer noch\n"
+	.string "ganz rund!\p"
+	.string "Diese Kralle hat es mitgebracht. Es\n"
+	.string "bringt immer etwas mit. Letztes Mal\l"
+	.string "war es ein Baum!$"
+
+Firnheim_House2_Text_GirlNo_DE:
+	.string "Aber dann rollt es ins Meer!$"
+
+Firnheim_House2_Text_GirlThanks_DE:
+	.string "Danke! Es muss noch auf dem GIPFEL\n"
+	.string "sein. Es trägt eine rote Schleife. Und\l"
+	.string "pass auf, es hält alles für ein Spiel!$"
+
+Firnheim_House2_Text_GirlWaits_DE:
+	.string "Erst der GIPFEL, dann das SCHNEEFELD,\n"
+	.string "dann der HANG, das ist seine\l"
+	.string "Lieblingsstrecke. Hast du es gefunden?$"
+
+Firnheim_House3_Text_Fire_DE:
+	.string "Das Feuer ist bis auf die rote Glut\n"
+	.string "heruntergebrannt. Hier wurden schon\l"
+	.string "viele Geschichten erzählt.$"
+
+Firnheim_House3_Text_Grandson_DE:
+	.string "Opa erzählt die Geschichte jeden Abend.\n"
+	.string "Jedes Mal liegt darin ein bisschen mehr\l"
+	.string "Schnee.$"
+
+Firnheim_House3_Text_Hunter_DE:
+	.string "Setz dich und hör zu. Vor sechzig\n"
+	.string "Jahren habe ich mich am HANG\l"
+	.string "verlaufen. Alles war weiß. Da hörte ich\l"
+	.string "jemanden singen.\p"
+	.string "Eine Frau in Weiß ging vor mir her, den\n"
+	.string "ganzen Weg bis nach Hause. Ihr Gesicht\l"
+	.string "habe ich nie gesehen. Und jetzt heißt\l"
+	.string "es, man hat sie wieder gesehen,\l"
+	.string "zwischen den Bäumen im Westen vom\l"
+	.string "HANG, wo der Schnee anfängt.\p"
+	.string "Meine Beine tragen mich nicht mehr so\n"
+	.string "weit. Würdest du nachsehen?$"
+
+Firnheim_House3_Text_HunterAfter_DE:
+	.string "Der letzte Ton geht nach oben, oder?\n"
+	.string "Nicht nach unten. Das dachte ich mir\l"
+	.string "immer. Gut so. Dann ist es ein\l"
+	.string "fröhliches Lied.$"
+
+Firnheim_House3_Text_HunterDone_DE:
+	.string "Ein FROSDEDJE… Das war es also. All die\n"
+	.string "Jahre dachte ich, ich hätte es nur\l"
+	.string "geträumt.\p"
+	.string "Diesen Stein hatte ich damals plötzlich\n"
+	.string "in der Manteltasche. Ich wusste nie,\l"
+	.string "warum. Vielleicht war er die ganze Zeit\l"
+	.string "für dich bestimmt.$"
+
+Firnheim_House3_Text_HunterNo_DE:
+	.string "Einem alten Mann glaubt ja keiner. Ich\n"
+	.string "verstehe schon.$"
+
+Firnheim_House3_Text_HunterThanks_DE:
+	.string "Wenn du sie triffst, sag ihr… Nein. Hör\n"
+	.string "dir einfach das Lied an. Und dann erzähl\l"
+	.string "mir, wie es ausgeht.$"
+
+Firnheim_House3_Text_HunterWaits_DE:
+	.string "Im Westen vom HANG, wo der Schnee\n"
+	.string "anfängt. Du erkennst das Lied, wenn du\l"
+	.string "es hörst.$"
+
+Firnheim_House4_Text_Books_DE:
+	.string "“Die achtzehn Totems von ETERNIA”. Bei\n"
+	.string "EIS hat jemand danebengeschrieben:\l"
+	.string "“das beste”. Darunter steht in anderer\l"
+	.string "Schrift: “STIMMT NICHT! S.”$"
+
+Firnheim_House4_Text_Eira_DE:
+	.string "Da bist du ja! Ich war zwei Stunden im\n"
+	.string "Badehaus. Schau, meine Finger sind ganz\l"
+	.string "schrumpelig!\p"
+	.string "Mein kleiner Bruder wartet in der ARENA\n"
+	.string "auf dich. Verrat ihm nicht, dass ich ihn\l"
+	.string "kleiner Bruder nenne. Komm, ich\l"
+	.string "kümmere mich um dein Team.$"
+
+Firnheim_House4_Text_EiraBadge_DE:
+	.string "Du hast EINAR besiegt? Ha! Dann muss\n"
+	.string "er jetzt einen Monat lang abwaschen.\l"
+	.string "So war es gewettet.\p"
+	.string "FIRNONTOR schläft übrigens tief und\n"
+	.string "fest. Ich habe ihm von dir erzählt. Halt\l"
+	.string "still, ich heile dein Team.$"
+
+Firnheim_House4_Text_Weaver_DE:
+	.string "EIRA redet mit FIRNONTOR, EINAR redet\n"
+	.string "mit dem Nordlicht. Beim Abendessen\l"
+	.string "redet keiner. Sehr erholsam.$"
+
+Firnheim_Mart_Text_Barrel_DE:
+	.string "Ein Fass mit eingelegtem Fisch. Du\n"
+	.string "machst den Deckel wieder zu. Schnell.$"
+
+Firnheim_Mart_Text_Beauty_DE:
+	.string "Ich bin nur wegen der Hautcreme mit\n"
+	.string "Schneealgen hier. Die kribbelt so schön!$"
+
+Firnheim_Mart_Text_Camper_DE:
+	.string "FINSTERBÄLLE sind nachts und in Höhlen\n"
+	.string "am besten. Und im Winter ist es hier\l"
+	.string "oben fast immer dunkel!$"
+
+Firnheim_Mart_Text_Shelf_DE:
+	.string "Handschuhe, EISHEILER, Wärmflaschen.\n"
+	.string "Und eine leere Stelle, wo früher die\l"
+	.string "Kekse lagen.$"
+
+Firnheim_Mart_Text_TmSeller_DE:
+	.string "Blitz, Eis und ein bisschen Magie! Diese\n"
+	.string "TMs wurden unter dem Nordlicht\l"
+	.string "geschrieben.$"
+
+Firnheim_PokemonCenter_1F_Text_Fireplace_DE:
+	.string "Am Feuer trocknen elf Paar Handschuhe.\n"
+	.string "Und ein einzelner.$"
+
+Firnheim_PokemonCenter_1F_Text_Knitter_DE:
+	.string "Ich stricke Socken für POKéMON.\n"
+	.string "VOLTENSO braucht vier, FIRNONTOR gar\l"
+	.string "keine. Das ist einfach!$"
+
+Firnheim_PokemonCenter_1F_Text_Warmer_DE:
+	.string "Nur noch fünf Minuten. Das sage ich\n"
+	.string "seit dem Frühstück.$"
+
+Firnheim_Text_ArenaGuide_DE:
+	.string "Die zweite ARENA der Insel! EINAR siegt\n"
+	.string "mit Blitzen. Im Schnee! Damit rechnet\l"
+	.string "keiner.\p"
+	.string "BODEN-POKéMON wären eine gute Idee.\n"
+	.string "Oder ein Paar sehr dicke Gummistiefel.$"
+
+Firnheim_Text_ArenaGuideAfter_DE:
+	.string "Der NORDLICHT-ORDEN! Er leuchtet im\n"
+	.string "Dunkeln. Praktisch, wenn man nachts\l"
+	.string "mal raus muss!$"
+
+Firnheim_Text_Bather_DE:
+	.string "Erst ins heiße Wasser, dann in den\n"
+	.string "kalten Schnee, dann wieder ins heiße\l"
+	.string "Wasser. Ich bin 94. Noch Fragen?$"
+
+Firnheim_Text_Elder_DE:
+	.string "Ein Gast! Ein richtiger Gast! Der erste,\n"
+	.string "seit der Sturm angefangen hat!\p"
+	.string "Eine ganze Woche lang kam keiner rein\n"
+	.string "und keiner raus. Wir haben nur noch von\l"
+	.string "Keksen gelebt. Hier, nimm welche.\l"
+	.string "BITTE.$"
+
+Firnheim_Text_ElderAfter_DE:
+	.string "FIRNHEIM ist älter als der Leuchtturm.\n"
+	.string "Unsere Großeltern haben es um die\l"
+	.string "warme Quelle herum gebaut, und dann\l"
+	.string "wollte niemand mehr weg.\p"
+	.string "Du wirst verstehen, warum, wenn du\n"
+	.string "erst mal im Badehaus warst.$"
+
+Firnheim_Text_LinneaAfter_DE:
+	.string "Du bist so stark geworden… Auf dem\n"
+	.string "Weg hier herauf dachte ich: Wenn ich\l"
+	.string "schnell genug renne, hole ich dich ein.\l"
+	.string "Aber du bist immer schon einen Berg\l"
+	.string "weiter.\p"
+	.string "Das ist in Ordnung, weißt du. Irgendwer\n"
+	.string "muss mir ja zeigen, wo es langgeht.$"
+
+Firnheim_Text_LinneaBattle_DE:
+	.string "Und jetzt muss mir warm werden. Du\n"
+	.string "weißt ja, wie das am besten geht, oder?\p"
+	.string "Zeig mir, was du hier oben gelernt hast!$"
+
+Firnheim_Text_LinneaBye_DE:
+	.string "Das Eis am Steg ist übrigens fast weg!\n"
+	.string "Der Seemann will mit dir über deine\l"
+	.string "Reise reden.\p"
+	.string "Wer zuletzt unten ist, muss den\n"
+	.string "Schlitten wieder hochtragen! Auf die\l"
+	.string "Plätze, fertig…$"
+
+Firnheim_Text_LinneaCold_DE:
+	.string "Ich habe jede einzelne Sekunde von\n"
+	.string "deinem Kampf gegen EINAR gesehen. Und\l"
+	.string "dabei ist mir die Nase an der Scheibe\l"
+	.string "festgefroren. Aua.\p"
+	.string "Der Seemann hat mir verraten, wo du\n"
+	.string "steckst. Eis im Sommer, ein tobendes\l"
+	.string "Totem, und du sagst mir kein Wort?! Wir\l"
+	.string "wollten doch alles zusammen machen!\p"
+	.string "Aber erst mal braucht dein Team eine\n"
+	.string "Pause.$"
+
+Firnheim_Text_LinneaCorvin_DE:
+	.string "CORVIN wollte auch mitkommen. Bis zum\n"
+	.string "Tunnel hat er es geschafft, dann\l"
+	.string "meinte er, seine Notizen werden nass.\l"
+	.string "Ich glaube, er hat einfach Angst\l"
+	.string "auszurutschen.\p"
+	.string "Oh, das hätte ich fast vergessen! Ich\n"
+	.string "habe dir etwas von zu Hause\l"
+	.string "mitgebracht. Heute Morgen war es noch\l"
+	.string "heiß.$"
+
+Firnheim_Text_LinneaDefeat_DE:
+	.string "Jetzt ist mir warm! Viel zu warm!$"
+
+Firnheim_Text_LinneaHey_DE:
+	.string "HEY! {PLAYER}! Hier oben! Nein, hier\n"
+	.string "unten! Ich stand die ganze Zeit\l"
+	.string "draußen am Fenster!$"
+
+Firnheim_Text_Shoveler_DE:
+	.string "Ich schaufle den Schnee von links nach\n"
+	.string "rechts. Dann schneit es, und ich\l"
+	.string "schaufle ihn von rechts nach links.\l"
+	.string "Langweilig wird es nie!$"
+
+Firnheim_Text_SignArena_DE:
+	.string "ARENA VON FIRNHEIM\p"
+	.string "LEITUNG: EINAR\p"
+	.string "“Der Blitz im Schnee.”$"
+
+Firnheim_Text_SignBath_DE:
+	.string "BADEHAUS “ZUM WARMEN FUSS”\p"
+	.string "Bademeister: BERTHOLD$"
+
+Firnheim_Text_SignTown_DE:
+	.string "FIRNHEIM, das Dorf unter dem Nordlicht\p"
+	.string "“Draußen kalt, drinnen warm.”$"
+
+Firnheim_Text_Skater_DE:
+	.string "Ich kann eine dreifache Drehung! Nicht\n"
+	.string "mit Absicht, aber ich kann sie!$"
+
+Firnheim_Text_Snom_DE:
+	.string "SNOMNOM: …\p"
+	.string "Es isst Schnee. Ganz, ganz langsam.$"
+
+Firnheim_Text_Snover_DE:
+	.string "SHNEBEDECK: Shneee…\p"
+	.string "Kinder haben Papiersterne an ihm\n"
+	.string "aufgehängt. Es gibt sich große Mühe,\l"
+	.string "stillzuhalten.$"
+
+Firnheim_Text_SnowBoy_DE:
+	.string "Ich habe den größten Schneemann der\n"
+	.string "Welt gebaut! Aber er sieht nichts. Und\l"
+	.string "er riecht nichts. Und ihm ist kalt!\p"
+	.string "Er braucht eine Nase, zwei Augen und\n"
+	.string "einen Schal. Hilfst du mir?$"
+
+Firnheim_Text_SnowBoyAfter_DE:
+	.string "Nachts passt ROLF auf das Dorf auf.\n"
+	.string "Heute Morgen stand er ein Stückchen\l"
+	.string "weiter links. Ehrlich!$"
+
+Firnheim_Text_SnowBoyDone_DE:
+	.string "Eine Nase! Augen! Und so ein toller\n"
+	.string "Schal! Guck mal, ROLF, das ist {PLAYER}!\l"
+	.string "Er lächelt!\p"
+	.string "Das habe ich beim Bauen im Schnee\n"
+	.string "gefunden. Für ROLF ist es viel zu kalt.\l"
+	.string "Willst du es haben?$"
+
+Firnheim_Text_SnowBoyNo_DE:
+	.string "Dann bleibt er eben blind. Armer ROLF.$"
+
+Firnheim_Text_SnowBoyThanks_DE:
+	.string "Hurra! In der Küche der HÜTTE gibt es\n"
+	.string "Karotten. Die Kohlen habe ich am HANG\l"
+	.string "verloren. Und im Badehaus vergisst\l"
+	.string "immer jemand einen Schal!$"
+
+Firnheim_Text_SnowBoyWaits_DE:
+	.string "Sachen, die ROLF noch braucht:\n"
+	.string "{STR_VAR_1}!\p"
+	.string "Nase: HÜTTE. Augen: HANG. Schal:\n"
+	.string "Badehaus!$"
+
+Firnheim_Text_Snowman_DE:
+	.string "Ein riesiger Schneemann ohne Gesicht.\n"
+	.string "Er wirkt ein bisschen einsam.$"
+
+Firnheim_Text_Snowman2_DE:
+	.string "Ein kleiner Schneemann mit einem\n"
+	.string "Kochtopf auf dem Kopf. “NICHT ESSEN”,\l"
+	.string "steht auf einem Schild.$"
+
+Firnheim_Text_SnowmanDone_DE:
+	.string "ROLF, der größte Schneemann der Welt!\n"
+	.string "Er hat eine Karotte, Kohleaugen und\l"
+	.string "einen roten Schal. Und er lächelt dich\l"
+	.string "an.$"
+
+Firnheim_Text_Spring_DE:
+	.string "Mitten im Schnee dampft eine heiße\n"
+	.string "Quelle. Willst du kurz die Füße\l"
+	.string "hineinhalten?$"
+
+Firnheim_Text_SpringRested_DE:
+	.string "Aaah… Deinem ganzen Team geht es\n"
+	.string "wieder wunderbar!$"
+
+Firnheim_Text_Walker_DE:
+	.string "Über unseren Dächern ist das Nordlicht\n"
+	.string "am hellsten. Wer darunter geboren wird,\l"
+	.string "bekommt nie kalte Füße, heißt es.$"
+
+Frosthorn_Hut_Text_Carrot_DE:
+	.string "Eine Karotte? Für einen Schneemann?\n"
+	.string "Hör mal, Karotten gehören in die SUPPE!\p"
+	.string "…Er hat gar keine Nase? Oh. Na, das ist\n"
+	.string "natürlich etwas anderes. Hier.$"
+
+Frosthorn_Hut_Text_EiraAsk_DE:
+	.string "Also zeig mir, wie du im Sturm stehst!\n"
+	.string "Ein Kampf gegen meine EIS-POKéMON.\l"
+	.string "Bist du bereit?$"
+
+Frosthorn_Hut_Text_EiraBegin_DE:
+	.string "Dann halt deine Mütze fest!$"
+
+Frosthorn_Hut_Text_EiraDefeat_DE:
+	.string "Du hast nicht mal gewackelt!$"
+
+Frosthorn_Hut_Text_EiraHello_DE:
+	.string "Schnell, Tür zu! …Oh, du bist ganz allein\n"
+	.string "bis hier heraufgekommen? Respekt.\p"
+	.string "Ich bin EIRA. JOST hat mir von dir und\n"
+	.string "dem Leuchtturm erzählt.$"
+
+Frosthorn_Hut_Text_EiraNo_DE:
+	.string "Wärm dich erst mal auf. Die Suppe ist\n"
+	.string "gut. Das Feuer auch.$"
+
+Frosthorn_Hut_Text_EiraPassed_DE:
+	.string "Damit ist das geklärt. Du fällst nicht\n"
+	.string "um. Nicht mal, wenn ich schubse.\p"
+	.string "Kommt her, ans Feuer, ihr alle.$"
+
+Frosthorn_Hut_Text_EiraSummit_DE:
+	.string "Weiße Mäntel? Dann kennst du sie\n"
+	.string "besser als ich, {PLAYER}.\p"
+	.string "Geh zum Gipfel, über das SCHNEEFELD\n"
+	.string "und im Norden die Treppe hinauf. Ich\l"
+	.string "packe meine Ausrüstung und komme\l"
+	.string "nach!$"
+
+Frosthorn_Hut_Text_EiraTotem_DE:
+	.string "Du hast SILVANs Prüfung im BLÜTENWALD\n"
+	.string "bestanden, stimmt es? Er und ich, wir\l"
+	.string "haben denselben Beruf. Er hütet das\l"
+	.string "Totem der PFLANZEN, ich hüte das Totem\l"
+	.string "des EISES.\p"
+	.string "SILVAN erzählt gern, auf der Insel gäbe\n"
+	.string "es nur ein einziges Totem. Er ist immer\l"
+	.string "noch beleidigt, weil meins größer ist.$"
+
+Frosthorn_Hut_Text_EiraWaits_DE:
+	.string "Über das SCHNEEFELD und im Norden die\n"
+	.string "Treppe hinauf, so kommst du zum\l"
+	.string "Gipfel.\p"
+	.string "Ich suche noch meinen zweiten\n"
+	.string "Handschuh. Wärm dich solange auf!$"
+
+Frosthorn_Hut_Text_EiraWhy_DE:
+	.string "Mein Totem ist FIRNONTOR. Es lebt in\n"
+	.string "der EISHALLE unter dem Gipfel, und\l"
+	.string "normalerweise ist es ruhig wie ein\l"
+	.string "Gletscher. Aber seit einer Woche tobt\l"
+	.string "es. Sturm, Treibeis, und der Weg nach\l"
+	.string "FIRNHEIM ist versperrt!\p"
+	.string "Irgendetwas da oben quält es. Ich will\n"
+	.string "nachsehen, aber nicht mit jemandem,\l"
+	.string "der beim ersten Windstoß umfällt.$"
+
+Frosthorn_Hut_Text_Fire_DE:
+	.string "Das Feuer knistert. Es riecht nach Harz\n"
+	.string "und Zwiebelsuppe.$"
+
+Frosthorn_Hut_Text_GotCarrot_DE:
+	.string "{PLAYER} erhält die längste KAROTTE der\n"
+	.string "HÜTTE!$"
+
+Frosthorn_Hut_Text_Jost_DE:
+	.string "Ich habe ein Problem. Wer hier oben in\n"
+	.string "den Sturm gerät, folgt den kleinen\l"
+	.string "Fahnen. Aber der Sturm hat sie völlig\l"
+	.string "zerfetzt!\p"
+	.string "Drei Stangen brauchen neue: zwei auf\n"
+	.string "dem SCHNEEFELD und eine auf dem\l"
+	.string "GIPFEL. Übernimmst du das für mich?$"
+
+Frosthorn_Hut_Text_JostAfter_DE:
+	.string "Ein POKéMON mit dem FOKUS-BAND hält\n"
+	.string "manchmal durch, wo alle anderen\l"
+	.string "umfallen. Genau wie wir.$"
+
+Frosthorn_Hut_Text_JostDone_DE:
+	.string "Alle drei? Das Rot der ersten sehe ich\n"
+	.string "sogar von meinem Fenster aus! Du hast\l"
+	.string "gerade jemandem das Leben gerettet,\l"
+	.string "wir wissen nur noch nicht, wem.\p"
+	.string "Dafür bekommst du das hier, das Band\n"
+	.string "der Bergwacht.$"
+
+Frosthorn_Hut_Text_JostLight_DE:
+	.string "EIRA, noch etwas. Ich habe Lichter auf\n"
+	.string "dem Gipfel gesehen. Kein Nordlicht.\l"
+	.string "Lampen! Und Leute in weißen Mänteln.$"
+
+Frosthorn_Hut_Text_JostNo_DE:
+	.string "Kein Problem. Aber pass auf, wo du\n"
+	.string "hintrittst!$"
+
+Frosthorn_Hut_Text_JostThanks_DE:
+	.string "Klasse! Hier sind die Fahnen. Einfach\n"
+	.string "anbinden, mit doppeltem Knoten. Deine\l"
+	.string "Mama wird stolz auf dich sein.$"
+
+Frosthorn_Hut_Text_JostWaits_DE:
+	.string "Stangen, denen noch eine Fahne fehlt:\n"
+	.string "{STR_VAR_1}.\p"
+	.string "Zwei stehen auf dem SCHNEEFELD, eine\n"
+	.string "auf dem GIPFEL.$"
+
+Frosthorn_Hut_Text_Machop_DE:
+	.string "MACHOLLO: Ma-chollo!\p"
+	.string "Es trocknet seine Füße am Feuer, einen\n"
+	.string "Zeh nach dem anderen.$"
+
+Frosthorn_Hut_Text_Soup_DE:
+	.string "Suppe! Heiße Suppe! Und keiner ist da,\n"
+	.string "der sie isst, weil alle da draußen\l"
+	.string "frieren.\p"
+	.string "Eine Läuferin am HANG, ein Angler am\n"
+	.string "SPIEGELSEE und jemand mit Kamera auf\l"
+	.string "dem GIPFEL. Bringst du allen eine\l"
+	.string "Schüssel?$"
+
+Frosthorn_Hut_Text_SoupAfter_DE:
+	.string "Das Geheimnis meiner Suppe? Drei\n"
+	.string "Zwiebeln, zwei Karotten und zu jedem\l"
+	.string "Teller eine Geschichte.$"
+
+Frosthorn_Hut_Text_SoupDone_DE:
+	.string "Alles leer, und sogar ausgeleckt! Das\n"
+	.string "ist das schönste Lob, wenn man kocht.\p"
+	.string "Dieser Stein lag schon immer in meinem\n"
+	.string "Suppentopf. Ich glaube, du brauchst ihn\l"
+	.string "dringender als meine Suppe.$"
+
+Frosthorn_Hut_Text_SoupNo_DE:
+	.string "Dann iss wenigstens selbst einen\n"
+	.string "Teller. …Was heißt hier, du hast keinen\l"
+	.string "Hunger?!$"
+
+Frosthorn_Hut_Text_SoupThanks_DE:
+	.string "Drei Schüsseln, gut eingewickelt.\n"
+	.string "Nichts verschütten! Und wehe, du\l"
+	.string "naschst davon.$"
+
+Frosthorn_Hut_Text_SoupWaits_DE:
+	.string "Schüsseln, die noch fehlen: {STR_VAR_1}.\n"
+	.string "Beeil dich, bevor Eiscreme daraus wird!$"
+
+Frosthorn_Hut_Text_Table_DE:
+	.string "Eine Karte vom Berg. Auf den Gipfel hat\n"
+	.string "jemand ein großes rotes Fragezeichen\l"
+	.string "gemalt.$"
+
+Frosthorn_IceHall_Text_Advice_DE:
+	.string "Auf dem Eis rutschst du, bis dich etwas\n"
+	.string "aufhält. Die Schneehaufen helfen dir\l"
+	.string "dabei.\p"
+	.string "Wenn dir kalt wird, komm zu mir zurück.\n"
+	.string "Viel Glück, {PLAYER}!$"
+
+Frosthorn_IceHall_Text_AllBurn_DE:
+	.string "Alle vier Feuer brennen! Die ganze Halle\n"
+	.string "leuchtet, und hinter dem ALTAR regt\l"
+	.string "sich etwas…$"
+
+Frosthorn_IceHall_Text_Altar_DE:
+	.string "Ein Altar aus klarem Eis. Dahinter, tief\n"
+	.string "in der Wand, glühen zwei blaue Augen.\p"
+	.string "Sie schauen dich nicht an. Noch nicht.$"
+
+Frosthorn_IceHall_Text_AltarAfter_DE:
+	.string "Ein Altar aus klarem Eis. Dahinter\n"
+	.string "schläft FIRNONTOR, ruhig wie ein\l"
+	.string "Gletscher. Es schnarcht ein bisschen.$"
+
+Frosthorn_IceHall_Text_AskRhyme_DE:
+	.string "Soll ich den Reim noch einmal aufsagen?$"
+
+Frosthorn_IceHall_Text_Bear_DE:
+	.string "Eine Schale aus Stein. Ein BÄR ist\n"
+	.string "hineingemeißelt. Er gähnt.$"
+
+Frosthorn_IceHall_Text_BowlAsk_DE:
+	.string "Das Feuer entzünden?$"
+
+Frosthorn_IceHall_Text_BowlBurns_DE:
+	.string "Das Feuer brennt hell. Du wärmst dir die\n"
+	.string "Finger.$"
+
+Frosthorn_IceHall_Text_BowlNotYet_DE:
+	.string "Das Holz darin ist gefroren. Sprich\n"
+	.string "lieber erst mit EIRA.$"
+
+Frosthorn_IceHall_Text_CallAsk_DE:
+	.string "Jetzt schauen dich die beiden blauen\n"
+	.string "Augen im Eis an.\p"
+	.string "Willst du das TOTEM rufen?$"
+
+Frosthorn_IceHall_Text_Goodbye_DE:
+	.string "Ich gehe schon vor und erzähle es allen.\n"
+	.string "Und danach geht es direkt ins\l"
+	.string "Badehaus!$"
+
+Frosthorn_IceHall_Text_GuardStar_DE:
+	.string "Der Stern auf der Schale bewegt sich!\n"
+	.string "Davor hing gar kein Bild, sondern ein\l"
+	.string "FRIGOMETRI!$"
+
+Frosthorn_IceHall_Text_GuardWhale_DE:
+	.string "Hinter der Schale ist ein PETZNIEF\n"
+	.string "eingeschlafen. Es wacht auf, niest und\l"
+	.string "wird furchtbar wütend!$"
+
+Frosthorn_IceHall_Text_Hare_DE:
+	.string "Eine Schale aus Stein. Ein HASE ist\n"
+	.string "hineingemeißelt. Er hat es wohl eilig.$"
+
+Frosthorn_IceHall_Text_Quiet_DE:
+	.string "Hör mal… Nichts. Hörst du, wie schön\n"
+	.string "das ist? Überhaupt nichts!\p"
+	.string "Das FROSTHORN schläft. Du hast es\n"
+	.string "geschafft, {PLAYER}!$"
+
+Frosthorn_IceHall_Text_Ready_DE:
+	.string "Alle vier Feuer brennen! Hörst du, wie\n"
+	.string "das Eis singt? Tritt an den Altar im\l"
+	.string "Norden. Und vertrau deinem Team!$"
+
+Frosthorn_IceHall_Text_Rhyme_DE:
+	.string "Die Reihenfolge steckt im alten Reim:\p"
+	.string "“Der HASE hoppelt vor dem Tag,\p"
+	.string "der BÄR steht auf, wenn er es mag.\p"
+	.string "Der WAL singt, wenn das Licht verweht,\p"
+	.string "bis hell der STERN am Himmel steht.”$"
+
+Frosthorn_IceHall_Text_RightFire_DE:
+	.string "Die Flammen werden blau und stehen\n"
+	.string "ganz still. Das war richtig!$"
+
+Frosthorn_IceHall_Text_Rumbling_DE:
+	.string "Der Berg stöhnt. Ein Riss läuft durch\n"
+	.string "die Eiswand, vom Boden bis zur Decke…$"
+
+Frosthorn_IceHall_Text_Snorunt_DE:
+	.string "SCHNEPPKE: Schnepp-hi!\p"
+	.string "Es haucht deinen Schuh an. Jetzt ist\n"
+	.string "dein Schuh am Boden festgefroren.$"
+
+Frosthorn_IceHall_Text_Star_DE:
+	.string "Eine Schale aus Stein. Ein STERN ist\n"
+	.string "hineingemeißelt. Er hat genau sechs\l"
+	.string "Zacken.$"
+
+Frosthorn_IceHall_Text_Stone_DE:
+	.string "Und schau, was auf dem Altar liegt. So\n"
+	.string "etwas hat FIRNONTOR noch nie für\l"
+	.string "jemanden dagelassen!$"
+
+Frosthorn_IceHall_Text_StoneInfo_DE:
+	.string "Ein FIRNONTORNIT! Damit reißt ein\n"
+	.string "FIRNONTOR sein Maul so weit auf, dass\l"
+	.string "sogar die Luft gefriert. Du hast es ja\l"
+	.string "gerade aus der Nähe gesehen.$"
+
+Frosthorn_IceHall_Text_Task_DE:
+	.string "Die EIS-PRÜFUNG geht so: In der Halle\n"
+	.string "stehen vier Schalen, jede mit einem\l"
+	.string "Bild. Entzünde in allen vieren ein Feuer,\l"
+	.string "in der richtigen Reihenfolge. Dann\l"
+	.string "verliert die Kälte die Geduld, und\l"
+	.string "FIRNONTOR kommt heraus.\p"
+	.string "Erwischst du die falsche, bläst der\n"
+	.string "Wind alle wieder aus. Und die SCHNEPPKE\l"
+	.string "finden das sehr lustig.$"
+
+Frosthorn_IceHall_Text_TotemAppears_DE:
+	.string "Das TOTEM-POKéMON bricht aus dem Eis:\n"
+	.string "FIRNONTOR, das Herz des FROSTHORNS!$"
+
+Frosthorn_IceHall_Text_TotemBeaten_DE:
+	.string "FIRNONTOR schließt die Augen. Die Wut\n"
+	.string "schmilzt ihm Tropfen für Tropfen vom\l"
+	.string "Gesicht.\p"
+	.string "Draußen verstummt der Sturm.$"
+
+Frosthorn_IceHall_Text_TotemLost_DE:
+	.string "FIRNONTOR pustet einmal, und du\n"
+	.string "rutschst zurück vor den Altar. Es\l"
+	.string "wartet, bis dein Team sich erholt hat,\l"
+	.string "dann verschwindet es im Eis.$"
+
+Frosthorn_IceHall_Text_Village_DE:
+	.string "Das ARKTILAS auf dem SCHNEEFELD ist\n"
+	.string "jetzt bestimmt aufgewacht. Der Weg\l"
+	.string "nach FIRNHEIM ist also wieder frei!\p"
+	.string "Im Dorf gibt es eine ARENA. Sie gehört\n"
+	.string "meinem Bruder EINAR. Er ist nett, aber\l"
+	.string "man bekommt leicht einen Schlag.$"
+
+Frosthorn_IceHall_Text_Warm_DE:
+	.string "Komm her, wärm dir die Hände. Und deine\n"
+	.string "POKéMON auch.$"
+
+Frosthorn_IceHall_Text_Welcome_DE:
+	.string "Da bist du ja. Pass auf, der Boden ist\n"
+	.string "glatt wie ein Spiegel.\p"
+	.string "Das ist die EISHALLE. Hinter dem Altar\n"
+	.string "schläft FIRNONTOR im Eis. Also, früher\l"
+	.string "hat es geschlafen.$"
+
+Frosthorn_IceHall_Text_Whale_DE:
+	.string "Eine Schale aus Stein. Ein WAL ist\n"
+	.string "hineingemeißelt. Über seinem Kopf\l"
+	.string "steigen kleine Noten auf.$"
+
+Frosthorn_IceHall_Text_WrongFire_DE:
+	.string "Wusch! Ein Windstoß bläst alle Feuer\n"
+	.string "aus!\p"
+	.string "SCHNEPPKE: Schnepp-hi-hi! Es lacht\n"
+	.string "dich aus!$"
+
+Frosthorn_Snowfield_Text_Bell2_DE:
+	.string "Ein Schlittenglöckchen! Es klingt so\n"
+	.string "klar wie Eis.\p"
+	.string "Es steckte in einer Schneewehe.$"
+
+Frosthorn_Snowfield_Text_Bell3_DE:
+	.string "Ein Schlittenglöckchen! Es klingt so\n"
+	.string "klar wie Eis.\p"
+	.string "Es lag hinter einem Felsbrocken.$"
+
+Frosthorn_Snowfield_Text_Delibird_DE:
+	.string "BOTOGEL: Boto, boto!\p"
+	.string "Es wühlt in seinem Sack und findet… ein\n"
+	.string "benutztes Taschentuch.$"
+
+Frosthorn_Snowfield_Text_Fisher_DE:
+	.string "Psst! Nicht so laut! Unter dem Eis ist\n"
+	.string "etwas.\p"
+	.string "Seit drei Wochen sitze ich an diesem\n"
+	.string "Loch. Irgendetwas frisst mir den Köder\l"
+	.string "weg, den Haken und gestern sogar mein\l"
+	.string "Butterbrot. Es muss gigantisch sein!$"
+
+Frosthorn_Snowfield_Text_FisherAfter_DE:
+	.string "Seitdem werfe ich immer ein zweites\n"
+	.string "Butterbrot ins Loch. Wir sind jetzt\l"
+	.string "Freunde.$"
+
+Frosthorn_Snowfield_Text_FisherAsk_DE:
+	.string "Meine Arme sind müde. Hältst du mal\n"
+	.string "kurz die Schnur?\p"
+	.string "Aber sei gewarnt: Wenn es beißt, dann\n"
+	.string "beißt es!$"
+
+Frosthorn_Snowfield_Text_FisherDone_DE:
+	.string "Hast du das gesehen? HAST DU DAS\n"
+	.string "GESEHEN? Ein KOLOWAL hat also mein\l"
+	.string "Butterbrot gefressen!\p"
+	.string "Das glaubt mir zu Hause kein Mensch.\n"
+	.string "Das hier hing danach am Haken. Es\l"
+	.string "gehört dir!$"
+
+Frosthorn_Snowfield_Text_FisherGiant_DE:
+	.string "Das Eis birst! Ein KOLOWAL, so groß wie\n"
+	.string "ein Boot, kommt aus der Tiefe herauf!$"
+
+Frosthorn_Snowfield_Text_FisherNo_DE:
+	.string "Das verstehe ich. Ich habe selbst ein\n"
+	.string "bisschen Angst.$"
+
+Frosthorn_Snowfield_Text_FisherSoup_DE:
+	.string "Moment, was riecht denn hier so gut?\n"
+	.string "Suppe aus der HÜTTE! Für mich?\p"
+	.string "Schlüüürf… Jetzt halte ich noch mal\n"
+	.string "drei Wochen durch!$"
+
+Frosthorn_Snowfield_Text_FisherWaits_DE:
+	.string "Du hältst die Schnur…\p"
+	.string "…\p"
+	.string "… …\p"
+	.string "Nichts. Oder warte… Das Eis brummt!$"
+
+Frosthorn_Snowfield_Text_GretaAfter_DE:
+	.string "In all den Jahren war das FROSTHORN nie\n"
+	.string "so wütend wie jetzt. Irgendwer hat es\l"
+	.string "geweckt, und zwar nicht gerade sanft.$"
+
+Frosthorn_Snowfield_Text_GretaDefeat_DE:
+	.string "Sieh an, sieh an. Gute Beinarbeit!$"
+
+Frosthorn_Snowfield_Text_GretaIntro_DE:
+	.string "Ich bin auf diesem See schon\n"
+	.string "Schlittschuh gelaufen, als deine Oma\l"
+	.string "noch in den Windeln lag. Komm nur her!$"
+
+Frosthorn_Snowfield_Text_Hole_DE:
+	.string "Ein rundes Loch im Eis. Da unten atmet\n"
+	.string "etwas…$"
+
+Frosthorn_Snowfield_Text_IvoAfter_DE:
+	.string "Wie, das gehört einem Camper da unten?\n"
+	.string "Du hast gerade mein Lebenswerk\l"
+	.string "zerstört!$"
+
+Frosthorn_Snowfield_Text_IvoDefeat_DE:
+	.string "Ein Rätsel mehr, ein Sieg weniger.$"
+
+Frosthorn_Snowfield_Text_IvoIntro_DE:
+	.string "Ich suche das verschollene ZELT des\n"
+	.string "Berges. Es ist grün, und es erscheint\l"
+	.string "nur bei Sturm!$"
+
+Frosthorn_Snowfield_Text_LasseAfter_DE:
+	.string "Wer in Bewegung bleibt, friert nicht.\n"
+	.string "Das gilt auch für Kämpfe!$"
+
+Frosthorn_Snowfield_Text_LasseDefeat_DE:
+	.string "Meine Socken sind nass!$"
+
+Frosthorn_Snowfield_Text_LasseIntro_DE:
+	.string "Ich laufe barfuß durch den Schnee! Na\n"
+	.string "ja, fast. In Socken. Zwei Paar.$"
+
+Frosthorn_Snowfield_Text_NilsAfter_DE:
+	.string "Leute in weißen Mänteln sind zum\n"
+	.string "Gipfel hinauf. Sie haben meine Burg\l"
+	.string "nicht mal angeschaut. Unverschämt!$"
+
+Frosthorn_Snowfield_Text_NilsDefeat_DE:
+	.string "Die Burg ist gefallen!$"
+
+Frosthorn_Snowfield_Text_NilsIntro_DE:
+	.string "Ich habe eine Schneeburg gebaut! Wer\n"
+	.string "vorbei will, muss gegen den König\l"
+	.string "kämpfen!$"
+
+Frosthorn_Snowfield_Text_PoleNew_DE:
+	.string "Eine nagelneue Fahne flattert im Wind.$"
+
+Frosthorn_Snowfield_Text_PoleOld_DE:
+	.string "Kleine Fahnen an einer Stange zeigen\n"
+	.string "den Weg, wenn alles weiß ist. Der Sturm\l"
+	.string "hat sie ganz zerfetzt.$"
+
+Frosthorn_Snowfield_Text_PoleTied_DE:
+	.string "Du bindest eine von JOSTs neuen Fahnen\n"
+	.string "an die Stange. Jetzt sieht man sie\l"
+	.string "schon von Weitem!$"
+
+Frosthorn_Snowfield_Text_SignField_DE:
+	.string "SCHNEEFELD\p"
+	.string "NORDEN: GIPFEL\p"
+	.string "OSTEN: FIRNHEIM\p"
+	.string "SÜDEN: BERGHÜTTE$"
+
+Frosthorn_Snowfield_Text_SignFork_DE:
+	.string "OSTEN: FIRNHEIM, das Dorf im Schnee\p"
+	.string "“Ein warmes Bad für kalte Füße!”$"
+
+Frosthorn_Snowfield_Text_SignLake_DE:
+	.string "SPIEGELSEE\p"
+	.string "Wer aufs Eis tritt, rutscht, bis ihn\n"
+	.string "etwas aufhält. Der See kann nichts\l"
+	.string "dafür!$"
+
+Frosthorn_Snowfield_Text_Snorunt_DE:
+	.string "SCHNEPPKE: Brrr! Brrr!\p"
+	.string "Es bibbert, aber es lächelt. Es mag die\n"
+	.string "Kälte.$"
+
+Frosthorn_Snowfield_Text_Spheal_DE:
+	.string "SEEMOPS: Mops!\p"
+	.string "Es ist bis hier herunter gerollt! Es hält\n"
+	.string "das Ganze wohl für ein Spiel.$"
+
+Frosthorn_Snowfield_Text_SphealAway_DE:
+	.string "Und schon rollt es wieder davon, quer\n"
+	.string "über das Feld und den HANG hinunter!$"
+
+Frosthorn_Snowfield_Text_SveaAfter_DE:
+	.string "Ich zeichne Schneeflocken. Bisher\n"
+	.string "neunzehnhundert. Sie halten ganz still,\l"
+	.string "bis sie schmelzen.$"
+
+Frosthorn_Snowfield_Text_SveaDefeat_DE:
+	.string "Dann war die hier wohl für mich.$"
+
+Frosthorn_Snowfield_Text_SveaIntro_DE:
+	.string "Jede Schneeflocke ist einzigartig. Jede\n"
+	.string "Niederlage auch. Möchtest du eine?$"
+
+Frosthorn_Snowfield_Text_Wall_DE:
+	.string "ARKTILAS: Grrrummm…\p"
+	.string "Ein riesiges ARKTILAS und sein Kleines\n"
+	.string "haben sich quer über den Weg nach\l"
+	.string "FIRNHEIM gelegt. Sie bewegen sich\l"
+	.string "keinen Zentimeter.$"
+
+Frosthorn_Snowfield_Text_WallKnown_DE:
+	.string "Sie beschützen das Dorf vor dem Sturm!\n"
+	.string "Sie gehen wohl erst, wenn FIRNONTOR\l"
+	.string "sich beruhigt hat.$"
+
+Frosthorn_Summit_Text_AlmaAfter_DE:
+	.string "Der Berg träumt von vier Feuern. HASE,\n"
+	.string "BÄR, WAL, STERN. Ich weiß nicht, was\l"
+	.string "das heißt. Du vielleicht bald.$"
+
+Frosthorn_Summit_Text_AlmaDefeat_DE:
+	.string "Auch das habe ich kommen sehen. Ich\n"
+	.string "wollte es nur nicht glauben.$"
+
+Frosthorn_Summit_Text_AlmaIntro_DE:
+	.string "Ich habe dich kommen sehen. Im Eis. Vor\n"
+	.string "drei Tagen. Du hattest dieselbe Mütze\l"
+	.string "auf.$"
+
+Frosthorn_Summit_Text_Astronomer_DE:
+	.string "Willkommen auf dem höchsten Sitzplatz\n"
+	.string "der Insel! Ich erforsche das Nordlicht.\p"
+	.string "Manche sagen, es sind die Träume der\n"
+	.string "POKéMON, die unter dem Schnee\l"
+	.string "schlafen. Ich sage, es sind Teilchen von\l"
+	.string "der Sonne. Die Version von meiner Oma\l"
+	.string "ist schöner.$"
+
+Frosthorn_Summit_Text_AstronomerAfter_DE:
+	.string "EINAR, der ARENALEITER von FIRNHEIM,\n"
+	.string "kommt fast jede Nacht hier herauf. Er\l"
+	.string "sagt, das Licht verrät ihm, wie man\l"
+	.string "kämpft.$"
+
+Frosthorn_Summit_Text_AstronomerDay_DE:
+	.string "Am Tag sieht man natürlich nichts.\n"
+	.string "Komm am Abend oder in der Nacht\l"
+	.string "wieder, wenn es dunkel ist!$"
+
+Frosthorn_Summit_Text_AstronomerDone_DE:
+	.string "…Jedes Mal vergesse ich, mir etwas\n"
+	.string "aufzuschreiben.\p"
+	.string "Dieser Stein ist in so einer Nacht in den\n"
+	.string "Schnee gefallen. Er leuchtet noch ein\l"
+	.string "wenig. Nimm ihn, zur Erinnerung!$"
+
+Frosthorn_Summit_Text_AstronomerNight_DE:
+	.string "Du kommst genau im richtigen Moment.\n"
+	.string "Schau nach oben. Und sei ganz leise…$"
+
+Frosthorn_Summit_Text_Aurora_DE:
+	.string "Grüne Bänder aus Licht ziehen über den\n"
+	.string "Himmel. Dann violette, dann\l"
+	.string "rosafarbene.\p"
+	.string "Alle deine POKéMON sind\n"
+	.string "herausgekommen und schauen zu.\l"
+	.string "Niemand sagt ein Wort.$"
+
+Frosthorn_Summit_Text_Bell4_DE:
+	.string "Ein Schlittenglöckchen! Es klingt so\n"
+	.string "klar wie Eis.\p"
+	.string "Der Wind hat es bis hier oben getragen.$"
+
+Frosthorn_Summit_Text_Closed_DE:
+	.string "Eine Wand aus eisigem Wind schießt aus\n"
+	.string "dem Tor und drückt dich zurück!\p"
+	.string "Solange die Maschine da drüben läuft,\n"
+	.string "kommt hier niemand hinein.$"
+
+Frosthorn_Summit_Text_Cryogonal_DE:
+	.string "FRIGOMETRI: Kriii…\p"
+	.string "Es schwebt in der Luft wie ein\n"
+	.string "gefrorener Stern und spiegelt dein\l"
+	.string "Gesicht sechsmal.$"
+
+Frosthorn_Summit_Text_EiraGoes_DE:
+	.string "Ich warte drinnen auf dich.$"
+
+Frosthorn_Summit_Text_EiraHall_DE:
+	.string "Die EISHALLE ist offen. Aber hör mal…\n"
+	.string "FIRNONTOR tobt noch immer. Die\l"
+	.string "Maschine ist aus, seine Wut aber nicht.\p"
+	.string "Jetzt kann es nur noch die Prüfung\n"
+	.string "beruhigen. Lass mich dein Team\l"
+	.string "aufwärmen.$"
+
+Frosthorn_Summit_Text_EiraHere_DE:
+	.string "Den Kampf habe ich bis hinunter zum\n"
+	.string "SPIEGELSEE gehört! Du hast sie\l"
+	.string "wirklich verjagt, ganz allein.\p"
+	.string "Und jetzt weg mit diesem Ding. Eins,\n"
+	.string "zwei…$"
+
+Frosthorn_Summit_Text_Gate_DE:
+	.string "Ein Tor aus blauem Eis, älter als jedes\n"
+	.string "Dorf. Ein Gesicht ist hineingemeißelt:\l"
+	.string "FIRNONTOR.$"
+
+Frosthorn_Summit_Text_Grunt1After_DE:
+	.string "Weiße Mäntel im Schnee. Tolle Idee.\n"
+	.string "Zwei Kollegen sind schon weg, wir\l"
+	.string "finden sie einfach nicht mehr!$"
+
+Frosthorn_Summit_Text_Grunt1Defeat_DE:
+	.string "Ich wurde in den Schatten gestellt!$"
+
+Frosthorn_Summit_Text_Grunt1Intro_DE:
+	.string "Halt! Ab hier sind Schatten verboten!\n"
+	.string "Du hast einen dabei, das sehe ich genau!$"
+
+Frosthorn_Summit_Text_Grunt2After_DE:
+	.string "In der Broschüre stand “eine\n"
+	.string "strahlende Zukunft”. Von minus\l"
+	.string "zwanzig Grad stand da nichts.$"
+
+Frosthorn_Summit_Text_Grunt2Defeat_DE:
+	.string "Mir ist die Sicherung durchgebrannt!$"
+
+Frosthorn_Summit_Text_Grunt2Intro_DE:
+	.string "Weißt du, wie viele Lampen ich hier\n"
+	.string "heraufschleppen musste? Dafür muss\l"
+	.string "jetzt jemand büßen. Du!$"
+
+Frosthorn_Summit_Text_Machine_DE:
+	.string "Spiegel, Kabel und ein großes Glasauge,\n"
+	.string "das in die Sonne schaut. Es brummt. Der\l"
+	.string "Schnee ringsum ist hart wie Stein.$"
+
+Frosthorn_Summit_Text_MachineOff_DE:
+	.string "Klack! Die Spiegel des SONNENFÄNGERS\n"
+	.string "klappen ein. Das Brummen verstummt.\p"
+	.string "Hinter dir bricht das Eis vor dem großen\n"
+	.string "Tor und fällt in den Schnee!$"
+
+Frosthorn_Summit_Text_MachineRests_DE:
+	.string "Der SONNENFÄNGER ist aus. Eine\n"
+	.string "SCHNEPPKE-Familie hat ihre Wäsche an\l"
+	.string "die Spiegel gehängt.$"
+
+Frosthorn_Summit_Text_Photographer_DE:
+	.string "Nur noch ein Bild… Mein Finger ist am\n"
+	.string "Auslöser festgefroren. Klick. Klick.\l"
+	.string "Klick. Ich kann nicht aufhören!$"
+
+Frosthorn_Summit_Text_PhotographerAfter_DE:
+	.string "4218 Bilder vom selben Berg. Eins davon\n"
+	.string "muss ja gut sein!$"
+
+Frosthorn_Summit_Text_PhotographerSoup_DE:
+	.string "Ist das Suppe? Halt die Schüssel mal an\n"
+	.string "meinen Finger, bitte!\p"
+	.string "…Er ist los! Und jetzt her damit.\n"
+	.string "Schlüüürf!$"
+
+Frosthorn_Summit_Text_PoleNew_DE:
+	.string "Eine nagelneue Fahne flattert im Wind.$"
+
+Frosthorn_Summit_Text_PoleOld_DE:
+	.string "Kleine Fahnen an einer Stange zeigen\n"
+	.string "den Weg, wenn alles weiß ist. Der Sturm\l"
+	.string "hat sie ganz zerfetzt.$"
+
+Frosthorn_Summit_Text_PoleTied_DE:
+	.string "Du bindest eine von JOSTs neuen Fahnen\n"
+	.string "an die Stange. Jetzt sieht man sie\l"
+	.string "schon von Weitem!$"
+
+Frosthorn_Summit_Text_RunarAfter_DE:
+	.string "Diese Leute in Weiß haben eine\n"
+	.string "Maschine mitgebracht. Ich habe\l"
+	.string "draufgehauen. Meine Hand tut immer\l"
+	.string "noch weh.$"
+
+Frosthorn_Summit_Text_RunarDefeat_DE:
+	.string "Geknackt!$"
+
+Frosthorn_Summit_Text_RunarIntro_DE:
+	.string "Ich schlage Eis. Eis schlägt zurück. So\n"
+	.string "bin ich stark geworden!$"
+
+Frosthorn_Summit_Text_SignSummit_DE:
+	.string "GIPFEL DES FROSTHORNS\p"
+	.string "NORDEN: EISHALLE, Heimat des Totems\p"
+	.string "Bitte leise sein. Der Berg hört zu.$"
+
+Frosthorn_Summit_Text_SolaraAfter_DE:
+	.string "Na schön. Behalt deine Schatten und\n"
+	.string "deine kalten Füße. Wir haben hier schon\l"
+	.string "mehr als genug Licht gesammelt.\p"
+	.string "Das Festland ist groß, und unser Plan\n"
+	.string "ist es auch. HELIO wartet schon. Los,\l"
+	.string "Leute, zurück zum Schiff!$"
+
+Frosthorn_Summit_Text_SolaraBusy_DE:
+	.string "Jetzt nicht! Wer hat dich denn hier\n"
+	.string "heraufgelassen? Geh wieder runter und\l"
+	.string "wärm dich auf.$"
+
+Frosthorn_Summit_Text_SolaraDefeat_DE:
+	.string "Geblendet… schon wieder?!$"
+
+Frosthorn_Summit_Text_SolaraPlan_DE:
+	.string "Das ist der SONNENFÄNGER. Schnee wirft\n"
+	.string "jeden Lichtstrahl zurück, und nirgends\l"
+	.string "gibt es mehr Schnee als hier oben. Wir\l"
+	.string "sammeln alles ein: ein Licht, das\l"
+	.string "niemals untergeht!\p"
+	.string "Der Berg wird dadurch kälter, das\n"
+	.string "stimmt. Und sein FIRNONTOR ist ein\l"
+	.string "bisschen verärgert. Aber was ist schon\l"
+	.string "ein wenig Frost gegen den ewigen Tag?\p"
+	.string "Ein zweites Mal verdirbst du mir das\n"
+	.string "nicht!$"
+
+Frosthorn_Summit_Text_SolaraSees_DE:
+	.string "…Mehr Spiegel nach Norden, habe ich\n"
+	.string "gesagt! …Du?!\p"
+	.string "Das Kind vom Leuchtturm! Hast du\n"
+	.string "nichts Besseres zu tun, als uns im\l"
+	.string "Licht zu stehen?$"
+
+Frosthorn_Summit_Text_Spheal_DE:
+	.string "SEEMOPS: Mops?\p"
+	.string "Ein SEEMOPS mit einer roten Schleife\n"
+	.string "um den Bauch. Das ist der Ausreißer aus\l"
+	.string "FIRNHEIM!$"
+
+Frosthorn_Summit_Text_SphealAway_DE:
+	.string "Es nimmt Anlauf und rollt die Treppe\n"
+	.string "hinunter, bis aufs SCHNEEFELD!$"
+
+Frosthorn_Text_AntonAfter_DE:
+	.string "Auf halber Höhe steht eine HÜTTE. EIRA\n"
+	.string "sorgt dafür, dass bei dem Wetter\l"
+	.string "niemand draußen schlafen muss.$"
+
+Frosthorn_Text_AntonDefeat_DE:
+	.string "Jetzt ist mir warm. Sehr warm!$"
+
+Frosthorn_Text_AntonIntro_DE:
+	.string "Ho! Keiner steigt aufs FROSTHORN, ohne\n"
+	.string "sich vorher aufzuwärmen!$"
+
+Frosthorn_Text_Bell1_DE:
+	.string "Ein Schlittenglöckchen! Es klingt so\n"
+	.string "klar wie Eis.\p"
+	.string "Es hing an einem Zweig.$"
+
+Frosthorn_Text_BertaAfter_DE:
+	.string "Du willst zur HÜTTE? Die Suppe dort ist\n"
+	.string "berühmt. Ich hatte drei Teller, und das\l"
+	.string "war erst das Frühstück.$"
+
+Frosthorn_Text_BertaDefeat_DE:
+	.string "Und jetzt habe ich auch noch kalte\n"
+	.string "Füße!$"
+
+Frosthorn_Text_BertaIntro_DE:
+	.string "Meine Thermoskanne ist leer, meine\n"
+	.string "Hände sind kalt. Was hilft dagegen? Ein\l"
+	.string "Kampf!$"
+
+Frosthorn_Text_Coal_DE:
+	.string "Zwei runde Kohlestücke! Sie sehen aus\n"
+	.string "wie zwei Augen.$"
+
+Frosthorn_Text_GernotAfter_DE:
+	.string "Falls ein grünes Zelt an dir\n"
+	.string "vorbeifliegt: Das ist meins!$"
+
+Frosthorn_Text_GernotDefeat_DE:
+	.string "Weggepustet, genau wie mein Zelt…$"
+
+Frosthorn_Text_GernotIntro_DE:
+	.string "Hier habe ich mein Zelt aufgeschlagen.\n"
+	.string "Es ist weggeflogen. Also habe ich jetzt\l"
+	.string "Zeit für dich!$"
+
+Frosthorn_Text_JetteAfter_DE:
+	.string "Gleich hinter mir fängt der Schnee an.\n"
+	.string "Da oben leben EIS-POKéMON. Nimm etwas\l"
+	.string "Feuriges mit!$"
+
+Frosthorn_Text_JetteDefeat_DE:
+	.string "Volltreffer!$"
+
+Frosthorn_Text_JetteIntro_DE:
+	.string "Schneeballschlacht! Oh, du hast\n"
+	.string "POKéMON? Noch besser!$"
+
+Frosthorn_Text_Lady_DE:
+	.string "Zwischen den Bäumen steht eine\n"
+	.string "Gestalt in Weiß. Der Schnee um sie\l"
+	.string "herum macht kein Geräusch.\p"
+	.string "Sie summt ein Lied.$"
+
+Frosthorn_Text_LadyGone_DE:
+	.string "Nur ein paar Schneekristalle bleiben in\n"
+	.string "der Luft und der letzte Ton des Liedes.\p"
+	.string "Das sollten die Leute in FIRNHEIM\n"
+	.string "erfahren!$"
+
+Frosthorn_Text_LadyTurns_DE:
+	.string "Sie dreht sich um. Es ist gar keine Frau.\n"
+	.string "Es ist ein FROSDEDJE, und es mag nicht,\l"
+	.string "wenn man es beim Singen stört!$"
+
+Frosthorn_Text_Logs_DE:
+	.string "Brennholz für einen ganzen Winter. In\n"
+	.string "jedes Scheit hat jemand ein Gesicht\l"
+	.string "geschnitzt.$"
+
+Frosthorn_Text_MiloAfter_DE:
+	.string "Da oben schneit es. Da unten nicht. Ich\n"
+	.string "stehe genau dazwischen, mit einem Fuß\l"
+	.string "im Winter!$"
+
+Frosthorn_Text_MiloDefeat_DE:
+	.string "Jetzt habe ich mich schon wieder\n"
+	.string "verzählt!$"
+
+Frosthorn_Text_MiloIntro_DE:
+	.string "Die Treppen hier haben 88 Stufen. Ich\n"
+	.string "habe zweimal gezählt, weil ich bei 61\l"
+	.string "durcheinandergekommen bin!$"
+
+Frosthorn_Text_Runner_DE:
+	.string "B-b-brr! Ich laufe jeden Tag das\n"
+	.string "FROSTHORN hinauf. Aber h-h-heute\l"
+	.string "spüre ich meine Zehen nicht mehr!$"
+
+Frosthorn_Text_RunnerAfter_DE:
+	.string "Zehn, neun, acht… Alle Zehen wieder da!\n"
+	.string "Und weiter geht es!$"
+
+Frosthorn_Text_RunnerSoup_DE:
+	.string "Suppe? Aus der HÜTTE? Du bist ein\n"
+	.string "Engel!\p"
+	.string "Schlüüürf… Ahh! Die wärmt bis in die\n"
+	.string "Zehen!$"
+
+Frosthorn_Text_SignFoot_DE:
+	.string "FROSTHORN, 1204 Meter\p"
+	.string "NORDEN: BERGHÜTTE, SCHNEEFELD\p"
+	.string "SÜDEN: TUNNEL ZUM INSELPFAD$"
+
+Frosthorn_Text_SignHut_DE:
+	.string "BERGHÜTTE\p"
+	.string "Heiße Suppe, warmer Ofen, Bergwacht.\n"
+	.string "Herein!$"
+
+Frosthorn_Text_Sled_DE:
+	.string "Ein Rettungsschlitten. “KEINE\n"
+	.string "RENNEN!”, steht darauf. Das KEINE hat\l"
+	.string "jemand durchgestrichen.$"
+
+Frosthorn_Text_Spheal_DE:
+	.string "SEEMOPS: Mops, mops!\p"
+	.string "Da ist ja der Ausreißer! Es klatscht in\n"
+	.string "die Flossen und schaut dich\l"
+	.string "erwartungsvoll an.$"
+
+Frosthorn_Text_SphealCaught_DE:
+	.string "SEEMOPS rollt dir direkt in die Arme!\n"
+	.string "Zeit, es nach FIRNHEIM nach Hause zu\l"
+	.string "bringen.$"
+
+Frosthorn_Text_Stantler_DE:
+	.string "DAMHIRPLEX: Rrruh!\p"
+	.string "Je länger du auf sein Geweih schaust,\n"
+	.string "desto mehr tanzen die Bäume…$"
+
+Frosthorn_Text_Swinub_DE:
+	.string "QUIEKEL: Quiiik!\p"
+	.string "Es schnuppert an deinen Taschen und\n"
+	.string "niest.$"
 
 MatchCall_Text_Mom1_DE:
 	.string "{TM_NAME}MAMA: Dein Vater und du… Alle sind von\n"

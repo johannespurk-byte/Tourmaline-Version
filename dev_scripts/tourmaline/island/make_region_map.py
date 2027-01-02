@@ -10,11 +10,11 @@ from PIL import Image
 
 OUT = 'graphics/pokenav/region_map/map_eternia'
 W, H = 28, 15
-SECTIONS = {'MAPSEC_CORALIA_TRAIL': (1, 1), 'MAPSEC_MOSSGROVE': (2, 1), 'MAPSEC_BLOSSOM_WOODS': (3, 1), 'MAPSEC_CORALIA_BEACH': (0, 2), 'MAPSEC_CORALIA_ISLE': (1, 2), 'MAPSEC_CORALIA_COAST': (2, 2),
+SECTIONS = {'MAPSEC_FROSTHORN': (1, 0), 'MAPSEC_FROSTHORN_SNOW': (2, 0), 'MAPSEC_FIRNHEIM': (3, 0), 'MAPSEC_CORALIA_TRAIL': (1, 1), 'MAPSEC_MOSSGROVE': (2, 1), 'MAPSEC_BLOSSOM_WOODS': (3, 1), 'MAPSEC_CORALIA_BEACH': (0, 2), 'MAPSEC_CORALIA_ISLE': (1, 2), 'MAPSEC_CORALIA_COAST': (2, 2),
             'MAPSEC_PALMERA_BEACH': (5, 4), 'MAPSEC_PALMERA': (6, 4)}
-NAMES = {'MAPSEC_PALMERA_BEACH': '{TM_DE}PALMERA BEACH$PALMERA-STRAND', 'MAPSEC_PALMERA': 'PALMERA'}
-TOWNS = {'MAPSEC_CORALIA_ISLE': 0, 'MAPSEC_MOSSGROVE': 1, 'MAPSEC_PALMERA': 1}     # 1: with a GYM
-COL = dict(sea=(152, 192, 248), sea2=(168, 208, 255), foam=(200, 224, 255), sand=(248, 216, 136), sand2=(232, 184, 88), dark=(0, 112, 0), g1=(48, 168, 24), g2=(96, 208, 40), g3=(152, 232, 80), rock=(168, 128, 80), rock2=(200, 160, 104), snow=(240, 240, 248),
+NAMES = {'MAPSEC_FROSTHORN': 'FROSTHORN', 'MAPSEC_FROSTHORN_SNOW': '{TM_DE}SNOWFIELD$SCHNEEFELD', 'MAPSEC_FIRNHEIM': 'FIRNHEIM', 'MAPSEC_PALMERA_BEACH': '{TM_DE}PALMERA BEACH$PALMERA-STRAND', 'MAPSEC_PALMERA': 'PALMERA'}
+TOWNS = {'MAPSEC_CORALIA_ISLE': 0, 'MAPSEC_MOSSGROVE': 1, 'MAPSEC_FIRNHEIM': 1, 'MAPSEC_PALMERA': 1}     # 1: with a GYM
+COL = dict(sea=(152, 192, 248), sea2=(168, 208, 255), foam=(200, 224, 255), sand=(248, 216, 136), sand2=(232, 184, 88), dark=(0, 112, 0), g1=(48, 168, 24), g2=(96, 208, 40), g3=(152, 232, 80), rock=(168, 128, 80), rock2=(200, 160, 104), snow=(240, 240, 248), ice=(208, 224, 248),
            line=(56, 48, 72), red=(232, 64, 40), red2=(152, 24, 32), blue=(64, 120, 216), blue2=(24, 64, 144), white=(255, 255, 255), lake=(88, 152, 232), path=(240, 184, 64))
 
 
@@ -47,6 +47,7 @@ def paint():
         for x in range(240):
             u, v = (x - ox) / 8, (y - oy) / 8
             isle = 1 - math.hypot((u - 1.9) / 2.15, (v - 2) / 1.25)
+            isle = max(isle, 1 - math.hypot((u - 2.5) / 2.0, (v - .8) / 1.15))       # the mountain in the north
             land(isle * 12 + .8 * math.sin(x * .9) * math.cos(y * .7), x, y)
             # the mainland: its north western corner is PALMERA; the coast goes on to the east and to the south
             wob = .35 * math.sin(u * 1.3) + .22 * math.sin(u * 2.9 + 1) + .25 * math.sin(v * 1.7 + 2)
@@ -61,6 +62,17 @@ def paint():
             for i in range(-t, t + 1):
                 x, y = round(ox + cx * 8 + i), round(oy + cy * 8 + t - 4)
                 px[x, y] = COL['snow' if t < 3 else 'rock2' if i < 0 else 'rock'] if abs(i) < t else COL['line']
+    # the FROSTHORN: snow on everything in the north, and three peaks above it
+    grass = {COL[c]: n for c, n in (('g1', 'ice'), ('g2', 'snow'), ('g3', 'snow'))}
+    for y in range(160):
+        for x in range(8, 48):
+            if y - oy < 7 + math.sin(x * .8) and px[x, y] in grass:
+                px[x, y] = COL[grass[px[x, y]]]
+    for cx, top, size in ((13, 9, 6), (33, 9, 6), (22, 4, 11)):
+        for t in range(size):
+            for i in range(-t, t + 1):
+                x, y = ox + cx + i, top + t
+                px[x, y] = COL['line'] if abs(i) == t else COL[('snow' if i < 0 else 'ice') if t < size * .55 + (i % 3 == 0) else 'rock2' if i < 0 else 'rock']
     for y in range(160):
         for x in range(240):
             d = math.hypot((x - ox - 13 * 8) / 11, (y - oy - 9 * 8) / 7) + .1 * math.sin(x * .8)
@@ -76,7 +88,7 @@ def paint():
             for i in range(8):
                 if px[x + i, y + j] not in (COL['sea'], COL['sea2'], COL['foam']):
                     px[x + i, y + j] = COL['sand' if (i * 3 + j * 5) % 7 else 'sand2']
-    for a, b in (('MAPSEC_CORALIA_ISLE', 'MAPSEC_CORALIA_TRAIL'), ('MAPSEC_CORALIA_TRAIL', 'MAPSEC_BLOSSOM_WOODS'), ('MAPSEC_CORALIA_BEACH', 'MAPSEC_CORALIA_COAST'), ('MAPSEC_PALMERA_BEACH', 'MAPSEC_PALMERA')):
+    for a, b in (('MAPSEC_CORALIA_TRAIL', 'MAPSEC_FROSTHORN'), ('MAPSEC_FROSTHORN', 'MAPSEC_FIRNHEIM'), ('MAPSEC_CORALIA_ISLE', 'MAPSEC_CORALIA_TRAIL'), ('MAPSEC_CORALIA_TRAIL', 'MAPSEC_BLOSSOM_WOODS'), ('MAPSEC_CORALIA_BEACH', 'MAPSEC_CORALIA_COAST'), ('MAPSEC_PALMERA_BEACH', 'MAPSEC_PALMERA')):
         (x1, y1), (x2, y2) = cell(a), cell(b)
         for y in range(min(y1, y2) + 3, max(y1, y2) + 5):
             for x in range(min(x1, x2) + 3, max(x1, x2) + 5):

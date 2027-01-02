@@ -1,10 +1,10 @@
 
 gText_AbnormalWeatherEnded_Rain::
-	tm_de 1552
+	tm_de 1840
 	.string "The massive downpour appears to\n"
 	.string "have stopped…$"
 
 gText_AbnormalWeatherEnded_Sun::
-	tm_de 1553
+	tm_de 1841
 	.string "The intense sunshine appears to\n"
 	.string "have subsided…$"

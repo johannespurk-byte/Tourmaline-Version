@@ -26,12 +26,15 @@ static const struct LevelCap sLevelCaps[] =
     {FLAG_BADGE01_GET,   1, TRAINER_ISLE_SERICA},     // the GYM of MOSSGROVE
     {VAR_CORALIA_TOWER,  3, TRAINER_ISLE_LINNEA},     // LINNEA at the lighthouse
     {VAR_CORALIA_TOWER,  9, TRAINER_ISLE_HELIO},      // SOLARA and HELIO on its roof
+    {VAR_FROST_STORY,    2, TRAINER_ISLE_EIRA},       // EIRA in the hut on the FROSTHORN
+    {VAR_FROST_STORY,    7, TRAINER_ISLE_EINAR},      // the GYM of FIRNHEIM
+    {VAR_FROST_STORY,    8, TRAINER_ISLE_LINNEA_2},   // LINNEA in front of it
     {VAR_CORALIA_NIGHT,  2, TRAINER_ISLE_NYX},        // NYX on the beach
     {VAR_CORALIA_TOWER, 15, TRAINER_ISLE_CORVIN_3},   // CORVIN at the pier
 };
 
 // after the last boss there is so far; grows with the difficulty like the teams do
-#define LEVEL_CAP_AFTER_LAST_BOSS 22
+#define LEVEL_CAP_AFTER_LAST_BOSS 28
 
 static bool32 IsLevelCapPassed(const struct LevelCap *cap)
 {

@@ -15,6 +15,7 @@ import stories
 import voyage
 import dream
 import quests
+import frost
 import tm_shops
 
 world = mw.main()
@@ -32,7 +33,7 @@ BEACH_MUSIC, FOREST_MUSIC = 'MUS_TM_CORALIA_BEACH', 'MUS_TM_CORALIA_FOREST'
 problems, taken = [], {}
 
 
-def outdoor(name, objects, signs, warps=(), coords=(), section='MAPSEC_CORALIA_ISLE', music=MUSIC, kind='ROUTE', on=None):
+def outdoor(name, objects, signs, warps=(), coords=(), section='MAPSEC_CORALIA_ISLE', music=MUSIC, kind='ROUTE', on=None, weather='SUNNY'):
     """objects and signs come with positions in the world"""
     land, world_, far_, walk_ = on or (mw, world, far, walk)       # the isle or the mainland
     x0, y0, w, h, _, layout = land.MAPS[name]
@@ -53,7 +54,7 @@ def outdoor(name, objects, signs, warps=(), coords=(), section='MAPSEC_CORALIA_I
     for d, n in land.CONNECTIONS[name]:
         r = land.MAPS[n]
         con.append(dict(map=IDS[n], offset=r[1] - y0 if d in ('left', 'right') else r[0] - x0, direction=d))
-    write_map(name, layout, warps, objects, signs, True, music, section, kind, con, coords)
+    write_map(name, layout, warps, objects, signs, True, music, section, kind, con, coords, weather)
 
 
 def many(cells, script):
@@ -332,7 +333,7 @@ outdoor(SOUTH, [
     obj('TM_CAMPFIRE', fx, fy, 'WALK_IN_PLACE_DOWN', '@Fire', 'FLAG_CORALIA_FIRE_OUT', 'LOCALID_CORALIA_CAMPFIRE'),
     obj('HIKER', fx - 3, fy, 'FACE_RIGHT', '@Seat', 'FLAG_CORALIA_FIRE_OUT', 'LOCALID_CORALIA_STORYTELLER'),
     obj('LITTLE_GIRL', fx + 3, fy, 'FACE_LEFT', '@Seat', 'FLAG_CORALIA_FIRE_OUT', 'LOCALID_CORALIA_LISTENER'),
-    light(fx, fy)] + finale.pier_objects() + stories.beach_objects() + stories.race_objects(sys.modules[__name__]) +
+    light(fx, fy)] + finale.pier_objects() + frost.floes() + stories.beach_objects() + stories.race_objects(sys.modules[__name__]) +
     [mon('KRABBY', x, y, 'WANDER_AROUND', '@Krabby%d' % (i % 3 + 1), 3, 1) for i, (x, y) in enumerate(KRABBY)] + [
     obj('TUBER_M', 26, 90, 'FACE_DOWN', '@PlayerOne'), obj('TUBER_F', 26, 94, 'FACE_UP', '@PlayerTwo'),
     obj('TUBER_M', 31, 93, 'FACE_RIGHT', '@Tuber'),
@@ -356,7 +357,7 @@ write_scripts(SOUTH, r'''
 	setflag FLAG_VISITED_CORALIA_ISLE
 	call CoraliaIsle_EventScript_CheckRoutes
 	setflag FLAG_TEMP_HIDE_PARTY
-''' + quests.SOUTH_TRANSITION + r'''	special Tourmaline_SetCampfire
+''' + frost.PIER_TRANSITION + quests.SOUTH_TRANSITION + r'''	special Tourmaline_SetCampfire
 	call_if_lt VAR_CORALIA_STATE, 3, @@_EventScript_NoBoat
 	call @@_EventScript_ShowFarewell
 	end
@@ -466,7 +467,7 @@ write_scripts(SOUTH, r'''
 	goto @@_EventScript_StayHere
 
 @@_EventScript_SailorBoat::
-	call @@_EventScript_Boat
+''' + frost.PIER_FIRST + r'''	call @@_EventScript_Boat
 	goto @@_EventScript_StayHere
 
 @@_EventScript_AskPalmera::
@@ -493,9 +494,9 @@ CoraliaIsle_EventScript_ShipSounds::
 	delay 60
 	return
 
-''' + (finale.pier_code(*mw.MAPS[SOUTH][:2]) + movements()).replace('@@_Movement_M', '@@_Movement_Pier') + voyage.pier_code(*mw.MAPS[SOUTH][:2], mw.PIER) + stories.beach_code(mw.MAPS[SOUTH][1]) + stories.race_code() + movements() + shop('Stand', ('FRESH_WATER', 'SODA_POP', 'LEMONADE', 'MOOMOO_MILK', 'CASTELIACONE'), False) + BACK % ('NotEast', 'NoPokemonYet', 'CoraliaIsle_Movement_Left') +
+''' + (finale.pier_code(*mw.MAPS[SOUTH][:2]) + movements()).replace('@@_Movement_M', '@@_Movement_Pier') + voyage.pier_code(*mw.MAPS[SOUTH][:2], mw.PIER) + frost.PIER_CODE + stories.beach_code(mw.MAPS[SOUTH][1]) + stories.race_code() + movements() + shop('Stand', ('FRESH_WATER', 'SODA_POP', 'LEMONADE', 'MOOMOO_MILK', 'CASTELIACONE'), False) + BACK % ('NotEast', 'NoPokemonYet', 'CoraliaIsle_Movement_Left') +
     ''.join(cry('Krabby%d' % i, 'KRABBY') for i in (1, 2, 3)) + quests.SOUTH_CODE + talk('PlayerOne', 'PlayerTwo', 'Tuber', 'Lifeguard', 'Customer', 'Gentleman') + read('SignPier', 'Castle'), [
-] + finale.PIER_TEXTS + voyage.PIER_TEXTS + stories.BEACH_TEXTS + stories.RACE_TEXTS + quests.SOUTH_TEXTS + [
+] + finale.PIER_TEXTS + frost.PIER_TEXTS + voyage.PIER_TEXTS + stories.BEACH_TEXTS + stories.RACE_TEXTS + quests.SOUTH_TEXTS + [
     ('Palmera', "Ahoy, {PLAYER}! The sea is calm, and the wind is blowing towards the mainland.\\pShall we sail to PALMERA?", "Ahoi, {PLAYER}! Die See ist ruhig, und der Wind weht zum Festland.\\pWollen wir nach PALMERA fahren?"),
     ('AllAboard', "All aboard! Cast off!", "Alle Mann an Bord! Leinen los!"),
     ('StayHere', "Enjoy the sun a bit longer. I'm not going anywhere.", "Dann genieß noch ein bisschen die Sonne. Ich laufe dir nicht weg."),
@@ -593,20 +594,21 @@ I = {n: v[:2] for n, v in mw.ITEMS.items()}
 outdoor(TRAIL, [fighter(g, x, y, f, '@' + n, s) for (x, y, f, s), g, n in zip(T, ('YOUNGSTER', 'LASS', 'BUG_CATCHER', 'PICNICKER', 'HIKER'), ('Jonas', 'Mira', 'Benno', 'Leonie', 'Hannes'))] + [
     obj('GIRL_3', 66, 31, 'FACE_UP', '@Girl'),
     obj('CORVIN', *dream.CORVIN_AT, 'FACE_LEFT', '0x0', 'FLAG_TEMP_HIDE_CORVIN', dream.TC),
-    *voyage.trail_objects(),
+    *voyage.trail_objects(), *frost.gate_objects(),
     mon('SKITTY', *stories.SKITTY_AT, 'FACE_DOWN', '@Skitty', flag='FLAG_TEMP_HIDE_SKITTY', local='LOCALID_TRAIL_SKITTY'),
     ball(*I['potion'], 'ITEM_SUPER_POTION', 'FLAG_ITEM_CORALIA_TRAIL_SUPER_POTION'),
     ball(*I['balls'], 'ITEM_NEST_BALL', 'FLAG_ITEM_CORALIA_TRAIL_NEST_BALL'),
     ball(*I['repel'], 'ITEM_MIRACLE_SEED', 'FLAG_ITEM_CORALIA_TRAIL_MIRACLE_SEED'),
     ball(*I['kingdranite'], 'ITEM_KINGDRANITE', 'FLAG_ITEM_CORALIA_TRAIL_KINGDRANITE')], [
-    sign(*S['trail_end'], '@SignMossgrove'), hidden(*I['hidden'], 'ITEM_ETHER', 'FLAG_HIDDEN_ITEM_CORALIA_TRAIL_ETHER')] + many([(80, 24)], '@Stump') + many([(50, 20)], '@StumpPage'),
+    sign(*S['trail_end'], '@SignMossgrove'), hidden(*I['hidden'], 'ITEM_ETHER', 'FLAG_HIDDEN_ITEM_CORALIA_TRAIL_ETHER')] + many([(80, 24)], '@Stump') + many([(50, 20)], '@StumpPage') + many([(44, 17), (45, 17)], '@SignTunnel'), frost.gate_warps(),
     coords=dream.circle_triggers(), section='MAPSEC_CORALIA_TRAIL', music=FOREST_MUSIC)
 write_scripts(TRAIL, r'''
 @@_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, @@_OnLoad
 	.byte 0
-''' + stories.TRAIL_CODE + dream.trail_code(world, BEDS) + voyage.trail_code() + stories.page('StumpPage', 2, 'Stump') + ''.join(battle(n, n.upper()) for n in ('Jonas', 'Mira', 'Benno', 'Leonie', 'Hannes')) + talk('Girl') + read('SignMossgrove') + quests.trace('Stump', 2), voyage.TRAIL_TEXTS + quests.STUMP_TEXTS + stories.TRAIL_TEXTS + dream.TRAIL_TEXTS + stories.PAGE_2 + [
+''' + stories.TRAIL_CODE + frost.GATE_CODE + dream.trail_code(world, BEDS) + voyage.trail_code() + stories.page('StumpPage', 2, 'Stump') + ''.join(battle(n, n.upper()) for n in ('Jonas', 'Mira', 'Benno', 'Leonie', 'Hannes')) + talk('Girl') + read('SignMossgrove') + quests.trace('Stump', 2), voyage.TRAIL_TEXTS + quests.STUMP_TEXTS + stories.TRAIL_TEXTS + dream.TRAIL_TEXTS + stories.PAGE_2 + [
+    *frost.GATE_TEXTS,
     ('JonasIntro', "Stop! This is my forest!\\p…Well, at least up to that tree there.", "Halt! Das ist mein Wald!\\p…Also, wenigstens bis zu dem Baum da."),
     ('JonasDefeat', "Okay, okay. It's your forest, too.", "Schon gut. Es ist auch dein Wald."),
     ('JonasAfter', "You can see the wild POKéMON here! If you don't want to battle, just walk around them.", "Hier kann man die wilden POKéMON sehen! Wenn du nicht kämpfen willst, geh einfach um sie herum."),
@@ -786,13 +788,14 @@ lab.write_lab()
 mainland.write(sys.modules[__name__])
 IDS[stories.NIGHT] = stories.IDS_NIGHT                 # new maps at the end
 stories.write_night(sys.modules[__name__])
+frost.write(sys.modules[__name__])
 if problems:
     raise SystemExit('\n'.join(problems))
 
 # where flying and the boat put the player down
 raw = json.load(open('src/data/heal_locations.json'))
 for h in raw['heal_locations']:
-    for i, n, c, m in (('CORALIA_ISLE', ISLE, mw.DOORS['home'], mw), ('MOSSGROVE', GROVE, mw.GROVE_DOORS['center'], mw), ('PALMERA', mainland.TOWN, mainland.DOORS['center'], mainland.land)):
+    for i, n, c, m in (('CORALIA_ISLE', ISLE, mw.DOORS['home'], mw), ('MOSSGROVE', GROVE, mw.GROVE_DOORS['center'], mw), ('PALMERA', mainland.TOWN, mainland.DOORS['center'], mainland.land), ('FIRNHEIM', frost.TOWN, frost.fw.DOORS['center'], frost.fw)):
         if h['id'] == 'HEAL_LOCATION_' + i:
             h['x'], h['y'] = c[0] - m.MAPS[n][0], c[1] + 1 - m.MAPS[n][1]
 open('src/data/heal_locations.json', 'w', encoding='utf-8').write(json.dumps(raw, indent=2, ensure_ascii=False) + '\n')

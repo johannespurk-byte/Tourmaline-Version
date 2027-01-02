@@ -50,7 +50,30 @@
 #define TRAINER_ISLE_RABAN                      1040
 #define TRAINER_ISLE_LICHT_5                    1041
 #define TRAINER_PALMERA_SOL                     1042
+#define TRAINER_ISLE_ANTON                      1043
+#define TRAINER_ISLE_BERTA                      1044
+#define TRAINER_ISLE_GERNOT                     1045
+#define TRAINER_ISLE_MILO                       1046
+#define TRAINER_ISLE_JETTE                      1047
+#define TRAINER_ISLE_EIRA                       1048
+#define TRAINER_ISLE_LASSE                      1049
+#define TRAINER_ISLE_SVEA                       1050
+#define TRAINER_ISLE_IVO                        1051
+#define TRAINER_ISLE_GRETA                      1052
+#define TRAINER_ISLE_NILS                       1053
+#define TRAINER_ISLE_RUNAR                      1054
+#define TRAINER_ISLE_ALMA                       1055
+#define TRAINER_ISLE_LICHT_6                    1056
+#define TRAINER_ISLE_LICHT_7                    1057
+#define TRAINER_ISLE_SOLARA_2                   1058
+#define TRAINER_ISLE_EMIL                       1059
+#define TRAINER_ISLE_JULE                       1060
+#define TRAINER_ISLE_FALK                       1061
+#define TRAINER_ISLE_SMILLA                     1062
+#define TRAINER_ISLE_EINAR                      1063
+#define TRAINER_ISLE_LINNEA_2                   1064
+#define TRAINER_ISLE_BERTHOLD                   1065
 
-#define TRAINERS_COUNT_TOURMALINE               (TRAINER_TOURMALINE_START + 43)
+#define TRAINERS_COUNT_TOURMALINE               (TRAINER_TOURMALINE_START + 66)
 
 #endif // GUARD_CONSTANTS_OPPONENTS_TOURMALINE_H

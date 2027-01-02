@@ -631,6 +631,8 @@ enum TrainerClassID
     TRAINER_CLASS_ETERNITY_ADMIN,
     TRAINER_CLASS_ETERNITY_LEADER,
     TRAINER_CLASS_GROVE_WARDEN, // leads a totem trial
+    TRAINER_CLASS_TOTEM_KEEPER, // leads the trial on the mountain
+    TRAINER_CLASS_BATH_MASTER,
 
     TRAINER_CLASS_COUNT,
 };

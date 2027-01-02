@@ -50,7 +50,22 @@
     "CoraliaIsle_Lighthouse_Lenses",
     "CoraliaIsle_Lighthouse_Signal",
     "CoraliaIsle_Lighthouse_Lamp",
-    "CoraliaIsle_NightBeach"
+    "CoraliaIsle_NightBeach",
+    "Frosthorn",
+    "Frosthorn_Snowfield",
+    "Frosthorn_Summit",
+    "Firnheim",
+    "Frosthorn_Hut",
+    "Frosthorn_IceHall",
+    "Firnheim_PokemonCenter_1F",
+    "Firnheim_PokemonCenter_2F",
+    "Firnheim_Mart",
+    "Firnheim_BathHouse",
+    "Firnheim_House1",
+    "Firnheim_House2",
+    "Firnheim_House3",
+    "Firnheim_House4",
+    "Firnheim_Gym"
   ],
   "gMapGroup_Link": [
     "BattleColosseum_2P",

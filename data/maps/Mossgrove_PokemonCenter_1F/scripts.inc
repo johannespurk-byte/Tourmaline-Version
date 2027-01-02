@@ -49,42 +49,42 @@ Mossgrove_PokemonCenter_1F_EventScript_Found::
 	end
 
 Mossgrove_PokemonCenter_1F_Text_Giggles:
-	tm_de 832
+	tm_de 1120
 	.string "Berry bushes. A little sign says:\n"
 	.string "“For hungry POKéMON”\p"
 	.string "…Somebody has written “AND GHOSTS”\n"
 	.string "underneath.$"
 
 Mossgrove_PokemonCenter_1F_Text_Found:
-	tm_de 831
+	tm_de 1119
 	.string "MISDREAVUS: Dreee-BOO!!\p"
 	.string "The NURSE drops a tray. Found!$"
 
 Mossgrove_PokemonCenter_1F_Text_NextRound:
-	tm_de 834
+	tm_de 1122
 	.string "It bows to the NURSE as an apology\n"
 	.string "and floats through the ceiling.\p"
 	.string "The boy at the well knows the last\n"
 	.string "rhyme!$"
 
 Mossgrove_PokemonCenter_1F_Text_Fireplace:
-	tm_de 830
+	tm_de 1118
 	.string "The fire crackles. It smells of\n"
 	.string "resin and roasted chestnuts.$"
 
 Mossgrove_PokemonCenter_1F_Text_Planter:
-	tm_de 835
+	tm_de 1123
 	.string "Berry bushes. A little sign says:\n"
 	.string "“For hungry POKéMON”$"
 
 Mossgrove_PokemonCenter_1F_Text_Hiker:
-	tm_de 833
+	tm_de 1121
 	.string "The smell of moss and fresh wood… I\n"
 	.string "came for a night and I've been here\l"
 	.string "for a week!$"
 
 Mossgrove_PokemonCenter_1F_Text_Twin:
-	tm_de 836
+	tm_de 1124
 	.string "My sister lives on the coast. We\n"
 	.string "wave at each other with lamps at\l"
 	.string "night!$"

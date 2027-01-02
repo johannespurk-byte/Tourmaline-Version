@@ -66,6 +66,7 @@ static EWRAM_DATA struct Log *sLog = NULL;
 TEXT2(sText_Help, "{DPAD_UPDOWN} Choose  {L_BUTTON} {R_BUTTON} Page  {B_BUTTON} Back", "{DPAD_UPDOWN} Wählen  {L_BUTTON} {R_BUTTON} Seite  {B_BUTTON} Zurück");
 TEXT2(sText_Story, "Story", "Geschichte");
 TEXT2(sText_Isle, "Isle", "Insel");
+TEXT2(sText_Mountain, "Peak", "Berg");
 TEXT2(sText_New, "New", "Neu");
 TEXT2(sText_Open, "Under way", "Läuft");
 TEXT2(sText_Done, "Done", "Erledigt");
@@ -104,7 +105,47 @@ TEXT2(sMain_Watch, "KAIA, the GYM LEADER of PALMERA, keeps watch at the camp fir
 TEXT2(sMain_Tide, "The sea is dreaming badly. Talk to KAIA at the camp fire and wake it up!", "Das Meer träumt schlecht. Sprich am Lagerfeuer mit KAIA und weck es auf!");
 TEXT2(sMain_Mainland, "The tide is calm again. KAIA is pumping out her GYM, and the bridge to the south is being repaired. The story goes on here soon.", "Das Meer ist wieder ruhig. KAIA pumpt ihre ARENA aus, und die Brücke im Süden wird repariert. Hier geht die Geschichte bald weiter.");
 
+TEXT2(sFrost_Eira, "Drift ice is blocking the pier! Take the tunnel in the north of the INLAND PATH up to the FROSTHORN and find EIRA in the HUT.", "Treibeis blockiert den Steg! Geh durch den Tunnel im Norden vom INSELPFAD auf das FROSTHORN und such EIRA in der HÜTTE.");
+TEXT2(sFrost_Summit, "Lights on the summit! Cross the SNOWFIELD and drive TEAM LICHT away from its sun catcher.", "Lichter auf dem GIPFEL! Geh über das SCHNEEFELD und vertreibe TEAM LICHT von seinem Sonnenfänger.");
+TEXT2(sFrost_Hall, "The ICE HALL on the summit is open. EIRA is waiting inside for the second totem trial.", "Die EISHALLE auf dem GIPFEL ist offen. Drinnen wartet EIRA mit der zweiten Totem-Prüfung.");
+TEXT2(sFrost_Flames, "Light the four fires of the ICE HALL in the order of the rhyme. EIRA will tell it to you again.", "Entzünde die vier Feuer der EISHALLE in der Reihenfolge des Spruchs. EIRA sagt ihn dir noch einmal auf.");
+TEXT2(sFrost_Totem, "All four fires are burning! Call the totem at the altar of the ICE HALL.", "Alle vier Feuer brennen! Ruf am Altar der EISHALLE das Totem.");
+TEXT2(sFrost_Town, "The snow wall has melted. The way to FIRNHEIM is open, and EINAR is waiting in its GYM!", "Die Schneewand ist geschmolzen. Der Weg nach FIRNHEIM ist frei, und in der ARENA wartet EINAR!");
+TEXT2(sFrost_Linnea, "You have the AURORA BADGE! LINNEA is waiting outside the GYM of FIRNHEIM.", "Du hast den NORDLICHT-ORDEN! Vor der ARENA von FIRNHEIM wartet LINNEA.");
+TEXT2(sFrost_Sailor, "The storm is over. Go and see whether the ice before the pier of the southern beach is gone.", "Der Sturm ist vorbei. Schau am Steg vom Südstrand nach, ob das Treibeis weg ist.");
+
 static u32 CountFlags(u32 first, u32 count);
+
+// the mountain in the north, before the boat is built
+static bool32 IsFrostOpen(void)
+{
+    return VarGet(VAR_CORALIA_TOWER) == 14 && VarGet(VAR_CORALIA_NIGHT) == 0 && VarGet(VAR_CORALIA_BOAT) == 0 && VarGet(VAR_FROST_STORY) < 9;
+}
+
+static const u8 *GetFrostStep(void)
+{
+    switch (VarGet(VAR_FROST_STORY))
+    {
+    case 0:
+        return T2(sMain_Sailor);
+    case 1:
+        return T2(sFrost_Eira);
+    case 2:
+        return T2(sFrost_Summit);
+    case 3:
+        return T2(sFrost_Hall);
+    case 4:
+        return T2(sFrost_Flames);
+    case 5:
+        return T2(sFrost_Totem);
+    case 6:
+        return T2(sFrost_Town);
+    case 7:
+        return T2(sFrost_Linnea);
+    }
+    return T2(sFrost_Sailor);
+}
+
 
 // a boat for three, before the last evening
 static const u8 *GetBoatStep(void)
@@ -143,6 +184,8 @@ static const u8 *GetMainStep(void)
     }
     if (tower == 15)
         return T2(sMain_Boat);
+    if (IsFrostOpen())
+        return GetFrostStep();
     if (tower == 14 && VarGet(VAR_CORALIA_NIGHT) == 0 && VarGet(VAR_CORALIA_BOAT) < 2)
         return GetBoatStep();
     if (tower == 14)
@@ -321,6 +364,109 @@ static struct Step Step_Traces(void)
     }
 }
 
+TEXT2(sBell_New, "The sleigh of a granny in FIRNHEIM has been silent since the storm.", "Der Schlitten einer alten Dame in FIRNHEIM ist seit dem Sturm stumm.");
+TEXT2(sBell_Open, "Bells: {STR_VAR_1} of 4. One lies on the SLOPE, two on the SNOWFIELD, one on the SUMMIT.", "Glöckchen: {STR_VAR_1} von 4. Eins liegt am HANG, zwei auf dem SCHNEEFELD, eins auf dem GIPFEL.");
+TEXT2(sBell_Back, "All four bells! Bring them to the granny in FIRNHEIM.", "Alle vier Glöckchen! Bring sie der alten Dame in FIRNHEIM.");
+TEXT2(sBell_Done, "Kling, klang, kling, klong. The last one has always been a bit out of tune.", "Kling, klang, kling, klong. Das letzte war schon immer ein bisschen verstimmt.");
+TEXT2(sRolf_New, "In FIRNHEIM stands the biggest snowman in the world. Something is missing in his face.", "In FIRNHEIM steht der größte Schneemann der Welt. In seinem Gesicht fehlt etwas.");
+TEXT2(sRolf_Open, "ROLF has {STR_VAR_1} of 3. Nose: kitchen of the HUT. Eyes: coal on the SLOPE. Scarf: bathhouse of FIRNHEIM.", "ROLF hat {STR_VAR_1} von 3. Nase: Küche der HÜTTE. Augen: Kohlen am HANG. Schal: Badehaus von FIRNHEIM.");
+TEXT2(sRolf_Back, "Nose, eyes, scarf: everything is there. Off to ROLF in FIRNHEIM!", "Nase, Augen, Schal: alles da. Auf zu ROLF nach FIRNHEIM!");
+TEXT2(sRolf_Done, "At night, ROLF watches over the village. In the morning, he stands a bit further to the left.", "Nachts passt ROLF auf das Dorf auf. Am Morgen steht er ein Stückchen weiter links.");
+TEXT2(sBall_New, "A girl in FIRNHEIM is looking out of the window all day. Is she waiting for somebody?", "Ein Mädchen in FIRNHEIM schaut den ganzen Tag aus dem Fenster. Auf wen es wohl wartet?");
+TEXT2(sBall_Summit, "SPHEAL has run away! Somebody has seen a ball with flippers on the SUMMIT.", "SEEMOPS ist weggelaufen! Auf dem GIPFEL hat jemand eine Kugel mit Flossen gesehen.");
+TEXT2(sBall_Field, "SPHEAL has rolled down the stairs, all the way to the SNOWFIELD.", "SEEMOPS ist die Treppe hinuntergerollt, bis aufs SCHNEEFELD.");
+TEXT2(sBall_Slope, "SPHEAL has rolled on to the SLOPE. It thinks this is a game.", "SEEMOPS ist weiter bis zum HANG gerollt. Es hält das Ganze für ein Spiel.");
+TEXT2(sBall_Back, "You have caught SPHEAL! The girl in FIRNHEIM will be happy.", "Du hast SEEMOPS gefangen! Das Mädchen in FIRNHEIM wird sich freuen.");
+TEXT2(sBall_Done, "SPHEAL sleeps in the bathtub now. The bathtub is no longer free.", "SEEMOPS schläft jetzt in der Badewanne. Die Badewanne ist nicht mehr frei.");
+TEXT2(sFlag_New, "JOST of the mountain rescue sits in the HUT over a pile of red cloth.", "JOST von der Bergwacht sitzt in der HÜTTE vor einem Haufen rotem Stoff.");
+TEXT2(sFlag_Open, "Flags tied: {STR_VAR_1} of 3. Two poles are on the SNOWFIELD, one is on the SUMMIT.", "Fahnen angebunden: {STR_VAR_1} von 3. Zwei Stangen stehen auf dem SCHNEEFELD, eine auf dem GIPFEL.");
+TEXT2(sFlag_Back, "All poles have their flag again. Tell JOST in the HUT!", "Alle Stangen haben wieder eine Fahne. Sag JOST in der HÜTTE Bescheid!");
+TEXT2(sFlag_Done, "Somebody will find the way home because of you. We only do not know who yet.", "Irgendwer findet deinetwegen nach Hause. Wir wissen nur noch nicht, wer.");
+TEXT2(sSoup_New, "It smells like soup in the HUT. Much more soup than three people can eat.", "In der HÜTTE riecht es nach Suppe. Nach viel mehr Suppe, als drei Leute essen können.");
+TEXT2(sSoup_Open, "Bowls: {STR_VAR_1} of 3. For a runner on the SLOPE, a fisherman on the frozen lake and somebody cold on the SUMMIT.", "Schüsseln: {STR_VAR_1} von 3. Für einen Läufer am HANG, einen Angler auf dem See und jemanden, der auf dem GIPFEL friert.");
+TEXT2(sSoup_Back, "All bowls are empty. Bring them back to the kitchen of the HUT.", "Alle Schüsseln sind leer. Bring sie zurück in die Küche der HÜTTE.");
+TEXT2(sSoup_Done, "The secret of the soup: a pinch more than one dares.", "Das Geheimnis der Suppe: eine Prise mehr, als man sich traut.");
+TEXT2(sGiant_New, "A fisherman on the frozen lake of the SNOWFIELD has lost his sandwich to something very big.", "Ein Angler auf dem See im SCHNEEFELD hat sein Butterbrot an etwas sehr Großes verloren.");
+TEXT2(sGiant_Open, "Something is humming under the ice. Hold the line for the fisherman!", "Unter dem Eis brummt etwas. Halte für den Angler die Schnur!");
+TEXT2(sGiant_Done, "It was a CETITAN. Since then, it gets a sandwich of its own.", "Es war ein KOLOWAL. Seitdem bekommt es ein eigenes Butterbrot.");
+TEXT2(sNorth_New, "An astronomer has set up a telescope on the SUMMIT.", "Auf dem GIPFEL hat jemand ein Fernrohr aufgebaut.");
+TEXT2(sNorth_Open, "The northern lights only show themselves in the dark. Visit the astronomer in the evening or at night.", "Das Nordlicht zeigt sich nur im Dunkeln. Komm am Abend oder in der Nacht wieder auf den GIPFEL.");
+TEXT2(sNorth_Done, "Dreams of sleeping POKéMON or particles from the sun? The first version is prettier.", "Träume von schlafenden POKéMON oder Teilchen von der Sonne? Die erste Erklärung ist schöner.");
+TEXT2(sLady_New, "An old hunter in FIRNHEIM does not go into the forest any more. Ask him why.", "Ein alter Jäger in FIRNHEIM geht nicht mehr in den Wald. Frag ihn, warum.");
+TEXT2(sLady_Open, "A lady in white hums between the trees of the SLOPE. Find out who she is!", "Zwischen den Bäumen am HANG summt eine Frau in Weiß. Finde heraus, wer sie ist!");
+TEXT2(sLady_Back, "It was a FROSLASS. The old hunter in FIRNHEIM should know about it.", "Es war ein FROSDEDJE. Das sollte der alte Jäger in FIRNHEIM wissen.");
+TEXT2(sLady_Done, "She only wanted to sing. Nobody had ever listened to the end.", "Sie wollte nur singen. Bis zum Ende hatte ihr nie jemand zugehört.");
+TEXT2(sBath_New, "BERTHOLD, the bath master of FIRNHEIM, only battles against people with the AURORA BADGE.", "BERTHOLD, der Bademeister von FIRNHEIM, kämpft nur gegen Leute mit dem NORDLICHT-ORDEN.");
+TEXT2(sBath_Open, "You have the AURORA BADGE. BERTHOLD is waiting at the edge of the pool, and it will get hot!", "Du hast den NORDLICHT-ORDEN. BERTHOLD wartet am Beckenrand, und es wird heiß!");
+TEXT2(sBath_Done, "Free bathing, for life. The vest smells a bit of soup.", "Freies Baden, ein Leben lang. Die Weste riecht ein bisschen nach Suppe.");
+
+// nine small stories with the same frame: nobody has asked yet, asked, everything found, thanked
+static struct Step FrostStep(u32 n, const u8 *isNew, const u8 *isOpen, const u8 *isReady, const u8 *isDone, bool32 ready)
+{
+    if (FlagGet(FLAG_FROST_Q1_DONE + 2 * (n - 1)))
+        return (struct Step){QUEST_DONE, isDone};
+    if (!FlagGet(FLAG_FROST_Q1_OPEN + 2 * (n - 1)))
+        return (struct Step){QUEST_NEW, isNew};
+    return (struct Step){QUEST_OPEN, ready ? isReady : isOpen};
+}
+
+static u32 CountForText(u32 first, u32 count)
+{
+    u32 n = CountFlags(first, count);
+
+    ConvertIntToDecimalStringN(gStringVar1, n, STR_CONV_MODE_LEFT_ALIGN, 1);
+    return n;
+}
+
+static struct Step Step_Bells(void)
+{
+    return FrostStep(1, T2(sBell_New), T2(sBell_Open), T2(sBell_Back), T2(sBell_Done), CountForText(FLAG_FROST_BELL_1, 4) == 4);
+}
+
+static struct Step Step_Snowman(void)
+{
+    return FrostStep(2, T2(sRolf_New), T2(sRolf_Open), T2(sRolf_Back), T2(sRolf_Done), CountForText(FLAG_FROST_SNOWMAN_1, 3) == 3);
+}
+
+static struct Step Step_Spheal(void)
+{
+    u32 place = VarGet(VAR_FROST_SPHEAL);
+
+    return FrostStep(3, T2(sBall_New), place == 3 ? T2(sBall_Slope) : place == 2 ? T2(sBall_Field) : T2(sBall_Summit), T2(sBall_Back), T2(sBall_Done), place == 4);
+}
+
+static struct Step Step_Flags(void)
+{
+    return FrostStep(4, T2(sFlag_New), T2(sFlag_Open), T2(sFlag_Back), T2(sFlag_Done), CountForText(FLAG_FROST_POLE_1, 3) == 3);
+}
+
+static struct Step Step_Soup(void)
+{
+    return FrostStep(5, T2(sSoup_New), T2(sSoup_Open), T2(sSoup_Back), T2(sSoup_Done), CountForText(FLAG_FROST_SOUP_1, 3) == 3);
+}
+
+static struct Step Step_Giant(void)
+{
+    return FrostStep(6, T2(sGiant_New), T2(sGiant_Open), T2(sGiant_Open), T2(sGiant_Done), FALSE);
+}
+
+static struct Step Step_NorthernLights(void)
+{
+    return FrostStep(7, T2(sNorth_New), T2(sNorth_Open), T2(sNorth_Open), T2(sNorth_Done), FALSE);
+}
+
+static struct Step Step_WhiteLady(void)
+{
+    return FrostStep(8, T2(sLady_New), T2(sLady_Open), T2(sLady_Back), T2(sLady_Done), FlagGet(FLAG_FROST_GIFT_6));
+}
+
+static struct Step Step_BathMaster(void)
+{
+    if (FlagGet(FLAG_BADGE02_GET) && !FlagGet(FLAG_FROST_Q9_DONE))
+        STEP(QUEST_OPEN, sBath_Open);
+    return FrostStep(9, T2(sBath_New), T2(sBath_Open), T2(sBath_Open), T2(sBath_Done), FALSE);
+}
+
 static const struct Quest sQuestsIsle[] =
 {
     {{COMPOUND_STRING("HEDDA's log book"), COMPOUND_STRING("HEDDAS Logbuch")}, SPECIES_VOLBEAT, ITEM_SHELL_BELL, Step_LogBook},
@@ -330,6 +476,19 @@ static const struct Quest sQuestsIsle[] =
     {{COMPOUND_STRING("King of the Beach"), COMPOUND_STRING("König vom Strand")}, SPECIES_SANDYGAST, ITEM_SOFT_SAND, Step_Shovel},
     {{COMPOUND_STRING("Hide-and-seek"), COMPOUND_STRING("Versteckspiel")}, SPECIES_MISDREAVUS, ITEM_SPELL_TAG, Step_Hide},
     {{COMPOUND_STRING("Black traces"), COMPOUND_STRING("Schwarze Spuren")}, SPECIES_SABLEYE, ITEM_SCOPE_LENS, Step_Traces},
+};
+
+static const struct Quest sQuestsMountain[] =
+{
+    {{COMPOUND_STRING("Four bells"), COMPOUND_STRING("Vier Glöckchen")}, SPECIES_CHIMECHO, ITEM_RAZOR_CLAW, Step_Bells},
+    {{COMPOUND_STRING("A face for ROLF"), COMPOUND_STRING("Ein Gesicht für ROLF")}, SPECIES_SNOVER, ITEM_ICE_STONE, Step_Snowman},
+    {{COMPOUND_STRING("The runaway ball"), COMPOUND_STRING("Die Ausreißerkugel")}, SPECIES_SPHEAL_ETERNIA, ITEM_QUICK_CLAW, Step_Spheal},
+    {{COMPOUND_STRING("Red flags"), COMPOUND_STRING("Rote Fahnen")}, SPECIES_MACHOP, ITEM_FOCUS_BAND, Step_Flags},
+    {{COMPOUND_STRING("Soup for everybody"), COMPOUND_STRING("Suppe für alle")}, SPECIES_SWINUB, ITEM_DAMP_ROCK, Step_Soup},
+    {{COMPOUND_STRING("Under the ice"), COMPOUND_STRING("Unter dem Eis")}, SPECIES_CETITAN, ITEM_MYSTIC_WATER, Step_Giant},
+    {{COMPOUND_STRING("Northern lights"), COMPOUND_STRING("Nordlicht")}, SPECIES_CRYOGONAL, ITEM_SHINY_STONE, Step_NorthernLights},
+    {{COMPOUND_STRING("The lady in white"), COMPOUND_STRING("Die Frau in Weiß")}, SPECIES_FROSLASS, ITEM_DUSK_STONE, Step_WhiteLady},
+    {{COMPOUND_STRING("The warm foot"), COMPOUND_STRING("Der warme Fuß")}, SPECIES_CAMERUPT, ITEM_ASSAULT_VEST, Step_BathMaster},
 };
 
 // the pages after the story
@@ -343,6 +502,7 @@ struct QuestRegion
 static const struct QuestRegion sRegions[] =
 {
     {{sText_Isle_EN, sText_Isle_DE}, sQuestsIsle, ARRAY_COUNT(sQuestsIsle)},
+    {{sText_Mountain_EN, sText_Mountain_DE}, sQuestsMountain, ARRAY_COUNT(sQuestsMountain)},
 };
 
 #define PAGES (1 + ARRAY_COUNT(sRegions))
@@ -390,6 +550,7 @@ enum
     CHAPTER_DREAM,
     CHAPTER_TOWER,
     CHAPTER_CHART,
+    CHAPTER_FROST,
     CHAPTER_BOAT,
     CHAPTER_PALMERA,
     CHAPTER_COUNT
@@ -415,6 +576,9 @@ static const struct Chapter sChapters[CHAPTER_COUNT] =
     [CHAPTER_CHART] = CHAPTER("The old chart", "Die alte Karte",
         "The thieves did not get far. The sea chart hangs in the LAB again, and now you know what it shows.",
         "Weit sind die Diebe nicht gekommen. Die Seekarte hängt wieder im LABOR, und jetzt weißt du, was sie zeigt.", SPECIES_MURKROW),
+    [CHAPTER_FROST] = CHAPTER("Winter in the north", "Winter im Norden",
+        "TEAM LICHT wanted to melt the FROSTHORN. You stopped them, passed the second trial and won the AURORA BADGE in FIRNHEIM.",
+        "TEAM LICHT wollte das FROSTHORN auftauen. Du hast sie aufgehalten, die zweite Prüfung bestanden und in FIRNHEIM den NORDLICHT-ORDEN gewonnen.", SPECIES_GLALIE),
     [CHAPTER_BOAT] = CHAPTER("A boat for three", "Ein Boot für drei",
         "A sail, an anchor, a compass and one last evening at the fire. Then you put out to sea.",
         "Ein Segel, ein Anker, ein Kompass und ein letzter Abend am Feuer. Dann seid ihr losgefahren.", SPECIES_WINGULL),
@@ -428,7 +592,7 @@ static u32 GetChapter(void)
     if (tower >= 16)
         return CHAPTER_PALMERA;
     if (tower >= 14)
-        return CHAPTER_BOAT;
+        return IsFrostOpen() ? CHAPTER_FROST : CHAPTER_BOAT;
     if (tower >= 11)
         return CHAPTER_CHART;
     if (tower >= 2 || FlagGet(FLAG_BADGE01_GET))

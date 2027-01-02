@@ -7,6 +7,8 @@ CoraliaIsle_SouthBeach_OnTransition:
 	setflag FLAG_VISITED_CORALIA_ISLE
 	call CoraliaIsle_EventScript_CheckRoutes
 	setflag FLAG_TEMP_HIDE_PARTY
+	setflag FLAG_TEMP_HIDE_FROST_FLOES
+	call CoraliaIsle_SouthBeach_EventScript_CheckFloes
 	clearflag FLAG_TEMP_HIDE_GULL
 	call_if_eq VAR_QUEST_SHOVEL, 2, CoraliaIsle_SouthBeach_EventScript_GullIsGone
 	special Tourmaline_SetCampfire
@@ -119,6 +121,31 @@ CoraliaIsle_SouthBeach_EventScript_Sailor::
 	goto CoraliaIsle_SouthBeach_EventScript_StayHere
 
 CoraliaIsle_SouthBeach_EventScript_SailorBoat::
+	goto_if_ge VAR_CORALIA_NIGHT, 1, CoraliaIsle_SouthBeach_EventScript_NoIce
+	goto_if_ge VAR_CORALIA_BOAT, 1, CoraliaIsle_SouthBeach_EventScript_NoIce
+	goto_if_ge VAR_FROST_STORY, 9, CoraliaIsle_SouthBeach_EventScript_NoIce
+	goto_if_eq VAR_FROST_STORY, 8, CoraliaIsle_SouthBeach_EventScript_IceGone
+	goto_if_ge VAR_FROST_STORY, 6, CoraliaIsle_SouthBeach_EventScript_IceMelts
+	goto_if_ge VAR_FROST_STORY, 1, CoraliaIsle_SouthBeach_EventScript_IceStill
+	msgbox CoraliaIsle_SouthBeach_Text_Ice, MSGBOX_DEFAULT
+	setvar VAR_FROST_STORY, 1
+	release
+	end
+
+CoraliaIsle_SouthBeach_EventScript_IceStill::
+	msgbox CoraliaIsle_SouthBeach_Text_IceStill, MSGBOX_DEFAULT
+	release
+	end
+
+CoraliaIsle_SouthBeach_EventScript_IceMelts::
+	msgbox CoraliaIsle_SouthBeach_Text_IceMelts, MSGBOX_DEFAULT
+	release
+	end
+
+CoraliaIsle_SouthBeach_EventScript_IceGone::
+	msgbox CoraliaIsle_SouthBeach_Text_IceGone, MSGBOX_DEFAULT
+	setvar VAR_FROST_STORY, 9
+CoraliaIsle_SouthBeach_EventScript_NoIce::
 	call CoraliaIsle_SouthBeach_EventScript_Boat
 	goto CoraliaIsle_SouthBeach_EventScript_StayHere
 
@@ -488,6 +515,15 @@ CoraliaIsle_SouthBeach_Text_Picture1:
 
 CoraliaIsle_SouthBeach_Text_Picture2:
 	.string "{TM_DE}The lighthouse$Den Leuchtturm$"
+
+@ ------------------------------ ice in summer (see frost.py)
+CoraliaIsle_SouthBeach_EventScript_CheckFloes::
+	goto_if_ne VAR_CORALIA_TOWER, 14, Common_EventScript_NopReturn
+	goto_if_ge VAR_CORALIA_NIGHT, 1, Common_EventScript_NopReturn
+	goto_if_ge VAR_CORALIA_BOAT, 1, Common_EventScript_NopReturn
+	goto_if_ge VAR_FROST_STORY, 9, Common_EventScript_NopReturn
+	clearflag FLAG_TEMP_HIDE_FROST_FLOES
+	return
 
 CoraliaIsle_SouthBeach_EventScript_ShowParty::
 	clearflag FLAG_TEMP_HIDE_PARTY
@@ -911,7 +947,7 @@ CoraliaIsle_SouthBeach_EventScript_Castle::
 	end
 
 CoraliaIsle_SouthBeach_Text_MomPacked:
-	tm_de 557
+	tm_de 561
 	.string "There you are, my darling! LINNEA\n"
 	.string "has told us everything. All of it!\l"
 	.string "The lighthouse, the people in\l"
@@ -928,13 +964,13 @@ CoraliaIsle_SouthBeach_Text_DadProud:
 	.string "{PLAYER}.$"
 
 CoraliaIsle_SouthBeach_Text_MomGives:
-	tm_de 555
+	tm_de 559
 	.string "And this has brought our family\n"
 	.string "luck for ages. Let a POKéMON hold\l"
 	.string "it, then you'll never go hungry!$"
 
 CoraliaIsle_SouthBeach_Text_LinneaReady:
-	tm_de 553
+	tm_de 557
 	.string "I have my pillow, my swimsuit and\n"
 	.string "eleven kinds of biscuits. We can\l"
 	.string "go!$"
@@ -974,7 +1010,7 @@ CoraliaIsle_SouthBeach_Text_CorvinAfter:
 	.string "nonsense.$"
 
 CoraliaIsle_SouthBeach_Text_LinneaHug:
-	tm_de 552
+	tm_de 556
 	.string "CORVIN! Did you just say “friend”?\n"
 	.string "Come here, I have to hug you!$"
 
@@ -984,7 +1020,7 @@ CoraliaIsle_SouthBeach_Text_CorvinNoHug:
 	.string "quotation!$"
 
 CoraliaIsle_SouthBeach_Text_MomGoodbye:
-	tm_de 556
+	tm_de 560
 	.string "Write to us from time to time! And\n"
 	.string "come home whenever you like. Your\l"
 	.string "bed is always made.\p"
@@ -998,7 +1034,7 @@ CoraliaIsle_SouthBeach_Text_DadGoodbye:
 	.string "for you every night.$"
 
 CoraliaIsle_SouthBeach_Text_LinneaBoat:
-	tm_de 551
+	tm_de 555
 	.string "Look, WINGULL are flying ahead of\n"
 	.string "us! Come on, {PLAYER}, talk to the\l"
 	.string "sailor!$"
@@ -1007,6 +1043,53 @@ CoraliaIsle_SouthBeach_Text_CorvinBoat:
 	tm_de 532
 	.string "There's a GYM in PALMERA. I'll be\n"
 	.string "the first one in, just so you know.$"
+
+CoraliaIsle_SouthBeach_Text_Ice:
+	tm_de 546
+	.string "Thirty-five years at sea, and I've\n"
+	.string "never seen anything like it. Look\l"
+	.string "at the water! Ice! In the middle of\l"
+	.string "summer!\p"
+	.string "BERGMITE are drifting past my pier\n"
+	.string "as if they were on holiday. I can't\l"
+	.string "bring any boat out like this, it\l"
+	.string "would be crushed like a nut.\p"
+	.string "The ice comes from the FROSTHORN,\n"
+	.string "the mountain in the north of the\l"
+	.string "isle. There's a tunnel at the\l"
+	.string "INLAND PATH, JOST of the mountain\l"
+	.string "rescue guards it. If somebody finds\l"
+	.string "out what's going on up there, we\l"
+	.string "can think about sailing again.$"
+
+CoraliaIsle_SouthBeach_Text_IceStill:
+	tm_de 549
+	.string "Ice, ice, nothing but ice. Have you\n"
+	.string "already been on the FROSTHORN? The\l"
+	.string "tunnel is at the INLAND PATH, in\l"
+	.string "the north of the big clearing.$"
+
+CoraliaIsle_SouthBeach_Text_IceMelts:
+	tm_de 548
+	.string "The floes are getting smaller!\n"
+	.string "Something has calmed down up there,\l"
+	.string "hasn't it? But it will take a while\l"
+	.string "until the last one has melted.\p"
+	.string "Until then, have a look at\n"
+	.string "FIRNHEIM. They have a GYM there and\l"
+	.string "the best bath on the isle. My back\l"
+	.string "can tell you all about it.$"
+
+CoraliaIsle_SouthBeach_Text_IceGone:
+	tm_de 547
+	.string "{PLAYER}! It's gone! This morning\n"
+	.string "there was a crack, and then the sun\l"
+	.string "came out, and every single floe\l"
+	.string "melted away!\p"
+	.string "The last BERGMITE even waved at me.\n"
+	.string "So that was you, up there on the\l"
+	.string "FROSTHORN? Well, then. Now we can\l"
+	.string "talk about your big journey!$"
 
 CoraliaIsle_SouthBeach_Text_BoatRuined:
 	tm_de 526
@@ -1060,18 +1143,18 @@ CoraliaIsle_SouthBeach_Text_BoatMissing:
 	.string "But something is still missing.$"
 
 CoraliaIsle_SouthBeach_Text_NoSail:
-	tm_de 560
+	tm_de 564
 	.string "The sail! SERICA in the GYM of\n"
 	.string "MOSSGROVE can surely weave one.$"
 
 CoraliaIsle_SouthBeach_Text_NoAnchor:
-	tm_de 558
+	tm_de 562
 	.string "The anchor! It must be somewhere on\n"
 	.string "the LIGHTHOUSE WAY. Ask OLE in the\l"
 	.string "lighthouse, he knows more.$"
 
 CoraliaIsle_SouthBeach_Text_NoCompass:
-	tm_de 559
+	tm_de 563
 	.string "The compass! The fellow in white\n"
 	.string "has run to the INLAND PATH with it.$"
 
@@ -1102,17 +1185,17 @@ CoraliaIsle_SouthBeach_Text_BoatPaint:
 	.string "What shall I paint on it, {PLAYER}?$"
 
 CoraliaIsle_SouthBeach_Text_PaintFlower:
-	tm_de 561
+	tm_de 565
 	.string "A flower! Like the ones of the king\n"
 	.string "in your dream. I'll make it bloom!$"
 
 CoraliaIsle_SouthBeach_Text_PaintStar:
-	tm_de 562
+	tm_de 566
 	.string "A star! So that it's never quite\n"
 	.string "dark, wherever we sail!$"
 
 CoraliaIsle_SouthBeach_Text_PaintTower:
-	tm_de 563
+	tm_de 567
 	.string "The lighthouse! So that we always\n"
 	.string "find our way home. OLE is going to\l"
 	.string "cry!$"
@@ -1154,7 +1237,7 @@ CoraliaIsle_SouthBeach_Text_BoatReady:
 	.string "waiting at the camp fire for you!$"
 
 CoraliaIsle_SouthBeach_Text_PartyFire:
-	tm_de 566
+	tm_de 570
 	.string "{PLAYER}! Look, I've been\n"
 	.string "collecting wood all afternoon! And\l"
 	.string "CORVIN has stacked it. By size.\p"
@@ -1162,34 +1245,34 @@ CoraliaIsle_SouthBeach_Text_PartyFire:
 	.string "say goodbye to us!$"
 
 CoraliaIsle_SouthBeach_Text_PartyAsk:
-	tm_de 565
+	tm_de 569
 	.string "Shall we wait here together until\n"
 	.string "it gets dark?$"
 
 CoraliaIsle_SouthBeach_Text_PartyYes:
-	tm_de 568
+	tm_de 572
 	.string "Hurray! I'll light the fire, and\n"
 	.string "you count the stars!$"
 
 CoraliaIsle_SouthBeach_Text_PartyLater:
-	tm_de 567
+	tm_de 571
 	.string "All right, but don't be late! We\n"
 	.string "won't start without you.$"
 
 CoraliaIsle_SouthBeach_Text_RacerName0:
-	tm_de 585
+	tm_de 589
 	.string "SCHERO$"
 
 CoraliaIsle_SouthBeach_Text_RacerName1:
-	tm_de 586
+	tm_de 590
 	.string "BLUBBER$"
 
 CoraliaIsle_SouthBeach_Text_RacerName2:
-	tm_de 587
+	tm_de 591
 	.string "FLITZ$"
 
 CoraliaIsle_SouthBeach_Text_RaceWelcome:
-	tm_de 579
+	tm_de 583
 	.string "Welcome to the great KRABBY RACE of\n"
 	.string "CORALIA! Once a day, three stars\l"
 	.string "run for fame and seaweed.\p"
@@ -1198,73 +1281,73 @@ CoraliaIsle_SouthBeach_Text_RaceWelcome:
 	.string "you in?$"
 
 CoraliaIsle_SouthBeach_Text_RaceAsk0:
-	tm_de 572
+	tm_de 576
 	.string "In the top lane: SCHERO! Claws like\n"
 	.string "garden shears, legs like a coffee\l"
 	.string "table.\p"
 	.string "Are you cheering for SCHERO?$"
 
 CoraliaIsle_SouthBeach_Text_RaceAsk1:
-	tm_de 573
+	tm_de 577
 	.string "In the middle: BLUBBER! It breathes\n"
 	.string "bubbles and dreams of the finish\l"
 	.string "line.\p"
 	.string "Are you cheering for BLUBBER?$"
 
 CoraliaIsle_SouthBeach_Text_RaceAsk2:
-	tm_de 574
+	tm_de 578
 	.string "And at the bottom: FLITZ! Its name\n"
 	.string "is its programme. Usually.\p"
 	.string "Are you cheering for FLITZ?$"
 
 CoraliaIsle_SouthBeach_Text_RaceAgain:
-	tm_de 571
+	tm_de 575
 	.string "You're hard to please! Shall I\n"
 	.string "introduce them again?$"
 
 CoraliaIsle_SouthBeach_Text_RaceLater:
-	tm_de 575
+	tm_de 579
 	.string "What a pity! The stars will be here\n"
 	.string "all day.$"
 
 CoraliaIsle_SouthBeach_Text_RaceReady:
-	tm_de 577
+	tm_de 581
 	.string "Claws in the starting position!\n"
 	.string "Ready… set… SIDEWAYS!$"
 
 CoraliaIsle_SouthBeach_Text_RaceWinner:
-	tm_de 580
+	tm_de 584
 	.string "And the winner is… {STR_VAR_1}!$"
 
 CoraliaIsle_SouthBeach_Text_RaceWon:
-	tm_de 581
+	tm_de 585
 	.string "You've got an eye for champions!\n"
 	.string "Here's your prize!$"
 
 CoraliaIsle_SouthBeach_Text_RaceLost:
-	tm_de 576
+	tm_de 580
 	.string "So close! Cheering makes you\n"
 	.string "thirsty, so here's a consolation\l"
 	.string "prize.$"
 
 CoraliaIsle_SouthBeach_Text_RaceTomorrow:
-	tm_de 578
+	tm_de 582
 	.string "Now the stars have to rest and eat\n"
 	.string "seaweed. The next race is tomorrow!$"
 
 CoraliaIsle_SouthBeach_Text_Racer0:
-	tm_de 582
+	tm_de 586
 	.string "SCHERO: Kookie, kook!\p"
 	.string "It snaps its claws. An autograph?$"
 
 CoraliaIsle_SouthBeach_Text_Racer1:
-	tm_de 583
+	tm_de 587
 	.string "BLUBBER: Blub.\p"
 	.string "It's staring at the finish line.\n"
 	.string "It's completely focused. Or asleep.$"
 
 CoraliaIsle_SouthBeach_Text_Racer2:
-	tm_de 584
+	tm_de 588
 	.string "FLITZ: Kook!\p"
 	.string "It's hopping from one leg to the\n"
 	.string "other. That takes a while with so\l"
@@ -1283,7 +1366,7 @@ CoraliaIsle_SouthBeach_Text_GullGone:
 	.string "the lighthouse, with the shovel.$"
 
 CoraliaIsle_SouthBeach_Text_Palmera:
-	tm_de 564
+	tm_de 568
 	.string "Ahoy, {PLAYER}! The sea is calm,\n"
 	.string "and the wind is blowing towards the\l"
 	.string "mainland.\p"
@@ -1294,7 +1377,7 @@ CoraliaIsle_SouthBeach_Text_AllAboard:
 	.string "All aboard! Cast off!$"
 
 CoraliaIsle_SouthBeach_Text_StayHere:
-	tm_de 591
+	tm_de 595
 	.string "Enjoy the sun a bit longer. I'm not\n"
 	.string "going anywhere.$"
 
@@ -1313,7 +1396,7 @@ CoraliaIsle_SouthBeach_Text_FireBurns:
 	.string "Sparks rise up to the stars.$"
 
 CoraliaIsle_SouthBeach_Text_Story1:
-	tm_de 592
+	tm_de 596
 	.string "…and then the GASTLY said: “I'm not\n"
 	.string "scary at all. I'm only looking for\l"
 	.string "my hat!”\p"
@@ -1321,7 +1404,7 @@ CoraliaIsle_SouthBeach_Text_Story1:
 	.string "has been hanging in the lighthouse.$"
 
 CoraliaIsle_SouthBeach_Text_Story2:
-	tm_de 593
+	tm_de 597
 	.string "They say a mighty dragon of the sea\n"
 	.string "sleeps in the lake in the woods.\p"
 	.string "It left its stone high above the\n"
@@ -1329,7 +1412,7 @@ CoraliaIsle_SouthBeach_Text_Story2:
 	.string "water will ever hold it.$"
 
 CoraliaIsle_SouthBeach_Text_Story3:
-	tm_de 594
+	tm_de 598
 	.string "At night, the big PALOSSAND on the\n"
 	.string "west beach tells the little ones a\l"
 	.string "bedtime story.\p"
@@ -1337,18 +1420,18 @@ CoraliaIsle_SouthBeach_Text_Story3:
 	.string "to the wind!$"
 
 CoraliaIsle_SouthBeach_Text_Listener:
-	tm_de 554
+	tm_de 558
 	.string "My marshmallow is on fire!\p"
 	.string "…I like them best that way.$"
 
 CoraliaIsle_SouthBeach_Text_LieDown:
-	tm_de 549
+	tm_de 553
 	.string "A sun lounger with a soft towel.\p"
 	.string "Do you want to lie down for a\n"
 	.string "while?$"
 
 CoraliaIsle_SouthBeach_Text_Rested:
-	tm_de 588
+	tm_de 592
 	.string "Sun, sea and the sound of the\n"
 	.string "waves…\p"
 	.string "You and your POKéMON feel\n"
@@ -1368,50 +1451,50 @@ CoraliaIsle_SouthBeach_Text_BeachcomberTomorrow:
 	.string "sleeps.$"
 
 CoraliaIsle_SouthBeach_Text_Stand:
-	tm_de 590
+	tm_de 594
 	.string "Ice cream and cold drinks! What\n"
 	.string "would you like?$"
 
 CoraliaIsle_SouthBeach_Text_Krabby1:
-	tm_de 546
+	tm_de 550
 	.string "{TM_NAME}KRABBY: Kookie, kook!\p"
 	.string "It raises its claws and blows\n"
 	.string "bubbles.$"
 
 CoraliaIsle_SouthBeach_Text_Krabby2:
-	tm_de 547
+	tm_de 551
 	.string "KRABBY pinches your shoelace… and\n"
 	.string "runs away sideways!$"
 
 CoraliaIsle_SouthBeach_Text_Krabby3:
-	tm_de 548
+	tm_de 552
 	.string "KRABBY carries a shell. It looks\n"
 	.string "very busy. Better not disturb it!$"
 
 CoraliaIsle_SouthBeach_Text_Wingull:
-	tm_de 596
+	tm_de 600
 	.string "{TM_NAME}WINGULL: Pihyoh!\p"
 	.string "It's staring at your BAG. Does it\n"
 	.string "smell the ice cream?$"
 
 CoraliaIsle_SouthBeach_Text_PlayerOne:
-	tm_de 569
+	tm_de 573
 	.string "24 to 23 for me! One more point and\n"
 	.string "she has to buy the ice cream!$"
 
 CoraliaIsle_SouthBeach_Text_PlayerTwo:
-	tm_de 570
+	tm_de 574
 	.string "He's been saying that for an hour.\n"
 	.string "A KRABBY keeps running off with our\l"
 	.string "ball!$"
 
 CoraliaIsle_SouthBeach_Text_Tuber:
-	tm_de 595
+	tm_de 599
 	.string "I'm building a castle! A KRABBY\n"
 	.string "lives in it. It's the king!$"
 
 CoraliaIsle_SouthBeach_Text_Lifeguard:
-	tm_de 550
+	tm_de 554
 	.string "I keep an eye on the swimmers. The\n"
 	.string "KRABBY keep an eye on me.\p"
 	.string "They're harmless, by the way.\n"
@@ -1430,7 +1513,7 @@ CoraliaIsle_SouthBeach_Text_Gentleman:
 	.string "eleven years ago.$"
 
 CoraliaIsle_SouthBeach_Text_SignPier:
-	tm_de 589
+	tm_de 593
 	.string "PIER\p"
 	.string "Fishing allowed. No running, the\n"
 	.string "planks are wet!$"

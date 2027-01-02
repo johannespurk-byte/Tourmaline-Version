@@ -1,35 +1,35 @@
 
 Text_PictureBookShelf:
-	tm_de 1306
+	tm_de 1594
 	.string "There's a set of POKéMON picture books.$"
 
 Text_BookShelf:
-	tm_de 1290
+	tm_de 1578
 	.string "It's filled with all sorts of books.$"
 
 Text_PokemonCenterBookShelf:
-	tm_de 1308
+	tm_de 1596
 	.string "POKéMON magazines!\n"
 	.string "POKéMON PAL…\p"
 	.string "POKéMON HANDBOOK…\n"
 	.string "ADORABLE POKéMON…$"
 
 Text_Vase:
-	tm_de 1317
+	tm_de 1605
 	.string "This vase looks expensive…\n"
 	.string "Peered inside…\p"
 	.string "But, it was empty.$"
 
 Text_EmptyTrashCan:
-	tm_de 1298
+	tm_de 1586
 	.string "It's empty.$"
 
 Text_ShopShelf:
-	tm_de 1309
+	tm_de 1597
 	.string "The shelves brim with all sorts of\n"
 	.string "POKéMON merchandise.$"
 
 Text_Blueprint:
-	tm_de 1289
+	tm_de 1577
 	.string "A blueprint of some sort?\n"
 	.string "It's too complicated!$"

@@ -183,6 +183,21 @@ gStdScripts_End::
 	.include "data/maps/CoraliaIsle_Lighthouse_Signal/scripts.inc"
 	.include "data/maps/CoraliaIsle_Lighthouse_Lamp/scripts.inc"
 	.include "data/maps/CoraliaIsle_NightBeach/scripts.inc"
+	.include "data/maps/Frosthorn/scripts.inc"
+	.include "data/maps/Frosthorn_Snowfield/scripts.inc"
+	.include "data/maps/Frosthorn_Summit/scripts.inc"
+	.include "data/maps/Firnheim/scripts.inc"
+	.include "data/maps/Frosthorn_Hut/scripts.inc"
+	.include "data/maps/Frosthorn_IceHall/scripts.inc"
+	.include "data/maps/Firnheim_PokemonCenter_1F/scripts.inc"
+	.include "data/maps/Firnheim_PokemonCenter_2F/scripts.inc"
+	.include "data/maps/Firnheim_Mart/scripts.inc"
+	.include "data/maps/Firnheim_BathHouse/scripts.inc"
+	.include "data/maps/Firnheim_House1/scripts.inc"
+	.include "data/maps/Firnheim_House2/scripts.inc"
+	.include "data/maps/Firnheim_House3/scripts.inc"
+	.include "data/maps/Firnheim_House4/scripts.inc"
+	.include "data/maps/Firnheim_Gym/scripts.inc"
 	.include "data/maps/BattleColosseum_2P/scripts.inc"
 	.include "data/maps/TradeCenter/scripts.inc"
 	.include "data/maps/RecordCorner/scripts.inc"
@@ -347,33 +362,33 @@ Common_EventScript_NameReceivedPartyMon::
 
 @ The below and surf.inc could be split into some text/notices.inc
 gText_PokemartSign::
-	tm_de 1594
+	tm_de 1882
 	.string "“Selected items for your convenience!”\n"
 	.string "POKéMON MART$"
 
 gText_PokemonCenterSign::
-	tm_de 1595
+	tm_de 1883
 	.string "“Rejuvenate your tired partners!”\n"
 	.string "POKéMON CENTER$"
 
 gText_MomOrDadMightLikeThisProgram::
-	tm_de 1574
+	tm_de 1862
 	.string "{STR_VAR_1} might like this program.\n"
 	.string "… … … … … … … … … … … … … … … …\p"
 	.string "Better get going!$"
 
 gText_SelectWithoutRegisteredItem::
-	tm_de 1604
+	tm_de 1892
 	.string "An item in the BAG can be\n"
 	.string "registered to SELECT for easy use.$"
 
 gText_FirstShouldRestoreMonsHealth::
-	tm_de 1565
+	tm_de 1853
 	.string "First, you should restore your\n"
 	.string "POKéMON to full health.$"
 
 gText_MonsHealedShouldBuyPotions::
-	tm_de 1576
+	tm_de 1864
 	.string "Your POKéMON have been healed\n"
 	.string "to perfect health.\p"
 	.string "If your POKéMON's energy, HP,\n"
@@ -384,13 +399,13 @@ gText_MonsHealedShouldBuyPotions::
 	.string "We hope you excel!$"
 
 gText_MonsHealed::
-	tm_de 1575
+	tm_de 1863
 	.string "Your POKéMON have been healed\n"
 	.string "to perfect health.\p"
 	.string "We hope you excel!$"
 
 gText_HadQuiteAnExperienceTakeRest::
-	tm_de 1569
+	tm_de 1857
 	.string "{TM_NAME}MOM: {PLAYER}!\n"
 	.string "Welcome home.\p"
 	.string "It sounds like you had quite\n"
@@ -399,7 +414,7 @@ gText_HadQuiteAnExperienceTakeRest::
 	.string "rest.$"
 
 gText_MomExplainHPGetPotions::
-	tm_de 1573
+	tm_de 1861
 	.string "{TM_NAME}MOM: Oh, good! You and your\n"
 	.string "POKéMON are looking great.\p"
 	.string "I just heard from {STR_VAR_1}.\p"
@@ -415,12 +430,12 @@ gText_MomExplainHPGetPotions::
 	.string "Take care!$"
 
 gText_RegisteredTrainerinPokeNav::
-	tm_de 1599
+	tm_de 1887
 	.string "Registered {STR_VAR_1} {STR_VAR_2}\n"
 	.string "in the POKéNAV.$"
 
 gText_PokerusExplanation::
-	tm_de 1596
+	tm_de 1884
 	.string "Your POKéMON may be infected with\n"
 	.string "POKéRUS.\p"
 	.string "Little is known about the POKéRUS\n"
@@ -432,28 +447,28 @@ gText_PokerusExplanation::
 	.include "data/text/surf.inc"
 
 gText_SorryWirelessClubAdjustments::
-	tm_de 1605
+	tm_de 1893
 	.string "I'm terribly sorry.\n"
 	.string "The POKéMON WIRELESS CLUB is\l"
 	.string "undergoing adjustments now.$"
 
 gText_UndergoingAdjustments::
-	tm_de 1611
+	tm_de 1899
 	.string "It appears to be undergoing\n"
 	.string "adjustments…$"
 
 gText_ThankYouForAccessingMysteryGift::
-	tm_de 1607
+	tm_de 1895
 	.string "Thank you for accessing the\n"
 	.string "MYSTERY GIFT System.$"
 
 gText_PlayerFoundOneTMHM::
-	tm_de 1588
+	tm_de 1876
 	.string "{PLAYER} found one {STR_VAR_1}\n"
 	.string "{STR_VAR_2}!$"
 
 gText_PlayerFoundTMHMs::
-	tm_de 1589
+	tm_de 1877
 	.string "{PLAYER} found {STR_VAR_3} {STR_VAR_1}\n"
 	.string "{STR_VAR_2}!$"
 	.include "data/text/pc_transfer.inc"

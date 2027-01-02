@@ -3,7 +3,7 @@
 {
     // ==== 1. WO ER STEHT
     NAME("Queen Vespiquen", "Königin Honweisel"),
-    .places = { { MAP_CORALIA_ISLE_TRAIL, 22, 10 } }, // Blumenlichtung im Norden des Inselwegs
+    .places = { { MAP_CORALIA_ISLE_TRAIL, 47, 23 } }, // Wiese in der Mitte des Inselwegs
     .look = BOSS_LOOK_DEN,
     .minBadges = 1,
     .showLocked = TRUE,

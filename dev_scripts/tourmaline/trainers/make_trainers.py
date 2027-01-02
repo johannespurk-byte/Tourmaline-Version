@@ -24,7 +24,7 @@ from own import BATTLE, MOVES as BY_HAND, STORY
 
 PARTY = 'src/data/trainers_tourmaline.party'
 STAT = ('HP', 'Atk', 'Def', 'SpA', 'SpD', 'Spe')
-BOSS_CLASS = {'Leader', 'Elite Four', 'Champion', 'Rival', 'Licht Admin', 'Licht Leader', 'Eternity Admin', 'Eternity Leader', 'Grove Warden'}
+BOSS_CLASS = {'Leader', 'Elite Four', 'Champion', 'Rival', 'Licht Admin', 'Licht Leader', 'Eternity Admin', 'Eternity Leader', 'Grove Warden', 'Totem Keeper', 'Bath Master'}
 STONES = {i for s in SPECIES.values() for _, i in s['mega']}
 PRE_STATUS = dict(GUTS='Burn', FLARE_BOOST='Burn', POISON_HEAL='Toxic', TOXIC_BOOST='Toxic', QUICK_FEET='Paralysis', MARVEL_SCALE='Burn')
 

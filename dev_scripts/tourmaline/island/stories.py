@@ -175,7 +175,8 @@ VILLAGE_TEXTS = [
 ]
 TRAIL_CODE = '''
 @@_OnTransition:
-''' + dream.TRAIL_TRANSITION + voyage.TRAIL_TRANSITION + '''	setflag FLAG_TEMP_HIDE_SKITTY
+''' + dream.TRAIL_TRANSITION + voyage.TRAIL_TRANSITION + '''	call_if_ge VAR_FROST_STORY, 1, @@_EventScript_JostAway
+''' + '''	setflag FLAG_TEMP_HIDE_SKITTY
 	goto_if_lt VAR_CORALIA_LAB, 3, Common_EventScript_NopReturn
 	goto_if_set FLAG_SKITTY_FOUND, Common_EventScript_NopReturn
 	clearflag FLAG_TEMP_HIDE_SKITTY

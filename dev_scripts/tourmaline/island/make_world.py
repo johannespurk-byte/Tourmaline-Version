@@ -343,7 +343,7 @@ class World:
         self.put(frost_art.tunnel_mouth(), x0 + 2, y0 + 2)
         for x, y in MOUNTAIN_DOOR:
             self.solid[y][x] = False
-        self.path((46, 18), (46, 24)); self.path((46, 24), (44, 30))
+        self.path((46, 18), (46, 21))
         self.put(beach.stump(), 50, 20); self.put(beach.stump(), 80, 24)
         self.put(art.bush(PINK), 42, 42); self.put(art.bush(None), 83, 30)      # close the gaps behind two of the trainers
         self.flowers(((38, 28, 54, 40), (60, 24, 82, 38), (42, 18, 52, 30)), 22)

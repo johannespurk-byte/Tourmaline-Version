@@ -48,9 +48,9 @@ def hidden(x, y, item, flag):
     return dict(type='hidden_item', x=x, y=y, elevation=3, item=item, flag=flag)
 
 
-def write_map(name, layout, warps, objects=(), signs=(), outdoor=False, music=HOME_MUSIC, section='MAPSEC_CORALIA_ISLE', kind='TOWN', connections=None, coords=()):
+def write_map(name, layout, warps, objects=(), signs=(), outdoor=False, music=HOME_MUSIC, section='MAPSEC_CORALIA_ISLE', kind='TOWN', connections=None, coords=(), weather='SUNNY'):
     d = dict(id=IDS[name], name=name, layout=layout, music=music, region='REGION_HOENN', region_map_section=section, requires_flash=False,
-             weather='WEATHER_SUNNY' if outdoor else 'WEATHER_NONE', map_type='MAP_TYPE_' + kind if outdoor else 'MAP_TYPE_INDOOR', allow_cycling=outdoor,
+             weather='WEATHER_' + weather if outdoor else 'WEATHER_NONE', map_type='MAP_TYPE_' + kind if outdoor else 'MAP_TYPE_INDOOR', allow_cycling=outdoor,
              allow_escaping=False, allow_running=True, show_map_name=outdoor, battle_scene='MAP_BATTLE_SCENE_NORMAL', connections=connections,
              object_events=list(objects), warp_events=list(warps), coord_events=list(coords), bg_events=list(signs))
     os.makedirs(M + name, exist_ok=True)

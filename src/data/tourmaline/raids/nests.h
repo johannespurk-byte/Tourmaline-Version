@@ -21,3 +21,7 @@
 [RAID_NEST_PALMERA] = NEST(MAP_PALMERA, 37, 13), // am Nordufer von PALMERA
 [RAID_NEST_PALMERA_BAY] = NEST(MAP_PALMERA_BEACH, 36, 35), // Bucht im Südosten des PALMERA-STRANDS
 [RAID_NEST_PALMERA_DUNES] = NEST(MAP_PALMERA_BEACH, 19, 22), // zwischen den Dünen am PALMERA-STRAND
+// auf dem FROSTHORN warten vor allem Pokémon, denen kalt nichts ausmacht (sFrost in raid_nests.c)
+[RAID_NEST_FROSTHORN] = NEST(MAP_FROSTHORN, 53, 35), // im Osten des HANGS
+[RAID_NEST_SNOWFIELD] = NEST(MAP_FROSTHORN_SNOWFIELD, 41, 9), // im Norden des SCHNEEFELDS
+[RAID_NEST_SUMMIT] = NEST(MAP_FROSTHORN_SUMMIT, 28, 3), // ganz oben auf dem GIPFEL

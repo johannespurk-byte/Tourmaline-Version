@@ -9,6 +9,10 @@ static const struct RaidBoss sRaids[RAID_COUNT] =
     #include "raids/staryu.h"
     #include "raids/vespiquen.h"
     #include "raids/lairon.h"
+    // das FROSTHORN: zwei ab dem 1. Orden, das Mamutel ab dem 2.
+    #include "raids/beartic.h"
+    #include "raids/abomasnow.h"
+    #include "raids/mamoswine.h"
     // das Festland
     #include "raids/audino.h"
     #include "raids/lapras.h"

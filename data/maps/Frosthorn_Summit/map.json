@@ -1,0 +1,391 @@
+{
+  "id": "MAP_FROSTHORN_SUMMIT",
+  "name": "Frosthorn_Summit",
+  "layout": "LAYOUT_TM_FROSTHORN_SUMMIT",
+  "music": "MUS_TM_FROSTHORN_SNOW",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_FROSTHORN_SNOW",
+  "requires_flash": false,
+  "weather": "WEATHER_SNOW",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_FROSTHORN_SNOWFIELD",
+      "offset": -8,
+      "direction": "down"
+    }
+  ],
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 31,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Frosthorn_Summit_EventScript_Runar",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HEX_MANIAC",
+      "x": 24,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Frosthorn_Summit_EventScript_Alma",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SUMMIT_SOLARA",
+      "graphics_id": "OBJ_EVENT_GFX_LICHT_ADMIN_F",
+      "x": 10,
+      "y": 25,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Frosthorn_Summit_EventScript_Solara",
+      "flag": "FLAG_TEMP_HIDE_FROST_LICHT"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_LICHT_GRUNT_M",
+      "x": 14,
+      "y": 25,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Frosthorn_Summit_EventScript_Grunt1",
+      "flag": "FLAG_TEMP_HIDE_FROST_LICHT",
+      "local_id": "LOCALID_SUMMIT_GRUNT_1"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_LICHT_GRUNT_F",
+      "x": 7,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Frosthorn_Summit_EventScript_Grunt2",
+      "flag": "FLAG_TEMP_HIDE_FROST_LICHT",
+      "local_id": "LOCALID_SUMMIT_GRUNT_2"
+    },
+    {
+      "local_id": "LOCALID_SUMMIT_EIRA",
+      "graphics_id": "OBJ_EVENT_GFX_EIRA",
+      "x": 11,
+      "y": 25,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_HIDE_EIRA"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_CAMERAMAN",
+      "x": 36,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Frosthorn_Summit_EventScript_Photographer",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
+      "x": 14,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Frosthorn_Summit_EventScript_Astronomer",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SUMMIT_SPHEAL",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SPHEAL_ETERNIA)",
+      "x": 30,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Frosthorn_Summit_EventScript_Spheal",
+      "flag": "FLAG_TEMP_HIDE_SPHEAL"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(CRYOGONAL)",
+      "x": 38,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Frosthorn_Summit_EventScript_Cryogonal",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SUMMIT_BELL",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 14,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Frosthorn_Summit_EventScript_Bell4",
+      "flag": "FLAG_FROST_BELL_4"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 10,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_LIGHT_BALL",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_FROST_11"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 40,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_FOCUS_SASH",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_FROST_12"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 20,
+      "y": 27,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_MAX_REVIVE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_FROST_13"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 23,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_FROSTHORN_ICE_HALL",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 24,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_FROSTHORN_ICE_HALL",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_FROST_STORY",
+      "var_value": "0",
+      "script": "Frosthorn_Summit_EventScript_Closed"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_FROST_STORY",
+      "var_value": "1",
+      "script": "Frosthorn_Summit_EventScript_Closed"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_FROST_STORY",
+      "var_value": "2",
+      "script": "Frosthorn_Summit_EventScript_Closed"
+    },
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_FROST_STORY",
+      "var_value": "0",
+      "script": "Frosthorn_Summit_EventScript_Closed"
+    },
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_FROST_STORY",
+      "var_value": "1",
+      "script": "Frosthorn_Summit_EventScript_Closed"
+    },
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_FROST_STORY",
+      "var_value": "2",
+      "script": "Frosthorn_Summit_EventScript_Closed"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 25,
+      "y": 27,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Frosthorn_Summit_EventScript_SignSummit"
+    },
+    {
+      "type": "sign",
+      "x": 19,
+      "y": 24,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Frosthorn_Summit_EventScript_Pole3"
+    },
+    {
+      "type": "hidden_item",
+      "x": 9,
+      "y": 15,
+      "elevation": 3,
+      "item": "ITEM_COMET_SHARD",
+      "flag": "FLAG_HIDDEN_ITEM_FROST_5"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 23,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Frosthorn_Summit_EventScript_Machine"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 24,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Frosthorn_Summit_EventScript_Machine"
+    },
+    {
+      "type": "sign",
+      "x": 10,
+      "y": 23,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Frosthorn_Summit_EventScript_Machine"
+    },
+    {
+      "type": "sign",
+      "x": 10,
+      "y": 24,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Frosthorn_Summit_EventScript_Machine"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 23,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Frosthorn_Summit_EventScript_Machine"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 24,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Frosthorn_Summit_EventScript_Machine"
+    },
+    {
+      "type": "sign",
+      "x": 21,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Frosthorn_Summit_EventScript_Gate"
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Frosthorn_Summit_EventScript_Gate"
+    },
+    {
+      "type": "sign",
+      "x": 25,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Frosthorn_Summit_EventScript_Gate"
+    },
+    {
+      "type": "sign",
+      "x": 26,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Frosthorn_Summit_EventScript_Gate"
+    }
+  ]
+}

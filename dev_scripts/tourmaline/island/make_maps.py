@@ -615,7 +615,7 @@ new = json.dumps(G, indent=2) + '\n'
 if new != raw:
     open(M + 'map_groups.json', 'w').write(new)
 t = open('data/event_scripts.s').read()
-t = re.sub(r'\t\.include "data/maps/(CoraliaIsle|Mossgrove|Palmera)\w*/scripts\.inc"\n', '', t)
+t = re.sub(r'\t\.include "data/maps/(CoraliaIsle|Mossgrove|Palmera|Frosthorn|Firnheim)\w*/scripts\.inc"\n', '', t)
 i = t.index('\t.include "data/maps/BattleColosseum_2P/scripts.inc"\n')   # the rooms for link battles and trades come after ETERNIA
 t = t[:i] + ''.join('\t.include "data/maps/%s/scripts.inc"\n' % n for n in IDS) + t[i:]
 open('data/event_scripts.s', 'w').write(t)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tourmaline: the EGG that totem LILLIGANT leaves behind (graphics/object_events/pics/misc/tm_totem_egg.png) and the SILK BADGE of
-   MOSSGROVE as the first badge on the TRAINER CARD (graphics/trainer_card/badges.png). Run from the repository root."""
+   MOSSGROVE and the AURORA BADGE of FIRNHEIM as the first badges on the TRAINER CARD (graphics/trainer_card/badges.png). Run from the repository root."""
 from PIL import Image
 
 KEY = (115, 197, 164)
@@ -47,8 +47,27 @@ BADGE = (
     '..f3344114433f..',
     '...ff333333ff...',
     '.....ffffff.....')
+# a crystal of ice; inside, a bolt of lightning in front of the northern lights. 7, 8: blue, b, c: violet, 9, a: gold
+AURORA = (
+    '.......ff.......',
+    '.....ff11ff.....',
+    '...ff112222ff...',
+    '.ff1128877822ff.',
+    'f11288877aa7822f',
+    'f1288877aa97882f',
+    'f128877aa978882f',
+    'f12877aaaaab882f',
+    'f1287bbb9aabc83f',
+    'f228bbcc9abcc83f',
+    'f22bbcc9abccc83f',
+    'f22bcc99bccc833f',
+    '.ff22c9ccc8233f.',
+    '...ff22cc333f...',
+    '.....ff33ff.....',
+    '.......ff.......')
 im = Image.open('graphics/trainer_card/badges.png')
-for y, r in enumerate(BADGE):
-    for x, c in enumerate(r.ljust(16, '.')[:16]):
-        im.putpixel((x, y), 0 if c == '.' else int(c, 16))
+for n, badge in enumerate((BADGE, AURORA)):
+    for y, r in enumerate(badge):
+        for x, c in enumerate(r.ljust(16, '.')[:16]):
+            im.putpixel((n * 16 + x, y), 0 if c == '.' else int(c, 16))
 im.save('graphics/trainer_card/badges.png', bits=4)
