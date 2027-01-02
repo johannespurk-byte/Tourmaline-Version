@@ -290,7 +290,7 @@ RAIN_DANCE WATER: dark WATER 9; me SWAY 12 50; se splash A; pop cloud 190 at=SCR
 SUNNY_DAY GOLD: se moon A; pop sun 195 at=SCR y=-36 life=64 spin=6; w 16; flash GOLD; ring SCR 30 195 n=2; up stars 7 A; w 34
 NATURAL_GIFT GRASS: lob boulder RED; lob flower FAIRY; hit 1; bur leaves 9 52; bur stars 7 42 p=GOLD; w 18
 TRUMP_CARD GOLD: orbit card 5 40 A 34 s=40; se flash A; w 20; vol card 5 3 22 24 s=60 sound=swing spin=40; hit 2; pop bigstar 150; flash GOLD; bur stars 11 58; w 20
-TRICK_ROOM PSYCHIC: back TRICK_ROOM; seal clock 170 at=MID y=0; se time A; me VANISH 0 30; w 20; ring SCR 30 195 n=3; up glyphs 9 A; up glyphs 9 T; w 30
+TRICK_ROOM PSYCHIC: back TRICK_ROOM; pop clock 190 at=MID life=56 p=PSYCHIC; se time A; me VANISH 0 30; w 20; ring SCR 30 195 n=3; up glyphs 9 A; up glyphs 9 T; w 30
 WONDER_ROOM TEAL: back WONDER_ROOM; seal sigil 190 at=MID y=10; se shield A; w 16; orbit shards 7 40 A 40; orbit shards 7 40 T 40; ring SCR 30 195 n=2; w 36
 MAGIC_ROOM FAIRY: back MAGIC_ROOM; seal sigil 190 at=MID y=10; se sparkle A; w 16; sink stars 9 A; sink stars 9 T; pop mute 90 p=GOLD life=36; w 36
 CAPTIVATE FAIRY: me SWAY 12 44; eyes FAIRY; se kiss A; vol hearts 9 3 32 20 wave=10 sound=sparkle; mark FAIRY; worse hearts; w 4

@@ -4662,6 +4662,13 @@ enum Species NationalPokedexNumToSpecies(enum NationalDexOrder nationalNum)
     if (species < NUM_SPECIES && gSpeciesInfo[species].natDexNum == nationalNum)
         return GetBaseSpecies(species);
 
+    // forms in between push the later ones of a generation back a little, so look just behind it as well
+    for (u32 i = 1; i < 64 && species + i < NUM_SPECIES; i++)
+    {
+        if (gSpeciesInfo[species + i].natDexNum == nationalNum)
+            return GetBaseSpecies(species + i);
+    }
+
     species = nationalNum >= NATIONAL_DEX_FERNAWN ? SPECIES_FERNAWN : 1;
 
     while (species < (NUM_SPECIES) && gSpeciesInfo[species].natDexNum != nationalNum)

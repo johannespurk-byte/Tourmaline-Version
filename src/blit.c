@@ -69,9 +69,8 @@ void FillBitmapRect4Bit(struct Bitmap *surface, u16 x, u16 y, u16 width, u16 hei
 {
     s32 xEnd;
     s32 yEnd;
-    s32 multiplierY;
-    s32 loopX, loopY;
-    u8 toOrr1, toOrr2;
+    s32 tilesPerRow;
+    u32 fill = (fillValue & 0xF) * 0x11111111;
 
     xEnd = x + width;
     if (xEnd > surface->width)
@@ -81,19 +80,25 @@ void FillBitmapRect4Bit(struct Bitmap *surface, u16 x, u16 y, u16 width, u16 hei
     if (yEnd > surface->height)
         yEnd = surface->height;
 
-    multiplierY = (surface->width + (surface->width & 7)) >> 3;
-    toOrr1 = fillValue << 4;
-    toOrr2 = fillValue & 0xF;
+    if (x >= xEnd || y >= yEnd)
+        return;
 
-    for (loopY = y; loopY < yEnd; loopY++)
+    tilesPerRow = (surface->width + (surface->width & 7)) >> 3;
+
+    // Tourmaline: eight pixels at once (the menus are drawn with this)
+    for (s32 tileX = x >> 3; tileX <= (xEnd - 1) >> 3; tileX++)
     {
-        for (loopX = x; loopX < xEnd; loopX++)
+        u32 mask = 0xFFFFFFFF;
+
+        if (tileX == x >> 3)
+            mask &= 0xFFFFFFFF << ((x & 7) * 4);
+        if (tileX == (xEnd - 1) >> 3)
+            mask &= 0xFFFFFFFF >> ((7 - ((xEnd - 1) & 7)) * 4);
+        for (s32 loopY = y; loopY < yEnd; loopY++)
         {
-            u8 *pixels = surface->pixels + ((loopX >> 1) & 3) + ((loopX >> 3) << 5) + (((loopY >> 3) * multiplierY) << 5) + ((u32)(loopY << 0x1d) >> 0x1B);
-            if ((loopX << 0x1F) != 0)
-                *pixels = toOrr1 | (*pixels & 0xF);
-            else
-                *pixels = toOrr2 | (*pixels & 0xF0);
+            u32 *row = (u32 *)(surface->pixels + ((tileX + (loopY >> 3) * tilesPerRow) << 5) + ((loopY & 7) << 2));
+
+            *row = (*row & ~mask) | (fill & mask);
         }
     }
 }
