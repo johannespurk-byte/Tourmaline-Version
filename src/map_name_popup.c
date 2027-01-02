@@ -177,7 +177,7 @@ enum {
 
 void ShowMapNamePopup(void)
 {
-    if (FlagGet(FLAG_HIDE_MAP_NAME_POPUP) != TRUE)
+    if (FlagGet(FLAG_HIDE_MAP_NAME_POPUP) != TRUE && !gSaveBlock2Ptr->optionsNoMapNames)
     {
         if (!FuncIsActiveTask(Task_MapNamePopUpWindow))
         {

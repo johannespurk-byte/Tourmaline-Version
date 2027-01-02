@@ -1,6 +1,7 @@
 #include "tourmaline/ui_kit.h"
 #include "bg.h"
 #include "gpu_regs.h"
+#include "m4a.h"
 #include "main.h"
 #include "malloc.h"
 #include "menu.h"
@@ -16,7 +17,7 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
-// Tourmaline: the options, in three groups. The box at the bottom is drawn with the chosen frame, and
+// Tourmaline: the options, in four groups. The box at the bottom is drawn with the chosen frame, and
 // its text is printed with the chosen speed, so both can be seen at once. To add an option: a line in
 // sOptions (its texts and choices), its place in Get() and Set(), and its group in sGroups.
 
@@ -32,6 +33,13 @@ enum
     OPT_MENU_COLOR,
     OPT_FRAME,
     OPT_SOUND,
+    OPT_ANIM_SPEED,
+    OPT_EFFECT,
+    OPT_HP_ALARM,
+    OPT_MOTION,
+    OPT_MAP_NAMES,
+    OPT_CLOCK,
+    OPT_MUSIC,
     OPT_NONE = 0xFF,
 };
 
@@ -127,13 +135,56 @@ static const struct Option sOptions[] =
         TEXTS("Stereo is best with headphones.", "Stereo klingt am besten mit Kopfhörern."),
         {TEXTS("Mono", "Mono"), TEXTS("Stereo", "Stereo")}, 2, KIND_CHOICE,
     },
+    [OPT_ANIM_SPEED] =
+    {
+        TEXTS("Animation speed", "Animationstempo"),
+        TEXTS("How fast the moves play.", "So schnell laufen die Attacken ab."),
+        {TEXTS("Fast", "Schnell"), TEXTS("Medium", "Mittel"), TEXTS("Normal", "Normal")}, 3, KIND_CHOICE,
+    },
+    [OPT_EFFECT] =
+    {
+        TEXTS("Effect hint", "Wirkung anzeigen"),
+        TEXTS("Every move tells how well it works.", "Jede Attacke zeigt, wie gut sie wirkt."),
+        {}, 2, KIND_SWITCH,
+    },
+    [OPT_HP_ALARM] =
+    {
+        TEXTS("HP alarm", "KP-Alarm"),
+        TEXTS("It beeps when your Pokémon is almost out of HP.", "Es piept, wenn dein Pokémon kaum noch KP hat."),
+        {}, 2, KIND_SWITCH,
+    },
+    [OPT_MOTION] =
+    {
+        TEXTS("Menu motion", "Menü-Bewegung"),
+        TEXTS("The menus fly in when they open.", "Die Menüs fliegen beim Öffnen herein."),
+        {}, 2, KIND_SWITCH,
+    },
+    [OPT_MAP_NAMES] =
+    {
+        TEXTS("Place signs", "Ortsschilder"),
+        TEXTS("A sign shows the name of every new place.", "Ein Schild zeigt den Namen jedes neuen Ortes."),
+        {}, 2, KIND_SWITCH,
+    },
+    [OPT_CLOCK] =
+    {
+        TEXTS("Clock", "Uhrzeit"),
+        TEXTS("The clock of the start menu.", "Die Uhr im Startmenü."),
+        {TEXTS("24 h", "24 h"), TEXTS("12 h", "12 h")}, 2, KIND_CHOICE,
+    },
+    [OPT_MUSIC] =
+    {
+        TEXTS("Music", "Musik"),
+        TEXTS("How loud the music plays. Sounds stay as they are.", "So laut spielt die Musik. Geräusche bleiben gleich."),
+        {TEXTS("Full", "Voll"), TEXTS("Softer", "Leiser"), TEXTS("Quiet", "Leise"), TEXTS("Off", "Aus")}, 4, KIND_CHOICE,
+    },
 };
 
 static const struct { const u8 *name[2]; u8 options[GROUP_ROWS]; } sGroups[] =
 {
     {TEXTS("GAME", "SPIEL"), {OPT_TEXT_SPEED, OPT_AUTO_RUN, OPT_FOLLOWERS, OPT_BUTTONS, OPT_LANGUAGE}},
-    {TEXTS("BATTLE", "KAMPF"), {OPT_ANIMATIONS, OPT_NICKNAMES, OPT_NONE, OPT_NONE, OPT_NONE}},
-    {TEXTS("LOOKS", "AUSSEHEN"), {OPT_MENU_COLOR, OPT_FRAME, OPT_SOUND, OPT_NONE, OPT_NONE}},
+    {TEXTS("BATTLE", "KAMPF"), {OPT_ANIMATIONS, OPT_ANIM_SPEED, OPT_EFFECT, OPT_HP_ALARM, OPT_NICKNAMES}},
+    {TEXTS("MENU", "MENÜ"), {OPT_MENU_COLOR, OPT_FRAME, OPT_MOTION, OPT_MAP_NAMES, OPT_CLOCK}},
+    {TEXTS("SOUND", "TON"), {OPT_MUSIC, OPT_SOUND, OPT_NONE, OPT_NONE, OPT_NONE}},
 };
 
 TEXT2(sText_Title, "OPTIONS", "OPTIONEN");
@@ -159,6 +210,13 @@ static u32 Get(u32 option)
     case OPT_MENU_COLOR:  return gSaveBlock2Ptr->optionsMenuColor;
     case OPT_FRAME:       return gSaveBlock2Ptr->optionsWindowFrameType;
     case OPT_SOUND:       return gSaveBlock2Ptr->optionsSound;
+    case OPT_ANIM_SPEED:  return gSaveBlock2Ptr->optionsAnimSpeed;
+    case OPT_EFFECT:      return !gSaveBlock2Ptr->optionsNoEffectHint;
+    case OPT_HP_ALARM:    return !gSaveBlock2Ptr->optionsNoHpAlarm;
+    case OPT_MOTION:      return !gSaveBlock2Ptr->optionsNoMenuMotion;
+    case OPT_MAP_NAMES:   return !gSaveBlock2Ptr->optionsNoMapNames;
+    case OPT_CLOCK:       return gSaveBlock2Ptr->options12Hours;
+    case OPT_MUSIC:       return gSaveBlock2Ptr->optionsMusicVolume;
     }
     return 0;
 }
@@ -182,6 +240,16 @@ static void Set(u32 option, u32 value)
     case OPT_LANGUAGE:    gSaveBlock2Ptr->optionsLanguage = value ? TOURMALINE_LANG_EN : TOURMALINE_LANG_DE; break;
     case OPT_ANIMATIONS:  gSaveBlock2Ptr->optionsBattleSceneOff = !value; break;
     case OPT_NICKNAMES:   gSaveBlock2Ptr->optionsNoNicknames = !value; break;
+    case OPT_ANIM_SPEED:  gSaveBlock2Ptr->optionsAnimSpeed = value; break;
+    case OPT_EFFECT:      gSaveBlock2Ptr->optionsNoEffectHint = !value; break;
+    case OPT_HP_ALARM:    gSaveBlock2Ptr->optionsNoHpAlarm = !value; break;
+    case OPT_MOTION:      gSaveBlock2Ptr->optionsNoMenuMotion = !value; break;
+    case OPT_MAP_NAMES:   gSaveBlock2Ptr->optionsNoMapNames = !value; break;
+    case OPT_CLOCK:       gSaveBlock2Ptr->options12Hours = value; break;
+    case OPT_MUSIC:
+        gSaveBlock2Ptr->optionsMusicVolume = value;
+        m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 0x100); // every track works out its volume anew
+        break;
     case OPT_MENU_COLOR:
         gSaveBlock2Ptr->optionsMenuColor = value;
         UiKit_SetTheme(&gTourmalineMenuColors[value]);
@@ -257,8 +325,8 @@ static void Draw(void)
     UiKit_TextRight(232, 8, FONT_SMALL, gUiWhite, sText_R);
     for (i = 0; i < ARRAY_COUNT(sGroups); i++)
     {
-        UiKit_Chip(98 + i * 40, 9, 39, 13, i == sMenu->group ? UC_ACCENT : UC_CARD);
-        UiKit_TextCenter(117 + i * 40, 9, FONT_SMALL_NARROW, i == sMenu->group ? gUiDark : gUiGrey, TM_TEXT(sGroups[i].name[0], sGroups[i].name[1]), 37);
+        UiKit_Chip(99 + i * 30, 9, 29, 13, i == sMenu->group ? UC_ACCENT : UC_CARD);
+        UiKit_TextCenter(113 + i * 30, 9, FONT_SMALL_NARROW, i == sMenu->group ? gUiDark : gUiGrey, TM_TEXT(sGroups[i].name[0], sGroups[i].name[1]), 28);
     }
     for (i = 0; i < GROUP_ROWS; i++)
         DrawRow(i);

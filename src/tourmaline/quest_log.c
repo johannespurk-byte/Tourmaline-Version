@@ -333,6 +333,12 @@ static u32 CountDone(void)
     return n;
 }
 
+u32 Tourmaline_CountQuestsDone(u32 *count)
+{
+    *count = ARRAY_COUNT(sQuests);
+    return CountDone();
+}
+
 // ---------------------------------------------------------------- the screen
 
 static const u8 *GetQuestName(u32 id)

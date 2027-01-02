@@ -108,6 +108,13 @@ static void SetDefaultOptions(void)
     gSaveBlock2Ptr->optionsAutoRun = FALSE;
     gSaveBlock2Ptr->optionsNoNicknames = FALSE;
     gSaveBlock2Ptr->optionsMenuColor = 0;
+    gSaveBlock2Ptr->optionsAnimSpeed = 0;
+    gSaveBlock2Ptr->optionsMusicVolume = 0;
+    gSaveBlock2Ptr->optionsNoHpAlarm = FALSE;
+    gSaveBlock2Ptr->optionsNoEffectHint = FALSE;
+    gSaveBlock2Ptr->optionsNoMapNames = FALSE;
+    gSaveBlock2Ptr->optionsNoMenuMotion = FALSE;
+    gSaveBlock2Ptr->options12Hours = FALSE;
     gSaveBlock2Ptr->regionMapZoom = FALSE;
 }
 

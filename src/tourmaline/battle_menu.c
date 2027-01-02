@@ -330,6 +330,8 @@ static void DrawCard(u32 y, const struct TmMoveCard *card)
     static const u8 sText_Status[] = _("Status");
     const u8 *sign = card->status ? sText_Status : TM_TEXT(sSignTexts[card->effect][0], sSignTexts[card->effect][1]);
 
+    if (gSaveBlock2Ptr->optionsNoEffectHint && !card->status)
+        sign = gText_EmptyString3;
     DrawButton(MOVE_WIN, y, CARD_WIDTH, card->type);
     Print(MOVE_WIN, GetFontIdToFit(card->name, FONT_NARROW, 0, CARD_WIDTH - 32), 29, y, C_TEXT, card->name);
     Print(MOVE_WIN, GetFontIdToFit(sign, FONT_SMALL, 0, 48), 27, y + 9, C_SIGN, sign);

@@ -214,6 +214,8 @@ static void StartFly(void)
 {
     static const struct ScanlineEffectParams sParams = {&REG_BG0HOFS, SCANLINE_EFFECT_DMACNT_16BIT, 1, 0};
 
+    if (gSaveBlock2Ptr->optionsNoMenuMotion)
+        return;
     sFly = FLY_FRAMES;
     ScanlineEffect_Clear();
     PrepareFly();

@@ -657,7 +657,14 @@ struct SaveBlock2
              u16 optionsAutoRun:1; // Tourmaline: TRUE runs without B, B walks
              u16 optionsNoNicknames:1; // Tourmaline: TRUE does not ask for a name after a catch
              u16 optionsMenuColor:3; // Tourmaline: place in sMenuColors (src/tourmaline_start_menu.c)
-             u16 padding2:9;
+             // Tourmaline: 0 is what a new game has
+             u16 optionsAnimSpeed:2; // 0: three times as fast, 1: twice, 2: as it was
+             u16 optionsMusicVolume:2; // 0: full, 1: softer, 2: quiet, 3: off
+             u16 optionsNoHpAlarm:1;
+             u16 optionsNoEffectHint:1; // the move buttons do not tell how well a move works
+             u16 optionsNoMapNames:1;
+             u16 optionsNoMenuMotion:1;
+             u16 options12Hours:1;
     /*0x18*/ struct Pokedex pokedex;
     /*0x90*/ u8 playerLookHead;   // character builder from Gangster Outbreak (see player_custom.c)
     /*0x91*/ u8 playerLookOutfit;

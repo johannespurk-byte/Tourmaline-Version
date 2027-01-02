@@ -717,6 +717,12 @@ void TrkVolPitSet(struct MusicPlayerInfo *mplayInfo, struct MusicPlayerTrack *tr
         s32 y;
 
         x = (u32)(track->vol * track->volX) >> 5;
+        if (mplayInfo == &gMPlayInfo_BGM && gSaveBlock2Ptr != NULL) // Tourmaline: the option MUSIC
+        {
+            static const u8 sVolumes[4] = {16, 11, 6, 0};
+
+            x = x * sVolumes[gSaveBlock2Ptr->optionsMusicVolume] / 16;
+        }
 
         if (track->modT == 1)
             x = (u32)(x * (track->modM + 128)) >> 7;

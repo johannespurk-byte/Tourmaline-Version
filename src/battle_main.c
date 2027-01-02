@@ -1767,9 +1767,10 @@ bool32 Tourmaline_IsChoosingAction(void)
 void BattleMainCB2(void)
 {
     // Tourmaline: battle animations play three times as fast. The anim script and its
-    // visual tasks and sprites get two extra steps per frame while an animation runs.
+    // visual tasks and sprites get two extra steps per frame while an animation runs (fewer with
+    // the option ANIMATION SPEED).
     u32 i;
-    for (i = 0; i < 2 && gAnimScriptActive; i++)
+    for (i = gSaveBlock2Ptr->optionsAnimSpeed; i < 2 && gAnimScriptActive; i++)
     {
         gAnimScriptCallback();
         // The tasks always have to come between two steps of the sprites, as in a normal frame. Some tasks wait
