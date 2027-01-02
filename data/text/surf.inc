@@ -1,14 +1,14 @@
 
 gText_WantToUseSurf::
-	tm_de 1517
+	tm_de 1611
 	.string "The water is dyed a deep blue…\n"
 	.string "Would you like to SURF?$"
 
 gText_PlayerUsedSurf::
-	tm_de 1497
+	tm_de 1591
 	.string "{STR_VAR_1} used SURF!$"
 
 Text_CurrentTooFast::
-	tm_de 1201
+	tm_de 1295
 	.string "The current is much too fast!\n"
 	.string "SURF can't be used here…$"

@@ -24,7 +24,7 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 
 ### Kapitel 1: Der Traum
 
-1. **Dein Albtraum:** Ein riesiger dunkler Schatten hält dich fest (**ENDYNALOS**, der Name fällt erst in Kapitel 8). Dann rettet dich ein warmes Licht: ein König auf einem weißen Ross, um den herum Blumen blühen (**CORONOSPA**).
+1. **Dein Albtraum:** Ein riesiger dunkler Schatten hält dich fest (**ENDYNALOS**, der Name fällt erst in Kapitel 10). Dann rettet dich ein warmes Licht: ein König auf einem weißen Ross, um den herum Blumen blühen (**CORONOSPA**).
 2. **Dein Zimmer:** Du wachst auf. Auf dem Computer liegt eine Mail von PROF. ZEDER.
 3. **Küche:** Frühstück mit MAMA und PAPA. MAMA schenkt dir die **TURBOTRETER** (rennen mit B). PAPA flüstert dir den Geheimcode `BEGINNING` zu.
 4. **Vor der Tür** holt dich LINNEA ab. Am Brunnen schenkt sie dir das **Freundschaftsband**: Damit ist ein Pokémon sofort so zutraulich wie möglich. Es wird nicht verbraucht und gilt für alle Pokémon. Wer im Spiel schon weiter ist, bekommt es, sobald er wieder mit LINNEA spricht (MOOSHAIN, Lagerfeuer oder PALMERA).
@@ -98,19 +98,37 @@ Alles, was es bisher im Spiel gibt: die ganze Geschichte Schritt für Schritt, d
 1. **LABOR:** zu spät, die alte Seekarte ist gestohlen. Sie zeigt den einzigen Weg aufs Festland und **18 seltsame Zeichen**. CORVIN ist den Dieben schon nach.
 2. **Strand im Westen:** CORVIN hat zwei von ihnen gestellt. **Kampf gegen STELLA.** Danach gibt es ein Sternenstück.
 3. **LABOR:** Die Insel liegt ganz allein im Meer, mit ihrem einen kleinen Leuchtturm. ETERNIA ist das Festland dahinter. Die 18 Zeichen stehen für die **18 Typen**: Das Blatt ist der BLÜTENWALD, die anderen 17 sind übers Festland verstreut. ZEDER schickt euch dorthin und gibt dir die **Karte** und 5 Hyperbälle.
-4. **Der letzte Abend:** LINNEA wartet am Lagerfeuer am **Südstrand**. Sag JA, dann wird es Nacht, und die ganze Insel feiert Abschied: ZEDER, OLE, SILVAN, SERICA, MAMA und PAPA. Rede mit allen und dann noch einmal mit LINNEA.
-5. **Der Traum:** Ihr drei bleibt am Feuer sitzen und merkt, dass ihr alle denselben Albtraum habt. Dann geht das Feuer aus, und **TEAM ETERNITY** steht am Strand. **Kampf gegen NYX** (Geist und Unlicht, Signature Zobiris). Verlieren ist erlaubt, die Geschichte geht weiter.
-6. **ENDYNALOS** spricht zu euch: Der Schatten sucht das Licht des **TURMALIN**. Da erscheint **CORONOSPA** und vertreibt ihn. Der Kristall ist in zwei Hälften zersprungen, eine hell, eine dunkel. Die 18 Farben dazwischen leben in den 18 TOTEMS weiter. Ihr sollt die Hälften finden. Zurück bleibt **Blendpuder**.
-7. **Am Morgen** wachst du im eigenen Bett auf, mit dem Blendpuder in der Tasche. Es war also echt.
-8. **Steg am Südstrand:** Abschied von MAMA und PAPA, dann der letzte Kampf auf der Insel: **CORVIN**. Sein Lucario hat auch eine Phase, in Extrem löscht es dabei alle Wertänderungen. Belohnung: **Münzamulett**.
-9. Mit dem Boot geht es nach **PALMERA**.
 
-### Kapitel 9: Das Festland
+### Kapitel 9: Ein Boot für drei
 
-1. **PALMERA-STRAND:** Ankunft mit LINNEA und CORVIN. Fünf Trainer und viele neue Pokémon im hohen Gras. Der Matrose am Steg bringt dich jederzeit zurück zur Insel.
-2. **PALMERA:** neun Hütten, POKéMON-CENTER und MARKT. Geschenke gibt es in den Hütten 2, 4 und 8.
-3. **Noch gesperrt:** die **ARENA** (steht unter Wasser), die **TRAINERSCHULE** (Ferien), der Weg nach **Süden** (Brücke weggespült, dahinter der große Regenwald) und nach **Osten** (Sturmschäden, dahinter die Hügel).
-4. In Hütte 6 erzählt ein Sammler, dass jemand alle seine Steine kaufen wollte: „Für das ewige Licht.“ Dir verkauft er alles, was Evoli und andere zum Entwickeln brauchen.
+1. **Steg am Südstrand:** Sprich mit dem Matrosen. In der Nacht war TEAM LICHT da: Das Segel ist verbrannt, der Anker gekappt, der Kompass gestohlen. LINNEA und CORVIN flicken das Boot, du besorgst die drei Teile. Die Reihenfolge ist egal, das Quest-Menü zählt mit.
+2. **Das Segel (ARENA VON MOOSHAIN):** SERICA hat drei Sorten Seide und fragt, welche sie weben soll. Denk daran, **was das alte Segel verbrannt hat**. Lösung: die **goldene** Seide, sie wirft Licht zurück. Liegst du falsch, darfst du sofort noch einmal wählen.
+3. **Der Anker (Gezeitenbecken am LEUCHTTURMWEG):** OLE im LEUCHTTURM erzählt dir von HEDDAS Anker, du kannst aber auch gleich hingehen. Zieh ihn heraus: **Kampf gegen das Anker-Moruda** (mindestens Lv. 18). Verlierst du, wird dein Team geheilt, und du versuchst es noch einmal.
+4. **Der Kompass (kahler Kreis auf dem INSELPFAD):** Dort irrt **PHARUS** von TEAM LICHT herum. **Kampf**, danach gibt er den Kompass zurück. Auch er träumt von dem Schatten mit den hundert Augen und wollte nur wieder ruhig schlafen.
+5. **Zurück am Steg:** Das Boot schwimmt wieder. Du suchst aus, was LINNEA auf das Segel malt: **Blume, Stern oder Leuchtturm**. Das ändert nur einen Satz bei der Ankunft in PALMERA. Das Boot heißt jetzt MEERSCHAUM III, und der Matrose schenkt dir **5 Tauchbälle**.
+
+### Kapitel 10: Der letzte Abend
+
+1. **Der letzte Abend:** Erst jetzt wartet LINNEA am Lagerfeuer am **Südstrand**. Sag JA, dann wird es Nacht, und die ganze Insel feiert Abschied: ZEDER, OLE, SILVAN, SERICA, MAMA und PAPA. Rede mit allen und dann noch einmal mit LINNEA.
+2. **Der Traum:** Ihr drei bleibt am Feuer sitzen und merkt, dass ihr alle denselben Albtraum habt. Dann geht das Feuer aus, und **TEAM ETERNITY** steht am Strand. **Kampf gegen NYX** (Geist und Unlicht, Signature Zobiris). Verlieren ist erlaubt, die Geschichte geht weiter.
+3. **ENDYNALOS** spricht zu euch: Der Schatten sucht das Licht des **TURMALIN**. Da erscheint **CORONOSPA** und vertreibt ihn. Der Kristall ist in zwei Hälften zersprungen, eine hell, eine dunkel. Die 18 Farben dazwischen leben in den 18 TOTEMS weiter. Ihr sollt die Hälften finden. Zurück bleibt **Blendpuder**.
+4. **Am Morgen** wachst du im eigenen Bett auf, mit dem Blendpuder in der Tasche. Es war also echt.
+5. **Steg am Südstrand:** Abschied von MAMA und PAPA, dann der letzte Kampf auf der Insel: **CORVIN**. Sein Lucario hat auch eine Phase, in Extrem löscht es dabei alle Wertänderungen. Belohnung: **Münzamulett**.
+6. Mit dem Boot geht es nach **PALMERA**.
+
+### Kapitel 11: Die Flut um drei
+
+1. **PALMERA-STRAND:** Ankunft mit LINNEA und CORVIN. Plötzlich leuchtet hinter den Dünen ein weißer Blitz auf, und die beiden laufen los. Auf dem Weg gibt es fünf Trainer und viele neue Pokémon im hohen Gras. Der Matrose am Steg bringt dich jederzeit zurück zur Insel.
+2. **Im Nordosten, am Weg ins Dorf:** Zwei von TEAM LICHT bedrängen **KAIA**, die 2. ARENALEITERIN. Sie wollen ihre **GEZEITENPERLE**, die das Meer von PALMERA fernhält. Vorher kommst du nicht ins Dorf. CORVIN heilt dein Team, dann **Kampf gegen SOL** (Sonne und Feuer).
+3. KAIA erzählt: Seit sieben Nächten steigt das Meer, **immer um Punkt drei**. Ihre ARENA steht schon unter Wasser, und in der Perle wächst ein schwarzer Fleck. Jetzt ist der Weg ins Dorf frei.
+4. **Lagerfeuer am Strand:** Sprich mit KAIA und sag JA, dann wird es Nacht. Um drei zieht sich das Meer zurück und kommt als Welle wieder: **Kampf gegen das Gezeiten-Apoquallyp** (mindestens Lv. 21). Auf seiner Stirn sitzt eine schwarze Perle wie im Brunnen von MOOSHAIN. Verlierst du, heilt KAIA dein Team. Sprich sie dann einfach wieder an.
+5. Das Apoquallyp wacht auf, und das Wasser geht zurück. Im Sand liegt ein Bändchen von **TEAM ETERNITY**: Sie schicken starken Pokémon böse Träume, und jeder Traum macht ENDYNALOS stärker. KAIA schenkt dir **Wellenrauch** und verspricht euch den ersten Kampf, sobald ihre ARENA trocken ist.
+
+### Kapitel 12: PALMERA
+
+1. **PALMERA:** neun Hütten, POKéMON-CENTER und MARKT. Geschenke gibt es in den Hütten 2, 4 und 8.
+2. **Noch gesperrt:** die **ARENA** (wird ausgepumpt), die **TRAINERSCHULE** (Ferien), der Weg nach **Süden** (Brücke weggespült, dahinter der große Regenwald mit dem nächsten Haupt-Totem) und nach **Osten** (Sturmschäden, dahinter die Hügel).
+3. In Hütte 6 erzählt ein Sammler, dass jemand alle seine Steine kaufen wollte: „Für das ewige Licht.“ Dir verkauft er alles, was Evoli und andere zum Entwickeln brauchen.
 
 **Hier endet die Geschichte im Moment.**
 
@@ -430,6 +448,9 @@ Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team, immer mit dem
 | **STELLA** | STRAND CORALIA, Westen | Normal | Piepi 17, Sterndu 17, Eguana 18 |
 | **STELLA** | STRAND CORALIA, Westen | Schwer | Piepi 18, Sterndu 18, Psiana 18, Eguana 19 (Expertengurt) |
 | **STELLA** | STRAND CORALIA, Westen | Extrem | Piepi 19 (Evolith), Starmie 19 (Leben-Orb), Psiana 19 (Expertengurt), Elezard 20 (Fokusgurt) |
+| **PHARUS** | INSELPFAD | Normal | Nasgnet 17, Klikk 17, Magnetilo 18 |
+| **PHARUS** | INSELPFAD | Schwer | Nasgnet 18, Klikk 18, Zapplardin 18, Magnetilo 19 (Expertengurt) |
+| **PHARUS** | INSELPFAD | Extrem | Nasgnet 19 (Evolith), Klikk 19 (Fokusgurt), Togedemaru 19 (Leben-Orb), Magnetilo 20 (Sinelbeere) |
 
 **Besonderheiten im Kampf**
 
@@ -524,6 +545,9 @@ Jeder Trainer hat für Normal, Schwer und Extrem ein eigenes Team, immer mit dem
 
 | Trainer | Ort | Stufe | Team mit Level |
 |---|---|---|---|
+| **SOL** | PALMERA-STRAND | Normal | Kinoso 19, Camaub 19, Qurtel 20 |
+| **SOL** | PALMERA-STRAND | Schwer | Kinoso 20, Camaub 20, Hubelupf 20, Qurtel 21 (Überreste) |
+| **SOL** | PALMERA-STRAND | Extrem | Kinoso 21 (Leben-Orb), Camaub 21 (Evolith), Hubelupf 21 (Fokusgurt), Elezard 21 (Expertengurt), Qurtel 22 (Überreste) |
 | **LENI** | PALMERA-STRAND | Normal | Schalellos 16, Krebscorps 16, Sankabuh 17 |
 | **LENI** | PALMERA-STRAND | Schwer | Schalellos 17, Krebscorps 17, Eternia-Kanivanha 17, Sankabuh 18 (Expertengurt) |
 | **LENI** | PALMERA-STRAND | Extrem | Schalellos 18 (Evolith), Krebscorps 18 (Fokusgurt), Eternia-Kanivanha 18 (Leben-Orb), Ganovil 18 (Wahlschal), Sankabuh 19 (Expertengurt) |
@@ -878,7 +902,7 @@ Mit deinem Starter erscheinen auf der Insel und auf dem Festland **acht Raid-Nes
 
 ## 5. Totems
 
-Auf der Insel steht nur das **Haupt-Totem Dressella**, dazu kommt das Albtraum-Traunfugil aus der Geschichte. Totems sind größer, haben eine Aura und rufen Helfer. **Items sind verboten**, fangen geht nicht, und jedes Totem besiegst du nur **einmal**. Der Typ unter „Reißt die Aura auf“ schwächt seine Aura.
+Auf der Insel steht nur das **Haupt-Totem Dressella**, dazu kommen drei Kämpfe aus der Geschichte: das Albtraum-Traunfugil, das Anker-Moruda und am PALMERA-STRAND das Gezeiten-Apoquallyp. Totems sind größer, haben eine Aura und rufen Helfer. **Items sind verboten**, fangen geht nicht, und jedes Totem besiegst du nur **einmal**. Der Typ unter „Reißt die Aura auf“ schwächt seine Aura.
 
 <!-- AUTO totems -->
 #### Totem-Dressella
@@ -912,6 +936,38 @@ Albtraum-Traunfugil: kein echtes Totem. Es sitzt im Brunnen von MOOSHAIN und hat
 | Helfer | Nebulak, Zwirrlicht |
 | Reißt die Aura auf | Attacken vom Typ Unlicht |
 | KP | 160 % |
+
+#### Anker-Moruda
+
+HEDDAS Anker: kein echtes Totem. MORUDA im Gezeitenbecken am LEUCHTTURMWEG hält den Anker fest.
+
+|  |  |
+|---|---|
+| Ort | nur in der Geschichte |
+| Orden | 0 |
+| Level | wie dein stärkstes Pokémon, mindestens 18 |
+| Wann | immer |
+| Attacken | Ankerschuss, Megasauger, Dunkelklaue, Wickel |
+| Trägt | Tsitrubeere |
+| Helfer | Quabbel |
+| Reißt die Aura auf | Attacken vom Typ Feuer |
+| KP | 150 % |
+
+#### Gezeiten-Apoquallyp
+
+Gezeiten-Apoquallyp: kein echtes Totem. Ein böser Traum treibt es um drei Uhr nachts an den PALMERA-STRAND.
+
+|  |  |
+|---|---|
+| Ort | nur in der Geschichte |
+| Orden | 0 |
+| Level | wie dein stärkstes Pokémon, mindestens 21 |
+| Wann | immer |
+| Attacken | Aquawelle, Bürde, Eissturm, Megasauger |
+| Trägt | Tsitrubeere |
+| Helfer | Quabbel, Lampi |
+| Reißt die Aura auf | Attacken vom Typ Elektro |
+| KP | 170 % |
 <!-- ENDE totems -->
 
 ## 6. Items und Läden
@@ -941,6 +997,7 @@ Albtraum-Traunfugil: kein echtes Totem. Es sitzt im Brunnen von MOOSHAIN und hat
 | STRAND CORALIA, Westen | Sternenstück | Geschenk | – |
 | STRAND CORALIA, Süden | Sternenstaub | liegt da | 63, 10 |
 | STRAND CORALIA, Süden | Münzamulett | Geschenk | – |
+| STRAND CORALIA, Süden | 5× Tauchball | Geschenk | – |
 | STRAND CORALIA, Süden | Tafelwasser | Geschenk | – |
 | STRAND CORALIA, Süden | 3× EP-Bonbon S | Geschenk | – |
 | STRAND CORALIA, Süden | Perle oder Sternenstaub oder Küstenschale oder Herzschuppe oder Tauchball | Geschenk, jeden Tag eins | – |
@@ -981,6 +1038,7 @@ Albtraum-Traunfugil: kein echtes Totem. Es sitzt im Brunnen von MOOSHAIN und hat
 | PALMERA-STRAND | Riesenperle | liegt da | 10, 28 |
 | PALMERA-STRAND | Netzball | liegt da | 37, 40 |
 | PALMERA-STRAND | Zauberwasser | liegt da | 36, 13 |
+| PALMERA-STRAND | Wellenrauch | Geschenk | – |
 | PALMERA-STRAND | Profiangel | Geschenk | – |
 | PALMERA | Herzschuppe | liegt da | 42, 14 |
 | PALMERA | Supertrank | liegt da | 5, 43 |
@@ -1170,12 +1228,14 @@ Wilde Evoli gibt es auf der Insel (siehe [Abschnitt 7](#7-wilde-pokémon)). Alle
 | SILVAN | HAINWÄCHTER, leitet die PFLANZEN-PRÜFUNG. Signature: Mogelbaum |
 | SERICA | 1. ARENALEITERIN (Käfer), webt auch gegen Albträume. Signature: Vivillon |
 | Traunfugil | wohnt im Brunnen von MOOSHAIN und schluckt böse Träume |
+| KAIA | 2. ARENALEITERIN (Wasser) in PALMERA, hütet die GEZEITENPERLE |
+| PHARUS und SOL | Mitglieder von TEAM LICHT. PHARUS zweifelt |
 | OLE und VOLBEAT | hüten den LEUCHTTURM |
 | SOLARA und HELIO | Vorstände von TEAM LICHT. Signature: Sonnfel und Raichu |
 | LUMEN | gehört zu TEAM LICHT, wird bisher nur erwähnt |
 | NYX | Vorstand von TEAM ETERNITY. Signature: Zobiris |
 | RABAN | CORVINS Großvater, Schnitzer, früher ARENALEITER. Signature: Panzaeron |
-| HEDDA | erste Leuchtturmwärterin, hat das LOGBUCH geschrieben |
+| HEDDA | erste Leuchtturmwärterin, hat das LOGBUCH geschrieben. Ihr Anker hängt jetzt an der MEERSCHAUM III |
 | TRISTAN | Postbote mit PELIPPER, gestrandet in CORALIA |
 | JONTE | Kapitän auf dem Meer, hat den schwarzen Stern fallen sehen. Reist mit einem LAPRAS |
 | ENDYNALOS | der Schatten aus dem Albtraum, sucht das Licht des TURMALIN |
@@ -1187,6 +1247,7 @@ Wilde Evoli gibt es auf der Insel (siehe [Abschnitt 7](#7-wilde-pokémon)). Alle
 - Wer ist LUMEN, und wer führt TEAM ETERNITY an?
 - Was ist der schwarze Stern, den Kapitän JONTE im Eis zurückgelassen hat?
 - Was hat TEAM LICHT mit den Splittern vor?
+- Wer verteilt die schwarzen Perlen an starke Pokémon, und welche Totems träumen schon?
 - Auf dem Festland warten noch 17 ARENEN und 17 Haupt-Prüfungen.
 
 ## 11. Für Entwickler

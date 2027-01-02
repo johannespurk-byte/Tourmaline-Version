@@ -8,6 +8,7 @@ import lighthouse_rooms as rooms
 import make_world as mw
 from mapkit import *
 import stories
+import voyage
 import dream
 from lab import say, move, movements, WAIT, HEAL_HERE, ME, LEFT, RIGHT, UP, DOWN
 
@@ -329,10 +330,10 @@ def hall():
 	faceplayer
 	goto_if_unset FLAG_RECEIVED_OLE_LENS, @@_EventScript_OleGives
 	goto_if_ge VAR_CORALIA_TOWER, 14, @@_EventScript_OleTea
-''' + say('OLE', 'OleGoToLab') + '\trelease\n\tend\n\n@@_EventScript_OleTea::\n' + say('OLE', 'OleTea') + HEAL_HERE + r'''	call @@_EventScript_OlePages
+''' + say('OLE', 'OleGoToLab') + '\trelease\n\tend\n\n@@_EventScript_OleTea::\n' + voyage.OLE_ASK + say('OLE', 'OleTea') + HEAL_HERE + r'''	call @@_EventScript_OlePages
 	release
 	end
-''' + stories.OLE_CODE + r'''
+''' + voyage.ole_code() + stories.OLE_CODE + r'''
 
 @@_EventScript_OleGives::
 	call CoraliaIsle_Lighthouse_Cellar_EventScript_OleLens
@@ -341,7 +342,7 @@ def hall():
 ''' + gate_sign(10, 'CellarClosed', 'CellarOpen') + read('Manual', 'Table', 'Barrels', 'Ship') + movements()
 
 
-HALL_TEXTS = stories.OLE_TEXTS + [
+HALL_TEXTS = stories.OLE_TEXTS + voyage.OLE_TEXTS + [
     ('EmptyChair', "Nobody here… His chair is empty. But look, the tea is still warm! He can't be far away.", "Niemand da… Sein Sessel ist leer. Aber schau, der Tee ist noch warm! Weit kann er nicht sein."),
     ('VolbeatWorried', "VOLBEAT: Volbee! Volbee!\\pIt flies from one staircase to the other and doesn't know where to go first.", "VOLBEAT: Volbii! Volbii!\\pEs schwirrt von einer Treppe zur anderen und weiß nicht, wohin zuerst."),
     ('Knocking', "Knock. Knock. Knock.\\pSomebody is knocking from below!", "Poch. Poch. Poch.\\pVon unten klopft jemand!"),

@@ -55,6 +55,7 @@ CoraliaIsle_Coast_EventScript_Letter3::
 
 CoraliaIsle_Coast_EventScript_TidePool::
 	lockall
+	call_if_eq VAR_CORALIA_BOAT, 1, CoraliaIsle_Coast_EventScript_Anchor
 	goto_if_ne VAR_QUEST_TRACES, 1, CoraliaIsle_Coast_EventScript_TidePoolText
 	goto_if_set FLAG_QUEST_TRACE_3, CoraliaIsle_Coast_EventScript_TidePoolText
 	playse SE_PIN
@@ -80,6 +81,58 @@ CoraliaIsle_Coast_EventScript_TidePoolMore::
 
 CoraliaIsle_Coast_EventScript_TidePoolText::
 	msgbox CoraliaIsle_Coast_Text_TidePool, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ ------------------------------ HEDDA's anchor (see voyage.py)
+CoraliaIsle_Coast_EventScript_Anchor::
+	goto_if_set FLAG_BOAT_ANCHOR, Common_EventScript_NopReturn
+	msgbox CoraliaIsle_Coast_Text_AnchorSee, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, CoraliaIsle_Coast_EventScript_AnchorLater
+	closemessage
+	fadeoutbgm 1
+	playse SE_M_ROCK_THROW
+	setvar VAR_0x8004, 0
+	setvar VAR_0x8005, 2
+	setvar VAR_0x8006, 8
+	setvar VAR_0x8007, 4
+	special ShakeCamera
+	waitstate
+	playmoncry SPECIES_DHELMISE, CRY_MODE_ENCOUNTER
+	message CoraliaIsle_Coast_Text_AnchorWakes
+	waitmessage
+	waitmoncry
+	waitbuttonpress
+	closemessage
+	setvar VAR_0x8004, TOTEM_ANCHOR
+	special Tourmaline_StartTotemBattle
+	waitstate
+	specialvar VAR_RESULT, Tourmaline_FinishTotem
+	goto_if_eq VAR_RESULT, FALSE, CoraliaIsle_Coast_EventScript_AnchorHolds
+	lockall
+	playmoncry SPECIES_DHELMISE, CRY_MODE_NORMAL
+	msgbox CoraliaIsle_Coast_Text_AnchorCalm, MSGBOX_DEFAULT
+	waitmoncry
+	playfanfare MUS_OBTAIN_ITEM
+	message CoraliaIsle_Coast_Text_GotAnchor
+	waitmessage
+	waitfanfare
+	waitbuttonpress
+	closemessage
+	setflag FLAG_BOAT_ANCHOR
+	fadedefaultbgm
+	releaseall
+	end
+
+CoraliaIsle_Coast_EventScript_AnchorHolds::
+	lockall
+	fadedefaultbgm
+	msgbox CoraliaIsle_Coast_Text_AnchorHolds, MSGBOX_DEFAULT
+	closemessage
+	playfanfare MUS_HEAL
+	special HealPlayerParty
+	waitfanfare
+CoraliaIsle_Coast_EventScript_AnchorLater::
 	releaseall
 	end
 
@@ -290,7 +343,7 @@ CoraliaIsle_Coast_EventScript_BoatEmpty::
 	end
 
 CoraliaIsle_Coast_Text_LinneaWaits:
-	tm_de 153
+	tm_de 158
 	.string "{PLAYER}! There you are! Shield\n"
 	.string "your eyes with your hand, or you'll\l"
 	.string "see spots.\p"
@@ -298,7 +351,7 @@ CoraliaIsle_Coast_Text_LinneaWaits:
 	.string "what's going on. But he isn't here!$"
 
 CoraliaIsle_Coast_Text_LinneaKeeper:
-	tm_de 150
+	tm_de 155
 	.string "The door is locked, and his VOLBEAT\n"
 	.string "is alone in there. OLE never goes\l"
 	.string "anywhere without VOLBEAT. Never!\p"
@@ -309,7 +362,7 @@ CoraliaIsle_Coast_Text_LinneaKeeper:
 	.string "right!$"
 
 CoraliaIsle_Coast_Text_LinneaBattle:
-	tm_de 146
+	tm_de 151
 	.string "I've knocked seven times. I can't\n"
 	.string "just stand around here and wait,\l"
 	.string "I'll burst!\p"
@@ -322,16 +375,16 @@ CoraliaIsle_Coast_Text_LinneaBattle:
 	.string "best!$"
 
 CoraliaIsle_Coast_Text_LinneaBegins:
-	tm_de 147
+	tm_de 152
 	.string "We've trained every single day\n"
 	.string "since the LAB. Watch out!$"
 
 CoraliaIsle_Coast_Text_LinneaDefeat:
-	tm_de 148
+	tm_de 153
 	.string "Phew… Now I can think again!$"
 
 CoraliaIsle_Coast_Text_LinneaThanks:
-	tm_de 152
+	tm_de 157
 	.string "Did you see how my partner looked\n"
 	.string "at you? It wants to become like\l"
 	.string "yours!\p"
@@ -339,23 +392,23 @@ CoraliaIsle_Coast_Text_LinneaThanks:
 	.string "wears it, it feels safe with you.$"
 
 CoraliaIsle_Coast_Text_LinneaFlash:
-	tm_de 149
+	tm_de 154
 	.string "Ouch, that was bright! And that was\n"
 	.string "VOLBEAT, inside! It's calling for\l"
 	.string "help!\p"
 	.string "Wait… the lock! It has jumped open!$"
 
 CoraliaIsle_Coast_Text_LinneaOpens:
-	tm_de 151
+	tm_de 156
 	.string "OLE? VOLBEAT? We're coming in!$"
 
 CoraliaIsle_Coast_Text_DoorClosed:
-	tm_de 133
+	tm_de 137
 	.string "The door of the lighthouse is\n"
 	.string "locked. Nobody answers.$"
 
 CoraliaIsle_Coast_Text_DoorNote:
-	tm_de 134
+	tm_de 138
 	.string "The door is locked. A note hangs on\n"
 	.string "it:\p"
 	.string "“I'm asleep! Whoever keeps the\n"
@@ -364,12 +417,12 @@ CoraliaIsle_Coast_Text_DoorNote:
 	.string "a BADGE. OLE”$"
 
 CoraliaIsle_Coast_Text_DoorOpen:
-	tm_de 135
+	tm_de 139
 	.string "The door is open. Warm light falls\n"
 	.string "through the gap.$"
 
 CoraliaIsle_Coast_Text_Licht:
-	tm_de 145
+	tm_de 150
 	.string "Everything is all right. We're only\n"
 	.string "doing a little maintenance.\p"
 	.string "Isn't it wonderful how bright it\n"
@@ -378,31 +431,69 @@ CoraliaIsle_Coast_Text_Licht:
 	.string "…Did I say that out loud?$"
 
 CoraliaIsle_Coast_Text_PainterBlind:
-	tm_de 167
+	tm_de 172
 	.string "White. White. Everything is white!\n"
 	.string "How am I supposed to paint that?\p"
 	.string "I need a new pair of eyes. Or\n"
 	.string "sunglasses.$"
 
 CoraliaIsle_Coast_Text_PainterAfter:
-	tm_de 166
+	tm_de 171
 	.string "Finally, a proper evening light\n"
 	.string "again! Golden, not glaring.\p"
 	.string "…It's the best picture I've ever\n"
 	.string "painted.$"
 
+CoraliaIsle_Coast_Text_AnchorSee:
+	tm_de 134
+	.string "A rusty anchor lies at the bottom\n"
+	.string "of the tide pool. Thick seaweed is\l"
+	.string "wrapped around it.\p"
+	.string "The seaweed is moving, although the\n"
+	.string "water is still.\p"
+	.string "Pull out the anchor?$"
+
+CoraliaIsle_Coast_Text_AnchorWakes:
+	tm_de 135
+	.string "The seaweed grabs the anchor and\n"
+	.string "rises from the pool!$"
+
+CoraliaIsle_Coast_Text_AnchorCalm:
+	tm_de 132
+	.string "DHELMISE: …Helm.\p"
+	.string "The seaweed lets go, strand by\n"
+	.string "strand. Something had been caught\l"
+	.string "in it: an old captain's whistle\l"
+	.string "with the letter H.\p"
+	.string "DHELMISE takes the whistle, gives\n"
+	.string "you the anchor and sinks back into\l"
+	.string "the deep.$"
+
+CoraliaIsle_Coast_Text_GotAnchor:
+	tm_de 140
+	.string "{PLAYER} received HEDDA's ANCHOR!$"
+
+CoraliaIsle_Coast_Text_AnchorHolds:
+	tm_de 133
+	.string "The anchor crashes back into the\n"
+	.string "pool. The seaweed closes over it\l"
+	.string "again.\p"
+	.string "But the water around your feet\n"
+	.string "feels warm. It gives your team its\l"
+	.string "strength back.$"
+
 CoraliaIsle_Coast_Text_Page4Here:
-	tm_de 164
+	tm_de 169
 	.string "Under the bench of the boat,\n"
 	.string "somebody has nailed down a page!$"
 
 CoraliaIsle_Coast_Text_Page4Found:
-	tm_de 163
+	tm_de 168
 	.string "{PLAYER} found page 4 of an old LOG\n"
 	.string "BOOK!$"
 
 CoraliaIsle_Coast_Text_Page4:
-	tm_de 162
+	tm_de 167
 	.string "“LOG BOOK, hundredth night. I've\n"
 	.string "built a tower and set the splinter\l"
 	.string "in glass. Now its light shines for\l"
@@ -416,7 +507,7 @@ CoraliaIsle_Coast_Text_Page4:
 	.string "Even a light has to dream.”$"
 
 CoraliaIsle_Coast_Text_GullDefends:
-	tm_de 137
+	tm_de 142
 	.string "{TM_NAME}WINGULL: Guuuull!\p"
 	.string "It has built itself a nest out of\n"
 	.string "driftwood, bottle tops and one red\l"
@@ -424,28 +515,28 @@ CoraliaIsle_Coast_Text_GullDefends:
 	.string "back without a fight!$"
 
 CoraliaIsle_Coast_Text_GullLaughs:
-	tm_de 138
+	tm_de 143
 	.string "{TM_NAME}WINGULL: Gull, gull, gull!\p"
 	.string "It's laughing. It's definitely\n"
 	.string "laughing.$"
 
 CoraliaIsle_Coast_Text_GotShovel:
-	tm_de 136
+	tm_de 141
 	.string "{PLAYER} got the little RED SHOVEL\n"
 	.string "back!$"
 
 CoraliaIsle_Coast_Text_ShovelBack:
-	tm_de 168
+	tm_de 173
 	.string "Somebody on the beach in the WEST\n"
 	.string "is waiting for it!$"
 
 CoraliaIsle_Coast_Text_LetterHere:
-	tm_de 143
+	tm_de 148
 	.string "A tower that never keeps still? Oh,\n"
 	.string "that must be mine! A letter for me?$"
 
 CoraliaIsle_Coast_Text_Letter:
-	tm_de 142
+	tm_de 147
 	.string "“Dear painter! Your picture hangs\n"
 	.string "in my cabin. When I can't see the\l"
 	.string "light any more, I look at yours.\p"
@@ -454,7 +545,7 @@ CoraliaIsle_Coast_Text_Letter:
 	.string "JONTE.”$"
 
 CoraliaIsle_Coast_Text_LetterThanks:
-	tm_de 144
+	tm_de 149
 	.string "A painted light that flickers? He's\n"
 	.string "been at sea for too long.\p"
 	.string "…Then again, I used blue paint with\n"
@@ -462,7 +553,7 @@ CoraliaIsle_Coast_Text_LetterThanks:
 	.string "it. Hm.$"
 
 CoraliaIsle_Coast_Text_Trace:
-	tm_de 172
+	tm_de 177
 	.string "The METER beeps! The tiny STARYU is\n"
 	.string "holding its arms protectively\l"
 	.string "around something. Its core is\l"
@@ -473,29 +564,29 @@ CoraliaIsle_Coast_Text_Trace:
 	.string "“Reading: light helps.”$"
 
 CoraliaIsle_Coast_Text_NeleIntro:
-	tm_de 156
+	tm_de 161
 	.string "My swim ring gives me super powers!$"
 
 CoraliaIsle_Coast_Text_NeleDefeat:
-	tm_de 155
+	tm_de 160
 	.string "It's losing air…$"
 
 CoraliaIsle_Coast_Text_NeleAfter:
-	tm_de 154
+	tm_de 159
 	.string "AZURILL and I float everywhere.\n"
 	.string "Even in the bath tub!$"
 
 CoraliaIsle_Coast_Text_OlafIntro:
-	tm_de 159
+	tm_de 164
 	.string "Shhh! You're scaring the… Oh well,\n"
 	.string "then we'll battle!$"
 
 CoraliaIsle_Coast_Text_OlafDefeat:
-	tm_de 158
+	tm_de 163
 	.string "And that was my best catch!$"
 
 CoraliaIsle_Coast_Text_OlafRod:
-	tm_de 160
+	tm_de 165
 	.string "You've got a calm hand! I still\n"
 	.string "have my first ROD here. Take it, it\l"
 	.string "needs somebody with patience.\p"
@@ -504,29 +595,29 @@ CoraliaIsle_Coast_Text_OlafRod:
 	.string "from what bites in a lake.$"
 
 CoraliaIsle_Coast_Text_OlafAfter:
-	tm_de 157
+	tm_de 162
 	.string "There's a lake in the woods to the\n"
 	.string "north, with quite different fish.\l"
 	.string "Its waterfall is so loud that you\l"
 	.string "can't hear your rod!$"
 
 CoraliaIsle_Coast_Text_KaiIntro:
-	tm_de 141
+	tm_de 146
 	.string "I've crossed every sea of ETERNIA!\n"
 	.string "Show me what a landlubber can do!$"
 
 CoraliaIsle_Coast_Text_KaiDefeat:
-	tm_de 140
+	tm_de 145
 	.string "Man overboard!$"
 
 CoraliaIsle_Coast_Text_KaiAfter:
-	tm_de 139
+	tm_de 144
 	.string "In a storm, this light brought me\n"
 	.string "home three times. I bring it\l"
 	.string "flowers every year.$"
 
 CoraliaIsle_Coast_Text_OldMan:
-	tm_de 161
+	tm_de 166
 	.string "When I was young, I had a terrible\n"
 	.string "dream here. A giant shadow didn't\l"
 	.string "let me go…\p"
@@ -538,29 +629,29 @@ CoraliaIsle_Coast_Text_OldMan:
 	.string "day.$"
 
 CoraliaIsle_Coast_Text_Painter:
-	tm_de 165
+	tm_de 170
 	.string "I paint the lighthouse every day.\n"
 	.string "It never keeps still!\p"
 	.string "…The clouds, I mean.$"
 
 CoraliaIsle_Coast_Text_SignDunes:
-	tm_de 169
+	tm_de 174
 	.string "LIGHTHOUSE WAY\p"
 	.string "WEST: CORALIA ISLE\p"
 	.string "EAST: LIGHTHOUSE$"
 
 CoraliaIsle_Coast_Text_SignLighthouse:
-	tm_de 170
+	tm_de 175
 	.string "CORALIA LIGHTHOUSE\p"
 	.string "It shows every sailor the way home.$"
 
 CoraliaIsle_Coast_Text_TidePool:
-	tm_de 171
+	tm_de 176
 	.string "The tide has left a pool between\n"
 	.string "the rocks. A tiny STARYU waves at\l"
 	.string "you!$"
 
 CoraliaIsle_Coast_Text_Boat:
-	tm_de 132
+	tm_de 136
 	.string "“SEA FOAM II”\p"
 	.string "Whatever happened to SEA FOAM I?$"

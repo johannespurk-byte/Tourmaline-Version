@@ -959,6 +959,8 @@ Tippfehler meldet `make` mit der Zeile. Der Code dazu: `tools/trainerproc/main.c
 
 **Für Entwickler:** Den Stand merkt sich `VAR_CORALIA_TOWER` (0 bis 16, erklärt in `lighthouse.py` und `finale.py`). Geschichte und Texte stehen in `dev_scripts/tourmaline/island/lighthouse.py` und `finale.py`, die Räume malt `lighthouse_rooms.py`, Spiegel und Signale rechnet `src/tourmaline/lighthouse.c`. Die Musik kommt aus `dev_scripts/tourmaline/music/place_themes.py`.
 
+Davor kommt **Ein Boot für drei** aus `voyage.py`: `VAR_CORALIA_BOAT` zählt (0 Matrose, 1 drei Teile suchen, 2/3/4 fertig mit Blume, Stern oder Leuchtturm auf dem Segel), die Teile merken sich `FLAG_BOAT_SAIL`, `FLAG_BOAT_ANCHOR` und `FLAG_BOAT_COMPASS`. Die Geschichte am **PALMERA-STRAND** steht in `tide.py` und zählt mit `VAR_PALMERA_STORY` (0 Ankunft, 1 TEAM LICHT bedrängt KAIA, 2 KAIA wartet am Feuer, 3 Nacht, 4 Meer ruhig). Ihre beiden Bosse sind `anchor.h` und `tide.h` in `src/data/tourmaline/totems/`.
+
 Der letzte Abend steht in `stories.py` und zählt mit `VAR_CORALIA_NIGHT` (0 Fest, 1 Traum, 2 aufgewacht, 3 am Steg, 4 CORVIN besiegt). Er spielt auf einer eigenen Karte, `CoraliaIsle_NightBeach`: dieselbe Landschaft wie der Südstrand, aber dort ist immer Nacht (`Tourmaline_IsAlwaysNight`). In `stories.py` stehen auch das LOGBUCH, ENECO, das KRABBY-RENNEN und RABAN.
 
 **Die sieben Nebenquests** stehen mit allen Schritten und Belohnungen im [Story-Guide](STORY_GUIDE.md). Ihre Skripte sind in `quests.py` und `stories.py`, der Eintrag im Aufgabenbuch in `src/tourmaline/quest_log.c` (siehe Abschnitt 6).

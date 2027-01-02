@@ -45,10 +45,10 @@ bool32 Tourmaline_ShowsWildPokemon(void)
     return FALSE;
 }
 
-// The last night on the isle: the clock is not touched for it (see UpdateTimeOfDay)
+// The last night on the isle and the night on PALMERA BEACH: the clock is not touched for it (see UpdateTimeOfDay)
 bool32 Tourmaline_IsAlwaysNight(void)
 {
-    return CurrentMap() == MAP_CORALIA_ISLE_NIGHT_BEACH;
+    return CurrentMap() == MAP_CORALIA_ISLE_NIGHT_BEACH || (CurrentMap() == MAP_PALMERA_BEACH && VarGet(VAR_PALMERA_STORY) == 3);
 }
 
 // TEAM ETERNITY has put out the camp fire: its light is gone as well

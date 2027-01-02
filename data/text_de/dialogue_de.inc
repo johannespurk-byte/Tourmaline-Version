@@ -2,7 +2,7 @@
 
 	.align 2
 gTourmalineDialogueDeCount::
-	.4byte 1541
+	.4byte 1635
 gTourmalineDialogueDe::
 	.4byte BattleColosseum_2P_Text_TakePlaceStartBattle_DE
 	.4byte BerryTree_Text_APokemonAppeared_DE
@@ -136,10 +136,15 @@ gTourmalineDialogueDe::
 	.4byte ContestLiveUpdates_Text_WasSmart_DE
 	.4byte ContestLiveUpdates_Text_WasTough_DE
 	.4byte ContestLiveUpdates_Text_WonBothRounds_DE
+	.4byte CoraliaIsle_Coast_Text_AnchorCalm_DE
+	.4byte CoraliaIsle_Coast_Text_AnchorHolds_DE
+	.4byte CoraliaIsle_Coast_Text_AnchorSee_DE
+	.4byte CoraliaIsle_Coast_Text_AnchorWakes_DE
 	.4byte CoraliaIsle_Coast_Text_Boat_DE
 	.4byte CoraliaIsle_Coast_Text_DoorClosed_DE
 	.4byte CoraliaIsle_Coast_Text_DoorNote_DE
 	.4byte CoraliaIsle_Coast_Text_DoorOpen_DE
+	.4byte CoraliaIsle_Coast_Text_GotAnchor_DE
 	.4byte CoraliaIsle_Coast_Text_GotShovel_DE
 	.4byte CoraliaIsle_Coast_Text_GullDefends_DE
 	.4byte CoraliaIsle_Coast_Text_GullLaughs_DE
@@ -259,6 +264,7 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Lab_Text_BackShadow_DE
 	.4byte CoraliaIsle_Lab_Text_BackTogether_DE
 	.4byte CoraliaIsle_Lab_Text_Books_DE
+	.4byte CoraliaIsle_Lab_Text_CedarBoat_DE
 	.4byte CoraliaIsle_Lab_Text_CedarCircle_DE
 	.4byte CoraliaIsle_Lab_Text_CedarDream_DE
 	.4byte CoraliaIsle_Lab_Text_CedarFlowers_DE
@@ -376,6 +382,9 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Lighthouse_Hall_Text_LinneaStays_DE
 	.4byte CoraliaIsle_Lighthouse_Hall_Text_Manual_DE
 	.4byte CoraliaIsle_Lighthouse_Hall_Text_OleAllPages_DE
+	.4byte CoraliaIsle_Lighthouse_Hall_Text_OleAnchor_DE
+	.4byte CoraliaIsle_Lighthouse_Hall_Text_OleAnchorFound_DE
+	.4byte CoraliaIsle_Lighthouse_Hall_Text_OleAnchorWalks_DE
 	.4byte CoraliaIsle_Lighthouse_Hall_Text_OleGoToLab_DE
 	.4byte CoraliaIsle_Lighthouse_Hall_Text_OleNoPages_DE
 	.4byte CoraliaIsle_Lighthouse_Hall_Text_OlePagesDone_DE
@@ -508,6 +517,22 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_SouthBeach_Text_AllAboard_DE
 	.4byte CoraliaIsle_SouthBeach_Text_Beachcomber_DE
 	.4byte CoraliaIsle_SouthBeach_Text_BeachcomberTomorrow_DE
+	.4byte CoraliaIsle_SouthBeach_Text_BoatAll_DE
+	.4byte CoraliaIsle_SouthBeach_Text_BoatCorvin_DE
+	.4byte CoraliaIsle_SouthBeach_Text_BoatGift_DE
+	.4byte CoraliaIsle_SouthBeach_Text_BoatHelp_DE
+	.4byte CoraliaIsle_SouthBeach_Text_BoatHolds_DE
+	.4byte CoraliaIsle_SouthBeach_Text_BoatLinnea_DE
+	.4byte CoraliaIsle_SouthBeach_Text_BoatMissing_DE
+	.4byte CoraliaIsle_SouthBeach_Text_BoatNamed_DE
+	.4byte CoraliaIsle_SouthBeach_Text_BoatNeeds_DE
+	.4byte CoraliaIsle_SouthBeach_Text_BoatPaint_DE
+	.4byte CoraliaIsle_SouthBeach_Text_BoatPlanks_DE
+	.4byte CoraliaIsle_SouthBeach_Text_BoatReady_DE
+	.4byte CoraliaIsle_SouthBeach_Text_BoatRuined_DE
+	.4byte CoraliaIsle_SouthBeach_Text_BoatTonight_DE
+	.4byte CoraliaIsle_SouthBeach_Text_BoatWhite_DE
+	.4byte CoraliaIsle_SouthBeach_Text_BoatWood_DE
 	.4byte CoraliaIsle_SouthBeach_Text_Castle_DE
 	.4byte CoraliaIsle_SouthBeach_Text_CorvinAfter_DE
 	.4byte CoraliaIsle_SouthBeach_Text_CorvinBoat_DE
@@ -536,6 +561,12 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_SouthBeach_Text_MomGives_DE
 	.4byte CoraliaIsle_SouthBeach_Text_MomGoodbye_DE
 	.4byte CoraliaIsle_SouthBeach_Text_MomPacked_DE
+	.4byte CoraliaIsle_SouthBeach_Text_NoAnchor_DE
+	.4byte CoraliaIsle_SouthBeach_Text_NoCompass_DE
+	.4byte CoraliaIsle_SouthBeach_Text_NoSail_DE
+	.4byte CoraliaIsle_SouthBeach_Text_PaintFlower_DE
+	.4byte CoraliaIsle_SouthBeach_Text_PaintStar_DE
+	.4byte CoraliaIsle_SouthBeach_Text_PaintTower_DE
 	.4byte CoraliaIsle_SouthBeach_Text_Palmera_DE
 	.4byte CoraliaIsle_SouthBeach_Text_PartyAsk_DE
 	.4byte CoraliaIsle_SouthBeach_Text_PartyFire_DE
@@ -633,6 +664,7 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Trail_Text_CircleSecret_DE
 	.4byte CoraliaIsle_Trail_Text_CircleStarter_DE
 	.4byte CoraliaIsle_Trail_Text_Girl_DE
+	.4byte CoraliaIsle_Trail_Text_GotCompass_DE
 	.4byte CoraliaIsle_Trail_Text_HannesAfter_DE
 	.4byte CoraliaIsle_Trail_Text_HannesDefeat_DE
 	.4byte CoraliaIsle_Trail_Text_HannesIntro_DE
@@ -648,6 +680,11 @@ gTourmalineDialogueDe::
 	.4byte CoraliaIsle_Trail_Text_Page2_DE
 	.4byte CoraliaIsle_Trail_Text_Page2Found_DE
 	.4byte CoraliaIsle_Trail_Text_Page2Here_DE
+	.4byte CoraliaIsle_Trail_Text_PharusDefeat_DE
+	.4byte CoraliaIsle_Trail_Text_PharusGoes_DE
+	.4byte CoraliaIsle_Trail_Text_PharusIntro_DE
+	.4byte CoraliaIsle_Trail_Text_PharusLost_DE
+	.4byte CoraliaIsle_Trail_Text_PharusTells_DE
 	.4byte CoraliaIsle_Trail_Text_SignMossgrove_DE
 	.4byte CoraliaIsle_Trail_Text_SkittyGoes_DE
 	.4byte CoraliaIsle_Trail_Text_SkittyLost_DE
@@ -705,6 +742,7 @@ gTourmalineDialogueDe::
 	.4byte Mossgrove_Gym_Text_FriedaDefeat_DE
 	.4byte Mossgrove_Gym_Text_FriedaIntro_DE
 	.4byte Mossgrove_Gym_Text_GotBadge_DE
+	.4byte Mossgrove_Gym_Text_GotSail_DE
 	.4byte Mossgrove_Gym_Text_Guide_DE
 	.4byte Mossgrove_Gym_Text_GuideAfter_DE
 	.4byte Mossgrove_Gym_Text_KurtAfter_DE
@@ -721,6 +759,13 @@ gTourmalineDialogueDe::
 	.4byte Mossgrove_Gym_Text_RosalieAfter_DE
 	.4byte Mossgrove_Gym_Text_RosalieDefeat_DE
 	.4byte Mossgrove_Gym_Text_RosalieIntro_DE
+	.4byte Mossgrove_Gym_Text_SailDone_DE
+	.4byte Mossgrove_Gym_Text_SailHello_DE
+	.4byte Mossgrove_Gym_Text_SailLater_DE
+	.4byte Mossgrove_Gym_Text_SailRight_DE
+	.4byte Mossgrove_Gym_Text_SailSilks_DE
+	.4byte Mossgrove_Gym_Text_SailWhich_DE
+	.4byte Mossgrove_Gym_Text_SailWrong_DE
 	.4byte Mossgrove_Gym_Text_SericaAfter_DE
 	.4byte Mossgrove_Gym_Text_SericaDefeat_DE
 	.4byte Mossgrove_Gym_Text_SericaIntro_DE
@@ -1001,27 +1046,64 @@ gTourmalineDialogueDe::
 	.4byte MoveTutor_Text_ThisMoveCanOnlyBeLearnedOnce_DE
 	.4byte MysteryGift_Text_TheresATicketForYou_DE
 	.4byte MysteryGift_Text_TryUsingItAtLilycovePort_DE
+	.4byte Palmera_Beach_Text_AfterEternity_DE
+	.4byte Palmera_Beach_Text_AfterForest_DE
+	.4byte Palmera_Beach_Text_AfterGym_DE
+	.4byte Palmera_Beach_Text_AfterRibbon_DE
+	.4byte Palmera_Beach_Text_AfterSea_DE
+	.4byte Palmera_Beach_Text_AfterSecond_DE
+	.4byte Palmera_Beach_Text_AfterSunrise_DE
 	.4byte Palmera_Beach_Text_AllAboard_DE
 	.4byte Palmera_Beach_Text_BackHome_DE
 	.4byte Palmera_Beach_Text_Boy_DE
 	.4byte Palmera_Beach_Text_Canoe_DE
 	.4byte Palmera_Beach_Text_Castle_DE
 	.4byte Palmera_Beach_Text_CorvinArrived_DE
+	.4byte Palmera_Beach_Text_CorvinFlash_DE
+	.4byte Palmera_Beach_Text_CorvinOdds_DE
 	.4byte Palmera_Beach_Text_CorvinSighs_DE
+	.4byte Palmera_Beach_Text_CorvinThree_DE
 	.4byte Palmera_Beach_Text_Customer_DE
 	.4byte Palmera_Beach_Text_Fire_DE
 	.4byte Palmera_Beach_Text_JaroAfter_DE
 	.4byte Palmera_Beach_Text_JaroDefeat_DE
 	.4byte Palmera_Beach_Text_JaroIntro_DE
+	.4byte Palmera_Beach_Text_JellyCalm_DE
+	.4byte Palmera_Beach_Text_JellyRises_DE
+	.4byte Palmera_Beach_Text_KaiaAgain_DE
+	.4byte Palmera_Beach_Text_KaiaBreath_DE
+	.4byte Palmera_Beach_Text_KaiaDay_DE
+	.4byte Palmera_Beach_Text_KaiaGym_DE
+	.4byte Palmera_Beach_Text_KaiaInvites_DE
+	.4byte Palmera_Beach_Text_KaiaLater_DE
+	.4byte Palmera_Beach_Text_KaiaNever_DE
+	.4byte Palmera_Beach_Text_KaiaPearl_DE
+	.4byte Palmera_Beach_Text_KaiaSit_DE
+	.4byte Palmera_Beach_Text_KaiaThanks_DE
+	.4byte Palmera_Beach_Text_KaiaWait_DE
 	.4byte Palmera_Beach_Text_LeniAfter_DE
 	.4byte Palmera_Beach_Text_LeniDefeat_DE
 	.4byte Palmera_Beach_Text_LeniIntro_DE
 	.4byte Palmera_Beach_Text_Lifeguard_DE
 	.4byte Palmera_Beach_Text_LinneaArrived_DE
+	.4byte Palmera_Beach_Text_LinneaFlash_DE
+	.4byte Palmera_Beach_Text_LinneaLeader_DE
+	.4byte Palmera_Beach_Text_LinneaLeave_DE
 	.4byte Palmera_Beach_Text_LinneaRace_DE
 	.4byte Palmera_Beach_Text_MarisolAfter_DE
 	.4byte Palmera_Beach_Text_MarisolDefeat_DE
 	.4byte Palmera_Beach_Text_MarisolIntro_DE
+	.4byte Palmera_Beach_Text_NightClock_DE
+	.4byte Palmera_Beach_Text_NightCorvin_DE
+	.4byte Palmera_Beach_Text_NightFight_DE
+	.4byte Palmera_Beach_Text_NightLinnea_DE
+	.4byte Palmera_Beach_Text_NightNoodles_DE
+	.4byte Palmera_Beach_Text_NightNow_DE
+	.4byte Palmera_Beach_Text_NightPearl_DE
+	.4byte Palmera_Beach_Text_NightTide_DE
+	.4byte Palmera_Beach_Text_NotNow_DE
+	.4byte Palmera_Beach_Text_OverHere_DE
+	.4byte Palmera_Beach_Text_PearlBreaks_DE
 	.4byte Palmera_Beach_Text_PedroAfter_DE
 	.4byte Palmera_Beach_Text_PedroDefeat_DE
 	.4byte Palmera_Beach_Text_PedroIntro_DE
@@ -1030,11 +1112,23 @@ gTourmalineDialogueDe::
 	.4byte Palmera_Beach_Text_RicoAfter_DE
 	.4byte Palmera_Beach_Text_RicoDefeat_DE
 	.4byte Palmera_Beach_Text_RicoIntro_DE
+	.4byte Palmera_Beach_Text_Sail2_DE
+	.4byte Palmera_Beach_Text_Sail3_DE
+	.4byte Palmera_Beach_Text_Sail4_DE
+	.4byte Palmera_Beach_Text_SailorNight_DE
+	.4byte Palmera_Beach_Text_Scream_DE
+	.4byte Palmera_Beach_Text_SeaGone_DE
 	.4byte Palmera_Beach_Text_SignBeach_DE
 	.4byte Palmera_Beach_Text_SignPier_DE
 	.4byte Palmera_Beach_Text_Slowpoke_DE
+	.4byte Palmera_Beach_Text_SolAfter_DE
+	.4byte Palmera_Beach_Text_SolDefeat_DE
+	.4byte Palmera_Beach_Text_SolIntro_DE
+	.4byte Palmera_Beach_Text_SolNoon_DE
+	.4byte Palmera_Beach_Text_SolPearl_DE
 	.4byte Palmera_Beach_Text_Stand_DE
 	.4byte Palmera_Beach_Text_StayHere_DE
+	.4byte Palmera_Beach_Text_TideLost_DE
 	.4byte Palmera_House1_Text_Child_DE
 	.4byte Palmera_House1_Text_Mother_DE
 	.4byte Palmera_House2_Text_Crab_DE
@@ -2330,6 +2424,33 @@ ContestLiveUpdates_Text_WonBothRounds_DE:
 	.string "Dieses {STR_VAR_2} wird weiter\n"
 	.string "gewinnen!$"
 
+CoraliaIsle_Coast_Text_AnchorCalm_DE:
+	.string "MORUDA: …Ruda.\p"
+	.string "Der Tang lässt los, Strang für Strang.\n"
+	.string "Darin hing etwas fest: eine alte\l"
+	.string "Kapitänspfeife mit dem Buchstaben H.\p"
+	.string "MORUDA nimmt die Pfeife, überlässt dir\n"
+	.string "den Anker und sinkt zurück in die Tiefe.$"
+
+CoraliaIsle_Coast_Text_AnchorHolds_DE:
+	.string "Der Anker kracht zurück ins Becken. Der\n"
+	.string "Tang schließt sich wieder darüber.\p"
+	.string "Doch das Wasser um deine Füße fühlt\n"
+	.string "sich warm an. Es gibt deinem Team die\l"
+	.string "Kraft zurück.$"
+
+CoraliaIsle_Coast_Text_AnchorSee_DE:
+	.string "Am Grund vom Gezeitenbecken liegt ein\n"
+	.string "rostiger Anker. Dicker Tang hat sich\l"
+	.string "darum gewickelt.\p"
+	.string "Der Tang bewegt sich, obwohl das\n"
+	.string "Wasser ganz still ist.\p"
+	.string "Den Anker herausziehen?$"
+
+CoraliaIsle_Coast_Text_AnchorWakes_DE:
+	.string "Der Tang packt den Anker und erhebt\n"
+	.string "sich aus dem Becken!$"
+
 CoraliaIsle_Coast_Text_Boat_DE:
 	.string "“MEERSCHAUM II”\p"
 	.string "Was wohl aus MEERSCHAUM I geworden\n"
@@ -2350,6 +2471,9 @@ CoraliaIsle_Coast_Text_DoorNote_DE:
 CoraliaIsle_Coast_Text_DoorOpen_DE:
 	.string "Die Tür ist offen. Durch den Spalt fällt\n"
 	.string "warmes Licht.$"
+
+CoraliaIsle_Coast_Text_GotAnchor_DE:
+	.string "{PLAYER} erhält HEDDAS ANKER!$"
 
 CoraliaIsle_Coast_Text_GotShovel_DE:
 	.string "{PLAYER} hat die kleine ROTE SCHAUFEL\n"
@@ -3004,8 +3128,10 @@ CoraliaIsle_Lab_Text_BackPier_DE:
 	.string "Ohren!\p"
 	.string "Heute Nacht kommt die ganze Insel ans\n"
 	.string "Lagerfeuer am SÜDSTRAND, um uns zu\l"
-	.string "verabschieden! Ich bin schon früher da.\l"
-	.string "Komm einfach zu mir!$"
+	.string "verabschieden!\p"
+	.string "Aber erst müssen wir dem Seemann am\n"
+	.string "Steg Bescheid sagen, dass wir\l"
+	.string "mitfahren. Ich laufe schon mal vor!$"
 
 CoraliaIsle_Lab_Text_BackShadow_DE:
 	.string "Und hier, in der Ecke: ein Kristall,\n"
@@ -3029,6 +3155,14 @@ CoraliaIsle_Lab_Text_Books_DE:
 	.string "Schatten”, “1000 Arten von Moos”…\p"
 	.string "Zwischen den Seiten steckt ein\n"
 	.string "Zedernzweig.$"
+
+CoraliaIsle_Lab_Text_CedarBoat_DE:
+	.string "Das Boot am SÜDSTRAND? Sprich mit dem\n"
+	.string "Seemann am Ende vom Steg, {PLAYER}!\p"
+	.string "Ohne Segel, Anker und Kompass findet\n"
+	.string "keiner den Weg nach ETERNIA. Ich weiß\l"
+	.string "es, ich habe es mal versucht. In einem\l"
+	.string "Waschzuber.$"
 
 CoraliaIsle_Lab_Text_CedarCircle_DE:
 	.string "Ein kahler Kreis auf dem INSELPFAD?\n"
@@ -3668,6 +3802,27 @@ CoraliaIsle_Lighthouse_Hall_Text_OleAllPages_DE:
 	.string "{PLAYER}, HEDDA hätte dich gemocht. Das\n"
 	.string "hier hat ihr gehört. Es hing an ihrem\l"
 	.string "Boot.$"
+
+CoraliaIsle_Lighthouse_Hall_Text_OleAnchor_DE:
+	.string "Ein Anker für euer Boot? Den gibt es! Er\n"
+	.string "hat HEDDA gehört, der ersten Wärterin.\l"
+	.string "Als MEERSCHAUM I gesunken ist, wurde\l"
+	.string "nur der Anker an Land gespült.\p"
+	.string "Er liegt im GEZEITENBECKEN am\n"
+	.string "LEUCHTTURMWEG, südlich von hier.$"
+
+CoraliaIsle_Lighthouse_Hall_Text_OleAnchorFound_DE:
+	.string "Du hast HEDDAS Anker?! Dann darf er\n"
+	.string "endlich wieder aufs Meer. Sie hätte\l"
+	.string "dich gemocht, {PLAYER}!$"
+
+CoraliaIsle_Lighthouse_Hall_Text_OleAnchorWalks_DE:
+	.string "Nur hat ihn noch nie jemand\n"
+	.string "hochbekommen. Und manchmal liegt er\l"
+	.string "morgens woanders als am Abend davor…\p"
+	.string "HEDDA sagte immer: “Ein Anker lässt nur\n"
+	.string "los, wenn du stärker bist als seine\l"
+	.string "Erinnerungen.”$"
 
 CoraliaIsle_Lighthouse_Hall_Text_OleGoToLab_DE:
 	.string "Jetzt aber schnell zu PROF. ZEDER!\n"
@@ -4392,6 +4547,101 @@ CoraliaIsle_SouthBeach_Text_BeachcomberTomorrow_DE:
 	.string "Komm morgen wieder! Das Meer schläft\n"
 	.string "nie.$"
 
+CoraliaIsle_SouthBeach_Text_BoatAll_DE:
+	.string "Ein Segel aus Gold, der Anker der alten\n"
+	.string "HEDDA und mein guter Kompass! Ich\l"
+	.string "habe da was im Auge. Ist bestimmt das\l"
+	.string "Salz.\p"
+	.string "Los, alle Mann anpacken! In einer\n"
+	.string "Stunde schwimmt sie wieder!$"
+
+CoraliaIsle_SouthBeach_Text_BoatCorvin_DE:
+	.string "Dann haben sie Angst vor uns. Das ist\n"
+	.string "die erste gute Nachricht heute.$"
+
+CoraliaIsle_SouthBeach_Text_BoatGift_DE:
+	.string "Du hast mir mein Boot zurückgegeben,\n"
+	.string "{PLAYER}. Nimm die hier, die lagen noch\l"
+	.string "im Laderaum. Unter Wasser sind sie am\l"
+	.string "besten!$"
+
+CoraliaIsle_SouthBeach_Text_BoatHelp_DE:
+	.string "Das schaffen wir! {PLAYER}, du bist von\n"
+	.string "uns am schnellsten. CORVIN und ich\l"
+	.string "flicken so lange das Boot!$"
+
+CoraliaIsle_SouthBeach_Text_BoatHolds_DE:
+	.string "Es hält. Ich habe jeden Nagel\n"
+	.string "berechnet.\p"
+	.string "…LINNEA hat nur viermal meinen Daumen\n"
+	.string "getroffen.$"
+
+CoraliaIsle_SouthBeach_Text_BoatLinnea_DE:
+	.string "Nein, nein, nein! Unser Boot! Die wollen\n"
+	.string "nicht, dass wir ihnen folgen!$"
+
+CoraliaIsle_SouthBeach_Text_BoatMissing_DE:
+	.string "LINNEA singt, CORVIN hämmert, und\n"
+	.string "irgendwie wird das Boot dabei besser.\l"
+	.string "Aber es fehlt noch etwas.$"
+
+CoraliaIsle_SouthBeach_Text_BoatNamed_DE:
+	.string "Und an den Bug gehört ein neuer Name.\n"
+	.string "MEERSCHAUM I ist gesunken,\l"
+	.string "MEERSCHAUM II läuft nie aus…\p"
+	.string "Hiermit taufe ich dich: MEERSCHAUM\n"
+	.string "III!$"
+
+CoraliaIsle_SouthBeach_Text_BoatNeeds_DE:
+	.string "Der Rumpf ist heil. Aber ohne diese drei\n"
+	.string "Dinge fährt hier niemand nach ETERNIA:\p"
+	.string "Ein Segel, das nicht brennt. SERICA\n"
+	.string "webt das beste Tuch der Insel.\p"
+	.string "Einen Anker. OLE hat mir mal von einem\n"
+	.string "alten erzählt, irgendwo am\l"
+	.string "LEUCHTTURMWEG.\p"
+	.string "Und meinen Kompass. Der Kerl in Weiß\n"
+	.string "ist damit zum INSELPFAD gerannt.$"
+
+CoraliaIsle_SouthBeach_Text_BoatPaint_DE:
+	.string "Was soll ich daraufmalen, {PLAYER}?$"
+
+CoraliaIsle_SouthBeach_Text_BoatPlanks_DE:
+	.string "Ich flicke. Du hältst die Nägel.$"
+
+CoraliaIsle_SouthBeach_Text_BoatReady_DE:
+	.string "Die MEERSCHAUM III ist bereit! Morgen\n"
+	.string "früh legen wir ab.\p"
+	.string "Aber heute Abend wird gefeiert. LINNEA\n"
+	.string "wartet am Lagerfeuer auf dich!$"
+
+CoraliaIsle_SouthBeach_Text_BoatRuined_DE:
+	.string "{PLAYER}! Bleib stehen, sonst trittst du\n"
+	.string "auf… na ja, auf das, was von meinem\l"
+	.string "Segel übrig ist.\p"
+	.string "Heute Nacht waren Leute in Weiß hier.\n"
+	.string "Ein Blitz, und wusch! Da hat es\l"
+	.string "gebrannt. Den Anker haben sie gekappt,\l"
+	.string "und einer ist mit meinem Kompass\l"
+	.string "weggerannt!$"
+
+CoraliaIsle_SouthBeach_Text_BoatTonight_DE:
+	.string "Wir haben wirklich ein Boot! Und heute\n"
+	.string "Abend kommt die ganze Insel ans\l"
+	.string "Lagerfeuer und feiert mit uns!\p"
+	.string "Ich bin da drüben, {PLAYER}. Komm, wenn\n"
+	.string "du so weit bist!$"
+
+CoraliaIsle_SouthBeach_Text_BoatWhite_DE:
+	.string "Und schau, wie das Segel glänzt! Aber in\n"
+	.string "der Mitte fehlt noch was. Da drüben\l"
+	.string "soll jeder sehen, woher wir kommen!$"
+
+CoraliaIsle_SouthBeach_Text_BoatWood_DE:
+	.string "Es ist Holz übrig. Genau genug für ein\n"
+	.string "Feuer von vier Stunden und zehn\l"
+	.string "Minuten.$"
+
 CoraliaIsle_SouthBeach_Text_Castle_DE:
 	.string "Auf dem höchsten Turm steckt eine\n"
 	.string "winzige Krone.$"
@@ -4537,6 +4787,32 @@ CoraliaIsle_SouthBeach_Text_MomPacked_DE:
 	.string "Leuchtturm, die Leute in Weiß…\p"
 	.string "Ich habe dir Brote für drei Tage\n"
 	.string "eingepackt. Und Socken!$"
+
+CoraliaIsle_SouthBeach_Text_NoAnchor_DE:
+	.string "Der Anker! Er muss irgendwo am\n"
+	.string "LEUCHTTURMWEG liegen. Frag OLE im\l"
+	.string "Leuchtturm, der weiß mehr.$"
+
+CoraliaIsle_SouthBeach_Text_NoCompass_DE:
+	.string "Der Kompass! Der Kerl in Weiß ist damit\n"
+	.string "zum INSELPFAD gerannt.$"
+
+CoraliaIsle_SouthBeach_Text_NoSail_DE:
+	.string "Das Segel! SERICA in der ARENA von\n"
+	.string "MOOSHAIN kann bestimmt eins weben.$"
+
+CoraliaIsle_SouthBeach_Text_PaintFlower_DE:
+	.string "Eine Blume! Wie die von dem König aus\n"
+	.string "deinem Traum. Ich lasse sie richtig\l"
+	.string "blühen!$"
+
+CoraliaIsle_SouthBeach_Text_PaintStar_DE:
+	.string "Ein Stern! Damit es nie ganz dunkel ist,\n"
+	.string "egal, wohin wir fahren!$"
+
+CoraliaIsle_SouthBeach_Text_PaintTower_DE:
+	.string "Der Leuchtturm! Damit wir immer nach\n"
+	.string "Hause finden. OLE wird weinen!$"
 
 CoraliaIsle_SouthBeach_Text_Palmera_DE:
 	.string "Ahoi, {PLAYER}! Die See ist ruhig, und der\n"
@@ -5084,6 +5360,9 @@ CoraliaIsle_Trail_Text_Girl_DE:
 	.string "Man müsste über den See schwimmen\n"
 	.string "und die KASKADE hinauf…$"
 
+CoraliaIsle_Trail_Text_GotCompass_DE:
+	.string "{PLAYER} hat den KOMPASS zurück!$"
+
 CoraliaIsle_Trail_Text_HannesAfter_DE:
 	.string "Immer dem Weg nach, dann bist du da.\n"
 	.string "Schau mal im Kräuterladen vorbei. Der\l"
@@ -5150,6 +5429,41 @@ CoraliaIsle_Trail_Text_Page2Here_DE:
 	.string "Zwischen den Wurzeln des Baumstumpfs\n"
 	.string "ist ein Loch. Und im Loch steckt eine\l"
 	.string "Seite!$"
+
+CoraliaIsle_Trail_Text_PharusDefeat_DE:
+	.string "Jetzt weiß ich nicht mal mehr, wo oben\n"
+	.string "ist…$"
+
+CoraliaIsle_Trail_Text_PharusGoes_DE:
+	.string "Etwas mit hundert Augen… Du kennst es\n"
+	.string "auch, oder? Ich sehe es dir an.\p"
+	.string "Falls du je herausfindest, wie man es\n"
+	.string "loswird, ohne gleich die Nacht zu\l"
+	.string "verbrennen: Sag es mir.\p"
+	.string "…Süden ist doch da lang, oder?$"
+
+CoraliaIsle_Trail_Text_PharusIntro_DE:
+	.string "Du! Du warst das am Leuchtturm! Bleib\n"
+	.string "weg! TEAM LICHT verirrt sich nie!\p"
+	.string "…Na ja, fast nie!$"
+
+CoraliaIsle_Trail_Text_PharusLost_DE:
+	.string "Norden… nein, da. Nein, DA! Warum dreht\n"
+	.string "sich das Ding im Kreis?\p"
+	.string "Ich stehe seit drei Stunden in diesem\n"
+	.string "Kreis. Und er summt. Warum summt der\l"
+	.string "Boden?$"
+
+CoraliaIsle_Trail_Text_PharusTells_DE:
+	.string "Schon gut, schon gut! Nimm ihn. Ich\n"
+	.string "wollte doch nur schlafen, weißt du?\p"
+	.string "Monatelang habe ich von etwas mit\n"
+	.string "hundert Augen geträumt. Dann kam\l"
+	.string "LUMEN und sagte: “Wo immer Licht ist,\l"
+	.string "muss niemand träumen.” Das klang so…\l"
+	.string "gut.\p"
+	.string "Aber einem alten Mann das Segel\n"
+	.string "verbrennen? Dafür bin ich nicht dabei.$"
 
 CoraliaIsle_Trail_Text_SignMossgrove_DE:
 	.string "INSELPFAD\p"
@@ -5468,6 +5782,10 @@ Mossgrove_Gym_Text_GotBadge_DE:
 	.string "{PLAYER} erhält von SERICA den\n"
 	.string "SEIDEN-ORDEN.$"
 
+Mossgrove_Gym_Text_GotSail_DE:
+	.string "{PLAYER} erhält ein SEGEL aus goldener\n"
+	.string "Seide!$"
+
 Mossgrove_Gym_Text_Guide_DE:
 	.string "He, zukünftiger CHAMP! Willkommen in\n"
 	.string "der ARENA von MOOSHAIN!\p"
@@ -5557,6 +5875,45 @@ Mossgrove_Gym_Text_RosalieIntro_DE:
 	.string "Psst! Sie trocknen gerade ihre Flügel.\n"
 	.string "…Na, jetzt sind sie wach. Dann lass uns\l"
 	.string "tanzen!$"
+
+Mossgrove_Gym_Text_SailDone_DE:
+	.string "Sechs Paar Hände, ein Faden. Und kein\n"
+	.string "einziger Knoten.\p"
+	.string "Wenn der Wind hineinfährt, denk an uns.\n"
+	.string "Das haben wir mit hineingewebt.$"
+
+Mossgrove_Gym_Text_SailHello_DE:
+	.string "Ein Segel, das vom Licht verbrannt\n"
+	.string "wurde? Dann fürchten sie euch mehr,\l"
+	.string "als ich dachte.\p"
+	.string "Meine Fäden zittern schon, seit du zur\n"
+	.string "Tür hereingekommen bist. Sie wissen es\l"
+	.string "immer vor mir.$"
+
+Mossgrove_Gym_Text_SailLater_DE:
+	.string "Lass dir Zeit. Seide ist geduldig.$"
+
+Mossgrove_Gym_Text_SailRight_DE:
+	.string "Genau. Wer mit Licht kommt, soll es\n"
+	.string "zurückbekommen.\p"
+	.string "Kinder! Alle an die Webstühle!$"
+
+Mossgrove_Gym_Text_SailSilks_DE:
+	.string "Ich habe drei Sorten Seide. Die rote\n"
+	.string "hält die Wärme fest. Die blaue lässt\l"
+	.string "keinen Tropfen Wasser durch. Die\l"
+	.string "goldene wirft jeden Strahl zurück, der\l"
+	.string "sie berührt.\p"
+	.string "Denk daran, wie ihr euer Segel verloren\n"
+	.string "habt, {PLAYER}.$"
+
+Mossgrove_Gym_Text_SailWhich_DE:
+	.string "Welche Seide soll ich weben?$"
+
+Mossgrove_Gym_Text_SailWrong_DE:
+	.string "Das gäbe ein schönes Segel. Bis zum\n"
+	.string "nächsten Blitz.\p"
+	.string "Was hat das alte verbrannt?$"
 
 Mossgrove_Gym_Text_SericaAfter_DE:
 	.string "ETERNIA hat achtzehn ARENEN. Meine ist\n"
@@ -7060,6 +7417,49 @@ MysteryGift_Text_TryUsingItAtLilycovePort_DE:
 	.string "Probier es doch aus und finde heraus,\n"
 	.string "was es damit auf sich hat.$"
 
+Palmera_Beach_Text_AfterEternity_DE:
+	.string "TEAM ETERNITY. Sie schicken starken\n"
+	.string "POKéMON böse Träume. Und jeder Traum\l"
+	.string "macht IHN stärker.\p"
+	.string "Dann sind auch die anderen TOTEMS in\n"
+	.string "Gefahr.$"
+
+Palmera_Beach_Text_AfterForest_DE:
+	.string "TOTEMS? Eins davon lebt im großen\n"
+	.string "Regenwald im Süden. Seit Tagen\l"
+	.string "leuchtet dort nachts etwas blau.\p"
+	.string "Aber die Brücke ist weggespült. Die\n"
+	.string "müssen wir erst reparieren.$"
+
+Palmera_Beach_Text_AfterGym_DE:
+	.string "Und ich muss meine ARENA auspumpen.\n"
+	.string "Sobald sie trocken ist, gehört der\l"
+	.string "erste Kampf euch dreien. Versprochen!\p"
+	.string "Nimm das, {PLAYER}. Es riecht nach dem\n"
+	.string "Meer an einem guten Tag.$"
+
+Palmera_Beach_Text_AfterRibbon_DE:
+	.string "Hier im Sand! Ein Bändchen, schwarz wie\n"
+	.string "die Nacht. Ein Kreis, der sich in den\l"
+	.string "Schwanz beißt…$"
+
+Palmera_Beach_Text_AfterSea_DE:
+	.string "Schaut euch das an… Das Wasser geht\n"
+	.string "zurück! Eine Handbreit, zwei…\p"
+	.string "Sieben Nächte hatte ich Angst vor ihm.\n"
+	.string "Dabei hat es nur schlecht geträumt.$"
+
+Palmera_Beach_Text_AfterSecond_DE:
+	.string "Die zweite schwarze Perle. Erst\n"
+	.string "TRAUNFUGIL, jetzt das hier. Die verteilt\l"
+	.string "jemand.$"
+
+Palmera_Beach_Text_AfterSunrise_DE:
+	.string "Schaut, es wird hell! Unser erster\n"
+	.string "Morgen auf dem Festland!\p"
+	.string "…CORVIN? CORVIN ist eingeschlafen.\n"
+	.string "Pssst!$"
+
 Palmera_Beach_Text_AllAboard_DE:
 	.string "Alle Mann an Bord! Leinen los!$"
 
@@ -7090,10 +7490,24 @@ Palmera_Beach_Text_CorvinArrived_DE:
 	.string "Und laut meinen Notizen war LINNEA\n"
 	.string "genau vierzig Minuten lang seekrank.$"
 
+Palmera_Beach_Text_CorvinFlash_DE:
+	.string "Im Nordosten, hinter den Dünen. Ich\n"
+	.string "bleibe bei ihr. Trödel nicht, {PLAYER}!$"
+
+Palmera_Beach_Text_CorvinOdds_DE:
+	.string "Die sind zu zweit, wir zu viert. Das ist\n"
+	.string "unfair.\p"
+	.string "LINNEA und ich nehmen die hintere\n"
+	.string "Person. {PLAYER}, du bekommst den\l"
+	.string "Lauten. Hier, für dein Team.$"
+
 Palmera_Beach_Text_CorvinSighs_DE:
 	.string "…Ich mache kein Wettrennen.\p"
 	.string "…Aber die Nudeln zahle ich ganz sicher\n"
 	.string "auch nicht.$"
+
+Palmera_Beach_Text_CorvinThree_DE:
+	.string "Um drei. {PLAYER}, LINNEA… Um drei.$"
 
 Palmera_Beach_Text_Customer_DE:
 	.string "Im hohen Gras zwischen den Dünen\n"
@@ -7117,6 +7531,82 @@ Palmera_Beach_Text_JaroIntro_DE:
 	.string "erst an mir vorbei. Ich trainiere hier\l"
 	.string "seit Wochen!$"
 
+Palmera_Beach_Text_JellyCalm_DE:
+	.string "APOQUALLYP: Quaaaa…\p"
+	.string "Es blinzelt. Seine Augen werden\n"
+	.string "langsam wieder blau, und das Wasser um\l"
+	.string "es herum beginnt zu leuchten.$"
+
+Palmera_Beach_Text_JellyRises_DE:
+	.string "Mit der Welle steigt ein mächtiges\n"
+	.string "APOQUALLYP aus dem Wasser! Seine\l"
+	.string "Augen sind leer, als würde es schlafen.$"
+
+Palmera_Beach_Text_KaiaAgain_DE:
+	.string "Das Meer hält schon wieder den Atem\n"
+	.string "an. Bist du bereit, {PLAYER}?$"
+
+Palmera_Beach_Text_KaiaBreath_DE:
+	.string "Lass dir Zeit. Am besten wecken es\n"
+	.string "ELEKTRO- und PFLANZEN-Attacken!$"
+
+Palmera_Beach_Text_KaiaDay_DE:
+	.string "Das Meer schläft wieder durch. Und ich\n"
+	.string "auch!\p"
+	.string "Wir pumpen gerade die ARENA leer, und\n"
+	.string "die anderen arbeiten an der Brücke.\l"
+	.string "Trainier so lange gut. In meinem Wasser\l"
+	.string "ist noch keiner trocken geblieben!$"
+
+Palmera_Beach_Text_KaiaGym_DE:
+	.string "Seit sieben Nächten steigt das Meer.\n"
+	.string "Immer um Punkt drei, immer ein Stück\l"
+	.string "höher. Erst hat es die Türschwelle\l"
+	.string "meiner ARENA geholt, dann die ganze\l"
+	.string "Halle.$"
+
+Palmera_Beach_Text_KaiaInvites_DE:
+	.string "Ihr wisst etwas darüber? Dann haltet\n"
+	.string "heute Nacht mit mir Wache! Ich sitze\l"
+	.string "am Lagerfeuer mitten am Strand.\p"
+	.string "Schaut euch ruhig erst PALMERA an. Die\n"
+	.string "Nudeln am Markt sind weltberühmt. In\l"
+	.string "PALMERA.$"
+
+Palmera_Beach_Text_KaiaLater_DE:
+	.string "Keine Eile. Das Meer kommt immer um\n"
+	.string "drei. Leider ist es sehr pünktlich.$"
+
+Palmera_Beach_Text_KaiaNever_DE:
+	.string "Sie gehört dem Meer! Seit hundert\n"
+	.string "Jahren hält sie die Flut von PALMERA\l"
+	.string "fern. Und ihr wollt sie in eine Lampe\l"
+	.string "stecken?!$"
+
+Palmera_Beach_Text_KaiaPearl_DE:
+	.string "Die GEZEITENPERLE müsste das\n"
+	.string "verhindern. Aber seht mal: Da ist ein\l"
+	.string "schwarzer Fleck drin, und er wächst\l"
+	.string "jede Nacht.\p"
+	.string "Als würde jemand von der anderen Seite\n"
+	.string "dagegenhauchen.$"
+
+Palmera_Beach_Text_KaiaSit_DE:
+	.string "Dann setz dich. Ich hole die anderen\n"
+	.string "zwei, die streiten noch über Nudeln.$"
+
+Palmera_Beach_Text_KaiaThanks_DE:
+	.string "Puh! Ihr habt Mumm. Und ihr kommt\n"
+	.string "genau richtig!\p"
+	.string "Ich bin KAIA. Ich leite die ARENA von\n"
+	.string "PALMERA. Also, wenn sie nicht gerade\l"
+	.string "voll Wasser steht.$"
+
+Palmera_Beach_Text_KaiaWait_DE:
+	.string "Da bist du ja! Das Feuer steht bereit.\n"
+	.string "Wollen wir zusammen auf die Nacht\l"
+	.string "warten?$"
+
 Palmera_Beach_Text_LeniAfter_DE:
 	.string "Na gut, du darfst meinen Strand\n"
 	.string "benutzen. Aber nur die linke Hälfte!$"
@@ -7139,8 +7629,24 @@ Palmera_Beach_Text_LinneaArrived_DE:
 	.string "Riech mal! Salz, Kokosnuss und…\n"
 	.string "gebratene Nudeln!$"
 
+Palmera_Beach_Text_LinneaFlash_DE:
+	.string "Das Licht kenne ich! TEAM LICHT! Die\n"
+	.string "sind vor uns hier!\p"
+	.string "Los, schnell!$"
+
+Palmera_Beach_Text_LinneaLeader_DE:
+	.string "Eine ARENALEITERIN! {PLAYER}, wir haben\n"
+	.string "gerade eine ARENALEITERIN gerettet!\l"
+	.string "In Sandalen!$"
+
+Palmera_Beach_Text_LinneaLeave_DE:
+	.string "Lasst sie in Ruhe! {PLAYER} hat euch\n"
+	.string "schon den Leuchtturm ausgeknipst. Da\l"
+	.string "ist eure Strandlampe ein Klacks!$"
+
 Palmera_Beach_Text_LinneaRace_DE:
-	.string "Das hast du aufgeschrieben?! Na warte!\p"
+	.string "Weltberühmte Nudeln? Worauf warten\n"
+	.string "wir dann noch?!\p"
 	.string "Wer als Letzter an der ARENA ist, zahlt\n"
 	.string "die Nudeln!$"
 
@@ -7156,6 +7662,58 @@ Palmera_Beach_Text_MarisolIntro_DE:
 	.string "Ich tanze bei jedem Sonnenuntergang\n"
 	.string "mit meinen POKéMON. Du bist etwas früh\l"
 	.string "dran, aber bitte, tanzen wir!$"
+
+Palmera_Beach_Text_NightClock_DE:
+	.string "Ich hatte die Menge berechnet. Das\n"
+	.string "Chili nicht.\p"
+	.string "…Zwei Uhr neunundfünfzig.$"
+
+Palmera_Beach_Text_NightCorvin_DE:
+	.string "Die Welle kommt jetzt alle drei\n"
+	.string "Minuten. Genau so lange haben wir.$"
+
+Palmera_Beach_Text_NightFight_DE:
+	.string "Es ist nicht böse, es träumt! Weck es\n"
+	.string "auf, {PLAYER}! Wir halten das Wasser\l"
+	.string "zurück!$"
+
+Palmera_Beach_Text_NightLinnea_DE:
+	.string "Meine Füße sind nass, meine Nudeln sind\n"
+	.string "nass, und ich laufe trotzdem nicht weg.\l"
+	.string "So!$"
+
+Palmera_Beach_Text_NightNoodles_DE:
+	.string "…und dann hat CORVIN so viel Chili\n"
+	.string "draufgemacht, dass sogar ein FLEMMLI\l"
+	.string "geweint hätte!$"
+
+Palmera_Beach_Text_NightNow_DE:
+	.string "Drei Uhr. Es kommt zurück!$"
+
+Palmera_Beach_Text_NightPearl_DE:
+	.string "Da, an seiner Stirn! Eine schwarze\n"
+	.string "Perle! Wie die im Brunnen von MOOSHAIN!$"
+
+Palmera_Beach_Text_NightTide_DE:
+	.string "Als ich klein war, sagte meine Oma:\n"
+	.string "“Auch das Meer träumt. Aus guten\l"
+	.string "Träumen werden Muscheln. Aus bösen\l"
+	.string "werden Wellen.”\p"
+	.string "Ich dachte, das ist nur eine Geschichte\n"
+	.string "zum Einschlafen.$"
+
+Palmera_Beach_Text_NotNow_DE:
+	.string "Du kannst jetzt nicht gehen. Die\n"
+	.string "anderen warten am Wasser!$"
+
+Palmera_Beach_Text_OverHere_DE:
+	.string "{PLAYER}! Hierher! Wir brauchen dich!$"
+
+Palmera_Beach_Text_PearlBreaks_DE:
+	.string "Die schwarze Perle fällt in den Sand\n"
+	.string "und zerbröselt zu Staub. Im selben\l"
+	.string "Moment verschwindet der Fleck in der\l"
+	.string "GEZEITENPERLE.$"
 
 Palmera_Beach_Text_PedroAfter_DE:
 	.string "Abends machen wir Feuer, und ich\n"
@@ -7191,6 +7749,31 @@ Palmera_Beach_Text_RicoIntro_DE:
 	.string "hergeschwommen! Und für einen Kampf\l"
 	.string "reicht die Puste auch noch!$"
 
+Palmera_Beach_Text_Sail2_DE:
+	.string "Schaut, die Leute am Strand winken! Sie\n"
+	.string "zeigen auf unsere Blume!$"
+
+Palmera_Beach_Text_Sail3_DE:
+	.string "Schaut, die Leute am Strand winken! Sie\n"
+	.string "zeigen auf unseren Stern!$"
+
+Palmera_Beach_Text_Sail4_DE:
+	.string "Schaut, die Leute am Strand winken! Sie\n"
+	.string "zeigen auf unseren Leuchtturm!$"
+
+Palmera_Beach_Text_SailorNight_DE:
+	.string "Nachts, bei der See? Nicht für alle\n"
+	.string "Perlen der Welt!$"
+
+Palmera_Beach_Text_Scream_DE:
+	.string "Ein weißer Blitz leuchtet über den\n"
+	.string "Dünen auf. Jemand ruft laut!$"
+
+Palmera_Beach_Text_SeaGone_DE:
+	.string "Das Meer hält den Atem an. Dann zieht\n"
+	.string "sich das Wasser zurück, weit hinaus,\l"
+	.string "ohne einen Laut.$"
+
 Palmera_Beach_Text_SignBeach_DE:
 	.string "PALMERA-STRAND\p"
 	.string "OSTEN: PALMERA$"
@@ -7204,12 +7787,41 @@ Palmera_Beach_Text_Slowpoke_DE:
 	.string "…\p"
 	.string "…Fleg?$"
 
+Palmera_Beach_Text_SolAfter_DE:
+	.string "SOL: Behaltet eure Perle! Die hat\n"
+	.string "sowieso schon einen schwarzen Fleck!\l"
+	.string "Sachen mit Flecken will LUMEN gar\l"
+	.string "nicht haben!$"
+
+Palmera_Beach_Text_SolDefeat_DE:
+	.string "Wolken! Nichts als Wolken!$"
+
+Palmera_Beach_Text_SolIntro_DE:
+	.string "SOL: Die Sonne geht immer im Osten auf!\n"
+	.string "Und heute geht sie dir auf den Kopf!$"
+
+Palmera_Beach_Text_SolNoon_DE:
+	.string "SOL: Wenn erst für immer Mittag ist,\n"
+	.string "braucht kein Mensch mehr eine Flut.\l"
+	.string "Und auch keine bockigen Leute mit\l"
+	.string "Blumen im Haar!$"
+
+Palmera_Beach_Text_SolPearl_DE:
+	.string "SOL: Zum letzten Mal, her mit der\n"
+	.string "GEZEITENPERLE. Sie leuchtet, also\l"
+	.string "gehört sie dem Licht!$"
+
 Palmera_Beach_Text_Stand_DE:
 	.string "Eis und kalte Getränke! Was darf es\n"
 	.string "denn sein?$"
 
 Palmera_Beach_Text_StayHere_DE:
 	.string "Alles klar. Das Boot bleibt hier.$"
+
+Palmera_Beach_Text_TideLost_DE:
+	.string "Alle noch da? Gut. Es hat sich nur\n"
+	.string "zurückgezogen. Atme durch, trink was,\l"
+	.string "und dann sprich mich wieder an!$"
 
 Palmera_House1_Text_Child_DE:
 	.string "Wenn es regnet, tropft es genau auf\n"

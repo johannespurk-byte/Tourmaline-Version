@@ -9,6 +9,7 @@ from mapkit import *
 import lab
 import dream
 import wild
+import tide
 
 HOUSES = ['Palmera_House%d' % i for i in range(1, 10)]
 PC1, PC2, MART = 'Palmera_PokemonCenter_1F', 'Palmera_PokemonCenter_2F', 'Palmera_Mart'
@@ -35,27 +36,37 @@ def beach(R, on):
         obj('LITTLE_BOY', 16, 19, 'FACE_LEFT', '@Boy'),
         obj('WOMAN_2', 30, 17, 'FACE_LEFT', '@Customer'),
         mon('SLOWPOKE', 24, 31, 'FACE_DOWN', '@Slowpoke'), mon('PELIPPER', 12, 25, 'LOOK_AROUND', '@Pelipper'),
+        *tide.objects(),
         ball(10, 28, 'ITEM_BIG_PEARL', 'FLAG_ITEM_PALMERA_BEACH_1'), ball(37, 40, 'ITEM_NET_BALL', 'FLAG_ITEM_PALMERA_BEACH_2'), ball(36, 13, 'ITEM_MYSTIC_WATER', 'FLAG_ITEM_PALMERA_BEACH_3')], [
         sign(*SIGNS['pier'], '@SignPier'), sign(*SIGNS['beach'], '@SignBeach')] +
         many([(x, 16) for x in range(27, 31)], '@Stand') + many([(22, 18), (23, 18), (15, 31), (16, 31), (33, 14), (34, 14)], '@Lounger') + many([(14, 18), (15, 18)], '@Castle') +
         many([(21, 30), (22, 30), (23, 30)], '@Canoe') + many([(fx, fy), (fx - 1, fy), (fx + 1, fy)], '@Fire'),
-        section='MAPSEC_PALMERA_BEACH', music=MUSIC_BEACH, on=on)
+        coords=tide.triggers(on[3]), section='MAPSEC_PALMERA_BEACH', music=MUSIC_BEACH, on=on)
     say, move, WAIT, ME = lab.say, lab.move, lab.WAIT, lab.ME
     away = ['walk_up'] * 7
     x0, y0 = R.mw.MAPS[R.SOUTH][:2]
+    sail = ''.join('\tcall_if_eq VAR_CORALIA_BOAT, %d, @@_EventScript_Sail%d\n' % (i, i) for i in (2, 3, 4))
     arrival = '''
 @@_EventScript_Arrival::
 	lockall
 	delay 30
-''' + move(L, 'jump_in_place_down', 'delay_16') + WAIT + say('LINNEA', 'LinneaArrived') + say('CORVIN', 'CorvinArrived') + say('LINNEA', 'LinneaRace') + '\tclosemessage\n' + \
-        move(L, *['walk_fast_up'] * 7) + '\tdelay 40\n' + say('CORVIN', 'CorvinSighs') + '\tclosemessage\n' + move(C, *away) + WAIT + '''	removeobject %s
+''' + move(L, 'jump_in_place_down', 'delay_16') + WAIT + say('LINNEA', 'LinneaArrived') + say('CORVIN', 'CorvinArrived') + sail + '''	closemessage
+	playse SE_M_MORNING_SUN
+	fadescreen FADE_TO_WHITE
+	delay 20
+	fadescreen FADE_FROM_WHITE
+	setspeaker SP_NAME_NONE
+	msgbox @@_Text_Scream, MSGBOX_DEFAULT
+''' + say('LINNEA', 'LinneaFlash') + '\tclosemessage\n' + \
+        move(L, *['walk_fast_up'] * 7) + '\tdelay 40\n' + say('CORVIN', 'CorvinFlash') + '\tclosemessage\n' + move(C, *away) + WAIT + '''	removeobject %s
 	removeobject %s
 	setflag FLAG_TEMP_HIDE_LINNEA
 	setflag FLAG_TEMP_HIDE_CORVIN
 	setvar VAR_CORALIA_TOWER, 16
-	releaseall
+''' + tide.CONTINUE + '''	releaseall
 	end
-''' % (L, C)
+'''
+    arrival = arrival.replace('%s', L, 1).replace('%s', C, 1)
     write_scripts(BEACH, r'''
 @@_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
@@ -66,7 +77,7 @@ def beach(R, on):
 	setflag FLAG_TEMP_HIDE_LINNEA
 	setflag FLAG_TEMP_HIDE_CORVIN
 	call_if_eq VAR_CORALIA_TOWER, 15, @@_EventScript_ShowRivals
-	end
+''' + tide.TRANSITION + r'''	end
 
 @@_EventScript_ShowRivals::
 	clearflag FLAG_TEMP_HIDE_LINNEA
@@ -75,11 +86,12 @@ def beach(R, on):
 
 @@_OnFrame:
 	map_script_2 VAR_CORALIA_TOWER, 15, @@_EventScript_Arrival
-	.2byte 0
-''' + arrival + lab.movements() + r'''
+''' + tide.FRAMES + r'''	.2byte 0
+''' + arrival + ''.join('\n@@_EventScript_Sail%d::\n' % i + say('LINNEA', 'Sail%d' % i) + '\treturn\n' for i in (2, 3, 4)) + tide.code() + lab.movements() + r'''
 @@_EventScript_Sailor::
 	lock
 	faceplayer
+	goto_if_eq VAR_PALMERA_STORY, 3, @@_EventScript_SailorNight
 	msgbox @@_Text_BackHome, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, @@_EventScript_StayHere
 	msgbox @@_Text_AllAboard, MSGBOX_DEFAULT
@@ -90,6 +102,11 @@ def beach(R, on):
 	setvar VAR_0x8006, %d
 	special Tourmaline_StartCrossing
 	waitstate
+	end
+
+@@_EventScript_SailorNight::
+	msgbox @@_Text_SailorNight, MSGBOX_DEFAULT
+	release
 	end
 
 @@_EventScript_StayHere::
@@ -108,11 +125,15 @@ def beach(R, on):
 	releaseall
 	end
 ''' % (R.mw.PIER[0] + 1 - x0, R.mw.PIER[1] + 6 - y0) + ''.join(battle(R, n) for n in FIGHTERS if n != 'Pedro') + R.angler('Pedro', 'PEDRO', 'GOOD').replace('TRAINER_ISLE_', 'TRAINER_PALMERA_') + R.shop('Stand', ('FRESH_WATER', 'SODA_POP', 'LEMONADE', 'MOOMOO_MILK', 'CASTELIACONE'), False) +
-        R.talk('Lifeguard', 'Boy', 'Customer') + R.cry('Slowpoke', 'SLOWPOKE') + R.cry('Pelipper', 'PELIPPER') + R.read('SignPier', 'SignBeach', 'Castle', 'Canoe', 'Fire'), [
+        R.talk('Lifeguard', 'Boy', 'Customer') + R.cry('Slowpoke', 'SLOWPOKE') + R.cry('Pelipper', 'PELIPPER') + R.read('SignPier', 'SignBeach', 'Castle', 'Canoe', 'Fire'), tide.TEXTS + [
+        ('SailorNight', "At night, with that sea? Not for all the pearls in the world!", "Nachts, bei der See? Nicht für alle Perlen der Welt!"),
+        ('Sail2', "Look, the people on the beach are waving! They're pointing at our flower!", "Schaut, die Leute am Strand winken! Sie zeigen auf unsere Blume!"),
+        ('Sail3', "Look, the people on the beach are waving! They're pointing at our star!", "Schaut, die Leute am Strand winken! Sie zeigen auf unseren Stern!"),
+        ('Sail4', "Look, the people on the beach are waving! They're pointing at our lighthouse!", "Schaut, die Leute am Strand winken! Sie zeigen auf unseren Leuchtturm!"),
         ('LinneaArrived', "Land ho! {PLAYER}, that's it! The mainland of ETERNIA!\\pSmell that! Salt, coconut and… fried noodles!", "Land in Sicht! {PLAYER}, das ist es! Das Festland von ETERNIA!\\pRiech mal! Salz, Kokosnuss und… gebratene Nudeln!"),
         ('CorvinArrived', "The village behind the beach is PALMERA. According to my notes, it has the second GYM.\\pAnd according to my notes, LINNEA was seasick for exactly forty minutes.",
          "Das Dorf hinter dem Strand ist PALMERA. Laut meinen Notizen steht dort die zweite ARENA.\\pUnd laut meinen Notizen war LINNEA genau vierzig Minuten lang seekrank."),
-        ('LinneaRace', "You wrote that down?! Just you wait!\\pThe last one at the GYM pays for the noodles!", "Das hast du aufgeschrieben?! Na warte!\\pWer als Letzter an der ARENA ist, zahlt die Nudeln!"),
+        ('LinneaRace', "World-famous noodles? Then what are we waiting for?!\\pThe last one at the GYM pays for the noodles!", "Weltberühmte Nudeln? Worauf warten wir dann noch?!\\pWer als Letzter an der ARENA ist, zahlt die Nudeln!"),
         ('CorvinSighs', "…I don't race.\\p…But I'm certainly not paying for the noodles, either.", "…Ich mache kein Wettrennen.\\p…Aber die Nudeln zahle ich ganz sicher auch nicht."),
         ('BackHome', "Ahoy, {PLAYER}! Are you homesick?\\pShall I take you back to CORALIA ISLE?", "Ahoi, {PLAYER}! Hast du Heimweh?\\pSoll ich dich zurück zur INSEL CORALIA bringen?"),
         ('AllAboard', "All aboard! Cast off!", "Alle Mann an Bord! Leinen los!"),
@@ -160,7 +181,7 @@ def town(R, on):
     sx, sy = land.SOUTH
     fountain = [(x, y) for y in (24, 25, 26) for x in (64, 65, 66) if (x, y) != (65, 25)]
     R.outdoor(TOWN, [
-        obj('LINNEA', 69, 20, 'FACE_RIGHT', '@Linnea'), obj('CORVIN', 72, 20, 'FACE_LEFT', '@Corvin'),
+        obj('LINNEA', 69, 20, 'FACE_RIGHT', '@Linnea', 'FLAG_TEMP_HIDE_LINNEA'), obj('CORVIN', 72, 20, 'FACE_LEFT', '@Corvin', 'FLAG_TEMP_HIDE_LINNEA'),
         obj('HIKER', ex - 1, ey, 'FACE_LEFT', '@EastWorker'), obj('MAN_5', sx, sy - 1, 'FACE_UP', '@SouthWorker'),
         obj('OLD_WOMAN', 54, 31, 'WANDER_LEFT_AND_RIGHT', '@Granny', rx=2), obj('LITTLE_GIRL', 61, 27, 'LOOK_AROUND', '@Girl'), obj('SCHOOL_KID_M', 78, 30, 'FACE_UP', '@Pupil'),
         obj('WOMAN_5', 57, 41, 'WANDER_AROUND', '@Woman', rx=2, ry=1), obj('POKEFAN_M', 73, 40, 'LOOK_AROUND', '@Man'),
@@ -178,7 +199,13 @@ def town(R, on):
 
 @@_OnTransition:
 	setflag FLAG_VISITED_PALMERA
+	call_if_le VAR_PALMERA_STORY, 1, @@_EventScript_StillOnTheBeach
 	end
+
+@ they are with KAIA (see tide.py)
+@@_EventScript_StillOnTheBeach::
+	setflag FLAG_TEMP_HIDE_LINNEA
+	return
 ''' + ''.join('\n@@_EventScript_%s::\n\tlock\n\tfaceplayer\n' % n.title() + (dream.GIVE_BAND if n == 'LINNEA' else '') + say(n, n.title()) + '\tclosemessage\n\tapplymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection\n\twaitmovement 0\n\trelease\n\tend\n' for n in ('LINNEA', 'CORVIN')) +
         R.talk('EastWorker', 'SouthWorker', 'Granny', 'Girl', 'Pupil', 'Woman', 'Man') + R.cry('Comfey', 'COMFEY') + R.cry('Pikipek', 'PIKIPEK') +
         R.read('SignVillage', 'SignArena', 'SignSchool', 'SignSouth', 'SignEast', 'School', 'Gate', 'Fountain', 'South', 'East'), [
@@ -306,6 +333,8 @@ def write(R):
     w = land.main()
     walk, far = w.check()
     on = land.mw, w, far, walk
+    if any(c[0] > tide.GATE_X for c in w.reach((14, 41), closed={(t['x'], t['y']) for t in tide.triggers(walk)})):
+        R.problems.append('there is a way past KAIA')
     beach(R, on)
     town(R, on)
     rooms(R)

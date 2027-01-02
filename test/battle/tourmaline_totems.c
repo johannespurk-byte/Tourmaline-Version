@@ -34,10 +34,11 @@ WILD_BATTLE_TEST("Tourmaline totems: every totem passes through its turning poin
     for (u32 j = 0; j < TOTEM_COUNT; j++)
         PARAMETRIZE { totem = j; }
     data = Tourmaline_TestGetTotem(totem);
+    // without its Berry: what it eats between two turning points would take one more hit
     GIVEN {
         Tourmaline_TestStartTotem(totem);
         PLAYER(SPECIES_MEW) { Level(100); HP(900); MaxHP(900); SpAttack(4000); Speed(200); Ability(ABILITY_NEUTRALIZING_GAS); Moves(MOVE_DARK_PULSE); }
-        OPPONENT(data->species) { Level(30); HP(1000); MaxHP(1000); Speed(1); Item(data->heldItem); Moves(MOVE_CELEBRATE); }
+        OPPONENT(data->species) { Level(30); HP(1000); MaxHP(1000); Speed(1); Item(GetItemPocket(data->heldItem) == POCKET_BERRIES ? ITEM_NONE : data->heldItem); Moves(MOVE_CELEBRATE); }
     } WHEN {
         for (u32 t = 0; t < CountStages(data); t++)
             TURN { MOVE(player, MOVE_DARK_PULSE); MOVE(opponent, MOVE_CELEBRATE); }

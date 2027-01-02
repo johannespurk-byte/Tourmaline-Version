@@ -5589,6 +5589,143 @@ Timid Nature
 - Surf
 - Tri Attack
 
+/* PHARUS im kahlen Kreis auf dem INSELPFAD, mit dem gestohlenen Kompass: alles, was nach Norden zeigt */
+=== TRAINER_ISLE_LICHT_5 ===
+Name: PHARUS
+Class: Team Licht
+Pic: Licht Grunt M
+Gender: Male
+Music: Licht
+Double Battle: No
+AI: Smart Trainer
+
+Nosepass
+Ability: Sturdy
+Level: 17
+Adamant Nature
+- Rock Slide
+- Spark
+- Thunder Wave
+- Sandstorm
+
+Klink
+Ability: Clear Body
+Level: 17
+Modest Nature
+- Metal Sound
+- Discharge
+- Mirror Shot
+- Charge Beam
+
+Magnemite
+Ability: Sturdy
+Level: 18
+Modest Nature
+- Discharge
+- Flash Cannon
+- Thunder Wave
+- Swift
+
+=== TRAINER_ISLE_LICHT_5 ===
+Name: PHARUS
+Class: Team Licht
+Pic: Licht Grunt M
+Gender: Male
+Music: Licht
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Hard
+
+Nosepass
+Ability: Sturdy
+Level: 18
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Body Press
+- Curse
+- Taunt
+- Protect
+
+Klink
+Ability: Clear Body
+Level: 18
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Blade Waltz
+- Wild Charge
+- Rock Polish
+- Body Slam
+
+Tynamo
+Ability: Levitate
+Level: 18
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Spark
+- Knock Off
+- Thunder Wave
+- Aerial Ace
+
+Magnemite @ Expert Belt
+Ability: Sturdy
+Level: 19
+EVs: 124 HP / 124 SpA
+Modest Nature
+- Thunderbolt
+- Flash Cannon
+- Thunder Wave
+- Signal Beam
+
+=== TRAINER_ISLE_LICHT_5 ===
+Name: PHARUS
+Class: Team Licht
+Pic: Licht Grunt M
+Gender: Male
+Music: Licht
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Extreme
+
+Nosepass @ Eviolite
+Ability: Sturdy
+Level: 19
+EVs: 236 Def / 76 SpA / 196 SpD
+Bold Nature
+- Stealth Rock
+- Thunder Wave
+- Volt Switch
+- Power Gem
+
+Klink @ Focus Sash
+Ability: Clear Body
+Level: 19
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Blade Waltz
+- Wild Charge
+- Rock Polish
+- Gong Bash
+
+Togedemaru @ Life Orb
+Ability: Iron Barbs
+Level: 19
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Iron Head
+- U Turn
+- Zing Zap
+- Spiky Shield
+
+Magnemite @ Oran Berry
+Ability: Magnet Pull
+Level: 20
+EVs: 76 HP / 40 Def / 236 SpA / 156 Spe
+Modest Nature
+- Thunderbolt
+- Magnet Rise
+- Flash Cannon
+- Substitute
+
 
 /* ====================================================================================================
    9. MOOSHAIN: RABAN, der Großvater von CORVIN
@@ -6764,6 +6901,156 @@ Jolly Nature
 /* ====================================================================================================
    12. FESTLAND: der Strand von PALMERA
    ==================================================================================================== */
+
+/* SOL am Weg ins Dorf, bedrängt KAIA: ewiger Mittag */
+=== TRAINER_PALMERA_SOL ===
+Name: SOL
+Class: Team Licht
+Pic: Licht Grunt M
+Gender: Male
+Music: Licht
+Double Battle: No
+AI: Smart Trainer
+Environment: Beach
+
+Cherrim Overcast
+Ability: Flower Gift
+Level: 19
+Timid Nature
+- Magical Leaf
+- Draining Kiss
+- Leech Seed
+- Morning Sun
+
+Numel
+Ability: Lava Heart
+Level: 19
+Hardy Nature
+- Bulldoze
+- Flame Burst
+- Yawn
+- Focus Energy
+
+Torkoal
+Ability: Drought
+Level: 20
+Adamant Nature
+- Flame Wheel
+- Rapid Spin
+- Will O Wisp
+- Protect
+
+=== TRAINER_PALMERA_SOL ===
+Name: SOL
+Class: Team Licht
+Pic: Licht Grunt M
+Gender: Male
+Music: Licht
+Double Battle: No
+AI: Smart Trainer
+Environment: Beach
+Difficulty: Hard
+
+Cherrim Overcast
+Ability: Flower Gift
+Level: 20
+EVs: 124 SpA / 124 Spe
+Timid Nature
+- Energy Ball
+- Purify Pulse
+- Growth
+- Pollen Puff
+
+Numel
+Ability: Lava Heart
+Level: 20
+EVs: 124 HP / 124 SpA
+Modest Nature
+- Flamethrower
+- Earth Power
+- Growth
+- Flash Cannon
+
+Skiploom
+Ability: Infiltrator
+Level: 20
+EVs: 124 SpA / 124 Spe
+Naive Nature
+- Energy Ball
+- Acrobatics
+- Stun Spore
+- Pollen Puff
+
+Torkoal @ Leftovers
+Ability: Drought
+Level: 21
+EVs: 124 HP / 124 Atk
+Adamant Nature
+- Fossil Fang
+- Fire Punch
+- Will O Wisp
+- Body Press
+
+=== TRAINER_PALMERA_SOL ===
+Name: SOL
+Class: Team Licht
+Pic: Licht Grunt M
+Gender: Male
+Music: Licht
+Double Battle: No
+AI: Smart Trainer
+Environment: Beach
+Difficulty: Extreme
+
+Cherrim Overcast @ Life Orb
+Ability: Flower Gift
+Level: 21
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Starfall
+- Petal Gale
+- Growth
+- Pollen Puff
+
+Numel @ Eviolite
+Ability: Lava Heart
+Level: 21
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Overheat
+- Geo Pulse
+- Growth
+- Double Edge
+
+Skiploom @ Focus Sash
+Ability: Infiltrator
+Level: 21
+EVs: 252 SpA / 4 SpD / 252 Spe
+Naive Nature
+- Leaf Storm
+- Acrobatics
+- Stun Spore
+- Pollen Puff
+
+Heliolisk @ Expert Belt
+Ability: Dry Skin
+Level: 21
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Volt Switch
+- Hyper Voice
+- Surf
+- Tri Attack
+
+Torkoal @ Leftovers
+Ability: Drought
+Level: 22
+EVs: 248 HP / 252 Def / 8 SpD
+Bold Nature
+- Rapid Spin
+- Stealth Rock
+- Lava Plume
+- Earth Power
 
 /* LENI: ihre Sandburg */
 === TRAINER_PALMERA_LENI ===

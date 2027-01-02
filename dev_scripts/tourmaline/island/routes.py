@@ -12,6 +12,7 @@ import lighthouse
 import finale
 import mainland
 import stories
+import voyage
 import dream
 import quests
 import tm_shops
@@ -460,7 +461,12 @@ write_scripts(SOUTH, r'''
 @@_EventScript_Sailor::
 	lock
 	faceplayer
+	goto_if_eq VAR_CORALIA_TOWER, 14, @@_EventScript_SailorBoat
 	call_if_ge VAR_CORALIA_TOWER, 15, @@_EventScript_AskPalmera
+	goto @@_EventScript_StayHere
+
+@@_EventScript_SailorBoat::
+	call @@_EventScript_Boat
 	goto @@_EventScript_StayHere
 
 @@_EventScript_AskPalmera::
@@ -487,9 +493,9 @@ CoraliaIsle_EventScript_ShipSounds::
 	delay 60
 	return
 
-''' + finale.pier_code(*mw.MAPS[SOUTH][:2]) + stories.beach_code(mw.MAPS[SOUTH][1]) + stories.race_code() + movements() + shop('Stand', ('FRESH_WATER', 'SODA_POP', 'LEMONADE', 'MOOMOO_MILK', 'CASTELIACONE'), False) + BACK % ('NotEast', 'NoPokemonYet', 'CoraliaIsle_Movement_Left') +
+''' + (finale.pier_code(*mw.MAPS[SOUTH][:2]) + movements()).replace('@@_Movement_M', '@@_Movement_Pier') + voyage.pier_code(*mw.MAPS[SOUTH][:2], mw.PIER) + stories.beach_code(mw.MAPS[SOUTH][1]) + stories.race_code() + movements() + shop('Stand', ('FRESH_WATER', 'SODA_POP', 'LEMONADE', 'MOOMOO_MILK', 'CASTELIACONE'), False) + BACK % ('NotEast', 'NoPokemonYet', 'CoraliaIsle_Movement_Left') +
     ''.join(cry('Krabby%d' % i, 'KRABBY') for i in (1, 2, 3)) + quests.SOUTH_CODE + talk('PlayerOne', 'PlayerTwo', 'Tuber', 'Lifeguard', 'Customer', 'Gentleman') + read('SignPier', 'Castle'), [
-] + finale.PIER_TEXTS + stories.BEACH_TEXTS + stories.RACE_TEXTS + quests.SOUTH_TEXTS + [
+] + finale.PIER_TEXTS + voyage.PIER_TEXTS + stories.BEACH_TEXTS + stories.RACE_TEXTS + quests.SOUTH_TEXTS + [
     ('Palmera', "Ahoy, {PLAYER}! The sea is calm, and the wind is blowing towards the mainland.\\pShall we sail to PALMERA?", "Ahoi, {PLAYER}! Die See ist ruhig, und der Wind weht zum Festland.\\pWollen wir nach PALMERA fahren?"),
     ('AllAboard', "All aboard! Cast off!", "Alle Mann an Bord! Leinen los!"),
     ('StayHere', "Enjoy the sun a bit longer. I'm not going anywhere.", "Dann genieß noch ein bisschen die Sonne. Ich laufe dir nicht weg."),
@@ -549,8 +555,8 @@ write_scripts(COAST, r'''
 	setflag FLAG_TEMP_HIDE_LICHT
 	call @@_EventScript_ShowRivals
 ''' + quests.COAST_TRANSITION + r'''	end
-''' + quests.COAST_CODE + quests.letter_code(3) + quests.trace('TidePool', 3) + lighthouse.coast(world) + battle('Nele', 'NELE') + angler('Olaf', 'OLAF', 'OLD') + battle('Kai', 'KAI') + movements() + read('SignDunes', 'SignLighthouse') + stories.page('Boat', 4, 'Boat'), [
-] + lighthouse.COAST_TEXTS + stories.PAGE_4 + quests.COAST_TEXTS + quests.COAST_LETTER + quests.POOL_TEXTS + [
+''' + quests.COAST_CODE + quests.letter_code(3) + voyage.pool(quests.trace('TidePool', 3)) + lighthouse.coast(world) + battle('Nele', 'NELE') + angler('Olaf', 'OLAF', 'OLD') + battle('Kai', 'KAI') + movements() + read('SignDunes', 'SignLighthouse') + stories.page('Boat', 4, 'Boat'), [
+] + lighthouse.COAST_TEXTS + voyage.POOL_TEXTS + stories.PAGE_4 + quests.COAST_TEXTS + quests.COAST_LETTER + quests.POOL_TEXTS + [
     ('NeleIntro', "My swim ring gives me super powers!", "Mein Schwimmring gibt mir Superkräfte!"),
     ('NeleDefeat', "It's losing air…", "Da geht die Luft raus…"),
     ('NeleAfter', "AZURILL and I float everywhere. Even in the bath tub!", "AZURILL und ich treiben überall. Sogar in der Badewanne!"),
@@ -587,6 +593,7 @@ I = {n: v[:2] for n, v in mw.ITEMS.items()}
 outdoor(TRAIL, [fighter(g, x, y, f, '@' + n, s) for (x, y, f, s), g, n in zip(T, ('YOUNGSTER', 'LASS', 'BUG_CATCHER', 'PICNICKER', 'HIKER'), ('Jonas', 'Mira', 'Benno', 'Leonie', 'Hannes'))] + [
     obj('GIRL_3', 66, 31, 'FACE_UP', '@Girl'),
     obj('CORVIN', *dream.CORVIN_AT, 'FACE_LEFT', '0x0', 'FLAG_TEMP_HIDE_CORVIN', dream.TC),
+    *voyage.trail_objects(),
     mon('SKITTY', *stories.SKITTY_AT, 'FACE_DOWN', '@Skitty', flag='FLAG_TEMP_HIDE_SKITTY', local='LOCALID_TRAIL_SKITTY'),
     ball(*I['potion'], 'ITEM_SUPER_POTION', 'FLAG_ITEM_CORALIA_TRAIL_SUPER_POTION'),
     ball(*I['balls'], 'ITEM_NEST_BALL', 'FLAG_ITEM_CORALIA_TRAIL_NEST_BALL'),
@@ -599,7 +606,7 @@ write_scripts(TRAIL, r'''
 	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, @@_OnLoad
 	.byte 0
-''' + stories.TRAIL_CODE + dream.trail_code(world, BEDS) + stories.page('StumpPage', 2, 'Stump') + ''.join(battle(n, n.upper()) for n in ('Jonas', 'Mira', 'Benno', 'Leonie', 'Hannes')) + talk('Girl') + read('SignMossgrove') + quests.trace('Stump', 2), quests.STUMP_TEXTS + stories.TRAIL_TEXTS + dream.TRAIL_TEXTS + stories.PAGE_2 + [
+''' + stories.TRAIL_CODE + dream.trail_code(world, BEDS) + voyage.trail_code() + stories.page('StumpPage', 2, 'Stump') + ''.join(battle(n, n.upper()) for n in ('Jonas', 'Mira', 'Benno', 'Leonie', 'Hannes')) + talk('Girl') + read('SignMossgrove') + quests.trace('Stump', 2), voyage.TRAIL_TEXTS + quests.STUMP_TEXTS + stories.TRAIL_TEXTS + dream.TRAIL_TEXTS + stories.PAGE_2 + [
     ('JonasIntro', "Stop! This is my forest!\\p…Well, at least up to that tree there.", "Halt! Das ist mein Wald!\\p…Also, wenigstens bis zu dem Baum da."),
     ('JonasDefeat', "Okay, okay. It's your forest, too.", "Schon gut. Es ist auch dein Wald."),
     ('JonasAfter', "You can see the wild POKéMON here! If you don't want to battle, just walk around them.", "Hier kann man die wilden POKéMON sehen! Wenn du nicht kämpfen willst, geh einfach um sie herum."),

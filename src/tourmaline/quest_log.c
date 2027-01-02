@@ -86,19 +86,55 @@ TEXT2(sMain_Cellar, "The light is off. Free OLE from the cellar of the lighthous
 TEXT2(sMain_Chart, "TEAM LICHT asked for the old sea chart. It hangs in the LAB of PROF. CEDAR.", "TEAM LICHT hat nach der alten Seekarte gefragt. Sie hängt im LABOR von PROF. ZEDER.");
 TEXT2(sMain_Thieves, "The chart is gone! CORVIN is chasing the thieves to the beach in the west.", "Die Karte ist weg! CORVIN verfolgt die Diebe zum Strand im Westen.");
 TEXT2(sMain_ChartBack, "You have the chart. Bring it back to the LAB.", "Du hast die Karte. Bring sie zurück ins LABOR.");
+TEXT2(sMain_Sailor, "You are sailing to ETERNIA! Tell the sailor at the end of the southern pier.", "Ihr fahrt nach ETERNIA! Sag dem Seemann am Ende vom Steg am Südstrand Bescheid.");
+TEXT2(sMain_Parts, "The boat needs a sail (SERICA, GYM), an anchor (LIGHTHOUSE WAY, ask OLE) and its compass (INLAND PATH). Found: {STR_VAR_1} of 3.", "Das Boot braucht ein Segel (SERICA, ARENA), einen Anker (LEUCHTTURMWEG, frag OLE) und den Kompass (INSELPFAD). Gefunden: {STR_VAR_1} von 3.");
+TEXT2(sMain_PartsBack, "You have the sail, the anchor and the compass. Back to the sailor at the pier!", "Du hast Segel, Anker und Kompass. Zurück zum Seemann am Steg!");
 TEXT2(sMain_Fire, "The last evening: LINNEA is waiting at the camp fire on the southern beach.", "Der letzte Abend: LINNEA wartet am Lagerfeuer am Südstrand.");
 TEXT2(sMain_Pier, "It is time to say goodbye. Everybody is waiting at the pier of the southern beach.", "Zeit für den Abschied. Alle warten am Steg am Südstrand.");
 TEXT2(sMain_Boat, "The boat to PALMERA is ready. Talk to the sailor at the pier.", "Das Boot nach PALMERA liegt bereit. Sprich am Steg mit dem Matrosen.");
-TEXT2(sMain_Mainland, "ETERNIA lies before you! Explore PALMERA and its beach. The story goes on here soon.", "ETERNIA liegt vor dir! Erkunde PALMERA und seinen Strand. Hier geht die Geschichte bald weiter.");
+TEXT2(sMain_Kaia, "A white flash on PALMERA BEACH! LINNEA and CORVIN have run northeast, near the way into the village.", "Ein weißer Blitz am PALMERA-STRAND! LINNEA und CORVIN sind nach Nordosten gelaufen, nahe am Weg ins Dorf.");
+TEXT2(sMain_Watch, "KAIA, the GYM LEADER of PALMERA, keeps watch at the camp fire on the beach. Join her at night.", "KAIA, die ARENALEITERIN von PALMERA, hält am Lagerfeuer am Strand Wache. Setz dich zu ihr.");
+TEXT2(sMain_Tide, "The sea is dreaming badly. Talk to KAIA at the camp fire and wake it up!", "Das Meer träumt schlecht. Sprich am Lagerfeuer mit KAIA und weck es auf!");
+TEXT2(sMain_Mainland, "The tide is calm again. KAIA is pumping out her GYM, and the bridge to the south is being repaired. The story goes on here soon.", "Das Meer ist wieder ruhig. KAIA pumpt ihre ARENA aus, und die Brücke im Süden wird repariert. Hier geht die Geschichte bald weiter.");
+
+static u32 CountFlags(u32 first, u32 count);
+
+// a boat for three, before the last evening
+static const u8 *GetBoatStep(void)
+{
+    u32 parts = CountFlags(FLAG_BOAT_SAIL, 3);
+
+    if (VarGet(VAR_CORALIA_BOAT) == 0)
+        return T2(sMain_Sailor);
+    if (parts == 3)
+        return T2(sMain_PartsBack);
+    ConvertIntToDecimalStringN(gStringVar1, parts, STR_CONV_MODE_LEFT_ALIGN, 1);
+    StringExpandPlaceholders(gStringVar4, T2(sMain_Parts));
+    return gStringVar4;
+}
 
 static const u8 *GetMainStep(void)
 {
     u32 tower = VarGet(VAR_CORALIA_TOWER), dream = VarGet(VAR_CORALIA_DREAM), trial = VarGet(VAR_CORALIA_TRIAL), lab = VarGet(VAR_CORALIA_LAB);
 
     if (tower >= 16)
+    {
+        switch (VarGet(VAR_PALMERA_STORY))
+        {
+        case 0:
+        case 1:
+            return T2(sMain_Kaia);
+        case 2:
+            return T2(sMain_Watch);
+        case 3:
+            return T2(sMain_Tide);
+        }
         return T2(sMain_Mainland);
+    }
     if (tower == 15)
         return T2(sMain_Boat);
+    if (tower == 14 && VarGet(VAR_CORALIA_NIGHT) == 0 && VarGet(VAR_CORALIA_BOAT) < 2)
+        return GetBoatStep();
     if (tower == 14)
         return VarGet(VAR_CORALIA_NIGHT) >= 2 ? T2(sMain_Pier) : T2(sMain_Fire);
     if (tower == 13)

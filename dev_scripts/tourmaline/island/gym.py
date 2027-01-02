@@ -4,6 +4,7 @@
 import json
 import make_world as mw
 import gym_plan as plan
+import voyage
 from mapkit import *
 
 GYM = 'Mossgrove_Gym'
@@ -150,7 +151,7 @@ def scripts():
 	setspeaker SP_NAME_SERICA
 	trainerbattle_single TRAINER_ISLE_SERICA, @@_Text_SericaIntro, @@_Text_SericaDefeat, @@_EventScript_SericaBeaten, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_TM_SILK_SNARE, @@_EventScript_GiveTM
-	setspeaker SP_NAME_SERICA
+''' + voyage.GYM_ASK + '''	setspeaker SP_NAME_SERICA
 	msgbox @@_Text_SericaAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -283,7 +284,7 @@ def write(R):
     signs += R.many(plan.CURTAIN, '@Curtain') + R.many([(8, 23), (13, 23)], '@Statue') + R.many([(1, 3), (2, 3), (18, 3), (19, 3), (1, 24), (2, 24), (19, 24), (20, 24)], '@Loom') + \
         R.many([(4, 23), (6, 23), (15, 23), (17, 23)], '@Wool')
     write_map(GYM, 'LAYOUT_TM_GROVE_GYM', [warp(10, 26, R.GROVE, 7), warp(11, 26, R.GROVE, 8)], people, signs, music='MUS_GYM', section='MAPSEC_MOSSGROVE')
-    write_scripts(GYM, scripts(), TEXTS)
+    write_scripts(GYM, scripts() + voyage.gym_code(), TEXTS + voyage.GYM_TEXTS)
 
 
 # ------------------------------------------------------------------ the door in MOSSGROVE

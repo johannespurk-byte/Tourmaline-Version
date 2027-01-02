@@ -98,7 +98,13 @@ def lab_code():
 
 @@_EventScript_ZederParty::
 	goto_if_ge VAR_CORALIA_TOWER, 15, @@_EventScript_ZederOnlyPier
+	goto_if_ge VAR_CORALIA_NIGHT, 1, @@_EventScript_ZederFeast
+	goto_if_lt VAR_CORALIA_BOAT, 2, @@_EventScript_ZederBoat
+@@_EventScript_ZederFeast::
 ''' + say('CEDAR', 'CedarParty') + r'''	return
+
+@@_EventScript_ZederBoat::
+''' + say('CEDAR', 'CedarBoat') + r'''	return
 
 @ games in which CORVIN was beaten before the last night existed
 @@_EventScript_ZederOnlyPier::
@@ -136,8 +142,9 @@ LAB_TEXTS = [
     ('BackTogether', "All three of us, together, over the sea! I have to pack! Do I need a pillow? I need a pillow!", "Wir drei, zusammen, übers Meer! Ich muss packen! Brauche ich ein Kissen? Ich brauche ein Kissen!"),
     ('BackAlone', "Together. Hmpf. We merely happen to be taking the same boat.\\p…I'm going to stack the wood for tonight. Otherwise she'll do it.",
      "Zusammen. Hmpf. Wir nehmen nur zufällig dasselbe Boot.\\p…Ich gehe das Holz für heute Nacht stapeln. Sonst macht sie es."),
-    ('BackPier', "He's looking forward to it, you can tell by his ears!\\pTonight, the whole isle is coming to the camp fire at the SOUTHERN BEACH, to say goodbye to us! I'll be there early. Come and find me!",
-     "Er freut sich, das sieht man an seinen Ohren!\\pHeute Nacht kommt die ganze Insel ans Lagerfeuer am SÜDSTRAND, um uns zu verabschieden! Ich bin schon früher da. Komm einfach zu mir!"),
+    ('BackPier', "He's looking forward to it, you can tell by his ears!\\pTonight, the whole isle is coming to the camp fire at the SOUTHERN BEACH, to say goodbye to us!\\pBut first we have to tell the sailor at the pier that we're coming. I'll run ahead!",
+     "Er freut sich, das sieht man an seinen Ohren!\\pHeute Nacht kommt die ganze Insel ans Lagerfeuer am SÜDSTRAND, um uns zu verabschieden!\\pAber erst müssen wir dem Seemann am Steg Bescheid sagen, dass wir mitfahren. Ich laufe schon mal vor!"),
+    ('CedarBoat', "The boat at the SOUTHERN BEACH? Talk to the sailor at the end of the pier, {PLAYER}!\\pWithout a sail, an anchor and a compass, nobody finds the way to ETERNIA. I know, I tried it once. In a washtub.", "Das Boot am SÜDSTRAND? Sprich mit dem Seemann am Ende vom Steg, {PLAYER}!\\pOhne Segel, Anker und Kompass findet keiner den Weg nach ETERNIA. Ich weiß es, ich habe es mal versucht. In einem Waschzuber."),
     ('CedarParty', "A farewell party at the camp fire on the SOUTHERN BEACH! LINNEA is already collecting wood there.\\pI'm bringing the biscuits. Those TEAM LICHT hasn't eaten.", "Ein Abschiedsfest am Lagerfeuer am SÜDSTRAND! LINNEA sammelt dort schon Holz.\\pIch bringe die Kekse mit. Die, die TEAM LICHT übrig gelassen hat."),
     ('CedarNight', "All three of you? The same dream? And then CALYREX himself?!\\pEighteen colours in eighteen TOTEMS… That's what the signs on the chart mean! {PLAYER}, you have to go to the mainland, the sooner the better!", "Ihr alle drei? Derselbe Traum? Und dann CORONOSPA persönlich?!\\pAchtzehn Farben in achtzehn TOTEMS… Das bedeuten also die Zeichen auf der Karte! {PLAYER}, ihr müsst aufs Festland, je eher, desto besser!"),
     ('CedarPier', "The others are surely waiting at the pier on the SOUTHERN BEACH already.\\pI'll follow you with the next boat. I still have to find my hat!", "Die anderen warten bestimmt schon am Steg am SÜDSTRAND.\\pIch komme mit dem nächsten Boot nach. Ich muss nur noch meinen Hut finden!"),
@@ -243,7 +250,12 @@ def pier_code(x0, y0):
 
 @ the farewell comes in the morning after the last night (see stories.py)
 @@_EventScript_BeforeFarewell::
-	goto_if_lt VAR_CORALIA_NIGHT, 3, @@_EventScript_ShowParty
+	goto_if_ge VAR_CORALIA_NIGHT, 3, @@_EventScript_Morning
+	goto_if_ge VAR_CORALIA_NIGHT, 1, @@_EventScript_ShowParty
+	goto_if_ge VAR_CORALIA_BOAT, 2, @@_EventScript_ShowParty      @ see voyage.py
+	return
+
+@@_EventScript_Morning::
 	clearflag FLAG_TEMP_HIDE_FAREWELL
 	return
 '''

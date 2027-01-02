@@ -215,6 +215,10 @@ STORY = [
                'CLEFAIRY STARYU HELIOPTILE',
                'CLEFAIRY STARYU ESPEON HELIOPTILE',
                'CLEFAIRY STARMIE ESPEON HELIOLISK'),
+        normal('ISLE_LICHT_5', 'PHARUS im kahlen Kreis auf dem INSELPFAD, mit dem gestohlenen Kompass: alles, was nach Norden zeigt', head('PHARUS', 'Team Licht', 'Licht Grunt M', 'Male', 'Licht'), 18,
+               'NOSEPASS KLINK MAGNEMITE',
+               'NOSEPASS KLINK TYNAMO MAGNEMITE',
+               'NOSEPASS KLINK TOGEDEMARU MAGNEMITE'),
     ]),
 
     ('9. MOOSHAIN: RABAN, der Großvater von CORVIN', 'Freiwillig, ab dem 1. ORDEN. Alte Vögel. Signature: PANZAERON, in Extreme als MEGA-PANZAERON.', [
@@ -242,6 +246,10 @@ STORY = [
     ('11. SÜDSTRAND: CORVIN vor der Abfahrt', 'Das Finale der Insel. Signature: LUCARIO, in Extreme als MEGA-LUCARIO.', [corvin_beach(end) for end in PARTNER]),
 
     ('12. FESTLAND: der Strand von PALMERA', '', [
+        normal('PALMERA_SOL', 'SOL am Weg ins Dorf, bedrängt KAIA: ewiger Mittag', head('SOL', 'Team Licht', 'Licht Grunt M', 'Male', 'Licht', 'Environment: Beach'), 20,
+               'CHERRIM NUMEL TORKOAL',
+               'CHERRIM NUMEL SKIPLOOM TORKOAL',
+               'CHERRIM NUMEL SKIPLOOM HELIOLISK TORKOAL'),
         normal('PALMERA_LENI', 'LENI: ihre Sandburg', head('LENI', 'Tuber F', 'Tuber F', 'Female', 'Female'), 17,
                'SHELLOS_WEST CORPHISH SANDYGAST',
                'SHELLOS_WEST CORPHISH CARVANHA_ETERNIA SANDYGAST',
@@ -361,6 +369,12 @@ MOVES = {
     ('ISLE_LICHT_4', 'Normal'): {'CLEFAIRY': 'MAGIC_GUARD: DISARMING_VOICE SING MOONLIGHT MAGICAL_LEAF',
                                  'STARYU': 'NATURAL_CURE: BUBBLE_BURST SWIFT RECOVER CONFUSE_RAY',
                                  'HELIOPTILE': 'DRY_SKIN: PARABOLIC_CHARGE SWIFT GRASS_KNOT THUNDER_WAVE'},
+    ('ISLE_LICHT_5', 'Normal'): {'NOSEPASS': 'STURDY: ROCK_SLIDE SPARK THUNDER_WAVE SANDSTORM',
+                                 'KLINK': 'CLEAR_BODY: METAL_SOUND DISCHARGE MIRROR_SHOT CHARGE_BEAM',
+                                 'MAGNEMITE': 'STURDY: DISCHARGE FLASH_CANNON THUNDER_WAVE SWIFT'},
+    ('PALMERA_SOL', 'Normal'): {'CHERRIM': 'FLOWER_GIFT: MAGICAL_LEAF DRAINING_KISS LEECH_SEED MORNING_SUN',
+                                'NUMEL': 'OWN_TEMPO: BULLDOZE FLAME_BURST YAWN FOCUS_ENERGY',
+                                'TORKOAL': 'DROUGHT: FLAME_WHEEL RAPID_SPIN WILL_O_WISP PROTECT'},
     ('ISLE_RABAN', 'Normal'): {'HOOTHOOT': 'TINTED_LENS: EXTRASENSORY AIR_SLASH REFLECT HYPNOSIS',
                                'STARAVIA': 'INTIMIDATE@SHARP_BEAK: WING_ATTACK QUICK_ATTACK STEEL_WING AGILITY',
                                'FLETCHINDER': 'GALE_WINGS: WING_ATTACK FLAME_CHARGE ROOST U_TURN',

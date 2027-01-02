@@ -7,6 +7,7 @@
    KRABBY RACE: once a day on the southern beach.   RABAN, the grandfather of CORVIN, carves in MOSSGROVE and battles after the first badge."""
 from mapkit import *
 import dream
+import voyage
 import quests
 
 NIGHT = 'CoraliaIsle_NightBeach'
@@ -174,7 +175,7 @@ VILLAGE_TEXTS = [
 ]
 TRAIL_CODE = '''
 @@_OnTransition:
-''' + dream.TRAIL_TRANSITION + '''	setflag FLAG_TEMP_HIDE_SKITTY
+''' + dream.TRAIL_TRANSITION + voyage.TRAIL_TRANSITION + '''	setflag FLAG_TEMP_HIDE_SKITTY
 	goto_if_lt VAR_CORALIA_LAB, 3, Common_EventScript_NopReturn
 	goto_if_set FLAG_SKITTY_FOUND, Common_EventScript_NopReturn
 	clearflag FLAG_TEMP_HIDE_SKITTY

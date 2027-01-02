@@ -568,14 +568,14 @@ CoraliaIsle_EventScript_Letter1::
 	return
 
 CoraliaIsle_Text_TristanRests:
-	tm_de 607
+	tm_de 638
 	.string "Ow… Give me a minute. I'm TRISTAN,\n"
 	.string "the postman. The storm blew me and\l"
 	.string "PELIPPER straight into your\l"
 	.string "fountain.$"
 
 CoraliaIsle_Text_TristanAsks:
-	tm_de 604
+	tm_de 635
 	.string "I'm TRISTAN, the postman. The storm\n"
 	.string "blew us straight into the fountain.\l"
 	.string "PELIPPER has a sore wing, and I've\l"
@@ -587,12 +587,12 @@ CoraliaIsle_Text_TristanAsks:
 	.string "Would you deliver them for me?$"
 
 CoraliaIsle_Text_GotLetters:
-	tm_de 580
+	tm_de 611
 	.string "{PLAYER} received four damp\n"
 	.string "LETTERS!$"
 
 CoraliaIsle_Text_TristanRiddles:
-	tm_de 608
+	tm_de 639
 	.string "This is what it says on the back:\p"
 	.string "“For the one whose flowers only get\n"
 	.string "up at night.”\p"
@@ -605,17 +605,17 @@ CoraliaIsle_Text_TristanRiddles:
 	.string "They all live here on the isle!$"
 
 CoraliaIsle_Text_TristanLater:
-	tm_de 606
+	tm_de 637
 	.string "No problem. Letters are patient.\n"
 	.string "That's the best thing about them.$"
 
 CoraliaIsle_Text_TristanSome:
-	tm_de 609
+	tm_de 640
 	.string "Delivered so far: {STR_VAR_1} of 4!\n"
 	.string "Shall I read you the backs again?$"
 
 CoraliaIsle_Text_TristanThanks:
-	tm_de 610
+	tm_de 641
 	.string "All four? With THOSE addresses? You\n"
 	.string "should wear my cap!\p"
 	.string "Look what was stuck to the bottom\n"
@@ -624,7 +624,7 @@ CoraliaIsle_Text_TristanThanks:
 	.string "So it's yours!$"
 
 CoraliaIsle_Text_CaptainLetter:
-	tm_de 569
+	tm_de 600
 	.string "“Dear stranger! I'm JONTE, and this\n"
 	.string "is my home isle. I left it on the\l"
 	.string "back of my LAPRAS.\p"
@@ -644,26 +644,26 @@ CoraliaIsle_Text_CaptainLetter:
 	.string "JONTE.”$"
 
 CoraliaIsle_Text_TristanDone:
-	tm_de 605
+	tm_de 636
 	.string "PELIPPER is flapping again! One\n"
 	.string "more day, and we'll fly. Until\l"
 	.string "then, I'll enjoy your fountain.\l"
 	.string "From the outside.$"
 
 CoraliaIsle_Text_PostBird:
-	tm_de 595
+	tm_de 626
 	.string "PELIPPER: Pelii!\p"
 	.string "It opens its beak. There's a stamp\n"
 	.string "stuck to its tongue.$"
 
 CoraliaIsle_Text_LetterHere:
-	tm_de 582
+	tm_de 613
 	.string "My flowers only get up at night,\n"
 	.string "that's right. Evening primroses! …A\l"
 	.string "letter? For me?$"
 
 CoraliaIsle_Text_Letter:
-	tm_de 581
+	tm_de 612
 	.string "“Dear sister! Do you still talk to\n"
 	.string "your flowers? Tell them something\l"
 	.string "from me: I've seen a coast where a\l"
@@ -673,7 +673,7 @@ CoraliaIsle_Text_Letter:
 	.string "JONTE.”$"
 
 CoraliaIsle_Text_LetterThanks:
-	tm_de 583
+	tm_de 614
 	.string "JONTE… My little brother. I've\n"
 	.string "watered his room for eleven years,\l"
 	.string "so to speak.\p"
@@ -681,7 +681,7 @@ CoraliaIsle_Text_LetterThanks:
 	.string "He's ALIVE!$"
 
 CoraliaIsle_Text_Trace:
-	tm_de 601
+	tm_de 632
 	.string "The METER beeps! Down at the\n"
 	.string "bottom, between the coins, lies a\l"
 	.string "black crumb. The water around it is\l"
@@ -690,13 +690,13 @@ CoraliaIsle_Text_Trace:
 	.string "Fell from above.”$"
 
 CoraliaIsle_Text_TraceMore:
-	tm_de 603
+	tm_de 634
 	.string "The needle is still trembling.\n"
 	.string "There must be more places like\l"
 	.string "this!$"
 
 CoraliaIsle_Text_TraceAll:
-	tm_de 602
+	tm_de 633
 	.string "Three places, three readings! The\n"
 	.string "needle spins once all the way\l"
 	.string "round…\p"
@@ -704,13 +704,13 @@ CoraliaIsle_Text_TraceAll:
 	.string "Straight at the LAB of PROF. CEDAR!$"
 
 CoraliaIsle_Text_WishCoin:
-	tm_de 611
+	tm_de 642
 	.string "Seven stories, and you know how\n"
 	.string "each of them ends.\p"
 	.string "You throw a coin into the fountain.$"
 
 CoraliaIsle_Text_WishLights:
-	tm_de 613
+	tm_de 644
 	.string "Seven little lights rise from the\n"
 	.string "water! One smells of ink, one of\l"
 	.string "sand, one giggles…\p"
@@ -719,19 +719,19 @@ CoraliaIsle_Text_WishLights:
 	.string "floats on the water.$"
 
 CoraliaIsle_Text_WishDone:
-	tm_de 612
+	tm_de 643
 	.string "HEDDA, the first keeper, came to an\n"
 	.string "isle where nobody lived.\p"
 	.string "Today, everybody here knows your\n"
 	.string "name.$"
 
 CoraliaIsle_Text_FountainLights:
-	tm_de 571
+	tm_de 602
 	.string "Among the coins, seven of them glow\n"
 	.string "a little.$"
 
 CoraliaIsle_Text_LinneaGreets:
-	tm_de 587
+	tm_de 618
 	.string "{PLAYER}! There you are! I've been\n"
 	.string "standing here since nine!\p"
 	.string "PROF. CEDAR came with the night\n"
@@ -739,42 +739,42 @@ CoraliaIsle_Text_LinneaGreets:
 	.string "we're getting our first POKéMON!$"
 
 CoraliaIsle_Text_LinneaDream:
-	tm_de 586
+	tm_de 617
 	.string "But you look tired… A nightmare?\p"
 	.string "Tell me about it on the way. Come\n"
 	.string "on, let's go together!$"
 
 CoraliaIsle_Text_LinneaShadow:
-	tm_de 590
+	tm_de 621
 	.string "A giant shadow? And then a king,\n"
 	.string "and everything around him was in\l"
 	.string "bloom?\p"
 	.string "That sounds like an old fairy tale!$"
 
 CoraliaIsle_Text_LinneaWish:
-	tm_de 592
+	tm_de 623
 	.string "You know what? Let's make a wish at\n"
 	.string "the fountain. That helps against\l"
 	.string "bad dreams!$"
 
 CoraliaIsle_Text_LinneaSecret:
-	tm_de 589
+	tm_de 620
 	.string "I won't tell you what I wished for.\n"
 	.string "Otherwise it won't come true!$"
 
 CoraliaIsle_Text_LinneaToLab:
-	tm_de 591
+	tm_de 622
 	.string "And now quickly to the LAB, before\n"
 	.string "CORVIN picks the best one!$"
 
 CoraliaIsle_Text_LinneaHere:
-	tm_de 588
+	tm_de 619
 	.string "Here we are! CORVIN is surely\n"
 	.string "inside already. He can never wait.\p"
 	.string "Are you ready? I'm so nervous!$"
 
 CoraliaIsle_Text_LinneaBand:
-	tm_de 584
+	tm_de 615
 	.string "Oh, and hold out your hand! I've\n"
 	.string "braided something for you. It took\l"
 	.string "me three evenings, and SKITTY ate\l"
@@ -782,7 +782,7 @@ CoraliaIsle_Text_LinneaBand:
 	.string "It's a FRIENDSHIP BAND!$"
 
 CoraliaIsle_Text_LinneaBandHow:
-	tm_de 585
+	tm_de 616
 	.string "Tie it around a POKéMON for a\n"
 	.string "moment, and it'll love you with all\l"
 	.string "its heart. As often as you like,\l"
@@ -791,7 +791,7 @@ CoraliaIsle_Text_LinneaBandHow:
 	.string "evolve when they're really happy.$"
 
 CoraliaIsle_Text_GirlCries:
-	tm_de 577
+	tm_de 608
 	.string "SKITTY is gone! It was chasing its\n"
 	.string "tail, faster and faster, and then\l"
 	.string "it simply ran away!\p"
@@ -802,7 +802,7 @@ CoraliaIsle_Text_GirlCries:
 	.string "big trees!$"
 
 CoraliaIsle_Text_GirlThanks:
-	tm_de 579
+	tm_de 610
 	.string "SKITTY!! It came home all by itself\n"
 	.string "and smells of moss!\p"
 	.string "That was you, right? Thank you,\n"
@@ -810,12 +810,12 @@ CoraliaIsle_Text_GirlThanks:
 	.string "scarf. It says you may have it!$"
 
 CoraliaIsle_Text_GirlHappy:
-	tm_de 578
+	tm_de 609
 	.string "SKITTY has caught its tail! And now\n"
 	.string "it doesn't know what to do with it.$"
 
 CoraliaIsle_Text_WomanBright:
-	tm_de 615
+	tm_de 646
 	.string "Three curtains, one on top of the\n"
 	.string "other, and it's still bright in my\l"
 	.string "bedroom! Since yesterday, the\l"
@@ -825,31 +825,31 @@ CoraliaIsle_Text_WomanBright:
 	.string "wink.$"
 
 CoraliaIsle_Text_WomanDark:
-	tm_de 616
+	tm_de 647
 	.string "I slept until noon! How lovely the\n"
 	.string "dark is. You only notice that when\l"
 	.string "it's gone.$"
 
 CoraliaIsle_Text_WomanFarewell:
-	tm_de 617
+	tm_de 648
 	.string "I've put flowers at your window,\n"
 	.string "too. They'll be there until you\l"
 	.string "come back.$"
 
 CoraliaIsle_Text_GardenerBright:
-	tm_de 573
+	tm_de 604
 	.string "My evening primroses won't open any\n"
 	.string "more! They're waiting for the\l"
 	.string "night, and it isn't coming.$"
 
 CoraliaIsle_Text_GardenerParty:
-	tm_de 575
+	tm_de 606
 	.string "Tonight the whole isle meets at the\n"
 	.string "southern beach! I'm bringing potato\l"
 	.string "salad. Eleven kilos of it!$"
 
 CoraliaIsle_Text_GardenerFarewell:
-	tm_de 574
+	tm_de 605
 	.string "At three o'clock, all my evening\n"
 	.string "primroses opened at the same time.\l"
 	.string "In the middle of the storm wind!\p"
@@ -857,7 +857,7 @@ CoraliaIsle_Text_GardenerFarewell:
 	.string "anything like that.$"
 
 CoraliaIsle_Text_BoyBright:
-	tm_de 566
+	tm_de 597
 	.string "The WINGULL are flying in circles,\n"
 	.string "they no longer know where they are!\l"
 	.string "Somebody should go to the\l"
@@ -865,14 +865,14 @@ CoraliaIsle_Text_BoyBright:
 	.string "Somebody with a BADGE, for example!$"
 
 CoraliaIsle_Text_BoyDark:
-	tm_de 567
+	tm_de 598
 	.string "You were up on the lighthouse?!\n"
 	.string "With real villains?! Tell me\l"
 	.string "everything! No, wait, I'll get my\l"
 	.string "friends first!$"
 
 CoraliaIsle_Text_BoyFarewell:
-	tm_de 568
+	tm_de 599
 	.string "There are eighteen GYMS in ETERNIA.\n"
 	.string "Ours is the only one on the isle,\l"
 	.string "all the others are over there.\p"
@@ -880,12 +880,12 @@ CoraliaIsle_Text_BoyFarewell:
 	.string "you show them to me?$"
 
 CoraliaIsle_Text_SignLab:
-	tm_de 597
+	tm_de 628
 	.string "PROF. CEDAR's LAB\p"
 	.string "“Curious? Come in!”$"
 
 CoraliaIsle_Text_NoPokemonYet:
-	tm_de 594
+	tm_de 625
 	.string "Something rustled in the tall grass\n"
 	.string "ahead…\p"
 	.string "It's too dangerous without a\n"
@@ -895,29 +895,29 @@ CoraliaIsle_Text_NoPokemonYet:
 	.string "dome, south of the fountain.$"
 
 CoraliaIsle_Text_Girl:
-	tm_de 576
+	tm_de 607
 	.string "SKITTY always chases its own tail!\n"
 	.string "It has never caught it, though.$"
 
 CoraliaIsle_Text_Skitty:
-	tm_de 600
+	tm_de 631
 	.string "{TM_NAME}SKITTY: Meeow?$"
 
 CoraliaIsle_Text_Woman:
-	tm_de 614
+	tm_de 645
 	.string "Every house here has flowers at its\n"
 	.string "windows. The whole village smells\l"
 	.string "of them in summer!$"
 
 CoraliaIsle_Text_Gardener:
-	tm_de 572
+	tm_de 603
 	.string "We have a beach to the west and one\n"
 	.string "to the south. At the southern one,\l"
 	.string "they light a camp fire every\l"
 	.string "evening!$"
 
 CoraliaIsle_Text_Boy:
-	tm_de 565
+	tm_de 596
 	.string "To the east, the path follows the\n"
 	.string "coast to the lighthouse. To the\l"
 	.string "north, it leads through the woods\l"
@@ -926,29 +926,29 @@ CoraliaIsle_Text_Boy:
 	.string "TRAINERS on the way are too strong!$"
 
 CoraliaIsle_Text_SignVillage:
-	tm_de 599
+	tm_de 630
 	.string "CORALIA ISLE\p"
 	.string "“Where the waves sing you to\n"
 	.string "sleep.”$"
 
 CoraliaIsle_Text_SignTrail:
-	tm_de 598
+	tm_de 629
 	.string "NORTH: INLAND PATH to MOSSGROVE\p"
 	.string "Wild POKéMON! Please take one of\n"
 	.string "your own with you.$"
 
 CoraliaIsle_Text_SignCoast:
-	tm_de 596
+	tm_de 627
 	.string "EAST: LIGHTHOUSE WAY\p"
 	.string "Wild POKéMON! Please take one of\n"
 	.string "your own with you.$"
 
 CoraliaIsle_Text_Mailbox:
-	tm_de 593
+	tm_de 624
 	.string "{PLAYER}'s family$"
 
 CoraliaIsle_Text_Fountain:
-	tm_de 570
+	tm_de 601
 	.string "The water is crystal clear. Coins\n"
 	.string "glitter at the bottom.\p"
 	.string "People make a wish here.$"

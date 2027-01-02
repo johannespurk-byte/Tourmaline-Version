@@ -48,7 +48,9 @@
 #define TRAINER_ISLE_LICHT_3                    1038
 #define TRAINER_ISLE_LICHT_4                    1039
 #define TRAINER_ISLE_RABAN                      1040
+#define TRAINER_ISLE_LICHT_5                    1041
+#define TRAINER_PALMERA_SOL                     1042
 
-#define TRAINERS_COUNT_TOURMALINE               (TRAINER_TOURMALINE_START + 41)
+#define TRAINERS_COUNT_TOURMALINE               (TRAINER_TOURMALINE_START + 43)
 
 #endif // GUARD_CONSTANTS_OPPONENTS_TOURMALINE_H

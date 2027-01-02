@@ -143,33 +143,33 @@ Palmera_Mart_EventScript_Barrel::
 	end
 
 Palmera_Mart_Text_TmFists:
-	tm_de 1056
+	tm_de 1150
 	.string "Claws, fists, teeth! I sell TMs for\n"
 	.string "POKéMON that like to get close.$"
 
 Palmera_Mart_Text_TmMinds:
-	tm_de 1057
+	tm_de 1151
 	.string "Beams, blasts and clever tricks: my\n"
 	.string "TMs are for POKéMON with brains.$"
 
 Palmera_Mart_Text_Shelf:
-	tm_de 1055
+	tm_de 1149
 	.string "Sun cream, NET BALLS, more sun\n"
 	.string "cream.$"
 
 Palmera_Mart_Text_Barrel:
-	tm_de 1053
+	tm_de 1147
 	.string "A barrel full of fruit. It smells\n"
 	.string "of holidays.$"
 
 Palmera_Mart_Text_Tuber:
-	tm_de 1058
+	tm_de 1152
 	.string "NET BALLS are best for WATER and\n"
 	.string "BUG POKéMON. I tried it on my\l"
 	.string "brother, too. It doesn't work.$"
 
 Palmera_Mart_Text_Girl:
-	tm_de 1054
+	tm_de 1148
 	.string "Everybody is buying supplies for\n"
 	.string "the big journey. And then the roads\l"
 	.string "are closed!$"

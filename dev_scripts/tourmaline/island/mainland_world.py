@@ -36,7 +36,7 @@ for k, v in dict(W=W, H=H, MAPS=MAPS, CONNECTIONS=CONNECTIONS, WOODS=(TOWN,), TI
 mw.__dict__['LIGHT_DOOR'] = (-1, -1)
 map_of = mw.map_of
 # trainers on the beach: position, direction, sight
-FIGHTERS = dict(Leni=((12, 19), (1, 0), 4), Rico=((24, 14), (0, 1), 3), Marisol=((33, 27), (0, -1), 4), Pedro=((26, 33), (0, -1), 3), Jaro=((38, 18), (0, 1), 3))
+FIGHTERS = dict(Leni=((12, 19), (1, 0), 4), Rico=((24, 14), (0, 1), 3), Marisol=((33, 27), (0, -1), 4), Pedro=((31, 34), (0, -1), 3), Jaro=((38, 18), (0, 1), 3))
 
 
 class Mainland(mw.World):

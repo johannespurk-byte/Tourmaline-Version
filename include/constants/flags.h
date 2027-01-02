@@ -71,6 +71,8 @@
 #define FLAG_TEMP_HIDE_ETERNITY       FLAG_TEMP_15 // at night on the beach
 #define FLAG_TEMP_HIDE_CALYREX        FLAG_TEMP_16
 #define FLAG_TEMP_FIRE_OUT            FLAG_TEMP_18
+#define FLAG_TEMP_HIDE_KAIA           FLAG_TEMP_15 // KAIA at the camp fire of PALMERA BEACH
+#define FLAG_TEMP_HIDE_TIDE           FLAG_TEMP_16 // LINNEA and CORVIN there at night
 #define FLAG_TEMP_HIDE_SKITTY         FLAG_TEMP_17
 #define FLAG_TEMP_HIDE_LICHT          FLAG_TEMP_14
 #define FLAG_TEMP_HIDE_GULL           FLAG_TEMP_18 // the thief of the shovel, on two beaches
@@ -779,10 +781,10 @@
 #define FLAG_UNUSED_0x2B2  0x2B2 // Unused Flag
 #define FLAG_UNUSED_0x2B3  0x2B3 // Unused Flag
 #define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag
-#define FLAG_UNUSED_0x2B5  0x2B5 // Unused Flag
-#define FLAG_UNUSED_0x2B6  0x2B6 // Unused Flag
-#define FLAG_UNUSED_0x2B7  0x2B7 // Unused Flag
-#define FLAG_UNUSED_0x2B8  0x2B8 // Unused Flag
+#define FLAG_BOAT_SAIL  0x2B5 // Unused Flag
+#define FLAG_BOAT_ANCHOR  0x2B6 // Unused Flag
+#define FLAG_BOAT_COMPASS  0x2B7 // Unused Flag
+#define FLAG_TIDE_TRIED  0x2B8 // Unused Flag
 #define FLAG_UNUSED_0x2B9  0x2B9 // Unused Flag
 #define FLAG_UNUSED_0x2BA  0x2BA // Unused Flag
 #define FLAG_UNUSED_0x2BB  0x2BB // Unused Flag

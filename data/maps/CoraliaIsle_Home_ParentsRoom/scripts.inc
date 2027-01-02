@@ -52,50 +52,50 @@ CoraliaIsle_Home_ParentsRoom_EventScript_Photo::
 	end
 
 CoraliaIsle_Home_ParentsRoom_Text_Bed:
-	tm_de 205
+	tm_de 210
 	.string "MOM and DAD's big bed. The blanket\n"
 	.string "has little hearts on it.$"
 
 CoraliaIsle_Home_ParentsRoom_Text_PlayConsole:
-	tm_de 210
+	tm_de 215
 	.string "DAD's game console! “VOLTORB JUMP”\n"
 	.string "is in it.\p"
 	.string "Do you want to play a round?$"
 
 CoraliaIsle_Home_ParentsRoom_Text_Record:
-	tm_de 211
+	tm_de 216
 	.string "Jump, jump, jump…\p"
 	.string "NEW RECORD!\p"
 	.string "DAD will be so jealous!$"
 
 CoraliaIsle_Home_ParentsRoom_Text_Close:
-	tm_de 207
+	tm_de 212
 	.string "Jump, jump… BOOM!\p"
 	.string "So close! Only a few points short\n"
 	.string "of DAD's record.$"
 
 CoraliaIsle_Home_ParentsRoom_Text_Wardrobe:
-	tm_de 213
+	tm_de 218
 	.string "Dozens of dresses, and four\n"
 	.string "identical red jackets.$"
 
 CoraliaIsle_Home_ParentsRoom_Text_Vanity:
-	tm_de 212
+	tm_de 217
 	.string "MOM's dressing table. It smells of\n"
 	.string "roses.$"
 
 CoraliaIsle_Home_ParentsRoom_Text_Books:
-	tm_de 206
+	tm_de 211
 	.string "“Being a GYM LEADER for Beginners”\p"
 	.string "It looks well-thumbed.$"
 
 CoraliaIsle_Home_ParentsRoom_Text_Marill:
-	tm_de 208
+	tm_de 213
 	.string "A MARILL doll. DAD won it for MOM\n"
 	.string "at the fair.$"
 
 CoraliaIsle_Home_ParentsRoom_Text_Photo:
-	tm_de 209
+	tm_de 214
 	.string "A photo is next to the lamp. It's\n"
 	.string "you as a baby, with a SLAKOTH in\l"
 	.string "your arms!$"
