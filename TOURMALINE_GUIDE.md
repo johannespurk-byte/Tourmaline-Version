@@ -409,6 +409,13 @@ In welche Tasche ein Item kommt, sagt `.pocket` in `src/data/items.h`:
 
 Die Plätze stehen in `include/constants/global.h` (`BAG_…_COUNT`). Wer sie ändert, macht alte Spielstände unbrauchbar. Der Test `make check TESTS="Items are"` meldet Items ohne passende Tasche.
 
+### Die Kampf-Oberfläche
+
+- **Bilder:** `dev_scripts/tourmaline/make_battle_ui.py` zeichnet KP-Boxen, KP- und EP-Balken, Status-Schilder (deutsch `status_de.png`, englisch `status.png`), die Ball-Leiste, den Textkasten, das Fähigkeiten-Fenster, die Hinweise „L INFO“ und „R Ball“, die Knöpfe für Mega, Z und so weiter und die Wetter-Anzeige. Die Farben stehen oben im Skript (`BOX`, `BAR`, `PANEL`, `MENU`, `POP`).
+- **Symbole:** `dev_scripts/tourmaline/make_battle_icons.py` schreibt die Typ- und Menü-Symbole und die Zeichen für die Wirkung nach `src/data/tourmaline_battle_icons.h`.
+- **Menü:** `src/tourmaline/battle_menu.c` zeichnet die vier Knöpfe (Kampf, Beutel, Pokémon, Flucht) und die Attacken-Karten. Die Typ-Farben stehen in `sTypeColors`, die Farben der Wirkung in `sSignColors`.
+- **Zeichen auf den Karten:** grüner Pfeil nach oben = sehr effektiv, Kreis = normal, oranger Pfeil nach unten = nicht sehr effektiv, Kreuz = keine Wirkung. AP werden gelb, orange und rot, wenn sie knapp werden.
+
 ## 7. Mugshots
 
 Vor wichtigen Kämpfen schiebt sich ein **Mugshot-Banner** ins Bild, mit dem Gegner auf der einen und dem Spieler auf der anderen Seite. Das neue Banner hat:

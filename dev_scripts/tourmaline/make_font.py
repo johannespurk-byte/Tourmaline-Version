@@ -94,6 +94,8 @@ def shapes(font):
         caps, lows = {**caps, '!': SHORT['!']}, {**lows, **{c: s for c, s in SHORT.items() if c != '!'}}
     if ink == 3:   # the narrowest fonts: only the letters that need more room
         caps, lows = {c: CAPS4[c] for c in 'MW'}, {c: LOW4[c] for c in 'mw'}
+    if low == 5 and ink != 3:   # all five rows are needed, otherwise it looks like a 7
+        lows = {**lows, 'z': '#####/...##/..##./.##../#####' if ink == 5 else '####/..#./.#../#.../####'}
     out = {}
     for c, s in caps.items():
         out[c] = base - cap, shrink(rows(s), cap)
@@ -103,7 +105,7 @@ def shapes(font):
             tail, r = r[9:], r[:9]
             top, body = r[:3], r[3:]
             if cap - low < 3:
-                top = top[3 - (cap - low):] if c not in 'ij' else [top[0], top[2]]
+                top = top[3 - (cap - low):] if c not in 'fij' else [top[0], top[2]]
             out[c] = base - cap, top + shrink(body, low) + tail
         else:
             body, tail = (r[:6], r[6:]) if c in 'gpq' else (r[:5], r[5:]) if c == 'y' else (r, [])

@@ -26,6 +26,7 @@
 #include "text.h"
 #include "util.h"
 #include "window.h"
+#include "tourmaline_battle_menu.h"
 #include "constants/battle_anim.h"
 #include "constants/items.h"
 #include "constants/moves.h"
@@ -308,13 +309,8 @@ static void HandleChooseActionAfterDma3(enum BattlerId battler)
 
 static void WallyHandleChooseAction(enum BattlerId battler)
 {
-    s32 i;
-
     gBattlerControllerFuncs[battler] = HandleChooseActionAfterDma3;
-    BattlePutTextOnWindow(TM_TEXT(gText_BattleMenu, gText_BattleMenu_De), B_WIN_ACTION_MENU);
-
-    for (i = 0; i < 4; i++)
-        ActionSelectionDestroyCursorAt(i);
+    Tourmaline_DrawActionMenu(TM_ACTIONS_BATTLE);
 
     ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
     BattleStringExpandPlaceholdersToDisplayedString(TM_TEXT(gText_WhatWillWallyDo, gText_WhatWillWallyDo_De));

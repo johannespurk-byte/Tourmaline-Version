@@ -25,6 +25,8 @@
 #include "util.h"
 #include "window.h"
 #include "line_break.h"
+#include "safari_zone.h"
+#include "tourmaline_battle_menu.h"
 #include "constants/battle_anim.h"
 #include "constants/party_menu.h"
 #include "constants/songs.h"
@@ -120,6 +122,7 @@ static void SafariBufferRunCommand(enum BattlerId battler)
 
 static void HandleInputChooseAction(enum BattlerId battler)
 {
+    Tourmaline_GlowBattleMenu(FALSE, gActionSelectionCursor[battler]);
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
@@ -283,14 +286,8 @@ static void HandleChooseActionAfterDma3(enum BattlerId battler)
 
 static void SafariHandleChooseAction(enum BattlerId battler)
 {
-    s32 i;
-
     gBattlerControllerFuncs[battler] = HandleChooseActionAfterDma3;
-    BattlePutTextOnWindow(GetSafariControllerMenu(), B_WIN_ACTION_MENU);
-
-    for (i = 0; i < 4; i++)
-        ActionSelectionDestroyCursorAt(i);
-
+    Tourmaline_DrawActionMenu(GetSafariActions() == SAFARI_ACTIONS_FRLG ? TM_ACTIONS_SAFARI_FRLG : TM_ACTIONS_SAFARI);
     ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
     BattleStringExpandPlaceholdersToDisplayedString(TM_TEXT(gText_WhatWillPkmnDo2, gText_WhatWillPkmnDo2_De));
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_ACTION_PROMPT);

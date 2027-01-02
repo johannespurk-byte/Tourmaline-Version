@@ -20,6 +20,7 @@
 #include "text.h"
 #include "trainer.h"
 #include "util.h"
+#include "tourmaline_battle_menu.h"
 #include "constants/battle_string_ids.h"
 #include "constants/items.h"
 #include "constants/rgb.h"
@@ -772,13 +773,9 @@ static void HandleChooseActionAfterDma3(enum BattlerId battler)
 
 static void OakOldManHandleChooseAction(enum BattlerId battler)
 {
-    s32 i;
-
     gBattlerControllerFuncs[battler] = HandleChooseActionAfterDma3;
     BattlePutTextOnWindow(gText_EmptyString3, B_WIN_MSG);
-    BattlePutTextOnWindow(TM_TEXT(gText_BattleMenu, gText_BattleMenu_De), B_WIN_ACTION_MENU);
-    for (i = 0; i < MAX_MON_MOVES; ++i)
-        ActionSelectionDestroyCursorAt((u8)i);
+    Tourmaline_DrawActionMenu(TM_ACTIONS_BATTLE);
     ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
     if (HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE))
     {
