@@ -4654,7 +4654,15 @@ enum Species NationalPokedexNumToSpecies(enum NationalDexOrder nationalNum)
     if (!nationalNum)
         return SPECIES_NONE;
 
-    species = 1;
+    // Tourmaline: nearly all species have the number of the Pokédex, so look there first.
+    // The search through all of them made the Pokédex open four seconds later.
+    species = (enum Species)nationalNum;
+    if (nationalNum >= NATIONAL_DEX_SPRIGATITO)
+        species += SPECIES_SPRIGATITO - NATIONAL_DEX_SPRIGATITO;
+    if (species < NUM_SPECIES && gSpeciesInfo[species].natDexNum == nationalNum)
+        return GetBaseSpecies(species);
+
+    species = nationalNum >= NATIONAL_DEX_FERNAWN ? SPECIES_FERNAWN : 1;
 
     while (species < (NUM_SPECIES) && gSpeciesInfo[species].natDexNum != nationalNum)
         species++;

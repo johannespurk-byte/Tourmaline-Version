@@ -85,7 +85,7 @@ TEST("Tourmaline: the dream sheep of Eternia are forms of Mareep's line")
         EXPECT_EQ(SpeciesToNationalPokedexNum(forms[k][1]), SpeciesToNationalPokedexNum(forms[k][0]));
         EXPECT_EQ(a->baseHP + a->baseAttack + a->baseDefense + a->baseSpeed + a->baseSpAttack + a->baseSpDefense,
                   b->baseHP + b->baseAttack + b->baseDefense + b->baseSpeed + b->baseSpAttack + b->baseSpDefense);
-        EXPECT((u32)a->cryId != (u32)b->cryId);
+        EXPECT_EQ((u32)a->cryId, (u32)b->cryId); // the voice of the original
         EXPECT_EQ(GetEggSpecies(forms[k][1]), SPECIES_MAREEP_ETERNIA);
         EXPECT_EQ(GetEggSpecies(forms[k][0]), SPECIES_MAREEP);
     }
@@ -113,7 +113,7 @@ TEST("Tourmaline: package 2 of the forms of Eternia belongs to the originals")
         EXPECT_EQ(a->baseSpeed, b->baseSpeed);
         EXPECT_EQ(a->baseSpAttack, b->baseSpAttack);
         EXPECT_EQ(a->baseSpDefense, b->baseSpDefense);
-        EXPECT((u32)b->cryId != CRY_NONE && (u32)a->cryId != (u32)b->cryId);
+        EXPECT((u32)b->cryId != CRY_NONE && (u32)a->cryId == (u32)b->cryId); // the voice of the original
         EXPECT(b->frontPic != NULL && b->backPic != NULL && b->overworldData.images != NULL);
         EXPECT_EQ(GetEggSpecies(form), SPECIES_BUDEW_ETERNIA + k / 3 * 3);
         EXPECT_EQ(GetEggSpecies(orig), lines[k / 3][0]);
@@ -154,7 +154,7 @@ TEST("Tourmaline: package 3 of the forms of Eternia belongs to the originals")
         EXPECT_EQ(a->baseHP + a->baseAttack + a->baseDefense + a->baseSpeed + a->baseSpAttack + a->baseSpDefense,
                   b->baseHP + b->baseAttack + b->baseDefense + b->baseSpeed + b->baseSpAttack + b->baseSpDefense);
         EXPECT_EQ(a->genderRatio, b->genderRatio);
-        EXPECT((u32)b->cryId != CRY_NONE && (u32)a->cryId != (u32)b->cryId);
+        EXPECT((u32)b->cryId != CRY_NONE && (u32)a->cryId == (u32)b->cryId); // the voice of the original
         EXPECT(b->frontPic != NULL && b->backPic != NULL && b->overworldData.images != NULL);
     }
     EXPECT_EQ(GetEggSpecies(SPECIES_SHARPEDO_ETERNIA), SPECIES_CARVANHA_ETERNIA);

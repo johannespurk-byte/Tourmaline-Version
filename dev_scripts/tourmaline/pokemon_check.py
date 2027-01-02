@@ -92,7 +92,8 @@ def main():
             bad += 1
             print(f'FEHLT    {species} ({path}): {family} ist abgeschaltet')
     for family in sorted(set(fam.values()) - off - needed):
-        print(f'UNNÖTIG  {family}')
+        if off:  # seit alle Pokémon im Spiel sind, wäre das nur eine lange Liste
+            print(f'UNNÖTIG  {family}')
     print(f'{len(set(fam.values()) - off)} Familien an, {len(off)} aus, {bad} Fehler')
     return bad
 

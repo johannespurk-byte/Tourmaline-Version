@@ -2,7 +2,7 @@
 """Tourmaline: registers every Pokemon of new_data.py that the game does not know yet.
 
 Constants, Pokedex orders, cries, graphics, Mega Stones and German texts. Run make_new.py and
-cries_new.py as well. Can be run again when new_data.py has grown. From the repository root.
+cries_voices.py as well. Can be run again when new_data.py has grown. From the repository root.
 Writes nothing if a step fails.
 """
 import os, re, sys, glob

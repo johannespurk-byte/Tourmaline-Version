@@ -103,6 +103,13 @@ void ResetPaletteFade(void)
     ResetPaletteFadeControl();
 }
 
+// Tourmaline: black and white screens between maps, menus and battles: three steps, one in each frame.
+// Fades of a few palettes (moves in battle, glowing things) keep their own rhythm.
+static bool32 IsWholeScreenFade(u32 selectedPalettes)
+{
+    return (selectedPalettes & PALETTES_BG) == PALETTES_BG || (selectedPalettes & 0xFFFF0000) == 0xFFFF0000;
+}
+
 bool32 BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 targetY, u32 blendColor)
 {
     u8 temp;
@@ -113,7 +120,7 @@ bool32 BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 targ
     }
     else
     {
-        gPaletteFade.deltaY = 4; // Tourmaline: fades take half as long
+        gPaletteFade.deltaY = 4;
 
         if (delay < 0)
         {
@@ -121,6 +128,11 @@ bool32 BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 targ
             delay = 0;
         }
         delay /= 2;
+        if (IsWholeScreenFade(selectedPalettes))
+        {
+            gPaletteFade.deltaY = max(gPaletteFade.deltaY, 8);
+            delay /= 2;
+        }
 
         gPaletteFadeSelectedPalettes = selectedPalettes;
         gPaletteFade.delayCounter = delay;
@@ -157,14 +169,14 @@ bool32 BeginTimeOfDayPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 t
     if (gPaletteFade.active)
         return FALSE;
 
-    gPaletteFade.deltaY = 4; // Tourmaline: fades take half as long
+    gPaletteFade.deltaY = 8;
 
     if (delay < 0)
     {
-        gPaletteFade.deltaY = min(15, 4 - delay); // only 4 bits wide
+        gPaletteFade.deltaY = min(15, 8 - delay); // only 4 bits wide
         delay = 0;
     }
-    delay /= 2;
+    delay /= 4;
 
     gPaletteFadeSelectedPalettes = selectedPalettes;
     gPaletteFade.delayCounter = delay;
@@ -233,7 +245,7 @@ static u8 UpdateTimeOfDayPaletteFade(void)
     // In vanilla Emerald, sprite and background palette are faded on alternate frames
     // In expansion, they are fade simultaneously every two frames to keep the vanilla timing
     gPaletteFade.objPaletteToggle ^= 1;
-    if (!gPaletteFade.objPaletteToggle)
+    if (!gPaletteFade.objPaletteToggle && !IsWholeScreenFade(gPaletteFadeSelectedPalettes))
         return PALETTE_FADE_STATUS_DELAY;
 
     if (gPaletteFade.delayCounter < gPaletteFadeDelay)
@@ -388,7 +400,7 @@ static u32 UpdateNormalPaletteFade_Simultaneous(void)
     // In vanilla Emerald, sprite and background palette are faded on alternate frames
     // In expansion, they are fade simultaneously every two frames to keep the vanilla timing
     gPaletteFade.objPaletteToggle ^= 1;
-    if (!gPaletteFade.objPaletteToggle)
+    if (!gPaletteFade.objPaletteToggle && !IsWholeScreenFade(gPaletteFadeSelectedPalettes))
         return PALETTE_FADE_STATUS_DELAY;
 
     if (gPaletteFade.delayCounter < gPaletteFadeDelay)
@@ -456,7 +468,7 @@ static u32 UpdateNormalPaletteFade(void)
     if (IsSoftwarePaletteFadeFinishing())
         return gPaletteFade.active ? PALETTE_FADE_STATUS_ACTIVE : PALETTE_FADE_STATUS_DONE;
 
-    if (gPaletteFade.simultaneousFade)
+    if (gPaletteFade.simultaneousFade || IsWholeScreenFade(gPaletteFadeSelectedPalettes))
         return UpdateNormalPaletteFade_Simultaneous();
     else
         return UpdateNormalPaletteFade_Alternate();
@@ -520,7 +532,7 @@ void UnfadePlttBuffer(u32 selectedPalettes)
 
 void BeginFastPaletteFade(u32 submode)
 {
-    gPaletteFade.deltaY = 2;
+    gPaletteFade.deltaY = 8;
     BeginFastPaletteFadeInternal(submode);
 }
 
@@ -584,9 +596,9 @@ static u32 UpdateFastPaletteFade(void)
             b0 = unfaded->b;
 
             faded = (struct PlttData *)&gPlttBufferFaded[i];
-            r = faded->r - 2;
-            g = faded->g - 2;
-            b = faded->b - 2;
+            r = faded->r - 8;
+            g = faded->g - 8;
+            b = faded->b - 8;
 
             if (r < r0)
                 r = r0;
@@ -602,9 +614,9 @@ static u32 UpdateFastPaletteFade(void)
         for (i = paletteOffsetStart; i < paletteOffsetEnd; i++)
         {
             struct PlttData *data = (struct PlttData *)&gPlttBufferFaded[i];
-            r = data->r + 2;
-            g = data->g + 2;
-            b = data->b + 2;
+            r = data->r + 8;
+            g = data->g + 8;
+            b = data->b + 8;
 
             if (r > 31)
                 r = 31;
@@ -628,9 +640,9 @@ static u32 UpdateFastPaletteFade(void)
             b0 = unfaded->b;
 
             faded = (struct PlttData *)&gPlttBufferFaded[i];
-            r = faded->r + 2;
-            g = faded->g + 2;
-            b = faded->b + 2;
+            r = faded->r + 8;
+            g = faded->g + 8;
+            b = faded->b + 8;
 
             if (r > r0)
                 r = r0;
@@ -646,9 +658,9 @@ static u32 UpdateFastPaletteFade(void)
         for (i = paletteOffsetStart; i < paletteOffsetEnd; i++)
         {
             struct PlttData *data = (struct PlttData *)&gPlttBufferFaded[i];
-            r = data->r - 2;
-            g = data->g - 2;
-            b = data->b - 2;
+            r = data->r - 8;
+            g = data->g - 8;
+            b = data->b - 8;
 
             if (r < 0)
                 r = 0;
@@ -701,6 +713,7 @@ static u32 UpdateFastPaletteFade(void)
 void BeginHardwarePaletteFade(u32 blendCnt, u32 delay, u32 y, u32 targetY, u32 shouldResetBlendRegisters)
 {
     gPaletteFadeBlendCnt = blendCnt;
+    delay /= 4;
     gPaletteFade.delayCounter = delay;
     gPaletteFadeDelay = delay;
     gPaletteFade.y = y;
@@ -831,7 +844,7 @@ static bool32 IsSoftwarePaletteFadeFinishing(void)
 {
     if (gPaletteFade.softwareFadeFinishing)
     {
-        if (gPaletteFade.softwareFadeFinishingCounter == 4)
+        if (gPaletteFade.softwareFadeFinishingCounter == 1) // Tourmaline: was 4
         {
             gPaletteFade.active = FALSE;
             gPaletteFade.softwareFadeFinishing = FALSE;

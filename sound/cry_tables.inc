@@ -2649,49 +2649,6 @@ gCryTable::
 	cry Cry_Soneon
 	cry Cry_Zephyreon
 	cry Cry_PlaguinMega
-	cry Cry_MareepEternia
-	cry Cry_FlaaffyEternia
-	cry Cry_AmpharosEternia
-	cry Cry_BudewEternia
-	cry Cry_RoseliaEternia
-	cry Cry_RoseradeEternia
-	cry Cry_RolycolyEternia
-	cry Cry_CarkolEternia
-	cry Cry_CoalossalEternia
-	cry Cry_CaterpieEternia
-	cry Cry_MetapodEternia
-	cry Cry_ButterfreeEternia
-	cry Cry_SnivyEternia
-	cry Cry_ServineEternia
-	cry Cry_SerperiorEternia
-	cry Cry_ChimcharEternia
-	cry Cry_MonfernoEternia
-	cry Cry_InfernapeEternia
-	cry Cry_SphealEternia
-	cry Cry_SealeoEternia
-	cry Cry_WalreinEternia
-	cry Cry_CoalossalEterniaMega
-	cry Cry_ButterfreeEterniaMega
-	cry Cry_CarvanhaEternia
-	cry Cry_SharpedoEternia
-	cry Cry_SwabluEternia
-	cry Cry_AltariaEternia
-	cry Cry_AronEternia
-	cry Cry_LaironEternia
-	cry Cry_AggronEternia
-	cry Cry_GastlyEternia
-	cry Cry_HaunterEternia
-	cry Cry_GengarEternia
-	cry Cry_BeldumEternia
-	cry Cry_MetangEternia
-	cry Cry_MetagrossEternia
-	cry Cry_WailmerEternia
-	cry Cry_WailordEternia
-	cry Cry_SkorupiEternia
-	cry Cry_DrapionEternia
-	cry Cry_AggronEterniaMega
-	cry Cry_GengarEterniaMega
-	cry Cry_MetagrossEterniaMega
 .endif @ P_CRIES_ENABLED
 
 	.align 2
@@ -5345,47 +5302,4 @@ gCryTable_Reverse::
 	cry_reverse Cry_Soneon
 	cry_reverse Cry_Zephyreon
 	cry_reverse Cry_PlaguinMega
-	cry_reverse Cry_MareepEternia
-	cry_reverse Cry_FlaaffyEternia
-	cry_reverse Cry_AmpharosEternia
-	cry_reverse Cry_BudewEternia
-	cry_reverse Cry_RoseliaEternia
-	cry_reverse Cry_RoseradeEternia
-	cry_reverse Cry_RolycolyEternia
-	cry_reverse Cry_CarkolEternia
-	cry_reverse Cry_CoalossalEternia
-	cry_reverse Cry_CaterpieEternia
-	cry_reverse Cry_MetapodEternia
-	cry_reverse Cry_ButterfreeEternia
-	cry_reverse Cry_SnivyEternia
-	cry_reverse Cry_ServineEternia
-	cry_reverse Cry_SerperiorEternia
-	cry_reverse Cry_ChimcharEternia
-	cry_reverse Cry_MonfernoEternia
-	cry_reverse Cry_InfernapeEternia
-	cry_reverse Cry_SphealEternia
-	cry_reverse Cry_SealeoEternia
-	cry_reverse Cry_WalreinEternia
-	cry_reverse Cry_CoalossalEterniaMega
-	cry_reverse Cry_ButterfreeEterniaMega
-	cry_reverse Cry_CarvanhaEternia
-	cry_reverse Cry_SharpedoEternia
-	cry_reverse Cry_SwabluEternia
-	cry_reverse Cry_AltariaEternia
-	cry_reverse Cry_AronEternia
-	cry_reverse Cry_LaironEternia
-	cry_reverse Cry_AggronEternia
-	cry_reverse Cry_GastlyEternia
-	cry_reverse Cry_HaunterEternia
-	cry_reverse Cry_GengarEternia
-	cry_reverse Cry_BeldumEternia
-	cry_reverse Cry_MetangEternia
-	cry_reverse Cry_MetagrossEternia
-	cry_reverse Cry_WailmerEternia
-	cry_reverse Cry_WailordEternia
-	cry_reverse Cry_SkorupiEternia
-	cry_reverse Cry_DrapionEternia
-	cry_reverse Cry_AggronEterniaMega
-	cry_reverse Cry_GengarEterniaMega
-	cry_reverse Cry_MetagrossEterniaMega
 .endif @ P_CRIES_ENABLED

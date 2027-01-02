@@ -875,28 +875,22 @@ Die Karten, Trainer, Dialoge und wilden Pokémon von Hoenn, Kanto und den Sevii 
 - **Technik ohne Ort** (Kampfzone, Wettbewerbe, Spielhalle, Minispiele …) kommt nicht mehr in die ROM, siehe Abschnitt 16.
 - **Alte Skripte** (Pension, Top Vier, Ruhmeshalle, Attacken-Lehrer …) liegen in der Git-Historie im Commit `8bd84ef3`, falls ETERNIA sie später braucht.
 
-## 16. Die kleine ROM
+## 16. Was in der ROM steckt
 
-Die ROM war 32 MB groß und ist jetzt knapp 17 MB groß. Gelöscht ist dafür fast nichts: Was ETERNIA nicht braucht, bleibt im Projekt und wird nur nicht mehr eingebaut. So holst du etwas zurück:
+**Alle Pokémon sind im Spiel**, auch alle Formen, Megas und Regionalformen. Die ROM ist dadurch rund 27 MB groß (höchstens 32 MB). Anderes, was ETERNIA nicht braucht, liegt im Projekt und wird nur nicht eingebaut:
 
 | Ich möchte … | Das ist zu tun |
 |---|---|
-| ein **Pokémon** benutzen, das abgeschaltet ist | In `include/config/species_enabled.h` bei seiner Familie `FALSE` durch `TRUE` ersetzen |
+| eine **Pokémon-Familie** abschalten (spart Platz) | In `include/config/species_enabled.h` bei ihr `TRUE` durch `FALSE` ersetzen, danach `python3 dev_scripts/tourmaline/pokemon_check.py`: `FEHLT` heißt, dass sie im Spiel doch gebraucht wird |
 | ein **Lied** benutzen, das nicht dabei ist | In `sound/song_table.inc` steht es als `not used: NAME`; wie es zurückkommt, steht oben in der Datei. Fehlt danach ein `voicegroup_…`, in `sound/voice_groups.inc` das `@ not used:` vor seiner Zeile entfernen |
-| in einem Skript ein **`special`** benutzen, das fehlt | Die Zeile `def_special Name` in `data/specials.inc` wieder eintragen. Meldet der Bau dann fehlende Texte, liegen sie in der Git-Historie (siehe unten) |
+| in einem Skript ein **`special`** benutzen, das fehlt | Die Zeile `def_special Name` in `data/specials.inc` wieder eintragen |
+| einen **Ruf** ändern | Regionalformen und die Formen von ETERNIA haben die Stimme des Originals (`.cryId` in den Pokémon-Daten). Die Stimmen der ganz neuen Pokémon stehen in `dev_scripts/tourmaline/new_mons/cries_voices.py`: Tabelle `VOICES` ändern, das Programm starten, `make` |
 | eigene **Rufe für Mega-Entwicklungen** | In `include/config/pokemon.h` `P_MODIFIED_MEGA_CRIES` auf `TRUE` (kostet viel Platz). Ohne sie klingt der normale Ruf |
-
-**Nach jedem neuen Pokémon** in Trainern, Raids, Totems oder wilden Begegnungen prüfen, ob seine Familie an ist:
-
-```bash
-python3 dev_scripts/tourmaline/pokemon_check.py
-```
-
-`FEHLT` heißt: Die Familie ist aus und muss auf `TRUE`. `UNNÖTIG` ist nur ein Hinweis.
 
 - **Unbenutzter Code** fällt beim Bauen von selbst weg. Wird eine Funktion oder Tabelle wieder benutzt, ist sie auch wieder dabei.
 - **Aus den Skripten entfernt** sind die Befehle für Wettbewerbe und Spielautomaten, Dialoge der Kampfzone, der Geheimbasen und der alten Leute aus Malvenfroh sowie die Anrufe der Hoenn-Trainer. Sie liegen in der Git-Historie im Commit `3f52d2df`.
 - **Die Datei** wird nicht mehr mit leeren Bytes auf 32 MB aufgefüllt.
+- **Blenden:** Wie schnell der Bildschirm schwarz oder weiß wird, steht in `src/palette.c` bei `IsWholeScreenFade`.
 
 ## 17. Die Spielregeln
 

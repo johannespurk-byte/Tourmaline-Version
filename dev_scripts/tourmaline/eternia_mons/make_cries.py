@@ -540,8 +540,8 @@ if __name__ == '__main__':
     megas = species()
     if '--list' in sys.argv:
         print('\n'.join('%s %s' % m for m in megas)); sys.exit()
-    new_cries()
+    # the voices of the new Pokemon come from new_mons/cries_voices.py
     for sp, cry in megas:
         x, r = read_wav(OUT % cry.lower())
         mega(sp, x, r, sp.endswith('_GMAX'))
-    print('cries: 17 new Pokemon,', len(megas), 'Megas')
+    print('cries:', len(megas), 'Megas')

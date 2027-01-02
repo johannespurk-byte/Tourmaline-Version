@@ -1287,7 +1287,8 @@ void TryFadeOutOldMapMusic(void)
 
 bool8 BGMusicStopped(void)
 {
-    return IsNotWaitingForBGMStop();
+    // Tourmaline: the music goes on fading out while the next map is loaded, the black screen does not wait for it
+    return TRUE;
 }
 
 void Overworld_FadeOutMapMusic(void)
