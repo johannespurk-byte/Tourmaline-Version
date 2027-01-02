@@ -2,7 +2,7 @@
   "id": "MAP_CORALIA_ISLE_NIGHT_BEACH",
   "name": "CoraliaIsle_NightBeach",
   "layout": "LAYOUT_TM_ISLAND_SOUTH",
-  "music": "MUS_TM_CORALIA_HOME",
+  "music": "MUS_TM_CORALIA_NIGHT",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_CORALIA_BEACH",
   "requires_flash": false,

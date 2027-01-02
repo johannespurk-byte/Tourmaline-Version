@@ -85,12 +85,12 @@ SONGS = {
     'victory_league': dict(ROCK, groove='march', drop='gallop', riff='long', bass='gallop', lead='strings', chords='power', second='choir', lift=2),
     'victory_aqua_magma': dict(ROCK, groove='funk', drop='latin', riff='clave', bass='funk', chords='nylon', lead='accordion', second='brass', lift=0),
     'caught': dict(ROCK, groove='drive', drop='house', riff='off', bass='octave', chords='epiano', lead='glock', second='brass', lift=2),
-    'gym': dict(ROCK, groove='march', chords='chug', second=None, drop='half', riff='chug', lift=0),
-    'poke_center': dict(SOFT, groove='soft', drop='funk', riff='off', lift=0),
-    'poke_mart': dict(SOFT, groove='dance', drop='dnb', riff='off', lift=0),
-    'sailing': dict(SOFT, groove='dance', drop='funk', riff='off', lift=2),
-    'surf': dict(SOFT, groove='none'),
-    'cycling': dict(ROCK, groove='punk', drop='dance', riff='eighth', lift=2),
+    # the three that everybody knows from HOENN. The gym: a stadium, hands and feet, the trumpet takes over
+    'gym': dict(ROCK, groove='stomp', drop='garage', riff='push', bass='synco', chords='organ', lead='trumpet', second='brass', lift=2, kit=CLAPS, tempo=1.04, vol=66),
+    # the Pokémon Center: a lazy Sunday with an electric piano, then sunshine
+    'poke_center': dict(SOFT, groove='garage', drop='house', riff='clave', bass='walk', chords='epiano', lead='glock', second='flute', lift=2, breaks=8, kit=WOOD, vol=74),
+    # the Mart: disco between the shelves
+    'poke_mart': dict(DANCE, groove='dance', drop='ska', riff='skank', bass='funk', chords='piano', lead='trumpet', second='xylo', lift=2, breaks=4, kit=CLAPS, tempo=1.03, vol=70),
 }
 
 

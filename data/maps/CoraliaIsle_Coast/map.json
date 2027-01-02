@@ -2,7 +2,7 @@
   "id": "MAP_CORALIA_ISLE_COAST",
   "name": "CoraliaIsle_Coast",
   "layout": "LAYOUT_TM_ISLAND_COAST",
-  "music": "MUS_TM_CORALIA_BEACH",
+  "music": "MUS_TM_CORALIA_COAST",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_CORALIA_COAST",
   "requires_flash": false,

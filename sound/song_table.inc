@@ -430,7 +430,7 @@ gSongTable::
 	song mus_encounter_aqua, MUSIC_PLAYER_BGM, 0
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_follow_me
 	song mus_encounter_brendan, MUSIC_PLAYER_BGM, 0
-	song mus_ever_grande, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_ever_grande
 	song mus_encounter_suspicious, MUSIC_PLAYER_BGM, 0
 	song mus_victory_aqua_magma, MUSIC_PLAYER_BGM, 0
 	song mus_cable_car, MUSIC_PLAYER_BGM, 0
@@ -734,8 +734,8 @@ gSongTable::
 	song mus_tm_coralia_beach, MUSIC_PLAYER_BGM, 0
 	song mus_tm_coralia_forest, MUSIC_PLAYER_BGM, 0
 	song mus_tm_mossgrove, MUSIC_PLAYER_BGM, 0
-	song mus_tm_grove_center, MUSIC_PLAYER_BGM, 0
-	song mus_tm_grove_mart, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_tm_grove_center
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_tm_grove_mart
 	song mus_tm_lab, MUSIC_PLAYER_BGM, 0
 	song mus_tm_blossom_woods, MUSIC_PLAYER_BGM, 0
 	song mus_tm_lighthouse, MUSIC_PLAYER_BGM, 0
@@ -749,7 +749,7 @@ gSongTable::
 	song mus_tm_mossgrove_home, MUSIC_PLAYER_BGM, 0
 	song mus_tm_palmera, MUSIC_PLAYER_BGM, 0
 	song mus_tm_palmera_home, MUSIC_PLAYER_BGM, 0
-	song mus_tm_gym, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ not used: mus_tm_gym
 	song mus_tm_raid_lobby, MUSIC_PLAYER_BGM, 0
 	song mus_tm_victory_wild, MUSIC_PLAYER_BGM, 0
 	song mus_tm_victory_trainer, MUSIC_PLAYER_BGM, 0
@@ -839,6 +839,10 @@ gSongTable::
 	song se_tm_raid_card, MUSIC_PLAYER_SE1, 1
 	song se_tm_raid_rare, MUSIC_PLAYER_SE1, 1
 	song se_tm_raid_rank, MUSIC_PLAYER_SE1, 1
+	song mus_tm_coralia_night, MUSIC_PLAYER_BGM, 0
+	song mus_tm_coralia_coast, MUSIC_PLAYER_BGM, 0
+	song mus_tm_palmera_beach, MUSIC_PLAYER_BGM, 0
+	song mus_tm_link, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

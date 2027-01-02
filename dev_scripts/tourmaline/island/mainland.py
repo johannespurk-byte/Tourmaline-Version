@@ -15,7 +15,7 @@ PC1, PC2, MART = 'Palmera_PokemonCenter_1F', 'Palmera_PokemonCenter_2F', 'Palmer
 IDS.update({BEACH: 'MAP_PALMERA_BEACH', TOWN: 'MAP_PALMERA'})
 IDS.update({n: 'MAP_PALMERA_HOUSE%d' % (i + 1) for i, n in enumerate(HOUSES)})
 IDS.update({PC1: 'MAP_PALMERA_POKEMON_CENTER_1F', PC2: 'MAP_PALMERA_POKEMON_CENTER_2F', MART: 'MAP_PALMERA_MART'})
-MUSIC_BEACH, MUSIC_TOWN = 'MUS_TM_CORALIA_BEACH', 'MUS_TM_PALMERA'
+MUSIC_BEACH, MUSIC_TOWN = 'MUS_TM_PALMERA_BEACH', 'MUS_TM_PALMERA'
 px, py = land.PIER[:2]
 LANDING = (px + 1, py + 6)                              # where the boat puts the player down
 L, C = 'LOCALID_PALMERA_BEACH_LINNEA', 'LOCALID_PALMERA_BEACH_CORVIN'
@@ -226,7 +226,7 @@ def rooms(R):
     write_map(PC1, 'LAYOUT_TM_GROVE_CENTER', [warp(7, 9, TOWN, 0), warp(6, 9, TOWN, 0), warp(12, 1, PC2, 0)], [
         obj('NURSE', 7, 2, 'FACE_DOWN', '@Nurse', local='LOCALID_PALMERA_NURSE'),
         obj('SWIMMER_F', 2, 3, 'FACE_UP', '@Swimmer'), obj('POKEFAN_F', 10, 6, 'FACE_RIGHT', '@Fan')],
-              [sign(10, 1, 'EventScript_PC')] + many([(1, 2), (2, 2)], '@Fireplace') + many([(11, 6), (12, 6), (13, 6), (11, 7)], 'Mossgrove_PokemonCenter_1F_EventScript_Planter'), music='MUS_TM_GROVE_CENTER', **INSIDE)
+              [sign(10, 1, 'EventScript_PC')] + many([(1, 2), (2, 2)], '@Fireplace') + many([(11, 6), (12, 6), (13, 6), (11, 7)], 'Mossgrove_PokemonCenter_1F_EventScript_Planter'), music='MUS_POKE_CENTER', **INSIDE)
     write_scripts(PC1, r'''
 @@_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
@@ -255,7 +255,7 @@ def rooms(R):
     write_map(MART, 'LAYOUT_TM_GROVE_MART', [warp(3, 8, TOWN, 1), warp(4, 8, TOWN, 1)], [
         obj('MART_EMPLOYEE', 1, 3, 'FACE_RIGHT', '@Clerk'), obj('TUBER_M', 5, 5, 'FACE_RIGHT', '@Tuber'), obj('GIRL_3', 9, 4, 'WANDER_UP_AND_DOWN', '@Girl', ry=1),
         obj('SCIENTIST_1', 8, 7, 'FACE_UP', '@TmFists'), obj('SCIENTIST_2', 10, 7, 'FACE_UP', '@TmMinds')],
-              many([(x, 2) for x in range(6, 12)] + [(6, 5), (7, 5), (8, 5)], '@Shelf') + many([(11, y) for y in (4, 5, 6)], '@Barrel'), music='MUS_TM_GROVE_MART', **INSIDE)
+              many([(x, 2) for x in range(6, 12)] + [(6, 5), (7, 5), (8, 5)], '@Shelf') + many([(11, y) for y in (4, 5, 6)], '@Barrel'), music='MUS_POKE_MART', **INSIDE)
     write_scripts(MART, '\n@@_MapScripts::\n\t.byte 0\n' + R.shop('Clerk', ('POKE_BALL', 'GREAT_BALL', 'NET_BALL', 'DIVE_BALL', 'POTION', 'SUPER_POTION', 'ANTIDOTE', 'PARALYZE_HEAL', 'AWAKENING', 'BURN_HEAL', 'ICE_HEAL', 'REVIVE', 'REPEL', 'SUPER_REPEL', 'ESCAPE_ROPE', 'WISHING_PIECE'))
                   .replace('@@_Text_Clerk', 'gText_HowMayIServeYou') + R.shop('TmFists', tm_shops.items(tm_shops.PALMERA_1)) + R.shop('TmMinds', tm_shops.items(tm_shops.PALMERA_2)) + talk('Tuber', 'Girl') + R.read('Shelf', 'Barrel'), [
         ('TmFists', "Claws, fists, teeth! I sell TMs for POKéMON that like to get close.", "Krallen, Fäuste, Zähne! Ich verkaufe TMs für POKéMON, die gern nah rangehen."),

@@ -772,6 +772,10 @@
 #define SE_TM_RAID_CARD             828
 #define SE_TM_RAID_RARE             829
 #define SE_TM_RAID_RANK             830
+#define MUS_TM_CORALIA_NIGHT        831
+#define MUS_TM_CORALIA_COAST        832
+#define MUS_TM_PALMERA_BEACH        833
+#define MUS_TM_LINK                 834
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

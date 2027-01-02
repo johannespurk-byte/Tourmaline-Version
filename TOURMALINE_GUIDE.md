@@ -463,7 +463,8 @@ Alle Werkzeuge liegen in `dev_scripts/tourmaline/music/`. Jedes wird **aus dem H
 | ein eigenes Kampflied schreiben | Melodie in `themes.py`, Stil in `styles.py`, dann `make_battle_music.py` |
 | alle Lieder gleich laut machen | `level.py` |
 | prüfen, ob sich zwei Lieder zu ähnlich sind | `compare.py` |
-| Musik für einen Ort, einen Sieg oder eine Fanfare | `scene_themes.py`, dann `make_scene_music.py` |
+| Musik für einen Ort, den Titel, Surfen oder Fahrrad | `place_themes.py`, dann `make_place_music.py NAME` und `level.py world` |
+| Musik für einen Sieg oder eine Fanfare | `scene_themes.py`, dann `make_scene_music.py` |
 | ein Lied anhören, ohne zu spielen | `render.py` |
 | eigene Instrumente | `samples.py` |
 | Töne für Cursor, Text und Menüs | `ui_sounds.py` |
@@ -483,6 +484,31 @@ Jedes Lied hat einen Namen wie `MUS_TM_VS_ACE` oder `MUS_VS_RIVAL`. Alle stehen 
 | in einer Szene | im Skript `playbgm MUS_TM_NIGHTMARE, FALSE`, danach `fadedefaultbgm` |
 
 Ohne eigene Angabe entscheidet `GetBattleBGM` in `src/pokemon.c`. Remix und neues Thema wechseln sich bei normalen Trainern und wilden Pokémon ab (`Tourmaline_PlaysRemix` in `src/tourmaline/battle_music.c`): Ein Trainer hat immer dasselbe Lied, bei wilden Pokémon entscheidet der Zufall.
+
+### Die Musik der Welt
+
+Jeder Ort hat ein eigenes Stück mit eigenem Takt und eigenen Instrumenten. **Pokémon-Center, Markt und Arena sind Remixe der Hoenn-Themen** (`MUS_POKE_CENTER`, `MUS_POKE_MART`, `MUS_GYM`).
+
+Durch alles zieht sich das **Turmalin-Motiv** (sol la DO, mi re): Es eröffnet den Titel, gehört zu INSEL CORALIA, klingt in den Häusern als Spieluhr, schaut bei der Überfahrt zurück, geht im Albtraum schief und strahlt vom befreiten Leuchtturm. Auch der Orden erklingt damit.
+
+| Ort | Lied | Charakter |
+|---|---|---|
+| Titel | `MUS_TITLE` | Hörner, Pauken, großes Orchester |
+| INSEL CORALIA / Häuser | `MUS_TM_CORALIA`, `_HOME` | Flöte und Harfe / Spieluhr im Walzertakt |
+| Strände von CORALIA | `MUS_TM_CORALIA_BEACH` | Steel-Band |
+| der letzte Abend | `MUS_TM_CORALIA_NIGHT` | Gitarre am Feuer |
+| LEUCHTTURMWEG | `MUS_TM_CORALIA_COAST` | Seemannslied |
+| INSELPFAD | `MUS_TM_CORALIA_FOREST` | Wanderlied mit Trompete |
+| MOOSHAIN / Häuser | `MUS_TM_MOSSGROVE`, `_HOME` | Polka zum Erntefest / derselbe Tanz, müde am Ofen |
+| BLÜTENWALD | `MUS_TM_BLOSSOM_WOODS` | fünf Schläge, Bambusflöte |
+| LABOR | `MUS_TM_LAB` | Synthesizer und Glas |
+| LEUCHTTURM | `MUS_TM_LIGHTHOUSE`, `_DAY` | Uhrwerk in Moll / das Motiv in Dur |
+| PALMERA-STRAND | `MUS_TM_PALMERA_BEACH` | Reggae |
+| PALMERA / Häuser | `MUS_TM_PALMERA`, `_HOME` | Bossa nova |
+| vor einem Raid | `MUS_TM_RAID_LOBBY` | Taiko und Bass |
+| Räume für zwei Spieler | `MUS_TM_LINK` | Konsolen-Pop |
+
+Ein Ort sieht in `place_themes.py` so aus wie ein Kampflied (nächste Abschnitte), dazu kommen zwei Buchstaben für `form`: `k` ist die Begleitung (`comp`, gespielt von `comp_v`), `r` die Hand-Trommeln (`perc`).
 
 ### Die Remixe
 
@@ -931,7 +957,7 @@ Tippfehler meldet `make` mit der Zeile. Der Code dazu: `tools/trainerproc/main.c
 5. **Steg am Südstrand:** Abschied von MAMA und PAPA, danach der Kampf gegen CORVIN.
 6. **Überfahrt:** Das Boot fährt auf der Karte nach unten rechts. Ab dann geht es jederzeit hin und zurück.
 
-**Für Entwickler:** Den Stand merkt sich `VAR_CORALIA_TOWER` (0 bis 16, erklärt in `lighthouse.py` und `finale.py`). Geschichte und Texte stehen in `dev_scripts/tourmaline/island/lighthouse.py` und `finale.py`, die Räume malt `lighthouse_rooms.py`, Spiegel und Signale rechnet `src/tourmaline/lighthouse.c`. Die Musik kommt aus `dev_scripts/tourmaline/music/scene_themes.py`.
+**Für Entwickler:** Den Stand merkt sich `VAR_CORALIA_TOWER` (0 bis 16, erklärt in `lighthouse.py` und `finale.py`). Geschichte und Texte stehen in `dev_scripts/tourmaline/island/lighthouse.py` und `finale.py`, die Räume malt `lighthouse_rooms.py`, Spiegel und Signale rechnet `src/tourmaline/lighthouse.c`. Die Musik kommt aus `dev_scripts/tourmaline/music/place_themes.py`.
 
 Der letzte Abend steht in `stories.py` und zählt mit `VAR_CORALIA_NIGHT` (0 Fest, 1 Traum, 2 aufgewacht, 3 am Steg, 4 CORVIN besiegt). Er spielt auf einer eigenen Karte, `CoraliaIsle_NightBeach`: dieselbe Landschaft wie der Südstrand, aber dort ist immer Nacht (`Tourmaline_IsAlwaysNight`). In `stories.py` stehen auch das LOGBUCH, ENECO, das KRABBY-RENNEN und RABAN.
 

@@ -662,5 +662,5 @@ def write_night(R):
     for c in (ENTRY, SEAT):
         if c not in R.far:
             R.problems.append('%s: the player at %s' % (NIGHT, c))
-    write_map(NIGHT, layout, [], people, [sign(x, y - y0, '@Fire') for x in (fx - 1, fx, fx + 1) for y in (fy - 1, fy)], True, 'MUS_TM_CORALIA_HOME', 'MAPSEC_CORALIA_BEACH', 'ROUTE')
+    write_map(NIGHT, layout, [], people, [sign(x, y - y0, '@Fire') for x in (fx - 1, fx, fx + 1) for y in (fy - 1, fy)], True, 'MUS_TM_CORALIA_NIGHT', 'MAPSEC_CORALIA_BEACH', 'ROUTE')
     write_scripts(NIGHT, night_code(y0) + lab_().movements(), NIGHT_TEXTS)

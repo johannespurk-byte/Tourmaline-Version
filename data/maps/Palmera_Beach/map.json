@@ -2,7 +2,7 @@
   "id": "MAP_PALMERA_BEACH",
   "name": "Palmera_Beach",
   "layout": "LAYOUT_TM_PALMERA_BEACH",
-  "music": "MUS_TM_CORALIA_BEACH",
+  "music": "MUS_TM_PALMERA_BEACH",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_PALMERA_BEACH",
   "requires_flash": false,

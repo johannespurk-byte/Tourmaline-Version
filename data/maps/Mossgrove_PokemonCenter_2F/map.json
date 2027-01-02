@@ -2,7 +2,7 @@
   "id": "MAP_MOSSGROVE_POKEMON_CENTER_2F",
   "name": "Mossgrove_PokemonCenter_2F",
   "layout": "LAYOUT_POKEMON_CENTER_2F",
-  "music": "MUS_TM_GROVE_CENTER",
+  "music": "MUS_POKE_CENTER",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MOSSGROVE",
   "requires_flash": false,

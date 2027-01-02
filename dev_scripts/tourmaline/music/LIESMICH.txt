@@ -5,8 +5,10 @@ Alles aus dem Hauptordner des Spiels starten.
   themes.py              Melodien aller Kampf- und Begegnungs-Themen (Kopf der Datei: so schreibt man eine Melodie)
   arranger.py            macht aus einer Melodie ein ganzes Stück: Akkorde, Intro, Bass, Gitarre, Schlagzeug, Gegenstimmen
   make_battle_music.py   schreibt die Kampf- und Begegnungs-Themen; nur eines: make_battle_music.py trainer
-  scene_themes.py        Melodien für Orte, Siege und Fanfaren
-  make_scene_music.py    schreibt sie, dazu die Musik der Entwicklung; trägt die Länge der Fanfaren in src/sound.c ein
+  place_themes.py        Melodien der Welt: Titel, Orte, Häuser, Wege, Surfen, Fahrrad. Oben steht, wo das Turmalin-Motiv vorkommt
+  make_place_music.py    schreibt sie; nur eines: make_place_music.py palmera
+  scene_themes.py        Melodien für Siege, Fanfaren und die Entwicklung
+  make_scene_music.py    schreibt sie; trägt die Länge der Fanfaren in src/sound.c ein (nur die Fanfaren: make_scene_music.py fanfares)
   make_remixes.py        Remixe; die unveränderten Vorlagen liegen in emerald/. Aufbau: erste Runde, ruhiger Teil, Trommelwirbel, Drop.
                          Nur einen neu machen: make_remixes.py vs_rival. Alle Einstellungen stehen oben in der Datei
   check_songs.py         findet Lieder, die das Spiel spielen will, die aber nicht in der ROM sind (sie wären stumm)

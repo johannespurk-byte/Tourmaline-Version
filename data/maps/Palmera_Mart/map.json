@@ -2,7 +2,7 @@
   "id": "MAP_PALMERA_MART",
   "name": "Palmera_Mart",
   "layout": "LAYOUT_TM_GROVE_MART",
-  "music": "MUS_TM_GROVE_MART",
+  "music": "MUS_POKE_MART",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_PALMERA",
   "requires_flash": false,

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tourmaline: makes all battle, encounter and victory songs equally loud. Renders every song, measures it and writes its -V number to
-   volumes.json (songs.py reads it) and to midi.cfg.   python3 dev_scripts/tourmaline/music/level.py [songs ...]"""
+   volumes.json (songs.py reads it) and to midi.cfg.   python3 dev_scripts/tourmaline/music/level.py [songs ... | world]"""
 import json
 import os
 import re
@@ -13,6 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 CFG = 'sound/songs/midi/midi.cfg'
 GOAL = .145
+WORLD = .105      # places, houses, riding: a little quieter than a battle
 
 
 def measure(song):
@@ -29,8 +30,10 @@ def measure(song):
 
 def main():
     cfg = open(CFG).read()
+    from place_themes import PLACES
+    world = {s.get('name', 'mus_tm_' + n) for n, s in PLACES.items() if not s.get('loud')} | {'mus_poke_center', 'mus_poke_mart', 'mus_gym'}
     have = re.findall(r'^\tsong (\w+)', open('sound/song_table.inc').read(), re.M)
-    songs = sys.argv[1:] or [s for s in have if re.match(r'mus_(tm_vs|tm_enc|tm_victory|vs_|encounter_|victory_|caught$)', s) and re.search(r'^%s\.mid:' % s, cfg, re.M)]
+    songs = sorted(world | {'mus_title', 'mus_tm_raid_lobby'}) if sys.argv[1:] == ['world'] else sys.argv[1:] or [s for s in have if re.match(r'mus_(tm_vs|tm_enc|tm_victory|vs_|encounter_|victory_|caught$)', s) and re.search(r'^%s\.mid:' % s, cfg, re.M)]
     p = HERE + '/volumes.json'
     vol = json.load(open(p)) if os.path.exists(p) else {}
     with Pool(4) as pool:
@@ -39,7 +42,8 @@ def main():
                 print(song, 'cannot be rendered:', peak)
                 continue
             old = int(re.search(r'^%s\.mid:.*-V(\d+)' % song, cfg, re.M)[1])
-            new = max(36, min(120, round(old * (GOAL / max(rms, .01)) ** .85)))
+            goal = WORLD if song in world else GOAL
+            new = max(36, min(120, round(old * (goal / max(rms, .01)) ** .85)))
             vol[song] = new
             cfg = re.sub(r'(?m)^(%s\.mid:.*-V)\d+' % song, lambda m: m[1] + '%03d' % new, cfg)
             if abs(new - old) > 12:

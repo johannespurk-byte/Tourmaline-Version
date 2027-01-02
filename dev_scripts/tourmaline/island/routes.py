@@ -538,7 +538,7 @@ outdoor(COAST, [
     ball(104, 88, 'ITEM_MYSTIC_WATER', 'FLAG_ITEM_CORALIA_COAST_MYSTIC_WATER')], [
     sign(*mw.LIGHT_DOOR, '@Door'), sign(*S['dunes'], '@SignDunes'), sign(*S['lighthouse'], '@SignLighthouse'), hidden(94, 92, 'ITEM_HEART_SCALE', 'FLAG_HIDDEN_ITEM_CORALIA_COAST_HEART_SCALE')] +
     many([(x, y) for x in (88, 89, 90) for y in (91, 92)], '@TidePool') + many([(x, y) for x in (96, 97, 98) for y in (88, 89)], '@Boat'),
-    [warp(*mw.LIGHT_DOOR, lighthouse.HALL_, 0)], section='MAPSEC_CORALIA_COAST', music=BEACH_MUSIC)
+    [warp(*mw.LIGHT_DOOR, lighthouse.HALL_, 0)], section='MAPSEC_CORALIA_COAST', music='MUS_TM_CORALIA_COAST')
 write_scripts(COAST, r'''
 @@_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
@@ -703,7 +703,7 @@ INSIDE = dict(section='MAPSEC_MOSSGROVE')
 write_map(PC1, 'LAYOUT_TM_GROVE_CENTER', [warp(7, 9, GROVE, 0), warp(6, 9, GROVE, 0), warp(12, 1, PC2, 0)], [
     obj('NURSE', 7, 2, 'FACE_DOWN', '@Nurse', local='LOCALID_MOSSGROVE_NURSE'),
     obj('HIKER', 2, 3, 'FACE_UP', '@Hiker'), obj('TWIN', 10, 6, 'FACE_RIGHT', '@Twin')],
-          [sign(10, 1, 'EventScript_PC')] + many([(1, 2), (2, 2)], '@Fireplace') + many([(11, 6), (12, 6), (13, 6), (11, 7)], '@Planter'), music='MUS_TM_GROVE_CENTER', **INSIDE)
+          [sign(10, 1, 'EventScript_PC')] + many([(1, 2), (2, 2)], '@Fireplace') + many([(11, 6), (12, 6), (13, 6), (11, 7)], '@Planter'), music='MUS_POKE_CENTER', **INSIDE)
 write_scripts(PC1, r'''
 @@_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, @@_OnTransition
@@ -739,7 +739,7 @@ write_scripts(PC2, r'''
 ''', [])
 write_map(MART, 'LAYOUT_TM_GROVE_MART', [warp(3, 8, GROVE, 1), warp(4, 8, GROVE, 1)], [
     obj('MART_EMPLOYEE', 1, 3, 'FACE_RIGHT', '@Clerk'), obj('CAMPER', 5, 5, 'FACE_RIGHT', '@Camper'), obj('WOMAN_5', 9, 4, 'WANDER_UP_AND_DOWN', '@Woman', ry=1), obj('SCIENTIST_1', 8, 7, 'FACE_UP', '@TmSeller')],
-          many([(x, 2) for x in range(6, 12)] + [(6, 5), (7, 5), (8, 5)], '@Shelf') + many([(11, y) for y in (4, 5, 6)], '@Barrel'), music='MUS_TM_GROVE_MART', **INSIDE)
+          many([(x, 2) for x in range(6, 12)] + [(6, 5), (7, 5), (8, 5)], '@Shelf') + many([(11, y) for y in (4, 5, 6)], '@Barrel'), music='MUS_POKE_MART', **INSIDE)
 write_scripts(MART, '\n@@_MapScripts::\n\t.byte 0\n' + shop('Clerk', ('POKE_BALL', 'GREAT_BALL', 'NEST_BALL', 'POTION', 'SUPER_POTION', 'ANTIDOTE', 'PARALYZE_HEAL', 'AWAKENING', 'BURN_HEAL', 'REPEL', 'ESCAPE_ROPE', 'WISHING_PIECE'))
               .replace('@@_Text_Clerk', 'gText_HowMayIServeYou') + shop('TmSeller', tm_shops.items(tm_shops.MOSSGROVE)) + present('Camper', 'FLAG_RECEIVED_MOSSGROVE_REPEL', 'ITEM_REPEL', 2) + talk('Woman') + read('Shelf') + quests.found('Barrel', 1), quests.MART_TEXTS + [
     ('TmSeller', "TMs! One disc, and your whole team learns the trick. They never break, either!", "TMs! Eine Scheibe, und dein ganzes Team lernt den Trick. Kaputt gehen sie auch nie!"),

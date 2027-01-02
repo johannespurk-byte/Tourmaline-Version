@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tourmaline: writes the music of the maps, the victories, the fanfares and the evolution (scene_themes.py). Run from the main folder."""
+"""Tourmaline: writes the victories, the fanfares and the evolution (scene_themes.py). The places: make_place_music.py. Run from the main folder."""
 import os
 import re
 import sys
@@ -84,74 +84,6 @@ class Scene(Theme):
                 for k in (4, 8):
                     for x in tn[:2]:
                         T.note(self.t(at + i, k), x, 3 * S, vel - (0 if k == 4 else 10))
-
-    def map(self):
-        s = self.s
-        A, B = s['A'], s['B']
-        cA, cB = self.harmonise(A, False, None), self.harmonise(B, False, 'dom')
-        self.chords = (cA, cB)
-        T = self.tr
-        for n, v in (('lead', 112), ('second', 82), ('answer', 72), ('guitar', 80), ('pad', 56), ('bass', 96), ('drums', 74), ('sq1', 34), ('sq2', 30)):
-            T[n].cc(0, 7, v)
-        lead, lead2 = s['lead'], s.get('lead2', s['lead'])
-        T['guitar'].program(0, P[s['comp_v']])
-        T['answer'].program(0, P[s['answer']])
-        T['second'].program(0, P[s['second']])
-        tonic = cA[0]
-        dom = ((7, 'M'),) * 2
-        self.sea = []
-
-        def waves(n):
-            if s.get('sea'):
-                for b in range(0, n, 2):
-                    T['hits'].note(self.t(b), 60, 2 * self.bar - 3, 88)
-        T['hits'].program(0, 122)
-        T['hits'].cc(0, 7, 84)
-        # two bars: the accompaniment alone
-        self.comp(s['comp'], [tonic, dom], 74)
-        self.bassline([tonic, dom], s['walk'], 92, following=0)
-        self.perc(s['perc'], 2)
-        self.answers('answer', ['r:%d' % self.nb] * 2 if False else ['5:%d' % self.nb, '9:%d' % self.nb], [tonic, dom], 74, low=67)
-        waves(2)
-        self.b += 2
-        loop = self.b
-
-        def part(tune, ch, prog, second=None, full=False, follow=None, answers=True, third=True, up=0):
-            n = len(tune)
-            self.comp(s['comp'], ch, 80)
-            self.bassline(ch, s['walk'], 96, following=follow)
-            self.perc(s['perc'], n, fill=full)
-            waves(n)
-            self.tune('lead', tune, 100, prog=prog, up=up)
-            if second:
-                self.tune('second', tune, 88, prog=second, third=third, up=0 if third else -12)
-            else:
-                self.tune('sq1', tune, 74, gate=.6, delay=E)
-            if answers:
-                self.answers('answer', tune, ch, 78, low=64)
-            self.pads('pad', ch, 70 if full else 58)
-            self.b += n
-        lb = s.get('lift', 0)
-        part(A, cA, lead, follow=cA[0][0])
-        part(A, cA, lead2, second=s['second'], full=True, follow=cB[0][0])
-        part(B, cB, lead, second='strings' if s['second'] != 'strings' else 'horn', third=False, follow=cB[0][0])
-        self.shift = lb
-        self.arps('sq2', cB, 70)
-        part(B, cB, lead2, second=s['second'], full=True, follow=cA[0][0])
-        self.shift = 0
-        # the first tune once more, two instruments an octave apart
-        self.tune('second', A, 84, prog=lead2, up=-12)
-        part(A, cA, lead, follow=cA[0][0], full=True)
-        # two bars to breathe
-        self.comp(s['comp'], [cA[0], dom], 74)
-        self.bassline([cA[0], dom], s['walk'], 92, following=cA[0][0])
-        self.perc(s['perc'], 2, fill=True)
-        self.answers('answer', ['5:%d' % self.nb, '9:%d' % self.nb], [cA[0], dom], 74, low=67)
-        self.pads('pad', [cA[0], dom], 60)
-        waves(2)
-        self.b += 2
-        T['lead'].program(0, P[lead])
-        self.write(loop)
 
     def fanfare(self):
         s = self.s
@@ -252,24 +184,18 @@ def evolution():
 
 
 def main():
-    only = sys.argv[1:]  # 'victory': only the songs after a battle
+    only = sys.argv[1:]  # 'victory': only the songs after a battle, 'fanfares': only those
     names = []
-    for n, s in st.MAPS.items() if 'victory' not in only else ():
-        names.append('mus_tm_' + n)
-        x = Scene(names[-1], dict(s, guitar=s['comp_v'], bass='fretless'))
-        x.map()
-        print('%-16s' % n, '  '.join(' '.join('%d%s' % p[0] for p in c) for c in x.chords))
-    if names:
-        register(names, '-E -R50 -G_tourmaline_v5 -V092')
-    names = []
-    for n, s in st.VICTORY.items():
+    for n, s in st.VICTORY.items() if 'fanfares' not in only else ():
         names.append('mus_tm_victory_' + n)
         Song(names[-1], s).victory()
-    register(names, '-E -R50 -G_tourmaline_v5 -V052')
+    if names:
+        register(names, '-E -R50 -G_tourmaline_v5 -V052')
     if 'victory' in only:
         return
-    evolution()
-    register(['mus_evolution', 'mus_evolution_intro'], '-E -R50 -G_tourmaline_v5 -V056')
+    if 'fanfares' not in only:
+        evolution()
+        register(['mus_evolution', 'mus_evolution_intro'], '-E -R50 -G_tourmaline_v5 -V056')
     # fanfares: their length in frames goes into sound.c
     p = 'src/sound.c'
     c = open(p).read()

@@ -119,14 +119,16 @@ def main():
     here, tmp = 'sound/songs/midi/', None
     names = sorted(os.path.basename(f) for pat in ('mus_tm_vs_*', 'mus_tm_enc_*', 'mus_tm_victory_*', 'mus_vs_*', 'mus_encounter_*', 'mus_victory_*') for f in glob.glob(here + pat + '.mid'))
     songs = re.findall(r'^\tsong (\w+)', open('sound/song_table.inc').read(), re.M)
-    names = [n for n in names if n[:-4] in songs]
+    from place_themes import PLACES
+    world = [x.get('name', 'mus_tm_' + n) + '.mid' for n, x in PLACES.items()] + ['mus_gym.mid', 'mus_poke_center.mid', 'mus_poke_mart.mid']
+    names = [n for n in names + world if n[:-4] in songs]
     if len(sys.argv) > 1:
         tmp = tempfile.mkdtemp()
         for n in names:
             open(tmp + '/' + n, 'wb').write(subprocess.run(['git', 'show', '%s:%s%s' % (sys.argv[1], here, n)], capture_output=True).stdout)
         here = tmp + '/'
     f = {n: features(here + n) for n in names}
-    for title, group in (('battle', [n for n in names if '_vs_' in n]), ('encounter', [n for n in names if 'enc' in n]), ('victory', [n for n in names if 'victory' in n])):
+    for title, group in (('world', world), ('battle', [n for n in names if '_vs_' in n]), ('encounter', [n for n in names if 'enc' in n]), ('victory', [n for n in names if 'victory' in n])):
         v = sorted(((alike(f[a], f[b]), a[4:-4], b[4:-4]) for a, b in itertools.combinations(group, 2)), reverse=True)
         x = np.array([y[0] for y in v])
         print('%-9s %3d songs: %.0f on average, %d of %d pairs above 75' % (title, len(group), x.mean(), (x > 75).sum(), len(x)))
