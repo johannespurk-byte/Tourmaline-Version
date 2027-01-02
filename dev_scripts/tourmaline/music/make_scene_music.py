@@ -7,6 +7,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from arranger import *  # noqa: E402,F403
 from arranger import Theme, BASSES, IV, P, E, S, TPQ  # noqa: E402
+from forms import Song  # noqa: E402
 from songs import register  # noqa: E402
 import scene_themes as st  # noqa: E402
 
@@ -152,50 +153,6 @@ class Scene(Theme):
         T['lead'].program(0, P[lead])
         self.write(loop)
 
-    def victory(self):
-        s = self.s
-        A, F = s['A'], s['F']
-        cA = self.harmonise(A, True, 'dom')
-        cA[-1] = (cA[-1][0], (7, 'M'))
-        T = self.tr
-        D = T['drums']
-        cF = [((0, 'M'), (5, 'M')), ((0, 'M'), (0, 'M'))]
-        # two bars of triumph
-        self.tune('lead', F, 118)
-        self.tune('second', F, 104, third=True)
-        self.tune('sq1', F, 96)
-        self.tune('answer', F, 100, up=-12)
-        T['hits'].program(0, P['hit'])
-        for b in (0, 1):
-            for k in (0, 8) if b == 0 else (0,):
-                r = cF[b][k // 8][0]
-                T['bass'].note(self.t(b, k), self.near(r, 33), 6 * S if b == 0 else 12 * S, 112)
-                T['guitar'].note(self.t(b, k), self.near(r, 43), 6 * S if b == 0 else 12 * S, 100)
-                T['hits'].note(self.t(b, k), self.near(r, 53), 6 * S, 104)
-                D.note(self.t(b, k), CRASH, 8 * S, 108)
-                D.note(self.t(b, k), KICK, S, 116)
-        self.pads('pad', cF, 92)
-        for i in range(8, 16):
-            D.note(self.t(0, i), SNARE, S, 64 + 6 * (i - 8))
-            D.note(self.t(1, i), SNARE if i < 12 else TOMS[i - 11], S, 60 + 7 * (i - 8))
-        self.b = 2
-        T['hits'].program(self.t(), P['timp'])
-        n = len(A)
-        self.perc(s['perc'], n, fill=True, vel=.95)
-        self.bassline(cA, s['walk'], 104, following=0)
-        self.riff(cA, s.get('riff', 'off' if s.get('guitar') != 'power' else 'sync'), 84)
-        self.tune('lead', A, 110)
-        self.tune('sq1', A, 84, gate=.6)
-        self.b += 4
-        self.tune('second', A[4:], 98, third=True)
-        self.b -= 4
-        self.answers('answer', A, cA, 92)
-        self.arps('sq2', cA, 74)
-        self.pads('pad', cA, 78)
-        self.hits(cA, 'X.......x.......', 96)
-        self.b += n
-        self.write(2)
-
     def fanfare(self):
         s = self.s
         mel, total = melody(s['T'])
@@ -295,18 +252,22 @@ def evolution():
 
 
 def main():
+    only = sys.argv[1:]  # 'victory': only the songs after a battle
     names = []
-    for n, s in st.MAPS.items():
+    for n, s in st.MAPS.items() if 'victory' not in only else ():
         names.append('mus_tm_' + n)
         x = Scene(names[-1], dict(s, guitar=s['comp_v'], bass='fretless'))
         x.map()
         print('%-16s' % n, '  '.join(' '.join('%d%s' % p[0] for p in c) for c in x.chords))
-    register(names, '-E -R50 -G_tourmaline_v5 -V092')
+    if names:
+        register(names, '-E -R50 -G_tourmaline_v5 -V092')
     names = []
     for n, s in st.VICTORY.items():
         names.append('mus_tm_victory_' + n)
-        Scene(names[-1], dict(dict(guitar='epiano', guitar_vol=60), **s)).victory()
+        Song(names[-1], s).victory()
     register(names, '-E -R50 -G_tourmaline_v5 -V052')
+    if 'victory' in only:
+        return
     evolution()
     register(['mus_evolution', 'mus_evolution_intro'], '-E -R50 -G_tourmaline_v5 -V056')
     # fanfares: their length in frames goes into sound.c

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Tourmaline: writes all battle and encounter themes (themes.py) with the arranger. Run from the main folder of the game."""
+"""Tourmaline: writes all battle and encounter themes: the tunes of themes.py in the styles of styles.py. Run from the main folder of the game."""
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from arranger import Theme, write_voices  # noqa: E402
+from arranger import write_voices  # noqa: E402
+from forms import Song  # noqa: E402
+from styles import style  # noqa: E402
 import themes  # noqa: E402
 
 
@@ -17,7 +19,7 @@ def main():
     for name, spec in {**themes.THEMES, **guests}.items():
         names.append('mus_tm_vs_' + name)
         if not only or name in only:
-            t = Theme(names[-1], spec)
+            t = Song(names[-1], style(name, spec))
             t.build()
             if only:
                 q = lambda c: ' '.join('%d%s' % x for p in c for x in (p if p[0] != p[1] else p[:1]))
@@ -25,7 +27,7 @@ def main():
     for name, spec in {**{n: dict(themes.THEMES[n], **s) for n, s in themes.ENCOUNTERS.items()}, **enc}.items():
         names.append('mus_tm_enc_' + name)
         if not only or name in only:
-            Theme(names[-1], spec).encounter()
+            Song(names[-1], style(name, spec)).encounter()
     register(names, '-E -R50 -G_tourmaline_v5 -V068')
     print(len(names), 'battle and encounter themes')
 

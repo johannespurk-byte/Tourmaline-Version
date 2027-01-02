@@ -440,7 +440,9 @@ Alle Werkzeuge liegen in `dev_scripts/tourmaline/music/`. Jedes wird **aus dem H
 | Ich möchte … | Werkzeug |
 |---|---|
 | ein altes Lied remixen | `make_remixes.py` |
-| ein eigenes Kampflied schreiben | `themes.py`, dann `make_battle_music.py` |
+| ein eigenes Kampflied schreiben | Melodie in `themes.py`, Stil in `styles.py`, dann `make_battle_music.py` |
+| alle Lieder gleich laut machen | `level.py` |
+| prüfen, ob sich zwei Lieder zu ähnlich sind | `compare.py` |
 | Musik für einen Ort, einen Sieg oder eine Fanfare | `scene_themes.py`, dann `make_scene_music.py` |
 | ein Lied anhören, ohne zu spielen | `render.py` |
 | eigene Instrumente | `samples.py` |
@@ -487,6 +489,9 @@ Ein Remix nimmt das Original unverändert aus `music/emerald/` und baut daraus e
 | `breaks` | höchstens so viele Takte ruhiger Teil | 0 = keiner |
 | `chords` | wer den Bass begleitet | `power`, `chug`, `saw`, `epiano`, `None` |
 | `second` | wer die zweite Stimme spielt | `brass`, `saw`, `None` |
+| `lead` | wer die Melodie im Drop übernimmt | jedes Instrument aus `P` in `arranger.py`, z. B. `flute`, `koto`, `piano` |
+| `bass` | neuer Bass im Drop | ein Name aus `BASSES` in `arranger.py` oder `forms.py` |
+| `kit` | andere Trommeln | `CLAPS` (Klatschen), `WOOD` (Tamburin) |
 | `tempo` | Geschwindigkeit | 1.05 = 5 % schneller |
 | `vol` | Lautstärke | ROCK 66, SOFT 74, höchstens 127 |
 
@@ -527,6 +532,29 @@ In `themes.py` ist ein Lied ein Steckbrief und eine Melodie. Ein Eintrag pro Tak
 - `mode`: `aeolian` klingt traurig oder kämpferisch, `major` fröhlich, `phrygian` bedrohlich, `mixolydian` heldenhaft.
 - Akkorde, Bass, Gitarre, Schlagzeug und Intro findet `arranger.py` selbst.
 - `python3 dev_scripts/tourmaline/music/make_battle_music.py trainer` schreibt das Lied und trägt es überall ein. Aus dem Namen `mein_lied` wird `MUS_TM_VS_MEIN_LIED`.
+
+### Der Stil eines Kampflieds
+
+Die Melodie allein macht noch kein eigenes Lied. In `styles.py` hat jedes Thema eine Zeile, die sagt, **wie** es gespielt wird:
+
+```python
+'double': dict(key='G', mode='harmonic', bpm=132, intro='count', turn='stop',
+    form=['A dbga', '? dbgc', 'B dbg2p', 'A dbg2at'], drums='latin', bass_a='tango',
+    lead='accordion', lead_b='trumpet', guitar='nylon', ...),
+```
+
+| Wort | Bedeutung | Beispiele |
+|---|---|---|
+| `bpm`, `bar` | Tempo und Achtel pro Takt | `bar=6` Walzer, `7` Siebenertakt, `10` Fünfertakt, `12` Zwölfachtel |
+| `intro` | der Anfang | `riff`, `taiko`, `solo`, `bells`, `riser`, `crash`, `count`, `chip`, `choir`, `call`, `fanfare`, `alarm` |
+| `form` | die Abschnitte nacheinander | `'A dbg2a'`: Melodie A mit Schlagzeug, Bass, Gitarre, zweiter Stimme, Antworten; `'! dbg'` ist ein Solo |
+| `ost` | das eigene Riff | eine Zeile wie in der Melodie |
+| `turn` | der Weg zurück zum Anfang | `stop`, `drums`, `riser`, `breath`, `run`, `none` |
+| `lead`, `lead_b`, `second`, `answer`, `guitar` | wer spielt | jedes Instrument aus `P` in `arranger.py` |
+
+Alle Buchstaben für `form` stehen oben in `forms.py`. Danach `make_battle_music.py NAME`, dann `level.py mus_tm_vs_NAME` für die Lautstärke. `compare.py` zeigt die ähnlichsten Paare. Über 75 würde man zwei Lieder verwechseln.
+
+Die Siegeslieder stehen in `scene_themes.py` unter `VICTORY` und benutzen dieselben Wörter. Nur diese neu machen: `make_scene_music.py victory`.
 
 ### Was die Hardware vorgibt
 

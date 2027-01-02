@@ -1,11 +1,11 @@
 voice_group remix_encounter_elite_four
 	voice_keysplit_all voicegroup_tm_drumset
-	voice_directsound 60, 0, DirectSoundWaveData_tm_i_power, 255, 253, 200, 150
+	voice_directsound 60, 0, DirectSoundWaveData_classical_choir_voice_ahhs, 255, 0, 255, 0
 	voice_directsound 60, 0, DirectSoundWaveData_tm_i_chug, 255, 0, 255, 120
-	voice_directsound 60, 0, DirectSoundWaveData_tm_i_saw, 255, 251, 190, 130
-	voice_directsound 60, 0, DirectSoundWaveData_tm_i_brass, 200, 251, 200, 140
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_church_organ3_high, 255, 76, 154, 188
 	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_detuned_ep1_high, 255, 252, 60, 165
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_directsound 60, 0, DirectSoundWaveData_tm_i_power, 255, 253, 200, 150
+	voice_directsound 60, 0, DirectSoundWaveData_tm_i_bass, 255, 250, 190, 120
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0

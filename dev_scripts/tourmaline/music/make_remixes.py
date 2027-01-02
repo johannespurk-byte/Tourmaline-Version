@@ -13,13 +13,24 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, '..'))
 from render import parse  # noqa: E402
-from arranger import GROOVES, RIFFS, KICK, SNARE, HAT, OHAT, CRASH  # noqa: E402
+import forms  # noqa: E402,F401  (more grooves, riffs and basses)
+from arranger import BASSES, GROOVES, RIFFS, KICK, SNARE, HAT, OHAT, CRASH  # noqa: E402
 from songs import register  # noqa: E402
 
 FILLER = 'voice_square_1 60, 0, 0, 2, 0, 0, 15, 0'
 DS = '\tvoice_directsound 60, 0, DirectSoundWaveData_%s, %s'
 NEW = {'power': DS % ('tm_i_power', '255, 253, 200, 150'), 'chug': DS % ('tm_i_chug', '255, 0, 255, 120'), 'saw': DS % ('tm_i_saw', '255, 251, 190, 130'),
        'brass': DS % ('tm_i_brass', '200, 251, 200, 140'), 'epiano': DS % ('sd90_classical_detuned_ep1_high', '255, 252, 60, 165')}
+
+
+def more_voices():
+    """every instrument of the battle themes can play in a remix, too"""
+    from arranger import P
+    v = [l for l in open('sound/voicegroups/tourmaline_v5.inc').read().split('\n')[1:] if 'voice_' in l]
+    for n, k in P.items():
+        if n not in NEW and n not in ('drums', 'bass', 'noise') and k < len(v):
+            NEW[n] = v[k].rstrip()
+
 BASS = DS % ('tm_i_bass', '255, 250, 190, 120')
 # What a song may say (all in SONGS; a kind gives the defaults):
 #   chords  power / chug / saw / epiano, None = nothing     who follows the bass
@@ -27,48 +38,53 @@ BASS = DS % ('tm_i_bass', '255, 250, 190, 120')
 #   groove  a name from GROOVES in arranger.py              drums of the first round
 #   drop    the same, for the second round                  riff: a name from RIFFS in arranger.py for the chords there
 #   lift    semitones the drop is higher (0 = same key)     breaks: bars of the quiet part at most (0 = none)
+#   lead    who plays the melody in the second round (any name from P in arranger.py), without it the instrument of the original
+#   bass    a name from BASSES in arranger.py / forms.py: the bass of the second round is written anew over the chords
+#   kit     other drums for the whole remix: {SNARE: 39} claps instead of the snare
 #   instruments  the voice group of the original (sound/voicegroups/), only needed for songs that are not from Emerald
 #   tempo   1.05 = 5 % faster                               vol: loudness of the song, at most 127
 ROCK = dict(chords='power', second='brass', groove='drive', drop='gallop', riff='stabs', lift=2, breaks=8, vol=66)
 DANCE = dict(chords='saw', second='saw', groove='dance', drop='dnb', riff='off', lift=2, breaks=8, vol=66)
 SOFT = dict(chords='epiano', second=None, groove='funk', drop='dance', riff='off', lift=0, breaks=4, vol=74)
+CLAPS, WOOD = {SNARE: 39}, {HAT: 54}
 SONGS = {
-    'vs_wild': dict(ROCK, drop='rush', riff='stabs', lift=2),
-    'vs_trainer': dict(ROCK, drop='gallop', riff='gallop', lift=2),
-    'vs_rival': dict(ROCK, groove='punk', drop='metal', riff='sync', lift=3),
-    'vs_gym_leader': dict(ROCK, drop='dnb', riff='tresillo', lift=2),
-    'vs_elite_four': dict(ROCK, groove='gallop', drop='half', riff='long', lift=1),
-    'vs_champion': dict(ROCK, drop='metal', riff='gallop', lift=2),
-    'vs_aqua_magma': dict(ROCK, groove='rush', drop='dance', riff='eighth', lift=1),
-    'vs_aqua_magma_leader': dict(ROCK, groove='gallop', drop='half', riff='chug', lift=1),
-    'vs_frontier_brain': dict(ROCK, groove='drive', drop='dnb', riff='stabs', lift=2),
-    'vs_kyogre_groudon': dict(ROCK, groove='gallop', drop='tribal', riff='long', lift=1),
-    'vs_rayquaza': dict(ROCK, groove='metal', drop='dnb', riff='sync', lift=3),
-    'vs_regi': dict(DANCE, groove='dance', drop='tribal', riff='tresillo', lift=0),
-    'vs_mew': dict(DANCE, drop='dnb', riff='off', lift=3),
-    'encounter_aqua': dict(ROCK, groove='funk', drop='dance', riff='eighth', lift=0),
-    'encounter_brendan': dict(ROCK, groove='drive', drop='punk', riff='eighth', lift=2),
-    'encounter_may': dict(DANCE, groove='drive', drop='dnb', riff='off', lift=2),
-    'encounter_champion': ROCK,
-    'encounter_cool': dict(ROCK, groove='drive'),
-    'encounter_elite_four': dict(ROCK, groove='half'),
-    'encounter_female': SOFT,
-    'encounter_girl': dict(SOFT, groove='dance'),
-    'encounter_hiker': dict(ROCK, groove='march', chords='chug', drop='tribal', riff='chug', lift=0),
-    'encounter_intense': dict(ROCK, groove='gallop'),
-    'encounter_interviewer': dict(DANCE, groove='funk'),
-    'encounter_magma': dict(ROCK, groove='metal', drop='gallop', riff='gallop', lift=1),
-    'encounter_male': dict(ROCK, groove='punk'),
-    'encounter_rich': dict(SOFT, groove='soft'),
-    'encounter_suspicious': dict(SOFT, groove='half', chords='chug', drop='soft', riff='off', lift=0),
-    'encounter_swimmer': dict(DANCE, groove='dance', chords='epiano'),
-    'encounter_twins': dict(SOFT, groove='dance'),
-    'victory_wild': dict(ROCK, groove='drive', drop='dance', riff='stabs', lift=2),
-    'victory_trainer': dict(ROCK, groove='drive', drop='dance', riff='eighth', lift=2),
-    'victory_gym_leader': dict(ROCK, groove='drive', drop='punk', riff='stabs', lift=2),
-    'victory_league': dict(ROCK, drop='gallop', riff='long', lift=2),
-    'victory_aqua_magma': dict(ROCK, groove='funk', drop='dance', riff='stabs', lift=0),
-    'caught': dict(ROCK, groove='drive', drop='dance', riff='stabs', lift=2),
+    # every one in a style of its own, and the melody changes hands in the second round
+    'vs_wild': dict(ROCK, groove='break', drop='samba', riff='clave', bass='jump', lead='flute', chords='epiano', second='brass', lift=2, tempo=1.02),
+    'vs_trainer': dict(ROCK, groove='surf', drop='ska', riff='skank', bass='walk', lead='trumpet', chords='overdrive', second='brass', lift=2),
+    'vs_rival': dict(ROCK, groove='punk', drop='metal', riff='sync', bass='pulse', lead='overdrive', second='brass', lift=3, tempo=1.04),
+    'vs_gym_leader': dict(ROCK, groove='stomp', drop='drive', riff='push', bass='stomp', lead='brass', second='trumpet', lift=2, kit=CLAPS),
+    'vs_elite_four': dict(ROCK, groove='gallop', drop='half', riff='long', bass='pulse', lead='church', second='choir', lift=1),
+    'vs_champion': dict(ROCK, groove='drive', drop='rush', riff='gallop', bass='run', lead='strings', chords='piano', second='trumpet', lift=2),
+    'vs_aqua_magma': dict(ROCK, groove='garage', drop='latin', riff='clave', bass='latin', lead='accordion', chords='power', second='brass', lift=1),
+    'vs_aqua_magma_leader': dict(ROCK, groove='broken', drop='stomp', riff='stomp', bass='stomp', lead='horn', chords='chug', second='tuba', lift=1),
+    'vs_frontier_brain': dict(ROCK, groove='funk', drop='garage', riff='late', bass='funk', lead='piano', chords='epiano', second='trumpet', lift=2),
+    'vs_kyogre_groudon': dict(ROCK, groove='tribal', drop='blast', riff='long', bass='gallop', lead='choir', second='horn', lift=1),
+    'vs_rayquaza': dict(ROCK, groove='metal', drop='dnb', riff='sixt', bass='pulse', lead='koto', chords='chug', second='shaku', lift=3, tempo=1.03),
+    'vs_regi': dict(DANCE, groove='motor', drop='electro', riff='tresillo', bass='acid', lead='sqs', second='gamelan', lift=0),
+    'vs_mew': dict(DANCE, groove='house', drop='break', riff='off', bass='house', lead='glock', second='voice', lift=3),
+    'encounter_aqua': dict(ROCK, groove='garage', drop='ska', riff='skank', bass='walk', lead='accordion', chords='epiano', second='tuba', lift=0),
+    'encounter_brendan': dict(ROCK, groove='drive', drop='punk', riff='eighth', bass='drive', lead='overdrive', second='trumpet', lift=2),
+    'encounter_may': dict(DANCE, groove='house', drop='garage', riff='clave', bass='jump', lead='whistle', chords='epiano', second='flute', lift=2, kit=CLAPS),
+    'encounter_champion': dict(ROCK, groove='bolero', drop='drive', riff='push', bass='octave', lead='strings', chords='piano', second='horn', lift=2),
+    'encounter_cool': dict(ROCK, groove='funk', drop='electro', riff='late', bass='funk', lead='sqs', chords='overdrive', second='trumpet', lift=2),
+    'encounter_elite_four': dict(ROCK, groove='half', drop='gallop', riff='long', bass='long', lead='church', second='choir', lift=1),
+    'encounter_female': dict(SOFT, groove='garage', drop='house', riff='off', lead='oboe', bass='octave'),
+    'encounter_girl': dict(SOFT, groove='samba', drop='dance', riff='clave', chords='nylon', lead='xylo', bass='jump', lift=2, kit=WOOD),
+    'encounter_hiker': dict(ROCK, groove='stomp', drop='march', riff='stomp', bass='stomp', chords='chug', lead='tuba', second='accordion', lift=0),
+    'encounter_intense': dict(ROCK, groove='gallop', drop='blast', riff='tremolo', bass='gallop', lead='overdrive', second='brass', lift=3),
+    'encounter_interviewer': dict(DANCE, groove='dance', drop='funk', riff='chop', bass='walk', chords='piano', lead='trumpet', second='sq50', lift=2),
+    'encounter_magma': dict(ROCK, groove='latin', drop='metal', riff='gallop', bass='latin', chords='power', lead='horn', second='brass', lift=1),
+    'encounter_male': dict(ROCK, groove='surf', drop='punk', riff='eighth', bass='drive', chords='overdrive', lead='trumpet', second='brass', lift=2),
+    'encounter_rich': dict(SOFT, groove='soft', drop='ska', riff='chop', bass='walk', chords='piano', lead='harp'),
+    'encounter_suspicious': dict(SOFT, groove='tick', drop='trap', riff='late', bass='sub', chords='pizz', lead='sqs', lift=0),
+    'encounter_swimmer': dict(DANCE, groove='samba', drop='latin', riff='skank', bass='latin', chords='nylon', lead='whistle', second='flute', lift=2, kit=WOOD),
+    'encounter_twins': dict(SOFT, groove='ska', drop='house', riff='skank', bass='octave', chords='pizz', lead='glock', lift=2),
+    'victory_wild': dict(ROCK, groove='surf', drop='samba', riff='clave', bass='jump', chords='epiano', lead='flute', second='brass', lift=2),
+    'victory_trainer': dict(ROCK, groove='drive', drop='ska', riff='skank', bass='walk', chords='organ', lead='trumpet', second='brass', lift=2),
+    'victory_gym_leader': dict(ROCK, groove='stomp', drop='punk', riff='push', bass='drive', lead='overdrive', second='trumpet', lift=2, kit=CLAPS),
+    'victory_league': dict(ROCK, groove='march', drop='gallop', riff='long', bass='gallop', lead='strings', chords='power', second='choir', lift=2),
+    'victory_aqua_magma': dict(ROCK, groove='funk', drop='latin', riff='clave', bass='funk', chords='nylon', lead='accordion', second='brass', lift=0),
+    'caught': dict(ROCK, groove='drive', drop='house', riff='off', bass='octave', chords='epiano', lead='glock', second='brass', lift=2),
     'gym': dict(ROCK, groove='march', chords='chug', second=None, drop='half', riff='chug', lift=0),
     'poke_center': dict(SOFT, groove='soft', drop='funk', riff='off', lift=0),
     'poke_mart': dict(SOFT, groove='dance', drop='dnb', riff='off', lift=0),
@@ -169,7 +185,8 @@ def second_round(o, out, tpq, bar, marks, who, lines, drums, slot):
         p = [e for e in rest if e[3] == 12 and e[2] == tr and e[0] <= a]
         if p:
             res.append((a, 1, tr, 12, max(p, key=lambda e: e[0])[4], 0))
-    res += [(e[0] + L,) + e[1:] for e in rest if e[3] != 'm' and a <= e[0] < b and not (e[2] in (chd, sec) and e[3] == 12)]
+    c_drop = a + (min(o['breaks'], bars // 4 // 2 * 2) if L >= 32 * tpq else 0) * bar
+    res += [(e[0] + L,) + e[1:] for e in rest if e[3] != 'm' and a <= e[0] < b and not (e[3] == 12 and (e[2] in (chd, sec) or e[2] == bass and o.get('bass') or e[2] == mel and o.get('lead') and e[0] >= c_drop))]
     # ---- the parts of the round
     quiet = min(o['breaks'], bars // 4 // 2 * 2) if L >= 32 * tpq else 0
     roll = 2 if quiet >= 4 else 1 if quiet else 0
@@ -195,7 +212,26 @@ def second_round(o, out, tpq, bar, marks, who, lines, drums, slot):
             elif key == CRASH or key not in (KICK, SNARE, HAT, OHAT, 38, 40, 47, 43):
                 put(tr, s + L, key, d, v)
         else:
-            put(tr, s + L, key + o['lift'], d, v)
+            if tr == bass and o.get('bass'):
+                continue
+            k = key + o['lift']
+            if tr == mel and o.get('lead'):
+                k += {'glock': 12, 'whistle': 12, 'tuba': -12}.get(o['lead'], 0) if 50 < k < 84 else 0
+            put(tr, s + L, k, d, v)
+    if o.get('lead'):
+        res.append((c0 + L, 1, mel, 12, slot[o['lead']], 0))
+    if o.get('bass'):
+        pat = BASSES[o['bass']]
+        res.append((a + L, 1, bass, 12, slot['tmbass'], 0))
+        for t in range(c0, b, bar):
+            for q in range(steps):
+                if pat[q] == '.' or t + bar >= b and q >= steps // 2 and bars > 4:
+                    continue
+                r, third = chord(t + q * S)
+                low = 33 + (r + o['lift'] - 33) % 12
+                n = next((i for i in range(1, steps - q) if pat[q + i] != '.'), steps - q)
+                step = {'R': 0, 'r': 0, 'O': 12, '5': 7, '3': third, '7': 10, 'a': 7}[pat[q]]
+                put(bass, t + q * S + L, low + step, int(n * S * .85), 92 if pat[q] == 'r' else 112)
     # ---- quiet part: long bass notes, broken chords, hats, then the roll
     for t in range(a, c0, half):
         r, third = chord(t)
@@ -259,6 +295,8 @@ def second_round(o, out, tpq, bar, marks, who, lines, drums, slot):
             if tr == mel and c0 <= s < b and p not in noisy:
                 r, third = chord(s)
                 low = next((key - i for i in range(3, 10) if (key - i - r) % 12 in (0, third, 7)), key - 12)
+                while low + o['lift'] < 40:
+                    low += 12
                 put(sec, s + L, low + o['lift'], min(e, b) - s, v * .8, voice)
     return res
 
@@ -271,9 +309,11 @@ def remix(song, o):
     used = {e[4] for e in ev if e[3] == 12}
     free = [i for i in range(127, 0, -1) if FILLER in lines[i] and i not in used]
     slot = {}
-    for n in ('power', 'chug', 'saw', 'brass', 'epiano'):
+    for n in sorted({'power', 'chug', 'epiano', o['chords'], o['second'], o.get('lead')} - {None}):
         slot[n] = free.pop()
         lines[slot[n]] = NEW[n]
+    slot['tmbass'] = free.pop()
+    lines[slot['tmbass']] = BASS
     drums = [i for i, l in enumerate(lines) if 'drumset' in l]
     for i in drums:
         lines[i] = '\tvoice_keysplit_all voicegroup_tm_drumset'
@@ -370,7 +410,7 @@ def remix(song, o):
     if o['chords'] and room > 0:
         room -= 1
         who['chords'] = ch
-        out += [(0, 1, ch, 11, 7, {'power': 62, 'chug': 84, 'saw': 58, 'epiano': 76}[o['chords']]), (0, 1, ch, 11, 10, 92), (0, 1, ch, 11, 33, 0), (0, 1, ch, 12, slot[o['chords']], 0)]
+        out += [(0, 1, ch, 11, 7, {'power': 62, 'chug': 84, 'saw': 58, 'overdrive': 62}.get(o['chords'], 84)), (0, 1, ch, 11, 10, 92), (0, 1, ch, 11, 33, 0), (0, 1, ch, 12, slot[o['chords']], 0)]
         last = -99
         for n in bass:
             if n[0] - last < S * 2 - 1:
@@ -386,8 +426,8 @@ def remix(song, o):
                 add(ch, n[0], key, 2 * S - 1, 100 if beat % tpq == 0 else 84)
             else:
                 # root and fifth between the beats
-                add(ch, n[0] + (2 * S if l >= tpq and o['chords'] == 'epiano' else 0), key + 12, 2 * S - 1, 92)
-                add(ch, n[0] + (2 * S if l >= tpq and o['chords'] == 'epiano' else 0), key + 19, 2 * S - 1, 80)
+                add(ch, n[0] + (2 * S if l >= tpq and o['chords'] != 'saw' else 0), key + 12, 2 * S - 1, 92)
+                add(ch, n[0] + (2 * S if l >= tpq and o['chords'] != 'saw' else 0), key + 19, 2 * S - 1, 80)
         ch += 1
     # ---- a second voice: the melody an octave lower (or higher, if it is deep)
     if o['second'] and room > 0 and mel_tr is not None:
@@ -397,9 +437,15 @@ def remix(song, o):
         up = -12 if sum(n[4] for n in tune) / len(tune) > 66 else 12
         for n in tune:
             if not is_psg(n[3]) and 'timpani' not in lines[n[3]] and 'glocken' not in lines[n[3]]:
-                add(ch, n[0], n[4] + up, n[1] - n[0], n[5] * .8)
+                key = n[4] + up
+                while key < 40:     # a horn has no lower notes
+                    key += 12
+                add(ch, n[0], key, n[1] - n[0], n[5] * .8)
     if len(marks) == 2:
         out = second_round(o, out, tpq, bar, marks, who, lines, drums, slot)
+    kit = o.get('kit', {})
+    if kit and drum_tr is not None:
+        out = [e[:4] + (kit.get(e[4], e[4]),) + e[5:] if e[2] == drum_tr and e[3] in (8, 9) else e for e in out]
     # ---- write
     chans = {}
     for e in sorted(out, key=lambda e: e[:2]):
@@ -428,6 +474,7 @@ def remix(song, o):
 
 def main():
     only = sys.argv[1:]
+    more_voices()
     for song, o in SONGS.items():
         if not only or song in only:
             remix(song, o)
