@@ -173,6 +173,22 @@ void PrintHeap(void)
     while (block != head);
 }
 
+// The largest piece which could be allocated now
+u32 GetLargestFreeHeapBlock(void)
+{
+    const struct MemBlock *head = HeapHead();
+    const struct MemBlock *block = head;
+    u32 largest = 0;
+
+    do
+    {
+        if (!block->allocated && block->size > largest)
+            largest = block->size;
+        block = block->next;
+    } while (block != head);
+    return largest;
+}
+
 void *Alloc_(u32 size, const char *location)
 {
     void *p = AllocInternal(sHeapStart, size, location);

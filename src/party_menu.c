@@ -71,6 +71,7 @@
 #include "text.h"
 #include "text_window.h"
 #include "trade.h"
+#include "trainer_pokemon_sprites.h"
 #include "union_room.h"
 #include "window.h"
 #include "constants/battle.h"
@@ -191,6 +192,15 @@ struct PartyMenuInternal
     u8 windowId[3];
     u8 actions[9];
     u8 numActions;
+    // Tourmaline: the board at the right
+    u8 boardWindow;
+    u8 boardTimer;
+    u16 boardPic;       // sprite id + 1
+    u16 boardItem;
+    u16 boardAbility;
+    u32 boardSpecies;
+    u32 boardPersonality;
+    u16 boardMoves[MAX_MON_MOVES];
     // In vanilla Emerald, only the first 0xB0 hwords (0x160 bytes) are actually used.
     // However, a full 0x100 hwords (0x200 bytes) are allocated.
     // It is likely that the 0x160 value used below is a constant defined by
@@ -206,7 +216,6 @@ struct PartyMenuBox
     u8 windowId;
     u8 monSpriteId;
     u8 itemSpriteId;
-    u8 pokeballSpriteId;
     u8 statusSpriteId;
 };
 
@@ -280,17 +289,14 @@ static void DisplayPartyPokemonMaxHP(u16, struct PartyMenuBox *);
 static void DisplayPartyPokemonHPBar(u16, u16, struct PartyMenuBox *);
 static void CreatePartyMonIconSpriteParameterized(enum Species species, u32 pid, bool32 isEgg, struct PartyMenuBox *menuBox, u8 priority);
 static void CreatePartyMonHeldItemSpriteParameterized(enum Species, enum Item, struct PartyMenuBox *);
-static void CreatePartyMonPokeballSpriteParameterized(enum Species, struct PartyMenuBox *);
 static void CreatePartyMonStatusSpriteParameterized(enum Species, u8, struct PartyMenuBox *);
 // These next 4 functions are essentially redundant with the above 4
 // The only difference is that rather than receive the data directly they retrieve it from the mon struct
 static void CreatePartyMonHeldItemSprite(struct Pokemon *, struct PartyMenuBox *);
-static void CreatePartyMonPokeballSprite(struct Pokemon *, struct PartyMenuBox *);
 static void CreatePartyMonIconSprite(struct Pokemon *, struct PartyMenuBox *);
 static void CreatePartyMonStatusSprite(struct Pokemon *, struct PartyMenuBox *);
 static u8 CreateSmallPokeballButtonSprite(u8, u8);
 static void DrawCancelConfirmButtons(void);
-static u8 CreatePokeballButtonSprite(u8, u8);
 static void AnimateSelectedPartyIcon(u8, u8);
 static void PartyMenuStartSpriteAnim(u8, u8);
 static u8 GetPartyBoxPaletteFlags(u8, u8);
@@ -537,6 +543,9 @@ static void InitPartyMenu(enum PartyMenuType menuType, enum PartyMenuLayout layo
         sPartyMenuInternal->exitCallback = NULL;
         sPartyMenuInternal->spriteIdConfirmPokeball = 0x7F;
         sPartyMenuInternal->spriteIdCancelPokeball = 0x7F;
+        sPartyMenuInternal->boardWindow = WINDOW_NONE;
+        sPartyMenuInternal->boardPic = 0;
+        sPartyMenuInternal->boardSpecies = SPECIES_NONE;
 
         if (menuType == PARTY_MENU_TYPE_CHOOSE_NUMBER)
             sPartyMenuInternal->chooseNumber = TRUE;
@@ -584,9 +593,13 @@ static void LoadBattlePartyCurrentOrderForLayout(void)
         memcpy(gBattlePartyCurrentOrder, gBattleStruct->battlerPartyOrders[battler], sizeof(gBattlePartyCurrentOrder));
 }
 
+static void FreeBoardPic(void);
+
 static void RefreshPartyMenu(void) //Refreshes the party menu without restarting tasks
 {
     u16 i;
+
+    FreeBoardPic();
     for (i = 0; i < ARRAY_COUNT(sPartyMenuInternal->data); i++)
         sPartyMenuInternal->data[i] = 0;
     for (i = 0; i < ARRAY_COUNT(sPartyMenuInternal->windowId); i++)
@@ -597,8 +610,151 @@ static void RefreshPartyMenu(void) //Refreshes the party menu without restarting
     SetMainCallback2(CB2_ReloadPartyMenu);
 }
 
+// ---------------------------------------------------------------- Tourmaline: the board with the chosen Pokémon
+
+// what the picture and its decompression need together
+#define BOARD_PIC_ROOM 0x3000
+
+enum
+{
+    BC_TEXT = 1,
+    BC_SHADOW,
+    BC_GREY,
+    BC_GOLD,
+    BC_TYPE1,
+    BC_TYPE2,
+    BC_DARK,
+};
+
+static const u16 sBoardPalette[] =
+{
+    0, RGB_WHITE, RGB(1, 1, 4), RGB(17, 21, 26), RGB(31, 26, 11), RGB(20, 20, 20), RGB(20, 20, 20), RGB(3, 3, 7),
+};
+static const u8 sBoardText[] = {TEXT_COLOR_TRANSPARENT, BC_TEXT, BC_SHADOW};
+static const u8 sBoardGrey[] = {TEXT_COLOR_TRANSPARENT, BC_GREY, BC_SHADOW};
+static const u8 sBoardGold[] = {TEXT_COLOR_TRANSPARENT, BC_GOLD, BC_SHADOW};
+static const u8 sBoardChip[] = {TEXT_COLOR_TRANSPARENT, BC_DARK, TEXT_COLOR_TRANSPARENT};
+static const u8 sText_NoItem[] = _("{TM_DE}No item$Kein Item");
+static const u8 sText_Egg[] = _("{TM_DE}What may hatch?$Was wohl schlüpft?");
+
+static void FreeBoardPic(void)
+{
+    if (sPartyMenuInternal->boardPic != 0)
+        FreeAndDestroyMonPicSprite(sPartyMenuInternal->boardPic - 1);
+    sPartyMenuInternal->boardPic = 0;
+    sPartyMenuInternal->boardSpecies = SPECIES_NONE;
+}
+
+static void PrintOnBoard(s32 x, s32 y, u32 font, const u8 *color, const u8 *str, s32 width)
+{
+    AddTextPrinterParameterized4(sPartyMenuInternal->boardWindow, GetFontIdToFit(str, font, 0, width), x, y, 0, 0, color, TEXT_SKIP_DRAW, str);
+}
+
+static void DrawTypeChip(u32 n, enum Type type)
+{
+    u32 i, x = 10 + n * 46, window = sPartyMenuInternal->boardWindow;
+    u16 color = gTypesInfo[type].teraTypeRGBValue;
+    u8 name[32];
+
+    bool32 dark = GET_R(color) + 2 * GET_G(color) + GET_B(color) < 48;
+
+    LoadPalette(&color, BG_PLTT_ID(BOARD_PALETTE) + BC_TYPE1 + n, sizeof(color));
+    for (i = 0; i < 11; i++)
+        FillWindowPixelRect(window, PIXEL_FILL(BC_TYPE1 + n), x + 3 - i / 3, 1 + i, 42, 1);
+    StringExpandPlaceholders(name, gTypesInfo[type].name);
+    PrintOnBoard(x + 23 - min(40, GetStringWidth(FONT_SMALL, name, 0)) / 2, 0, FONT_SMALL, dark ? sBoardText : sBoardChip, name, 40);
+}
+
+static bool32 IsBoardUsed(void)
+{
+    return gPartyMenu.menuType != PARTY_MENU_TYPE_MULTI_SHOWCASE && gPartyMenu.menuType != PARTY_MENU_TYPE_MULTI_FULL_SHOWCASE;
+}
+
+static void DrawBoard(struct Pokemon *mon)
+{
+    u32 i, window = sPartyMenuInternal->boardWindow;
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+    enum Type type1, type2;
+
+    FreeBoardPic();
+    if (GetLargestFreeHeapBlock() > BOARD_PIC_ROOM)
+        sPartyMenuInternal->boardPic = CreateMonPicSprite(species, GetMonData(mon, MON_DATA_IS_SHINY), GetMonData(mon, MON_DATA_PERSONALITY), TRUE, 188, 38, 15, TAG_NONE) + 1;
+    if (sPartyMenuInternal->boardPic > MAX_SPRITES)
+        sPartyMenuInternal->boardPic = 0;
+    else
+        gSprites[sPartyMenuInternal->boardPic - 1].oam.priority = 2;
+    FillWindowPixelBuffer(window, PIXEL_FILL(0));
+    if (species == SPECIES_EGG)
+    {
+        PrintOnBoard(8, 14, FONT_SMALL, sBoardText, sText_Egg, 92);
+    }
+    else
+    {
+        type1 = GetSpeciesType(species, 0);
+        type2 = GetSpeciesType(species, 1);
+        DrawTypeChip(0, type1);
+        if (type2 != type1)
+            DrawTypeChip(1, type2);
+        PrintOnBoard(8, 14, FONT_SMALL, sBoardGold, GetAbilityName(GetMonAbility(mon)), 92);
+        PrintOnBoard(7, 27, FONT_SMALL, GetMonData(mon, MON_DATA_HELD_ITEM) == ITEM_NONE ? sBoardGrey : sBoardText,
+                     GetMonData(mon, MON_DATA_HELD_ITEM) == ITEM_NONE ? sText_NoItem : GetItemName(GetMonData(mon, MON_DATA_HELD_ITEM)), 92);
+        for (i = 0; i < MAX_MON_MOVES; i++)
+        {
+            enum Move move = GetMonData(mon, MON_DATA_MOVE1 + i);
+
+            if (move != MOVE_NONE)
+                PrintOnBoard(6 + i % 2 * 48, 41 + i / 2 * 12, FONT_SMALL_NARROW, GetMonData(mon, MON_DATA_PP1 + i) == 0 ? sBoardGrey : sBoardText, GetMoveName(move), 44);
+        }
+    }
+    PutWindowTilemap(window);
+    CopyWindowToVram(window, COPYWIN_GFX);
+    ScheduleBgCopyTilemapToVram(0);
+}
+
+// The board follows the cursor, and it notices by itself when the Pokémon has changed
+static void UpdateBoard(void)
+{
+    struct PartyMenuInternal *menu = sPartyMenuInternal;
+    struct Pokemon *mon;
+    u32 i, species, slot = gPartyMenu.action == PARTY_ACTION_SWITCH || gPartyMenu.action == PARTY_ACTION_SOFTBOILED ? gPartyMenu.slotId2 : gPartyMenu.slotId;
+    bool32 changed;
+
+    if (menu == NULL || menu->boardWindow == WINDOW_NONE || gPartyMenu.action == PARTY_ACTION_SWITCHING || slot >= PARTY_SIZE)
+        return;
+    mon = GetPartyMonFromPartyMenuId(slot);
+    species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+    if (species == SPECIES_NONE)
+        return;
+    changed = menu->boardSpecies != species || menu->boardPersonality != GetMonData(mon, MON_DATA_PERSONALITY);
+    if (!changed && ++menu->boardTimer % 8 != 0)
+        return;
+    changed |= menu->boardItem != GetMonData(mon, MON_DATA_HELD_ITEM) || menu->boardAbility != GetMonAbility(mon);
+    for (i = 0; i < MAX_MON_MOVES; i++)
+        changed |= menu->boardMoves[i] != GetMonData(mon, MON_DATA_MOVE1 + i);
+    if (!changed)
+        return;
+    DrawBoard(mon);
+    menu->boardSpecies = species;
+    menu->boardPersonality = GetMonData(mon, MON_DATA_PERSONALITY);
+    menu->boardItem = GetMonData(mon, MON_DATA_HELD_ITEM);
+    menu->boardAbility = GetMonAbility(mon);
+    for (i = 0; i < MAX_MON_MOVES; i++)
+        menu->boardMoves[i] = GetMonData(mon, MON_DATA_MOVE1 + i);
+}
+
+static void OpenBoard(void)
+{
+    if (!IsBoardUsed())
+        return;
+    if (sPartyMenuInternal->boardWindow == WINDOW_NONE)
+        sPartyMenuInternal->boardWindow = AddWindow(&sBoardWindowTemplate);
+    LoadPalette(sBoardPalette, BG_PLTT_ID(BOARD_PALETTE), sizeof(sBoardPalette));
+    UpdateBoard();
+}
+
 static void CB2_UpdatePartyMenu(void)
 {
+    UpdateBoard(); // before the tasks: one of them may close the menu and free its memory
     RunTasks();
     AnimateSprites();
     BuildOamBuffer();
@@ -731,6 +887,7 @@ static bool8 ShowPartyMenu(void)
         gMain.state++;
         break;
     case 19:
+        OpenBoard();
         gMain.state++;
         break;
     case 20:
@@ -913,6 +1070,7 @@ static bool8 AllocPartyMenuBgGfx(void)
     case 1:
         if (!IsDma3ManagerBusyWithBgCopy())
         {
+            TRY_FREE_AND_SET_NULL(sPartyBgGfxTilemap); // in battle there is little room
             DecompressDataWithHeaderWram(gPartyMenuBg_Tilemap, sPartyBgTilemapBuffer);
             sPartyMenuInternal->data[0]++;
         }
@@ -958,7 +1116,10 @@ static void PartyPaletteBufferCopy(u8 palNum)
 static void FreePartyPointers(void)
 {
     if (sPartyMenuInternal)
+    {
+        FreeBoardPic();
         Free(sPartyMenuInternal);
+    }
     if (sPartyBgTilemapBuffer)
         Free(sPartyBgTilemapBuffer);
     if (sPartyBgGfxTilemap)
@@ -985,7 +1146,6 @@ static void LoadPartyMenuBoxes(enum PartyMenuLayout layout)
         sPartyMenuBoxes[i].windowId = i;
         sPartyMenuBoxes[i].monSpriteId = SPRITE_NONE;
         sPartyMenuBoxes[i].itemSpriteId = SPRITE_NONE;
-        sPartyMenuBoxes[i].pokeballSpriteId = SPRITE_NONE;
         sPartyMenuBoxes[i].statusSpriteId = SPRITE_NONE;
     }
 }
@@ -1225,7 +1385,7 @@ static void DisplayPartyPokemonDataForMultiBattle(u8 slot)
         StringCopy(gStringVar1, partnerMon->nickname);
         StringGet_Nickname(gStringVar1);
         ConvertInternationalPlayerName(gStringVar1);
-        DisplayPartyPokemonBarDetailToFit(menuBox->windowId, gStringVar1, 0, menuBox->infoRects->dimensions, 62);
+        DisplayPartyPokemonBarDetailToFit(menuBox->windowId, gStringVar1, 0, menuBox->infoRects->dimensions, 52);
         DisplayPartyPokemonLevel(partnerMon->level, menuBox);
         DisplayPartyPokemonGender(partnerMon->gender, partnerMon->species, partnerMon->nickname, menuBox);
         DisplayPartyPokemonHP(partnerMon->hp, partnerMon->maxhp, menuBox);
@@ -1262,7 +1422,6 @@ static void CreatePartyMonSprites(u8 slot)
         {
             CreatePartyMonIconSpriteParameterized(partnerMon->species, partnerMon->personality, FALSE, menuBox, 0);
             CreatePartyMonHeldItemSpriteParameterized(partnerMon->species, partnerMon->heldItem, menuBox);
-            CreatePartyMonPokeballSpriteParameterized(partnerMon->species, menuBox);
             if (partnerMon->hp == 0)
                 status = AILMENT_FNT;
             else
@@ -1278,7 +1437,6 @@ static void CreatePartyMonSprites(u8 slot)
         {
             CreatePartyMonIconSpriteParameterized(partnerMon->species, partnerMon->personality, FALSE, menuBox, 0);
             CreatePartyMonHeldItemSpriteParameterized(partnerMon->species, partnerMon->heldItem, menuBox);
-            CreatePartyMonPokeballSpriteParameterized(partnerMon->species, menuBox);
             if (partnerMon->hp == 0)
                 status = AILMENT_FNT;
             else
@@ -1290,7 +1448,6 @@ static void CreatePartyMonSprites(u8 slot)
     {
         CreatePartyMonIconSprite(mon, menuBox);
         CreatePartyMonHeldItemSprite(mon, menuBox);
-        CreatePartyMonPokeballSprite(mon, menuBox);
         CreatePartyMonStatusSprite(mon, menuBox);
     }
 }
@@ -1310,20 +1467,16 @@ static void CreateCancelConfirmPokeballSprites(void)
      || gPartyMenu.menuType == PARTY_MENU_TYPE_MULTI_FULL_SHOWCASE)
     {
         // The showcase has no Cancel/Confirm buttons
-        FillBgTilemapBufferRect(1, 0, 23, 17, 7, 2, 1);
+        FillBgTilemapBufferRect(1, 0, 23, 18, 7, 2, 0);
     }
     else
     {
         if (sPartyMenuInternal->chooseNumber)
         {
-            sPartyMenuInternal->spriteIdConfirmPokeball = CreateSmallPokeballButtonSprite(0xBF, 0x88);
+            sPartyMenuInternal->spriteIdConfirmPokeball = CreateSmallPokeballButtonSprite(138, 152);
             DrawCancelConfirmButtons();
-            sPartyMenuInternal->spriteIdCancelPokeball = CreateSmallPokeballButtonSprite(0xBF, 0x98);
         }
-        else
-        {
-            sPartyMenuInternal->spriteIdCancelPokeball = CreatePokeballButtonSprite(198, 148);
-        }
+        sPartyMenuInternal->spriteIdCancelPokeball = CreateSmallPokeballButtonSprite(194, 152);
         AnimatePartySlot(gPartyMenu.slotId, 1);
     }
 }
@@ -1340,33 +1493,17 @@ void AnimatePartySlot(u8 slot, u8 animNum)
         {
             LoadPartyBoxPalette(menuBox, GetPartyBoxPaletteFlags(slot, animNum));
             AnimateSelectedPartyIcon(menuBox->monSpriteId, animNum);
-            PartyMenuStartSpriteAnim(menuBox->pokeballSpriteId, animNum);
         }
         return;
     case PARTY_SIZE: // Confirm
         if (animNum == 0)
-            SetBgTilemapPalette(1, 23, 16, 7, 2, 1);
+            SetBgTilemapPalette(1, 16, 18, 7, 2, 1);
         else
-            SetBgTilemapPalette(1, 23, 16, 7, 2, 2);
+            SetBgTilemapPalette(1, 16, 18, 7, 2, 2);
         spriteId = sPartyMenuInternal->spriteIdConfirmPokeball;
         break;
     case PARTY_SIZE + 1: // Cancel
-        // The position of the Cancel button changes if Confirm is present
-        if (!sPartyMenuInternal->chooseNumber)
-        {
-            if (animNum == 0)
-                SetBgTilemapPalette(1, 23, 17, 7, 2, 1);
-            else
-                SetBgTilemapPalette(1, 23, 17, 7, 2, 2);
-        }
-        else if (animNum == 0)
-        {
-            SetBgTilemapPalette(1, 23, 18, 7, 2, 1);
-        }
-        else
-        {
-            SetBgTilemapPalette(1, 23, 18, 7, 2, 2);
-        }
+        SetBgTilemapPalette(1, 23, 18, 7, 2, animNum == 0 ? 1 : 2);
         spriteId = sPartyMenuInternal->spriteIdCancelPokeball;
         break;
     }
@@ -1414,7 +1551,7 @@ static bool8 PartyBoxPal_ParnterOrDisqualifiedInArena(u8 slot)
 
 static void DrawCancelConfirmButtons(void)
 {
-    CopyToBgTilemapBufferRect_ChangePalette(1, sConfirmButton_Tilemap, 23, 16, 7, 2, 17);
+    CopyToBgTilemapBufferRect_ChangePalette(1, sConfirmButton_Tilemap, 16, 18, 7, 2, 17);
     CopyToBgTilemapBufferRect_ChangePalette(1, sCancelButton_Tilemap, 23, 18, 7, 2, 17);
     ScheduleBgCopyTilemapToVram(1);
 }
@@ -1822,7 +1959,7 @@ static void UpdateCurrentPartySelection(s8 *slotPtr, s8 movementDir)
     }
 }
 
-// The slot at a place of the two columns, -1 = there is nobody
+// The slot at a place of the list, -1 = there is nobody
 static s32 GetSlotAtCell(s32 cell)
 {
     for (u32 slot = 0; slot < PARTY_SIZE; slot++)
@@ -1833,63 +1970,44 @@ static s32 GetSlotAtCell(s32 cell)
     return -1;
 }
 
-// Tourmaline: left and right change the column, up and down the row
+// Tourmaline: up and down go through the list, left and right to its ends
 static void UpdatePartySelectionInGrid(s8 *slotPtr, s8 movementDir)
 {
     // PARTY_SIZE + 1 is Cancel, PARTY_SIZE is Confirm
-    s32 cell, row, column, step, slot;
+    bool32 confirm = sPartyMenuInternal->chooseNumber;
+    s32 cell, step, slot;
 
     if (*slotPtr >= PARTY_SIZE)
     {
-        if (movementDir == MENU_DIR_DOWN)
+        if (movementDir == MENU_DIR_LEFT || movementDir == MENU_DIR_RIGHT)
         {
-            *slotPtr = *slotPtr == PARTY_SIZE ? PARTY_SIZE + 1 : 0;
+            if (confirm)
+                *slotPtr = *slotPtr == PARTY_SIZE ? PARTY_SIZE + 1 : PARTY_SIZE;
+            return;
         }
-        else if (movementDir == MENU_DIR_UP || movementDir == MENU_DIR_LEFT)
-        {
-            if (*slotPtr == PARTY_SIZE + 1 && sPartyMenuInternal->chooseNumber && movementDir == MENU_DIR_UP)
-            {
-                *slotPtr = PARTY_SIZE;
-                return;
-            }
-            // the last one: the buttons are below the right column
-            for (cell = PARTY_SIZE - 1; cell >= 0; cell--)
-            {
-                slot = GetSlotAtCell(cell);
-                if (slot >= 0)
-                {
-                    *slotPtr = slot;
-                    return;
-                }
-            }
-        }
-        return;
+        cell = movementDir == MENU_DIR_UP ? PARTY_SIZE - 1 : 0;
+        step = movementDir;
     }
-
-    cell = sPartyMenuCells[gPartyMenu.layout][*slotPtr];
-    row = cell / 2;
-    column = cell % 2;
-    if (movementDir == MENU_DIR_LEFT || movementDir == MENU_DIR_RIGHT)
+    else if (movementDir == MENU_DIR_LEFT || movementDir == MENU_DIR_RIGHT)
     {
-        slot = GetSlotAtCell(row * 2 + 1 - column);
-        if (slot >= 0)
-            *slotPtr = slot;
-        return;
+        cell = movementDir == MENU_DIR_LEFT ? 0 : PARTY_SIZE - 1;
+        step = movementDir == MENU_DIR_LEFT ? 1 : -1;
     }
-
-    step = movementDir == MENU_DIR_UP ? -1 : 1;
-    for (row += step; row >= 0 && row < PARTY_SIZE / 2; row += step)
+    else
     {
-        slot = GetSlotAtCell(row * 2 + column);
-        if (slot < 0)
-            slot = GetSlotAtCell(row * 2 + 1 - column);
+        step = movementDir;
+        cell = sPartyMenuCells[gPartyMenu.layout][*slotPtr] + step;
+    }
+    for (; cell >= 0 && cell < PARTY_SIZE; cell += step)
+    {
+        slot = GetSlotAtCell(cell);
         if (slot >= 0)
         {
             *slotPtr = slot;
             return;
         }
     }
-    *slotPtr = movementDir == MENU_DIR_DOWN && sPartyMenuInternal->chooseNumber ? PARTY_SIZE : PARTY_SIZE + 1;
+    *slotPtr = movementDir == MENU_DIR_DOWN && confirm ? PARTY_SIZE : PARTY_SIZE + 1;
 }
 
 u8 *GetMonNickname(struct Pokemon *mon, u8 *dest)
@@ -2289,7 +2407,6 @@ static void CreateCancelConfirmWindows(bool8 chooseNumber)
 {
     u8 confirmWindowId;
     u8 cancelWindowId;
-    u8 offset;
     u8 mainOffset;
 
     if (gPartyMenu.menuType != PARTY_MENU_TYPE_MULTI_SHOWCASE
@@ -2303,26 +2420,20 @@ static void CreateCancelConfirmWindows(bool8 chooseNumber)
             AddTextPrinterParameterized4(confirmWindowId, FONT_SMALL, mainOffset, 1, 0, 0, sFontColorTable[0], TEXT_SKIP_DRAW, gMenuText_Confirm);
             PutWindowTilemap(confirmWindowId);
             CopyWindowToVram(confirmWindowId, COPYWIN_GFX);
-            cancelWindowId = AddWindow(&sMultiCancelButtonWindowTemplate);
-            offset = 0;
         }
-        else
-        {
-            cancelWindowId = AddWindow(&sCancelButtonWindowTemplate);
-            offset = 3;
-        }
+        cancelWindowId = AddWindow(&sCancelButtonWindowTemplate);
         FillWindowPixelBuffer(cancelWindowId, PIXEL_FILL(0));
 
         // Branches are functionally identical. Second branch is never reached, Spin Trade wasnt fully implemented
         if (gPartyMenu.menuType != PARTY_MENU_TYPE_SPIN_TRADE)
         {
             mainOffset = GetStringCenterAlignXOffset(FONT_SMALL, gText_Cancel, 48);
-            AddTextPrinterParameterized3(cancelWindowId, FONT_SMALL, mainOffset + offset, 1, sFontColorTable[0], TEXT_SKIP_DRAW, gText_Cancel);
+            AddTextPrinterParameterized3(cancelWindowId, FONT_SMALL, mainOffset, 1, sFontColorTable[0], TEXT_SKIP_DRAW, gText_Cancel);
         }
         else
         {
             mainOffset = GetStringCenterAlignXOffset(FONT_SMALL, gText_Cancel2, 48);
-            AddTextPrinterParameterized3(cancelWindowId, FONT_SMALL, mainOffset + offset, 1, sFontColorTable[0], TEXT_SKIP_DRAW, gText_Cancel2);
+            AddTextPrinterParameterized3(cancelWindowId, FONT_SMALL, mainOffset, 1, sFontColorTable[0], TEXT_SKIP_DRAW, gText_Cancel2);
         }
         PutWindowTilemap(cancelWindowId);
         CopyWindowToVram(cancelWindowId, COPYWIN_GFX);
@@ -2353,8 +2464,6 @@ static void BlitCard(u8 windowId, u8 x, u8 y, u8 width, u8 height, bool8 hideHP)
         height = CARD_HEIGHT * 8;
     }
     BlitCardKind(windowId, hideHP ? CARD_NO_HP : CARD_FULL, x, y, width, height);
-    if (whole && !hideHP)
-        AddTextPrinterParameterized3(windowId, FONT_SMALL_NARROW, 41, 13, sFontColorTable[7], TEXT_SKIP_DRAW, COMPOUND_STRING("{TM_DE}HP$KP"));
 }
 
 static void DrawEmptySlot(u8 windowId)
@@ -2465,7 +2574,7 @@ static void DisplayPartyPokemonNickname(struct Pokemon *mon, struct PartyMenuBox
         if (c == 1)
             menuBox->infoRects->blitFunc(menuBox->windowId, menuBox->infoRects->dimensions[0], menuBox->infoRects->dimensions[1], menuBox->infoRects->dimensions[2], menuBox->infoRects->dimensions[3], FALSE);
         GetMonNickname(mon, nickname);
-        DisplayPartyPokemonBarDetailToFit(menuBox->windowId, nickname, 0, menuBox->infoRects->dimensions, 62);
+        DisplayPartyPokemonBarDetailToFit(menuBox->windowId, nickname, 0, menuBox->infoRects->dimensions, 52);
     }
 }
 
@@ -2628,11 +2737,11 @@ static void DisplayPartyPokemonDescriptionText(u8 stringID, struct PartyMenuBox 
 {
     if (c)
     {
-        menuBox->infoRects->blitFunc(menuBox->windowId, menuBox->infoRects->descTextLeft, menuBox->infoRects->descTextTop - 4,
-                                     menuBox->infoRects->descTextWidth, menuBox->infoRects->descTextHeight + 6, TRUE);
+        menuBox->infoRects->blitFunc(menuBox->windowId, menuBox->infoRects->descTextLeft, menuBox->infoRects->descTextTop,
+                                     menuBox->infoRects->descTextWidth, menuBox->infoRects->descTextHeight, TRUE);
     }
     if (c != 2)
-        AddTextPrinterParameterized3(menuBox->windowId, FONT_NORMAL, menuBox->infoRects->descTextLeft, menuBox->infoRects->descTextTop, sFontColorTable[0], 0, sDescriptionStringTable[stringID]);
+        AddTextPrinterParameterized3(menuBox->windowId, FONT_SMALL, menuBox->infoRects->descTextLeft, menuBox->infoRects->descTextTop, sFontColorTable[0], 0, sDescriptionStringTable[stringID]);
 }
 
 static void PartyMenuRemoveWindow(u8 *ptr)
@@ -2655,29 +2764,27 @@ void DisplayPartyMenuStdMessage(u32 stringId)
 
     if (stringId != PARTY_MSG_NONE)
     {
+        bool32 line = FALSE;
+
         switch (stringId)
         {
-        case PARTY_MSG_DO_WHAT_WITH_MON:
-            *windowPtr = AddWindow(&sDoWhatWithMonMsgWindowTemplate);
-            break;
-        case PARTY_MSG_DO_WHAT_WITH_ITEM:
-            *windowPtr = AddWindow(&sDoWhatWithItemMsgWindowTemplate);
-            break;
-        case PARTY_MSG_DO_WHAT_WITH_MAIL:
-            *windowPtr = AddWindow(&sDoWhatWithMailMsgWindowTemplate);
-            break;
-        case PARTY_MSG_RESTORE_WHICH_MOVE:
-        case PARTY_MSG_BOOST_PP_WHICH_MOVE:
-            *windowPtr = AddWindow(&sWhichMoveMsgWindowTemplate);
-            break;
         case PARTY_MSG_ALREADY_HOLDING_ONE:
             *windowPtr = AddWindow(&sAlreadyHoldingOneMsgWindowTemplate);
             break;
         case PARTY_MSG_WHICH_APPLIANCE:
             *windowPtr = AddWindow(&sOrderWhichApplianceMsgWindowTemplate);
             break;
+        case PARTY_MSG_DO_WHAT_WITH_MON:
+        case PARTY_MSG_DO_WHAT_WITH_ITEM:
+        case PARTY_MSG_DO_WHAT_WITH_MAIL:
+        case PARTY_MSG_RESTORE_WHICH_MOVE:
+        case PARTY_MSG_BOOST_PP_WHICH_MOVE:
+            *windowPtr = AddWindow(&sShortLineWindowTemplate);
+            line = TRUE;
+            break;
         default:
-            *windowPtr = AddWindow(&sDefaultPartyMsgWindowTemplate);
+            *windowPtr = AddWindow(sPartyMenuInternal->chooseNumber ? &sShortLineWindowTemplate : &sLineWindowTemplate);
+            line = TRUE;
             break;
         }
 
@@ -2691,9 +2798,19 @@ void DisplayPartyMenuStdMessage(u32 stringId)
             if (gPartiesCount[B_TRAINER_PLAYER] == 0)
                 stringId = PARTY_MSG_NO_POKEMON;
         }
-        DrawStdFrameWithCustomTileAndPalette(*windowPtr, FALSE, TILE_FRAME, 13);
         StringExpandPlaceholders(gStringVar4, sActionStringTable[stringId]);
-        AddTextPrinterParameterized(*windowPtr, FONT_NORMAL, gStringVar4, 0, 1, 0, 0);
+        if (line) // no frame: the words stand on the painted line
+        {
+            FillWindowPixelBuffer(*windowPtr, PIXEL_FILL(0));
+            PutWindowTilemap(*windowPtr);
+            AddTextPrinterParameterized3(*windowPtr, GetFontIdToFit(gStringVar4, FONT_NORMAL, 0, GetWindowAttribute(*windowPtr, WINDOW_WIDTH) * 8 - 6), 5, 1, sFontColorTable[7], TEXT_SKIP_DRAW, gStringVar4);
+            CopyWindowToVram(*windowPtr, COPYWIN_GFX);
+        }
+        else
+        {
+            DrawStdFrameWithCustomTileAndPalette(*windowPtr, FALSE, TILE_FRAME, 13);
+            AddTextPrinterParameterized(*windowPtr, FONT_NORMAL, gStringVar4, 0, 1, 0, 0);
+        }
         ScheduleBgCopyTilemapToVram(2);
     }
 }
@@ -3169,7 +3286,6 @@ static void MoveAndBufferPartySlot(const void *rectSrc, s16 x, s16 y, s16 width,
 
 static void MovePartyMenuBoxSprites(struct PartyMenuBox *menuBox, s16 offset)
 {
-    gSprites[menuBox->pokeballSpriteId].x2 += offset * 8;
     gSprites[menuBox->itemSpriteId].x2 += offset * 8;
     gSprites[menuBox->monSpriteId].x2 += offset * 8;
     gSprites[menuBox->statusSpriteId].x2 += offset * 8;
@@ -3292,7 +3408,6 @@ static void SwitchPartyMon(void)
     *mon1 = *mon2;
     *mon2 = *monBuffer;
     Free(monBuffer);
-    SwitchMenuBoxSprites(&menuBoxes[0]->pokeballSpriteId, &menuBoxes[1]->pokeballSpriteId);
     SwitchMenuBoxSprites(&menuBoxes[0]->itemSpriteId, &menuBoxes[1]->itemSpriteId);
     SwitchMenuBoxSprites(&menuBoxes[0]->monSpriteId, &menuBoxes[1]->monSpriteId);
     SwitchMenuBoxSprites(&menuBoxes[0]->statusSpriteId, &menuBoxes[1]->statusSpriteId);
@@ -4456,31 +4571,7 @@ static void SpriteCB_HeldItem(struct Sprite *sprite)
     }
 }
 
-static void CreatePartyMonPokeballSprite(struct Pokemon *mon, struct PartyMenuBox *menuBox)
-{
-    if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE)
-        menuBox->pokeballSpriteId = CreateSprite(&sSpriteTemplate_MenuPokeball, menuBox->spriteCoords[6], menuBox->spriteCoords[7], 8);
-}
-
-static void CreatePartyMonPokeballSpriteParameterized(enum Species species, struct PartyMenuBox *menuBox)
-{
-    if (species != SPECIES_NONE)
-    {
-        menuBox->pokeballSpriteId = CreateSprite(&sSpriteTemplate_MenuPokeball, menuBox->spriteCoords[6], menuBox->spriteCoords[7], 8);
-        gSprites[menuBox->pokeballSpriteId].oam.priority = 0;
-    }
-}
-
-// For Cancel when Confirm isnt present
-static u8 CreatePokeballButtonSprite(u8 x, u8 y)
-{
-    u8 spriteId = CreateSprite(&sSpriteTemplate_MenuPokeball, x, y, 8);
-
-    gSprites[spriteId].oam.priority = 2;
-    return spriteId;
-}
-
-// For Confirm and Cancel when both are present
+// For Confirm and Cancel
 static u8 CreateSmallPokeballButtonSprite(u8 x, u8 y)
 {
     return CreateSprite(&sSpriteTemplate_MenuPokeballSmall, x, y, 8);
@@ -4559,7 +4650,7 @@ static void UpdatePartyMonAilmentGfx(u8 status, struct PartyMenuBox *menuBox)
 
 void LoadPartyMenuAilmentGfx(void)
 {
-    LoadCompressedSpriteSheet(&sSpriteSheet_StatusIcons);
+    LoadCompressedSpriteSheet(Tourmaline_IsGerman() ? &sSpriteSheet_StatusIcons_DE : &sSpriteSheet_StatusIcons);
     LoadSpritePalette(&sSpritePalette_StatusIcons);
 }
 
@@ -8087,7 +8178,6 @@ static void SlideMultiPartyMenuBoxSpritesOneStep(u8 taskId)
         {
             MoveMultiPartyMenuBoxSprite(sPartyMenuBoxes[i].monSpriteId, tXPos - 8);
             MoveMultiPartyMenuBoxSprite(sPartyMenuBoxes[i].itemSpriteId, tXPos - 8);
-            MoveMultiPartyMenuBoxSprite(sPartyMenuBoxes[i].pokeballSpriteId, tXPos - 8);
             MoveMultiPartyMenuBoxSprite(sPartyMenuBoxes[i].statusSpriteId, tXPos - 8);
         }
     }

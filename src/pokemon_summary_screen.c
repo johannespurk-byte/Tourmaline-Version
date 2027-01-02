@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tourmaline_lang.h"
 #include "tourmaline_names.h"
 #include "main.h"
 #include "battle.h"
@@ -1165,6 +1166,12 @@ static const struct CompressedSpriteSheet sStatusIconsSpriteSheet =
     .size = 0x480,
     .tag = TAG_MON_STATUS
 };
+static const struct CompressedSpriteSheet sStatusIconsSpriteSheet_DE =
+{
+    .data = gStatusGfx_Icons_DE,
+    .size = 0x480,
+    .tag = TAG_MON_STATUS
+};
 static const struct SpritePalette sStatusIconsSpritePalette =
 {
     .data = gStatusPal_Icons,
@@ -1513,7 +1520,7 @@ static bool8 DecompressGraphics(void)
         sMonSummaryScreen->switchCounter++;
         break;
     case 9:
-        LoadCompressedSpriteSheet(&sStatusIconsSpriteSheet);
+        LoadCompressedSpriteSheet(Tourmaline_IsGerman() ? &sStatusIconsSpriteSheet_DE : &sStatusIconsSpriteSheet);
         sMonSummaryScreen->switchCounter++;
         break;
     case 10:

@@ -11,7 +11,7 @@ static const struct BgTemplate sPartyMenuBgTemplates[] =
     },
     {
         .bg = 1,
-        .charBaseIndex = 0,
+        .charBaseIndex = 2, // a whole screen of its own
         .mapBaseIndex = 30,
         .screenSize = 0,
         .paletteMode = 0,
@@ -29,10 +29,10 @@ static const struct BgTemplate sPartyMenuBgTemplates[] =
     },
 };
 
-// Tourmaline: six cards of the same size in two columns, the right one a little lower, like in
-// Black and White. The cards are drawn by dev_scripts/tourmaline/make_party_menu.py.
-#define CARD_WIDTH  14
-#define CARD_HEIGHT 5
+// Tourmaline: six cards below each other like in Sword and Shield, and a board with the chosen
+// Pokémon. Everything is drawn by dev_scripts/tourmaline/make_party_menu.py.
+#define CARD_WIDTH  17
+#define CARD_HEIGHT 3
 #define TILE_FRAME  0x20    // the frame of the message windows
 #define TILE_CARDS  0x32
 
@@ -43,40 +43,36 @@ static const struct PartyMenuBoxInfoRects sPartyBoxInfoRects[] =
         BlitCard,
         {
             // x, y, width, and height of
-            36,  2, 64, 13, // Nickname
-            37, 25, 28, 12, // Level
-            100, 3,  8, 12, // Gender
-            65, 25, 20, 12, // HP
-            81, 25, 26, 12, // Max HP
-            56, 18, 48,  3  // HP bar
+            43,  0, 56, 12, // Nickname
+            104, 0, 28, 12, // Level
+            95,  0,  8, 12, // Gender
+            91, 11, 20, 11, // HP
+            107, 11, 24, 11, // Max HP
+            41, 16, 48,  3  // HP bar
         },
-        37, 19, 68, 16      // Description text (e.g. NO USE)
+        43, 10, 80, 12      // Description text (e.g. NO USE)
     },
 };
 
-// The place of every slot: 0 and 1 at the top, 2 and 3 in the middle, 4 and 5 below. In battles with
-// a partner the left column belongs to the player and the right one to the partner.
+// The place of every slot from top to bottom. In battles with a partner the upper half belongs to the
+// player and the lower one to the partner.
 static const u8 sPartyMenuCells[PARTY_LAYOUT_COUNT][PARTY_SIZE] =
 {
     [PARTY_LAYOUT_SINGLE] = {0, 1, 2, 3, 4, 5},
     [PARTY_LAYOUT_DOUBLE] = {0, 1, 2, 3, 4, 5},
-    [PARTY_LAYOUT_MULTI] = {0, 1, 2, 4, 3, 5},
-    [PARTY_LAYOUT_MULTI_SHOWCASE] = {0, 2, 4, 1, 3, 5},
+    [PARTY_LAYOUT_MULTI] = {0, 3, 1, 2, 4, 5},
+    [PARTY_LAYOUT_MULTI_SHOWCASE] = {0, 1, 2, 3, 4, 5},
     [PARTY_LAYOUT_MULTI_FULL] = {0, 1, 2, 3, 4, 5},
     [PARTY_LAYOUT_MULTI_FULL_PARTNER] = {0, 1, 2, 3, 4, 5},
     [PARTY_LAYOUT_MULTI_FULL_SHOWCASE] = {0, 1, 2, 3, 4, 5},
     [PARTY_LAYOUT_MULTI_FULL_SHOWCASE_PARTNER] = {0, 1, 2, 3, 4, 5},
 };
 
-// Pokémon icon (x, y), held item (x, y), status condition (x, y), menu Poké Ball (x, y)
-static const u8 sPartyMenuSpriteCoords[PARTY_SIZE][4 * 2] = // of every place
+// Pokémon icon (x, y), held item (x, y), status condition (x, y)
+#define CARD_SPRITES(y) {18, 8 + (y), 32, 17 + (y), 119, 7 + (y)}
+static const u8 sPartyMenuSpriteCoords[PARTY_SIZE][3 * 2] = // of every place
 {
-    {26, 15, 39, 29, 58, 31, 25, 17},
-    {138, 23, 151, 37, 170, 39, 137, 25},
-    {26, 55, 39, 69, 58, 71, 25, 57},
-    {138, 63, 151, 77, 170, 79, 137, 65},
-    {26, 95, 39, 109, 58, 111, 25, 97},
-    {138, 103, 151, 117, 170, 119, 137, 105},
+    CARD_SPRITES(0), CARD_SPRITES(24), CARD_SPRITES(48), CARD_SPRITES(72), CARD_SPRITES(96), CARD_SPRITES(120),
 };
 
 static const u8 sCardGfx[] = INCGFX_U8("graphics/party_menu/card.png", ".4bpp");
@@ -95,14 +91,14 @@ static const u8 sFontColorTable[][3] =
     {TEXT_COLOR_WHITE,       TEXT_COLOR_BLUE,       TEXT_COLOR_LIGHT_BLUE}, // Field moves
     {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE,      TEXT_COLOR_DARK_GRAY},  // Unused
     {TEXT_COLOR_WHITE,       TEXT_COLOR_RED,        TEXT_COLOR_LIGHT_RED},  // Move relearner
-    {TEXT_COLOR_TRANSPARENT, 14, 2},                                        // "HP" on a card
+    {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY,  TEXT_COLOR_LIGHT_GRAY}, // the line at the bottom
 };
 
 #define CARD_WINDOW(slot, layer, cell)                          \
     {                                                           \
         .bg = layer,                                            \
-        .tilemapLeft = 1 + ((cell) & 1) * CARD_WIDTH,           \
-        .tilemapTop = (cell) / 2 * CARD_HEIGHT + ((cell) & 1),  \
+        .tilemapLeft = 0,                                       \
+        .tilemapTop = (cell) * CARD_HEIGHT,                     \
         .width = CARD_WIDTH,                                    \
         .height = CARD_HEIGHT,                                  \
         .paletteNum = 3 + (slot),                               \
@@ -135,10 +131,10 @@ static const struct WindowTemplate sSinglePartyMenuWindowTemplate[] =
 static const struct WindowTemplate sMultiPartyMenuWindowTemplate[] =
 {
     CARD_WINDOW(0, 0, 0),
-    CARD_WINDOW(1, 0, 1),
-    CARD_WINDOW(2, 0, 2),
-    CARD_WINDOW(3, 0, 4),
-    CARD_WINDOW(4, 0, 3),
+    CARD_WINDOW(1, 0, 3),
+    CARD_WINDOW(2, 0, 1),
+    CARD_WINDOW(3, 0, 2),
+    CARD_WINDOW(4, 0, 4),
     CARD_WINDOW(5, 0, 5),
     MESSAGE_WINDOW,
     DUMMY_WIN_TEMPLATE
@@ -147,26 +143,29 @@ static const struct WindowTemplate sMultiPartyMenuWindowTemplate[] =
 static const struct WindowTemplate sShowcaseMultiPartyMenuWindowTemplate[] =
 {
     CARD_WINDOW(0, 0, 0),
-    CARD_WINDOW(1, 0, 2),
-    CARD_WINDOW(2, 0, 4),
-    CARD_WINDOW(3, 2, 1),
-    CARD_WINDOW(4, 2, 3),
+    CARD_WINDOW(1, 0, 1),
+    CARD_WINDOW(2, 0, 2),
+    CARD_WINDOW(3, 2, 3),
+    CARD_WINDOW(4, 2, 4),
     CARD_WINDOW(5, 2, 5),
     DUMMY_WIN_TEMPLATE
 };
 
-static const struct WindowTemplate sCancelButtonWindowTemplate =
+// the words on the board
+#define BOARD_LEFT 17
+#define BOARD_PALETTE 11
+static const struct WindowTemplate sBoardWindowTemplate =
 {
     .bg = 0,
-    .tilemapLeft = 24,
-    .tilemapTop = 17,
-    .width = 6,
-    .height = 2,
-    .paletteNum = 3,
-    .baseBlock = 0x3CE,
+    .tilemapLeft = BOARD_LEFT,
+    .tilemapTop = 9,
+    .width = 13,
+    .height = 9,
+    .paletteNum = BOARD_PALETTE,
+    .baseBlock = TILE_CARDS + PARTY_SIZE * CARD_WIDTH * CARD_HEIGHT,
 };
 
-static const struct WindowTemplate sMultiCancelButtonWindowTemplate =
+static const struct WindowTemplate sCancelButtonWindowTemplate =
 {
     .bg = 0,
     .tilemapLeft = 24,
@@ -180,67 +179,35 @@ static const struct WindowTemplate sMultiCancelButtonWindowTemplate =
 static const struct WindowTemplate sConfirmButtonWindowTemplate =
 {
     .bg = 0,
-    .tilemapLeft = 24,
-    .tilemapTop = 16,
+    .tilemapLeft = 17,
+    .tilemapTop = 18,
     .width = 6,
     .height = 2,
     .paletteNum = 3,
     .baseBlock = 0x3DA,
 };
 
-static const struct WindowTemplate sDefaultPartyMsgWindowTemplate =
+// Messages of one line stand in the dark line at the bottom, left of the buttons
+static const struct WindowTemplate sLineWindowTemplate =
 {
     .bg = 2,
-    .tilemapLeft = 1,
-    .tilemapTop = 17,
-    .width = 21,
+    .tilemapLeft = 0,
+    .tilemapTop = 18,
+    .width = 22,
     .height = 2,
     .paletteNum = 15,
     .baseBlock = 0x24F,
 };
 
-static const struct WindowTemplate sDoWhatWithMonMsgWindowTemplate =
+static const struct WindowTemplate sShortLineWindowTemplate = // beside a menu or the button CONFIRM
 {
     .bg = 2,
-    .tilemapLeft = 1,
-    .tilemapTop = 17,
+    .tilemapLeft = 0,
+    .tilemapTop = 18,
     .width = 16,
     .height = 2,
     .paletteNum = 15,
-    .baseBlock = 0x279,
-};
-
-static const struct WindowTemplate sDoWhatWithItemMsgWindowTemplate =
-{
-    .bg = 2,
-    .tilemapLeft = 1,
-    .tilemapTop = 17,
-    .width = 20,
-    .height = 2,
-    .paletteNum = 15,
-    .baseBlock = 0x299,
-};
-
-static const struct WindowTemplate sDoWhatWithMailMsgWindowTemplate =
-{
-    .bg = 2,
-    .tilemapLeft = 1,
-    .tilemapTop = 17,
-    .width = 18,
-    .height = 2,
-    .paletteNum = 15,
-    .baseBlock = 0x299,
-};
-
-static const struct WindowTemplate sWhichMoveMsgWindowTemplate =
-{
-    .bg = 2,
-    .tilemapLeft = 1,
-    .tilemapTop = 17,
-    .width = 16,
-    .height = 2,
-    .paletteNum = 15,
-    .baseBlock = 0x299,
+    .baseBlock = 0x24F,
 };
 
 static const struct WindowTemplate sAlreadyHoldingOneMsgWindowTemplate =
@@ -387,7 +354,7 @@ static const u8 sPartyBoxSelectedForActionPalIds1[] = {100, 101, 102};
 static const u8 sPartyBoxEmptySlotPalIds2[] = {49, 55, 56};
 static const u8 sPartyBoxMultiPalIds2[] = {65, 71, 72};
 static const u8 sPartyBoxFaintedPalIds2[] = {81, 87, 88};
-static const u8 sPartyBoxCurrSelectionPalIds2[] = {97, 103, 104};
+static const u8 sPartyBoxCurrSelectionPalIds2[] = {113, 119, 120};
 static const u8 sPartyBoxSelectedForActionPalIds2[] = {161, 167, 168};
 static const u8 sPartyBoxNoMonPalIds[] = {17, 27, 28};
 
@@ -844,6 +811,11 @@ static const struct CompressedSpriteSheet sSpriteSheet_StatusIcons =
 static const struct SpritePalette sSpritePalette_StatusIcons =
 {
     gStatusPal_Icons, TAG_STATUS_ICONS
+};
+
+static const struct CompressedSpriteSheet sSpriteSheet_StatusIcons_DE =
+{
+    gStatusGfx_Icons_DE, 0x480, TAG_STATUS_ICONS
 };
 
 const struct SpriteTemplate gSpriteTemplate_StatusIcons =

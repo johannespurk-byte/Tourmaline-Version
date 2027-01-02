@@ -322,14 +322,14 @@ Das Limit ist immer das **Level des stärksten Pokémon im Team des nächsten Bo
 | Bildschirm | Was er kann | Datei |
 |---|---|---|
 | Hauptmenü | Insel bei Nacht, Karte mit Spielstand und Team, Neues Spiel, Optionen | `src/tourmaline/main_screen.c` |
-| Startmenü | eine Kachel mit Bild für jeden Punkt, darunter das Team; SELECT speichert | `src/tourmaline_start_menu.c`, Bilder `make_menu_icons.py` |
+| Startmenü | Raster aus Kacheln; unter dem Raster steht zum gewählten Punkt ein aktueller Wert (z. B. gefangene Arten), dazu Team, Geld und Uhr; Speichern mit eigener Seite; SELECT speichert sofort | `src/tourmaline_start_menu.c`, Bilder `make_menu_icons.py` |
 | Pokédex | Kästchen mit allen Pokémon, Filter nach gesehen, gefangen und Typ, Werte, Entwicklungen, Attacken, Fundorte | `src/tourmaline/dex.c` |
 | Beutel | zwölf Taschen als Raster mit Bildern, bei TMs sieht man, wer sie lernt | `src/item_menu.c`, `src/tourmaline/bag_grid.h`, Grafik `make_bag.py` |
-| Team | Aufbau wie in Schwarz und Weiß | `src/party_menu.c`, Grafik `make_party_menu.py` |
+| Team | Aufbau wie in Schwert und Schild: links die Liste, rechts eine Tafel mit Bild, Typen, Fähigkeit, Item und Attacken; links/rechts springt an den Anfang und das Ende | `src/party_menu.c`, Grafik `make_party_menu.py` |
 | Bericht | Name, Wesen, Fähigkeit, Attacken, FP und DV direkt ändern | `src/tourmaline/report.c` |
 | Trainerpass | Orden, Spielzeit, Fortschritt, bis zu fünf Sterne, lässt sich umdrehen | `src/tourmaline/trainer_pass.c` |
 | Aufgaben | ein Buch: links die Liste, rechts der nächste Schritt und die Belohnung | `src/tourmaline/quest_log.c` |
-| Optionen | drei Gruppen mit Live-Vorschau, neu: Dauerlauf, Spitznamen, Menüfarbe | `src/option_menu.c` |
+| Optionen | vier Gruppen (Spiel, Kampf, Menü, Ton), neu: Tempo der Animationen, Lautstärke der Musik, KP-Alarm, Wirkungs-Hinweis, Ortsnamen, Bewegung in Menüs, Uhr mit 12 oder 24 Stunden | `src/option_menu.c` |
 | Raids | siehe Abschnitt 4 | `src/tourmaline/raid_*.c` |
 
 Die Grafik-Skripte liegen in `dev_scripts/tourmaline/`. Die gemalten Hintergründe macht `make_ui_art.py`.
@@ -340,7 +340,7 @@ Die Grafik-Skripte liegen in `dev_scripts/tourmaline/`. Die gemalten Hintergrün
 
 ### Eine neue Option
 
-In `src/option_menu.c`: ein Name im `enum`, ein Eintrag in `sOptions` (Name, Erklärung, Auswahl), je eine Zeile in `Get()` und `Set()` und der Platz in `sGroups`. Gespeichert wird in `struct SaveBlock2` in `include/global.h`; dort sind in `padding2` noch 9 Bits frei.
+In `src/option_menu.c`: ein Name im `enum`, ein Eintrag in `sOptions` (Name, Erklärung, Auswahl), je eine Zeile in `Get()` und `Set()` und der Platz in `sGroups`. Gespeichert wird in `struct SaveBlock2` in `include/global.h`; die Bits neben `optionsAnimSpeed` sind die letzten, für mehr braucht es ein neues Feld.
 
 ### Ein eigenes Menü bauen
 

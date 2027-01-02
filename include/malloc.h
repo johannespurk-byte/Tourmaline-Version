@@ -68,6 +68,7 @@ void *AllocZeroedUnchecked_(u32 size, const char *location);
 void Free(void *pointer);
 void InitHeap(void *heapStart, u32 heapSize);
 void PrintHeap(void);
+u32 GetLargestFreeHeapBlock(void);
 
 const struct MemBlock *HeapHead(void);
 const char *MemBlockLocation(const struct MemBlock *block);
