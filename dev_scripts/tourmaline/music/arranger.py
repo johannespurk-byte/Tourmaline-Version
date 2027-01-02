@@ -29,6 +29,8 @@ CH_MINOR = [(0, 'm', .5), (8, 'M', .45), (10, 'M', .45), (5, 'm', .3), (7, 'M', 
 CH_MAJOR = [(0, 'M', .5), (5, 'M', .45), (7, 'M', .4), (9, 'm', .4), (2, 'm', .3), (4, 'm', .2), (10, 'M', .0), (8, 'M', -.1)]
 # who keeps playing when all 12 voices are in use. Never above 1: the sound effects begin at 2, and what is lower than the music is swallowed
 PRIORITY = dict(lead=1, bass=1, drums=1, guitar=0, second=0, hits=0, answer=0, pad=0, sq1=0, sq2=0)
+# instruments that can hold a note and let it swing
+SINGERS = {'overdrive', 'fretless', 'strings', 'choir', 'voice', 'trumpet', 'horn', 'oboe', 'flute', 'shaku', 'whistle', 'accordion', 'sqs', 'saw', 'brass', 'sq25', 'sq50'}
 IV = {'m': (0, 3, 7), 'M': (0, 4, 7), 'd': (0, 3, 6)}
 
 # ------------------------------------------------------------------ instruments (voice group tourmaline_v5)
@@ -113,6 +115,8 @@ class Theme:
         self.shift = 0                         # key of the section
         lead = s.get('lead', 'trumpet')
         self.tr = {}
+        self.now = {'lead': s.get('lead', 'trumpet'), 'second': s.get('second', 'strings'), 'answer': s.get('answer', 'horn')}
+        self.lfo = set()
         for ch, (n, prog, vol, pan) in enumerate((
                 ('lead', lead, 127, 64), ('second', s.get('second', 'strings'), 100, 46), ('answer', s.get('answer', 'horn'), 104, 82),
                 ('guitar', s.get('guitar', 'power'), s.get('guitar_vol', 68), 88), ('pad', s.get('pad', 'strings'), 70, 40),
@@ -206,6 +210,16 @@ class Theme:
         T = self.tr[tr]
         if prog:
             T.program(self.t(at), P[prog])
+        # played, not typed: louder where the tune climbs, a breath of vibrato on long notes, a grace note before a leap
+        low = [self.pitch(g, a) for _, _, g, a in mel]
+        middle, before = (sum(low) / len(low) if low else 0), None
+        alive = tr in ('lead', 'second', 'answer')
+        sings = alive and (prog or self.now.get(tr)) in SINGERS
+        if prog:
+            self.now[tr] = prog
+        if alive and tr not in self.lfo:
+            self.lfo.add(tr)
+            T.cc(0, 21, 44)
         for s, l, g, a in mel:
             if l < min_len:
                 continue
@@ -216,7 +230,17 @@ class Theme:
                 p -= 12
             n = max(3, int(l * E * gate) - (1 if l >= 1 else 0))
             v = vel + (6 if s % self.nb == 0 else 0) - (8 if l < 1 else 0)
-            T.note(self.t(at) + int(s * E) + delay, p, n, v)
+            v += max(-9, min(8, int((self.pitch(g, a) + (3 if third else 0) - middle) * .8)))
+            t = self.t(at) + int(s * E) + delay
+            if sings and not third and tr == 'lead' and l >= 2 and before is not None and p - before >= 4 and s % (4 * self.nb) >= self.nb and s % self.nb == 0:
+                T.note(t, self.pitch(g - 1, 0) + up if p - self.pitch(g - 1, 0) - up in (1, 2) else p - 1, 2, v - 14)
+                T.note(t + 3, p, n - 3, v)
+            else:
+                T.note(t, p, n, v)
+            if sings and l >= 3:
+                T.cc(t + n // 3, 1, 5)
+                T.cc(t + n, 1, 0)
+            before = p
 
     def answers(self, tr, bars, chords, vel=88, low=57, at=0):
         """short figures in the long notes and rests of the tune"""

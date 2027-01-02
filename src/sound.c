@@ -39,14 +39,14 @@ static void RestoreBGMVolumeAfterPokemonCry(void);
 
 // The 1st argument in the table is the length of the fanfare, measured in frames. This is calculated by taking the duration of the midi file, multiplying by 59.72750056960583, and rounding up to the next nearest integer.
 static const struct Fanfare sFanfares[] = {
-    [FANFARE_LEVEL_UP]            = { MUS_LEVEL_UP,                62 },
-    [FANFARE_OBTAIN_ITEM]         = { MUS_OBTAIN_ITEM,            92 },
+    [FANFARE_LEVEL_UP]            = { MUS_LEVEL_UP,                 62 },
+    [FANFARE_OBTAIN_ITEM]         = { MUS_OBTAIN_ITEM,             92 },
     [FANFARE_EVOLVED]             = { MUS_EVOLVED,             197 },
     [FANFARE_OBTAIN_TMHM]         = { MUS_OBTAIN_TMHM,         122 },
     [FANFARE_HEAL]                = { MUS_HEAL,                120 },
     [FANFARE_OBTAIN_BADGE]        = { MUS_OBTAIN_BADGE,        245 },
     [FANFARE_MOVE_DELETED]        = { MUS_MOVE_DELETED,        128 },
-    [FANFARE_OBTAIN_BERRY]        = { MUS_OBTAIN_BERRY,           81 },
+    [FANFARE_OBTAIN_BERRY]        = { MUS_OBTAIN_BERRY,            81 },
     [FANFARE_AWAKEN_LEGEND]       = { MUS_AWAKEN_LEGEND,       710 },
     [FANFARE_SLOTS_JACKPOT]       = { MUS_SLOTS_JACKPOT,       250 },
     [FANFARE_SLOTS_WIN]           = { MUS_SLOTS_WIN,           150 },
@@ -56,7 +56,7 @@ static const struct Fanfare sFanfares[] = {
     [FANFARE_RG_DEX_RATING]       = { MUS_RG_DEX_RATING,       196 },
     [FANFARE_OBTAIN_B_POINTS]     = { MUS_OBTAIN_B_POINTS,     175 },
     [FANFARE_OBTAIN_SYMBOL]       = { MUS_OBTAIN_SYMBOL,       208 },
-    [FANFARE_REGISTER_MATCH_CALL] = { MUS_REGISTER_MATCH_CALL,    68 },
+    [FANFARE_REGISTER_MATCH_CALL] = { MUS_REGISTER_MATCH_CALL,     68 },
 };
 
 void InitMapMusic(void)

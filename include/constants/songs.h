@@ -795,6 +795,10 @@
 #define SE_TM_CAST_DARK             851
 #define SE_TM_CAST_FAIRY            852
 #define SE_TM_CAST_SOUND            853
+#define MUS_TM_FROSTHORN            854
+#define MUS_TM_FROSTHORN_SNOW       855
+#define MUS_TM_FIRNHEIM             856
+#define MUS_TM_FROST_CAVE           857
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

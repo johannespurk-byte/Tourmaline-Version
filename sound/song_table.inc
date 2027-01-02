@@ -862,6 +862,10 @@ gSongTable::
 	song se_tm_cast_dark, MUSIC_PLAYER_SE1, 1
 	song se_tm_cast_fairy, MUSIC_PLAYER_SE1, 1
 	song se_tm_cast_sound, MUSIC_PLAYER_SE1, 1
+	song mus_tm_frosthorn, MUSIC_PLAYER_BGM, 0
+	song mus_tm_frosthorn_snow, MUSIC_PLAYER_BGM, 0
+	song mus_tm_firnheim, MUSIC_PLAYER_BGM, 0
+	song mus_tm_frost_cave, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

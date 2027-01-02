@@ -83,11 +83,35 @@ PLACES = {
         form=['A kbp', 'A kbr2ap lead=flute', 'B kbrcp lead=strings', 'A kbr2apq lead=trumpet', 'B kbr2pq lead=flute key=2'],
         A=['5:1 6:1 8:3 10:1 9:2', '8:1 9:1 10:6', '5:1 6:1 8:3 10:1 12:2', '11:1 10:1 9:6', '13:3 12:1 10:2 8:2', '9:1 10:1 11:3 9:1 6:2', '8:3 6:1 9:2 7:2', '8:6 r:2'],
         B=['12:4 10:2 8:2', '11:4 9:4', '10:4 8:2 6:2', '9:6 r:2', '11:4 9:2 6:2', '10:3 9:1 8:4', '6:2 8:2 9:2 10:2', '9:4 7:4']),
-    # the nightmare: home, but every second note is wrong
-    'nightmare': dict(key='C#', mode='locrian', bpm=70, lead='glock', lead_b='choir', second='strings', answer='sq12', pad='strings', comp='trem', comp_v='strings', walk='heart', perc='heart', intro='none', turn='none', arp='down',
-        form=['A r', 'A kbr2', 'B kbrp', 'H kbrp lead=voice', 'A kbr2pe lead=bell key=1', 'B kbrpq lead=choir'],
-        A=['5:1 6:1 8:3 10:1 9:2', '8:1 6:1 5:6', '5:1 6:1 8:3 9:1 7:2', '8:8', '4:1 5:1 7:3 8:1 6:2', '5:1 3:1 2:6', '4:1 5:1 6:3 5:1 2:2', '1:6 r:2'],
-        B=['8:6 9:2', '8:4 5:4', '10:6 9:2', '5:8', '6:4 8:4', '5:4 2:4', '4:3 3:1 2:4', '5:8']),
+    # the nightmare: the lullaby of CORALIA on a broken music box. Every bar lacks its last beat, a heart beats below,
+    # then it notices that one is listening, runs after one - and is suddenly quite near and quite soft
+    'nightmare': dict(key='C#', mode='locrian', bpm=92, bar=7, lead='glock', lead_b='choir', second='voice', answer='bell', pad='strings', comp='arp', comp_v='harp', walk='long', perc='limp', intro='none', turn='none', arp='down',
+        drums='broken', drums_b2='motor', riff_a='long', guitar='harp', guitar_vol=74, ost='1:1 1:1 b2:1 1:1 4:1 b2:1 1:1', ost_v='acid', ost_move=False,
+        form=['A r', 'A kr2e', 'A kbrcp', 'B bprq lead=choir', 'H dobp lead=church', 'A dob2pe lead=saw key=1 drums=motor', 'B dbpcqt lead=voice', 'H r lead=voice up=-12', 'A kre key=-1'],
+        A=['5:1 6:1 8:2 10:2 9:1', '8:1 6:1 5:5', '5:1 6:1 8:2 9:2 b8:1', '8:5 r:2', '4:1 5:1 7:2 8:2 6:1', '5:1 3:1 2:5', '4:1 5:1 6:2 5:2 2:1', '1:5 r:2'],
+        B=['8:5 9:2', '8:3 5:4', '10:5 9:2', '5:7', '6:3 8:4', '5:3 2:4', '4:3 3:2 2:2', '5:7']),
+    # FROSTHORN, the slopes: an alphorn over the valley, goats, loose stones, one foot before the other
+    'frosthorn': dict(key='Eb', mode='mixolydian', bpm=132, lead='horn', lead_b='strings', second='trumpet', answer='flute', pad='strings', comp='rock', comp_v='nylon', walk='drive', perc='pop', intro='call', turn='run', arp='wide',
+        drums='march', drums_b2='half', riff_a='sync', guitar='strings', guitar_vol=66,
+        form=['A kbr', 'A kbr2a', 'B kbrp lead=trumpet', 'A dbk2apt lead=brass', 'C kp2 lead=oboe', 'B dbkpqt drums=half lead=strings', 'A dbk2aptq lead=trumpet key=2'],
+        A=['1:2 5:2 8:3 7:1', '8:2 5:2 4:2 5:2', '1:2 5:2 8:3 9:1', '10:2 9:1 8:1 9:4', '12:3 11:1 10:2 8:2', '11:3 10:1 9:2 7:2', '8:2 7:1 5:1 4:2 7:2', '8:6 r:2'],
+        B=['12:6 10:2', '11:4 9:4', '10:3 11:1 10:2 8:2', '7:6 r:2', '8:3 9:1 10:2 12:2', '13:4 11:4', '10:2 9:2 8:2 7:2', '9:4 5:4'],
+        C=['3:2 5:2 8:4', '7:2 4:2 5:4', '4:2 6:2 9:4', '8:2 7:2 5:4']),
+    # the snow above it: everything is far away. Glass, breath, steps; the alphorn of below, slow, under the ice
+    'frosthorn_snow': dict(key='B', mode='lydian', bpm=84, lead='glock', lead_b='flute', second='harp', answer='horn', pad='choir', comp='arp', comp_v='harp', walk='half', perc='light', intro='bells', turn='none', arp='up',
+        form=['A kp', 'A kbr2pa', 'B kbrcp lead=flute', 'A kbr2pqe lead=voice', 'H pq lead=horn up=-12', 'B kbr2pqa lead=strings'],
+        A=['1:1 5:1 8:4 7:2', '9:2 8:1 7:1 5:4', '1:1 5:1 8:4 10:2', '11:2 10:1 8:1 9:4', '12:3 11:1 10:2 7:2', '8:2 5:2 6:4', '5:1 6:1 7:2 9:2 7:2', '8:6 r:2'],
+        B=['10:6 9:1 8:1', '7:4 5:4', '8:3 9:1 10:2 12:2', '11:6 r:2', '13:4 12:2 10:2', '9:3 8:1 7:4', '6:2 8:2 9:2 7:2', '8:4 5:4']),
+    # FIRNHEIM: smoke from the chimneys, wooden sledges, bells at the door; warm because it is cold outside
+    'firnheim': dict(key='G', mode='major', bpm=116, bar=12, lead='oboe', lead_b='accordion', second='flute', answer='glock', pad='strings', comp='jig', comp_v='pizz', walk='jig', perc='clog', intro='comp', turn='none',
+        form=['A kbr', 'A kbr2a', 'B kbrp lead=accordion', 'A kbr2ap lead=flute', 'B kbr2pq lead=strings', 'A kbr2apq key=2 lead=glock'],
+        A=['5:2 6:1 5:2 3:1 5:3 8:3', '7:2 8:1 7:2 5:1 6:6', '4:2 5:1 6:2 8:1 7:3 5:3', '6:2 5:1 3:2 2:1 2:6', '5:2 6:1 5:2 3:1 5:3 10:3', '9:2 10:1 9:2 7:1 8:6', '6:2 7:1 8:2 9:1 8:3 7:3', '8:9 r:3'],
+        B=['10:3 10:2 9:1 8:3 5:3', '9:3 9:2 8:1 7:6', '8:3 8:2 7:1 6:3 8:3', '7:9 r:3', '10:3 10:2 11:1 12:3 10:3', '11:3 10:3 9:6', '8:2 9:1 8:2 6:1 5:3 7:3', '9:6 7:6']),
+    # the ice halls of the trial: drops, a choir inside the glacier, something walks above one's head
+    'frost_cave': dict(key='D', mode='phrygian', bpm=76, lead='bell', lead_b='voice', second='choir', answer='glock', pad='choir', comp='arp', comp_v='harp', walk='pulse8', perc='heart', intro='bells', turn='none', arp='down',
+        form=['A kp', 'A kbrc', 'B kbrp lead=voice', 'A kbr2pe lead=shaku', 'B kbr2pqt lead=horn'],
+        A=['5:3 4:1 5:4', '8:3 7:1 5:4', '6:3 5:1 4:2 2:2', '1:6 r:2', '5:3 4:1 5:2 8:2', '9:3 8:1 7:4', '6:2 5:2 4:2 2:2', '1:6 r:2'],
+        B=['8:6 9:2', '8:4 7:4', '6:4 8:4', '5:8', '9:6 8:2', '7:4 5:4', '4:2 5:2 4:2 2:2', '1:8']),
     # PALMERA: the harbour plays cards, the boats come home, a bossa for grown-ups
     'palmera': dict(key='D', mode='major', bpm=128, lead='nylon', lead_b='trumpet', second='flute', answer='epiano', pad='epiano', comp='bossa', comp_v='epiano', walk='latin', perc='bossa', sea=True, intro='comp', turn='none',
         form=['A kbr', 'A kbr2 lead=flute', 'B kbrp lead=trumpet', '! kbrp lead=epiano n=8', 'A kbr2ap', 'B kbr2p lead=accordion'],
