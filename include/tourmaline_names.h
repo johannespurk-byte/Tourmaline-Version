@@ -22,6 +22,7 @@ const u8 *Tourmaline_SkipFontCode(const u8 *str);
 
 // The German name if the game runs in German and there is one, else NULL.
 const u8 *Tourmaline_GermanMoveName(u32 move);
+void Tourmaline_JoinBrokenWords(u8 *str); // takes the hyphens of broken lines out
 // The name of an ability in the chosen language.
 const u8 *GetAbilityName(u32 ability);
 

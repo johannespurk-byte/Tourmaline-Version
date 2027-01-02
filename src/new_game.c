@@ -106,6 +106,9 @@ static void SetDefaultOptions(void)
     gSaveBlock2Ptr->optionsFollowersOff = FALSE;
     gSaveBlock2Ptr->optionsBattleSceneOff = FALSE;
     gSaveBlock2Ptr->optionsBattleText = OPTIONS_BATTLE_TEXT_NORMAL;
+    gSaveBlock2Ptr->optionsAutoRun = FALSE;
+    gSaveBlock2Ptr->optionsNoNicknames = FALSE;
+    gSaveBlock2Ptr->optionsMenuColor = 0;
     gSaveBlock2Ptr->regionMapZoom = FALSE;
 }
 

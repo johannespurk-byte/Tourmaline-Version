@@ -33,7 +33,9 @@
 // each Pokémon: data, stats, evolutions, moves and places. The page after a catch is still in
 // src/pokedex.c.
 
-#define LIST_ROWS    7
+#define GRID_COLUMNS 5
+#define GRID_ROWS    4
+#define GRID_CELLS   (GRID_COLUMNS * GRID_ROWS)
 #define MAX_EVOS     24
 #define EVO_ROWS     4
 #define MAX_MOVES    200
@@ -82,6 +84,9 @@ struct Dex
     u8 picWait;
     u8 moveKind;
     bool8 shiny;
+    u8 icons[GRID_CELLS];           // sprite + 1 of number n of the list: always icons[n % GRID_CELLS]
+    u16 iconPlace[GRID_CELLS];      // its place in the list + 1
+    u8 types[3];                    // sprite + 1
     u16 count;
     u16 cursor;
     u16 top;
@@ -109,7 +114,7 @@ TEXT2(sText_FilterSeen, "Seen", "Gesehen");
 TEXT2(sText_FilterCaught, "Caught", "Gefangen");
 TEXT2(sText_FilterType, "By type", "Nach Typ");
 TEXT2(sText_NoneHere, "Nothing here yet.", "Hier ist noch nichts.");
-TEXT2(sText_ListHelp, "{A_BUTTON} Open  {L_BUTTON}{R_BUTTON} Filter  {LEFT_ARROW}{RIGHT_ARROW} Page  {B_BUTTON} Back", "{A_BUTTON} Öffnen  {L_BUTTON}{R_BUTTON} Filter  {LEFT_ARROW}{RIGHT_ARROW} Seite  {B_BUTTON} Zurück");
+TEXT2(sText_ListHelp, "{A_BUTTON} Open  {L_BUTTON}{R_BUTTON} Filter  {B_BUTTON} Back", "{A_BUTTON} Öffnen  {L_BUTTON}{R_BUTTON} Filter  {B_BUTTON} Zurück");
 TEXT2(sText_InfoHelp, "{A_BUTTON} Cry  {SELECT_BUTTON} Shiny  {L_BUTTON}{R_BUTTON} Next Pokémon  {B_BUTTON} Back", "{A_BUTTON} Ruf  {SELECT_BUTTON} Schillernd  {L_BUTTON}{R_BUTTON} Blättern  {B_BUTTON} Zurück");
 TEXT2(sText_EvoHelp, "{UP_ARROW}{DOWN_ARROW} Choose  {A_BUTTON} Go there  {B_BUTTON} Back", "{UP_ARROW}{DOWN_ARROW} Wählen  {A_BUTTON} Dorthin  {B_BUTTON} Zurück");
 TEXT2(sText_MoveHelp, "{UP_ARROW}{DOWN_ARROW} Scroll  {A_BUTTON} Level / TM / Eggs  {B_BUTTON} Back", "{UP_ARROW}{DOWN_ARROW} Blättern  {A_BUTTON} Level / TM / Eier  {B_BUTTON} Zurück");
@@ -219,6 +224,17 @@ static bool32 HasFlag(u32 number, u32 what)
 
 // ---------------------------------------------------------------- the list
 
+static void KeepInSight(void)
+{
+    u32 row = sDex->cursor / GRID_COLUMNS, top = sDex->top / GRID_COLUMNS;
+
+    if (row < top)
+        top = row;
+    else if (row >= top + GRID_ROWS)
+        top = row - GRID_ROWS + 1;
+    sDex->top = top * GRID_COLUMNS;
+}
+
 static void MakeList(u32 number)
 {
     u32 i;
@@ -257,9 +273,21 @@ static void MakeList(u32 number)
             sDex->cursor = sDex->count;
         sDex->list[sDex->count++] = i;
     }
-    sDex->top = sDex->cursor < LIST_ROWS / 2 ? 0 : sDex->cursor - LIST_ROWS / 2;
-    if (sDex->top + LIST_ROWS > sDex->count)
-        sDex->top = sDex->count > LIST_ROWS ? sDex->count - LIST_ROWS : 0;
+    KeepInSight();
+}
+
+// ---------------------------------------------------------------- the list: boxes with icons
+
+static void FreeTypes(void)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sDex->types); i++)
+    {
+        if (sDex->types[i] != 0)
+            DestroySprite(&gSprites[sDex->types[i] - 1]);
+        sDex->types[i] = 0;
+    }
 }
 
 static void DrawListPic(void)
@@ -268,56 +296,133 @@ static void DrawListPic(void)
     enum Species species = NationalPokedexNumToSpecies(number);
     enum Type type1 = GetSpeciesType(species, 0), type2 = GetSpeciesType(species, 1);
 
-    UiKit_ResetSprites();
+    FreeTypes();
     if (sDex->filter >= FILTER_TYPES)
-        UiKit_TypeIcon(sDex->filter - FILTER_TYPES + TYPE_NORMAL, 214, 9);
+        sDex->types[2] = UiKit_TypeIcon(sDex->filter - FILTER_TYPES + TYPE_NORMAL, 218, 9) + 1;
     if (sDex->count == 0 || !HasFlag(number, FLAG_GET_SEEN))
         return;
-    UiKit_MonPic(species, FALSE, 0xFF, 52, 72);
-    UiKit_TypeIcon(type1, type1 == type2 ? 52 : 34, 133);
+    UiKit_MonPic(species, FALSE, 0xFF, 52, 74);
+    sDex->types[0] = UiKit_TypeIcon(type1, type1 == type2 ? 52 : 34, 119) + 1;
     if (type1 != type2)
-        UiKit_TypeIcon(type2, 70, 133);
+        sDex->types[1] = UiKit_TypeIcon(type2, 70, 119) + 1;
+}
+
+// makes the icons of the boxes that have come into sight and moves the others
+static void PlaceIcons(void)
+{
+    u32 i, k;
+
+    for (i = 0; i < GRID_CELLS; i++)
+    {
+        u32 place = sDex->iconPlace[i];
+
+        if (place != 0 && (place - 1 < sDex->top || place - 1 >= sDex->top + GRID_CELLS))
+        {
+            if (sDex->icons[i] != 0)
+                FreeAndDestroyMonIconSprite(&gSprites[sDex->icons[i] - 1]);
+            sDex->icons[i] = sDex->iconPlace[i] = 0;
+        }
+    }
+    for (i = 0; i < GRID_CELLS && sDex->top + i < sDex->count; i++)
+    {
+        u32 place = sDex->top + i, number = sDex->list[place];
+        s32 x = 107 + i % GRID_COLUMNS * 25 + 12, y = 22 + i / GRID_COLUMNS * 31 + 10;
+
+        k = place % GRID_CELLS;
+        if (sDex->iconPlace[k] == 0)
+        {
+            sDex->iconPlace[k] = place + 1;
+            if (HasFlag(number, FLAG_GET_SEEN))
+            {
+                u32 id = CreateMonIcon(NationalPokedexNumToSpecies(number), SpriteCallbackDummy, x, y, 3, 0xFF);
+
+                if (id < MAX_SPRITES)
+                {
+                    gSprites[id].oam.priority = 1;
+                    sDex->icons[k] = id + 1;
+                }
+            }
+        }
+        if (sDex->icons[k] != 0)
+        {
+            struct Sprite *sprite = &gSprites[sDex->icons[k] - 1];
+
+            sprite->x = x;
+            sprite->y = y;
+            sprite->callback = place == sDex->cursor ? SpriteCB_MonIcon : SpriteCallbackDummy;
+            sprite->subpriority = place == sDex->cursor ? 2 : 3;
+        }
+    }
 }
 
 static void DrawList(void)
 {
-    u32 i;
-    u8 str[48];
+    u32 i, number;
+    u8 str[48], *end;
 
     UiKit_Clear();
     StringCopy(str, sDex->filter == FILTER_ALL ? T2(sText_FilterAll) : sDex->filter == FILTER_SEEN ? T2(sText_FilterSeen)
                         : sDex->filter == FILTER_CAUGHT ? T2(sText_FilterCaught) : T2(sText_FilterType));
     UiKit_Header(T2(sText_Title), NULL);
-    UiKit_TextRight(sDex->filter >= FILTER_TYPES ? 190 : 232, 1, FONT_NORMAL, gUiAccent, str);
+    UiKit_TextRight(sDex->filter >= FILTER_TYPES ? 196 : 232, 1, FONT_NORMAL, gUiWhite, str);
     UiKit_Footer(T2(sText_ListHelp));
 
-    UiKit_Card(5, 22, 94, 122, UC_CARD, UC_ACCENT);
-    UiKit_Gem(12, 32, 80, UC_CARD2, UC_ACCENT2);
-    Number(StringCopy(str, T2(sText_Seen)), sDex->seen);
-    UiKit_TextCenter(52, 24, FONT_SMALL, gUiGrey, str, 86);
+    // how complete it is
+    UiKit_Card(4, 128, 98, 18, UC_DEEP, UC_BORDER);
+    end = Number(StringCopy(str, T2(sText_Caught) + 2), sDex->caught);
+    *end++ = CHAR_SLASH;
+    Number(end, sDex->seen);
+    UiKit_TextCenter(53, 128, FONT_SMALL, gUiWhite, str, 90);
+    UiKit_Bar(9, 140, 88, 4, sDex->caught, max(1, sDex->seen), UC_GREEN);
     if (sDex->count == 0)
     {
         UiKit_TextCenter(168, 74, FONT_NORMAL, gUiGrey, T2(sText_NoneHere), 124);
         return;
     }
-    Number(StringCopy(str, T2(sText_Caught) + 2), sDex->caught);
-    UiKit_TextCenter(52, 110, FONT_SMALL, gUiGrey, str, 86);
+    number = sDex->list[sDex->cursor];
+    UiKit_Card(4, 21, 98, 17, UC_DEEP, UC_ACCENT);
+    ConvertIntToDecimalStringN(str, number, STR_CONV_MODE_LEADING_ZEROS, 4);
+    UiKit_Text(9, 23, FONT_SMALL, gUiGrey, str);
+    UiKit_TextFit(34, 22, FONT_NORMAL, gUiWhite, HasFlag(number, FLAG_GET_SEEN) ? GetSpeciesName(NationalPokedexNumToSpecies(number)) : sText_Unknown, 64);
 
-    for (i = 0; i < LIST_ROWS && sDex->top + i < sDex->count; i++)
+    for (i = 0; i < GRID_CELLS; i++)
     {
-        u32 place = sDex->top + i, number = sDex->list[place];
-        bool32 chosen = place == sDex->cursor, seen = HasFlag(number, FLAG_GET_SEEN);
-        s32 y = 22 + i * 17 + (i * 5 / 6);
+        u32 place = sDex->top + i;
+        bool32 chosen = place == sDex->cursor;
+        s32 x = 107 + i % GRID_COLUMNS * 25, y = 21 + i / GRID_COLUMNS * 31;
 
-        UiKit_Card(104, y, 126, 17, chosen ? UC_ACCENT2 : UC_CARD, chosen ? UC_ACCENT : UC_CARD2);
-        ConvertIntToDecimalStringN(str, number, STR_CONV_MODE_LEADING_ZEROS, 4);
-        UiKit_Text(111, y + 2, FONT_SMALL, chosen ? gUiWhite : gUiGrey, str);
-        UiKit_TextFit(137, y + 1, FONT_NORMAL, seen ? gUiWhite : gUiGrey, seen ? GetSpeciesName(NationalPokedexNumToSpecies(number)) : sText_Unknown, 78);
-        if (HasFlag(number, FLAG_GET_CAUGHT))
-            UiKit_Ball(216, y + 4);
+        if (place >= sDex->count)
+        {
+            UiKit_Card(x, y, 24, 30, UC_CLEAR, UC_CARD);
+            continue;
+        }
+        number = sDex->list[place];
+        UiKit_Card(x, y, 24, 30, chosen ? UC_ACCENT2 : UC_CARD, chosen ? UC_WHITE : UC_BORDER);
+        if (!HasFlag(number, FLAG_GET_SEEN))
+        {
+            ConvertIntToDecimalStringN(str, number, STR_CONV_MODE_LEADING_ZEROS, 4);
+            UiKit_TextCenter(x + 12, y + 9, FONT_SMALL_NARROWER, chosen ? gUiWhite : gUiGrey, str, 22);
+        }
+        else if (HasFlag(number, FLAG_GET_CAUGHT))
+        {
+            UiKit_Rect(x + 17, y + 23, 5, 2, UC_RED);
+            UiKit_Rect(x + 17, y + 25, 5, 1, UC_DEEP);
+            UiKit_Rect(x + 17, y + 26, 5, 2, UC_WHITE);
+            UiKit_Rect(x + 19, y + 25, 1, 1, UC_WHITE);
+        }
     }
-    // where we are in the list
-    UiKit_ScrollBar(23, 121, sDex->cursor, max(1, sDex->count - 1));
+    UiKit_ScrollBar(22, 122, sDex->cursor, max(1, sDex->count - 1));
+    PlaceIcons();
+}
+
+// after another screen or another filter: everything anew
+static void ResetList(void)
+{
+    UiKit_ResetSprites();
+    LoadMonIconPalettes();
+    memset(sDex->icons, 0, sizeof(sDex->icons));
+    memset(sDex->iconPlace, 0, sizeof(sDex->iconPlace));
+    memset(sDex->types, 0, sizeof(sDex->types));
 }
 
 // ---------------------------------------------------------------- what an entry needs to know
@@ -935,17 +1040,14 @@ static void MoveCursor(s32 step)
     if (sDex->count == 0)
         return;
     if (next < 0)
-        next = step == -1 && JOY_NEW(DPAD_UP) ? sDex->count - 1 : 0;
+        next = JOY_NEW(DPAD_ANY) ? sDex->count - 1 : sDex->cursor;
     else if (next >= sDex->count)
-        next = step == 1 && JOY_NEW(DPAD_DOWN) ? 0 : sDex->count - 1;
+        next = sDex->cursor / GRID_COLUMNS != (sDex->count - 1) / GRID_COLUMNS ? sDex->count - 1 : JOY_NEW(DPAD_ANY) ? 0 : sDex->cursor;
     if (next == sDex->cursor)
         return;
     PlaySE(SE_DEX_SCROLL);
     sDex->cursor = next;
-    if (sDex->cursor < sDex->top)
-        sDex->top = sDex->cursor;
-    if (sDex->cursor >= sDex->top + LIST_ROWS)
-        sDex->top = sDex->cursor - LIST_ROWS + 1;
+    KeepInSight();
     DrawList();
     UiKit_Copy();
     sDex->picWait = PIC_DELAY;
@@ -954,6 +1056,7 @@ static void MoveCursor(s32 step)
 static void ShowList(void)
 {
     sDex->state = STATE_LIST;
+    ResetList();
     DrawList();
     DrawListPic();
     UiKit_Copy();
@@ -977,13 +1080,13 @@ static void HandleList(void)
     if (sDex->picWait != 0 && --sDex->picWait == 0)
         DrawListPic();
     if (JOY_REPEAT(DPAD_UP))
-        MoveCursor(-1);
+        MoveCursor(-GRID_COLUMNS);
     else if (JOY_REPEAT(DPAD_DOWN))
-        MoveCursor(1);
+        MoveCursor(GRID_COLUMNS);
     else if (JOY_REPEAT(DPAD_LEFT))
-        MoveCursor(-LIST_ROWS);
+        MoveCursor(-1);
     else if (JOY_REPEAT(DPAD_RIGHT))
-        MoveCursor(LIST_ROWS);
+        MoveCursor(1);
     else if (JOY_NEW(L_BUTTON))
         ChangeFilter(-1);
     else if (JOY_NEW(R_BUTTON))
@@ -1023,10 +1126,7 @@ static void NextPokemon(s32 step)
     } while (!HasFlag(sDex->list[next], FLAG_GET_SEEN));
     PlaySE(SE_DEX_SCROLL);
     sDex->cursor = next;
-    if (sDex->cursor < sDex->top)
-        sDex->top = sDex->cursor;
-    if (sDex->cursor >= sDex->top + LIST_ROWS)
-        sDex->top = sDex->cursor - LIST_ROWS + 1;
+    KeepInSight();
     SetSpecies(NationalPokedexNumToSpecies(sDex->list[next]));
     DrawEntry();
 }
@@ -1063,7 +1163,7 @@ static void GoToEvo(void)
         if (sDex->list[i] == number)
         {
             sDex->cursor = i;
-            sDex->top = i < LIST_ROWS ? 0 : i - LIST_ROWS + 1;
+            KeepInSight();
         }
     }
     SetSpecies(species);
@@ -1149,11 +1249,13 @@ static void CB2_Dex(void)
 
 void CB2_Tourmaline_OpenDex(void)
 {
+    UiKit_SetArt(&gUiArt_Dex);
     UiKit_Open(&gUiTheme_Mint);
     sDex = AllocZeroed(sizeof(*sDex));
     sDex->seen = GetNationalPokedexCount(FLAG_GET_SEEN);
     sDex->caught = GetNationalPokedexCount(FLAG_GET_CAUGHT);
     MakeList(sLastNumber);
+    ResetList();
     DrawList();
     DrawListPic();
     UiKit_Show();

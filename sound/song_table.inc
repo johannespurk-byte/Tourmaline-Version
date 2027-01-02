@@ -762,6 +762,12 @@ gSongTable::
 	song mus_tm_victory_champion, MUSIC_PLAYER_BGM, 0
 	song se_tm_text, MUSIC_PLAYER_SE2, 2
 	song se_tm_cursor, MUSIC_PLAYER_SE2, 2
+	song se_tm_tab, MUSIC_PLAYER_SE2, 2
+	song se_tm_open, MUSIC_PLAYER_SE2, 2
+	song se_tm_back, MUSIC_PLAYER_SE2, 2
+	song se_tm_plus, MUSIC_PLAYER_SE2, 2
+	song se_tm_minus, MUSIC_PLAYER_SE2, 2
+	song se_tm_accept, MUSIC_PLAYER_SE2, 2
 
 	.align 2
 dummy_song_header:

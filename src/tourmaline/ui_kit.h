@@ -51,9 +51,27 @@ struct UiTheme
     u16 accent2;    // the colour of the background at the top left
 };
 
+// a painted background (make_ui_art.py)
+struct UiArt
+{
+    const u32 *gfx;
+    const u16 *pal;
+    const u8 *map;      // the palette of each tile
+    u8 palettes;
+    bool8 gems;         // outlines of gems drift over it
+};
+
+extern const struct UiArt gUiArt_Dex;
+extern const struct UiArt gUiArt_Pass;
+extern const struct UiArt gUiArt_Journal;
+extern const struct UiArt gUiArt_Options;
+extern const struct UiArt gUiArt_Harbour;
+
 extern const struct UiTheme gUiTheme_Mint;
 extern const struct UiTheme gUiTheme_Plum;
 extern const struct UiTheme gUiTheme_Gold;
+#define TOURMALINE_MENU_COLORS 8
+extern const struct UiTheme gTourmalineMenuColors[TOURMALINE_MENU_COLORS]; // for optionsMenuColor; in tourmaline_start_menu.c
 
 // text colours
 extern const u8 gUiWhite[3];
@@ -71,8 +89,11 @@ void UiKit_Open(const struct UiTheme *theme);
 void UiKit_OpenKeepTasks(const struct UiTheme *theme); // for screens that come in the middle of something else
 void UiKit_TypeTheme(struct UiTheme *theme, u32 type);  // the colours of a type
 void UiKit_SetTheme(const struct UiTheme *theme);   // while it is open; not during a fade
+void UiKit_SetArt(const struct UiArt *art);          // before _Open; for this one screen
+void UiKit_SetColor(u32 color, u16 value);            // another colour for the canvas; after _Open
 void UiKit_Backdrop(const u32 *gfx, u32 palette);     // a picture of 240x160 (.4bpp.smol) instead of the gradient; before _Show
 void UiKit_Show(void);
+void UiKit_VBlank(void);                             // for a VBlank callback that does more
 void UiKit_Frame(void);
 void UiKit_FadeOut(void);
 void UiKit_Close(void);

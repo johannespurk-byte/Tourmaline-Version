@@ -28,3 +28,9 @@ voice_group tourmaline_ui
 	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_u_card, 255, 0, 255, 200 @ 26
 	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_u_switch, 255, 0, 255, 200 @ 27
 	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_u_ding_dong, 255, 0, 255, 200 @ 28
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_u_tm_tab, 255, 0, 255, 200 @ 29
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_u_tm_open, 255, 0, 255, 200 @ 30
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_u_tm_back, 255, 0, 255, 200 @ 31
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_u_tm_plus, 255, 0, 255, 200 @ 32
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_u_tm_minus, 255, 0, 255, 200 @ 33
+	voice_directsound_no_resample 60, 0, DirectSoundWaveData_tm_i_u_tm_accept, 255, 0, 255, 200 @ 34

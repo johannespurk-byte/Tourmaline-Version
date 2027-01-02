@@ -37,7 +37,7 @@
 
 enum { PAGE_PROFILE, PAGE_STATS, PAGE_MOVES, PAGE_COUNT };
 enum { ROW_NAME, ROW_NATURE, ROW_ABILITY, ROW_COUNT };
-enum { STATE_FADE_IN, STATE_LOOK, STATE_EDIT, STATE_MOVE, STATE_SWAP, STATE_PICK, STATE_REPLACE, STATE_LEAVE, STATE_NAMING };
+enum { STATE_FADE_IN, STATE_LOOK, STATE_EDIT, STATE_TRAIN, STATE_MOVE, STATE_SWAP, STATE_PICK, STATE_REPLACE, STATE_LEAVE, STATE_NAMING };
 
 struct Report
 {
@@ -53,6 +53,10 @@ struct Report
     u8 index;
     u8 last;
     u8 row;                         // what is being changed on the profile
+    u8 stat;                        // place in sStatOrder of the one that is being trained
+    bool8 ivs;                      // the IVs are being changed, not the EVs
+    u8 held;                        // for how many steps the button has been held
+    u8 order;                       // of the moves to choose from
     u8 slot;                        // the chosen move
     u8 from;                        // the move that is being swapped
     u16 newMove;
@@ -79,8 +83,13 @@ TEXT2(sText_HelpChange, "{LEFT_ARROW}{RIGHT_ARROW} Change  {UP_ARROW}{DOWN_ARROW
 TEXT2(sText_HelpMove, "{A_BUTTON} New move  {SELECT_BUTTON} Swap places  {B_BUTTON} Done", "{A_BUTTON} Neue Attacke  {SELECT_BUTTON} Platz tauschen  {B_BUTTON} Fertig");
 TEXT2(sText_HelpMoveLocked, "{UP_ARROW}{DOWN_ARROW} Choose  {B_BUTTON} Done", "{UP_ARROW}{DOWN_ARROW} Wählen  {B_BUTTON} Fertig");
 TEXT2(sText_HelpSwap, "{UP_ARROW}{DOWN_ARROW} Swap with?  {A_BUTTON} Swap  {B_BUTTON} Never mind", "{UP_ARROW}{DOWN_ARROW} Womit tauschen?  {A_BUTTON} Tauschen  {B_BUTTON} Doch nicht");
-TEXT2(sText_HelpPick, "{UP_ARROW}{DOWN_ARROW}{LEFT_ARROW}{RIGHT_ARROW} Choose  {A_BUTTON} Learn  {B_BUTTON} Never mind", "{UP_ARROW}{DOWN_ARROW}{LEFT_ARROW}{RIGHT_ARROW} Wählen  {A_BUTTON} Lernen  {B_BUTTON} Doch nicht");
+TEXT2(sText_HelpPick, "{UP_ARROW}{DOWN_ARROW} Choose  {A_BUTTON} Learn  {SELECT_BUTTON} Order  {B_BUTTON} Never mind", "{UP_ARROW}{DOWN_ARROW} Wählen  {A_BUTTON} Lernen  {SELECT_BUTTON} Ordnen  {B_BUTTON} Nein");
 TEXT2(sText_HelpReplace, "{A_BUTTON} Forget this one  {B_BUTTON} Keep all", "{A_BUTTON} Diese vergessen  {B_BUTTON} Alle behalten");
+TEXT2(sText_HelpTrain, "{LEFT_ARROW}{RIGHT_ARROW} Value  {L_BUTTON}{R_BUTTON} None/all  {SELECT_BUTTON} EV/IV  {B_BUTTON} Done", "{LEFT_ARROW}{RIGHT_ARROW} Wert  {L_BUTTON}{R_BUTTON} Null/Voll  {SELECT_BUTTON} FP/DV  {B_BUTTON} Fertig");
+TEXT2(sText_Left, "EVs left: ", "FP übrig: ");
+TEXT2(sText_OrderLearn, "by level", "nach Level");
+TEXT2(sText_OrderPower, "by power", "nach Stärke");
+TEXT2(sText_OrderType, "by type", "nach Typ");
 TEXT2(sText_Name, "Name", "Name");
 TEXT2(sText_Item, "Item", "Item");
 TEXT2(sText_NoItem, "none", "keins");
@@ -227,6 +236,8 @@ static void SwapMoves(u32 a, u32 b)
 
 // ---------------------------------------------------------------- what it could learn
 
+static void SortPicks(void);
+
 static void AddPick(u32 move, u32 level)
 {
     u32 i;
@@ -275,6 +286,35 @@ static void FindPicks(void)
     eggMoves = GetSpeciesEggMoves(first);
     for (i = 0; eggMoves[i] != MOVE_UNAVAILABLE; i++)
         AddPick(eggMoves[i], 0);
+    SortPicks();
+}
+
+static u32 PickKey(u32 place)
+{
+    u32 move = sReport->picks[place], power = GetMovePower(move), level = sReport->pickLevels[place];
+
+    if (sReport->order == 1)
+        return 999 - power;
+    if (sReport->order == 2)
+        return GetMoveType(move) * 1000 + 999 - power;
+    return level == 0 ? 256 : level; // egg moves come last
+}
+
+static void SortPicks(void)
+{
+    u32 i, k;
+
+    for (i = 1; i < sReport->pickCount; i++)
+    {
+        for (k = i; k > 0 && PickKey(k - 1) > PickKey(k); k--)
+        {
+            u32 temp;
+
+            SWAP(sReport->picks[k], sReport->picks[k - 1], temp);
+            SWAP(sReport->pickLevels[k], sReport->pickLevels[k - 1], temp);
+        }
+    }
+    sReport->pick = sReport->pickTop = 0;
 }
 
 // ---------------------------------------------------------------- the pages
@@ -309,44 +349,134 @@ static void DrawFrame(void)
 
 static void DrawPicCard(void)
 {
+    bool32 low = sReport->page == PAGE_MOVES; // the details of the move need the place below
     enum Species species = Get(MON_DATA_SPECIES);
     u32 status = Get(MON_DATA_STATUS), gender = GetMonGender(&sReport->mon), i;
     u32 hp = Get(MON_DATA_HP), maxHp = Get(MON_DATA_MAX_HP);
     u8 str[24], *end;
 
-    UiKit_Card(5, 22, 86, 100, UC_CARD, UC_ACCENT);
-    UiKit_Gem(11, 25, 74, UC_CARD2, UC_ACCENT2);
-    UiKit_MonPic(species, Get(MON_DATA_IS_SHINY), Get(MON_DATA_PERSONALITY), 48, 62);
-    Number(StringCopy(str, T2(sText_Level)), Get(MON_DATA_LEVEL));
-    UiKit_Text(12, 95, FONT_NORMAL, gUiWhite, str);
-    if (gender != MON_GENDERLESS)
-        UiKit_TextRight(84, 95, FONT_NORMAL, gender == MON_MALE ? gUiBlue : gUiPink, gender == MON_MALE ? sText_Male : sText_Female);
-    if (Get(MON_DATA_IS_SHINY))
+    // a stage in the colour of its type; the Pokémon stands on a disc of light
+    UiKit_Card(4, 21, 88, low ? 83 : 101, UC_DEEP, UC_ACCENT);
+    for (i = 0; i < 5; i++)
+        UiKit_Line(20 + i * 14, 24, 8 + i * 20, 84, UC_CARD2);
+    for (i = 0; i < 11; i++)
     {
-        UiKit_Gem(77, 26, 10, UC_GOLD, UC_WHITE);
+        static const u8 sHalf[11] = {14, 22, 27, 31, 33, 34, 33, 31, 27, 22, 14};
+
+        UiKit_Rect(48 - sHalf[i], 82 + i, 2 * sHalf[i], 1, i < 6 ? UC_ACCENT2 : UC_CARD2);
     }
+    UiKit_MonPic(species, Get(MON_DATA_IS_SHINY), Get(MON_DATA_PERSONALITY), 48, 58);
+    if (low)
+        return;
+    Number(StringCopy(str, T2(sText_Level)), Get(MON_DATA_LEVEL));
+    UiKit_Text(10, 94, FONT_NORMAL, gUiWhite, str);
+    if (gender != MON_GENDERLESS)
+        UiKit_TextRight(86, 94, FONT_NORMAL, gender == MON_MALE ? gUiBlue : gUiPink, gender == MON_MALE ? sText_Male : sText_Female);
+    if (Get(MON_DATA_IS_SHINY))
+        UiKit_Gem(78, 25, 10, UC_GOLD, UC_WHITE);
     if (!sReport->inBox)
     {
-        UiKit_Bar(12, 112, 72, 6, hp, maxHp, hp * 5 <= maxHp ? UC_RED : hp * 2 <= maxHp ? UC_GOLD : UC_GREEN);
+        UiKit_Bar(10, 111, 34, 6, hp, maxHp, hp * 5 <= maxHp ? UC_RED : hp * 2 <= maxHp ? UC_GOLD : UC_GREEN);
         end = StringCopy(Number(str, hp), sText_Slash);
         Number(end, maxHp);
+        UiKit_TextRight(87, 106, FONT_SMALL_NARROW, gUiWhite, str);
         for (i = 0; i < ARRAY_COUNT(sStatus); i++)
         {
             if (status & sStatus[i].status)
             {
-                UiKit_Chip(9, 26, 24, 11, sStatus[i].color);
-                UiKit_TextCenter(21, 25, FONT_SMALL, gUiWhite, TM_TEXT(sStatus[i].en, sStatus[i].de), 22);
+                UiKit_Chip(8, 25, 24, 11, sStatus[i].color);
+                UiKit_TextCenter(20, 24, FONT_SMALL, gUiWhite, TM_TEXT(sStatus[i].en, sStatus[i].de), 22);
                 break;
             }
         }
     }
 }
 
+// ---------------------------------------------------------------- the hexagon of the stats
+
+static const s16 sCorners[NUM_STATS][2] = {{0, -32}, {28, -16}, {28, 16}, {0, 32}, {-28, 16}, {-28, -16}}; // HP, attack, defence, speed, sp. def, sp. atk
+static const u8 sCornerStats[NUM_STATS] = {STAT_HP, STAT_ATK, STAT_DEF, STAT_SPEED, STAT_SPDEF, STAT_SPATK};
+#define HEX_X 48
+#define HEX_Y 71
+
+static void EdgeAt(const s16 *a, const s16 *b, s32 y, s32 *left, s32 *right)
+{
+    s32 x;
+
+    if ((y < a[1] && y < b[1]) || (y > a[1] && y > b[1]))
+        return;
+    if (a[1] == b[1])
+    {
+        *left = min(*left, min(a[0], b[0]));
+        *right = max(*right, max(a[0], b[0]));
+        return;
+    }
+    x = a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]);
+    *left = min(*left, x);
+    *right = max(*right, x);
+}
+
+static void FillTriangle(const s16 *a, const s16 *b, const s16 *c, u32 color)
+{
+    s32 y, top = min(a[1], min(b[1], c[1])), bottom = max(a[1], max(b[1], c[1]));
+
+    for (y = top; y <= bottom; y++)
+    {
+        s32 left = DISPLAY_WIDTH, right = -1;
+
+        EdgeAt(a, b, y, &left, &right);
+        EdgeAt(b, c, y, &left, &right);
+        EdgeAt(c, a, y, &left, &right);
+        if (right >= left)
+            UiKit_Rect(left, y, right - left + 1, 1, color);
+    }
+}
+
+static void DrawHexagon(const u16 *values, u32 most)
+{
+    static const u8 *const sShort[NUM_STATS][2] =
+    {
+        {COMPOUND_STRING("HP"), COMPOUND_STRING("KP")}, {COMPOUND_STRING("Atk"), COMPOUND_STRING("Ang")}, {COMPOUND_STRING("Def"), COMPOUND_STRING("Ver")},
+        {COMPOUND_STRING("Spe"), COMPOUND_STRING("Ini")}, {COMPOUND_STRING("SpD"), COMPOUND_STRING("SpV")}, {COMPOUND_STRING("SpA"), COMPOUND_STRING("SpA")},
+    };
+    static const s16 sMiddle[2] = {HEX_X, HEX_Y};
+    s16 outer[NUM_STATS][2], inner[NUM_STATS][2];
+    u32 i;
+
+    UiKit_Card(4, 21, 88, 101, UC_DEEP, UC_ACCENT);
+    for (i = 0; i < NUM_STATS; i++)
+    {
+        s32 part = values[sCornerStats[i]] * 256 / most;
+
+        outer[i][0] = HEX_X + sCorners[i][0];
+        outer[i][1] = HEX_Y + sCorners[i][1];
+        inner[i][0] = HEX_X + sCorners[i][0] * part / 256;
+        inner[i][1] = HEX_Y + sCorners[i][1] * part / 256;
+    }
+    for (i = 0; i < NUM_STATS; i++)
+        FillTriangle(sMiddle, outer[i], outer[(i + 1) % NUM_STATS], UC_CARD);
+    for (i = 0; i < NUM_STATS; i++)
+        FillTriangle(sMiddle, inner[i], inner[(i + 1) % NUM_STATS], UC_ACCENT2);
+    for (i = 0; i < NUM_STATS; i++)
+    {
+        u32 next = (i + 1) % NUM_STATS, stat = sCornerStats[i];
+        bool32 chosen = sReport->state == STATE_TRAIN && sStatOrder[sReport->stat] == stat;
+
+        UiKit_Line(HEX_X, HEX_Y, outer[i][0], outer[i][1], UC_CARD2);
+        UiKit_Line(outer[i][0], outer[i][1], outer[next][0], outer[next][1], UC_BORDER);
+        UiKit_Line(inner[i][0], inner[i][1], inner[next][0], inner[next][1], UC_ACCENT);
+        UiKit_TextCenter(HEX_X + sCorners[i][0] * 5 / 4, i == 0 ? 24 : i == 3 ? 105 : HEX_Y + (sCorners[i][1] < 0 ? -32 : 16), FONT_SMALL,
+                         chosen ? gUiGold : gUiGrey, TM_TEXT(sShort[i][0], sShort[i][1]), 22);
+    }
+    for (i = 0; i < NUM_STATS; i++)
+        UiKit_Rect(inner[i][0] - 1, inner[i][1] - 1, 3, 3, sReport->state == STATE_TRAIN && sStatOrder[sReport->stat] == sCornerStats[i] ? UC_GOLD : UC_WHITE);
+}
+
 static void ProfileRow(u32 place, bool32 chosen, bool32 arrows, const u8 *name, const u8 *value, const u8 *color)
 {
-    s32 y = 22 + place * 20;
+    s32 y = 21 + place * 20 + (place == 4);
 
-    UiKit_Card(95, y, 140, 19, chosen ? UC_ACCENT2 : UC_CARD, chosen ? UC_ACCENT : UC_CARD2);
+    UiKit_Card(95, y, 141, 19, chosen ? UC_ACCENT2 : UC_CARD, chosen ? UC_ACCENT : UC_CARD2);
     UiKit_TextFit(101, y + 3, FONT_SMALL, chosen ? gUiWhite : gUiGrey, name, 40);
     if (chosen && arrows)
     {
@@ -376,17 +506,17 @@ static void DrawProfile(void)
     DrawPicCard();
     // the name of its kind; the header shows the nickname
     ProfileRow(0, edit && sReport->row == ROW_NAME, FALSE, T2(sText_Name), GetSpeciesName(species), gUiWhite);
-    UiKit_Card(95, 42, 140, 19, UC_CARD, UC_CARD2);
-    UiKit_TypeIcon(type1, 118, 51);
+    UiKit_Card(95, 41, 141, 19, UC_CARD, UC_CARD2);
+    UiKit_TypeIcon(type1, 118, 50);
     if (type1 != type2)
-        UiKit_TypeIcon(type2, 153, 51);
+        UiKit_TypeIcon(type2, 153, 50);
     if (Get(MON_DATA_POKEBALL) != 0)
-        UiKit_Ball(219, 47);
+        UiKit_Ball(219, 46);
     ProfileRow(2, FALSE, FALSE, T2(sText_Item), item == ITEM_NONE ? T2(sText_NoItem) : GetItemName(item), item == ITEM_NONE ? gUiGrey : gUiGold);
     ProfileRow(3, edit && sReport->row == ROW_NATURE, TRUE, T2(sText_Nature), nature->name, gUiWhite);
     ProfileRow(4, edit && sReport->row == ROW_ABILITY, TRUE, T2(sText_Ability), GetAbilityName(ability), gUiWhite);
 
-    UiKit_Card(5, 124, 230, 22, UC_CARD, UC_BORDER);
+    UiKit_Card(4, 124, 232, 22, UC_CARD, UC_BORDER);
     if (edit && sReport->row == ROW_NATURE)
     {
         if (nature->statUp == nature->statDown)
@@ -433,50 +563,87 @@ static void DrawEgg(void)
     UiKit_Text(42, 111, FONT_NORMAL, gUiWhite, cycles <= 5 ? T2(sText_EggSoon) : cycles <= 20 ? T2(sText_EggLater) : T2(sText_EggLong));
 }
 
+static u32 TotalEvs(void)
+{
+    u32 i, total = 0;
+
+    for (i = 0; i < NUM_STATS; i++)
+        total += Get(MON_DATA_HP_EV + i);
+    return total;
+}
+
 static void DrawStats(void)
 {
-    static const u8 sFields[NUM_STATS] = {MON_DATA_MAX_HP, MON_DATA_ATK, MON_DATA_DEF, MON_DATA_SPATK, MON_DATA_SPDEF, MON_DATA_SPEED};
+    static const u8 sFields[NUM_STATS] =
+    {
+        [STAT_HP] = MON_DATA_MAX_HP, [STAT_ATK] = MON_DATA_ATK, [STAT_DEF] = MON_DATA_DEF,
+        [STAT_SPEED] = MON_DATA_SPEED, [STAT_SPATK] = MON_DATA_SPATK, [STAT_SPDEF] = MON_DATA_SPDEF,
+    };
     enum Species species = Get(MON_DATA_SPECIES);
     const struct NatureInfo *nature = &gNaturesInfo[Get(MON_DATA_HIDDEN_NATURE)];
-    u32 i, level = Get(MON_DATA_LEVEL), exp = Get(MON_DATA_EXP), total = 0, most = 1;
+    u32 i, level = Get(MON_DATA_LEVEL), exp = Get(MON_DATA_EXP), total = TotalEvs(), most = 1;
     const u32 *table = gExperienceTables[gSpeciesInfo[species].growthRate];
+    bool32 train = sReport->state == STATE_TRAIN;
+    u16 values[NUM_STATS];
     u8 str[32];
 
     for (i = 0; i < NUM_STATS; i++)
-        most = max(most, Get(sFields[i]));
-    UiKit_Card(5, 22, 230, 97, UC_CARD, UC_ACCENT);
-    UiKit_TextRight(104, 22, FONT_SMALL, gUiGrey, T2(sText_Value));
-    UiKit_TextRight(202, 22, FONT_SMALL, gUiGrey, T2(sText_Iv));
-    UiKit_TextRight(228, 22, FONT_SMALL, gUiGrey, T2(sText_Ev));
+    {
+        values[i] = Get(sFields[i]);
+        most = max(most, values[i]);
+    }
+    DrawHexagon(values, most);
+
+    UiKit_Card(95, 21, 141, 101, UC_CARD, UC_BORDER);
+    UiKit_TextRight(163, 21, FONT_SMALL, gUiGrey, T2(sText_Value));
+    UiKit_TextCenter(186, 21, FONT_SMALL, train && sReport->ivs ? gUiGold : gUiGrey, T2(sText_Iv), 24);
+    UiKit_TextCenter(216, 21, FONT_SMALL, train && !sReport->ivs ? gUiGold : gUiGrey, T2(sText_Ev), 24);
     for (i = 0; i < NUM_STATS; i++)
     {
-        u32 stat = sStatOrder[i], value = Get(sFields[i]), iv = Get(MON_DATA_HP_IV + stat), ev = Get(MON_DATA_HP_EV + stat);
-        s32 y = 33 + i * 14;
+        u32 stat = sStatOrder[i], iv = Get(MON_DATA_HP_IV + stat), ev = Get(MON_DATA_HP_EV + stat);
+        s32 y = 34 + i * 14;
         bool32 up = nature->statUp != nature->statDown && nature->statUp == stat, down = nature->statUp != nature->statDown && nature->statDown == stat;
+        bool32 chosen = train && sReport->stat == i;
 
-        total += ev;
-        if (i % 2 == 0)
-            UiKit_Rect(7, y + 1, 226, 14, UC_CARD2);
-        UiKit_TextFit(13, y + 1, FONT_SMALL, up ? gUiGreen : down ? gUiRed : gUiGrey, TM_TEXT(sStatNames[stat][0], sStatNames[stat][1]), 58);
-        UiKit_Number(104, y, FONT_NORMAL, gUiWhite, value);
-        UiKit_Bar(110, y + 5, 70, 6, value, most, up ? UC_GREEN : down ? UC_RED : UC_ACCENT);
-        UiKit_Number(202, y + 1, FONT_SMALL, iv == MAX_PER_STAT_IVS ? gUiGold : gUiWhite, iv);
-        UiKit_Number(228, y + 1, FONT_SMALL, ev >= MAX_PER_STAT_EVS ? gUiGold : gUiWhite, ev);
+        if (chosen)
+            UiKit_Rect(97, y + 1, 137, 14, UC_ACCENT2);
+        else if (i % 2 == 0)
+            UiKit_Rect(97, y + 1, 137, 14, UC_CARD2);
+        UiKit_TextFit(100, y + 1, FONT_SMALL, up ? gUiGreen : down ? gUiRed : chosen ? gUiWhite : gUiGrey, TM_TEXT(sStatNames[stat][0], sStatNames[stat][1]), 46);
+        UiKit_Number(163, y, FONT_NORMAL, gUiWhite, values[stat]);
+        Number(str, iv);
+        UiKit_TextCenter(186, y + 1, FONT_SMALL, iv == MAX_PER_STAT_IVS ? gUiGold : gUiWhite, str, 20);
+        Number(str, ev);
+        UiKit_TextCenter(216, y + 1, FONT_SMALL, ev >= MAX_PER_STAT_EVS ? gUiGold : gUiWhite, str, 20);
+        if (chosen)
+        {
+            s32 middle = sReport->ivs ? 186 : 216;
+
+            UiKit_TextCenter(middle - 13, y + 1, FONT_SMALL, gUiGold, sText_ArrowL, 9);
+            UiKit_TextCenter(middle + 14, y + 1, FONT_SMALL, gUiGold, sText_ArrowR, 9);
+        }
     }
 
-    UiKit_Card(5, 121, 230, 25, UC_CARD, UC_BORDER);
-    UiKit_Text(12, 121, FONT_SMALL, gUiGrey, T2(sText_Exp));
+    UiKit_Card(4, 124, 232, 22, UC_CARD, UC_BORDER);
+    if (train)
+    {
+        Number(StringCopy(str, T2(sText_Left)), total < MAX_TOTAL_EVS ? MAX_TOTAL_EVS - total : 0);
+        UiKit_Text(11, 127, FONT_NORMAL, gUiWhite, str);
+        UiKit_Bar(108, 132, 120, 7, total, MAX_TOTAL_EVS, total >= MAX_TOTAL_EVS ? UC_GOLD : UC_ACCENT);
+        return;
+    }
+    UiKit_Text(11, 123, FONT_SMALL, gUiGrey, T2(sText_Exp));
     if (level < MAX_LEVEL)
     {
-        UiKit_Bar(30, 126, 88, 6, exp - table[level], table[level + 1] - table[level], UC_BLUE);
+        UiKit_Bar(28, 128, 84, 6, exp - table[level], table[level + 1] - table[level], UC_BLUE);
         Number(StringCopy(str, T2(sText_ToNext)), table[level + 1] - exp);
-        UiKit_TextRight(228, 121, FONT_SMALL, gUiWhite, str);
+        UiKit_TextRight(229, 123, FONT_SMALL, gUiWhite, str);
     }
     StringCopy(Number(StringCopy(str, T2(sText_EvTotal)), total), sText_Slash);
     Number(str + StringLength(str), MAX_TOTAL_EVS);
-    UiKit_Text(12, 133, FONT_SMALL, gUiGrey, str);
+    UiKit_Text(11, 133, FONT_SMALL, gUiGrey, str);
     Number(StringCopy(str, T2(sText_Friend)), Get(MON_DATA_FRIENDSHIP));
-    UiKit_TextRight(228, 133, FONT_SMALL, gUiPink, str);
+    UiKit_TextRight(229, 133, FONT_SMALL, gUiPink, str);
 }
 
 static void MoveRow(s32 y, u32 move, bool32 chosen, bool32 marked, const u8 *right, const u8 *rightColor)
@@ -499,7 +666,7 @@ static void DrawMoveDetails(s32 y, u32 move)
 {
     u8 str[8];
 
-    UiKit_Card(5, y, 230, 146 - y, UC_CARD, UC_BORDER);
+    UiKit_Card(4, y, 232, 146 - y, UC_CARD, UC_BORDER);
     if (move == MOVE_NONE)
         return;
     UiKit_Text(12, y + 1, FONT_SMALL, gUiGrey, T2(sText_Power));
@@ -525,6 +692,7 @@ static void DrawPicker(void)
         StringCopy(StringCopy(str, T2(sText_PickFor)), GetMoveName(old));
     UiKit_Rect(0, 0, 240, 17, UC_DEEP);
     UiKit_Header(T2(sText_PickNew), old != MOVE_NONE ? str : NULL);
+    UiKit_TextCenter(122, 2, FONT_SMALL, gUiAccent, sReport->order == 0 ? T2(sText_OrderLearn) : sReport->order == 1 ? T2(sText_OrderPower) : T2(sText_OrderType), 54);
     if (sReport->pickCount == 0)
     {
         UiKit_Card(20, 62, 200, 30, UC_CARD, UC_BORDER);
@@ -547,33 +715,52 @@ static void DrawPicker(void)
     DrawMoveDetails(108, sReport->picks[sReport->pick]);
 }
 
-static void DrawMoves(void)
+// beside the picture: two lines for each move
+static void SmallMoveRow(u32 place, bool32 chosen, bool32 marked)
 {
-    bool32 five = sReport->mode == SUMMARY_MODE_SELECT_MOVE, choosing = sReport->state != STATE_LOOK;
-    u32 i, count = five ? MAX_MON_MOVES + 1 : MAX_MON_MOVES;
-    s32 step = five ? 17 : 20;
+    u32 move = Get(MON_DATA_MOVE1 + place), category = GetMoveCategory(move), pp = Get(MON_DATA_PP1 + place);
+    u32 maxPp = CalculatePPWithBonus(move, Get(MON_DATA_PP_BONUSES), place);
+    s32 y = 21 + place * 21;
     u8 str[16];
 
-    for (i = 0; i < count; i++)
+    UiKit_Card(95, y, 141, 20, chosen ? UC_ACCENT2 : UC_CARD, marked ? UC_GOLD : chosen ? UC_ACCENT : UC_CARD2);
+    if (move == MOVE_NONE)
     {
-        u32 move = i == MOVE_NEW ? sReport->newMove : Get(MON_DATA_MOVE1 + i);
-
-        if (i == MOVE_NEW)
-        {
-            StringCopy(str, T2(sText_New));
-        }
-        else
-        {
-            u8 *end = StringCopy(Number(str, Get(MON_DATA_PP1 + i)), sText_Slash);
-
-            Number(end, CalculatePPWithBonus(move, Get(MON_DATA_PP_BONUSES), i));
-        }
-        MoveRow(22 + i * step, move, choosing && i == sReport->slot, sReport->state == STATE_SWAP && i == sReport->from, str, i == MOVE_NEW ? gUiGold : gUiWhite);
+        UiKit_TextCenter(165, y + 2, FONT_NORMAL, gUiGrey, sText_Dash, 80);
+        return;
     }
-    if (choosing)
-        DrawMoveDetails(five ? 108 : 103, sReport->slot == MOVE_NEW ? sReport->newMove : Get(MON_DATA_MOVE1 + sReport->slot));
-    else
-        DrawMoveDetails(103, Get(MON_DATA_MOVE1));
+    UiKit_TypeIcon(GetMoveType(move), 116, y + 10);
+    UiKit_TextFit(137, y - 1, FONT_NORMAL, gUiWhite, GetMoveName(move), 95);
+    UiKit_Gem(138, y + 11, 7, category == DAMAGE_CATEGORY_PHYSICAL ? UC_RED : category == DAMAGE_CATEGORY_SPECIAL ? UC_BLUE : UC_GREY, UC_DEEP);
+    UiKit_Bar(150, y + 13, 44, 4, pp, max(1, maxPp), pp * 4 <= maxPp ? UC_RED : pp * 2 <= maxPp ? UC_GOLD : UC_ACCENT);
+    Number(StringCopy(Number(str, pp), sText_Slash), maxPp);
+    UiKit_TextRight(232, y + 8, FONT_SMALL_NARROW, pp == 0 ? gUiRed : gUiWhite, str);
+}
+
+static void DrawMoves(void)
+{
+    bool32 choosing = sReport->state != STATE_LOOK;
+    u32 i, move = Get(MON_DATA_MOVE1 + (choosing ? sReport->slot : 0));
+    u8 str[16];
+
+    if (sReport->mode == SUMMARY_MODE_SELECT_MOVE) // five of them, over the whole width
+    {
+        for (i = 0; i <= MAX_MON_MOVES; i++)
+        {
+            move = i == MOVE_NEW ? sReport->newMove : Get(MON_DATA_MOVE1 + i);
+            if (i == MOVE_NEW)
+                StringCopy(str, T2(sText_New));
+            else
+                Number(StringCopy(Number(str, Get(MON_DATA_PP1 + i)), sText_Slash), CalculatePPWithBonus(move, Get(MON_DATA_PP_BONUSES), i));
+            MoveRow(21 + i * 17, move, choosing && i == sReport->slot, FALSE, str, i == MOVE_NEW ? gUiGold : gUiWhite);
+        }
+        DrawMoveDetails(108, sReport->slot == MOVE_NEW ? sReport->newMove : Get(MON_DATA_MOVE1 + sReport->slot));
+        return;
+    }
+    DrawPicCard();
+    for (i = 0; i < MAX_MON_MOVES; i++)
+        SmallMoveRow(i, choosing && i == sReport->slot, sReport->state == STATE_SWAP && i == sReport->from);
+    DrawMoveDetails(106, move);
 }
 
 static void Draw(void)
@@ -589,6 +776,9 @@ static void Draw(void)
     {
     case STATE_EDIT:
         UiKit_Footer(sReport->row == ROW_NAME ? T2(sText_HelpName) : T2(sText_HelpChange));
+        break;
+    case STATE_TRAIN:
+        UiKit_Footer(T2(sText_HelpTrain));
         break;
     case STATE_MOVE:
         UiKit_Footer(sReport->locked ? T2(sText_HelpMoveLocked) : T2(sText_HelpMove));
@@ -606,7 +796,7 @@ static void Draw(void)
         if (sReport->page == PAGE_MOVES)
             UiKit_Footer(sReport->locked ? T2(sText_HelpDetails) : T2(sText_HelpLook));
         else
-            UiKit_Footer(sReport->locked || sReport->page == PAGE_STATS ? T2(sText_HelpLocked) : T2(sText_HelpLook));
+            UiKit_Footer(sReport->locked ? T2(sText_HelpLocked) : T2(sText_HelpLook));
         break;
     }
     if (sReport->state == STATE_PICK)
@@ -668,7 +858,7 @@ static void HandleLook(void)
 {
     if (JOY_NEW(B_BUTTON))
     {
-        PlaySE(SE_SELECT);
+        PlaySE(SE_TM_BACK);
         Leave();
     }
     else if (JOY_REPEAT(DPAD_UP))
@@ -679,7 +869,7 @@ static void HandleLook(void)
         return;
     else if (JOY_REPEAT(DPAD_LEFT | DPAD_RIGHT | L_BUTTON | R_BUTTON))
     {
-        PlaySE(SE_SELECT);
+        PlaySE(SE_TM_TAB);
         sReport->page = (sReport->page + (JOY_REPEAT(DPAD_RIGHT | R_BUTTON) ? 1 : PAGE_COUNT - 1)) % PAGE_COUNT;
         Draw();
     }
@@ -695,6 +885,11 @@ static void HandleLook(void)
         {
             PlaySE(SE_SELECT);
             GoTo(STATE_EDIT);
+        }
+        else if (sReport->page == PAGE_STATS && !sReport->locked)
+        {
+            PlaySE(SE_TM_OPEN);
+            GoTo(STATE_TRAIN);
         }
     }
     else if (JOY_NEW(START_BUTTON))
@@ -727,12 +922,12 @@ static void HandleEdit(void)
 {
     if (JOY_NEW(B_BUTTON))
     {
-        PlaySE(SE_SELECT);
+        PlaySE(SE_TM_BACK);
         GoTo(STATE_LOOK);
     }
     else if (JOY_REPEAT(DPAD_UP | DPAD_DOWN))
     {
-        PlaySE(SE_SELECT);
+        PlaySE(SE_TM_CURSOR);
         sReport->row = (sReport->row + (JOY_REPEAT(DPAD_DOWN) ? 1 : ROW_COUNT - 1)) % ROW_COUNT;
         Draw();
     }
@@ -756,14 +951,76 @@ static void HandleEdit(void)
             PlaySE(SE_FAILURE);
             return;
         }
-        PlaySE(SE_PIN);
+        PlaySE(step > 0 ? SE_TM_PLUS : SE_TM_MINUS);
         Draw();
     }
 }
 
+// EVs: 4 points for each step, faster when the button is held; never more than 510 altogether
+static void HandleTrain(void)
+{
+    u32 field = (sReport->ivs ? MON_DATA_HP_IV : MON_DATA_HP_EV) + sStatOrder[sReport->stat];
+    s32 now = Get(field), most = sReport->ivs ? MAX_PER_STAT_IVS : MAX_PER_STAT_EVS, next = now;
+
+    if (!JOY_HELD(DPAD_LEFT | DPAD_RIGHT))
+        sReport->held = 0;
+    if (JOY_NEW(B_BUTTON | A_BUTTON))
+    {
+        PlaySE(SE_TM_ACCEPT);
+        GoTo(STATE_LOOK);
+        return;
+    }
+    if (JOY_NEW(SELECT_BUTTON))
+    {
+        PlaySE(SE_TM_TAB);
+        sReport->ivs ^= TRUE;
+        Draw();
+        return;
+    }
+    if (JOY_REPEAT(DPAD_UP | DPAD_DOWN))
+    {
+        PlaySE(SE_TM_CURSOR);
+        sReport->stat = (sReport->stat + (JOY_REPEAT(DPAD_DOWN) ? 1 : NUM_STATS - 1)) % NUM_STATS;
+        Draw();
+        return;
+    }
+    if (JOY_NEW(L_BUTTON))
+        next = 0;
+    else if (JOY_NEW(R_BUTTON))
+        next = most;
+    else if (JOY_REPEAT(DPAD_LEFT | DPAD_RIGHT))
+    {
+        s32 step = sReport->ivs ? 1 : 4;
+
+        if (sReport->held < 8)
+            sReport->held++;
+        else if (!sReport->ivs)
+            step = 16;
+        next += JOY_REPEAT(DPAD_LEFT) ? -step : step;
+    }
+    else
+        return;
+    if (!sReport->ivs)
+        most = min(most, now + max(0, MAX_TOTAL_EVS - (s32)TotalEvs()));
+    next = max(0, min(next, most));
+    if (next == now)
+    {
+        if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT | L_BUTTON | R_BUTTON))
+            PlaySE(SE_FAILURE);
+        return;
+    }
+    PlaySE(next > now ? SE_TM_PLUS : SE_TM_MINUS);
+    {
+        u8 value = next;
+
+        Set(field, &value);
+    }
+    Draw();
+}
+
 static void MoveSlotCursor(u32 count)
 {
-    PlaySE(SE_SELECT);
+    PlaySE(SE_TM_CURSOR);
     sReport->slot = (sReport->slot + (JOY_REPEAT(DPAD_DOWN) ? 1 : count - 1)) % count;
     Draw();
 }
@@ -774,7 +1031,7 @@ static void HandleMove(void)
 
     if (JOY_NEW(B_BUTTON))
     {
-        PlaySE(SE_SELECT);
+        PlaySE(SE_TM_BACK);
         GoTo(STATE_LOOK);
     }
     else if (JOY_REPEAT(DPAD_UP | DPAD_DOWN))
@@ -799,7 +1056,7 @@ static void HandleSwap(void)
 {
     if (JOY_NEW(B_BUTTON))
     {
-        PlaySE(SE_SELECT);
+        PlaySE(SE_TM_BACK);
         sReport->slot = sReport->from;
         GoTo(STATE_MOVE);
     }
@@ -825,9 +1082,16 @@ static void HandlePick(void)
     }
     else if (JOY_NEW(A_BUTTON))
     {
-        PlaySE(SE_EXP_MAX);
+        PlaySE(SE_TM_ACCEPT);
         SetMove(sReport->slot, sReport->picks[sReport->pick]);
         GoTo(STATE_MOVE);
+    }
+    else if (JOY_NEW(SELECT_BUTTON) && sReport->pickCount != 0)
+    {
+        PlaySE(SE_TM_TAB);
+        sReport->order = (sReport->order + 1) % 3;
+        SortPicks();
+        Draw();
     }
     else if (step != 0 && sReport->pickCount != 0)
     {
@@ -836,7 +1100,7 @@ static void HandlePick(void)
         next = max(0, min(next, (s32)sReport->pickCount - 1));
         if (next == sReport->pick)
             return;
-        PlaySE(SE_SELECT);
+        PlaySE(SE_TM_CURSOR);
         sReport->pick = next;
         if (sReport->pick < sReport->pickTop)
             sReport->pickTop = sReport->pick;
@@ -908,6 +1172,9 @@ static void CB2_Report(void)
         break;
     case STATE_EDIT:
         HandleEdit();
+        break;
+    case STATE_TRAIN:
+        HandleTrain();
         break;
     case STATE_MOVE:
         HandleMove();

@@ -7828,6 +7828,14 @@ void BS_TryActivateAbilityShield(void)
     }
 }
 
+// Tourmaline: the option NICKNAMES
+void BS_JumpIfNoNicknames(void)
+{
+    NATIVE_ARGS(const u8 *jumpInstr);
+
+    gBattlescriptCurrInstr = gSaveBlock2Ptr->optionsNoNicknames ? cmd->jumpInstr : cmd->nextInstr;
+}
+
 void BS_JumpIfAbsent(void)
 {
     NATIVE_ARGS(u8 battler, const u8 *jumpInstr);

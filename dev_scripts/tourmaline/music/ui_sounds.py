@@ -90,8 +90,14 @@ SOUNDS = {
     'se_card': (lambda: mix((0, 1, paper(.08, 1300, 5000)), (.05, .6, wood(700, .05, 80))), 82),
     'se_switch': (lambda: mix((0, 1, wood(420, .07, 60)), (.05, .9, wood(760, .06, 70)), (.06, .5, glass('E6', .16, 24))), 88),
     'se_ding_dong': (lambda: mix((0, 1, glass('E6', .7, 6)), (.32, 1, glass('C6', 1., 4.5))), 82),
+    'se_tm_tab': (lambda: mix((0, .8, paper(.08, 1100, 4600)), (.02, .7, glass('E5', .08, 34)), (.05, .9, glass('B5', .14, 24))), 62),
+    'se_tm_open': (lambda: mix((0, .5, paper(.16, 500, 3600, 1.6)), (.02, .6, glass('D5', .12, 20)), (.07, .8, glass('A5', .14, 18)), (.12, 1, glass('E6', .3, 12))), 72),
+    'se_tm_back': (lambda: mix((0, .8, glass('B5', .08, 34)), (.045, .9, glass('E5', .14, 24)), (.02, .35, paper(.1, 500, 2600, .6))), 66),
+    'se_tm_plus': (lambda: mix((0, .5, wood(1400, .025, 130)), (.005, 1, glass('B5', .06, 55, .25))), 58),
+    'se_tm_minus': (lambda: mix((0, .5, wood(800, .03, 120)), (.005, 1, glass('E5', .06, 55, .25))), 60),
+    'se_tm_accept': (lambda: mix((0, .8, glass('A5', .16, 18)), (.06, .9, glass('E6', .18, 16)), (.12, 1, glass('Db7', .4, 10, .2)), (.12, .35, soft('A4', .3, 9))), 74),
 }
-NEW = ('se_tm_text', 'se_tm_cursor')      # songs that EMERALD does not have
+NEW = ('se_tm_text', 'se_tm_cursor', 'se_tm_tab', 'se_tm_open', 'se_tm_back', 'se_tm_plus', 'se_tm_minus', 'se_tm_accept')      # songs that EMERALD does not have
 
 
 def main():

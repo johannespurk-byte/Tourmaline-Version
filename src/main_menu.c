@@ -182,27 +182,13 @@
 // Static RAM declarations
 
 static EWRAM_DATA bool8 sStartedPokeBallTask = 0;
-static EWRAM_DATA u16 sCurrItemAndOptionMenuCheck = 0;
 
 static u8 sBirchSpeechMainTaskId;
 
 // Static ROM declarations
 
-static u32 InitMainMenu(bool8);
-static void Task_MainMenuCheckSaveFile(u8);
-static void Task_MainMenuCheckBattery(u8);
-static void Task_WaitForSaveFileErrorWindow(u8);
-static void CreateMainMenuErrorWindow(const u8 *);
-static void Task_DisplayMainMenu(u8);
-static void Task_WaitForBatteryDryErrorWindow(u8);
-static void Task_HandleMainMenuInput(u8);
-static void Task_HandleMainMenuAPressed(u8);
-static void Task_HandleMainMenuBPressed(u8);
-static void Task_MainMenuPulse(u8);
 static u16 LerpColor16(u16 a, u16 b, s32 num, s32 den);
-static void Tourmaline_StartMainMenuScene(void);
 static void Task_NewGameBirchSpeech_Init(u8);
-static void Task_DisplayMainMenuInvalidActionError(u8);
 static void AddBirchSpeechObjects(u8);
 static u8 Tourmaline_CreatePlayerPic(s16, s16);
 static void Tourmaline_DestroyPlayerPic(u8);
@@ -264,16 +250,7 @@ static const u32 sTourmalinePlatform_Gfx[] = INCGFX_U32("graphics/tourmaline_bir
 static const u32 sTourmalinePlatform_Tilemap[] = INCGFX_U32("graphics/tourmaline_birch/platform.bin", ".smolTM");
 static const u16 sTourmalinePlatform_Pal[] = INCBIN_U16("graphics/tourmaline_birch/platform.gbapal");
 
-static const u8 gText_SaveFileCorrupted[] = _("{TM_DE}The save file is corrupted. The\nprevious save file will be loaded.$Der Spielstand ist beschädigt. Der\nvorherige Spielstand wird geladen.");
-static const u8 gText_SaveFileErased[] = _("{TM_DE}The save file has been erased\ndue to corruption or damage.$Der Spielstand wurde wegen eines\nFehlers gelöscht.");
-static const u8 gJPText_No1MSubCircuit[] = _("1Mサブきばんが ささっていません！");
-static const u8 gText_BatteryRunDry[] = _("{TM_DE}The internal battery has run dry.\nThe game can be played.\pHowever, clock-based events will\nno longer occur.$Die interne Batterie ist leer.\nDu kannst weiterspielen.\pZeitabhängige Ereignisse finden aber\nnicht mehr statt.");
 
-static const u8 gText_MainMenuNewGame[] = _("{TM_DE}NEW GAME$NEUES SPIEL");
-static const u8 gText_MainMenuContinue[] = _("{TM_DE}CONTINUE$WEITER");
-static const u8 gText_MainMenuOption[] = _("{TM_DE}OPTION$OPTIONEN");
-static const u8 gText_MainMenuMysteryGift[] = _("{TM_DE}MYSTERY GIFT$GEHEIMGESCHENK");
-static const u8 gText_WirelessNotConnected[] = _("{TM_DE}The Wireless Adapter is not\nconnected.$Der Wireless Adapter ist nicht\nangeschlossen.");
 
 
 // Tourmaline: language choice at the start of a new game, and the German texts of the scene
@@ -526,17 +503,8 @@ static void VBlankCB_MainMenu(void)
     TransferPlttBuffer();
 }
 
-void CB2_InitMainMenu(void)
-{
-    InitMainMenu(FALSE);
-}
-
-void CB2_ReinitMainMenu(void)
-{
-    InitMainMenu(TRUE);
-}
-
-static u32 InitMainMenu(bool8 returningFromOptionsMenu)
+// Tourmaline: the menu itself is in src/tourmaline/main_screen.c; here the professor's scene begins
+void CB2_Tourmaline_NewGame(void)
 {
     SetVBlankCallback(NULL);
 
@@ -562,10 +530,6 @@ static u32 InitMainMenu(bool8 returningFromOptionsMenu)
     ResetTasks();
     ResetSpriteData();
     FreeAllSpritePalettes();
-    if (returningFromOptionsMenu)
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_BLACK); // fade to black
-    else
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_WHITEALPHA); // fade to white
     ResetBgsAndClearDma3BusyFlags(0);
     InitBgsFromTemplates(0, sMainMenuBgTemplates, ARRAY_COUNT(sMainMenuBgTemplates));
     ChangeBgX(0, 0, BG_COORD_SET);
@@ -590,468 +554,14 @@ static u32 InitMainMenu(bool8 returningFromOptionsMenu)
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
     ShowBg(0);
     HideBg(1);
-    CreateTask(Task_MainMenuCheckSaveFile, 0);
-    Tourmaline_StartMainMenuScene();
-
-    return 0;
-}
-
-#define tMenuType data[0]
-#define tCurrItem data[1]
-#define tItemCount data[12]
-#define tScrollArrowTaskId data[13]
-#define tIsScrolled data[14]
-#define tWirelessAdapterConnected data[15]
-
-#define tArrowTaskIsScrolled data[15]   // For scroll indicator arrow task
-
-// ---------------------------------------------------------------- Tourmaline: main menu
-// The entries are built from what the save allows. sCurrItemAndOptionMenuCheck keeps the last
-// chosen entry (an MM_* value), so the cursor is still there after the options or a code.
-
-enum
-{
-    MM_CONTINUE,
-    MM_NEW_GAME,
-    MM_MYSTERY_GIFT,
-    MM_OPTION,
-};
-
-#define tItems(i) data[2 + (i)]
-#define tMsgState data[7]
-
-static const u8 sText_MM_Continue_DE[]    = _("FORTSETZEN");
-static const u8 sText_MM_NewGame_DE[]     = _("NEUES SPIEL");
-static const u8 sText_MM_MysteryGift_DE[] = _("GEHEIMGESCHENK");
-static const u8 sText_MM_Option_DE[]      = _("OPTIONEN");
-static const u8 sText_MM_Pokedex[]        = _("POKéDEX");
-static const u8 sText_MM_Badges_EN[]      = _("BADGES");
-static const u8 sText_MM_Badges_DE[]      = _("ORDEN");
-static const u8 sText_MM_Time_EN[]        = _("TIME");
-static const u8 sText_MM_Time_DE[]        = _("ZEIT");
-static const u8 sText_MM_Arrow[]          = _("▶");
-
-static const u8 sMMColor_Item[]    = {10, 4, 5};
-static const u8 sMMColor_ItemSel[] = {13, 2, 3};
-static const u8 sMMColor_Label[]   = {10, 6, 7};
-static const u8 sMMColor_Value[]   = {10, 2, 3};
-static const u8 sMMColor_Name[]    = {10, 1, 3};
-
-static const u8 *MainMenu_ItemName(u32 item)
-{
-    switch (item)
-    {
-    case MM_CONTINUE:
-        return TM_TEXT(gText_MainMenuContinue, sText_MM_Continue_DE);
-    case MM_NEW_GAME:
-        return TM_TEXT(gText_MainMenuNewGame, sText_MM_NewGame_DE);
-    case MM_MYSTERY_GIFT:
-        return TM_TEXT(gText_MainMenuMysteryGift, sText_MM_MysteryGift_DE);
-    default:
-        return TM_TEXT(gText_MainMenuOption, sText_MM_Option_DE);
-    }
-}
-
-static void MainMenu_SetupGpu(void)
-{
-    ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON);
-    SetGpuReg(REG_OFFSET_WIN0H, 0);
-    SetGpuReg(REG_OFFSET_WIN0V, 0);
-    SetGpuReg(REG_OFFSET_WININ, 0);
-    SetGpuReg(REG_OFFSET_WINOUT, 0);
-    // the scene is dimmed a little, so the menu stands out
-    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG2 | BLDCNT_EFFECT_DARKEN);
-    SetGpuReg(REG_OFFSET_BLDALPHA, 0);
-    SetGpuReg(REG_OFFSET_BLDY, 4);
-}
-
-static void MainMenu_ClearFramedWindow(u32 windowId)
-{
-    const struct WindowTemplate *template = &sWindowTemplates_MainMenu[windowId];
-
-    FillBgTilemapBufferRect(0, 0, template->tilemapLeft - 1, template->tilemapTop - 1, template->width + 2, template->height + 2, 15);
-    CopyBgTilemapBufferToVram(0);
-}
-
-static void CreateMainMenuErrorWindow(const u8 *str)
-{
-    FillWindowPixelBuffer(MM_WIN_MESSAGE, PIXEL_FILL(10));
-    PutWindowTilemap(MM_WIN_MESSAGE);
-    DrawMainMenuWindowBorder(&sWindowTemplates_MainMenu[MM_WIN_MESSAGE], MAIN_MENU_BORDER_TILE);
-    AddTextPrinterParameterized2(MM_WIN_MESSAGE, FONT_NORMAL, str, GetPlayerTextSpeedDelay(), NULL, 2, 10, 3);
-    CopyWindowToVram(MM_WIN_MESSAGE, COPYWIN_FULL);
-}
-
-static void MainMenu_BuildItems(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-    u32 i, n = 0;
-
-    if (tMenuType)
-        tItems(n++) = MM_CONTINUE;
-    tItems(n++) = MM_NEW_GAME;
-    if (tMenuType && IsMysteryGiftEnabled())
-        tItems(n++) = MM_MYSTERY_GIFT;
-    tItems(n++) = MM_OPTION;
-    tItemCount = n;
-
-    tCurrItem = 0;
-    for (i = 0; i < n; i++)
-    {
-        if (tItems(i) == sCurrItemAndOptionMenuCheck)
-            tCurrItem = i;
-    }
-}
-
-static void MainMenu_DrawList(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-    u32 i;
-
-    FillWindowPixelBuffer(MM_WIN_LIST, PIXEL_FILL(10));
-    for (i = 0; i < tItemCount; i++)
-    {
-        if (i == tCurrItem)
-        {
-            FillWindowPixelRect(MM_WIN_LIST, PIXEL_FILL(13), 0, i * 16, MM_LIST_WIDTH * 8, 16);
-            AddTextPrinterParameterized3(MM_WIN_LIST, FONT_NORMAL, 2, i * 16 + 1, sMMColor_ItemSel, TEXT_SKIP_DRAW, sText_MM_Arrow);
-            AddTextPrinterParameterized3(MM_WIN_LIST, FONT_NORMAL, 11, i * 16 + 1, sMMColor_ItemSel, TEXT_SKIP_DRAW, MainMenu_ItemName(tItems(i)));
-        }
-        else
-        {
-            AddTextPrinterParameterized3(MM_WIN_LIST, FONT_NORMAL, 11, i * 16 + 1, sMMColor_Item, TEXT_SKIP_DRAW, MainMenu_ItemName(tItems(i)));
-        }
-    }
-    CopyWindowToVram(MM_WIN_LIST, COPYWIN_GFX);
-}
-
-static void MainMenu_DrawSaveCard(void)
-{
-    u8 str[32];
-    u8 *ptr;
-    u32 i, badges = 0, x;
-    const struct MapHeader *map = Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
-
-    FillWindowPixelBuffer(MM_WIN_CARD, PIXEL_FILL(10));
-
-    // name and the place of the save
-    AddTextPrinterParameterized3(MM_WIN_CARD, FONT_NORMAL, 2, 1, sMMColor_Name, TEXT_SKIP_DRAW, gSaveBlock2Ptr->playerName);
-    GetMapNameGeneric(str, map->regionMapSectionId);
-    AddTextPrinterParameterized3(MM_WIN_CARD, FONT_NORMAL, GetStringRightAlignXOffset(FONT_NORMAL, str, 206), 1, sMMColor_Value, TEXT_SKIP_DRAW, str);
-
-    // Pokédex, badges, play time
-    if (FlagGet(FLAG_SYS_POKEDEX_GET) == TRUE)
-    {
-        AddTextPrinterParameterized3(MM_WIN_CARD, FONT_NORMAL, 2, 17, sMMColor_Label, TEXT_SKIP_DRAW, sText_MM_Pokedex);
-        ConvertIntToDecimalStringN(str, IsNationalPokedexEnabled() ? GetNationalPokedexCount(FLAG_GET_CAUGHT) : GetRegionalPokedexCount(FLAG_GET_CAUGHT), STR_CONV_MODE_LEFT_ALIGN, 4);
-        AddTextPrinterParameterized3(MM_WIN_CARD, FONT_NORMAL, 2 + GetStringWidth(FONT_NORMAL, sText_MM_Pokedex, 0) + 5, 17, sMMColor_Value, TEXT_SKIP_DRAW, str);
-    }
-
-    for (i = FLAG_BADGE01_GET; i < FLAG_BADGE01_GET + NUM_BADGES; i++)
-    {
-        if (FlagGet(i))
-            badges++;
-    }
-    x = 88;
-    AddTextPrinterParameterized3(MM_WIN_CARD, FONT_NORMAL, x, 17, sMMColor_Label, TEXT_SKIP_DRAW, TM_TEXT(sText_MM_Badges_EN, sText_MM_Badges_DE));
-    ConvertIntToDecimalStringN(str, badges, STR_CONV_MODE_LEFT_ALIGN, 2);
-    AddTextPrinterParameterized3(MM_WIN_CARD, FONT_NORMAL, x + GetStringWidth(FONT_NORMAL, TM_TEXT(sText_MM_Badges_EN, sText_MM_Badges_DE), 0) + 5, 17, sMMColor_Value, TEXT_SKIP_DRAW, str);
-
-    ptr = ConvertIntToDecimalStringN(str, gSaveBlock2Ptr->playTimeHours, STR_CONV_MODE_LEFT_ALIGN, 3);
-    *ptr = CHAR_COLON;
-    ConvertIntToDecimalStringN(ptr + 1, gSaveBlock2Ptr->playTimeMinutes, STR_CONV_MODE_LEADING_ZEROS, 2);
-    x = GetStringRightAlignXOffset(FONT_NORMAL, str, 206);
-    AddTextPrinterParameterized3(MM_WIN_CARD, FONT_NORMAL, x, 17, sMMColor_Value, TEXT_SKIP_DRAW, str);
-    x -= GetStringWidth(FONT_NORMAL, TM_TEXT(sText_MM_Time_EN, sText_MM_Time_DE), 0) + 5;
-    AddTextPrinterParameterized3(MM_WIN_CARD, FONT_NORMAL, x, 17, sMMColor_Label, TEXT_SKIP_DRAW, TM_TEXT(sText_MM_Time_EN, sText_MM_Time_DE));
-
-    PutWindowTilemap(MM_WIN_CARD);
-    CopyWindowToVram(MM_WIN_CARD, COPYWIN_GFX);
-    DrawMainMenuWindowBorder(&sWindowTemplates_MainMenu[MM_WIN_CARD], MAIN_MENU_BORDER_TILE);
-}
-
-// the bar of the chosen entry glows softly
-static void Task_MainMenuPulse(u8 taskId)
-{
-    u16 color;
-
-    if (gMain.callback2 != CB2_MainMenu)
-    {
-        DestroyTask(taskId);
-        return;
-    }
-    gTasks[taskId].data[0]++;
-    color = LerpColor16(RGB(16, 5, 17), RGB(26, 9, 23), 8 + Sin((gTasks[taskId].data[0] * 3) & 0xFF, 8), 16);
-    gPlttBufferUnfaded[BG_PLTT_ID(15) + 13] = color;
-    if (!gPaletteFade.active)
-        gPlttBufferFaded[BG_PLTT_ID(15) + 13] = color;
-}
-
-static void MainMenu_StopPulse(void)
-{
-    u8 taskId = FindTaskIdByFunc(Task_MainMenuPulse);
-
-    if (taskId != TASK_NONE)
-        DestroyTask(taskId);
-}
-
-static void Task_MainMenuCheckSaveFile(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-
-    if (gPaletteFade.active)
-        return;
-
-    MainMenu_SetupGpu();
-    switch (gSaveFileStatus)
-    {
-    case SAVE_STATUS_OK:
-        tMenuType = TRUE;
-        gTasks[taskId].func = Task_MainMenuCheckBattery;
-        break;
-    case SAVE_STATUS_CORRUPT:
-        CreateMainMenuErrorWindow(gText_SaveFileErased);
-        tMenuType = FALSE;
-        gTasks[taskId].func = Task_WaitForSaveFileErrorWindow;
-        break;
-    case SAVE_STATUS_ERROR:
-        CreateMainMenuErrorWindow(gText_SaveFileCorrupted);
-        tMenuType = TRUE;
-        gTasks[taskId].func = Task_WaitForSaveFileErrorWindow;
-        break;
-    case SAVE_STATUS_EMPTY:
-    default:
-        tMenuType = FALSE;
-        gTasks[taskId].func = Task_MainMenuCheckBattery;
-        break;
-    case SAVE_STATUS_NO_FLASH:
-        CreateMainMenuErrorWindow(gJPText_No1MSubCircuit);
-        tMenuType = FALSE;
-        gTasks[taskId].func = Task_WaitForSaveFileErrorWindow;
-        break;
-    }
-    MainMenu_BuildItems(taskId);
-}
-
-static void Task_WaitForSaveFileErrorWindow(u8 taskId)
-{
-    RunTextPrinters();
-    if (!IsTextPrinterActiveOnWindow(MM_WIN_MESSAGE) && (JOY_NEW(A_BUTTON)))
-    {
-        MainMenu_ClearFramedWindow(MM_WIN_MESSAGE);
-        gTasks[taskId].func = Task_MainMenuCheckBattery;
-    }
-}
-
-static void Task_MainMenuCheckBattery(u8 taskId)
-{
-    if (gPaletteFade.active)
-        return;
-
-    MainMenu_SetupGpu();
-    if (!(RtcGetErrorStatus() & RTC_ERR_FLAG_MASK))
-    {
-        gTasks[taskId].func = Task_DisplayMainMenu;
-    }
-    else
-    {
-        CreateMainMenuErrorWindow(gText_BatteryRunDry);
-        gTasks[taskId].func = Task_WaitForBatteryDryErrorWindow;
-    }
-}
-
-static void Task_WaitForBatteryDryErrorWindow(u8 taskId)
-{
-    RunTextPrinters();
-    if (!IsTextPrinterActiveOnWindow(MM_WIN_MESSAGE) && (JOY_NEW(A_BUTTON)))
-    {
-        MainMenu_ClearFramedWindow(MM_WIN_MESSAGE);
-        gTasks[taskId].func = Task_DisplayMainMenu;
-    }
-}
-
-static void Task_DisplayMainMenu(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-    struct WindowTemplate listFrame = sWindowTemplates_MainMenu[MM_WIN_LIST];
-    u16 palette;
-
-    if (gPaletteFade.active)
-        return;
-
-    MainMenu_SetupGpu();
-
-    // Note: If there is no save file, the save block is zeroed out,
-    // so the default gender is MALE.
-    palette = (gSaveBlock2Ptr->playerGender == MALE) ? RGB(10, 20, 31) : RGB(31, 12, 24);
-    LoadPalette(&palette, BG_PLTT_ID(15) + 1, PLTT_SIZEOF(1));
-
-    MainMenu_DrawList(taskId);
-    PutWindowRectTilemap(MM_WIN_LIST, 0, 0, MM_LIST_WIDTH, tItemCount * 2);
-    listFrame.height = tItemCount * 2;
-    DrawMainMenuWindowBorder(&listFrame, MAIN_MENU_BORDER_TILE);
-
-    if (FindTaskIdByFunc(Task_MainMenuPulse) == TASK_NONE)
-        CreateTask(Task_MainMenuPulse, 2);
-
-    if (tMenuType)
-        MainMenu_DrawSaveCard();
-    gTasks[taskId].func = Task_HandleMainMenuInput;
-}
-
-static void Task_HandleMainMenuInput(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-
-    if (JOY_NEW(A_BUTTON))
-    {
-        PlaySE(SE_SELECT);
-        sCurrItemAndOptionMenuCheck = tItems(tCurrItem);
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-        gTasks[taskId].func = Task_HandleMainMenuAPressed;
-    }
-    else if (JOY_NEW(B_BUTTON))
-    {
-        PlaySE(SE_SELECT);
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITEALPHA);
-        gTasks[taskId].func = Task_HandleMainMenuBPressed;
-    }
-    else if (JOY_REPEAT(DPAD_UP))
-    {
-        PlaySE(SE_TM_CURSOR);
-        tCurrItem = (tCurrItem == 0) ? tItemCount - 1 : tCurrItem - 1;
-        MainMenu_DrawList(taskId);
-    }
-    else if (JOY_REPEAT(DPAD_DOWN))
-    {
-        PlaySE(SE_TM_CURSOR);
-        tCurrItem = (tCurrItem == tItemCount - 1) ? 0 : tCurrItem + 1;
-        MainMenu_DrawList(taskId);
-    }
-}
-
-static void Task_HandleMainMenuAPressed(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-    u32 action;
-
-    if (gPaletteFade.active)
-        return;
-
-    action = tItems(tCurrItem);
-    MainMenu_StopPulse();
-    ChangeBgY(0, 0, BG_COORD_SET);
-    ChangeBgY(1, 0, BG_COORD_SET);
-
-    if (action == MM_MYSTERY_GIFT && !IsWirelessAdapterConnected())
-    {
-        FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT);
-        CopyBgTilemapBufferToVram(0);
-        tMsgState = 0;
-        gTasks[taskId].func = Task_DisplayMainMenuInvalidActionError;
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
-        return;
-    }
-
-    switch (action)
-    {
-    case MM_NEW_GAME:
-    default:
-        sCurrItemAndOptionMenuCheck = MM_CONTINUE;
-        if (IS_FRLG)
-        {
-            DestroyTask(taskId);
-            FreeAllWindowBuffers();
-            StartNewGameSceneFrlg();
-            return;
-        }
-        // the professor's scene runs in this task and expects clean data
-        memset(gTasks[taskId].data, 0, sizeof(gTasks[taskId].data));
-        gPlttBufferUnfaded[0] = RGB_BLACK;
-        gPlttBufferFaded[0] = RGB_BLACK;
-        gTasks[taskId].func = Task_NewGameBirchSpeech_Init;
-        break;
-    case MM_CONTINUE:
-        gPlttBufferUnfaded[0] = RGB_BLACK;
-        gPlttBufferFaded[0] = RGB_BLACK;
-        SetMainCallback2(CB2_ContinueSavedGame);
-        DestroyTask(taskId);
-        break;
-    case MM_MYSTERY_GIFT:
-        SetMainCallback2(CB2_InitMysteryGift);
-        DestroyTask(taskId);
-        break;
-    case MM_OPTION:
-        gMain.savedCallback = CB2_ReinitMainMenu;
-        SetMainCallback2(CB2_InitOptionMenu);
-        DestroyTask(taskId);
-        break;
-    }
     FreeAllWindowBuffers();
+    gPlttBufferUnfaded[0] = RGB_BLACK;
+    gPlttBufferFaded[0] = RGB_BLACK;
+    if (IS_FRLG)
+        StartNewGameSceneFrlg();
+    else
+        CreateTask(Task_NewGameBirchSpeech_Init, 0);
 }
-
-static void Task_HandleMainMenuBPressed(u8 taskId)
-{
-    if (!gPaletteFade.active)
-    {
-        MainMenu_StopPulse();
-        sCurrItemAndOptionMenuCheck = MM_CONTINUE;
-        FreeAllWindowBuffers();
-        SetMainCallback2(CB2_InitTitleScreen);
-        DestroyTask(taskId);
-    }
-}
-
-static void Task_MainMenuReturnAfterError(u8 taskId)
-{
-    if (!gPaletteFade.active)
-    {
-        FreeAllWindowBuffers();
-        SetMainCallback2(CB2_ReinitMainMenu);
-        DestroyTask(taskId);
-    }
-}
-
-// MYSTERY GIFT needs the wireless adapter
-static void Task_DisplayMainMenuInvalidActionError(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-
-    switch (tMsgState)
-    {
-    case 0:
-        CreateMainMenuErrorWindow(gText_WirelessNotConnected);
-        tMsgState++;
-        break;
-    case 1:
-        if (!gPaletteFade.active)
-            tMsgState++;
-        break;
-    case 2:
-        RunTextPrinters();
-        if (!IsTextPrinterActiveOnWindow(MM_WIN_MESSAGE))
-            tMsgState++;
-        break;
-    case 3:
-        if (JOY_NEW(A_BUTTON | B_BUTTON))
-        {
-            PlaySE(SE_SELECT);
-            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-            gTasks[taskId].func = Task_MainMenuReturnAfterError;
-        }
-        break;
-    }
-}
-
-#undef tItems
-#undef tMsgState
-#undef tMenuType
-#undef tCurrItem
-#undef tItemCount
-#undef tScrollArrowTaskId
-#undef tIsScrolled
-#undef tWirelessAdapterConnected
-#undef tArrowTaskIsScrolled
 
 #define tPlayerSpriteId data[2]
 #define tBG1HOFS data[4]
@@ -1211,21 +721,6 @@ static void Tourmaline_ShowBirchScene(void)
 {
     ShowBg(0);
     ShowBg(1);
-    SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_BG2_ON);
-    if (FindTaskIdByFunc(Task_Tourmaline_SceneLife) == TASK_NONE)
-        CreateTask(Task_Tourmaline_SceneLife, 3);
-}
-
-// Tourmaline: the main menu shows the terrace at night (no platform), alive as in the professor's scene
-static void Tourmaline_StartMainMenuScene(void)
-{
-    DecompressDataWithHeaderVram(sTourmalineScene_Gfx, (void *)BG_CHAR_ADDR(1));
-    DecompressDataWithHeaderVram(sTourmalineScene_Tilemap, (void *)BG_SCREEN_ADDR(6));
-    sPlatformHidden = 8;
-    Tourmaline_SetSceneMood(MOOD_NIGHT);
-    SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(6) | BGCNT_16COLOR | BGCNT_TXT256x256);
-    SetGpuReg(REG_OFFSET_BG2HOFS, 0);
-    SetGpuReg(REG_OFFSET_BG2VOFS, 0);
     SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_BG2_ON);
     if (FindTaskIdByFunc(Task_Tourmaline_SceneLife) == TASK_NONE)
         CreateTask(Task_Tourmaline_SceneLife, 3);
@@ -2659,16 +2154,12 @@ static void Task_NewGameBirchSpeech_ReturnFromNamingScreenShowTextbox(u8 taskId)
 // dev_scripts/tourmaline/autopilot.sh 14 (German) and 15 (English): the professor scene on its own
 void Autopilot_StartProfessorScene(void)
 {
-    u8 taskId;
-
-    InitMainMenu(FALSE);
-    taskId = FindTaskIdByFunc(Task_MainMenuCheckSaveFile);
-    gTasks[taskId].func = Task_NewGameBirchSpeech_Init;
+    CB2_Tourmaline_NewGame();
 }
 
 bool32 Autopilot_InMainMenu(void)
 {
-    return gMain.callback2 == CB2_MainMenu;
+    return gMain.callback2 == CB2_MainMenu || Tourmaline_InMainScreen();
 }
 
 bool32 Autopilot_InBuilder(void)

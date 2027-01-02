@@ -31,7 +31,7 @@
 #define GYM_COUNT   18      // on Eternia; the game has flags for the first NUM_BADGES
 #define PAGE_COUNT  2
 
-enum { STATE_FADE_IN, STATE_INPUT, STATE_TURN, STATE_LEAVE };
+enum { STATE_FADE_IN, STATE_INPUT, STATE_TURN, STATE_TURN_BACK, STATE_LEAVE };
 
 struct Pass
 {
@@ -39,6 +39,7 @@ struct Pass
     u8 state;
     u8 page;
     u8 seconds;
+    s16 width;      // half of it, while the card turns
 };
 
 static EWRAM_DATA struct Pass *sPass = NULL;
@@ -90,19 +91,44 @@ static const struct SpriteTemplate sBadgeTemplate =
     .callback = SpriteCB_Badge,
 };
 
-static void Row(s32 y, const u8 *name, const u8 *value, const u8 *color)
+static void Row(s32 y, const u8 *name, const u8 *value, const u8 *color) // engraved into the card
 {
-    UiKit_Card(98, y, 136, 17, UC_CARD, UC_BORDER);
-    UiKit_Text(106, y + 2, FONT_SMALL, gUiGrey, name);
+    UiKit_Text(98, y + 1, FONT_SMALL, gUiGrey, name);
     UiKit_TextRight(228, y, FONT_NORMAL, color, value);
+    UiKit_Rect(98, y + 15, 130, 1, UC_ACCENT2);
+}
+
+// what makes a master: one star for each
+static u32 CountStars(void)
+{
+    u32 i, raids = 0, totems = 0, badges = 0;
+
+    for (i = 0; i < RAID_COUNT; i++)
+        raids += Tourmaline_IsRaidWon(i);
+    for (i = 0; i < TOTEM_COUNT; i++)
+        totems += Tourmaline_IsTotemBeaten(i);
+    for (i = 0; i < NUM_BADGES; i++)
+        badges += FlagGet(FLAG_BADGE01_GET + i);
+    return (raids == RAID_COUNT) + (totems != 0) + (badges == NUM_BADGES) + (GetNationalPokedexCount(FLAG_GET_CAUGHT) >= 150) + (gSaveBlock2Ptr->tourmalineDifficulty == 2);
+}
+
+static void DrawStar(s32 x, s32 y, u32 color)
+{
+    static const u8 sRows[9][2] = {{4, 1}, {4, 1}, {3, 3}, {0, 9}, {1, 7}, {2, 5}, {2, 5}, {1, 7}, {1, 7}};
+    u32 i;
+
+    for (i = 0; i < 9; i++)
+        UiKit_Rect(x + sRows[i][0], y + i, sRows[i][1], 1, color);
+    UiKit_Rect(x + 4, y + 7, 1, 2, UC_DEEP);
 }
 
 static void PrintTime(void)
 {
     u8 str[16], *end;
 
-    UiKit_Card(98, 61, 136, 17, UC_CARD, UC_BORDER);
-    UiKit_Text(106, 63, FONT_SMALL, gUiGrey, T2(sText_Time));
+    UiKit_Rect(160, 61, 68, 15, UC_CLEAR);
+    UiKit_Text(98, 62, FONT_SMALL, gUiGrey, T2(sText_Time));
+    UiKit_Rect(98, 76, 130, 1, UC_ACCENT2);
     end = ConvertIntToDecimalStringN(str, gSaveBlock2Ptr->playTimeHours, STR_CONV_MODE_LEFT_ALIGN, 3);
     *end++ = CHAR_COLON;
     end = ConvertIntToDecimalStringN(end, gSaveBlock2Ptr->playTimeMinutes, STR_CONV_MODE_LEADING_ZEROS, 2);
@@ -120,29 +146,33 @@ static void DrawPerson(void)
     ConvertIntToDecimalStringN(StringCopy(id, T2(sText_Id)), (gSaveBlock2Ptr->playerTrainerId[1] << 8) | gSaveBlock2Ptr->playerTrainerId[0], STR_CONV_MODE_LEADING_ZEROS, 5);
     UiKit_Header(T2(sText_Title), id);
 
-    // the picture stands on a shining gem
-    UiKit_Card(6, 23, 86, 74, UC_CARD, UC_ACCENT);
-    UiKit_Gem(15, 26, 68, UC_CARD2, UC_ACCENT2);
-    UiKit_PlayerPic(49, 54);
-    UiKit_Chip(10, 82, 78, 14, UC_ACCENT2);
-    UiKit_TextCenter(49, 81, FONT_NORMAL, gUiWhite, gSaveBlock2Ptr->playerName, 74);
+    // a photo in a silver frame
+    UiKit_Card(13, 27, 76, 72, UC_CARD, UC_WHITE);
+    UiKit_Rect(16, 30, 70, 52, UC_ACCENT2);
+    for (i = 0; i < 7; i++) // light falls in
+        UiKit_Rect(20 + i * 9, 30, 4, 52 - i * 6, UC_FREE);
+    UiKit_PlayerPic(51, 54);
+    UiKit_Rect(14, 82, 74, 16, UC_DEEP);
+    UiKit_TextCenter(51, 82, FONT_NORMAL, gUiWhite, gSaveBlock2Ptr->playerName, 70);
 
     ConvertIntToDecimalStringN(gStringVar1, GetMoney(&gSaveBlock1Ptr->money), STR_CONV_MODE_LEFT_ALIGN, 7);
     StringExpandPlaceholders(str, sText_Dollar);
-    Row(23, T2(sText_Money), str, gUiGold);
+    Row(25, T2(sText_Money), str, gUiGold);
     ConvertIntToDecimalStringN(str, GetNationalPokedexCount(FLAG_GET_CAUGHT), STR_CONV_MODE_LEFT_ALIGN, 4);
-    Row(42, T2(sText_Dex), str, gUiAccent);
+    Row(43, T2(sText_Dex), str, gUiAccent);
     PrintTime();
-    Row(80, T2(sText_Mode), difficulty == 0 ? T2(sText_Normal) : difficulty == 1 ? T2(sText_Hard) : T2(sText_Extreme),
+    Row(79, T2(sText_Mode), difficulty == 0 ? T2(sText_Normal) : difficulty == 1 ? T2(sText_Hard) : T2(sText_Extreme),
         difficulty == 0 ? gUiGreen : difficulty == 1 ? gUiGold : gUiRed);
 
     // the badges: a setting for each gym of Eternia
-    UiKit_Card(6, 101, 228, 43, UC_CARD, UC_BORDER);
+    UiKit_Card(13, 102, 215, 38, UC_DEEP, UC_BORDER);
+    for (i = 0; i < 5; i++)
+        DrawStar(94 + i * 11, 11, i < CountStars() ? UC_GOLD : UC_CARD2);
     LoadCompressedSpriteSheetUsingHeap(&sBadgeSheet);
     LoadSpritePalette(&sBadgePalette);
     for (i = 0; i < GYM_COUNT; i++)
     {
-        s32 x = 48 + (i % 9) * 20, y = 104 + (i / 9) * 19;
+        s32 x = 53 + (i % 9) * 19, y = 103 + (i / 9) * 18;
 
         if (i < NUM_BADGES && FlagGet(FLAG_BADGE01_GET + i))
         {
@@ -161,24 +191,24 @@ static void DrawPerson(void)
             UiKit_Gem(x + 2, y + 2, 14, UC_DEEP, UC_BORDER);
         }
     }
-    UiKit_TextCenter(27, 106, FONT_SMALL, gUiGrey, T2(sText_Badges), 38);
+    UiKit_TextCenter(33, 105, FONT_SMALL, gUiGrey, T2(sText_Badges), 36);
     ConvertIntToDecimalStringN(gStringVar1, badges, STR_CONV_MODE_LEFT_ALIGN, 2);
     ConvertIntToDecimalStringN(gStringVar2, GYM_COUNT, STR_CONV_MODE_LEFT_ALIGN, 2);
     StringExpandPlaceholders(str, sText_Of);
-    UiKit_TextCenter(27, 120, FONT_NORMAL, gUiGold, str, 40);
+    UiKit_TextCenter(33, 119, FONT_NORMAL, gUiGold, str, 40);
 }
 
 static void Deed(u32 place, const u8 *name, u32 value, u32 max)
 {
-    s32 x = 6 + place % 2 * 116, y = 23 + place / 2 * 20;
+    s32 x = 12 + place % 2 * 110, y = 26 + place / 2 * 19;
     u8 str[20];
 
-    UiKit_Card(x, y, 112, 18, UC_CARD, UC_BORDER);
+    UiKit_Rect(x + 2, y + 16, 104, 1, UC_ACCENT2);
     ConvertIntToDecimalStringN(gStringVar1, value, STR_CONV_MODE_LEFT_ALIGN, 7);
     ConvertIntToDecimalStringN(gStringVar2, max, STR_CONV_MODE_LEFT_ALIGN, 3);
     StringExpandPlaceholders(str, max != 0 ? sText_Of : gText_StrVar1);
-    UiKit_TextRight(x + 107, y + 1, FONT_NORMAL, max != 0 && value == max ? gUiGold : gUiAccent, str);
-    UiKit_TextFit(x + 7, y + 3, FONT_SMALL, gUiGrey, name, 96 - GetStringWidth(FONT_NORMAL, str, 0));
+    UiKit_TextRight(x + 105, y + 1, FONT_NORMAL, max != 0 && value == max ? gUiGold : gUiAccent, str);
+    UiKit_TextFit(x + 3, y + 3, FONT_SMALL, gUiGrey, name, 98 - GetStringWidth(FONT_NORMAL, str, 0));
 }
 
 static void DrawDeeds(void)
@@ -200,17 +230,17 @@ static void DrawDeeds(void)
     Deed(6, T2(sText_Hatched), GetGameStat(GAME_STAT_HATCHED_EGGS), 0);
     Deed(7, T2(sText_Steps), GetGameStat(GAME_STAT_STEPS), 0);
 
-    UiKit_Card(6, 105, 228, 39, UC_CARD, UC_ACCENT);
+    UiKit_Card(13, 104, 215, 36, UC_DEEP, UC_BORDER);
     LoadMonIconPalettes();
     for (i = 0; i < PARTY_SIZE; i++)
     {
         struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
         enum Species species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
 
-        UiKit_Gem(17 + i * 36, 108, 30, UC_CARD2, UC_ACCENT2);
+        UiKit_Gem(18 + i * 35, 107, 30, UC_CARD2, UC_ACCENT2);
         if (species == SPECIES_NONE)
             continue;
-        CreateMonIcon(species, SpriteCB_MonIcon, 32 + i * 36, 120, 1, GetMonData(mon, MON_DATA_PERSONALITY));
+        CreateMonIcon(species, SpriteCB_MonIcon, 33 + i * 35, 117, 1, GetMonData(mon, MON_DATA_PERSONALITY));
     }
 }
 
@@ -222,6 +252,18 @@ static void DrawPage(void)
         DrawPerson();
     else
         DrawDeeds();
+}
+
+static void SetCardWidth(s32 half)
+{
+    SetGpuReg(REG_OFFSET_WIN0H, WIN_RANGE(120 - half, 120 + half));
+    SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(0, DISPLAY_HEIGHT));
+    SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_ALL);
+    SetGpuReg(REG_OFFSET_WINOUT, 0);
+    if (half < 120)
+        SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON);
+    else
+        ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON);
 }
 
 static void CB2_Pass(void)
@@ -242,7 +284,7 @@ static void CB2_Pass(void)
         if (JOY_NEW(A_BUTTON | DPAD_LEFT | DPAD_RIGHT | L_BUTTON | R_BUTTON))
         {
             PlaySE(SE_RG_CARD_FLIP);
-            BeginNormalPaletteFade(PALETTES_ALL, -2, 0, 16, RGB(4, 2, 7));
+            sPass->width = 120;
             sPass->state = STATE_TURN;
         }
         else if (JOY_NEW(B_BUTTON | START_BUTTON))
@@ -253,14 +295,21 @@ static void CB2_Pass(void)
         }
         break;
     case STATE_TURN:
-        if (gPaletteFade.active)
+        sPass->width -= 20;
+        SetCardWidth(sPass->width);
+        if (sPass->width > 0)
             break;
         sPass->page = (sPass->page + 1) % PAGE_COUNT;
         UiKit_ResetSprites();
         DrawPage();
         UiKit_Copy();
-        BeginNormalPaletteFade(PALETTES_ALL, -2, 16, 0, RGB(4, 2, 7));
-        sPass->state = STATE_FADE_IN;
+        sPass->state = STATE_TURN_BACK;
+        break;
+    case STATE_TURN_BACK:
+        sPass->width += 20;
+        SetCardWidth(sPass->width);
+        if (sPass->width >= 120)
+            sPass->state = STATE_INPUT;
         break;
     case STATE_LEAVE:
         if (!gPaletteFade.active)
@@ -278,7 +327,9 @@ static void CB2_Pass(void)
 
 static void CB2_OpenPass(void)
 {
+    UiKit_SetArt(&gUiArt_Pass);
     UiKit_Open(&gUiTheme_Plum);
+    UiKit_SetColor(UC_FREE, RGB(28, 16, 24));
     DrawPage();
     UiKit_Show();
     SetMainCallback2(CB2_Pass);

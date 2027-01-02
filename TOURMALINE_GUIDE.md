@@ -305,15 +305,26 @@ Das Limit ist immer das **Level des stärksten Pokémon im Team des nächsten Bo
 
 | Bildschirm | Was er kann | Datei |
 |---|---|---|
-| Pokédex | Liste, Werte, Entwicklungen mit Bedingung, Attacken, Fundorte | `src/tourmaline/dex.c` |
-| Beutel | zwölf Taschen | `src/item_menu.c`, Grafik `make_bag.py` |
+| Hauptmenü | Insel bei Nacht, Karte mit Spielstand und Team, Neues Spiel, Optionen | `src/tourmaline/main_screen.c` |
+| Startmenü | eine Kachel mit Bild für jeden Punkt, darunter das Team; SELECT speichert | `src/tourmaline_start_menu.c`, Bilder `make_menu_icons.py` |
+| Pokédex | Kästchen mit allen Pokémon, Filter nach gesehen, gefangen und Typ, Werte, Entwicklungen, Attacken, Fundorte | `src/tourmaline/dex.c` |
+| Beutel | zwölf Taschen als Raster mit Bildern, bei TMs sieht man, wer sie lernt | `src/item_menu.c`, `src/tourmaline/bag_grid.h`, Grafik `make_bag.py` |
 | Team | Aufbau wie in Schwarz und Weiß | `src/party_menu.c`, Grafik `make_party_menu.py` |
-| Bericht | Wesen, Attacken und Fähigkeit direkt ändern | `src/tourmaline/report.c` |
-| Trainerkarte | Orden, Spielzeit, Fortschritt | `src/tourmaline/trainer_pass.c` |
-| Aufgaben | nächster Schritt der Geschichte und die Nebenquests | `src/tourmaline/quest_log.c` |
+| Bericht | Name, Wesen, Fähigkeit, Attacken, FP und DV direkt ändern | `src/tourmaline/report.c` |
+| Trainerpass | Orden, Spielzeit, Fortschritt, bis zu fünf Sterne, lässt sich umdrehen | `src/tourmaline/trainer_pass.c` |
+| Aufgaben | ein Buch: links die Liste, rechts der nächste Schritt und die Belohnung | `src/tourmaline/quest_log.c` |
+| Optionen | drei Gruppen mit Live-Vorschau, neu: Dauerlauf, Spitznamen, Menüfarbe | `src/option_menu.c` |
 | Raids | siehe Abschnitt 4 | `src/tourmaline/raid_*.c` |
 
-Die Grafik-Skripte liegen in `dev_scripts/tourmaline/`.
+Die Grafik-Skripte liegen in `dev_scripts/tourmaline/`. Die gemalten Hintergründe macht `make_ui_art.py`.
+
+**Die Sterne auf dem Trainerpass** gibt es für: alle Orden, alle Raids, einen besiegten Totem-Boss, 150 gefangene Arten und den Modus Extrem.
+
+**FP und DV im Bericht:** auf der Seite WERTE mit A anfangen. Links und rechts ändern den Wert (4 FP pro Schritt, schneller beim Halten), L und R setzen ihn auf null oder so hoch wie möglich, SELECT wechselt zwischen FP und DV. Mehr als 510 FP insgesamt gehen nicht. Im Kampf ist alles gesperrt.
+
+### Eine neue Option
+
+In `src/option_menu.c`: ein Name im `enum`, ein Eintrag in `sOptions` (Name, Erklärung, Auswahl), je eine Zeile in `Get()` und `Set()` und der Platz in `sGroups`. Gespeichert wird in `struct SaveBlock2` in `include/global.h`; dort sind in `padding2` noch 9 Bits frei.
 
 ### Ein eigenes Menü bauen
 
@@ -351,6 +362,7 @@ static void CB2_MyMenu(void)
 
 void CB2_OpenMyMenu(void)
 {
+    UiKit_SetArt(&gUiArt_Options);              // ein gemalter Hintergrund; ohne diese Zeile: Kristalle in der Farbe des Themas
     UiKit_Open(&gUiTheme_Mint);                 // auch _Plum und _Gold
     UiKit_Header(T2(sText_Title), NULL);
     UiKit_Card(12, 30, 216, 40, UC_CARD, UC_BORDER);
@@ -364,6 +376,7 @@ void CB2_OpenMyMenu(void)
 - `TEXT2(name, englisch, deutsch)` legt einen Text in beiden Sprachen an, `T2(name)` nimmt den richtigen.
 - `UiKit_TextFit` nimmt eine schmalere Schrift, wenn der Text nicht passt. `UiKit_TextBlock` bricht lange Texte selbst um.
 - Ändert sich etwas: `UiKit_Clear()`, alles neu malen, **einmal** `UiKit_Copy()`. Nicht öfter als einmal pro Bild.
+- Geräusche: `SE_TM_CURSOR` (Cursor), `SE_TM_TAB` (andere Seite), `SE_TM_OPEN`, `SE_TM_BACK`, `SE_TM_PLUS`, `SE_TM_MINUS`, `SE_TM_ACCEPT`. Sie entstehen in `dev_scripts/tourmaline/music/ui_sounds.py`.
 
 ### Eine neue Aufgabe im Aufgabenbuch
 
@@ -390,7 +403,7 @@ In welche Tasche ein Item kommt, sagt `.pocket` in `src/data/items.h`:
 | Entwicklung | `POCKET_EVOLUTION` | 58 |
 | Mega-Steine | `POCKET_MEGA` | 120 |
 | Schätze | `POCKET_TREASURES` | 72 |
-| TMs und VMs | `POCKET_TM_HM` | 64 |
+| TMs und VMs | `POCKET_TM_HM` | 108 |
 | Beeren | `POCKET_BERRIES` | 70 |
 | Basis-Items | `POCKET_KEY_ITEMS` | 90 |
 
@@ -913,4 +926,4 @@ Diese Regeln sind einzelne Schalter. `TRUE` heißt an, `FALSE` aus. Nach einer �
 | VM-Attacken lassen sich verlernen | `P_CAN_FORGET_HIDDEN_MOVE` | `pokemon.h` | `TRUE` |
 | TMs werden nicht verbraucht | `I_REUSABLE_TMS` | `item.h` | `TRUE` |
 
-Wesen, Attacken und Fähigkeit ändert der Spieler im Bericht (`src/tourmaline/report.c`).
+Wesen, Attacken, Fähigkeit, FP und DV ändert der Spieler im Bericht (`src/tourmaline/report.c`).

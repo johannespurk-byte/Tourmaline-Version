@@ -22,16 +22,16 @@
 #include "battle_main.h"
 #include "constants/rgb.h"
 
-// Tourmaline: see ui_kit.h. BG0 is the canvas, BG2 the gems that drift by, BG3 the gradient.
+// Tourmaline: see ui_kit.h. BG0 is the canvas, BG2 the gems that drift by, BG3 the
+// background: a picture from make_ui_art.py, or the crystals in the colour of the theme.
 
 #define PIC_PALETTE   12
 #define TYPE_PALETTE  13    // and the two after it
 
-#define TILE_SKY      1     // one for each step of the gradient
-#define SKY_STEPS     70
-#define TILE_GEMS     80    // 8x8 tiles
-#define SKY_COLORS    14
+#define TILE_GEMS     640   // 8x8 tiles, behind the picture
 
+static EWRAM_DATA const struct UiArt *sArt = NULL; // for the next screen
+static EWRAM_DATA u16 sAccent = 0;
 static EWRAM_DATA u16 sScroll = 0;
 static EWRAM_DATA bool8 sTypesLoaded = FALSE;
 static EWRAM_DATA bool8 sKeepTasks = FALSE;
@@ -74,12 +74,29 @@ static const struct WindowTemplate sWindowTemplates[] =
 
 // ---------------------------------------------------------------- the background
 
-static void SetPixel(u32 tile, u32 x, u32 y, u32 color)
-{
-    u16 *dest = (u16 *)(BG_CHAR_ADDR(2) + tile * TILE_SIZE_4BPP + y * 4 + (x / 4) * 2);
+static const u32 sCrystal_Gfx[] = INCGFX_U32("graphics/tourmaline_ui/crystal.png", ".4bpp.smol");
+static const u32 sGems_Gfx[] = INCGFX_U32("graphics/tourmaline_ui/gems.png", ".4bpp.smol");
 
-    *dest = (*dest & ~(0xF << (x % 4 * 4))) | (color << (x % 4 * 4));
-}
+static const u32 sDex_Gfx[] = INCGFX_U32("graphics/tourmaline_ui/dex.png", ".4bpp.smol");
+static const u16 sDex_Pal[] = INCBIN_U16("graphics/tourmaline_ui/dex_pal.bin");
+static const u8 sDex_Map[] = INCBIN_U8("graphics/tourmaline_ui/dex_map.bin");
+const struct UiArt gUiArt_Dex = {sDex_Gfx, sDex_Pal, sDex_Map, 4, FALSE};
+static const u32 sPass_Gfx[] = INCGFX_U32("graphics/tourmaline_ui/pass.png", ".4bpp.smol");
+static const u16 sPass_Pal[] = INCBIN_U16("graphics/tourmaline_ui/pass_pal.bin");
+static const u8 sPass_Map[] = INCBIN_U8("graphics/tourmaline_ui/pass_map.bin");
+const struct UiArt gUiArt_Pass = {sPass_Gfx, sPass_Pal, sPass_Map, 5, TRUE};
+static const u32 sJournal_Gfx[] = INCGFX_U32("graphics/tourmaline_ui/journal.png", ".4bpp.smol");
+static const u16 sJournal_Pal[] = INCBIN_U16("graphics/tourmaline_ui/journal_pal.bin");
+static const u8 sJournal_Map[] = INCBIN_U8("graphics/tourmaline_ui/journal_map.bin");
+const struct UiArt gUiArt_Journal = {sJournal_Gfx, sJournal_Pal, sJournal_Map, 4, FALSE};
+static const u32 sOptions_Gfx[] = INCGFX_U32("graphics/tourmaline_ui/options.png", ".4bpp.smol");
+static const u16 sOptions_Pal[] = INCBIN_U16("graphics/tourmaline_ui/options_pal.bin");
+static const u8 sOptions_Map[] = INCBIN_U8("graphics/tourmaline_ui/options_map.bin");
+const struct UiArt gUiArt_Options = {sOptions_Gfx, sOptions_Pal, sOptions_Map, 3, TRUE};
+static const u32 sHarbour_Gfx[] = INCGFX_U32("graphics/tourmaline_ui/harbour.png", ".4bpp.smol");
+static const u16 sHarbour_Pal[] = INCBIN_U16("graphics/tourmaline_ui/harbour_pal.bin");
+static const u8 sHarbour_Map[] = INCBIN_U8("graphics/tourmaline_ui/harbour_map.bin");
+const struct UiArt gUiArt_Harbour = {sHarbour_Gfx, sHarbour_Pal, sHarbour_Map, 7, FALSE};
 
 u16 UiKit_Mix(u16 color, u16 with, u32 strength)
 {
@@ -95,10 +112,16 @@ void UiKit_SetTheme(const struct UiTheme *theme)
     u16 pal[16] = {0};
     u32 i;
 
-    for (i = 0; i < SKY_COLORS; i++) // from the colour of the screen to the night
-        pal[1 + i] = UiKit_Mix(UiKit_Mix(theme->accent2, RGB(2, 2, 5), 6), RGB(1, 1, 4), i * 32 / (SKY_COLORS - 1));
-    pal[15] = theme->accent; // the gems; they shine through
-    LoadPalette(pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
+    sAccent = theme->accent;
+    if (sArt == NULL)
+    {
+        for (i = 1; i < 16; i++) // from the night to the colour of the screen and on to white
+            pal[i] = i < 10 ? UiKit_Mix(RGB(1, 1, 4), theme->accent2, (i - 1) * 30 / 9) : UiKit_Mix(theme->accent2, UiKit_Mix(theme->accent, RGB_WHITE, 12), (i - 9) * 5);
+        LoadPalette(pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
+    }
+    for (i = 0; i < 16; i++)
+        pal[i] = theme->accent;
+    LoadPalette(pal, BG_PLTT_ID(14), PLTT_SIZE_4BPP); // the gems
 
     pal[UC_CLEAR] = RGB_BLACK;
     pal[UC_WHITE] = RGB_WHITE;
@@ -121,52 +144,39 @@ void UiKit_SetTheme(const struct UiTheme *theme)
 
 static void DrawBackground(void)
 {
-    static const u8 sDither[4][4] = {{0, 8, 2, 10}, {12, 4, 14, 6}, {3, 11, 1, 9}, {15, 7, 13, 5}};
-    // middle and size of each gem, in a square of 64x64
-    static const u8 sGems[][3] = {{16, 20, 15}, {48, 48, 11}, {50, 10, 5}, {14, 52, 6}};
     u16 *sky = (u16 *)BG_SCREEN_ADDR(29), *gems = (u16 *)BG_SCREEN_ADDR(30);
-    u32 i, x, y;
+    u32 x, y;
 
-    // it goes from the top left to the bottom right
-    for (i = 0; i < SKY_STEPS; i++)
+    DecompressDataWithHeaderVram(sArt ? sArt->gfx : sCrystal_Gfx, (void *)BG_CHAR_ADDR(2));
+    for (y = 0; y < 20; y++)
     {
-        for (y = 0; y < 8; y++)
-        {
-            for (x = 0; x < 8; x++)
-            {
-                u32 shade = (i * 8 + x + y * 2) * (SKY_COLORS - 1) * 16 / (SKY_STEPS * 8 + 24);
+        for (x = 0; x < 30; x++)
+            sky[y * 32 + x] = (y * 30 + x) | (sArt ? sArt->map[y * 30 + x] << 12 : 0);
+        sky[y * 32 + 30] = sky[y * 32 + 29]; // for pictures that sway
+        sky[y * 32 + 31] = sky[y * 32];
+    }
+    if (sArt)
+        LoadPalette(sArt->pal, BG_PLTT_ID(0), sArt->palettes * PLTT_SIZE_4BPP);
+    if (sArt && !sArt->gems)
+        return;
+    DecompressDataWithHeaderVram(sGems_Gfx, (void *)(BG_CHAR_ADDR(2) + TILE_GEMS * TILE_SIZE_4BPP));
+    for (x = 0; x < 32 * 32; x++)
+        gems[x] = (TILE_GEMS + (x / 32 % 8) * 8 + x % 8) | (14 << 12);
+}
 
-                SetPixel(TILE_SKY + i, x, y, 1 + shade / 16 + (shade % 16 > sDither[y % 4][x % 4]));
-            }
-        }
-    }
-    for (y = 0; y < 64; y++)
-    {
-        for (x = 0; x < 64; x++)
-        {
-            for (i = 0; i < ARRAY_COUNT(sGems); i++)
-            {
-                s32 dx = (s32)x - sGems[i][0], dy = (s32)y - sGems[i][1], size = sGems[i][2];
-                s32 d = abs(dx) + abs(dy) * 3 / 4;
+void UiKit_SetArt(const struct UiArt *art)
+{
+    sArt = art;
+}
 
-                // the outline, the table on top and the edges between them; the left half is lit
-                if (d == size || (d < size && dy == -size / 3)
-                 || (d < size && dy > -size / 3 && abs(dx) == (size * 3 / 4 - dy) / 3)
-                 || (d < size && dx < 0 && ((x + y) & 3) == 0))
-                    SetPixel(TILE_GEMS + y / 8 * 8 + x / 8, x % 8, y % 8, 15);
-            }
-        }
-    }
-    for (i = 0; i < 32 * 32; i++)
-    {
-        sky[i] = TILE_SKY + min(i % 32 + i / 32 * 2, SKY_STEPS - 1);
-        gems[i] = TILE_GEMS + (i / 32 % 8) * 8 + i % 8;
-    }
+void UiKit_SetColor(u32 color, u16 value)
+{
+    LoadPalette(&value, BG_PLTT_ID(15) + color, sizeof(value));
 }
 
 // ---------------------------------------------------------------- opening and closing
 
-static void VBlankCB_UiKit(void)
+void UiKit_VBlank(void)
 {
     if (!sHoldSprites)
     {
@@ -257,14 +267,14 @@ void UiKit_Show(void)
     CopyBgTilemapBufferToVram(0);
     UiKit_Copy();
     ShowBg(0);
-    if (!sBackdrop)
+    if (!sBackdrop && (sArt == NULL || sArt->gems))
         ShowBg(2);
     ShowBg(3);
     SetGpuReg(REG_OFFSET_DISPCNT, GetGpuReg(REG_OFFSET_DISPCNT) | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
     SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG2 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG0 | BLDCNT_TGT2_BG2 | BLDCNT_TGT2_BG3);
-    SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(4, 14));
+    SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(3, 14));
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
-    SetVBlankCallback(VBlankCB_UiKit);
+    SetVBlankCallback(UiKit_VBlank);
 }
 
 void UiKit_Frame(void)
@@ -290,6 +300,7 @@ void UiKit_Close(void)
     if (!sKeepTasks)
         ResetTasks();
     UiKit_ResetSprites();
+    sArt = NULL;
     FreeAllWindowBuffers();
     SetGpuReg(REG_OFFSET_BLDCNT, 0);
     SetGpuReg(REG_OFFSET_BLDALPHA, 0);
@@ -322,30 +333,36 @@ void UiKit_Rect(s32 x, s32 y, s32 width, s32 height, u32 color)
         FillWindowPixelRect(UI_WIN, PIXEL_FILL(color), x, y, width, height);
 }
 
-// the top left and the bottom right corner are cut off, like the facets of a gem
-static void CutShape(s32 x, s32 y, s32 width, s32 height, s32 cut, u32 color)
+static void RoundShape(s32 x, s32 y, s32 width, s32 height, s32 cut, u32 color)
 {
+    static const u8 sInset[4][4] = {{0}, {1}, {2, 1}, {3, 1, 1}};
     s32 i;
 
     for (i = 0; i < cut; i++)
     {
-        UiKit_Rect(x + cut - i, y + i, width - cut + i - (i == 0), 1, color);
-        UiKit_Rect(x + (i == 0), y + height - 1 - i, width - cut + i - (i == 0), 1, color);
+        UiKit_Rect(x + sInset[cut][i], y + i, width - 2 * sInset[cut][i], 1, color);
+        UiKit_Rect(x + sInset[cut][i], y + height - 1 - i, width - 2 * sInset[cut][i], 1, color);
     }
     UiKit_Rect(x, y + cut, width, height - 2 * cut, color);
 }
 
+// a plate of glass: round corners, a light edge at the top, a shadow below
 void UiKit_Card(s32 x, s32 y, s32 width, s32 height, u32 fill, u32 border)
 {
-    s32 cut = min(6, height / 3);
+    s32 cut = height < 14 ? 2 : 3;
 
-    CutShape(x, y, width, height, cut, border);
-    CutShape(x + 1, y + 1, width - 2, height - 2, cut, fill);
+    RoundShape(x, y, width, height, cut, border);
+    RoundShape(x + 1, y + 1, width - 2, height - 2, cut - 1, fill);
+    if (height >= 14 && border != UC_CARD2)
+    {
+        UiKit_Rect(x + 4, y + 1, width - 8, 1, fill == UC_ACCENT2 ? UC_ACCENT : UC_CARD2);
+        UiKit_Rect(x + 3, y + height - 1, width - 6, 1, fill == UC_ACCENT2 ? UC_WHITE : UC_SHADOW);
+    }
 }
 
 void UiKit_Chip(s32 x, s32 y, s32 width, s32 height, u32 fill)
 {
-    CutShape(x, y, width, height, 3, fill);
+    RoundShape(x, y, width, height, 3, fill);
 }
 
 void UiKit_Gem(s32 x, s32 y, s32 size, u32 fill, u32 border)
@@ -386,27 +403,60 @@ void UiKit_Ball(s32 x, s32 y)
 
 void UiKit_Line(s32 x0, s32 y0, s32 x1, s32 y1, u32 color)
 {
-    UiKit_Rect(min(x0, x1), min(y0, y1), abs(x1 - x0) + 1, abs(y1 - y0) + 1, color);
+    s32 dx = abs(x1 - x0), dy = -abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1, error = dx + dy, twice;
+
+    if (dx == 0 || dy == 0)
+    {
+        UiKit_Rect(min(x0, x1), min(y0, y1), dx + 1, 1 - dy, color);
+        return;
+    }
+    while (TRUE)
+    {
+        UiKit_Rect(x0, y0, 1, 1, color);
+        if (x0 == x1 && y0 == y1)
+            return;
+        twice = 2 * error;
+        if (twice >= dy)
+        {
+            error += dy;
+            x0 += sx;
+        }
+        if (twice <= dx)
+        {
+            error += dx;
+            y0 += sy;
+        }
+    }
 }
 
 void UiKit_Header(const u8 *title, const u8 *right)
 {
-    s32 i, width = min(150, GetStringWidth(FONT_NORMAL, title, 0) + 14);
+    s32 width = min(150, GetStringWidth(FONT_NORMAL, title, 0) + 20);
 
-    UiKit_Rect(0, 0, DISPLAY_WIDTH, 17, UC_DEEP);
-    UiKit_Rect(0, 17, DISPLAY_WIDTH, 1, UC_ACCENT);
-    for (i = 0; i < 17; i++) // the title is on a slanted plate
-        UiKit_Rect(0, i, width + (16 - i) / 2, 1, UC_ACCENT2);
-    UiKit_TextFit(7, 1, FONT_NORMAL, gUiWhite, title, 140);
+    if (sArt == NULL)
+    {
+        UiKit_Rect(0, 0, DISPLAY_WIDTH, 17, UC_DEEP);
+        UiKit_Rect(0, 17, DISPLAY_WIDTH, 1, UC_CARD2);
+        UiKit_Rect(0, 16, width, 2, UC_ACCENT); // the title is underlined
+        UiKit_Gem(4, 4, 9, UC_ACCENT, UC_WHITE);
+        UiKit_TextFit(16, 1, FONT_NORMAL, gUiWhite, title, 140);
+    }
+    else
+    {
+        UiKit_TextFit(sArt == &gUiArt_Dex ? 47 : 14, sArt == &gUiArt_Dex ? 1 : 8, FONT_NORMAL, gUiWhite, title, 140);
+    }
     if (right != NULL)
-        UiKit_TextRight(234, 2, FONT_SMALL, gUiGrey, right);
+        UiKit_TextRight(sArt == &gUiArt_Pass ? 228 : 234, sArt == NULL || sArt == &gUiArt_Dex ? 2 : 9, FONT_SMALL, sArt == NULL ? gUiGrey : gUiWhite, right);
 }
 
 void UiKit_Footer(const u8 *help)
 {
-    UiKit_Rect(0, 147, DISPLAY_WIDTH, 1, UC_BORDER);
-    UiKit_Rect(0, 148, DISPLAY_WIDTH, 12, UC_DEEP);
-    UiKit_TextFit(5, 147, FONT_SMALL, gUiGrey, help, 230);
+    if (sArt == NULL)
+    {
+        UiKit_Rect(0, 147, DISPLAY_WIDTH, 1, UC_BORDER);
+        UiKit_Rect(0, 148, DISPLAY_WIDTH, 12, UC_DEEP);
+    }
+    UiKit_TextFit(5, 147, FONT_SMALL, sArt == NULL ? gUiGrey : gUiWhite, help, 230);
 }
 
 // ---------------------------------------------------------------- words
@@ -426,7 +476,7 @@ void UiKit_TextFit(s32 x, s32 y, u32 font, const u8 *color, const u8 *str, s32 w
 
 // The German descriptions were broken by hand ("pu-\nrem Gold"): takes such a hyphen out again.
 // "zwei-\nbis fünfmal" and "Feuer-\nund ..." keep theirs.
-static void JoinBrokenWords(u8 *str)
+void Tourmaline_JoinBrokenWords(u8 *str)
 {
     static const u8 sText_Bis[] = _("bis ");
     static const u8 sText_Und[] = _("und ");
@@ -450,7 +500,7 @@ void UiKit_TextBlock(s32 x, s32 y, u32 font, const u8 *color, const u8 *str, s32
     str = Tourmaline_SkipFontCode(str);
     StringCopy(gStringVar4, str);
     if (Tourmaline_IsGerman())
-        JoinBrokenWords(gStringVar4);
+        Tourmaline_JoinBrokenWords(gStringVar4);
     StripLineBreaks(gStringVar4);
     BreakStringNaive(gStringVar4, width, lines, font, HIDE_SCROLL_PROMPT);
     AddTextPrinterParameterized4(UI_WIN, font, x, y, 0, lineHeight - GetFontAttribute(font, FONTATTR_MAX_LETTER_HEIGHT), color, TEXT_SKIP_DRAW, gStringVar4);

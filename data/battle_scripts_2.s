@@ -195,10 +195,13 @@ BattleScript_TryPrintCaughtMonInfo:
 	setbyte gBattleCommunication, 0
 	displaydexinfo
 BattleScript_TryNicknameCaughtMon::
+	callnative BS_JumpIfNoNicknames @ Tourmaline: the option NICKNAMES
+	.4byte BattleScript_GiveCaughtMonNoNickname
 	printstring STRINGID_GIVENICKNAMECAPTURED
 	waitstate
 	setbyte gBattleCommunication, 0
 	trygivecaughtmonnick
+BattleScript_GiveCaughtMonNoNickname:
 	givecaughtmon BattleScript_SuccessBallThrowEnd
 	printfromtable gCaughtMonStringIds
 	waitmessage B_WAIT_TIME_LONG

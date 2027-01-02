@@ -695,6 +695,12 @@
 #define MUS_TM_VICTORY_CHAMPION     751
 #define SE_TM_TEXT                  752 // goes on with the text
 #define SE_TM_CURSOR                753 // the cursor of a menu moves
+#define SE_TM_TAB                   754 // another page or pocket
+#define SE_TM_OPEN                  755 // a menu opens
+#define SE_TM_BACK                  756 // one step back
+#define SE_TM_PLUS                  757 // a value goes up
+#define SE_TM_MINUS                 758 // a value goes down
+#define SE_TM_ACCEPT                759 // something has been settled
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

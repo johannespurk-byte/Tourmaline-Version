@@ -1,4 +1,4 @@
-#include "global.h"
+#include "tourmaline/ui_kit.h"
 #include "bg.h"
 #include "debug.h"
 #include "decompress.h"
@@ -49,10 +49,9 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
-// Tourmaline: the full-screen start menu. It shows the party on the left, the menu on the
-// right, the place and the time on top and money, badges and the difficulty mode below.
-// It is its own screen (like the bag): the screens it opens come back to it through
-// CB2_ReturnToFieldWithOpenMenu.
+// Tourmaline: the full-screen start menu: a tile with a picture for everything that can be opened,
+// below it the party. It is its own screen (like the bag): the screens it opens come back to it
+// through CB2_ReturnToFieldWithOpenMenu.
 
 enum
 {
@@ -72,78 +71,66 @@ enum
 
 enum
 {
-    WIN_TOP,
-    WIN_PARTY,
-    WIN_INFO,
-    WIN_MENU,
-    WIN_MSG,
-    WIN_COUNT,
-};
-
-enum
-{
     STATE_FADE_IN,
     STATE_INPUT,
     STATE_SAVE_ASK,
+    STATE_SAVE_WAIT,
     STATE_SAVE_DO,
     STATE_MSG_WAIT,
     STATE_FADE_OUT,
 };
 
-// colors of text.pal
-#define C_CLEAR   0
-#define C_WHITE   1
-#define C_SHADOW  2
-#define C_GRAY    3
-#define C_PINK    4
-#define C_PINK_LT 5
-#define C_HP_HI   6
-#define C_HP_MID  7
-#define C_HP_LOW  8
-#define C_BAR_BG  9
-#define C_SELECT  10
-#define C_GOLD    11
-#define C_GREEN   14
-
-#define ROW_HEIGHT (sMenu->count > 9 ? 13 : 14)
-#define MENU_TOP   4
+#define TAG_ICONS   0x6B20
+#define TILES_Y     22
+#define CARD_HEIGHT 43
 
 struct TourmalineStartMenu
 {
     u8 state;
     u8 cursor;
     u8 count;
+    u8 columns;
+    u8 width;                       // of a tile
     u8 items[ITEM_COUNT];
+    u8 sprites[ITEM_COUNT];
     u8 iconSprites[PARTY_SIZE];
     u8 action;
     u8 lastMinute;
-    u8 msgOpen;
+    u8 hop;                         // the picture of the chosen tile hops
+    bool8 no;                       // the cursor of the question is on NO
+    const u8 *message;
 };
 
 static EWRAM_DATA struct TourmalineStartMenu *sMenu = NULL;
 static EWRAM_DATA u8 sCursorPos = 0;
 static EWRAM_DATA bool8 sReturnToMenu = FALSE;
 
-static const u32 sBg_Gfx[] = INCGFX_U32("graphics/tourmaline_start_menu/bg.png", ".4bpp.smol");
-static const u32 sBg_Tilemap[] = INCGFX_U32("graphics/tourmaline_start_menu/bg.bin", ".smolTM");
-static const u16 sBg_Pal[] = INCBIN_U16("graphics/tourmaline_start_menu/bg.gbapal");
-static const u16 sText_Pal[] = INCBIN_U16("graphics/tourmaline_start_menu/text.gbapal");
-static const u8 sIcons_Gfx[] = INCGFX_U8("graphics/tourmaline_start_menu/icons.png", ".4bpp");
-
-static const struct BgTemplate sBgTemplates[] =
+static const u32 sIcons_Gfx[] = INCGFX_U32("graphics/tourmaline_ui/icons.png", ".4bpp.smol");
+static const u16 sIcons_Pal[] = INCGFX_U16("graphics/tourmaline_ui/icons.png", ".gbapal");
+static const struct CompressedSpriteSheet sIcons_Sheet = {sIcons_Gfx, ITEM_COUNT * 0x200, TAG_ICONS};
+static const struct SpritePalette sIcons_SpritePal = {sIcons_Pal, TAG_ICONS};
+static const struct OamData sIcons_Oam = {.shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 1};
+static const struct SpriteTemplate sIcons_Template =
 {
-    {.bg = 0, .charBaseIndex = 0, .mapBaseIndex = 31, .screenSize = 0, .paletteMode = 0, .priority = 0, .baseTile = 0},
-    {.bg = 1, .charBaseIndex = 2, .mapBaseIndex = 30, .screenSize = 0, .paletteMode = 0, .priority = 2, .baseTile = 0},
+    .tileTag = TAG_ICONS,
+    .paletteTag = TAG_ICONS,
+    .oam = &sIcons_Oam,
+    .anims = gDummySpriteAnimTable,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
 };
 
-static const struct WindowTemplate sWindowTemplates[] =
+// the colours to choose from in the options
+const struct UiTheme gTourmalineMenuColors[TOURMALINE_MENU_COLORS] =
 {
-    [WIN_TOP]   = {.bg = 0, .tilemapLeft = 0,  .tilemapTop = 0,  .width = 30, .height = 2,  .paletteNum = 15, .baseBlock = 1},
-    [WIN_PARTY] = {.bg = 0, .tilemapLeft = 0,  .tilemapTop = 2,  .width = 16, .height = 16, .paletteNum = 15, .baseBlock = 61},
-    [WIN_INFO]  = {.bg = 0, .tilemapLeft = 0,  .tilemapTop = 18, .width = 16, .height = 2,  .paletteNum = 15, .baseBlock = 317},
-    [WIN_MENU]  = {.bg = 0, .tilemapLeft = 16, .tilemapTop = 2,  .width = 14, .height = 18, .paletteNum = 15, .baseBlock = 349},
-    [WIN_MSG]   = {.bg = 0, .tilemapLeft = 1,  .tilemapTop = 14, .width = 28, .height = 5,  .paletteNum = 15, .baseBlock = 601},
-    DUMMY_WIN_TEMPLATE,
+    {RGB(6, 30, 20), RGB(0, 17, 17)},
+    {RGB(31, 14, 24), RGB(17, 5, 18)},
+    {RGB(13, 23, 31), RGB(4, 10, 25)},
+    {RGB(31, 24, 8), RGB(18, 9, 6)},
+    {RGB(31, 13, 12), RGB(18, 3, 8)},
+    {RGB(22, 17, 31), RGB(11, 6, 24)},
+    {RGB(18, 29, 10), RGB(5, 14, 8)},
+    {RGB(25, 26, 29), RGB(9, 10, 15)},
 };
 
 static const u8 sText_Pokedex[]    = _("POKéDEX");
@@ -156,21 +143,16 @@ static const u8 sText_Save_EN[]    = _("SAVE");
 static const u8 sText_Save_DE[]    = _("SPEICHERN");
 static const u8 sText_Options_EN[] = _("OPTIONS");
 static const u8 sText_Options_DE[] = _("OPTIONEN");
-static const u8 sText_Codes_EN[]   = _("SECRET CODES");
-static const u8 sText_Codes_DE[]   = _("GEHEIMCODES");
+static const u8 sText_Codes_EN[]   = _("CODES");
+static const u8 sText_Codes_DE[]   = _("CODES");
 static const u8 sText_Quests_EN[]  = _("QUESTS");
 static const u8 sText_Quests_DE[]  = _("AUFGABEN");
 static const u8 sText_Debug[]      = _("DEBUG");
-static const u8 sText_Egg_EN[]     = _("EGG");
-static const u8 sText_Egg_DE[]     = _("EI");
-static const u8 sText_Lv[]         = _("Lv");
-static const u8 sText_Badges_EN[]  = _("Badges");
-static const u8 sText_Badges_DE[]  = _("Orden");
 static const u8 sText_Normal[]     = _("NORMAL");
 static const u8 sText_Hard[]       = _("HARD");
 static const u8 sText_Extreme[]    = _("EXTREME");
-static const u8 sText_SaveAsk_EN[] = _("Do you want to save the game?\nA: Yes    B: No");
-static const u8 sText_SaveAsk_DE[] = _("Möchtest du das Spiel speichern?\nA: Ja    B: Nein");
+static const u8 sText_SaveAsk_EN[] = _("Do you want to save the game?");
+static const u8 sText_SaveAsk_DE[] = _("Möchtest du das Spiel speichern?");
 static const u8 sText_Saving_EN[]  = _("Saving…\nDon't turn off the power.");
 static const u8 sText_Saving_DE[]  = _("Speichere…\nBitte nicht ausschalten.");
 static const u8 sText_Saved_EN[]   = _("{PLAYER} saved the game.");
@@ -178,12 +160,23 @@ static const u8 sText_Saved_DE[]   = _("{PLAYER} hat das Spiel gespeichert.");
 static const u8 sText_SaveError_EN[] = _("Save error.\nPlease try again.");
 static const u8 sText_SaveError_DE[] = _("Speicherfehler.\nBitte versuch es noch einmal.");
 
-static const u8 sTextColors_Normal[] = {C_CLEAR, C_WHITE, C_SHADOW};
-static const u8 sTextColors_Dim[]    = {C_CLEAR, C_GRAY, C_SHADOW};
-static const u8 sTextColors_Gold[]   = {C_CLEAR, C_GOLD, C_SHADOW};
-static const u8 sTextColors_Pink[]   = {C_CLEAR, C_PINK_LT, C_SHADOW};
-static const u8 sTextColors_Green[]  = {C_CLEAR, C_GREEN, C_SHADOW};
-static const u8 sTextColors_Msg[]    = {C_BAR_BG, C_WHITE, C_SHADOW};
+static const u8 *const sHelp[ITEM_COUNT][2] =
+{
+    [ITEM_POKEDEX] = {COMPOUND_STRING("Look up every Pokémon"), COMPOUND_STRING("Jedes Pokémon nachschlagen")},
+    [ITEM_DEXNAV]  = {COMPOUND_STRING("Find Pokémon near you"), COMPOUND_STRING("Pokémon in der Nähe finden")},
+    [ITEM_POKEMON] = {COMPOUND_STRING("Look after your team"), COMPOUND_STRING("Dich um dein Team kümmern")},
+    [ITEM_BAG]     = {COMPOUND_STRING("Use and sort your items"), COMPOUND_STRING("Items benutzen und ordnen")},
+    [ITEM_POKENAV] = {COMPOUND_STRING("Maps and contacts"), COMPOUND_STRING("Karten und Kontakte")},
+    [ITEM_PLAYER]  = {COMPOUND_STRING("Your TRAINER PASS"), COMPOUND_STRING("Dein TRAINERPASS")},
+    [ITEM_SAVE]    = {COMPOUND_STRING("Write down your adventure"), COMPOUND_STRING("Dein Abenteuer festhalten")},
+    [ITEM_OPTIONS] = {COMPOUND_STRING("Set up the game your way"), COMPOUND_STRING("Das Spiel nach deinem Geschmack")},
+    [ITEM_CODES]   = {COMPOUND_STRING("Type in a secret code"), COMPOUND_STRING("Einen Geheimcode eingeben")},
+    [ITEM_DEBUG]   = {COMPOUND_STRING("For builders only"), COMPOUND_STRING("Nur für Bastler")},
+    [ITEM_QUESTS]  = {COMPOUND_STRING("What there is to do"), COMPOUND_STRING("Was es zu tun gibt")},
+};
+TEXT2(sText_Yes, "YES", "JA");
+TEXT2(sText_No, "NO", "NEIN");
+TEXT2(sText_Quick, "{SELECT_BUTTON} Save", "{SELECT_BUTTON} Speichern");
 
 static void CB2_TourmalineStartMenu(void);
 static void CB2_SetUp(void);
@@ -233,96 +226,114 @@ static void BuildItems(void)
     if (sCursorPos >= n)
         sCursorPos = 0;
     sMenu->cursor = sCursorPos;
+    sMenu->columns = n > 10 ? 6 : n > 8 ? 5 : 4;
+    sMenu->width = 232 / sMenu->columns;
 }
 
 // ---------------------------------------------------------------- drawing
 
 static void DrawTop(void)
 {
-    u8 buf[32];
-    u8 time[8];
+    u8 time[12], buf[32];
     const u8 *mode;
-    u32 x;
-
-    FillWindowPixelBuffer(WIN_TOP, PIXEL_FILL(C_CLEAR));
-    GetMapName(buf, gMapHeader.regionMapSectionId, 0);
-    AddTextPrinterParameterized3(WIN_TOP, FONT_NORMAL, 6, 0, sTextColors_Normal, TEXT_SKIP_DRAW, buf);
+    u32 level = GetCurrentDifficultyLevel();
 
     RtcCalcLocalTime();
     ConvertIntToDecimalStringN(time, gLocalTime.hours, STR_CONV_MODE_LEADING_ZEROS, 2);
     StringAppend(time, gText_Colon2);
     ConvertIntToDecimalStringN(buf, gLocalTime.minutes, STR_CONV_MODE_LEADING_ZEROS, 2);
     StringAppend(time, buf);
-    x = 240 - 6 - GetStringWidth(FONT_NORMAL, time, 0);
-    AddTextPrinterParameterized3(WIN_TOP, FONT_NORMAL, x, 0, sTextColors_Gold, TEXT_SKIP_DRAW, time);
-    switch (GetCurrentDifficultyLevel())
-    {
-    case DIFFICULTY_HARD:    mode = sText_Hard;    break;
-    case DIFFICULTY_EXTREME: mode = sText_Extreme; break;
-    default:                 mode = sText_Normal;  break;
-    }
-    AddTextPrinterParameterized3(WIN_TOP, FONT_SMALL_NARROW, x - 8 - GetStringWidth(FONT_SMALL_NARROW, mode, 0), 3,
-                                 GetCurrentDifficultyLevel() >= DIFFICULTY_HARD ? sTextColors_Pink : sTextColors_Green,
-                                 TEXT_SKIP_DRAW, mode);
     sMenu->lastMinute = gLocalTime.minutes;
-    CopyWindowToVram(WIN_TOP, COPYWIN_FULL);
+    GetMapName(buf, gMapHeader.regionMapSectionId, 0);
+    UiKit_Header(buf, NULL);
+    UiKit_TextRight(235, 1, FONT_NORMAL, gUiGold, time);
+    mode = level == DIFFICULTY_HARD ? sText_Hard : level == DIFFICULTY_EXTREME ? sText_Extreme : sText_Normal;
+    UiKit_Chip(155, 3, 46, 12, level == DIFFICULTY_HARD ? UC_GOLD : level == DIFFICULTY_EXTREME ? UC_RED : UC_ACCENT2);
+    UiKit_TextCenter(178, 2, FONT_SMALL, level == DIFFICULTY_HARD ? gUiChip : gUiWhite, mode, 42);
 }
 
-static void DrawHpBar(u32 x, u32 y, u32 width, u32 hp, u32 maxHp)
+static void DrawFooter(void)
 {
-    u32 fill, color;
+    u32 item = sMenu->items[sMenu->cursor];
+    u8 buf[12];
 
-    FillWindowPixelRect(WIN_PARTY, PIXEL_FILL(C_SHADOW), x - 1, y - 1, width + 2, 5);
-    FillWindowPixelRect(WIN_PARTY, PIXEL_FILL(C_BAR_BG), x, y, width, 3);
-    if (maxHp == 0 || hp == 0)
-        return;
-    fill = hp * width / maxHp;
-    if (fill == 0)
-        fill = 1;
-    if (hp * 2 > maxHp)
-        color = C_HP_HI;
-    else if (hp * 5 > maxHp)
-        color = C_HP_MID;
-    else
-        color = C_HP_LOW;
-    FillWindowPixelRect(WIN_PARTY, PIXEL_FILL(color), x, y, fill, 3);
+    UiKit_Footer(TM_TEXT(sHelp[item][0], sHelp[item][1]));
+    buf[0] = CHAR_CURRENCY;
+    ConvertIntToDecimalStringN(buf + 1, GetMoney(&gSaveBlock1Ptr->money), STR_CONV_MODE_LEFT_ALIGN, 7);
+    UiKit_TextRight(235, 147, FONT_SMALL, gUiGold, buf);
+}
+
+static s32 TileX(u32 i)
+{
+    return 4 + (232 - sMenu->columns * sMenu->width) / 2 + i % sMenu->columns * sMenu->width;
+}
+
+static s32 TileY(u32 i)
+{
+    return TILES_Y + i / sMenu->columns * (CARD_HEIGHT + 1);
+}
+
+static void DrawMenu(void)
+{
+    u32 i;
+
+    for (i = 0; i < sMenu->count; i++)
+    {
+        s32 x = TileX(i), y = TileY(i);
+        bool32 chosen = i == sMenu->cursor;
+
+        UiKit_Card(x, y, sMenu->width - 2, CARD_HEIGHT, chosen ? UC_ACCENT2 : UC_CARD, chosen ? UC_WHITE : UC_BORDER);
+        UiKit_TextCenter(x + sMenu->width / 2 - 1, y + 29, FONT_SMALL, chosen ? gUiWhite : sMenu->items[i] == ITEM_CODES ? gUiGold : gUiGrey,
+                         GetMenuItemName(sMenu->items[i]), sMenu->width - 5);
+    }
 }
 
 static void DrawParty(void)
 {
     u32 i;
-    u8 buf[POKEMON_NAME_BUFFER_SIZE + 4];
+    u8 buf[8];
 
-    FillWindowPixelBuffer(WIN_PARTY, PIXEL_FILL(C_CLEAR));
     for (i = 0; i < PARTY_SIZE; i++)
     {
         struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
-        u32 y = 4 + i * 21;
-        u32 hp, maxHp;
-        bool32 fainted;
+        s32 x = 4 + i * 39;
+        u32 hp = GetMonData(mon, MON_DATA_HP), maxHp = GetMonData(mon, MON_DATA_MAX_HP);
 
         if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
-            continue;
-        if (GetMonData(mon, MON_DATA_IS_EGG))
         {
-            AddTextPrinterParameterized3(WIN_PARTY, FONT_SMALL_NARROW, 38, y, sTextColors_Dim, TEXT_SKIP_DRAW,
-                                         TM_TEXT(sText_Egg_EN, sText_Egg_DE));
+            UiKit_Card(x, 111, 37, 35, UC_CLEAR, UC_CARD);
             continue;
         }
-        hp = GetMonData(mon, MON_DATA_HP);
-        maxHp = GetMonData(mon, MON_DATA_MAX_HP);
-        fainted = (hp == 0);
-        GetMonData(mon, MON_DATA_NICKNAME, buf);
-        StringGet_Nickname(buf);
-        AddTextPrinterParameterized3(WIN_PARTY, FONT_SMALL_NARROW, 38, y,
-                                     fainted ? sTextColors_Dim : sTextColors_Normal, TEXT_SKIP_DRAW, buf);
-        StringCopy(buf, sText_Lv);
-        ConvertIntToDecimalStringN(buf + StringLength(buf), GetMonData(mon, MON_DATA_LEVEL), STR_CONV_MODE_LEFT_ALIGN, 3);
-        AddTextPrinterParameterized3(WIN_PARTY, FONT_SMALL_NARROW, 118 - GetStringWidth(FONT_SMALL_NARROW, buf, 0), y,
-                                     i % 2 == 0 ? sTextColors_Pink : sTextColors_Green, TEXT_SKIP_DRAW, buf);
-        DrawHpBar(39, y + 12, 78, hp, maxHp);
+        UiKit_Card(x, 111, 37, 35, UC_CARD, hp == 0 && !GetMonData(mon, MON_DATA_IS_EGG) ? UC_RED : UC_BORDER);
+        if (GetMonData(mon, MON_DATA_IS_EGG))
+            continue;
+        UiKit_Bar(x + 3, 140, 31, 4, hp, maxHp, hp * 2 > maxHp ? UC_GREEN : hp * 5 > maxHp ? UC_GOLD : UC_RED);
+        ConvertIntToDecimalStringN(buf, GetMonData(mon, MON_DATA_LEVEL), STR_CONV_MODE_LEFT_ALIGN, 3);
+        UiKit_TextRight(x + 35, 110, FONT_SMALL_NARROW, gUiWhite, buf);
     }
-    CopyWindowToVram(WIN_PARTY, COPYWIN_FULL);
+}
+
+static void Draw(void)
+{
+    UiKit_Clear();
+    DrawTop();
+    DrawMenu();
+    DrawParty();
+    DrawFooter();
+    UiKit_Copy();
+}
+
+static void CreateTileIcons(void)
+{
+    u32 i;
+
+    LoadCompressedSpriteSheet(&sIcons_Sheet);
+    LoadSpritePalette(&sIcons_SpritePal);
+    for (i = 0; i < sMenu->count; i++)
+    {
+        sMenu->sprites[i] = CreateSprite(&sIcons_Template, TileX(i) + sMenu->width / 2 - 1, TileY(i) + 17, 2);
+        gSprites[sMenu->sprites[i]].oam.tileNum += sMenu->items[i] * 16;
+    }
 }
 
 static void CreatePartyIcons(void)
@@ -338,7 +349,7 @@ static void CreatePartyIcons(void)
         sMenu->iconSprites[i] = MAX_SPRITES;
         if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
             continue;
-        sMenu->iconSprites[i] = CreateMonIcon(species, SpriteCB_MonIcon, 24, 19 + i * 21 + 8, 1,
+        sMenu->iconSprites[i] = CreateMonIcon(species, SpriteCB_MonIcon, 18 + i * 39, 123, 1,
                                               GetMonData(mon, MON_DATA_PERSONALITY));
         gSprites[sMenu->iconSprites[i]].oam.priority = 1;
         if (GetMonData(mon, MON_DATA_HP) == 0 && !GetMonData(mon, MON_DATA_IS_EGG))
@@ -346,159 +357,67 @@ static void CreatePartyIcons(void)
     }
 }
 
-static void DrawInfo(void)
-{
-    u8 buf[24];
-    u32 badges = 0, i;
+// ---------------------------------------------------------------- the message box
 
-    FillWindowPixelBuffer(WIN_INFO, PIXEL_FILL(C_CLEAR));
-    buf[0] = CHAR_CURRENCY;
-    ConvertIntToDecimalStringN(buf + 1, GetMoney(&gSaveBlock1Ptr->money), STR_CONV_MODE_LEFT_ALIGN, 7);
-    AddTextPrinterParameterized3(WIN_INFO, FONT_SMALL_NARROW, 8, 3, sTextColors_Gold, TEXT_SKIP_DRAW, buf);
-
-    for (i = FLAG_BADGE01_GET; i < FLAG_BADGE01_GET + NUM_BADGES; i++)
-    {
-        if (FlagGet(i))
-            badges++;
-    }
-    StringCopy(buf, TM_TEXT(sText_Badges_EN, sText_Badges_DE));
-    StringAppend(buf, gText_Space);
-    ConvertIntToDecimalStringN(buf + StringLength(buf), badges, STR_CONV_MODE_LEFT_ALIGN, 1);
-    AddTextPrinterParameterized3(WIN_INFO, FONT_SMALL_NARROW, 120 - GetStringWidth(FONT_SMALL_NARROW, buf, 0), 3, sTextColors_Normal, TEXT_SKIP_DRAW, buf);
-
-    CopyWindowToVram(WIN_INFO, COPYWIN_FULL);
-}
-
-static void DrawMenu(void)
+// the sprites lie above the canvas: those below the box have to go for the moment
+static void HideSprites(bool32 hide)
 {
     u32 i;
 
-    FillWindowPixelBuffer(WIN_MENU, PIXEL_FILL(C_CLEAR));
-    for (i = 0; i < sMenu->count; i++)
+    for (i = 0; i < PARTY_SIZE; i++)
     {
-        u32 y = MENU_TOP + 4 + i * ROW_HEIGHT;
-        u32 item = sMenu->items[i];
-        bool32 selected = (i == sMenu->cursor);
-
-        if (selected)
-        {
-            FillWindowPixelRect(WIN_MENU, PIXEL_FILL(C_SELECT), 3, y - 1, 104, ROW_HEIGHT);
-            FillWindowPixelRect(WIN_MENU, PIXEL_FILL(item == ITEM_CODES ? C_GOLD : C_PINK), 3, y - 1, 2, ROW_HEIGHT);
-        }
-        BlitBitmapToWindow(WIN_MENU, sIcons_Gfx + item * 16 * 16 / 2, 7, y - 2, 16, 16);
-        AddTextPrinterParameterized3(WIN_MENU, FONT_NARROW, 26, y - 1,
-                                     selected ? sTextColors_Normal : (item == ITEM_CODES ? sTextColors_Gold : sTextColors_Dim),
-                                     TEXT_SKIP_DRAW, GetMenuItemName(item));
+        if (sMenu->iconSprites[i] != MAX_SPRITES)
+            gSprites[sMenu->iconSprites[i]].invisible = hide;
     }
-    CopyWindowToVram(WIN_MENU, COPYWIN_FULL);
+    for (i = sMenu->columns; i < sMenu->count; i++)
+        gSprites[sMenu->sprites[i]].invisible = hide;
 }
 
-// ---------------------------------------------------------------- the message box
-
-static void ShowMessage(const u8 *text, bool32 instant)
+static void ShowMessage(const u8 *text, bool32 question)
 {
-    if (!sMenu->msgOpen)
-    {
-        PutWindowTilemap(WIN_MSG);
-        sMenu->msgOpen = TRUE;
-    }
-    FillWindowPixelBuffer(WIN_MSG, PIXEL_FILL(C_BAR_BG));
-    FillWindowPixelRect(WIN_MSG, PIXEL_FILL(C_PINK), 0, 0, 224, 1);
-    FillWindowPixelRect(WIN_MSG, PIXEL_FILL(C_GREEN), 0, 39, 224, 1);
+    sMenu->message = text;
+    HideSprites(TRUE);
+    Draw();
+    UiKit_Rect(0, 64, 240, 84, UC_DEEP);
+    UiKit_Card(14, 70, 212, 72, UC_CARD, UC_ACCENT);
     StringExpandPlaceholders(gStringVar4, text);
-    AddTextPrinterParameterized4(WIN_MSG, FONT_NORMAL, 6, 4, 0, 2, sTextColors_Msg,
-                                 instant ? TEXT_SKIP_DRAW : GetPlayerTextSpeedDelay(), gStringVar4);
-    CopyWindowToVram(WIN_MSG, COPYWIN_FULL);
-    ScheduleBgCopyTilemapToVram(0);
+    UiKit_TextBlock(26, 76, FONT_NORMAL, gUiWhite, gStringVar4, 190, 3, 15);
+    if (question)
+    {
+        UiKit_Card(46, 112, 70, 22, sMenu->no ? UC_CARD2 : UC_ACCENT2, sMenu->no ? UC_BORDER : UC_WHITE);
+        UiKit_Card(124, 112, 70, 22, sMenu->no ? UC_ACCENT2 : UC_CARD2, sMenu->no ? UC_WHITE : UC_BORDER);
+        UiKit_TextCenter(81, 115, FONT_NORMAL, sMenu->no ? gUiGrey : gUiWhite, T2(sText_Yes), 60);
+        UiKit_TextCenter(159, 115, FONT_NORMAL, sMenu->no ? gUiWhite : gUiGrey, T2(sText_No), 60);
+    }
+    UiKit_Copy();
 }
 
 static void HideMessage(void)
 {
-    if (!sMenu->msgOpen)
-        return;
-    ClearWindowTilemap(WIN_MSG);
-    PutWindowTilemap(WIN_PARTY);
-    PutWindowTilemap(WIN_MENU);
-    PutWindowTilemap(WIN_INFO);
-    ScheduleBgCopyTilemapToVram(0);
-    sMenu->msgOpen = FALSE;
+    sMenu->message = NULL;
+    HideSprites(FALSE);
+    Draw();
 }
 
 // ---------------------------------------------------------------- set up and tear down
 
-static void VBlankCB_TourmalineStartMenu(void)
-{
-    LoadOam();
-    ProcessSpriteCopyRequests();
-    TransferPlttBuffer();
-}
-
 static void FreeMenu(void)
 {
-    u32 i;
-
     if (sMenu == NULL)
         return;
-    for (i = 0; i < PARTY_SIZE; i++)
-    {
-        if (sMenu->iconSprites[i] != MAX_SPRITES)
-            FreeAndDestroyMonIconSprite(&gSprites[sMenu->iconSprites[i]]);
-    }
-    FreeMonIconPalettes();
-    FreeAllWindowBuffers();
+    UiKit_Close();
     TRY_FREE_AND_SET_NULL(sMenu);
 }
 
 static void CB2_SetUp(void)
 {
-    SetVBlankCallback(NULL);
-    SetGpuReg(REG_OFFSET_DISPCNT, 0);
-    SetGpuReg(REG_OFFSET_BLDCNT, 0);
-    SetGpuReg(REG_OFFSET_BLDALPHA, 0);
-    SetGpuReg(REG_OFFSET_BLDY, 0);
-    DmaFill16(3, 0, (void *)VRAM, VRAM_SIZE);
-    DmaFill32(3, 0, (void *)OAM, OAM_SIZE);
-    CpuFill16(0, gPlttBufferUnfaded, PLTT_SIZE);
-    CpuFill16(0, gPlttBufferFaded, PLTT_SIZE);
-    ScanlineEffect_Stop();
-    ResetTasks();
-    ResetSpriteData();
-    FreeAllSpritePalettes();
-    ResetPaletteFade();
-    gReservedSpritePaletteCount = 0;
-
     sReturnToMenu = FALSE;
     sMenu = AllocZeroed(sizeof(*sMenu));
-    ResetBgsAndClearDma3BusyFlags(0);
-    InitBgsFromTemplates(0, sBgTemplates, ARRAY_COUNT(sBgTemplates));
-    InitWindows(sWindowTemplates);
-    DeactivateAllTextPrinters();
-
-    DecompressDataWithHeaderVram(sBg_Gfx, (void *)BG_CHAR_ADDR(2));
-    DecompressDataWithHeaderVram(sBg_Tilemap, (void *)BG_SCREEN_ADDR(30));
-    LoadPalette(sBg_Pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
-    LoadPalette(sText_Pal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
-
     BuildItems();
-    PutWindowTilemap(WIN_TOP);
-    PutWindowTilemap(WIN_PARTY);
-    PutWindowTilemap(WIN_INFO);
-    PutWindowTilemap(WIN_MENU);
-    DrawTop();
-    DrawParty();
-    DrawInfo();
-    DrawMenu();
-    CopyBgTilemapBufferToVram(0);
+    UiKit_Open(&gTourmalineMenuColors[gSaveBlock2Ptr->optionsMenuColor % TOURMALINE_MENU_COLORS]);
+    CreateTileIcons();
     CreatePartyIcons();
-
-    ShowBg(0);
-    ShowBg(1);
-    SetGpuReg(REG_OFFSET_BG0HOFS, 0);
-    SetGpuReg(REG_OFFSET_BG0VOFS, 0);
-    SetGpuReg(REG_OFFSET_BG1HOFS, 0);
-    SetGpuReg(REG_OFFSET_BG1VOFS, 0);
-    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_OBJ_ON);
-
+    sMenu->state = STATE_INPUT;
     // a code typed in on the naming screen: show what came of it
     if (Tourmaline_GetSecretCodeMessage() != NULL)
     {
@@ -508,28 +427,40 @@ static void CB2_SetUp(void)
     }
     else
     {
-        sMenu->state = STATE_INPUT;
+        Draw();
     }
-
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
-    SetVBlankCallback(VBlankCB_TourmalineStartMenu);
+    UiKit_Show();
     SetMainCallback2(CB2_TourmalineStartMenu);
 }
 
 // ---------------------------------------------------------------- input
 
-static void MoveCursor(s32 delta)
+static void MoveCursor(s32 x, s32 y)
 {
-    s32 pos = sMenu->cursor + delta;
+    s32 columns = sMenu->columns, pos = sMenu->cursor + x;
 
     if (pos < 0)
         pos = sMenu->count - 1;
     else if (pos >= sMenu->count)
         pos = 0;
+    if (y != 0 && sMenu->count > columns)
+        pos = pos >= columns ? pos - columns : min(pos + columns, sMenu->count - 1);
+    if (pos == sMenu->cursor)
+        return;
+    gSprites[sMenu->sprites[sMenu->cursor]].y2 = 0;
     sMenu->cursor = pos;
+    sMenu->hop = 0;
     sCursorPos = pos;
     PlaySE(SE_TM_CURSOR);
-    DrawMenu();
+    Draw();
+}
+
+static void AskForSave(void)
+{
+    PlaySE(SE_TM_OPEN);
+    sMenu->no = FALSE;
+    ShowMessage(TM_TEXT(sText_SaveAsk_EN, sText_SaveAsk_DE), TRUE);
+    sMenu->state = STATE_SAVE_ASK;
 }
 
 static void SelectItem(void)
@@ -550,9 +481,7 @@ static void SelectItem(void)
         }
         break;
     case ITEM_SAVE:
-        PlaySE(SE_SELECT);
-        ShowMessage(TM_TEXT(sText_SaveAsk_EN, sText_SaveAsk_DE), FALSE);
-        sMenu->state = STATE_SAVE_ASK;
+        AskForSave();
         return;
     }
     PlaySE(SE_SELECT);
@@ -562,7 +491,7 @@ static void SelectItem(void)
 static void CloseAndGo(u8 action)
 {
     sMenu->action = action;
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+    UiKit_FadeOut();
     sMenu->state = STATE_FADE_OUT;
 }
 
@@ -586,7 +515,6 @@ static void FieldCB_OpenDebugMenu(void)
 static void GoToAction(u8 action)
 {
     FreeMenu();
-    SetVBlankCallback(NULL);
     sReturnToMenu = TRUE;
     switch (action)
     {
@@ -643,35 +571,46 @@ static void HandleInput(void)
     case STATE_INPUT:
         if (gPaletteFade.active)
             return;
-        if (JOY_REPEAT(DPAD_UP))
-            MoveCursor(-1);
-        else if (JOY_REPEAT(DPAD_DOWN))
-            MoveCursor(1);
+        if (JOY_REPEAT(DPAD_UP | DPAD_DOWN))
+            MoveCursor(0, 1);
+        else if (JOY_REPEAT(DPAD_LEFT))
+            MoveCursor(-1, 0);
+        else if (JOY_REPEAT(DPAD_RIGHT))
+            MoveCursor(1, 0);
+        else if (JOY_NEW(SELECT_BUTTON))
+            AskForSave();
         else if (JOY_NEW(A_BUTTON))
             SelectItem();
         else if (JOY_NEW(B_BUTTON | START_BUTTON))
         {
-            PlaySE(SE_WIN_OPEN);
+            PlaySE(SE_TM_BACK);
             CloseAndGo(ITEM_COUNT);
         }
         else if (sMenu->lastMinute != gLocalTime.minutes)
-            DrawTop();
+            Draw();
         break;
     case STATE_SAVE_ASK:
-        if (IsTextPrinterActiveOnWindow(WIN_MSG))
-            return;
-        if (JOY_NEW(A_BUTTON))
+        if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
         {
-            PlaySE(SE_SELECT);
-            ShowMessage(TM_TEXT(sText_Saving_EN, sText_Saving_DE), TRUE);
-            sMenu->state = STATE_SAVE_DO;
+            PlaySE(SE_TM_CURSOR);
+            sMenu->no ^= TRUE;
+            ShowMessage(sMenu->message, TRUE);
         }
-        else if (JOY_NEW(B_BUTTON))
+        else if (JOY_NEW(A_BUTTON) && !sMenu->no)
         {
             PlaySE(SE_SELECT);
+            ShowMessage(TM_TEXT(sText_Saving_EN, sText_Saving_DE), FALSE);
+            sMenu->state = STATE_SAVE_WAIT; // one frame, so that the text can be seen
+        }
+        else if (JOY_NEW(A_BUTTON | B_BUTTON))
+        {
+            PlaySE(SE_TM_BACK);
             HideMessage();
             sMenu->state = STATE_INPUT;
         }
+        break;
+    case STATE_SAVE_WAIT:
+        sMenu->state = STATE_SAVE_DO;
         break;
     case STATE_SAVE_DO:
     {
@@ -701,14 +640,12 @@ static void HandleInput(void)
         break;
     }
     case STATE_MSG_WAIT:
-        if (IsTextPrinterActiveOnWindow(WIN_MSG) || gPaletteFade.active)
+        if (gPaletteFade.active)
             return;
         if (JOY_NEW(A_BUTTON | B_BUTTON))
         {
             PlaySE(SE_SELECT);
             HideMessage();
-            DrawParty();
-            DrawInfo();
             sMenu->state = STATE_INPUT;
         }
         break;
@@ -721,14 +658,16 @@ static void HandleInput(void)
 
 static void CB2_TourmalineStartMenu(void)
 {
-    RunTasks();
-    if (sMenu != NULL)
-        HandleInput();
-    RunTextPrinters();
-    AnimateSprites();
-    BuildOamBuffer();
-    DoScheduledBgTilemapCopiesToVram();
-    UpdatePaletteFade();
+    static const s8 sHop[16] = {-1, -2, -3, -4, -4, -4, -3, -2, -1, 0, 0, -1, -1, -1, 0, 0};
+
+    if (sMenu->state == STATE_INPUT)
+    {
+        gSprites[sMenu->sprites[sMenu->cursor]].y2 = sMenu->hop < 16 ? sHop[sMenu->hop] : 0;
+        if (sMenu->hop < 16)
+            sMenu->hop++;
+    }
+    UiKit_Frame();
+    HandleInput();
 }
 
 // ---------------------------------------------------------------- the way in
@@ -754,7 +693,7 @@ void Tourmaline_OpenStartMenu(void)
     PlayerFreeze();
     StopPlayerAvatar();
     LockPlayerFieldControls();
-    PlaySE(SE_WIN_OPEN);
+    PlaySE(SE_TM_OPEN);
     FadeScreen(FADE_TO_BLACK, 0);
     CreateTask(Task_OpenFromField, 0x50);
 }

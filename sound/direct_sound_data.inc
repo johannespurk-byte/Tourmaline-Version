@@ -9883,3 +9883,39 @@ DirectSoundWaveData_tm_i_u_ding_dong::
 	.if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/tm_i_u_ding_dong.bin"
 	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_tm_tab::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_tm_tab.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_tm_open::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_tm_open.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_tm_back::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_tm_back.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_tm_plus::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_tm_plus.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_tm_minus::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_tm_minus.bin"
+	.endif
+
+	.align 2
+DirectSoundWaveData_tm_i_u_tm_accept::
+	.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/tm_i_u_tm_accept.bin"
+	.endif

@@ -1,6 +1,7 @@
 #include "ui_kit.h"
 #include "event_data.h"
 #include "item.h"
+#include "item_icon.h"
 #include "main.h"
 #include "malloc.h"
 #include "palette.h"
@@ -11,6 +12,7 @@
 #include "tourmaline_quest_log.h"
 #include "constants/flags.h"
 #include "constants/items.h"
+#include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/vars.h"
 
@@ -22,8 +24,9 @@
 // A new story: write its texts, a Step_... function and one line in sQuests.
 
 #define ROW_COUNT       (1 + ARRAY_COUNT(sQuests))
-#define ROW_Y           24
-#define ROW_HEIGHT      15
+#define ROW_Y       25
+#define ROW_HEIGHT  13
+#define TAG_REWARD  0x6B10
 
 enum { STATE_FADE_IN, STATE_INPUT, STATE_LEAVE };
 enum { QUEST_NEW, QUEST_OPEN, QUEST_DONE };
@@ -48,6 +51,7 @@ struct Log
     u8 state;
     u8 cursor;
     u8 icon;
+    u8 reward;
 };
 
 static EWRAM_DATA struct Log *sLog = NULL;
@@ -300,30 +304,64 @@ static const u8 *GetQuestName(u32 id)
     return TM_TEXT(sQuests[id].names[0], sQuests[id].names[1]);
 }
 
-static void DrawList(void)
-{
-    u32 i;
+static const u8 sPaperText[3] = {0, UC_FREE, UC_CLEAR}; // on a coloured stamp
 
+static void DrawList(void) // the left page
+{
+    u32 i, done = CountDone();
+    u8 str[12];
+
+    UiKit_Text(13, 7, FONT_NORMAL, gUiAccent, T2(sText_Title));
+    UiKit_Rect(13, 21, 76, 1, UC_ACCENT);
     for (i = 0; i < ROW_COUNT; i++)
     {
         s32 y = ROW_Y + i * ROW_HEIGHT;
-        bool32 chosen = i == sLog->cursor;
         struct Step step = {QUEST_OPEN, NULL};
 
         if (i != 0)
             step = sQuests[i - 1].step();
-        UiKit_Card(6, y, 96, ROW_HEIGHT - 1, chosen ? UC_CARD2 : UC_CARD, chosen ? UC_ACCENT : UC_BORDER);
-        UiKit_Gem(10, y + 2, 10, i == 0 ? UC_GOLD : step.state == QUEST_DONE ? UC_GREEN : step.state == QUEST_OPEN ? UC_ACCENT : UC_DEEP, UC_BORDER);
-        UiKit_TextFit(24, y + 1, FONT_SMALL, i == 0 ? gUiGold : step.state == QUEST_NEW ? gUiGrey : gUiWhite,
-                      i == 0 ? T2(sText_Story) : GetQuestName(i - 1), 74);
+        if (i == sLog->cursor) // marked with a highlighter
+        {
+            UiKit_Rect(12, y + 2, 79, ROW_HEIGHT - 3, UC_ACCENT2);
+            UiKit_Rect(10, y + 4, 83, ROW_HEIGHT - 7, UC_ACCENT2);
+        }
+        if (step.state == QUEST_DONE) // a tick
+        {
+            UiKit_Line(13, y + 7, 15, y + 9, UC_GREEN);
+            UiKit_Line(13, y + 8, 15, y + 10, UC_GREEN);
+            UiKit_Line(15, y + 9, 19, y + 5, UC_GREEN);
+            UiKit_Line(15, y + 10, 19, y + 6, UC_GREEN);
+        }
+        else
+        {
+            UiKit_Gem(13, y + 4, 7, i == 0 ? UC_GOLD : step.state == QUEST_OPEN ? UC_ACCENT : UC_CARD, i == 0 ? UC_RED : step.state == QUEST_OPEN ? UC_DEEP : UC_GREY);
+        }
+        UiKit_TextFit(23, y, FONT_SMALL, i == 0 ? gUiGold : step.state == QUEST_NEW || step.state == QUEST_DONE ? gUiGrey : gUiWhite,
+                      i == 0 ? T2(sText_Story) : GetQuestName(i - 1), 69);
     }
+    // how far the book is filled
+    UiKit_Bar(13, 137, 50, 7, done, ARRAY_COUNT(sQuests), UC_GREEN);
+    ConvertIntToDecimalStringN(gStringVar1, done, STR_CONV_MODE_LEFT_ALIGN, 1);
+    ConvertIntToDecimalStringN(gStringVar2, ARRAY_COUNT(sQuests), STR_CONV_MODE_LEFT_ALIGN, 1);
+    StringExpandPlaceholders(str, sText_Count);
+    UiKit_TextRight(90, 133, FONT_SMALL, gUiGrey, str);
 }
 
-static void DrawDetail(void)
+static void FreeReward(void)
+{
+    if (sLog->reward == MAX_SPRITES)
+        return;
+    FreeSpriteTilesByTag(TAG_REWARD);
+    FreeSpritePaletteByTag(TAG_REWARD);
+    DestroySprite(&gSprites[sLog->reward]);
+    sLog->reward = MAX_SPRITES;
+}
+
+static void DrawDetail(void) // the right page
 {
     struct Step step = {QUEST_OPEN, NULL};
     u32 species = SPECIES_CALYREX;
-    const u8 *name = T2(sText_Story);
+    const u8 *name = T2(sText_Story), *state;
 
     if (sLog->cursor != 0)
     {
@@ -338,39 +376,49 @@ static void DrawDetail(void)
         step.text = CountDone() == ARRAY_COUNT(sQuests) && !FlagGet(FLAG_QUEST_ALL_DONE) ? T2(sAll_Done) : GetMainStep();
     }
 
-    UiKit_Card(106, ROW_Y, 128, 119, UC_CARD, UC_ACCENT);
-    UiKit_Gem(110, ROW_Y + 3, 30, UC_CARD2, UC_ACCENT2);
+    UiKit_TextFit(103, 7, FONT_NORMAL, sLog->cursor == 0 ? gUiGold : gUiWhite, name, 74);
+    UiKit_Rect(103, 21, 76, 1, UC_BORDER);
+    // a stamp
+    state = step.state == QUEST_DONE ? T2(sText_Done) : step.state == QUEST_OPEN ? T2(sText_Open) : T2(sText_New);
+    UiKit_Chip(103, 27, 62, 15, step.state == QUEST_DONE ? UC_GREEN : step.state == QUEST_OPEN ? UC_ACCENT : UC_RED);
+    UiKit_Rect(106, 29, 56, 1, UC_FREE);
+    UiKit_Rect(106, 39, 56, 1, UC_FREE);
+    UiKit_TextCenter(134, 28, FONT_SMALL, sPaperText, state, 54);
+    // a photo, held by a strip of tape
+    UiKit_Rect(183, 11, 32, 36, UC_BORDER);
+    UiKit_Rect(182, 10, 32, 36, UC_FREE);
+    UiKit_Rect(184, 12, 28, 27, UC_ACCENT2);
+    UiKit_Rect(190, 8, 16, 5, UC_CARD2);
     if (sLog->icon != MAX_SPRITES)
         FreeAndDestroyMonIconSprite(&gSprites[sLog->icon]);
-    sLog->icon = CreateMonIcon(species, SpriteCB_MonIcon, 125, ROW_Y + 14, 1, 0);
-    UiKit_TextFit(144, ROW_Y + 3, FONT_SMALL, gUiWhite, name, 86);
-    UiKit_Chip(144, ROW_Y + 18, 58, 12, step.state == QUEST_DONE ? UC_GREEN : step.state == QUEST_OPEN ? UC_ACCENT : UC_GOLD);
-    UiKit_TextCenter(173, ROW_Y + 17, FONT_SMALL, gUiChip, step.state == QUEST_DONE ? T2(sText_Done) : step.state == QUEST_OPEN ? T2(sText_Open) : T2(sText_New), 54);
-    UiKit_Rect(111, ROW_Y + 35, 118, 1, UC_BORDER);
+    sLog->icon = CreateMonIcon(species, SpriteCB_MonIcon, 198, 21, 1, 0);
 
     StringExpandPlaceholders(gStringVar4, step.text);
-    UiKit_TextBlock(111, ROW_Y + 37, FONT_SMALL_NARROW, gUiWhite, gStringVar4, 119, 6, 11);
+    UiKit_TextBlock(103, 56, FONT_SMALL_NARROW, gUiWhite, gStringVar4, 124, 6, 13);
 
+    FreeReward();
     if (sLog->cursor != 0)
     {
         u8 str[48];
+        enum Item item = sQuests[sLog->cursor - 1].reward;
 
-        UiKit_Rect(111, ROW_Y + 104, 118, 1, UC_BORDER);
-        StringCopy(StringCopy(str, T2(sText_Reward)), step.state == QUEST_NEW ? sText_Unknown : GetItemName(sQuests[sLog->cursor - 1].reward));
-        UiKit_TextFit(111, ROW_Y + 105, FONT_SMALL_NARROW, gUiGold, str, 119);
+        StringCopy(StringCopy(str, T2(sText_Reward)), step.state == QUEST_NEW ? sText_Unknown : GetItemName(item));
+        UiKit_TextFit(103, 135, FONT_SMALL_NARROW, gUiGold, str, 100);
+        if (step.state != QUEST_NEW)
+        {
+            sLog->reward = AddItemIconSprite(TAG_REWARD, TAG_REWARD, item);
+            if (sLog->reward != MAX_SPRITES)
+            {
+                gSprites[sLog->reward].x = 220;
+                gSprites[sLog->reward].y = 141;
+            }
+        }
     }
 }
 
 static void Draw(void)
 {
-    u8 str[12];
-
     UiKit_Clear();
-    ConvertIntToDecimalStringN(gStringVar1, CountDone(), STR_CONV_MODE_LEFT_ALIGN, 1);
-    ConvertIntToDecimalStringN(gStringVar2, ARRAY_COUNT(sQuests), STR_CONV_MODE_LEFT_ALIGN, 1);
-    StringExpandPlaceholders(str, sText_Count);
-    UiKit_Header(T2(sText_Title), str);
-    UiKit_Footer(T2(sText_Help));
     DrawList();
     DrawDetail();
 }
@@ -387,7 +435,7 @@ static void CB2_Log(void)
     case STATE_INPUT:
         if (JOY_REPEAT(DPAD_UP | DPAD_DOWN))
         {
-            PlaySE(SE_TM_CURSOR);
+            PlaySE(SE_DEX_PAGE);
             if (JOY_REPEAT(DPAD_UP))
                 sLog->cursor = (sLog->cursor + ROW_COUNT - 1) % ROW_COUNT;
             else
@@ -397,7 +445,7 @@ static void CB2_Log(void)
         }
         else if (JOY_NEW(B_BUTTON | START_BUTTON))
         {
-            PlaySE(SE_SELECT);
+            PlaySE(SE_TM_BACK);
             UiKit_FadeOut();
             sLog->state = STATE_LEAVE;
         }
@@ -418,9 +466,21 @@ static void CB2_Log(void)
 
 static void CB2_OpenLog(void)
 {
+    u32 i;
+    static const u16 sInk[][2] = // the canvas is paper here
+    {
+        {UC_WHITE, RGB(7, 4, 6)}, {UC_SHADOW, RGB(27, 24, 19)}, {UC_GREY, RGB(16, 13, 12)}, {UC_DEEP, RGB(11, 9, 9)}, {UC_CARD, RGB(28, 26, 21)},
+        {UC_CARD2, RGB(25, 21, 13)}, {UC_BORDER, RGB(20, 16, 12)}, {UC_ACCENT, RGB(2, 17, 14)}, {UC_ACCENT2, RGB(19, 27, 20)}, {UC_GOLD, RGB(22, 10, 2)},
+        {UC_GREEN, RGB(4, 18, 6)}, {UC_RED, RGB(25, 5, 7)}, {UC_FREE, RGB(31, 30, 26)},
+    };
+
+    UiKit_SetArt(&gUiArt_Journal);
     UiKit_Open(&gUiTheme_Mint);
+    for (i = 0; i < ARRAY_COUNT(sInk); i++)
+        UiKit_SetColor(sInk[i][0], sInk[i][1]);
     LoadMonIconPalettes();
     sLog->icon = MAX_SPRITES;
+    sLog->reward = MAX_SPRITES;
     Draw();
     UiKit_Show();
     SetMainCallback2(CB2_Log);

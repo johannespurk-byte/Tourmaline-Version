@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Draws the bag: tabs for the twelve pockets, the gem for the item, the list and the description.
+"""Draws the bag: tabs for the twelve pockets, a stage for the chosen item, the open pocket with its
+cells and the description.
 
-Writes graphics/bag/dark.png (tiles, four palettes) and dark.bin. The order of the icons is the
+Writes graphics/bag/dark.png (tiles, five palettes) and dark.bin. The order of the icons is the
 order of enum Pocket in include/constants/item.h. Palette 0 is the resting picture, 1 the writing,
-2 the tab that is open, 3 the chosen row. Colour 15 is that of the pocket (sPocketColors in
-src/item_menu.c); the game puts it in.
+2 the tab that is open, 3 the chosen cell, 4 the stage: a ramp from the night to the colour of the
+pocket (sPocketColors in src/item_menu.c; the game puts it in, as colour 15 of the others).
+Below the picture, from row 20 on, the map holds the pieces that the game copies (see src/tourmaline/bag_grid.h):
+a cell with and one without an item, the row of a list and the empty pocket.
 """
-import os
+import math, os, random
 from PIL import Image, ImageDraw
 
 OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'graphics', 'bag')
@@ -25,7 +28,7 @@ TEXT = [(0, 0, 0), (31, 31, 31), (20, 20, 26), (3, 3, 8), (31, 14, 14), (17, 31,
 OPEN = list(BASE)
 OPEN[TAB], OPEN[MARK] = (9, 8, 18), (17, 31, 23)
 ROW = list(BASE)
-ROW[CARD], ROW[LINE] = (8, 11, 17), (17, 31, 23)
+ROW[CARD], ROW[LINE], ROW[BORDER], ROW[MARK] = (8, 11, 17), (17, 31, 23), (31, 31, 31), (17, 31, 23)
 
 
 def icon(kind):
@@ -78,34 +81,91 @@ def icon(kind):
     return im
 
 
-def picture():
-    im = Image.new('P', (240, 160), GROUND)
+RAMP = [(0, 0, 0)] + [(2 + i * 20 // 11, 1 + i * 18 // 11, 6 + i * 20 // 11) for i in range(12)] + [(26, 26, 29), (29, 29, 31), (31, 31, 31)]
+DITHER = ((0, 8, 2, 10), (12, 4, 14, 6), (3, 11, 1, 9), (15, 7, 13, 5))
+
+
+def stage():
+    """80x104, in the ramp: beams of light over a cluster of crystals."""
+    w, h = 80, 104
+    v = [[0.0] * w for _ in range(h)]
+    cx, cy = 39.5, 50
+    for y in range(h):
+        for x in range(w):
+            dx, dy = x - cx, y - cy
+            r, a = math.hypot(dx, dy), math.atan2(dy, dx)
+            beam = max(0, math.cos(a * 7 + .5)) ** 2
+            v[y][x] = max(1, 6.2 - r / 11 + beam * max(0, 2.6 - r / 26))
+    im = Image.new('P', (w, h), 0)
+    for y in range(h):
+        for x in range(w):
+            im.putpixel((x, y), max(1, min(12, int(v[y][x] + DITHER[y % 4][x % 4] / 16))))
     d = ImageDraw.Draw(im)
-    for y in range(0, 160):                     # thin slanted lines
-        for x in range(0, 240):
-            if (x + y) % 16 == 0 and y >= 16:
-                im.putpixel((x, y), LINE)
+    rnd = random.Random(5)
+
+    def crystal(x, base, height, width, lean, light):
+        top = (x + lean, base - height)
+        l, r = (x - width, base), (x + width, base)
+        sl, sr = (x - width + lean * .7, base - height * .68), (x + width + lean * .7, base - height * .74)
+        mid, midtop = (x - width * .2, base), (x - width * .2 + lean * .8, base - height * .62)
+        d.polygon((l, sl, midtop, mid), light + 2); d.polygon((mid, midtop, sr, r), light - 1)
+        d.polygon((sl, top, midtop), light + 4); d.polygon((top, sr, midtop), light + 1)
+        d.line((l, sl, top, sr, r), 1); d.line((top, midtop, mid), light + 5)
+
+    for c in ((4, 104, 46, 7, -3, 4), (75, 104, 50, 7, 4, 4), (14, 104, 30, 6, -3, 5), (66, 104, 33, 6, 4, 5), (24, 104, 17, 5, -2, 6), (56, 104, 18, 5, 2, 6)):
+        crystal(*c)
+    # the gem that the item floats above
+    d.polygon(((18, 86), (27, 79), (52, 79), (61, 86), (40, 101), (39, 101)), 5, 1)
+    d.polygon(((27, 80), (52, 80), (58, 86), (21, 86)), 9); d.polygon(((32, 81), (47, 81), (51, 85), (28, 85)), 12)
+    d.line((20, 87, 59, 87), 13); d.line((32, 87, 39, 100), 8); d.line((47, 87, 40, 100), 3)
+    d.polygon(((20, 88), (31, 88), (37, 98)), 7); d.polygon(((48, 88), (59, 88), (42, 98)), 3)
+    for _ in range(16):     # glitter
+        x, y = rnd.randrange(4, 76), rnd.randrange(20, 74)
+        im.putpixel((x, y), 14)
+        if rnd.random() < .4:
+            for q in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+                im.putpixel(q, 10)
+    # the plate with the name of the pocket
+    d.polygon(((0, 1), (72, 1), (79, 8), (79, 15), (0, 15)), 1)
+    d.line((0, 15, 79, 15), 12); d.rectangle((0, 1, 2, 14), 12); d.line((72, 1, 79, 8), 8); d.line((0, 1, 72, 1), 5)
+    return im
+
+
+def cell(full):
+    im = Image.new('P', (32, 32), GROUND)
+    d = ImageDraw.Draw(im)
+    shape = ((6, 1), (30, 1), (30, 25), (25, 30), (1, 30), (1, 6))
+    d.polygon(shape, CARD if full else GROUND, BORDER if full else LINE)
+    if full:
+        d.line((7, 2, 29, 2), MARK); d.line((2, 7, 2, 29), MARK)
+        d.line((3, 29, 24, 29), LINE); d.line((29, 3, 29, 24), LINE)
+    return im
+
+
+def row():
+    im = Image.new('P', (160, 16), GROUND)
+    d = ImageDraw.Draw(im)
+    d.polygon(((6, 0), (157, 0), (157, 9), (152, 14), (1, 14), (1, 5)), CARD, BORDER)
+    return im
+
+
+def picture():
+    im = Image.new('P', (240, 256), GROUND)
+    d = ImageDraw.Draw(im)
     d.rectangle((0, 0, 239, 15), TAB); d.rectangle((0, 14, 239, 15), MARK)
     for i in range(12):
         im.paste(icon(i), (24 + i * 16, 0))
-    # the name of the pocket
-    d.polygon(((0, 18), (105, 18), (109, 22), (109, 31), (0, 31)), CARD)
-    d.line((0, 31, 109, 31), ACCENT); d.rectangle((0, 18, 2, 30), ACCENT)
-    # the gem
-    for r, c in ((34, BORDER), (33, CARD), (26, LINE), (25, TAB)):
-        d.polygon(((56, 66 - r), (56 + r, 66), (56, 66 + r), (56 - r, 66)), c)
-    for a, b in (((22, 66), (39, 66)), ((73, 66), (90, 66)), ((56, 32), (56, 41)), ((56, 91), (56, 100))):
-        d.line((a, b), ACCENT)
-    for x, y in ((16, 44), (96, 44), (16, 88), (96, 88)):
-        d.polygon(((x, y - 3), (x + 3, y), (x, y + 3), (x - 3, y)), ACCENT)
+    im.paste(stage(), (0, 16))
+    # the open pocket: a seam around the cells
+    d.rectangle((80, 16, 239, 119), GROUND)
+    for x in range(82, 239, 6):
+        d.line((x, 19, x + 3, 19), BORDER)
+    d.line((80, 22, 239, 22), LINE); d.line((80, 16, 239, 16), LINE)
     # the description
-    d.rectangle((0, 102, 109, 159), CARD); d.line((0, 101, 109, 101), BORDER); d.line((109, 102, 109, 159), BORDER)
-    # the list
-    d.rectangle((112, 16, 239, 143), CARD)
-    for i in range(8):
-        d.line((114, 31 + i * 16, 237, 31 + i * 16), LINE)
-    d.line((112, 16, 112, 143), BORDER); d.line((239, 16, 239, 143), BORDER)
-    d.rectangle((112, 144, 239, 159), DARK); d.line((112, 144, 239, 144), BORDER)
+    d.rectangle((0, 120, 239, 159), CARD); d.line((0, 120, 239, 120), ACCENT); d.line((0, 121, 239, 121), BORDER)
+    d.line((0, 135, 239, 135), LINE); d.rectangle((0, 159, 239, 159), BORDER)
+    # the pieces
+    im.paste(cell(True), (0, 160)); im.paste(cell(False), (32, 160)); im.paste(row(), (80, 160))
     return im
 
 
@@ -114,24 +174,26 @@ def main():
     tiles, cells = {bytes(64): 0}, []
     for y in range(32):
         for x in range(32):
-            if x >= 30 or y >= 20:
+            if x >= 30:
                 cells.append(0)
                 continue
             tile = im.crop((x * 8, y * 8, x * 8 + 8, y * 8 + 8)).tobytes()
-            cells.append(tiles.setdefault(tile, len(tiles)))
+            cells.append(tiles.setdefault(tile, len(tiles)) | (0x4000 if x < 10 and 2 <= y < 15 else 0))
+    assert len(tiles) <= 320, len(tiles)
     rows = (len(tiles) + 15) // 16
     sheet = Image.new('P', (128, rows * 8), 0)
     for tile, i in tiles.items():
         sheet.paste(Image.frombytes('P', (8, 8), tile), (i % 16 * 8, i // 16 * 8))
     flat = []
-    for color in REST + TEXT + OPEN + ROW:
+    for color in REST + TEXT + OPEN + ROW + RAMP:
         flat += [c * 8 + c // 4 for c in color]
     sheet.putpalette(flat)
     sheet.save(os.path.join(OUT, 'dark.png'), bits=8)
     with open(os.path.join(OUT, 'dark.bin'), 'wb') as f:
-        for cell in cells:
-            f.write(cell.to_bytes(2, 'little'))
+        for c in cells:
+            f.write(c.to_bytes(2, 'little'))
     print(len(tiles), 'tiles')
 
 
-main()
+if __name__ == '__main__':
+    main()
