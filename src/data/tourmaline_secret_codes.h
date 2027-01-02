@@ -1,9 +1,9 @@
-// Tourmaline: die Geheimcodes des Hauptmenüs (GEHEIMCODES).
+// Tourmaline: die Geheimcodes des Startmenüs (CODES).
 //
 // So kommt ein neuer Code dazu: einen Eintrag unten anhängen.
 //
 //   .code      Was der Spieler eintippt, höchstens 11 Zeichen. Groß- und Kleinschreibung zählen gleich.
-//   .rewards   Bis zu 8 Belohnungen:
+//   .rewards   Bis zu 10 Belohnungen:
 //                GIFT_ITEM(ITEM_RARE_CANDY, 5)          5 Items in den Beutel
 //                GIFT_MONEY(10000)                      Geld
 //                GIFT_MON(SPECIES_EEVEE, 10)            ein Pokémon (ins Team, sonst in den PC)
@@ -241,8 +241,8 @@ static const struct SecretCode sSecretCodes[] =
         {
             GIFT_FLAG(FLAG_TOURMALINE_ALL_RAIDS),
         },
-        .message = COMPOUND_STRING("Raid energy surges across Hoenn!\nEvery raid can be found now!"),
-        .messageDE = COMPOUND_STRING("Raid-Energie strömt durch Hoenn!\nAlle Raids sind jetzt zu finden!"),
+        .message = COMPOUND_STRING("Raid energy surges across Eternia!\nEvery raid can be found now!"),
+        .messageDE = COMPOUND_STRING("Raid-Energie strömt durch Eternia!\nAlle Raids sind jetzt zu finden!"),
     },
     // 17
     {

@@ -5,6 +5,7 @@
 #include "dexnav.h"
 #include "difficulty.h"
 #include "event_data.h"
+#include "fieldmap.h"
 #include "event_object_lock.h"
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
@@ -76,6 +77,7 @@ enum
     STATE_SAVE_ASK,
     STATE_SAVE_WAIT,
     STATE_SAVE_DO,
+    STATE_CODE_SAVE, // what a secret code has given
     STATE_MSG_WAIT,
     STATE_FADE_OUT,
 };
@@ -99,6 +101,7 @@ struct TourmalineStartMenu
     u8 hop;                         // the picture of the chosen tile hops
     bool8 no;                       // the cursor of the question is on NO
     const u8 *message;
+    const u8 *page; // the rest of a message with several pages
 };
 
 static EWRAM_DATA struct TourmalineStartMenu *sMenu = NULL;
@@ -392,6 +395,40 @@ static void ShowMessage(const u8 *text, bool32 question)
     UiKit_Copy();
 }
 
+// The next page of a message that has its own lines and pages (up to four lines each)
+static void ShowNextPage(void)
+{
+    u8 line[80];
+    u32 i, y;
+    const u8 *text = sMenu->page;
+
+    sMenu->message = text;
+    HideSprites(TRUE);
+    Draw();
+    UiKit_Rect(0, 64, 240, 84, UC_DEEP);
+    UiKit_Card(14, 70, 212, 72, UC_CARD, UC_ACCENT);
+    for (y = 75; *text != EOS && *text != CHAR_PROMPT_CLEAR; y += 15)
+    {
+        for (i = 0; *text != EOS && *text != CHAR_PROMPT_CLEAR && *text != CHAR_NEWLINE; text++)
+        {
+            if (i < ARRAY_COUNT(line) - 1)
+                line[i++] = *text;
+        }
+        line[i] = EOS;
+        UiKit_TextFit(26, y, FONT_NORMAL, gUiWhite, line, 184);
+        if (*text == CHAR_NEWLINE)
+            text++;
+    }
+    if (*text == CHAR_PROMPT_CLEAR)
+    {
+        for (i = 0; i < 4; i++)
+            UiKit_Rect(210 + i, 131 + i, 8 - 2 * i, 1, UC_ACCENT); // there is more
+        text++;
+    }
+    sMenu->page = *text != EOS ? text : NULL;
+    UiKit_Copy();
+}
+
 static void HideMessage(void)
 {
     sMenu->message = NULL;
@@ -421,9 +458,18 @@ static void CB2_SetUp(void)
     // a code typed in on the naming screen: show what came of it
     if (Tourmaline_GetSecretCodeMessage() != NULL)
     {
-        ShowMessage(Tourmaline_GetSecretCodeMessage(), FALSE);
+        sMenu->page = Tourmaline_GetSecretCodeMessage();
         Tourmaline_ClearSecretCodeMessage();
-        sMenu->state = STATE_MSG_WAIT;
+        if (Tourmaline_IsSecretCodeUnsaved())
+        {
+            ShowMessage(TM_TEXT(sText_Saving_EN, sText_Saving_DE), FALSE);
+            sMenu->state = STATE_CODE_SAVE;
+        }
+        else
+        {
+            ShowNextPage();
+            sMenu->state = STATE_MSG_WAIT;
+        }
     }
     else
     {
@@ -609,6 +655,14 @@ static void HandleInput(void)
             sMenu->state = STATE_INPUT;
         }
         break;
+    case STATE_CODE_SAVE:
+        if (gPaletteFade.active)
+            return;
+        Tourmaline_SaveAfterSecretCode();
+        PlaySE(SE_SUCCESS);
+        ShowNextPage();
+        sMenu->state = STATE_MSG_WAIT;
+        break;
     case STATE_SAVE_WAIT:
         sMenu->state = STATE_SAVE_DO;
         break;
@@ -616,6 +670,7 @@ static void HandleInput(void)
     {
         u8 status;
 
+        SaveMapView();
         IncrementGameStat(GAME_STAT_SAVED_GAME);
         if (gDifferentSaveFile == TRUE)
         {
@@ -645,6 +700,11 @@ static void HandleInput(void)
         if (JOY_NEW(A_BUTTON | B_BUTTON))
         {
             PlaySE(SE_SELECT);
+            if (sMenu->page != NULL)
+            {
+                ShowNextPage();
+                return;
+            }
             HideMessage();
             sMenu->state = STATE_INPUT;
         }

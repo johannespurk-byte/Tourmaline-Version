@@ -1484,6 +1484,9 @@ static bool8 HandleKeyboardEvent(void)
     }
     else if (input == INPUT_B_BUTTON)
     {
+        // Tourmaline: B with nothing typed in leaves the screen of the secret codes
+        if (sNamingScreen->templateNum == NAMING_SCREEN_CODE && sNamingScreen->textBuffer[0] == EOS)
+            return KeyboardKeyHandler_OK(INPUT_A_BUTTON);
         DeleteTextCharacter();
         return FALSE;
     }

@@ -1114,7 +1114,7 @@ Einmalig: KNILZ, TARNPIGNON und WADRIBIE in der PFLANZEN-PRÜFUNG, NEBULAK im LE
 
 ## 8. Geheimcodes
 
-Im Startmenü (START im Spiel) unter **GEHEIMCODES** eingeben. Das Hauptmenü hat diesen Punkt nicht mehr. Groß- und Kleinschreibung ist egal, jeder Code gilt einmal.
+Im Startmenü (START im Spiel) unter **CODES** eingeben. Das Hauptmenü hat diesen Punkt nicht mehr. Groß- und Kleinschreibung ist egal, jeder Code gilt einmal. Codes mit einem Pokémon gehen erst, wenn du dein erstes Pokémon hast.
 
 <!-- AUTO codes -->
 | Code | Belohnung |

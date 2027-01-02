@@ -1,7 +1,7 @@
 #ifndef GUARD_TOURMALINE_SECRET_CODES_H
 #define GUARD_TOURMALINE_SECRET_CODES_H
 
-// Tourmaline: secret codes, entered from the main menu (GEHEIMCODES / SECRET CODES).
+// Tourmaline: secret codes, entered from the start menu (CODES).
 // The codes themselves are listed in src/data/tourmaline_secret_codes.h.
 
 enum SecretCodeRewardType
@@ -42,6 +42,8 @@ struct SecretCode
 void CB2_Tourmaline_StartSecretCodeEntryFromField(void);
 const u8 *Tourmaline_GetSecretCodeMessage(void);
 void Tourmaline_ClearSecretCodeMessage(void);
+bool32 Tourmaline_IsSecretCodeUnsaved(void);
+void Tourmaline_SaveAfterSecretCode(void);
 
 // also used by the raids
 bool32 Tourmaline_HasRoomForRewards(const struct SecretCodeReward *rewards);

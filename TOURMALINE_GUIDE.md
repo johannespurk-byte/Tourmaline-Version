@@ -23,17 +23,18 @@ Die meisten Teile haben einen Abschnitt für Spieler und einen für Entwickler, 
 
 ### Wo gebe ich einen Code ein?
 
-1. Öffne im laufenden Spiel mit **START** das Menü. Dort steht der Eintrag **GEHEIMCODES** (englisch: SECRET CODES). Im Hauptmenü gibt es ihn nicht mehr.
-2. Wähle GEHEIMCODES. Es öffnet sich die Tastatur mit der Überschrift „Code eingeben:“.
+1. Öffne im laufenden Spiel mit **START** das Menü. Dort steht der Eintrag **CODES**. Im Hauptmenü gibt es ihn nicht mehr.
+2. Wähle CODES. Es öffnet sich die Tastatur mit der Überschrift „Code eingeben:“.
 3. Tippe den Code ein. Groß- und Kleinschreibung spielen keine Rolle: `tourmaline`, `TOURMALINE` und `Tourmaline` sind derselbe Code.
-4. Drücke **START**, um zu **OK** zu springen, und bestätige mit **A**.
+4. Drücke **START**, um zu **OK** zu springen, und bestätige mit **A**. Mit **B** kommst du ohne Eingabe zurück ins Menü.
 
 ### Was passiert dann?
 
-- **Code angenommen!** Die Belohnungen kommen sofort an: Items in den Beutel, Geld aufs Konto, Pokémon ins Team (oder in den PC, wenn das Team voll ist). Danach wird das Spiel **automatisch gespeichert**.
+- **Code angenommen!** Die Belohnungen kommen sofort an: Items in den Beutel, Geld aufs Konto, Pokémon ins Team (oder in den PC, wenn das Team voll ist). Danach wird das Spiel **automatisch gespeichert**. Nur ein neues Spiel, das du noch nie gespeichert hast, speicherst du selbst. So überschreibt ein Code nie einen anderen Spielstand.
 - **Dieser Code ist leider ungültig.** Den Code gibt es nicht. Prüfe die Schreibweise.
 - **Diesen Code hast du schon eingelöst.** Die meisten Codes gelten nur einmal pro Spielstand.
-- **Für die Belohnungen ist kein Platz.** Der Beutel oder der PC ist voll. Mach Platz und versuch es noch einmal. Der Code bleibt so lange gültig.
+- **Für die Belohnungen ist kein Platz.** Der Beutel oder der PC ist voll. Du bekommst dann nichts. Mach Platz und versuch es noch einmal. Der Code bleibt so lange gültig.
+- **In diesem Code steckt ein Pokémon.** Solche Codes gehen erst, wenn du dein erstes Pokémon gewählt hast.
 
 ### Die Codes im Spiel
 
@@ -43,6 +44,8 @@ Die meisten Teile haben einen Abschnitt für Spieler und einen für Entwickler, 
 | `WILLKOMMEN` | 10 Pokébälle, 5 Tränke und 3000 ¥ |
 | `DARTIRI` | ein schillerndes Dartiri (Fletchling) auf Level 5 |
 | `INFINITYUP` | die sechs Infinity-Vitamine (siehe unten) |
+
+Alle Codes stehen im [Story-Guide](STORY_GUIDE.md#8-geheimcodes).
 
 ### Die Infinity-Vitamine
 
@@ -79,8 +82,8 @@ Alle Codes stehen in **`src/data/tourmaline_secret_codes.h`**. Ein neuer Code is
 | Feld | Bedeutung |
 |---|---|
 | `.code` | Was der Spieler eintippt, höchstens 11 Zeichen. Am besten nur Buchstaben A–Z. |
-| `.rewards` | Bis zu **8** Belohnungen (siehe unten). |
-| `.messageDE` / `.message` | Freiwilliger Text nach den Belohnungen, deutsch und englisch. `\n` bricht die Zeile um. |
+| `.rewards` | Bis zu **10** Belohnungen (siehe unten). |
+| `.messageDE` / `.message` | Freiwilliger Text nach den Belohnungen, deutsch und englisch. `\n` bricht die Zeile um, höchstens vier Zeilen pro Seite, `\p` beginnt eine neue Seite. |
 | `.reusable` | `TRUE`: der Code lässt sich beliebig oft einlösen. Ohne Angabe: nur einmal. |
 
 ### Die Belohnungen
@@ -95,12 +98,12 @@ Alle Codes stehen in **`src/data/tourmaline_secret_codes.h`**. Ein neuer Code is
 
 ### Grenzen
 
-- Platz ist für **1024 Codes**. Mehr gehen, wenn man `TOURMALINE_MAX_SECRET_CODES` in `include/global.h` erhöht (das kostet Platz im Spielstand).
+- Platz ist für **1280 Codes**. Mehr gehen, wenn man `TOURMALINE_MAX_SECRET_CODES` in `include/global.h` erhöht (das kostet Platz im Spielstand).
 - Ob ein Code eingelöst ist, merkt sich der Spielstand unter der **Nummer des Codes in der Liste**. Deshalb gilt:
   - neue Codes immer **hinten** anhängen,
   - keine alten Codes löschen oder umsortieren.
 
-  Sonst gelten bei alten Spielständen die falschen Codes als eingelöst. Um einen Code abzuschalten, setzt man `.code` auf etwas, das niemand eintippt.
+  Sonst gelten bei alten Spielständen die falschen Codes als eingelöst. `test/tourmaline_secret_codes.c` prüft alle Codes der Liste. Um einen Code abzuschalten, setzt man `.code` auf etwas, das niemand eintippt.
 
 ## 3. Raids – für Spieler
 
